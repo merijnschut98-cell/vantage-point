@@ -1647,46 +1647,86 @@ export default {
           why: 'A function says what the asset must do, for whom, and to what standard. Only with the number can you tell whether it is working.',
         },
       ],
-      teach: [
-        'Reliability work starts with what the asset must do for its users, not with the asset. A function is a verb, an object and a standard: “supply compressed air at 6.5 to 7 bar, up to 900 m³/h (cubic metres per hour), to the packaging hall.”\n\nThe primary function is the main reason the asset exists. Without a number you cannot tell whether it works; with one, everybody can.',
-        'Secondary functions are everything else users expect. Contain: no leaks. Protect: a relief valve that opens, a trip that stops the motor. Control, safety, legal limits on noise or emissions, efficiency.\n\nMany failures with big consequences are failures of secondary functions: a leaking seal on a chemical pump, a relief valve that will not open. A good analysis lists them all, because each can have its own failure modes and its own task.',
-        'The performance standard is the level the users need, not what the machine can do. What it can do is its initial capability. A pump that can deliver 150 m³/h where the process needs 120 has a margin; maintenance keeps capability above the standard as the pump wears.\n\nIf capability is below the standard from day one, no maintenance can fix it. That is a design or capacity problem, and calling it a maintenance problem wastes money.',
-        'A functional failure means the asset no longer meets the standard, even if it still runs. A pump that runs but delivers 90 of the 120 m³/h has failed. Agree with the users what counts as failed; operations decides, not maintenance alone.\n\nThe operating context changes everything: the same pump alone or with a standby, running around the clock or one shift, on clean water or slurry. That is why copying a maintenance plan from another site so often fails.',
-        'In practice, teams find standards hard and write “as required”. Ask the operators: what flow, pressure or quality do you need, and what happens below it?\n\nThe next lesson, on RCM, starts from these functions and failures to find the failure modes and choose tasks. The sharp question here: “At what number do we call this asset failed, and who agreed that?”',
+      parts: [
+        {
+          id: 'functions',
+          title: 'Primary and secondary functions',
+          teach: [
+            'Reliability work starts with what the asset must do for its users, not with the asset. A function is a verb, an object and a standard: “supply compressed air at 6.5 to 7 bar, up to 900 m³/h (cubic metres per hour), to the packaging hall.”\n\nThe primary function is the main reason the asset exists. Without a number you cannot tell whether it works; with one, everybody can.',
+            'Secondary functions are everything else users expect. Contain: no leaks. Protect: a relief valve that opens, a trip that stops the motor. Control, safety, legal limits on noise or emissions, efficiency.\n\nMany failures with big consequences are failures of secondary functions: a leaking seal on a chemical pump, a relief valve that will not open. A good analysis lists them all, because each can have its own failure modes and its own task.',
+          ],
+          why: [
+            'A function with a number lets anyone check whether the asset works. Without a number, failing is a matter of opinion, and nobody can aim maintenance at it.',
+            'A failure also hits what the asset contains and protects, not only what it produces. So every secondary function belongs on the list, with its own failure modes and its own task.',
+          ],
+          simpler: [
+            'If you order “something nice” at the pizzeria, nobody can say whether the order is right. Name the kind, the size and the time, and anyone can check whether it worked. A function with a number works the same way.',
+            'An umbrella exists to keep you dry. You also expect the seams not to leak and the frame not to bend in the wind. Those extra expectations are the secondary functions, and an umbrella that misses them counts as broken.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'standard',
+          title: 'The performance standard',
+          teach: [
+            'The performance standard is the level the users need, not what the machine can do. What it can do is its initial capability. A pump that can deliver 150 m³/h where the process needs 120 has a margin; maintenance keeps capability above the standard as the pump wears.\n\nIf capability is below the standard from day one, no maintenance can fix it. That is a design or capacity problem, and calling it a maintenance problem wastes money.',
+          ],
+          why: [
+            'Maintenance can absorb wear, but it cannot make up for too small a capacity. So first find out whether the machine could ever meet the standard.',
+          ],
+          simpler: [
+            'A jumper knitted too short on day one is not fixed by washing or ironing. You have to start again with a bigger size. What counts is the length the wearer needs, not the wool that happened to be at home.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'failure',
+          title: 'The functional failure',
+          teach: [
+            'A functional failure means the asset no longer meets the standard, even if it still runs. A pump that runs but delivers 90 of the 120 m³/h has failed. Agree with the users what counts as failed; operations decides, not maintenance alone.',
+          ],
+          why: [
+            'Failing is measured against the users’ standard, not against whether the machine runs. Whoever decides when the standard is no longer met decides what counts as a failure, and that is the users.',
+          ],
+          simpler: [
+            'A torch that still lights but shines so weakly that you cannot see the path no longer does its job. What counts as too weak is decided by whoever walks with it, not by whoever buys the batteries.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'context',
+          title: 'Context and practice',
+          teach: [
+            'The operating context changes everything: the same pump alone or with a standby, running around the clock or one shift, on clean water or slurry. That is why copying a maintenance plan from another site so often fails.',
+            'In practice, teams find standards hard and write “as required”. Ask the operators: what flow, pressure or quality do you need, and what happens below it?\n\nFrom the functions and functional failures you then look for the failure modes and choose tasks. The sharp question here: “At what number do we call this asset failed, and who agreed that?”',
+          ],
+          why: [
+            'Wear and consequences depend on how and where the asset runs. A plan that fits one situation can hold the wrong tasks for another.',
+            'Operators know what happens below the limit. Ask for a number and for the consequence beneath it, and you get a standard you can test.',
+          ],
+          simpler: [
+            'The same raincoat is fine for a walk through town and too thin for a night on the moor. What the surroundings ask decides whether the coat is good enough. So never copy gear without checking what it was meant for.',
+            'Asking for “enough boxes” before a house move gets you too few or too many. Ask how many books are in the room and what happens when the boxes run out, and you get a number someone can work with.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'case',
+          title: 'The compressed-air plant',
+          example: {
+            kind: 'worked',
+            text: 'A food plant’s machines need at least 6.5 bar to run. The compressor delivers 7.5 bar at its outlet; the dryer, filters and pipes lose 0.6 bar on the way. So the furthest machine sees 6.9 bar: a margin of 0.4 bar.\n\nThe team writes the primary function: “Supply at least 6.5 bar at the furthest machine, up to 900 m³/h.” When a filter clogs and adds 0.5 bar of loss, the machine sees only 6.4 bar: a functional failure, though the compressor runs fine. So filter clogging becomes a failure mode, with a pressure gauge across the filter as its check.\n\nSecondary functions: contain (leaks), deliver dry air (a dew point agreed with quality), protect (relief valve).',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A food plant’s machines need at least 6.5 bar to run. The compressor delivers 7.5 bar at its outlet; the dryer, filters and pipes lose 0.6 bar on the way. So the furthest machine sees 7.5 − 0.6 = 6.9 bar: a margin of 0.4 bar.\n\nThe team writes the primary function: “Supply at least 6.5 bar at the furthest machine, up to 900 m³/h.” When a filter clogs and adds 0.5 bar of loss, the machine sees 7.5 − 0.6 − 0.5 = 6.4 bar: a functional failure, though the compressor runs fine. So filter clogging becomes a failure mode, with a pressure gauge across the filter as its check.\n\nSecondary functions: contain (leaks), deliver dry air (a dew point agreed with quality), protect (relief valve).',
-      },
       said: 'What engineers say: “The compressor’s fine, it’s running. — Yes, but the machines need six and a half bar and they’re getting six. That’s a failure.”',
       recall: [
         {
-          q: 'A new pump can at best deliver 100 m³/h, while the process needs 120 m³/h. What kind of problem is that?',
-          options: [
-            'A maintenance problem: inspect the pump more often',
-            'A maintenance problem: a better lubrication routine',
-            'A design or capacity problem: a larger pump is needed',
-            'An operations problem: run the pump longer per shift',
-          ],
-          answer: 'A design or capacity problem: a larger pump is needed',
-          why: 'If capability is below the performance standard from day one, no maintenance can fix it. Maintenance only keeps capability above the standard as the pump wears; this is a design or capacity problem.',
-        },
-        {
-          q: 'A pump still runs but delivers 90 m³/h, where the users need 120 m³/h. What is this?',
-          options: [
-            'No failure, because the pump is still running',
-            'A functional failure: it misses the users’ standard',
-            'A hidden failure that no operator has noticed yet',
-            'A failure of a secondary function, not of the primary function',
-          ],
-          answer: 'A functional failure: it misses the users’ standard',
-          why: 'Failure is defined against the users’ standard, not against “running”. Partial loss of function counts.',
-        },
-        {
           q: 'Which of these is a secondary function of a pump that moves acid?',
           options: [
-            'Keep the acid in, without leaks',
             'Pump 40 m³/h of acid to the reactor',
+            'Keep the acid in, without leaks',
             'Run around the clock in three shifts',
             'Have a standby pump that takes over',
           ],
@@ -1694,12 +1734,57 @@ export default {
           why: 'Containing the liquid is a secondary function; moving 40 m³/h to the reactor is the primary one. Losing containment can matter more than losing flow.',
         },
         {
-          q: 'A compressor delivers 7.4 bar at its outlet. The dryer loses 0.3 bar, the filters 0.4 bar and the pipes 0.3 bar. What pressure reaches the machine, in bar?',
-          number: 6.4,
-          tolerance: 0.05,
-          unit: 'bar',
-          hint: 'Start from the outlet pressure and subtract each loss on the way.',
-          why: '7.4 − 0.3 − 0.4 − 0.3 = 6.4 bar, below a 6.5 bar standard: a functional failure.',
+          q: 'A new pump can at best deliver 100 m³/h, while the process needs 120 m³/h. What kind of problem is that?',
+          options: [
+            'A maintenance problem: inspect the pump more often',
+            'A design or capacity problem: a larger pump is needed',
+            'A maintenance problem: a better lubrication routine',
+            'An operations problem: run the pump longer per shift',
+          ],
+          answer: 'A design or capacity problem: a larger pump is needed',
+          why: 'If capability is below the performance standard from day one, no maintenance can fix it. Maintenance only keeps capability above the standard as the pump wears.',
+        },
+        {
+          q: 'A pump still runs but delivers 90 m³/h, where the users need 120 m³/h. What is this?',
+          options: [
+            'No failure, because the pump is still running',
+            'A hidden failure that no operator has noticed yet',
+            'A failure of a secondary function, not of the primary function',
+            'A functional failure: the pump misses the users’ standard',
+          ],
+          answer: 'A functional failure: the pump misses the users’ standard',
+          why: 'Failure is defined against the users’ standard, not against “running”. Partial loss of function counts.',
+        },
+        {
+          q: 'Which of these belong to the operating context of a pump? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The purchase price of the pump',
+            'Running alone or with a standby pump',
+            'Running around the clock or in one shift',
+            'Running on clean water or on slurry',
+          ],
+          answers: ['Running alone or with a standby pump', 'Running around the clock or in one shift', 'Running on clean water or on slurry'],
+          why: 'The context is the circumstance the pump works in: standby or not, running hours and medium. The purchase price does not change what a failure means.',
+        },
+        {
+          q: 'A compressed-air plant still delivers pressure and flow nicely. Which failure does a team miss that looks only at the primary function?',
+          options: ['A compressor that stops', 'A pressure drop across the pipes', 'A relief valve that no longer opens', 'A filter that slowly clogs'],
+          answer: 'A relief valve that no longer opens',
+          why: 'A valve that does not open is a failure of a secondary function: protecting. Pressure and flow do not show it until things go wrong.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Primary function', 'The main reason the asset exists'],
+            ['Secondary function', 'What users also expect, such as containing'],
+            ['Performance standard', 'The level the users need'],
+            ['Initial capability', 'What a new asset can deliver'],
+          ],
+          why: 'The standard comes from the users, the capability from the machine; the functions say what both apply to.',
         },
       ],
       situation: {
@@ -1757,17 +1842,93 @@ export default {
           why: 'RCM starts from the function and its performance standard, because a failure is defined as not meeting it. The OEM manual (from the original equipment maker) and the PM plan (preventive maintenance) come later.',
         },
       ],
-      teach: [
-        'Reliability-centred maintenance (RCM) is a method to decide which maintenance each asset really needs. It grew out of airline maintenance planning in the 1960s and 70s; the standard SAE JA1011 (1999) sets out what may be called RCM.\n\nIt asks seven questions per asset: what are its functions and standards; how can it fail to deliver them; what causes each failure; what happens then; why does that matter; what task can predict or prevent it; and what if no good task exists?',
-        'Start from the function, with a number. “Pump 120 m³/h (cubic metres per hour) at 4 bar into tank T2” is a function; “pump water” is not. A pump that still runs but gives 90 m³/h has a functional failure: it misses the standard its users need.\n\nEach failure mode must be specific: “bearing seizes from lack of grease”, not “pump fails”. A failure mode that vague cannot be linked to a task.',
-        'Consequences drive the choice. First look for a hidden failure: one nobody notices in normal running until the protection is needed, such as a standby pump that will not start or a relief valve (it opens to release overpressure) stuck shut.\n\nThen come safety and environment, then operational consequences (lost output) and non-operational ones (repair cost only). A hidden failure needs a failure-finding task: test the device on an interval to find out whether it still works.',
-        'A task must be technically possible and worth doing. A condition-based task, such as vibration or oil analysis, needs a P-F interval: the time between the first detectable warning (P, potential failure) and the failure itself (F). A common rule of thumb is to inspect at half the P-F interval.\n\nScheduled replacement only works with a clear wear-out age. If nothing works: run to failure, or redesign; in classic RCM (Moubray) redesign is compulsory when safety is at stake.',
-        'For the test interval, Moubray gives a formula for one protective device that fails at random: interval = 2 × MTBF (mean time between failures) × tolerated unavailability, the share of time the plant accepts it would not work. It is an approximation, disputed for systems with backups.\n\nThe question that exposes a weak preventive maintenance (PM) plan: “Which failure mode does this task address?” Many plans are copies of the maker’s (OEM) manuals. Full RCM takes real workshop time, so most sites apply it only to critical assets.',
+      parts: [
+        {
+          id: 'seven',
+          title: 'Seven questions per asset',
+          teach: [
+            'Reliability-centred maintenance (RCM) is a method to decide which maintenance each asset really needs. It grew out of airline maintenance planning in the 1960s and 70s; the standard SAE JA1011 (1999) sets out what may be called RCM.\n\nIt asks seven questions per asset: what are its functions and standards; how can it fail to deliver them; what causes each failure; what happens then; why does that matter; what task can predict or prevent it; and what if no good task exists?',
+          ],
+          why: [
+            'The questions run from what the asset must do to what you do about it, in a fixed order. So you choose a task only once you know what fails and what it costs.',
+          ],
+          simpler: [
+            'Before each flight a pilot runs through the same questions: what must the aircraft do, what could fail, why, what happens then and what do I do about it. Only when those answers exist does the pilot pick a measure.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'start',
+          title: 'Start from the function',
+          teach: [
+            'Start from the function, with a number. “Pump 120 m³/h (cubic metres per hour) at 4 bar into tank T2” is a function; “pump water” is not. A pump that still runs but gives 90 m³/h has a functional failure: it misses the standard its users need.\n\nEach failure mode must be specific: “bearing seizes from lack of grease”, not “pump fails”. A failure mode that vague cannot be linked to a task.',
+          ],
+          why: [
+            'A task fits a cause, not a general feeling that something is broken. Only when you know what exactly fails and why can you choose a task that stops it.',
+          ],
+          simpler: [
+            'A route planner that says “somewhere to the right” does not help. “At the roundabout with the fountain, turn right” does. In the same way, a precise failure mode gives you something to pick a task for, and a vague report does not.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'hidden',
+          title: 'Consequences and hidden failures',
+          teach: [
+            'Consequences drive the choice. First look for a hidden failure: one nobody notices in normal running until the protection is needed, such as a standby pump that will not start or a relief valve (it opens to release overpressure) stuck shut.\n\nThen come safety and environment, then operational consequences (lost output) and non-operational ones (repair cost only). A hidden failure needs a failure-finding task: test the device on an interval to find out whether it still works.',
+          ],
+          why: [
+            'A hidden failure gives no sign until the protection is needed. Only a test on an interval shows whether it still works before things get serious.',
+          ],
+          simpler: [
+            'A fire extinguisher hangs on the wall for years without anyone noticing that its pressure is leaking away. Only when there is a fire does it show. So you walk a round and check that the needle is still in the green.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'task',
+          title: 'Choosing and running to failure',
+          teach: [
+            'A task must be technically possible and worth doing. A condition-based task, such as vibration or oil analysis, needs a P-F interval: the time between the first detectable warning (P, potential failure) and the failure itself (F). A common rule of thumb is to inspect at half the P-F interval.',
+            'Scheduled replacement only works with a clear wear-out age. If nothing works: run to failure, or redesign; in classic RCM (Moubray) redesign is compulsory when safety is at stake.',
+          ],
+          why: [
+            'A warning only helps if you have time to react. Measure often enough within the P-F interval and you see the signal before the failure arrives.',
+            'A task that prevents nothing or costs too much is not a good task. Without a good task you choose by consequence: run to failure when it only costs money, redesign when it becomes dangerous.',
+          ],
+          simpler: [
+            'A candle sputters before the flame goes out. If you look regularly, you see the sputtering in time to put a new candle ready. Look too rarely, and you only notice when it is dark.',
+            'You do not replace a disposable lighter at a set moment; you use it until it is empty and then take a new one, because empty is not dangerous. If empty were dangerous, you would have to arrange things differently.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'interval',
+          title: 'The test interval',
+          teach: [
+            'For the test interval, Moubray gives a formula for one protective device that fails at random: interval = 2 × MTBF (mean time between failures) × tolerated unavailability, the share of time the plant accepts it would not work. It is an approximation, disputed for systems with backups.',
+            'The question that exposes a weak preventive maintenance (PM) plan: “Which failure mode does this task address?” Many plans are copies of the maker’s (OEM) manuals. Full RCM takes real workshop time, so most sites apply it only to critical assets.',
+          ],
+          why: [
+            'The rarer the protective device fails and the more unavailability you accept, the longer you can wait between tests. The formula puts those two side by side.',
+            'A task without a failure mode is a habit, not maintenance. Every task must stop something, and full RCM pays off mostly where the consequences are large.',
+          ],
+          simpler: [
+            'A painting hangs on a hook. The more rarely the hook comes loose and the more risk you are willing to take, the less often you need to check that it still holds.',
+            'In a diary full of fixed chores, you ask of each chore what it prevents. Chores that prevent nothing, you strike, so that time remains for the chores that do.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'case',
+          title: 'The cooling-water system',
+          example: {
+            kind: 'worked',
+            text: 'An RCM workshop on a cooling-water system at a chemical plant. Pump A runs; standby pump B starts automatically when pressure drops. The PM plan has a monthly visual inspection of pump B: “no leaks, no noise, looks fine”. In eight years nobody has tested whether pump B actually starts.\n\nThe facilitator stops the team marking pump B as covered. Its failure to start is a hidden failure: nobody notices in normal running, and you find out on the day pump A trips (shuts down on a fault). A visual check sees leaks, not whether the pressure switch, the controls and the motor start the pump.\n\nThe team writes a failure-finding task: drop the pressure and check that pump B starts and delivers flow. Pump B’s MTBF is about 15 years and the plant tolerates 1% unavailability; the formula gives about 0.3 years, so a test every three to four months. Then they ask the same question of every protective device in the system.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'An RCM workshop on a cooling-water system at a chemical plant. Pump A runs; standby pump B starts automatically when pressure drops. The PM plan has a monthly visual inspection of pump B: “no leaks, no noise, looks fine”. In eight years nobody has tested whether pump B actually starts.\n\nThe facilitator stops the team marking pump B as covered. Its failure to start is a hidden failure: nobody notices in normal running, and you find out on the day pump A trips (shuts down on a fault). A visual check sees leaks, not whether the pressure switch, the controls and the motor start the pump.\n\nThe team writes a failure-finding task: drop the pressure and check that pump B starts and delivers flow. Pump B’s MTBF is about 15 years and the plant tolerates 1% unavailability: interval = 2 × 15 × 0.01 = 0.3 years, about every three to four months. Then they ask the same question of every protective device in the system.',
-      },
       said: 'What engineers say: “That’s a hidden failure. You find out the standby doesn’t start on the day you need it.”',
       recall: [
         {
@@ -1801,18 +1962,51 @@ export default {
           why: 'Its failure is hidden; only a test shows whether it will work on demand.',
         },
         {
-          q: 'A standby pump has an MTBF (mean time between failures) of 10 years. The plant tolerates 2% unavailability: the pump may be unable to start 2% of the time. Using interval = 2 × MTBF × tolerated unavailability, how often should you test it, in months?',
-          number: 4.8,
-          tolerance: 0.3,
-          unit: 'months',
-          hint: 'Multiply 2 by the MTBF in years and by the unavailability as a fraction, then convert years to months.',
-          why: '2 × 10 years × 0.02 = 0.4 years, and 0.4 × 12 = 4.8 months.',
+          q: 'A standby pump has an MTBF of 10 years and the plant tolerates 2% unavailability. What happens to the test interval if the plant tolerates 4% unavailability?',
+          options: [
+            'The interval stays the same: the MTBF is unchanged',
+            'The interval becomes twice as short',
+            'The interval becomes twice as long',
+            'The interval becomes ten times as long',
+          ],
+          answer: 'The interval becomes twice as long',
+          why: 'The interval follows from 2 × MTBF × unavailability, so it grows in proportion: twice the unavailability gives twice the interval.',
         },
         {
           q: 'A failure has only a repair-cost consequence, and no condition-based or time-based task is worth it. What does RCM say?',
-          options: ['Redesign the asset', 'Run to failure', 'Inspect weekly anyway, to be safe', 'Plan a yearly replacement of the part'],
+          options: [
+            'Replace the asset at once with a dearer type',
+            'Run to failure',
+            'Inspect weekly anyway, to be safe',
+            'Plan a yearly replacement of the part',
+          ],
           answer: 'Run to failure',
           why: 'When no task is worth doing and the consequence is only cost, running to failure is a valid choice.',
+        },
+        {
+          q: 'Which of these are one of the seven questions of RCM? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Who bought the asset?',
+            'How can the asset fail to deliver its function?',
+            'What happens when that failure occurs?',
+            'What task can predict or prevent it?',
+          ],
+          answers: ['How can the asset fail to deliver its function?', 'What happens when that failure occurs?', 'What task can predict or prevent it?'],
+          why: 'RCM asks about function, failure mode, cause, effect, consequence, task and what if there is no task. Who bought the asset is not part of it.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each task to the situation it is meant for.',
+          kind: 'match',
+          pairs: [
+            ['Failure-finding test', 'A standby pump that never has to run'],
+            ['Vibration measurement', 'Bearing damage visible weeks ahead'],
+            ['Run to failure', 'A failure with only repair cost'],
+            ['Redesign', 'A safety risk no task is worth'],
+          ],
+          why: 'Each task suits a different consequence: hidden, predictable, cheap or dangerous.',
         },
       ],
       situation: {
@@ -1866,39 +2060,105 @@ export default {
           why: 'Most programmes die in the reactive trap: no time to prevent, because everyone is busy fixing.',
         },
       ],
-      teach: [
-        'A reliability programme is a loop: capture failure data, analyse the worst assets, change the maintenance strategy or the design, and measure the effect.\n\nThe data usually starts in the work orders in the CMMS, the maintenance software: asset, failure mode, cause, downtime. On most sites the codes say “broken” and “repaired”. Fix the failure coding first, and keep the code list short enough, a dozen or two, that technicians actually use it. The module Maintenance covers TPM, planning and maintenance KPIs.',
-        'Roles matter. A reliability engineer analyses and changes strategy; a planner prepares jobs (parts, tools, permits) so technicians spend their time on the work; supervisors run the schedule; operators do basic care and report early signs.\n\nIf the reliability engineer is pulled into every breakdown, the programme dies. Wrench time, the share of a shift spent on actual hands-on work, is often only 25 to 35% in reactive plants: a rule of thumb from planning handbooks such as Palmer’s.',
-        'Quick wins build support. First, a bad actor list: a bad actor is one of the few assets causing the most downtime or cost, so list the ten worst.\n\nSecond, every repeat failure: the same asset with the same failure mode, three times or more in a year. Each one is worth a root-cause analysis, a structured search for the real cause, such as asking “why” five times. Repeats are cheap to find in the data and tell you where the last fix failed.',
-        'Third, lubrication. Wrong grease, too much or too little: SKF, the bearing maker, attributes roughly a third of premature bearing failures to poor lubrication.\n\nFourth, PM optimisation: delete preventive maintenance tasks that address no failure mode, and move the hours to tasks that do. Aim to show money within three months. Sceptics on the floor have seen programmes come and go; a solved bad actor convinces them more than a slide.',
-        'Measure both kinds of result. A leading indicator shows the work is changing before results do: PM compliance (scheduled preventive tasks done on time), the share of planned work, backlog (work waiting) in weeks. A lagging indicator shows the outcome: MTBF (mean time between failures), downtime, cost.\n\nReactive sites often plan under half their work; strong sites plan most of it (a rough benchmark). The question that exposes a stalling programme: “Who has protected time for this every week, and what did the last three repeat failures teach us?”',
+      parts: [
+        {
+          id: 'cycle',
+          title: 'The loop and the data',
+          teach: [
+            'A reliability programme is a loop: capture failure data, analyse the worst assets, change the maintenance strategy or the design, and measure the effect.\n\nThe data usually starts in the work orders in the CMMS, the maintenance software: asset, failure mode, cause, downtime. On most sites the codes say “broken” and “repaired”. Fix the failure coding first, and keep the code list short enough, a dozen or two, that technicians actually use it.',
+          ],
+          why: [
+            'Without usable data you do not know which assets are worst, and without measuring you do not know whether a change worked. Only then does the loop close.',
+          ],
+          simpler: [
+            'Someone learning a difficult piece of music records themselves, listens for where it stumbles, changes the fingering and records again to hear whether it sounds better. Such a loop only works if the recording really exists.',
+          ],
+          ask: ['r1', 'r5'],
+        },
+        {
+          id: 'roles',
+          title: 'Roles and wrench time',
+          teach: [
+            'Roles matter. A reliability engineer analyses and changes strategy; a planner prepares jobs (parts, tools, permits) so technicians spend their time on the work; supervisors run the schedule; operators do basic care and report early signs.\n\nIf the reliability engineer is pulled into every breakdown, the programme dies. Wrench time, the share of a shift spent on actual hands-on work, is often only 25 to 35% in reactive plants: a rule of thumb from planning handbooks.',
+          ],
+          why: [
+            'Whoever analyses needs time to do so, and whoever repairs should not have to hunt for parts. Keeping the roles apart protects the work the programme needs.',
+          ],
+          simpler: [
+            'In a choir everyone sings, but if the conductor keeps stepping in whenever a singer misses the note, there is no time left to conduct. Roles only work when each person stays with their own task.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'wins',
+          title: 'Bad actors and repeat failures',
+          teach: [
+            'Quick wins build support. First, a bad actor list: a bad actor is one of the few assets causing the most downtime or cost, so list the ten worst.\n\nSecond, every repeat failure: the same asset with the same failure mode, three times or more in a year. Each one is worth a root-cause analysis, a structured search for the real cause, such as asking “why” five times. Repeats are cheap to find in the data and tell you where the last fix failed.',
+          ],
+          why: ['A small share of the assets causes most of the loss, so the first gain is there. A repeat means the cause was not yet removed.'],
+          simpler: [
+            'A scaffolding hire firm receives complaints. If you deal first with the few types that draw the most complaints, most of them disappear quickly. And if the same complaint returns, the first fix was not the real one.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'lube',
+          title: 'Lubrication and PM optimisation',
+          teach: [
+            'Third, lubrication. Wrong grease, too much or too little: SKF, the bearing maker, attributes roughly a third of premature bearing failures to poor lubrication.\n\nFourth, PM optimisation: delete preventive maintenance tasks that address no failure mode, and move the hours to tasks that do. Aim to show money within three months. Sceptics on the floor have seen programmes come and go; a solved bad actor convinces them more than a slide.',
+          ],
+          why: [
+            'A bearing needs the right lubricant in the right amount, or it wears fast. Tasks that prevent nothing take time away from tasks that do.',
+          ],
+          simpler: [
+            'A gate hinge that runs dry starts to squeak and wears quickly; too much grease collects grit. The right lubricant in the right amount prevents a lot of damage. Chores that prevent nothing, you drop.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'measure',
+          title: 'Leading and lagging',
+          teach: [
+            'Measure both kinds of result. A leading indicator shows the work is changing before results do: PM compliance (scheduled preventive tasks done on time), the share of planned work, backlog (work waiting) in weeks. A lagging indicator shows the outcome: MTBF (mean time between failures), downtime, cost.\n\nReactive sites often plan under half their work; strong sites plan most of it (a rough benchmark). The question that exposes a stalling programme: “Who has protected time for this every week, and what did the last three repeat failures teach us?”',
+          ],
+          why: ['Outcomes such as downtime move only months after a change. Measures of the work itself show earlier whether the programme is on course.'],
+          simpler: [
+            'Someone trying to lose weight first sees more walks and healthier meals, and only weeks later does the scale go down. Looking only at the scale, they think too early that it is not working.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'case',
+          title: 'The packaging client',
+          example: {
+            kind: 'faded',
+            text: 'A packaging client had 2,000 work orders last year; 70% were breakdowns. In 60% of the work orders the failure-code field says “other”.\n\nThe single reliability engineer spends most days on the floor helping with breakdowns. The plant manager has just seen a demo of an AI predictive maintenance platform, software that predicts failures from sensor data, and wants to buy it to “get ahead of failures”.',
+            ask: 'What would you do next?',
+            reveal: 'Slow the purchase down without killing the ambition. The platform needs good data and people with time to act on its alerts, and the site has neither yet. Start with the downtime log, which is usually better than the work-order codes: build a top-10 bad-actor list and run a proper root-cause analysis on the top three.\n\nCut the failure-code list to a dozen codes that technicians helped choose. Protect two or three days a week of the reliability engineer’s time and track the share of planned work. Once that runs, pilot condition monitoring on two or three class A assets, where a warning actually changes what people do.',
+          },
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A packaging client had 2,000 work orders last year; 70% were breakdowns. In 60% of the work orders the failure-code field says “other”.\n\nThe single reliability engineer spends most days on the floor helping with breakdowns. The plant manager has just seen a demo of an AI predictive maintenance platform, software that predicts failures from sensor data, and wants to buy it to “get ahead of failures”.',
-        ask: 'What would you do next?',
-        reveal: 'Slow the purchase down without killing the ambition. The platform needs good data and people with time to act on its alerts, and the site has neither yet. Start with the downtime log, which is usually better than the work-order codes: build a top-10 bad-actor list and run a proper root-cause analysis on the top three.\n\nCut the failure-code list to a dozen codes that technicians helped choose. Protect two or three days a week of the reliability engineer’s time and track the share of planned work. Once that runs, pilot condition monitoring on two or three class A assets, where a warning actually changes what people do.',
-      },
       said: 'What engineers say: “We’re too busy fixing things to stop them breaking. That’s exactly why we start with the bad-actor list.”',
       recall: [
         {
-          q: 'A technician works an 8-hour shift with 30% wrench time (the share of the shift spent on hands-on work). How many hours a day does he spend on actual hands-on maintenance?',
+          q: 'A technician works an 8-hour shift with 30% wrench time (the share of the shift spent on actual hands-on work). How many hours of the shift go to hands-on work?',
           number: 2.4,
           tolerance: 0.1,
           unit: 'hours',
-          hint: 'Multiply the shift length by the wrench-time share as a fraction.',
-          why: '8 × 0.30 = 2.4 hours; the rest goes to waiting, walking, finding parts and permits.',
+          hint: 'Multiply the length of the shift by the wrench-time share as a fraction.',
+          why: '8 × 0.30 = 2.4 hours; the rest goes on waiting, walking, finding parts and permits.',
         },
         {
           q: 'Most failure codes in the CMMS (the maintenance software) say “other”. What is the best first step?',
           options: [
-            'Wait until the data improves before analysing anything',
-            'Rank bad actors from the downtime log; simplify the codes',
-            'Buy a predictive platform that cleans up the data for you',
+            'Wait until the data are better before analysing anything',
+            'Pull bad actors from the downtime log; simplify the codes',
+            'Buy a predictive platform that cleans the data for you',
             'Retrain the technicians on the existing code list',
           ],
-          answer: 'Rank bad actors from the downtime log; simplify the codes',
-          why: 'Start with the data you have that is good enough, and fix the coding so future data is usable.',
+          answer: 'Pull bad actors from the downtime log; simplify the codes',
+          why: 'Start with the data that are good enough, and fix the coding so future data become usable.',
         },
         {
           q: 'Which of these is a leading indicator for a reliability programme?',
@@ -1906,23 +2166,48 @@ export default {
             'Downtime hours on the line last quarter',
             'MTBF of the bottleneck machine this year',
             'Maintenance cost per year for the site',
-            'Share of the work that was planned',
+            'Share of planned work',
           ],
-          answer: 'Share of the work that was planned',
-          why: 'Planned work changes before the outcomes do, so it shows early whether the programme is taking hold.',
+          answer: 'Share of planned work',
+          why: 'Planned work changes before the outcomes do, so you see early whether the programme is taking hold.',
         },
         {
           q: 'A PM task cannot be linked to any failure mode. What should happen to it?',
           options: [
-            'Keep it in the plan, since an extra check does no harm',
+            'Leave it in the plan: an extra check does no harm',
             'Delete it, or replace it with a task that has one',
-            'Double how often it is done, to be on the safe side',
-            'Hand it to the operators to do from now on',
+            'Run that task twice as often, just to be safe',
+            'Hand that task over to the operators from now on',
           ],
           answer: 'Delete it, or replace it with a task that has one',
-          why: 'Tasks that prevent nothing cost time and can introduce failures; that time is better used elsewhere.',
+          why: 'Tasks that prevent nothing cost time and can cause failures themselves; use that time elsewhere.',
+        },
+        {
+          q: 'When is a failure a repeat failure that calls for a root-cause analysis?',
+          options: [
+            'Same asset and failure mode, three times or more in a year',
+            'A failure with the longest downtime of the year',
+            'A failure a technician could not fix on their own',
+            'A failure in the first month after an overhaul',
+          ],
+          answer: 'Same asset and failure mode, three times or more in a year',
+          why: 'A repeat on the same asset and failure mode shows that the last fix did not remove the cause.',
+        },
+        {
+          q: 'Put the steps of a reliability programme’s loop in order.',
+          kind: 'order',
+          items: ['Capture failure data', 'Analyse the worst assets', 'Change the strategy or the design', 'Measure the effect'],
+          why: 'The data come first, then the analysis, then the change, and the measurement closes the loop.',
+        },
+        {
+          q: 'Which of these measures show the outcome of a reliability programme? Select all that apply.',
+          kind: 'all',
+          options: ['Share of planned work', 'MTBF', 'Downtime', 'Maintenance cost'],
+          answers: ['MTBF', 'Downtime', 'Maintenance cost'],
+          why: 'Lagging indicators show the outcome: MTBF, downtime and cost. The share of planned work is a leading one.',
         },
       ],
+      practice: [],
       situation: {
         scene: 'You’re at a steering committee at a manufacturing client. The maintenance manager reports 95% PM compliance, but breakdown hours have not dropped in a year. The sponsor asks you what is going on.',
         ask: 'What do you ask?',
@@ -1978,61 +2263,172 @@ export default {
           why: 'ISO 55001 sets requirements for the management system: objectives, plans, decision criteria, competence and review. It says nothing directly about the condition of any one asset.',
         },
       ],
-      teach: [
-        'Asset management is what an organisation does to get value from its assets over their whole life: planning, buying, running, maintaining and disposing, balancing cost, risk and performance. It is wider than maintenance.\n\nISO 55000 gives the vocabulary, overview and principles; ISO 55001 the requirements for the management system that a company can be certified to; ISO 55002 the guidance. ISO 55000 and 55001 were revised in 2024; the first editions date from 2014.',
-        'The core idea is line of sight: an unbroken chain from the company’s objectives, such as supply security, output or emissions, to asset management objectives, to plans per asset class, down to the work orders.\n\nThe document that makes the translation is the SAMP, the strategic asset management plan; below it sit asset management plans per class, such as pumps or MV cables. If a task cannot be traced to an objective, or an objective has no plan, the line is broken.',
-        'ISO 55001 asks for criteria for decisions about risk, life-cycle cost and performance. Those criteria are the tools of this module: criticality, FMECA, RCM, Weibull, spares and life-cycle cost.\n\nA neighbouring standard, IEC 60300-1, covers dependability, in its classic definition: reliability, maintainability (how easily it is repaired) and supportability (spares, tools, people) together, managed from design onwards. Its point: designing reliability in is cheaper than maintaining it in later.',
-        'Grid operators are the textbook case: many assets, long lives, a regulator watching. Dutch operators work to NTA 8120, the Dutch asset-management standard for electricity and gas grids, and several, such as Stedin and Enexis, also hold ISO 55001 certificates; the module Grid operations and assets shows how.\n\nFewer manufacturers are certified, but the logic is the same: capex decisions and maintenance strategy belong in one system, judged by the same criteria.',
-        'Pitfalls: certification as the goal, with binders of procedures while decisions still go to whoever shouts loudest; an asset register too incomplete to support any decision; finance, operations and maintenance each optimising their own budget.\n\nThe module Maintenance covers maintenance KPIs; here the test is the decision. The sharp question: “Show me one recent replacement decision: which objective, which risk and which life-cycle comparison drove it?”',
+      parts: [
+        {
+          id: 'basics',
+          title: 'What asset management is',
+          teach: [
+            'Asset management is what an organisation does to get value from its assets over their whole life: planning, buying, running, maintaining and disposing, balancing cost, risk and performance. It is wider than maintenance.\n\nISO 55000 gives the vocabulary, overview and principles; ISO 55001 the requirements for the management system that a company can be certified to; ISO 55002 the guidance. ISO 55000 and 55001 were revised in 2024; the first editions date from 2014.',
+          ],
+          why: [
+            'An asset costs and delivers across its whole life, not only in maintenance. Whoever sees the whole life can weigh cost, risk and performance against each other.',
+          ],
+          simpler: [
+            'A tree in a city park needs more than pruning. It is planted, cared for and some day felled. Good management looks at that whole life, not only at this year’s pruning round.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'sight',
+          title: 'Line of sight',
+          teach: [
+            'The core idea is line of sight: an unbroken chain from the company’s objectives, such as supply security, output or emissions, to asset management objectives, to plans per asset class, down to the work orders.\n\nThe document that makes the translation is the SAMP, the strategic asset management plan; below it sit asset management plans per class, such as pumps or MV cables. If a task cannot be traced to an objective, or an objective has no plan, the line is broken.',
+          ],
+          why: [
+            'Every task must be traceable to an objective of the organisation. Where that chain breaks, work gets done without a reason or a goal is chased without a plan.',
+          ],
+          simpler: [
+            'On a walking route, every junction has a signpost pointing to the next one until you reach the destination. If one signpost is missing, you lose your way. Every work order should likewise point to a goal.',
+          ],
+          ask: ['r0', 'r6'],
+        },
+        {
+          id: 'criteria',
+          title: 'Criteria for decisions',
+          teach: [
+            'ISO 55001 asks for criteria for decisions about risk, life-cycle cost and performance. Those criteria are built with tools such as criticality, FMECA, RCM, Weibull, spares and life-cycle cost.\n\nA neighbouring standard, IEC 60300-1, covers dependability, in its classic definition: reliability, maintainability (how easily it is repaired) and supportability (spares, tools, people) together, managed from design onwards. Its point: designing reliability in is cheaper than maintaining it in later.',
+          ],
+          why: [
+            'Decisions become comparable when they use the same yardsticks. Reliability early in the design costs less than repairing later, because the design fixes the costs.',
+          ],
+          simpler: [
+            'A balance scale with fixed weights lets you compare parcels fairly. In the same way, fixed yardsticks for risk, cost and performance make decisions comparable, and you do better to fix them before the parcel is chosen.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'grid',
+          title: 'Grid operators',
+          teach: [
+            'Grid operators are the textbook case: many assets, long lives, a regulator watching. Dutch operators work to NTA 8120, the Dutch asset-management standard for electricity and gas grids, and several, such as Stedin and Enexis, also hold ISO 55001 certificates.\n\nFewer manufacturers are certified, but the logic is the same: capex decisions and maintenance strategy belong in one system, judged by the same criteria.',
+          ],
+          why: [
+            'Many assets with long lives and a regulator force a fixed system. A factory follows the same logic: investment and maintenance are decided together.',
+          ],
+          simpler: [
+            'A water authority looks after dykes over long distances that last generations, under the eye of others. A fixed system then pays off, one in which every decision about maintenance or raising follows the same line.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'traps',
+          title: 'Pitfalls',
+          teach: [
+            'Pitfalls: certification as the goal, with binders of procedures while decisions still go to whoever shouts loudest; an asset register too incomplete to support any decision; finance, operations and maintenance each optimising their own budget.\n\nThe sharp question: “Show me one recent replacement decision: which objective, which risk and which life-cycle comparison drove it?”',
+          ],
+          why: [
+            'A system only counts when it changes decisions. Paper and a separate budget per department leave the organisation as a whole with nothing.',
+          ],
+          simpler: [
+            'Someone who gets a driving licence by learning only the theory by heart holds a paper but cannot yet parallel park. A certificate without different decisions is the same: the proof exists, the skill does not.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'case',
+          title: 'The packaging group',
+          example: {
+            kind: 'faded',
+            text: 'A packaging group with four plants wants an ISO 55001 certificate within 12 months, “to show the bank”. Each plant manager decides on capex alone; maintenance budgets have been cut 10% a year for three years, and breakdowns are rising.\n\nIn two plants about 30% of the assets are missing from the asset register. There is no common criticality method; each plant ranks differently.',
+            ask: 'What do you advise the group board?',
+            reveal: 'A certificate in 12 months is possible on paper, but it would not change a single decision. Start with the substance: group objectives turned into a SAMP; one criticality method for all plants; complete asset registers for the critical assets first; one decision rule for replacements, based on risk in euros and life-cycle cost.\n\nPilot it in one plant, then roll out. Also test the budget cuts: what is the cost of unreliability now, compared with three years ago? Certification comes last, as a check that the system works.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A packaging group with four plants wants an ISO 55001 certificate within 12 months, “to show the bank”. Each plant manager decides his own capex; maintenance budgets have been cut 10% a year for three years, and breakdowns are rising.\n\nIn two plants about 30% of the assets are missing from the asset register. There is no common criticality method; each plant ranks differently.',
-        ask: 'What do you advise the group board?',
-        reveal: 'A certificate in 12 months is possible on paper, but it would not change a single decision. Start with the substance: group objectives turned into a SAMP; one criticality method for all plants; complete asset registers for the critical assets first; one decision rule for replacements, based on risk in euros and life-cycle cost.\n\nPilot it in one plant, then roll out. Also test the budget cuts: what is the cost of unreliability now, compared with three years ago? Certification comes last, as a check that the system works.',
-      },
       said: 'What engineers say: “We passed the audit. The binders are beautiful. Nobody has opened them since.”',
       recall: [
         {
           q: 'You see a SAMP sitting above the asset management plans for pumps and MV cables. What is that document for in the line of sight?',
           options: [
-            'It lists the spare parts for the asset classes',
-            'It works out the life cycle cost of replacements',
-            'It turns company objectives into plans per asset class',
-            'It is the list of the assets with their status',
+            'It lists the spares for the asset classes',
+            'It calculates the life-cycle costs of replacements',
+            'It is the list of assets with their status',
+            'It translates company objectives into plans per asset class',
           ],
-          answer: 'It turns company objectives into plans per asset class',
-          why: 'The SAMP is the bridge in the line of sight, from organisational objectives to the plans per asset class.',
+          answer: 'It translates company objectives into plans per asset class',
+          why: 'The SAMP is the bridge in the line of sight, from the organisation’s objectives to the plans per asset class.',
         },
         {
-          q: 'Which three things does dependability combine, in the classic definition of IEC 60300?',
+          q: 'Which three things does dependability combine in the classic definition of IEC 60300?',
           options: [
-            'Cost, quality and delivery time',
+            'Cost, quality and delivery time for the customer',
+            'Reliability, maintainability and supportability',
             'Safety, availability and cost',
             'Availability, performance and quality, as in OEE',
-            'Reliability, maintainability and supportability',
           ],
           answer: 'Reliability, maintainability and supportability',
-          why: 'Dependability is how often it fails, how easily it is repaired and whether spares, tools and people are there to repair it.',
+          why: 'Dependability is how often it fails, how easy it is to repair, and whether spares, tools and people are there to repair it.',
         },
         {
-          q: 'An audit samples 1,200 preventive tasks. 840 can be traced to a failure mode of a class A or B asset. What percentage has a clear line of sight?',
-          number: 70,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Divide the tasks that can be traced by all the tasks sampled, then multiply by 100.',
-          why: '840 ÷ 1,200 = 0.70, so 70%. The other 30% are candidates for review.',
-        },
-        {
-          q: 'A packaging group cut its maintenance budget by 10% a year for three years, while breakdowns are rising. Before deciding on the next budget, what is the best thing to check?',
+          q: 'An audit finds that a third of the preventive tasks in its sample cannot be traced to a failure mode. What is the best response?',
+          kind: 'best',
           options: [
-            'What the unreliability costs now, compared with three years ago',
-            'Which plant has the lowest maintenance cost per asset',
-            'Whether the plant managers stayed within their cut budgets',
-            'Whether the cuts will show up in the next ISO 55001 audit',
+            'Write a new procedure that explains why the tasks exist',
+            'Review those tasks: delete them or link them to a failure mode',
+            'Leave the tasks until the next ISO audit',
+            'Make the sample smaller so the result looks better',
           ],
-          answer: 'What the unreliability costs now, compared with three years ago',
-          why: 'A budget is judged on the cost of unreliability, not on maintenance cost alone. Comparing it with three years ago shows whether the cuts saved money or only moved the cost to breakdowns.',
+          answer: 'Review those tasks: delete them or link them to a failure mode',
+          close: 'Write a new procedure that explains why the tasks exist',
+          why: 'Tasks without a failure mode break the line of sight. A review removes work that does nothing or gives it a reason; a procedure about it leaves the tasks themselves unchanged.',
+        },
+        {
+          q: 'Finance, operations and maintenance each optimise their own budget. What does that mean for the organisation?',
+          options: [
+            'The organisation as a whole loses, because local optimising does not serve the company objectives',
+            'The budget is better controlled, so the decisions are too',
+            'Costs fall, because budgets are then tighter',
+            'Nothing, as long as the departments stay within budget',
+          ],
+          answer: 'The organisation as a whole loses, because local optimising does not serve the company objectives',
+          why: 'A department that optimises its own budget can push costs onto another. The decision has to serve the whole.',
+        },
+        {
+          q: 'Which standard holds the requirements for an asset management system that a company can be certified to?',
+          options: ['ISO 55000', 'ISO 55001', 'ISO 55002', 'NTA 8120'],
+          answer: 'ISO 55001',
+          why: 'ISO 55001 sets the requirements and is the standard for certification. ISO 55000 gives vocabulary and principles, ISO 55002 the guidance.',
+        },
+        {
+          q: 'Why are grid operators the textbook case of asset management, even for other organisations such as manufacturers?',
+          options: [
+            'They have few assets with short lives',
+            'They are the sole organisations that get an ISO 55001 certificate',
+            'They have many assets with long lives and a regulator watching',
+            'Their maintenance has nothing to do with company objectives',
+          ],
+          answer: 'They have many assets with long lives and a regulator watching',
+          why: 'Many assets, long lives and oversight call for a fixed decision system. Manufacturers can certify too.',
+        },
+        {
+          q: 'Put the chain of the line of sight in order, from top to bottom.',
+          kind: 'order',
+          items: ['Company objectives', 'Asset management objectives', 'Plans per asset class', 'Work orders'],
+          why: 'The line runs from the company’s objectives through the asset management objectives and the plans per class to the work orders.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it is.',
+          kind: 'match',
+          pairs: [
+            ['SAMP', 'Translates company objectives into asset management objectives and plans'],
+            ['ISO 55001', 'The standard with the requirements for an asset management system'],
+            ['Line of sight', 'The chain from company objectives down to work orders'],
+            ['NTA 8120', 'Dutch standard for asset management of energy grids'],
+          ],
+          why: 'Each term plays a different role: plan, requirement, coherence and a national standard for grids.',
         },
       ],
       situation: {

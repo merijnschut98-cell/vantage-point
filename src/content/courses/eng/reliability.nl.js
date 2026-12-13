@@ -1647,46 +1647,86 @@ export default {
           why: 'Een functie zegt wat de asset moet doen, voor wie, en volgens welke eis. Alleen met het getal kun je zien of hij werkt.',
         },
       ],
-      teach: [
-        'Betrouwbaarheidswerk begint bij wat de asset voor zijn gebruikers moet doen, niet bij de asset zelf. Een functie is een werkwoord, een object en een eis: “perslucht leveren van 6,5 tot 7 bar, tot 900 m³/h (kubieke meter per uur), aan de verpakkingshal.”\n\nDe hoofdfunctie (primary function) is de belangrijkste reden dat de asset bestaat. Zonder getal kun je niet zien of hij werkt; met een getal kan iedereen dat.',
-        'Nevenfuncties (secondary functions) zijn alles wat gebruikers verder verwachten. Insluiten: geen lekkage. Beveiligen: een overdrukventiel dat opengaat, een beveiliging die de motor stopt. Regelen, veiligheid, wettelijke grenzen voor geluid of uitstoot, zuinigheid.\n\nVeel storingen met grote gevolgen zijn storingen van nevenfuncties: een lekkende afdichting op een chemicaliënpomp, een overdrukventiel dat niet opengaat. Een goede analyse noemt ze allemaal, want elk kan eigen faalwijzen en een eigen taak hebben.',
-        'De prestatie-eis (performance standard) is het niveau dat de gebruikers nodig hebben, niet wat de machine kan. Wat hij kan, is zijn oorspronkelijke capaciteit (initial capability). Een pomp die 150 m³/h kan waar het proces 120 nodig heeft, heeft marge; onderhoud houdt de capaciteit boven de eis terwijl de pomp slijt.\n\nLigt de capaciteit vanaf dag één onder de eis, dan helpt geen enkel onderhoud. Dat is een ontwerp- of capaciteitsprobleem, en het een onderhoudsprobleem noemen kost geld.',
-        'Een functionele storing (functional failure) betekent dat de asset de eis niet meer haalt, ook als hij nog draait. Een pomp die draait maar 90 van de 120 m³/h levert, is gefaald. Spreek met de gebruikers af wat als gefaald telt; de productie beslist, niet onderhoud alleen.\n\nDe operationele context (operating context) verandert alles: dezelfde pomp alleen of met een reserve, dag en nacht of één dienst, op schoon water of slurry. Daarom gaat een onderhoudsplan kopiëren van een andere site zo vaak mis.',
-        'In de praktijk vinden teams eisen lastig en schrijven ze “naar behoefte”. Vraag het de operators: welk debiet, welke druk of kwaliteit heb je nodig, en wat gebeurt er daaronder?\n\nDe volgende les, over RCM, begint bij deze functies en storingen om de faalwijzen te vinden en taken te kiezen. De scherpe vraag hier: “Bij welk getal noemen we deze asset gefaald, en wie heeft dat afgesproken?”',
+      parts: [
+        {
+          id: 'functions',
+          title: 'Hoofd- en nevenfuncties',
+          teach: [
+            'Betrouwbaarheidswerk begint bij wat de asset voor zijn gebruikers moet doen, niet bij de asset zelf. Een functie is een werkwoord, een object en een eis: “perslucht leveren van 6,5 tot 7 bar, tot 900 m³/h (kubieke meter per uur), aan de verpakkingshal.”\n\nDe hoofdfunctie (primary function) is de belangrijkste reden dat de asset bestaat. Zonder getal kun je niet zien of hij werkt; met een getal kan iedereen dat.',
+            'Nevenfuncties (secondary functions) zijn alles wat gebruikers verder verwachten. Insluiten: geen lekkage. Beveiligen: een overdrukventiel dat opengaat, een beveiliging die de motor stopt. Regelen, veiligheid, wettelijke grenzen voor geluid of uitstoot, zuinigheid.\n\nVeel storingen met grote gevolgen zijn storingen van nevenfuncties: een lekkende afdichting op een chemicaliënpomp, een overdrukventiel dat niet opengaat. Een goede analyse noemt ze allemaal, want elk kan eigen faalwijzen en een eigen taak hebben.',
+          ],
+          why: [
+            'Een functie met een getal laat iedereen nagaan of de asset werkt. Zonder getal is falen een kwestie van mening, en kan niemand het onderhoud erop richten.',
+            'Een storing treft ook wat de asset insluit en beveiligt, niet alleen wat hij produceert. Daarom hoort elke nevenfunctie in de lijst, met eigen faalwijzen en een eigen taak.',
+          ],
+          simpler: [
+            'Bestel je bij de pizzeria alleen “iets lekkers”, dan kan niemand zeggen of de bestelling klopt. Noem je de soort, de grootte en het tijdstip, dan kan iedereen nagaan of het gelukt is. Een functie met een getal werkt zo.',
+            'Een paraplu is er om je droog te houden. Toch verwacht je ook dat de naden niet lekken en dat de stang niet doorbuigt in de wind. Die extra verwachtingen zijn de nevenfuncties, en een paraplu die ze mist, geldt voor jou als stuk.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'standard',
+          title: 'De prestatie-eis',
+          teach: [
+            'De prestatie-eis (performance standard) is het niveau dat de gebruikers nodig hebben, niet wat de machine kan. Wat hij kan, is zijn oorspronkelijke capaciteit (initial capability). Een pomp die 150 m³/h kan waar het proces 120 nodig heeft, heeft marge; onderhoud houdt de capaciteit boven de eis terwijl de pomp slijt.\n\nLigt de capaciteit vanaf dag één onder de eis, dan helpt geen enkel onderhoud. Dat is een ontwerp- of capaciteitsprobleem, en het een onderhoudsprobleem noemen kost geld.',
+          ],
+          why: [
+            'Onderhoud kan slijtage opvangen, maar een te kleine capaciteit niet goedmaken. Daarom moet je eerst weten of de machine de eis ooit kon halen.',
+          ],
+          simpler: [
+            'Een trui breien die op de eerste dag al te kort is, los je niet op met wassen of strijken. Daarvoor moet je opnieuw beginnen met een grotere maat. De lengte die de drager nodig heeft, telt, niet de wol die in huis lag.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'failure',
+          title: 'De functionele storing',
+          teach: [
+            'Een functionele storing (functional failure) betekent dat de asset de eis niet meer haalt, ook als hij nog draait. Een pomp die draait maar 90 van de 120 m³/h levert, is gefaald. Spreek met de gebruikers af wat als gefaald telt; de productie beslist, niet onderhoud alleen.',
+          ],
+          why: [
+            'Falen meet je aan de eis van de gebruikers, niet aan of de machine draait. Wie bepaalt wanneer de eis niet meer gehaald wordt, bepaalt wat als storing telt, en dat zijn de gebruikers.',
+          ],
+          simpler: [
+            'Een zaklamp die nog brandt maar zo zwak schijnt dat je het pad niet ziet, doet zijn werk niet meer. Wat als te zwak telt, bepaalt degene die ermee loopt, niet degene die de batterijen koopt.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'context',
+          title: 'Context en praktijk',
+          teach: [
+            'De operationele context (operating context) verandert alles: dezelfde pomp alleen of met een reserve, dag en nacht of één dienst, op schoon water of slurry. Daarom gaat een onderhoudsplan kopiëren van een andere site zo vaak mis.',
+            'In de praktijk vinden teams eisen lastig en schrijven ze “naar behoefte”. Vraag het de operators: welk debiet, welke druk of kwaliteit heb je nodig, en wat gebeurt er daaronder?\n\nVanuit de functies en functionele storingen zoek je daarna de faalwijzen en kies je taken. De scherpe vraag hier: “Bij welk getal noemen we deze asset gefaald, en wie heeft dat afgesproken?”',
+          ],
+          why: [
+            'Slijtage en gevolgen hangen af van hoe en waar de asset draait. Een plan dat voor de ene situatie klopt, kan voor een andere de verkeerde taken bevatten.',
+            'Operators weten wat er onder de grens gebeurt. Vraag je naar een getal en naar het gevolg eronder, dan krijg je een eis die je kunt toetsen.',
+          ],
+          simpler: [
+            'Dezelfde regenjas is prima voor een wandeling door de stad en te dun voor een nacht op de hei. Wat de omgeving vraagt, bepaalt of de jas goed genoeg is. Neem dus geen uitrusting over zonder te kijken waar die voor bedoeld was.',
+            'Wie voor een verhuizing om “voldoende dozen” vraagt, krijgt te weinig of te veel. Vraag je hoeveel boeken er in de kamer staan en wat er gebeurt als de dozen op zijn, dan krijg je een getal waar iemand mee kan werken.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'case',
+          title: 'De persluchtinstallatie',
+          example: {
+            kind: 'worked',
+            text: 'De machines van een voedingsmiddelenfabriek hebben minstens 6,5 bar nodig om te draaien. De compressor levert 7,5 bar aan zijn uitgang; droger, filters en leidingen verliezen onderweg 0,6 bar. De verste machine ziet dus 6,9 bar: een marge van 0,4 bar.\n\nHet team schrijft de hoofdfunctie: “Minstens 6,5 bar leveren bij de verste machine, tot 900 m³/h.” Raakt een filter verstopt en komt er 0,5 bar verlies bij, dan ziet de machine nog 6,4 bar: een functionele storing, terwijl de compressor gewoon draait. Filterverstopping wordt dus een faalwijze, met een drukverschilmeter over het filter als controle.\n\nNevenfuncties: insluiten (lekkage), droge lucht leveren (een dauwpunt afgesproken met kwaliteit), beveiligen (overdrukventiel).',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'De machines van een voedingsmiddelenfabriek hebben minstens 6,5 bar nodig om te draaien. De compressor levert 7,5 bar aan zijn uitgang; droger, filters en leidingen verliezen onderweg 0,6 bar. De verste machine ziet dus 7,5 − 0,6 = 6,9 bar: een marge van 0,4 bar.\n\nHet team schrijft de hoofdfunctie: “Minstens 6,5 bar leveren bij de verste machine, tot 900 m³/h.” Raakt een filter verstopt en komt er 0,5 bar verlies bij, dan ziet de machine 7,5 − 0,6 − 0,5 = 6,4 bar: een functionele storing, terwijl de compressor gewoon draait. Filterverstopping wordt dus een faalwijze, met een drukverschilmeter over het filter als controle.\n\nNevenfuncties: insluiten (lekkage), droge lucht leveren (een dauwpunt afgesproken met kwaliteit), beveiligen (overdrukventiel).',
-      },
       said: 'Wat engineers zeggen: “De compressor is prima, hij draait. — Ja, maar de machines hebben zesenhalve bar nodig en ze krijgen er zes. Dat is een storing.”',
       recall: [
         {
-          q: 'Een nieuwe pomp kan op zijn best 100 m³/h leveren, terwijl het proces 120 m³/h nodig heeft. Wat voor probleem is dat?',
-          options: [
-            'Een onderhoudsprobleem: de pomp vaker inspecteren',
-            'Een onderhoudsprobleem: een betere smeerroute',
-            'Een ontwerp- of capaciteitsprobleem: er is een grotere pomp nodig',
-            'Een bedieningsprobleem: de pomp langer laten draaien per dienst',
-          ],
-          answer: 'Een ontwerp- of capaciteitsprobleem: er is een grotere pomp nodig',
-          why: 'Ligt de capaciteit vanaf dag één onder de prestatie-eis, dan kan geen onderhoud dat oplossen. Onderhoud houdt de capaciteit alleen boven de eis terwijl de pomp slijt; dit is een ontwerp- of capaciteitsprobleem.',
-        },
-        {
-          q: 'Een pomp draait nog, maar levert 90 m³/h waar de gebruikers 120 m³/h nodig hebben. Wat is dit?',
-          options: [
-            'Geen storing, want de pomp draait nog gewoon',
-            'Een functionele storing: hij haalt de eis van de gebruikers niet',
-            'Een verborgen storing die nog geen operator zag',
-            'Een storing van een nevenfunctie, niet van de hoofdfunctie',
-          ],
-          answer: 'Een functionele storing: hij haalt de eis van de gebruikers niet',
-          why: 'Falen wordt gemeten tegen de eis van de gebruikers, niet tegen “hij draait”. Gedeeltelijk functieverlies telt mee.',
-        },
-        {
           q: 'Welke van deze is een nevenfunctie van een pomp die zuur verpompt?',
           options: [
-            'Geen zuur laten lekken',
             'Zuur verpompen naar de reactor, 40 m³/h',
+            'Geen zuur laten lekken',
             'Dag en nacht draaien in drie diensten',
             'Een reservepomp hebben die de pomp overneemt',
           ],
@@ -1694,12 +1734,62 @@ export default {
           why: 'De vloeistof insluiten is een nevenfunctie; 40 m³/h naar de reactor verpompen is de hoofdfunctie. Verlies van insluiting kan zwaarder wegen dan verlies van debiet.',
         },
         {
-          q: 'Een compressor levert 7,4 bar aan zijn uitgang. De droger verliest 0,3 bar, de filters 0,4 bar en de leidingen 0,3 bar. Welke druk komt er bij de machine aan, in bar?',
-          number: 6.4,
-          tolerance: 0.05,
-          unit: 'bar',
-          hint: 'Begin bij de uitgangsdruk en trek elk verlies onderweg ervan af.',
-          why: '7,4 − 0,3 − 0,4 − 0,3 = 6,4 bar, onder een eis van 6,5 bar: een functionele storing.',
+          q: 'Een nieuwe pomp kan op zijn best 100 m³/h leveren, terwijl het proces 120 m³/h nodig heeft. Wat voor probleem is dat?',
+          options: [
+            'Een onderhoudsprobleem: de pomp vaker inspecteren',
+            'Een ontwerp- of capaciteitsprobleem: er is een grotere pomp nodig',
+            'Een onderhoudsprobleem: een betere smeerroute',
+            'Een bedieningsprobleem: de pomp langer laten draaien per dienst',
+          ],
+          answer: 'Een ontwerp- of capaciteitsprobleem: er is een grotere pomp nodig',
+          why: 'Ligt de capaciteit vanaf dag één onder de prestatie-eis, dan kan geen onderhoud dat oplossen. Onderhoud houdt de capaciteit alleen boven de eis terwijl de pomp slijt.',
+        },
+        {
+          q: 'Een pomp draait nog, maar levert 90 m³/h waar de gebruikers 120 m³/h nodig hebben. Wat is dit?',
+          options: [
+            'Geen storing, want de pomp draait nog gewoon',
+            'Een verborgen storing die nog geen operator zag',
+            'Een storing van een nevenfunctie, niet van de hoofdfunctie',
+            'Een functionele storing: de pomp haalt de eis van de gebruikers niet',
+          ],
+          answer: 'Een functionele storing: de pomp haalt de eis van de gebruikers niet',
+          why: 'Falen wordt gemeten tegen de eis van de gebruikers, niet tegen “hij draait”. Gedeeltelijk functieverlies telt mee.',
+        },
+        {
+          q: 'Welke van deze horen bij de operationele context van een pomp? Selecteer alles wat past.',
+          kind: 'all',
+          options: [
+            'De aanschafprijs van de pomp',
+            'Zonder of met een reservepomp draaien',
+            'Dag en nacht of in één dienst draaien',
+            'Op schoon water of op slurry draaien',
+          ],
+          answers: ['Zonder of met een reservepomp draaien', 'Dag en nacht of in één dienst draaien', 'Op schoon water of op slurry draaien'],
+          why: 'De context is de omstandigheid waarin de pomp werkt: reserve of niet, draaiuren en medium. De aanschafprijs verandert niet wat een storing betekent.',
+        },
+        {
+          q: 'Een persluchtinstallatie levert druk en debiet nog netjes. Welke storing ziet een team over het hoofd dat alleen naar de hoofdfunctie kijkt?',
+          options: [
+            'Een compressor die stilvalt',
+            'Een drukval over de leidingen',
+            'Een overdrukventiel dat niet meer opent',
+            'Een filter dat langzaam verstopt raakt',
+          ],
+          answer: 'Een overdrukventiel dat niet meer opent',
+          why: 'Een ventiel dat niet opent, is een storing van een nevenfunctie: beveiligen. Druk en debiet laten dat niet zien tot het misgaat.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Hoofdfunctie', 'De belangrijkste reden dat de asset bestaat'],
+            ['Nevenfunctie', 'Wat gebruikers verder verwachten, zoals insluiten'],
+            ['Prestatie-eis', 'Het niveau dat de gebruikers nodig hebben'],
+            ['Oorspronkelijke capaciteit', 'Wat een nieuwe asset kan leveren'],
+          ],
+          why: 'De eis komt van de gebruikers, de capaciteit van de machine; de functies zeggen waarvoor beide gelden.',
         },
       ],
       situation: {
@@ -1757,17 +1847,93 @@ export default {
           why: 'RCM begint bij de functie en de prestatie-eis, want falen betekent: niet meer aan die eis voldoen. De handleiding van de OEM (de oorspronkelijke fabrikant) en het PM-plan (preventief onderhoud) komen later.',
         },
       ],
-      teach: [
-        'Reliability-centred maintenance (RCM) is een methode om te bepalen welk onderhoud elke asset echt nodig heeft. Ze groeide uit de onderhoudsplanning van luchtvaartmaatschappijen in de jaren 60 en 70; de norm SAE JA1011 (1999) legt vast wat RCM mag heten.\n\nPer asset stel je zeven vragen: wat zijn de functies en prestatie-eisen; hoe kan hij daarin tekortschieten; wat veroorzaakt elke storing; wat gebeurt er dan; waarom doet dat ertoe; welke taak kan het voorspellen of voorkomen; en wat als er geen goede taak is?',
-        'Begin bij de functie, met een getal. “120 m³/h (kubieke meter per uur) verpompen bij 4 bar naar tank T2” is een functie; “water pompen” niet. Een pomp die nog draait maar 90 m³/h haalt, heeft een functionele storing: hij haalt de eis niet die zijn gebruikers nodig hebben.\n\nElke faalwijze moet specifiek zijn: “lager loopt vast door gebrek aan vet”, niet “pomp kapot”. Een faalwijze die zo vaag is, kun je niet aan een taak koppelen.',
-        'De gevolgen bepalen de keuze. Zoek eerst naar een verborgen storing: een storing die niemand merkt in normaal bedrijf, tot de beveiliging nodig is, zoals een reservepomp die niet start of een overdrukventiel (dat opengaat om te hoge druk af te laten) dat vastzit.\n\nDaarna komen veiligheid en milieu, dan operationele gevolgen (productieverlies) en niet-operationele (alleen reparatiekosten). Een verborgen storing vraagt een failure-finding-taak: test het apparaat op een vast interval om te ontdekken of het nog werkt.',
-        'Een taak moet technisch kunnen en de moeite waard zijn. Een conditiegestuurde taak, zoals trillings- of olieanalyse, vraagt een P-F-interval: de tijd tussen het eerste meetbare signaal (P, potential failure) en de storing zelf (F). Een gangbare vuistregel is inspecteren op de helft van het P-F-interval.\n\nGepland vervangen werkt alleen bij een duidelijke slijtageleeftijd. Werkt niets: laten draaien tot storing (run to failure), of herontwerpen; in klassieke RCM (Moubray) is herontwerp verplicht als veiligheid op het spel staat.',
-        'Voor het testinterval geeft Moubray een formule voor één beveiliging die willekeurig uitvalt: interval = 2 × MTBF (mean time between failures, gemiddelde tijd tussen storingen) × geaccepteerde onbeschikbaarheid, het deel van de tijd dat je accepteert dat hij niet werkt. Het is een benadering, omstreden bij systemen met een reserve.\n\nDe vraag die een zwak preventief-onderhoudsplan (PM-plan) blootlegt: “Welke faalwijze pakt deze taak aan?” Veel plannen kopiëren de handleiding van de fabrikant (OEM). Volledige RCM kost veel workshoptijd, dus de meeste sites doen het alleen voor kritieke assets.',
+      parts: [
+        {
+          id: 'seven',
+          title: 'Zeven vragen per asset',
+          teach: [
+            'Reliability-centred maintenance (RCM) is een methode om te bepalen welk onderhoud elke asset echt nodig heeft. Ze groeide uit de onderhoudsplanning van luchtvaartmaatschappijen in de jaren 60 en 70; de norm SAE JA1011 (1999) legt vast wat RCM mag heten.\n\nPer asset stel je zeven vragen: wat zijn de functies en prestatie-eisen; hoe kan hij daarin tekortschieten; wat veroorzaakt elke storing; wat gebeurt er dan; waarom doet dat ertoe; welke taak kan het voorspellen of voorkomen; en wat als er geen goede taak is?',
+          ],
+          why: [
+            'De vragen lopen van wat de asset moet doen naar wat je eraan doet, in een vaste volgorde. Zo kies je een taak pas als je weet wat faalt en wat het kost.',
+          ],
+          simpler: [
+            'Een piloot loopt voor de vlucht dezelfde vragen langs: wat moet het toestel doen, wat kan uitvallen, waardoor, wat gebeurt er dan en wat doe ik eraan. Pas als die antwoorden er zijn, kiest hij een maatregel.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'start',
+          title: 'Begin bij de functie',
+          teach: [
+            'Begin bij de functie, met een getal. “120 m³/h (kubieke meter per uur) verpompen bij 4 bar naar tank T2” is een functie; “water pompen” niet. Een pomp die nog draait maar 90 m³/h haalt, heeft een functionele storing: hij haalt de eis niet die zijn gebruikers nodig hebben.\n\nElke faalwijze moet specifiek zijn: “lager loopt vast door gebrek aan vet”, niet “pomp kapot”. Een faalwijze die zo vaag is, kun je niet aan een taak koppelen.',
+          ],
+          why: [
+            'Een taak past bij een oorzaak, niet bij een algemeen gevoel dat iets kapot is. Pas als je weet wat er precies faalt en waardoor, kun je een taak kiezen die dat tegenhoudt.',
+          ],
+          simpler: [
+            'Een routeplanner die zegt “ergens rechts” helpt niet. “Bij de rotonde met de fontein rechtaf” wel. Zo geeft een precieze faalwijze houvast om een taak te kiezen, en een vage melding niet.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'hidden',
+          title: 'Gevolgen en verborgen storingen',
+          teach: [
+            'De gevolgen bepalen de keuze. Zoek eerst naar een verborgen storing: een storing die niemand merkt in normaal bedrijf, tot de beveiliging nodig is, zoals een reservepomp die niet start of een overdrukventiel (dat opengaat om te hoge druk af te laten) dat vastzit.\n\nDaarna komen veiligheid en milieu, dan operationele gevolgen (productieverlies) en niet-operationele (alleen reparatiekosten). Een verborgen storing vraagt een failure-finding-taak: test het apparaat op een vast interval om te ontdekken of het nog werkt.',
+          ],
+          why: [
+            'Een verborgen storing laat geen signaal na tot de beveiliging nodig is. Alleen een test op een vast interval laat zien of ze nog werkt voordat het ernstig wordt.',
+          ],
+          simpler: [
+            'Een brandblusser hangt jaren aan de muur zonder dat iemand merkt dat de druk eruit lekt. Pas als het brandt, blijkt het. Daarom loop je een rondje en kijk je of de wijzer nog in het groene vak staat.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'task',
+          title: 'Kiezen en laten draaien',
+          teach: [
+            'Een taak moet technisch kunnen en de moeite waard zijn. Een conditiegestuurde taak, zoals trillings- of olieanalyse, vraagt een P-F-interval: de tijd tussen het eerste meetbare signaal (P, potential failure) en de storing zelf (F). Een gangbare vuistregel is inspecteren op de helft van het P-F-interval.',
+            'Gepland vervangen werkt alleen bij een duidelijke slijtageleeftijd. Werkt niets: laten draaien tot storing (run to failure), of herontwerpen; in klassieke RCM (Moubray) is herontwerp verplicht als veiligheid op het spel staat.',
+          ],
+          why: [
+            'Een waarschuwing helpt alleen als je er tijd voor hebt om te reageren. Meet je binnen het P-F-interval vaak genoeg, dan zie je het signaal voordat de storing komt.',
+            'Een taak die niets voorkomt of te veel kost, is geen goede taak. Zonder goede taak kies je op gevolg: laten draaien als het alleen geld kost, herontwerpen als het gevaarlijk wordt.',
+          ],
+          simpler: [
+            'Een kaars gaat sputteren voordat de vlam uitgaat. Kijk je regelmatig, dan zie je het sputteren nog op tijd om een nieuwe kaars klaar te zetten. Kijk je te zelden, dan merk je het pas als het donker is.',
+            'Een wegwerpaansteker vervang je niet op een vast moment; je gebruikt hem tot hij leeg is en pakt dan een nieuwe, want leeg is niet gevaarlijk. Is leeg wel gevaarlijk, dan moet je de situatie anders inrichten.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'interval',
+          title: 'Het testinterval',
+          teach: [
+            'Voor het testinterval geeft Moubray een formule voor één beveiliging die willekeurig uitvalt: interval = 2 × MTBF (mean time between failures, gemiddelde tijd tussen storingen) × geaccepteerde onbeschikbaarheid, het deel van de tijd dat je accepteert dat hij niet werkt. Het is een benadering, omstreden bij systemen met een reserve.',
+            'De vraag die een zwak preventief-onderhoudsplan (PM-plan) blootlegt: “Welke faalwijze pakt deze taak aan?” Veel plannen kopiëren de handleiding van de fabrikant (OEM). Volledige RCM kost veel workshoptijd, dus de meeste sites doen het alleen voor kritieke assets.',
+          ],
+          why: [
+            'Hoe zeldzamer de beveiliging uitvalt en hoe meer onbeschikbaarheid je accepteert, hoe langer je kunt wachten met testen. De formule zet die twee naast elkaar.',
+            'Een taak zonder faalwijze is een gewoonte, geen onderhoud. Elke taak moet iets tegenhouden, en volledige RCM loont vooral waar de gevolgen groot zijn.',
+          ],
+          simpler: [
+            'Een schilderij hangt aan een haak. Hoe zeldzamer de haak loskomt en hoe meer risico je durft te nemen, hoe minder vaak je hoeft te kijken of hij nog vastzit.',
+            'In een agenda vol vaste klusjes vraag je bij elk klusje wat het voorkomt. Klusjes die niets voorkomen, schrap je, zodat er tijd overblijft voor de klusjes die dat wel doen.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'case',
+          title: 'Het koelwatersysteem',
+          example: {
+            kind: 'worked',
+            text: 'Een RCM-workshop over het koelwatersysteem van een chemische fabriek. Pomp A draait; reservepomp B start automatisch als de druk zakt. In het PM-plan staat een maandelijkse visuele inspectie van pomp B: “geen lekkage, geen geluid, ziet er goed uit”. In acht jaar heeft niemand getest of pomp B echt start.\n\nDe begeleider laat het team pomp B niet als afgedekt afvinken. Dat hij niet start, is een verborgen storing: in normaal bedrijf merkt niemand het, en je komt erachter op de dag dat pomp A tript (uitvalt op een storing). Een visuele check ziet lekkage, niet of de drukschakelaar, de besturing en de motor de pomp laten starten.\n\nHet team schrijft een failure-finding-taak: de druk laten zakken en controleren of pomp B start en levert. De MTBF van pomp B is zo’n 15 jaar en de fabriek accepteert 1% onbeschikbaarheid; de formule geeft ongeveer 0,3 jaar, dus een test elke drie à vier maanden. Daarna stellen ze dezelfde vraag over elke beveiliging in het systeem.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een RCM-workshop over het koelwatersysteem van een chemische fabriek. Pomp A draait; reservepomp B start automatisch als de druk zakt. In het PM-plan staat een maandelijkse visuele inspectie van pomp B: “geen lekkage, geen geluid, ziet er goed uit”. In acht jaar heeft niemand getest of pomp B echt start.\n\nDe begeleider laat het team pomp B niet als afgedekt afvinken. Dat hij niet start, is een verborgen storing: in normaal bedrijf merkt niemand het, en je komt erachter op de dag dat pomp A tript (uitvalt op een storing). Een visuele check ziet lekkage, niet of de drukschakelaar, de besturing en de motor de pomp laten starten.\n\nHet team schrijft een failure-finding-taak: de druk laten zakken en controleren of pomp B start en levert. De MTBF van pomp B is zo’n 15 jaar en de fabriek accepteert 1% onbeschikbaarheid: interval = 2 × 15 × 0,01 = 0,3 jaar, ongeveer elke drie à vier maanden. Daarna stellen ze dezelfde vraag over elke beveiliging in het systeem.',
-      },
       said: 'Wat engineers zeggen: “Dat is een verborgen storing. Dat de reservepomp niet start, merk je pas op de dag dat je hem nodig hebt.”',
       recall: [
         {
@@ -1793,31 +1959,59 @@ export default {
           q: 'Een overdrukventiel heeft nog nooit hoeven openen. Welk soort taak past erbij in RCM?',
           options: [
             'Een failure-finding-test op interval',
-            'Laten draaien tot hij faalt, dan vervangen',
+            'Laten draaien tot het ventiel faalt, dan vervangen',
             'Een maandelijkse visuele inspectie door een monteur',
             'Trillingsmeting in een maandelijkse ronde',
           ],
           answer: 'Een failure-finding-test op interval',
-          why: 'Zijn storing is verborgen; alleen een test laat zien of hij werkt als het moet.',
+          why: 'Zijn storing is verborgen; alleen een test laat zien of het ventiel werkt als het moet.',
         },
         {
-          q: 'Een reservepomp heeft een MTBF (gemiddelde tijd tussen storingen) van 10 jaar. De fabriek accepteert 2% onbeschikbaarheid: de pomp mag 2% van de tijd niet kunnen starten. Met interval = 2 × MTBF × geaccepteerde onbeschikbaarheid: hoe vaak test je hem, in maanden?',
-          number: 4.8,
-          tolerance: 0.3,
-          unit: 'maanden',
-          hint: 'Vermenigvuldig 2 met de MTBF in jaren en met de onbeschikbaarheid als breuk, en reken jaren om naar maanden.',
-          why: '2 × 10 jaar × 0,02 = 0,4 jaar, en 0,4 × 12 = 4,8 maanden.',
+          q: 'Een reservepomp heeft een MTBF van 10 jaar en de fabriek accepteert 2% onbeschikbaarheid. Wat gebeurt er met het testinterval als de fabriek 4% onbeschikbaarheid accepteert?',
+          options: [
+            'Het interval blijft gelijk, want de MTBF verandert niet',
+            'Het interval wordt twee keer zo kort',
+            'Het interval wordt twee keer zo lang',
+            'Het interval wordt tien keer zo lang',
+          ],
+          answer: 'Het interval wordt twee keer zo lang',
+          why: 'Het interval volgt uit 2 × MTBF × onbeschikbaarheid, dus het groeit evenredig mee: tweemaal zoveel onbeschikbaarheid geeft tweemaal zo lange tussenpozen.',
         },
         {
           q: 'Een storing heeft alleen reparatiekosten als gevolg, en geen conditie- of tijdgestuurde taak loont. Wat zegt RCM?',
           options: [
-            'Herontwerp de asset',
-            'Laten draaien tot hij faalt',
+            'De asset direct vervangen door een duurder type',
+            'Laten draaien tot de asset faalt',
             'Toch wekelijks inspecteren, voor de zekerheid',
             'Het onderdeel jaarlijks vervangen',
           ],
-          answer: 'Laten draaien tot hij faalt',
-          why: 'Als geen taak loont en het gevolg alleen kosten zijn, is laten draaien tot hij faalt (run to failure) een geldige keuze.',
+          answer: 'Laten draaien tot de asset faalt',
+          why: 'Als geen taak loont en het gevolg alleen kosten zijn, is laten draaien tot storing (run to failure) een geldige keuze.',
+        },
+        {
+          q: 'Welke van deze zijn een van de zeven vragen van RCM? Selecteer alles wat past.',
+          kind: 'all',
+          options: [
+            'Wie kocht de asset in?',
+            'Hoe kan de asset tekortschieten in zijn functie?',
+            'Wat gebeurt er als dat gebeurt?',
+            'Welke taak kan het voorspellen of voorkomen?',
+          ],
+          answers: ['Hoe kan de asset tekortschieten in zijn functie?', 'Wat gebeurt er als dat gebeurt?', 'Welke taak kan het voorspellen of voorkomen?'],
+          why: 'RCM vraagt naar functie, faalwijze, oorzaak, effect, gevolg, taak en wat als er geen taak is. Wie de asset kocht, hoort daar niet bij.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke taak aan de situatie waarvoor ze bedoeld is.',
+          kind: 'match',
+          pairs: [
+            ['Failure-finding-test', 'Een reservepomp die nooit hoeft te draaien'],
+            ['Trillingsmeting', 'Lagerschade die weken van tevoren zichtbaar wordt'],
+            ['Laten draaien tot storing', 'Een storing met alleen reparatiekosten'],
+            ['Herontwerp', 'Een veiligheidsrisico waar geen taak voor loont'],
+          ],
+          why: 'Elke taak past bij een ander gevolg: verborgen, voorspelbaar, goedkoop of gevaarlijk.',
         },
       ],
       situation: {
@@ -1871,23 +2065,93 @@ export default {
           why: 'De meeste programma’s sterven in de reactieve val: geen tijd om te voorkomen, want iedereen is aan het repareren.',
         },
       ],
-      teach: [
-        'Een betrouwbaarheidsprogramma is een kringloop: storingsdata vastleggen, de slechtste assets analyseren, de onderhoudsstrategie of het ontwerp aanpassen, en het effect meten.\n\nDe data beginnen meestal in de werkorders in het CMMS, de onderhoudssoftware: asset, faalwijze, oorzaak, stilstand. Op de meeste sites staat er “defect” en “gerepareerd”. Breng eerst de storingscodes op orde, en houd de codelijst zo kort, een stuk of twaalf tot twintig, dat monteurs hem echt gebruiken. De module Onderhoud behandelt TPM, werkvoorbereiding en onderhouds-KPI’s.',
-        'Rollen doen ertoe. Een reliability engineer analyseert en past de strategie aan; een werkvoorbereider (planner) maakt klussen klaar, met onderdelen, gereedschap en vergunningen, zodat monteurs hun tijd aan het werk zelf besteden; chefs sturen de planning; operators doen basisverzorging en melden vroege signalen.\n\nWordt de reliability engineer bij elke storing de vloer op getrokken, dan sterft het programma. Wrench time, het deel van een dienst dat echt aan handwerk opgaat, is in reactieve fabrieken vaak maar 25 tot 35%: een vuistregel uit planningshandboeken zoals dat van Palmer.',
-        'Quick wins bouwen draagvlak. Ten eerste een bad-actorlijst: een bad actor is een van de weinige assets die de meeste stilstand of kosten veroorzaken, dus zet de slechtste tien op een rij.\n\nTen tweede elke herhaalstoring: zelfde asset, zelfde faalwijze, drie keer of vaker in een jaar. Elk is een grondoorzaakanalyse (root-cause analysis) waard, een gestructureerde zoektocht naar de echte oorzaak, bijvoorbeeld door vijf keer “waarom” te vragen. Herhalingen vind je goedkoop in de data, en ze laten zien waar de vorige fix faalde.',
-        'Ten derde smering. Verkeerd vet, te veel of te weinig: SKF, de lagerfabrikant, wijt zo’n derde van de voortijdige lageruitval aan slechte smering.\n\nTen vierde PM-optimalisatie: schrap taken voor preventief onderhoud die geen faalwijze aanpakken, en zet die uren in op taken die dat wel doen. Laat binnen drie maanden geld zien. Sceptici op de vloer hebben programma’s zien komen en gaan; een opgeloste bad actor overtuigt ze meer dan een slide.',
-        'Meet beide soorten resultaat. Een voorlopende indicator (leading indicator) laat zien dat het werk verandert voordat de resultaten dat doen: PM-compliance (geplande preventieve taken op tijd gedaan), het aandeel gepland werk, de backlog (werkvoorraad) in weken. Een achterlopende indicator (lagging) toont de uitkomst: MTBF (gemiddelde tijd tussen storingen), stilstand, kosten.\n\nReactieve sites plannen vaak minder dan de helft van hun werk; sterke sites het meeste (grove benchmark). De vraag die een vastlopend programma blootlegt: “Wie heeft hier elke week beschermde tijd voor, en wat leerden de laatste drie herhaalstoringen ons?”',
+      parts: [
+        {
+          id: 'cycle',
+          title: 'De kringloop en de data',
+          teach: [
+            'Een betrouwbaarheidsprogramma is een kringloop: storingsdata vastleggen, de slechtste assets analyseren, de onderhoudsstrategie of het ontwerp aanpassen, en het effect meten.\n\nDe data beginnen meestal in de werkorders in het CMMS, de onderhoudssoftware: asset, faalwijze, oorzaak, stilstand. Op de meeste sites staat er “defect” en “gerepareerd”. Breng eerst de storingscodes op orde, en houd de codelijst zo kort, een stuk of twaalf tot twintig, dat monteurs hem echt gebruiken.',
+          ],
+          why: [
+            'Zonder bruikbare data weet je niet welke assets de slechtste zijn, en zonder meting weet je niet of een aanpassing werkte. Pas dan sluit de kringloop.',
+          ],
+          simpler: [
+            'Wie een lastig muziekstuk instudeert, neemt zichzelf op, luistert waar het hapert, past de vingerzetting aan en neemt opnieuw op om te horen of het beter klinkt. Zo’n kringloop werkt alleen als de opname er echt is.',
+          ],
+          ask: ['r1', 'r5'],
+        },
+        {
+          id: 'roles',
+          title: 'Rollen en wrench time',
+          teach: [
+            'Rollen doen ertoe. Een reliability engineer analyseert en past de strategie aan; een werkvoorbereider (planner) maakt klussen klaar, met onderdelen, gereedschap en vergunningen, zodat monteurs hun tijd aan het werk zelf besteden; chefs sturen de planning; operators doen basisverzorging en melden vroege signalen.\n\nWordt de reliability engineer bij elke storing de vloer op getrokken, dan sterft het programma. Wrench time, het deel van een dienst dat echt aan handwerk opgaat, is in reactieve fabrieken vaak maar 25 tot 35%: een vuistregel uit planningshandboeken.',
+          ],
+          why: [
+            'Wie analyseert, moet daar tijd voor houden, en wie repareert, moet niet naar onderdelen hoeven zoeken. Rollen scheiden beschermt allebei het werk dat het programma nodig heeft.',
+          ],
+          simpler: [
+            'In een koor zingt iedereen, maar moet de dirigent steeds zelf bijspringen als iemand de toon mist, dan komt die niet meer aan dirigeren toe. Rollen werken alleen als ieder bij de eigen taak blijft.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'wins',
+          title: 'Bad actors en herhaalstoringen',
+          teach: [
+            'Quick wins bouwen draagvlak. Ten eerste een bad-actorlijst: een bad actor is een van de weinige assets die de meeste stilstand of kosten veroorzaken, dus zet de slechtste tien op een rij.\n\nTen tweede elke herhaalstoring: zelfde asset, zelfde faalwijze, drie keer of vaker in een jaar. Elk is een grondoorzaakanalyse (root-cause analysis) waard, een gestructureerde zoektocht naar de echte oorzaak, bijvoorbeeld door vijf keer “waarom” te vragen. Herhalingen vind je goedkoop in de data, en ze laten zien waar de vorige fix faalde.',
+          ],
+          why: [
+            'Een klein deel van de assets veroorzaakt het grootste deel van het verlies, dus de eerste winst zit daar. Een herhaling betekent dat de oorzaak nog niet is weggenomen.',
+          ],
+          simpler: [
+            'Bij een verhuurbedrijf voor steigers komen klachten binnen. Pak je de paar typen met de meeste klachten eerst aan, dan verdwijnt het grootste deel snel. En komt dezelfde klacht terug, dan was de eerste oplossing niet de echte.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'lube',
+          title: 'Smering en PM-optimalisatie',
+          teach: [
+            'Ten derde smering. Verkeerd vet, te veel of te weinig: SKF, de lagerfabrikant, wijt zo’n derde van de voortijdige lageruitval aan slechte smering.\n\nTen vierde PM-optimalisatie: schrap taken voor preventief onderhoud die geen faalwijze aanpakken, en zet die uren in op taken die dat wel doen. Laat binnen drie maanden geld zien. Sceptici op de vloer hebben programma’s zien komen en gaan; een opgeloste bad actor overtuigt ze meer dan een slide.',
+          ],
+          why: [
+            'Een lager heeft het juiste smeermiddel in de juiste hoeveelheid nodig, anders slijt het snel. Taken die niets voorkomen, nemen tijd weg van taken die dat wel doen.',
+          ],
+          simpler: [
+            'Een hekscharnier dat droog draait, begint te piepen en slijt snel; te veel vet trekt juist zand aan. Het juiste smeermiddel in de juiste hoeveelheid voorkomt veel schade. Klussen die niets voorkomen, schrap je.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'measure',
+          title: 'Voorlopend en achterlopend',
+          teach: [
+            'Meet beide soorten resultaat. Een voorlopende indicator (leading indicator) laat zien dat het werk verandert voordat de resultaten dat doen: PM-compliance (geplande preventieve taken op tijd gedaan), het aandeel gepland werk, de backlog (werkvoorraad) in weken. Een achterlopende indicator (lagging) toont de uitkomst: MTBF (gemiddelde tijd tussen storingen), stilstand, kosten.\n\nReactieve sites plannen vaak minder dan de helft van hun werk; sterke sites het meeste (grove benchmark). De vraag die een vastlopend programma blootlegt: “Wie heeft hier elke week beschermde tijd voor, en wat leerden de laatste drie herhaalstoringen ons?”',
+          ],
+          why: [
+            'Uitkomsten als stilstand bewegen pas maanden na een verandering. Maten voor het werk zelf laten eerder zien of het programma op koers ligt.',
+          ],
+          simpler: [
+            'Wie wil afvallen, ziet eerst dat de wandelingen en de gezonde maaltijden vaker voorkomen, en pas weken later gaat de weegschaal omlaag. Wie alleen naar de weegschaal kijkt, denkt te vroeg dat het niet werkt.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'case',
+          title: 'De verpakkingsklant',
+          example: {
+            kind: 'faded',
+            text: 'Een verpakkingsklant had vorig jaar 2.000 werkorders; 70% was storing. In 60% van de werkorders staat in het veld storingscode “overig”.\n\nDe enige reliability engineer staat de meeste dagen op de vloer om te helpen met storingen. De plantmanager heeft net een demo gezien van een AI-platform voor predictive maintenance, software die storingen voorspelt uit sensordata, en wil het kopen om “storingen voor te zijn”.',
+            ask: 'Wat zou jij nu doen?',
+            reveal: 'Rem de aankoop af zonder de ambitie dood te slaan. Het platform heeft goede data nodig en mensen met tijd om op de meldingen te reageren, en de site heeft nog geen van beide. Begin met het stilstandlog, dat meestal beter is dan de werkordercodes: maak een top-10 van bad actors en doe een echte grondoorzaakanalyse op de bovenste drie.\n\nBreng de storingscodes terug naar een stuk of twaalf, gekozen samen met de monteurs. Bescherm twee à drie dagen per week van de reliability engineer en volg het aandeel gepland werk. Loopt dat, pilot dan conditiebewaking op twee of drie A-assets, waar een waarschuwing echt verandert wat mensen doen.',
+          },
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een verpakkingsklant had vorig jaar 2.000 werkorders; 70% was storing. In 60% van de werkorders staat in het veld storingscode “overig”.\n\nDe enige reliability engineer staat de meeste dagen op de vloer om te helpen met storingen. De plantmanager heeft net een demo gezien van een AI-platform voor predictive maintenance, software die storingen voorspelt uit sensordata, en wil het kopen om “storingen voor te zijn”.',
-        ask: 'Wat zou jij nu doen?',
-        reveal: 'Rem de aankoop af zonder de ambitie dood te slaan. Het platform heeft goede data nodig en mensen met tijd om op de meldingen te reageren, en de site heeft nog geen van beide. Begin met het stilstandlog, dat meestal beter is dan de werkordercodes: maak een top-10 van bad actors en doe een echte grondoorzaakanalyse op de bovenste drie.\n\nBreng de storingscodes terug naar een stuk of twaalf, gekozen samen met de monteurs. Bescherm twee à drie dagen per week van de reliability engineer en volg het aandeel gepland werk. Loopt dat, pilot dan conditiebewaking op twee of drie A-assets, waar een waarschuwing echt verandert wat mensen doen.',
-      },
       said: 'Wat engineers zeggen: “We hebben het te druk met repareren om te voorkomen dat het stukgaat. Juist daarom beginnen we met de bad-actorlijst.”',
       recall: [
         {
-          q: 'Een monteur werkt een dienst van 8 uur met 30% wrench time (het deel van de dienst dat echt aan handwerk opgaat). Hoeveel uur per dag is hij echt met zijn handen aan het onderhoud bezig?',
+          q: 'Een monteur werkt een dienst van 8 uur met 30% wrench time (het deel van de dienst dat echt aan handwerk opgaat). Hoeveel uur per dienst gaat er dan echt aan handwerk op?',
           number: 2.4,
           tolerance: 0.1,
           unit: 'uur',
@@ -1921,13 +2185,38 @@ export default {
           options: [
             'Laten staan in het plan: een extra controle kan geen kwaad',
             'Schrappen, of vervangen door een taak die er wel een heeft',
-            'Hem twee keer zo vaak laten uitvoeren, gewoon voor de zekerheid',
-            'Hem vanaf nu bij de operators neerleggen',
+            'Die taak twee keer zo vaak laten uitvoeren, voor de zekerheid',
+            'Die taak vanaf nu bij de operators neerleggen',
           ],
           answer: 'Schrappen, of vervangen door een taak die er wel een heeft',
           why: 'Taken die niets voorkomen kosten tijd en kunnen zelf storingen veroorzaken; die tijd kun je beter elders inzetten.',
         },
+        {
+          q: 'Wanneer is een storing een herhaalstoring die om een grondoorzaakanalyse vraagt?',
+          options: [
+            'Bij dezelfde asset en faalwijze, drie keer of vaker in een jaar',
+            'Bij een storing met de langste stilstand van het jaar',
+            'Bij een storing die een monteur zelf niet kon verhelpen',
+            'Bij een storing in de eerste maand na een revisie',
+          ],
+          answer: 'Bij dezelfde asset en faalwijze, drie keer of vaker in een jaar',
+          why: 'Een herhaling op dezelfde asset en faalwijze laat zien dat de vorige oplossing de oorzaak niet wegnam.',
+        },
+        {
+          q: 'Zet de stappen van de kringloop van een betrouwbaarheidsprogramma in volgorde.',
+          kind: 'order',
+          items: ['Storingsdata vastleggen', 'De slechtste assets analyseren', 'De strategie of het ontwerp aanpassen', 'Het effect meten'],
+          why: 'De data komen eerst, dan de analyse, dan de aanpassing, en de meting sluit de kringloop.',
+        },
+        {
+          q: 'Welke van deze maten laten de uitkomst van een betrouwbaarheidsprogramma zien? Selecteer alles wat past.',
+          kind: 'all',
+          options: ['Aandeel gepland werk', 'MTBF', 'Stilstand', 'Onderhoudskosten'],
+          answers: ['MTBF', 'Stilstand', 'Onderhoudskosten'],
+          why: 'Achterlopende indicatoren tonen de uitkomst: MTBF, stilstand en kosten. Het aandeel gepland werk is voorlopend.',
+        },
       ],
+      practice: [],
       situation: {
         scene: 'Je zit in een stuurgroep bij een productieklant. De onderhoudsmanager meldt 95% PM-compliance, maar de storingsuren zijn in een jaar niet gedaald. De sponsor vraagt jou wat er aan de hand is.',
         ask: 'Wat vraag je?',
@@ -1983,19 +2272,89 @@ export default {
           why: 'ISO 55001 stelt eisen aan het managementsysteem: doelen, plannen, beslisregels, vakmanschap en evaluatie. Over de staat van één bepaalde asset zegt het niets direct.',
         },
       ],
-      teach: [
-        'Assetmanagement is wat een organisatie doet om waarde uit haar assets te halen over hun hele levensduur: plannen, kopen, gebruiken, onderhouden en afvoeren, met een afweging tussen kosten, risico en prestaties. Het is breder dan onderhoud.\n\nISO 55000 geeft de begrippen, het overzicht en de principes; ISO 55001 de eisen aan het managementsysteem waarop een bedrijf gecertificeerd kan worden; ISO 55002 de toelichting. ISO 55000 en 55001 zijn in 2024 herzien; de eerste edities zijn van 2014.',
-        'Het kernidee is line of sight: een ononderbroken lijn van de bedrijfsdoelen, zoals leveringszekerheid, output of uitstoot, naar de assetmanagementdoelen, naar de plannen per assetklasse, tot aan de werkorders.\n\nHet document dat die vertaling maakt, is het SAMP, het strategic asset management plan (strategisch assetmanagementplan); daaronder hangen assetmanagementplannen per klasse, zoals pompen of MS-kabels. Is een taak niet terug te voeren op een doel, of heeft een doel geen plan, dan is de lijn gebroken.',
-        'ISO 55001 vraagt om criteria voor besluiten over risico, levensduurkosten en prestaties. Die criteria zijn de gereedschappen van deze module: kritikaliteit, FMECA, RCM, Weibull, reservedelen en levensduurkosten.\n\nEen buurnorm, IEC 60300-1, gaat over bedrijfszekerheid (dependability), in de klassieke definitie: betrouwbaarheid, onderhoudbaarheid (hoe makkelijk je repareert) en ondersteunbaarheid (reservedelen, gereedschap, mensen) samen, beheerd vanaf het ontwerp. De kern: betrouwbaarheid erin ontwerpen is goedkoper dan hem er later in onderhouden.',
-        'Netbeheerders zijn het schoolvoorbeeld: veel assets, lange levensduren, een toezichthouder die meekijkt. Nederlandse netbeheerders werken volgens NTA 8120, de Nederlandse norm voor assetmanagement van elektriciteits- en gasnetten, en een aantal, zoals Stedin en Enexis, heeft ook een ISO 55001-certificaat; de module Netbedrijf en assetmanagement laat zien hoe.\n\nMinder fabrikanten zijn gecertificeerd, maar de logica is dezelfde: capexbesluiten en onderhoudsstrategie horen in één systeem, beoordeeld met dezelfde criteria.',
-        'Valkuilen: certificering als doel, met mappen vol procedures terwijl besluiten nog steeds naar wie het hardst roept gaan; een assetregister dat te onvolledig is om er iets op te besluiten; finance, productie en onderhoud die elk hun eigen budget optimaliseren.\n\nDe module Onderhoud behandelt de onderhouds-KPI’s; hier is het besluit de toets. De scherpe vraag: “Laat me één recent vervangingsbesluit zien: welk doel, welk risico en welke levensduurvergelijking gaven de doorslag?”',
+      parts: [
+        {
+          id: 'basics',
+          title: 'Wat assetmanagement is',
+          teach: [
+            'Assetmanagement is wat een organisatie doet om waarde uit haar assets te halen over hun hele levensduur: plannen, kopen, gebruiken, onderhouden en afvoeren, met een afweging tussen kosten, risico en prestaties. Het is breder dan onderhoud.\n\nISO 55000 geeft de begrippen, het overzicht en de principes; ISO 55001 de eisen aan het managementsysteem waarop een bedrijf gecertificeerd kan worden; ISO 55002 de toelichting. ISO 55000 en 55001 zijn in 2024 herzien; de eerste edities zijn van 2014.',
+          ],
+          why: [
+            'Een asset kost en levert gedurende zijn hele leven, niet alleen in het onderhoud. Wie het hele leven overziet, kan kosten, risico en prestatie tegen elkaar afwegen.',
+          ],
+          simpler: [
+            'Een boom in een stadspark vraagt niet alleen snoeien. De boom wordt geplant, verzorgd en ooit gerooid. Goed beheer kijkt naar dat hele leven, en niet alleen naar de snoeironde van dit jaar.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'sight',
+          title: 'Line of sight',
+          teach: [
+            'Het kernidee is line of sight: een ononderbroken lijn van de bedrijfsdoelen, zoals leveringszekerheid, output of uitstoot, naar de assetmanagementdoelen, naar de plannen per assetklasse, tot aan de werkorders.\n\nHet document dat die vertaling maakt, is het SAMP, het strategic asset management plan (strategisch assetmanagementplan); daaronder hangen assetmanagementplannen per klasse, zoals pompen of MS-kabels. Is een taak niet terug te voeren op een doel, of heeft een doel geen plan, dan is de lijn gebroken.',
+          ],
+          why: [
+            'Elke taak moet terug te voeren zijn op een doel van de organisatie. Waar die keten breekt, wordt werk gedaan zonder reden of een doel gehaald zonder plan.',
+          ],
+          simpler: [
+            'Op een wandelroute staat bij elke splitsing een wegwijzer die naar de volgende verwijst, tot je bij de bestemming bent. Ontbreekt een wegwijzer, dan raak je de weg kwijt. Zo hoort ook elke werkorder naar een doel te wijzen.',
+          ],
+          ask: ['r0', 'r6'],
+        },
+        {
+          id: 'criteria',
+          title: 'Criteria voor besluiten',
+          teach: [
+            'ISO 55001 vraagt om criteria voor besluiten over risico, levensduurkosten en prestaties. Die criteria bouw je met gereedschappen als kritikaliteit, FMECA, RCM, Weibull, reservedelen en levensduurkosten.\n\nEen buurnorm, IEC 60300-1, gaat over bedrijfszekerheid (dependability), in de klassieke definitie: betrouwbaarheid, onderhoudbaarheid (hoe makkelijk je repareert) en ondersteunbaarheid (reservedelen, gereedschap, mensen) samen, beheerd vanaf het ontwerp. De kern: betrouwbaarheid erin ontwerpen is goedkoper dan hem er later in onderhouden.',
+          ],
+          why: [
+            'Besluiten worden vergelijkbaar als ze dezelfde maatstaven gebruiken. Betrouwbaarheid vroeg in het ontwerp kost minder dan later repareren, omdat het ontwerp de kosten vastlegt.',
+          ],
+          simpler: [
+            'Een balansweegschaal met vaste gewichten laat je pakketten eerlijk vergelijken. Zo maken vaste maatstaven voor risico, kosten en prestatie besluiten vergelijkbaar, en je legt ze beter vast voor het pakket wordt gekozen.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'grid',
+          title: 'Netbeheerders',
+          teach: [
+            'Netbeheerders zijn het schoolvoorbeeld: veel assets, lange levensduren, een toezichthouder die meekijkt. Nederlandse netbeheerders werken volgens NTA 8120, de Nederlandse norm voor assetmanagement van elektriciteits- en gasnetten, en een aantal heeft ook een ISO 55001-certificaat.\n\nMinder fabrikanten zijn gecertificeerd, maar de logica is dezelfde: capexbesluiten en onderhoudsstrategie horen in één systeem, beoordeeld met dezelfde criteria.',
+          ],
+          why: [
+            'Veel assets met lange levensduren en een toezichthouder dwingen tot een vast systeem. Voor een fabriek geldt dezelfde logica: investeringen en onderhoud beslis je samen.',
+          ],
+          simpler: [
+            'Een waterschap beheert dijken over grote afstanden, die generaties meegaan, onder toezicht van anderen. Dan loont een vast systeem waarin elk besluit over onderhoud of verhoging dezelfde lijn volgt.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'traps',
+          title: 'Valkuilen',
+          teach: [
+            'Valkuilen: certificering als doel, met mappen vol procedures terwijl besluiten nog steeds naar wie het hardst roept gaan; een assetregister dat te onvolledig is om er iets op te besluiten; finance, productie en onderhoud die elk hun eigen budget optimaliseren.\n\nDe scherpe vraag: “Laat me één recent vervangingsbesluit zien: welk doel, welk risico en welke levensduurvergelijking gaven de doorslag?”',
+          ],
+          why: [
+            'Een systeem telt pas als het besluiten verandert. Papier en een eigen budget per afdeling laten de organisatie als geheel niets opleveren.',
+          ],
+          simpler: [
+            'Wie een rijbewijs haalt door alleen de theorie van buiten te leren, heeft een papier maar kan nog niet inparkeren. Een certificaat zonder andere besluiten is hetzelfde: het bewijs bestaat, de vaardigheid niet.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'case',
+          title: 'De verpakkingsgroep',
+          example: {
+            kind: 'faded',
+            text: 'Een verpakkingsgroep met vier fabrieken wil binnen 12 maanden een ISO 55001-certificaat, “om de bank te laten zien”. Elke plantmanager beslist zelf over capex; de onderhoudsbudgetten zijn drie jaar lang met 10% per jaar gekort, en het aantal storingen stijgt.\n\nIn twee fabrieken ontbreekt zo’n 30% van de assets in het assetregister. Er is geen gezamenlijke kritikaliteitsmethode; elke fabriek rangschikt anders.',
+            ask: 'Wat adviseer je de groepsdirectie?',
+            reveal: 'Een certificaat in 12 maanden kan op papier, maar het verandert geen enkel besluit. Begin bij de inhoud: groepsdoelen vertaald in een SAMP; één kritikaliteitsmethode voor alle fabrieken; eerst de assetregisters van de kritieke assets compleet; één beslisregel voor vervangingen, op basis van risico in euro’s en levensduurkosten.\n\nTest het in één fabriek en rol het dan uit. Toets ook de bezuinigingen: wat zijn de kosten van onbetrouwbaarheid nu, vergeleken met drie jaar geleden? Certificering komt als laatste, als controle dat het systeem werkt.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een verpakkingsgroep met vier fabrieken wil binnen 12 maanden een ISO 55001-certificaat, “om de bank te laten zien”. Elke plantmanager beslist zelf over capex; de onderhoudsbudgetten zijn drie jaar lang met 10% per jaar gekort, en het aantal storingen stijgt.\n\nIn twee fabrieken ontbreekt zo’n 30% van de assets in het assetregister. Er is geen gezamenlijke kritikaliteitsmethode; elke fabriek rangschikt anders.',
-        ask: 'Wat adviseer je de groepsdirectie?',
-        reveal: 'Een certificaat in 12 maanden kan op papier, maar het verandert geen enkel besluit. Begin bij de inhoud: groepsdoelen vertaald in een SAMP; één kritikaliteitsmethode voor alle fabrieken; eerst de assetregisters van de kritieke assets compleet; één beslisregel voor vervangingen, op basis van risico in euro’s en levensduurkosten.\n\nTest het in één fabriek en rol het dan uit. Toets ook de bezuinigingen: wat zijn de kosten van onbetrouwbaarheid nu, vergeleken met drie jaar geleden? Certificering komt als laatste, als controle dat het systeem werkt.',
-      },
       said: 'Wat engineers zeggen: “We zijn door de audit. De mappen zijn prachtig. Niemand heeft ze sindsdien opengeslagen.”',
       recall: [
         {
@@ -2003,8 +2362,8 @@ export default {
           options: [
             'Het noemt de reservedelen voor de assetklassen',
             'Het rekent de levensduurkosten van vervangingen uit',
-            'Het vertaalt bedrijfsdoelen naar plannen per assetklasse',
             'Het is de lijst van de assets met hun status',
+            'Het vertaalt bedrijfsdoelen naar plannen per assetklasse',
           ],
           answer: 'Het vertaalt bedrijfsdoelen naar plannen per assetklasse',
           why: 'Het SAMP is de brug in de line of sight, van de doelen van de organisatie naar de plannen per assetklasse.',
@@ -2013,31 +2372,72 @@ export default {
           q: 'Welke drie dingen combineert bedrijfszekerheid in de klassieke definitie van IEC 60300?',
           options: [
             'Kosten, kwaliteit en levertijd voor de klant',
+            'Betrouwbaarheid, onderhoudbaarheid en ondersteunbaarheid',
             'Veiligheid, beschikbaarheid en kosten',
             'Beschikbaarheid, prestatie en kwaliteit, zoals in de OEE',
-            'Betrouwbaarheid, onderhoudbaarheid en ondersteunbaarheid',
           ],
           answer: 'Betrouwbaarheid, onderhoudbaarheid en ondersteunbaarheid',
           why: 'Bedrijfszekerheid is hoe vaak het faalt, hoe makkelijk het te repareren is, en of reservedelen, gereedschap en mensen er zijn om het te repareren.',
         },
         {
-          q: 'Een audit neemt een steekproef van 1.200 preventieve taken. 840 daarvan zijn terug te voeren op een faalwijze van een A- of B-asset. Welk percentage heeft een duidelijke line of sight?',
-          number: 70,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Deel de taken die terug te voeren zijn door alle taken in de steekproef en vermenigvuldig met 100.',
-          why: '840 ÷ 1.200 = 0,70, dus 70%. De andere 30% zijn kandidaten voor een doorlichting.',
+          q: 'Een audit ziet dat een derde van de preventieve taken in de steekproef niet terug te voeren is op een faalwijze. Wat is de beste reactie?',
+          kind: 'best',
+          options: [
+            'Een nieuwe procedure schrijven die uitlegt waarom de taken bestaan',
+            'Die taken doorlichten: schrappen of koppelen aan een faalwijze',
+            'De taken laten staan tot de volgende ISO-audit',
+            'De steekproef kleiner maken zodat de uitkomst beter wordt',
+          ],
+          answer: 'Die taken doorlichten: schrappen of koppelen aan een faalwijze',
+          close: 'Een nieuwe procedure schrijven die uitlegt waarom de taken bestaan',
+          why: 'Taken zonder faalwijze verbreken de line of sight. Doorlichten haalt het werk weg dat niets doet of geeft het een reden; een procedure daarover verandert de taken zelf niet.',
         },
         {
-          q: 'Een verpakkingsgroep kortte drie jaar lang het onderhoudsbudget met 10% per jaar, terwijl de storingen toenemen. Wat controleer je het best voordat je het volgende budget vaststelt?',
+          q: 'Finance, productie en onderhoud optimaliseren elk hun eigen budget. Wat betekent dat voor de organisatie?',
           options: [
-            'Wat de onbetrouwbaarheid nu kost, vergeleken met drie jaar geleden',
-            'Welke fabriek de laagste onderhoudskosten per asset heeft',
-            'Of de fabrieksdirecteuren binnen hun gekorte budgetten bleven',
-            'Of de kortingen in de volgende ISO 55001-audit zichtbaar worden',
+            'De organisatie als geheel verliest, want lokale optimalisatie dient de bedrijfsdoelen niet',
+            'Het budget is beter beheerst, dus de besluiten ook',
+            'De kosten dalen, omdat budgetten dan strakker zijn',
+            'Niets, zolang de afdelingen binnen hun budget blijven',
           ],
-          answer: 'Wat de onbetrouwbaarheid nu kost, vergeleken met drie jaar geleden',
-          why: 'Een budget beoordeel je op de kosten van onbetrouwbaarheid, niet alleen op onderhoudskosten. De vergelijking met drie jaar geleden laat zien of de kortingen geld bespaarden of de kosten alleen naar storingen verschoven.',
+          answer: 'De organisatie als geheel verliest, want lokale optimalisatie dient de bedrijfsdoelen niet',
+          why: 'Een afdeling die haar eigen budget optimaliseert, kan kosten naar een andere afdeling schuiven. Het besluit moet het geheel dienen.',
+        },
+        {
+          q: 'Welke norm bevat de eisen aan een assetmanagementsysteem waarop een bedrijf gecertificeerd kan worden?',
+          options: ['ISO 55000', 'ISO 55001', 'ISO 55002', 'NTA 8120'],
+          answer: 'ISO 55001',
+          why: 'ISO 55001 stelt de eisen en is de norm voor certificering. ISO 55000 geeft begrippen en principes, ISO 55002 de toelichting.',
+        },
+        {
+          q: 'Waarom zijn netbeheerders het schoolvoorbeeld van assetmanagement, ook voor andere organisaties zoals fabrikanten?',
+          options: [
+            'Ze hebben weinig assets met een korte levensduur',
+            'Ze zijn de enige organisaties die een ISO 55001-certificaat halen',
+            'Ze hebben veel assets met lange levensduren en een toezichthouder die meekijkt',
+            'Hun onderhoud heeft niets met bedrijfsdoelen te maken',
+          ],
+          answer: 'Ze hebben veel assets met lange levensduren en een toezichthouder die meekijkt',
+          why: 'Veel assets, lange levensduren en toezicht maken een vast besluitsysteem nodig. Fabrikanten kunnen ook certificeren.',
+        },
+        {
+          q: 'Zet de keten van line of sight in volgorde, van boven naar beneden.',
+          kind: 'order',
+          items: ['Bedrijfsdoelen', 'Assetmanagementdoelen', 'Plannen per assetklasse', 'Werkorders'],
+          why: 'De lijn loopt van de doelen van het bedrijf via de assetmanagementdoelen en de plannen per klasse naar de werkorders.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['SAMP', 'Vertaalt bedrijfsdoelen naar assetmanagementdoelen en plannen'],
+            ['ISO 55001', 'De norm met de eisen aan een assetmanagementsysteem'],
+            ['Line of sight', 'Lijn van bedrijfsdoelen tot aan de werkorders'],
+            ['NTA 8120', 'Nederlandse norm voor assetmanagement van energienetten'],
+          ],
+          why: 'Elk begrip vervult een andere rol: plan, eis, samenhang en een nationale norm voor netten.',
         },
       ],
       situation: {

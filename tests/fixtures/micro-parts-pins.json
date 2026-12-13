@@ -4030,6 +4030,37 @@
       "rule",
       "limits",
       "case"
+    ],
+    "eng.reliability.functions": [
+      "functions",
+      "standard",
+      "failure",
+      "context",
+      "case"
+    ],
+    "eng.reliability.rcm": [
+      "seven",
+      "start",
+      "hidden",
+      "task",
+      "interval",
+      "case"
+    ],
+    "eng.reliability.program": [
+      "cycle",
+      "roles",
+      "wins",
+      "lube",
+      "measure",
+      "case"
+    ],
+    "eng.reliability.assetmgmt": [
+      "basics",
+      "sight",
+      "criteria",
+      "grid",
+      "traps",
+      "case"
     ]
   }
 }
