@@ -3456,6 +3456,22 @@
       "ppk",
       "reading",
       "bore"
+    ],
+    "eng.quality.capstudy": [
+      "kinds",
+      "order",
+      "interval",
+      "plan",
+      "read",
+      "lathe"
+    ],
+    "eng.quality.sigma": [
+      "level",
+      "dpmo",
+      "shift",
+      "debate",
+      "rty",
+      "line"
     ]
   }
 }

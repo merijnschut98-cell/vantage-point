@@ -1,9 +1,9 @@
 {
   "eng.flow": {},
   "eng.quality": {
-    "absolute": 24,
-    "offtopic": 28,
-    "shortstem": 18,
+    "absolute": 14,
+    "offtopic": 24,
+    "shortstem": 16,
     "length": 4,
     "definition": 6,
     "nobody": 2,

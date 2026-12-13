@@ -1324,63 +1324,178 @@ export default {
           options: [
             "Strong: 1.40 is above the 1.33 requirement",
             "Weak: the margin of error with 25 parts is large",
-            "Strong, because all 25 parts were in spec",
-            "That depends on the price of the part",
+            "Strong, because the 25 parts were in spec",
+            "That depends on the supplier of the parts",
           ],
           answer: "Weak: the margin of error with 25 parts is large",
           why: "A Cpk from 25 parts is an estimate with a wide band; the true value may be well below 1.33. And one morning doesn’t show the drift over days.",
         },
       ],
-      teach: [
-        "A capability study is a small measuring campaign, in two kinds. A machine study measures about 50 parts made one after another, with one operator, one batch of material and one tool: what can the machine itself do? It gives the Cmk (machine capability index), for which customers such as Bosch often ask 1.67 or more.\n\nA process study measures over days or weeks, with all the normal changes: shifts, batches, tool changes. It gives Cpk and Ppk, with 1.33 as the usual minimum.",
-        "The order: first check the gauge (a gauge R&R, see the control plan), then measure the parts and record them in sequence, then a control chart: was the process stable? Only then calculate a Cpk. Also look at the histogram, a bar chart of how often each size occurs: one neat hump, or two?\n\nTwo humps often means two machines, two mould cavities or two shifts mixed together. One Cpk over that mixture says little; split the data.",
-        "A Cpk from a sample is an estimate with a confidence interval: the band in which the true value probably lies. With a common approximation formula (see the NIST handbook on process capability), a measured Cpk of 1.33 from 30 parts has a 95% interval whose lower end is about 1.0. With 125 parts that lower end is around 1.16.\n\nThat is why customers ask for more parts, or a higher Cpk when there are few parts.",
-        "Plan the study so you can split the data later. Record every reading in production order, with date and time, machine, mould cavity, shift, operator and material lot. Without those labels you can’t find out where a second hump comes from.\n\nHow many: at least 50 consecutive parts for a machine study. For a process study at least 100 readings in 25 or more subgroups (small groups of parts made one after another), spread over several days, as the AIAG PPAP manual asks.",
-        "Read the result as a comparison. Cmk high, Ppk low: the machine is fine; the extra spread comes from what changes between hours and days, such as lots, tool changes and shifts. Both low: look at the machine or fixture itself.\n\nWith a one-sided specification, such as flatness at most 0.05 mm, you calculate Cpk to that one limit only. Such data are often skewed; the module Measurement and SPC in depth shows how to handle that. Sharp question: “Over how many days, and was it stable?”",
+      parts: [
+        {
+          id: "kinds",
+          title: "Machine study and process study",
+          teach: [
+            "A capability study is a small measuring campaign, in two kinds. A machine study measures about 50 parts made one after another, with one operator, one batch of material and one tool: what can the machine itself do? It gives the Cmk (machine capability index), for which automotive customers often ask 1.67 or more.\n\nA process study measures over days or weeks, with all the normal changes: shifts, batches, tool changes. It gives Cpk and Ppk, with 1.33 as the usual minimum.",
+          ],
+          why: [
+            "Whoever keeps everything constant sees what the machine alone can do. Whoever lets the normal changes in sees what the customer gets in practice. Those two outcomes do not belong mixed together.",
+          ],
+          simpler: [
+            "Think of the new bicycle that you test on a quiet, flat path. That shows what the bicycle itself can do. Only when you ride to work for months, in rain and wind, do you notice what daily practice makes of it.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "order",
+          title: "The order of the study",
+          teach: [
+            "The order: first check the gauge (a gauge R&R: a study of how much spread the gauge itself adds), then measure the parts and record them in sequence, then a control chart: was the process stable? Only then calculate a Cpk. Also look at the histogram, a bar chart of how often each size occurs: one neat hump, or two?\n\nTwo humps often means two machines, two mould cavities or two shifts mixed together. One Cpk over that mixture says little; split the data.",
+          ],
+          why: [
+            "A Cpk only makes sense if the measurement is sound and the process is stable. That is why you check the gauge and the stability before you work out a number that steers every other conversation.",
+          ],
+          simpler: [
+            "Think of painting the wall. You tape off the edges, check the colour on the colour card and look at the weather. Only then do you roll. Turn the order around, and the paint ends up on the skirting board.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "interval",
+          title: "How sure is a Cpk?",
+          teach: [
+            "A Cpk from a sample is an estimate with a confidence interval: the band in which the true value probably lies. With a common approximation formula (described in the NIST e-Handbook of Statistical Methods), a measured Cpk of 1.33 from 30 parts has a 95% interval whose lower end is about 1.0. With 125 parts that lower end is around 1.16.\n\nThat is why customers ask for more parts, or a higher Cpk when there are few parts.",
+          ],
+          why: [
+            "A sample is only part of the process, so the Cpk from it is an estimate. With more parts the estimate comes closer to the true value and the band of doubt gets narrower.",
+          ],
+          simpler: [
+            "Think of the star rating of the restaurant on the travel app. With few votes the score can be far from reality. With many votes the score becomes more reliable, although it stays an estimate.",
+          ],
+          ask: ["r2"],
+        },
+        {
+          id: "plan",
+          title: "Planning for splitting and numbers",
+          teach: [
+            "Plan the study so you can split the data later. Record every reading in production order, with date and time, machine, mould cavity, shift, operator and material lot. Without those labels you can’t find out where a second hump comes from.\n\nHow many: at least 50 consecutive parts for a machine study. For a process study at least 100 readings in 25 or more subgroups (small groups of parts made one after another), spread over several days, as the AIAG PPAP manual asks.",
+          ],
+          why: [
+            "Labels with every reading record what changed. Without those labels you cannot pull a mix of machines or shifts apart afterwards, and you have to repeat the study.",
+          ],
+          simpler: [
+            "Think of the holiday photos on the phone. Without date and place you no longer know later which photo belongs to which day. With the labels you can still sort everything, even if you open the album only months later.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "read",
+          title: "Reading the outcome",
+          teach: [
+            "Read the result as a comparison. Cmk high, Ppk low: the machine is fine; the extra spread comes from what changes between hours and days, such as lots, tool changes and shifts. Both low: look at the machine or fixture itself.\n\nWith a one-sided specification, such as flatness at most 0.05 mm, you calculate Cpk to that one limit only. Such data are often skewed, and then the usual normal distribution fits badly: ask a statistician which distribution fits. Sharp question: “Over how many days, and was it stable?”",
+          ],
+          why: [
+            "Cmk and Ppk side by side show where the cause lies. If the machine is good but the longer study is poor, the spread comes from what changes between hours and days.",
+          ],
+          simpler: [
+            "Think of the printer that works fine in the test room but regularly jams in the busy department. The device is not bad, the paper and the rush change. Look for what changes between the test room and the department.",
+          ],
+          ask: ["r4", "c0"],
+        },
+        {
+          id: "lathe",
+          title: "Example: the new lathe",
+          example: {
+            kind: "faded",
+            text: "A new CNC lathe (a computer-controlled lathe) turns a shaft to Ø25 ±0.020 mm. The machine study of 50 consecutive parts gives a Cmk of 1.78: above the 1.67 the customer asks.\n\nThree weeks later comes the process study: 125 readings in 25 subgroups, over all shifts and four material lots. The mean sits a little closer to the upper limit and the overall spread is larger than in the machine study. The Ppk comes out at 0.93.",
+            ask: "What does the difference between Cmk and Ppk tell you, and what do you do?",
+            reveal: "A Ppk of 0.93 is well below 1.33.\n\nThe machine itself can do it; the extra spread comes from what changes over the weeks. Split the readings by shift, lot and tool change, and look at the control chart for jumps. A new machine would not help; a warm-up routine, a fixed offset after a tool change or a material agreement might.",
+          },
+          ask: ["r5"],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "A new CNC lathe (a computer-controlled lathe) turns a shaft to Ø25 ±0.020 mm. Machine study: 50 consecutive parts, mean 25.004 mm, σ 0.003 mm. The nearest limit is 25.020, so Cmk = (25.020 − 25.004) / (3 × 0.003) = 0.016 / 0.009 = 1.78: above the 1.67 the customer asks.\n\nThree weeks later comes the process study: 125 readings in 25 subgroups, over all shifts and four material lots. Mean 25.006 mm, overall σ 0.005 mm.",
-        ask: "What is the Ppk, and what does the difference from the Cmk tell you?",
-        reveal: "Ppk = (25.020 − 25.006) / (3 × 0.005) = 0.014 / 0.015 = 0.93: well below 1.33.\n\nThe machine itself can do it; the extra spread comes from what changes over the weeks. Split the readings by shift, lot and tool change, and look at the control chart for jumps. A new machine would not help; a warm-up routine, a fixed offset after a tool change or a material agreement might.",
-      },
       said: "What engineers say: “The machine study gives a Cmk of 1.78, but over three weeks the Ppk is 0.93. It’s not the machine, it’s what changes between shifts and lots. Split the data.”",
       recall: [
         {
-          q: "Machine study: spec limits 49.96 and 50.04 mm, mean 50.01 mm, σ 0.005 mm. What is the Cmk?",
-          number: 2,
-          tolerance: 0.01,
-          unit: "",
-          hint: "Find the nearest spec limit, then divide the distance from the mean to that limit by three sigma.",
-          why: "The nearest limit is 50.04: (50.04 − 50.01) / (3 × 0.005) = 0.03 / 0.015 = 2.0.",
-        },
-        {
-          q: "Before you measure parts for a capability study, what do you check first?",
+          q: "A supplier measures 50 parts one after another, with one operator, one batch of material and one tool. What does that study mainly show?",
           options: [
-            "That the Cpk will come out above 1.33",
-            "That the gauge is good enough, with a gauge R&R",
-            "That the parts are all measured on the CMM",
-            "That all parts come from the day shift",
+            "What the machine itself can do, with as few changes as possible",
+            "How the process runs over weeks, with the shifts",
+            "Whether the gauge is good enough for the tolerance",
+            "How well the operator is trained for the machine",
           ],
-          answer: "That the gauge is good enough, with a gauge R&R",
-          why: "A gauge that eats much of the tolerance adds its own spread to σ. First the gauge, then stability, then capability.",
+          answer: "What the machine itself can do, with as few changes as possible",
+          why: "A machine study keeps everything except the machine constant and gives the Cmk.",
         },
         {
-          q: "Which study measures about 50 parts made one after another, with one operator and one batch of material?",
-          options: ["A process study (Ppk)", "A gauge R&R study", "A machine study (Cmk)", "An FMEA session"],
-          answer: "A machine study (Cmk)",
-          why: "A machine study keeps everything except the machine as constant as possible, to see what the machine itself can do.",
+          q: "Put the steps of a capability study in the right order, from the start to the end of the study.",
+          kind: "order",
+          items: [
+            "Check the gauge",
+            "Measure the parts and record them in sequence",
+            "Look on a control chart to see if the process was stable",
+            "Calculate the Cpk",
+          ],
+          why: "The gauge first, then measuring and recording, then stability and only then the Cpk.",
         },
         {
-          q: "Why is a Cpk from 30 parts weak evidence?",
+          q: "A supplier measures many more parts for the same machine and again arrives at a Cpk of 1.33. What changes in the confidence interval?",
           options: [
-            "30 parts is too much work for the measuring room",
-            "Customers only accept round numbers",
-            "Cpk only applies from 1,000 measured parts",
-            "The estimate has a wide confidence interval",
+            "The band gets narrower and the lower end moves up",
+            "The band gets wider because more noise enters the data",
+            "The Cpk itself rises because the mean improves",
+            "The band stays the same because the Cpk stays the same",
           ],
-          answer: "The estimate has a wide confidence interval",
-          why: "With few parts the true Cpk can be well below the measured value; for 1.33 from 30 parts the lower bound is about 1.0.",
+          answer: "The band gets narrower and the lower end moves up",
+          why: "With more parts the estimate becomes more accurate; the band around the Cpk shrinks.",
+        },
+        {
+          q: "A customer asks for a process study for a new part. Which set-up of the study fits best?",
+          options: [
+            "The parts from one morning, measured straight after one another",
+            "At least 100 readings in 25 subgroups, spread over days",
+            "50 parts with one operator, one batch and one tool",
+            "The average of the last three months from the archive",
+          ],
+          answer: "At least 100 readings in 25 subgroups, spread over days",
+          why: "A process study lets the normal changes in and takes days; the set-up of 50 parts in a row is the machine study.",
+        },
+        {
+          q: "The machine study and the process study both give a low result for the same machine. Where do you look for the cause?",
+          options: [
+            "In the machine or the fixture itself",
+            "In changing shifts and batches",
+            "In the lease of the machine",
+            "In the training of the operator",
+          ],
+          answer: "In the machine or the fixture itself",
+          why: "If even the constant machine study is low, it is the machine or fixture; changes are then not the main cause.",
+        },
+        {
+          q: "A machine study gives a Cmk of 2.1, but a process study over two weeks gives a Ppk of 1.1. What is the best first step?",
+          kind: "best",
+          options: [
+            "Split the readings by shift, lot and tool change",
+            "Order a more accurate machine",
+            "Challenge the tolerance with the customer",
+            "Repeat the machine study with more parts",
+          ],
+          answer: "Split the readings by shift, lot and tool change",
+          close: "Repeat the machine study with more parts",
+          why: "The machine can do it, so the extra spread comes from what changes between hours and days. Splitting shows which factor it is.",
+        },
+      ],
+      practice: [
+        {
+          q: "Match each term to its explanation.",
+          kind: "match",
+          pairs: [
+            ["Cmk", "Cpk from consecutive parts under constant conditions"],
+            ["Process study", "Study over days or weeks with all normal changes"],
+            ["Confidence interval", "The band in which the true value probably lies"],
+            ["One-sided specification", "A characteristic with only one limit"],
+          ],
+          why: "Each term has its own role: Cmk for the machine, the process study for practice, the interval for the uncertainty and the one-sided specification for one limit.",
         },
       ],
       situation: {
@@ -1421,7 +1536,7 @@ export default {
         {
           q: "Six sigma is often translated as 3.4 defects per million opportunities. Is that right for a perfectly centred process with the spec limits at ±6σ?",
           options: [
-            "Yes, then it is exactly 3.4 per million",
+            "Yes, then it is simply 3.4 per million",
             "No, then it is about 2,700 per million",
             "No, then it is about 63 per million",
             "No, far fewer: the 3.4 assumes a shift",
@@ -1430,58 +1545,177 @@ export default {
           why: "Centred at ±6σ it is about 0.002 per million. The 3.4 comes from the assumption that the mean shifts 1.5σ in the long run, which puts the limit at 4.5σ.",
         },
       ],
-      teach: [
-        "Six Sigma started around 1986 at Motorola, with engineer Bill Smith, and later grew big at GE. The sigma level says how many standard deviations fit between the process mean and the nearest spec limit. In the short term it is roughly 3 × Cpk.\n\nIn practice someone says “we’re at 4 sigma” and means a defect rate. Then you need to know how he calculates, because there are two conventions.",
-        "DPMO (defects per million opportunities) counts defects per chance of a defect, not per product. A circuit board with 500 solder joints has 500 opportunities per piece. 1,000 boards with 35 bad joints in total: 35 / (1,000 × 500) × 1,000,000 = 70 DPMO.\n\nUseful for comparing unlike products, but also easy to game: count more opportunities per product and your DPMO drops while nothing gets better.",
-        "The 1.5σ shift: Motorola assumed that a process mean can drift by up to 1.5σ in the long run. A “6 sigma” process is then treated in the long run as 4.5σ from the limit: 3.4 DPMO. Without that assumption, a centred 6σ process gives about 0.002 ppm.\n\nThe usual table, with the shift included: 3σ is 66,807 DPMO, 4σ is 6,210, 5σ is 233, 6σ is 3.4.",
-        "What experts argue about: the 1.5 is an empirical figure, not a law of nature. Statistician Donald Wheeler argues it has no sound basis: nothing guarantees that an unpredictable process drifts no more than 1.5σ. A stable process with a good control chart may drift much less, an uncontrolled one much more.\n\nIn practice: always ask whether a sigma level was calculated with or without the shift, and prefer measured ppm and Ppk.",
-        "For a whole line you look at yield. First pass yield (FPY) is the share of products that go through a step without repair or scrap. Rolled throughput yield (RTY) multiplies the FPY of all steps: 95%, 98% and 97% give 0.95 × 0.98 × 0.97 = 90.3%.\n\nThe difference is the hidden factory: the repair station that shows up in no final figure, because a repaired product simply counts as good.",
+      parts: [
+        {
+          id: "level",
+          title: "The sigma level",
+          teach: [
+            "Six Sigma started around 1986 at Motorola, with engineer Bill Smith, and later grew big at GE. The sigma level says how many standard deviations fit between the process mean and the nearest spec limit. In the short term it is roughly 3 × Cpk.\n\nIn practice someone says “we’re at 4 sigma” and means a defect rate. Then you need to know how he calculates, because there are two conventions.",
+          ],
+          why: [
+            "The more standard deviations fit between the mean and the limit, the fewer parts fall outside. The sigma level expresses that room in one number, so you can only compare it if you know how it was calculated.",
+          ],
+          simpler: [
+            "Think of the coffee cup that you carry down the corridor. The more room between the coffee level and the rim, the less you spill. The sigma level counts such room in steps of the usual wobble.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "dpmo",
+          title: "DPMO: defects per opportunity",
+          teach: [
+            "DPMO (defects per million opportunities) counts defects per chance of a defect, not per product. A circuit board with 500 solder joints has 500 opportunities per piece. 1,000 boards with 35 bad joints in total give 70 DPMO.\n\nUseful for comparing unlike products, but also easy to game: count more opportunities per product and your DPMO drops while nothing gets better.",
+          ],
+          why: [
+            "A product with many chances for a defect quickly looks worse than a simple product. Counting per opportunity compares unequal products more fairly, but whoever adds opportunities makes the figure prettier without a better process.",
+          ],
+          simpler: [
+            "Think of the typos in newsletters. A long letter has more words and so more chances for a mistake. Comparing fairly is done per word, not per letter. Count extra words and it looks better than it is.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "shift",
+          title: "The 1.5σ shift",
+          teach: [
+            "The 1.5σ shift: Motorola assumed that a process mean can drift by up to 1.5σ in the long run. A “6 sigma” process is then treated in the long run as 4.5σ from the limit: 3.4 DPMO. Without that assumption, a centred 6σ process gives about 0.002 ppm.\n\nThe usual table, with the shift included: 3σ is 66,807 DPMO, 4σ is 6,210, 5σ is 233, 6σ is 3.4.",
+          ],
+          why: [
+            "In the long run the mean of a process drifts. Motorola therefore counted with a limit that comes closer, which is why six sigma in the table stands for far more defects than a centred process would give.",
+          ],
+          simpler: [
+            "Think of the sailing boat that slowly drifts off course in the current. Whoever expects the ship to drift far plans a wider margin. The assumption about the drifting decides how much room you allow.",
+          ],
+          ask: ["r2"],
+        },
+        {
+          id: "debate",
+          title: "What experts dispute",
+          teach: [
+            "What experts argue about: the 1.5 is an empirical figure, not a law of nature. Statistician Donald Wheeler criticises it: there is no sound basis for it: nothing guarantees that an unpredictable process drifts no more than 1.5σ. A stable process with a good control chart may drift much less, an uncontrolled one much more.\n\nIn practice: always ask whether a sigma level was calculated with or without the shift, and prefer measured ppm and Ppk.",
+          ],
+          why: [
+            "The 1.5 comes from experience and not from proof. How much a process really drifts depends on how well it is watched, so a fixed number does not fit every process.",
+          ],
+          simpler: [
+            "Think of the rule of thumb that rush hour starts at the end of the afternoon. On average that holds, but not every day and not on every road. A rule of thumb is handy, until you take the rule for a law of nature.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "rty",
+          title: "Rolled throughput yield and hidden factory",
+          teach: [
+            "For a whole line you look at yield. First pass yield (FPY) is the share of products that go through a step without repair or scrap. Rolled throughput yield (RTY) multiplies the FPY of all steps: 95%, 98% and 97% together give about 90%.\n\nThe difference is the hidden factory: the repair station that shows up in no final figure, because a repaired product simply counts as good.",
+          ],
+          why: [
+            "Every step that makes a product need repair removes that product from the first pass yield. Together all steps show a lower rolled throughput yield than the final figure, because repair counts as good there.",
+          ],
+          simpler: [
+            "Think of the relay race in which every runner usually hands over the baton well. Still the baton regularly drops along the way, and together the team by no means always crosses the line cleanly. The final result hides the missed handovers.",
+          ],
+          ask: ["r4", "c0"],
+        },
+        {
+          id: "line",
+          title: "Example: the module line",
+          example: {
+            kind: "faded",
+            text: "A line for electronic modules has four steps. FPY per step: soldering 96%, in-circuit test 92%, housing assembly 99%, final test 97%. The management report only shows the final test: “97% good”.\n\nThe rolled throughput yield of the whole line comes out at about 85%.",
+            ask: "What does that rolled throughput yield say next to the 97% in the report, and where would you look first as a consultant?",
+            reveal: "The report shows 97%, but of every 1,000 modules about 150 go to repair or scrap at least once.\n\nThe biggest leak is testing: 8 in 100 modules drop out there. Start there, with a Pareto chart of the fault codes; often part of them turn out to be solder defects that only show up at test.",
+          },
+          ask: ["r5"],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "A line for electronic modules has four steps. FPY per step: soldering 96%, in-circuit test 92%, housing assembly 99%, final test 97%. The management report only shows the final test: “97% good”.\n\nOf every 1,000 modules that start, 960 get through soldering without repair, and after testing 960 × 0.92 = 883.",
-        ask: "What is the rolled throughput yield (RTY) of the whole line, and where would you look first as a consultant?",
-        reveal: "RTY = 0.96 × 0.92 × 0.99 × 0.97 = 0.848, about 85%. Of every 1,000 modules, about 150 go to repair or scrap at least once, while the report shows 97%.\n\nThe biggest leak is testing: 8 in 100 modules drop out there. Start there, with a Pareto chart of the fault codes; often part of them turn out to be solder defects that only show up at test.",
-      },
       said: "What engineers say: “Is that four sigma with or without the one-and-a-half shift? And what’s the RTY? Because 97% at the end says nothing about what goes on in the repair corner.”",
       recall: [
         {
-          q: "2,000 circuit boards with 250 solder joints each have 40 bad joints in total. How many defects per million opportunities (DPMO) is that?",
-          number: 80,
-          tolerance: 0.5,
-          unit: "DPMO",
-          hint: "Defects divided by (number of products × opportunities per product), times one million.",
-          why: "40 / (2,000 × 250) = 40 / 500,000 = 0.00008; times 1,000,000 is 80 DPMO.",
-        },
-        {
-          q: "Three steps have a first pass yield (FPY) of 90%, 95% and 98%. What is the rolled throughput yield (RTY), in %?",
-          number: 83.8,
-          tolerance: 0.1,
-          unit: "%",
-          hint: "Multiply the FPY of all steps as fractions, then turn the result back into a percentage.",
-          why: "0.90 × 0.95 × 0.98 = 0.8379, so 83.8%: lower than any single step.",
-        },
-        {
-          q: "Why does six sigma stand for 3.4 DPMO in the usual table?",
+          q: "A manager asks what the sigma level of a line actually measures. Which answer fits best?",
           options: [
-            "A centred 6σ process gives exactly 3.4 per million",
-            "Motorola assumed the mean drifts by up to 1.5σ",
-            "Because ISO 9001 prescribes that number",
-            "Because 6 × 0.57 is about 3.4",
+            "The number of standard deviations between the mean and the nearest spec limit",
+            "The number of defects the process makes per million parts",
+            "The number of steps into which the process is divided",
+            "The number of readings used to determine the standard deviation",
           ],
-          answer: "Motorola assumed the mean drifts by up to 1.5σ",
-          why: "With the shift, the limit is 4.5σ from the mean; the tail beyond it is 3.4 per million.",
+          answer: "The number of standard deviations between the mean and the nearest spec limit",
+          why: "The sigma level counts how many standard deviations fit between the mean and the nearest limit.",
         },
         {
-          q: "A department doubles the number of opportunities per product in its DPMO count, without changing anything in the process. What happens?",
+          q: "A department compares a simple product with few chances for defects and a complex product with many. Why is DPMO handy for that?",
           options: [
-            "DPMO halves while nothing got better",
-            "DPMO doubles, because there are more chances",
-            "Quality really goes up by a factor of two",
-            "The sigma level drops by about one sigma",
+            "Defects are counted per opportunity, so the products can be compared more fairly",
+            "DPMO counts the defects the customer sees",
+            "DPMO divides the defects by the number of employees",
+            "DPMO shows which machine makes the defects",
           ],
-          answer: "DPMO halves while nothing got better",
-          why: "The same defects are divided by twice as many opportunities. So always ask what counts as an opportunity.",
+          answer: "Defects are counted per opportunity, so the products can be compared more fairly",
+          why: "Counting per opportunity makes unequal products comparable. It says nothing about who or what causes the defects.",
+        },
+        {
+          q: "Motorola calculated the sigma table with a shift of the mean. Over which period and how far does that assumption go?",
+          options: [
+            "In the long run up to 1.5σ",
+            "In the short term up to 0.5σ",
+            "Within a day up to 3σ",
+            "With a centred process up to 6σ",
+          ],
+          answer: "In the long run up to 1.5σ",
+          why: "The assumption is drift in the long run up to 1.5σ.",
+        },
+        {
+          q: "A trainer says the 1.5σ shift is a law of nature. What is the best thing to say against that?",
+          options: [
+            "It is an empirical figure: stable processes drift less, uncontrolled ones more",
+            "It is right, since Motorola measured it in the factories’ processes",
+            "It is right for a process with many steps, but not with few steps",
+            "The number is too small, it should be 3σ",
+          ],
+          answer: "It is an empirical figure: stable processes drift less, uncontrolled ones more",
+          why: "The number is an assumption from experience. How well a process is controlled decides how much it drifts.",
+        },
+        {
+          q: "A line has steps with a first pass yield between 92% and 99%. Which statements about the rolled throughput yield are true? Select all that apply.",
+          kind: "all",
+          options: [
+            "It is lower than the first pass yield of the separate steps",
+            "Repair that counts as good does not disappear from the rolled throughput yield",
+            "It equals the first pass yield of the last step",
+            "It is the average of the first pass yield per step",
+            "It makes the hidden factory visible",
+          ],
+          answers: [
+            "It is lower than the first pass yield of the separate steps",
+            "Repair that counts as good does not disappear from the rolled throughput yield",
+            "It makes the hidden factory visible",
+          ],
+          why: "The rolled throughput yield multiplies all steps and is therefore lower than each step. It counts repair and shows the hidden factory. It is not the last step and not an average.",
+        },
+        {
+          q: "A factory reports 98% good at final inspection, while repair work happens daily at that inspection. What is the best first question?",
+          kind: "best",
+          options: [
+            "How often the final inspection is done per day",
+            "Whether the customer accepts 98% good",
+            "What the first pass yield per step is, including the repair",
+            "How many inspectors work at the final inspection",
+          ],
+          answer: "What the first pass yield per step is, including the repair",
+          close: "Whether the customer accepts 98% good",
+          why: "The repair is in no final figure. Looking per step shows where products drop out.",
+        },
+      ],
+      practice: [
+        {
+          q: "Match each term to its explanation.",
+          kind: "match",
+          pairs: [
+            ["Sigma level", "Number of standard deviations between mean and nearest limit"],
+            ["DPMO", "Defects per million opportunities for a defect"],
+            ["First pass yield", "Share of products that pass a step without repair"],
+            ["Hidden factory", "Repair work that is visible in no final figure"],
+          ],
+          why: "The sigma level measures the room, DPMO counts defects per opportunity, FPY looks at one step and the hidden factory is the repair the final figure does not show.",
         },
       ],
       situation: {

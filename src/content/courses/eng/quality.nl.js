@@ -1319,63 +1319,178 @@ export default {
           options: [
             "Sterk: 1,40 ligt boven de eis van 1,33",
             "Zwak: de foutmarge bij 25 delen is groot",
-            "Sterk, want alle 25 delen zaten binnen spec",
-            "Dat hangt af van de prijs van het deel",
+            "Sterk, want de 25 delen zaten binnen spec",
+            "Dat hangt af van de leverancier van de delen",
           ],
           answer: "Zwak: de foutmarge bij 25 delen is groot",
           why: "Een Cpk uit 25 delen is een schatting met een brede band; de echte waarde kan ruim onder de 1,33 liggen. En één ochtend laat het verloop over dagen niet zien.",
         },
       ],
-      teach: [
-        "Een capability-studie is een kleine meetcampagne, in twee soorten. Een machinestudie (machine study) meet zo’n 50 delen direct na elkaar, met één operator, één batch materiaal en één gereedschap: wat kan de machine zelf? Daar komt de Cmk uit (machine capability index), waarvoor klanten zoals Bosch vaak 1,67 of hoger vragen.\n\nEen processtudie (process study) meet over dagen of weken, met alle normale wisselingen: ploegen, batches, gereedschapswissels. Daar komen Cpk en Ppk uit, met als gangbaar minimum 1,33.",
-        "De volgorde: eerst het meetmiddel controleren (een gauge R&R, zie het control plan), dan de delen meten en in volgorde vastleggen, dan een regelkaart: was het proces stabiel? Pas daarna een Cpk uitrekenen. Kijk ook naar het histogram, een staafdiagram van hoe vaak elke maat voorkomt: één nette bult, of twee?\n\nTwee bulten betekent vaak twee machines, twee matrijsholtes (cavities) of twee ploegen door elkaar. Eén Cpk over dat mengsel zegt weinig; splits de data.",
-        "Een Cpk uit een steekproef is een schatting met een betrouwbaarheidsinterval (confidence interval): de band waarin de echte waarde waarschijnlijk ligt. Met een gangbare benaderingsformule (zie het NIST-handboek over procesgeschiktheid) geeft een gemeten Cpk van 1,33 uit 30 delen een 95%-interval waarvan de onderkant rond de 1,0 ligt. Met 125 delen ligt die onderkant rond de 1,16.\n\nDaarom vragen klanten meer delen, of een hogere Cpk als er weinig delen zijn.",
-        "Plan de studie zo dat je de data later kunt splitsen. Leg elke meting vast in productievolgorde, met datum en tijd, machine, matrijsholte, ploeg, operator en materiaalbatch. Zonder die labels kom je er nooit achter waar een tweede bult vandaan komt.\n\nHoeveel: minstens 50 opeenvolgende delen voor een machinestudie. Voor een processtudie minstens 100 metingen in 25 of meer steekproeven (kleine groepjes delen direct na elkaar gemaakt), verspreid over een paar dagen, zoals het AIAG PPAP-handboek vraagt.",
-        "Lees de uitkomst als vergelijking. Cmk hoog, Ppk laag: de machine is in orde; de extra spreiding komt van wat er tussen uren en dagen verandert, zoals batches, gereedschapswissels en ploegen. Allebei laag: kijk naar de machine of de opspanning zelf.\n\nBij een eenzijdige specificatie (one-sided specification), zoals vlakheid maximaal 0,05 mm, reken je de Cpk alleen naar die ene grens. Zulke data zijn vaak scheef; de module Meten en SPC verdiept laat zien hoe je daarmee omgaat. Scherpe vraag: “Over hoeveel dagen, en was het stabiel?”",
+      parts: [
+        {
+          id: "kinds",
+          title: "Machinestudie en processtudie",
+          teach: [
+            "Een capability-studie is een kleine meetcampagne, in twee soorten. Een machinestudie (machine study) meet zo’n 50 delen direct na elkaar, met één operator, één batch materiaal en één gereedschap: wat kan de machine zelf? Daar komt de Cmk uit (machine capability index), waarvoor automotive klanten vaak 1,67 of hoger vragen.\n\nEen processtudie (process study) meet over dagen of weken, met alle normale wisselingen: ploegen, batches, gereedschapswissels. Daar komen Cpk en Ppk uit, met als gangbaar minimum 1,33.",
+          ],
+          why: [
+            "Wie alles constant houdt, ziet wat de machine alleen kan. Wie de normale wisselingen toelaat, ziet wat de klant in de praktijk krijgt. Die twee uitkomsten horen niet door elkaar.",
+          ],
+          simpler: [
+            "Denk aan de nieuwe fiets die je test op het rustige, vlakke pad. Zo zie je wat de fiets zelf kan. Pas als je maandenlang naar werk fietst, in regen en wind, merk je wat de dagelijkse praktijk ervan maakt.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "order",
+          title: "De volgorde van de studie",
+          teach: [
+            "De volgorde: eerst het meetmiddel controleren (een gauge R&R: een studie die laat zien hoeveel spreiding het meetmiddel zelf toevoegt), dan de delen meten en in volgorde vastleggen, dan een regelkaart: was het proces stabiel? Pas daarna een Cpk uitrekenen. Kijk ook naar het histogram, een staafdiagram van hoe vaak elke maat voorkomt: één nette bult, of twee?\n\nTwee bulten betekent vaak twee machines, twee matrijsholtes (cavities) of twee ploegen door elkaar. Eén Cpk over dat mengsel zegt weinig; splits de data.",
+          ],
+          why: [
+            "Een Cpk is alleen zinvol als de meting klopt en het proces stabiel is. Daarom controleer je het meetmiddel en de stabiliteit voordat je een getal uitrekent dat alle andere gesprekken stuurt.",
+          ],
+          simpler: [
+            "Denk aan het verven van de muur. Je plakt de randen af, controleert de kleur op de verfkaart en kijkt naar het weer. Pas daarna rol je. Draai je de volgorde om, dan zit de verf straks op de plint.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "interval",
+          title: "Hoe zeker is een Cpk?",
+          teach: [
+            "Een Cpk uit een steekproef is een schatting met een betrouwbaarheidsinterval (confidence interval): de band waarin de echte waarde waarschijnlijk ligt. Met een gangbare benaderingsformule (beschreven in het NIST e-Handbook of Statistical Methods) geeft een gemeten Cpk van 1,33 uit 30 delen een 95%-interval waarvan de onderkant rond de 1,0 ligt. Met 125 delen ligt die onderkant rond de 1,16.\n\nDaarom vragen klanten meer delen, of een hogere Cpk als er weinig delen zijn.",
+          ],
+          why: [
+            "Een steekproef is maar een deel van het proces, dus de Cpk daaruit is een schatting. Met meer delen komt die schatting dichter bij de echte waarde en wordt de onzekere band smaller.",
+          ],
+          simpler: [
+            "Denk aan de sterrenwaardering van het restaurant op de reisapp. Met weinig stemmen kan de score ver naast de werkelijkheid zitten. Met veel stemmen wordt de score betrouwbaarder, al blijft het schatten.",
+          ],
+          ask: ["r2"],
+        },
+        {
+          id: "plan",
+          title: "Plan voor splitsen en aantallen",
+          teach: [
+            "Plan de studie zo dat je de data later kunt splitsen. Leg elke meting vast in productievolgorde, met datum en tijd, machine, matrijsholte, ploeg, operator en materiaalbatch. Zonder die labels kom je er nooit achter waar een tweede bult vandaan komt.\n\nHoeveel: minstens 50 opeenvolgende delen voor een machinestudie. Voor een processtudie minstens 100 metingen in 25 of meer steekproeven (kleine groepjes delen direct na elkaar gemaakt), verspreid over een paar dagen, zoals het AIAG PPAP-handboek vraagt.",
+          ],
+          why: [
+            "Labels bij elke meting leggen vast wat er veranderde. Zonder die labels kun je een mengsel van machines of ploegen achteraf niet meer uit elkaar halen, en moet je de studie herhalen.",
+          ],
+          simpler: [
+            "Denk aan de vakantiefoto’s op de telefoon. Zonder datum en plaats weet je later niet meer welke foto van welke dag is. Met de labels erbij sorteer je alles alsnog, ook als je het album pas maanden later opent.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "read",
+          title: "De uitkomst lezen",
+          teach: [
+            "Lees de uitkomst als vergelijking. Cmk hoog, Ppk laag: de machine is in orde; de extra spreiding komt van wat er tussen uren en dagen verandert, zoals batches, gereedschapswissels en ploegen. Allebei laag: kijk naar de machine of de opspanning zelf.\n\nBij een eenzijdige specificatie (one-sided specification), zoals vlakheid maximaal 0,05 mm, reken je de Cpk alleen naar die ene grens. Zulke data zijn vaak scheef, en dan past de gewone normale verdeling slecht: laat een statisticus kiezen welke verdeling past. Scherpe vraag: “Over hoeveel dagen, en was het stabiel?”",
+          ],
+          why: [
+            "Cmk en Ppk naast elkaar laten zien waar de oorzaak zit. Is de machine goed maar de langere studie slecht, dan komt de spreiding van wat er tussen uren en dagen verandert.",
+          ],
+          simpler: [
+            "Denk aan de printer die in de testruimte prima werkt, maar op de drukke afdeling regelmatig vastloopt. Het apparaat is niet slecht, het papier en de drukte wisselen. Zoek wat er tussen testruimte en afdeling verandert.",
+          ],
+          ask: ["r4", "c0"],
+        },
+        {
+          id: "lathe",
+          title: "Voorbeeld: de nieuwe draaibank",
+          example: {
+            kind: "faded",
+            text: "Een nieuwe CNC-draaibank (een computergestuurde draaibank) draait een as op Ø25 ±0,020 mm. De machinestudie met 50 opeenvolgende delen geeft een Cmk van 1,78: boven de 1,67 die de klant vraagt.\n\nDrie weken later volgt de processtudie: 125 metingen in 25 steekproeven, over alle ploegen en vier materiaalbatches. Het gemiddelde ligt iets dichter bij de bovengrens en de totale spreiding is groter dan in de machinestudie. De Ppk komt uit op 0,93.",
+            ask: "Wat zegt het verschil tussen Cmk en Ppk, en wat doe je?",
+            reveal: "Een Ppk van 0,93 ligt ruim onder de 1,33.\n\nDe machine zelf kan het; de extra spreiding komt van wat er in die weken verandert. Splits de metingen per ploeg, batch en gereedschapswissel, en zoek op de regelkaart naar sprongen. Een nieuwe machine helpt niet; een opwarmroutine, een vaste offset na een gereedschapswissel of een afspraak over het materiaal misschien wel.",
+          },
+          ask: ["r5"],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "Een nieuwe CNC-draaibank (een computergestuurde draaibank) draait een as op Ø25 ±0,020 mm. Machinestudie: 50 opeenvolgende delen, gemiddelde 25,004 mm, σ 0,003 mm. De dichtstbijzijnde grens is 25,020, dus Cmk = (25,020 − 25,004) / (3 × 0,003) = 0,016 / 0,009 = 1,78: boven de 1,67 die de klant vraagt.\n\nDrie weken later volgt de processtudie: 125 metingen in 25 steekproeven, over alle ploegen en vier materiaalbatches. Gemiddelde 25,006 mm, totale σ 0,005 mm.",
-        ask: "Wat is de Ppk, en wat zegt het verschil met de Cmk?",
-        reveal: "Ppk = (25,020 − 25,006) / (3 × 0,005) = 0,014 / 0,015 = 0,93: ruim onder de 1,33.\n\nDe machine zelf kan het; de extra spreiding komt van wat er in die weken verandert. Splits de metingen per ploeg, batch en gereedschapswissel, en zoek op de regelkaart naar sprongen. Een nieuwe machine helpt niet; een opwarmroutine, een vaste offset na een gereedschapswissel of een afspraak over het materiaal misschien wel.",
-      },
       said: "Wat engineers zeggen: “De machinestudie geeft een Cmk van 1,78, maar over drie weken is de Ppk 0,93. Het is niet de machine, het is wat er tussen ploegen en batches verandert. Splits die data.”",
       recall: [
         {
-          q: "Machinestudie: specgrenzen 49,96 en 50,04 mm, gemiddelde 50,01 mm, σ 0,005 mm. Wat is de Cmk?",
-          number: 2,
-          tolerance: 0.01,
-          unit: "",
-          hint: "Zoek de dichtstbijzijnde specgrens en deel de afstand van het gemiddelde tot die grens door drie sigma.",
-          why: "De dichtstbijzijnde grens is 50,04: (50,04 − 50,01) / (3 × 0,005) = 0,03 / 0,015 = 2,0.",
-        },
-        {
-          q: "Wat controleer je eerst, voordat je delen meet voor een capability-studie?",
+          q: "Een leverancier meet 50 delen direct na elkaar, met één operator, één batch materiaal en één gereedschap. Wat laat die studie vooral zien?",
           options: [
-            "Dat de Cpk boven de 1,33 gaat uitkomen",
-            "Dat het meetmiddel goed genoeg is, met een gauge R&R",
-            "Dat alle delen op de CMM worden gemeten",
-            "Dat alle delen uit de dagploeg komen",
+            "Wat de machine zelf kan, met zo min mogelijk wisselingen",
+            "Hoe het proces over weken verloopt, met de ploegen",
+            "Of het meetmiddel goed genoeg is voor de tolerantie",
+            "Hoe goed de operator is opgeleid voor de machine",
           ],
-          answer: "Dat het meetmiddel goed genoeg is, met een gauge R&R",
-          why: "Een meetmiddel dat veel van de tolerantie opeet, telt zijn eigen spreiding bij de σ op. Eerst het meetmiddel, dan de stabiliteit, dan de procesgeschiktheid.",
+          answer: "Wat de machine zelf kan, met zo min mogelijk wisselingen",
+          why: "Een machinestudie houdt alles behalve de machine constant en geeft de Cmk.",
         },
         {
-          q: "Welke studie meet zo’n 50 delen direct na elkaar, met één operator en één batch materiaal?",
-          options: ["Een processtudie (Ppk)", "Een gauge R&R-studie", "Een machinestudie (Cmk)", "Een FMEA-sessie"],
-          answer: "Een machinestudie (Cmk)",
-          why: "Een machinestudie houdt alles behalve de machine zo constant mogelijk, om te zien wat de machine zelf kan.",
+          q: "Zet de stappen van een capability-studie in de goede volgorde, van het begin tot het eind van de studie.",
+          kind: "order",
+          items: [
+            "Het meetmiddel controleren",
+            "De delen meten en in volgorde vastleggen",
+            "Op een regelkaart kijken of het proces stabiel was",
+            "De Cpk uitrekenen",
+          ],
+          why: "Eerst het meetmiddel, dan meten en vastleggen, dan de stabiliteit en pas daarna de Cpk.",
         },
         {
-          q: "Waarom is een Cpk uit 30 delen zwak bewijs?",
+          q: "Een leverancier meet voor dezelfde machine nog veel meer delen en komt opnieuw op een Cpk van 1,33 uit. Wat verandert er aan het betrouwbaarheidsinterval?",
           options: [
-            "30 delen is te veel werk voor de meetkamer",
-            "Klanten accepteren alleen ronde aantallen",
-            "Cpk geldt pas vanaf 1.000 gemeten delen",
-            "De schatting heeft een breed betrouwbaarheidsinterval",
+            "De band wordt smaller en de onderkant komt hoger te liggen",
+            "De band wordt breder omdat er meer ruis in de data komt",
+            "De Cpk zelf stijgt omdat het gemiddelde verbetert",
+            "De band blijft gelijk omdat de Cpk gelijk blijft",
           ],
-          answer: "De schatting heeft een breed betrouwbaarheidsinterval",
-          why: "Met weinig delen kan de echte Cpk flink lager liggen dan de gemeten waarde; bij 1,33 uit 30 delen is de ondergrens ongeveer 1,0.",
+          answer: "De band wordt smaller en de onderkant komt hoger te liggen",
+          why: "Met meer delen wordt de schatting nauwkeuriger; de band om de Cpk krimpt.",
+        },
+        {
+          q: "Een klant vraagt een processtudie voor een nieuw onderdeel. Welke opzet van de studie past daarbij het best?",
+          options: [
+            "De delen van één ochtend, direct na elkaar gemeten",
+            "Minstens 100 metingen in 25 steekproeven, verspreid over dagen",
+            "50 delen met één operator, één batch en één gereedschap",
+            "Het gemiddelde van de laatste drie maanden uit het archief",
+          ],
+          answer: "Minstens 100 metingen in 25 steekproeven, verspreid over dagen",
+          why: "Een processtudie laat de normale wisselingen toe en duurt dagen; de opzet met 50 delen in een rij is de machinestudie.",
+        },
+        {
+          q: "Machinestudie en processtudie geven allebei een lage uitkomst voor dezelfde machine. Waar zoek je de oorzaak?",
+          options: [
+            "Bij de machine of de opspanning zelf",
+            "Bij wisselende ploegen en batches",
+            "Bij de huur van de machine",
+            "Bij de opleiding van de operator",
+          ],
+          answer: "Bij de machine of de opspanning zelf",
+          why: "Als ook de constante machinestudie laag is, ligt het aan de machine of opspanning; wisselingen zijn dan niet de hoofdoorzaak.",
+        },
+        {
+          q: "Een machinestudie geeft een Cmk van 2,1, maar een processtudie over twee weken geeft een Ppk van 1,1. Wat is de beste eerste stap?",
+          kind: "best",
+          options: [
+            "De metingen splitsen naar ploeg, batch en gereedschapswissel",
+            "Een nauwkeurigere machine bestellen",
+            "De tolerantie bij de klant ter discussie stellen",
+            "De machinestudie met meer delen herhalen",
+          ],
+          answer: "De metingen splitsen naar ploeg, batch en gereedschapswissel",
+          close: "De machinestudie met meer delen herhalen",
+          why: "De machine kan het, dus de extra spreiding komt uit wat er tussen uren en dagen verandert. Splitsen laat zien welke factor het is.",
+        },
+      ],
+      practice: [
+        {
+          q: "Koppel elk begrip aan de uitleg.",
+          kind: "match",
+          pairs: [
+            ["Cmk", "Cpk uit opeenvolgende delen onder constante omstandigheden"],
+            ["Processtudie", "Studie over dagen of weken met alle normale wisselingen"],
+            ["Betrouwbaarheidsinterval", "De band waarin de echte waarde waarschijnlijk ligt"],
+            ["Eenzijdige specificatie", "Een kenmerk met maar één grens"],
+          ],
+          why: "Elk begrip heeft een eigen rol: Cmk voor de machine, de processtudie voor de praktijk, het interval voor de onzekerheid en de eenzijdige specificatie voor één grens.",
         },
       ],
       situation: {
@@ -1416,7 +1531,7 @@ export default {
         {
           q: "Zes sigma wordt vaak vertaald als 3,4 fouten per miljoen kansen. Klopt dat voor een perfect gecentreerd proces met de specgrenzen op ±6σ?",
           options: [
-            "Ja, dan is het precies 3,4 per miljoen",
+            "Ja, dan is het gewoon 3,4 per miljoen",
             "Nee, dan is het zo’n 2.700 per miljoen",
             "Nee, dan is het zo’n 63 per miljoen",
             "Nee, veel minder: de 3,4 neemt een verschuiving aan",
@@ -1425,58 +1540,177 @@ export default {
           why: "Gecentreerd op ±6σ is het zo’n 0,002 per miljoen. De 3,4 komt uit de aanname dat het gemiddelde op lange termijn 1,5σ verschuift, waardoor de grens op 4,5σ komt.",
         },
       ],
-      teach: [
-        "Six Sigma ontstond rond 1986 bij Motorola, met engineer Bill Smith, en werd later groot bij GE. Het sigma-niveau (sigma level) zegt hoeveel standaardafwijkingen er passen tussen het procesgemiddelde en de dichtstbijzijnde specgrens. Op korte termijn is het ruwweg 3 × Cpk.\n\nIn de praktijk zegt iemand “we zitten op 4 sigma” en bedoelt een foutpercentage. Dan moet je weten hoe hij rekent, want er zijn twee gebruiken.",
-        "DPMO (defects per million opportunities, fouten per miljoen kansen) telt fouten per kans op een fout, niet per product. Een printplaat met 500 soldeerpunten heeft 500 kansen per stuk. 1.000 platen met samen 35 slechte soldeerpunten: 35 / (1.000 × 500) × 1.000.000 = 70 DPMO.\n\nHandig om ongelijke producten te vergelijken, maar ook te bespelen: tel meer kansen per product en je DPMO daalt, terwijl er niets beter wordt.",
-        "De 1,5σ-verschuiving (1.5 sigma shift): Motorola nam aan dat het gemiddelde van een proces op lange termijn tot 1,5σ kan verlopen. Een “6 sigma”-proces wordt dan op lange termijn gerekend als 4,5σ van de grens: 3,4 DPMO. Zonder die aanname geeft een gecentreerd 6σ-proces zo’n 0,002 ppm.\n\nDe gebruikelijke tabel, met de verschuiving meegerekend: 3σ is 66.807 DPMO, 4σ is 6.210, 5σ is 233, 6σ is 3,4.",
-        "Waar experts over discussiëren: de 1,5 is een ervaringsgetal, geen natuurwet. Statisticus Donald Wheeler vindt dat er geen goede grond voor is: niets garandeert dat een onvoorspelbaar proces niet meer dan 1,5σ verloopt. Een stabiel proces met een goede regelkaart verloopt mogelijk veel minder, een onbeheerst proces veel meer.\n\nPraktisch: vraag altijd of een sigma-niveau met of zonder verschuiving is gerekend, en kijk liever naar gemeten ppm en Ppk.",
-        "Voor een hele lijn kijk je naar rendement. Goed-in-één-keer (first pass yield, FPY) is het deel van de producten dat een stap doorloopt zonder herstel of afkeur. Het ketenrendement (rolled throughput yield, RTY) vermenigvuldigt de FPY van alle stappen: 95%, 98% en 97% geven 0,95 × 0,98 × 0,97 = 90,3%.\n\nHet verschil zit in het verborgen fabriekje (hidden factory): de herstelplek die in geen eindcijfer opduikt, omdat een hersteld product gewoon als goed telt.",
+      parts: [
+        {
+          id: "level",
+          title: "Het sigma-niveau",
+          teach: [
+            "Six Sigma ontstond rond 1986 bij Motorola, met engineer Bill Smith, en werd later groot bij GE. Het sigma-niveau (sigma level) zegt hoeveel standaardafwijkingen er passen tussen het procesgemiddelde en de dichtstbijzijnde specgrens. Op korte termijn is het ruwweg 3 × Cpk.\n\nIn de praktijk zegt iemand “we zitten op 4 sigma” en bedoelt een foutpercentage. Dan moet je weten hoe dat getal is berekend, want er zijn twee gebruiken.",
+          ],
+          why: [
+            "Hoe meer standaardafwijkingen tussen het gemiddelde en de grens passen, hoe minder delen erbuiten vallen. Het sigma-niveau drukt die ruimte uit in één getal, dus alleen als je weet hoe het is berekend, kun je het vergelijken.",
+          ],
+          simpler: [
+            "Denk aan de koffiebeker die je door de gang draagt. Hoe meer ruimte tussen het koffiepeil en de rand, hoe minder je morst. Het sigma-niveau telt zulke ruimte in stappen van de gebruikelijke schommeling.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "dpmo",
+          title: "DPMO: fouten per kans",
+          teach: [
+            "DPMO (defects per million opportunities, fouten per miljoen kansen) telt fouten per kans op een fout, niet per product. Een printplaat met 500 soldeerpunten heeft 500 kansen per stuk. 1.000 platen met samen 35 slechte soldeerpunten geven 70 DPMO.\n\nHandig om ongelijke producten te vergelijken, maar ook te bespelen: tel meer kansen per product en je DPMO daalt, terwijl er niets beter wordt.",
+          ],
+          why: [
+            "Een product met veel kansen op een fout lijkt snel slechter dan een eenvoudig product. Door per kans te tellen vergelijk je ongelijke producten eerlijker, maar wie kansen bijtelt, maakt het cijfer mooier zonder beter proces.",
+          ],
+          simpler: [
+            "Denk aan de typefouten in nieuwsbrieven. Lange brieven hebben meer woorden en dus meer kansen op fouten. Eerlijk vergelijken doe je per woord, niet per brief. Tel je extra woorden mee, dan lijkt het beter dan het is.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "shift",
+          title: "De 1,5σ-verschuiving",
+          teach: [
+            "De 1,5σ-verschuiving (1.5 sigma shift): Motorola nam aan dat het gemiddelde van een proces op lange termijn tot 1,5σ kan verlopen. Een “6 sigma”-proces wordt dan op lange termijn gerekend als 4,5σ van de grens: 3,4 DPMO. Zonder die aanname geeft een gecentreerd 6σ-proces zo’n 0,002 ppm.\n\nDe gebruikelijke tabel, met de verschuiving meegerekend: 3σ is 66.807 DPMO, 4σ is 6.210, 5σ is 233, 6σ is 3,4.",
+          ],
+          why: [
+            "Op lange termijn verloopt het gemiddelde van een proces. Motorola rekende daarom met een grens die dichterbij komt, en daarom staat zes sigma in de tabel voor veel meer fouten dan een gecentreerd proces zou geven.",
+          ],
+          simpler: [
+            "Denk aan de zeilboot die door de stroming langzaam van de koers afdrijft. Wie verwacht dat het schip ver afdrijft, plant de marge ruimer. De aanname over het afdrijven bepaalt hoeveel ruimte je rekent.",
+          ],
+          ask: ["r2"],
+        },
+        {
+          id: "debate",
+          title: "Wat experts betwisten",
+          teach: [
+            "Waar experts over discussiëren: de 1,5 is een ervaringsgetal, geen natuurwet. Statisticus Donald Wheeler bekritiseert dit: er is geen goede grond voor: niets garandeert dat een onvoorspelbaar proces niet meer dan 1,5σ verloopt. Een stabiel proces met een goede regelkaart verloopt mogelijk veel minder, een onbeheerst proces veel meer.\n\nPraktisch: vraag altijd of een sigma-niveau met of zonder verschuiving is gerekend, en kijk liever naar gemeten ppm en Ppk.",
+          ],
+          why: [
+            "De 1,5 komt uit ervaring en niet uit een bewijs. Hoeveel een proces echt verloopt, hangt af van hoe goed het wordt bewaakt, dus een vast getal past niet bij elk proces.",
+          ],
+          simpler: [
+            "Denk aan de vuistregel dat de spits aan het eind van de middag begint. Gemiddeld klopt dat, maar niet elke dag en niet op elke weg. Vuistregels helpen, tot je ze voor natuurwetten houdt.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "rty",
+          title: "Ketenrendement en verborgen fabriekje",
+          teach: [
+            "Voor een hele lijn kijk je naar rendement. Goed-in-één-keer (first pass yield, FPY) is het deel van de producten dat een stap doorloopt zonder herstel of afkeur. Het ketenrendement (rolled throughput yield, RTY) vermenigvuldigt de FPY van alle stappen: 95%, 98% en 97% geven samen zo’n 90%.\n\nHet verschil zit in het verborgen fabriekje (hidden factory): de herstelplek die in geen eindcijfer opduikt, omdat een hersteld product gewoon als goed telt.",
+          ],
+          why: [
+            "Elke stap die een product eerst moet herstellen, haalt dat product uit de goed-in-één-keer. Samen laten alle stappen een lager ketenrendement zien dan het eindcijfer, omdat herstel daar als goed telt.",
+          ],
+          simpler: [
+            "Denk aan de estafette waarin elke loper de stok meestal goed doorgeeft. Toch valt de stok onderweg regelmatig, en samen komt de ploeg lang niet altijd goed over de streep. Het eindresultaat verbergt de gemiste overdrachten.",
+          ],
+          ask: ["r4", "c0"],
+        },
+        {
+          id: "line",
+          title: "Voorbeeld: de modulelijn",
+          example: {
+            kind: "faded",
+            text: "Een lijn voor elektronicamodules heeft vier stappen. FPY per stap: solderen 96%, in-circuit testen 92%, behuizing monteren 99%, eindtest 97%. Het managementrapport toont alleen de eindtest: “97% goed”.\n\nHet ketenrendement van de hele lijn komt uit op zo’n 85%.",
+            ask: "Wat zegt dat ketenrendement naast de 97% uit het rapport, en waar zou jij als consultant als eerste kijken?",
+            reveal: "Het rapport laat 97% zien, maar van elke 1.000 modules gaan er zo’n 150 minstens één keer naar herstel of afkeur.\n\nDe grootste lekkage is het testen: 8 op de 100 modules vallen daar uit. Daar begin je, met een pareto-diagram van de foutcodes; vaak blijkt een deel daarvan een soldeerfout die pas bij het testen zichtbaar wordt.",
+          },
+          ask: ["r5"],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "Een lijn voor elektronicamodules heeft vier stappen. FPY per stap: solderen 96%, in-circuit testen 92%, behuizing monteren 99%, eindtest 97%. Het managementrapport toont alleen de eindtest: “97% goed”.\n\nVan elke 1.000 modules die beginnen, komen er na solderen 960 zonder herstel door, en na testen 960 × 0,92 = 883.",
-        ask: "Wat is het ketenrendement (RTY) van de hele lijn, en waar zou jij als consultant als eerste kijken?",
-        reveal: "RTY = 0,96 × 0,92 × 0,99 × 0,97 = 0,848, zo’n 85%. Van elke 1.000 modules gaan er zo’n 150 minstens één keer naar herstel of afkeur, terwijl het rapport 97% laat zien.\n\nDe grootste lekkage is het testen: 8 op de 100 modules vallen daar uit. Daar begin je, met een pareto-diagram van de foutcodes; vaak blijkt een deel daarvan een soldeerfout die pas bij het testen zichtbaar wordt.",
-      },
       said: "Wat engineers zeggen: “Zeg je vier sigma met of zonder die anderhalve verschuiving? En wat is de RTY? Want 97% aan het eind zegt niks over wat er in de herstelhoek gebeurt.”",
       recall: [
         {
-          q: "2.000 printplaten met elk 250 soldeerpunten hebben samen 40 slechte soldeerpunten. Hoeveel fouten per miljoen kansen (DPMO) is dat?",
-          number: 80,
-          tolerance: 0.5,
-          unit: "DPMO",
-          hint: "Fouten gedeeld door (aantal producten × kansen per product), maal een miljoen.",
-          why: "40 / (2.000 × 250) = 40 / 500.000 = 0,00008; maal 1.000.000 is 80 DPMO.",
-        },
-        {
-          q: "Drie stappen hebben een goed-in-één-keer (FPY) van 90%, 95% en 98%. Wat is het ketenrendement (RTY), in %?",
-          number: 83.8,
-          tolerance: 0.1,
-          unit: "%",
-          hint: "Vermenigvuldig de FPY van alle stappen als fractie, en maak er weer een percentage van.",
-          why: "0,90 × 0,95 × 0,98 = 0,8379, dus 83,8%: lager dan elke stap apart.",
-        },
-        {
-          q: "Waarom staat zes sigma in de gangbare tabel voor 3,4 DPMO?",
+          q: "Een manager vraagt wat het sigma-niveau van een lijn eigenlijk meet. Welk antwoord klopt het best?",
           options: [
-            "Een gecentreerd 6σ-proces geeft precies 3,4 per miljoen",
-            "Motorola nam aan dat het gemiddelde tot 1,5σ verloopt",
-            "Omdat ISO 9001 dat getal zo voorschrijft",
-            "Omdat 6 × 0,57 ongeveer 3,4 is",
+            "Het aantal standaardafwijkingen tussen het gemiddelde en de dichtstbijzijnde specgrens",
+            "Het aantal fouten dat het proces maakt per miljoen delen",
+            "Het aantal stappen waarin het proces is opgedeeld",
+            "Het aantal metingen waarmee de standaardafwijking is bepaald",
           ],
-          answer: "Motorola nam aan dat het gemiddelde tot 1,5σ verloopt",
-          why: "Met de verschuiving ligt de grens op 4,5σ van het gemiddelde; de staart daarbuiten is 3,4 per miljoen.",
+          answer: "Het aantal standaardafwijkingen tussen het gemiddelde en de dichtstbijzijnde specgrens",
+          why: "Het sigma-niveau telt hoeveel standaardafwijkingen er tussen het gemiddelde en de dichtstbijzijnde grens passen.",
         },
         {
-          q: "Een afdeling verdubbelt het aantal kansen per product in de DPMO-telling, zonder iets aan het proces te veranderen. Wat gebeurt er?",
+          q: "Een afdeling vergelijkt een eenvoudig product met weinig kansen op fouten en een ingewikkeld product met veel kansen. Waarom is DPMO daarvoor handig?",
           options: [
-            "De DPMO halveert, terwijl er niets beter is",
-            "De DPMO verdubbelt, want er zijn meer kansen",
-            "De kwaliteit gaat echt met een factor twee omhoog",
-            "Het sigma-niveau daalt met ongeveer één sigma",
+            "Fouten worden per kans geteld, dus de producten zijn eerlijker te vergelijken",
+            "DPMO telt de fouten die de klant ziet",
+            "DPMO deelt de fouten door het aantal medewerkers",
+            "DPMO laat zien welke machine de fouten maakt",
           ],
-          answer: "De DPMO halveert, terwijl er niets beter is",
-          why: "Dezelfde fouten worden gedeeld door twee keer zoveel kansen. Vraag daarom altijd wat er als kans telt.",
+          answer: "Fouten worden per kans geteld, dus de producten zijn eerlijker te vergelijken",
+          why: "Per kans tellen maakt ongelijke producten vergelijkbaar. Het zegt niets over wie of wat de fouten veroorzaakt.",
+        },
+        {
+          q: "Motorola rekende de sigma-tabel met een verschuiving van het gemiddelde. Over welke periode en hoe ver gaat die aanname uit?",
+          options: [
+            "Op lange termijn tot 1,5σ",
+            "Op korte termijn tot 0,5σ",
+            "Binnen een dag tot 3σ",
+            "Bij een gecentreerd proces tot 6σ",
+          ],
+          answer: "Op lange termijn tot 1,5σ",
+          why: "De aanname is verloop op lange termijn tot 1,5σ.",
+        },
+        {
+          q: "Een trainer zegt dat de 1,5σ-verschuiving een natuurwet is. Wat is daar het beste tegenin te brengen?",
+          options: [
+            "Het is een ervaringsgetal: stabiele processen verlopen minder, onbeheerste meer",
+            "Het klopt, want Motorola mat het bij de processen in de fabrieken",
+            "Het klopt voor een proces met veel stappen, maar niet met weinig stappen",
+            "Het getal is te klein, het hoort 3σ te zijn",
+          ],
+          answer: "Het is een ervaringsgetal: stabiele processen verlopen minder, onbeheerste meer",
+          why: "Het getal is een aanname uit ervaring. Hoe goed een proces wordt bewaakt, bepaalt hoeveel het verloopt.",
+        },
+        {
+          q: "Een lijn heeft stappen met een goed-in-één-keer tussen 92% en 99%. Welke uitspraken over het ketenrendement kloppen? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Het is lager dan de goed-in-één-keer van de afzonderlijke stappen",
+            "Herstel dat als goed telt, verdwijnt niet uit het ketenrendement",
+            "Het is gelijk aan de goed-in-één-keer van de laatste stap",
+            "Het is het gemiddelde van de goed-in-één-keer per stap",
+            "Het maakt het verborgen fabriekje zichtbaar",
+          ],
+          answers: [
+            "Het is lager dan de goed-in-één-keer van de afzonderlijke stappen",
+            "Herstel dat als goed telt, verdwijnt niet uit het ketenrendement",
+            "Het maakt het verborgen fabriekje zichtbaar",
+          ],
+          why: "Het ketenrendement vermenigvuldigt alle stappen en is dus lager dan elke stap. Het telt herstel mee en laat het verborgen fabriekje zien. Het is niet de laatste stap en geen gemiddelde.",
+        },
+        {
+          q: "Een fabriek meldt 98% goed bij de eindinspectie, terwijl bij die inspectie dagelijks herstelwerk plaatsvindt. Wat is de beste eerste vraag?",
+          kind: "best",
+          options: [
+            "Hoe vaak de eindinspectie per dag wordt uitgevoerd",
+            "Of de klant 98% goed accepteert",
+            "Wat de goed-in-één-keer per stap is, inclusief het herstel",
+            "Hoeveel inspecteurs er bij de eindinspectie werken",
+          ],
+          answer: "Wat de goed-in-één-keer per stap is, inclusief het herstel",
+          close: "Of de klant 98% goed accepteert",
+          why: "Het herstel zit in geen eindcijfer. Per stap kijken laat zien waar de producten uitvallen.",
+        },
+      ],
+      practice: [
+        {
+          q: "Koppel elk begrip aan de uitleg.",
+          kind: "match",
+          pairs: [
+            ["Sigma-niveau", "Aantal standaardafwijkingen tussen gemiddelde en dichtstbijzijnde grens"],
+            ["DPMO", "Fouten per miljoen kansen op een fout"],
+            ["Goed-in-één-keer", "Deel van de producten dat een stap zonder herstel doorloopt"],
+            ["Verborgen fabriekje", "Herstelwerk dat in geen eindcijfer zichtbaar is"],
+          ],
+          why: "Het sigma-niveau meet de ruimte, DPMO telt fouten per kans, FPY kijkt naar één stap en het verborgen fabriekje is het herstel dat het eindcijfer niet laat zien.",
         },
       ],
       situation: {
