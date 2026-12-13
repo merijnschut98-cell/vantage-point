@@ -244,7 +244,7 @@ export default {
           id: 'buckets',
           title: 'Four bins and the Must test',
           teach: [
-            'MoSCoW is a way to sort requirements into four bins: Must have, Should have, Could have and Won’t have this time. The two o’s are only there to make it pronounceable.\n\nDai Clegg devised it in 1994 at Oracle, for development projects with little time. It later became a fixed part of DSDM, an agile project method now kept by the Agile Business Consortium. It is the most common way to prioritise requirements in ERP and MES projects.',
+            'MoSCoW is a way to sort requirements into four bins: Must have, Should have, Could have and Won’t have this time. The two o’s are only there to make it pronounceable.\n\nDai Clegg devised it in 1994, for development projects with little time. It later became a fixed part of DSDM, an agile project method now kept by the Agile Business Consortium. It is the most common way to prioritise requirements in ERP and MES projects.',
             'A Must have is something without which go-live makes no sense, or is unsafe or illegal. DSDM calls the Musts the Minimum Usable SubseT. The test question: “If this is missing, do we postpone go-live?” If the answer is “no, we would work around it”, it is not a Must.\n\nA Should have is important, but a workaround is possible for a while. A Could have is nice to have and goes first when time runs short.',
           ],
           why: [
@@ -1968,7 +1968,7 @@ export default {
           id: 'timing',
           title: 'Timing: not in peak season',
           teach: [
-            'Timing matters as much as the approach. In 1999 the American chocolate maker Hershey went live with a new ERP just as the Halloween orders were coming in, and according to CIO magazine could not deliver about 100 million dollars of orders that season.\n\nThe lesson: never go live in your peak season. A sharp question: “What is our quietest month, and is go-live planned there?”',
+            'Timing matters as much as the approach. In 1999 the American chocolate maker Hershey went live with a new ERP in July, and according to CIO magazine its order problems in the Halloween season meant it could not deliver about 100 million dollars of orders.\n\nThe lesson: never go live in your peak season. A sharp question: “What is our quietest month, and is go-live planned there?”',
           ],
           why: [
             'In peak season there is no room to fix problems, and every missed order costs revenue you do not win back. A quiet month gives time to stabilise.',
@@ -2815,7 +2815,7 @@ export default {
           id: 'levels',
           title: 'Test levels up to the UAT',
           teach: [
-            'An ERP or MES project has several test levels. First the partner tests its own configuration: the system test. Then the chain test: a whole process across all systems, such as order to MES to label to shipment to invoice.\n\nThen the UAT, the user acceptance test: the future users check whether the system supports their work, and accept it. ISTQB, the international board for software testing, described acceptance testing as formal testing against user needs, requirements and business processes.',
+            'An ERP or MES project has several test levels. First the partner tests its own configuration: the system test. Then the chain test: a whole process across all systems, such as order to MES to label to shipment to invoice.\n\nThen the UAT, the user acceptance test: the future users check whether the system supports their work, and accept it. According to the glossary of ISTQB, the international board for software testing, acceptance testing is about deciding whether to accept the system.',
           ],
           why: [
             'Each test level catches different faults: the partner tests its own work, the chain test the handovers between systems, and only the UAT checks whether the work of the users fits. So one level cannot replace another.',

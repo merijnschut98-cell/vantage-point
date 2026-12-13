@@ -244,7 +244,7 @@ export default {
           id: 'buckets',
           title: 'De vier bakken en de Must-toets',
           teach: [
-            'MoSCoW is een manier om requirements in vier bakken te sorteren: Must have, Should have, Could have en Won’t have this time. De twee o’s staan er alleen in om het uitspreekbaar te maken.\n\nDai Clegg bedacht het in 1994 bij Oracle, voor ontwikkelprojecten met weinig tijd. Later werd het een vast onderdeel van DSDM, een agile projectmethode die nu wordt beheerd door het Agile Business Consortium. In ERP- en MES-projecten is het de gangbaarste manier om te prioriteren.',
+            'MoSCoW is een manier om requirements in vier bakken te sorteren: Must have, Should have, Could have en Won’t have this time. De twee o’s staan er alleen in om het uitspreekbaar te maken.\n\nDai Clegg bedacht het in 1994, voor ontwikkelprojecten met weinig tijd. Later werd het een vast onderdeel van DSDM, een agile projectmethode die nu wordt beheerd door het Agile Business Consortium. In ERP- en MES-projecten is het de gangbaarste manier om te prioriteren.',
             'Een Must have is iets zonder wat de go-live geen zin heeft, of onveilig of onwettig is. DSDM noemt de Musts de Minimum Usable SubseT. De toetsvraag: “Als dit ontbreekt, stellen we de go-live dan uit?” Is het antwoord “nee, we werken eromheen”, dan is het geen Must.\n\nEen Should have is belangrijk, maar een tijdelijke omweg kan. Een Could have is mooi meegenomen en valt als eerste af als de tijd krap wordt.',
           ],
           why: [
@@ -1968,7 +1968,7 @@ export default {
           id: 'timing',
           title: 'De timing: niet in het piekseizoen',
           teach: [
-            'De timing telt net zo zwaar als de aanpak. In 1999 ging de Amerikaanse chocolademaker Hershey live met een nieuw ERP precies toen de bestellingen voor Halloween binnenkwamen, en kon volgens het blad CIO dat seizoen voor zo’n 100 miljoen dollar aan orders niet leveren.\n\nDe les: ga nooit live in je piekseizoen. Een scherpe vraag: “Wat is onze rustigste maand, en staat de go-live daar gepland?”',
+            'De timing telt net zo zwaar als de aanpak. In 1999 ging de Amerikaanse chocolademaker Hershey in juli live met een nieuw ERP, en kon volgens het blad CIO door orderproblemen in het Halloweenseizoen voor zo’n 100 miljoen dollar aan orders niet leveren.\n\nDe les: ga nooit live in je piekseizoen. Een scherpe vraag: “Wat is onze rustigste maand, en staat de go-live daar gepland?”',
           ],
           why: [
             'In het piekseizoen is er geen ruimte om problemen op te lossen, en elke gemiste order kost omzet die je niet meer inhaalt. Een rustige maand geeft tijd om te stabiliseren.',
@@ -2815,7 +2815,7 @@ export default {
           id: 'levels',
           title: 'Testniveaus tot en met UAT',
           teach: [
-            'Een ERP- of MES-project heeft meerdere testniveaus. Eerst test de partner de eigen configuratie: de systeemtest. Dan de ketentest: een heel proces over alle systemen heen, zoals order naar MES naar etiket naar verzending naar factuur.\n\nDan de UAT, de gebruikersacceptatietest (user acceptance test): de toekomstige gebruikers controleren of het systeem hun werk ondersteunt, en accepteren het. ISTQB, de internationale organisatie voor softwaretesten, omschreef acceptatietesten als formeel testen tegen de behoeften van gebruikers, requirements en bedrijfsprocessen.',
+            'Een ERP- of MES-project heeft meerdere testniveaus. Eerst test de partner de eigen configuratie: de systeemtest. Dan de ketentest: een heel proces over alle systemen heen, zoals order naar MES naar etiket naar verzending naar factuur.\n\nDan de UAT, de gebruikersacceptatietest (user acceptance test): de toekomstige gebruikers controleren of het systeem hun werk ondersteunt, en accepteren het. Volgens de woordenlijst van ISTQB, de internationale organisatie voor softwaretesten, draait acceptatietesten om de vraag of het systeem wordt geaccepteerd.',
           ],
           why: [
             'Elk testniveau vangt andere fouten: de partner test het eigen werk, de ketentest de overgangen tussen systemen, en pas de UAT toetst of het werk van de gebruikers past. Daarom kan het ene niveau het andere niet vervangen.',
