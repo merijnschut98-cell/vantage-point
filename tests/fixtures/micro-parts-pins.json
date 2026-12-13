@@ -3914,6 +3914,32 @@
       "zchart",
       "auto",
       "share"
+    ],
+    "eng.spc.capread": [
+      "report",
+      "curves",
+      "before"
+    ],
+    "eng.spc.ppk": [
+      "cpk",
+      "ppk",
+      "stable",
+      "targets",
+      "flatter"
+    ],
+    "eng.spc.nonnormal": [
+      "skew",
+      "oneside",
+      "plot",
+      "fit",
+      "why"
+    ],
+    "eng.spc.capspec": [
+      "ask",
+      "sigma",
+      "time",
+      "cpm",
+      "manager"
     ]
   }
 }

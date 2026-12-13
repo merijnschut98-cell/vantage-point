@@ -1771,17 +1771,69 @@ export default {
           "why": "Zero out of 125 is consistent with thousands of ppm; the fitted spread predicts the tails, if the data is stable and the curve fits."
         }
       ],
-      "teach": [
-        "Capability compares the process spread with the tolerance (Quality basics, Capability: Cp and Cpk). A capability report from SPC software shows a histogram, a bar chart of how often each size occurs, with the spec limits and target drawn in.\n\nOver it lie two fitted curves: within (short-term spread inside subgroups) and overall (all the data). Beside them: Cp and Cpk from the within spread, Pp and Ppk from the overall spread, and three ppm figures.",
-        "Observed ppm counts the parts in the sample that were really out of spec. With 125 parts, zero out of spec proves little. The rule of three: with zero failures in n parts, the true rate is below about 3 / n with 95% confidence (Hanley and Lippman-Hand, 1983). For 125 parts that is 2.4%, or 24,000 ppm.\n\nExpected ppm comes from the fitted curve: what the spread predicts beyond the limits. It is only as good as the curve and the stability.",
-        "Compare the two curves. An overall curve much wider than the within curve means the process moves between subgroups: lots, setups, shifts. The next lesson, Cpk versus Ppk, digs into that.\n\nRead the histogram shape too: two humps (two streams mixed), a cliff at a spec limit with nothing beyond it (bad parts sorted out before measuring), or a comb with gaps (the gauge rounds to coarse steps).",
-        "Before any number, check the boxes on the report: how many parts and subgroups, over what period; the control chart beside it (stable?); which spec and target were typed in. A wrong spec in the software is a common, embarrassing error.\n\nAnd the gauge: was it studied (first topic of this module)? A noisy gauge makes every index look worse.",
-        "What experts argue about: expected ppm leans on the far tails of the curve, the part of the distribution you have least data on. Wheeler warns against reading ppm to three digits from 125 parts. Say “Ppk about 1.4, from 125 parts over three weeks” rather than “7 ppm”.\n\nSharp question: “Is that observed or expected, and from how many parts over how long?”"
+      "parts": [
+        {
+          "id": "report",
+          "title": "The report and its ppm figures",
+          "teach": [
+            "Capability compares the process spread with the tolerance. A capability report from SPC software shows a histogram, a bar chart of how often each size occurs, with the spec limits and target drawn in.\n\nOver it lie two fitted curves: within (short-term spread inside subgroups) and overall (all the data). Beside them: Cp and Cpk from the within spread, Pp and Ppk from the overall spread, and three ppm figures.",
+            "Observed ppm counts the parts in the sample that were really out of spec. With 125 parts, zero out of spec proves little. The rule of three: with zero failures in n parts, the true rate is below about 3 / n with 95% confidence (Hanley and Lippman-Hand, 1983). For 125 parts that is 2.4%, or 24,000 ppm.\n\nExpected ppm comes from the fitted curve: what the spread predicts beyond the limits. It is only as good as the curve and the stability."
+          ],
+          "why": [
+            "Capability is one picture built from several pieces: the data, two fitted curves and the limits. Each piece answers a different question, so no single number says it all.",
+            "A small sample can show no bad part while the true rate is still sizeable, because rare events have not come up yet. The fitted curve predicts the tails, but only for a stable process and a good fit."
+          ],
+          "simpler": [
+            "Think of the chart at the end of a hospital bed: a curve for temperature, a band for what is normal and some numbers. You read the curve, the band and the numbers together, never by themselves.",
+            "Think of a night watchman who saw no burglary for a week in a quiet street. A quiet week proves little about the next month; the usual crime rate of the area says more."
+          ],
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "curves",
+          "title": "Curves and histogram shapes",
+          "teach": [
+            "Compare the two curves. An overall curve much wider than the within curve means the process moves between subgroups: lots, setups, shifts.\n\nRead the histogram shape too: two humps (two streams mixed), a cliff at a spec limit with nothing beyond it (bad parts sorted out before measuring), or a comb with gaps (the gauge rounds to coarse steps)."
+          ],
+          "why": [
+            "Real process data leave tell-tale shapes. A wide overall curve, two humps, a cliff or a comb each follow from a specific cause, so the shape points straight at where to look."
+          ],
+          "simpler": [
+            "Think of tracks in the sand. Several sets of footprints mean several walkers, an edge where the prints stop dead means someone swept the rest away, and prints with gaps at regular steps point to a coarse stamp."
+          ],
+          "ask": [
+            "r1",
+            "r2",
+            "r3"
+          ]
+        },
+        {
+          "id": "before",
+          "title": "Check first, then believe",
+          "teach": [
+            "Before any number, check the boxes on the report: how many parts and subgroups, over what period; the control chart beside it (stable?); which spec and target were typed in. A wrong spec in the software is a common, embarrassing error.\n\nAnd the gauge: was its error studied (a gauge R&R)? A noisy gauge makes every index look worse.",
+            "What experts argue about: expected ppm leans on the far tails of the curve, the part of the distribution you have least data on. Wheeler warns against reading ppm to three digits from 125 parts. Say “Ppk about 1.4, from 125 parts over three weeks” rather than “7 ppm”.\n\nSharp question: “Is that observed or expected, and from how many parts over how long?”"
+          ],
+          "why": [
+            "An index is only as good as what went into it: the parts, the period, the typed-in spec and the gauge. Any error there passes straight into every number on the report.",
+            "Expected ppm leans on the far tails, where there is least data to support the curve. A small error in the fit then becomes a large error in ppm."
+          ],
+          "simpler": [
+            "Think of the checklist a pilot goes through before take-off. Before judging the flight you check the aircraft, the route and the settings that were typed in. A wrong setting spoils everything that follows.",
+            "Think of predicting the highest wave from a day of small waves. The middle of the sea you know well, the rare giant wave you have hardly seen, so predictions out there are shaky."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Report: spec 10.00 ±0.05 mm, 125 parts in 25 subgroups of 5 over three weeks. Mean 10.012 mm, within σ 0.010 mm, overall σ 0.013 mm. Observed: 0 ppm.\n\nThe nearest limit is 10.05, 0.038 mm away. That gives a Cpk of 1.27 and a Ppk of 0.97. The expected overall ppm above the limit is about 1,700, because the limit sits only 2.9σ away. The rule of three allows up to 24,000 ppm, so “zero out of spec” fits.\n\nConclusion: not capable on a Ppk target of 1.33, and the gap between within and overall says the process moves. Next step: find what changes between subgroups."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Report: spec 10.00 ±0.05 mm, 125 parts in 25 subgroups of 5 over three weeks. Mean 10.012 mm, within σ 0.010 mm, overall σ 0.013 mm. Observed: 0 ppm.\n\nThe nearest limit is 10.05: distance 0.038 mm. Cpk = 0.038 / (3 × 0.010) = 1.27. Ppk = 0.038 / (3 × 0.013) = 0.97. Expected overall above the limit: 0.038 / 0.013 = 2.9σ, about 1,700 ppm. The rule of three allows up to 3 / 125 = 24,000 ppm, so “zero out of spec” fits.\n\nConclusion: not capable on a Ppk target of 1.33, and the gap between within and overall says the process moves. Next step: find what changes between subgroups."
-      },
       "said": "What engineers say: “Zero rejects in 125 parts, fine. But expected overall says about 1,700 ppm, and that’s what the customer will see.”",
       "recall": [
         {
@@ -1824,6 +1876,48 @@ export default {
           ],
           "answer": "What changes between subgroups: lots, setups, shifts",
           "why": "Within spread covers short-term noise; extra overall spread comes from changes between subgroups."
+        },
+        {
+          "q": "Which checks come before you trust any number on a capability report? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "The colour scheme of the report",
+            "Which spec and target were typed in",
+            "Whether the control chart beside it is stable",
+            "The brand of the software",
+            "How many parts and subgroups, over what period"
+          ],
+          "answers": [
+            "Which spec and target were typed in",
+            "Whether the control chart beside it is stable",
+            "How many parts and subgroups, over what period"
+          ],
+          "why": "The numbers depend on the parts, period, stability and the typed-in spec. Colours and software brand tell nothing about them."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each part of the report to what it shows.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Observed ppm",
+              "Parts in the sample that were really out of spec"
+            ],
+            [
+              "Expected ppm",
+              "What the fitted curve predicts beyond the limits"
+            ],
+            [
+              "Within curve",
+              "The short-term spread inside subgroups"
+            ],
+            [
+              "Overall curve",
+              "The spread of all the data"
+            ]
+          ],
+          "why": "Observed ppm counts what happened; expected ppm comes from the fitted curve. The within curve is short-term spread, the overall curve all the data."
         }
       ],
       "situation": {
@@ -1868,26 +1962,103 @@ export default {
         {
           "q": "A supplier reports Cpk 1.8 but Ppk 0.9 on the same data. Both are capability indices: how well the spread fits inside the tolerance. What does that tell you?",
           "options": [
-            "The calculation is wrong, since the two must be equal",
+            "The process mean is too close to the nearest limit",
             "The gauge adds so much noise that both are unreliable",
-            "The tolerance is so wide that both indices lose all their meaning",
+            "The spec limits are so wide that both indices lose their meaning",
             "The process shifts over time: capable short term, not overall"
           ],
           "answer": "The process shifts over time: capable short term, not overall",
           "why": "Cpk uses the spread within subgroups; Ppk the total spread. A big gap means variation between subgroups."
         }
       ],
-      "teach": [
-        "Cpk is the distance from the process mean to the nearest spec limit, divided by 3 sigma (sigma, σ, is the standard deviation: how wide the process spreads). Ppk uses the same formula with a different sigma.\n\nCpk uses the within sigma: the short-term spread inside subgroups, estimated from the average range as R-bar / d2 (d2 is a table constant, 2.326 for subgroups of 5). It describes the process as if it never moved.",
-        "Ppk uses the overall sigma: the ordinary standard deviation of all the data, so shifts, drift, setups and material lots are included.\n\nA big gap between Cpk and Ppk means the process moves between subgroups. That gap is itself the finding: it tells you to hunt for what changes between hours, shifts or lots, not to tighten the machine.",
-        "Capability only means something for a stable process: one with only common-cause variation, the everyday background noise, and no special-cause signals on the control chart: points showing something specific changed. If the chart shows special causes, next month may look nothing like last month.\n\nThe order: make it stable, then measure capability, then improve centring and spread. A capability index on an unstable process describes a process that no longer exists.",
-        "Typical automotive demands (AIAG PPAP, the part approval manual; customers set their own): Ppk ≥ 1.67 in the initial process study before launch, Cpk ≥ 1.33 in ongoing production. A machine study (the machine alone, over a short run) usually wants at least 50 parts; a process study about 100 readings in 25 subgroups.\n\nAs a rough guide for centred, normal data: Cpk 1.0 means about 2,700 ppm (parts per million) outside spec, 1.33 about 63 ppm, 1.67 under 1 ppm.",
-        "Capability numbers are easy to flatter: 30 parts from one good hour, removing “outliers”, one narrow material lot, a gauge that rounds. Statisticians also warn that a Cpk of 1.33 from 30 parts has a 95% confidence range of roughly ±0.35.\n\nAsk how many parts, over what period, how many lots and setups, and whether the data was checked for normality: does it follow the bell curve? A Ppk over a few weeks of production says more than a Cpk from one morning."
+      "parts": [
+        {
+          "id": "cpk",
+          "title": "Cpk and the within sigma",
+          "teach": [
+            "Cpk is the distance from the process mean to the nearest spec limit, divided by 3 sigma (sigma, σ, is the standard deviation: how wide the process spreads). Ppk uses the same formula with a different sigma.\n\nCpk uses the within sigma: the short-term spread inside subgroups, estimated from the average range of the subgroups with a table constant. It describes the process as if it never moved."
+          ],
+          "why": [
+            "Inside one subgroup the parts are made almost at the same moment, so their spread leaves out everything that moves between subgroups. Cpk built on it shows the process at its best behaviour, as if it never moved."
+          ],
+          "simpler": [
+            "Think of a camera with a very fast shutter pointed at a moving crowd. Every moment comes out sharp, as if nobody moved. Cpk looks at the process in that frozen way."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "ppk",
+          "title": "Ppk and the gap",
+          "teach": [
+            "Ppk uses the overall sigma: the ordinary standard deviation of all the data, so shifts, drift, setups and material lots are included.\n\nA big gap between Cpk and Ppk means the process moves between subgroups. That gap is itself the finding: it tells you to hunt for what changes between hours, shifts or lots, not to tighten the machine."
+          ],
+          "why": [
+            "The overall sigma includes every shift, setup and lot, so it is always at least as large as the within sigma. The size of the difference tells how much of the variation arises between subgroups."
+          ],
+          "simpler": [
+            "Think of a delivery round: the speed on a clear road against the average speed including traffic jams. The gap between them says the jams, not the van, cost the time."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "stable",
+          "title": "Stable before capable",
+          "teach": [
+            "Capability only means something for a stable process: one with only common-cause variation, the everyday background noise, and no special-cause signals on the control chart: points showing something specific changed. If the chart shows special causes, next month may look nothing like last month.\n\nThe order: make it stable, then measure capability, then improve centring and spread. A capability index on an unstable process describes a process that no longer exists."
+          ],
+          "why": [
+            "A capability index predicts the future from the past, and that only works when one steady process produced the past. With special causes at work, the next period comes from a different process."
+          ],
+          "simpler": [
+            "Think of setting a speed limit for a road that is being rebuilt. Previous month’s measurements no longer describe what drives there. Let the road settle before you measure."
+          ],
+          "ask": [
+            "r2",
+            "c1"
+          ]
+        },
+        {
+          "id": "targets",
+          "title": "Targets and the ppm guide",
+          "teach": [
+            "Typical automotive demands (AIAG PPAP, the part approval manual; customers set their own): Ppk ≥ 1.67 in the initial process study before launch, Cpk ≥ 1.33 in ongoing production. A machine study (the machine alone, over a short run) usually wants at least 50 parts; a process study about 100 readings in 25 subgroups.\n\nAs a rough guide for centred, normal data: Cpk 1.0 means about 2,700 ppm (parts per million) outside spec, 1.33 about 63 ppm, 1.67 under 1 ppm."
+          ],
+          "why": [
+            "For a centred normal curve, the capability index fixes how many sigma fit between the mean and the limit, and the bell curve turns that into a share outside. That is why each index value maps to a ppm figure."
+          ],
+          "simpler": [
+            "Think of the chart that converts foot length into shoe size. A rough table turns a measure into another you care about. The ppm table does that for capability and the share of bad parts."
+          ],
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "flatter",
+          "title": "Numbers are easy to flatter",
+          "teach": [
+            "Capability numbers are easy to flatter: 30 parts from one good hour, removing “outliers”, one narrow material lot, a gauge that rounds. Statisticians also warn that a Cpk of 1.33 from 30 parts has a 95% confidence range of roughly ±0.35.\n\nAsk how many parts, over what period, how many lots and setups, and whether the data was checked for normality: does it follow the bell curve? A Ppk over a few weeks of production says more than a Cpk from one morning."
+          ],
+          "why": [
+            "A small or hand-picked sample hides the variation that only appears over time and across lots. The smaller the sample, the wider the uncertainty of the index itself."
+          ],
+          "simpler": [
+            "Think of rating a restaurant by its best evening, photographed in perfect light. A quiet evening in the kitchen says little about a busy Saturday. A rating over many nights is worth more."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "A supplier’s approval package shows Cpk 2.1 on a critical diameter, from 30 consecutive parts made in one morning. Three months into series production, the customer measures 125 parts spread over 5 weeks and finds Ppk 1.05.\n\nReading it: both numbers can be true. One morning has no lot changes, tool wear, setups or temperature swings; five weeks have all of them. The 1.05 is the real performance.\n\nNext steps: ask for the control chart over the five weeks to see where the extra variation comes from, shifts between lots or setups or drift with tool wear. Remove that, then repeat the study over a longer period with several lots."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "A supplier’s approval package shows Cpk 2.1 on a critical diameter, from 30 consecutive parts made in one morning. Three months into series production, the customer measures 125 parts spread over 5 weeks and finds Ppk 1.05.\n\nReading it: both numbers can be true. One morning has no lot changes, tool wear, setups or temperature swings; five weeks have all of them. The 1.05 is the real performance.\n\nNext steps: ask for the control chart over the five weeks to see where the extra variation comes from, shifts between lots or setups or drift with tool wear. Remove that, then repeat the study over a longer period with several lots."
-      },
       "said": "What engineers say: “Cpk two from one morning means nothing. Show me Ppk over five weeks and three lots.”",
       "recall": [
         {
@@ -1902,12 +2073,15 @@ export default {
           "why": "Ppk reflects total performance, including variation between subgroups."
         },
         {
-          "q": "A diameter has USL (upper spec limit) 10.30 mm and LSL (lower spec limit) 9.70 mm. The process mean is 10.10 mm and the within-subgroup sigma is 0.05 mm. What is Cpk?",
-          "number": 1.33,
-          "tolerance": 0.02,
-          "unit": "",
-          "hint": "Find the nearest spec limit, then divide the distance to it by three times the within sigma.",
-          "why": "Nearest limit is the USL: (10.30 − 10.10) / (3 × 0.05) = 0.20 / 0.15 = 1.33."
+          "q": "A diameter has USL 10.30 mm and LSL 9.70 mm. The process mean is 10.10 mm. Which distance does Cpk divide by three within-sigmas?",
+          "options": [
+            "0.60 mm, the whole spec width",
+            "0.40 mm, the distance to the lower limit",
+            "0.20 mm, the distance to the nearest limit",
+            "0.10 mm, half the distance to the mean"
+          ],
+          "answer": "0.20 mm, the distance to the nearest limit",
+          "why": "Cpk uses the distance from the mean to the nearest spec limit, here the upper limit at 0.20 mm."
         },
         {
           "q": "The control chart of a characteristic shows several special-cause signals. The customer asks for a capability study. What do you do first?",
@@ -1930,6 +2104,52 @@ export default {
           ],
           "answer": "About 63 ppm",
           "why": "Cpk 1.33 means 4 sigma to each limit; about 32 ppm per side, 63 in total."
+        },
+        {
+          "q": "A Cpk of 1.33 is quoted from 30 parts. Roughly how uncertain is that number at 95% confidence?",
+          "options": [
+            "Within about ±0.01",
+            "Within about ±0.05",
+            "Within about ±0.35",
+            "Within about ±1.00"
+          ],
+          "answer": "Within about ±0.35",
+          "why": "Statisticians put the 95% confidence range of a Cpk of 1.33 from 30 parts at roughly ±0.35, a wide margin."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each situation to the usual target.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Initial process study before launch",
+              "Ppk of 1.67 or more"
+            ],
+            [
+              "Ongoing production",
+              "Cpk of 1.33 or more"
+            ],
+            [
+              "Machine study",
+              "At least 50 parts"
+            ],
+            [
+              "Process study",
+              "About 100 readings in 25 subgroups"
+            ]
+          ],
+          "why": "Typical automotive demands: Ppk 1.67 before launch and Cpk 1.33 in production. A machine study wants at least 50 parts, a process study about 100 readings in 25 subgroups."
+        },
+        {
+          "q": "Put the order for working on a process in the right sequence.",
+          "kind": "order",
+          "items": [
+            "Make the process stable",
+            "Measure its capability",
+            "Improve centring and spread"
+          ],
+          "why": "First stability, then capability, then improvement; an index on an unstable process describes a process that no longer exists."
         }
       ],
       "situation": {
@@ -1987,36 +2207,116 @@ export default {
           "why": "Normal-based formulas misjudge the tail, which is exactly where the limit is."
         }
       ],
-      "teach": [
-        "Capability formulas and ppm estimates assume a normal distribution: the symmetric bell curve. Many characteristics aren’t normal. Flatness, roundness, runout (how much a turning shaft wobbles), parallelism and surface roughness can’t go below zero and pile up near it, with a long tail upward. That is a skewed distribution. Impurity levels, leak rates and cycle times often look the same.",
-        "These usually have a one-sided spec: an upper limit only, because less is always better. Then only the upper index counts: Cpu = (USL − mean) / 3σ.\n\nForcing a normal curve onto skewed data misjudges the tail, the very part you care about. The estimated ppm above the limit can be off by a large factor, in either direction. Cpk from software that silently assumes normal data is the usual trap.",
-        "First look. A probability plot puts the data against the expected shape of a chosen distribution; a straight line means a good fit, a curve bending off at the top means the tail is not what the model expects.\n\nA histogram helps too, but with 30 parts every histogram looks rough. With 100 or more it starts to mean something.",
-        "Better options: fit a distribution that matches, such as lognormal or Weibull (curve shapes with a long tail), and compute capability from it. Or use the percentile method from ISO 22514, the standard on capability: the spread is the distance between the 0.135% and 99.865% points of the fitted distribution, which for normal data equals 6σ.\n\nSoftware does this in seconds, but someone must check the fit. Statisticians argue about transforming data (for example taking logarithms) versus fitting; both are fine when the fit is checked.",
-        "Before fitting anything, ask why the data isn’t normal. Two machines or cavities mixed, a shift halfway, data cut off by sorting out bad parts, or a gauge that rounds to coarse steps all look non-normal too.\n\nThose are process or measurement problems, not a choice of distribution. Sharp question: “Is this one process, or two mixed together?”"
+      "parts": [
+        {
+          "id": "skew",
+          "title": "Skewed characteristics",
+          "teach": [
+            "Capability formulas and ppm estimates assume a normal distribution: the symmetric bell curve. Many characteristics aren’t normal. Flatness, roundness, runout (how much a turning shaft wobbles), parallelism and surface roughness can’t go below zero and pile up near it, with a long tail upward. That is a skewed distribution. Impurity levels, leak rates and cycle times often look the same."
+          ],
+          "why": [
+            "A quantity that cannot go below zero has a wall on one side. Values pile up against the wall and the rare large ones stretch a long tail away from it, which no symmetric bell curve can mimic."
+          ],
+          "simpler": [
+            "Think of waiting times at a counter. They can never be below zero, most people wait briefly and the occasional person waits very long. A symmetric bell curve is the wrong picture of that."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "oneside",
+          "title": "One-sided specs and Cpu",
+          "teach": [
+            "These usually have a one-sided spec: an upper limit only, because less is always better. Then only the upper index counts, Cpu: the distance from the mean to the upper limit, over three sigma.\n\nForcing a normal curve onto skewed data misjudges the tail, the very part you care about. The estimated ppm above the limit can be off by a large factor, in either direction. Cpk from software that silently assumes normal data is the usual trap."
+          ],
+          "why": [
+            "With only an upper limit nothing is lost on the low side, so only the distance to the upper limit matters. A normal curve forced on skewed data gets the tail wrong, and the tail sets the ppm."
+          ],
+          "simpler": [
+            "Think of a speed limit. Only driving too fast is a problem; driving slowly breaks no rule. So only the distance to the upper limit tells you how much room you have."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "plot",
+          "title": "The probability plot",
+          "teach": [
+            "First look. A probability plot puts the data against the expected shape of a chosen distribution; a straight line means a good fit, a curve bending off at the top means the tail is not what the model expects.\n\nA histogram helps too, but with 30 parts every histogram looks rough. With 100 or more it starts to mean something."
+          ],
+          "why": [
+            "A probability plot stretches the scale so that data from the chosen distribution fall on a straight line. Any bend shows exactly where the data stop behaving like the model, typically in the tail."
+          ],
+          "simpler": [
+            "Think of a spirit level on a shelf. If the bubble stays in the middle the shelf is level; if it drifts at the end you see where it sags. The plot is a straight-edge for your data."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "fit",
+          "title": "Fitting a better curve",
+          "teach": [
+            "Better options: fit a distribution that matches, such as lognormal or Weibull (curve shapes with a long tail), and compute capability from it. Or use the percentile method from ISO 22514, the standard on capability: the spread is the distance between the 0.135% and 99.865% points of the fitted distribution, which for normal data equals 6σ.\n\nSoftware does this in seconds, but someone must check the fit. Statisticians argue about transforming data (for example taking logarithms) versus fitting; both are fine when the fit is checked."
+          ],
+          "why": [
+            "A fitted distribution with the right tail shape predicts the share beyond the limit better than a normal one. The percentile spread keeps the meaning of six sigma without assuming a bell curve."
+          ],
+          "simpler": [
+            "Think of a tailor who cuts the pattern to fit the person instead of forcing everyone into a standard size. A curve that matches the data gives a truer picture than the bell shape forced on it."
+          ],
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "why",
+          "title": "Why is the data not normal?",
+          "teach": [
+            "Before fitting anything, ask why the data isn’t normal. Two machines or cavities mixed, a shift halfway, data cut off by sorting out bad parts, or a gauge that rounds to coarse steps all look non-normal too.\n\nThose are process or measurement problems, not a choice of distribution. Sharp question: “Is this one process, or two mixed together?”"
+          ],
+          "why": [
+            "Mixtures, shifts, cut-off data and coarse rounding all bend a histogram away from a bell. They are faults of the process or the measurement, so no choice of curve can repair them."
+          ],
+          "simpler": [
+            "Think of radio stations sharing a frequency. The crackle is not the nature of the music; it is a mix of sources. Before you tune the receiver, find out whether you are listening to a single source."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Runout on a shaft: USL 0.040 mm, no lower limit. 100 parts: mean 0.012 mm, σ 0.006 mm, clearly skewed to the right with a few parts at 0.030 to 0.034 mm. The normal calculation gives a Cpu of 1.56, and the team reports “capable”.",
+            "ask": "What would you do next?",
+            "reveal": "Plot it first: a probability plot will show the normal fit failing in the upper tail, exactly where the limit is. Fit a lognormal or Weibull and compute capability with the percentile method; the upper tail is heavier than the normal curve predicts, so capability will usually come out lower.\n\nAlso check whether the tail has a separate cause, such as one spindle, one fixture or a clamping issue. Fixing that cause beats any statistics."
+          },
+          "ask": [
+            "r2",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Runout on a shaft: USL 0.040 mm, no lower limit. 100 parts: mean 0.012 mm, σ 0.006 mm, clearly skewed to the right with a few parts at 0.030 to 0.034 mm. The normal calculation gives Cpu = (0.040 − 0.012) / 0.018 = 1.56, and the team reports “capable”.",
-        "ask": "What would you do next?",
-        "reveal": "Plot it first: a probability plot will show the normal fit failing in the upper tail, exactly where the limit is. Fit a lognormal or Weibull and compute capability with the percentile method; the upper tail is heavier than the normal curve predicts, so capability will usually come out lower.\n\nAlso check whether the tail has a separate cause, such as one spindle, one fixture or a clamping issue. Fixing that cause beats any statistics."
-      },
       "said": "What engineers say: “Runout is never normal. Show me the probability plot before you show me a Cpk.”",
       "recall": [
         {
-          "q": "A characteristic has only an upper limit: USL 0.050 mm. The mean is 0.020 mm and sigma 0.005 mm. Assume normal data. What is Cpu?",
-          "number": 2,
-          "tolerance": 0.02,
-          "unit": "",
-          "hint": "Use only the upper limit: the distance from the mean to it, divided by three sigma.",
-          "why": "Cpu = (0.050 − 0.020) / (3 × 0.005) = 0.030 / 0.015 = 2.0."
+          "q": "A characteristic has only an upper limit. Which index describes its capability?",
+          "options": [
+            "Cp, the spec width over six sigma",
+            "Cpk with a lower limit of zero",
+            "Cpu, from the mean to the upper limit",
+            "Cpm, the Taguchi index"
+          ],
+          "answer": "Cpu, from the mean to the upper limit",
+          "why": "With a single upper limit only the distance from the mean to that limit counts, which is Cpu."
         },
         {
           "q": "A plant monitors four characteristics on stable machines. Which characteristic is typically not normally distributed?",
           "options": [
             "The diameter of a turned shaft",
             "Flatness of a milled surface",
-            "The length of a sawn bar",
-            "The fill weight of a bag"
+            "The length of a sawn bar, symmetric around the target",
+            "The fill weight of a bag, bell-shaped around the target"
           ],
           "answer": "Flatness of a milled surface",
           "why": "Flatness is bounded at zero and usually skewed with a tail upward."
@@ -2042,6 +2342,59 @@ export default {
           ],
           "answer": "6σ",
           "why": "Those points lie at minus and plus 3σ for a normal distribution."
+        },
+        {
+          "q": "On a probability plot the points follow the line in the middle but bend away at the top. What does that say?",
+          "options": [
+            "The data fit the model perfectly",
+            "The upper tail is not what the model expects",
+            "The gauge is too coarse",
+            "The sample is too small to plot the data"
+          ],
+          "answer": "The upper tail is not what the model expects",
+          "why": "A bend at the top means the tail does not behave as the chosen distribution predicts, and that is where the limit sits."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Lognormal or Weibull",
+              "Curve shapes with a long tail"
+            ],
+            [
+              "Percentile method",
+              "Spread between the 0.135% and 99.865% points"
+            ],
+            [
+              "Probability plot",
+              "A straight line means a good fit"
+            ],
+            [
+              "One-sided spec",
+              "An upper limit only"
+            ]
+          ],
+          "why": "Lognormal and Weibull have long tails, the percentile method measures the spread between two percentiles, a probability plot shows the fit and a one-sided spec has one limit."
+        },
+        {
+          "q": "Which of these can make data look non-normal even when the process is simple? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "A tight tolerance on the process",
+            "Two machines or cavities mixed",
+            "A gauge that rounds to coarse steps",
+            "Data cut off by sorting out bad parts",
+            "A long production run"
+          ],
+          "answers": [
+            "Two machines or cavities mixed",
+            "A gauge that rounds to coarse steps",
+            "Data cut off by sorting out bad parts"
+          ],
+          "why": "Mixed streams, coarse rounding and sorted-out data all bend the histogram. A tight tolerance or a long run changes nothing about the shape."
         }
       ],
       "situation": {
@@ -2095,23 +2448,99 @@ export default {
           "why": "The convention assumes the mean drifts 1.5σ in the long run: 6 − 1.5 = 4.5σ, which gives 3.4 ppm on one side."
         }
       ],
-      "teach": [
-        "A capability requirement is more than a number. It names the characteristics: the special characteristics, marked on the drawing or from the FMEA (the risk analysis) because they affect safety, law or function. It names the index, the minimum sample and period, and what happens if the target is missed.\n\nAIAG PPAP typically asks Ppk for the launch study and Cpk for running production. A bare “Cpk ≥ 1.33” invites the one-morning study from the Cpk versus Ppk lesson.",
-        "Sigma levels hide a convention. Motorola assumed the mean drifts by up to 1.5σ in the long run (the 1.5-sigma shift, see Quality basics, Sigma level). Quoted level minus 1.5, divided by 3, gives roughly the long-term Ppk: “six sigma” is about Ppk 1.5, “five sigma” about 1.17.\n\nWheeler and others argue the fixed 1.5 has no sound basis: a well-controlled process drifts less, an uncontrolled one more. Ask for a measured Ppk and ppm instead of a sigma label.",
-        "Not every process is one bell curve. With tool wear the mean moves on purpose within each tool life, then jumps back at the tool change. ISO 22514-2 calls these time-dependent models: it sorts processes by how their location and spread change over time and computes capability from the percentiles of the whole.\n\nFor such a process, Ppk or the percentile spread is the honest figure. Agree the model with the customer before the study.",
-        "Cpm, the Taguchi index, also punishes distance from the target, not just from the limit: Cpm = (USL − LSL) / (6 × √(σ² + (mean − target)²)). It is used where sitting off-centre costs money even inside the spec, as in fits and assemblies.\n\nExample: tolerance 0.06 mm, σ 0.008 mm, mean 0.006 mm off target. √(0.000064 + 0.000036) = 0.010, so Cpm = 0.06 / 0.06 = 1.0, while Cp is 0.06 / 0.048 = 1.25.",
-        "What a manager weighs: the cost of reaching 1.67 against automatic 100% inspection; whether the customer accepts 1.33 to 1.67 with a plan; that on parts made a few hundred a year capability cannot be shown statistically, so a machine study and a strong control plan must do. Never accept capability from sorted data.\n\nSharp question: “Which index, from how many parts over what period, and what happens if we miss it?”"
+      "parts": [
+        {
+          "id": "ask",
+          "title": "What a requirement names",
+          "teach": [
+            "A capability requirement is more than a number. It names the characteristics: the special characteristics, marked on the drawing or from the FMEA (the risk analysis) because they affect safety, law or function. It names the index, the minimum sample and period, and what happens if the target is missed.\n\nAIAG PPAP typically asks Ppk for the launch study and Cpk for running production. A bare “Cpk ≥ 1.33” invites a flattering study of one good morning."
+          ],
+          "why": [
+            "An index is only meaningful for specific characteristics, from a specific sample, over a specific period. Leaving any of these open lets a flattering study meet the number without meeting the intent."
+          ],
+          "simpler": [
+            "Think of a rental contract. It names the item, the period, the deposit and what happens in case of damage. A vague contract invites quarrels, and a vague capability requirement does the same."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "sigma",
+          "title": "Sigma labels hide a convention",
+          "teach": [
+            "Sigma levels hide a convention. Motorola assumed the mean drifts by up to 1.5σ in the long run (the 1.5-sigma shift). Quoted level minus 1.5, divided by 3, gives roughly the long-term Ppk: “six sigma” is about Ppk 1.5, “five sigma” about 1.17.\n\nWheeler and others argue the fixed 1.5 has no sound basis: a well-controlled process drifts less, an uncontrolled one more. Ask for a measured Ppk and ppm instead of a sigma label."
+          ],
+          "why": [
+            "A sigma level only translates to a ppm figure once you assume how far the mean drifts. The assumed 1.5 sigma is a convention, not a measurement, so the label cannot replace measured data."
+          ],
+          "simpler": [
+            "Think of clothing size labels that differ between shops. The letter hides a convention. Ask for the measured chest width instead of the label, and the comparison becomes honest."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "time",
+          "title": "Time-dependent processes",
+          "teach": [
+            "Not every process is one bell curve. With tool wear the mean moves on purpose within each tool life, then jumps back at the tool change. ISO 22514-2 calls these time-dependent models: it sorts processes by how their location and spread change over time and computes capability from the percentiles of the whole.\n\nFor such a process, Ppk or the percentile spread is the honest figure. Agree the model with the customer before the study."
+          ],
+          "why": [
+            "When the mean moves on purpose and jumps back, no single bell curve describes the process. Capability then has to come from the percentiles of the whole pattern over complete tool lives."
+          ],
+          "simpler": [
+            "Think of a candle burning down. The flame height slowly drops, then you replace the candle and it jumps back. A snapshot of a short moment hides that cycle; you must look over the whole life of the candle."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "cpm",
+          "title": "Cpm: distance from target",
+          "teach": [
+            "Cpm, the Taguchi index, also punishes distance from the target, not just from the limit: it divides the tolerance by six times a spread that grows when the mean sits off target. It is used where sitting off-centre costs money even inside the spec, as in fits and assemblies.\n\nExample: tolerance 0.06 mm, σ 0.008 mm, mean 0.006 mm off target. The off-centre mean raises the effective spread to 0.010 mm, so Cpm is 1.0, while Cp is 1.25."
+          ],
+          "why": [
+            "Cpm adds the distance between the mean and the target to the spread. An off-centre mean then lowers it even when every part is inside the spec, which matches the cost of poor fits."
+          ],
+          "simpler": [
+            "Think of a seesaw balanced slightly off-centre. Nobody falls off, yet the ride is rougher. Cpm punishes that off-centre balance even when everything stays inside the spec."
+          ],
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "manager",
+          "title": "What a manager weighs",
+          "teach": [
+            "What a manager weighs: the cost of reaching 1.67 against automatic 100% inspection; whether the customer accepts 1.33 to 1.67 with a plan; that on parts made a few hundred a year capability cannot be shown statistically, so a machine study and a strong control plan must do. Never accept capability from sorted data.\n\nSharp question: “Which index, from how many parts over what period, and what happens if we miss it?”"
+          ],
+          "why": [
+            "Capability costs money to reach and to prove. For rarely made parts the statistics cannot be shown at all, so the demand has to be traded against inspection or a strong control plan."
+          ],
+          "simpler": [
+            "Think of fencing a rarely used pond against paying for a full-time supervisor. You compare cost with risk, and for the quiet pond a fence and clear rules may be all you need."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "A customer’s request for quotation demands “Cpk ≥ 1.67 on all 48 dimensions, from 30 parts”. One of them is a bore machined with planned tool wear: each tool life moves the diameter up through the tolerance, then the tool is changed. Tolerance 0.040 mm, centred. Within σ 0.002 mm, overall σ over several tool lives 0.004 mm.\n\nCp within is 3.33. Pp overall is 1.67.",
+            "ask": "What do you propose to the customer?",
+            "reveal": "Narrow the 48 to the special characteristics and a few key dimensions; the rest go to the control plan without a capability demand. Ask for Ppk over several lots and tool lives rather than Cpk from 30 parts.\n\nFor the bore, 30 consecutive parts cover a sliver of one tool life and show a flattering Cp of 3.33. Agree a time-dependent model, judge it on Pp or Ppk over whole tool lives (Pp 1.67 here), and document the wear compensation."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "A customer’s request for quotation demands “Cpk ≥ 1.67 on all 48 dimensions, from 30 parts”. One of them is a bore machined with planned tool wear: each tool life moves the diameter up through the tolerance, then the tool is changed. Tolerance 0.040 mm, centred. Within σ 0.002 mm, overall σ over several tool lives 0.004 mm.\n\nCp within = 0.040 / (6 × 0.002) = 3.33. Pp overall = 0.040 / (6 × 0.004) = 1.67.",
-        "ask": "What do you propose to the customer?",
-        "reveal": "Narrow the 48 to the special characteristics and a few key dimensions; the rest go to the control plan without a capability demand. Ask for Ppk over several lots and tool lives rather than Cpk from 30 parts.\n\nFor the bore, 30 consecutive parts cover a sliver of one tool life and show a flattering Cp of 3.33. Agree a time-dependent model, judge it on Pp or Ppk over whole tool lives (Pp 1.67 here), and document the wear compensation."
-      },
       "said": "What engineers say: “Cpk on 48 dimensions from 30 parts? Let’s agree which ones matter and judge them on Ppk over real production.”",
       "recall": [
         {
-          "q": "A process has Cp 1.25 but Cpm 1.0: its mean sits 0.006 mm off target, and every part is inside the spec. What does the gap say?",
+          "q": "A process has Cp 1.50 but Cpm 1.0. Its mean sits well off target, and every part is inside the spec. What does the gap say?",
           "options": [
             "The process was sampled too briefly for Cp to be trusted",
             "Cpm counts the parts outside the spec twice",
@@ -2119,15 +2548,18 @@ export default {
             "Cp has been worked out with the wrong tolerance width"
           ],
           "answer": "Being off target costs capability even inside the spec",
-          "why": "Cpm adds the distance to the target to σ, so an off-centre mean lowers it even when every part is inside the spec."
+          "why": "Cpm adds the distance to the target to the spread, so an off-centre mean lowers it even when every part is inside the spec."
         },
         {
-          "q": "A supplier quotes “five sigma”, using the usual 1.5σ shift convention. What long-term Ppk does that roughly mean?",
-          "number": 1.17,
-          "tolerance": 0.01,
-          "unit": "",
-          "hint": "Subtract the conventional shift from the quoted level, then divide by three.",
-          "why": "5 − 1.5 = 3.5σ to the nearest limit; 3.5 / 3 = 1.17."
+          "q": "A supplier quotes “five sigma” with the usual 1.5σ shift convention. Roughly what long-term Ppk is that?",
+          "options": [
+            "About 0.8",
+            "About 1.2",
+            "About 1.7",
+            "About 2.5"
+          ],
+          "answer": "About 1.2",
+          "why": "Five sigma minus the conventional 1.5 shift leaves 3.5σ to the nearest limit; divided by 3 that is a Ppk of roughly 1.17."
         },
         {
           "q": "A bore is machined with planned tool wear. Why does a Cpk from 30 consecutive parts mislead?",
@@ -2143,13 +2575,55 @@ export default {
         {
           "q": "Besides the index value, what must a sound capability requirement state?",
           "options": [
-            "The brand of SPC software the supplier must use",
+            "The brand of capability software the supplier must use",
             "The price per part at which the requirement was agreed",
             "The sample size, period and what happens if missed",
             "Whether the chart is kept on paper or in software"
           ],
           "answer": "The sample size, period and what happens if missed",
           "why": "Without sample, period and consequence, any index can be met with a flattering short study."
+        },
+        {
+          "q": "A customer wants capability proof for parts made a few hundred times a year. Which responses make sense? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Agree a plan when the customer accepts 1.33 to 1.67",
+            "Accept capability measured on sorted data",
+            "Rely on a machine study and a strong control plan",
+            "Demand Cpk from 30 parts on the dimension",
+            "Weigh the cost of reaching 1.67 against 100% inspection"
+          ],
+          "answers": [
+            "Agree a plan when the customer accepts 1.33 to 1.67",
+            "Rely on a machine study and a strong control plan",
+            "Weigh the cost of reaching 1.67 against 100% inspection"
+          ],
+          "why": "For rare parts a machine study and control plan must do, and cost against inspection and a plan with the customer are the manager’s levers. Sorted data never proves capability."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Special characteristic",
+              "Marked because it affects safety, law or function"
+            ],
+            [
+              "1.5-sigma shift",
+              "The assumed long-term drift of the mean"
+            ],
+            [
+              "Time-dependent model",
+              "For a process whose mean moves on purpose"
+            ],
+            [
+              "Cpm",
+              "An index that also punishes distance from the target"
+            ]
+          ],
+          "why": "Special characteristics carry the risk, the 1.5-sigma shift is a convention, time-dependent models cover planned drift and Cpm adds distance from the target."
         }
       ],
       "situation": {

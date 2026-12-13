@@ -1771,17 +1771,69 @@ export default {
           "why": "Nul op 125 past bij duizenden ppm; de gefitte spreiding voorspelt de staarten, als de data stabiel is en de kromme past."
         }
       ],
-      "teach": [
-        "Procesgeschiktheid vergelijkt de processpreiding met de tolerantie (Kwaliteit: de basis, Procesgeschiktheid: Cp en Cpk). Een capability-rapport uit SPC-software toont een histogram, een staafdiagram van hoe vaak elke maat voorkomt, met de specgrenzen en het doel erin getekend.\n\nDaaroverheen liggen twee gefitte krommes: binnen (within, de kortetermijnspreiding binnen subgroepen) en totaal (overall, alle data). Ernaast: Cp en Cpk uit de spreiding binnen, Pp en Ppk uit de totale spreiding, en drie ppm-getallen.",
-        "Waargenomen ppm (observed) telt de onderdelen in de steekproef die echt buiten spec waren. Met 125 onderdelen bewijst nul buiten spec weinig. De regel van drie (rule of three): bij nul fouten in n onderdelen ligt het echte percentage met 95% betrouwbaarheid onder zo’n 3 / n (Hanley en Lippman-Hand, 1983). Voor 125 onderdelen is dat 2,4%, of 24.000 ppm.\n\nVerwachte ppm (expected) komt uit de gefitte kromme: wat de spreiding voorspelt voorbij de grenzen. Die is maar zo goed als de kromme en de stabiliteit.",
-        "Vergelijk de twee krommes. Is de totale kromme veel breder dan de kromme binnen, dan beweegt het proces tussen subgroepen: partijen, omstellingen, ploegen. De volgende les, Cpk tegen Ppk, gaat daar dieper op in.\n\nLees ook de vorm van het histogram: twee bulten (twee stromen gemengd), een klif bij een specgrens met niks erachter (foute stuks eruit gesorteerd vóór het meten), of een kam met gaten (het meetmiddel rondt af in grove stappen).",
-        "Check vóór elk getal de vakjes op het rapport: hoeveel onderdelen en subgroepen, over welke periode; de regelkaart ernaast (stabiel?); welke spec en welk doel zijn ingevoerd. Een verkeerde spec in de software is een gewone, pijnlijke fout.\n\nEn het meetmiddel: is het onderzocht (eerste onderwerp van deze module)? Een ruizig meetmiddel maakt elke index slechter.",
-        "Waar experts over discussiëren: verwachte ppm leunt op de verre staarten van de kromme, het deel van de verdeling waar je de minste data over hebt. Wheeler waarschuwt ervoor om uit 125 onderdelen ppm op drie cijfers te lezen. Zeg liever “Ppk zo’n 1,4, uit 125 onderdelen over drie weken” dan “7 ppm”.\n\nScherpe vraag: “Is dat waargenomen of verwacht, en uit hoeveel onderdelen over welke periode?”"
+      "parts": [
+        {
+          "id": "report",
+          "title": "Het rapport en zijn ppm-getallen",
+          "teach": [
+            "Procesgeschiktheid vergelijkt de processpreiding met de tolerantie. Een capability-rapport uit SPC-software toont een histogram, een staafdiagram van hoe vaak elke maat voorkomt, met de specgrenzen en het doel erin getekend.\n\nDaaroverheen liggen twee gefitte krommes: binnen (within, de kortetermijnspreiding binnen subgroepen) en totaal (overall, alle data). Ernaast: Cp en Cpk uit de spreiding binnen, Pp en Ppk uit de totale spreiding, en drie ppm-getallen.",
+            "Waargenomen ppm (observed) telt de onderdelen in de steekproef die echt buiten spec waren. Met 125 onderdelen bewijst nul buiten spec weinig. De regel van drie (rule of three): bij nul fouten in n onderdelen ligt het echte percentage met 95% betrouwbaarheid onder zo’n 3 / n (Hanley en Lippman-Hand, 1983). Voor 125 onderdelen is dat 2,4%, of 24.000 ppm.\n\nVerwachte ppm (expected) komt uit de gefitte kromme: wat de spreiding voorspelt voorbij de grenzen. Die is maar zo goed als de kromme en de stabiliteit."
+          ],
+          "why": [
+            "Procesgeschiktheid is één beeld uit meerdere onderdelen: de data, twee gefitte krommes en de grenzen. Elk onderdeel beantwoordt een andere vraag, dus geen enkel getal zegt alles.",
+            "Een kleine steekproef kan geen enkel fout stuk tonen terwijl het echte percentage nog flink is, omdat zeldzame gebeurtenissen nog niet zijn voorgekomen. De gefitte kromme voorspelt de staarten, maar alleen als het proces stabiel is en de kromme past."
+          ],
+          "simpler": [
+            "Denk aan de kaart aan het voeteneind van het ziekenhuisbed: curve voor de temperatuur, band voor wat normaal is en wat getallen. Je leest de curve, de band en de getallen samen, nooit alleen.",
+            "Denk aan de nachtwaker die in de rustige straat weken geen inbraak zag. Rustige weken bewijzen weinig over de volgende maand; het gebruikelijke misdaadcijfer van de buurt zegt meer."
+          ],
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "curves",
+          "title": "Krommes en histogramvormen",
+          "teach": [
+            "Vergelijk de twee krommes. Is de totale kromme veel breder dan de kromme binnen, dan beweegt het proces tussen subgroepen: partijen, omstellingen, ploegen.\n\nLees ook de vorm van het histogram: twee bulten (twee stromen gemengd), een klif bij een specgrens met niks erachter (foute stuks eruit gesorteerd vóór het meten), of een kam met gaten (het meetmiddel rondt af in grove stappen)."
+          ],
+          "why": [
+            "Echte procesdata laten kenmerkende vormen na. Een brede totale kromme, twee bulten, een klif of een kam volgen elk uit een specifieke oorzaak, dus de vorm wijst direct aan waar je moet zoeken."
+          ],
+          "simpler": [
+            "Denk aan sporen in het zand. Verschillende reeksen voetafdrukken betekenen verschillende lopers, de rand waar afdrukken abrupt stoppen betekent dat iemand de rest wegveegde, en afdrukken met gaten op vaste afstand wijzen op grove stempels."
+          ],
+          "ask": [
+            "r1",
+            "r2",
+            "r3"
+          ]
+        },
+        {
+          "id": "before",
+          "title": "Eerst checken, dan geloven",
+          "teach": [
+            "Check vóór elk getal de vakjes op het rapport: hoeveel onderdelen en subgroepen, over welke periode; de regelkaart ernaast (stabiel?); welke spec en welk doel zijn ingevoerd. Een verkeerde spec in de software is een gewone, pijnlijke fout.\n\nEn het meetmiddel: is de meetfout onderzocht (een gauge R&R)? Een ruizig meetmiddel maakt elke index slechter.",
+            "Waar experts over discussiëren: verwachte ppm leunt op de verre staarten van de kromme, het deel van de verdeling waar je de minste data over hebt. Wheeler waarschuwt ervoor om uit 125 onderdelen ppm op drie cijfers te lezen. Zeg liever “Ppk zo’n 1,4, uit 125 onderdelen over drie weken” dan “7 ppm”.\n\nScherpe vraag: “Is dat waargenomen of verwacht, en uit hoeveel onderdelen over welke periode?”"
+          ],
+          "why": [
+            "Een index is zo goed als wat erin ging: de onderdelen, de periode, de ingevoerde spec en het meetmiddel. Elke fout daar loopt rechtstreeks door in alle getallen op het rapport.",
+            "Verwachte ppm leunt op de verre staarten, waar de minste data zijn om de kromme te dragen. Een kleine fout in de fit wordt dan een grote fout in ppm."
+          ],
+          "simpler": [
+            "Denk aan de checklist die piloten voor het opstijgen doorlopen. Voor je de vlucht beoordeelt controleer je het toestel, de route en de ingevoerde instellingen. Foute instellingen bederven alles wat volgt.",
+            "Denk aan het voorspellen van de hoogste golf uit dagen met kleine golven. Het midden van de zee ken je goed, de zeldzame reuzengolven nauwelijks, dus voorspellingen daar zijn wankel."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Rapport: spec 10,00 ±0,05 mm, 125 onderdelen in 25 subgroepen van 5 over drie weken. Gemiddelde 10,012 mm, σ binnen 0,010 mm, σ totaal 0,013 mm. Waargenomen: 0 ppm.\n\nDe dichtstbijzijnde grens is 10,05, op 0,038 mm. Dat geeft een Cpk van 1,27 en een Ppk van 0,97. De verwachte totale ppm boven de grens is zo’n 1.700, omdat de grens maar 2,9σ weg ligt. De regel van drie laat tot 24.000 ppm toe, dus “nul buiten spec” past daarbij.\n\nConclusie: niet capabel tegen een Ppk-doel van 1,33, en het verschil tussen binnen en totaal zegt dat het proces beweegt. Volgende stap: zoeken wat er tussen de subgroepen verandert."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Rapport: spec 10,00 ±0,05 mm, 125 onderdelen in 25 subgroepen van 5 over drie weken. Gemiddelde 10,012 mm, σ binnen 0,010 mm, σ totaal 0,013 mm. Waargenomen: 0 ppm.\n\nDe dichtstbijzijnde grens is 10,05: afstand 0,038 mm. Cpk = 0,038 / (3 × 0,010) = 1,27. Ppk = 0,038 / (3 × 0,013) = 0,97. Verwacht totaal boven de grens: 0,038 / 0,013 = 2,9σ, zo’n 1.700 ppm. De regel van drie laat tot 3 / 125 = 24.000 ppm toe, dus “nul buiten spec” past daarbij.\n\nConclusie: niet capabel tegen een Ppk-doel van 1,33, en het verschil tussen binnen en totaal zegt dat het proces beweegt. Volgende stap: zoeken wat er tussen de subgroepen verandert."
-      },
       "said": "Wat engineers zeggen: “Nul afkeur op 125 stuks, prima. Maar verwacht totaal zegt zo’n 1.700 ppm, en dat gaat de klant zien.”",
       "recall": [
         {
@@ -1824,6 +1876,48 @@ export default {
           ],
           "answer": "Wat er tussen subgroepen verandert: partijen, omstellingen, ploegen",
           "why": "De spreiding binnen dekt de kortetermijnruis; extra totale spreiding komt van veranderingen tussen subgroepen."
+        },
+        {
+          "q": "Welke checks komen voordat je een getal op een capability-rapport vertrouwt? Selecteer alles wat past.",
+          "kind": "all",
+          "options": [
+            "Het kleurenschema van het rapport",
+            "Welke spec en welk doel zijn ingevoerd",
+            "Of de regelkaart ernaast stabiel is",
+            "Het merk van de software",
+            "Hoeveel onderdelen en subgroepen, over welke periode"
+          ],
+          "answers": [
+            "Welke spec en welk doel zijn ingevoerd",
+            "Of de regelkaart ernaast stabiel is",
+            "Hoeveel onderdelen en subgroepen, over welke periode"
+          ],
+          "why": "De getallen hangen af van de onderdelen, de periode, de stabiliteit en de ingevoerde spec. Kleuren en softwaremerk zeggen daar niets over."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elk onderdeel van het rapport aan wat het toont.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Waargenomen ppm",
+              "Onderdelen in de steekproef die echt buiten spec waren"
+            ],
+            [
+              "Verwachte ppm",
+              "Wat de gefitte kromme voorspelt voorbij de grenzen"
+            ],
+            [
+              "Kromme binnen",
+              "De kortetermijnspreiding binnen subgroepen"
+            ],
+            [
+              "Kromme totaal",
+              "De spreiding van alle data"
+            ]
+          ],
+          "why": "Waargenomen ppm telt wat er gebeurde; verwachte ppm komt uit de gefitte kromme. De kromme binnen is kortetermijnspreiding, die van het totaal alle data."
         }
       ],
       "situation": {
@@ -1868,26 +1962,103 @@ export default {
         {
           "q": "Een leverancier rapporteert Cpk 1,8 maar Ppk 0,9 op dezelfde data. Beide zijn geschiktheidsindexen: hoe goed de spreiding binnen de tolerantie past. Wat zegt dat?",
           "options": [
-            "De berekening klopt niet, want ze moeten gelijk zijn",
+            "Het procesgemiddelde zit te dicht bij de dichtstbijzijnde grens",
             "Het meetmiddel ruist zo erg dat beide getallen onbetrouwbaar zijn",
-            "De tolerantie is zo ruim dat beide indexen hun hele betekenis verliezen",
+            "De specgrenzen staan zo ruim dat beide indexen hun betekenis verliezen",
             "Het proces verschuift: op korte termijn capabel, over het geheel niet"
           ],
           "answer": "Het proces verschuift: op korte termijn capabel, over het geheel niet",
           "why": "Cpk gebruikt de spreiding binnen subgroepen, Ppk de totale spreiding. Een groot gat betekent variatie tussen subgroepen."
         }
       ],
-      "teach": [
-        "Cpk is de afstand van het procesgemiddelde tot de dichtstbijzijnde specgrens, gedeeld door 3 sigma (sigma, σ, is de standaardafwijking: hoe breed het proces spreidt). Ppk gebruikt dezelfde formule met een andere sigma.\n\nCpk gebruikt de kortetermijnsigma (within sigma): de spreiding binnen subgroepen, geschat uit de gemiddelde range als R-gemiddeld / d2 (d2 is een tabelconstante, 2,326 bij subgroepen van 5). Die beschrijft het proces alsof het nooit verschuift.",
-        "Ppk gebruikt de totale sigma (overall sigma): de gewone standaardafwijking van alle data, dus verschuivingen, verloop, omstellingen en materiaalpartijen zitten erin.\n\nEen groot gat tussen Cpk en Ppk betekent dat het proces tussen subgroepen beweegt. Dat gat is zelf de bevinding: zoek naar wat er verandert tussen uren, ploegen of partijen, in plaats van de machine strakker te zetten.",
-        "Procesgeschiktheid zegt alleen iets bij een stabiel proces: een proces met alleen gewone oorzaken van variatie, de dagelijkse achtergrondruis, zonder signalen van speciale oorzaken op de regelkaart: punten die laten zien dat er iets specifieks veranderde. Laat de kaart wel speciale oorzaken zien, dan kan volgende maand er heel anders uitzien.\n\nDe volgorde: eerst stabiel maken, dan de geschiktheid meten, dan centrering en spreiding verbeteren. Een geschiktheidsindex op een instabiel proces beschrijft een proces dat al niet meer bestaat.",
-        "Gangbare eisen in automotive (AIAG PPAP, het handboek voor onderdeelgoedkeuring; klanten stellen hun eigen eisen): Ppk ≥ 1,67 in de eerste processtudie vóór de start, Cpk ≥ 1,33 in lopende productie. Een machinestudie (alleen de machine, over een korte run) vraagt meestal minstens 50 onderdelen; een processtudie zo’n 100 metingen in 25 subgroepen.\n\nAls ruwe richtlijn bij gecentreerde, normaal verdeelde data: Cpk 1,0 betekent zo’n 2.700 ppm (delen per miljoen) buiten spec, 1,33 zo’n 63 ppm, 1,67 minder dan 1 ppm.",
-        "Capability-getallen zijn makkelijk mooi te maken: 30 onderdelen uit één goed uur, “uitschieters” weglaten, één smalle materiaalpartij, een meetmiddel dat afrondt. Statistici waarschuwen ook dat een Cpk van 1,33 uit 30 onderdelen een 95%-betrouwbaarheidsmarge heeft van grofweg ±0,35.\n\nVraag hoeveel onderdelen, over welke periode, hoeveel partijen en omstellingen, en of de data op normaliteit is gecheckt: volgt hij de klokvorm? Een Ppk over een paar weken productie zegt meer dan een Cpk van één ochtend."
+      "parts": [
+        {
+          "id": "cpk",
+          "title": "Cpk en de kortetermijnsigma",
+          "teach": [
+            "Cpk is de afstand van het procesgemiddelde tot de dichtstbijzijnde specgrens, gedeeld door 3 sigma (sigma, σ, is de standaardafwijking: hoe breed het proces spreidt). Ppk gebruikt dezelfde formule met een andere sigma.\n\nCpk gebruikt de kortetermijnsigma (within sigma): de spreiding binnen subgroepen, geschat uit de gemiddelde range van de subgroepen met een tabelconstante. Die beschrijft het proces alsof het nooit verschuift."
+          ],
+          "why": [
+            "Binnen één subgroep worden de onderdelen vrijwel tegelijk gemaakt, dus de spreiding ervan laat alles weg wat tussen subgroepen beweegt. Cpk daarop gebouwd toont het proces op zijn best, alsof het nooit bewoog."
+          ],
+          "simpler": [
+            "Denk aan de camera met superkorte sluitertijd op bewegende menigtes. Elk moment komt scherp uit, alsof niemand bewoog. Cpk bekijkt het proces op die bevroren manier."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "ppk",
+          "title": "Ppk en het verschil",
+          "teach": [
+            "Ppk gebruikt de totale sigma (overall sigma): de gewone standaardafwijking van alle data, dus verschuivingen, verloop, omstellingen en materiaalpartijen zitten erin.\n\nEen groot gat tussen Cpk en Ppk betekent dat het proces tussen subgroepen beweegt. Dat gat is zelf de bevinding: zoek naar wat er verandert tussen uren, ploegen of partijen, in plaats van de machine strakker te zetten."
+          ],
+          "why": [
+            "De totale sigma bevat elke verschuiving, omstelling en partij, dus ze is altijd minstens zo groot als de kortetermijnsigma. De omvang van het verschil laat zien hoeveel variatie tussen subgroepen ontstaat."
+          ],
+          "simpler": [
+            "Denk aan de bezorgronde: de snelheid op vrije weg tegenover de gemiddelde snelheid inclusief files. Het verschil zegt dat de files, niet de bestelbus, de tijd kosten."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "stable",
+          "title": "Eerst stabiel, dan capabel",
+          "teach": [
+            "Procesgeschiktheid zegt alleen iets bij een stabiel proces: een proces met alleen gewone oorzaken van variatie, de dagelijkse achtergrondruis, zonder signalen van speciale oorzaken op de regelkaart: punten die laten zien dat er iets specifieks veranderde. Laat de kaart wel speciale oorzaken zien, dan kan volgende maand er heel anders uitzien.\n\nDe volgorde: eerst stabiel maken, dan de geschiktheid meten, dan centrering en spreiding verbeteren. Een geschiktheidsindex op een instabiel proces beschrijft een proces dat al niet meer bestaat."
+          ],
+          "why": [
+            "Een capability-index voorspelt de toekomst uit het verleden, en dat werkt alleen als één stabiel proces het verleden maakte. Met speciale oorzaken aan het werk komt de volgende periode uit een ander proces."
+          ],
+          "simpler": [
+            "Denk aan het bepalen van de maximumsnelheid voor de weg die wordt herbouwd. De metingen van vorige maand beschrijven niet meer wat er rijdt. Laat de weg tot rust komen voor je meet."
+          ],
+          "ask": [
+            "r2",
+            "c1"
+          ]
+        },
+        {
+          "id": "targets",
+          "title": "Doelen en de ppm-richtlijn",
+          "teach": [
+            "Gangbare eisen in automotive (AIAG PPAP, het handboek voor onderdeelgoedkeuring; klanten stellen hun eigen eisen): Ppk ≥ 1,67 in de eerste processtudie vóór de start, Cpk ≥ 1,33 in lopende productie. Een machinestudie (alleen de machine, over een korte run) vraagt meestal minstens 50 onderdelen; een processtudie zo’n 100 metingen in 25 subgroepen.\n\nAls ruwe richtlijn bij gecentreerde, normaal verdeelde data: Cpk 1,0 betekent zo’n 2.700 ppm (delen per miljoen) buiten spec, 1,33 zo’n 63 ppm, 1,67 minder dan 1 ppm."
+          ],
+          "why": [
+            "Bij een gecentreerde normale kromme legt de index vast hoeveel sigma er tussen gemiddelde en grens past, en de klokvorm maakt daar een aandeel buiten van. Daarom hoort bij elke indexwaarde een ppm-getal."
+          ],
+          "simpler": [
+            "Denk aan de tabel die voetlengte omzet in schoenmaat. Ruwe tabellen zetten de ene maat om in de andere waar het je om gaat. De ppm-richtlijn doet dat voor geschiktheid en het aandeel foute onderdelen."
+          ],
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "flatter",
+          "title": "Getallen zijn makkelijk mooi te maken",
+          "teach": [
+            "Capability-getallen zijn makkelijk mooi te maken: 30 onderdelen uit één goed uur, “uitschieters” weglaten, één smalle materiaalpartij, een meetmiddel dat afrondt. Statistici waarschuwen ook dat een Cpk van 1,33 uit 30 onderdelen een 95%-betrouwbaarheidsmarge heeft van grofweg ±0,35.\n\nVraag hoeveel onderdelen, over welke periode, hoeveel partijen en omstellingen, en of de data op normaliteit is gecheckt: volgt hij de klokvorm? Een Ppk over een paar weken productie zegt meer dan een Cpk van één ochtend."
+          ],
+          "why": [
+            "Een kleine of uitgezochte steekproef verbergt de variatie die pas over tijd en partijen opduikt. Hoe kleiner de steekproef, hoe breder de onzekerheid van de index zelf."
+          ],
+          "simpler": [
+            "Denk aan het beoordelen van het restaurant op de beste avond, gefotografeerd in perfect licht. Rustige avonden in de keuken zeggen weinig over drukke zaterdagen. Beoordelingen over veel avonden zijn meer waard."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Het goedkeuringspakket van een leverancier toont Cpk 2,1 op een kritieke diameter, uit 30 opeenvolgende onderdelen van één ochtend. Drie maanden na de start van de serieproductie meet de klant 125 onderdelen verspreid over 5 weken en vindt Ppk 1,05.\n\nHoe je het leest: beide getallen kunnen kloppen. Eén ochtend heeft geen partijwissels, gereedschapsslijtage, omstellingen of temperatuurschommelingen; vijf weken hebben ze allemaal. De 1,05 is de echte prestatie.\n\nVolgende stappen: vraag de regelkaart over die vijf weken om te zien waar de extra variatie vandaan komt, verschuivingen tussen partijen of omstellingen, of verloop door slijtage. Neem dat weg en herhaal de studie over een langere periode met meerdere partijen."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Het goedkeuringspakket van een leverancier toont Cpk 2,1 op een kritieke diameter, uit 30 opeenvolgende onderdelen van één ochtend. Drie maanden na de start van de serieproductie meet de klant 125 onderdelen verspreid over 5 weken en vindt Ppk 1,05.\n\nHoe je het leest: beide getallen kunnen kloppen. Eén ochtend heeft geen partijwissels, gereedschapsslijtage, omstellingen of temperatuurschommelingen; vijf weken hebben ze allemaal. De 1,05 is de echte prestatie.\n\nVolgende stappen: vraag de regelkaart over die vijf weken om te zien waar de extra variatie vandaan komt, verschuivingen tussen partijen of omstellingen, of verloop door slijtage. Neem dat weg en herhaal de studie over een langere periode met meerdere partijen."
-      },
       "said": "Wat engineers zeggen: “Cpk twee van één ochtend zegt niks. Laat me Ppk zien over vijf weken en drie partijen.”",
       "recall": [
         {
@@ -1902,12 +2073,15 @@ export default {
           "why": "Ppk geeft de totale prestatie weer, inclusief variatie tussen subgroepen."
         },
         {
-          "q": "Een diameter heeft USL (bovenste specgrens) 10,30 mm en LSL (onderste specgrens) 9,70 mm. Het procesgemiddelde is 10,10 mm en de sigma binnen de subgroepen is 0,05 mm. Wat is de Cpk?",
-          "number": 1.33,
-          "tolerance": 0.02,
-          "unit": "",
-          "hint": "Zoek de dichtstbijzijnde specgrens en deel de afstand daartoe door drie keer de sigma binnen.",
-          "why": "De dichtstbijzijnde grens is de USL: (10,30 − 10,10) / (3 × 0,05) = 0,20 / 0,15 = 1,33."
+          "q": "Een diameter heeft USL 10,30 mm en LSL 9,70 mm. Het procesgemiddelde is 10,10 mm. Welke afstand deelt Cpk door drie keer de kortetermijnsigma?",
+          "options": [
+            "0,60 mm, de afstand van specgrens tot specgrens",
+            "0,40 mm, de afstand tot de ondergrens",
+            "0,20 mm, de afstand tot de dichtstbijzijnde grens",
+            "0,10 mm, de helft van de afstand tot het gemiddelde"
+          ],
+          "answer": "0,20 mm, de afstand tot de dichtstbijzijnde grens",
+          "why": "Cpk gebruikt de afstand van het gemiddelde tot de dichtstbijzijnde specgrens, hier de bovengrens op 0,20 mm."
         },
         {
           "q": "De regelkaart van een kenmerk laat meerdere signalen van speciale oorzaken zien. De klant vraagt om een capability-studie. Wat doe je eerst?",
@@ -1930,6 +2104,52 @@ export default {
           ],
           "answer": "Zo’n 63 ppm",
           "why": "Cpk 1,33 betekent 4 sigma tot elke grens; zo’n 32 ppm per kant, 63 in totaal."
+        },
+        {
+          "q": "Er wordt een Cpk van 1,33 gemeld uit 30 onderdelen. Hoe onzeker is dat getal grofweg bij 95% betrouwbaarheid?",
+          "options": [
+            "Binnen ongeveer ±0,01",
+            "Binnen ongeveer ±0,05",
+            "Binnen ongeveer ±0,35",
+            "Binnen ongeveer ±1,00"
+          ],
+          "answer": "Binnen ongeveer ±0,35",
+          "why": "Statistici schatten de 95%-marge van een Cpk van 1,33 uit 30 onderdelen op grofweg ±0,35, een brede marge."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke situatie aan het gangbare doel.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Eerste processtudie vóór de start",
+              "Ppk van 1,67 of meer"
+            ],
+            [
+              "Lopende productie",
+              "Cpk van 1,33 of meer"
+            ],
+            [
+              "Machinestudie",
+              "Minstens 50 onderdelen"
+            ],
+            [
+              "Processtudie",
+              "Zo’n 100 metingen in 25 subgroepen"
+            ]
+          ],
+          "why": "Gangbare eisen in automotive: Ppk 1,67 vóór de start en Cpk 1,33 in productie. Een machinestudie vraagt minstens 50 onderdelen, een processtudie zo’n 100 metingen in 25 subgroepen."
+        },
+        {
+          "q": "Zet de volgorde van werken aan een proces op de juiste volgorde.",
+          "kind": "order",
+          "items": [
+            "Het proces stabiel maken",
+            "De geschiktheid meten",
+            "Centrering en spreiding verbeteren"
+          ],
+          "why": "Eerst stabiliteit, dan geschiktheid, dan verbetering; een index op een instabiel proces beschrijft een proces dat al niet meer bestaat."
         }
       ],
       "situation": {
@@ -1987,35 +2207,115 @@ export default {
           "why": "Formules op basis van de normale verdeling zitten ernaast in de staart, en daar ligt juist de grens."
         }
       ],
-      "teach": [
-        "Capability-formules en ppm-schattingen gaan uit van een normale verdeling: de symmetrische klokvorm. Veel kenmerken zijn niet normaal. Vlakheid, rondheid, slag (runout: hoeveel een draaiende as slingert), parallelliteit en ruwheid kunnen niet onder nul en hopen zich daar op, met een lange staart naar boven. Dat is een scheve verdeling. Verontreinigingen, lekdebieten en cyclustijden zien er vaak net zo uit.",
-        "Die hebben meestal een eenzijdige specificatie: alleen een bovengrens, want minder is altijd beter. Dan telt alleen de bovenste index: Cpu = (USL − gemiddelde) / 3σ.\n\nEen normale kromme op scheve data leggen zit ernaast in de staart, juist het stuk waar het om gaat. Het geschatte aantal ppm boven de grens kan een flinke factor afwijken, naar beide kanten. Software die stilletjes normale data aanneemt, is de gewone valkuil.",
-        "Eerst kijken. Een kansplot (probability plot) zet de data af tegen de verwachte vorm van een gekozen verdeling; een rechte lijn betekent een goede fit, een lijn die bovenaan afbuigt betekent dat de staart niet doet wat het model verwacht.\n\nEen histogram helpt ook, maar met 30 onderdelen ziet elk histogram er rommelig uit. Vanaf 100 of meer begint het iets te zeggen.",
-        "Betere opties: fit een verdeling die past, zoals lognormaal of Weibull (vormen met een lange staart), en bereken daarmee de capability. Of gebruik de percentielmethode uit ISO 22514, de norm voor procesgeschiktheid: de spreiding is de afstand tussen het 0,135%- en het 99,865%-punt van de gefitte verdeling, wat bij normale data precies 6σ is.\n\nSoftware doet dit in seconden, maar iemand moet de fit checken. Statistici discussiëren over transformeren (bijvoorbeeld logaritmes nemen) tegenover fitten; allebei is prima als de fit gecheckt is.",
-        "Vraag vóór je iets fit waaróm de data niet normaal is. Twee machines of holtes door elkaar, een verschuiving halverwege, data die is afgekapt doordat foute stuks eruit zijn gesorteerd, of een meetmiddel dat in grove stappen afrondt: dat ziet er allemaal ook niet-normaal uit.\n\nDat zijn proces- of meetproblemen, geen keuze van verdeling. Scherpe vraag: “Is dit één proces, of twee door elkaar?”"
+      "parts": [
+        {
+          "id": "skew",
+          "title": "Scheve kenmerken",
+          "teach": [
+            "Capability-formules en ppm-schattingen gaan uit van een normale verdeling: de symmetrische klokvorm. Veel kenmerken zijn niet normaal. Vlakheid, rondheid, slag (runout: hoeveel een draaiende as slingert), parallelliteit en ruwheid kunnen niet onder nul en hopen zich daar op, met een lange staart naar boven. Dat is een scheve verdeling. Verontreinigingen, lekdebieten en cyclustijden zien er vaak net zo uit."
+          ],
+          "why": [
+            "Een grootheid die niet onder nul kan heeft aan één kant een muur. Waarden stapelen zich tegen die muur op en de zeldzame grote rekken een lange staart uit, wat geen symmetrische klokvorm kan nabootsen."
+          ],
+          "simpler": [
+            "Denk aan wachttijden aan de balie. Ze kunnen nooit onder nul komen, de meesten wachten kort en af en toe wacht iemand heel lang. Zo’n symmetrische klokvorm is daar het verkeerde beeld van."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "oneside",
+          "title": "Eenzijdige specs en Cpu",
+          "teach": [
+            "Die hebben meestal een eenzijdige specificatie: alleen een bovengrens, want minder is altijd beter. Dan telt alleen de bovenste index, Cpu: de afstand van het gemiddelde tot de bovengrens, gedeeld door 3σ.\n\nEen normale kromme op scheve data leggen zit ernaast in de staart, juist het stuk waar het om gaat. Het geschatte aantal ppm boven de grens kan een flinke factor afwijken, naar beide kanten. Software die stilletjes normale data aanneemt, is de gewone valkuil."
+          ],
+          "why": [
+            "Met alleen een bovengrens gaat er aan de lage kant niets verloren, dus telt alleen de afstand tot de bovengrens. Een normale kromme op scheve data zit fout in de staart, en de staart bepaalt de ppm."
+          ],
+          "simpler": [
+            "Denk aan de maximumsnelheid. Alleen te snel rijden geeft problemen; langzaam rijden overtreedt geen regel. Alleen de afstand tot de bovengrens zegt dus hoeveel ruimte je hebt."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "plot",
+          "title": "De kansplot",
+          "teach": [
+            "Eerst kijken. Een kansplot (probability plot) zet de data af tegen de verwachte vorm van een gekozen verdeling; een rechte lijn betekent een goede fit, een lijn die bovenaan afbuigt betekent dat de staart niet doet wat het model verwacht.\n\nEen histogram helpt ook, maar met 30 onderdelen ziet elk histogram er rommelig uit. Vanaf 100 of meer begint het iets te zeggen."
+          ],
+          "why": [
+            "Een kansplot rekt de schaal zo uit dat data uit de gekozen verdeling op een rechte lijn vallen. Elke knik toont precies waar de data zich niet meer gedragen als het model, meestal in de staart."
+          ],
+          "simpler": [
+            "Denk aan de waterpas op de plank. Blijft de luchtbel in het midden dan ligt de plank recht; drijft de bel aan het eind weg, dan zie je waar ze doorzakt. De plot is de rechte liniaal voor je data."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "fit",
+          "title": "Een betere kromme fitten",
+          "teach": [
+            "Betere opties: fit een verdeling die past, zoals lognormaal of Weibull (vormen met een lange staart), en bereken daarmee de capability. Of gebruik de percentielmethode uit ISO 22514, de norm voor procesgeschiktheid: de spreiding is de afstand tussen het 0,135%- en het 99,865%-punt van de gefitte verdeling, wat bij normale data precies 6σ is.\n\nSoftware doet dit in seconden, maar iemand moet de fit checken. Statistici discussiëren over transformeren (bijvoorbeeld logaritmes nemen) tegenover fitten; allebei is prima als de fit gecheckt is."
+          ],
+          "why": [
+            "Een gefitte verdeling met de juiste staartvorm voorspelt het aandeel voorbij de grens beter dan een normale. De percentielspreiding behoudt de betekenis van zes sigma zonder een klokvorm aan te nemen."
+          ],
+          "simpler": [
+            "Denk aan de kleermaker die het patroon op de klant afstemt in plaats van iedereen in de standaardmaat te persen. Zo’n kromme die bij de data past geeft eerlijker beeld dan de opgelegde klokvorm."
+          ],
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "why",
+          "title": "Waarom is de data niet normaal?",
+          "teach": [
+            "Vraag vóór je iets fit waaróm de data niet normaal is. Twee machines of holtes door elkaar, een verschuiving halverwege, data die is afgekapt doordat foute stuks eruit zijn gesorteerd, of een meetmiddel dat in grove stappen afrondt: dat ziet er allemaal ook niet-normaal uit.\n\nDat zijn proces- of meetproblemen, geen keuze van verdeling. Scherpe vraag: “Is dit één proces, of twee door elkaar?”"
+          ],
+          "why": [
+            "Mengsels, verschuivingen, afgekapte data en grove afronding buigen een histogram weg van de klokvorm. Het zijn fouten in proces of meting, dus geen keuze van kromme kan ze herstellen."
+          ],
+          "simpler": [
+            "Denk aan radiozenders die dezelfde frequentie delen. Het gekraak is niet de aard van de muziek maar komt van gemengde bronnen. Voor je de ontvanger bijstelt, zoek je uit of je naar de ene bron luistert."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Slag op een as: USL 0,040 mm, geen ondergrens. 100 onderdelen: gemiddelde 0,012 mm, σ 0,006 mm, duidelijk scheef naar rechts met een paar onderdelen op 0,030 tot 0,034 mm. De normale berekening geeft een Cpu van 1,56, en het team meldt “capabel”.",
+            "ask": "Wat zou jij nu doen?",
+            "reveal": "Eerst plotten: een kansplot laat zien dat de normale fit faalt in de bovenste staart, precies waar de grens ligt. Fit een lognormale of Weibull-verdeling en bereken de capability met de percentielmethode; de bovenste staart is zwaarder dan de normale kromme voorspelt, dus de capability valt meestal lager uit.\n\nKijk ook of de staart een eigen oorzaak heeft, zoals één spindel, één opspanning of een klemprobleem. Die oorzaak oplossen is beter dan welke statistiek ook."
+          },
+          "ask": [
+            "r2",
+            "c1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Slag op een as: USL 0,040 mm, geen ondergrens. 100 onderdelen: gemiddelde 0,012 mm, σ 0,006 mm, duidelijk scheef naar rechts met een paar onderdelen op 0,030 tot 0,034 mm. De normale berekening geeft Cpu = (0,040 − 0,012) / 0,018 = 1,56, en het team meldt “capabel”.",
-        "ask": "Wat zou jij nu doen?",
-        "reveal": "Eerst plotten: een kansplot laat zien dat de normale fit faalt in de bovenste staart, precies waar de grens ligt. Fit een lognormale of Weibull-verdeling en bereken de capability met de percentielmethode; de bovenste staart is zwaarder dan de normale kromme voorspelt, dus de capability valt meestal lager uit.\n\nKijk ook of de staart een eigen oorzaak heeft, zoals één spindel, één opspanning of een klemprobleem. Die oorzaak oplossen is beter dan welke statistiek ook."
-      },
       "said": "Wat engineers zeggen: “Slag is nooit normaal verdeeld. Laat me eerst de kansplot zien, dan pas een Cpk.”",
       "recall": [
         {
-          "q": "Een kenmerk heeft alleen een bovengrens: USL 0,050 mm. Het gemiddelde is 0,020 mm en sigma 0,005 mm. Neem normaal verdeelde data aan. Wat is de Cpu?",
-          "number": 2,
-          "tolerance": 0.02,
-          "unit": "",
-          "hint": "Gebruik alleen de bovengrens: de afstand van het gemiddelde tot die grens, gedeeld door drie sigma.",
-          "why": "Cpu = (0,050 − 0,020) / (3 × 0,005) = 0,030 / 0,015 = 2,0."
+          "q": "Een kenmerk heeft alleen een bovengrens. Welke index beschrijft de capability?",
+          "options": [
+            "Cp, de specbreedte gedeeld door zes sigma",
+            "Cpk met een ondergrens van nul",
+            "Cpu, van het gemiddelde tot de bovengrens",
+            "Cpm, de Taguchi-index"
+          ],
+          "answer": "Cpu, van het gemiddelde tot de bovengrens",
+          "why": "Bij één bovengrens telt alleen de afstand van het gemiddelde tot die grens, en dat is Cpu."
         },
         {
           "q": "Een fabriek bewaakt vier kenmerken op stabiele machines. Welk kenmerk is meestal niet normaal verdeeld?",
           "options": [
-            "De diameter van een gedraaide as",
+            "De diameter van een draaiende as",
             "Vlakheid van een gefreesd oppervlak",
-            "De lengte van een gezaagde staaf",
+            "De lengte van een gezaagde staaf, symmetrisch rond het doel",
             "Het vulgewicht van een zak"
           ],
           "answer": "Vlakheid van een gefreesd oppervlak",
@@ -2042,6 +2342,59 @@ export default {
           ],
           "answer": "6σ",
           "why": "Die punten liggen bij een normale verdeling op min en plus 3σ."
+        },
+        {
+          "q": "Op een kansplot volgen de punten de lijn in het midden maar buigen ze bovenaan af. Wat zegt dat?",
+          "options": [
+            "De data passen perfect bij het model",
+            "De bovenste staart is niet wat het model verwacht",
+            "Het meetmiddel is te grof",
+            "De steekproef is te klein om de data te plotten"
+          ],
+          "answer": "De bovenste staart is niet wat het model verwacht",
+          "why": "Een knik bovenaan betekent dat de staart niet doet wat de gekozen verdeling voorspelt, en daar ligt de grens."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke term aan wat het betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Lognormaal of Weibull",
+              "Vormen met een lange staart"
+            ],
+            [
+              "Percentielmethode",
+              "Spreiding tussen het 0,135%- en het 99,865%-punt"
+            ],
+            [
+              "Kansplot",
+              "Een rechte lijn betekent een goede fit"
+            ],
+            [
+              "Eenzijdige specificatie",
+              "Alleen een bovengrens"
+            ]
+          ],
+          "why": "Lognormaal en Weibull hebben lange staarten, de percentielmethode meet de spreiding tussen twee percentielen, een kansplot toont de fit en een eenzijdige spec heeft één grens."
+        },
+        {
+          "q": "Wat kan data er niet-normaal uit laten zien terwijl het proces eenvoudig is? Selecteer alles wat past.",
+          "kind": "all",
+          "options": [
+            "Een krappe tolerantie op het proces",
+            "Twee machines of holtes door elkaar",
+            "Een meetmiddel dat in grove stappen afrondt",
+            "Data die is afgekapt doordat foute stuks eruit zijn gesorteerd",
+            "Een lange productierun"
+          ],
+          "answers": [
+            "Twee machines of holtes door elkaar",
+            "Een meetmiddel dat in grove stappen afrondt",
+            "Data die is afgekapt doordat foute stuks eruit zijn gesorteerd"
+          ],
+          "why": "Gemengde stromen, grove afronding en uitgesorteerde data buigen het histogram. Een krappe tolerantie of een lange run verandert niets aan de vorm."
         }
       ],
       "situation": {
@@ -2095,39 +2448,118 @@ export default {
           "why": "De afspraak gaat ervan uit dat het gemiddelde op lange termijn 1,5σ verloopt: 6 − 1,5 = 4,5σ, wat 3,4 ppm aan één kant geeft."
         }
       ],
-      "teach": [
-        "Een capability-eis is meer dan een getal. Hij noemt de kenmerken: elk bijzonder kenmerk (special characteristic), aangegeven op de tekening of uit de FMEA (de risicoanalyse) omdat het veiligheid, wetgeving of functie raakt. Hij noemt de index, de minimale steekproef en periode, en wat er gebeurt als het doel niet wordt gehaald.\n\nAIAG PPAP vraagt doorgaans Ppk voor de startstudie en Cpk voor lopende productie. Een kale “Cpk ≥ 1,33” lokt de studie van één ochtend uit de les Cpk tegen Ppk uit.",
-        "Sigma-niveaus verbergen een afspraak. Motorola nam aan dat het gemiddelde op lange termijn tot 1,5σ verloopt (de 1,5-sigmaverschuiving, zie Kwaliteit: de basis, Sigma-niveau). Opgegeven niveau min 1,5, gedeeld door 3, geeft ruwweg de Ppk op lange termijn: “six sigma” is zo’n Ppk 1,5, “five sigma” zo’n 1,17.\n\nWheeler en anderen vinden dat die vaste 1,5 geen goede basis heeft: een goed beheerst proces verloopt minder, een onbeheerst proces meer. Vraag om een gemeten Ppk en ppm in plaats van een sigmalabel.",
-        "Niet elk proces is één klokvorm. Bij gereedschapsslijtage verschuift het gemiddelde bewust binnen elke standtijd (de levensduur van het gereedschap) en springt het terug bij de wissel. ISO 22514-2 beschrijft zo’n proces met een tijdsafhankelijk model (time-dependent model): het sorteert processen naar hoe ligging en spreiding in de tijd veranderen en berekent de capability uit de percentielen van het geheel.\n\nVoor zo’n proces is Ppk of de percentielspreiding het eerlijke getal. Spreek het model vóór de studie af met de klant.",
-        "Cpm, de Taguchi-index, bestraft ook de afstand tot het doel, niet alleen tot de grens: Cpm = (USL − LSL) / (6 × √(σ² + (gemiddelde − doel)²)). Je gebruikt hem waar uit het midden zitten geld kost, ook binnen spec, zoals bij passingen en samenbouw.\n\nVoorbeeld: tolerantie 0,06 mm, σ 0,008 mm, gemiddelde 0,006 mm naast het doel. √(0,000064 + 0,000036) = 0,010, dus Cpm = 0,06 / 0,06 = 1,0, terwijl Cp 0,06 / 0,048 = 1,25 is.",
-        "Wat een manager afweegt: de kosten van 1,67 halen tegen automatische 100%-inspectie; of de klant 1,33 tot 1,67 accepteert met een plan; dat je bij onderdelen die een paar honderd per jaar gemaakt worden geen capability statistisch kunt aantonen, dus een machinestudie en een sterk control plan het moeten doen. Accepteer nooit capability uit gesorteerde data.\n\nScherpe vraag: “Welke index, uit hoeveel onderdelen over welke periode, en wat gebeurt er als we hem missen?”"
+      "parts": [
+        {
+          "id": "ask",
+          "title": "Wat een eis noemt",
+          "teach": [
+            "Een capability-eis is meer dan een getal. Hij noemt de kenmerken: elk bijzonder kenmerk (special characteristic), aangegeven op de tekening of uit de FMEA (de risicoanalyse) omdat het veiligheid, wetgeving of functie raakt. Hij noemt de index, de minimale steekproef en periode, en wat er gebeurt als het doel niet wordt gehaald.\n\nAIAG PPAP vraagt doorgaans Ppk voor de startstudie en Cpk voor lopende productie. Een kale “Cpk ≥ 1,33” lokt een flatterende studie van één goede ochtend uit."
+          ],
+          "why": [
+            "Een index betekent alleen iets voor bepaalde kenmerken, uit een bepaalde steekproef, over een bepaalde periode. Laat je daar iets open, dan voldoet een flatterende studie aan het getal zonder aan de bedoeling te voldoen."
+          ],
+          "simpler": [
+            "Denk aan het huurcontract. Het noemt het object, de periode, de borg en wat er bij schade gebeurt. Vage contracten nodigen uit tot ruzie, en vage capability-eisen ook."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "sigma",
+          "title": "Sigmalabels verbergen een afspraak",
+          "teach": [
+            "Sigma-niveaus verbergen een afspraak. Motorola nam aan dat het gemiddelde op lange termijn tot 1,5σ verloopt (de 1,5-sigmaverschuiving). Opgegeven niveau min 1,5, gedeeld door 3, geeft ruwweg de Ppk op lange termijn: “six sigma” is zo’n Ppk 1,5, “five sigma” zo’n 1,17.\n\nWheeler en anderen vinden dat die vaste 1,5 geen goede basis heeft: een goed beheerst proces verloopt minder, een onbeheerst proces meer. Vraag om een gemeten Ppk en ppm in plaats van een sigmalabel."
+          ],
+          "why": [
+            "Een sigmaniveau vertaalt pas naar ppm als je aanneemt hoe ver het gemiddelde verloopt. De aangenomen 1,5 sigma is een afspraak, geen meting, dus het label kan gemeten data niet vervangen."
+          ],
+          "simpler": [
+            "Denk aan maatlabels in kleding die per winkel verschillen. De letter verbergt afspraken. Vraag naar de gemeten borstbreedte in plaats van het label en de vergelijking wordt eerlijk."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "time",
+          "title": "Tijdsafhankelijke processen",
+          "teach": [
+            "Niet elk proces is één klokvorm. Bij gereedschapsslijtage verschuift het gemiddelde bewust binnen elke standtijd (de levensduur van het gereedschap) en springt het terug bij de wissel. ISO 22514-2 beschrijft zo’n proces met een tijdsafhankelijk model (time-dependent model): het sorteert processen naar hoe ligging en spreiding in de tijd veranderen en berekent de capability uit de percentielen van het geheel.\n\nVoor zo’n proces is Ppk of de percentielspreiding het eerlijke getal. Spreek het model vóór de studie af met de klant."
+          ],
+          "why": [
+            "Als het gemiddelde bewust beweegt en terugspringt, beschrijft geen enkele klokvorm het proces. Capability moet dan komen uit de percentielen van het hele patroon over complete standtijden."
+          ],
+          "simpler": [
+            "Denk aan de kaars die opbrandt. De vlamhoogte zakt langzaam, dan vervang je de kaars en ze springt terug. Momentopnamen verbergen die cyclus; je moet kijken over de hele levensduur van de kaars."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "cpm",
+          "title": "Cpm: afstand tot het doel",
+          "teach": [
+            "Cpm, de Taguchi-index, bestraft ook de afstand tot het doel, niet alleen tot de grens: hij deelt de tolerantie door zes keer een spreiding die groeit als het gemiddelde naast het doel zit. Je gebruikt hem waar uit het midden zitten geld kost, ook binnen spec, zoals bij passingen en samenbouw.\n\nVoorbeeld: tolerantie 0,06 mm, σ 0,008 mm, gemiddelde 0,006 mm naast het doel. Het gemiddelde naast het midden verhoogt de effectieve spreiding tot 0,010 mm, dus Cpm is 1,0, terwijl Cp 1,25 is."
+          ],
+          "why": [
+            "Cpm telt de afstand tussen gemiddelde en doel bij de spreiding op. Een gemiddelde naast het midden verlaagt de index dan ook als elk onderdeel binnen spec is, wat past bij de kosten van slechte passingen."
+          ],
+          "simpler": [
+            "Denk aan de wip die iets uit het midden is gebalanceerd. Niemand valt eraf, maar de rit is ruwer. Cpm straft die scheve balans ook als alles binnen de spec blijft."
+          ],
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "manager",
+          "title": "Wat een manager afweegt",
+          "teach": [
+            "Wat een manager afweegt: de kosten van 1,67 halen tegen automatische 100%-inspectie; of de klant 1,33 tot 1,67 accepteert met een plan; dat je bij onderdelen die een paar honderd per jaar gemaakt worden geen capability statistisch kunt aantonen, dus een machinestudie en een sterk control plan het moeten doen. Accepteer nooit capability uit gesorteerde data.\n\nScherpe vraag: “Welke index, uit hoeveel onderdelen over welke periode, en wat gebeurt er als we hem missen?”"
+          ],
+          "why": [
+            "Capability kost geld om te halen en om aan te tonen. Bij zelden gemaakte onderdelen zijn de statistieken niet aan te tonen, dus de eis moet worden afgewogen tegen inspectie of een sterk control plan."
+          ],
+          "simpler": [
+            "Denk aan het afzetten van de zelden gebruikte vijver tegenover het betalen van vaste toezichthouders. Je weegt kosten tegen risico, en voor de rustige vijver kunnen hekken en duidelijke regels genoeg zijn."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "De offerteaanvraag van een klant eist “Cpk ≥ 1,67 op alle 48 maten, uit 30 onderdelen”. Eén ervan is een boring met geplande gereedschapsslijtage: in elke standtijd loopt de diameter omhoog door de tolerantie, dan wordt het gereedschap gewisseld. Tolerantie 0,040 mm, gecentreerd. σ binnen 0,002 mm, σ totaal over meerdere standtijden 0,004 mm.\n\nCp binnen is 3,33. Pp totaal is 1,67.",
+            "ask": "Wat stel je de klant voor?",
+            "reveal": "Beperk de 48 tot de bijzondere kenmerken en een paar sleutelmaten; de rest gaat naar het control plan zonder capability-eis. Vraag Ppk over meerdere partijen en standtijden in plaats van Cpk uit 30 onderdelen.\n\nVoor de boring: 30 opeenvolgende onderdelen dekken een snippertje van één standtijd en tonen een flatteuze Cp van 3,33. Spreek een tijdsafhankelijk model af, beoordeel op Pp of Ppk over hele standtijden (hier Pp 1,67), en leg de slijtagecompensatie vast."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "De offerteaanvraag van een klant eist “Cpk ≥ 1,67 op alle 48 maten, uit 30 onderdelen”. Eén ervan is een boring met geplande gereedschapsslijtage: in elke standtijd loopt de diameter omhoog door de tolerantie, dan wordt het gereedschap gewisseld. Tolerantie 0,040 mm, gecentreerd. σ binnen 0,002 mm, σ totaal over meerdere standtijden 0,004 mm.\n\nCp binnen = 0,040 / (6 × 0,002) = 3,33. Pp totaal = 0,040 / (6 × 0,004) = 1,67.",
-        "ask": "Wat stel je de klant voor?",
-        "reveal": "Beperk de 48 tot de bijzondere kenmerken en een paar sleutelmaten; de rest gaat naar het control plan zonder capability-eis. Vraag Ppk over meerdere partijen en standtijden in plaats van Cpk uit 30 onderdelen.\n\nVoor de boring: 30 opeenvolgende onderdelen dekken een snippertje van één standtijd en tonen een flatteuze Cp van 3,33. Spreek een tijdsafhankelijk model af, beoordeel op Pp of Ppk over hele standtijden (hier Pp 1,67), en leg de slijtagecompensatie vast."
-      },
       "said": "Wat engineers zeggen: “Cpk op 48 maten uit 30 stuks? Laten we afspreken welke ertoe doen, en die beoordelen op Ppk over echte productie.”",
       "recall": [
         {
-          "q": "Een proces heeft Cp 1,25 maar Cpm 1,0: het gemiddelde zit 0,006 mm naast het doel en elk onderdeel zit binnen de spec. Wat zegt het verschil?",
+          "q": "Een proces heeft Cp 1,50 maar Cpm 1,0. Het gemiddelde zit ver naast het doel, en elk onderdeel is binnen spec. Wat zegt het verschil?",
           "options": [
             "Het proces is te kort bemonsterd om Cp te vertrouwen",
-            "Cpm telt de onderdelen buiten de spec dubbel",
-            "Naast het doel zitten kost geschiktheid, ook binnen de spec",
+            "Cpm telt de onderdelen buiten spec dubbel",
+            "Naast het doel zitten kost capability, ook binnen de spec",
             "Cp is met de verkeerde tolerantie uitgerekend"
           ],
-          "answer": "Naast het doel zitten kost geschiktheid, ook binnen de spec",
-          "why": "Cpm telt de afstand tot het doel bij σ op, dus een gemiddelde naast het midden verlaagt hem, ook als elk onderdeel binnen de spec zit."
+          "answer": "Naast het doel zitten kost capability, ook binnen de spec",
+          "why": "Cpm telt de afstand tot het doel bij de spreiding op, dus een gemiddelde naast het midden verlaagt hem ook als elk onderdeel binnen spec is."
         },
         {
-          "q": "Een leverancier noemt “five sigma”, met de gangbare afspraak van 1,5σ verschuiving. Welke Ppk op lange termijn betekent dat ruwweg?",
-          "number": 1.17,
-          "tolerance": 0.01,
-          "unit": "",
-          "hint": "Trek de afgesproken verschuiving af van het opgegeven niveau, en deel door drie.",
-          "why": "5 − 1,5 = 3,5σ tot de dichtstbijzijnde grens; 3,5 / 3 = 1,17."
+          "q": "Een leverancier noemt “five sigma” met de gebruikelijke afspraak van 1,5σ verschuiving. Wat is dat grofweg als Ppk op lange termijn?",
+          "options": [
+            "Zo’n 0,8",
+            "Zo’n 1,2",
+            "Zo’n 1,7",
+            "Zo’n 2,5"
+          ],
+          "answer": "Zo’n 1,2",
+          "why": "Five sigma min de afgesproken 1,5 verschuiving laat 3,5σ tot de dichtstbijzijnde grens; gedeeld door 3 is dat een Ppk van ruwweg 1,17."
         },
         {
           "q": "Een boring wordt gemaakt met geplande gereedschapsslijtage. Waarom misleidt een Cpk uit 30 opeenvolgende onderdelen?",
@@ -2143,13 +2575,55 @@ export default {
         {
           "q": "Wat moet een degelijke capability-eis naast de waarde van de index noemen?",
           "options": [
-            "Het merk SPC-software dat de leverancier moet gebruiken",
-            "De prijs per onderdeel waarop de eis is afgesproken",
+            "Het merk capability-software dat de leverancier moet gebruiken",
+            "De prijs per onderdeel waarop de capability-eis is afgesproken",
             "De steekproef, de periode en wat er gebeurt bij missen",
-            "Of de kaart op papier of in software wordt bijgehouden"
+            "Of de capability-kaart op papier of in software wordt bijgehouden"
           ],
           "answer": "De steekproef, de periode en wat er gebeurt bij missen",
           "why": "Zonder steekproef, periode en gevolg haal je elke index met een korte, flatteuze studie."
+        },
+        {
+          "q": "Een klant wil capability-bewijs voor onderdelen die een paar honderd keer per jaar worden gemaakt. Welke reacties zijn zinvol? Selecteer alles wat past.",
+          "kind": "all",
+          "options": [
+            "Een plan afspreken als de klant 1,33 tot 1,67 accepteert",
+            "Capability uit gesorteerde data accepteren",
+            "Leunen op een machinestudie en een sterk control plan",
+            "Cpk uit 30 onderdelen eisen op de maat",
+            "De kosten van 1,67 afwegen tegen 100%-inspectie"
+          ],
+          "answers": [
+            "Een plan afspreken als de klant 1,33 tot 1,67 accepteert",
+            "Leunen op een machinestudie en een sterk control plan",
+            "De kosten van 1,67 afwegen tegen 100%-inspectie"
+          ],
+          "why": "Bij zeldzame onderdelen moeten een machinestudie en control plan het doen, en kosten tegen inspectie en een plan met de klant zijn de hefbomen van de manager. Gesorteerde data bewijst nooit capability."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke term aan wat het betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Bijzonder kenmerk",
+              "Aangemerkt omdat het veiligheid, wetgeving of functie raakt"
+            ],
+            [
+              "1,5-sigmaverschuiving",
+              "De aangenomen verschuiving van het gemiddelde op lange termijn"
+            ],
+            [
+              "Tijdsafhankelijk model",
+              "Voor een proces waarvan het gemiddelde bewust beweegt"
+            ],
+            [
+              "Cpm",
+              "Een index die ook de afstand tot het doel bestraft"
+            ]
+          ],
+          "why": "Bijzondere kenmerken dragen het risico, de 1,5-sigmaverschuiving is een afspraak, tijdsafhankelijke modellen dekken geplande verschuiving en Cpm telt de afstand tot het doel mee."
         }
       ],
       "situation": {
