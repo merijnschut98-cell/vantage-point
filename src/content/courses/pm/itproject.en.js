@@ -2810,17 +2810,93 @@ export default {
           why: 'Only the people who will do the work can judge whether the system supports it. The partner has already tested its own configuration.',
         },
       ],
-      teach: [
-        'An ERP or MES project has several test levels. First the partner tests its own configuration: the system test. Then the chain test: a whole process across all systems, such as order to MES to label to shipment to invoice.\n\nThen the UAT, the user acceptance test: the future users check whether the system supports their work, and accept it. ISTQB, the international board for software testing, described acceptance testing as formal testing against user needs, requirements and business processes.',
-        'The testing is done by key users: experienced employees from each department who help design the system, test it and later train their colleagues. Not by the partner.\n\nThey test with test scenarios taken from real work: “A rush order arrives while a material is short.” “Quality blocks a batch that is already half packed.” “A customer returns a pallet.” Each scenario links back to the requirements, so you know every Must has been tested.',
-        'A test script spells a scenario out: the steps, the input data and the expected result. The tester carries it out and writes down what actually happened: pass or fail.\n\nUse real data, from the last mock migration. A key user recognises at once when a familiar article has the wrong unit or a routing misses a step. With invented test data, those errors stay hidden until go-live.',
-        'The UAT ends with sign-off: the formal acceptance by the process owners that the test met the agreed criteria. It is often linked to a payment to the partner.\n\nUAT is not the training, although it helps the key users learn. And it is not the moment for new wishes: “It would be handy if…” goes to the change process, not into the test.',
-        'What often goes wrong: the build runs late, the UAT is squeezed from four weeks to one, and the key users test in between their normal work. Or they only test the “happy path”, where everything goes right.\n\nA sharp question when planning the UAT: “Who tests, how many hours per week are they freed for it, and with which data?”',
+      parts: [
+        {
+          id: 'levels',
+          title: 'Test levels up to the UAT',
+          teach: [
+            'An ERP or MES project has several test levels. First the partner tests its own configuration: the system test. Then the chain test: a whole process across all systems, such as order to MES to label to shipment to invoice.\n\nThen the UAT, the user acceptance test: the future users check whether the system supports their work, and accept it. ISTQB, the international board for software testing, described acceptance testing as formal testing against user needs, requirements and business processes.',
+          ],
+          why: [
+            'Each test level catches different faults: the partner tests its own work, the chain test the handovers between systems, and only the UAT checks whether the work of the users fits. So one level cannot replace another.',
+          ],
+          simpler: [
+            'Think of a new bookcase for the living room. The builder checks each shelf, then you see whether the case fits the wall, and then the family decides whether it suits them. Checking only the shelves does not tell you whether the books fit.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'keyusers',
+          title: 'Key users and scenarios',
+          teach: [
+            'The testing is done by key users: experienced employees from each department who help design the system, test it and later train their colleagues. Not by the partner.\n\nThey test with test scenarios taken from real work: “A rush order arrives while a material is short.” “Quality blocks a batch that is already half packed.” “A customer returns a pallet.” Each scenario links back to the requirements, so you know every Must has been tested.',
+          ],
+          why: [
+            'Only people who do the work every day recognise what is missing or wrong in a scenario. With scenarios that link back to requirements, you also know whether every Must has been tested.',
+          ],
+          simpler: [
+            'Think of a new desk chair for the office. People who sit all day soon notice that the backrest is too low; the salesperson does not. So let the people who work on it all day try it out.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'scripts',
+          title: 'Test scripts with real data',
+          teach: [
+            'A test script spells a scenario out: the steps, the input data and the expected result. The tester carries it out and writes down what actually happened: pass or fail.\n\nUse real data, from the last mock migration. A key user recognises at once when a familiar article has the wrong unit or a routing misses a step. With invented test data, those errors stay hidden until go-live.',
+          ],
+          why: [
+            'A script turns a scenario into a repeatable check: steps, input and expected result are fixed. Real data shows errors that only people who know the items can recognise.',
+          ],
+          simpler: [
+            'Think of a pilot’s checklist before take-off. Every step is on paper, with what you should see, and the pilot notes whether it is right. With the real passenger list, missing names stand out straight away; with an invented list they do not.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'signoff',
+          title: 'Sign-off, no new wishes',
+          teach: [
+            'The UAT ends with sign-off: the formal acceptance by the process owners that the test met the agreed criteria. It is often linked to a payment to the partner.\n\nUAT is not the training, although it helps the key users learn. And it is not the moment for new wishes: “It would be handy if…” goes to the change process, not into the test.',
+          ],
+          why: [
+            'Sign-off records that the process owners have seen the work and approved it against criteria agreed in advance. Wishes do not belong in the test, because then the bar moves while you measure.',
+          ],
+          simpler: [
+            'Think of the delivery of a new sofa. You check the sofa before you sign the delivery note, because complaints afterwards are harder. A wish to have the legs made differently is a new order, not a complaint.',
+          ],
+          ask: [
+            'r3',
+            'r4',
+          ],
+        },
+        {
+          id: 'pitfalls',
+          title: 'What often goes wrong',
+          teach: [
+            'What often goes wrong: the build runs late, the UAT is squeezed from four weeks to one, and the key users test in between their normal work. Or they only test the “happy path”, where everything goes right.\n\nA sharp question when planning the UAT: “Who tests, how many hours per week are they freed for it, and with which data?”',
+          ],
+          why: [
+            'When the build runs late, the test is the first thing cut, although that is when there are more faults to find. Without freed hours, key users test between normal work and the awkward cases stay untouched.',
+          ],
+          simpler: [
+            'Think of practising for the driving test. Anyone who drives only on empty, quiet roads gets a shock in the rush hour. Plan the practice hours in advance and include the difficult junctions.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A food producer plans the UAT for its new ERP. Four processes are tested: order to cash, production, purchasing and quality. Together they have 120 test scripts, including the awkward cases: a quality hold, a recall, a rush order with a shortage.\n\nEffort: one script takes 1.5 hours on average, including preparing the data. 120 × 1.5 = 180 hours for the first round.\nCapacity: 8 key users, each freed for half of a 36-hour week, so 18 hours. 8 × 18 = 144 hours per week.\nTime: 180 / 144 = 1.25 weeks.\n\nThe project lead plans two weeks for round 1, to leave room for defects and waiting, and one week for round 2: retesting what failed. The backfill for the key users is arranged with the shift leaders before the UAT starts.',
+          },
+          ask: [
+            'r0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A food producer plans the UAT for its new ERP. Four processes are tested: order to cash, production, purchasing and quality. Together they have 120 test scripts, including the awkward cases: a quality hold, a recall, a rush order with a shortage.\n\nEffort: one script takes 1.5 hours on average, including preparing the data. 120 × 1.5 = 180 hours for the first round.\nCapacity: 8 key users, each freed for half of a 36-hour week, so 18 hours. 8 × 18 = 144 hours per week.\nTime: 180 / 144 = 1.25 weeks.\n\nThe project lead plans two weeks for round 1, to leave room for defects and waiting, and one week for round 2: retesting what failed. The backfill for the key users is arranged with the shift leaders before the UAT starts.',
-      },
       said: 'What you hear from a partner: “We’ve tested everything already. The UAT is just a formality, a couple of days.”',
       recall: [
         {
@@ -2858,10 +2934,49 @@ export default {
             'It is logged as a failed test script with severity 1',
             'It goes to the change process as a new wish',
             'The partner adds it straight away, since it is small',
-            'The UAT is stopped until the field has been built',
+            'The UAT is stopped until the partner has changed the screen',
           ],
           answer: 'It goes to the change process as a new wish',
           why: 'UAT checks the agreed requirements. New wishes are decided in the change process, with their impact.',
+        },
+        {
+          kind: 'match',
+          q: 'A food company prepares the UAT. Match each term to what it means.',
+          pairs: [
+            [
+              'Key user',
+              'Experienced employee of a department who helps test the system',
+            ],
+            [
+              'Test script',
+              'A scenario spelled out in steps, input and expected result',
+            ],
+            [
+              'System test',
+              'The partner tests its own configuration',
+            ],
+            [
+              'Sign-off',
+              'Formal acceptance by the process owners',
+            ],
+          ],
+          why: 'Key users test with scenarios, a script spells a scenario out, the system test is the partner’s own work and sign-off is the formal acceptance by the process owners.',
+        },
+        {
+          kind: 'all',
+          q: 'A plastics processor chooses testers for the UAT. Which statements about key users are right? Select all that apply.',
+          options: [
+            'They are experienced employees of a department',
+            'They come from the partner and know the configuration',
+            'They later train their colleagues',
+            'They are no longer involved in the project after the UAT',
+            'They are employees of the software vendor',
+          ],
+          answers: [
+            'They are experienced employees of a department',
+            'They later train their colleagues',
+          ],
+          why: 'Key users are experienced employees of a department, help test the system and later train their colleagues. It is not the partner or the vendor who does the UAT.',
         },
       ],
       situation: {
@@ -2931,17 +3046,81 @@ export default {
           why: 'Not every deviation is a fault in the system. Sorting them quickly keeps the partner working on real faults.',
         },
       ],
-      teach: [
-        'A defect is a test result that differs from the expected result. The tester logs it with the steps, a screenshot and the ID of the test script, so someone else can repeat it.\n\nNot every defect is a fault in the system. It can be wrong test data, something the tester has not learned yet, or a new wish disguised as a fault. That last kind goes to the change process.',
-        'Each defect gets a severity: how big the impact is. A common scale: 1, blocking, the process cannot continue, for example you cannot ship or book stock; 2, serious, but there is a workaround; 3, minor; 4, cosmetic, such as a typo.\n\nPriority is something else: how fast it must be fixed. It usually follows severity, but a date can raise it, such as a label format for a customer who launches next month.',
-        'Triage is the daily meeting where defects are sorted: the test lead, the partner, key users and a process owner. For each new defect: is it really a fault, what is the severity, who fixes it and by when?\n\nFor a Lean consultant it resembles an andon response: deal with problems quickly, close to the work, with the people who know it. The process owner has the last word on severity, not the partner.',
-        'After a fix, the tester runs the script again: a retest. If it passes, the defect is closed.\n\nBut a fix can break something elsewhere. That is why there is a regression test: running a set of scripts again that passed earlier, to check that they still pass. The bigger the fix, the bigger the set.',
-        'The UAT ends on exit criteria: conditions agreed before the test that say when it is finished. For example: 100% of the scripts run, at least 95% passed, no open severity 1, and severity 2 only with an accepted workaround and a fix date.\n\nA sharp question at the start: “Who decides the severity, and can the partner lower it on its own?” If yes, the exit criteria are only as strong as the partner wants.',
+      parts: [
+        {
+          id: 'record',
+          title: 'Defect, severity and priority',
+          teach: [
+            'A defect is a test result that differs from the expected result. The tester logs it with the steps, a screenshot and the ID of the test script, so someone else can repeat it.\n\nNot every defect is a fault in the system. It can be wrong test data, something the tester has not learned yet, or a new wish disguised as a fault. That last kind goes to the change process.',
+            'Each defect gets a severity: how big the impact is. A common scale: 1, blocking, the process cannot continue, for example you cannot ship or book stock; 2, serious, but there is a workaround; 3, minor; 4, cosmetic, such as a typo.\n\nPriority is something else: how fast it must be fixed. It usually follows severity, but a date can raise it, such as a label format for a customer who launches next month.',
+          ],
+          why: [
+            'A defect with steps, screenshot and script ID can be repeated by someone else, and only then can anything be done with it. Not every defect is a fault in the system.',
+            'Severity measures the impact on the work, priority the urgency, and the two are not always equal. A date at a customer can make a minor fault urgent after all.',
+          ],
+          simpler: [
+            'Think of a report to the council about a broken street lamp. With address, photo and pole number the engineer can find the lamp. It may also turn out that nothing is broken there.',
+            'Think of the lamps in a street. A lamp that leaves the whole street dark goes before a flickering lamp; a street party can change the order.',
+          ],
+          ask: [
+            'r1',
+            'r5',
+          ],
+        },
+        {
+          id: 'triage',
+          title: 'Triage with the process owner',
+          teach: [
+            'Triage is the daily meeting where defects are sorted: the test lead, the partner, key users and a process owner. For each new defect: is it really a fault, what is the severity, who fixes it and by when?\n\nFor a Lean consultant it resembles an andon response: deal with problems quickly, close to the work, with the people who know it. The process owner has the last word on severity, not the partner.',
+          ],
+          why: [
+            'A daily meeting with everyone involved sorts new defects quickly, close to the work. The process owner knows the impact on the work, so the process owner decides on the severity.',
+          ],
+          simpler: [
+            'Think of the morning meeting on a building site. The site manager, the plumber, the electrician and the client walk through the new damage. Whoever pays for the work decides how serious a crack is.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'retest',
+          title: 'Retest and regression test',
+          teach: [
+            'After a fix, the tester runs the script again: a retest. If it passes, the defect is closed.\n\nBut a fix can break something elsewhere. That is why there is a regression test: running a set of scripts again that passed earlier, to check that they still pass. The bigger the fix, the bigger the set.',
+          ],
+          why: [
+            'A retest proves that the fix works; a regression test proves that nothing else broke. A fix sometimes touches a screen or interface that worked before, and the retest does not look there.',
+          ],
+          simpler: [
+            'Think of the repair of a roof. You check whether the spot that leaked is dry now. But you also walk over the rest of the loft, because a moved tile can leave a gap elsewhere.',
+          ],
+          ask: [
+            'r2',
+            'r4',
+          ],
+        },
+        {
+          id: 'exit',
+          title: 'Exit criteria',
+          teach: [
+            'The UAT ends on exit criteria: conditions agreed before the test that say when it is finished. For example: 100% of the scripts run, at least 95% passed, no open severity 1, and severity 2 only with an accepted workaround and a fix date.\n\nA sharp question at the start: “Who decides the severity, and can the partner lower it on its own?” If yes, the exit criteria are only as strong as the partner wants.',
+          ],
+          why: [
+            'An end that was agreed in advance cannot be stretched when the schedule gets tight. Whoever can lower the severity can meet the criteria without the system getting any better.',
+          ],
+          simpler: [
+            'Think of a swimming certificate. The requirements are fixed in advance, and nobody lowers them because the pool is closing. Anyone who may adjust the requirements personally gets the certificate without being able to swim.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Day 8 of the UAT for a new MES at a plastics processor. Of the 120 test scripts, 112 have been run and 101 passed. There are 23 open defects.\n\nTriage: 6 are not faults in the system: 3 are wrong test data, 2 are a training gap, 1 is a new wish that goes to the change process. 17 remain: severity 1: 2 (a work order cannot be closed; the label misses the batch number), severity 2: 5, severity 3: 7, severity 4: 3. Check: 2 + 5 + 7 + 3 = 17.\n\nThe exit criteria: all 120 scripts run, at least 95% passed, no open severity 1. 95% of 120 is 114, so 13 more scripts must pass, and both severity-1 defects must be fixed, retested and covered by a regression set. The partner gets both severity-1 defects first, with a date.',
+          },
+          ask: [
+            'r0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Day 8 of the UAT for a new MES at a plastics processor. Of the 120 test scripts, 112 have been run and 101 passed. There are 23 open defects.\n\nTriage: 6 are not faults in the system: 3 are wrong test data, 2 are a training gap, 1 is a new wish that goes to the change process. 17 remain: severity 1: 2 (a work order cannot be closed; the label misses the batch number), severity 2: 5, severity 3: 7, severity 4: 3. Check: 2 + 5 + 7 + 3 = 17.\n\nThe exit criteria: all 120 scripts run, at least 95% passed, no open severity 1. 95% of 120 is 114, so 13 more scripts must pass, and both severity-1 defects must be fixed, retested and covered by a regression set. The partner gets both severity-1 defects first, with a date.',
-      },
       said: 'What you hear in a triage meeting: “That’s not a severity 1, there’s a workaround: they can just write the batch number on by hand.”',
       recall: [
         {
@@ -2976,13 +3155,48 @@ export default {
         {
           q: 'Who should have the last word on the severity of a defect?',
           options: [
-            'The partner, because it has to fix it',
+            'The partner, because it has to build the fix',
             'The process owner on the client side',
             'The test coordinator, because it leads the triage',
-            'The software vendor, who knows the standard',
+            'The key users, because they run the scripts',
           ],
           answer: 'The process owner on the client side',
           why: 'The process owner knows the impact on the work. If the partner can lower severity alone, the exit criteria lose their force.',
+        },
+        {
+          kind: 'order',
+          q: 'A UAT defect follows a fixed route. Put the steps in the right order.',
+          items: [
+            'The tester logs the defect with steps and screenshot',
+            'The triage decides whether it is a fault and how severe',
+            'A fix is made',
+            'The tester runs the script again: the retest',
+            'The defect is closed',
+          ],
+          why: 'You log the defect first, then the triage sorts it. After the fix comes the retest, and only when it passes is the defect closed.',
+        },
+        {
+          kind: 'match',
+          q: 'A key user logs defects during the UAT. Match each situation to its severity.',
+          pairs: [
+            [
+              'You cannot book stock',
+              'Severity 1',
+            ],
+            [
+              'A serious problem, but with a workaround',
+              'Severity 2',
+            ],
+            [
+              'A minor inconvenience on a screen',
+              'Severity 3',
+            ],
+            [
+              'A typo in a label',
+              'Severity 4',
+            ],
+          ],
+          why: 'Severity 1 blocks the process, severity 2 is serious but has a workaround, severity 3 is minor and severity 4 is cosmetic, such as a typo.',
         },
       ],
       situation: {
@@ -3052,37 +3266,113 @@ export default {
           why: 'Testers often work with broad test accounts. Whether every real user has the right rights only shows when you test with their own accounts.',
         },
       ],
-      teach: [
-        'The lesson on training and work instructions (pm.land.training) covers how to teach a task: one page per task, show and practise on the job, train shortly before go-live. A new system adds a question: who gets what?\n\nA role is a set of tasks with the screens and rights that go with it, such as “production planner”, “shift leader” or “warehouse operator”. Role-based training means each person learns only their own role’s scenarios, on the screens they will see.',
-        'An authorisation is a right in the system: what a role may see and do. Set them per role and test them in the UAT with real user accounts, not with one broad test account. “No authorisation” on Monday morning is a classic.\n\nWatch segregation of duties: one person may not do two steps that together allow fraud, such as creating a supplier and paying it. Auditors check this.',
-        'Train-the-trainer means the partner trains the key users, and the key users train their colleagues. That scales, builds support, and the trainer speaks the floor’s language.\n\nAnd those same key users are the first help on the floor during the first weeks after go-live. A colleague who explains it at the line works better than a helpdesk number.',
-        'Train in a training environment: a copy of the system with your own recognisable data, reset before every session. Practising on the real system mixes training orders with real ones; practising on demo data teaches screens without meaning.\n\nTrack training readiness: the share of users per role who have been trained and can log in with their own account. Make it a criterion in the go/no-go before go-live.',
-        'What often goes wrong: training happens two months early and is forgotten, or in a classroom with demo data; the night shift and the weekend crew are forgotten; accounts are created on Friday.\n\nWhere experts differ: some want everyone trained in every function, “just in case”. One defensible line: role first, and extra only for backups. A sharp question: “Can every user log in with their own account and do their top three tasks, tested?”',
+      parts: [
+        {
+          id: 'role',
+          title: 'Roles and role-based training',
+          teach: [
+            'A good training teaches a task with one A4 page per task, showing and practising at the workplace, and training shortly before go-live. A new system adds a question: who gets what?\n\nA role is a set of tasks with the screens and rights that go with it, such as “production planner”, “shift leader” or “warehouse operator”. Role-based training means each person learns only the scenarios of their own role, on the screens that go with that role.',
+          ],
+          why: [
+            'Learning only the tasks of your own role keeps the training short and shows only screens that really belong to the work. What you use straight away, you remember.',
+          ],
+          simpler: [
+            'Think of handing out parts in a school orchestra. The violinist gets the violin part, the trumpeter the trumpet part. Nobody practises the parts of the whole orchestra.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'auth',
+          title: 'Authorisations and segregation of duties',
+          teach: [
+            'An authorisation is a right in the system: what a role may see and do. Set them per role and test them in the UAT with real user accounts, not with one broad test account. “No authorisation” on Monday morning is a classic.\n\nWatch segregation of duties: one person may not do two steps that together allow fraud, such as creating a supplier and paying it. Auditors check this.',
+          ],
+          why: [
+            'A right that has not been set, you notice only when somebody needs it, often on Monday morning. A real account per role shows that in advance, and rights that together allow fraud you keep with different people.',
+          ],
+          simpler: [
+            'Think of the room card of a hotel. The card opens your room and the lift, but not the room of somebody else. Whether that is right, you notice only when you try the card on the real door.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'trainer',
+          title: 'Train-the-trainer',
+          teach: [
+            'Train-the-trainer means the partner trains the key users, and the key users train their colleagues. That scales, builds support, and the trainer speaks the floor’s language.\n\nAnd those same key users are the first help on the floor during the first weeks after go-live. A colleague who explains it at the line works better than a helpdesk number.',
+          ],
+          why: [
+            'A key user speaks the language of the floor and stays reachable for colleagues afterwards. That way you reach many people with little partner time and build support.',
+          ],
+          simpler: [
+            'Think of explaining a new board game at a family party. Uncle Jan reads the rules and explains them to the cousins. They then help the rest of the table, in plain words, during the game itself.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A meat processor goes live with a new MES in five weeks. There are 260 users in four roles: 200 operators, 24 shift leaders, 6 planners and 30 quality staff. 12 key users will train them. A session takes 2 hours, with at most 8 people, in the training environment.\n\nStep 1, sessions per role: operators 200 / 8 = 25; shift leaders 24 / 8 = 3; quality 30 / 8 = 3.75, so 4; planners 6, so 1. Total 33 sessions.\nStep 2, spread: 33 sessions over 12 key users is about 3 each, 6 hours of training plus preparation.',
+            ask: 'When do you plan the sessions, and what goes into the go/no-go?',
+            reveal: 'In the last two weeks before go-live, so it is not forgotten, and in every shift, night and weekend included, because operators work in all of them. Into the go/no-go: at least 90% of operators trained, 100% of shift leaders and planners trained, and every user’s account tested with their own role. Those who are missing on the day get a short session at the line in the first week, from the key user on their shift.',
+          },
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'env',
+          title: 'Training environment and readiness',
+          teach: [
+            'Train in a training environment: a copy of the system with your own recognisable data, reset before every session. Practising on the real system mixes training orders with real ones; practising on demo data teaches screens without meaning.\n\nTrack training readiness: the share of users per role who have been trained and can log in with their own account. Make it a criterion in the go/no-go before go-live.',
+          ],
+          why: [
+            'In a copy with recognisable data you practise without polluting real orders, and by resetting each group starts equal. Readiness per role shows whether a line can really run on the first day.',
+          ],
+          simpler: [
+            'Think of the practice track of a traffic park for children. The signs and crossings look like real traffic, but a fall costs nothing. After each group the cones are put back.',
+          ],
+          ask: [
+            'r3',
+            'r4',
+          ],
+        },
+        {
+          id: 'pitfalls',
+          title: 'What often goes wrong',
+          teach: [
+            'What often goes wrong: training happens two months early and is forgotten, or in a classroom with demo data; the night shift and the weekend crew are forgotten; accounts are created on Friday.\n\nWhere experts differ: some want everyone trained in every function, “just in case”. One defensible line: role first, and extra only for backups. A sharp question: “Can every user log in with their own account and do their top three tasks, tested?”',
+          ],
+          why: [
+            'What was trained too early or on demo data is forgotten by go-live. Whoever forgets the roster or the accounts leaves without access the people who need the system the soonest.',
+          ],
+          simpler: [
+            'Think of going to a concert. Tickets bought months too early get lost. The late support act is missing from your schedule, and tickets that are only ready at the door cause a queue.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A meat processor goes live with a new MES in five weeks. There are 260 users in four roles: 200 operators, 24 shift leaders, 6 planners and 30 quality staff. 12 key users will train them. A session takes 2 hours, with at most 8 people, in the training environment.\n\nStep 1, sessions per role: operators 200 / 8 = 25; shift leaders 24 / 8 = 3; quality 30 / 8 = 3.75, so 4; planners 6, so 1. Total 33 sessions.\nStep 2, spread: 33 sessions over 12 key users is about 3 each, 6 hours of training plus preparation.',
-        ask: 'When do you plan the sessions, and what goes into the go/no-go?',
-        reveal: 'In the last two weeks before go-live, so it is not forgotten, and in every shift, night and weekend included, because operators work in all of them. Into the go/no-go: at least 90% of operators trained, 100% of shift leaders and planners trained, and every user’s account tested with their own role. Those who are missing on the day get a short session at the line in the first week, from the key user on their shift.',
-      },
       said: 'What you hear from an HR manager: “Just give everyone the full training. Then they can stand in for each other.”',
       recall: [
         {
-          q: '150 operators must be trained in groups of at most 6. How many sessions is that?',
-          number: 25,
+          q: '180 operators must be trained in groups of at most 9. How many sessions is that?',
+          number: 20,
           tolerance: 0.5,
           unit: 'sessions',
-          why: '150 / 6 = 25 sessions.',
+          why: '180 / 9 = 20 sessions.',
         },
         {
           q: 'The night shift of a meat processor has to work with the new MES on Monday. How do you best train the operators?',
           options: [
-            'Only the tasks and screens of their own role, in the training environment',
+            'Only their own role’s tasks and screens, in the training environment',
             'Every function of the system, in case they have to stand in',
             'First only the managers, who pass it on to their teams',
             'One demo session for the whole department in a classroom, with demo data',
           ],
-          answer: 'Only the tasks and screens of their own role, in the training environment',
+          answer: 'Only their own role’s tasks and screens, in the training environment',
           why: 'Shorter, more relevant and easier to remember. Backups get extra training for the role they cover.',
         },
         {
@@ -3106,6 +3396,46 @@ export default {
           ],
           answer: 'So practice orders never mix with real ones, on data reset each session',
           why: 'A copy with your own data gives meaning without risk, and resetting gives every group the same start.',
+        },
+        {
+          kind: 'match',
+          q: 'A meat processor prepares the training for the new MES. Match each term to what it is.',
+          pairs: [
+            [
+              'Role',
+              'A set of tasks with the screens and rights that go with it',
+            ],
+            [
+              'Authorisation',
+              'What a role may see and do in the system',
+            ],
+            [
+              'Train-the-trainer',
+              'The partner trains the key users, who train their colleagues',
+            ],
+            [
+              'Training readiness',
+              'The share of users per role who are trained and can log in',
+            ],
+          ],
+          why: 'A role is a set of tasks with screens and rights, an authorisation decides what that role may do, with train-the-trainer key users pass the training on, and readiness measures per role who is trained and can log in.',
+        },
+        {
+          kind: 'all',
+          q: 'A food company plans the training for a new MES. Which choices avoid the classic mistakes? Select all that apply.',
+          options: [
+            'A classroom with demo data for the whole department',
+            'Training shortly before go-live',
+            'Training the day shift and letting the rest follow',
+            'Putting the night shift and the weekend crew on the schedule',
+            'Creating and testing accounts well in advance',
+          ],
+          answers: [
+            'Training shortly before go-live',
+            'Putting the night shift and the weekend crew on the schedule',
+            'Creating and testing accounts well in advance',
+          ],
+          why: 'Training shortly before go-live is not forgotten, the night and weekend crews belong on the schedule and you create and test accounts well in advance. A classroom with demo data and training the day shift only are the classic mistakes.',
         },
       ],
       situation: {
@@ -3175,27 +3505,103 @@ export default {
           why: 'A shadow file is usually a signal that something is missing or wrong in the system. Find that first, then remove the file.',
         },
       ],
-      teach: [
-        'The lesson on what drives adoption (pm.land.change) covers why people do or do not take up a new way of working. With an IT system you have an advantage: you can measure it. The system logs every transaction.\n\nUsage data shows who uses the system, for what and when. For example: the share of production confirmed in the MES within the shift, the number of manual stock corrections, orders entered after the fact.',
-        'A shadow system is an Excel list, whiteboard or paper form that runs next to the new system because the system does not fit yet. It is a signal, not sabotage.\n\nFind them by asking: “What do you open first in the morning?” Then ask what the list adds. Often it is information the system lacks, such as real changeover times that are not in the routing.',
-        'A workaround is a way round a problem in the system, such as typing a batch number by hand because the scanner cannot read it. Each one costs time and causes errors. Collect them, and fix them or accept them on purpose.\n\nThe chain from the portfolio lesson on benefits applies: go-live is output; the outcome is a change in performance, such as stock accuracy from 92% to 98%; the benefit is the money. Without use, no outcome.',
-        'Decommissioning means switching off the old system. As long as people can still enter things in it, some will go back. Keep read-only access for a fixed period: people can look up history but not change anything. After that, archive.\n\nDecide the date at the go/no-go, and tell everyone. An old system without an end date keeps half your users in the past.',
-        'Where experts differ: enforce or listen first? Forcing use too early hides problems; people enter data just to make the screen happy. Only listening lets the old way live on.\n\nOne defensible line: use the data to find who is not using the system, ask why, fix the top three reasons, and then switch off the old way on a date. A sharp question: “What do the usage data say about who is not using it, and why?”',
+      parts: [
+        {
+          id: 'usage',
+          title: 'Measuring adoption with usage data',
+          teach: [
+            'Adoption is whether people really take up a new way of working. With an IT system you have an advantage: you can measure it. The system logs every transaction.\n\nUsage data shows who uses the system, for what and when. For example: the share of production confirmed in the MES within the shift, the number of manual stock corrections, orders entered after the fact.',
+          ],
+          why: [
+            'An IT system logs every transaction, so you do not have to guess about use. The numbers show which shift or line is lagging, before anybody has an opinion about it.',
+          ],
+          simpler: [
+            'Think of the step counter on your phone. It shows how much you walk, even if you think you move a lot. The numbers give no opinion but a position.',
+          ],
+          ask: [
+            'r0',
+            'r4',
+          ],
+        },
+        {
+          id: 'shadow',
+          title: 'Shadow system as a signal',
+          teach: [
+            'A shadow system is an Excel list, whiteboard or paper form that runs next to the new system because the system does not fit yet. It is a signal, not sabotage.\n\nFind them by asking: “What do you open first in the morning?” Then ask what the list adds. Often it is information the system lacks, such as real changeover times that are not in the routing.',
+          ],
+          why: [
+            'A list next to the system exists because it gives something the system does not. Whoever asks what the list adds finds the real missing information instead of culprits.',
+          ],
+          simpler: [
+            'Think of the paper map next to the navigation app in the car. The map stays open because the app misses a narrow lane. Ask why the map is still needed, and you know what the app misses.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'workaround',
+          title: 'Workarounds and the benefits',
+          teach: [
+            'A workaround is a way round a problem in the system, such as typing a batch number by hand because the scanner cannot read it. Each one costs time and causes errors. Collect them, and fix them or accept them on purpose.\n\nFor the benefits, the chain applies: go-live is output; the outcome is a change in performance, such as stock accuracy from 92% to 98%; the benefit is the money. Without use, no outcome.',
+          ],
+          why: [
+            'A workaround costs time every time and causes errors, so choosing on purpose is better than letting it happen. Without use there is no outcome, and without outcome no benefit.',
+          ],
+          simpler: [
+            'Think of a sticking door at home. You push against it every day and get used to it, but the sticking does not go away. Note it down and list what you repair and what you knowingly live with.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Eight weeks after the go-live of a new ERP and MES at a cable manufacturer, you look at the usage data.\n\nOrders confirmed within the shift: lines 1 to 3 around 95%, line 4 55%. Manual stock corrections: 140 a week, against a target of under 30. And the planners still keep their own Excel planning.\n\nStep 1: at line 4 you hear why. The finished cable drums stand in the outside yard, and in the cold the handheld scanner often cannot read the labels. Operators note the drum numbers on paper and confirm at the end of the shift.\nStep 2: most stock corrections come from line 4: drums confirmed late or with a typo. One cause, two symptoms. The fix: labels that hold up in the cold and a fixed scanner at the yard gate.',
+            ask: 'What do you do about the planners’ Excel and the old planning tool?',
+            reveal: 'Ask the planners what the Excel adds. Here: real changeover times between cable types, which are not in the routings. Put them into the master data, so the system plans with them. Then agree a date on which the old planning tool becomes read-only, and track stock accuracy as the outcome: are the corrections falling towards 30 a week?',
+          },
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'phaseout',
+          title: 'Decommissioning the old system',
+          teach: [
+            'Decommissioning means switching off the old system. As long as people can still enter things in it, some will go back. Keep read-only access for a fixed period: people can look up history but not change anything. After that, archive.\n\nDecide the date at the go/no-go, and tell everyone. An old system without an end date keeps half your users in the past.',
+          ],
+          why: [
+            'As long as the old system can be written to, some people go back to it. Read-only allows look-ups without new work going in, and an end date makes the decision visible.',
+          ],
+          simpler: [
+            'Think of closing an old bridge next to the new bridge. If you can still walk over it, traffic stays divided. Close the bridge to cars, let pedestrians still look and announce the day of demolition.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'experts',
+          title: 'Enforce or listen first',
+          teach: [
+            'Where experts differ: enforce or listen first? Forcing use too early hides problems; people enter data just to make the screen happy. Only listening lets the old way live on.\n\nOne defensible line: use the data to find who is not using the system, ask why, fix the top three reasons, and then switch off the old way on a date. A sharp question: “What do the usage data say about who is not using it, and why?”',
+          ],
+          why: [
+            'Forcing use too early hides problems because people keep the screen happy; only listening keeps the old way alive. Data to find the non-users, with a date added, joins the two.',
+          ],
+          simpler: [
+            'Think of a new litter bin in the park. If you put up a fine straight away, people throw litter under the bush. If you only ask for understanding, the old habit stays. Find out where people avoid the bin, fix that and name a date.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Eight weeks after the go-live of a new ERP and MES at a cable manufacturer, you look at the usage data.\n\nOrders confirmed within the shift: lines 1 to 3 around 95%, line 4 55%. Manual stock corrections: 140 a week, against a target of under 30. And the planners still keep their own Excel planning.\n\nStep 1: at line 4 you hear why. The finished cable drums stand in the outside yard, and in the cold the handheld scanner often cannot read the labels. Operators note the drum numbers on paper and confirm at the end of the shift.\nStep 2: most stock corrections come from line 4: drums confirmed late or with a typo. One cause, two symptoms. The fix: labels that hold up in the cold and a fixed scanner at the yard gate.',
-        ask: 'What do you do about the planners’ Excel and the old planning tool?',
-        reveal: 'Ask the planners what the Excel adds. Here: real changeover times between cable types, which are not in the routings. Put them into the master data, so the system plans with them. Then agree a date on which the old planning tool becomes read-only, and track stock accuracy as the outcome: are the corrections falling towards 30 a week?',
-      },
       said: 'What you hear from a planner two months after go-live: “The system is fine for the bookkeeping. The real planning I still do in my own sheet.”',
       recall: [
         {
-          q: 'A line confirms 33 of its 60 orders within the shift. What percentage is that?',
-          number: 55,
+          q: 'A line confirms 39 of its 60 orders within the shift. What percentage is that?',
+          number: 65,
           tolerance: 0.5,
           unit: '%',
-          why: '33 / 60 = 0.55, so 55%.',
+          why: '39 / 60 = 0.65, so 65%.',
         },
         {
           q: 'Months after go-live the planners still run their own Excel list next to the new MES. What do you call that, and what does it tell you?',
@@ -3229,6 +3635,48 @@ export default {
           ],
           answer: 'Find them in the data, ask why, fix the top reasons, then set an end date',
           why: 'Listening first finds real problems; a date makes sure the old way does end.',
+        },
+        {
+          kind: 'all',
+          q: 'A cable factory looks at usage data eight weeks after go-live. Which data belong to it? Select all that apply.',
+          options: [
+            'The share of production confirmed within the shift',
+            'The satisfaction of the board with the system',
+            'The number of manual stock corrections',
+            'Orders entered after the fact',
+            'The size of the quote for the system',
+            'The number of users who log in per week',
+          ],
+          answers: [
+            'The share of production confirmed within the shift',
+            'The number of manual stock corrections',
+            'Orders entered after the fact',
+            'The number of users who log in per week',
+          ],
+          why: 'Usage data come from what the system logs: who uses it, for what and when. An opinion of the board or the size of a quote is not in the transactions.',
+        },
+        {
+          kind: 'match',
+          q: 'A cable factory looks at the results of the new system. Match each term to what it is.',
+          pairs: [
+            [
+              'Workaround',
+              'A way round a problem in the system',
+            ],
+            [
+              'Output',
+              'The go-live itself',
+            ],
+            [
+              'Outcome',
+              'A change in performance',
+            ],
+            [
+              'Benefit',
+              'The money that change brings',
+            ],
+          ],
+          why: 'A workaround is a way round a problem. In the chain, go-live is the output, the change in performance the outcome and the money the benefit.',
         },
       ],
       situation: {

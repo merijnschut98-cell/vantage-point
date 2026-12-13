@@ -3380,6 +3380,33 @@
       "rhythm",
       "exit",
       "pitfalls"
+    ],
+    "pm.itproject.uat": [
+      "levels",
+      "keyusers",
+      "scripts",
+      "signoff",
+      "pitfalls"
+    ],
+    "pm.itproject.defects": [
+      "record",
+      "triage",
+      "retest",
+      "exit"
+    ],
+    "pm.itproject.roles": [
+      "role",
+      "auth",
+      "trainer",
+      "env",
+      "pitfalls"
+    ],
+    "pm.itproject.change": [
+      "usage",
+      "shadow",
+      "workaround",
+      "phaseout",
+      "experts"
     ]
   }
 }

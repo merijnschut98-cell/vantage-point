@@ -2810,17 +2810,93 @@ export default {
           why: 'Alleen de mensen die het werk gaan doen, kunnen beoordelen of het systeem dat ondersteunt. De partner heeft zijn eigen configuratie al getest.',
         },
       ],
-      teach: [
-        'Een ERP- of MES-project heeft meerdere testniveaus. Eerst test de partner zijn eigen configuratie: de systeemtest. Dan de ketentest: een heel proces over alle systemen heen, zoals order naar MES naar etiket naar verzending naar factuur.\n\nDan de UAT, de gebruikersacceptatietest (user acceptance test): de toekomstige gebruikers controleren of het systeem hun werk ondersteunt, en accepteren het. ISTQB, de internationale organisatie voor softwaretesten, omschreef acceptatietesten als formeel testen tegen de behoeften van gebruikers, requirements en bedrijfsprocessen.',
-        'Het testen doen key users: ervaren medewerkers van elke afdeling die meehelpen het systeem te ontwerpen, het testen en later hun collega’s trainen. Niet de partner.\n\nZe testen met testscenario’s uit het echte werk: “Er komt een spoedorder binnen terwijl er van één materiaal te weinig is.” “Kwaliteit blokkeert een batch die al half verpakt is.” “Een klant stuurt een pallet terug.” Elk scenario verwijst terug naar de requirements, zodat je weet dat elke Must getest is.',
-        'Een testscript werkt een scenario uit: de stappen, de invoer en het verwachte resultaat. De tester voert het uit en schrijft op wat er echt gebeurde: geslaagd of gezakt.\n\nGebruik echte data, uit de laatste proefmigratie. Een key user ziet meteen dat een bekend artikel de verkeerde eenheid heeft of dat een routing een stap mist. Met verzonnen testdata blijven die fouten verborgen tot de go-live.',
-        'De UAT eindigt met een sign-off: de formele acceptatie door de proceseigenaren dat de test aan de afgesproken criteria voldeed. Vaak is daar een betaling aan de partner aan gekoppeld.\n\nUAT is niet de training, al helpt het de key users om te leren. En het is niet het moment voor nieuwe wensen: “Het zou handig zijn als…” gaat naar het wijzigingsproces, niet in de test.',
-        'Wat vaak misgaat: de bouw loopt uit, de UAT wordt van vier weken naar één geperst, en de key users testen tussen hun gewone werk door. Of ze testen alleen het “happy path”, waarin alles goed gaat.\n\nEen scherpe vraag bij het plannen van de UAT: “Wie test, hoeveel uur per week zijn ze ervoor vrijgemaakt, en met welke data?”',
+      parts: [
+        {
+          id: 'levels',
+          title: 'Testniveaus tot en met UAT',
+          teach: [
+            'Een ERP- of MES-project heeft meerdere testniveaus. Eerst test de partner de eigen configuratie: de systeemtest. Dan de ketentest: een heel proces over alle systemen heen, zoals order naar MES naar etiket naar verzending naar factuur.\n\nDan de UAT, de gebruikersacceptatietest (user acceptance test): de toekomstige gebruikers controleren of het systeem hun werk ondersteunt, en accepteren het. ISTQB, de internationale organisatie voor softwaretesten, omschreef acceptatietesten als formeel testen tegen de behoeften van gebruikers, requirements en bedrijfsprocessen.',
+          ],
+          why: [
+            'Elk testniveau vangt andere fouten: de partner test het eigen werk, de ketentest de overgangen tussen systemen, en pas de UAT toetst of het werk van de gebruikers past. Daarom kan het ene niveau het andere niet vervangen.',
+          ],
+          simpler: [
+            'Denk aan een nieuwe boekenkast voor de woonkamer. De bouwer controleert elke plank, daarna kijk je of kast en muur samenpassen, en dan beslist het gezin of de kast bevalt. Wie alleen de planken controleert, weet nog niet of de boeken passen.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'keyusers',
+          title: 'Key users en scenario’s',
+          teach: [
+            'Het testen doen key users: ervaren medewerkers van elke afdeling die meehelpen het systeem te ontwerpen, het testen en later hun collega’s trainen. Niet de partner.\n\nZe testen met testscenario’s uit het echte werk: “Er komt een spoedorder binnen terwijl er van één materiaal te weinig is.” “Kwaliteit blokkeert een batch die al half verpakt is.” “Een klant stuurt een pallet terug.” Elk scenario verwijst terug naar de requirements, zodat je weet dat elke Must getest is.',
+          ],
+          why: [
+            'Alleen mensen die het werk elke dag doen, herkennen wat er in een scenario ontbreekt of niet klopt. Met scenario’s die naar de requirements verwijzen, weet je ook of elke Must getest is.',
+          ],
+          simpler: [
+            'Denk aan een nieuwe bureaustoel voor het kantoor. Wie de hele dag zit, merkt snel dat de leuning te laag staat; de verkoper ziet dat niet. Laat dus de mensen proberen die er de hele dag op werken.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'scripts',
+          title: 'Testscripts met echte data',
+          teach: [
+            'Een testscript werkt een scenario uit: de stappen, de invoer en het verwachte resultaat. De tester voert het uit en schrijft op wat er echt gebeurde: geslaagd of gezakt.\n\nGebruik echte data, uit de laatste proefmigratie. Een key user ziet meteen dat een bekend artikel de verkeerde eenheid heeft of dat een routing een stap mist. Met verzonnen testdata blijven die fouten verborgen tot de go-live.',
+          ],
+          why: [
+            'Een script maakt van een scenario een herhaalbare controle: stappen, invoer en verwacht resultaat liggen vast. Echte data laat fouten zien die alleen mensen herkennen die de artikelen kennen.',
+          ],
+          simpler: [
+            'Denk aan de checklist van een piloot voor het opstijgen. Elke stap staat op papier, met wat je moet zien, en de piloot noteert of het klopt. Met de echte passagierslijst vallen ontbrekende namen meteen op; met een verzonnen lijst niet.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'signoff',
+          title: 'Sign-off, geen nieuwe wensen',
+          teach: [
+            'De UAT eindigt met een sign-off: de formele acceptatie door de proceseigenaren dat de test aan de afgesproken criteria voldeed. Vaak is daar een betaling aan de partner aan gekoppeld.\n\nUAT is niet de training, al helpt het de key users om te leren. En het is niet het moment voor nieuwe wensen: “Het zou handig zijn als…” gaat naar het wijzigingsproces, niet in de test.',
+          ],
+          why: [
+            'Sign-off legt vast dat de proceseigenaren het werk hebben gezien en goedgekeurd tegen vooraf afgesproken criteria. Wensen horen niet in de test, want dan verschuift de maatlat tijdens het meten.',
+          ],
+          simpler: [
+            'Denk aan de bezorging van een nieuwe bank. Je controleert de bank voordat je tekent op de bon, want klachten achteraf zijn moeilijker. Een wens om de poten anders te laten maken is een nieuwe bestelling, geen klacht.',
+          ],
+          ask: [
+            'r3',
+            'r4',
+          ],
+        },
+        {
+          id: 'pitfalls',
+          title: 'Wat vaak misgaat',
+          teach: [
+            'Wat vaak misgaat: de bouw loopt uit, de UAT wordt van vier weken naar één geperst, en de key users testen tussen hun gewone werk door. Of ze testen alleen het “happy path”, waarin alles goed gaat.\n\nEen scherpe vraag bij het plannen van de UAT: “Wie test, hoeveel uur per week zijn ze ervoor vrijgemaakt, en met welke data?”',
+          ],
+          why: [
+            'Als de bouw uitloopt, wordt de test het eerst ingekort, terwijl er dan juist meer fouten te vinden zijn. Zonder vrijgemaakte uren testen key users tussen het gewone werk door en blijven de lastige gevallen liggen.',
+          ],
+          simpler: [
+            'Denk aan het oefenen voor het rijexamen. Wie alleen op lege, rustige wegen rijdt, schrikt in de spits. Plan de oefenuren vooraf in en neem de lastige kruispunten erbij.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een voedingsbedrijf plant de UAT voor zijn nieuwe ERP. Vier processen worden getest: order tot betaling, productie, inkoop en kwaliteit. Samen hebben ze 120 testscripts, ook de lastige gevallen: een kwaliteitsblokkade, een terugroepactie, een spoedorder met een tekort.\n\nInspanning: één script kost gemiddeld 1,5 uur, inclusief het klaarzetten van de data. 120 × 1,5 = 180 uur voor de eerste ronde.\nCapaciteit: 8 key users, elk vrijgemaakt voor de helft van een werkweek van 36 uur, dus 18 uur. 8 × 18 = 144 uur per week.\nTijd: 180 / 144 = 1,25 week.\n\nDe projectleider plant twee weken voor ronde 1, om ruimte te houden voor bevindingen en wachten, en één week voor ronde 2: hertesten wat gezakt is. De vervanging van de key users wordt met de ploegleiders geregeld voordat de UAT begint.',
+          },
+          ask: [
+            'r0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een voedingsbedrijf plant de UAT voor zijn nieuwe ERP. Vier processen worden getest: order tot betaling, productie, inkoop en kwaliteit. Samen hebben ze 120 testscripts, ook de lastige gevallen: een kwaliteitsblokkade, een terugroepactie, een spoedorder met een tekort.\n\nInspanning: één script kost gemiddeld 1,5 uur, inclusief het klaarzetten van de data. 120 × 1,5 = 180 uur voor de eerste ronde.\nCapaciteit: 8 key users, elk vrijgemaakt voor de helft van een werkweek van 36 uur, dus 18 uur. 8 × 18 = 144 uur per week.\nTijd: 180 / 144 = 1,25 week.\n\nDe projectleider plant twee weken voor ronde 1, om ruimte te houden voor bevindingen en wachten, en één week voor ronde 2: hertesten wat gezakt is. De vervanging van de key users wordt met de ploegleiders geregeld voordat de UAT begint.',
-      },
       said: 'Wat je hoort van een partner: “Wij hebben alles al getest. De UAT is een formaliteit, een paar dagen.”',
       recall: [
         {
@@ -2858,10 +2934,49 @@ export default {
             'Het wordt vastgelegd als gezakt testscript met ernst 1',
             'Het gaat als nieuwe wens naar het wijzigingsproces',
             'De partner voegt het meteen toe, want het is klein',
-            'De UAT stopt tot het veld gebouwd is',
+            'De UAT stopt tot de partner het scherm heeft aangepast',
           ],
           answer: 'Het gaat als nieuwe wens naar het wijzigingsproces',
           why: 'De UAT controleert de afgesproken requirements. Over nieuwe wensen wordt in het wijzigingsproces beslist, met hun impact.',
+        },
+        {
+          kind: 'match',
+          q: 'Een voedingsbedrijf bereidt de UAT voor. Koppel elk begrip aan wat het betekent.',
+          pairs: [
+            [
+              'Key user',
+              'Ervaren medewerker van een afdeling die het systeem mee test',
+            ],
+            [
+              'Testscript',
+              'Een scenario uitgewerkt in stappen, invoer en verwacht resultaat',
+            ],
+            [
+              'Systeemtest',
+              'De partner test de eigen configuratie',
+            ],
+            [
+              'Sign-off',
+              'Formele acceptatie door de proceseigenaren',
+            ],
+          ],
+          why: 'Key users testen met scenario’s, een script werkt een scenario uit, de systeemtest is het werk van de partner en de sign-off is de formele acceptatie door de proceseigenaren.',
+        },
+        {
+          kind: 'all',
+          q: 'Een kunststofverwerker kiest testers voor de UAT. Welke uitspraken over key users kloppen? Kies alle juiste antwoorden.',
+          options: [
+            'Ze zijn ervaren medewerkers van een afdeling',
+            'Ze komen van de partner en kennen de configuratie',
+            'Ze trainen later hun collega’s',
+            'Ze zijn na de UAT niet meer bij het project betrokken',
+            'Ze zijn medewerkers van de softwareleverancier',
+          ],
+          answers: [
+            'Ze zijn ervaren medewerkers van een afdeling',
+            'Ze trainen later hun collega’s',
+          ],
+          why: 'Key users zijn ervaren medewerkers van een afdeling, helpen het systeem testen en trainen later hun collega’s. Niet de partner of de leverancier doet de UAT.',
         },
       ],
       situation: {
@@ -2916,7 +3031,7 @@ export default {
     },
     {
       id: 'pm.itproject.defects',
-      gist: 'Ernst is de impact van een bevinding, prioriteit hoe snel hij opgelost moet worden; de proceseigenaar bepaalt de ernst, niet de partner.',
+      gist: 'Ernst is de impact van een bevinding, prioriteit hoe snel die opgelost moet worden; de proceseigenaar bepaalt de ernst, niet de partner.',
       title: 'Bevindingen, triage en exitcriteria',
       pre: [
         {
@@ -2931,17 +3046,81 @@ export default {
           why: 'Niet elke afwijking is een fout in het systeem. Door ze snel te sorteren, blijft de partner aan echte fouten werken.',
         },
       ],
-      teach: [
-        'Een bevinding (defect) is een testresultaat dat afwijkt van het verwachte resultaat. De tester legt hem vast met de stappen, een schermafdruk en het nummer van het testscript, zodat een ander hem kan herhalen.\n\nNiet elke bevinding is een fout in het systeem. Het kan verkeerde testdata zijn, iets wat de tester nog niet geleerd heeft, of een nieuwe wens die zich voordoet als fout. Die laatste soort gaat naar het wijzigingsproces.',
-        'Elke bevinding krijgt een ernst (severity): hoe groot de impact is. Een gangbare schaal: 1, blokkerend, het proces kan niet verder, bijvoorbeeld je kunt niet verzenden of geen voorraad boeken; 2, zwaar, maar er is een omweg; 3, klein; 4, cosmetisch, zoals een typefout.\n\nPrioriteit is iets anders: hoe snel het opgelost moet worden. Die volgt meestal de ernst, maar een datum kan hem verhogen, zoals een etiketformaat voor een klant die volgende maand lanceert.',
-        'Triage is het dagelijkse overleg waarin bevindingen gesorteerd worden: de testcoördinator, de partner, key users en een proceseigenaar. Per nieuwe bevinding: is het echt een fout, wat is de ernst, wie lost hem op en wanneer?\n\nVoor een Lean-consultant lijkt het op een andonreactie: problemen snel oppakken, dicht bij het werk, met de mensen die het kennen. De proceseigenaar heeft het laatste woord over de ernst, niet de partner.',
-        'Na een oplossing voert de tester het script opnieuw uit: een hertest. Slaagt die, dan wordt de bevinding gesloten.\n\nMaar een oplossing kan elders iets breken. Daarom is er een regressietest: een set scripts opnieuw uitvoeren die eerder geslaagd waren, om te controleren dat ze nog steeds slagen. Hoe groter de oplossing, hoe groter de set.',
-        'De UAT eindigt op exitcriteria: voorwaarden die voor de test zijn afgesproken en die zeggen wanneer hij klaar is. Bijvoorbeeld: 100% van de scripts uitgevoerd, minstens 95% geslaagd, geen open ernst 1, en ernst 2 alleen met een geaccepteerde omweg en een datum voor de oplossing.\n\nEen scherpe vraag aan het begin: “Wie bepaalt de ernst, en kan de partner die zelf verlagen?” Zo ja, dan zijn de exitcriteria maar zo sterk als de partner wil.',
+      parts: [
+        {
+          id: 'record',
+          title: 'Bevinding, ernst en prioriteit',
+          teach: [
+            'Een bevinding (defect) is een testresultaat dat afwijkt van het verwachte resultaat. De tester legt de bevinding vast met de stappen, een schermafdruk en het nummer van het testscript, zodat een ander de stappen kan herhalen.\n\nNiet elke bevinding is een fout in het systeem. Het kan verkeerde testdata zijn, iets wat de tester nog niet geleerd heeft, of een nieuwe wens die zich voordoet als fout. Die laatste soort gaat naar het wijzigingsproces.',
+            'Elke bevinding krijgt een ernst (severity): hoe groot de impact is. Een gangbare schaal: 1, blokkerend, het proces kan niet verder, bijvoorbeeld je kunt niet verzenden of geen voorraad boeken; 2, zwaar, maar er is een omweg; 3, klein; 4, cosmetisch, zoals een typefout.\n\nPrioriteit is iets anders: hoe snel het opgelost moet worden. Die volgt meestal de ernst, maar een datum kan de prioriteit verhogen, zoals een etiketformaat voor een klant die volgende maand lanceert.',
+          ],
+          why: [
+            'Een bevinding met stappen, schermafdruk en scriptnummer kan een ander herhalen, en alleen dan kan er iets mee gebeuren. Niet elke bevinding is een fout in het systeem.',
+            'Ernst meet de impact op het werk, prioriteit de haast, en die twee zijn niet altijd gelijk. Een datum bij een klant kan een kleine fout toch dringend maken.',
+          ],
+          simpler: [
+            'Denk aan een melding bij de gemeente over een kapotte lantaarn. Met adres, foto en paalnummer kan de monteur de lantaarn vinden. Het kan ook een plek zijn waar niets kapot is.',
+            'Denk aan de lantaarns in een straat. Een lantaarn die de hele straat donker maakt, gaat voor een flikkerend lampje; een feest in de straat kan de volgorde veranderen.',
+          ],
+          ask: [
+            'r1',
+            'r5',
+          ],
+        },
+        {
+          id: 'triage',
+          title: 'Triage met de proceseigenaar',
+          teach: [
+            'Triage is het dagelijkse overleg waarin bevindingen gesorteerd worden: de testcoördinator, de partner, key users en een proceseigenaar. Per nieuwe bevinding: is het echt een fout, wat is de ernst, wie lost die op en wanneer?\n\nVoor een Lean-consultant lijkt het op een andonreactie: problemen snel oppakken, dicht bij het werk, met de mensen die het kennen. De proceseigenaar heeft het laatste woord over de ernst, niet de partner.',
+          ],
+          why: [
+            'Een dagelijks overleg met alle betrokkenen sorteert nieuwe bevindingen snel, dicht bij het werk. De proceseigenaar kent de impact op het werk, dus die beslist over de ernst.',
+          ],
+          simpler: [
+            'Denk aan het ochtendoverleg op een bouwplaats. De uitvoerder, de loodgieter, de elektricien en de opdrachtgever lopen de nieuwe schades door. Wie het werk betaalt, bepaalt hoe zwaar een barst telt.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'retest',
+          title: 'Hertest en regressietest',
+          teach: [
+            'Na een oplossing voert de tester het script opnieuw uit: een hertest. Slaagt die, dan wordt de bevinding gesloten.\n\nMaar een oplossing kan elders iets breken. Daarom is er een regressietest: een set scripts opnieuw uitvoeren die eerder geslaagd waren, om te controleren dat ze nog steeds slagen. Hoe groter de oplossing, hoe groter de set.',
+          ],
+          why: [
+            'Een hertest bewijst dat de oplossing werkt; een regressietest bewijst dat er niets anders kapot ging. Een oplossing raakt soms een scherm of koppeling die eerder goed werkte, en daar kijkt de hertest niet naar.',
+          ],
+          simpler: [
+            'Denk aan de reparatie van een dak. Je kijkt of de plek waar het lekte nu droog is. Maar je loopt ook over de rest van de zolder, want een verschoven pan kan elders een gat laten vallen.',
+          ],
+          ask: [
+            'r2',
+            'r4',
+          ],
+        },
+        {
+          id: 'exit',
+          title: 'Exitcriteria',
+          teach: [
+            'De UAT eindigt op exitcriteria: voorwaarden die voor de test zijn afgesproken en die zeggen wanneer de test klaar is. Bijvoorbeeld: 100% van de scripts uitgevoerd, minstens 95% geslaagd, geen open ernst 1, en ernst 2 alleen met een geaccepteerde omweg en een datum voor de oplossing.\n\nEen scherpe vraag aan het begin: “Wie bepaalt de ernst, en kan de partner die zelf verlagen?” Zo ja, dan zijn de exitcriteria maar zo sterk als de partner wil.',
+          ],
+          why: [
+            'Een einde dat vooraf is afgesproken, laat zich niet oprekken als de planning krap wordt. Wie de ernst kan verlagen, kan de criteria halen zonder dat het systeem beter wordt.',
+          ],
+          simpler: [
+            'Denk aan een zwemdiploma. De eisen liggen vooraf vast, en niemand verlaagt ze omdat het zwembad sluit. Wie de eisen zelf mag aanpassen, haalt het diploma zonder te kunnen zwemmen.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Dag 8 van de UAT voor een nieuw MES bij een kunststofverwerker. Van de 120 testscripts zijn er 112 uitgevoerd en 101 geslaagd. Er staan 23 bevindingen open.\n\nTriage: 6 zijn geen fout in het systeem: 3 zijn verkeerde testdata, 2 een gat in de training, 1 een nieuwe wens die naar het wijzigingsproces gaat. Er blijven er 17 over: ernst 1: 2 (een werkorder kan niet worden afgesloten; op het etiket ontbreekt het batchnummer), ernst 2: 5, ernst 3: 7, ernst 4: 3. Controle: 2 + 5 + 7 + 3 = 17.\n\nDe exitcriteria: alle 120 scripts uitgevoerd, minstens 95% geslaagd, geen open ernst 1. 95% van 120 is 114, dus er moeten er nog 13 slagen, en beide bevindingen met ernst 1 moeten opgelost, hertest en gedekt zijn door een regressieset. De partner krijgt beide bevindingen met ernst 1 als eerste, met een datum.',
+          },
+          ask: [
+            'r0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Dag 8 van de UAT voor een nieuw MES bij een kunststofverwerker. Van de 120 testscripts zijn er 112 uitgevoerd en 101 geslaagd. Er staan 23 bevindingen open.\n\nTriage: 6 zijn geen fout in het systeem: 3 zijn verkeerde testdata, 2 een gat in de training, 1 een nieuwe wens die naar het wijzigingsproces gaat. Er blijven er 17 over: ernst 1: 2 (een werkorder kan niet worden afgesloten; op het etiket ontbreekt het batchnummer), ernst 2: 5, ernst 3: 7, ernst 4: 3. Controle: 2 + 5 + 7 + 3 = 17.\n\nDe exitcriteria: alle 120 scripts uitgevoerd, minstens 95% geslaagd, geen open ernst 1. 95% van 120 is 114, dus er moeten er nog 13 slagen, en beide bevindingen met ernst 1 moeten opgelost, hertest en gedekt zijn door een regressieset. De partner krijgt beide bevindingen met ernst 1 als eerste, met een datum.',
-      },
       said: 'Wat je hoort in een triageoverleg: “Dat is geen ernst 1, er is een omweg: ze kunnen het batchnummer er toch met de hand op schrijven.”',
       recall: [
         {
@@ -2976,13 +3155,48 @@ export default {
         {
           q: 'Wie moet het laatste woord hebben over de ernst van een bevinding?',
           options: [
-            'De partner, omdat die hem moet oplossen',
+            'De partner, omdat die de oplossing moet bouwen',
             'De proceseigenaar aan de kant van de klant',
             'De testcoördinator, omdat die de triage leidt',
-            'De softwareleverancier, die de standaard kent',
+            'De key users, omdat zij de scripts uitvoeren',
           ],
           answer: 'De proceseigenaar aan de kant van de klant',
           why: 'De proceseigenaar kent de impact op het werk. Kan de partner de ernst zelf verlagen, dan verliezen de exitcriteria hun kracht.',
+        },
+        {
+          kind: 'order',
+          q: 'Een UAT-bevinding doorloopt een vaste route. Zet de stappen in de goede volgorde.',
+          items: [
+            'De tester legt de bevinding vast met stappen en schermafdruk',
+            'De triage bepaalt of het een fout is en hoe ernstig',
+            'Er wordt een oplossing gemaakt',
+            'De tester voert het script opnieuw uit: de hertest',
+            'De bevinding wordt gesloten',
+          ],
+          why: 'Eerst leg je de bevinding vast, dan sorteert de triage haar. Na de oplossing volgt de hertest, en pas als die slaagt wordt de bevinding gesloten.',
+        },
+        {
+          kind: 'match',
+          q: 'Een key user legt bevindingen vast tijdens de UAT. Koppel elke situatie aan de ernst ervan.',
+          pairs: [
+            [
+              'Je kunt geen voorraad boeken',
+              'Ernst 1',
+            ],
+            [
+              'Zwaar probleem, maar met een omweg',
+              'Ernst 2',
+            ],
+            [
+              'Een klein ongemak op een scherm',
+              'Ernst 3',
+            ],
+            [
+              'Een typefout in een label',
+              'Ernst 4',
+            ],
+          ],
+          why: 'Ernst 1 blokkeert het proces, ernst 2 is zwaar maar heeft een omweg, ernst 3 is klein en ernst 4 is cosmetisch, zoals een typefout.',
         },
       ],
       situation: {
@@ -3052,27 +3266,103 @@ export default {
           why: 'Testers werken vaak met brede testaccounts. Of elke echte gebruiker de juiste rechten heeft, zie je pas als je met hun eigen accounts test.',
         },
       ],
-      teach: [
-        'De les over training en werkinstructies (pm.land.training) behandelt hoe je een taak aanleert: één A4 per taak, voordoen en oefenen op de werkplek, vlak voor de go-live trainen. Een nieuw systeem voegt een vraag toe: wie krijgt wat?\n\nEen rol is een set taken met de schermen en rechten die erbij horen, zoals “productieplanner”, “ploegleider” of “magazijnmedewerker”. Rolgebaseerd trainen betekent dat iedereen alleen de scenario’s van zijn eigen rol leert, op de schermen die hij gaat zien.',
-        'Een autorisatie is een recht in het systeem: wat een rol mag zien en doen. Stel ze per rol in en test ze in de UAT met echte gebruikersaccounts, niet met één breed testaccount. “Geen autorisatie” op maandagochtend is een klassieker.\n\nLet op functiescheiding: één persoon mag niet twee stappen doen die samen fraude mogelijk maken, zoals een leverancier aanmaken en die betalen. Accountants controleren dit.',
-        'Train-the-trainer betekent dat de partner de key users traint, en de key users hun collega’s. Dat schaalt, bouwt draagvlak, en de trainer spreekt de taal van de vloer.\n\nEn diezelfde key users zijn de eerste hulp op de vloer in de eerste weken na de go-live. Een collega die het bij de lijn uitlegt, werkt beter dan een nummer van de helpdesk.',
-        'Train in een trainingsomgeving: een kopie van het systeem met je eigen herkenbare data, die voor elke sessie wordt teruggezet. Oefenen in het echte systeem mengt trainingsorders met echte; oefenen met demodata leert schermen zonder betekenis.\n\nHoud de trainingsgereedheid bij: het deel van de gebruikers per rol dat getraind is en met een eigen account kan inloggen. Maak het een criterium in de go/no-go voor de go-live.',
-        'Wat vaak misgaat: de training is twee maanden te vroeg en wordt vergeten, of in een klaslokaal met demodata; de nachtploeg en de weekendploeg worden vergeten; accounts worden op vrijdag aangemaakt.\n\nWaar experts verschillen: sommigen willen iedereen in elke functie trainen, “voor het geval dat”. Eén verdedigbare lijn: eerst de rol, en extra alleen voor vervangers. Een scherpe vraag: “Kan elke gebruiker met zijn eigen account inloggen en zijn drie belangrijkste taken doen, getest?”',
+      parts: [
+        {
+          id: 'role',
+          title: 'Rollen en rolgebaseerd trainen',
+          teach: [
+            'Een goede training leert een taak aan met één A4 per taak, voordoen en oefenen op de werkplek, en trainen vlak voor de go-live. Een nieuw systeem voegt een vraag toe: wie krijgt wat?\n\nEen rol is een set taken met de schermen en rechten die erbij horen, zoals “productieplanner”, “ploegleider” of “magazijnmedewerker”. Rolgebaseerd trainen betekent dat iedereen alleen de scenario’s van de eigen rol leert, op de schermen die bij die rol horen.',
+          ],
+          why: [
+            'Wie alleen de taken van de eigen rol leert, houdt de training kort en ziet alleen schermen die echt bij het werk horen. Wat je meteen gebruikt, onthoud je ook.',
+          ],
+          simpler: [
+            'Denk aan het uitdelen van partijen in een schoolorkest. De violist krijgt de partij voor de viool, de trompettist die voor de trompet. Niemand oefent de partijen van het hele orkest.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'auth',
+          title: 'Autorisaties en functiescheiding',
+          teach: [
+            'Een autorisatie is een recht in het systeem: wat een rol mag zien en doen. Stel ze per rol in en test ze in de UAT met echte gebruikersaccounts, niet met één breed testaccount. “Geen autorisatie” op maandagochtend is een klassieker.\n\nLet op functiescheiding: één persoon mag niet twee stappen doen die samen fraude mogelijk maken, zoals een leverancier aanmaken en die betalen. Accountants controleren dit.',
+          ],
+          why: [
+            'Een recht dat niet is ingesteld, merk je pas als iemand het nodig heeft, vaak op maandagochtend. Een echt account per rol laat dat vooraf zien, en rechten die samen fraude mogelijk maken, houd je bij verschillende mensen.',
+          ],
+          simpler: [
+            'Denk aan de kamerkaart van een hotel. De kaart opent jouw kamer en de lift, maar niet de kamer van een ander. Of dat klopt, merk je pas als je de kaart op de echte deur probeert.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'trainer',
+          title: 'Train-the-trainer',
+          teach: [
+            'Train-the-trainer betekent dat de partner de key users traint, en de key users hun collega’s. Dat schaalt, bouwt draagvlak, en de trainer spreekt de taal van de vloer.\n\nEn diezelfde key users zijn de eerste hulp op de vloer in de eerste weken na de go-live. Een collega die het bij de lijn uitlegt, werkt beter dan een nummer van de helpdesk.',
+          ],
+          why: [
+            'Een key user spreekt de taal van de vloer en blijft daarna bereikbaar voor collega’s. Zo bereik je veel mensen met weinig partnertijd en bouw je draagvlak.',
+          ],
+          simpler: [
+            'Denk aan de uitleg van een nieuw bordspel op een familiefeest. Oom Jan leest de regels en legt ze uit aan de neven. Die helpen daarna de rest van de tafel, in gewone woorden, tijdens het spelen zelf.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een vleesverwerker gaat over vijf weken live met een nieuw MES. Er zijn 260 gebruikers in vier rollen: 200 operators, 24 ploegleiders, 6 planners en 30 kwaliteitsmedewerkers. 12 key users gaan hen trainen. Een sessie duurt 2 uur, met maximaal 8 mensen, in de trainingsomgeving.\n\nStap 1, sessies per rol: operators 200 / 8 = 25; ploegleiders 24 / 8 = 3; kwaliteit 30 / 8 = 3,75, dus 4; planners 6, dus 1. Totaal 33 sessies.\nStap 2, verdeling: 33 sessies over 12 key users is ongeveer 3 elk, 6 uur training plus voorbereiding.',
+            ask: 'Wanneer plan je de sessies, en wat komt er in de go/no-go?',
+            reveal: 'In de laatste twee weken voor de go-live, zodat het niet vergeten wordt, en in elke ploeg, ook nacht en weekend, want operators werken in alle ploegen. In de go/no-go: minstens 90% van de operators getraind, 100% van de ploegleiders en planners getraind, en het account van elke gebruiker getest met zijn eigen rol. Wie er op de dag niet bij was, krijgt in de eerste week een korte sessie bij de lijn, van de key user van zijn ploeg.',
+          },
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'env',
+          title: 'Trainingsomgeving en gereedheid',
+          teach: [
+            'Train in een trainingsomgeving: een kopie van het systeem met je eigen herkenbare data, die voor elke sessie wordt teruggezet. Oefenen in het echte systeem mengt trainingsorders met echte; oefenen met demodata leert schermen zonder betekenis.\n\nHoud de trainingsgereedheid bij: het deel van de gebruikers per rol dat getraind is en met een eigen account kan inloggen. Maak het een criterium in de go/no-go voor de go-live.',
+          ],
+          why: [
+            'In een kopie met herkenbare data oefen je zonder echte orders te vervuilen, en door terugzetten start elke groep gelijk. Gereedheid per rol laat zien of een lijn echt kan draaien op de eerste dag.',
+          ],
+          simpler: [
+            'Denk aan de oefenbaan van een verkeerspark voor kinderen. De borden en kruispunten lijken op het echte verkeer, maar een val kost niets. Na elke groep worden de kegels weer neergezet.',
+          ],
+          ask: [
+            'r3',
+            'r4',
+          ],
+        },
+        {
+          id: 'pitfalls',
+          title: 'Wat vaak misgaat',
+          teach: [
+            'Wat vaak misgaat: de training is twee maanden te vroeg en wordt vergeten, of in een klaslokaal met demodata; de nachtploeg en de weekendploeg worden vergeten; accounts worden op vrijdag aangemaakt.\n\nWaar experts verschillen: sommigen willen iedereen in elke functie trainen, “voor het geval dat”. Eén verdedigbare lijn: eerst de rol, en extra alleen voor vervangers. Een scherpe vraag: “Kan elke gebruiker met een eigen account inloggen en de drie belangrijkste taken doen, getest?”',
+          ],
+          why: [
+            'Wat te vroeg of met demodata is getraind, is bij de go-live vergeten. Wie het rooster of de accounts vergeet, laat de mensen zonder toegang die het systeem het vroegst nodig hebben.',
+          ],
+          simpler: [
+            'Denk aan een concertbezoek. Kaarten die maanden te vroeg zijn gekocht, raak je kwijt. Het late voorprogramma ontbreekt in je schema, en kaartjes die pas aan de deur klaarliggen, leveren een rij op.',
+          ],
+          ask: [
+            'r5',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een vleesverwerker gaat over vijf weken live met een nieuw MES. Er zijn 260 gebruikers in vier rollen: 200 operators, 24 ploegleiders, 6 planners en 30 kwaliteitsmedewerkers. 12 key users gaan hen trainen. Een sessie duurt 2 uur, met maximaal 8 mensen, in de trainingsomgeving.\n\nStap 1, sessies per rol: operators 200 / 8 = 25; ploegleiders 24 / 8 = 3; kwaliteit 30 / 8 = 3,75, dus 4; planners 6, dus 1. Totaal 33 sessies.\nStap 2, verdeling: 33 sessies over 12 key users is ongeveer 3 elk, 6 uur training plus voorbereiding.',
-        ask: 'Wanneer plan je de sessies, en wat komt er in de go/no-go?',
-        reveal: 'In de laatste twee weken voor de go-live, zodat het niet vergeten wordt, en in elke ploeg, ook nacht en weekend, want operators werken in alle ploegen. In de go/no-go: minstens 90% van de operators getraind, 100% van de ploegleiders en planners getraind, en het account van elke gebruiker getest met zijn eigen rol. Wie er op de dag niet bij was, krijgt in de eerste week een korte sessie bij de lijn, van de key user van zijn ploeg.',
-      },
       said: 'Wat je hoort van een HR-manager: “Geef iedereen gewoon de volledige training. Dan kunnen ze elkaar vervangen.”',
       recall: [
         {
-          q: '150 operators moeten getraind worden in groepen van maximaal 6. Hoeveel sessies is dat?',
-          number: 25,
+          q: '180 operators moeten getraind worden in groepen van maximaal 9. Hoeveel sessies is dat?',
+          number: 20,
           tolerance: 0.5,
           unit: 'sessies',
-          why: '150 / 6 = 25 sessies.',
+          why: '180 / 9 = 20 sessies.',
         },
         {
           q: 'De nachtploeg van een vleesverwerker moet maandag met het nieuwe MES werken. Hoe train je de operators het best?',
@@ -3106,6 +3396,46 @@ export default {
           ],
           answer: 'Zodat oefenorders nooit met echte mengen, op data die per sessie wordt teruggezet',
           why: 'Een kopie met je eigen data geeft betekenis zonder risico, en terugzetten geeft elke groep dezelfde start.',
+        },
+        {
+          kind: 'match',
+          q: 'Een vleesverwerker bereidt de training voor het nieuwe MES voor. Koppel elk begrip aan wat het is.',
+          pairs: [
+            [
+              'Rol',
+              'Een set taken met de schermen en rechten die erbij horen',
+            ],
+            [
+              'Autorisatie',
+              'Wat een rol mag zien en doen in het systeem',
+            ],
+            [
+              'Train-the-trainer',
+              'De partner traint de key users, die hun collega’s trainen',
+            ],
+            [
+              'Trainingsgereedheid',
+              'Het deel van de gebruikers per rol dat getraind is en kan inloggen',
+            ],
+          ],
+          why: 'Een rol is een set taken met schermen en rechten, een autorisatie bepaalt wat die rol mag, bij train-the-trainer geven key users de training door, en gereedheid meet per rol wie getraind is en kan inloggen.',
+        },
+        {
+          kind: 'all',
+          q: 'Een voedingsbedrijf plant de training voor een nieuw MES. Welke keuzes voorkomen de klassieke fouten? Kies alle juiste antwoorden.',
+          options: [
+            'Een klaslokaal met demodata voor de hele afdeling',
+            'Trainen vlak voor de go-live',
+            'De dagploeg trainen en de rest laten volgen',
+            'De nachtploeg en de weekendploeg in het rooster zetten',
+            'Accounts ruim van tevoren aanmaken en testen',
+          ],
+          answers: [
+            'Trainen vlak voor de go-live',
+            'De nachtploeg en de weekendploeg in het rooster zetten',
+            'Accounts ruim van tevoren aanmaken en testen',
+          ],
+          why: 'Training vlak voor de go-live wordt niet vergeten, de nacht- en weekendploeg horen in het rooster en accounts maak en test je ruim vooraf. Een klaslokaal met demodata en alleen de dagploeg trainen zijn de klassieke fouten.',
         },
       ],
       situation: {
@@ -3175,27 +3505,103 @@ export default {
           why: 'Een schaduwbestand is meestal een signaal dat er iets ontbreekt of niet klopt in het systeem. Zoek dat eerst, en haal dan het bestand weg.',
         },
       ],
-      teach: [
-        'De les over wat adoptie echt drijft (pm.land.change) behandelt waarom mensen een nieuwe werkwijze wel of niet oppakken. Bij een IT-systeem heb je een voordeel: je kunt het meten. Het systeem legt elke transactie vast.\n\nGebruiksdata laten zien wie het systeem gebruikt, waarvoor en wanneer. Bijvoorbeeld: het deel van de productie dat binnen de ploeg in het MES is teruggemeld, het aantal handmatige voorraadcorrecties, orders die achteraf zijn ingevoerd.',
-        'Een schaduwsysteem is een Excel-lijst, whiteboard of papieren formulier dat naast het nieuwe systeem draait, omdat het systeem nog niet past. Het is een signaal, geen sabotage.\n\nVind ze door te vragen: “Wat open je ’s ochtends als eerste?” Vraag dan wat de lijst toevoegt. Vaak is het informatie die het systeem mist, zoals de echte omsteltijden die niet in de routing staan.',
-        'Een workaround is een omweg rond een probleem in het systeem, zoals een batchnummer met de hand intikken omdat de scanner het niet kan lezen. Elke omweg kost tijd en veroorzaakt fouten. Verzamel ze, en los ze op of accepteer ze bewust.\n\nDe keten uit de portfolioles over baten geldt: de go-live is output; de uitkomst is een verandering in prestatie, zoals de voorraadbetrouwbaarheid van 92% naar 98%; de baten zijn het geld. Zonder gebruik geen uitkomst.',
-        'Uitfaseren betekent het oude systeem uitzetten. Zolang mensen er nog in kunnen invoeren, gaan sommigen terug. Zet het daarom voor een vaste periode op alleen-lezen: mensen kunnen historie opzoeken, maar niets veranderen. Daarna archiveer je de data en gaat het systeem uit.\n\nBesluit de datum bij de go/no-go, en vertel het iedereen. Een oud systeem zonder einddatum houdt de helft van je gebruikers in het verleden.',
-        'Waar experts verschillen: afdwingen of eerst luisteren? Te vroeg afdwingen verstopt problemen; mensen voeren data in om het scherm tevreden te houden. Alleen luisteren laat de oude manier voortleven.\n\nEén verdedigbare lijn: gebruik de data om te vinden wie het systeem niet gebruikt, vraag waarom, los de drie belangrijkste redenen op, en zet de oude manier dan op een datum uit. Een scherpe vraag: “Wat zeggen de gebruiksdata over wie het niet gebruikt, en waarom?”',
+      parts: [
+        {
+          id: 'usage',
+          title: 'Adoptie meten met gebruiksdata',
+          teach: [
+            'Adoptie is of mensen een nieuwe werkwijze echt oppakken. Bij een IT-systeem heb je een voordeel: je kunt het meten. Het systeem legt elke transactie vast.\n\nGebruiksdata laten zien wie het systeem gebruikt, waarvoor en wanneer. Bijvoorbeeld: het deel van de productie dat binnen de ploeg in het MES is teruggemeld, het aantal handmatige voorraadcorrecties, orders die achteraf zijn ingevoerd.',
+          ],
+          why: [
+            'Een IT-systeem legt elke transactie vast, dus gebruik hoef je niet te raden. De cijfers laten zien welke ploeg of lijn achterloopt, voordat iemand er een mening over heeft.',
+          ],
+          simpler: [
+            'Denk aan de stappenteller op je telefoon. Die laat zien hoeveel je loopt, ook als je zelf denkt dat je veel beweegt. De cijfers geven geen mening maar een stand.',
+          ],
+          ask: [
+            'r0',
+            'r4',
+          ],
+        },
+        {
+          id: 'shadow',
+          title: 'Schaduwsysteem als signaal',
+          teach: [
+            'Een schaduwsysteem is een Excel-lijst, whiteboard of papieren formulier dat naast het nieuwe systeem draait, omdat het systeem nog niet past. Het is een signaal, geen sabotage.\n\nVind ze door te vragen: “Wat open je ’s ochtends als eerste?” Vraag dan wat de lijst toevoegt. Vaak is het informatie die het systeem mist, zoals de echte omsteltijden die niet in de routing staan.',
+          ],
+          why: [
+            'Een lijst naast het systeem bestaat omdat die iets geeft wat het systeem niet geeft. Wie vraagt wat de lijst toevoegt, vindt de echte ontbrekende informatie in plaats van schuldigen.',
+          ],
+          simpler: [
+            'Denk aan de papieren kaart naast de navigatie-app in de auto. De kaart blijft open liggen omdat de app een smal weggetje mist. Vraag waarom de kaart nog nodig is, en je weet wat de app mist.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'workaround',
+          title: 'Workarounds en de baten',
+          teach: [
+            'Een workaround is een omweg rond een probleem in het systeem, zoals een batchnummer met de hand intikken omdat de scanner het niet kan lezen. Elke omweg kost tijd en veroorzaakt fouten. Verzamel ze, en los ze op of accepteer ze bewust.\n\nVoor de baten telt de keten: de go-live is output; de uitkomst is een verandering in prestatie, zoals de voorraadbetrouwbaarheid van 92% naar 98%; de baten zijn het geld. Zonder gebruik geen uitkomst.',
+          ],
+          why: [
+            'Een omweg kost elke keer tijd en veroorzaakt fouten, dus bewust kiezen is beter dan laten gebeuren. Zonder gebruik is er geen uitkomst, en zonder uitkomst geen baten.',
+          ],
+          simpler: [
+            'Denk aan een klemmende deur in huis. Je duwt er elke dag tegenaan en went eraan, maar de klem verdwijnt niet. Noteer het en lijst op wat je repareert en waar je bewust mee leeft.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Acht weken na de go-live van een nieuw ERP en MES bij een kabelfabrikant kijk je naar de gebruiksdata.\n\nOrders binnen de ploeg teruggemeld: lijn 1 tot 3 rond de 95%, lijn 4 55%. Handmatige voorraadcorrecties: 140 per week, tegen een doel van minder dan 30. En de planners houden nog steeds hun eigen Excel-planning bij.\n\nStap 1: bij lijn 4 hoor je waarom. De afgewerkte kabelhaspels staan op het buitenterrein, en in de kou kan de handscanner de etiketten vaak niet lezen. Operators schrijven de haspelnummers op papier en melden aan het eind van de ploeg terug.\nStap 2: de meeste voorraadcorrecties komen van lijn 4: haspels die laat of met een tikfout zijn teruggemeld. Eén oorzaak, twee symptomen. De oplossing: etiketten die tegen de kou kunnen en een vaste scanner bij de poort van het terrein.',
+            ask: 'Wat doe je met de Excel van de planners en het oude planningsprogramma?',
+            reveal: 'Vraag de planners wat de Excel toevoegt. Hier: de echte omsteltijden tussen kabeltypes, die niet in de routings staan. Zet die in de stamdata, zodat het systeem ermee plant. Spreek dan een datum af waarop het oude planningsprogramma op alleen-lezen gaat, en volg de voorraadbetrouwbaarheid als uitkomst: dalen de correcties richting 30 per week?',
+          },
+          ask: [
+            'r5',
+          ],
+        },
+        {
+          id: 'phaseout',
+          title: 'Uitfaseren van het oude systeem',
+          teach: [
+            'Uitfaseren betekent het oude systeem uitzetten. Zolang mensen er nog in kunnen invoeren, gaan sommigen terug. Zet het daarom voor een vaste periode op alleen-lezen: mensen kunnen historie opzoeken, maar niets veranderen. Daarna archiveer je de data en gaat het systeem uit.\n\nBesluit de datum bij de go/no-go, en vertel het iedereen. Een oud systeem zonder einddatum houdt de helft van je gebruikers in het verleden.',
+          ],
+          why: [
+            'Zolang het oude systeem beschrijfbaar is, gaan sommige mensen ernaar terug. Alleen-lezen laat opzoeken toe zonder dat er nieuw werk in komt, en een einddatum maakt het besluit zichtbaar.',
+          ],
+          simpler: [
+            'Denk aan het sluiten van een oude brug naast de nieuwe brug. Loop je er nog overheen, dan blijft het verkeer verdeeld. Sluit de brug voor auto’s, laat voetgangers nog kijken en kondig de dag van de afbraak aan.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'experts',
+          title: 'Afdwingen of eerst luisteren',
+          teach: [
+            'Waar experts verschillen: afdwingen of eerst luisteren? Te vroeg afdwingen verstopt problemen; mensen voeren data in om het scherm tevreden te houden. Alleen luisteren laat de oude manier voortleven.\n\nEén verdedigbare lijn: gebruik de data om te vinden wie het systeem niet gebruikt, vraag waarom, los de drie belangrijkste redenen op, en zet de oude manier dan op een datum uit. Een scherpe vraag: “Wat zeggen de gebruiksdata over wie het niet gebruikt, en waarom?”',
+          ],
+          why: [
+            'Te vroeg dwingen verstopt problemen omdat mensen het scherm tevreden houden; alleen luisteren houdt de oude manier in leven. Data om de niet-gebruikers te vinden, met een datum erbij, verbindt die twee.',
+          ],
+          simpler: [
+            'Denk aan een nieuwe afvalbak in het park. Zet je meteen een boete neer, dan gooien mensen afval onder de struik. Vraag je alleen om begrip, dan blijft de oude gewoonte. Zoek uit waar mensen de bak mijden, los dat op en noem een datum.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Acht weken na de go-live van een nieuw ERP en MES bij een kabelfabrikant kijk je naar de gebruiksdata.\n\nOrders binnen de ploeg teruggemeld: lijn 1 tot 3 rond de 95%, lijn 4 55%. Handmatige voorraadcorrecties: 140 per week, tegen een doel van minder dan 30. En de planners houden nog steeds hun eigen Excel-planning bij.\n\nStap 1: bij lijn 4 hoor je waarom. De afgewerkte kabelhaspels staan op het buitenterrein, en in de kou kan de handscanner de etiketten vaak niet lezen. Operators schrijven de haspelnummers op papier en melden aan het eind van de ploeg terug.\nStap 2: de meeste voorraadcorrecties komen van lijn 4: haspels die laat of met een tikfout zijn teruggemeld. Eén oorzaak, twee symptomen. De oplossing: etiketten die tegen de kou kunnen en een vaste scanner bij de poort van het terrein.',
-        ask: 'Wat doe je met de Excel van de planners en het oude planningsprogramma?',
-        reveal: 'Vraag de planners wat de Excel toevoegt. Hier: de echte omsteltijden tussen kabeltypes, die niet in de routings staan. Zet die in de stamdata, zodat het systeem ermee plant. Spreek dan een datum af waarop het oude planningsprogramma op alleen-lezen gaat, en volg de voorraadbetrouwbaarheid als uitkomst: dalen de correcties richting 30 per week?',
-      },
       said: 'Wat je twee maanden na de go-live van een planner hoort: “Het systeem is prima voor de boekhouding. De echte planning doe ik nog in mijn eigen sheet.”',
       recall: [
         {
-          q: 'Een lijn meldt 33 van zijn 60 orders binnen de ploeg terug. Welk percentage is dat?',
-          number: 55,
+          q: 'Een lijn meldt 39 van zijn 60 orders binnen de ploeg terug. Welk percentage is dat?',
+          number: 65,
           tolerance: 0.5,
           unit: '%',
-          why: '33 / 60 = 0,55, dus 55%.',
+          why: '39 / 60 = 0,65, dus 65%.',
         },
         {
           q: 'Maanden na de go-live draait bij de planners naast het nieuwe MES nog een eigen Excel-lijst. Hoe benoem je dat, en wat zegt het je?',
@@ -3229,6 +3635,48 @@ export default {
           ],
           answer: 'Opzoeken in de data, vragen waarom, oplossen, dan een einddatum',
           why: 'Eerst luisteren vindt de echte problemen; een datum zorgt dat de oude manier echt stopt.',
+        },
+        {
+          kind: 'all',
+          q: 'Een kabelfabriek kijkt acht weken na de go-live naar gebruiksdata. Welke gegevens horen daarbij? Kies alle juiste antwoorden.',
+          options: [
+            'Het deel van de productie dat binnen de ploeg is teruggemeld',
+            'De tevredenheid van de directie over het systeem',
+            'Het aantal handmatige voorraadcorrecties',
+            'Orders die achteraf zijn ingevoerd',
+            'De hoogte van de offerte voor het systeem',
+            'Het aantal gebruikers dat zich per week aanmeldt',
+          ],
+          answers: [
+            'Het deel van de productie dat binnen de ploeg is teruggemeld',
+            'Het aantal handmatige voorraadcorrecties',
+            'Orders die achteraf zijn ingevoerd',
+            'Het aantal gebruikers dat zich per week aanmeldt',
+          ],
+          why: 'Gebruiksdata komen uit wat het systeem vastlegt: wie het gebruikt, waarvoor en wanneer. Een mening van de directie of de hoogte van een offerte staan niet in de transacties.',
+        },
+        {
+          kind: 'match',
+          q: 'Een kabelfabriek kijkt naar de resultaten van het nieuwe systeem. Koppel elk begrip aan wat het is.',
+          pairs: [
+            [
+              'Workaround',
+              'Een omweg rond een probleem in het systeem',
+            ],
+            [
+              'Output',
+              'De go-live zelf',
+            ],
+            [
+              'Uitkomst',
+              'Een verandering in prestatie',
+            ],
+            [
+              'Baten',
+              'Het geld dat die verandering oplevert',
+            ],
+          ],
+          why: 'Een workaround is een omweg rond een probleem. In de keten is de go-live de output, de verandering in prestatie de uitkomst en het geld de baten.',
         },
       ],
       situation: {
