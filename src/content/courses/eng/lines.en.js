@@ -1610,27 +1610,99 @@ export default {
       pre: [
         {
           q: 'An experienced operator fits the wrong bracket on one product in a few thousand. What is the most likely cause?',
-          options: ['He does not care', 'Two brackets look almost the same and lie side by side', 'He needs weekly training', 'The line runs too slowly'],
+          options: [
+            'The operator does not care about the bracket',
+            'Two brackets look almost the same and lie side by side',
+            'The operator needs weekly training on brackets',
+            'The line runs too slowly for the brackets',
+          ],
           answer: 'Two brackets look almost the same and lie side by side',
           why: 'Most mistakes come from the situation: lookalike parts, interruptions, unclear signals, not from carelessness.',
         },
       ],
+      parts: [
+        {
+        id: 'why',
+        title: 'Why mistakes happen',
+        teach: [
+          'Everyone makes mistakes: you forget a step after an interruption, grab the part that looks almost the same, misread a number, fit a part upside down. On a line that repeats a task hundreds of times a day, even a tiny chance per product turns into faulty products every week, counted in ppm (parts per million).\n\nSo the question is not “who did it?” but “why could it happen?”. Blaming people makes them hide mistakes; fixing the process removes them.',
+        ],
+        why: [
+          'A tiny chance per product becomes a steady stream of faults when the task repeats hundreds of times a day. Because the cause usually sits in the situation, fixing the process works better than blaming people.',
+        ],
+        simpler: [
+          'Think of following a knitting pattern. After an interruption you lose your place and drop a stitch, however skilled you are. A pattern with the rows ticked off prevents the slip better than telling yourself to concentrate.',
+        ],
+        film: true,
+        ask: ['r0', 'r3'],
+      },
+        {
+        id: 'shingo',
+        title: 'Mistake versus defect',
+        teach: [
+          'Shigeo Shingo, the Japanese engineer who worked with Toyota on its production system, separated the mistake from the defect. A mistake is the human action: picking the wrong bracket. A defect is the faulty product that results. Mistakes will happen; defects need not, if the mistake is caught before the product moves on.\n\nHis answer was poka-yoke, Japanese for avoiding inadvertent errors: simple devices that make a mistake impossible or catch it at once.',
+        ],
+        why: [
+          'A mistake is an action and a defect is its result, so they can be separated in time. If the mistake is caught before the product moves on, no defect is ever made.',
+        ],
+        simpler: [
+          'Think of a typo in a manuscript. While the text is still on the editor’s desk, the typo is a slip you fix with a pencil. After the book is printed, the same slip is a defective copy in all the boxes.',
+        ],
+        ask: ['r1', 'c0'],
+      },
+        {
+        id: 'strength',
+        title: 'Warning or stop',
+        teach: [
+          'Poka-yoke works at two strengths. A warning signals the mistake with a light or a buzzer, and the operator must react. A stop halts the process: the press does not close, the pallet does not move on.\n\nA stop is stronger, because a warning can be missed in a noisy hall or ignored after the hundredth false alarm. Use a warning only where a stop is impossible or the consequence is small.',
+        ],
+        why: [
+          'A warning relies on a person noticing and acting, which fails in noise or after many false alarms. A stop depends on nobody, so the mistake cannot reach the next step.',
+        ],
+        simpler: [
+          'Think of a smoke alarm and a sprinkler. The alarm helps only when somebody hears it and acts, while the sprinkler starts by itself and limits the damage. A stop in a process works like the sprinkler.',
+        ],
+        ask: ['r2', 'c1'],
+      },
+        {
+        id: 'see',
+        title: 'Poka-yoke in practice',
+        teach: [
+          'Once you know it, you see poka-yoke everywhere. A plug that only fits one way. A part with a notch and a holder with a matching pin. Pick-to-light: a lamp lights up at the right bin, and a sensor checks that the operator’s hand went into that bin.\n\nAt home: a car that only starts with the brake pressed, or a diesel nozzle too wide for the filler neck of a petrol car.',
+        ],
+        why: [
+          'A device built into the part or the station removes the chance to err, so the result no longer depends on attention. The same shapes appear in everyday objects that guard against wrong use.',
+        ],
+        simpler: [
+          'Think of a memory card with a cut corner. It slides in only the right way round, so signs or training are not needed. The shape does the checking.',
+        ],
+        example: {
+          kind: 'worked',
+          text: 'A line builds two versions of a heater: one with a 6 mm bracket, one with an 8 mm bracket. The brackets look alike and lie in bins next to each other. About 1 in 5,000 heaters gets the wrong one: 1,000,000 / 5,000 = 200 ppm (parts per million).\n\nOption 1, a warning: a sign above the bins. Better than nothing, but people stop reading signs.\n\nOption 2, pick-to-light with a stop: the system knows which version comes next, lights the right bin, checks that the hand went in there, and holds the pallet if not. Option 2 attacks the cause, the mix-up between two lookalike parts.',
+        },
+        ask: ['r4'],
+      },
+      ],
       said: 'What engineers say: “Don’t retrain, poka-yoke it. If it can go wrong, sooner or later it will.”',
       recall: [
         {
-          q: 'One product in 2,500 leaves the line with a part fitted upside down. How many is that in ppm (parts per million)?',
-          number: 400,
-          tolerance: 1,
-          unit: 'ppm',
-          why: '1,000,000 / 2,500 = 400 ppm.',
+          q: 'Why does a tiny chance of a mistake still matter on a line that repeats the same task?',
+          options: [
+            'Operators get sloppier as the shift goes on',
+            'Small errors are invisible to inspectors',
+            'The chance of a mistake grows with each repeat',
+            'Hundreds of repeats a day still add up to faulty products every week',
+          ],
+          answer: 'Hundreds of repeats a day still add up to faulty products every week',
+          why: 'A tiny chance per product becomes a stream of faulty products when the task repeats hundreds of times a day, counted in ppm.',
         },
         {
           q: 'What is the difference between a mistake and a defect?',
           options: [
             'A mistake is the human action; a defect is the faulty product that results',
-            'They mean the same',
-            'A defect is always caused by a machine',
-            'A mistake is only found by the customer',
+            'They mean the same thing in a factory',
+            'A defect is caused by a machine, a mistake by a person',
+            'A mistake is found by the customer, a defect by the operator',
           ],
           answer: 'A mistake is the human action; a defect is the faulty product that results',
           why: 'Shingo’s point: catch the mistake before it becomes a defect.',
@@ -1641,7 +1713,7 @@ export default {
             'A sign above the bin',
             'A buzzer when the wrong part is picked',
             'A press that will not close until the part sits right',
-            'A note in the work instruction',
+            'A note about the press in the work instruction',
           ],
           answer: 'A press that will not close until the part sits right',
           why: 'It stops the process; the others only warn or inform.',
@@ -1651,6 +1723,43 @@ export default {
           options: ['Who did it?', 'Why could the mistake happen here?', 'How do we punish it?', 'Can we add an inspector?'],
           answer: 'Why could the mistake happen here?',
           why: 'The cause is usually in the process, so that is where the fix is.',
+        },
+        {
+          q: 'A buzzer sounds when the wrong part is picked, but the press still closes. What is the weakness?',
+          options: [
+            'The buzzer makes the press run slower',
+            'The buzzer needs a second operator on the line',
+            'In a noisy hall or after many false alarms the warning gets missed',
+            'The press closes too fast for a buzzer',
+          ],
+          answer: 'In a noisy hall or after many false alarms the warning gets missed',
+          why: 'A warning relies on someone noticing it; a stop does not let the mistake reach the next step.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Mistake', 'The human action that goes wrong'],
+            ['Defect', 'The faulty product that results'],
+            ['Poka-yoke', 'A device that makes a mistake impossible or catches it at once'],
+            ['ppm', 'Defective products per million made'],
+          ],
+          why: 'The mistake is the action, the defect the result. Poka-yoke sits between the two, and ppm measures how many defects get made.',
+        },
+        {
+          q: 'Which of these make a mistake impossible or stop the process? Select all that apply.',
+          kind: 'all',
+          options: [
+            'A sign above the bins',
+            'A plug that fits in one orientation',
+            'A buzzer when the wrong part is picked',
+            'A holder with a notch and a matching pin',
+            'A pallet that does not move on after a wrong pick',
+          ],
+          answers: ['A plug that fits in one orientation', 'A holder with a notch and a matching pin', 'A pallet that does not move on after a wrong pick'],
+          why: 'The plug, the notch with a pin and the pallet that stays put work physically. A sign and a buzzer only warn and can be missed.',
         },
       ],
       situation: {
@@ -1686,16 +1795,6 @@ export default {
           def: 'Parts per million: how many products in a million are faulty.',
         },
       ],
-      teach: [
-        'Everyone makes mistakes: you forget a step after an interruption, grab the part that looks almost the same, misread a number, fit a part upside down. On a line that repeats a task hundreds of times a day, even a tiny chance per product turns into faulty products every week, counted in ppm (parts per million).\n\nSo the question is not “who did it?” but “why could it happen?”. Blaming people makes them hide mistakes; fixing the process removes them.',
-        'Shigeo Shingo, the Japanese engineer who worked with Toyota on its production system, separated the mistake from the defect. A mistake is the human action: picking the wrong bracket. A defect is the faulty product that results. Mistakes will happen; defects need not, if the mistake is caught before the product moves on.\n\nHis answer was poka-yoke, Japanese for avoiding inadvertent errors: simple devices that make a mistake impossible or catch it at once.',
-        'Poka-yoke works at two strengths. A warning signals the mistake with a light or a buzzer, and the operator must react. A stop halts the process: the press does not close, the pallet does not move on.\n\nA stop is stronger, because a warning can be missed in a noisy hall or ignored after the hundredth false alarm. Use a warning only where a stop is impossible or the consequence is small.',
-        'Once you know it, you see poka-yoke everywhere. A plug that only fits one way. A part with a notch and a holder with a matching pin. Pick-to-light: a lamp lights up at the right bin, and a sensor checks that the operator’s hand went into that bin.\n\nAt home: a car that only starts with the brake pressed, or a diesel nozzle too wide for the filler neck of a petrol car.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'A line builds two versions of a heater: one with a 6 mm bracket, one with an 8 mm bracket. The brackets look alike and lie in bins next to each other. About 1 in 5,000 heaters gets the wrong one: 1,000,000 / 5,000 = 200 ppm (parts per million).\n\nOption 1, a warning: a sign above the bins. Better than nothing, but people stop reading signs.\n\nOption 2, pick-to-light with a stop: the system knows which version comes next, lights the right bin, checks that the hand went in there, and holds the pallet if not. Option 2 attacks the cause, the mix-up between two lookalike parts.',
-      },
     },
     {
       id: 'eng.lines.pokayoke',
@@ -1706,19 +1805,96 @@ export default {
       pre: [
         {
           q: 'Trained inspectors look at parts by eye to spot a missing clip. Roughly what share of the faulty parts do they typically catch?',
-          options: ['Practically 100%', 'Below 10%', 'Around 80 to 90%', 'Exactly 50%'],
+          options: ['Close to 100%', 'Below 10%', 'Around 80 to 90%', 'About 50%'],
           answer: 'Around 80 to 90%',
           why: 'Visual inspection misses a real share of defects, especially rare ones in repetitive work.',
         },
       ],
+      parts: [
+        {
+        id: 'levels',
+        title: 'Prevent, detect, inspect',
+        teach: [
+          'Error-proofing, in Japanese poka-yoke, has two levels. Prevention makes the error impossible: a fixture (a holder that positions the part) with a pin, so the part only fits one way round, or a connector (plug) that only goes in one way. Detection notices the error at once and stops the process: a sensor sees the clip is missing and blocks the next step.\n\nPrevention beats detection; detection beats inspection at the end.',
+        ],
+        why: [
+          'Preventing removes the cause, detecting only reacts to the error and inspecting at the end reacts last. The earlier the step, the less work and cost the error causes.',
+        ],
+        simpler: [
+          'Think of a gate at the top of the stairs. A gate that a toddler cannot open prevents the fall, while a bell that rings when the child is already on the stairs only detects it. Counting bruises afterwards is the weakest protection.',
+        ],
+        film: true,
+        ask: ['r1'],
+      },
+        {
+        id: 'sensors',
+        title: 'Common sensors',
+        teach: [
+          'Common sensors: an inductive sensor detects metal within a few millimetres without touching it; a photoelectric sensor sends a light beam and notices when something breaks it; a vision camera checks presence, position, colour or a label.\n\nA torque-controlled screwdriver checks each screw: the torque (the twisting force) and the angle it turned. Each sends a signal to the PLC, the programmable logic controller: the small industrial computer that runs the machine.',
+        ],
+        why: [
+          'Each sensor type reads a different physical property, so the right one depends on what differs between good and bad. They all deliver only a signal; the PLC decides what to do with it.',
+        ],
+        simpler: [
+          'Think of a smartwatch with its sensors for heartbeat, steps and light. Each reads a different property of your wrist and passes a signal to the little computer inside. The computer, not the sensor, decides what to do with the values.',
+        ],
+        ask: ['r4', 'c0'],
+      },
+        {
+        id: 'interlock',
+        title: 'The interlock',
+        teach: [
+          'The interlock makes it work: a rule in the PLC that only allows the next step when all checks are OK. The press does not move until both part sensors confirm; the pallet is not released until all six screws are OK.\n\nWithout an interlock, a sensor is just a lamp that people learn to ignore.',
+        ],
+        why: [
+          'A signal nobody has to obey is only information. An interlock makes the next step wait for the checks, so a missed signal cannot slip through.',
+        ],
+        simpler: [
+          'Think of a washing machine with a lid lock. The drum cannot start until the lid is closed and the latch confirms it. A warning lamp would only ask you to close the lid, while the lock makes it happen.',
+        ],
+        ask: ['r2'],
+      },
+        {
+        id: 'inspect',
+        title: 'Why not just inspect',
+        teach: [
+          'Why not just inspect? People checking by eye typically catch 80 to 90% of defects, fewer for rare ones in boring work. A process making 400 ppm (parts per million) defective, with 85% caught, still sends 60 ppm to the customer.\n\nOn the floor, look for a sensor holder that is bent away, tape over a sensor or a bypass key (a key switch that turns the check off) on the panel: signs that a check is being dodged.',
+        ],
+        why: [
+          'People looking at repetitive work lose attention, so rare defects slip past in a real share of cases. What a check misses grows with how many defects were made in the first place.',
+        ],
+        simpler: [
+          'Think of a spot-the-difference puzzle. Even with plenty of time, a small change in a big picture is easy to overlook, and a tired eye misses more. Looking at a product by eye is the same hunt, hour after hour.',
+        ],
+        ask: ['r0', 'c1'],
+      },
+        {
+        id: 'false',
+        title: 'False rejects',
+        teach: [
+          'Watch false rejects: good parts that a check turns down. A camera that rejects 3% good parts makes operators angry, and soon someone finds the bypass key.\n\nEngineers argue about how tight to set a check: too loose lets defects through, too tight gives false rejects. Ask how often each check is bypassed and how often it gives false alarms; that tells you whether it really works.',
+        ],
+        why: [
+          'A check that rejects good parts costs trust, and people who lose trust start looking for a way around it. Setting the window means balancing missed defects against false alarms.',
+        ],
+        simpler: [
+          'Think of a festival entrance scanner that beeps at belt buckles. The queue grows, staff and visitors get irritated, and the sensitivity needs setting better, so buckles pass and knives do not.',
+        ],
+        example: {
+          kind: 'worked',
+          text: 'At one station, operators fasten 8 screws in a housing (the outer casing of the product) with a plain hand-held screwdriver. About 1 in 2,000 housings leaves with a missing screw. Final inspection catches about 85% of these.\n\nThe customer has complained three times this quarter, and the quality manager wants to add a second inspector.\n\nA second inspector catches part of what the first misses, but still not everything, and costs money every shift.\n\nGo to the source: a torque-controlled screwdriver that counts the screws and checks torque and angle, linked to the PLC with an interlock, so the housing is only released when all 8 screws are OK. Show the screw order on a screen so the operator sees which screw is next. Then track bypasses and false alarms for the first weeks.',
+        },
+        ask: ['r3'],
+      },
+      ],
       said: 'What engineers say: “Don’t add an inspector, interlock it. No eight OKs, no release.” Interlock it means: the machine will not let the part go until the check is OK.',
       recall: [
         {
-          q: 'A process makes 400 defective parts per million (ppm). Inspection catches 85% of them. How many defective parts per million reach the customer?',
+          q: 'A process makes 600 defective parts per million (ppm). The final check catches 90% of them. How many defective parts per million reach the customer?',
           number: 60,
           tolerance: 1,
           unit: 'ppm',
-          why: '15% escape: 400 × 0.15 = 60 ppm.',
+          why: '10% escape: 600 × 0.1 = 60 ppm.',
         },
         {
           q: 'Which of these is prevention rather than detection?',
@@ -1733,7 +1909,12 @@ export default {
         },
         {
           q: 'What makes a sensor actually error-proof a process?',
-          options: ['A loud alarm', 'A red lamp', 'Cleaning it every day', 'An interlock in the PLC that blocks the next step'],
+          options: [
+            'A loud alarm next to the press',
+            'A red lamp on the machine panel',
+            'Cleaning it daily',
+            'An interlock in the PLC that blocks the next step',
+          ],
           answer: 'An interlock in the PLC that blocks the next step',
           why: 'Without blocking the next step, the signal can be ignored.',
         },
@@ -1742,6 +1923,43 @@ export default {
           options: ['Quality improves', 'Operators start bypassing it', 'The line runs faster', 'Customers complain less'],
           answer: 'Operators start bypassing it',
           why: 'False alarms destroy trust, and people find a way around the check.',
+        },
+        {
+          q: 'What do the sensors in the station do with what they see?',
+          options: [
+            'They stop the machine by themselves without a controller',
+            'They send a signal to the PLC, which decides what happens next',
+            'They store the data until the end of the shift',
+            'They adjust the screw order on the screen',
+          ],
+          answer: 'They send a signal to the PLC, which decides what happens next',
+          why: 'A sensor only delivers a signal; the PLC decides what happens with it, for example blocking the next step.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Fixture', 'A holder that lets the part fit in one way only'],
+            ['Inductive sensor', 'Sees metal without touching it'],
+            ['Photoelectric sensor', 'Notices when a light beam is broken'],
+            ['Interlock', 'A PLC rule that blocks the next step until the checks are OK'],
+          ],
+          why: 'A fixture prevents, the sensors detect, and the interlock makes sure a detection actually forces something to happen.',
+        },
+        {
+          q: 'Which things on the floor suggest a check is being dodged? Select all that apply.',
+          kind: 'all',
+          options: [
+            'A screen that shows the screw order',
+            'A sensor holder bent away from the part',
+            'Tape over a sensor',
+            'A bypass key switch on the panel',
+            'A freshly cleaned sensor',
+          ],
+          answers: ['A sensor holder bent away from the part', 'Tape over a sensor', 'A bypass key switch on the panel'],
+          why: 'A bent holder, tape and a bypass key are the known signs. A screen or a clean sensor belongs to a check that is in use.',
         },
       ],
       situation: {
@@ -1781,17 +1999,6 @@ export default {
           def: 'A good part turned down by a check.',
         },
       ],
-      teach: [
-        'Error-proofing, in Japanese poka-yoke, has two levels. Prevention makes the error impossible: a fixture (a holder that positions the part) with a pin, so the part only fits one way round, or a connector (plug) that only goes in one way. Detection notices the error at once and stops the process: a sensor sees the clip is missing and blocks the next step.\n\nPrevention beats detection; detection beats inspection at the end.',
-        'Common sensors: an inductive sensor detects metal within a few millimetres without touching it; a photoelectric sensor sends a light beam and notices when something breaks it; a vision camera checks presence, position, colour or a label.\n\nA torque-controlled screwdriver checks each screw: the torque (the twisting force) and the angle it turned. Each sends a signal to the PLC, the programmable logic controller: the small industrial computer that runs the machine.',
-        'The interlock makes it work: a rule in the PLC that only allows the next step when all checks are OK. The press does not move until both part sensors confirm; the pallet is not released until all six screws are OK.\n\nWithout an interlock, a sensor is just a lamp that people learn to ignore.',
-        'Why not just inspect? People checking by eye typically catch 80 to 90% of defects, fewer for rare ones in boring work. A process making 400 ppm (parts per million) defective, with 85% caught, still sends 60 ppm to the customer.\n\nOn the floor, look for a sensor holder that is bent away, tape over a sensor or a bypass key (a key switch that turns the check off) on the panel: signs that a check is being dodged.',
-        'Watch false rejects: good parts that a check turns down. A camera that rejects 3% good parts makes operators angry, and soon someone finds the bypass key.\n\nEngineers argue about how tight to set a check: too loose lets defects through, too tight gives false rejects. Ask how often each check is bypassed and how often it gives false alarms; that tells you whether it really works.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'At one station, operators fasten 8 screws in a housing (the outer casing of the product) with a plain hand-held screwdriver. About 1 in 2,000 housings leaves with a missing screw. Final inspection catches about 85% of these.\n\nThe customer has complained three times this quarter, and the quality manager wants to add a second inspector.\n\nA second inspector catches part of what the first misses, but still not everything, and costs money every shift.\n\nGo to the source: a torque-controlled screwdriver that counts the screws and checks torque and angle, linked to the PLC with an interlock, so the housing is only released when all 8 screws are OK. Show the screw order on a screen so the operator sees which screw is next. Then track bypasses and false alarms for the first weeks.',
-      },
     },
     {
       id: 'eng.lines.sensors',
@@ -1806,37 +2013,173 @@ export default {
           why: 'An inductive sensor sees only metal: it sees the steel bracket and is blind to the plastic clip.',
         },
       ],
+      parts: [
+        {
+        id: 'start',
+        title: 'Start from the defect',
+        teach: [
+          'Start from the defect, not from the catalogue: what is physically different between a good and a bad product? Metal present or not, plastic present or not, a height, a colour, a force.\n\nAn inductive sensor sees only metal, within a few millimetres; its rated range is for steel and is clearly shorter for aluminium, brass or copper. A capacitive sensor also sees plastic, wood or liquid, even through a plastic wall, but it reacts to moisture and dirt too.',
+        ],
+        why: [
+          'What a sensor can see follows from its physics: inductive reads metal, capacitive reads any material that changes the electric field. So the physical difference between good and bad parts picks the type.',
+        ],
+        simpler: [
+          'Think of a metal detector on a beach. It beeps for a coin or a ring, but a plastic toy in the sand stays silent however close you hold it. What you look for must change something the detector can sense.',
+        ],
+        ask: ['r0', 'r1'],
+      },
+        {
+        id: 'light',
+        title: 'Light and cameras',
+        teach: [
+          'A photoelectric sensor works with light. Through-beam, with sender and receiver facing each other, is usually the most reliable. A diffuse sensor sees light reflected by the part itself; with background suppression it ignores anything beyond a set distance, so a shiny bracket behind the clip does not fool it.\n\nA camera checks presence, position, colour and codes in one picture, but needs steady lighting and a part in a known place. Lighting decides more than the camera.',
+        ],
+        why: [
+          'A beam between sender and receiver is hard to fool because the signal is a clean on-off. Reflected light and pictures depend on the surface, the background and the lighting, so they need more care.',
+        ],
+        simpler: [
+          'Think of a garden light with a motion sensor. It reacts to anything warm that moves, so a cat and a burglar look alike unless the sensor is aimed and set with care. Sensors that read reflections need the same careful setting.',
+        ],
+        pictures: [
+          {
+            id: 'eng.lines.sensors.table',
+            alt: 'Which sensor sees what: inductive only metal, capacitive also plastic, photoelectric light, camera several features.',
+          },
+        ],
+        ask: ['r4'],
+      },
+        {
+        id: 'force',
+        title: 'Force and torque curves',
+        teach: [
+          'For pressing and screwing, force-displacement monitoring records the force over the stroke and compares the curve with windows set from good parts. A missing bearing, a wrong part or a cracked housing each give a different curve. Screwing uses torque and angle the same way.\n\nThe press and the screwdriver then judge the joint itself, not just whether a part is there.',
+        ],
+        why: [
+          'The curve over the stroke holds more than presence: it shows how the joint came about. A different failure changes the shape, so the monitor judges the joint itself.',
+        ],
+        simpler: [
+          'Think of tapping a watermelon at the market. The sound tells you about the inside, not just that a melon is there. A dull thud and a hollow ring are different curves, as different faults give different force curves.',
+        ],
+        ask: ['r2', 'c0'],
+      },
+        {
+        id: 'validate',
+        title: 'Validating a check',
+        teach: [
+          'A sensor is not proven until it is validated. Build reference parts: good ones, and one bad part for each failure mode (each way the part can be wrong), including the borderline case, such as a clip half pushed in. Run each one many times, in different positions and with the line running, and record that every bad part is rejected and every good one accepted.\n\nOnly then does the check go into the control plan, the list of checks per process step.',
+        ],
+        why: [
+          'A sensor that seems to work on a few parts can still miss a failure mode or fail in another position. Running each bad case many times is the way to know the margin.',
+        ],
+        simpler: [
+          'Think of checking a bathroom scale with known weights. You do not trust the scale after a quick look: you put on light, medium and heavy weights, and a weight near the limit. Only then do you know where it can be trusted.',
+        ],
+        ask: ['r3', 'c1'],
+      },
+        {
+        id: 'proof',
+        title: 'Proving the clip check',
+        pictures: [
+          {
+            id: 'eng.lines.sensors.validate',
+            alt: 'Proving a sensor: build reference parts, run them often, record the rejections, then into the control plan.',
+          },
+        ],
+        example: {
+          kind: 'faded',
+          text: 'A plastic clip must be present on a steel bracket. The team fits an inductive sensor aimed at the clip position. In the trial it reports “present” on every part, including parts without a clip.\n\nStep 1, why: the inductive sensor sees metal only. It does not see the plastic clip at all; it sees the steel bracket behind it, which is always there.',
+          ask: 'Which sensor would you choose, and how do you prove it works?',
+          reveal: 'Choose a sensor that sees the clip itself: a diffuse photoelectric sensor with background suppression set just in front of the bracket, or a camera if the clip must also sit at the right angle.\n\nThen validate with reference parts: 5 good, 5 without a clip and 5 with the clip half seated, each run several times. Accept the check only when all 10 bad parts are rejected every time and the 5 good ones pass.',
+        },
+        ask: ['r5'],
+      },
+      ],
       said: 'What engineers say: “That sensor isn’t checking the clip, it’s checking the bracket.” A sensor that always says OK is the most dangerous kind.',
       recall: [
         {
-          q: 'An inductive sensor has a rated sensing range of 8 mm on steel. Its datasheet gives a correction factor of 0.4 for brass. What is its range on a brass part, in mm?',
-          number: 3.2,
-          tolerance: 0.1,
-          unit: 'mm',
-          why: '8 × 0.4 = 3.2 mm.',
+          q: 'An inductive sensor with a range rated for steel is moved to check an aluminium part. What happens to its sensing range?',
+          options: [
+            'It gets longer, because aluminium is lighter than steel',
+            'It stays the same, since aluminium is a metal too',
+            'It switches over to seeing plastic parts',
+            'It becomes clearly shorter than the rated range for steel',
+          ],
+          answer: 'It becomes clearly shorter than the rated range for steel',
+          why: 'The rated range holds for steel; on aluminium, brass or copper the sensing range is clearly shorter.',
         },
         {
           q: 'Which sensor can detect a liquid through the wall of a plastic bottle?',
-          options: ['An inductive sensor', 'A capacitive sensor', 'A mechanical limit switch', 'A torque sensor'],
+          options: ['An inductive sensor', 'A capacitive sensor', 'A photoelectric sensor aimed at the bottle', 'A torque sensor'],
           answer: 'A capacitive sensor',
           why: 'A capacitive sensor reacts to non-metals too, also through a plastic wall.',
         },
         {
-          q: 'What does force-displacement monitoring on a press add over a presence sensor?',
-          options: ['It judges the joint itself from the force curve over the stroke', 'It is cheaper', 'It works without a PLC', 'It replaces the fixture'],
+          q: 'Which extra does force-displacement monitoring on a press give compared with a presence sensor?',
+          options: [
+            'It is cheaper than a presence sensor on the press',
+            'It judges the joint itself from the force curve over the stroke',
+            'It works without a PLC in the control',
+            'It replaces the fixture that positions the part',
+          ],
           answer: 'It judges the joint itself from the force curve over the stroke',
           why: 'A wrong, missing or cracked part changes the curve, even when a part is present.',
         },
         {
-          q: 'Which set of reference parts validates a clip check properly?',
+          q: 'Which set of reference parts validates a check on a clip properly, before it goes into the control plan?',
           options: [
-            'Only good parts',
+            'Good parts with a clip, and a lot of them',
+            'One bad part without a clip, run once through the check',
             'Good parts, parts without a clip and parts with a half-seated clip',
-            'One bad part, run once',
-            'The first 100 production parts',
+            'The first 100 parts that pass the clip check',
           ],
           answer: 'Good parts, parts without a clip and parts with a half-seated clip',
           why: 'You must prove that every failure mode, including the borderline one, is rejected, and that good parts pass.',
+        },
+        {
+          q: 'A shiny steel bracket sits behind a plastic clip. What helps a diffuse photoelectric sensor ignore the bracket and see the clip?',
+          options: [
+            'A brighter lamp above the bracket',
+            'A second bracket behind the first',
+            'Background suppression set just in front of the bracket',
+            'A longer cable between the sensor and the PLC',
+          ],
+          answer: 'Background suppression set just in front of the bracket',
+          why: 'Background suppression ignores everything beyond a set distance, so the bracket behind the clip does not count.',
+        },
+        {
+          q: 'Why do the reference parts include a clip that is half pushed in?',
+          options: [
+            'It makes the clip test run faster',
+            'It shows whether the check also rejects the borderline case',
+            'A half pushed-in clip counts as a good part',
+            'The sensor needs a warm-up part',
+          ],
+          answer: 'It shows whether the check also rejects the borderline case',
+          why: 'The borderline case is the hardest to see; only if that is rejected too is the check really proven.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each sensor or monitoring method to what it detects or judges in a part.',
+          kind: 'match',
+          pairs: [
+            ['Inductive sensor', 'Sees metal at a few millimetres'],
+            ['Capacitive sensor', 'Also sees plastic, wood or liquid'],
+            ['Through-beam', 'Sender and receiver face each other'],
+            ['Force-displacement', 'Judges the joint from the force curve'],
+          ],
+          why: 'Each method reads a different property: metal, almost any material, an interrupted beam or a force curve.',
+        },
+        {
+          q: 'Put the steps of validating a check in the right order.',
+          kind: 'order',
+          items: [
+            'Build reference parts: good ones and a bad part per failure mode',
+            'Run each part many times, in different positions and with the line running',
+            'Record that every bad part is rejected and every good part accepted',
+            'Put the check into the control plan',
+          ],
+          why: 'Reference parts come first, then many runs, then the record of rejections and passes, and only then does the check go into the control plan.',
         },
       ],
       situation: {
@@ -1868,30 +2211,6 @@ export default {
           def: 'A known good or known bad part used to prove that a check accepts and rejects correctly.',
         },
       ],
-      pictures: [
-        {
-          id: 'eng.lines.sensors.table',
-          after: 1,
-          alt: 'Which sensor sees what: inductive only metal, capacitive also plastic, photoelectric light, camera several features.',
-        },
-        {
-          id: 'eng.lines.sensors.validate',
-          after: 'example',
-          alt: 'Proving a sensor: build reference parts, run them often, record the rejections, then into the control plan.',
-        },
-      ],
-      teach: [
-        'Start from the defect, not from the catalogue: what is physically different between a good and a bad product? Metal present or not, plastic present or not, a height, a colour, a force.\n\nAn inductive sensor sees only metal, within a few millimetres; its rated range is for steel and drops to roughly a third to a half for aluminium, brass or copper. A capacitive sensor also sees plastic, wood or liquid, even through a plastic wall, but it reacts to moisture and dirt too.',
-        'A photoelectric sensor works with light. Through-beam, with sender and receiver facing each other, is usually the most reliable. A diffuse sensor sees light reflected by the part itself; with background suppression it ignores anything beyond a set distance, so a shiny bracket behind the clip does not fool it.\n\nA camera checks presence, position, colour and codes in one picture, but needs steady lighting and a part in a known place. Lighting decides more than the camera.',
-        'For pressing and screwing, force-displacement monitoring records the force over the stroke and compares the curve with windows set from good parts. A missing bearing, a wrong part or a cracked housing each give a different curve. Screwing uses torque and angle the same way.\n\nThe press and the screwdriver then judge the joint itself, not just whether a part is there.',
-        'A sensor is not proven until it is validated. Build reference parts: good ones, and one bad part for each failure mode (each way the part can be wrong), including the borderline case, such as a clip half pushed in. Run each one many times, in different positions and with the line running, and record that every bad part is rejected and every good one accepted.\n\nOnly then does the check go into the control plan, the list of checks per process step.',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A plastic clip must be present on a steel bracket. The team fits an inductive sensor aimed at the clip position. In the trial it reports “present” on every part, including parts without a clip.\n\nStep 1, why: the inductive sensor sees metal only. It does not see the plastic clip at all; it sees the steel bracket behind it, which is always there.',
-        ask: 'Which sensor would you choose, and how do you prove it works?',
-        reveal: 'Choose a sensor that sees the clip itself: a diffuse photoelectric sensor with background suppression set just in front of the bracket, or a camera if the clip must also sit at the right angle.\n\nThen validate with reference parts: 5 good, 5 without a clip and 5 with the clip half seated, each run several times. Accept the check only when all 10 bad parts are rejected every time and the 5 good ones pass.',
-      },
     },
     {
       id: 'eng.lines.detection',
@@ -1906,38 +2225,168 @@ export default {
           why: '0.1% is missed: 1,000 × 0.001 = 1 ppm.',
         },
       ],
+      parts: [
+        {
+        id: 'pfmea',
+        title: 'Where to spend the effort',
+        teach: [
+          'A plant has dozens of possible mistakes and money for a few poka-yokes. The PFMEA, the process failure mode and effects analysis, decides where. Each failure mode, a way the step can go wrong, is scored 1 to 10 for severity, occurrence and detection. Since the AIAG-VDA handbook of 2019, an action priority table (high, medium, low) replaces the old product of the three, the RPN (risk priority number).\n\nSeverity comes first: a safety or legal failure needs prevention or automatic detection, however rare it is.',
+        ],
+        why: [
+          'Severity decides first, because a safety or legal failure cannot be paid back later. Occurrence and detection then show where an action removes the most risk.',
+        ],
+        simpler: [
+          'Think of triage at a busy emergency room. The most serious injuries go ahead whatever the queue looks like, and only then does it matter how likely or how easy to spot the others are. A PFMEA sorts mistakes the same way.',
+        ],
+        ask: ['r2'],
+      },
+        {
+        id: 'order',
+        title: 'Order of preference',
+        teach: [
+          'Detection is scored backwards: 10 means nothing will find it; low numbers mean a proven automatic check that stops the product. A visual check by people scores high; a validated sensor with an interlock scores low. Prevention, which removes the cause, lowers the occurrence score instead.\n\nThe order of preference: make the mistake impossible; detect it at the station and stop; detect it later; inspect last.',
+        ],
+        why: [
+          'Each later stage lets the defect travel further and cost more, while removing the cause stops it for good. So the order runs from impossible, via stopped at the station, to found later, to inspected at the end.',
+        ],
+        simpler: [
+          'Think of flood defences. The best protection keeps the river out with a high dyke, next comes a pump that removes the water straight away, and sandbags stacked when the water is already in the street are the weakest defence.',
+        ],
+        pictures: [
+          {
+            id: 'eng.lines.detection.order',
+            alt: 'The order of preference: make it impossible, detect at the station and stop, detect later, inspect last.',
+          },
+        ],
+        ask: ['r4', 'c0'],
+      },
+        {
+        id: 'escapes',
+        title: 'Escapes and the red rabbit',
+        teach: [
+          'Measure the result in escapes: defects that reach the customer, in ppm. Escapes = defects made × share missed. 1,000 ppm made with 99.9% caught gives 1 ppm out; with 85% caught by eye, 150 ppm.\n\nA check only counts while it still works. A red rabbit is a known bad reference part, often painted red, run through the check at the start of every shift. If the check accepts it, the check has failed.',
+        ],
+        why: [
+          'Escapes grow with what is made and with what a check misses, so an automatic check beats an eye check. A check can stop working unnoticed, so it has to be proven again each shift.',
+        ],
+        simpler: [
+          'Think of a fire drill. Nobody assumes the alarm works because it worked before, so at set moments the test button is pressed and somebody listens for the bell. A red rabbit is that test button for a check.',
+        ],
+        ask: ['r0', 'r3', 'c1'],
+      },
+        {
+        id: 'reaction',
+        title: 'The reaction plan',
+        teach: [
+          'Then the reaction plan starts: stop, repair the check and verify it again, and contain everything made since the last successful check, because none of it was really checked. IATF 16949, the automotive quality standard, requires such a plan for error-proofing devices.\n\nQuestions for a quality engineer: “Which failure modes have poka-yoke? When were they last verified, with what result? How often are they bypassed?”',
+        ],
+        why: [
+          'When a check is found broken, everything made since it was last proven was made unchecked. The plan therefore stops production, repairs the check, proves it again and sets aside what was made meanwhile.',
+        ],
+        simpler: [
+          'Think of a food recall. When a factory finds the oven thermometer was wrong, all batches since the thermometer was still known to be right are pulled from the shelves, even if most were fine. The recall is as big as the stretch without proof.',
+        ],
+        pictures: [
+          {
+            id: 'eng.lines.detection.reaction',
+            alt: 'The reaction plan: stop, repair and verify the check again, contain everything since the last good check.',
+          },
+        ],
+        ask: ['r1'],
+      },
+        {
+        id: 'rabbit',
+        title: 'A red rabbit fails',
+        example: {
+          kind: 'faded',
+          text: 'A press-fit station checks with force-displacement monitoring that a bearing is fully seated. A red rabbit, a part with a missing bearing, is run at the start of each 8-hour shift. The line makes 60 parts per hour.\n\nAt the 14:00 check the station accepts the red rabbit. The 06:00 check was fine.\n\nStep 1: every part since 06:00 is suspect: that is 480 parts.',
+          ask: 'What do you do with those parts, and with the check?',
+          reveal: 'Quarantine the 480 parts, including any in the warehouse or on the way to the customer, and check them another way, for example by measuring the press-in depth. Repair the monitoring, run the red rabbit again and release the station only when it is rejected. Then find out why it failed.\n\nFor a safety-critical feature, ask whether once per shift is often enough: the check interval is also the size of every recall.',
+        },
+        ask: ['r5'],
+      },
+      ],
       said: 'What quality engineers say: “Did the red rabbit run this morning?” If nobody knows, the poka-yoke may not be checking anything.',
       recall: [
         {
-          q: 'A process makes 2,000 defective parts per million. An automatic check catches 99.5% of them. How many reach the customer, in ppm?',
-          number: 10,
-          tolerance: 0.5,
-          unit: 'ppm',
-          why: '0.5% is missed: 2,000 × 0.005 = 10 ppm.',
+          q: 'Escapes are the defects that reach the customer. What do they depend on?',
+          options: [
+            'The number of inspectors looking at the product',
+            'The defects made and the share a check misses',
+            'The severity score of the failure mode',
+            'The number of poka-yokes on the line',
+          ],
+          answer: 'The defects made and the share a check misses',
+          why: 'Escapes are the defects made times the share that is missed: a better check shrinks the second number.',
         },
         {
-          q: 'A check is verified at the start of every 8-hour shift and the line makes 45 parts per hour. One verification fails. How many parts are suspect at most?',
-          number: 360,
-          tolerance: 1,
-          unit: 'parts',
-          why: 'Everything since the last good check: 8 × 45 = 360 parts.',
+          q: 'A check fails its red rabbit test at the end of a shift. What does the reaction plan say about the parts made since the last good check?',
+          options: [
+            'They are released, since earlier checks were good',
+            'They are rejected as soon as the customer complains',
+            'They go to the warehouse with an extra check stamp',
+            'They are suspect, set aside and checked another way',
+          ],
+          answer: 'They are suspect, set aside and checked another way',
+          why: 'Everything since the last good check was not really checked, so it is set aside and judged again.',
         },
         {
-          q: 'In the AIAG-VDA PFMEA, what replaced the RPN?',
-          options: ['Action priority', 'Cpk', 'OEE', 'Takt'],
+          q: 'In the AIAG-VDA PFMEA of 2019, which table replaced the old risk priority number?',
+          options: ['Cpk', 'OEE', 'Action priority', 'Takt'],
           answer: 'Action priority',
           why: 'A table of severity, occurrence and detection gives high, medium or low priority, with severity weighted most.',
         },
         {
-          q: 'What is a red rabbit?',
+          q: 'Which part is run through a check at the start of every shift to prove it still rejects defects?',
           options: [
-            'A known bad part used to prove a check still rejects',
-            'A robot that runs too fast',
-            'A part made during ramp-up',
-            'A defect found by the customer',
+            'A red rabbit, a known bad reference part',
+            'A reference part that is known to be good',
+            'A part made during the ramp-up of the line',
+            'A defect found by the customer after delivery',
           ],
-          answer: 'A known bad part used to prove a check still rejects',
+          answer: 'A red rabbit, a known bad reference part',
           why: 'It is run through the check every shift; if it passes, the check has failed.',
+        },
+        {
+          q: 'A failure mode scores 10 for detection. What does that mean?',
+          options: [
+            'A validated sensor with an interlock stops the product',
+            'The failure mode is very rare',
+            'Nothing in the process will find it before the customer does',
+            'The failure mode gets the lowest priority in the table',
+          ],
+          answer: 'Nothing in the process will find it before the customer does',
+          why: 'Detection is scored backwards: 10 means nothing will find it, 1 a proven automatic check.',
+        },
+        {
+          q: 'Which failure modes need prevention or automatic detection even when they are rare?',
+          options: [
+            'Those with a low occurrence score',
+            'Those with a safety or legal effect',
+            'Those that cost little to inspect',
+            'Those that the supplier reports',
+          ],
+          answer: 'Those with a safety or legal effect',
+          why: 'Severity comes first: a safety or legal failure needs prevention or automatic detection, however rare.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the order of preference for controlling errors from strong to weak.',
+          kind: 'order',
+          items: ['Make the mistake impossible', 'Detect it at the station and stop', 'Detect it later in the process', 'Inspect at the end'],
+          why: 'Removing the cause is strongest, stopping at once comes next, finding it later is weaker and inspection at the end is the weakest.',
+        },
+        {
+          q: 'Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Detection score 10', 'Nothing in the process will find the error'],
+            ['Prevention', 'Lowers the occurrence score'],
+            ['Red rabbit', 'A known bad part run through the check every shift'],
+            ['Escapes', 'Defects made times the share the check misses'],
+          ],
+          why: 'Score 10 is the worst detection case, prevention cuts the chance, the red rabbit guards the check, and escapes measure the result.',
         },
       ],
       situation: {
@@ -1973,30 +2422,6 @@ export default {
           def: 'What to do when a check fails: stop, repair, verify, and contain everything since the last good check.',
         },
       ],
-      pictures: [
-        {
-          id: 'eng.lines.detection.order',
-          after: 1,
-          alt: 'The order of preference: make it impossible, detect at the station and stop, detect later, inspect last.',
-        },
-        {
-          id: 'eng.lines.detection.reaction',
-          after: 3,
-          alt: 'The reaction plan: stop, repair and verify the check again, contain everything since the last good check.',
-        },
-      ],
-      teach: [
-        'A plant has dozens of possible mistakes and money for a few poka-yokes. The PFMEA, the process failure mode and effects analysis, decides where. Each failure mode, a way the step can go wrong, is scored 1 to 10 for severity, occurrence and detection. Since the AIAG-VDA handbook of 2019, an action priority table (high, medium, low) replaces the old product of the three, the RPN (risk priority number).\n\nSeverity comes first: a safety or legal failure needs prevention or automatic detection, however rare it is.',
-        'Detection is scored backwards: 10 means nothing will find it; low numbers mean a proven automatic check that stops the product. A visual check by people scores high; a validated sensor with an interlock scores low. Prevention, which removes the cause, lowers the occurrence score instead.\n\nThe order of preference: make the mistake impossible; detect it at the station and stop; detect it later; inspect last.',
-        'Measure the result in escapes: defects that reach the customer, in ppm. Escapes = defects made × share missed. 1,000 ppm made with 99.9% caught gives 1 ppm out; with 85% caught by eye, 150 ppm.\n\nA check only counts while it still works. A red rabbit is a known bad reference part, often painted red, run through the check at the start of every shift. If the check accepts it, the check has failed.',
-        'Then the reaction plan starts: stop, repair the check and verify it again, and contain everything made since the last successful check, because none of it was really checked. IATF 16949, the automotive quality standard, requires such a plan for error-proofing devices.\n\nQuestions for a quality engineer: “Which failure modes have poka-yoke? When were they last verified, with what result? How often are they bypassed?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A press-fit station checks with force-displacement monitoring that a bearing is fully seated. A red rabbit, a part with a missing bearing, is run at the start of each 8-hour shift. The line makes 60 parts per hour.\n\nAt the 14:00 check the station accepts the red rabbit. The 06:00 check was fine.\n\nStep 1: every part since 06:00 is suspect: 8 hours × 60 = 480 parts.',
-        ask: 'What do you do with those parts, and with the check?',
-        reveal: 'Quarantine the 480 parts, including any in the warehouse or on the way to the customer, and check them another way, for example by measuring the press-in depth. Repair the monitoring, run the red rabbit again and release the station only when it is rejected. Then find out why it failed.\n\nFor a safety-critical feature, ask whether once per shift is often enough: the check interval is also the size of every recall.',
-      },
     },
     {
       id: 'eng.lines.variants',

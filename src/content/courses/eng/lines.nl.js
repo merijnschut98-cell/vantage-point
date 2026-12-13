@@ -1609,31 +1609,98 @@ export default {
         {
           q: 'Een ervaren operator monteert bij één op de paar duizend producten de verkeerde beugel. Wat is de meest waarschijnlijke oorzaak?',
           options: [
-            'Het kan hem niks schelen',
+            'Het maakt de operator niets uit welke beugel het is',
             'Twee beugels lijken bijna hetzelfde en liggen naast elkaar',
-            'Hij heeft elke week training nodig',
-            'De lijn loopt te langzaam',
+            'De operator heeft wekelijks training op de beugels nodig',
+            'De lijn loopt te langzaam voor de beugels',
           ],
           answer: 'Twee beugels lijken bijna hetzelfde en liggen naast elkaar',
           why: 'De meeste vergissingen komen uit de situatie: onderdelen die op elkaar lijken, onderbrekingen, onduidelijke signalen. Niet uit onverschilligheid.',
         },
       ],
+      parts: [
+        {
+        id: 'why',
+        title: 'Waarom vergissingen gebeuren',
+        teach: [
+          'Iedereen vergist zich: je vergeet een stap na een onderbreking, pakt het onderdeel dat er bijna hetzelfde uitziet, leest een getal verkeerd, monteert iets ondersteboven. Op een lijn die een handeling honderden keren per dag herhaalt, levert zelfs een heel kleine kans per product elke week foute producten op, geteld in ppm (parts per million, per miljoen stuks).\n\nDe vraag is dus niet “wie heeft het gedaan?” maar “hoe kon het gebeuren?”. Mensen de schuld geven zorgt dat ze fouten verstoppen; het proces aanpassen haalt ze weg.',
+        ],
+        why: [
+          'Een kleine kans per product wordt bij honderden herhalingen per dag een gestage stroom fouten. Omdat de oorzaak meestal in de situatie zit, helpt het proces verbeteren meer dan mensen de schuld geven.',
+        ],
+        simpler: [
+          'Denk aan het volgen van breipatronen. Na onderbrekingen raak je de plek kwijt en laat je steken vallen, hoe handig je ook bent. Patronen met afgevinkte rijen voorkomen die slip beter dan jezelf opdragen om op te letten.',
+        ],
+        film: true,
+        ask: ['r0', 'r3'],
+      },
+        {
+        id: 'shingo',
+        title: 'Vergissing en defect',
+        teach: [
+          'Shigeo Shingo, de Japanse engineer die met Toyota aan zijn productiesysteem werkte, maakte onderscheid tussen de vergissing en het defect. Een vergissing is de menselijke handeling: de verkeerde beugel pakken. Een defect is het foute product dat eruit komt. Vergissingen gebeuren; defecten hoeven niet, als je de vergissing vangt voordat het product doorgaat.\n\nZijn antwoord was poka-yoke, Japans voor het vermijden van onbedoelde fouten: simpele middelen die een vergissing onmogelijk maken of meteen vangen.',
+        ],
+        why: [
+          'Een vergissing is een handeling en een defect het resultaat, dus ze kunnen in de tijd uit elkaar liggen. Wordt de vergissing gevangen voordat het product doorgaat, dan ontstaat er nooit een defect.',
+        ],
+        simpler: [
+          'Denk aan tikfouten in manuscripten. Zolang de tekst nog bij de redacteur ligt, herstel je de fout met potlood. Na het drukken staat dezelfde fout als defect in alle exemplaren.',
+        ],
+        ask: ['r1', 'c0'],
+      },
+        {
+        id: 'strength',
+        title: 'Waarschuwen of stoppen',
+        teach: [
+          'Poka-yoke heeft twee sterktes. Een waarschuwing meldt de vergissing met een lampje of een zoemer, en de operator moet reageren. Een stop zet het proces stil: de pers gaat niet dicht, de pallet gaat niet door.\n\nEen stop is sterker, want een waarschuwing mis je in een lawaaiige hal of negeer je na het honderdste vals alarm. Gebruik een waarschuwing alleen waar een stop niet kan of de gevolgen klein zijn.',
+        ],
+        why: [
+          'Een waarschuwing hangt af van iemand die het merkt en handelt, wat faalt bij lawaai of na veel valse alarmen. Een stop hangt van niemand af, dus de vergissing haalt de volgende stap niet.',
+        ],
+        simpler: [
+          'Denk aan rookmelders en sprinklers. De melder helpt alleen als iemand het signaal hoort en ingrijpt, terwijl de sprinkler uit zichzelf aanspringt en de schade beperkt. Stops in het proces werken als de sprinkler.',
+        ],
+        ask: ['r2', 'c1'],
+      },
+        {
+        id: 'see',
+        title: 'Poka-yoke in de praktijk',
+        teach: [
+          'Als je het eenmaal kent, zie je poka-yoke overal. Een stekker die maar op één manier past. Een onderdeel met een nok en een houder met een passende pen. Pick-to-light: bij de goede bak gaat een lampje branden, en een sensor checkt of de hand van de operator in die bak ging.\n\nThuis: een auto die alleen start als je de rem intrapt, of een dieselpistool dat te breed is voor de vulopening van een benzineauto.',
+        ],
+        why: [
+          'Een voorziening in het onderdeel of het station neemt de kans op een fout weg, zodat het resultaat niet meer van aandacht afhangt. Dezelfde vormen komen terug in alledaagse voorwerpen die verkeerd gebruik tegengaan.',
+        ],
+        simpler: [
+          'Denk aan geheugenkaartjes met afgeschuinde hoek. Ze passen alleen in de juiste richting in het slot, dus borden of training hoeven niet. De vorm doet de controle.',
+        ],
+        example: {
+          kind: 'worked',
+          text: 'Een lijn bouwt twee versies van een kachel: één met een beugel van 6 mm, één met een beugel van 8 mm. De beugels lijken op elkaar en liggen in bakken naast elkaar. Ongeveer 1 op de 5.000 kachels krijgt de verkeerde: 1.000.000 / 5.000 = 200 ppm.\n\nOptie 1, een waarschuwing: een bord boven de bakken. Beter dan niks, maar mensen lezen borden na een tijdje niet meer.\n\nOptie 2, pick-to-light met een stop: het systeem weet welke versie eraan komt, laat de goede bak oplichten, checkt of de hand daarin ging, en houdt de pallet anders tegen. Optie 2 pakt de oorzaak aan: de verwarring tussen twee onderdelen die op elkaar lijken.',
+        },
+        ask: ['r4'],
+      },
+      ],
       said: 'Wat engineers zeggen: “Niet opnieuw trainen, poka-yoke het. Als het fout kán gaan, gaat het vroeg of laat fout.”',
       recall: [
         {
-          q: 'Eén op de 2.500 producten verlaat de lijn met een onderdeel dat ondersteboven zit. Hoeveel is dat in ppm (per miljoen stuks)?',
-          number: 400,
-          tolerance: 1,
-          unit: 'ppm',
-          why: '1.000.000 / 2.500 = 400 ppm.',
+          q: 'Waarom telt een kleine kans op een vergissing toch mee op een lijn die steeds hetzelfde doet?',
+          options: [
+            'Operators worden slordiger naarmate de dienst vordert',
+            'Kleine fouten zijn onzichtbaar voor inspecteurs',
+            'De kans op een vergissing groeit bij iedere herhaling',
+            'Honderden herhalingen per dag tellen op tot wekelijks foute producten',
+          ],
+          answer: 'Honderden herhalingen per dag tellen op tot wekelijks foute producten',
+          why: 'Een kleine kans per product wordt bij honderden herhalingen per dag een stroom foute producten, geteld in ppm.',
         },
         {
           q: 'Wat is het verschil tussen een vergissing en een defect?',
           options: [
             'Een vergissing is de menselijke handeling; een defect is het foute product dat eruit komt',
-            'Ze betekenen hetzelfde',
-            'Een defect komt altijd door een machine',
-            'Een vergissing vindt alleen de klant',
+            'Ze betekenen hetzelfde in een fabriek',
+            'Een defect komt van een machine, een vergissing van een persoon',
+            'Een vergissing vindt de klant, een defect de operator',
           ],
           answer: 'Een vergissing is de menselijke handeling; een defect is het foute product dat eruit komt',
           why: 'Het punt van Shingo: vang de vergissing voordat hij een defect wordt.',
@@ -1644,16 +1711,53 @@ export default {
             'Een bord boven de bak',
             'Een zoemer als het verkeerde onderdeel wordt gepakt',
             'Een pers die pas dichtgaat als het onderdeel goed ligt',
-            'Een opmerking in de werkinstructie',
+            'Een opmerking over de pers in de werkinstructie',
           ],
           answer: 'Een pers die pas dichtgaat als het onderdeel goed ligt',
           why: 'Die zet het proces stil; de andere waarschuwen of informeren alleen.',
         },
         {
           q: 'Een operator heeft het verkeerde onderdeel gemonteerd. Wat is de beste eerste vraag?',
-          options: ['Wie heeft het gedaan?', 'Hoe kon deze vergissing hier gebeuren?', 'Hoe straffen we dit?', 'Kunnen we er een controleur bij zetten?'],
+          options: ['Wie heeft het gedaan?', 'Hoe kon deze vergissing hier gebeuren?', 'Hoe straffen we dit?', 'Kunnen we een controleur bij de pers zetten?'],
           answer: 'Hoe kon deze vergissing hier gebeuren?',
           why: 'De oorzaak zit meestal in het proces, en daar zit dus ook de oplossing.',
+        },
+        {
+          q: 'Een zoemer klinkt als het verkeerde onderdeel wordt gepakt, maar de pers gaat toch dicht. Wat is de zwakte?',
+          options: [
+            'De zoemer maakt de pers langzamer',
+            'De zoemer vraagt een tweede operator op de lijn',
+            'In een lawaaiige hal of na veel valse alarmen mis je de waarschuwing',
+            'De pers sluit te snel voor een zoemer',
+          ],
+          answer: 'In een lawaaiige hal of na veel valse alarmen mis je de waarschuwing',
+          why: 'Een waarschuwing hangt af van iemand die het merkt; een stop laat de vergissing de volgende stap niet bereiken.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan de omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Vergissing', 'De menselijke handeling die misgaat'],
+            ['Defect', 'Het foute product dat eruit komt'],
+            ['Poka-yoke', 'Voorziening die een vergissing onmogelijk maakt of direct vangt'],
+            ['ppm', 'Foute producten per miljoen gemaakte producten'],
+          ],
+          why: 'De vergissing is de handeling, het defect het gevolg. Poka-yoke voorkomt de stap tussen die twee, en ppm meet hoeveel defecten er gemaakt worden.',
+        },
+        {
+          q: 'Welke van deze maken een vergissing onmogelijk of zetten het proces stil? Kies alles wat past.',
+          kind: 'all',
+          options: [
+            'Een bord boven de bak',
+            'Een stekker die op één manier past',
+            'Een zoemer als het verkeerde onderdeel wordt gepakt',
+            'Een houder met een kerf en een passende pen',
+            'Een pallet die na een verkeerde greep niet doorgaat',
+          ],
+          answers: ['Een stekker die op één manier past', 'Een houder met een kerf en een passende pen', 'Een pallet die na een verkeerde greep niet doorgaat'],
+          why: 'Stekker, kerf met pen en een pallet die blijft staan werken fysiek. Bord en zoemer waarschuwen alleen en kunnen gemist worden.',
         },
       ],
       situation: {
@@ -1689,16 +1793,6 @@ export default {
           def: 'Parts per million: hoeveel producten op een miljoen fout zijn.',
         },
       ],
-      teach: [
-        'Iedereen vergist zich: je vergeet een stap na een onderbreking, pakt het onderdeel dat er bijna hetzelfde uitziet, leest een getal verkeerd, monteert iets ondersteboven. Op een lijn die een handeling honderden keren per dag herhaalt, levert zelfs een heel kleine kans per product elke week foute producten op, geteld in ppm (parts per million, per miljoen stuks).\n\nDe vraag is dus niet “wie heeft het gedaan?” maar “hoe kon het gebeuren?”. Mensen de schuld geven zorgt dat ze fouten verstoppen; het proces aanpassen haalt ze weg.',
-        'Shigeo Shingo, de Japanse engineer die met Toyota aan zijn productiesysteem werkte, maakte onderscheid tussen de vergissing en het defect. Een vergissing is de menselijke handeling: de verkeerde beugel pakken. Een defect is het foute product dat eruit komt. Vergissingen gebeuren; defecten hoeven niet, als je de vergissing vangt voordat het product doorgaat.\n\nZijn antwoord was poka-yoke, Japans voor het vermijden van onbedoelde fouten: simpele middelen die een vergissing onmogelijk maken of meteen vangen.',
-        'Poka-yoke heeft twee sterktes. Een waarschuwing meldt de vergissing met een lampje of een zoemer, en de operator moet reageren. Een stop zet het proces stil: de pers gaat niet dicht, de pallet gaat niet door.\n\nEen stop is sterker, want een waarschuwing mis je in een lawaaiige hal of negeer je na het honderdste vals alarm. Gebruik een waarschuwing alleen waar een stop niet kan of de gevolgen klein zijn.',
-        'Als je het eenmaal kent, zie je poka-yoke overal. Een stekker die maar op één manier past. Een onderdeel met een nok en een houder met een passende pen. Pick-to-light: bij de goede bak gaat een lampje branden, en een sensor checkt of de hand van de operator in die bak ging.\n\nThuis: een auto die alleen start als je de rem intrapt, of een dieselpistool dat te breed is voor de vulopening van een benzineauto.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Een lijn bouwt twee versies van een kachel: één met een beugel van 6 mm, één met een beugel van 8 mm. De beugels lijken op elkaar en liggen in bakken naast elkaar. Ongeveer 1 op de 5.000 kachels krijgt de verkeerde: 1.000.000 / 5.000 = 200 ppm.\n\nOptie 1, een waarschuwing: een bord boven de bakken. Beter dan niks, maar mensen lezen borden na een tijdje niet meer.\n\nOptie 2, pick-to-light met een stop: het systeem weet welke versie eraan komt, laat de goede bak oplichten, checkt of de hand daarin ging, en houdt de pallet anders tegen. Optie 2 pakt de oorzaak aan: de verwarring tussen twee onderdelen die op elkaar lijken.',
-      },
     },
     {
       id: 'eng.lines.pokayoke',
@@ -1709,19 +1803,96 @@ export default {
       pre: [
         {
           q: 'Ervaren controleurs kijken met het blote oog of er een clip ontbreekt. Welk deel van de foute producten vangen ze meestal?',
-          options: ['Vrijwel 100%', 'Minder dan 10%', 'Zo’n 80 tot 90%', 'Precies 50%'],
+          options: ['Vrijwel 100%', 'Minder dan 10%', 'Zo’n 80 tot 90%', 'Ongeveer 50%'],
           answer: 'Zo’n 80 tot 90%',
           why: 'Visuele inspectie mist een flink deel van de fouten, vooral zeldzame fouten in eentonig werk.',
         },
       ],
+      parts: [
+        {
+        id: 'levels',
+        title: 'Voorkomen, detecteren, inspecteren',
+        teach: [
+          'Foutvrij maken, in het Japans poka-yoke, kent twee niveaus. Voorkomen maakt de fout onmogelijk: een mal (een houder die het onderdeel op zijn plek zet) met een pen, zodat het er maar op één manier in past, of een connector (stekker) die maar op één manier in de bus gaat. Detecteren ziet de fout meteen en stopt het proces: een sensor ziet dat de clip ontbreekt en blokkeert de volgende stap.\n\nVoorkomen gaat boven detecteren; detecteren boven controleren aan het eind.',
+        ],
+        why: [
+          'Voorkomen haalt de oorzaak weg, detecteren reageert op de fout en eindcontrole reageert het laatst. Hoe eerder de stap, hoe minder werk en kosten de fout veroorzaakt.',
+        ],
+        simpler: [
+          'Denk aan traphekjes. Hekjes die peuters niet open krijgen voorkomen de val, terwijl bellen die rinkelen als het kind al op de trap staat alleen detecteren. Blauwe plekken achteraf tellen is de zwakste bescherming.',
+        ],
+        film: true,
+        ask: ['r1'],
+      },
+        {
+        id: 'sensors',
+        title: 'Veelgebruikte sensoren',
+        teach: [
+          'Veelgebruikte sensoren: een inductieve sensor ziet metaal op een paar millimeter zonder het aan te raken; een foto-elektrische sensor stuurt een lichtstraal en merkt het als iets die onderbreekt; een visioncamera controleert aanwezigheid, positie, kleur of een etiket.\n\nEen momentgestuurde schroefmachine controleert elke schroef: het aanhaalmoment (de draaikracht) en de hoek die hij draaide. Ze sturen allemaal een signaal naar de PLC, de kleine industriële computer die de machine aanstuurt.',
+        ],
+        why: [
+          'Elke sensor leest een andere fysieke eigenschap, dus de juiste hangt af van wat goed en fout onderscheidt. Ze leveren alleen een signaal; de PLC beslist wat ermee gebeurt.',
+        ],
+        simpler: [
+          'Denk aan slimme horloges met sensoren voor hartslag, stappen en licht. Elke sensor leest andere eigenschappen van de pols en geeft signalen door aan de computer binnenin. De computer, niet de sensor, beslist wat er met de waarden gebeurt.',
+        ],
+        ask: ['r4', 'c0'],
+      },
+        {
+        id: 'interlock',
+        title: 'De interlock',
+        teach: [
+          'De interlock maakt het af: een regel in de PLC die de volgende stap pas toelaat als alle checks OK zijn. De pers gaat pas omlaag als beide productsensoren het bevestigen; de pallet gaat pas door als alle zes schroeven OK zijn.\n\nZonder interlock is een sensor gewoon een lampje dat mensen leren negeren.',
+        ],
+        why: [
+          'Een signaal dat niemand hoeft te volgen is alleen informatie. Een interlock laat de volgende stap echt wachten op de controles, dus een gemist signaal glipt er niet doorheen.',
+        ],
+        simpler: [
+          'Denk aan wasmachines met dekselvergrendeling. De trommel start pas als het deksel dicht is en de grendel dat meldt. Waarschuwingslampjes vragen alleen om het deksel te sluiten, de vergrendeling dwingt het af.',
+        ],
+        ask: ['r2'],
+      },
+        {
+        id: 'inspect',
+        title: 'Waarom niet gewoon inspecteren',
+        teach: [
+          'Waarom niet gewoon controleren? Mensen die met het oog keuren, vangen meestal 80 tot 90% van de fouten, minder bij zeldzame fouten in saai werk. Een proces dat 400 ppm fout maakt (400 per miljoen stuks), waarvan je 85% vangt, stuurt nog steeds 60 ppm naar de klant.\n\nKijk op de vloer naar een weggebogen sensorhouder, tape over een sensor of een overbruggingssleutel (een sleutelschakelaar die de check uitzet) op het paneel: tekenen dat een check wordt ontweken.',
+        ],
+        why: [
+          'Mensen die naar repetitief werk kijken verliezen aandacht, dus zeldzame defecten glippen in een echt deel van de gevallen langs. Wat de controle mist, groeit mee met hoeveel defecten er gemaakt werden.',
+        ],
+        simpler: [
+          'Denk aan zoek-de-verschillen-puzzels. Zelfs met alle tijd blijven kleine veranderingen in grote plaatjes makkelijk te missen, en moe kijken mist meer. Producten met het oog bekijken is dezelfde zoektocht, uur na uur.',
+        ],
+        ask: ['r0', 'c1'],
+      },
+        {
+        id: 'false',
+        title: 'Valse afkeur',
+        teach: [
+          'Let op valse afkeur: goede producten die een check afkeurt. Een camera die 3% goede producten afkeurt, maakt operators boos, en al snel vindt iemand de overbruggingssleutel.\n\nEngineers discussiëren over hoe streng je een check afstelt: te ruim laat fouten door, te streng geeft valse afkeur. Vraag hoe vaak elke check wordt overbrugd en hoe vaak hij vals alarm geeft; dan weet je of hij echt werkt.',
+        ],
+        why: [
+          'Een controle die goede producten afkeurt kost vertrouwen, en wie vertrouwen verliest zoekt een omweg. Het venster instellen betekent afwegen tussen gemiste defecten en valse alarmen.',
+        ],
+        simpler: [
+          'Denk aan scanners bij festivalingangen die piepen bij riemgespen. De rij groeit, personeel en bezoekers raken geïrriteerd en de gevoeligheid moet beter ingesteld worden, zodat gespen erdoor komen en messen niet.',
+        ],
+        example: {
+          kind: 'worked',
+          text: 'Op één station draaien operators 8 schroeven in een behuizing (de buitenkast van het product), met een gewone handschroevendraaier. Ongeveer 1 op de 2.000 behuizingen gaat de deur uit met een ontbrekende schroef. De eindcontrole vangt zo’n 85% daarvan.\n\nDe klant heeft dit kwartaal drie keer geklaagd, en de kwaliteitsmanager wil een tweede controleur erbij.\n\nEen tweede controleur vangt een deel van wat de eerste mist, maar nog steeds niet alles, en kost elke dienst geld.\n\nGa naar de bron: een momentgestuurde schroefmachine die de schroeven telt en moment en hoek controleert, met een interlock in de PLC, zodat de behuizing pas doorgaat als alle 8 schroeven OK zijn. Laat de schroefvolgorde op een scherm zien, zodat de operator ziet welke schroef de volgende is. Volg daarna de eerste weken het overbruggen en de valse alarmen.',
+        },
+        ask: ['r3'],
+      },
+      ],
       said: 'Wat engineers zeggen: “Zet er geen controleur bij, interlock het. Geen acht keer OK, dan gaat hij niet door.” Interlocken betekent: de machine laat het product pas los als de check OK is.',
       recall: [
         {
-          q: 'Een proces maakt 400 foute producten per miljoen (ppm). De controle vangt er 85% van. Hoeveel foute producten per miljoen komen bij de klant?',
+          q: 'Een proces maakt 600 foute producten per miljoen (ppm). De eindcontrole vangt er 90% van. Hoeveel foute producten per miljoen komen bij de klant?',
           number: 60,
           tolerance: 1,
           unit: 'ppm',
-          why: '15% glipt erdoor: 400 × 0,15 = 60 ppm.',
+          why: '10% glipt erdoor: 600 × 0,1 = 60 ppm.',
         },
         {
           q: 'Welke van deze is voorkomen en niet detecteren?',
@@ -1736,7 +1907,12 @@ export default {
         },
         {
           q: 'Wat zorgt ervoor dat een sensor een proces echt foutvrij maakt?',
-          options: ['Een hard alarm', 'Een rood lampje', 'Hem elke dag schoonmaken', 'Een interlock in de PLC die de volgende stap blokkeert'],
+          options: [
+            'Een hard alarm naast de pers',
+            'Een rood lampje op het machinepaneel',
+            'Hem dagelijks schoonmaken',
+            'Een interlock in de PLC die de volgende stap blokkeert',
+          ],
           answer: 'Een interlock in de PLC die de volgende stap blokkeert',
           why: 'Als de volgende stap niet geblokkeerd wordt, kun je het signaal negeren.',
         },
@@ -1745,6 +1921,43 @@ export default {
           options: ['De kwaliteit gaat omhoog', 'Operators gaan hem overbruggen', 'De lijn gaat sneller', 'Klanten klagen minder'],
           answer: 'Operators gaan hem overbruggen',
           why: 'Vals alarm sloopt het vertrouwen, en mensen zoeken een weg om de check heen.',
+        },
+        {
+          q: 'Wat doen de sensoren in het station met wat ze zien?',
+          options: [
+            'Ze stoppen de machine zelf zonder besturing',
+            'Ze sturen een signaal naar de PLC, die beslist wat er daarna gebeurt',
+            'Ze bewaren de gegevens tot het eind van de dienst',
+            'Ze passen de schroefvolgorde op het scherm aan',
+          ],
+          answer: 'Ze sturen een signaal naar de PLC, die beslist wat er daarna gebeurt',
+          why: 'Een sensor levert alleen een signaal; de PLC beslist wat ermee gebeurt, bijvoorbeeld de volgende stap blokkeren.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan de omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Mal', 'Houder die het onderdeel op één manier laat passen'],
+            ['Inductieve sensor', 'Ziet metaal zonder aan te raken'],
+            ['Foto-elektrische sensor', 'Merkt wanneer een lichtstraal wordt onderbroken'],
+            ['Interlock', 'PLC-regel die de volgende stap blokkeert tot de checks goed zijn'],
+          ],
+          why: 'Een mal voorkomt, de sensoren detecteren en de interlock zorgt dat een detectie ook echt iets afdwingt.',
+        },
+        {
+          q: 'Welke dingen op de vloer wijzen erop dat een check wordt ontweken? Kies alles wat past.',
+          kind: 'all',
+          options: [
+            'Een scherm dat de schroefvolgorde laat zien',
+            'Een sensorhouder die van het product af is gebogen',
+            'Tape over een sensor',
+            'Een sleutelschakelaar met bypass op het paneel',
+            'Een net schoongemaakte sensor',
+          ],
+          answers: ['Een sensorhouder die van het product af is gebogen', 'Tape over een sensor', 'Een sleutelschakelaar met bypass op het paneel'],
+          why: 'Een verbogen houder, tape en een bypass-sleutel zijn de bekende tekenen. Een scherm of schone sensor hoort bij een check die wordt gebruikt.',
         },
       ],
       situation: {
@@ -1784,17 +1997,6 @@ export default {
           def: 'Een goed product dat door een check wordt afgekeurd.',
         },
       ],
-      teach: [
-        'Foutvrij maken, in het Japans poka-yoke, kent twee niveaus. Voorkomen maakt de fout onmogelijk: een mal (een houder die het onderdeel op zijn plek zet) met een pen, zodat het er maar op één manier in past, of een connector (stekker) die maar op één manier in de bus gaat. Detecteren ziet de fout meteen en stopt het proces: een sensor ziet dat de clip ontbreekt en blokkeert de volgende stap.\n\nVoorkomen gaat boven detecteren; detecteren boven controleren aan het eind.',
-        'Veelgebruikte sensoren: een inductieve sensor ziet metaal op een paar millimeter zonder het aan te raken; een foto-elektrische sensor stuurt een lichtstraal en merkt het als iets die onderbreekt; een visioncamera controleert aanwezigheid, positie, kleur of een etiket.\n\nEen momentgestuurde schroefmachine controleert elke schroef: het aanhaalmoment (de draaikracht) en de hoek die hij draaide. Ze sturen allemaal een signaal naar de PLC, de kleine industriële computer die de machine aanstuurt.',
-        'De interlock maakt het af: een regel in de PLC die de volgende stap pas toelaat als alle checks OK zijn. De pers gaat pas omlaag als beide productsensoren het bevestigen; de pallet gaat pas door als alle zes schroeven OK zijn.\n\nZonder interlock is een sensor gewoon een lampje dat mensen leren negeren.',
-        'Waarom niet gewoon controleren? Mensen die met het oog keuren, vangen meestal 80 tot 90% van de fouten, minder bij zeldzame fouten in saai werk. Een proces dat 400 ppm fout maakt (400 per miljoen stuks), waarvan je 85% vangt, stuurt nog steeds 60 ppm naar de klant.\n\nKijk op de vloer naar een weggebogen sensorhouder, tape over een sensor of een overbruggingssleutel (een sleutelschakelaar die de check uitzet) op het paneel: tekenen dat een check wordt ontweken.',
-        'Let op valse afkeur: goede producten die een check afkeurt. Een camera die 3% goede producten afkeurt, maakt operators boos, en al snel vindt iemand de overbruggingssleutel.\n\nEngineers discussiëren over hoe streng je een check afstelt: te ruim laat fouten door, te streng geeft valse afkeur. Vraag hoe vaak elke check wordt overbrugd en hoe vaak hij vals alarm geeft; dan weet je of hij echt werkt.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Op één station draaien operators 8 schroeven in een behuizing (de buitenkast van het product), met een gewone handschroevendraaier. Ongeveer 1 op de 2.000 behuizingen gaat de deur uit met een ontbrekende schroef. De eindcontrole vangt zo’n 85% daarvan.\n\nDe klant heeft dit kwartaal drie keer geklaagd, en de kwaliteitsmanager wil een tweede controleur erbij.\n\nEen tweede controleur vangt een deel van wat de eerste mist, maar nog steeds niet alles, en kost elke dienst geld.\n\nGa naar de bron: een momentgestuurde schroefmachine die de schroeven telt en moment en hoek controleert, met een interlock in de PLC, zodat de behuizing pas doorgaat als alle 8 schroeven OK zijn. Laat de schroefvolgorde op een scherm zien, zodat de operator ziet welke schroef de volgende is. Volg daarna de eerste weken het overbruggen en de valse alarmen.',
-      },
     },
     {
       id: 'eng.lines.sensors',
@@ -1814,37 +2016,173 @@ export default {
           why: 'Een inductieve sensor ziet alleen metaal: hij ziet de stalen beugel en is blind voor de kunststof clip.',
         },
       ],
+      parts: [
+        {
+        id: 'start',
+        title: 'Begin bij het defect',
+        teach: [
+          'Begin bij het defect, niet bij de catalogus: wat is er fysiek anders aan een goed en een fout product? Metaal wel of niet, kunststof wel of niet, een hoogte, een kleur, een kracht.\n\nEen inductieve sensor ziet alleen metaal, binnen een paar millimeter; zijn opgegeven bereik geldt voor staal en is duidelijk korter bij aluminium, messing of koper. Een capacitieve sensor ziet ook kunststof, hout of vloeistof, zelfs door een kunststof wand, maar reageert ook op vocht en vuil.',
+        ],
+        why: [
+          'Wat een sensor kan zien volgt uit de natuurkunde: inductief leest metaal, capacitief leest elk materiaal dat het elektrische veld verandert. Het fysieke verschil tussen goed en fout kiest dus het type.',
+        ],
+        simpler: [
+          'Denk aan metaaldetectors op het strand. Ze piepen bij munten of ringen, maar plastic speelgoed in het zand blijft stil, hoe dichtbij je ook komt. Wat je zoekt moet iets veranderen waar de detector gevoelig voor is.',
+        ],
+        ask: ['r0', 'r1'],
+      },
+        {
+        id: 'light',
+        title: 'Licht en camera’s',
+        teach: [
+          'Een foto-elektrische sensor werkt met licht. Een eenwegsysteem (through-beam), zender en ontvanger tegenover elkaar, is meestal het betrouwbaarst. Een reflectietaster (diffuse sensor) ziet licht dat het product zelf terugkaatst; met achtergrondonderdrukking negeert hij alles voorbij een ingestelde afstand, zodat een glimmende beugel achter de clip hem niet voor de gek houdt.\n\nEen camera checkt aanwezigheid, positie, kleur en codes in één beeld, maar vraagt stabiel licht en een product op een vaste plek. De verlichting bepaalt meer dan de camera.',
+        ],
+        why: [
+          'Een lichtstraal tussen zender en ontvanger is moeilijk te misleiden, want het signaal is een zuivere aan-uit. Teruggekaatst licht en beelden hangen af van oppervlak, achtergrond en belichting, dus die vragen meer zorg.',
+        ],
+        simpler: [
+          'Denk aan tuinlampen met bewegingssensor. Ze reageren op alles wat warm is en beweegt, dus katten en inbrekers lijken op elkaar tenzij de sensor zorgvuldig is gericht en ingesteld. Sensoren die terugkaatsing lezen vragen dezelfde zorg.',
+        ],
+        pictures: [
+          {
+            id: 'eng.lines.sensors.table',
+            alt: 'Welke sensor wat ziet: inductief alleen metaal, capacitief ook kunststof, foto-elektrisch licht, camera meerdere kenmerken.',
+          },
+        ],
+        ask: ['r4'],
+      },
+        {
+        id: 'force',
+        title: 'Kracht- en momentcurves',
+        teach: [
+          'Bij persen en schroeven registreert kracht-wegbewaking de kracht over de slag en vergelijkt de curve met vensters die zijn ingesteld op goede producten. Een ontbrekend lager, een verkeerd onderdeel of een gescheurd huis geven elk een andere curve. Schroeven gebruikt aanhaalmoment en hoek op dezelfde manier.\n\nDe pers en de schroefmachine beoordelen dan de verbinding zelf, niet alleen of er een onderdeel zit.',
+        ],
+        why: [
+          'De curve over de slag bevat meer dan aanwezigheid: ze laat zien hoe de verbinding is ontstaan. Een andere fout verandert de vorm, dus de bewaking beoordeelt de verbinding zelf.',
+        ],
+        simpler: [
+          'Denk aan het kloppen op watermeloenen op de markt. Het geluid vertelt over de binnenkant, niet alleen dat er meloenen liggen. Dof en hol geluid vormen verschillende curves, zoals verschillende fouten andere krachtcurves geven.',
+        ],
+        ask: ['r2', 'c0'],
+      },
+        {
+        id: 'validate',
+        title: 'Een check valideren',
+        teach: [
+          'Een sensor is pas bewezen als hij gevalideerd is. Maak referentiedelen: goede, en één fout deel per faalwijze (failure mode: elke manier waarop het deel fout kan zijn), ook het grensgeval, zoals een clip die half is ingedrukt. Laat elk referentiedeel vaak langskomen, in verschillende standen en met de lijn in bedrijf, en leg vast dat elk fout deel wordt afgekeurd en elk goed deel goedgekeurd.\n\nPas dan gaat de check in het control plan, de lijst met controles per processtap.',
+        ],
+        why: [
+          'Een sensor die op enkele producten lijkt te werken, kan toch een faalwijze missen of in een andere positie falen. Elk fout geval vaak laten draaien is de manier om de marge te kennen.',
+        ],
+        simpler: [
+          'Denk aan het controleren van personenweegschalen met bekende gewichten. Je vertrouwt de weegschaal niet na vluchtig kijken: je legt lichte, middelzware en zware gewichten op, plus gewicht vlak bij de grens. Pas dan weet je tot waar de uitslag te vertrouwen valt.',
+        ],
+        ask: ['r3', 'c1'],
+      },
+        {
+        id: 'proof',
+        title: 'De clipcheck bewijzen',
+        pictures: [
+          {
+            id: 'eng.lines.sensors.validate',
+            alt: 'Een sensor bewijzen: referentiedelen maken, vaak laten langskomen, afkeuring vastleggen, dan het control plan in.',
+          },
+        ],
+        example: {
+          kind: 'faded',
+          text: 'Er moet een kunststof clip op een stalen beugel zitten. Het team zet een inductieve sensor op de plek van de clip. In de proef meldt hij bij elk product “aanwezig”, ook bij producten zonder clip.\n\nStap 1, waarom: de inductieve sensor ziet alleen metaal. De kunststof clip ziet hij helemaal niet; hij ziet de stalen beugel erachter, en die zit er altijd.',
+          ask: 'Welke sensor kies je, en hoe bewijs je dat hij werkt?',
+          reveal: 'Kies een sensor die de clip zelf ziet: een reflectietaster met achtergrondonderdrukking, ingesteld net vóór de beugel, of een camera als de clip ook onder de goede hoek moet zitten.\n\nValideer daarna met referentiedelen: 5 goede, 5 zonder clip en 5 met een half ingedrukte clip, elk een paar keer. Keur de check pas goed als alle 10 foute delen elke keer worden afgekeurd en de 5 goede doorgaan.',
+        },
+        ask: ['r5'],
+      },
+      ],
       said: 'Wat engineers zeggen: “Die sensor controleert de clip niet, hij controleert de beugel.” Een sensor die altijd OK zegt, is de gevaarlijkste soort.',
       recall: [
         {
-          q: 'Een inductieve sensor heeft op staal een schakelafstand van 8 mm. De datasheet geeft voor messing een correctiefactor van 0,4. Wat is zijn bereik op een messing onderdeel, in mm?',
-          number: 3.2,
-          tolerance: 0.1,
-          unit: 'mm',
-          why: '8 × 0,4 = 3,2 mm.',
+          q: 'Een inductieve sensor met een bereik opgegeven voor staal wordt verplaatst naar een aluminium onderdeel. Wat gebeurt er met de schakelafstand?',
+          options: [
+            'De afstand wordt langer, want aluminium is lichter dan staal',
+            'De afstand blijft gelijk, want aluminium is ook een metaal',
+            'De sensor schakelt over op het zien van kunststof',
+            'De afstand wordt duidelijk korter dan het opgegeven bereik voor staal',
+          ],
+          answer: 'De afstand wordt duidelijk korter dan het opgegeven bereik voor staal',
+          why: 'Het opgegeven bereik geldt voor staal; bij aluminium, messing of koper is de schakelafstand duidelijk korter.',
         },
         {
           q: 'Welke sensor kan een vloeistof zien door de wand van een kunststof fles?',
-          options: ['Een inductieve sensor', 'Een capacitieve sensor', 'Een mechanische eindschakelaar', 'Een momentsensor'],
+          options: ['Een inductieve sensor', 'Een capacitieve sensor', 'Een foto-elektrische sensor op de fles gericht', 'Een momentsensor'],
           answer: 'Een capacitieve sensor',
           why: 'Een capacitieve sensor reageert ook op niet-metalen, ook door een kunststof wand heen.',
         },
         {
-          q: 'Wat voegt kracht-wegbewaking op een pers toe ten opzichte van een aanwezigheidssensor?',
-          options: ['Hij beoordeelt de verbinding zelf aan de krachtcurve over de slag', 'Hij is goedkoper', 'Hij werkt zonder PLC', 'Hij vervangt de mal'],
+          q: 'Welk extra geeft kracht-wegbewaking op een pers ten opzichte van een aanwezigheidssensor?',
+          options: [
+            'Het is goedkoper dan een aanwezigheidssensor op de pers',
+            'Hij beoordeelt de verbinding zelf aan de krachtcurve over de slag',
+            'Het werkt zonder PLC in de besturing',
+            'Het vervangt de mal die het onderdeel positioneert',
+          ],
           answer: 'Hij beoordeelt de verbinding zelf aan de krachtcurve over de slag',
           why: 'Een verkeerd, ontbrekend of gescheurd onderdeel verandert de curve, ook als er wel een onderdeel zit.',
         },
         {
-          q: 'Met welke set referentiedelen valideer je een clipcheck goed?',
+          q: 'Met welke set referentiedelen valideer je een check op een clip goed, voordat die in het controleplan komt?',
           options: [
-            'Alleen goede delen',
+            'Goede delen met een clip, en een flink aantal ervan',
+            'Eén fout deel zonder clip, één keer door de check',
             'Goede delen, delen zonder clip en delen met een half ingedrukte clip',
-            'Eén fout deel, één keer',
-            'De eerste 100 productiedelen',
+            'De eerste 100 delen die de clipcheck passeren',
           ],
           answer: 'Goede delen, delen zonder clip en delen met een half ingedrukte clip',
           why: 'Je moet bewijzen dat elke faalwijze, ook het grensgeval, wordt afgekeurd, en dat goede delen doorgaan.',
+        },
+        {
+          q: 'Een glimmende stalen beugel zit achter een kunststof clip. Wat helpt een reflectietaster om de beugel te negeren en de clip te zien?',
+          options: [
+            'Een helderdere lamp boven de beugel',
+            'Een tweede beugel achter de eerste',
+            'Achtergrondonderdrukking, ingesteld net vóór de beugel',
+            'Een langere kabel tussen de sensor en de PLC',
+          ],
+          answer: 'Achtergrondonderdrukking, ingesteld net vóór de beugel',
+          why: 'Achtergrondonderdrukking negeert alles voorbij een ingestelde afstand, dus de beugel erachter telt niet mee.',
+        },
+        {
+          q: 'Waarom zit er in de referentiedelen ook een clip die half is ingedrukt?',
+          options: [
+            'Het maakt de test met de clip sneller',
+            'Het laat zien of de check ook het grensgeval afkeurt',
+            'Een half ingedrukte clip telt als goed deel',
+            'De sensor heeft een opwarmdeel nodig',
+          ],
+          answer: 'Het laat zien of de check ook het grensgeval afkeurt',
+          why: 'Het grensgeval is het moeilijkst te zien; alleen als dat ook wordt afgekeurd, is de check echt bewezen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke sensor of bewakingsmethode aan wat hij in een onderdeel ziet of beoordeelt.',
+          kind: 'match',
+          pairs: [
+            ['Inductieve sensor', 'Ziet metaal op enkele millimeters'],
+            ['Capacitieve sensor', 'Ziet ook kunststof, hout of vloeistof'],
+            ['Eenwegsysteem', 'Zender en ontvanger staan tegenover elkaar'],
+            ['Kracht-wegbewaking', 'Beoordeelt de verbinding aan de krachtcurve'],
+          ],
+          why: 'Elke methode leest een andere eigenschap: metaal, bijna elk materiaal, een onderbroken straal of een krachtcurve.',
+        },
+        {
+          q: 'Zet de stappen van het valideren van een check in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Bouw referentiedelen: goede en per faalwijze een fout deel',
+            'Laat elk deel vaak draaien, in andere posities en met de lijn in bedrijf',
+            'Leg vast dat elk fout deel wordt afgekeurd en elk goed deel doorgaat',
+            'Neem de check op in het controleplan',
+          ],
+          why: 'Eerst de referentiedelen, dan veel runs, dan de registratie van afkeur en doorlaat, en pas daarna gaat de check het controleplan in.',
         },
       ],
       situation: {
@@ -1876,30 +2214,6 @@ export default {
           def: 'Een bekend goed of bekend fout deel waarmee je bewijst dat een check goed goed- en afkeurt.',
         },
       ],
-      pictures: [
-        {
-          id: 'eng.lines.sensors.table',
-          after: 1,
-          alt: 'Welke sensor wat ziet: inductief alleen metaal, capacitief ook kunststof, foto-elektrisch licht, camera meerdere kenmerken.',
-        },
-        {
-          id: 'eng.lines.sensors.validate',
-          after: 'example',
-          alt: 'Een sensor bewijzen: referentiedelen maken, vaak laten langskomen, afkeuring vastleggen, dan het control plan in.',
-        },
-      ],
-      teach: [
-        'Begin bij het defect, niet bij de catalogus: wat is er fysiek anders aan een goed en een fout product? Metaal wel of niet, kunststof wel of niet, een hoogte, een kleur, een kracht.\n\nEen inductieve sensor ziet alleen metaal, binnen een paar millimeter; zijn opgegeven bereik geldt voor staal en zakt naar ruwweg een derde tot de helft bij aluminium, messing of koper. Een capacitieve sensor ziet ook kunststof, hout of vloeistof, zelfs door een kunststof wand, maar reageert ook op vocht en vuil.',
-        'Een foto-elektrische sensor werkt met licht. Een eenwegsysteem (through-beam), zender en ontvanger tegenover elkaar, is meestal het betrouwbaarst. Een reflectietaster (diffuse sensor) ziet licht dat het product zelf terugkaatst; met achtergrondonderdrukking negeert hij alles voorbij een ingestelde afstand, zodat een glimmende beugel achter de clip hem niet voor de gek houdt.\n\nEen camera checkt aanwezigheid, positie, kleur en codes in één beeld, maar vraagt stabiel licht en een product op een vaste plek. De verlichting bepaalt meer dan de camera.',
-        'Bij persen en schroeven registreert kracht-wegbewaking de kracht over de slag en vergelijkt de curve met vensters die zijn ingesteld op goede producten. Een ontbrekend lager, een verkeerd onderdeel of een gescheurd huis geven elk een andere curve. Schroeven gebruikt aanhaalmoment en hoek op dezelfde manier.\n\nDe pers en de schroefmachine beoordelen dan de verbinding zelf, niet alleen of er een onderdeel zit.',
-        'Een sensor is pas bewezen als hij gevalideerd is. Maak referentiedelen: goede, en één fout deel per faalwijze (failure mode: elke manier waarop het deel fout kan zijn), ook het grensgeval, zoals een clip die half is ingedrukt. Laat elk referentiedeel vaak langskomen, in verschillende standen en met de lijn in bedrijf, en leg vast dat elk fout deel wordt afgekeurd en elk goed deel goedgekeurd.\n\nPas dan gaat de check in het control plan, de lijst met controles per processtap.',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Er moet een kunststof clip op een stalen beugel zitten. Het team zet een inductieve sensor op de plek van de clip. In de proef meldt hij bij elk product “aanwezig”, ook bij producten zonder clip.\n\nStap 1, waarom: de inductieve sensor ziet alleen metaal. De kunststof clip ziet hij helemaal niet; hij ziet de stalen beugel erachter, en die zit er altijd.',
-        ask: 'Welke sensor kies je, en hoe bewijs je dat hij werkt?',
-        reveal: 'Kies een sensor die de clip zelf ziet: een reflectietaster met achtergrondonderdrukking, ingesteld net vóór de beugel, of een camera als de clip ook onder de goede hoek moet zitten.\n\nValideer daarna met referentiedelen: 5 goede, 5 zonder clip en 5 met een half ingedrukte clip, elk een paar keer. Keur de check pas goed als alle 10 foute delen elke keer worden afgekeurd en de 5 goede doorgaan.',
-      },
     },
     {
       id: 'eng.lines.detection',
@@ -1914,38 +2228,168 @@ export default {
           why: '0,1% glipt erdoor: 1.000 × 0,001 = 1 ppm.',
         },
       ],
+      parts: [
+        {
+        id: 'pfmea',
+        title: 'Waar zet je de inspanning in',
+        teach: [
+          'Een fabriek heeft tientallen mogelijke vergissingen en geld voor een paar poka-yokes. De PFMEA, de procesgerichte faalwijze- en effectenanalyse, bepaalt waar. Elke faalwijze, een manier waarop de stap mis kan gaan, krijgt een score van 1 tot 10 voor ernst, optreden en detectie. Sinds het AIAG-VDA-handboek van 2019 vervangt een tabel voor actieprioriteit (hoog, middel, laag) het oude product van de drie, het RPN (risk priority number).\n\nErnst gaat voor: een veiligheids- of wettelijke fout vraagt om voorkomen of automatische detectie, hoe zeldzaam ook.',
+        ],
+        why: [
+          'Ernst beslist eerst, want een veiligheids- of wetsfout is later niet terug te betalen. Optreden en detectie laten daarna zien waar een maatregel het meeste risico wegneemt.',
+        ],
+        simpler: [
+          'Denk aan triage op drukke spoedeisende hulpafdelingen. De ernstigste verwondingen gaan voor, hoe de rij er ook uitziet, en pas daarna telt hoe waarschijnlijk of makkelijk te zien de andere gevallen blijken. PFMEA’s sorteren vergissingen op dezelfde manier.',
+        ],
+        ask: ['r2'],
+      },
+        {
+        id: 'order',
+        title: 'Volgorde van voorkeur',
+        teach: [
+          'Detectie scoor je omgekeerd: 10 betekent dat niks het vindt; lage getallen betekenen een bewezen automatische check die het product tegenhoudt. Een visuele controle door mensen scoort hoog; een gevalideerde sensor met interlock scoort laag. Voorkomen, dat de oorzaak weghaalt, verlaagt juist de score voor optreden.\n\nDe volgorde van voorkeur: maak de vergissing onmogelijk; detecteer hem op het station en stop; detecteer hem later; pas als laatste: met het oog keuren.',
+        ],
+        why: [
+          'Elke latere stap laat het defect verder reizen en meer kosten, terwijl het wegnemen van de oorzaak het voorgoed stopt. De volgorde loopt dus van onmogelijk, via gestopt bij het station, naar later gevonden, naar aan het eind gecontroleerd.',
+        ],
+        simpler: [
+          'Denk aan waterkeringen. De beste bescherming houdt de rivier met hoge dijken buiten, daarna volgen gemalen die het water direct afvoeren, en zandzakken als het water al in de straat staat vormen de zwakste verdediging.',
+        ],
+        pictures: [
+          {
+            id: 'eng.lines.detection.order',
+            alt: 'De volgorde van voorkeur: onmogelijk maken, op het station detecteren en stoppen, later detecteren, met het oog keuren.',
+          },
+        ],
+        ask: ['r4', 'c0'],
+      },
+        {
+        id: 'escapes',
+        title: 'Escapes en de red rabbit',
+        teach: [
+          'Meet het resultaat in escapes: fouten die de klant bereiken, in ppm. Escapes = gemaakte fouten × deel dat gemist wordt. 1.000 ppm gemaakt en 99,9% gevangen geeft 1 ppm eruit; met 85% gevangen door het oog is het 150 ppm.\n\nEen check telt alleen zolang hij werkt. Een red rabbit is een bekend fout referentiedeel, vaak rood gespoten, dat aan het begin van elke dienst door de check gaat. Keurt de check hem goed, dan is de check stuk.',
+        ],
+        why: [
+          'Escapes groeien mee met wat er gemaakt wordt én met wat een check mist, dus een automatische check wint van een controle met het oog. Een check kan ongemerkt uitvallen, dus de werking moet elke dienst opnieuw bewezen worden.',
+        ],
+        simpler: [
+          'Denk aan brandoefeningen. Niemand neemt aan dat het alarm werkt omdat het vroeger werkte, dus op vaste momenten wordt de testknop ingedrukt en luistert iemand naar de bel. Red rabbits vormen die testknop voor checks.',
+        ],
+        ask: ['r0', 'r3', 'c1'],
+      },
+        {
+        id: 'reaction',
+        title: 'Het reactieplan',
+        teach: [
+          'Dan begint het reactieplan: stoppen, de check repareren en opnieuw verifiëren, en alles blokkeren (containment) wat sinds de laatste goede check is gemaakt, want niks daarvan is echt gecontroleerd. IATF 16949, de kwaliteitsnorm voor automotive, eist zo’n plan voor foutvrij-voorzieningen.\n\nVragen voor een kwaliteitsengineer: “Welke faalwijzen hebben een poka-yoke? Wanneer zijn ze voor het laatst geverifieerd, met welk resultaat? Hoe vaak worden ze overbrugd?”',
+        ],
+        why: [
+          'Blijkt een check kapot, dan is alles sinds het laatste bewezen goede moment ongecontroleerd gemaakt. Het plan stopt dus de productie, herstelt de check, bewijst de werking opnieuw en zet af wat intussen gemaakt is.',
+        ],
+        simpler: [
+          'Denk aan voedselterugroepacties. Blijkt de ovenmeter fout, dan gaan alle partijen vanaf het moment dat de meter nog bewezen goed was uit de schappen, ook al waren de meeste in orde. De actie is zo groot als het stuk zonder bewijs.',
+        ],
+        pictures: [
+          {
+            id: 'eng.lines.detection.reaction',
+            alt: 'Het reactieplan: stoppen, de check repareren en opnieuw verifiëren, alles sinds de laatste goede check blokkeren.',
+          },
+        ],
+        ask: ['r1'],
+      },
+        {
+        id: 'rabbit',
+        title: 'Een red rabbit faalt',
+        example: {
+          kind: 'faded',
+          text: 'Een inpersstation controleert met kracht-wegbewaking of een lager helemaal op zijn plek zit. Aan het begin van elke dienst van 8 uur gaat er een red rabbit door, een deel zonder lager. De lijn maakt 60 delen per uur.\n\nBij de check van 14:00 keurt het station de red rabbit goed. De check van 06:00 was in orde.\n\nStap 1: elk deel sinds 06:00 is verdacht: dat zijn er 480.',
+          ask: 'Wat doe je met die delen, en met de check?',
+          reveal: 'Zet de 480 delen in quarantaine, ook wat al in het magazijn staat of onderweg is naar de klant, en controleer ze op een andere manier, bijvoorbeeld door de inpersdiepte te meten. Repareer de bewaking, laat de red rabbit opnieuw langskomen en geef het station pas vrij als die wordt afgekeurd. Zoek daarna uit waarom hij faalde.\n\nVraag bij een veiligheidskritisch kenmerk of één keer per dienst vaak genoeg is: het interval van de check is ook de omvang van elke terugroepactie.',
+        },
+        ask: ['r5'],
+      },
+      ],
       said: 'Wat kwaliteitsengineers zeggen: “Is de red rabbit vanochtend gelopen?” Weet niemand het, dan controleert de poka-yoke misschien helemaal niks.',
       recall: [
         {
-          q: 'Een proces maakt 2.000 foute delen per miljoen. Een automatische check vangt er 99,5% van. Hoeveel bereiken de klant, in ppm?',
-          number: 10,
-          tolerance: 0.5,
-          unit: 'ppm',
-          why: '0,5% glipt erdoor: 2.000 × 0,005 = 10 ppm.',
+          q: 'Escapes zijn de fouten die de klant bereiken. Waarvan hangen ze af?',
+          options: [
+            'Het aantal controleurs dat naar het product kijkt',
+            'De gemaakte fouten en het deel dat een check mist',
+            'De ernstscore van de faalwijze',
+            'Het aantal poka-yokes op de lijn',
+          ],
+          answer: 'De gemaakte fouten en het deel dat een check mist',
+          why: 'Escapes zijn de gemaakte fouten maal het deel dat gemist wordt: een betere check verkleint het tweede getal.',
         },
         {
-          q: 'Een check wordt aan het begin van elke dienst van 8 uur geverifieerd, en de lijn maakt 45 delen per uur. Eén verificatie faalt. Hoeveel delen zijn hooguit verdacht?',
-          number: 360,
-          tolerance: 1,
-          unit: 'delen',
-          why: 'Alles sinds de laatste goede check: 8 × 45 = 360 delen.',
+          q: 'Een check faalt de red rabbit-test aan het eind van een dienst. Wat zegt het reactieplan over de delen sinds de laatste goede check?',
+          options: [
+            'Ze worden vrijgegeven, want eerdere checks waren goed',
+            'Ze worden afgekeurd zodra de klant erover klaagt',
+            'Ze gaan naar het magazijn met een extra stempel erop',
+            'Ze zijn verdacht en worden afgezonderd en op een andere manier gecontroleerd',
+          ],
+          answer: 'Ze zijn verdacht en worden afgezonderd en op een andere manier gecontroleerd',
+          why: 'Alles sinds de laatste goede check is niet echt gecontroleerd, dus het wordt afgezonderd en opnieuw beoordeeld.',
         },
         {
-          q: 'Wat verving in de AIAG-VDA-PFMEA het RPN?',
-          options: ['De actieprioriteit', 'De Cpk', 'De OEE', 'De takt'],
+          q: 'In de AIAG-VDA-PFMEA van 2019: welke tabel verving het oude risicoprioriteitsgetal (RPN)?',
+          options: ['De Cpk', 'De OEE', 'De actieprioriteit', 'De takt'],
           answer: 'De actieprioriteit',
           why: 'Een tabel van ernst, optreden en detectie geeft een hoge, middelste of lage prioriteit, met ernst het zwaarst.',
         },
         {
-          q: 'Wat is een red rabbit?',
+          q: 'Welk deel gaat aan het begin van elke dienst door de check om te bewijzen dat die nog fouten afkeurt?',
           options: [
-            'Een bekend fout deel waarmee je bewijst dat een check nog afkeurt',
-            'Een robot die te snel draait',
-            'Een deel uit de opstartfase',
-            'Een fout die de klant vond',
+            'Een red rabbit, een bekend fout referentiedeel',
+            'Een referentiedeel waarvan bekend is dat het goed is',
+            'Een deel uit de opstartfase van de lijn',
+            'Een fout die de klant vond na levering',
           ],
-          answer: 'Een bekend fout deel waarmee je bewijst dat een check nog afkeurt',
+          answer: 'Een red rabbit, een bekend fout referentiedeel',
           why: 'Hij gaat elke dienst door de check; keurt die hem goed, dan is de check stuk.',
+        },
+        {
+          q: 'Een faalwijze scoort 10 voor detectie in de PFMEA. Wat betekent die score voor de check?',
+          options: [
+            'Een gevalideerde sensor met interlock stopt het product',
+            'De faalwijze komt heel zelden voor',
+            'Niets in het proces vindt de fout voordat de klant hem ziet',
+            'De faalwijze krijgt de laagste prioriteit in de tabel',
+          ],
+          answer: 'Niets in het proces vindt de fout voordat de klant hem ziet',
+          why: 'Detectie is achterstevoren geschaald: 10 betekent dat niets de fout vindt, 1 een bewezen automatische check.',
+        },
+        {
+          q: 'Welke faalwijzen vragen om voorkomen of automatische detectie, ook als ze zelden optreden?',
+          options: [
+            'Die met een lage score voor optreden',
+            'Die met een veiligheids- of wettelijk effect',
+            'Die weinig kosten in het proces',
+            'Die de leverancier meldt',
+          ],
+          answer: 'Die met een veiligheids- of wettelijk effect',
+          why: 'Ernst gaat voor: een veiligheids- of wettelijke fout vraagt om voorkomen of automatische detectie, hoe zeldzaam ook.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de voorkeursvolgorde voor foutbeheersing van sterk naar zwak.',
+          kind: 'order',
+          items: ['Maak de vergissing onmogelijk', 'Detecteer bij het station en stop', 'Detecteer later in het proces', 'Controleer aan het eind'],
+          why: 'Wegnemen van de oorzaak is het sterkst, direct stoppen volgt, later vinden is zwakker en eindcontrole is de zwakste.',
+        },
+        {
+          q: 'Koppel elke term aan de omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Detectiescore 10', 'Niets in het proces vindt de fout'],
+            ['Voorkomen', 'Verlaagt de score voor optreden'],
+            ['Red rabbit', 'Bekend fout deel dat elke dienst door de check gaat'],
+            ['Escapes', 'Gemaakte fouten maal het deel dat de check mist'],
+          ],
+          why: 'De score 10 is het slechtste detectiegeval, voorkomen verkleint de kans, de red rabbit bewaakt de check en escapes meten het resultaat.',
         },
       ],
       situation: {
@@ -1981,30 +2425,6 @@ export default {
           def: 'Wat je doet als een check faalt: stoppen, repareren, verifiëren en alles blokkeren sinds de laatste goede check.',
         },
       ],
-      pictures: [
-        {
-          id: 'eng.lines.detection.order',
-          after: 1,
-          alt: 'De volgorde van voorkeur: onmogelijk maken, op het station detecteren en stoppen, later detecteren, met het oog keuren.',
-        },
-        {
-          id: 'eng.lines.detection.reaction',
-          after: 3,
-          alt: 'Het reactieplan: stoppen, de check repareren en opnieuw verifiëren, alles sinds de laatste goede check blokkeren.',
-        },
-      ],
-      teach: [
-        'Een fabriek heeft tientallen mogelijke vergissingen en geld voor een paar poka-yokes. De PFMEA, de procesgerichte faalwijze- en effectenanalyse, bepaalt waar. Elke faalwijze, een manier waarop de stap mis kan gaan, krijgt een score van 1 tot 10 voor ernst, optreden en detectie. Sinds het AIAG-VDA-handboek van 2019 vervangt een tabel voor actieprioriteit (hoog, middel, laag) het oude product van de drie, het RPN (risk priority number).\n\nErnst gaat voor: een veiligheids- of wettelijke fout vraagt om voorkomen of automatische detectie, hoe zeldzaam ook.',
-        'Detectie scoor je omgekeerd: 10 betekent dat niks het vindt; lage getallen betekenen een bewezen automatische check die het product tegenhoudt. Een visuele controle door mensen scoort hoog; een gevalideerde sensor met interlock scoort laag. Voorkomen, dat de oorzaak weghaalt, verlaagt juist de score voor optreden.\n\nDe volgorde van voorkeur: maak de vergissing onmogelijk; detecteer hem op het station en stop; detecteer hem later; pas als laatste: met het oog keuren.',
-        'Meet het resultaat in escapes: fouten die de klant bereiken, in ppm. Escapes = gemaakte fouten × deel dat gemist wordt. 1.000 ppm gemaakt en 99,9% gevangen geeft 1 ppm eruit; met 85% gevangen door het oog is het 150 ppm.\n\nEen check telt alleen zolang hij werkt. Een red rabbit is een bekend fout referentiedeel, vaak rood gespoten, dat aan het begin van elke dienst door de check gaat. Keurt de check hem goed, dan is de check stuk.',
-        'Dan begint het reactieplan: stoppen, de check repareren en opnieuw verifiëren, en alles blokkeren (containment) wat sinds de laatste goede check is gemaakt, want niks daarvan is echt gecontroleerd. IATF 16949, de kwaliteitsnorm voor automotive, eist zo’n plan voor foutvrij-voorzieningen.\n\nVragen voor een kwaliteitsengineer: “Welke faalwijzen hebben een poka-yoke? Wanneer zijn ze voor het laatst geverifieerd, met welk resultaat? Hoe vaak worden ze overbrugd?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een inpersstation controleert met kracht-wegbewaking of een lager helemaal op zijn plek zit. Aan het begin van elke dienst van 8 uur gaat er een red rabbit door, een deel zonder lager. De lijn maakt 60 delen per uur.\n\nBij de check van 14:00 keurt het station de red rabbit goed. De check van 06:00 was in orde.\n\nStap 1: elk deel sinds 06:00 is verdacht: 8 uur × 60 = 480 delen.',
-        ask: 'Wat doe je met die delen, en met de check?',
-        reveal: 'Zet de 480 delen in quarantaine, ook wat al in het magazijn staat of onderweg is naar de klant, en controleer ze op een andere manier, bijvoorbeeld door de inpersdiepte te meten. Repareer de bewaking, laat de red rabbit opnieuw langskomen en geef het station pas vrij als die wordt afgekeurd. Zoek daarna uit waarom hij faalde.\n\nVraag bij een veiligheidskritisch kenmerk of één keer per dienst vaak genoeg is: het interval van de check is ook de omvang van elke terugroepactie.',
-      },
     },
     {
       id: 'eng.lines.variants',

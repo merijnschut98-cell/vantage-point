@@ -4138,6 +4138,33 @@
       "collab",
       "fit",
       "takt"
+    ],
+    "eng.lines.errors": [
+      "why",
+      "shingo",
+      "strength",
+      "see"
+    ],
+    "eng.lines.pokayoke": [
+      "levels",
+      "sensors",
+      "interlock",
+      "inspect",
+      "false"
+    ],
+    "eng.lines.sensors": [
+      "start",
+      "light",
+      "force",
+      "validate",
+      "proof"
+    ],
+    "eng.lines.detection": [
+      "pfmea",
+      "order",
+      "escapes",
+      "reaction",
+      "rabbit"
     ]
   }
 }

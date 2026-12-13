@@ -53,12 +53,12 @@
     "duplicate": 0
   },
   "eng.lines": {
-    "absolute": 30,
-    "offtopic": 48,
-    "length": 41,
+    "absolute": 21,
+    "offtopic": 43,
+    "length": 33,
     "echo": 4,
-    "shortstem": 21,
-    "definition": 13
+    "shortstem": 15,
+    "definition": 10
   },
   "eng.cost": {},
   "eng.itbasics": {},
