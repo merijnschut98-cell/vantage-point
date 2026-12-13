@@ -3517,6 +3517,33 @@
       "andon",
       "a3",
       "debate"
+    ],
+    "eng.maintenance.strategies": [
+      "reactive",
+      "preventive",
+      "condition",
+      "choose"
+    ],
+    "eng.maintenance.failure": [
+      "bathtub",
+      "patterns",
+      "induced",
+      "weibull",
+      "thin"
+    ],
+    "eng.maintenance.condition": [
+      "pf",
+      "vibration",
+      "ultrasound",
+      "trend"
+    ],
+    "eng.maintenance.pmreview": [
+      "review",
+      "outcomes",
+      "goodtask",
+      "pmo",
+      "statutory",
+      "example"
     ]
   }
 }
