@@ -67,7 +67,7 @@ Candidate places, none decided: an empty state (no reviews due), the opener of e
 - Swiping up to the next part of a lesson, with a question gating the scroll. It changes the lesson's step machine, so it follows once this look is live.
 - A light storytelling pass over lesson text (case first). Content work.
 - A "take this with you" thought at the end of a lesson. It needs a content field per lesson.
-- More Ken poses, if the three prove too few.
+- More Ken poses whenever a screen needs one (Merijn, 13 Dec: "you can ask that as well"). Ask as for any painting: the full prompt, one pose per picture, with `look-and-feel/wolf-sit.png` attached as the character reference.
 
 ## Open
 
