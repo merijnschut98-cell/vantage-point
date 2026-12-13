@@ -261,11 +261,10 @@ export default {
       said: 'What engineers say: “Station two is over takt, look at the Yamazumi. Can we move the cable laying to three?”',
       recall: [
         {
-          q: 'Total work content is 420 seconds per product and takt is 50 seconds. What is the minimum number of stations?',
-          number: 9,
-          tolerance: 0.1,
-          unit: 'stations',
-          why: '420 / 50 = 8.4, rounded up to 9.',
+          q: 'What decides the minimum number of stations a line needs?',
+          options: ['The longest task divided by the takt', 'The total work content divided by the takt, rounded up', 'The number of tasks divided by the number of operators', 'The takt divided by the total work content'],
+          answer: 'The total work content divided by the takt, rounded up',
+          why: 'The work content per product has to be spread over the stations, and each station may use at most the takt. Dividing by the takt and rounding up gives the minimum.',
         },
         {
           q: 'A line has four stations. They do 40, 55, 50 and 35 seconds of work per product. Which station decides how many products the line delivers per hour?',
@@ -433,12 +432,10 @@ export default {
       said: 'What engineers say: “On paper we have zero balance loss, but station three walks to the rack every cycle. That metre of walking isn’t in there anywhere.”',
       recall: [
         {
-          q: 'Task G takes 18 seconds. After G come task H (22 seconds) and then task J (14 seconds). Nothing else follows. What is the positional weight of G, in seconds?',
-          number: 54,
-          tolerance: 1,
-          unit: 's',
-          hint: 'Add the task’s own time to all the tasks that must come after it.',
-          why: 'Weight = own time + all tasks after it = 18 + 22 + 14 = 54 seconds.',
+          q: 'How do you work out the positional weight of a task in the RPW method?',
+          options: ['The time of the longest task that follows', 'The number of tasks that must come before', 'Its own time divided by the takt', 'Its own time plus the times of all tasks that must follow'],
+          answer: 'Its own time plus the times of all tasks that must follow',
+          why: 'The weight counts how much work still hangs behind a task, including the task itself. A high weight means a lot of work is waiting on it.',
         },
         {
           q: 'Why does the RPW method place tasks with a high positional weight first?',
@@ -1106,11 +1103,10 @@ export default {
           why: 'Steps 2 and 3 cost little or nothing. Only after that, at step 4, do you spend money.',
         },
         {
-          q: 'The bottleneck makes 24 parts per hour and stands still for 45 minutes a day during breaks. You have the breaks covered so it keeps running. How many extra parts a day does that yield?',
-          number: 18,
-          tolerance: 0.5,
-          unit: 'parts',
-          why: '45 minutes = 0.75 hours; 0.75 × 24 = 18 parts a day.',
+          q: 'Break time on the bottleneck is lost. What does covering the breaks yield for the plant?',
+          options: ['Extra output on that machine, at the cost of a second machine', 'Extra output for the whole plant, without investment', 'Nothing, because the rest of the line stays just as fast', 'More stock in front of the bottleneck, at the cost of extra staff'],
+          answer: 'Extra output for the whole plant, without investment',
+          why: 'The bottleneck sets the output of the whole plant. Covering breaks costs only organisation, not a machine.',
         },
         {
           q: 'A plant releases new work every morning, however full it already is in front of the bottleneck. That queue keeps growing. What is missing in their drum-buffer-rope?',
@@ -1257,11 +1253,10 @@ export default {
           why: 'With a full bottleneck you rank by throughput (price minus material) per constraint minute. A product with less throughput per part but far fewer minutes can earn more per bottleneck hour; the cost price weighs every hour the same.',
         },
         {
-          q: 'The bottleneck makes 30 parts per hour, with €40 of throughput per part. A breakdown stops it for an hour. How much throughput does the plant lose, in euros?',
-          number: 1200,
-          tolerance: 1,
-          unit: '€',
-          why: '30 × €40 = €1,200 for that hour.',
+          q: 'How do you work out what an hour of breakdown on the bottleneck costs the plant?',
+          options: ['The machine’s hourly rate times the length of the breakdown', 'The cost price per part times the number of parts per hour', 'Throughput per part times the parts per hour the bottleneck would otherwise have made', 'The margin per part times the parts of that day'],
+          answer: 'Throughput per part times the parts per hour the bottleneck would otherwise have made',
+          why: 'What the plant loses is the throughput of the parts the bottleneck would have made in that hour, not an hourly rate or cost price.',
         },
         {
           q: 'An order looks loss-making because the cost price is above the price. It runs on machines with plenty of spare capacity. What do you do?',
@@ -1583,11 +1578,10 @@ export default {
       said: 'What engineers say: “Nobody logs those jams, but the counter doesn’t lie: we’re missing an hour’s worth of parts every shift.”',
       recall: [
         {
-          q: 'A week of downtime of 800 minutes. Of that, 140 minutes are booked as other. What percentage of the downtime is that?',
-          number: 17.5,
-          tolerance: 0.5,
-          unit: '%',
-          why: '140 / 800 = 17.5%.',
+          q: 'A week of downtime: changeovers 300 minutes (6 times), breakdowns 240 minutes (20 times), waiting for material 120 minutes (4 times). Which cause stands on the left in the Pareto?',
+          options: ['Breakdowns, because they happen most often', 'Changeovers, because they cost the most minutes', 'Waiting for material, because it is the easiest to tackle', 'They are level, because they are three causes'],
+          answer: 'Changeovers, because they cost the most minutes',
+          why: 'A Pareto sorts by minutes lost, not by count. Changeovers have the most minutes, even though breakdowns happen more often.',
         },
         {
           q: 'What do you sort a Pareto chart of downtime by?',
@@ -1751,11 +1745,10 @@ export default {
       said: 'What engineers say: “That 78% looks nice, but they leave changeovers outside planned time. By our definition they’re at 64%.”',
       recall: [
         {
-          q: 'A machine has 84 planned production hours per week. A week has 168 hours. What is the calendar utilisation, in percent?',
-          number: 50,
-          tolerance: 0.5,
-          unit: '%',
-          why: '84 / 168 = 50%. TEEP is that calendar utilisation times OEE.',
+          q: 'TEEP and OEE both measure a machine. What does TEEP show that OEE leaves out?',
+          options: ['How many parts per hour the machine scraps in its planned time', 'How much capacity is still in hours outside the plan, such as nights and weekends', 'How fast the machine runs during its planned time', 'How long a changeover takes inside the planned time'],
+          answer: 'How much capacity is still in hours outside the plan, such as nights and weekends',
+          why: 'OEE looks at the planned hours. TEEP sets all the hours of the calendar next to it, so nights and weekends too.',
         },
         {
           q: 'A plant decides to leave changeovers outside planned time from now on. What is the effect?',
@@ -1908,12 +1901,10 @@ export default {
           why: 'One OEE point is 1% of 80 × 40 = 3,200 ideal parts, so 32 parts. They only bring sales when the machine is the bottleneck and orders are waiting; elsewhere they save hours, which is money in costs, not in sales.',
         },
         {
-          q: 'OEE goes from 50% to 60%, with the same planned time. By what percentage does good output rise?',
-          number: 20,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Divide the new OEE by the old one. What is left above 1?',
-          why: '60 / 50 = 1.2; so good output rises by a fifth.',
+          q: 'OEE goes from 50% to 60%, with the same planned time. What does that mean for good output?',
+          options: ['It rises by about a fifth', 'It rises by about 10%', 'It rises by about 60%', 'It stays the same'],
+          answer: 'It rises by about a fifth',
+          why: 'Ten percentage points on a base of 50 is relatively about a fifth more. Percentage points and percent are not the same.',
         },
         {
           q: 'On a machine with over 30% spare capacity, OEE rises from 60% to 70%. What does that mainly bring?',
@@ -1983,17 +1974,82 @@ export default {
           why: 'Fetching tools, moulds and paperwork during the stop is common, and easy to move to before the stop.',
         },
       ],
-      teach: [
-        'A changeover, also called a setup, is switching a machine from product A to product B: other tools, other settings, other material. Changeover time runs from the last good part of A to the first good part of B at full speed.\n\nSo it includes the trial runs and adjustments at the end, and that is where much of the hidden time sits. On a press or moulding machine it easily takes an hour or more.',
-        'Internal work can only be done with the machine stopped: swapping the die (the shaped tool that forms the part; in plastics it is called a mould). External work can be done while the machine still runs: fetching the next die, preheating it, preparing tools and paperwork.\n\nIn most plants a big part of the stop is external work done at the wrong moment: people walking to find a crane, a clamp or the setting sheet (the sheet with the right machine settings for each product).',
-        'SMED (single-minute exchange of die) aims for changeovers under 10 minutes, a single digit of minutes. Shigeo Shingo developed it at Mazda and Toyota in the 1950s and 1960s.\n\nThe steps: film a changeover and list every step; mark each step internal or external; move external work out of the stop; convert internal to external (preheat moulds, preset tools away from the machine); then streamline what is left, for example quick clamps instead of bolts.',
-        'Adjustment is the killer: trial and tweak is often half of a changeover.\n\nThe engineering fix is fixed locators (stops the tool slides against), pins, standard die heights and setting sheets, so the setting is right the first time. Needing to adjust is a sign the setting isn’t defined. Sharp question on the floor: “How many trial parts before the first good one, and why?”',
-        'Then the batch size trade-off. Batch size is how many parts you make between two changeovers. Average stock is roughly half a batch. With long changeovers, planners run big batches to lose less time, and stock and lead time grow.\n\nHalve the changeover and you can halve the batch at the same lost time, halving stock. Or keep the batch and gain capacity, which only pays off at the bottleneck (the slowest step).',
+      parts: [
+        {
+          id: 'what',
+          title: 'What counts as changeover',
+          teach: [
+            'A changeover, also called a setup, is switching a machine from product A to product B: other tools, other settings, other material. Changeover time runs from the last good part of A to the first good part of B at full speed.\n\nSo it includes the trial runs and adjustments at the end, and that is where much of the hidden time sits. On a press or moulding machine it easily takes an hour or more.',
+          ],
+          why: [
+            'The machine only earns again when good parts come out at full speed. Everything before that, including trial parts and adjusting, is still changeover.',
+          ],
+          simpler: [
+            'Think of the pit stop in motor racing. The time runs from the moment the car stops until the car is back at full speed. Measuring only the tyre change would look far too good.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'internal',
+          title: 'Internal and external work',
+          teach: [
+            'Internal work can only be done with the machine stopped: swapping the die (the shaped tool that forms the part; in plastics it is called a mould). External work can be done while the machine still runs: fetching the next die, preheating it, preparing tools and paperwork.\n\nIn most plants a big part of the stop is external work done at the wrong moment: people walking to find a crane, a clamp or the setting sheet (the sheet with the right machine settings for each product).',
+          ],
+          why: [
+            'External work does not need the stopped machine, so it can be done beforehand. Every minute of it that still falls inside the stop lengthens the standstill for no reason.',
+          ],
+          simpler: [
+            'Think of the dinner with guests. Laying the table can be done while the guests are still on their way. Serving the food can only start when they are there. Doing everything at the door keeps everyone waiting.',
+          ],
+          ask: ['r0', 'c1'],
+        },
+        {
+          id: 'smed',
+          title: 'SMED in steps',
+          teach: [
+            'SMED (single-minute exchange of die) aims for changeovers under 10 minutes, a single digit of minutes. Shigeo Shingo gave the approach its name and worked it out, building on faster die changes at Toyota.\n\nThe steps: film a changeover and list every step; mark each step internal or external; move external work out of the stop; convert internal to external (preheat moulds, preset tools away from the machine); then streamline what is left, for example quick clamps instead of bolts.',
+          ],
+          why: [
+            'Each step removes a different kind of time from the standstill. First make visible what happens, then move work to before the stop, and only then make the remaining work faster.',
+          ],
+          simpler: [
+            'Think of the refit of a shop at night. Everything that can be done beforehand is done during the day, so the shop is closed as briefly as possible. Only then do you speed up the work in the night itself.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'adjust',
+          title: 'Adjusting: the biggest drain',
+          teach: [
+            'Adjustment is the killer: trial and tweak is often half of a changeover.\n\nThe engineering fix is fixed locators (stops the tool slides against), pins, standard die heights and setting sheets, so the setting is right the first time. Needing to adjust is a sign the setting isn’t defined. Sharp question on the floor: “How many trial parts before the first good one, and why?”',
+          ],
+          why: [
+            'When the good setting is not fixed, you have to search for it with trial parts. A fixed locator or pin fixes the setting, so searching is no longer needed.',
+          ],
+          simpler: [
+            'Think of tuning the radio station. Turning, listening and turning back takes time. With the knob that clicks onto the station, you are on it straight away.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'batch',
+          title: 'Changeover and batch size',
+          teach: [
+            'Then the batch size trade-off. Batch size is how many parts you make between two changeovers. Average stock is roughly half a batch. With long changeovers, planners run big batches to lose less time, and stock and lead time grow.\n\nHalve the changeover and you can halve the batch at the same lost time, halving stock. Or keep the batch and gain capacity, which only pays off at the bottleneck (the slowest step).',
+          ],
+          why: [
+            'Each batch costs changeover time, so with long changeovers you prefer many parts per run. When changeovers get shorter you can switch more often and less stock sits around.',
+          ],
+          simpler: [
+            'Think of the grocery shopping. When the shop is close, you buy little per visit. When the shop is far away, you buy a big stock all together. The shorter the trip, the smaller the stock at home.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Injection moulding (pressing molten plastic into a mould), mould change 90 minutes. The video shows: 25 minutes fetching mould, crane and tools; 15 minutes connecting cooling water; 20 minutes heating the mould; 30 minutes of trial shots (test parts until they are right).\n\nFetching everything beforehand removes 25 minutes. Preheating the mould on a separate heating station removes 20. Quick couplings (click-on hose connectors) take the water from 15 to 5 minutes.\n\nNew changeover: 5 + 30 = 35 minutes. With 4 changeovers a day that frees 4 × 55 = 220 minutes per day.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Injection moulding (pressing molten plastic into a mould), mould change 90 minutes. The video shows: 25 minutes fetching mould, crane and tools; 15 minutes connecting cooling water; 20 minutes heating the mould; 30 minutes of trial shots (test parts until they are right).\n\nFetching everything beforehand removes 25 minutes. Preheating the mould on a separate heating station removes 20. Quick couplings (click-on hose connectors) take the water from 15 to 5 minutes.\n\nNew changeover: 5 + 30 = 35 minutes. With 4 changeovers a day that frees 4 × 55 = 220 minutes, or allows 8 smaller batches a day for 280 minutes instead of the old 360.',
-      },
       said: 'What engineers say: “Half our changeover is waiting for the forklift with the next mould. That’s external work done internally.”',
       recall: [
         {
@@ -2010,17 +2066,41 @@ export default {
           why: '4 × (50 − 20) = 120 minutes.',
         },
         {
-          q: 'One changeover takes 30 minutes. Net available time is 15 hours a day, and at most 10% of it may go to changeovers. How many changeovers fit per day?',
-          number: 3,
-          tolerance: 0.1,
-          unit: 'changeovers',
-          why: '10% of 900 minutes = 90 minutes; 90 / 30 = 3 changeovers.',
+          q: 'What counts in the changeover time?',
+          options: ['Swapping the tooling itself', 'From the last good part of A to the first good part of B at full speed', 'The time until the machine runs again, even without good parts', 'The time in which the operator picks up the tools'],
+          answer: 'From the last good part of A to the first good part of B at full speed',
+          why: 'Trial runs and adjusting at the end are included, because only after them does the machine make good parts at full speed again.',
         },
         {
           q: 'Why does a shorter changeover cut inventory?',
           options: ['You need fewer operators per changeover and per shift', 'The machine runs faster', 'Batch quality improves by itself', 'You can run smaller batches for the same lost time'],
           answer: 'You can run smaller batches for the same lost time',
           why: 'Average stock is about half a batch; smaller batches mean less stock and a shorter lead time.',
+        },
+        {
+          q: 'What is usually the biggest time drain in a changeover?',
+          options: ['Fetching the tools from the cabinet', 'Connecting hoses and cables', 'Adjustment: trial and tweak until it is right', 'Cleaning the machine'],
+          answer: 'Adjustment: trial and tweak until it is right',
+          why: 'Trial and tweak is often half of a changeover, because the setting is not fixed.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the SMED steps in the right order.',
+          kind: 'order',
+          items: ['Film a changeover and list every step', 'Mark each step internal or external', 'Move external work out of the stop', 'Convert internal work to external', 'Streamline what is left'],
+          why: 'First make visible and sort, then move external work out of the stop, convert internal to external and finally streamline the rest.',
+        },
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Internal work', 'Can only be done with the machine stopped'],
+            ['External work', 'Can be done while the machine still runs'],
+            ['Setting sheet', 'Sheet with the right settings per product'],
+            ['Fixed locator', 'What the tool slides against'],
+          ],
+          why: 'Internal and external differ in whether the machine must stop, the setting sheet fixes the settings and a fixed locator makes the setting right the first time.',
         },
       ],
       situation: {
@@ -2055,17 +2135,82 @@ export default {
           why: 'The machine stands still for less time, but the work itself remains. With coordination added it often costs a little more labour.',
         },
       ],
-      teach: [
-        'A SMED workshop starts with a choice: the machine where changeovers cost most, usually the bottleneck or the machine with the most changeovers. The team: the operator, the setter (who rebuilds the machine), someone from maintenance and a facilitator.\n\nYou film one whole changeover, from the last good product to the first good product of the next order. Film the process, not the person, and say so out loud beforehand.',
-        'Then you watch the video together. In a changeover analysis you write down every step with its start and end time, and whether it is internal (machine must stop) or external (can happen while it runs).\n\nAlso draw the walking route on a floor plan: a spaghetti diagram. A setter who walks 400 metres for one changeover is no exception; every line on the drawing is time without the machine running.',
-        'The quick gains come from moving external work to before the stop. A checklist of what must be ready. A changeover cart with all tools, clamps and the setting sheet in fixed places. The next die already at the machine.\n\nParallel working, two people at once on the internal work, shortens the downtime but not the labour hours. Do it on the bottleneck, where every minute of downtime costs output.',
-        'Capture the new way of working in a standard changeover sheet: the steps in order, who does what, and the target time. Measure the next changeovers and put the time on the board at the line.\n\nIn a first round, 30 to 50% shorter is a commonly reported result, with no investment. After that it gets more technical: quick clamps, fixed stops, presetting away from the machine.',
-        'The best-known trap: the workshop gain fades within a few months, because nobody owns the standard and the changeover cart goes empty.\n\nResistance is normal too. A setter with twenty years of changeovers behind him can feel the camera is there to prove he is too slow. Let him point out the waste in the video himself. Sharp question: “Who owns the standard changeover sheet, and when do we measure the next five changeovers?”',
+      parts: [
+        {
+          id: 'pick',
+          title: 'Choose and film',
+          teach: [
+            'A SMED workshop starts with a choice: the machine where changeovers cost most, usually the bottleneck or the machine with the most changeovers. The team: the operator, the setter (who rebuilds the machine), someone from maintenance and a facilitator.\n\nYou film one whole changeover, from the last good product to the first good product of the next order. Film the process, not the person, and say so out loud beforehand.',
+          ],
+          why: [
+            'On the bottleneck or the machine with the most changeovers, every minute gained pays most. Film the process and not the person, and the talk is about the method, not about blame.',
+          ],
+          simpler: [
+            'Think of the ring road with traffic problems. You start at the busiest junction and film the traffic, so you see the pattern. You do not film the driver who happened to be late.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'analyse',
+          title: 'Watch together and draw',
+          teach: [
+            'Then you watch the video together. In a changeover analysis you write down every step with its start and end time, and whether it is internal (machine must stop) or external (can happen while it runs).\n\nAlso draw the walking route on a floor plan: a spaghetti diagram. A setter who walks 400 metres for one changeover is no exception; every line on the drawing is time without the machine running.',
+          ],
+          why: [
+            'Whoever does the work barely notices their own searching and walking time. Putting every step with its time and every route on paper makes visible what stays invisible otherwise.',
+          ],
+          simpler: [
+            'Think of the GPS track of the bike ride. On the map you see where you took a detour, though you did not notice it while cycling. Only then do you know where time was lost.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'quick',
+          title: 'Quick gain: external beforehand',
+          teach: [
+            'The quick gains come from moving external work to before the stop. A checklist of what must be ready. A changeover cart with all tools, clamps and the setting sheet in fixed places. The next die already at the machine.\n\nParallel working, two people at once on the internal work, shortens the downtime but not the labour hours. Do it on the bottleneck, where every minute of downtime costs output.',
+          ],
+          why: [
+            'Work that can be done beforehand does not need to stop the machine. Parallel working splits the internal work, but that needs coordination, so the downtime falls by less than half.',
+          ],
+          simpler: [
+            'Think of the scene change in the theatre. The next props are already waiting behind the curtain and all tools lie in fixed places. Then the change is over in no time.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'standard',
+          title: 'Fix the standard',
+          teach: [
+            'Capture the new way of working in a standard changeover sheet: the steps in order, who does what, and the target time. Measure the next changeovers and put the time on the board at the line.\n\nIn a first round, 30 to 50% shorter is a commonly reported result, with no investment. After that it gets more technical: quick clamps, fixed stops, presetting away from the machine.',
+          ],
+          why: [
+            'Without written steps everyone falls back on their own habits. A measured target time on the board shows straight away when the changeover takes longer again.',
+          ],
+          simpler: [
+            'Think of the pilot’s checklist before take-off. Every step is in order, so nobody has to rely on memory. Whoever deviates is seen straight away.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'trap',
+          title: 'Trap and resistance',
+          teach: [
+            'The best-known trap: the workshop gain fades within a few months, because nobody owns the standard and the changeover cart goes empty.\n\nResistance is normal too. A setter with twenty years of changeovers behind him can feel the camera is there to prove he is too slow. Let him point out the waste in the video himself. Sharp question: “Who owns the standard changeover sheet, and when do we measure the next five changeovers?”',
+          ],
+          why: [
+            'A new way of working only survives if someone guards and maintains it. Whoever spots the waste themselves does not feel judged and so helps with the improvement.',
+          ],
+          simpler: [
+            'Think of the new sports routine. Without a fixed appointment and someone to check, it is forgotten by March. As soon as someone guards the fixed moment, it stays alive.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A press brake (a press that bends sheet) has a 48-minute changeover. The video shows: 12 minutes looking for and fetching tools, 4 minutes loading the program, 16 minutes changing tools, 16 minutes test bending and measuring.\n\nThe searching moves to before the stop with a changeover cart: 12 minutes external. Loading the program can happen while the previous order is still running: 4 minutes external. With a fixed angle measurement and the right settings from last time, test bending drops from 16 to 12 minutes.\n\nNew changeover: 16 + 12 = 28 minutes, 20 minutes (42%) shorter. At 3 changeovers a day that is an hour a day back.',
+          },
+          ask: ['r4', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A press brake (a press that bends sheet) has a 48-minute changeover. The video shows: 12 minutes looking for and fetching tools, 4 minutes loading the program, 16 minutes changing tools, 16 minutes test bending and measuring.\n\nThe searching moves to before the stop with a changeover cart: 12 minutes external. Loading the program can happen while the previous order is still running: 4 minutes external. With a fixed angle measurement and the right settings from last time, test bending drops from 16 to 12 minutes.\n\nNew changeover: 16 + 12 = 28 minutes, 20 minutes (42%) shorter. At 3 changeovers a day that is an hour a day back.',
-      },
       said: 'What engineers say: “For twelve minutes of the changeover he was walking around with a clamp in his hand. With the changeover cart that’s gone.”',
       recall: [
         {
@@ -2075,11 +2220,10 @@ export default {
           why: 'Two people split the work, but coordination is a new task for both. With 4 minutes each, for example, 30 minutes becomes 15 + 4 = 19, not 15. Splitting work rarely halves the time cleanly.',
         },
         {
-          q: 'A changeover goes from 50 to 30 minutes. There are 3 changeovers a day, 5 days a week. How many hours per week are freed up?',
-          number: 5,
-          tolerance: 0.1,
-          unit: 'hours',
-          why: '50 − 30 = 20 minutes per changeover; 20 × 3 × 5 = 300 minutes per week, which is 5 hours.',
+          q: 'A changeover analysis shows that a large part of the changeover is external work. What do you do with it?',
+          options: ['Delete that part, because external work is superfluous', 'Have two people do that part together during the stop', 'Move that part to before the stop, so the machine stands still for less time', 'Do that part after the stop'],
+          answer: 'Move that part to before the stop, so the machine stands still for less time',
+          why: 'External work does not need the stopped machine. Doing it beforehand takes it out of the standstill.',
         },
         {
           q: 'What makes a SMED improvement last?',
@@ -2092,6 +2236,31 @@ export default {
           options: ['So you can assess the setter later', 'People underestimate searching and walking; the video shows every step', 'The customer requires a video of every changeover at every single audit', 'A video is quicker than a conversation'],
           answer: 'People underestimate searching and walking; the video shows every step',
           why: 'Whoever does the work barely sees his own searching and walking time. The video with times makes it visible.',
+        },
+        {
+          q: 'The setter finds the camera threatening. What is the best response?',
+          options: ['Take the camera away and estimate by feel', 'Let the setter point out the waste in the video himself', 'Keep the video for the manager', 'Tell the setter that the filming is compulsory'],
+          answer: 'Let the setter point out the waste in the video himself',
+          why: 'Whoever spots the waste themselves does not feel judged and helps with the improvement.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps of a SMED workshop in the right order.',
+          kind: 'order',
+          items: ['Choose the machine where changeovers cost most', 'Film one whole changeover', 'Watch the video together and mark internal and external', 'Move external work to before the stop', 'Fix the standard changeover sheet and measure'],
+          why: 'First choose and film, then analyse together, move external work to before the stop and finally fix the standard and measure.',
+        },
+        {
+          q: 'Match each term to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Changeover analysis', 'Every step with its time, internal or external'],
+            ['Spaghetti diagram', 'The walking route on a floor plan'],
+            ['Changeover cart', 'Tools and setting sheet in fixed places'],
+            ['Standard changeover sheet', 'Steps, who does what and the target time'],
+          ],
+          why: 'The analysis puts every step on paper, the spaghetti diagram shows walking routes, the cart keeps everything ready and the standard fixes the method.',
         },
       ],
       situation: {
@@ -2125,46 +2294,140 @@ export default {
           why: 'There is a square root in the formula. Half the setup cost gives √0.5 = 0.71 times the batch: about 30% smaller.',
         },
       ],
-      teach: [
-        'With batch size (the number of parts between two changeovers) two costs pull against each other. Setup cost: what each changeover costs in hours, start-up scrap and lost output. Big batches mean fewer changeovers.\n\nHolding cost: what a part in stock costs per year in tied-up money, space, insurance and the risk of it becoming obsolete. Often quoted: 20 to 30% of the stock value per year, but ask the controller for your own figure.',
-        'The classic formula is the EOQ (economic order quantity), from Ford Harris in 1913: Q = √(2 × D × S / H). D is annual demand, S the setup cost per changeover, H the holding cost per part per year.\n\nExample: 12,000 parts a year, €150 per changeover, €2 per part per year. 2 × 12,000 × 150 / 2 = 1,800,000; its square root is about 1,340 parts.\n\nWhen the machine makes its own batch, a variant (economic production quantity) gives a slightly bigger batch.',
-        'The average stock from making in batches is called cycle stock: about half a batch. A batch of 1,340 gives about 670 parts sitting on the shelf on average.\n\nThe formula assumes even demand, and setup costs that are real money. On a machine with plenty of spare capacity, a changeover only costs the setter’s hour and some start-up scrap: no lost output. Then S is small, and so is the right batch.',
-        'On the bottleneck (the slowest step) it is the other way round: every changeover minute costs output for the whole plant. There you first work with a changeover time budget: available time minus production time is the time left for changeovers.\n\n80 hours available, 68 hours of production: a 12-hour budget. At 45 minutes per changeover, 16 fit per week. With 8 products, each product runs twice a week.',
-        'Lean and the EOQ start from different places. The EOQ takes setup cost as given; lean says: make the changeover shorter with SMED, and the right batch gets smaller by itself.\n\nThe typical mistake: a batch size set years ago in the ERP system (the software for planning and stock) and never reviewed. Sharp question: “Which changeover time and holding cost are in that batch size, and is this the bottleneck?”',
+      parts: [
+        {
+          id: 'costs',
+          title: 'Two costs pull against each other',
+          teach: [
+            'With batch size (the number of parts between two changeovers) two costs pull against each other. Setup cost: what each changeover costs in hours, start-up scrap and lost output. Big batches mean fewer changeovers.\n\nHolding cost: what a part in stock costs per year in tied-up money, space, insurance and the risk of it becoming obsolete. Often quoted: 20 to 30% of the stock value per year, but ask the controller for your own figure.',
+          ],
+          why: [
+            'A big batch spreads the setup cost over many parts, but leaves more stock lying around. A small batch keeps stock low, but pays for changeovers more often.',
+          ],
+          simpler: [
+            'Think of the firewood supply by the stove. Every trip to the forest costs time, so you fetch a lot at a time. But a big pile takes up space and can get wet.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'eoq',
+          title: 'The classic formula',
+          teach: [
+            'The classic formula is the EOQ (economic order quantity), from Ford Harris in 1913. It weighs the setup cost per changeover against the holding cost per part per year, for a given annual demand.\n\nThe best batch grows with the square root of the setup cost, not in proportion: halve the setup cost and the best batch gets about 30% smaller. When the machine makes its own batch, a variant (economic production quantity) gives a slightly bigger batch.',
+          ],
+          why: [
+            'With higher setup costs a bigger batch pays, but the holding costs grow with the batch. That is why the best point moves less than the costs themselves.',
+          ],
+          simpler: [
+            'Think of supplying the mountain hut by helicopter. When each flight is expensive, you order a lot per trip. When the flight gets cheaper, you order smaller loads, though not exactly in proportion.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'stock',
+          title: 'Cycle stock and spare capacity',
+          teach: [
+            'The average stock from making in batches is called cycle stock: about half a batch. A batch of 1,000 gives about 500 parts sitting on the shelf on average.\n\nThe formula assumes even demand, and setup costs that are real money. On a machine with plenty of spare capacity, a changeover only costs the setter’s hour and some start-up scrap: no lost output. Then the right batch is small too.',
+          ],
+          why: [
+            'Right after making, the stock is full and just before the next batch it is nearly empty. The average sits roughly in the middle, so a smaller batch means less stock.',
+          ],
+          simpler: [
+            'Think of the coffee supply at the office. Right after the delivery the cupboard is full, just before the next delivery nearly empty. On average it sits between full and empty.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'bottleneck',
+          title: 'On the bottleneck: the budget',
+          teach: [
+            'On the bottleneck (the slowest step) it is the other way round: every changeover minute costs output for the whole plant. There you first work with a changeover time budget: available time minus production time is the time left for changeovers.\n\n80 hours available, 68 hours of production: a 12-hour budget. At 45 minutes per changeover, 16 fit per week. With 8 products, each product runs twice a week.',
+          ],
+          why: [
+            'On the bottleneck every minute of standstill comes off the output, so money is not the yardstick. You first look at how much time is left and divide it over the changeovers.',
+          ],
+          simpler: [
+            'Think of the weekly budget of free time. What remains after work and sleep is the time you can use for travelling. You plan the trips within that.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'lean',
+          title: 'Lean versus EOQ',
+          teach: [
+            'Lean and the EOQ start from different places. The EOQ takes setup cost as given; lean says: make the changeover shorter with SMED, and the right batch gets smaller by itself.\n\nThe typical mistake: a batch size set years ago in the ERP system (the software for planning and stock) and never reviewed. Sharp question: “Which changeover time and holding cost are in that batch size, and is this the bottleneck?”',
+          ],
+          why: [
+            'The EOQ asks you to accept the setup cost. Lean changes it, so the trade-off comes out quite differently. An old batch size in the system ignores that.',
+          ],
+          simpler: [
+            'Think of the thermostat schedule set years ago that nobody has reviewed. It keeps heating while the residents have long lived differently.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A machine has 75 hours per week available. This week’s demand needs 63 hours of production. A changeover takes 40 minutes. Six products run on it.\n\nChangeover time budget = 75 − 63 = 12 hours = 720 minutes; 720 / 40 = 18 changeovers per week.',
+            ask: 'How often per week can each product run, if each comes round equally often? And what are the batch and the cycle stock of a product with a demand of 1,200 parts per week?',
+            reveal: '18 / 6 = 3 times per week per product. Batch: 1,200 / 3 = 400 parts; cycle stock about half, 200 parts.\n\nWith SMED from 40 to 20 minutes, 36 changeovers fit: each product 6 times a week, batches of 200, cycle stock 100. Or you keep the batches and gain 6 hours of capacity, but that only pays on the bottleneck.',
+          },
+          ask: ['r5', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A machine has 75 hours per week available. This week’s demand needs 63 hours of production. A changeover takes 40 minutes. Six products run on it.\n\nChangeover time budget = 75 − 63 = 12 hours = 720 minutes; 720 / 40 = 18 changeovers per week.',
-        ask: 'How often per week can each product run, if each comes round equally often? And what are the batch and the cycle stock of a product with a demand of 1,200 parts per week?',
-        reveal: '18 / 6 = 3 times per week per product. Batch: 1,200 / 3 = 400 parts; cycle stock about half, 200 parts.\n\nWith SMED from 40 to 20 minutes, 36 changeovers fit: each product 6 times a week, batches of 200, cycle stock 100. Or you keep the batches and gain 6 hours of capacity, but that only pays on the bottleneck.',
-      },
       said: 'What engineers say: “That batch of 5,000 has been there since the ERP system went live. The changeover time has halved since then.”',
       recall: [
         {
           q: 'The EOQ formula balances the setup cost per changeover against the holding cost per part per year. A SMED project cuts the setup cost per changeover by 75%. What happens to the economic batch size?',
           options: ['It falls by 75% as well, as batch size moves in step with the setup cost', 'It stays the same, as the holding cost per part has not changed', 'It halves, as the batch size follows the square root of the setup cost', 'It rises, as cheaper changeovers make longer production runs attractive'],
           answer: 'It halves, as the batch size follows the square root of the setup cost',
-          why: 'EOQ = √(2 × D × S / H). A quarter of the setup cost S gives half the batch, because √0.25 = 0.5. Cheaper changeovers mean smaller batches and less stock.',
+          why: 'The best batch follows the square root of the setup cost. A quarter of the setup cost gives half the batch, because the square root of a quarter is a half. Cheaper changeovers mean smaller batches and less stock.',
         },
         {
-          q: 'A machine has 75 hours per week available and production needs 66 hours. One changeover takes 45 minutes. What is the maximum number of changeovers per week?',
-          number: 12,
-          tolerance: 0.1,
-          unit: 'changeovers',
-          hint: 'The time left over for changeovers, in minutes, divided by one changeover.',
-          why: '75 − 66 = 9 hours = 540 minutes; 540 / 45 = 12 changeovers.',
+          q: 'What happens to the number of changeovers that fit in the changeover time budget when the changeover time halves?',
+          options: ['The number stays the same', 'The number roughly doubles', 'The number halves too', 'The number drops by about 30%'],
+          answer: 'The number roughly doubles',
+          why: 'The time budget stays the same. If a changeover takes half as long, about twice as many fit in.',
         },
         {
-          q: 'Through SMED the setup cost drops to a quarter; demand and holding cost stay the same. What does the EOQ do?',
-          options: ['It halves', 'It drops to a quarter', 'It drops by about 30%', 'It stays the same'],
-          answer: 'It halves',
-          why: 'The EOQ depends on the square root of the setup cost: √0.25 = 0.5, so half the batch.',
+          q: 'A product is made in batches and demand is steady. How much of a batch sits in stock on average, and what is that called?',
+          options: ['A quarter of a batch; this is the safety stock', 'About half a batch; this is the cycle stock', 'The stock left after the last changeover; the buffer', 'Nothing, because stock builds up before a breakdown'],
+          answer: 'About half a batch; this is the cycle stock',
+          why: 'Right after the batch the stock is full and just before the next one nearly empty, so on average there is about half a batch.',
         },
         {
           q: 'A machine has a lot of spare capacity. How do you look at setup cost there?',
           options: ['As on the bottleneck: every minute costs output', 'Changeovers are free there, so a batch of one', 'You take the machine’s hourly rate times the changeover time', 'Only the setter and start-up scrap count, no lost output'],
           answer: 'Only the setter and start-up scrap count, no lost output',
           why: 'With spare capacity the machine makes up the changeover time. The real costs are the setter’s hours and some scrap, so smaller batches pay.',
+        },
+        {
+          q: 'Which two costs pull against each other when you choose a batch size?',
+          options: ['Material cost and wage cost', 'Setup cost and holding cost', 'Transport cost and energy cost', 'Depreciation and sales cost'],
+          answer: 'Setup cost and holding cost',
+          why: 'Big batches mean lower setup cost but higher holding cost; small batches the other way round.',
+        },
+        {
+          q: 'Which mistake do you often see with batch sizes in the ERP system of a plant that has done SMED?',
+          options: ['The batch size is recalculated weekly', 'The batch size was set years ago and never reviewed', 'The batch size is set differently per machine', 'The batch size weighs holding cost too heavily'],
+          answer: 'The batch size was set years ago and never reviewed',
+          why: 'After SMED a smaller batch fits the new changeover time. An old value in the system keeps stock and lead time needlessly high.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps of the changeover time budget in the right order.',
+          kind: 'order',
+          items: ['Take the available time', 'Subtract the production time', 'Divide the budget by the changeover time', 'Spread the changeovers over the products'],
+          why: 'Available time minus production time gives the budget, which you divide by one changeover and spread over the products.',
+        },
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Setup cost', 'Hours, start-up scrap and lost output per changeover'],
+            ['Holding cost', 'Tied-up money, space, insurance and obsolescence'],
+            ['Cycle stock', 'About half a batch on average in stock'],
+            ['EOQ', 'Classic formula for the best batch'],
+          ],
+          why: 'Setup cost and holding cost pull against each other, cycle stock follows from the batch and the EOQ weighs both.',
         },
       ],
       situation: {
@@ -2198,19 +2461,84 @@ export default {
           why: 'From light to dark a trace of the previous colour disappears in the next. From black to white everything must be cleaned thoroughly.',
         },
       ],
-      teach: [
-        'EPEI (every part every interval; the Lean Enterprise Institute writes EPEx) is how often each product comes round on a machine. If a machine runs all its products in 2 days, the EPEI is 2 days.\n\nA shorter EPEI means smaller batches, less stock and faster response. But it costs more changeovers. Long changeover times and many products make the EPEI long by themselves.',
-        'A product wheel is a fixed sequence that is repeated over and over on a machine that makes several products. Peter King describes it in The Product Wheel Handbook. The length of one turn is the EPEI.\n\nHigh runners come round every turn. Slow movers run every second or fourth turn, with a bit more stock to bridge the gap. That keeps the changeovers within the changeover time budget (the time left beside production).',
-        'Often the changeover time depends on the order: a sequence-dependent changeover. A changeover matrix puts the time from each product to each other product in a table.\n\nLight to dark, allergen-free to allergen (substances people are allergic to), thin to thick: short. The other way round: long cleaning. The wheel’s sequence follows the short route through the matrix.',
-        'You choose the wheel’s length with two figures. The changeover time budget sets how many turns fit per week. The stock you want to hold sets how long a turn may take: each batch must cover demand until the next turn.\n\nReserve some time per turn for breakdowns and rush orders, or the whole wheel slips every time. The idea is close to heijunka (levelling: planning the same mix every period).',
-        'Planners and lean people differ on this. A fixed wheel gives calm, smaller batches and predictable changeovers. Planning to customer orders through the ERP system feels more flexible, but gives random sequences and long cleanings.\n\nThe trap: every rush order breaks the wheel, until nothing is left of it. Agree when a rush may break in. Sharp question: “What is our EPEI now, and what would it be with the changeover time after SMED?”',
+      parts: [
+        {
+          id: 'epei',
+          title: 'EPEI: the interval',
+          teach: [
+            'EPEI (every part every interval; the Lean Enterprise Institute writes EPEx) is how often each product comes round on a machine. If a machine runs all its products in 2 days, the EPEI is 2 days.\n\nA shorter EPEI means smaller batches, less stock and faster response. But it costs more changeovers. Long changeover times and many products make the EPEI long by themselves.',
+          ],
+          why: [
+            'If you come round more often, each batch has to cover less, so batches and stock shrink. Every visit means a changeover, so the changeover time limits how short it can get.',
+          ],
+          simpler: [
+            'Think of the postman’s round. The shorter the round, the more often each street gets mail. But the postman then has to go into the district and back more often.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'wheel',
+          title: 'The product wheel',
+          teach: [
+            'A product wheel is a fixed sequence that is repeated over and over on a machine that makes several products. Peter King describes it in The Product Wheel Handbook. The length of one turn is the EPEI.\n\nHigh runners come round every turn. Slow movers run every second or fourth turn, with a bit more stock to bridge the gap. That keeps the changeovers within the changeover time budget (the time left beside production).',
+          ],
+          why: [
+            'A fixed sequence makes changeovers predictable and lets stock match the fixed gap. Slow movers do not need every turn, because their demand is small enough for their stock to last longer.',
+          ],
+          simpler: [
+            'Think of the fixed route of the refuse lorry. General waste is collected weekly, old paper every other week. That way the route fits in the day and everything stays covered.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'matrix',
+          title: 'The changeover matrix',
+          teach: [
+            'Often the changeover time depends on the order: a sequence-dependent changeover. A changeover matrix puts the time from each product to each other product in a table.\n\nLight to dark, allergen-free to allergen (substances people are allergic to), thin to thick: short. The other way round: long cleaning. The wheel’s sequence follows the short route through the matrix.',
+          ],
+          why: [
+            'A trace of the previous product has to disappear before the next one starts. The bigger the difference between two products, the more cleaning, so the order sets the total changeover time.',
+          ],
+          simpler: [
+            'Think of painting the rooms. Start with light, then dark: the brush hardly needs cleaning. The other way round the roller must be cleaned thoroughly, or the dark paint shows through.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'length',
+          title: 'The length of the wheel',
+          teach: [
+            'You choose the wheel’s length with two figures. The changeover time budget sets how many turns fit per week. The stock you want to hold sets how long a turn may take: each batch must cover demand until the next turn.\n\nReserve some time per turn for breakdowns and rush orders, or the whole wheel slips every time. The idea is close to heijunka (levelling: planning the same mix every period).',
+          ],
+          why: [
+            'The time for changeovers says how many turns you can run. The stock you may hold says how long a turn may last. Together they fix the length.',
+          ],
+          simpler: [
+            'Think of playtime at primary school. Each class gets the playground in a fixed order. The round lasts as long as all classes need, and each class has to bridge the break until its next turn.',
+          ],
+          ask: ['r1', 'r0'],
+        },
+        {
+          id: 'trap',
+          title: 'Planners and lean',
+          teach: [
+            'Planners and lean people differ on this. A fixed wheel gives calm, smaller batches and predictable changeovers. Planning to customer orders through the ERP system feels more flexible, but gives random sequences and long cleanings.\n\nThe trap: every rush order breaks the wheel, until nothing is left of it. Agree when a rush may break in. Sharp question: “What is our EPEI now, and what would it be with the changeover time after SMED?”',
+          ],
+          why: [
+            'A wheel only works if the sequence holds. If every rush order breaks the sequence, the long cleanings and varying batches come back.',
+          ],
+          simpler: [
+            'Think of the bus timetable. When the drivers deviate at will, nothing is left of the schedule. Agreements on when deviating is allowed keep the schedule standing.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A compounding line (a machine that mixes plastic with colourant) makes white, yellow and black. Changeover matrix in minutes: white to yellow 10, yellow to black 15, black to white 60 (thorough cleaning), white to black 20, black to yellow 50, yellow to white 40.\n\nWheel 1: white, yellow, black, and back to white: 10 + 15 + 60 = 85 minutes of changeover per turn.',
+            ask: 'How many minutes does wheel 2 cost: white, black, yellow, and back to white? Which wheel do you choose?',
+            reveal: 'Wheel 2: 20 + 50 + 40 = 110 minutes per turn. Wheel 1 is 25 minutes per turn shorter.\n\nThe big item is still black to white (60 minutes); that is the next SMED opportunity, for example a separate cleaning kit or a fixed cleaning procedure.',
+          },
+          ask: ['r5', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A compounding line (a machine that mixes plastic with colourant) makes white, yellow and black. Changeover matrix in minutes: white to yellow 10, yellow to black 15, black to white 60 (thorough cleaning), white to black 20, black to yellow 50, yellow to white 40.\n\nWheel 1: white, yellow, black, and back to white: 10 + 15 + 60 = 85 minutes of changeover per turn.',
-        ask: 'How many minutes does wheel 2 cost: white, black, yellow, and back to white? Which wheel do you choose?',
-        reveal: 'Wheel 2: 20 + 50 + 40 = 110 minutes per turn. Wheel 1 is 25 minutes per turn shorter.\n\nAt 10 turns a week that saves over 4 hours. The big item is still black to white (60 minutes); that is the next SMED opportunity, for example a separate cleaning kit or a fixed cleaning procedure.',
-      },
       said: 'What engineers say: “We plan by due date now, so we go from black to white three times a week. With a wheel it’s once.”',
       recall: [
         {
@@ -2220,12 +2548,10 @@ export default {
           why: 'The wheel turns as often as the changeover hours allow. A shorter changeover gives more changeovers in the same hours, so a shorter EPEI. More products or longer batches slow the wheel down.',
         },
         {
-          q: 'A product wheel takes 4 working days. Product X is made every turn and demand is 250 parts per working day. How big must the batch of X be, in parts?',
-          number: 1000,
-          tolerance: 1,
-          unit: 'parts',
-          hint: 'The batch must last until X comes round again. How many working days is that?',
-          why: 'Each batch must cover demand until the next turn: 4 × 250 = 1,000 parts.',
+          q: 'Which two figures set the length of one turn of a product wheel in a plant?',
+          options: ['The cost price and the selling price of the wheel', 'The changeover time budget and the stock you want to hold', 'The number of operators and the number of machines on the wheel', 'The batch size and the changeover time of one product'],
+          answer: 'The changeover time budget and the stock you want to hold',
+          why: 'The budget sets how many turns fit per week, the wanted stock how long a turn may take.',
         },
         {
           q: 'A plant plans a product wheel on a line with colourants and cleaning between products. Why do you put light before dark in it?',
@@ -2238,6 +2564,37 @@ export default {
           options: ['Every second or fourth turn, with a bit more stock', 'A batch every turn, however small', 'Never in the wheel; you plan that product separately outside it', 'Only when a rush order comes in for it'],
           answer: 'Every second or fourth turn, with a bit more stock',
           why: 'That way it doesn’t cost a changeover every turn, and a slightly bigger stock covers the longer gap.',
+        },
+        {
+          q: 'What happens to batch size and stock when you shorten a machine’s EPEI?',
+          options: ['Batches get bigger and stock rises', 'Batches get smaller and stock falls, with more changeovers', 'Batches and stock stay the same', 'The changeovers disappear, so the stock does too'],
+          answer: 'Batches get smaller and stock falls, with more changeovers',
+          why: 'Coming round more often means each batch has to cover less time. That costs more changeovers.',
+        },
+        {
+          q: 'A rush order arrives while the wheel is running. What is sensible?',
+          options: ['Schedule it straight away, because the customer comes first', 'Agree when a rush may break the wheel, and measure it', 'Refuse it as long as there is a wheel', 'Drop the wheel’s sequence'],
+          answer: 'Agree when a rush may break the wheel, and measure it',
+          why: 'Without an agreement every rush order breaks the wheel until nothing is left of it. With a rule the wheel stays usable.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['EPEI', 'How often each product comes round on the machine'],
+            ['Product wheel', 'A fixed sequence that is repeated'],
+            ['High runner', 'A product that comes round every turn'],
+            ['Changeover matrix', 'Time from each product to each other in a table'],
+          ],
+          why: 'EPEI is the interval, the wheel the fixed sequence, high runners come every turn and the matrix shows the changeover times per sequence.',
+        },
+        {
+          q: 'Put the steps of designing a product wheel in the right order.',
+          kind: 'order',
+          items: ['Determine the changeover time budget', 'Choose the sequence via the short route in the matrix', 'Let each batch cover demand until the next turn', 'Reserve time for breakdowns and rush orders'],
+          why: 'The budget gives the number of turns, the matrix the sequence, the batches follow from demand and the reserve keeps the wheel stable.',
         },
       ],
       situation: {

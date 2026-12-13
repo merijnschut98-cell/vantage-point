@@ -399,7 +399,7 @@ export default {
       id: "b37",
       topic: "changeover",
       level: 3,
-      source: { lesson: "eng.flow.batch", quote: "De klassieke formule is de EOQ (economic order quantity), van Ford Harris uit 1913: Q = √(2 × D × S / H)." },
+      source: { lesson: "eng.flow.batch", quote: "De klassieke formule is de EOQ (economic order quantity), van Ford Harris uit 1913." },
       q: "De ERP-seriegrootte van een onderdeel is gezet toen de vraag 4.000 per jaar was. De vraag is sindsdien verdubbeld, terwijl de kosten van een omstelling en de kosten van een stuk in voorraad gelijk zijn gebleven. Wat moet de planner van de klassieke seriegrootteformule verwachten?",
       options: ["De beste serie groeit, maar duidelijk minder dan een factor twee","De beste serie blijft gelijk, want de kosten bepalen de grootte en niet het volume","De beste serie verdubbelt, want hij volgt de vraag één op één","De beste serie krimpt, want stuks liggen nu korter in het magazijn"],
       answer: "De beste serie groeit, maar duidelijk minder dan een factor twee",

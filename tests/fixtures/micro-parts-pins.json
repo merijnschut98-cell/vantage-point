@@ -3381,6 +3381,34 @@
       "invest",
       "money",
       "where"
+    ],
+    "eng.flow.changeover": [
+      "what",
+      "internal",
+      "smed",
+      "adjust",
+      "batch"
+    ],
+    "eng.flow.smed": [
+      "pick",
+      "analyse",
+      "quick",
+      "standard",
+      "trap"
+    ],
+    "eng.flow.batch": [
+      "costs",
+      "eoq",
+      "stock",
+      "bottleneck",
+      "lean"
+    ],
+    "eng.flow.wheel": [
+      "epei",
+      "wheel",
+      "matrix",
+      "length",
+      "trap"
     ]
   }
 }

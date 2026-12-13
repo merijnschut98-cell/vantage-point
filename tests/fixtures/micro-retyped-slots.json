@@ -68,6 +68,8 @@
     "eng.flow.bottleneck#r1": "Little 12 h division now a conceptual question: halving WIP at equal output roughly halves lead time",
     "eng.flow.capacity#r0": "90% load sum now a conceptual question: plan on capacity after losses, not the nameplate",
     "eng.flow.capacity#r2": "240 parts per shift calculation now a conceptual question on which measure makes a high load safer",
-    "eng.flow.oee#r1": "75% sum from 400 minutes and 600 parts now a conceptual question on the quick check formula"
+    "eng.flow.oee#r1": "75% sum from 400 minutes and 600 parts now a conceptual question on the quick check formula",
+    "eng.flow.changeover#r2": "3 changeovers per day budget calculation now a conceptual question on what counts as changeover time",
+    "eng.flow.balance#r0": "420 s / 50 s station count sum now a conceptual question on how the minimum number of stations follows from work content and takt (module may keep at most 4 calculation items)"
   }
 }

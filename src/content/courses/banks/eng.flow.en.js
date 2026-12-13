@@ -399,7 +399,7 @@ export default {
       id: "b37",
       topic: "changeover",
       level: 3,
-      source: { lesson: "eng.flow.batch", quote: "The classic formula is the EOQ (economic order quantity), from Ford Harris in 1913: Q = √(2 × D × S / H)." },
+      source: { lesson: "eng.flow.batch", quote: "The classic formula is the EOQ (economic order quantity), from Ford Harris in 1913." },
       q: "The ERP batch size of a part was set when demand was 4,000 a year. Demand has since doubled, while the cost of a changeover and the cost of holding a part are the same. What should the planner expect from the classic batch formula?",
       options: ["The best batch grows, but by clearly less than a factor of two","The best batch stays the same, because the costs set the size and not the volume","The best batch doubles, because it follows demand one to one","The best batch shrinks, because parts now spend less time on the shelf"],
       answer: "The best batch grows, but by clearly less than a factor of two",

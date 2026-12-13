@@ -261,11 +261,10 @@ export default {
       said: 'Wat engineers zeggen: “Station twee zit boven de takt, kijk maar naar de Yamazumi. Kunnen we het kabels leggen naar drie schuiven?”',
       recall: [
         {
-          q: 'De totale werkinhoud is 420 seconden per product en de takt is 50 seconden. Wat is het minimale aantal stations?',
-          number: 9,
-          tolerance: 0.1,
-          unit: 'stations',
-          why: '420 / 50 = 8,4, naar boven afgerond 9.',
+          q: 'Wat bepaalt hoeveel stations een lijn minimaal nodig heeft?',
+          options: ['De langste taak gedeeld door de takt', 'De totale werkinhoud gedeeld door de takt, naar boven afgerond', 'Het aantal taken gedeeld door het aantal operators', 'De takt gedeeld door de totale werkinhoud'],
+          answer: 'De totale werkinhoud gedeeld door de takt, naar boven afgerond',
+          why: 'De werkinhoud per product moet over de stations verdeeld worden, en elk station mag maximaal de takt gebruiken. Delen door de takt en naar boven afronden geeft het minimum.',
         },
         {
           q: 'Een lijn heeft vier stations. Per product doen ze 40, 55, 50 en 35 seconden werk. Welk station bepaalt hoeveel producten de lijn per uur aflevert?',
@@ -433,12 +432,10 @@ export default {
       said: 'Wat engineers zeggen: “Op papier hebben we nul balansverlies, maar station drie loopt elke cyclus naar het rek. Die meter lopen staat nergens in.”',
       recall: [
         {
-          q: 'Taak G duurt 18 seconden. Na G moeten taak H (22 seconden) en daarna taak J (14 seconden) komen. Verder volgt er niets. Wat is het positionele gewicht van G, in seconden?',
-          number: 54,
-          tolerance: 1,
-          unit: 's',
-          hint: 'Tel de eigen tijd op bij alle taken die erna moeten komen.',
-          why: 'Gewicht = eigen tijd + alle taken erna = 18 + 22 + 14 = 54 seconden.',
+          q: 'Hoe bepaal je het positionele gewicht van een taak bij de RPW-methode?',
+          options: ['De tijd van de langste taak die erna komt', 'Het aantal taken dat ervoor moet komen', 'De eigen tijd gedeeld door de takt', 'Eigen tijd plus de tijden van alle taken die erna moeten komen'],
+          answer: 'Eigen tijd plus de tijden van alle taken die erna moeten komen',
+          why: 'Het gewicht telt hoeveel werk er nog achter een taak hangt, inclusief de taak zelf. Een hoog gewicht betekent dat veel werk op haar wacht.',
         },
         {
           q: 'Waarom plaats je bij de RPW-methode taken met een hoog positioneel gewicht als eerste?',
@@ -1106,11 +1103,10 @@ export default {
           why: 'Stap 2 en 3 kosten weinig of niets. Pas daarna, bij stap 4, geef je geld uit.',
         },
         {
-          q: 'De bottleneck maakt 24 stuks per uur en staat per dag 45 minuten stil tijdens pauzes. Je laat de pauzes aflossen zodat hij doordraait. Hoeveel stuks per dag extra levert dat op?',
-          number: 18,
-          tolerance: 0.5,
-          unit: 'stuks',
-          why: '45 minuten = 0,75 uur; 0,75 × 24 = 18 stuks per dag.',
+          q: 'Pauzetijd op de bottleneck gaat verloren. Wat levert het aflossen van de pauzes de fabriek op?',
+          options: ['Extra output op die machine, tegen de kosten van een tweede machine', 'Extra output van de hele fabriek, zonder investering', 'Niets, want de rest van de lijn blijft even snel', 'Meer voorraad voor de bottleneck, tegen extra personeel'],
+          answer: 'Extra output van de hele fabriek, zonder investering',
+          why: 'De bottleneck bepaalt de output van de hele fabriek. Pauzes aflossen kost alleen organisatie, geen machine.',
         },
         {
           q: 'Een fabriek zet elke ochtend nieuw werk vrij, hoe vol het voor de bottleneck ook staat. De rij daarvoor wordt steeds langer. Wat ontbreekt er in hun drum-buffer-rope?',
@@ -1257,11 +1253,10 @@ export default {
           why: 'Bij een volle bottleneck rangschik je op throughput (prijs min materiaal) per knelpuntminuut. Een product met minder throughput per stuk maar veel minder minuten kan per bottleneckuur meer opleveren; de kostprijs weegt elk uur even zwaar.',
         },
         {
-          q: 'De bottleneck maakt 30 stuks per uur, met €40 throughput per stuk. Een storing legt hem een uur stil. Hoeveel throughput is de fabriek kwijt, in euro?',
-          number: 1200,
-          tolerance: 1,
-          unit: '€',
-          why: '30 × €40 = €1.200 voor dat uur.',
+          q: 'Hoe bereken je wat een uur storing op de bottleneck de fabriek kost?',
+          options: ['Het uurtarief van de machine maal de duur van de storing', 'De kostprijs per stuk maal het aantal stuks per uur', 'Throughput per stuk maal de stuks per uur die de bottleneck anders had gemaakt', 'De marge per stuk maal de stuks van die dag'],
+          answer: 'Throughput per stuk maal de stuks per uur die de bottleneck anders had gemaakt',
+          why: 'Wat de fabriek kwijtraakt is de throughput van de stuks die de bottleneck in dat uur had gemaakt, niet een uurtarief of kostprijs.',
         },
         {
           q: 'Een order lijkt verliesgevend omdat de kostprijs boven de prijs ligt. Hij draait op machines met ruime reserve. Wat doe je?',
@@ -1583,11 +1578,10 @@ export default {
       said: 'Wat engineers zeggen: “Die vastlopers registreert niemand, maar de teller liegt niet: we missen elke dienst een uur aan stuks.”',
       recall: [
         {
-          q: 'Een week stilstand van 800 minuten. Daarvan staan 140 minuten op overig. Welk percentage van de stilstand is dat?',
-          number: 17.5,
-          tolerance: 0.5,
-          unit: '%',
-          why: '140 / 800 = 17,5%.',
+          q: 'Een week stilstand: omstellen 300 minuten (6 keer), storing 240 minuten (20 keer), wachten op materiaal 120 minuten (4 keer). Welke oorzaak staat links in de pareto?',
+          options: ['Storing, want die komt het vaakst voor', 'Omstellen, want die kost de meeste minuten', 'Wachten op materiaal, want die is het makkelijkst aan te pakken', 'Ze staan gelijk, want het zijn drie oorzaken'],
+          answer: 'Omstellen, want die kost de meeste minuten',
+          why: 'Een pareto sorteert op verloren minuten, niet op aantal. Omstellen heeft de meeste minuten, ook al komt storing vaker voor.',
         },
         {
           q: 'Waarop sorteer je een pareto-diagram van stilstand?',
@@ -1751,11 +1745,10 @@ export default {
       said: 'Wat engineers zeggen: “Die 78% is mooi, maar zij laten omstellen buiten de geplande tijd. Met onze definitie zitten ze op 64%.”',
       recall: [
         {
-          q: 'Een machine heeft 84 geplande productie-uren per week. Een week heeft 168 uur. Wat is de kalenderbezetting, in procent?',
-          number: 50,
-          tolerance: 0.5,
-          unit: '%',
-          why: '84 / 168 = 50%. De TEEP is die kalenderbezetting maal de OEE.',
+          q: 'TEEP en OEE meten allebei een machine. Wat laat de TEEP zien wat de OEE buiten beschouwing laat?',
+          options: ['Hoeveel stuks de machine per uur afkeurt in de geplande tijd', 'Hoeveel capaciteit er nog zit in uren buiten de planning, zoals nachten en weekenden', 'Hoe snel de machine draait tijdens de geplande tijd', 'Hoe lang een omstelling duurt binnen de geplande tijd'],
+          answer: 'Hoeveel capaciteit er nog zit in uren buiten de planning, zoals nachten en weekenden',
+          why: 'OEE kijkt naar de geplande uren. TEEP zet daar alle uren van de kalender naast, dus ook nachten en weekenden.',
         },
         {
           q: 'Een fabriek besluit omstellen voortaan buiten de geplande tijd te laten. Wat is het gevolg?',
@@ -1908,12 +1901,10 @@ export default {
           why: 'Eén OEE-punt is 1% van 80 × 40 = 3.200 ideale stuks, dus 32 stuks. Ze leveren alleen omzet op als de machine de bottleneck is en er orders wachten; elders besparen ze uren, en dat is geld in kosten, niet in omzet.',
         },
         {
-          q: 'De OEE gaat van 50% naar 60%, bij dezelfde geplande tijd. Met hoeveel procent stijgt de goede output?',
-          number: 20,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Deel de nieuwe OEE door de oude. Wat blijft er boven de 1 over?',
-          why: '60 / 50 = 1,2; de goede output stijgt dus met een vijfde.',
+          q: 'De OEE gaat van 50% naar 60%, bij dezelfde geplande tijd. Wat betekent dat voor de goede output?',
+          options: ['De goede output stijgt ongeveer een vijfde', 'De goede output stijgt ongeveer 10%', 'De goede output stijgt ongeveer 60%', 'De goede output blijft gelijk'],
+          answer: 'De goede output stijgt ongeveer een vijfde',
+          why: 'Tien procentpunten op een basis van 50 is relatief ongeveer een vijfde meer. Procentpunten en procenten zijn niet hetzelfde.',
         },
         {
           q: 'Op een machine met ruim 30% reservecapaciteit stijgt de OEE van 60% naar 70%. Wat levert dat vooral op?',
@@ -1983,17 +1974,82 @@ export default {
           why: 'Gereedschap, matrijzen en papieren halen tijdens de stop is heel gewoon, en makkelijk naar vóór de stop te halen.',
         },
       ],
-      teach: [
-        'Een omstelling (changeover, ook setup) is een machine ombouwen van product A naar product B: ander gereedschap, andere instellingen, ander materiaal. De omsteltijd loopt van het laatste goede product A tot het eerste goede product B op volle snelheid.\n\nDus de proefruns en het afstellen aan het eind tellen mee, en daar zit veel verborgen tijd. Op een pers of spuitgietmachine ben je al snel een uur of meer kwijt.',
-        'Intern werk kan alleen als de machine stilstaat: de matrijs wisselen (het gereedschap waarin de vorm van het product zit; in de kunststof zegt men ook wel mal). Extern werk kan terwijl de machine nog draait: de volgende matrijs halen, voorverwarmen, gereedschap en papieren klaarleggen.\n\nIn de meeste fabrieken is een groot deel van de stop extern werk op het verkeerde moment: mensen die rondlopen op zoek naar een kraan, een klem of de instelkaart (het blad met de juiste machine-instellingen per product).',
-        'SMED (single-minute exchange of die) mikt op omstellingen onder de 10 minuten: een aantal minuten van één cijfer. Shigeo Shingo ontwikkelde het bij Mazda en Toyota in de jaren vijftig en zestig.\n\nDe stappen: film een omstelling en schrijf elke stap op; markeer intern of extern; haal extern werk uit de stop; maak intern werk extern (matrijzen voorverwarmen, gereedschap naast de machine voorinstellen); stroomlijn daarna wat overblijft, bijvoorbeeld snelspanners in plaats van bouten.',
-        'Afstellen is de grootste tijdvreter: proberen en bijstellen is vaak de helft van een omstelling.\n\nDe technische oplossing: vaste aanslagen (waar het gereedschap tegenaan schuift), paspennen, standaard matrijshoogtes en instelkaarten, zodat de instelling in één keer goed is. Moeten afstellen betekent dat de instelling niet vastligt. Scherpe vraag op de vloer: “Hoeveel proefstuks heb je nodig voor het eerste goede, en waarom?”',
-        'Dan de afweging met seriegrootte (batch size): hoeveel stuks je maakt tussen twee omstellingen. De gemiddelde voorraad is ongeveer een halve serie. Bij lange omsteltijden draaien planners grote series om minder tijd te verliezen, en dan groeien voorraad en doorlooptijd.\n\nHalveer de omsteltijd en je kunt de serie halveren bij hetzelfde tijdverlies: de helft minder voorraad. Of houd de serie gelijk en win capaciteit, maar dat loont alleen op de bottleneck (de langzaamste stap).',
+      parts: [
+        {
+          id: 'what',
+          title: 'Wat telt als omstellen',
+          teach: [
+            'Een omstelling (changeover, ook setup) is een machine ombouwen van product A naar product B: ander gereedschap, andere instellingen, ander materiaal. De omsteltijd loopt van het laatste goede product A tot het eerste goede product B op volle snelheid.\n\nDus de proefruns en het afstellen aan het eind tellen mee, en daar zit veel verborgen tijd. Op een pers of spuitgietmachine ben je al snel een uur of meer kwijt.',
+          ],
+          why: [
+            'De machine maakt pas weer geld als er goede stuks op volle snelheid uitkomen. Alles daarvoor, ook proefstukken en bijstellen, is nog omstellen.',
+          ],
+          simpler: [
+            'Denk aan de pitstop in de autorace. De tijd loopt van het moment dat de wagen stopt tot de wagen weer op volle snelheid rijdt. Alleen de banden wisselen meten zou veel te mooi zijn.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'internal',
+          title: 'Intern en extern werk',
+          teach: [
+            'Intern werk kan alleen als de machine stilstaat: de matrijs wisselen (het gereedschap waarin de vorm van het product zit; in de kunststof zegt men ook wel mal). Extern werk kan terwijl de machine nog draait: de volgende matrijs halen, voorverwarmen, gereedschap en papieren klaarleggen.\n\nIn de meeste fabrieken is een groot deel van de stop extern werk op het verkeerde moment: mensen die rondlopen op zoek naar een kraan, een klem of de instelkaart (het blad met de juiste machine-instellingen per product).',
+          ],
+          why: [
+            'Extern werk heeft de stilstaande machine niet nodig, dus het kan vooraf. Elke minuut ervan die toch in de stop valt, verlengt de stilstand zonder reden.',
+          ],
+          simpler: [
+            'Denk aan het diner met gasten. De tafel dekken kan al terwijl de gasten nog onderweg zijn. Het eten opscheppen kan pas als ze er zijn. Wie alles pas doet bij de deur, laat iedereen wachten.',
+          ],
+          ask: ['r0', 'c1'],
+        },
+        {
+          id: 'smed',
+          title: 'SMED in stappen',
+          teach: [
+            'SMED (single-minute exchange of die) mikt op omstellingen onder de 10 minuten: een aantal minuten van één cijfer. Shigeo Shingo gaf de aanpak zijn naam en werkte hem uit, op basis van het sneller wisselen van matrijzen bij Toyota.\n\nDe stappen: film een omstelling en schrijf elke stap op; markeer intern of extern; haal extern werk uit de stop; maak intern werk extern (matrijzen voorverwarmen, gereedschap naast de machine voorinstellen); stroomlijn daarna wat overblijft, bijvoorbeeld snelspanners in plaats van bouten.',
+          ],
+          why: [
+            'Elke stap haalt een ander soort tijd uit de stilstand. Eerst zichtbaar maken wat er gebeurt, dan werk verplaatsen naar vóór de stop, en pas daarna het overblijvende werk sneller maken.',
+          ],
+          simpler: [
+            'Denk aan de verbouwing van de winkel in de nacht. Alles wat vooraf kan, doe je overdag, zodat de winkel zo kort mogelijk dicht is. Pas daarna ga je het werk in de nacht zelf versnellen.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'adjust',
+          title: 'Afstellen: de grootste vreter',
+          teach: [
+            'Afstellen is de grootste tijdvreter: proberen en bijstellen is vaak de helft van een omstelling.\n\nDe technische oplossing: vaste aanslagen (waar het gereedschap tegenaan schuift), paspennen, standaard matrijshoogtes en instelkaarten, zodat de instelling in één keer goed is. Moeten afstellen betekent dat de instelling niet vastligt. Scherpe vraag op de vloer: “Hoeveel proefstuks heb je nodig voor het eerste goede, en waarom?”',
+          ],
+          why: [
+            'Als de goede instelling niet vastligt, moet je ernaar zoeken met proefstukken. Een vaste aanslag of paspen legt de instelling vast, zodat zoeken niet meer nodig is.',
+          ],
+          simpler: [
+            'Denk aan het afstellen van de radiozender. Draaien, luisteren, terugdraaien kost tijd. Met de knop die op de zender klikt, zit je er direct op.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'batch',
+          title: 'Omsteltijd en seriegrootte',
+          teach: [
+            'Dan de afweging met seriegrootte (batch size): hoeveel stuks je maakt tussen twee omstellingen. De gemiddelde voorraad is ongeveer een halve serie. Bij lange omsteltijden draaien planners grote series om minder tijd te verliezen, en dan groeien voorraad en doorlooptijd.\n\nHalveer de omsteltijd en je kunt de serie halveren bij hetzelfde tijdverlies: de helft minder voorraad. Of houd de serie gelijk en win capaciteit, maar dat loont alleen op de bottleneck (de langzaamste stap).',
+          ],
+          why: [
+            'Omstellen kost tijd per serie, dus bij lange omsteltijd maak je liever veel stuks per keer. Wordt omstellen korter, dan kun je vaker wisselen en blijft er minder voorraad liggen.',
+          ],
+          simpler: [
+            'Denk aan de boodschappen. Ligt de winkel dichtbij, dan haal je weinig per bezoek. Ligt de winkel ver weg, dan koop je veel tegelijk in. Hoe korter de reis, hoe kleiner de voorraad thuis.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Spuitgieten (gesmolten kunststof in een matrijs persen), matrijswissel 90 minuten. De video laat zien: 25 minuten matrijs, kraan en gereedschap halen; 15 minuten koelwater aansluiten; 20 minuten matrijs opwarmen; 30 minuten proefschoten (teststukken tot ze goed zijn).\n\nAlles vooraf klaarzetten scheelt 25 minuten. Voorverwarmen op een apart opwarmstation scheelt 20. Snelkoppelingen (slangen die je erop klikt) brengen het water van 15 naar 5 minuten.\n\nNieuwe omsteltijd: 5 + 30 = 35 minuten. Bij 4 omstellingen per dag levert dat 4 × 55 = 220 minuten per dag op.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Spuitgieten (gesmolten kunststof in een matrijs persen), matrijswissel 90 minuten. De video laat zien: 25 minuten matrijs, kraan en gereedschap halen; 15 minuten koelwater aansluiten; 20 minuten matrijs opwarmen; 30 minuten proefschoten (teststukken tot ze goed zijn).\n\nAlles vooraf klaarzetten scheelt 25 minuten. Voorverwarmen op een apart opwarmstation scheelt 20. Snelkoppelingen (slangen die je erop klikt) brengen het water van 15 naar 5 minuten.\n\nNieuwe omsteltijd: 5 + 30 = 35 minuten. Bij 4 omstellingen per dag levert dat 4 × 55 = 220 minuten op, of je draait 8 kleinere series per dag voor 280 minuten in plaats van de oude 360.',
-      },
       said: 'Wat engineers zeggen: “De helft van onze omsteltijd staan we te wachten op de heftruck met de volgende matrijs. Dat is extern werk dat we intern doen.”',
       recall: [
         {
@@ -2010,17 +2066,41 @@ export default {
           why: '4 × (50 − 20) = 120 minuten.',
         },
         {
-          q: 'Eén omstelling duurt 30 minuten. De netto beschikbare tijd is 15 uur per dag, en maximaal 10% daarvan mag naar omstellen. Hoeveel omstellingen passen er per dag?',
-          number: 3,
-          tolerance: 0.1,
-          unit: 'omstellingen',
-          why: '10% van 900 minuten = 90 minuten; 90 / 30 = 3 omstellingen.',
+          q: 'Wat telt mee in de omsteltijd?',
+          options: ['Het wisselen van het gereedschap zelf', 'Van het laatste goede product A tot het eerste goede product B op volle snelheid', 'De tijd tot de machine weer draait, ook zonder goede stuks', 'De tijd waarin de operator het gereedschap vastpakt'],
+          answer: 'Van het laatste goede product A tot het eerste goede product B op volle snelheid',
+          why: 'Proefruns en afstellen aan het eind horen erbij, want pas daarna maakt de machine weer goede stuks op volle snelheid.',
         },
         {
           q: 'Waarom verlaagt een kortere omsteltijd de voorraad?',
           options: ['Je hebt minder operators nodig per omstelling en per dienst', 'De machine draait sneller', 'De kwaliteit van de serie stijgt vanzelf', 'Je kunt kleinere series draaien bij hetzelfde tijdverlies'],
           answer: 'Je kunt kleinere series draaien bij hetzelfde tijdverlies',
           why: 'De gemiddelde voorraad is ongeveer een halve serie; kleinere series betekenen minder voorraad en een kortere doorlooptijd.',
+        },
+        {
+          q: 'Wat is meestal de grootste tijdvreter in een omstelling?',
+          options: ['Het halen van het gereedschap uit de kast', 'Het aansluiten van slangen en kabels', 'Afstellen: proberen en bijstellen tot het goed is', 'Het schoonmaken van de machine'],
+          answer: 'Afstellen: proberen en bijstellen tot het goed is',
+          why: 'Proberen en bijstellen is vaak de helft van een omstelling, omdat de instelling niet vastligt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen van SMED in de juiste volgorde.',
+          kind: 'order',
+          items: ['Film een omstelling en schrijf elke stap op', 'Markeer elke stap als intern of extern', 'Haal extern werk uit de stop', 'Maak intern werk extern', 'Stroomlijn wat overblijft'],
+          why: 'Eerst zichtbaar maken en indelen, dan extern werk vóór de stop halen, intern werk extern maken en tot slot het restant stroomlijnen.',
+        },
+        {
+          q: 'Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Intern werk', 'Kan alleen als de machine stilstaat'],
+            ['Extern werk', 'Kan terwijl de machine nog draait'],
+            ['Instelkaart', 'Blad met de juiste instellingen per product'],
+            ['Vaste aanslag', 'Waar het gereedschap tegenaan schuift'],
+          ],
+          why: 'Intern en extern verschillen in of de machine stil moet staan, de instelkaart legt de instellingen vast en een vaste aanslag zorgt dat de instelling in één keer goed is.',
         },
       ],
       situation: {
@@ -2055,17 +2135,82 @@ export default {
           why: 'De machine staat korter stil, maar het werk zelf blijft. Met afstemming erbij kost het vaak iets meer mensuren.',
         },
       ],
-      teach: [
-        'Een SMED-workshop begint met een keuze: de machine waar omstellen het meeste kost, meestal de bottleneck of de machine met de meeste omstellingen. Het team: de operator, de omsteller (die de machine ombouwt), iemand van onderhoud en een begeleider.\n\nJe filmt één hele omstelling, van het laatste goede product tot het eerste goede product van de volgende order. Film het proces, niet de persoon, en zeg dat vooraf hardop.',
-        'Daarna kijk je samen de video. In een omstelanalyse (changeover analysis) schrijf je elke stap op met begin- en eindtijd, en of hij intern is (machine moet stil) of extern (kan terwijl hij draait).\n\nTeken ook het looppad op een plattegrond: een spaghettidiagram (spaghetti diagram). Een omsteller die 400 meter loopt voor één omstelling is geen uitzondering; elke lijn op de tekening is tijd zonder dat de machine draait.',
-        'De snelle winst zit in extern werk naar vóór de stop halen. Een checklist van wat klaar moet staan. Een omstelkar (changeover cart) met alle gereedschap, klemmen en de instelkaart op vaste plekken. De volgende matrijs al bij de machine.\n\nParallel werken (parallel working), twee mensen tegelijk aan het interne werk, verkort de stilstand maar niet de mensuren. Doe het op de bottleneck, waar elke minuut stilstand output kost.',
-        'Leg het nieuwe werk vast in een omstelstandaard (standard changeover sheet): de stappen in volgorde, wie wat doet, en de doeltijd. Meet de volgende omstellingen en zet de tijd op het bord bij de lijn.\n\nIn een eerste ronde is 30 tot 50% korter een veelgehoorde uitkomst, zonder investering. Daarna wordt het technischer: snelspanners, vaste aanslagen, voorinstellen buiten de machine.',
-        'De bekendste valkuil: de workshopwinst zakt binnen een paar maanden weg, omdat niemand eigenaar is van de standaard en de omstelkar leeg raakt.\n\nOok weerstand is normaal. Een omsteller die al twintig jaar omstelt, kan de camera opvatten als bewijs dat hij te langzaam is. Laat hem zelf de verspilling in de video aanwijzen. Scherpe vraag: “Wie is eigenaar van de omstelstandaard, en wanneer meten we de volgende vijf omstellingen?”',
+      parts: [
+        {
+          id: 'pick',
+          title: 'Kies en film',
+          teach: [
+            'Een SMED-workshop begint met een keuze: de machine waar omstellen het meeste kost, meestal de bottleneck of de machine met de meeste omstellingen. Het team: de operator, de omsteller (die de machine ombouwt), iemand van onderhoud en een begeleider.\n\nJe filmt één hele omstelling, van het laatste goede product tot het eerste goede product van de volgende order. Film het proces, niet de persoon, en zeg dat vooraf hardop.',
+          ],
+          why: [
+            'Op de bottleneck of de machine met de meeste omstellingen levert elke minuut winst het meest op. Film je het proces en niet de persoon, dan gaat het gesprek over de werkwijze en niet over schuld.',
+          ],
+          simpler: [
+            'Denk aan de ringweg met verkeersproblemen. Je begint met het drukste kruispunt en filmt het verkeer, zodat je het patroon ziet. Je filmt niet de chauffeur die toevallig te laat was.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'analyse',
+          title: 'Samen kijken en tekenen',
+          teach: [
+            'Daarna kijk je samen de video. In een omstelanalyse (changeover analysis) schrijf je elke stap op met begin- en eindtijd, en of hij intern is (machine moet stil) of extern (kan terwijl hij draait).\n\nTeken ook het looppad op een plattegrond: een spaghettidiagram (spaghetti diagram). Een omsteller die 400 meter loopt voor één omstelling is geen uitzondering; elke lijn op de tekening is tijd zonder dat de machine draait.',
+          ],
+          why: [
+            'Wie het werk doet, merkt zijn eigen zoek- en looptijd nauwelijks. Door elke stap met tijd en elke looproute op papier te zetten, wordt zichtbaar wat anders onzichtbaar blijft.',
+          ],
+          simpler: [
+            'Denk aan de gps-track van de fietstocht. Op de kaart zie je waar je omreed, terwijl het tijdens het fietsen niet opviel. Pas dan weet je waar tijd verloren ging.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'quick',
+          title: 'Snelle winst: extern vooraf',
+          teach: [
+            'De snelle winst zit in extern werk naar vóór de stop halen. Een checklist van wat klaar moet staan. Een omstelkar (changeover cart) met alle gereedschap, klemmen en de instelkaart op vaste plekken. De volgende matrijs al bij de machine.\n\nParallel werken (parallel working), twee mensen tegelijk aan het interne werk, verkort de stilstand maar niet de mensuren. Doe het op de bottleneck, waar elke minuut stilstand output kost.',
+          ],
+          why: [
+            'Werk dat vooraf kan, hoeft de machine niet stil te zetten. Parallel werken splitst het interne werk, maar dat vraagt afstemming, dus de stilstand daalt minder dan de helft.',
+          ],
+          simpler: [
+            'Denk aan de scènewissel in het theater. De volgende decorstukken staan al klaar achter het gordijn en alle gereedschap ligt op vaste plekken. Dan is de wissel zo gebeurd.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'standard',
+          title: 'De standaard vastleggen',
+          teach: [
+            'Leg het nieuwe werk vast in een omstelstandaard (standard changeover sheet): de stappen in volgorde, wie wat doet, en de doeltijd. Meet de volgende omstellingen en zet de tijd op het bord bij de lijn.\n\nIn een eerste ronde is 30 tot 50% korter een veelgehoorde uitkomst, zonder investering. Daarna wordt het technischer: snelspanners, vaste aanslagen, voorinstellen buiten de machine.',
+          ],
+          why: [
+            'Zonder vastgelegde stappen valt iedereen terug op eigen gewoontes. Een gemeten doeltijd op het bord laat meteen zien wanneer de omstelling weer langer duurt.',
+          ],
+          simpler: [
+            'Denk aan de checklist van de piloot voor de start. Elke stap staat er in volgorde, zodat niemand op het geheugen hoeft te vertrouwen. Wie afwijkt, ziet het direct.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'trap',
+          title: 'Valkuil en weerstand',
+          teach: [
+            'De bekendste valkuil: de workshopwinst zakt binnen een paar maanden weg, omdat niemand eigenaar is van de standaard en de omstelkar leeg raakt.\n\nOok weerstand is normaal. Een omsteller die al twintig jaar omstelt, kan de camera opvatten als bewijs dat hij te langzaam is. Laat hem zelf de verspilling in de video aanwijzen. Scherpe vraag: “Wie is eigenaar van de omstelstandaard, en wanneer meten we de volgende vijf omstellingen?”',
+          ],
+          why: [
+            'Een nieuwe werkwijze blijft alleen bestaan als iemand erop let en het bijhoudt. Wie zelf de verspilling ziet, voelt zich niet beoordeeld en werkt dus mee aan de verbetering.',
+          ],
+          simpler: [
+            'Denk aan de nieuwe sportroutine. Zonder afspraak en iemand die erop let, is ze in maart vergeten. Zodra iemand het vaste moment bewaakt, blijft het bestaan.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een kantbank (een pers die plaat zet) heeft een omstelling van 48 minuten. De video laat zien: 12 minuten gereedschap zoeken en halen, 4 minuten het programma laden, 16 minuten gereedschap wisselen, 16 minuten proefbuigen en meten.\n\nZoeken gaat naar vóór de stop met een omstelkar: 12 minuten extern. Het programma laden kan terwijl de vorige order nog loopt: 4 minuten extern. Met een vaste hoekmeting en de juiste instelwaarden van de vorige keer zakt proefbuigen van 16 naar 12 minuten.\n\nNieuwe omstelling: 16 + 12 = 28 minuten, 20 minuten (42%) korter. Bij 3 omstellingen per dag is dat een uur per dag terug.',
+          },
+          ask: ['r4', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een kantbank (een pers die plaat zet) heeft een omstelling van 48 minuten. De video laat zien: 12 minuten gereedschap zoeken en halen, 4 minuten het programma laden, 16 minuten gereedschap wisselen, 16 minuten proefbuigen en meten.\n\nZoeken gaat naar vóór de stop met een omstelkar: 12 minuten extern. Het programma laden kan terwijl de vorige order nog loopt: 4 minuten extern. Met een vaste hoekmeting en de juiste instelwaarden van de vorige keer zakt proefbuigen van 16 naar 12 minuten.\n\nNieuwe omstelling: 16 + 12 = 28 minuten, 20 minuten (42%) korter. Bij 3 omstellingen per dag is dat een uur per dag terug.',
-      },
       said: 'Wat engineers zeggen: “Twaalf minuten van de omstelling liep hij rond met een klem in zijn hand. Met de omstelkar is dat weg.”',
       recall: [
         {
@@ -2075,11 +2220,10 @@ export default {
           why: 'Twee mensen verdelen het werk, maar afstemming is een nieuwe taak voor beiden. Met bijvoorbeeld 4 minuten elk gaat 30 minuten naar 15 + 4 = 19, niet naar 15. Werk splitsen geeft zelden een nette halvering.',
         },
         {
-          q: 'Een omstelling gaat van 50 naar 30 minuten. Er zijn 3 omstellingen per dag, 5 dagen per week. Hoeveel uur per week komt er vrij?',
-          number: 5,
-          tolerance: 0.1,
-          unit: 'uur',
-          why: '50 − 30 = 20 minuten per omstelling; 20 × 3 × 5 = 300 minuten per week, dat is 5 uur.',
+          q: 'Een omstelanalyse toont dat een flink deel van de omstelling extern werk is. Wat doe je ermee?',
+          options: ['Dat deel schrappen, want extern werk is overbodig', 'Dat deel door twee mensen tegelijk laten doen tijdens de stop', 'Dat deel naar vóór de stop verplaatsen, zodat de machine korter stilstaat', 'Dat deel na de stop uitvoeren'],
+          answer: 'Dat deel naar vóór de stop verplaatsen, zodat de machine korter stilstaat',
+          why: 'Extern werk heeft de stilstaande machine niet nodig. Vooraf doen haalt het uit de stilstand.',
         },
         {
           q: 'Wat maakt een SMED-verbetering blijvend?',
@@ -2092,6 +2236,31 @@ export default {
           options: ['Zo kun je de omsteller later beoordelen', 'Mensen onderschatten zoeken en lopen; de video toont elke stap', 'De klant eist bij elke audit een video van elke omstelling op de lijn', 'Een video is sneller dan een gesprek'],
           answer: 'Mensen onderschatten zoeken en lopen; de video toont elke stap',
           why: 'Wie het werk doet, ziet zijn eigen zoek- en looptijd nauwelijks. De video met tijden maakt het zichtbaar.',
+        },
+        {
+          q: 'De omsteller vindt de camera bedreigend. Wat is de beste reactie?',
+          options: ['De camera weghalen en op het gevoel schatten', 'De omsteller zelf de verspilling in de video laten aanwijzen', 'De video voor de leidinggevende bewaren', 'De omsteller laten weten dat de film verplicht is'],
+          answer: 'De omsteller zelf de verspilling in de video laten aanwijzen',
+          why: 'Wie zelf de verspilling ziet, voelt zich niet beoordeeld en werkt mee aan de verbetering.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen van een SMED-workshop in de juiste volgorde.',
+          kind: 'order',
+          items: ['Kies de machine waar omstellen het meeste kost', 'Film één hele omstelling', 'Kijk samen de video en markeer intern en extern', 'Haal extern werk naar vóór de stop', 'Leg de omstelstandaard vast en meet'],
+          why: 'Eerst kiezen en filmen, dan samen analyseren, extern werk vóór de stop halen en tot slot de standaard vastleggen en meten.',
+        },
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Omstelanalyse', 'Elke stap met tijd, intern of extern'],
+            ['Spaghettidiagram', 'Het looppad op een plattegrond'],
+            ['Omstelkar', 'Gereedschap en instelkaart op vaste plekken'],
+            ['Omstelstandaard', 'Stappen, wie wat doet en de doeltijd'],
+          ],
+          why: 'De analyse zet elke stap op papier, het spaghettidiagram laat looproutes zien, de kar houdt alles klaar en de standaard legt de werkwijze vast.',
         },
       ],
       situation: {
@@ -2125,46 +2294,140 @@ export default {
           why: 'In de formule staat een wortel. De helft van de omstelkosten geeft √0,5 = 0,71 keer de serie: zo’n 30% kleiner.',
         },
       ],
-      teach: [
-        'Bij de seriegrootte (het aantal stuks tussen twee omstellingen) trekken twee kosten tegen elkaar in. Omstelkosten (setup cost): wat elke omstelling kost aan uren, opstartafval en verloren output. Grote series betekenen minder omstellingen.\n\nVoorraadkosten (holding cost): wat een stuk op voorraad per jaar kost aan geld dat vastzit, ruimte, verzekering en het risico dat het verouderd raakt. Vaak genoemd: 20 tot 30% van de voorraadwaarde per jaar, maar vraag de controller naar het eigen getal.',
-        'De klassieke formule is de EOQ (economic order quantity), van Ford Harris uit 1913: Q = √(2 × D × S / H). D is de vraag per jaar, S de omstelkosten per keer, H de voorraadkosten per stuk per jaar.\n\nVoorbeeld: 12.000 stuks per jaar, €150 per omstelling, €2 per stuk per jaar. 2 × 12.000 × 150 / 2 = 1.800.000; de wortel daarvan is zo’n 1.340 stuks.\n\nMaakt de machine de serie zelf, dan geeft een variant (economic production quantity) een iets grotere serie.',
-        'De gemiddelde voorraad door het seriegewijs maken heet de cyclusvoorraad (cycle stock): ongeveer een halve serie. Een serie van 1.340 geeft zo’n 670 stuks die gemiddeld op de plank liggen.\n\nDe formule neemt een gelijkmatige vraag aan, en omstelkosten die echt geld zijn. Op een machine met ruim reserve kost een omstelling alleen het uur van de omsteller en wat opstartafval: geen verloren output. Dan is S klein en de juiste serie ook.',
-        'Op de bottleneck (de langzaamste stap) is het andersom: elke omstelminuut kost output van de hele fabriek. Daar reken je eerst met een omsteltijdbudget (changeover time budget): beschikbare tijd min productietijd is de tijd die overblijft voor omstellen.\n\n80 uur beschikbaar, 68 uur productie: 12 uur budget. Bij 45 minuten per omstelling passen er 16 per week. Met 8 producten draait elk product twee keer per week.',
-        'Lean en de EOQ verschillen van uitgangspunt. De EOQ neemt de omstelkosten als gegeven; lean zegt: maak de omstelling korter met SMED, dan wordt de juiste serie vanzelf kleiner.\n\nDe typische fout: een seriegrootte die jaren geleden in het ERP-systeem (de software voor planning en voorraad) is gezet en nooit meer is herzien. Scherpe vraag: “Welke omsteltijd en voorraadkosten zitten in die seriegrootte, en is dit de bottleneck?”',
+      parts: [
+        {
+          id: 'costs',
+          title: 'Twee kosten trekken tegen elkaar',
+          teach: [
+            'Bij de seriegrootte (het aantal stuks tussen twee omstellingen) trekken twee kosten tegen elkaar in. Omstelkosten (setup cost): wat elke omstelling kost aan uren, opstartafval en verloren output. Grote series betekenen minder omstellingen.\n\nVoorraadkosten (holding cost): wat een stuk op voorraad per jaar kost aan geld dat vastzit, ruimte, verzekering en het risico dat het verouderd raakt. Vaak genoemd: 20 tot 30% van de voorraadwaarde per jaar, maar vraag de controller naar het eigen getal.',
+          ],
+          why: [
+            'Een grote serie spreidt de omstelkosten over veel stuks, maar laat meer voorraad liggen. Een kleine serie houdt de voorraad laag, maar betaalt vaker voor omstellen.',
+          ],
+          simpler: [
+            'Denk aan de brandhoutvoorraad bij de kachel. Elke rit naar het bos kost tijd, dus je haalt veel tegelijk. Maar grote stapels nemen ruimte in en kunnen nat worden.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'eoq',
+          title: 'De klassieke formule',
+          teach: [
+            'De klassieke formule is de EOQ (economic order quantity), van Ford Harris uit 1913. Hij weegt de omstelkosten per keer af tegen de voorraadkosten per stuk per jaar, bij een gegeven vraag per jaar.\n\nDe beste serie groeit met de wortel van de omstelkosten, niet evenredig: halveer je de omstelkosten, dan wordt de beste serie zo’n 30% kleiner. Maakt de machine de serie zelf, dan geeft een variant (economic production quantity) een iets grotere serie.',
+          ],
+          why: [
+            'Met hogere omstelkosten loont een grotere serie, maar de voorraadkosten groeien mee met de serie. Daardoor verschuift het beste punt minder dan de kosten zelf.',
+          ],
+          simpler: [
+            'Denk aan de bevoorrading van de berghut met de helikopter. Is elke vlucht duur, dan bestel je veel per keer. Wordt de vlucht goedkoper, dan bestel je kleinere ladingen, al niet precies evenredig.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'stock',
+          title: 'Cyclusvoorraad en reserve',
+          teach: [
+            'De gemiddelde voorraad door het seriegewijs maken heet de cyclusvoorraad (cycle stock): ongeveer een halve serie. Een serie van 1.000 geeft zo’n 500 stuks die gemiddeld op de plank liggen.\n\nDe formule neemt een gelijkmatige vraag aan, en omstelkosten die echt geld zijn. Op een machine met ruim reserve kost een omstelling alleen het uur van de omsteller en wat opstartafval: geen verloren output. Dan is de juiste serie ook klein.',
+          ],
+          why: [
+            'Direct na het maken is de voorraad vol en vlak voor de volgende serie bijna leeg. Het gemiddelde ligt daar ongeveer midden tussen, dus een kleinere serie geeft minder voorraad.',
+          ],
+          simpler: [
+            'Denk aan de koffievoorraad op kantoor. Net na de levering is de kast vol, vlak voor de volgende levering bijna leeg. Gemiddeld zit er dus tussen vol en leeg in.',
+          ],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'bottleneck',
+          title: 'Op de bottleneck: het budget',
+          teach: [
+            'Op de bottleneck (de langzaamste stap) is het andersom: elke omstelminuut kost output van de hele fabriek. Daar reken je eerst met een omsteltijdbudget (changeover time budget): beschikbare tijd min productietijd is de tijd die overblijft voor omstellen.\n\n80 uur beschikbaar, 68 uur productie: 12 uur budget. Bij 45 minuten per omstelling passen er 16 per week. Met 8 producten draait elk product twee keer per week.',
+          ],
+          why: [
+            'Op de bottleneck gaat elke minuut stilstand van de output af, dus geld als maatstaf werkt niet. Je kijkt eerst hoeveel tijd er overblijft en verdeelt die over de omstellingen.',
+          ],
+          simpler: [
+            'Denk aan het weekbudget aan vrije tijd. Wat overblijft na werk en slapen is de tijd die je voor reizen kunt gebruiken. Daar plan je de reizen binnen.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'lean',
+          title: 'Lean tegenover EOQ',
+          teach: [
+            'Lean en de EOQ verschillen van uitgangspunt. De EOQ neemt de omstelkosten als gegeven; lean zegt: maak de omstelling korter met SMED, dan wordt de juiste serie vanzelf kleiner.\n\nDe typische fout: een seriegrootte die jaren geleden in het ERP-systeem (de software voor planning en voorraad) is gezet en nooit meer is herzien. Scherpe vraag: “Welke omsteltijd en voorraadkosten zitten in die seriegrootte, en is dit de bottleneck?”',
+          ],
+          why: [
+            'De EOQ vraagt je de omstelkosten te accepteren. Lean verandert ze juist, waardoor de afweging helemaal anders uitvalt. Een oude seriegrootte in het systeem negeert dat.',
+          ],
+          simpler: [
+            'Denk aan het thermostaatschema dat jaren geleden is ingesteld en dat niemand heeft herzien. Het blijft stoken terwijl de bewoners al lang anders leven.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een machine heeft 75 uur per week beschikbaar. Voor de vraag van deze week is 63 uur productie nodig. Een omstelling duurt 40 minuten. Er draaien 6 producten.\n\nOmsteltijdbudget = 75 − 63 = 12 uur = 720 minuten; 720 / 40 = 18 omstellingen per week.',
+            ask: 'Hoe vaak per week kan elk product draaien, als elk even vaak langskomt? En wat zijn de serie en de cyclusvoorraad van een product met een vraag van 1.200 stuks per week?',
+            reveal: '18 / 6 = 3 keer per week per product. Serie: 1.200 / 3 = 400 stuks; cyclusvoorraad ongeveer de helft, 200 stuks.\n\nMet SMED van 40 naar 20 minuten passen er 36 omstellingen: elk product 6 keer per week, series van 200, cyclusvoorraad 100. Of je houdt de series en wint 6 uur capaciteit, maar dat loont alleen op de bottleneck.',
+          },
+          ask: ['r5', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een machine heeft 75 uur per week beschikbaar. Voor de vraag van deze week is 63 uur productie nodig. Een omstelling duurt 40 minuten. Er draaien 6 producten.\n\nOmsteltijdbudget = 75 − 63 = 12 uur = 720 minuten; 720 / 40 = 18 omstellingen per week.',
-        ask: 'Hoe vaak per week kan elk product draaien, als elk even vaak langskomt? En wat zijn de serie en de cyclusvoorraad van een product met een vraag van 1.200 stuks per week?',
-        reveal: '18 / 6 = 3 keer per week per product. Serie: 1.200 / 3 = 400 stuks; cyclusvoorraad ongeveer de helft, 200 stuks.\n\nMet SMED van 40 naar 20 minuten passen er 36 omstellingen: elk product 6 keer per week, series van 200, cyclusvoorraad 100. Of je houdt de series en wint 6 uur capaciteit, maar dat loont alleen op de bottleneck.',
-      },
       said: 'Wat engineers zeggen: “Die serie van 5.000 staat al sinds de invoering van het ERP-systeem. De omsteltijd is sindsdien gehalveerd.”',
       recall: [
         {
           q: 'De EOQ-formule weegt de omstelkosten per omstelling af tegen de voorraadkosten per stuk per jaar. Een SMED-project verlaagt de omstelkosten per omstelling met 75%. Wat gebeurt er met de economische seriegrootte?',
           options: ['Die daalt ook met 75%, omdat de seriegrootte meebeweegt met de omstelkosten', 'Die blijft gelijk, omdat de voorraadkosten per stuk niet zijn veranderd', 'Die halveert, omdat de seriegrootte de wortel van de omstelkosten volgt', 'Die stijgt, omdat goedkopere omstellingen langere series aantrekkelijk maken'],
           answer: 'Die halveert, omdat de seriegrootte de wortel van de omstelkosten volgt',
-          why: 'EOQ = √(2 × D × S / H). Een kwart van de omstelkosten S geeft de helft van de serie, want √0,25 = 0,5. Goedkopere omstellingen betekenen kleinere series en minder voorraad.',
+          why: 'De beste serie volgt de wortel van de omstelkosten. Een kwart van de omstelkosten geeft de helft van de serie, want de wortel van een kwart is een half. Goedkopere omstellingen betekenen kleinere series en minder voorraad.',
         },
         {
-          q: 'Een machine heeft 75 uur per week beschikbaar en de productie vraagt 66 uur. Eén omstelling duurt 45 minuten. Hoeveel omstellingen passen er maximaal per week?',
-          number: 12,
-          tolerance: 0.1,
-          unit: 'omstellingen',
-          hint: 'De tijd die overblijft voor omstellen, in minuten, gedeeld door één omstelling.',
-          why: '75 − 66 = 9 uur = 540 minuten; 540 / 45 = 12 omstellingen.',
+          q: 'Wat gebeurt er met het aantal omstellingen dat in het omsteltijdbudget past als de omsteltijd halveert?',
+          options: ['Het aantal blijft gelijk', 'Het aantal verdubbelt ongeveer', 'Het aantal halveert ook', 'Het aantal daalt met zo’n 30%'],
+          answer: 'Het aantal verdubbelt ongeveer',
+          why: 'Het budget aan tijd blijft gelijk. Duurt een omstelling half zo lang, dan passen er ongeveer twee keer zoveel in.',
         },
         {
-          q: 'Door SMED dalen de omstelkosten tot een kwart; de vraag en de voorraadkosten blijven gelijk. Wat doet de EOQ?',
-          options: ['Die halveert', 'Die daalt tot een kwart', 'Die daalt met zo’n 30%', 'Die blijft gelijk'],
-          answer: 'Die halveert',
-          why: 'De EOQ hangt af van de wortel van de omstelkosten: √0,25 = 0,5, dus een halve serie.',
+          q: 'Een product wordt in series gemaakt bij een gelijkmatige vraag. Hoeveel van een serie ligt gemiddeld op voorraad, en hoe heet dat?',
+          options: ['Een kwart serie; dat is de veiligheidsvoorraad', 'Ongeveer een halve serie; dat is de cyclusvoorraad', 'De voorraad na de laatste omstelling; de buffer', 'Niets, want voorraad ontstaat pas vóór een storing'],
+          answer: 'Ongeveer een halve serie; dat is de cyclusvoorraad',
+          why: 'Direct na de serie is de voorraad vol en vlak voor de volgende bijna leeg, dus gemiddeld ligt er ongeveer een halve serie.',
         },
         {
           q: 'Een machine heeft veel reservecapaciteit. Hoe kijk je daar naar de omstelkosten?',
           options: ['Net als op de bottleneck: elke minuut kost output', 'Omstellen is daar gratis, dus serie van één stuk', 'Je neemt het volle uurtarief van de machine maal de omsteltijd', 'Alleen omsteller en opstartafval tellen, geen verloren output'],
           answer: 'Alleen omsteller en opstartafval tellen, geen verloren output',
           why: 'Met reserve haalt de machine de omsteltijd in. De echte kosten zijn de uren van de omsteller en wat afval, dus kleinere series lonen.',
+        },
+        {
+          q: 'Welke twee kosten trekken bij het kiezen van de seriegrootte tegen elkaar in?',
+          options: ['Materiaalkosten en loonkosten van de serie', 'Omstelkosten en voorraadkosten', 'Transportkosten en energiekosten van de serie', 'Afschrijving en verkoopkosten van de serie'],
+          answer: 'Omstelkosten en voorraadkosten',
+          why: 'Grote series betekenen minder omstelkosten maar meer voorraadkosten; kleine series het omgekeerde.',
+        },
+        {
+          q: 'Welke fout zie je vaak bij seriegroottes in het ERP-systeem van een fabriek die SMED heeft gedaan?',
+          options: ['De seriegrootte wordt wekelijks opnieuw berekend', 'De seriegrootte is jaren geleden gezet en nooit herzien', 'De seriegrootte is per machine anders ingesteld', 'De seriegrootte weegt voorraadkosten te zwaar'],
+          answer: 'De seriegrootte is jaren geleden gezet en nooit herzien',
+          why: 'Na SMED hoort een kleinere serie bij de nieuwe omsteltijd. Een oude waarde in het systeem houdt voorraad en doorlooptijd onnodig hoog.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen van het omsteltijdbudget in de juiste volgorde.',
+          kind: 'order',
+          items: ['Neem de beschikbare tijd', 'Trek de productietijd af', 'Deel het budget door de omsteltijd', 'Verdeel de omstellingen over de producten'],
+          why: 'Beschikbare tijd min productietijd geeft het budget, dat deel je door één omstelling en dat aantal verdeel je over de producten.',
+        },
+        {
+          q: 'Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Omstelkosten', 'Uren, opstartafval en verloren output per omstelling'],
+            ['Voorraadkosten', 'Vastzittend geld, ruimte, verzekering en veroudering'],
+            ['Cyclusvoorraad', 'Ongeveer een halve serie gemiddeld op voorraad'],
+            ['EOQ', 'Klassieke formule voor de beste serie'],
+          ],
+          why: 'Omstelkosten en voorraadkosten trekken tegen elkaar, de cyclusvoorraad volgt uit de serie en de EOQ weegt beide af.',
         },
       ],
       situation: {
@@ -2198,19 +2461,84 @@ export default {
           why: 'Van licht naar donker verdwijnt een restje van de vorige kleur in de volgende. Van zwart naar wit moet alles grondig schoon.',
         },
       ],
-      teach: [
-        'EPEI (every part every interval; het Lean Enterprise Institute schrijft EPEx) is hoe vaak elk product langskomt op een machine. Draait een machine al zijn producten in 2 dagen, dan is de EPEI 2 dagen.\n\nEen kortere EPEI betekent kleinere series, minder voorraad en sneller kunnen reageren. Maar het kost meer omstellingen. Lange omsteltijden en veel producten maken de EPEI vanzelf lang.',
-        'Een productwiel (product wheel) is een vaste volgorde die steeds herhaald wordt op een machine die meerdere producten maakt. Peter King beschrijft het in The Product Wheel Handbook. De lengte van één ronde is de EPEI.\n\nHardlopers (high runners) komen elke ronde langs. Langzaamlopers (slow movers) draaien elke tweede of vierde ronde, met wat meer voorraad om de tussentijd te overbruggen. Zo blijven de omstellingen binnen het omsteltijdbudget (de tijd die naast productie overblijft).',
-        'Vaak hangt de omsteltijd af van de volgorde: een volgordeafhankelijke omstelling (sequence-dependent changeover). Een omstelmatrix (changeover matrix) zet de tijd van elk product naar elk ander product in een tabel.\n\nLicht naar donker, allergeenvrij naar allergeen (stoffen waar mensen allergisch voor zijn), dun naar dik: kort. Andersom: lang reinigen. De volgorde van het wiel volgt de korte route door de matrix.',
-        'De lengte van het wiel kies je met twee getallen. Het omsteltijdbudget bepaalt hoeveel rondes er per week passen. De voorraad die je wilt houden bepaalt hoe lang een ronde mag duren: elke serie moet de vraag dekken tot de volgende ronde.\n\nReserveer per ronde wat tijd voor storingen en spoed, anders schuift het hele wiel elke keer op. Het idee lijkt op heijunka (egaliseren: elke periode dezelfde mix plannen).',
-        'Planners en lean-mensen verschillen hierover. Een vast wiel geeft rust, kleinere series en voorspelbare omstellingen. Plannen op klantorder via het ERP-systeem voelt flexibeler, maar geeft willekeurige volgordes en lange reinigingen.\n\nDe valkuil: elke spoedorder breekt het wiel, tot er niets van over is. Spreek af wanneer spoed mag. Scherpe vraag: “Wat is onze EPEI nu, en wat zou hij zijn met de omsteltijd na SMED?”',
+      parts: [
+        {
+          id: 'epei',
+          title: 'EPEI: het interval',
+          teach: [
+            'EPEI (every part every interval; het Lean Enterprise Institute schrijft EPEx) is hoe vaak elk product langskomt op een machine. Draait een machine al zijn producten in 2 dagen, dan is de EPEI 2 dagen.\n\nEen kortere EPEI betekent kleinere series, minder voorraad en sneller kunnen reageren. Maar het kost meer omstellingen. Lange omsteltijden en veel producten maken de EPEI vanzelf lang.',
+          ],
+          why: [
+            'Kom je vaker langs, dan hoeft elke serie minder te dekken, dus de serie en de voorraad krimpen. Elke keer langskomen betekent wel een omstelling, dus de omsteltijd begrenst hoe kort het kan.',
+          ],
+          simpler: [
+            'Denk aan de ronde van de postbode. Hoe korter de ronde, hoe vaker elke straat post krijgt. Maar de postbode moet dan ook vaker de wijk in en weer terug.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'wheel',
+          title: 'Het productwiel',
+          teach: [
+            'Een productwiel (product wheel) is een vaste volgorde die steeds herhaald wordt op een machine die meerdere producten maakt. Peter King beschrijft het in The Product Wheel Handbook. De lengte van één ronde is de EPEI.\n\nHardlopers (high runners) komen elke ronde langs. Langzaamlopers (slow movers) draaien elke tweede of vierde ronde, met wat meer voorraad om de tussentijd te overbruggen. Zo blijven de omstellingen binnen het omsteltijdbudget (de tijd die naast productie overblijft).',
+          ],
+          why: [
+            'Een vaste volgorde maakt omstellingen voorspelbaar en laat voorraad overeenkomen met de vaste tussentijd. Langzaamlopers hoeven niet elke ronde, omdat hun vraag klein genoeg is om hun voorraad langer te laten duren.',
+          ],
+          simpler: [
+            'Denk aan de vaste route van de afvalwagen. Het restafval wordt wekelijks opgehaald, het oud papier om de week. Zo past de route binnen de dag en blijft alles gedekt.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'matrix',
+          title: 'De omstelmatrix',
+          teach: [
+            'Vaak hangt de omsteltijd af van de volgorde: een volgordeafhankelijke omstelling (sequence-dependent changeover). Een omstelmatrix (changeover matrix) zet de tijd van elk product naar elk ander product in een tabel.\n\nLicht naar donker, allergeenvrij naar allergeen (stoffen waar mensen allergisch voor zijn), dun naar dik: kort. Andersom: lang reinigen. De volgorde van het wiel volgt de korte route door de matrix.',
+          ],
+          why: [
+            'Een restje van het vorige product moet verdwijnen voordat het volgende begint. Hoe groter het verschil tussen twee producten, hoe meer reiniging, dus de volgorde bepaalt de totale omsteltijd.',
+          ],
+          simpler: [
+            'Denk aan het schilderen van de kamers. Begin met licht, daarna donker: de kwast hoeft nauwelijks schoon. Andersom moet de roller grondig worden schoongemaakt, anders schemert de donkere verf door.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'length',
+          title: 'De lengte van het wiel',
+          teach: [
+            'De lengte van het wiel kies je met twee getallen. Het omsteltijdbudget bepaalt hoeveel rondes er per week passen. De voorraad die je wilt houden bepaalt hoe lang een ronde mag duren: elke serie moet de vraag dekken tot de volgende ronde.\n\nReserveer per ronde wat tijd voor storingen en spoed, anders schuift het hele wiel elke keer op. Het idee lijkt op heijunka (egaliseren: elke periode dezelfde mix plannen).',
+          ],
+          why: [
+            'De tijd voor omstellen zegt hoeveel rondes je kunt draaien. De voorraad die je mag houden zegt hoe lang een ronde mag duren. Beide samen leggen de lengte vast.',
+          ],
+          simpler: [
+            'Denk aan de speeltijd op de basisschool. Elke klas krijgt de speelplaats in vaste volgorde. De ronde duurt zo lang als alle klassen nodig hebben, en elke klas moet de pauze overbruggen tot de volgende beurt.',
+          ],
+          ask: ['r1', 'r0'],
+        },
+        {
+          id: 'trap',
+          title: 'Planners en lean',
+          teach: [
+            'Planners en lean-mensen verschillen hierover. Een vast wiel geeft rust, kleinere series en voorspelbare omstellingen. Plannen op klantorder via het ERP-systeem voelt flexibeler, maar geeft willekeurige volgordes en lange reinigingen.\n\nDe valkuil: elke spoedorder breekt het wiel, tot er niets van over is. Spreek af wanneer spoed mag. Scherpe vraag: “Wat is onze EPEI nu, en wat zou hij zijn met de omsteltijd na SMED?”',
+          ],
+          why: [
+            'Een wiel werkt alleen als de volgorde standhoudt. Breekt elke spoedorder de volgorde, dan keren de lange reinigingen en de wisselende series terug.',
+          ],
+          simpler: [
+            'Denk aan de dienstregeling van de bus. Als de chauffeurs naar eigen goeddunken afwijken, blijft er niets van het rooster over. Afspraken over wanneer afwijken mag, houden het rooster overeind.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een compoundeerlijn (een machine die kunststof met kleurstof mengt) maakt wit, geel en zwart. Omstelmatrix in minuten: wit naar geel 10, geel naar zwart 15, zwart naar wit 60 (grondig reinigen), wit naar zwart 20, zwart naar geel 50, geel naar wit 40.\n\nWiel 1: wit, geel, zwart, en terug naar wit: 10 + 15 + 60 = 85 minuten omstellen per ronde.',
+            ask: 'Hoeveel minuten kost wiel 2: wit, zwart, geel, en terug naar wit? Welk wiel kies je?',
+            reveal: 'Wiel 2: 20 + 50 + 40 = 110 minuten per ronde. Wiel 1 is 25 minuten per ronde korter.\n\nDe grote post blijft zwart naar wit (60 minuten); daar ligt de volgende SMED-kans, bijvoorbeeld een aparte schoonmaakset of een vaste reinigingsprocedure.',
+          },
+          ask: ['r5', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een compoundeerlijn (een machine die kunststof met kleurstof mengt) maakt wit, geel en zwart. Omstelmatrix in minuten: wit naar geel 10, geel naar zwart 15, zwart naar wit 60 (grondig reinigen), wit naar zwart 20, zwart naar geel 50, geel naar wit 40.\n\nWiel 1: wit, geel, zwart, en terug naar wit: 10 + 15 + 60 = 85 minuten omstellen per ronde.',
-        ask: 'Hoeveel minuten kost wiel 2: wit, zwart, geel, en terug naar wit? Welk wiel kies je?',
-        reveal: 'Wiel 2: 20 + 50 + 40 = 110 minuten per ronde. Wiel 1 is 25 minuten per ronde korter.\n\nBij 10 rondes per week scheelt dat ruim 4 uur. De grote post blijft zwart naar wit (60 minuten); daar ligt de volgende SMED-kans, bijvoorbeeld een aparte schoonmaakset of een vaste reinigingsprocedure.',
-      },
       said: 'Wat engineers zeggen: “We plannen nu op leverdatum, dus gaan we drie keer per week van zwart naar wit. Met een wiel is dat één keer.”',
       recall: [
         {
@@ -2220,12 +2548,10 @@ export default {
           why: 'Het wiel draait zo vaak als de omstelluren toelaten. Een kortere omstelling geeft meer omstellingen in dezelfde uren, dus een kortere EPEI. Meer producten of langere series maken het wiel trager.',
         },
         {
-          q: 'Een productwiel duurt 4 werkdagen. Product X wordt elke ronde gemaakt en de vraag is 250 stuks per werkdag. Hoe groot moet de serie van X zijn, in stuks?',
-          number: 1000,
-          tolerance: 1,
-          unit: 'stuks',
-          hint: 'De serie moet het uithouden tot X weer langskomt. Hoeveel werkdagen is dat?',
-          why: 'Elke serie moet de vraag tot de volgende ronde dekken: 4 × 250 = 1.000 stuks.',
+          q: 'Welke twee getallen bepalen de lengte van één ronde van een productwiel?',
+          options: ['De kostprijs en de verkoopprijs van het wiel', 'Het omsteltijdbudget en de voorraad die je wilt houden', 'Het aantal operators en het aantal machines op het wiel', 'De seriegrootte en de omsteltijd van één product'],
+          answer: 'Het omsteltijdbudget en de voorraad die je wilt houden',
+          why: 'Het budget bepaalt hoeveel rondes er per week passen, de gewenste voorraad hoe lang een ronde mag duren.',
         },
         {
           q: 'Een fabriek plant een productwiel op een lijn met kleurstof en reiniging tussen de producten. Waarom zet je daarin licht vóór donker?',
@@ -2238,6 +2564,37 @@ export default {
           options: ['Elke tweede of vierde ronde, met wat meer voorraad', 'Elke ronde een serie, hoe klein ook', 'Nooit in het wiel; dat product plan je er los buiten om', 'Alleen als er een spoedorder voor komt'],
           answer: 'Elke tweede of vierde ronde, met wat meer voorraad',
           why: 'Zo kost het niet elke ronde een omstelling, en dekt een iets grotere voorraad de langere tussentijd.',
+        },
+        {
+          q: 'Wat gebeurt er met serie en voorraad als je de EPEI van een machine verkort?',
+          options: ['De series worden groter en de voorraad stijgt', 'De series worden kleiner en de voorraad daalt, met meer omstellingen', 'De series en de voorraad veranderen niet', 'De omstellingen verdwijnen, dus de voorraad ook'],
+          answer: 'De series worden kleiner en de voorraad daalt, met meer omstellingen',
+          why: 'Vaker langskomen betekent dat elke serie minder tijd hoeft te dekken. Dat kost wel meer omstellingen.',
+        },
+        {
+          q: 'Een spoedorder komt binnen terwijl het wiel draait. Wat is verstandig?',
+          options: ['Het wiel direct aanpassen, want de klant gaat voor', 'Afspreken wanneer spoed het wiel mag breken, en dat meten', 'Niet aannemen zolang er een wiel is', 'De volgorde van het wiel loslaten'],
+          answer: 'Afspreken wanneer spoed het wiel mag breken, en dat meten',
+          why: 'Zonder afspraak breekt elke spoedorder het wiel tot er niets van over is. Met een regel blijft het wiel bruikbaar.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['EPEI', 'Hoe vaak elk product langskomt op de machine'],
+            ['Productwiel', 'Vaste volgorde die steeds herhaald wordt'],
+            ['Hardloper', 'Product dat elke ronde langskomt'],
+            ['Omstelmatrix', 'Tijd van elk product naar elk ander in een tabel'],
+          ],
+          why: 'EPEI is het interval, het wiel de vaste volgorde, hardlopers komen elke ronde en de matrix toont de omsteltijden per volgorde.',
+        },
+        {
+          q: 'Zet de stappen van het ontwerp van een productwiel in de juiste volgorde.',
+          kind: 'order',
+          items: ['Bepaal het omsteltijdbudget', 'Kies de volgorde via de korte route in de matrix', 'Laat elke serie de vraag tot de volgende ronde dekken', 'Reserveer tijd voor storingen en spoed'],
+          why: 'Het budget geeft het aantal rondes, de matrix de volgorde, de series volgen uit de vraag en de reserve houdt het wiel stabiel.',
         },
       ],
       situation: {
