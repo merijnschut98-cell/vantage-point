@@ -2563,24 +2563,83 @@ export default {
           "options": [
             "Often nobody: it falls between IT, OT and the builder",
             "IT, because it is simply a Windows PC",
-            "The machine builder, because he supplied the PC",
-            "The operator, because he works with it daily"
+            "The machine builder, because the builder supplied the PC",
+            "The operator, because the operator works with it daily"
           ],
           "answer": "Often nobody: it falls between IT, OT and the builder",
           "why": "Such PCs are the classic grey area. Without an agreement nobody patches, or IT patches without asking the builder."
         }
       ],
-      "teach": [
-        "IT/OT convergence is the growing together of office IT and the technology on the floor: the same networks, the same kinds of PCs and servers, and data that flows from the machine to the ERP and the cloud. That brings opportunities, but also the question of who is responsible for what.\n\nThe priorities still differ: OT puts availability and safety first, IT often confidentiality; see IT fundamentals, lesson “Why the OT network stands apart”.",
-        "Many parties work on the floor. IT runs the network, servers and office systems. The automation or OT department runs PLCs, SCADA and line PCs. Maintenance keeps the machines running. Production uses it all.\n\nFrom outside come the machine builder (OEM, original equipment manufacturer), who supplies the machine with its controls, and the system integrator: a company that connects systems from different suppliers and often writes the PLC or SCADA software.",
-        "The hardest part is the grey areas: the line PC with Windows, the switch in the machine cabinet, the MES server in the plant, the builder’s remote access. For each, it must be clear who decides, who does the work and who gets called.\n\nA RACI table makes that visible: per task, who is Responsible (does it), Accountable (ultimately answerable, one person), Consulted (is asked) and Informed (is kept up to date).",
-        "A well-known source of problems is shadow IT: systems a department buys or builds itself, outside IT and OT. Think of a data collector that production put on the line, or a Raspberry Pi with a dashboard.\n\nOften it solves a real problem, fast. But nobody patches it, nobody backs it up, and when the builder leaves, nobody knows how it works.",
-        "What experts debate: should OT sit under the IT director or under engineering? There is no fixed answer; the level-4 lesson of this topic, “Organising IT/OT convergence”, goes into it.\n\nTypical mistake: hearing “that belongs to IT” and “that belongs to the builder” at the same time about the same device. Sharp question on the floor: “If this PC breaks tomorrow, who does the operator call, and how long until it runs again?”"
+      "parts": [
+        {
+          "id": "parties",
+          "title": "Convergence and the parties",
+          "teach": [
+            "IT/OT convergence is the growing together of office IT and the technology on the floor: the same networks, the same kinds of PCs and servers, and data that flows from the machine to the ERP and the cloud. That brings opportunities, but also the question of who is responsible for what.\n\nThe priorities still differ: OT puts availability and safety first, IT often confidentiality of data.",
+            "Many parties work on the floor. IT runs the network, servers and office systems. The automation or OT department runs PLCs, SCADA and line PCs. Maintenance keeps the machines running. Production uses it all.\n\nFrom outside come the machine builder (OEM, original equipment manufacturer), who supplies the machine with its controls, and the system integrator: a company that connects systems from different suppliers and often writes the PLC or SCADA software."
+          ],
+          "why": [
+            "Once office IT and plant technology share networks and PCs, a fault in one can reach the other. The old split of responsibility no longer fits, so someone must decide who answers for what.",
+            "Each party sees a different part of the line and has different skills and duties. Knowing who does what shows whom to ask when something fails."
+          ],
+          "simpler": [
+            "When rivers join, their water mixes into a wider river. Nothing is wrong with that, but the question of who watches the flood level on the joined stretch suddenly matters.",
+            "On a film set the director leads the scenes, the electricians run the lights and the sound crew the microphones. Visiting companies bring their own cameras and connect them to what is already there."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "grey",
+          "title": "Grey areas and the RACI",
+          "teach": [
+            "The hardest part is the grey areas: the line PC with Windows, the switch in the machine cabinet, the MES server in the plant, the builder’s remote access. For each, it must be clear who decides, who does the work and who gets called.\n\nA RACI table makes that visible: per task, who is Responsible (does it), Accountable (ultimately answerable, one person), Consulted (is asked) and Informed (is kept up to date)."
+          ],
+          "why": [
+            "A task that sits between two groups tends to be left undone, because each assumes the other will do it. A RACI table puts a name on the answer before something fails."
+          ],
+          "simpler": [
+            "A hedge grows right on the border between plots. Each owner thinks the other trims it, so it grows wild. Writing down who trims which stretch settles it."
+          ],
+          "ask": [
+            "r0",
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "shadow",
+          "title": "Shadow IT and who to call",
+          "teach": [
+            "A well-known source of problems is shadow IT: systems a department buys or builds itself, outside IT and OT. Think of a data collector that production put on the line, or a Raspberry Pi with a dashboard.\n\nOften it solves a real problem, fast. But nobody patches it, nobody backs it up, and when the builder leaves, nobody knows how it works.",
+            "What experts debate: should OT sit under the IT director or under engineering? There is no fixed answer: it depends on the company, and you need clear agreements either way.\n\nTypical mistake: hearing “that belongs to IT” and “that belongs to the builder” at the same time about the same device. Sharp question on the floor: “If this PC breaks tomorrow, who does the operator call, and how long until it runs again?”"
+          ],
+          "why": [
+            "A quick fix made outside the normal channels solves today’s problem and hides the cost. Nobody is on the hook for patches, backups or knowledge, so the risk grows unseen.",
+            "Opinions on where OT belongs differ because each option has costs. What goes wrong in practice is the same either way: a device with several claimed owners and nobody who answers."
+          ],
+          "simpler": [
+            "A homemade shelf bolted into a rented flat without asking the landlord solves a storage problem fast. But nobody checks the screws, and when you move out nobody knows how it was fixed.",
+            "In a group chat each member assumes another member will book the restaurant, so nobody does. Naming a person to book, and a person to call when it fails, solves it."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "A RACI for a line PC",
+          "example": {
+            "kind": "worked",
+            "text": "A line PC runs a labelling machine’s operating software on Windows. Make a RACI for three tasks.\n\nStep 1, Windows updates: R = IT, A = head of automation, C = machine builder (approves the update), I = production manager. Step 2, backup of the PC and the machine software: R = automation, A = head of automation, I = IT. Step 3, failure outside office hours: R = maintenance on-call, A = head of maintenance, C = machine builder for software. Step 4: check that every task has exactly one A. Step 5: hang the table in the cabinet and put it in the maintenance system."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "A line PC runs a labelling machine’s operating software on Windows. Make a RACI for three tasks.\n\nStep 1, Windows updates: R = IT, A = head of automation, C = machine builder (approves the update), I = production manager. Step 2, backup of the PC and the machine software: R = automation, A = head of automation, I = IT. Step 3, failure outside office hours: R = maintenance on-call, A = head of maintenance, C = machine builder for software. Step 4: check that every task has exactly one A. Step 5: hang the table in the cabinet and put it in the maintenance system."
-      },
       "said": "What the head of automation says: “IT may patch that PC, but only once the builder has approved the update. That’s now on paper.”",
       "recall": [
         {
@@ -2598,12 +2657,12 @@ export default {
           "q": "What does a system integrator do?",
           "options": [
             "Connects systems from different suppliers",
-            "Builds the mechanical parts of the machine himself",
+            "Builds the mechanical parts of the machine itself",
             "Runs the office PCs and laptops of the company",
             "Inspects the machine under the safety law"
           ],
           "answer": "Connects systems from different suppliers",
-          "why": "Often he also writes PLC or SCADA software. The machine builder supplies the machine itself."
+          "why": "Often the integrator also writes PLC or SCADA software. The machine builder supplies the machine itself."
         },
         {
           "q": "Production has put its own data collector with a dashboard on the line, outside IT and OT. What is the biggest risk?",
@@ -2626,10 +2685,63 @@ export default {
           ],
           "answer": "The line’s Windows PC with machine software",
           "why": "IT knows Windows, OT knows the machine, the builder knows the software. Without an agreement nobody maintains it."
+        },
+        {
+          "q": "On the floor one person says “that belongs to IT” and another says “that belongs to the builder” about the same device. What does that show?",
+          "options": [
+            "The device sits in a grey area with no agreed owner",
+            "IT and the builder are sharing the work in a good way",
+            "The device is too old to be managed by anyone",
+            "The device must be moved to the office network"
+          ],
+          "answer": "The device sits in a grey area with no agreed owner",
+          "why": "When two groups each point at the other, nobody has been made answerable. That is the typical sign of a grey area, and it is solved with a named owner, not with a move."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each party to its job around the line.",
+          "kind": "match",
+          "pairs": [
+            [
+              "IT",
+              "Runs the network, servers and office systems"
+            ],
+            [
+              "Automation or OT",
+              "Runs PLCs, SCADA and line PCs"
+            ],
+            [
+              "Maintenance",
+              "Keeps the machines running"
+            ],
+            [
+              "The machine builder",
+              "Supplies the machine with its controls"
+            ]
+          ],
+          "why": "IT handles the office side, the OT department the control systems, maintenance the machines, and the machine builder supplies the machine itself."
+        },
+        {
+          "q": "Which statements about a RACI table are right?",
+          "kind": "all",
+          "options": [
+            "R is the party that does the work",
+            "The A has to carry out the work personally",
+            "C is asked before the task is done",
+            "I is told about it and does not decide",
+            "C is the customer of the task"
+          ],
+          "answers": [
+            "R is the party that does the work",
+            "C is asked before the task is done",
+            "I is told about it and does not decide"
+          ],
+          "why": "R does the work, A answers for it, C is consulted and I is informed. The A does not have to do the work."
         }
       ],
       "situation": {
-        "scene": "At a building materials plant, line 1 has been down for six hours: the line PC will not boot. IT says it is a machine PC, the machine builder says he only supplies software, automation says a backup was never agreed.",
+        "scene": "At a building materials plant, line 1 has been down for six hours: the line PC will not boot. IT says it is a machine PC, the machine builder says it only supplies software, automation says a backup was never agreed.",
         "ask": "What do you do now, and what do you arrange afterwards?",
         "model": "Now: I bring IT, automation and the builder together at the table or the line, with one person leading the recovery, and ask the builder for an image or installation files. Afterwards I propose a RACI for all line PCs: who patches, who backs up, who restores, with one accountable person per task. And a restore test per PC, so we know how long it takes.",
         "rubric": [
@@ -2671,25 +2783,84 @@ export default {
           "q": "Microsoft ended regular support for Windows 10 on 14 October 2025. Thirty line PCs still run Windows 10. What do you want to know first?",
           "options": [
             "How much a new PC costs",
-            "Whether the builder supports his software on Windows 11",
+            "Whether the builder supports the software on Windows 11",
             "Whether the operators find Windows 11 nicer to work with",
             "How much memory and disk space the PCs have"
           ],
-          "answer": "Whether the builder supports his software on Windows 11",
-          "why": "The builder’s operating software must work on the new Windows and have his approval. Otherwise an upgrade can stop the machine."
+          "answer": "Whether the builder supports the software on Windows 11",
+          "why": "The builder’s operating software must work on the new Windows and have the builder’s approval. Otherwise an upgrade can stop the machine."
         }
       ],
-      "teach": [
-        "A patch is an update that fixes a bug or security hole in software. In the office IT often installs them automatically, every month.\n\nOn the floor that is not so simple. A restart stops a line, and a patch can break the machine builder’s software. Many builders therefore issue a qualified patch: an update they have tested and approved for their system first. Installing other patches can cost you the warranty or support.",
-        "So you plan a patch window: a fixed moment when patching is allowed, usually during a planned stop such as the maintenance day or the Christmas shutdown. It comes with a test beforehand, a backup and a way back.\n\nCritical holes do not always wait for the window. Then you decide together with production and the builder whether it must happen sooner.",
-        "If a system cannot be patched, you take a compensating control: another protection that lowers the risk. For example putting the system in its own network zone, allowing only necessary traffic, blocking USB ports, or allowing access only through a jump host (a secured intermediate computer).\n\nSuch a control does not fix the hole, but makes it much harder to exploit.",
-        "Everything in the plant has a lifecycle status: active, phase-out or no longer available. Phase-out means the supplier stops selling and only supplies spare parts and support for a while.\n\nExample: Siemens announced the phase-out of its widely used S7-300 PLCs as of October 2023; since October 2025 they can no longer be ordered new, and spare parts are planned until 2033.",
-        "What experts debate: how long to keep an old system running. A PLC can last twenty years; a Windows version gets patches for about ten. For Windows 10 the paid Extended Security Updates run to October 2028, and the long-term (LTSC) editions on many machine PCs run longer; see IT fundamentals, lesson “Versions, releases and updates”.\n\nTypical mistake: only starting replacement when the last spare part is gone. Sharp question: “Which systems are in phase-out, and what is our plan and budget per system?”"
+      "parts": [
+        {
+          "id": "patch",
+          "title": "Qualified patches and windows",
+          "teach": [
+            "A patch is an update that fixes a bug or security hole in software. In the office IT often installs them automatically, every month.\n\nOn the floor that is not so simple. A restart stops a line, and a patch can break the machine builder’s software. Many builders therefore issue a qualified patch: an update they have tested and approved for their system first. Installing other patches can cost you the warranty or support.",
+            "So you plan a patch window: a fixed moment when patching is allowed, usually during a planned stop such as the maintenance day or the Christmas shutdown. It comes with a test beforehand, a backup and a way back.\n\nCritical holes do not always wait for the window. Then you decide together with production and the builder whether it must happen sooner."
+          ],
+          "why": [
+            "The builder’s software was tested on a given set of updates, and a restart stops production. So a patch must be tested and approved first, and installed only when stopping is allowed.",
+            "A restart and a possible failure cost production time. A planned stop with a test, a backup and a way back limits that cost, and a serious hole is weighed against the cost of waiting."
+          ],
+          "simpler": [
+            "A pharmacist checks that a new medicine mixes safely with the pills you already take. Taking a different medicine on your own can undo what the doctor planned.",
+            "A railway line is closed on a quiet night for repairs. Everything is ready beforehand: the work is tested, the old part is kept in case, and nobody is surprised at the station next morning. A broken rail can force a closure sooner."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "control",
+          "title": "When you cannot patch",
+          "teach": [
+            "If a system cannot be patched, you take a compensating control: another protection that lowers the risk. For example putting the system in its own network zone, allowing only necessary traffic, blocking USB ports, or allowing access only through a jump host (a secured intermediate computer).\n\nSuch a control does not fix the hole, but makes it much harder to exploit."
+          ],
+          "why": [
+            "When a hole cannot be closed, the next best thing is making it hard to reach. Isolation and limited traffic lower the chance that anyone gets to the hole at all."
+          ],
+          "simpler": [
+            "A cracked window cannot be replaced yet, so you fit a shutter, a lock bar and a curtain. The crack stays, but it is much harder for anyone to get through."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "life",
+          "title": "Lifecycles and phase-out",
+          "teach": [
+            "Everything in the plant has a lifecycle status: active, phase-out or no longer available. Phase-out means the supplier stops selling and only supplies spare parts and support for a while.\n\nExample: Siemens announced the phase-out of its widely used S7-300 PLCs as of October 2023; since October 2025 they can no longer be ordered new, and spare parts are planned until 2033 (check the supplier’s current notice).",
+            "What experts debate: how long to keep an old system running. A PLC can last twenty years; a Windows version gets patches for about ten. For Windows 10 there are paid Extended Security Updates for a limited time, and the long-term (LTSC) editions on many machine PCs run longer.\n\nTypical mistake: only starting replacement when the last spare part is gone. Sharp question: “Which systems are in phase-out, and what is our plan and budget per system?”"
+          ],
+          "why": [
+            "A supplier makes parts for a limited time. Knowing the status of each system shows how many years remain to plan and pay for the replacement.",
+            "Plants run on different clocks: PLC hardware lasts decades and Windows versions fewer years. Replacement started too late happens under pressure, at the highest price and with the least choice."
+          ],
+          "simpler": [
+            "A printer maker stops selling a model but keeps cartridges in stock for some years. The printer keeps working, yet each year cartridges get harder to find and costlier, so now is the time to plan a new printer.",
+            "Waiting to repair the roof until the final tile falls means fixing it in the rain, in a hurry and at the highest price. Checking the tiles each year and saving for it spreads the cost."
+          ],
+          "ask": [
+            "r3",
+            "r0",
+            "c1"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Twelve line PCs",
+          "example": {
+            "kind": "worked",
+            "text": "A plant has 12 line PCs with Windows and operating software from two machine builders. There is a four-hour maintenance day every month.\n\nStep 1: ask both builders for their list of qualified patches; it usually comes a few weeks after Microsoft’s release. Step 2: test the patches first on one PC of each type. Step 3: back up all PCs. Step 4: patch the rest on the maintenance day, with a way back if it goes wrong. Step 5: the two PCs for which the builder no longer supplies patches get a compensating control: their own network zone and USB blocked."
+          },
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "A plant has 12 line PCs with Windows and operating software from two machine builders. There is a four-hour maintenance day every month.\n\nStep 1: ask both builders for their list of qualified patches; it usually comes a few weeks after Microsoft’s release. Step 2: test the patches first on one PC of each type. Step 3: back up all PCs. Step 4: patch the rest on the maintenance day, with a way back if it goes wrong. Step 5: the two PCs for which the builder no longer supplies patches get a compensating control: their own network zone and USB blocked."
-      },
       "said": "What the machine builder says: “If you install patches we haven’t qualified, we can’t guarantee support.”",
       "recall": [
         {
@@ -2706,10 +2877,10 @@ export default {
             "An update anyone can download for free",
             "An update installed automatically overnight",
             "An update the builder has tested and approved",
-            "An update meant for office PCs"
+            "An update meant for the office PCs of the plant"
           ],
           "answer": "An update the builder has tested and approved",
-          "why": "The builder tests whether his software keeps working with the patch. Other patches can cost you support."
+          "why": "The builder tests whether the software keeps working with the patch. Other patches can cost you support."
         },
         {
           "q": "An old HMI PC can no longer be patched. Which compensating control fits best?",
@@ -2732,6 +2903,55 @@ export default {
           ],
           "answer": "No more sales, but spare parts for a while",
           "why": "The PLCs keep running, but replacement gets harder and more expensive. Time to plan."
+        },
+        {
+          "q": "A serious security hole is announced in the middle of the month, well before the next patch window. What do you do?",
+          "options": [
+            "Wait for the next patch window without telling production or the builder",
+            "Patch the PCs the same night, before production has been told",
+            "Decide with production and the builder if it must happen sooner",
+            "Switch the PCs off until the day of the next patch window"
+          ],
+          "answer": "Decide with production and the builder if it must happen sooner",
+          "why": "Critical holes do not always wait for the window. The decision is taken with production, who bear the stop, and the builder, who knows what the patch does to the software."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each situation to the measure that fits.",
+          "kind": "match",
+          "pairs": [
+            [
+              "A PC the builder no longer patches",
+              "A compensating control, such as its own network zone"
+            ],
+            [
+              "A restart would stop the line",
+              "Patch in a planned patch window"
+            ],
+            [
+              "A patch could break the builder’s software",
+              "Install only qualified patches"
+            ]
+          ],
+          "why": "A PC that cannot be patched needs a compensating control, a restart belongs in a planned window, and an untested patch could break the software, which is why only qualified patches are installed."
+        },
+        {
+          "q": "Which of these are lifecycle statuses of a system?",
+          "kind": "all",
+          "options": [
+            "Active",
+            "Qualified",
+            "Phase-out",
+            "No longer available",
+            "Compensating"
+          ],
+          "answers": [
+            "Active",
+            "Phase-out",
+            "No longer available"
+          ],
+          "why": "A system is active, in phase-out or no longer available. Qualified is about patches, and compensating about controls."
         }
       ],
       "situation": {
@@ -2752,7 +2972,7 @@ export default {
         },
         {
           "term": "Qualified patch",
-          "def": "An update the machine builder has tested and approved for his system."
+          "def": "An update the machine builder has tested and approved for the system."
         },
         {
           "term": "Patch window",
@@ -2789,19 +3009,78 @@ export default {
           "why": "An undocumented change can hit a product or a safeguard, and the next technician searches endlessly for the difference."
         }
       ],
-      "teach": [
-        "Management of change (MOC) is the fixed way to request, assess, carry out and record a change to a machine, process or control system. In the process industry it is often mandatory; in manufacturing it is good practice.\n\nThe steps: a request with a reason, an assessment of the risks to safety, quality and production, approval, test, implementation, check and documentation.",
-        "For PLC programs this includes version control: every version of the program is kept, with who changed what and when. There are tools that read the program from the PLC every night and compare it with the last approved version.\n\nThat approved version is called the baseline. If the PLC differs from it, someone has changed something without recording it.",
-        "Many PLCs allow an online change: editing the program while the machine runs. That is handy during a fault, but risky: a mistake takes effect at once, without a test.\n\nIf a change touches a safety function, such as a light curtain or emergency stop, that function must be validated again; see Lines and automation, lesson “Machine safety: emergency stop, guarding and the rules”.",
-        "Sometimes it cannot wait. An emergency change may then go ahead at once, provided an authorised person agrees, and the assessment and documentation happen afterwards within a fixed term, for example one working day.\n\nWithout that rule, emergency changes become the normal route, because the form seems too much work.",
-        "What experts debate: how heavy the process should be. Too heavy and technicians bypass it; too light and nobody knows what is in the PLC.\n\nTypical mistake: a fine procedure on paper, but the last backup of the PLC is two years old. Sharp question: “How many PLCs differ from their baseline today, and who looks at that?”"
+      "parts": [
+        {
+          "id": "moc",
+          "title": "Steps, versions and baseline",
+          "teach": [
+            "Management of change (MOC) is the fixed way to request, assess, carry out and record a change to a machine, process or control system. In the process industry it is often mandatory; in manufacturing it is good practice.\n\nThe steps: a request with a reason, an assessment of the risks to safety, quality and production, approval, test, implementation, check and documentation.",
+            "For PLC programs this includes version control: every version of the program is kept, with who changed what and when. There are tools that read the program from the PLC every night and compare it with the last approved version.\n\nThat approved version is called the baseline. If the PLC differs from it, someone has changed something without recording it."
+          ],
+          "why": [
+            "Machines and processes depend on their settings, so an untracked change can hurt safety, quality or output. A fixed route of request, check, approval and record makes each change visible.",
+            "A program kept in many versions with names and dates lets you see what changed and go back. The baseline is the agreed reference, so any difference from it is a change that was not recorded."
+          ],
+          "simpler": [
+            "Moving a load-bearing wall needs a request with a reason, a check of the risks, approval from an authority, a test of the load and a record of the new drawing. Skipping steps is how a ceiling comes down.",
+            "The approved drawing of a building is pinned in the site office. Every night somebody walks round and compares the walls with it. A wall that is not on the drawing was built without anybody writing it down."
+          ],
+          "ask": [
+            "r1",
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "online",
+          "title": "Online and emergency changes",
+          "teach": [
+            "Many PLCs allow an online change: editing the program while the machine runs. That is handy during a fault, but risky: a mistake takes effect at once, without a test.\n\nIf a change touches a safety function, such as a light curtain or emergency stop, that function must be validated again: tested to show it still does its job, for instance that the light curtain still stops the machine.",
+            "Sometimes it cannot wait. An emergency change may then go ahead at once, provided an authorised person agrees, and the assessment and documentation happen afterwards within a fixed term, for example one working day.\n\nWithout that rule, emergency changes become the normal route, because the form seems too much work."
+          ],
+          "why": [
+            "An online change skips the test that normally stands between a mistake and the machine. A safety function exists to prevent harm, so it must be proven again after any change that touches it.",
+            "Some faults cannot wait for a form. Letting an authorised person approve at once, with the paperwork soon after, keeps the speed without losing the record."
+          ],
+          "simpler": [
+            "A tightrope walker who adjusts the rope while crossing can fix a wobble right away. A wrong adjustment takes effect immediately too, with no net to catch the walker.",
+            "A fire extinguisher cabinet is opened by breaking the glass, because a fire cannot wait for a form. Afterwards a report is written within a set time, saying who broke it and why."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "balance",
+          "title": "How heavy the process is",
+          "teach": [
+            "What experts debate: how heavy the process should be. Too heavy and technicians bypass it; too light and nobody knows what is in the PLC.\n\nTypical mistake: a fine procedure on paper, but the last backup of the PLC is two years old. Sharp question: “How many PLCs differ from their baseline today, and who looks at that?”"
+          ],
+          "why": [
+            "A procedure that costs too much effort is bypassed, and one without checks leaves the plant blind. The aim is a weight that people keep up, with a backup recent enough to use."
+          ],
+          "simpler": [
+            "When the official footpath is too long, people cut across the grass and wear a muddy shortcut. A heavy procedure does the same, while no path at all leaves a field of tracks that nobody can follow."
+          ],
+          "ask": [
+            "r4",
+            "c1"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "A jammed labelling machine",
+          "example": {
+            "kind": "faded",
+            "text": "On a bottling line the labelling machine keeps jamming at night. The on-call technician extends a timer in the PLC online from 200 to 400 milliseconds. The line runs again.\n\nThe next morning 2% of the bottles have crooked labels. The day shift knows nothing and first looks at the labels and the glue.",
+            "ask": "What should have happened under management of change, and what do you do now?",
+            "reveal": "It should have been an emergency change: the technician calls the authorised person for approval, records the change in the log, and the next working day the effect on quality is assessed.\n\nNow: compare the PLC with the baseline and you see the timer at once. Assess with quality whether 400 milliseconds explains the crooked labels, find the real cause of the jamming, and record the final setting as the new baseline. Then discuss it without blame: the process must be workable at night."
+          },
+          "ask": [
+            "r2"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "On a bottling line the labelling machine keeps jamming at night. The on-call technician extends a timer in the PLC online from 200 to 400 milliseconds. The line runs again.\n\nThe next morning 2% of the bottles have crooked labels. The day shift knows nothing and first looks at the labels and the glue.",
-        "ask": "What should have happened under management of change, and what do you do now?",
-        "reveal": "It should have been an emergency change: the technician calls the authorised person for approval, records the change in the log, and the next working day the effect on quality is assessed.\n\nNow: compare the PLC with the baseline and you see the timer at once. Assess with quality whether 400 milliseconds explains the crooked labels, find the real cause of the jamming, and record the final setting as the new baseline. Then discuss it without blame: the process must be workable at night."
-      },
       "said": "What the head of automation says: “Online changes are allowed during a fault. But if it’s not in the log, it didn’t happen, and tomorrow everyone searches for hours.”",
       "recall": [
         {
@@ -2817,7 +3096,7 @@ export default {
           "options": [
             "The last approved version in the archive",
             "The very first version the machine builder ever supplied",
-            "The version the operator gets to see on his HMI screen",
+            "The version the operator gets to see on the HMI screen",
             "The version that uses the least memory"
           ],
           "answer": "The last approved version in the archive",
@@ -2828,22 +3107,70 @@ export default {
           "options": [
             "Nothing extra for the safety function, as long as the machine runs again afterwards",
             "The operator must pay extra attention at that machine",
-            "The safety function must be validated again",
+            "The safety function must be validated again by testing it",
             "The machine needs a new CE marking from the supplier"
           ],
-          "answer": "The safety function must be validated again",
-          "why": "A safety function must demonstrably keep working, so it is tested again. A new CE marking only comes into play with a substantial modification of the machine; see Lines and automation, lesson “Machine safety: emergency stop, guarding and the rules”."
+          "answer": "The safety function must be validated again by testing it",
+          "why": "A safety function must demonstrably keep working, so it is tested again. A new CE marking only comes into play with a substantial modification of the machine."
         },
         {
           "q": "A failure forces a quick change to a PLC program. What is the difference between such an emergency change and a normal change?",
           "options": [
             "An emergency change goes in the log at the next audit",
-            "Assessment and records may follow afterwards, within a fixed term",
+            "Assessment and records may follow, within a fixed term",
             "An emergency change has to be carried out by the machine builder",
             "An emergency change is an online change to the PLC"
           ],
-          "answer": "Assessment and records may follow afterwards, within a fixed term",
+          "answer": "Assessment and records may follow, within a fixed term",
           "why": "The change may go ahead at once with an authorised person’s approval, but is still assessed and recorded afterwards."
+        },
+        {
+          "q": "A plant has a fine change procedure on paper, but technicians keep bypassing it. What is the most likely cause?",
+          "options": [
+            "The technicians do not know what a PLC is",
+            "The auditors visit the plant too often",
+            "The PLCs are too new for the procedure",
+            "The procedure is too heavy for daily work"
+          ],
+          "answer": "The procedure is too heavy for daily work",
+          "why": "People bypass a process that costs more effort than the situation seems to need. A lighter route with an emergency rule keeps changes visible."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Put these steps of management of change in order.",
+          "kind": "order",
+          "items": [
+            "A request with a reason",
+            "An assessment of the risks",
+            "Approval",
+            "A test",
+            "Implementation"
+          ],
+          "why": "A change starts with a request, then comes the assessment and the approval, and only after a test is it carried out."
+        },
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Version control",
+              "Every version kept, with who changed what and when"
+            ],
+            [
+              "Baseline",
+              "The last approved version of the program"
+            ],
+            [
+              "Online change",
+              "Editing the program while the machine runs"
+            ],
+            [
+              "Emergency change",
+              "Goes ahead at once, with assessment afterwards within a fixed term"
+            ]
+          ],
+          "why": "Version control keeps the history, the baseline is the reference, an online change is made on a running machine, and an emergency change is assessed after the fact."
         }
       ],
       "situation": {
@@ -2891,25 +3218,84 @@ export default {
             "OT belongs under IT, because that is the standard",
             "OT belongs under engineering, because it is pure technology",
             "It does not matter which model, as long as the machines run",
-            "Agreements on tasks and standards outweigh the reporting line"
+            "Agreements on tasks and standards outweigh reporting lines"
           ],
-          "answer": "Agreements on tasks and standards outweigh the reporting line",
+          "answer": "Agreements on tasks and standards outweigh reporting lines",
           "why": "No single model works everywhere. What is needed everywhere: who decides, which standards apply and who holds the budget."
         }
       ],
-      "teach": [
-        "There are roughly three models. One: OT sits under IT, with an OT team under the IT director. Advantage: one network and security policy. Risk: too little feel for production.\n\nTwo: OT stays with engineering or the plants and follows the IT standards. Three: a joint OT team with people from both worlds. What works better differs per company; practitioners genuinely disagree on it.",
-        "Whatever the model, governance is needed: the agreements on who decides, which standards apply and how you check they are followed. Often through an OT steering group: a standing meeting of IT, OT, production and maintenance that sets standards and makes the calls.\n\nExamples of standards: the naming convention, network zones, PLC backups, remote access for builders, and which suppliers and products are allowed.",
-        "The IEC 62443 standard gives words for the roles. The asset owner is the company that owns and operates the installation, and stays ultimately responsible. The product supplier supplies the components, such as PLCs. The service provider builds or maintains the installation, such as an integrator.\n\nSecurity itself, and the NIS2 rules in the Dutch Cybersecurity Act, come in the Cybersecurity module.",
-        "An often forgotten part is money. OT systems last for years, so replacement comes in peaks. A lifecycle budget spreads it: every year you reserve a share for replacing systems at the end of their life.\n\nThe arithmetic: 120 PLCs with a life of 15 years is 120 / 15 = 8 replacements a year. Without a plan they all come at once, usually after a failure.",
-        "What helps to see progress: a few simple measures. The percentage of systems in the asset list, the percentage of PLCs with a recent backup, how long a critical patch waits on average, and the number of firewall exceptions.\n\nTypical mistake: an organisation chart with no budget and no measures. Sharp question: “Who holds the budget for replacing the S7-300s, and when was that decided?”"
+      "parts": [
+        {
+          "id": "models",
+          "title": "Three models and governance",
+          "teach": [
+            "There are roughly three models. One: OT sits under IT, with an OT team under the IT director. Advantage: one network and security policy. Risk: too little feel for production.\n\nTwo: OT stays with engineering or the plants and follows the IT standards. Three: a joint OT team with people from both worlds. What works better differs per company; practitioners genuinely disagree on it.",
+            "Whatever the model, governance is needed: the agreements on who decides, which standards apply and how you check they are followed. Often through an OT steering group: a standing meeting of IT, OT, production and maintenance that sets standards and makes the calls.\n\nExamples of standards: the naming convention, network zones, PLC backups, remote access for builders, and which suppliers and products are allowed."
+          ],
+          "why": [
+            "No model removes the need to decide who decides. Each has gains and costs, so the choice depends on the size, skills and risks of the plant, and experts really differ.",
+            "Without agreed rules every site makes its own choices, and what works in one site breaks in another. A standing meeting with all parties sets common rules and settles conflicts."
+          ],
+          "simpler": [
+            "Companies in a shared office building can hand the cleaning and the entrance to the larger company, keep it separate with common rules, or form a joint committee. Each way works only if the tenants agree on it.",
+            "A residents’ association meets regularly to agree rules for the shared spaces: the bins, the noise and the keys. The meeting settles disputes, and the rules are written down so everybody can check them."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "roles",
+          "title": "Roles in IEC 62443",
+          "teach": [
+            "The IEC 62443 standard gives words for the roles. The asset owner is the company that owns and operates the installation, and stays ultimately responsible. The product supplier supplies the components, such as PLCs. The service provider builds or maintains the installation, such as an integrator.\n\nSecurity itself is a wider subject; the EU rules called NIS2 can also put legal duties on industrial companies."
+          ],
+          "why": [
+            "A shared vocabulary for roles makes contracts and duties clear. The asset owner answers for the installation, however many suppliers and service providers are involved."
+          ],
+          "simpler": [
+            "On a building site the owner of the plot answers for the whole project, the supplier delivers the bricks and beams, and the contractor builds. Each has a clear role, but the owner stays answerable."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "money",
+          "title": "Budget and measures",
+          "teach": [
+            "An often forgotten part is money. OT systems last for years, so replacement comes in peaks. A lifecycle budget spreads it: every year you reserve a share for replacing systems at the end of their life.\n\nFor example, 120 PLCs with a life of 15 years mean about 8 replacements a year. Without a plan they all come at once, usually after a failure.",
+            "What helps to see progress: a few simple measures. The percentage of systems in the asset list, the percentage of PLCs with a recent backup, how long a critical patch waits on average, and the number of firewall exceptions.\n\nTypical mistake: an organisation chart with no budget and no measures. Sharp question: “Who holds the budget for replacing the S7-300s, and when was that decided?”"
+          ],
+          "why": [
+            "OT systems are bought together and wear out together, so replacements bunch up. A yearly reserve turns an unplanned peak into a steady cost.",
+            "What you do not measure you cannot steer. A few simple figures show whether the agreements are being followed and where the gap is."
+          ],
+          "simpler": [
+            "Saving a little each month for a new washing machine beats paying a big bill the day it breaks. The same sum spread over months is easy to carry, while the sudden bill is a shock.",
+            "A pilot reads a handful of gauges: height, speed and fuel. Those simple numbers show whether the flight is on course. A cockpit covered in hundreds of dials would hide that."
+          ],
+          "ask": [
+            "r3",
+            "r0",
+            "c1"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Three plants, one board",
+          "example": {
+            "kind": "faded",
+            "text": "A group has three plants. Plant A has its own strong automation department. Plants B and C each have one technician for everything. Centrally there is an IT department of twelve people without OT knowledge. Together they run 90 line PCs with a life of 6 years.\n\nThe board wants to “bring IT and OT together”, but does not know how.",
+            "ask": "Which model fits, and which three agreements do you arrange first?",
+            "reveal": "A joint model fits well: a small central OT team with people from plant A and IT, which sets standards and supports B and C. The plants stay responsible for their own lines.\n\nFirst agreements: an OT steering group with the plant managers; three standards, namely network zones, PLC backups and remote access; and a lifecycle budget. The 90 PCs wear out over their life, so reserve budget every year and plan the replacements in the existing stops, with the builders."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "A group has three plants. Plant A has its own strong automation department. Plants B and C each have one technician for everything. Centrally there is an IT department of twelve people without OT knowledge. Together they run 90 line PCs with a life of 6 years.\n\nThe board wants to “bring IT and OT together”, but does not know how.",
-        "ask": "Which model fits, which three agreements do you arrange first, and how many line PCs must be replaced on average per year?",
-        "reveal": "A joint model fits well: a small central OT team with people from plant A and IT, which sets standards and supports B and C. The plants stay responsible for their own lines.\n\nFirst agreements: an OT steering group with the plant managers; three standards, namely network zones, PLC backups and remote access; and a lifecycle budget. For the PCs: 90 / 6 = 15 replacements a year. Plan them in the existing stops, with the builders."
-      },
       "said": "What the plant manager says: “I’m happy to follow IT standards. But then I want someone on that team who knows what a stop costs.”",
       "recall": [
         {
@@ -2952,10 +3338,60 @@ export default {
           ],
           "answer": "Because costs otherwise come in peaks, after failures",
           "why": "OT lasts a long time; without a yearly reserve a large bill suddenly arrives, usually at the worst moment."
+        },
+        {
+          "q": "A steering group wants to know whether its agreements are followed. Which figure shows progress in IT/OT governance?",
+          "options": [
+            "The percentage of PLCs with a recent backup",
+            "The number of meetings that the group held",
+            "The number of dashboards on the wall of the control room",
+            "The number of PLCs that the plant bought last year"
+          ],
+          "answer": "The percentage of PLCs with a recent backup",
+          "why": "A good measure shows whether an agreement is kept. The share of PLCs with a recent backup shows that directly, while meetings, dashboards and purchases only show activity."
+        }
+      ],
+      "practice": [
+        {
+          "q": "An OT steering group sets standards for a group of plants. Which of these belong to those standards?",
+          "kind": "all",
+          "options": [
+            "The naming convention",
+            "The colour of the HMI screens in one plant",
+            "Network zones",
+            "Backups of PLCs",
+            "Remote access for builders"
+          ],
+          "answers": [
+            "The naming convention",
+            "Network zones",
+            "Backups of PLCs",
+            "Remote access for builders"
+          ],
+          "why": "The group sets the standards that cross the plants: naming, network zones, PLC backups and remote access. The colour of a screen is a local choice."
+        },
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Governance",
+              "Agreements on who decides, which standards apply and how you check them"
+            ],
+            [
+              "OT steering group",
+              "A standing meeting of IT, OT, production and maintenance"
+            ],
+            [
+              "Lifecycle budget",
+              "A yearly reserve for replacing systems at the end of their life"
+            ]
+          ],
+          "why": "Governance is the set of agreements, the steering group is where they are made, and the lifecycle budget pays for replacements."
         }
       ],
       "situation": {
-        "scene": "The CFO of a food group asks: “IT wants an OT team of four people, engineering wants to do it themselves. Which should I choose?” He wants a decision next week.",
+        "scene": "The CFO of a food group asks: “IT wants an OT team of four people, engineering wants to do it themselves. Which should I choose?” A decision is needed by next week.",
         "ask": "What do you advise, and what do you base it on?",
         "model": "I would not start with the reporting line, but with the tasks and agreements. Which standards do we want, such as network zones, backups and remote access, who sets them and who checks? Then you see which team needs which knowledge. Often a small joint team with people from both worlds works, with an OT steering group and a lifecycle budget. I propose taking that decision with three measures, so you can see in a year whether it works.",
         "rubric": [

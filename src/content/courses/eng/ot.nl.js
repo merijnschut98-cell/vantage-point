@@ -2562,25 +2562,84 @@ export default {
           "q": "Op de lijn staat een Windows-pc met de bedieningssoftware van een machine. Wie is in de meeste fabrieken verantwoordelijk voor de Windows-updates op die pc?",
           "options": [
             "Vaak niemand echt: het valt tussen IT, OT en bouwer",
-            "IT, want het is gewoon een Windows-pc",
-            "De machinebouwer, want hij heeft de pc geleverd",
-            "De operator, want hij werkt er dagelijks mee"
+            "IT, want het is gewoon een Windows-pc op de lijn",
+            "De machinebouwer, want die heeft de pc geleverd",
+            "De operator, want die werkt er dagelijks mee op de lijn"
           ],
           "answer": "Vaak niemand echt: het valt tussen IT, OT en bouwer",
           "why": "Zulke pc’s zijn het klassieke grijze gebied. Zonder afspraak patcht niemand, of patcht IT zonder de bouwer te vragen."
         }
       ],
-      "teach": [
-        "IT/OT-convergentie is het samengroeien van kantoor-IT en de techniek op de vloer: dezelfde netwerken, dezelfde soort pc’s en servers, en data die van de machine naar het ERP en de cloud gaat. Dat brengt kansen, maar ook de vraag wie waarvoor verantwoordelijk is.\n\nDe prioriteiten verschillen nog steeds: OT zet beschikbaarheid en veiligheid voorop, IT vaak vertrouwelijkheid; zie IT-fundamenten, les “Waarom het OT-netwerk apart staat”.",
-        "Op de vloer werken veel partijen. IT beheert netwerk, servers en kantoorsystemen. De afdeling automatisering of OT beheert PLC’s, SCADA en lijn-pc’s. Onderhoud houdt de machines draaiend. Productie gebruikt alles.\n\nVan buiten komen de machinebouwer (OEM, original equipment manufacturer), die de machine met besturing levert, en de systeemintegrator (system integrator): een bedrijf dat systemen van verschillende leveranciers aan elkaar koppelt en vaak de PLC- of SCADA-software schrijft.",
-        "Het lastigste zit in de grijze gebieden: de lijn-pc met Windows, de switch in de machinekast, de MES-server in de fabriek, de remote-toegang van de bouwer. Voor elk ervan moet duidelijk zijn wie beslist, wie het werk doet en wie gebeld wordt.\n\nEen RACI-tabel maakt dat zichtbaar: per taak wie Responsible (doet het), Accountable (eindverantwoordelijk, één persoon), Consulted (wordt gevraagd) en Informed (wordt op de hoogte gehouden) is.",
-        "Een bekende bron van problemen is schaduw-IT (shadow IT): systemen die een afdeling zelf aanschaft of bouwt, buiten IT en OT om. Denk aan een dataverzamelaar die productie zelf op de lijn zet, of een Raspberry Pi met een dashboard.\n\nVaak lost het een echt probleem op, snel. Maar niemand patcht het, niemand maakt een back-up, en als de bouwer vertrekt, weet niemand hoe het werkt.",
-        "Wat experts bespreken: hoort OT onder de IT-directeur of onder engineering? Daar is geen vast antwoord op; de les op niveau 4 van dit onderwerp, “IT/OT-convergentie organiseren”, gaat erop in.\n\nTypische fout: “dat is van IT” en “dat is van de bouwer” tegelijk horen over hetzelfde apparaat. Scherpe vraag op de vloer: “Als deze pc morgen kapot is, wie belt de operator, en hoe lang duurt het voordat hij weer draait?”"
+      "parts": [
+        {
+          "id": "parties",
+          "title": "Convergentie en de partijen",
+          "teach": [
+            "IT/OT-convergentie is het samengroeien van kantoor-IT en de techniek op de vloer: dezelfde netwerken, dezelfde soort pc’s en servers, en data die van de machine naar het ERP en de cloud gaat. Dat brengt kansen, maar ook de vraag wie waarvoor verantwoordelijk is.\n\nDe prioriteiten verschillen nog steeds: OT zet beschikbaarheid en veiligheid voorop, IT vaak vertrouwelijkheid van data.",
+            "Op de vloer werken veel partijen. IT beheert netwerk, servers en kantoorsystemen. De afdeling automatisering of OT beheert PLC’s, SCADA en lijn-pc’s. Onderhoud houdt de machines draaiend. Productie gebruikt alles.\n\nVan buiten komen de machinebouwer (OEM, original equipment manufacturer), die de machine met besturing levert, en de systeemintegrator (system integrator): een bedrijf dat systemen van verschillende leveranciers aan elkaar koppelt en vaak de PLC- of SCADA-software schrijft."
+          ],
+          "why": [
+            "Zodra kantoor-IT en fabriekstechniek netwerken en pc’s delen, kan een storing in het ene bij het andere komen. De oude verdeling van verantwoordelijkheid past niet meer, dus iemand moet beslissen wie waarvoor antwoordt.",
+            "Elke partij ziet een ander deel van de lijn en heeft andere vaardigheden en plichten. Weten wie wat doet, laat zien wie je moet bellen als er iets uitvalt."
+          ],
+          "simpler": [
+            "Als rivieren samenvloeien, mengt het water zich tot een bredere rivier. Daar is niets mis mee, maar de vraag wie op het samengevoegde stuk het waterpeil in de gaten houdt, wordt ineens belangrijk.",
+            "Op een filmset leidt de regisseur de scènes, bedienen de elektriciens de lampen en regelt de geluidsploeg de microfoons. Gastbedrijven brengen hun eigen camera’s mee en sluiten die aan op wat er al staat."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "grey",
+          "title": "Grijze gebieden en de RACI",
+          "teach": [
+            "Het lastigste zit in de grijze gebieden: de lijn-pc met Windows, de switch in de machinekast, de MES-server in de fabriek, de remote-toegang van de bouwer. Voor elk ervan moet duidelijk zijn wie beslist, wie het werk doet en wie gebeld wordt.\n\nEen RACI-tabel maakt dat zichtbaar: per taak wie Responsible (doet het), Accountable (eindverantwoordelijk, één persoon), Consulted (wordt gevraagd) en Informed (wordt op de hoogte gehouden) is."
+          ],
+          "why": [
+            "Een taak die tussen groepen in valt, blijft vaak liggen omdat elke groep denkt dat de ander het doet. Een RACI-tabel zet vooraf een naam op het antwoord, voordat er iets uitvalt."
+          ],
+          "simpler": [
+            "Een haag groeit precies op de grens tussen percelen. Elke eigenaar denkt dat de ander moet snoeien, dus de haag groeit wild. Opschrijven wie welk stuk snoeit, lost het op."
+          ],
+          "ask": [
+            "r0",
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "shadow",
+          "title": "Schaduw-IT en wie je belt",
+          "teach": [
+            "Een bekende bron van problemen is schaduw-IT (shadow IT): systemen die een afdeling zelf aanschaft of bouwt, buiten IT en OT om. Denk aan een dataverzamelaar die productie zelf op de lijn zet, of een Raspberry Pi met een dashboard.\n\nVaak lost het een echt probleem op, snel. Maar niemand patcht het, niemand maakt een back-up, en als de bouwer vertrekt, weet niemand hoe het werkt.",
+            "Wat experts bespreken: hoort OT onder de IT-directeur of onder engineering? Daar is geen vast antwoord op: het hangt van het bedrijf af, en je hebt in elk geval duidelijke afspraken nodig.\n\nTypische fout: “dat is van IT” en “dat is van de bouwer” tegelijk horen over hetzelfde apparaat. Scherpe vraag op de vloer: “Als deze pc morgen kapot is, wie belt de operator, en hoe lang duurt het voordat die weer draait?”"
+          ],
+          "why": [
+            "Een snelle oplossing buiten de gewone kanalen lost het probleem van vandaag op en verbergt de kosten. Niemand staat garant voor patches, back-ups of kennis, dus het risico groeit ongezien.",
+            "Meningen over waar OT thuishoort lopen uiteen omdat elke keuze kosten heeft. Wat er in de praktijk misgaat is overal hetzelfde: een apparaat met meerdere beweerde eigenaren en niemand die antwoordt."
+          ],
+          "simpler": [
+            "Een zelfgemaakt plankje dat zonder toestemming van de verhuurder in de muur van een huurflat is geschroefd, lost snel een opbergprobleem op. Maar niemand controleert de schroeven, en bij de verhuizing weet niemand hoe het is bevestigd.",
+            "In een groepsapp denkt elk lid dat een ander lid het restaurant reserveert, dus doet niemand het. Een persoon aanwijzen die reserveert en een persoon die gebeld wordt als het misgaat, lost het op."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Een RACI voor een lijn-pc",
+          "example": {
+            "kind": "worked",
+            "text": "Een lijn-pc draait de bedieningssoftware van een etiketteermachine op Windows. Maak een RACI voor drie taken.\n\nStap 1, Windows-updates: R = IT, A = hoofd automatisering, C = machinebouwer (keurt de update goed), I = productieleider. Stap 2, back-up van de pc en de machinesoftware: R = automatisering, A = hoofd automatisering, I = IT. Stap 3, storing buiten kantoortijd: R = storingsdienst onderhoud, A = hoofd onderhoud, C = machinebouwer voor software. Stap 4: check dat elke taak precies één A heeft. Stap 5: hang de tabel in de kast en zet de tabel in het onderhoudssysteem."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Een lijn-pc draait de bedieningssoftware van een etiketteermachine op Windows. Maak een RACI voor drie taken.\n\nStap 1, Windows-updates: R = IT, A = hoofd automatisering, C = machinebouwer (keurt de update goed), I = productieleider. Stap 2, back-up van de pc en de machinesoftware: R = automatisering, A = hoofd automatisering, I = IT. Stap 3, storing buiten kantoortijd: R = storingsdienst onderhoud, A = hoofd onderhoud, C = machinebouwer voor software. Stap 4: check dat elke taak precies één A heeft. Stap 5: hang de tabel in de kast en zet hem in het onderhoudssysteem."
-      },
       "said": "Wat het hoofd automatisering zegt: “IT mag die pc patchen, maar pas als de bouwer de update heeft goedgekeurd. Dat staat nu op papier.”",
       "recall": [
         {
@@ -2597,13 +2656,13 @@ export default {
         {
           "q": "Wat doet een systeemintegrator?",
           "options": [
-            "Hij koppelt systemen van verschillende leveranciers",
-            "Hij bouwt de mechanische delen van de machine zelf",
-            "Hij beheert de kantoor-pc’s en laptops van het bedrijf",
-            "Hij keurt de machine volgens de veiligheidswet"
+            "Systemen van verschillende leveranciers koppelen",
+            "De mechanische delen van de machine zelf bouwen",
+            "De kantoor-pc’s en laptops van het bedrijf beheren",
+            "De machine keuren volgens de veiligheidswet"
           ],
-          "answer": "Hij koppelt systemen van verschillende leveranciers",
-          "why": "Vaak schrijft hij ook PLC- of SCADA-software. De machinebouwer levert de machine zelf."
+          "answer": "Systemen van verschillende leveranciers koppelen",
+          "why": "Vaak schrijft de integrator ook PLC- of SCADA-software. De machinebouwer levert de machine zelf."
         },
         {
           "q": "Productie heeft zelf een dataverzamelaar met dashboard op de lijn gezet, buiten IT en OT om. Wat is het grootste risico?",
@@ -2626,10 +2685,63 @@ export default {
           ],
           "answer": "De Windows-pc met bedieningssoftware op de lijn",
           "why": "IT kent Windows, OT kent de machine, de bouwer kent de software. Zonder afspraak doet niemand het onderhoud."
+        },
+        {
+          "q": "Op de vloer zegt de een “dat is van IT” en de ander “dat is van de bouwer” over hetzelfde apparaat. Wat laat dat zien?",
+          "options": [
+            "Het apparaat zit in een grijs gebied zonder eigenaar",
+            "IT en de bouwer verdelen het werk op een goede manier",
+            "Het apparaat is te oud om door iemand beheerd te worden",
+            "Het apparaat moet naar het kantoornetwerk verhuizen"
+          ],
+          "answer": "Het apparaat zit in een grijs gebied zonder eigenaar",
+          "why": "Als groepen naar elkaar wijzen, is niemand aanspreekbaar gemaakt. Dat is het typische teken van een grijs gebied, en je lost het op met een benoemde eigenaar, niet met een verhuizing."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke partij aan de taak rond de lijn.",
+          "kind": "match",
+          "pairs": [
+            [
+              "IT",
+              "Beheert netwerk, servers en kantoorsystemen"
+            ],
+            [
+              "Automatisering of OT",
+              "Beheert PLC’s, SCADA en lijn-pc’s"
+            ],
+            [
+              "Onderhoud",
+              "Houdt de machines draaiend"
+            ],
+            [
+              "De machinebouwer",
+              "Levert de machine met besturing"
+            ]
+          ],
+          "why": "IT doet de kantoorkant, de OT-afdeling de besturingssystemen, onderhoud de machines, en de machinebouwer levert de machine zelf."
+        },
+        {
+          "q": "Welke uitspraken over een RACI-tabel kloppen?",
+          "kind": "all",
+          "options": [
+            "R is de partij die het werk doet",
+            "De A moet het werk zelf uitvoeren",
+            "C wordt gevraagd voordat de taak is gedaan",
+            "I hoort het erna en beslist niet",
+            "C is de klant van de taak"
+          ],
+          "answers": [
+            "R is de partij die het werk doet",
+            "C wordt gevraagd voordat de taak is gedaan",
+            "I hoort het erna en beslist niet"
+          ],
+          "why": "R doet het werk, A staat ervoor in, C wordt geraadpleegd en I wordt op de hoogte gehouden. De A hoeft het werk niet te doen."
         }
       ],
       "situation": {
-        "scene": "Bij een fabriek van bouwmaterialen ligt lijn 1 al zes uur stil: de lijn-pc start niet meer op. IT zegt dat het een machine-pc is, de machinebouwer zegt dat hij alleen software levert, automatisering zegt dat er nooit een back-up is afgesproken.",
+        "scene": "Bij een fabriek van bouwmaterialen ligt lijn 1 al zes uur stil: de lijn-pc start niet meer op. IT zegt dat het een machine-pc is, de machinebouwer zegt dat die alleen software levert, automatisering zegt dat er nooit een back-up is afgesproken.",
         "ask": "Wat doe je nu, en wat regel je daarna?",
         "model": "Nu: ik zet IT, automatisering en de bouwer samen aan tafel of aan de lijn, met één persoon die het herstel leidt, en vraag de bouwer om een image of installatiebestanden. Daarna stel ik voor om voor alle lijn-pc’s een RACI te maken: wie patcht, wie maakt back-ups, wie herstelt, met per taak één eindverantwoordelijke. En een hersteltest per pc, zodat we weten hoe lang het duurt.",
         "rubric": [
@@ -2671,25 +2783,84 @@ export default {
           "q": "Microsoft stopte op 14 oktober 2025 met de gewone ondersteuning van Windows 10. Op 30 lijn-pc’s draait nog Windows 10. Wat is het eerste wat je wilt weten?",
           "options": [
             "Hoeveel een nieuwe pc per stuk kost",
-            "Of de bouwer zijn software op Windows 11 ondersteunt",
+            "Of de bouwer de software op Windows 11 ondersteunt",
             "Of de operators Windows 11 prettiger vinden werken",
             "Hoeveel werkgeheugen en schijfruimte de pc’s hebben"
           ],
-          "answer": "Of de bouwer zijn software op Windows 11 ondersteunt",
-          "why": "De bedieningssoftware van de bouwer moet op het nieuwe Windows werken en zijn goedkeuring hebben. Anders kan een upgrade de machine stilleggen."
+          "answer": "Of de bouwer de software op Windows 11 ondersteunt",
+          "why": "De bedieningssoftware van de bouwer moet op het nieuwe Windows werken en door de bouwer zijn goedgekeurd. Anders kan een upgrade de machine stilleggen."
         }
       ],
-      "teach": [
-        "Een patch is een update die een fout of beveiligingslek in software repareert. Op kantoor installeert IT ze vaak automatisch, elke maand.\n\nOp de vloer kan dat niet zomaar. Een herstart legt een lijn stil, en een patch kan de software van de machinebouwer breken. Veel bouwers geven daarom een vrijgegeven patch (qualified patch): een update die zij eerst getest en goedgekeurd hebben voor hun systeem. Wie andere patches installeert, kan de garantie of ondersteuning verliezen.",
-        "Daarom plan je een patchvenster (patch window): een vast moment waarop patchen mag, meestal in een geplande stilstand, zoals de onderhoudsdag of de kerststop. Daar horen een test vooraf, een back-up en een terugweg bij.\n\nKritieke lekken wachten niet altijd op het venster. Dan beslis je samen met productie en de bouwer of het eerder moet.",
-        "Kan een systeem niet gepatcht worden, dan neem je een compenserende maatregel (compensating control): een andere bescherming die het risico verkleint. Bijvoorbeeld het systeem in een eigen netwerkzone zetten, alleen nodig verkeer toestaan, USB-poorten dichtzetten, of alleen toegang via een jumphost (beveiligde tussencomputer).\n\nZo’n maatregel lost het lek niet op, maar maakt het veel moeilijker te misbruiken.",
-        "Alles in de fabriek heeft een levenscyclusstatus (lifecycle status): actief, fase-uit of niet meer leverbaar. Fase-uit (phase-out) betekent dat de leverancier stopt met verkopen en alleen nog een tijd reserveonderdelen en ondersteuning levert.\n\nVoorbeeld: Siemens kondigde de fase-uit van de veelgebruikte S7-300-PLC’s aan per oktober 2023; sinds oktober 2025 zijn ze niet meer nieuw te bestellen, en reserveonderdelen zijn gepland tot 2033.",
-        "Wat experts bespreken: hoe lang je een oud systeem laat draaien. Een PLC kan twintig jaar meegaan, een Windows-versie krijgt ongeveer tien jaar patches. Voor Windows 10 lopen de betaalde beveiligingsupdates (Extended Security Updates) tot oktober 2028, en de langlopende LTSC-versies op veel machine-pc’s gaan langer mee; zie IT-fundamenten, les “Versies, releases en updates”.\n\nTypische fout: pas gaan vervangen als het laatste reserveonderdeel op is. Scherpe vraag: “Welke systemen zijn in fase-uit, en wat is ons plan en budget per systeem?”"
+      "parts": [
+        {
+          "id": "patch",
+          "title": "Vrijgegeven patches en vensters",
+          "teach": [
+            "Een patch is een update die een fout of beveiligingslek in software repareert. Op kantoor installeert IT ze vaak automatisch, elke maand.\n\nOp de vloer kan dat niet zomaar. Een herstart legt een lijn stil, en een patch kan de software van de machinebouwer breken. Veel bouwers geven daarom een vrijgegeven patch (qualified patch): een update die zij eerst getest en goedgekeurd hebben voor hun systeem. Wie andere patches installeert, kan de garantie of ondersteuning verliezen.",
+            "Daarom plan je een patchvenster (patch window): een vast moment waarop patchen mag, meestal in een geplande stilstand, zoals de onderhoudsdag of de kerststop. Daar horen een test vooraf, een back-up en een terugweg bij.\n\nKritieke lekken wachten niet altijd op het venster. Dan beslis je samen met productie en de bouwer of het eerder moet."
+          ],
+          "why": [
+            "De software van de bouwer is getest op een bepaalde set updates, en een herstart legt de productie stil. Een patch moet dus getest en goedgekeurd zijn, en pas worden geïnstalleerd als stilleggen mag.",
+            "Een herstart en een mogelijke storing kosten productietijd. Een geplande stop met test, back-up en terugweg beperkt die kosten, en een ernstig lek wordt afgewogen tegen de kosten van wachten."
+          ],
+          "simpler": [
+            "Een apotheker controleert of een nieuw medicijn veilig combineert met de pillen die je al slikt. Zelf een ander medicijn nemen kan ongedaan maken wat de huisarts had bedacht.",
+            "Een spoorlijn gaat op een rustige nacht dicht voor reparaties. Alles is vooraf klaar: het werk is getest, het oude onderdeel ligt achter de hand en niemand is de volgende ochtend op het station verrast. Een gebroken rail kan een afsluiting eerder afdwingen."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "control",
+          "title": "Als patchen niet kan",
+          "teach": [
+            "Kan een systeem niet gepatcht worden, dan neem je een compenserende maatregel (compensating control): een andere bescherming die het risico verkleint. Bijvoorbeeld het systeem in een eigen netwerkzone zetten, alleen nodig verkeer toestaan, USB-poorten dichtzetten, of alleen toegang via een jumphost (beveiligde tussencomputer).\n\nZo’n maatregel lost het lek niet op, maar maakt het veel moeilijker te misbruiken."
+          ],
+          "why": [
+            "Als een lek niet gedicht kan worden, is het beste wat overblijft het moeilijk bereikbaar maken. Isolatie en beperkt verkeer verkleinen de kans dat iemand het lek ooit bereikt."
+          ],
+          "simpler": [
+            "Een gebarsten raam kan nog niet vervangen worden, dus je zet er een luik, een dwarsbalk en een gordijn voor. De barst blijft, maar het is veel moeilijker om erdoor te komen."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "life",
+          "title": "Levenscycli en fase-uit",
+          "teach": [
+            "Alles in de fabriek heeft een levenscyclusstatus (lifecycle status): actief, fase-uit of niet meer leverbaar. Fase-uit (phase-out) betekent dat de leverancier stopt met verkopen en alleen nog een tijd reserveonderdelen en ondersteuning levert.\n\nVoorbeeld: Siemens kondigde de fase-uit van de veelgebruikte S7-300-PLC’s aan per oktober 2023; sinds oktober 2025 zijn ze niet meer nieuw te bestellen, en reserveonderdelen zijn gepland tot 2033 (check de actuele mededeling van de leverancier).",
+            "Wat experts bespreken: hoe lang je een oud systeem laat draaien. Een PLC kan twintig jaar meegaan, een Windows-versie krijgt ongeveer tien jaar patches. Voor Windows 10 zijn er betaalde beveiligingsupdates (Extended Security Updates) voor beperkte tijd, en de langlopende LTSC-versies op veel machine-pc’s gaan langer mee.\n\nTypische fout: pas gaan vervangen als het laatste reserveonderdeel op is. Scherpe vraag: “Welke systemen zijn in fase-uit, en wat is ons plan en budget per systeem?”"
+          ],
+          "why": [
+            "Een leverancier maakt onderdelen voor beperkte tijd. Als je de status van elk systeem kent, zie je hoeveel jaar er overblijven om de vervanging te plannen en te betalen.",
+            "Fabrieken draaien op verschillende klokken: PLC-hardware gaat decennia mee en Windows-versies minder jaren. Te laat gestarte vervanging gebeurt onder druk, tegen de hoogste prijs en met de minste keuze."
+          ],
+          "simpler": [
+            "Een printerfabrikant stopt met het verkopen van een model maar houdt nog jaren patronen op voorraad. De printer blijft werken, maar elk jaar zijn patronen moeilijker te vinden en duurder, dus nu is het tijd om een nieuwe printer te plannen.",
+            "Wachten met het dak herstellen tot de dakpannen eraf vallen betekent repareren in de regen, in haast en tegen de hoogste prijs. Elk jaar de pannen controleren en ervoor sparen verdeelt de kosten."
+          ],
+          "ask": [
+            "r3",
+            "r0",
+            "c1"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Twaalf lijn-pc’s",
+          "example": {
+            "kind": "worked",
+            "text": "Een fabriek heeft 12 lijn-pc’s met Windows en bedieningssoftware van twee machinebouwers. Er is elke maand een onderhoudsdag van vier uur.\n\nStap 1: vraag beide bouwers om hun lijst met vrijgegeven patches; die komt meestal een paar weken na Microsoft. Stap 2: test de patches eerst op één pc van elk type. Stap 3: maak een back-up van alle pc’s. Stap 4: patch de rest op de onderhoudsdag, met een terugweg als het misgaat. Stap 5: de twee pc’s waarvoor de bouwer geen patches meer levert, krijgen een compenserende maatregel: een eigen netwerkzone en USB dicht."
+          },
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Een fabriek heeft 12 lijn-pc’s met Windows en bedieningssoftware van twee machinebouwers. Er is elke maand een onderhoudsdag van vier uur.\n\nStap 1: vraag beide bouwers om hun lijst met vrijgegeven patches; die komt meestal een paar weken na Microsoft. Stap 2: test de patches eerst op één pc van elk type. Stap 3: maak een back-up van alle pc’s. Stap 4: patch de rest op de onderhoudsdag, met een terugweg als het misgaat. Stap 5: de twee pc’s waarvoor de bouwer geen patches meer levert, krijgen een compenserende maatregel: een eigen netwerkzone en USB dicht."
-      },
       "said": "Wat de machinebouwer zegt: “Installeert u patches die wij niet hebben vrijgegeven, dan kunnen wij geen ondersteuning garanderen.”",
       "recall": [
         {
@@ -2709,7 +2880,7 @@ export default {
             "Een update die voor kantoor-pc’s bedoeld is"
           ],
           "answer": "Een update die de bouwer heeft getest en goedgekeurd",
-          "why": "De bouwer test of zijn software met de patch blijft werken. Andere patches kunnen de ondersteuning kosten."
+          "why": "De bouwer test of de software met de patch blijft werken. Andere patches kunnen de ondersteuning kosten."
         },
         {
           "q": "Een oude HMI-pc kan niet meer gepatcht worden. Welke compenserende maatregel past het best?",
@@ -2732,6 +2903,55 @@ export default {
           ],
           "answer": "Geen verkoop meer, wel nog een tijd onderdelen",
           "why": "De PLC’s draaien gewoon door, maar vervanging wordt steeds moeilijker en duurder. Tijd om te plannen."
+        },
+        {
+          "q": "Midden in de maand wordt een ernstig beveiligingslek bekendgemaakt, ruim voor het volgende patchvenster. Wat doe je?",
+          "options": [
+            "Wachten op het volgende patchvenster zonder het aan iemand te vragen",
+            "De pc’s die nacht patchen voordat iemand het weet",
+            "Samen met productie en de bouwer beslissen of het eerder moet",
+            "De pc’s uitzetten tot het patchvenster"
+          ],
+          "answer": "Samen met productie en de bouwer beslissen of het eerder moet",
+          "why": "Kritieke lekken wachten niet altijd op het venster. De beslissing nemen je samen met productie, die de stilstand draagt, en de bouwer, die weet wat de patch met de software doet."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke situatie aan de maatregel die past.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Een pc die de bouwer niet meer patcht",
+              "Een compenserende maatregel, zoals een eigen netwerkzone"
+            ],
+            [
+              "Een herstart legt de lijn stil",
+              "Patchen in een geplant patchvenster"
+            ],
+            [
+              "Een patch kan de software van de bouwer breken",
+              "Alleen vrijgegeven patches installeren"
+            ]
+          ],
+          "why": "Een pc die niet gepatcht kan worden, vraagt een compenserende maatregel, een herstart hoort in een gepland venster, en een ongetest patch kan de software breken, daarom installeer je alleen vrijgegeven patches."
+        },
+        {
+          "q": "Welke van deze zijn levenscyclusstatussen van een systeem?",
+          "kind": "all",
+          "options": [
+            "Actief",
+            "Vrijgegeven",
+            "Fase-uit",
+            "Niet meer leverbaar",
+            "Compenserend"
+          ],
+          "answers": [
+            "Actief",
+            "Fase-uit",
+            "Niet meer leverbaar"
+          ],
+          "why": "Een systeem is actief, in fase-uit of niet meer leverbaar. Vrijgegeven gaat over patches en compenserend over maatregelen."
         }
       ],
       "situation": {
@@ -2752,7 +2972,7 @@ export default {
         },
         {
           "term": "Vrijgegeven patch",
-          "def": "Qualified patch: een update die de machinebouwer heeft getest en goedgekeurd voor zijn systeem."
+          "def": "Qualified patch: een update die de machinebouwer heeft getest en goedgekeurd voor het systeem."
         },
         {
           "term": "Patchvenster",
@@ -2789,19 +3009,78 @@ export default {
           "why": "Een ongedocumenteerde wijziging kan een product of een beveiliging raken, en de volgende monteur zoekt zich suf naar het verschil."
         }
       ],
-      "teach": [
-        "Wijzigingsbeheer (management of change, MOC) is de vaste manier om een wijziging aan een machine, proces of besturing aan te vragen, te beoordelen, uit te voeren en vast te leggen. In de procesindustrie is het vaak verplicht; in de maakindustrie is het goede praktijk.\n\nDe stappen: aanvraag met reden, beoordeling van de risico’s voor veiligheid, kwaliteit en productie, goedkeuring, test, uitvoering, controle en documentatie.",
-        "Voor PLC-programma’s hoort daar versiebeheer (version control) bij: elke versie van het programma wordt bewaard, met wie wat wanneer veranderde. Er bestaan tools die elke nacht het programma uit de PLC lezen en vergelijken met de laatst goedgekeurde versie.\n\nDie goedgekeurde versie heet de referentieversie (baseline). Wijkt de PLC daarvan af, dan heeft iemand iets veranderd zonder het vast te leggen.",
-        "Veel PLC’s laten een online wijziging (online change) toe: het programma aanpassen terwijl de machine draait. Dat is handig bij een storing, maar riskant: een fout werkt meteen door, zonder test.\n\nRaakt een wijziging een veiligheidsfunctie, zoals een lichtscherm of noodstop, dan moet die functie opnieuw worden gevalideerd; zie Lijnen en automatisering, les “Machineveiligheid: noodstop, afscherming en de regels”.",
-        "Soms kan het niet wachten. Een spoedwijziging (emergency change) mag dan meteen, mits een bevoegd persoon akkoord geeft, en de beoordeling en documentatie binnen een vaste termijn, bijvoorbeeld één werkdag, achteraf gebeuren.\n\nZonder die regel worden spoedwijzigingen de gewone route, omdat het formulier te veel werk lijkt.",
-        "Wat experts bespreken: hoe zwaar het proces moet zijn. Te zwaar en monteurs omzeilen het; te licht en niemand weet wat er in de PLC staat.\n\nTypische fout: een prima procedure op papier, maar de laatste back-up van de PLC is twee jaar oud. Scherpe vraag: “Hoeveel PLC’s wijken vandaag af van hun referentieversie, en wie kijkt daarnaar?”"
+      "parts": [
+        {
+          "id": "moc",
+          "title": "Stappen, versies en referentie",
+          "teach": [
+            "Wijzigingsbeheer (management of change, MOC) is de vaste manier om een wijziging aan een machine, proces of besturing aan te vragen, te beoordelen, uit te voeren en vast te leggen. In de procesindustrie is het vaak verplicht; in de maakindustrie is het goede praktijk.\n\nDe stappen: aanvraag met reden, beoordeling van de risico’s voor veiligheid, kwaliteit en productie, goedkeuring, test, uitvoering, controle en documentatie.",
+            "Voor PLC-programma’s hoort daar versiebeheer (version control) bij: elke versie van het programma wordt bewaard, met wie wat wanneer veranderde. Er bestaan tools die elke nacht het programma uit de PLC lezen en vergelijken met de laatst goedgekeurde versie.\n\nDie goedgekeurde versie heet de referentieversie (baseline). Wijkt de PLC daarvan af, dan heeft iemand iets veranderd zonder het vast te leggen."
+          ],
+          "why": [
+            "Machines en processen hangen af van hun instellingen, dus een niet bijgehouden wijziging kan veiligheid, kwaliteit of output raken. Een vaste route van aanvraag, controle, goedkeuring en vastlegging maakt elke wijziging zichtbaar.",
+            "Een programma dat in veel versies met namen en data wordt bewaard, laat zien wat er veranderde en laat je terug. De referentieversie is de afgesproken maat, dus elk verschil daarmee is een wijziging die niet is vastgelegd."
+          ],
+          "simpler": [
+            "Een dragende muur verplaatsen vraagt om een aanvraag met reden, een controle van de risico’s, goedkeuring door een instantie, een test van de belasting en een vastlegging van de nieuwe tekening. Stappen overslaan is hoe een plafond naar beneden komt.",
+            "De goedgekeurde tekening van een gebouw hangt op het bouwkantoor. Elke avond loopt iemand rond en vergelijkt de muren ermee. Een muur die niet op de tekening staat, is gebouwd zonder dat iemand het opschreef."
+          ],
+          "ask": [
+            "r1",
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "online",
+          "title": "Online en spoedwijzigingen",
+          "teach": [
+            "Veel PLC’s laten een online wijziging (online change) toe: het programma aanpassen terwijl de machine draait. Dat is handig bij een storing, maar riskant: een fout werkt meteen door, zonder test.\n\nRaakt een wijziging een veiligheidsfunctie, zoals een lichtscherm of noodstop, dan moet die functie opnieuw worden gevalideerd: getest of ze nog doet wat ze moet doen, bijvoorbeeld dat het lichtscherm de machine nog stopt.",
+            "Soms kan het niet wachten. Een spoedwijziging (emergency change) mag dan meteen, mits een bevoegd persoon akkoord geeft, en de beoordeling en documentatie binnen een vaste termijn, bijvoorbeeld één werkdag, achteraf gebeuren.\n\nZonder die regel worden spoedwijzigingen de gewone route, omdat het formulier te veel werk lijkt."
+          ],
+          "why": [
+            "Een online wijziging slaat de test over die normaal tussen een fout en de machine staat. Een veiligheidsfunctie bestaat om schade te voorkomen, dus na elke wijziging die de functie raakt, moet die opnieuw worden bewezen.",
+            "Sommige storingen kunnen niet op een formulier wachten. Een bevoegd persoon laten goedkeuren op het moment zelf, met de papieren kort erna, houdt de snelheid zonder het spoor te verliezen."
+          ],
+          "simpler": [
+            "Een koorddanser die het touw bijstelt terwijl die oversteekt, kan een wiebel meteen verhelpen. Een foute bijstelling werkt ook meteen door, zonder net dat de val opvangt.",
+            "Een brandblusserkast wordt geopend door het glas te breken, want een brand wacht niet op een formulier. Daarna wordt binnen een vaste tijd een rapport geschreven over wie het glas brak en waarom."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "balance",
+          "title": "Hoe zwaar het proces is",
+          "teach": [
+            "Wat experts bespreken: hoe zwaar het proces moet zijn. Te zwaar en monteurs omzeilen het; te licht en niemand weet wat er in de PLC staat.\n\nTypische fout: een prima procedure op papier, maar de laatste back-up van de PLC is twee jaar oud. Scherpe vraag: “Hoeveel PLC’s wijken vandaag af van hun referentieversie, en wie kijkt daarnaar?”"
+          ],
+          "why": [
+            "Een procedure die te veel moeite kost, wordt omzeild, en een procedure zonder controle laat de fabriek blind. Het doel is een gewicht dat mensen volhouden, met een back-up die recent genoeg is om te gebruiken."
+          ],
+          "simpler": [
+            "Als het officiële voetpad te lang is, steken mensen over het gras en slijten ze een modderig sluippad. Een zware procedure doet hetzelfde, terwijl helemaal geen pad een veld vol sporen geeft die niemand kan volgen."
+          ],
+          "ask": [
+            "r4",
+            "c1"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Een vastlopende etiketteermachine",
+          "example": {
+            "kind": "faded",
+            "text": "Op een flessenlijn loopt de etiketteermachine ’s nachts steeds vast. De storingsmonteur verlengt online een timer in de PLC van 200 naar 400 milliseconden. De lijn draait weer.\n\nDe volgende ochtend zitten er scheve etiketten op 2% van de flessen. De dagdienst weet van niets en zoekt eerst bij de etiketten en de lijm.",
+            "ask": "Wat had volgens wijzigingsbeheer moeten gebeuren, en wat doe je nu?",
+            "reveal": "Het had een spoedwijziging moeten zijn: de monteur belt de bevoegde persoon voor akkoord, legt de wijziging vast in het logboek, en de volgende werkdag worden de gevolgen voor kwaliteit beoordeld.\n\nNu: vergelijk de PLC met de referentieversie, dan zie je de timer meteen. Beoordeel met kwaliteit of 400 milliseconden de scheve etiketten verklaart, zoek de echte oorzaak van het vastlopen, en leg de uiteindelijke instelling vast als nieuwe referentieversie. Bespreek het daarna zonder schuldvraag: het proces moet ’s nachts werkbaar zijn."
+          },
+          "ask": [
+            "r2"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Op een flessenlijn loopt de etiketteermachine ’s nachts steeds vast. De storingsmonteur verlengt online een timer in de PLC van 200 naar 400 milliseconden. De lijn draait weer.\n\nDe volgende ochtend zitten er scheve etiketten op 2% van de flessen. De dagdienst weet van niets en zoekt eerst bij de etiketten en de lijm.",
-        "ask": "Wat had volgens wijzigingsbeheer moeten gebeuren, en wat doe je nu?",
-        "reveal": "Het had een spoedwijziging moeten zijn: de monteur belt de bevoegde persoon voor akkoord, legt de wijziging vast in het logboek, en de volgende werkdag worden de gevolgen voor kwaliteit beoordeld.\n\nNu: vergelijk de PLC met de referentieversie, dan zie je de timer meteen. Beoordeel met kwaliteit of 400 milliseconden de scheve etiketten verklaart, zoek de echte oorzaak van het vastlopen, en leg de uiteindelijke instelling vast als nieuwe referentieversie. Bespreek het daarna zonder schuldvraag: het proces moet ’s nachts werkbaar zijn."
-      },
       "said": "Wat het hoofd automatisering zegt: “Online wijzigen mag bij een storing. Maar als het niet in het logboek staat, is het niet gebeurd, en morgen zoekt iedereen zich suf.”",
       "recall": [
         {
@@ -2817,7 +3096,7 @@ export default {
           "options": [
             "De laatst goedgekeurde versie in het archief",
             "De allereerste versie die de machinebouwer ooit leverde",
-            "De versie die de operator op zijn HMI-scherm te zien krijgt",
+            "De versie die de operator op het HMI-scherm te zien krijgt",
             "De versie die het minst geheugen gebruikt"
           ],
           "answer": "De laatst goedgekeurde versie in het archief",
@@ -2832,18 +3111,66 @@ export default {
             "De machine moet een nieuwe CE-markering van de leverancier krijgen"
           ],
           "answer": "De veiligheidsfunctie moet opnieuw gevalideerd worden",
-          "why": "Een veiligheidsfunctie moet aantoonbaar blijven werken, dus wordt ze opnieuw getest. Een nieuwe CE-markering speelt pas bij een ingrijpende wijziging van de machine (substantial modification); zie Lijnen en automatisering, les “Machineveiligheid: noodstop, afscherming en de regels”."
+          "why": "Een veiligheidsfunctie moet aantoonbaar blijven werken, dus wordt ze opnieuw getest. Een nieuwe CE-markering speelt pas bij een ingrijpende wijziging van de machine (substantial modification)."
         },
         {
           "q": "Een storing dwingt tot een snelle aanpassing van een PLC-programma. Wat is het verschil tussen zo’n spoedwijziging en een gewone wijziging?",
           "options": [
             "Een spoedwijziging komt pas bij de volgende audit in het logboek",
-            "Beoordeling en vastlegging mogen achteraf, binnen een vaste termijn",
+            "Beoordeling en vastlegging volgen achteraf, binnen een termijn",
             "Een spoedwijziging moet de machinebouwer zelf uitvoeren",
             "Een spoedwijziging is een online wijziging aan de PLC"
           ],
-          "answer": "Beoordeling en vastlegging mogen achteraf, binnen een vaste termijn",
+          "answer": "Beoordeling en vastlegging volgen achteraf, binnen een termijn",
           "why": "De wijziging mag meteen met akkoord van een bevoegd persoon, maar wordt daarna alsnog beoordeeld en vastgelegd."
+        },
+        {
+          "q": "Een fabriek heeft op papier een prima wijzigingsprocedure, maar monteurs omzeilen die steeds. Wat is de meest waarschijnlijke oorzaak?",
+          "options": [
+            "De monteurs weten niet goed wat een PLC eigenlijk is",
+            "De auditors komen te vaak langs in de fabriek",
+            "De PLC’s zijn te nieuw voor de gekozen procedure",
+            "De procedure is te zwaar voor het dagelijks werk"
+          ],
+          "answer": "De procedure is te zwaar voor het dagelijks werk",
+          "why": "Mensen omzeilen een proces dat meer moeite kost dan de situatie lijkt te vragen. Een lichtere route met een spoedregel houdt wijzigingen zichtbaar."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Zet deze stappen van wijzigingsbeheer in volgorde.",
+          "kind": "order",
+          "items": [
+            "Een aanvraag met een reden",
+            "Een beoordeling van de risico’s",
+            "Goedkeuring",
+            "Een test",
+            "Uitvoering"
+          ],
+          "why": "Een wijziging begint met een aanvraag, daarna volgen de beoordeling en de goedkeuring, en pas na een test wordt ze uitgevoerd."
+        },
+        {
+          "q": "Koppel elke term aan wat die betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Versiebeheer",
+              "Elke versie bewaard, met wie wat wanneer veranderde"
+            ],
+            [
+              "Referentieversie",
+              "De laatst goedgekeurde versie van het programma"
+            ],
+            [
+              "Online wijziging",
+              "Het programma aanpassen terwijl de machine draait"
+            ],
+            [
+              "Spoedwijziging",
+              "Mag meteen, met beoordeling achteraf binnen een vaste termijn"
+            ]
+          ],
+          "why": "Versiebeheer bewaart de geschiedenis, de referentieversie is de maat, een online wijziging gebeurt op een draaiende machine, en een spoedwijziging wordt achteraf beoordeeld."
         }
       ],
       "situation": {
@@ -2897,19 +3224,78 @@ export default {
           "why": "Er is geen enkel model dat overal werkt. Wat wel overal nodig is: wie beslist, welke standaarden gelden en wie het budget heeft."
         }
       ],
-      "teach": [
-        "Er zijn grofweg drie modellen. Eén: OT valt onder IT, met een OT-team onder de IT-directeur. Voordeel: één netwerk- en securitybeleid. Risico: te weinig gevoel voor de productie.\n\nTwee: OT blijft bij engineering of de fabrieken, en volgt de IT-standaarden. Drie: een gezamenlijk OT-team met mensen uit beide werelden. Wat beter werkt, verschilt per bedrijf; daarover verschillen vakmensen echt van mening.",
-        "Welk model ook: er is governance nodig, de afspraken over wie beslist, welke standaarden gelden en hoe je controleert of ze gevolgd worden. Vaak via een OT-stuurgroep: een vast overleg van IT, OT, productie en onderhoud dat standaarden vaststelt en knopen doorhakt.\n\nVoorbeelden van standaarden: de naamgevingsconventie, netwerkzones, back-up van PLC’s, remote-toegang voor bouwers, en welke leveranciers en producten zijn toegestaan.",
-        "De norm IEC 62443 geeft taal voor de rollen. De asseteigenaar (asset owner) is het bedrijf dat de installatie bezit en gebruikt, en blijft eindverantwoordelijk. De productleverancier (product supplier) levert de componenten, zoals PLC’s. De dienstverlener (service provider) bouwt of onderhoudt de installatie, zoals een integrator.\n\nDe beveiliging zelf, en de NIS2-regels in de Nederlandse Cyberbeveiligingswet, komen in de module Cybersecurity.",
-        "Een vaak vergeten deel is geld. OT-systemen gaan jaren mee, dus vervanging komt in pieken. Een levenscyclusbudget (lifecycle budget) spreidt dat: je reserveert elk jaar een deel voor het vervangen van systemen aan het eind van hun leven.\n\nDe som: 120 PLC’s met een levensduur van 15 jaar is 120 / 15 = 8 vervangingen per jaar. Zonder plan komen ze allemaal tegelijk, meestal na een storing.",
-        "Wat helpt om voortgang te zien: een paar eenvoudige meetpunten. Het percentage systemen in de assetlijst, het percentage PLC’s met een recente back-up, hoe lang een kritieke patch gemiddeld blijft liggen, en het aantal uitzonderingen op de firewall.\n\nTypische fout: een organisatieplaatje zonder budget en zonder meetpunten. Scherpe vraag: “Wie heeft het budget voor het vervangen van de S7-300’s, en wanneer is dat besloten?”"
+      "parts": [
+        {
+          "id": "models",
+          "title": "Drie modellen en governance",
+          "teach": [
+            "Er zijn grofweg drie modellen. Eén: OT valt onder IT, met een OT-team onder de IT-directeur. Voordeel: één netwerk- en securitybeleid. Risico: te weinig gevoel voor de productie.\n\nTwee: OT blijft bij engineering of de fabrieken, en volgt de IT-standaarden. Drie: een gezamenlijk OT-team met mensen uit beide werelden. Wat beter werkt, verschilt per bedrijf; daarover verschillen vakmensen echt van mening.",
+            "Welk model ook: er is governance nodig, de afspraken over wie beslist, welke standaarden gelden en hoe je controleert of ze gevolgd worden. Vaak via een OT-stuurgroep: een vast overleg van IT, OT, productie en onderhoud dat standaarden vaststelt en knopen doorhakt.\n\nVoorbeelden van standaarden: de naamgevingsconventie, netwerkzones, back-up van PLC’s, remote-toegang voor bouwers, en welke leveranciers en producten zijn toegestaan."
+          ],
+          "why": [
+            "Geen enkel model neemt de noodzaak weg om te beslissen wie beslist. Elk heeft winst en kosten, dus de keuze hangt af van grootte, vaardigheden en risico’s van de fabriek, en experts verschillen echt van mening.",
+            "Zonder afgesproken regels maakt elke site eigen keuzes, en wat in de ene site werkt, loopt in de andere vast. Een vast overleg met alle partijen stelt gezamenlijke regels vast en beslecht conflicten."
+          ],
+          "simpler": [
+            "Bedrijven in een gedeeld kantoorgebouw kunnen de schoonmaak en de ingang overlaten aan het grootste bedrijf, het gescheiden houden met gezamenlijke regels, of een gezamenlijke commissie vormen. Elke manier werkt alleen als de huurders het erover eens zijn.",
+            "Een bewonersvereniging komt regelmatig bijeen om regels af te spreken voor de gedeelde ruimtes: de afvalbakken, het lawaai en de sleutels. De vergadering beslecht geschillen, en de regels staan op papier zodat iedereen ze kan nalezen."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "roles",
+          "title": "Rollen in IEC 62443",
+          "teach": [
+            "De norm IEC 62443 geeft taal voor de rollen. De asseteigenaar (asset owner) is het bedrijf dat de installatie bezit en gebruikt, en blijft eindverantwoordelijk. De productleverancier (product supplier) levert de componenten, zoals PLC’s. De dienstverlener (service provider) bouwt of onderhoudt de installatie, zoals een integrator.\n\nDe beveiliging zelf is een breder onderwerp; de Europese NIS2-regels kunnen ook wettelijke plichten voor industriële bedrijven meebrengen."
+          ],
+          "why": [
+            "Een gedeelde woordenschat voor rollen maakt contracten en plichten duidelijk. De asseteigenaar staat in voor de installatie, hoeveel leveranciers en dienstverleners er ook meedoen."
+          ],
+          "simpler": [
+            "Op een bouwplaats staat de eigenaar van het perceel in voor het hele project, levert de leverancier stenen en balken en bouwt de aannemer. Elk heeft een duidelijke rol, maar de eigenaar blijft aanspreekbaar."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "money",
+          "title": "Budget en meetpunten",
+          "teach": [
+            "Een vaak vergeten deel is geld. OT-systemen gaan jaren mee, dus vervanging komt in pieken. Een levenscyclusbudget (lifecycle budget) spreidt dat: je reserveert elk jaar een deel voor het vervangen van systemen aan het eind van hun leven.\n\nBijvoorbeeld: 120 PLC’s met een levensduur van 15 jaar betekenen ongeveer 8 vervangingen per jaar. Zonder plan komen ze allemaal tegelijk, meestal na een storing.",
+            "Wat helpt om voortgang te zien: een paar eenvoudige meetpunten. Het percentage systemen in de assetlijst, het percentage PLC’s met een recente back-up, hoe lang een kritieke patch gemiddeld blijft liggen, en het aantal uitzonderingen op de firewall.\n\nTypische fout: een organisatieplaatje zonder budget en zonder meetpunten. Scherpe vraag: “Wie heeft het budget voor het vervangen van de S7-300’s, en wanneer is dat besloten?”"
+          ],
+          "why": [
+            "OT-systemen worden samen gekocht en slijten samen, dus vervangingen stapelen zich op. Een jaarlijkse reservering maakt van een onverwachte piek een gelijkmatige kost.",
+            "Wat je niet meet, kun je niet bijsturen. Enkele eenvoudige cijfers laten zien of de afspraken worden gevolgd en waar het gat zit."
+          ],
+          "simpler": [
+            "Elke maand een beetje sparen voor een nieuwe wasmachine is beter dan een grote rekening betalen op de dag dat de oude kapotgaat. Hetzelfde bedrag verspreid over maanden is makkelijk te dragen, terwijl de plotselinge rekening een schok is.",
+            "Een piloot leest een handvol meters af: hoogte, snelheid en brandstof. Die weinige eenvoudige getallen laten zien of de vlucht op koers ligt. Een cockpit vol honderden wijzers zou dat verbergen."
+          ],
+          "ask": [
+            "r3",
+            "r0",
+            "c1"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Drie fabrieken, één directie",
+          "example": {
+            "kind": "faded",
+            "text": "Een groep heeft drie fabrieken. Fabriek A heeft een eigen sterke automatiseringsafdeling. Fabriek B en C hebben elk één technicus voor alles. Centraal is er een IT-afdeling van twaalf mensen zonder OT-kennis. Er lopen samen 90 lijn-pc’s met een levensduur van 6 jaar.\n\nDe directie wil “IT en OT samenbrengen”, maar weet niet hoe.",
+            "ask": "Welk model past, en welke drie afspraken regel je eerst?",
+            "reveal": "Een gezamenlijk model past goed: een klein centraal OT-team met mensen uit fabriek A en IT, dat standaarden maakt en B en C ondersteunt. De fabrieken blijven verantwoordelijk voor hun eigen lijnen.\n\nEerste afspraken: een OT-stuurgroep met de plantmanagers; drie standaarden, namelijk netwerkzones, back-up van PLC’s en remote-toegang; en een levenscyclusbudget. De 90 pc’s slijten over hun levensduur, dus reserveer elk jaar budget en plan de vervangingen in de bestaande stilstanden, met de bouwers."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Een groep heeft drie fabrieken. Fabriek A heeft een eigen sterke automatiseringsafdeling. Fabriek B en C hebben elk één technicus voor alles. Centraal is er een IT-afdeling van twaalf mensen zonder OT-kennis. Er lopen samen 90 lijn-pc’s met een levensduur van 6 jaar.\n\nDe directie wil “IT en OT samenbrengen”, maar weet niet hoe.",
-        "ask": "Welk model past, welke drie afspraken regel je eerst, en hoeveel lijn-pc’s moeten er gemiddeld per jaar vervangen worden?",
-        "reveal": "Een gezamenlijk model past goed: een klein centraal OT-team met mensen uit fabriek A en IT, dat standaarden maakt en B en C ondersteunt. De fabrieken blijven verantwoordelijk voor hun eigen lijnen.\n\nEerste afspraken: een OT-stuurgroep met de plantmanagers; drie standaarden, namelijk netwerkzones, back-up van PLC’s en remote-toegang; en een levenscyclusbudget. Voor de pc’s: 90 / 6 = 15 vervangingen per jaar. Plan ze in de bestaande stilstanden, met de bouwers."
-      },
       "said": "Wat de plantmanager zegt: “Ik wil best IT-standaarden volgen. Maar dan wil ik ook dat iemand van dat team weet wat een stilstand kost.”",
       "recall": [
         {
@@ -2934,12 +3320,12 @@ export default {
         {
           "q": "Een groep met meerdere fabrieken richt een OT-stuurgroep op. Wat is de belangrijkste taak van die stuurgroep?",
           "options": [
-            "Hij stelt samen standaarden vast en hakt knopen door",
-            "Hij behandelt de storingsmeldingen van de operators",
-            "Hij koopt de nieuwe machines voor de fabrieken in",
-            "Hij programmeert de PLC’s van de sites zelf"
+            "Samen standaarden vaststellen en knopen doorhakken",
+            "De storingsmeldingen van de operators in de fabriek behandelen",
+            "De nieuwe machines voor de fabrieken inkopen",
+            "De PLC’s van de sites zelf programmeren"
           ],
-          "answer": "Hij stelt samen standaarden vast en hakt knopen door",
+          "answer": "Samen standaarden vaststellen en knopen doorhakken",
           "why": "Het is het vaste overleg waar de partijen samen beslissen over standaarden en conflicten."
         },
         {
@@ -2952,10 +3338,60 @@ export default {
           ],
           "answer": "Omdat de kosten anders in pieken komen, na storingen",
           "why": "OT gaat lang mee; zonder jaarlijkse reservering staat er ineens een grote rekening, en meestal op het slechtste moment."
+        },
+        {
+          "q": "Een stuurgroep wil weten of de afspraken worden gevolgd. Welk cijfer laat voortgang zien bij IT/OT-governance?",
+          "options": [
+            "Het percentage PLC’s met een recente back-up",
+            "Het aantal vergaderingen dat de groep hield in een jaar",
+            "Het aantal dashboards aan de muur",
+            "Het aantal PLC’s dat vorig jaar is gekocht"
+          ],
+          "answer": "Het percentage PLC’s met een recente back-up",
+          "why": "Een goed meetpunt laat zien of een afspraak wordt nagekomen. Het aandeel PLC’s met een recente back-up laat dat direct zien, terwijl vergaderingen, dashboards en aankopen alleen activiteit tonen."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Een OT-stuurgroep stelt standaarden vast voor een groep fabrieken. Welke van deze horen daarbij?",
+          "kind": "all",
+          "options": [
+            "De naamgevingsconventie",
+            "De kleur van de HMI-schermen in een fabriek",
+            "Netwerkzones",
+            "Back-ups van PLC’s",
+            "Remote-toegang voor bouwers"
+          ],
+          "answers": [
+            "De naamgevingsconventie",
+            "Netwerkzones",
+            "Back-ups van PLC’s",
+            "Remote-toegang voor bouwers"
+          ],
+          "why": "De groep stelt de standaarden vast die over de fabrieken heen gaan: naamgeving, netwerkzones, PLC-back-ups en remote-toegang. De kleur van een scherm is een lokale keuze."
+        },
+        {
+          "q": "Koppel elke term aan wat die betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Governance",
+              "Afspraken over wie beslist, welke standaarden gelden en hoe je dat controleert"
+            ],
+            [
+              "OT-stuurgroep",
+              "Een vast overleg van IT, OT, productie en onderhoud"
+            ],
+            [
+              "Levenscyclusbudget",
+              "Een jaarlijkse reservering om systemen aan het eind van hun leven te vervangen"
+            ]
+          ],
+          "why": "Governance is het geheel van afspraken, de stuurgroep is waar ze worden gemaakt, en het levenscyclusbudget betaalt de vervangingen."
         }
       ],
       "situation": {
-        "scene": "De CFO van een voedingsgroep vraagt: “IT wil een OT-team van vier mensen, engineering wil het zelf doen. Wat moet ik kiezen?” Hij wil volgende week een besluit.",
+        "scene": "De CFO van een voedingsgroep vraagt: “IT wil een OT-team van vier mensen, engineering wil het zelf doen. Wat moet ik kiezen?” Er is volgende week een besluit nodig.",
         "ask": "Wat adviseer je, en waar baseer je dat op?",
         "model": "Ik zou niet eerst de lijn kiezen, maar de taken en afspraken. Welke standaarden willen we, zoals netwerkzones, back-ups en remote-toegang, wie stelt ze vast en wie controleert? Dan zie je welk team welke kennis nodig heeft. Vaak werkt een klein gezamenlijk team met mensen uit beide werelden, met een OT-stuurgroep en een levenscyclusbudget. Ik stel voor dat besluit te nemen met drie meetpunten, zodat je over een jaar ziet of het werkt.",
         "rubric": [

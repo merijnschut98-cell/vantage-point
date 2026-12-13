@@ -4482,6 +4482,30 @@
       "fit",
       "govern",
       "case"
+    ],
+    "eng.ot.ownership": [
+      "parties",
+      "grey",
+      "shadow",
+      "case"
+    ],
+    "eng.ot.patching": [
+      "patch",
+      "control",
+      "life",
+      "case"
+    ],
+    "eng.ot.change": [
+      "moc",
+      "online",
+      "balance",
+      "case"
+    ],
+    "eng.ot.governance": [
+      "models",
+      "roles",
+      "money",
+      "case"
     ]
   }
 }
