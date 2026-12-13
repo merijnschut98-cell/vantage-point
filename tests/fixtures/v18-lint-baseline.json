@@ -22,10 +22,7 @@
     "definition": 1,
     "shortstem": 1
   },
-  "eng.spc": {
-    "offtopic": 17,
-    "absolute": 1
-  },
+  "eng.spc": {},
   "eng.reliability": {},
   "eng.machining": {
     "length": 9,
