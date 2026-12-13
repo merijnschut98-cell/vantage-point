@@ -1332,17 +1332,85 @@ export default {
           why: 'Je vermenigvuldigt: 0,9 × 0,9 × 0,9 = 0,73.',
         },
       ],
-      teach: [
-        'OEE (overall equipment effectiveness) vraagt: van de tijd dat een machine gepland stond, hoeveel ging er op aan goede stuks op volle snelheid? Het zijn drie percentages vermenigvuldigd: beschikbaarheid × performance × kwaliteit.\n\nVermenigvuldigen, nooit middelen: 90% × 90% × 90% is 73%, geen 90%. Snelle check zonder de drie delen: OEE = goede stuks × ideale cyclustijd / geplande productietijd.',
-        'Beschikbaarheid (availability) = looptijd / geplande productietijd. Die verlies je door storingen en omstellen (de machine ombouwen voor een ander product).\n\nPerformance = ideale cyclustijd × gemaakte stuks / looptijd. De ideale cyclustijd is de snelste bewezen tijd per stuk. Performance verlies je door langzaam draaien en microstops.\n\nKwaliteit (quality) = goede stuks / gemaakte stuks. Die verlies je door afkeur en herbewerking (rework: een fout stuk alsnog repareren).',
-        'De zes grote verliezen komen uit TPM (total productive maintenance) van Seiichi Nakajima. Beschikbaarheid: storingen, en omstellen en afstellen. Performance: microstops (vastlopers korter dan zo’n 5 minuten) en verlaagde snelheid. Kwaliteit: opstartafkeur en productieafkeur.\n\nMicrostops zijn de verborgen post: niemand vult een formulier in voor een vastloper van 40 seconden, maar 30 daarvan per dienst is 20 minuten, 4% van een dienst van 8 uur.',
-        'Wat is goed? 85% is het bekende “world class” getal (90% × 95% × 99,9%). Eerlijk gemeten zit je in de discrete maakindustrie (losse producten maken, geen vloeistoffen) meestal op 40 tot 60%.\n\nEen fabriek die 90% rapporteert, rekent zich meestal rijk: omstellen niet meetellen in de geplande tijd, of een trage “ideale” cyclustijd gebruiken. En 100% zou betekenen: geen enkele stop, elk stuk op ideale snelheid, nul afkeur. Dat gebeurt nooit.',
-        'Experts discussiëren of OEE wel een doel moet zijn. Verhoog je hem op een niet-bottleneck, dan maak je alleen meer WIP; stuur je mensen op één getal, dan buigen ze de definities.\n\nGebruik hem als kaart van waar de tijd heen gaat, eerst op de bottleneck. De vragen waarmee je serieus genomen wordt: OEE van welke machine, tegen welke ideale cyclustijd, en wat laat je buiten de geplande tijd?',
+      parts: [
+        {
+          id: 'score',
+          title: 'Eén getal voor de machine',
+          teach: [
+            'OEE (overall equipment effectiveness) vraagt: van de tijd dat een machine gepland stond, hoeveel ging er op aan goede stuks op volle snelheid? Het zijn drie percentages vermenigvuldigd: beschikbaarheid × performance × kwaliteit.\n\nVermenigvuldigen, nooit middelen: 90% × 90% × 90% is 73%, geen 90%. Snelle check zonder de drie delen: OEE = goede stuks × ideale cyclustijd / geplande productietijd.',
+          ],
+          why: [
+            'Elk verlies haalt een deel weg van wat de vorige stap overliet. Daarom vermenigvuldig je: de verliezen stapelen zich op elkaar en een gemiddelde zou ze verbergen.',
+          ],
+          simpler: [
+            'Denk aan de waterleiding met lekke koppelingen. Bij elke koppeling ontsnapt water van wat er nog was. Wat uit de kraan komt, is wat na alle lekken overblijft.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'three',
+          title: 'Beschikbaarheid, performance, kwaliteit',
+          teach: [
+            'Beschikbaarheid (availability) = looptijd / geplande productietijd. Die verlies je door storingen en omstellen (de machine ombouwen voor een ander product).\n\nPerformance = ideale cyclustijd × gemaakte stuks / looptijd. De ideale cyclustijd is de snelste bewezen tijd per stuk. Performance verlies je door langzaam draaien en microstops.\n\nKwaliteit (quality) = goede stuks / gemaakte stuks. Die verlies je door afkeur en herbewerking (rework: een fout stuk alsnog repareren).',
+          ],
+          why: [
+            'Elk deel meet een ander soort verlies: de machine staat stil, draait te langzaam, of maakt stukken die niet goed zijn. Door ze te splitsen zie je waar je moet zoeken.',
+          ],
+          simpler: [
+            'Denk aan de autoreis naar de camping. Je verliest tijd door file en pech, door langzamer te rijden dan mag, en door de verkeerde afslag. Dat zijn heel verschillende soorten verlies.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'six',
+          title: 'De zes grote verliezen',
+          teach: [
+            'De zes grote verliezen komen uit TPM (total productive maintenance) van Seiichi Nakajima. Beschikbaarheid: storingen, en omstellen en afstellen. Performance: microstops (vastlopers korter dan zo’n 5 minuten) en verlaagde snelheid. Kwaliteit: opstartafkeur en productieafkeur.\n\nMicrostops zijn de verborgen post: niemand vult een formulier in voor een vastloper van 40 seconden, maar 30 daarvan per dienst is 20 minuten, 4% van een dienst van 8 uur.',
+          ],
+          why: [
+            'Een korte stop lijkt te klein om op te schrijven, maar ze komen vaak voor. Opgeteld halen ze net zoveel tijd weg als een enkele grote storing.',
+          ],
+          simpler: [
+            'Denk aan de druppelende kraan. Elke druppel lijkt niets, maar aan het eind van de dag is de emmer vol. Zo tellen kleine stops uiteindelijk mee.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'good',
+          title: 'Wat is een goede OEE?',
+          teach: [
+            'Wat is goed? Je hoort vaak 85% als “world class”. Dat getal komt uit de TPM-literatuur van Nakajima en past bij ongeveer 90% × 95% × 99%. Zie het als referentiepunt, niet als norm: er is geen vaste specificatie van wat world class is. Eerlijk gemeten zit je in de discrete maakindustrie (losse producten maken, geen vloeistoffen) meestal op 40 tot 60%.',
+            'Een fabriek die 90% rapporteert, rekent zich meestal rijk: omstellen niet meetellen in de geplande tijd, of een trage “ideale” cyclustijd gebruiken. En 100% zou betekenen: geen enkele stop, elk stuk op ideale snelheid, nul afkeur. Dat gebeurt nooit.',
+          ],
+          why: [
+            'Het getal hangt af van wat je meetelt en welke ideale cyclustijd je kiest. Zonder dezelfde regels zijn twee OEE-cijfers niet te vergelijken.',
+            'Elke keuze die verliezen buiten de geplande tijd houdt of de ideale cyclus trager maakt, tilt het getal omhoog zonder dat er iets verbetert.',
+          ],
+          simpler: [
+            'Denk aan het gewicht op de weegschaal. Weeg je pas na het ontbijt, met kleren aan, dan lees je ander gewicht af dan zonder kleren. Het getal klopt pas als iedereen op dezelfde manier meet.',
+            null,
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'use',
+          title: 'Hoe je OEE gebruikt',
+          teach: [
+            'Experts discussiëren of OEE wel een doel moet zijn. Verhoog je hem op een niet-bottleneck, dan maak je alleen meer WIP; stuur je mensen op één getal, dan buigen ze de definities.\n\nGebruik hem als kaart van waar de tijd heen gaat, eerst op de bottleneck. De vragen waarmee je serieus genomen wordt: OEE van welke machine, tegen welke ideale cyclustijd, en wat laat je buiten de geplande tijd?',
+          ],
+          why: [
+            'Op een niet-bottleneck levert hogere OEE geen extra verkoop op, alleen voorraad. Wie op het getal wordt afgerekend, past de definitie aan in plaats van het proces.',
+          ],
+          simpler: [
+            'Denk aan de stappenteller aan de pols. Het cijfer maakt niemand fitter, maar het laat zien op welke dagen je stilzat. Pas als je daarop reageert, heeft het nut.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Dienst van 480 minuten met 30 minuten pauze: geplande tijd 450 minuten. Storingen en omstellen kosten samen 75 minuten: looptijd 375 minuten. Beschikbaarheid = 375 / 450 = 83%.\n\nIdeale cyclus 30 seconden, 600 stuks gemaakt: 300 ideale minuten. Performance = 300 / 375 = 80%. Van de 600 stuks zijn er 570 goed: kwaliteit = 95%.\n\nOEE = 0,83 × 0,80 × 0,95 = ongeveer 63%.\n\nWaar bleef de tijd? Beschikbaarheid kost 75 minuten, performance ook 75 minuten (microstops en langzaam draaien), kwaliteit maar 15 minuten. Er zijn dus twee grote hefbomen, niet één.',
+          },
+          ask: ['r2', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Dienst van 480 minuten met 30 minuten pauze: geplande tijd 450 minuten. Storingen 30 minuten, één omstelling 45 minuten: looptijd 375 minuten. Beschikbaarheid = 375 / 450 = 83,3%.\n\nIdeale cyclus 30 seconden, 600 stuks gemaakt: 300 ideale minuten. Performance = 300 / 375 = 80%. Van de 600 stuks zijn er 570 goed: kwaliteit = 95%.\n\nOEE = 0,833 × 0,80 × 0,95 = 63,3%. Check: 570 × 0,5 minuut / 450 = 63,3%.\n\nWaar bleef de tijd? Beschikbaarheid kost 75 minuten (storingen en de omstelling), performance ook 75 minuten (microstops en langzaam draaien), kwaliteit maar 15 minuten (30 slechte stuks × 0,5 minuut). Er zijn dus twee grote hefbomen, niet één.',
-      },
       said: 'Wat engineers zeggen: “Beschikbaarheid is prima, het zijn de microstops die onze performance slopen. Niemand registreert een vastloper van 30 seconden.”',
       recall: [
         {
@@ -1354,11 +1422,10 @@ export default {
           why: '0,80 × 0,90 × 0,95 = 0,684.',
         },
         {
-          q: 'Geplande productietijd 400 minuten, ideale cyclustijd 30 seconden per stuk, 600 goede stuks. Wat is de OEE, in procent?',
-          number: 75,
-          tolerance: 1,
-          unit: '%',
-          why: '600 × 0,5 minuut = 300 minuten goede output op ideale snelheid; 300 / 400 = 75%.',
+          q: 'Welke snelle check geeft de OEE zonder de drie delen apart uit te rekenen?',
+          options: ['Gemaakte stuks × werkelijke cyclustijd, gedeeld door de looptijd', 'Looptijd gedeeld door de geplande productietijd', 'Goede stuks × ideale cyclustijd, gedeeld door de geplande productietijd', 'Goede stuks gedeeld door gemaakte stuks'],
+          answer: 'Goede stuks × ideale cyclustijd, gedeeld door de geplande productietijd',
+          why: 'Goede stuks op ideale snelheid, vergeleken met de geplande tijd, vangt alle drie de verliezen in één keer. De andere breuken zijn alleen performance, beschikbaarheid of kwaliteit.',
         },
         {
           q: 'Een klant meldt een OEE van 92% op een verpakkingslijn. Wat is de beste eerste vraag?',
@@ -1371,6 +1438,38 @@ export default {
           options: ['Microstops en verlaagde snelheid', 'Omstellen', 'Opstartafkeur', 'Een storing van 2 uur aan de vulmachine'],
           answer: 'Microstops en verlaagde snelheid',
           why: 'Omstellen en storingen zijn beschikbaarheid; afkeur is kwaliteit.',
+        },
+        {
+          q: 'Welke verliezen horen bij beschikbaarheid? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Storingen', 'Opstartafkeur', 'Omstellen en afstellen', 'Microstops', 'Verlaagde snelheid'],
+          answers: ['Storingen', 'Omstellen en afstellen'],
+          why: 'Beschikbaarheid gaat over tijd dat de machine stilstaat: storingen en omstellen en afstellen. Microstops en snelheid zijn performance, opstartafkeur is kwaliteit.',
+        },
+        {
+          q: 'Waar komt het getal “85% world class” vandaan, en hoe ga je ermee om?',
+          options: ['Uit de TPM-literatuur; een referentiepunt, geen norm', 'Uit een wettelijke norm voor de maakindustrie', 'Uit een grens waarboven een machine wordt afgekeurd', 'Uit het gemiddelde van de maakindustrie'],
+          answer: 'Uit de TPM-literatuur; een referentiepunt, geen norm',
+          why: 'Het getal komt uit de TPM-literatuur van Nakajima. Er is geen vaste specificatie, dus het blijft een referentiepunt waar je je eigen meting naast legt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk deel van de OEE aan wat het meet.',
+          kind: 'match',
+          pairs: [
+            ['Beschikbaarheid', 'Looptijd gedeeld door geplande productietijd'],
+            ['Performance', 'Ideale cyclustijd × gemaakte stuks, gedeeld door looptijd'],
+            ['Kwaliteit', 'Goede stuks gedeeld door gemaakte stuks'],
+            ['Rework', 'Een fout stuk alsnog repareren'],
+          ],
+          why: 'Elk deel heeft een eigen noemer en teller: tijd, snelheid of goede stuks. Rework is een kwaliteitsverlies.',
+        },
+        {
+          q: 'Zet de stappen in de volgorde waarin je de OEE van een dienst uitrekent.',
+          kind: 'order',
+          items: ['Beschikbaarheid berekenen', 'Performance berekenen', 'Kwaliteit berekenen', 'De drie vermenigvuldigen'],
+          why: 'Eerst de tijd (beschikbaarheid), dan de snelheid (performance), dan de goede stuks (kwaliteit), en tot slot vermenigvuldig je ze.',
         },
       ],
       situation: {
@@ -1405,25 +1504,90 @@ export default {
           why: '60 × 1 minuut = 60 minuten, meer dan de ene storing van 40. Daarom sorteer je op minuten, niet op het gevoel.',
         },
       ],
-      teach: [
-        'OEE zegt hoeveel tijd je verliest, niet waarom. Daarvoor heb je stilstandregistratie (downtime log): bij elke stop de begintijd, de duur, de machine en een oorzaakcode.\n\nDat gebeurt op een formulier, een tablet bij de lijn, of automatisch: de besturing van de machine (de PLC, een kleine industriële computer) meldt de stop, en de operator kiest alleen nog de oorzaak.',
-        'Een oorzaakcode (reason code) is een vaste keuze uit een korte lijst, zoals “storing etiketteerder”, “wachten op materiaal” of “omstellen”. Een gangbare richtlijn is zo’n 10 tot 20 codes per machine, in de woorden van de operators, gegroepeerd naar de zes grote verliezen.\n\nTe veel codes en iedereen kiest “overig”. Vuistregel: staat meer dan zo’n 10% van de stilstand op overig, dan deugt de codelijst niet.',
-        'Een pareto-diagram (Pareto chart) zet de oorzaken op volgorde van verloren minuten, de grootste links, met een lijn die het opgetelde percentage toont. Meestal kost een handvol oorzaken het grootste deel van de tijd; de bekende 80/20-regel is een vuistregel, geen wet.\n\nSorteer op minuten, niet op aantal. Zestig vastlopers van een minuut wegen zwaarder dan één storing van veertig minuten.',
-        'Microstops (korte vastlopers van minder dan een paar minuten) schrijft bijna niemand op. Je vindt ze toch: reken uit hoeveel stuks de looptijd had moeten opleveren op ideale snelheid, en vergelijk dat met de teller.\n\nVoorbeeld: 400 minuten looptijd met een ideale cyclustijd van 20 seconden is 1.200 stuks. De teller zegt 1.020: de 180 ontbrekende stuks zijn 60 minuten aan microstops en langzaam draaien.',
-        'Het ritme maakt het verschil. Een uurbord (hourly board) naast de lijn toont per uur het plan, het werkelijke aantal en een korte reden als het achterloopt. In de dagstart (het korte overleg aan het begin van de dienst) bespreek je de grootste oorzaken van gisteren, met een eigenaar per actie.\n\nScherpe vraag: “Welke drie oorzaken kostten vorige week de meeste minuten, en wie werkt eraan?”',
+      parts: [
+        {
+          id: 'log',
+          title: 'Stilstand registreren',
+          teach: [
+            'OEE zegt hoeveel tijd je verliest, niet waarom. Daarvoor heb je stilstandregistratie (downtime log): bij elke stop de begintijd, de duur, de machine en een oorzaakcode.\n\nDat gebeurt op een formulier, een tablet bij de lijn, of automatisch: de besturing van de machine (de PLC, een kleine industriële computer) meldt de stop, en de operator kiest alleen nog de oorzaak.',
+          ],
+          why: [
+            'Zonder oorzaak per stop weet je wel hoeveel tijd er weg is, maar niet waar je moet beginnen. Door de besturing de tijd te laten vastleggen, hoeft de operator alleen de oorzaak te kiezen.',
+          ],
+          simpler: [
+            'Denk aan het logboek van de kapitein. Bij elke stop in de haven schrijft de kapitein op hoe laat het was, hoe lang het duurde en waarom. Pas met die lijst zie je welke stops het vaakst terugkomen.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'codes',
+          title: 'Oorzaakcodes',
+          teach: [
+            'Een oorzaakcode (reason code) is een vaste keuze uit een korte lijst, zoals “storing etiketteerder”, “wachten op materiaal” of “omstellen”. Een gangbare richtlijn is zo’n 10 tot 20 codes per machine, in de woorden van de operators, gegroepeerd naar de zes grote verliezen.\n\nTe veel codes en iedereen kiest “overig”. Vuistregel: staat meer dan zo’n 10% van de stilstand op overig, dan deugt de codelijst niet.',
+          ],
+          why: [
+            'Bij een lange lijst kost zoeken meer tijd dan de stop duurt, dus kiezen mensen de snelste knop. Een korte lijst in eigen woorden laat een stop zich in seconden vastleggen.',
+          ],
+          simpler: [
+            'Denk aan de postvakjes op kantoor. Zijn het er te veel, dan gooit iedereen de brieven bij diversen. Zijn het er weinig en duidelijk benoemd, dan weet iedereen waar de brief hoort.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'pareto',
+          title: 'De pareto op minuten',
+          teach: [
+            'Een pareto-diagram (Pareto chart) zet de oorzaken op volgorde van verloren minuten, de grootste links, met een lijn die het opgetelde percentage toont. Meestal kost een handvol oorzaken het grootste deel van de tijd; de bekende 80/20-regel is een vuistregel, geen wet.\n\nSorteer op minuten, niet op aantal. Zestig vastlopers van een minuut wegen zwaarder dan één storing van veertig minuten.',
+          ],
+          why: [
+            'Wat output kost is verloren tijd, niet het aantal keren. Daarom bepaalt de som van de minuten per oorzaak wat je eerst aanpakt.',
+          ],
+          simpler: [
+            'Denk aan het dak met meerdere lekken. De grootste lekken laten het meeste water door, dus die dicht je meteen. Tel je alleen de druppels per plek, dan kies je soms de verkeerde.',
+          ],
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'micro',
+          title: 'Microstops vinden',
+          teach: [
+            'Microstops (korte vastlopers van minder dan een paar minuten) schrijft bijna niemand op. Je vindt ze toch: reken uit hoeveel stuks de looptijd had moeten opleveren op ideale snelheid, en vergelijk dat met de teller.\n\nVoorbeeld: 400 minuten looptijd met een ideale cyclustijd van 20 seconden is 1.200 stuks. De teller zegt 1.020: de 180 ontbrekende stuks zijn 60 minuten aan microstops en langzaam draaien.',
+          ],
+          why: [
+            'Een korte stop is te kort om te noteren, maar het laat wel minder stuks achter. Het verschil tussen verwachte en getelde stuks is dus een meting van wat niemand opschreef.',
+          ],
+          simpler: [
+            'Denk aan het stroomverbruik thuis. Je ziet niet welk apparaat stroom lekt, maar de meter laat zien dat er meer verbruikt wordt dan je verwachtte. Dat verschil is je spoor.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'rhythm',
+          title: 'Het ritme in de week',
+          teach: [
+            'Het ritme maakt het verschil. Een uurbord (hourly board) naast de lijn toont per uur het plan, het werkelijke aantal en een korte reden als het achterloopt. In de dagstart (het korte overleg aan het begin van de dienst) bespreek je de grootste oorzaken van gisteren, met een eigenaar per actie.\n\nScherpe vraag: “Welke drie oorzaken kostten vorige week de meeste minuten, en wie werkt eraan?”',
+          ],
+          why: [
+            'Een achterstand die per uur zichtbaar is, kun je dezelfde dienst nog bijsturen. Een eigenaar per actie zorgt dat een oorzaak ook echt wordt aangepakt.',
+          ],
+          simpler: [
+            'Denk aan het scorebord in de sporthal. Je ziet de stand tijdens het spel en kunt dus nog bijsturen. De uitslag achteraf in de krant helpt daar niet meer bij.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een week stilstand op een afvullijn: omstellen 400 minuten (12 keer), storing etiketteerder 310 minuten (14 keer), wachten op materiaal 220 minuten (9 keer), vastlopers 180 minuten (zo’n 270 stops van 40 seconden, berekend uit de teller), overig 90 minuten. Totaal 1.200 minuten.\n\nPareto: omstellen 33%, etiketteerder 26%, materiaal 18%, vastlopers 15%, overig 7,5%. De top twee is samen 59%, de top drie 77,5%.\n\nOverig zit onder de 10%: de codes zijn bruikbaar. Twee acties hebben de grootste hefboom: een SMED-ronde op het omstellen, en de storingen aan de etiketteerder.',
+          },
+          ask: ['r5', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een week stilstand op een afvullijn: omstellen 400 minuten (12 keer), storing etiketteerder 310 minuten (14 keer), wachten op materiaal 220 minuten (9 keer), vastlopers 180 minuten (zo’n 270 stops van 40 seconden, berekend uit de teller), overig 90 minuten. Totaal 1.200 minuten.\n\nPareto: omstellen 33%, etiketteerder 26%, materiaal 18%, vastlopers 15%, overig 7,5%. De top twee is samen 59%, de top drie 77,5%.\n\nOverig zit onder de 10%: de codes zijn bruikbaar. Twee acties hebben de grootste hefboom: een SMED-ronde op het omstellen, en de storingen aan de etiketteerder.',
-      },
       said: 'Wat engineers zeggen: “Die vastlopers registreert niemand, maar de teller liegt niet: we missen elke dienst een uur aan stuks.”',
       recall: [
         {
-          q: 'Een week stilstand: omstellen 300 minuten, storingen 240 minuten, wachten op materiaal 120 minuten, overig 140 minuten. Welk percentage van de stilstand staat op overig?',
+          q: 'Een week stilstand van 800 minuten. Daarvan staan 140 minuten op overig. Welk percentage van de stilstand is dat?',
           number: 17.5,
           tolerance: 0.5,
           unit: '%',
-          why: 'Totaal = 300 + 240 + 120 + 140 = 800 minuten; 140 / 800 = 17,5%.',
+          why: '140 / 800 = 17,5%.',
         },
         {
           q: 'Waarop sorteer je een pareto-diagram van stilstand?',
@@ -1432,16 +1596,47 @@ export default {
           why: 'Verloren tijd is wat output kost. Veel korte stops kunnen meer tijd kosten dan één lange.',
         },
         {
-          q: 'Een machine liep 400 minuten bij een ideale cyclustijd van 20 seconden per stuk en de teller zegt 1.020 stuks. Op ideale snelheid hadden die stuks minder dan 400 minuten nodig. Waar is het verschil gebleven?',
-          options: ['In geplande pauzes, die al uit de looptijd van 400 minuten zijn gehaald', 'In omstellingen en storingen, die de besturing van de machine als stop vastlegt', 'In microstops en langzaam lopen die nooit op de stilstandlijst zijn gezet', 'In wachten op materiaal, dat de operators op de stilstandlijst boeken'],
+          q: 'Een machine liep 300 minuten bij een ideale cyclustijd van 30 seconden per stuk en de teller zegt 500 stuks. Op ideale snelheid hadden die stuks minder dan 300 minuten nodig. Waar is het verschil gebleven?',
+          options: ['In geplande pauzes, die al uit de looptijd van 300 minuten zijn gehaald', 'In omstellingen en storingen, die de besturing van de machine als stop vastlegt', 'In microstops en langzaam lopen die nooit op de stilstandlijst zijn gezet', 'In wachten op materiaal, dat de operators op de stilstandlijst boeken'],
           answer: 'In microstops en langzaam lopen die nooit op de stilstandlijst zijn gezet',
-          why: 'Looptijd min de tijd die de stuks op ideale snelheid nodig hadden (1.020 × 20 s = 340 minuten) is het snelheidsverlies: 60 minuten korte stops en langzaam lopen. Die zijn te kort om als stilstand te worden vastgelegd, dus ze blijven verborgen.',
+          why: 'Looptijd min de tijd die de stuks op ideale snelheid nodig hadden (500 × 30 s = 250 minuten) is het snelheidsverlies: 50 minuten korte stops en langzaam lopen. Die zijn te kort om als stilstand te worden vastgelegd, dus ze blijven verborgen.',
         },
         {
           q: 'In de stilstandregistratie is “overig” de grootste post, met 30% van de minuten. Wat doe je eerst?',
           options: ['De codelijst met de operators herzien en inkorten', 'Overig uit de pareto weglaten', 'Operators een boete geven voor overig', 'Een duurder registratiesysteem kopen dat zelf de oorzaak raadt'],
           answer: 'De codelijst met de operators herzien en inkorten',
           why: 'Als 30% op overig staat, passen de codes niet bij wat er echt gebeurt. Weglaten verstopt juist de grootste post.',
+        },
+        {
+          q: 'Welke gegevens leg je bij elke stop minimaal vast?',
+          options: ['De oorzaak in vrije tekst; de rest volgt uit de planning', 'De begintijd, de duur, de machine en een oorzaakcode', 'De naam van de operator en de oorzaak in vrije tekst', 'De totale duur van de dienst en de OEE'],
+          answer: 'De begintijd, de duur, de machine en een oorzaakcode',
+          why: 'Met begintijd, duur, machine en oorzaakcode kun je later per oorzaak minuten optellen. Zonder duur of oorzaak is de lijst niet te sorteren.',
+        },
+        {
+          q: 'Wat hoort op een uurbord naast de lijn?',
+          options: ['De OEE van de hele maand per machine', 'Per uur het plan, het werkelijke aantal en een korte reden bij achterstand', 'De namen van de operators die te weinig maakten', 'Het onderhoudsschema voor de lijn komend jaar'],
+          answer: 'Per uur het plan, het werkelijke aantal en een korte reden bij achterstand',
+          why: 'Het uurbord laat in dezelfde dienst zien waar het misloopt, zodat je kunt bijsturen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen in de volgorde waarin je van stilstandregistratie naar actie komt.',
+          kind: 'order',
+          items: ['Registreer elke stop met een oorzaakcode', 'Tel de verloren minuten per oorzaak op', 'Maak een pareto, grootste links', 'Bespreek de grootste oorzaken met een eigenaar per actie'],
+          why: 'Registreren geeft de data, optellen geeft minuten per oorzaak, de pareto toont de grootste en daarna volgt een eigenaar per actie.',
+        },
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Oorzaakcode', 'Vaste keuze uit een korte lijst voor een stop'],
+            ['Pareto-diagram', 'Oorzaken op volgorde van verloren minuten'],
+            ['Microstop', 'Korte vastloper die niemand opschrijft'],
+            ['Uurbord', 'Plan, werkelijk aantal en reden per uur'],
+          ],
+          why: 'De code geeft een stop een oorzaak, de pareto sorteert op minuten, microstops vind je via de teller en het uurbord toont de stand per uur.',
         },
       ],
       situation: {
@@ -1475,27 +1670,92 @@ export default {
           why: 'OEE hangt af van wat je in de geplande tijd telt en welke ideale cyclustijd je gebruikt. Met verschillende definities vergelijk je appels met peren.',
         },
       ],
-      teach: [
-        'OEE (beschikbaarheid × performance × kwaliteit) hangt af van keuzes. De grootste: wat telt in de geplande productietijd? Pauzes en “geen orders” laat bijna iedereen erbuiten. Omstellen en gepland onderhoud zetten sommige fabrieken erbinnen, andere erbuiten.\n\nGeen van beide is fout, zolang je één keuze maakt en daaraan vasthoudt. Leg een OEE-definitie (OEE definition) vast: wat binnen en buiten de geplande tijd valt, en welke ideale cyclustijd per product geldt.',
-        'De ideale cyclustijd is de tweede keuze. Neem je de ontwerpsnelheid van de fabrikant, of de snelste tijd die je ooit hebt gehaald? Een te trage standaard maakt de performance mooier dan hij is.\n\nEen performance boven de 100% is het bewijs: de machine draait sneller dan zijn eigen “ideale” tijd. Dan zit de fout in de standaard, niet in de machine.',
-        'TEEP (total effective equipment performance) kijkt naar alle tijd in de kalender: TEEP = OEE × kalenderbezetting. De kalenderbezetting (calendar utilisation) is geplande tijd gedeeld door alle tijd; een week heeft 168 uur.\n\nVoorbeeld van oee.com: 80 geplande uren van de 168 is 47,6%. Bij 65% OEE is de TEEP 31%. TEEP laat zien hoeveel capaciteit er nog zit in nachten en weekenden, vóór je een machine koopt.',
-        'Bij een lijn met meerdere machines achter elkaar middel je de losse OEE’s niet. Je meet de lijn-OEE (line OEE): de goede output aan het eind van de lijn tegen de ideale cyclustijd van de bottleneck (de langzaamste machine).\n\nVergelijken tussen fabrieken mag alleen met dezelfde definitie. Anders wint de fabriek die het slimst definieert, niet die het best draait.',
-        'Experts discussiëren of omstellen binnen de geplande tijd hoort. Erbinnen is strenger: de OEE is lager, maar elke minuut SMED-winst (sneller omstellen) wordt zichtbaar. Erbuiten oogt beter, maar dan verstopt het omstellen zich.\n\nDe typische fout is stil schuiven: een maand omstellen erbuiten laten en de OEE “verbetert” met 8 punten. Scherpe vraag: “Staat omstellen binnen of buiten de geplande tijd, en sinds wanneer?”',
+      parts: [
+        {
+          id: 'choices',
+          title: 'De keuzes in OEE',
+          teach: [
+            'OEE (beschikbaarheid × performance × kwaliteit) hangt af van keuzes. De grootste: wat telt in de geplande productietijd? Pauzes en “geen orders” laat bijna iedereen erbuiten. Omstellen en gepland onderhoud zetten sommige fabrieken erbinnen, andere erbuiten.\n\nGeen van beide is fout, zolang je één keuze maakt en daaraan vasthoudt. Leg een OEE-definitie (OEE definition) vast: wat binnen en buiten de geplande tijd valt, en welke ideale cyclustijd per product geldt.',
+          ],
+          why: [
+            'Het percentage is een verhouding, en wat je in de noemer telt verandert de uitkomst. Alleen met dezelfde regels zijn twee getallen vergelijkbaar.',
+          ],
+          simpler: [
+            'Denk aan mensen die hun maandelijkse uitgaven vergelijken. Telt de ene de huur mee en de andere niet, dan lijkt de ene veel zuiniger. Pas met dezelfde regels is de vergelijking eerlijk.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'ideal',
+          title: 'De ideale cyclustijd',
+          teach: [
+            'De ideale cyclustijd is de tweede keuze. Neem je de ontwerpsnelheid van de fabrikant, of de snelste tijd die je ooit hebt gehaald? Een te trage standaard maakt de performance mooier dan hij is.\n\nEen performance boven de 100% is het bewijs: de machine draait sneller dan zijn eigen “ideale” tijd. Dan zit de fout in de standaard, niet in de machine.',
+          ],
+          why: [
+            'Performance is de werkelijke snelheid gedeeld door de ideale. Is de ideale te laag gekozen, dan komt de uitkomst te hoog uit, tot boven de 100%, wat niet kan.',
+          ],
+          simpler: [
+            'Denk aan het bord met de maximumsnelheid. Staat daar onzin, dan lijkt iedereen te hard te rijden. Dan klopt het bord niet, en niet de chauffeurs.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'teep',
+          title: 'TEEP: de hele kalender',
+          teach: [
+            'TEEP (total effective equipment performance) kijkt naar alle tijd in de kalender: TEEP = OEE × kalenderbezetting. De kalenderbezetting (calendar utilisation) is geplande tijd gedeeld door alle tijd; een week heeft 168 uur.\n\nVoorbeeld van oee.com: 80 geplande uren van de 168 is 47,6%. Bij 65% OEE is de TEEP 31%. TEEP laat zien hoeveel capaciteit er nog zit in nachten en weekenden, vóór je een machine koopt.',
+          ],
+          why: [
+            'OEE kijkt alleen naar de uren die je gepland hebt. TEEP zet daar de uren naast waarin de machine niet was ingepland, zodat je ziet wat er ongebruikt blijft.',
+          ],
+          simpler: [
+            'Denk aan de winkel die in de avond en op zondag dicht is. Ook als de kassa tijdens openingstijd vol draait, blijft de rest van de week onbenut. Dat zie je pas als je naar de hele week kijkt.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'line',
+          title: 'OEE van een lijn',
+          teach: [
+            'Bij een lijn met meerdere machines achter elkaar middel je de losse OEE’s niet. Je meet de lijn-OEE (line OEE): de goede output aan het eind van de lijn tegen de ideale cyclustijd van de bottleneck (de langzaamste machine).\n\nVergelijken tussen fabrieken mag alleen met dezelfde definitie. Anders wint de fabriek die het slimst definieert, niet die het best draait.',
+          ],
+          why: [
+            'De lijn levert alleen wat aan het eind uitkomt, en het tempo daarvan wordt begrensd door de bottleneck. Een gemiddelde van losse machines zegt daar niets over.',
+          ],
+          simpler: [
+            'Denk aan de bagageband op het vliegveld. Wat aan het eind van de band uitkomt telt, niet hoe druk elk station onderweg was. Zo meet je ook de lijn aan het eind.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'shuffle',
+          title: 'Stil schuiven',
+          teach: [
+            'Experts discussiëren of omstellen binnen de geplande tijd hoort. Erbinnen is strenger: de OEE is lager, maar elke minuut SMED-winst (sneller omstellen) wordt zichtbaar. Erbuiten oogt beter, maar dan verstopt het omstellen zich.\n\nDe typische fout is stil schuiven: een maand omstellen erbuiten laten en de OEE “verbetert” met 8 punten. Scherpe vraag: “Staat omstellen binnen of buiten de geplande tijd, en sinds wanneer?”',
+          ],
+          why: [
+            'Haal je tijd uit de noemer, dan stijgt de uitkomst zonder dat er een stuk bijkomt. Daardoor lijkt verbetering te bestaan, terwijl niets is veranderd aan het proces.',
+          ],
+          simpler: [
+            'Denk aan het schoolrapport. Wie de zwakke vakken uit het gemiddelde haalt, ziet het cijfer stijgen zonder iets bij te leren. Het cijfer is hoger, de kennis niet.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een verpakkingsmachine draait twee ploegen, vijf dagen per week: 75 geplande uren na pauzes. Een week heeft 168 uur. De OEE is 60%.\n\nKalenderbezetting = 75 / 168 = 45%.',
+            ask: 'Wat is de TEEP, en hoeveel volledig productieve uren (goede stuks op ideale snelheid) haalt de machine per week?',
+            reveal: 'TEEP = 0,60 × 0,45 = 27%. Volledig productief: 0,60 × 75 = 45 uur, en 45 / 168 is ook zo’n 27%.\n\nDus driekwart van de week maakt de machine geen goede stuks op volle snelheid. Er zit capaciteit in een derde ploeg (meer kalenderbezetting) en in een betere OEE. Pas als beide op zijn, is een tweede machine aan de orde.',
+          },
+          ask: ['r1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een verpakkingsmachine draait twee ploegen, vijf dagen per week: 75 geplande uren na pauzes. Een week heeft 168 uur. De OEE is 60%.\n\nKalenderbezetting = 75 / 168 = 44,6%.',
-        ask: 'Wat is de TEEP, en hoeveel volledig productieve uren (goede stuks op ideale snelheid) haalt de machine per week?',
-        reveal: 'TEEP = 0,60 × 0,446 = 26,8%. Volledig productief: 0,60 × 75 = 45 uur, en 45 / 168 is ook 26,8%.\n\nDus driekwart van de week maakt de machine geen goede stuks op volle snelheid. Er zit capaciteit in een derde ploeg (meer kalenderbezetting) en in een betere OEE. Pas als beide op zijn, is een tweede machine aan de orde.',
-      },
       said: 'Wat engineers zeggen: “Die 78% is mooi, maar zij laten omstellen buiten de geplande tijd. Met onze definitie zitten ze op 64%.”',
       recall: [
         {
-          q: 'Een machine heeft 120 geplande productie-uren per week en een OEE van 70%. Een week heeft 168 uur. Wat is de TEEP, in procent?',
+          q: 'Een machine heeft 84 geplande productie-uren per week. Een week heeft 168 uur. Wat is de kalenderbezetting, in procent?',
           number: 50,
           tolerance: 0.5,
           unit: '%',
-          why: 'Kalenderbezetting = 120 / 168 = 71,4%; TEEP = 0,714 × 0,70 = 50%.',
+          why: '84 / 168 = 50%. De TEEP is die kalenderbezetting maal de OEE.',
         },
         {
           q: 'Een fabriek besluit omstellen voortaan buiten de geplande tijd te laten. Wat is het gevolg?',
@@ -1514,6 +1774,32 @@ export default {
           options: ['Het gemiddelde van de vijf losse OEE-getallen', 'Goede output aan het eind tegen de ideale tijd van de bottleneck', 'De OEE van de eerste machine, want die voedt de rest van de lijn', 'De laagste OEE van de vijf machines op de lijn'],
           answer: 'Goede output aan het eind tegen de ideale tijd van de bottleneck',
           why: 'De lijn levert wat er aan het eind uitkomt, en het tempo daarvan wordt begrensd door de bottleneck.',
+        },
+        {
+          q: 'Welke keuzes leg je vast voordat OEE-cijfers vergelijkbaar zijn? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Welke operator de cijfers rapporteert', 'Wat binnen de geplande tijd valt', 'Hoeveel winst de machine maakt', 'Wat buiten de geplande tijd valt', 'Welke ideale cyclustijd per product geldt'],
+          answers: ['Wat binnen de geplande tijd valt', 'Wat buiten de geplande tijd valt', 'Welke ideale cyclustijd per product geldt'],
+          why: 'Een definitie legt vast wat binnen en buiten de geplande tijd valt en welke ideale cyclustijd per product geldt. Wie het rapporteert of wat de machine verdient, verandert het getal niet.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['TEEP', 'OEE × kalenderbezetting'],
+            ['Kalenderbezetting', 'Geplande tijd gedeeld door alle tijd'],
+            ['Lijn-OEE', 'Goede output aan het eind tegen de ideale tijd van de bottleneck'],
+            ['Ideale cyclustijd', 'De snelste bewezen tijd per stuk, per product'],
+          ],
+          why: 'TEEP vermenigvuldigt OEE met de kalenderbezetting, de lijn-OEE kijkt naar het eind van de lijn en de ideale cyclustijd is de meetlat voor performance.',
+        },
+        {
+          q: 'Zet de stappen in de volgorde waarin je de TEEP van een machine vindt.',
+          kind: 'order',
+          items: ['Bepaal de geplande uren per week', 'Deel door 168 voor de kalenderbezetting', 'Meet de OEE over de geplande tijd', 'Vermenigvuldig beide tot TEEP'],
+          why: 'Eerst de geplande uren en de kalenderbezetting, dan de OEE binnen die uren, en tot slot het product van beide.',
         },
       ],
       situation: {
@@ -1546,19 +1832,73 @@ export default {
           why: '100 × 30 = 3.000 stuks in theorie per week; 1% daarvan is 30 stuks.',
         },
       ],
-      teach: [
-        'Eén OEE-punt (OEE point) is één procentpunt OEE. Wat het oplevert: geplande tijd × ideale snelheid × 1%.\n\nVoorbeeld: een machine met 75 geplande uren per week en een ideale snelheid van 60 stuks per uur kan in theorie 4.500 stuks maken. Eén OEE-punt is dan 45 goede stuks per week. Als de machine de bottleneck is en elk stuk €20 throughput (prijs min materiaal) oplevert, is dat €900 per week.',
-        'Zet het naast een investering. Van 60% naar 70% OEE is 70 / 60 = 1,17: bijna 17% meer output, ongeveer een zesde machine erbij.\n\nDat is verborgen capaciteit (hidden capacity): output die je al betaalt maar niet krijgt. Een nieuwe machine kost vaak honderdduizenden euro’s, plus ruimte en mensen. OEE-punten zijn niet gratis, maar de eerste punten zijn meestal goedkoper dan staal.',
-        'Let op waar het geld zit. Alleen op de bottleneck, met verkochte orders, worden OEE-punten extra omzet. Op een machine met reserve levert een hogere OEE minder benodigde uren op: minder overwerk, of een ploeg minder.\n\nDat is ook geld, maar in kosten, niet in omzet. Wie die twee verwart, belooft de directie omzet die nooit komt.',
-        'Waar begin je? Een verliesboom (loss tree) splitst de verloren tijd van de geplande tijd tot de oorzaken: eerst beschikbaarheid, performance en kwaliteit, dan per oorzaak uit de pareto. Pak de grootste tak: omstellen met SMED, storingen met onderhoud, microstops met kleine technische fixes.\n\nZet een doel tegen je eigen nulmeting (baseline): de gemeten OEE vóór je begint, met een vaste definitie. Het bekende “world class” getal van 85% is een richtpunt uit de TPM-literatuur, geen norm voor elke machine.',
-        'Een OEE-doel voor mensen wordt snel een spel met definities: omstellen buiten de geplande tijd, een tragere ideale cyclustijd. Het getal stijgt, de output niet.\n\nDaarom kijken goede managers naar de goede stuks en de grootste verliestak, niet alleen naar het percentage. Scherpe vraag: “Wat levert één OEE-punt op deze machine op, in stuks en in euro’s, en is het de bottleneck?”',
+      parts: [
+        {
+          id: 'point',
+          title: 'Wat is een OEE-punt waard?',
+          teach: [
+            'Eén OEE-punt (OEE point) is één procentpunt OEE. Wat het oplevert: geplande tijd × ideale snelheid × 1%.\n\nVoorbeeld: een machine met 75 geplande uren per week en een ideale snelheid van 60 stuks per uur kan in theorie 4.500 stuks maken. Eén OEE-punt is dan 45 goede stuks per week. Als de machine de bottleneck is en elk stuk €20 throughput (prijs min materiaal) oplevert, is dat €900 per week.',
+          ],
+          why: [
+            'Een procent van het theoretische maximum is wat je krijgt als de OEE een punt stijgt. Hoe groter de geplande tijd en de snelheid, hoe meer een punt waard is.',
+          ],
+          simpler: [
+            'Denk aan de spaarrente. Elk procentpunt extra rente is op groot saldo veel geld en op klein saldo weinig. Het saldo bepaalt dus wat dat punt waard is.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'invest',
+          title: 'OEE tegenover investering',
+          teach: [
+            'Zet het naast een investering. Van 60% naar 70% OEE is 70 / 60 = 1,17: bijna 17% meer output, ongeveer een zesde machine erbij.\n\nDat is verborgen capaciteit (hidden capacity): output die je al betaalt maar niet krijgt. Een nieuwe machine kost vaak een flink bedrag, plus ruimte en mensen. OEE-punten zijn niet gratis, maar de eerste punten zijn meestal goedkoper dan staal.',
+          ],
+          why: [
+            'De uren, het personeel en de energie betaal je toch, ook als de machine niet goed draait. Een hogere OEE haalt meer output uit wat al betaald is.',
+          ],
+          simpler: [
+            'Denk aan het isoleren van het huis voordat je zonnepanelen koopt. Je wint de energie terug die je al betaalt en door de kieren verliest. Pas daarna loont nieuwe opwek.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'money',
+          title: 'Waar zit het geld?',
+          teach: [
+            'Let op waar het geld zit. Alleen op de bottleneck, met verkochte orders, worden OEE-punten extra omzet. Op een machine met reserve levert een hogere OEE minder benodigde uren op: minder overwerk, of een ploeg minder.\n\nDat is ook geld, maar in kosten, niet in omzet. Wie die twee verwart, belooft de directie omzet die nooit komt.',
+          ],
+          why: [
+            'Extra omzet vraagt dat de fabriek meer verkoopt, en dat kan alleen als de bottleneck meer maakt. Elders levert een snellere machine alleen eerder stilstand op.',
+          ],
+          simpler: [
+            'Denk aan tandartspraktijken. Is de agenda vol, dan levert sneller werken extra patiënten op. Is de agenda leeg, dan levert het alleen eerder vrij op.',
+          ],
+          ask: ['r0', 'r2'],
+        },
+        {
+          id: 'where',
+          title: 'Waar begin je, en het spel',
+          teach: [
+            'Waar begin je? Een verliesboom (loss tree) splitst de verloren tijd van de geplande tijd tot de oorzaken: eerst beschikbaarheid, performance en kwaliteit, dan per oorzaak uit de pareto. Pak de grootste tak: omstellen met SMED, storingen met onderhoud, microstops met kleine technische fixes.\n\nZet een doel tegen je eigen nulmeting (baseline): de gemeten OEE vóór je begint, met een vaste definitie. Het bekende “world class” getal van 85% is een richtpunt uit de TPM-literatuur, geen norm voor elke machine.',
+            'Een OEE-doel voor mensen wordt snel een spel met definities: omstellen buiten de geplande tijd, een tragere ideale cyclustijd. Het getal stijgt, de output niet.\n\nDaarom kijken goede managers naar de goede stuks en de grootste verliestak, niet alleen naar het percentage. Scherpe vraag: “Wat levert één OEE-punt op deze machine op, in stuks en in euro’s, en is het de bottleneck?”',
+          ],
+          why: [
+            'De grootste tak bevat de meeste verloren tijd, dus daar levert verbeteren het meeste op. Een eigen nulmeting met vaste definitie zorgt dat winst echt winst is.',
+            'Wie op een percentage wordt afgerekend, kan het ook verhogen door de definitie te veranderen. Goede stuks laten zich minder makkelijk vervormen.',
+          ],
+          simpler: [
+            'Denk aan het opruimen van de zolder. Je begint bij de grootste stapel, want daar win je de meeste ruimte, en je weet vooraf hoe vol alles stond.',
+            'Denk aan de spelcomputer die punten geeft voor het aantal zetten. Spelers gaan zetten tellen in plaats van winnen. Het scorebord stijgt, het spel wordt er niet beter van.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een pers is de bottleneck: 120 geplande uren per week, ideale snelheid 50 stuks per uur. In theorie 6.000 stuks per week. De OEE is 55%, dus 3.300 goede stuks. Elk stuk brengt €12 throughput op en alles wordt verkocht.\n\nHet team mikt op 65% OEE, vooral door sneller omstellen en minder storingen.',
+            ask: 'Hoeveel stuks per week extra is dat, met hoeveel procent stijgt de output, en wat levert het per week op?',
+            reveal: '10 punten × 60 stuks per punt = 600 stuks per week extra; 600 / 3.300 = 18%. Throughput: 600 × €12 = €7.200 per week.\n\nZet dat naast een tweede pers. En check eerst of de afnemers die 600 stuks ook echt willen hebben.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een pers is de bottleneck: 120 geplande uren per week, ideale snelheid 50 stuks per uur. In theorie 6.000 stuks per week. De OEE is 55%, dus 3.300 goede stuks. Elk stuk brengt €12 throughput op en alles wordt verkocht.\n\nHet team mikt op 65% OEE, vooral door sneller omstellen en minder storingen.',
-        ask: 'Hoeveel stuks per week extra is dat, met hoeveel procent stijgt de output, en wat levert het per week op?',
-        reveal: '10 punten × 60 stuks per punt = 600 stuks per week extra; 600 / 3.300 = 18%. Throughput: 600 × €12 = €7.200 per week.\n\nNeem aan dat de fabriek 46 weken per jaar draait: zo’n €330.000 per jaar. Zet dat naast een tweede pers. En check eerst of de afnemers die 600 stuks ook echt willen hebben.',
-      },
       said: 'Wat engineers zeggen: “Tien OEE-punten op de pers is een zesde machine. Die koop je niet voor de prijs van een SMED-workshop en een onderhoudsplan.”',
       recall: [
         {
@@ -1586,6 +1926,31 @@ export default {
           options: ['85% op de machines van de hele fabriek, want dat is world class', 'Zo dicht mogelijk bij 100% op de machines, want verlies is vermijdbaar', 'Een verbetering tegen je eigen nulmeting, op de grootste verliestak', 'Het gemiddelde van de sector, uit een recent benchmarkrapport over de machines'],
           answer: 'Een verbetering tegen je eigen nulmeting, op de grootste verliestak',
           why: 'Elke machine en definitie is anders. Een doel tegen je eigen startpunt, gericht op de grootste verliespost, levert echte stuks op.',
+        },
+        {
+          q: 'Wat bepaalt hoeveel goede stuks per week één OEE-punt oplevert?',
+          options: ['De kostprijs van de machine', 'Geplande tijd × ideale snelheid × 1%', 'Het aantal operators dat de stuks per week maakt', 'De OEE van de beste machine in de fabriek'],
+          answer: 'Geplande tijd × ideale snelheid × 1%',
+          why: 'Eén procentpunt van wat de machine in de geplande tijd op ideale snelheid kan maken, is de waarde van één OEE-punt in stuks.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['OEE-punt', 'Eén procentpunt OEE'],
+            ['Verborgen capaciteit', 'Output die je al betaalt maar niet krijgt'],
+            ['Verliesboom', 'Verloren tijd gesplitst tot de oorzaken'],
+            ['Nulmeting', 'De gemeten OEE vóór je begint'],
+          ],
+          why: 'Een OEE-punt is een procentpunt, verborgen capaciteit is betaalde maar niet geleverde output, de verliesboom splitst de verloren tijd en de nulmeting is je startpunt.',
+        },
+        {
+          q: 'Zet de stappen in de volgorde waarin je een OEE-verbetering aanpakt.',
+          kind: 'order',
+          items: ['Meet de nulmeting met een vaste definitie', 'Splits de verloren tijd in een verliesboom', 'Pak de grootste tak aan'],
+          why: 'Eerst het startpunt vastleggen, dan zien waar de tijd heen gaat, dan de grootste tak aanpakken.',
         },
       ],
       situation: {

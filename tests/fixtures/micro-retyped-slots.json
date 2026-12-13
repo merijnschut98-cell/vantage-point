@@ -67,6 +67,7 @@
     "eng.flow.balance#r1": "40, 55, 50 and 35 s balance loss sum (4 x 55 - 180 = 40 s, 40 / 220 = 18.2%), now: which station sets the pace of a four-station line and why the others wait (the 55 s station, because a product moves on only when the slowest station is done)",
     "eng.flow.bottleneck#r1": "Little 12 h division now a conceptual question: halving WIP at equal output roughly halves lead time",
     "eng.flow.capacity#r0": "90% load sum now a conceptual question: plan on capacity after losses, not the nameplate",
-    "eng.flow.capacity#r2": "240 parts per shift calculation now a conceptual question on which measure makes a high load safer"
+    "eng.flow.capacity#r2": "240 parts per shift calculation now a conceptual question on which measure makes a high load safer",
+    "eng.flow.oee#r1": "75% sum from 400 minutes and 600 parts now a conceptual question on the quick check formula"
   }
 }

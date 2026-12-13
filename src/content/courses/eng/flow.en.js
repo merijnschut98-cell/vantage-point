@@ -1332,17 +1332,85 @@ export default {
           why: 'You multiply: 0.9 × 0.9 × 0.9 = 0.73.',
         },
       ],
-      teach: [
-        'OEE (overall equipment effectiveness) asks: of the time a machine was planned to run, how much went into good parts at full speed? It is three percentages multiplied: availability × performance × quality.\n\nMultiply, never average: 90% × 90% × 90% is 73%, not 90%. A quick check that skips the three parts: OEE = good parts × ideal cycle time / planned production time.',
-        'Availability = run time / planned production time. You lose it to breakdowns and changeovers (switching the machine to another product).\n\nPerformance = ideal cycle time × parts made / run time. The ideal cycle time is the fastest proven time per part. You lose performance to slow running and small stops.\n\nQuality = good parts / parts made. You lose it to scrap and rework (fixing a bad part).',
-        'The six big losses come from Seiichi Nakajima’s TPM (total productive maintenance). Availability: breakdowns, and setups and adjustments. Performance: small stops (jams under about 5 minutes) and reduced speed. Quality: start-up rejects and production rejects.\n\nSmall stops are the hidden one: nobody fills in a form for a 40-second jam, but 30 of them per shift is 20 minutes, 4% of an 8-hour shift.',
-        'What is good? 85% is the famous “world class” figure (90% × 95% × 99.9%). Honest measurement in discrete manufacturing (making separate items, not liquids) typically gives 40 to 60%.\n\nA plant reporting 90% is usually flattering the sum: leaving changeovers out of planned time, or using a slow “ideal” cycle time. And 100% would mean no stop, every part at ideal speed, zero scrap. It never happens.',
-        'Experts argue whether OEE should be a target at all. Raise it on a non-bottleneck and you only make more WIP; push people on one number and they bend the definitions.\n\nUse it as a map of where time goes, on the bottleneck first. The questions that get you taken seriously: OEE of which machine, against which ideal cycle time, and what is left out of planned time?',
+      parts: [
+        {
+          id: 'score',
+          title: 'One figure for the machine',
+          teach: [
+            'OEE (overall equipment effectiveness) asks: of the time a machine was planned to run, how much went into good parts at full speed? It is three percentages multiplied: availability × performance × quality.\n\nMultiply, never average: 90% × 90% × 90% is 73%, not 90%. A quick check that skips the three parts: OEE = good parts × ideal cycle time / planned production time.',
+          ],
+          why: [
+            'Each loss takes a share from what the previous step left over. That is why you multiply: the losses stack on each other and an average would hide them.',
+          ],
+          simpler: [
+            'Think of the water pipe with leaking joints. Each joint lets some of the remaining water escape. What comes out of the tap is what is left after all the leaks.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'three',
+          title: 'Availability, performance, quality',
+          teach: [
+            'Availability = run time / planned production time. You lose it to breakdowns and changeovers (switching the machine to another product).\n\nPerformance = ideal cycle time × parts made / run time. The ideal cycle time is the fastest proven time per part. You lose performance to slow running and small stops.\n\nQuality = good parts / parts made. You lose it to scrap and rework (fixing a bad part).',
+          ],
+          why: [
+            'Each part measures a different kind of loss: the machine stands still, runs too slowly, or makes parts that are not good. Splitting them shows where to look.',
+          ],
+          simpler: [
+            'Think of the car trip to the campsite. You lose time to traffic jams and breakdowns, to driving slower than allowed, and to the wrong turn. Those are very different kinds of loss.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'six',
+          title: 'The six big losses',
+          teach: [
+            'The six big losses come from Seiichi Nakajima’s TPM (total productive maintenance). Availability: breakdowns, and setups and adjustments. Performance: small stops (jams under about 5 minutes) and reduced speed. Quality: start-up rejects and production rejects.\n\nSmall stops are the hidden one: nobody fills in a form for a 40-second jam, but 30 of them per shift is 20 minutes, 4% of an 8-hour shift.',
+          ],
+          why: [
+            'A short stop looks too small to write down, but they happen often. Added up, they take away as much time as a single big breakdown.',
+          ],
+          simpler: [
+            'Think of the dripping tap. Each drop seems like nothing, but by the end of the day the bucket is full. That is how small stops add up in the end.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'good',
+          title: 'What is a good OEE?',
+          teach: [
+            'What is good? You often hear 85% called “world class”. That figure comes from Nakajima’s TPM literature and fits roughly 90% × 95% × 99%. Treat it as a reference point, not a norm: there is no fixed specification of what world class means. Honest measurement in discrete manufacturing (making separate items, not liquids) typically gives 40 to 60%.',
+            'A plant reporting 90% is usually flattering the sum: leaving changeovers out of planned time, or using a slow “ideal” cycle time. And 100% would mean no stop, every part at ideal speed, zero scrap. It never happens.',
+          ],
+          why: [
+            'The figure depends on what you count and which ideal cycle time you pick. Without the same rules, two OEE figures cannot be compared.',
+            'Every choice that keeps losses outside planned time or makes the ideal cycle slower lifts the figure without anything improving.',
+          ],
+          simpler: [
+            'Think of the weight on the bathroom scale. Weigh after breakfast with clothes on and you read a different number than without. The figure only holds when everyone measures the same way.',
+            null,
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'use',
+          title: 'How to use OEE',
+          teach: [
+            'Experts argue whether OEE should be a target at all. Raise it on a non-bottleneck and you only make more WIP; push people on one number and they bend the definitions.\n\nUse it as a map of where time goes, on the bottleneck first. The questions that get you taken seriously: OEE of which machine, against which ideal cycle time, and what is left out of planned time?',
+          ],
+          why: [
+            'On a non-bottleneck, a higher OEE brings no extra sales, only stock. Anyone judged on the figure adjusts the definition instead of the process.',
+          ],
+          simpler: [
+            'Think of the step counter on the wrist. The figure does not make anyone fitter, but it shows on which days you sat still. Only when you react to that does it help.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Shift of 480 minutes with a 30-minute break: planned time 450 minutes. Breakdowns and changeovers together cost 75 minutes: run time 375 minutes. Availability = 375 / 450 = 83%.\n\nIdeal cycle 30 seconds, 600 parts made: 300 ideal minutes. Performance = 300 / 375 = 80%. Of 600 parts, 570 are good: quality = 95%.\n\nOEE = 0.83 × 0.80 × 0.95 = about 63%.\n\nWhere did the time go? Availability lost 75 minutes, performance also 75 minutes (small stops and slow running), quality only 15 minutes. So there are two big levers, not one.',
+          },
+          ask: ['r2', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Shift of 480 minutes with a 30-minute break: planned time 450 minutes. Breakdowns 30 minutes, one changeover 45 minutes: run time 375 minutes. Availability = 375 / 450 = 83.3%.\n\nIdeal cycle 30 seconds, 600 parts made: 300 ideal minutes. Performance = 300 / 375 = 80%. Of 600 parts, 570 are good: quality = 95%.\n\nOEE = 0.833 × 0.80 × 0.95 = 63.3%. Check: 570 × 0.5 minutes / 450 = 63.3%.\n\nWhere did the time go? Availability lost 75 minutes (breakdowns and the changeover), performance also 75 minutes (small stops and slow running), quality only 15 minutes (30 bad parts × 0.5 minutes). So there are two big levers, not one.',
-      },
       said: 'What engineers say: “Availability looks fine, it’s the small stops killing our performance rate. Nobody logs a 30-second jam.”',
       recall: [
         {
@@ -1354,11 +1422,10 @@ export default {
           why: '0.80 × 0.90 × 0.95 = 0.684.',
         },
         {
-          q: 'Planned production time 400 minutes, ideal cycle time 30 seconds per part, 600 good parts. What is the OEE, in percent?',
-          number: 75,
-          tolerance: 1,
-          unit: '%',
-          why: '600 × 0.5 minutes = 300 minutes of good output at ideal speed; 300 / 400 = 75%.',
+          q: 'Which quick check gives the OEE without working out the three parts separately?',
+          options: ['Parts made × actual cycle time, divided by run time', 'Run time divided by planned production time', 'Good parts × ideal cycle time, divided by planned production time', 'Good parts divided by parts made'],
+          answer: 'Good parts × ideal cycle time, divided by planned production time',
+          why: 'Good parts at ideal speed, set against planned time, captures all three losses at once. The other fractions are only performance, availability or quality.',
         },
         {
           q: 'A client reports an OEE of 92% on a packaging line. What is the best first question?',
@@ -1371,6 +1438,38 @@ export default {
           options: ['Small stops and reduced speed', 'Changeovers', 'Start-up rejects', 'A two-hour stoppage on the filling machine'],
           answer: 'Small stops and reduced speed',
           why: 'Changeovers and breakdowns are availability; rejects are quality.',
+        },
+        {
+          q: 'Which losses belong to availability? Select all that apply.',
+          kind: 'all',
+          options: ['Breakdowns', 'Start-up rejects', 'Setups and adjustments', 'Small stops', 'Reduced speed'],
+          answers: ['Breakdowns', 'Setups and adjustments'],
+          why: 'Availability is about time the machine stands still: breakdowns and setups and adjustments. Small stops and speed are performance, start-up rejects are quality.',
+        },
+        {
+          q: 'Where does the figure “85% world class” come from, and how do you treat it?',
+          options: ['From the TPM literature; a reference point, not a norm', 'From a legal standard for manufacturing', 'From a limit above which a machine is rejected', 'From the average of manufacturing'],
+          answer: 'From the TPM literature; a reference point, not a norm',
+          why: 'The figure comes from Nakajima’s TPM literature. There is no fixed specification, so it stays a reference point to hold your own measurement against.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each part of OEE to what it measures.',
+          kind: 'match',
+          pairs: [
+            ['Availability', 'Run time divided by planned production time'],
+            ['Performance', 'Ideal cycle time × parts made, divided by run time'],
+            ['Quality', 'Good parts divided by parts made'],
+            ['Rework', 'Fixing a bad part after all'],
+          ],
+          why: 'Each part has its own numerator and denominator: time, speed or good parts. Rework is a quality loss.',
+        },
+        {
+          q: 'Put the steps in the order you work out the OEE of a shift.',
+          kind: 'order',
+          items: ['Work out availability', 'Work out performance', 'Work out quality', 'Multiply the three'],
+          why: 'First time (availability), then speed (performance), then good parts (quality), and finally you multiply them.',
         },
       ],
       situation: {
@@ -1405,25 +1504,90 @@ export default {
           why: '60 × 1 minute = 60 minutes, more than the single 40-minute breakdown. That is why you sort by minutes, not by feel.',
         },
       ],
-      teach: [
-        'OEE tells you how much time you lose, not why. For that you need a downtime log: for every stop the start time, the duration, the machine and a reason code.\n\nThat happens on a form, a tablet at the line, or automatically: the machine’s controller (the PLC, a small industrial computer) reports the stop, and the operator only picks the reason.',
-        'A reason code is a fixed choice from a short list, such as “labeller breakdown”, “waiting for material” or “changeover”. A common guideline is about 10 to 20 codes per machine, in the operators’ own words, grouped by the six big losses.\n\nToo many codes and everyone picks “other”. Rule of thumb: if more than about 10% of downtime is booked as other, the code list is not working.',
-        'A Pareto chart puts the causes in order of minutes lost, the biggest on the left, with a line showing the cumulative percentage. Usually a handful of causes cost most of the time; the familiar 80/20 rule is a rule of thumb, not a law.\n\nSort by minutes, not by count. Sixty one-minute jams weigh more than one forty-minute breakdown.',
-        'Micro-stops (short jams of less than a few minutes) are rarely written down. You can still find them: work out how many parts the run time should have produced at ideal speed, and compare that with the counter.\n\nExample: 400 minutes of run time at an ideal cycle time of 20 seconds is 1,200 parts. The counter says 1,020: the 180 missing parts are 60 minutes of micro-stops and slow running.',
-        'The rhythm makes the difference. An hourly board next to the line shows per hour the plan, the actual count and a short reason when it falls behind. In the start-of-shift meeting you discuss yesterday’s biggest causes, with an owner per action.\n\nSharp question: “Which three causes cost the most minutes last week, and who is working on them?”',
+      parts: [
+        {
+          id: 'log',
+          title: 'Logging downtime',
+          teach: [
+            'OEE tells you how much time you lose, not why. For that you need a downtime log: for every stop the start time, the duration, the machine and a reason code.\n\nThat happens on a form, a tablet at the line, or automatically: the machine’s controller (the PLC, a small industrial computer) reports the stop, and the operator only picks the reason.',
+          ],
+          why: [
+            'Without a cause per stop you know how much time is gone, but not where to start. When the controller records the time, the operator only has to pick the cause.',
+          ],
+          simpler: [
+            'Think of the captain’s logbook. At every stop in port the captain writes down the time, how long it lasted and why. Only with that list can you see which stops come back most often.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'codes',
+          title: 'Reason codes',
+          teach: [
+            'A reason code is a fixed choice from a short list, such as “labeller breakdown”, “waiting for material” or “changeover”. A common guideline is about 10 to 20 codes per machine, in the operators’ own words, grouped by the six big losses.\n\nToo many codes and everyone picks “other”. Rule of thumb: if more than about 10% of downtime is booked as other, the code list is not working.',
+          ],
+          why: [
+            'With a long list, searching takes longer than the stop lasts, so people pick the quickest button. A short list in their own words lets a stop be logged in seconds.',
+          ],
+          simpler: [
+            'Think of the pigeonholes at the office. When there are too many, everyone drops the letters in miscellaneous. When there are few and clearly named, everyone knows where a letter belongs.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'pareto',
+          title: 'The Pareto in minutes',
+          teach: [
+            'A Pareto chart puts the causes in order of minutes lost, the biggest on the left, with a line showing the cumulative percentage. Usually a handful of causes cost most of the time; the familiar 80/20 rule is a rule of thumb, not a law.\n\nSort by minutes, not by count. Sixty one-minute jams weigh more than one forty-minute breakdown.',
+          ],
+          why: [
+            'What costs output is lost time, not the number of times. So the sum of minutes per cause decides what you tackle first.',
+          ],
+          simpler: [
+            'Think of the roof with several leaks. The biggest leaks let in the most water, so you seal those right away. If you only count the drops per spot, you sometimes pick the wrong spot.',
+          ],
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'micro',
+          title: 'Finding micro-stops',
+          teach: [
+            'Micro-stops (short jams of less than a few minutes) are rarely written down. You can still find them: work out how many parts the run time should have produced at ideal speed, and compare that with the counter.\n\nExample: 400 minutes of run time at an ideal cycle time of 20 seconds is 1,200 parts. The counter says 1,020: the 180 missing parts are 60 minutes of micro-stops and slow running.',
+          ],
+          why: [
+            'A short stop is too short to note down, but it does leave fewer parts. The gap between expected and counted parts is therefore a measurement of what nobody wrote down.',
+          ],
+          simpler: [
+            'Think of the electricity use at home. You cannot see which appliance leaks power, but the meter shows more is used than you expected. That gap is your trail.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'rhythm',
+          title: 'The weekly rhythm',
+          teach: [
+            'The rhythm makes the difference. An hourly board next to the line shows per hour the plan, the actual count and a short reason when it falls behind. In the start-of-shift meeting you discuss yesterday’s biggest causes, with an owner per action.\n\nSharp question: “Which three causes cost the most minutes last week, and who is working on them?”',
+          ],
+          why: [
+            'A shortfall that shows per hour can still be corrected the same shift. An owner per action makes sure a cause really gets tackled.',
+          ],
+          simpler: [
+            'Think of the scoreboard in the sports hall. You see the score during the game and can still change your approach. A result in the newspaper afterwards no longer helps with that.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A week of downtime on a filling line: changeovers 400 minutes (12 times), labeller breakdowns 310 minutes (14 times), waiting for material 220 minutes (9 times), jams 180 minutes (about 270 stops of 40 seconds, worked out from the counter), other 90 minutes. Total 1,200 minutes.\n\nPareto: changeovers 33%, labeller 26%, material 18%, jams 15%, other 7.5%. The top two together are 59%, the top three 77.5%.\n\nOther is under 10%: the codes are usable. Two actions have the biggest leverage: a SMED round on the changeovers, and the labeller breakdowns.',
+          },
+          ask: ['r5', 'c1'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A week of downtime on a filling line: changeovers 400 minutes (12 times), labeller breakdowns 310 minutes (14 times), waiting for material 220 minutes (9 times), jams 180 minutes (about 270 stops of 40 seconds, worked out from the counter), other 90 minutes. Total 1,200 minutes.\n\nPareto: changeovers 33%, labeller 26%, material 18%, jams 15%, other 7.5%. The top two together are 59%, the top three 77.5%.\n\nOther is under 10%: the codes are usable. Two actions have the biggest leverage: a SMED round on the changeovers, and the labeller breakdowns.',
-      },
       said: 'What engineers say: “Nobody logs those jams, but the counter doesn’t lie: we’re missing an hour’s worth of parts every shift.”',
       recall: [
         {
-          q: 'A week of downtime: changeovers 300 minutes, breakdowns 240 minutes, waiting for material 120 minutes, other 140 minutes. What percentage of the downtime is booked as other?',
+          q: 'A week of downtime of 800 minutes. Of that, 140 minutes are booked as other. What percentage of the downtime is that?',
           number: 17.5,
           tolerance: 0.5,
           unit: '%',
-          why: 'Total = 300 + 240 + 120 + 140 = 800 minutes; 140 / 800 = 17.5%.',
+          why: '140 / 800 = 17.5%.',
         },
         {
           q: 'What do you sort a Pareto chart of downtime by?',
@@ -1432,16 +1596,47 @@ export default {
           why: 'Lost time is what costs output. Many short stops can cost more time than one long one.',
         },
         {
-          q: 'A machine ran 400 minutes at an ideal cycle time of 20 seconds per part, and the counter says 1,020 parts. At ideal speed those parts would have needed less than 400 minutes. Where did the difference go?',
-          options: ['Planned breaks, which were already left out of the run time of 400 minutes', 'Changeovers and breakdowns, which the machine controller logs as stops', 'Micro-stops and slow running that were never written on the downtime list', 'Waiting for material, which the operators book on the downtime list'],
+          q: 'A machine ran 300 minutes at an ideal cycle time of 30 seconds per part, and the counter says 500 parts. At ideal speed those parts would have needed less than 300 minutes. Where did the difference go?',
+          options: ['Planned breaks, which were already left out of the run time of 300 minutes', 'Changeovers and breakdowns, which the machine controller logs as stops', 'Micro-stops and slow running that were never written on the downtime list', 'Waiting for material, which the operators book on the downtime list'],
           answer: 'Micro-stops and slow running that were never written on the downtime list',
-          why: 'Run time minus the time the parts needed at ideal speed (1,020 × 20 s = 340 minutes) is the speed loss: 60 minutes of short stops and slow running. They are too short to be logged as downtime, so they stay hidden.',
+          why: 'Run time minus the time the parts needed at ideal speed (500 × 30 s = 250 minutes) is the speed loss: 50 minutes of short stops and slow running. They are too short to be logged as downtime, so they stay hidden.',
         },
         {
           q: 'In the downtime log, “other” is the biggest item, with 30% of the minutes. What do you do first?',
           options: ['Review and shorten the code list with the operators', 'Leave other out of the Pareto', 'Fine operators for booking other', 'Buy a more expensive logging system that guesses the cause itself'],
           answer: 'Review and shorten the code list with the operators',
           why: 'If 30% is booked as other, the codes don’t match what really happens. Leaving it out hides the biggest item.',
+        },
+        {
+          q: 'Which data do you record at minimum for every stop?',
+          options: ['The cause in free text; the rest follows from the plan', 'The start time, the duration, the machine and a reason code', 'The operator’s name and the cause in free text', 'The total length of the shift and the OEE'],
+          answer: 'The start time, the duration, the machine and a reason code',
+          why: 'With start time, duration, machine and reason code you can add up minutes per cause later. Without duration or cause the list cannot be sorted.',
+        },
+        {
+          q: 'What belongs on an hourly board next to the line?',
+          options: ['The OEE of the whole month per machine', 'Per hour the plan, the actual count and a short reason when behind', 'The names of the operators who made too little', 'The maintenance schedule for the line next year'],
+          answer: 'Per hour the plan, the actual count and a short reason when behind',
+          why: 'The hourly board shows in the same shift where it goes wrong, so you can still correct.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps in the order that takes you from downtime logging to action.',
+          kind: 'order',
+          items: ['Log every stop with a reason code', 'Add up the minutes lost per cause', 'Make a Pareto, biggest on the left', 'Discuss the biggest causes with an owner per action'],
+          why: 'Logging gives the data, adding up gives minutes per cause, the Pareto shows the biggest, and then an owner per action follows.',
+        },
+        {
+          q: 'Match each term to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Reason code', 'A fixed choice from a short list for a stop'],
+            ['Pareto chart', 'Causes in order of minutes lost'],
+            ['Micro-stop', 'A short jam that nobody writes down'],
+            ['Hourly board', 'Plan, actual count and reason per hour'],
+          ],
+          why: 'The code gives a stop a cause, the Pareto sorts by minutes, micro-stops are found via the counter and the hourly board shows the position per hour.',
         },
       ],
       situation: {
@@ -1475,27 +1670,92 @@ export default {
           why: 'OEE depends on what you count in planned time and which ideal cycle time you use. With different definitions you compare apples with pears.',
         },
       ],
-      teach: [
-        'OEE (availability × performance × quality) depends on choices. The biggest: what counts in planned production time? Almost everyone leaves out breaks and “no orders”. Some plants put changeovers and planned maintenance inside, others outside.\n\nNeither is wrong, as long as you choose and stick to it. Write down an OEE definition: what falls inside and outside planned time, and which ideal cycle time applies per product.',
-        'The ideal cycle time is the second choice. Do you take the maker’s design speed, or the fastest time you have ever reached? A standard that is too slow makes performance look better than it is.\n\nA performance above 100% is the proof: the machine runs faster than its own “ideal” time. Then the fault is in the standard, not in the machine.',
-        'TEEP (total effective equipment performance) looks at all the time in the calendar: TEEP = OEE × calendar utilisation. Calendar utilisation is planned time divided by all time; a week has 168 hours.\n\nExample from oee.com: 80 planned hours out of 168 is 47.6%. At 65% OEE the TEEP is 31%. TEEP shows how much capacity is still in nights and weekends, before you buy a machine.',
-        'On a line with several machines in a row you don’t average the individual OEEs. You measure line OEE: the good output at the end of the line against the ideal cycle time of the bottleneck (the slowest machine).\n\nComparing plants is only fair with the same definition. Otherwise the plant that defines most cleverly wins, not the one that runs best.',
-        'Experts argue whether changeovers belong inside planned time. Inside is stricter: OEE is lower, but every minute of SMED gain (faster changeover) shows. Outside looks better, but then changeovers hide.\n\nThe typical mistake is a quiet shift: leaving changeovers out for a month and OEE “improves” by 8 points. Sharp question: “Are changeovers inside or outside planned time, and since when?”',
+      parts: [
+        {
+          id: 'choices',
+          title: 'The choices in OEE',
+          teach: [
+            'OEE (availability × performance × quality) depends on choices. The biggest: what counts in planned production time? Almost everyone leaves out breaks and “no orders”. Some plants put changeovers and planned maintenance inside, others outside.\n\nNeither is wrong, as long as you choose and stick to it. Write down an OEE definition: what falls inside and outside planned time, and which ideal cycle time applies per product.',
+          ],
+          why: [
+            'The percentage is a ratio, and what you count in the denominator changes the outcome. Only with the same rules can two figures be compared.',
+          ],
+          simpler: [
+            'Think of people comparing their monthly spending. When some count the rent and others do not, the rent-counters look far less thrifty. Only with the same rules is the comparison fair.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'ideal',
+          title: 'The ideal cycle time',
+          teach: [
+            'The ideal cycle time is the second choice. Do you take the maker’s design speed, or the fastest time you have ever reached? A standard that is too slow makes performance look better than it is.\n\nA performance above 100% is the proof: the machine runs faster than its own “ideal” time. Then the fault is in the standard, not in the machine.',
+          ],
+          why: [
+            'Performance is the actual speed divided by the ideal one. If the ideal is set too low, the result comes out too high, even above 100%, which cannot be.',
+          ],
+          simpler: [
+            'Think of the sign with the maximum speed. When it shows nonsense, for instance a very low limit, everyone seems to drive too fast. Then the sign is wrong, not the drivers.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'teep',
+          title: 'TEEP: the whole calendar',
+          teach: [
+            'TEEP (total effective equipment performance) looks at all the time in the calendar: TEEP = OEE × calendar utilisation. Calendar utilisation is planned time divided by all time; a week has 168 hours.\n\nExample from oee.com: 80 planned hours out of 168 is 47.6%. At 65% OEE the TEEP is 31%. TEEP shows how much capacity is still in nights and weekends, before you buy a machine.',
+          ],
+          why: [
+            'OEE only looks at the hours you planned. TEEP sets next to it the hours in which the machine was not scheduled, so you see what stays unused.',
+          ],
+          simpler: [
+            'Think of the shop that is closed in the evening and on Sundays. Even when the till is busy during opening hours, the rest of the week stays unused. You only see that when you look at the whole week.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'line',
+          title: 'OEE of a line',
+          teach: [
+            'On a line with several machines in a row you don’t average the individual OEEs. You measure line OEE: the good output at the end of the line against the ideal cycle time of the bottleneck (the slowest machine).\n\nComparing plants is only fair with the same definition. Otherwise the plant that defines most cleverly wins, not the one that runs best.',
+          ],
+          why: [
+            'The line only delivers what comes out at the end, and its pace is capped by the bottleneck. An average of separate machines says nothing about that.',
+          ],
+          simpler: [
+            'Think of the baggage belt at the airport. What comes out at the end of the belt counts, not how busy each station was along the way. That is how you measure the line, at its end.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'shuffle',
+          title: 'The quiet shift',
+          teach: [
+            'Experts argue whether changeovers belong inside planned time. Inside is stricter: OEE is lower, but every minute of SMED gain (faster changeover) shows. Outside looks better, but then changeovers hide.\n\nThe typical mistake is a quiet shift: leaving changeovers out for a month and OEE “improves” by 8 points. Sharp question: “Are changeovers inside or outside planned time, and since when?”',
+          ],
+          why: [
+            'Take time out of the denominator and the result rises without a single part more. Improvement seems to exist, while nothing about the process has changed.',
+          ],
+          simpler: [
+            'Think of the school report. Whoever drops the weak subjects from the average sees the grade rise without learning anything. The grade is higher, the knowledge is not.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A packing machine runs two shifts, five days a week: 75 planned hours after breaks. A week has 168 hours. OEE is 60%.\n\nCalendar utilisation = 75 / 168 = 45%.',
+            ask: 'What is the TEEP, and how many fully productive hours (good parts at ideal speed) does the machine reach per week?',
+            reveal: 'TEEP = 0.60 × 0.45 = 27%. Fully productive: 0.60 × 75 = 45 hours, and 45 / 168 is also about 27%.\n\nSo for three quarters of the week the machine is not making good parts at full speed. There is capacity in a third shift (more calendar utilisation) and in a better OEE. Only when both are used up is a second machine on the table.',
+          },
+          ask: ['r1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A packing machine runs two shifts, five days a week: 75 planned hours after breaks. A week has 168 hours. OEE is 60%.\n\nCalendar utilisation = 75 / 168 = 44.6%.',
-        ask: 'What is the TEEP, and how many fully productive hours (good parts at ideal speed) does the machine reach per week?',
-        reveal: 'TEEP = 0.60 × 0.446 = 26.8%. Fully productive: 0.60 × 75 = 45 hours, and 45 / 168 is also 26.8%.\n\nSo for three quarters of the week the machine is not making good parts at full speed. There is capacity in a third shift (more calendar utilisation) and in a better OEE. Only when both are used up is a second machine on the table.',
-      },
       said: 'What engineers say: “That 78% looks nice, but they leave changeovers outside planned time. By our definition they’re at 64%.”',
       recall: [
         {
-          q: 'A machine has 120 planned production hours per week and an OEE of 70%. A week has 168 hours. What is the TEEP, in percent?',
+          q: 'A machine has 84 planned production hours per week. A week has 168 hours. What is the calendar utilisation, in percent?',
           number: 50,
           tolerance: 0.5,
           unit: '%',
-          why: 'Calendar utilisation = 120 / 168 = 71.4%; TEEP = 0.714 × 0.70 = 50%.',
+          why: '84 / 168 = 50%. TEEP is that calendar utilisation times OEE.',
         },
         {
           q: 'A plant decides to leave changeovers outside planned time from now on. What is the effect?',
@@ -1514,6 +1774,32 @@ export default {
           options: ['The average of the five separate OEE figures', 'Good output at the end against the bottleneck’s ideal cycle time', 'The OEE of the first machine, because it feeds the rest of the line', 'The lowest OEE of the five machines on the line'],
           answer: 'Good output at the end against the bottleneck’s ideal cycle time',
           why: 'The line delivers what comes out at the end, and its pace is capped by the bottleneck.',
+        },
+        {
+          q: 'Which choices do you fix before OEE figures can be compared? Select all that apply.',
+          kind: 'all',
+          options: ['Which operator reports the figures', 'What falls inside planned time', 'How much profit the machine makes', 'What falls outside planned time', 'Which ideal cycle time applies per product'],
+          answers: ['What falls inside planned time', 'What falls outside planned time', 'Which ideal cycle time applies per product'],
+          why: 'A definition fixes what falls inside and outside planned time and which ideal cycle time applies per product. Who reports it or what the machine earns does not change the figure.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['TEEP', 'OEE × calendar utilisation'],
+            ['Calendar utilisation', 'Planned time divided by all time'],
+            ['Line OEE', 'Good output at the end against the bottleneck’s ideal time'],
+            ['Ideal cycle time', 'The fastest proven time per part, per product'],
+          ],
+          why: 'TEEP multiplies OEE by calendar utilisation, line OEE looks at the end of the line and the ideal cycle time is the yardstick for performance.',
+        },
+        {
+          q: 'Put the steps in the order you find the TEEP of a machine.',
+          kind: 'order',
+          items: ['Determine the planned hours per week', 'Divide by 168 for the calendar utilisation', 'Measure the OEE over the planned time', 'Multiply the two to get the TEEP'],
+          why: 'First the planned hours and calendar utilisation, then the OEE within those hours, and finally the product of the two.',
         },
       ],
       situation: {
@@ -1546,19 +1832,73 @@ export default {
           why: '100 × 30 = 3,000 parts per week in theory; 1% of that is 30 parts.',
         },
       ],
-      teach: [
-        'One OEE point is one percentage point of OEE. What it is worth: planned time × ideal speed × 1%.\n\nExample: a machine with 75 planned hours per week and an ideal speed of 60 parts per hour could in theory make 4,500 parts. One OEE point is then 45 good parts per week. If the machine is the bottleneck and each part brings €20 of throughput (price minus material), that is €900 per week.',
-        'Put it next to an investment. From 60% to 70% OEE is 70 / 60 = 1.17: almost 17% more output, roughly a sixth of a machine.\n\nThat is hidden capacity: output you already pay for but don’t get. A new machine often costs hundreds of thousands of euros, plus space and people. OEE points are not free, but the first ones are usually cheaper than steel.',
-        'Watch where the money is. Only on the bottleneck, with sold orders, do OEE points become extra sales. On a machine with spare capacity, a higher OEE means fewer hours needed: less overtime, or one shift fewer.\n\nThat is money too, but in costs, not in sales. Anyone who mixes up the two promises management sales that never come.',
-        'Where do you start? A loss tree splits the lost time from planned time down to the causes: first availability, performance and quality, then per cause from the Pareto. Take the biggest branch: changeovers with SMED, breakdowns with maintenance, micro-stops with small technical fixes.\n\nSet a target against your own baseline: the OEE measured before you start, with a fixed definition. The familiar “world class” figure of 85% is a reference point from the TPM literature, not a norm for every machine.',
-        'An OEE target for people soon becomes a game with definitions: changeovers outside planned time, a slower ideal cycle time. The figure rises, output doesn’t.\n\nThat is why good managers look at good parts and the biggest loss branch, not just the percentage. Sharp question: “What is one OEE point on this machine worth, in parts and in euros, and is it the bottleneck?”',
+      parts: [
+        {
+          id: 'point',
+          title: 'What is an OEE point worth?',
+          teach: [
+            'One OEE point is one percentage point of OEE. What it is worth: planned time × ideal speed × 1%.\n\nExample: a machine with 75 planned hours per week and an ideal speed of 60 parts per hour could in theory make 4,500 parts. One OEE point is then 45 good parts per week. If the machine is the bottleneck and each part brings €20 of throughput (price minus material), that is €900 per week.',
+          ],
+          why: [
+            'A percent of the theoretical maximum is what you gain when OEE rises a point. The larger the planned time and the speed, the more a point is worth.',
+          ],
+          simpler: [
+            'Think of the savings interest. A percentage point extra interest is a lot of money on a large balance and little on a small balance. So the balance decides what that point is worth.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'invest',
+          title: 'OEE against investment',
+          teach: [
+            'Put it next to an investment. From 60% to 70% OEE is 70 / 60 = 1.17: almost 17% more output, roughly a sixth of a machine.\n\nThat is hidden capacity: output you already pay for but don’t get. A new machine often costs a considerable sum, plus space and people. OEE points are not free, but the first ones are usually cheaper than steel.',
+          ],
+          why: [
+            'You pay for the hours, the staff and the energy anyway, even when the machine runs poorly. A higher OEE gets more output out of what is already paid for.',
+          ],
+          simpler: [
+            'Think of insulating the house before you buy solar panels. You win back the energy you already pay for and lose through the gaps. Only then does new generation pay off.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'money',
+          title: 'Where is the money?',
+          teach: [
+            'Watch where the money is. Only on the bottleneck, with sold orders, do OEE points become extra sales. On a machine with spare capacity, a higher OEE means fewer hours needed: less overtime, or one shift fewer.\n\nThat is money too, but in costs, not in sales. Anyone who mixes up the two promises management sales that never come.',
+          ],
+          why: [
+            'Extra sales need the plant to sell more, and that is only possible when the bottleneck makes more. Elsewhere a faster machine just stands idle sooner.',
+          ],
+          simpler: [
+            'Think of dental practices. When the diary is full, working faster brings extra patients. When the diary is empty, it only means finishing earlier.',
+          ],
+          ask: ['r0', 'r2'],
+        },
+        {
+          id: 'where',
+          title: 'Where to start, and the game',
+          teach: [
+            'Where do you start? A loss tree splits the lost time from planned time down to the causes: first availability, performance and quality, then per cause from the Pareto. Take the biggest branch: changeovers with SMED, breakdowns with maintenance, micro-stops with small technical fixes.\n\nSet a target against your own baseline: the OEE measured before you start, with a fixed definition. The familiar “world class” figure of 85% is a reference point from the TPM literature, not a norm for every machine.',
+            'An OEE target for people soon becomes a game with definitions: changeovers outside planned time, a slower ideal cycle time. The figure rises, output doesn’t.\n\nThat is why good managers look at good parts and the biggest loss branch, not just the percentage. Sharp question: “What is one OEE point on this machine worth, in parts and in euros, and is it the bottleneck?”',
+          ],
+          why: [
+            'The biggest branch holds the most lost time, so improving there pays most. Your own baseline with a fixed definition makes sure a gain is a real gain.',
+            'Anyone judged on a percentage can also raise it by changing the definition. Good parts are harder to bend.',
+          ],
+          simpler: [
+            'Think of clearing the attic. You begin at the biggest pile, because that wins the most space, and you know beforehand how full everything stood.',
+            'Think of the game console that awards points for the number of moves. Players start counting moves instead of winning. The scoreboard rises, the game does not get better.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A press is the bottleneck: 120 planned hours per week, ideal speed 50 parts per hour. In theory 6,000 parts per week. OEE is 55%, so 3,300 good parts. Each part brings €12 of throughput and everything is sold.\n\nThe team aims for 65% OEE, mainly through faster changeovers and fewer breakdowns.',
+            ask: 'How many extra parts per week is that, by what percentage does output rise, and what does it bring in per week?',
+            reveal: '10 points × 60 parts per point = 600 extra parts per week; 600 / 3,300 = 18%. Throughput: 600 × €12 = €7,200 per week.\n\nPut that next to a second press. And check first whether the customers really want those 600 parts.',
+          },
+          ask: ['r3', 'c1'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A press is the bottleneck: 120 planned hours per week, ideal speed 50 parts per hour. In theory 6,000 parts per week. OEE is 55%, so 3,300 good parts. Each part brings €12 of throughput and everything is sold.\n\nThe team aims for 65% OEE, mainly through faster changeovers and fewer breakdowns.',
-        ask: 'How many extra parts per week is that, by what percentage does output rise, and what does it bring in per week?',
-        reveal: '10 points × 60 parts per point = 600 extra parts per week; 600 / 3,300 = 18%. Throughput: 600 × €12 = €7,200 per week.\n\nAssume the plant runs 46 weeks a year: about €330,000 a year. Put that next to a second press. And check first whether the customers really want those 600 parts.',
-      },
       said: 'What engineers say: “Ten OEE points on the press is a sixth of a machine. You can’t buy that for the price of a SMED workshop and a maintenance plan.”',
       recall: [
         {
@@ -1586,6 +1926,31 @@ export default {
           options: ['85% on the machines of the whole plant, because that is world class', 'As close to 100% as possible on the machines, because loss can be avoided', 'An improvement against your own baseline, on the biggest loss branch', 'The sector average, from a recent benchmark report on the machines'],
           answer: 'An improvement against your own baseline, on the biggest loss branch',
           why: 'Every machine and definition is different. A target against your own starting point, aimed at the biggest loss, yields real parts.',
+        },
+        {
+          q: 'What decides how many good parts per week one OEE point yields?',
+          options: ['The cost price of the machine', 'Planned time × ideal speed × 1%', 'The number of operators making the parts per week', 'The OEE of the best machine in the plant'],
+          answer: 'Planned time × ideal speed × 1%',
+          why: 'One percentage point of what the machine can make in planned time at ideal speed is the value of one OEE point in parts.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['OEE point', 'One percentage point of OEE'],
+            ['Hidden capacity', 'Output you already pay for but don’t get'],
+            ['Loss tree', 'Lost time split down to the causes'],
+            ['Baseline', 'The OEE measured before you start'],
+          ],
+          why: 'An OEE point is a percentage point, hidden capacity is paid-for output you do not get, the loss tree splits the lost time and the baseline is your starting point.',
+        },
+        {
+          q: 'Put the steps in the order you tackle an OEE improvement.',
+          kind: 'order',
+          items: ['Measure the baseline with a fixed definition', 'Split the lost time in a loss tree', 'Tackle the biggest branch'],
+          why: 'First fix the starting point, then see where the time goes, then tackle the biggest branch.',
         },
       ],
       situation: {
