@@ -3409,6 +3409,460 @@
       "matrix",
       "length",
       "trap"
+    ],
+    "pm.agile.whyagile": [
+      "waterfall",
+      "rounds",
+      "manifesto",
+      "lean",
+      "plan"
+    ],
+    "pm.agile.principles": [
+      "deliver",
+      "pace",
+      "team",
+      "reflect"
+    ],
+    "pm.agile.leanroots": [
+      "roots",
+      "flow",
+      "waste",
+      "kaizen",
+      "variation"
+    ],
+    "pm.agile.fit": [
+      "when",
+      "hybrid",
+      "contract",
+      "theatre",
+      "questions"
+    ],
+    "pm.agile.scrumbasics": [
+      "sprint",
+      "team",
+      "accountabilities",
+      "factory"
+    ],
+    "pm.agile.events": [
+      "timeboxes",
+      "planning",
+      "daily",
+      "review",
+      "retro"
+    ],
+    "pm.agile.artefacts": [
+      "productbacklog",
+      "sprintbacklog",
+      "increment",
+      "cancel",
+      "mistakes"
+    ],
+    "pm.agile.scrumfail": [
+      "changes",
+      "faults",
+      "scrumbut",
+      "scan"
+    ],
+    "pm.agile.stories": [
+      "template",
+      "threecs",
+      "criteria",
+      "epic",
+      "mistakes"
+    ],
+    "pm.agile.refine": [
+      "what",
+      "invest",
+      "splitting",
+      "ready",
+      "mistakes"
+    ],
+    "pm.agile.points": [
+      "relative",
+      "fibonacci",
+      "poker",
+      "velocity",
+      "target"
+    ],
+    "pm.agile.forecast": [
+      "cone",
+      "probability",
+      "montecarlo",
+      "goodhart",
+      "steering"
+    ],
+    "pm.agile.board": [
+      "toyota",
+      "board",
+      "workflow",
+      "blocked",
+      "mistakes"
+    ],
+    "pm.agile.wip": [
+      "limit",
+      "switching",
+      "swarming",
+      "start",
+      "mistakes"
+    ],
+    "pm.agile.flowmetrics": [
+      "measures",
+      "words",
+      "little",
+      "conditions",
+      "mistakes"
+    ],
+    "pm.agile.flowsteer": [
+      "sle",
+      "age",
+      "cfd",
+      "util",
+      "mistakes"
+    ],
+    "pm.devops.pipeline": [
+      "wall",
+      "line",
+      "steps",
+      "lean",
+      "demo"
+    ],
+    "pm.devops.tests": [
+      "kinds",
+      "pyramid",
+      "flaky",
+      "debate"
+    ],
+    "pm.devops.trunk": [
+      "branch",
+      "ci",
+      "trunk",
+      "small",
+      "review"
+    ],
+    "pm.devops.cdflow": [
+      "kinds",
+      "window",
+      "valid",
+      "broken",
+      "ot"
+    ],
+    "pm.devops.fourkeys": [
+      "dora",
+      "speed",
+      "stable",
+      "together",
+      "practice"
+    ],
+    "pm.devops.measure": [
+      "sources",
+      "median",
+      "rework",
+      "pitfalls",
+      "fail"
+    ],
+    "pm.devops.benchmark": [
+      "clusters",
+      "elite",
+      "survey",
+      "reliab",
+      "label"
+    ],
+    "pm.devops.metricsuse": [
+      "caps",
+      "gaming",
+      "local",
+      "jcurve",
+      "dash"
+    ],
+    "pm.devops.environments": [
+      "otap",
+      "roles",
+      "config",
+      "machines",
+      "data"
+    ],
+    "pm.devops.flags": [
+      "switch",
+      "half",
+      "kinds",
+      "debt"
+    ],
+    "pm.devops.strategies": [
+      "radius",
+      "bg",
+      "canary",
+      "rolling",
+      "pick"
+    ],
+    "pm.devops.rollback": [
+      "choice",
+      "data",
+      "debt",
+      "plan",
+      "debate"
+    ],
+    "pm.devops.incident": [
+      "itil",
+      "incident",
+      "problem",
+      "change",
+      "lean"
+    ],
+    "pm.devops.sla": [
+      "basics",
+      "priority",
+      "avail",
+      "melon"
+    ],
+    "pm.devops.postmortem": [
+      "pm",
+      "blameless",
+      "timeline",
+      "known",
+      "debate"
+    ],
+    "pm.devops.leanops": [
+      "cab",
+      "enable",
+      "andon",
+      "a3",
+      "debate"
+    ],
+    "pm.itproject.requirements": [
+      "what",
+      "process",
+      "testable",
+      "needs",
+      "pitfalls"
+    ],
+    "pm.itproject.mvp": [
+      "buckets",
+      "wont",
+      "term",
+      "whole"
+    ],
+    "pm.itproject.fitgap": [
+      "gap",
+      "custom",
+      "standard",
+      "legit",
+      "lean"
+    ],
+    "pm.itproject.scopegov": [
+      "triangle",
+      "reserve",
+      "matrix",
+      "inflation",
+      "legal"
+    ],
+    "pm.itproject.saas": [
+      "ways",
+      "parties",
+      "money",
+      "plant",
+      "who"
+    ],
+    "pm.itproject.selection": [
+      "steps",
+      "matrix",
+      "demo",
+      "reference",
+      "pitfalls"
+    ],
+    "pm.itproject.tco": [
+      "tco",
+      "hours",
+      "curves",
+      "estimates",
+      "experts"
+    ],
+    "pm.itproject.contract": [
+      "types",
+      "milestones",
+      "exit",
+      "gdpr",
+      "watch"
+    ],
+    "pm.itproject.rollout": [
+      "phases",
+      "golive",
+      "bang",
+      "mes",
+      "timing"
+    ],
+    "pm.itproject.migration": [
+      "data",
+      "cleanse",
+      "etl",
+      "sign",
+      "late"
+    ],
+    "pm.itproject.cutover": [
+      "plan",
+      "gono",
+      "ponr",
+      "clock"
+    ],
+    "pm.itproject.hypercare": [
+      "team",
+      "rhythm",
+      "exit",
+      "pitfalls"
+    ],
+    "pm.itproject.uat": [
+      "levels",
+      "keyusers",
+      "scripts",
+      "signoff",
+      "pitfalls"
+    ],
+    "pm.itproject.defects": [
+      "record",
+      "triage",
+      "retest",
+      "exit"
+    ],
+    "pm.itproject.roles": [
+      "role",
+      "auth",
+      "trainer",
+      "env",
+      "pitfalls"
+    ],
+    "pm.itproject.change": [
+      "usage",
+      "shadow",
+      "workaround",
+      "phaseout",
+      "experts"
+    ],
+    "eng.quality.tolerance": [
+      "nominal",
+      "unequal",
+      "general",
+      "cost",
+      "outspec",
+      "batch"
+    ],
+    "eng.quality.gauges": [
+      "tools",
+      "holes",
+      "rule",
+      "calibrate",
+      "warm",
+      "bushing"
+    ],
+    "eng.quality.gdt": [
+      "beyond",
+      "frame",
+      "flatpos",
+      "mmc",
+      "norms",
+      "plate"
+    ],
+    "eng.quality.stackup": [
+      "chain",
+      "worst",
+      "rss",
+      "bender",
+      "traps",
+      "motor"
+    ],
+    "eng.quality.variation": [
+      "meansd",
+      "bell",
+      "common",
+      "special",
+      "tamper",
+      "monday"
+    ],
+    "eng.quality.capability": [
+      "cp",
+      "cpk",
+      "targets",
+      "ppk",
+      "reading",
+      "bore"
+    ],
+    "eng.quality.capstudy": [
+      "kinds",
+      "order",
+      "interval",
+      "plan",
+      "read",
+      "lathe"
+    ],
+    "eng.quality.sigma": [
+      "level",
+      "dpmo",
+      "shift",
+      "debate",
+      "rty",
+      "line"
+    ],
+    "eng.quality.datatools": [
+      "tally",
+      "histogram",
+      "pareto",
+      "runchart",
+      "month",
+      "stamping"
+    ],
+    "eng.quality.spc": [
+      "chart",
+      "xbar",
+      "limits",
+      "rules",
+      "reaction",
+      "shafts"
+    ],
+    "eng.quality.chartchoice": [
+      "data",
+      "imr",
+      "pc",
+      "pitfalls",
+      "tree",
+      "paint"
+    ],
+    "eng.quality.spcpractice": [
+      "setup",
+      "arl",
+      "falsealarm",
+      "precontrol",
+      "rollout",
+      "castings"
+    ],
+    "eng.quality.nonconform": [
+      "quarantine",
+      "containment",
+      "ncr",
+      "mrb",
+      "waiting",
+      "turning"
+    ],
+    "eng.quality.fmea": [
+      "scope",
+      "scores",
+      "rpn",
+      "levers",
+      "timing",
+      "hub"
+    ],
+    "eng.quality.controlplan": [
+      "plan",
+      "msa",
+      "pct",
+      "rule",
+      "ppap",
+      "shaft"
+    ],
+    "eng.quality.eightd": [
+      "steps",
+      "isnot",
+      "whys",
+      "proof",
+      "critic",
+      "brackets"
     ]
   }
 }

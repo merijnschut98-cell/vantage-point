@@ -1,14 +1,6 @@
 {
   "eng.flow": {},
-  "eng.quality": {
-    "absolute": 36,
-    "offtopic": 35,
-    "shortstem": 20,
-    "length": 7,
-    "definition": 6,
-    "nobody": 2,
-    "echo": 2
-  },
+  "eng.quality": {},
   "eng.mechanics": {
     "absolute": 36,
     "offtopic": 27,
@@ -119,24 +111,19 @@
     "offtopic": 1
   },
   "pm.agile": {
-    "offtopic": 44,
-    "absolute": 25,
-    "definition": 17,
-    "shortstem": 32,
-    "echo": 7,
+    "offtopic": 43,
+    "absolute": 17,
+    "definition": 13,
+    "shortstem": 28,
+    "echo": 4,
     "length": 1
   },
   "pm.devops": {
-    "absolute": 72,
-    "offtopic": 24,
-    "definition": 27,
-    "shortstem": 37,
-    "nobody": 3,
-    "echo": 1
+    "offtopic": 1
   },
   "pm.itproject": {
     "absolute": 0,
-    "offtopic": 13,
+    "offtopic": 7,
     "definition": 0,
     "shortstem": 0,
     "echo": 0,

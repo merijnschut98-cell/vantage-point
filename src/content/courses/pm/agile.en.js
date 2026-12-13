@@ -7,49 +7,176 @@ export default {
       title: 'What agile is, and why it exists',
       pre: [
         {
-          q: 'A factory has a screen built that shows machine downtime by cause. With which approach do the operators first see something working?',
-          options: ['Eight months of specifying and building, then delivering everything in one go', 'Waiting until IT has time, then building it in one long push', 'Buying a standard package and rolling it out unchanged', 'A small working piece every two weeks, adjusted to their reactions'],
-          answer: 'A small working piece every two weeks, adjusted to their reactions',
+          q: 'A department has an app built that lets technicians report breakdowns. With which approach does the department first find out whether the app fits their work?',
+          options: [
+            'Six months of specifying and building, then delivering everything in one go',
+            'Waiting until IT has time, then building it in one long push',
+            'Buying a standard package and rolling it out unchanged',
+            'A small working piece every few weeks, adjusted to what the users say',
+          ],
+          answer: 'A small working piece every few weeks, adjusted to what the users say',
           why: 'That is the core idea of agile: short cycles, each ending with something users can actually try.',
         },
       ],
-      teach: [
-        'The classic way to build software is called the waterfall approach: phases one after another, like water falling from step to step. First all the requirements on paper, then design, build, test and deliver.\n\nThat works when you know exactly what you want up front. With software, users often only know when they see something. Then you find out after months that you built the wrong thing, and changing it is expensive.',
-        'Agile is an umbrella term for ways of working that do this differently. You work in short rounds of one to four weeks, called iterations. Each iteration delivers a small piece that really works.\n\nUsers try it, react, and the team adjusts the plan. That cycle of making, showing and adjusting is a feedback loop. The shorter the loop, the less work you throw away when you misunderstood something.',
-        'The word comes from the Agile Manifesto: a short text that seventeen software developers wrote in February 2001 at Snowbird, Utah. It holds four values:\n\nindividuals and interactions over processes and tools; working software over comprehensive documentation; customer collaboration over contract negotiation; responding to change over following a plan.\n\nThe closing line is often forgotten: there is value in the items on the right, but they value the items on the left more.',
-        'As a Lean consultant, this will feel familiar. An iteration resembles Deming’s PDCA cycle (Plan-Do-Check-Act): try something small, see what it does, adjust. And showing working software resembles going to the gemba, the place where the work happens, instead of talking about the work.\n\nOne difference: in a factory you make the same product a thousand times. A software team makes something new each time. That is why agile leans less on standard work and more on learning fast.',
-        'What you hear in practice: “We do agile, so we don’t need to plan.” That is not what it says. Agile teams plan often, just in small pieces, and they change the plan when they learn something.\n\nA sharp question in a project: “When does the first user see something working, and what do we do with their reaction?” If the answer is “in six months”, the team is in practice working as a waterfall, whatever it says.',
+      parts: [
+        {
+          id: 'waterfall',
+          title: 'Waterfall: everything up front',
+          teach: [
+            'The classic way to build software is called the waterfall approach: phases one after another, like water falling from step to step. First all the requirements on paper, then design, build, test and deliver.\n\nThat works when you know exactly what you want up front. With software, users often only know when they see something. Then you find out after months that you built the wrong thing, and changing it is expensive.',
+          ],
+          why: [
+            'A plan made up front is only right if the requirements are right. Users only know what they want when they see something, so mistakes surface late. Then changing is expensive.',
+          ],
+          simpler: [
+            'Think of knitting a sweater from the pattern without ever trying it on. Only when the sweater is finished do you put it on and find the sleeves far too long. Now almost everything has to be unravelled.',
+          ],
+          ask: [
+            'r2',
+            'c0',
+          ],
+        },
+        {
+          id: 'rounds',
+          title: 'Short rounds and feedback',
+          teach: [
+            'Agile is an umbrella term for ways of working that do this differently. You work in short rounds of one to four weeks, called iterations. Each iteration delivers a small piece that really works.\n\nUsers try it, react, and the team adjusts the plan. That cycle of making, showing and adjusting is a feedback loop. The shorter the loop, the less work you throw away when you misunderstood something.',
+          ],
+          why: [
+            'Each round ends with something users can really try. So a misunderstanding shows up after weeks instead of months, and you throw away little work.',
+          ],
+          simpler: [
+            'Think of a cook tasting the soup while it simmers. Too salty? Add water and carry on. Tasting only after serving means the whole pot goes down the sink.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'manifesto',
+          title: 'The Agile Manifesto',
+          teach: [
+            'The word comes from the Agile Manifesto: a short text that seventeen software developers wrote in February 2001 at Snowbird, Utah. It holds four values:\n\nindividuals and interactions over processes and tools; working software over comprehensive documentation; customer collaboration over contract negotiation; responding to change over following a plan.\n\nThe closing line is often forgotten: there is value in the items on the right, but they value the items on the left more.',
+          ],
+          why: [
+            'When two good things collide, the team still has to choose. The manifesto says in advance what to pick: what stands on the left, without throwing away the right. So not every choice has to be fought over again.',
+          ],
+          simpler: [
+            'Think of a house rule that eating together comes before watching television. Television is not banned. But when the evening gets tight, everyone knows at once what takes priority and nobody has to argue.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'lean',
+          title: 'The link with Lean',
+          teach: [
+            'As a Lean consultant, this will feel familiar. An iteration resembles Deming’s PDCA cycle (Plan-Do-Check-Act): try something small, see what it does, adjust. And showing working software resembles going to the gemba, the place where the work happens, instead of talking about the work.\n\nOne difference: in a factory you make the same product a thousand times. A software team makes something new each time. That is why agile leans less on standard work and more on learning fast.',
+          ],
+          why: [
+            'An iteration and the PDCA cycle run the same way: try small, see what it does, adjust. The difference is in the work. A factory keeps making the same product, a software team makes something new each time.',
+          ],
+          simpler: [
+            'Think of the navigation system in a car. It keeps checking where you are driving and adjusts the route. A paper route you follow blindly to the end. On unfamiliar roads, adjusting along the way is the normal way to drive.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'plan',
+          title: 'Agile is not planless',
+          teach: [
+            'What you hear in practice: “We do agile, so we don’t need to plan.” That is not what it says. Agile teams plan often, just in small pieces, and they change the plan when they learn something.\n\nA sharp question in a project: “When does the first user see something working, and what do we do with their reaction?” If the answer is “in six months”, the team is in practice working as a waterfall, whatever it says.',
+          ],
+          why: [
+            'A plan in small pieces keeps looking at what the team has just learned. A big plan made up front leaves that knowledge unused, because nobody adjusts it any more.',
+          ],
+          simpler: [
+            'Think of the weather forecast. Nobody says: the weather is unpredictable, so we make no forecast. The forecast is updated again and again with new measurements. That is how agile planning should work too.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A metalworking company wants a screen where operators pick a cause for every stop on line 3. Two ways.\n\nWaterfall: 3 months gathering requirements, 4 months building, 1 month testing. After 8 months, about 34 weeks, the operators see it for the first time. They find the list of 40 causes too long; changing it takes another 2 months.\n\nAgile, with 2-week iterations: after week 2 a simple screen with 8 causes on one line. Operators immediately say they want to use it with gloves on, so bigger buttons in iteration 2. In 34 weeks there are 34 / 2 = 17 iterations, so 17 chances to adjust instead of one.',
+          },
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A metalworking company wants a screen where operators pick a cause for every stop on line 3. Two ways.\n\nWaterfall: 3 months gathering requirements, 4 months building, 1 month testing. After 8 months, about 34 weeks, the operators see it for the first time. They find the list of 40 causes too long; changing it takes another 2 months.\n\nAgile, with 2-week iterations: after week 2 a simple screen with 8 causes on one line. Operators immediately say they want to use it with gloves on, so bigger buttons in iteration 2. In 34 weeks there are 34 / 2 = 17 iterations, so 17 chances to adjust instead of one.',
-      },
       said: 'What you hear on the floor: “IT is doing it agile, so in a year nothing will be finished, but it will keep changing.”',
       recall: [
         {
-          q: 'A project lasts 34 weeks and works in iterations (short rounds, each with a working piece) of 2 weeks. How many iterations is that?',
-          number: 17,
+          q: 'A project lasts 30 weeks and works in iterations (short rounds, each with a working piece) of 3 weeks. How many iterations is that?',
+          number: 10,
           tolerance: 0.5,
           unit: 'iterations',
-          why: '34 weeks / 2 weeks per iteration = 17 iterations, so 17 chances to adjust to user reactions.',
+          why: '30 weeks / 3 weeks per iteration = 10 iterations, so 10 chances to adjust to user reactions.',
         },
         {
           q: 'Which value is in the Agile Manifesto?',
-          options: ['Following a plan over responding to change', 'Comprehensive documentation over working software', 'Working software over comprehensive documentation', 'Processes and tools over individuals and interactions'],
+          options: [
+            'Following a plan over responding to change',
+            'Comprehensive documentation over working software',
+            'Working software over comprehensive documentation',
+            'Processes and tools over individuals and interactions',
+          ],
           answer: 'Working software over comprehensive documentation',
           why: 'It is one of the four values. The other three options turn values round: the manifesto puts the left-hand item first. By the closing line documentation has value too, but working software weighs more.',
         },
         {
           q: 'What is the biggest risk of the waterfall approach for software?',
-          options: ['You learn late that it is the wrong thing, when change is costly', 'Users see working pieces too early and their comments slow the team down', 'It needs far more testing than other approaches, so it costs more', 'It cannot be combined with a fixed budget or a fixed end date'],
+          options: [
+            'You learn late that it is the wrong thing, when change is costly',
+            'Users see working pieces too early and their comments slow the team down',
+            'It needs far more testing than other approaches, so it costs more',
+            'It cannot be combined with a fixed budget or a fixed end date',
+          ],
           answer: 'You learn late that it is the wrong thing, when change is costly',
           why: 'Users often only know what they want when they see something. In a waterfall they see it at the end.',
         },
         {
           q: 'Which Lean idea most resembles an agile iteration?',
-          options: ['A 5S audit: sorting and tidying the workplace', 'A large batch size to cut changeover time', 'The PDCA cycle: try small, check, adjust', 'An annual budget with quarterly reviews'],
+          options: [
+            'A 5S audit: sorting and tidying the workplace',
+            'A large batch size to cut changeover time',
+            'The PDCA cycle: try small, check, adjust',
+            'An annual budget with quarterly reviews',
+          ],
           answer: 'The PDCA cycle: try small, check, adjust',
           why: 'Both are short learning loops: you test an idea for real and adjust to what you see.',
+        },
+        {
+          kind: 'all',
+          q: 'Which statements about agile and planning are true? Select all that apply.',
+          options: [
+            'Agile means a plan is no longer needed',
+            'Agile teams plan often, in small pieces',
+            'A team that lets users see nothing for six months works as a waterfall in practice',
+            'The plan is adjusted when the team learns something',
+            'A good question is: when does the first user see something working?',
+          ],
+          answers: [
+            'Agile teams plan often, in small pieces',
+            'The plan is adjusted when the team learns something',
+            'A good question is: when does the first user see something working?',
+          ],
+          why: 'Agile does plan, but in small pieces that move with what the team learns. A long time with nothing working for users is a waterfall, whatever the team calls it.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'order',
+          q: 'Put the phases of a waterfall project in the order they run.',
+          items: [
+            'Put all the requirements on paper',
+            'Design',
+            'Build',
+            'Test',
+            'Deliver',
+          ],
+          why: 'Waterfall is phases one after another: all requirements first, then design, build, test and delivery. Users only see something at the end.',
         },
       ],
       situation: {
@@ -76,11 +203,26 @@ export default {
       },
       sayIt: 'In 60 seconds, explain to a production manager what agile is, with one example from his factory.',
       terms: [
-        { term: 'Agile', def: 'Umbrella term for ways of working in short rounds that each deliver something working and adjust the plan to what is learned.' },
-        { term: 'Waterfall', def: 'Phases in sequence: first all requirements, then design, build, test and deliver. Users only see something at the end.' },
-        { term: 'Iteration', def: 'A short round of one to four weeks that ends with a small piece that really works.' },
-        { term: 'Agile Manifesto', def: 'A 2001 text by seventeen software developers, with four values and twelve principles for agile work.' },
-        { term: 'Feedback loop', def: 'The cycle of making, showing users and adjusting. The shorter, the less work you throw away.' },
+        {
+          term: 'Agile',
+          def: 'Umbrella term for ways of working in short rounds that each deliver something working and adjust the plan to what is learned.',
+        },
+        {
+          term: 'Waterfall',
+          def: 'Phases in sequence: first all requirements, then design, build, test and deliver. Users only see something at the end.',
+        },
+        {
+          term: 'Iteration',
+          def: 'A short round of one to four weeks that ends with a small piece that really works.',
+        },
+        {
+          term: 'Agile Manifesto',
+          def: 'A 2001 text by seventeen software developers, with four values and twelve principles for agile work.',
+        },
+        {
+          term: 'Feedback loop',
+          def: 'The cycle of making, showing users and adjusting. The shorter, the less work you throw away.',
+        },
       ],
     },
     {
@@ -90,47 +232,179 @@ export default {
       pre: [
         {
           q: 'A software team has worked every weekend for three months to hit a date. What does one of the agile principles say about that?',
-          options: ['Fine, as long as the date is met', 'Overtime is part of agile when a sprint is at risk', 'The customer decides the working hours', 'The team should keep a pace it can sustain indefinitely'],
+          options: [
+            'Fine, as long as the date is met',
+            'Overtime is part of agile when a sprint is at risk',
+            'The customer decides the working hours',
+            'The team should keep a pace it can sustain indefinitely',
+          ],
           answer: 'The team should keep a pace it can sustain indefinitely',
           why: 'Principle 8 asks for a sustainable pace. Months of overtime cause more mistakes and cost you people.',
         },
       ],
-      teach: [
-        'Under the four values sit twelve principles. You don’t need to know them by heart; you do need to recognise them in a project.\n\nThe first three are about delivery. The highest priority is to satisfy the customer through early and continuous delivery of something valuable. Changing requirements are welcome, even late. And deliver often: every couple of weeks to every couple of months, preferably as short as possible.',
-        'Principle 7: working software is the primary measure of progress. Working software means something a user can use now, not “the code is done, just testing left”.\n\nFor you this is the same as in the factory: a half-made product on a rack is not output. A status report saying “80% done” says little. Ask instead: “What can the user do today that they couldn’t do last month?”',
-        'Principle 8 asks for a sustainable pace: sponsors, developers and users should be able to keep the working rhythm up indefinitely. Overtime to rescue a sprint is a sign that too much work was planned.\n\nPrinciple 10 is about simplicity: the art of maximising the amount of work not done. A report with 40 fields of which 12 are used costs build time, test time and maintenance. Lean calls that over-processing.',
-        'Principle 11 says the best designs emerge from a self-organising team: a team that decides for itself how to split and do the work. Principle 6 sees face-to-face conversation as the best way to convey information.\n\nPrinciple 9 asks for continuous attention to technical quality. Skip it and you build up technical debt: quick, messy solutions that cost extra work later, like interest on a loan.',
-        'Principle 12: at regular intervals the team reflects on how to work better and adjusts. That is the same thought as kaizen, continuous improvement in small steps.\n\nWhat experts argue about: the principles were written for software in 2001. Outside software, for example in an improvement project on the floor, you translate “working software” into “something that works on the floor”. A strong question: “Which principle are we skipping now, and what does it cost us?”',
+      parts: [
+        {
+          id: 'deliver',
+          title: 'Delivering and measuring progress',
+          teach: [
+            'Under the four values sit twelve principles. You don’t need to know them by heart; you do need to recognise them in a project.\n\nThe first three are about delivery. The highest priority is to satisfy the customer through early and continuous delivery of something valuable. Changing requirements are welcome, even late. And deliver often: every couple of weeks to every couple of months, preferably as short as possible.',
+            'Principle 7: working software is the primary measure of progress. Working software means something a user can use now, not “the code is done, just testing left”.\n\nFor you this is the same as in the factory: a half-made product on a rack is not output. A status report saying “80% done” says little. Ask instead: “What can the user do today that they couldn’t do last month?”',
+          ],
+          why: [
+            'Value only appears when the customer can use something. Delivering often therefore brings early feedback, and welcoming late changes stops the team building on something that no longer fits.',
+            'A percentage “done” measures effort, not result: it can be high while nobody can use anything. What a user can do today can be checked.',
+          ],
+          simpler: [
+            'Think of a pizzeria that delivers each order hot as soon as it is ready, not everything at the end of the evening. Customers eat straight away and say the cheese is missing. The next pizza is already better.',
+            'Think of a house where all the walls stand but the roof is missing. On paper it is almost finished, but nobody can live in it. Only when people can move in is there real progress.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'pace',
+          title: 'Pace and simplicity',
+          teach: [
+            'Principle 8 asks for a sustainable pace: sponsors, developers and users should be able to keep the working rhythm up indefinitely. Overtime to rescue a sprint is a sign that too much work was planned.\n\nPrinciple 10 is about simplicity: the art of maximising the amount of work not done. A report with 40 fields of which 12 are used costs build time, test time and maintenance. Lean calls that over-processing.',
+          ],
+          why: [
+            'Overtime gives extra speed for a short time and then costs mistakes and absence, so only a pace you can keep up keeps working. Work you do not do never has to be tested or maintained: that is a gain.',
+          ],
+          simpler: [
+            'Think of a long hike. Whoever starts too fast stumbles halfway and never reaches the top. And whoever carries only what is needed walks lighter than whoever packs the whole wardrobe.',
+          ],
+          ask: [
+            'r1',
+            'r3',
+          ],
+        },
+        {
+          id: 'team',
+          title: 'Team and quality',
+          teach: [
+            'Principle 11 says the best designs emerge from a self-organising team: a team that decides for itself how to split and do the work. Principle 6 sees face-to-face conversation as the best way to convey information.\n\nPrinciple 9 asks for continuous attention to technical quality. Skip it and you build up technical debt: quick, messy solutions that cost extra work later, like interest on a loan.',
+          ],
+          why: [
+            'The people who do the work know the details and can decide fastest how it should be done. A quick messy fix borrows time from later: every next change becomes more expensive because of it, the way interest builds up.',
+          ],
+          simpler: [
+            'Think of putting off the maintenance of your bike. The chain dries out, the brakes start to drag, and later the repair costs far more than a bit of oil in time.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'reflect',
+          title: 'Looking back and applying',
+          teach: [
+            'Principle 12: at regular intervals the team reflects on how to work better and adjusts. That is the same thought as kaizen, continuous improvement in small steps.\n\nWhat experts argue about: the principles were written for software in 2001. Outside software, for example in an improvement project on the floor, you translate “working software” into “something that works on the floor”. A strong question: “Which principle are we skipping now, and what does it cost us?”',
+          ],
+          why: [
+            'A team that looks back at fixed moments sees what does not work before it becomes a habit. Outside software it is the same idea: translate “working software” into something that really works on the floor.',
+          ],
+          simpler: [
+            'Think of the break in a football match. The team walks to the dressing room, talks about what is not working and changes the line-up for the rest of the match. That way a problem comes to light while there is still something to do about it.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'An IT team at a plastics processor is building a report for the quality department. The first request: 40 fields per batch, everything the system knows.\n\nPrinciple 10, simplicity: the team asks the quality engineers which fields they actually used last month. That is 12. The team builds those 12 first, in one 2-week iteration instead of the estimated 6 weeks for all 40.\n\nPrinciple 7, working software: after 2 weeks the engineers use the report in their morning meeting. They ask for 3 more fields. Nobody asks for the other 25. Result: 15 fields, 3 weeks of work, and the rest is work that never needed doing.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'An IT team at a plastics processor is building a report for the quality department. The first request: 40 fields per batch, everything the system knows.\n\nPrinciple 10, simplicity: the team asks the quality engineers which fields they actually used last month. That is 12. The team builds those 12 first, in one 2-week iteration instead of the estimated 6 weeks for all 40.\n\nPrinciple 7, working software: after 2 weeks the engineers use the report in their morning meeting. They ask for 3 more fields. Nobody asks for the other 25. Result: 15 fields, 3 weeks of work, and the rest is work that never needed doing.',
-      },
       said: 'What engineers say: “We can always add those fields later. Let’s first see what they actually use.”',
       recall: [
         {
           q: 'According to the Agile Manifesto, what is the primary measure of progress?',
-          options: ['The hours the team works', 'The percentage complete in the status report', 'Working software', 'The number of lines of code written'],
+          options: [
+            'The hours the team works',
+            'The percentage complete in the status report',
+            'Working software',
+            'The number of lines of code written',
+          ],
           answer: 'Working software',
           why: 'Principle 7. Something users can use now says more than any percentage on paper.',
         },
         {
-          q: 'A report has 40 fields; users use 12. Which principle says you should not build the rest?',
-          options: ['Simplicity: maximising the work not done', 'Sustainable pace: no structural overtime', 'Self-organising teams decide what to build', 'Welcome changing requirements, even late'],
+          q: 'A team wants to build an extra feature just to be safe, though nobody asked for it. Which principle argues against that?',
+          options: [
+            'Simplicity: maximising the work not done',
+            'Sustainable pace: no structural overtime',
+            'Self-organising teams decide what to build',
+            'Welcome changing requirements, even late',
+          ],
           answer: 'Simplicity: maximising the work not done',
-          why: 'Principle 10. Every unused field costs building, testing and maintenance: over-processing in Lean terms.',
+          why: 'Principle 10. Every extra feature costs building, testing and maintenance: over-processing in Lean terms.',
         },
         {
           q: 'What is technical debt?',
-          options: ['Money IT still owes a supplier for licences', 'Hours of overtime the team still has to take off', 'Budget overrun carried over to the next year', 'Quick, messy fixes that cost extra work later'],
+          options: [
+            'Money IT still owes a supplier for software',
+            'Hours of overtime the team still has to take off',
+            'Budget overrun carried over to the next year',
+            'Quick, messy fixes that cost extra work later',
+          ],
           answer: 'Quick, messy fixes that cost extra work later',
           why: 'Like interest on a loan: the longer you leave it, the more every next change costs.',
         },
         {
-          q: 'A team has worked overtime for months to finish sprints. What is the most likely cause?',
-          options: ['Too much work is planned, structurally', 'The team is not motivated enough', 'The sprints are too long to keep an overview', 'There are too few meetings to align the work'],
-          answer: 'Too much work is planned, structurally',
+          q: 'A team only meets its sprints by working overtime on Friday evenings. What is the most sensible measure?',
+          options: [
+            'Plan less work per sprint, so the pace can be kept up',
+            'Put the overtime evening in the roster so it becomes structural',
+            'Check the team more strictly on working hours',
+            'Add an extra meeting to follow the progress',
+          ],
+          answer: 'Plan less work per sprint, so the pace can be kept up',
           why: 'Sustainable pace (principle 8) means planning on what the team can really do. Structural overtime points to too much work, not too little effort.',
+        },
+        {
+          kind: 'all',
+          q: 'An IT team wants to apply the principles. Which measures match what the principles ask? Select all that apply.',
+          options: [
+            'Work overtime on Friday evenings to meet the plan',
+            'Deliver something users can use frequently',
+            'Report progress as a percentage “done” in the status report',
+            'Measure progress by what users can do now',
+            'Look back at fixed moments and adjust the way of working',
+            'Build the full wish list up front to be safe',
+          ],
+          answers: [
+            'Deliver something users can use frequently',
+            'Measure progress by what users can do now',
+            'Look back at fixed moments and adjust the way of working',
+          ],
+          why: 'Delivering early, measuring progress by working results and looking back regularly belong to the principles. Structural overtime, percentages and building the full wish list up front do not.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Match each term to what it means.',
+          pairs: [
+            [
+              'Sustainable pace',
+              'A working rhythm everyone can keep up indefinitely',
+            ],
+            [
+              'Simplicity',
+              'Maximising the work not done',
+            ],
+            [
+              'Technical debt',
+              'Quick, messy fixes that cost extra work later',
+            ],
+            [
+              'Self-organising team',
+              'The team decides for itself how the work is split and done',
+            ],
+          ],
+          why: 'Each principle has its own core: a pace that can be kept up, leaving work out, guarding quality so debt does not build up, and a team that decides itself how it works.',
         },
       ],
       situation: {
@@ -157,11 +431,26 @@ export default {
       },
       sayIt: 'Pick three of the twelve principles and explain in 60 seconds what they mean for an IT project in a factory.',
       terms: [
-        { term: 'Working software', def: 'Software a user can really use now, tested and all. By the manifesto the primary measure of progress.' },
-        { term: 'Sustainable pace', def: 'A working rhythm the team can keep up indefinitely, without structural overtime.' },
-        { term: 'Simplicity', def: 'The art of maximising the work not done: only building what is really used.' },
-        { term: 'Self-organising team', def: 'A team that decides for itself how to split and do the work, within a goal others set.' },
-        { term: 'Technical debt', def: 'Quick, messy solutions in software that cost extra work later, like interest on a loan.' },
+        {
+          term: 'Working software',
+          def: 'Software a user can really use now, tested and all. By the manifesto the primary measure of progress.',
+        },
+        {
+          term: 'Sustainable pace',
+          def: 'A working rhythm the team can keep up indefinitely, without structural overtime.',
+        },
+        {
+          term: 'Simplicity',
+          def: 'The art of maximising the work not done: only building what is really used.',
+        },
+        {
+          term: 'Self-organising team',
+          def: 'A team that decides for itself how to split and do the work, within a goal others set.',
+        },
+        {
+          term: 'Technical debt',
+          def: 'Quick, messy solutions in software that cost extra work later, like interest on a loan.',
+        },
       ],
     },
     {
@@ -171,49 +460,191 @@ export default {
       pre: [
         {
           q: 'Scrum, the best-known agile method, takes its name from a 1986 article. What did the authors study?',
-          options: ['American software companies in Silicon Valley', 'Rugby teams and how they train for matches', 'Command structures in the American army after the Second World War', 'Product development at Honda, Canon, Fuji-Xerox and others'],
+          options: [
+            'American software companies, such as the ones in Silicon Valley',
+            'Rugby teams and how they train for matches',
+            'Command structures in the American army after the Second World War',
+            'Product development at Honda, Canon, Fuji-Xerox and others',
+          ],
           answer: 'Product development at Honda, Canon, Fuji-Xerox and others',
           why: 'Takeuchi and Nonaka described in Harvard Business Review how Japanese manufacturers developed new products with small teams that ran the whole course together. Rugby was their image for it, not their subject.',
         },
       ],
-      teach: [
-        'Agile has roots in manufacturing. In 1986 Takeuchi and Nonaka wrote in Harvard Business Review about how companies including Honda, Canon and Fuji-Xerox developed products: not as a relay race in which each department passes the baton, but as a rugby team moving forward together. Jeff Sutherland took the name Scrum from it in the early nineties.\n\nThe 2020 Scrum Guide says it literally: Scrum is founded on empiricism and lean thinking. Empiricism means deciding on what you observe and measure, not on assumptions.',
-        'Lean is the thinking behind the Toyota Production System: seeing value from the customer’s side and removing waste. Two ideas were taken over directly.\n\nFlow: letting work move smoothly, without piles in between. And pull: only starting new work when there is room, instead of pushing work into the chain. Kanban, the board system in topic 4, comes straight from Toyota’s pull system.',
-        'In their 2006 book, Mary and Tom Poppendieck translated the seven wastes to software. Inventory becomes partially done work: code that is written but not yet tested or in use. It loses value, just like inventory that ages.\n\nOverproduction becomes extra features nobody asked for. Waiting stays waiting. Transport becomes handoffs between people, where knowledge leaks away. Then there is task switching, relearning what someone already knew, and defects.',
-        'Kaizen and the retrospective, a team’s regular look back at how it works, are alike: both are small, continuous improvements by the people doing the work.\n\nThe difference is worth naming honestly. Kaizen in the factory leans on standard work: first a fixed best way, then improve it. A software team does different work each time and has less standard to build on. So the retrospective mostly improves collaboration and agreements, less a fixed work method.',
-        'Another difference: Lean in the factory wants less variation, because every product must be the same. In product development variation is partly the point: you are looking for something new. Standardising too much kills the discovery.\n\nWhat experts argue about: some call agile “Lean for IT”, others say that undersells the learning part. An honest line for a Lean manager: “Flow, pull and continuous improvement we take along; standard work and reducing variation work differently here.”',
+      parts: [
+        {
+          id: 'roots',
+          title: 'Roots in the factory',
+          teach: [
+            'Agile has roots in manufacturing. In 1986 Takeuchi and Nonaka wrote in Harvard Business Review about how companies including Honda, Canon and Fuji-Xerox developed products: not as a relay race in which each department passes the baton, but as a rugby team moving forward together. Jeff Sutherland took the name Scrum from it in the early nineties.\n\nThe 2020 Scrum Guide says it literally: Scrum is founded on empiricism and lean thinking. Empiricism means deciding on what you observe and measure, not on assumptions.',
+          ],
+          why: [
+            'A relay passes on the baton, but nobody feels they own the whole result. A team that moves together keeps aligning and learns from what it sees. That is the idea under Scrum.',
+          ],
+          simpler: [
+            'Think of a rowing crew in a boat. Everyone pulls at the same time and adapts to the stroke of the others. If someone rows out of rhythm, the whole boat feels it at once and corrects.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'flow',
+          title: 'Flow and pull',
+          teach: [
+            'Lean is the thinking behind the Toyota Production System: seeing value from the customer’s side and removing waste. Two ideas were taken over directly.\n\nFlow: letting work move smoothly, without piles in between. And pull: only starting new work when there is room, instead of pushing work into the chain. Kanban, a board system that makes work visible and keeps it flowing, comes straight from Toyota’s pull system.',
+          ],
+          why: [
+            'Piles of work behind a slow step make everything in them old and invisible. Starting only when there is room keeps the stream short and visible, and shows problems at the source.',
+          ],
+          simpler: [
+            'Think of an escalator at a station. People step on only when there is space and are carried up evenly. If everyone is pushed forward at once, a jam forms at the top and nobody gets ahead.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'waste',
+          title: 'Waste in software',
+          teach: [
+            'In their 2003 book, Mary and Tom Poppendieck translated the seven wastes to software. Inventory becomes partially done work: code that is written but not yet tested or in use. It loses value, just like inventory that ages.\n\nOverproduction becomes extra features nobody asked for. Waiting stays waiting. Transport becomes handoffs between people, where knowledge leaks away. Then there is task switching, relearning what someone already knew, and defects.',
+          ],
+          why: [
+            'What has been made but not yet used earns nothing and ages. That holds for parts in a warehouse and just as much for code waiting to be tested while the requirements change.',
+          ],
+          simpler: [
+            'Think of a fridge full of groceries bought too early. The vegetables wilt before you cook them. The money is spent, but the meal is not there yet.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'kaizen',
+          title: 'Kaizen and the retrospective',
+          teach: [
+            'Kaizen and the retrospective, a team’s regular look back at how it works, are alike: both are small, continuous improvements by the people doing the work.\n\nThe difference is worth naming honestly. Kaizen in the factory leans on standard work: first a fixed best way, then improve it. A software team does different work each time and has less standard to build on. So the retrospective mostly improves collaboration and agreements, less a fixed work method.',
+          ],
+          why: [
+            'Improving works best when the people doing the work turn the dials themselves. A factory has a fixed way of working to improve; in software the work changes each time, so it is more about collaboration.',
+          ],
+          simpler: [
+            'Think of a choir that discusses after each rehearsal what could be better. A choir with a fixed score mostly improves the performance. A choir that sings new songs every week mostly improves how it starts together and agrees.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'variation',
+          title: 'Variation: where Lean differs',
+          teach: [
+            'Another difference: Lean in the factory wants less variation, because every product must be the same. In product development variation is partly the point: you are looking for something new. Standardising too much kills the discovery.\n\nWhat experts argue about: some call agile “Lean for IT”, others say that undersells the learning part. An honest line for a Lean manager: “Flow, pull and continuous improvement we take along; standard work and reducing variation work differently here.”',
+          ],
+          why: [
+            'A factory only delivers good products if every item is the same, so variation is the enemy there. Whoever develops something new looks for difference and learns from what deviates. Too much standard kills that.',
+          ],
+          simpler: [
+            'Think of a mint: every coin must be the same, so a deviating coin is a mistake. An artist designing a statue deliberately tries different shapes and learns from what turns out different.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'An IT team at a packaging manufacturer has 14 features “almost done”: written, but not tested or in use. You walk through a value stream with the team lead (all the steps from request to use).\n\nStep 1, inventory: those 14 features are partially done work. They deliver nothing and age, because requirements change while they wait.\n\nStep 2, waiting: each feature sits on average 3 weeks in the queue for the only tester. That is waiting, and the tester is the bottleneck: the step that sets the pace of the whole chain.',
+            ask: 'Which Lean measure do you propose first, and how would you translate it here?',
+            reveal: 'Pull and a limit on work in progress: no new features started while too many wait for the tester. Meanwhile developers help with testing, or automate tests, so the bottleneck is relieved. That is the same as in the factory: don’t build more stock for a machine that can’t keep up, help the bottleneck instead. A common slogan in Kanban circles sums it up: “stop starting, start finishing”.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'An IT team at a packaging manufacturer has 14 features “almost done”: written, but not tested or in use. You walk through a value stream with the team lead (all the steps from request to use).\n\nStep 1, inventory: those 14 features are partially done work. They deliver nothing and age, because requirements change while they wait.\n\nStep 2, waiting: each feature sits on average 3 weeks in the queue for the only tester. That is waiting, and the tester is the bottleneck: the step that sets the pace of the whole chain.',
-        ask: 'Which Lean measure do you propose first, and how would you translate it here?',
-        reveal: 'Pull and a limit on work in progress: no new features started while too many wait for the tester. Meanwhile developers help with testing, or automate tests, so the bottleneck is relieved. That is the same as in the factory: don’t build more stock for a machine that can’t keep up, help the bottleneck instead. A common slogan in Kanban circles sums it up: “stop starting, start finishing”.',
-      },
       said: 'What you hear from a Lean manager: “Agile is just Lean in other words, isn’t it? Why do we need to learn new terms?”',
       recall: [
         {
           q: 'According to the 2020 Scrum Guide, what is Scrum founded on?',
-          options: ['Project management according to PRINCE2', 'Empiricism and lean thinking', 'The waterfall approach', 'Six Sigma'],
+          options: [
+            'Project management according to PRINCE2',
+            'Empiricism and lean thinking',
+            'The waterfall approach',
+            'Six Sigma',
+          ],
           answer: 'Empiricism and lean thinking',
           why: 'Literally so in the Scrum Guide: deciding on observation, and removing waste.',
         },
         {
           q: 'Which software waste matches inventory in the factory, according to the Poppendiecks?',
-          options: ['Defects: work that has to be redone', 'Handoffs: work passed from one person to the next', 'Task switching: jumping between several jobs', 'Partially done work: written but not yet in use'],
+          options: [
+            'Defects: work that has to be redone',
+            'Handoffs: work passed from one person to the next',
+            'Task switching: jumping between several jobs',
+            'Partially done work: written but not yet in use',
+          ],
           answer: 'Partially done work: written but not yet in use',
           why: 'Like inventory it delivers nothing and ages, while it ties up money and attention.',
         },
         {
-          q: 'What is an honest difference between kaizen in the factory and a retrospective in a software team?',
-          options: ['Kaizen is for managers; the retrospective is for the team', 'There is no real difference, only the name', 'Kaizen builds on standard work; software has less fixed standard', 'A retrospective is only about technology'],
+          q: 'A Lean manager asks whether a retrospective is just kaizen under another name. What is the honest answer?',
+          options: [
+            'Kaizen is for managers; the retrospective is for the team',
+            'Yes, it is the same method under another name',
+            'Kaizen builds on standard work; software has less fixed standard',
+            'A retrospective is mostly about technology, kaizen about people',
+          ],
           answer: 'Kaizen builds on standard work; software has less fixed standard',
           why: 'That is why a retrospective is more often about collaboration and agreements than about a fixed work method.',
         },
         {
-          q: 'What does pull mean?',
-          options: ['Only starting new work when there is room', 'Pushing work into the chain as fast as possible', 'The customer pays up front', 'Making a new plan every week'],
-          answer: 'Only starting new work when there is room',
+          q: 'A software team only starts new work when there is room. Which Lean idea is that?',
+          options: [
+            'Pull: the next step pulls work when there is room',
+            'Push: pushing work into the chain as soon as it arrives',
+            'Kaizen: continuous small improvements',
+            'Inventory: keeping a buffer of partially done work',
+          ],
+          answer: 'Pull: the next step pulls work when there is room',
           why: 'The next step pulls work when it has capacity. That prevents piles of half-done work.',
+        },
+        {
+          kind: 'all',
+          q: 'A Lean manager compares the factory with a software team. Which statements are true? Select all that apply.',
+          options: [
+            'In product development variation is partly the aim',
+            'A software team must reduce variation, because the products must be the same',
+            'Flow and pull appear in both',
+            'Kaizen and a retrospective work on the same fixed standard',
+            'Standard work decides as much in software as in the factory',
+          ],
+          answers: [
+            'In product development variation is partly the aim',
+            'Flow and pull appear in both',
+          ],
+          why: 'Lean and agile share flow and pull. The difference: in product development you look for something new, so variation is partly the aim and there is less standard work.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Match each software waste to what it looks like.',
+          pairs: [
+            [
+              'Waiting',
+              'Work standing in the queue for the next step',
+            ],
+            [
+              'Task switching',
+              'Jumping between jobs, so time goes into getting back in',
+            ],
+            [
+              'Relearning',
+              'Working out again what someone already knew',
+            ],
+            [
+              'Defects',
+              'Work that has to be redone',
+            ],
+          ],
+          why: 'Waiting, task switching, relearning and defects are wastes in software work: a queue for the next step, jumping between jobs, working out again what was known, and redoing work.',
         },
       ],
       situation: {
@@ -240,11 +671,26 @@ export default {
       },
       sayIt: 'In 60 seconds, explain to a Lean manager what agile took from Lean, and where it really differs.',
       terms: [
-        { term: 'Lean', def: 'The thinking behind the Toyota Production System: seeing value from the customer’s side, removing waste and letting work flow.' },
-        { term: 'Empiricism', def: 'Deciding on what you observe and measure, not on assumptions. The basis of Scrum.' },
-        { term: 'Pull', def: 'Only starting new work when the next step has room for it, instead of pushing work into the chain.' },
-        { term: 'Kaizen', def: 'Continuous improvement in small steps by the people doing the work.' },
-        { term: 'Partially done work', def: 'Work that is started but not finished, such as code not yet tested or in use. The software version of inventory.' },
+        {
+          term: 'Lean',
+          def: 'The thinking behind the Toyota Production System: seeing value from the customer’s side, removing waste and letting work flow.',
+        },
+        {
+          term: 'Empiricism',
+          def: 'Deciding on what you observe and measure, not on assumptions. The basis of Scrum.',
+        },
+        {
+          term: 'Pull',
+          def: 'Only starting new work when the next step has room for it, instead of pushing work into the chain.',
+        },
+        {
+          term: 'Kaizen',
+          def: 'Continuous improvement in small steps by the people doing the work.',
+        },
+        {
+          term: 'Partially done work',
+          def: 'Work that is started but not finished, such as code not yet tested or in use. The software version of inventory.',
+        },
       ],
     },
     {
@@ -254,49 +700,178 @@ export default {
       pre: [
         {
           q: 'A factory replaces the same label printer on 20 lines with a known new model. Which approach fits best?',
-          options: ['A sequential plan with a fixed roll-out schedule', 'Scrum with two-week sprints and a review after each round', 'No plan at all: replace each printer when it breaks down', 'First a year of research into printer types'],
+          options: [
+            'A sequential plan with a fixed roll-out schedule',
+            'Scrum with two-week sprints and a review after each round',
+            'No plan at all: replace each printer when it breaks down',
+            'First a year of research into printer types',
+          ],
           answer: 'A sequential plan with a fixed roll-out schedule',
           why: 'What has to happen and how is known and repeats 20 times. Short learning rounds add little there.',
         },
       ],
-      teach: [
-        'Agile helps most when a lot is uncertain: about what to make, because users only know when they see something, or about how, because the technology is new. Then short feedback loops pay for themselves.\n\nIf both are known, like replacing the same printer 20 times, a sequential plan is faster and clearer. Agile is then mostly extra meetings.',
-        'In manufacturing, software is often tied to hardware: a machine, a line, a building. You can’t remake hardware every two weeks; you order steel with months of lead time.\n\nSo many manufacturers work hybrid: a hybrid approach combines a plan with fixed milestones for the physical part with short iterations for the software. Often it hangs on a stage-gate process, in which the project goes through phases with a go/no-go decision at each gate.',
-        'A second limit is the contract. With a fixed price you agree a fixed scope and a fixed price up front. That clashes with the idea that scope moves.\n\nCommon solutions: a fixed price per iteration, or a fixed budget and fixed date with a flexible scope, with an agreed minimum that must be in. Ask every supplier who says agile: “What does the contract say when the scope changes?”',
-        'The best-known trap is agile theatre: the form without the substance. There are sprints, boards and daily stand-ups, but users see something only after a year, and the plan never changes because of what the team learns.\n\nSigns: the review is a slide presentation instead of working software; the “product owner” has no mandate; retrospectives produce the same points every time. Then you pay the cost of agile without the return.',
-        'What experts argue about: agile advocates say almost all knowledge work benefits from short loops; critics point out that in large organisations agile often turns into bureaucracy.\n\nQuestions that make you credible: “What don’t we know yet, the what or the how?” “Which part of this project can really be delivered in small pieces?” “When did our plan last change because of something a user said?”',
+      parts: [
+        {
+          id: 'when',
+          title: 'When agile pays off',
+          teach: [
+            'Agile helps most when a lot is uncertain: about what to make, because users only know when they see something, or about how, because the technology is new. Then short feedback loops pay for themselves.\n\nIf both are known, like replacing the same printer 20 times, a sequential plan is faster and clearer. Agile is then mostly extra meetings.',
+          ],
+          why: [
+            'Short feedback loops cost meetings. That only pays off when there is something to learn. If both the what and the how are known, every extra round only adds delay.',
+          ],
+          simpler: [
+            'Think of the cycle route to your work. On the familiar route you do not need to check the map at every crossing. In an unfamiliar city you do check it all the time, and that costs time that pays itself back.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'hybrid',
+          title: 'Hardware, hybrid and stage-gate',
+          teach: [
+            'In manufacturing, software is often tied to hardware: a machine, a line, a building. You can’t remake hardware every two weeks; you order steel with months of lead time.\n\nSo many manufacturers work hybrid: a hybrid approach combines a plan with fixed milestones for the physical part with short iterations for the software. Often it hangs on a stage-gate process, in which the project goes through phases with a go/no-go decision at each gate.',
+          ],
+          why: [
+            'Steel with months of lead time cannot be reordered each round, so the physical part has a fixed plan. Software can change quickly. A hybrid approach gives each part the rhythm that fits its material.',
+          ],
+          simpler: [
+            'Think of a sailing boat. The hull is designed and built in advance, because it cannot be changed at sea. The sails you set again and again during the trip, to the wind of that moment.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'contract',
+          title: 'The contract',
+          teach: [
+            'A second limit is the contract. With a fixed price you agree a fixed scope and a fixed price up front. That clashes with the idea that scope moves.\n\nCommon solutions: a fixed price per iteration, or a fixed budget and fixed date with a flexible scope, with an agreed minimum that must be in. Ask every supplier who says agile: “What does the contract say when the scope changes?”',
+          ],
+          why: [
+            'A fixed price for a fixed scope promises certainty up front. Agile works because the scope moves with what the team learns. The two clash, so the contract must say what happens when the scope changes.',
+          ],
+          simpler: [
+            'Think of a taxi ride at a fixed price to an address that changes along the way. The driver wants a price up front, the passenger discovers a new address halfway. Without an agreement on what happens then, an argument follows.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'theatre',
+          title: 'Agile theatre',
+          teach: [
+            'The best-known trap is agile theatre: the form without the substance. There are sprints, boards and daily stand-ups, but users see something only after a year, and the plan never changes because of what the team learns.\n\nSigns: the review is a slide presentation instead of working software; the “product owner” has no mandate; retrospectives produce the same points every time. Then you pay the cost of agile without the return.',
+          ],
+          why: [
+            'The rituals of agile exist to learn from users. If users see nothing and the plan never changes, the rituals earn nothing and only cost time.',
+          ],
+          simpler: [
+            'Think of a stage play with beautiful scenery and costumes, but no audience in the hall. From the outside it looks like a performance, but nobody reacts, so there is nothing to learn from it.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'questions',
+          title: 'Questions and applying',
+          teach: [
+            'What experts argue about: agile advocates say almost all knowledge work benefits from short loops; critics point out that in large organisations agile often turns into bureaucracy.\n\nQuestions that make you credible: “What don’t we know yet, the what or the how?” “Which part of this project can really be delivered in small pieces?” “When did our plan last change because of something a user said?”',
+          ],
+          why: [
+            'Good questions expose where the uncertainty sits: in the what, in the how, or nowhere. With them you choose the approach per part of a project, instead of treating everything the same.',
+          ],
+          simpler: [
+            'Think of a toolbox with a hammer and a screwdriver. Whoever grabs only the hammer hammers in the screws too. Looking at the problem you have decides which tool fits.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A maker of packaging machines has three projects and the managing director wants “everything agile”.\n\nProject A: moving the ERP interface (ERP: the business system for orders, purchasing and finance) to a new version, with a fixed supplier and fixed interfaces. What and how are known: a sequential plan, with a clear cut-over date.\n\nProject B: an app for service engineers at customer sites that nobody has seen yet. The what is uncertain: agile, with two-week iterations and real service engineers in every review.',
+            ask: 'Project C is a new machine for a customer: frame and mechanics with a 16-week lead time, plus new control software. Which approach do you propose, and why?',
+            reveal: 'Hybrid. The physical part follows a stage-gate plan: design frozen before ordering, gates at design, assembly and FAT (Factory Acceptance Test: the customer accepts the machine at your plant). The software works in iterations and tests as early as possible on a simulation of the machine, then on the real frame. The gates give the customer certainty; the iterations absorb the uncertainty in the software.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A maker of packaging machines has three projects and the managing director wants “everything agile”.\n\nProject A: moving the ERP interface (ERP: the business system for orders, purchasing and finance) to a new version, with a fixed supplier and fixed interfaces. What and how are known: a sequential plan, with a clear cut-over date.\n\nProject B: an app for service engineers at customer sites that nobody has seen yet. The what is uncertain: agile, with two-week iterations and real service engineers in every review.',
-        ask: 'Project C is a new machine for a customer: frame and mechanics with a 16-week lead time, plus new control software. Which approach do you propose, and why?',
-        reveal: 'Hybrid. The physical part follows a stage-gate plan: design frozen before ordering, gates at design, assembly and FAT (Factory Acceptance Test: the customer accepts the machine at your plant). The software works in iterations and tests as early as possible on a simulation of the machine, then on the real frame. The gates give the customer certainty; the iterations absorb the uncertainty in the software.',
-      },
       said: 'What you hear from directors: “From now on we do everything agile, the new hall included.”',
       recall: [
         {
           q: 'When does agile deliver the most?',
-          options: ['When everything is known up front', 'When a lot is uncertain about what you make or how', 'When the contract fixes price and scope', 'When the team is large'],
+          options: [
+            'When everything is known up front and nothing changes',
+            'When a lot is uncertain about what you make or how',
+            'When the contract fixes price and scope',
+            'When the team is large and has many agreements',
+          ],
           answer: 'When a lot is uncertain about what you make or how',
           why: 'Short feedback loops pay off when you have to learn. With known work they are mostly extra meetings.',
         },
         {
           q: 'A team has sprints, boards and stand-ups, but users only see something after a year. What is that called?',
-          options: ['Agile theatre', 'A hybrid approach', 'Stage-gate', 'Kaizen'],
+          options: [
+            'Agile theatre',
+            'A hybrid approach',
+            'Stage-gate',
+            'Kaizen',
+          ],
           answer: 'Agile theatre',
           why: 'The form is there, the substance isn’t: no early feedback and no plan that changes with what you learn.',
         },
         {
           q: 'What is a stage-gate process?',
-          options: ['A four-week sprint with a fixed scope', 'A test approach that checks software in stages', 'Phases with a go/no-go decision at each gate', 'A contract type that pays the supplier per stage'],
+          options: [
+            'A four-week sprint with a fixed scope',
+            'A test approach that checks software in stages',
+            'Phases with a go/no-go decision at each gate',
+            'A contract type that pays the supplier per stage',
+          ],
           answer: 'Phases with a go/no-go decision at each gate',
           why: 'Common in manufacturing for product development, and easy to combine with iterations for software.',
         },
         {
           q: 'A supplier wants to work agile for a fixed price and a fixed scope. What is the best question?',
-          options: ['“Can you do it cheaper if we drop the documentation?”', '“How many developers will you put on it, and how senior?”', '“Do you use Scrum or Kanban, and which tool?”', '“What does the contract say when the scope changes?”'],
+          options: [
+            '“Can you do it cheaper if we drop the documentation from the scope?”',
+            '“How many developers will you put on this scope, and how senior?”',
+            '“Do you use Scrum or Kanban, and which tool?”',
+            '“What does the contract say when the scope changes?”',
+          ],
           answer: '“What does the contract say when the scope changes?”',
           why: 'Fixed scope and moving scope clash. The contract decides who then pays and decides.',
+        },
+        {
+          kind: 'order',
+          q: 'Put in order how you choose between a fixed plan and agile for a part of a project.',
+          items: [
+            'Ask what you do not know yet: the what or the how',
+            'See whether that part can be delivered in small pieces',
+            'Then choose a sequential plan, a hybrid approach or agile',
+          ],
+          why: 'First you decide what is uncertain, then whether it can be delivered in small pieces, and only then you choose the approach per part.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'all',
+          q: 'A plant looks at five jobs. Which of them point to a sequential plan rather than agile? Select all that apply.',
+          options: [
+            'The same controller model is replaced in 12 cabinets, one after the other',
+            'Nobody knows yet what the shift leaders want to see on the new screen',
+            'The camera technology for the inspection is new to the team',
+            'Both what is needed and how to build it are known',
+            'Users find out what they want when they see something',
+          ],
+          answers: [
+            'The same controller model is replaced in 12 cabinets, one after the other',
+            'Both what is needed and how to build it are known',
+          ],
+          why: 'When both the what and the how are known, a sequential plan is faster and clearer. An unknown what, an unknown how or users who find out when they see something are where short feedback loops pay off.',
         },
       ],
       situation: {
@@ -323,10 +898,22 @@ export default {
       },
       sayIt: 'In 60 seconds, explain why a machine builder often works hybrid, with an example of a gate and an iteration.',
       terms: [
-        { term: 'Hybrid approach', def: 'A plan with fixed milestones for the predictable part, combined with short iterations for the uncertain part.' },
-        { term: 'Stage-gate', def: 'A process with phases and a go/no-go decision at each gate. Common in product development.' },
-        { term: 'Fixed price', def: 'A contract with scope and price agreed up front. Clashes with a scope that moves.' },
-        { term: 'Agile theatre', def: 'The form of agile without the substance: sprints and boards, but no early feedback and no plan that changes.' },
+        {
+          term: 'Hybrid approach',
+          def: 'A plan with fixed milestones for the predictable part, combined with short iterations for the uncertain part.',
+        },
+        {
+          term: 'Stage-gate',
+          def: 'A process with phases and a go/no-go decision at each gate. Common in product development.',
+        },
+        {
+          term: 'Fixed price',
+          def: 'A contract with scope and price agreed up front. Clashes with a scope that moves.',
+        },
+        {
+          term: 'Agile theatre',
+          def: 'The form of agile without the substance: sprints and boards, but no early feedback and no plan that changes.',
+        },
       ],
     },
     {
@@ -336,22 +923,91 @@ export default {
       pre: [
         {
           q: 'How long is a sprint, the fixed work period in Scrum, according to the Scrum Guide?',
-          options: ['Exactly one week', 'One month or less', 'Three to six months', 'As long as the work takes'],
+          options: [
+            'One week, no longer',
+            'One month or less',
+            'Three to six months',
+            'As long as the work takes',
+          ],
           answer: 'One month or less',
           why: 'The Scrum Guide calls sprints fixed-length events of one month or less. Two weeks is the most common in practice.',
         },
       ],
-      teach: [
-        'Scrum is a framework for a small team to build complex products. It is the best-known agile way of working. The official description is the Scrum Guide by Ken Schwaber and Jeff Sutherland; the current version is from November 2020 and runs to about thirteen pages.\n\nScrum deliberately says little about how you do the work. It gives a few fixed accountabilities, events and lists, and leaves the rest to the team.',
-        'The work happens in sprints: fixed periods of one month or less, often two weeks. A new sprint starts right after the previous one ends.\n\nIn each sprint the team finishes something usable. A fixed length gives rhythm: every two weeks everyone knows when there is planning, showing and looking back. Too long is risky: the goal can go stale and problems stay hidden longer.',
-        'The Scrum Team is small, by the Guide typically ten people or fewer. There is no hierarchy and there are no sub-teams. The team holds three accountabilities.\n\nThe Product Owner is one person, not a committee, who looks after the value of the product: what the team does first and why. The Scrum Master helps the team and the organisation use Scrum well and removes impediments. The Developers are the people who do the work: programmers, testers, analysts, anyone who builds.',
-        'Note the word: since 2020 the Guide speaks of accountabilities, not job titles. A Developer doesn’t have to be a programmer, and the Scrum Master is not the team’s boss.\n\nFor you as a Lean consultant: the Product Owner resembles the voice of the customer in a value stream, and the Scrum Master a coach who improves the system rather than handing out tasks.',
-        'In factories you mostly see Scrum in IT teams for MES (the system for orders and production on the floor), ERP changes, data and machine software.\n\nA common mistake: the IT manager becomes Product Owner and Scrum Master at once. Then one person decides what gets built and also watches over whether the process is healthy; nobody holds up a mirror to him. Ask: “Who decides here what comes first, and who looks after how we work?”',
+      parts: [
+        {
+          id: 'sprint',
+          title: 'Scrum and the sprint',
+          teach: [
+            'Scrum is a framework for a small team to build complex products. It is the best-known agile way of working. The official description is the Scrum Guide by Ken Schwaber and Jeff Sutherland; the current version is from November 2020 and runs to about thirteen pages.\n\nScrum deliberately says little about how you do the work. It gives a few fixed accountabilities, events and lists, and leaves the rest to the team.',
+            'The work happens in sprints: fixed periods of one month or less, often two weeks. A new sprint starts right after the previous one ends.\n\nIn each sprint the team finishes something usable. A fixed length gives rhythm: every two weeks everyone knows when there is planning, showing and looking back. Too long is risky: the goal can go stale and problems stay hidden longer.',
+          ],
+          why: [
+            'The more rules, the less the team can adapt itself. So Scrum only prescribes what collaboration needs and leaves the rest open.',
+            'A fixed length makes it predictable when planning, showing and looking back happen. A short sprint keeps the goal current and shows problems quickly.',
+          ],
+          simpler: [
+            'Think of the traffic rules. They say who has right of way and what a red light means, but not which route you drive. In the same way Scrum gives the rules for working together and lets the team decide how the work gets done.',
+            'Think of a ferry that sails at fixed times. Travellers know when they can board and when the next boat leaves. A boat that leaves whenever the captain feels like it could not be trusted.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'team',
+          title: 'The Scrum Team',
+          teach: [
+            'The Scrum Team is small, by the Guide typically ten people or fewer. There is no hierarchy and there are no sub-teams. The team holds three accountabilities.\n\nThe Product Owner is one person, not a committee, who looks after the value of the product: what the team does first and why. The Scrum Master helps the team and the organisation use Scrum well and removes impediments. The Developers are the people who do the work: programmers, testers, analysts, anyone who builds.',
+          ],
+          why: [
+            'In a small team agreements pass straight from mouth to ear and everyone knows the whole work. Three fixed accountabilities make sure value, way of working and building each have an owner.',
+          ],
+          simpler: [
+            'Think of a small crew laying a roof. A person decides what is needed next, another clears obstacles and the rest lay the tiles. If the crew is too large, people get in each other’s way.',
+          ],
+          ask: [
+            'r0',
+            'r2',
+          ],
+        },
+        {
+          id: 'accountabilities',
+          title: 'Accountabilities, not job titles',
+          teach: [
+            'Note the word: since 2020 the Guide speaks of accountabilities, not job titles. A Developer doesn’t have to be a programmer, and the Scrum Master is not the team’s boss.\n\nFor you as a Lean consultant: the Product Owner resembles the voice of the customer in a value stream, and the Scrum Master a coach who improves the system rather than handing out tasks.',
+          ],
+          why: [
+            'A job title says who may do what; an accountability says what you take care of. So people with different skills can be Developers together, and nobody is boss over the rest.',
+          ],
+          simpler: [
+            'Think of a family on a car holiday. Someone holds the map, someone watches the time, someone arranges the breaks. These are tasks you take care of, not ranks. The person with the map is not the boss of the car either.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'factory',
+          title: 'In the factory, and an example',
+          teach: [
+            'In factories you mostly see Scrum in IT teams for MES (the system for orders and production on the floor), ERP changes, data and machine software.\n\nA common mistake: the IT manager becomes Product Owner and Scrum Master at once. Then one person decides what gets built and also watches over whether the process is healthy; nobody holds up a mirror to that person. Ask: “Who decides here what comes first, and who looks after how we work?”',
+          ],
+          why: [
+            'Whoever both chooses what gets built and guards how the team works is checking themselves. Value and speed pull against a healthy process, so they belong to different people.',
+          ],
+          simpler: [
+            'Think of a shop where the same person runs the till and also checks the till. Mistakes catch nobody’s eye, because nobody looks along. When different people do those tasks, they catch mistakes sooner.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A maker of plastic pipes has an MES team of 7. Product Owner: the production manager, freed up for 2 days a week, because he knows what the floor needs. Scrum Master: a process improver from the Lean team. Developers: 3 programmers, 1 tester, 1 data analyst.\n\nTwo-week sprints, starting on Monday. In sprint 5 the goal is: “Operators on extrusion line 2 report scrap (rejected product) by cause on the screen instead of on paper.”\n\nAfter 2 weeks the screen is on line 2 and operators use it on all 3 shifts. Sprint 6 starts the following Monday.',
+          },
+          ask: [
+            'r3',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A maker of plastic pipes has an MES team of 7. Product Owner: the production manager, freed up for 2 days a week, because he knows what the floor needs. Scrum Master: a process improver from the Lean team. Developers: 3 programmers, 1 tester, 1 data analyst.\n\nTwo-week sprints, starting on Monday. In sprint 5 the goal is: “Operators on extrusion line 2 report scrap (rejected product) by cause on the screen instead of on paper.”\n\nAfter 2 weeks the screen is on line 2 and operators use it on all 3 shifts. Sprint 6 starts the following Monday.',
-      },
       said: 'What you hear in teams: “Who is actually the Product Owner here? The IT manager, the production manager or the supplier?”',
       recall: [
         {
@@ -363,21 +1019,78 @@ export default {
         },
         {
           q: 'Which three accountabilities does the 2020 Scrum Guide name?',
-          options: ['Product Owner, Project Manager, Developers', 'Product Owner, Scrum Master, Development Team', 'Sponsor, Scrum Master, Development Team', 'Product Owner, Scrum Master, Developers'],
+          options: [
+            'Product Owner, Project Manager, Developers',
+            'Product Owner, Scrum Master, Development Team',
+            'Sponsor, Scrum Master, Development Team',
+            'Product Owner, Scrum Master, Developers',
+          ],
           answer: 'Product Owner, Scrum Master, Developers',
           why: '“Development Team” was the 2017 term; since 2020 the Developers are part of one Scrum Team. A project manager does not appear in Scrum.',
         },
         {
           q: 'What does the Product Owner do?',
-          options: ['Looks after value: what comes first and why', 'Writes code with the Developers', 'Assigns the tasks to the Developers each day', 'Takes the minutes and books the meetings'],
+          options: [
+            'Looks after value: what comes first and why',
+            'Writes code with the Developers',
+            'Assigns the tasks to the Developers each day',
+            'Takes the minutes and books the meetings',
+          ],
           answer: 'Looks after value: what comes first and why',
           why: 'The Product Owner is one person who decides what has the most value and explains it.',
         },
         {
           q: 'Why is one person as both Product Owner and Scrum Master risky?',
-          options: ['It costs too much, because you pay two salaries for one job', 'The Scrum Guide forbids it and certification bodies check it', 'Nobody holds up a mirror to whoever decides what is built', 'There are twice as many meetings to attend'],
+          options: [
+            'It costs too much, because you pay two salaries for one job',
+            'The Scrum Guide forbids it and certification bodies check it',
+            'Nobody holds up a mirror to whoever decides what is built',
+            'There are twice as many meetings to attend',
+          ],
           answer: 'Nobody holds up a mirror to whoever decides what is built',
           why: 'The roles pull in different directions: value and speed against a healthy process. Combined, the process usually loses.',
+        },
+        {
+          kind: 'all',
+          q: 'Which statements about the sprint are true? Select all that apply.',
+          options: [
+            'A new sprint starts right after the previous one',
+            'The length is fixed and is at most one month',
+            'There is a week between sprints to prepare the next one',
+            'If the work is not done, the sprint is extended',
+            'In the sprint the team finishes something usable',
+          ],
+          answers: [
+            'A new sprint starts right after the previous one',
+            'The length is fixed and is at most one month',
+            'In the sprint the team finishes something usable',
+          ],
+          why: 'A sprint has a fixed length of at most one month and the next one follows directly. In each sprint something usable is finished; a sprint is not extended.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Match each accountability to what sets it apart.',
+          pairs: [
+            [
+              'Product Owner',
+              'One person, not a committee',
+            ],
+            [
+              'Scrum Master',
+              'Helps team and organisation, and is not the team’s boss',
+            ],
+            [
+              'Developers',
+              'Not only programmers: testers and analysts count too',
+            ],
+            [
+              'Accountability',
+              'What you take care of, not a rank or job title',
+            ],
+          ],
+          why: 'The Product Owner is one person, the Scrum Master helps rather than commands, Developers are defined by the work and not by a job title, and an accountability is something you take care of.',
         },
       ],
       situation: {
@@ -404,12 +1117,30 @@ export default {
       },
       sayIt: 'In 60 seconds, explain what a sprint is and which three accountabilities a Scrum Team has.',
       terms: [
-        { term: 'Scrum', def: 'A framework for a small team to build complex products, in sprints of one month or less. Described in the Scrum Guide.' },
-        { term: 'Sprint', def: 'A fixed work period of one month or less, often two weeks, in which the team finishes something usable.' },
-        { term: 'Scrum Team', def: 'A small team, typically ten people or fewer: one Product Owner, one Scrum Master and Developers.' },
-        { term: 'Product Owner', def: 'One person who looks after the value of the product: what the team does first and why.' },
-        { term: 'Scrum Master', def: 'Helps the team and the organisation use Scrum well and removes impediments. Not the team’s boss.' },
-        { term: 'Developers', def: 'The people in the Scrum Team who do the work, such as programmers, testers and analysts.' },
+        {
+          term: 'Scrum',
+          def: 'A framework for a small team to build complex products, in sprints of one month or less. Described in the Scrum Guide.',
+        },
+        {
+          term: 'Sprint',
+          def: 'A fixed work period of one month or less, often two weeks, in which the team finishes something usable.',
+        },
+        {
+          term: 'Scrum Team',
+          def: 'A small team, typically ten people or fewer: one Product Owner, one Scrum Master and Developers.',
+        },
+        {
+          term: 'Product Owner',
+          def: 'One person who looks after the value of the product: what the team does first and why.',
+        },
+        {
+          term: 'Scrum Master',
+          def: 'Helps the team and the organisation use Scrum well and removes impediments. Not the team’s boss.',
+        },
+        {
+          term: 'Developers',
+          def: 'The people in the Scrum Team who do the work, such as programmers, testers and analysts.',
+        },
       ],
     },
     {
@@ -419,48 +1150,188 @@ export default {
       pre: [
         {
           q: 'How long is the Daily Scrum, the Developers’ daily meeting, according to the Scrum Guide?',
-          options: ['5 minutes', '15 minutes', '45 minutes', 'An hour'],
+          options: [
+            '5 minutes',
+            '15 minutes',
+            '45 minutes',
+            'An hour',
+          ],
           answer: '15 minutes',
           why: 'The Daily Scrum has a 15-minute timebox, every working day of the sprint at the same time and place.',
         },
       ],
-      teach: [
-        'Scrum has five events: fixed moments to plan, inspect and adapt. The sprint itself is the first; it contains the other four.\n\nEach event has a timebox: a fixed maximum duration. For a one-month sprint the Guide gives: Sprint Planning at most 8 hours, Daily Scrum 15 minutes, Sprint Review at most 4 hours, Sprint Retrospective at most 3 hours. For shorter sprints they are “usually shorter”.',
-        'Sprint Planning opens the sprint. The whole Scrum Team answers three questions. Why is this sprint valuable? From that comes the sprint goal. What can be done this sprint? The Developers pick work from the list. How will the chosen work get done? They break it into pieces of usually a day or less.\n\nThe Developers decide how much they take on. The Product Owner says what matters most, not how much must go in.',
-        'The Daily Scrum is a 15-minute meeting for the Developers, every working day at the same time and place. They check progress toward the sprint goal and adjust their plan for the coming day.\n\nIt is not a status meeting for a manager. The three fixed questions “what did I do yesterday, what will I do today, what is in my way” were in older versions; since 2020 the team chooses the format.',
-        'The Sprint Review closes the work of the sprint. The team shows stakeholders what is done, and together they discuss what is now most valuable. It is a working session, not a slide presentation.\n\nThe Guide adds something important: the review is never a gate to releasing value. What is done may go into use earlier.',
-        'The Sprint Retrospective is the last event: the team looks at how it worked, what went well and what could be better, and picks the most important improvements. They may go straight onto the list for the next sprint.\n\nFor you: this is Scrum’s kaizen engine. A retrospective without one concrete action is like a kaizen board without an owner. Refinement, refining the list of work, is not an event, by the way; it happens continuously.',
+      parts: [
+        {
+          id: 'timeboxes',
+          title: 'Five events and timeboxes',
+          teach: [
+            'Scrum has five events: fixed moments to plan, inspect and adapt. The sprint itself is the first; it contains the other four.\n\nEach event has a timebox: a fixed maximum duration. For a one-month sprint the Guide gives: Sprint Planning at most 8 hours, Daily Scrum 15 minutes, Sprint Review at most 4 hours, Sprint Retrospective at most 3 hours. For shorter sprints they are “usually shorter”.',
+          ],
+          why: [
+            'A fixed maximum duration forces an event to stay with the core. Without a timebox meetings overrun and there is less time left to finish the work.',
+          ],
+          simpler: [
+            'Think of a board game with a sand timer for every turn. Players know they must make their move before the sand runs out. So no turn can last forever and the game keeps moving.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'planning',
+          title: 'Sprint Planning',
+          teach: [
+            'Sprint Planning opens the sprint. The whole Scrum Team answers three questions. Why is this sprint valuable? From that comes the sprint goal. What can be done this sprint? The Developers pick work from the list. How will the chosen work get done? They break it into pieces of usually a day or less.\n\nThe Developers decide how much they take on. The Product Owner says what matters most, not how much must go in.',
+          ],
+          why: [
+            'The three questions build on each other: the goal, then the choice, then the approach. The Developers do the work, so they know how much fits; the Product Owner knows the value and says what matters most.',
+          ],
+          simpler: [
+            'Think of packing a suitcase for a weekend. You work out the purpose of the trip, choose what has to go in and see how it fits. Only the person packing knows the space, so someone else cannot decide how much goes in.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'daily',
+          title: 'The Daily Scrum',
+          teach: [
+            'The Daily Scrum is a 15-minute meeting for the Developers, every working day at the same time and place. They check progress toward the sprint goal and adjust their plan for the coming day.\n\nIt is not a status meeting for a manager. The three fixed questions “what did I do yesterday, what will I do today, what is in my way” were in older versions; since 2020 the team chooses the format.',
+          ],
+          why: [
+            'A short meeting every day keeps the plan close to reality: a deviation shows up within a day. It is for the Developers themselves, so it is not an account to a manager.',
+          ],
+          simpler: [
+            'Think of the short handover on a hospital ward at the start of a shift. Nurses say briefly what is going on and what needs doing today. It is for the team itself to organise the day, not to report to the director.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'review',
+          title: 'The Sprint Review',
+          teach: [
+            'The Sprint Review closes the work of the sprint. The team shows stakeholders what is done, and together they discuss what is now most valuable. It is a working session, not a slide presentation.\n\nThe Guide adds something important: the review is never a gate to releasing value. What is done may go into use earlier.',
+          ],
+          why: [
+            'People react to something they can see and touch, not to a story. So the team shows working results, and stakeholders join in on what is worth most now.',
+          ],
+          simpler: [
+            'Think of the fitting at the tailor. You see the suit, feel where it pinches and say what has to change. A photo of the suit never gets the same reaction.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'retro',
+          title: 'The Retrospective, and an example',
+          teach: [
+            'The Sprint Retrospective is the last event: the team looks at how it worked, what went well and what could be better, and picks the most important improvements. They may go straight onto the list for the next sprint.\n\nFor you: this is Scrum’s kaizen engine. A retrospective without one concrete action is like a kaizen board without an owner. Refinement, refining the list of work, is not an event, by the way; it happens continuously.',
+          ],
+          why: [
+            'A team only improves when it pauses at how it works and picks a concrete change. An improvement that goes on the list for the next sprint is really done.',
+          ],
+          simpler: [
+            'Think of a baker who writes down at the end of the week what was wrong with the bread and adjusts the recipe. Only what is written down really goes into the oven next week. Good intentions without a note disappear.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'An MES team at a beverage producer works in 2-week sprints, 10 working days. The Guide gives timeboxes for a month and says they are usually shorter for shorter sprints. The team halves them, a common rule of thumb:\n\nMonday week 1: Sprint Planning, at most 4 hours instead of 8. Every working day at 9:00: Daily Scrum, 15 minutes at the board. Friday week 2: Sprint Review, at most 2 hours, with the shift leaders of the filling lines. Then the Sprint Retrospective, at most 1.5 hours.\n\nTime in Daily Scrums per sprint: 10 days × 15 minutes = 150 minutes, 2.5 hours per person.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'An MES team at a beverage producer works in 2-week sprints, 10 working days. The Guide gives timeboxes for a month and says they are usually shorter for shorter sprints. The team halves them, a common rule of thumb:\n\nMonday week 1: Sprint Planning, at most 4 hours instead of 8. Every working day at 9:00: Daily Scrum, 15 minutes at the board. Friday week 2: Sprint Review, at most 2 hours, with the shift leaders of the filling lines. Then the Sprint Retrospective, at most 1.5 hours.\n\nTime in Daily Scrums per sprint: 10 days × 15 minutes = 150 minutes, 2.5 hours per person.',
-      },
       said: 'What you hear in teams: “That stand-up always runs to forty-five minutes, because the manager wants an update from everyone.”',
       recall: [
         {
-          q: 'A sprint has 10 working days, with a 15-minute Daily Scrum every working day. How many minutes of Daily Scrum is that per person per sprint?',
-          number: 150,
+          q: 'A three-week sprint has 15 working days, with a 15-minute Daily Scrum every working day. How many minutes of Daily Scrum is that per person per sprint?',
+          number: 225,
           tolerance: 1,
           unit: 'minutes',
-          why: '10 × 15 = 150 minutes, or 2.5 hours per person per sprint.',
+          why: '15 × 15 = 225 minutes, almost four hours per person per sprint for a quarter of an hour a day.',
         },
         {
           q: 'What is the maximum length of Sprint Planning for a one-month sprint?',
-          options: ['1 hour', '4 hours', '8 hours', '2 days'],
+          options: [
+            '1 hour',
+            '4 hours',
+            '8 hours',
+            '2 days',
+          ],
           answer: '8 hours',
           why: 'The Guide gives at most 8 hours for a one-month sprint; usually less for shorter sprints.',
         },
         {
           q: 'What is the Sprint Review?',
-          options: ['An appraisal in which the manager reviews each Developer’s output for the sprint', 'A working session with stakeholders on what is done and what comes next', 'The approval gate that every change must pass before it may go live', 'A slide presentation on progress, percentages and budget'],
+          options: [
+            'An appraisal in which the manager reviews the Developers’ output for the sprint',
+            'A working session with stakeholders on what is done and what comes next',
+            'The approval gate that changes must pass before they may go live',
+            'A slide presentation on progress, percentages and budget',
+          ],
           answer: 'A working session with stakeholders on what is done and what comes next',
           why: 'By the Guide a working session, and explicitly not a gate to releasing value.',
         },
         {
           q: 'Who decides in Sprint Planning how much work goes into the sprint?',
-          options: ['The Product Owner', 'The manager', 'The Scrum Master', 'The Developers'],
+          options: [
+            'The Product Owner',
+            'The manager',
+            'The Scrum Master',
+            'The Developers',
+          ],
           answer: 'The Developers',
           why: 'The Product Owner says what matters most; the Developers choose how much they can finish.',
+        },
+        {
+          kind: 'all',
+          q: 'Which statements about the Sprint Retrospective are true? Select all that apply.',
+          options: [
+            'Refinement is the fifth event of Scrum',
+            'The Sprint Retrospective is the last event of the sprint',
+            'A retrospective does not have to produce a concrete improvement',
+            'The team picks the most important improvements',
+            'Improvements may go straight onto the list for the next sprint',
+            'The team looks back at how it worked: what went well and what could be better',
+          ],
+          answers: [
+            'The Sprint Retrospective is the last event of the sprint',
+            'The team picks the most important improvements',
+            'Improvements may go straight onto the list for the next sprint',
+            'The team looks back at how it worked: what went well and what could be better',
+          ],
+          why: 'The retrospective closes the sprint: the team looks back, picks improvements and puts them straight on the list. Refinement is not an event, and a retrospective without a concrete action is like a kaizen board without an owner.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Match each event to what happens.',
+          pairs: [
+            [
+              'Sprint Planning',
+              'The team picks work for the sprint and works out how to do it',
+            ],
+            [
+              'Daily Scrum',
+              'The Developers adjust their plan for the coming day',
+            ],
+            [
+              'Sprint Review',
+              'Stakeholders and team discuss what is done and what is worth most now',
+            ],
+            [
+              'Sprint Retrospective',
+              'The team picks improvements to its own way of working',
+            ],
+          ],
+          why: 'Each event has its own purpose: planning, adjusting daily, discussing the result and improving the way of working.',
         },
       ],
       situation: {
@@ -487,11 +1358,26 @@ export default {
       },
       sayIt: 'In 60 seconds, name the five Scrum events and the purpose of each, with the maximum for a one-month sprint and what is usual for two weeks.',
       terms: [
-        { term: 'Timebox', def: 'A fixed maximum duration for an event. When the time is up, the event stops.' },
-        { term: 'Sprint Planning', def: 'Opens the sprint: why is this sprint valuable, what can be done, and how will it get done. At most 8 hours for a one-month sprint.' },
-        { term: 'Daily Scrum', def: 'A daily 15-minute meeting in which the Developers adjust their plan toward the sprint goal.' },
-        { term: 'Sprint Review', def: 'Working session at the end of the sprint: the team shows what is done and decides with stakeholders what is now most valuable.' },
-        { term: 'Sprint Retrospective', def: 'The last event of the sprint: the team looks at how it worked and picks improvements. At most 3 hours for a one-month sprint.' },
+        {
+          term: 'Timebox',
+          def: 'A fixed maximum duration for an event. When the time is up, the event stops.',
+        },
+        {
+          term: 'Sprint Planning',
+          def: 'Opens the sprint: why is this sprint valuable, what can be done, and how will it get done. At most 8 hours for a one-month sprint.',
+        },
+        {
+          term: 'Daily Scrum',
+          def: 'A daily 15-minute meeting in which the Developers adjust their plan toward the sprint goal.',
+        },
+        {
+          term: 'Sprint Review',
+          def: 'Working session at the end of the sprint: the team shows what is done and decides with stakeholders what is now most valuable.',
+        },
+        {
+          term: 'Sprint Retrospective',
+          def: 'The last event of the sprint: the team looks at how it worked and picks improvements. At most 3 hours for a one-month sprint.',
+        },
       ],
     },
     {
@@ -500,50 +1386,180 @@ export default {
       title: 'The three artefacts and their commitments',
       pre: [
         {
-          q: 'A team has four features done and one “almost done, just testing left”. What may the team show at the Sprint Review according to the Scrum Guide?',
-          options: ['All five, with a clear disclaimer for the one still in testing', 'None, because the sprint did not deliver everything it planned', 'Only the four that meet the agreement on what done means', 'Whatever the manager finds most convincing for stakeholders'],
-          answer: 'Only the four that meet the agreement on what done means',
-          why: 'Work that does not meet the Definition of Done cannot be released or even presented at the review. It goes back to the Product Backlog.',
+          q: 'A Developer reports that a feature is “done”: the code is written. When does the work really count as done according to the Scrum Guide?',
+          options: [
+            'When the code is written and the Developer is happy with it',
+            'When the Product Owner has personally approved the feature',
+            'When it meets the Definition of Done the team has agreed',
+            'When the sprint is over, in whatever state it is',
+          ],
+          answer: 'When it meets the Definition of Done the team has agreed',
+          why: 'Done is what meets the shared Definition of Done. Only such work may be delivered.',
         },
       ],
-      teach: [
-        'Scrum has three artefacts: lists or results that make the work visible. Since 2020 each artefact has a commitment: a goal or agreement that says what you measure it against.\n\nThe Product Backlog is the ordered list of everything that could improve the product; the Product Owner decides the order. Its commitment is the Product Goal: the longer-term objective the team works toward, sprint after sprint.',
-        'The Sprint Backlog is the Developers’ plan for this sprint: the chosen work, plus how they will do it. It belongs to the Developers and changes during the sprint as they learn.\n\nIts commitment is the Sprint Goal: the single objective of this sprint. It gives focus and room. If a chosen item turns out too big, the scope can be renegotiated with the Product Owner, as long as the sprint goal stands.',
-        'The Increment is a concrete piece of working product that is done and adds to the Product Goal. Several increments can be created in one sprint, and they may go into use earlier.\n\nIts commitment is the Definition of Done: the shared agreement on when work is really done, for example tested, documented and installed on the test environment. Work that does not meet it cannot be released or shown at the review. It goes back to the Product Backlog.',
-        'For you as a Lean consultant: the Definition of Done is like a quality gate at the end of a line. What doesn’t pass the gate doesn’t count as output. Hiding half-done work is no longer possible.\n\nIf the Sprint Goal becomes obsolete, for example because the plant stops a project, only the Product Owner may cancel the sprint. That rarely happens.',
-        'Typical mistakes: a Product Backlog of 400 items nobody can oversee; a Sprint Backlog that is really the manager’s task list; a Definition of Done that only says “code written”, so testing slides to later.\n\nSharp questions: “What is the Product Goal, in one sentence?” “What is the goal of this sprint?” “May I see your Definition of Done, and is it actually used?”',
+      parts: [
+        {
+          id: 'productbacklog',
+          title: 'Product Backlog and Product Goal',
+          teach: [
+            'Scrum has three artefacts: lists or results that make the work visible. Since 2020 each artefact has a commitment: a goal or agreement that says what you measure it against.\n\nThe Product Backlog is the ordered list of everything that could improve the product; the Product Owner decides the order. Its commitment is the Product Goal: the longer-term objective the team works toward, sprint after sprint.',
+          ],
+          why: [
+            'A list alone says nothing about where you want to go. The Product Goal gives the list a direction, and the order shows what moves the product forward most right now.',
+          ],
+          simpler: [
+            'Think of a shopping list with a purpose attached: the meal for the weekend. Without a purpose you buy everything. With a purpose you can order the list and cross out what does not contribute.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'sprintbacklog',
+          title: 'Sprint Backlog and Sprint Goal',
+          teach: [
+            'The Sprint Backlog is the Developers’ plan for this sprint: the chosen work, plus how they will do it. It belongs to the Developers and changes during the sprint as they learn.\n\nIts commitment is the Sprint Goal: the single objective of this sprint. It gives focus and room. If a chosen item turns out too big, the scope can be renegotiated with the Product Owner, as long as the sprint goal stands.',
+          ],
+          why: [
+            'A goal gives direction and a plan gives the tasks. If a task does not fit, the plan changes while the goal stays; so the team keeps room without losing focus.',
+          ],
+          simpler: [
+            'Think of a flight to the south. The destination is fixed, but the pilot picks a different route along the way if there is a storm. The goal stays, the plan adapts.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'increment',
+          title: 'Increment and Definition of Done',
+          teach: [
+            'The Increment is a concrete piece of working product that is done and adds to the Product Goal. Several increments can be created in one sprint, and they may go into use earlier.\n\nIts commitment is the Definition of Done: the shared agreement on when work is really done, for example tested, documented and installed on the test environment. Work that does not meet it cannot be released or shown at the review. It goes back to the Product Backlog.',
+          ],
+          why: [
+            'Without a shared agreement on done, everyone says something different. If only work that meets it is shown and delivered, what is visible is really usable.',
+          ],
+          simpler: [
+            'Think of the baggage check at an airport. Only suitcases that pass go into the plane. A suitcase that has not been checked is not called “almost through”.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'cancel',
+          title: 'Quality gate and cancelling',
+          teach: [
+            'For you as a Lean consultant: the Definition of Done is like a quality gate at the end of a line. What doesn’t pass the gate doesn’t count as output. Hiding half-done work is no longer possible.\n\nIf the Sprint Goal becomes obsolete, for example because the plant stops a project, only the Product Owner may cancel the sprint. That rarely happens.',
+          ],
+          why: [
+            'The Sprint Goal is the reason for the sprint. If that reason becomes pointless, carrying on is waste, and only whoever guards the value can judge that: the Product Owner.',
+          ],
+          simpler: [
+            'Think of a fair to raise money for the school playground. If the playground is suddenly closed, the fair no longer makes sense. Only the organiser decides to call it off.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'mistakes',
+          title: 'Mistakes, questions and an example',
+          teach: [
+            'Typical mistakes: a Product Backlog of 400 items nobody can oversee; a Sprint Backlog that is really the manager’s task list; a Definition of Done that only says “code written”, so testing slides to later.\n\nSharp questions: “What is the Product Goal, in one sentence?” “What is the goal of this sprint?” “May I see your Definition of Done, and is it actually used?”',
+          ],
+          why: [
+            'A list nobody can oversee and a manager’s task list steer nothing. A goal in a sentence and a shared agreement on done quickly show whether the artefacts are really used.',
+          ],
+          simpler: [
+            'Think of a garage so full that you cannot find anything. If you ask what you need today, you know what belongs at the front. A heap nobody can get through is not stock but a problem.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A team is building an interface between the scales in a meat-processing plant and the MES. Product Goal: “Every batch gets the right weight in the MES automatically, without manual work.” Sprint Goal of sprint 4: “The scale on line 1 sends weights to the MES.”\n\nDefinition of Done: tested with real weighing data, checked by quality, installed on the acceptance environment (a copy of the real system for testing).\n\nEnd of sprint: 5 items chosen. 3 meet the Definition of Done. Item 4 is written but not checked by quality. Item 5 has not started.',
+            ask: 'What does the team show at the Sprint Review, what happens to items 4 and 5, and was the Sprint Goal met?',
+            reveal: 'Only the 3 items that meet the Definition of Done go into the review. Items 4 and 5 go back to the Product Backlog; the Product Owner decides where they come in the order. Whether the Sprint Goal was met depends on what the 3 items do: if the weights from line 1 already reach the MES, the goal is met, even though not all the chosen work made it. That is why a sprint goal is stronger than a list of tasks.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A team is building an interface between the scales in a meat-processing plant and the MES. Product Goal: “Every batch gets the right weight in the MES automatically, without manual work.” Sprint Goal of sprint 4: “The scale on line 1 sends weights to the MES.”\n\nDefinition of Done: tested with real weighing data, checked by quality, installed on the acceptance environment (a copy of the real system for testing).\n\nEnd of sprint: 5 items chosen. 3 meet the Definition of Done. Item 4 is written but not checked by quality. Item 5 has not started.',
-        ask: 'What does the team show at the Sprint Review, what happens to items 4 and 5, and was the Sprint Goal met?',
-        reveal: 'Only the 3 items that meet the Definition of Done go into the review. Items 4 and 5 go back to the Product Backlog; the Product Owner decides where they come in the order. Whether the Sprint Goal was met depends on what the 3 items do: if the weights from line 1 already reach the MES, the goal is met, even though not all the chosen work made it. That is why a sprint goal is stronger than a list of tasks.',
-      },
       said: 'What you hear at reviews: “This one is basically done too, just needs a quick test. Shall we show it anyway?”',
       recall: [
         {
           q: 'Which commitment belongs to the Product Backlog?',
-          options: ['The Sprint Goal', 'The Definition of Done', 'The Product Goal', 'The velocity'],
+          options: [
+            'The Sprint Goal',
+            'The Definition of Done',
+            'The Product Goal',
+            'The velocity',
+          ],
           answer: 'The Product Goal',
           why: 'Product Backlog and Product Goal; Sprint Backlog and Sprint Goal; Increment and Definition of Done.',
         },
         {
           q: 'Who owns the Sprint Backlog?',
-          options: ['The Developers', 'The Product Owner', 'The Scrum Master', 'The manager'],
+          options: [
+            'The Developers',
+            'The Product Owner',
+            'The Scrum Master',
+            'The manager',
+          ],
           answer: 'The Developers',
           why: 'It is their plan for the sprint. They change it as they learn.',
         },
         {
           q: 'What happens to work that does not meet the Definition of Done?',
-          options: ['It is shown anyway, with a disclaimer that testing is still running', 'It counts for half its points in the velocity of the sprint', 'It rolls into the next sprint automatically, at the top of the list', 'It is not shown and goes back to the Product Backlog'],
+          options: [
+            'It is shown anyway, with a disclaimer that testing is still running',
+            'It counts for half in the progress of the sprint',
+            'It rolls into the next sprint automatically, at the top of the list',
+            'It is not shown and goes back to the Product Backlog',
+          ],
           answer: 'It is not shown and goes back to the Product Backlog',
           why: 'It may not be released or shown at the review. That keeps half-done work visible as half-done, like a quality gate at the end of a line. The Product Owner decides where it comes in the order.',
         },
         {
           q: 'Who may cancel a sprint?',
-          options: ['The Scrum Master', 'Only the Product Owner', 'The Developers together', 'The IT manager'],
+          options: [
+            'The Scrum Master',
+            'Only the Product Owner',
+            'The Developers together',
+            'The IT manager',
+          ],
           answer: 'Only the Product Owner',
           why: 'The Guide gives that authority only to the Product Owner, and only when the Sprint Goal has become obsolete.',
+        },
+        {
+          kind: 'order',
+          q: 'Put the artefacts in the order work moves through them.',
+          items: [
+            'Product Backlog: the ordered list of everything that could improve the product',
+            'Sprint Backlog: the work chosen for this sprint',
+            'Increment: a concrete piece of working product that is done',
+          ],
+          why: 'Work starts on the Product Backlog, the Developers pick part of it for the Sprint Backlog, and what meets the Definition of Done becomes an Increment.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'all',
+          q: 'You look at the artefacts of a team. Which situations point to a weak artefact? Select all that apply.',
+          options: [
+            'The Sprint Goal says in one sentence what the sprint delivers',
+            'Nobody can oversee the Product Backlog of hundreds of items',
+            'The Product Owner decides the order of the Product Backlog',
+            'The Sprint Backlog is really a task list of the manager',
+            'The Definition of Done contains no testing',
+          ],
+          answers: [
+            'Nobody can oversee the Product Backlog of hundreds of items',
+            'The Sprint Backlog is really a task list of the manager',
+            'The Definition of Done contains no testing',
+          ],
+          why: 'A backlog nobody can oversee, a Sprint Backlog owned by the manager and a Definition of Done without testing are weak spots. A clear Sprint Goal and a Product Owner who decides the order belong there.',
         },
       ],
       situation: {
@@ -570,12 +1586,30 @@ export default {
       },
       sayIt: 'In 60 seconds, explain the three Scrum artefacts, each with its commitment.',
       terms: [
-        { term: 'Product Backlog', def: 'The ordered list of everything that could improve the product. The Product Owner decides the order.' },
-        { term: 'Product Goal', def: 'The longer-term objective for the product; the commitment of the Product Backlog.' },
-        { term: 'Sprint Backlog', def: 'The Developers’ plan for the sprint: the chosen work and how they will do it.' },
-        { term: 'Sprint Goal', def: 'The single objective of the sprint; the commitment of the Sprint Backlog. Gives focus and room.' },
-        { term: 'Increment', def: 'A concrete piece of working product that is done and adds to the Product Goal.' },
-        { term: 'Definition of Done', def: 'The shared agreement on when work is really done; the commitment of the Increment.' },
+        {
+          term: 'Product Backlog',
+          def: 'The ordered list of everything that could improve the product. The Product Owner decides the order.',
+        },
+        {
+          term: 'Product Goal',
+          def: 'The longer-term objective for the product; the commitment of the Product Backlog.',
+        },
+        {
+          term: 'Sprint Backlog',
+          def: 'The Developers’ plan for the sprint: the chosen work and how they will do it.',
+        },
+        {
+          term: 'Sprint Goal',
+          def: 'The single objective of the sprint; the commitment of the Sprint Backlog. Gives focus and room.',
+        },
+        {
+          term: 'Increment',
+          def: 'A concrete piece of working product that is done and adds to the Product Goal.',
+        },
+        {
+          term: 'Definition of Done',
+          def: 'The shared agreement on when work is really done; the commitment of the Increment.',
+        },
       ],
     },
     {
@@ -585,50 +1619,172 @@ export default {
       pre: [
         {
           q: 'Are user stories, story points or velocity in the 2020 Scrum Guide?',
-          options: ['Yes, all three are mandatory', 'Only story points', 'No, none of the three', 'Only user stories'],
+          options: [
+            'Yes, all three are mandatory',
+            'Only story points',
+            'No, none of the three',
+            'Only user stories',
+          ],
           answer: 'No, none of the three',
           why: 'The Guide only speaks of Product Backlog items. Stories and points are popular additions, not part of Scrum.',
         },
       ],
-      teach: [
-        'The 2020 Scrum Guide changed a few things you still meet in older teams. The separate “Development Team” went: there is one Scrum Team, to stop us-and-them thinking between the Product Owner and the builders.\n\nSelf-organising became self-managing: the team decides who does what, when and how. The Product Goal and the three commitments were added. And the Guide became less prescriptive: the three fixed Daily Scrum questions and the rule of thumb of 10% of capacity for refinement were dropped.',
-        'Many popular practices are not in the Guide: user stories, story points, velocity, burn-down charts. They can help, but anyone who says “Scrum requires it” is wrong.\n\nThe Guide calls burn-downs and similar charts useful, but says they do not replace empiricism: looking at what is actually done.',
-        'Known mistakes. The proxy Product Owner: someone without a mandate who has to check every decision with the real boss. That slows everything. The Scrum Master as secretary: takes minutes, books meetings, but does not tackle impediments.\n\nAnd the mini-waterfall: week 1 analysis, week 2 building, and testing slides into the next sprint. Then you have a waterfall in two-week boxes, with all its drawbacks.',
-        'ScrumBut is the name for “we do Scrum, but…”: but without a retrospective, but with three-month sprints, but without a Product Owner. The Guide says it itself: the framework is immutable as a whole; using only parts is possible, but the result is not Scrum.\n\nThat is not dogma for dogma’s sake. Each part you drop removes a piece of the feedback loop: no review, no customer reaction; no retrospective, no improvement.',
-        'What experts argue about: some experienced coaches think teams should outgrow the Guide after a few years; others see that “outgrowing” often means sliding back. There is little hard research on what Scrum delivers compared with other approaches.\n\nQuestions that work: “When did a retrospective last change anything?” “Can the Product Owner decide on their own?” “How much of last sprint’s work was really done?”',
+      parts: [
+        {
+          id: 'changes',
+          title: 'What changed in 2020',
+          teach: [
+            'The 2020 Scrum Guide changed a few things you still meet in older teams. The separate “Development Team” went: there is one Scrum Team, to stop us-and-them thinking between the Product Owner and the builders.\n\nSelf-organising became self-managing: the team decides who does what, when and how. The Product Goal and the three commitments were added. And the Guide became less prescriptive: the three fixed Daily Scrum questions and the rule of thumb of 10% of capacity for refinement were dropped.',
+            'Many popular practices are not in the Guide: user stories, story points, velocity, burn-down charts. They can help, but anyone who says “Scrum requires it” is wrong.\n\nThe Guide calls burn-downs and similar charts useful, but says they do not replace empiricism: looking at what is actually done.',
+          ],
+          why: [
+            'A framework that prescribes less lets teams choose how they work. What is not in the Guide is therefore a choice of the team and not a rule of Scrum.',
+            'Stories, points and velocity are aids that teams pick up themselves. Whoever calls them a rule confuses an aid with the framework.',
+          ],
+          simpler: [
+            'Think of the house rules of a sports club that are updated again and again. Old, detailed rules nobody followed disappear. The club steers on goals and lets the members decide how they train.',
+            'Think of a restaurant where a tie is not compulsory. Many guests wear a tie anyway because it looks smart. Whoever then says the restaurant demands it is wrong.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'faults',
+          title: 'Well-known mistakes',
+          teach: [
+            'Known mistakes. The proxy Product Owner: someone without a mandate who has to check every decision with the real boss. That slows everything. The Scrum Master as secretary: takes minutes, books meetings, but does not tackle impediments.\n\nAnd the mini-waterfall: week 1 analysis, week 2 building, and testing slides into the next sprint. Then you have a waterfall in two-week boxes, with all its drawbacks.',
+          ],
+          why: [
+            'Each deviation puts the work or the power in the wrong place: without a mandate every decision waits, a secretary solves nothing, and phases one after another put the risk at the end of the sprint again.',
+          ],
+          simpler: [
+            'Think of a counter where the clerk must walk to the boss for every question. The queue grows, because each decision takes as long as a walk. The customer gets nothing from a counter without authority.',
+          ],
+          ask: [
+            'r1',
+            'r2',
+          ],
+        },
+        {
+          id: 'scrumbut',
+          title: 'ScrumBut',
+          teach: [
+            'ScrumBut is the name for “we do Scrum, but…”: but without a retrospective, but with three-month sprints, but without a Product Owner. The Guide says it itself: the framework is immutable as a whole; using only parts is possible, but the result is not Scrum.\n\nThat is not dogma for dogma’s sake. Each part you drop removes a piece of the feedback loop: no review, no customer reaction; no retrospective, no improvement.',
+          ],
+          why: [
+            'Each part of Scrum closes a piece of the feedback loop: planning, building, showing, looking back. Remove a part and exactly that form of learning is missing, even if you still call it Scrum.',
+          ],
+          simpler: [
+            'Think of a bridge with a gap in the road deck. Nearly the whole bridge is still there, but you cannot cross it. In the same way Scrum without parts is no longer Scrum, because the part that learns is missing.',
+          ],
+          ask: [
+            'r4',
+          ],
+        },
+        {
+          id: 'scan',
+          title: 'Scanning a team',
+          teach: [
+            'What experts argue about: some experienced coaches think teams should outgrow the Guide after a few years; others see that “outgrowing” often means sliding back. There is little hard research on what Scrum delivers compared with other approaches; much of what you hear is experience, not proof.\n\nQuestions that work: “When did a retrospective last change anything?” “Can the Product Owner decide on their own?” “How much of last sprint’s work was really done?”',
+          ],
+          why: [
+            'Whoever scans a team wants to know whether the feedback loop really turns. Questions about what the retrospective changed, who decides and what was really done expose that quickly.',
+          ],
+          simpler: [
+            'Think of the periodic inspection of a car. The inspector does not look at the paint but at brakes and lights, because that is where the danger is. In the same way you look at what really works in a team, not at how tidy it looks.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'You do a short scan of the ERP team at a building-materials manufacturer. They have “done Scrum” for 6 months, but the board sees little progress. What you see:\n\n1. The Product Owner is a business analyst who takes every choice to the finance director; that takes 8 working days on average.\n2. Every sprint: week 1 analysis, week 2 building, testing in the next sprint.\n3. The retrospectives have produced the same points for 5 sprints: “test environment slow”, “requirements unclear”.\n4. The Scrum Master mostly books meetings.',
+            ask: 'Which two points do you tackle first, and why those?',
+            reveal: 'First point 1, the proxy Product Owner: waiting 8 working days for a decision, in a sprint of 10 working days, means almost every decision lands in the next sprint. Give the Product Owner a mandate within agreed limits, or make the finance director Product Owner for a few hours a week. Then point 3: a retrospective without action is a broken improvement loop. Have the Scrum Master escalate the slow test environment as an impediment above the team, with an owner and a date. Point 2 partly resolves once the test environment is faster.',
+          },
+          ask: [
+            'r3',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'You do a short scan of the ERP team at a building-materials manufacturer. They have “done Scrum” for 6 months, but the board sees little progress. What you see:\n\n1. The Product Owner is a business analyst who takes every choice to the finance director; that takes 8 working days on average.\n2. Every sprint: week 1 analysis, week 2 building, testing in the next sprint.\n3. The retrospectives have produced the same points for 5 sprints: “test environment slow”, “requirements unclear”.\n4. The Scrum Master mostly books meetings.',
-        ask: 'Which two points do you tackle first, and why those?',
-        reveal: 'First point 1, the proxy Product Owner: waiting 8 working days for a decision, in a sprint of 10 working days, means almost every decision lands in the next sprint. Give the Product Owner a mandate within agreed limits, or make the finance director Product Owner for a few hours a week. Then point 3: a retrospective without action is a broken improvement loop. Have the Scrum Master escalate the slow test environment as an impediment above the team, with an owner and a date. Point 2 partly resolves once the test environment is faster.',
-      },
       said: 'What you hear in teams: “We do Scrum, but without the retrospective. We don’t have time for that.”',
       recall: [
         {
           q: 'What did the 2020 Scrum Guide replace with “self-managing”?',
-          options: ['Self-organising', 'Hierarchical', 'Directed by the Product Owner', 'Project-based'],
+          options: [
+            'Self-organising',
+            'Hierarchical',
+            'Directed by the Product Owner',
+            'Project-based',
+          ],
           answer: 'Self-organising',
           why: 'Self-managing goes further: the team decides who does what, when and how.',
         },
         {
           q: 'What is a proxy Product Owner?',
-          options: ['A second Product Owner who stands in during holidays', 'Someone without a mandate who must check every decision', 'A Product Owner employed by the supplier instead of the client', 'A tool that orders the backlog automatically'],
+          options: [
+            'A second Product Owner who stands in during holidays',
+            'Someone without a mandate who must check every decision',
+            'A Product Owner employed by the supplier instead of the client',
+            'A tool that orders the backlog automatically',
+          ],
           answer: 'Someone without a mandate who must check every decision',
           why: 'Every decision then waits on someone else, and the team stands still or guesses.',
         },
         {
           q: 'A team analyses in week 1, builds in week 2 and tests in the next sprint. What is that called?',
-          options: ['Kanban', 'A hybrid approach', 'Refinement', 'A mini-waterfall'],
+          options: [
+            'Kanban',
+            'A hybrid approach',
+            'Refinement',
+            'A mini-waterfall',
+          ],
           answer: 'A mini-waterfall',
           why: 'The phases are still in sequence; only the boxes are smaller. Work is not done at the end of the sprint.',
         },
         {
-          q: 'A Product Owner waits 8 working days on average for each decision; the sprint has 10 working days. What share of the sprint is that, in percent?',
-          number: 80,
+          q: 'A Product Owner waits 3 working days on average for each decision; the sprint has 15 working days. What share of the sprint is that, in percent?',
+          number: 20,
           tolerance: 1,
           unit: '%',
-          why: '8 / 10 = 0.8 = 80%. A decision asked for at the start of the sprint only arrives in the last two days.',
+          why: '3 / 15 = 0.2 = 20%. A fifth of the sprint goes on waiting for decisions.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each omitted part to what is then missing.',
+          pairs: [
+            [
+              'No Sprint Review',
+              'The reaction of stakeholders to what is done',
+            ],
+            [
+              'No retrospective',
+              'Improvement of the team’s own way of working',
+            ],
+            [
+              'Sprints of three months',
+              'A short rhythm: the goal ages and problems stay hidden',
+            ],
+          ],
+          why: 'Without a review no customer reaction, without a retrospective no improvement, and a long sprint stretches the feedback loop.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'all',
+          q: 'You scan a team that says it does Scrum. Which questions help you see whether it really works? Select all that apply.',
+          options: [
+            'When did a retrospective last change something?',
+            'How many story points does the team make per sprint?',
+            'Can the Product Owner decide alone?',
+            'How much work from the previous sprint was really done?',
+            'Which tool do you use for the board?',
+          ],
+          answers: [
+            'When did a retrospective last change something?',
+            'Can the Product Owner decide alone?',
+            'How much work from the previous sprint was really done?',
+          ],
+          why: 'The good questions are about whether the feedback loop turns: what the retrospective changed, whether the Product Owner has a mandate and how much was really done. Points and tools say nothing about that.',
         },
       ],
       situation: {
@@ -655,10 +1811,22 @@ export default {
       },
       sayIt: 'In 60 seconds, name three signs that a team does Scrum without the return, and what you would ask for each.',
       terms: [
-        { term: 'Self-managing', def: 'The team decides who does what, when and how. Replaced “self-organising” in the 2020 Scrum Guide.' },
-        { term: 'Proxy Product Owner', def: 'Someone called Product Owner who has no mandate and must check every decision with someone else.' },
-        { term: 'Mini-waterfall', def: 'Analysis, building and testing in sequence within or across sprints, so work is not done at the end of a sprint.' },
-        { term: 'ScrumBut', def: '“We do Scrum, but…”: Scrum with parts left out, so pieces of the feedback loop disappear.' },
+        {
+          term: 'Self-managing',
+          def: 'The team decides who does what, when and how. Replaced “self-organising” in the 2020 Scrum Guide.',
+        },
+        {
+          term: 'Proxy Product Owner',
+          def: 'Someone called Product Owner who has no mandate and must check every decision with someone else.',
+        },
+        {
+          term: 'Mini-waterfall',
+          def: 'Analysis, building and testing in sequence within or across sprints, so work is not done at the end of a sprint.',
+        },
+        {
+          term: 'ScrumBut',
+          def: '“We do Scrum, but…”: Scrum with parts left out, so pieces of the feedback loop disappear.',
+        },
       ],
     },
     {
@@ -668,47 +1836,177 @@ export default {
       pre: [
         {
           q: 'Which description of work says the most about why it is needed?',
-          options: ['“Create a database table for downtime reasons with a code, description and line”', '“As shift leader I want the top 3 stop causes, so that handovers stay short”', '“Build screen 4 as described in chapter 3 of the requirements document”', '“Improve the downtime reporting so that it is better and faster than now”'],
+          options: [
+            '“Create a database table for downtime reasons with a code, description and line”',
+            '“As shift leader I want the top 3 stop causes, so that handovers stay short”',
+            '“Build screen 4 as described in chapter 3 of the requirements document”',
+            '“Improve the downtime reporting so that it is better and faster than now”',
+          ],
           answer: '“As shift leader I want the top 3 stop causes, so that handovers stay short”',
           why: 'It says who needs it, what they want and why. The last option has a “so that”, but “better and faster” is no reason anyone can check.',
         },
       ],
-      teach: [
-        'A user story is a short description of something a user wants, in their own words. The common template comes from the British company Connextra, around 2001: “As a [role] I want [something], so that [value].”\n\nFor example: “As an operator on line 3 I want to pick a cause in two taps when the line stops, so that the shift leader knows where the time went.” The “so that” is the most important part: it says why.',
-        'A story is not a specification. Ron Jeffries, one of the creators of Extreme Programming (an early agile method), described the three Cs in 2001.\n\nCard: the story fits on a card, as a reminder. Conversation: the details come from a conversation between users and builders. Confirmation: agreements on how you check that it works. So the card is a promise of a conversation, not a contract.',
-        'Those checking agreements are called acceptance criteria: concrete, testable conditions the story must meet to be accepted.\n\nFor the downtime story: “The pick list shows at most 8 causes.” “Picking works with work gloves on.” “The choice appears in the shift leader’s overview within 1 minute.” Without such criteria nobody knows when the story is done, and the argument only starts at delivery.',
-        'An epic is a big story that is too large for one sprint, such as “As a plant manager I want to see OEE (Overall Equipment Effectiveness: availability × performance × quality) per line.” You later cut an epic into smaller stories.\n\nStories and epics are kinds of Product Backlog items: the items on the ordered list of work. The Scrum Guide prescribes no format; user stories are a popular choice, not an obligation.',
-        'Typical mistakes: technical tasks dressed up as stories (“As a developer I want a database”); stories without a “so that”; and roles like “the user”, when an operator wants something very different from a planner.\n\nWhat experts argue about: some find the template schoolmasterly and just write a clear sentence with criteria. Fine, as long as who, what and why are in it. Ask of every story: “Who notices when this is done, and how?”',
+      parts: [
+        {
+          id: 'template',
+          title: 'The template',
+          teach: [
+            'A user story is a short description of something a user wants, in their own words. The common template is usually credited to the British company Connextra, around 2001: “As a [role] I want [something], so that [value].”\n\nFor example: “As an operator on line 3 I want to pick a cause in two taps when the line stops, so that the shift leader knows where the time went.” The “so that” is the most important part: it says why.',
+          ],
+          why: [
+            'A description from the user’s side says who needs something and why. Then the team can choose the solution itself, instead of building a prescribed technique.',
+          ],
+          simpler: [
+            'Think of a guest phoning reception: “I need a quiet room, because I have to present early tomorrow.” Reception now knows why and can find the best room. “Give me that room” says nothing about the purpose.',
+          ],
+          ask: [
+            'r0',
+            'c0',
+          ],
+        },
+        {
+          id: 'threecs',
+          title: 'The three Cs',
+          teach: [
+            'A story is not a specification. Ron Jeffries, one of the creators of Extreme Programming (an early agile method), described the three Cs in 2001.\n\nCard: the story fits on a card, as a reminder. Conversation: the details come from a conversation between users and builders. Confirmation: agreements on how you check that it works. So the card is a promise of a conversation, not a contract.',
+          ],
+          why: [
+            'A card is too small for all the details, and that is the point: the details come from the conversation, where questions and misunderstandings are settled on the spot. The agreement on checking shows later whether it is right.',
+          ],
+          simpler: [
+            'Think of the label on a moving box: “kitchen”. It says where the box belongs, not what is inside. What exactly is inside you ask the person who packed it, at the moment you unpack it.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'criteria',
+          title: 'Acceptance criteria',
+          teach: [
+            'Those checking agreements are called acceptance criteria: concrete, testable conditions the story must meet to be accepted.\n\nFor the downtime story: “The pick list shows at most 8 causes.” “Picking works with work gloves on.” “The choice appears in the shift leader’s overview within 1 minute.” Without such criteria nobody knows when the story is done, and the argument only starts at delivery.',
+          ],
+          why: [
+            'Without a check agreed up front nobody knows when a story is done, and the discussion only starts at delivery. A testable condition turns an opinion into a check.',
+          ],
+          simpler: [
+            'Think of a driving test. The examiner checks things that are known in advance, such as stopping at a red light and using the mirrors. You know beforehand what passing means, so there is no quarrel afterwards.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'epic',
+          title: 'Epics and backlog items',
+          teach: [
+            'An epic is a big story that is too large for one sprint, such as “As a plant manager I want to see OEE (Overall Equipment Effectiveness: availability × performance × quality) per line.” You later cut an epic into smaller stories.\n\nStories and epics are kinds of Product Backlog items: the items on the ordered list of work. The Scrum Guide prescribes no format; user stories are a popular choice, not an obligation.',
+          ],
+          why: [
+            'A big idea does not fit in one sprint and cannot be estimated or delivered. Cutting it creates pieces the team can pick up, while the big idea keeps the overview.',
+          ],
+          simpler: [
+            'Think of writing a book. The book is the big idea and cannot just be written in a rush. You write chapter by chapter, and each chapter you can plan and finish.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'mistakes',
+          title: 'Mistakes and an example',
+          teach: [
+            'Typical mistakes: technical tasks dressed up as stories (“As a developer I want a database”); stories without a “so that”; and roles like “the user”, when an operator wants something very different from a planner.\n\nWhat experts argue about: some find the template schoolmasterly and just write a clear sentence with criteria. Fine, as long as who, what and why are in it. Ask of every story: “Who notices when this is done, and how?”',
+          ],
+          why: [
+            'A task like “build a database” says nothing about who needs it. A role like “the user” hides that an operator and a planner want something quite different, so the story really touches nobody.',
+          ],
+          simpler: [
+            'Think of buying a present for the whole family without asking what they want. “For the family members” sounds sensible, but nobody is happy with it. You have to know who gets it and why.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'A planner at a steel-door manufacturer delivers a 30-page requirements document for a new planning screen. You help the Product Owner turn it into stories.\n\nFrom page 4: “The system must show the load on all machines.” Who needs that, and what for? After a 10-minute conversation with the planner it becomes: “As a planner I want to see the load on each welding robot for the next 5 working days, so that I can put rush orders on a robot with room.”\n\nAcceptance criteria: load in hours per day; red above 90% of available time; refreshes every 15 minutes. From the 30 pages come about 25 stories, and 6 pages turn out to deliver nothing to anyone.',
+          },
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A planner at a steel-door manufacturer delivers a 30-page requirements document for a new planning screen. You help the Product Owner turn it into stories.\n\nFrom page 4: “The system must show the load on all machines.” Who needs that, and what for? After a 10-minute conversation with the planner it becomes: “As a planner I want to see the load on each welding robot for the next 5 working days, so that I can put rush orders on a robot with room.”\n\nAcceptance criteria: load in hours per day; red above 90% of available time; refreshes every 15 minutes. From the 30 pages come about 25 stories, and 6 pages turn out to deliver nothing to anyone.',
-      },
       said: 'What you hear in teams: “That story is too vague. What exactly does the planner mean by ‘overview’?”',
       recall: [
         {
           q: 'What is the most important part of “As a [role] I want [something], so that [value]”?',
-          options: ['The role: who wants it', 'The “I want”: what gets built', 'The length: it must fit on one line', 'The “so that”: why it is needed'],
+          options: [
+            'The role: who wants it',
+            'The “I want”: what gets built',
+            'The length: it must fit on one line',
+            'The “so that”: why it is needed',
+          ],
           answer: 'The “so that”: why it is needed',
           why: 'The why helps the team choose between solutions and drop what doesn’t contribute.',
         },
         {
           q: 'What do Ron Jeffries’s three Cs stand for?',
-          options: ['Card, Conversation, Confirmation', 'Cost, Change, Control', 'Customer, Contract, Commitment', 'Code, Check, Close'],
+          options: [
+            'Card, Conversation, Confirmation',
+            'Cost, Change, Control',
+            'Customer, Contract, Commitment',
+            'Code, Check, Close',
+          ],
           answer: 'Card, Conversation, Confirmation',
           why: 'A card as a reminder, the details from a conversation, and agreements on how you check it works.',
         },
         {
           q: 'What are acceptance criteria?',
-          options: ['The customer’s signature under the contract for the story', 'The hours budget the team agreed for the story', 'Concrete, testable conditions a story must meet', 'The place of the story in the backlog order'],
+          options: [
+            'The customer’s signature under the contract for the story',
+            'The hours budget the team agreed for the story',
+            'Concrete, testable conditions a story must meet',
+            'The place of the story in the backlog order',
+          ],
           answer: 'Concrete, testable conditions a story must meet',
           why: 'They make clear when the story is done, before the team starts.',
         },
         {
           q: 'What is an epic?',
-          options: ['A story that is done and has been shown in the review', 'A story too big for one sprint, cut up later', 'A bug with the highest priority on the backlog', 'The name of the sprint goal for a release'],
+          options: [
+            'A story that is done and has been shown in the review',
+            'A story too big for one sprint, cut up later',
+            'A bug with the highest priority on the backlog',
+            'The name of the sprint goal for a release',
+          ],
           answer: 'A story too big for one sprint, cut up later',
           why: 'Epics keep the overview at headline level; the smaller stories are what the team actually picks up.',
+        },
+        {
+          kind: 'all',
+          q: 'Which examples are typical mistakes in user stories? Select all that apply.',
+          options: [
+            'A technical task in the guise of a story: “As a developer I want a database”',
+            'A story with a role, a wish and a reason',
+            'A story without “so that”',
+            'Acceptance criteria agreed in advance',
+            'The role “the user” for operators and planners together',
+          ],
+          answers: [
+            'A technical task in the guise of a story: “As a developer I want a database”',
+            'A story without “so that”',
+            'The role “the user” for operators and planners together',
+          ],
+          why: 'Typical mistakes: technical tasks in a story disguise, stories without a reason and a role that is too general. A complete story with criteria is good.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'order',
+          q: 'Put the parts of a user story in the order of the template.',
+          items: [
+            'As a [role]',
+            'I want [something]',
+            'so that [value]',
+          ],
+          why: 'The template starts with who needs it, then says what they want and ends with the reason.',
         },
       ],
       situation: {
@@ -735,10 +2033,22 @@ export default {
       },
       sayIt: 'Say out loud a user story with three acceptance criteria for an operator on a production line, and explain why the so-that part matters.',
       terms: [
-        { term: 'User story', def: 'A short description of what a user wants and why, often as: “As a [role] I want [something], so that [value].”' },
-        { term: 'Three Cs', def: 'Card, Conversation, Confirmation: a story is a reminder, details come from a conversation, and there are agreements on how you check.' },
-        { term: 'Acceptance criteria', def: 'Concrete, testable conditions a story must meet to be accepted.' },
-        { term: 'Epic', def: 'A story too big for one sprint that is later cut into smaller stories.' },
+        {
+          term: 'User story',
+          def: 'A short description of what a user wants and why, often as: “As a [role] I want [something], so that [value].”',
+        },
+        {
+          term: 'Three Cs',
+          def: 'Card, Conversation, Confirmation: a story is a reminder, details come from a conversation, and there are agreements on how you check.',
+        },
+        {
+          term: 'Acceptance criteria',
+          def: 'Concrete, testable conditions a story must meet to be accepted.',
+        },
+        {
+          term: 'Epic',
+          def: 'A story too big for one sprint that is later cut into smaller stories.',
+        },
       ],
     },
     {
@@ -747,48 +2057,178 @@ export default {
       title: 'Refinement: getting the backlog ready',
       pre: [
         {
-          q: 'A story is so big the team thinks it will take three sprints. What do you do in refinement?',
-          options: ['Leave it as is and give the team three sprints for it', 'Give it to the most experienced developer to finish alone', 'Split it into a database part, a logic part and a screen part', 'Cut it into smaller stories that each work on their own'],
+          q: 'A story is so big the team thinks it will take four sprints. What do you do in refinement?',
+          options: [
+            'Leave it and give the team four sprints for it',
+            'Give it to the most experienced developer to finish alone',
+            'Split it into a database part, a logic part and a screen part',
+            'Cut it into smaller stories that each work on their own',
+          ],
           answer: 'Cut it into smaller stories that each work on their own',
           why: 'By the Scrum Guide an item is ready for selection when the team can get it done within one sprint. So you cut big stories, but so that each piece works for the user: a database part alone gives nobody anything.',
         },
       ],
-      teach: [
-        'Refinement is the ongoing work of refining the Product Backlog: cutting items into smaller, more precise pieces, adding details and acceptance criteria, and sizing them. It is not a separate Scrum event; most teams plan a fixed slot for it, often an hour or two a week.\n\nThe Developers who will do the work do the sizing. The Product Owner explains what is needed and why.',
-        'A well-known checklist for a good story is INVEST, from Bill Wake in 2003. Independent: as separate as possible from other stories. Negotiable: details are open to discussion. Valuable: gives the user something. Estimable: the team can size it. Small: fits easily in a sprint. Testable: you can check that it works.\n\nIf a story fails on a letter, you know what to do in refinement.',
-        'The hardest part is story splitting: cutting a big story into smaller ones that each still deliver something working. Don’t cut horizontally into layers (database, logic, screen), because then no piece gives the user anything.\n\nCut vertically, like slices of cake: by step in the work process, by rule, by line or by product type. The simplest variant first, then the exceptions.',
-        'Many teams use a Definition of Ready: a checklist for when a story is ready to enter a sprint, such as “acceptance criteria known, dependencies sorted”. It is not in the Scrum Guide. Beware of it becoming a new gate where everything waits.\n\nOrdering is deciding the sequence of the backlog. The Product Owner does it on value, risk and dependencies: often first what delivers a lot or removes a lot of uncertainty.',
-        'For you as a Lean consultant: refinement resembles work preparation in maintenance. A job that goes to the floor without parts and drawings gets stuck; so does a story without criteria.\n\nTypical mistakes: refinement as a long meeting with the whole team about items for six months from now; or no refinement at all, so Sprint Planning takes hours. Ask: “Are the top items on the backlog ready for the next two sprints?”',
+      parts: [
+        {
+          id: 'what',
+          title: 'What refinement is',
+          teach: [
+            'Refinement is the ongoing work of refining the Product Backlog: cutting items into smaller, more precise pieces, adding details and acceptance criteria, and sizing them. It is not a separate Scrum event; most teams plan a fixed slot for it, often an hour or two a week.\n\nThe Developers who will do the work do the sizing. The Product Owner explains what is needed and why.',
+          ],
+          why: [
+            'An item that is too vague or too big holds up Sprint Planning. By refining the list continuously there is always ready work to choose from. The Developers size it, because they know what the work involves.',
+          ],
+          simpler: [
+            'Think of a hair salon where the appointment book is arranged in advance: who comes when and for which treatment. Without a clear book the staff stand finding out on the spot what everyone wants, and customers wait.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'invest',
+          title: 'INVEST',
+          teach: [
+            'A well-known checklist for a good story is INVEST, from Bill Wake in 2003. Independent: as separate as possible from other stories. Negotiable: details are open to discussion. Valuable: gives the user something. Estimable: the team can size it. Small: fits easily in a sprint. Testable: you can check that it works.\n\nIf a story fails on a letter, you know what to do in refinement.',
+          ],
+          why: [
+            'Each letter names a property that lets a story move smoothly through a sprint. If a story scores badly on a letter, that letter points straight to the repair.',
+          ],
+          simpler: [
+            'Think of the checklist for a guest room: clean bedding, a towel, a lamp by the bed. If something is missing, you know at once what still has to happen before the guest arrives.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'splitting',
+          title: 'Story splitting',
+          teach: [
+            'The hardest part is story splitting: cutting a big story into smaller ones that each still deliver something working. Don’t cut horizontally into layers (database, logic, screen), because then no piece gives the user anything.\n\nCut vertically, like slices of cake: by step in the work process, by rule, by line or by product type. The simplest variant first, then the exceptions.',
+          ],
+          why: [
+            'Cutting a story into layers only delivers something to the user at the end, so feedback stays away. A slice through all the layers already works and shows whether the approach is right, even if it is small.',
+          ],
+          simpler: [
+            'Think of a lasagne. Eating only the top layer is not a meal, but a corner through all the layers already tastes of the whole thing. In the same way each piece of a story must work through all the layers.',
+          ],
+          ask: [
+            'r1',
+            'c0',
+          ],
+        },
+        {
+          id: 'ready',
+          title: 'Definition of Ready and ordering',
+          teach: [
+            'Many teams use a Definition of Ready: a checklist for when a story is ready to enter a sprint, such as “acceptance criteria known, dependencies sorted”. It is not in the Scrum Guide. Beware of it becoming a new gate where everything waits.\n\nOrdering is deciding the sequence of the backlog. The Product Owner does it on value, risk and dependencies: often first what delivers a lot or removes a lot of uncertainty.',
+          ],
+          why: [
+            'A checklist up front stops a story getting stuck halfway, but a strict checklist becomes an obstacle itself. What delivers a lot or removes a lot of uncertainty goes to the front, because that is where most can be learned.',
+          ],
+          simpler: [
+            'Think of the entrance to a theme park: a ticket is enough to get in. If the entrance also demands all sorts of extra proof, a queue forms that can no longer be cleared.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'mistakes',
+          title: 'Pitfalls and an example',
+          teach: [
+            'For you as a Lean consultant: refinement resembles work preparation in maintenance. A job that goes to the floor without parts and drawings gets stuck; so does a story without criteria.\n\nTypical mistakes: refinement as a long meeting with the whole team about items for six months from now; or no refinement at all, so Sprint Planning takes hours. Ask: “Are the top items on the backlog ready for the next two sprints?”',
+          ],
+          why: [
+            'A job without parts and drawing gets stuck on the floor, and so does a story without criteria. Meeting too long about distant items wastes time, because what will be built in half a year changes in the meantime.',
+          ],
+          simpler: [
+            'Think of planning holidays. The booking for next week needs details, the trip later this year does not yet. Whoever sorts out everything for later now wastes effort, because prices and plans will still change.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a window-frame manufacturer the backlog says: “As a planner I want the system to spread all orders over the saws automatically, so that I don’t spend an hour a day puzzling.” The team estimates 3 sprints.\n\nIn refinement you cut vertically. Story 1: spread over 1 saw, standard profiles only. Story 2: over all 3 saws. Story 3: rush orders go first. Story 4: account for changeover time (the time to set a machine up for another profile).\n\nStory 1 fits in one sprint, and after 2 weeks the planner can already use it on one machine. The team learns straight away whether the spreading rules are right.',
+          },
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a window-frame manufacturer the backlog says: “As a planner I want the system to spread all orders over the saws automatically, so that I don’t spend an hour a day puzzling.” The team estimates 3 sprints.\n\nIn refinement you cut vertically. Story 1: spread over 1 saw, standard profiles only. Story 2: over all 3 saws. Story 3: rush orders go first. Story 4: account for changeover time (the time to set a machine up for another profile).\n\nStory 1 fits in one sprint, and after 2 weeks the planner can already use it on one machine. The team learns straight away whether the spreading rules are right.',
-      },
       said: 'What engineers say: “Cut it to one machine and standard profiles first. The exceptions come after.”',
       recall: [
         {
           q: 'What does the S in INVEST stand for?',
-          options: ['Small: fits easily in a sprint', 'Specific: clearly described', 'Simple: no technical risk', 'Sprint-ready: refined and estimated'],
+          options: [
+            'Small: fits easily in a sprint',
+            'Specific: clearly described',
+            'Simple: no technical risk',
+            'Sprint-ready: refined and estimated',
+          ],
           answer: 'Small: fits easily in a sprint',
           why: 'Independent, Negotiable, Valuable, Estimable, Small, Testable.',
         },
         {
           q: 'Which way of cutting delivers something working per piece?',
-          options: ['Horizontally: first the database, then the logic, then the screen', 'Vertically: by step, rule or variant, through all layers', 'Per developer, so everyone has their own piece to work on', 'Per week, so each piece fits exactly into the calendar'],
+          options: [
+            'Horizontally: first the database, then the logic, then the screen',
+            'Vertically: by step, rule or variant, through all layers',
+            'Per developer, so everyone has their own piece to work on',
+            'Per week, so each piece fits exactly into the calendar',
+          ],
           answer: 'Vertically: by step, rule or variant, through all layers',
           why: 'A user can already try each vertical slice. A database layer on its own gives nobody anything.',
         },
         {
           q: 'Is the Definition of Ready in the Scrum Guide?',
-          options: ['No, it is a common addition', 'Yes, as a fourth artefact', 'Yes, as the commitment of the Sprint Backlog', 'Yes, as part of the Daily Scrum'],
+          options: [
+            'No, it is a common addition',
+            'Yes, as a fourth artefact',
+            'Yes, as the commitment of the Sprint Backlog',
+            'Yes, as part of the Daily Scrum',
+          ],
           answer: 'No, it is a common addition',
           why: 'The Guide only says items are ready for selection when they can be done within one sprint. The checklist is a team agreement.',
         },
         {
           q: 'Who sizes backlog items according to the Scrum Guide?',
-          options: ['The Product Owner, who knows the value', 'The Scrum Master, who guards the process', 'The Developers who will do the work', 'The manager, who carries the budget'],
+          options: [
+            'The Product Owner, who knows the value',
+            'The Scrum Master, who guards the process',
+            'The Developers who will do the work',
+            'The manager, who carries the budget',
+          ],
           answer: 'The Developers who will do the work',
           why: 'They know best what the work involves. The Product Owner can help by explaining trade-offs.',
+        },
+        {
+          kind: 'all',
+          q: 'Which statements about refinement are true? Select all that apply.',
+          options: [
+            'Refinement is the sixth event of Scrum',
+            'Refinement happens continuously and is not a separate event',
+            'The Developers size the items',
+            'The Definition of Ready is mandatory under the Scrum Guide',
+            'Without refinement Sprint Planning can take hours',
+          ],
+          answers: [
+            'Refinement happens continuously and is not a separate event',
+            'The Developers size the items',
+            'Without refinement Sprint Planning can take hours',
+          ],
+          why: 'Refinement is ongoing work and not an event; the Developers size. Without refinement Sprint Planning takes a lot of time. The Definition of Ready is not in the Guide.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'order',
+          q: 'Put the steps of story splitting in the right order.',
+          items: [
+            'Cut a big story vertically, per step, rule, line or type',
+            'Take the simplest variant as the first story',
+            'Then pick up the exceptions as separate stories',
+          ],
+          why: 'You cut vertically so each piece delivers something working, start with the simplest variant and then pick up the exceptions.',
         },
       ],
       situation: {
@@ -815,11 +2255,26 @@ export default {
       },
       sayIt: 'Take a big request from a factory and cut it out loud into four vertical stories, simplest first.',
       terms: [
-        { term: 'Refinement', def: 'Ongoing refining of the Product Backlog: cutting, adding details and criteria, sizing.' },
-        { term: 'INVEST', def: 'Checklist for a good story: Independent, Negotiable, Valuable, Estimable, Small, Testable.' },
-        { term: 'Story splitting', def: 'Cutting a big story vertically into smaller ones that each deliver something working.' },
-        { term: 'Definition of Ready', def: 'A team agreement on when a story is ready to enter a sprint. Not in the Scrum Guide.' },
-        { term: 'Ordering', def: 'Deciding the sequence of the backlog on value, risk and dependencies. The Product Owner’s job.' },
+        {
+          term: 'Refinement',
+          def: 'Ongoing refining of the Product Backlog: cutting, adding details and criteria, sizing.',
+        },
+        {
+          term: 'INVEST',
+          def: 'Checklist for a good story: Independent, Negotiable, Valuable, Estimable, Small, Testable.',
+        },
+        {
+          term: 'Story splitting',
+          def: 'Cutting a big story vertically into smaller ones that each deliver something working.',
+        },
+        {
+          term: 'Definition of Ready',
+          def: 'A team agreement on when a story is ready to enter a sprint. Not in the Scrum Guide.',
+        },
+        {
+          term: 'Ordering',
+          def: 'Deciding the sequence of the backlog on value, risk and dependencies. The Product Owner’s job.',
+        },
       ],
     },
     {
@@ -829,50 +2284,179 @@ export default {
       pre: [
         {
           q: 'A team estimates stories in story points. What do the points measure?',
-          options: ['Hours of work per person, rounded up to whole days', 'The value of the story to the customer, in euros or points', 'Size relative to other stories, uncertainty included', 'The number of lines of code the story will roughly need'],
+          options: [
+            'Hours of work per person, rounded up to whole days',
+            'The value of the story to the customer, in euros or points',
+            'Size relative to other stories, uncertainty included',
+            'The number of lines of code the story will roughly need',
+          ],
           answer: 'Size relative to other stories, uncertainty included',
           why: 'Story points are relative: work, complexity and uncertainty together, compared with other stories. A 5 is roughly twice as big as a 2 or 3. They are deliberately not hours.',
         },
       ],
-      teach: [
-        'People are bad at absolute estimates (“how many hours?”) but reasonable at comparing (“is this bigger or smaller than that?”). Relative estimation uses that: you compare new work with work you know.\n\nStory points are a number for the relative size of a story: how much work, how complex and how uncertain together. A story of 8 is about four times as big as one of 2. Points are per team; team A’s 5 is not team B’s 5.',
-        'Teams usually pick from a modified Fibonacci sequence: 1, 2, 3, 5, 8, 13, 20, 40, 100. The gaps grow with the numbers, because with big work you can be less precise too. Hesitating between 8 and 13 means: it is big and uncertain, maybe cut it.\n\nPoints come from Extreme Programming: “ideal days” were renamed, because stakeholders didn’t understand why an ideal day took about three real days. Ron Jeffries wrote in 2019, half joking, that he may have invented them and is sorry now.',
-        'Planning poker is a way of estimating together, described by James Grenning in 2002. Everyone has cards with the sequence. The Product Owner reads out a story, everyone picks a card silently, and all turn them over at once.\n\nIf they are far apart, say 3 and 13, the highest and lowest explain why. That conversation is the value: one person sees a risk the other misses. Then another round.',
-        'Velocity is the number of points a team finishes per sprint, by the Definition of Done. Over several sprints it gives a range for how much work fits in the coming sprints.\n\nUse the spread, not one average. A team that does 18 to 30 points should not be planned at 30. Velocity only works when the points come from the same team and the way of estimating stays stable.',
-        'For you as a Lean consultant: velocity looks like output per shift, but it is not a productivity measure. As soon as a manager makes it a target, teams estimate more generously and velocity rises without more being done.\n\nWhat experts argue about: some prefer simply counting items, because that forecasts as well as points when items are small and roughly similar in size. Ask: “What do we use these points for, and who looks at them?”',
+      parts: [
+        {
+          id: 'relative',
+          title: 'Relative estimating',
+          teach: [
+            'People are bad at absolute estimates (“how many hours?”) but reasonable at comparing (“is this bigger or smaller than that?”). Relative estimation uses that: you compare new work with work you know.\n\nStory points are a number for the relative size of a story: how much work, how complex and how uncertain together. A story of 8 is about four times as big as one of 2. Points are per team; team A’s 5 is not team B’s 5.',
+          ],
+          why: [
+            'Comparing comes more naturally to us than absolute estimating, because you have an anchor. So points belong to the team that made them: a 5 only means something compared with that team’s other stories.',
+          ],
+          simpler: [
+            'Think of buying coats. You do not measure every coat, you say this coat is bigger than that coat. Comparing is quick and mostly right. But size M at a brand is not size M at another brand.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'fibonacci',
+          title: 'The Fibonacci sequence',
+          teach: [
+            'Teams usually pick from a modified Fibonacci sequence: 1, 2, 3, 5, 8, 13, 20, 40, 100. The gaps grow with the numbers, because with big work you can be less precise too. Hesitating between 8 and 13 means: it is big and uncertain, maybe cut it.\n\nPoints come from Extreme Programming: “ideal days” were renamed, because stakeholders didn’t understand why an ideal day took about three real days. Ron Jeffries wrote in 2019, half joking, that he may have invented them and is sorry now.',
+          ],
+          why: [
+            'A sequence with growing gaps prevents false precision: for big work the difference between 14 and 15 cannot be estimated. Doubt between two numbers points to work that is big and uncertain.',
+          ],
+          simpler: [
+            'Think of how you name a distance: “a short walk”, “a good bike ride”, “a long drive”. The further away, the coarser the steps. Being more exact would only give false certainty.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'poker',
+          title: 'Planning poker',
+          teach: [
+            'Planning poker is a way of estimating together, described by James Grenning in 2002. Everyone has cards with the sequence. The Product Owner reads out a story, everyone picks a card silently, and all turn them over at once.\n\nIf they are far apart, say 3 and 13, the highest and lowest explain why. That conversation is the value: one person sees a risk the other misses. Then another round.',
+          ],
+          why: [
+            'If everyone picks silently and reveals at once, nobody copies the others. A big difference shows that one person knows or sees something the other misses, and that conversation is what makes estimating worthwhile.',
+          ],
+          simpler: [
+            'Think of a jury at a talent show holding up scores at the same moment. Nobody can echo another. If a score is far off, those jury members explain what they heard.',
+          ],
+          ask: [
+            'r2',
+            'c0',
+          ],
+        },
+        {
+          id: 'velocity',
+          title: 'Velocity as a range',
+          teach: [
+            'Velocity is the number of points a team finishes per sprint, by the Definition of Done. Over several sprints it gives a range for how much work fits in the coming sprints.\n\nUse the spread, not one average. A team that does 18 to 30 points should not be planned at 30. Velocity only works when the points come from the same team and the way of estimating stays stable.',
+          ],
+          why: [
+            'Velocity is a measurement from this team’s past. As long as the work and the way of estimating stay the same, it says what fits in the coming sprints. An average hides the spread.',
+          ],
+          simpler: [
+            'Think of a courier who delivers parcels every day: plenty on a busy day, few on a quiet day. Whoever promises everything will be delivered tomorrow, based on the best day, often falls short.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'target',
+          title: 'Not a productivity measure',
+          teach: [
+            'For you as a Lean consultant: velocity looks like output per shift, but it is not a productivity measure. As soon as a manager makes it a target, teams estimate more generously and velocity rises without more being done.\n\nWhat experts argue about: some prefer simply counting items, because that forecasts as well as points when items are small and roughly similar in size. Ask: “What do we use these points for, and who looks at them?”',
+          ],
+          why: [
+            'As soon as velocity becomes a target, the measure beats the work: estimating gets looser and the number rises without more being done. Counting items works just as well if they are small and about the same size.',
+          ],
+          simpler: [
+            'Think of a step counter. Whoever is given a target number of steps starts shaking the counter instead of walking. The counter rises, the health does not.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A team at a tow-bar manufacturer is building a customer portal. Velocity over the last 6 two-week sprints: 21, 25, 18, 30, 24, 22 points. Total 140, average 140 / 6 = 23.3 points per sprint.\n\nFor the first version 120 points remain on the backlog. The sales director asks: “When will it be done?”\n\nA single number (120 / 23.3 = 5.1, so 6 sprints because you need whole sprints) suggests a certainty that isn’t there.',
+            ask: 'Work out a range using the fastest and slowest sprint. How many sprints, and how many weeks, will it be?',
+            reveal: 'Fastest sprint, 30 points: 120 / 30 = 4 sprints. Slowest, 18 points: 120 / 18 = 6.7, so 7 sprints. Range: 4 to 7 sprints, or 8 to 14 weeks. Most likely 6 sprints, 12 weeks. Add: this only holds if the backlog doesn’t grow, and backlogs almost always grow. Agree to update the range after every sprint.',
+          },
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A team at a tow-bar manufacturer is building a customer portal. Velocity over the last 6 two-week sprints: 21, 25, 18, 30, 24, 22 points. Total 140, average 140 / 6 = 23.3 points per sprint.\n\nFor the first version 120 points remain on the backlog. The sales director asks: “When will it be done?”\n\nA single number (120 / 23.3 = 5.1, so 6 sprints because you need whole sprints) suggests a certainty that isn’t there.',
-        ask: 'Work out a range using the fastest and slowest sprint. How many sprints, and how many weeks, will it be?',
-        reveal: 'Fastest sprint, 30 points: 120 / 30 = 4 sprints. Slowest, 18 points: 120 / 18 = 6.7, so 7 sprints. Range: 4 to 7 sprints, or 8 to 14 weeks. Most likely 6 sprints, 12 weeks. Add: this only holds if the backlog doesn’t grow, and backlogs almost always grow. Agree to update the range after every sprint.',
-      },
       said: 'What you hear from managers: “Team B does 40 points a sprint and team A only 25. What is team A doing wrong?”',
       recall: [
         {
-          q: 'Velocity over 6 sprints: 21, 25, 18, 30, 24, 22 points. What is the average velocity, in points per sprint?',
-          number: 23.3,
+          q: 'Velocity over 4 sprints: 12, 15, 9, 16 points. What is the average velocity, in points per sprint?',
+          number: 13,
           tolerance: 0.1,
           unit: 'points per sprint',
-          why: '21 + 25 + 18 + 30 + 24 + 22 = 140; 140 / 6 = 23.3.',
+          why: '12 + 15 + 9 + 16 = 52; 52 / 4 = 13 points per sprint.',
         },
         {
           q: 'Which number comes after 8 in the common modified Fibonacci sequence?',
-          options: ['13', '16', '20', '21'],
+          options: [
+            '13',
+            '16',
+            '20',
+            '21',
+          ],
           answer: '13',
           why: 'The deck is 1, 2, 3, 5, 8, 13, 20, 40, 100. 20 comes after 13; 21 is the next number of the true Fibonacci sequence, which planning decks round to 20.',
         },
         {
           q: 'In planning poker one person picks 3 and another 13. What happens?',
-          options: ['You take the average, 8, and move on', 'The Product Owner decides', 'The highest wins, to be safe', 'The two explain their reasons, then all estimate again'],
+          options: [
+            'You take the average, 8, and move on',
+            'The Product Owner decides',
+            'The highest wins, to be safe',
+            'The two explain their reasons, then all estimate again',
+          ],
           answer: 'The two explain their reasons, then all estimate again',
           why: 'The gap points to a risk or a misunderstanding. That conversation is the real value of estimating together.',
         },
         {
-          q: 'Why can’t you compare the velocity of two teams?',
-          options: ['Points are calibrated per team: one team’s 5 is not another’s', 'Velocity is confidential and may only be seen by the team itself', 'One team works longer hours, so the comparison is unfair', 'You can, as long as both teams have sprints of equal length'],
+          q: 'Why can’t you compare the story points of two teams?',
+          options: [
+            'Points are calibrated per team: one team’s 5 is not another’s',
+            'Story points are confidential and may only be seen by the team itself',
+            'One team works longer hours, so the comparison is unfair',
+            'You can, as long as both teams have sprints of equal length',
+          ],
           answer: 'Points are calibrated per team: one team’s 5 is not another’s',
           why: 'Each team calibrates its points on its own work. Comparing mostly leads to more generous estimates.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each situation to what is going on.',
+          pairs: [
+            [
+              'Velocity rises, but nothing more is done',
+              'A target on the measure makes teams estimate looser',
+            ],
+            [
+              'A team plans on its best sprint of 30 points, although sprints ran from 18 to 30',
+              'Use the spread of velocity, not a single number',
+            ],
+            [
+              'A team simply counts the finished items',
+              'That predicts just as well when the items are small and about the same size',
+            ],
+          ],
+          why: 'Velocity as a target becomes steering on the number. Velocity is a range, so plan on the spread, and counting items works just as well for small, equal items.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'order',
+          q: 'Put the steps of planning poker in the right order.',
+          items: [
+            'The Product Owner reads out a story',
+            'Everyone picks a card silently',
+            'Everyone turns their card over at once',
+            'The highest and the lowest explain why',
+            'Another round',
+          ],
+          why: 'Pick silently and then reveal at once, so nobody follows the others. With a big difference comes an explanation and a new round.',
         },
       ],
       situation: {
@@ -899,11 +2483,26 @@ export default {
       },
       sayIt: 'In 60 seconds, explain to a manager what story points are and why velocity is not a productivity measure.',
       terms: [
-        { term: 'Relative estimation', def: 'Estimating new work by comparing it with work you know, instead of in hours.' },
-        { term: 'Story points', def: 'A number for the relative size of a story: work, complexity and uncertainty together. Calibrated per team.' },
-        { term: 'Fibonacci sequence', def: 'For estimating usually 1, 2, 3, 5, 8, 13, 20, 40, 100: the gaps grow with the uncertainty.' },
-        { term: 'Planning poker', def: 'Estimating together with cards: everyone picks silently, all turn over at once, and on a gap explain and go again.' },
-        { term: 'Velocity', def: 'The number of points a team really finishes per sprint. Gives a range for planning, not a productivity measure.' },
+        {
+          term: 'Relative estimation',
+          def: 'Estimating new work by comparing it with work you know, instead of in hours.',
+        },
+        {
+          term: 'Story points',
+          def: 'A number for the relative size of a story: work, complexity and uncertainty together. Calibrated per team.',
+        },
+        {
+          term: 'Fibonacci sequence',
+          def: 'For estimating usually 1, 2, 3, 5, 8, 13, 20, 40, 100: the gaps grow with the uncertainty.',
+        },
+        {
+          term: 'Planning poker',
+          def: 'Estimating together with cards: everyone picks silently, all turn over at once, and on a gap explain and go again.',
+        },
+        {
+          term: 'Velocity',
+          def: 'The number of points a team really finishes per sprint. Gives a range for planning, not a productivity measure.',
+        },
       ],
     },
     {
@@ -913,51 +2512,190 @@ export default {
       title: 'Forecasting without false certainty',
       pre: [
         {
-          q: 'At the start of a project a team estimates 6 months. How accurate is such an early estimate according to the well-known cone of uncertainty model?',
-          options: ['Within a week either way, if the team is experienced', 'Plus or minus 10%, the usual margin in planning', 'Anywhere from a quarter to four times the estimate', 'Exact, as long as the scope does not change'],
-          answer: 'Anywhere from a quarter to four times the estimate',
-          why: 'McConnell, building on Boehm, gives a range of 0.25 to 4 times at the initial concept. It narrows as you learn more.',
+          q: 'A team estimates 6 months at the start of a project. After three months with working pieces the team knows far more. According to the cone of uncertainty, what happens to the range of that estimate?',
+          options: [
+            'It stays the same, because the first estimate is fixed',
+            'It gets wider, because the work turns out bigger than thought',
+            'It gets narrower, because uncertainty has been removed',
+            'It disappears, because the team is now certain',
+          ],
+          answer: 'It gets narrower, because uncertainty has been removed',
+          why: 'The cone narrows when you remove uncertainty, for example with working pieces. Letting time pass alone does not help.',
         },
       ],
-      teach: [
-        'The cone of uncertainty is a model from Barry Boehm in 1981, later worked out by Steve McConnell: the earlier in a project, the wider the range of an estimate. At the initial idea the work can come in anywhere between 0.25 and 4 times the estimate; those numbers are largely expert judgement, not hard measurement.\n\nThe cone only narrows if you really remove uncertainty, for example by delivering working pieces. Letting time pass on its own doesn’t help.',
-        'A probabilistic forecast gives not a date but a probability: “85% chance it is done before 1 March.” That is more honest than one date, and the sponsor can choose how much certainty he wants.\n\nThe basis is historical data, often the throughput: the number of items the team finishes per week. If the team does 4 to 8 items a week and 60 are open, that is 60 / 8 = 7.5 to 60 / 4 = 15 weeks.',
-        'A Monte Carlo simulation makes that more precise. The computer draws weeks at random from the real history thousands of times, for example 5, 7, 4, 6, and adds up until the 60 items are done. That produces thousands of possible end dates.\n\nFrom them you read: done after so many weeks in 50% of runs, after so many in 85%. Daniel Vacanti and Troy Magennis made this popular in agile teams. It only works if the way of working stays roughly the same.',
-        'NoEstimates is a movement that took off around 2012: stop spending time estimating each item, cut work small and forecast with the count of items. Critics say that for investment decisions you do need to know a size.\n\nA recurring problem is Goodhart’s law: when a measure becomes a target, it ceases to be a good measure. Make velocity or the number of points a target, and people serve the measure instead of the work.',
-        'For you: this ties in with what you know about estimating with ranges. The difference is that here you use the team’s own data instead of a feeling.\n\nQuestions that make you credible in a steering committee: “What data is this date based on?” “With what percentage of certainty?” “What happens to the date if the backlog grows by 20%?” “When do we update the forecast?”',
+      parts: [
+        {
+          id: 'cone',
+          title: 'The cone of uncertainty',
+          teach: [
+            'The cone of uncertainty is a model from Barry Boehm in 1981, later worked out by Steve McConnell: the earlier in a project, the wider the range of an estimate. At the initial idea the work can come in anywhere between 0.25 and 4 times the estimate; those numbers are largely expert judgement, not hard measurement.\n\nThe cone only narrows if you really remove uncertainty, for example by delivering working pieces. Letting time pass on its own doesn’t help.',
+          ],
+          why: [
+            'At the start you know the least: many choices and risks are still open. Every choice and every working piece removes uncertainty, and only then does the estimate become more accurate.',
+          ],
+          simpler: [
+            'Think of a photo that gets sharper as you turn the lens. At the start everything is vague, later you see the details. Waiting does not help: only turning the lens makes the picture sharper.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'probability',
+          title: 'A probability instead of a date',
+          teach: [
+            'A probabilistic forecast gives not a date but a probability: “85% chance it is done before 1 March.” That is more honest than one date, and the sponsor can choose how much certainty he wants.\n\nThe basis is historical data, often the throughput: the number of items the team finishes per week. If the team does 4 to 8 items a week and 60 are open, that is 60 / 8 = 7.5 to 60 / 4 = 15 weeks.',
+          ],
+          why: [
+            'One date pretends the future is fixed. A probability next to it lets the sponsor choose the risk that fits, and it rests on what the team really did: the throughput of earlier weeks.',
+          ],
+          simpler: [
+            'Think of a railway company that says: most trips are on time, some trips are delayed. Whoever must catch a plane takes an earlier train than whoever goes to a birthday party.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'montecarlo',
+          title: 'Monte Carlo',
+          teach: [
+            'A Monte Carlo simulation makes that more precise. The computer draws weeks at random from the real history thousands of times, for example 5, 7, 4, 6, and adds up until the 60 items are done. That produces thousands of possible end dates.\n\nFrom them you read: done after so many weeks in 50% of runs, after so many in 85%. Daniel Vacanti and Troy Magennis made this popular in agile teams. It only works if the way of working stays roughly the same.',
+          ],
+          why: [
+            'A single average hides that weeks differ. By drawing weeks from the real history thousands of times you see all combinations of good and bad weeks, and can read how often the work is done after a given time.',
+          ],
+          simpler: [
+            'Think of throwing dice. If you want to know how often you reach a certain total, you throw very often and count. The results together form a picture of what is likely.',
+          ],
+          film: true,
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'goodhart',
+          title: 'NoEstimates and Goodhart',
+          teach: [
+            'NoEstimates is a movement that took off around 2012: stop spending time estimating each item, cut work small and forecast with the count of items. Critics say that for investment decisions you do need to know a size.\n\nA recurring problem is Goodhart’s law: when a measure becomes a target, it ceases to be a good measure. Make velocity or the number of points a target, and people serve the measure instead of the work.',
+          ],
+          why: [
+            'Estimating costs time and is often rougher than counting finished items. But a measure that becomes a target changes behaviour: people steer on the number instead of on the work.',
+          ],
+          simpler: [
+            'Think of pupils who only study for the grade. If the grade is the goal, they memorise the test instead of understanding the subject. The grade rises, the understanding does not.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'steering',
+          title: 'Forecasting credibly',
+          teach: [
+            'For you: this ties in with what you know about estimating with ranges. The difference is that here you use the team’s own data instead of a feeling.\n\nQuestions that make you credible in a steering committee: “What data is this date based on?” “With what percentage of certainty?” “What happens to the date if the backlog grows by 20%?” “When do we update the forecast?”',
+          ],
+          why: [
+            'A date without a source raises questions you cannot answer. With the team’s own data and a percentage of certainty, the steering committee knows how firm the date is and can see what happens if the list grows.',
+          ],
+          simpler: [
+            'Think of the dentist, where the assistant says: usually you will be seen soon, but with an emergency it takes longer. That is more honest than naming a time without any reservation.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A team at a packaging-film manufacturer is replacing the old labelling system. The steering committee wants a go-live date. Still open: 48 items, all small, a few days of work each on average.\n\nThroughput over the last 10 weeks, in items finished per week: 3, 6, 5, 4, 7, 5, 6, 4, 5, 5. Total 50, average 5 per week.\n\nA Monte Carlo simulation with 10,000 runs gives: about 3 in 4 runs done within 10 weeks, 98% within 11 weeks, practically all within 12 weeks.',
+            ask: 'Which date do you advise the steering committee, and what do you say with it? First check whether the simulation result matches a quick sum of your own.',
+            reveal: 'Quick sum: 48 / 5 = 9.6, so about 10 weeks at an average week; that matches the simulation, where most runs finish in week 10. With the slowest week, 3 items: 48 / 3 = 16 weeks, but every week that slow is unlikely. Within 10 weeks is only about 75%, so for 85% certainty advise 11 weeks as the commitment. Ten weeks of history is little, so the real spread is probably wider. Add: this holds for 48 items; if the list grows, the date moves. We update the forecast every week, so you see a shift early.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A team at a packaging-film manufacturer is replacing the old labelling system. The steering committee wants a go-live date. Still open: 48 items, all small, a few days of work each on average.\n\nThroughput over the last 10 weeks, in items finished per week: 3, 6, 5, 4, 7, 5, 6, 4, 5, 5. Total 50, average 5 per week.\n\nA Monte Carlo simulation with 10,000 runs gives: about 3 in 4 runs done within 10 weeks, 98% within 11 weeks, practically all within 12 weeks.',
-        ask: 'Which date do you advise the steering committee, and what do you say with it? First check whether the simulation result matches a quick sum of your own.',
-        reveal: 'Quick sum: 48 / 5 = 9.6, so about 10 weeks at an average week; that matches the simulation, where most runs finish in week 10. With the slowest week, 3 items: 48 / 3 = 16 weeks, but every week that slow is unlikely. Within 10 weeks is only about 75%, so for 85% certainty advise 11 weeks as the commitment. Ten weeks of history is little, so the real spread is probably wider. Add: this holds for 48 items; if the list grows, the date moves. We update the forecast every week, so you see a shift early.',
-      },
       said: 'What you hear in steering committees: “I don’t want probabilities, I want a date.”',
       recall: [
         {
-          q: 'A team estimates 6 months at the initial idea. By the cone of uncertainty, what is the upper end of the range, in months?',
-          number: 24,
+          q: 'A team estimates 5 months at the initial idea. By the cone of uncertainty, what is the upper end of the range, in months?',
+          number: 20,
           tolerance: 0.5,
           unit: 'months',
-          why: '4 × 6 = 24 months. The lower end is 0.25 × 6 = 1.5 months: a factor of 16 between low and high.',
+          why: '4 × 5 = 20 months. The lower end is 0.25 × 5 = 1.25 months: a factor of 16 between low and high.',
         },
         {
           q: 'What is a probabilistic forecast?',
-          options: ['A forecast with a chance attached, such as 85% by 1 March', 'A date the team will certainly hit, because it is based on data', 'An estimate in story points, converted into days by the team', 'The Product Owner’s best guess, adjusted for holidays'],
+          options: [
+            'A forecast with a chance attached, such as 85% by 1 March',
+            'A date the team will certainly hit, because it is based on data',
+            'An estimate in story points, converted into days by the team',
+            'The Product Owner’s best guess, adjusted for holidays',
+          ],
           answer: 'A forecast with a chance attached, such as 85% by 1 March',
-          why: 'The sponsor sees the uncertainty and chooses how much certainty he needs.',
+          why: 'The sponsor sees the uncertainty and chooses how much certainty is needed.',
         },
         {
           q: 'What does Goodhart’s law say?',
-          options: ['Work expands to fill the time available', 'Adding people to a late software project makes it later', 'Anything that can go wrong, will go wrong', 'When a measure becomes a target, it ceases to be a good measure'],
+          options: [
+            'Work expands to fill the time available',
+            'Adding people to a late software project makes it later',
+            'Anything that can go wrong, will go wrong',
+            'When a measure becomes a target, it ceases to be a good measure',
+          ],
           answer: 'When a measure becomes a target, it ceases to be a good measure',
           why: 'People serve the measure, such as estimating more generously to push up velocity. The first option is Parkinson’s law, the second Brooks’s law, the third Murphy’s law.',
         },
         {
           q: 'Where do the numbers in a Monte Carlo simulation come from?',
-          options: ['The budget divided by weekly cost', 'Random weeks drawn from the team’s own history', 'The manager’s estimate plus a margin', 'A national average for comparable IT projects'],
+          options: [
+            'The budget divided by weekly cost',
+            'Random weeks drawn from the team’s own history',
+            'The manager’s estimate plus a margin',
+            'A national average for comparable IT projects',
+          ],
           answer: 'Random weeks drawn from the team’s own history',
           why: 'The simulation draws thousands of times from the team’s own throughput and adds up until the work is done.',
+        },
+        {
+          kind: 'all',
+          q: 'A steering committee wants a date from your team. Which questions make you credible? Select all that apply.',
+          options: [
+            'What data is this date based on?',
+            'With what percentage of certainty is this date given?',
+            'Can we not simply set the date a bit higher to be safe?',
+            'When do we update the forecast?',
+            'Which team member estimates slowest?',
+          ],
+          answers: [
+            'What data is this date based on?',
+            'With what percentage of certainty is this date given?',
+            'When do we update the forecast?',
+          ],
+          why: 'Credible means asking for the source, the certainty and the update. Padding a date without data or steering on people gives false certainty.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Match each term to what it means.',
+          pairs: [
+            [
+              'Cone of uncertainty',
+              'The earlier in a project, the wider the range of an estimate',
+            ],
+            [
+              'Probabilistic forecast',
+              'A probability instead of one date',
+            ],
+            [
+              'Monte Carlo simulation',
+              'Random weeks from the team’s own history, added up until the work is done',
+            ],
+            [
+              'NoEstimates',
+              'Cut work small and forecast with the count of items',
+            ],
+          ],
+          why: 'Each term has its own core: the cone narrows with learning, a probability is more honest than a date, the simulation draws from the team’s own history and NoEstimates counts items.',
         },
       ],
       situation: {
@@ -984,11 +2722,26 @@ export default {
       },
       sayIt: 'In 60 seconds, explain to a steering committee why you give a date with a probability, and how you calculate it.',
       terms: [
-        { term: 'Cone of uncertainty', def: 'Model by Boehm and McConnell: the earlier in a project, the wider the range of an estimate, at the initial idea 0.25 to 4 times.' },
-        { term: 'Probabilistic forecast', def: 'A forecast with a probability attached, such as an 85% chance of being done by a date, based on historical data.' },
-        { term: 'Monte Carlo simulation', def: 'The computer draws random weeks from the history thousands of times and adds up until the work is done, giving a distribution of end dates.' },
-        { term: 'NoEstimates', def: 'A movement that stops estimating per item: cut work small and forecast with the count of finished items.' },
-        { term: 'Goodhart’s law', def: 'When a measure becomes a target, it ceases to be a good measure.' },
+        {
+          term: 'Cone of uncertainty',
+          def: 'Model by Boehm and McConnell: the earlier in a project, the wider the range of an estimate, at the initial idea 0.25 to 4 times.',
+        },
+        {
+          term: 'Probabilistic forecast',
+          def: 'A forecast with a probability attached, such as an 85% chance of being done by a date, based on historical data.',
+        },
+        {
+          term: 'Monte Carlo simulation',
+          def: 'The computer draws random weeks from the history thousands of times and adds up until the work is done, giving a distribution of end dates.',
+        },
+        {
+          term: 'NoEstimates',
+          def: 'A movement that stops estimating per item: cut work small and forecast with the count of finished items.',
+        },
+        {
+          term: 'Goodhart’s law',
+          def: 'When a measure becomes a target, it ceases to be a good measure.',
+        },
       ],
     },
     {
@@ -998,48 +2751,190 @@ export default {
       title: 'Kanban: making the work visible',
       pre: [
         {
-          q: 'Kanban comes from the factory. What was it originally for?',
-          options: ['At Toyota: a card signalling to make more parts', 'Tracking the holiday days of workers per shift', 'Planning the launch dates of new car models', 'Marking parts that failed the quality inspection at Toyota'],
-          answer: 'At Toyota: a card signalling to make more parts',
-          why: 'Kanban roughly means “card” or “signboard”. At Toyota the use of parts pulled new production: pull.',
+          q: 'A factory makes a part only when the next step asks for it, not on a forecast. What is that principle called?',
+          options: [
+            'Push: a plan decides what gets made',
+            'Pull: consumption drives the production',
+            'Batch production: make as much as possible at once',
+            'Buffering: a large stock to be safe',
+          ],
+          answer: 'Pull: consumption drives the production',
+          why: 'With pull a step starts only when the next step asks for it. That prevents overproduction and is the basis of Kanban.',
         },
       ],
-      teach: [
-        'Kanban comes from Taiichi Ohno’s Toyota Production System: a card with a bin of parts. When the bin is empty, the card goes back and that is the signal to make more. So consumption pulls production, and there is no overproduction.\n\nIn knowledge work, such as IT and engineering, Kanban is a way of making the flow of work visible and steering it. David Anderson made it known from 2004; his book came out in 2010.',
-        'The 2020 Kanban Guide defines Kanban as a strategy for optimising the flow of value through a process using a visual, pull-based system.\n\nAt its heart is the Kanban board: a board with columns for the steps in the work, for example “to do”, “analysis”, “build”, “test”, “done”. Each work item, a piece of work such as a request or a fault, is a card that moves from left to right.',
-        'Kanban starts where you are. You draw the work as it really flows, not as it should on paper. There are no fixed roles or sprints; you can also use Kanban alongside Scrum.\n\nThe Definition of Workflow is the shared agreement about the board: what a work item is, when work starts and finishes, which steps there are, how you limit work in progress, which rules apply, and how long an item should usually take.',
-        'A card that can’t move on, because it waits for a supplier, a decision or a test environment, you mark as blocked, often with a red sticker. Blocked cards are the gold mine of the board: they show where the system stutters.\n\nFor you as a Lean consultant: this is a visual management board, and a blocked card is like an andon, the signal that a line has stopped.',
-        'An honest difference from Toyota: there a kanban card signals a standard part that is always the same. In knowledge work each item is different, and the work per item varies hugely. The card describes work, not stock.\n\nTypical mistake: a board full of cards with no limit on how much work runs at once. Then it is a to-do list on the wall, not yet a pull system. Ask: “When does work count as started here, and when as done?”',
+      parts: [
+        {
+          id: 'toyota',
+          title: 'From Toyota to knowledge work',
+          teach: [
+            'Kanban comes from Taiichi Ohno’s Toyota Production System: a card with a bin of parts. When the bin is empty, the card goes back and that is the signal to make more. So consumption pulls production, and there is no overproduction.\n\nIn knowledge work, such as IT and engineering, Kanban is a way of making the flow of work visible and steering it. David Anderson made it known from 2004; his book came out in 2010.',
+          ],
+          why: [
+            'An empty bin is a reliable signal that there is demand. That way only what was used gets replaced, and no stock piles up that nobody needs.',
+          ],
+          simpler: [
+            'Think of a spice jar in the kitchen with a note inside. When the jar is empty, the note goes to the shop with you and you buy more. You buy nothing on spec: only what has really run out gets replaced.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'board',
+          title: 'The kanban board',
+          teach: [
+            'The 2020 Kanban Guide defines Kanban as a strategy for optimising the flow of value through a process using a visual, pull-based system.\n\nAt its heart is the Kanban board: a board with columns for the steps in the work, for example “to do”, “analysis”, “build”, “test”, “done”. Each work item, a piece of work such as a request or a fault, is a card that moves from left to right.',
+          ],
+          why: [
+            'A card that slides from left to right shows at a glance where the work stands. That way the team talks about the flow of work instead of separate tasks.',
+          ],
+          simpler: [
+            'Think of the kitchen whiteboard with the weekly menu, with columns for shopping, cooking and clearing up. Whoever walks past sees straight away what still has to happen and what is done, without asking.',
+          ],
+          film: true,
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'workflow',
+          title: 'Start where you are',
+          teach: [
+            'Kanban starts where you are. You draw the work as it really flows, not as it should on paper. There are no fixed roles or sprints; you can also use Kanban alongside Scrum.\n\nThe Definition of Workflow is the shared agreement about the board: what a work item is, when work starts and finishes, which steps there are, how you limit work in progress, which rules apply, and how long an item should usually take.',
+          ],
+          why: [
+            'Without shared rules everyone reads the board differently: one person calls a card done at the drawing, another only at delivery. The agreements make the cards comparable.',
+          ],
+          simpler: [
+            'Think of a hiking map that shows how the path really runs, with a legend for what each sign means. Whoever reads the map knows where the path starts, where you can rest and where it ends.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'blocked',
+          title: 'Blocked cards',
+          teach: [
+            'A card that can’t move on, because it waits for a supplier, a decision or a test environment, you mark as blocked, often with a red sticker. Blocked cards are the gold mine of the board: they show where the system stutters.\n\nFor you as a Lean consultant: this is a visual management board, and a blocked card is like an andon, the signal that a line has stopped.',
+          ],
+          why: [
+            'A card that stands still is a symptom of a bottleneck in the system, not of a lazy colleague. Marking it red lets the team tackle the cause, such as a late supplier.',
+          ],
+          simpler: [
+            'Think of a traffic jam on the motorway that starts at a closed lane. Cars stand still, not because of the drivers, but because of the place where it jams. Follow the queue to its front and you see where the lane is closed.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'mistakes',
+          title: 'A pitfall and an example',
+          teach: [
+            'An honest difference from Toyota: there a kanban card signals a standard part that is always the same. In knowledge work each item is different, and the work per item varies hugely. The card describes work, not stock.\n\nTypical mistake: a board full of cards with no limit on how much work runs at once. Then it is a to-do list on the wall, not yet a pull system. Ask: “When does work count as started here, and when as done?”',
+          ],
+          why: [
+            'Without a limit on running work nothing pulls production and it piles up. The board is then only an overview, not a system that lets work flow.',
+          ],
+          simpler: [
+            'Think of a laundry basket that only gets fuller. A photo of the pile shows how much there is, but not when you wash. Only with an agreement, such as a full basket means washing, does the pile start moving.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'At a machine builder the engineering department has a whiteboard with 40 loose sticky notes. Nobody knows what is really in progress. You help the team build a Kanban board.\n\nColumns, as the work really flows: “requested”, “design”, “check” (a second engineer reviews), “waiting for customer”, “released” (the drawing goes to production).\n\nAfter an hour all 40 cards are up. 12 are in “design”, 9 in “waiting for customer”, 6 of them for more than 3 weeks. 4 cards are blocked by a missing customer specification. Agreement: started is when an engineer takes the card; done is when the drawing is released.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a machine builder the engineering department has a whiteboard with 40 loose sticky notes. Nobody knows what is really in progress. You help the team build a Kanban board.\n\nColumns, as the work really flows: “requested”, “design”, “check” (a second engineer reviews), “waiting for customer”, “released” (the drawing goes to production).\n\nAfter an hour all 40 cards are up. 12 are in “design”, 9 in “waiting for customer”, 6 of them for more than 3 weeks. 4 cards are blocked by a missing customer specification. Agreement: started is when an engineer takes the card; done is when the drawing is released.',
-      },
       said: 'What engineers say: “We already have that board, but nobody updates it. It’s there for the audit.”',
       recall: [
         {
           q: 'What was a kanban card at Toyota originally for?',
-          options: ['A quality label showing a part passed inspection', 'A work instruction describing how to assemble a part', 'A signal to make or replenish parts', 'A time card recording hours per operator'],
+          options: [
+            'A quality label showing a part passed inspection',
+            'A work instruction describing how to assemble a part',
+            'A signal to make or replenish parts',
+            'A time card recording hours per operator',
+          ],
           answer: 'A signal to make or replenish parts',
           why: 'Consumption pulls production. That is pull: make nothing before there is demand.',
         },
         {
           q: 'How does the Kanban Guide define Kanban?',
-          options: ['As a method with fixed roles, two-week sprints and a planning meeting', 'As a software package for managing tasks and tickets on screen', 'As a form of project planning with a Gantt chart and milestones', 'As a visual, pull-based strategy for optimising the flow of value'],
+          options: [
+            'As a method with fixed roles, two-week sprints and a planning meeting',
+            'As a software package for managing tasks and tickets on screen',
+            'As a form of project planning with a Gantt chart and milestones',
+            'As a visual, pull-based strategy for optimising the flow of value',
+          ],
           answer: 'As a visual, pull-based strategy for optimising the flow of value',
           why: 'Kanban has no fixed roles or sprints; it is about making flow visible and steering it.',
         },
         {
           q: 'What do you set down in the Definition of Workflow?',
-          options: ['The columns of the board and who is assigned to each card', 'What a work item is, start and finish, steps, limits and rules', 'The price and deadline of each work item', 'The names, roles and working hours of the team members'],
+          options: [
+            'The columns of the board and who is assigned to each card',
+            'What a work item is, start and finish, steps, limits and rules',
+            'The price and deadline of each work item',
+            'The names, roles and working hours of the team members',
+          ],
           answer: 'What a work item is, start and finish, steps, limits and rules',
           why: 'Without those agreements every card means something different to everyone. The Kanban Guide adds one more: how long an item should usually take.',
         },
         {
           q: 'Why are blocked cards valuable?',
-          options: ['They count as finished work for the week', 'They give the team a breather between jobs', 'They show where the system stutters', 'They make the board easier to read at a glance'],
+          options: [
+            'They count as finished work for the week',
+            'They give the team a breather between jobs',
+            'They show where the system stutters',
+            'They make the board easier to read at a glance',
+          ],
           answer: 'They show where the system stutters',
           why: 'Like an andon on the line: the problem becomes visible, so someone can solve it.',
+        },
+        {
+          kind: 'all',
+          q: 'Which signs show that a board is not yet a pull system? Select all that apply.',
+          options: [
+            'There is no limit on the work running at the same time',
+            'The cards slide from left to right',
+            'Nobody knows when work counts as started or finished',
+            'Blocked cards get a red sticker',
+          ],
+          answers: [
+            'There is no limit on the work running at the same time',
+            'Nobody knows when work counts as started or finished',
+          ],
+          why: 'Without a limit and without an agreement on start and finish the board is a task list on the wall. Left to right and red stickers belong on a good board.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Match each term to its description.',
+          pairs: [
+            [
+              'Kanban board',
+              'Columns with steps where cards slide from left to right',
+            ],
+            [
+              'Work item',
+              'A piece of work, such as a request or a fault',
+            ],
+            [
+              'Definition of Workflow',
+              'The shared agreement on how the board works',
+            ],
+            [
+              'Blocked',
+              'A card that cannot move on',
+            ],
+          ],
+          why: 'The board shows the steps, a work item is a card, the Definition of Workflow sets the rules and blocked is a card that stands still.',
         },
       ],
       situation: {
@@ -1066,11 +2961,26 @@ export default {
       },
       sayIt: 'In 60 seconds, explain where Kanban comes from and how a Kanban board works in an engineering department.',
       terms: [
-        { term: 'Kanban', def: 'A strategy for optimising the flow of value through a process using a visual, pull-based system. Originally the card at Toyota.' },
-        { term: 'Kanban board', def: 'A board with columns for the steps in the work, on which cards move from left to right.' },
-        { term: 'Work item', def: 'A piece of work on the board, such as a request, a drawing or a fault, usually one card.' },
-        { term: 'Definition of Workflow', def: 'The shared agreement about the board: work items, start and finish, steps, limits on work in progress, rules and the expected time per item.' },
-        { term: 'Blocked', def: 'A work item that can’t move on because of an outside cause, such as waiting on a decision or a supplier.' },
+        {
+          term: 'Kanban',
+          def: 'A strategy for optimising the flow of value through a process using a visual, pull-based system. Originally the card at Toyota.',
+        },
+        {
+          term: 'Kanban board',
+          def: 'A board with columns for the steps in the work, on which cards move from left to right.',
+        },
+        {
+          term: 'Work item',
+          def: 'A piece of work on the board, such as a request, a drawing or a fault, usually one card.',
+        },
+        {
+          term: 'Definition of Workflow',
+          def: 'The shared agreement about the board: work items, start and finish, steps, limits on work in progress, rules and the expected time per item.',
+        },
+        {
+          term: 'Blocked',
+          def: 'A work item that can’t move on because of an outside cause, such as waiting on a decision or a supplier.',
+        },
       ],
     },
     {
@@ -1080,49 +2990,188 @@ export default {
       title: 'WIP limits: start less, finish more',
       pre: [
         {
-          q: 'A team of 5 people has 15 things in progress at once. What usually happens if the team agrees to do at most 6 things at once?',
-          options: ['Less gets done, because people sit waiting for free columns', 'Nothing changes, because the total amount of work stays the same', 'Work gets done faster: less switching, more helping', 'The team gets bored and starts on side projects'],
+          q: 'A team of 6 people has 20 things in progress at once. What usually happens if the team agrees to do at most 8 things at once?',
+          options: [
+            'Less gets done, because people sit waiting for free columns',
+            'Nothing changes, because the total amount of work stays the same',
+            'Work gets done faster: less switching, more helping',
+            'The team gets bored and starts on side projects',
+          ],
           answer: 'Work gets done faster: less switching, more helping',
           why: 'Less at once means less waiting and switching. Each item goes through the system faster.',
         },
       ],
-      teach: [
-        'WIP stands for work in progress: work that has started but is not yet done. In the factory it is the same term. It costs money, hides problems and makes everything slower.\n\nA WIP limit is an agreed maximum number of work items at once in a column or in the whole system, for example “test: at most 2”. When the column is full, you may not start anything new. That is what makes the board a pull system.',
-        'Why it works: a person doing five things at once keeps switching between tasks. That context switching costs time to get back in. Gerald Weinberg gave in 1992 as a rule of thumb that someone loses about 20% of their time to switching for each extra project; that is an estimate from experience, not a measurement.\n\nMore important still: each item lies idle longer, because everyone is working on something else. Customers wait longer, even though everyone is busy.',
-        'What do you do when a column is full? Not pick something new, but look at what you can help finish further right on the board. That is called swarming: several people finishing one item together.\n\nA developer helps test; an engineer does the check for a colleague. It feels strange at first, because you are not doing “your own work”. But the team delivers more.',
-        'The starting number doesn’t have to be perfect. A common start is about the number of people in the step, or slightly fewer, and then adjust. Too loose and nothing changes; too tight and people wait.\n\nFor you as a Lean consultant: this is the same as a supermarket stock or a fixed buffer between two machines. The limit makes the bottleneck visible, because work piles up there.',
-        'Typical mistakes: limits that are stretched whenever it gets busy; limits per person instead of per step; and no agreement on what you do when a column is full.\n\nWhat experts argue about: some start with one limit on the whole system instead of per column, because that is simpler. Ask a team: “What do you do when you are finished and the next column is full?”',
+      parts: [
+        {
+          id: 'limit',
+          title: 'What a WIP limit is',
+          teach: [
+            'WIP stands for work in progress: work that has started but is not yet done. In the factory it is the same term. It costs money, hides problems and makes everything slower.\n\nA WIP limit is an agreed maximum number of work items at once in a column or in the whole system, for example “test: at most 2”. When the column is full, you may not start anything new. That is what makes the board a pull system.',
+          ],
+          why: [
+            'Work in progress is attention and money tied up without anyone getting anything from it. A maximum forces something to get done before something new begins.',
+          ],
+          simpler: [
+            'Think of your browser with very many tabs open. Each tab is partly read and demands attention, and you finish none of them properly. Close everything except what you are reading now, and you read those tabs through.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'switching',
+          title: 'Why it works',
+          teach: [
+            'Why it works: a person doing five things at once keeps switching between tasks. That context switching costs time to get back in. Gerald Weinberg gave in 1992 as a rule of thumb that someone loses about 20% of their time to switching for each extra project; that is an estimate from experience, not a measurement.\n\nMore important still: each item lies idle longer, because everyone is working on something else. Customers wait longer, even though everyone is busy.',
+          ],
+          why: [
+            'Every time you return to a task you have to restart: where was I, what was the plan. That restarting yields nothing, and meanwhile each item keeps lying still.',
+          ],
+          simpler: [
+            'Whoever reads several books at once has to page back in each book to know where the story was. Reading time is lost on that, and no book gets finished quickly.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'swarming',
+          title: 'Finishing together',
+          teach: [
+            'What do you do when a column is full? Not pick something new, but look at what you can help finish further right on the board. That is called swarming: several people finishing one item together.\n\nA developer helps test; an engineer does the check for a colleague. It feels strange at first, because you are not doing “your own work”. But the team delivers more.',
+          ],
+          why: [
+            'An item that is nearly done delivers value; a new item is still far from that. Finishing together clears the work from the step that is full.',
+          ],
+          simpler: [
+            'Think of a pit crew at a car race. If a tyre has to be changed, everyone stands around the car: someone lifts, another turns the nuts, and the car is soon off again. Nobody starts on something else.',
+          ],
+          film: true,
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'start',
+          title: 'The starting number and the bottleneck',
+          teach: [
+            'The starting number doesn’t have to be perfect. A common start is about the number of people in the step, or slightly fewer, and then adjust. Too loose and nothing changes; too tight and people wait.\n\nFor you as a Lean consultant: this is the same as a supermarket stock or a fixed buffer between two machines. The limit makes the bottleneck visible, because work piles up there.',
+          ],
+          why: [
+            'A limit that is too loose does not intervene, one that is too tight makes people wait. So you adjust to what you see: where work piles up, the bottleneck is.',
+          ],
+          simpler: [
+            'Think of a tray with cups. Put too many on and everything wobbles and spills. Too few and you walk back and forth more often. You adjust until the tray is stable and carries easily.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'mistakes',
+          title: 'Mistakes and an example',
+          teach: [
+            'Typical mistakes: limits that are stretched whenever it gets busy; limits per person instead of per step; and no agreement on what you do when a column is full.\n\nWhat experts argue about: some start with one limit on the whole system instead of per column, because that is simpler. Ask a team: “What do you do when you are finished and the next column is full?”',
+          ],
+          why: [
+            'A limit that bends at every busy moment restricts nothing any more. And a limit per person still lets work pile up between the steps.',
+          ],
+          simpler: [
+            'Think of a diet where you raise the allowed number of calories as soon as you feel hungry. Then the diet holds nothing back any more. Only when the limit stays put do you notice what you really need.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'An IT team of 5 at a dairy plant has 15 work items in progress: 3 per person. A request takes 6 weeks on average from start to done. The team agrees WIP limits: build at most 4, test at most 2.\n\nWeek 1: test is full with 2 items. A developer finishes building and wants to pick a new item, but that would put a fifth in build. Instead he helps with testing. One item goes to done the same day.\n\nAfter 6 weeks 6 items are in progress at once instead of 15, and a request takes about 2.5 weeks on average.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'An IT team of 5 at a dairy plant has 15 work items in progress: 3 per person. A request takes 6 weeks on average from start to done. The team agrees WIP limits: build at most 4, test at most 2.\n\nWeek 1: test is full with 2 items. A developer finishes building and wants to pick a new item, but that would put a fifth in build. Instead he helps with testing. One item goes to done the same day.\n\nAfter 6 weeks 6 items are in progress at once instead of 15, and a request takes about 2.5 weeks on average.',
-      },
       said: 'What you hear in teams: “If I’m not allowed to start anything new, I’ll just be sitting around waiting, won’t I?”',
       recall: [
         {
-          q: 'A team of 5 people has 15 work items in progress. How many is that on average per person?',
-          number: 3,
+          q: 'A team of 6 people has 30 work items in progress. How many is that on average per person?',
+          number: 5,
           tolerance: 0.05,
           unit: 'items per person',
-          why: '15 / 5 = 3 items per person, so a lot of switching and a lot of work lying idle.',
+          why: '30 / 6 = 5 items per person, so a lot of switching and a lot of work lying idle.',
         },
         {
           q: 'What is a WIP limit?',
-          options: ['An agreed maximum of items at once in a step', 'A cap on working hours per week', 'A deadline that each work item must meet', 'The number of people allowed in the team'],
+          options: [
+            'An agreed maximum of items at once in a step',
+            'A cap on working hours per week',
+            'A deadline that each work item must meet',
+            'The number of people allowed in the team',
+          ],
           answer: 'An agreed maximum of items at once in a step',
           why: 'When the step is full, you start nothing new. That makes the board a pull system. A limit can also be set on the whole system instead of per step.',
         },
         {
-          q: 'The test column is full and you have finished building. What do you do?',
-          options: ['Pick a new item from the backlog to keep busy', 'Raise the WIP limit for building by one', 'Wait at your desk until test pulls your item', 'Help with testing, so an item gets done'],
-          answer: 'Help with testing, so an item gets done',
+          q: 'The review column is full and you have finished designing. What do you do?',
+          options: [
+            'Pick a new item from the backlog to keep busy',
+            'Raise the WIP limit for design by one',
+            'Wait at your desk until review pulls your item',
+            'Help with review, so an item gets done',
+          ],
+          answer: 'Help with review, so an item gets done',
           why: 'Swarming: finishing together instead of starting something new. That way something gets done sooner.',
         },
         {
           q: 'Why does a WIP limit make the bottleneck visible?',
-          options: ['The manager pays more attention to the slow step', 'Work piles up before the step that can’t keep up', 'The bottleneck disappears as soon as the limit is in place', 'Everyone then works at the same speed'],
+          options: [
+            'The manager pays more attention to the slow step',
+            'Work piles up before the step that can’t keep up',
+            'The bottleneck disappears as soon as the limit is in place',
+            'Everyone then works at the same speed',
+          ],
           answer: 'Work piles up before the step that can’t keep up',
           why: 'Like stock in front of a slow machine: where the pile is, the problem is.',
+        },
+        {
+          kind: 'all',
+          q: 'Which habits undermine WIP limits? Select all that apply.',
+          options: [
+            'Stretching limits when it is busy',
+            'A limit the team chose itself per step',
+            'Limits per person instead of per step',
+            'Finishing before you start new work',
+            'No agreement for when a column is full',
+          ],
+          answers: [
+            'Stretching limits when it is busy',
+            'Limits per person instead of per step',
+            'No agreement for when a column is full',
+          ],
+          why: 'Stretching when busy, limits per person and no agreement for a full column undermine the system. A self-chosen limit per step and finishing before you start belong to it.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Match each term to its description.',
+          pairs: [
+            [
+              'WIP',
+              'Work that has started but is not finished',
+            ],
+            [
+              'WIP limit',
+              'An agreed maximum of items at once',
+            ],
+            [
+              'Context switching',
+              'The time it takes to get back into a task',
+            ],
+            [
+              'Swarming',
+              'Finishing an item with several people',
+            ],
+          ],
+          why: 'WIP is unfinished work, the limit is the maximum, context switching is the restart time on returning and swarming is finishing together.',
         },
       ],
       situation: {
@@ -1149,10 +3198,22 @@ export default {
       },
       sayIt: 'In 60 seconds, explain to a team lead why doing less at once delivers more, with an example from his department.',
       terms: [
-        { term: 'WIP', def: 'Work in progress: work that has started but is not yet done.' },
-        { term: 'WIP limit', def: 'An agreed maximum number of work items at once in a step or in the whole system.' },
-        { term: 'Context switching', def: 'Constantly switching between tasks; each switch costs time to get back in.' },
-        { term: 'Swarming', def: 'Several people finishing one work item together, instead of starting new work.' },
+        {
+          term: 'WIP',
+          def: 'Work in progress: work that has started but is not yet done.',
+        },
+        {
+          term: 'WIP limit',
+          def: 'An agreed maximum number of work items at once in a step or in the whole system.',
+        },
+        {
+          term: 'Context switching',
+          def: 'Constantly switching between tasks; each switch costs time to get back in.',
+        },
+        {
+          term: 'Swarming',
+          def: 'Several people finishing one work item together, instead of starting new work.',
+        },
       ],
     },
     {
@@ -1162,51 +3223,190 @@ export default {
       title: 'Cycle time, throughput and Little’s law',
       pre: [
         {
-          q: 'An IT team has on average 12 items in progress and finishes on average 3 a week. How long does an item take on average from start to done?',
-          options: ['3 weeks', '4 weeks', '12 weeks', '36 weeks'],
-          answer: '4 weeks',
-          why: 'Average time in the system = average work in progress / average output = 12 / 3 = 4 weeks. That is Little’s law.',
+          q: 'A team has many items in progress at once and finishes few a week. What do you expect for the time an item takes from start to done?',
+          options: [
+            'Long, because items wait in line behind each other',
+            'Short, because so many things are being worked on at once',
+            'The same as for a team with little in progress',
+            'There is no link between work in progress and time',
+          ],
+          answer: 'Long, because items wait in line behind each other',
+          why: 'The more work is in progress compared with what leaves per week, the longer each item stays in the system. That is Little’s law.',
         },
       ],
-      teach: [
-        'The Kanban Guide names four flow measures every Kanban system tracks at a minimum. WIP: the number of items started but not finished. Throughput: the number of items finished per unit of time, for example per week. Work item age: how long an unfinished item has been under way. Cycle time: the time from start to finish of a completed item.\n\nStart and finish are the points you agreed in the Definition of Workflow.',
-        'Watch out for a trap in the words. In Lean in the factory, cycle time usually means the time per unit at one station, for example 45 seconds per product on a machine.\n\nIn Kanban, cycle time means the whole time from start to finish of one item, which in the factory would rather be called throughput time. Many teams use lead time for the time from the customer’s request, including waiting before work starts. Agree in every conversation which definition you mean.',
-        'Little’s law, proved by John Little in 1961, connects the three measures: average cycle time = average WIP / average throughput.\n\nExample: 12 items in progress, 3 items a week done, so an item takes on average 12 / 3 = 4 weeks. You know the same law from the factory: work in progress divided by output gives the throughput time. It holds for averages over a period, not for a single item.',
-        'What the law shows: at equal throughput, halving the WIP halves the average cycle time. That is why WIP limits work.\n\nBut it has conditions. The system must be stable: what comes in also goes out on average, and the WIP is roughly the same at the start and end of the period. If the pile of work in progress grows, the sum no longer holds. Vacanti stresses: it is a relationship between averages after the fact, not a forecasting machine.',
-        'For you: this is where Lean and Kanban are most alike. Whether it is orders in a factory or requests in an IT team, less work in progress gives shorter throughput times.\n\nTypical mistake: reporting only the average cycle time. A few items that take months hide inside a tidy average. Look at the spread. Ask: “Where does the clock start and stop for you?”',
+      parts: [
+        {
+          id: 'measures',
+          title: 'The flow measures',
+          teach: [
+            'The Kanban Guide names four flow measures every Kanban system tracks at a minimum. WIP: the number of items started but not finished. Throughput: the number of items finished per unit of time, for example per week. Work item age: how long an unfinished item has been under way. Cycle time: the time from start to finish of a completed item.\n\nStart and finish are the points you agreed in the Definition of Workflow.',
+          ],
+          why: [
+            'WIP and throughput count items, work item age and cycle time measure time. Start and finish are the limits the team sets in the Definition of Workflow, the shared agreement about the board.',
+          ],
+          simpler: [
+            'Think of a swimming pool. How many people are in the water now, how many leave per hour, how long someone has been swimming and how long a visit lasted: those are separate things, and you can measure them all.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'words',
+          title: 'A pitfall in words',
+          teach: [
+            'Watch out for a trap in the words. In Lean in the factory, cycle time usually means the time per unit at one station, for example 45 seconds per product on a machine.\n\nIn Kanban, cycle time means the whole time from start to finish of one item, which in the factory would rather be called throughput time. Many teams use lead time for the time from the customer’s request, including waiting before work starts. Agree in every conversation which definition you mean.',
+          ],
+          why: [
+            'The same word can mean a short step or the whole journey. Whoever does not agree where the clock starts and stops compares figures that cannot be compared.',
+          ],
+          simpler: [
+            'Think of a relay race. The time of each separate runner is something different from the time of the whole team over the finish line. So always ask which time someone means.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'little',
+          title: 'Little’s law',
+          teach: [
+            'Little’s law, proved by John Little in 1961, connects the three measures: average cycle time = average WIP / average throughput.\n\nExample: 12 items in progress, 3 items a week done, so an item takes on average 12 / 3 = 4 weeks. You know the same law from the factory: work in progress divided by output gives the throughput time. It holds for averages over a period, not for a single item.',
+          ],
+          why: [
+            'How much stays inside, divided by what leaves per period, is the time it takes. It is a relation between averages and so says nothing about a single item.',
+          ],
+          simpler: [
+            'Think of a bathtub with an open drain. If there is a lot of water and it flows away slowly, emptying takes long. If there is little water or it drains quickly, it is fast. Water divided by drain decides the time.',
+          ],
+          film: true,
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'conditions',
+          title: 'Conditions of the law',
+          teach: [
+            'What the law shows: at equal throughput, halving the WIP halves the average cycle time. That is why WIP limits work.\n\nBut it has conditions. The system must be stable: what comes in also goes out on average, and the WIP is roughly the same at the start and end of the period. If the pile of work in progress grows, the sum no longer holds. Vacanti stresses: it is a relationship between averages after the fact, not a forecasting machine.',
+          ],
+          why: [
+            'The relation only holds if what comes in also goes out again. If the pile of work in progress grows, more goes in than out and the sum gives too rosy a picture.',
+          ],
+          simpler: [
+            'Think of a tunnel that cars drive through. If more cars keep driving in than come out, it fills up and the sum goes out of step. Only when as many go in as out can you estimate the time in the tunnel.',
+          ],
+          ask: [
+            'r3',
+          ],
+        },
+        {
+          id: 'mistakes',
+          title: 'Spread and an example',
+          teach: [
+            'For you: this is where Lean and Kanban are most alike. Whether it is orders in a factory or requests in an IT team, less work in progress gives shorter throughput times.\n\nTypical mistake: reporting only the average cycle time. A few items that take months hide inside a tidy average. Look at the spread. Ask: “Where does the clock start and stop for you?”',
+          ],
+          why: [
+            'An average says nothing about the outliers, and those are exactly what hurts customers. Lower the WIP and the cycle time drops, provided inflow and outflow keep matching.',
+          ],
+          simpler: [
+            'Whoever only says that seeds in the vegetable garden come up quickly on average does not see the spots that stay empty for long. So look at the seeds that take longest, not only at the average.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'The IT team of an office-furniture manufacturer measures over the last 8 weeks. On average 12 items in progress, about as many at the start as at the end. Throughput: on average 3 items a week. On average 3 a week also come in, so the system is stable.\n\nLittle’s law: average cycle time = 12 / 3 = 4 weeks. The measured cycle time of the completed items is 4.2 weeks: a reasonable match.\n\nThe plant manager finds 4 weeks too long for small requests.',
+            ask: 'The team lowers the WIP limit to 6 items and keeps finishing 3 a week. What does the average cycle time become, and which condition must you watch?',
+            reveal: 'Average cycle time = 6 / 3 = 2 weeks, half. Condition: throughput must really stay at 3 a week, and no work may run off the board on the quiet. Arrivals must fit too: if more than 3 a week come in, the queue in front of the board grows. That waiting time doesn’t show in the cycle time, but it does in the lead time the customer experiences. Measure again after 4 weeks.',
+          },
+          ask: [
+            'r4',
+            'c0',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'The IT team of an office-furniture manufacturer measures over the last 8 weeks. On average 12 items in progress, about as many at the start as at the end. Throughput: on average 3 items a week. On average 3 a week also come in, so the system is stable.\n\nLittle’s law: average cycle time = 12 / 3 = 4 weeks. The measured cycle time of the completed items is 4.2 weeks: a reasonable match.\n\nThe plant manager finds 4 weeks too long for small requests.',
-        ask: 'The team lowers the WIP limit to 6 items and keeps finishing 3 a week. What does the average cycle time become, and which condition must you watch?',
-        reveal: 'Average cycle time = 6 / 3 = 2 weeks, half. Condition: throughput must really stay at 3 a week, and no work may run off the board on the quiet. Arrivals must fit too: if more than 3 a week come in, the queue in front of the board grows. That waiting time doesn’t show in the cycle time, but it does in the lead time the customer experiences. Measure again after 4 weeks.',
-      },
       said: 'What you hear in teams: “Our average throughput time is fine, but that one customer has been waiting four months.”',
       recall: [
         {
-          q: 'A team has on average 20 items in progress and finishes on average 5 a week, in a stable system. What is the average cycle time, in weeks?',
-          number: 4,
+          q: 'A team has on average 30 items in progress and finishes on average 6 a week, in a stable system. What is the average cycle time, in weeks?',
+          number: 5,
           tolerance: 0.05,
           unit: 'weeks',
-          why: 'Little’s law: 20 / 5 = 4 weeks.',
+          why: 'Little’s law: 30 / 6 = 5 weeks.',
         },
         {
           q: 'What does cycle time mean in Kanban?',
-          options: ['The time per unit at one station on the line', 'The number of items finished per week', 'The time from the customer’s request to delivery', 'The time from start to finish of one item'],
+          options: [
+            'The time per unit at one station on the line',
+            'The number of items finished per week',
+            'The time from the customer’s request to delivery',
+            'The time from start to finish of one item',
+          ],
           answer: 'The time from start to finish of one item',
           why: 'The first option is Lean cycle time at a station, the third is lead time, which includes waiting before work starts. Agree the definition in every conversation.',
         },
         {
           q: 'What is work item age?',
-          options: ['How long a finished item took', 'How long an item stays in use after delivery', 'How long an unfinished item has been under way', 'How old the request was when work started'],
+          options: [
+            'How long a finished item took',
+            'How long an item stays in use after delivery',
+            'How long an unfinished item has been under way',
+            'How old the request was when work started',
+          ],
           answer: 'How long an unfinished item has been under way',
           why: 'The first option is cycle time, which you only know when something is done; age already shows which item is taking too long.',
         },
         {
           q: 'When does Little’s law not hold well?',
-          options: ['When WIP grows substantially over the period', 'When the team has fewer than five people', 'When the sprints are shorter than two weeks', 'When the items differ a lot in size from each other'],
+          options: [
+            'When WIP grows substantially over the period',
+            'When the team has fewer than five people',
+            'When the sprints are shorter than two weeks',
+            'When the items differ a lot in size from each other',
+          ],
           answer: 'When WIP grows substantially over the period',
           why: 'The law needs a stable system: what comes in goes out on average. If WIP grows, that condition is broken. Items of different sizes are fine: the law holds for averages.',
+        },
+        {
+          kind: 'all',
+          q: 'Which habits give a misleading picture of how fast work flows? Select all that apply.',
+          options: [
+            'Reporting just the average cycle time',
+            'Agreeing where the clock starts and stops',
+            'Calling the time per station cycle time in one report and the whole item in another',
+            'Looking at the spread of cycle times as well',
+            'Treating lead time and cycle time as the same thing',
+          ],
+          answers: [
+            'Reporting just the average cycle time',
+            'Calling the time per station cycle time in one report and the whole item in another',
+            'Treating lead time and cycle time as the same thing',
+          ],
+          why: 'An average hides the few items that take months, and mixing definitions compares figures that cannot be compared. Agreeing where the clock starts and stops and looking at the spread are the cure.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Match each flow measure to its description.',
+          pairs: [
+            [
+              'WIP',
+              'Items that have started but are not finished',
+            ],
+            [
+              'Throughput',
+              'Items finished per week',
+            ],
+            [
+              'Work item age',
+              'How long an unfinished item has been under way',
+            ],
+            [
+              'Cycle time',
+              'Time from start to finish of a finished item',
+            ],
+          ],
+          why: 'WIP and throughput count items; work item age and cycle time measure time, of unfinished and finished work respectively.',
         },
       ],
       situation: {
@@ -1233,11 +3433,26 @@ export default {
       },
       sayIt: 'In 60 seconds, explain Little’s law to an IT manager, with his own numbers, and the difference between Lean and Kanban cycle time.',
       terms: [
-        { term: 'Throughput', def: 'The number of work items finished per unit of time, for example per week.' },
-        { term: 'Cycle time', def: 'In Kanban: the time from start to finish of one completed item. In Lean in the factory often the time per unit at a station.' },
-        { term: 'Lead time', def: 'In many teams the time from the customer’s request to delivery, including waiting before work starts.' },
-        { term: 'Work item age', def: 'How long an unfinished item has been under way.' },
-        { term: 'Little’s law', def: 'Average cycle time = average WIP / average throughput, for a stable system over a period.' },
+        {
+          term: 'Throughput',
+          def: 'The number of work items finished per unit of time, for example per week.',
+        },
+        {
+          term: 'Cycle time',
+          def: 'In Kanban: the time from start to finish of one completed item. In Lean in the factory often the time per unit at a station.',
+        },
+        {
+          term: 'Lead time',
+          def: 'In many teams the time from the customer’s request to delivery, including waiting before work starts.',
+        },
+        {
+          term: 'Work item age',
+          def: 'How long an unfinished item has been under way.',
+        },
+        {
+          term: 'Little’s law',
+          def: 'Average cycle time = average WIP / average throughput, for a stable system over a period.',
+        },
       ],
     },
     {
@@ -1248,51 +3463,176 @@ export default {
       pre: [
         {
           q: 'A manager wants his PLC programmers 100% busy, so not a minute is lost. According to queueing theory, what happens to the waiting time for new work?',
-          options: ['It gets shorter, because nobody is ever idle', 'It rises sharply, faster the closer to 100%', 'It stays the same, since capacity is fully used', 'It drops to zero, because work starts right away'],
+          options: [
+            'It gets shorter, because nobody is ever idle',
+            'It rises sharply, faster the closer to 100%',
+            'It stays the same, since capacity is fully used',
+            'It drops to zero, because work starts right away',
+          ],
           answer: 'It rises sharply, faster the closer to 100%',
           why: 'With variation in arrivals and work, waiting time grows faster and faster as utilisation approaches 100%.',
         },
       ],
-      teach: [
-        'A service level expectation (SLE) is, by the Kanban Guide, an expectation of how long an item takes, with a probability attached: for example “85% of items are done within 8 days”.\n\nYou take it from your own data with a percentile: the value below which a given share of the measurements falls. The 85th percentile of cycle times is the time within which 85% of items were done. That tells a customer more than an average.',
-        'With the SLE you steer daily on work item age, the age of items still under way. When an item nears the limit, say 7 of the 8 days, you discuss it now, not when it is already late.\n\nThat is an early signal, similar to a control chart: you step in before the product falls outside specification.',
-        'A cumulative flow diagram shows per day how many items are in each step, stacked as coloured bands. If a band gets thicker, work is piling up there: that is your bottleneck. If the lines for arrivals and done drift apart, work in progress is growing.\n\nThat touches on conservation of flow: what starts must on average also finish. It is a condition for using Little’s law.',
-        'Utilisation is the share of available time that people or machines are busy. In the simplest queueing model, waiting time grows with utilisation / (1 − utilisation): at 80% that is 4, at 90% 9, at 95% 19.\n\nThe exact numbers only hold for that model, but the shape holds widely: Donald Reinertsen showed that product development at high utilisation gets stuck in queues. A team at 100% has no room for the unexpected.',
-        'For you as a Lean consultant: you know this as the reason for buffers and heijunka, level scheduling. The difference is that variation in knowledge work is much bigger than on a line.\n\nWhat experts argue about: some say you must plan well below 100%, others that you should rather reduce variation by making work smaller. Questions that make you credible: “What is our SLE, and how many items are now past half of it?” “Which band on the diagram is growing?”',
+      parts: [
+        {
+          id: 'sle',
+          title: 'The service level expectation',
+          teach: [
+            'A service level expectation (SLE) is, by the Kanban Guide, an expectation of how long an item takes, with a probability attached: for example “85% of items are done within 8 days”.\n\nYou take it from your own data with a percentile: the value below which a given share of the measurements falls. The 85th percentile of cycle times is the time within which 85% of items were done. That tells a customer more than an average.',
+          ],
+          why: [
+            'A time with a probability is more honest than a promise without reservation, because your data shows that outliers exist. The customer can choose how much risk fits.',
+          ],
+          simpler: [
+            'Think of a library that says: usually your reserved book is ready soon, and in nearly all cases within the time posted at the desk. You know what to expect and how sure that is.',
+          ],
+          ask: [
+            'r1',
+          ],
+        },
+        {
+          id: 'age',
+          title: 'Steering on work item age',
+          teach: [
+            'With the SLE you steer daily on work item age, the age of items still under way. When an item nears the limit, say 7 of the 8 days, you discuss it now, not when it is already late.\n\nThat is an early signal, similar to a control chart: you step in before the product falls outside specification.',
+          ],
+          why: [
+            'Only when an item is done do you know its cycle time, and then it is too late to steer. The age of unfinished work already shows what is entering the danger zone.',
+          ],
+          simpler: [
+            'Think of a fruit bowl where you look every day at the fruit that has been lying longest. If you see a pear is nearly too ripe, you eat it today and throw nothing away. Waiting until it is spoiled helps nobody.',
+          ],
+          film: true,
+          ask: [
+            'r3',
+            'c0',
+          ],
+        },
+        {
+          id: 'cfd',
+          title: 'The cumulative flow diagram',
+          teach: [
+            'A cumulative flow diagram shows per day how many items are in each step, stacked as coloured bands. If a band gets thicker, work is piling up there: that is your bottleneck. If the lines for arrivals and done drift apart, work in progress is growing.\n\nThat touches on conservation of flow: what starts must on average also finish. It is a condition for using Little’s law.',
+          ],
+          why: [
+            'Each band is a step, and its thickness is the number of items there. Getting thicker means more goes in than out, so that is where the flow stalls.',
+          ],
+          simpler: [
+            'Think of a lock in a canal where boats wait their turn. If you take a photo of the queue every day, you see the queue in front of the lock grow. That growing queue shows where it stalls.',
+          ],
+          ask: [
+            'r2',
+          ],
+        },
+        {
+          id: 'util',
+          title: 'Utilisation and waiting time',
+          teach: [
+            'Utilisation is the share of available time that people or machines are busy. In the simplest queueing model, waiting time grows with utilisation / (1 − utilisation): at 80% that is 4, at 90% 9, at 95% 19.\n\nThe exact numbers only hold for that model, but the shape holds widely: Donald Reinertsen showed that product development at high utilisation gets stuck in queues. A team at 100% has no room for the unexpected.',
+          ],
+          why: [
+            'With little room nothing absorbs the swings: a queue that grows for a moment does not shrink again. So the waiting time does not rise in a straight line but faster and faster.',
+          ],
+          simpler: [
+            'Think of a helpline where every agent is almost always on a call. A long call is enough for the waiting line to grow, and with so little spare time it takes long to shrink again. With some quiet minutes in between, the line is gone quickly.',
+          ],
+          ask: [
+            'r0',
+          ],
+        },
+        {
+          id: 'mistakes',
+          title: 'Steering credibly',
+          teach: [
+            'For you as a Lean consultant: you know this as the reason for buffers and heijunka, level scheduling. The difference is that variation in knowledge work is much bigger than on a line.\n\nWhat experts argue about: some say you must plan well below 100%, others that you should rather reduce variation by making work smaller. Questions that make you credible: “What is our SLE, and how many items are now past half of it?” “Which band on the diagram is growing?”',
+          ],
+          why: [
+            'Buffers and even planning (heijunka) absorb swings, but knowledge work swings more. So you ask about the SLE and the growing band, instead of about utilisation.',
+          ],
+          simpler: [
+            'Think of a fire station. The engines often stand idle, and that is the point: on a call they must leave at once. A station that is always fully occupied arrives late at the next alarm.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A machine-software team at a maker of sorting machines looks at the cycle times of the last 20 completed items, in working days, from short to long: 2, 3, 3, 4, 4, 5, 5, 5, 6, 6, 7, 7, 8, 8, 9, 10, 11, 14, 18, 25.\n\nThe average is 160 / 20 = 8 days. But the customer wants to know what he can count on.\n\nOne item has now been in “testing on the machine” for 9 working days.',
+            ask: 'What is the 85th percentile of these 20 cycle times, which SLE do you agree, and what do you do with the 9-day item?',
+            reveal: '85% of 20 is 17: the 17th item in the sorted row is 11 days. SLE: “85% of items are done within 11 working days.” The 9-day item is nearing that limit; discuss it today at the team meeting: what is holding it up, can someone help? Look at the tail too: 14, 18 and 25 days. See what those items had in common, for example waiting for a machine to test on. That is often the real improvement.',
+          },
+          ask: [
+            'r4',
+          ],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A machine-software team at a maker of sorting machines looks at the cycle times of the last 20 completed items, in working days, from short to long: 2, 3, 3, 4, 4, 5, 5, 5, 6, 6, 7, 7, 8, 8, 9, 10, 11, 14, 18, 25.\n\nThe average is 160 / 20 = 8 days. But the customer wants to know what he can count on.\n\nOne item has now been in “testing on the machine” for 9 working days.',
-        ask: 'What is the 85th percentile of these 20 cycle times, which SLE do you agree, and what do you do with the 9-day item?',
-        reveal: '85% of 20 is 17: the 17th item in the sorted row is 11 days. SLE: “85% of items are done within 11 working days.” The 9-day item is nearing that limit; discuss it today at the team meeting: what is holding it up, can someone help? Look at the tail too: 14, 18 and 25 days. See what those items had in common, for example waiting for a machine to test on. That is often the real improvement.',
-      },
       said: 'What you hear from managers: “I don’t pay those programmers to sit around. I want them planned at 100%.”',
       recall: [
         {
-          q: 'In the simplest queueing model, waiting time grows with utilisation / (1 − utilisation). What is that factor at 90% utilisation?',
+          q: 'In the simplest queueing model, waiting time grows with utilisation / (1 − utilisation). What is that factor at 75% utilisation?',
           hint: 'Write utilisation as a decimal and divide it by (1 minus that decimal).',
-          number: 9,
+          number: 3,
           tolerance: 0.05,
           unit: '',
-          why: '0.9 / (1 − 0.9) = 0.9 / 0.1 = 9. At 80% it is 4, at 95% already 19.',
+          why: '0.75 / (1 − 0.75) = 0.75 / 0.25 = 3. At 50% it is 1.',
         },
         {
           q: 'What is a service level expectation?',
-          options: ['A contract with penalty clauses for every late item', 'The average cycle time over the last quarter', 'The number of items the team promises per week', 'A time with a chance: 85% done within 8 days'],
+          options: [
+            'A contract with penalty clauses for every late item',
+            'The average cycle time over the last quarter',
+            'The number of items the team promises per week',
+            'A time with a chance: 85% done within 8 days',
+          ],
           answer: 'A time with a chance: 85% done within 8 days',
           why: 'That is how the Kanban Guide puts it: a time plus a probability, from your own data.',
         },
         {
           q: 'On a cumulative flow diagram the “test” band keeps getting thicker. What does that mean?',
-          options: ['Testing is getting faster than the other steps', 'Work is piling up in test: probably the bottleneck', 'Less new work is coming in', 'The team has nearly finished all the work'],
+          options: [
+            'Testing is getting faster than the other steps',
+            'Work is piling up in test: probably the bottleneck',
+            'Less new work is coming in',
+            'The team has nearly finished all the work',
+          ],
           answer: 'Work is piling up in test: probably the bottleneck',
           why: 'A thicker band means more items at once in that step: more goes in than comes out.',
         },
         {
           q: 'Why do you steer daily on work item age?',
-          options: ['It reassures the manager that everyone is busy', 'Cycle time comes only at the end; age warns earlier', 'The Scrum Guide requires it as part of the Daily Scrum', 'Old items then close by themselves after a while'],
+          options: [
+            'It reassures the manager that everyone is busy',
+            'Cycle time comes only at the end; age warns earlier',
+            'The Scrum Guide requires it as part of the Daily Scrum',
+            'Old items then close by themselves after a while',
+          ],
           answer: 'Cycle time comes only at the end; age warns earlier',
           why: 'Like a control chart: step in before it is too late.',
+        },
+        {
+          kind: 'all',
+          q: 'Which questions make you credible when steering on flow? Select all that apply.',
+          options: [
+            'How do we schedule everybody fully?',
+            'What is our SLE and how many items are above half of it?',
+            'Who has finished the most cards?',
+            'Which band on the flow diagram is growing?',
+          ],
+          answers: [
+            'What is our SLE and how many items are above half of it?',
+            'Which band on the flow diagram is growing?',
+          ],
+          why: 'The SLE and the growing band steer on the flow of work. Scheduling everybody fully and comparing persons steer on utilisation and on people, not on flow.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'order',
+          q: 'Put the steps for getting an SLE from your own data in the right order.',
+          items: [
+            'Measure the cycle times of finished items',
+            'Find the 85th percentile of those times',
+            'Agree the SLE: 85% done within that time',
+            'Discuss items nearing the limit',
+          ],
+          why: 'You start from your own measurements, read off the percentile, state the SLE and then steer on items nearing the limit.',
         },
       ],
       situation: {
@@ -1319,11 +3659,26 @@ export default {
       },
       sayIt: 'In 60 seconds, explain to a director why 100% utilisation lengthens the waiting time for customers.',
       terms: [
-        { term: 'Service level expectation', def: 'An expectation of how long an item takes, with a probability attached, such as 85% within 8 days. From your own data.' },
-        { term: 'Percentile', def: 'The value below which a given share of the measurements falls; the 85th percentile has 85% of the measurements below it.' },
-        { term: 'Cumulative flow diagram', def: 'Chart showing per day the number of items per step as stacked bands; a thickening band points to a pile-up.' },
-        { term: 'Conservation of flow', def: 'What starts must on average also finish. A condition for Little’s law.' },
-        { term: 'Utilisation', def: 'The share of available time that people or machines are busy. Close to 100%, waiting times rise fast.' },
+        {
+          term: 'Service level expectation',
+          def: 'An expectation of how long an item takes, with a probability attached, such as 85% within 8 days. From your own data.',
+        },
+        {
+          term: 'Percentile',
+          def: 'The value below which a given share of the measurements falls; the 85th percentile has 85% of the measurements below it.',
+        },
+        {
+          term: 'Cumulative flow diagram',
+          def: 'Chart showing per day the number of items per step as stacked bands; a thickening band points to a pile-up.',
+        },
+        {
+          term: 'Conservation of flow',
+          def: 'What starts must on average also finish. A condition for Little’s law.',
+        },
+        {
+          term: 'Utilisation',
+          def: 'The share of available time that people or machines are busy. Close to 100%, waiting times rise fast.',
+        },
       ],
     },
   ],

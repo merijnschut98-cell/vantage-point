@@ -70,6 +70,12 @@
     "eng.flow.capacity#r2": "240 parts per shift capacity sum, now: which measure makes a high load on a bottleneck safer (fewer breakdowns and steadier arrivals)",
     "eng.flow.oee#r1": "75% OEE sum from 400 minutes and 600 parts, now: which quick check gives OEE without the three parts (good parts x ideal cycle time / planned time)",
     "eng.flow.changeover#r2": "3 changeovers per day time budget sum, now: what counts in changeover time (from the last good part of A to the first good part of B at full speed)",
-    "eng.flow.balance#r0": "420 s / 50 s station count sum (the module keeps at most 4 calculation items), now: what decides the minimum number of stations (work content divided by takt, rounded up)"
+    "eng.flow.balance#r0": "420 s / 50 s station count sum (the module keeps at most 4 calculation items), now: what decides the minimum number of stations (work content divided by takt, rounded up)",
+    "eng.quality.tolerance#r1": "24.98 lower limit sum (25 - 0.02), now: which of four values is the lower limit of 25 +0.05/-0.02 (24.98; 25.05 is the upper limit)",
+    "eng.quality.variation#r0": "mean/sigma calculation, now: what sigma tells you about a process",
+    "eng.quality.variation#r1": "sigma-band calculation, now: share of parts within 3 sigma (99.7%)",
+    "eng.quality.capability#r1": "Cpk calculation, now: which distance Cpk uses (mean to nearest spec limit over 3 sigma)",
+    "eng.quality.spc#r0": "control-limit calculation with A2, now: what happens to the control limits when the process spread grows (they are ±3σ of its own data and move apart)",
+    "eng.quality.controlplan#r1": "%GRR calculation (0.012 / 0.04 = 30%), now: judging a given %GRR against the 10/30% bands"
   }
 }
