@@ -3863,6 +3863,117 @@
       "proof",
       "critic",
       "brackets"
+    ],
+    "eng.maintenance.strategies": [
+      "reactive",
+      "preventive",
+      "condition",
+      "choose"
+    ],
+    "eng.maintenance.failure": [
+      "bathtub",
+      "patterns",
+      "induced",
+      "weibull",
+      "thin"
+    ],
+    "eng.maintenance.condition": [
+      "pf",
+      "vibration",
+      "ultrasound",
+      "trend"
+    ],
+    "eng.maintenance.pmreview": [
+      "review",
+      "outcomes",
+      "goodtask",
+      "pmo",
+      "statutory",
+      "example"
+    ],
+    "eng.maintenance.tpm": [
+      "idea",
+      "pillars",
+      "clean",
+      "people",
+      "steps"
+    ],
+    "eng.maintenance.cilt": [
+      "standard",
+      "visual",
+      "lube",
+      "round",
+      "whipping"
+    ],
+    "eng.maintenance.amsteps": [
+      "steps",
+      "sources",
+      "audit",
+      "tags",
+      "model"
+    ],
+    "eng.maintenance.pillars": [
+      "pillars",
+      "losses",
+      "improve",
+      "programme",
+      "pitfalls"
+    ],
+    "eng.maintenance.cmms": [
+      "register",
+      "flow",
+      "criticality",
+      "backlog",
+      "struggling"
+    ],
+    "eng.maintenance.planning": [
+      "prepare",
+      "wrench",
+      "schedule",
+      "compliance",
+      "daily"
+    ],
+    "eng.maintenance.stores": [
+      "list",
+      "kitting",
+      "service",
+      "accuracy",
+      "trust"
+    ],
+    "eng.maintenance.shutdown": [
+      "scope",
+      "freeze",
+      "growth",
+      "execution",
+      "failures"
+    ],
+    "eng.maintenance.metrics": [
+      "defs",
+      "repair",
+      "avail",
+      "stoplist",
+      "caveats"
+    ],
+    "eng.maintenance.workmix": [
+      "kinds",
+      "planned",
+      "reactive",
+      "sampling",
+      "gaming"
+    ],
+    "eng.maintenance.kpiset": [
+      "standards",
+      "set",
+      "window",
+      "lag",
+      "badactors"
+    ],
+    "eng.maintenance.cost": [
+      "rav",
+      "unreliability",
+      "business",
+      "capex",
+      "benchmarks"
     ]
   }
 }

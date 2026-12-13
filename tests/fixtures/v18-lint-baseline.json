@@ -10,11 +10,7 @@
     "definition": 3
   },
   "eng.maintenance": {
-    "absolute": 32,
-    "offtopic": 24,
-    "shortstem": 9,
-    "definition": 6,
-    "echo": 1
+    "offtopic": 17
   },
   "eng.drawings": {},
   "eng.safety": {
