@@ -208,11 +208,11 @@ export default {
           id: 'stop',
           title: 'The right to stop',
           teach: [
-            'Stop when it is unsafe. Under article 29 of the Arbowet, employees may stop work when, in their reasonable judgement, there is serious danger so immediate that there is no time to wait for the inspectorate.\n\nThey keep their pay. They must tell their supervisor right away, and the stop is reported to the Netherlands Labour Authority as soon as possible. Many sites widen this into a stop-work right for everyone, including visitors and contractors. Stopping is not failing; carrying on when unsure is.',
+            'Stop when it is unsafe. Under article 29 of the Arbowet, employees may stop work when, in their reasonable judgement, there is serious danger so immediate that there is no time to wait for the inspectorate.\n\nIf their judgement was reasonable, they keep their pay. They must tell their supervisor right away, and the stop is reported to the Netherlands Labour Authority. Many sites widen this into a stop-work right for everyone, including visitors and contractors. Stopping is not failing; carrying on when unsure is.',
           ],
           why: ['The people doing the work see the danger fastest and can act at once. The right to stop with pay takes away the fear of carrying on while it does not feel safe.'],
           simpler: ['Think of a lifeguard on a beach. On seeing a dangerous current, the red flag goes up, and nobody has to give permission. Even if it turns out to be a false alarm, the lifeguard is not punished for it.'],
-          ask: ['r2', 'c1'],
+          ask: ['r2'],
         },
         {
           id: 'ritual',
@@ -229,7 +229,7 @@ export default {
             'Think of an alarm clock you snooze out of habit. It goes off every morning, but it never really wakes you up. A card signed in seconds does the same: it happens, but nothing actually gets checked.',
             'Think of a tiler who is paid per square metre. Every minute spent checking whether the floor is level costs earnings, so the tiler soon skips it. The same happens to a check on a job where time is money.',
           ],
-          ask: ['r3'],
+          ask: ['r3', 'c1'],
         },
         {
           id: 'example',
@@ -269,7 +269,7 @@ export default {
         },
         {
           q: 'A crew is about to replace a pump. During the LMRA somebody sees that the work order names a different pump from the one that stands there. The customer is already waiting. What does the crew do?',
-          options: ['Start on the pump that is there and fix the work order later', 'Do not start and find out with the planner which pump is meant', 'Start and inform the supervisor afterwards', 'Change the work order themselves and carry on at once'],
+          options: ['Start on the pump that is there and fix the work order later', 'Start and inform the supervisor afterwards', 'Change the work order themselves and carry on at once', 'Do not start and find out with the planner which pump is meant'],
           answer: 'Do not start and find out with the planner which pump is meant',
           why: 'A mismatch between work order and workplace is exactly what the LMRA must catch. An unclear answer means stop and find out, even when the customer is waiting.',
         },
@@ -352,7 +352,7 @@ export default {
             'Think of a stack of curtains in front of a window. Each curtain has a little hole, but light only gets through if the holes sit right behind each other. The more curtains and the further the holes are apart, the darker the room stays.',
             'Think of a canal lock. On the left the boats come sailing in and on the right they sail away. The lock gate in the middle is the moment everything turns on: before the gate you prevent problems, behind it you limit the damage.',
           ],
-          ask: ['r0', 'c0'],
+          ask: ['r0'],
         },
         {
           id: 'barrier',
@@ -362,7 +362,7 @@ export default {
           ],
           why: ['A barrier that depends on another one or belongs to nobody fails unnoticed. Being independent, testable and having an owner is what makes a barrier dependable.'],
           simpler: ['Think of a spare key under the flowerpot. If nobody has agreed to keep it up and try it out, you only find out at the locked door that it does not fit. A real barrier has such a person and can be tested.'],
-          ask: ['r3', 'c1'],
+          ask: ['r3', 'c0', 'c1'],
         },
         {
           id: 'numbers',
@@ -406,7 +406,7 @@ export default {
         },
         {
           q: 'A cause occurs regularly and each barrier fails now and then. What does one extra, truly independent barrier do to the number of top events per year?',
-          options: ['The top event happens as often, but with less harm', 'The top event happens more often, since more can fail', 'The top event happens far less often, since the failure chances are multiplied', 'Nothing, as long as the first barrier works'],
+          options: ['The top event happens as often, with the harm after it getting smaller', 'The top event happens more often, since a second barrier adds a part that can fail', 'The top event happens far less often, since the failure chances are multiplied', 'Nothing changes, as long as the first barrier is still working well'],
           answer: 'The top event happens far less often, since the failure chances are multiplied',
           why: 'Only if the barriers are independent do you multiply their failure chances and get a much smaller chance. If they share a sensor, that sum does not hold.',
         },
@@ -424,7 +424,7 @@ export default {
         },
         {
           q: 'On the bowtie for overfilling a tank, one barrier reads: “operator watches the level”. Which addition makes it a real barrier?',
-          options: ['A training on overfilling, repeated yearly', 'A second operator who may also read the level', 'A sign at the tank with the highest allowed level', 'A high-level switch that stops the pump, with an owner who tests it'],
+          options: ['A training on overfilling for the operators, repeated twice a year', 'A second operator who also reads the level and calls out when it gets high', 'A sign at the tank that shows the highest allowed level in large letters', 'A high-level switch that stops the pump, with an owner who tests it'],
           answer: 'A high-level switch that stops the pump, with an owner who tests it',
           why: 'A switch works regardless of the operator’s attention, can be tested and has an owner. Training, a sign and a second pair of eyes still lean on attention.',
         },
@@ -579,7 +579,7 @@ export default {
         },
         {
           q: 'A team leader wants to connect a rented pump for a trial with a temporary hose, “just two weeks”. What do you ask for?',
-          options: ['Nothing: after two weeks it is gone anyway', 'A new label on the rented pump', 'Whether the hose is CE-marked', 'A short check beforehand, an end date and an owner for the hose'],
+          options: ['Nothing special: after two weeks the hose is gone again anyway', 'A new label on the rented pump with the name of the rental firm', 'Whether the hose has a CE marking and a data sheet from the supplier', 'A short check beforehand, an end date and an owner for the hose'],
           answer: 'A short check beforehand, an end date and an owner for the hose',
           why: 'Temporary changes skip the review and often stay. A check beforehand, an end date and an owner keep “temporary” honest.',
         },
@@ -645,7 +645,7 @@ export default {
             'Many serious maintenance injuries happen when a machine starts unexpectedly, or stored energy is released, while someone has their hands inside. Lockout-tagout, LOTO, prevents that: you cut off every energy source, fit your own padlock and hang a tag with your name.\n\nStopping a machine is not isolating it. A stop button, an emergency stop or the PLC (the computer that controls the machine) can be reset, bypassed or fail. The European standard on preventing unexpected start-up is EN ISO 14118.',
           ],
           why: ['A stop button is made to operate a machine, not to secure it: somebody else can reset it, it can be bridged, or it can fail. Only your own physical lock really keeps the energy out of reach.'],
-          simpler: ['Think of a toilet door. An occupied sign can be flipped by anybody. If you want to be sure nobody walks in, you slide the bolt yourself and keep the key. Only a lock that you control gives that certainty.'],
+          simpler: ['Think of a toilet door. An occupied sign can be flipped by anybody. If you want to be sure nobody walks in, you lock the door yourself and keep the key. Only a lock that you control gives that certainty.'],
           ask: ['r0'],
         },
         {
@@ -665,7 +665,7 @@ export default {
             'The order: tell the people affected; stop the machine normally; isolate every source at its isolation point; lock it, each person with their own lock and tag. With many people, the isolation keys go into a group lockbox and every worker puts a personal lock on the box.\n\nThen release or block stored energy: bleed air and oil pressure, prop up raised parts. Then verify zero energy: try to start the machine, measure, read the gauges. Only then start work.',
           ],
           why: ['The order makes sure nothing can start while you work. Isolate and lock first, then remove the stored energy, and then prove with a measurement that everything is truly dead.'],
-          simpler: ['Think of replacing a lamp in the living room. You tell the household, switch off the group in the meter cupboard and keep the cupboard key in your pocket. You try the switch. If the light stays off, you pick up the fitting.'],
+          simpler: ['Think of replacing a lamp in the living room. You tell the household, switch off the group in the meter cupboard and keep the cupboard key in your pocket. You try the switch, and then check the fitting with a voltage tester. Only when it shows dead do you touch it.'],
           ask: ['r2', 'r3', 'c0'],
         },
         {
@@ -723,7 +723,7 @@ export default {
         },
         {
           q: 'A technician went home at 2 pm with their lock still on the machine. The crew wants to run again. What is the right route?',
-          options: ['Cut the lock off, since the supervisor is responsible', 'A colleague hangs their own lock over the lock', 'The written procedure: try to reach the technician, check the machine, the supervisor decides', 'Switch the machine on again once the spare key is found'],
+          options: ['Cut the lock off at once, since the supervisor is responsible for the machine and the crew', 'A colleague hangs their own lock over the first lock and then starts the work on the machine', 'The written procedure: try to reach the technician, check the machine, the supervisor decides', 'Switch the machine on again as soon as somebody has found the spare key to that lock'],
           answer: 'The written procedure: try to reach the technician, check the machine, the supervisor decides',
           why: 'Only the owner removes a lock. If they are gone, a strict procedure follows: reach them, check the machine is safe and let a supervisor decide.',
         },
@@ -807,7 +807,7 @@ export default {
             'You can’t see, hear or smell whether a conductor is live. NEN 3140 is the Dutch standard for safely operating and working on low-voltage installations: up to 1,000 V AC (alternating current, as from a wall socket) or 1,500 V DC. NEN 3840 covers high voltage, above that.\n\nBoth build on the European NEN-EN 50110. The legal duty comes from the Arbobesluit, the Working Conditions Decree; following these standards is the accepted way to meet it.',
           ],
           why: ['Electricity gives no warning: a live conductor looks the same as a dead one. That is why a standard sets out who may do what, instead of leaving it to everyone’s judgement.'],
-          simpler: ['Think of a hose where you cannot see whether water runs through it. Only when you hear or feel the tap do you know. Electricity is like that: you see nothing, so rules decide who may go near it.'],
+          simpler: ['Think of a calm river with a strong current under the surface. From the bank you cannot see the pull, so a rule keeps people out of the water until somebody who knows the river has checked it. Electricity is like that: nothing shows, so rules decide who may go near.'],
           ask: ['r0'],
         },
         {
@@ -828,7 +828,7 @@ export default {
           ],
           why: ['Skill is hard to judge from the outside. A written appointment records who may do what, so nobody starts on an installation on a feeling or on experience alone.'],
           simpler: ['Think of scuba diving. You may swim well, but without a certificate nobody fills your tank. The certificate says how deep you may go. An appointment does the same for installations: what you can do is separate from what you may do.'],
-          ask: ['r2', 'r3', 'c1'],
+          ask: ['r2', 'r3'],
         },
         {
           id: 'layperson',
@@ -845,7 +845,7 @@ export default {
             'Think of visiting a glassblowing workshop. You stand behind the line the glassblower points to, touch nothing and ask questions when the furnace is closed. You are there to learn, not to blow glass.',
             'Think of a gym pass that expired last year. The pass is still in your wallet and the gate may still open, but you really have no right to it any more. An expired appointment works the same way.',
           ],
-          ask: ['r4'],
+          ask: ['r4', 'c1'],
         },
         {
           id: 'example',
@@ -1050,13 +1050,13 @@ export default {
         },
         {
           q: 'At 7.55 am an issuer signs the welding permit without walking the area: “it is the same job as yesterday”. What is the problem?',
-          options: ['The issuer must have the permit signed by the safety officer', 'A permit is valid for at most a day', 'A permit that was right yesterday may not be right today, and the issuer has not seen the area', 'The holder should have written out the permit'],
-          answer: 'A permit that was right yesterday may not be right today, and the issuer has not seen the area',
+          options: ['Yesterday’s permit may not fit today, and the issuer has not seen the area', 'The issuer must first have the permit countersigned by the safety officer', 'A permit is valid for a day at most, so yesterday’s permit has expired', 'The holder, not the issuer, should have written out the permit text'],
+          answer: 'Yesterday’s permit may not fit today, and the issuer has not seen the area',
           why: 'What was safe yesterday can be different today because of other jobs or materials. The walk-round is what gives the signature its value.',
         },
         {
           q: 'Two jobs each have a valid permit: welding in the hall and opening a solvent line in the same hall. What is the risk?',
-          options: ['Nothing, because both permits are fine on their own', 'The two permits must be merged on one form', 'Together they can create a hazard that neither permit mentions', 'The fire watch cannot cover both jobs at once'],
+          options: ['Nothing, because both permits are fine on their own', 'The two permits must be merged on one form', 'The fire watch cannot cover both jobs at once', 'Together they can create a hazard that neither permit mentions'],
           answer: 'Together they can create a hazard that neither permit mentions',
           why: 'Jobs in the same area must be coordinated. Two permits that are each right can together create a new hazard.',
         },
@@ -1161,7 +1161,7 @@ export default {
             'NEN-EN 50110 draws zones around live parts. The live working zone is so close that you could touch the live part; entering it counts as live working, done only by specially trained crews with special tools and procedures. Around it lies the vicinity zone: work there needs measures such as screens, distance and supervision by a skilled person. The distances depend on the voltage and are given in the standard.\n\nDutch grid operators add sector rules on top: the BEI, the sector’s rules for operating electrical installations.',
           ],
           why: ['The closer you get to a live part, the greater the chance that you touch it or that an arc forms. That is why there are zones with their own rules, and only trained people may enter the innermost one.'],
-          simpler: ['Think of the fence around a field with a bull. Up to the fence anybody may come. Behind the fence only the farmer may go, and near the fence you keep your distance and somebody keeps watch. That is how the zones around live parts are meant.'],
+          simpler: ['Think of a field with a bull. Only the farmer, who knows the animal, steps inside the fence. Along the outside you keep your distance while somebody keeps watch. The zones around live parts work that way: the innermost for trained crews, the next with distance and supervision.'],
           ask: ['r2', 'c0'],
         },
         {
@@ -1220,7 +1220,7 @@ export default {
         },
         {
           q: 'A crew has to work in the vicinity zone of a live part. Which measures go with that?',
-          options: ['Just work, as long as you touch nothing', 'Shielding, keeping distance and supervision by a skilled person', 'Wear arc-rated clothing and then just start', 'Put up a sign marking the zone'],
+          options: ['Just work in the zone, as long as you take care to touch nothing', 'Shielding, keeping distance and supervision by a skilled person', 'Wear arc-rated clothing and then start the work as planned', 'Put up a sign and tape that mark the edge of the zone'],
           answer: 'Shielding, keeping distance and supervision by a skilled person',
           why: 'In the vicinity zone, work needs shielding, distance and supervision. Clothing or a sign alone does not protect against contact or an arc.',
         },
@@ -1319,10 +1319,10 @@ export default {
           id: 'defeat',
           title: 'Defeating safeguards',
           teach: [
-            'Defeating means making a safety device not work: a taped switch, a spare actuator stuck in a door switch, a light curtain bridged, a guard left off. In a survey for the German accident insurers (HVBG report, 2006), about 1,000 safety experts in metalworking estimated that about a third of protective devices on machines were defeated, permanently or now and then.\n\nA defeat almost always tells you something: the guard gets in the way of the work. Fixing that is a design task, not only a discipline task.',
+            'Defeating means making a safety device not work: a taped switch, a spare actuator stuck in a door switch, a light curtain bridged, a guard left off. In a survey for the German accident insurers (HVBG report, 2006), about 1,000 occupational safety experts estimated that about a third of protective devices on machines were defeated, permanently or now and then.\n\nA defeat almost always tells you something: the guard gets in the way of the work. Fixing that is a design task, not only a discipline task.',
           ],
           why: ['People defeat a safeguard because it gets in the way of the work, not because safety means nothing to them. As long as the reason stays, the defeat returns, however often you warn.'],
-          simpler: ['Think of a garden gate that keeps standing open because nobody with a wheelbarrow fits through. A sign saying keep the gate shut does not help. A wider gate solves it.'],
+          simpler: ['Think of a garden gate that keeps standing open because nobody with a wheelbarrow fits through. A sign saying keep the gate shut does not help. A wider gate that shuts by itself solves it.'],
           ask: ['r2', 'r3', 'c1'],
         },
         {
@@ -1332,7 +1332,7 @@ export default {
             'What you see: mesh fences, doors with safety switches, light curtains with a column on each side, and on bad days a cable tie on a door or a key left in a switch. Typical failures: a guard that must come off for every changeover, a light curtain moved closer to save floor space, a guard put back with half its bolts.\n\nA sharp question: “How often does this guard have to be opened per shift, and for what?”',
           ],
           why: ['A guard that has to be taken apart at every changeover costs time and so stays off. Asking how often and why it has to open shows where the design works against the job.'],
-          simpler: ['Think of a bag with a stubborn zip that has to open every day. If the zip keeps jamming, you leave it open. Make the zip smooth and you close it without thinking. Guards are the same.'],
+          simpler: ['Think of a bag whose zip jams every day. A bag hanging open is no good, but with a stubborn zip people give up. Make the zip smooth and it gets closed without thinking. A guard that is hard to refit gets left off the same way, so fix the guard.'],
           ask: ['r4'],
         },
         {
@@ -1373,7 +1373,7 @@ export default {
         },
         {
           q: 'A guard stays off at every changeover, and somebody wants to warn all operators once more. Which question gets you further?',
-          options: ['Which operator takes the guard off most often?', 'How often does the guard have to open per shift, and for what?', 'When was the operator last trained on guards?', 'How many signs hang by the machine?'],
+          options: ['Which operator takes the guard off most often, and on which shift?', 'How often does the guard have to open per shift, and for what?', 'When were the operators last trained on how guards must be used?', 'How many signs and warning labels hang by the machine?'],
           answer: 'How often does the guard have to open per shift, and for what?',
           why: 'Defeating tells you the guard gets in the way of the work. Finding that design problem lets you solve it, which works better than warning again.',
         },
@@ -1524,7 +1524,7 @@ export default {
           tolerance: 1,
           unit: 'mm',
           hint: 'Count how many times 0.1 s fits in 0.3 s and multiply by 200 mm.',
-          why: '0.3 s is three times 0.1 s, so 3 × 200 = 600 mm further away, or repair the brake.',
+          why: '0.3 s is three times 0.1 s, so 3 × 200 = 600 mm further away by this rule of thumb, or repair the brake. Above 500 mm the standard allows a lower approach speed, so a real design is recalculated.',
         },
         {
           q: 'Why should a stopping time be measured rather than taken from the catalogue?',
@@ -1540,7 +1540,7 @@ export default {
         },
         {
           q: 'A department wants to move a light curtain at a press closer, because the floor is tight. What is the first question?',
-          options: ['Whether the operators like the new spot', 'Whether the curtain is not too old for the press', 'What the measured stopping time is and whether the distance still fits', 'Whether the new spot is easy to keep clean'],
+          options: ['Whether the operators are happy with the new spot for the curtain', 'Whether the curtain is not too old to still fit the press', 'What the measured stopping time is and whether the distance still fits', 'Whether the new spot is easy to keep clean and to reach for service'],
           answer: 'What the measured stopping time is and whether the distance still fits',
           why: 'The distance follows from the real stopping time of today. Without measuring, you do not know whether the curtain can still stop the press in time.',
         },
@@ -1615,7 +1615,7 @@ export default {
           ],
           why: ['A band for the chance of a dangerous failure per hour sets one design beside another. The higher the PL, the smaller that chance must be, so the better the function has to stay safe when something fails.'],
           simpler: ['Think of smoke detectors. Some types fail very rarely, others more often. For a hotel dormitory you pick the type that fails least. A performance level shows that difference in a letter.'],
-          ask: ['r3', 'c0'],
+          ask: ['r3'],
         },
         {
           id: 'four',
@@ -1625,7 +1625,7 @@ export default {
           ],
           why: ['A safety function is as strong as its weakest side: structure, reliability, detecting faults and protection against one cause for everything. Only together do they set the achieved level.'],
           simpler: ['Think of the lock on a front door. How well it protects depends on how sturdy the lock is, how good the hinges are, whether you notice that someone has tried to break in and whether a broken window also opens the door.'],
-          ask: ['r1'],
+          ask: ['r1', 'c0'],
         },
         {
           id: 'cat3',
@@ -1641,7 +1641,7 @@ export default {
           id: 'validate',
           title: 'Validation and changes',
           teach: [
-            'Validation checks the result, under ISO 13849-2: the safety function does what its specification says, and the PL is reached. It includes fault tests: pull a wire, bridge a contact, and see that the system goes to a safe state.\n\nIEC 62061 is an alternative standard, with SIL (safety integrity level) instead of PL. Plants meet both; a supplier should say which one they used and show the calculation.',
+            'Validation checks the result, under ISO 13849-2: the safety function does what its specification says, and the PL is reached. It includes fault tests, run deliberately and under control by the validator: pull a wire, bridge a contact, and see that the system goes to a safe state.\n\nIEC 62061 is an alternative standard, with SIL (safety integrity level) instead of PL. Plants meet both; a supplier should say which one they used and show the calculation.',
             'What you see: a safety relay or safety PLC in its own part of the cabinet, and a validation report in the technical file. Typical failures: a safety function changed in software without new validation, two channels run through one cable that can be crushed, a part replaced by a non-safety type.\n\nExperts argue about the reliability data: MTTFd values often come from generic tables, not field data.\n\nA sharp question: “Where is the validation report for this safety function, and did anything change since?”',
           ],
           why: [
@@ -1659,7 +1659,7 @@ export default {
           title: 'A robot cell door',
           example: {
             kind: 'faded',
-            text: 'A robot cell door needs PL d, from the risk graph. The integrator built: two door switches, both wired to a safety relay that compares them; MTTFd high on both channels; diagnostic coverage low (about 60%); measures against common cause failure scored as sufficient.',
+            text: 'A robot cell door needs PL d, from the risk graph. The integrator built: two door switches, both wired to a safety relay that compares them; MTTFd high on both channels; diagnostic coverage low (about 70%); measures against common cause failure scored as sufficient.',
             ask: 'Which category is this, does it plausibly reach PL d, and what should validation include?',
             reveal: 'Two channels, with the relay detecting a single fault, is category 3. In the ISO 13849-1 chart, category 3 with low DC and high MTTFd reaches PL d, so it meets the required level, provided the common cause measures really hold. Validation under ISO 13849-2 checks the specification, recalculates the PL and tests faults: disconnect one switch, short one channel, and check that the robot stops and won’t restart.',
           },
@@ -1694,7 +1694,7 @@ export default {
         },
         {
           q: 'A designer builds door monitoring with one switch on a safety relay, with a high MTTFd. What is missing for a high level?',
-          options: ['A second channel with diagnostics against single faults', 'A bigger cabinet for the safety relay', 'A second door with a heavier safety lock', 'An extra training on safety functions'],
+          options: ['A second channel with diagnostics against single faults', 'A bigger cabinet for the safety relay and its wiring', 'A second door with a heavier safety lock on it', 'An extra training on safety functions for the crew'],
           answer: 'A second channel with diagnostics against single faults',
           why: 'With one channel a single fault can remove the function, however reliable the part is. Two channels with a check catch that.',
         },
@@ -1774,7 +1774,7 @@ export default {
           ],
           why: ['A regulation applies directly, without each member state writing its own law. So the same requirements apply everywhere, including for software and cybersecurity.'],
           simpler: ['Think of a road sign that means the same in every country. A regulation is such an equal rule for everybody, without each country writing its own version. Machines from before the new rule stay under the old one.'],
-          ask: ['r0', 'c0'],
+          ask: ['r0', 'c1'],
         },
         {
           id: 'oldmachines',
@@ -1783,7 +1783,7 @@ export default {
             'Machines already in use fall under other rules. The EU directive on work equipment (2009/104/EC), in Dutch law chapter 7 of the Arbobesluit, requires the employer to keep every machine in use safe, whatever its age. An old press without CE marking must still meet the minimum requirements, often after a retrofit: new guards, a safety relay, two-hand control.\n\nSo the question for an old machine is not “does it have CE?” but “is it safe enough for how we use it now?”',
           ],
           why: ['The employer is responsible for what runs on the floor, even if a machine is old. What counts is not a CE marking but whether the machine is safe for how it is used now.'],
-          simpler: ['Think of a second-hand child seat that has been in the house for a long time. Nobody asks whether the seat once had a quality mark; you check whether the belt still works and the legs are sturdy. That is how the law looks at an old machine.'],
+          simpler: ['Think of an old ladder in the shed. Nobody asks whether it still has its original sticker; you check whether the rungs are sound and the feet grip. The law looks at an old machine the same way: is it safe for how you use it now?'],
           ask: ['r2'],
         },
         {
@@ -1794,7 +1794,7 @@ export default {
           ],
           why: ['Whoever changes a machine in a way the maker did not foresee brings in new hazards the maker never assessed. So the one who does it takes over the maker’s duties for the changed part.'],
           simpler: ['Think of somebody who converts a kitchen cabinet into a step to climb on. The carpenter who made the cabinet never thought of climbing. Whoever turns the cabinet into that now has to make sure it is safe.'],
-          ask: ['r1', 'r3', 'c1'],
+          ask: ['r1', 'r3'],
         },
         {
           id: 'assembly',
@@ -1811,7 +1811,7 @@ export default {
             'Think of loose building bricks clicked together into a bridge. Each brick is sturdy, but whether the bridge holds depends on how they are put together. Whoever builds the bridge has to judge the bridge.',
             'Think of a warranty certificate for a new vacuum cleaner. It covers the appliance, not the wrong hose that was connected later. A supplier’s CE declaration likewise covers only what that supplier made.',
           ],
-          ask: ['r4'],
+          ask: ['r4', 'c0'],
         },
         {
           id: 'example',
@@ -1859,8 +1859,8 @@ export default {
         },
         {
           q: 'A contractor changes the safety software of an existing machine; nothing changes in the hardware. Can this still be a substantial modification?',
-          options: ['No: a change counts once metal changes', 'No, software falls outside the regulation', 'Yes, but then the contractor must be CE-marked', 'Yes: a digital change that creates a new hazard or increases a risk counts too'],
-          answer: 'Yes: a digital change that creates a new hazard or increases a risk counts too',
+          options: ['No: a change counts as soon as something physical, such as metal, changes', 'No, software falls outside the scope of the regulation altogether', 'Yes, but then the contractor must first be CE-marked as a company', 'Yes: a digital change that creates a new hazard or raises a risk counts too'],
+          answer: 'Yes: a digital change that creates a new hazard or raises a risk counts too',
           why: 'The regulation speaks of changes, physical or digital. If it counts as substantial, the one doing it becomes the manufacturer of the changed machine.',
         },
       ],
@@ -2181,10 +2181,10 @@ export default {
           why: 'Evidence disappears once the spot is cleared and memories fade. The plant’s investigation runs alongside the inspectorate’s, so you do not hand it over.',
         },
         {
-          q: 'A driver drove too fast in the warehouse and hit a rack. The draft says “drove too fast”. Which question moves the investigation forward?',
-          options: ['How often has this driver been spoken to before about the way of driving?', 'Why was fast driving the normal way here to keep to the schedule?', 'Which punishment fits the damage done to the rack?', 'Who put the speed rule into the house rules?'],
-          answer: 'Why was fast driving the normal way here to keep to the schedule?',
-          why: 'The investigation looks for why the action made sense at the time. That points to planning and pressure in the system, not to punishment or an earlier warning.',
+          q: 'A cleaner was hit by a closing roller door at night. The draft report says “walked through without looking”. Which question moves the investigation forward?',
+          options: ['How often has this cleaner been reminded before to look when walking through?', 'Why was walking under that door the normal route, and why was it closing then?', 'Which sanction fits the injury the cleaner suffered?', 'Who wrote the rule about looking before crossing the door?'],
+          answer: 'Why was walking under that door the normal route, and why was it closing then?',
+          why: 'The investigation looks for why the action made sense at the time. That points to the route, the door timing and the work pressure in the system, not to a warning or a sanction.',
         },
       ],
       practice: [
@@ -2432,10 +2432,10 @@ export default {
           id: 'gap',
           title: 'Work as it really goes',
           teach: [
-            'The gap between work-as-imagined, how planners, managers and procedures think the work goes, and work-as-done, how it is really done, is normal. A procedure nobody can follow on a night shift is not a discipline problem; it is a design problem.\n\nLearning teams ask crews how a job really goes, before anything goes wrong. For a Lean consultant this is familiar ground: it is the gemba, applied to safety.',
+            'The gap between work-as-imagined, how planners, managers and procedures think the work goes, and work-as-done, how it is really done, is normal. A procedure nobody can follow on a night shift is not a discipline problem; it is a design problem. Skipping a safety step stays unacceptable: find out which risk the step controlled, and fix the step.\n\nLearning teams ask crews how a job really goes, before anything goes wrong. For a Lean consultant this is familiar ground: it is the gemba, applied to safety.',
           ],
           why: ['A procedure describes work as it was imagined, while practice varies with tools, time and disturbances. The gap is therefore normal and often points to a design problem you can solve with the crew.'],
-          simpler: ['Think of a lawn with neat tiles along the edge. Yet a bare path has been trodden straight across the grass. That path is not the walkers’ mistake but a sign that the design does not fit how people walk.'],
+          simpler: ['Think of a lawn with a paved path along the edge and a bare track trodden across the grass. The track shows where people really walk, so the path does not fit their route. Look at the route and fix the design, instead of blaming walkers. If the shortcut crosses a danger, fence that part off first.'],
           ask: ['r0', 'c0'],
         },
         {
