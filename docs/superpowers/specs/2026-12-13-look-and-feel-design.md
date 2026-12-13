@@ -41,6 +41,24 @@ This design overrides the Vantage brand skill where the two differ. Merijn, 13 D
 
 Radii: buttons 10 px, cards and bubbles 14 px. Spacing on a 4 px grid. Touch targets at least 44 px.
 
+## Paintings on request
+
+Merijn, 13 Dec: the app may get more paintings than the mountain, wherever one is relevant or a nice addition, and they need not be mountains. Merijn makes them in Gemini. The builder writes the prompt and asks him; he uploads the picture. Ask when a picture is needed, or let a few requests stack up and ask for them in one go.
+
+Rules for a request:
+
+- Ask only for a picture with a named place in the app (which screen, which slot, what size). No pictures for stock.
+- Give the complete prompt, ready to paste, and say the format (3:2 landscape or 1:1 square) and what to check when it comes back.
+- Work that waits for a picture goes on with a tinted placeholder of the right size, so a missing picture never blocks a push.
+- Every prompt ends with the style block below, so the paintings stay one family. A picture with Andon in it also attaches `look-and-feel/wolf-sit.png` as the character reference.
+- A new picture is converted and cut out as in Task 1 of the plan, stored under `brand/`, added to `SHELL`, and its source kept in `look-and-feel/`.
+
+Style block:
+
+> Style: opaque gouache on warm paper, painted by a skilled landscape and wildlife painter, in the manner of a natural history field guide. Realistic proportions, realistic light and atmospheric depth. Visible but restrained brushwork, soft edges in the distance and firmer edges up close. A muted palette of grey-green, slate and warm grey. Plain, flat, warm off-white background or sky (close to #F4F1EA). No outlines, no cartoon or vector look, no digital gloss. Do not include people, text, a signature, a frame or a border.
+
+Candidate places, none decided: an empty state (no reviews due), the opener of each level, the header of a subject, the screen after a practice test.
+
 ## Later, each with its own plan
 
 - Swiping up to the next part of a lesson, with a question gating the scroll. It changes the lesson's step machine, so it follows once this look is live.

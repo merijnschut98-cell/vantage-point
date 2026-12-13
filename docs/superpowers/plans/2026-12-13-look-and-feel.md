@@ -26,6 +26,7 @@
 - nl and en strings in parity. New strings go through `src/i18n.js`.
 - Every new file the app loads is in the `SHELL` list in `sw.js` (`tests/swshell.test.js`). Bump `CACHE` once per push.
 - Before every push: `npm test`, `node src/content/courses/validate.js`, `node e2e/micro.mjs`, commit, `bash scripts/shellcheck.sh`.
+- More paintings: when a task needs a picture that does not exist, write the prompt and ask Merijn as the spec's "Paintings on request" says, singly or a few at once, and build on with a placeholder meanwhile.
 - Model routing (CLAUDE.md): Tasks 1 to 6 touch shared code, so each gets an opus review. Builders are sonnet.
 
 ## Review focus
