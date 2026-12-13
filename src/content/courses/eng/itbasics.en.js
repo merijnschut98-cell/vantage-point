@@ -1794,7 +1794,7 @@ export default {
       "title": "Tables, rows and keys",
       "pre": [
         {
-          "q": "In the MES a downtime record carries only the machine name “Press 3”. It turns out two machines have that name, in two halls. What would have prevented this?",
+          "q": "In the MES (the production system) a downtime record carries only the machine name “Press 3”. It turns out two machines have that name, in two halls. What would have prevented this?",
           "options": [
             "A faster database on a new server",
             "More columns in the downtime table",
@@ -1805,17 +1805,81 @@ export default {
           "why": "Names can repeat and change. A unique number, the primary key, always points to exactly one machine."
         }
       ],
-      "teach": [
-        "A database is an organised collection of data that a program can store, search and update. Behind almost every MES, ERP and historian there is one; well-known brands are Microsoft SQL Server, Oracle and PostgreSQL.\n\nMost business systems use a relational database: the data sits in tables that refer to each other.",
-        "A table looks like an Excel sheet with fixed rules. Each row is one thing: one order, one stop, one machine. Each column is one property of that thing: order number, start time, duration in minutes, reason.\n\nUnlike Excel, each column has a fixed type: a date, a number, text of at most 50 characters. Type “about 10” into a column for minutes and the database refuses it. That is annoying, and exactly the point.",
-        "A primary key is the column that makes each row unique, such as a machine number or order number. Two rows with the same key cannot exist.\n\nA foreign key is a column that points to the primary key of another table. The downtime table does not hold the machine name, but the machine number M-0317. If you want the name, you look up M-0317 in the machine table.",
-        "Why the detour? Because then each piece of data is kept in only one place. If Press 3 gets a new name, you change one row in the machine table, and all 4,000 stops of that press are right again at once.\n\nIn Excel you would have to change 4,000 cells, and one always goes wrong. This principle, each piece of data in one place, is called normalisation.",
-        "What you see in practice: tables with a hundred columns and names like ZZ_STOP_RSN_CD, because a supplier built them that way. Ask for a data model: a drawing of the tables and how they hang together.\n\nTypical failure: a machine or item that has a different number in two systems. Sharp question: “Is the machine number in the MES the same as in the maintenance system, and if not, where is the translation kept?”"
+      "parts": [
+        {
+          "id": "basics",
+          "title": "Database, table and column types",
+          "teach": [
+            "A database is an organised collection of data that a program can store, search and update. Behind almost every MES, ERP (business system) and historian (database for machine values) there is one; well-known brands are Microsoft SQL Server, Oracle and PostgreSQL.\n\nMost business systems use a relational database: the data sits in tables that refer to each other.",
+            "A table looks like an Excel sheet with fixed rules. Each row is one thing: one order, one stop, one machine. Each column is one property of that thing: order number, start time, duration in minutes, reason.\n\nUnlike Excel, each column has a fixed type: a date, a number, text of at most 50 characters. Type “about 10” into a column for minutes and the database refuses it. That is annoying, and exactly the point."
+          ],
+          "why": [
+            "A database keeps data in a fixed, searchable way. In a relational database it sits in tables that refer to each other, so a program can find and update it quickly.",
+            "The database checks when you fill in a value whether it fits the type of the column. That keeps rubbish out of the data and lets you calculate with it reliably later."
+          ],
+          "simpler": [
+            "Think of a filing cabinet with fixed drawers. Everything you keep gets a place of its own, and a clerk can quickly find something again. A database is such a cabinet for a program.",
+            "Think of a sticker album with a slot for each sticker. Only the right sticker fits that slot, anything else does not fit. A column works like that: only data of the right kind fits in."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "keys",
+          "title": "Primary and foreign key",
+          "teach": [
+            "A primary key is the column that makes each row unique, such as a machine number or order number. Two rows with the same key cannot exist.\n\nA foreign key is a column that points to the primary key of another table. The downtime table does not hold the machine name, but the machine number M-0317. If you want the name, you look up M-0317 in the machine table."
+          ],
+          "why": [
+            "A primary key makes a row identifiable without ambiguity. A foreign key stores only that number, so you can always look up the rest in the other table."
+          ],
+          "simpler": [
+            "Think of a citizen service number. Names can recur, but the number belongs to a person. A form that only gives that number still points to the right person."
+          ],
+          "ask": [
+            "r0",
+            "r1"
+          ]
+        },
+        {
+          "id": "oneplace",
+          "title": "Every fact in one place",
+          "teach": [
+            "Why the detour? Because then each piece of data is kept in only one place. If Press 3 gets a new name, you change one row in the machine table, and all 4,000 stops of that press are right again at once.\n\nIn Excel you would have to change 4,000 cells, and one always goes wrong. This principle, each piece of data in one place, is called normalisation."
+          ],
+          "why": [
+            "If a piece of data sits in one place, a change means changing only that place. If it sits in many places, sooner or later an old version stays behind."
+          ],
+          "simpler": [
+            "Think of a password manager. Change a password there and it works everywhere you use it. If the passwords are scattered on notes, you always overlook some."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "practice",
+          "title": "What you see in practice",
+          "teach": [
+            "What you see in practice: tables with a hundred columns and names like ZZ_STOP_RSN_CD, because a supplier built them that way. Ask for a data model: a drawing of the tables and how they hang together.\n\nTypical failure: a machine or item that has a different number in two systems. Sharp question: “Is the machine number in the MES the same as in the maintenance system, and if not, where is the translation kept?”"
+          ],
+          "why": [
+            "A supplier picks names and numbers for its own convenience. Without a drawing of the data model you have to guess how tables fit together, and two systems do not link up on their own."
+          ],
+          "simpler": [
+            "Think of city maps on which the same street has a different name on each map. Without a list that links the names, you cannot find the street of a map on the others."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "An MES has three tables. Machines: machine number (primary key), name, hall. Orders: order number (primary key), item, quantity. Stops: stop number (primary key), machine number, order number, start time, minutes, reason.\n\nStep 1: in Stops, machine number and order number are foreign keys. Step 2: row 88412 says: M-0317, order 50021, 14:05, 23 minutes, “material”. Step 3: in Machines, M-0317 is “Press 3, hall B”. Step 4: so you know Press 3 in hall B stood still for 23 minutes on order 50021, without the name being stored in Stops."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "An MES has three tables. Machines: machine number (primary key), name, hall. Orders: order number (primary key), item, quantity. Stops: stop number (primary key), machine number, order number, start time, minutes, reason.\n\nStep 1: in Stops, machine number and order number are foreign keys. Step 2: row 88412 says: M-0317, order 50021, 14:05, 23 minutes, “material”. Step 3: in Machines, M-0317 is “Press 3, hall B”. Step 4: so you know Press 3 in hall B stood still for 23 minutes on order 50021, without the name being stored in Stops."
-      },
       "said": "What the data analyst says: “Don’t join on machine name, it isn’t unique. Use the machine number, that’s the key.”",
       "recall": [
         {
@@ -1858,6 +1922,48 @@ export default {
           ],
           "answer": "Each column has a fixed type of data it accepts",
           "why": "A column for minutes accepts only numbers. That keeps the data usable for calculation."
+        },
+        {
+          "q": "Which statements about tables in practice are true? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "A data model is the same as a backup of the database",
+            "A data model is a drawing of the tables and how they hang together",
+            "If a machine has a different number in two systems, you need a translation",
+            "A machine name is a fine key for linking two systems",
+            "Odd column names occur because a supplier built the tables that way"
+          ],
+          "answers": [
+            "A data model is a drawing of the tables and how they hang together",
+            "If a machine has a different number in two systems, you need a translation",
+            "Odd column names occur because a supplier built the tables that way"
+          ],
+          "why": "A data model is a drawing of the tables. If a machine has a different number in two systems you need a translation, and column names are often the supplier’s doing. A name is not a good key, because it is not unique."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each situation to what goes with it.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Press 3 gets a new name",
+              "Change one row in the machine table"
+            ],
+            [
+              "Keep each piece of data in only one place",
+              "Normalisation"
+            ],
+            [
+              "Changing a stop in Excel in thousands of places",
+              "One always goes wrong"
+            ],
+            [
+              "Data in tables that refer to each other",
+              "A relational database"
+            ]
+          ],
+          "why": "A new name touches one row, because each piece of data sits in one place. That is called normalisation. Excel has no such single place, and tables that refer to each other form a relational database."
         }
       ],
       "situation": {
@@ -1915,17 +2021,93 @@ export default {
           "why": "SUM adds up the minutes, GROUP BY reason makes one line per reason."
         }
       ],
-      "teach": [
-        "SQL (Structured Query Language) is the language for getting data out of a relational database. A query is one question to the database, such as “give me all stops from yesterday”. SQL has been a standard since 1986, and almost every system speaks it, with small dialect differences.\n\nYou don’t need to write SQL to talk with IT, but being able to read a query helps enormously: then you see what a report really counts.",
-        "The basics have three parts. SELECT says which columns you want. FROM says from which table. WHERE filters the rows.\n\nExample: SELECT machine_no, minutes FROM stops WHERE reason = 'changeover'. In words: give machine number and minutes of all stops with reason changeover. Whatever isn’t in the WHERE counts: forget a date filter and you get every changeover since the system existed.",
-        "GROUP BY makes groups and calculates per group, together with functions such as SUM (add up), COUNT (count) and AVG (average). SELECT reason, SUM(minutes) FROM stops GROUP BY reason gives the total minutes per reason: the basis of a Pareto (a bar chart sorted from largest to smallest cause).\n\nCOUNT counts rows, SUM adds up values. Ten short stops of 2 minutes and one long one of 60: COUNT says 11 stops, SUM says 80 minutes.",
-        "JOIN links two tables through a key. SELECT m.name, s.minutes FROM stops s JOIN machines m ON s.machine_no = m.machine_no gives the machine name with each stop.\n\nBy default a JOIN only shows rows that have a match in both tables. If a machine is missing from the machine table, its stops silently drop out of the result. That is a well-known source of “where did my minutes go?”",
-        "What matters in practice: heavy queries on the production database of an MES can slow the system down while the line runs on it. That is why analysts often get read-only access, to a copy or a reporting database.\n\nTypical failure: a report that shows “downtime per line”, but whose WHERE only includes unplanned stops, without anyone knowing. Sharp question for its maker: “May I see the query, and what’s in the WHERE?”"
+      "parts": [
+        {
+          "id": "intro",
+          "title": "What SQL is",
+          "teach": [
+            "SQL (Structured Query Language) is the language for getting data out of a relational database. A query is one question to the database, such as “give me all stops from yesterday”. SQL has been a standard since 1986, and almost every system speaks it, with small dialect differences.\n\nYou don’t need to write SQL to talk with IT, but being able to read a query helps enormously: then you see what a report really counts."
+          ],
+          "why": [
+            "A database does not understand ordinary sentences, so you ask in a fixed language. Reading a query shows which data a report really includes."
+          ],
+          "simpler": [
+            "Think of a navigation app. You enter where you want to go in a fixed form, and the app finds the route. Without that fixed form the app does not understand you."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "basics",
+          "title": "SELECT, FROM and WHERE",
+          "teach": [
+            "The basics have three parts. SELECT says which columns you want. FROM says from which table. WHERE filters the rows.\n\nExample: SELECT machine_no, minutes FROM stops WHERE reason = 'changeover'. In words: give machine number and minutes of all stops with reason changeover. Whatever isn’t in the WHERE counts: forget a date filter and you get every changeover since the system existed."
+          ],
+          "why": [
+            "Every query answers three questions: which columns, from which table, which rows. What the WHERE does not exclude ends up in the result, so a forgotten filter gives far too many rows."
+          ],
+          "simpler": [
+            "Think of the filters on a job site. You choose what you want to see, where it comes from and which vacancies count. Switch no filter on and you get to see all vacancies."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "group",
+          "title": "GROUP BY and functions",
+          "teach": [
+            "GROUP BY makes groups and calculates per group, together with functions such as SUM (add up), COUNT (count) and AVG (average). SELECT reason, SUM(minutes) FROM stops GROUP BY reason gives the total minutes per reason: the basis of a Pareto (a bar chart sorted from largest to smallest cause).\n\nCOUNT counts rows, SUM adds up values. Ten short stops and one long one of 60 minutes: COUNT says 11 stops, SUM adds up all the minutes."
+          ],
+          "why": [
+            "GROUP BY puts rows with the same value together, and a function then calculates per group. COUNT looks at the number of rows, SUM at the values themselves, so they answer a different question."
+          ],
+          "simpler": [
+            "Think of savings jars, each labelled with a goal. You put the notes together per goal and count per jar. The number of notes is something else than the amount in the jar."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "join",
+          "title": "JOIN: linking tables",
+          "teach": [
+            "JOIN links two tables through a key. SELECT m.name, s.minutes FROM stops s JOIN machines m ON s.machine_no = m.machine_no gives the machine name with each stop.\n\nBy default a JOIN only shows rows that have a match in both tables. If a machine is missing from the machine table, its stops silently drop out of the result. That is a well-known source of “where did my minutes go?”"
+          ],
+          "why": [
+            "A JOIN lays rows side by side where the key matches. A row without a partner has nothing to lie beside, so it drops out without any warning."
+          ],
+          "simpler": [
+            "Think of a tournament with a player list and a match schedule. You link them through the player number. A player who is not on the schedule anywhere is missing from the combined overview."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "practice",
+          "title": "A query in practice",
+          "teach": [
+            "What matters in practice: heavy queries on the production database of an MES (production system) can slow the system down while the line runs on it. That is why analysts often get read-only access, to a copy or a reporting database.\n\nTypical failure: a report that shows “downtime per line”, but whose WHERE only includes unplanned stops, without anyone knowing. Sharp question for its maker: “May I see the query, and what’s in the WHERE?”"
+          ],
+          "why": [
+            "A heavy query asks a lot of work from the database the line also runs on. A copy takes over that work, so production notices nothing."
+          ],
+          "simpler": [
+            "Think of a copy of the building plan that hangs in the site hut. Everyone may look at it and draw on it, while the original stays safe in the office. Work on the building site simply carries on."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "You want to know which three reasons caused the most downtime on line 2 last week.\n\nStep 1, the table: FROM stops. Step 2, the filter: WHERE line = 2 AND date BETWEEN '2026-11-02' AND '2026-11-08'. Step 3, the groups: GROUP BY reason, with SUM(minutes) and COUNT(*) next to it. Step 4, sorting: ORDER BY SUM(minutes) DESC, from large to small.\n\nResult: changeover 410 minutes in 9 stops, material 260 minutes in 31 stops, press failure 180 minutes in 4 stops. Material has the most stops, changeover the most minutes: both true, and you must know which question you are asking."
+          },
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "You want to know which three reasons caused the most downtime on line 2 last week.\n\nStep 1, the table: FROM stops. Step 2, the filter: WHERE line = 2 AND date BETWEEN '2026-11-02' AND '2026-11-08'. Step 3, the groups: GROUP BY reason, with SUM(minutes) and COUNT(*) next to it. Step 4, sorting: ORDER BY SUM(minutes) DESC, from large to small.\n\nResult: changeover 410 minutes in 9 stops, material 260 minutes in 31 stops, press failure 180 minutes in 4 stops. Material has the most stops, changeover the most minutes: both true, and you must know which question you are asking."
-      },
       "said": "What the data analyst says: “It’s in the WHERE: unplanned stops only. That’s why you’re missing the changeovers in that report.”",
       "recall": [
         {
@@ -1940,11 +2122,15 @@ export default {
           "why": "SELECT picks columns, FROM the table, WHERE the rows, GROUP BY makes groups."
         },
         {
-          "q": "In one shift there are twelve short stops of 3 minutes and two long ones of 45 minutes. What does SUM(minutes) give for this shift?",
-          "number": 126,
-          "tolerance": 0.5,
-          "unit": "min",
-          "why": "Short stops: 12 × 3 = 36 minutes; long: 2 × 45 = 90 minutes; added together. COUNT would give 14."
+          "q": "Which function gives the total minutes of downtime of a shift?",
+          "options": [
+            "COUNT(minutes): counts the number of stops, not the minutes",
+            "SUM(minutes): adds all the minutes together",
+            "AVG(minutes): gives the average length of a stop",
+            "SELECT minutes: shows the column without adding anything up"
+          ],
+          "answer": "SUM(minutes): adds all the minutes together",
+          "why": "SUM adds up the values, so the minutes. COUNT gives the number of rows and AVG the average length."
         },
         {
           "q": "After a JOIN with the machine table, one machine’s stops are missing. What is the most likely cause?",
@@ -1967,6 +2153,49 @@ export default {
           ],
           "answer": "Heavy queries can slow the MES while the line runs on it",
           "why": "Reports run on a copy, so the line isn’t affected."
+        },
+        {
+          "q": "Which statements about SQL are true? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "SQL has been a standard since 1986",
+            "A query is a question to the database",
+            "You have to be able to write SQL to talk with IT",
+            "Being able to read a query shows what a report really counts",
+            "SQL has small dialect differences between database systems"
+          ],
+          "answers": [
+            "SQL has been a standard since 1986",
+            "A query is a question to the database",
+            "Being able to read a query shows what a report really counts",
+            "SQL has small dialect differences between database systems"
+          ],
+          "why": "SQL has been a standard since 1986, with small dialect differences, and a query is a question to the database. You do not need to write SQL to talk with IT, but reading helps you see what a report counts."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each function or clause to what it does.",
+          "kind": "match",
+          "pairs": [
+            [
+              "SUM",
+              "Adds up values"
+            ],
+            [
+              "COUNT",
+              "Counts rows"
+            ],
+            [
+              "AVG",
+              "Calculates the average"
+            ],
+            [
+              "GROUP BY",
+              "Makes groups and calculates per group"
+            ]
+          ],
+          "why": "SUM, COUNT and AVG each calculate in their own way, and GROUP BY lets them calculate per group."
         }
       ],
       "situation": {
@@ -2009,7 +2238,7 @@ export default {
       "title": "Why two reports disagree",
       "pre": [
         {
-          "q": "The MES shows an OEE of 72% for yesterday, the controller’s Power BI report 65%. What is the most common cause?",
+          "q": "The MES (the production system) shows an OEE (the score for how well a machine is used) of 72% for yesterday, the financial controller’s Power BI report (a reporting program) 65%. What is the most common cause?",
           "options": [
             "One of the two systems simply calculates wrongly",
             "Power BI rounds percentages down",
@@ -2020,19 +2249,83 @@ export default {
           "why": "Usually both calculate correctly but measure something different: other planned time, another shift boundary, another refresh time."
         }
       ],
-      "teach": [
-        "Reports almost never disagree because a computer calculates wrongly. They disagree because they count something different. The four usual causes: a different definition, a different period, a different refresh time and a different filter.\n\nA definition: does a changeover count as downtime or as planned time? Does a 2-minute stop count, or only from 5? Two reports each with their own answer each give their own OEE.",
-        "Periods: many systems store time in UTC (the world standard time, an hour behind Dutch time in winter, two in summer). If one report counts the day from 00:00 to 00:00 UTC and the other from 06:00 to 06:00 local time, the start of the early shift, part of the night shift falls into another day.\n\nAround the change to summer or winter time, one night also has an hour more or less.",
-        "Refresh: a data warehouse is a separate database where data from MES, ERP and other systems comes together for reporting. It is filled by ETL (extract, transform, load): a process that fetches the data, converts it and loads it, often once a night.\n\nSo the refresh time decides how old the numbers are. The MES screen shows now; the report from the data warehouse shows the state at 03:00 last night. Comparing in the afternoon means comparing two moments.",
-        "The solution is a single source of truth: agreeing per number which system and which definition lead, and recording that in a glossary with formulas. Other reports refer to it or explain why they differ.\n\nThat is a conversation first, technology second. Production and finance must agree on what “available time” is; IT then puts it in place.",
-        "What experts discuss: one central definition, or a variant per department that is named openly. Production wants OEE to see losses, finance wants utilisation to allocate costs: those may be different numbers, as long as they have different names.\n\nTypical failure: two reports both called “OEE” with different formulas. Sharp question when numbers clash: “Which period, which definition, which refresh time and which filter is in each of the two?”"
+      "parts": [
+        {
+          "id": "causes",
+          "title": "Four usual causes",
+          "teach": [
+            "Reports almost never disagree because a computer calculates wrongly. They disagree because they count something different. The four usual causes: a different definition, a different period, a different refresh time and a different filter.\n\nA definition: does a changeover count as downtime or as planned time? Does a 2-minute stop count, or only from 5? Two reports each with their own answer each give their own OEE."
+          ],
+          "why": [
+            "Two reports do not count the same thing automatically, even when they sit on the same data. Any difference in definition, period, refresh time or filter changes what is counted."
+          ],
+          "simpler": [
+            "Think of weather apps that show a different temperature. They do not measure at the same spot, at the same moment or with the same method. None of them calculates wrongly."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "time",
+          "title": "Periods and UTC",
+          "teach": [
+            "Periods: many systems store time in UTC (the world standard time, an hour behind Dutch time in winter, two in summer). If one report counts the day from 00:00 to 00:00 UTC and the other from 06:00 to 06:00 local time, the start of the early shift, part of the night shift falls into another day.\n\nAround the change to summer or winter time, one night also has an hour more or less."
+          ],
+          "why": [
+            "Whoever starts the day at a different time puts different hours in the same day. So part of a shift can belong to one day in one report and to another day in the other."
+          ],
+          "simpler": [
+            "Think of a video call with family abroad. For you it is morning, for them still night. If you do not agree which clock counts, you are each ready at different moments."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "refresh",
+          "title": "Refreshing and the data warehouse",
+          "teach": [
+            "Refresh: a data warehouse is a separate database where data from MES, ERP and other systems comes together for reporting. It is filled by ETL (extract, transform, load): a process that fetches the data, converts it and loads it, often once a night.\n\nSo the refresh time decides how old the numbers are. The MES screen shows now; the report from the data warehouse shows the state at 03:00 last night. Comparing in the afternoon means comparing two moments."
+          ],
+          "why": [
+            "A data warehouse is a copy that is updated at set moments. Between two updates the copy stands still while the source system carries on, so the gap grows for the rest of the day."
+          ],
+          "simpler": [
+            "Think of a morning paper and a news site. The paper shows the state from during the night, the site what is happening now. Read them side by side and they seem to contradict each other."
+          ],
+          "ask": [
+            "r0",
+            "r2"
+          ]
+        },
+        {
+          "id": "source",
+          "title": "A single source of truth",
+          "teach": [
+            "The solution is a single source of truth: agreeing per number which system and which definition lead, and recording that in a glossary with formulas. Other reports refer to it or explain why they differ.\n\nThat is a conversation first, technology second. Production and finance must agree on what “available time” is; IT then puts it in place.",
+            "What experts discuss: one central definition, or a variant per department that is named openly. Production wants OEE to see losses, finance wants utilisation to allocate costs: those may be different numbers, as long as they have different names.\n\nTypical failure: two reports both called “OEE” with different formulas. Sharp question when numbers clash: “Which period, which definition, which refresh time and which filter is in each of the two?”"
+          ],
+          "why": [
+            "As long as each department picks its own definition, the numbers differ. Agreeing first what counts makes every report use the same basis.",
+            "Differences are not always wrong, as long as the name makes clear what is measured. When numbers clash you have to compare four things side by side."
+          ],
+          "simpler": [
+            "Think of the rulebook of a league. Every match uses the same rules, so the table is the same everywhere. If every team used rules of its own, the table would mean nothing.",
+            "Think of step counters on a watch and on a phone. They do not count exactly the same and start at a different moment. Only when you know what each counter does can you compare the numbers."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "The MES says: line 3 made 9,800 good parts yesterday. The data-warehouse report says 9,150. What you know: the MES counts the day from 06:00 to 06:00 local time. The data warehouse counts from 00:00 to 00:00 UTC, and it is winter, so that is 01:00 to 01:00 local time. At night the line makes about 130 good parts an hour, and the ETL ran at 03:00 last night.\n\nFirst difference: the data warehouse starts 5 hours earlier and stops 5 hours earlier than the MES.",
+            "ask": "Does the different day boundary explain the 650-part gap if the line ran all night, and what else would you check?",
+            "reveal": "Tempting conclusion: five hours of night output is about 650 parts, exactly the gap. But the data warehouse misses 01:00 to 06:00 today, while it counts 01:00 to 06:00 of yesterday. If both nights ran equally well, those cancel out: the gap then doesn’t come from the day boundary.\n\nSo look at the other causes: did one of the nights run differently, with a breakdown or changeover? Does the data warehouse leave out rejects that were later accepted? And did corrections reach the MES after 03:00? The data warehouse only picks those up tomorrow."
+          },
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "The MES says: line 3 made 9,800 good parts yesterday. The data-warehouse report says 9,150. What you know: the MES counts the day from 06:00 to 06:00 local time. The data warehouse counts from 00:00 to 00:00 UTC, and it is winter, so that is 01:00 to 01:00 local time. At night the line makes about 130 good parts an hour, and the ETL ran at 03:00 last night.\n\nFirst difference: the data warehouse starts 5 hours earlier and stops 5 hours earlier than the MES.",
-        "ask": "How much of the 650-part gap does the different day boundary explain if the line ran all night, and what else would you check?",
-        "reveal": "Tempting sum: 5 hours × 130 = 650, exactly the gap. But the data warehouse misses 01:00 to 06:00 today, while it counts 01:00 to 06:00 of yesterday. If both nights ran equally well, those cancel out: the gap then doesn’t come from the day boundary.\n\nSo look at the other causes: did one of the nights run differently, with a breakdown or changeover? Does the data warehouse leave out rejects that were later accepted? And did corrections reach the MES after 03:00? The data warehouse only picks those up tomorrow."
-      },
       "said": "What the controller says: “My report is the state at 03:00 last night, in UTC. Your MES screen is live, in local time. Of course they differ.”",
       "recall": [
         {
@@ -2047,12 +2340,16 @@ export default {
           "why": "Extract, transform, load: fetch, convert, load, often once a night."
         },
         {
-          "q": "A system stores time in UTC. It is summer in the Netherlands. A stop began at 05:30 UTC. What time was that on the plant clock? Answer in hours as a decimal, for example 8.5 for half past eight.",
-          "number": 7.5,
-          "tolerance": 0.05,
-          "unit": "hours",
+          "q": "A system stores time in UTC. It is summer in the Netherlands. A stop began at 05:30 UTC. What time was that on the plant clock?",
+          "options": [
+            "06:30",
+            "05:30",
+            "03:30",
+            "07:30"
+          ],
+          "answer": "07:30",
           "hint": "Is Dutch time ahead of UTC or behind it, and by how much in summer?",
-          "why": "Summer time = UTC + 2 hours; 05:30 plus 2 hours is half past seven in the morning, so in the early shift if it starts at 06:00, not in the night shift."
+          "why": "In summer Dutch time runs two hours ahead of UTC: 05:30 UTC is 07:30 on the plant clock, so in the early shift if it starts at 06:00."
         },
         {
           "q": "The MES screen and a data-warehouse report differ in the afternoon. The data warehouse refreshes at 03:00. What is a logical explanation?",
@@ -2075,6 +2372,48 @@ export default {
           ],
           "answer": "One leading definition per number; variants get a different name",
           "why": "A single source of truth starts with agreeing definitions, not with technology."
+        },
+        {
+          "q": "Which statements about the causes of different reports are true? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Reports usually differ because a computer calculates wrongly",
+            "A different definition of downtime gives a different OEE",
+            "A different period does not change the result",
+            "A different filter can leave stops out of view",
+            "A different refresh time gives numbers from a different moment"
+          ],
+          "answers": [
+            "A different definition of downtime gives a different OEE",
+            "A different filter can leave stops out of view",
+            "A different refresh time gives numbers from a different moment"
+          ],
+          "why": "Reports differ because they count something different: the definition, the period, the refresh time or the filter. A different period does change the result, and a computer rarely calculates wrongly."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to what it is.",
+          "kind": "match",
+          "pairs": [
+            [
+              "ETL",
+              "Fetching, converting and loading data"
+            ],
+            [
+              "Data warehouse",
+              "A separate database where data from several systems comes together"
+            ],
+            [
+              "UTC",
+              "The world standard time"
+            ],
+            [
+              "Single source of truth",
+              "Agreeing per number which system and definition lead"
+            ]
+          ],
+          "why": "ETL fills the data warehouse, UTC is the standard time many systems store in and a single source of truth is the agreement on what leads."
         }
       ],
       "situation": {
@@ -2128,28 +2467,108 @@ export default {
           "why": "Every stop is combined with every operator: 4 × 3 = 12 rows instead of 4."
         }
       ],
-      "teach": [
-        "Fan-out is the double counting you get when you join two “many” tables through the same key. An order with 3 operators and 4 stops gives 12 rows after the join: each stop appears 3 times. Add up the minutes and they are tripled.\n\nThe result looks believable and gives no error. You only see it when you compare the number of rows before and after the join.",
-        "NULL in a database means: unknown, not filled in. It is not zero. A stop without a reason has NULL in the reason column; a stop of 0 minutes has the number 0.\n\nFunctions treat it differently. COUNT(reason) skips NULL, COUNT(*) counts every row. AVG(minutes) averages without the NULL rows. If 30% of stops have no duration, the average is only right for the 70% that were filled in.",
-        "For reporting, analysts often build a star schema: in the middle a fact table with the events and numbers, such as each stop with its minutes, and around it dimension tables with the descriptions, such as machine, item, date and shift.\n\nThat makes reports fast and prevents fan-out, provided each dimension has only one row per key. Power BI and most reporting tools work best with such a model.",
-        "Technology doesn’t solve everything. Data quality depends on who enters and maintains the data. A data owner is the person or department that decides what a piece of data means and makes sure it is right: production for stop reasons, maintenance for machine master data, planning for cycle times.\n\nWithout an owner IT patches symptoms in the report while the cause is on the floor: a reason code nobody understands, a field operators skip.",
-        "What experts discuss: cleaning data in the report, or at the source. Cleaning in the report is fast, but every new report has to do it again. At the source is slower, but afterwards it is right everywhere.\n\nTypical failure: a dashboard with a nice average while half the fields are empty. Sharp question: “What percentage of stops has a reason and a duration, and how many rows did we have before and after the join?”"
+      "parts": [
+        {
+          "id": "fanout",
+          "title": "Fan-out: counting twice",
+          "teach": [
+            "Fan-out is the double counting you get when you join two “many” tables through the same key. An order with 3 operators and 4 stops gives 12 rows after the join: each stop appears 3 times. Add up the minutes and they are tripled.\n\nThe result looks believable and gives no error. You only see it when you compare the number of rows before and after the join."
+          ],
+          "why": [
+            "A join combines every row on the left with every matching row on the right. If there are several on the right, the left row is repeated and a sum counts that row several times."
+          ],
+          "simpler": [
+            "Think of the gift list at a birthday party. If you write down the gifts again for each guest, the list looks far longer than the number of gifts. Count it all and you overcount."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "null",
+          "title": "NULL means unknown",
+          "teach": [
+            "NULL in a database means: unknown, not filled in. It is not zero. A stop without a reason has NULL in the reason column; a stop of 0 minutes has the number 0.\n\nFunctions treat it differently. COUNT(reason) skips NULL, COUNT(*) counts every row. AVG(minutes) averages without the NULL rows. If 30% of stops have no duration, the average is only right for the 70% that were filled in."
+          ],
+          "why": [
+            "An empty field says nothing about the value, while a zero is a value. Functions that make averages or counts have to choose what to do with the empty fields."
+          ],
+          "simpler": [
+            "Think of a tax form. An empty box is something else than writing a zero. An empty box says nothing, a zero says the amount is zero. A calculator has to know the difference."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "star",
+          "title": "The star schema",
+          "teach": [
+            "For reporting, analysts often build a star schema: in the middle a fact table with the events and numbers, such as each stop with its minutes, and around it dimension tables with the descriptions, such as machine, item, date and shift.\n\nThat makes reports fast and prevents fan-out, provided each dimension has only one row per key. Power BI (a reporting program) and most reporting tools work best with such a model."
+          ],
+          "why": [
+            "The fact table keeps what happened, the dimension tables describe it. Because each description sits in its own table with one row per key, a join cannot multiply the facts."
+          ],
+          "simpler": [
+            "Think of a pinboard with the appointments in the middle and cards around it explaining who or what is involved. The appointments stay short, and the explanation sits neatly on a card."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "owner",
+          "title": "The data owner",
+          "teach": [
+            "Technology doesn’t solve everything. Data quality depends on who enters and maintains the data. A data owner is the person or department that decides what a piece of data means and makes sure it is right: production for stop reasons, maintenance for machine master data, planning for cycle times.\n\nWithout an owner IT patches symptoms in the report while the cause is on the floor: a reason code nobody understands, a field operators skip."
+          ],
+          "why": [
+            "Only whoever creates and uses the data knows what a code means and when it is right. Improving a report does not change what is filled in on the floor."
+          ],
+          "simpler": [
+            "Think of a broken street lamp. The municipality is the owner and decides whether it is fixed. A passer-by who replaces the bulb does not solve the problem for the whole street."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "practice",
+          "title": "Source or report cleaning",
+          "teach": [
+            "What experts discuss: cleaning data in the report, or at the source. Cleaning in the report is fast, but every new report has to do it again. At the source is slower, but afterwards it is right everywhere.\n\nTypical failure: a dashboard with a nice average while half the fields are empty. Sharp question: “What percentage of stops has a reason and a duration, and how many rows did we have before and after the join?”"
+          ],
+          "why": [
+            "Cleaning in the report repairs only that report. At the source you improve the data once, and every report afterwards uses the better version."
+          ],
+          "simpler": [
+            "Think of purifying water at the source or fitting a filter on every tap. Purify at the source and the water is good everywhere. With filters on the taps you have to fit every new tap again."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "A report shows 1,260 minutes of downtime on line 5 in week 44. The MES stop log says 420 minutes in 18 stops. The analyst joined the stop table to the table of assigned operators, through the order number. In week 44 line 5 ran every order with 3 operators.\n\nRatio: the report shows three times as much as the stop log.",
+            "ask": "What happened, how do you recognise it, and how do you fix it?",
+            "reveal": "Fan-out: each stop was joined to each of the 3 operators, so each stop counts 3 times. You recognise it from the row count: 18 stops became 54 rows.\n\nFix: first add up the minutes per order and only then join to the operators, or don’t join the operators at all if this question doesn’t need them. In a star schema, stops and staffing would be two separate fact tables, each with its own count."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "A report shows 1,260 minutes of downtime on line 5 in week 44. The MES stop log says 420 minutes in 18 stops. The analyst joined the stop table to the table of assigned operators, through the order number. In week 44 line 5 ran every order with 3 operators.\n\nRatio: 1,260 / 420 = 3.",
-        "ask": "What happened, how do you recognise it, and how do you fix it?",
-        "reveal": "Fan-out: each stop was joined to each of the 3 operators, so each stop counts 3 times. You recognise it from the row count: 18 stops became 54 rows.\n\nFix: first add up the minutes per order and only then join to the operators, or don’t join the operators at all if this question doesn’t need them. In a star schema, stops and staffing would be two separate fact tables, each with its own count."
-      },
       "said": "What the data analyst says: “Your number is exactly three times too high. That’s fan-out: you tied stops and operators together through the order.”",
       "recall": [
         {
-          "q": "An order has 2 operators and 5 stops, together 70 minutes of downtime. You join operators and stops through the order number and add up the minutes. What total does the report show, in minutes?",
-          "number": 140,
-          "tolerance": 0.5,
-          "unit": "min",
+          "q": "An order has 2 operators and 5 stops. You join operators and stops to the order through the order number and add up the downtime minutes. What do you expect of that total?",
+          "options": [
+            "Twice too high: each stop counts once for every operator",
+            "It is right, because each stop appears in it once",
+            "Too low, because stops without an operator drop out",
+            "Five times too high: once per stop"
+          ],
+          "answer": "Twice too high: each stop counts once for every operator",
           "hint": "How often does each stop appear after the join?",
-          "why": "Each stop is combined with each of the 2 operators: 5 × 2 = 10 rows, so every stop counts twice: 2 × 70 = 140 minutes instead of 70."
+          "why": "Each stop is combined with each operator, so with 2 operators every stop counts twice. The total is twice as high."
         },
         {
           "q": "In some rows the column with downtime minutes holds NULL. How do you read that, before you calculate an average?",
@@ -2168,13 +2587,13 @@ export default {
             "The events with their numbers, such as stops with minutes",
             "The descriptions, such as the machine name, its type and the hall it stands in",
             "The report’s users and their rights and passwords",
-            "The definitions and formulas of the KPIs in the report"
+            "The definitions and formulas of the indicators in the report"
           ],
           "answer": "The events with their numbers, such as stops with minutes",
           "why": "The fact table holds what happened; the dimension tables describe it."
         },
         {
-          "q": "The stop reasons in the MES are messy. Who should decide which reason codes exist and what they mean?",
+          "q": "The stop reasons in the MES (the system that steers the line) are messy. Who should decide which reason codes exist and what they mean?",
           "options": [
             "The IT department, because it runs the MES",
             "The supplier of the MES",
@@ -2183,6 +2602,47 @@ export default {
           ],
           "answer": "The data owner in production",
           "why": "Meaning and quality belong with whoever creates and uses the data. IT puts it in place."
+        },
+        {
+          "q": "Which statements about data quality in reports and source systems are true? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Cleaning at the source is slower, but afterwards it is right in the reports",
+            "Cleaning in the report also solves it for new reports",
+            "A nice average can mislead when half the fields are empty",
+            "If a join gives no error, the number of rows is right",
+            "The data owner does not need to know what the data means"
+          ],
+          "answers": [
+            "Cleaning at the source is slower, but afterwards it is right in the reports",
+            "A nice average can mislead when half the fields are empty"
+          ],
+          "why": "Cleaning at the source is slower but works everywhere. An average says little when many fields are empty. A join gives no error on double counting, so compare the number of rows."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each function or value to how it treats NULL.",
+          "kind": "match",
+          "pairs": [
+            [
+              "COUNT(reason)",
+              "Skips NULL"
+            ],
+            [
+              "COUNT(*)",
+              "Counts every row"
+            ],
+            [
+              "AVG(minutes)",
+              "Averages without the NULL rows"
+            ],
+            [
+              "A stop of 0 minutes",
+              "Holds the number 0, not NULL"
+            ]
+          ],
+          "why": "COUNT(reason) and AVG ignore NULL, COUNT(*) counts every row and a stop of 0 minutes is not NULL."
         }
       ],
       "situation": {

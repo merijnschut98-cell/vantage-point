@@ -4344,6 +4344,32 @@
       "failover",
       "fallback",
       "chain"
+    ],
+    "eng.itbasics.tables": [
+      "basics",
+      "keys",
+      "oneplace",
+      "practice"
+    ],
+    "eng.itbasics.sql": [
+      "intro",
+      "basics",
+      "group",
+      "join",
+      "practice"
+    ],
+    "eng.itbasics.reports": [
+      "causes",
+      "time",
+      "refresh",
+      "source"
+    ],
+    "eng.itbasics.datamodel": [
+      "fanout",
+      "null",
+      "star",
+      "owner",
+      "practice"
     ]
   }
 }

@@ -1794,7 +1794,7 @@ export default {
       "title": "Tabellen, rijen en sleutels",
       "pre": [
         {
-          "q": "In het MES staat een stilstand met alleen de machinenaam “Pers 3”. Er blijken twee machines te zijn die zo heten, in twee hallen. Wat had dat voorkomen?",
+          "q": "In het MES (het productiesysteem) staat een stilstand met alleen de machinenaam “Pers 3”. Er blijken twee machines te zijn die zo heten, in twee hallen. Wat had dat voorkomen?",
           "options": [
             "Een snellere database op een nieuwe server",
             "Meer kolommen in de tabel met stilstanden",
@@ -1805,17 +1805,81 @@ export default {
           "why": "Namen kunnen dubbel voorkomen en veranderen. Een uniek nummer, de primaire sleutel, wijst altijd precies één machine aan."
         }
       ],
-      "teach": [
-        "Een database is een georganiseerde verzameling gegevens die een programma kan opslaan, zoeken en bijwerken. Achter bijna elk MES, ERP en historian zit er een; bekende merken zijn Microsoft SQL Server, Oracle en PostgreSQL.\n\nDe meeste bedrijfssystemen gebruiken een relationele database (relational database): de gegevens staan in tabellen die naar elkaar verwijzen.",
-        "Een tabel lijkt op een Excel-blad met vaste regels. Elke rij is één ding: één order, één stilstand, één machine. Elke kolom is één eigenschap van dat ding: ordernummer, starttijd, duur in minuten, reden.\n\nAnders dan in Excel ligt per kolom vast wat erin mag: een datum, een getal, tekst van maximaal 50 tekens. Typ je “ongeveer 10” in een kolom voor minuten, dan weigert de database het. Dat is lastig, en precies de bedoeling.",
-        "Een primaire sleutel (primary key) is de kolom die elke rij uniek maakt, zoals een machinenummer of ordernummer. Twee rijen met dezelfde sleutel kunnen niet bestaan.\n\nEen vreemde sleutel (foreign key) is een kolom die naar de primaire sleutel van een andere tabel wijst. In de tabel met stilstanden staat niet de machinenaam, maar het machinenummer M-0317. Wil je de naam weten, dan zoek je M-0317 op in de tabel met machines.",
-        "Waarom die omweg? Omdat je elk gegeven dan maar op één plek bewaart. Krijgt Pers 3 een nieuwe naam, dan pas je één rij aan in de tabel met machines, en alle 4.000 stilstanden van die pers kloppen meteen weer.\n\nIn Excel zou je 4.000 cellen moeten aanpassen, en er gaat er altijd één mis. Dit principe, elk gegeven op één plek, heet normaliseren (normalisation).",
-        "Wat je in de praktijk ziet: tabellen met honderd kolommen en namen als ZZ_STOP_RSN_CD, omdat een leverancier ze zo heeft gemaakt. Vraag om een datamodel (data model): een tekening van de tabellen en hoe ze aan elkaar hangen.\n\nTypische fout: een machine of artikel dat in twee systemen een ander nummer heeft. Scherpe vraag: “Is het machinenummer in het MES hetzelfde als in het onderhoudssysteem, en zo niet, waar staat de vertaling?”"
+      "parts": [
+        {
+          "id": "basics",
+          "title": "Database, tabel en kolomtypes",
+          "teach": [
+            "Een database is een georganiseerde verzameling gegevens die een programma kan opslaan, zoeken en bijwerken. Achter bijna elk MES, ERP (bedrijfssysteem) en historian (database voor machinewaarden) zit er een; bekende merken zijn Microsoft SQL Server, Oracle en PostgreSQL.\n\nDe meeste bedrijfssystemen gebruiken een relationele database (relational database): de gegevens staan in tabellen die naar elkaar verwijzen.",
+            "Een tabel lijkt op een Excel-blad met vaste regels. Elke rij is één ding: één order, één stilstand, één machine. Elke kolom is één eigenschap van dat ding: ordernummer, starttijd, duur in minuten, reden.\n\nAnders dan in Excel ligt per kolom vast wat erin mag: een datum, een getal, tekst van maximaal 50 tekens. Typ je “ongeveer 10” in een kolom voor minuten, dan weigert de database het. Dat is lastig, en precies de bedoeling."
+          ],
+          "why": [
+            "Een database bewaart gegevens op een vaste, doorzoekbare manier. Bij een relationele database staan ze in tabellen die naar elkaar verwijzen, zodat een programma ze snel kan vinden en bijwerken.",
+            "De database controleert bij het invullen of een waarde past bij het soort kolom. Zo komt er geen rommel in de data en kun je er later betrouwbaar mee rekenen."
+          ],
+          "simpler": [
+            "Denk aan een archiefkast met vaste laden. Alles wat je bewaart krijgt een eigen plek, en een medewerker vindt er snel weer iets uit terug. Een database is zo’n kast voor een programma.",
+            "Denk aan een plakboek met een vakje voor elk plaatje. In dat vakje past alleen het juiste soort plaatje, ander materiaal past er niet in. Een kolom werkt zo: er past alleen het juiste soort gegeven in."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "keys",
+          "title": "Primaire en vreemde sleutel",
+          "teach": [
+            "Een primaire sleutel (primary key) is de kolom die elke rij uniek maakt, zoals een machinenummer of ordernummer. Twee rijen met dezelfde sleutel kunnen niet bestaan.\n\nEen vreemde sleutel (foreign key) is een kolom die naar de primaire sleutel van een andere tabel wijst. In de tabel met stilstanden staat niet de machinenaam, maar het machinenummer M-0317. Wil je de naam weten, dan zoek je M-0317 op in de tabel met machines."
+          ],
+          "why": [
+            "Een primaire sleutel maakt een rij aanwijsbaar zonder dubbelzinnigheid. Een vreemde sleutel bewaart alleen dat nummer, zodat je de rest altijd in de andere tabel kunt opzoeken."
+          ],
+          "simpler": [
+            "Denk aan een burgerservicenummer. Namen kunnen vaker voorkomen, maar het nummer hoort bij een persoon. Een formulier dat alleen dat nummer noemt, wijst toch naar de juiste persoon."
+          ],
+          "ask": [
+            "r0",
+            "r1"
+          ]
+        },
+        {
+          "id": "oneplace",
+          "title": "Elk gegeven op één plek",
+          "teach": [
+            "Waarom die omweg? Omdat je elk gegeven dan maar op één plek bewaart. Krijgt Pers 3 een nieuwe naam, dan pas je één rij aan in de tabel met machines, en alle 4.000 stilstanden van die pers kloppen meteen weer.\n\nIn Excel zou je 4.000 cellen moeten aanpassen, en er gaat er altijd één mis. Dit principe, elk gegeven op één plek, heet normaliseren (normalisation)."
+          ],
+          "why": [
+            "Staat een gegeven op een plek, dan pas je bij een wijziging ook maar een plek aan. Staat het op veel plekken, dan blijft er vroeg of laat een oude versie staan."
+          ],
+          "simpler": [
+            "Denk aan een wachtwoordmanager. Verander je daar een wachtwoord, dan werkt het overal waar je het gebruikt. Staan de wachtwoorden verspreid op briefjes, dan vergeet je er altijd wel een."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "practice",
+          "title": "Wat je in de praktijk ziet",
+          "teach": [
+            "Wat je in de praktijk ziet: tabellen met honderd kolommen en namen als ZZ_STOP_RSN_CD, omdat een leverancier ze zo heeft gemaakt. Vraag om een datamodel (data model): een tekening van de tabellen en hoe ze aan elkaar hangen.\n\nTypische fout: een machine of artikel dat in twee systemen een ander nummer heeft. Scherpe vraag: “Is het machinenummer in het MES hetzelfde als in het onderhoudssysteem, en zo niet, waar staat de vertaling?”"
+          ],
+          "why": [
+            "Een leverancier kiest namen en nummers voor het eigen gemak. Zonder tekening van het datamodel moet je raden hoe tabellen samenhangen, en twee systemen raken niet zomaar aan elkaar gekoppeld."
+          ],
+          "simpler": [
+            "Denk aan stadsplattegronden waarop dezelfde straat per kaart een andere naam heeft. Zonder lijstje dat de namen aan elkaar koppelt, vind je de straat van de ene kaart niet terug op de andere."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Een MES heeft drie tabellen. Machines: machinenummer (primaire sleutel), naam, hal. Orders: ordernummer (primaire sleutel), artikel, aantal. Stilstanden: stopnummer (primaire sleutel), machinenummer, ordernummer, starttijd, minuten, reden.\n\nStap 1: in Stilstanden zijn machinenummer en ordernummer vreemde sleutels. Stap 2: rij 88412 zegt: M-0317, order 50021, 14:05, 23 minuten, “materiaal”. Stap 3: in Machines staat M-0317 als “Pers 3, hal B”. Stap 4: zo weet je dat Pers 3 in hal B 23 minuten stond op order 50021, zonder dat de naam in Stilstanden staat."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Een MES heeft drie tabellen. Machines: machinenummer (primaire sleutel), naam, hal. Orders: ordernummer (primaire sleutel), artikel, aantal. Stilstanden: stopnummer (primaire sleutel), machinenummer, ordernummer, starttijd, minuten, reden.\n\nStap 1: in Stilstanden zijn machinenummer en ordernummer vreemde sleutels. Stap 2: rij 88412 zegt: M-0317, order 50021, 14:05, 23 minuten, “materiaal”. Stap 3: in Machines staat M-0317 als “Pers 3, hal B”. Stap 4: zo weet je dat Pers 3 in hal B 23 minuten stond op order 50021, zonder dat de naam in Stilstanden staat."
-      },
       "said": "Wat de data-analist zegt: “Koppel niet op machinenaam, die is niet uniek. Gebruik het machinenummer, dat is de sleutel.”",
       "recall": [
         {
@@ -1846,7 +1910,7 @@ export default {
           "tolerance": 0.1,
           "unit": "rijen",
           "hint": "Een pers hernoemen raakt de tabel met machines. Hier is het machinenummer zelf fout: waar staat dat per stilstand?",
-          "why": "Het machinenummer is een vreemde sleutel in elke rij van de stilstanden, dus alle 6 rijen gaan van M-0317 naar M-0322. De tabel met machines blijft zoals hij is. Een nieuwe naam verandert daarentegen maar één rij in de tabel met machines."
+          "why": "Het machinenummer is een vreemde sleutel in elke rij van de stilstanden, dus alle 6 rijen gaan van M-0317 naar M-0322. De tabel met machines blijft ongewijzigd. Een nieuwe naam verandert daarentegen maar één rij in de tabel met machines."
         },
         {
           "q": "Waarom weigert een database “ongeveer 10” in een kolom voor minuten?",
@@ -1858,6 +1922,48 @@ export default {
           ],
           "answer": "Per kolom ligt vast welk soort gegeven erin mag",
           "why": "Een kolom voor minuten accepteert alleen getallen. Zo blijft de data rekenbaar."
+        },
+        {
+          "q": "Welke uitspraken over tabellen in de praktijk kloppen? Selecteer alles wat klopt.",
+          "kind": "all",
+          "options": [
+            "Een datamodel is hetzelfde als een back-up van de database",
+            "Een datamodel is een tekening van de tabellen en hoe ze aan elkaar hangen",
+            "Heeft een machine in twee systemen een ander nummer, dan heb je een vertaling nodig",
+            "Een machinenaam is een prima sleutel om twee systemen aan elkaar te koppelen",
+            "Rare kolomnamen komen voor omdat een leverancier de tabellen zo heeft gemaakt"
+          ],
+          "answers": [
+            "Een datamodel is een tekening van de tabellen en hoe ze aan elkaar hangen",
+            "Heeft een machine in twee systemen een ander nummer, dan heb je een vertaling nodig",
+            "Rare kolomnamen komen voor omdat een leverancier de tabellen zo heeft gemaakt"
+          ],
+          "why": "Een datamodel is een tekening van de tabellen. Heeft een machine in twee systemen een ander nummer, dan heb je een vertaling nodig, en kolomnamen zijn vaak het werk van de leverancier. Een naam is geen goede sleutel, want die is niet uniek."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke situatie aan wat erbij hoort.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Pers 3 krijgt een nieuwe naam",
+              "Een rij aanpassen in de tabel met machines"
+            ],
+            [
+              "Elk gegeven maar op een plek bewaren",
+              "Normaliseren"
+            ],
+            [
+              "Een stilstand in Excel op duizenden plekken aanpassen",
+              "Er gaat er altijd een mis"
+            ],
+            [
+              "Gegevens in tabellen die naar elkaar verwijzen",
+              "Een relationele database"
+            ]
+          ],
+          "why": "Een nieuwe naam raakt een rij, omdat elk gegeven op een plek staat. Dat heet normaliseren. Excel heeft die ene plek niet, en tabellen die naar elkaar verwijzen vormen een relationele database."
         }
       ],
       "situation": {
@@ -1915,17 +2021,93 @@ export default {
           "why": "SUM telt de minuten op, GROUP BY reden maakt één regel per reden."
         }
       ],
-      "teach": [
-        "SQL (Structured Query Language) is de taal waarmee je gegevens uit een relationele database haalt. Een query is één vraag aan de database, zoals “geef alle stilstanden van gisteren”. SQL is sinds 1986 een standaard, en bijna elk systeem spreekt het, met kleine dialectverschillen.\n\nJe hoeft geen SQL te schrijven om met IT te praten, maar een query kunnen lezen helpt enorm: dan zie je wat een rapport echt telt.",
-        "De basis heeft drie delen. SELECT zegt welke kolommen je wilt. FROM zegt uit welke tabel. WHERE filtert de rijen.\n\nVoorbeeld: SELECT machinenummer, minuten FROM stilstanden WHERE reden = 'omstellen'. In woorden: geef machinenummer en minuten van alle stilstanden met reden omstellen. Wat niet in de WHERE staat, telt mee: vergeet je een filter op datum, dan krijg je alle omstellingen sinds het systeem bestaat.",
-        "GROUP BY maakt groepen en rekent per groep, samen met functies als SUM (optellen), COUNT (tellen) en AVG (gemiddelde). SELECT reden, SUM(minuten) FROM stilstanden GROUP BY reden geeft het totaal aantal minuten per reden: de basis van een pareto (een gesorteerd staafdiagram van grootste naar kleinste oorzaak).\n\nCOUNT telt rijen, SUM telt waarden op. Tien korte stops van 2 minuten en één lange van 60: COUNT zegt 11 stops, SUM zegt 80 minuten.",
-        "JOIN koppelt twee tabellen via een sleutel. SELECT m.naam, s.minuten FROM stilstanden s JOIN machines m ON s.machinenummer = m.machinenummer geeft bij elke stilstand de naam van de machine.\n\nEen JOIN laat standaard alleen rijen zien die in beide tabellen een match hebben. Staat een machine niet in de tabel met machines, dan verdwijnen zijn stilstanden stil uit het resultaat. Dat is een bekende bron van “waar zijn mijn minuten gebleven?”",
-        "Wat in de praktijk telt: zware query’s op de productiedatabase van een MES kunnen het systeem vertragen terwijl de lijn erop draait. Daarom krijgen analisten vaak alleen leesrechten, op een kopie of rapportagedatabase.\n\nTypische fout: een rapport dat “stilstand per lijn” toont, maar in de WHERE alleen ongeplande stops meeneemt, zonder dat iemand het weet. Scherpe vraag aan de maker: “Mag ik de query zien, en wat staat er in de WHERE?”"
+      "parts": [
+        {
+          "id": "intro",
+          "title": "Wat SQL is",
+          "teach": [
+            "SQL (Structured Query Language) is de taal waarmee je gegevens uit een relationele database haalt. Een query is één vraag aan de database, zoals “geef alle stilstanden van gisteren”. SQL is sinds 1986 een standaard, en bijna elk systeem spreekt het, met kleine dialectverschillen.\n\nJe hoeft geen SQL te schrijven om met IT te praten, maar een query kunnen lezen helpt enorm: dan zie je wat een rapport echt telt."
+          ],
+          "why": [
+            "Een database begrijpt geen gewone zinnen, dus je stelt de vraag in een vaste taal. Een query lezen laat zien welke gegevens een rapport echt meeneemt."
+          ],
+          "simpler": [
+            "Denk aan een navigatie-app. Je geeft in een vaste vorm op waar je heen wilt, en de app zoekt de route. Zonder die vaste vorm begrijpt de app je niet."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "basics",
+          "title": "SELECT, FROM en WHERE",
+          "teach": [
+            "De basis heeft drie delen. SELECT zegt welke kolommen je wilt. FROM zegt uit welke tabel. WHERE filtert de rijen.\n\nVoorbeeld: SELECT machinenummer, minuten FROM stilstanden WHERE reden = 'omstellen'. In woorden: geef machinenummer en minuten van alle stilstanden met reden omstellen. Wat niet in de WHERE staat, telt mee: vergeet je een filter op datum, dan krijg je alle omstellingen sinds het systeem bestaat."
+          ],
+          "why": [
+            "Elke query beantwoordt drie vragen: welke kolommen, uit welke tabel, welke rijen. Wat de WHERE niet uitsluit, komt in het resultaat, dus een vergeten filter geeft veel te veel rijen."
+          ],
+          "simpler": [
+            "Denk aan de filters op een vacaturesite. Je kiest wat je wilt zien, waar het staat en welke vacatures meetellen. Zet je geen filter aan, dan krijg je alle vacatures te zien."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "group",
+          "title": "GROUP BY en functies",
+          "teach": [
+            "GROUP BY maakt groepen en rekent per groep, samen met functies als SUM (optellen), COUNT (tellen) en AVG (gemiddelde). SELECT reden, SUM(minuten) FROM stilstanden GROUP BY reden geeft het totaal aantal minuten per reden: de basis van een pareto (een gesorteerd staafdiagram van grootste naar kleinste oorzaak).\n\nCOUNT telt rijen, SUM telt waarden op. Tien korte stops en één lange van 60 minuten: COUNT zegt 11 stops, SUM telt alle minuten op."
+          ],
+          "why": [
+            "GROUP BY legt rijen met dezelfde waarde bij elkaar, en een functie rekent dan per groep. COUNT kijkt naar het aantal rijen, SUM naar de waarden zelf, dus ze beantwoorden een andere vraag."
+          ],
+          "simpler": [
+            "Denk aan spaarpotten met een doel op het etiket. Je legt de briefjes per doel bij elkaar en telt per pot. Het aantal briefjes is iets anders dan het bedrag dat erin zit."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "join",
+          "title": "JOIN: tabellen koppelen",
+          "teach": [
+            "JOIN koppelt twee tabellen via een sleutel. SELECT m.naam, s.minuten FROM stilstanden s JOIN machines m ON s.machinenummer = m.machinenummer geeft bij elke stilstand de naam van de machine.\n\nEen JOIN laat standaard alleen rijen zien die in beide tabellen een match hebben. Staat een machine niet in de tabel met machines, dan verdwijnen de stilstanden van die machine stil uit het resultaat. Dat is een bekende bron van “waar zijn mijn minuten gebleven?”"
+          ],
+          "why": [
+            "Een JOIN legt rijen naast elkaar waar de sleutel overeenkomt. Een rij zonder partner heeft niets om naast te liggen, dus die valt zonder melding weg."
+          ],
+          "simpler": [
+            "Denk aan een toernooi met een spelerslijst en een wedstrijdschema. Je koppelt ze via het spelersnummer. Een speler die nergens op het schema staat, ontbreekt in het gekoppelde overzicht."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "practice",
+          "title": "Een query in de praktijk",
+          "teach": [
+            "Wat in de praktijk telt: zware query’s op de productiedatabase van een MES (productiesysteem) kunnen het systeem vertragen terwijl de lijn erop draait. Daarom krijgen analisten vaak alleen leesrechten, op een kopie of rapportagedatabase.\n\nTypische fout: een rapport dat “stilstand per lijn” toont, maar in de WHERE alleen ongeplande stops meeneemt, zonder dat iemand het weet. Scherpe vraag aan de maker: “Mag ik de query zien, en wat staat er in de WHERE?”"
+          ],
+          "why": [
+            "Een zware query vraagt veel rekenwerk van de database waar de lijn ook op draait. Een kopie neemt dat werk over, dus de productie merkt er niets van."
+          ],
+          "simpler": [
+            "Denk aan een kopie van de bouwtekening die in de keet hangt. Iedereen mag erin kijken en erop tekenen, terwijl het origineel veilig in het kantoor blijft. Het werk op de bouwplaats loopt gewoon door."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Je wilt weten welke drie redenen vorige week de meeste stilstand gaven op lijn 2.\n\nStap 1, de tabel: FROM stilstanden. Stap 2, het filter: WHERE lijn = 2 AND datum BETWEEN '2026-11-02' AND '2026-11-08'. Stap 3, de groepen: GROUP BY reden, met SUM(minuten) en COUNT(*) ernaast. Stap 4, sorteren: ORDER BY SUM(minuten) DESC, van groot naar klein.\n\nUitkomst: omstellen 410 minuten in 9 stops, materiaal 260 minuten in 31 stops, storing pers 180 minuten in 4 stops. Materiaal heeft de meeste stops, omstellen de meeste minuten: allebei waar, en je moet weten welke vraag je stelt."
+          },
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Je wilt weten welke drie redenen vorige week de meeste stilstand gaven op lijn 2.\n\nStap 1, de tabel: FROM stilstanden. Stap 2, het filter: WHERE lijn = 2 AND datum BETWEEN '2026-11-02' AND '2026-11-08'. Stap 3, de groepen: GROUP BY reden, met SUM(minuten) en COUNT(*) ernaast. Stap 4, sorteren: ORDER BY SUM(minuten) DESC, van groot naar klein.\n\nUitkomst: omstellen 410 minuten in 9 stops, materiaal 260 minuten in 31 stops, storing pers 180 minuten in 4 stops. Materiaal heeft de meeste stops, omstellen de meeste minuten: allebei waar, en je moet weten welke vraag je stelt."
-      },
       "said": "Wat de data-analist zegt: “Het staat in de WHERE: alleen ongeplande stops. Daarom mis je de omstellingen in dat rapport.”",
       "recall": [
         {
@@ -1940,11 +2122,15 @@ export default {
           "why": "SELECT kiest kolommen, FROM de tabel, WHERE de rijen, GROUP BY maakt groepen."
         },
         {
-          "q": "Op een dienst zijn er twaalf korte stops van 3 minuten en twee lange van 45 minuten. Wat geeft SUM(minuten) voor deze dienst?",
-          "number": 126,
-          "tolerance": 0.5,
-          "unit": "min",
-          "why": "Korte stops: 12 × 3 = 36 minuten; lange: 2 × 45 = 90 minuten; samen opgeteld. COUNT zou 14 geven."
+          "q": "Welke functie geeft het totaal aantal minuten stilstand van een dienst?",
+          "options": [
+            "COUNT(minuten): telt het aantal stops, niet de minuten",
+            "SUM(minuten): telt alle minuten bij elkaar op",
+            "AVG(minuten): geeft de gemiddelde duur van een stop",
+            "SELECT minuten: toont de kolom zonder iets op te tellen"
+          ],
+          "answer": "SUM(minuten): telt alle minuten bij elkaar op",
+          "why": "SUM telt de waarden op, dus de minuten. COUNT geeft het aantal rijen en AVG de gemiddelde duur."
         },
         {
           "q": "Na een JOIN met de tabel met machines ontbreken stilstanden van één machine. Wat is de waarschijnlijkste oorzaak?",
@@ -1967,6 +2153,49 @@ export default {
           ],
           "answer": "Zware query’s kunnen het MES vertragen terwijl de lijn draait",
           "why": "Rapporten draaien op een kopie, zodat de lijn er geen last van heeft."
+        },
+        {
+          "q": "Welke uitspraken over SQL kloppen? Selecteer alles wat klopt.",
+          "kind": "all",
+          "options": [
+            "SQL is sinds 1986 een standaard",
+            "Een query is een vraag aan de database",
+            "Je moet SQL kunnen schrijven om met IT te praten",
+            "Een query kunnen lezen laat zien wat een rapport echt telt",
+            "SQL heeft kleine dialectverschillen tussen databasesystemen"
+          ],
+          "answers": [
+            "SQL is sinds 1986 een standaard",
+            "Een query is een vraag aan de database",
+            "Een query kunnen lezen laat zien wat een rapport echt telt",
+            "SQL heeft kleine dialectverschillen tussen databasesystemen"
+          ],
+          "why": "SQL is al sinds 1986 een standaard, met kleine dialectverschillen, en een query is een vraag aan de database. Je hoeft SQL niet te schrijven om met IT te praten, maar lezen helpt je zien wat een rapport telt."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke functie of opdracht aan wat die doet.",
+          "kind": "match",
+          "pairs": [
+            [
+              "SUM",
+              "Telt waarden op"
+            ],
+            [
+              "COUNT",
+              "Telt rijen"
+            ],
+            [
+              "AVG",
+              "Rekent het gemiddelde"
+            ],
+            [
+              "GROUP BY",
+              "Maakt groepen en rekent per groep"
+            ]
+          ],
+          "why": "SUM, COUNT en AVG rekenen elk op hun eigen manier, en GROUP BY laat ze per groep rekenen."
         }
       ],
       "situation": {
@@ -2009,7 +2238,7 @@ export default {
       "title": "Waarom twee rapporten verschillen",
       "pre": [
         {
-          "q": "Het MES toont een OEE van 72% voor gisteren, het Power BI-rapport van de controller 65%. Wat is de meest voorkomende oorzaak?",
+          "q": "Het MES (het productiesysteem) toont een OEE (de score voor hoe goed een machine wordt benut) van 72% voor gisteren, het Power BI-rapport (een rapportageprogramma) van de financiële controller 65%. Wat is de meest voorkomende oorzaak?",
           "options": [
             "Een van de twee systemen rekent gewoon fout",
             "Power BI rondt percentages naar beneden af",
@@ -2020,19 +2249,83 @@ export default {
           "why": "Meestal rekenen beide goed, maar meten ze iets anders: andere geplande tijd, andere dienstgrens, ander verversmoment."
         }
       ],
-      "teach": [
-        "Rapporten verschillen bijna nooit doordat een computer verkeerd rekent. Ze verschillen omdat ze iets anders tellen. De vier gewone oorzaken: een andere definitie, een andere periode, een ander moment van verversen en een ander filter.\n\nEen definitie: telt een omstelling als stilstand of als geplande tijd? Telt een stop van 2 minuten mee, of pas vanaf 5? Twee rapporten met elk een eigen antwoord geven elk een eigen OEE.",
-        "Periodes: veel systemen slaan tijd op in UTC (de wereldstandaardtijd, in de winter een uur achter op Nederlandse tijd, in de zomer twee). Telt het ene rapport de dag van 00:00 tot 00:00 UTC en het andere van 06:00 tot 06:00 lokale tijd, de start van de vroege dienst, dan valt een deel van de nachtdienst in een andere dag.\n\nRond de overgang naar zomer- en wintertijd heeft één nacht ook nog een uur meer of minder.",
-        "Verversen: een datawarehouse is een aparte database waarin gegevens uit MES, ERP en andere systemen samenkomen voor rapportage. Die wordt gevuld met ETL (extract, transform, load): een proces dat de data ophaalt, omzet en inlaadt, vaak één keer per nacht.\n\nHet verversmoment bepaalt dus hoe oud de cijfers zijn. Het MES-scherm toont nu; het rapport uit het datawarehouse toont de stand van vannacht 03:00. Wie ’s middags vergelijkt, vergelijkt twee momenten.",
-        "De oplossing is één bron van waarheid (single source of truth): per cijfer afspreken welk systeem en welke definitie leidend is, en die vastleggen in een begrippenlijst met formules. Andere rapporten verwijzen ernaar of leggen uit waarom ze afwijken.\n\nDat is eerst een gesprek, pas daarna techniek. Productie en financiën moeten het eens worden over wat “beschikbare tijd” is; IT voert het daarna uit.",
-        "Wat experts bespreken: één centrale definitie, of per afdeling een eigen variant die je openlijk benoemt. Productie wil OEE om verliezen te zien, financiën wil bezetting om kosten te verdelen: dat mogen verschillende getallen zijn, zolang ze anders heten.\n\nTypische fout: twee rapporten met dezelfde naam “OEE” en een andere formule. Scherpe vraag als cijfers botsen: “Welke periode, welke definitie, welk verversmoment en welk filter zit in elk van de twee?”"
+      "parts": [
+        {
+          "id": "causes",
+          "title": "Vier gewone oorzaken",
+          "teach": [
+            "Rapporten verschillen bijna nooit doordat een computer verkeerd rekent. Ze verschillen omdat ze iets anders tellen. De vier gewone oorzaken: een andere definitie, een andere periode, een ander moment van verversen en een ander filter.\n\nEen definitie: telt een omstelling als stilstand of als geplande tijd? Telt een stop van 2 minuten mee, of pas vanaf 5? Twee rapporten met elk een eigen antwoord geven elk een eigen OEE."
+          ],
+          "why": [
+            "Twee rapporten tellen niet automatisch hetzelfde, ook al staan ze op dezelfde data. Elk verschil in definitie, periode, verversmoment of filter verandert wat er wordt meegeteld."
+          ],
+          "simpler": [
+            "Denk aan weer-apps die een andere temperatuur tonen. Ze meten niet op dezelfde plek, op hetzelfde moment of met dezelfde methode. Geen daarvan rekent fout."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "time",
+          "title": "Periodes en UTC",
+          "teach": [
+            "Periodes: veel systemen slaan tijd op in UTC (de wereldstandaardtijd, in de winter een uur achter op Nederlandse tijd, in de zomer twee). Telt het ene rapport de dag van 00:00 tot 00:00 UTC en het andere van 06:00 tot 06:00 lokale tijd, de start van de vroege dienst, dan valt een deel van de nachtdienst in een andere dag.\n\nRond de overgang naar zomer- en wintertijd heeft één nacht ook nog een uur meer of minder."
+          ],
+          "why": [
+            "Wie de dag op een ander tijdstip laat beginnen, legt andere uren in dezelfde dag. Daardoor kan een deel van een dienst bij de ene dag horen in het ene rapport en bij een andere in het andere."
+          ],
+          "simpler": [
+            "Denk aan een videobel met familie in het buitenland. Bij jou is het ochtend, bij hen nog nacht. Spreek je niet af welke klok geldt, dan staan jullie op verschillende momenten klaar."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "refresh",
+          "title": "Verversen en het datawarehouse",
+          "teach": [
+            "Verversen: een datawarehouse is een aparte database waarin gegevens uit MES, ERP en andere systemen samenkomen voor rapportage. Die wordt gevuld met ETL (extract, transform, load): een proces dat de data ophaalt, omzet en inlaadt, vaak één keer per nacht.\n\nHet verversmoment bepaalt dus hoe oud de cijfers zijn. Het MES-scherm toont nu; het rapport uit het datawarehouse toont de stand van vannacht 03:00. Wie ’s middags vergelijkt, vergelijkt twee momenten."
+          ],
+          "why": [
+            "Een datawarehouse is een kopie die op vaste momenten wordt bijgewerkt. Tussen twee updates ligt de kopie stil, terwijl het bronsysteem doorgaat, dus het verschil groeit de rest van de dag."
+          ],
+          "simpler": [
+            "Denk aan een ochtendkrant en een nieuwssite. De krant toont de stand van vannacht, de site wat er nu gebeurt. Lees je ze tegelijk, dan lijken ze elkaar tegen te spreken."
+          ],
+          "ask": [
+            "r0",
+            "r2"
+          ]
+        },
+        {
+          "id": "source",
+          "title": "Een bron van waarheid",
+          "teach": [
+            "De oplossing is één bron van waarheid (single source of truth): per cijfer afspreken welk systeem en welke definitie leidend is, en die vastleggen in een begrippenlijst met formules. Andere rapporten verwijzen ernaar of leggen uit waarom ze afwijken.\n\nDat is eerst een gesprek, pas daarna techniek. Productie en financiën moeten het eens worden over wat “beschikbare tijd” is; IT voert het daarna uit.",
+            "Wat experts bespreken: één centrale definitie, of per afdeling een eigen variant die je openlijk benoemt. Productie wil OEE om verliezen te zien, financiën wil bezetting om kosten te verdelen: dat mogen verschillende getallen zijn, zolang ze anders heten.\n\nTypische fout: twee rapporten met dezelfde naam “OEE” en een andere formule. Scherpe vraag als cijfers botsen: “Welke periode, welke definitie, welk verversmoment en welk filter zit in elk van de twee?”"
+          ],
+          "why": [
+            "Zolang elke afdeling zelf een definitie kiest, verschillen de cijfers. Eerst afspreken wat telt maakt dat elk rapport dezelfde basis gebruikt.",
+            "Verschillen zijn niet altijd fout, zolang de naam duidelijk maakt wat er gemeten wordt. Bij een botsing moet je vier dingen naast elkaar leggen."
+          ],
+          "simpler": [
+            "Denk aan het spelregelboekje van een competitie. Elke wedstrijd gebruikt dezelfde regels, dus de stand is overal gelijk. Elke ploeg zijn eigen regels gebruiken zou de stand betekenisloos maken.",
+            "Denk aan stappentellers op een horloge en op een telefoon. Ze tellen niet precies hetzelfde mee en beginnen op een ander moment. Pas als je weet wat elke teller doet, kun je de cijfers vergelijken."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Het MES zegt: lijn 3 maakte gisteren 9.800 goede stuks. Het rapport uit het datawarehouse zegt 9.150. Wat je weet: het MES telt de dag van 06:00 tot 06:00 lokale tijd. Het datawarehouse telt van 00:00 tot 00:00 UTC, en het is winter, dus dat is 01:00 tot 01:00 lokale tijd. De lijn maakt ’s nachts ongeveer 130 goede stuks per uur, en de ETL draaide vannacht om 03:00.\n\nEerste verschil: het datawarehouse begint 5 uur eerder en stopt 5 uur eerder dan het MES.",
+            "ask": "Verklaart de andere dagindeling het verschil van 650 stuks als de lijn de hele nacht draaide, en wat zou je nog controleren?",
+            "reveal": "Verleidelijke conclusie: vijf uur nachtproductie is ongeveer 650 stuks, precies het verschil. Maar het datawarehouse mist 01:00 tot 06:00 van vandaag, terwijl het 01:00 tot 06:00 van gisteren meetelt. Als beide nachten even goed liepen, heffen die elkaar op: het verschil komt dan niet uit de dagindeling.\n\nDus kijken naar de andere oorzaken: liep een van beide nachten anders, met een storing of omstelling? Telt het datawarehouse afkeur die later is goedgekeurd niet mee? En kwamen er na 03:00 nog correcties in het MES? Dat laatste ververst het datawarehouse pas morgen."
+          },
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Het MES zegt: lijn 3 maakte gisteren 9.800 goede stuks. Het rapport uit het datawarehouse zegt 9.150. Wat je weet: het MES telt de dag van 06:00 tot 06:00 lokale tijd. Het datawarehouse telt van 00:00 tot 00:00 UTC, en het is winter, dus dat is 01:00 tot 01:00 lokale tijd. De lijn maakt ’s nachts ongeveer 130 goede stuks per uur, en de ETL draaide vannacht om 03:00.\n\nEerste verschil: het datawarehouse begint 5 uur eerder en stopt 5 uur eerder dan het MES.",
-        "ask": "Hoeveel van het verschil van 650 stuks verklaart de andere dagindeling als de lijn de hele nacht draaide, en wat zou je nog controleren?",
-        "reveal": "Verleidelijke som: 5 uur × 130 = 650, precies het verschil. Maar het datawarehouse mist 01:00 tot 06:00 van vandaag, terwijl het 01:00 tot 06:00 van gisteren meetelt. Als beide nachten even goed liepen, heffen die elkaar op: het verschil komt dan niet uit de dagindeling.\n\nDus kijken naar de andere oorzaken: liep een van beide nachten anders, met een storing of omstelling? Telt het datawarehouse afkeur die later is goedgekeurd niet mee? En kwamen er na 03:00 nog correcties in het MES? Dat laatste ververst het datawarehouse pas morgen."
-      },
       "said": "Wat de controller zegt: “Mijn rapport is de stand van vannacht 03:00, in UTC. Jouw MES-scherm is live, in lokale tijd. Natuurlijk verschillen ze.”",
       "recall": [
         {
@@ -2047,12 +2340,16 @@ export default {
           "why": "Extract, transform, load: ophalen, omzetten, inladen, vaak één keer per nacht."
         },
         {
-          "q": "Een systeem slaat tijd op in UTC. Het is zomer in Nederland. Een stilstand begon om 05:30 UTC. Hoe laat was dat op de klok in de fabriek? Antwoord in uren als decimaal getal, bijvoorbeeld 8,5 voor half negen.",
-          "number": 7.5,
-          "tolerance": 0.05,
-          "unit": "uur",
+          "q": "Een systeem slaat tijd op in UTC. Het is zomer in Nederland. Een stilstand begon om 05:30 UTC. Hoe laat was dat op de klok in de fabriek?",
+          "options": [
+            "06:30",
+            "05:30",
+            "03:30",
+            "07:30"
+          ],
+          "answer": "07:30",
           "hint": "Loopt de Nederlandse tijd voor of achter op UTC, en hoeveel in de zomer?",
-          "why": "Zomertijd = UTC + 2 uur; 05:30 plus 2 uur is half acht ’s ochtends, dus in de vroege dienst als die om 06:00 begint, niet in de nachtdienst."
+          "why": "In de zomer loopt de Nederlandse tijd twee uur voor op UTC: 05:30 UTC is 07:30 op de fabrieksklok, dus in de vroege dienst als die om 06:00 begint."
         },
         {
           "q": "Het MES-scherm en een datawarehouse-rapport verschillen ’s middags. Het datawarehouse wordt om 03:00 ververst. Wat is een logische verklaring?",
@@ -2075,6 +2372,48 @@ export default {
           ],
           "answer": "Eén leidende definitie per cijfer; varianten krijgen een andere naam",
           "why": "Eén bron van waarheid begint met een afspraak over definities, niet met techniek."
+        },
+        {
+          "q": "Welke uitspraken over de oorzaken van verschillende rapporten kloppen? Selecteer alles wat klopt.",
+          "kind": "all",
+          "options": [
+            "Rapporten verschillen meestal doordat een computer verkeerd rekent",
+            "Een andere definitie van stilstand geeft een andere OEE",
+            "Een andere periode verandert de uitkomst niet",
+            "Een ander filter kan stops buiten beeld laten",
+            "Een ander verversmoment geeft cijfers van een ander tijdstip"
+          ],
+          "answers": [
+            "Een andere definitie van stilstand geeft een andere OEE",
+            "Een ander filter kan stops buiten beeld laten",
+            "Een ander verversmoment geeft cijfers van een ander tijdstip"
+          ],
+          "why": "Rapporten verschillen doordat ze iets anders tellen: de definitie, de periode, het verversmoment of het filter. Een andere periode verandert dus wel de uitkomst, en een computer rekent zelden fout."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elk begrip aan wat het is.",
+          "kind": "match",
+          "pairs": [
+            [
+              "ETL",
+              "Data ophalen, omzetten en inladen"
+            ],
+            [
+              "Datawarehouse",
+              "Een aparte database waar data uit meerdere systemen samenkomt"
+            ],
+            [
+              "UTC",
+              "De wereldstandaardtijd"
+            ],
+            [
+              "Bron van waarheid",
+              "Per cijfer afspreken welk systeem en welke definitie leidend is"
+            ]
+          ],
+          "why": "ETL vult het datawarehouse, UTC is de standaardtijd waarin veel systemen opslaan en een bron van waarheid is de afspraak over wat leidend is."
         }
       ],
       "situation": {
@@ -2128,28 +2467,108 @@ export default {
           "why": "Elke stilstand wordt gecombineerd met elke operator: 4 × 3 = 12 rijen in plaats van 4."
         }
       ],
-      "teach": [
-        "Fan-out is de dubbeltelling die ontstaat als je twee “veel”-tabellen via dezelfde sleutel koppelt. Een order met 3 operators en 4 stilstanden geeft na het koppelen 12 rijen: elke stilstand staat er 3 keer in. Tel je de minuten op, dan zijn ze verdrievoudigd.\n\nHet resultaat ziet er geloofwaardig uit en geeft geen foutmelding. Je ziet het alleen als je het aantal rijen vóór en na de koppeling vergelijkt.",
-        "NULL betekent in een database: onbekend, niet ingevuld. Het is niet nul. Een stilstand zonder reden heeft NULL in de kolom reden; een stilstand van 0 minuten heeft het getal 0.\n\nFuncties gaan er verschillend mee om. COUNT(reden) slaat NULL over, COUNT(*) telt alle rijen. AVG(minuten) rekent het gemiddelde zonder de NULL-rijen. Staat bij 30% van de stops geen duur, dan klopt het gemiddelde alleen voor de 70% die wel is ingevuld.",
-        "Voor rapportage bouwen analisten vaak een sterschema (star schema): in het midden een feitentabel met de gebeurtenissen en getallen, zoals elke stilstand met zijn minuten, en daaromheen voor elke soort beschrijving een dimensietabel: machine, artikel, datum, dienst.\n\nDat maakt rapporten snel en voorkomt fan-out, mits elke dimensie per sleutel maar één rij heeft. Power BI en de meeste rapportagetools werken het best met zo’n model.",
-        "Techniek lost niet alles op. Datakwaliteit hangt af van wie de gegevens invoert en beheert. Een data-eigenaar (data owner) is de persoon of afdeling die beslist wat een gegeven betekent en die zorgt dat het klopt: productie voor stopredenen, de technische dienst voor machinestamgegevens, planning voor cyclustijden.\n\nZonder eigenaar repareert IT symptomen in het rapport, terwijl de oorzaak op de vloer zit: een redencode die niemand begrijpt, een veld dat operators overslaan.",
-        "Wat experts bespreken: data opschonen in het rapport, of aan de bron. Opschonen in het rapport is snel, maar elke nieuwe rapportage moet het opnieuw doen. Aan de bron is trager, maar daarna klopt het overal.\n\nTypische fout: een dashboard met een mooi gemiddelde terwijl de helft van de velden leeg is. Scherpe vraag: “Hoeveel procent van de stops heeft een reden en een duur, en hoeveel rijen hadden we vóór en na de koppeling?”"
+      "parts": [
+        {
+          "id": "fanout",
+          "title": "Fan-out: dubbel tellen",
+          "teach": [
+            "Fan-out is de dubbeltelling die ontstaat als je twee “veel”-tabellen via dezelfde sleutel koppelt. Een order met 3 operators en 4 stilstanden geeft na het koppelen 12 rijen: elke stilstand staat er 3 keer in. Tel je de minuten op, dan zijn ze verdrievoudigd.\n\nHet resultaat ziet er geloofwaardig uit en geeft geen foutmelding. Je ziet het alleen als je het aantal rijen vóór en na de koppeling vergelijkt."
+          ],
+          "why": [
+            "Een koppeling combineert elke rij links met elke passende rij rechts. Zijn er rechts meerdere, dan wordt de linker rij herhaald en telt een som die rij meerdere keren mee."
+          ],
+          "simpler": [
+            "Denk aan het cadeaulijstje van een verjaardagsfeest. Schrijf je bij elke gast op welke cadeaus er zijn, dan lijkt de lijst veel langer dan het aantal cadeaus. Tel je alles op, dan tel je te veel."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "null",
+          "title": "NULL is onbekend",
+          "teach": [
+            "NULL betekent in een database: onbekend, niet ingevuld. Het is niet nul. Een stilstand zonder reden heeft NULL in de kolom reden; een stilstand van 0 minuten heeft het getal 0.\n\nFuncties gaan er verschillend mee om. COUNT(reden) slaat NULL over, COUNT(*) telt alle rijen. AVG(minuten) rekent het gemiddelde zonder de NULL-rijen. Staat bij 30% van de stops geen duur, dan klopt het gemiddelde alleen voor de 70% die wel is ingevuld."
+          ],
+          "why": [
+            "Een leeg veld zegt niets over de waarde, terwijl een nul wel een waarde is. Functies die gemiddelden of tellingen maken, moeten kiezen wat ze met de lege velden doen."
+          ],
+          "simpler": [
+            "Denk aan een belastingformulier. Een leeg vakje is iets anders dan een nul invullen. Een leeg vakje zegt niets, een nul zegt dat het bedrag nul is. Een rekenmachine moet het verschil kennen."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "star",
+          "title": "Het sterschema",
+          "teach": [
+            "Voor rapportage bouwen analisten vaak een sterschema (star schema): in het midden een feitentabel met de gebeurtenissen en getallen, zoals elke stilstand met de minuten, en daaromheen voor elke soort beschrijving een dimensietabel: machine, artikel, datum, dienst.\n\nDat maakt rapporten snel en voorkomt fan-out, mits elke dimensie per sleutel maar één rij heeft. Power BI (een rapportageprogramma) en de meeste rapportagetools werken het best met zo’n model."
+          ],
+          "why": [
+            "De feitentabel bewaart wat er gebeurde, de dimensietabellen beschrijven het. Omdat elke beschrijving in een eigen tabel met een rij per sleutel staat, kan een koppeling de feiten niet vermenigvuldigen."
+          ],
+          "simpler": [
+            "Denk aan een prikbord met in het midden de afspraken en eromheen kaartjes die uitleggen wie of wat erbij hoort. De afspraken blijven kort, en de uitleg staat netjes op een kaartje."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "owner",
+          "title": "De data-eigenaar",
+          "teach": [
+            "Techniek lost niet alles op. Datakwaliteit hangt af van wie de gegevens invoert en beheert. Een data-eigenaar (data owner) is de persoon of afdeling die beslist wat een gegeven betekent en die zorgt dat het klopt: productie voor stopredenen, de technische dienst voor machinestamgegevens, planning voor cyclustijden.\n\nZonder eigenaar repareert IT symptomen in het rapport, terwijl de oorzaak op de vloer zit: een redencode die niemand begrijpt, een veld dat operators overslaan."
+          ],
+          "why": [
+            "Alleen wie de gegevens maakt en gebruikt, weet wat een code betekent en wanneer die klopt. Een rapport verbeteren verandert niet wat er op de vloer wordt ingevuld."
+          ],
+          "simpler": [
+            "Denk aan een kapotte lantaarnpaal in de straat. De gemeente is eigenaar en beslist of die gemaakt wordt. Een buurman die de lamp zelf vervangt, lost het probleem niet voor de hele straat op."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "practice",
+          "title": "Bron of rapport opschonen",
+          "teach": [
+            "Wat experts bespreken: data opschonen in het rapport, of aan de bron. Opschonen in het rapport is snel, maar elke nieuwe rapportage moet het opnieuw doen. Aan de bron is trager, maar daarna klopt het overal.\n\nTypische fout: een dashboard met een mooi gemiddelde terwijl de helft van de velden leeg is. Scherpe vraag: “Hoeveel procent van de stops heeft een reden en een duur, en hoeveel rijen hadden we vóór en na de koppeling?”"
+          ],
+          "why": [
+            "Opschonen in het rapport herstelt alleen dat rapport. Aan de bron verbeter je de gegevens eenmaal, en elke rapportage erna gebruikt de betere versie."
+          ],
+          "simpler": [
+            "Denk aan water zuiveren bij de bron of een filter op elke kraan zetten. Zuiver je bij de bron, dan is het water overal goed. Met filters op de kranen moet je elke nieuwe kraan opnieuw voorzien."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Een rapport toont 1.260 minuten stilstand op lijn 5 in week 44. Het stopregister van het MES zegt 420 minuten in 18 stops. De analist heeft de tabel met stilstanden gekoppeld aan de tabel met ingezette operators, via het ordernummer. In week 44 draaide lijn 5 elke order met 3 operators.\n\nVerhouding: het rapport toont drie keer zoveel als het stopregister.",
+            "ask": "Wat is er gebeurd, hoe herken je het, en hoe los je het op?",
+            "reveal": "Fan-out: elke stilstand is aan elk van de 3 operators gekoppeld, dus elke stop telt 3 keer. Je herkent het aan het aantal rijen: 18 stops werden 54 rijen.\n\nOplossing: tel eerst de minuten per order op en koppel pas daarna aan de operators, of koppel de operators helemaal niet als ze voor deze vraag niet nodig zijn. In een sterschema zouden stilstanden en inzet twee aparte feitentabellen zijn, elk met hun eigen telling."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Een rapport toont 1.260 minuten stilstand op lijn 5 in week 44. Het stopregister van het MES zegt 420 minuten in 18 stops. De analist heeft de tabel met stilstanden gekoppeld aan de tabel met ingezette operators, via het ordernummer. In week 44 draaide lijn 5 elke order met 3 operators.\n\nVerhouding: 1.260 / 420 = 3.",
-        "ask": "Wat is er gebeurd, hoe herken je het, en hoe los je het op?",
-        "reveal": "Fan-out: elke stilstand is aan elk van de 3 operators gekoppeld, dus elke stop telt 3 keer. Je herkent het aan het aantal rijen: 18 stops werden 54 rijen.\n\nOplossing: tel eerst de minuten per order op en koppel pas daarna aan de operators, of koppel de operators helemaal niet als ze voor deze vraag niet nodig zijn. In een sterschema zouden stilstanden en inzet twee aparte feitentabellen zijn, elk met hun eigen telling."
-      },
       "said": "Wat de data-analist zegt: “Je cijfer is precies drie keer te hoog. Dat is fan-out: je hebt stilstanden en operators via de order aan elkaar geknoopt.”",
       "recall": [
         {
-          "q": "Een order heeft 2 operators en 5 stilstanden, samen 70 minuten stilstand. Je koppelt operators en stilstanden via het ordernummer en telt de minuten op. Welk totaal toont het rapport, in minuten?",
-          "number": 140,
-          "tolerance": 0.5,
-          "unit": "min",
+          "q": "Een order heeft 2 operators en 5 stilstanden. Je koppelt operators en stilstanden via het ordernummer aan de order en telt de minuten stilstand op. Wat verwacht je van dat totaal?",
+          "options": [
+            "Twee keer te hoog: elke stilstand telt voor elke operator mee",
+            "Het klopt, want elke stilstand staat er een keer in",
+            "Te laag, want stilstanden zonder operator vallen weg",
+            "Vijf keer te hoog: een keer per stilstand"
+          ],
+          "answer": "Twee keer te hoog: elke stilstand telt voor elke operator mee",
           "hint": "Hoe vaak staat elke stilstand er na de koppeling in?",
-          "why": "Elke stilstand wordt gecombineerd met elk van de 2 operators: 5 × 2 = 10 rijen, dus elke stilstand telt twee keer: 2 × 70 = 140 minuten in plaats van 70."
+          "why": "Elke stilstand wordt met elke operator gecombineerd, dus bij 2 operators telt elke stilstand twee keer mee. Het totaal is dubbel zo hoog."
         },
         {
           "q": "In de kolom met stilstandminuten staat bij sommige rijen NULL. Hoe lees je dat, voordat je een gemiddelde uitrekent?",
@@ -2166,15 +2585,15 @@ export default {
           "q": "Een analist bouwt een sterschema voor machinedata. Wat komt er in de feitentabel te staan?",
           "options": [
             "De gebeurtenissen met hun getallen, zoals stilstanden met minuten",
-            "De beschrijvingen, zoals de machinenaam, het type en de hal waarin hij staat",
+            "De beschrijvingen, zoals de machinenaam, het type en de hal waar de machine staat",
             "De gebruikers van het rapport en hun rechten en wachtwoorden",
-            "De definities en formules van de KPI’s in het rapport"
+            "De definities en formules van de kengetallen in het rapport"
           ],
           "answer": "De gebeurtenissen met hun getallen, zoals stilstanden met minuten",
           "why": "De feitentabel bevat wat er gebeurde; de dimensietabellen beschrijven het."
         },
         {
-          "q": "De stopredenen in het MES zijn rommelig. Wie hoort te beslissen welke redencodes er zijn en wat ze betekenen?",
+          "q": "De stopredenen in het MES (het productiesysteem) zijn rommelig. Wie hoort te beslissen welke redencodes er zijn en wat ze betekenen?",
           "options": [
             "De IT-afdeling, want die beheert het MES",
             "De leverancier van het MES",
@@ -2183,6 +2602,47 @@ export default {
           ],
           "answer": "De data-eigenaar in productie",
           "why": "Betekenis en kwaliteit horen bij wie de gegevens maakt en gebruikt. IT voert uit."
+        },
+        {
+          "q": "Welke uitspraken over datakwaliteit in rapporten en bronsystemen kloppen? Selecteer alles wat klopt.",
+          "kind": "all",
+          "options": [
+            "Opschonen aan de bron is trager, maar daarna klopt het in de rapporten",
+            "Opschonen in het rapport lost het ook op voor nieuwe rapportages",
+            "Een mooi gemiddelde kan misleiden als de helft van de velden leeg is",
+            "Geeft een koppeling geen foutmelding, dan klopt het aantal rijen",
+            "De data-eigenaar hoeft niet te weten wat de gegevens betekenen"
+          ],
+          "answers": [
+            "Opschonen aan de bron is trager, maar daarna klopt het in de rapporten",
+            "Een mooi gemiddelde kan misleiden als de helft van de velden leeg is"
+          ],
+          "why": "Aan de bron opschonen is trager maar werkt overal. Een gemiddelde zegt weinig als veel velden leeg zijn. Een koppeling geeft geen foutmelding bij dubbeltelling, dus vergelijk het aantal rijen."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke functie of waarde aan hoe die met NULL omgaat.",
+          "kind": "match",
+          "pairs": [
+            [
+              "COUNT(reden)",
+              "Slaat NULL over"
+            ],
+            [
+              "COUNT(*)",
+              "Telt elke rij"
+            ],
+            [
+              "AVG(minuten)",
+              "Rekent zonder de NULL-rijen"
+            ],
+            [
+              "Een stilstand van 0 minuten",
+              "Heeft het getal 0, geen NULL"
+            ]
+          ],
+          "why": "COUNT(reden) en AVG negeren NULL, COUNT(*) telt elke rij en een stilstand van 0 minuten is geen NULL."
         }
       ],
       "situation": {
