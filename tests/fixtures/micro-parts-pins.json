@@ -3889,6 +3889,31 @@
       "wheeler",
       "guard",
       "expert"
+    ],
+    "eng.spc.limits": [
+      "voice",
+      "short",
+      "constants",
+      "signals"
+    ],
+    "eng.spc.charts": [
+      "data",
+      "plimits",
+      "subgroup",
+      "freeze"
+    ],
+    "eng.spc.smallshift": [
+      "arl",
+      "cusum",
+      "ewma",
+      "price",
+      "choose"
+    ],
+    "eng.spc.shortrun": [
+      "dnom",
+      "zchart",
+      "auto",
+      "share"
     ]
   }
 }

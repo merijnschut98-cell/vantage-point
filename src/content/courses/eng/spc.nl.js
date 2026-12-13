@@ -895,17 +895,81 @@ export default {
           "why": "De totale standaardafwijking bevat de verschuiving zelf, dus worden de grenzen opgeblazen door de verandering die ze moeten laten zien."
         }
       ],
-      "teach": [
-        "Een regelkaart zet een uitkomst in de tijd uit met een middellijn en twee regelgrenzen. De grenzen zijn de stem van het proces (voice of the process): wat dit proces uit zichzelf doet, berekend uit zijn eigen data. Ze zijn niet de spec, de stem van de klant.\n\nW. Edwards Deming noemde twee fouten. Fout 1: reageren op gewone ruis alsof er iets veranderd is. Fout 2: een echte verandering missen. Elke grens is een afweging tussen die twee.",
-        "Walter Shewhart koos in de jaren twintig bij Bell Labs voor driesigmagrenzen (Economic Control of Quality of Manufactured Product, 1931) als economisch compromis: breed genoeg dat een stabiel proces er zelden overheen gaat, zo’n 3 punten op 1.000 bij normale data, smal genoeg om echte veranderingen te vangen.\n\nHij bedoelde het als praktische regel, niet als exacte kans. Wheeler benadrukt dat het voor de meeste vormen van data goed werkt.",
-        "De belangrijkste keuze is welke sigma. Grenzen komen uit de kortetermijnvariatie: de spreiding binnen subgroepen, of tussen opeenvolgende waarden. Niet uit de standaardafwijking van alle data, want daar zitten de verschuivingen en het verloop al in die je wilt vinden.\n\nVoor één waarde tegelijk gebruikt de I-MR-kaart (individuele waarden en bewegend bereik, ook XmR genoemd) het bewegend bereik (moving range): het verschil tussen elke waarde en de waarde ervoor, zonder op het teken te letten.",
-        "De natuurlijke procesgrenzen (natural process limits) van de kaart met individuele waarden zijn het gemiddelde ± 2,66 × het gemiddelde bewegend bereik. De 2,66 is 3 / 1,128, een vaste tabelconstante. De kaart van het bewegend bereik krijgt een bovengrens van 3,27 × het gemiddelde bewegend bereik.\n\nDat zijn dezelfde getallen als in Kwaliteit: de basis (De juiste kaart) en in Sturen op prestaties (Signaal en ruis in het overleg), waar Wheelers XmR-kaart voor weekcijfers wordt gebruikt en de 3,27 onafgerond als 3,268 staat.",
-        "Signaalregels staan in de hele cursus op dezelfde manier: een punt buiten een grens, of een lange reeks aan één kant van de middellijn (7, 8 of 9 op rij, afhankelijk van de regelset: AIAG, Western Electric of Nelson). Kwaliteit: de basis (SPC in de praktijk) behandelt de andere regels en loos alarm.\n\nMet minder dan zo’n 20 waarden zijn de grenzen voorlopig. Scherpe vraag: “Waar komen deze grenzen vandaan, en uit welke periode?”"
+      "parts": [
+        {
+          "id": "voice",
+          "title": "De stem van het proces",
+          "teach": [
+            "Een regelkaart zet een uitkomst in de tijd uit met een middellijn en twee regelgrenzen. De grenzen zijn de stem van het proces (voice of the process): wat dit proces uit zichzelf doet, berekend uit zijn eigen data. Ze zijn niet de spec, de stem van de klant.\n\nW. Edwards Deming noemde twee fouten. Fout 1: reageren op gewone ruis alsof er iets veranderd is. Fout 2: een echte verandering missen. Elke grens is een afweging tussen die twee.",
+            "Walter Shewhart koos in de jaren twintig bij Bell Labs voor driesigmagrenzen (Economic Control of Quality of Manufactured Product, 1931) als economisch compromis: breed genoeg dat een stabiel proces er zelden overheen gaat, zo’n 3 punten op 1.000 bij normale data, smal genoeg om echte veranderingen te vangen.\n\nHij bedoelde het als praktische regel, niet als exacte kans. Wheeler benadrukt dat het voor de meeste vormen van data goed werkt."
+          ],
+          "why": [
+            "Het proces maakt zijn eigen patroon van variatie, wat de klant ook wil, en alleen zijn eigen data kunnen dat beschrijven. Specgrenzen komen uit behoeften, dus ze zeggen niets over wanneer er iets veranderde.",
+            "Brede grenzen geven zelden toevallig alarm maar missen kleine veranderingen; smalle grenzen vangen meer maar roepen vaak wolf. Drie sigma is een werkbare balans waarbij een stabiel proces er zelden per ongeluk overheen gaat."
+          ],
+          "simpler": [
+            "Denk aan het normale weer van de stad. De lijst met temperaturen uit het verleden zegt wat daar gebruikelijk is, wat los staat van wat het schoolreisje nodig heeft. Koude dagen voor het reisje kunnen voor de stad heel normaal zijn.",
+            "Denk aan de rookmelder in de keuken. Te gevoelig en de melder piept bij brood in de broodrooster, te sloom en de melder slaapt door brand heen. De grens ligt waar valse alarmen zeldzaam zijn en echte branden toch worden opgemerkt."
+          ],
+          "ask": [
+            "r0",
+            "r3"
+          ]
+        },
+        {
+          "id": "short",
+          "title": "Kortetermijnvariatie",
+          "teach": [
+            "De belangrijkste keuze is welke sigma. Grenzen komen uit de kortetermijnvariatie: de spreiding binnen subgroepen, of tussen opeenvolgende waarden. Niet uit de standaardafwijking van alle data, want daar zitten de verschuivingen en het verloop al in die je wilt vinden.\n\nVoor één waarde tegelijk gebruikt de I-MR-kaart (individuele waarden en bewegend bereik, ook XmR genoemd) het bewegend bereik (moving range): het verschil tussen elke waarde en de waarde ervoor, zonder op het teken te letten."
+          ],
+          "why": [
+            "Verschuivingen en verloop vergroten de totale spreiding, dus grenzen op alle data worden verbreed door precies de veranderingen die ze moeten tonen. Opeenvolgende waarden ontstaan onder bijna dezelfde omstandigheden, dus de verschillen tussen buren tonen alleen de gewone ruis."
+          ],
+          "simpler": [
+            "Denk aan de diepte van de rivier, elke dag gemeten. Wil je de gewone dagelijkse rimpeling kennen, vergelijk dan elke dag met de dag ervoor. Neem je het hele seizoen, dan blazen overstromingen en droogte de rimpeling op en verbergen ze echte veranderingen."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "constants",
+          "title": "De vaste constanten",
+          "teach": [
+            "De natuurlijke procesgrenzen (natural process limits) van de kaart met individuele waarden zijn het gemiddelde ± 2,66 × het gemiddelde bewegend bereik. De 2,66 is 3 / 1,128, een vaste tabelconstante. De kaart van het bewegend bereik krijgt een bovengrens van 3,27 × het gemiddelde bewegend bereik.\n\nDat zijn Wheelers getallen voor de XmR-kaart, ook gebruikt voor weekcijfers; de 3,27 staat onafgerond als 3,268."
+          ],
+          "why": [
+            "Een gemiddeld bewegend bereik valt kleiner uit dan de echte spreiding, met een vaste factor die statistici voor paren waarden hebben uitgerekend. De constanten rekenen het gewoon terug naar een driesigmabreedte."
+          ],
+          "simpler": [
+            "Denk aan de koers bij het wisselkantoor. Wat je ziet is de gemiddelde stap tussen buurwaarden; de vaste koers rekent die om naar de breedte die je zoekt. Niemand rekent de koers telkens opnieuw uit."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "signals",
+          "title": "Een signaal lezen",
+          "teach": [
+            "Een signaal is een punt buiten een grens, of een lange reeks aan één kant van de middellijn (7, 8 of 9 op rij, afhankelijk van de regelset: AIAG, Western Electric of Nelson). Meer regels vangen meer veranderingen maar geven ook meer loos alarm.\n\nMet minder dan zo’n 20 waarden zijn de grenzen voorlopig. Scherpe vraag: “Waar komen deze grenzen vandaan, en uit welke periode?”"
+          ],
+          "why": [
+            "Toeval zet zelden een lange reeks punten aan dezelfde kant van de middellijn, dus zo’n reeks toont dat het centrum verschoof, ook als geen punt een grens raakt. Grenzen op weinig waarden zijn onzeker en blijven daarom voorlopig."
+          ],
+          "simpler": [
+            "Denk aan het opgooien van de munt. Af en toe dezelfde kant is normaal, maar lange reeksen laten je aan de munt twijfelen. Lange reeksen aan dezelfde kant van de middellijn zijn daar het voorbeeld van."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Een hardingsoven (een oven voor warmtebehandeling) geeft één hardheidsmeting per batch, in HRC (Rockwell C, een hardheidsschaal). Tien batches: 58, 60, 59, 61, 60, 58, 59, 62, 61, 60. Het gemiddelde is 59,8 HRC.\n\nDe sprongen van batch naar batch zijn klein, gemiddeld zo’n 1,6 HRC. De grenzen van de kaart met individuele waarden lopen dan van ongeveer 55,7 tot 63,9 HRC, en de grens van het bewegend bereik ligt op ongeveer 5,1.\n\nConclusie: geen signaal; deze oven varieert uit zichzelf met zo’n ±4 HRC. Een batch op 56 is geen reden om bij te stellen; een batch op 55 is een signaal om de oorzaak te zoeken. Met maar tien waarden zijn deze grenzen voorlopig."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Een hardingsoven (een oven voor warmtebehandeling) geeft één hardheidsmeting per batch, in HRC (Rockwell C, een hardheidsschaal). Tien batches: 58, 60, 59, 61, 60, 58, 59, 62, 61, 60. Het gemiddelde is 598 / 10 = 59,8 HRC.\n\nDe negen bewegende bereiken: 2, 1, 2, 1, 2, 1, 3, 1, 1, samen 14, dus het gemiddelde bewegend bereik is 14 / 9 = 1,56. Grenzen: 59,8 ± 2,66 × 1,56 = 59,8 ± 4,1, dus 55,7 tot 63,9 HRC. De grens van het bewegend bereik is 3,27 × 1,56 = 5,1.\n\nConclusie: geen signaal; deze oven varieert uit zichzelf met zo’n ±4 HRC. Een batch op 56 is geen reden om bij te stellen; een batch op 55 is een signaal om de oorzaak te zoeken. Met maar tien waarden zijn deze grenzen voorlopig."
-      },
       "said": "Wat engineers zeggen: “Die grenzen komen uit het hele jaar, verschuiving en al. Geen wonder dat de kaart nooit iets zegt.”",
       "recall": [
         {
@@ -920,12 +984,15 @@ export default {
           "why": "Regelgrenzen laten zien wat het proces uit zichzelf doet, wat de spec ook zegt; een punt erbuiten is een signaal dat om een zoektocht naar de oorzaak vraagt."
         },
         {
-          "q": "Dezelfde kaart: gemiddeld bewegend bereik 0,9 Nm. Wat is de bovengrens van de kaart van het bewegend bereik, in Nm?",
-          "number": 2.94,
-          "tolerance": 0.02,
-          "unit": "Nm",
-          "hint": "De kaart van het bewegend bereik heeft een eigen factor, groter dan die voor de individuele waarden; vermenigvuldig het gemiddelde bewegend bereik daarmee.",
-          "why": "3,27 × 0,9 = 2,943 ≈ 2,94 Nm."
+          "q": "De kaart van het bewegend bereik heeft een eigen bovengrens. Hoe ligt die?",
+          "options": [
+            "Op ongeveer 2,66 keer het gemiddelde bewegend bereik",
+            "Op ongeveer 3,27 keer het gemiddelde bewegend bereik",
+            "Op het gemiddelde bewegend bereik zelf",
+            "Op drie sigma van de metingen zelf"
+          ],
+          "answer": "Op ongeveer 3,27 keer het gemiddelde bewegend bereik",
+          "why": "De kaart van het bewegend bereik krijgt een bovengrens van 3,27 keer het gemiddelde bewegend bereik. De 2,66 hoort bij de kaart met individuele waarden."
         },
         {
           "q": "Waarom bereken je regelgrenzen uit de kortetermijnvariatie en niet uit de standaardafwijking van alle data?",
@@ -948,6 +1015,47 @@ export default {
           ],
           "answer": "Reageren op gewone ruis alsof er iets veranderd is",
           "why": "Fout 1 is gewone ruis behandelen als een speciale oorzaak; fout 2 is een echte speciale oorzaak missen."
+        },
+        {
+          "q": "Welke hiervan tellen als signaal op een regelkaart? Selecteer alles wat past.",
+          "kind": "all",
+          "options": [
+            "Een punt dicht bij de specgrens maar binnen de regelgrenzen",
+            "Een punt buiten een regelgrens",
+            "Een punt dat de operator vreemd vindt",
+            "Het twintigste punt op de kaart",
+            "Een lange reeks aan één kant van de middellijn"
+          ],
+          "answers": [
+            "Een punt buiten een regelgrens",
+            "Een lange reeks aan één kant van de middellijn"
+          ],
+          "why": "Een signaal is een punt buiten een grens of een lange reeks aan één kant van de middellijn. Dichtbij de spec of een onderbuikgevoel is geen regel."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke term aan wat het is.",
+          "kind": "match",
+          "pairs": [
+            [
+              "I-MR-kaart",
+              "Eén waarde tegelijk"
+            ],
+            [
+              "Bewegend bereik",
+              "De sprong ten opzichte van de vorige waarde"
+            ],
+            [
+              "Natuurlijke procesgrenzen",
+              "Wat het proces uit zichzelf doet"
+            ],
+            [
+              "Specgrenzen",
+              "Wat de klant nodig heeft"
+            ]
+          ],
+          "why": "Een I-MR-kaart zet losse waarden uit, het bewegend bereik is de sprong tussen buren, natuurlijke procesgrenzen beschrijven het proces en specgrenzen de klant."
         }
       ],
       "situation": {
@@ -987,18 +1095,6 @@ export default {
     {
       "id": "eng.spc.charts",
       "gist": "Kies de regelkaart naar de soort data, meetwaarde of telling, en maak subgroepen van stuks vlak na elkaar uit één stroom.",
-      "pictures": [
-        {
-          "id": "eng.spc.charts.choice",
-          "after": 1,
-          "alt": "Tabel: welke regelkaart bij welke data. Subgroepen van 2 tot 9 geven X-gemiddelde en R, 10 of meer X-gemiddelde en S; tellingen geven een p-, np-, c- of u-kaart."
-        },
-        {
-          "id": "eng.spc.charts.cavity",
-          "after": "example",
-          "alt": "Drie stappen: de subgroep mengt vier holtes, de range meet het verschil tussen de holtes, de oplossing is een kaart per holte."
-        }
-      ],
       "title": "De juiste regelkaart kiezen",
       "pre": [
         {
@@ -1013,17 +1109,93 @@ export default {
           "why": "Eén waarde tegelijk betekent individuele waarden; er is geen natuurlijke subgroep van meerdere onderdelen."
         }
       ],
-      "teach": [
-        "Kies de kaart op basis van de data. Voor meetwaarden: X-gemiddelde en R (gemiddelden en ranges van subgroepen, hoogste min laagste) bij subgroepen van 2 tot 9 onderdelen die vlak na elkaar zijn gemaakt; X-gemiddelde en S (standaardafwijking in plaats van range) bij ongeveer 10 of meer.\n\nEen I-MR-kaart, individuele waarden en bewegend bereik (vorige les), zet één waarde tegelijk uit plus de sprong vanaf de vorige: een batchuitslag, een dagelijkse labtest.",
-        "Voor tellingen zijn er vier. Een p-kaart zet de fractie afkeur uit en kan omgaan met een wisselende steekproefgrootte. Een np-kaart zet het aantal afgekeurde stuks uit bij een vaste steekproefgrootte.\n\nEen c-kaart zet het aantal defecten per eenheid uit, zoals krassen per paneel, als de eenheden even groot zijn. Een u-kaart zet defecten per eenheid uit als de grootte varieert, zoals defecten per vierkante meter doek.",
-        "De grenzen van een p-kaart zijn p̄ ± 3 × √(p̄ × (1 − p̄) / n), met p̄ de gemiddelde fractie afkeur en n de steekproefgrootte. Bij lage afkeurpercentages heb je grote steekproeven nodig: bij 1% afkeur en steekproeven van 50 is de ondergrens nul en de bovengrens zo’n 5,2%, dus blijven zelfs twee foute stuks in één steekproef (4%) binnen de grenzen.\n\nTelkaarten reageren laat. Kun je het kenmerk als getal meten, dan zegt een kaart met meetwaarden meestal meer, en eerder.",
-        "Een rationele subgroep is een groepje stuks, vlak na elkaar gemaakt, zodat erbinnen alleen gewone oorzaken werken, de dagelijkse achtergrondruis: vijf achter elkaar uit één holte van een matrijs (de uitsparing die één onderdeel vormt), niet vijf verspreid over de dienst. Kwaliteit: de basis noemt zo’n groepje een steekproef.\n\nVier holtes of twee spindels (de draaiende assen die gereedschap of werkstuk vasthouden) in één subgroep blazen de range op en verbergen echte signalen. Scherpe vraag: “Wat zit er in één subgroep, en waarom?”",
-        "Regelgrenzen komen uit het proces in een stabiele periode, meestal 20 tot 25 subgroepen, en worden daarna vastgezet. Herbereken ze alleen na een bekende, bewuste wijziging, zoals een nieuw gereedschapsontwerp of ander materiaal.\n\nGrenzen die elke week opnieuw worden berekend, schuiven mee met het probleem dat ze moeten laten zien. Teken ook nooit specgrenzen op een X-gemiddelde-kaart: gemiddelden spreiden minder dan losse stuks, dus de kaart oogt veilig terwijl losse stuks buiten tolerantie zijn."
+      "parts": [
+        {
+          "id": "data",
+          "title": "Kies de kaart op de data",
+          "teach": [
+            "Kies de kaart op basis van de data. Voor meetwaarden: X-gemiddelde en R (gemiddelden en ranges van subgroepen, hoogste min laagste) bij subgroepen van 2 tot 9 onderdelen die vlak na elkaar zijn gemaakt; X-gemiddelde en S (standaardafwijking in plaats van range) bij ongeveer 10 of meer.\n\nEen I-MR-kaart, individuele waarden en bewegend bereik, zet één waarde tegelijk uit plus de sprong vanaf de vorige: een batchuitslag, een dagelijkse labtest.",
+            "Voor tellingen zijn er vier. Een p-kaart zet de fractie afkeur uit en kan omgaan met een wisselende steekproefgrootte. Een np-kaart zet het aantal afgekeurde stuks uit bij een vaste steekproefgrootte.\n\nEen c-kaart zet het aantal defecten per eenheid uit, zoals krassen per paneel, als de eenheden even groot zijn. Een u-kaart zet defecten per eenheid uit als de grootte varieert, zoals defecten per vierkante meter doek."
+          ],
+          "why": [
+            "De kaart moet passen bij hoe de data ontstaat: een meetwaarde varieert op een schaal, een telling komt in hele getallen. Gemiddelden en ranges vragen meerdere stuks die samen zijn gemaakt; een losse waarde heeft zulke buren niet.",
+            "Afgekeurde stuks tellen en defecten op een stuk tellen zijn verschillende dingen, en de steekproefgrootte kan wel of niet vast zijn. Elke combinatie verandert de rekensom van de grenzen, vandaar vier telkaarten."
+          ],
+          "simpler": [
+            "Denk aan de bibliotheek. Het gewicht van elk boek meet je met de weegschaal, het aantal uitgeleende boeken tel je. Soorten data toon je op verschillende manieren, en boek na boek bekijken vraagt zijn eigen aanpak.",
+            "Denk aan het nakijken van tentamens. Je kunt tellen hoeveel studenten zakten, of hoeveel fouten elk werk telt. Zijn de werken even lang, dan vergelijk je de aantallen direct; verschillen ze, dan vergelijk je per pagina."
+          ],
+          "pictures": [
+            {
+              "id": "eng.spc.charts.choice",
+              "alt": "Tabel: welke regelkaart bij welke data. Subgroepen van 2 tot 9 geven X-gemiddelde en R, 10 of meer X-gemiddelde en S, tellingen een p-, np-, c- of u-kaart."
+            }
+          ],
+          "ask": [
+            "r0",
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "plimits",
+          "title": "p-kaartgrenzen en kleine steekproeven",
+          "teach": [
+            "De grenzen van een p-kaart liggen drie sigma aan weerszijden van de gemiddelde fractie afkeur, dus ze hangen van de steekproefgrootte af: hoe kleiner de steekproef, hoe breder de grenzen. Bij lage afkeurpercentages heb je grote steekproeven nodig: bij 1% afkeur en steekproeven van 50 is de ondergrens nul en de bovengrens zo’n 5,2%, dus blijven zelfs twee foute stuks in één steekproef (4%) binnen de grenzen.\n\nTelkaarten reageren laat. Kun je het kenmerk als getal meten, dan zegt een kaart met meetwaarden meestal meer, en eerder."
+          ],
+          "why": [
+            "Een fractie afkeur uit een kleine steekproef springt heen en weer, omdat elk stuk een groot deel uitmaakt. Bij weinig afkeur zakt de ondergrens onder nul, dus ligt ze op nul en valt één extra fout stuk nauwelijks op."
+          ],
+          "simpler": [
+            "Denk aan het aandeel winnende loten in de kleine doos met loten. Pak je maar wat loten, dan kunnen er geen of meerdere winnaars bij zitten, puur door geluk. Pas met grote trekkingen toont het aandeel de echte verhouding, daarom vragen zeldzame fouten grote steekproeven."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "subgroup",
+          "title": "Rationele subgroepen",
+          "teach": [
+            "Een rationele subgroep is een groepje stuks, vlak na elkaar gemaakt, zodat erbinnen alleen gewone oorzaken werken, de dagelijkse achtergrondruis: vijf achter elkaar uit één holte van een matrijs (de uitsparing die één onderdeel vormt), niet vijf verspreid over de dienst.\n\nVier holtes of twee spindels (de draaiende assen die gereedschap of werkstuk vasthouden) in één subgroep blazen de range op en verbergen echte signalen. Scherpe vraag: “Wat zit er in één subgroep, en waarom?”"
+          ],
+          "why": [
+            "Binnen een subgroep hoort alleen gewone ruis te werken, zodat verschillen tussen subgroepen op echte veranderingen wijzen. Stromen mengen zet het verschil tussen stromen in de subgroep, wat de range en de grenzen opblaast."
+          ],
+          "simpler": [
+            "Denk aan appels van dezelfde boom samen wegen, tegenover manden uit verschillende boomgaarden mengen. Appels van dezelfde boom tonen de normale variatie; gemengde manden tonen verschillen tussen boomgaarden alsof het ruis is."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "freeze",
+          "title": "De grenzen vastzetten",
+          "teach": [
+            "Regelgrenzen komen uit het proces in een stabiele periode, meestal 20 tot 25 subgroepen, en worden daarna vastgezet. Herbereken ze alleen na een bekende, bewuste wijziging, zoals een nieuw gereedschapsontwerp of ander materiaal.\n\nGrenzen die elke week opnieuw worden berekend, schuiven mee met het probleem dat ze moeten laten zien. Teken ook nooit specgrenzen op een X-gemiddelde-kaart: gemiddelden spreiden minder dan losse stuks, dus de kaart oogt veilig terwijl losse stuks buiten tolerantie zijn."
+          ],
+          "why": [
+            "Grenzen moeten een stabiel proces beschrijven, dus een signaal beoordeel je aan een vaste maatstaf. Herberekenen zodra er problemen zijn, verschuift de maatstaf mee met het probleem en het signaal verdwijnt."
+          ],
+          "simpler": [
+            "Denk aan de grenslijn op het sportveld. De lijn blijft liggen terwijl het spel beweegt. Verschuif je de lijn mee met de bal, dan is niets ooit uit. Regelgrenzen moeten op dezelfde manier blijven liggen."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Een matrijs met 4 holtes (één schot maakt vier onderdelen, één per holte). Elk uur vormt één onderdeel uit elke holte een subgroep van 4 op een X-gemiddelde en R-kaart voor de wanddikte. De R-kaart is breed, de X-kaart geeft nooit een signaal, maar de klant vindt dunne wanden, allemaal uit holte 3.\n\nHoe je het leest: de subgroep mengt vier holtes, dus de range meet het verschil tussen de holtes, niet de kortetermijnruis. Dat blaast de grenzen op en verbergt het verloop van holte 3.\n\nDe oplossing: een kaart per holte, met subgroepen van opeenvolgende onderdelen uit één holte, en het vaste verschil tussen de holtes behandelen als matrijsprobleem dat in de matrijs wordt opgelost."
+          },
+          "pictures": [
+            {
+              "id": "eng.spc.charts.cavity",
+              "alt": "Drie stappen: de subgroep mengt vier holtes, de range meet het verschil tussen holtes, de oplossing is een kaart per holte."
+            }
+          ],
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Een matrijs met 4 holtes (één schot maakt vier onderdelen, één per holte). Elk uur vormt één onderdeel uit elke holte een subgroep van 4 op een X-gemiddelde en R-kaart voor de wanddikte. De R-kaart is breed, de X-kaart geeft nooit een signaal, maar de klant vindt dunne wanden, allemaal uit holte 3.\n\nHoe je het leest: de subgroep mengt vier holtes, dus de range meet het verschil tussen de holtes, niet de kortetermijnruis. Dat blaast de grenzen op en verbergt het verloop van holte 3.\n\nDe oplossing: een kaart per holte, met subgroepen van opeenvolgende onderdelen uit één holte, en het vaste verschil tussen de holtes behandelen als matrijsprobleem dat in de matrijs wordt opgelost."
-      },
       "said": "Wat engineers zeggen: “Je hebt vier holtes in één subgroep. Je R-kaart meet gewoon de matrijs.”",
       "recall": [
         {
@@ -1049,23 +1221,67 @@ export default {
           "why": "Een telling van defecten per eenheid, bij even grote eenheden: c-kaart."
         },
         {
-          "q": "Een p-kaart heeft een gemiddelde fractie afkeur van 0,05 en steekproeven van 100 stuks. Met UCL = p̄ + 3 × √(p̄ × (1 − p̄) / n): wat is de bovenste regelgrens, in procent afkeur?",
-          "number": 11.5,
-          "tolerance": 0.2,
-          "unit": "%",
-          "hint": "Reken de wortel uit met p̄ als fractie, keer drie, tel p̄ erbij op en maak er een percentage van.",
-          "why": "√(0,05 × 0,95 / 100) = 0,0218; × 3 = 0,0654; 0,05 + 0,0654 = 0,115, dus 11,5%."
+          "q": "Een lijn draait op 1% afkeur en neemt steekproeven van 50 stuks. In één steekproef zitten 2 foute stuks, 4%. Wat zegt de p-kaart?",
+          "options": [
+            "Geen signaal: 4% blijft binnen de grenzen",
+            "Een signaal, want 4% is viermaal het gemiddelde",
+            "Een signaal, want de ondergrens is nul",
+            "Een signaal, want de steekproef was te klein"
+          ],
+          "answer": "Geen signaal: 4% blijft binnen de grenzen",
+          "why": "Bij kleine steekproeven en weinig afkeur ligt de bovengrens rond 5,2%, dus twee foute stuks blijven binnen. Daarom vragen zeldzame fouten grote steekproeven."
         },
         {
           "q": "Een subgroep bestaat uit één onderdeel van elk van twee spindels die net iets anders draaien. Wat gebeurt er met de regelkaart?",
           "options": [
-            "Die wordt gevoeliger voor kleine verschuivingen",
+            "De subgroepen worden gevoeliger voor kleine verschuivingen",
             "De grenzen worden breder en verbergen echte verschuivingen",
-            "Niks, zolang de subgroepgrootte gelijk blijft",
+            "Niks, de subgroep blijft immers even groot",
             "De middellijn schuift naar de betere spindel toe"
           ],
           "answer": "De grenzen worden breder en verbergen echte verschuivingen",
           "why": "De range bevat nu ook het verschil tussen de spindels, en dat blaast de grenzen op."
+        },
+        {
+          "q": "Wanneer is het goed om vastgezette regelgrenzen opnieuw te berekenen? Selecteer alles wat past.",
+          "kind": "all",
+          "options": [
+            "Op een vast weekrooster, om de regelgrenzen vers te houden",
+            "Na een nieuw gereedschapsontwerp",
+            "Als een punt buiten de grenzen valt",
+            "Nadat ander materiaal is ingevoerd",
+            "Als de kaart te veel signalen geeft"
+          ],
+          "answers": [
+            "Na een nieuw gereedschapsontwerp",
+            "Nadat ander materiaal is ingevoerd"
+          ],
+          "why": "Grenzen herbereken je alleen na een bekende, bewuste wijziging zoals een nieuw gereedschapsontwerp of ander materiaal. Na een signaal of op een rooster herberekenen verbergt precies het probleem dat ze moeten tonen."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke telkaart aan wat ze uitzet.",
+          "kind": "match",
+          "pairs": [
+            [
+              "p-kaart",
+              "De fractie afkeur, bij wisselende steekproefgrootte"
+            ],
+            [
+              "np-kaart",
+              "Het aantal afgekeurde stuks, bij vaste steekproefgrootte"
+            ],
+            [
+              "c-kaart",
+              "Defecten per eenheid, bij even grote eenheden"
+            ],
+            [
+              "u-kaart",
+              "Defecten per eenheid, als de grootte varieert"
+            ]
+          ],
+          "why": "De p- en np-kaart tellen afgekeurde stuks, de c- en u-kaart tellen defecten op eenheden; vast of wisselend bepaalt welke van elk paar."
         }
       ],
       "situation": {
@@ -1119,28 +1335,107 @@ export default {
           "why": "Na een verschuiving van 1σ is de kans per punt om over een 3σ-grens te gaan zo’n 2,3%, dus gemiddeld 1 / 0,023 ≈ 44 punten."
         }
       ],
-      "teach": [
-        "Een Shewhart-kaart beoordeelt elk punt op zich, dus is ze snel bij grote sprongen en traag bij kleine verschuivingen. De ARL (average run length, gemiddelde runlengte) is hoeveel punten het gemiddeld duurt tot een signaal. Na een verschuiving van 1σ heeft een kaart met individuele waarden zo’n 44 punten nodig (Montgomery, Introduction to Statistical Quality Control).\n\nExtra regels helpen, maar geven meer loos alarm (Kwaliteit: de basis, SPC in de praktijk). Telt een kleine verschuiving, zoals een vulgewicht op een snelle lijn, gebruik dan een kaart met geheugen.",
-        "De CUSUM (cumulatieve som; E. S. Page, 1954) telt de afwijkingen van het doel op, min een speling k (slack), en geeft een signaal als de som een beslisgrens h passeert. Bovenste som: C = max(0, x − (doel + k) + vorige C).\n\nGangbaar: k = 0,5σ en h = 4 of 5σ. Met h = 5σ geeft een tweezijdige CUSUM bij een stabiel proces zo’n eens per 465 punten loos alarm, terwijl een verschuiving van 1σ in zo’n 10 punten wordt gevangen (ARL-tabellen van Montgomery).",
-        "De EWMA (exponentially weighted moving average, een exponentieel gewogen voortschrijdend gemiddelde; S. W. Roberts, 1959) zet z = λ × x + (1 − λ) × vorige z uit. De wegingsfactor λ (smoothing constant), meestal 0,05 tot 0,25, bepaalt hoeveel elke nieuwe waarde telt; oude waarden vervagen.\n\nOmdat z middelt, zijn de grenzen smaller: op den duur ±3σ × √(λ / (2 − λ)), dus ±1σ bij λ = 0,2. EWMA kan goed tegen data die niet klokvormig is.",
-        "De prijs. Beide reageren trager op een grote plotselinge sprong dan een Shewhart-kaart, dus veel fabrieken draaien ze naast elkaar. Ze vragen een doelwaarde, een goede schatting van σ, en software. De kaart toont geen ruwe metingen meer, dus operators lezen hem moeilijker.\n\nEen handige extra: als een CUSUM een signaal geeft, schat het laatste punt waar de som nul was wanneer de verschuiving begon. Dat versmalt de zoektocht naar de oorzaak en naar verdachte stuks.",
-        "De procesengineer beslist met getallen: welke verschuiving, in σ, kost geld, en binnen hoeveel punten moeten we die zien? Vergelijk de ARL’s van de opties voordat je kiest.\n\nCUSUM en EWMA zijn gangbaar in de procesindustrie, zoals chemie en voeding, waar verloop langzaam is en elk monster duur. Scherpe vraag: “Welke verschuiving moeten we vangen, en in hoeveel monsters?”"
+      "parts": [
+        {
+          "id": "arl",
+          "title": "Waarom Shewhart traag is",
+          "teach": [
+            "Een Shewhart-kaart beoordeelt elk punt op zich, dus is ze snel bij grote sprongen en traag bij kleine verschuivingen. De ARL (average run length, gemiddelde runlengte) is hoeveel punten het gemiddeld duurt tot een signaal. Na een verschuiving van 1σ heeft een kaart met individuele waarden zo’n 44 punten nodig (Montgomery, Introduction to Statistical Quality Control).\n\nExtra regels helpen, maar geven meer loos alarm. Telt een kleine verschuiving, zoals een vulgewicht op een snelle lijn, gebruik dan een kaart met geheugen."
+          ],
+          "why": [
+            "Een Shewhart-kaart beoordeelt elk punt apart, dus een kleine verschuiving beweegt de punten maar weinig en duwt zelden een punt over een grens. Het duurt dan lang voor het toeval er een buiten brengt."
+          ],
+          "simpler": [
+            "Denk aan de langzaam druppelende kraan. Geen druppel valt op, en toch loopt de emmer vol. Kaarten die losse punten beoordelen zien elke druppel als onopvallend; kaarten met geheugen tellen de druppels op."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "cusum",
+          "title": "CUSUM telt afwijkingen op",
+          "teach": [
+            "De CUSUM (cumulatieve som; E. S. Page, 1954) telt afwijkingen van het doel op, elk min een speling k (slack), en geeft een signaal als de som een beslisgrens h passeert. Een meting onder doel plus speling trekt de som omlaag, nooit onder nul.\n\nGangbaar: speling een halve sigma, beslisgrens 4 of 5 sigma. Met 5 sigma geeft een tweezijdige CUSUM bij een stabiel proces zo’n eens per 465 punten loos alarm, terwijl een verschuiving van 1σ in zo’n 10 punten wordt gevangen (ARL-tabellen van Montgomery)."
+          ],
+          "why": [
+            "Kleine afwijkingen boven het doel zijn stuk voor stuk normaal, maar ze houden hetzelfde teken als het gemiddelde is verschoven. Optellen laat ze opstapelen terwijl toevallige ruis wegvalt, tot de som de beslisgrens passeert."
+          ],
+          "simpler": [
+            "Denk aan de spaarpot waarin je het kleine verschil tussen verdienen en budget stopt. Echt te veel uitgeven vult de pot langzaam, terwijl toevallige uitschieters tegen elkaar wegvallen. Is de pot vol genoeg, dan grijp je in."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "ewma",
+          "title": "EWMA laat oude waarden vervagen",
+          "teach": [
+            "De EWMA (exponentially weighted moving average, een exponentieel gewogen voortschrijdend gemiddelde; S. W. Roberts, 1959) zet z = λ × x + (1 − λ) × vorige z uit. De wegingsfactor λ (smoothing constant), meestal 0,05 tot 0,25, bepaalt hoeveel elke nieuwe waarde telt; oude waarden vervagen.\n\nOmdat z middelt, zijn de grenzen smaller: op den duur maar ±1σ bij λ = 0,2. EWMA kan goed tegen data die niet klokvormig is."
+          ],
+          "why": [
+            "Elke uitgezette waarde mengt de nieuwste meting met wat eerder is uitgezet, dus een blijvende verschuiving trekt de lijn steeds dezelfde kant op terwijl losse ruis vervaagt. Het middelen maakt de lijn ook rustiger, dus de grenzen zijn smaller."
+          ],
+          "simpler": [
+            "Denk aan de aandelenkoers die als vloeiende lijn wordt getoond. De koers van gisteren telt nog mee, maar elke dag minder. Echte trends buigen de lijn; wilde dagen bewegen de lijn nauwelijks."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "price",
+          "title": "De prijs van geheugen",
+          "teach": [
+            "De prijs. Beide reageren trager op een grote plotselinge sprong dan een Shewhart-kaart, dus veel fabrieken draaien ze naast elkaar. Ze vragen een doelwaarde, een goede schatting van σ, en software. De kaart toont geen ruwe metingen meer, dus operators lezen hem moeilijker.\n\nEen handige extra: als een CUSUM een signaal geeft, schat het laatste punt waar de som nul was wanneer de verschuiving begon. Dat versmalt de zoektocht naar de oorzaak en naar verdachte stuks."
+          ],
+          "why": [
+            "Geheugen werkt twee kanten op: een grote losse sprong wordt over de volgende punten uitgesmeerd, dus je merkt de sprong later. Beide kaarten vragen ook een doelwaarde, een goede schatting van sigma en software voor de rekensom."
+          ],
+          "simpler": [
+            "Denk aan de thermostaat die de kamertemperatuur over het afgelopen uur middelt. Langzame opwarming merk je vroeg, maar het raam dat even wijd openstaat valt amper op. Geheugen helpt bij langzame veranderingen en vertraagt de reactie op plotselinge."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "choose",
+          "title": "Kiezen met getallen",
+          "teach": [
+            "De procesengineer beslist met getallen: welke verschuiving, in σ, kost geld, en binnen hoeveel punten moeten we die zien? Vergelijk de ARL’s van de opties voordat je kiest.\n\nCUSUM en EWMA zijn gangbaar in de procesindustrie, zoals chemie en voeding, waar verloop langzaam is en elk monster duur. Scherpe vraag: “Welke verschuiving moeten we vangen, en in hoeveel monsters?”"
+          ],
+          "why": [
+            "Hoe snel een kaart een signaal geeft hangt af van de grootte van de verschuiving, dus de keuze volgt uit de verschuiving die geld kost. De gemiddelde runlengtes van de opties vergelijken maakt van die keuze een getal."
+          ],
+          "simpler": [
+            "Denk aan het kiezen van het visnet. Fijn net vangt kleine vis maar is traag op te halen; wijd net is snel maar laat kleine vis door. Bepaal welke vis je nodig hebt voor je het net kiest."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Een vulmachine voor zakken van 500 g: doel 500,0 g, σ 2,0 g. Een bovenste CUSUM met een speling van 1,0 g en een beslisgrens van 10 g. Zes metingen: 501,5, 502,5, 501,0, 503,0, 502,0, 502,5 g.\n\nDe CUSUM-som loopt op van 0,5 naar 6,5 en komt nooit terug op nul. De kaart met individuele waarden, met grenzen van 494 tot 506 g, laat niks zien.",
+            "ask": "Wat vertelt de CUSUM je, en wat doe je?",
+            "reveal": "De som stijgt zo’n 1,1 g per meting en passeert de 10 binnen een stuk of vier metingen: een signaal. De metingen liggen gemiddeld rond 502 g, een verschuiving van zo’n 1σ, waar de kaart met individuele waarden gemiddeld zo’n 44 punten voor nodig zou hebben.\n\nDe som kwam nooit terug op nul, dus de verschuiving was er vanaf de eerste meting of eerder. Check de instelling van de vuller en de dichtheid van het product, en de zakken sinds dat moment op weggegeven product (giveaway, product boven het doel)."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Een vulmachine voor zakken van 500 g: doel 500,0 g, σ 2,0 g. Bovenste CUSUM met k = 0,5σ = 1,0 g en h = 5σ = 10 g, dus elke meting telt min 501,0 g. Zes metingen: 501,5, 502,5, 501,0, 503,0, 502,0, 502,5 g.\n\nDe som loopt 0,5, 2,0, 2,0, 4,0, 5,0, 6,5. De kaart met individuele waarden, met grenzen van 494 tot 506 g, laat niks zien.",
-        "ask": "Wat vertelt de CUSUM je, en wat doe je?",
-        "reveal": "De som stijgt zo’n 1,1 g per meting en passeert de 10 binnen een stuk of vier metingen: een signaal. De metingen liggen gemiddeld rond 502 g, een verschuiving van zo’n 1σ, waar de kaart met individuele waarden gemiddeld zo’n 44 punten voor nodig zou hebben.\n\nDe som kwam nooit terug op nul, dus de verschuiving was er vanaf de eerste meting of eerder. Check de instelling van de vuller en de dichtheid van het product, en de zakken sinds dat moment op weggegeven product (giveaway, product boven het doel)."
-      },
       "said": "Wat engineers zeggen: “De Shewhart-kaart is prima voor het grove werk. Voor een verloop van één sigma op de vuller zet je er een CUSUM naast.”",
       "recall": [
         {
-          "q": "Bovenste CUSUM: doel 50,0, speling k = 0,5, vorige som 1,2. De nieuwe meting is 51,3. Wat is de nieuwe som?",
-          "number": 2,
-          "tolerance": 0.01,
-          "unit": "",
-          "hint": "Trek doel plus speling af van de meting, tel de vorige som erbij op, en ga nooit onder nul.",
-          "why": "51,3 − (50,0 + 0,5) = 0,8; 0,8 + 1,2 = 2,0."
+          "q": "Een bovenste CUSUM heeft een som van 1,2. De volgende meting ligt onder doel plus speling. Wat gebeurt er met de som?",
+          "options": [
+            "Ze zakt onder nul, wat toont dat het proces onder het doel zit",
+            "Ze springt terug naar de waarde van de speling",
+            "Ze daalt, maar nooit onder nul",
+            "Ze blijft staan tot er een signaal komt"
+          ],
+          "answer": "Ze daalt, maar nooit onder nul",
+          "why": "Een meting onder doel plus speling trekt de bovenste som omlaag, maar de som mag nooit onder nul komen."
         },
         {
           "q": "Bij een EWMA-kaart gaat de wegingsfactor λ van 0,2 naar 0,05. Wat gebeurt er?",
@@ -1174,6 +1469,47 @@ export default {
           ],
           "answer": "Ze reageren trager op een grote plotselinge sprong",
           "why": "Middelen en speling dempen één groot punt, dus draaien fabrieken er vaak een Shewhart-kaart naast."
+        },
+        {
+          "q": "Welke uitspraken over CUSUM- en EWMA-kaarten kloppen? Selecteer alles wat past.",
+          "kind": "all",
+          "options": [
+            "Ze tonen de ruwe metingen, dus operators lezen ze makkelijk",
+            "Ze vragen een doelwaarde en een goede schatting van sigma",
+            "Ze reageren sneller dan een Shewhart-kaart op een grote plotselinge sprong",
+            "Ze zijn gangbaar in de procesindustrie waar verloop langzaam is",
+            "Ze werken op tellingen"
+          ],
+          "answers": [
+            "Ze vragen een doelwaarde en een goede schatting van sigma",
+            "Ze zijn gangbaar in de procesindustrie waar verloop langzaam is"
+          ],
+          "why": "Ze vragen een doelwaarde, een goede sigmaschatting en software, en passen bij langzaam verloop. Ze verbergen de ruwe metingen en reageren trager op een grote sprong."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke term aan wat het is.",
+          "kind": "match",
+          "pairs": [
+            [
+              "ARL",
+              "Hoeveel punten het gemiddeld duurt tot een signaal"
+            ],
+            [
+              "CUSUM",
+              "Een som van afwijkingen van het doel"
+            ],
+            [
+              "EWMA",
+              "Een gewogen gemiddelde waarin oude waarden vervagen"
+            ],
+            [
+              "Wegingsfactor",
+              "Hoeveel elke nieuwe waarde telt"
+            ]
+          ],
+          "why": "De ARL meet de snelheid; CUSUM telt afwijkingen op en EWMA laat oude waarden vervagen, waarbij de wegingsfactor bepaalt hoeveel een nieuwe waarde telt."
         }
       ],
       "situation": {
@@ -1223,19 +1559,83 @@ export default {
           "why": "Grenzen vragen 20 tot 25 subgroepen; een serie van 40 stuks is al lang klaar voordat je die hebt."
         }
       ],
-      "teach": [
-        "Grenzen bepalen vraagt 20 tot 25 subgroepen. Een serie van 40 is weg voordat je ze hebt, en de volgende serie van dat artikel komt pas maanden later. Een kleine serie (short run) is zo’n te kleine serie. Het antwoord: volg het proces, niet het artikel: dezelfde machine en bewerking, over artikelnummers heen.\n\nHet AIAG-handboek SPC (2e editie, 2005) en Montgomery beschrijven de gangbare opties.",
-        "De DNOM-kaart (deviation from nominal, afwijking van nominaal) zet elke meting min haar doelwaarde uit: een as van 20 mm, van 35 mm en van 50 mm komen allemaal rond nul uit op één kaart. Markeer elke artikelwissel op de kaart.\n\nDat werkt als de artikelen een vergelijkbare spreiding hebben. Neem het midden van de tolerantie als doel als de tolerantie asymmetrisch is, zoals +0,03/0, anders lijken alle afwijkingen te hoog.",
-        "Verschillen de spreidingen, dan deelt een gestandaardiseerde kaart (standardised chart, ook Z-kaart) elke afwijking door de eigen σ van dat artikel: z = (x − doel) / σ artikel. Elk artikel heeft dan grenzen van ±3. Daarvoor heb je per artikel een σ uit de historie nodig, die een bedrijf met kleine series moet opbouwen.\n\nEen andere check is een eerstestukcontrole per serie met een smal venster, maar die test de instelling, niet de stabiliteit van het proces.",
-        "Automatische data geeft het omgekeerde probleem: duizenden metingen. Opeenvolgende metingen hangen samen (autocorrelatie, zie Kwaliteit: de basis, SPC in de praktijk), en gewone grenzen geven de hele dag alarm.\n\nOpties: minder vaak bemonsteren, zodat de punten onafhankelijk zijn; of het patroon modelleren en het residu uitzetten (residual), wat overblijft na het model. Waar een regelaar automatisch bijstelt, volg je wat de regelaar doet: een steeds grotere correctie is het signaal.",
-        "Wat de manufacturing engineer afweegt: welke artikelen een kaart mogen delen (zelfde machine, materiaal en bewerking, vergelijkbare maat en spreiding), en of de kosten van SPC opwegen tegen artikelen die twee keer per jaar langskomen.\n\nVoor veel loonbedrijven is een DNOM-kaart per machine plus eerstestukcontroles het verstandige midden. Scherpe vraag: “Welke artikelen delen een spreiding, zodat ze een kaart kunnen delen?”"
+      "parts": [
+        {
+          "id": "dnom",
+          "title": "Kleine series en de DNOM-kaart",
+          "teach": [
+            "Grenzen bepalen vraagt 20 tot 25 subgroepen. Een serie van 40 is weg voordat je ze hebt, en de volgende serie van dat artikel komt pas maanden later. Een kleine serie (short run) is zo’n te kleine serie. Het antwoord: volg het proces, niet het artikel: dezelfde machine en bewerking, over artikelnummers heen.\n\nHet AIAG-handboek SPC (2e editie, 2005) en Montgomery beschrijven de gangbare opties.",
+            "De DNOM-kaart (deviation from nominal, afwijking van nominaal) zet elke meting min haar doelwaarde uit: een as van 20 mm, van 35 mm en van 50 mm komen allemaal rond nul uit op één kaart. Markeer elke artikelwissel op de kaart.\n\nDat werkt als de artikelen een vergelijkbare spreiding hebben. Neem het midden van de tolerantie als doel als de tolerantie asymmetrisch is, zoals +0,03/0, anders lijken alle afwijkingen te hoog."
+          ],
+          "why": [
+            "Grenzen vragen veel subgroepen uit één stabiele stroom, en een kleine serie is klaar voor die er zijn. De machine volgen in plaats van het artikel houdt één doorlopende stroom.",
+            "Het eigen doel van elk artikel aftrekken brengt elke maat rond nul, dus verschillende artikelen delen één schaal. Dat werkt alleen als ze ongeveer even veel spreiden en het doel het midden is van de band waaromheen ze worden gemaakt."
+          ],
+          "simpler": [
+            "Denk aan het taxibedrijf dat de punctualiteit beoordeelt. De ritten van elke klant apart zeggen weinig, maar de ritten van de hele vloot vormen snel patronen. De machine volgen in plaats van het artikel verzamelt genoeg.",
+            "Denk aan de waterstand in havens, gemeten tegen de eigen normaallijn van elke haven. Trek je die lijn af, dan staan alle havens op dezelfde schaal van boven of onder. Dat is alleen eerlijk als elke normaallijn op de juiste plek ligt."
+          ],
+          "ask": [
+            "r0",
+            "r2"
+          ]
+        },
+        {
+          "id": "zchart",
+          "title": "De gestandaardiseerde kaart",
+          "teach": [
+            "Verschillen de spreidingen, dan deelt een gestandaardiseerde kaart (standardised chart, ook Z-kaart) elke afwijking door de eigen σ van dat artikel: z = (x − doel) / σ artikel. Elk artikel heeft dan grenzen van ±3. Daarvoor heb je per artikel een σ uit de historie nodig, die een bedrijf met kleine series moet opbouwen.\n\nEen andere check is een eerstestukcontrole per serie met een smal venster, maar die test de instelling, niet de stabiliteit van het proces."
+          ],
+          "why": [
+            "Delen door de eigen sigma van elk artikel haalt het verschil in spreiding weg, dus elk artikel krijgt dezelfde grenzen van drie. De prijs is dat je per artikel een betrouwbare sigma nodig hebt."
+          ],
+          "simpler": [
+            "Denk aan zwemmers die worden vergeleken op hoeveel ze de gebruikelijke tijd verbeteren, in eenheden van de gebruikelijke variatie van elke zwemmer. Sprinters met kleine variatie en afstandszwemmers met grote variatie worden vergelijkbaar als iedereen in eigen eenheden wordt gemeten."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "auto",
+          "title": "Automatische data",
+          "teach": [
+            "Automatische data geeft het omgekeerde probleem: duizenden metingen. Opeenvolgende metingen hangen samen (autocorrelatie: elke waarde lijkt op de vorige), en gewone grenzen geven de hele dag alarm.\n\nOpties: minder vaak bemonsteren, zodat de punten onafhankelijk zijn; of het patroon modelleren en het residu uitzetten (residual), wat overblijft na het model. Waar een regelaar automatisch bijstelt, volg je wat de regelaar doet: een steeds grotere correctie is het signaal."
+          ],
+          "why": [
+            "Als opeenvolgende metingen op elkaar lijken, is een punt niet onafhankelijk van het vorige, dus de kaart ziet patronen die alleen het geheugen van het proces zijn. Minder bemonsteren of een model dat het patroon weghaalt herstelt de onafhankelijkheid."
+          ],
+          "simpler": [
+            "Denk aan de wave in het stadion: elke toeschouwer kopieert de buurplaats, dus de golf lijkt nieuws maar is gewoon nadoen. Maak af en toe foto’s in plaats van elke seconde en je ziet de echte veranderingen."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "share",
+          "title": "Welke artikelen delen een kaart",
+          "teach": [
+            "Wat de manufacturing engineer afweegt: welke artikelen een kaart mogen delen (zelfde machine, materiaal en bewerking, vergelijkbare maat en spreiding), en of de kosten van SPC opwegen tegen artikelen die twee keer per jaar langskomen.\n\nVoor veel loonbedrijven is een DNOM-kaart per machine plus eerstestukcontroles het verstandige midden. Scherpe vraag: “Welke artikelen delen een spreiding, zodat ze een kaart kunnen delen?”"
+          ],
+          "why": [
+            "Een gedeelde kaart heeft alleen zin als artikelen zich gelijk gedragen op dezelfde machine en hetzelfde materiaal. Daarbuiten moet je de kosten van SPC afwegen tegen wat een zelden gemaakt artikel waard is."
+          ],
+          "simpler": [
+            "Denk aan het gedeelde moestuinbed. Groenten die dezelfde zon en hetzelfde water nodig hebben doen het goed naast elkaar. Meng je dorstige planten met droogteminnaars, dan past de verzorging van het bed bij geen plant."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Een CNC-draaibank (een computergestuurde draaibank) draait drie artikelen op één DNOM-kaart van de diameter, met de doelen in het midden van de tolerantie. Het gemiddelde bewegend bereik is voor alle drie 0,004 mm, dus de grenzen zijn ongeveer ±0,011 mm.\n\nAfwijkingen in recente series: artikel A +0,002, −0,001, +0,003; artikel B +0,006, +0,008, +0,007; artikel C +0,001, 0,000, +0,002 mm. Artikel B zat ook in zijn vorige vijf series steeds hoog.",
+            "ask": "Mogen deze drie één kaart delen, en wat vertelt artikel B je?",
+            "reveal": "Ja: vergelijkbare bewegende bereiken betekenen vergelijkbare spreidingen, dus DNOM is eerlijk. Geen punt valt buiten de grenzen, maar artikel B zit serie na serie zo’n +0,007 mm boven het doel: een reeks aan één kant.\n\nDat wijst op iets wat specifiek is voor B, zoals een gereedschapscorrectie in zijn programma of een andere wisselplaat (insert), niet op de machine. Corrigeer het in het programma van B. Had je nominaal als doel genomen in plaats van het midden van de tolerantie, dan had elk artikel met een asymmetrische tolerantie op B geleken."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Een CNC-draaibank (een computergestuurde draaibank) draait drie artikelen op één DNOM-kaart van de diameter, met de doelen in het midden van de tolerantie. Het gemiddelde bewegend bereik is voor alle drie 0,004 mm, dus de grenzen zijn 0 ± 2,66 × 0,004 = ±0,011 mm.\n\nAfwijkingen in recente series: artikel A +0,002, −0,001, +0,003; artikel B +0,006, +0,008, +0,007; artikel C +0,001, 0,000, +0,002 mm. Artikel B zat ook in zijn vorige vijf series steeds hoog.",
-        "ask": "Mogen deze drie één kaart delen, en wat vertelt artikel B je?",
-        "reveal": "Ja: vergelijkbare bewegende bereiken betekenen vergelijkbare spreidingen, dus DNOM is eerlijk. Geen punt valt buiten de grenzen, maar artikel B zit serie na serie zo’n +0,007 mm boven het doel: een reeks aan één kant.\n\nDat wijst op iets wat specifiek is voor B, zoals een gereedschapscorrectie in zijn programma of een andere wisselplaat (insert), niet op de machine. Corrigeer het in het programma van B. Had je nominaal als doel genomen in plaats van het midden van de tolerantie, dan had elk artikel met een asymmetrische tolerantie op B geleken."
-      },
       "said": "Wat engineers zeggen: “We volgen niet het artikel, we volgen de machine. Dertig artikelnummers, één DNOM-kaart.”",
       "recall": [
         {
@@ -1250,12 +1650,15 @@ export default {
           "why": "De onderdelen worden rond het midden van de band gemaakt, 35,015; tegen 35,000 zou bijna elke afwijking hoog uitkomen."
         },
         {
-          "q": "Op een gestandaardiseerde kaart ligt een meting 0,012 mm boven het doel, en de σ van dat artikel is 0,004 mm. Welke z-waarde zet je uit?",
-          "number": 3,
-          "tolerance": 0.01,
-          "unit": "",
-          "hint": "Deel de afwijking van het doel door de eigen standaardafwijking van dat artikel.",
-          "why": "0,012 / 0,004 = 3,0: precies op de bovengrens van +3."
+          "q": "Op een gestandaardiseerde kaart ligt een meting drie keer de eigen sigma van dat artikel boven het doel. Hoe komt dat op de kaart?",
+          "options": [
+            "Op z = +3, precies op de bovengrens",
+            "Op z = +1, ruim binnen de grenzen",
+            "Op z = +9, ver buiten de grenzen",
+            "Op z = 0, want het doel wordt eraf getrokken"
+          ],
+          "answer": "Op z = +3, precies op de bovengrens",
+          "why": "Een gestandaardiseerde kaart zet de afwijking gedeeld door de sigma van dat artikel uit, dus drie sigma boven het doel is z = +3, en daar liggen de grenzen."
         },
         {
           "q": "Een fabriek zet verschillende artikelen op één DNOM-kaart. Wanneer is die kaart over artikelen heen niet eerlijk?",
@@ -1278,6 +1681,47 @@ export default {
           ],
           "answer": "Minder vaak bemonsteren, of het residu van een model uitzetten",
           "why": "Beide halen de samenhang tussen de punten weg die gewone grenzen te smal maakt."
+        },
+        {
+          "q": "Welke artikelen mogen één DNOM-kaart delen? Selecteer alles wat past.",
+          "kind": "all",
+          "options": [
+            "Gemaakt voor dezelfde klant",
+            "Zelfde machine, materiaal en bewerking",
+            "Gemaakt in dezelfde week",
+            "Vergelijkbare maat en spreiding",
+            "Zelfde voorvoegsel in het tekeningnummer"
+          ],
+          "answers": [
+            "Zelfde machine, materiaal en bewerking",
+            "Vergelijkbare maat en spreiding"
+          ],
+          "why": "Artikelen mogen een kaart delen als ze op dezelfde machine, in hetzelfde materiaal en met dezelfde bewerking worden gemaakt, met vergelijkbare maat en spreiding. Klant, week of nummering zeggen niets over hoe ze spreiden."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke term aan wat het betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Kleine serie",
+              "Een serie die te klein is om grenzen op te baseren"
+            ],
+            [
+              "DNOM-kaart",
+              "Elke meting min het eigen doel"
+            ],
+            [
+              "Gestandaardiseerde kaart",
+              "De afwijking gedeeld door de sigma van dat artikel"
+            ],
+            [
+              "Residu",
+              "Wat overblijft als een model eruit is gehaald"
+            ]
+          ],
+          "why": "Een kleine serie is te klein voor grenzen, DNOM trekt het doel af, een gestandaardiseerde kaart deelt ook door sigma, en een residu is wat een model overlaat."
         }
       ],
       "situation": {

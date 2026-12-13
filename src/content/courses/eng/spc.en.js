@@ -895,17 +895,81 @@ export default {
           "why": "The overall standard deviation includes the shift itself, so the limits are inflated by the change they should reveal."
         }
       ],
-      "teach": [
-        "A control chart plots a result over time with a centre line and two control limits. The limits are the voice of the process: what this process does by itself, computed from its own data. They are not the spec, the voice of the customer.\n\nW. Edwards Deming named two mistakes. Mistake 1: reacting to routine noise as if something changed. Mistake 2: missing a real change. Every limit is a trade-off between the two.",
-        "Walter Shewhart chose three-sigma limits in the 1920s at Bell Labs (Economic Control of Quality of Manufactured Product, 1931) as an economic compromise: wide enough that a stable process rarely crosses them, about 3 points in 1,000 for normal data, narrow enough to catch real changes.\n\nHe meant it as a practical rule, not an exact probability. Wheeler stresses that it works well for most data shapes.",
-        "The key choice is which sigma. Limits come from short-term variation: the spread within subgroups, or between consecutive values. Not from the standard deviation of all the data, because that already contains the shifts and drift you want to find.\n\nFor one value at a time, the I-MR chart (individuals and moving range, also called XmR) uses the moving range: the difference between each value and the one before it, ignoring the sign.",
-        "The natural process limits of the individuals chart are the average ± 2.66 × the average moving range. The 2.66 is 3 / 1.128, a fixed table constant. The moving range chart gets an upper limit of 3.27 × the average moving range.\n\nThese are the same numbers as in Quality basics (The right chart) and in Performance management (Signals and noise in the review), where Wheeler’s XmR chart is used for weekly KPIs and the 3.27 appears unrounded as 3.268.",
-        "Signal rules are stated the same way across the course: a point outside a limit, or a long run on one side of the centre line (7, 8 or 9 in a row, depending on the rule set: AIAG, Western Electric or Nelson). Quality basics (SPC in practice) covers the other rules and false alarms.\n\nWith fewer than about 20 values, treat limits as provisional. Sharp question: “Where did these limits come from, and from which period?”"
+      "parts": [
+        {
+          "id": "voice",
+          "title": "Voice of the process",
+          "teach": [
+            "A control chart plots a result over time with a centre line and two control limits. The limits are the voice of the process: what this process does by itself, computed from its own data. They are not the spec, the voice of the customer.\n\nW. Edwards Deming named two mistakes. Mistake 1: reacting to routine noise as if something changed. Mistake 2: missing a real change. Every limit is a trade-off between the two.",
+            "Walter Shewhart chose three-sigma limits in the 1920s at Bell Labs (Economic Control of Quality of Manufactured Product, 1931) as an economic compromise: wide enough that a stable process rarely crosses them, about 3 points in 1,000 for normal data, narrow enough to catch real changes.\n\nHe meant it as a practical rule, not an exact probability. Wheeler stresses that it works well for most data shapes."
+          ],
+          "why": [
+            "The process makes its own pattern of variation whatever the customer wants, and only its own data can describe that. Spec limits come from needs, so they say nothing about when something changed.",
+            "Wide limits rarely alarm by chance but miss small changes; narrow limits catch more but cry wolf. Three sigma is a workable balance where a stable process seldom crosses by accident."
+          ],
+          "simpler": [
+            "Think of the normal weather of a town. The record of past temperatures tells what is usual there, which is a separate question from what the school trip needs. A cold day for the trip may be quite normal for the town.",
+            "Think of the smoke alarm in a kitchen. Too sensitive and it beeps at toast, too dull and it sleeps through a fire. The limit is set where false alarms are rare yet a real fire still gets noticed."
+          ],
+          "ask": [
+            "r0",
+            "r3"
+          ]
+        },
+        {
+          "id": "short",
+          "title": "Short-term variation",
+          "teach": [
+            "The key choice is which sigma. Limits come from short-term variation: the spread within subgroups, or between consecutive values. Not from the standard deviation of all the data, because that already contains the shifts and drift you want to find.\n\nFor one value at a time, the I-MR chart (individuals and moving range, also called XmR) uses the moving range: the difference between each value and the one before it, ignoring the sign."
+          ],
+          "why": [
+            "Shifts and drift add to the overall spread, so limits built on all the data are widened by the very changes they should reveal. Neighbouring values are made under nearly the same conditions, so their differences show only everyday noise."
+          ],
+          "simpler": [
+            "Think of the depth of a river, measured every day. To learn the ordinary daily ripple, compare each day with the day before. Use the whole season instead and floods and dry spells swell the ripple and hide real changes."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "constants",
+          "title": "The fixed constants",
+          "teach": [
+            "The natural process limits of the individuals chart are the average ± 2.66 × the average moving range. The 2.66 is 3 / 1.128, a fixed table constant. The moving range chart gets an upper limit of 3.27 × the average moving range.\n\nThese are Wheeler’s numbers for the XmR chart, also used for weekly KPIs; the 3.27 appears unrounded as 3.268."
+          ],
+          "why": [
+            "An average moving range runs smaller than the real spread by a fixed factor that statisticians have tabulated for pairs of values. The constants simply turn it back into a three-sigma width."
+          ],
+          "simpler": [
+            "Think of the rate at a currency desk. What you can see is the average step between neighbouring values; a fixed rate turns it into the width you want. Nobody works the rate out again each time."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "signals",
+          "title": "Reading a signal",
+          "teach": [
+            "A signal is a point outside a limit, or a long run on one side of the centre line (7, 8 or 9 in a row, depending on the rule set: AIAG, Western Electric or Nelson). More rules catch more changes but also give more false alarms.\n\nWith fewer than about 20 values, treat limits as provisional. Sharp question: “Where did these limits come from, and from which period?”"
+          ],
+          "why": [
+            "Chance rarely puts a long row of points on one side of the centre line, so such a run shows the centre has moved even when no point crosses a limit. Limits built on few values stay provisional."
+          ],
+          "simpler": [
+            "Think of tossing a coin. Landing on the same side now and then is normal, but a long streak makes you doubt the coin. A long run on the same side of the centre line is that kind of streak."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "A heat-treatment furnace gives one hardness reading per batch, in HRC (Rockwell C, a hardness scale). Ten batches: 58, 60, 59, 61, 60, 58, 59, 62, 61, 60. The average is 59.8 HRC.\n\nThe batch-to-batch jumps are small, about 1.6 HRC on average. The limits of the individuals chart then run from about 55.7 to 63.9 HRC, and the moving range limit sits at about 5.1.\n\nConclusion: no signal; this furnace varies by about ±4 HRC by itself. A batch at 56 is not a reason to adjust it; a batch at 55 is a signal to look for the cause. With only ten values, these limits are provisional."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "A heat-treatment furnace gives one hardness reading per batch, in HRC (Rockwell C, a hardness scale). Ten batches: 58, 60, 59, 61, 60, 58, 59, 62, 61, 60. The average is 598 / 10 = 59.8 HRC.\n\nThe nine moving ranges: 2, 1, 2, 1, 2, 1, 3, 1, 1, total 14, so the average moving range is 14 / 9 = 1.56. Limits: 59.8 ± 2.66 × 1.56 = 59.8 ± 4.1, so 55.7 to 63.9 HRC. The moving range limit is 3.27 × 1.56 = 5.1.\n\nConclusion: no signal; this furnace varies by about ±4 HRC by itself. A batch at 56 is not a reason to adjust it; a batch at 55 is a signal to look for the cause. With only ten values, these limits are provisional."
-      },
       "said": "What engineers say: “Those limits are from the whole year, shift included. No wonder the chart never says anything.”",
       "recall": [
         {
@@ -920,12 +984,15 @@ export default {
           "why": "Control limits show what the process does by itself, whatever the spec says; a point outside them is a signal worth a search for the cause."
         },
         {
-          "q": "Same chart: average moving range 0.9 Nm. What is the upper limit of the moving range chart, in Nm?",
-          "number": 2.94,
-          "tolerance": 0.02,
-          "unit": "Nm",
-          "hint": "The moving range chart has its own factor, larger than the one for the individuals; multiply the average moving range by it.",
-          "why": "3.27 × 0.9 = 2.943 ≈ 2.94 Nm."
+          "q": "The moving range chart has its own upper limit. How is it set?",
+          "options": [
+            "About 2.66 times the average moving range",
+            "About 3.27 times the average moving range",
+            "At the average moving range itself",
+            "At three sigma of the readings themselves"
+          ],
+          "answer": "About 3.27 times the average moving range",
+          "why": "The moving range chart gets an upper limit of 3.27 times the average moving range. The 2.66 belongs to the individuals chart."
         },
         {
           "q": "Why are control limits computed from short-term variation and not from the standard deviation of all the data?",
@@ -948,6 +1015,47 @@ export default {
           ],
           "answer": "Reacting to routine noise as if something changed",
           "why": "Mistake 1 is treating common-cause noise as a special cause; Mistake 2 is missing a real special cause."
+        },
+        {
+          "q": "Which of these count as a signal on a control chart? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "A point near the spec limit but inside the control limits",
+            "A point outside a control limit",
+            "A point that looks odd to the operator",
+            "The twentieth point on the chart",
+            "A long run on one side of the centre line"
+          ],
+          "answers": [
+            "A point outside a control limit",
+            "A long run on one side of the centre line"
+          ],
+          "why": "A signal is a point outside a limit or a long run on one side of the centre line. Closeness to the spec or a gut feeling is not a rule."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to what it is.",
+          "kind": "match",
+          "pairs": [
+            [
+              "I-MR chart",
+              "One value at a time"
+            ],
+            [
+              "Moving range",
+              "The jump from the previous value"
+            ],
+            [
+              "Natural process limits",
+              "What the process does by itself"
+            ],
+            [
+              "Spec limits",
+              "What the customer needs"
+            ]
+          ],
+          "why": "An I-MR chart plots single values, the moving range is the jump between neighbours, natural process limits describe the process and spec limits the customer."
         }
       ],
       "situation": {
@@ -987,18 +1095,6 @@ export default {
     {
       "id": "eng.spc.charts",
       "gist": "Pick the control chart by data type, measurement or count, and build subgroups from parts made right after each other from a single stream.",
-      "pictures": [
-        {
-          "id": "eng.spc.charts.choice",
-          "after": 1,
-          "alt": "Table: which control chart for which data. Subgroups of 2 to 9 give X-bar and R, 10 or more X-bar and S, counts a p, np, c or u chart."
-        },
-        {
-          "id": "eng.spc.charts.cavity",
-          "after": "example",
-          "alt": "Three steps: the subgroup mixes four cavities, the range measures the difference between cavities, the fix is a chart per cavity."
-        }
-      ],
       "title": "Choosing the right control chart",
       "pre": [
         {
@@ -1013,17 +1109,93 @@ export default {
           "why": "One value at a time means individuals; there is no natural subgroup of several parts."
         }
       ],
-      "teach": [
-        "Pick the chart from the data. For measured values: X-bar and R (subgroup averages and ranges, highest minus lowest) with subgroups of 2 to 9 parts made close together; X-bar and S (standard deviation instead of range) for subgroups of about 10 or more.\n\nAn I-MR chart, individuals and moving range (previous lesson), plots one value at a time and the jump from the previous one: a batch result, a daily lab test.",
-        "For counts there are four. A p chart plots the fraction defective, and copes with a sample size that varies. An np chart plots the number defective with a fixed sample size.\n\nA c chart plots the number of defects per unit, such as scratches per panel, when units are the same size. A u chart plots defects per unit when unit size varies, such as defects per square metre of fabric.",
-        "The p chart limits are p̄ ± 3 × √(p̄ × (1 − p̄) / n), where p̄ is the average fraction defective and n the sample size. With low defect rates you need large samples to see anything: at 1% defective and samples of 50, the lower limit is zero and the upper about 5.2%, so even two bad parts in one sample (4%) stay inside.\n\nCount charts react late. Where you can measure the characteristic as a number, a chart of measured values usually tells you more, earlier.",
-        "A rational subgroup is a set of parts made close together, so only common cause (the everyday background noise) acts within it: five in a row from one cavity of a mould (one of the part-shaped hollows), not five spread over the shift.\n\nMixing four cavities or two spindles (the rotating shafts that hold tool or part) in one subgroup inflates the range, widens the limits and hides real signals. Chart each stream separately, or know you are mixing them. Sharp question: “What is in one subgroup, and why?”",
-        "Control limits come from the process in a stable period, usually 20 to 25 subgroups, and are then frozen. Recalculate only after a known, deliberate change, such as a new tool design or material.\n\nLimits recalculated every week drift along with the problem they should reveal. Also never draw spec limits on an X-bar chart: averages spread less than single parts, so the chart looks safe while single parts are out of tolerance."
+      "parts": [
+        {
+          "id": "data",
+          "title": "Choose the chart by the data",
+          "teach": [
+            "Pick the chart from the data. For measured values: X-bar and R (subgroup averages and ranges, highest minus lowest) with subgroups of 2 to 9 parts made close together; X-bar and S (standard deviation instead of range) for subgroups of about 10 or more.\n\nAn I-MR chart, individuals and moving range, plots one value at a time and the jump from the previous one: a batch result, a daily lab test.",
+            "For counts there are four. A p chart plots the fraction defective, and copes with a sample size that varies. An np chart plots the number defective with a fixed sample size.\n\nA c chart plots the number of defects per unit, such as scratches per panel, when units are the same size. A u chart plots defects per unit when unit size varies, such as defects per square metre of fabric."
+          ],
+          "why": [
+            "The chart must match how the data is born: a measured value varies on a scale, a count comes in whole numbers. Averages and ranges need several parts made together; a single value has no such neighbours.",
+            "Counting defective parts and counting defects on a part are different things, and the sample size may or may not stay fixed. Each combination changes the arithmetic of the limits, hence four count charts."
+          ],
+          "simpler": [
+            "Think of a library. The weight of each book is measured on a scale, the number of books lent out is counted. Data of different kinds are shown in different ways, and looking at book after book needs its own approach.",
+            "Think of marking exams. You can count how many students failed, or how many mistakes each paper has. When papers are equally long you compare the counts directly; when they differ you compare per page."
+          ],
+          "pictures": [
+            {
+              "id": "eng.spc.charts.choice",
+              "alt": "Table: which control chart for which data. Subgroups of 2 to 9 give X-bar and R, 10 or more X-bar and S, counts a p, np, c or u chart."
+            }
+          ],
+          "ask": [
+            "r0",
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "plimits",
+          "title": "p chart limits and small samples",
+          "teach": [
+            "The p chart limits sit three sigma either side of the average fraction defective, so they depend on the sample size: smaller samples, wider limits. With low defect rates you need large samples: at 1% defective and samples of 50, the lower limit is zero and the upper about 5.2%, so even two bad parts in one sample (4%) stay inside.\n\nCount charts react late. Where you can measure the characteristic as a number, a chart of measured values usually tells you more, earlier."
+          ],
+          "why": [
+            "A fraction defective from a small sample jumps around because each part is a large share of it. With few defects the lower limit drops below zero, so it sits at zero and one extra bad part barely stands out."
+          ],
+          "simpler": [
+            "Think of the share of winning tickets in a small box of raffle tickets. A handful drawn can show none or several, purely by luck. Only with big draws does the share show the real rate, which is why rare defects need large samples."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "subgroup",
+          "title": "Rational subgroups",
+          "teach": [
+            "A rational subgroup is a set of parts made close together, so only common cause (the everyday background noise) acts within it: five in a row from one cavity of a mould (one of the part-shaped hollows), not five spread over the shift.\n\nMixing four cavities or two spindles (the rotating shafts that hold tool or part) in one subgroup inflates the range, widens the limits and hides real signals. Chart each stream separately, or know you are mixing them. Sharp question: “What is in one subgroup, and why?”"
+          ],
+          "why": [
+            "Within a subgroup only everyday noise should act, so differences between subgroups point to real changes. Mixing streams puts the difference between streams inside the subgroup, which inflates the range and the limits."
+          ],
+          "simpler": [
+            "Think of weighing apples from the same tree together, against mixing baskets from different orchards. Apples of the same tree show the normal variation; mixed baskets show orchard differences as if they were noise."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "freeze",
+          "title": "Freezing the limits",
+          "teach": [
+            "Control limits come from the process in a stable period, usually 20 to 25 subgroups, and are then frozen. Recalculate only after a known, deliberate change, such as a new tool design or material.\n\nLimits recalculated every week drift along with the problem they should reveal. Also never draw spec limits on an X-bar chart: averages spread less than single parts, so the chart looks safe while single parts are out of tolerance."
+          ],
+          "why": [
+            "Limits are meant to describe a stable process, so a signal must be judged against a fixed yardstick. Recalculating them whenever trouble appears moves the yardstick along with the trouble, and the signal disappears."
+          ],
+          "simpler": [
+            "Think of the boundary line painted on a sports field. The line stays while the game moves. Move the line to follow the ball and nothing is ever out. Control limits must stay put in the same way."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "A 4-cavity mould (one shot makes four parts, one per cavity). Every hour, one part from each cavity forms a subgroup of 4 on an X-bar and R chart for wall thickness. The R chart is wide, the X-bar chart never shows a signal, yet the customer finds thin walls, all from cavity 3.\n\nReading it: the subgroup mixes four cavities, so the range measures the difference between cavities, not short-term noise. That blows up the limits and hides cavity 3’s drift.\n\nThe fix: chart per cavity, with subgroups of consecutive parts from one cavity, and treat the fixed offset between cavities as a tooling issue to correct in the mould."
+          },
+          "pictures": [
+            {
+              "id": "eng.spc.charts.cavity",
+              "alt": "Three steps: the subgroup mixes four cavities, the range measures the difference between cavities, the fix is a chart per cavity."
+            }
+          ],
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "A 4-cavity mould (one shot makes four parts, one per cavity). Every hour, one part from each cavity forms a subgroup of 4 on an X-bar and R chart for wall thickness. The R chart is wide, the X-bar chart never shows a signal, yet the customer finds thin walls, all from cavity 3.\n\nReading it: the subgroup mixes four cavities, so the range measures the difference between cavities, not short-term noise. That blows up the limits and hides cavity 3’s drift.\n\nThe fix: chart per cavity, with subgroups of consecutive parts from one cavity, and treat the fixed offset between cavities as a tooling issue to correct in the mould."
-      },
       "said": "What engineers say: “You’ve got four cavities in one subgroup. Your range chart is just measuring the mould.”",
       "recall": [
         {
@@ -1049,12 +1221,15 @@ export default {
           "why": "A count of defects per unit, with units of the same size: c chart."
         },
         {
-          "q": "A p chart has an average fraction defective of 0.05 and samples of 100 parts. Using UCL = p̄ + 3 × √(p̄ × (1 − p̄) / n), what is the upper control limit, in percent defective?",
-          "number": 11.5,
-          "tolerance": 0.2,
-          "unit": "%",
-          "hint": "Work out the square root with p̄ as a fraction, multiply by three, add p̄, then turn it into a percentage.",
-          "why": "√(0.05 × 0.95 / 100) = 0.0218; × 3 = 0.0654; 0.05 + 0.0654 = 0.115, so 11.5%."
+          "q": "A line runs at 1% defective and takes samples of 50 parts. One sample has 2 bad parts, 4%. What does the p chart say?",
+          "options": [
+            "Nothing is signalled: 4% is still inside the limits",
+            "A signal, because 4% is four times the average",
+            "A signal, because the lower limit is zero",
+            "A signal, because the sample was too small"
+          ],
+          "answer": "Nothing is signalled: 4% is still inside the limits",
+          "why": "With small samples and few defects the upper limit sits near 5.2%, so two bad parts stay inside. That is why rare defects need large samples."
         },
         {
           "q": "A subgroup is made of one part from each of two spindles that run slightly different. What happens to the control chart?",
@@ -1062,10 +1237,51 @@ export default {
             "It becomes more sensitive to small shifts",
             "The limits get wider and hide real shifts",
             "Nothing changes as long as the subgroup size stays the same",
-            "The centre line moves toward the better spindle"
+            "The centre line moves toward the better spindle of the subgroup"
           ],
           "answer": "The limits get wider and hide real shifts",
           "why": "The range now includes the spindle difference, which inflates the limits."
+        },
+        {
+          "q": "When is it right to recalculate frozen control limits? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "On a fixed weekly schedule, to keep them fresh",
+            "After a new tool design",
+            "When a point falls outside the limits",
+            "After a different material is introduced",
+            "When the chart gives too many signals"
+          ],
+          "answers": [
+            "After a new tool design",
+            "After a different material is introduced"
+          ],
+          "why": "Limits are recalculated only after a known, deliberate change such as a new tool design or material. Doing it after a signal or on a schedule hides the very problem they should reveal."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each count chart to what it plots.",
+          "kind": "match",
+          "pairs": [
+            [
+              "p chart",
+              "The fraction defective, with varying sample size"
+            ],
+            [
+              "np chart",
+              "The number defective, with a fixed sample size"
+            ],
+            [
+              "c chart",
+              "Defects per unit, units of the same size"
+            ],
+            [
+              "u chart",
+              "Defects per unit, when unit size varies"
+            ]
+          ],
+          "why": "The p and np charts count defective parts, the c and u charts count defects on units; the sample or unit size being fixed or varying picks the one of each pair."
         }
       ],
       "situation": {
@@ -1119,28 +1335,107 @@ export default {
           "why": "After a 1σ shift the chance per point of crossing a 3σ limit is about 2.3%, so on average 1 / 0.023 ≈ 44 points."
         }
       ],
-      "teach": [
-        "A Shewhart chart judges each point on its own, so it is quick on big jumps and slow on small shifts. The ARL (average run length) is how many points it takes on average to signal. After a 1σ shift an individuals chart needs about 44 points (Montgomery, Introduction to Statistical Quality Control).\n\nExtra run rules help but add false alarms (Quality basics, SPC in practice). When a small shift matters, such as a filling weight on a high-volume line, use a chart with memory.",
-        "The CUSUM (cumulative sum; E. S. Page, 1954) adds up deviations from the target, minus a slack k, and signals when the sum passes a decision value h. Upper sum: C = max(0, x − (target + k) + previous C).\n\nCommon choice: k = 0.5σ and h = 4 or 5σ. With h = 5σ a two-sided CUSUM on a stable process gives a false alarm about once in 465 points, yet a 1σ shift is caught in about 10 points (Montgomery’s ARL tables).",
-        "The EWMA (exponentially weighted moving average; S. W. Roberts, 1959) plots z = λ × x + (1 − λ) × previous z. The smoothing constant λ, usually 0.05 to 0.25, sets how much each new value counts; old values fade.\n\nBecause z averages, its limits are narrower: in the long run ±3σ × √(λ / (2 − λ)), so ±1σ at λ = 0.2. EWMA copes well with data that is not bell-shaped.",
-        "The price. Both react more slowly to a big sudden jump than a Shewhart chart, so many plants run both. They need a target and a good σ estimate, and software. The chart no longer shows raw readings, so operators find it harder to read.\n\nA useful extra: when a CUSUM signals, the last point where the sum was zero estimates when the shift began. That narrows the search for the cause and the suspect parts.",
-        "The process engineer decides with numbers: what shift, in σ, costs money, and within how many points must we see it? Compare the ARLs of the options before choosing.\n\nCUSUM and EWMA are common in process industries, such as chemicals and food, where drift is slow and every sample is costly. Sharp question: “What size of shift do we need to catch, and in how many samples?”"
+      "parts": [
+        {
+          "id": "arl",
+          "title": "Why Shewhart is slow",
+          "teach": [
+            "A Shewhart chart judges each point on its own, so it is quick on big jumps and slow on small shifts. The ARL (average run length) is how many points it takes on average to signal. After a 1σ shift an individuals chart needs about 44 points (Montgomery, Introduction to Statistical Quality Control).\n\nExtra run rules help but add false alarms. When a small shift matters, such as a filling weight on a high-volume line, use a chart with memory."
+          ],
+          "why": [
+            "A Shewhart chart judges each point alone, so a small shift moves the points only slightly and rarely pushes one across a limit. It then takes many points before chance delivers one outside."
+          ],
+          "simpler": [
+            "Think of a slowly dripping tap. No single drop gets your attention, yet the bucket fills. A chart that judges single points sees each drop as unremarkable; a chart with memory adds the drops up."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "cusum",
+          "title": "CUSUM adds up deviations",
+          "teach": [
+            "The CUSUM (cumulative sum; E. S. Page, 1954) adds up deviations from the target, each minus a slack k, and signals when the sum passes a decision value h. A reading below target plus slack pulls the sum down, never below zero.\n\nCommon: slack half a sigma, decision value 4 or 5 sigma. With 5 sigma, a two-sided CUSUM on a stable process gives a false alarm about once in 465 points, yet a 1σ shift is caught in about 10 points (Montgomery’s ARL tables)."
+          ],
+          "why": [
+            "Small deviations above target are normal one by one, but they keep the same sign when the mean has shifted. Adding them up lets them pile up while random noise cancels, until the sum crosses the decision value."
+          ],
+          "simpler": [
+            "Think of a savings jar that gets the small difference between what you earn and the budget. A real overspend slowly fills the jar, while random ups and downs cancel out. When the jar is full enough you act."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "ewma",
+          "title": "EWMA lets old values fade",
+          "teach": [
+            "The EWMA (exponentially weighted moving average; S. W. Roberts, 1959) plots z = λ × x + (1 − λ) × previous z. The smoothing constant λ, usually 0.05 to 0.25, sets how much each new value counts; old values fade.\n\nBecause z averages, its limits are narrower: in the long run only ±1σ at λ = 0.2. EWMA copes well with data that is not bell-shaped."
+          ],
+          "why": [
+            "Each plotted value mixes the newest reading with what was plotted before, so a lasting shift keeps pulling the line the same way while single noise fades. The averaging also steadies the line, so the limits are narrower."
+          ],
+          "simpler": [
+            "Think of a stock price shown as a smooth moving line. Yesterday’s price still counts, but less each day. A real trend bends the line; a wild day hardly moves it."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "price",
+          "title": "The price of memory",
+          "teach": [
+            "The price. Both react more slowly to a big sudden jump than a Shewhart chart, so many plants run both. They need a target and a good σ estimate, and software. The chart no longer shows raw readings, so operators find it harder to read.\n\nA useful extra: when a CUSUM signals, the last point where the sum was zero estimates when the shift began. That narrows the search for the cause and the suspect parts."
+          ],
+          "why": [
+            "Memory cuts both ways: a single large jump is spread over the following points, so it is noticed more slowly. Both charts also need a target and a good estimate of sigma, and software to do the sums."
+          ],
+          "simpler": [
+            "Think of a thermostat that averages the room temperature over the past hour. A slow warming is noticed early, but a window flung open for a moment hardly shows. Memory helps with slow changes and slows the reaction to sudden ones."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "choose",
+          "title": "Choosing with numbers",
+          "teach": [
+            "The process engineer decides with numbers: what shift, in σ, costs money, and within how many points must we see it? Compare the ARLs of the options before choosing.\n\nCUSUM and EWMA are common in process industries, such as chemicals and food, where drift is slow and every sample is costly. Sharp question: “What size of shift do we need to catch, and in how many samples?”"
+          ],
+          "why": [
+            "How fast a chart signals depends on the size of the shift, so the choice of chart follows from the shift that costs money. Comparing the average run lengths of the options turns that choice into a number."
+          ],
+          "simpler": [
+            "Think of choosing a net for fishing. A fine net catches small fish but is slow to haul; a wide net is quick but lets small fish through. Decide which fish you need before you pick the net."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "A filler for 500 g bags: target 500.0 g, σ 2.0 g. An upper CUSUM with a slack of 1.0 g and a decision value of 10 g. Six readings: 501.5, 502.5, 501.0, 503.0, 502.0, 502.5 g.\n\nThe CUSUM sum climbs from 0.5 to 6.5 and never returns to zero. The individuals chart, with limits of 494 to 506 g, shows nothing.",
+            "ask": "What does the CUSUM tell you, and what do you do?",
+            "reveal": "The sum climbs about 1.1 g per reading and will pass 10 within about four more readings: a signal. The readings average about 502 g, a shift of about 1σ, which the individuals chart would need some 44 points on average to catch.\n\nThe sum never returned to zero, so the shift was there from the first reading or earlier. Check the filler setting and the product density, and the bags filled since then for giveaway (product given away above the target)."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "A filler for 500 g bags: target 500.0 g, σ 2.0 g. Upper CUSUM with k = 0.5σ = 1.0 g and h = 5σ = 10 g, so each reading counts minus 501.0 g. Six readings: 501.5, 502.5, 501.0, 503.0, 502.0, 502.5 g.\n\nThe sum runs 0.5, 2.0, 2.0, 4.0, 5.0, 6.5. The individuals chart, with limits of 494 to 506 g, shows nothing.",
-        "ask": "What does the CUSUM tell you, and what do you do?",
-        "reveal": "The sum climbs about 1.1 g per reading and will pass 10 within about four more readings: a signal. The readings average about 502 g, a shift of about 1σ, which the individuals chart would need some 44 points on average to catch.\n\nThe sum never returned to zero, so the shift was there from the first reading or earlier. Check the filler setting and the product density, and the bags filled since then for giveaway (product given away above the target)."
-      },
       "said": "What engineers say: “The Shewhart chart is fine for the big stuff. For a one-sigma drift on the filler, put a CUSUM next to it.”",
       "recall": [
         {
-          "q": "Upper CUSUM: target 50.0, slack k = 0.5, previous sum 1.2. The new reading is 51.3. What is the new sum?",
-          "number": 2,
-          "tolerance": 0.01,
-          "unit": "",
-          "hint": "Subtract target plus slack from the reading, add the previous sum, and never go below zero.",
-          "why": "51.3 − (50.0 + 0.5) = 0.8; 0.8 + 1.2 = 2.0."
+          "q": "An upper CUSUM has a sum of 1.2. The next reading lies below target plus slack. What happens to the sum?",
+          "options": [
+            "It drops below zero, showing the process is under target",
+            "It resets to the slack value",
+            "It drops, but never below zero",
+            "It stays where it was until a signal"
+          ],
+          "answer": "It drops, but never below zero",
+          "why": "A reading below target plus slack pulls the upper sum down, but the sum is never allowed below zero."
         },
         {
           "q": "An EWMA chart changes its smoothing constant λ from 0.2 to 0.05. What happens?",
@@ -1174,6 +1469,47 @@ export default {
           ],
           "answer": "They react more slowly to a big sudden jump",
           "why": "Smoothing and slack dampen a single large point, so plants often run a Shewhart chart alongside."
+        },
+        {
+          "q": "Which statements about CUSUM and EWMA charts are right? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "They show the raw readings, so operators read them easily",
+            "They need a target and a good estimate of sigma",
+            "They react faster than a Shewhart chart to a big sudden jump",
+            "They are common in process industries where drift is slow",
+            "They work on counts"
+          ],
+          "answers": [
+            "They need a target and a good estimate of sigma",
+            "They are common in process industries where drift is slow"
+          ],
+          "why": "They need a target, a good sigma estimate and software, and suit slow drift. They hide the raw readings and react more slowly to a big jump."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to what it is.",
+          "kind": "match",
+          "pairs": [
+            [
+              "ARL",
+              "How many points it takes on average to signal"
+            ],
+            [
+              "CUSUM",
+              "A sum of deviations from the target"
+            ],
+            [
+              "EWMA",
+              "A weighted average in which old values fade"
+            ],
+            [
+              "Smoothing constant",
+              "How much each new value counts"
+            ]
+          ],
+          "why": "The ARL measures speed; CUSUM sums deviations and EWMA fades old values, with the smoothing constant setting how much a new value counts."
         }
       ],
       "situation": {
@@ -1223,19 +1559,83 @@ export default {
           "why": "Limits need 20 to 25 subgroups; a batch of 40 pieces is finished long before that."
         }
       ],
-      "teach": [
-        "Setting limits needs 20 to 25 subgroups. A batch of 40 is gone before you have them, and the next batch of that part comes months later. A short run is such a small batch. The answer is to chart the process, not the part: the same machine and operation, across part numbers.\n\nThe AIAG SPC manual (2nd edition, 2005) and Montgomery describe the usual options.",
-        "The DNOM chart (deviation from nominal) plots each reading minus its target: a 20 mm, a 35 mm and a 50 mm shaft all land around zero on one chart. Mark each part-number change on it.\n\nIt works when the part numbers have a similar spread. Use the middle of the tolerance as target when the tolerance is asymmetric, such as +0.03/0, or the deviations will all look high.",
-        "When spreads differ, a standardised chart (also Z chart) divides each deviation by that part number’s own σ: z = (x − target) / σ part. Every part then has limits of ±3. It needs a σ per part number from history, which a short-run shop must build up.\n\nAnother check is a first-off check per batch with a narrow window, but that tests the setup, not the stability of the process.",
-        "Automatic data brings the opposite problem: thousands of readings. Consecutive readings hang together (autocorrelation, see Quality basics, SPC in practice), and normal limits raise alarms all day.\n\nOptions: sample less often, so points are independent; or model the pattern and chart the residuals, what is left after the model. Where a controller adjusts automatically, chart what the controller does: a steadily growing correction is the signal.",
-        "What the manufacturing engineer weighs: which parts may share a chart (same machine, material and operation, similar size and spread), and whether the cost of SPC pays on parts made twice a year.\n\nFor many job shops, a DNOM chart per machine plus first-off checks is the sound middle. Sharp question: “Which part numbers share a spread, so they can share a chart?”"
+      "parts": [
+        {
+          "id": "dnom",
+          "title": "Short runs and the DNOM chart",
+          "teach": [
+            "Setting limits needs 20 to 25 subgroups. A batch of 40 is gone before you have them, and the next batch of that part comes months later. A short run is such a small batch. The answer is to chart the process, not the part: the same machine and operation, across part numbers.\n\nThe AIAG SPC manual (2nd edition, 2005) and Montgomery describe the usual options.",
+            "The DNOM chart (deviation from nominal) plots each reading minus its target: a 20 mm, a 35 mm and a 50 mm shaft all land around zero on one chart. Mark each part-number change on it.\n\nIt works when the part numbers have a similar spread. Use the middle of the tolerance as target when the tolerance is asymmetric, such as +0.03/0, or the deviations will all look high."
+          ],
+          "why": [
+            "Limits need many subgroups from one stable stream, and a short batch ends before they exist. Charting the machine instead of the part number keeps one continuous stream.",
+            "Subtracting each part’s own target puts every size around zero, so different parts can share one scale. That only works when the parts scatter about equally and the target is the middle of the band they are made around."
+          ],
+          "simpler": [
+            "Think of a taxi company judging its punctuality. The trips of a single customer say little, but the trips of the whole fleet form a pattern quickly. Following the machine instead of the part collects enough.",
+            "Think of the water level in harbours, measured against each harbour’s own normal line. Subtracting that line puts all harbours on the same scale of above or below. It is fair only if the normal line sits in the right place."
+          ],
+          "ask": [
+            "r0",
+            "r2"
+          ]
+        },
+        {
+          "id": "zchart",
+          "title": "The standardised chart",
+          "teach": [
+            "When spreads differ, a standardised chart (also Z chart) divides each deviation by that part number’s own σ: z = (x − target) / σ part. Every part then has limits of ±3. It needs a σ per part number from history, which a short-run shop must build up.\n\nAnother check is a first-off check per batch with a narrow window, but that tests the setup, not the stability of the process."
+          ],
+          "why": [
+            "Dividing by each part number’s own sigma removes the difference in spread, so every part gets the same limits of three. The price is that you need a reliable sigma for each part number."
+          ],
+          "simpler": [
+            "Think of swimmers compared by how far they beat their own usual time, in units of their own usual variation. A sprinter with tiny variation and a distance swimmer with big variation become comparable once each is measured in their own units."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "auto",
+          "title": "Automatic data",
+          "teach": [
+            "Automatic data brings the opposite problem: thousands of readings. Consecutive readings hang together (autocorrelation: each value resembles the one before), and normal limits raise alarms all day.\n\nOptions: sample less often, so points are independent; or model the pattern and chart the residuals, what is left after the model. Where a controller adjusts automatically, chart what the controller does: a steadily growing correction is the signal."
+          ],
+          "why": [
+            "When consecutive readings resemble each other, a point is not independent of the one before, so the chart sees patterns that are only the memory of the process. Fewer samples or a model that removes the pattern restores independence."
+          ],
+          "simpler": [
+            "Think of the wave in a stadium crowd: each person copies the person alongside, so the wave looks like news but is just copying. Take a picture now and then, not every moment and you see the real changes."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "share",
+          "title": "Which parts share a chart",
+          "teach": [
+            "What the manufacturing engineer weighs: which parts may share a chart (same machine, material and operation, similar size and spread), and whether the cost of SPC pays on parts made twice a year.\n\nFor many job shops, a DNOM chart per machine plus first-off checks is the sound middle. Sharp question: “Which part numbers share a spread, so they can share a chart?”"
+          ],
+          "why": [
+            "A shared chart only makes sense when parts behave alike on the same machine and material. Beyond that, the cost of SPC must be set against what a rarely made part is worth."
+          ],
+          "simpler": [
+            "Think of a shared allotment bed. Vegetables that need the same sun and water do well side by side. Mix thirsty plants with drought lovers and the care that suits the bed suits none of them."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "A CNC lathe (a computer-controlled lathe) runs three part numbers on one DNOM chart of diameter, targets at mid-tolerance. The average moving range is 0.004 mm for all three, so the limits are about ±0.011 mm.\n\nDeviations over recent batches: part A +0.002, −0.001, +0.003; part B +0.006, +0.008, +0.007; part C +0.001, 0.000, +0.002 mm. Part B has run high in each of its last five batches as well.",
+            "ask": "Can these three share one chart, and what does part B tell you?",
+            "reveal": "Yes: similar moving ranges mean similar spreads, so DNOM is fair. No point is outside, but part B sits about +0.007 mm above target batch after batch: a run on one side.\n\nThat points at something specific to B, such as a tool offset in its program or a different insert (the replaceable cutting tip), not at the machine. Correct it in B’s program. Had the targets been nominal instead of mid-tolerance, every part with an asymmetric tolerance would have looked like B."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "A CNC lathe (a computer-controlled lathe) runs three part numbers on one DNOM chart of diameter, targets at mid-tolerance. The average moving range is 0.004 mm for all three, so the limits are 0 ± 2.66 × 0.004 = ±0.011 mm.\n\nDeviations over recent batches: part A +0.002, −0.001, +0.003; part B +0.006, +0.008, +0.007; part C +0.001, 0.000, +0.002 mm. Part B has run high in each of its last five batches as well.",
-        "ask": "Can these three share one chart, and what does part B tell you?",
-        "reveal": "Yes: similar moving ranges mean similar spreads, so DNOM is fair. No point is outside, but part B sits about +0.007 mm above target batch after batch: a run on one side.\n\nThat points at something specific to B, such as a tool offset in its program or a different insert (the replaceable cutting tip), not at the machine. Correct it in B’s program. Had the targets been nominal instead of mid-tolerance, every part with an asymmetric tolerance would have looked like B."
-      },
       "said": "What engineers say: “We don’t chart the part, we chart the machine. Thirty part numbers, one DNOM chart.”",
       "recall": [
         {
@@ -1250,12 +1650,15 @@ export default {
           "why": "The parts are made around the middle of the band, 35.015; against 35.000 almost every deviation would read high."
         },
         {
-          "q": "On a standardised chart, a reading lies 0.012 mm above its target and that part number’s σ is 0.004 mm. What z value do you plot?",
-          "number": 3,
-          "tolerance": 0.01,
-          "unit": "",
-          "hint": "Divide the deviation from target by that part number’s own standard deviation.",
-          "why": "0.012 / 0.004 = 3.0: right on the upper limit of +3."
+          "q": "On a standardised chart a reading lies three times that part number’s own sigma above its target. How does it show up?",
+          "options": [
+            "At z = +3, right on the upper limit",
+            "At z = +1, well inside the limits",
+            "At z = +9, far outside the limits",
+            "At z = 0, because the target is subtracted"
+          ],
+          "answer": "At z = +3, right on the upper limit",
+          "why": "A standardised chart plots the deviation divided by that part number’s sigma, so three sigma above target is z = +3, which is where the limit sits."
         },
         {
           "q": "A plant puts several part numbers on one DNOM chart. When is that chart across part numbers not fair?",
@@ -1278,6 +1681,47 @@ export default {
           ],
           "answer": "Sample less often, or chart the residuals of a model",
           "why": "Both remove the dependence between points that makes normal limits too narrow."
+        },
+        {
+          "q": "Which part numbers can share one DNOM chart? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Made for the same customer",
+            "Same machine, material and operation",
+            "Made in the same week",
+            "Similar size and spread",
+            "Same prefix in the drawing number"
+          ],
+          "answers": [
+            "Same machine, material and operation",
+            "Similar size and spread"
+          ],
+          "why": "Parts may share a chart when they are made on the same machine, material and operation, with similar size and spread. Customer, week or numbering say nothing about how they scatter."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Short run",
+              "A batch too small to set limits on"
+            ],
+            [
+              "DNOM chart",
+              "Each reading minus its own target"
+            ],
+            [
+              "Standardised chart",
+              "The deviation divided by that part number’s sigma"
+            ],
+            [
+              "Residual",
+              "What is left after a model is taken out"
+            ]
+          ],
+          "why": "A short run is too small for limits, DNOM subtracts the target, a standardised chart also divides by sigma, and a residual is what a model leaves."
         }
       ],
       "situation": {
