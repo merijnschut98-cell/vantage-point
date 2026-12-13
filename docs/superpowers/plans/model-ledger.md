@@ -624,4 +624,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-13 | eng.reliability micro lessons (16 lessons) | sonnet | ? + 119 | ? + 44 min | ? + 318k | DONE: 16 lessons split, 4 calcs kept, 3 pinned retyped, outage figures updated to 2024 |
 | 2026-12-13 | Review eng.reliability micro lessons | sonnet | 106 | 30 min | 141k | DONE: ~30 simplers, 5 pronouns, ~25 questions, 6 arithmetic mc made concept, Abernethy/pooling softened |
 | 2026-12-13 | eng.cost micro lessons (16 lessons) | sonnet | 159 | 57 min | 349k | DONE: 16 lessons split, 4 calcs kept, 8 pinned retyped, 6 claims softened |
-| 2026-12-13 | Review eng.cost micro lessons | sonnet | ? | ? | ? | DONE: 80 nl simplers natural, ~15 pictures, 6 arithmetic to concept, 3 order fixes, 15 key lengths, RJ 220 dropped |
+| 2026-12-13 | Review eng.cost micro lessons | sonnet | 82 | 21 min | 131k | DONE: 80 nl simplers natural, ~15 pictures, 6 arithmetic to concept, 3 order fixes, 15 key lengths, RJ 220 dropped |
