@@ -912,17 +912,93 @@ export default {
           why: "Met vrije capaciteit zijn de vaste kosten er toch al; elke prijs boven de variabele kosten levert winst op, zolang de order geen beter werk wegduwt en andere prijzen niet omlaag trekt.",
         },
       ],
-      teach: [
-        "Vaste kosten blijven op korte termijn gelijk, wat je ook maakt: huur, vast personeel, afschrijving. Variabele kosten bewegen mee met elk stuk: materiaal, procesenergie, verpakking, stukloon of uitzendkrachten.\n\nDekkingsbijdrage = prijs − variabele kosten per stuk: wat elk stuk bijdraagt aan het dekken van de vaste kosten en aan de winst.",
-        "De integrale kostprijs (full cost price), alle kosten per stuk inclusief een deel van de overhead, bevat een deel van de vaste kosten. Bij een eenmalig besluit met vrije capaciteit verandert dat deel niet: de vaste kosten zijn er toch. Een extra order boven de variabele kosten levert dus winst op, ook als hij onder de integrale kostprijs zit.\n\nDe risico’s: hij vult capaciteit die je later nodig hebt, en andere klanten willen dezelfde prijs.",
-        "Een bottleneck is de stap met de minste capaciteit, die de output van de hele fabriek begrenst. Zit hij vol, dan verandert de regel: rangschik producten op dekkingsbijdrage per bottleneckminuut, niet per stuk (het throughput-denken van Goldratt; de module Capaciteit en flow rekent het uit).\n\nEen product dat €20 per stuk oplevert en 10 bottleneckminuten kost, levert €2 per minuut; een product van €12 dat 3 minuten kost, levert €4. Geef het tweede voorrang.",
-        "Break-evenvolume = vaste kosten / dekkingsbijdrage per stuk.\n\nHet laat zien hoeveel je moet verkopen voordat een lijn of product iets oplevert, en hoe gevoelig de winst is voor volume. Engineers komen dit tegen in investeringscases en als verkoop vraagt: “Hoe laag kunnen we gaan?”",
-        "Wat je ziet: verkoop vraagt de laagste prijs, financiën antwoordt met de integrale kostprijs, en allebei hebben ze gelijk, voor een andere vraag. Valkuilen: operators met een vast contract variabel noemen; zo vaak op dekkingsbijdrage prijzen dat de vaste kosten nooit gedekt worden; omstellingen en planningswerk van kleine extra orders vergeten.\n\nDeskundigen verschillen: denken in dekkingsbijdrage helpt bij korte-termijnbesluiten maar kan prijzen uithollen; integraal rekenen beschermt prijzen maar verbergt wat echt verdient. Scherpe vraag: “Welke van deze kosten verdwijnen als we het niet maken?”",
+      parts: [
+        {
+          id: "fixedvar",
+          title: "Vast, variabel en dekkingsbijdrage",
+          teach: [
+            "Vaste kosten blijven op korte termijn gelijk, wat je ook maakt: huur, vast personeel, afschrijving. Variabele kosten bewegen mee met elk stuk: materiaal, procesenergie, verpakking, stukloon of uitzendkrachten.\n\nDekkingsbijdrage = prijs − variabele kosten per stuk: wat elk stuk bijdraagt aan het dekken van de vaste kosten en aan de winst.",
+          ],
+          why: [
+            "Vaste kosten moet je betalen, hoeveel je ook maakt, terwijl variabele kosten pas ontstaan als een stuk wordt gemaakt. Wat een stuk toevoegt is dus de prijs min alleen de kosten die het veroorzaakt.",
+          ],
+          simpler: [
+            "Denk aan het limonadekraampje op de kermis. De citroenen en bekers gaan op met elk glas, terwijl de huur van de standplaats moet worden betaald, wat je ook verkoopt. Elk glas levert zijn prijs min de citroenen en beker die erin zaten.",
+          ],
+          ask: [
+            "r0",
+          ],
+        },
+        {
+          id: "extra",
+          title: "De extra order op vrije capaciteit",
+          teach: [
+            "De integrale kostprijs (full cost price), alle kosten per stuk inclusief een deel van de overhead, bevat een deel van de vaste kosten. Bij een eenmalig besluit met vrije capaciteit verandert dat deel niet: de vaste kosten zijn er toch. Een extra order boven de variabele kosten levert dus winst op, ook als de prijs onder de integrale kostprijs zit.\n\nDe risico’s: de order vult capaciteit die je later nodig hebt, en andere klanten willen dezelfde prijs.",
+          ],
+          why: [
+            "Bij vrije capaciteit zijn de vaste kosten er, of je de order nu neemt of niet. Alleen de kosten die de order zelf veroorzaakt veranderen, dus elke prijs erboven voegt winst toe.",
+          ],
+          simpler: [
+            "Denk aan de lege stoel in het vliegtuig dat bijna vertrekt. De vlucht kost bijna hetzelfde met of zonder die passagier, dus verkopen boven de extra kosten, zelfs ver onder het normale tarief, levert toch geld op. Het risico is dat mensen gaan wachten op goedkope stoelen.",
+          ],
+          ask: [
+            "r3",
+            "r4",
+          ],
+        },
+        {
+          id: "bottleneck",
+          title: "De volle bottleneck",
+          teach: [
+            "Een bottleneck is de stap met de minste capaciteit, die de output van de hele fabriek begrenst. Zit die vol, dan verandert de regel: rangschik producten op dekkingsbijdrage per bottleneckminuut, niet per stuk (het throughput-denken van Goldratt: wat de fabriek verdient wordt begrensd door de langzaamste stap, dus een minuut daar is meer waard dan een minuut elders).\n\nEen product dat €20 per stuk oplevert en 10 bottleneckminuten kost, levert €2 per minuut; een product van €12 dat 3 minuten kost, levert €4. Geef het tweede voorrang.",
+          ],
+          why: [
+            "Als de bottleneck vol zit, kan extra output elders niet worden geleverd. Het schaarse is de bottleneckminuut, dus rangschik je producten op wat een minuut daar oplevert.",
+          ],
+          simpler: [
+            "Denk aan de zandloper. De smalle hals bepaalt hoe snel het zand valt, hoeveel zand er ook boven zit. Elke minuut bij de hals is meer waard dan de minuten ergens anders, dus besteed die aan wat het best betaalt.",
+          ],
+          ask: [
+            "r2",
+          ],
+        },
+        {
+          id: "breakeven",
+          title: "Break-evenvolume",
+          teach: [
+            "Break-evenvolume is de vaste kosten gedeeld door de dekkingsbijdrage per stuk.\n\nHet laat zien hoeveel je moet verkopen voordat een lijn of product iets oplevert, en hoe gevoelig de winst is voor volume. Engineers komen dit tegen in investeringscases en als verkoop vraagt: “Hoe laag kunnen we gaan?”",
+          ],
+          why: [
+            "Elk verkocht stuk dekt via zijn dekkingsbijdrage een plak van de vaste kosten. Break-even is het punt waar de gedekte plakken samen de hele vaste kosten vormen.",
+          ],
+          simpler: [
+            "Denk aan de koffiemachine die je voor het kantoor koopt. De prijs betaal je vooraf, en elke verkochte kop levert wat marge op. Het aantal koppen tot de machine zichzelf heeft terugverdiend, is het break-evenvolume.",
+          ],
+          ask: [
+            "r1",
+          ],
+        },
+        {
+          id: "practice",
+          title: "In de praktijk: twee goede antwoorden",
+          teach: [
+            "Wat je ziet: verkoop vraagt de laagste prijs, financiën antwoordt met de integrale kostprijs, en allebei hebben ze gelijk, voor een andere vraag. Valkuilen: operators met een vast contract variabel noemen; zo vaak op dekkingsbijdrage prijzen dat de vaste kosten nooit gedekt worden; omstellingen en planningswerk van kleine extra orders vergeten.\n\nDeskundigen verschillen: denken in dekkingsbijdrage helpt bij korte-termijnbesluiten maar kan prijzen uithollen; integraal rekenen beschermt prijzen maar verbergt wat echt verdient. Scherpe vraag: “Welke van deze kosten verdwijnen als we het niet maken?”",
+          ],
+          why: [
+            "De twee getallen beantwoorden verschillende vragen: wat één order toevoegt, en wat alle orders samen moeten dekken. Ze door elkaar halen leidt tot verkeerde prijzen, naar beide kanten.",
+          ],
+          simpler: [
+            "Denk aan het meetlint en de thermometer. Elk geeft het juiste antwoord, maar op de eigen vraag. Verkoop en financiën werken hetzelfde: de laagste prijs en de integrale kostprijs beantwoorden verschillende vragen.",
+          ],
+          example: {
+            kind: "worked",
+            text: "Een spuitgieterij (injection-moulding plant), die gesmolten kunststof in stalen matrijzen spuit, heeft de komende twee maanden ’s nachts twee persen vrij. Een klant biedt een eenmalige order van 200.000 doppen aan tegen €0,090 per stuk. De integrale kostprijs is €0,110: materiaal €0,045, energie en verpakking €0,015, uitzendkrachten in de nacht €0,010, en €0,040 vaste overhead. De commercieel directeur zegt nee: “Dat is onder de kostprijs.”\n\nScheid variabel van vast. De variabele kosten, materiaal, energie, verpakking en nachtarbeid, zijn €0,070. Dat laat een dekkingsbijdrage van €0,020 per dop, €4.000 voor de order.\n\nDe €0,040 overhead blijft, of je de order nu neemt of niet. Dus aannemen, op voorwaarde dat de nachtcapaciteit echt vrij blijft zolang de order loopt, dat de prijs geen referentie wordt voor bestaande klanten, en dat €4.000 de extra omstellingen en aandacht waard is.",
+          },
+          ask: [
+            "r5",
+          ],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "Een spuitgieterij (injection-moulding plant), die gesmolten kunststof in stalen matrijzen spuit, heeft de komende twee maanden ’s nachts twee persen vrij. Een klant biedt een eenmalige order van 200.000 doppen aan tegen €0,090 per stuk. De integrale kostprijs is €0,110: materiaal €0,045, energie en verpakking €0,015, uitzendkrachten in de nacht €0,010, en €0,040 vaste overhead. De commercieel directeur zegt nee: “Dat is onder de kostprijs.”\n\nScheid variabel van vast. Variabele kosten = 0,045 + 0,015 + 0,010 = €0,070. Dekkingsbijdrage = €0,090 − €0,070 = €0,020 per dop, €4.000 voor de order.\n\nDe €0,040 overhead blijft, of je de order nu neemt of niet. Dus aannemen, op voorwaarde dat de nachtcapaciteit echt vrij blijft zolang de order loopt, dat de prijs geen referentie wordt voor bestaande klanten, en dat €4.000 de extra omstellingen en aandacht waard is.",
-      },
       said: "Wat engineers zeggen: “Onder de kostprijs is de vraag niet. Boven de variabele kosten, op capaciteit die anders stilstaat, is het gewoon geld verdienen.”",
       recall: [
         {
@@ -934,12 +1010,15 @@ export default {
           why: "€25 − €17 = €8 per stuk.",
         },
         {
-          q: "Een lijn heeft €240.000 vaste kosten per jaar. Elk verkocht stuk heeft een dekkingsbijdrage van €8. Hoeveel stuks per jaar moet de lijn verkopen om quitte te spelen?",
-          number: 30000,
-          tolerance: 10,
-          unit: "stuks/jaar",
-          hint: "Deel de vaste kosten door wat elk stuk bijdraagt.",
-          why: "€240.000 / €8 = 30.000 stuks per jaar.",
+          q: "Een lijn heeft vaste kosten en elk verkocht stuk levert een dekkingsbijdrage. De prijs stijgt terwijl de variabele kosten per stuk gelijk blijven. Wat gebeurt er met het break-evenvolume?",
+          options: [
+            "Het stijgt, want een hogere prijs betekent hogere vaste kosten",
+            "Het blijft gelijk, want de vaste kosten zijn niet veranderd",
+            "Het daalt, want er zijn minder stuks nodig om dezelfde vaste kosten te dekken",
+            "Het daalt, want ook de variabele kosten per stuk dalen",
+          ],
+          answer: "Het daalt, want er zijn minder stuks nodig om dezelfde vaste kosten te dekken",
+          why: "Een hogere prijs geeft elk stuk een grotere dekkingsbijdrage, dus er zijn minder stuks nodig om dezelfde vaste kosten te dekken.",
         },
         {
           q: "Een bottleneck zit helemaal vol. Product A heeft een dekkingsbijdrage van €30 per stuk en vraagt 12 bottleneckminuten per stuk. Product B heeft €18 per stuk en vraagt 4 bottleneckminuten. De vraag naar allebei is groter dan wat de bottleneck kan maken. Welk product krijgt voorrang?",
@@ -957,11 +1036,50 @@ export default {
           options: [
             "Materiaal, procesenergie en verpakking voor die order",
             "Een deel van de huur van de fabriek voor de weken van de order",
-            "Afschrijving van de machines waarop hij in die nachten draait",
+            "Afschrijving van de machines waarop de order in die nachten draait",
             "Het vaste salaris van de plantmanager",
           ],
           answer: "Materiaal, procesenergie en verpakking voor die order",
           why: "Alleen kosten die met de extra stuks meebewegen zijn variabel; huur, afschrijving en salarissen blijven hoe dan ook gelijk.",
+        },
+        {
+          q: "Een fabriek accepteert een extra order tegen een prijs boven de variabele kosten maar onder de integrale kostprijs. Welke risico’s draagt dat? Selecteer alles wat past.",
+          kind: "all",
+          options: [
+            "De order vult capaciteit die de fabriek later nodig heeft",
+            "De variabele kosten van de order worden vaste kosten",
+            "De fabriek betaalt haar vaste kosten dubbel",
+            "Andere klanten vragen dezelfde prijs",
+            "De order verhoogt de huur van het gebouw",
+          ],
+          answers: [
+            "De order vult capaciteit die de fabriek later nodig heeft",
+            "Andere klanten vragen dezelfde prijs",
+          ],
+          why: "De twee risico’s uit de les zijn dat de order capaciteit gebruikt die je later nodig hebt en dat andere klanten dezelfde prijs willen. De vaste kosten worden niet dubbel betaald en variabele kosten worden geen vaste kosten.",
+        },
+        {
+          q: "Koppel elke term aan wat het betekent.",
+          kind: "match",
+          pairs: [
+            [
+              "Vaste kosten",
+              "Blijft op korte termijn gelijk, wat je ook maakt",
+            ],
+            [
+              "Variabele kosten",
+              "Beweegt mee met elk stuk dat je maakt",
+            ],
+            [
+              "Dekkingsbijdrage",
+              "Prijs min de variabele kosten per stuk",
+            ],
+            [
+              "Break-evenvolume",
+              "Vaste kosten gedeeld door de bijdrage per stuk",
+            ],
+          ],
+          why: "Vaste kosten blijven, variabele kosten bewegen mee met de stuks, de dekkingsbijdrage is prijs min variabele kosten, en het break-evenvolume is de vaste kosten gedeeld door die bijdrage.",
         },
       ],
       situation: {
@@ -1019,17 +1137,93 @@ export default {
           why: "Alleen de kosten die veranderen tellen: €12 − €4 = €8 zelf maken tegen €10 kopen.",
         },
       ],
-      teach: [
-        "Make-or-buy (zelf maken of kopen) vergelijkt de relevante kosten, de kosten die tussen de opties verschillen, niet twee kostprijzen.\n\nAls je koopt, welke kosten verdwijnen dan echt? Materiaal, variabele arbeid, energie, gereedschapsslijtage. Toegerekende overhead voor gebouw, management en IT blijft meestal: kopen schuift die alleen door naar de producten die overblijven.",
-        "De koopkant is meer dan de prijs van de leverancier: transport en invoerrechten, ingangscontrole, extra voorraad en veiligheidsvoorraad (een buffer tegen late leveringen) voor een langere levertijd, de tijd van bestellen tot binnen, plus leveranciersmanagement, valuta- en kwaliteitsrisico, en gereedschap dat je misschien moet betalen.\n\nSamen kunnen die posten van de total cost of ownership flink wat bij de inkoopprijs optellen, zeker bij leveranciers ver weg.",
-        "Capaciteit verandert het antwoord. Staat je eigen capaciteit stil, dan gebruikt zelf maken middelen die je toch al betaalt. Zit hij vol, dan duwt zelf maken ander werk weg: dan is de gemiste dekkingsbijdrage van dat andere werk een kostenpost van zelf maken, de opportuniteitskosten.",
-        "Strategie komt bovenop de kosten. Hou je kerncompetentie in huis (Prahalad en Hamel, 1990): technologie waarmee je je onderscheidt, kritieke kwaliteit, kennis die je niet terugkrijgt. Koop wat leveranciers beter doen of op een schaal die jij niet haalt.\n\nLet op verborgen afhankelijkheid: stop je ergens mee, dan zijn de vaardigheden, de machines en je onderhandelingspositie weg.",
-        "Wat je ziet: uitbestedingsvoorstellen die stukprijzen van inkoop vergelijken met integrale kostprijzen van financiën. Een bekende valkuil is de doodsspiraal (death spiral): de machine blijft, zijn vaste kosten gaan over minder stuks, de overgebleven onderdelen lijken duurder, en dan gaat het volgende onderdeel ook de deur uit.\n\nDeskundigen verschillen over hoeveel je houdt: sommigen alleen de kern, anderen ook eigen capaciteit of een tweede leverancier voor flexibiliteit. Scherpe vraag: “Als we hiermee stoppen, wat gebeurt er dan met de machine en de mensen?”",
+      parts: [
+        {
+          id: "relevant",
+          title: "Alleen relevante kosten",
+          teach: [
+            "Make-or-buy (zelf maken of kopen) vergelijkt de relevante kosten, de kosten die tussen de opties verschillen, niet twee kostprijzen.\n\nAls je koopt, welke kosten verdwijnen dan echt? Materiaal, variabele arbeid, energie, gereedschapsslijtage. Toegerekende overhead voor gebouw, management en IT blijft meestal: kopen schuift die alleen door naar de producten die overblijven.",
+          ],
+          why: [
+            "Kosten die blijven, welke optie je ook kiest, kunnen de uitkomst niet veranderen. Alleen de kosten die tussen de opties verschillen bepalen welke goedkoper is.",
+          ],
+          simpler: [
+            "Denk aan het opzeggen van het krantenabonnement. De abonnementskosten stoppen, maar de leesstoel en de huur blijven zoals ze zijn. Alleen de abonnementskosten zijn relevant voor het besluit, want alleen die veranderen.",
+          ],
+          ask: [
+            "r0",
+            "r2",
+          ],
+        },
+        {
+          id: "tco",
+          title: "Kopen kost meer dan de prijs",
+          teach: [
+            "De koopkant is meer dan de prijs van de leverancier: transport en invoerrechten, ingangscontrole, extra voorraad en veiligheidsvoorraad (een buffer tegen late leveringen) voor een langere levertijd, de tijd van bestellen tot binnen, plus leveranciersmanagement, valuta- en kwaliteitsrisico, en gereedschap dat je misschien moet betalen.\n\nSamen kunnen die posten van de total cost of ownership flink wat bij de inkoopprijs optellen, zeker bij leveranciers ver weg.",
+          ],
+          why: [
+            "De prijs op de offerte is pas het begin van wat een ingekocht onderdeel kost. Vervoeren, controleren en opslaan, en de risico’s van een verre leverancier, komen daarna.",
+          ],
+          simpler: [
+            "Denk aan de printer die er goedkoop uitziet op het prijskaartje. De inktpatronen, het papier en de reparaties komen erbovenop, en na verloop van tijd is de goedkope printer niet meer goedkoop.",
+          ],
+          ask: [
+            "r4",
+          ],
+        },
+        {
+          id: "capacity",
+          title: "Capaciteit verandert het antwoord",
+          teach: [
+            "Capaciteit verandert het antwoord. Staat je eigen capaciteit stil, dan gebruikt zelf maken middelen die je toch al betaalt. Zit die vol, dan duwt zelf maken ander werk weg: dan is de gemiste dekkingsbijdrage van dat andere werk een kostenpost van zelf maken, de opportuniteitskosten.",
+          ],
+          why: [
+            "Stilstaande capaciteit betaal je toch, dus gebruiken voegt geen kosten toe. Als de capaciteit vol zit, gaat elk uur dat hier wordt gebruikt af van ander werk dat geld had opgeleverd.",
+          ],
+          simpler: [
+            "Denk aan de avond dat je naar het concert kunt. Neem je die avond extra werk aan, dan is het loon niet het hele verhaal: het concert dat je mist, kost ook iets. Zo is het ook met de volle machine: wat die nu maakt, duwt ander werk weg.",
+          ],
+          ask: [
+            "r1",
+          ],
+        },
+        {
+          id: "strategy",
+          title: "Strategie komt bovenop kosten",
+          teach: [
+            "Strategie komt bovenop de kosten. Hou je kerncompetentie in huis (Prahalad en Hamel, 1990): technologie waarmee je je onderscheidt, kritieke kwaliteit, kennis die je niet terugkrijgt. Koop wat leveranciers beter doen of op een schaal die jij niet haalt.\n\nLet op verborgen afhankelijkheid: stop je ergens mee, dan zijn de vaardigheden, de machines en je onderhandelingspositie weg.",
+          ],
+          why: [
+            "Een kostenvergelijking laat zien wat vandaag goedkoop is, niet wat je moet houden. Kennis en onderhandelingspositie zijn moeilijk terug te krijgen als het werk eenmaal weg is.",
+          ],
+          simpler: [
+            "Denk aan de vioolbouwer die hout inkoopt maar de geheime lak in de eigen werkplaats houdt. Hout is bij veel verkopers te krijgen, terwijl de lak het instrument eigen maakt. Is het recept eenmaal kwijt, dan komt het niet terug.",
+          ],
+          ask: [
+            "r3",
+          ],
+        },
+        {
+          id: "practice",
+          title: "In de praktijk: de doodsspiraal",
+          teach: [
+            "Wat je ziet: uitbestedingsvoorstellen die stukprijzen van inkoop vergelijken met integrale kostprijzen van financiën. Een bekende valkuil is de doodsspiraal (death spiral): de machine blijft, de vaste kosten gaan over minder stuks, de overgebleven onderdelen lijken duurder, en dan gaat het volgende onderdeel ook de deur uit.\n\nDeskundigen verschillen over hoeveel je houdt: sommigen alleen de kern, anderen ook eigen capaciteit of een tweede leverancier voor flexibiliteit. Scherpe vraag: “Als we hiermee stoppen, wat gebeurt er dan met de machine en de mensen?”",
+          ],
+          why: [
+            "Toegerekende kosten gaan niet weg met het onderdeel, dus de overgebleven onderdelen dragen meer en lijken duurder. Dat nodigt uit tot de volgende uitbesteding, en de spiraal gaat door.",
+          ],
+          simpler: [
+            "Denk aan het onderhoud van het dorpshuis. Als verenigingen vertrekken, worden de kosten van het dak en de verwarming door minder verenigingen gedeeld, betaalt elke vereniging meer, en besluit de volgende ook te vertrekken. Elk vertrek maakt het volgende waarschijnlijker.",
+          ],
+          example: {
+            kind: "worked",
+            text: "Een pompenbouwer verspaant de eigen waaierhuizen, de behuizingen rond het draaiende schoepenwiel dat de vloeistof verpompt. Eigen kostprijs €46: materiaal €18, machinetijd tegen het volle uurtarief €20, waarvan €12 vast (afschrijving, ruimte, rente), en toegerekende overhead €8. Een leverancier in Oost-Europa biedt €34 per huis. Vracht en invoerrechten kosten €2,50, ingangscontrole €1,00, extra veiligheidsvoorraad zo’n €0,50 per stuk. De machine is voor 60% bezet en niks anders heeft de machine nodig.\n\nVergelijk alleen wat verandert. Zelf maken kost het materiaal €18 plus het variabele deel van de machinekosten €8: €26 per huis, want de €12 vaste machinekosten en de €8 overhead blijven hoe dan ook. Kopen kost de €34 plus €4 aan vracht, rechten, controle en voorraad: €38.\n\nMet vrije machine-uren en geen ander werk om ze te vullen, is zelf maken €12 per huis goedkoper. Het beeld draait om als de machine verkocht kan worden, of als de uren naar beter betalend werk zouden gaan. Vraag dat voordat iemand tekent.",
+          },
+          ask: [
+            "r5",
+          ],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "Een pompenbouwer verspaant zijn eigen waaierhuizen, de behuizingen rond het draaiende schoepenwiel dat de vloeistof verpompt. Eigen kostprijs €46: materiaal €18, machinetijd tegen het volle uurtarief €20, waarvan €12 vast (afschrijving, ruimte, rente), en toegerekende overhead €8. Een leverancier in Oost-Europa biedt €34 per huis. Vracht en invoerrechten kosten €2,50, ingangscontrole €1,00, extra veiligheidsvoorraad zo’n €0,50 per stuk. De machine is voor 60% bezet en niks anders heeft hem nodig.\n\nVergelijk alleen wat verandert. Zelf maken: materiaal €18 + het variabele deel van de machinekosten €8 = €26 per huis (de €12 vaste machinekosten en de €8 overhead blijven hoe dan ook). Kopen: €34 + 2,50 + 1,00 + 0,50 = €38.\n\nMet vrije machine-uren en geen ander werk om ze te vullen, is zelf maken €12 per huis goedkoper. Het beeld draait om als de machine verkocht kan worden, of als de uren naar beter betalend werk zouden gaan. Vraag dat voordat iemand tekent.",
-      },
       said: "Wat engineers zeggen: “Die offerte zit onder onze kostprijs, ja. Maar de helft van die kostprijs blijft als het onderdeel de deur uit gaat. Vergelijk wat echt verdwijnt.”",
       recall: [
         {
@@ -1043,7 +1237,7 @@ export default {
         {
           q: "Je eigen capaciteit zit vol. Een onderdeel zelf maken betekent ander werk wegduwen dat een dekkingsbijdrage oplevert. Hoe telt die gemiste dekkingsbijdrage mee?",
           options: [
-            "Die wordt genegeerd, want hij staat op geen factuur die je krijgt",
+            "Die wordt genegeerd, want die staat op geen factuur die je krijgt",
             "Die komt bij de kosten van zelf maken, als opportuniteitskosten",
             "Die komt bij de kosten van kopen, als risico-opslag voor de leverancier",
             "Die wordt als vaste last over de andere producten verdeeld",
@@ -1072,6 +1266,48 @@ export default {
           ],
           answer: "Het onderdeel is kerntechnologie waarmee het bedrijf zich onderscheidt",
           why: "Kernkennis en onderscheidend vermogen kunnen een klein kostenverschil ruim waard zijn.",
+        },
+        {
+          q: "Welke kosten horen naast de prijs van de leverancier bij de koopkant van een make-or-buyvergelijking? Selecteer alles wat past.",
+          kind: "all",
+          options: [
+            "Afschrijving van de machine die toch in de fabriek blijft",
+            "Vracht en invoerrechten",
+            "Ingangscontrole van de geleverde onderdelen",
+            "Het materiaal dat je niet meer hoeft in te kopen",
+            "Extra veiligheidsvoorraad voor een langere levertijd",
+            "Valuta- en kwaliteitsrisico",
+          ],
+          answers: [
+            "Vracht en invoerrechten",
+            "Ingangscontrole van de geleverde onderdelen",
+            "Extra veiligheidsvoorraad voor een langere levertijd",
+            "Valuta- en kwaliteitsrisico",
+          ],
+          why: "Transport en rechten, controle, veiligheidsvoorraad en leveranciersrisico’s horen bij kopen. De afschrijving van de machine blijft, wat je ook kiest, en het materiaal dat je niet meer koopt hoort bij de maakkant.",
+        },
+        {
+          q: "Koppel elke term aan wat het betekent.",
+          kind: "match",
+          pairs: [
+            [
+              "Relevante kosten",
+              "Een kost die tussen de opties verschilt",
+            ],
+            [
+              "Opportuniteitskosten",
+              "De dekkingsbijdrage van ander werk dat wegvalt als de capaciteit vol zit",
+            ],
+            [
+              "Veiligheidsvoorraad",
+              "Een buffer tegen late leveringen",
+            ],
+            [
+              "Kerncompetentie",
+              "Kennis die het bedrijf onderscheidt en moeilijk terug te krijgen is",
+            ],
+          ],
+          why: "Een relevante kost verschilt tussen opties, opportuniteitskosten zijn het weggeduwde werk, veiligheidsvoorraad is de buffer en kerncompetentie is de kennis die je wilt houden.",
         },
       ],
       situation: {
@@ -1118,30 +1354,106 @@ export default {
       title: "Van kostprijs naar offerte: ondergrens en target costing",
       pre: [
         {
-          q: "Een onderdeel kost €100 om te maken. Verkoop zet er 25% winstopslag op. Welk deel van de verkoopprijs is winst?",
+          q: "Een klant zou veel meer voor een onderdeel betalen dan het jou kost, omdat het zijn lijn veel geld bespaart. Welk vertrekpunt voor een prijs is dat?",
           options: [
-            "25%",
-            "30%",
-            "15%",
-            "20%",
+            "Kostprijs-plus: de kostprijs met een opslag erbovenop",
+            "Markt: wat klanten voor vergelijkbare onderdelen betalen",
+            "Waarde: wat het onderdeel de klant waard is",
+            "Ondergrens: de laagste prijs die nog zin heeft",
           ],
-          answer: "20%",
-          why: "Prijs €125, winst €25; €25 / €125 = 20% van de prijs. Een opslag is een percentage op de kosten, een marge een deel van de prijs.",
+          answer: "Waarde: wat het onderdeel de klant waard is",
+          why: "Waarde is het vertrekpunt dat kijkt naar wat het onderdeel voor de klant doet, niet naar wat het kost of wat anderen vragen.",
         },
       ],
-      teach: [
-        "Drie vertrekpunten voor een prijs. Kostprijs-plus (cost-plus): de kostprijs plus een opslag, de standaard bij toeleveranciers. Markt: wat klanten voor vergelijkbare onderdelen betalen. Waarde: wat het onderdeel de klant waard is.\n\nLet op de woorden. Een winstopslag (mark-up) is een percentage bovenop de kosten; een winstmarge (profit margin) is de winst als deel van de prijs. 25% winstopslag op €100 geeft €125, een winstmarge van 20%. Die twee verwarren is een klassieke offertefout.",
-        "De prijsondergrens (price floor), de laagste prijs die nog zin heeft, hangt af van de situatie. Een eenmalige order op vrije capaciteit: de variabele kosten, zoals in de les over dekkingsbijdrage. Bottleneck vol: variabele kosten plus de throughput die de order wegduwt, de opportuniteitskosten. Jarenlang herhaalwerk: integrale kostprijs plus marge, anders worden de vaste kosten nooit gedekt.\n\nDus “wat is onze laagste prijs?” vraagt altijd een tweede vraag: voor welke order, en op welke capaciteit?",
-        "Target costing draait kostprijs-plus om. Begin bij de prijs die de markt wil betalen, haal de winstmarge eraf die je nodig hebt, en wat overblijft is de toegestane kostprijs (allowable cost): het maximum dat het onderdeel mag kosten.\n\nToyota en andere Japanse bedrijven bouwden dit in hun productontwikkeling in; Robin Cooper en Regine Slagmulder beschreven het in Target Costing and Value Engineering (1997). Brian Maskell en Bruce Baggaley rekenen het tot Lean accounting.",
-        "Voorbeeld: de markt betaalt €48 en het bedrijf wil 15% winstmarge op de prijs, dus de toegestane kostprijs is €48 × 0,85 = €40,80. De huidige schatting is €45, een gat van €4,20.\n\nDat gat wordt het doel voor ontwerp, proces en leveranciers, te dichten met value engineering en should-cost (zie Should-cost en een offerte lezen). Target costing werkt het best vroeg, zolang de tekening nog kan veranderen.",
-        "Wat je ziet: offertes kostprijs-plus opgebouwd met de standaardopslag, en dan door verkoop afgeknepen tot ze winnen. Valkuilen: kostprijs-plus op opgeblazen kosten, waarmee je je verspilling bij de klant legt; elke order op dekkingsbijdrage prijzen tot de vaste kosten nooit meer gedekt worden; marge en opslag door elkaar in één spreadsheet.\n\nDeskundigen verschillen over hoe ver je de markt volgt als de kosten nee zeggen. Scherpe vraag: “Is dit de ondergrens voor deze order, of voor de fabriek?”",
+      parts: [
+        {
+          id: "words",
+          title: "Vertrekpunten en twee percentages",
+          teach: [
+            "Drie vertrekpunten voor een prijs. Kostprijs-plus (cost-plus): de kostprijs plus een opslag, de standaard bij toeleveranciers. Markt: wat klanten voor vergelijkbare onderdelen betalen. Waarde: wat het onderdeel de klant waard is.\n\nLet op de woorden. Een winstopslag (mark-up) is een percentage bovenop de kosten; een winstmarge (profit margin) is de winst als deel van de prijs. 25% winstopslag op €100 geeft €125, een winstmarge van 20%. Die twee verwarren is een klassieke offertefout.",
+          ],
+          why: [
+            "Winstopslag en winstmarge gebruiken andere grondslagen: de kosten voor de één en de prijs voor de ander. Dezelfde winst geeft daarom een groter percentage op de kosten dan op de prijs.",
+          ],
+          simpler: [
+            "Denk aan de liniaal met inches langs de bovenrand en centimeters langs de onderrand. De lengte is hetzelfde, maar het getal dat je afleest hangt af van de schaal die je kiest. Dezelfde winst geeft op kosten ander percentage dan op de prijs.",
+          ],
+          ask: [
+            "r0",
+          ],
+        },
+        {
+          id: "floor",
+          title: "De ondergrens verschilt per situatie",
+          teach: [
+            "De prijsondergrens (price floor), de laagste prijs die nog zin heeft, hangt af van de situatie. Een eenmalige order op vrije capaciteit: de variabele kosten, de kosten die met de extra stuks meebewegen. Bottleneck vol: variabele kosten plus de throughput die de order wegduwt, de opportuniteitskosten. Jarenlang herhaalwerk: integrale kostprijs plus marge, anders worden de vaste kosten nooit gedekt.\n\nDus “wat is onze laagste prijs?” vraagt altijd een tweede vraag: voor welke order, en op welke capaciteit?",
+          ],
+          why: [
+            "De laagste verstandige prijs is die waarmee de fabriek nog beter af is dan zonder de order. Dat hangt af van wat de order echt veroorzaakt en van wat de capaciteit anders zou opleveren.",
+          ],
+          simpler: [
+            "Denk aan het verhuren van ski’s. In de rustige week is lage prijs beter dan stilstaande ski’s, in het hoogseizoen kunnen dezelfde ski’s veel meer opbrengen, en voor de vaste klant die het hele jaar komt moet je toch de vaste lasten dekken. De ondergrens hangt van de situatie af.",
+          ],
+          ask: [
+            "r2",
+            "r4",
+          ],
+        },
+        {
+          id: "target",
+          title: "Target costing draait kostprijs-plus om",
+          teach: [
+            "Target costing draait kostprijs-plus om. Begin bij de prijs die de markt wil betalen, haal de winstmarge eraf die je nodig hebt, en wat overblijft is de toegestane kostprijs (allowable cost): het maximum dat het onderdeel mag kosten.\n\nJapanse bedrijven, Toyota voorop, worden er vaak om geprezen dat ze dit in hun productontwikkeling bouwden; Robin Cooper en Regine Slagmulder beschreven het in Target Costing and Value Engineering (1997). Brian Maskell en Bruce Baggaley rekenen het tot Lean accounting.",
+          ],
+          why: [
+            "De klant bepaalt de prijs, niet de kosten. Beginnen bij wat de markt betaalt en de marge eraf halen maakt van kosten een doel in plaats van een uitkomst.",
+          ],
+          simpler: [
+            "Denk aan het plannen van de vakantie. Je begint bij het budget dat je kunt uitgeven en kiest de reis daarbij, in plaats van de reis te kiezen en dan te hopen dat de rekening betaalbaar is.",
+          ],
+          ask: [
+            "r3",
+          ],
+        },
+        {
+          id: "gap",
+          title: "Het gat vroeg dichten",
+          teach: [
+            "Voorbeeld: de markt betaalt €48 en het bedrijf wil 15% winstmarge op de prijs, dus de toegestane kostprijs is €40,80. De huidige schatting is €45, een gat van €4,20.\n\nDat gat wordt het doel voor ontwerp, proces en leveranciers, te dichten met value engineering (de tekening met de leverancier doorlopen om kosten te schrappen zonder functie te verliezen) en should-cost (je eigen schatting van onderop van wat het onderdeel hoort te kosten). Target costing werkt het best vroeg, zolang de tekening nog kan veranderen.",
+          ],
+          why: [
+            "Een gat dat vroeg bekend is, kan in het ontwerp worden gedicht, voordat gereedschap en leveranciers vastliggen. Laat in het proces is hetzelfde gat duur of niet meer te dichten.",
+          ],
+          simpler: [
+            "Denk aan het inpakken van de koffer die net te zwaar is voor de limiet van de luchtvaartmaatschappij. Thuis het gat dichten gaat gemakkelijk: boek en sandalen eruit. Bij de incheckbalie is hetzelfde gat kostbaar.",
+          ],
+          ask: [
+            "r1",
+          ],
+        },
+        {
+          id: "practice",
+          title: "In de praktijk: offertes die misgaan",
+          teach: [
+            "Wat je ziet: offertes kostprijs-plus opgebouwd met de standaardopslag, en dan door verkoop afgeknepen tot ze winnen. Valkuilen: kostprijs-plus op opgeblazen kosten, waarmee je je verspilling bij de klant legt; elke order op dekkingsbijdrage prijzen tot de vaste kosten nooit meer gedekt worden; marge en opslag door elkaar in één spreadsheet.\n\nDeskundigen verschillen over hoe ver je de markt volgt als de kosten nee zeggen. Scherpe vraag: “Is dit de ondergrens voor deze order, of voor de fabriek?”",
+          ],
+          why: [
+            "Een vaste opslag op kosten waar verspilling in zit, geeft de verspilling door in de prijs. Als verkoop de prijs dan afknijpt om te winnen, gaat de korting van de marge af.",
+          ],
+          simpler: [
+            "Denk aan de aannemer die kosten plus percentage rekent, waarbij in de kosten de tegels zitten die opnieuw gelegd moesten worden. De klant betaalt de fouten, en de aannemer heeft geen reden om ze te voorkomen.",
+          ],
+          example: {
+            kind: "faded",
+            text: "Een maker van gelaste stalen frames krijgt een offerteaanvraag: 2.000 frames per jaar, herhaalwerk. De inkoper laat doorschemeren dat €95 per frame wint. De schatting van engineering: staal €38; robotlassen €30 (0,4 uur tegen €75 per uur), waarvan €6 variabel (draad, gas, energie); uitbesteed lakken €9; plus 12% overhead op het totaal. De vaste regel is 20% winstopslag. De robotcel heeft uren over, en het bedrijf wil minstens 10% winstmarge op de prijs.",
+            ask: "Welke prijs geeft kostprijs-plus, wat is de toegestane kostprijs, en waar ligt de ondergrens?",
+            reveal: "De kostprijs is zo’n €86,24 (€77 plus 12% overhead). Kostprijs-plus met 20% geeft zo’n €103,49, ongeveer 9% boven de €95 die wint.\n\nDe toegestane kostprijs is €85,50, de €95 min 10% marge, dus het gat is maar €0,74 per frame: één kortere lasnaad of een goedkopere lakspecificatie kan het dichten.\n\nDe ondergrens voor een eenmalige order op vrije uren zou de variabele kosten zijn, zo’n €53. Maar dit is jarenlang herhaalwerk, dus de prijs moet de volle kosten dekken. Offreer €95 met een voorstel voor value engineering, niet €103.",
+          },
+          ask: [
+            "r5",
+          ],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "Een maker van gelaste stalen frames krijgt een offerteaanvraag: 2.000 frames per jaar, herhaalwerk. De inkoper laat doorschemeren dat €95 per frame wint. De schatting van engineering: staal €38; robotlassen 0,4 uur tegen €75 per uur = €30, waarvan €6 variabel (draad, gas, energie); uitbesteed lakken €9; plus 12% overhead op het totaal. De vaste regel is 20% winstopslag. De robotcel heeft uren over, en het bedrijf wil minstens 10% winstmarge op de prijs.",
-        ask: "Welke prijs geeft kostprijs-plus, wat is de toegestane kostprijs, en waar ligt de ondergrens?",
-        reveal: "Kostprijs: 38 + 30 + 9 = €77, plus 12% = €86,24. Kostprijs-plus met 20%: €103,49, zo’n 9% boven de €95 die wint.\n\nToegestane kostprijs: €95 × 0,90 = €85,50, dus het gat is maar €0,74 per frame: één kortere lasnaad of een goedkopere lakspecificatie kan het dichten.\n\nDe ondergrens voor een eenmalige order op vrije uren zou de variabele kosten zijn, 38 + 6 + 9 = €53. Maar dit is jarenlang herhaalwerk, dus de prijs moet de volle kosten dekken. Offreer €95 met een voorstel voor value engineering, niet €103.",
-      },
       said: "Wat engineers zeggen: “Onze opslag zegt honderddrie. De markt zegt vijfennegentig. Zoek vierenzeventig cent voor me, geen nieuwe prijslijst.”",
       recall: [
         {
@@ -1153,26 +1465,29 @@ export default {
             "Het is 25% marge op de kostprijs, dus de marge op de prijs is nog hoger",
           ],
           answer: "Dat is 20% marge op de prijs; voor 25% marge is een hogere offerte nodig",
-          why: "De €15 winst op €75 is 20% van de prijs. Bij 25% marge op de prijs zijn de kosten 75% van de prijs, dus de offerte is €60 / 0,75 = €80. Opslag op kosten en marge op prijs zijn verschillende getallen.",
+          why: "De €15 winst op €75 is 20% van de prijs. Voor 25% marge op de prijs is een hogere offerte nodig, zo’n €80. Opslag op kosten en marge op prijs zijn verschillende getallen.",
         },
         {
-          q: "De markt betaalt €60 voor een onderdeel. Het bedrijf heeft 12% winstmarge op de prijs nodig. Wat is de toegestane kostprijs, in euro?",
-          number: 52.8,
-          tolerance: 0.05,
-          unit: "€",
-          hint: "Haal de vereiste marge van de marktprijs af; wat overblijft mag het maken kosten.",
-          why: "€60 × (1 − 0,12) = €60 × 0,88 = €52,80.",
-        },
-        {
-          q: "De bottleneck zit vol met orders die €15 throughput per bottleneckminuut opleveren. Een nieuwe order vraagt 4 bottleneckminuten per stuk en heeft €30 variabele kosten per stuk. Wat is de prijsondergrens?",
+          q: "De kostenschatting van een product ligt boven de toegestane kostprijs. Wat wordt dat gat?",
           options: [
-            "€90: variabele kosten plus de throughput die hij wegduwt",
-            "€30: de variabele kosten zijn genoeg, ook op een volle bottleneck",
-            "€60: de gemiste throughput op de bottleneck",
-            "De integrale kostprijs plus de standaardopslag van de fabriek",
+            "Een reden om de prijs met de grootte van het gat te verhogen",
+            "De winstmarge die het product oplevert",
+            "Extra overhead die over andere producten wordt verdeeld",
+            "Het doel dat ontwerp, proces en leveranciers moeten dichten",
           ],
-          answer: "€90: variabele kosten plus de throughput die hij wegduwt",
-          why: "4 × €15 = €60 weggeduwde throughput, plus €30 variabele kosten = €90. Daaronder verdient de fabriek minder dan met het werk dat ze al heeft.",
+          answer: "Het doel dat ontwerp, proces en leveranciers moeten dichten",
+          why: "De markt bepaalt de prijs, dus het gat moet aan de kostenkant worden gedicht, via ontwerp, proces en leveranciers.",
+        },
+        {
+          q: "De bottleneck zit vol met orders die goede throughput per bottleneckminuut opleveren. Een nieuwe order vraagt 4 bottleneckminuten per stuk en heeft eigen variabele kosten. Wat moet de prijsondergrens dekken?",
+          options: [
+            "De variabele kosten plus de throughput die die minuten elders zouden opleveren",
+            "De variabele kosten, want de vaste kosten zijn er toch",
+            "De marktprijs van het onderdeel, wat het ook kost",
+            "De integrale kostprijs plus de standaardopslag",
+          ],
+          answer: "De variabele kosten plus de throughput die die minuten elders zouden opleveren",
+          why: "Op een volle bottleneck gaat elke minuut die deze order gebruikt af van werk dat throughput had opgeleverd, dus die gemiste throughput hoort bij de ondergrens.",
         },
         {
           q: "Een productteam gaat een nieuw product ontwerpen voor een markt waarin de prijs al ongeveer vastligt. Waar begint target costing?",
@@ -1184,6 +1499,42 @@ export default {
           ],
           answer: "Bij de marktprijs, min de marge die je nodig hebt",
           why: "Prijs min vereiste marge geeft de toegestane kostprijs; ontwerp, proces en leveranciers werken daar dan naartoe.",
+        },
+        {
+          q: "Koppel elke situatie aan de prijsondergrens die erbij past.",
+          kind: "match",
+          pairs: [
+            [
+              "Een eenmalige order op vrije capaciteit",
+              "De variabele kosten",
+            ],
+            [
+              "Een order op een volle bottleneck",
+              "Variabele kosten plus de throughput die de order wegduwt",
+            ],
+            [
+              "Jarenlang herhaalwerk",
+              "De integrale kostprijs plus marge",
+            ],
+          ],
+          why: "De ondergrens volgt de capaciteit: bij vrije capaciteit volstaan de variabele kosten, een volle bottleneck voegt toe wat de order wegduwt, en langlopend werk moet de volle kosten dekken.",
+        },
+        {
+          q: "Welke van deze dingen zijn klassieke fouten bij het offreren? Selecteer alles wat past.",
+          kind: "all",
+          options: [
+            "Kostprijs-plus gebruiken op kosten waar verspilling in zit",
+            "Beginnen bij de marktprijs en de marge eraf halen",
+            "Opslag en marge door elkaar halen in één spreadsheet",
+            "Vragen voor welke order en welke capaciteit de ondergrens geldt",
+            "Orders op dekkingsbijdrage prijzen tot de vaste kosten niet gedekt zijn",
+          ],
+          answers: [
+            "Kostprijs-plus gebruiken op kosten waar verspilling in zit",
+            "Opslag en marge door elkaar halen in één spreadsheet",
+            "Orders op dekkingsbijdrage prijzen tot de vaste kosten niet gedekt zijn",
+          ],
+          why: "Kostprijs-plus op verspilling, door elkaar gehaalde percentages en te vaak op dekkingsbijdrage prijzen zijn de drie fouten uit de les. Beginnen bij de marktprijs en vragen welke ondergrens geldt, zijn juist goede gewoontes.",
         },
       ],
       situation: {
@@ -1237,61 +1588,179 @@ export default {
           why: "De vaste kosten blijven en schuiven door naar andere producten; alleen de dekkingsbijdrage verdwijnt, dus de winst van de fabriek daalt.",
         },
       ],
-      teach: [
-        "Rangschik klanten op winst na alle kosten die ze veroorzaken, zet de cumulatieve winst uit, en je krijgt vaak een walviscurve (whale curve): die klimt ruim boven 100% van de totale winst en zakt dan terug. Robert Kaplan en V.G. Narayanan (2001) melden dat de winstgevendste 20% van de klanten 150 tot 300% van de totale winst kan verdienen, terwijl de minst winstgevende er weer veel van weggeven.\n\nDat zijn hun praktijkcijfers, geen wet, maar de vorm zie je in veel fabrieken.",
-        "Het verschil zit in de cost-to-serve: wat een klant kost naast het product zelf. Kleine orders en extra omstellingen, spoedorders, speciale verpakking, veel leveringen, engineeringwijzigingen, retouren, lange betaaltermijnen.\n\nTime-driven ABC (zie Overhead naar activiteit) maakt dit meetbaar: minuten per order, per levering, per wijziging, maal het capaciteitskostentarief. Twee klanten die hetzelfde onderdeel voor dezelfde prijs kopen, kunnen enorm verschillen in winst.",
-        "Vraag voor je een product of klant schrapt wat er echt verdwijnt. Vermijdbare kosten (avoidable costs) gaan weg: de variabele kosten, plus directe vaste kosten (direct fixed costs) die alleen voor dit product bestaan, zoals een eigen matrijs, een eigen planner of een geleasde machine.\n\nToegerekende overhead blijft en schuift door, net als bij zelf maken of kopen. Dekkingsbijdrage min directe vaste kosten is wat je verliest door te stoppen. Een product dat op integrale kosten “verlies” maakt, kan dat nog steeds verdienen.",
-        "Vaak is het betere spoor de manier van bedienen veranderen: een minimale bestelhoeveelheid (minimum order quantity, MOQ), een toeslag op spoedorders, een prijs per levering, afroepen in plaats van veel kleine orders, of een standaardvariant.\n\nLean kan de cost-to-serve zelf verlagen: SMED maakt kleine series goedkoper (zie de module Capaciteit en flow). En onthoud dat ABC-tarieven capaciteitskosten zijn: minder omstellingen besparen alleen geld als insteluren, overwerk of uitzendkrachten echt verdwijnen.",
-        "Wat je ziet: verkoop verdedigt elke klant, financiën laat een ranglijst zien die niemand vertrouwt. Maak er een gezamenlijke studie van, een of twee keer per jaar, geen maandrapport.\n\nDeskundigen verschillen: Lean-accountants zoals Maskell waarschuwen dat toerekening aan producten en klanten tot slechte besluiten leidt en kijken liever naar waardestromen; ABC-mensen zeggen dat je niet kunt sturen op wat je niet ziet. Scherpe vraag: “Als deze klant morgen wegliep, welke kosten zouden we binnen een jaar niet meer betalen?”",
+      parts: [
+        {
+          id: "whale",
+          title: "De walviscurve van winst",
+          teach: [
+            "Rangschik klanten op winst na alle kosten die ze veroorzaken, zet de cumulatieve winst uit, en je krijgt vaak een walviscurve (whale curve): die klimt ruim boven 100% van de totale winst en zakt dan terug. Robert Kaplan en V.G. Narayanan (2001) melden dat de winstgevendste klanten ruim boven 100% van de totale winst kunnen verdienen, terwijl de minst winstgevende er weer veel van weggeven.\n\nDat zijn hun praktijkcijfers, geen wet, maar de vorm zie je in veel fabrieken.",
+          ],
+          why: [
+            "Een walviscurve telt de winst op vanaf de beste klant naar beneden, dus de beste klanten duwen het totaal boven 100% en de verlieslatende trekken het terug naar het echte totaal.",
+          ],
+          simpler: [
+            "Denk aan het bankafschrift van de afgelopen maand. Het salaris tilt het saldo ver boven het beginbedrag, en daarna trekken de rekeningen het weer omlaag. Het hoogste punt ligt boven de eindstand, en dat is de vorm van de curve.",
+          ],
+          ask: [
+            "r2",
+          ],
+        },
+        {
+          id: "cts",
+          title: "Cost-to-serve achter de prijs",
+          teach: [
+            "Het verschil zit in de cost-to-serve: wat een klant kost naast het product zelf. Kleine orders en extra omstellingen, spoedorders, speciale verpakking, veel leveringen, engineeringwijzigingen, retouren, lange betaaltermijnen.\n\nTime-driven ABC prijst de minuten die een klant kost: minuten per order, per levering, per wijziging, maal de kosten per capaciteitsminuut. Twee klanten die hetzelfde onderdeel voor dezelfde prijs kopen, kunnen enorm verschillen in winst.",
+          ],
+          why: [
+            "Klanten verschillen in wat ze je laten doen, niet alleen in wat ze kopen. Cost-to-serve maakt die extra inspanning zichtbaar, zodat gelijke prijzen heel verschillende winsten kunnen verbergen.",
+          ],
+          simpler: [
+            "Denk aan de bloemist die boeketten bezorgt. De bloemen kosten voor elke klant evenveel, maar de klant die cadeauverpakking, handgeschreven kaartje en avondbezorging wil, kost veel meer om te bedienen.",
+          ],
+          ask: [
+            "r0",
+          ],
+        },
+        {
+          id: "avoid",
+          title: "Wat echt verdwijnt als je stopt",
+          teach: [
+            "Vraag voor je een product of klant schrapt wat er echt verdwijnt. Vermijdbare kosten (avoidable costs) gaan weg: de variabele kosten, plus directe vaste kosten (direct fixed costs) die alleen voor dit product bestaan, zoals een eigen matrijs, een eigen planner of een geleasde machine.\n\nToegerekende overhead blijft en schuift door, net als wanneer je zelf maken tegen kopen afweegt. Dekkingsbijdrage min directe vaste kosten is wat je verliest door te stoppen. Een product dat op integrale kosten “verlies” maakt, kan dat nog steeds verdienen.",
+          ],
+          why: [
+            "Alleen kosten die echt stoppen als het product stopt, zijn een besparing. Toegerekende overhead wordt met een sleutel verdeeld, dus die blijft en komt op de andere producten terecht.",
+          ],
+          simpler: [
+            "Denk aan het verlaten van de gedeelde studentenflat. Jouw eigen eten wordt niet meer gekocht, maar de huur blijft en de huisgenoten moeten jouw deel dragen. Alleen wat echt verdwijnt telt als besparing.",
+          ],
+          ask: [
+            "r1",
+            "r5",
+          ],
+        },
+        {
+          id: "change",
+          title: "Verander de manier van bedienen",
+          teach: [
+            "Vaak is het betere spoor de manier van bedienen veranderen: een minimale bestelhoeveelheid (minimum order quantity, MOQ), een toeslag op spoedorders, een prijs per levering, afroepen in plaats van veel kleine orders, of een standaardvariant.\n\nLean kan de cost-to-serve zelf verlagen: SMED, de methode om omstellingen te verkorten, maakt kleine series goedkoper. En onthoud dat ABC-tarieven capaciteitskosten zijn: minder omstellingen besparen alleen geld als insteluren, overwerk of uitzendkrachten echt verdwijnen.",
+          ],
+          why: [
+            "Het bestelpatroon veranderen verlaagt de cost-to-serve en houdt de dekkingsbijdrage, terwijl de klant laten gaan die bijdrage opgeeft.",
+          ],
+          simpler: [
+            "Denk aan de online bestelling met drempelbedrag voor gratis bezorging. Mensen voegen kleine producten toe om die drempel te halen, dus de pakketten worden groter en het aantal bezorgingen daalt. De manier van bedienen veranderde, en niemand werd weggestuurd.",
+          ],
+          ask: [
+            "r4",
+          ],
+        },
+        {
+          id: "practice",
+          title: "In de praktijk: klanten rangschikken",
+          teach: [
+            "Wat je ziet: verkoop verdedigt elke klant, financiën laat een ranglijst zien die niemand vertrouwt. Maak er een gezamenlijke studie van, een of twee keer per jaar, geen maandrapport.\n\nDeskundigen verschillen: Lean-accountants zoals Maskell waarschuwen dat toerekening aan producten en klanten tot slechte besluiten leidt en kijken liever naar waardestromen; ABC-mensen zeggen dat je niet kunt sturen op wat je niet ziet. Scherpe vraag: “Als deze klant morgen wegliep, welke kosten zouden we binnen een jaar niet meer betalen?”",
+          ],
+          why: [
+            "Toerekeningen kunnen besluiten misleiden, dus een ranglijst helpt pas als verkoop en financiën samen naar die lijst kijken en vragen welke kosten echt verdwijnen.",
+          ],
+          simpler: [
+            "Denk aan de penningmeester van de schaakclub die ziet dat sommige leden nooit op tijd betalen. Elk lid verdedigen in de vergadering helpt niet, en het maandelijks aanwijzen van schuldigen ook niet. Rustig jaarlijks kijken wat leden werkelijk kosten, werkt beter.",
+          ],
+          example: {
+            kind: "faded",
+            text: "Een spuitgieterij, een fabriek die kunststof onderdelen spuitgiet, rangschikt haar 40 klanten. Klant K: omzet €400.000 per jaar, variabele kosten €250.000. Op integrale kostprijs maakt K verlies. Een time-driven ABC-studie telt de cost-to-serve van K op: 260 kleine orders per jaar, elk met een omstelling van €180; 50 spoedleveringen van €120 per stuk; €12.000 per jaar voor het verwerken van speciale verpakking.",
+            ask: "Wat verdient K na cost-to-serve, en wat stel je voor?",
+            reveal: "De dekkingsbijdrage is €150.000, en de cost-to-serve komt samen op €64.800: €46.800 aan omstellingen, €6.000 aan spoedleveringen en €12.000 aan verpakking. Na cost-to-serve verdient K nog €85.200 per jaar.\n\nK is dus geen verliespost; schrappen kost de fabriek geld. Maar K is duur om te bedienen. Stel afroepen van grotere partijen en een spoedtoeslag voor. Halveren van de orders scheelt 130 omstellingen, €23.400 aan instelcapaciteit, en dat is alleen geld als het overwerk schrapt of ruimte geeft voor ander werk.",
+          },
+          ask: [
+            "r3",
+          ],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "Een spuitgieterij, een fabriek die kunststof onderdelen spuitgiet, rangschikt haar 40 klanten. Klant K: omzet €400.000 per jaar, variabele kosten €250.000. Op integrale kostprijs maakt K verlies. Een time-driven ABC-studie telt de cost-to-serve van K op: 260 kleine orders per jaar, elk met een omstelling van €180; 50 spoedleveringen van €120 per stuk; €12.000 per jaar voor het verwerken van speciale verpakking.",
-        ask: "Wat verdient K na cost-to-serve, en wat zou jij voorstellen?",
-        reveal: "Dekkingsbijdrage: 400.000 − 250.000 = €150.000. Cost-to-serve: 260 × 180 = €46.800, plus 50 × 120 = €6.000, plus €12.000 = €64.800. Na cost-to-serve verdient K nog €85.200 per jaar.\n\nK is dus geen verliespost; schrappen kost de fabriek geld. Maar K is duur om te bedienen. Stel afroepen van grotere partijen en een spoedtoeslag voor. Halveren van de orders scheelt 130 omstellingen, €23.400 aan instelcapaciteit, en dat is alleen geld als het overwerk schrapt of ruimte geeft voor ander werk.",
-      },
       said: "Wat engineers zeggen: “K kost ons geen geld, K kost ons omstellingen. Repareer het bestelpatroon voordat iemand over afscheid nemen begint.”",
       recall: [
         {
-          q: "Een klant brengt €300.000 omzet per jaar. De variabele kosten zijn €210.000 en de cost-to-serve is €54.000. Wat verdient de klant na cost-to-serve, in euro per jaar?",
-          number: 36000,
-          tolerance: 10,
-          unit: "€/jaar",
-          hint: "Eerst de dekkingsbijdrage: omzet min variabele kosten. Trek daar dan af wat het bedienen van deze klant kost.",
-          why: "€300.000 − €210.000 = €90.000 dekkingsbijdrage; €90.000 − €54.000 = €36.000.",
+          q: "Een klant laat €90.000 dekkingsbijdrage per jaar zien, en de time-driven ABC-studie schat de cost-to-serve op €54.000. Wat verdient de klant na cost-to-serve?",
+          options: [
+            "€90.000, want cost-to-serve is toegerekende overhead en blijft",
+            "Verlies van €54.000, want cost-to-serve telt volledig tegen de klant",
+            "€144.000, want cost-to-serve komt bij de dekkingsbijdrage op",
+            "€36.000, dus het loont nog om deze klant te bedienen",
+          ],
+          answer: "€36.000, dus het loont nog om deze klant te bedienen",
+          why: "Cost-to-serve gaat van de dekkingsbijdrage af: €90.000 min €54.000 laat €36.000 per jaar over, dus de klant loont nog.",
         },
         {
           q: "Een productlijn heeft €120.000 dekkingsbijdrage, €70.000 directe vaste kosten (een eigen matrijs en een planner) en €90.000 toegerekende overhead. De directie wil weten wat stoppen met de lijn met de winst doet. Welke conclusie klopt niet?",
           options: [
-            "De €90.000 overhead verdwijnt met de lijn, dus de winst stijgt",
             "De lijn geeft haar dekkingsbijdrage op maar bespaart haar directe vaste kosten",
             "De €90.000 overhead blijft bij de fabriek en komt op de andere lijnen terecht",
             "Stoppen kost minder winst dan de bijdrage zelf doet vermoeden",
+            "De €90.000 overhead verdwijnt met de lijn, dus de winst stijgt",
           ],
           answer: "De €90.000 overhead verdwijnt met de lijn, dus de winst stijgt",
-          why: "Alleen kosten die met de lijn verdwijnen tellen mee. Toegerekende overhead blijft, dus de fabriek verliest €120.000 − €70.000 = €50.000 winst. De foute conclusie ziet toerekening als besparing.",
+          why: "Alleen kosten die met de lijn verdwijnen tellen mee. Toegerekende overhead blijft, dus de fabriek geeft €120.000 bijdrage op en bespaart €70.000, een nettoverlies van €50.000. De foute conclusie ziet toerekening als besparing.",
         },
         {
           q: "Een verkoopmanager beweert dat elke klant winstgevend is. Er wordt een walviscurve van het klantenbestand getekend. Wat laat zo’n curve doorgaans zien?",
           options: [
-            "Dat de winst per klant gelijk oploopt met de omzet van de afzonderlijke klanten",
+            "Dat de winst per klant gelijk oploopt met de omzet van de klant",
             "Dat de klanten ongeveer hetzelfde deel van de winst van de fabriek opleveren",
+            "Dat de beste klanten meer dan 100% winst maken en andere die weer weggeven",
             "Dat grote klanten het duurst zijn om per order te bedienen",
-            "Dat sommige klanten meer dan 100% winst maken en andere die weer weggeven",
           ],
-          answer: "Dat sommige klanten meer dan 100% winst maken en andere die weer weggeven",
+          answer: "Dat de beste klanten meer dan 100% winst maken en andere die weer weggeven",
           why: "De cumulatieve winst klimt met de beste klanten boven 100%, en zakt terug als de verlieslatende erbij komen.",
         },
         {
-          q: "Een klant bestelt in kleine partijen met veel spoedorders, en de ABC-studie laat zien dat hij nauwelijks verdient. Wat is meestal de beste eerste stap?",
+          kind: "best",
+          q: "Een klant bestelt in kleine partijen met veel spoedorders, en de ABC-studie laat zien dat de klant nauwelijks verdient. Wat is meestal de beste eerste stap?",
           options: [
             "Grotere afroepen of een toeslag op spoedorders afspreken",
             "De klant niet meer leveren aan het eind van het huidige contract",
-            "Zijn prijzen meteen met hetzelfde percentage verhogen",
+            "De prijzen van de klant meteen met hetzelfde percentage verhogen",
             "Laten zoals het is, want de klant brengt toch omzet binnen",
           ],
           answer: "Grotere afroepen of een toeslag op spoedorders afspreken",
+          close: "De klant niet meer leveren aan het eind van het huidige contract",
           why: "Het bestelpatroon veranderen verlaagt de cost-to-serve en houdt de dekkingsbijdrage; de klant laten gaan of een botte prijsverhoging riskeert die kwijt te raken.",
+        },
+        {
+          q: "Koppel elke cost-to-serve-oorzaak aan de verandering die erbij past.",
+          kind: "match",
+          pairs: [
+            [
+              "Veel kleine orders",
+              "Afroepen of een minimale bestelhoeveelheid",
+            ],
+            [
+              "Spoedorders",
+              "Een toeslag",
+            ],
+            [
+              "Veel leveringen",
+              "Een prijs per levering",
+            ],
+          ],
+          why: "Elke oplossing prijst of verkleint wat de kosten veroorzaakt: het bestelpatroon, de spoed, de leveringen.",
+        },
+        {
+          q: "Welke kosten verdwijnen echt als je met een product stopt? Selecteer alles wat past.",
+          kind: "all",
+          options: [
+            "Het salaris van de fabrieksdirecteur, toegerekend aan de producten",
+            "Materiaal en procesenergie van het product",
+            "Overhead die in de ranglijst aan het product is toegerekend",
+            "Een voor dit product geleasde machine",
+            "Een planner die voor dit product is aangesteld",
+            "Overhead van gedeelde afdelingen, verdeeld met een sleutel",
+          ],
+          answers: [
+            "Materiaal en procesenergie van het product",
+            "Een voor dit product geleasde machine",
+            "Een planner die voor dit product is aangesteld",
+          ],
+          why: "Variabele kosten en directe vaste kosten verdwijnen met het product. Toegerekende overhead blijft bij de fabriek en schuift door naar de andere producten.",
         },
       ],
       situation: {

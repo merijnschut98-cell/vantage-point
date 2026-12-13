@@ -912,17 +912,93 @@ export default {
           why: "With spare capacity, the fixed costs are there anyway; any price above variable cost adds to profit, as long as the order doesn’t displace better work or drag other prices down.",
         },
       ],
-      teach: [
-        "Fixed costs stay the same in the short term, whatever you make: rent, salaried staff, depreciation. Variable costs move with each unit: material, process energy, packaging, piece-rate or temporary labour.\n\nContribution margin = price − variable cost per unit: what each unit adds to cover the fixed costs and make profit.",
-        "The full cost price, all costs per unit including a share of overhead, contains a share of the fixed costs. For a one-off decision with spare capacity, that share doesn’t change: the fixed costs are there anyway. So an extra order priced above variable cost adds profit even when it’s below the full cost price.\n\nThe risks: it fills capacity you later need, and other customers ask for the same price.",
-        "A bottleneck is the step with the least capacity, which limits the output of the whole plant. When it is full, the rule changes: rank products by contribution per bottleneck minute, not per unit (Goldratt’s throughput thinking; the Capacity and flow module works it out).\n\nA product earning €20 per unit that takes 10 bottleneck minutes earns €2 per minute; one earning €12 that takes 3 minutes earns €4. Push the second.",
-        "Break-even volume = fixed costs / contribution margin per unit.\n\nIt shows how much has to be sold before a line or product earns anything, and how sensitive profit is to volume. Engineers meet this in investment cases and when sales asks “what is the lowest price we can go?”",
-        "What you see: sales asks for the lowest price, finance answers with the full cost price, and both are right for different questions. Failure modes: calling operators on fixed contracts variable; pricing at contribution so often that the fixed costs are never covered; forgetting the setups and planning effort of small extras.\n\nExperts argue: contribution thinking helps short-term decisions but can erode prices; full costing protects prices but hides what truly earns. A sharp question: “Which of these costs disappear if we don’t make it?”",
+      parts: [
+        {
+          id: "fixedvar",
+          title: "Fixed, variable and contribution",
+          teach: [
+            "Fixed costs stay the same in the short term, whatever you make: rent, salaried staff, depreciation. Variable costs move with each unit: material, process energy, packaging, piece-rate or temporary labour.\n\nContribution margin = price − variable cost per unit: what each unit adds to cover the fixed costs and make profit.",
+          ],
+          why: [
+            "Fixed costs are due however much you make, while variable costs only appear when a unit is made. What a unit adds is therefore its price minus just the costs it triggers.",
+          ],
+          simpler: [
+            "Think of a lemonade stand at a street fair. The lemons and cups are used up with every glass, while the rent for the pitch is due whatever you sell. Each glass adds its price minus the lemons and cup it used.",
+          ],
+          ask: [
+            "r0",
+          ],
+        },
+        {
+          id: "extra",
+          title: "The extra order on spare capacity",
+          teach: [
+            "The full cost price, all costs per unit including a share of overhead, contains a share of the fixed costs. For a one-off decision with spare capacity, that share doesn’t change: the fixed costs are there anyway. So an extra order priced above variable cost adds profit even when it’s below the full cost price.\n\nThe risks: it fills capacity you later need, and other customers ask for the same price.",
+          ],
+          why: [
+            "With spare capacity the fixed costs are paid whether or not you take the order. Only the costs the order itself triggers change, so any price above them adds to profit.",
+          ],
+          simpler: [
+            "Think of an empty seat on a flight about to leave. The flight costs nearly the same with or without that passenger, so a ticket sold above the extra cost, even far below the normal fare, still adds money. The risk is that people learn to wait for cheap seats.",
+          ],
+          ask: [
+            "r3",
+            "r4",
+          ],
+        },
+        {
+          id: "bottleneck",
+          title: "The full bottleneck",
+          teach: [
+            "A bottleneck is the step with the least capacity, which limits the output of the whole plant. When it is full, the rule changes: rank products by contribution per bottleneck minute, not per unit (Goldratt’s throughput thinking: what the plant earns is limited by its slowest step, so a minute there is worth more than a minute elsewhere).\n\nA product earning €20 per unit that takes 10 bottleneck minutes earns €2 per minute; one earning €12 that takes 3 minutes earns €4. Push the second.",
+          ],
+          why: [
+            "When the bottleneck is full, extra output elsewhere cannot be shipped. The scarce thing is the bottleneck minute, so you rank products by what a minute there earns.",
+          ],
+          simpler: [
+            "Think of an hourglass. The narrow neck sets how fast the sand falls, however much sand sits above it. A minute at the neck is worth more than a minute anywhere else, so spend it on what pays best.",
+          ],
+          ask: [
+            "r2",
+          ],
+        },
+        {
+          id: "breakeven",
+          title: "Break-even volume",
+          teach: [
+            "Break-even volume is the fixed costs divided by the contribution margin per unit.\n\nIt shows how much has to be sold before a line or product earns anything, and how sensitive profit is to volume. Engineers meet this in investment cases and when sales asks “what is the lowest price we can go?”",
+          ],
+          why: [
+            "Each unit sold covers a slice of the fixed costs through its contribution. Break-even is the point where the covered slices have added up to the whole fixed cost.",
+          ],
+          simpler: [
+            "Think of buying a coffee machine for the office. The price is paid up front, and every cup sold earns a small margin. The number of cups until the machine has paid for itself is the break-even volume.",
+          ],
+          ask: [
+            "r1",
+          ],
+        },
+        {
+          id: "practice",
+          title: "In practice: two right answers",
+          teach: [
+            "What you see: sales asks for the lowest price, finance answers with the full cost price, and both are right for different questions. Failure modes: calling operators on fixed contracts variable; pricing at contribution so often that the fixed costs are never covered; forgetting the setups and planning effort of small extras.\n\nExperts argue: contribution thinking helps short-term decisions but can erode prices; full costing protects prices but hides what truly earns. A sharp question: “Which of these costs disappear if we don’t make it?”",
+          ],
+          why: [
+            "The two numbers answer different questions: what one order adds, and what all orders together must cover. Mixing them up leads to wrong prices in either direction.",
+          ],
+          simpler: [
+            "Think of a tape measure and a thermometer. Each gives a correct answer, but to a different question. Sales and finance work the same way: the lowest price and the full cost price answer different questions.",
+          ],
+          example: {
+            kind: "worked",
+            text: "An injection-moulding plant, which shoots molten plastic into steel moulds, has two presses free on nights for the next two months. A customer offers a one-off order of 200,000 caps at €0.090 each. The full cost price is €0.110: material €0.045, energy and packaging €0.015, temporary night labour €0.010, and €0.040 of fixed overhead. The commercial director says no: “That’s below cost price.”\n\nSeparate variable from fixed. The variable cost, material, energy, packaging and night labour, is €0.070. That leaves a contribution of €0.020 per cap, €4,000 for the order.\n\nThe €0.040 of overhead stays whether you take the order or not. So accept, provided the night capacity really stays free for the order’s duration, the price doesn’t become a reference for existing customers, and €4,000 is worth the extra setups and attention.",
+          },
+          ask: [
+            "r5",
+          ],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "An injection-moulding plant, which shoots molten plastic into steel moulds, has two presses free on nights for the next two months. A customer offers a one-off order of 200,000 caps at €0.090 each. The full cost price is €0.110: material €0.045, energy and packaging €0.015, temporary night labour €0.010, and €0.040 of fixed overhead. The commercial director says no: “That’s below cost price.”\n\nSeparate variable from fixed. Variable cost = 0.045 + 0.015 + 0.010 = €0.070. Contribution = €0.090 − €0.070 = €0.020 per cap, €4,000 for the order.\n\nThe €0.040 of overhead stays whether you take the order or not. So accept, provided the night capacity really stays free for the order’s duration, the price doesn’t become a reference for existing customers, and €4,000 is worth the extra setups and attention.",
-      },
       said: "What engineers say: “Below cost price isn’t the question. Above variable cost, on capacity we’d otherwise not use, it’s money in the bank.”",
       recall: [
         {
@@ -934,12 +1010,15 @@ export default {
           why: "€25 − €17 = €8 per unit.",
         },
         {
-          q: "A line has fixed costs of €240,000 a year. Each unit sold has a contribution margin of €8. How many units a year must it sell to break even?",
-          number: 30000,
-          tolerance: 10,
-          unit: "units/year",
-          hint: "Divide the fixed costs by what each unit contributes.",
-          why: "€240,000 / €8 = 30,000 units a year.",
+          q: "A line has fixed costs and every unit sold brings a contribution margin. The price rises while the variable cost per unit stays the same. What happens to the break-even volume?",
+          options: [
+            "It rises, as a higher price means higher fixed costs",
+            "It stays the same, as the fixed costs have not changed",
+            "It falls, as fewer units are needed to cover the same fixed costs",
+            "It falls, as the variable cost per unit drops too",
+          ],
+          answer: "It falls, as fewer units are needed to cover the same fixed costs",
+          why: "A higher price gives each unit a bigger contribution, so fewer units are needed to cover the same fixed costs.",
         },
         {
           q: "A bottleneck is fully booked. Product A has a contribution of €30 per unit and needs 12 bottleneck minutes per unit. Product B has €18 per unit and needs 4 bottleneck minutes. Demand for both exceeds what the bottleneck can make. Which gets priority?",
@@ -962,6 +1041,45 @@ export default {
           ],
           answer: "Material, process energy and packaging for that order",
           why: "Only costs that move with the extra units are variable; rent, depreciation and salaries stay the same either way.",
+        },
+        {
+          q: "A plant accepts an extra order priced above its variable cost but below its full cost price. Which risks does that carry? Select all that apply.",
+          kind: "all",
+          options: [
+            "The order fills capacity the plant needs later",
+            "The variable costs of the order turn into fixed costs",
+            "The plant pays its fixed costs twice",
+            "Other customers ask for the same price",
+            "The order raises the rent of the building",
+          ],
+          answers: [
+            "The order fills capacity the plant needs later",
+            "Other customers ask for the same price",
+          ],
+          why: "The two risks the lesson names are that the order uses capacity you need later and that other customers want the same price. The fixed costs are not paid twice and variable costs do not turn into fixed ones.",
+        },
+        {
+          q: "Match each term to what it means.",
+          kind: "match",
+          pairs: [
+            [
+              "Fixed cost",
+              "Stays the same in the short term, whatever you make",
+            ],
+            [
+              "Variable cost",
+              "Moves with each unit you make",
+            ],
+            [
+              "Contribution margin",
+              "Price minus the variable cost per unit",
+            ],
+            [
+              "Break-even volume",
+              "Fixed costs divided by the contribution per unit",
+            ],
+          ],
+          why: "Fixed costs stay, variable costs move with the units, the contribution is price minus variable cost, and the break-even volume is the fixed costs divided by that contribution.",
         },
       ],
       situation: {
@@ -1019,17 +1137,93 @@ export default {
           why: "Only the costs that change count: €12 − €4 = €8 in-house against €10 bought.",
         },
       ],
-      teach: [
-        "Make or buy compares the relevant costs, the costs that change between the options, not two cost prices.\n\nIf you buy, which costs actually disappear? Material, variable labour, energy, tool wear. Allocated overhead for the building, management and IT usually stays: buying just shifts it onto the remaining products.",
-        "The buy side is more than the supplier’s price: transport and duties, incoming inspection, extra stock and safety stock (a buffer against late deliveries) for a longer lead time, the time from order to delivery, plus supplier management, currency and quality risk, and any tooling you have to pay for.\n\nTogether these total cost of ownership items can add a lot to the purchase price, especially for distant suppliers.",
-        "Capacity changes the answer. If your own capacity is idle, making uses resources you pay for anyway. If it’s full, making this part pushes out other work: then the lost contribution of that other work is a cost of making, the opportunity cost.",
-        "Strategy sits on top of cost. Keep in-house your core competence (Prahalad and Hamel, 1990): technology that sets you apart, critical quality, know-how you can’t get back. Buy what suppliers do better or at a scale you can’t match.\n\nWatch for hidden dependence: once you stop making something, the skills, machines and bargaining power are gone.",
-        "What you see: outsourcing proposals that compare purchasing’s piece prices with finance’s full cost prices. A known failure is the death spiral: the machine stays, its fixed costs spread over fewer parts, the remaining parts look dearer, and the next part is outsourced too.\n\nExperts argue about how much to keep: some keep only the core; others keep own capacity or a second source for flexibility. A sharp question: “If we stop making this, what happens to the machine and the people?”",
+      parts: [
+        {
+          id: "relevant",
+          title: "Relevant costs only",
+          teach: [
+            "Make or buy compares the relevant costs, the costs that change between the options, not two cost prices.\n\nIf you buy, which costs actually disappear? Material, variable labour, energy, tool wear. Allocated overhead for the building, management and IT usually stays: buying just shifts it onto the remaining products.",
+          ],
+          why: [
+            "Costs that stay whichever option you choose cannot change the result. Only the costs that differ between the options decide which one is cheaper.",
+          ],
+          simpler: [
+            "Think of cancelling a newspaper subscription. The fee stops, but the reading chair and the rent stay as they are. Only the fee is relevant to the decision, because only the fee changes.",
+          ],
+          ask: [
+            "r0",
+            "r2",
+          ],
+        },
+        {
+          id: "tco",
+          title: "Buying costs more than the price",
+          teach: [
+            "The buy side is more than the supplier’s price: transport and duties, incoming inspection, extra stock and safety stock (a buffer against late deliveries) for a longer lead time, the time from order to delivery, plus supplier management, currency and quality risk, and any tooling you have to pay for.\n\nTogether these total cost of ownership items can add a lot to the purchase price, especially for distant suppliers.",
+          ],
+          why: [
+            "The price on the quote is only the start of what a bought part costs. Moving, checking and storing it, and the risks of a distant supplier, all arrive afterwards.",
+          ],
+          simpler: [
+            "Think of a printer that looks cheap on the price tag. The ink cartridges, the paper and the repair visits come on top, and after a year the cheap printer is not cheap any more.",
+          ],
+          ask: [
+            "r4",
+          ],
+        },
+        {
+          id: "capacity",
+          title: "Capacity changes the answer",
+          teach: [
+            "Capacity changes the answer. If your own capacity is idle, making uses resources you pay for anyway. If it’s full, making this part pushes out other work: then the lost contribution of that other work is a cost of making, the opportunity cost.",
+          ],
+          why: [
+            "Idle capacity is paid for anyway, so using it adds no cost. When capacity is full, every hour used here is taken from other work that would have earned money.",
+          ],
+          simpler: [
+            "Think of an evening you could spend at a concert. If you take extra work that evening, the pay is not the whole story: the concert you give up is a cost too. A full machine is the same, because what it makes now pushes other work away.",
+          ],
+          ask: [
+            "r1",
+          ],
+        },
+        {
+          id: "strategy",
+          title: "Strategy sits on top of cost",
+          teach: [
+            "Strategy sits on top of cost. Keep in-house your core competence (Prahalad and Hamel, 1990): technology that sets you apart, critical quality, know-how you can’t get back. Buy what suppliers do better or at a scale you can’t match.\n\nWatch for hidden dependence: once you stop making something, the skills, machines and bargaining power are gone.",
+          ],
+          why: [
+            "A cost comparison shows what is cheap today, not what you need to keep. Know-how and bargaining power are hard to rebuild once the work has left.",
+          ],
+          simpler: [
+            "Think of a violin maker who buys wood but keeps the secret varnish in the own workshop. The wood is available from many sellers, while the varnish is what makes the instrument theirs. When the recipe is lost, it does not come back.",
+          ],
+          ask: [
+            "r3",
+          ],
+        },
+        {
+          id: "practice",
+          title: "In practice: the death spiral",
+          teach: [
+            "What you see: outsourcing proposals that compare purchasing’s piece prices with finance’s full cost prices. A known failure is the death spiral: the machine stays, its fixed costs spread over fewer parts, the remaining parts look dearer, and the next part is outsourced too.\n\nExperts argue about how much to keep: some keep only the core; others keep own capacity or a second source for flexibility. A sharp question: “If we stop making this, what happens to the machine and the people?”",
+          ],
+          why: [
+            "Allocated costs do not leave with the part, so the remaining parts carry more and look dearer. That invites the next outsourcing, and the spiral goes on.",
+          ],
+          simpler: [
+            "Think of the upkeep of a village hall. As clubs leave, the cost of the roof and the heating is shared by fewer clubs, each pays more, and the next club decides to leave too. Each exit makes the next exit more likely.",
+          ],
+          example: {
+            kind: "worked",
+            text: "A pump maker machines its own impeller housings, the casings around the spinning wheel that moves the liquid. In-house cost price €46: material €18, machine time at the full hour rate €20, of which €12 is fixed (depreciation, space, interest), and allocated overhead €8. A supplier in Eastern Europe offers €34 per housing. Freight and duty add €2.50, incoming inspection €1.00, extra safety stock about €0.50 per part. The machine is 60% loaded and nothing else needs it.\n\nCompare only what changes. Making costs the material €18 plus the variable part of the machine cost €8: €26 per housing, because the €12 fixed machine cost and the €8 overhead stay either way. Buying costs the €34 plus €4 of freight, duty, inspection and stock: €38.\n\nWith spare machine hours and no other work to fill them, making is €12 cheaper per housing. The picture flips if the machine could be sold, or if its hours would go to better-paying work. Ask that before anyone signs.",
+          },
+          ask: [
+            "r5",
+          ],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "A pump maker machines its own impeller housings, the casings around the spinning wheel that moves the liquid. In-house cost price €46: material €18, machine time at the full hour rate €20, of which €12 is fixed (depreciation, space, interest), and allocated overhead €8. A supplier in Eastern Europe offers €34 per housing. Freight and duty add €2.50, incoming inspection €1.00, extra safety stock about €0.50 per part. The machine is 60% loaded and nothing else needs it.\n\nCompare only what changes. Make: material €18 + the variable part of the machine cost €8 = €26 per housing (the €12 fixed machine cost and the €8 overhead stay either way). Buy: €34 + 2.50 + 1.00 + 0.50 = €38.\n\nWith spare machine hours and no other work to fill them, making is €12 cheaper per housing. The picture flips if the machine could be sold, or if its hours would go to better-paying work. Ask that before anyone signs.",
-      },
       said: "What engineers say: “The quote beats our cost price, sure. But half our cost price stays when the part leaves. Compare what actually goes away.”",
       recall: [
         {
@@ -1072,6 +1266,48 @@ export default {
           ],
           answer: "The part is core technology that sets the company apart",
           why: "Core know-how and differentiation can outweigh a small cost gap.",
+        },
+        {
+          q: "Besides the supplier’s price, which costs belong on the buy side of a make-or-buy comparison? Select all that apply.",
+          kind: "all",
+          options: [
+            "Depreciation of the machine that stays in the plant anyway",
+            "Freight and import duties",
+            "Incoming inspection of the delivered parts",
+            "The material you no longer have to buy",
+            "Extra safety stock for a longer lead time",
+            "Currency and quality risk",
+          ],
+          answers: [
+            "Freight and import duties",
+            "Incoming inspection of the delivered parts",
+            "Extra safety stock for a longer lead time",
+            "Currency and quality risk",
+          ],
+          why: "Transport and duties, inspection, safety stock and supplier risks all come with buying. The machine depreciation stays whichever you choose, and the material you stop buying belongs on the make side.",
+        },
+        {
+          q: "Match each term to what it means.",
+          kind: "match",
+          pairs: [
+            [
+              "Relevant cost",
+              "A cost that differs between the options",
+            ],
+            [
+              "Opportunity cost",
+              "The contribution of other work pushed out when capacity is full",
+            ],
+            [
+              "Safety stock",
+              "A buffer against late deliveries",
+            ],
+            [
+              "Core competence",
+              "Know-how that sets the company apart and is hard to get back",
+            ],
+          ],
+          why: "A relevant cost differs between options, the opportunity cost is the work pushed out, safety stock is the buffer, and core competence is the know-how worth keeping.",
         },
       ],
       situation: {
@@ -1118,30 +1354,106 @@ export default {
       title: "From cost price to quote: floors and target costing",
       pre: [
         {
-          q: "A part costs €100 to make. Sales adds a 25% mark-up. What share of the selling price is profit?",
+          q: "A customer would pay far more for a part than it costs you to make, because it saves their line a lot of money. Which starting point for a price is that?",
           options: [
-            "25%",
-            "30%",
-            "15%",
-            "20%",
+            "Cost-plus: the cost price with a mark-up on top",
+            "Market: what customers pay for similar parts",
+            "Value: what the part is worth to the customer",
+            "Floor: the lowest price that still makes sense",
           ],
-          answer: "20%",
-          why: "Price €125, profit €25; €25 / €125 = 20% of the price. A mark-up is a percentage on cost, a margin a share of the price.",
+          answer: "Value: what the part is worth to the customer",
+          why: "Value is the starting point that looks at what the part does for the customer, not at what it costs or what others charge.",
         },
       ],
-      teach: [
-        "Three starting points for a price. Cost-plus: the cost price plus a mark-up, the job-shop default. Market: what customers pay for similar parts. Value: what the part is worth to the customer.\n\nMind the words. A mark-up is a percentage on top of cost; a profit margin is profit as a share of the price. A 25% mark-up on €100 gives €125, a profit margin of 20%. Mixing the two up is a classic quoting mistake.",
-        "The price floor, the lowest price that still makes sense, depends on the situation. A one-off order on spare capacity: variable cost, as in the contribution lesson. Bottleneck full: variable cost plus the throughput the order pushes out, the opportunity cost. Repeat business for years: the full cost price plus a margin, or the fixed costs are never covered.\n\nSo “what is our lowest price?” always needs a second question: for which order, and on which capacity?",
-        "Target costing turns cost-plus around. Start from the price the market will pay, take off the profit margin you need, and what is left is the allowable cost: the most the part may cost to make.\n\nToyota and other Japanese firms built this into product development; Robin Cooper and Regine Slagmulder described it in Target Costing and Value Engineering (1997). Brian Maskell and Bruce Baggaley count it as part of Lean accounting.",
-        "Example: the market pays €48 and the company needs a 15% profit margin on price, so the allowable cost is €48 × 0.85 = €40.80. The current estimate is €45, a gap of €4.20.\n\nThat gap becomes the target for design, process and suppliers, closed with value engineering and should-cost (see Should-cost and reading a supplier quote). Target costing works best early, while the drawing can still change.",
-        "What you see: quotes built cost-plus with the standard mark-up, then cut by sales until they win. Failure modes: cost-plus on inflated costs, which hands your waste to the customer; pricing every order at contribution until the fixed costs are never covered; margin and mark-up mixed up in one spreadsheet.\n\nExperts argue how far to follow the market when cost says no. A sharp question: “Is this the floor for this order, or for the plant?”",
+      parts: [
+        {
+          id: "words",
+          title: "Starting points and two percentages",
+          teach: [
+            "Three starting points for a price. Cost-plus: the cost price plus a mark-up, the job-shop default. Market: what customers pay for similar parts. Value: what the part is worth to the customer.\n\nMind the words. A mark-up is a percentage on top of cost; a profit margin is profit as a share of the price. A 25% mark-up on €100 gives €125, a profit margin of 20%. Mixing the two up is a classic quoting mistake.",
+          ],
+          why: [
+            "Mark-up and margin use different bases: cost for the one and price for the other. The same profit therefore gives a bigger percentage on cost than on price.",
+          ],
+          simpler: [
+            "Think of a ruler with inches along the top edge and centimetres along the bottom edge. The length is the same, but the number you read depends on the scale you pick. The same profit gives a different percentage on cost than on price.",
+          ],
+          ask: [
+            "r0",
+          ],
+        },
+        {
+          id: "floor",
+          title: "The floor depends on the situation",
+          teach: [
+            "The price floor, the lowest price that still makes sense, depends on the situation. A one-off order on spare capacity: the variable cost, the costs that move with the extra units. Bottleneck full: variable cost plus the throughput the order pushes out, the opportunity cost. Repeat business for years: the full cost price plus a margin, or the fixed costs are never covered.\n\nSo “what is our lowest price?” always needs a second question: for which order, and on which capacity?",
+          ],
+          why: [
+            "The lowest sensible price is the one that still leaves the plant better off than without the order. That depends on what the order really triggers and on what the capacity would otherwise earn.",
+          ],
+          simpler: [
+            "Think of renting out skis. In a quiet week a low price beats skis standing idle, in the peak season the same skis could earn much more, and for a regular customer all year you must still cover the rental costs. The floor depends on the situation.",
+          ],
+          ask: [
+            "r2",
+            "r4",
+          ],
+        },
+        {
+          id: "target",
+          title: "Target costing turns cost-plus around",
+          teach: [
+            "Target costing turns cost-plus around. Start from the price the market will pay, take off the profit margin you need, and what is left is the allowable cost: the most the part may cost to make.\n\nJapanese manufacturers, Toyota among them, are often credited with building this into product development; Robin Cooper and Regine Slagmulder described it in Target Costing and Value Engineering (1997). Brian Maskell and Bruce Baggaley count it as part of Lean accounting.",
+          ],
+          why: [
+            "The customer decides the price, not the cost. Starting from what the market pays and subtracting the margin turns cost from an outcome into a target.",
+          ],
+          simpler: [
+            "Think of planning a holiday. You start from the budget you can spend and choose the trip to fit it, instead of choosing the trip and then hoping the bill is affordable.",
+          ],
+          ask: [
+            "r3",
+          ],
+        },
+        {
+          id: "gap",
+          title: "Closing the gap early",
+          teach: [
+            "Example: the market pays €48 and the company needs a 15% profit margin on price, so the allowable cost is €40.80. The current estimate is €45, a gap of €4.20.\n\nThat gap becomes the target for design, process and suppliers, closed with value engineering (reviewing the drawing with the supplier to cut cost without losing function) and should-cost (your own bottom-up estimate of what the part ought to cost). Target costing works best early, while the drawing can still change.",
+          ],
+          why: [
+            "A gap that is known early can be closed in the design, before tools and suppliers are fixed. Late in the process the same gap is expensive or impossible to close.",
+          ],
+          simpler: [
+            "Think of packing a suitcase that is slightly too heavy for the airline limit. Taking out a book here and sandals there closes the gap easily at home. At the check-in desk the same gap becomes an expensive problem.",
+          ],
+          ask: [
+            "r1",
+          ],
+        },
+        {
+          id: "practice",
+          title: "In practice: quotes that go wrong",
+          teach: [
+            "What you see: quotes built cost-plus with the standard mark-up, then cut by sales until they win. Failure modes: cost-plus on inflated costs, which hands your waste to the customer; pricing every order at contribution until the fixed costs are never covered; margin and mark-up mixed up in one spreadsheet.\n\nExperts argue how far to follow the market when cost says no. A sharp question: “Is this the floor for this order, or for the plant?”",
+          ],
+          why: [
+            "A fixed mark-up on a cost that includes waste passes the waste on in the price. When sales then cuts the price to win, the cut comes out of the margin.",
+          ],
+          simpler: [
+            "Think of a builder who bills cost plus a percentage, where the cost includes the tiles they had to lay again. The customer pays for the mistakes, and the builder has no reason to avoid them.",
+          ],
+          example: {
+            kind: "faded",
+            text: "A maker of welded steel frames gets a request for quote: 2,000 frames a year, repeat business. The buyer hints that €95 per frame will win. Engineering’s estimate: steel €38; robot welding €30 (0.4 hours at €75 per hour), of which €6 is variable (wire, gas, energy); outside painting €9; plus 12% overhead on the total. The plant’s rule is a 20% mark-up. The robot cell has spare hours, and the company wants at least a 10% profit margin on price.",
+            ask: "What price does cost-plus give, what is the allowable cost, and where is the floor?",
+            reveal: "The cost price is about €86.24 (€77 plus 12% overhead). Cost-plus at 20% gives about €103.49, around 9% above the €95 that wins.\n\nThe allowable cost is €85.50, the €95 less a 10% margin, so the gap is only €0.74 per frame: one shorter weld seam or a cheaper paint spec could close it.\n\nThe floor for a one-off on spare hours would be the variable cost, about €53. But this is repeat business for years, so the price must cover the full cost. Quote €95 with a value-engineering proposal, not €103.",
+          },
+          ask: [
+            "r5",
+          ],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "A maker of welded steel frames gets a request for quote: 2,000 frames a year, repeat business. The buyer hints that €95 per frame will win. Engineering’s estimate: steel €38; robot welding 0.4 hours at €75 per hour = €30, of which €6 is variable (wire, gas, energy); outside painting €9; plus 12% overhead on the total. The plant’s rule is a 20% mark-up. The robot cell has spare hours, and the company wants at least a 10% profit margin on price.",
-        ask: "What price does cost-plus give, what is the allowable cost, and where is the floor?",
-        reveal: "Cost price: 38 + 30 + 9 = €77, plus 12% = €86.24. Cost-plus at 20%: €103.49, about 9% above the €95 that wins.\n\nAllowable cost: €95 × 0.90 = €85.50, so the gap is only €0.74 per frame: one shorter weld seam or a cheaper paint spec could close it.\n\nThe floor for a one-off on spare hours would be the variable cost, 38 + 6 + 9 = €53. But this is repeat business for years, so the price must cover the full cost. Quote €95 with a value-engineering proposal, not €103.",
-      },
       said: "What engineers say: “Our mark-up says a hundred and three. The market says ninety-five. Find me seventy-four cents, not a new price list.”",
       recall: [
         {
@@ -1153,26 +1465,29 @@ export default {
             "It is a 25% margin on cost, so the margin on price is even higher",
           ],
           answer: "That is a 20% margin on price; a 25% margin needs a higher quote",
-          why: "The €15 profit on €75 is 20% of the price. With a 25% margin on price the cost is 75% of the price, so the quote is €60 / 0.75 = €80. Markup on cost and margin on price are different numbers.",
+          why: "The €15 profit on €75 is 20% of the price. A 25% margin on price needs a higher quote, about €80. Mark-up on cost and margin on price are different numbers.",
         },
         {
-          q: "The market pays €60 for a part. The company needs a 12% profit margin on price. What is the allowable cost, in euros?",
-          number: 52.8,
-          tolerance: 0.05,
-          unit: "€",
-          hint: "Take the required margin off the market price; what is left may be spent on making it.",
-          why: "€60 × (1 − 0.12) = €60 × 0.88 = €52.80.",
-        },
-        {
-          q: "The bottleneck is full with orders that earn €15 of throughput per bottleneck minute. A new order needs 4 bottleneck minutes per part and has a variable cost of €30 per part. What is its price floor?",
+          q: "A product’s cost estimate is above its allowable cost. What does that gap become?",
           options: [
-            "€90: variable cost plus the throughput it pushes out",
-            "€30: the variable cost is enough even on a full bottleneck",
-            "€60: the lost throughput on the bottleneck",
-            "The full cost price plus the plant’s standard mark-up",
+            "A reason to raise the price by the size of the gap",
+            "The profit margin that the product earns",
+            "Extra overhead to be spread over other products",
+            "The target for design, process and suppliers to close",
           ],
-          answer: "€90: variable cost plus the throughput it pushes out",
-          why: "4 × €15 = €60 of throughput pushed out, plus €30 variable cost = €90. Below that, the plant earns less than with the work it already has.",
+          answer: "The target for design, process and suppliers to close",
+          why: "The market sets the price, so the gap has to be closed on the cost side, through design, process and suppliers.",
+        },
+        {
+          q: "The bottleneck is full with orders that earn good throughput per bottleneck minute. A new order needs 4 bottleneck minutes per part and has its own variable cost. What does its price floor have to cover?",
+          options: [
+            "Its variable cost plus the throughput those minutes would earn elsewhere",
+            "Its variable cost, as the fixed costs are there anyway",
+            "The market price of the part, whatever it costs",
+            "The full cost price plus the standard mark-up",
+          ],
+          answer: "Its variable cost plus the throughput those minutes would earn elsewhere",
+          why: "On a full bottleneck every minute used by this order is taken from work that would have earned throughput, so that lost throughput is part of the floor.",
         },
         {
           q: "A product team is going to design a new product for a market where the price is already roughly fixed. Where does target costing start?",
@@ -1184,6 +1499,42 @@ export default {
           ],
           answer: "From the market price, minus the margin you need",
           why: "Price minus required margin gives the allowable cost; design, process and suppliers then work to reach it.",
+        },
+        {
+          q: "Match each situation to the price floor that fits it.",
+          kind: "match",
+          pairs: [
+            [
+              "A one-off order on spare capacity",
+              "The variable cost",
+            ],
+            [
+              "An order on a full bottleneck",
+              "Variable cost plus the throughput it pushes out",
+            ],
+            [
+              "Repeat business for years",
+              "The full cost price plus a margin",
+            ],
+          ],
+          why: "The floor follows the capacity: spare capacity needs only the variable cost, a full bottleneck adds what the order pushes out, and long-running business has to cover the full cost.",
+        },
+        {
+          q: "Which of these are classic mistakes in quoting? Select all that apply.",
+          kind: "all",
+          options: [
+            "Using cost-plus on costs that include waste",
+            "Starting from the market price and subtracting the margin",
+            "Mixing up mark-up and margin in one spreadsheet",
+            "Asking which order and which capacity the floor is for",
+            "Pricing orders at contribution until fixed costs are not covered",
+          ],
+          answers: [
+            "Using cost-plus on costs that include waste",
+            "Mixing up mark-up and margin in one spreadsheet",
+            "Pricing orders at contribution until fixed costs are not covered",
+          ],
+          why: "Cost-plus on waste, mixed-up percentages and pricing at contribution too often are the three mistakes the lesson names. Starting from the market price and asking which floor applies are the right habits.",
         },
       ],
       situation: {
@@ -1237,53 +1588,133 @@ export default {
           why: "The fixed costs stay and move to other products; only the contribution disappears, so plant profit falls.",
         },
       ],
-      teach: [
-        "Rank customers by profit after all the costs they cause, plot the cumulative profit, and you often get a whale curve: it climbs well above 100% of total profit and then sinks back. Robert Kaplan and V.G. Narayanan (2001) report that the most profitable 20% of customers can earn 150 to 300% of total profit, while the least profitable lose much of it again.\n\nThose are their case figures, not a law, but the shape shows up in many plants.",
-        "The difference sits in cost-to-serve: what a customer costs beyond the product itself. Small orders and extra setups, rush orders, special packaging, many deliveries, engineering changes, returns, long payment terms.\n\nTime-driven ABC (see Overhead by activity) makes this measurable: minutes per order, per delivery, per change, times the capacity cost rate. Two customers buying the same part at the same price can differ hugely in profit.",
-        "Before dropping a product or customer, ask what really disappears. Avoidable costs go: the variable costs, plus direct fixed costs that exist only for this product, such as a dedicated tool, a dedicated planner or a leased machine.\n\nAllocated overhead stays and moves to the rest, as in make or buy. Contribution minus direct fixed costs is what you lose by stopping. A product that “loses” money on full cost can still earn that.",
-        "Often the better move is to change how you serve: a minimum order quantity, a surcharge for rush orders, a price per delivery, call-offs instead of many small orders, or a standard variant.\n\nLean can lower cost-to-serve itself: SMED makes small batches cheaper (see the Capacity and flow module). And remember that ABC rates are capacity costs: fewer setups only save cash if setter hours, overtime or temps actually go.",
-        "What you see: sales defends every customer, finance shows a ranking nobody trusts. Make it a joint study, once or twice a year, not a monthly report.\n\nExperts argue: Lean accountants such as Maskell warn that product and customer cost allocations drive bad decisions and prefer value stream views; ABC people say you can’t manage what you don’t see. A sharp question: “If this customer left tomorrow, which costs would we stop paying within a year?”",
+      parts: [
+        {
+          id: "whale",
+          title: "The whale curve of profit",
+          teach: [
+            "Rank customers by profit after all the costs they cause, plot the cumulative profit, and you often get a whale curve: it climbs well above 100% of total profit and then sinks back. Robert Kaplan and V.G. Narayanan (2001) report that the most profitable customers can earn well over 100% of total profit, while the least profitable lose much of it again.\n\nThose are their case figures, not a law, but the shape shows up in many plants.",
+          ],
+          why: [
+            "A whale curve adds up profit from the best customer downwards, so the best customers push the total above 100% and the loss-makers pull it back to the real total.",
+          ],
+          simpler: [
+            "Think of a bank statement over a month. The salary lifts the balance far above where it started, and then the bills pull it back down. The highest point sits above the end result, and that is the shape of the curve.",
+          ],
+          ask: [
+            "r2",
+          ],
+        },
+        {
+          id: "cts",
+          title: "Cost-to-serve behind the price",
+          teach: [
+            "The difference sits in cost-to-serve: what a customer costs beyond the product itself. Small orders and extra setups, rush orders, special packaging, many deliveries, engineering changes, returns, long payment terms.\n\nTime-driven ABC prices the minutes a customer takes: minutes per order, per delivery, per change, times the cost per minute of capacity. Two customers buying the same part at the same price can differ hugely in profit.",
+          ],
+          why: [
+            "Customers differ in what they make you do, not only in what they buy. Cost-to-serve makes that extra effort visible, so equal prices can hide very different profits.",
+          ],
+          simpler: [
+            "Think of a florist who delivers bouquets. The flowers cost the same for every customer, but the customer who wants gift wrapping, a handwritten card and an evening delivery costs far more to serve.",
+          ],
+          ask: [
+            "r0",
+          ],
+        },
+        {
+          id: "avoid",
+          title: "What really disappears when you stop",
+          teach: [
+            "Before dropping a product or customer, ask what really disappears. Avoidable costs go: the variable costs, plus direct fixed costs that exist only for this product, such as a dedicated tool, a dedicated planner or a leased machine.\n\nAllocated overhead stays and moves to the rest, as it does when you weigh making against buying. Contribution minus direct fixed costs is what you lose by stopping. A product that “loses” money on full cost can still earn that.",
+          ],
+          why: [
+            "Only costs that really stop when the product stops are a saving. Allocated overhead is spread by a key, so it stays and lands on the other products.",
+          ],
+          simpler: [
+            "Think of leaving a shared student flat. Your own food stops being bought, but the rent stays and the housemates must now cover your share. Only what truly goes away counts as a saving.",
+          ],
+          ask: [
+            "r1",
+            "r5",
+          ],
+        },
+        {
+          id: "change",
+          title: "Change the way you serve",
+          teach: [
+            "Often the better move is to change how you serve: a minimum order quantity, a surcharge for rush orders, a price per delivery, call-offs instead of many small orders, or a standard variant.\n\nLean can lower cost-to-serve itself: SMED, the method of shortening setups, makes small batches cheaper. And remember that ABC rates are capacity costs: fewer setups only save cash if setter hours, overtime or temps actually go.",
+          ],
+          why: [
+            "Changing the order pattern lowers the cost-to-serve and keeps the contribution, while dropping the customer gives that contribution up.",
+          ],
+          simpler: [
+            "Think of an online order where delivery is free above a set amount. People add small items to reach it, so the parcels get bigger and the number of deliveries falls. The serving changed, and nobody was sent away.",
+          ],
+          ask: [
+            "r4",
+          ],
+        },
+        {
+          id: "practice",
+          title: "In practice: ranking customers",
+          teach: [
+            "What you see: sales defends every customer, finance shows a ranking nobody trusts. Make it a joint study, once or twice a year, not a monthly report.\n\nExperts argue: Lean accountants such as Maskell warn that product and customer cost allocations drive bad decisions and prefer value stream views; ABC people say you can’t manage what you don’t see. A sharp question: “If this customer left tomorrow, which costs would we stop paying within a year?”",
+          ],
+          why: [
+            "Allocations can mislead decisions, so a ranking only helps when sales and finance study it together and ask which costs really go.",
+          ],
+          simpler: [
+            "Think of the treasurer of a chess club who sees that some members never pay on time. Defending each member in the meeting does not help, and neither does a monthly list of culprits. A calm yearly look at what members really cost works better.",
+          ],
+          example: {
+            kind: "faded",
+            text: "A plastics moulder, a plant that injection-moulds plastic parts, ranks its 40 customers. Customer K: revenue €400,000 a year, variable costs €250,000. On full cost price, K shows a loss. A time-driven ABC study adds K’s cost-to-serve: 260 small orders a year, each needing a setup costed at €180; 50 rush deliveries at €120 each; special packaging handling of €12,000 a year.",
+            ask: "What does K earn after cost-to-serve, and what would you propose?",
+            reveal: "The contribution is €150,000, and the cost-to-serve adds up to €64,800: €46,800 of setups, €6,000 of rush deliveries and €12,000 of packaging. After cost-to-serve K still earns €85,200 a year.\n\nSo K is not a loss-maker; dropping it would cost the plant money. But K is expensive to serve. Propose call-offs of bigger lots and a rush surcharge. Halving the orders frees 130 setups, €23,400 of setter capacity, which is only cash if it cuts overtime or lets the plant take on other work.",
+          },
+          ask: [
+            "r3",
+          ],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "A plastics moulder, a plant that injection-moulds plastic parts, ranks its 40 customers. Customer K: revenue €400,000 a year, variable costs €250,000. On full cost price, K shows a loss. A time-driven ABC study adds K’s cost-to-serve: 260 small orders a year, each needing a setup costed at €180; 50 rush deliveries at €120 each; special packaging handling of €12,000 a year.",
-        ask: "What does K earn after cost-to-serve, and what would you propose?",
-        reveal: "Contribution: 400,000 − 250,000 = €150,000. Cost-to-serve: 260 × 180 = €46,800, plus 50 × 120 = €6,000, plus €12,000 = €64,800. After cost-to-serve K still earns €85,200 a year.\n\nSo K is not a loss-maker; dropping it would cost the plant money. But K is expensive to serve. Propose call-offs of bigger lots and a rush surcharge. Halving the orders frees 130 setups, €23,400 of setter capacity, which is only cash if it cuts overtime or lets the plant take on other work.",
-      },
       said: "What engineers say: “K isn’t losing us money, it’s costing us setups. Fix the order pattern before anyone talks about dropping the customer.”",
       recall: [
         {
-          q: "A customer brings €300,000 of revenue a year. Variable costs are €210,000 and the cost-to-serve is €54,000. What does the customer earn after cost-to-serve, in euros a year?",
-          number: 36000,
-          tolerance: 10,
-          unit: "€/year",
-          hint: "First the contribution: revenue minus variable costs. Then subtract what serving this customer costs.",
-          why: "€300,000 − €210,000 = €90,000 contribution; €90,000 − €54,000 = €36,000.",
+          q: "A customer shows a contribution of €90,000 a year, and the time-driven ABC study puts its cost-to-serve at €54,000. What does the customer earn after cost-to-serve?",
+          options: [
+            "€90,000, since cost-to-serve is allocated overhead and stays",
+            "It loses €54,000, as cost-to-serve counts in full against it",
+            "€144,000, since cost-to-serve is added to the contribution",
+            "€36,000, so it still pays to serve this customer",
+          ],
+          answer: "€36,000, so it still pays to serve this customer",
+          why: "Cost-to-serve comes off the contribution: €90,000 less €54,000 leaves €36,000 a year, so the customer still pays to serve.",
         },
         {
           q: "A product line has €120,000 of contribution, €70,000 of direct fixed costs (a dedicated tool and a planner) and €90,000 of allocated overhead. Management wants to know what stopping the line does to profit. Which conclusion is wrong?",
           options: [
-            "The €90,000 of overhead goes away with the line, so profit goes up",
             "The line gives up its contribution but saves its direct fixed costs",
             "The €90,000 of overhead stays with the plant and lands on the other lines",
             "Stopping loses less profit than the contribution alone suggests",
+            "The €90,000 of overhead goes away with the line, so profit goes up",
           ],
           answer: "The €90,000 of overhead goes away with the line, so profit goes up",
-          why: "Only costs that disappear with the line count. Allocated overhead stays, so the plant loses €120,000 − €70,000 = €50,000 of profit. The wrong conclusion treats allocation as saving.",
+          why: "Only costs that disappear with the line count. Allocated overhead stays, so the plant gives up €120,000 of contribution and saves €70,000, a net loss of €50,000. The wrong conclusion treats allocation as saving.",
         },
         {
           q: "A sales manager claims that every customer is profitable. A whale curve is drawn of the customer base. What does such a curve typically show?",
           options: [
-            "That profit per customer grows in line with the revenue of the single customers",
-            "That the customers bring in roughly the same share of the plant’s profit",
+            "That profit per customer grows in line with the revenue of the customer",
+            "That the customers bring in about the same share of the plant’s profit",
+            "That the best customers earn over 100% of profit and others give it back",
             "That big customers cost the most to serve per order",
-            "That some customers earn over 100% of profit and others lose it back",
           ],
-          answer: "That some customers earn over 100% of profit and others lose it back",
+          answer: "That the best customers earn over 100% of profit and others give it back",
           why: "Cumulative profit climbs above 100% with the best customers, then falls back as the loss-making ones are added.",
         },
         {
-          q: "A customer orders in small lots with many rush orders, and the ABC study shows it barely earns. What is usually the best first move?",
+          kind: "best",
+          q: "A customer orders in small lots with many rush orders, and the ABC study shows it barely earns. What is the best first move?",
           options: [
             "Agree bigger call-offs or a surcharge for rush orders",
             "Stop supplying the customer at the end of the current contract",
@@ -1291,7 +1722,45 @@ export default {
             "Leave it as it is, because the customer brings in revenue anyway",
           ],
           answer: "Agree bigger call-offs or a surcharge for rush orders",
+          close: "Stop supplying the customer at the end of the current contract",
           why: "Changing the order pattern lowers cost-to-serve and keeps the contribution; dropping the customer or a blanket price rise risks losing it.",
+        },
+        {
+          q: "Match each cost-to-serve driver to the change that fits it.",
+          kind: "match",
+          pairs: [
+            [
+              "Many small orders",
+              "Call-offs or a minimum order quantity",
+            ],
+            [
+              "Rush orders",
+              "A surcharge",
+            ],
+            [
+              "Many deliveries",
+              "A price per delivery",
+            ],
+          ],
+          why: "Each fix prices or reduces the thing that creates the cost: the order pattern, the rush, the deliveries.",
+        },
+        {
+          q: "Which costs really disappear if you stop a product? Select all that apply.",
+          kind: "all",
+          options: [
+            "The plant manager’s salary, allocated to the products",
+            "Material and process energy of the product",
+            "Overhead allocated to the product in the ranking",
+            "A machine leased for this product alone",
+            "A planner dedicated to this product",
+            "Overhead of shared departments, spread by a key",
+          ],
+          answers: [
+            "Material and process energy of the product",
+            "A machine leased for this product alone",
+            "A planner dedicated to this product",
+          ],
+          why: "Variable costs and direct fixed costs disappear with the product. Allocated overhead stays with the plant and moves to the other products.",
         },
       ],
       situation: {

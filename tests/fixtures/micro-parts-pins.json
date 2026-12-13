@@ -4215,6 +4215,34 @@
       "index",
       "learning",
       "practice"
+    ],
+    "eng.cost.contribution": [
+      "fixedvar",
+      "extra",
+      "bottleneck",
+      "breakeven",
+      "practice"
+    ],
+    "eng.cost.makebuy": [
+      "relevant",
+      "tco",
+      "capacity",
+      "strategy",
+      "practice"
+    ],
+    "eng.cost.pricing": [
+      "words",
+      "floor",
+      "target",
+      "gap",
+      "practice"
+    ],
+    "eng.cost.profitability": [
+      "whale",
+      "cts",
+      "avoid",
+      "change",
+      "practice"
     ]
   }
 }
