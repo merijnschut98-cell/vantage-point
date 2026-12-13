@@ -7,7 +7,7 @@ export default {
       title: "5 whys: asking past the symptom",
       pre: [
         {
-          q: "A machine stops because a fuse blew. The technician fits a new fuse and the machine runs again. What has he fixed?",
+          q: "A machine stops because a fuse blew. The technician fits a new fuse and the machine runs again. What has the technician fixed?",
           options: [
             "The symptom; whatever blew the fuse is still there",
             "The root cause, because the machine runs again",
@@ -23,7 +23,7 @@ export default {
           id: "chain",
           title: "5 whys and Ohno’s chain",
           teach: [
-            "The 5 whys is the simplest root-cause tool in Lean (the improvement approach that grew out of Toyota’s production system). You start from the problem and ask “why?” again at every answer, until you reach a cause you can act on.\n\nTaiichi Ohno, the architect of the Toyota Production System, describes it in his book Toyota Production System (Japanese 1978, English 1988). Five is a rule of thumb, not a law: sometimes three whys are enough, sometimes it takes seven.",
+            "The 5 whys is the simplest root-cause tool in Lean (the improvement approach that grew out of Toyota’s production system). You start from the problem and ask “why?” again at every answer, until you reach a cause you can act on.\n\nTaiichi Ohno, the architect of the Toyota Production System, describes it in his book Toyota Production System (English 1988). Five is a rule of thumb, not a law: sometimes three whys are enough, sometimes it takes seven.",
             "Ohno’s own example. Why did the machine stop? A fuse blew because of an overload. Why the overload? The bearing (the ring of balls that lets the shaft turn) was not lubricated enough. Why? The lubrication pump was not pumping enough. Why? Its shaft was worn and rattling. Why? There was no strainer, a sieve, so metal scrap got into the pump.\n\nThe countermeasure is a strainer. A new fuse, or even a new pump, would only have treated a symptom: what you see, not what causes it.",
           ],
           why: [
@@ -54,15 +54,15 @@ export default {
           id: "rules",
           title: "Three rules for honest whys",
           teach: [
-            "Three rules keep a 5 whys honest. Start from a sharp problem statement: what, where, how many, since when (for example: “40 stops per shift on machine 3, since Monday”). Answer every why with something you checked on the floor, not with a guess.\n\nAnd stay with the process, not the person. “The operator forgot” moves the question on: why did the process let him forget, and why did nothing catch it?",
+            "Three rules keep a 5 whys honest. Start from a sharp problem statement: what, where, how many, since when (for example: “40 stops per shift on machine 3, since Monday”). Answer every why with something you checked on the floor, not with a guess.\n\nAnd stay with the process, not the person. “The operator forgot” moves the question on: why did the process let it happen, and why did nothing catch it?",
           ],
           why: [
             "A vague problem or a guessed answer sends the chain off in any direction. Blaming a person ends the chain too soon, while asking what the process allowed keeps it going.",
           ],
           simpler: [
-            "Think of the family doctor. They ask where it hurts and since when, check it themselves with eyes and hands, and look at what happened around the patient instead of blaming the patient.",
+            "Think of a garage mechanic. They ask when the rattle started and at what speed, drive the car themselves to hear it, and look at what happened to the car instead of blaming the driver.",
           ],
-          ask: ["r4"],
+          ask: ["r5"],
         },
         {
           id: "practice",
@@ -80,7 +80,7 @@ export default {
           simpler: [
             "Think of a dead-end street. You drive in with confidence, but at the end there is nowhere to go. A good final answer is a street with a junction: you can still turn and do something.",
           ],
-          ask: ["r5"],
+          ask: ["r4"],
         },
       ],
       said: "What engineers say: “Don’t give me ‘the sensor was dirty’. Why was it dirty, and why didn’t anyone notice?”",
@@ -266,7 +266,7 @@ export default {
             "Notes that name people give the team nobody to fix, while a condition can be changed. A wall full of notes without a test only feels like progress.",
           ],
           simpler: [
-            "Think of the noticeboard at the supermarket entrance, covered in cards. Plenty is on display, but nobody follows up on any of it. A board is only worth something when someone acts on the notes.",
+            "Think of a shopping list on the fridge door that fills up all week but never goes to the shop. Writing items down fixes nothing; the list is only worth something when someone takes it and acts.",
           ],
           ask: ["r3"],
         },
@@ -276,10 +276,10 @@ export default {
         {
           q: "A team finishes a fishbone with a long list of candidate causes and little time. What is the best next step?",
           options: [
-            "Test the candidates in the order they were written down",
-            "Vote on the three most likely and test those",
+            "Test the candidates one by one in the order they were written down",
+            "Vote on the three most likely candidates and test those first",
             "Use facts on where and when the problem occurs to see which candidates fit",
-            "Let the most senior engineer pick the ones to test",
+            "Let the most senior engineer pick which candidates to test",
           ],
           answer: "Use facts on where and when the problem occurs to see which candidates fit",
           why: "The diagram only lists possibilities. Facts about where and when the problem occurs remove the candidates that do not fit, so you do not test them all.",
@@ -309,7 +309,7 @@ export default {
         {
           q: "The “man” bone fills up with names of operators. What do you do?",
           options: [
-            "Remove the bone, as people are never a cause",
+            "Remove the bone and focus on the machine and method bones",
             "Rewrite each note as a condition, such as training or method",
             "Let the team leader speak to each operator after the session",
             "Vote on which operator is the most likely cause",
@@ -496,7 +496,7 @@ export default {
           q: "Defects are spread evenly over all machines, shifts and cavities. Where do you look first?",
           options: [
             "Something common to all: material, design or method",
-            "The newest operator on the line and how he was trained",
+            "The newest operator on the line and how they were trained",
             "The machine with the most running hours since its overhaul",
             "The night shift, because it has the least supervision",
           ],
@@ -605,7 +605,7 @@ export default {
             "Switching the cause on and off shows that the defect follows it, and not something else that changed at the same time. A defect that merely stops after a fix could have stopped for any reason.",
           ],
           simpler: [
-            "Think of a light switch. If you flip the switch and the lamp follows every time, you know the switch controls the lamp. If the lamp simply goes out by itself, you can only guess.",
+            "Think of a light switch. If you flip the switch and the lamp follows every time, you know the switch controls the lamp. If the lamp goes out while you did nothing, you cannot tell why.",
           ],
           ask: ["r1"],
         },
@@ -627,7 +627,7 @@ export default {
           id: "escape",
           title: "The escape point",
           teach: [
-            "The escape point is the place in the process, closest to the root cause, where the defect should have been caught and was not.\n\nFix that too: why did the check miss it? Was the gauge not precise enough, the check too infrequent, the sample too small? A good 8D closes both the cause and the escape.",
+            "The escape point is the place in the process, closest to the root cause, where the defect should have been caught and was not.\n\nFix that too: why did the check miss it? Was the gauge not precise enough, the check too infrequent, the sample too small? A good 8D, the standard problem-solving report in automotive, closes both the cause and the escape.",
           ],
           why: [
             "A defect that reached the customer means a check failed. The check closest to the cause should have caught it, so repairing that check stops the next unknown problem travelling as far.",
@@ -647,7 +647,7 @@ export default {
             "The same weakness often hides wherever the same machine, design or supplier is used. Updating the documents makes the fix part of how everybody works, instead of knowledge in a single team.",
           ],
           simpler: [
-            "Think of a pipe that bursts in a flat in an apartment block. The building manager repairs it, then checks the same type of pipe in all the other flats, because they were laid the same way.",
+            "Think of a water pipe that bursts at the neighbours’ in an apartment block. The building manager repairs it, then checks the same type of pipe in all the other flats, because they were laid the same way.",
           ],
           ask: ["r2", "r4"],
         },
@@ -818,7 +818,7 @@ export default {
           title: "Observing and bringing back facts",
           teach: [
             "How to observe. Stand still at one spot and watch at least ten cycles: patterns only show when you see many in a row. The story goes that Ohno made new engineers stand in a chalk circle on the floor for hours, the Ohno circle, until they saw the waste.\n\nAsk open questions: “Can you show me where you first notice it?” or “What happens when the material is late?” Avoid “why didn’t you...”: it sounds like blame and closes people down.",
-            "Bring back facts, not impressions: a sketch of the line, counts, cycle times, photos of the part, and what the operator said, in his words. Keep apart what you saw and what you were told.\n\nThe goal is to find where in the process the problem first appears. That place is called the point of cause, and it is where every root-cause analysis should start.",
+            "Bring back facts, not impressions: a sketch of the line, counts, cycle times, photos of the part, and what the operator said, in their words. Keep apart what you saw and what you were told.\n\nThe goal is to find where in the process the problem first appears. That place is called the point of cause, and it is where every root-cause analysis should start.",
           ],
           why: [
             "A single cycle shows what happened once. Watching many in a row reveals what repeats and what varies, which is where the cause shows. Open questions let people share what they know instead of defending themselves.",
@@ -879,12 +879,12 @@ export default {
             "“Who was working on this machine last night?”",
           ],
           answer: "“Can you show me where you first notice it?”",
-          why: "An open question about the process invites him to show what he knows; the others sound like blame.",
+          why: "An open question about the process invites people to show what they know; the others sound like blame.",
         },
         {
           q: "Why stand still at one spot and watch many cycles?",
           options: [
-            "It lets the operator see you watch the cycles to check his work",
+            "It lets the operator see you watch the cycles to check their work",
             "It is a fixed rule in most plant safety procedures for visitors",
             "It saves time compared with walking up and down the line",
             "Patterns between cycles only show when you watch many in a row",
@@ -981,7 +981,7 @@ export default {
           id: "tbp",
           title: "Toyota Business Practices",
           teach: [
-            "Big problems like “scrap is too high” are too vague to find a cause. Toyota’s own eight-step method, Toyota Business Practices (TBP), described by Jeffrey Liker and Gary Convis in The Toyota Way to Lean Leadership (2011), spends three steps before any root cause: clarify the problem, break it down, set a target.\n\nThe last five: analyse the root cause, develop countermeasures, see them through, evaluate the results and the process, and standardise what worked.",
+            "Big problems like “scrap is too high” are too vague to find a cause. Toyota’s own eight-step method, Toyota Business Practices (TBP), spends three steps before any root cause: clarify the problem, break it down, set a target.\n\nThe last five: analyse the root cause, develop countermeasures, see them through, evaluate the results and the process, and standardise what worked.",
           ],
           why: [
             "Without a specific problem, every team member holds a different picture of it. The first three steps make the problem small and clear enough that a cause can be found.",
@@ -1026,7 +1026,7 @@ export default {
           id: "practice",
           title: "Straight to the fishbone",
           teach: [
-            "What you see in practice: a team that jumps from “scrap 4.8%” straight to a fishbone, and ends with sixty notes. Or data that can’t be split, because scrap is booked per shift, not per machine or defect.\n\nExperts argue about splitting by count or by cost: a cheap defect may be frequent, an expensive one rare. Most start with count and check the cost before choosing. A sharp question: “Which piece of the 4.8% are we working on, and where exactly does it happen?”",
+            "What you see in practice: a team that jumps from “scrap 4.8%” straight to a fishbone, a diagram of possible causes, and ends with sixty notes. Or data that can’t be split, because scrap is booked per shift, not per machine or defect.\n\nExperts argue about splitting by count or by cost: a cheap defect may be frequent, an expensive one rare. Most start with count and check the cost before choosing. A sharp question: “Which piece of the 4.8% are we working on, and where exactly does it happen?”",
           ],
           example: {
             kind: "worked",
@@ -1080,7 +1080,7 @@ export default {
           q: "Why break a big problem down before looking for causes?",
           options: [
             "Each small problem has few causes you can test",
-            "Management wants a separate chart for every department",
+            "Management wants a separate chart per department",
             "A big problem is usually caused by one single machine",
             "It spreads the work evenly over the improvement teams",
           ],
@@ -1199,7 +1199,7 @@ export default {
           id: "gauge",
           title: "Trust the measurement first",
           teach: [
-            "Trust the measurement first. A gauge R&R study (repeatability and reproducibility) has several people measure the same parts several times, and shows how much of the tolerance (the allowed range) the measurement error eats up. Common guidance (AIAG, the US automotive standards body): under 10% is good, 10–30% may be acceptable, over 30% is not.\n\nThe question that exposes a weak analysis: “What was the normal variation before, and how good is the gauge?”",
+            "Trust the measurement first. A gauge R&R study (repeatability and reproducibility) has several people measure the same parts several times, and shows how much of the tolerance (the allowed range) the measurement error eats up. Common guidance (AIAG, the automotive industry group): under 10% is good, 10–30% may be acceptable, over 30% is not.\n\nThe question that exposes a weak analysis: “What was the normal variation before, and how good is the gauge?”",
           ],
           why: [
             "If the gauge itself scatters a lot, its readings blur the difference between good and bad parts. Every conclusion built on those readings then rests on blur.",
@@ -1429,9 +1429,9 @@ export default {
         {
           q: "A team plans a full factorial at two levels and then wants to add one more factor. What happens to the number of runs?",
           options: [
-            "It goes up by one run, for the new factor",
-            "It stays the same, because the runs are shared",
-            "It grows by half, since half the runs repeat",
+            "It goes up by one run, for the new factor in the plan",
+            "It stays the same, because the existing runs are shared",
+            "It grows by half, since half the runs are repeated",
             "It doubles, as the new factor meets every combination",
           ],
           answer: "It doubles, as the new factor meets every combination",
@@ -1441,7 +1441,7 @@ export default {
           q: "In a 2×2 test the pull strength is measured for every combination of A and B. How do you find the main effect of A?",
           options: [
             "Average the runs at high A, then subtract the average of the runs at low A",
-            "Take the best run and subtract the worst run",
+            "Take the best run and subtract the worst run of the test",
             "Average the four runs and compare that average with the target",
             "Compare the two runs at low B and ignore the runs at high B",
           ],
@@ -1451,10 +1451,10 @@ export default {
         {
           q: "A higher temperature helps at low pressure but hurts at high pressure. What kind of effect between the two factors is this?",
           options: [
-            "Two large main effects that you can simply add up",
+            "Two large main effects that you can simply add up for any setting",
             "Confounding: the two factors were changed at the same time by mistake",
             "An interaction: the effect of one factor depends on the level of the other",
-            "Noise: the factors offset one another in the runs",
+            "Noise: the factors cancel one another out in the repeated runs",
           ],
           answer: "An interaction: the effect of one factor depends on the level of the other",
           why: "On an interaction plot, the lines for the two levels of the other factor are not parallel.",
@@ -1464,7 +1464,7 @@ export default {
           options: [
             "To save time on the changeovers between the runs",
             "So that drift over time does not look like a factor effect",
-            "Because the statistics software requires it",
+            "Because the statistics software needs a random order to run",
             "To cut the number of runs without losing information",
           ],
           answer: "So that drift over time does not look like a factor effect",
@@ -1604,7 +1604,7 @@ export default {
           id: "practice",
           title: "Practice: Plan, Do, Do, Do",
           teach: [
-            "What you see in practice: Plan, Do, Do, Do. A change is made, the next fire comes, and nobody checks. Or Check happens, but against no prediction, so every result looks like success.\n\nExperts argue about cycle size: a large A3 cycle over months, or many small experiments a week, as in Toyota Kata (Mike Rother, 2009). Most plants need both. A sharp question: “What did you expect to happen, and what actually happened?”",
+            "What you see in practice: Plan, Do, Do, Do. A change is made, the next fire comes, and nobody checks. Or Check happens, but against no prediction, so every result looks like success.\n\nExperts argue about cycle size: a large A3 cycle over months, or many small experiments a week, as in Toyota Kata (Mike Rother, 2009), a routine built on small experiments. Most plants need both. A sharp question: “What did you expect to happen, and what actually happened?”",
           ],
           example: {
             kind: "worked",
@@ -1624,10 +1624,10 @@ export default {
         {
           q: "A team can run one big trial every two weeks, or small trials of a day each, several a week. What is the main benefit of the small trials?",
           options: [
-            "They need no prediction, since they are so small",
+            "They need no written prediction, since they are so small",
             "More turns of the cycle in the same weeks, each cheap to undo",
-            "They give more precise answers than one big trial",
-            "They need no check, since the effect is obvious",
+            "They give more precise answers than one big trial would",
+            "They need no check afterwards, since the effect is obvious",
           ],
           answer: "More turns of the cycle in the same weeks, each cheap to undo",
           why: "Small trials are cheap to undo and quick to read, so the team learns from many more cycles in the same time.",
@@ -1666,21 +1666,21 @@ export default {
           why: "Deming felt “check” suggests inspection; the point is to learn from the gap between prediction and result.",
         },
         {
-          q: "A trial matched its prediction. Which of these belong in the Act step? Select all that apply.",
+          q: "A trial missed its prediction. Which of these belong in the Act step? Select all that apply.",
           kind: "all",
           options: [
-            "File the result and call the improvement finished",
-            "Standardise it as the new way of working",
-            "Go back to Plan with what you learned",
-            "Share it with similar lines",
-            "Start the next cycle on the next problem",
+            "Standardise the change anyway, so the effort is not wasted",
+            "Go back to Plan with what you now know",
+            "File it as a failure and drop the problem",
+            "Adjust the countermeasure and go round again",
+            "Treat the miss as information about your picture of the cause",
           ],
           answers: [
-            "Standardise it as the new way of working",
-            "Share it with similar lines",
-            "Start the next cycle on the next problem",
+            "Go back to Plan with what you now know",
+            "Adjust the countermeasure and go round again",
+            "Treat the miss as information about your picture of the cause",
           ],
-          why: "When the prediction held, Act is: make it the standard, share it with similar lines and begin the next turn. Going back to Plan is for a trial that did not work.",
+          why: "When the prediction missed, Act is: go back to Plan with an adjusted countermeasure and learn from the gap. Standardising a change that did not work, or dropping the problem, ends the learning.",
         },
         {
           q: "Match each situation to the PDCA mistake it shows.",
@@ -1749,7 +1749,7 @@ export default {
           title: "The sheet and the left side",
           teach: [
             "An A3 report is Toyota’s way of telling a problem-solving story on one sheet of A3 paper (297 by 420 mm). John Shook describes it in Managing to Learn (Lean Enterprise Institute, 2008).\n\nThe left side holds background, current condition, target and analysis: understanding the problem, the heart of Plan in PDCA. The right side holds countermeasures and the plan (the rest of Plan), and the follow-up, where Check and Act happen. There is no official layout; the logic matters, not the template.",
-            "The left side. Background: why this problem matters to the business. Current condition: how the process works now, as a sketch or chart from the floor, with numbers and the point of cause. The target: what, how much, by when, written as a result, not as an action.\n\nAnalysis: the root cause, shown with the simplest tool that makes cause and effect clear, often a 5 whys or a fishbone.",
+            "The left side. Background: why this problem matters to the business. Current condition: how the process works now, as a sketch or chart from the floor, with numbers and the point of cause, where the problem first occurs. The target: what, how much, by when, written as a result, not as an action.\n\nAnalysis: the root cause, shown with the simplest tool that makes cause and effect clear, often a 5 whys or a fishbone.",
           ],
           why: [
             "Putting the whole story on one sheet forces the writer to see how the parts connect. Understanding on the left and action on the right follows the Plan-Do-Check-Act cycle.",
@@ -1779,7 +1779,7 @@ export default {
           id: "owner",
           title: "The owner and nemawashi",
           teach: [
-            "One page forces choices: a chart instead of a paragraph, the three facts that matter instead of all twenty. Each box should be readable in seconds.\n\nThe A3 owner, the one person responsible for the problem, writes it, often in pencil, because it changes as he learns. He talks it through with everyone affected before any decision: nemawashi, Japanese for preparing the ground.",
+            "One page forces choices: a chart instead of a paragraph, the three facts that matter instead of all twenty. Each box should be readable in seconds.\n\nThe A3 owner, the one person responsible for the problem, writes it, often in pencil, because it changes as they learn. They talk it through with everyone affected before any decision: nemawashi, Japanese for preparing the ground.",
           ],
           why: [
             "One page leaves no room for padding, so the writer has to decide which facts matter. Talking it through before deciding means those affected helped shape it and will back it.",
@@ -1813,10 +1813,10 @@ export default {
         {
           q: "A team has filled in the right side of its A3. What does the follow-up box hold?",
           options: [
-            "The list of earlier countermeasures from this team",
+            "The list of earlier countermeasures this team has tried on the line",
             "How the result will be checked against the prediction, and what comes next",
-            "The names of the people who signed the A3",
-            "The costs spent on the analysis so far",
+            "The names of the people who reviewed and signed the A3 sheet",
+            "The costs spent on the analysis and the data collection so far",
           ],
           answer: "How the result will be checked against the prediction, and what comes next",
           why: "Follow-up says how the result will be checked against the prediction and what happens next, such as standardising and sharing.",
@@ -1884,7 +1884,7 @@ export default {
         },
       ],
       situation: {
-        scene: "You’re at a plant making electric motors. A process engineer shows you his A3 on winding faults. The current condition is a paragraph of text, the analysis box says “see fishbone (attached)”, and there are seven countermeasures, none linked to a cause.",
+        scene: "You’re at a plant making electric motors. A process engineer shows you their A3 on winding faults. The current condition is a paragraph of text, the analysis box says “see fishbone (attached)”, and there are seven countermeasures, none linked to a cause.",
         ask: "What feedback do you give?",
         model: "Good that it’s on one page. Can you show the current condition as a chart or sketch from the floor, with numbers: how many faults, where, since when? Which candidate on the fishbone did the facts confirm? Put that root cause in the analysis box. Then link each countermeasure to it; the ones that don’t address a confirmed cause can wait. Which one would you try first, and what do you expect?",
         rubric: [
@@ -1976,7 +1976,7 @@ export default {
             "A cause removed in one place but left in the documents returns with the next shift change or new machine. Updating the FMEA and control plan makes the fix stick.",
           ],
           simpler: [
-            "Think of repairing a footpath after a flood. Fixing the washed-out spot alone leaves the weak ditch upstream untouched. It only lasts when you also strengthen all similar ditches and note it in the maintenance book.",
+            "Think of a bicycle tyre that keeps going flat. Patching the hole holds for a while. It only stays fixed when you find the thorn still stuck in the tyre, pull it out and write down where it came from.",
           ],
           ask: ["r5"],
         },
@@ -1984,7 +1984,7 @@ export default {
           id: "practice",
           title: "In practice: fast or true",
           teach: [
-            "What you see in practice: a D3 within a day, then weeks of silence, and a D4 that says “operator error” or “training”. Customers typically want D4 and D5 within about ten working days and closure within a few months; a quick report gets accepted more easily than a true one.\n\nExperts argue about who writes the 8D: the quality department alone writes fast and learns little; a team with the operator and the setter (who sets up the machine) takes longer but finds the cause.",
+            "What you see in practice: a D3 within a day, then weeks of silence, and a D4 that says “operator error” or “training”. Customers often set a deadline for D4 and D5, such as ten working days; a quick report gets accepted more easily than a true one.\n\nExperts argue about who writes the 8D: the quality department alone writes fast and learns little; a team with the operator and the setter (who sets up the machine) takes longer but finds the cause.",
           ],
           example: {
             kind: "faded",
@@ -2028,7 +2028,7 @@ export default {
         {
           q: "A draft 8D names “operator error” as the root cause. What is the strongest follow-up question?",
           options: [
-            "Which operator was it, and how long has he worked here?",
+            "Which operator was it, and how long have they worked here?",
             "Has the operator been retrained and signed the instruction?",
             "Has the operator received a warning before for the same mistake?",
             "Why did the process allow it, and why was it not caught?",
@@ -2037,7 +2037,7 @@ export default {
           why: "Human error is a symptom; the cause is the process design that made the error possible and invisible.",
         },
         {
-          q: "After his complaint the customer demands that you keep sorting. Why is a 100% sort not a permanent corrective action?",
+          q: "After the complaint the customer demands that you keep sorting. Why is a 100% sort not a permanent corrective action?",
           options: [
             "Customers in automotive do not accept sorting as a measure",
             "It misses some defects and leaves the cause in place",
@@ -2154,7 +2154,7 @@ export default {
             "Each box has its own job, so each box has its own question. Reviewing box by box finds the place where the story first breaks, instead of arguing about the whole page.",
           ],
           simpler: [
-            "Think of a swimming lesson. The pool attendant could carry you across the pool, but you would learn nothing. Standing at the edge and asking you to try again, they make you find the stroke yourself.",
+            "Think of learning to cook with a grandparent. They could stir the pot for you, but you would learn nothing. By asking what you taste and what the sauce needs, they let you find it yourself.",
             "Think of a pilot’s checklist before take-off. Each item is checked on its own: fuel, flaps, instruments. A fault is found at the item where it sits, not by looking at the aircraft in general.",
           ],
           ask: ["r0"],
@@ -2195,9 +2195,9 @@ export default {
           ],
           example: {
             kind: "faded",
-            text: "A plastics plant. A team leader brings you his first A3, on splay marks, silver streaks on moulded parts caused by moisture in the plastic.\n\nProblem: “We need a new dryer.” Current condition: “Material is often wet.” Target: “New dryer installed by Q3.” Analysis: empty. Countermeasure: buy a dryer for 40,000 euros, retrain the operators, change the material supplier, add a moisture check at goods-in. He wants your support for the investment request tomorrow.",
+            text: "A plastics plant. A team leader brings you their first A3, on splay marks, silver streaks on moulded parts caused by moisture in the plastic.\n\nProblem: “We need a new dryer.” Current condition: “Material is often wet.” Target: “New dryer installed by Q3.” Analysis: empty. Countermeasure: buy a dryer for 40,000 euros, retrain the operators, change the material supplier, add a moisture check at goods-in. They want your support for the investment request tomorrow.",
             ask: "How do you review it?",
-            reveal: "Start with what’s good: a real problem, on one page, and he came to you before the meeting. Then ask, box by box.\n\nThe problem names a solution: what do we actually see? Splay on how many parts, which machines, since when? “Often wet”: measured how, how wet, against what limit? The target is an action: what result, by when, such as splay under 0.5%?\n\nThe analysis is missing, so ask him to go and see: is the existing dryer reaching its temperature and dew point (how dry its air is)? Is the material dried long enough at high output? Four countermeasures at once would hide which one worked.\n\nAdvise him to postpone the investment request by two weeks, collect the facts and come back. Don’t write any box for him.",
+            reveal: "Start with what’s good: a real problem, on one page, and they came to you before the meeting. Then ask, box by box.\n\nThe problem names a solution: what do we actually see? Splay on how many parts, which machines, since when? “Often wet”: measured how, how wet, against what limit? The target is an action: what result, by when, such as splay under 0.5%?\n\nThe analysis is missing, so ask them to go and see: is the existing dryer reaching its temperature and dew point (how dry its air is)? Is the material dried long enough at high output? Four countermeasures at once would hide which one worked.\n\nAdvise them to postpone the investment request by two weeks, collect the facts and come back. Don’t write any box for them.",
           },
           why: [
             "A neat A3 can hide thin thinking, and a neat review can hide the same. Keeping the pen in the owner’s hand and asking two questions keeps the learning with the person who has to act.",
@@ -2208,7 +2208,7 @@ export default {
           ask: ["r4", "r5"],
         },
       ],
-      said: "What engineers say: “I sent my A3 back to him three times. The fourth version was better than anything I could have written.”",
+      said: "What engineers say: “I sent the A3 back three times. The fourth version was better than anything I could have written.”",
       recall: [
         {
           q: "A reviewer goes through an A3 box by box. Which question belongs to the current-condition box?",
@@ -2244,7 +2244,7 @@ export default {
           why: "Shotgun countermeasures mix their effects; you can’t learn which one worked or keep only that one.",
         },
         {
-          q: "A department head and his team pass an A3 target back and forth, each adding what they know, until it fits both. What is that way of working called?",
+          q: "A department head and the team pass an A3 target back and forth, each adding what they know, until it fits both. What is that way of working called?",
           options: [
             "Catchball: passing a proposal between levels until both agree",
             "Nemawashi: informing everyone one by one beforehand, before the A3 goes to the meeting",
@@ -2286,11 +2286,11 @@ export default {
         },
       ],
       situation: {
-        scene: "You’re at a plant making car seats, coaching the production manager while he mentors his team leaders’ A3s. In the review, he takes the pen and rewrites the team leader’s analysis box: “No, the cause is the foam supplier, write that.”",
+        scene: "You’re at a plant making car seats, coaching the production manager, who is mentoring the team leaders’ A3s. In the review, the manager takes the pen and rewrites the team leader’s analysis box: “No, the cause is the foam supplier, write that.”",
         ask: "What do you say to the production manager afterwards, in private?",
         model: "You may well be right about the foam. But when you wrote it, she stopped thinking: it’s your cause now, not hers, and she can’t defend it to purchasing. What if next time you ask “how would you check whether it’s the supplier?” and let her go and look? It takes a few days longer, and next time she’ll find it herself. Shall we agree on two questions you’ll ask in the next review?",
         rubric: [
-          "Gives the feedback in private and acknowledges he may be right",
+          "Gives the feedback in private and acknowledges the manager may be right",
           "Explains that taking the pen moves ownership away from the A3 owner",
           "Suggests concrete questions to ask instead",
         ],
@@ -2493,7 +2493,7 @@ export default {
       ],
       situation: {
         scene: "You’re at a plant making garden tools. The plant manager says: “We did eight kaizen events last year, and I can’t see much of them now. This year I want twelve.”",
-        ask: "What do you ask him?",
+        ask: "What do you ask the plant manager?",
         model: "What happened to the 30-day lists of last year’s events: who owned them, and who checked? Which gains held, and which slipped back? Before adding events, I’d look at what happens between them: do teams have a daily way to solve small problems, and does someone respond when an operator signals one? Maybe fewer events with real follow-up, plus daily kaizen in the areas you already improved.",
         rubric: [
           "Asks what happened to the follow-up of past events",
@@ -2788,7 +2788,7 @@ export default {
           id: "expert",
           title: "The expert who already knows",
           teach: [
-            "The expert who “already knows” is often right, and you need him on board. But an early answer from a senior person causes anchoring: the group stops looking beyond it.\n\nWrite his idea up as the first theory, thank him, then ask: “What would rule this out?” and “Does it explain why line 1 is fine?” You don’t fight on technical ground; you hold everyone to the same standard of evidence.",
+            "The expert who “already knows” is often right, and you need them on board. But an early answer from a senior person causes anchoring: the group stops looking beyond it.\n\nWrite their idea up as the first theory, thank them, then ask: “What would rule this out?” and “Does it explain why line 1 is fine?” You don’t fight on technical ground; you hold everyone to the same standard of evidence.",
           ],
           why: [
             "A senior voice anchors the group, so alternatives stop coming. Writing the idea down as a first theory honours the expert, while a test question applies the same standard of evidence to everyone.",
@@ -2808,9 +2808,9 @@ export default {
             "Admitting you do not understand lets the real explanation come out and shows others it is safe to ask. Ending with a test, an owner and a date turns talk into work that someone will do.",
           ],
           simpler: [
-            "Think of a project meeting that ends with the action list on the screen: who does what, by which day. Without that list people nod, leave, and nothing happens.",
+            "Think of planning a street party. The evening ends with it agreed out loud and written on the door who brings the tables and who brings the drinks, and on which day. Without that, everyone nods, goes home and nothing arrives.",
           ],
-          ask: ["r3"],
+          ask: ["r3", "r6"],
         },
         {
           id: "practice",
@@ -2822,7 +2822,7 @@ export default {
             kind: "faded",
             text: "You facilitate a session on repeated bearing failures on a cooling-water pump, six failures in four months. A bearing is the ring of steel balls or rollers that lets the shaft turn. Present: maintenance lead, two technicians, process engineer, purchasing and an operator.\n\nTen minutes in, the maintenance lead says: “It’s the cheap bearings purchasing switched to. I’ve seen this a hundred times.” Purchasing goes red, the technicians fall silent.",
             ask: "What would you do next?",
-            reveal: "Write “bearing brand changed” on the theories column and thank him: it is a serious candidate. Then turn it into a test: when did the brand change, and do the failure dates follow it? Are the same bearings running on other pumps without problems?\n\nAsk the technicians what they saw on the failed bearings: wear pattern, discolouration, lubrication. Ask the operator what changed in how the pump runs.\n\nCollect other theories, such as alignment (whether pump and motor shafts line up), lubrication interval and running off its design point (the flow it was built for), and give each a test, an owner and a date, including a failure analysis of the next bearing.",
+            reveal: "Write “bearing brand changed” on the theories column and thank them: it is a serious candidate. Then turn it into a test: when did the brand change, and do the failure dates follow it? Are the same bearings running on other pumps without problems?\n\nAsk the technicians what they saw on the failed bearings: wear pattern, discolouration, lubrication. Ask the operator what changed in how the pump runs.\n\nCollect other theories, such as alignment (whether pump and motor shafts line up), lubrication interval and running off its design point (the flow it was built for), and give each a test, an owner and a date, including a failure analysis of the next bearing.",
           },
           why: [
             "Blame makes the people with the facts go quiet, and a stuck room needs those facts most. Questions that ask what was seen turn attention from who to what.",
@@ -2830,7 +2830,7 @@ export default {
           simpler: [
             "Think of a family dinner after the vase breaks. Asking who did it makes everyone fall silent, while asking what happened lets people tell what they saw.",
           ],
-          ask: ["r5", "r6"],
+          ask: ["r5"],
         },
       ],
       said: "What engineers say: “I know what it is, we don’t need a whole session.” Your reply: “Great, then let’s write down what would prove it.”",
@@ -2847,15 +2847,15 @@ export default {
           why: "Separating facts from theories stops opinions being treated as evidence.",
         },
         {
-          q: "A senior engineer says he already knows the cause. What is the best response?",
+          q: "A senior engineer says they already know the cause. What is the best response?",
           options: [
-            "Ask him to leave the room so the others can speak freely",
+            "Ask them to leave the room so the others can speak freely",
             "Record it as a theory and ask what would rule it out",
-            "Accept his theory as the cause and plan the actions straight away",
-            "Challenge his technical reasoning directly, point by point",
+            "Accept their theory as the cause and plan the actions straight away",
+            "Challenge their technical reasoning directly, point by point",
           ],
           answer: "Record it as a theory and ask what would rule it out",
-          why: "You keep the expert engaged and hold his idea to the same standard as the rest.",
+          why: "You keep the expert engaged and hold their idea to the same standard as the rest.",
         },
         {
           q: "An engineer names a cause without evidence. Why do you then ask: “what would we see if that were true?”",
@@ -2925,7 +2925,7 @@ export default {
       situation: {
         scene: "You’re at a client’s plant, leading a root-cause session on surface scratches on painted panels. The paint-shop engineer keeps using terms you don’t know and says the cause is “obviously the conveyor hooks”, the hooks the panels hang from on their way through the paint line. The operators say nothing.",
         ask: "What do you do?",
-        model: "I ask the engineer to explain the hook theory as he would to a new operator, and I repeat it back. Then I put it up as the first theory and ask what we would see if it were true: scratches in the same place on every panel, on all colours? I ask the operators directly where they first see the scratches. Before we close, each theory gets a check, an owner and a date.",
+        model: "I ask the engineer to explain the hook theory as they would to a new operator, and I repeat it back. Then I put it up as the first theory and ask what we would see if it were true: scratches in the same place on every panel, on all colours? I ask the operators directly where they first see the scratches. Before we close, each theory gets a check, an owner and a date.",
         rubric: [
           "Asks the expert to explain in plain words and repeats it back",
           "Turns the expert’s claim into a testable theory",

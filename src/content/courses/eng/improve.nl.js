@@ -7,7 +7,7 @@ export default {
       title: "5 keer waarom: voorbij het symptoom",
       pre: [
         {
-          q: "Een machine valt stil omdat er een zekering is doorgeslagen. De monteur zet een nieuwe zekering en de machine draait weer. Wat heeft hij opgelost?",
+          q: "Een machine valt stil omdat er een zekering is doorgeslagen. De monteur zet een nieuwe zekering en de machine draait weer. Wat heeft de monteur opgelost?",
           options: [
             "Het symptoom; wat de zekering liet doorslaan, is er nog",
             "De grondoorzaak, want de machine draait weer",
@@ -23,7 +23,7 @@ export default {
           id: "chain",
           title: "5 keer waarom en Ohno’s keten",
           teach: [
-            "5 keer waarom (5 whys) is het eenvoudigste oorzaakgereedschap in Lean (de verbeteraanpak die uit het productiesysteem van Toyota komt). Je begint bij het probleem en vraagt bij elk antwoord opnieuw “waarom?”, tot je bij een oorzaak komt waar je iets mee kunt.\n\nTaiichi Ohno, de architect van het Toyota-productiesysteem, beschrijft het in zijn boek Toyota Production System (Japans 1978, Engels 1988). Vijf is een vuistregel, geen wet: soms zijn drie keer genoeg, soms zijn het er zeven.",
+            "5 keer waarom (5 whys) is het eenvoudigste oorzaakgereedschap in Lean (de verbeteraanpak die uit het productiesysteem van Toyota komt). Je begint bij het probleem en vraagt bij elk antwoord opnieuw “waarom?”, tot je bij een oorzaak komt waar je iets mee kunt.\n\nTaiichi Ohno, de architect van het Toyota-productiesysteem, beschrijft het in zijn boek Toyota Production System (Engels 1988). Vijf is een vuistregel, geen wet: soms zijn drie keer genoeg, soms zijn het er zeven.",
             "Ohno’s eigen voorbeeld. Waarom viel de machine stil? Een zekering sloeg door door overbelasting. Waarom overbelast? Het lager (de ring met kogels waarin de as draait) kreeg te weinig smering. Waarom? De smeerpomp pompte te weinig. Waarom? Zijn as was versleten en rammelde. Waarom? Er zat geen zeef (strainer) in, dus kwam er metaalgruis in de pomp.\n\nDe tegenmaatregel is een zeef. Een nieuwe zekering, of zelfs een nieuwe pomp, had alleen een symptoom behandeld: wat je ziet, niet wat het veroorzaakt.",
           ],
           why: [
@@ -54,15 +54,15 @@ export default {
           id: "rules",
           title: "Drie regels voor eerlijke waaroms",
           teach: [
-            "Drie regels houden een 5 keer waarom eerlijk. Begin bij een scherpe probleemstelling (problem statement): wat, waar, hoeveel, sinds wanneer (bijvoorbeeld: “40 stops per dienst op machine 3, sinds maandag”). Beantwoord elke waarom met iets wat je op de vloer hebt gecheckt, niet met een gok.\n\nEn blijf bij het proces, niet bij de persoon. “De operator vergat het” schuift de vraag door: waarom liet het proces hem vergeten, en waarom ving niets het op?",
+            "Drie regels houden een 5 keer waarom eerlijk. Begin bij een scherpe probleemstelling (problem statement): wat, waar, hoeveel, sinds wanneer (bijvoorbeeld: “40 stops per dienst op machine 3, sinds maandag”). Beantwoord elke waarom met iets wat je op de vloer hebt gecheckt, niet met een gok.\n\nEn blijf bij het proces, niet bij de persoon. “De operator vergat het” schuift de vraag door: waarom liet het proces dat gebeuren, en waarom ving niets het op?",
           ],
           why: [
             "Een vaag probleem of een gegokt antwoord stuurt de keten alle kanten op. Een persoon de schuld geven stopt de keten te vroeg, terwijl vragen wat het proces toeliet de keten op gang houdt.",
           ],
           simpler: [
-            "Denk aan de huisarts. Die vraagt waar het pijn doet en sinds wanneer, voelt en kijkt zelf na, en zoekt naar wat er rond de patiënt gebeurde in plaats van de patiënt de schuld te geven.",
+            "Denk aan de automonteur. Die vraagt wanneer het gerammel begon en bij welke snelheid, rijdt zelf mee om het te horen, en kijkt naar wat er met de auto gebeurde in plaats van de bestuurder de schuld te geven.",
           ],
-          ask: ["r4"],
+          ask: ["r5"],
         },
         {
           id: "practice",
@@ -80,7 +80,7 @@ export default {
           simpler: [
             "Denk aan de doodlopende straat. Je rijdt vol vertrouwen in, maar aan het eind kun je nergens meer heen. Bij de straat met kruisingen kun je nog afslaan en iets doen. Zo werkt het ook met slotantwoorden.",
           ],
-          ask: ["r5"],
+          ask: ["r4"],
         },
       ],
       said: "Wat engineers zeggen: “Kom niet met ‘de sensor was vuil’. Waarom was hij vuil, en waarom zag niemand het?”",
@@ -266,7 +266,7 @@ export default {
             "Notities met namen geven het team niets om te herstellen, terwijl een omstandigheid wel te veranderen is. Een muur vol notities zonder test voelt alleen als vooruitgang.",
           ],
           simpler: [
-            "Denk aan het prikbord bij de ingang van de supermarkt, vol kaartjes. Er hangt van alles, maar niemand doet er iets mee. Het bord is pas iets waard als iemand de kaartjes oppakt.",
+            "Denk aan het boodschappenlijstje op de koelkast dat de hele week volstaat maar nooit mee de winkel in gaat. Opschrijven lost niets op; het lijstje is pas iets waard als iemand het meeneemt en er iets mee doet.",
           ],
           ask: ["r3"],
         },
@@ -276,10 +276,10 @@ export default {
         {
           q: "Een team heeft een visgraat klaar met een lange lijst kandidaat-oorzaken en weinig tijd. Wat is de beste volgende stap?",
           options: [
-            "De kandidaten testen in de volgorde waarin ze zijn opgeschreven",
-            "Stemmen op de drie meest waarschijnlijke en die testen",
+            "De kandidaten een voor een testen in de volgorde waarin ze zijn opgeschreven",
+            "Stemmen op de drie meest waarschijnlijke kandidaten en die eerst testen",
             "Met feiten over waar en wanneer het probleem optreedt zien welke kandidaten passen",
-            "De meest ervaren engineer laten kiezen welke je test",
+            "De meest ervaren engineer laten kiezen welke kandidaten je test",
           ],
           answer: "Met feiten over waar en wanneer het probleem optreedt zien welke kandidaten passen",
           why: "Het diagram somt alleen mogelijkheden op. Feiten over waar en wanneer het probleem optreedt halen kandidaten weg die niet passen, zodat je niet alles hoeft te testen.",
@@ -309,7 +309,7 @@ export default {
         {
           q: "De graat “mens” loopt vol met namen van operators. Wat doe je?",
           options: [
-            "De graat weghalen, want mensen zijn nooit een oorzaak",
+            "De graat weghalen en je richten op de graten machine en methode",
             "Elk briefje herschrijven als omstandigheid in het proces",
             "De teamleider na de sessie met elke operator laten praten",
             "Laten stemmen welke operator de waarschijnlijkste oorzaak is",
@@ -496,7 +496,7 @@ export default {
           q: "De fouten zijn gelijk verdeeld over alle machines, diensten en caviteiten. Waar kijk je eerst?",
           options: [
             "Iets wat ze allemaal delen: materiaal, ontwerp of methode",
-            "De nieuwste operator op de lijn en hoe hij is ingewerkt",
+            "De nieuwste operator op de lijn en hoe die is ingewerkt",
             "De machine met de meeste draaiuren sinds de laatste revisie",
             "De nachtdienst, omdat daar het minste toezicht is",
           ],
@@ -605,7 +605,7 @@ export default {
             "Het aan- en uitzetten van de oorzaak laat zien dat het defect die oorzaak volgt, en niet iets anders dat tegelijk veranderde. Een defect dat na een fix gewoon wegblijft, heeft mogelijk een andere reden.",
           ],
           simpler: [
-            "Denk aan de lichtknop. Zet je de knop om en volgt de lamp telkens, dan weet je dat de knop de lamp bedient. Gaat de lamp ineens uit, dan kun je alleen maar gokken.",
+            "Denk aan de lichtknop. Zet je de knop om en volgt de lamp telkens, dan weet je dat de knop de lamp bedient. Gaat de lamp uit terwijl je niets deed, dan weet je niet waarom.",
           ],
           ask: ["r1"],
         },
@@ -627,7 +627,7 @@ export default {
           id: "escape",
           title: "Het weglekpunt",
           teach: [
-            "Het weglekpunt (escape point) is de plek in het proces, zo dicht mogelijk bij de grondoorzaak, waar het defect gevangen had moeten worden en dat niet gebeurde.\n\nLos dat ook op: waarom miste de controle het? Was het meetmiddel niet nauwkeurig genoeg, de controle te weinig frequent, de steekproef te klein? Een goede 8D sluit zowel de oorzaak als de ontsnapping.",
+            "Het weglekpunt (escape point) is de plek in het proces, zo dicht mogelijk bij de grondoorzaak, waar het defect gevangen had moeten worden en dat niet gebeurde.\n\nLos dat ook op: waarom miste de controle het? Was het meetmiddel niet nauwkeurig genoeg, de controle te weinig frequent, de steekproef te klein? Een goede 8D, het standaard probleemoplosrapport in de automotive, sluit zowel de oorzaak als de ontsnapping.",
           ],
           why: [
             "Een defect dat de klant bereikte, betekent dat een controle faalde. De controle het dichtst bij de oorzaak had het moeten vangen, dus die controle herstellen voorkomt dat het volgende onbekende probleem zo ver komt.",
@@ -647,7 +647,7 @@ export default {
             "Dezelfde zwakte zit vaak overal waar dezelfde machine, hetzelfde ontwerp of dezelfde leverancier wordt gebruikt. De documenten aanpassen maakt de fix onderdeel van hoe iedereen werkt, in plaats van kennis van één team.",
           ],
           simpler: [
-            "Denk aan de leiding die springt in het appartement in het flatgebouw. De beheerder repareert die en controleert dan hetzelfde type leiding in alle andere appartementen, want ze liggen overal op dezelfde manier.",
+            "Denk aan de waterleiding die springt bij de buren in het flatgebouw. De beheerder repareert die en controleert dan dezelfde soort leiding in alle andere appartementen, want die liggen overal op dezelfde manier.",
           ],
           ask: ["r2", "r4"],
         },
@@ -818,7 +818,7 @@ export default {
           title: "Waarnemen en feiten meenemen",
           teach: [
             "Hoe je kijkt. Ga op één plek staan en kijk minstens tien cycli: patronen zie je pas als je er veel achter elkaar ziet. Het verhaal gaat dat Ohno nieuwe engineers urenlang in een krijtcirkel op de vloer liet staan, de Ohno-cirkel (Ohno circle), tot ze de verspilling zagen.\n\nStel open vragen: “Kun je me laten zien waar je het voor het eerst ziet?” of “Wat gebeurt er als het materiaal te laat is?” Vermijd “waarom heb je niet...”: dat klinkt als schuld en mensen klappen dicht.",
-            "Neem feiten mee, geen indrukken: een schets van de lijn, aantallen, cyclustijden (cycle times), foto’s van het deel, en wat de operator zei, in zijn woorden. Houd uit elkaar wat je zag en wat je verteld werd.\n\nHet doel is te vinden waar in het proces het probleem voor het eerst optreedt. Dat noem je het punt van ontstaan, en daar moet elk oorzaakonderzoek beginnen.",
+            "Neem feiten mee, geen indrukken: een schets van de lijn, aantallen, cyclustijden (cycle times), foto’s van het deel, en wat de operator zei, in hun woorden. Houd uit elkaar wat je zag en wat je verteld werd.\n\nHet doel is te vinden waar in het proces het probleem voor het eerst optreedt. Dat noem je het punt van ontstaan, en daar moet elk oorzaakonderzoek beginnen.",
           ],
           why: [
             "Een enkele cyclus laat zien wat er toevallig gebeurde. Veel cycli achter elkaar laten zien wat zich herhaalt en wat varieert, en daar zit de oorzaak. Open vragen laten mensen delen wat ze weten in plaats van zich te verdedigen.",
@@ -879,12 +879,12 @@ export default {
             "“Wie stond er vannacht op deze machine?”",
           ],
           answer: "“Kun je me laten zien waar je het voor het eerst ziet?”",
-          why: "Een open vraag over het proces nodigt hem uit te laten zien wat hij weet; de andere klinken als schuld.",
+          why: "Een open vraag over het proces nodigt mensen uit te laten zien wat ze weten; de andere klinken als schuld.",
         },
         {
           q: "Waarom ga je op één plek staan en kijk je veel cycli?",
           options: [
-            "Zo ziet de operator dat je de cycli bekijkt om zijn werk te controleren",
+            "Zo ziet de operator dat je de cycli bekijkt om hun werk te controleren",
             "Het is een vaste regel in de veiligheidsprocedures voor bezoekers op de vloer",
             "Het scheelt tijd vergeleken met heen en weer langs de lijn lopen",
             "Patronen tussen cycli zie je pas als je er veel achter elkaar ziet",
@@ -978,7 +978,7 @@ export default {
           id: "tbp",
           title: "Toyota Business Practices",
           teach: [
-            "Grote problemen zoals “de uitval is te hoog” zijn te vaag om een oorzaak te vinden. Toyota’s eigen methode in acht stappen, Toyota Business Practices (TBP), beschreven door Jeffrey Liker en Gary Convis in The Toyota Way to Lean Leadership (2011), zet drie stappen vóór elke grondoorzaak: het probleem verhelderen, het opknippen, een doel stellen.\n\nDe laatste vijf: de grondoorzaak analyseren, tegenmaatregelen bedenken, ze doorvoeren, resultaat en aanpak evalueren, en standaardiseren wat werkte.",
+            "Grote problemen zoals “de uitval is te hoog” zijn te vaag om een oorzaak te vinden. Toyota’s eigen methode in acht stappen, Toyota Business Practices (TBP), zet drie stappen vóór elke grondoorzaak: het probleem verhelderen, het opknippen, een doel stellen.\n\nDe laatste vijf: de grondoorzaak analyseren, tegenmaatregelen bedenken, ze doorvoeren, resultaat en aanpak evalueren, en standaardiseren wat werkte.",
           ],
           why: [
             "Zonder specifiek probleem heeft elk teamlid een ander beeld ervan. De eerste drie stappen maken het probleem klein en helder genoeg om een oorzaak te vinden.",
@@ -1023,7 +1023,7 @@ export default {
           id: "practice",
           title: "Te snel naar de visgraat",
           teach: [
-            "Wat je in de praktijk ziet: een team dat van “uitval 4,8%” meteen naar een visgraat springt, en eindigt met zestig briefjes. Of data die niet te splitsen is, omdat uitval per dienst geboekt wordt, niet per machine of defect.\n\nDeskundigen verschillen over splitsen op aantal of op kosten: een goedkoop defect kan vaak voorkomen, een duur defect zelden. De meesten beginnen met aantallen en kijken naar de kosten voordat ze kiezen. Scherpe vraag: “Aan welk stuk van die 4,8% werken we, en waar gebeurt het precies?”",
+            "Wat je in de praktijk ziet: een team dat van “uitval 4,8%” meteen naar een visgraat (oorzakendiagram) springt, en eindigt met zestig briefjes. Of data die niet te splitsen is, omdat uitval per dienst geboekt wordt, niet per machine of defect.\n\nDeskundigen verschillen over splitsen op aantal of op kosten: een goedkoop defect kan vaak voorkomen, een duur defect zelden. De meesten beginnen met aantallen en kijken naar de kosten voordat ze kiezen. Scherpe vraag: “Aan welk stuk van die 4,8% werken we, en waar gebeurt het precies?”",
           ],
           example: {
             kind: "worked",
@@ -1077,7 +1077,7 @@ export default {
           q: "Waarom knip je een groot probleem op voordat je oorzaken zoekt?",
           options: [
             "Elk klein probleem heeft weinig oorzaken die je kunt testen",
-            "Het management wil voor elke afdeling een eigen aparte grafiek",
+            "Het management wil per afdeling een eigen aparte grafiek",
             "Een groot probleem komt meestal door één enkele machine",
             "Zo verdeel je het werk gelijk over de verbeterteams",
           ],
@@ -1196,7 +1196,7 @@ export default {
           id: "gauge",
           title: "Eerst het meetmiddel vertrouwen",
           teach: [
-            "Vertrouw eerst de meting. Bij een gauge R&R (herhaalbaarheid en reproduceerbaarheid) meten meerdere mensen dezelfde delen meerdere keren; je ziet hoeveel van de tolerantie (de toegestane marge) de meetfout opeet. Gangbare richtlijn van AIAG, de Amerikaanse automotive-normorganisatie: onder 10% is goed, 10–30% kan acceptabel zijn, boven 30% niet.\n\nDe vraag die een zwakke analyse blootlegt: “Hoe groot was de normale variatie vooraf, en hoe goed is de meting?”",
+            "Vertrouw eerst de meting. Bij een gauge R&R (herhaalbaarheid en reproduceerbaarheid) meten meerdere mensen dezelfde delen meerdere keren; je ziet hoeveel van de tolerantie (de toegestane marge) de meetfout opeet. Gangbare richtlijn van AIAG, de brancheorganisatie van de auto-industrie: onder 10% is goed, 10–30% kan acceptabel zijn, boven 30% niet.\n\nDe vraag die een zwakke analyse blootlegt: “Hoe groot was de normale variatie vooraf, en hoe goed is de meting?”",
           ],
           why: [
             "Als het meetmiddel zelf veel spreidt, vervagen de metingen het verschil tussen goede en slechte delen. Elke conclusie op die metingen rust dan op vaagheid.",
@@ -1363,7 +1363,7 @@ export default {
             "Het hoofdeffect van een factor is de gemiddelde respons op het hoge niveau min het gemiddelde op het lage niveau.\n\nOmdat elke run voor elke factor meetelt, haal je uit hetzelfde aantal runs meer informatie dan met OFAT: één factor tegelijk veranderen en de rest vasthouden. In een 2×2 is elk hoofdeffect het gemiddelde van twee vergelijkingen in plaats van één.",
           ],
           why: [
-            "Instellingen veranderen volgens een vast patroon laat elke run iets vertellen over elke factor. Het aantal verdubbelt met elke factor, omdat elke nieuwe factor met alle eerdere combinaties wordt gecombineerd.",
+            "Door de instellingen volgens een vast patroon te veranderen, vertelt elke run iets over elke factor. Het aantal verdubbelt met elke factor, omdat elke nieuwe factor met alle eerdere combinaties wordt gecombineerd.",
             "Elke run in een factorieel proefplan telt mee voor elke factor, dus elk effect is een gemiddelde van meerdere vergelijkingen. Eén factor tegelijk gebruikt elke run voor maar één vergelijking.",
           ],
           simpler: [
@@ -1426,9 +1426,9 @@ export default {
         {
           q: "Een team plant een volledig factorieel proefplan met twee niveaus en wil er een factor bij zetten. Wat gebeurt er met het aantal runs?",
           options: [
-            "Het gaat met één run omhoog, voor de nieuwe factor",
-            "Het blijft gelijk, want de runs worden gedeeld",
-            "Het groeit met de helft, want de helft van de runs herhaalt",
+            "Het gaat met één run omhoog, voor de nieuwe factor in het plan",
+            "Het blijft gelijk, want de bestaande runs worden gedeeld",
+            "Het groeit met de helft, want de helft van de runs wordt herhaald",
             "Het verdubbelt, want de nieuwe factor ontmoet elke combinatie",
           ],
           answer: "Het verdubbelt, want de nieuwe factor ontmoet elke combinatie",
@@ -1438,7 +1438,7 @@ export default {
           q: "In een 2×2-proef is de treksterkte gemeten voor elke combinatie van A en B. Hoe vind je het hoofdeffect van A?",
           options: [
             "Het gemiddelde van de runs bij hoge A min het gemiddelde van de runs bij lage A",
-            "De beste run nemen min de slechtste run",
+            "De beste run nemen min de slechtste run van de proef",
             "Het gemiddelde van de vier runs vergelijken met de doelwaarde",
             "De twee runs bij lage B vergelijken en de runs bij hoge B negeren",
           ],
@@ -1448,10 +1448,10 @@ export default {
         {
           q: "Een hogere temperatuur helpt bij lage druk, maar schaadt bij hoge druk. Wat voor effect tussen de twee factoren is dit?",
           options: [
-            "Twee grote hoofdeffecten die je bij elkaar kunt optellen",
+            "Twee grote hoofdeffecten die je bij elkaar kunt optellen, welke instelling je ook kiest",
             "Confounding: de twee factoren zijn per ongeluk tegelijk veranderd",
             "Een interactie: het effect van de ene factor hangt af van het niveau van de andere",
-            "Ruis: de factoren heffen elkaar in de runs op",
+            "Ruis: de factoren heffen elkaar op in de herhaalde runs",
           ],
           answer: "Een interactie: het effect van de ene factor hangt af van het niveau van de andere",
           why: "In een interactieplot lopen de lijnen voor de twee niveaus van de andere factor niet parallel.",
@@ -1461,7 +1461,7 @@ export default {
           options: [
             "Om tijd te besparen op de omstellingen tussen de runs",
             "Zodat drift in de tijd niet op een factoreffect lijkt",
-            "Omdat de statistieksoftware het vraagt",
+            "Omdat de statistieksoftware een willekeurige volgorde nodig heeft",
             "Om het aantal runs te verlagen zonder informatie te verliezen",
           ],
           answer: "Zodat drift in de tijd niet op een factoreffect lijkt",
@@ -1601,7 +1601,7 @@ export default {
           id: "practice",
           title: "Praktijk: Plan, Do, Do, Do",
           teach: [
-            "Wat je in de praktijk ziet: Plan, Do, Do, Do. Er wordt iets veranderd, de volgende brand komt, en niemand checkt. Of er wordt wel gecheckt, maar tegen geen enkele voorspelling, dus elk resultaat lijkt een succes.\n\nDeskundigen verschillen over de grootte van de cyclus: een grote A3-cyclus over maanden, of veel kleine experimenten per week, zoals in Toyota Kata (Mike Rother, 2009). De meeste fabrieken hebben allebei nodig. Scherpe vraag: “Wat verwachtte je, en wat gebeurde er echt?”",
+            "Wat je in de praktijk ziet: Plan, Do, Do, Do. Er wordt iets veranderd, de volgende brand komt, en niemand checkt. Of er wordt wel gecheckt, maar tegen geen enkele voorspelling, dus elk resultaat lijkt een succes.\n\nDeskundigen verschillen over de grootte van de cyclus: een grote A3-cyclus over maanden, of veel kleine experimenten per week, zoals in Toyota Kata (Mike Rother, 2009), een routine van kleine experimenten. De meeste fabrieken hebben allebei nodig. Scherpe vraag: “Wat verwachtte je, en wat gebeurde er echt?”",
           ],
           example: {
             kind: "worked",
@@ -1621,10 +1621,10 @@ export default {
         {
           q: "Een team kan elke twee weken één grote proef doen, of kleine proeven van een dag, meerdere per week. Wat is het belangrijkste voordeel van de kleine proeven?",
           options: [
-            "Ze hebben geen voorspelling nodig, want ze zijn zo klein",
+            "Ze hebben geen geschreven voorspelling nodig, want ze zijn zo klein",
             "Meer rondes van de cyclus in dezelfde weken, elk goedkoop terug te draaien",
-            "Ze geven preciezere antwoorden dan één grote proef",
-            "Ze hoeven niet gecheckt, want het effect is duidelijk",
+            "Ze geven preciezere antwoorden dan één grote proef zou geven",
+            "Ze hoeven achteraf niet gecheckt, want het effect is duidelijk",
           ],
           answer: "Meer rondes van de cyclus in dezelfde weken, elk goedkoop terug te draaien",
           why: "Kleine proeven zijn goedkoop terug te draaien en snel af te lezen, dus het team leert van veel meer cycli in dezelfde tijd.",
@@ -1663,21 +1663,21 @@ export default {
           why: "Deming vond dat “check” naar inspectie klinkt; het gaat om leren van het verschil tussen voorspelling en resultaat.",
         },
         {
-          q: "Een proef kwam overeen met de voorspelling. Welke van deze horen in de stap Act? Kies alle juiste antwoorden.",
+          q: "Een proef haalde de voorspelling niet. Welke van deze horen in de stap Act? Kies alle juiste antwoorden.",
           kind: "all",
           options: [
-            "Het resultaat archiveren en de verbetering klaar noemen",
-            "Het standaardiseren als de nieuwe werkwijze",
-            "Terug naar Plan met wat je leerde",
-            "Het delen met vergelijkbare lijnen",
-            "De volgende cyclus starten op het volgende probleem",
+            "Het toch standaardiseren, zodat de moeite niet verloren gaat",
+            "Terug naar Plan met wat je nu weet",
+            "Het als mislukt afdoen en het probleem laten rusten",
+            "De tegenmaatregel bijstellen en een nieuwe ronde draaien",
+            "De misser behandelen als informatie over je beeld van de oorzaak",
           ],
           answers: [
-            "Het standaardiseren als de nieuwe werkwijze",
-            "Het delen met vergelijkbare lijnen",
-            "De volgende cyclus starten op het volgende probleem",
+            "Terug naar Plan met wat je nu weet",
+            "De tegenmaatregel bijstellen en een nieuwe ronde draaien",
+            "De misser behandelen als informatie over je beeld van de oorzaak",
           ],
-          why: "Als de voorspelling klopte, is Act: de nieuwe standaard maken, delen met vergelijkbare lijnen en de volgende ronde beginnen. Terug naar Plan is voor een proef die niet werkte.",
+          why: "Als de voorspelling niet klopte, is Act: terug naar Plan met een bijgestelde tegenmaatregel en leren van het verschil. Een mislukte verandering toch standaardiseren, of het probleem laten vallen, stopt het leren.",
         },
         {
           q: "Koppel elke situatie aan de PDCA-fout die erin zit.",
@@ -1752,7 +1752,7 @@ export default {
           title: "Het blad en de linkerkant",
           teach: [
             "Een A3-rapport is Toyota’s manier om een probleemoplosverhaal te vertellen op één vel A3-papier (297 bij 420 mm). John Shook beschrijft het in Managing to Learn (Lean Enterprise Institute, 2008).\n\nDe linkerkant bevat achtergrond, huidige situatie, doel en analyse: het probleem begrijpen, de kern van Plan in PDCA. De rechterkant bevat tegenmaatregelen en het plan (de rest van Plan), en de opvolging, waar Check en Act gebeuren. Er is geen officiële indeling; de logica telt, niet het sjabloon.",
-            "De linkerkant. Achtergrond: waarom dit probleem ertoe doet voor het bedrijf. Huidige situatie: hoe het proces nu werkt, als schets of grafiek van de vloer, met cijfers en het punt van ontstaan. Het doel, als streefwaarde (target): wat, hoeveel, wanneer, geschreven als resultaat, niet als actie.\n\nAnalyse: de grondoorzaak, getoond met het eenvoudigste gereedschap dat oorzaak en gevolg duidelijk maakt, vaak een 5 keer waarom of een visgraat.",
+            "De linkerkant. Achtergrond: waarom dit probleem ertoe doet voor het bedrijf. Huidige situatie: hoe het proces nu werkt, als schets of grafiek van de vloer, met cijfers en het punt van ontstaan, waar het probleem voor het eerst optreedt. Het doel, als streefwaarde (target): wat, hoeveel, wanneer, geschreven als resultaat, niet als actie.\n\nAnalyse: de grondoorzaak, getoond met het eenvoudigste gereedschap dat oorzaak en gevolg duidelijk maakt, vaak een 5 keer waarom of een visgraat.",
           ],
           why: [
             "Het hele verhaal op het blad zetten dwingt de schrijver te zien hoe de delen samenhangen. Begrip links en actie rechts volgt de cyclus Plan-Do-Check-Act.",
@@ -1782,7 +1782,7 @@ export default {
           id: "owner",
           title: "De eigenaar en nemawashi",
           teach: [
-            "Eén pagina dwingt tot kiezen: een grafiek in plaats van een alinea, de drie feiten die ertoe doen in plaats van alle twintig. Elk vak moet in seconden leesbaar zijn.\n\nDe A3-eigenaar, de ene persoon die verantwoordelijk is voor het probleem, schrijft hem, vaak in potlood, omdat hij verandert naarmate hij leert. Hij bespreekt hem met iedereen die het raakt voordat er besloten wordt: nemawashi, Japans voor de grond voorbereiden.",
+            "Eén pagina dwingt tot kiezen: een grafiek in plaats van een alinea, de drie feiten die ertoe doen in plaats van alle twintig. Elk vak moet in seconden leesbaar zijn.\n\nDe A3-eigenaar, de ene persoon die verantwoordelijk is voor het probleem, schrijft de A3, vaak in potlood, omdat die verandert naarmate de eigenaar leert. De eigenaar bespreekt de A3 met iedereen die het raakt voordat er besloten wordt: nemawashi, Japans voor de grond voorbereiden.",
           ],
           why: [
             "Een pagina laat geen ruimte voor opvulling, dus de schrijver moet kiezen welke feiten ertoe doen. Het vooraf doorspreken betekent dat de betrokkenen eraan meegebouwd hebben en erachter staan.",
@@ -1814,12 +1814,12 @@ export default {
       said: "Wat engineers zeggen: “Je tegenmaatregel is prima, maar ik kan de oorzaak ervan links niet vinden.”",
       recall: [
         {
-          q: "Een team heeft de rechterkant van zijn A3 ingevuld. Wat staat er in het vak opvolging?",
+          q: "Een team heeft de rechterkant van de A3 ingevuld. Wat staat er in het vak opvolging?",
           options: [
-            "De lijst van eerdere tegenmaatregelen van dit team",
+            "De lijst van eerdere tegenmaatregelen die dit team op de lijn probeerde",
             "Hoe het resultaat tegen de voorspelling gecheckt wordt, en wat daarna komt",
-            "De namen van de mensen die de A3 tekenden",
-            "De kosten die tot nu toe aan de analyse zijn besteed",
+            "De namen van de mensen die de A3 beoordeelden en tekenden",
+            "De kosten die tot nu toe aan analyse en dataverzameling zijn besteed",
           ],
           answer: "Hoe het resultaat tegen de voorspelling gecheckt wordt, en wat daarna komt",
           why: "Opvolging zegt hoe het resultaat tegen de voorspelling gecheckt wordt en wat daarna gebeurt, zoals standaardiseren en delen.",
@@ -1887,7 +1887,7 @@ export default {
         },
       ],
       situation: {
-        scene: "Je bent bij een fabriek van elektromotoren. Een procesengineer laat je zijn A3 over wikkelfouten zien. De huidige situatie is een alinea tekst, in het analysevak staat “zie visgraat (bijlage)”, en er zijn zeven tegenmaatregelen, geen enkele gekoppeld aan een oorzaak.",
+        scene: "Je bent bij een fabriek van elektromotoren. Een procesengineer laat je hun A3 over wikkelfouten zien. De huidige situatie is een alinea tekst, in het analysevak staat “zie visgraat (bijlage)”, en er zijn zeven tegenmaatregelen, geen enkele gekoppeld aan een oorzaak.",
         ask: "Welke feedback geef je?",
         model: "Goed dat het op één pagina staat. Kun je de huidige situatie als grafiek of schets van de vloer laten zien, met cijfers: hoeveel fouten, waar, sinds wanneer? Welke kandidaat op de visgraat bevestigden de feiten? Zet die grondoorzaak in het analysevak. Koppel daarna elke tegenmaatregel eraan; die geen bevestigde oorzaak aanpakken, kunnen wachten. Welke zou je als eerste proberen, en wat verwacht je?",
         rubric: [
@@ -1979,7 +1979,7 @@ export default {
             "Een oorzaak die op één plek is weggehaald maar in de documenten blijft, komt terug bij de volgende ploegwissel of nieuwe machine. De FMEA en het control plan aanpassen laat de fix blijven.",
           ],
           simpler: [
-            "Denk aan het herstel van het wandelpad na de overstroming. Alleen de weggespoelde plek herstellen laat de zwakke sloot stroomopwaarts ongemoeid. Het blijft pas goed als je alle vergelijkbare sloten versterkt en het in het onderhoudsboek noteert.",
+            "Denk aan de fietsband die steeds zacht wordt. De lek plakken helpt voor even. Pas als je de doorn vindt die nog in de band steekt, die eruit haalt en opschrijft waar die vandaan kwam, blijft de band heel.",
           ],
           ask: ["r5"],
         },
@@ -1987,7 +1987,7 @@ export default {
           id: "practice",
           title: "In de praktijk: snel of waar",
           teach: [
-            "Wat je in de praktijk ziet: een D3 binnen een dag, dan weken stilte, en een D4 met “operatorfout” of “training”. Klanten willen D4 en D5 meestal binnen zo’n tien werkdagen en afsluiting binnen een paar maanden; een snel rapport wordt makkelijker geaccepteerd dan een kloppend rapport.\n\nDeskundigen discussiëren over wie de 8D schrijft: de kwaliteitsafdeling alleen schrijft snel en leert weinig; een team met de operator en de insteller (die de machine klaarzet) doet er langer over maar vindt de oorzaak.",
+            "Wat je in de praktijk ziet: een D3 binnen een dag, dan weken stilte, en een D4 met “operatorfout” of “training”. Klanten stellen vaak een deadline voor D4 en D5, bijvoorbeeld tien werkdagen; een snel rapport wordt makkelijker geaccepteerd dan een kloppend rapport.\n\nDeskundigen discussiëren over wie de 8D schrijft: de kwaliteitsafdeling alleen schrijft snel en leert weinig; een team met de operator en de insteller (die de machine klaarzet) doet er langer over maar vindt de oorzaak.",
           ],
           example: {
             kind: "faded",
@@ -2031,8 +2031,8 @@ export default {
         {
           q: "In een concept-8D staat “operatorfout” als grondoorzaak. Wat is de sterkste vervolgvraag?",
           options: [
-            "Welke operator was het, en hoe lang werkt hij hier al?",
-            "Is de operator opnieuw getraind en heeft hij de instructie getekend?",
+            "Welke operator was het, en hoe lang werkt die hier al?",
+            "Is de operator opnieuw getraind en is de instructie getekend?",
             "Heeft de operator eerder een waarschuwing gekregen voor dezelfde fout?",
             "Waarom liet het proces dit toe, en waarom werd het niet gevangen?",
           ],
@@ -2040,7 +2040,7 @@ export default {
           why: "Een menselijke fout is een symptoom; de oorzaak is een procesontwerp dat de fout mogelijk en onzichtbaar maakte.",
         },
         {
-          q: "De klant eist na zijn klacht dat jullie blijven sorteren. Waarom is 100% sorteren geen blijvende corrigerende maatregel?",
+          q: "De klant eist na de klacht dat jullie blijven sorteren. Waarom is 100% sorteren geen blijvende corrigerende maatregel?",
           options: [
             "Klanten in de automotive accepteren sorteren niet als maatregel",
             "Het mist een deel van de fouten en laat de oorzaak bestaan",
@@ -2157,7 +2157,7 @@ export default {
             "Elk vak heeft een eigen taak, dus elk vak heeft een eigen vraag. Vak voor vak beoordelen vindt de plek waar het verhaal begint te breken, in plaats van te twisten over de hele pagina.",
           ],
           simpler: [
-            "Denk aan de zwemles. De badmeester kan je naar de overkant dragen, maar dan leer je niets. Staat die langs de kant en vraagt je het opnieuw te proberen, dan vind je de slag zelf.",
+            "Denk aan koken leren bij oma. Oma kan zelf de pan roeren, maar dan leer je niets. Door te vragen wat je proeft en wat de saus nodig heeft, laat ze je het zelf ontdekken.",
             "Denk aan de checklist van de piloot voor het opstijgen. Elk punt wordt apart nagelopen: brandstof, kleppen, instrumenten. Fouten vind je bij het punt waar ze zitten, niet door in het algemeen naar het vliegtuig te kijken.",
           ],
           ask: ["r0"],
@@ -2198,9 +2198,9 @@ export default {
           ],
           example: {
             kind: "faded",
-            text: "Een kunststoffabriek. Een teamleider brengt je zijn eerste A3, over splay, zilverachtige strepen op spuitgietdelen door vocht in de kunststof.\n\nProbleem: “We hebben een nieuwe droger nodig.” Huidige situatie: “Materiaal is vaak nat.” Doel: “Nieuwe droger geïnstalleerd in Q3.” Analyse: leeg. Tegenmaatregel: een droger kopen voor 40.000 euro, de operators opnieuw trainen, van materiaalleverancier wisselen, een vochtcontrole bij de ingang toevoegen. Hij wil morgen je steun voor de investeringsaanvraag.",
+            text: "Een kunststoffabriek. Een teamleider brengt je hun eerste A3, over splay, zilverachtige strepen op spuitgietdelen door vocht in de kunststof.\n\nProbleem: “We hebben een nieuwe droger nodig.” Huidige situatie: “Materiaal is vaak nat.” Doel: “Nieuwe droger geïnstalleerd in Q3.” Analyse: leeg. Tegenmaatregel: een droger kopen voor 40.000 euro, de operators opnieuw trainen, van materiaalleverancier wisselen, een vochtcontrole bij de ingang toevoegen. Ze willen morgen je steun voor de investeringsaanvraag.",
             ask: "Hoe bespreek je hem?",
-            reveal: "Begin bij wat goed is: een echt probleem, op één pagina, en hij kwam vóór het overleg naar je toe. Vraag dan, vak voor vak.\n\nHet probleem noemt een oplossing: wat zien we eigenlijk? Splay op hoeveel delen, welke machines, sinds wanneer? “Vaak nat”: hoe gemeten, hoe nat, tegen welke grens? Het doel is een actie: welk resultaat, wanneer, bijvoorbeeld splay onder 0,5%?\n\nDe analyse ontbreekt, dus vraag hem te gaan kijken: haalt de huidige droger zijn temperatuur en dauwpunt (hoe droog zijn lucht is)? Wordt het materiaal lang genoeg gedroogd bij hoge output? Vier tegenmaatregelen tegelijk verbergen welke werkte.\n\nAdviseer de investeringsaanvraag twee weken uit te stellen, de feiten te verzamelen en terug te komen. Schrijf geen enkel vak voor hem.",
+            reveal: "Begin bij wat goed is: een echt probleem, op één pagina, en ze kwamen vóór het overleg naar je toe. Vraag dan, vak voor vak.\n\nHet probleem noemt een oplossing: wat zien we eigenlijk? Splay op hoeveel delen, welke machines, sinds wanneer? “Vaak nat”: hoe gemeten, hoe nat, tegen welke grens? Het doel is een actie: welk resultaat, wanneer, bijvoorbeeld splay onder 0,5%?\n\nDe analyse ontbreekt, dus vraag de teamleider te gaan kijken: haalt de huidige droger zijn temperatuur en dauwpunt (hoe droog zijn lucht is)? Wordt het materiaal lang genoeg gedroogd bij hoge output? Vier tegenmaatregelen tegelijk verbergen welke werkte.\n\nAdviseer de investeringsaanvraag twee weken uit te stellen, de feiten te verzamelen en terug te komen. Schrijf geen enkel vak voor de teamleider.",
           },
           why: [
             "Een nette A3 kan dun denkwerk verbergen, en een nette beoordeling ook. De pen in de hand van de eigenaar laten en twee vragen stellen houdt het leren bij de persoon die moet handelen.",
@@ -2211,7 +2211,7 @@ export default {
           ask: ["r4", "r5"],
         },
       ],
-      said: "Wat engineers zeggen: “Ik heb zijn A3 drie keer teruggestuurd. De vierde versie was beter dan alles wat ik zelf had kunnen schrijven.”",
+      said: "Wat engineers zeggen: “Ik heb de A3 drie keer teruggestuurd. De vierde versie was beter dan alles wat ik zelf had kunnen schrijven.”",
       recall: [
         {
           q: "Een beoordelaar loopt een A3 vak voor vak door. Welke vraag hoort bij het vak huidige situatie?",
@@ -2247,7 +2247,7 @@ export default {
           why: "Hagelschot-tegenmaatregelen mengen hun effecten; je leert niet welke werkte en kunt niet alleen die houden.",
         },
         {
-          q: "Een afdelingshoofd en zijn team spelen een A3-doel heen en weer, en ieder voegt toe wat hij weet, tot het voor beiden past. Hoe heet die manier van werken?",
+          q: "Een afdelingshoofd en het team spelen een A3-doel heen en weer, en ieder voegt toe wat ze weten, tot het voor beide kanten past. Hoe heet die manier van werken?",
           options: [
             "Catchball: een voorstel tussen niveaus heen en weer spelen tot beide het eens zijn",
             "Nemawashi: iedereen vooraf een voor een informeren voordat de A3 naar de vergadering gaat",
@@ -2289,13 +2289,13 @@ export default {
         },
       ],
       situation: {
-        scene: "Je bent bij een fabriek van autostoelen en coacht de productiemanager terwijl hij de A3’s van zijn teamleiders begeleidt. In de bespreking pakt hij de pen en herschrijft het analysevak van een teamleider: “Nee, de oorzaak is de schuimleverancier, schrijf dat op.”",
+        scene: "Je bent bij een fabriek van autostoelen en coacht de productiemanager, die de A3’s van de teamleiders begeleidt. In de bespreking pakt de manager de pen en herschrijft het analysevak van een teamleider: “Nee, de oorzaak is de schuimleverancier, schrijf dat op.”",
         ask: "Wat zeg je achteraf onder vier ogen tegen de productiemanager?",
         model: "Je hebt misschien gelijk over het schuim. Maar toen jij het opschreef, stopte zij met denken: het is nu jouw oorzaak, niet de hare, en ze kan hem niet verdedigen bij inkoop. Wat als je de volgende keer vraagt “hoe zou je checken of het de leverancier is?” en haar laat gaan kijken? Het duurt een paar dagen langer, en de volgende keer vindt ze het zelf. Zullen we twee vragen afspreken die je in de volgende bespreking stelt?",
         rubric: [
-          "Geeft de feedback onder vier ogen en erkent dat hij gelijk kan hebben",
+          "Geeft de feedback onder vier ogen en erkent dat de manager gelijk kan hebben",
           "Legt uit dat de pen pakken het eigenaarschap weghaalt bij de A3-eigenaar",
-          "Stelt concrete vragen voor die hij in plaats daarvan kan stellen",
+          "Stelt concrete vragen voor die de manager in plaats daarvan kan stellen",
         ],
       },
       sayIt: "Leg een productiemanager in 60 seconden uit hoe je de A3 van een teamleider bespreekt zonder hem over te nemen.",
@@ -2496,7 +2496,7 @@ export default {
       ],
       situation: {
         scene: "Je bent bij een fabriek van tuingereedschap. De plantmanager zegt: “We hebben vorig jaar acht kaizen-events gedaan, en ik zie er nu weinig van terug. Dit jaar wil ik er twaalf.”",
-        ask: "Wat vraag je hem?",
+        ask: "Wat vraag je de plantmanager?",
         model: "Wat is er gebeurd met de 30-dagenlijsten van de events van vorig jaar: wie was eigenaar, en wie checkte? Welke winst bleef, en welke zakte terug? Voordat we events toevoegen, zou ik kijken naar wat er tussen de events gebeurt: hebben teams een dagelijkse manier om kleine problemen op te lossen, en reageert er iemand als een operator er een meldt? Misschien minder events met echte opvolging, plus dagelijkse kaizen in de gebieden die je al verbeterd hebt.",
         rubric: [
           "Vraagt wat er met de opvolging van eerdere events gebeurd is",
@@ -2763,7 +2763,7 @@ export default {
             "Als niet-engineer ben jij de gespreksleider (facilitator): eigenaar van het proces, niet van het antwoord.\n\nBereid voor: een probleemstelling met cijfers (wat, waar, sinds wanneer, hoeveel), de data uitgesplitst per machine en in de tijd, en de echte foute delen op tafel. Nodig de mensen uit die het probleem aanraken: operator, insteller (die de machine klaarzet), onderhoud, kwaliteit en de procesengineer. Houd de sessie op zo’n 60 tot 90 minuten (een vuistregel).",
           ],
           why: [
-            "Een sessie die met vaag praten begint, drijft af naar meningen. Cijfers, uitgesplitste data en de echte delen geven iedereen dezelfde feiten om naar te kijken, en de mensen uitnodigen die het probleem aanraken brengt binnen wat zij weten.",
+            "Een sessie die met vaag praten begint, drijft af naar meningen. Cijfers, uitgesplitste data en de echte delen geven iedereen dezelfde feiten om naar te kijken, en uitnodigen wie met het probleem werkt, haalt hun kennis erbij.",
           ],
           simpler: [
             "Denk aan de rechtszaak. Voordat de pleidooien beginnen, liggen de stukken, de foto’s en de getuigen klaar, zodat de rechter beweringen hoort die ergens op rusten.",
@@ -2788,7 +2788,7 @@ export default {
           id: "expert",
           title: "De expert die het al weet",
           teach: [
-            "De expert die het “al weet” heeft vaak gelijk, en je hebt hem nodig. Maar een vroeg antwoord van een senior persoon geeft een ankereffect: de groep kijkt niet meer verder.\n\nZet zijn idee als eerste theorie op het bord, bedank hem, en vraag dan: “Wat zou dit uitsluiten?” en “Verklaart het waarom lijn 1 goed is?” Je gaat niet op inhoud de strijd aan; je houdt iedereen aan dezelfde lat van bewijs.",
+            "De expert die het “al weet” heeft vaak gelijk, en je hebt die nodig. Maar een vroeg antwoord van een senior persoon geeft een ankereffect: de groep kijkt niet meer verder.\n\nZet het idee van de expert als eerste theorie op het bord, bedank de expert, en vraag dan: “Wat zou dit uitsluiten?” en “Verklaart het waarom lijn 1 goed is?” Je gaat niet op inhoud de strijd aan; je houdt iedereen aan dezelfde lat van bewijs.",
           ],
           why: [
             "Een senior stem verankert de groep, dus alternatieven blijven weg. Het idee opschrijven als eerste theorie eert de expert, terwijl een testvraag dezelfde lat van bewijs voor iedereen aanlegt.",
@@ -2808,9 +2808,9 @@ export default {
             "Toegeven dat je het niet snapt, laat de echte uitleg boven komen en laat anderen zien dat vragen veilig is. Afsluiten met een test, een eigenaar en een datum maakt van praten werk dat iemand gaat doen.",
           ],
           simpler: [
-            "Denk aan het overleg dat eindigt met de actielijst op het scherm: wie doet wat, voor welke dag. Zonder die lijst knikt iedereen, loopt weg en gebeurt er niets.",
+            "Denk aan de planning van het buurtfeest. De avond eindigt met afspraken die hardop worden gemaakt en op de deur worden geschreven: wie de tafels meebrengt, wie de drank, en op welke dag. Zonder dat knikt iedereen, gaat naar huis en komt er niets.",
           ],
-          ask: ["r3"],
+          ask: ["r3", "r6"],
         },
         {
           id: "practice",
@@ -2822,7 +2822,7 @@ export default {
             kind: "faded",
             text: "Je begeleidt een sessie over steeds terugkerende lagerschade aan een koelwaterpomp: zes storingen in vier maanden. Een lager is de ring met stalen kogels of rollen waarin de as draait. Aanwezig: de TD-chef (hoofd technische dienst), twee monteurs, de procesengineer, inkoop en een operator.\n\nNa tien minuten zegt de TD-chef: “Het zijn die goedkope lagers waar inkoop naar is overgestapt. Dit heb ik honderd keer gezien.” Inkoop loopt rood aan, de monteurs vallen stil.",
             ask: "Wat zou jij nu doen?",
-            reveal: "Schrijf “ander lagermerk” in de kolom theorieën en bedank hem: het is een serieuze kandidaat. Maak er dan een test van: wanneer is het merk gewisseld, en volgen de storingsdata die wissel? Draaien dezelfde lagers zonder problemen in andere pompen?\n\nVraag de monteurs wat ze zagen aan de kapotte lagers: slijtagebeeld, verkleuring, smering. Vraag de operator wat er veranderde in hoe de pomp draait.\n\nVerzamel andere theorieën, zoals uitlijning (of de assen van pomp en motor in één lijn liggen), smeerinterval en draaien buiten het ontwerppunt (het debiet waarvoor hij gebouwd is), en geef elke theorie een test, een eigenaar en een datum, inclusief een schadeanalyse van het volgende lager.",
+            reveal: "Schrijf “ander lagermerk” in de kolom theorieën en bedank de expert: het is een serieuze kandidaat. Maak er dan een test van: wanneer is het merk gewisseld, en volgen de storingsdata die wissel? Draaien dezelfde lagers zonder problemen in andere pompen?\n\nVraag de monteurs wat ze zagen aan de kapotte lagers: slijtagebeeld, verkleuring, smering. Vraag de operator wat er veranderde in hoe de pomp draait.\n\nVerzamel andere theorieën, zoals uitlijning (of de assen van pomp en motor in één lijn liggen), smeerinterval en draaien buiten het ontwerppunt (het debiet waarvoor hij gebouwd is), en geef elke theorie een test, een eigenaar en een datum, inclusief een schadeanalyse van het volgende lager.",
           },
           why: [
             "Schuld laat de mensen met de feiten zwijgen, en een vastgelopen zaal heeft die feiten het hardst nodig. Vragen naar wat er gezien is, verleggen de aandacht van wie naar wat.",
@@ -2830,7 +2830,7 @@ export default {
           simpler: [
             "Denk aan het gezinsdiner nadat de vaas viel. Vragen wie het deed laat iedereen zwijgen, terwijl vragen wat er gebeurde de mensen vertelt wat ze zagen.",
           ],
-          ask: ["r5", "r6"],
+          ask: ["r5"],
         },
       ],
       said: "Wat engineers zeggen: “Ik weet al wat het is, daar hebben we geen hele sessie voor nodig.” Jouw antwoord: “Mooi, laten we dan opschrijven wat het zou bewijzen.”",
@@ -2847,15 +2847,15 @@ export default {
           why: "Feiten scheiden van theorieën voorkomt dat meningen als bewijs gaan tellen.",
         },
         {
-          q: "Een senior engineer zegt dat hij de oorzaak al weet. Wat is de beste reactie?",
+          q: "Een senior engineer zegt dat die de oorzaak al weet. Wat is de beste reactie?",
           options: [
-            "Hem vragen de zaal te verlaten zodat de anderen vrij kunnen praten",
+            "Vragen of de engineer de zaal wil verlaten zodat de anderen vrij kunnen praten",
             "Het als theorie noteren en vragen wat het zou uitsluiten",
-            "Zijn theorie als oorzaak accepteren en meteen de acties plannen",
-            "Zijn technische redenering direct aanvallen, punt voor punt",
+            "De theorie als oorzaak accepteren en meteen de acties plannen",
+            "De technische redenering direct aanvallen, punt voor punt",
           ],
           answer: "Het als theorie noteren en vragen wat het zou uitsluiten",
-          why: "Zo houd je de expert erbij en leg je zijn idee langs dezelfde lat als de rest.",
+          why: "Zo houd je de expert erbij en leg je het idee langs dezelfde lat als de rest.",
         },
         {
           q: "Een engineer noemt een oorzaak zonder bewijs. Waarom vraag je dan: “wat zouden we zien als dat klopt?”",
@@ -2925,7 +2925,7 @@ export default {
       situation: {
         scene: "Je bent in de fabriek van een klant en leidt een grondoorzaaksessie over krassen op gelakte panelen. De lakstraatengineer gebruikt steeds termen die je niet kent en zegt dat het “overduidelijk de haken van de transporteur” zijn, de haken waaraan de panelen door de lakstraat hangen. De operators zeggen niks.",
         ask: "Wat doe je?",
-        model: "Ik vraag de engineer de hakentheorie uit te leggen zoals hij dat aan een nieuwe operator zou doen, en ik herhaal het in mijn eigen woorden. Dan zet ik het als eerste theorie op het bord en vraag wat we zouden zien als het klopt: krassen op dezelfde plek op elk paneel, in alle kleuren? Ik vraag de operators direct waar ze de krassen het eerst zien. Voordat we afsluiten krijgt elke theorie een check, een eigenaar en een datum.",
+        model: "Ik vraag de engineer de hakentheorie uit te leggen zoals die dat aan een nieuwe operator zou doen, en ik herhaal het in mijn eigen woorden. Dan zet ik het als eerste theorie op het bord en vraag wat we zouden zien als het klopt: krassen op dezelfde plek op elk paneel, in alle kleuren? Ik vraag de operators direct waar ze de krassen het eerst zien. Voordat we afsluiten krijgt elke theorie een check, een eigenaar en een datum.",
         rubric: [
           "Vraagt de expert het in gewone woorden uit te leggen en herhaalt het",
           "Maakt van de claim van de expert een toetsbare theorie",

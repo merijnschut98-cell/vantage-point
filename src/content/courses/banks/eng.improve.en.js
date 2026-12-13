@@ -368,7 +368,7 @@ export default {
       id: "b24",
       topic: "a3",
       level: 2,
-      source: { lesson: "eng.improve.a3", quote: "Current condition: how the process works now, as a sketch or chart from the floor, with numbers and the point of cause." },
+      source: { lesson: "eng.improve.a3", quote: "Current condition: how the process works now, as a sketch or chart from the floor, with numbers and the point of cause, where the problem first occurs." },
       kind: "best",
       q: "An A3 owner has to fill the current-condition box for repeated stops of a bottle filler. Which content is best?",
       options: [
@@ -385,7 +385,7 @@ export default {
       id: "b25",
       topic: "a3",
       level: 2,
-      source: { lesson: "eng.improve.a3", quote: "The A3 owner, the one person responsible for the problem, writes it, often in pencil, because it changes as he learns." },
+      source: { lesson: "eng.improve.a3", quote: "The A3 owner, the one person responsible for the problem, writes it, often in pencil, because it changes as they learn." },
       q: "A plant proudly shows 25 A3s on a wall. Each is typed and neat, and each is dated within a week of the day its problem was closed. None shows pencil changes, an earlier version or a reviewer's initials. What does this most likely tell you?",
       options: [
         "They were written up after the work, so they record results but did little for the owners' thinking",
@@ -432,7 +432,7 @@ export default {
       id: "b28",
       topic: "a3",
       level: 3,
-      source: { lesson: "eng.improve.8d", quote: "Customers typically want D4 and D5 within about ten working days and closure within a few months; a quick report gets accepted more easily than a true one." },
+      source: { lesson: "eng.improve.8d", quote: "Customers often set a deadline for D4 and D5, such as ten working days; a quick report gets accepted more easily than a true one." },
       kind: "best",
       q: "A customer demands D4 and D5 within 10 working days. On day 8 the team has a plausible cause, a worn locating pin, from one measurement, but the test that would confirm it needs two more weeks. What is the best answer to the customer?",
       options: [
