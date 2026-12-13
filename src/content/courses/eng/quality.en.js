@@ -2663,59 +2663,177 @@ export default {
           why: "Everything after 10:00 may be bad. Secure those parts first, then look for the cause.",
         },
       ],
-      teach: [
-        "A nonconforming part that has been found must first stop moving. Quarantine means setting it aside and marking it clearly, usually with a red tag, in a red bin or in a locked cage, so nobody sends it on by mistake.\n\nISO 9001, the international standard for quality management, requires in clause 8.7 that nonconforming product is identified and controlled, so that it is not used or delivered unintentionally.",
-        "Containment is the quick action to protect the customer while you don’t yet know the cause. You go back to the last good measurement and put everything after it in quarantine: at the machine, in the warehouse, in transit and at the customer.\n\nThen you sort: check every part, often with extra people or an outside sorting company. The biggest mistake is not going back far enough, “just this morning’s bin”, while the defect started yesterday.",
-        "Everything goes into a nonconformance report (NCR): what, how many, which order number, who found it, and which decision. The possible decisions: scrap, rework until the part meets the drawing again, repair until it is usable but not to drawing, or use as is with a deviation from the customer.\n\nRework and repair look alike, but only rework gives a part to drawing again.",
-        "Who decides? In many plants an MRB (material review board): quality, production and engineering together, sometimes with purchasing. They weigh function, risk and cost. You never release a safety characteristic without the customer.\n\nThe American quality society ASQ quotes the cost of poor quality as high as 15 to 20% of sales in many companies, and up to 40% in some. Those are rough estimates, but a reason to measure it.",
-        "A familiar sight on a Lean scan: the red cage full of “waiting for a decision”, for weeks. Every part in it is money and space, and information that goes stale: after three weeks nobody remembers which machine it came from.\n\nSharp questions: “How old is the oldest part in quarantine? Who decides, and within how many days?”",
+      parts: [
+        {
+          id: "quarantine",
+          title: "Quarantine",
+          teach: [
+            "A nonconforming part that has been found must first stop moving. Quarantine means setting it aside and marking it clearly, usually with a red tag, in a red bin or in a locked cage, so nobody sends it on by mistake.\n\nISO 9001, the international standard for quality management, requires in clause 8.7 that nonconforming product is identified and controlled, so that it is not used or delivered unintentionally.",
+          ],
+          why: [
+            "A nonconforming part that keeps moving around can be built in or shipped by mistake. By setting it aside at once and marking it visibly, you rule out confusion with good parts.",
+          ],
+          simpler: [
+            "Think of the rotten apple in the fruit bowl. Take it out at once and the rest stays good. Leave it lying and it gets eaten with the others or infects them.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "containment",
+          title: "Containment",
+          teach: [
+            "Containment is the quick action to protect the customer while you don’t yet know the cause. You go back to the last good measurement and put everything after it in quarantine: at the machine, in the warehouse, in transit and at the customer.\n\nThen you sort: check every part, often with extra people or an outside sorting company. The biggest mistake is not going back far enough, “just this morning’s bin”, while the defect started yesterday.",
+          ],
+          why: [
+            "As long as the cause is unknown, you do not know when the defect began. So you go back to the moment when things were certainly good, and take everything after it.",
+          ],
+          simpler: [
+            "Think of the recall of baby food. You call back all jars from the date on which the fault may have started, also those already in the shop and at the customer. Recalling too little leaves dangerous jars behind.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "ncr",
+          title: "The nonconformance report",
+          teach: [
+            "Everything goes into a nonconformance report (NCR): what, how many, which order number, who found it, and which decision. The possible decisions: scrap, rework until the part meets the drawing again, repair until it is usable but not to drawing, or use as is with a deviation from the customer.\n\nRework and repair look alike, but only rework gives a part to drawing again.",
+          ],
+          why: [
+            "A decision without a record cannot be traced later. The report records what there was and what happened to the part, so the customer and the team can find it again.",
+          ],
+          simpler: [
+            "Think of the damage form of the insurer. It states what is broken, how much damage, who saw it and what is decided. Without the form there is trouble later about what really happened.",
+          ],
+          ask: ["r2", "c0"],
+        },
+        {
+          id: "mrb",
+          title: "Who decides: the MRB",
+          teach: [
+            "Who decides? In many plants an MRB (material review board): quality, production and engineering together, sometimes with purchasing. They weigh function, risk and cost. You never release a safety characteristic without the customer.\n\nSources that refer to the American quality society ASQ put the cost of poor quality as high as 15 to 20% of sales in many companies, and up to 40% in some. Those are rough second-hand estimates, but a reason to measure it.",
+          ],
+          why: [
+            "A decision on nonconforming product touches function, risk and cost at once. Different departments at the table each look from their own angle, and a safety characteristic stays with the customer.",
+          ],
+          simpler: [
+            "Think of the meeting of the flat residents about the broken lift. Technicians, residents and owner weigh cost and risk together. Choosing just the cheapest solution can turn out much dearer later.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "waiting",
+          title: "Waiting for a decision",
+          teach: [
+            "A familiar sight on a Lean scan: the red cage full of “waiting for a decision”, for weeks. Every part in it is money and space, and information that goes stale: after three weeks nobody remembers which machine it came from.\n\nSharp questions: “How old is the oldest part in quarantine? Who decides, and within how many days?”",
+          ],
+          why: [
+            "Parts that wait cost space and money, and their history fades. A fixed deadline and an owner force a decision before the information is gone.",
+          ],
+          simpler: [
+            "Think of the junk drawer with the broken things you want to repair later. Every item takes up room, and after years nobody remembers what it was from. Without a moment to decide, the drawer stays full.",
+          ],
+          ask: ["r4"],
+        },
+        {
+          id: "turning",
+          title: "Example: the turning shop",
+          example: {
+            kind: "worked",
+            text: "At a turning shop the operator measures a bore of 12.025 mm at 14:00, while the upper limit is 12.018 mm. The last good measurement was at 10:00. The machine makes 30 parts an hour, so about 120 parts are suspect: 85 are still at the machine, 35 are already in the warehouse.\n\nContainment: stop the machine, all 120 into quarantine with a red tag, the warehouse blocks the lot in the system. Sorting with a go/no-go gauge, 30 seconds per part: an hour’s work. Result: 22 parts out of spec. NCR raised. MRB decision: rework is impossible, because the hole is already too big, so 22 parts scrap.",
+          },
+          ask: ["r5"],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "At a turning shop the operator measures a bore of 12.025 mm at 14:00, while the upper limit is 12.018 mm. The last good measurement was at 10:00. The machine makes 30 parts an hour, so 4 hours × 30 = 120 parts are suspect: 85 are still at the machine, 35 are already in the warehouse.\n\nContainment: stop the machine, all 120 into quarantine with a red tag, the warehouse blocks the lot in the system. Sorting with a go/no-go gauge, 30 seconds per part: an hour’s work. Result: 22 parts out of spec. NCR raised. MRB decision: rework is impossible, because the hole is already too big, so 22 parts scrap.",
-      },
       said: "What engineers say: “Last good measurement was at ten? Then everything after that goes into quarantine, including what’s already in the warehouse. Contain first, then the cause.”",
       recall: [
         {
-          q: "A machine makes 40 parts an hour. The last good measurement was at 07:30, the defect is found at 11:00. How many parts do you put in quarantine?",
-          number: 140,
-          tolerance: 0.5,
-          unit: "parts",
-          hint: "Number of hours since the last good measurement times the number of parts per hour.",
-          why: "From 07:30 to 11:00 is 3.5 hours; 3.5 × 40 = 140 parts.",
-        },
-        {
-          q: "What is the difference between rework and repair?",
+          q: "An operator finds a part that is out of spec. What do you do with that part right away?",
           options: [
-            "Rework is always cheaper than repair",
-            "Only rework gives a part to drawing again",
-            "Only the customer may carry out a repair",
-            "There is no difference, they are two words",
+            "Set it aside and mark it clearly",
+            "Send it on to the next step with a note on the part",
+            "Leave it at the machine until the shift leader comes",
+            "Scrap the part at once without a report",
           ],
-          answer: "Only rework gives a part to drawing again",
-          why: "A repaired part is usable but differs from the drawing, so it needs a deviation.",
+          answer: "Set it aside and mark it clearly",
+          why: "The part must stop moving: set aside and clearly marked, so nobody sends it on.",
         },
         {
-          q: "What is the purpose of containment?",
+          q: "A defect has been found and nobody knows the cause. What is the aim of the containment you start at once?",
           options: [
-            "Finding the root cause of the defect as fast as possible",
-            "Pointing out the shift responsible",
-            "Filling in the nonconformance report neatly",
-            "Protecting the customer while the cause is unknown",
+            "Protect the customer while the cause is unknown",
+            "Find the cause of the defect as quickly as possible",
+            "Point out the shift with the defect",
+            "Fill in the nonconformance report neatly",
           ],
-          answer: "Protecting the customer while the cause is unknown",
-          why: "Containment is quick and temporary: secure and sort the suspect parts. You look for the cause after that.",
+          answer: "Protect the customer while the cause is unknown",
+          why: "Containment is quick and temporary: secure and sort suspect parts. You look for the cause afterwards.",
         },
         {
-          q: "A nonconformity affects a safety characteristic. Who must agree before you ship the parts “use as is”?",
+          q: "Which details belong in a nonconformance report? Select all that apply.",
+          kind: "all",
           options: [
+            "What deviates and how many parts it concerns",
+            "The selling price of the part",
+            "The order number",
+            "Who found the deviation",
+            "The private details of the operator",
+            "The decision about the part",
+          ],
+          answers: [
+            "What deviates and how many parts it concerns",
+            "The order number",
+            "Who found the deviation",
+            "The decision about the part",
+          ],
+          why: "A nonconformance report records what, how many, which order number, who found it and which decision. Price and private details do not belong in it.",
+        },
+        {
+          q: "A deviation affects a safety characteristic and the MRB wants to use the parts as they are. Who has to agree to that?",
+          options: [
+            "The shift leader who assesses the deviation",
+            "The buyer of the deviating parts",
+            "The customer, through a deviation for it",
             "The operator who found it",
-            "The shift leader on duty",
-            "The customer, in writing",
-            "The supplier’s buyer",
           ],
-          answer: "The customer, in writing",
-          why: "Using nonconforming parts needs a deviation from the customer, and certainly for safety.",
+          answer: "The customer, through a deviation for it",
+          why: "You never release a safety characteristic without the customer; use as is needs a deviation from the customer.",
+        },
+        {
+          q: "The red cage has been full for weeks with parts waiting for a decision. What is the best question to ask?",
+          kind: "best",
+          options: [
+            "Who put the parts into the cage on the shop floor",
+            "How old is the oldest part, and who decides within how many days",
+            "Whether the cage could be made bigger for these parts",
+            "Which colour of label would be the best one to use",
+          ],
+          answer: "How old is the oldest part, and who decides within how many days",
+          close: "Who put the parts into the cage on the shop floor",
+          why: "Waiting parts cost money and space, and their information goes stale. A deadline and an owner make a decision enforceable.",
+        },
+        {
+          q: "Put the actions in the right order after an operator has found a nonconforming part.",
+          kind: "order",
+          items: [
+            "Put the part in quarantine",
+            "Go back to the last good measurement and quarantine everything after it",
+            "Sort the suspect parts",
+            "Make a nonconformance report with the decision",
+          ],
+          why: "First stop moving, then contain, then sort and finally record the decision in the report.",
+        },
+      ],
+      practice: [
+        {
+          q: "Match each term to its explanation.",
+          kind: "match",
+          pairs: [
+            ["Quarantine", "Set suspect parts aside and mark them"],
+            ["Containment", "Protect the customer while the cause is unknown"],
+            ["Rework", "Make the part meet the drawing again"],
+            ["MRB", "Quality, production and engineering deciding together"],
+          ],
+          why: "Quarantine is setting aside, containment protects the customer, rework restores the part to drawing and the MRB decides together.",
         },
       ],
       situation: {
@@ -2769,21 +2887,91 @@ export default {
           why: "A severity of 9 or 10 means a safety or legal risk; it gets action whatever the RPN.",
         },
       ],
-      teach: [
-        "FMEA (failure mode and effects analysis) is a structured team session to find risks before launch, on paper, instead of at the customer. A PFMEA (process FMEA) looks at each process step; a DFMEA (design FMEA) at each design function.\n\nPer line the team asks: how can it fail (the failure mode), what happens then (the effect), why would it happen (the cause), and what do we already do to prevent or detect it (the controls)?",
-        "Each line gets three scores from 1 to 10. Severity: how bad the effect is; 9 or 10 means a safety or legal problem. Occurrence: how likely the cause is. Detection: how likely we catch it before it leaves us.\n\nCareful: detection is inverted. 1 means almost certain to catch it, 10 means no chance. The classic risk priority number is RPN = S × O × D, from 1 to 1,000.",
-        "RPN has problems: very different risks get the same number, and teams learn to score just under the threshold for action.\n\nThe AIAG-VDA FMEA handbook (2019, the joint American and German automotive standard) replaced it with Action Priority (AP): high, medium or low, from a table that weighs severity first, then occurrence, then detection. Many plants still show both.",
-        "Each score has its own lever. Only a design change lowers severity, because severity is about the effect. Prevention lowers occurrence: better tooling, or a poka-yoke, a device that makes the error impossible. Better checks lower detection.\n\nA typical failure: the team answers a severity-9 risk with “train the operators”. Training is one of the weakest controls; ask what changes in the machine or the product.",
-        "Timing is everything. An FMEA done before design freeze (the date after which the design may no longer change) can still change product and process. One written after start of production, just to fill the customer’s approval file (the PPAP, next lesson), is paperwork.\n\nGood FMEAs have design, process engineering, quality, maintenance and an operator in the room, and are updated after every complaint.",
+      parts: [
+        {
+          id: "scope",
+          title: "What is an FMEA?",
+          teach: [
+            "FMEA (failure mode and effects analysis) is a structured team session to find risks before launch, on paper, instead of at the customer. A PFMEA (process FMEA) looks at each process step; a DFMEA (design FMEA) at each design function.\n\nPer line the team asks: how can it fail (the failure mode), what happens then (the effect), why would it happen (the cause), and what do we already do to prevent or detect it (the controls)?",
+          ],
+          why: [
+            "On paper a defect costs nothing, at the customer a lot. By asking per step what can go wrong, what the effect is and what already happens, you find risks while changing is still cheap.",
+          ],
+          simpler: [
+            "Think of the wedding schedule. Beforehand you work out what can go wrong, what then happens and what you already do about it. On the day itself rain on the tables is much harder to solve.",
+          ],
+          ask: ["r4"],
+        },
+        {
+          id: "scores",
+          title: "Severity, occurrence and detection",
+          teach: [
+            "Each line gets three scores from 1 to 10. Severity: how bad the effect is; 9 or 10 means a safety or legal problem. Occurrence: how likely the cause is. Detection: how likely we catch it before it leaves us.\n\nCareful: detection is inverted. 1 means almost certain to catch it, 10 means no chance. The classic risk priority number is RPN = S × O × D, from 1 to 1,000.",
+          ],
+          why: [
+            "A risk has three sides: how bad, how often and how late you notice it. Scoring them separately shows where the weakness lies, and the inverted detection scale keeps a high number meaning bad.",
+          ],
+          simpler: [
+            "Think of the leak in the roof. How bad is the water in the house, how often does it rain that hard, and how fast do you notice the drops in the attic? Each question is a score of its own, and together they say how dangerous the leak is.",
+          ],
+          ask: ["r0", "r1"],
+        },
+        {
+          id: "rpn",
+          title: "RPN and Action Priority",
+          teach: [
+            "RPN has problems: very different risks get the same number, and teams learn to score just under the threshold for action.\n\nThe AIAG-VDA FMEA handbook (2019, the joint American and German automotive standard) replaced it with Action Priority (AP): high, medium or low, from a table that weighs severity first, then occurrence, then detection. Many plants still show both.",
+          ],
+          why: [
+            "A product of three scores hides which score is high. Action Priority therefore looks at severity first, so a serious risk does not vanish behind a low number.",
+          ],
+          simpler: [
+            "Think of the colours of the travel advice: green, orange or red. The colour tells you at once how serious it is, instead of having to dig the reason out of a sum.",
+          ],
+          ask: ["r5"],
+        },
+        {
+          id: "levers",
+          title: "Which action lowers which score?",
+          teach: [
+            "Each score has its own lever. Only a design change lowers severity, because severity is about the effect. Prevention lowers occurrence: better tooling, or a poka-yoke, a device that makes the error impossible. Better checks lower detection.\n\nA typical failure: the team answers a severity-9 risk with “train the operators”. Training is one of the weakest controls; ask what changes in the machine or the product.",
+          ],
+          why: [
+            "Each score hangs on something else: the effect, the cause or the finding. So only an action in the right place helps, and training takes hold of nothing in the product or the machine.",
+          ],
+          simpler: [
+            "Think of the staircase with the loose tile. A soft floor beneath makes a fall less bad, a new tile prevents the fall, and a sign only lets you notice sooner. Each action works on another side.",
+          ],
+          ask: ["r2", "c0"],
+        },
+        {
+          id: "timing",
+          title: "Timing and team",
+          teach: [
+            "Timing is everything. An FMEA done before design freeze (the date after which the design may no longer change) can still change product and process. One written after start of production, just to fill the customer’s approval file (the file with which a supplier proves the process can make good parts), is paperwork.\n\nGood FMEAs have design, process engineering, quality, maintenance and an operator in the room, and are updated after every complaint.",
+          ],
+          why: [
+            "As long as the design can still change, a finding costs little. After that the FMEA becomes paperwork, and a team without the people from the shop floor misses the risks they see.",
+          ],
+          simpler: [
+            "Think of the moving plan. Before the moving van arrives you can still adjust the route. After that you stand with the sofa in the stairwell and no plan helps any more.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "hub",
+          title: "Example: the wheel hub",
+          example: {
+            kind: "worked",
+            text: "Step: press a bearing into a wheel hub housing (the part the wheel turns in). Failure mode: bearing not fully seated. Effect: bearing walks out, noise, possible wheel damage: S = 8.\n\nCause: press force too low from worn tooling: O = 5. Current control: operator looks at it: D = 7. De RPN is dan 280.\n\nAction: force-displacement monitoring on the press (it records force against travel) rejecting every part whose curve leaves the allowed band: D = 2. The new RPN is 80. Severity stays 8, because only a design change can make the effect less bad.",
+          },
+          ask: ["r6"],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "Step: press a bearing into a wheel hub housing (the part the wheel turns in). Failure mode: bearing not fully seated. Effect: bearing walks out, noise, possible wheel damage: S = 8.\n\nCause: press force too low from worn tooling: O = 5. Current control: operator looks at it: D = 7. RPN = 8 × 5 × 7 = 280.\n\nAction: force-displacement monitoring on the press (it records force against travel) rejecting every part whose curve leaves the allowed band: D = 2. New RPN = 8 × 5 × 2 = 80. Severity stays 8, because only a design change can make the effect less bad.",
-      },
       said: "What engineers say: “Severity nine and we’re relying on a visual check? That’s a detection of seven at best. We need a poka-yoke there before start of production.”",
       recall: [
         {
-          q: "A failure mode scores Severity 7, Occurrence 4, Detection 5. What is the RPN?",
+          q: "A failure mode scores severity 7, occurrence 4, detection 5. What is the RPN?",
           number: 140,
           tolerance: 0.5,
           unit: "",
@@ -2792,35 +2980,88 @@ export default {
         {
           q: "What does a detection score of 1 mean?",
           options: [
-            "The failure will almost certainly not be detected",
-            "The failure is almost certainly detected",
-            "The failure occurs once",
+            "The failure is almost certainly not caught",
+            "The failure is almost certainly caught",
+            "The failure is rare",
             "The failure is harmless",
           ],
-          answer: "The failure is almost certainly detected",
+          answer: "The failure is almost certainly caught",
           why: "The detection scale is inverted: low is good.",
         },
         {
           q: "Which action can lower the severity score?",
           options: [
-            "Adding a camera check",
-            "Training the operators",
-            "More frequent maintenance",
-            "Changing the design so the effect is less harmful",
+            "Add a camera check to see the effect",
+            "Train the operators on the effect of the failure",
+            "Do maintenance on the machine more often",
+            "Change the design so the effect is less bad",
           ],
-          answer: "Changing the design so the effect is less harmful",
+          answer: "Change the design so the effect is less bad",
           why: "Severity is about the effect; only changing the design changes the effect.",
         },
         {
-          q: "When does an FMEA add the most value?",
+          q: "When does an FMEA yield the most?",
           options: [
-            "Before design and process are frozen",
+            "Before design and process are fixed",
             "Right after the first customer complaint",
-            "When the PPAP file is being assembled",
-            "At the yearly audit",
+            "When the approval file is put together",
+            "At the start of production",
           ],
-          answer: "Before design and process are frozen",
-          why: "That is when the findings can still change the product and the process cheaply.",
+          answer: "Before design and process are fixed",
+          why: "Then the findings can still change the product and the process cheaply.",
+        },
+        {
+          q: "A team works out per process step how it goes wrong, what the effect is and what already happens to prevent it. Which session is this?",
+          options: [
+            "A gauge R&R study of the process step",
+            "A process FMEA",
+            "A capability study of the process step",
+            "A control chart training",
+          ],
+          answer: "A process FMEA",
+          why: "Finding risks per process step before launch is a process FMEA.",
+        },
+        {
+          q: "Which statements about RPN and Action Priority (AP) are true? Select all that apply.",
+          kind: "all",
+          options: [
+            "Very different risks can get the same RPN",
+            "AP is the same calculation as the RPN under another name",
+            "AP gives the outcome high, medium or low",
+            "AP looks at severity first",
+            "An RPN under the threshold makes a serious risk safe",
+          ],
+          answers: [
+            "Very different risks can get the same RPN",
+            "AP gives the outcome high, medium or low",
+            "AP looks at severity first",
+          ],
+          why: "The RPN gives different risks the same number. AP gives high, medium or low from a table that looks at severity first. AP is not the same calculation and a low RPN does not make a serious risk safe.",
+        },
+        {
+          q: "A failure mode scores severity 9, occurrence 3 and detection 8 and is now covered by a visual check. What is the best next step?",
+          kind: "best",
+          options: [
+            "Introduce automatic detection or a poka-yoke",
+            "Train the operators again",
+            "Lower the severity score on paper",
+            "Leave the failure mode, the chance is low",
+          ],
+          answer: "Introduce automatic detection or a poka-yoke",
+          close: "Train the operators again",
+          why: "With high severity the control counts. A poka-yoke or automatic detection does not rely on attention; training is one of the weakest measures.",
+        },
+      ],
+      practice: [
+        {
+          q: "Match each action to the score it lowers.",
+          kind: "match",
+          pairs: [
+            ["Change the design", "Severity"],
+            ["A poka-yoke that prevents the error", "Occurrence"],
+            ["A better check", "The detection score"],
+          ],
+          why: "The design changes the effect, prevention lowers the occurrence and a better check lowers the detection score.",
         },
       ],
       situation: {
@@ -2869,65 +3110,182 @@ export default {
         {
           q: "A gauge R&R study (a test of how much a measuring instrument varies) shows the measurement system uses 45% of the tolerance. What does that mean?",
           options: [
-            "The gauge is fine",
-            "45% of the parts are bad",
+            "The gauge is perfectly suited for this characteristic",
+            "45% of the measured parts are rejected",
             "Almost half the tolerance is eaten by measurement noise",
-            "The process is 45% capable",
+            "The process is 45% capable according to the study",
           ],
           answer: "Almost half the tolerance is eaten by measurement noise",
           why: "Near the limits you can’t trust good/bad decisions; above 30% the gauge is not acceptable.",
         },
       ],
-      teach: [
-        "The control plan is a table that says, for every process step, which characteristics are checked: the spec, the gauge (measuring instrument), sample size and frequency, who checks, how it’s recorded, and the reaction plan. It is the bridge from the FMEA to the shop floor.\n\nExample row: “Bore Ø30 +0.021/0, air gauge (measures the bore with air pressure), 1 part in 20, operator, SPC chart; if out: stop, quarantine back to the last good check, call the team leader.”",
-        "Measuring is a process with its own variation. MSA (measurement system analysis) checks how much.\n\nThe best-known study is gauge R&R: for example 10 parts, 3 operators, each part measured 3 times, 90 readings in total. Repeatability is the spread when the same person measures the same part with the same gauge. Reproducibility is the difference between people. R&R stands for the two together.",
-        "The result is shown as % of tolerance: the measurement spread (6σ of the gauge) divided by the tolerance width. Under 10%: good. 10 to 30%: acceptable, depending on use and cost. Over 30%: not acceptable.\n\nAt 30%, a part near a limit can be called good one time and bad the next. Shifts then disagree, and people get blamed for the gauge.",
-        "Rule of ten: the gauge resolution, the smallest step it can show, should be at most a tenth of the tolerance. A caliper (a sliding measuring tool) reading to 0.01 mm is useless on a 0.02 mm tolerance; you need a micrometer reading to 0.001 mm.\n\nSharp question before any Cpk discussion: “Has this gauge had an R&R, with the people who actually use it?”",
-        "PPAP (Production Part Approval Process) is the automotive package a supplier submits before shipping series parts: drawing and dimensional results, FMEA, control plan, MSA, capability studies, sample parts, and a signed Part Submission Warrant (PSW), the one-page summary.\n\nLevel 3, everything submitted, is the default. Underneath the paperwork it answers one question: can this process make good parts at rate?",
+      parts: [
+        {
+          id: "plan",
+          title: "The control plan",
+          teach: [
+            "The control plan is a table that says, for every process step, which characteristics are checked: the spec, the gauge (measuring instrument), sample size and frequency, who checks, how it’s recorded, and the reaction plan. It is the bridge from the FMEA to the shop floor.\n\nExample row: “Bore Ø30 +0.021/0, air gauge (measures the bore with air pressure), 1 part in 20, operator, SPC chart; if out: stop, quarantine back to the last good check, call the team leader.”",
+          ],
+          why: [
+            "A risk the FMEA finds only helps if someone on the shop floor does something with it. The control plan fixes per step what you check, how, and what happens at a deviation.",
+          ],
+          simpler: [
+            "Think of the inspection report of the MOT. Per component it states what is looked at, how, how often and what happens on a fail. That way the mechanic does not have to guess what is expected.",
+          ],
+          ask: ["r2"],
+        },
+        {
+          id: "msa",
+          title: "Measuring is a process too",
+          teach: [
+            "Measuring is a process with its own variation. MSA (measurement system analysis) checks how much.\n\nThe best-known study is gauge R&R: for example 10 parts, 3 operators, each part measured 3 times, 90 readings in total. Repeatability is the spread when the same person measures the same part with the same gauge. Reproducibility is the difference between people. R&R stands for the two together.",
+          ],
+          why: [
+            "Every reading contains the spread of the gauge and the people. By having the same parts measured repeatedly and by different people, you separate that measurement noise from the real spread.",
+          ],
+          simpler: [
+            "Think of weighing the suitcase at the desk. Different staff weigh on the same scale and still write down other weights. Then the figure partly says something about the weighing itself and not only about the suitcase.",
+          ],
+          ask: ["r4", "c0"],
+        },
+        {
+          id: "pct",
+          title: "How much measurement noise is acceptable?",
+          teach: [
+            "The result is shown as % of tolerance: the measurement spread (6σ of the gauge) divided by the tolerance width. Under 10%: good. 10 to 30%: acceptable, depending on use and cost. Over 30%: not acceptable.\n\nAt 30%, a part near a limit can be called good one time and bad the next. Shifts then disagree, and people get blamed for the gauge.",
+          ],
+          why: [
+            "If the measurement spread eats a large part of the tolerance, a part near a limit is called good one time and bad the next. So you judge the gauge by how much of the tolerance it uses.",
+          ],
+          simpler: [
+            "Think of the fever thermometer that wobbles a lot itself. Then the reading says more about the thermometer than about the patient, especially close to the fever limit. The bigger the wobble, the less you can trust the reading.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "rule",
+          title: "Resolution: the rule of ten",
+          teach: [
+            "Rule of ten: the gauge resolution, the smallest step it can show, should be at most a tenth of the tolerance. A caliper (a sliding measuring tool) reading to 0.01 mm is useless on a 0.02 mm tolerance; you need a micrometer reading to 0.001 mm.\n\nSharp question before any Cpk discussion: “Has this gauge had an R&R, with the people who actually use it?”",
+          ],
+          why: [
+            "A gauge cannot measure finer than its smallest reading step. If that step is already large compared with the tolerance, you can no longer tell good and bad parts apart.",
+          ],
+          simpler: [
+            "Think of the stopwatch for timing sprinters. Stopwatches that only show whole minutes are useless for sprints. The device must show finer steps than the difference you are looking for.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "ppap",
+          title: "PPAP",
+          teach: [
+            "PPAP (Production Part Approval Process) is the automotive package a supplier submits before shipping series parts: drawing and dimensional results, FMEA, control plan, MSA, capability studies, sample parts, and a signed Part Submission Warrant (PSW), the one-page summary.\n\nLevel 3, everything submitted, is the default. Underneath the paperwork it answers one question: can this process make good parts at rate?",
+          ],
+          why: [
+            "A customer wants to see before series production that a process can make good parts at rate. The package therefore bundles the evidence: drawing, risks, control plan, measuring system and capability.",
+          ],
+          simpler: [
+            "Think of the dress rehearsal before the premiere. You show beforehand that everything works, at pace, with the real actors. Whoever skips the rehearsal lets the audience find the mistakes.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "shaft",
+          title: "Example: the 20 mm shaft",
+          example: {
+            kind: "faded",
+            text: "Control plan line for a shaft with an outside diameter of 20 ±0.02 mm (tolerance 0.04 mm). The proposal is a digital caliper with 0.01 mm resolution. Rule of ten: you need 0.004 mm or better, so the caliper fails.\n\nThe alternative is a micrometer (0.001 mm). A gauge R&R of 10 parts × 3 operators × 3 repeats gives 90 readings and a measurement spread (6σ) of 0.006 mm.",
+            ask: "Does the micrometer fall in an acceptable %GRR band, and what goes into the control plan?",
+            reveal: "The measurement spread is 0.006 mm on a tolerance of 0.04 mm: about 15% of the tolerance. That falls in the 10 to 30% band: acceptable, depending on use and cost.\n\nIn the control plan: characteristic Ø20 ±0.02, micrometer 0.001 mm, 5 parts per hour, operator, SPC chart, and a reaction plan for a signal. Also ask whether the R&R was done by the people who actually use the gauge.",
+          },
+          ask: ["r5"],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "Control plan line for a shaft with an outside diameter of 20 ±0.02 mm (tolerance 0.04 mm). The proposal is a digital caliper with 0.01 mm resolution. Rule of ten: you need 0.004 mm or better, so the caliper fails.\n\nThe alternative is a micrometer (0.001 mm). A gauge R&R of 10 parts × 3 operators × 3 repeats gives 90 readings and a measurement σ of 0.001 mm.",
-        ask: "What percentage of the tolerance does the micrometer use (%GRR), and what goes into the control plan?",
-        reveal: "Six times the measurement σ is 0.006 mm: 0.006 / 0.04 = 15% of tolerance. That falls in the 10 to 30% band: acceptable, depending on use and cost.\n\nIn the control plan: characteristic Ø20 ±0.02, micrometer 0.001 mm, 5 parts per hour, operator, SPC chart, and a reaction plan for a signal. Also ask whether the R&R was done by the people who actually use the gauge.",
-      },
       said: "What engineers say: “Before we argue about the Cpk, has anyone done an R&R on that gauge? If it eats 40% of the tolerance, we’re measuring noise.”",
       recall: [
         {
-          q: "The tolerance is 0.05 mm. Following the rule of ten, what is the coarsest gauge resolution you may use, in mm?",
+          q: "The tolerance is 0.05 mm. According to the rule of ten, what is the coarsest resolution your gauge may have, in mm?",
           number: 0.005,
           tolerance: 0.0001,
           unit: "mm",
           why: "A tenth of the tolerance: 0.05 / 10 = 0.005 mm.",
         },
         {
-          q: "The measurement spread (6σ of the gauge) is 0.012 mm on a tolerance of 0.04 mm. What is the %GRR (gauge R&R as a percentage of tolerance)?",
-          number: 30,
-          tolerance: 0.5,
-          unit: "%",
-          why: "0.012 / 0.04 = 0.30: right at the limit of acceptable.",
-        },
-        {
-          q: "Which of these belongs in a control plan line?",
+          q: "A gauge R&R shows that the gauge uses 20% of the tolerance, and a better gauge costs a lot of money. What is the best conclusion?",
+          kind: "best",
           options: [
-            "The cost price of the part",
-            "The reaction plan when a check fails",
-            "The operator’s shift preference",
-            "The supplier’s turnover",
+            "Acceptable, depending on use and cost",
+            "Good, since it is under 30%",
+            "Not acceptable, since it is above 10%",
+            "Useless for good/bad decisions",
           ],
-          answer: "The reaction plan when a check fails",
-          why: "A control plan says what is checked, how, how often, by whom, and what to do when it fails.",
+          answer: "Acceptable, depending on use and cost",
+          close: "Good, since it is under 30%",
+          why: "Between 10 and 30% a gauge is acceptable, depending on use and cost. Under 10% it is good, over 30% not acceptable.",
         },
         {
-          q: "What is PPAP really meant to prove?",
+          q: "You write a line for a bore in a control plan. Which details belong in it?",
+          options: [
+            "The cost price and selling price of the bore",
+            "The gauge, the sample and the reaction plan",
+            "The shift preferences and break times of the operators",
+            "The turnover and payment terms of the supplier",
+          ],
+          answer: "The gauge, the sample and the reaction plan",
+          why: "A control plan says what you check, with which gauge, how often, by whom, and what you do if it goes wrong.",
+        },
+        {
+          q: "A supplier submits a PPAP with drawing, FMEA, control plan and capability studies. What must that package mainly show?",
           options: [
             "That the supplier has an ISO certificate",
-            "That the drawing is correct",
-            "That the process can make good parts at the required rate",
-            "That the price has been agreed",
+            "That the drawing is right",
+            "That the process can make good parts at the requested rate",
+            "That the price of the package has been agreed",
           ],
-          answer: "That the process can make good parts at the required rate",
-          why: "All the elements together show capability, control and measurement before series supply.",
+          answer: "That the process can make good parts at the requested rate",
+          why: "All the parts together show capability, control and measuring before series delivery.",
+        },
+        {
+          q: "A gauge R&R has ten parts measured by three operators, each part three times. What can you judge with it? Select all that apply.",
+          kind: "all",
+          options: [
+            "Whether the process is capable",
+            "How well one person repeats the same part with the same gauge",
+            "How fast the operators measure",
+            "The difference in result between the operators",
+          ],
+          answers: [
+            "How well one person repeats the same part with the same gauge",
+            "The difference in result between the operators",
+          ],
+          why: "The study separates repeatability (same person, same gauge) from reproducibility (difference between people). It does not measure capability or measuring speed.",
+        },
+        {
+          q: "A characteristic has a tolerance of 0.10 mm. The proposed gauge reads to 0.05 mm. What is the best response?",
+          kind: "best",
+          options: [
+            "Repeat the readings and average them",
+            "Choose a finer gauge, since the resolution is too coarse",
+            "Widen the tolerance",
+            "Accept the gauge, since it reads fine enough",
+          ],
+          answer: "Choose a finer gauge, since the resolution is too coarse",
+          close: "Repeat the readings and average them",
+          why: "A tenth of 0.10 mm is 0.01 mm. A gauge of 0.05 mm is far too coarse; averaging does not make the reading step finer.",
+        },
+      ],
+      practice: [
+        {
+          q: "Match each term to its explanation.",
+          kind: "match",
+          pairs: [
+            ["Repeatability", "Spread when one person measures the same part with the same gauge"],
+            ["Reproducibility", "Difference in result between people"],
+            ["PSW", "The signed summary sheet of a PPAP"],
+            ["Control plan", "Table of what you check and what happens at a deviation"],
+          ],
+          why: "Repeatability and reproducibility are the two parts of R&R, the PSW summarises the PPAP and the control plan says what you check.",
         },
       ],
       situation: {
@@ -2985,61 +3343,171 @@ export default {
           why: "Why could a person make that error, and why did nothing in the process catch it? Instruction alone rarely prevents a repeat.",
         },
       ],
-      teach: [
-        "8D (eight disciplines) is the standard method for solving a customer complaint structurally. Ford published it in 1987 in the Team Oriented Problem Solving manual; later a step D0 was added, preparation and emergency actions.\n\nThe steps: D1 team, D2 describe the problem, D3 containment, D4 root cause, D5 choose the action, D6 implement and verify, D7 prevent recurrence, also on other products, and D8 thank the team and close.",
-        "D2 is underrated. A good problem description says what, where, when and how many, and what it is not: “bore too big, only on machine 4, only on night shift, not on machine 5 with the same program”. That “is / is not” already rules out half the causes.\n\nFor D4 you use the Ishikawa diagram, also called the fishbone: the possible causes in groups, the 6 Ms: man, machine, method, material, measurement and mother nature (the environment).",
-        "Then you dig deeper with the 5 whys, a method Toyota made famous: keep asking why until you reach something you can change in the process. Five is a guide, not a rule.\n\nA strong 8D has two causes: why did the defect occur, and why did it escape? The escape point is the first place in the process where the defect should have been found and wasn’t.",
-        "A cause is only proven when you can switch the problem on and off: cause back, defect back; cause gone, defect gone. Without that test it is a hunch.\n\nThe corrective action removes the cause permanently. That is different from containment, which only protects the customer. Customer guidelines differ, but containment often has to be in place within 24 hours and the full 8D within a few weeks.",
-        "What experts are critical of: 8D reports that look right on paper, with “human error” as the cause and “training” as the action. That is a red flag: why could a person make that error, and why did nothing catch it?\n\nStrong actions sit high on the ladder: first change the design or add a poka-yoke (a device that makes the error impossible), then automatic detection, and only after that instruction and training.",
+      parts: [
+        {
+          id: "steps",
+          title: "The steps of 8D",
+          teach: [
+            "8D (eight disciplines) is the standard method for solving a customer complaint structurally. Ford developed the method in the 1980s; the manual Team Oriented Problem Solving (1987) is often named as the source; later a step D0 was added, preparation and emergency actions.\n\nThe steps: D1 team, D2 describe the problem, D3 containment, D4 root cause, D5 choose the action, D6 implement and verify, D7 prevent recurrence, also on other products, and D8 thank the team and close.",
+          ],
+          why: [
+            "A fixed series of steps stops a team from jumping straight to a solution. First the problem and protecting the customer, then the cause, then the action and finally preventing a repeat.",
+          ],
+          simpler: [
+            "Think of the water pipe that leaks. You turn off the main tap, find the leak, repair it and check whether the rest of the house has weak spots too. Those steps belong in a fixed order.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "isnot",
+          title: "Problem description and fishbone",
+          teach: [
+            "D2 is underrated. A good problem description says what, where, when and how many, and what it is not: “bore too big, only on machine 4, only on night shift, not on machine 5 with the same program”. That “is / is not” already rules out half the causes.\n\nFor D4 you use the Ishikawa diagram, also called the fishbone: the possible causes in groups, the 6 Ms: man, machine, method, material, measurement and mother nature (the environment).",
+          ],
+          why: [
+            "What a problem is not rules out causes: what differs on the faulty machine from the good one points to the cause. The fishbone diagram makes sure you forget no group of causes.",
+          ],
+          simpler: [
+            "Think of working out why the lamp fails. Only in the hallway, not in the kitchen on the same fuse. What is not broken rules out causes and shows where to look.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "whys",
+          title: "5 whys and the escape point",
+          teach: [
+            "Then you dig deeper with the 5 whys, a method Toyota made famous: keep asking why until you reach something you can change in the process. Five is a guide, not a rule.\n\nA strong 8D has two causes: why did the defect occur, and why did it escape? The escape point is the first place in the process where the defect should have been found and wasn’t.",
+          ],
+          why: [
+            "A defect has two causes: why it arose and why it was not found. Continuing to ask why brings you to something in the process you can change, instead of to a person.",
+          ],
+          simpler: [
+            "Think of the child who keeps asking why. Every answer raises a new question, until you reach the real answer that you can tackle. At the escape point you ask why nobody saw it.",
+          ],
+          ask: ["r2"],
+        },
+        {
+          id: "proof",
+          title: "Proving a cause",
+          teach: [
+            "A cause is only proven when you can switch the problem on and off: cause back, defect back; cause gone, defect gone. Without that test it is a hunch.\n\nThe corrective action removes the cause permanently. That is different from containment, which only protects the customer. Customer guidelines differ, but containment often has to be in place within 24 hours and the full 8D within a few weeks.",
+          ],
+          why: [
+            "A hunch can be chance. If you can switch the problem on and off by bringing the cause back and removing it, you know the cause really belongs to the defect.",
+          ],
+          simpler: [
+            "Think of the washing machine that leaks as soon as the cotton programme runs. Switch that programme on and it leaks. Switch it off and it stays dry. Then you know the programme is the cause, and not the cat in the kitchen.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "critic",
+          title: "Strong and weak actions",
+          teach: [
+            "What experts are critical of: 8D reports that look right on paper, with “human error” as the cause and “training” as the action. That is a red flag: why could a person make that error, and why did nothing catch it?\n\nStrong actions sit high on the ladder: first change the design or add a poka-yoke (a device that makes the error impossible), then automatic detection, and only after that instruction and training.",
+          ],
+          why: [
+            "Training and an extra check depend on attention, which drops away on a busy day. A design change or poka-yoke works even if nobody thinks of it, so it sits at the top of the ladder.",
+          ],
+          simpler: [
+            "Think of the missed appointment with “human error” as the reason. A reminder in the diary that beeps by itself works better than promising to think of it from now on. A built-in safeguard works better than instruction.",
+          ],
+          ask: ["r4", "c0"],
+        },
+        {
+          id: "brackets",
+          title: "Example: the brackets",
+          example: {
+            kind: "faded",
+            text: "A customer finds 18 brake-line brackets without a thread in the second hole, in a delivery of 6,000. D2: only brackets from the night shift of 12 March, only the second hole. D3: 24,000 brackets in stock and in transit sorted with a thread gauge; 41 found.\n\nWhy no thread? The tap (the tool that cuts the thread) was broken. Why did the machine keep running? The breakage detection was switched off. Why was it off? It gave false alarms after a program change, and was switched off.",
+            ask: "What are the cause of occurrence, the escape point and the corrective actions?",
+            reveal: "Occurrence: the tap broke (dig further: was it past its tool life?). The system cause is that the breakage detection could be switched off without anyone knowing.\n\nEscape point: the machine itself, because the detection that should have caught it was off. Final inspection was only a sample of 5 per 500.\n\nActions: detection reset for the new program, switching it off only with a team leader’s code, and a broken tap tested on and off. D7: all machines with breakage detection checked.",
+          },
+          ask: ["r5"],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "A customer finds 18 brake-line brackets without a thread in the second hole, in a delivery of 6,000. D2: only brackets from the night shift of 12 March, only the second hole. D3: 24,000 brackets in stock and in transit sorted with a thread gauge; 41 found.\n\nWhy no thread? The tap (the tool that cuts the thread) was broken. Why did the machine keep running? The breakage detection was switched off. Why was it off? It gave false alarms after a program change, and was switched off.",
-        ask: "What are the cause of occurrence, the escape point and the corrective actions?",
-        reveal: "Occurrence: the tap broke (dig further: was it past its tool life?). The system cause is that the breakage detection could be switched off without anyone knowing.\n\nEscape point: the machine itself, because the detection that should have caught it was off. Final inspection was only a sample of 5 per 500.\n\nActions: detection reset for the new program, switching it off only with a team leader’s code, and a broken tap tested on and off. D7: all machines with breakage detection checked.",
-      },
       said: "What engineers say: “Training is not an action. Why could that breakage detection be switched off without anyone noticing? That’s your escape point, and it has to be closed.”",
       recall: [
         {
-          q: "A customer finds 45 bad parts in deliveries totalling 150,000 pieces. How many bad parts per million (ppm) is that?",
-          number: 300,
-          tolerance: 0.5,
-          unit: "ppm",
-          hint: "Bad parts divided by delivered parts, times one million.",
-          why: "45 / 150,000 = 0.0003; times 1,000,000 is 300 ppm.",
+          q: "In which step of an 8D do you protect the customer with a temporary measure, before the cause is known?",
+          options: ["D3, containment", "D4, find the cause", "D5, choose the action", "D7, prevent recurrence"],
+          answer: "D3, containment",
+          why: "D3 is containment: protecting the customer while you still look for the cause.",
         },
         {
-          q: "What is the escape point in an 8D?",
+          q: "Which details belong in a good problem description (D2)? Select all that apply.",
+          kind: "all",
           options: [
-            "The process step where the defect first occurred",
-            "The first place the defect should have been found",
+            "Where and when the problem occurs",
+            "Who is to blame for it",
+            "What the problem is not, under equal circumstances",
+            "Which action has already been chosen",
+            "How many parts the problem affects",
+          ],
+          answers: [
+            "Where and when the problem occurs",
+            "What the problem is not, under equal circumstances",
+            "How many parts the problem affects",
+          ],
+          why: "A good description says what, where, when and how many, and what it is not. Blame and action do not belong in it.",
+        },
+        {
+          q: "A bore comes out too big and the customer only finds the defect, although a final inspection exists. Which place is the escape point?",
+          options: [
+            "The process step where the bore arose",
+            "The final inspection, which should have found the defect",
             "The place at the customer where the defect was found",
-            "The warehouse where the bad parts were stored",
+            "The warehouse where the bore was stored",
           ],
-          answer: "The first place the defect should have been found",
-          why: "The escape point explains why the defect got out; it is a second cause next to the occurrence.",
+          answer: "The final inspection, which should have found the defect",
+          why: "The escape point is the first place where the defect should have been found and was not.",
         },
         {
-          q: "When is a cause in D4 proven?",
+          q: "The team thinks a worn tap causes the missing thread. When is that cause proven?",
           options: [
-            "When the team agrees on it unanimously",
-            "When the supplier admits it in the report",
-            "When the 5 whys end at a person",
-            "When you can switch the defect on and off",
+            "When everyone in the team agrees",
+            "When the supplier of the tap admits the cause",
+            "When 5 whys end at the operator",
+            "When you can switch the defect on and off with the tap",
           ],
-          answer: "When you can switch the defect on and off",
+          answer: "When you can switch the defect on and off with the tap",
           why: "Cause back, defect back; cause gone, defect gone. Without that test it is a hunch.",
         },
         {
-          q: "Which corrective action is usually the strongest?",
+          q: "The team looks for a corrective action for a defect that keeps arising in manual assembly. Which action is usually the strongest?",
           options: [
-            "Retraining all operators on the work instruction",
-            "Adding an extra visual check at final inspection",
+            "Retrain the operators on the work instruction",
+            "An extra visual check at the assembly",
             "A poka-yoke that makes the error impossible",
             "A warning sign at the machine",
           ],
           answer: "A poka-yoke that makes the error impossible",
-          why: "A poka-yoke doesn’t depend on attention. Training, signs and visual checks do.",
+          why: "A poka-yoke does not depend on attention. Training, signs and visual checks do.",
+        },
+        {
+          q: "Put these 8D steps in the right order, from the start to the end.",
+          kind: "order",
+          items: [
+            "D2 describe the problem",
+            "D3 containment",
+            "D4 find the cause",
+            "D5 choose an action",
+            "D6 implement and verify",
+          ],
+          why: "First describe, then protect the customer, find the cause, choose an action and implement and verify it.",
+        },
+      ],
+      practice: [
+        {
+          q: "Match each term to its explanation.",
+          kind: "match",
+          pairs: [
+            ["Escape point", "The first place where the defect should have been found"],
+            ["5 whys", "Keep asking why until you reach a cause in the process"],
+            ["Poka-yoke", "A device that makes the error impossible"],
+            ["Corrective action", "Removes the cause permanently"],
+          ],
+          why: "The escape point explains why the defect escaped, 5 whys seeks the cause, a poka-yoke prevents the error and a corrective action removes the cause.",
         },
       ],
       situation: {

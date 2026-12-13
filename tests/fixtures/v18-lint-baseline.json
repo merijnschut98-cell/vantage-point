@@ -1,14 +1,6 @@
 {
   "eng.flow": {},
-  "eng.quality": {
-    "absolute": 2,
-    "offtopic": 14,
-    "shortstem": 10,
-    "length": 4,
-    "definition": 3,
-    "nobody": 2,
-    "echo": 1
-  },
+  "eng.quality": {},
   "eng.mechanics": {
     "absolute": 36,
     "offtopic": 27,

@@ -2658,59 +2658,177 @@ export default {
           why: "Alles na 10:00 kan fout zijn. Eerst die delen veiligstellen, dan pas de oorzaak zoeken.",
         },
       ],
-      teach: [
-        "Een afwijkend deel dat ontdekt is, moet eerst stoppen met bewegen. Quarantaine (quarantine) betekent: apart zetten en duidelijk markeren, meestal met een rood label, in een rode bak of in een afgesloten kooi, zodat niemand het per ongeluk verder stuurt.\n\nISO 9001, de internationale norm voor kwaliteitsmanagement, eist in paragraaf 8.7 dat afwijkend product wordt herkend en beheerst, zodat het niet onbedoeld wordt gebruikt of geleverd.",
-        "Inperking (containment) is de snelle actie om de klant te beschermen zolang je de oorzaak nog niet kent. Je gaat terug tot de laatste goede meting en zet alles daarna in quarantaine: bij de machine, in het magazijn, onderweg en bij de klant.\n\nDaarna sorteer je: elk deel controleren, vaak met extra mensen of een extern sorteerbedrijf. De grootste vergissing is te kort teruggaan, “alleen de bak van vanochtend”, terwijl de fout gisteren al begon.",
-        "Alles komt in een afwijkingsrapport (nonconformance report, NCR): wat, hoeveel, welk ordernummer, wie het ontdekte, en welke beslissing. De mogelijke beslissingen: afkeuren (schroot), nabewerken (rework) tot het deel weer aan de tekening voldoet, repareren tot het bruikbaar is maar niet volgens tekening, of gebruiken zoals het is (“use as is”) met een deviatie van de klant.\n\nNabewerken en repareren lijken op elkaar, maar alleen nabewerken levert weer een deel volgens tekening op.",
-        "Wie beslist? In veel fabrieken een MRB (material review board): kwaliteit, productie en engineering samen, soms met inkoop. Ze wegen functie, risico en kosten. Een veiligheidskenmerk geef je nooit zonder de klant vrij.\n\nDe Amerikaanse kwaliteitsvereniging ASQ noemt kosten van slechte kwaliteit (cost of poor quality) die bij veel bedrijven kunnen oplopen tot 15 à 20% van de omzet, bij sommige tot 40%. Dat zijn ruwe schattingen, maar wel een reden om het te meten.",
-        "Een bekend beeld bij een Lean-scan: de rode kooi die vol staat met “even wachten op een beslissing”, wekenlang. Elk deel daarin is geld en ruimte, en informatie die veroudert: na drie weken weet niemand meer van welke machine het kwam.\n\nScherpe vragen: “Hoe oud is het oudste deel in quarantaine? Wie beslist, en binnen hoeveel dagen?”",
+      parts: [
+        {
+          id: "quarantine",
+          title: "Quarantaine",
+          teach: [
+            "Een afwijkend deel dat ontdekt is, moet eerst stoppen met bewegen. Quarantaine (quarantine) betekent: apart zetten en duidelijk markeren, meestal met een rood label, in een rode bak of in een afgesloten kooi, zodat niemand het per ongeluk verder stuurt.\n\nISO 9001, de internationale norm voor kwaliteitsmanagement, eist in paragraaf 8.7 dat afwijkend product wordt herkend en beheerst, zodat het niet onbedoeld wordt gebruikt of geleverd.",
+          ],
+          why: [
+            "Een afwijkend deel dat blijft rondlopen, kan onbedoeld worden ingebouwd of geleverd. Door het meteen apart te zetten en zichtbaar te markeren, maak je verwarring met goede delen onmogelijk.",
+          ],
+          simpler: [
+            "Denk aan de bedorven appel in de fruitschaal. Haal je de appel meteen eruit, dan blijft de rest goed. Blijft de appel liggen, dan wordt die meegegeten of tast die de andere appels aan.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "containment",
+          title: "Inperking",
+          teach: [
+            "Inperking (containment) is de snelle actie om de klant te beschermen zolang je de oorzaak nog niet kent. Je gaat terug tot de laatste goede meting en zet alles daarna in quarantaine: bij de machine, in het magazijn, onderweg en bij de klant.\n\nDaarna sorteer je: elk deel controleren, vaak met extra mensen of een extern sorteerbedrijf. De grootste vergissing is te kort teruggaan, “alleen de bak van vanochtend”, terwijl de fout gisteren al begon.",
+          ],
+          why: [
+            "Zolang de oorzaak onbekend is, weet je niet wanneer de fout begon. Daarom ga je terug tot het laatste moment waarop het zeker goed was, en neem je alles daarna mee.",
+          ],
+          simpler: [
+            "Denk aan de terugroepactie voor babyvoeding. Je haalt alle potjes terug vanaf de datum waarop de fout mogelijk begon, ook die al in de winkel en bij de klant staan. Te kort terughalen laat gevaarlijke potjes achter.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "ncr",
+          title: "Het afwijkingsrapport",
+          teach: [
+            "Alles komt in een afwijkingsrapport (nonconformance report, NCR): wat, hoeveel, welk ordernummer, wie het ontdekte, en welke beslissing. De mogelijke beslissingen: afkeuren (schroot), nabewerken (rework) tot het deel weer aan de tekening voldoet, repareren tot het bruikbaar is maar niet volgens tekening, of gebruiken zoals het is (“use as is”) met een deviatie van de klant.\n\nNabewerken en repareren lijken op elkaar, maar alleen nabewerken levert weer een deel volgens tekening op.",
+          ],
+          why: [
+            "Een beslissing zonder vastlegging is later niet te herleiden. Het rapport legt vast wat er was en wat er met het deel gebeurde, zodat de klant en het team het kunnen terugvinden.",
+          ],
+          simpler: [
+            "Denk aan het schadeformulier van de verzekering. Daarop staat wat er stuk is, hoeveel schade, wie het zag en wat er besloten wordt. Zonder formulier is er later gedoe over wat er echt gebeurde.",
+          ],
+          ask: ["r2", "c0"],
+        },
+        {
+          id: "mrb",
+          title: "Wie beslist: de MRB",
+          teach: [
+            "Wie beslist? In veel fabrieken een MRB (material review board): kwaliteit, productie en engineering samen, soms met inkoop. Ze wegen functie, risico en kosten. Een veiligheidskenmerk geef je nooit zonder de klant vrij.\n\nBronnen die naar de Amerikaanse kwaliteitsvereniging ASQ verwijzen, noemen kosten van slechte kwaliteit (cost of poor quality) die bij veel bedrijven kunnen oplopen tot 15 à 20% van de omzet, bij sommige tot 40%. Dat zijn ruwe schattingen uit tweede hand, maar wel een reden om het te meten.",
+          ],
+          why: [
+            "Een beslissing over afwijkend product raakt functie, risico en kosten tegelijk. Verschillende afdelingen aan tafel kijken vanuit elk hun hoek, en een veiligheidskenmerk blijft bij de klant.",
+          ],
+          simpler: [
+            "Denk aan de vergadering van de flatbewoners over de kapotte lift. Techniek, bewoners en eigenaar wegen samen kosten en risico. Alleen de goedkoopste oplossing kiezen kan later veel duurder uitvallen.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "waiting",
+          title: "Wachten op een beslissing",
+          teach: [
+            "Een bekend beeld bij een Lean-scan: de rode kooi die vol staat met “even wachten op een beslissing”, wekenlang. Elk deel daarin is geld en ruimte, en informatie die veroudert: na drie weken weet niemand meer van welke machine het kwam.\n\nScherpe vragen: “Hoe oud is het oudste deel in quarantaine? Wie beslist, en binnen hoeveel dagen?”",
+          ],
+          why: [
+            "Delen die wachten kosten ruimte en geld, en hun geschiedenis vervaagt. Een vaste termijn en een eigenaar dwingen een beslissing af voordat de informatie weg is.",
+          ],
+          simpler: [
+            "Denk aan de rommella waarin de kapotte spullen liggen die je later wilt repareren. Elk ding neemt plaats in, en na jaren weet niemand meer waarvan het was. Zonder moment om te beslissen blijft de la vol.",
+          ],
+          ask: ["r4"],
+        },
+        {
+          id: "turning",
+          title: "Voorbeeld: de draaierij",
+          example: {
+            kind: "worked",
+            text: "Bij een draaierij meet de operator om 14:00 een boring van 12,025 mm, terwijl de bovengrens 12,018 mm is. De laatste goede meting was om 10:00. De machine maakt 30 delen per uur, dus zo’n 120 delen zijn verdacht: 85 liggen nog bij de machine, 35 staan al in het magazijn.\n\nInperking: machine stoppen, alle 120 in quarantaine met een rood label, het magazijn blokkeert de partij in het systeem. Sorteren met een kaliber, 30 seconden per deel: een uur werk. Uitkomst: 22 delen buiten spec. NCR aangemaakt. MRB-besluit: nabewerken kan niet, want het gat is al te groot, dus 22 delen afkeur.",
+          },
+          ask: ["r5"],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "Bij een draaierij meet de operator om 14:00 een boring van 12,025 mm, terwijl de bovengrens 12,018 mm is. De laatste goede meting was om 10:00. De machine maakt 30 delen per uur, dus 4 uur × 30 = 120 delen zijn verdacht: 85 liggen nog bij de machine, 35 staan al in het magazijn.\n\nInperking: machine stoppen, alle 120 in quarantaine met een rood label, het magazijn blokkeert de partij in het systeem. Sorteren met een kaliber, 30 seconden per deel: een uur werk. Uitkomst: 22 delen buiten spec. NCR aangemaakt. MRB-besluit: nabewerken kan niet, want het gat is al te groot, dus 22 delen afkeur.",
-      },
       said: "Wat engineers zeggen: “Laatste goede meting was om tien uur? Dan gaat alles van daarna in quarantaine, ook wat al in het magazijn staat. Eerst inperken, dan de oorzaak.”",
       recall: [
         {
-          q: "Een machine maakt 40 delen per uur. De laatste goede meting was om 07:30, de fout wordt om 11:00 ontdekt. Hoeveel delen zet je in quarantaine?",
-          number: 140,
-          tolerance: 0.5,
-          unit: "delen",
-          hint: "Aantal uren sinds de laatste goede meting maal het aantal delen per uur.",
-          why: "Van 07:30 tot 11:00 is 3,5 uur; 3,5 × 40 = 140 delen.",
-        },
-        {
-          q: "Wat is het verschil tussen nabewerken en repareren?",
+          q: "Een operator vindt een deel dat buiten spec zit. Wat doe je direct met dat deel?",
           options: [
-            "Nabewerken is altijd goedkoper dan repareren",
-            "Alleen nabewerken levert weer een deel volgens tekening",
-            "Repareren mag alleen de klant zelf doen",
-            "Er is geen verschil, het zijn twee woorden",
+            "Apart zetten en duidelijk markeren",
+            "Doorsturen naar de volgende stap met een notitie op het deel",
+            "Bij de machine laten liggen tot de ploegleider komt",
+            "Het deel meteen als schroot afkeuren zonder rapport",
           ],
-          answer: "Alleen nabewerken levert weer een deel volgens tekening",
-          why: "Een gerepareerd deel is bruikbaar maar wijkt af van de tekening, en vraagt daarom een deviatie.",
+          answer: "Apart zetten en duidelijk markeren",
+          why: "Het deel moet stoppen met bewegen: apart en duidelijk gemarkeerd, zodat niemand het verder stuurt.",
         },
         {
-          q: "Wat is het doel van inperking?",
+          q: "Een fout is ontdekt en niemand kent de oorzaak. Wat is het doel van de inperking die je meteen start?",
           options: [
-            "Zo snel mogelijk de oorzaak van de fout vinden",
-            "De verantwoordelijke ploeg aanwijzen",
-            "Het afwijkingsrapport netjes invullen",
             "De klant beschermen zolang de oorzaak onbekend is",
+            "Zo snel mogelijk de oorzaak van de fout vinden",
+            "De ploeg met de fout aanwijzen",
+            "Het afwijkingsrapport netjes invullen",
           ],
           answer: "De klant beschermen zolang de oorzaak onbekend is",
           why: "Inperking is snel en tijdelijk: verdachte delen veiligstellen en sorteren. De oorzaak zoek je daarna.",
         },
         {
-          q: "Een afwijking raakt een veiligheidskenmerk. Wie moet akkoord geven voordat je de delen “use as is” levert?",
+          q: "Welke gegevens horen in een afwijkingsrapport? Kies alle juiste antwoorden.",
+          kind: "all",
           options: [
-            "De operator die het ontdekte",
-            "De ploegleider van dienst",
-            "De klant, schriftelijk",
-            "De inkoper van de leverancier",
+            "Wat er afwijkt en hoeveel delen het zijn",
+            "De verkoopprijs van het deel",
+            "Het ordernummer",
+            "Wie de afwijking ontdekte",
+            "De privégegevens van de operator",
+            "De beslissing over het deel",
           ],
-          answer: "De klant, schriftelijk",
-          why: "Afwijkende delen gebruiken vraagt een deviatie van de klant, en bij veiligheid zeker.",
+          answers: [
+            "Wat er afwijkt en hoeveel delen het zijn",
+            "Het ordernummer",
+            "Wie de afwijking ontdekte",
+            "De beslissing over het deel",
+          ],
+          why: "Een afwijkingsrapport legt vast wat, hoeveel, welk ordernummer, wie het ontdekte en welke beslissing. Prijs en privégegevens horen er niet in.",
+        },
+        {
+          q: "Een afwijking raakt een veiligheidskenmerk en de MRB wil de delen gebruiken zoals ze zijn. Wie moet daarvoor akkoord geven?",
+          options: [
+            "De ploegleider die de afwijking beoordeelt",
+            "De inkoper van de afwijkende delen",
+            "De klant, via een deviatie voor de afwijking",
+            "De operator die het ontdekte",
+          ],
+          answer: "De klant, via een deviatie voor de afwijking",
+          why: "Een veiligheidskenmerk geef je nooit zonder de klant vrij; gebruiken zoals het is vraagt een deviatie van de klant.",
+        },
+        {
+          q: "De rode kooi staat weken vol met delen die wachten op een beslissing. Wat is de beste vraag om te stellen?",
+          kind: "best",
+          options: [
+            "Wie de delen in de kooi heeft gezet op de werkvloer",
+            "Hoe oud is het oudste deel, en wie beslist binnen hoeveel dagen",
+            "Of de kooi groter gemaakt kan worden voor deze delen",
+            "Welke kleur label het beste gebruikt kan worden",
+          ],
+          answer: "Hoe oud is het oudste deel, en wie beslist binnen hoeveel dagen",
+          close: "Wie de delen in de kooi heeft gezet op de werkvloer",
+          why: "Wachtende delen kosten geld en ruimte, en hun informatie veroudert. Een termijn en een eigenaar maken een beslissing af te dwingen.",
+        },
+        {
+          q: "Zet de acties in de goede volgorde nadat een operator een afwijkend deel heeft gevonden.",
+          kind: "order",
+          items: [
+            "Het deel in quarantaine zetten",
+            "Terug tot de laatste goede meting en alles daarna in quarantaine zetten",
+            "De verdachte delen sorteren",
+            "Een afwijkingsrapport maken met de beslissing",
+          ],
+          why: "Eerst stoppen met bewegen, dan inperken, dan sorteren en tot slot de beslissing vastleggen in het rapport.",
+        },
+      ],
+      practice: [
+        {
+          q: "Koppel elk begrip aan de uitleg.",
+          kind: "match",
+          pairs: [
+            ["Quarantaine", "Verdachte delen apart zetten en markeren"],
+            ["Inperking", "De klant beschermen terwijl de oorzaak onbekend is"],
+            ["Nabewerken", "Het deel weer aan de tekening laten voldoen"],
+            ["MRB", "Kwaliteit, productie en engineering die samen beslissen"],
+          ],
+          why: "Quarantaine is apart zetten, inperking beschermt de klant, nabewerken herstelt het deel naar de tekening en de MRB beslist samen.",
         },
       ],
       situation: {
@@ -2764,17 +2882,87 @@ export default {
           why: "Een ernst van 9 of 10 betekent een veiligheids- of wettelijk risico; daar komt actie op, wat de RPN ook is.",
         },
       ],
-      teach: [
-        "Een FMEA (failure mode and effects analysis) is een gestructureerde teamsessie om risico’s vóór de start op papier te vinden, in plaats van bij de klant. Een PFMEA (proces-FMEA) kijkt naar elke processtap; een DFMEA (design-FMEA) naar elke ontwerpfunctie.\n\nPer regel vraagt het team: hoe kan het misgaan (de faalwijze), wat gebeurt er dan (het effect), waarom zou het gebeuren (de oorzaak), en wat doen we al om het te voorkomen of te ontdekken (de beheersmaatregelen, controls)?",
-        "Elke regel krijgt drie scores van 1 tot 10. Ernst (severity): hoe erg het effect is; 9 of 10 is veiligheid of wetgeving. Kans op optreden (occurrence): hoe waarschijnlijk de oorzaak is. Detectie (detection): hoe groot de kans is dat we het vinden voordat het de deur uitgaat.\n\nLet op: detectie is omgekeerd. 1 betekent vrijwel zeker gevonden, 10 geen kans. Het klassieke risicogetal is de RPN = S × O × D, van 1 tot 1.000.",
-        "De RPN heeft nadelen: heel verschillende risico’s krijgen hetzelfde getal, en teams leren net onder de drempel voor actie te scoren.\n\nHet AIAG-VDA FMEA-handboek (2019, de gezamenlijke Amerikaanse en Duitse automotive-standaard) heeft hem vervangen door Action Priority (AP): hoog, midden of laag, uit een tabel die eerst naar ernst kijkt, dan kans op optreden, dan detectie. Veel fabrieken laten nog allebei zien.",
-        "Elke score heeft zijn eigen hefboom. Alleen een ontwerpwijziging verlaagt de ernst, want ernst gaat over het effect. Preventie verlaagt de kans op optreden: beter gereedschap, of een poka-yoke, een voorziening die de fout onmogelijk maakt. Betere controles verlagen de detectiescore.\n\nEen typische fout: het team beantwoordt een risico met ernst 9 met “operators trainen”. Training is een van de zwakste maatregelen; vraag wat er verandert aan de machine of het product.",
-        "Timing is alles. Een FMEA vóór de design freeze (de datum waarna het ontwerp niet meer mag veranderen) kan product en proces nog veranderen. Eentje die na de start van productie wordt geschreven, alleen om het goedkeuringsdossier voor de klant te vullen (de PPAP, volgende les), is papierwerk.\n\nBij een goede FMEA zitten ontwerp, procesengineering, kwaliteit, onderhoud en een operator aan tafel, en hij wordt na elke klacht bijgewerkt.",
+      parts: [
+        {
+          id: "scope",
+          title: "Wat is een FMEA?",
+          teach: [
+            "Een FMEA (failure mode and effects analysis) is een gestructureerde teamsessie om risico’s vóór de start op papier te vinden, in plaats van bij de klant. Een PFMEA (proces-FMEA) kijkt naar elke processtap; een DFMEA (design-FMEA) naar elke ontwerpfunctie.\n\nPer regel vraagt het team: hoe kan het misgaan (de faalwijze), wat gebeurt er dan (het effect), waarom zou het gebeuren (de oorzaak), en wat doen we al om het te voorkomen of te ontdekken (de beheersmaatregelen, controls)?",
+          ],
+          why: [
+            "Op papier kost een fout niets, bij de klant veel. Door per stap te vragen wat er mis kan gaan, wat het effect is en wat al gebeurt, vind je risico’s terwijl veranderen nog goedkoop is.",
+          ],
+          simpler: [
+            "Denk aan het draaiboek van de bruiloft. Vooraf bedenk je wat kan misgaan, wat dan gebeurt en wat je er alvast aan doet. Op de dag zelf is regenen op de tafels veel lastiger op te lossen.",
+          ],
+          ask: ["r4"],
+        },
+        {
+          id: "scores",
+          title: "Ernst, kans en detectie",
+          teach: [
+            "Elke regel krijgt drie scores van 1 tot 10. Ernst (severity): hoe erg het effect is; 9 of 10 is veiligheid of wetgeving. Kans op optreden (occurrence): hoe waarschijnlijk de oorzaak is. Detectie (detection): hoe groot de kans is dat we het vinden voordat het de deur uitgaat.\n\nLet op: detectie is omgekeerd. 1 betekent vrijwel zeker gevonden, 10 geen kans. Het klassieke risicogetal is de RPN = S × O × D, van 1 tot 1.000.",
+          ],
+          why: [
+            "Een risico heeft drie kanten: hoe erg, hoe vaak en hoe laat je het merkt. Door ze apart te scoren, zie je waar de zwakte zit, en de omgekeerde detectieschaal bewaakt dat een hoog getal altijd slecht betekent.",
+          ],
+          simpler: [
+            "Denk aan het lek in het dak. Hoe erg is het water in huis, hoe vaak regent het zo hard, en hoe snel merk je de druppels op zolder? Elke vraag krijgt eigen score, en samen zeggen ze hoe gevaarlijk het lek is.",
+          ],
+          ask: ["r0", "r1"],
+        },
+        {
+          id: "rpn",
+          title: "RPN en Action Priority",
+          teach: [
+            "De RPN heeft nadelen: heel verschillende risico’s krijgen hetzelfde getal, en teams leren net onder de drempel voor actie te scoren.\n\nHet AIAG-VDA FMEA-handboek (2019, de gezamenlijke Amerikaanse en Duitse automotive-standaard) heeft hem vervangen door Action Priority (AP): hoog, midden of laag, uit een tabel die eerst naar ernst kijkt, dan kans op optreden, dan detectie. Veel fabrieken laten nog allebei zien.",
+          ],
+          why: [
+            "Een product van drie scores verbergt welke score hoog is. Action Priority kijkt daarom eerst naar de ernst, zodat een ernstig risico niet verdwijnt achter een laag getal.",
+          ],
+          simpler: [
+            "Denk aan de kleuren van het reisadvies: groen, oranje of rood. De kleur zegt meteen hoe ernstig het is, in plaats van dat je de reden uit rekenwerk moet halen.",
+          ],
+          ask: ["r5"],
+        },
+        {
+          id: "levers",
+          title: "Welke maatregel verlaagt welke score?",
+          teach: [
+            "Elke score heeft zijn eigen hefboom. Alleen een ontwerpwijziging verlaagt de ernst, want ernst gaat over het effect. Preventie verlaagt de kans op optreden: beter gereedschap, of een poka-yoke, een voorziening die de fout onmogelijk maakt. Betere controles verlagen de detectiescore.\n\nEen typische fout: het team beantwoordt een risico met ernst 9 met “operators trainen”. Training is een van de zwakste maatregelen; vraag wat er verandert aan de machine of het product.",
+          ],
+          why: [
+            "Elke score hangt aan iets anders: het effect, de oorzaak of het vinden. Daarom helpt alleen een maatregel op de juiste plek, en training grijpt aan op niets in het product of de machine.",
+          ],
+          simpler: [
+            "Denk aan de trap met de losse tegel. Zachte vloer eronder maakt vallen minder erg, de tegel vervangen voorkomt het vallen, en bordjes laten je de tegel sneller opmerken. Ze pakken verschillende kanten van het probleem aan.",
+          ],
+          ask: ["r2", "c0"],
+        },
+        {
+          id: "timing",
+          title: "Timing en teamsamenstelling",
+          teach: [
+            "Timing is alles. Een FMEA vóór de design freeze (de datum waarna het ontwerp niet meer mag veranderen) kan product en proces nog veranderen. Eentje die na de start van productie wordt geschreven, alleen om het goedkeuringsdossier voor de klant te vullen (het dossier waarmee een leverancier bewijst dat het proces goede delen kan maken), is papierwerk.\n\nBij een goede FMEA zitten ontwerp, procesengineering, kwaliteit, onderhoud en een operator aan tafel, en hij wordt na elke klacht bijgewerkt.",
+          ],
+          why: [
+            "Zolang het ontwerp nog kan veranderen, kost een bevinding weinig. Daarna wordt de FMEA papierwerk, en een team zonder de mensen van de werkvloer mist de risico’s die zij zien.",
+          ],
+          simpler: [
+            "Denk aan het verhuisplan. Voordat de verhuiswagen komt, kun je de route nog aanpassen. Daarna sta je met de bank in het trapgat en helpt geen plan meer.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "hub",
+          title: "Voorbeeld: het wielnaafhuis",
+          example: {
+            kind: "worked",
+            text: "Stap: een lager in een wielnaafhuis persen (het deel waarin het wiel draait). Faalwijze: lager niet volledig op zijn plek. Effect: lager loopt uit, geluid, mogelijk schade aan het wiel: S = 8.\n\nOorzaak: te lage perskracht door versleten gereedschap: O = 5. Huidige controle: de operator kijkt ernaar: D = 7. De RPN is dan 280.\n\nActie: kracht-wegbewaking op de pers (die meet de kracht tegen de verplaatsing) die elk deel afkeurt waarvan de curve buiten de toegestane band komt: D = 2. De nieuwe RPN is 80. De ernst blijft 8, want alleen een ontwerpwijziging maakt het effect minder erg.",
+          },
+          ask: ["r6"],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "Stap: een lager in een wielnaafhuis persen (het deel waarin het wiel draait). Faalwijze: lager niet volledig op zijn plek. Effect: lager loopt uit, geluid, mogelijk schade aan het wiel: S = 8.\n\nOorzaak: te lage perskracht door versleten gereedschap: O = 5. Huidige controle: de operator kijkt ernaar: D = 7. RPN = 8 × 5 × 7 = 280.\n\nActie: kracht-wegbewaking op de pers (die meet de kracht tegen de verplaatsing) die elk deel afkeurt waarvan de curve buiten de toegestane band komt: D = 2. Nieuwe RPN = 8 × 5 × 2 = 80. De ernst blijft 8, want alleen een ontwerpwijziging maakt het effect minder erg.",
-      },
       said: "Wat engineers zeggen: “Ernst negen en we vertrouwen op een visuele check? Dat is op z’n best een detectie van zeven. Daar moet vóór de start van productie een poka-yoke op.”",
       recall: [
         {
@@ -2789,7 +2977,7 @@ export default {
           options: [
             "De fout wordt vrijwel zeker niet ontdekt",
             "De fout wordt vrijwel zeker ontdekt",
-            "De fout komt één keer voor",
+            "De fout komt zelden voor",
             "De fout is onschadelijk",
           ],
           answer: "De fout wordt vrijwel zeker ontdekt",
@@ -2798,12 +2986,12 @@ export default {
         {
           q: "Welke actie kan de ernstscore verlagen?",
           options: [
-            "Een cameracontrole toevoegen",
-            "De operators trainen",
-            "Vaker onderhoud doen",
-            "Het ontwerp zo veranderen dat het effect minder schadelijk is",
+            "Een cameracontrole toevoegen om het effect te zien",
+            "De operators trainen op het effect van de fout",
+            "Vaker onderhoud doen aan de machine",
+            "Het ontwerp veranderen zodat het effect minder erg is",
           ],
-          answer: "Het ontwerp zo veranderen dat het effect minder schadelijk is",
+          answer: "Het ontwerp veranderen zodat het effect minder erg is",
           why: "Ernst gaat over het effect; alleen het ontwerp veranderen verandert het effect.",
         },
         {
@@ -2811,11 +2999,64 @@ export default {
           options: [
             "Voordat ontwerp en proces vastliggen",
             "Direct na de eerste klantklacht",
-            "Als het PPAP-dossier wordt samengesteld",
-            "Bij de jaarlijkse audit",
+            "Als het goedkeuringsdossier wordt samengesteld",
+            "Bij de start van de productie",
           ],
           answer: "Voordat ontwerp en proces vastliggen",
           why: "Dan kunnen de bevindingen het product en het proces nog goedkoop veranderen.",
+        },
+        {
+          q: "Een team bedenkt per processtap hoe het misgaat, wat het effect is en wat al gebeurt om het te voorkomen. Welke sessie is dit?",
+          options: [
+            "Een gauge R&R-studie van de processtap",
+            "Een proces-FMEA",
+            "Een capability-studie van de processtap",
+            "Een regelkaart-training",
+          ],
+          answer: "Een proces-FMEA",
+          why: "Per processtap risico’s vinden vóór de start is een proces-FMEA.",
+        },
+        {
+          q: "Welke uitspraken over RPN en Action Priority (AP) kloppen? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Heel verschillende risico’s kunnen dezelfde RPN krijgen",
+            "AP is dezelfde berekening als de RPN onder een andere naam",
+            "AP geeft de uitkomst hoog, midden of laag",
+            "AP kijkt eerst naar de ernst",
+            "Een RPN onder de drempel maakt een ernstig risico veilig",
+          ],
+          answers: [
+            "Heel verschillende risico’s kunnen dezelfde RPN krijgen",
+            "AP geeft de uitkomst hoog, midden of laag",
+            "AP kijkt eerst naar de ernst",
+          ],
+          why: "De RPN geeft verschillende risico’s hetzelfde getal. AP geeft hoog, midden of laag uit een tabel die eerst naar de ernst kijkt. AP is niet dezelfde berekening en een lage RPN maakt een ernstig risico niet veilig.",
+        },
+        {
+          q: "Een faalwijze scoort ernst 9, kans 3 en detectie 8 en wordt nu afgedekt met een visuele controle. Wat is de beste volgende stap?",
+          kind: "best",
+          options: [
+            "Automatische detectie of een poka-yoke invoeren",
+            "De operators extra trainen",
+            "De ernstscore verlagen op papier",
+            "De faalwijze laten staan, de kans is laag",
+          ],
+          answer: "Automatische detectie of een poka-yoke invoeren",
+          close: "De operators extra trainen",
+          why: "Bij hoge ernst telt de beheersmaatregel. Een poka-yoke of automatische detectie werkt niet op aandacht; training is een van de zwakste maatregelen.",
+        },
+      ],
+      practice: [
+        {
+          q: "Koppel elke maatregel aan de score die hij verlaagt.",
+          kind: "match",
+          pairs: [
+            ["Het ontwerp aanpassen", "De ernst"],
+            ["Een poka-yoke die de fout voorkomt", "De kans op optreden"],
+            ["Een betere controle", "De detectiescore"],
+          ],
+          why: "Het ontwerp verandert het effect, preventie verlaagt de kans en een betere controle verlaagt de detectiescore.",
         },
       ],
       situation: {
@@ -2864,28 +3105,98 @@ export default {
         {
           q: "Een gauge R&R-studie (een test van hoeveel een meetmiddel zelf spreidt) laat zien dat het meetsysteem 45% van de tolerantie gebruikt. Wat betekent dat?",
           options: [
-            "Het meetmiddel is prima",
-            "45% van de delen is fout",
+            "Het meetmiddel is prima geschikt voor dit kenmerk",
+            "45% van de gemeten delen wordt afgekeurd",
             "Bijna de helft van de tolerantie wordt opgegeten door meetruis",
-            "Het proces is voor 45% capabel",
+            "Het proces is voor 45% capabel volgens de studie",
           ],
           answer: "Bijna de helft van de tolerantie wordt opgegeten door meetruis",
           why: "Dicht bij de grenzen kun je goed/fout-beslissingen niet vertrouwen; boven de 30% is het meetmiddel niet acceptabel.",
         },
       ],
-      teach: [
-        "Het control plan (beheersplan) is een tabel die per processtap zegt welke kenmerken je controleert: de spec, het meetmiddel (gauge), steekproefgrootte en frequentie, wie meet, hoe het wordt vastgelegd en het reactieplan. Het is de brug van de FMEA naar de werkvloer.\n\nVoorbeeldregel: “Boring Ø30 +0,021/0, luchtmeter (meet de boring met luchtdruk), 1 op de 20 stuks, operator, SPC-kaart; bij afwijking: stoppen, terug tot de laatste goede meting in quarantaine, teamleider bellen.”",
-        "Meten is zelf ook een proces, met eigen spreiding. MSA (measurement system analysis, meetsysteemanalyse) controleert hoeveel.\n\nDe bekendste studie is de gauge R&R: bijvoorbeeld 10 delen, 3 operators, elk deel 3 keer gemeten, 90 metingen in totaal. Herhaalbaarheid (repeatability) is de spreiding als dezelfde persoon hetzelfde deel meet met hetzelfde meetmiddel. Reproduceerbaarheid (reproducibility) is het verschil tussen mensen. R&R staat voor die twee samen.",
-        "De uitkomst geef je als % van de tolerantie: de meetspreiding (6σ van het meetmiddel) gedeeld door de tolerantiebreedte. Onder de 10%: goed. 10 tot 30%: acceptabel, afhankelijk van toepassing en kosten. Boven de 30%: niet acceptabel.\n\nBij 30% kan een deel dicht bij de grens de ene keer goed en de volgende keer fout gemeten worden. Dan zijn ploegen het oneens, en krijgen mensen de schuld van het meetmiddel.",
-        "Vuistregel van tien: de resolutie van het meetmiddel, de kleinste stap die het kan tonen, is hoogstens een tiende van de tolerantie. Een schuifmaat die op 0,01 mm afleest, is nutteloos bij een tolerantie van 0,02 mm; dan heb je een micrometer (schroefmaat) nodig die op 0,001 mm afleest.\n\nScherpe vraag vóór elke Cpk-discussie: “Heeft dit meetmiddel een R&R gehad, met de mensen die er echt mee meten?”",
-        "PPAP (Production Part Approval Process) is het automotive-pakket dat een leverancier indient voordat hij seriedelen mag leveren: tekening en maatrapport, FMEA, control plan, MSA, capability-studies, monsterdelen en een getekende Part Submission Warrant (PSW), het samenvattingsblad.\n\nLevel 3, alles ingediend, is standaard. Onder al dat papier beantwoordt het één vraag: kan dit proces goede delen maken, op tempo?",
+      parts: [
+        {
+          id: "plan",
+          title: "Het control plan",
+          teach: [
+            "Het control plan (beheersplan) is een tabel die per processtap zegt welke kenmerken je controleert: de spec, het meetmiddel (gauge), steekproefgrootte en frequentie, wie meet, hoe het wordt vastgelegd en het reactieplan. Het is de brug van de FMEA naar de werkvloer.\n\nVoorbeeldregel: “Boring Ø30 +0,021/0, luchtmeter (meet de boring met luchtdruk), 1 op de 20 stuks, operator, SPC-kaart; bij afwijking: stoppen, terug tot de laatste goede meting in quarantaine, teamleider bellen.”",
+          ],
+          why: [
+            "Een risico dat de FMEA vindt, helpt pas als iemand op de werkvloer er iets mee doet. Het control plan zet per stap vast wat je controleert, hoe en wat er bij een afwijking gebeurt.",
+          ],
+          simpler: [
+            "Denk aan het keuringsrapport van de APK. Per onderdeel staat wat wordt bekeken, hoe, hoe vaak en wat er gebeurt bij afkeur. Zo hoeft de monteur niet te raden wat er wordt verwacht.",
+          ],
+          ask: ["r2"],
+        },
+        {
+          id: "msa",
+          title: "Meten is ook een proces",
+          teach: [
+            "Meten is zelf ook een proces, met eigen spreiding. MSA (measurement system analysis, meetsysteemanalyse) controleert hoeveel.\n\nDe bekendste studie is de gauge R&R: bijvoorbeeld 10 delen, 3 operators, elk deel 3 keer gemeten, 90 metingen in totaal. Herhaalbaarheid (repeatability) is de spreiding als dezelfde persoon hetzelfde deel meet met hetzelfde meetmiddel. Reproduceerbaarheid (reproducibility) is het verschil tussen mensen. R&R staat voor die twee samen.",
+          ],
+          why: [
+            "Elke meting bevat de spreiding van het meetmiddel en de mensen. Door dezelfde delen vaker en door verschillende mensen te laten meten, scheid je die meetruis van de echte spreiding.",
+          ],
+          simpler: [
+            "Denk aan het wegen van de koffer bij de balie. Verschillende medewerkers wegen op dezelfde weegschaal en noteren toch andere gewichten. Dan zegt het cijfer deels iets over het wegen zelf en niet alleen over de koffer.",
+          ],
+          ask: ["r4", "c0"],
+        },
+        {
+          id: "pct",
+          title: "Hoeveel meetruis is acceptabel?",
+          teach: [
+            "De uitkomst geef je als % van de tolerantie: de meetspreiding (6σ van het meetmiddel) gedeeld door de tolerantiebreedte. Onder de 10%: goed. 10 tot 30%: acceptabel, afhankelijk van toepassing en kosten. Boven de 30%: niet acceptabel.\n\nBij 30% kan een deel dicht bij de grens de ene keer goed en de volgende keer fout gemeten worden. Dan zijn ploegen het oneens, en krijgen mensen de schuld van het meetmiddel.",
+          ],
+          why: [
+            "Als de meetspreiding een groot deel van de tolerantie opeet, valt een deel dicht bij de grens de ene keer goed en de volgende keer fout. Daarom beoordeel je het meetmiddel naar hoeveel van de tolerantie het gebruikt.",
+          ],
+          simpler: [
+            "Denk aan de koortsthermometer die zelf flink schommelt. Dan zegt de uitslag meer over de thermometer dan over de patiënt, vooral dicht bij de grens van koorts. Hoe groter de schommeling, hoe minder je de uitslag kunt vertrouwen.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "rule",
+          title: "Resolutie: de vuistregel van tien",
+          teach: [
+            "Vuistregel van tien: de resolutie van het meetmiddel, de kleinste stap die het kan tonen, is hoogstens een tiende van de tolerantie. Een schuifmaat die op 0,01 mm afleest, is nutteloos bij een tolerantie van 0,02 mm; dan heb je een micrometer (schroefmaat) nodig die op 0,001 mm afleest.\n\nScherpe vraag vóór elke Cpk-discussie: “Heeft dit meetmiddel een R&R gehad, met de mensen die er echt mee meten?”",
+          ],
+          why: [
+            "Meetmiddelen meten niet fijner dan hun kleinste afleesstap. Is die stap al groot ten opzichte van de tolerantie, dan kun je goede en foute delen niet meer onderscheiden.",
+          ],
+          simpler: [
+            "Denk aan de stopwatch om sprinters te timen. Stopwatches die alleen hele minuten tonen, helpen niets bij sprints. Het apparaat moet fijnere stappen kunnen tonen dan het verschil dat je zoekt.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "ppap",
+          title: "PPAP",
+          teach: [
+            "PPAP (Production Part Approval Process) is het automotive-pakket dat een leverancier indient voordat hij seriedelen mag leveren: tekening en maatrapport, FMEA, control plan, MSA, capability-studies, monsterdelen en een getekende Part Submission Warrant (PSW), het samenvattingsblad.\n\nLevel 3, alles ingediend, is standaard. Onder al dat papier beantwoordt het één vraag: kan dit proces goede delen maken, op tempo?",
+          ],
+          why: [
+            "Een klant wil vóór de serie zien dat een proces goede delen kan maken op tempo. Het pakket bundelt daarom het bewijs: tekening, risico’s, beheersplan, meetsysteem en capability.",
+          ],
+          simpler: [
+            "Denk aan de generale repetitie voor de première. Je laat vooraf zien dat alles kan, op tempo, met de echte spelers. Wie de repetitie overslaat, laat het publiek de fouten ontdekken.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "shaft",
+          title: "Voorbeeld: de as van 20 mm",
+          example: {
+            kind: "faded",
+            text: "Regel in het control plan voor een as met buitendiameter 20 ±0,02 mm (tolerantie 0,04 mm). Het voorstel is een digitale schuifmaat met 0,01 mm resolutie. Vuistregel van tien: je hebt 0,004 mm of beter nodig, dus de schuifmaat valt af.\n\nHet alternatief is een micrometer (0,001 mm). Een gauge R&R van 10 delen × 3 operators × 3 herhalingen geeft 90 metingen en een meetspreiding (6σ) van 0,006 mm.",
+            ask: "Valt de micrometer in een acceptabele band van %GRR, en wat zet je in het control plan?",
+            reveal: "De meetspreiding is 0,006 mm op een tolerantie van 0,04 mm: zo’n 15% van de tolerantie. Dat valt in de band van 10 tot 30%: acceptabel, afhankelijk van toepassing en kosten.\n\nIn het control plan: kenmerk Ø20 ±0,02, micrometer 0,001 mm, 5 delen per uur, operator, SPC-kaart, en een reactieplan bij een signaal. Vraag ook of de R&R is gedaan door de mensen die er echt mee meten.",
+          },
+          ask: ["r5"],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "Regel in het control plan voor een as met buitendiameter 20 ±0,02 mm (tolerantie 0,04 mm). Het voorstel is een digitale schuifmaat met 0,01 mm resolutie. Vuistregel van tien: je hebt 0,004 mm of beter nodig, dus de schuifmaat valt af.\n\nHet alternatief is een micrometer (0,001 mm). Een gauge R&R van 10 delen × 3 operators × 3 herhalingen geeft 90 metingen en een meet-σ van 0,001 mm.",
-        ask: "Welk percentage van de tolerantie gebruikt de micrometer (%GRR), en wat zet je in het control plan?",
-        reveal: "Zes keer de meet-σ is 0,006 mm: 0,006 / 0,04 = 15% van de tolerantie. Dat valt in de band van 10 tot 30%: acceptabel, afhankelijk van toepassing en kosten.\n\nIn het control plan: kenmerk Ø20 ±0,02, micrometer 0,001 mm, 5 delen per uur, operator, SPC-kaart, en een reactieplan bij een signaal. Vraag ook of de R&R is gedaan door de mensen die er echt mee meten.",
-      },
       said: "Wat engineers zeggen: “Voordat we over de Cpk gaan discussiëren: heeft iemand een R&R op dat meetmiddel gedaan? Als die 40% van de tolerantie opeet, meten we ruis.”",
       recall: [
         {
@@ -2896,33 +3207,80 @@ export default {
           why: "Een tiende van de tolerantie: 0,05 / 10 = 0,005 mm.",
         },
         {
-          q: "De meetspreiding (6σ van het meetmiddel) is 0,012 mm bij een tolerantie van 0,04 mm. Wat is het %GRR (de gauge R&R als percentage van de tolerantie)?",
-          number: 30,
-          tolerance: 0.5,
-          unit: "%",
-          why: "0,012 / 0,04 = 0,30: precies op de grens van acceptabel.",
-        },
-        {
-          q: "Wat hoort er in een regel van een control plan?",
+          q: "Een gauge R&R toont dat het meetmiddel 20% van de tolerantie gebruikt, en een beter meetmiddel kost veel geld. Wat is de beste conclusie?",
+          kind: "best",
           options: [
-            "De kostprijs van het onderdeel",
-            "Het reactieplan als een controle faalt",
-            "De ploegvoorkeur van de operator",
-            "De omzet van de leverancier",
+            "Acceptabel, afhankelijk van toepassing en kosten",
+            "Goed, want het is onder de 30%",
+            "Niet acceptabel, want het is boven de 10%",
+            "Onbruikbaar voor goed/fout-beslissingen",
           ],
-          answer: "Het reactieplan als een controle faalt",
-          why: "Een control plan zegt wat je controleert, hoe, hoe vaak, door wie, en wat je doet als het misgaat.",
+          answer: "Acceptabel, afhankelijk van toepassing en kosten",
+          close: "Goed, want het is onder de 30%",
+          why: "Tussen 10 en 30% is een meetmiddel acceptabel, afhankelijk van toepassing en kosten. Onder de 10% is het goed, boven de 30% niet acceptabel.",
         },
         {
-          q: "Wat moet een PPAP eigenlijk aantonen?",
+          q: "Je schrijft een regel voor een boring in een control plan. Welke gegevens horen daar in thuis?",
+          options: [
+            "De kostprijs en verkoopprijs van de boring",
+            "Het meetmiddel, de steekproef en het reactieplan",
+            "De ploegvoorkeuren en pauzetijden van de operators",
+            "De omzet en betaalafspraken van de leverancier",
+          ],
+          answer: "Het meetmiddel, de steekproef en het reactieplan",
+          why: "Een control plan zegt wat je controleert, met welk meetmiddel, hoe vaak, door wie, en wat je doet als het misgaat.",
+        },
+        {
+          q: "Een leverancier dient een PPAP in met tekening, FMEA, control plan en capability-studies. Wat moet dat pakket vooral aantonen?",
           options: [
             "Dat de leverancier een ISO-certificaat heeft",
             "Dat de tekening klopt",
             "Dat het proces goede delen kan maken op het gevraagde tempo",
-            "Dat de prijs is afgesproken",
+            "Dat de prijs van het pakket is afgesproken",
           ],
           answer: "Dat het proces goede delen kan maken op het gevraagde tempo",
           why: "Alle onderdelen samen laten geschiktheid, beheersing en meten zien vóór de serielevering.",
+        },
+        {
+          q: "Een gauge R&R laat tien delen door drie operators meten, elk deel drie keer. Wat kun je daarmee beoordelen? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Of het proces capabel is",
+            "Hoe goed één persoon met hetzelfde meetmiddel hetzelfde deel herhaalt",
+            "Hoe snel de operators meten",
+            "Het verschil in uitkomst tussen de operators",
+          ],
+          answers: [
+            "Hoe goed één persoon met hetzelfde meetmiddel hetzelfde deel herhaalt",
+            "Het verschil in uitkomst tussen de operators",
+          ],
+          why: "De studie scheidt herhaalbaarheid (dezelfde persoon, hetzelfde meetmiddel) van reproduceerbaarheid (verschil tussen mensen). Capability en meettempo meet ze niet.",
+        },
+        {
+          q: "Een kenmerk heeft een tolerantie van 0,10 mm. Het voorgestelde meetmiddel leest af op 0,05 mm. Wat is de beste reactie?",
+          kind: "best",
+          options: [
+            "De metingen herhalen en middelen",
+            "Een fijner meetmiddel kiezen, want de resolutie is te grof",
+            "De tolerantie ruimer maken",
+            "Het meetmiddel accepteren, het leest immers fijn af",
+          ],
+          answer: "Een fijner meetmiddel kiezen, want de resolutie is te grof",
+          close: "De metingen herhalen en middelen",
+          why: "Een tiende van 0,10 mm is 0,01 mm. Een meetmiddel van 0,05 mm is veel te grof; middelen maakt de afleesstap niet fijner.",
+        },
+      ],
+      practice: [
+        {
+          q: "Koppel elk begrip aan de uitleg.",
+          kind: "match",
+          pairs: [
+            ["Herhaalbaarheid", "Spreiding als één persoon hetzelfde deel meet met hetzelfde meetmiddel"],
+            ["Reproduceerbaarheid", "Verschil in uitkomst tussen mensen"],
+            ["PSW", "Het getekende samenvattingsblad van een PPAP"],
+            ["Control plan", "Tabel met wat je controleert en wat bij afwijking gebeurt"],
+          ],
+          why: "Herhaalbaarheid en reproduceerbaarheid zijn de twee delen van R&R, de PSW vat de PPAP samen en het control plan zegt wat je controleert.",
         },
       ],
       situation: {
@@ -2980,61 +3338,171 @@ export default {
           why: "Waarom kon een mens die fout maken, en waarom zag niets in het proces hem? Instructie alleen voorkomt herhaling zelden.",
         },
       ],
-      teach: [
-        "8D (eight disciplines, acht stappen) is de standaardmethode om een klantklacht structureel op te lossen. Ford publiceerde hem in 1987 in het handboek Team Oriented Problem Solving; later kwam er een stap D0 bij, voorbereiden en noodmaatregelen.\n\nDe stappen: D1 team, D2 probleem beschrijven, D3 inperking, D4 oorzaak, D5 maatregel kiezen, D6 invoeren en controleren, D7 herhaling voorkomen, ook op andere producten, en D8 het team bedanken en afsluiten.",
-        "D2 wordt onderschat. Een goede probleembeschrijving zegt wat, waar, wanneer en hoeveel, én wat het niet is: “boring te groot, alleen op machine 4, alleen in de nachtdienst, niet op machine 5 met hetzelfde programma”. Dat “is / is niet” sluit al de helft van de oorzaken uit.\n\nVoor D4 gebruik je het Ishikawa-diagram (Ishikawa diagram), ook visgraat (fishbone) genoemd: de mogelijke oorzaken in groepen, de 6 M’s: mens, machine, methode, materiaal, meting en milieu (de omgeving).",
-        "Daarna graaf je door met 5 keer waarom (5 whys), een methode die Toyota groot maakte: blijf vragen waarom, tot je bij iets komt wat je in het proces kunt veranderen. Vijf is een richtgetal, geen regel.\n\nEen sterk 8D heeft twee oorzaken: waarom is de fout ontstaan, en waarom is hij ontsnapt? Het weglekpunt (escape point) is de eerste plek in het proces waar de fout gevonden had moeten worden en niet werd gevonden.",
-        "Een oorzaak is pas bewezen als je het probleem aan en uit kunt zetten: oorzaak terug, fout terug; oorzaak weg, fout weg. Zonder die test is het een vermoeden.\n\nDe corrigerende maatregel (corrective action) neemt de oorzaak blijvend weg. Dat is iets anders dan de inperking, die alleen de klant beschermt. Klantrichtlijnen verschillen, maar vaak moet de inperking binnen 24 uur staan en het volledige 8D binnen enkele weken.",
-        "Waar experts kritisch op zijn: 8D-rapporten die op papier kloppen, met “menselijke fout” als oorzaak en “training” als maatregel. Dat is een rode vlag: waarom kon een mens die fout maken, en waarom zag niets hem?\n\nSterke maatregelen staan hoog op de ladder: eerst het ontwerp aanpassen of een poka-yoke (een voorziening die de fout onmogelijk maakt), dan automatische detectie, en pas daarna instructie en training.",
+      parts: [
+        {
+          id: "steps",
+          title: "De stappen van 8D",
+          teach: [
+            "8D (eight disciplines, acht stappen) is de standaardmethode om een klantklacht structureel op te lossen. Ford ontwikkelde de methode in de jaren tachtig; het handboek Team Oriented Problem Solving (1987) wordt vaak als bron genoemd; later kwam er een stap D0 bij, voorbereiden en noodmaatregelen.\n\nDe stappen: D1 team, D2 probleem beschrijven, D3 inperking, D4 oorzaak, D5 maatregel kiezen, D6 invoeren en controleren, D7 herhaling voorkomen, ook op andere producten, en D8 het team bedanken en afsluiten.",
+          ],
+          why: [
+            "Een vaste reeks stappen voorkomt dat een team meteen naar een oplossing springt. Eerst het probleem en de klant beschermen, dan de oorzaak, dan de maatregel en tot slot herhaling voorkomen.",
+          ],
+          simpler: [
+            "Denk aan de waterleiding die lekt. Je draait de hoofdkraan dicht, zoekt het lek, repareert het en kijkt of de rest van het huis ook zwakke plekken heeft. Die stappen horen in vaste volgorde.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "isnot",
+          title: "Probleembeschrijving en visgraat",
+          teach: [
+            "D2 wordt onderschat. Een goede probleembeschrijving zegt wat, waar, wanneer en hoeveel, én wat het niet is: “boring te groot, alleen op machine 4, alleen in de nachtdienst, niet op machine 5 met hetzelfde programma”. Dat “is / is niet” sluit al de helft van de oorzaken uit.\n\nVoor D4 gebruik je het Ishikawa-diagram (Ishikawa diagram), ook visgraat (fishbone) genoemd: de mogelijke oorzaken in groepen, de 6 M’s: mens, machine, methode, materiaal, meting en milieu (de omgeving).",
+          ],
+          why: [
+            "Wat een probleem niet is, sluit oorzaken uit: wat anders is bij de foute machine dan bij de goede, wijst naar de oorzaak. Het visgraatdiagram zorgt dat je geen groep oorzaken vergeet.",
+          ],
+          simpler: [
+            "Denk aan het uitzoeken waarom de lamp uitvalt. Alleen in de gang, niet in de keuken met dezelfde zekering. Wat niet kapot is, sluit oorzaken uit en laat zien waar je moet zoeken.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "whys",
+          title: "5 keer waarom en het weglekpunt",
+          teach: [
+            "Daarna graaf je door met 5 keer waarom (5 whys), een methode die Toyota groot maakte: blijf vragen waarom, tot je bij iets komt wat je in het proces kunt veranderen. Vijf is een richtgetal, geen regel.\n\nEen sterk 8D heeft twee oorzaken: waarom is de fout ontstaan, en waarom is hij ontsnapt? Het weglekpunt (escape point) is de eerste plek in het proces waar de fout gevonden had moeten worden en niet werd gevonden.",
+          ],
+          why: [
+            "Een fout heeft twee oorzaken: waarom ontstond ze en waarom werd ze niet gevonden. Blijven vragen waarom brengt je bij iets in het proces dat je kunt veranderen, in plaats van bij een persoon.",
+          ],
+          simpler: [
+            "Denk aan het kind dat telkens waarom vraagt. Elk antwoord roept nieuwe vragen op, tot je bij het echte antwoord komt dat je kunt aanpakken. Bij het weglekpunt vraag je waarom niemand het zag.",
+          ],
+          ask: ["r2"],
+        },
+        {
+          id: "proof",
+          title: "Een oorzaak bewijzen",
+          teach: [
+            "Een oorzaak is pas bewezen als je het probleem aan en uit kunt zetten: oorzaak terug, fout terug; oorzaak weg, fout weg. Zonder die test is het een vermoeden.\n\nDe corrigerende maatregel (corrective action) neemt de oorzaak blijvend weg. Dat is iets anders dan de inperking, die alleen de klant beschermt. Klantrichtlijnen verschillen, maar vaak moet de inperking binnen 24 uur staan en het volledige 8D binnen enkele weken.",
+          ],
+          why: [
+            "Een vermoeden kan op toeval berusten. Als je het probleem aan en uit kunt zetten door de oorzaak terug te brengen en weg te halen, weet je dat de oorzaak echt bij de fout hoort.",
+          ],
+          simpler: [
+            "Denk aan de wasmachine die lekt zodra het katoenprogramma draait. Zet je dat programma aan, dan lekt het. Zet je het uit, dan blijft het droog. Dan weet je dat het programma de oorzaak is, en niet de kat in de keuken.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "critic",
+          title: "Sterke en zwakke maatregelen",
+          teach: [
+            "Waar experts kritisch op zijn: 8D-rapporten die op papier kloppen, met “menselijke fout” als oorzaak en “training” als maatregel. Dat is een rode vlag: waarom kon een mens die fout maken, en waarom zag niets hem?\n\nSterke maatregelen staan hoog op de ladder: eerst het ontwerp aanpassen of een poka-yoke (een voorziening die de fout onmogelijk maakt), dan automatische detectie, en pas daarna instructie en training.",
+          ],
+          why: [
+            "Training en een extra controle hangen af van aandacht, die op een drukke dag wegvalt. Een ontwerp of poka-yoke werkt ook zonder dat iemand eraan denkt, dus het staat bovenaan de ladder.",
+          ],
+          simpler: [
+            "Denk aan de gemiste afspraak met “menselijke fout” als reden. Herinneringen in de agenda die zelf piepen, werken beter dan beloven dat je er voortaan aan denkt. Zo werken ingebouwde voorzieningen beter dan instructie.",
+          ],
+          ask: ["r4", "c0"],
+        },
+        {
+          id: "brackets",
+          title: "Voorbeeld: de beugels",
+          example: {
+            kind: "faded",
+            text: "Een klant vindt 18 beugels voor remleidingen zonder schroefdraad in het tweede gat, in een levering van 6.000 stuks. D2: alleen beugels uit de nachtdienst van 12 maart, alleen het tweede gat. D3: 24.000 beugels in voorraad en onderweg gesorteerd met een draadkaliber; 41 gevonden.\n\nWaarom geen draad? De tap (het gereedschap dat schroefdraad snijdt) was gebroken. Waarom liep de machine door? De breukdetectie stond uit. Waarom stond die uit? Hij gaf loos alarm na een programmawijziging, en is toen uitgezet.",
+            ask: "Wat zijn de oorzaak van ontstaan, het weglekpunt en de corrigerende maatregelen?",
+            reveal: "Ontstaan: de tap brak (verder graven: was hij over zijn standtijd heen?). De systeemoorzaak is dat de breukdetectie uit kon zonder dat iemand het wist.\n\nWeglekpunt: de machine zelf, want de detectie die het had moeten zien stond uit. De eindcontrole was maar een steekproef van 5 per 500.\n\nMaatregelen: detectie opnieuw ingesteld voor het nieuwe programma, uitzetten alleen met een code van de teamleider, en een gebroken tap aan en uit getest. D7: alle machines met breukdetectie nagelopen.",
+          },
+          ask: ["r5"],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "Een klant vindt 18 beugels voor remleidingen zonder schroefdraad in het tweede gat, in een levering van 6.000 stuks. D2: alleen beugels uit de nachtdienst van 12 maart, alleen het tweede gat. D3: 24.000 beugels in voorraad en onderweg gesorteerd met een draadkaliber; 41 gevonden.\n\nWaarom geen draad? De tap (het gereedschap dat schroefdraad snijdt) was gebroken. Waarom liep de machine door? De breukdetectie stond uit. Waarom stond die uit? Hij gaf loos alarm na een programmawijziging, en is toen uitgezet.",
-        ask: "Wat zijn de oorzaak van ontstaan, het weglekpunt en de corrigerende maatregelen?",
-        reveal: "Ontstaan: de tap brak (verder graven: was hij over zijn standtijd heen?). De systeemoorzaak is dat de breukdetectie uit kon zonder dat iemand het wist.\n\nWeglekpunt: de machine zelf, want de detectie die het had moeten zien stond uit. De eindcontrole was maar een steekproef van 5 per 500.\n\nMaatregelen: detectie opnieuw ingesteld voor het nieuwe programma, uitzetten alleen met een code van de teamleider, en een gebroken tap aan en uit getest. D7: alle machines met breukdetectie nagelopen.",
-      },
       said: "Wat engineers zeggen: “Training is geen maatregel. Waarom kon die breukdetectie uit zonder dat iemand het merkte? Dat is je weglekpunt, en dat moet dicht.”",
       recall: [
         {
-          q: "Een klant vindt 45 foute delen in leveringen van samen 150.000 stuks. Hoeveel foute delen per miljoen (ppm) is dat?",
-          number: 300,
-          tolerance: 0.5,
-          unit: "ppm",
-          hint: "Foute delen gedeeld door geleverde delen, maal een miljoen.",
-          why: "45 / 150.000 = 0,0003; maal 1.000.000 is 300 ppm.",
+          q: "In welke stap van een 8D bescherm je de klant met een tijdelijke maatregel, nog voordat de oorzaak bekend is?",
+          options: ["D3, inperking", "D4, oorzaak zoeken", "D5, maatregel kiezen", "D7, herhaling voorkomen"],
+          answer: "D3, inperking",
+          why: "D3 is de inperking: de klant beschermen terwijl je de oorzaak nog zoekt.",
         },
         {
-          q: "Wat is het weglekpunt in een 8D?",
+          q: "Welke gegevens horen in een goede probleembeschrijving (D2)? Kies alle juiste antwoorden.",
+          kind: "all",
           options: [
-            "De processtap waar de fout oorspronkelijk ontstond",
-            "De eerste plek waar de fout gevonden had moeten worden",
+            "Waar en wanneer het probleem optreedt",
+            "Wie er de schuld aan heeft",
+            "Wat het probleem niet is, bij gelijke omstandigheden",
+            "Welke maatregel al is gekozen",
+            "Hoeveel delen het probleem treft",
+          ],
+          answers: [
+            "Waar en wanneer het probleem optreedt",
+            "Wat het probleem niet is, bij gelijke omstandigheden",
+            "Hoeveel delen het probleem treft",
+          ],
+          why: "Een goede beschrijving zegt wat, waar, wanneer en hoeveel, en wat het niet is. Schuld en maatregel horen er niet in.",
+        },
+        {
+          q: "Een boring ontstaat te groot en de klant vindt de fout pas, hoewel er een eindcontrole bestaat. Welke plek is het weglekpunt?",
+          options: [
+            "De processtap waar de boring ontstond",
+            "De eindcontrole, die de fout had moeten vinden",
             "De plek bij de klant waar de fout werd gevonden",
-            "Het magazijn waar de foute delen opgeslagen lagen",
+            "Het magazijn waar de boringen lagen",
           ],
-          answer: "De eerste plek waar de fout gevonden had moeten worden",
-          why: "Het weglekpunt verklaart waarom de fout ontsnapte; dat is een tweede oorzaak naast het ontstaan.",
+          answer: "De eindcontrole, die de fout had moeten vinden",
+          why: "Het weglekpunt is de eerste plek waar de fout gevonden had moeten worden en niet werd gevonden.",
         },
         {
-          q: "Wanneer is een oorzaak in D4 bewezen?",
+          q: "Het team denkt dat een versleten tap de ontbrekende schroefdraad veroorzaakt. Wanneer is die oorzaak bewezen?",
           options: [
-            "Als het team het er unaniem over eens is",
-            "Als de leverancier hem in het rapport erkent",
-            "Als 5 keer waarom bij een persoon eindigt",
-            "Als je de fout aan en uit kunt zetten",
+            "Als iedereen in het team het ermee eens is",
+            "Als de leverancier van de tap de oorzaak erkent",
+            "Als 5 keer waarom bij de operator eindigt",
+            "Als je de fout aan en uit kunt zetten met de tap",
           ],
-          answer: "Als je de fout aan en uit kunt zetten",
+          answer: "Als je de fout aan en uit kunt zetten met de tap",
           why: "Oorzaak terug, fout terug; oorzaak weg, fout weg. Zonder die test is het een vermoeden.",
         },
         {
-          q: "Welke corrigerende maatregel is meestal het sterkst?",
+          q: "Het team zoekt een corrigerende maatregel voor een fout die bij handmatige montage steeds opnieuw ontstaat. Welke maatregel is meestal het sterkst?",
           options: [
-            "Alle operators opnieuw trainen op de werkinstructie",
-            "Een extra visuele controle bij de eindcontrole",
+            "De operators opnieuw trainen op de werkinstructie",
+            "Een extra visuele controle bij de montage",
             "Een poka-yoke die de fout onmogelijk maakt",
             "Een waarschuwingsbord bij de machine",
           ],
           answer: "Een poka-yoke die de fout onmogelijk maakt",
           why: "Een poka-yoke hangt niet af van aandacht. Training, borden en visuele controles wel.",
+        },
+        {
+          q: "Zet deze 8D-stappen in de goede volgorde, van het begin tot het eind.",
+          kind: "order",
+          items: [
+            "D2 het probleem beschrijven",
+            "D3 inperking",
+            "D4 de oorzaak vinden",
+            "D5 een maatregel kiezen",
+            "D6 invoeren en controleren",
+          ],
+          why: "Eerst beschrijven, dan de klant beschermen, de oorzaak vinden, een maatregel kiezen en die invoeren en controleren.",
+        },
+      ],
+      practice: [
+        {
+          q: "Koppel elk begrip aan de uitleg.",
+          kind: "match",
+          pairs: [
+            ["Weglekpunt", "De eerste plek waar de fout gevonden had moeten worden"],
+            ["5 keer waarom", "Blijven vragen waarom tot je bij een oorzaak in het proces komt"],
+            ["Poka-yoke", "Een voorziening die de fout onmogelijk maakt"],
+            ["Corrigerende maatregel", "Neemt de oorzaak blijvend weg"],
+          ],
+          why: "Het weglekpunt verklaart waarom de fout ontsnapte, 5 keer waarom zoekt de oorzaak, een poka-yoke voorkomt de fout en een corrigerende maatregel haalt de oorzaak weg.",
         },
       ],
       situation: {

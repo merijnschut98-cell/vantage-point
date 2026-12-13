@@ -3504,6 +3504,38 @@
       "precontrol",
       "rollout",
       "castings"
+    ],
+    "eng.quality.nonconform": [
+      "quarantine",
+      "containment",
+      "ncr",
+      "mrb",
+      "waiting",
+      "turning"
+    ],
+    "eng.quality.fmea": [
+      "scope",
+      "scores",
+      "rpn",
+      "levers",
+      "timing",
+      "hub"
+    ],
+    "eng.quality.controlplan": [
+      "plan",
+      "msa",
+      "pct",
+      "rule",
+      "ppap",
+      "shaft"
+    ],
+    "eng.quality.eightd": [
+      "steps",
+      "isnot",
+      "whys",
+      "proof",
+      "critic",
+      "brackets"
     ]
   }
 }
