@@ -2320,7 +2320,7 @@ export default {
     },
     {
       id: "eng.improve.kaizen",
-      gist: "Kaizen is dagelijks klein verbeteren door het team of een event van een paar dagen; events houden hun winst zelden vast zonder opvolging.",
+      gist: "Kaizen is dagelijks klein verbeteren door het team of een event van een paar dagen; events hebben opvolging nodig om hun winst vast te houden.",
       title: "Kaizen: elke dag en in events",
       pre: [
         {
@@ -2332,7 +2332,7 @@ export default {
             "De cel was de verkeerde plek om te beginnen",
           ],
           answer: "Niemand was eigenaar van de opvolging na het event",
-          why: "Onderzoek naar kaizen-events laat zien dat resultaten zelden vanzelf blijven; de opvolging bepaalt of ze beklijven.",
+          why: "Onderzoek naar kaizen-events koppelt blijvende resultaten aan opvolging op de werkplek.",
         },
       ],
       parts: [
@@ -2382,7 +2382,7 @@ export default {
           id: "choose",
           title: "Wanneer wat, en wat onderzoek zegt",
           teach: [
-            "Wanneer wat? Een event past bij een verandering die veel handen tegelijk in één gebied vraagt: een nieuwe celindeling, of een eerste omstelworkshop (de tijd verkorten om een machine op het volgende product om te zetten). Dagelijkse kaizen past bij de vele kleine problemen, en houdt de winst van een event vast.\n\nHet onderzoek is ontnuchterend: in een studie uit 2015 van 65 events bij acht productiebedrijven merken Glover, Farris en Van Aken op dat organisaties de verandering zelden volledig vasthouden. Opvolging en acceptatie op de werkplek maakten het verschil.",
+            "Wanneer wat? Een event past bij een verandering die veel handen tegelijk in één gebied vraagt: een nieuwe celindeling, of een eerste omstelworkshop (de tijd verkorten om een machine op het volgende product om te zetten). Dagelijkse kaizen past bij de vele kleine problemen, en houdt de winst van een event vast.\n\nHet onderzoek is een waarschuwing: Glover, Farris en Van Aken bestudeerden 65 events bij acht productiebedrijven om te zien of de winst blijft. Dat hangt af van de opvolging op de werkplek daarna.",
           ],
           why: [
             "Een verandering die veel handen vraagt, maak je niet alleen, terwijl kleine dagelijkse problemen niet rechtvaardigen dat je een heel team verzamelt. In het onderzoek bepaalden opvolging en acceptatie op de werkplek of een verandering bleef.",
@@ -2436,12 +2436,12 @@ export default {
           q: "Wat vindt onderzoek naar de resultaten van kaizen-events?",
           options: [
             "Ze verdienen zich binnen de eerste maand terug",
-            "Organisaties houden de verandering zelden volledig vast",
+            "Blijvende resultaten hangen af van opvolging op de werkplek",
             "Ze werken in fabrieken met minder dan 100 mensen beter dan in grote",
             "Hun resultaten houden langer stand dan die van dagelijkse kaizen",
           ],
-          answer: "Organisaties houden de verandering zelden volledig vast",
-          why: "Glover, Farris en Van Aken (2015) vonden dat vasthouden zeldzaam is, en dat opvolging het verschil maakt.",
+          answer: "Blijvende resultaten hangen af van opvolging op de werkplek",
+          why: "Glover, Farris en Van Aken (2015) bestudeerden of resultaten van events blijven, en koppelen dat aan opvolging en continu verbeteren op de werkplek.",
         },
         {
           q: "Voor welke verandering past een kaizen-event het best?",
@@ -2550,7 +2550,7 @@ export default {
           id: "stream",
           title: "Een waardestroom lopen",
           teach: [
-            "Een waardestroom is elke stap, waarde toevoegend of niet, die één product van grondstof naar klant brengt. Een waardestroomkaart (value stream map) tekent die op één vel: de materiaalstroom, de informatiestroom en een tijdlijn.\n\nMike Rother en John Shook maakten de methode bekend met Learning to See (Lean Enterprise Institute, 1998). Je tekent één productfamilie, delen die ongeveer dezelfde stappen doorlopen, in potlood, terwijl je zelf over de vloer loopt, beginnend bij verzending en stroomopwaarts terug.",
+            "Een waardestroom is elke stap, waarde toevoegend of niet, die één product van grondstof naar klant brengt. Een waardestroomkaart (value stream map) tekent die op één vel: de materiaalstroom, de informatiestroom en een tijdlijn.\n\nMike Rother en John Shook maakten de methode bekend met Learning to See (Lean Enterprise Institute). Je tekent één productfamilie, delen die ongeveer dezelfde stappen doorlopen, in potlood, terwijl je zelf over de vloer loopt, beginnend bij verzending en stroomopwaarts terug.",
           ],
           why: [
             "Eén productfamilie in kaart brengen houdt het beeld klein genoeg om in potlood op één vel te tekenen. Zelf over de vloer lopen, vanaf de klantkant, koppelt de kaart aan wat er echt is en aan wat de klant afneemt.",

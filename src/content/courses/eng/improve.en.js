@@ -2317,7 +2317,7 @@ export default {
     },
     {
       id: "eng.improve.kaizen",
-      gist: "Kaizen is small daily improvement by the team or an event of a few days; events rarely hold their gains without follow-up.",
+      gist: "Kaizen is small daily improvement by the team or an event of a few days; events need follow-up to hold their gains.",
       title: "Kaizen: every day and in events",
       pre: [
         {
@@ -2329,7 +2329,7 @@ export default {
             "The cell was the wrong place to start",
           ],
           answer: "Nobody owned and checked the follow-up after the event",
-          why: "Research on kaizen events finds that results rarely last on their own; follow-up decides whether they stick.",
+          why: "Research on kaizen events ties lasting results to follow-up in the work area.",
         },
       ],
       parts: [
@@ -2379,7 +2379,7 @@ export default {
           id: "choose",
           title: "When to use which, and research",
           teach: [
-            "When to use which? An event suits a change that needs many hands in one area at once: a new cell layout, or a first changeover workshop (cutting the time to switch a machine to the next product). Daily kaizen suits the many small problems, and keeps the gains of an event.\n\nThe research is sobering: in a 2015 study of 65 events at eight manufacturers, Glover, Farris and Van Aken note that organisations rarely sustain the change fully. Follow-up and acceptance in the work area made the difference.",
+            "When to use which? An event suits a change that needs many hands in one area at once: a new cell layout, or a first changeover workshop (cutting the time to switch a machine to the next product). Daily kaizen suits the many small problems, and keeps the gains of an event.\n\nThe research is a warning: Glover, Farris and Van Aken studied 65 events at eight manufacturers to see whether the gains last. That depends on follow-up in the work area afterwards.",
           ],
           why: [
             "A change that needs many hands cannot be made alone, while small daily problems do not justify gathering a whole team. In the research, follow-up and acceptance in the work area decided whether a change held.",
@@ -2433,12 +2433,12 @@ export default {
           q: "What does research on kaizen events find about their results?",
           options: [
             "They pay back within the first month",
-            "Organisations rarely sustain the change fully",
+            "Lasting results depend on follow-up in the work area",
             "They work better in plants with fewer than 100 people than in big ones",
             "Their results last longer than those of daily kaizen",
           ],
-          answer: "Organisations rarely sustain the change fully",
-          why: "Glover, Farris and Van Aken (2015) found sustaining is rare, and follow-up makes the difference.",
+          answer: "Lasting results depend on follow-up in the work area",
+          why: "Glover, Farris and Van Aken (2015) studied whether event results hold, and tie it to follow-up and continuous improvement in the work area.",
         },
         {
           q: "For which change is a kaizen event the best fit?",
@@ -2547,7 +2547,7 @@ export default {
           id: "stream",
           title: "Walking a value stream",
           teach: [
-            "A value stream is every step, adding value or not, that takes one product from raw material to the customer. A value stream map draws it on one sheet: the material flow, the information flow, and a timeline.\n\nMike Rother and John Shook made the method known in Learning to See (Lean Enterprise Institute, 1998). You map one product family, parts that go through roughly the same steps, in pencil, walking the floor yourself, starting at shipping and working back upstream.",
+            "A value stream is every step, adding value or not, that takes one product from raw material to the customer. A value stream map draws it on one sheet: the material flow, the information flow, and a timeline.\n\nMike Rother and John Shook made the method known in Learning to See (Lean Enterprise Institute). You map one product family, parts that go through roughly the same steps, in pencil, walking the floor yourself, starting at shipping and working back upstream.",
           ],
           why: [
             "Mapping a single product family keeps the picture small enough to draw in pencil on one sheet. Walking the floor yourself, from the customer end, ties the map to what is really there and to what the customer takes.",
