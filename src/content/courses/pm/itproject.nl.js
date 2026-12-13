@@ -79,6 +79,10 @@ export default {
           simpler: [
             'Denk aan de fietsenmaker. De klant vraagt om nieuwe remblokken, maar de echte klacht is dat de fiets piept. Met de klacht kan de monteur de oorzaak zoeken, bijvoorbeeld de ketting. Met alleen de remblokken staat de oplossing al vast.',
           ],
+          example: {
+            kind: 'worked',
+            text: 'Een vleeswarenfabriek vervangt haar MES (manufacturing execution system, het systeem dat de orders op de vloer aanstuurt en de productie registreert). Drie workshops met planners, ploegleiders en kwaliteit leveren 240 wensen op.\n\nStap 1: dubbelingen eruit. 60 regels zeggen hetzelfde in andere woorden, dus er blijven er 180 over.\nStap 2: oplossingen herschrijven tot behoeften. “Excel-export van orders” wordt R-031: “De planner ziet de orders van morgen per lijn, met de materialen en hun voorraad.”\nStap 3: toetsbaar maken. “Snelle etiketten” wordt R-047, een niet-functionele eis: “Het etiket print binnen 3 seconden nadat de laatste doos is gewogen, in 95 van de 100 tests.”\nStap 4: elke regel toetsen aan het to-be-proces. 36 regels horen bij geen enkele stap en gaan op een parkeerlijst.\n\nResultaat: 144 requirements, elk met een nummer, een bron en een test.',
+          },
           ask: [
             'r4',
           ],
@@ -95,10 +99,6 @@ export default {
           simpler: [
             'Denk aan het opruimen van de garage voor de nieuwe auto. Weg gaat wat overbodig is, daarna wat nergens bij hoort. Wat blijft, past in de kasten en heeft een plek. Zo maak je ook een lange wensenlijst schoon.',
           ],
-          example: {
-            kind: 'worked',
-            text: 'Een vleeswarenfabriek vervangt haar MES (manufacturing execution system, het systeem dat de orders op de vloer aanstuurt en de productie registreert). Drie workshops met planners, ploegleiders en kwaliteit leveren 240 wensen op.\n\nStap 1: dubbelingen eruit. 60 regels zeggen hetzelfde in andere woorden, dus er blijven er 180 over.\nStap 2: oplossingen herschrijven tot behoeften. “Excel-export van orders” wordt R-031: “De planner ziet de orders van morgen per lijn, met de materialen en hun voorraad.”\nStap 3: toetsbaar maken. “Snelle etiketten” wordt R-047, een niet-functionele eis: “Het etiket print binnen 3 seconden nadat de laatste doos is gewogen, in 95 van de 100 tests.”\nStap 4: elke regel toetsen aan het to-be-proces. 36 regels horen bij geen enkele stap en gaan op een parkeerlijst.\n\nResultaat: 144 requirements, elk met een nummer, een bron en een test.',
-          },
           ask: [
             'r0',
             'r5',
@@ -383,12 +383,12 @@ export default {
         {
           q: 'Een MES-team sorteert zijn lijst en trekt een streep onder de laatste regel die voor de go-live klaar moet zijn. Wat is die streep?',
           options: [
-            'De MVP-lijn: wat erboven staat moet klaar zijn voor de go-live',
+            'De MVP-lijn: alles erboven moet klaar zijn voor go-live',
             'De Won’t-have-lijn: wat eronder staat wordt afgeschreven',
             'De prijslijn: wat erboven staat betaalt de leverancier',
             'De sprintgrens: wat erboven staat is voor de eerste sprint',
           ],
-          answer: 'De MVP-lijn: wat erboven staat moet klaar zijn voor de go-live',
+          answer: 'De MVP-lijn: alles erboven moet klaar zijn voor go-live',
           why: 'De MVP-lijn is de streep in de gesorteerde lijst. Alles erboven moet klaar zijn om live te kunnen; wat eronder staat kan later komen en is niet daarmee afgeschreven.',
         },
         {
@@ -502,7 +502,7 @@ export default {
             'Instellingen horen bij het pakket, dus de leverancier neemt ze mee bij een update. Eigen code kent de leverancier niet, dus bij elke update moet iemand opnieuw testen of ze nog werkt.',
           ],
           simpler: [
-            'Denk aan de wasmachine. De knop voor de temperatuur draai je zelf, en na een nieuwe software verandert dat niet. Bouw je de trommel om, dan moet je na elke reparatie opnieuw nagaan of alles nog draait. Instellen blijft goedkoop, ombouwen niet.',
+            'Denk aan de wasmachine. De knop voor de temperatuur draai je zelf, en nieuwe software verandert dat niet. Bouw je de trommel om, dan moet je na elke reparatie opnieuw nagaan of alles nog draait. Instellen blijft goedkoop, ombouwen niet.',
           ],
           ask: [
             'r1',
@@ -726,7 +726,7 @@ export default {
             'Tijd, geld en scope houden elkaar in evenwicht: wie één vastzet, laat een ander meegeven. Bij een harde datum is dat meestal de scope, want tijd en geld kunnen vaak niet mee.',
           ],
           simpler: [
-            'Denk aan de picknickmand voor de wandeling die om een vast uur begint. De mand heeft nu eenmaal een vaste maat. Wat erin moet, kies je vooraf: de drank, dan de broodjes en daarna het extra fruit dat mag blijven liggen.',
+            'Denk aan de picknickmand voor de wandeling die om een vast uur begint. De mand heeft een vaste maat. Wat erin moet, kies je vooraf: de drank, dan de broodjes en daarna het extra fruit dat mag blijven liggen.',
           ],
           ask: [
             'r1',
@@ -1293,11 +1293,11 @@ export default {
       said: 'Wat je hoort na een demo van een leverancier: “Zag je dat dashboard? Dat is precies wat we nodig hebben.”',
       recall: [
         {
-          q: 'Gewichten: fit 40%, kosten 30%, partner 30%. Een leverancier scoort 4, 3 en 5. Wat is de gewogen score?',
+          q: 'Gewichten: fit 50%, kosten 40%, partner 10%. Een leverancier scoort 5, 3 en 3. Wat is de gewogen score?',
           number: 4,
           tolerance: 0.01,
           unit: '',
-          why: '0,40 × 4 + 0,30 × 3 + 0,30 × 5 = 1,6 + 0,9 + 1,5 = 4,0.',
+          why: '0,50 × 5 + 0,40 × 3 + 0,10 × 3 = 2,5 + 1,2 + 0,3 = 4,0.',
           hint: 'Vermenigvuldig elke score met zijn gewicht en tel de drie uitkomsten op.',
         },
         {
@@ -1688,12 +1688,6 @@ export default {
           simpler: [
             'Denk aan de bruiloftsfotograaf. Betaal je alles bij het boeken, dan weet je pas bij het album of de foto’s goed zijn. Betaal je een deel na de foto’s en de rest na het album, dan blijft de fotograaf tot het einde betrokken.',
           ],
-          example: {
-            kind: 'faded',
-            text: 'Een voedingsbedrijf staat op het punt een implementatiecontract met een vaste prijs van € 450.000 te tekenen. De partner stelt voor: 40% bij ondertekening, 40% na het ontwerp, 20% bij de go-live.\n\nStap 1: je ziet dat er € 360.000 betaald zou zijn voor één enkele test.\nStap 2: je stelt een nieuw plan voor, elke betaling na een geaccepteerd resultaat: 10% bij ondertekening (€ 45.000), 20% als het ontwerp is goedgekeurd (€ 90.000), 30% na de sign-off van de gebruikersacceptatietest (€ 135.000), 25% bij de go-live (€ 112.500).',
-            ask: 'Wat is het laatste deel, hoeveel is het, en onder welke voorwaarde wordt het betaald?',
-            reveal: 'De laatste 15%, € 67.500, wordt betaald als de hypercare, de extra ondersteuning in de eerste weken na de go-live, is afgesloten op afgesproken criteria: bijvoorbeeld twee weken geen open prioriteit-1-tickets en de eerste maandafsluiting gedaan in het nieuwe systeem. Zo blijven de beste mensen van de partner op de vloer tot het systeem stabiel is. Controle: 10 + 20 + 30 + 25 + 15 = 100%.',
-          },
           ask: [
             'r0',
           ],
@@ -1743,6 +1737,12 @@ export default {
           simpler: [
             'Denk aan de zorgverzekering. Je wilt weten wat erbij zit, of je later kunt afbouwen en of de premie onbeperkt kan stijgen. Wat je niet vooraf leest, ontdek je pas bij de rekening.',
           ],
+          example: {
+            kind: 'faded',
+            text: 'Een voedingsbedrijf staat op het punt een implementatiecontract met een vaste prijs van € 450.000 te tekenen. De partner stelt voor: 40% bij ondertekening, 40% na het ontwerp, 20% bij de go-live.\n\nStap 1: je ziet dat er € 360.000 betaald zou zijn voor één enkele test.\nStap 2: je stelt een nieuw plan voor, elke betaling na een geaccepteerd resultaat: 10% bij ondertekening (€ 45.000), 20% als het ontwerp is goedgekeurd (€ 90.000), 30% na de sign-off van de gebruikersacceptatietest (€ 135.000), 25% bij de go-live (€ 112.500).',
+            ask: 'Wat is het laatste deel, hoeveel is het, en onder welke voorwaarde wordt het betaald?',
+            reveal: 'De laatste 15%, € 67.500, wordt betaald als de hypercare, de extra ondersteuning in de eerste weken na de go-live, is afgesloten op afgesproken criteria: bijvoorbeeld twee weken geen open prioriteit-1-tickets en de eerste maandafsluiting gedaan in het nieuwe systeem. Zo blijven de beste mensen van de partner op de vloer tot het systeem stabiel is. Controle: 10 + 20 + 30 + 25 + 15 = 100%.',
+          },
           ask: [
             'r4',
           ],
@@ -1751,11 +1751,11 @@ export default {
       said: 'Wat je hoort van de accountmanager van een partner: “Dit is ons standaardcontract. Al onze klanten tekenen het zoals het is.”',
       recall: [
         {
-          q: 'Een implementatie kost € 540.000. Na de sign-off van de UAT wordt 25% betaald. Hoeveel is dat, in euro?',
+          q: 'Een implementatie kost € 750.000. Na de sign-off van de UAT wordt 18% betaald. Hoeveel is dat, in euro?',
           number: 135000,
           tolerance: 1,
           unit: '€',
-          why: '0,25 × € 540.000 = € 135.000.',
+          why: '0,18 × € 750.000 = € 135.000.',
         },
         {
           q: 'Wat is het grootste nadeel van een vaste prijs voor een implementatie?',
@@ -2036,15 +2036,15 @@ export default {
               'MES',
             ],
             [
-              'Voorbereiden',
-              'Prepare',
+              'De standaard naast je proces leggen',
+              'Explore',
             ],
             [
               'Bouwen en testen',
               'Realize',
             ],
           ],
-          why: 'Een ERP is het bedrijfssysteem voor orders, inkoop, voorraad en kosten; een MES stuurt de orders per lijn aan op de vloer. Bij SAP Activate is prepare het voorbereiden en realize het bouwen en testen.',
+          why: 'Een ERP is het bedrijfssysteem voor orders, inkoop, voorraad en kosten; een MES stuurt de orders per lijn aan op de vloer. Bij SAP Activate is explore het naast elkaar leggen van de standaard en je proces en realize het bouwen en testen.',
         },
         {
           kind: 'all',
@@ -2142,7 +2142,6 @@ export default {
           ],
           ask: [
             'r1',
-            'r5',
           ],
         },
         {
@@ -2158,6 +2157,7 @@ export default {
             'Denk aan de kledingkast voor de verhuizing. Alleen jijzelf weet welke trui je nog draagt en welke bijna dezelfde trui weg kan. Een ander kan wel lege hangers tellen, maar niet kiezen.',
           ],
           ask: [
+            'r5',
             'r2',
           ],
         },
@@ -2239,7 +2239,7 @@ export default {
           q: 'In de proefmigratie blijken 2.500 artikelen dubbel of ongebruikt. Wie moet het meeste opschoonwerk doen?',
           options: [
             'De implementatiepartner, als deel van de offerte',
-            'De IT-afdeling, omdat die het oude systeem beheert',
+            'De IT-afdeling, omdat die het oude systeem al jaren beheert',
             'De business, de mensen die eigenaar zijn van de data',
             'De projectleider, omdat die de voortgang bewaakt',
           ],
@@ -2264,9 +2264,8 @@ export default {
             'De data uit het oude systeem halen',
             'De data omzetten naar de nieuwe structuur',
             'De data in het nieuwe systeem laden',
-            'De getallen in oud en nieuw vergelijken',
           ],
-          why: 'Eerst haal je de data uit het oude systeem (extract), dan zet je ze om naar de nieuwe structuur (transform) en laad je ze (load). Na elke lading vergelijk je oud en nieuw in de afstemming.',
+          why: 'Eerst haal je de data uit het oude systeem (extract), dan zet je ze om naar de nieuwe structuur (transform), en pas dan laad je ze in het nieuwe systeem (load).',
         },
         {
           kind: 'all',
@@ -2289,11 +2288,11 @@ export default {
           q: 'De business begint het opschonen van de data pas bij de derde proefmigratie, enkele weken voor de go-live. Wat gebeurt er meestal?',
           options: [
             'De leverancier schoont de data automatisch op tijdens het laden',
-            'Er is geen tijd meer en vuile data gaat live om later op te lossen',
+            'Er is geen tijd meer, vuile data gaat live en blijft liggen',
             'De proefmigratie slaagt toch, omdat het laden de fouten herstelt',
             'De business kan het in de week voor de go-live rustig afronden',
           ],
-          answer: 'Er is geen tijd meer en vuile data gaat live om later op te lossen',
+          answer: 'Er is geen tijd meer, vuile data gaat live en blijft liggen',
           why: 'Opschonen kost weken, en dat blijkt bij de derde proef te laat. Dan gaat vuile data live “om later op te lossen”, en dat lukt zelden. Laden herstelt geen fouten.',
         },
       ],
@@ -2408,6 +2407,12 @@ export default {
           simpler: [
             'Denk aan het kanovaren op de rivier. Boven de stroomversnelling kun je nog tegen de stroom terug roeien, maar na de bocht niet meer. Dan maak je het beste van de stroom en stuur je door.',
           ],
+          example: {
+            kind: 'faded',
+            text: 'Een snackfabrikant schakelt in één weekend over op een nieuw ERP en MES. Het cutoverdraaiboek, getimed in de generale repetitie:\n\nVrijdag 18:00 freeze in het oude systeem. 18:00–21:00 laatste voorraadtelling. 21:00–06:00 migratie van open orders en voorraad (7,5 uur in de generale repetitie, plus 20% marge: 9 uur). Zaterdag 06:00–12:00 afstemming. Zaterdag 12:00 go/no-go 1. Zaterdag 12:00–20:00 koppelingen aan, testorders, testetiketten. Zaterdag 20:00 tot zondag 08:00 spelen key users de belangrijkste scenario’s na en lost het team bevindingen op. Zondag 08:00 go/no-go 2, tevens het point of no return: het oude systeem terugzetten kost 10 uur. Maandag 06:00 eerste ploeg op het nieuwe systeem.\n\nZaterdag 11:30: het voorraadverschil is 0,2%, binnen de afgesproken tolerantie van 0,5%. Maar de koppeling met de controleweegschalen werkt niet.',
+            ask: 'Wat adviseer je bij go/no-go 1, en wat moet er zondag om 08:00 kloppen?',
+            reveal: 'Go, met een voorwaarde. De koppeling met de controleweegschalen is pas vanaf maandag 06:00 nodig, dus er is tot zondag 08:00 tijd om hem te repareren. Dan moet hij werken, of moet een handmatige omweg getest zijn: operators voeren gewichten met de hand in, gecontroleerd door een tweede persoon. Klopt geen van beide om 08:00, dan is het no-go: het oude systeem staat zondag rond 18:00 weer, ruim voor de eerste ploeg op maandag. Het besluit gaat met de reden in het cutoverlogboek.',
+          },
           ask: [
             'r3',
             'r4',
@@ -2425,12 +2430,6 @@ export default {
           simpler: [
             'Denk aan de schoolbus die op een vaste tijd vertrekt. Je rekent terug vanaf het vertrek: aankleden, ontbijt, tas. Wie het nooit heeft geoefend, merkt pas op de ochtend zelf dat het langer duurt.',
           ],
-          example: {
-            kind: 'faded',
-            text: 'Een snackfabrikant schakelt in één weekend over op een nieuw ERP en MES. Het cutoverdraaiboek, getimed in de generale repetitie:\n\nVrijdag 18:00 freeze in het oude systeem. 18:00–21:00 laatste voorraadtelling. 21:00–06:00 migratie van open orders en voorraad (7,5 uur in de generale repetitie, plus 20% marge: 9 uur). Zaterdag 06:00–12:00 afstemming. Zaterdag 12:00 go/no-go 1. Zaterdag 12:00–20:00 koppelingen aan, testorders, testetiketten. Zaterdag 20:00 tot zondag 08:00 spelen key users de belangrijkste scenario’s na en lost het team bevindingen op. Zondag 08:00 go/no-go 2, tevens het point of no return: het oude systeem terugzetten kost 10 uur. Maandag 06:00 eerste ploeg op het nieuwe systeem.\n\nZaterdag 11:30: het voorraadverschil is 0,2%, binnen de afgesproken tolerantie van 0,5%. Maar de koppeling met de controleweegschalen werkt niet.',
-            ask: 'Wat adviseer je bij go/no-go 1, en wat moet er zondag om 08:00 kloppen?',
-            reveal: 'Go, met een voorwaarde. De koppeling met de controleweegschalen is pas vanaf maandag 06:00 nodig, dus er is tot zondag 08:00 tijd om hem te repareren. Dan moet hij werken, of moet een handmatige omweg getest zijn: operators voeren gewichten met de hand in, gecontroleerd door een tweede persoon. Klopt geen van beide om 08:00, dan is het no-go: het oude systeem staat zondag rond 18:00 weer, ruim voor de eerste ploeg op maandag. Het besluit gaat met de reden in het cutoverlogboek.',
-          },
           ask: [
             'r0',
             'r5',
@@ -2855,6 +2854,10 @@ export default {
           simpler: [
             'Denk aan de checklist van een piloot voor het opstijgen. Elke stap staat op papier, met wat je moet zien, en de piloot noteert of het klopt. Met de echte passagierslijst vallen ontbrekende namen meteen op; met een verzonnen lijst niet.',
           ],
+          example: {
+            kind: 'worked',
+            text: 'Een voedingsbedrijf plant de UAT voor zijn nieuwe ERP. Vier processen worden getest: order tot betaling, productie, inkoop en kwaliteit. Samen hebben ze 120 testscripts, ook de lastige gevallen: een kwaliteitsblokkade, een terugroepactie, een spoedorder met een tekort.\n\nInspanning: één script kost gemiddeld 1,5 uur, inclusief het klaarzetten van de data. 120 × 1,5 = 180 uur voor de eerste ronde.\nCapaciteit: 8 key users, elk vrijgemaakt voor de helft van een werkweek van 36 uur, dus 18 uur. 8 × 18 = 144 uur per week.\nTijd: 180 / 144 = 1,25 week.\n\nDe projectleider plant twee weken voor ronde 1, om ruimte te houden voor bevindingen en wachten, en één week voor ronde 2: hertesten wat gezakt is. De vervanging van de key users wordt met de ploegleiders geregeld voordat de UAT begint.',
+          },
           ask: [
             'r2',
           ],
@@ -2888,10 +2891,6 @@ export default {
           simpler: [
             'Denk aan het oefenen voor het rijexamen. Wie alleen op lege, rustige wegen rijdt, schrikt in de spits. Plan de oefenuren vooraf in en neem de lastige kruispunten erbij.',
           ],
-          example: {
-            kind: 'worked',
-            text: 'Een voedingsbedrijf plant de UAT voor zijn nieuwe ERP. Vier processen worden getest: order tot betaling, productie, inkoop en kwaliteit. Samen hebben ze 120 testscripts, ook de lastige gevallen: een kwaliteitsblokkade, een terugroepactie, een spoedorder met een tekort.\n\nInspanning: één script kost gemiddeld 1,5 uur, inclusief het klaarzetten van de data. 120 × 1,5 = 180 uur voor de eerste ronde.\nCapaciteit: 8 key users, elk vrijgemaakt voor de helft van een werkweek van 36 uur, dus 18 uur. 8 × 18 = 144 uur per week.\nTijd: 180 / 144 = 1,25 week.\n\nDe projectleider plant twee weken voor ronde 1, om ruimte te houden voor bevindingen en wachten, en één week voor ronde 2: hertesten wat gezakt is. De vervanging van de key users wordt met de ploegleiders geregeld voordat de UAT begint.',
-          },
           ask: [
             'r0',
           ],
@@ -3060,7 +3059,7 @@ export default {
           ],
           simpler: [
             'Denk aan een melding bij de gemeente over een kapotte lantaarn. Met adres, foto en paalnummer kan de monteur de lantaarn vinden. Het kan ook een plek zijn waar niets kapot is.',
-            'Denk aan de lantaarns in een straat. Een lantaarn die de hele straat donker maakt, gaat voor een flikkerend lampje; een feest in de straat kan de volgorde veranderen.',
+            'Denk aan de stapel post op je bureau. De belastingbrief weegt zwaarder dan de reclamefolder, maar de factuur die morgen verloopt, handel je vandaag af. Hoe zwaar iets weegt en hoe snel het weg moet, zijn verschillende vragen.',
           ],
           ask: [
             'r1',
@@ -3110,7 +3109,7 @@ export default {
             'Een einde dat vooraf is afgesproken, laat zich niet oprekken als de planning krap wordt. Wie de ernst kan verlagen, kan de criteria halen zonder dat het systeem beter wordt.',
           ],
           simpler: [
-            'Denk aan een zwemdiploma. De eisen liggen vooraf vast, en niemand verlaagt ze omdat het zwembad sluit. Wie de eisen zelf mag aanpassen, haalt het diploma zonder te kunnen zwemmen.',
+            'Denk aan een diploma. De eisen liggen vooraf vast, en niemand verlaagt ze omdat het schooljaar bijna om is. Wie de eisen zelf mag aanpassen, haalt het diploma zonder de stof te kennen.',
           ],
           example: {
             kind: 'worked',
@@ -3279,6 +3278,12 @@ export default {
           simpler: [
             'Denk aan het uitdelen van partijen in een schoolorkest. De violist krijgt de partij voor de viool, de trompettist die voor de trompet. Niemand oefent de partijen van het hele orkest.',
           ],
+          example: {
+            kind: 'faded',
+            text: 'Een vleesverwerker gaat over vijf weken live met een nieuw MES. Er zijn 260 gebruikers in vier rollen: 200 operators, 24 ploegleiders, 6 planners en 30 kwaliteitsmedewerkers. 12 key users gaan hen trainen. Een sessie duurt 2 uur, met maximaal 8 mensen, in de trainingsomgeving.\n\nStap 1, sessies per rol: operators 200 / 8 = 25; ploegleiders 24 / 8 = 3; kwaliteit 30 / 8 = 3,75, dus 4; planners 6, dus 1. Totaal 33 sessies.\nStap 2, verdeling: 33 sessies over 12 key users is ongeveer 3 elk, 6 uur training plus voorbereiding.',
+            ask: 'Wanneer plan je de sessies, en wat komt er in de go/no-go?',
+            reveal: 'In de laatste twee weken voor de go-live, zodat het niet vergeten wordt, en in elke ploeg, ook nacht en weekend, want operators werken in alle ploegen. In de go/no-go: minstens 90% van de operators getraind, 100% van de ploegleiders en planners getraind, en het account van elke gebruiker getest met zijn eigen rol. Wie er op de dag niet bij was, krijgt in de eerste week een korte sessie bij de lijn, van de key user van zijn ploeg.',
+          },
           ask: [
             'r1',
           ],
@@ -3311,12 +3316,6 @@ export default {
           simpler: [
             'Denk aan de uitleg van een nieuw bordspel op een familiefeest. Oom Jan leest de regels en legt ze uit aan de neven. Die helpen daarna de rest van de tafel, in gewone woorden, tijdens het spelen zelf.',
           ],
-          example: {
-            kind: 'faded',
-            text: 'Een vleesverwerker gaat over vijf weken live met een nieuw MES. Er zijn 260 gebruikers in vier rollen: 200 operators, 24 ploegleiders, 6 planners en 30 kwaliteitsmedewerkers. 12 key users gaan hen trainen. Een sessie duurt 2 uur, met maximaal 8 mensen, in de trainingsomgeving.\n\nStap 1, sessies per rol: operators 200 / 8 = 25; ploegleiders 24 / 8 = 3; kwaliteit 30 / 8 = 3,75, dus 4; planners 6, dus 1. Totaal 33 sessies.\nStap 2, verdeling: 33 sessies over 12 key users is ongeveer 3 elk, 6 uur training plus voorbereiding.',
-            ask: 'Wanneer plan je de sessies, en wat komt er in de go/no-go?',
-            reveal: 'In de laatste twee weken voor de go-live, zodat het niet vergeten wordt, en in elke ploeg, ook nacht en weekend, want operators werken in alle ploegen. In de go/no-go: minstens 90% van de operators getraind, 100% van de ploegleiders en planners getraind, en het account van elke gebruiker getest met zijn eigen rol. Wie er op de dag niet bij was, krijgt in de eerste week een korte sessie bij de lijn, van de key user van zijn ploeg.',
-          },
           ask: [
             'r0',
           ],
@@ -3358,21 +3357,21 @@ export default {
       said: 'Wat je hoort van een HR-manager: “Geef iedereen gewoon de volledige training. Dan kunnen ze elkaar vervangen.”',
       recall: [
         {
-          q: '180 operators moeten getraind worden in groepen van maximaal 9. Hoeveel sessies is dat?',
-          number: 20,
+          q: '175 operators moeten getraind worden in groepen van maximaal 7. Hoeveel sessies is dat?',
+          number: 25,
           tolerance: 0.5,
           unit: 'sessies',
-          why: '180 / 9 = 20 sessies.',
+          why: '175 / 7 = 25 sessies.',
         },
         {
           q: 'De nachtploeg van een vleesverwerker moet maandag met het nieuwe MES werken. Hoe train je de operators het best?',
           options: [
-            'Alleen de taken en schermen van hun eigen rol, in de trainingsomgeving',
+            'Alleen taken en schermen van hun eigen rol, in de trainingsomgeving',
             'Elke functie van het systeem, voor het geval ze moeten invallen',
             'Eerst alleen de managers, die het aan hun teams doorgeven',
             'Eén demosessie voor de hele afdeling in een klaslokaal, met demodata',
           ],
-          answer: 'Alleen de taken en schermen van hun eigen rol, in de trainingsomgeving',
+          answer: 'Alleen taken en schermen van hun eigen rol, in de trainingsomgeving',
           why: 'Korter, relevanter en makkelijker te onthouden. Vervangers krijgen extra training voor de rol die ze overnemen.',
         },
         {
@@ -3597,11 +3596,11 @@ export default {
       said: 'Wat je twee maanden na de go-live van een planner hoort: “Het systeem is prima voor de boekhouding. De echte planning doe ik nog in mijn eigen sheet.”',
       recall: [
         {
-          q: 'Een lijn meldt 39 van zijn 60 orders binnen de ploeg terug. Welk percentage is dat?',
-          number: 65,
+          q: 'Een lijn meldt 44 van zijn 80 orders binnen de ploeg terug. Welk percentage is dat?',
+          number: 55,
           tolerance: 0.5,
           unit: '%',
-          why: '39 / 60 = 0,65, dus 65%.',
+          why: '44 / 80 = 0,55, dus 55%.',
         },
         {
           q: 'Maanden na de go-live draait bij de planners naast het nieuwe MES nog een eigen Excel-lijst. Hoe benoem je dat, en wat zegt het je?',
@@ -3618,7 +3617,7 @@ export default {
           q: 'Waarom zet je het oude systeem voor een vaste periode op alleen-lezen?',
           options: [
             'Omdat de softwareleverancier het eist in de licentievoorwaarden',
-            'Zodat het oude systeem nog als reserve kan dienen als het nieuwe uitvalt',
+            'Zodat het oude systeem als reserve blijft draaien als het nieuwe uitvalt',
             'Mensen kunnen historie opzoeken, maar er niet meer in werken',
             'Omdat oude data op geen andere manier te archiveren is',
           ],

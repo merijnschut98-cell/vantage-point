@@ -79,6 +79,10 @@ export default {
           simpler: [
             'Think of the bike shop. The customer asks for new brake pads, but the real complaint is that the bike squeaks. With the complaint, the mechanic can look for the cause, perhaps the chain. With only the brake pads asked for, the fix is already settled.',
           ],
+          example: {
+            kind: 'worked',
+            text: 'A meat products plant is replacing its MES (Manufacturing Execution System, the system that runs orders on the floor and records production). Three workshops with planners, shift leaders and quality produce 240 wishes.\n\nStep 1: remove duplicates. 60 lines say the same thing in other words, so 180 remain.\nStep 2: rewrite solutions as needs. “Excel export of orders” becomes R-031: “The planner sees tomorrow’s orders per line, with materials and their stock.”\nStep 3: make it testable. “Fast labels” becomes R-047, a non-functional requirement: “The label prints within 3 seconds after the last box is weighed, in 95 out of 100 tests.”\nStep 4: check each line against the to-be process. 36 lines serve no step in it and are parked.\n\nResult: 144 requirements, each with an ID, a source and a test.',
+          },
           ask: [
             'r4',
           ],
@@ -95,10 +99,6 @@ export default {
           simpler: [
             'Think of clearing the garage for the new car. What is surplus goes out, then whatever belongs to nothing. What stays fits in the cupboards and has a place. A long wish list is cleaned the same way.',
           ],
-          example: {
-            kind: 'worked',
-            text: 'A meat products plant is replacing its MES (Manufacturing Execution System, the system that runs orders on the floor and records production). Three workshops with planners, shift leaders and quality produce 240 wishes.\n\nStep 1: remove duplicates. 60 lines say the same thing in other words, so 180 remain.\nStep 2: rewrite solutions as needs. “Excel export of orders” becomes R-031: “The planner sees tomorrow’s orders per line, with materials and their stock.”\nStep 3: make it testable. “Fast labels” becomes R-047, a non-functional requirement: “The label prints within 3 seconds after the last box is weighed, in 95 out of 100 tests.”\nStep 4: check each line against the to-be process. 36 lines serve no step in it and are parked.\n\nResult: 144 requirements, each with an ID, a source and a test.',
-          },
           ask: [
             'r0',
             'r5',
@@ -890,12 +890,12 @@ export default {
         {
           q: 'A grid operator must by law send a report to the regulator every quarter. The project is four weeks behind. How do you treat that report in the scope?',
           options: [
-            'As fixed core: a Must that does not fall under the reserve',
+            'As fixed core: a Must outside the reserve',
             'As a Could: the reserve is meant for this kind of setback',
             'As a Should: a workaround can do for the first months',
             'As Won’t have: the report can come in a follow-up release',
           ],
-          answer: 'As fixed core: a Must that does not fall under the reserve',
+          answer: 'As fixed core: a Must outside the reserve',
           why: 'What the law or the regulator demands cannot flex and is therefore never a Could. The reserve consists of the Coulds, the part that can drop without consequences.',
         },
       ],
@@ -1279,7 +1279,7 @@ export default {
             'A score with decimals looks exact, but the scores are estimates. A small difference falls within the uncertainty, so the decimals decide nothing.',
           ],
           simpler: [
-            'Think of the bathroom scale. If you step on it again and again, the digits after the decimal point differ slightly each time. That small difference says nothing about your weight. Look instead at what clearly differs.',
+            'Think of the scales at home. If you step on them again and again, the digits after the decimal point differ slightly each time. That small difference says nothing about your weight. Look instead at what clearly differs.',
           ],
           example: {
             kind: 'worked',
@@ -1293,11 +1293,11 @@ export default {
       said: 'What you hear after a vendor demo: “Did you see that dashboard? That’s exactly what we need.”',
       recall: [
         {
-          q: 'Weights: fit 40%, cost 30%, partner 30%. A vendor scores 4, 3 and 5. What is the weighted score?',
+          q: 'Weights: fit 50%, cost 40%, partner 10%. A vendor scores 5, 3 and 3. What is the weighted score?',
           number: 4,
           tolerance: 0.01,
           unit: '',
-          why: '0.40 × 4 + 0.30 × 3 + 0.30 × 5 = 1.6 + 0.9 + 1.5 = 4.0.',
+          why: '0.50 × 5 + 0.40 × 3 + 0.10 × 3 = 2.5 + 1.2 + 0.3 = 4.0.',
           hint: 'Multiply each score by its weight, then add up the three results.',
         },
         {
@@ -1688,12 +1688,6 @@ export default {
           simpler: [
             'Think of the wedding photographer. If you pay everything when booking, you only learn at the album whether the photos are good. If you pay part after the photos and the rest after the album, the photographer stays involved to the end.',
           ],
-          example: {
-            kind: 'faded',
-            text: 'A food producer is about to sign a fixed-price implementation contract of €450,000. The partner proposes: 40% at signing, 40% after the design, 20% at go-live.\n\nStep 1: you note that €360,000 would be paid before a single test.\nStep 2: you propose a new plan, each payment after an accepted result: 10% at signing (€45,000), 20% when the design is approved (€90,000), 30% after the user acceptance test is signed off (€135,000), 25% at go-live (€112,500).',
-            ask: 'What is the last part, how much is it, and on what condition is it paid?',
-            reveal: 'The last 15%, €67,500, is paid after hypercare, the extra support in the first weeks after go-live, has ended on agreed criteria: for example no open priority-1 tickets for two weeks and the first month-end close done in the new system. That keeps the partner’s best people on site until the system is stable. Check: 10 + 20 + 30 + 25 + 15 = 100%.',
-          },
           ask: [
             'r0',
           ],
@@ -1743,6 +1737,12 @@ export default {
           simpler: [
             'Think of health insurance. You want to know what is included, whether you can scale down later and whether the premium can rise without limit. What you do not read in advance, you discover only with the bill.',
           ],
+          example: {
+            kind: 'faded',
+            text: 'A food producer is about to sign a fixed-price implementation contract of €450,000. The partner proposes: 40% at signing, 40% after the design, 20% at go-live.\n\nStep 1: you note that €360,000 would be paid before a single test.\nStep 2: you propose a new plan, each payment after an accepted result: 10% at signing (€45,000), 20% when the design is approved (€90,000), 30% after the user acceptance test is signed off (€135,000), 25% at go-live (€112,500).',
+            ask: 'What is the last part, how much is it, and on what condition is it paid?',
+            reveal: 'The last 15%, €67,500, is paid after hypercare, the extra support in the first weeks after go-live, has ended on agreed criteria: for example no open priority-1 tickets for two weeks and the first month-end close done in the new system. That keeps the partner’s best people on site until the system is stable. Check: 10 + 20 + 30 + 25 + 15 = 100%.',
+          },
           ask: [
             'r4',
           ],
@@ -1751,11 +1751,11 @@ export default {
       said: 'What you hear from a partner’s account manager: “This is our standard contract. All our customers sign it as it is.”',
       recall: [
         {
-          q: 'An implementation costs €540,000. 25% is paid after UAT sign-off. How much is that, in euros?',
+          q: 'An implementation costs €750,000. 18% is paid after UAT sign-off. How much is that, in euros?',
           number: 135000,
           tolerance: 1,
           unit: '€',
-          why: '0.25 × €540,000 = €135,000.',
+          why: '0.18 × €750,000 = €135,000.',
         },
         {
           q: 'What is the main drawback of a fixed price for an implementation?',
@@ -2036,15 +2036,15 @@ export default {
               'MES',
             ],
             [
-              'Preparing',
-              'Prepare',
+              'Comparing the standard with your process',
+              'Explore',
             ],
             [
               'Building and testing',
               'Realize',
             ],
           ],
-          why: 'An ERP is the business system for orders, purchasing, stock and costs; an MES controls orders per line on the floor. In SAP Activate, prepare is preparing and realize is building and testing.',
+          why: 'An ERP is the business system for orders, purchasing, stock and costs; an MES controls orders per line on the floor. In SAP Activate, explore is comparing the standard with your process and realize is building and testing.',
         },
         {
           kind: 'all',
@@ -2142,7 +2142,6 @@ export default {
           ],
           ask: [
             'r1',
-            'r5',
           ],
         },
         {
@@ -2158,6 +2157,7 @@ export default {
             'Think of the wardrobe before a move. Only you know which jumper you still wear and which almost identical jumper can go. Somebody else can count empty hangers, but cannot choose.',
           ],
           ask: [
+            'r5',
             'r2',
           ],
         },
@@ -2264,9 +2264,8 @@ export default {
             'Extract the data from the old system',
             'Transform the data to the new structure',
             'Load the data into the new system',
-            'Compare the numbers in old and new',
           ],
-          why: 'First you extract the data from the old system, then you transform it to the new structure and load it. After each load you compare old and new in the reconciliation.',
+          why: 'First you extract the data from the old system, then you transform it to the new structure, and only then do you load it into the new system.',
         },
         {
           kind: 'all',
@@ -2408,6 +2407,12 @@ export default {
           simpler: [
             'Think of canoeing on the river. Above the rapids you can still paddle back against the current, but not after the bend. Then you make the best of the current and steer on.',
           ],
+          example: {
+            kind: 'faded',
+            text: 'A snack maker switches to a new ERP and MES over one weekend. The cutover plan, timed in the dress rehearsal:\n\nFriday 18:00 freeze in the old system. 18:00–21:00 final stock count. 21:00–06:00 migration of open orders and stock (7.5 hours in the dress rehearsal, plus a 20% margin: 9 hours). Saturday 06:00–12:00 reconciliation. Saturday 12:00 go/no-go 1. Saturday 12:00–20:00 interfaces on, test orders, test labels. Saturday 20:00 to Sunday 08:00 key users run the main scenarios and the team fixes defects. Sunday 08:00 go/no-go 2, which is also the rollback point: restoring the old system takes 10 hours. Monday 06:00 first shift on the new system.\n\nSaturday 11:30: the stock difference is 0.2%, within the agreed tolerance of 0.5%. But the interface with the checkweighers fails.',
+            ask: 'What do you advise at go/no-go 1, and what has to be true by Sunday 08:00?',
+            reveal: 'Go, with a condition. The checkweigher interface is only needed from Monday 06:00, so there is a window until Sunday 08:00 to fix it. By then it must work, or a manual workaround must be tested: operators enter weights by hand, checked by a second person. If neither is true at 08:00, it is no-go: the old system is restored by about 18:00 on Sunday, well before Monday’s first shift. The decision, with the reason, goes in the cutover log.',
+          },
           ask: [
             'r3',
             'r4',
@@ -2425,12 +2430,6 @@ export default {
           simpler: [
             'Think of the school bus that leaves at a fixed time. You count back from departure: dressing, breakfast, bag. Whoever has never practised it only notices on the morning itself that it takes longer.',
           ],
-          example: {
-            kind: 'faded',
-            text: 'A snack maker switches to a new ERP and MES over one weekend. The cutover plan, timed in the dress rehearsal:\n\nFriday 18:00 freeze in the old system. 18:00–21:00 final stock count. 21:00–06:00 migration of open orders and stock (7.5 hours in the dress rehearsal, plus a 20% margin: 9 hours). Saturday 06:00–12:00 reconciliation. Saturday 12:00 go/no-go 1. Saturday 12:00–20:00 interfaces on, test orders, test labels. Saturday 20:00 to Sunday 08:00 key users run the main scenarios and the team fixes defects. Sunday 08:00 go/no-go 2, which is also the rollback point: restoring the old system takes 10 hours. Monday 06:00 first shift on the new system.\n\nSaturday 11:30: the stock difference is 0.2%, within the agreed tolerance of 0.5%. But the interface with the checkweighers fails.',
-            ask: 'What do you advise at go/no-go 1, and what has to be true by Sunday 08:00?',
-            reveal: 'Go, with a condition. The checkweigher interface is only needed from Monday 06:00, so there is a window until Sunday 08:00 to fix it. By then it must work, or a manual workaround must be tested: operators enter weights by hand, checked by a second person. If neither is true at 08:00, it is no-go: the old system is restored by about 18:00 on Sunday, well before Monday’s first shift. The decision, with the reason, goes in the cutover log.',
-          },
           ask: [
             'r0',
             'r5',
@@ -2855,6 +2854,10 @@ export default {
           simpler: [
             'Think of a pilot’s checklist before take-off. Every step is on paper, with what you should see, and the pilot notes whether it is right. With the real passenger list, missing names stand out straight away; with an invented list they do not.',
           ],
+          example: {
+            kind: 'worked',
+            text: 'A food producer plans the UAT for its new ERP. Four processes are tested: order to cash, production, purchasing and quality. Together they have 120 test scripts, including the awkward cases: a quality hold, a recall, a rush order with a shortage.\n\nEffort: one script takes 1.5 hours on average, including preparing the data. 120 × 1.5 = 180 hours for the first round.\nCapacity: 8 key users, each freed for half of a 36-hour week, so 18 hours. 8 × 18 = 144 hours per week.\nTime: 180 / 144 = 1.25 weeks.\n\nThe project lead plans two weeks for round 1, to leave room for defects and waiting, and one week for round 2: retesting what failed. The backfill for the key users is arranged with the shift leaders before the UAT starts.',
+          },
           ask: [
             'r2',
           ],
@@ -2888,10 +2891,6 @@ export default {
           simpler: [
             'Think of practising for the driving test. Anyone who drives only on empty, quiet roads gets a shock in the rush hour. Plan the practice hours in advance and include the difficult junctions.',
           ],
-          example: {
-            kind: 'worked',
-            text: 'A food producer plans the UAT for its new ERP. Four processes are tested: order to cash, production, purchasing and quality. Together they have 120 test scripts, including the awkward cases: a quality hold, a recall, a rush order with a shortage.\n\nEffort: one script takes 1.5 hours on average, including preparing the data. 120 × 1.5 = 180 hours for the first round.\nCapacity: 8 key users, each freed for half of a 36-hour week, so 18 hours. 8 × 18 = 144 hours per week.\nTime: 180 / 144 = 1.25 weeks.\n\nThe project lead plans two weeks for round 1, to leave room for defects and waiting, and one week for round 2: retesting what failed. The backfill for the key users is arranged with the shift leaders before the UAT starts.',
-          },
           ask: [
             'r0',
           ],
@@ -3060,7 +3059,7 @@ export default {
           ],
           simpler: [
             'Think of a report to the council about a broken street lamp. With address, photo and pole number the engineer can find the lamp. It may also turn out that nothing is broken there.',
-            'Think of the lamps in a street. A lamp that leaves the whole street dark goes before a flickering lamp; a street party can change the order.',
+            'Think of the pile of post on your desk. The tax letter weighs more than the flyer, but the invoice that expires tomorrow is dealt with today. How much it weighs and how fast it must go are different questions.',
           ],
           ask: [
             'r1',
@@ -3110,7 +3109,7 @@ export default {
             'An end that was agreed in advance cannot be stretched when the schedule gets tight. Whoever can lower the severity can meet the criteria without the system getting any better.',
           ],
           simpler: [
-            'Think of a swimming certificate. The requirements are fixed in advance, and nobody lowers them because the pool is closing. Anyone who may adjust the requirements personally gets the certificate without being able to swim.',
+            'Think of a school diploma. The requirements are fixed in advance, and nobody lowers them because the school year is ending. Anyone who may adjust the requirements personally gets the diploma without having learned the subject.',
           ],
           example: {
             kind: 'worked',
@@ -3279,6 +3278,12 @@ export default {
           simpler: [
             'Think of handing out parts in a school orchestra. The violinist gets the violin part, the trumpeter the trumpet part. Nobody practises the parts of the whole orchestra.',
           ],
+          example: {
+            kind: 'faded',
+            text: 'A meat processor goes live with a new MES in five weeks. There are 260 users in four roles: 200 operators, 24 shift leaders, 6 planners and 30 quality staff. 12 key users will train them. A session takes 2 hours, with at most 8 people, in the training environment.\n\nStep 1, sessions per role: operators 200 / 8 = 25; shift leaders 24 / 8 = 3; quality 30 / 8 = 3.75, so 4; planners 6, so 1. Total 33 sessions.\nStep 2, spread: 33 sessions over 12 key users is about 3 each, 6 hours of training plus preparation.',
+            ask: 'When do you plan the sessions, and what goes into the go/no-go?',
+            reveal: 'In the last two weeks before go-live, so it is not forgotten, and in every shift, night and weekend included, because operators work in all of them. Into the go/no-go: at least 90% of operators trained, 100% of shift leaders and planners trained, and every user’s account tested with their own role. Those who are missing on the day get a short session at the line in the first week, from the key user on their shift.',
+          },
           ask: [
             'r1',
           ],
@@ -3311,12 +3316,6 @@ export default {
           simpler: [
             'Think of explaining a new board game at a family party. Uncle Jan reads the rules and explains them to the cousins. They then help the rest of the table, in plain words, during the game itself.',
           ],
-          example: {
-            kind: 'faded',
-            text: 'A meat processor goes live with a new MES in five weeks. There are 260 users in four roles: 200 operators, 24 shift leaders, 6 planners and 30 quality staff. 12 key users will train them. A session takes 2 hours, with at most 8 people, in the training environment.\n\nStep 1, sessions per role: operators 200 / 8 = 25; shift leaders 24 / 8 = 3; quality 30 / 8 = 3.75, so 4; planners 6, so 1. Total 33 sessions.\nStep 2, spread: 33 sessions over 12 key users is about 3 each, 6 hours of training plus preparation.',
-            ask: 'When do you plan the sessions, and what goes into the go/no-go?',
-            reveal: 'In the last two weeks before go-live, so it is not forgotten, and in every shift, night and weekend included, because operators work in all of them. Into the go/no-go: at least 90% of operators trained, 100% of shift leaders and planners trained, and every user’s account tested with their own role. Those who are missing on the day get a short session at the line in the first week, from the key user on their shift.',
-          },
           ask: [
             'r0',
           ],
@@ -3358,11 +3357,11 @@ export default {
       said: 'What you hear from an HR manager: “Just give everyone the full training. Then they can stand in for each other.”',
       recall: [
         {
-          q: '180 operators must be trained in groups of at most 9. How many sessions is that?',
-          number: 20,
+          q: '175 operators must be trained in groups of at most 7. How many sessions is that?',
+          number: 25,
           tolerance: 0.5,
           unit: 'sessions',
-          why: '180 / 9 = 20 sessions.',
+          why: '175 / 7 = 25 sessions.',
         },
         {
           q: 'The night shift of a meat processor has to work with the new MES on Monday. How do you best train the operators?',
@@ -3597,11 +3596,11 @@ export default {
       said: 'What you hear from a planner two months after go-live: “The system is fine for the bookkeeping. The real planning I still do in my own sheet.”',
       recall: [
         {
-          q: 'A line confirms 39 of its 60 orders within the shift. What percentage is that?',
-          number: 65,
+          q: 'A line confirms 44 of its 80 orders within the shift. What percentage is that?',
+          number: 55,
           tolerance: 0.5,
           unit: '%',
-          why: '39 / 60 = 0.65, so 65%.',
+          why: '44 / 80 = 0.55, so 55%.',
         },
         {
           q: 'Months after go-live the planners still run their own Excel list next to the new MES. What do you call that, and what does it tell you?',
@@ -3618,7 +3617,7 @@ export default {
           q: 'Why do you give the old system read-only access for a fixed period?',
           options: [
             'Because the software vendor requires it in the licence terms',
-            'So the old system can still serve as a backup if the new one fails',
+            'So the old system keeps running as the backup if the new one fails',
             'People can look up history, but cannot go back to working in it',
             'Because old data cannot be archived in any other way',
           ],
