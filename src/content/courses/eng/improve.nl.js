@@ -2335,26 +2335,91 @@ export default {
           why: "Onderzoek naar kaizen-events laat zien dat resultaten zelden vanzelf blijven; de opvolging bepaalt of ze beklijven.",
         },
       ],
-      teach: [
-        "Kaizen is Japans voor “verandering ten goede”: in Lean stap voor stap verbeteren, door de mensen die het werk doen. Het boek Kaizen (1986) van Masaaki Imai maakte het woord in het Westen bekend.\n\nFabrieken gebruiken het in twee vormen. Dagelijkse kaizen (daily kaizen): veel kleine verbeteringen, elke dag, door het team in zijn eigen gebied. Een kaizen-event (kaizen event): een team dat een paar dagen fulltime aan één gebied werkt, ook kaizen blitz of verbeterworkshop genoemd.",
-        "Een kaizen-event heeft een vaste vorm. Weken vooraf: het gebied kiezen, data verzamelen, het doel stellen, het team vrijmaken, vaak 6 tot 10 mensen, operators erbij. Dan meestal drie tot vijf dagen, zoals Jennifer Farris, Eileen Van Aken en collega’s in hun onderzoek naar events vonden.\n\nDag 1: training en gaan kijken. Dag 2: analyse. Dag 3 en 4: veranderingen op de vloer uitproberen. Dag 5: standaardiseren en presenteren. Wat niet af komt, gaat op een 30-dagenactielijst, met eigenaren en data.",
-        "Dagelijkse kaizen ziet er kleiner uit. Een ideeënbord bij het team; een operator ziet een probleem, de teamleider helpt, en binnen een paar dagen is de verandering gemaakt.\n\nIn fabrieken op z’n Toyota’s komen problemen boven via de andon: een koord of knop waarmee een operator meteen een probleem meldt, zodat de teamleider komt helpen. Elke trek is een klein probleem om op te lossen, en veel kleine, elke dag opgelost, leveren meer op dan één groot event per jaar.",
-        "Wanneer wat? Een event past bij een verandering die veel handen tegelijk in één gebied vraagt: een nieuwe celindeling, of een eerste omstelworkshop (de SMED-les in Capaciteit en flow). Dagelijkse kaizen past bij de vele kleine problemen, en houdt de winst van een event vast.\n\nHet onderzoek is ontnuchterend: in een studie uit 2015 van 65 events bij acht productiebedrijven merken Glover, Farris en Van Aken op dat organisaties de verandering zelden volledig vasthouden. Opvolging en acceptatie op de werkplek maakten het verschil.",
-        "Wat je in de praktijk ziet: fabrieken die alleen events doen, met een muur vol foto’s en resultaten die terugzakken. De 30-dagenlijst is na drie maanden half af.\n\nDeskundigen verschillen van mening: events geven snelle, zichtbare resultaten en energie; critici, onder wie veel oud-Toyotamensen, zeggen dat echte kaizen dagelijks is, en dat events zonder dagelijkse kaizen een eenmalige duw zijn die wegzakt. Scherpe vraag aan het eind van elk event: “Wie is na vrijdag eigenaar van de open acties, en wanneer checken we ze?”",
+      parts: [
+        {
+          id: "forms",
+          title: "Twee vormen van kaizen",
+          teach: [
+            "Kaizen is Japans voor “verandering ten goede”: in Lean stap voor stap verbeteren, door de mensen die het werk doen. Het boek Kaizen (1986) van Masaaki Imai maakte het woord in het Westen bekend.\n\nFabrieken gebruiken het in twee vormen. Dagelijkse kaizen (daily kaizen): veel kleine verbeteringen, elke dag, door het team in zijn eigen gebied. Een kaizen-event (kaizen event): een team dat een paar dagen fulltime aan één gebied werkt, ook kaizen blitz of verbeterworkshop genoemd.",
+          ],
+          why: [
+            "Kleine stappen door de mensen bij het werk houden het verbeteren elke dag gaande, terwijl een korte, gerichte duw een heel gebied snel in beweging zet. De vormen verschillen in omvang en ritme, dus ze passen bij ander werk.",
+          ],
+          simpler: [
+            "Denk aan het verzorgen van je gebit. Elke dag even poetsen houdt het gezond, terwijl de mondhygiëniste af en toe grondig reinigt wat zich opbouwde. Elk past bij ander werk.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "shape",
+          title: "De vorm van een event",
+          teach: [
+            "Een kaizen-event heeft een vaste vorm. Weken vooraf: het gebied kiezen, data verzamelen, het doel stellen, het team vrijmaken, vaak 6 tot 10 mensen, operators erbij. Dan meestal drie tot vijf dagen, zoals Jennifer Farris, Eileen Van Aken en collega’s in hun onderzoek naar events vonden.\n\nDag 1: training en gaan kijken. Dag 2: analyse. Dag 3 en 4: veranderingen op de vloer uitproberen. Dag 5: standaardiseren en presenteren. Wat niet af komt, gaat op een 30-dagenactielijst, met eigenaren en data.",
+          ],
+          why: [
+            "Voorbereiding vooraf geeft het team data en een doel, dus de dagen gaan naar veranderingen proberen in plaats van gissen. De 30-dagenlijst vangt op wat niet af kwam, maar alleen als iemand eigenaar is.",
+          ],
+          simpler: [
+            "Denk aan de repetitieweek van het toneelstuk. Vooraf ligt het stuk vast en hebben de spelers vrij. Tijdens de week wordt gelezen, worden scènes geprobeerd en wordt bijgeschaafd, en wat losraakt komt op briefjes voor de regisseur.",
+          ],
+          ask: ["r0", "r4"],
+        },
+        {
+          id: "daily",
+          title: "Dagelijkse kaizen en de andon",
+          teach: [
+            "Dagelijkse kaizen ziet er kleiner uit. Een ideeënbord bij het team; een operator ziet een probleem, de teamleider helpt, en binnen een paar dagen is de verandering gemaakt.\n\nIn fabrieken op z’n Toyota’s komen problemen boven via de andon: een koord of knop waarmee een operator meteen een probleem meldt, zodat de teamleider komt helpen. Elke trek is een klein probleem om op te lossen, en veel kleine, elke dag opgelost, leveren meer op dan één groot event per jaar.",
+          ],
+          why: [
+            "Operators zien problemen als eerste, dus een korte route van opmerken naar oplossen houdt ze klein. De andon maakt elk probleem meteen zichtbaar, en veel kleine oplossingen tellen op.",
+          ],
+          simpler: [
+            "Denk aan de bel op de winkelbalie. De klant belt en de verkoper komt meteen, zodat de kleine vraag beantwoord is voordat er boze rijen staan.",
+          ],
+          ask: ["r5"],
+        },
+        {
+          id: "choose",
+          title: "Wanneer wat, en wat onderzoek zegt",
+          teach: [
+            "Wanneer wat? Een event past bij een verandering die veel handen tegelijk in één gebied vraagt: een nieuwe celindeling, of een eerste omstelworkshop (de tijd verkorten om een machine op het volgende product om te zetten). Dagelijkse kaizen past bij de vele kleine problemen, en houdt de winst van een event vast.\n\nHet onderzoek is ontnuchterend: in een studie uit 2015 van 65 events bij acht productiebedrijven merken Glover, Farris en Van Aken op dat organisaties de verandering zelden volledig vasthouden. Opvolging en acceptatie op de werkplek maakten het verschil.",
+          ],
+          why: [
+            "Een verandering die veel handen vraagt, maak je niet alleen, terwijl kleine dagelijkse problemen niet rechtvaardigen dat je een heel team verzamelt. In het onderzoek bepaalden opvolging en acceptatie op de werkplek of een verandering bleef.",
+          ],
+          simpler: [
+            "Denk aan schilderwerk. Voor de hele kamer heb je rollers en helpers op dezelfde middag nodig, terwijl de kras op de plint wat verf en korte moeite vraagt.",
+          ],
+          ask: ["r3", "r2"],
+        },
+        {
+          id: "practice",
+          title: "Praktijk: de dag na vrijdag",
+          teach: [
+            "Wat je in de praktijk ziet: fabrieken die alleen events doen, met een muur vol foto’s en resultaten die terugzakken. De 30-dagenlijst is na drie maanden half af.\n\nDeskundigen verschillen van mening: events geven snelle, zichtbare resultaten en energie; critici, onder wie veel oud-Toyotamensen, zeggen dat echte kaizen dagelijks is, en dat events zonder dagelijkse kaizen een eenmalige duw zijn die wegzakt. Scherpe vraag aan het eind van elk event: “Wie is na vrijdag eigenaar van de open acties, en wanneer checken we ze?”",
+          ],
+          example: {
+            kind: "worked",
+            text: "Een kaizen-event van vijf dagen in een assemblagecel voor kleppen met vier operators.\n\nVoorbereiding: de output is 18 kleppen per operator per uur; doel 22. Het team: twee operators, de teamleider, een onderhoudsmonteur, een procesengineer, en jij als begeleider.\n\nDag 1: het team kijkt naar 20 cycli, neemt de tijd op en tekent het looppad. Dag 2: 40% van elke cyclus blijkt lopen en onderdelen zoeken. Dag 3 en 4: onderdelen gaan naar de plek van gebruik, twee werkbanken worden gedraaid, en de operators proberen de nieuwe indeling, die ze drie keer bijstellen. Dag 5: de output in de proef is 23 per operator per uur; het team schrijft het nieuwe standaardwerk (standardised work), de vastgelegde beste manier om elke taak te doen.\n\nDe 30-dagenlijst bevat 14 acties, zoals een nieuw onderdelenrek. De teamleider is eigenaar en checkt hem wekelijks aan het bord met de productiemanager.",
+          },
+          why: [
+            "Events brengen energie en snelle resultaten, maar zakken weg zonder dagelijkse gewoonte erachter. Daarom telt de vraag wie na de laatste dag eigenaar is van de open acties.",
+          ],
+          simpler: [
+            "Denk aan het fitnesskamp. Na de intensieve dagen kom je fit terug, maar zonder dagelijks bewegen daarna zakt de conditie weg.",
+          ],
+          ask: ["r6"],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "Een kaizen-event van vijf dagen in een assemblagecel voor kleppen met vier operators.\n\nVoorbereiding: de output is 18 kleppen per operator per uur; doel 22. Het team: twee operators, de teamleider, een onderhoudsmonteur, een procesengineer, en jij als begeleider.\n\nDag 1: het team kijkt naar 20 cycli, neemt de tijd op en tekent het looppad. Dag 2: 40% van elke cyclus blijkt lopen en onderdelen zoeken. Dag 3 en 4: onderdelen gaan naar de plek van gebruik, twee werkbanken worden gedraaid, en de operators proberen de nieuwe indeling, die ze drie keer bijstellen. Dag 5: de output in de proef is 23 per operator per uur; het team schrijft het nieuwe standaardwerk (standardised work), de vastgelegde beste manier om elke taak te doen.\n\nDe 30-dagenlijst bevat 14 acties, zoals een nieuw onderdelenrek. De teamleider is eigenaar en checkt hem wekelijks aan het bord met de productiemanager.",
-      },
       said: "Wat operators zeggen: “Weer een kaizenweek? Vorige keer zetten ze alles om en drie maanden later stond alles weer terug.”",
       recall: [
         {
-          q: "Een kaizen-event eindigt met een 30-dagenactielijst van 16 acties. Na 30 dagen zijn er 10 af. Welk percentage staat nog open?",
+          q: "Een kaizen-event eindigt met een 30-dagenactielijst van 16 acties. Na 30 dagen staan er nog 6 open. Welk percentage van de lijst staat nog open?",
           number: 37.5,
           tolerance: 0.5,
           unit: "%",
-          hint: "Tel eerst de open acties, en deel dan door het totaal op de lijst.",
-          why: "16 − 10 = 6 open; 6 / 16 = 37,5%.",
+          hint: "Deel de open acties door het totaal op de lijst.",
+          why: "6 / 16 = 37,5%.",
         },
         {
           q: "Wat is het verschil tussen dagelijkse kaizen en een kaizen-event?",
@@ -2382,12 +2447,51 @@ export default {
           q: "Voor welke verandering past een kaizen-event het best?",
           options: [
             "Een losse bout op een geleider van de transportband die vaak lostrilt",
-            "Een etiketprinter bij het inpakken die ongeveer eens per week vastloopt",
-            "Een ontbrekende haak voor één handgereedschap op één werkplek",
+            "Een etiketprinter bij het inpakken die de operators regelmatig ophoudt",
+            "Een ontbrekende gereedschapshaak die het team in eigen gebied ophangt",
             "Een nieuwe indeling voor één cel die veel mensen tegelijk vraagt",
           ],
           answer: "Een nieuwe indeling voor één cel die veel mensen tegelijk vraagt",
           why: "Kleine problemen horen bij dagelijkse kaizen; een event loont als veel handen samen aan één gebied moeten werken.",
+        },
+        {
+          q: "Zet de fasen van een kaizen-event in de volgorde waarin ze plaatsvinden.",
+          kind: "order",
+          items: [
+            "Het gebied kiezen, data verzamelen en het doel stellen",
+            "Training en gaan kijken",
+            "Analyse",
+            "Veranderingen op de vloer uitproberen",
+            "Standaardiseren en presenteren",
+          ],
+          why: "Eerst komen de voorbereidingsweken. Daarna lopen de dagen van training en gaan kijken, via analyse en veranderingen uitproberen, naar standaardiseren en presenteren.",
+        },
+        {
+          q: "Koppel elke term aan wat hij betekent.",
+          kind: "match",
+          pairs: [
+            ["Kaizen", "Stap voor stap verbeteren, door de mensen die het werk doen"],
+            ["Andon", "Een koord of knop waarmee een operator meteen een probleem meldt"],
+            ["30-dagenactielijst", "Wat in het event niet af kwam, met eigenaren en data"],
+            ["Ideeënbord", "Waar het team de verbeteringen verzamelt die operators zien"],
+          ],
+          why: "Elke term heeft een eigen taak: kaizen is de gewoonte, de andon brengt een probleem boven, de lijst draagt het event verder en het bord verzamelt dagelijkse ideeën.",
+        },
+        {
+          q: "Een fabriek draait al een jaar kaizen-events en de winst zakt terug. Welke van deze passen bij dat beeld? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Een muur vol foto’s naast resultaten die teruggezakt zijn",
+            "Open acties met een eigenaar die ze aan het bord checkt",
+            "Een 30-dagenlijst die na drie maanden half af is",
+            "Dagelijkse kaizen op het ideeënbord naast de events",
+            "Winst die blijft omdat de teamleider opvolgt",
+          ],
+          answers: [
+            "Een muur vol foto’s naast resultaten die teruggezakt zijn",
+            "Een 30-dagenlijst die na drie maanden half af is",
+          ],
+          why: "Foto’s naast teruggezakte resultaten en een half afgemaakte lijst zijn de gebruikelijke tekenen van events zonder opvolging. Een eigenaar die checkt, dagelijkse kaizen en opvolging laten de winst blijven.",
         },
       ],
       situation: {
@@ -2441,17 +2545,82 @@ export default {
           why: "In een typische fabriek die in series werkt, ligt het deel bijna de hele tijd op voorraad; de bewerking telt op tot minuten of seconden.",
         },
       ],
-      teach: [
-        "Een waardestroom is elke stap, waarde toevoegend of niet, die één product van grondstof naar klant brengt. Een waardestroomkaart (value stream map) tekent die op één vel: de materiaalstroom, de informatiestroom en een tijdlijn.\n\nMike Rother en John Shook maakten de methode bekend met Learning to See (Lean Enterprise Institute, 1998). Je tekent één productfamilie, delen die ongeveer dezelfde stappen doorlopen, in potlood, terwijl je zelf over de vloer loopt, beginnend bij verzending en stroomopwaarts terug.",
-        "De symbolen. Een procesblok voor elke stap, met een datablok eronder: cyclustijd (seconden per deel), omsteltijd, beschikbaarheid (uptime) en het aantal operators. Een driehoek met een I voor voorraad die tussen stappen wacht, met het aantal. Gestreepte pijlen voor duwen (push): delen gemaakt volgens planning en doorgeduwd, of de volgende stap ze nodig heeft of niet.\n\nBovenaan: de klant, de leverancier en de productieplanning, met de informatiestroom, zoals orders en planningen. Onderaan: de tijdlijn.",
-        "De tijdlijn is de berekening. Voorraad in dagen is stuks op voorraad gedeeld door de dagvraag van de klant: 2.400 beugels vóór het lassen bij 400 per dag is 6 dagen. Tel alle voorraaddagen op en je hebt de doorlooptijd (production lead time), hoe lang één deel door de fabriek doet. Tel de cyclustijden op en je hebt de bewerkingstijd (processing time).\n\nIn de voorbeeldfabriek uit Learning to See, Acme Stamping, is de doorlooptijd 23,6 dagen tegenover een bewerkingstijd van 188 seconden.",
-        "Dan teken je de toekomstige situatie: hoe de stroom over, zeg, zes maanden moet lopen. Produceer op takt (het tempo van de klantvraag; de module Capaciteit en flow legt het uit), maak de stroom continu waar het kan, en waar het niet kan, gebruik trekken (pull) uit een kleine, beheerste voorraad in plaats van duwen.\n\nDe kaart is niet het doel. Wat eruit komt, is een plan: welke kaizen-events en projecten, in welke volgorde, om van de huidige naar de toekomstige situatie te komen.",
-        "Wat je in de praktijk ziet: een kaart getekend in een vergaderzaal uit ERP-data (het planningssysteem van de fabriek), met voorraadaantallen die niet kloppen met de vloer. Of een prachtige kaart van alles, en geen plan.\n\nDeskundigen verschillen over fabrieken met een grote variëteit, waar honderden producten verschillende routes lopen: sommigen tekenen toch de hoofdfamilies, anderen gebruiken andere gereedschappen. Scherpe vraag tijdens het lopen: “Waar wacht het materiaal het langst, en waarom?”",
+      parts: [
+        {
+          id: "stream",
+          title: "Een waardestroom lopen",
+          teach: [
+            "Een waardestroom is elke stap, waarde toevoegend of niet, die één product van grondstof naar klant brengt. Een waardestroomkaart (value stream map) tekent die op één vel: de materiaalstroom, de informatiestroom en een tijdlijn.\n\nMike Rother en John Shook maakten de methode bekend met Learning to See (Lean Enterprise Institute, 1998). Je tekent één productfamilie, delen die ongeveer dezelfde stappen doorlopen, in potlood, terwijl je zelf over de vloer loopt, beginnend bij verzending en stroomopwaarts terug.",
+          ],
+          why: [
+            "Eén productfamilie in kaart brengen houdt het beeld klein genoeg om in potlood op één vel te tekenen. Zelf over de vloer lopen, vanaf de klantkant, koppelt de kaart aan wat er echt is en aan wat de klant afneemt.",
+          ],
+          simpler: [
+            "Denk aan uitzoeken hoe de koffie op je tafel kwam. Je begint bij je tafel en loopt terug langs barista, brander, handelaar en boerderij, en schrijft elke overdracht op die je werkelijk ziet.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "symbols",
+          title: "De symbolen op de kaart",
+          teach: [
+            "De symbolen. Een procesblok voor elke stap, met een datablok eronder: cyclustijd (seconden per deel), omsteltijd, beschikbaarheid (uptime) en het aantal operators. Een driehoek met een I voor voorraad die tussen stappen wacht, met het aantal. Gestreepte pijlen voor duwen (push): delen gemaakt volgens planning en doorgeduwd, of de volgende stap ze nodig heeft of niet.\n\nBovenaan: de klant, de leverancier en de productieplanning, met de informatiestroom, zoals orders en planningen. Onderaan: de tijdlijn.",
+          ],
+          why: [
+            "Standaardsymbolen laten iedereen elke kaart op dezelfde manier lezen. Data onder elke stap en voorraad tussen de stappen laten zien waar delen wachten, wat een kale lijst met stappen zou verbergen.",
+          ],
+          simpler: [
+            "Denk aan de metrokaart. Stippen vormen stations, gekleurde lijnen vormen routes, en dezelfde tekens werken in elke stad, dus reizigers lezen ze zonder te vragen.",
+          ],
+          ask: ["r4"],
+        },
+        {
+          id: "timeline",
+          title: "De tijdlijn is de berekening",
+          teach: [
+            "De tijdlijn is de berekening. Voorraad in dagen is stuks op voorraad gedeeld door de dagvraag van de klant: 2.400 beugels vóór het lassen bij 400 per dag is 6 dagen. Tel alle voorraaddagen op en je hebt de doorlooptijd (production lead time), hoe lang één deel door de fabriek doet. Tel de cyclustijden op en je hebt de bewerkingstijd (processing time).\n\nIn de voorbeeldfabriek uit Learning to See, Acme Stamping, is de doorlooptijd 23,6 dagen tegenover een bewerkingstijd van 188 seconden.",
+          ],
+          why: [
+            "Voorraad delen door de dagvraag maakt van een stapel delen dagen wachten. Die dagen optellen geeft de tijd die een deel in de fabriek doorbrengt, en die kun je vergelijken met de tijd dat er echt aan gewerkt wordt.",
+          ],
+          simpler: [
+            "Denk aan de rij voor het loket. Als je telt hoeveel mensen voor je staan en weet hoeveel er per uur geholpen worden, weet je hoe lang je wacht, ruim voordat je bij het loket staat.",
+          ],
+          ask: ["r0", "r2"],
+        },
+        {
+          id: "future",
+          title: "De toekomst en het plan",
+          teach: [
+            "Dan teken je de toekomstige situatie: hoe de stroom over, zeg, zes maanden moet lopen. Produceer op takt (het tempo van de klantvraag: de beschikbare tijd gedeeld door het aantal delen dat de klant wil), maak de stroom continu waar het kan, en waar het niet kan, gebruik trekken (pull) uit een kleine, beheerste voorraad in plaats van duwen.\n\nDe kaart is niet het doel. Wat eruit komt, is een plan: welke kaizen-events en projecten, in welke volgorde, om van de huidige naar de toekomstige situatie te komen.",
+          ],
+          why: [
+            "Een toekomstige situatie geeft het team een gedeeld beeld van waar je heen wilt, en het plan zegt in welke volgorde de kaizen-events en projecten daar komen. Een kaart zonder plan verandert niets op de vloer.",
+          ],
+          simpler: [
+            "Denk aan het plannen van de reis met de routeplanner. Die toont de route die je wilt rijden en noemt de afslagen in volgorde. De kaart van waar je staat, zonder route, brengt je nergens.",
+          ],
+          ask: ["r3", "r5"],
+        },
+        {
+          id: "practice",
+          title: "Praktijk: kaart zonder plan",
+          teach: [
+            "Wat je in de praktijk ziet: een kaart getekend in een vergaderzaal uit ERP-data (het planningssysteem van de fabriek), met voorraadaantallen die niet kloppen met de vloer. Of een prachtige kaart van alles, en geen plan.\n\nDeskundigen verschillen over fabrieken met een grote variëteit, waar honderden producten verschillende routes lopen: sommigen tekenen toch de hoofdfamilies, anderen gebruiken andere gereedschappen. Scherpe vraag tijdens het lopen: “Waar wacht het materiaal het langst, en waarom?”",
+          ],
+          example: {
+            kind: "worked",
+            text: "Een fabriek maakt stalen beugels; de klant neemt er 400 per dag af. Je loopt de stroom van verzending terug naar het coilmagazijn en telt de voorraad.\n\nStap 1, voorraad in dagen: coils voor 4.000 beugels = 10 dagen; 2.400 na het stansen = 6 dagen; 1.200 na het lassen = 3 dagen; 800 na het lakken = 2 dagen; 1.600 gereed = 4 dagen. Doorlooptijd: 10 + 6 + 3 + 2 + 4 = 25 dagen.\n\nStap 2, bewerkingstijd, uit de datablokken: stansen 2 s, lassen 45 s, lakken 60 s, assemblage 50 s, samen 157 seconden.\n\nStap 3, wat het laat zien: een beugel zit 25 dagen in de fabriek en er wordt nog geen drie minuten aan gewerkt. Het langste wachten is het coilmagazijn, dat maandelijks bestelt, en dan de voorraad na het stansen, dat grote series draait tussen lange omstellingen.\n\nStap 4, het plan: wekelijkse coillevering en een omstelworkshop op de pers komen eerst.",
+          },
+          why: [
+            "Een kaart uit ERP-data mist wat er op de vloer ligt, en een kaart van alles begraaft de weinige stappen die ertoe doen. Beide lijken op vooruitgang terwijl er geen verbetering volgt.",
+          ],
+          simpler: [
+            "Denk aan de plattegrond van het stadje getekend aan het bureau in plaats van wandelend. De plattegrond ziet er netjes uit, maar de winkel die sloot en de straat die open ligt staan er niet op.",
+          ],
+          ask: ["r6"],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "Een fabriek maakt stalen beugels; de klant neemt er 400 per dag af. Je loopt de stroom van verzending terug naar het coilmagazijn en telt de voorraad.\n\nStap 1, voorraad in dagen: coils voor 4.000 beugels = 10 dagen; 2.400 na het stansen = 6 dagen; 1.200 na het lassen = 3 dagen; 800 na het lakken = 2 dagen; 1.600 gereed = 4 dagen. Doorlooptijd: 10 + 6 + 3 + 2 + 4 = 25 dagen.\n\nStap 2, bewerkingstijd, uit de datablokken: stansen 2 s, lassen 45 s, lakken 60 s, assemblage 50 s, samen 157 seconden.\n\nStap 3, wat het laat zien: een beugel zit 25 dagen in de fabriek en er wordt nog geen drie minuten aan gewerkt. Het langste wachten is het coilmagazijn, dat maandelijks bestelt, en dan de voorraad na het stansen, dat grote series draait tussen lange omstellingen.\n\nStap 4, het plan: wekelijkse coillevering en een omstelworkshop op de pers komen eerst.",
-      },
       said: "Wat engineers zeggen: “Vijfentwintig dagen doorlooptijd en drie minuten werk. De rest is wachten.”",
       recall: [
         {
@@ -2494,6 +2663,45 @@ export default {
           ],
           answer: "Beslissen welke verbeteringen eerst komen",
           why: "De huidige en toekomstige situatie leiden tot een plan van kaizen-events en projecten.",
+        },
+        {
+          q: "Koppel elk symbool of elke plek op een waardestroomkaart aan wat het laat zien.",
+          kind: "match",
+          pairs: [
+            ["Procesblok met datablok", "Een stap, met cyclustijd, omsteltijd, uptime en aantal operators"],
+            ["Driehoek met een I", "Voorraad die tussen stappen wacht, met het aantal"],
+            ["Gestreepte pijl", "Duwen: delen gemaakt volgens planning en doorgeduwd"],
+            ["Bovenaan de kaart", "Klant, leverancier en productieplanning, met de informatiestroom"],
+          ],
+          why: "Elk symbool of elke plek op de kaart heeft een eigen betekenis: de stap met zijn data, de voorraad die wacht, het duwen en de informatiestroom.",
+        },
+        {
+          q: "Zet de stappen van een waardestroomanalyse in volgorde.",
+          kind: "order",
+          items: [
+            "De stroom van verzending af lopen en de huidige situatie tekenen",
+            "De voorraaddagen en cyclustijden op de tijdlijn optellen",
+            "De toekomstige situatie tekenen",
+            "De kaizen-events en projecten plannen om daar te komen",
+          ],
+          why: "Eerst teken je de huidige situatie, dan tel je de tijdlijn op, dan teken je de toekomstige situatie en sluit je af met het plan van kaizen-events en projecten.",
+        },
+        {
+          q: "Welke van deze zijn waarschuwingstekens bij een waardestroomkaart? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "In potlood getekend terwijl je vanaf verzending over de vloer loopt",
+            "In een vergaderzaal getekend uit ERP-data",
+            "Eindigt met een gerangschikte lijst van kaizen-events en projecten",
+            "Een prachtige kaart van de hele fabriek, en geen plan",
+            "Voorraadaantallen die niet kloppen met de vloer",
+          ],
+          answers: [
+            "In een vergaderzaal getekend uit ERP-data",
+            "Een prachtige kaart van de hele fabriek, en geen plan",
+            "Voorraadaantallen die niet kloppen met de vloer",
+          ],
+          why: "Een kaart uit de vergaderzaal, een kaart zonder plan en voorraadaantallen die niet kloppen met de vloer zijn waarschuwingstekens. Lopen en eindigen in een plan zijn de goede gewoonten.",
         },
       ],
       situation: {
@@ -2547,19 +2755,84 @@ export default {
           why: "Een vroeg antwoord van iemand met gezag verankert de groep; stillere mensen met nuttige feiten zeggen niks meer.",
         },
       ],
-      teach: [
-        "Als niet-engineer ben jij de gespreksleider (facilitator): eigenaar van het proces, niet van het antwoord.\n\nBereid voor: een probleemstelling met cijfers (wat, waar, sinds wanneer, hoeveel), de data uitgesplitst per machine en in de tijd, en de echte foute delen op tafel. Nodig de mensen uit die het probleem aanraken: operator, insteller (die de machine klaarzet), onderhoud, kwaliteit en de procesengineer. Houd de sessie op zo’n 60 tot 90 minuten (een vuistregel).",
-        "Houd het feitelijk. Verdeel het bord in drie kolommen: feiten, theorieën en open vragen.\n\nNoemt iemand een oorzaak, vraag dan “hoe weten we dat?” en “wat zouden we zien als dat klopt?” Achter een feit zit data of een deel dat je kunt vasthouden. Al het andere is een theorie tot het getest is.\n\nDe visgraat en 5 keer waarom uit het eerste onderwerp geven de sessie structuur; is/is-niet houdt haar eerlijk.",
-        "De expert die het “al weet” heeft vaak gelijk, en je hebt hem nodig. Maar een vroeg antwoord van een senior persoon geeft een ankereffect: de groep kijkt niet meer verder.\n\nZet zijn idee als eerste theorie op het bord, bedank hem, en vraag dan: “Wat zou dit uitsluiten?” en “Verklaart het waarom lijn 1 goed is?” Je gaat niet op inhoud de strijd aan; je houdt iedereen aan dezelfde lat van bewijs.",
-        "Snap je iets niet, zeg dat en gebruik het: “Leg het uit zoals je het aan een nieuwe operator zou uitleggen,” of “Teken het eens voor me.” Herhaal het daarna in je eigen woorden.\n\nSluit elke sessie af met bij elke theorie een test, een eigenaar en een datum. Een sessie die eindigt met alleen meningen heeft zijn werk niet gedaan.\n\nDezelfde vaardigheden dragen een kaizen-event: jij leidt de dagen, het team is eigenaar van de antwoorden.",
-        "Wat je hoort in een vastgelopen sessie: “dat hebben we altijd al”, “het is de leverancier”, en lange stiltes van de operators.\n\nDeskundigen discussiëren over of de expert als eerste mag praten: sommige gespreksleiders laten iedereen eerst in stilte ideeën op plakbriefjes zetten, zodat rang niet stuurt; anderen vinden dat traag.\n\nTypische fout: de sessie wordt een jacht op de schuldige, en de mensen met de feiten zwijgen. Een scherpe vraag: “Wat hebben we met eigen ogen gezien?”",
+      parts: [
+        {
+          id: "prepare",
+          title: "Voorbereiden: cijfers en mensen",
+          teach: [
+            "Als niet-engineer ben jij de gespreksleider (facilitator): eigenaar van het proces, niet van het antwoord.\n\nBereid voor: een probleemstelling met cijfers (wat, waar, sinds wanneer, hoeveel), de data uitgesplitst per machine en in de tijd, en de echte foute delen op tafel. Nodig de mensen uit die het probleem aanraken: operator, insteller (die de machine klaarzet), onderhoud, kwaliteit en de procesengineer. Houd de sessie op zo’n 60 tot 90 minuten (een vuistregel).",
+          ],
+          why: [
+            "Een sessie die met vaag praten begint, drijft af naar meningen. Cijfers, uitgesplitste data en de echte delen geven iedereen dezelfde feiten om naar te kijken, en de mensen uitnodigen die het probleem aanraken brengt binnen wat zij weten.",
+          ],
+          simpler: [
+            "Denk aan de rechtszaak. Voordat de pleidooien beginnen, liggen de stukken, de foto’s en de getuigen klaar, zodat de rechter beweringen hoort die ergens op rusten.",
+          ],
+          ask: ["r4"],
+        },
+        {
+          id: "factual",
+          title: "Feitelijk houden met drie kolommen",
+          teach: [
+            "Houd het feitelijk. Verdeel het bord in drie kolommen: feiten, theorieën en open vragen.\n\nNoemt iemand een oorzaak, vraag dan “hoe weten we dat?” en “wat zouden we zien als dat klopt?” Achter een feit zit data of een deel dat je kunt vasthouden. Al het andere is een theorie tot het getest is.\n\nDe visgraat en 5 keer waarom geven de sessie structuur; is/is-niet houdt haar eerlijk.",
+          ],
+          why: [
+            "Meningen voelen als feiten wanneer ze op hetzelfde bord staan. Drie kolommen maken het verschil zichtbaar, en de vraag hoe weten we dat duwt elke bewering naar data of naar de kolom theorieën.",
+          ],
+          simpler: [
+            "Denk aan het weerbericht. Wat gisteren viel is gemeten, wat morgen komt is voorspeld, en de presentator houdt die gescheiden zodat niemand de picknick op giswerk plant.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "expert",
+          title: "De expert die het al weet",
+          teach: [
+            "De expert die het “al weet” heeft vaak gelijk, en je hebt hem nodig. Maar een vroeg antwoord van een senior persoon geeft een ankereffect: de groep kijkt niet meer verder.\n\nZet zijn idee als eerste theorie op het bord, bedank hem, en vraag dan: “Wat zou dit uitsluiten?” en “Verklaart het waarom lijn 1 goed is?” Je gaat niet op inhoud de strijd aan; je houdt iedereen aan dezelfde lat van bewijs.",
+          ],
+          why: [
+            "Een senior stem verankert de groep, dus alternatieven blijven weg. Het idee opschrijven als eerste theorie eert de expert, terwijl een testvraag dezelfde lat van bewijs voor iedereen aanlegt.",
+          ],
+          simpler: [
+            "Denk aan het kiezen van de film in het gezelschap. Noemt de luidste stem meteen de favoriet, dan houden de anderen op met suggesties. Zet je die op het lijstje bij de rest, dan blijft de keuze open.",
+          ],
+          ask: ["r1", "r2"],
+        },
+        {
+          id: "listen",
+          title: "Niet snappen en afsluiten",
+          teach: [
+            "Snap je iets niet, zeg dat en gebruik het: “Leg het uit zoals je het aan een nieuwe operator zou uitleggen,” of “Teken het eens voor me.” Herhaal het daarna in je eigen woorden.\n\nSluit elke sessie af met bij elke theorie een test, een eigenaar en een datum. Een sessie die eindigt met alleen meningen heeft zijn werk niet gedaan.\n\nDezelfde vaardigheden dragen een kaizen-event: jij leidt de dagen, het team is eigenaar van de antwoorden.",
+          ],
+          why: [
+            "Toegeven dat je het niet snapt, laat de echte uitleg boven komen en laat anderen zien dat vragen veilig is. Afsluiten met een test, een eigenaar en een datum maakt van praten werk dat iemand gaat doen.",
+          ],
+          simpler: [
+            "Denk aan het overleg dat eindigt met de actielijst op het scherm: wie doet wat, voor welke dag. Zonder die lijst knikt iedereen, loopt weg en gebeurt er niets.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "practice",
+          title: "In de praktijk: schuld of feiten",
+          teach: [
+            "Wat je hoort in een vastgelopen sessie: “dat hebben we altijd al”, “het is de leverancier”, en lange stiltes van de operators.\n\nDeskundigen discussiëren over of de expert als eerste mag praten: sommige gespreksleiders laten iedereen eerst in stilte ideeën op plakbriefjes zetten, zodat rang niet stuurt; anderen vinden dat traag.\n\nTypische fout: de sessie wordt een jacht op de schuldige, en de mensen met de feiten zwijgen. Een scherpe vraag: “Wat hebben we met eigen ogen gezien?”",
+          ],
+          example: {
+            kind: "faded",
+            text: "Je begeleidt een sessie over steeds terugkerende lagerschade aan een koelwaterpomp: zes storingen in vier maanden. Een lager is de ring met stalen kogels of rollen waarin de as draait. Aanwezig: de TD-chef (hoofd technische dienst), twee monteurs, de procesengineer, inkoop en een operator.\n\nNa tien minuten zegt de TD-chef: “Het zijn die goedkope lagers waar inkoop naar is overgestapt. Dit heb ik honderd keer gezien.” Inkoop loopt rood aan, de monteurs vallen stil.",
+            ask: "Wat zou jij nu doen?",
+            reveal: "Schrijf “ander lagermerk” in de kolom theorieën en bedank hem: het is een serieuze kandidaat. Maak er dan een test van: wanneer is het merk gewisseld, en volgen de storingsdata die wissel? Draaien dezelfde lagers zonder problemen in andere pompen?\n\nVraag de monteurs wat ze zagen aan de kapotte lagers: slijtagebeeld, verkleuring, smering. Vraag de operator wat er veranderde in hoe de pomp draait.\n\nVerzamel andere theorieën, zoals uitlijning (of de assen van pomp en motor in één lijn liggen), smeerinterval en draaien buiten het ontwerppunt (het debiet waarvoor hij gebouwd is), en geef elke theorie een test, een eigenaar en een datum, inclusief een schadeanalyse van het volgende lager.",
+          },
+          why: [
+            "Schuld laat de mensen met de feiten zwijgen, en een vastgelopen zaal heeft die feiten het hardst nodig. Vragen naar wat er gezien is, verleggen de aandacht van wie naar wat.",
+          ],
+          simpler: [
+            "Denk aan het gezinsdiner nadat de vaas viel. Vragen wie het deed laat iedereen zwijgen, terwijl vragen wat er gebeurde de mensen vertelt wat ze zagen.",
+          ],
+          ask: ["r5", "r6"],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "Je begeleidt een sessie over steeds terugkerende lagerschade aan een koelwaterpomp: zes storingen in vier maanden. Een lager is de ring met stalen kogels of rollen waarin de as draait. Aanwezig: de TD-chef (hoofd technische dienst), twee monteurs, de procesengineer, inkoop en een operator.\n\nNa tien minuten zegt de TD-chef: “Het zijn die goedkope lagers waar inkoop naar is overgestapt. Dit heb ik honderd keer gezien.” Inkoop loopt rood aan, de monteurs vallen stil.",
-        ask: "Wat zou jij nu doen?",
-        reveal: "Schrijf “ander lagermerk” in de kolom theorieën en bedank hem: het is een serieuze kandidaat. Maak er dan een test van: wanneer is het merk gewisseld, en volgen de storingsdata die wissel? Draaien dezelfde lagers zonder problemen in andere pompen?\n\nVraag de monteurs wat ze zagen aan de kapotte lagers: slijtagebeeld, verkleuring, smering. Vraag de operator wat er veranderde in hoe de pomp draait.\n\nVerzamel andere theorieën, zoals uitlijning (of de assen van pomp en motor in één lijn liggen), smeerinterval en draaien buiten het ontwerppunt (het debiet waarvoor hij gebouwd is), en geef elke theorie een test, een eigenaar en een datum, inclusief een schadeanalyse van het volgende lager.",
-      },
       said: "Wat engineers zeggen: “Ik weet al wat het is, daar hebben we geen hele sessie voor nodig.” Jouw antwoord: “Mooi, laten we dan opschrijven wat het zou bewijzen.”",
       recall: [
         {
@@ -2605,6 +2878,48 @@ export default {
           ],
           answer: "Bij elke theorie een test, een eigenaar en een datum",
           why: "De sessie versmalt de theorieën; de tests bewijzen de oorzaak.",
+        },
+        {
+          q: "Je bereidt een grondoorzaaksessie voor over een terugkerend defect. Welke van deze horen bij de voorbereiding? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Een lijst met theorieën van de plantmanager als start van de sessie",
+            "Een probleemstelling met cijfers: wat, waar, sinds wanneer, hoeveel",
+            "De data uitgesplitst per machine en in de tijd",
+            "Een sessie van drie uur zodat de hele agenda erin past",
+            "De echte foute delen op tafel",
+            "De operator, insteller, onderhoud, kwaliteit en procesengineer uitgenodigd",
+          ],
+          answers: [
+            "Een probleemstelling met cijfers: wat, waar, sinds wanneer, hoeveel",
+            "De data uitgesplitst per machine en in de tijd",
+            "De echte foute delen op tafel",
+            "De operator, insteller, onderhoud, kwaliteit en procesengineer uitgenodigd",
+          ],
+          why: "Voorbereiding is een probleemstelling met cijfers, data uitgesplitst per machine en in de tijd, de echte foute delen en de mensen die het probleem aanraken. Een kant-en-klare lijst met oorzaken zou de sessie op meningen laten beginnen, en de sessie blijft bij voorkeur rond de 60 tot 90 minuten.",
+        },
+        {
+          q: "Koppel elke vraag van de gespreksleider aan wat ze doet.",
+          kind: "match",
+          pairs: [
+            ["Hoe weten we dat?", "Vraagt om data of een deel dat je kunt vasthouden"],
+            ["Wat zou dit uitsluiten?", "Houdt het idee van een expert langs dezelfde lat van bewijs"],
+            ["Teken het eens voor me", "Geeft toe dat je het niet snapt en maakt het idee zichtbaar"],
+            ["Wat hebben we met eigen ogen gezien?", "Haalt de groep van schuld terug naar feiten"],
+          ],
+          why: "Elke vraag heeft een eigen taak: ze vraagt bewijs, toetst een idee eerlijk, maakt een uitleg zichtbaar of haalt de groep van schuld terug naar feiten.",
+        },
+        {
+          q: "Zet deze zetten van de gespreksleider in de volgorde waarin ze meestal in een sessie komen.",
+          kind: "order",
+          items: [
+            "Een probleemstelling met cijfers voorbereiden",
+            "Het bord verdelen in feiten, theorieën en open vragen",
+            "Het idee van de senior engineer als eerste theorie opschrijven",
+            "Vragen wat het zou uitsluiten",
+            "Elke theorie koppelen aan een test, een eigenaar en een datum",
+          ],
+          why: "Je bereidt eerst voor, richt het bord in, schrijft dan het idee van de expert op als theorie en toetst het met een vraag, en sluit af met een test, een eigenaar en een datum bij elke theorie.",
         },
       ],
       situation: {
@@ -2658,28 +2973,96 @@ export default {
           why: "Een signaal waar niemand op reageert, leert mensen niet meer te signaleren. De problemen blijven; je ziet ze alleen niet meer.",
         },
       ],
-      teach: [
-        "Steven Spear en Kent Bowen betogen in “Decoding the DNA of the Toyota Production System” (Harvard Business Review, 1999) dat Toyota’s kracht niet in de gereedschappen zit maar in vier regels (four rules). Eén: al het werk ligt nauwkeurig vast in inhoud, volgorde, tijd en uitkomst. Twee: elke overdracht tussen mensen is direct, met een duidelijk ja-of-nee verzoek en antwoord. Drie: de route van elk product is eenvoudig en direct. Vier: verbeteren volgt de wetenschappelijke methode, met een leraar, op het laagst mogelijke niveau.",
-        "De kern is dat elke regel een ingebouwde test (built-in test) heeft: een controle in het werk zelf die meteen laat zien wanneer iets afwijkt. Ligt het werk vast, dan valt elke afwijking op.\n\nMaar een signaal helpt alleen als iemand reageert. Een werkregel voor de andon: de teamleider komt binnen een minuut of twee; een trage reactie leert operators niet meer te trekken. Escalatie, van teamleider naar supervisor naar manager, vangt op wat het team niet oplost (de module Landen bij Projecten behandelt getrapt overleg).",
-        "Dagelijks verbeteren vraagt dan routines, geen helden. Elk signaal krijgt eerst een snelle oplossing, daarna is iemand eigenaar van de grondoorzaak. Grotere problemen krijgen een kleine A3. Teamleiders oefenen verbeteren met een vaste routine, zoals de verbeter- en coachingsroutines van Toyota Kata (de module Mensen leiden bij Projecten behandelt ze).\n\nEn het laagst mogelijke niveau (lowest possible level) betekent dat de mensen het dichtst bij het probleem het oplossen, met een leraar, in plaats van een engineer van kantoor die het voor hen oplost.",
-        "Events hebben in zo’n systeem nog steeds een plek. De waardestroomkaart bepaalt waar; een kaizen-event zet de grote stap; dagelijkse kaizen en het bewaken van de standaard houden de winst vast en verbeteren verder.\n\nMeet het systeem, niet alleen de besparingen: hoeveel problemen er per week boven komen en opgelost worden, hoe snel iemand op de andon reageert, hoeveel A3’s teamleiders afronden. Een besparingsrapport vol events kan naast vlakke prestaties op de vloer bestaan.",
-        "Deskundigen verschillen over het kaizen promotion office, een centraal team van verbeterspecialisten. Het brengt dingen op gang, maar als het voor de lijn verbetert, leert de lijn het nooit, en verdwijnt de winst zodra het team verder trekt. Rothers Toyota Kata (2009) maakt hetzelfde punt: kopieer de routines die vermogen opbouwen, niet de zichtbare gereedschappen.\n\nScherpe vraag aan een plantmanager: “Als een operator om 10:00 een probleem vindt, wat is er dan om 10:05 gebeurd?”",
+      parts: [
+        {
+          id: "rules",
+          title: "De vier regels van Toyota",
+          teach: [
+            "Steven Spear en Kent Bowen betogen in “Decoding the DNA of the Toyota Production System” (Harvard Business Review, 1999) dat Toyota’s kracht niet in de gereedschappen zit maar in vier regels (four rules). Eén: al het werk ligt nauwkeurig vast in inhoud, volgorde, tijd en uitkomst. Twee: elke overdracht tussen mensen is direct, met een duidelijk ja-of-nee verzoek en antwoord. Drie: de route van elk product is eenvoudig en direct. Vier: verbeteren volgt de wetenschappelijke methode, met een leraar, op het laagst mogelijke niveau.",
+          ],
+          why: [
+            "Gereedschappen kun je kopiëren en toch werken ze niet. De vier regels beschrijven hoe het werk wordt vastgelegd, overgedragen, gerouteerd en verbeterd, en daardoor doen de gereedschappen hun werk.",
+          ],
+          simpler: [
+            "Denk aan de regels van het bordspel. Pionnen en bord kun je overal namaken, maar het spel werkt pas als iedereen zich aan dezelfde regels houdt.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "builtin",
+          title: "Ingebouwde tests en reageren",
+          teach: [
+            "De kern is dat elke regel een ingebouwde test (built-in test) heeft: een controle in het werk zelf die meteen laat zien wanneer iets afwijkt. Ligt het werk vast, dan valt elke afwijking op.\n\nMaar een signaal helpt alleen als iemand reageert. Een werkregel voor de andon: de teamleider komt binnen een minuut of twee; een trage reactie leert operators niet meer te trekken. Escalatie, van teamleider naar supervisor naar manager, vangt op wat het team niet oplost (vaak met een kort overleg op elk niveau).",
+          ],
+          why: [
+            "Een controle in het werk laat een afwijking meteen zien, in plaats van dagen later in een audit. Het helpt alleen als iemand antwoordt, want een signaal zonder antwoord leert mensen niet meer te signaleren.",
+          ],
+          simpler: [
+            "Denk aan het babyfoongeluid. Reageert de ouder erop, dan werkt het; wordt het genegeerd, dan leert iedereen het te negeren en blijft echt gehuil onopgemerkt.",
+          ],
+          ask: ["r0", "r4"],
+        },
+        {
+          id: "routines",
+          title: "Routines in plaats van helden",
+          teach: [
+            "Dagelijks verbeteren vraagt dan routines, geen helden. Elk signaal krijgt eerst een snelle oplossing, daarna is iemand eigenaar van de grondoorzaak. Grotere problemen krijgen een kleine A3. Teamleiders oefenen verbeteren met een vaste routine, zoals de verbeter- en coachingsroutines van Toyota Kata.\n\nEn het laagst mogelijke niveau (lowest possible level) betekent dat de mensen het dichtst bij het probleem het oplossen, met een leraar, in plaats van een engineer van kantoor die het voor hen oplost.",
+          ],
+          why: [
+            "Een snelle oplossing houdt de lijn draaiende, en een eigenaar van de oorzaak voorkomt dat hetzelfde signaal terugkomt. De mensen het dichtst bij het probleem laten verbeteren bouwt hun vaardigheid op, wat een externe engineer niet voor hen kan doen.",
+          ],
+          simpler: [
+            "Denk aan de losse knoop aan de jas. Aannaaien is de snelle oplossing, en iemand is eigenaar van de vraag waarom de draad steeds losschiet. Wie eigen knopen aanzet, wordt er elke keer beter in.",
+          ],
+          ask: ["r5"],
+        },
+        {
+          id: "measure",
+          title: "Het systeem meten",
+          teach: [
+            "Events hebben in zo’n systeem nog steeds een plek. De waardestroomkaart bepaalt waar; een kaizen-event zet de grote stap; dagelijkse kaizen en het bewaken van de standaard houden de winst vast en verbeteren verder.\n\nMeet het systeem, niet alleen de besparingen: hoeveel problemen er per week boven komen en opgelost worden, hoe snel iemand op de andon reageert, hoeveel A3’s teamleiders afronden. Een besparingsrapport vol events kan naast vlakke prestaties op de vloer bestaan.",
+          ],
+          why: [
+            "Besparingen uit events kunnen er goed uitzien terwijl de vloer hetzelfde blijft. Tellen hoeveel problemen boven komen en opgelost worden, en hoe snel de reactie komt, laat zien of dagelijks verbeteren leeft.",
+          ],
+          simpler: [
+            "Denk aan het trainingslogboek van de hardloper. Het aantal gekochte schoenen zegt niets over de conditie; de afstand per week en het tempo na verloop van tijd wel.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "practice",
+          title: "In de praktijk: het promotion office",
+          teach: [
+            "Deskundigen verschillen over het kaizen promotion office, een centraal team van verbeterspecialisten. Het brengt dingen op gang, maar als het voor de lijn verbetert, leert de lijn het nooit, en verdwijnt de winst zodra het team verder trekt. Rothers Toyota Kata (2009) maakt hetzelfde punt: kopieer de routines die vermogen opbouwen, niet de zichtbare gereedschappen.\n\nScherpe vraag aan een plantmanager: “Als een operator om 10:00 een probleem vindt, wat is er dan om 10:05 gebeurd?”",
+          ],
+          example: {
+            kind: "faded",
+            text: "Een fabriek van autospiegels. Vorig jaar: 12 kaizen-events, een besparingsrapport van 600.000 euro, en een kaizen promotion office van vier specialisten. Maar de OEE (het deel van de geplande tijd waarin goede delen gemaakt worden) is vlak gebleven op 64%.\n\nOp de vloer: de andon wordt zo’n 40 keer per week getrokken, met een gemiddelde wachttijd van 25 minuten. Teamleiders zijn het grootste deel van de dag bezig met invallen voor afwezige operators. Niemand houdt een lijst bij van de gemelde problemen. De plantmanager vraagt wat hij dit jaar moet doen.",
+            ask: "Wat adviseer je?",
+            reveal: "De events leveren veranderingen op, maar niets houdt ze vast of bouwt er dagelijks op verder. Begin bij de reactie: maak de teamleiders vrij om binnen een paar minuten op de andon te reageren, wat een invaller per lijn kan betekenen. Bij 40 trekken per week scheelt de wachttijd van 25 naar 5 minuten terugbrengen alleen al meer dan tien uur stilstaande lijn per week.\n\nLeg elke trek vast en geef elk een snelle oplossing en een eigenaar voor de oorzaak. Laat het promotion office lesgeven: elke specialist coacht een paar teamleiders door kleine A3’s of kata-routines in plaats van events te draaien.\n\nHoud een paar events waar de waardestroomkaart de grote stappen laat zien. Meet opgeloste problemen per week en de reactietijd op de andon naast de OEE.",
+          },
+          why: [
+            "Als een centraal team het verbeteren doet, blijft de lijn afhankelijk en vertrekt de winst met het team. De lijn leren verbeteren bouwt een vermogen op dat blijft.",
+          ],
+          simpler: [
+            "Denk aan de bijlesgever die het huiswerk voor de leerling maakt. Het blad is klaar, maar de leerling leert niets, en de volgende toets gaat slecht.",
+          ],
+          ask: ["r2"],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "Een fabriek van autospiegels. Vorig jaar: 12 kaizen-events, een besparingsrapport van 600.000 euro, en een kaizen promotion office van vier specialisten. Maar de OEE (het deel van de geplande tijd waarin goede delen gemaakt worden) is vlak gebleven op 64%.\n\nOp de vloer: de andon wordt zo’n 40 keer per week getrokken, met een gemiddelde wachttijd van 25 minuten. Teamleiders zijn het grootste deel van de dag bezig met invallen voor afwezige operators. Niemand houdt een lijst bij van de gemelde problemen. De plantmanager vraagt wat hij dit jaar moet doen.",
-        ask: "Wat adviseer je?",
-        reveal: "De events leveren veranderingen op, maar niets houdt ze vast of bouwt er dagelijks op verder. Begin bij de reactie: maak de teamleiders vrij om binnen een paar minuten op de andon te reageren, wat een invaller per lijn kan betekenen. Bij 40 trekken per week scheelt de wachttijd van 25 naar 5 minuten terugbrengen alleen al meer dan 13 uur stilstaande lijn.\n\nLeg elke trek vast en geef elk een snelle oplossing en een eigenaar voor de oorzaak. Laat het promotion office lesgeven: elke specialist coacht een paar teamleiders door kleine A3’s of kata-routines in plaats van events te draaien.\n\nHoud een paar events waar de waardestroomkaart de grote stappen laat zien. Meet opgeloste problemen per week en de reactietijd op de andon naast de OEE.",
-      },
       said: "Wat engineers zeggen: “We hebben geen nieuwe workshop nodig. We hebben iemand nodig die komt als de lamp aangaat.”",
       recall: [
         {
-          q: "De andon wordt 40 keer per week getrokken, en de lijn staat stil terwijl hij op hulp wacht: gemiddeld 25 minuten. De doelwachttijd is 5 minuten. Hoeveel uur lijnstilstand per week bespaart het halen van het doel?",
-          number: 13.3,
-          tolerance: 0.2,
-          unit: "uur",
-          hint: "Reken eerst de bespaarde minuten per trek uit, vermenigvuldig met het aantal trekken en zet om naar uren.",
-          why: "25 − 5 = 20 minuten per trek; 40 × 20 = 800 minuten = 13,3 uur per week.",
+          q: "Een operator trekt aan de andon. Hoe snel moet de teamleider er zijn?",
+          options: [
+            "Aan het eind van de dienst, na de ronde van de teamleider",
+            "Op het volgende weekoverleg van het team",
+            "Binnen een minuut of twee na de trek",
+            "Binnen een half uur na de trek",
+          ],
+          answer: "Binnen een minuut of twee na de trek",
+          why: "Een trage reactie leert operators niet meer te trekken, dus een werkregel is dat de teamleider binnen een minuut of twee komt.",
         },
         {
           q: "Spear en Bowen noemen vier regels. Welke daarvan zegt hoe verbeteren hoort te gaan?",
@@ -2713,6 +3096,34 @@ export default {
           ],
           answer: "Het aantal problemen dat per week boven komt en opgelost wordt",
           why: "Het laat zien of problemen zichtbaar worden en dagelijks opgelost worden, en daar is het systeem voor.",
+        },
+        {
+          q: "Koppel elk idee aan wat het doet in het systeem.",
+          kind: "match",
+          pairs: [
+            ["Ingebouwde test", "Een controle in het werk zelf die meteen laat zien wanneer iets afwijkt"],
+            ["Een verzoek zonder antwoord", "Een signaal dat er iets mis is"],
+            ["Een trage reactie op de andon", "Leert operators niet meer te trekken"],
+            ["Escalatie", "Vangt op wat het team niet oplost"],
+          ],
+          why: "Elk idee heeft een eigen plek: de test laat de afwijking zien, een verzoek zonder antwoord is een signaal, een trage reactie doodt het signaleren en escalatie vangt de rest op.",
+        },
+        {
+          q: "Een operator trekt aan de andon voor een probleem. Welke van deze passen bij de routine van dagelijks verbeteren? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Eerst een snelle oplossing",
+            "Iemand wordt eigenaar van de grondoorzaak",
+            "Een engineer van kantoor lost het op voor de operators",
+            "Een kleine A3 voor de grotere problemen",
+            "Het signaal wacht tot het weekoverleg",
+          ],
+          answers: [
+            "Eerst een snelle oplossing",
+            "Iemand wordt eigenaar van de grondoorzaak",
+            "Een kleine A3 voor de grotere problemen",
+          ],
+          why: "De routine is eerst een snelle oplossing, een eigenaar van de oorzaak en een kleine A3 voor grotere problemen. Een engineer die het voor de operators oplost of een signaal dat wacht, breekt met het laagst mogelijke niveau.",
         },
       ],
       situation: {

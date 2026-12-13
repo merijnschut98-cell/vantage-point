@@ -2332,26 +2332,91 @@ export default {
           why: "Research on kaizen events finds that results rarely last on their own; follow-up decides whether they stick.",
         },
       ],
-      teach: [
-        "Kaizen is Japanese for “change for the better”: in Lean, improving step by step, by the people who do the work. Masaaki Imai’s book Kaizen (1986) made the word known in the West.\n\nPlants use it in two forms. Daily kaizen: many small improvements, every day, by the team in its own area. A kaizen event: a team working full-time for a few days on one area, also called a kaizen blitz or rapid improvement workshop.",
-        "A kaizen event has a fixed shape. Weeks before: choose the area, collect data, set the target, free up the team, often 6 to 10 people, operators included. Then most often three to five days, as Jennifer Farris, Eileen Van Aken and colleagues found in their studies of events.\n\nDay 1: training and going to see. Day 2: analysis. Days 3 and 4: trying changes on the floor. Day 5: standardising and presenting. What can’t be finished goes on a 30-day action list, with owners and dates.",
-        "Daily kaizen looks smaller. An idea board at the team area; an operator notices a problem, the team leader helps, and the change is made within days.\n\nIn Toyota-style plants, problems surface through the andon: a cord or button an operator uses to signal a problem straight away, so the team leader comes to help. Each pull is a small problem to solve, and many small ones solved every day add up to more than one big event a year.",
-        "When to use which? An event suits a change that needs many hands in one area at once: a new cell layout, or a first changeover workshop (the SMED lesson in Capacity and flow). Daily kaizen suits the many small problems, and keeps the gains of an event.\n\nThe research is sobering: in a 2015 study of 65 events at eight manufacturers, Glover, Farris and Van Aken note that organisations rarely sustain the change fully. Follow-up and acceptance in the work area made the difference.",
-        "What you see in practice: plants that only run events, with a wall of photos and results that slip back. The 30-day list is half done after three months.\n\nExperts argue: events give fast, visible results and energy; critics, many of them Toyota alumni, say real kaizen is daily, and events without daily kaizen are a one-off push that fades. A sharp question at the end of any event: “Who owns the open actions after Friday, and when do we check them?”",
+      parts: [
+        {
+          id: "forms",
+          title: "Two forms of kaizen",
+          teach: [
+            "Kaizen is Japanese for “change for the better”: in Lean, improving step by step, by the people who do the work. Masaaki Imai’s book Kaizen (1986) made the word known in the West.\n\nPlants use it in two forms. Daily kaizen: many small improvements, every day, by the team in its own area. A kaizen event: a team working full-time for a few days on one area, also called a kaizen blitz or rapid improvement workshop.",
+          ],
+          why: [
+            "Small steps by the people at the work keep improvement going every day, while a short, focused push gets a whole area moving quickly. The two forms differ in size and rhythm, so they suit different jobs.",
+          ],
+          simpler: [
+            "Think of caring for your teeth. Brushing a little every day keeps them healthy, while the occasional deep clean at the dental hygienist fixes what built up. Each suits a different job.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "shape",
+          title: "The shape of an event",
+          teach: [
+            "A kaizen event has a fixed shape. Weeks before: choose the area, collect data, set the target, free up the team, often 6 to 10 people, operators included. Then most often three to five days, as Jennifer Farris, Eileen Van Aken and colleagues found in their studies of events.\n\nDay 1: training and going to see. Day 2: analysis. Days 3 and 4: trying changes on the floor. Day 5: standardising and presenting. What can’t be finished goes on a 30-day action list, with owners and dates.",
+          ],
+          why: [
+            "Preparation before the days gives the team data and a target, so the days go into trying changes rather than guessing. The 30-day list catches what could not be finished, but only if someone owns it.",
+          ],
+          simpler: [
+            "Think of a theatre rehearsal week. Before it starts the play is chosen and the cast is free. During the week there is reading, trying scenes and polishing, and loose ends go on a note for the director.",
+          ],
+          ask: ["r0", "r4"],
+        },
+        {
+          id: "daily",
+          title: "Daily kaizen and the andon",
+          teach: [
+            "Daily kaizen looks smaller. An idea board at the team area; an operator notices a problem, the team leader helps, and the change is made within days.\n\nIn Toyota-style plants, problems surface through the andon: a cord or button an operator uses to signal a problem straight away, so the team leader comes to help. Each pull is a small problem to solve, and many small ones solved every day add up to more than one big event a year.",
+          ],
+          why: [
+            "Operators see problems first, so a short route from noticing to fixing keeps them small. The andon makes each problem visible at once, and many small fixes add up.",
+          ],
+          simpler: [
+            "Think of the bell on a shop counter. A customer rings and the shop assistant comes straight over, so a small question is answered before it turns into an angry queue.",
+          ],
+          ask: ["r5"],
+        },
+        {
+          id: "choose",
+          title: "When to use which, and research",
+          teach: [
+            "When to use which? An event suits a change that needs many hands in one area at once: a new cell layout, or a first changeover workshop (cutting the time to switch a machine to the next product). Daily kaizen suits the many small problems, and keeps the gains of an event.\n\nThe research is sobering: in a 2015 study of 65 events at eight manufacturers, Glover, Farris and Van Aken note that organisations rarely sustain the change fully. Follow-up and acceptance in the work area made the difference.",
+          ],
+          why: [
+            "A change that needs many hands cannot be made alone, while small daily problems do not justify gathering a whole team. In the research, follow-up and acceptance in the work area decided whether a change held.",
+          ],
+          simpler: [
+            "Think of painting. A whole room needs rollers and helpers on the same afternoon, while a scuff on the skirting needs a dab of paint and a minute.",
+          ],
+          ask: ["r3", "r2"],
+        },
+        {
+          id: "practice",
+          title: "Practice: the day after Friday",
+          teach: [
+            "What you see in practice: plants that only run events, with a wall of photos and results that slip back. The 30-day list is half done after three months.\n\nExperts argue: events give fast, visible results and energy; critics, many of them Toyota alumni, say real kaizen is daily, and events without daily kaizen are a one-off push that fades. A sharp question at the end of any event: “Who owns the open actions after Friday, and when do we check them?”",
+          ],
+          example: {
+            kind: "worked",
+            text: "A five-day kaizen event in a valve assembly cell with four operators.\n\nPreparation: output is 18 valves per operator per hour; target 22. The team: two operators, the team leader, a maintenance technician, a process engineer, and you as facilitator.\n\nDay 1: the team watches and times 20 cycles and draws the walking path. Day 2: it finds 40% of each cycle is walking and searching for parts. Days 3 and 4: parts move to the point of use, two benches are turned, and the operators try the new layout, adjusting it three times. Day 5: output in the trial is 23 per operator per hour; the team writes the new standardised work, the recorded best way to do each job.\n\nThe 30-day list holds 14 actions, such as a new parts rack. The team leader owns it, and checks it weekly at the board with the production manager.",
+          },
+          why: [
+            "Events bring energy and quick results but fade without a daily habit behind them. That is why the question of who owns the open actions after the last day matters.",
+          ],
+          simpler: [
+            "Think of a fitness boot camp. People leave fit after the intensive days, but without daily exercise afterwards the fitness fades.",
+          ],
+          ask: ["r6"],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "A five-day kaizen event in a valve assembly cell with four operators.\n\nPreparation: output is 18 valves per operator per hour; target 22. The team: two operators, the team leader, a maintenance technician, a process engineer, and you as facilitator.\n\nDay 1: the team watches and times 20 cycles and draws the walking path. Day 2: it finds 40% of each cycle is walking and searching for parts. Days 3 and 4: parts move to the point of use, two benches are turned, and the operators try the new layout, adjusting it three times. Day 5: output in the trial is 23 per operator per hour; the team writes the new standardised work, the recorded best way to do each job.\n\nThe 30-day list holds 14 actions, such as a new parts rack. The team leader owns it, and checks it weekly at the board with the production manager.",
-      },
       said: "What operators say: “Another kaizen week? Last time they moved everything and three months later it was all back.”",
       recall: [
         {
-          q: "A kaizen event ends with a 30-day action list of 16 actions. After 30 days, 10 are done. What percentage is still open?",
+          q: "A kaizen event ends with a 30-day action list of 16 actions. After 30 days, 6 are still open. What percentage of the list is still open?",
           number: 37.5,
           tolerance: 0.5,
           unit: "%",
-          hint: "Count the open actions first, then divide by the total on the list.",
-          why: "16 − 10 = 6 open; 6 / 16 = 37.5%.",
+          hint: "Divide the open actions by the total on the list.",
+          why: "6 / 16 = 37.5%.",
         },
         {
           q: "What is the difference between daily kaizen and a kaizen event?",
@@ -2379,12 +2444,51 @@ export default {
           q: "For which change is a kaizen event the best fit?",
           options: [
             "A loose bolt on one conveyor guide that often vibrates out",
-            "A label printer at packing that jams about once a week",
-            "A missing hook for one hand tool at a single workstation",
+            "A label printer at packing that keeps jamming for the operators",
+            "A missing tool hook that the team can put up in its own area",
             "A new layout for one cell that needs many people at once",
           ],
           answer: "A new layout for one cell that needs many people at once",
           why: "Small problems belong to daily kaizen; an event pays when many hands must work on one area together.",
+        },
+        {
+          q: "Put the stages of a kaizen event in the order they happen.",
+          kind: "order",
+          items: [
+            "Choose the area, collect data and set the target",
+            "Training and going to see",
+            "Analysis",
+            "Trying changes on the floor",
+            "Standardising and presenting",
+          ],
+          why: "The preparation weeks come first. Then the days run from training and going to see, through analysis and trying changes, to standardising and presenting.",
+        },
+        {
+          q: "Match each term to what it means.",
+          kind: "match",
+          pairs: [
+            ["Kaizen", "Improving step by step, by the people who do the work"],
+            ["Andon", "A cord or button an operator uses to signal a problem straight away"],
+            ["30-day action list", "What could not be finished in the event, with owners and dates"],
+            ["Idea board", "Where the team collects the improvements operators notice"],
+          ],
+          why: "Each term has its own job: kaizen is the habit, the andon surfaces a problem, the list carries the event on and the board collects daily ideas.",
+        },
+        {
+          q: "A plant has run kaizen events for a year and the gains keep slipping back. Which of these fit that picture? Select all that apply.",
+          kind: "all",
+          options: [
+            "A wall of photos next to results that slipped back",
+            "Open actions with an owner who checks them at the board",
+            "A 30-day list that is half done after three months",
+            "Daily kaizen on the idea board next to the events",
+            "Gains that hold because the team leader follows up",
+          ],
+          answers: [
+            "A wall of photos next to results that slipped back",
+            "A 30-day list that is half done after three months",
+          ],
+          why: "Photos with results that slipped back and a list left half done are the usual signs of events without follow-up. An owner who checks, daily kaizen and follow-up are what make the gains hold.",
         },
       ],
       situation: {
@@ -2438,17 +2542,82 @@ export default {
           why: "In a typical batch plant the part waits in stock almost all the time; the processing adds up to minutes or seconds.",
         },
       ],
-      teach: [
-        "A value stream is every step, adding value or not, that takes one product from raw material to the customer. A value stream map draws it on one sheet: the material flow, the information flow, and a timeline.\n\nMike Rother and John Shook made the method known in Learning to See (Lean Enterprise Institute, 1998). You map one product family, parts that go through roughly the same steps, in pencil, walking the floor yourself, starting at shipping and working back upstream.",
-        "The symbols. A process box for each step, with a data box beneath it: cycle time (seconds per part), changeover time, uptime and the number of operators. A triangle with an I for stock waiting between steps, with the count. Striped arrows for push: parts made to a schedule and pushed on, whether the next step needs them or not.\n\nAt the top: the customer, the supplier and production control, with the information flow, such as orders and schedules. At the bottom: the timeline.",
-        "The timeline is the calculation. Stock in days is pieces in stock divided by daily customer demand: 2,400 brackets before welding at 400 a day is 6 days. Add all the stock days and you get the production lead time, how long one part takes through the plant. Add the cycle times and you get the processing time.\n\nIn Learning to See’s example plant, Acme Stamping, the production lead time is 23.6 days against a processing time of 188 seconds.",
-        "Then you draw the future state: how the stream should run in, say, six months. Produce to takt (the pace of customer demand; the Capacity and flow module explains it), make flow continuous where you can, and where you can’t, use pull from a small, controlled store instead of push.\n\nThe map is not the goal. Its output is a plan: which kaizen events and projects, in which order, to move from current to future state.",
-        "What you see in practice: a map drawn in a meeting room from ERP data (the plant’s planning system), with stock counts that don’t match the floor. Or a beautiful map of everything, and no plan.\n\nExperts argue about high-mix plants, where hundreds of products take different routes: some say map the main families anyway, others use other tools. A sharp question while walking the stream: “Where does the material wait longest, and why?”",
+      parts: [
+        {
+          id: "stream",
+          title: "Walking a value stream",
+          teach: [
+            "A value stream is every step, adding value or not, that takes one product from raw material to the customer. A value stream map draws it on one sheet: the material flow, the information flow, and a timeline.\n\nMike Rother and John Shook made the method known in Learning to See (Lean Enterprise Institute, 1998). You map one product family, parts that go through roughly the same steps, in pencil, walking the floor yourself, starting at shipping and working back upstream.",
+          ],
+          why: [
+            "Mapping a single product family keeps the picture small enough to draw in pencil on one sheet. Walking the floor yourself, from the customer end, ties the map to what is really there and to what the customer takes.",
+          ],
+          simpler: [
+            "Think of working out how a cup of coffee reached your table. You begin at your table and trace it back through barista, roaster, trader and farm, writing down every handover you actually see.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "symbols",
+          title: "The symbols on the map",
+          teach: [
+            "The symbols. A process box for each step, with a data box beneath it: cycle time (seconds per part), changeover time, uptime and the number of operators. A triangle with an I for stock waiting between steps, with the count. Striped arrows for push: parts made to a schedule and pushed on, whether the next step needs them or not.\n\nAt the top: the customer, the supplier and production control, with the information flow, such as orders and schedules. At the bottom: the timeline.",
+          ],
+          why: [
+            "Standard symbols let anyone read any map the same way. Data under each step and stock between steps show where parts wait, which a plain list of steps would hide.",
+          ],
+          simpler: [
+            "Think of a metro map. Dots are stations, coloured lines are routes, and the same signs work in every city, so a traveller reads them without asking.",
+          ],
+          ask: ["r4"],
+        },
+        {
+          id: "timeline",
+          title: "The timeline is the calculation",
+          teach: [
+            "The timeline is the calculation. Stock in days is pieces in stock divided by daily customer demand: 2,400 brackets before welding at 400 a day is 6 days. Add all the stock days and you get the production lead time, how long one part takes through the plant. Add the cycle times and you get the processing time.\n\nIn Learning to See’s example plant, Acme Stamping, the production lead time is 23.6 days against a processing time of 188 seconds.",
+          ],
+          why: [
+            "Dividing stock by daily demand turns a pile of parts into days of waiting. Adding those days gives the time a part spends in the plant, which can then be compared with the time spent working on it.",
+          ],
+          simpler: [
+            "Think of the queue at a ticket desk. Counting the people ahead of you and knowing how many are served each hour tells you how long you will wait, long before you reach the window.",
+          ],
+          ask: ["r0", "r2"],
+        },
+        {
+          id: "future",
+          title: "The future state and the plan",
+          teach: [
+            "Then you draw the future state: how the stream should run in, say, six months. Produce to takt (the pace of customer demand: the available time divided by the parts the customer wants), make flow continuous where you can, and where you can’t, use pull from a small, controlled store instead of push.\n\nThe map is not the goal. Its output is a plan: which kaizen events and projects, in which order, to move from current to future state.",
+          ],
+          why: [
+            "A future state gives the team a shared picture of where to go, and the plan says in which order the kaizen events and projects get there. A map with no plan changes nothing on the floor.",
+          ],
+          simpler: [
+            "Think of planning a journey with a satnav. It shows the route you want to drive and lists the turns in order. A map of where you stand, with no route, does not move you.",
+          ],
+          ask: ["r3", "r5"],
+        },
+        {
+          id: "practice",
+          title: "Practice: a map without plan",
+          teach: [
+            "What you see in practice: a map drawn in a meeting room from ERP data (the plant’s planning system), with stock counts that don’t match the floor. Or a beautiful map of everything, and no plan.\n\nExperts argue about high-mix plants, where hundreds of products take different routes: some say map the main families anyway, others use other tools. A sharp question while walking the stream: “Where does the material wait longest, and why?”",
+          ],
+          example: {
+            kind: "worked",
+            text: "A plant makes steel brackets; the customer takes 400 a day. You walk the stream from shipping back to the coil store and count the stock.\n\nStep 1, stock in days: coils for 4,000 brackets = 10 days; 2,400 after stamping = 6 days; 1,200 after welding = 3 days; 800 after painting = 2 days; 1,600 finished = 4 days. Production lead time: 10 + 6 + 3 + 2 + 4 = 25 days.\n\nStep 2, processing time, from the data boxes: stamping 2 s, welding 45 s, painting 60 s, assembly 50 s, total 157 seconds.\n\nStep 3, what it shows: a bracket spends 25 days in the plant and is worked on for under three minutes. The biggest wait is the coil store, ordered monthly, then the stock after stamping, which runs big batches between long changeovers.\n\nStep 4, the plan: weekly coil deliveries and a changeover workshop on the press come first.",
+          },
+          why: [
+            "A map drawn from ERP data misses what is on the floor, and a map of everything buries the few steps that matter. Both look like progress while no improvement follows.",
+          ],
+          simpler: [
+            "Think of a street plan of a town drawn at a desk instead of by walking around. It looks neat, but the shop that closed and the road that is dug up appear nowhere on it.",
+          ],
+          ask: ["r6"],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "A plant makes steel brackets; the customer takes 400 a day. You walk the stream from shipping back to the coil store and count the stock.\n\nStep 1, stock in days: coils for 4,000 brackets = 10 days; 2,400 after stamping = 6 days; 1,200 after welding = 3 days; 800 after painting = 2 days; 1,600 finished = 4 days. Production lead time: 10 + 6 + 3 + 2 + 4 = 25 days.\n\nStep 2, processing time, from the data boxes: stamping 2 s, welding 45 s, painting 60 s, assembly 50 s, total 157 seconds.\n\nStep 3, what it shows: a bracket spends 25 days in the plant and is worked on for under three minutes. The biggest wait is the coil store, ordered monthly, then the stock after stamping, which runs big batches between long changeovers.\n\nStep 4, the plan: weekly coil deliveries and a changeover workshop on the press come first.",
-      },
       said: "What engineers say: “Twenty-five days of lead time and three minutes of work. The rest is waiting.”",
       recall: [
         {
@@ -2491,6 +2660,48 @@ export default {
           ],
           answer: "Deciding which improvements to make first",
           why: "The current and future state lead to a plan of kaizen events and projects.",
+        },
+        {
+          q: "Match each symbol or place on a value stream map to what it shows.",
+          kind: "match",
+          pairs: [
+            [
+              "Process box with a data box",
+              "A step, with its cycle time, changeover time, uptime and operators",
+            ],
+            ["Triangle with an I", "Stock waiting between steps, with the count"],
+            ["Striped arrow", "Push: parts made to a schedule and pushed on"],
+            ["Top of the map", "Customer, supplier and production control, with the information flow"],
+          ],
+          why: "Each symbol or place on the map has its own meaning: the step and its data, the stock that waits, the push and the information flow.",
+        },
+        {
+          q: "Put the steps of a value stream mapping effort in order.",
+          kind: "order",
+          items: [
+            "Walk the stream from shipping and draw the current state",
+            "Add up the stock days and the cycle times on the timeline",
+            "Draw the future state",
+            "Plan the kaizen events and projects to get there",
+          ],
+          why: "You draw the current state first, add up the timeline, draw the future state and finish with the plan of kaizen events and projects.",
+        },
+        {
+          q: "Which of these are warning signs for a value stream map? Select all that apply.",
+          kind: "all",
+          options: [
+            "Drawn in pencil while walking the floor from shipping",
+            "Drawn in a meeting room from ERP data",
+            "Ends with a ranked list of kaizen events and projects",
+            "A beautiful map of the whole plant, and no plan",
+            "Stock counts that do not match the floor",
+          ],
+          answers: [
+            "Drawn in a meeting room from ERP data",
+            "A beautiful map of the whole plant, and no plan",
+            "Stock counts that do not match the floor",
+          ],
+          why: "A map from a meeting room, a map without a plan and stock counts that do not match the floor are warning signs. Walking and ending in a plan are the good habits.",
         },
       ],
       situation: {
@@ -2544,19 +2755,84 @@ export default {
           why: "An early answer from authority anchors the group; quieter people with useful facts stay silent.",
         },
       ],
-      teach: [
-        "As a non-engineer you are the facilitator: you own the process, not the answer.\n\nPrepare: a problem statement with numbers (what, where, since when, how many), the data split by machine and time, and the actual bad parts on the table. Invite the people who touch the problem: the operator, the setter (who sets up the machine), maintenance, quality and the process engineer. Keep the session to about 60 to 90 minutes (a rule of thumb).",
-        "Keep it factual. Split the board into three columns: facts, theories, and questions still open.\n\nWhen someone states a cause, ask “how do we know?” and “what would we see if that were true?” A fact needs data or a part you can hold. Everything else is a theory until tested.\n\nThe fishbone and the 5 whys from the first topic give the session its structure; is/is-not keeps it honest.",
-        "The expert who “already knows” is often right, and you need him on board. But an early answer from a senior person causes anchoring: the group stops looking beyond it.\n\nWrite his idea up as the first theory, thank him, then ask: “What would rule this out?” and “Does it explain why line 1 is fine?” You don’t fight on technical ground; you hold everyone to the same standard of evidence.",
-        "When you don’t understand, say so and use it: “Explain it as you would to a new operator,” or “Draw it for me.” Then repeat it back.\n\nEnd every session with each theory linked to a test, an owner and a date. A session that ends with only opinions has not done its job.\n\nThe same skills carry a kaizen event: you run the days, the team owns the answers.",
-        "What you hear in a stuck session: “we’ve always had this”, “it’s the supplier”, and long silences from the operators.\n\nExperts argue about whether to let the expert speak first: some facilitators collect everyone’s ideas on sticky notes in silence before anyone talks, so rank doesn’t steer; others find that slow.\n\nTypical failure: the session turns into a hunt for who is to blame, and the people with the facts stop talking. A sharp question: “What have we seen with our own eyes?”",
+      parts: [
+        {
+          id: "prepare",
+          title: "Preparing: numbers and people",
+          teach: [
+            "As a non-engineer you are the facilitator: you own the process, not the answer.\n\nPrepare: a problem statement with numbers (what, where, since when, how many), the data split by machine and time, and the actual bad parts on the table. Invite the people who touch the problem: the operator, the setter (who sets up the machine), maintenance, quality and the process engineer. Keep the session to about 60 to 90 minutes (a rule of thumb).",
+          ],
+          why: [
+            "A session that starts with vague talk drifts into opinions. Numbers, split data and the real parts give everyone the same facts to look at, and inviting those who touch the problem brings in what they know.",
+          ],
+          simpler: [
+            "Think of a court case. Before the arguments begin, the documents, the photographs and the witnesses are gathered, so the judge hears claims that rest on something.",
+          ],
+          ask: ["r4"],
+        },
+        {
+          id: "factual",
+          title: "Staying factual with three columns",
+          teach: [
+            "Keep it factual. Split the board into three columns: facts, theories, and questions still open.\n\nWhen someone states a cause, ask “how do we know?” and “what would we see if that were true?” A fact needs data or a part you can hold. Everything else is a theory until tested.\n\nThe fishbone and the 5 whys give the session its structure; is/is-not keeps it honest.",
+          ],
+          why: [
+            "Opinions feel like facts when they sit on the same board. Three columns make the difference visible, and the question how do we know pushes each claim to either data or the theory column.",
+          ],
+          simpler: [
+            "Think of a weather report. What fell yesterday is measured, what comes tomorrow is predicted, and the presenter keeps those apart so nobody plans a picnic on a guess.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "expert",
+          title: "The expert who already knows",
+          teach: [
+            "The expert who “already knows” is often right, and you need him on board. But an early answer from a senior person causes anchoring: the group stops looking beyond it.\n\nWrite his idea up as the first theory, thank him, then ask: “What would rule this out?” and “Does it explain why line 1 is fine?” You don’t fight on technical ground; you hold everyone to the same standard of evidence.",
+          ],
+          why: [
+            "A senior voice anchors the group, so alternatives stop coming. Writing the idea down as a first theory honours the expert, while a test question applies the same standard of evidence to everyone.",
+          ],
+          simpler: [
+            "Think of a group choosing a film. When the loudest voice names a favourite straight away, the others stop suggesting. Putting it on the list with the rest keeps the choice open.",
+          ],
+          ask: ["r1", "r2"],
+        },
+        {
+          id: "listen",
+          title: "Not understanding and closing",
+          teach: [
+            "When you don’t understand, say so and use it: “Explain it as you would to a new operator,” or “Draw it for me.” Then repeat it back.\n\nEnd every session with each theory linked to a test, an owner and a date. A session that ends with only opinions has not done its job.\n\nThe same skills carry a kaizen event: you run the days, the team owns the answers.",
+          ],
+          why: [
+            "Admitting you do not understand lets the real explanation come out and shows others it is safe to ask. Ending with a test, an owner and a date turns talk into work that someone will do.",
+          ],
+          simpler: [
+            "Think of a project meeting that ends with the action list on the screen: who does what, by which day. Without that list people nod, leave, and nothing happens.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "practice",
+          title: "In practice: blame or facts",
+          teach: [
+            "What you hear in a stuck session: “we’ve always had this”, “it’s the supplier”, and long silences from the operators.\n\nExperts argue about whether to let the expert speak first: some facilitators collect everyone’s ideas on sticky notes in silence before anyone talks, so rank doesn’t steer; others find that slow.\n\nTypical failure: the session turns into a hunt for who is to blame, and the people with the facts stop talking. A sharp question: “What have we seen with our own eyes?”",
+          ],
+          example: {
+            kind: "faded",
+            text: "You facilitate a session on repeated bearing failures on a cooling-water pump, six failures in four months. A bearing is the ring of steel balls or rollers that lets the shaft turn. Present: maintenance lead, two technicians, process engineer, purchasing and an operator.\n\nTen minutes in, the maintenance lead says: “It’s the cheap bearings purchasing switched to. I’ve seen this a hundred times.” Purchasing goes red, the technicians fall silent.",
+            ask: "What would you do next?",
+            reveal: "Write “bearing brand changed” on the theories column and thank him: it is a serious candidate. Then turn it into a test: when did the brand change, and do the failure dates follow it? Are the same bearings running on other pumps without problems?\n\nAsk the technicians what they saw on the failed bearings: wear pattern, discolouration, lubrication. Ask the operator what changed in how the pump runs.\n\nCollect other theories, such as alignment (whether pump and motor shafts line up), lubrication interval and running off its design point (the flow it was built for), and give each a test, an owner and a date, including a failure analysis of the next bearing.",
+          },
+          why: [
+            "Blame makes the people with the facts go quiet, and a stuck room needs those facts most. Questions that ask what was seen turn attention from who to what.",
+          ],
+          simpler: [
+            "Think of a family dinner after the vase breaks. Asking who did it makes everyone fall silent, while asking what happened lets people tell what they saw.",
+          ],
+          ask: ["r5", "r6"],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "You facilitate a session on repeated bearing failures on a cooling-water pump, six failures in four months. A bearing is the ring of steel balls or rollers that lets the shaft turn. Present: maintenance lead, two technicians, process engineer, purchasing and an operator.\n\nTen minutes in, the maintenance lead says: “It’s the cheap bearings purchasing switched to. I’ve seen this a hundred times.” Purchasing goes red, the technicians fall silent.",
-        ask: "What would you do next?",
-        reveal: "Write “bearing brand changed” on the theories column and thank him: it is a serious candidate. Then turn it into a test: when did the brand change, and do the failure dates follow it? Are the same bearings running on other pumps without problems?\n\nAsk the technicians what they saw on the failed bearings: wear pattern, discolouration, lubrication. Ask the operator what changed in how the pump runs.\n\nCollect other theories, such as alignment (whether pump and motor shafts line up), lubrication interval and running off its design point (the flow it was built for), and give each a test, an owner and a date, including a failure analysis of the next bearing.",
-      },
       said: "What engineers say: “I know what it is, we don’t need a whole session.” Your reply: “Great, then let’s write down what would prove it.”",
       recall: [
         {
@@ -2602,6 +2878,48 @@ export default {
           ],
           answer: "Each theory linked to a test, an owner and a date",
           why: "The session narrows the theories; the tests prove the cause.",
+        },
+        {
+          q: "You are preparing a root-cause session on a repeat defect. Which of these belong in the preparation? Select all that apply.",
+          kind: "all",
+          options: [
+            "A list of theories from the plant manager to start the session",
+            "A problem statement with numbers: what, where, since when, how many",
+            "The data split by machine and time",
+            "A session booked for three hours so the whole agenda fits",
+            "The actual bad parts on the table",
+            "The operator, setter, maintenance, quality and process engineer invited",
+          ],
+          answers: [
+            "A problem statement with numbers: what, where, since when, how many",
+            "The data split by machine and time",
+            "The actual bad parts on the table",
+            "The operator, setter, maintenance, quality and process engineer invited",
+          ],
+          why: "Preparation is a problem statement with numbers, data split by machine and time, the real bad parts and the people who touch the problem. A ready list of causes would start the session on opinions, and the session should stay near 60 to 90 minutes.",
+        },
+        {
+          q: "Match each facilitator question to what it does.",
+          kind: "match",
+          pairs: [
+            ["How do we know?", "Asks for data or a part you can hold"],
+            ["What would rule this out?", "Holds an expert’s idea to the same standard of evidence"],
+            ["Draw it for me", "Admits you do not follow and makes the idea visible"],
+            ["What have we seen with our own eyes?", "Pulls the group back from blame to facts"],
+          ],
+          why: "Each question does its own job: it asks for evidence, tests an idea fairly, makes an explanation visible or moves the group from blame to facts.",
+        },
+        {
+          q: "Put these facilitator moves in the order they usually come in a session.",
+          kind: "order",
+          items: [
+            "Prepare a problem statement with numbers",
+            "Split the board into facts, theories and open questions",
+            "Write the senior engineer’s idea up as the first theory",
+            "Ask what would rule it out",
+            "Link every theory to a test, an owner and a date",
+          ],
+          why: "You prepare first, set up the board, then write the expert’s idea up as a theory and test it with a question, and close with a test, an owner and a date for each theory.",
         },
       ],
       situation: {
@@ -2655,28 +2973,96 @@ export default {
           why: "A signal nobody answers teaches people not to signal. The problems stay; you just stop seeing them.",
         },
       ],
-      teach: [
-        "Steven Spear and Kent Bowen, in “Decoding the DNA of the Toyota Production System” (Harvard Business Review, 1999), argue that Toyota’s strength is not its tools but four rules. One: all work is highly specified in content, sequence, timing and outcome. Two: every handover between people is direct, with a clear yes-or-no request and response. Three: every product’s path is simple and direct. Four: improvement follows the scientific method, under a teacher’s guidance, at the lowest possible level.",
-        "The key is that each rule has a built-in test: a check inside the work that shows at once when something deviates. If work is specified, deviations show. If a request goes unanswered, that is a signal.\n\nBut a signal only helps if someone responds. A working rule for the andon: the team leader comes within a minute or two; a slow response teaches operators not to pull. Escalation, team leader to supervisor to manager, catches what the team can’t solve (the Land module of Projects covers tiered meetings).",
-        "Daily improvement then needs routines, not heroes. Each signal gets a quick fix first, then someone owns the root cause. Bigger problems get a small A3. Team leaders practise improving with a fixed routine such as the Toyota Kata improvement and coaching routines (the Leading people module of Projects covers them).\n\nAnd the lowest possible level means the people closest to the problem solve it, with a teacher, rather than an engineer from the office solving it for them.",
-        "Events still have a place in such a system. The value stream map decides where; a kaizen event makes the big step; daily kaizen and keeping the standard hold the gain and keep improving.\n\nMeasure the system, not only the savings: how many problems are surfaced and solved each week, how fast someone responds to the andon, how many A3s team leaders complete. A savings report full of events can sit next to flat performance on the floor.",
-        "Experts argue about the kaizen promotion office, a central team of improvement specialists. It gets things moving, but if it does the improving for the line, the line never learns, and gains vanish when the team moves on. Rother’s Toyota Kata (2009) makes the same point: copy the routines that build capability, not the visible tools.\n\nA sharp question for a plant manager: “When an operator finds a problem at 10:00, what happens by 10:05?”",
+      parts: [
+        {
+          id: "rules",
+          title: "Spear and Bowen’s four rules",
+          teach: [
+            "Steven Spear and Kent Bowen, in “Decoding the DNA of the Toyota Production System” (Harvard Business Review, 1999), argue that Toyota’s strength is not its tools but four rules. One: all work is highly specified in content, sequence, timing and outcome. Two: every handover between people is direct, with a clear yes-or-no request and response. Three: every product’s path is simple and direct. Four: improvement follows the scientific method, under a teacher’s guidance, at the lowest possible level.",
+          ],
+          why: [
+            "Tools can be copied and still not work. The four rules describe how the work is specified, handed over, routed and improved, and that is what makes the tools do their job.",
+          ],
+          simpler: [
+            "Think of the rules of a board game. The pieces and the board can be copied anywhere, but the game only works when everybody plays by the same rules.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "builtin",
+          title: "Built-in tests and responding",
+          teach: [
+            "The key is that each rule has a built-in test: a check inside the work that shows at once when something deviates. If work is specified, deviations show. If a request goes unanswered, that is a signal.\n\nBut a signal only helps if someone responds. A working rule for the andon: the team leader comes within a minute or two; a slow response teaches operators not to pull. Escalation, team leader to supervisor to manager, catches what the team can’t solve (often with a short meeting at each level).",
+          ],
+          why: [
+            "A check inside the work shows a deviation at once, instead of days later in an audit. It only helps when someone answers, because an unanswered signal teaches people to stop signalling.",
+          ],
+          simpler: [
+            "Think of the sound from a baby monitor. When the parent responds, it works. When it is ignored, everybody learns to ignore it, and a real cry goes unnoticed.",
+          ],
+          ask: ["r0", "r4"],
+        },
+        {
+          id: "routines",
+          title: "Routines instead of heroes",
+          teach: [
+            "Daily improvement then needs routines, not heroes. Each signal gets a quick fix first, then someone owns the root cause. Bigger problems get a small A3. Team leaders practise improving with a fixed routine such as the Toyota Kata improvement and coaching routines.\n\nAnd the lowest possible level means the people closest to the problem solve it, with a teacher, rather than an engineer from the office solving it for them.",
+          ],
+          why: [
+            "A quick fix keeps the line running, and an owner for the cause stops the same signal returning. Letting the people closest to the problem improve it builds their skill, which an outside engineer cannot do for them.",
+          ],
+          simpler: [
+            "Think of a loose button on a coat. Sewing it back is the quick fix, and someone owns finding why the thread keeps giving way. Those who sew their own buttons get better at it each time.",
+          ],
+          ask: ["r5"],
+        },
+        {
+          id: "measure",
+          title: "Measuring the system",
+          teach: [
+            "Events still have a place in such a system. The value stream map decides where; a kaizen event makes the big step; daily kaizen and keeping the standard hold the gain and keep improving.\n\nMeasure the system, not only the savings: how many problems are surfaced and solved each week, how fast someone responds to the andon, how many A3s team leaders complete. A savings report full of events can sit next to flat performance on the floor.",
+          ],
+          why: [
+            "Savings from events can look good while the floor stays the same. Counting how many problems surface and get solved, and how fast the response comes, shows whether daily improvement is alive.",
+          ],
+          simpler: [
+            "Think of a runner’s training log. The number of new shoes bought says nothing about fitness, while the distance run each week and the pace over time do.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "practice",
+          title: "In practice: the promotion office",
+          teach: [
+            "Experts argue about the kaizen promotion office, a central team of improvement specialists. It gets things moving, but if it does the improving for the line, the line never learns, and gains vanish when the team moves on. Rother’s Toyota Kata (2009) makes the same point: copy the routines that build capability, not the visible tools.\n\nA sharp question for a plant manager: “When an operator finds a problem at 10:00, what happens by 10:05?”",
+          ],
+          example: {
+            kind: "faded",
+            text: "A plant making car mirrors. Last year: 12 kaizen events, a savings report of 600,000 euros, and a kaizen promotion office of four specialists. But OEE (the share of planned time spent making good parts) has stayed flat at 64%.\n\nOn the floor: the andon is pulled about 40 times a week, with an average wait of 25 minutes. Team leaders spend most of their day filling in for absent operators. Nobody keeps a list of the problems raised. The plant manager asks what to do this year.",
+            ask: "What would you advise?",
+            reveal: "The events produce changes, but nothing holds or builds on them day to day. Start with the response: free the team leaders to answer the andon within a few minutes, which may mean a relief operator per line. At 40 pulls a week, cutting the wait from 25 to 5 minutes alone saves more than ten hours of stopped line every week.\n\nLog every pull and give each a quick fix and an owner for the cause. Let the promotion office teach: each specialist coaches a few team leaders through small A3s or kata routines instead of running events.\n\nKeep a few events where the value stream map shows the big steps. Measure problems solved per week and andon response time next to OEE.",
+          },
+          why: [
+            "When a central team does the improving, the line stays dependent and the gains leave with the team. Teaching the line to improve builds a capability that stays.",
+          ],
+          simpler: [
+            "Think of a tutor who does the homework for the pupil. The page is finished, but the pupil learns nothing, and the next test goes badly.",
+          ],
+          ask: ["r2"],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "A plant making car mirrors. Last year: 12 kaizen events, a savings report of 600,000 euros, and a kaizen promotion office of four specialists. But OEE (the share of planned time spent making good parts) has stayed flat at 64%.\n\nOn the floor: the andon is pulled about 40 times a week, with an average wait of 25 minutes. Team leaders spend most of their day filling in for absent operators. Nobody keeps a list of the problems raised. The plant manager asks what to do this year.",
-        ask: "What would you advise?",
-        reveal: "The events produce changes, but nothing holds or builds on them day to day. Start with the response: free the team leaders to answer the andon within a few minutes, which may mean a relief operator per line. At 40 pulls a week, cutting the wait from 25 to 5 minutes alone saves over 13 hours of stopped line.\n\nLog every pull and give each a quick fix and an owner for the cause. Let the promotion office teach: each specialist coaches a few team leaders through small A3s or kata routines instead of running events.\n\nKeep a few events where the value stream map shows the big steps. Measure problems solved per week and andon response time next to OEE.",
-      },
       said: "What engineers say: “We don’t need another workshop. We need someone to come when the light goes on.”",
       recall: [
         {
-          q: "The andon is pulled 40 times a week, and the line stands still while it waits for help: 25 minutes on average. The target wait is 5 minutes. How many hours of line stop per week would reaching the target save?",
-          number: 13.3,
-          tolerance: 0.2,
-          unit: "hours",
-          hint: "Work out the minutes saved per pull first, then multiply by the pulls and convert to hours.",
-          why: "25 − 5 = 20 minutes per pull; 40 × 20 = 800 minutes = 13.3 hours a week.",
+          q: "An operator pulls the andon. How soon should the team leader be there?",
+          options: [
+            "By the end of the shift, after the team leader’s round",
+            "At the next weekly meeting of the team",
+            "Within a minute or two of the pull",
+            "Within half an hour of the pull",
+          ],
+          answer: "Within a minute or two of the pull",
+          why: "A slow response teaches operators not to pull, so a working rule is that the team leader comes within a minute or two.",
         },
         {
           q: "Spear and Bowen name four rules. Which of them says how improvement should happen?",
@@ -2710,6 +3096,34 @@ export default {
           ],
           answer: "The number of problems surfaced and solved each week",
           why: "It shows whether problems become visible and get solved daily, which is what the system is for.",
+        },
+        {
+          q: "Match each idea to what it does in the system.",
+          kind: "match",
+          pairs: [
+            ["Built-in test", "A check inside the work that shows at once when something deviates"],
+            ["An unanswered request", "A signal that something is wrong"],
+            ["A slow andon response", "Teaches operators not to pull"],
+            ["Escalation", "Catches what the team cannot solve"],
+          ],
+          why: "Each idea has its own place: the test shows the deviation, an unanswered request is a signal, a slow response kills signalling and escalation catches the rest.",
+        },
+        {
+          q: "An operator pulls the andon for a problem. Which of these fit the daily-improvement routine? Select all that apply.",
+          kind: "all",
+          options: [
+            "A quick fix first",
+            "Someone is named as owner of the root cause",
+            "An engineer from the office solves it for the operators",
+            "A small A3 for the bigger problems",
+            "The signal waits until the weekly meeting",
+          ],
+          answers: [
+            "A quick fix first",
+            "Someone is named as owner of the root cause",
+            "A small A3 for the bigger problems",
+          ],
+          why: "The routine is a quick fix first, an owner for the cause and a small A3 for bigger problems. An engineer solving it for the operators or a signal that waits breaks the idea of the lowest possible level.",
         },
       ],
       situation: {

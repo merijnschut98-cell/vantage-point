@@ -515,7 +515,7 @@ export default {
       id: "b33",
       topic: "kaizen",
       level: 2,
-      source: { lesson: "eng.improve.vsm", quote: "Produceer op takt (het tempo van de klantvraag; de module Capaciteit en flow legt het uit), maak de stroom continu waar het kan, en waar het niet kan, gebruik trekken (pull) uit een kleine, beheerste voorraad in plaats van duwen." },
+      source: { lesson: "eng.improve.vsm", quote: "Produceer op takt (het tempo van de klantvraag: de beschikbare tijd gedeeld door het aantal delen dat de klant wil), maak de stroom continu waar het kan, en waar het niet kan, gebruik trekken (pull) uit een kleine, beheerste voorraad in plaats van duwen." },
       kind: "best",
       q: "Op een kaart duwt een pers delen op een weekschema naar het lassen. Tussen beide ligt zo’n vijf dagen voorraad, en het lassen wordt soms leeggezogen en soms overspoeld. Welke richting is de beste voor de toekomstige situatie?",
       options: [

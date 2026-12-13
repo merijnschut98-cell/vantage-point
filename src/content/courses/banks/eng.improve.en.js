@@ -515,7 +515,7 @@ export default {
       id: "b33",
       topic: "kaizen",
       level: 2,
-      source: { lesson: "eng.improve.vsm", quote: "Produce to takt (the pace of customer demand; the Capacity and flow module explains it), make flow continuous where you can, and where you can’t, use pull from a small, controlled store instead of push." },
+      source: { lesson: "eng.improve.vsm", quote: "Produce to takt (the pace of customer demand: the available time divided by the parts the customer wants), make flow continuous where you can, and where you can’t, use pull from a small, controlled store instead of push." },
       kind: "best",
       q: "On a map, a stamping press pushes parts to welding on a weekly schedule. A pile of about five days' stock sits between them, and welding is sometimes starved and sometimes flooded. Which is the best direction for the future state?",
       options: [

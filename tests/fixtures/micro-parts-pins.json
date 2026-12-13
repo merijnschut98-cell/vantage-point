@@ -3826,6 +3826,34 @@
       "defects",
       "authority",
       "practice"
+    ],
+    "eng.improve.kaizen": [
+      "forms",
+      "shape",
+      "daily",
+      "choose",
+      "practice"
+    ],
+    "eng.improve.vsm": [
+      "stream",
+      "symbols",
+      "timeline",
+      "future",
+      "practice"
+    ],
+    "eng.improve.facilitate": [
+      "prepare",
+      "factual",
+      "expert",
+      "listen",
+      "practice"
+    ],
+    "eng.improve.system": [
+      "rules",
+      "builtin",
+      "routines",
+      "measure",
+      "practice"
     ]
   }
 }
