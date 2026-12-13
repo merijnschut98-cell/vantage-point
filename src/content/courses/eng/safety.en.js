@@ -637,17 +637,64 @@ export default {
           why: 'An emergency stop can be reset by someone else or fail, and it does not release stored energy such as air pressure or a raised load.',
         },
       ],
-      teach: [
-        'Many serious maintenance injuries happen when a machine starts unexpectedly, or stored energy is released, while someone has their hands inside. Lockout-tagout, LOTO, prevents that: you cut off every energy source, fit your own padlock and hang a tag with your name.\n\nStopping a machine is not isolating it. A stop button, an emergency stop or the PLC (the computer that controls the machine) can be reset, bypassed or fail. The European standard on preventing unexpected start-up is EN ISO 14118.',
-        'Think of all energy, not just electricity: electrical, pneumatic (compressed air), hydraulic (oil under pressure), mechanical (springs, flywheels, loads that can fall), thermal (heat), chemical, and pressure in pipes. One machine often has three or four.\n\nEach source has an isolation point: the switch or valve where you cut it off and can fit a lock. A good site has a LOTO procedure for each machine, often one page with a photo of every isolation point.',
-        'The order: tell the people affected; stop the machine normally; isolate every source at its isolation point; lock it, each person with their own lock and tag. With many people, the isolation keys go into a group lockbox and every worker puts a personal lock on the box.\n\nThen release or block stored energy: bleed air and oil pressure, prop up raised parts. Then verify zero energy: try to start the machine, measure, read the gauges. Only then start work.',
-        'Only the person who fitted a lock removes it. Before restarting: tools out, guards back, everyone clear.\n\nIf someone went home with their lock still on, it comes off only under a strict written procedure: try to reach them, check the machine is safe, and let a manager decide. Never just cut it off.\n\nFor work on electrical installations themselves, the five safety rules of NEN 3140 and NEN-EN 50110 also apply.',
-        'Typical failures: a wrongly labelled switch, so the wrong machine is isolated; a second source nobody listed, such as an air tank; a frequency converter (the motor’s speed control) that holds a dangerous voltage for minutes after switch-off; a tag without a lock.\n\nExperts argue about quick jobs such as clearing jams. Some sites allow a designed safe method instead of full LOTO, but only if the risk assessment shows it protects as well. An emergency stop alone never qualifies. Ask: “Can I see the LOTO procedure for this machine?”',
+      parts: [
+        {
+          id: 'stop',
+          title: 'Stopping is not isolating',
+          teach: [
+            'Many serious maintenance injuries happen when a machine starts unexpectedly, or stored energy is released, while someone has their hands inside. Lockout-tagout, LOTO, prevents that: you cut off every energy source, fit your own padlock and hang a tag with your name.\n\nStopping a machine is not isolating it. A stop button, an emergency stop or the PLC (the computer that controls the machine) can be reset, bypassed or fail. The European standard on preventing unexpected start-up is EN ISO 14118.',
+          ],
+          why: ['A stop button is made to operate a machine, not to secure it: somebody else can reset it, it can be bridged, or it can fail. Only your own physical lock really keeps the energy out of reach.'],
+          simpler: ['Think of a toilet door. An occupied sign can be flipped by anybody. If you want to be sure nobody walks in, you slide the bolt yourself and keep the key. Only a lock that you control gives that certainty.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'sources',
+          title: 'Every energy source',
+          teach: [
+            'Think of all energy, not just electricity: electrical, pneumatic (compressed air), hydraulic (oil under pressure), mechanical (springs, flywheels, loads that can fall), thermal (heat), chemical, and pressure in pipes. One machine often has three or four.\n\nEach source has an isolation point: the switch or valve where you cut it off and can fit a lock. A good site has a LOTO procedure for each machine, often one page with a photo of every isolation point.',
+          ],
+          why: ['A machine can be set moving through several channels at once: power, air, oil, a spring, a heavy weight. As long as a source is on or full, the machine can move.'],
+          simpler: ['Think of a bath that is draining. You close the tap, but the water in the boiler and in the pipes stays there and can still come out of the shower. You must know every source, also what has been stored up.'],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'steps',
+          title: 'The order of lockout',
+          teach: [
+            'The order: tell the people affected; stop the machine normally; isolate every source at its isolation point; lock it, each person with their own lock and tag. With many people, the isolation keys go into a group lockbox and every worker puts a personal lock on the box.\n\nThen release or block stored energy: bleed air and oil pressure, prop up raised parts. Then verify zero energy: try to start the machine, measure, read the gauges. Only then start work.',
+          ],
+          why: ['The order makes sure nothing can start while you work. Isolate and lock first, then remove the stored energy, and then prove with a measurement that everything is truly dead.'],
+          simpler: ['Think of replacing a lamp in the living room. You tell the household, switch off the group in the meter cupboard and keep the cupboard key in your pocket. You try the switch. If the light stays off, you pick up the fitting.'],
+          ask: ['r2', 'r3', 'c0'],
+        },
+        {
+          id: 'owner',
+          title: 'Locks and pitfalls in practice',
+          teach: [
+            'Only the person who fitted a lock removes it. Before restarting: tools out, guards back, everyone clear.\n\nIf someone went home with their lock still on, it comes off only under a strict written procedure: try to reach them, check the machine is safe, and let a manager decide. Never just cut it off.\n\nFor work on electrical installations themselves, the five safety rules of NEN 3140 and NEN-EN 50110 also apply.',
+            'Typical failures: a wrongly labelled switch, so the wrong machine is isolated; a second source nobody listed, such as an air tank; a frequency converter (the motor’s speed control) that holds a dangerous voltage for minutes after switch-off; a tag without a lock.\n\nExperts argue about quick jobs such as clearing jams. Some sites allow a designed safe method instead of full LOTO, but only if the risk assessment shows it protects as well. An emergency stop alone never qualifies. Ask: “Can I see the LOTO procedure for this machine?”',
+          ],
+          why: [
+            'The lock is a personal safeguard: only you know that you are finished and standing safe. If somebody else may take it off, the machine can start while you are still inside.',
+            'Mistakes in lockout usually sit in the preparation: a wrong switch, a forgotten source, residual voltage. So you check for yourself that the machine is dead, instead of trusting the label.',
+          ],
+          simpler: [
+            'Think of a locker at the swimming pool with your own key. Since only you have that key, you are sure nobody can get in while you swim. If everybody could open the locker, the lock would be worth nothing.',
+            'Think of a power strip with loose labels. If it says coffee maker and the heater is on it anyway, the label is wrong. So you try for yourself that the device is really off before you start working on it.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'example',
+          title: 'A die change on a press',
+          example: {
+            kind: 'worked',
+            text: 'A die change on a hydraulic press at a parts manufacturer: swapping the tool that shapes the parts. The technician tells the operators and stops the press with the ram, the heavy part that moves down, at the top of its stroke.\n\nHe switches off the main switch and closes the compressed-air valve, and hangs his own lock and tag on both. He puts a mechanical safety block under the raised ram so it cannot come down, and only then bleeds the hydraulic accumulator, a tank that stores oil under pressure, until the gauge reads 0 bar.\n\nHe presses the start button: nothing happens. He sets the controls back to off. Only then does he reach in. Afterwards: tools out, guards closed, everyone clear, and he removes his own locks.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A die change on a hydraulic press at a parts manufacturer: swapping the tool that shapes the parts. The technician tells the operators and stops the press with the ram, the heavy part that moves down, at the top of its stroke.\n\nHe switches off the main switch and closes the compressed-air valve, and hangs his own lock and tag on both. He puts a mechanical safety block under the raised ram so it cannot come down, and only then bleeds the hydraulic accumulator, a tank that stores oil under pressure, until the gauge reads 0 bar.\n\nHe presses the start button: nothing happens. He sets the controls back to off. Only then does he reach in. Afterwards: tools out, guards closed, everyone clear, and he removes his own locks.',
-      },
       said: 'What engineers say: “E-stop is not a lockout. Lock it, bleed it, try it, then go in.”',
       recall: [
         {
@@ -674,25 +721,70 @@ export default {
           answer: 'Each of the four, with their own lock',
           why: 'Then the line can’t be restarted until the last person has taken their own lock off.',
         },
+        {
+          q: 'A technician went home at 2 pm with their lock still on the machine. The crew wants to run again. What is the right route?',
+          options: ['Cut the lock off, since the supervisor is responsible', 'A colleague hangs their own lock over the lock', 'The written procedure: try to reach the technician, check the machine, the supervisor decides', 'Switch the machine on again once the spare key is found'],
+          answer: 'The written procedure: try to reach the technician, check the machine, the supervisor decides',
+          why: 'Only the owner removes a lock. If they are gone, a strict procedure follows: reach them, check the machine is safe and let a supervisor decide.',
+        },
+        {
+          q: 'A technician locks the main switch of an extruder with their own lock, but leaves the compressed air valve open: “that has nothing to do with the motor”. What is wrong here?',
+          options: ['Compressed air is a separate energy source that must also be isolated and locked', 'A lock on the main switch is enough once the motor stands still', 'The air valve can be closed after the job', 'Compressed air is harmless as long as the motor is off'],
+          answer: 'Compressed air is a separate energy source that must also be isolated and locked',
+          why: 'An air cylinder can move while the motor is stopped. Every source has its own isolation point, and you lock them all.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps of lockout in the right order.',
+          kind: 'order',
+          items: ['Stop the machine normally', 'Isolate every source at its isolation point', 'Lock with your own lock and tag', 'Release or block the stored energy', 'Verify that everything is at zero energy'],
+          why: 'Stop normally first, then isolate and lock, then remove the stored energy, and only then prove with a check that it is at zero energy.',
+        },
+        {
+          q: 'Match each energy source to an example.',
+          kind: 'match',
+          pairs: [
+            ['Pneumatic', 'Compressed air in an air receiver'],
+            ['Hydraulic', 'Oil under pressure in a vessel'],
+            ['Mechanical', 'A compressed spring or a raised load'],
+            ['Electrical', 'A cable to the main switch'],
+          ],
+          why: 'Every source has its own form of stored or supplied energy, and so its own isolation point or block.',
+        },
       ],
       situation: {
         scene: 'On a gemba walk (a walk on the shop floor to see the work where it happens) at a food plant, you see a technician press the emergency stop on a conveyor and reach in to pull out a stuck product. “It’s only a second,” he says. This jam happens several times per shift.',
         ask: 'What do you do, as a consultant?',
         model: 'I’d say something right away, calmly: “Please wait, can we stop for a moment?” I wouldn’t touch anything myself. Afterwards I’d raise it with his supervisor as an observation, not a complaint. The real question is why the jam happens so often and why lockout feels too slow, so we look for a fix at the source, like a guide rail or a designed, safe way to clear jams.',
-        rubric: [
-          'Speaks up straight away without touching anything',
-          'Raises it with the supervisor as an observation, not blame',
-          'Looks for why the jam and the shortcut happen',
-        ],
+        rubric: ['Speaks up straight away without touching anything', 'Raises it with the supervisor as an observation, not blame', 'Looks for why the jam and the shortcut happen'],
       },
       sayIt: 'Explain to a new consultant in 60 seconds why an emergency stop is not a lockout.',
       terms: [
-        { term: 'LOTO', def: 'Lockout-tagout: isolating every energy source and locking it, with a named tag, so a machine can’t start.' },
-        { term: 'Emergency stop', def: 'The red button on a yellow background that stops a machine and stays pressed in until it is deliberately reset.' },
-        { term: 'Isolation point', def: 'The switch or valve where an energy source is cut off and locked.' },
-        { term: 'Stored energy', def: 'Energy left after isolation, such as pressure, springs, charged electronics or a raised load.' },
-        { term: 'Zero energy', def: 'The proven state before work starts: a start attempt does nothing, measurements and gauges read zero.' },
-        { term: 'Group lockbox', def: 'A box holding the isolation keys, on which every worker puts a personal lock.' },
+        {
+          term: 'LOTO',
+          def: 'Lockout-tagout: isolating every energy source and locking it, with a named tag, so a machine can’t start.',
+        },
+        {
+          term: 'Emergency stop',
+          def: 'The red button on a yellow background that stops a machine and stays pressed in until it is deliberately reset.',
+        },
+        {
+          term: 'Isolation point',
+          def: 'The switch or valve where an energy source is cut off and locked.',
+        },
+        {
+          term: 'Stored energy',
+          def: 'Energy left after isolation, such as pressure, springs, charged electronics or a raised load.',
+        },
+        {
+          term: 'Zero energy',
+          def: 'The proven state before work starts: a start attempt does nothing, measurements and gauges read zero.',
+        },
+        {
+          term: 'Group lockbox',
+          def: 'A box holding the isolation keys, on which every worker puts a personal lock.',
+        },
       ],
     },
     {
@@ -707,17 +799,64 @@ export default {
           why: 'Gloves or a switched-off main switch don’t make you skilled or appointed. Your job is to look and ask, not to touch.',
         },
       ],
-      teach: [
-        'You can’t see, hear or smell whether a conductor is live. NEN 3140 is the Dutch standard for safely operating and working on low-voltage installations: up to 1,000 V AC (alternating current, as from a wall socket) or 1,500 V DC. NEN 3840 covers high voltage, above that.\n\nBoth build on the European NEN-EN 50110. The legal duty comes from the Arbobesluit, the Working Conditions Decree; following these standards is the accepted way to meet it.',
-        'The roles. The IV (in EN 50110, the person in control of the installation) is responsible for its safe operation and gives permission before work starts. The WV (the person in control of the work) leads one specific job on site.\n\nA VP, a skilled person, has the training and experience to judge the electrical risks of the work. A VOP, an instructed person, has been taught enough for specific, defined tasks. Everyone else is a layperson (in EN 50110: an ordinary person).',
-        'The written appointment counts. The employer appoints each person in writing, for a role and a scope. Skill alone doesn’t allow you to work on an installation; the written appointment does.\n\nIt states what the person may do, and on which installations. Before any work near an installation, ask: who is the IV here, and who is the WV for this job?',
-        'As a consultant you are a layperson. You enter switch rooms and substations only with an appointed person, you stand where they tell you, and you touch nothing: no doors, no switches, no covers, no resetting a tripped breaker (the automatic switch that cuts the power on a fault).\n\nThat isn’t modesty; it is how electrocution and arc flash are avoided. An arc flash is an explosion of burning-hot air when current jumps through the air. Your value is in your questions, not your hands.',
-        'In practice you see the names of the IV on the switch room door, locked doors, insulating mats on the floor, and crews in arc-rated clothing.\n\nTypical failures: an appointment that expired or never existed, a VOP doing fault-finding that needs a VP, and a breaker reset without asking why it tripped. Experts argue about how far a VOP may go and how often to retrain; many firms reassess appointments every few years.\n\nA sharp question: “Who is appointed for this, and for which installation?”',
+      parts: [
+        {
+          id: 'norms',
+          title: 'The standards and why',
+          teach: [
+            'You can’t see, hear or smell whether a conductor is live. NEN 3140 is the Dutch standard for safely operating and working on low-voltage installations: up to 1,000 V AC (alternating current, as from a wall socket) or 1,500 V DC. NEN 3840 covers high voltage, above that.\n\nBoth build on the European NEN-EN 50110. The legal duty comes from the Arbobesluit, the Working Conditions Decree; following these standards is the accepted way to meet it.',
+          ],
+          why: ['Electricity gives no warning: a live conductor looks the same as a dead one. That is why a standard sets out who may do what, instead of leaving it to everyone’s judgement.'],
+          simpler: ['Think of a hose where you cannot see whether water runs through it. Only when you hear or feel the tap do you know. Electricity is like that: you see nothing, so rules decide who may go near it.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'roles',
+          title: 'The four roles',
+          teach: [
+            'The roles. The IV (in EN 50110, the person in control of the installation) is responsible for its safe operation and gives permission before work starts. The WV (the person in control of the work) leads one specific job on site.\n\nA VP, a skilled person, has the training and experience to judge the electrical risks of the work. A VOP, an instructed person, has been taught enough for specific, defined tasks. Everyone else is a layperson (in EN 50110: an ordinary person).',
+          ],
+          why: ['A role ties responsibility to a place: who oversees the whole installation, who leads the job and who does the work. So when something is wrong, everybody knows who to go to.'],
+          simpler: ['Think of a theatre production. The theatre decides whether a play may run, the director leads the evening on the spot, the lighting technician may work on the lighting rig and an extra stands only on the stage. Everybody has their own task and permission.'],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'appointment',
+          title: 'The written appointment',
+          teach: [
+            'The written appointment counts. The employer appoints each person in writing, for a role and a scope. Skill alone doesn’t allow you to work on an installation; the written appointment does.\n\nIt states what the person may do, and on which installations. Before any work near an installation, ask: who is the IV here, and who is the WV for this job?',
+          ],
+          why: ['Skill is hard to judge from the outside. A written appointment records who may do what, so nobody starts on an installation on a feeling or on experience alone.'],
+          simpler: ['Think of scuba diving. You may swim well, but without a certificate nobody fills your tank. The certificate says how deep you may go. An appointment does the same for installations: what you can do is separate from what you may do.'],
+          ask: ['r2', 'r3', 'c1'],
+        },
+        {
+          id: 'layperson',
+          title: 'You as a layperson',
+          teach: [
+            'As a consultant you are a layperson. You enter switch rooms and substations only with an appointed person, you stand where they tell you, and you touch nothing: no doors, no switches, no covers, no resetting a tripped breaker (the automatic switch that cuts the power on a fault).\n\nThat isn’t modesty; it is how electrocution and arc flash are avoided. An arc flash is an explosion of burning-hot air when current jumps through the air. Your value is in your questions, not your hands.',
+            'In practice you see the names of the IV on the switch room door, locked doors, insulating mats on the floor, and crews in arc-rated clothing.\n\nTypical failures: an appointment that expired or never existed, a VOP doing fault-finding that needs a VP, and a breaker reset without asking why it tripped. Experts argue about how far a VOP may go and how often to retrain; many firms reassess appointments every few years.\n\nA sharp question: “Who is appointed for this, and for which installation?”',
+          ],
+          why: [
+            'A layperson cannot judge the dangers, and voltage or an arc flash can also hit people who touch nothing. Your safety therefore lies in distance and an escort, not in care.',
+            'Paper and practice drift apart: appointments lapse, tasks grow, and nobody notices until something goes wrong. That is why you ask, for every job, who is really appointed now.',
+          ],
+          simpler: [
+            'Think of visiting a glassblowing workshop. You stand behind the line the glassblower points to, touch nothing and ask questions when the furnace is closed. You are there to learn, not to blow glass.',
+            'Think of a gym pass that expired last year. The pass is still in your wallet and the gate may still open, but you really have no right to it any more. An expired appointment works the same way.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'example',
+          title: 'Shadowing a cable repair',
+          example: {
+            kind: 'worked',
+            text: 'A consultant at a grid operator wants to time a cable repair at a substation, a small building where the medium-voltage grid is switched and transformed down. Before the day, she asks the planner who the WV for the job is and calls him: may she observe, and what does she need?\n\nOn site, the WV briefs her: she stays outside the marked area, wears the helmet and arc-rated clothing he gives her, and touches nothing. The crew disconnects the cable, locks it, tests that it is dead and earths it (connects it to earth, so that if voltage comes back by mistake it flows to earth, not through a person) under a switching programme approved by the IV. She writes down times and asks her questions during the breaks, not while they are switching.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A consultant at a grid operator wants to time a cable repair at a substation, a small building where the medium-voltage grid is switched and transformed down. Before the day, she asks the planner who the WV for the job is and calls him: may she observe, and what does she need?\n\nOn site, the WV briefs her: she stays outside the marked area, wears the helmet and arc-rated clothing he gives her, and touches nothing. The crew disconnects the cable, locks it, tests that it is dead and earths it (connects it to earth, so that if voltage comes back by mistake it flows to earth, not through a person) under a switching programme approved by the IV. She writes down times and asks her questions during the breaks, not while they are switching.',
-      },
       said: 'What engineers say: “Who’s the WV on this job? Then I’ll ask him where you can stand.”',
       recall: [
         {
@@ -744,25 +883,71 @@ export default {
           answer: 'A VP can judge the risks; a VOP does defined tasks',
           why: 'A VOP does a fixed task well; a VP can assess a situation that isn’t standard.',
         },
+        {
+          q: 'You are at a substation to record the switching times. During the break the switch room is empty and the door is open. What do you do?',
+          options: ['Take a quick look inside, nothing is being switched now', 'Walk in with your helmet on to take photos', 'Stay outside and put your questions to the WV', 'Close the door of the switch room'],
+          answer: 'Stay outside and put your questions to the WV',
+          why: 'As a layperson you touch nothing and only go in with an appointed person. Even closing a door is touching; your value lies in your questions.',
+        },
+        {
+          q: 'A crew wants to start on a distribution board. The WV is there, but nobody has asked the IV whether the installation is released. What is true?',
+          options: ['That is fine: the WV leads the work and that is enough', 'The IV gives permission before work starts, so that question is missing', 'The VOP in the crew can decide for themselves that the installation is free', 'A layperson in the crew can give the permission'],
+          answer: 'The IV gives permission before work starts, so that question is missing',
+          why: 'The IV is responsible for the installation and gives permission. The WV leads the job on the spot but does not decide whether the installation is released.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each role to what it does.',
+          kind: 'match',
+          pairs: [
+            ['IV', 'Responsible for the safe operation of the installation'],
+            ['WV', 'Leads a particular job on the spot'],
+            ['VP', 'Judges the electrical risks of the work themselves'],
+            ['VOP', 'Does defined tasks after instruction'],
+          ],
+          why: 'The IV looks at the installation as a whole, the WV at one job. A VP judges for themselves, a VOP works within a defined task.',
+        },
+        {
+          q: 'What may you, as a consultant and layperson, do in a switch room?',
+          kind: 'all',
+          options: ['Reset a tripped circuit breaker', 'Stand where the appointed person says', 'Walk along with an appointed person', 'Open a cabinet if the main switch is off', 'Ask questions during breaks'],
+          answers: ['Stand where the appointed person says', 'Walk along with an appointed person', 'Ask questions during breaks'],
+          why: 'A layperson touches nothing: no doors, switches, covers or breakers. Walking along, standing where told and asking questions is fine.',
+        },
       ],
       situation: {
         scene: 'At a parts manufacturer, a line stops because a breaker in a distribution board, the cabinet that splits the power over the machines, has tripped. The production manager, in a hurry, says to you: “You’re standing next to it. Just flip it back, everybody does.”',
         ask: 'What do you do?',
         model: 'I wouldn’t touch it. I’d say: “I’m not appointed for that, and a breaker trips for a reason. Who’s the electrician on shift?” Then I’d help find that person fast. Afterwards I could suggest looking at why the breaker trips and who on each shift is appointed to deal with it, so production doesn’t wait so long next time.',
-        rubric: [
-          'Refuses to touch the board',
-          'Points out that a trip has a cause and needs an appointed person',
-          'Helps get the right person and suggests a structural fix',
-        ],
+        rubric: ['Refuses to touch the board', 'Points out that a trip has a cause and needs an appointed person', 'Helps get the right person and suggests a structural fix'],
       },
       sayIt: 'Explain to a new consultant in 60 seconds who does what in electrical work under NEN 3140, and what a layperson may do.',
       terms: [
-        { term: 'IV', def: 'The person in control of the installation: responsible for its safe operation and gives permission for work on it.' },
-        { term: 'WV', def: 'The person in control of the work: leads one specific job on site.' },
-        { term: 'VP', def: 'Skilled person: trained and experienced enough to judge the electrical risks of the work.' },
-        { term: 'VOP', def: 'Instructed person: taught enough to do specific, defined electrical tasks safely.' },
-        { term: 'Layperson', def: 'Anyone without an electrical appointment: may enter only with an appointed person and touches nothing.' },
-        { term: 'Written appointment', def: 'The employer’s written designation of a person to a role, such as VP or WV, for specific work and installations.' },
+        {
+          term: 'IV',
+          def: 'The person in control of the installation: responsible for its safe operation and gives permission for work on it.',
+        },
+        {
+          term: 'WV',
+          def: 'The person in control of the work: leads one specific job on site.',
+        },
+        {
+          term: 'VP',
+          def: 'Skilled person: trained and experienced enough to judge the electrical risks of the work.',
+        },
+        {
+          term: 'VOP',
+          def: 'Instructed person: taught enough to do specific, defined electrical tasks safely.',
+        },
+        {
+          term: 'Layperson',
+          def: 'Anyone without an electrical appointment: may enter only with an appointed person and touches nothing.',
+        },
+        {
+          term: 'Written appointment',
+          def: 'The employer’s written designation of a person to a role, such as VP or WV, for specific work and installations.',
+        },
       ],
     },
     {
@@ -777,19 +962,66 @@ export default {
           why: 'Hot work near flammable residue is non-routine and can cause a fire or explosion, which is exactly what permits are for.',
         },
       ],
-      teach: [
-        'A permit to work is a written system for non-routine, high-risk work. Hot work: welding, grinding, cutting, anything that makes sparks or flame. A confined space: an enclosed space with a narrow way in, such as a tank or a manhole, where the air can turn deadly. Also work at height, opening pipes or vessels that held process fluids, and digging near cables.\n\nIt makes sure the hazards are known, the area is ready, and everyone knows who is in control.',
-        'What a permit holds: the exact job and location; the hazards; the isolations, with their lockout references; tests to do, such as a gas test before anyone enters a tank; the PPE; how long it is valid; and signatures.\n\nThe issuer, often from operations, controls the area and confirms it is ready. The holder, usually the crew leader, accepts the permit, briefs the crew and keeps the permit at the job.',
-        'Handover and closing are where it goes wrong. At shift change the permit is handed over in person. When the job is done, the holder hands it back, the issuer checks the area, and only then are isolations removed.\n\nOn Piper Alpha, a North Sea oil platform, 167 people died in 1988. A pump was restarted while its safety valve was off for maintenance, the opening closed only by a loose blind flange, a flat cover plate; the permit for that work was not passed on at shift change.',
-        'A permit doesn’t replace the LMRA: the permit sets the plan, the LMRA checks it on the spot.\n\nAfter hot work, a fire watch, a person who only watches for fire, stays during the job and for a set time after it, because sparks can smoulder unseen and flare up later. The site rule sets how long.\n\nJobs in the same area need coordination. Two permits that each make sense can together create a hazard, like welding next to a tank someone else is opening.',
-        'What you see: a permit board or screen in the control room, a short daily permit meeting, a copy of each permit at the job.\n\nTypical failures: signing without walking the area, copied text that doesn’t fit the job, and so many permits that nobody reads them. Experts argue about digital permits: faster and easier to track, but the walk-down can shrink to a click.\n\nA sharp question: “Who walked the area before signing, and which permits are open right now?”',
+      parts: [
+        {
+          id: 'what',
+          title: 'What a permit to work is',
+          teach: [
+            'A permit to work is a written system for non-routine, high-risk work. Hot work: welding, grinding, cutting, anything that makes sparks or flame. A confined space: an enclosed space with a narrow way in, such as a tank or a manhole, where the air can turn deadly. Also work at height, opening pipes or vessels that held process fluids, and digging near cables.\n\nIt makes sure the hazards are known, the area is ready, and everyone knows who is in control.',
+            'What a permit holds: the exact job and location; the hazards; the isolations, with their lockout references; tests to do, such as a gas test before anyone enters a tank; the PPE; how long it is valid; and signatures.\n\nThe issuer, often from operations, controls the area and confirms it is ready. The holder, usually the crew leader, accepts the permit, briefs the crew and keeps the permit at the job.',
+          ],
+          why: [
+            'Non-routine, high-risk work has no habit that catches mistakes. A permit forces somebody to write down all the hazards beforehand.',
+            'A permit records two sides: who is in charge of the area and who does the work. Because both sign, the issuer checks the place and the holder knows the limits.',
+          ],
+          simpler: [
+            'Think of a skating rink on natural ice. For everyday use everybody knows what is fine. For an event at a new spot you need a permit that says where the ice is strong enough and who supervises.',
+            'Think of renting a party hall. The owner shows which room is ready and what is not allowed, and the renter signs for the use and goes through the agreements with the guests.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'handover',
+          title: 'Handover and closing',
+          teach: [
+            'Handover and closing are where it goes wrong. At shift change the permit is handed over in person. When the job is done, the holder hands it back, the issuer checks the area, and only then are isolations removed.\n\nOn Piper Alpha, a North Sea oil platform, 167 people died in 1988. A pump was restarted while its safety valve was off for maintenance, the opening closed only by a loose blind flange, a flat cover plate; the permit for that work was not passed on at shift change.',
+          ],
+          why: ['Information gets lost the moment one person leaves and the next does not yet know everything. A permit that is not handed over in person leaves an open hazard that the new crew cannot see.'],
+          simpler: ['Think of a relay race. The baton is placed in the next runner’s hand and not thrown on the ground. If it falls in between, nobody knows who is running the race. A permit should be handed over the same way.'],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'watch',
+          title: 'Beside the LMRA, fire watch, coordination',
+          teach: [
+            'A permit doesn’t replace the LMRA: the permit sets the plan, the LMRA checks it on the spot.\n\nAfter hot work, a fire watch, a person who only watches for fire, stays during the job and for a set time after it, because sparks can smoulder unseen and flare up later. The site rule sets how long.\n\nJobs in the same area need coordination. Two permits that each make sense can together create a hazard, like welding next to a tank someone else is opening.',
+          ],
+          why: ['A permit is a plan on paper, the LMRA is the last check on the spot. Sparks can smoulder unseen, and two permits that are each fine can together create a hazard.'],
+          simpler: ['Think of a campfire that has been put out. The flames are gone, but the glow can still sit under the ash. So somebody keeps watching and water goes over it. After hot work, somebody should keep watching for a while too.'],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'floor',
+          title: 'Where it goes wrong in practice',
+          teach: [
+            'What you see: a permit board or screen in the control room, a short daily permit meeting, a copy of each permit at the job.\n\nTypical failures: signing without walking the area, copied text that doesn’t fit the job, and so many permits that nobody reads them. Experts argue about digital permits: faster and easier to track, but the walk-down can shrink to a click.\n\nA sharp question: “Who walked the area before signing, and which permits are open right now?”',
+          ],
+          why: ['A signature without a walk-round is a promise without proof. The system fails where signing becomes easier than looking, for example with copied text or a click.'],
+          simpler: ['Think of buying a house when you have only seen photos. The deed is signed, but nobody looked at the roof. A permit signed without a walk-round gives the same false comfort.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'example',
+          title: 'Welding above a power pack',
+          example: {
+            kind: 'faded',
+            text: 'Hot work at a parts manufacturer: welding a bracket to a steel platform above a hydraulic power unit, the pump and oil tank that drive the presses. The issuer from production and the welding crew leader walk the area together.\n\nThe permit lists: flammable material removed or covered within the distance in the site rule; the hydraulic unit covered with a fire blanket; an extinguisher at hand; a fire watch during the work; valid today from 08:00 to 16:00. Both sign. At 14:30 the welding is done and the crew leader wants to hand the permit back.',
+            ask: 'What still has to happen before the issuer closes the permit and the isolations on the hydraulic unit come off?',
+            reveal: 'The fire watch stays for the set time after the welding stops, because smouldering material can flare up later. The crew leader hands the permit back in person; the issuer walks the area and checks it, including under the platform and around the hydraulic unit. Only then does the issuer close the permit, and only after that are the isolations removed and the unit restarted. If the job ran past 16:00 or into the next shift, the permit would be extended or handed over in person, not just left open.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Hot work at a parts manufacturer: welding a bracket to a steel platform above a hydraulic power unit, the pump and oil tank that drive the presses. The issuer from production and the welding crew leader walk the area together.\n\nThe permit lists: flammable material removed or covered within the distance in the site rule; the hydraulic unit covered with a fire blanket; an extinguisher at hand; a fire watch during the work; valid today from 08:00 to 16:00. Both sign. At 14:30 the welding is done and the crew leader wants to hand the permit back.',
-        ask: 'What still has to happen before the issuer closes the permit and the isolations on the hydraulic unit come off?',
-        reveal: 'The fire watch stays for the set time after the welding stops, because smouldering material can flare up later. The crew leader hands the permit back in person; the issuer walks the area and checks it, including under the platform and around the hydraulic unit. Only then does the issuer close the permit, and only after that are the isolations removed and the unit restarted. If the job ran past 16:00 or into the next shift, the permit would be extended or handed over in person, not just left open.',
-      },
       said: 'What engineers say: “Is the permit signed, and who’s the issuer if something changes?”',
       recall: [
         {
@@ -816,25 +1048,70 @@ export default {
           answer: 'A gas measurement',
           why: 'A confined space can hold too little oxygen, flammable gas or toxic gas, none of which you can reliably see or smell.',
         },
+        {
+          q: 'At 7.55 am an issuer signs the welding permit without walking the area: “it is the same job as yesterday”. What is the problem?',
+          options: ['The issuer must have the permit signed by the safety officer', 'A permit is valid for at most a day', 'A permit that was right yesterday may not be right today, and the issuer has not seen the area', 'The holder should have written out the permit'],
+          answer: 'A permit that was right yesterday may not be right today, and the issuer has not seen the area',
+          why: 'What was safe yesterday can be different today because of other jobs or materials. The walk-round is what gives the signature its value.',
+        },
+        {
+          q: 'Two jobs each have a valid permit: welding in the hall and opening a solvent line in the same hall. What is the risk?',
+          options: ['Nothing, because both permits are fine on their own', 'The two permits must be merged on one form', 'Together they can create a hazard that neither permit mentions', 'The fire watch cannot cover both jobs at once'],
+          answer: 'Together they can create a hazard that neither permit mentions',
+          why: 'Jobs in the same area must be coordinated. Two permits that are each right can together create a new hazard.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each role or measure to what it does.',
+          kind: 'match',
+          pairs: [
+            ['Issuer', 'Is in charge of the area and confirms it is ready'],
+            ['Holder', 'Accepts the permit and briefs the crew'],
+            ['Fire watch', 'Only watches for fire, during and after hot work'],
+            ['Gas test', 'Checks the air before anybody enters a tank'],
+          ],
+          why: 'The issuer is in charge of the place, the holder of the crew. The fire watch and the gas test catch hazards you cannot see.',
+        },
+        {
+          q: 'Put the closing of a permit in the right order.',
+          kind: 'order',
+          items: ['The work is finished', 'The holder hands the permit back in person', 'The issuer walks the area', 'The issuer closes the permit', 'Then the isolations come off'],
+          why: 'Only when the area is checked and the permit is closed do the isolations come off. That way nothing is live or under pressure while somebody is still busy.',
+        },
       ],
       situation: {
         scene: 'You’re observing a maintenance crew at a parts manufacturer. At 14:50 the crew leader says: “The permit runs out at 15:00, but we’re nearly done. We’ll just finish.”',
         ask: 'What do you say?',
         model: 'It isn’t my call to allow or stop it, but I’d ask him: “Shall we call the issuer to extend it? It’s a two-minute call.” If he goes on anyway, I’d tell his supervisor. A permit that has run out means nobody has confirmed the area is still safe, for instance whether another job has started nearby.',
-        rubric: [
-          'Doesn’t accept working on an expired permit',
-          'Suggests the quick, proper route: the issuer extends it',
-          'Explains what an expired permit no longer guarantees',
-        ],
+        rubric: ['Doesn’t accept working on an expired permit', 'Suggests the quick, proper route: the issuer extends it', 'Explains what an expired permit no longer guarantees'],
       },
       sayIt: 'Explain to a new consultant in 60 seconds what a permit to work is and where it most often goes wrong.',
       terms: [
-        { term: 'Permit to work', def: 'Written approval for non-routine, high-risk work, with hazards, isolations, tests, validity and signatures.' },
-        { term: 'Hot work', def: 'Welding, grinding or cutting: work that makes sparks or flame and can start a fire.' },
-        { term: 'Confined space', def: 'An enclosed space with a narrow way in, such as a tank, where the air can lack oxygen or hold toxic or flammable gas.' },
-        { term: 'Issuer', def: 'The person, often from operations, who controls the area, confirms it is ready and closes the permit.' },
-        { term: 'Holder', def: 'The person, usually the crew leader, who accepts the permit, briefs the crew and hands it back when done.' },
-        { term: 'Fire watch', def: 'A person who watches for fire during hot work and for a set time after it.' },
+        {
+          term: 'Permit to work',
+          def: 'Written approval for non-routine, high-risk work, with hazards, isolations, tests, validity and signatures.',
+        },
+        {
+          term: 'Hot work',
+          def: 'Welding, grinding or cutting: work that makes sparks or flame and can start a fire.',
+        },
+        {
+          term: 'Confined space',
+          def: 'An enclosed space with a narrow way in, such as a tank, where the air can lack oxygen or hold toxic or flammable gas.',
+        },
+        {
+          term: 'Issuer',
+          def: 'The person, often from operations, who controls the area, confirms it is ready and closes the permit.',
+        },
+        {
+          term: 'Holder',
+          def: 'The person, usually the crew leader, who accepts the permit, briefs the crew and hands it back when done.',
+        },
+        {
+          term: 'Fire watch',
+          def: 'A person who watches for fire during hot work and for a set time after it.',
+        },
       ],
     },
     {
@@ -849,19 +1126,66 @@ export default {
           why: 'A suit protects the person but leaves the energy as it is. Shorter arcing time means less energy released.',
         },
       ],
-      teach: [
-        'An arc flash, met in the lesson on electrical roles, releases heat, light, pressure and molten metal in a fraction of a second. Its danger is measured as incident energy: the heat that reaches a person at a given working distance, in calories per square centimetre (cal/cm²).\n\nAbout 1.2 cal/cm² on bare skin is enough for the onset of a second-degree burn. Arc flash studies often follow the American IEEE 1584 and NFPA 70E; in the Netherlands they sit inside the NEN 3140 or NEN 3840 risk assessment.',
-        'Two things drive incident energy: the fault current that feeds the arc, and how long it lasts until the protection clears it. In the IEEE 1584 model the energy grows roughly in proportion to the arcing time: halve the clearing time and you roughly halve the energy.\n\nThat is why faster protection works so well: an arc-flash relay that sees the light, or a maintenance setting that makes the protection faster while people work. The arc flash boundary is the distance at which the energy drops to 1.2 cal/cm².',
-        'Arc-rated clothing carries a rating in cal/cm², from fabric tests. It must be at least the calculated incident energy for the task; ordinary cotton or polyester can ignite or melt and make burns worse. Face shields and gloves are rated too.\n\nBut clothing is PPE, the bottom of the hierarchy. Above it: work dead under the five safety rules (see Switchgear and protection), switch remotely from outside the room, and use switchgear built to contain an internal arc.',
-        'NEN-EN 50110 draws zones around live parts. The live working zone is so close that you could touch the live part; entering it counts as live working, done only by specially trained crews with special tools and procedures. Around it lies the vicinity zone: work there needs measures such as screens, distance and supervision by a skilled person. The distances depend on the voltage and are given in the standard.\n\nDutch grid operators add sector rules on top: the BEI, the sector’s rules for operating electrical installations.',
-        'At a grid operator you see labels with the incident energy on switchgear, remote control panels outside the switch room, and crews standing to the side of the door when they operate. Typical failures: a study not redone after protection settings changed, clothing rated below the label, a maintenance setting never switched on. Experts argue how far to trust the calculations: the models carry real uncertainty.\n\nA sharp question: “When were these labels last recalculated, and what changed in the protection since?”',
+      parts: [
+        {
+          id: 'energy',
+          title: 'Incident energy and arc duration',
+          teach: [
+            'An arc flash is current jumping through the air. In a fraction of a second it releases heat, light, pressure and molten metal. Its danger is measured as incident energy: the heat that reaches a person at a given working distance, in calories per square centimetre (cal/cm²).\n\nAbout 1.2 cal/cm² on bare skin is the usual threshold for the onset of a second-degree burn. Arc flash studies often follow the American IEEE 1584 and NFPA 70E, as part of the risk assessment.',
+            'Two things drive incident energy: the fault current that feeds the arc, and how long it lasts until the protection clears it. In the IEEE 1584 model the energy grows roughly in proportion to the arcing time: halve the clearing time and you roughly halve the energy.\n\nThat is why faster protection works so well: an arc-flash relay that sees the light, or a maintenance setting that makes the protection faster while people work. The arc flash boundary is the distance at which the energy drops to 1.2 cal/cm².',
+          ],
+          why: [
+            'An arc flash sends a lot of energy into the room as heat in a fraction of a second. How much a person receives depends on distance, which is why the hazard is measured at working distance.',
+            'The arc gives off heat as long as current flows through the air. The faster the protection trips, the less energy is released.',
+          ],
+          simpler: [
+            'Think of a stove that you sit near or further from. Sit close and you feel the heat on your skin and can get burned. Further away you hardly notice. That is why for an arc flash the heat is measured at the place where the worker stands.',
+            'Think of sunburn. The longer you lie in the sun, the more radiation you receive. A parasol or going indoors quickly lowers the dose. Fast protection works that way with an arc flash.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'clothing',
+          title: 'Clothing is the last line',
+          teach: [
+            'Arc-rated clothing carries a rating in cal/cm², from fabric tests. It must be at least the calculated incident energy for the task; ordinary cotton or polyester can ignite or melt and make burns worse. Face shields and gloves are rated too.\n\nBut clothing is PPE, the bottom of the hierarchy. Above it: work dead under the five safety rules (isolate, lock out, test dead, earth, shield), switch remotely from outside the room, and use switchgear built to contain an internal arc.',
+          ],
+          why: ['Clothing absorbs energy at the person, but the arc stays just as violent. Measures that remove the hazard or prevent the arc work for everybody, also for people who wear no suit.'],
+          simpler: ['Think of a helmet below a rock face where small stones break off. The helmet catches a stone, but the rockfall goes on. Better is to secure the face with a net. The helmet is what is left when that is not possible.'],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'zones',
+          title: 'Zones around live parts',
+          teach: [
+            'NEN-EN 50110 draws zones around live parts. The live working zone is so close that you could touch the live part; entering it counts as live working, done only by specially trained crews with special tools and procedures. Around it lies the vicinity zone: work there needs measures such as screens, distance and supervision by a skilled person. The distances depend on the voltage and are given in the standard.\n\nDutch grid operators add sector rules on top: the BEI, the sector’s rules for operating electrical installations.',
+          ],
+          why: ['The closer you get to a live part, the greater the chance that you touch it or that an arc forms. That is why there are zones with their own rules, and only trained people may enter the innermost one.'],
+          simpler: ['Think of the fence around a field with a bull. Up to the fence anybody may come. Behind the fence only the farmer may go, and near the fence you keep your distance and somebody keeps watch. That is how the zones around live parts are meant.'],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'labels',
+          title: 'Labels in practice',
+          teach: [
+            'At a grid operator you see labels with the incident energy on switchgear, remote control panels outside the switch room, and crews standing to the side of the door when they operate. Typical failures: a study not redone after protection settings changed, clothing rated below the label, a maintenance setting never switched on. Experts argue how far to trust the calculations: the models carry real uncertainty.\n\nA sharp question: “When were these labels last recalculated, and what changed in the protection since?”',
+          ],
+          why: ['An arc flash study belongs to the installation as it was at the time of the calculation. If the protection changes, the label no longer holds and a new calculation is needed.'],
+          simpler: ['Think of a luggage tag with the weight of your suitcase. If something has been added since, the tag no longer holds. An arc flash label is only as reliable as the calculation behind it, and that must be redone after every change.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'example',
+          title: 'A maintenance setting',
+          example: {
+            kind: 'faded',
+            text: 'A grid operator plans work in an older 10 kV switch room. The arc flash study gives 16 cal/cm² at the working distance with the normal protection, which clears a fault after 0.8 s. The crews have arc-rated suits of 12 cal/cm². An engineer proposes a maintenance setting that clears in 0.2 s while people are in the room.',
+            ask: 'Roughly what incident energy is left with the maintenance setting, is the suit then enough, and what would you still try first?',
+            reveal: 'Energy scales roughly with arcing time: 16 × 0.2 ÷ 0.8 = 4 cal/cm², well below the 12 cal/cm² of the suits, though a real study should recalculate it. Still, the suit is the last line. First choices: switch remotely from outside the room, or take the section dead under the five safety rules where the job allows. And the maintenance setting needs a procedure, so it is switched on before the work and back to normal afterwards.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A grid operator plans work in an older 10 kV switch room. The arc flash study gives 16 cal/cm² at the working distance with the normal protection, which clears a fault after 0.8 s. The crews have arc-rated suits of 12 cal/cm². An engineer proposes a maintenance setting that clears in 0.2 s while people are in the room.',
-        ask: 'Roughly what incident energy is left with the maintenance setting, is the suit then enough, and what would you still try first?',
-        reveal: 'Energy scales roughly with arcing time: 16 × 0.2 ÷ 0.8 = 4 cal/cm², well below the 12 cal/cm² of the suits, though a real study should recalculate it. Still, the suit is the last line. First choices: switch remotely from outside the room, or take the section dead under the five safety rules where the job allows. And the maintenance setting needs a procedure, so it is switched on before the work and back to normal afterwards.',
-      },
       said: 'What engineers say: “What’s the incident energy on this panel, and can we switch it from outside?”',
       recall: [
         {
@@ -871,12 +1195,10 @@ export default {
           why: 'Inside that distance an unprotected person could get a second-degree burn from an arc flash.',
         },
         {
-          q: 'A study gives 20 cal/cm² at the working distance with protection that clears a fault in 0.5 s. A maintenance setting clears in 0.1 s. Assuming the energy scales with arcing time, what incident energy remains, in cal/cm²?',
-          number: 4,
-          tolerance: 0.2,
-          unit: 'cal/cm²',
-          hint: 'Scale the energy by the ratio of the new clearing time to the old one.',
-          why: '20 × 0.1 ÷ 0.5 = 4 cal/cm². The proportional rule approximates IEEE 1584; a real study recalculates.',
+          q: 'A crew considers a maintenance setting that clears a fault in a quarter of the time. If the energy scales roughly with arcing time, what happens to the incident energy?',
+          options: ['It becomes roughly a quarter of what it was', 'It stays the same, because the current stays the same', 'It becomes roughly four times as large', 'It disappears, because the arcing time is shorter'],
+          answer: 'It becomes roughly a quarter of what it was',
+          why: 'The energy grows roughly in proportion to arcing time, so a quarter of the time gives roughly a quarter of the energy. A real study checks it.',
         },
         {
           q: 'What may a crew without live-working training do in the live working zone?',
@@ -890,24 +1212,67 @@ export default {
           answer: 'PPE, the last line of defence',
           why: 'It protects one person and only if worn and rated right. Working dead or switching remotely comes first.',
         },
+        {
+          q: 'The label on a switchgear panel shows an incident energy that was calculated last year. Since then the protection has been set differently. What is needed?',
+          options: ['Nothing: a label is meant to last for years', 'The label is meant for visitors, not for the crew', 'A recalculation, because the label may no longer be right', 'Wear the suit with the highest rating and carry on'],
+          answer: 'A recalculation, because the label may no longer be right',
+          why: 'The arcing time depends on the protection. If that changes, the incident energy changes and the study must be redone.',
+        },
+        {
+          q: 'A crew has to work in the vicinity zone of a live part. Which measures go with that?',
+          options: ['Just work, as long as you touch nothing', 'Shielding, keeping distance and supervision by a skilled person', 'Wear arc-rated clothing and then just start', 'Put up a sign marking the zone'],
+          answer: 'Shielding, keeping distance and supervision by a skilled person',
+          why: 'In the vicinity zone, work needs shielding, distance and supervision. Clothing or a sign alone does not protect against contact or an arc.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Incident energy', 'The heat that reaches a person at working distance'],
+            ['Arc flash boundary', 'The distance at which the energy has dropped to 1.2 cal/cm²'],
+            ['Live working zone', 'Only specially trained crews work here'],
+            ['Vicinity zone', 'Work with shielding, distance and supervision'],
+          ],
+          why: 'The energy measures the hazard, the arc flash boundary says how far it reaches. The zones regulate who may work where and under what conditions.',
+        },
+        {
+          q: 'Which of these measures rank above arc-rated clothing in the hierarchy of controls?',
+          kind: 'all',
+          options: ['A face shield with a higher rating', 'Working dead under the five safety rules', 'Switching remotely from outside the room', 'Gloves with a higher rating', 'Switchgear that contains an internal arc'],
+          answers: ['Working dead under the five safety rules', 'Switching remotely from outside the room', 'Switchgear that contains an internal arc'],
+          why: 'Those measures remove the hazard or keep people away. A shield or gloves belong with the clothing, so at the bottom.',
+        },
       ],
       situation: {
         scene: 'At a grid operator you are asked to cut the length of planned outages for customers. One idea from a team leader: do more switching and small jobs in the MV rooms without taking the section dead, “with our suits on”. The suits are rated 8 cal/cm²; some panels are labelled 25.',
         ask: 'How do you respond?',
         model: 'I’d say the idea can’t go ahead as it stands: on the panels labelled 25 the suits don’t cover the energy, and clothing is the last line anyway. I’d ask the asset and safety engineers what lowers the energy or keeps people away: remote switching, maintenance settings, arc-resistant switchgear. Then we look at which jobs could shorten outages safely, and count the gain only for those.',
-        rubric: [
-          'Points out the mismatch between suit rating and label',
-          'Treats clothing as the last line, not the plan',
-          'Looks for engineering options with the right specialists',
-        ],
+        rubric: ['Points out the mismatch between suit rating and label', 'Treats clothing as the last line, not the plan', 'Looks for engineering options with the right specialists'],
       },
       sayIt: 'Explain to a project manager in 60 seconds what incident energy is and why faster protection beats a thicker suit.',
       terms: [
-        { term: 'Incident energy', def: 'The heat an arc flash delivers at a given working distance, in cal/cm².' },
-        { term: 'Arc flash boundary', def: 'The distance from a possible arc at which the incident energy drops to about 1.2 cal/cm².' },
-        { term: 'Arc-rated clothing', def: 'Clothing tested and rated in cal/cm² against arc flash; PPE, the last line of defence.' },
-        { term: 'Live working', def: 'Work in the live working zone, touching or able to touch live parts; only for specially trained crews with special tools and procedures.' },
-        { term: 'Vicinity zone', def: 'The zone around the live working zone where work needs measures such as screens, distance or supervision.' },
+        {
+          term: 'Incident energy',
+          def: 'The heat an arc flash delivers at a given working distance, in cal/cm².',
+        },
+        {
+          term: 'Arc flash boundary',
+          def: 'The distance from a possible arc at which the incident energy drops to about 1.2 cal/cm².',
+        },
+        {
+          term: 'Arc-rated clothing',
+          def: 'Clothing tested and rated in cal/cm² against arc flash; PPE, the last line of defence.',
+        },
+        {
+          term: 'Live working',
+          def: 'Work in the live working zone, touching or able to touch live parts; only for specially trained crews with special tools and procedures.',
+        },
+        {
+          term: 'Vicinity zone',
+          def: 'The zone around the live working zone where work needs measures such as screens, distance or supervision.',
+        },
       ],
     },
     {

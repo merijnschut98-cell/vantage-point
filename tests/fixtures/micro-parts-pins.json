@@ -3653,6 +3653,34 @@
       "temporary",
       "people",
       "example"
+    ],
+    "eng.safety.loto": [
+      "stop",
+      "sources",
+      "steps",
+      "owner",
+      "example"
+    ],
+    "eng.safety.nen3140": [
+      "norms",
+      "roles",
+      "appointment",
+      "layperson",
+      "example"
+    ],
+    "eng.safety.permit": [
+      "what",
+      "handover",
+      "watch",
+      "floor",
+      "example"
+    ],
+    "eng.safety.arcflash": [
+      "energy",
+      "clothing",
+      "zones",
+      "labels",
+      "example"
     ]
   }
 }

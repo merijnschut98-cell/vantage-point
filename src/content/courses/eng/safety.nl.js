@@ -637,17 +637,64 @@ export default {
           why: 'Een noodstop kan door iemand anders worden teruggezet of falen, en hij haalt opgeslagen energie zoals luchtdruk of een opgeheven last er niet af.',
         },
       ],
-      teach: [
-        'Veel ernstige ongevallen bij onderhoud gebeuren doordat een machine onverwacht start, of opgeslagen energie vrijkomt, terwijl iemand er met zijn handen in zit. Vergrendelen en labelen, ook wel LOTO (lockout-tagout), voorkomt dat: je sluit elke energiebron af, hangt er je eigen hangslot op en een label met je naam.\n\nStoppen is iets anders dan scheiden. Een stopknop, een noodstop of de PLC (de computer die de machine bestuurt) kan worden teruggezet, overbrugd of falen. De Europese norm hiervoor is NEN-EN-ISO 14118.',
-        'Denk aan alle energie, niet alleen elektriciteit: elektrisch, pneumatisch (perslucht), hydraulisch (olie onder druk), mechanisch (veren, vliegwielen, lasten die kunnen vallen), thermisch (warmte), chemisch, en druk in leidingen. Eén machine heeft er vaak drie of vier.\n\nElke bron heeft een scheidingspunt (isolation point): de schakelaar of afsluiter waar je hem afsluit en een slot op kunt hangen. Een goed bedrijf heeft per machine een LOTO-procedure, vaak één blad met een foto van elk scheidingspunt.',
-        'De volgorde: laat de betrokkenen weten wat je gaat doen; stop de machine normaal; scheid elke bron op zijn scheidingspunt; vergrendel, iedereen met zijn eigen slot en label. Met veel mensen gaan de sleutels in een groepsslotkast en hangt elke werker een persoonlijk slot op de kast.\n\nOntlaad of blokkeer dan de opgeslagen energie: lucht- en oliedruk aflaten, opgeheven delen ondersteunen. Controleer daarna of alles energieloos is: proberen te starten, meten, manometers aflezen. Pas dan begin je.',
-        'Alleen wie een slot heeft gehangen, haalt het eraf. Voor het opnieuw starten: gereedschap eruit, afschermingen terug, iedereen vrij.\n\nIs iemand naar huis met zijn slot er nog op, dan gaat dat slot er alleen af volgens een strenge, schriftelijke procedure: die persoon proberen te bereiken, controleren dat de machine veilig is, en een leidinggevende laten beslissen. Nooit zomaar doorknippen.\n\nVoor werk aan elektrische installaties zelf gelden daarnaast de vijf veiligheidsregels uit NEN 3140 en NEN-EN 50110.',
-        'Wat vaak misgaat: een verkeerd gelabelde schakelaar, zodat de verkeerde machine wordt gescheiden; een tweede bron die niemand had genoteerd, zoals een luchtketel; een frequentieregelaar (de toerenregeling van de motor) die na het uitschakelen nog minutenlang gevaarlijke spanning houdt; een label zonder slot.\n\nDeskundigen discussiëren over korte klussen zoals opstoppingen weghalen. Sommige bedrijven staan een ontworpen veilige methode toe in plaats van volledig vergrendelen, maar alleen als de risicobeoordeling laat zien dat die even goed beschermt. Een noodstop alleen telt nooit. Vraag: “Mag ik de LOTO-procedure van deze machine zien?”',
+      parts: [
+        {
+          id: 'stop',
+          title: 'Stoppen is geen scheiden',
+          teach: [
+            'Veel ernstige ongevallen bij onderhoud gebeuren doordat een machine onverwacht start, of opgeslagen energie vrijkomt, terwijl iemand er met zijn handen in zit. Vergrendelen en labelen, ook wel LOTO (lockout-tagout), voorkomt dat: je sluit elke energiebron af, hangt er je eigen hangslot op en een label met je naam.\n\nStoppen is iets anders dan scheiden. Een stopknop, een noodstop of de PLC (de computer die de machine bestuurt) kan worden teruggezet, overbrugd of falen. De Europese norm hiervoor is NEN-EN-ISO 14118.',
+          ],
+          why: ['Een stopknop is gemaakt om te bedienen, niet om te beveiligen: een ander kan hem terugzetten, overbruggen of hij kan falen. Pas een eigen fysiek slot houdt de energie echt buiten bereik.'],
+          simpler: ['Denk aan de deur van een toilet. Een bezet-bordje kan iemand wegdraaien. Wil je zeker weten dat niemand binnenkomt, dan zet je zelf de grendel erop en neem je de sleutel mee. Alleen een slot dat jij beheert, geeft die zekerheid.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'sources',
+          title: 'Alle energiebronnen',
+          teach: [
+            'Denk aan alle energie, niet alleen elektriciteit: elektrisch, pneumatisch (perslucht), hydraulisch (olie onder druk), mechanisch (veren, vliegwielen, lasten die kunnen vallen), thermisch (warmte), chemisch, en druk in leidingen. Eén machine heeft er vaak drie of vier.\n\nElke bron heeft een scheidingspunt (isolation point): de schakelaar of afsluiter waar je hem afsluit en een slot op kunt hangen. Een goed bedrijf heeft per machine een LOTO-procedure, vaak één blad met een foto van elk scheidingspunt.',
+          ],
+          why: ['Een machine kan op meer kanalen tegelijk in beweging komen: stroom, lucht, olie, een veer, een zwaar gewicht. Zolang een bron aanstaat of vol zit, kan de machine bewegen.'],
+          simpler: ['Denk aan een bad dat leegloopt. Je sluit de kraan, maar het water in de boiler en in de leidingen blijft hangen en kan nog uit de douche komen. Alle bronnen, ook wat is opgespaard, moet je kennen.'],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'steps',
+          title: 'De volgorde van vergrendelen',
+          teach: [
+            'De volgorde: laat de betrokkenen weten wat je gaat doen; stop de machine normaal; scheid elke bron op zijn scheidingspunt; vergrendel, iedereen met zijn eigen slot en label. Met veel mensen gaan de sleutels in een groepsslotkast en hangt elke werker een persoonlijk slot op de kast.\n\nOntlaad of blokkeer dan de opgeslagen energie: lucht- en oliedruk aflaten, opgeheven delen ondersteunen. Controleer daarna of alles energieloos is: proberen te starten, meten, manometers aflezen. Pas dan begin je.',
+          ],
+          why: ['De volgorde zorgt dat niets kan starten terwijl je werkt. Eerst scheiden en vergrendelen, dan de opgeslagen energie weghalen, en dan met een meting bewijzen dat alles echt dood is.'],
+          simpler: ['Denk aan een lamp vervangen in de huiskamer. Je zegt het aan het huishouden, zet de groep in de meterkast uit en houdt de sleutel van de kast zelf in je zak. Je test de schakelaar. Blijft het licht uit, dan pak je de fitting.'],
+          ask: ['r2', 'r3', 'c0'],
+        },
+        {
+          id: 'owner',
+          title: 'Slot en valkuilen in de praktijk',
+          teach: [
+            'Alleen wie een slot heeft gehangen, haalt het eraf. Voor het opnieuw starten: gereedschap eruit, afschermingen terug, iedereen vrij.\n\nIs iemand naar huis met zijn slot er nog op, dan gaat dat slot er alleen af volgens een strenge, schriftelijke procedure: die persoon proberen te bereiken, controleren dat de machine veilig is, en een leidinggevende laten beslissen. Nooit zomaar doorknippen.\n\nVoor werk aan elektrische installaties zelf gelden daarnaast de vijf veiligheidsregels uit NEN 3140 en NEN-EN 50110.',
+            'Wat vaak misgaat: een verkeerd gelabelde schakelaar, zodat de verkeerde machine wordt gescheiden; een tweede bron die niemand had genoteerd, zoals een luchtketel; een frequentieregelaar (de toerenregeling van de motor) die na het uitschakelen nog minutenlang gevaarlijke spanning houdt; een label zonder slot.\n\nDeskundigen discussiëren over korte klussen zoals opstoppingen weghalen. Sommige bedrijven staan een ontworpen veilige methode toe in plaats van volledig vergrendelen, maar alleen als de risicobeoordeling laat zien dat die even goed beschermt. Een noodstop alleen telt nooit. Vraag: “Mag ik de LOTO-procedure van deze machine zien?”',
+          ],
+          why: [
+            'Het slot is een persoonlijke zekerheid: alleen jij weet dat je klaar bent en veilig staat. Mag een ander het eraf halen, dan kan de machine starten terwijl jij er nog in zit.',
+            'Fouten bij vergrendelen zitten meestal in de voorbereiding: een verkeerde schakelaar, een vergeten bron, restspanning. Daarom controleer je zelf of de machine energieloos is, in plaats van op het label te vertrouwen.',
+          ],
+          simpler: [
+            'Denk aan een kluisje in het zwembad met jouw eigen sleutel. Omdat alleen jij die sleutel hebt, weet je zeker dat niemand erbij kan terwijl jij zwemt. Kon iedereen het kluisje openen, dan had het slot geen waarde.',
+            'Denk aan een stekkerdoos met losse labels. Staat er koffiezetter op en zit de verwarming er toch aan, dan klopt het label niet. Je probeert dus zelf of het apparaat echt uit is voordat je eraan gaat schroeven.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'example',
+          title: 'Een matrijswissel op een pers',
+          example: {
+            kind: 'worked',
+            text: 'Een matrijswissel op een hydraulische pers bij een onderdelenfabrikant: het gereedschap dat de delen vormt wordt gewisseld. De monteur laat het de operators weten en stopt de pers met de stoter, het zware deel dat naar beneden komt, bovenin.\n\nHij zet de hoofdschakelaar uit en draait de persluchtkraan dicht, en hangt op allebei zijn eigen slot en label. Hij zet een mechanisch veiligheidsblok onder de opgeheven stoter, zodat die niet kan zakken, en laat pas daarna de hydraulische accumulator, een vat dat olie onder druk opslaat, leeglopen tot de manometer 0 bar aangeeft.\n\nHij drukt op de startknop: er gebeurt niks. Hij zet de bediening terug op uit. Pas dan grijpt hij naar binnen. Na afloop: gereedschap eruit, afschermingen dicht, iedereen vrij, en hij haalt zijn eigen sloten eraf.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een matrijswissel op een hydraulische pers bij een onderdelenfabrikant: het gereedschap dat de delen vormt wordt gewisseld. De monteur laat het de operators weten en stopt de pers met de stoter, het zware deel dat naar beneden komt, bovenin.\n\nHij zet de hoofdschakelaar uit en draait de persluchtkraan dicht, en hangt op allebei zijn eigen slot en label. Hij zet een mechanisch veiligheidsblok onder de opgeheven stoter, zodat die niet kan zakken, en laat pas daarna de hydraulische accumulator, een vat dat olie onder druk opslaat, leeglopen tot de manometer 0 bar aangeeft.\n\nHij drukt op de startknop: er gebeurt niks. Hij zet de bediening terug op uit. Pas dan grijpt hij naar binnen. Na afloop: gereedschap eruit, afschermingen dicht, iedereen vrij, en hij haalt zijn eigen sloten eraf.',
-      },
       said: 'Wat engineers zeggen: “Noodstop is geen vergrendeling. Slot erop, druk eraf, proberen te starten, dan pas erin.”',
       recall: [
         {
@@ -674,25 +721,75 @@ export default {
           answer: 'Elk van de vier, met een eigen slot',
           why: 'Dan kan de lijn pas weer aan als de laatste zijn eigen slot eraf heeft gehaald.',
         },
+        {
+          q: 'Een monteur is om 14.00 uur naar huis gegaan, met zijn slot nog op de machine. De ploeg wil weer draaien. Wat is de juiste route?',
+          options: [
+            'Het slot doorknippen, want de leidinggevende is verantwoordelijk',
+            'Een collega hangt een eigen slot over het slot heen',
+            'De schriftelijke procedure: de monteur proberen te bereiken, de machine controleren, de leidinggevende beslist',
+            'De machine weer aanzetten zodra de reservesleutel is gevonden',
+          ],
+          answer: 'De schriftelijke procedure: de monteur proberen te bereiken, de machine controleren, de leidinggevende beslist',
+          why: 'Alleen de eigenaar haalt een slot eraf. Is die weg, dan volgt een strenge procedure: bereiken, controleren dat de machine veilig is en een leidinggevende laten beslissen.',
+        },
+        {
+          q: 'Een monteur vergrendelt de hoofdschakelaar van een extruder met zijn eigen slot, maar laat de persluchtkraan open: “die heeft niks met de motor te maken”. Wat klopt hier niet?',
+          options: ['Perslucht is een aparte energiebron die ook gescheiden en vergrendeld moet worden', 'Een slot op de hoofdschakelaar volstaat zodra de motor stilstaat', 'De persluchtkraan hoort pas na afloop dicht', 'Perslucht is ongevaarlijk zolang de motor uit is'],
+          answer: 'Perslucht is een aparte energiebron die ook gescheiden en vergrendeld moet worden',
+          why: 'Een luchtcilinder kan bewegen terwijl de motor stil is. Elke bron heeft een eigen scheidingspunt, en je vergrendelt ze allemaal.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen van vergrendelen in de juiste volgorde.',
+          kind: 'order',
+          items: ['Stop de machine normaal', 'Scheid elke bron op zijn scheidingspunt', 'Vergrendel met je eigen slot en label', 'Ontlaad of blokkeer de opgeslagen energie', 'Controleer dat alles energieloos is'],
+          why: 'Eerst normaal stoppen, dan scheiden en vergrendelen, daarna de opgeslagen energie weghalen en pas dan met een meting bewijzen dat het energieloos is.',
+        },
+        {
+          q: 'Koppel elke energiebron aan een voorbeeld.',
+          kind: 'match',
+          pairs: [
+            ['Pneumatisch', 'Perslucht in een luchtketel'],
+            ['Hydraulisch', 'Olie onder druk in een vat'],
+            ['Mechanisch', 'Een gespannen veer of een opgeheven last'],
+            ['Elektrisch', 'Een kabel naar de hoofdschakelaar'],
+          ],
+          why: 'Elke bron heeft een eigen vorm van opgeslagen of toegevoerde energie, en dus een eigen scheidingspunt of blokkade.',
+        },
       ],
       situation: {
         scene: 'Tijdens een gemba walk (een rondgang over de vloer om het werk te zien waar het gebeurt) bij een levensmiddelenbedrijf zie je een monteur de noodstop van een transportband indrukken en naar binnen grijpen om een vastgelopen product eruit te trekken. “Is maar een seconde,” zegt hij. Deze opstopping gebeurt een paar keer per dienst.',
         ask: 'Wat doe je als consultant?',
         model: 'Ik zou meteen, rustig, iets zeggen: “Wacht even, kunnen we heel even stoppen?” Zelf zou ik nergens aankomen. Achteraf zou ik het bij zijn leidinggevende neerleggen als observatie, niet als klacht. De echte vraag is waarom de band zo vaak vastloopt en waarom vergrendelen te traag voelt, dus zoeken we een oplossing bij de bron, zoals een geleiderail of een ontworpen, veilige manier om opstoppingen weg te halen.',
-        rubric: [
-          'Zegt meteen iets zonder zelf iets aan te raken',
-          'Legt het bij de leidinggevende neer als observatie, niet als schuld',
-          'Zoekt waarom de opstopping en de shortcut ontstaan',
-        ],
+        rubric: ['Zegt meteen iets zonder zelf iets aan te raken', 'Legt het bij de leidinggevende neer als observatie, niet als schuld', 'Zoekt waarom de opstopping en de shortcut ontstaan'],
       },
       sayIt: 'Leg een nieuwe consultant in 60 seconden uit waarom een noodstop geen vergrendeling is.',
       terms: [
-        { term: 'Vergrendelen en labelen', def: 'LOTO: elke energiebron afsluiten en vastzetten met een slot en een label met je naam, zodat een machine niet kan starten.' },
-        { term: 'Noodstop', def: 'De rode knop op een gele achtergrond die een machine stopt en ingedrukt blijft tot hij bewust gereset wordt.' },
-        { term: 'Scheidingspunt', def: 'De schakelaar of afsluiter waar een energiebron wordt afgesloten en vergrendeld.' },
-        { term: 'Opgeslagen energie', def: 'Energie die na het scheiden achterblijft, zoals druk, veren, geladen elektronica of een opgeheven last.' },
-        { term: 'Energieloos', def: 'De bewezen toestand voordat het werk begint: een startpoging doet niks, metingen en manometers staan op nul.' },
-        { term: 'Groepsslotkast', def: 'Een kast met de sleutels van de scheidingssloten, waar elke werker een persoonlijk slot op hangt.' },
+        {
+          term: 'Vergrendelen en labelen',
+          def: 'LOTO: elke energiebron afsluiten en vastzetten met een slot en een label met je naam, zodat een machine niet kan starten.',
+        },
+        {
+          term: 'Noodstop',
+          def: 'De rode knop op een gele achtergrond die een machine stopt en ingedrukt blijft tot hij bewust gereset wordt.',
+        },
+        {
+          term: 'Scheidingspunt',
+          def: 'De schakelaar of afsluiter waar een energiebron wordt afgesloten en vergrendeld.',
+        },
+        {
+          term: 'Opgeslagen energie',
+          def: 'Energie die na het scheiden achterblijft, zoals druk, veren, geladen elektronica of een opgeheven last.',
+        },
+        {
+          term: 'Energieloos',
+          def: 'De bewezen toestand voordat het werk begint: een startpoging doet niks, metingen en manometers staan op nul.',
+        },
+        {
+          term: 'Groepsslotkast',
+          def: 'Een kast met de sleutels van de scheidingssloten, waar elke werker een persoonlijk slot op hangt.',
+        },
       ],
     },
     {
@@ -707,17 +804,66 @@ export default {
           why: 'Handschoenen of een uitgeschakelde hoofdschakelaar maken je niet vakbekwaam of aangewezen. Jouw werk is kijken en vragen, niet aanraken.',
         },
       ],
-      teach: [
-        'Je ziet, hoort en ruikt niet of een geleider onder spanning staat. NEN 3140 is de Nederlandse norm voor veilige bedrijfsvoering van en werken aan laagspanningsinstallaties: tot 1.000 V wisselspanning (zoals uit het stopcontact) of 1.500 V gelijkspanning. NEN 3840 doet hetzelfde daarboven, voor hoogspanning.\n\nBeide bouwen op de Europese NEN-EN 50110. De wettelijke plicht komt uit het Arbobesluit; deze normen volgen is de geaccepteerde manier om daaraan te voldoen.',
-        'De rollen. De installatieverantwoordelijke (IV) is verantwoordelijk voor de veilige bedrijfsvoering van de installatie en geeft toestemming voordat er gewerkt wordt. De werkverantwoordelijke (WV) leidt één bepaalde klus ter plaatse.\n\nEen vakbekwaam persoon (VP) heeft de opleiding en ervaring om de elektrische risico’s van het werk te beoordelen. Een voldoende onderricht persoon (VOP) heeft genoeg instructie gehad voor bepaalde, afgebakende taken. Alle anderen zijn leek (layperson; in EN 50110: ordinary person).',
-        'De aanwijzing (written appointment) telt. De werkgever wijst iedereen schriftelijk aan, voor een rol en een reikwijdte. Kunde alleen geeft je niet het recht om aan een installatie te werken; de schriftelijke aanwijzing wel.\n\nIn de aanwijzing staat wat iemand mag doen, en aan welke installaties. Vraag vóór elk werk in de buurt van een installatie: wie is hier de IV, en wie is de WV voor deze klus?',
-        'Als consultant ben je een leek. Je gaat alleen een schakelruimte of station in met een aangewezen persoon, je staat waar hij zegt, en je komt nergens aan: geen deuren, geen schakelaars, geen kappen, geen uitgeschakelde automaat (de schakelaar die bij een fout vanzelf afslaat) terugzetten.\n\nDat is geen bescheidenheid; zo voorkom je elektrocutie en vlambogen. Een vlamboog (arc flash) is een explosie van gloeiend hete lucht als stroom door de lucht overspringt. Je waarde zit in je vragen, niet in je handen.',
-        'In de praktijk zie je de naam van de IV op de deur, afgesloten schakelruimtes, isolerende matten en vlamboogwerende kleding.\n\nWat vaak misgaat: een aanwijzing die verlopen is of nooit bestond, een VOP die storingen zoekt waar een VP voor nodig is, en een automaat die wordt teruggezet zonder te vragen waarom hij afsloeg. Deskundigen discussiëren over hoe ver een VOP mag gaan en hoe vaak je bijschoolt; veel bedrijven herzien aanwijzingen om de paar jaar.\n\nEen scherpe vraag: “Wie is hiervoor aangewezen, en voor welke installatie?”',
+      parts: [
+        {
+          id: 'norms',
+          title: 'De normen en waarom',
+          teach: [
+            'Je ziet, hoort en ruikt niet of een geleider onder spanning staat. NEN 3140 is de Nederlandse norm voor veilige bedrijfsvoering van en werken aan laagspanningsinstallaties: tot 1.000 V wisselspanning (zoals uit het stopcontact) of 1.500 V gelijkspanning. NEN 3840 doet hetzelfde daarboven, voor hoogspanning.\n\nBeide bouwen op de Europese NEN-EN 50110. De wettelijke plicht komt uit het Arbobesluit; deze normen volgen is de geaccepteerde manier om daaraan te voldoen.',
+          ],
+          why: ['Elektriciteit geeft geen waarschuwing: een geleider onder spanning ziet er hetzelfde uit als een spanningsloze. Daarom regelt een norm wie wat mag doen, in plaats van het aan ieders inschatting te laten.'],
+          simpler: ['Denk aan een slang waar je niet aan kunt zien of er water door loopt. Pas als je de kraan hoort of voelt weet je het. Zo is het met elektriciteit: je ziet niets, dus regels bepalen wie erbij mag.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'roles',
+          title: 'De vier rollen',
+          teach: [
+            'De rollen. De installatieverantwoordelijke (IV) is verantwoordelijk voor de veilige bedrijfsvoering van de installatie en geeft toestemming voordat er gewerkt wordt. De werkverantwoordelijke (WV) leidt één bepaalde klus ter plaatse.\n\nEen vakbekwaam persoon (VP) heeft de opleiding en ervaring om de elektrische risico’s van het werk te beoordelen. Een voldoende onderricht persoon (VOP) heeft genoeg instructie gehad voor bepaalde, afgebakende taken. Alle anderen zijn leek (layperson; in EN 50110: ordinary person).',
+          ],
+          why: ['Een rol koppelt verantwoordelijkheid aan een plek: wie de hele installatie overziet, wie de klus leidt en wie het werk doet. Zo weet iedereen bij een probleem bij wie je moet zijn.'],
+          simpler: [
+            'Denk aan een theaterproductie. Het theater beslist of er gespeeld mag worden, de regisseur leidt de avond ter plekke, de lichttechnicus mag aan de lichtinstallatie werken en een figurant staat alleen op het podium. Iedereen heeft een eigen taak en toestemming.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'appointment',
+          title: 'De schriftelijke aanwijzing',
+          teach: [
+            'De aanwijzing (written appointment) telt. De werkgever wijst iedereen schriftelijk aan, voor een rol en een reikwijdte. Kunde alleen geeft je niet het recht om aan een installatie te werken; de schriftelijke aanwijzing wel.\n\nIn de aanwijzing staat wat iemand mag doen, en aan welke installaties. Vraag vóór elk werk in de buurt van een installatie: wie is hier de IV, en wie is de WV voor deze klus?',
+          ],
+          why: ['Kunde is van buiten moeilijk te beoordelen. Een schriftelijke aanwijzing legt vast wie wat mag, zodat niemand op een gevoel of ervaring aan een installatie begint.'],
+          simpler: ['Denk aan duiken. Je kunt goed zwemmen, maar zonder brevet krijg je geen fles gevuld. Het brevet zegt tot welke diepte je mag. Een aanwijzing doet hetzelfde voor installaties: wat je kunt, staat los van wat je mag.'],
+          ask: ['r2', 'r3', 'c1'],
+        },
+        {
+          id: 'layperson',
+          title: 'Jij als leek',
+          teach: [
+            'Als consultant ben je een leek. Je gaat alleen een schakelruimte of station in met een aangewezen persoon, je staat waar hij zegt, en je komt nergens aan: geen deuren, geen schakelaars, geen kappen, geen uitgeschakelde automaat (de schakelaar die bij een fout vanzelf afslaat) terugzetten.\n\nDat is geen bescheidenheid; zo voorkom je elektrocutie en vlambogen. Een vlamboog (arc flash) is een explosie van gloeiend hete lucht als stroom door de lucht overspringt. Je waarde zit in je vragen, niet in je handen.',
+            'In de praktijk zie je de naam van de IV op de deur, afgesloten schakelruimtes, isolerende matten en vlamboogwerende kleding.\n\nWat vaak misgaat: een aanwijzing die verlopen is of nooit bestond, een VOP die storingen zoekt waar een VP voor nodig is, en een automaat die wordt teruggezet zonder te vragen waarom hij afsloeg. Deskundigen discussiëren over hoe ver een VOP mag gaan en hoe vaak je bijschoolt; veel bedrijven herzien aanwijzingen om de paar jaar.\n\nEen scherpe vraag: “Wie is hiervoor aangewezen, en voor welke installatie?”',
+          ],
+          why: [
+            'Een leek kan de gevaren niet inschatten, en spanning of een vlamboog kan ook treffen wie niets aanraakt. Je veiligheid zit dus in afstand en een begeleider, niet in voorzichtigheid.',
+            'Papier en praktijk lopen uiteen: aanwijzingen verlopen, taken groeien, en niemand merkt het tot er iets misgaat. Daarom vraag je bij elk werk wie nu echt is aangewezen.',
+          ],
+          simpler: [
+            'Denk aan een bezoek aan een glasblazerij. Je staat achter de lijn die de glasblazer aanwijst, raakt niets aan en stelt vragen als de oven dicht is. Je bent er om te leren, niet om mee te blazen.',
+            'Denk aan een sportschoolpas die vorig jaar is verlopen. De pas zit nog in je portemonnee en de poort gaat misschien nog open, maar je hebt er eigenlijk geen recht meer op. Een verlopen aanwijzing werkt hetzelfde.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'example',
+          title: 'Meelopen bij een kabelreparatie',
+          example: {
+            kind: 'worked',
+            text: 'Een consultant bij een netbeheerder wil de tijd opnemen van een kabelreparatie bij een netstation, een klein gebouwtje waar het middenspanningsnet wordt geschakeld en omlaag getransformeerd. Een dag van tevoren vraagt ze de planner wie de WV van de klus is en belt ze hem: mag ze meekijken, en wat heeft ze nodig?\n\nTer plaatse geeft de WV haar instructie: ze blijft buiten het afgezette gebied, draagt de helm en de vlamboogwerende kleding die hij haar geeft, en komt nergens aan. De ploeg schakelt de kabel vrij, vergrendelt hem, meet dat hij spanningsloos is en aardt hem (verbindt hem met aarde, zodat spanning die per ongeluk terugkomt naar de aarde wegvloeit en niet door iemand heen) volgens een schakelprogramma dat de IV heeft goedgekeurd. Zij noteert tijden en stelt haar vragen in de pauzes, niet tijdens het schakelen.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een consultant bij een netbeheerder wil de tijd opnemen van een kabelreparatie bij een netstation, een klein gebouwtje waar het middenspanningsnet wordt geschakeld en omlaag getransformeerd. Een dag van tevoren vraagt ze de planner wie de WV van de klus is en belt ze hem: mag ze meekijken, en wat heeft ze nodig?\n\nTer plaatse geeft de WV haar instructie: ze blijft buiten het afgezette gebied, draagt de helm en de vlamboogwerende kleding die hij haar geeft, en komt nergens aan. De ploeg schakelt de kabel vrij, vergrendelt hem, meet dat hij spanningsloos is en aardt hem (verbindt hem met aarde, zodat spanning die per ongeluk terugkomt naar de aarde wegvloeit en niet door iemand heen) volgens een schakelprogramma dat de IV heeft goedgekeurd. Zij noteert tijden en stelt haar vragen in de pauzes, niet tijdens het schakelen.',
-      },
       said: 'Wat engineers zeggen: “Wie is de WV op deze klus? Dan vraag ik hem waar jij kunt staan.”',
       recall: [
         {
@@ -744,25 +890,71 @@ export default {
           answer: 'Een VP beoordeelt de risico’s; een VOP doet vaste taken',
           why: 'Een VOP doet een vaste taak goed; een VP kan een situatie beoordelen die niet standaard is.',
         },
+        {
+          q: 'Je bent bij een netstation om de schakeltijden op te nemen. In de pauze is de schakelruimte leeg en de deur staat open. Wat doe je?',
+          options: ['Even naar binnen kijken, er wordt nu toch niet geschakeld', 'Met je helm op naar binnen lopen om foto’s te maken', 'Buiten blijven en je vragen bij de WV stellen', 'De deur dichtdoen zodat niemand naar binnen kan'],
+          answer: 'Buiten blijven en je vragen bij de WV stellen',
+          why: 'Als leek kom je niets aan en ga je alleen met een aangewezen persoon naar binnen. Ook een deur sluiten is aanraken; je waarde zit in je vragen.',
+        },
+        {
+          q: 'Een ploeg wil aan een verdeelkast beginnen. De WV is er, maar niemand heeft aan de IV gevraagd of de installatie is vrijgegeven. Wat klopt?',
+          options: ['Dat is in orde: de WV leidt het werk en dat is voldoende', 'De IV geeft toestemming voordat er gewerkt wordt, dus die vraag ontbreekt', 'De VOP uit de ploeg kan zelf besluiten dat de installatie vrij is', 'Een leek in de ploeg kan de toestemming geven'],
+          answer: 'De IV geeft toestemming voordat er gewerkt wordt, dus die vraag ontbreekt',
+          why: 'De IV is verantwoordelijk voor de installatie en geeft toestemming. De WV leidt de klus ter plaatse, maar beslist niet of de installatie vrij is.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke rol aan wat die rol doet.',
+          kind: 'match',
+          pairs: [
+            ['IV', 'Verantwoordelijk voor de veilige bedrijfsvoering van de installatie'],
+            ['WV', 'Leidt één bepaalde klus ter plaatse'],
+            ['VP', 'Beoordeelt zelf de elektrische risico’s van het werk'],
+            ['VOP', 'Doet afgebakende taken na instructie'],
+          ],
+          why: 'De IV kijkt naar de installatie als geheel, de WV naar één klus. Een VP beoordeelt zelf, een VOP werkt binnen een afgebakende taak.',
+        },
+        {
+          q: 'Wat mag je als consultant en leek in een schakelruimte doen?',
+          kind: 'all',
+          options: ['Een uitgeslagen automaat terugzetten', 'Staan waar de aangewezen persoon zegt', 'Meelopen met een aangewezen persoon', 'Een kast openen als de hoofdschakelaar uit staat', 'Vragen stellen in de pauzes'],
+          answers: ['Staan waar de aangewezen persoon zegt', 'Meelopen met een aangewezen persoon', 'Vragen stellen in de pauzes'],
+          why: 'Een leek komt nergens aan: geen deuren, schakelaars, kappen of automaten. Meelopen, op de aangewezen plek staan en vragen stellen mag wel.',
+        },
       ],
       situation: {
         scene: 'Bij een onderdelenfabrikant valt een lijn stil omdat een automaat in een verdeelkast, de kast die de stroom over de machines verdeelt, is afgeslagen. De productiemanager heeft haast en zegt tegen jou: “Jij staat ernaast. Zet hem even terug, dat doet iedereen.”',
         ask: 'Wat doe je?',
         model: 'Ik zou er niet aankomen. Ik zou zeggen: “Daar ben ik niet voor aangewezen, en een automaat slaat niet voor niks af. Wie is de elektricien van dienst?” Dan help ik die persoon zo snel mogelijk te vinden. Achteraf zou ik voorstellen te kijken waarom de automaat afslaat en wie er per dienst voor is aangewezen, zodat de productie de volgende keer niet zo lang hoeft te wachten.',
-        rubric: [
-          'Weigert de kast aan te raken',
-          'Benoemt dat een afgeslagen automaat een oorzaak heeft en een aangewezen persoon vraagt',
-          'Helpt de juiste persoon te vinden en stelt een structurele oplossing voor',
-        ],
+        rubric: ['Weigert de kast aan te raken', 'Benoemt dat een afgeslagen automaat een oorzaak heeft en een aangewezen persoon vraagt', 'Helpt de juiste persoon te vinden en stelt een structurele oplossing voor'],
       },
       sayIt: 'Leg een nieuwe consultant in 60 seconden uit wie wat doet bij elektrisch werk volgens NEN 3140, en wat een leek mag.',
       terms: [
-        { term: 'IV', def: 'Installatieverantwoordelijke: verantwoordelijk voor de veilige bedrijfsvoering van de installatie en geeft toestemming voor werk eraan.' },
-        { term: 'WV', def: 'Werkverantwoordelijke: leidt één bepaalde klus ter plaatse.' },
-        { term: 'VP', def: 'Vakbekwaam persoon: heeft de opleiding en ervaring om de elektrische risico’s van het werk te beoordelen.' },
-        { term: 'VOP', def: 'Voldoende onderricht persoon: genoeg geïnstrueerd om bepaalde, afgebakende elektrische taken veilig te doen.' },
-        { term: 'Leek', def: 'Iedereen zonder elektrotechnische aanwijzing: gaat alleen mee met een aangewezen persoon en komt nergens aan.' },
-        { term: 'Aanwijzing', def: 'De schriftelijke aanwijzing door de werkgever voor een rol, zoals VP of WV, voor bepaalde werkzaamheden en installaties.' },
+        {
+          term: 'IV',
+          def: 'Installatieverantwoordelijke: verantwoordelijk voor de veilige bedrijfsvoering van de installatie en geeft toestemming voor werk eraan.',
+        },
+        {
+          term: 'WV',
+          def: 'Werkverantwoordelijke: leidt één bepaalde klus ter plaatse.',
+        },
+        {
+          term: 'VP',
+          def: 'Vakbekwaam persoon: heeft de opleiding en ervaring om de elektrische risico’s van het werk te beoordelen.',
+        },
+        {
+          term: 'VOP',
+          def: 'Voldoende onderricht persoon: genoeg geïnstrueerd om bepaalde, afgebakende elektrische taken veilig te doen.',
+        },
+        {
+          term: 'Leek',
+          def: 'Iedereen zonder elektrotechnische aanwijzing: gaat alleen mee met een aangewezen persoon en komt nergens aan.',
+        },
+        {
+          term: 'Aanwijzing',
+          def: 'De schriftelijke aanwijzing door de werkgever voor een rol, zoals VP of WV, voor bepaalde werkzaamheden en installaties.',
+        },
       ],
     },
     {
@@ -777,19 +969,66 @@ export default {
           why: 'Heet werk bij brandbare resten is niet-routinematig en kan brand of een explosie veroorzaken, en daar zijn vergunningen precies voor.',
         },
       ],
-      teach: [
-        'Een werkvergunning is een schriftelijk systeem voor niet-routinematig werk met een hoog risico. Heet werk: lassen, slijpen, snijden, alles wat vonken of vuur geeft. Een besloten ruimte: een afgesloten ruimte met een smalle toegang, zoals een tank of een put, waar de lucht dodelijk kan worden. Ook werken op hoogte, leidingen of vaten met procesvloeistof openen, en graven bij kabels.\n\nHij zorgt dat de gevaren bekend zijn, het gebied klaar is, en iedereen weet wie de leiding heeft.',
-        'Wat er op een werkvergunning staat: de precieze klus en plek; de gevaren; de scheidingen, met verwijzing naar de vergrendeling; metingen die moeten gebeuren, zoals een gasmeting voordat iemand een tank in gaat; de PBM; hoe lang hij geldig is; en handtekeningen.\n\nDe afgever, vaak van de operatie, gaat over het gebied en bevestigt dat het klaar is. De houder, meestal de ploegleider, neemt de vergunning aan, geeft zijn ploeg instructie en houdt de vergunning bij de klus.',
-        'Bij overdracht en afsluiten gaat het mis. Bij een dienstwissel wordt de vergunning persoonlijk overgedragen. Is het werk klaar, dan geeft de houder hem terug, controleert de afgever het gebied, en pas dan gaan de scheidingen eraf.\n\nOp Piper Alpha, een olieplatform in de Noordzee, kwamen in 1988 167 mensen om. Een pomp werd gestart terwijl zijn veiligheidsklep voor onderhoud was verwijderd en de opening alleen met een losse blindflens, een platte afdekplaat, was dicht; de vergunning daarvoor was bij de dienstwissel niet doorgegeven.',
-        'Een werkvergunning vervangt de LMRA niet: de vergunning legt het plan vast, de LMRA checkt het ter plaatse.\n\nNa heet werk blijft een brandwacht, iemand die alleen op brand let, tijdens het werk en een vastgestelde tijd erna, omdat vonken onzichtbaar kunnen smeulen en later opvlammen. De bedrijfsregel bepaalt hoe lang.\n\nKlussen in hetzelfde gebied moeten op elkaar worden afgestemd. Twee vergunningen die elk kloppen, kunnen samen een gevaar opleveren, zoals lassen naast een tank die iemand anders opent.',
-        'Wat je ziet: een vergunningenbord of -scherm in de controlekamer, een kort dagelijks vergunningenoverleg, een kopie van elke vergunning bij de klus.\n\nWat vaak misgaat: tekenen zonder het gebied te lopen, gekopieerde tekst die niet bij de klus past, en zoveel vergunningen dat niemand ze nog leest. Deskundigen discussiëren over digitale vergunningen: sneller en beter te volgen, maar de rondgang kan krimpen tot een klik.\n\nEen scherpe vraag: “Wie heeft het gebied gelopen voordat hij tekende, en welke vergunningen staan nu open?”',
+      parts: [
+        {
+          id: 'what',
+          title: 'Wat een werkvergunning is',
+          teach: [
+            'Een werkvergunning is een schriftelijk systeem voor niet-routinematig werk met een hoog risico. Heet werk: lassen, slijpen, snijden, alles wat vonken of vuur geeft. Een besloten ruimte: een afgesloten ruimte met een smalle toegang, zoals een tank of een put, waar de lucht dodelijk kan worden. Ook werken op hoogte, leidingen of vaten met procesvloeistof openen, en graven bij kabels.\n\nHij zorgt dat de gevaren bekend zijn, het gebied klaar is, en iedereen weet wie de leiding heeft.',
+            'Wat er op een werkvergunning staat: de precieze klus en plek; de gevaren; de scheidingen, met verwijzing naar de vergrendeling; metingen die moeten gebeuren, zoals een gasmeting voordat iemand een tank in gaat; de PBM; hoe lang hij geldig is; en handtekeningen.\n\nDe afgever, vaak van de operatie, gaat over het gebied en bevestigt dat het klaar is. De houder, meestal de ploegleider, neemt de vergunning aan, geeft zijn ploeg instructie en houdt de vergunning bij de klus.',
+          ],
+          why: [
+            'Niet-routinematig werk met een hoog risico kent geen vaste gewoonte die fouten vangt. Een vergunning dwingt iemand om vooraf alle gevaren op te schrijven.',
+            'Een vergunning legt twee kanten vast: wie over het gebied gaat en wie het werk doet. Omdat beiden tekenen, controleert de afgever de plek en kent de houder de grenzen.',
+          ],
+          simpler: [
+            'Denk aan een schaatsbaan op natuurijs. Voor dagelijks gebruik weet iedereen wat kan. Voor een evenement op een nieuwe plek is een vergunning nodig waarop staat waar het ijs sterk genoeg is en wie toezicht houdt.',
+            'Denk aan het huren van een feestzaal. De eigenaar laat zien welke ruimte klaar is en wat niet mag, en de huurder tekent voor het gebruik en neemt de afspraken door met de gasten.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'handover',
+          title: 'Overdracht en afsluiten',
+          teach: [
+            'Bij overdracht en afsluiten gaat het mis. Bij een dienstwissel wordt de vergunning persoonlijk overgedragen. Is het werk klaar, dan geeft de houder hem terug, controleert de afgever het gebied, en pas dan gaan de scheidingen eraf.\n\nOp Piper Alpha, een olieplatform in de Noordzee, kwamen in 1988 167 mensen om. Een pomp werd gestart terwijl zijn veiligheidsklep voor onderhoud was verwijderd en de opening alleen met een losse blindflens, een platte afdekplaat, was dicht; de vergunning daarvoor was bij de dienstwissel niet doorgegeven.',
+          ],
+          why: ['Informatie gaat verloren op het moment dat de ene persoon weggaat en de andere nog niet alles weet. Een vergunning die niet persoonlijk wordt overgedragen, laat een open gevaar achter zonder dat de nieuwe ploeg het ziet.'],
+          simpler: ['Denk aan een estafette. Het stokje wordt in de hand van de volgende loper gelegd en niet op de grond gegooid. Valt het ertussen, dan weet niemand meer wie de race loopt. Zo hoort ook een vergunning te worden overgegeven.'],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'watch',
+          title: 'Naast de LMRA, brandwacht en afstemming',
+          teach: [
+            'Een werkvergunning vervangt de LMRA niet: de vergunning legt het plan vast, de LMRA checkt het ter plaatse.\n\nNa heet werk blijft een brandwacht, iemand die alleen op brand let, tijdens het werk en een vastgestelde tijd erna, omdat vonken onzichtbaar kunnen smeulen en later opvlammen. De bedrijfsregel bepaalt hoe lang.\n\nKlussen in hetzelfde gebied moeten op elkaar worden afgestemd. Twee vergunningen die elk kloppen, kunnen samen een gevaar opleveren, zoals lassen naast een tank die iemand anders opent.',
+          ],
+          why: ['Een vergunning is een plan op papier, de LMRA de laatste check op de plek. Vonken kunnen onzichtbaar smeulen, en twee op zichzelf goede vergunningen kunnen samen een gevaar vormen.'],
+          simpler: ['Denk aan een kampvuur dat is uitgemaakt. De vlammen zijn weg, maar onder de as kan de gloed nog zitten. Daarom blijft iemand kijken en gaat er water overheen. Na heet werk hoort iemand ook nog een tijd te kijken.'],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'floor',
+          title: 'Waar het in de praktijk misgaat',
+          teach: [
+            'Wat je ziet: een vergunningenbord of -scherm in de controlekamer, een kort dagelijks vergunningenoverleg, een kopie van elke vergunning bij de klus.\n\nWat vaak misgaat: tekenen zonder het gebied te lopen, gekopieerde tekst die niet bij de klus past, en zoveel vergunningen dat niemand ze nog leest. Deskundigen discussiëren over digitale vergunningen: sneller en beter te volgen, maar de rondgang kan krimpen tot een klik.\n\nEen scherpe vraag: “Wie heeft het gebied gelopen voordat hij tekende, en welke vergunningen staan nu open?”',
+          ],
+          why: ['Een handtekening zonder rondgang is een belofte zonder bewijs. Het systeem faalt dus waar tekenen makkelijker wordt dan kijken, bijvoorbeeld bij gekopieerde tekst of een klik.'],
+          simpler: ['Denk aan een huis kopen waarvan je alleen foto’s hebt gezien. De koopakte is getekend, maar niemand heeft naar het dak gekeken. Een vergunning die is getekend zonder rondgang geeft dezelfde schijn.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'example',
+          title: 'Lassen boven een aggregaat',
+          example: {
+            kind: 'faded',
+            text: 'Heet werk bij een onderdelenfabrikant: een beugel lassen aan een stalen bordes boven een hydraulisch aggregaat, de pomp en olietank die de persen aandrijven. De afgever van productie en de ploegleider van de lassers lopen samen het gebied door.\n\nOp de vergunning staat: brandbaar materiaal weggehaald of afgedekt binnen de afstand uit de bedrijfsregel; het aggregaat afgedekt met een blusdeken; een blusser binnen handbereik; een brandwacht tijdens het werk; geldig vandaag van 8.00 tot 16.00 uur. Allebei tekenen. Om 14.30 uur is het lassen klaar en wil de ploegleider de vergunning teruggeven.',
+            ask: 'Wat moet er nog gebeuren voordat de afgever de vergunning afsluit en de scheidingen op het aggregaat eraf gaan?',
+            reveal: 'De brandwacht blijft de vastgestelde tijd na het lassen, omdat smeulend materiaal later kan opvlammen. De ploegleider geeft de vergunning persoonlijk terug; de afgever loopt het gebied door en controleert het, ook onder het bordes en rond het aggregaat. Pas dan sluit de afgever de vergunning af, en pas daarna gaan de scheidingen eraf en wordt het aggregaat weer gestart. Liep de klus na 16.00 uur door of over in de volgende dienst, dan wordt de vergunning verlengd of persoonlijk overgedragen, niet gewoon open gelaten.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Heet werk bij een onderdelenfabrikant: een beugel lassen aan een stalen bordes boven een hydraulisch aggregaat, de pomp en olietank die de persen aandrijven. De afgever van productie en de ploegleider van de lassers lopen samen het gebied door.\n\nOp de vergunning staat: brandbaar materiaal weggehaald of afgedekt binnen de afstand uit de bedrijfsregel; het aggregaat afgedekt met een blusdeken; een blusser binnen handbereik; een brandwacht tijdens het werk; geldig vandaag van 8.00 tot 16.00 uur. Allebei tekenen. Om 14.30 uur is het lassen klaar en wil de ploegleider de vergunning teruggeven.',
-        ask: 'Wat moet er nog gebeuren voordat de afgever de vergunning afsluit en de scheidingen op het aggregaat eraf gaan?',
-        reveal: 'De brandwacht blijft de vastgestelde tijd na het lassen, omdat smeulend materiaal later kan opvlammen. De ploegleider geeft de vergunning persoonlijk terug; de afgever loopt het gebied door en controleert het, ook onder het bordes en rond het aggregaat. Pas dan sluit de afgever de vergunning af, en pas daarna gaan de scheidingen eraf en wordt het aggregaat weer gestart. Liep de klus na 16.00 uur door of over in de volgende dienst, dan wordt de vergunning verlengd of persoonlijk overgedragen, niet gewoon open gelaten.',
-      },
       said: 'Wat engineers zeggen: “Is de vergunning getekend, en wie is de afgever als er iets verandert?”',
       recall: [
         {
@@ -816,25 +1055,75 @@ export default {
           answer: 'Een gasmeting',
           why: 'In een besloten ruimte kan te weinig zuurstof zijn, of brandbaar of giftig gas, en dat zie of ruik je niet betrouwbaar.',
         },
+        {
+          q: 'Een afgever tekent om 7.55 uur de vergunning voor het lassen zonder het gebied te lopen: “het is dezelfde klus als gisteren”. Wat is het probleem?',
+          options: [
+            'De afgever moet de vergunning laten tekenen door de veiligheidskundige',
+            'De vergunning is geldig voor hoogstens een dag',
+            'Een vergunning die gisteren klopte, kan vandaag niet kloppen, en de afgever heeft het gebied niet gezien',
+            'De houder had de vergunning moeten uitschrijven',
+          ],
+          answer: 'Een vergunning die gisteren klopte, kan vandaag niet kloppen, en de afgever heeft het gebied niet gezien',
+          why: 'Wat gisteren veilig was, kan door andere klussen of spullen vandaag anders zijn. De rondgang is wat de handtekening waarde geeft.',
+        },
+        {
+          q: 'Twee klussen hebben elk een geldige vergunning: lassen in de hal en het openen van een leiding met oplosmiddel in dezelfde hal. Wat is het risico?',
+          options: ['Niets, want beide vergunningen zijn in orde', 'De twee vergunningen moeten op één formulier worden samengevoegd', 'Samen kunnen ze een gevaar geven dat in geen van beide staat', 'De brandwacht kan niet bij beide klussen tegelijk zijn'],
+          answer: 'Samen kunnen ze een gevaar geven dat in geen van beide staat',
+          why: 'Klussen in hetzelfde gebied moeten op elkaar worden afgestemd. Twee vergunningen die elk kloppen, kunnen samen een nieuw gevaar vormen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke rol of maatregel aan wat die doet.',
+          kind: 'match',
+          pairs: [
+            ['Afgever', 'Gaat over het gebied en bevestigt dat het klaar is'],
+            ['Houder', 'Neemt de vergunning aan en instrueert de ploeg'],
+            ['Brandwacht', 'Let alleen op brand, tijdens en na het heet werk'],
+            ['Gasmeting', 'Controleert de lucht voordat iemand een tank in gaat'],
+          ],
+          why: 'De afgever gaat over de plek, de houder over de ploeg. De brandwacht en de gasmeting vangen gevaren die je niet ziet.',
+        },
+        {
+          q: 'Zet het afsluiten van een vergunning in de juiste volgorde.',
+          kind: 'order',
+          items: ['Het werk is klaar', 'De houder geeft de vergunning persoonlijk terug', 'De afgever loopt het gebied door', 'De afgever sluit de vergunning af', 'Daarna gaan de scheidingen eraf'],
+          why: 'Pas als het gebied is gecontroleerd en de vergunning is gesloten, gaan de scheidingen eraf. Zo staat nergens iets onder spanning of druk terwijl iemand nog bezig is.',
+        },
       ],
       situation: {
         scene: 'Je kijkt mee met een onderhoudsploeg bij een onderdelenfabrikant. Om 14.50 uur zegt de ploegleider: “De vergunning loopt om 15.00 uur af, maar we zijn bijna klaar. We maken het gewoon af.”',
         ask: 'Wat zeg je?',
         model: 'Het is niet aan mij om het toe te staan of te verbieden, maar ik zou hem vragen: “Zullen we de afgever bellen om hem te verlengen? Dat is een telefoontje van twee minuten.” Gaat hij toch door, dan meld ik het bij zijn leidinggevende. Een verlopen vergunning betekent dat niemand meer heeft bevestigd dat het gebied veilig is, bijvoorbeeld of er ondertussen in de buurt een andere klus is begonnen.',
-        rubric: [
-          'Accepteert niet dat er op een verlopen vergunning wordt doorgewerkt',
-          'Stelt de snelle, juiste route voor: de afgever verlengt hem',
-          'Legt uit wat een verlopen vergunning niet meer garandeert',
-        ],
+        rubric: ['Accepteert niet dat er op een verlopen vergunning wordt doorgewerkt', 'Stelt de snelle, juiste route voor: de afgever verlengt hem', 'Legt uit wat een verlopen vergunning niet meer garandeert'],
       },
       sayIt: 'Leg een nieuwe consultant in 60 seconden uit wat een werkvergunning is en waar het meestal misgaat.',
       terms: [
-        { term: 'Werkvergunning', def: 'Schriftelijke toestemming voor niet-routinematig werk met een hoog risico, met gevaren, scheidingen, metingen, geldigheid en handtekeningen.' },
-        { term: 'Heet werk', def: 'Lassen, slijpen of snijden: werk dat vonken of vuur geeft en brand kan veroorzaken.' },
-        { term: 'Besloten ruimte', def: 'Een afgesloten ruimte met een smalle toegang, zoals een tank, waar te weinig zuurstof of giftig of brandbaar gas kan zijn.' },
-        { term: 'Afgever', def: 'Degene, vaak van de operatie, die over het gebied gaat, bevestigt dat het klaar is en de vergunning afsluit.' },
-        { term: 'Houder', def: 'Degene, meestal de ploegleider, die de vergunning aanneemt, de ploeg instructie geeft en hem na afloop teruggeeft.' },
-        { term: 'Brandwacht', def: 'Iemand die tijdens heet werk en een vastgestelde tijd erna alleen op brand let.' },
+        {
+          term: 'Werkvergunning',
+          def: 'Schriftelijke toestemming voor niet-routinematig werk met een hoog risico, met gevaren, scheidingen, metingen, geldigheid en handtekeningen.',
+        },
+        {
+          term: 'Heet werk',
+          def: 'Lassen, slijpen of snijden: werk dat vonken of vuur geeft en brand kan veroorzaken.',
+        },
+        {
+          term: 'Besloten ruimte',
+          def: 'Een afgesloten ruimte met een smalle toegang, zoals een tank, waar te weinig zuurstof of giftig of brandbaar gas kan zijn.',
+        },
+        {
+          term: 'Afgever',
+          def: 'Degene, vaak van de operatie, die over het gebied gaat, bevestigt dat het klaar is en de vergunning afsluit.',
+        },
+        {
+          term: 'Houder',
+          def: 'Degene, meestal de ploegleider, die de vergunning aanneemt, de ploeg instructie geeft en hem na afloop teruggeeft.',
+        },
+        {
+          term: 'Brandwacht',
+          def: 'Iemand die tijdens heet werk en een vastgestelde tijd erna alleen op brand let.',
+        },
       ],
     },
     {
@@ -849,19 +1138,66 @@ export default {
           why: 'Een pak beschermt de persoon, maar laat de energie zoals hij is. Een kortere boogduur betekent minder vrijkomende energie.',
         },
       ],
-      teach: [
-        'Een vlamboog, die je in de les over elektrotechnische rollen tegenkwam, geeft in een fractie van een seconde hitte, licht, druk en gesmolten metaal af. Het gevaar meet je als invallende energie (incident energy): de hitte die op een bepaalde werkafstand bij iemand aankomt, in calorieën per vierkante centimeter (cal/cm²).\n\nOngeveer 1,2 cal/cm² op de blote huid is genoeg voor het begin van een tweedegraads brandwond. Vlamboogstudies volgen vaak de Amerikaanse IEEE 1584 en NFPA 70E; in Nederland vallen ze onder de risicobeoordeling volgens NEN 3140 of NEN 3840.',
-        'Twee dingen bepalen de invallende energie: de kortsluitstroom die de boog voedt, en hoe lang hij duurt tot de beveiliging afschakelt. In het model van IEEE 1584 groeit de energie ruwweg evenredig met de boogduur: halveer de afschakeltijd en je halveert ruwweg de energie.\n\nDaarom werkt snellere beveiliging zo goed: een vlamboogrelais dat het licht ziet, of een onderhoudsinstelling die de beveiliging sneller maakt zolang er mensen werken. De vlambooggrens (arc flash boundary) is de afstand waarop de energie tot 1,2 cal/cm² is gezakt.',
-        'Vlamboogwerende kleding (arc-rated clothing) heeft een waarde in cal/cm², uit stoftesten. Die moet minstens de berekende invallende energie voor de taak zijn; gewoon katoen of polyester kan vlam vatten of smelten en brandwonden erger maken. Gelaatsschermen en handschoenen hebben ook een waarde.\n\nMaar kleding is PBM, de onderkant van de strategie. Daarboven: spanningsloos werken volgens de vijf veiligheidsregels (zie Schakelinstallaties en beveiliging), op afstand schakelen van buiten de ruimte, en installaties die een interne vlamboog binnen houden.',
-        'NEN-EN 50110 tekent zones rond spanningvoerende delen. De zone voor werken onder spanning (live working zone) ligt zo dichtbij dat je het spanningvoerende deel zou kunnen aanraken; wie erin komt, werkt onder spanning, en dat doen alleen speciaal opgeleide ploegen met speciaal gereedschap en eigen procedures. Daaromheen ligt de nabijheidszone (vicinity zone): werk daar vraagt maatregelen zoals afschermen, afstand en toezicht door een vakbekwaam persoon. De afstanden hangen af van de spanning en staan in de norm.\n\nNetbeheerders hebben daarbovenop eigen sectorregels, de BEI (Bedrijfsvoering Elektrische Installaties).',
-        'Bij een netbeheerder zie je labels met de invallende energie op de installatie, bedienpanelen op afstand buiten de schakelruimte, en ploegen die naast de deur staan als ze schakelen. Wat vaak misgaat: een studie die niet is overgedaan na nieuwe beveiligingsinstellingen, kleding met een lagere waarde dan het label, een onderhoudsinstelling die nooit wordt aangezet. Deskundigen discussiëren over hoeveel je op de berekeningen kunt bouwen: de modellen hebben echte onzekerheid.\n\nEen scherpe vraag: “Wanneer zijn deze labels voor het laatst herberekend, en wat is er sindsdien aan de beveiliging veranderd?”',
+      parts: [
+        {
+          id: 'energy',
+          title: 'Invallende energie en boogduur',
+          teach: [
+            'Een vlamboog (arc flash) is stroom die door de lucht overspringt. In een fractie van een seconde geeft hij hitte, licht, druk en gesmolten metaal af. Het gevaar meet je als invallende energie (incident energy): de hitte die op een bepaalde werkafstand bij iemand aankomt, in calorieën per vierkante centimeter (cal/cm²).\n\nOngeveer 1,2 cal/cm² op de blote huid geldt als de drempel voor het begin van een tweedegraads brandwond. Vlamboogstudies volgen vaak de Amerikaanse IEEE 1584 en NFPA 70E, als onderdeel van de risicobeoordeling.',
+            'Twee dingen bepalen de invallende energie: de kortsluitstroom die de boog voedt, en hoe lang hij duurt tot de beveiliging afschakelt. In het model van IEEE 1584 groeit de energie ruwweg evenredig met de boogduur: halveer de afschakeltijd en je halveert ruwweg de energie.\n\nDaarom werkt snellere beveiliging zo goed: een vlamboogrelais dat het licht ziet, of een onderhoudsinstelling die de beveiliging sneller maakt zolang er mensen werken. De vlambooggrens (arc flash boundary) is de afstand waarop de energie tot 1,2 cal/cm² is gezakt.',
+          ],
+          why: [
+            'Een vlamboog stuurt in een fractie van een seconde veel energie als hitte de ruimte in. Hoeveel een persoon ervan ontvangt, hangt af van de afstand, daarom wordt het gevaar op werkafstand gemeten.',
+            'De boog geeft warmte zolang de stroom door de lucht loopt. Hoe sneller de beveiliging afschakelt, hoe minder energie er vrijkomt.',
+          ],
+          simpler: [
+            'Denk aan een kachel waar je dichtbij of verder weg zit. Zit je dichtbij, dan voel je de warmte op je huid en kun je verbranden. Op afstand merk je het nauwelijks. Bij een vlamboog wordt de hitte daarom gemeten op de plek van de werker.',
+            'Denk aan zonnebrand. Hoe langer je in de zon ligt, hoe meer straling je ontvangt. Een parasol of snel naar binnen gaan verkleint de dosis. Een snelle beveiliging werkt zo bij een vlamboog.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'clothing',
+          title: 'Kleding is de laatste lijn',
+          teach: [
+            'Vlamboogwerende kleding (arc-rated clothing) heeft een waarde in cal/cm², uit stoftesten. Die moet minstens de berekende invallende energie voor de taak zijn; gewoon katoen of polyester kan vlam vatten of smelten en brandwonden erger maken. Gelaatsschermen en handschoenen hebben ook een waarde.\n\nMaar kleding is PBM, de onderkant van de strategie. Daarboven: spanningsloos werken volgens de vijf veiligheidsregels (vrijschakelen, vergrendelen, meten, aarden, afschermen), op afstand schakelen van buiten de ruimte, en installaties die een interne vlamboog binnen houden.',
+          ],
+          why: ['Kleding vangt energie op bij de persoon, maar de boog blijft even heftig. Maatregelen die het gevaar wegnemen of de boog voorkomen werken voor iedereen, ook voor wie geen pak draagt.'],
+          simpler: ['Denk aan een helm bij een rotswand waar steentjes afbreken. De helm vangt een steen op, maar het steenvallen gaat door. Beter is de wand vastzetten met een net. De helm is wat overblijft als dat niet kan.'],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'zones',
+          title: 'Zones rond spanning',
+          teach: [
+            'NEN-EN 50110 tekent zones rond spanningvoerende delen. De zone voor werken onder spanning (live working zone) ligt zo dichtbij dat je het spanningvoerende deel zou kunnen aanraken; wie erin komt, werkt onder spanning, en dat doen alleen speciaal opgeleide ploegen met speciaal gereedschap en eigen procedures. Daaromheen ligt de nabijheidszone (vicinity zone): werk daar vraagt maatregelen zoals afschermen, afstand en toezicht door een vakbekwaam persoon. De afstanden hangen af van de spanning en staan in de norm.\n\nNetbeheerders hebben daarbovenop eigen sectorregels, de BEI (Bedrijfsvoering Elektrische Installaties).',
+          ],
+          why: ['Hoe dichter je bij een spanningvoerend deel komt, hoe groter de kans dat je het raakt of dat er een boog ontstaat. Daarom zijn er zones met eigen regels, en alleen opgeleide mensen mogen in de binnenste.'],
+          simpler: ['Denk aan het hek rond een weiland met een stier. Tot het hek mag iedereen komen. Achter het hek mag alleen de boer, en in de buurt van het hek houd je afstand en let iemand op. Zo zijn de zones bij spanning bedoeld.'],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'labels',
+          title: 'Labels in de praktijk',
+          teach: [
+            'Bij een netbeheerder zie je labels met de invallende energie op de installatie, bedienpanelen op afstand buiten de schakelruimte, en ploegen die naast de deur staan als ze schakelen. Wat vaak misgaat: een studie die niet is overgedaan na nieuwe beveiligingsinstellingen, kleding met een lagere waarde dan het label, een onderhoudsinstelling die nooit wordt aangezet. Deskundigen discussiëren over hoeveel je op de berekeningen kunt bouwen: de modellen hebben echte onzekerheid.\n\nEen scherpe vraag: “Wanneer zijn deze labels voor het laatst herberekend, en wat is er sindsdien aan de beveiliging veranderd?”',
+          ],
+          why: ['Een vlamboogstudie hoort bij de installatie zoals die was op het moment van de berekening. Verandert de beveiliging, dan klopt het label niet meer, en is een nieuwe berekening nodig.'],
+          simpler: ['Denk aan een bagagelabel met het gewicht van je koffer. Is er sindsdien iets bijgepakt, dan klopt het label niet meer. Een vlambooglabel is net zo betrouwbaar als de berekening erachter, en die moet bij elke verandering opnieuw.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'example',
+          title: 'Een onderhoudsinstelling',
+          example: {
+            kind: 'faded',
+            text: 'Een netbeheerder plant werk in een oudere 10 kV-schakelruimte. De vlamboogstudie geeft 16 cal/cm² op werkafstand met de normale beveiliging, die een fout na 0,8 s afschakelt. De ploegen hebben vlamboogwerende pakken van 12 cal/cm². Een engineer stelt een onderhoudsinstelling voor die in 0,2 s afschakelt zolang er mensen in de ruimte zijn.',
+            ask: 'Hoeveel invallende energie blijft er ruwweg over met de onderhoudsinstelling, is het pak dan genoeg, en wat zou je toch eerst proberen?',
+            reveal: 'De energie schaalt ruwweg met de boogduur: 16 × 0,2 ÷ 0,8 = 4 cal/cm², ruim onder de 12 cal/cm² van de pakken, al hoort een echte studie het na te rekenen. Toch is het pak de laatste verdedigingslinie. Eerste keuzes: op afstand schakelen van buiten de ruimte, of het deel spanningsloos maken volgens de vijf veiligheidsregels waar de klus dat toelaat. En de onderhoudsinstelling vraagt een procedure, zodat hij vóór het werk aan gaat en daarna terug op normaal.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een netbeheerder plant werk in een oudere 10 kV-schakelruimte. De vlamboogstudie geeft 16 cal/cm² op werkafstand met de normale beveiliging, die een fout na 0,8 s afschakelt. De ploegen hebben vlamboogwerende pakken van 12 cal/cm². Een engineer stelt een onderhoudsinstelling voor die in 0,2 s afschakelt zolang er mensen in de ruimte zijn.',
-        ask: 'Hoeveel invallende energie blijft er ruwweg over met de onderhoudsinstelling, is het pak dan genoeg, en wat zou je toch eerst proberen?',
-        reveal: 'De energie schaalt ruwweg met de boogduur: 16 × 0,2 ÷ 0,8 = 4 cal/cm², ruim onder de 12 cal/cm² van de pakken, al hoort een echte studie het na te rekenen. Toch is het pak de laatste verdedigingslinie. Eerste keuzes: op afstand schakelen van buiten de ruimte, of het deel spanningsloos maken volgens de vijf veiligheidsregels waar de klus dat toelaat. En de onderhoudsinstelling vraagt een procedure, zodat hij vóór het werk aan gaat en daarna terug op normaal.',
-      },
       said: 'Wat engineers zeggen: “Wat is de invallende energie op dit veld, en kunnen we het van buiten schakelen?”',
       recall: [
         {
@@ -871,12 +1207,10 @@ export default {
           why: 'Binnen die afstand kan iemand zonder bescherming een tweedegraads brandwond oplopen door een vlamboog.',
         },
         {
-          q: 'Een studie geeft 20 cal/cm² op werkafstand met beveiliging die een fout in 0,5 s afschakelt. Een onderhoudsinstelling schakelt af in 0,1 s. Als de energie meeschaalt met de boogduur, hoeveel invallende energie blijft er over, in cal/cm²?',
-          number: 4,
-          tolerance: 0.2,
-          unit: 'cal/cm²',
-          hint: 'Schaal de energie met de verhouding tussen de nieuwe en de oude afschakeltijd.',
-          why: '20 × 0,1 ÷ 0,5 = 4 cal/cm². De evenredige regel benadert IEEE 1584; een echte studie rekent het na.',
+          q: 'Een ploeg overweegt een onderhoudsinstelling waarbij de beveiliging een fout in een kwart van de tijd afschakelt. Als de energie ruwweg meeschaalt met de boogduur, wat gebeurt er dan met de invallende energie?',
+          options: ['Ze wordt ruwweg een kwart van wat ze was', 'Ze blijft gelijk, want de stroom blijft gelijk', 'Ze wordt ruwweg vier keer zo groot', 'Ze verdwijnt, want de boog is korter'],
+          answer: 'Ze wordt ruwweg een kwart van wat ze was',
+          why: 'De energie groeit ruwweg evenredig met de boogduur, dus een kwart van de tijd geeft ruwweg een kwart van de energie. Een echte studie rekent het na.',
         },
         {
           q: 'Wat mag een ploeg zonder opleiding voor werken onder spanning in de zone voor werken onder spanning?',
@@ -890,24 +1224,67 @@ export default {
           answer: 'PBM, de laatste verdedigingslinie',
           why: 'Hij beschermt één persoon, en alleen als hij gedragen wordt en de juiste waarde heeft. Spanningsloos werken of op afstand schakelen komt eerst.',
         },
+        {
+          q: 'Op het label van een schakelveld staat een invallende energie die vorig jaar is berekend. Sindsdien is de beveiliging anders ingesteld. Wat is nodig?',
+          options: ['Niks: een label hoort jaren mee te gaan', 'Het label is voor bezoekers bedoeld, niet voor de ploeg', 'Een herberekening, want het label klopt mogelijk niet meer', 'Het pak met de hoogste waarde dragen en verder doorwerken'],
+          answer: 'Een herberekening, want het label klopt mogelijk niet meer',
+          why: 'De boogduur hangt van de beveiliging af. Verandert die, dan verandert de invallende energie en moet de studie opnieuw.',
+        },
+        {
+          q: 'Een ploeg moet in de nabijheidszone van een spanningvoerend deel werken. Welke maatregelen horen daarbij?',
+          options: ['Gewoon werken, zolang je niets aanraakt', 'Afschermen, afstand houden en toezicht door een vakbekwaam persoon', 'Vlamboogwerende kleding dragen en dan gewoon beginnen', 'Een bord ophangen dat de zone aangeeft'],
+          answer: 'Afschermen, afstand houden en toezicht door een vakbekwaam persoon',
+          why: 'In de nabijheidszone vraagt werk om afschermen, afstand en toezicht. Alleen kleding of een bord beschermt niet tegen aanraking of een boog.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Invallende energie', 'De hitte die op werkafstand bij iemand aankomt'],
+            ['Vlambooggrens', 'De afstand waarop de energie tot 1,2 cal/cm² is gezakt'],
+            ['Zone voor werken onder spanning', 'Alleen speciaal opgeleide ploegen werken hier'],
+            ['Nabijheidszone', 'Werk met afschermen, afstand en toezicht'],
+          ],
+          why: 'De energie meet het gevaar, de vlambooggrens zegt hoe ver het reikt. De zones regelen wie waar mag werken en onder welke voorwaarden.',
+        },
+        {
+          q: 'Welke van deze maatregelen staan in de arbeidshygiënische strategie boven vlamboogkleding?',
+          kind: 'all',
+          options: ['Een gelaatsscherm met een hogere waarde', 'Spanningsloos werken volgens de vijf veiligheidsregels', 'Op afstand schakelen van buiten de ruimte', 'Handschoenen met een hogere waarde', 'Installaties die een interne vlamboog binnen houden'],
+          answers: ['Spanningsloos werken volgens de vijf veiligheidsregels', 'Op afstand schakelen van buiten de ruimte', 'Installaties die een interne vlamboog binnen houden'],
+          why: 'Die maatregelen halen het gevaar weg of houden mensen uit de buurt. Een scherm of handschoenen horen bij de kleding en dus onderaan.',
+        },
       ],
       situation: {
         scene: 'Bij een netbeheerder vraagt men je de geplande onderbrekingen voor klanten korter te maken. Een idee van een teamleider: meer schakelwerk en kleine klussen in de middenspanningsruimtes doen zonder het deel spanningsloos te maken, “met onze pakken aan”. De pakken hebben een waarde van 8 cal/cm²; op sommige velden staat 25.',
         ask: 'Hoe reageer je?',
         model: 'Ik zou zeggen dat het idee zo niet kan: op de velden met 25 dekken de pakken de energie niet, en kleding is sowieso de laatste linie. Ik zou de asset- en veiligheidsengineers vragen wat de energie verlaagt of mensen op afstand houdt: schakelen op afstand, onderhoudsinstellingen, vlamboogbestendige installaties. Daarna kijken we welke klussen de onderbreking veilig korter kunnen maken, en tellen we de winst alleen voor die klussen.',
-        rubric: [
-          'Benoemt het verschil tussen de waarde van het pak en het label',
-          'Ziet kleding als laatste linie, niet als het plan',
-          'Zoekt technische opties met de juiste specialisten',
-        ],
+        rubric: ['Benoemt het verschil tussen de waarde van het pak en het label', 'Ziet kleding als laatste linie, niet als het plan', 'Zoekt technische opties met de juiste specialisten'],
       },
       sayIt: 'Leg een projectleider in 60 seconden uit wat invallende energie is en waarom snellere beveiliging beter is dan een dikker pak.',
       terms: [
-        { term: 'Invallende energie', def: 'De hitte die een vlamboog op een bepaalde werkafstand afgeeft, in cal/cm².' },
-        { term: 'Vlambooggrens', def: 'De afstand tot een mogelijke vlamboog waarop de invallende energie tot ongeveer 1,2 cal/cm² is gezakt.' },
-        { term: 'Vlamboogwerende kleding', def: 'Kleding die getest is en een waarde in cal/cm² heeft tegen vlambogen; PBM, de laatste verdedigingslinie.' },
-        { term: 'Werken onder spanning', def: 'Werk in de zone waar je spanningvoerende delen aanraakt of kunt aanraken; alleen voor speciaal opgeleide ploegen met speciaal gereedschap en eigen procedures.' },
-        { term: 'Nabijheidszone', def: 'De zone rond de zone voor werken onder spanning, waar werk maatregelen vraagt zoals afschermen, afstand of toezicht.' },
+        {
+          term: 'Invallende energie',
+          def: 'De hitte die een vlamboog op een bepaalde werkafstand afgeeft, in cal/cm².',
+        },
+        {
+          term: 'Vlambooggrens',
+          def: 'De afstand tot een mogelijke vlamboog waarop de invallende energie tot ongeveer 1,2 cal/cm² is gezakt.',
+        },
+        {
+          term: 'Vlamboogwerende kleding',
+          def: 'Kleding die getest is en een waarde in cal/cm² heeft tegen vlambogen; PBM, de laatste verdedigingslinie.',
+        },
+        {
+          term: 'Werken onder spanning',
+          def: 'Werk in de zone waar je spanningvoerende delen aanraakt of kunt aanraken; alleen voor speciaal opgeleide ploegen met speciaal gereedschap en eigen procedures.',
+        },
+        {
+          term: 'Nabijheidszone',
+          def: 'De zone rond de zone voor werken onder spanning, waar werk maatregelen vraagt zoals afschermen, afstand of toezicht.',
+        },
       ],
     },
     {
