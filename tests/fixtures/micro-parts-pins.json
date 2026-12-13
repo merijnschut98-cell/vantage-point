@@ -4520,6 +4520,113 @@
       "price",
       "proof",
       "practice"
+    ],
+    "eng.itbasics.ipaddress": [
+      "subnet",
+      "router",
+      "dns",
+      "floor"
+    ],
+    "eng.itbasics.vlan": [
+      "vlan",
+      "firewall",
+      "request",
+      "paper"
+    ],
+    "eng.itbasics.segment": [
+      "itot",
+      "patch",
+      "dmz",
+      "zones",
+      "modem"
+    ],
+    "eng.itbasics.netdesign": [
+      "flat",
+      "inventory",
+      "bandwidth",
+      "spof",
+      "measure"
+    ],
+    "eng.itbasics.server": [
+      "onprem",
+      "vm",
+      "cloud",
+      "life",
+      "limits"
+    ],
+    "eng.itbasics.saas": [
+      "models",
+      "saas",
+      "shared",
+      "latency",
+      "rhythm"
+    ],
+    "eng.itbasics.backup": [
+      "backup",
+      "rporto",
+      "cost",
+      "rule",
+      "limits"
+    ],
+    "eng.itbasics.availability": [
+      "sla",
+      "failover",
+      "fallback",
+      "chain"
+    ],
+    "eng.itbasics.tables": [
+      "basics",
+      "keys",
+      "oneplace",
+      "practice"
+    ],
+    "eng.itbasics.sql": [
+      "intro",
+      "basics",
+      "group",
+      "join",
+      "practice"
+    ],
+    "eng.itbasics.reports": [
+      "causes",
+      "time",
+      "refresh",
+      "source"
+    ],
+    "eng.itbasics.datamodel": [
+      "fanout",
+      "null",
+      "star",
+      "owner",
+      "practice"
+    ],
+    "eng.itbasics.clientserver": [
+      "client",
+      "web",
+      "layers",
+      "account",
+      "practice"
+    ],
+    "eng.itbasics.api": [
+      "api",
+      "rest",
+      "status",
+      "pattern",
+      "practice"
+    ],
+    "eng.itbasics.integration": [
+      "queue",
+      "retry",
+      "errorq",
+      "mapping",
+      "practice"
+    ],
+    "eng.itbasics.releases": [
+      "version",
+      "notes",
+      "otap",
+      "support",
+      "rollback"
     ]
   }
 }
