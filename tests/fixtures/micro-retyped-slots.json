@@ -69,6 +69,10 @@
     "eng.quality.variation#r1": "sigma-band calculation, now: share of parts within 3 sigma (99.7%)",
     "eng.quality.capability#r1": "Cpk calculation, now: which distance Cpk uses (mean to nearest spec limit over 3 sigma)",
     "eng.quality.spc#r0": "control-limit calculation with A2, now: what happens to the control limits when the process spread grows (they are ±3σ of its own data and move apart)",
-    "eng.quality.controlplan#r1": "%GRR calculation (0.012 / 0.04 = 30%), now: judging a given %GRR against the 10/30% bands"
+    "eng.quality.controlplan#r1": "%GRR calculation (0.012 / 0.04 = 30%), now: judging a given %GRR against the 10/30% bands",
+    "eng.improve.isisnot#r0": "1.7% reject rate of the other seven cavities (400 - 280 = 120 over 7,000 parts), now: what it says when 280 of 400 rejects sit on one cavity (the defect is concentrated: look at what is special about that cavity)",
+    "eng.improve.data#r0": "3 / 0.005 = 600 rule-of-three sum (good parts needed to claim a rate under 0.5%), now: how the number of good parts needed changes with the rate you want to claim (the lower the rate, the more parts)",
+    "eng.improve.doe#r0": "16 runs = 2^4 sum for 4 factors, now: what happens to the number of runs of a full factorial when a factor is added (it doubles)",
+    "eng.improve.doe#r1": "40 N main effect sum ((240 + 260) / 2 - (200 + 220) / 2), now: how a main effect is found (the average at the high level minus the average at the low level)"
   }
 }

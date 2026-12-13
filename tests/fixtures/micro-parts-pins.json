@@ -3753,6 +3753,55 @@
       "proof",
       "critic",
       "brackets"
+    ],
+    "eng.improve.whys": [
+      "chain",
+      "rootcause",
+      "rules",
+      "practice"
+    ],
+    "eng.improve.fishbone": [
+      "bones",
+      "limits",
+      "combine",
+      "practice"
+    ],
+    "eng.improve.isisnot": [
+      "lines",
+      "distinction",
+      "strat",
+      "test",
+      "practice"
+    ],
+    "eng.improve.verify": [
+      "onoff",
+      "volume",
+      "escape",
+      "readacross",
+      "practice"
+    ],
+    "eng.improve.gemba": [
+      "see",
+      "observe",
+      "practice"
+    ],
+    "eng.improve.breakdown": [
+      "tbp",
+      "gap",
+      "target",
+      "practice"
+    ],
+    "eng.improve.data": [
+      "variation",
+      "rare",
+      "gauge",
+      "practice"
+    ],
+    "eng.improve.doe": [
+      "words",
+      "interaction",
+      "goodpractice",
+      "practice"
     ]
   }
 }
