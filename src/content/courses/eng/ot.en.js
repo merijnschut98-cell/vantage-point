@@ -849,26 +849,93 @@ export default {
           "why": "Bills of materials and routings are master data and are usually managed in the ERP. The MES gets a copy with the order."
         }
       ],
-      "teach": [
-        "Five kinds of systems work together on one order. The ERP knows what the customer wants and when. The MES spreads the work over lines and shifts. SCADA monitors the installation. The PLC runs the machine. And the HMI (human-machine interface), the touch screen on the machine, is where the operator sees and operates everything.\n\nThe PLC and SCADA were explained in the previous topic; here the point is what they pass to each other.",
-        "It starts with a production order in the ERP: make 2,000 caps of type A, ready on Thursday. Two lists belong to that order.\n\nThe bill of materials (BOM) says which materials go into one product and how much: 25 grams of granulate per cap. The routing says which operations, in which order, on which work center and how long: injection moulding on machine 4, 12 seconds per cycle.",
-        "Bill of materials and routing are master data: fixed information that comes back in many orders, such as part numbers, bills of materials and standard times. It is usually managed in the ERP and sent as a copy to the MES.\n\nIf the master data is wrong, everything after it is wrong. If it says 10 seconds cycle time while the machine manages 12, every shift looks too slow.",
-        "Who keeps what differs per company, but usually like this: the ERP has the order, the bill of materials and the stock. The MES has the actual start and stop times, scrap with reasons, and which material batch went into which product. The PLC has the current settings and the counter. SCADA and the historian keep the measurements over time.",
-        "What you hear in practice: “that’s in SAP” and “that’s in the machine” about the same number. Both can be true.\n\nTypical mistake: master data is copied once when the MES goes in and never maintained afterwards. Sharp question: “Who changes a cycle time when the machine gets faster, and in which system?”"
+      "parts": [
+        {
+          "id": "five",
+          "title": "Five systems, one order",
+          "teach": [
+            "Five kinds of systems work together on one order. The ERP knows what the customer wants and when. The MES spreads the work over lines and shifts. SCADA monitors the installation. The PLC runs the machine. And the HMI (human-machine interface), the touch screen on the machine, is where the operator sees and operates everything.\n\nThe PLC is the controller that runs the machine and SCADA is the screen system that watches the whole installation. The point here is what they pass to each other.",
+            "It starts with a production order in the ERP: make 2,000 caps of type A, ready on Thursday. Two lists belong to that order.\n\nThe bill of materials (BOM) says which materials go into one product and how much: 25 grams of granulate per cap. The routing says which operations, in which order, on which work center and how long: injection moulding on machine 4, 12 seconds per cycle."
+          ],
+          "why": [
+            "One order touches planning, scheduling, supervision, control and operation, and each job needs different information at a different speed. Giving each job its own system lets each be built for what it must do.",
+            "A plant must know what goes into a product and how it is made before it can plan. The BOM answers the first, the routing the second, so the ERP can work out material and time for any quantity."
+          ],
+          "simpler": [
+            "In a hospital the booking desk knows who needs treatment and when. The ward planner spreads patients over rooms and shifts. A monitor watches the heartbeats of the whole ward, the pump at a bed gives the medicine, and its small screen is where the nurse reads and presses.",
+            "A knitting pattern has a wool list: how much wool goes into a jumper. It also has the steps: which stitches in what order, and how long each part takes. Wool list and steps together tell you what to buy and how much time to plan for any number of jumpers."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "master",
+          "title": "Master data",
+          "teach": [
+            "Bill of materials and routing are master data: fixed information that comes back in many orders, such as part numbers, bills of materials and standard times. It is usually managed in the ERP and sent as a copy to the MES.\n\nIf the master data is wrong, everything after it is wrong. If it says 10 seconds cycle time while the machine manages 12, every shift looks too slow."
+          ],
+          "why": [
+            "Master data is read by every order, so one wrong figure is copied into all of them. The error is not made again and again; it is made once and then repeated in every report."
+          ],
+          "simpler": [
+            "A bathroom scale that is set too high makes everybody who steps on it look heavier than they are, week after week. Nobody’s diet is the problem; the fault sits in the scale and it shows up in every reading."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "whohas",
+          "title": "Who keeps what",
+          "teach": [
+            "Who keeps what differs per company, but usually like this: the ERP has the order, the bill of materials and the stock. The MES has the actual start and stop times, scrap with reasons, and which material batch went into which product. The PLC has the current settings and the counter. SCADA and the historian keep the measurements over time.",
+            "What you hear in practice: “that’s in SAP” and “that’s in the machine” about the same number. Both can be true.\n\nTypical mistake: master data is copied once when the MES goes in and never maintained afterwards. Sharp question: “Who changes a cycle time when the machine gets faster, and in which system?”"
+          ],
+          "why": [
+            "Each system sits where its data is created. The order is born in the ERP, the real start times in the MES and the counter in the PLC, so each keeps what it knows from direct contact.",
+            "A number can live in two systems with different ages, so two people quote it and differ. A copy made at start-up and then left alone slowly goes out of date, because no one owns the change."
+          ],
+          "simpler": [
+            "In a hotel the front desk holds the bookings and the guests’ names. Housekeeping knows which rooms are really cleaned and ready. The key card holds the code that works right now. Each fact lives where it is created.",
+            "A wall thermometer and a weather app each show the outside temperature, and each can be right because the app updated a while ago. Copy the app reading into a notebook and never refresh it, and by next season the notebook is plain wrong."
+          ],
+          "ask": [
+            "r0",
+            "r4"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "One order through the plant",
+          "example": {
+            "kind": "worked",
+            "text": "Follow one order: 2,000 caps, 25 grams of granulate per cap, on moulding machine 4.\n\nStep 1: the ERP creates the production order and calculates the material: 2,000 × 25 g = 50 kg of granulate. Step 2: the MES schedules the order on Tuesday early shift on machine 4. Step 3: the operator starts the order on the HMI; the PLC loads the settings for type A. Step 4: the PLC counts every cycle, SCADA shows progress, the historian stores the temperatures. Step 5: at the end the MES reports 1,960 good and 40 scrap back to the ERP."
+          },
+          "ask": [
+            "r1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Follow one order: 2,000 caps, 25 grams of granulate per cap, on moulding machine 4.\n\nStep 1: the ERP creates the production order and calculates the material: 2,000 × 25 g = 50 kg of granulate. Step 2: the MES schedules the order on Tuesday early shift on machine 4. Step 3: the operator starts the order on the HMI; the PLC loads the settings for type A. Step 4: the PLC counts every cycle, SCADA shows progress, the historian stores the temperatures. Step 5: at the end the MES reports 1,960 good and 40 scrap back to the ERP."
-      },
       "said": "What the planner says: “In SAP the order is at 2,000. What the machine actually makes of it, I only hear tomorrow from the MES.”",
       "recall": [
         {
-          "q": "An order is 4,000 cups. According to the bill of materials, one cup takes 15 grams of granulate. How many kilograms of granulate does the ERP reserve?",
-          "number": 60,
-          "tolerance": 0.5,
-          "unit": "kg",
-          "hint": "Number of cups times grams per cup, then convert grams to kilograms.",
-          "why": "4,000 × 15 g = 60,000 g; divided by 1,000 = 60 kg."
+          "q": "Which of these does the MES usually hold, rather than the ERP?",
+          "kind": "all",
+          "options": [
+            "The bill of materials of a product",
+            "The actual start and stop times",
+            "Scrap with the reasons",
+            "Which material batch went into which product",
+            "The stock of granulate in the warehouse"
+          ],
+          "answers": [
+            "The actual start and stop times",
+            "Scrap with the reasons",
+            "Which material batch went into which product"
+          ],
+          "why": "The MES keeps what really happened on the floor: times, scrap and batches. The bill of materials and the stock are kept in the ERP."
         },
         {
           "q": "What does a product’s routing say?",
@@ -902,6 +969,42 @@ export default {
           ],
           "answer": "Every shift seems slower than it really is",
           "why": "The standard is too tight, so every actual time looks like a loss. Wrong master data distorts every figure after it."
+        },
+        {
+          "q": "A planner quotes a cycle time for a product from SAP, and the operator quotes another from the machine. What is the best step to take?",
+          "options": [
+            "Find out which system owns the cycle time and who may change it",
+            "Delete the SAP number at once and trust the machine from now on",
+            "Keep the SAP number, because the ERP is the official record of the plant",
+            "Use the average of the two numbers in the reports"
+          ],
+          "answer": "Find out which system owns the cycle time and who may change it",
+          "why": "Two numbers for the same thing mean a copy has drifted. You fix it by finding the owner of the number, not by picking a winner."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each system to its job on one order.",
+          "kind": "match",
+          "pairs": [
+            [
+              "The ERP",
+              "Knows what the customer wants and when"
+            ],
+            [
+              "The MES",
+              "Spreads the work over lines and shifts"
+            ],
+            [
+              "SCADA",
+              "Monitors the installation"
+            ],
+            [
+              "The PLC",
+              "Runs the machine"
+            ]
+          ],
+          "why": "The ERP holds the customer’s order, the MES divides the work over lines and shifts, SCADA watches the installation and the PLC runs the machine."
         }
       ],
       "situation": {
@@ -955,26 +1058,88 @@ export default {
           "why": "If only good parts count for the booking, the consumption of the scrap is missing. ERP stock is then higher than what is really there."
         }
       ],
-      "teach": [
-        "ISA-95 describes two main flows between levels 4 and 3. Down goes the production schedule: what must be made. Up goes the production performance: what was really made and used. In short: orders down, confirmations up.\n\nMaster data also goes down, and sometimes a capacity overview goes up.",
-        "Down: the ERP sends the production order to the MES. The MES turns it into a work order: the job for one line or machine in one shift, in the right sequence.\n\nAt the start, the MES or the operator sends the recipe to the PLC. A recipe is the set of settings for that product: temperatures, speeds, times. That way nobody has to type them in by hand.",
-        "Up: the PLC counts, the MES collects counts, scrap and downtime. At the end of the order or shift the MES sends a confirmation to the ERP: so many good, so many scrap, so many hours.\n\nThe ERP uses it to book a goods receipt: the good parts go into stock. In SAP this is movement type 101, for example; the consumed material is booked out with 261.",
-        "Many companies use backflush: the ERP books the material out automatically from the bill of materials and the confirmed quantity, instead of scanning every bag of granulate. That saves a lot of manual work.\n\nBut backflush calculates with the standard and the confirmed quantity. If scrap is higher than the bill of materials assumes, or only the good quantity counts, the stock is no longer right. In SAP, confirmed scrap is normally included; the gap then comes from scrap that is never confirmed.",
-        "What you hear in practice: “stock in SAP is never right”. The cause is often in the confirmation: too late, wrong unit, or scrap that is not included.\n\nSharp question: “How often do we confirm, per part, per shift or per order, and is scrap confirmed too?” Per part is usually too much for the ERP; per week too little for the planner."
+      "parts": [
+        {
+          "id": "flows",
+          "title": "Two flows between levels",
+          "teach": [
+            "ISA-95 describes two main flows between levels 4 and 3. Down goes the production schedule: what must be made. Up goes the production performance: what was really made and used. In short: orders down, confirmations up.\n\nMaster data also goes down, and sometimes a capacity overview goes up.",
+            "Down: the ERP sends the production order to the MES. The MES turns it into a work order: the job for one line or machine in one shift, in the right sequence.\n\nAt the start, the MES or the operator sends the recipe to the PLC. A recipe is the set of settings for that product: temperatures, speeds, times. That way nobody has to type them in by hand."
+          ],
+          "why": [
+            "Planning and reporting travel in opposite directions and carry different content. Orders carry intentions and confirmations carry facts, so keeping them apart shows where a mismatch starts.",
+            "The ERP thinks in orders and quantities, while a line thinks in shifts and sequence. The work order translates between them, and the recipe saves typing settings that could go wrong."
+          ],
+          "simpler": [
+            "A mountain stream runs downhill while salmon swim up against it. In a plant the plan runs down like the stream, and the report of what really happened swims back up.",
+            "A gardener gets a list for today: which gardens, in which order. For each lawn the mower has a setting that says how short to cut. The list is the job for the day and the setting saves guessing."
+          ],
+          "ask": [
+            "r1",
+            "r0"
+          ]
+        },
+        {
+          "id": "back",
+          "title": "Confirmation and goods receipt",
+          "teach": [
+            "Up: the PLC counts, the MES collects counts, scrap and downtime. At the end of the order or shift the MES sends a confirmation to the ERP: so many good, so many scrap, so many hours.\n\nThe ERP uses it to book a goods receipt: the good parts go into stock. In SAP this is movement type 101, for example; the consumed material is booked out with 261."
+          ],
+          "why": [
+            "Stock in the ERP is only right if what was made arrives there in a form it can book. The confirmation is the message that carries this, so its content decides what the stock shows."
+          ],
+          "simpler": [
+            "A farmer tells the dairy how many crates of eggs were collected this morning, and the dairy writes that into its stock list. If the farmer forgets the cracked eggs, the list and the crates no longer agree."
+          ],
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        },
+        {
+          "id": "backflush",
+          "title": "Backflush and scrap",
+          "teach": [
+            "Many companies use backflush: the ERP books the material out automatically from the bill of materials and the confirmed quantity, instead of scanning every bag of granulate. That saves a lot of manual work.\n\nBut backflush calculates with the standard and the confirmed quantity. If scrap is higher than the bill of materials assumes, or only the good quantity counts, the stock is no longer right. In SAP, confirmed scrap is normally included; the gap then comes from scrap that is never confirmed.",
+            "What you hear in practice: “stock in SAP is never right”. The cause is often in the confirmation: too late, wrong unit, or scrap that is not included.\n\nSharp question: “How often do we confirm, per part, per shift or per order, and is scrap confirmed too?” Per part is usually too much for the ERP; per week too little for the planner."
+          ],
+          "why": [
+            "Backflush trades accuracy for effort: it books material from a formula instead of from a count. It is therefore only as good as the formula and the quantity fed into it.",
+            "Stock errors show up in the ERP but are made at the moment of confirming. So the useful questions are about timing, unit and scrap at that moment, not about recounting the warehouse."
+          ],
+          "simpler": [
+            "A café writes down the milk used from the number of coffees sold. Spilled coffees are never rung up, so the notebook says there is more milk than the jug really holds.",
+            "A club’s cash list never matches the money in the tin. The cause is usually in how payments get written down: late, in the wrong currency, or not at all. Counting the tin again does not repair that."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Scrap that was not confirmed",
+          "example": {
+            "kind": "worked",
+            "text": "Order: 1,000 caps, bill of materials 25 grams of granulate per cap. Made: 960 good, 40 scrap.\n\nStep 1: the MES confirms 960 good, but the 40 scrap is left out. Step 2: the ERP books a goods receipt of 960 caps. Step 3: backflush on the confirmed quantity books out 960 × 25 g = 24 kg of granulate. Step 4: really used is 1,000 × 25 g = 25 kg, because the scrap also took material. Step 5: after this order the ERP shows 1 kg of granulate too much. Fix: confirm the scrap too, so backflush calculates with the total quantity, or book the scrap separately as consumption."
+          },
+          "ask": [
+            "r2"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Order: 1,000 caps, bill of materials 25 grams of granulate per cap. Made: 960 good, 40 scrap.\n\nStep 1: the MES confirms 960 good, but the 40 scrap is left out. Step 2: the ERP books a goods receipt of 960 caps. Step 3: backflush on the confirmed quantity books out 960 × 25 g = 24 kg of granulate. Step 4: really used is 1,000 × 25 g = 25 kg, because the scrap also took material. Step 5: after this order the ERP shows 1 kg of granulate too much. Fix: confirm the scrap too, so backflush calculates with the total quantity, or book the scrap separately as consumption."
-      },
       "said": "What the logistics manager says: “According to SAP we have three bags left. In the warehouse there’s nothing.”",
       "recall": [
         {
-          "q": "An order: 2,000 parts made, of which 1,900 good and 100 scrap. The bill of materials says 40 grams per part. Backflush books out on the good parts only. How many kilograms of material are booked out too little?",
-          "number": 4,
-          "tolerance": 0.05,
-          "unit": "kg",
-          "hint": "Which parts did use material, but did not count for the booking?",
-          "why": "100 scrapped parts × 40 g = 4,000 g = 4 kg used but not booked out."
+          "q": "The ERP sends a production order to the MES. What does the MES turn it into?",
+          "options": [
+            "A goods receipt that puts the parts into stock",
+            "A recipe with the temperatures and speeds",
+            "A confirmation that tells the planner what is done",
+            "A work order for one line or machine in one shift"
+          ],
+          "answer": "A work order for one line or machine in one shift",
+          "why": "The production order is the ERP’s total. The MES breaks it into work orders that fit lines, machines and shifts."
         },
         {
           "q": "What goes up from MES to ERP according to ISA-95?",
@@ -1008,6 +1173,46 @@ export default {
           ],
           "answer": "Booking material out automatically via the BOM",
           "why": "It saves scanning, but calculates with the standard. If the standard is wrong, or scrap does not count, stock drifts."
+        },
+        {
+          "q": "A confirmation reaches the ERP. What does the ERP do with the good parts?",
+          "options": [
+            "Books a goods receipt that puts them into stock",
+            "Sends a new recipe to the PLC",
+            "Creates a work order for the next shift of the line",
+            "Changes the bill of materials of the product"
+          ],
+          "answer": "Books a goods receipt that puts them into stock",
+          "why": "The confirmation gives the ERP the numbers to book. Good parts go into stock as a goods receipt, and the consumed material is booked out."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Put these steps in the order they happen when an order is reported up.",
+          "kind": "order",
+          "items": [
+            "The PLC counts the parts",
+            "The MES collects counts, scrap and downtime",
+            "The MES sends a confirmation to the ERP",
+            "The ERP books the goods receipt"
+          ],
+          "why": "The count starts at the PLC, the MES collects and reports it, and the ERP books it."
+        },
+        {
+          "q": "Which of these can make the stock in the ERP drift from the stock on the shelf?",
+          "kind": "all",
+          "options": [
+            "Backflush on a bill of materials that is out of date",
+            "A recipe sent to the PLC at the start",
+            "A confirmation sent in the wrong unit",
+            "A PLC that counts the cycles",
+            "A work order planned in a good sequence"
+          ],
+          "answers": [
+            "Backflush on a bill of materials that is out of date",
+            "A confirmation sent in the wrong unit"
+          ],
+          "why": "Backflush uses the bill of materials and the confirmation to book material, so an old bill or a wrong unit makes the stock drift. A recipe, counting and sequencing do not touch the stock."
         }
       ],
       "situation": {
@@ -1053,36 +1258,98 @@ export default {
           "q": "A PLC counter can count up to 65,535 and then jumps back to 0. At 10:00 it reads 65,000, at 11:00 it reads 300. What does a naive interface calculate?",
           "options": [
             "An output of 835 parts in that hour",
-            "A negative output, or an error",
+            "A negative output, or an error message",
             "300 parts, because it starts again",
             "Nothing, the PLC reports the rollover to the MES itself"
           ],
-          "answer": "A negative output, or an error",
+          "answer": "A negative output, or an error message",
           "why": "300 − 65,000 is negative. An interface that does not know about rollover reports nonsense or skips the hour."
         }
       ],
-      "teach": [
-        "A lot goes wrong between PLC and MES in small things. Take the counter. A cumulative counter keeps going up: 10,000, 10,001, 10,002. The MES calculates output as the difference between two readings.\n\nThat is robust: if the MES misses a reading, the difference is still right at the next one. A counter that resets to zero after each reading loses parts when a reading is missed.",
-        "A counter has a maximum. A 16-bit counter (16 bits, 2¹⁶ = 65,536 values) counts from 0 to 65,535 and then jumps to 0: the rollover. A signed counter, which also has negative values, jumps from 32,767 to −32,768; the idea is the same. A PLC restart can also reset the counter to 0.\n\nThe interface must recognise both: if the new reading is lower than the previous one, it is a rollover or a reset, not negative output.",
-        "For important events a handshake is used: an agreed question and answer. The PLC sets a bit “new part ready” with the data; the MES reads it and sets a bit “received”; only then does the PLC get ready for the next part.\n\nThat way no part is lost if the MES is briefly slow. Without a handshake the next part overwrites the previous one.",
-        "Every value should have a time. A source timestamp is the moment the PLC or sensor captured the value, not the moment it arrived. With delay or buffering (store-and-forward, keeping data and sending it later) the difference can be minutes.\n\nIn addition there should be a quality flag: a marker that says whether the value is good, uncertain or bad, for example because the sensor is broken.",
-        "What you hear on the floor: “the MES counts fewer than the machine”. Often a missed reading with a resetting counter, a rollover, or test cycles the PLC counts anyway.\n\nSharp question for the integrator: “What does the interface do on a PLC restart, a rollover and a ten-minute network outage?” A good answer names the rule for each case."
+      "parts": [
+        {
+          "id": "counter",
+          "title": "Counters, rollover and reset",
+          "teach": [
+            "A lot goes wrong between PLC and MES in small things. Take the counter. A cumulative counter keeps going up: 10,000, 10,001, 10,002. The MES calculates output as the difference between two readings.\n\nThat is robust: if the MES misses a reading, the difference is still right at the next one. A counter that resets to zero after each reading loses parts when a reading is missed.",
+            "A counter has a maximum. A 16-bit counter (16 bits, 2¹⁶ = 65,536 values) counts from 0 to 65,535 and then jumps to 0: the rollover. A signed counter, which also has negative values, jumps from 32,767 to −32,768; the idea is the same. A PLC restart can also reset the counter to 0.\n\nThe interface must recognise both: if the new reading is lower than the previous one, it is a rollover or a reset, not negative output."
+          ],
+          "why": [
+            "A difference between two readings does not depend on how often you read. So a missed reading only delays the answer, it does not lose parts.",
+            "A counter is a fixed number of bits, so it has a highest value and then wraps around. A restart or reset also sets it back, so a lower reading has more than one possible cause."
+          ],
+          "simpler": [
+            "A pedometer keeps adding steps all day. Write down the number in the morning and in the evening, and the difference is the day’s walk. If you skip the note at lunchtime, the evening number minus the morning number still gives the right total.",
+            "A gas meter has wheels that turn up to the highest digit and then roll back to the start. A bill that simply subtracts the new reading from the old would show negative use at that moment, which is nonsense."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "handshake",
+          "title": "The handshake",
+          "teach": [
+            "For important events a handshake is used: an agreed question and answer. The PLC sets a bit “new part ready” with the data; the MES reads it and sets a bit “received”; only then does the PLC get ready for the next part.\n\nThat way no part is lost if the MES is briefly slow. Without a handshake the next part overwrites the previous one."
+          ],
+          "why": [
+            "The PLC runs on its own rhythm and the MES on another. A confirmation in each direction makes the sender wait until the receiver really has the data before it moves on."
+          ],
+          "simpler": [
+            "In a relay race the runner keeps hold of the baton until the next runner has clearly grabbed it. Only then does the runner let go, so the baton is never dropped between hands."
+          ],
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "time",
+          "title": "Source time and quality",
+          "teach": [
+            "Every value should have a time. A source timestamp is the moment the PLC or sensor captured the value, not the moment it arrived. With delay or buffering (store-and-forward, keeping data and sending it later) the difference can be minutes.\n\nIn addition there should be a quality flag: a marker that says whether the value is good, uncertain or bad, for example because the sensor is broken.",
+            "What you hear on the floor: “the MES counts fewer than the machine”. Often a missed reading with a resetting counter, a rollover, or test cycles the PLC counts anyway.\n\nSharp question for the integrator: “What does the interface do on a PLC restart, a rollover and a ten-minute network outage?” A good answer names the rule for each case."
+          ],
+          "why": [
+            "A value is only useful if you know when it was true. The moment of capture stays correct however long the data waits on the way, while the arrival time depends on the network.",
+            "Most gaps between machine and MES come from small things in the link, not from big faults. So the sharp question asks what the interface does in each awkward case, not whether it works on a good day."
+          ],
+          "simpler": [
+            "A holiday photo shows the moment it was taken, not the moment you uploaded it from a café days later. A tag such as “blurry” tells you how far to trust it.",
+            "A turnstile at a festival counts fewer visitors than the tickets sold. The cause is often a gate that was reset or a visitor who slipped in during the reset, not a lazy turnstile."
+          ],
+          "ask": [
+            "r2",
+            "r4",
+            "c1"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "A drop in the reading",
+          "example": {
+            "kind": "faded",
+            "text": "A 16-bit counter (0 to 65,535) on a press. Reading at 08:00: 65,200. At 09:00: 450. At 10:00: 1,650.\n\nFrom 09:00 to 10:00 is simple: 1,650 − 450 = 1,200 strokes. From 08:00 to 09:00 the new reading is lower than the old one: rollover or reset.",
+            "ask": "How many strokes did the press make between 08:00 and 09:00 if it was a rollover, and how do you check it was not a restart after all?",
+            "reveal": "With a rollover: from 65,200 to 65,535 and then to 0 is 65,536 − 65,200 = 336 steps, plus 450 after: 786 strokes. That is plausible but lower than the next hour’s 1,200, so also look for a stop in that hour.\n\nCheck: look in the alarm log or the historian whether the PLC restarted around that time. With a restart the counter would count from 0 and the strokes before the restart are unknown. A good interface records both cases instead of guessing."
+          },
+          "ask": [
+            "r0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "A 16-bit counter (0 to 65,535) on a press. Reading at 08:00: 65,200. At 09:00: 450. At 10:00: 1,650.\n\nFrom 09:00 to 10:00 is simple: 1,650 − 450 = 1,200 strokes. From 08:00 to 09:00 the new reading is lower than the old one: rollover or reset.",
-        "ask": "How many strokes did the press make between 08:00 and 09:00 if it was a rollover, and how do you check it was not a restart after all?",
-        "reveal": "With a rollover: from 65,200 to 65,535 and then to 0 is 65,536 − 65,200 = 336 steps, plus 450 after: 786 strokes. That is plausible but lower than the next hour’s 1,200, so also look for a stop in that hour.\n\nCheck: look in the alarm log or the historian whether the PLC restarted around that time. With a restart the counter would count from 0 and the strokes before the restart are unknown. A good interface records both cases instead of guessing."
-      },
       "said": "What the integrator says: “We read the cumulative counter with a source timestamp. On a drop we flag rollover or reset, we never calculate negative.”",
       "recall": [
         {
-          "q": "A 16-bit counter (0 to 65,535) reads 65,400 at 14:00 and 250 at 15:00. There was no restart. How many parts were counted in that hour?",
-          "number": 386,
-          "tolerance": 0.5,
-          "unit": "parts",
-          "hint": "First count the steps until the counter is back at 0, then add the 15:00 reading.",
-          "why": "65,536 − 65,400 = 136 steps to the rollover; 136 + 250 = 386 parts."
+          "q": "A counter read 9,000 an hour ago and now reads 12, while its maximum is far higher. What is the most likely cause?",
+          "options": [
+            "The counter reached its maximum and rolled over",
+            "The machine ran backwards for a while",
+            "The PLC restarted or the counter was reset",
+            "Parts were returned from the customer"
+          ],
+          "answer": "The PLC restarted or the counter was reset",
+          "why": "A counter that is far from its maximum cannot roll over. A restart or a reset is the likely cause, and the parts before it are not known."
         },
         {
           "q": "Why is a cumulative counter more robust than a counter that resets to zero after each reading?",
@@ -1116,6 +1383,49 @@ export default {
           ],
           "answer": "A part being lost when the MES is briefly slow",
           "why": "The PLC waits for the MES to confirm before it prepares the data of the next part."
+        },
+        {
+          "q": "A value arrives at the MES with the quality flag “bad”. What should the MES do?",
+          "options": [
+            "Store it as bad and keep it out of calculations",
+            "Use it as normal, because the PLC sent it to the MES",
+            "Correct it with the average of the last values",
+            "Stop the line until someone checks the sensor"
+          ],
+          "answer": "Store it as bad and keep it out of calculations",
+          "why": "A quality flag tells you whether to trust a value. A bad value is kept as a fact about the sensor, but it must not feed output or OEE figures."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Put the steps of a handshake in order.",
+          "kind": "order",
+          "items": [
+            "The PLC sets “new part ready” and the data",
+            "The MES reads the data",
+            "The MES sets “received”",
+            "The PLC prepares the next part"
+          ],
+          "why": "The PLC offers a part, the MES reads and confirms it, and only then does the PLC move on to the next part."
+        },
+        {
+          "q": "Match each situation to the rule a good interface applies.",
+          "kind": "match",
+          "pairs": [
+            [
+              "A reading lower than the one before",
+              "Treat it as a rollover or reset"
+            ],
+            [
+              "A value from a broken sensor",
+              "Give it a quality flag of bad"
+            ],
+            [
+              "A network outage of ten minutes",
+              "Buffer the data and send it later with its source time"
+            ]
+          ],
+          "why": "A drop means rollover or reset, a broken sensor gets a bad flag, and during an outage the data is kept and sent later with the time it was captured."
         }
       ],
       "situation": {
@@ -1169,28 +1479,95 @@ export default {
           "why": "The PLC counts cycles, the MES good and bad parts, the ERP what has been booked so far. You must explain the differences, not polish them away."
         }
       ],
-      "teach": [
-        "Every interface raises the question: which system leads? The system of record for a piece of data is the system where it officially arises and is changed. The others read a copy.\n\nCommon: the ERP leads for parts, bills of materials, routings and orders. The MES for actual times, scrap and which batch went into which product. The PLC for the current settings and counters.",
-        "Granularity is the level of detail at which you exchange data: per part, per shift or per order. The ERP usually wants to hear per order or per shift what was made; every part separately makes it slow and cluttered. The MES, on the other hand, does want to know per part or per minute what happens at the PLC.\n\nChoose deliberately per flow, and write down why.",
-        "Also ask what happens in an outage. If the ERP is down, the MES must keep confirmations and send them later, without sending them twice. If the MES is down, the floor needs a paper or local fallback, and someone to enter it afterwards.\n\nMessages that get stuck belong in an error queue that someone checks every day; see IT fundamentals, lesson “Interfaces that break”.",
-        "Reconciliation is regularly comparing the same numbers in two systems and explaining the differences. For example every morning: good parts per order in the MES against the ERP.\n\nA small, explained difference is normal, such as the last shift not yet confirmed. A growing, unexplained difference is an interface failing silently.",
-        "Every interface needs an interface owner: one person or team responsible for it working, for picking up errors and for agreeing changes. Without an owner, IT points to the MES supplier and the supplier to the SAP partner.\n\nSharp question in every project: “Who does the operator call at three in the morning when the confirmation gets stuck, and who does that person call?”"
+      "parts": [
+        {
+          "id": "record",
+          "title": "Who leads, how much detail",
+          "teach": [
+            "Every interface raises the question: which system leads? The system of record for a piece of data is the system where it officially arises and is changed. The others read a copy.\n\nCommon: the ERP leads for parts, bills of materials, routings and orders. The MES for actual times, scrap and which batch went into which product. The PLC for the current settings and counters.",
+            "Granularity is the level of detail at which you exchange data: per part, per shift or per order. The ERP usually wants to hear per order or per shift what was made; every part separately makes it slow and cluttered. The MES, on the other hand, does want to know per part or per minute what happens at the PLC.\n\nChoose deliberately per flow, and write down why."
+          ],
+          "why": [
+            "When two systems hold the same fact, one of them has to be allowed to change it. The system where a fact is created is the natural owner, so copies in other systems are read-only.",
+            "Detail costs capacity: every extra message has to be sent, stored and checked. The right level is the finest one the receiver can really use, so what each side needs decides it."
+          ],
+          "simpler": [
+            "A population register holds the official address of every resident. The bank, the dentist and the tax office carry a copy. If a copy is wrong you change the register, not the copy.",
+            "A marathon gives the newspaper a finishing time and nothing more. The runner’s watch records every step. The newspaper would drown in steps, and the runner would learn nothing from a finishing time alone."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "failure",
+          "title": "Outage, queue and reconciliation",
+          "teach": [
+            "Also ask what happens in an outage. If the ERP is down, the MES must keep confirmations and send them later, without sending them twice. If the MES is down, the floor needs a paper or local fallback, and someone to enter it afterwards.\n\nMessages that get stuck belong in an error queue: a list where each failed message waits until someone retries or fixes it. Someone must check that list every day.",
+            "Reconciliation is regularly comparing the same numbers in two systems and explaining the differences. For example every morning: good parts per order in the MES against the ERP.\n\nA small, explained difference is normal, such as the last shift not yet confirmed. A growing, unexplained difference is an interface failing silently."
+          ],
+          "why": [
+            "Systems go down at times, and a message sent while one is down must be neither lost nor sent twice. So a plan is needed for what is kept, where it waits and who looks at it.",
+            "Two systems that should agree can drift apart without any alarm. Comparing the same numbers on a schedule is the only way to see the drift while it is still small."
+          ],
+          "simpler": [
+            "At a station, items left behind go into a lost-property box. If nobody empties the box and looks at what is in it, the owners never get their things back and the pile grows.",
+            "At the end of the evening a cinema compares the tickets sold with the people in the seats. A small gap for a late arrival is fine. A gap that grows week after week means something is wrong at the entrance."
+          ],
+          "ask": [
+            "r0",
+            "r4"
+          ]
+        },
+        {
+          "id": "owner",
+          "title": "The interface owner",
+          "teach": [
+            "Every interface needs an interface owner: one person or team responsible for it working, for picking up errors and for agreeing changes. Without an owner, IT points to the MES supplier and the supplier to the SAP partner.\n\nSharp question in every project: “Who does the operator call at three in the morning when the confirmation gets stuck, and who does that person call?”"
+          ],
+          "why": [
+            "When something stops at the border between two systems, each side can say the fault is on the other side. A named owner removes that argument, because someone is answerable for the whole path."
+          ],
+          "simpler": [
+            "An elevator has an emergency button that rings in a control room. If nobody is named to pick up, the people inside wait and each company points at another. A named person on duty ends that."
+          ],
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "A week on line 2",
+          "example": {
+            "kind": "faded",
+            "text": "Reconciliation over one week on line 2. The PLC counted 10,240 cycles. The MES recorded 9,980 good and 180 scrap: 10,160 together. The ERP has booked 9,700 good parts.\n\nThe operators run a few test cycles at every shift change. Sunday’s night shift is only confirmed on Monday morning. The error queue holds two messages with 0 parts in total.",
+            "ask": "Explain both differences: PLC against MES, and MES against ERP. Which difference calls for action?",
+            "reveal": "PLC against MES: 10,240 − 10,160 = 80 cycles. That fits test cycles at the shift changes, which the PLC counts and the MES does not see as product. Check the number of changes times the test cycles per change.\n\nMES against ERP: 9,980 − 9,700 = 280 good parts. That fits Sunday’s night shift not yet confirmed. If it is in the ERP by Monday afternoon, everything is explained. If the difference is still there then, the interface is failing silently and the interface owner must find out why."
+          },
+          "ask": [
+            "r2"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Reconciliation over one week on line 2. The PLC counted 10,240 cycles. The MES recorded 9,980 good and 180 scrap: 10,160 together. The ERP has booked 9,700 good parts.\n\nThe operators run a few test cycles at every shift change. Sunday’s night shift is only confirmed on Monday morning. The error queue holds two messages with 0 parts in total.",
-        "ask": "Explain both differences: PLC against MES, and MES against ERP. Which difference calls for action?",
-        "reveal": "PLC against MES: 10,240 − 10,160 = 80 cycles. That fits test cycles at the shift changes, which the PLC counts and the MES does not see as product. Check the number of changes times the test cycles per change.\n\nMES against ERP: 9,980 − 9,700 = 280 good parts. That fits Sunday’s night shift not yet confirmed. If it is in the ERP by Monday afternoon, everything is explained. If the difference is still there then, the interface is failing silently and the interface owner must find out why."
-      },
       "said": "What the SAP consultant says: “The ERP calculates with what is confirmed. If the MES sends nothing, I can book nothing.”",
       "recall": [
         {
-          "q": "This month the MES recorded 48,500 good parts, the ERP 46,100. The last shift, 1,900 parts, has not been confirmed yet. How many parts are then still unexplained?",
-          "number": 500,
-          "tolerance": 0.5,
-          "unit": "parts",
-          "hint": "First work out the total difference between MES and ERP, then subtract the explained part.",
-          "why": "48,500 − 46,100 = 2,400 parts difference; 2,400 − 1,900 = 500 parts unexplained."
+          "q": "Which of these belong in a plan for outages of the MES–ERP interface?",
+          "kind": "all",
+          "options": [
+            "Parts are sent to the ERP one by one",
+            "The MES keeps confirmations when the ERP is down and sends them later",
+            "The MES may rewrite master data that differs",
+            "A paper or local fallback when the MES is down",
+            "An error queue that someone checks daily"
+          ],
+          "answers": [
+            "The MES keeps confirmations when the ERP is down and sends them later",
+            "A paper or local fallback when the MES is down",
+            "An error queue that someone checks daily"
+          ],
+          "why": "A good plan keeps messages while a system is down, gives the floor a fallback and puts stuck messages where someone looks. Sending every part or letting both systems change master data makes things worse."
         },
         {
           "q": "Which system is usually the system of record for bills of materials and routings?",
@@ -1207,11 +1584,11 @@ export default {
           "q": "At what granularity does the ERP usually want to hear what was made?",
           "options": [
             "Per part, straight after the cycle",
-            "Per order or per shift",
+            "Per order or per shift of the line",
             "Per hour, for the production meeting",
             "Per quarter, at the year-end close"
           ],
-          "answer": "Per order or per shift",
+          "answer": "Per order or per shift of the line",
           "why": "Per part is too much for the ERP; per quarter too little for stock and planning. Per order or shift is common."
         },
         {
@@ -1224,6 +1601,38 @@ export default {
           ],
           "answer": "Keeping the interface working and handling errors",
           "why": "Without an owner, IT, the MES supplier and the ERP partner point at each other and errors stay put."
+        },
+        {
+          "q": "After the morning reconciliation of MES against ERP, which difference should worry you most?",
+          "options": [
+            "A small gap because the last shift is not yet confirmed",
+            "A gap that disappears once the late shift is confirmed",
+            "A small gap that matches the test cycles at shift changes",
+            "A gap that grows every week and nobody can explain"
+          ],
+          "answer": "A gap that grows every week and nobody can explain",
+          "why": "Small explained differences are normal. A growing difference without an explanation is an interface failing silently."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each problem to the agreement that catches it.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Messages stuck between the systems",
+              "An error queue that is checked every day"
+            ],
+            [
+              "Numbers drifting apart without a signal",
+              "A reconciliation with a limit for action"
+            ],
+            [
+              "Nobody picks up when the link breaks at night",
+              "A named interface owner"
+            ]
+          ],
+          "why": "A stuck message needs a queue someone checks, drift needs a reconciliation with a limit, and a break at night needs an owner who is answerable."
         }
       ],
       "situation": {

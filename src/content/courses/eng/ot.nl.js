@@ -849,26 +849,93 @@ export default {
           "why": "Stuklijsten en routings zijn stamdata en worden meestal in het ERP beheerd. Het MES krijgt een kopie mee met de order."
         }
       ],
-      "teach": [
-        "Bij één order werken vijf soorten systemen samen. Het ERP weet wat de klant wil en wanneer. Het MES verdeelt het werk over lijnen en diensten. SCADA bewaakt de installatie. De PLC stuurt de machine. En de HMI (human-machine interface), het aanraakscherm aan de machine, is waar de operator alles ziet en bedient.\n\nDe PLC en SCADA zijn in het vorige onderwerp uitgelegd; hier gaat het om wat ze aan elkaar doorgeven.",
-        "Het begint met een productieorder (production order) in het ERP: maak 2.000 doppen van type A, klaar op donderdag. Bij die order horen twee lijsten.\n\nDe stuklijst (bill of materials, BOM) zegt welke materialen er in één product gaan en hoeveel: 25 gram granulaat per dop. De routing zegt welke bewerkingen in welke volgorde, op welk werkcentrum en hoe lang: spuitgieten op machine 4, 12 seconden per cyclus.",
-        "Stuklijst en routing zijn stamdata (master data): gegevens die vastliggen en bij veel orders terugkomen, zoals artikelnummers, stuklijsten en standaardtijden. Ze worden meestal in het ERP beheerd en gaan als kopie mee naar het MES.\n\nKloppen de stamdata niet, dan klopt alles erna niet. Staat er 10 seconden cyclustijd terwijl de machine er 12 haalt, dan lijkt elke dienst te traag.",
-        "Wie wat bewaart, verschilt per bedrijf, maar meestal zo: het ERP heeft de order, de stuklijst en de voorraad. Het MES heeft de werkelijke start- en stoptijden, de afkeur met redenen en welke batch materiaal in welk product ging. De PLC heeft de instellingen van dit moment en de teller. SCADA en de historian bewaren de meetwaarden in de tijd.",
-        "Wat je in de praktijk hoort: “dat staat in SAP” en “dat zit in de machine” over hetzelfde getal. Allebei kan waar zijn.\n\nTypische fout: de stamdata worden bij de MES-invoering eenmalig overgenomen en daarna niet meer bijgehouden. Scherpe vraag: “Wie wijzigt een cyclustijd als de machine sneller gaat, en in welk systeem?”"
+      "parts": [
+        {
+          "id": "five",
+          "title": "Vijf systemen, één order",
+          "teach": [
+            "Bij één order werken vijf soorten systemen samen. Het ERP weet wat de klant wil en wanneer. Het MES verdeelt het werk over lijnen en diensten. SCADA bewaakt de installatie. De PLC stuurt de machine. En de HMI (human-machine interface), het aanraakscherm aan de machine, is waar de operator alles ziet en bedient.\n\nDe PLC is de regelaar die de machine aanstuurt en SCADA is het schermsysteem dat de hele installatie in de gaten houdt. Hier gaat het om wat ze aan elkaar doorgeven.",
+            "Het begint met een productieorder (production order) in het ERP: maak 2.000 doppen van type A, klaar op donderdag. Bij die order horen twee lijsten.\n\nDe stuklijst (bill of materials, BOM) zegt welke materialen er in één product gaan en hoeveel: 25 gram granulaat per dop. De routing zegt welke bewerkingen in welke volgorde, op welk werkcentrum en hoe lang: spuitgieten op machine 4, 12 seconden per cyclus."
+          ],
+          "why": [
+            "Eén order raakt planning, indeling, toezicht, besturing en bediening, en elke taak heeft andere informatie nodig in een ander tempo. Door elke taak een eigen systeem te geven, kan elk systeem gebouwd worden voor wat het moet doen.",
+            "Een fabriek moet weten wat er in een product gaat en hoe het gemaakt wordt voordat er te plannen valt. De stuklijst beantwoordt het ene, de routing het andere, zodat het ERP materiaal en tijd kan uitrekenen."
+          ],
+          "simpler": [
+            "In een ziekenhuis weet de afsprakenbalie wie wanneer behandeld moet worden. De afdelingsplanner verdeelt patiënten over kamers en diensten. Een monitor volgt de hartslag van de hele afdeling, de pomp bij het bed geeft de medicijnen, en het schermpje erop is waar de verpleegkundige leest en indrukt.",
+            "Een breipatroon heeft een wollijst: hoeveel wol er in een trui gaat. Het heeft ook de stappen: welke steken in welke volgorde, en hoe lang elk deel duurt. Wollijst en stappen samen vertellen wat je moet kopen en hoeveel tijd je moet uittrekken voor elk aantal truien."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "master",
+          "title": "Stamdata",
+          "teach": [
+            "Stuklijst en routing zijn stamdata (master data): gegevens die vastliggen en bij veel orders terugkomen, zoals artikelnummers, stuklijsten en standaardtijden. Ze worden meestal in het ERP beheerd en gaan als kopie mee naar het MES.\n\nKloppen de stamdata niet, dan klopt alles erna niet. Staat er 10 seconden cyclustijd terwijl de machine er 12 haalt, dan lijkt elke dienst te traag."
+          ],
+          "why": [
+            "Stamdata worden door elke order gelezen, dus één fout getal wordt in alle orders meegenomen. De fout wordt niet steeds opnieuw gemaakt, maar één keer en daarna in elk rapport herhaald."
+          ],
+          "simpler": [
+            "Een personenweegschaal die te hoog staat afgesteld, laat iedereen die erop stapt zwaarder lijken dan ze zijn, week na week. Aan het eten ligt het niet; de fout zit in de weegschaal en zie je in elke meting terug."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "whohas",
+          "title": "Wie bewaart wat",
+          "teach": [
+            "Wie wat bewaart, verschilt per bedrijf, maar meestal zo: het ERP heeft de order, de stuklijst en de voorraad. Het MES heeft de werkelijke start- en stoptijden, de afkeur met redenen en welke batch materiaal in welk product ging. De PLC heeft de instellingen van dit moment en de teller. SCADA en de historian bewaren de meetwaarden in de tijd.",
+            "Wat je in de praktijk hoort: “dat staat in SAP” en “dat zit in de machine” over hetzelfde getal. Allebei kan waar zijn.\n\nTypische fout: de stamdata worden bij de MES-invoering eenmalig overgenomen en daarna niet meer bijgehouden. Scherpe vraag: “Wie wijzigt een cyclustijd als de machine sneller gaat, en in welk systeem?”"
+          ],
+          "why": [
+            "Elk systeem staat waar de eigen gegevens ontstaan. De order ontstaat in het ERP, de echte starttijden in het MES en de teller in de PLC, dus elk bewaart wat het uit eerste hand weet.",
+            "Een getal kan in twee systemen staan met een verschillende leeftijd, waardoor twee mensen het noemen en toch verschillen. Een kopie die bij de start is gemaakt en daarna met rust gelaten, loopt langzaam achter omdat niemand de wijziging bezit."
+          ],
+          "simpler": [
+            "In een hotel heeft de receptie de reserveringen en de namen van de gasten. De huishouding weet welke kamers echt schoon en klaar zijn. De sleutelkaart bevat de code die nu werkt. Elk gegeven woont waar het ontstaat.",
+            "Een thermometer aan de muur en een weer-app laten de buitentemperatuur zien, en elk kan kloppen omdat de app een tijdje geleden is bijgewerkt. Schrijf de waarde uit de app in een schriftje en ververs die nooit meer, en volgend seizoen klopt het schriftje echt niet meer."
+          ],
+          "ask": [
+            "r0",
+            "r4"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Eén order door de fabriek",
+          "example": {
+            "kind": "worked",
+            "text": "Volg één order: 2.000 doppen, 25 gram granulaat per dop, op spuitgietmachine 4.\n\nStap 1: het ERP maakt de productieorder en rekent het materiaal uit: 2.000 × 25 g = 50 kg granulaat. Stap 2: het MES plant de order op dinsdag in de vroege dienst op machine 4. Stap 3: de operator start de order op de HMI; de PLC laadt de instellingen voor type A. Stap 4: de PLC telt elke cyclus, SCADA toont de voortgang, de historian bewaart de temperaturen. Stap 5: het MES meldt aan het eind 1.960 goed en 40 afkeur terug aan het ERP."
+          },
+          "ask": [
+            "r1"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Volg één order: 2.000 doppen, 25 gram granulaat per dop, op spuitgietmachine 4.\n\nStap 1: het ERP maakt de productieorder en rekent het materiaal uit: 2.000 × 25 g = 50 kg granulaat. Stap 2: het MES plant de order op dinsdag in de vroege dienst op machine 4. Stap 3: de operator start de order op de HMI; de PLC laadt de instellingen voor type A. Stap 4: de PLC telt elke cyclus, SCADA toont de voortgang, de historian bewaart de temperaturen. Stap 5: het MES meldt aan het eind 1.960 goed en 40 afkeur terug aan het ERP."
-      },
       "said": "Wat de planner zegt: “In SAP staat de order op 2.000. Wat de machine er echt van maakt, hoor ik pas morgen van het MES.”",
       "recall": [
         {
-          "q": "Een order is 4.000 bekers. Volgens de stuklijst gaat er 15 gram granulaat in één beker. Hoeveel kilogram granulaat reserveert het ERP?",
-          "number": 60,
-          "tolerance": 0.5,
-          "unit": "kg",
-          "hint": "Aantal bekers maal gram per beker, en reken grammen om naar kilogrammen.",
-          "why": "4.000 × 15 g = 60.000 g; gedeeld door 1.000 = 60 kg."
+          "q": "Welke van deze bewaart het MES meestal, en niet het ERP?",
+          "kind": "all",
+          "options": [
+            "De stuklijst van een product",
+            "De werkelijke start- en stoptijden",
+            "Afkeur met de redenen",
+            "Welke batch materiaal in welk product ging",
+            "De voorraad granulaat in het magazijn"
+          ],
+          "answers": [
+            "De werkelijke start- en stoptijden",
+            "Afkeur met de redenen",
+            "Welke batch materiaal in welk product ging"
+          ],
+          "why": "Het MES bewaart wat er echt op de vloer gebeurde: tijden, afkeur en batches. De stuklijst en de voorraad staan in het ERP."
         },
         {
           "q": "Wat zegt de routing van een product?",
@@ -895,13 +962,49 @@ export default {
         {
           "q": "In de stamdata staat 10 seconden cyclustijd; de machine haalt er 12. Wat zie je in de rapportage?",
           "options": [
-            "Elke dienst lijkt beter te presteren dan hij doet",
+            "Elke dienst lijkt beter te presteren dan in werkelijkheid",
             "De machine wordt automatisch sneller gezet",
             "Het MES past de stamdata automatisch aan de werkelijke tijd aan",
-            "Elke dienst lijkt trager te zijn dan hij is"
+            "Elke dienst lijkt trager dan in werkelijkheid"
           ],
-          "answer": "Elke dienst lijkt trager te zijn dan hij is",
+          "answer": "Elke dienst lijkt trager dan in werkelijkheid",
           "why": "De norm is te scherp, dus elke werkelijke tijd lijkt een verlies. Foute stamdata vertekenen alle cijfers erna."
+        },
+        {
+          "q": "Een planner noemt een cyclustijd van een product uit SAP, en de operator noemt een andere van de machine. Wat is de beste stap?",
+          "options": [
+            "Uitzoeken welk systeem de cyclustijd beheert en wie die mag wijzigen",
+            "Het SAP-getal wissen en voortaan de machine vertrouwen",
+            "Het SAP-getal houden, want het ERP is de officiële administratie van het bedrijf",
+            "Het gemiddelde van de twee getallen in de rapporten gebruiken"
+          ],
+          "answer": "Uitzoeken welk systeem de cyclustijd beheert en wie die mag wijzigen",
+          "why": "Twee getallen voor hetzelfde betekent dat een kopie is gaan afwijken. Je lost het op door de eigenaar van het getal te zoeken, niet door een winnaar te kiezen."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elk systeem aan de taak bij een order.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Het ERP",
+              "Weet wat de klant wil en wanneer"
+            ],
+            [
+              "Het MES",
+              "Verdeelt het werk over lijnen en diensten"
+            ],
+            [
+              "SCADA",
+              "Bewaakt de installatie"
+            ],
+            [
+              "De PLC",
+              "Stuurt de machine"
+            ]
+          ],
+          "why": "Het ERP heeft de order van de klant, het MES verdeelt het werk over lijnen en diensten, SCADA bewaakt de installatie en de PLC stuurt de machine."
         }
       ],
       "situation": {
@@ -955,26 +1058,88 @@ export default {
           "why": "Als alleen de goede stuks tellen voor het afboeken, mist het verbruik van de afkeur. De voorraad in het ERP is dan hoger dan wat er echt ligt."
         }
       ],
-      "teach": [
-        "ISA-95 beschrijft twee hoofdstromen tussen niveau 4 en 3. Omlaag gaat de productieplanning (production schedule): wat er gemaakt moet worden. Omhoog gaan de productieprestaties (production performance): wat er echt gemaakt en verbruikt is. Kort: orders omlaag, terugmeldingen omhoog.\n\nDaarnaast gaan stamdata omlaag, en soms gaat een capaciteitsoverzicht omhoog.",
-        "Omlaag: het ERP stuurt de productieorder naar het MES. Het MES maakt er een werkorder (work order) van: de opdracht voor één lijn of machine in één dienst, met de juiste volgorde.\n\nBij de start stuurt het MES of de operator het recept naar de PLC. Een recept (recipe) is de set instellingen voor dat product: temperaturen, snelheden, tijden. Zo hoeft niemand ze met de hand in te typen.",
-        "Omhoog: de PLC telt, het MES verzamelt tellingen, afkeur en stilstand. Aan het eind van de order of dienst stuurt het MES een terugmelding (confirmation) naar het ERP: zoveel goed, zoveel afkeur, zoveel uur.\n\nHet ERP boekt daarmee een goederenontvangst (goods receipt): de goede stuks komen op voorraad. In SAP heet dat bijvoorbeeld bewegingssoort (movement type) 101; het verbruikte materiaal gaat eraf met 261.",
-        "Veel bedrijven gebruiken backflush: het ERP boekt het materiaal automatisch af op basis van de stuklijst en de teruggemelde hoeveelheid, in plaats van elke zak granulaat te scannen. Dat scheelt veel handwerk.\n\nMaar backflush rekent met de norm en met de teruggemelde hoeveelheid. Is de afkeur hoger dan de stuklijst aanneemt, of telt alleen de goede hoeveelheid, dan klopt de voorraad niet meer. In SAP telt teruggemelde afkeur normaal mee; het gat zit dan in afkeur die niet wordt teruggemeld.",
-        "Wat je in de praktijk hoort: “de voorraad in SAP klopt nooit”. Vaak zit de oorzaak in de terugmelding: te laat, verkeerde eenheid, of afkeur die niet meegaat.\n\nScherpe vraag: “Hoe vaak melden we terug, per stuk, per dienst of per order, en wordt de afkeur ook teruggemeld?” Per stuk is meestal te veel voor het ERP, per week te weinig voor de planner."
+      "parts": [
+        {
+          "id": "flows",
+          "title": "Twee stromen tussen niveaus",
+          "teach": [
+            "ISA-95 beschrijft twee hoofdstromen tussen niveau 4 en 3. Omlaag gaat de productieplanning (production schedule): wat er gemaakt moet worden. Omhoog gaan de productieprestaties (production performance): wat er echt gemaakt en verbruikt is. Kort: orders omlaag, terugmeldingen omhoog.\n\nDaarnaast gaan stamdata omlaag, en soms gaat een capaciteitsoverzicht omhoog.",
+            "Omlaag: het ERP stuurt de productieorder naar het MES. Het MES maakt er een werkorder (work order) van: de opdracht voor één lijn of machine in één dienst, met de juiste volgorde.\n\nBij de start stuurt het MES of de operator het recept naar de PLC. Een recept (recipe) is de set instellingen voor dat product: temperaturen, snelheden, tijden. Zo hoeft niemand ze met de hand in te typen."
+          ],
+          "why": [
+            "Plannen en terugmelden gaan in tegengestelde richting en dragen andere inhoud. Orders dragen bedoelingen en terugmeldingen dragen feiten, dus als je ze uit elkaar houdt, zie je waar een verschil begint.",
+            "Het ERP denkt in orders en hoeveelheden, een lijn denkt in diensten en volgorde. De werkorder vertaalt het ene naar het andere, en het recept scheelt het intikken van instellingen waar fouten in kunnen sluipen."
+          ],
+          "simpler": [
+            "Een bergbeek stroomt bergafwaarts, terwijl zalmen er tegenin zwemmen. In een fabriek stroomt het plan omlaag zoals de beek, en het bericht over wat er echt gebeurde zwemt terug omhoog.",
+            "Een tuinman krijgt een lijst voor vandaag: welke tuinen, in welke volgorde. Voor elk grasveld heeft de maaier een stand die zegt hoe kort er gemaaid wordt. De lijst is de klus voor de dag en de stand scheelt gokken."
+          ],
+          "ask": [
+            "r1",
+            "r0"
+          ]
+        },
+        {
+          "id": "back",
+          "title": "Terugmelding en goederenontvangst",
+          "teach": [
+            "Omhoog: de PLC telt, het MES verzamelt tellingen, afkeur en stilstand. Aan het eind van de order of dienst stuurt het MES een terugmelding (confirmation) naar het ERP: zoveel goed, zoveel afkeur, zoveel uur.\n\nHet ERP boekt daarmee een goederenontvangst (goods receipt): de goede stuks komen op voorraad. In SAP heet dat bijvoorbeeld bewegingssoort (movement type) 101; het verbruikte materiaal gaat eraf met 261."
+          ],
+          "why": [
+            "De voorraad in het ERP klopt alleen als wat er gemaakt is daar aankomt in een vorm die het kan boeken. De terugmelding is het bericht dat dit draagt, dus de inhoud bepaalt wat de voorraad laat zien."
+          ],
+          "simpler": [
+            "Een boer meldt aan de zuivelfabriek hoeveel kratten eieren vanmorgen zijn opgehaald, en de fabriek schrijft dat in de voorraadlijst. Vergeet de boer de gebarsten eieren, dan kloppen lijst en kratten niet meer met elkaar."
+          ],
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        },
+        {
+          "id": "backflush",
+          "title": "Backflush en afkeur",
+          "teach": [
+            "Veel bedrijven gebruiken backflush: het ERP boekt het materiaal automatisch af op basis van de stuklijst en de teruggemelde hoeveelheid, in plaats van elke zak granulaat te scannen. Dat scheelt veel handwerk.\n\nMaar backflush rekent met de norm en met de teruggemelde hoeveelheid. Is de afkeur hoger dan de stuklijst aanneemt, of telt alleen de goede hoeveelheid, dan klopt de voorraad niet meer. In SAP telt teruggemelde afkeur normaal mee; het gat zit dan in afkeur die niet wordt teruggemeld.",
+            "Wat je in de praktijk hoort: “de voorraad in SAP klopt nooit”. Vaak zit de oorzaak in de terugmelding: te laat, verkeerde eenheid, of afkeur die niet meegaat.\n\nScherpe vraag: “Hoe vaak melden we terug, per stuk, per dienst of per order, en wordt de afkeur ook teruggemeld?” Per stuk is meestal te veel voor het ERP, per week te weinig voor de planner."
+          ],
+          "why": [
+            "Backflush ruilt nauwkeurigheid voor gemak: het boekt materiaal af met een formule in plaats van met een telling. Het is dus zo goed als de formule en de hoeveelheid die erin gaat.",
+            "Voorraadfouten worden in het ERP zichtbaar, maar ontstaan bij het terugmelden. De bruikbare vragen gaan dus over timing, eenheid en afkeur op dat moment, niet over het opnieuw tellen van het magazijn."
+          ],
+          "simpler": [
+            "Een café schrijft het verbruik van melk op aan de hand van het aantal verkochte koffies. Gemorste koffies worden nooit afgerekend, dus het schriftje zegt dat er meer melk is dan er echt in de kan zit.",
+            "De kaslijst van een vereniging klopt nooit met het geld in het blikje. De oorzaak zit meestal in hoe betalingen worden opgeschreven: te laat, in de verkeerde valuta, of helemaal niet. Het blikje nog eens tellen lost dat niet op."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Afkeur die niet is teruggemeld",
+          "example": {
+            "kind": "worked",
+            "text": "Order: 1.000 doppen, stuklijst 25 gram granulaat per dop. Gemaakt: 960 goed, 40 afkeur.\n\nStap 1: het MES meldt 960 goed terug, maar de 40 afkeur gaat niet mee. Stap 2: het ERP boekt een goederenontvangst van 960 doppen. Stap 3: backflush op de teruggemelde hoeveelheid boekt 960 × 25 g = 24 kg granulaat af. Stap 4: echt verbruikt is 1.000 × 25 g = 25 kg, want ook de afkeur kostte materiaal. Stap 5: na deze order staat er 1 kg te veel granulaat in het ERP. Oplossing: meld de afkeur ook terug, zodat backflush op de totale hoeveelheid rekent, of boek de afkeur apart als verbruik."
+          },
+          "ask": [
+            "r2"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Order: 1.000 doppen, stuklijst 25 gram granulaat per dop. Gemaakt: 960 goed, 40 afkeur.\n\nStap 1: het MES meldt 960 goed terug, maar de 40 afkeur gaat niet mee. Stap 2: het ERP boekt een goederenontvangst van 960 doppen. Stap 3: backflush op de teruggemelde hoeveelheid boekt 960 × 25 g = 24 kg granulaat af. Stap 4: echt verbruikt is 1.000 × 25 g = 25 kg, want ook de afkeur kostte materiaal. Stap 5: na deze order staat er 1 kg te veel granulaat in het ERP. Oplossing: meld de afkeur ook terug, zodat backflush op de totale hoeveelheid rekent, of boek de afkeur apart als verbruik."
-      },
       "said": "Wat de logistiek manager zegt: “Volgens SAP hebben we nog drie zakken. In het magazijn ligt er niets meer.”",
       "recall": [
         {
-          "q": "Een order: 2.000 stuks gemaakt, waarvan 1.900 goed en 100 afkeur. De stuklijst zegt 40 gram per stuk. Backflush boekt alleen af op de goede stuks. Hoeveel kilogram materiaal wordt te weinig afgeboekt?",
-          "number": 4,
-          "tolerance": 0.05,
-          "unit": "kg",
-          "hint": "Welke stuks verbruikten wel materiaal, maar telden niet mee voor het afboeken?",
-          "why": "100 afgekeurde stuks × 40 g = 4.000 g = 4 kg die wel verbruikt, maar niet afgeboekt is."
+          "q": "Het ERP stuurt een productieorder naar het MES. Waar maakt het MES die van?",
+          "options": [
+            "Een goederenontvangst die de stuks op voorraad zet",
+            "Een recept met de temperaturen en snelheden",
+            "Een terugmelding die de planner vertelt wat klaar is",
+            "Een werkorder voor één lijn of machine in één dienst"
+          ],
+          "answer": "Een werkorder voor één lijn of machine in één dienst",
+          "why": "De productieorder is het totaal van het ERP. Het MES knipt die in werkorders die passen bij lijnen, machines en diensten."
         },
         {
           "q": "Wat gaat er volgens ISA-95 omhoog van MES naar ERP?",
@@ -1001,13 +1166,53 @@ export default {
         {
           "q": "Wat is backflush?",
           "options": [
-            "Een order terugsturen naar het ERP als hij niet past",
+            "Een order terugsturen naar het ERP als die niet past",
             "Het spoelen van een machine na een productwissel",
             "Het teruggeven van overtollig materiaal aan het magazijn",
             "Materiaal automatisch afboeken via de stuklijst"
           ],
           "answer": "Materiaal automatisch afboeken via de stuklijst",
           "why": "Het scheelt scannen, maar rekent met de norm. Klopt de norm niet, of telt de afkeur niet mee, dan wijkt de voorraad af."
+        },
+        {
+          "q": "Een terugmelding komt bij het ERP aan. Wat doet het ERP met de goede stuks?",
+          "options": [
+            "Een goederenontvangst boeken die ze op voorraad zet",
+            "Een nieuw recept naar de PLC sturen",
+            "Een werkorder aanmaken voor de volgende dienst op de lijn",
+            "De stuklijst van het product wijzigen"
+          ],
+          "answer": "Een goederenontvangst boeken die ze op voorraad zet",
+          "why": "De terugmelding geeft het ERP de getallen om te boeken. Goede stuks gaan als goederenontvangst op voorraad, en het verbruikte materiaal wordt afgeboekt."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Zet deze stappen in de volgorde waarin ze gebeuren als een order omhoog wordt gemeld.",
+          "kind": "order",
+          "items": [
+            "De PLC telt de stuks",
+            "Het MES verzamelt tellingen, afkeur en stilstand",
+            "Het MES stuurt een terugmelding naar het ERP",
+            "Het ERP boekt de goederenontvangst"
+          ],
+          "why": "De telling begint bij de PLC, het MES verzamelt en meldt terug, en het ERP boekt."
+        },
+        {
+          "q": "Welke van deze kunnen de voorraad in het ERP laten afwijken van de voorraad in het schap?",
+          "kind": "all",
+          "options": [
+            "Backflush op een stuklijst die verouderd is",
+            "Een recept dat bij de start naar de PLC gaat",
+            "Een terugmelding in de verkeerde eenheid",
+            "Een PLC die de cycli telt",
+            "Een werkorder die in een goede volgorde is gepland"
+          ],
+          "answers": [
+            "Backflush op een stuklijst die verouderd is",
+            "Een terugmelding in de verkeerde eenheid"
+          ],
+          "why": "Backflush boekt materiaal af met de stuklijst en de terugmelding, dus een oude stuklijst of een verkeerde eenheid laat de voorraad afwijken. Een recept, tellen en volgorde raken de voorraad niet."
         }
       ],
       "situation": {
@@ -1050,47 +1255,109 @@ export default {
       "title": "De koppeling tussen machine en MES",
       "pre": [
         {
-          "q": "Een PLC-teller kan tot 65.535 tellen en springt dan terug naar 0. Om 10:00 staat hij op 65.000, om 11:00 op 300. Wat rekent een naïeve koppeling uit?",
+          "q": "Een PLC-teller kan tot 65.535 tellen en springt dan terug naar 0. Om 10:00 staat de teller op 65.000, om 11:00 op 300. Wat rekent een naïeve koppeling uit?",
           "options": [
             "Een productie van 835 stuks in dat uur",
             "Een negatieve productie, of een storing",
-            "300 stuks, want hij begint opnieuw",
+            "300 stuks, want de teller begint opnieuw",
             "Niets, de PLC meldt de overloop zelf aan het MES"
           ],
           "answer": "Een negatieve productie, of een storing",
           "why": "300 − 65.000 is negatief. Een koppeling die de overloop niet kent, meldt onzin of slaat het uur over."
         }
       ],
-      "teach": [
-        "Tussen PLC en MES gaat veel mis in kleine dingen. Neem de teller. Een cumulatieve teller (cumulative counter) loopt steeds verder op: 10.000, 10.001, 10.002. Het MES rekent de productie uit als verschil tussen twee standen.\n\nDat is robuust: mist het MES een uitlezing, dan klopt het verschil bij de volgende alsnog. Een teller die na elke uitlezing op nul gaat, verliest bij een gemiste uitlezing stuks.",
-        "Een teller heeft een maximum. Een 16-bitsteller (16 bits, 2¹⁶ = 65.536 waarden) telt van 0 tot 65.535 en springt dan naar 0: de overloop (rollover). Een teller met plus- en minwaarden (signed) springt van 32.767 naar −32.768; het idee is hetzelfde. Een PLC-herstart kan de teller ook op 0 zetten.\n\nDe koppeling moet beide herkennen: als de nieuwe stand lager is dan de vorige, is het een overloop of een reset, geen negatieve productie.",
-        "Voor belangrijke gebeurtenissen gebruikt men een handshake: een afgesproken vraag-en-antwoord. De PLC zet een bit “nieuw stuk klaar” en de gegevens erbij; het MES leest ze en zet een bit “ontvangen”; pas dan maakt de PLC zich klaar voor het volgende stuk.\n\nZo gaat er geen stuk verloren als het MES even traag is. Zonder handshake overschrijft het volgende stuk het vorige.",
-        "Elke waarde hoort een tijd te hebben. Een brontijdstempel (source timestamp) is het moment waarop de PLC of sensor de waarde vastlegde, niet het moment waarop hij binnenkwam. Bij vertraging of buffering (store-and-forward, data bewaren en later doorsturen) scheelt dat minuten.\n\nDaarnaast hoort er een kwaliteitsvlag (quality flag) bij: een kenmerk dat zegt of de waarde goed, onzeker of slecht is, bijvoorbeeld omdat de sensor kapot is.",
-        "Wat je op de vloer hoort: “het MES telt minder dan de machine”. Vaak een gemiste uitlezing met een nulzettende teller, een overloop, of testcycli die de PLC wel telt.\n\nScherpe vraag aan de integrator: “Wat doet de koppeling bij een PLC-herstart, een overloop en een netwerkonderbreking van tien minuten?” Een goed antwoord noemt voor elk geval de regel."
+      "parts": [
+        {
+          "id": "counter",
+          "title": "Tellers, overloop en reset",
+          "teach": [
+            "Tussen PLC en MES gaat veel mis in kleine dingen. Neem de teller. Een cumulatieve teller (cumulative counter) loopt steeds verder op: 10.000, 10.001, 10.002. Het MES rekent de productie uit als verschil tussen twee standen.\n\nDat is robuust: mist het MES een uitlezing, dan klopt het verschil bij de volgende alsnog. Een teller die na elke uitlezing op nul gaat, verliest bij een gemiste uitlezing stuks.",
+            "Een teller heeft een maximum. Een 16-bitsteller (16 bits, 2¹⁶ = 65.536 waarden) telt van 0 tot 65.535 en springt dan naar 0: de overloop (rollover). Een teller met plus- en minwaarden (signed) springt van 32.767 naar −32.768; het idee is hetzelfde. Een PLC-herstart kan de teller ook op 0 zetten.\n\nDe koppeling moet beide herkennen: als de nieuwe stand lager is dan de vorige, is het een overloop of een reset, geen negatieve productie."
+          ],
+          "why": [
+            "Een verschil tussen twee standen hangt niet af van hoe vaak je uitleest. Een gemiste uitlezing vertraagt dus alleen het antwoord, er gaan geen stuks mee verloren.",
+            "Een teller heeft een vast aantal bits, dus een hoogste waarde waarna de teller omslaat. Ook een herstart of reset zet de teller terug, dus een lagere stand kan meer dan één oorzaak hebben."
+          ],
+          "simpler": [
+            "Een stappenteller telt de hele dag door. Schrijf het getal op in de ochtend en in de avond, en het verschil is de wandeling van die dag. Sla je de notitie van de lunch over, dan geeft avond min ochtend nog steeds het goede totaal.",
+            "Een gasmeter heeft wieltjes die tot het hoogste cijfer draaien en dan terugspringen naar het begin. Een rekening die de nieuwe stand domweg van de oude aftrekt, zou op dat moment negatief verbruik laten zien, en dat is onzin."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "handshake",
+          "title": "De handshake",
+          "teach": [
+            "Voor belangrijke gebeurtenissen gebruikt men een handshake: een afgesproken vraag-en-antwoord. De PLC zet een bit “nieuw stuk klaar” en de gegevens erbij; het MES leest ze en zet een bit “ontvangen”; pas dan maakt de PLC zich klaar voor het volgende stuk.\n\nZo gaat er geen stuk verloren als het MES even traag is. Zonder handshake overschrijft het volgende stuk het vorige."
+          ],
+          "why": [
+            "De PLC draait in een eigen ritme en het MES in een ander. Een bevestiging in beide richtingen laat de afzender wachten tot de ontvanger de gegevens echt heeft voordat het verdergaat."
+          ],
+          "simpler": [
+            "Bij een estafette houdt de loper het stokje vast tot de volgende loper het duidelijk heeft gepakt. Pas dan laat de loper los, zodat het stokje nooit valt tussen de handen."
+          ],
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "time",
+          "title": "Brontijd en kwaliteit",
+          "teach": [
+            "Elke waarde hoort een tijd te hebben. Een brontijdstempel (source timestamp) is het moment waarop de PLC of sensor de waarde vastlegde, niet het moment waarop de waarde binnenkwam. Bij vertraging of buffering (store-and-forward, data bewaren en later doorsturen) scheelt dat minuten.\n\nDaarnaast hoort er een kwaliteitsvlag (quality flag) bij: een kenmerk dat zegt of de waarde goed, onzeker of slecht is, bijvoorbeeld omdat de sensor kapot is.",
+            "Wat je op de vloer hoort: “het MES telt minder dan de machine”. Vaak een gemiste uitlezing met een nulzettende teller, een overloop, of testcycli die de PLC wel telt.\n\nScherpe vraag aan de integrator: “Wat doet de koppeling bij een PLC-herstart, een overloop en een netwerkonderbreking van tien minuten?” Een goed antwoord noemt voor elk geval de regel."
+          ],
+          "why": [
+            "Een waarde is pas bruikbaar als je weet wanneer ze waar was. Het moment van vastleggen blijft kloppen hoe lang de data onderweg wacht, terwijl de aankomsttijd van het netwerk afhangt.",
+            "De meeste gaten tussen machine en MES komen uit kleine dingen in de koppeling, niet uit grote storingen. De scherpe vraag vraagt daarom wat de koppeling doet in elk lastig geval, en niet of ze werkt op een goede dag."
+          ],
+          "simpler": [
+            "Een vakantiefoto toont het moment waarop de foto is genomen, niet het moment waarop je de foto dagen later vanuit een café hebt geüpload. Een label als “wazig” vertelt hoe ver je de foto kunt vertrouwen.",
+            "Een draaihek bij een festival telt minder bezoekers dan er kaartjes zijn verkocht. De oorzaak is vaak een poort die opnieuw is ingesteld, of een bezoeker die tijdens de herstart naar binnen glipte, niet een traag draaihek."
+          ],
+          "ask": [
+            "r2",
+            "r4",
+            "c1"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Een sprong in de stand",
+          "example": {
+            "kind": "faded",
+            "text": "Een 16-bitsteller (0 tot 65.535) op een pers. Uitlezing om 08:00: 65.200. Om 09:00: 450. Om 10:00: 1.650.\n\nVan 09:00 naar 10:00 is eenvoudig: 1.650 − 450 = 1.200 slagen. Van 08:00 naar 09:00 is de nieuwe stand lager dan de oude: overloop of reset.",
+            "ask": "Was de sprong tussen 08:00 en 09:00 een overloop of een herstart, en hoe check je welke van de twee het was?",
+            "reveal": "Een overloop is aannemelijk: om 08:00 stond de teller vlak bij het maximum, dus een paar honderd slagen brengen de teller op 0 en daarna telt de teller verder. Maar een lage stand past ook bij een herstart, dus de volgende stap is nagaan welke van de twee het was.\n\nCheck: kijk in het alarmlog of de historian of de PLC rond die tijd herstart is. Bij een herstart zou de teller vanaf 0 tellen en zijn de slagen vóór de herstart onbekend. Een goede koppeling legt beide gevallen vast in plaats van te gokken."
+          },
+          "ask": [
+            "r0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Een 16-bitsteller (0 tot 65.535) op een pers. Uitlezing om 08:00: 65.200. Om 09:00: 450. Om 10:00: 1.650.\n\nVan 09:00 naar 10:00 is eenvoudig: 1.650 − 450 = 1.200 slagen. Van 08:00 naar 09:00 is de nieuwe stand lager dan de oude: overloop of reset.",
-        "ask": "Hoeveel slagen maakte de pers tussen 08:00 en 09:00 als het een overloop was, en hoe check je of het niet toch een herstart was?",
-        "reveal": "Bij een overloop: van 65.200 tot 65.535 en dan naar 0 zijn 65.536 − 65.200 = 336 stappen, plus 450 daarna: 786 slagen. Dat kan, maar het is minder dan de 1.200 van het uur erna, dus zoek ook naar een stilstand in dat uur.\n\nCheck: kijk in het alarmlog of de historian of de PLC rond die tijd herstart is. Bij een herstart zou de teller vanaf 0 tellen en zijn de slagen vóór de herstart onbekend. Een goede koppeling legt beide gevallen vast in plaats van te gokken."
-      },
       "said": "Wat de integrator zegt: “We lezen de cumulatieve teller met brontijdstempel. Bij een sprong omlaag melden we overloop of reset, we rekenen nooit negatief.”",
       "recall": [
         {
-          "q": "Een 16-bitsteller (0 tot 65.535) staat om 14:00 op 65.400 en om 15:00 op 250. Er was geen herstart. Hoeveel stuks zijn er in dat uur geteld?",
-          "number": 386,
-          "tolerance": 0.5,
-          "unit": "stuks",
-          "hint": "Tel eerst de stappen tot de teller weer op 0 staat, en tel daar de stand van 15:00 bij op.",
-          "why": "65.536 − 65.400 = 136 stappen tot de overloop; 136 + 250 = 386 stuks."
+          "q": "Een teller stond een uur geleden op 9.000 en staat nu op 12, terwijl het maximum van de teller veel hoger ligt. Wat is de meest waarschijnlijke oorzaak?",
+          "options": [
+            "De teller bereikte het maximum en liep over",
+            "De machine draaide een tijdje achteruit",
+            "De PLC is herstart of de teller is gereset",
+            "Er kwamen stuks terug van de klant"
+          ],
+          "answer": "De PLC is herstart of de teller is gereset",
+          "why": "Een teller die ver van het maximum staat, kan niet overlopen. Een herstart of reset is de waarschijnlijke oorzaak, en de stuks daarvoor zijn niet bekend."
         },
         {
           "q": "Waarom is een cumulatieve teller robuuster dan een teller die na elke uitlezing op nul gaat?",
           "options": [
             "Een gemiste uitlezing wordt bij de volgende ingehaald",
-            "Hij telt sneller, omdat hij niet hoeft te wachten",
-            "Hij kan niet overlopen, hoe lang de machine ook draait",
-            "Hij vraagt minder uitlezingen aan de PLC, dus is er minder verkeer"
+            "De teller telt sneller, omdat er niet gewacht hoeft te worden",
+            "De teller kan niet overlopen, hoe lang de machine ook draait",
+            "De teller vraagt minder uitlezingen aan de PLC, dus is er minder verkeer"
           ],
           "answer": "Een gemiste uitlezing wordt bij de volgende ingehaald",
           "why": "Het verschil tussen twee standen klopt altijd. Een nulzettende teller verliest de stuks van een gemiste uitlezing."
@@ -1115,7 +1382,50 @@ export default {
             "Dat een stuk verloren gaat als het MES even traag is"
           ],
           "answer": "Dat een stuk verloren gaat als het MES even traag is",
-          "why": "De PLC wacht op de bevestiging van het MES voordat hij de gegevens van het volgende stuk klaarzet."
+          "why": "De PLC wacht op de bevestiging van het MES voordat de gegevens van het volgende stuk klaargezet worden."
+        },
+        {
+          "q": "Een waarde komt bij het MES aan met de kwaliteitsvlag “slecht”. Wat moet het MES doen?",
+          "options": [
+            "Opslaan als slecht en buiten de berekeningen houden",
+            "Gebruiken, want de PLC heeft de waarde gestuurd",
+            "Corrigeren met het gemiddelde van de vorige waarden",
+            "De lijn stilzetten tot iemand de sensor heeft gecontroleerd"
+          ],
+          "answer": "Opslaan als slecht en buiten de berekeningen houden",
+          "why": "Een kwaliteitsvlag zegt of je een waarde kunt vertrouwen. Een slechte waarde blijft bewaard als feit over de sensor, maar mag niet in productie- of OEE-cijfers terechtkomen."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Zet de stappen van een handshake in volgorde.",
+          "kind": "order",
+          "items": [
+            "De PLC zet “nieuw stuk klaar” en de gegevens",
+            "Het MES leest de gegevens",
+            "Het MES zet “ontvangen”",
+            "De PLC maakt het volgende stuk klaar"
+          ],
+          "why": "De PLC biedt een stuk aan, het MES leest en bevestigt het, en pas dan gaat de PLC door naar het volgende stuk."
+        },
+        {
+          "q": "Koppel elke situatie aan de regel die een goede koppeling toepast.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Een stand die lager is dan de vorige",
+              "Behandelen als overloop of reset"
+            ],
+            [
+              "Een waarde van een kapotte sensor",
+              "Een kwaliteitsvlag “slecht” geven"
+            ],
+            [
+              "Een netwerkonderbreking van tien minuten",
+              "De data bufferen en later doorsturen met de brontijd"
+            ]
+          ],
+          "why": "Een sprong omlaag is overloop of reset, een kapotte sensor krijgt een slechte vlag, en bij een onderbreking blijft de data bewaard en gaat later door met het tijdstip waarop ze is vastgelegd."
         }
       ],
       "situation": {
@@ -1148,13 +1458,13 @@ export default {
         },
         {
           "term": "Kwaliteitsvlag",
-          "def": "Kenmerk bij een waarde dat zegt of hij goed, onzeker of slecht is."
+          "def": "Kenmerk bij een waarde dat zegt of de waarde goed, onzeker of slecht is."
         }
       ]
     },
     {
       "id": "eng.ot.integration",
-      "gist": "Bij een MES-ERP-koppeling hoort een leidend systeem, een detailniveau, een plan voor uitval en een eigenaar; afstemming laat zien of hij stil faalt.",
+      "gist": "Bij een MES-ERP-koppeling hoort een leidend systeem, een detailniveau, een plan voor uitval en een eigenaar; afstemming laat zien of de koppeling stil faalt.",
       "title": "Een MES-ERP-koppeling beoordelen",
       "pre": [
         {
@@ -1169,28 +1479,95 @@ export default {
           "why": "De PLC telt cycli, het MES goede en foute stuks, het ERP wat er al geboekt is. De verschillen moet je verklaren, niet wegpoetsen."
         }
       ],
-      "teach": [
-        "Bij elke koppeling hoort de vraag: welk systeem is leidend? Het leidend systeem (system of record) voor een gegeven is het systeem waar dat gegeven officieel ontstaat en gewijzigd wordt. De rest leest een kopie.\n\nGangbaar: het ERP is leidend voor artikelen, stuklijsten, routings en orders. Het MES voor werkelijke tijden, afkeur en welke batch in welk product ging. De PLC voor de instellingen en tellers van dit moment.",
-        "Granulariteit is het detailniveau waarop je gegevens uitwisselt: per stuk, per dienst of per order. Het ERP wil meestal per order of per dienst horen wat er gemaakt is; elk stuk apart maakt het traag en onoverzichtelijk. Het MES wil van de PLC juist wel per stuk of per minuut weten wat er gebeurt.\n\nKies per stroom bewust, en schrijf op waarom.",
-        "Vraag ook wat er gebeurt bij uitval. Ligt het ERP plat, dan moet het MES terugmeldingen bewaren en later versturen, zonder ze dubbel te sturen. Ligt het MES plat, dan heeft de vloer een papieren of lokale terugval nodig, en iemand die het daarna invoert.\n\nBerichten die vastlopen, horen in een foutwachtrij (error queue) te komen die iemand elke dag bekijkt; zie IT-fundamenten, les “Koppelingen die breken”.",
-        "Afstemming (reconciliation) is het regelmatig vergelijken van dezelfde getallen in twee systemen en het verklaren van de verschillen. Bijvoorbeeld elke ochtend: goede stuks per order in MES tegen het ERP.\n\nEen klein, verklaard verschil is normaal, zoals de laatste dienst die nog niet is teruggemeld. Een groeiend, onverklaard verschil is een koppeling die stil faalt.",
-        "Elke koppeling heeft een interface-eigenaar (interface owner) nodig: één persoon of team die verantwoordelijk is dat hij werkt, foutmeldingen oppakt en wijzigingen afstemt. Zonder eigenaar wijst IT naar de MES-leverancier en die naar de SAP-partner.\n\nScherpe vraag in elk project: “Wie belt de operator om drie uur ’s nachts als de terugmelding vastloopt, en wie belt die persoon dan?”"
+      "parts": [
+        {
+          "id": "record",
+          "title": "Wie leidt, hoeveel detail",
+          "teach": [
+            "Bij elke koppeling hoort de vraag: welk systeem is leidend? Het leidend systeem (system of record) voor een gegeven is het systeem waar dat gegeven officieel ontstaat en gewijzigd wordt. De rest leest een kopie.\n\nGangbaar: het ERP is leidend voor artikelen, stuklijsten, routings en orders. Het MES voor werkelijke tijden, afkeur en welke batch in welk product ging. De PLC voor de instellingen en tellers van dit moment.",
+            "Granulariteit is het detailniveau waarop je gegevens uitwisselt: per stuk, per dienst of per order. Het ERP wil meestal per order of per dienst horen wat er gemaakt is; elk stuk apart maakt het traag en onoverzichtelijk. Het MES wil van de PLC juist wel per stuk of per minuut weten wat er gebeurt.\n\nKies per stroom bewust, en schrijf op waarom."
+          ],
+          "why": [
+            "Als twee systemen hetzelfde gegeven hebben, moet er één mogen wijzigen. Het systeem waar een gegeven ontstaat is de natuurlijke eigenaar, dus kopieën elders zijn alleen-lezen.",
+            "Detail kost capaciteit: elk extra bericht moet worden verstuurd, bewaard en gecontroleerd. Het goede niveau is het fijnste dat de ontvanger echt kan gebruiken, dus wat elke kant nodig heeft bepaalt het."
+          ],
+          "simpler": [
+            "Een bevolkingsregister heeft het officiële adres van elke inwoner. De bank, de tandarts en de belastingdienst hebben een kopie. Klopt een kopie niet, dan pas je het register aan en niet de kopie.",
+            "Een marathon geeft de krant een eindtijd en verder niets. Het horloge van de loper legt elke stap vast. De krant zou verdrinken in stappen, en de loper leert niets van alleen een eindtijd."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "failure",
+          "title": "Uitval, wachtrij en afstemming",
+          "teach": [
+            "Vraag ook wat er gebeurt bij uitval. Ligt het ERP plat, dan moet het MES terugmeldingen bewaren en later versturen, zonder ze dubbel te sturen. Ligt het MES plat, dan heeft de vloer een papieren of lokale terugval nodig, en iemand die het daarna invoert.\n\nBerichten die vastlopen, horen in een foutwachtrij (error queue): een lijst waarin elk mislukt bericht wacht tot iemand het opnieuw verstuurt of herstelt. Iemand moet die lijst elke dag bekijken.",
+            "Afstemming (reconciliation) is het regelmatig vergelijken van dezelfde getallen in twee systemen en het verklaren van de verschillen. Bijvoorbeeld elke ochtend: goede stuks per order in MES tegen het ERP.\n\nEen klein, verklaard verschil is normaal, zoals de laatste dienst die nog niet is teruggemeld. Een groeiend, onverklaard verschil is een koppeling die stil faalt."
+          ],
+          "why": [
+            "Systemen vallen soms uit, en een bericht dat tijdens uitval wordt verstuurd mag niet verloren gaan en niet dubbel aankomen. Er is dus een plan nodig voor wat bewaard wordt, waar het wacht en wie ernaar kijkt.",
+            "Twee systemen die moeten kloppen, kunnen uit elkaar lopen zonder dat er een alarm komt. Dezelfde getallen volgens een vast schema vergelijken is de enige manier om de afwijking te zien zolang ze klein is."
+          ],
+          "simpler": [
+            "Op een station gaan achtergelaten spullen in een doos met gevonden voorwerpen. Leegt niemand de doos en kijkt niemand wat erin zit, dan krijgen de eigenaars hun spullen nooit terug en groeit de stapel.",
+            "Aan het eind van de avond vergelijkt een bioscoop de verkochte kaartjes met de mensen in de stoelen. Een klein verschil door een laatkomer is prima. Een verschil dat week na week groeit, wijst op iets mis bij de ingang."
+          ],
+          "ask": [
+            "r0",
+            "r4"
+          ]
+        },
+        {
+          "id": "owner",
+          "title": "De interface-eigenaar",
+          "teach": [
+            "Elke koppeling heeft een interface-eigenaar (interface owner) nodig: één persoon of team die verantwoordelijk is dat de koppeling werkt, foutmeldingen oppakt en wijzigingen afstemt. Zonder eigenaar wijst IT naar de MES-leverancier en die naar de SAP-partner.\n\nScherpe vraag in elk project: “Wie belt de operator om drie uur ’s nachts als de terugmelding vastloopt, en wie belt die persoon dan?”"
+          ],
+          "why": [
+            "Als er iets stopt op de grens tussen twee systemen, kan elke kant zeggen dat de fout aan de andere kant zit. Een benoemde eigenaar haalt die discussie weg, want iemand is aanspreekbaar voor het hele pad."
+          ],
+          "simpler": [
+            "Een lift heeft een alarmknop die in een meldkamer overgaat. Is niemand aangewezen om op te nemen, dan wachten de mensen in de lift en wijst elk bedrijf naar een ander. Een benoemde dienstdoende persoon maakt daar een eind aan."
+          ],
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Een week op lijn 2",
+          "example": {
+            "kind": "faded",
+            "text": "Afstemming over één week op lijn 2. De PLC telde 10.240 cycli. Het MES registreerde 9.980 goed en 180 afkeur: samen 10.160. Het ERP heeft 9.700 goede stuks geboekt.\n\nDe operators draaien bij elke ploegwissel een paar testcycli. De nachtdienst van zondag wordt pas maandagochtend teruggemeld. In de foutwachtrij staan twee berichten met samen 0 stuks.",
+            "ask": "Verklaar beide verschillen: PLC tegenover MES, en MES tegenover ERP. Welk verschil vraagt actie?",
+            "reveal": "PLC tegenover MES: 10.240 − 10.160 = 80 cycli. Dat past bij testcycli bij de ploegwissels, die de PLC telt en het MES niet als product ziet. Check het aantal wissels keer de testcycli per wissel.\n\nMES tegenover ERP: 9.980 − 9.700 = 280 goede stuks. Dat past bij de nachtdienst van zondag die nog niet is teruggemeld. Staat die maandagmiddag wel in het ERP, dan is alles verklaard. Is het verschil er dan nog, dan faalt de koppeling stil en moet de interface-eigenaar het uitzoeken."
+          },
+          "ask": [
+            "r2"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Afstemming over één week op lijn 2. De PLC telde 10.240 cycli. Het MES registreerde 9.980 goed en 180 afkeur: samen 10.160. Het ERP heeft 9.700 goede stuks geboekt.\n\nDe operators draaien bij elke ploegwissel een paar testcycli. De nachtdienst van zondag wordt pas maandagochtend teruggemeld. In de foutwachtrij staan twee berichten met samen 0 stuks.",
-        "ask": "Verklaar beide verschillen: PLC tegenover MES, en MES tegenover ERP. Welk verschil vraagt actie?",
-        "reveal": "PLC tegenover MES: 10.240 − 10.160 = 80 cycli. Dat past bij testcycli bij de ploegwissels, die de PLC telt en het MES niet als product ziet. Check het aantal wissels keer de testcycli per wissel.\n\nMES tegenover ERP: 9.980 − 9.700 = 280 goede stuks. Dat past bij de nachtdienst van zondag die nog niet is teruggemeld. Staat die maandagmiddag wel in het ERP, dan is alles verklaard. Is het verschil er dan nog, dan faalt de koppeling stil en moet de interface-eigenaar het uitzoeken."
-      },
       "said": "Wat de SAP-consultant zegt: “Het ERP rekent met wat teruggemeld is. Als het MES niets stuurt, kan ik niets boeken.”",
       "recall": [
         {
-          "q": "Het MES heeft deze maand 48.500 goede stuks geregistreerd, het ERP 46.100. De laatste dienst, 1.900 stuks, is nog niet teruggemeld. Hoeveel stuks zijn er dan nog onverklaard?",
-          "number": 500,
-          "tolerance": 0.5,
-          "unit": "stuks",
-          "hint": "Bereken eerst het totale verschil tussen MES en ERP, en haal daar het verklaarde deel af.",
-          "why": "48.500 − 46.100 = 2.400 stuks verschil; 2.400 − 1.900 = 500 stuks onverklaard."
+          "q": "Welke van deze horen in een plan voor uitval van de MES-ERP-koppeling?",
+          "kind": "all",
+          "options": [
+            "De stuks een voor een naar het ERP sturen",
+            "Het MES bewaart terugmeldingen als het ERP plat ligt en stuurt ze later",
+            "Het MES mag de stamdata in de koppeling herschrijven als die afwijkt",
+            "Een papieren of lokale terugval als het MES plat ligt",
+            "Een foutwachtrij die iemand dagelijks bekijkt"
+          ],
+          "answers": [
+            "Het MES bewaart terugmeldingen als het ERP plat ligt en stuurt ze later",
+            "Een papieren of lokale terugval als het MES plat ligt",
+            "Een foutwachtrij die iemand dagelijks bekijkt"
+          ],
+          "why": "Een goed plan bewaart berichten zolang een systeem uitvalt, geeft de vloer een terugval en zet vastgelopen berichten waar iemand kijkt. Elk stuk apart sturen of beide systemen stamdata laten wijzigen maakt het erger."
         },
         {
           "q": "Welk systeem is meestal het leidend systeem voor stuklijsten en routings?",
@@ -1207,11 +1584,11 @@ export default {
           "q": "Op welke granulariteit wil het ERP meestal horen wat er gemaakt is?",
           "options": [
             "Per stuk, direct na de cyclus",
-            "Per order of per dienst",
+            "Per order of per dienst van de lijn",
             "Per uur, voor het productieoverleg",
             "Per kwartaal, bij de jaarafsluiting"
           ],
-          "answer": "Per order of per dienst",
+          "answer": "Per order of per dienst van de lijn",
           "why": "Per stuk is te veel voor het ERP; per kwartaal te weinig voor voorraad en planning. Per order of dienst is gangbaar."
         },
         {
@@ -1224,6 +1601,38 @@ export default {
           ],
           "answer": "Bewaken dat de koppeling werkt en fouten oppakken",
           "why": "Zonder eigenaar wijzen IT, MES-leverancier en ERP-partner naar elkaar en blijven fouten liggen."
+        },
+        {
+          "q": "Na de ochtendafstemming van MES tegen ERP: welk verschil moet je het meest zorgen baren?",
+          "options": [
+            "Een klein verschil omdat de laatste dienst nog niet is teruggemeld",
+            "Een verschil dat verdwijnt zodra de late dienst is teruggemeld",
+            "Een klein verschil dat past bij de testcycli bij de ploegwissels",
+            "Een verschil dat elke week groeit en dat niemand kan verklaren"
+          ],
+          "answer": "Een verschil dat elke week groeit en dat niemand kan verklaren",
+          "why": "Kleine, verklaarde verschillen zijn normaal. Een groeiend verschil zonder verklaring is een koppeling die stil faalt."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elk probleem aan de afspraak die het opvangt.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Berichten die vastlopen tussen de systemen",
+              "Een foutwachtrij die elke dag wordt bekeken"
+            ],
+            [
+              "Getallen die ongemerkt uit elkaar lopen",
+              "Een afstemming met een grens voor actie"
+            ],
+            [
+              "Niemand neemt op als de koppeling ’s nachts breekt",
+              "Een benoemde interface-eigenaar"
+            ]
+          ],
+          "why": "Een vastgelopen bericht heeft een wachtrij nodig waar iemand kijkt, afwijking een afstemming met een grens, en een storing ’s nachts een eigenaar die aanspreekbaar is."
         }
       ],
       "situation": {
