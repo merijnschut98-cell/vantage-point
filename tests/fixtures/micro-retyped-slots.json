@@ -79,6 +79,7 @@
     "eng.quality.controlplan#r1": "%GRR calculation (0.012 / 0.04 = 30%), now: judging a given %GRR against the 10/30% bands",
     "eng.spc.charts#r2": "11.5% p-chart upper limit sum (p-bar 0.05, n 100), now: what a p chart says when 2 bad parts (4%) turn up in a sample of 50 at 1% defective (nothing: the upper limit sits near 5.2%, so rare defects need large samples)",
     "eng.spc.ppk#r1": "1.33 Cpk calculation ((10.30-10.10)/0.15), now: which distance Cpk uses (the nearest limit, 0.20)",
-    "eng.spc.nonnormal#r0": "Cpu calculation for a one-sided spec, now: which index describes a characteristic with only an upper limit (Cpu)"
+    "eng.spc.nonnormal#r0": "Cpu calculation for a one-sided spec, now: which index describes a characteristic with only an upper limit (Cpu)",
+    "eng.spc.tampering#r0": "0.0141 mm sum (0.010 x sqrt 2 after the variance doubles), now: how much larger the spread gets in the funnel experiment (about 41%)"
   }
 }

@@ -3940,6 +3940,33 @@
       "time",
       "cpm",
       "manager"
+    ],
+    "eng.spc.floor": [
+      "board",
+      "frequency",
+      "subgroup",
+      "strong"
+    ],
+    "eng.spc.tampering": [
+      "noise",
+      "funnel",
+      "signal",
+      "reaction",
+      "auto"
+    ],
+    "eng.spc.patterns": [
+      "shape",
+      "rhythm",
+      "split",
+      "ocap",
+      "weigh"
+    ],
+    "eng.spc.programme": [
+      "law",
+      "choose",
+      "measure",
+      "software",
+      "thinking"
     ]
   }
 }

@@ -29,9 +29,7 @@
   "eng.improve": {
     "offtopic": 2
   },
-  "eng.spc": {
-    "offtopic": 9
-  },
+  "eng.spc": {},
   "eng.reliability": {},
   "eng.machining": {
     "length": 9,

@@ -1976,7 +1976,7 @@ export default {
           "id": "cpk",
           "title": "Cpk en de kortetermijnsigma",
           "teach": [
-            "Cpk is de afstand van het procesgemiddelde tot de dichtstbijzijnde specgrens, gedeeld door 3 sigma (sigma, σ, is de standaardafwijking: hoe breed het proces spreidt). Ppk gebruikt dezelfde formule met een andere sigma.\n\nCpk gebruikt de kortetermijnsigma (within sigma): de spreiding binnen subgroepen, geschat uit de gemiddelde range van de subgroepen met een tabelconstante. Die beschrijft het proces alsof het nooit verschuift."
+            "Cpk is de afstand van het procesgemiddelde tot de dichtstbijzijnde specgrens, gedeeld door 3 sigma (sigma, σ, is de standaardafwijking: hoe breed het proces spreidt). Ppk deelt dezelfde afstand door een andere sigma.\n\nCpk gebruikt de kortetermijnsigma (within sigma): de spreiding binnen subgroepen, geschat uit de gemiddelde range van de subgroepen met een tabelconstante. Die beschrijft het proces alsof het nooit verschuift."
           ],
           "why": [
             "Binnen één subgroep worden de onderdelen vrijwel tegelijk gemaakt, dus de spreiding ervan laat alles weg wat tussen subgroepen beweegt. Cpk daarop gebouwd toont het proces op zijn best, alsof het nooit bewoog."
@@ -2170,11 +2170,11 @@ export default {
         },
         {
           "term": "Ppk",
-          "def": "Dezelfde formule met de totale sigma van alle data, inclusief verschuivingen en verloop."
+          "def": "Procesgeschiktheid met de totale sigma van alle data, inclusief verschuivingen en verloop."
         },
         {
           "term": "Kortetermijnsigma",
-          "def": "De spreiding binnen subgroepen, geschat uit R-gemiddeld / d2."
+          "def": "De spreiding binnen subgroepen, geschat uit de gemiddelde range van de subgroepen."
         },
         {
           "term": "Totale sigma",
@@ -2673,17 +2673,81 @@ export default {
           "why": "Alles wat sinds de laatste goede controle is gemaakt, is verdacht: 600 × 2 = 1.200 stuks."
         }
       ],
-      "teach": [
-        "Op de vloer is SPC een routine. De regel in het control plan zegt welk kenmerk, welk meetmiddel, hoeveel stuks en hoe vaak (Kwaliteit: de basis, Control plan). De operator meet, zet het punt uit of tikt het in op een terminal, checkt de regels, en reageert.\n\nPapieren kaarten aan de machine of SPC-software: software rekent de grenzen en regels uit, maar een punt met de hand zetten laat mensen kijken. Veel fabrieken gebruiken software met een groot scherm aan de lijn.",
-        "Je kunt het onderdeel volgen of het proces. Een productkenmerk (product characteristic) meet je aan het onderdeel, zoals een diameter of wanddikte: het vertelt wat de klant krijgt. Een procesparameter is een instelling of omstandigheid die het onderdeel bepaalt, zoals perskracht, smelttemperatuur of lasstroom: die geeft vaak eerder een signaal, en machines kunnen hem elke cyclus loggen.\n\nGoede plannen volgen van allebei een paar, gekozen met de procesengineer.",
-        "De meetfrequentie (sampling frequency) weegt de kosten van meten af tegen stuks die risico lopen. Komt er een signaal, dan is alles sinds de laatste goede controle verdacht. Bij 600 stuks per uur en een meting elke twee uur zijn dat tot 1.200 stuks.\n\nMeet vaker waar dingen veranderen: na een gereedschapswissel, bij het opstarten, bij een nieuwe materiaalpartij. Een eerstestukcontrole (first-off check), het eerste stuk na een omstelling meten voordat de serie doorloopt, vangt instelfouten voordat ze zich vermenigvuldigen.",
-        "Subgroepen zijn meestal 3 tot 5 opeenvolgende stuks, uit één stroom (de rationele subgroep, zie het onderwerp Regelkaarten). Grotere subgroepen zien kleinere verschuivingen maar kosten meer meettijd. Montgomery merkt op dat vaak een kleine subgroep meestal beter werkt dan af en toe een grote.\n\nSpreek de frequentie af en check haar dan: met hoeveel verdachte stuks zou je kunnen leven als er nu een signaal kwam?",
-        "Wat je ziet in zwakke fabrieken: kaarten die aan het eind van de dienst uit het hoofd worden ingevuld, keurige punten zonder één notitie, operators die niet kunnen zeggen wat de lijnen betekenen. In sterke fabrieken legt de operator het laatste signaal uit en wat er is gedaan.\n\nScherpe vraag bij het bord: “Wat deed je de laatste keer dat een punt buiten de grens viel, en wie heb je gebeld?”"
+      "parts": [
+        {
+          "id": "board",
+          "title": "De routine en wat je volgt",
+          "teach": [
+            "Op de vloer is SPC een routine. In het control plan, het document dat beschrijft hoe elk kenmerk wordt gecontroleerd, staat een regel die zegt welk kenmerk, welk meetmiddel, hoeveel stuks en hoe vaak. De operator meet, zet het punt uit of tikt het in op een terminal, checkt de regels, en reageert.\n\nPapieren kaarten aan de machine of SPC-software: software rekent de grenzen en regels uit, maar een punt met de hand zetten laat mensen kijken. Veel fabrieken gebruiken software met een groot scherm aan de lijn.",
+            "Je kunt het onderdeel volgen of het proces. Een productkenmerk (product characteristic) meet je aan het onderdeel, zoals een diameter of wanddikte: het vertelt wat de klant krijgt. Een procesparameter is een instelling of omstandigheid die het onderdeel bepaalt, zoals perskracht, smelttemperatuur of lasstroom: die geeft vaak eerder een signaal, en machines kunnen hem elke cyclus loggen.\n\nGoede plannen volgen van allebei een paar, gekozen met de procesengineer."
+          ],
+          "why": [
+            "Een met de hand gezet punt laat de operator elke keer naar het proces kijken, terwijl software alleen het resultaat toont. Hoe dan ook werkt de routine alleen als de operator op de regels reageert.",
+            "Een productkenmerk toont wat de klant al kreeg, terwijl een procesparameter de omstandigheden toont die het onderdeel maken. Omstandigheden bewegen voordat het onderdeel beweegt, dus parameters waarschuwen eerder."
+          ],
+          "simpler": [
+            "Denk aan het boodschappenlijstje: met de hand schrijven of afvinken op de telefoon. Door elk ding op te schrijven kijk je er echt naar. Zo houdt het zelf zetten van punten je blik op het proces.",
+            "Denk aan de kamerplant. De kleur van de bladeren vertelt hoe het al ging, de droogte van de aarde vertelt vroeg wat eraan komt. Door op de aarde te letten geef je water op tijd."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "frequency",
+          "title": "Hoe vaak je meet",
+          "teach": [
+            "De meetfrequentie (sampling frequency) weegt de kosten van meten af tegen stuks die risico lopen. Komt er een signaal, dan is alles sinds de laatste goede controle verdacht. Bij 600 stuks per uur en een meting elke twee uur zijn dat tot 1.200 stuks.\n\nMeet vaker waar dingen veranderen: na een gereedschapswissel, bij het opstarten, bij een nieuwe materiaalpartij. Een eerstestukcontrole (first-off check), het eerste stuk na een omstelling meten voordat de serie doorloopt, vangt instelfouten voordat ze zich vermenigvuldigen."
+          ],
+          "why": [
+            "Meten kost tijd, maar elk stuk sinds de laatste goede controle loopt risico als er een signaal komt. Meten na wijzigingen vangt verschuivingen voordat ze zich vermenigvuldigen."
+          ],
+          "simpler": [
+            "Denk aan de kopieermachine waarvan de toner opraakt vlak nadat je in de uitvoerbak keek. Alle vellen sindsdien komen vaal uit, en je merkt het pas bij de volgende blik. Vaker kijken, en na elke vulling, beperkt de schade."
+          ],
+          "ask": [
+            "r0",
+            "r2"
+          ]
+        },
+        {
+          "id": "subgroup",
+          "title": "De grootte van een subgroep",
+          "teach": [
+            "Subgroepen zijn meestal 3 tot 5 opeenvolgende stuks, uit één stroom (de rationele subgroep: stuks die onder dezelfde omstandigheden zijn gemaakt). Grotere subgroepen zien kleinere verschuivingen maar kosten meer meettijd. Montgomery merkt op dat vaak een kleine subgroep meestal beter werkt dan af en toe een grote.\n\nSpreek de frequentie af en check haar dan: met hoeveel verdachte stuks zou je kunnen leven als er nu een signaal kwam?"
+          ],
+          "why": [
+            "Kleine groepen die vaak worden genomen volgen het proces dicht en tonen een verschuiving snel. Een grote groep die zelden wordt genomen kost meer en laat lange gaten waarin een verschuiving ongezien doorloopt."
+          ],
+          "simpler": [
+            "Denk aan de herder die meermaals per dag even naar de kudde kijkt. Ontbrekende schapen vallen snel op. De hele kudde alleen bij schemer tellen kost meer tijd en de misser blijkt uren te laat."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "strong",
+          "title": "Zwakke en sterke fabrieken",
+          "teach": [
+            "Wat je ziet in zwakke fabrieken: kaarten die aan het eind van de dienst uit het hoofd worden ingevuld, keurige punten zonder één notitie, operators die niet kunnen zeggen wat de lijnen betekenen. In sterke fabrieken legt de operator het laatste signaal uit en wat er is gedaan.\n\nScherpe vraag bij het bord: “Wat deed je de laatste keer dat een punt buiten de grens viel, en wie heb je gebeld?”"
+          ],
+          "why": [
+            "Een kaart die achteraf zonder notities wordt ingevuld, toont dat niemand ermee stuurt. Een kaart in gebruik laat sporen van reacties na, omdat de operator het laatste signaal kan uitleggen."
+          ],
+          "simpler": [
+            "Denk aan het dagboek dat je pas zondagavond in bulk invult. De bladzijden zien er netjes uit maar bevatten geen echte details, want niets werd opgeschreven toen het gebeurde. Dagelijks bijgehouden dagboeken staan vol kleine notities."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Een spuitgietcel (gesmolten kunststof wordt in een stalen matrijs gespoten) maakt 240 schoten per uur met een matrijs met 4 holtes: 960 stuks per uur. Het control plan zegt: wanddikte, 5 stuks elke 4 uur.\n\nDan geeft een meting van de wanddikte een signaal. Alles sinds de laatste goede controle is verdacht: 4 × 960 = 3.840 stuks om tegen te houden en te sorteren.\n\nDe verandering: de machine logt elk schot de smelttemperatuur en het restkussen (cushion, het kleine restje kunststof voor de schroef), met grenzen, en de operator meet elk uur één schot, per holte uitgezet, plus een eerstestukcontrole na elke matrijsstart en materiaalwissel. Verdachte stuks na een signaal: hooguit 960."
+          },
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Een spuitgietcel (gesmolten kunststof wordt in een stalen matrijs gespoten) maakt 240 schoten per uur met een matrijs met 4 holtes: 960 stuks per uur. Het control plan zegt: wanddikte, 5 stuks elke 4 uur.\n\nDan geeft een meting van de wanddikte een signaal. Alles sinds de laatste goede controle is verdacht: 4 × 960 = 3.840 stuks om tegen te houden en te sorteren.\n\nDe verandering: de machine logt elk schot de smelttemperatuur en het restkussen (cushion, het kleine restje kunststof voor de schroef), met grenzen, en de operator meet elk uur één schot, per holte uitgezet, plus een eerstestukcontrole na elke matrijsstart en materiaalwissel. Verdachte stuks na een signaal: hooguit 960."
-      },
       "said": "Wat engineers zeggen: “Elke vier uur is 3.840 stuks in quarantaine als het misgaat. Meet elk uur en laat de machine het kussen bewaken.”",
       "recall": [
         {
@@ -2699,8 +2763,8 @@ export default {
           "options": [
             "De nadruk van een spuitgietmachine",
             "De wanddikte van het gespoten kunststof onderdeel",
-            "De buitendiameter van een as die op een draaibank is gedraaid",
-            "Het gewicht van een gevulde zak chips"
+            "De buitendiameter van een gedraaid onderdeel",
+            "Het gewicht van een gevulde zak, gemeten aan het product"
           ],
           "answer": "De nadruk van een spuitgietmachine",
           "why": "Nadruk (holding pressure) is een machine-instelling die het onderdeel bepaalt; de andere meet je aan het product."
@@ -2726,6 +2790,48 @@ export default {
           ],
           "answer": "Keurige punten voor de hele dienst, maar geen notities",
           "why": "Een gebruikte kaart toont reacties; een perfect nette kaart zonder notities is vaak achteraf ingevuld."
+        },
+        {
+          "q": "Welke uitspraken over subgroepen kloppen? Selecteer alles wat past.",
+          "kind": "all",
+          "options": [
+            "Grotere subgroepen zien kleinere verschuivingen",
+            "Een subgroep mengt stuks van meerdere machines",
+            "Grotere subgroepen kosten meer meettijd",
+            "Een subgroep is de productie van een hele dienst",
+            "Een subgroep is enkele opeenvolgende stuks uit één stroom"
+          ],
+          "answers": [
+            "Grotere subgroepen zien kleinere verschuivingen",
+            "Grotere subgroepen kosten meer meettijd",
+            "Een subgroep is enkele opeenvolgende stuks uit één stroom"
+          ],
+          "why": "Subgroepen zijn meestal 3 tot 5 opeenvolgende stuks uit één stroom. Grotere zien kleinere verschuivingen maar kosten meer tijd."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke term aan wat het betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Productkenmerk",
+              "Gemeten aan het onderdeel, toont wat de klant krijgt"
+            ],
+            [
+              "Procesparameter",
+              "Een instelling zoals perskracht, vaak elke cyclus gelogd"
+            ],
+            [
+              "Meetfrequentie",
+              "Bepaalt hoeveel stuks verdacht zijn na een signaal"
+            ],
+            [
+              "Eerstestukcontrole",
+              "Het eerste stuk na een omstelling, gemeten voordat de serie doorloopt"
+            ]
+          ],
+          "why": "Een productkenmerk zit op het onderdeel, een procesparameter bepaalt het, de meetfrequentie bepaalt de stuks die risico lopen en een eerstestukcontrole vangt instelfouten."
         }
       ],
       "situation": {
@@ -2761,48 +2867,128 @@ export default {
     {
       "id": "eng.spc.tampering",
       "gist": "Bijstellen op toevallige variatie maakt een stabiel proces slechter; stel alleen bij op een signaal, plan bekend verloop in en leg een reactieplan vast.",
-      "film": "eng.spc.tampering",
       "title": "Overbijsturen en reactieplannen",
+      "film": "eng.spc.tampering",
       "pre": [
         {
           "q": "Een operator meet elk onderdeel en stelt de machine elke keer bij met de volledige afwijking van dat onderdeel ten opzichte van nominaal (de doelwaarde). Het proces was stabiel. Wat gebeurt er met de variatie?",
           "options": [
             "Die neemt toe",
-            "Die zakt naar bijna nul",
-            "Die blijft gelijk",
+            "De spreiding zakt naar bijna nul",
+            "De spreiding blijft gelijk",
             "Het gemiddelde schuift, de spreiding niet"
           ],
           "answer": "Die neemt toe",
           "why": "Corrigeren op toevallige ruis voegt een tweede portie ruis toe."
         }
       ],
-      "teach": [
-        "Overbijsturen (tampering) is een stabiel proces bijstellen op toevallige variatie. Na elk onderdeel verzet de operator de instelling met de afwijking van dat onderdeel. Maar elke afwijking is vooral toevallige ruis, dus corrigeren daarop zet er een tweede ruis bovenop.\n\nOperators doen het met de beste bedoelingen, zeker bij een krappe tolerantie en een digitale uitlezing met drie decimalen. Wat je op de kaart ziet: een zigzag van stuk tot stuk, en meer spreiding dan de meetstudie verklaart.",
-        "Het trechterexperiment, bedacht door statisticus Lloyd Nelson en bekend gemaakt door W. Edwards Deming in Out of the Crisis (1986), laat het zien. Laat knikkers door een trechter op een doel vallen. Verzet je de trechter na elke worp om de laatste misser te corrigeren, dan stijgt de standaardafwijking met zo’n 41%: de variantie (sigma in het kwadraat) verdubbelt.\n\nAndere regels in het experiment, zoals de trechter boven de laatste landingsplek hangen, zijn nog erger: het patroon dwaalt weg.",
-        "De regel: alleen bijstellen op een signaal. Een regelkaart vertelt je wanneer een verschuiving echt is; tussen signalen laat je de machine met rust.\n\nVoor bekend verloop, zoals slijtage van gereedschap of slijpschijf, plan je de slijtagecompensatie: een vaste correctie na een vast aantal stuks, of bijstellen als het gemiddelde een vooraf afgesproken lijn passeert. Zo vang je het voorspelbare deel op zonder achter ruis aan te jagen.",
-        "Een reactieplan maakt van een signaal actie: wie doet wat, en hoe snel. Stoppen of niet; wat je checkt (gereedschap, materiaalpartij, temperatuur, instelling); wie je belt; hoe je het vastlegt.\n\nHet moet ook zeggen wat er gebeurt met de verdachte delen: alles wat sinds de laatste goede controle is gemaakt, want de oorzaak kan op elk moment daarna zijn begonnen. Houd ze apart en controleer ze. Zonder reactieplan verzamelen kaarten punten en komt niemand in beweging.",
-        "Automatische terugkoppeling, zoals een meting in de machine die de CNC-correctie aanpast (de gereedschapspositie van de computergestuurde machine), volgt dezelfde logica. Die heeft filtering nodig: bijstellen op een trend of op het gemiddelde van meerdere stuks, niet op één meting.\n\nScherpe vraag aan de automatiseringsengineer: “Wat is de correctieregel, hoe vaak grijpt hij in, en heeft iemand de spreiding vergeleken met de correctie uitgeschakeld?”"
+      "parts": [
+        {
+          "id": "noise",
+          "title": "Waarom bijstellen ruis toevoegt",
+          "teach": [
+            "Overbijsturen (tampering) is een stabiel proces bijstellen op toevallige variatie. Na elk onderdeel verzet de operator de instelling met de afwijking van dat onderdeel. Maar elke afwijking is vooral toevallige ruis, dus corrigeren daarop zet er een tweede ruis bovenop.\n\nOperators doen het met de beste bedoelingen, zeker bij een krappe tolerantie en een digitale uitlezing met drie decimalen. Wat je op de kaart ziet: een zigzag van stuk tot stuk, en meer spreiding dan de meetstudie verklaart."
+          ],
+          "why": [
+            "De afwijking van elk onderdeel is vooral toevallige ruis, geen echte verschuiving. De instelling verzetten om die ruis te compenseren zet er een tweede portie ruis bovenop."
+          ],
+          "simpler": [
+            "Denk aan handschrift. Corrigeer je elk klein trilletje van de pen, dan voeg je nieuwe trillingen toe en wordt de lijn onrustiger. Kalme handen die de kleine trillingen negeren schrijven vloeiender lijnen."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "funnel",
+          "title": "Het trechterexperiment",
+          "teach": [
+            "Het trechterexperiment, bedacht door statisticus Lloyd Nelson en bekend gemaakt door W. Edwards Deming in Out of the Crisis (1986), laat het zien. Laat knikkers door een trechter op een doel vallen. Verzet je de trechter na elke worp om de laatste misser te corrigeren, dan stijgt de standaardafwijking met zo’n 41%: de variantie (sigma in het kwadraat) verdubbelt.\n\nAndere regels in het experiment, zoals de trechter boven de laatste landingsplek hangen, zijn nog erger: het patroon dwaalt weg."
+          ],
+          "why": [
+            "Elke nieuwe correctie vertrekt vanaf de vorige misser, die deels toeval was. De nieuwe plek draagt dus het oude toeval plus nieuw toeval, en de wolk van resultaten wordt breder."
+          ],
+          "simpler": [
+            "Denk aan bowlen. Verzet je je houding na elke toevallige goot, dan verspreiden je ballen zich breder dan wanneer je je houding houdt en kleine missers accepteert. Elke verzetting voegt eigen fouten toe."
+          ],
+          "film": true,
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "signal",
+          "title": "Alleen bijstellen op een signaal",
+          "teach": [
+            "De regel: alleen bijstellen op een signaal. Een regelkaart vertelt je wanneer een verschuiving echt is; tussen signalen laat je de machine met rust.\n\nVoor bekend verloop, zoals slijtage van gereedschap of slijpschijf, plan je de slijtagecompensatie: een vaste correctie na een vast aantal stuks, of bijstellen als het gemiddelde een vooraf afgesproken lijn passeert. Zo vang je het voorspelbare deel op zonder achter ruis aan te jagen."
+          ],
+          "why": [
+            "Een signaal op de kaart betekent een echte verandering, dus een correctie lost iets op. Tussen signalen is de beweging alleen ruis, en bekende slijtage vang je met een plan op zonder op losse stuks te reageren."
+          ],
+          "simpler": [
+            "Denk aan de haag die gestaag groeit. Je knipt volgens vast schema, niet na elke windvlaag die twijgen buigt. Knip voor groei die zeker is, en laat de beweging door de wind met rust."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "reaction",
+          "title": "Reactieplannen",
+          "teach": [
+            "Een reactieplan maakt van een signaal actie: wie doet wat, en hoe snel. Stoppen of niet; wat je checkt (gereedschap, materiaalpartij, temperatuur, instelling); wie je belt; hoe je het vastlegt.\n\nHet moet ook zeggen wat er gebeurt met de verdachte delen: alles wat sinds de laatste goede controle is gemaakt, want de oorzaak kan op elk moment daarna zijn begonnen. Houd ze apart en controleer ze. Zonder reactieplan verzamelen kaarten punten en komt niemand in beweging."
+          ],
+          "why": [
+            "Een signaal helpt alleen als iemand er snel en telkens op dezelfde manier op reageert. Stuks sinds de laatste goede controle kunnen dezelfde oorzaak delen, dus ze worden vastgehouden tot ze gecontroleerd zijn."
+          ],
+          "simpler": [
+            "Denk aan de EHBO-poster aan de muur. Die vertelt wie je belt en wat je doet, in duidelijke stappen, zodat niemand in paniek hoeft na te denken. Kaarten met zo’n poster leiden tot actie, zonder poster kijken mensen alleen toe."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "auto",
+          "title": "Automatische correctie vraagt filteren",
+          "teach": [
+            "Automatische terugkoppeling, zoals een meting in de machine die de CNC-correctie aanpast (de gereedschapspositie van de computergestuurde machine), volgt dezelfde logica. Die heeft filtering nodig: bijstellen op een trend of op het gemiddelde van meerdere stuks, niet op één meting.\n\nScherpe vraag aan de automatiseringsengineer: “Wat is de correctieregel, hoe vaak grijpt hij in, en heeft iemand de spreiding vergeleken met de correctie uitgeschakeld?”"
+          ],
+          "why": [
+            "Een machine kan sneller achter ruis aan jagen dan welke persoon ook, want ze meet en corrigeert elke cyclus. Filteren betekent reageren op een gemiddelde of trend, die de echte beweging bevatten en het meeste ruis weglaten."
+          ],
+          "simpler": [
+            "Denk aan het automatische raamscherm. Beweegt het bij elke wolk die voorbijtrekt, dan gaat het de hele dag op en neer. Reageert het alleen op blijvende verandering van het licht, dan blijft het rustig en doet toch wat het moet."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Een slijper meet elke as op een digitale meetklok en verzet de correctie elke keer met de afwijking van dat stuk: “Ik hou hem op nominaal.” De kaart van individuele stuks laat een grotere spreiding zien dan de meetstudie verklaart, en een zigzagpatroon van stuk tot stuk.\n\nHoe je het leest: dit is overbijsturen; de correcties jagen achter ruis aan. De afspraak: niet bijstellen tenzij de kaart een signaal geeft of het gemiddelde van vijf stuks een vaste lijn passeert, plus een geplande correctie voor slijtage van de schijf. Leg het uit met de trechter, niet als verwijt.\n\nCheck na twee weken: als overbijsturen de grootste extra bron was, zakt de standaardafwijking met ruwweg 30% (1 − 1/√2 = 29%)."
+          },
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Een slijper meet elke as op een digitale meetklok en verzet de correctie elke keer met de afwijking van dat stuk: “Ik hou hem op nominaal.” De kaart van individuele stuks laat een grotere spreiding zien dan de meetstudie verklaart, en een zigzagpatroon van stuk tot stuk.\n\nHoe je het leest: dit is overbijsturen; de correcties jagen achter ruis aan. De afspraak: niet bijstellen tenzij de kaart een signaal geeft of het gemiddelde van vijf stuks een vaste lijn passeert, plus een geplande correctie voor slijtage van de schijf. Leg het uit met de trechter, niet als verwijt.\n\nCheck na twee weken: als overbijsturen de grootste extra bron was, zakt de standaardafwijking met ruwweg 30% (1 − 1/√2 = 29%)."
-      },
       "said": "Wat engineers zeggen: “Blijf er nou eens van af na elk stuk. Je zet je eigen variatie boven op die van de machine.”",
       "recall": [
         {
-          "q": "Een stabiel proces heeft een standaardafwijking van 0,010 mm. De operator gaat na elk onderdeel bijstellen met de volledige afwijking van nominaal. Met de uitkomst van het trechterexperiment (de variantie verdubbelt): wat wordt de standaardafwijking, in mm?",
-          "number": 0.0141,
-          "tolerance": 0.0005,
-          "unit": "mm",
-          "hint": "Als de variantie verdubbelt, groeit de standaardafwijking met de wortel uit twee.",
-          "why": "De variantie verdubbelt, dus sigma × √2: 0,010 × 1,414 = 0,0141 mm."
+          "q": "Bij het trechterexperiment verzet je de trechter na elke worp om de laatste misser te corrigeren. Hoeveel groter wordt de spreiding van de knikkers?",
+          "options": [
+            "De knikkers blijven even verspreid",
+            "Ongeveer 20% groter",
+            "Ongeveer 41% groter",
+            "Tweemaal de spreiding van knikkers"
+          ],
+          "answer": "Ongeveer 41% groter",
+          "why": "Corrigeren na elke worp verdubbelt de variantie, waardoor de standaardafwijking ongeveer 41% groter wordt."
         },
         {
           "q": "Wanneer moet een operator een stabiel proces bijstellen?",
           "options": [
             "Zodra een onderdeel van nominaal afwijkt, zodat de maat op doel blijft",
             "Bij een signaal op de kaart, of via geplande slijtagecompensatie",
-            "Pas als de klant over de kwaliteit klaagt",
+            "Pas als de klant over het proces klaagt",
             "Bij de ploegwissel, hoe de kaart er ook uitziet"
           ],
           "answer": "Bij een signaal op de kaart, of via geplande slijtagecompensatie",
@@ -2824,11 +3010,52 @@ export default {
           "options": [
             "Geen risico, want een meting in de machine meet nauwkeuriger dan een mens",
             "Hij jaagt achter ruis aan en voegt variatie toe",
-            "Hij kost cyclustijd, maar de kwaliteit blijft gelijk",
-            "Hij slijt het meetmiddel sneller door het vele meten"
+            "Hij kost cyclustijd, maar de correctie blijft even goed",
+            "Hij slijt het meetmiddel sneller door de vele metingen per onderdeel"
           ],
           "answer": "Hij jaagt achter ruis aan en voegt variatie toe",
           "why": "Losse metingen zijn vooral ruis; daarop corrigeren is geautomatiseerd overbijsturen."
+        },
+        {
+          "q": "Welke hiervan is overbijsturen? Selecteer alles wat past.",
+          "kind": "all",
+          "options": [
+            "De instelling verzetten met de afwijking van het onderdeel van nominaal",
+            "Een geplande correctie na een vast aantal stuks voor gereedschapsslijtage",
+            "Bijstellen als de kaart een signaal geeft",
+            "Een stabiel proces bijstellen na een enkele opvallende meting",
+            "De correctie veranderen als het gemiddelde van meerdere stuks een vooraf afgesproken lijn passeert"
+          ],
+          "answers": [
+            "De instelling verzetten met de afwijking van het onderdeel van nominaal",
+            "Een stabiel proces bijstellen na een enkele opvallende meting"
+          ],
+          "why": "Overbijsturen is een stabiel proces bijstellen op toevallige variatie. Signalen, geplande slijtagecorrecties en gemiddelden die een lijn passeren zijn dat niet."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke term aan wat het betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Overbijsturen",
+              "Een stabiel proces bijstellen op toevallige variatie"
+            ],
+            [
+              "Trechterexperiment",
+              "Corrigeren na elke worp verdubbelt de variantie"
+            ],
+            [
+              "Slijtagecompensatie",
+              "Een geplande correctie voor bekend verloop"
+            ],
+            [
+              "Reactieplan",
+              "Wie wat doet, en hoe snel, na een signaal"
+            ]
+          ],
+          "why": "Overbijsturen jaagt achter ruis aan, het trechterexperiment toont de prijs, slijtagecompensatie vangt bekend verloop op en een reactieplan maakt van een signaal actie."
         }
       ],
       "situation": {
@@ -2873,7 +3100,7 @@ export default {
         {
           "q": "Op een X-gemiddelde-kaart kleeft bijna elk punt wekenlang aan de middellijn; geen punt komt in de buurt van de grenzen. Wat is de meest waarschijnlijke verklaring?",
           "options": [
-            "Het proces is veel beter geworden dan voorheen",
+            "Het proces is veel beter geworden, zodat de punten dicht bij de middellijn blijven",
             "De operators stellen de machine heel handig en heel vaak bij",
             "Elke subgroep mengt stromen, dus de grenzen zijn te breed",
             "Het meetmiddel is veel preciezer dan nodig"
@@ -2882,26 +3109,102 @@ export default {
           "why": "Als elke subgroep meerdere stromen bevat, is de range opgeblazen en liggen de grenzen ver van de uitgezette gemiddelden."
         }
       ],
-      "teach": [
-        "Signaalregels vertellen dát er iets veranderde; het patroon geeft een hint wát. Het Western Electric Statistical Quality Control Handbook (1956) geeft de klassieke patronen een naam.\n\nEen plotselinge verschuiving (shift): er veranderde op één moment iets, zoals een gereedschap, een materiaalpartij, een operator of een instelling. Een trend, een gestage stijging of daling: iets slijt of warmt op, zoals een beitel, een slijpschijf of een filter dat dichtslibt.",
-        "Cycli: op en neer in een terugkerend ritme, met de ploegen, de temperatuur over de dag of een draaiende set opspanningen. Stratificatie (stratification), zoals het handboek het noemt: punten kleven aan de middellijn, omdat elke subgroep meerdere stromen bevat, zodat de range is opgeblazen (de vier holtes in De juiste regelkaart kiezen).\n\nEen mengpatroon (mixture): punten mijden het midden en zitten bij beide grenzen, omdat twee stromen om de beurt een subgroep leveren, zoals twee machines op één kaart.",
-        "Splits daarna de data: per machine, holte, spindel, ploeg, partij en operator, en zet elk apart uit. En houd een proceslogboek (process log) naast de kaart bij: elke wijziging met de tijd erbij, zoals een gereedschapswissel, een nieuwe partij of een bijstelling.\n\nZonder die notities kan niemand een week later een punt aan een oorzaak koppelen. Met notities is de oorzaak vaak de laatste regel vóór het eerste rare punt.",
-        "Een OCAP (out-of-control action plan, een actieplan bij een signaal) is een stroomschema per kaart: de eerste checks, op volgorde van snelheid en waarschijnlijkheid (het stuk opnieuw meten, het meetmiddel op de master checken, kijken naar de laatste gereedschapswissel), de beslissingen, en wie wanneer escaleert.\n\nElk signaal eindigt in een notitie: wat gevonden en wat gedaan. Na een paar maanden geven die notities een pareto (een rangorde naar hoe vaak iets voorkomt) van echte oorzaken.",
-        "Wat de procesengineer afweegt: bij elk signaal de lijn stilzetten, of doordraaien met de verdachte stuks apart; hoeveel loos alarm de gekozen regels geven (Kwaliteit: de basis, SPC in de praktijk); en nooit grenzen herberekenen om een signaal te laten verdwijnen.\n\nScherpe vraag: “Wat veranderde er vlak voor het eerste punt van dit patroon?”"
+      "parts": [
+        {
+          "id": "shape",
+          "title": "Verschuivingen en trends",
+          "teach": [
+            "Signaalregels vertellen dát er iets veranderde; het patroon geeft een hint wát. Het Western Electric Statistical Quality Control Handbook (1956) geeft de klassieke patronen een naam.\n\nEen plotselinge verschuiving (shift): er veranderde op één moment iets, zoals een gereedschap, een materiaalpartij, een operator of een instelling. Een trend, een gestage stijging of daling: iets slijt of warmt op, zoals een beitel, een slijpschijf of een filter dat dichtslibt."
+          ],
+          "why": [
+            "Een plotselinge verschuiving betekent dat er op één moment iets veranderde, een trend dat iets langzaam slijt of opwarmt. De vorm van het patroon in de tijd wijst naar het soort oorzaak."
+          ],
+          "simpler": [
+            "Denk aan de ballon. Bij speldenprikken knapt de ballon plotseling, bij langzaam lekken wordt de ballon steeds slapper. De vorm van de verandering vertelt wat er aan de hand was."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "rhythm",
+          "title": "Cycli en mengpatronen",
+          "teach": [
+            "Cycli: op en neer in een terugkerend ritme, met de ploegen, de temperatuur over de dag of een draaiende set opspanningen. Stratificatie (stratification), zoals het handboek het noemt: punten kleven aan de middellijn, omdat elke subgroep meerdere stromen bevat, zodat de range is opgeblazen (bijvoorbeeld de vier holtes van de matrijs die samen als subgroep worden gemeten).\n\nEen mengpatroon (mixture): punten mijden het midden en zitten bij beide grenzen, omdat twee stromen om de beurt een subgroep leveren, zoals twee machines op één kaart."
+          ],
+          "why": [
+            "Cycli volgen iets wat zich herhaalt, zoals ploegen of de temperatuur over de dag. Stromen die om de beurt komen, of samen in een subgroep zitten, geven patronen die de middellijn mijden of eraan kleven."
+          ],
+          "simpler": [
+            "Denk aan de supermarktkassa waar kassières om de beurt zitten, snelle en trage afwisselend. Klanten worden snel geholpen, dan traag, dan weer snel. Het ritme verraadt dat verschillende stromen dezelfde rij delen."
+          ],
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "split",
+          "title": "Data splitsen en een proceslogboek",
+          "teach": [
+            "Splits daarna de data: per machine, holte, spindel, ploeg, partij en operator, en zet elk apart uit. En houd een proceslogboek (process log) naast de kaart bij: elke wijziging met de tijd erbij, zoals een gereedschapswissel, een nieuwe partij of een bijstelling.\n\nZonder die notities kan niemand een week later een punt aan een oorzaak koppelen. Met notities is de oorzaak vaak de laatste regel vóór het eerste rare punt."
+          ],
+          "why": [
+            "Elke machine, holte of partij apart uitzetten toont welke stroom het patroon draagt. Een logboek met tijden van wijzigingen laat je een punt lang daarna nog aan zijn oorzaak koppelen."
+          ],
+          "simpler": [
+            "Denk aan de zwarte doos van vliegtuigen. Die legt vast wat er gebeurde, met de tijd erbij, zodat onderzoekers storingen aan de gebeurtenis ervoor kunnen koppelen. Proceslogboeken doen hetzelfde voor kaarten."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "ocap",
+          "title": "De OCAP en de notities",
+          "teach": [
+            "Een OCAP (out-of-control action plan, een actieplan bij een signaal) is een stroomschema per kaart: de eerste checks, op volgorde van snelheid en waarschijnlijkheid (het stuk opnieuw meten, het meetmiddel op de master checken, kijken naar de laatste gereedschapswissel), de beslissingen, en wie wanneer escaleert.\n\nElk signaal eindigt in een notitie: wat gevonden en wat gedaan. Na een paar maanden geven die notities een pareto (een rangorde naar hoe vaak iets voorkomt) van echte oorzaken."
+          ],
+          "why": [
+            "Checks op volgorde van snelheid en waarschijnlijkheid vinden de gebruikelijke oorzaak snel. Een notitie bij elk signaal bouwt een overzicht op dat toont welke oorzaken blijven terugkomen."
+          ],
+          "simpler": [
+            "Denk aan de zaklamp die niet brandt. Je kijkt naar de schakelaar, dan de batterij, dan het lampje: snelle en waarschijnlijke oorzaken voor trage en zeldzame. Opschrijven wat hielp toont wat het vaakst misgaat."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "weigh",
+          "title": "Wat de engineer afweegt",
+          "teach": [
+            "Wat de procesengineer afweegt: bij elk signaal de lijn stilzetten, of doordraaien met de verdachte stuks apart; hoeveel loos alarm de gekozen regels geven, want elke extra regel voegt er wat toe; en nooit grenzen herberekenen om een signaal te laten verdwijnen.\n\nScherpe vraag: “Wat veranderde er vlak voor het eerste punt van dit patroon?”"
+          ],
+          "why": [
+            "Stilzetten of doordraaien is een afweging tussen kosten en risico, en elke extra regel geeft meer loos alarm. De grenzen verschuiven om een signaal te verbergen haalt de waarschuwing weg, niet de oorzaak."
+          ],
+          "simpler": [
+            "Denk aan het overschilderen van de vochtvlek op de muur. De vlek verdwijnt uit het zicht maar het lek gaat door. Grenzen verschuiven om signalen te verbergen doet hetzelfde: het probleem blijft, alleen de waarschuwing verdwijnt."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Een CNC-draaibank, X-gemiddelde-kaart van een diameter, subgroepen van 4 elk uur. De gemiddelden stijgen zo’n drie uur gestaag, vallen dan scherp terug, en stijgen weer: een zaagtand. Daarbovenop zit de eerste subgroep elke ochtend om 06:00 hoog, en zakt die binnen een uur terug.\n\nHet proceslogboek toont wisselplaatwissels om 09:10, 12:05 en 15:00.",
+            "ask": "Wat lees je in de kaart, en wat doe je?",
+            "reveal": "De zaagtand is gereedschapsslijtage: de diameter groeit als de wisselplaat (insert) slijt, en valt terug bij elke wissel, precies zoals in het logboek. Dat is verwacht; vang het op met geplande slijtagecompensatie en een regel voor wanneer je wisselt, niet met bijstellen op losse punten.\n\nDe sprong om 06:00 is een speciale oorzaak: de machine is koud na stilstand en groeit als hij opwarmt. Een opwarmprogramma vóór het eerste stuk haalt hem weg. Twee patronen, twee verschillende oorzaken."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Een CNC-draaibank, X-gemiddelde-kaart van een diameter, subgroepen van 4 elk uur. De gemiddelden stijgen zo’n drie uur gestaag, vallen dan scherp terug, en stijgen weer: een zaagtand. Daarbovenop zit de eerste subgroep elke ochtend om 06:00 hoog, en zakt die binnen een uur terug.\n\nHet proceslogboek toont wisselplaatwissels om 09:10, 12:05 en 15:00.",
-        "ask": "Wat lees je in de kaart, en wat doe je?",
-        "reveal": "De zaagtand is gereedschapsslijtage: de diameter groeit als de wisselplaat (insert) slijt, en valt terug bij elke wissel, precies zoals in het logboek. Dat is verwacht; vang het op met geplande slijtagecompensatie en een regel voor wanneer je wisselt, niet met bijstellen op losse punten.\n\nDe sprong om 06:00 is een speciale oorzaak: de machine is koud na stilstand en groeit als hij opwarmt. Een opwarmprogramma vóór het eerste stuk haalt hem weg. Twee patronen, twee verschillende oorzaken."
-      },
       "said": "Wat engineers zeggen: “Die zaagtand zijn de wisselplaten, prima. De sprong om zes uur is de machine die wakker wordt. Geef hem een opwarmprogramma.”",
       "recall": [
         {
           "q": "Op een kaart mijden de punten de middellijn en zitten ze bij beide grenzen. Waar wijst dat op?",
           "options": [
             "Het meetmiddel is veel te fijn",
-            "Het proces is heel stabiel en capabel",
+            "Het proces is heel stabiel, dus de punten blijven bij de middellijn",
             "Een gereedschap slijt langzaam tijdens de hele run",
             "Twee stromen leveren om de beurt een subgroep"
           ],
@@ -2920,12 +3223,15 @@ export default {
           "why": "Een stijgende zaagtand die bij elke wissel terugvalt, is het klassieke slijtagepatroon."
         },
         {
-          "q": "In drie maanden legde een fabriek 80 signalen met hun oorzaak vast: 28 gereedschap, 20 materiaal, 12 meetmiddel, 20 overig. Welk percentage van de signalen waren meetmiddelproblemen?",
-          "number": 15,
-          "tolerance": 0.5,
-          "unit": "%",
-          "hint": "Deel de signalen door het meetmiddel door het totaal aantal signalen, en vermenigvuldig met honderd.",
-          "why": "12 / 80 = 0,15, dus 15%."
+          "q": "Wat geven de notities bij elk signaal je na een paar maanden?",
+          "options": [
+            "Nieuwe regelgrenzen voor de kaart",
+            "Een pareto van de echte oorzaken",
+            "Een lijst van operators om bij te scholen",
+            "Een nieuwe set signaalregels"
+          ],
+          "answer": "Een pareto van de echte oorzaken",
+          "why": "Elk signaal eindigt in een notitie van wat gevonden en gedaan is; na een paar maanden rangschikken de notities de echte oorzaken naar frequentie."
         },
         {
           "q": "Een kaart toont een signaal en niemand weet waarom. Waarom houd je een proceslogboek naast de regelkaart bij?",
@@ -2937,6 +3243,48 @@ export default {
           ],
           "answer": "Om een signaal te koppelen aan de wijziging vlak ervoor",
           "why": "De meeste oorzaken zijn wijzigingen; een notitie met tijd van elke wijziging legt snel het verband."
+        },
+        {
+          "q": "Er verschijnt een signaal en niemand weet waarom. Welke reacties passen? Selecteer alles wat past.",
+          "kind": "all",
+          "options": [
+            "De grenzen herberekenen zodat het punt erbinnen valt",
+            "Vragen wat er veranderde vlak voor het eerste rare punt",
+            "Opschrijven “gecheckt, OK” bij het signaal en doorgaan",
+            "Noteren wat gevonden en wat gedaan is",
+            "Bewust beslissen of je de lijn stilzet of doordraait met de verdachte stuks apart"
+          ],
+          "answers": [
+            "Vragen wat er veranderde vlak voor het eerste rare punt",
+            "Noteren wat gevonden en wat gedaan is",
+            "Bewust beslissen of je de lijn stilzet of doordraait met de verdachte stuks apart"
+          ],
+          "why": "Goede praktijk vraagt wat er veranderde, legt de reactie vast en weegt stilzetten af tegen doordraaien; grenzen herreken je nooit om een signaal te laten verdwijnen."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elk patroon aan de waarschijnlijke oorzaak.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Plotselinge verschuiving",
+              "Er veranderde op één moment iets"
+            ],
+            [
+              "Gestage trend",
+              "Iets slijt of warmt op"
+            ],
+            [
+              "Cyclus",
+              "Een terugkerend ritme zoals ploegen of temperatuur"
+            ],
+            [
+              "Mengpatroon",
+              "Twee stromen die om de beurt een subgroep leveren"
+            ]
+          ],
+          "why": "Elk patroon hint naar een soort oorzaak: een wijziging, slijtage, een terugkerend ritme of afwisselende stromen."
         }
       ],
       "situation": {
@@ -2986,28 +3334,107 @@ export default {
           "why": "Te veel kaarten en geen gewoonte om te reageren is de gebruikelijke fout; minder kaarten met echte reacties werkt beter dan meer kaarten."
         }
       ],
-      "teach": [
-        "In automotive vraagt IATF 16949 (de kwaliteitsnorm voor toeleveranciers in de auto-industrie, clausule 9.1.1.1) processtudies op elk nieuw productieproces, capability op het niveau dat in PPAP is goedgekeurd, en reactieplannen uit het control plan als een kenmerk instabiel of niet capabel is. Het AIAG-handboek SPC is de gangbare referentie.\n\nAuditors vragen de kaart én het bewijs van de reactie, niet alleen de kaart.",
-        "Kaarten kiezen begint bij de bijzondere kenmerken en de FMEA-punten met hoog risico, met een voorkeur voor procesparameters stroomopwaarts. Hef een kaart op als het kenmerk lang stabiel en zeer capabel is, zeg Ppk boven 2 gedurende een jaar: zet het om naar een periodieke audit, een check per week of maand. Spreek dat af met de klant als het control plan de kaart noemt.\n\nEen kaart waar niemand op reageert, kost tijd en leert mensen alle kaarten te negeren.",
-        "Meet het programma zelf. De reactiegraad (reaction rate) is het deel van de signalen met een vastgelegde reactie en oorzaak. Voeg toe: de tijd van signaal tot reactie, het verloop van de capability van sleutelkenmerken, en klachten op kenmerken met een kaart.\n\nEen reactiegraad van 9% betekent dat de kaarten decoratie zijn; boven 90% sturen ze. Bespreek signalen kort in het dagelijkse of wekelijkse werkvloeroverleg, zodat teamleiders zien dat reacties ertoe doen.",
-        "SPC-software gekoppeld aan de meetmiddelen verzamelt data, past regels toe en stuurt alarmen. De risico’s: duizenden kaarten die niemand opent, overal alle regels aan (Kwaliteit: de basis, SPC in de praktijk, over loos alarm), en operators die het gevoel voor hun proces kwijtraken.\n\nHoud een mens in de lus: elk alarm gaat naar iemand die de machine mag stilzetten, en de software legt vast wat die persoon deed.",
-        "Deming en Wheeler zeggen allebei dat SPC meer een manier van denken is dan een stapel kaarten. Het management moet ophouden operators ruis te laten verklaren (Sturen op prestaties, Signaal en ruis in het overleg), tijd geven om signalen uit te zoeken, en systeemwijzigingen betalen als een proces stabiel maar niet capabel is.\n\nScherpe vraag aan de plantmanager: “Wie heeft deze maand een machine stilgezet vanwege een kaart, en wat gebeurde er met die persoon?”"
+      "parts": [
+        {
+          "id": "law",
+          "title": "Wat de norm vraagt",
+          "teach": [
+            "In automotive vraagt IATF 16949 (de kwaliteitsnorm voor toeleveranciers in de auto-industrie, clausule 9.1.1.1) processtudies op elk nieuw productieproces, capability op het niveau dat in PPAP is goedgekeurd, en reactieplannen uit het control plan als een kenmerk instabiel of niet capabel is. Het AIAG-handboek SPC is de gangbare referentie.\n\nAuditors vragen de kaart én het bewijs van de reactie, niet alleen de kaart."
+          ],
+          "why": [
+            "Een norm kan niet in een kaart kijken, dus vraagt de norm om bewijs. Een kaart tonen bewijst dat ze bestaat; de reactie op elk signaal tonen bewijst dat ze gebruikt wordt."
+          ],
+          "simpler": [
+            "Denk aan de belastingaangifte. Alleen totalen opgeven is niet genoeg; de fiscus wil bonnetjes die de cijfers onderbouwen. Zo wil de auditor ook vastlegging van wat er gedaan is, niet alleen de kaart."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "choose",
+          "title": "Kaarten kiezen en opheffen",
+          "teach": [
+            "Kaarten kiezen begint bij de bijzondere kenmerken en de FMEA-punten met hoog risico, met een voorkeur voor procesparameters stroomopwaarts. Hef een kaart op als het kenmerk lang stabiel en zeer capabel is, zeg Ppk boven 2 gedurende een jaar: zet het om naar een periodieke audit, een check per week of maand. Spreek dat af met de klant als het control plan de kaart noemt.\n\nEen kaart waar niemand op reageert, kost tijd en leert mensen alle kaarten te negeren."
+          ],
+          "why": [
+            "Kaarten horen waar het risico het hoogst is. Een stabiel, zeer capabel kenmerk geeft zelden een signaal, en elke ongebruikte kaart laat mensen minder naar alle kaarten kijken."
+          ],
+          "simpler": [
+            "Denk aan het prikbord vol oude mededelingen. Mensen stoppen met het bord lezen, en de mededeling die telt wordt niet gezien. Verouderde weghalen maakt de rest weer de moeite waard."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "measure",
+          "title": "Het programma meten",
+          "teach": [
+            "Meet het programma zelf. De reactiegraad (reaction rate) is het deel van de signalen met een vastgelegde reactie en oorzaak. Voeg toe: de tijd van signaal tot reactie, het verloop van de capability van sleutelkenmerken, en klachten op kenmerken met een kaart.\n\nEen reactiegraad van 9% betekent dat de kaarten decoratie zijn; boven 90% sturen ze. Bespreek signalen kort in het dagelijkse of wekelijkse werkvloeroverleg, zodat teamleiders zien dat reacties ertoe doen."
+          ],
+          "why": [
+            "Een kaart is alleen nuttig als signalen tot actie leiden. Het deel signalen met een vastgelegde reactie toont of de kaarten sturen of alleen aan de muur hangen."
+          ],
+          "simpler": [
+            "Denk aan de postbak met klantbrieven. Tellen hoeveel brieven binnenkwamen zegt weinig; tellen hoeveel antwoord kregen toont of iemand erom geeft. De reactiegraad doet dat voor signalen."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "software",
+          "title": "Software en alarmen",
+          "teach": [
+            "SPC-software gekoppeld aan de meetmiddelen verzamelt data, past regels toe en stuurt alarmen. De risico’s: duizenden kaarten die niemand opent, overal alle regels aan, wat loos alarm vermenigvuldigt, en operators die het gevoel voor hun proces kwijtraken.\n\nHoud een mens in de lus: elk alarm gaat naar iemand die de machine mag stilzetten, en de software legt vast wat die persoon deed."
+          ],
+          "why": [
+            "Software vermenigvuldigt kaarten en alarmen sneller dan mensen kunnen volgen. Als de meeste alarmen loos zijn, leren mensen ze allemaal te negeren, dus een persoon met bevoegdheid moet in de lus blijven."
+          ],
+          "simpler": [
+            "Denk aan de telefoon die de hele dag trilt van meldingen. Na verloop van tijd kijk je niet meer, en het bericht dat echt telt glipt voorbij. Alarmen werken alleen als er weinig zijn en iemand erop reageert."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "thinking",
+          "title": "SPC als denkwijze",
+          "teach": [
+            "Deming en Wheeler zeggen allebei dat SPC meer een manier van denken is dan een stapel kaarten. Het management moet ophouden operators ruis te laten verklaren (toevallige schommelingen die niets betekenen), tijd geven om signalen uit te zoeken, en systeemwijzigingen betalen als een proces stabiel maar niet capabel is.\n\nScherpe vraag aan de plantmanager: “Wie heeft deze maand een machine stilgezet vanwege een kaart, en wat gebeurde er met die persoon?”"
+          ],
+          "why": [
+            "Het meeste variatie komt uit het systeem, dat alleen het management kan veranderen. Operators ruis laten verklaren verspilt de tijd van operators en verbergt de echte hefboom."
+          ],
+          "simpler": [
+            "Denk aan de zeilboot in de storm. De bemanning is niet te verwijten voor elke golf; als de boot te klein is voor de zee, moet de eigenaar voor groter materiaal betalen. Zo vraagt stabiel maar niet capabel om systeemwijzigingen."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Een automotive toeleverancier met 3 lijnen en 140 kaarten krijgt een IATF-auditbevinding: “reactie op onbeheerste situaties niet aangetoond”. De data over drie maanden: 420 signalen, 38 met een vastgelegde reactie, dus 38 / 420 = 9%. Zestig kaarten staan op kenmerken met een Ppk boven 3 en gaven nooit een signaal.",
+            "ask": "Maak het plan voor de komende drie maanden.",
+            "reveal": "Eerst snoeien: zet de 60 zeer capabele kenmerken om naar periodieke audit, met instemming van de klant waar het control plan ze noemt. Stel op de overige kaarten de regels per kaart in en schrijf voor elke kaart een OCAP.\n\nMaak daarna reacties zichtbaar: elk signaal krijgt een notitie in het systeem, signalen worden dagelijks bij het lijnbord besproken, en de reactiegraad wordt een fabrieks-KPI met een doel boven 90%. Train de teamleiders en doe na drie maanden een interne heraudit met dezelfde getallen."
+          },
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Een automotive toeleverancier met 3 lijnen en 140 kaarten krijgt een IATF-auditbevinding: “reactie op onbeheerste situaties niet aangetoond”. De data over drie maanden: 420 signalen, 38 met een vastgelegde reactie, dus 38 / 420 = 9%. Zestig kaarten staan op kenmerken met een Ppk boven 3 en gaven nooit een signaal.",
-        "ask": "Maak het plan voor de komende drie maanden.",
-        "reveal": "Eerst snoeien: zet de 60 zeer capabele kenmerken om naar periodieke audit, met instemming van de klant waar het control plan ze noemt. Stel op de overige kaarten de regels per kaart in en schrijf voor elke kaart een OCAP.\n\nMaak daarna reacties zichtbaar: elk signaal krijgt een notitie in het systeem, signalen worden dagelijks bij het lijnbord besproken, en de reactiegraad wordt een fabrieks-KPI met een doel boven 90%. Train de teamleiders en doe na drie maanden een interne heraudit met dezelfde getallen."
-      },
       "said": "Wat engineers zeggen: “Honderdveertig kaarten en negen procent reactie. Laten we tachtig kaarten draaien waar mensen echt op reageren.”",
       "recall": [
         {
-          "q": "In een kwartaal gaven de kaarten van een fabriek 250 signalen; 185 daarvan hebben een vastgelegde reactie. Wat is de reactiegraad, in %?",
-          "number": 74,
-          "tolerance": 0.5,
-          "unit": "%",
-          "hint": "Deel de signalen met een vastgelegde reactie door alle signalen, en vermenigvuldig met honderd.",
-          "why": "185 / 250 = 0,74, dus 74%."
+          "q": "De reactiegraad van een fabriek is 95%. Wat wijst dat aan?",
+          "options": [
+            "De software geeft te veel alarmen",
+            "De signalen zijn zeldzaam omdat de grenzen te ruim staan",
+            "De kaarten sturen het proces",
+            "De kaarten zijn decoratie"
+          ],
+          "answer": "De kaarten sturen het proces",
+          "why": "Boven 90% signalen met een vastgelegde reactie en oorzaak sturen de kaarten; een graad rond 9% zou decoratie betekenen."
         },
         {
           "q": "Welke kaart is de beste kandidaat om om te zetten naar een periodieke audit?",
@@ -3041,6 +3468,48 @@ export default {
           ],
           "answer": "Zoveel alarm dat mensen niet meer reageren",
           "why": "Loos alarm telt op over kaarten en regels; mensen leren het te negeren, en echte signalen raken zoek."
+        },
+        {
+          "q": "Wat moet het management doen om SPC te laten werken? Selecteer alles wat past.",
+          "kind": "all",
+          "options": [
+            "Operators toevallige schommelingen laten verklaren",
+            "Tijd geven om signalen uit te zoeken",
+            "Systeemwijzigingen betalen als een proces stabiel maar niet capabel is",
+            "De grenzen aanscherpen tot de meeste punten signaleren",
+            "Vragen wie deze maand een machine stilzette vanwege een kaart"
+          ],
+          "answers": [
+            "Tijd geven om signalen uit te zoeken",
+            "Systeemwijzigingen betalen als een proces stabiel maar niet capabel is",
+            "Vragen wie deze maand een machine stilzette vanwege een kaart"
+          ],
+          "why": "SPC is een manier van denken: ophouden met uitleg van ruis vragen, tijd geven, systeemwijzigingen betalen en nagaan of mensen durven stil te zetten."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke term aan wat het betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Reactiegraad",
+              "Deel van de signalen met een vastgelegde reactie en oorzaak"
+            ],
+            [
+              "Periodieke audit",
+              "Een wekelijkse of maandelijkse check in plaats van een kaart"
+            ],
+            [
+              "Mens in de lus",
+              "Elk alarm gaat naar iemand die de machine mag stilzetten"
+            ],
+            [
+              "IATF 16949",
+              "Vraagt reactieplannen, niet alleen kaarten"
+            ]
+          ],
+          "why": "De reactiegraad meet gebruik, een periodieke audit vervangt ongebruikte kaarten, een mens in de lus handelt op alarmen en IATF 16949 vraagt bewijs van reacties."
         }
       ],
       "situation": {

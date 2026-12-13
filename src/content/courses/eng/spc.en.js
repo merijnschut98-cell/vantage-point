@@ -1976,7 +1976,7 @@ export default {
           "id": "cpk",
           "title": "Cpk and the within sigma",
           "teach": [
-            "Cpk is the distance from the process mean to the nearest spec limit, divided by 3 sigma (sigma, σ, is the standard deviation: how wide the process spreads). Ppk uses the same formula with a different sigma.\n\nCpk uses the within sigma: the short-term spread inside subgroups, estimated from the average range of the subgroups with a table constant. It describes the process as if it never moved."
+            "Cpk is the distance from the process mean to the nearest spec limit, divided by 3 sigma (sigma, σ, is the standard deviation: how wide the process spreads). Ppk divides the same distance by a different sigma.\n\nCpk uses the within sigma: the short-term spread inside subgroups, estimated from the average range of the subgroups with a table constant. It describes the process as if it never moved."
           ],
           "why": [
             "Inside one subgroup the parts are made almost at the same moment, so their spread leaves out everything that moves between subgroups. Cpk built on it shows the process at its best behaviour, as if it never moved."
@@ -2170,11 +2170,11 @@ export default {
         },
         {
           "term": "Ppk",
-          "def": "The same formula using the overall sigma of all data, including shifts and drift."
+          "def": "Capability using the overall sigma of all data, including shifts and drift."
         },
         {
           "term": "Within sigma",
-          "def": "Short-term spread inside subgroups, estimated from R-bar / d2."
+          "def": "Short-term spread inside subgroups, estimated from the average range of the subgroups."
         },
         {
           "term": "Overall sigma",
@@ -2673,17 +2673,81 @@ export default {
           "why": "Everything made since the last good check is suspect: 600 × 2 = 1,200 parts."
         }
       ],
-      "teach": [
-        "On the floor SPC is a routine. The control plan line says which characteristic, which gauge, how many parts and how often (Quality basics, Control plan). The operator measures, plots the point or keys it into a terminal, checks the rules, and reacts.\n\nPaper charts at the machine or SPC software: software computes the limits and rules, but a hand-drawn point makes people look. Many plants use software with a big screen at the line.",
-        "You can chart the part or the process. A product characteristic is measured on the part, such as a diameter or a wall thickness: it tells you what the customer gets. A process parameter is a setting or condition that drives it, such as press force, melt temperature or weld current: it often signals earlier, and machines can log it every cycle.\n\nGood plans chart a few of each, chosen with the process engineer.",
-        "The sampling frequency balances the cost of measuring against parts at risk. When a signal comes, everything made since the last good check is suspect. At 600 parts an hour and a check every two hours, that is up to 1,200 parts.\n\nSample more often where changes happen: after a tool change, at start-up, at a new material lot. A first-off check, measuring the first part after a setup before the run continues, catches setup errors before they multiply.",
-        "Subgroups are usually 3 to 5 consecutive parts, from one stream (the rational subgroup, see the Control charts topic). Bigger subgroups see smaller shifts but cost more measuring time. Montgomery notes that small subgroups taken often usually beat big ones taken rarely.\n\nAgree the frequency, then check it: how many suspect parts could you live with if a signal came now?",
-        "What you see in weak plants: charts filled in at the end of the shift from memory, neat points without a single note, operators who cannot say what the lines mean. In strong plants the operator explains the last signal and what was done.\n\nSharp question at the board: “What did you do the last time a point went outside, and who did you call?”"
+      "parts": [
+        {
+          "id": "board",
+          "title": "The routine and what to chart",
+          "teach": [
+            "On the floor SPC is a routine. The control plan, the document that lists how each characteristic is checked, has a line saying which characteristic, which gauge, how many parts and how often. The operator measures, plots the point or keys it into a terminal, checks the rules, and reacts.\n\nPaper charts at the machine or SPC software: software computes the limits and rules, but a hand-drawn point makes people look. Many plants use software with a big screen at the line.",
+            "You can chart the part or the process. A product characteristic is measured on the part, such as a diameter or a wall thickness: it tells you what the customer gets. A process parameter is a setting or condition that drives it, such as press force, melt temperature or weld current: it often signals earlier, and machines can log it every cycle.\n\nGood plans chart a few of each, chosen with the process engineer."
+          ],
+          "why": [
+            "A hand-drawn point makes the person look at the process each time, while software only shows the result. Either way the routine works only when the operator reacts to the rules.",
+            "A product characteristic shows what the customer already got, while a process parameter shows the conditions that make the part. Conditions move before the part does, so parameters warn earlier."
+          ],
+          "simpler": [
+            "Think of writing a shopping list by hand against ticking items on a phone. Writing each item makes you look at it. In the same way, plotting a point yourself keeps your eyes on the process.",
+            "Think of a pot plant. The colour of its leaves tells you how it already did, while the dryness of the soil tells you early what is coming. By watching the soil you can water in time."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "frequency",
+          "title": "How often to measure",
+          "teach": [
+            "The sampling frequency balances the cost of measuring against parts at risk. When a signal comes, everything made since the last good check is suspect. At 600 parts an hour and a check every two hours, that is up to 1,200 parts.\n\nSample more often where changes happen: after a tool change, at start-up, at a new material lot. A first-off check, measuring the first part after a setup before the run continues, catches setup errors before they multiply."
+          ],
+          "why": [
+            "Measuring costs time, but every part made since the last good check is at risk when a signal comes. Checking after changes catches shifts before they multiply."
+          ],
+          "simpler": [
+            "Think of a photocopier whose toner runs dry right after you looked at the output tray. All sheets since then come out faded, and you only find out at the next look. Looking more often, and after each refill, limits the damage."
+          ],
+          "ask": [
+            "r0",
+            "r2"
+          ]
+        },
+        {
+          "id": "subgroup",
+          "title": "Subgroup size",
+          "teach": [
+            "Subgroups are usually 3 to 5 consecutive parts, from one stream (the rational subgroup: parts made under the same conditions). Bigger subgroups see smaller shifts but cost more measuring time. Montgomery notes that small subgroups taken often usually beat big ones taken rarely.\n\nAgree the frequency, then check it: how many suspect parts could you live with if a signal came now?"
+          ],
+          "why": [
+            "Small groups taken often follow the process closely and show a shift soon. A big group taken rarely costs more and leaves long gaps in which a shift can run unseen."
+          ],
+          "simpler": [
+            "Think of a shepherd who glances at the flock several times a day. A missing sheep shows up soon. Counting the whole flock only at dusk costs more time, and the loss is found hours late."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "strong",
+          "title": "Weak and strong plants",
+          "teach": [
+            "What you see in weak plants: charts filled in at the end of the shift from memory, neat points without a single note, operators who cannot say what the lines mean. In strong plants the operator explains the last signal and what was done.\n\nSharp question at the board: “What did you do the last time a point went outside, and who did you call?”"
+          ],
+          "why": [
+            "A chart filled in afterwards, without notes, shows that nobody uses it to steer. A chart in use leaves traces of reactions, because the operator can explain the latest signal."
+          ],
+          "simpler": [
+            "Think of a diary written in bulk on Sunday evening. The pages look neat but hold no real detail, because nothing was written when it happened. A diary kept daily is full of small notes."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "An injection moulding cell (molten plastic is injected into a steel mould) makes 240 shots an hour with a 4-cavity mould: 960 parts an hour. The control plan says: wall thickness, 5 parts every 4 hours.\n\nThen a check of the wall thickness gives a signal. Everything since the last good check is suspect: 4 × 960 = 3,840 parts to hold and sort.\n\nThe change: the machine logs melt temperature and cushion (the small rest of plastic left in front of the screw) every shot, with limits, and the operator measures one shot every hour, charted per cavity, plus a first-off check after every mould start and material change. Suspect parts after a signal: at most 960."
+          },
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "An injection moulding cell (molten plastic is injected into a steel mould) makes 240 shots an hour with a 4-cavity mould: 960 parts an hour. The control plan says: wall thickness, 5 parts every 4 hours.\n\nThen a check of the wall thickness gives a signal. Everything since the last good check is suspect: 4 × 960 = 3,840 parts to hold and sort.\n\nThe change: the machine logs melt temperature and cushion (the small rest of plastic left in front of the screw) every shot, with limits, and the operator measures one shot every hour, charted per cavity, plus a first-off check after every mould start and material change. Suspect parts after a signal: at most 960."
-      },
       "said": "What engineers say: “Every four hours is 3,840 parts in quarantine when it goes wrong. Measure hourly and let the machine watch the cushion.”",
       "recall": [
         {
@@ -2726,6 +2790,48 @@ export default {
           ],
           "answer": "Neat points for the whole shift, but no notes at all",
           "why": "A used chart shows reactions; a perfectly neat chart without notes is often filled in afterwards."
+        },
+        {
+          "q": "Which statements about subgroups are right? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Bigger subgroups see smaller shifts",
+            "A subgroup mixes parts from several machines",
+            "Bigger subgroups cost more measuring time",
+            "A subgroup is the output of a full shift",
+            "A subgroup is a few consecutive parts from one stream"
+          ],
+          "answers": [
+            "Bigger subgroups see smaller shifts",
+            "Bigger subgroups cost more measuring time",
+            "A subgroup is a few consecutive parts from one stream"
+          ],
+          "why": "Subgroups are usually 3 to 5 consecutive parts from one stream. Bigger ones see smaller shifts but cost more time."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Product characteristic",
+              "Measured on the part, shows what the customer gets"
+            ],
+            [
+              "Process parameter",
+              "A setting such as press force, often logged each cycle"
+            ],
+            [
+              "Sampling frequency",
+              "Sets how many parts are suspect after a signal"
+            ],
+            [
+              "First-off check",
+              "The first part after a setup, measured before the run continues"
+            ]
+          ],
+          "why": "A product characteristic sits on the part, a process parameter drives it, the sampling frequency sets the parts at risk and a first-off check catches setup errors."
         }
       ],
       "situation": {
@@ -2761,14 +2867,14 @@ export default {
     {
       "id": "eng.spc.tampering",
       "gist": "Adjusting on random variation makes a stable process worse; adjust only on a signal, plan for known drift and record a reaction plan.",
-      "film": "eng.spc.tampering",
       "title": "Over-adjustment and reaction plans",
+      "film": "eng.spc.tampering",
       "pre": [
         {
           "q": "An operator measures every part and adjusts the machine by the full deviation of that part from nominal (the target value), each time. The process was stable. What happens to the variation?",
           "options": [
             "It increases",
-            "It drops to nearly zero",
+            "The spread drops to nearly zero",
             "It stays the same",
             "The mean moves, the spread does not"
           ],
@@ -2776,26 +2882,106 @@ export default {
           "why": "Correcting for random noise adds a second dose of noise."
         }
       ],
-      "teach": [
-        "Tampering is adjusting a stable process in response to random variation. After every part the operator moves the setting by that part’s deviation. But each deviation is mostly random noise, so correcting for it adds a second noise on top.\n\nOperators do it with the best intentions, especially with a tight tolerance and a digital readout showing three decimals. What you see on the chart: a zig-zag from part to part, and more spread than the gauge study explains.",
-        "The funnel experiment, devised by statistician Lloyd Nelson and popularised by W. Edwards Deming in Out of the Crisis (1986), shows it. Drop marbles through a funnel onto a target; moving the funnel after each drop to correct the last miss raises the standard deviation by about 41%: the variance (sigma squared) doubles.\n\nOther rules in the experiment, such as aiming the funnel over the last drop, are worse still: the pattern wanders off.",
-        "The rule: adjust only on a signal. A control chart tells you when a shift is real; between signals, leave the machine alone.\n\nFor known drift, such as tool or grinding-wheel wear, plan the wear compensation: a fixed offset after a set number of parts, or an adjustment when the average crosses a pre-set line. That handles the predictable part without chasing noise.",
-        "A reaction plan turns a signal into action: who does what, and how fast. Stop or not; what to check (tool, material lot, temperature, setting); who to call; how to record it.\n\nIt must also say what happens to the suspect parts: everything made since the last good check, because the cause may have started any time after it. Hold them and check them. Without a reaction plan, charts collect points and nobody moves.",
-        "Automatic feedback, such as in-process gauging that corrects a CNC offset (the computer-controlled machine’s tool position), follows the same logic. It needs filtering: adjust on a trend or on the average of several parts, not on one reading.\n\nSharp question for the automation engineer: “What is the correction rule, how often does it fire, and has anyone compared the spread with it switched off?”"
+      "parts": [
+        {
+          "id": "noise",
+          "title": "Why adjusting adds noise",
+          "teach": [
+            "Tampering is adjusting a stable process in response to random variation. After every part the operator moves the setting by that part’s deviation. But each deviation is mostly random noise, so correcting for it adds a second noise on top.\n\nOperators do it with the best intentions, especially with a tight tolerance and a digital readout showing three decimals. What you see on the chart: a zig-zag from part to part, and more spread than the gauge study explains."
+          ],
+          "why": [
+            "Each part’s deviation is mostly random noise, not a real shift. Moving the setting to cancel it adds a second dose of noise on top of the first."
+          ],
+          "simpler": [
+            "Think of handwriting. If you correct every tiny wobble of the pen, you add new wobbles of your own and the line gets shakier. A calm hand that ignores the small tremors writes a smoother line."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "funnel",
+          "title": "The funnel experiment",
+          "teach": [
+            "The funnel experiment, devised by statistician Lloyd Nelson and popularised by W. Edwards Deming in Out of the Crisis (1986), shows it. Drop marbles through a funnel onto a target; moving the funnel after each drop to correct the last miss raises the standard deviation by about 41%: the variance (sigma squared) doubles.\n\nOther rules in the experiment, such as aiming the funnel over the last drop, are worse still: the pattern wanders off."
+          ],
+          "why": [
+            "Each fresh correction starts from the previous miss, which was partly luck. The new spot carries the old luck plus new luck, so the cloud of results widens."
+          ],
+          "simpler": [
+            "Think of bowling. If you shift your stance after every random gutter ball, your throws scatter more widely than if you keep your stance and accept the small misses. Each shift adds its own error."
+          ],
+          "film": true,
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "signal",
+          "title": "Adjust only on a signal",
+          "teach": [
+            "The rule: adjust only on a signal. A control chart tells you when a shift is real; between signals, leave the machine alone.\n\nFor known drift, such as tool or grinding-wheel wear, plan the wear compensation: a fixed offset after a set number of parts, or an adjustment when the average crosses a pre-set line. That handles the predictable part without chasing noise."
+          ],
+          "why": [
+            "A chart signal means a change that is real, so an adjustment fixes something. Between signals the movement is only noise, and known wear can be offset by a plan without reacting to single parts."
+          ],
+          "simpler": [
+            "Think of a garden hedge that grows at a steady pace. You trim it on a schedule, not after every gust of wind that bends a twig. Trim for growth that is certain, and leave the wobble caused by wind alone."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "reaction",
+          "title": "Reaction plans",
+          "teach": [
+            "A reaction plan turns a signal into action: who does what, and how fast. Stop or not; what to check (tool, material lot, temperature, setting); who to call; how to record it.\n\nIt must also say what happens to the suspect parts: everything made since the last good check, because the cause may have started any time after it. Hold them and check them. Without a reaction plan, charts collect points and nobody moves."
+          ],
+          "why": [
+            "A signal only helps if someone acts on it quickly and the same way each time. Parts made since the last good check may share the cause, so they are held until checked."
+          ],
+          "simpler": [
+            "Think of an emergency poster on the wall. It tells who to call and what to do, in plain steps, so nobody has to think in a panic. A chart with such a poster leads to action, and without it people just watch."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "auto",
+          "title": "Automatic correction needs filtering",
+          "teach": [
+            "Automatic feedback, such as in-process gauging that corrects a CNC offset (the computer-controlled machine’s tool position), follows the same logic. It needs filtering: adjust on a trend or on the average of several parts, not on one reading.\n\nSharp question for the automation engineer: “What is the correction rule, how often does it fire, and has anyone compared the spread with it switched off?”"
+          ],
+          "why": [
+            "A machine can chase noise faster than any person, because it measures and corrects every cycle. Filtering means reacting to an average or a trend, which hold the real movement and drop most of the noise."
+          ],
+          "simpler": [
+            "Think of an automatic window blind. If it moves for every cloud that passes, it keeps going up and down all day. If it reacts only to a lasting change in light, it stays calm and still does its job."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "A grinding operator measures every shaft on a digital gauge and nudges the offset by each part’s deviation: “I keep it on nominal.” The chart of individual parts shows a wider spread than the gauge study would explain, and a zig-zag pattern from part to part.\n\nReading it: this is tampering; the corrections chase noise. The agreement: no adjustments unless the chart gives a signal or the average of five parts crosses a set line, plus a planned offset for wheel wear. Explain it with the funnel, not as blame.\n\nCheck after two weeks: if tampering was the main extra source, the standard deviation should drop by roughly 30% (1 − 1/√2 = 29%)."
+          },
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "A grinding operator measures every shaft on a digital gauge and nudges the offset by each part’s deviation: “I keep it on nominal.” The chart of individual parts shows a wider spread than the gauge study would explain, and a zig-zag pattern from part to part.\n\nReading it: this is tampering; the corrections chase noise. The agreement: no adjustments unless the chart gives a signal or the average of five parts crosses a set line, plus a planned offset for wheel wear. Explain it with the funnel, not as blame.\n\nCheck after two weeks: if tampering was the main extra source, the standard deviation should drop by roughly 30% (1 − 1/√2 = 29%)."
-      },
       "said": "What engineers say: “Stop touching it every part. You’re adding your own variation on top of the machine’s.”",
       "recall": [
         {
-          "q": "A stable process has a standard deviation of 0.010 mm. The operator starts adjusting after every part by the full deviation from nominal. Using the funnel result (variance doubles), what does the standard deviation become, in mm?",
-          "number": 0.0141,
-          "tolerance": 0.0005,
-          "unit": "mm",
-          "hint": "If the variance doubles, the standard deviation grows by the square root of two.",
-          "why": "Variance doubles, so sigma × √2: 0.010 × 1.414 = 0.0141 mm."
+          "q": "The funnel experiment moves the funnel after every drop to correct the last miss. How much larger does the spread of the marbles become?",
+          "options": [
+            "It stays the same",
+            "About 20% larger",
+            "About 41% larger",
+            "Twice the spread of marbles"
+          ],
+          "answer": "About 41% larger",
+          "why": "Correcting after every drop doubles the variance, which makes the standard deviation about 41% larger."
         },
         {
           "q": "When should an operator adjust a stable process?",
@@ -2829,6 +3015,47 @@ export default {
           ],
           "answer": "It chases noise and adds variation",
           "why": "Single readings are mostly noise; correcting on them is automated tampering."
+        },
+        {
+          "q": "Which of these are tampering? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Moving the setting by the deviation of the part from nominal",
+            "A planned offset after a set number of parts for tool wear",
+            "Adjusting when the chart gives a signal",
+            "Adjusting a stable process after a single odd reading",
+            "Changing the offset when the average of several parts crosses a pre-set line"
+          ],
+          "answers": [
+            "Moving the setting by the deviation of the part from nominal",
+            "Adjusting a stable process after a single odd reading"
+          ],
+          "why": "Tampering is adjusting a stable process in response to random variation. Signals, planned wear offsets and averages crossing a line are not."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Tampering",
+              "Adjusting a stable process on random variation"
+            ],
+            [
+              "Funnel experiment",
+              "Correcting after every drop doubles the variance"
+            ],
+            [
+              "Wear compensation",
+              "A planned adjustment for known drift"
+            ],
+            [
+              "Reaction plan",
+              "Who does what, and how fast, after a signal"
+            ]
+          ],
+          "why": "Tampering chases noise, the funnel experiment shows its cost, wear compensation handles known drift and a reaction plan turns a signal into action."
         }
       ],
       "situation": {
@@ -2882,19 +3109,95 @@ export default {
           "why": "When each subgroup holds several streams, the range is inflated and the limits sit far from the plotted averages."
         }
       ],
-      "teach": [
-        "Signal rules tell you that something changed; the pattern hints at what. The Western Electric Statistical Quality Control Handbook (1956) names the classic patterns.\n\nA sudden shift: something changed at one moment, such as a tool, a material lot, an operator or a setting. A trend, a steady climb or fall: something wears or warms up, such as a cutting tool, a grinding wheel or a clogging filter.",
-        "Cycles: up and down in a repeating rhythm, with the shifts, the day’s temperature or a rotating set of fixtures. Stratification, as the handbook calls it: points hug the centre line, because each subgroup holds several streams, so the range is inflated (the four-cavity case in Choosing the right chart).\n\nMixture: points avoid the centre and cluster near both limits, because two streams take turns between subgroups, such as two machines feeding one chart.",
-        "Then split the data: by machine, cavity, spindle, shift, lot and operator, and plot each one. And keep a process log beside the chart: every change noted with its time, such as a tool change, a new lot or an adjustment.\n\nWithout those notes nobody can link a point to its cause a week later. With them, the cause is often the last entry before the first odd point.",
-        "An OCAP (out-of-control action plan) is a flowchart per chart: the first checks, in order of speed and likelihood (re-measure the part, check the gauge on its master, look at the last tool change), the decisions, and who escalates when.\n\nEvery signal ends in a note: what was found and what was done. After a few months those notes give a Pareto (a ranking by frequency) of real causes.",
-        "What the process engineer weighs: stopping the line at every signal or running on with the suspect parts held; how many false alarms the chosen rules give (Quality basics, SPC in practice); and never recalculating limits to make a signal disappear.\n\nSharp question: “What changed just before the first point of this pattern?”"
+      "parts": [
+        {
+          "id": "shape",
+          "title": "Shifts and trends",
+          "teach": [
+            "Signal rules tell you that something changed; the pattern hints at what. The Western Electric Statistical Quality Control Handbook (1956) names the classic patterns.\n\nA sudden shift: something changed at one moment, such as a tool, a material lot, an operator or a setting. A trend, a steady climb or fall: something wears or warms up, such as a cutting tool, a grinding wheel or a clogging filter."
+          ],
+          "why": [
+            "A sudden shift means something changed at one moment, while a trend means something slowly wears or warms up. The shape of the pattern in time points to the kind of cause."
+          ],
+          "simpler": [
+            "Think of a balloon. A pin makes the balloon burst suddenly, a slow leak makes it sag steadily. The shape of the change tells you which cause is behind it."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "rhythm",
+          "title": "Cycles and mixtures",
+          "teach": [
+            "Cycles: up and down in a repeating rhythm, with the shifts, the day’s temperature or a rotating set of fixtures. Stratification, as the handbook calls it: points hug the centre line, because each subgroup holds several streams, so the range is inflated (for example, the four cavities of one mould measured together as a subgroup).\n\nMixture: points avoid the centre and cluster near both limits, because two streams take turns between subgroups, such as two machines feeding one chart."
+          ],
+          "why": [
+            "Cycles follow something that repeats, such as shifts or the temperature over the day. Streams that take turns, or sit together in a subgroup, produce patterns that avoid or hug the centre line."
+          ],
+          "simpler": [
+            "Think of a supermarket till where cashiers take turns, with quick and slow ones alternating. Customers are served fast, then slow, then fast again. The rhythm betrays that different streams share the line."
+          ],
+          "ask": [
+            "r0",
+            "c0"
+          ]
+        },
+        {
+          "id": "split",
+          "title": "Splitting data and a process log",
+          "teach": [
+            "Then split the data: by machine, cavity, spindle, shift, lot and operator, and plot each one. And keep a process log beside the chart: every change noted with its time, such as a tool change, a new lot or an adjustment.\n\nWithout those notes nobody can link a point to its cause a week later. With them, the cause is often the last entry before the first odd point."
+          ],
+          "why": [
+            "Plotting each machine, cavity or lot apart shows which stream carries the pattern. A timed log of changes lets you link a point to its cause long after it happened."
+          ],
+          "simpler": [
+            "Think of the black box of an aircraft. It records what happened with the time attached, so investigators can match a failure to the event just before it. A process log does the same for a chart."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "ocap",
+          "title": "The OCAP and its notes",
+          "teach": [
+            "An OCAP (out-of-control action plan) is a flowchart per chart: the first checks, in order of speed and likelihood (re-measure the part, check the gauge on its master, look at the last tool change), the decisions, and who escalates when.\n\nEvery signal ends in a note: what was found and what was done. After a few months those notes give a Pareto (a ranking by frequency) of real causes."
+          ],
+          "why": [
+            "Checks in order of speed and likelihood find the usual cause quickly. A note on every signal builds a record that shows which causes keep returning."
+          ],
+          "simpler": [
+            "Think of a torch that does not light. You check the switch, then the battery, then the bulb: quick and likely causes before slow and rare ones. Writing down what fixed it shows what fails most often."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "weigh",
+          "title": "What the engineer weighs",
+          "teach": [
+            "What the process engineer weighs: stopping the line at every signal or running on with the suspect parts held; how many false alarms the chosen rules give, since every extra rule adds some; and never recalculating limits to make a signal disappear.\n\nSharp question: “What changed just before the first point of this pattern?”"
+          ],
+          "why": [
+            "Stopping or running on is a trade between cost and risk, and every extra rule adds false alarms. Moving the limits to hide a signal removes the warning but not the cause."
+          ],
+          "simpler": [
+            "Think of painting over a damp stain on a wall. The stain vanishes from view but the leak keeps going. Moving chart limits to hide a signal does the same: the problem stays, only the warning is gone."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "A CNC lathe, X-bar chart of a diameter, subgroups of 4 every hour. The averages climb steadily for about three hours, then drop sharply, then climb again: a sawtooth. On top of that, the first subgroup each morning at 06:00 sits high, and then settles within an hour.\n\nThe process log shows insert changes at 09:10, 12:05 and 15:00.",
+            "ask": "What do you read in the chart, and what do you do?",
+            "reveal": "The sawtooth is tool wear: the diameter grows as the insert wears, and drops at each insert change, matching the log. That is expected; handle it with planned wear compensation and a rule for when to change, not by adjusting on single points.\n\nThe 06:00 jump is a special cause: the machine is cold after standing still and grows as it warms. A warm-up program before the first part removes it. Two patterns, two different causes."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "A CNC lathe, X-bar chart of a diameter, subgroups of 4 every hour. The averages climb steadily for about three hours, then drop sharply, then climb again: a sawtooth. On top of that, the first subgroup each morning at 06:00 sits high, and then settles within an hour.\n\nThe process log shows insert changes at 09:10, 12:05 and 15:00.",
-        "ask": "What do you read in the chart, and what do you do?",
-        "reveal": "The sawtooth is tool wear: the diameter grows as the insert wears, and drops at each insert change, matching the log. That is expected; handle it with planned wear compensation and a rule for when to change, not by adjusting on single points.\n\nThe 06:00 jump is a special cause: the machine is cold after standing still and grows as it warms. A warm-up program before the first part removes it. Two patterns, two different causes."
-      },
       "said": "What engineers say: “That sawtooth is the inserts, fine. The six o’clock jump is the machine waking up. Give it a warm-up.”",
       "recall": [
         {
@@ -2920,12 +3223,15 @@ export default {
           "why": "A rising sawtooth that resets at each insert change is the classic wear pattern."
         },
         {
-          "q": "Over three months, a plant logged 80 signals with their causes: 28 tool, 20 material, 12 gauge, 20 other. What percentage of signals were gauge problems?",
-          "number": 15,
-          "tolerance": 0.5,
-          "unit": "%",
-          "hint": "Divide the gauge-related signals by the total number of signals, then multiply by one hundred.",
-          "why": "12 / 80 = 0.15, so 15%."
+          "q": "After a few months of notes on every signal, what do those notes give you?",
+          "options": [
+            "New control limits for the chart",
+            "A Pareto of the real causes",
+            "A list of operators to retrain",
+            "A new set of signal rules"
+          ],
+          "answer": "A Pareto of the real causes",
+          "why": "Each signal ends in a note of what was found and done; after a few months the notes rank the real causes by frequency."
         },
         {
           "q": "A chart shows a signal and nobody knows why. Why keep a process log beside the control chart?",
@@ -2937,6 +3243,48 @@ export default {
           ],
           "answer": "To link a signal to the change just before it",
           "why": "Most causes are changes; a timed note of each change makes the link fast."
+        },
+        {
+          "q": "A signal appears and nobody knows why. Which responses fit? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Recalculate the limits so the point falls inside",
+            "Ask what changed just before the first odd point",
+            "Write “checked, OK” for the signal and carry on",
+            "Note what was found and what was done",
+            "Decide on purpose whether to stop the line or run on with the suspect parts held"
+          ],
+          "answers": [
+            "Ask what changed just before the first odd point",
+            "Note what was found and what was done",
+            "Decide on purpose whether to stop the line or run on with the suspect parts held"
+          ],
+          "why": "Good practice asks what changed, records the reaction and weighs stopping against running on; limits are never recalculated to make a signal vanish."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each pattern to its likely cause.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Sudden shift",
+              "Something changed at one moment"
+            ],
+            [
+              "Steady trend",
+              "Something wears or warms up"
+            ],
+            [
+              "Cycle",
+              "A repeating rhythm such as shifts or temperature"
+            ],
+            [
+              "Mixture",
+              "Two streams taking turns between subgroups"
+            ]
+          ],
+          "why": "Each pattern hints at a kind of cause: a change, wear, a repeating rhythm or alternating streams."
         }
       ],
       "situation": {
@@ -2986,28 +3334,107 @@ export default {
           "why": "Too many charts and no habit of reacting is the usual failure; fewer charts with real reactions beats more charts."
         }
       ],
-      "teach": [
-        "In automotive, IATF 16949 (the quality-system standard for car suppliers, clause 9.1.1.1) asks for process studies on every new manufacturing process, capability kept at the level approved in PPAP, and reaction plans from the control plan when a characteristic is unstable or not capable. The AIAG SPC manual is the usual reference.\n\nAuditors ask for the chart and the evidence of reaction, not just the chart.",
-        "Choosing charts starts from the special characteristics and the high-risk FMEA items, preferring process parameters upstream. Retire a chart when the characteristic has been stable and highly capable for a long time, say Ppk above 2 for a year: move it to a periodic audit, a check every week or month. Agree that with the customer if the control plan names the chart.\n\nA chart nobody reacts to costs time and teaches people to ignore all charts.",
-        "Measure the programme itself. The reaction rate is the share of signals with a recorded reaction and cause. Add the time from signal to reaction, the capability trend of key characteristics, and complaints on charted characteristics.\n\nA reaction rate of 9% means the charts are decoration; above 90% they steer. Review signals briefly in the daily or weekly shop-floor meeting, so team leaders see that reactions matter.",
-        "SPC software linked to the gauges collects data, applies rules and pushes alarms. The risks: thousands of charts that nobody opens, all rules switched on everywhere (Quality basics, SPC in practice, on false alarms), and operators who lose the feel for their process.\n\nKeep a person in the loop: every alarm goes to someone with the authority to stop the machine, and the software records what they did.",
-        "Deming and Wheeler both say SPC is a way of thinking more than a set of charts. Management must stop asking operators to explain noise (Performance management, Signals and noise in the review), give time to investigate signals, and fund system changes when a process is stable but not capable.\n\nSharp question for the plant manager: “Who stopped a machine because of a chart this month, and what happened to them?”"
+      "parts": [
+        {
+          "id": "law",
+          "title": "What the standard asks",
+          "teach": [
+            "In automotive, IATF 16949 (the quality-system standard for car suppliers, clause 9.1.1.1) asks for process studies on every new manufacturing process, capability kept at the level approved in PPAP, and reaction plans from the control plan when a characteristic is unstable or not capable. The AIAG SPC manual is the usual reference.\n\nAuditors ask for the chart and the evidence of reaction, not just the chart."
+          ],
+          "why": [
+            "A standard cannot see inside a chart, so it asks for evidence. Showing a chart proves it exists; showing the reaction to each signal proves it is used."
+          ],
+          "simpler": [
+            "Think of a tax return. Reporting totals is not enough; the tax office wants receipts that back the numbers. An auditor likewise wants the record of what was done, not only the chart."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "choose",
+          "title": "Choosing and retiring charts",
+          "teach": [
+            "Choosing charts starts from the special characteristics and the high-risk FMEA items, preferring process parameters upstream. Retire a chart when the characteristic has been stable and highly capable for a long time, say Ppk above 2 for a year: move it to a periodic audit, a check every week or month. Agree that with the customer if the control plan names the chart.\n\nA chart nobody reacts to costs time and teaches people to ignore all charts."
+          ],
+          "why": [
+            "Charts belong where risk is highest. A stable, very capable characteristic rarely signals, and every idle chart makes people look at all charts less."
+          ],
+          "simpler": [
+            "Think of a notice board crowded with old notices. People stop reading the board, and the notice that matters goes unseen. Taking down the outdated ones makes the rest worth reading again."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "measure",
+          "title": "Measuring the programme",
+          "teach": [
+            "Measure the programme itself. The reaction rate is the share of signals with a recorded reaction and cause. Add the time from signal to reaction, the capability trend of key characteristics, and complaints on charted characteristics.\n\nA reaction rate of 9% means the charts are decoration; above 90% they steer. Review signals briefly in the daily or weekly shop-floor meeting, so team leaders see that reactions matter."
+          ],
+          "why": [
+            "A chart is only useful if signals lead to action. The share of signals with a recorded reaction shows whether the charts steer or merely hang on the wall."
+          ],
+          "simpler": [
+            "Think of an inbox of customer letters. Counting the letters received says little; counting how many got an answer shows whether anyone cares. The reaction rate does that for signals."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "software",
+          "title": "Software and alarms",
+          "teach": [
+            "SPC software linked to the gauges collects data, applies rules and pushes alarms. The risks: thousands of charts that nobody opens, all rules switched on everywhere, which multiplies false alarms, and operators who lose the feel for their process.\n\nKeep a person in the loop: every alarm goes to someone with the authority to stop the machine, and the software records what they did."
+          ],
+          "why": [
+            "Software multiplies charts and alarms faster than people can follow. When most alarms are false, people learn to ignore all of them, so a person with authority must stay in the loop."
+          ],
+          "simpler": [
+            "Think of a phone that buzzes all day with notifications. After a while you stop looking, and the message that really matters slips by. Alarms only work when the number sent stays small and someone acts on each."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "thinking",
+          "title": "SPC as a way of thinking",
+          "teach": [
+            "Deming and Wheeler both say SPC is a way of thinking more than a set of charts. Management must stop asking operators to explain noise (random ups and downs that mean nothing), give time to investigate signals, and fund system changes when a process is stable but not capable.\n\nSharp question for the plant manager: “Who stopped a machine because of a chart this month, and what happened to them?”"
+          ],
+          "why": [
+            "Most variation comes from the system, which only management can change. Asking operators to explain noise wastes their time and hides the real lever."
+          ],
+          "simpler": [
+            "Think of a sailing boat in a storm. The crew cannot be blamed for each wave; if the boat is too small for the sea, the owner has to pay for a bigger boat. Likewise stable but not capable needs system changes."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "An automotive supplier with 3 lines and 140 charts gets an IATF audit finding: “reaction to out-of-control conditions not evidenced”. The data over three months: 420 signals, 38 with a recorded reaction, so 38 / 420 = 9%. Sixty charts are on characteristics with a Ppk above 3 and never signalled.",
+            "ask": "Draw up the plan for the next three months.",
+            "reveal": "Cut first: move the 60 very capable characteristics to periodic audit, with customer agreement where the control plan names them. On the remaining charts, set the rules per chart and write an OCAP for each.\n\nThen make reaction visible: every signal gets a note in the system, signals are reviewed daily at the line board, and the reaction rate is a plant KPI with a target above 90%. Train the team leaders, and re-audit internally after three months with the same numbers."
+          },
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "An automotive supplier with 3 lines and 140 charts gets an IATF audit finding: “reaction to out-of-control conditions not evidenced”. The data over three months: 420 signals, 38 with a recorded reaction, so 38 / 420 = 9%. Sixty charts are on characteristics with a Ppk above 3 and never signalled.",
-        "ask": "Draw up the plan for the next three months.",
-        "reveal": "Cut first: move the 60 very capable characteristics to periodic audit, with customer agreement where the control plan names them. On the remaining charts, set the rules per chart and write an OCAP for each.\n\nThen make reaction visible: every signal gets a note in the system, signals are reviewed daily at the line board, and the reaction rate is a plant KPI with a target above 90%. Train the team leaders, and re-audit internally after three months with the same numbers."
-      },
       "said": "What engineers say: “A hundred and forty charts and nine percent reaction. Let’s run eighty charts that people actually react to.”",
       "recall": [
         {
-          "q": "Over a quarter, a plant’s charts gave 250 signals; 185 have a recorded reaction. What is the reaction rate, in %?",
-          "number": 74,
-          "tolerance": 0.5,
-          "unit": "%",
-          "hint": "Divide the signals with a recorded reaction by all signals, then multiply by one hundred.",
-          "why": "185 / 250 = 0.74, so 74%."
+          "q": "A plant’s reaction rate is 95%. What does that suggest?",
+          "options": [
+            "The software has too many alarms",
+            "The signals are rare because the limits are too wide",
+            "The charts steer the process",
+            "The charts are decoration"
+          ],
+          "answer": "The charts steer the process",
+          "why": "Above 90% of signals with a recorded reaction and cause, the charts steer; a rate near 9% would mean decoration."
         },
         {
           "q": "Which chart is the best candidate to retire to a periodic audit?",
@@ -3035,12 +3462,54 @@ export default {
           "q": "What is the biggest risk of SPC software with every rule switched on for every characteristic?",
           "options": [
             "So many alarms that people stop reacting",
-            "The limits become too wide to see shifts",
+            "The rules widen the limits so far that shifts stay unseen",
             "Operators measure parts less accurately",
             "The data cannot be shown to the customer"
           ],
           "answer": "So many alarms that people stop reacting",
           "why": "False alarms add up across charts and rules; people learn to ignore them, and real signals get lost."
+        },
+        {
+          "q": "What should management do to make SPC work? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Ask operators to explain random wiggles",
+            "Give time to investigate signals",
+            "Fund system changes when a process is stable but not capable",
+            "Tighten the limits until most points signal",
+            "Ask who stopped a machine because of a chart this month"
+          ],
+          "answers": [
+            "Give time to investigate signals",
+            "Fund system changes when a process is stable but not capable",
+            "Ask who stopped a machine because of a chart this month"
+          ],
+          "why": "SPC is a way of thinking: stop asking for explanations of noise, give time, fund system changes and check that people dare to stop machines."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Reaction rate",
+              "Share of signals with a recorded reaction and cause"
+            ],
+            [
+              "Periodic audit",
+              "A weekly or monthly check instead of a chart"
+            ],
+            [
+              "Person in the loop",
+              "Each alarm goes to someone who may stop the machine"
+            ],
+            [
+              "IATF 16949",
+              "Asks for reaction plans, not just charts"
+            ]
+          ],
+          "why": "The reaction rate measures use, a periodic audit replaces idle charts, a person in the loop acts on alarms and IATF 16949 asks for evidence of reactions."
         }
       ],
       "situation": {
