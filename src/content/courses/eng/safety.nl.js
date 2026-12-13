@@ -19,22 +19,74 @@ export default {
           why: 'Vervangen door iets minder schadelijks haalt het gevaar weg bij de bron. Borden, roosters en maskers werken alleen zolang mensen ze goed gebruiken.',
         },
       ],
-      teach: [
-        'Een gevaar (hazard) is alles wat schade kan doen: een draaiende as, 400 volt, een heftruck, een oplosmiddel (een vloeistof die vet oplost en dampen afgeeft), een ladder. Risico combineert hoe waarschijnlijk schade is met hoe erg die zou zijn.\n\nHetzelfde gevaar kan weinig of veel risico geven. 400 volt achter een gesloten kap die niemand opent: weinig. Dezelfde 400 volt tijdens onderhoud, met de kap eraf: veel.',
-        'Elke werkgever met personeel moet een risico-inventarisatie en -evaluatie hebben, de RI&E (Arbowet, artikel 5). Daarin staan de risico’s beoordeeld, met een plan van aanpak: welke maatregel, wie, wanneer.\n\nDe meeste werkgevers moeten hem laten toetsen door een gecertificeerde deskundige (artikel 14). Bedrijven met maximaal 25 werknemers die een erkende branche-RI&E gebruiken, een kant-en-klare versie voor hun sector, hoeven dat niet. Vraag er als consultant naar: je ziet erin wat de locatie zelf als grootste risico’s ziet.',
-        'De arbeidshygiënische strategie (hierarchy of controls) zet maatregelen op volgorde, sterkste eerst. Weghalen: het gevaar verdwijnt. Vervangen: iets minder gevaarlijks gebruiken. Een technische maatregel: iets fysieks, zoals een afscherming (guard), een beveiliging die de machine stopt als je de afscherming opent (interlock), of afzuiging. Organisatorisch: procedures, training, borden. Als laatste PBM: persoonlijke beschermingsmiddelen zoals handschoenen, brillen en maskers.\n\nArtikel 3 van de Arbowet legt dezelfde volgorde vast: eerst de bron, dan collectief, dan individueel.',
-        'Veel Nederlandse bedrijven scoren risico’s met de methode van Fine en Kinney: risicoscore = waarschijnlijkheid × blootstelling (hoe vaak mensen bij het gevaar zijn) × effect (hoe erg de schade zou zijn), elk uit een vaste tabel. In de klassieke tabel valt alles boven 400 in de hoogste klasse: “overweeg het werk te stoppen”; veel bedrijven gebruiken eigen klassen.\n\nDeskundigen discussiëren over die scores. Ze lijken exact, maar twee mensen scoren dezelfde taak vaak ver uit elkaar. Gebruik ze om te rangschikken, nooit als bewijs dat iets veilig is.',
-        'Wat je op de vloer ziet: afschermingen die met tiewraps openstaan, beveiligingen die met een draadje of een reservesleutel zijn overbrugd om tijd te winnen, en een bord of een training waar een afscherming hoort. Bedrijven leunen op de onderkant van de strategie, omdat die goedkoop en snel is.\n\nEen scherpe vraag: “Welke maatregelen voor de vijf grootste risico’s uit de RI&E staan bovenaan de strategie, en welke leunen alleen op voorzichtige mensen?”',
+      parts: [
+        {
+          id: 'hazard',
+          title: 'Gevaar, risico en RI&E',
+          teach: [
+            'Een gevaar (hazard) is alles wat schade kan doen: een draaiende as, 400 volt, een heftruck, een oplosmiddel (een vloeistof die vet oplost en dampen afgeeft), een ladder. Risico combineert hoe waarschijnlijk schade is met hoe erg die zou zijn.\n\nHetzelfde gevaar kan weinig of veel risico geven. 400 volt achter een gesloten kap die niemand opent: weinig. Dezelfde 400 volt tijdens onderhoud, met de kap eraf: veel.',
+            'Elke werkgever met personeel moet een risico-inventarisatie en -evaluatie hebben, de RI&E (Arbowet, artikel 5). Daarin staan de risico’s beoordeeld, met een plan van aanpak: welke maatregel, wie, wanneer.\n\nDe meeste werkgevers moeten hem laten toetsen door een gecertificeerde deskundige (artikel 14). Bedrijven met maximaal 25 werknemers die een erkende branche-RI&E gebruiken, een kant-en-klare versie voor hun sector, hoeven dat niet. Vraag er als consultant naar: je ziet erin wat de locatie zelf als grootste risico’s ziet.',
+          ],
+          why: [
+            'Schade ontstaat pas als een gevaar en een mens elkaar echt raken. Daarom hangt het risico af van hoe dichtbij en hoe vaak dat gebeurt, niet alleen van hoe groot het gevaar is.',
+            'Een risico dat niemand heeft opgeschreven, krijgt geen eigenaar en geen datum. Een plan van aanpak met wie, wat en wanneer maakt van een lijst zorgen een lijst afspraken.',
+          ],
+          simpler: [
+            'Denk aan een diepe sloot langs een weiland. De sloot is het gevaar. Staat er een stevig hek omheen en komt niemand in de buurt, dan is het risico klein. Haal het hek weg en laat kinderen spelen, dan wordt datzelfde gevaar een groot risico.',
+            'Denk aan een lijst voor de verbouwing van een huis. Op de lijst staat wat er mis kan gaan, zoals een lekkend dak, en bij elk punt wie het regelt en voor wanneer. Zonder die namen en data blijft de lijst papier waar niemand iets mee doet.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'strategy',
+          title: 'De arbeidshygiënische strategie',
+          teach: [
+            'De arbeidshygiënische strategie (hierarchy of controls) zet maatregelen op volgorde, sterkste eerst. Weghalen: het gevaar verdwijnt. Vervangen: iets minder gevaarlijks gebruiken. Een technische maatregel: iets fysieks, zoals een afscherming (guard), een beveiliging die de machine stopt als je de afscherming opent (interlock), of afzuiging. Organisatorisch: procedures, training, borden. Als laatste PBM: persoonlijke beschermingsmiddelen zoals handschoenen, brillen en maskers.\n\nArtikel 3 van de Arbowet legt dezelfde volgorde vast: eerst de bron, dan collectief, dan individueel.',
+          ],
+          why: ['Een maatregel bij de bron werkt ook als mensen moe of gehaast zijn. Hoe meer een maatregel op gedrag leunt, hoe vaker de maatregel faalt, en daarom staan procedures en PBM onderaan.'],
+          simpler: ['Denk aan een lekkende kraan in de badkamer. Het sterkst is de watertoevoer dichtdraaien of de kraan vervangen. Een lekbak eronder helpt ook. Een briefje op de vloer of laarzen aantrekken verzacht het hooguit. Hoe verder van het lek, hoe zwakker de oplossing.'],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'ranking',
+          title: 'Risico’s rangschikken',
+          teach: [
+            'Veel Nederlandse bedrijven scoren risico’s met de methode van Fine en Kinney: risicoscore = waarschijnlijkheid × blootstelling (hoe vaak mensen bij het gevaar zijn) × effect (hoe erg de schade zou zijn), elk uit een vaste tabel. In veel tabellen valt alles boven ongeveer 400 in de hoogste klasse: “overweeg het werk te stoppen”; veel bedrijven gebruiken eigen klassen.\n\nDeskundigen discussiëren over die scores. Ze lijken exact, maar twee mensen scoren dezelfde taak vaak ver uit elkaar. Gebruik ze om te rangschikken, nooit als bewijs dat iets veilig is.',
+          ],
+          why: ['Een score telt waarschijnlijkheid, blootstelling en effect samen tot één getal, zodat risico’s naast elkaar gelegd kunnen worden. De tabelwaarden zijn door mensen gekozen, dus de uitkomst is een mening in cijfers.'],
+          simpler: ['Denk aan de spoedeisende hulp. Daar kijkt een verpleegkundige snel hoe ernstig en hoe dringend elke patiënt is en zet iedereen op volgorde. Die volgorde zegt wie vooraan staat, niet wie gezond is. Een risicoscore doet hetzelfde met risico’s.'],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'floor',
+          title: 'Wat je op de vloer ziet',
+          teach: [
+            'Wat je op de vloer ziet: afschermingen die met tiewraps openstaan, beveiligingen die met een draadje of een reservesleutel zijn overbrugd om tijd te winnen, en een bord of een training waar een afscherming hoort. Bedrijven leunen op de onderkant van de strategie, omdat die goedkoop en snel is.\n\nEen scherpe vraag: “Welke maatregelen voor de vijf grootste risico’s uit de RI&E staan bovenaan de strategie, en welke leunen alleen op voorzichtige mensen?”',
+          ],
+          why: ['Onderaan de strategie is het goedkoop en snel, maar het werkt alleen zolang mensen er elke keer aan denken. Een afscherming die openstaat, beschermt niemand.'],
+          simpler: ['Denk aan een losse tree in een trap. Een briefje met let op erbij is snel gedaan, maar de tree blijft los en iedereen moet er elke dag zelf aan denken. De tree vastzetten haalt het gevaar echt weg.'],
+          ask: ['r1'],
+        },
+        {
+          id: 'example',
+          title: 'Een mengtank schoonmaken',
+          example: {
+            kind: 'worked',
+            text: 'Een onderdelenfabrikant. Operators maken elke dag met de hand een mengtank schoon met een oplosmiddel, van buiten de tank, en klagen over hoofdpijn.\n\nHet team loopt de strategie af. Weghalen: hoeft de tank minder vaak schoon? Deels: een schraper op de menger halveert de aanslag, de laag die op de tankwand achterblijft.\n\nVervangen: een reiniger op waterbasis werkt voor het meeste vuil. Technisch: afzuiging met een afzuigkap bij de tankopening. Organisatorisch: een korte instructie voor de klussen waar nog oplosmiddel nodig is.\n\nPBM: adembescherming alleen bij die laatste klussen. Resultaat: het gevaar is grotendeels weg bij de bron, en het masker is de laatste verdedigingslinie, niet de eerste.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een onderdelenfabrikant. Operators maken elke dag met de hand een mengtank schoon met een oplosmiddel, van buiten de tank, en klagen over hoofdpijn.\n\nHet team loopt de strategie af. Weghalen: hoeft de tank minder vaak schoon? Deels: een schraper op de menger halveert de aanslag, de laag die op de tankwand achterblijft.\n\nVervangen: een reiniger op waterbasis werkt voor het meeste vuil. Technisch: afzuiging met een afzuigkap bij de tankopening. Organisatorisch: een korte instructie voor de klussen waar nog oplosmiddel nodig is.\n\nPBM: adembescherming alleen bij die laatste klussen. Resultaat: het gevaar is grotendeels weg bij de bron, en het masker is de laatste verdedigingslinie, niet de eerste.',
-      },
       said: 'Wat engineers zeggen: “Begin niet met handschoenen en een bordje. Kunnen we het weghalen, of er een kap op zetten?”',
       recall: [
         {
           q: 'Wat is de volgorde van de arbeidshygiënische strategie, van sterkst naar zwakst?',
-          options: ['PBM, organisatorische maatregelen, technische maatregelen, vervangen, weghalen', 'Weghalen, vervangen, technische maatregelen, organisatorische maatregelen, PBM', 'Technische maatregelen, weghalen, vervangen, organisatorische maatregelen, PBM', 'Vervangen, weghalen, technische maatregelen, organisatorische maatregelen, PBM'],
+          options: [
+            'PBM, organisatorische maatregelen, technische maatregelen, vervangen, weghalen',
+            'Weghalen, vervangen, technische maatregelen, organisatorische maatregelen, PBM',
+            'Technische maatregelen, weghalen, vervangen, organisatorische maatregelen, PBM',
+            'Vervangen, weghalen, technische maatregelen, organisatorische maatregelen, PBM',
+          ],
           answer: 'Weghalen, vervangen, technische maatregelen, organisatorische maatregelen, PBM',
           why: 'Maatregelen bij de bron werken zonder dat iemand het goede hoeft te doen. PBM hangen af van iedereen, elke keer.',
         },
@@ -55,28 +107,68 @@ export default {
           number: 270,
           tolerance: 0.5,
           unit: '',
-          why: '3 × 6 × 15 = 270. In de klassieke tabel is dat de klasse net onder de hoogste (200 tot 400, “hoog risico, direct verbeteren”); veel bedrijven gebruiken eigen klassen. De score zet risico’s ten opzichte van elkaar op volgorde; hij zegt op zichzelf niet of de taak veilig is.',
+          why: '3 × 6 × 15 = 270. In veel tabellen is dat de klasse net onder de hoogste (ongeveer 200 tot 400, “hoog risico, direct verbeteren”); veel bedrijven gebruiken eigen klassen. De score zet risico’s ten opzichte van elkaar op volgorde; hij zegt op zichzelf niet of de taak veilig is.',
           hint: 'Vermenigvuldig de drie tabelwaarden met elkaar; de score heeft geen eenheid.',
+        },
+        {
+          q: 'In een houtbewerkingsbedrijf hangt veel zaagstof in de zaagruimte. De directeur wil snel iets doen en overweegt stofmaskers voor iedereen. Welke verbetering is sterker dan die maskers?',
+          options: ['Een bord bij de ingang dat stof schadelijk is', 'Een training stofbewust werken voor de zagers', 'Een afzuiging bij de zaag die het stof direct wegzuigt', 'Maskers van een beter merk met een dubbel filter'],
+          answer: 'Een afzuiging bij de zaag die het stof direct wegzuigt',
+          why: 'Afzuiging pakt het stof bij de bron aan, dus het werkt ook als iemand het masker vergeet. Bord, training en masker leunen op mensen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke maatregel aan zijn plek in de arbeidshygiënische strategie.',
+          kind: 'match',
+          pairs: [
+            ['De ladder schrappen: de klus gaat vanaf de grond', 'Weghalen'],
+            ['Een minder giftige verf gebruiken', 'Vervangen'],
+            ['Een geluiddempende kap over de machine', 'Technische maatregel'],
+            ['Gehoorbescherming voor wie dichtbij werkt', 'PBM'],
+          ],
+          why: 'Het gevaar zelf verdwijnen of verzwakken staat bovenaan. Een kap werkt op de bron van het geluid, gehoorbescherming alleen op de drager.',
+        },
+        {
+          q: 'Welke uitspraken over de risicoscore van Fine en Kinney kloppen?',
+          kind: 'all',
+          options: ['Een lage score bewijst dat de taak veilig is', 'Hij zet risico’s op volgorde, zodat je de zwaarste kunt aanpakken', 'De klassen zijn overal hetzelfde', 'Twee mensen kunnen dezelfde taak ver uit elkaar scoren', 'Hij vervangt de RI&E'],
+          answers: ['Hij zet risico’s op volgorde, zodat je de zwaarste kunt aanpakken', 'Twee mensen kunnen dezelfde taak ver uit elkaar scoren'],
+          why: 'De score is een hulpmiddel om te rangschikken. Hij bewijst geen veiligheid, de klassen verschillen per bedrijf en hij hoort bij de RI&E, niet ervoor in de plaats.',
         },
       ],
       situation: {
         scene: 'Je zit op een productiviteitsproject bij een onderdelenfabrikant. Een chef stelt voor om bij het omstellen, het ombouwen van de pers naar een ander product, de afscherming van een pers af te halen: “Dat kost elke keer vijf minuten, en onze operators zijn voorzichtig.”',
         ask: 'Hoe reageer je?',
         model: 'Ik zou nee zeggen tegen het weghalen van de afscherming: dat is een technische maatregel, en “voorzichtig zijn” is de zwakste soort maatregel. Die vijf minuten zijn wel echt, dus laten we kijken waarom de afscherming traag is. Misschien helpt een snelsluiting met beveiliging, of meer van de omstelling voorbereiden terwijl de pers nog draait. Ik zou de veiligheidskundige en onderhoud vragen er met ons naar te kijken.',
-        rubric: [
-          'Weigert de afscherming in te ruilen voor tijd',
-          'Legt uit waarom voorzichtigheid zwakker is dan een afscherming',
-          'Zoekt de tijdwinst ergens anders, met de juiste deskundigen',
-        ],
+        rubric: ['Weigert de afscherming in te ruilen voor tijd', 'Legt uit waarom voorzichtigheid zwakker is dan een afscherming', 'Zoekt de tijdwinst ergens anders, met de juiste deskundigen'],
       },
       sayIt: 'Leg een nieuwe collega in 60 seconden de arbeidshygiënische strategie uit, met één voorbeeld uit een fabriek.',
       terms: [
-        { term: 'Gevaar', def: 'Alles wat schade kan doen, zoals bewegende delen, elektriciteit, een voertuig of een chemische stof.' },
-        { term: 'Risico', def: 'Hoe waarschijnlijk schade is, gecombineerd met hoe erg die zou zijn.' },
-        { term: 'RI&E', def: 'Risico-inventarisatie en -evaluatie: de risicobeoordeling die elke werkgever moet hebben, met een plan van aanpak (Arbowet artikel 5).' },
-        { term: 'Arbeidshygiënische strategie', def: 'Weghalen, vervangen, technisch, organisatorisch, PBM: de sterkste maatregel eerst.' },
-        { term: 'Technische maatregel', def: 'Iets fysieks aan de machine of werkplek, zoals een afscherming, een beveiliging of afzuiging, dat werkt wat mensen ook doen.' },
-        { term: 'PBM', def: 'Persoonlijke beschermingsmiddelen, zoals handschoenen, brillen, gehoorbescherming en maskers: de laatste verdedigingslinie.' },
+        {
+          term: 'Gevaar',
+          def: 'Alles wat schade kan doen, zoals bewegende delen, elektriciteit, een voertuig of een chemische stof.',
+        },
+        {
+          term: 'Risico',
+          def: 'Hoe waarschijnlijk schade is, gecombineerd met hoe erg die zou zijn.',
+        },
+        {
+          term: 'RI&E',
+          def: 'Risico-inventarisatie en -evaluatie: de risicobeoordeling die elke werkgever moet hebben, met een plan van aanpak (Arbowet artikel 5).',
+        },
+        {
+          term: 'Arbeidshygiënische strategie',
+          def: 'Weghalen, vervangen, technisch, organisatorisch, PBM: de sterkste maatregel eerst.',
+        },
+        {
+          term: 'Technische maatregel',
+          def: 'Iets fysieks aan de machine of werkplek, zoals een afscherming, een beveiliging of afzuiging, dat werkt wat mensen ook doen.',
+        },
+        {
+          term: 'PBM',
+          def: 'Persoonlijke beschermingsmiddelen, zoals handschoenen, brillen, gehoorbescherming en maskers: de laatste verdedigingslinie.',
+        },
       ],
     },
     {
@@ -91,17 +183,64 @@ export default {
           why: 'LMRA staat voor laatste minuut risicoanalyse: de laatste check die vangt wat er veranderd is sinds de klus werd gepland.',
         },
       ],
-      teach: [
-        'De LMRA, de laatste minuut risicoanalyse, is een korte check op de werkplek, vlak voor de start, door de mensen die het werk gaan doen. Hij komt uit de VCA, de Nederlandse veiligheidschecklist en het certificaat voor elke aannemer (contractor): een bedrijf dat je inhuurt om op jouw terrein te werken.\n\nPlannen en vergunningen worden op kantoor gemaakt. De LMRA vangt wat er sindsdien veranderd is: een lekkende afsluiter, iemand die boven je werkt, een andere machine dan op de werkorder, het blad waarop staat welke klus waar moet gebeuren.',
-        'Vaste vragen: Weet ik wat ik moet doen en hoe? Wat kan hier en nu misgaan? Zijn de maatregelen uit de werkorder en de vergunning genomen?\n\nHeb ik het goede gereedschap en de goede PBM? Hebben anderen om mij heen er last van? Is een antwoord nee of onduidelijk, dan begin je niet.\n\nEen goede LMRA duurt meestal één tot drie minuten en gaat hardop. Veel bedrijven gebruiken een zakkaartje met de vragen als geheugensteun.',
-        'Leg het werk stil als het onveilig is. Volgens artikel 29 van de Arbowet heeft een werknemer recht op werkonderbreking als er naar zijn redelijk oordeel ernstig gevaar is dat zo direct dreigt dat er geen tijd is om op de inspectie te wachten.\n\nHij houdt zijn loon, moet zijn leidinggevende meteen inlichten, en de onderbreking wordt zo snel mogelijk gemeld bij de Nederlandse Arbeidsinspectie. Veel bedrijven geven iedereen een stopregel, ook bezoekers en aannemers. Stoppen is niet falen; doorgaan terwijl je twijfelt wel.',
-        'De valkuil is dat de LMRA een afvinklijstje wordt. Een kaartje dat in twee seconden is getekend, checkt niks.\n\nGoede teams benoemen de risico’s hardop samen, en een leidinggevende vraagt af en toe: “Wat kwamen jullie tegen?” Een stop waarvoor iemand wordt bedankt in plaats van gestraft, is wat ervoor zorgt dat mensen blijven stoppen.\n\nWat je hoort als het werkt: “Wacht even, die afsluiter stond vanochtend niet open.”',
-        'Deskundigen discussiëren over het kaartje. Sommige bedrijven houden het als bewijs voor audits; andere schaffen het af, omdat een getekend kaartje het gesprek kan vervangen dat het juist moest uitlokken. Hoe dan ook: de toets is of er na een LMRA ooit een klus wordt stilgelegd.\n\nLet ook op tijdsdruk: ploegen die per klus worden gemeten of betaald, slaan de LMRA als eerste over.\n\nEen scherpe vraag: “Wanneer heeft iemand voor het laatst een klus stilgelegd na de LMRA, en wat gebeurde er toen met hem?”',
+      parts: [
+        {
+          id: 'what',
+          title: 'Wat een LMRA is',
+          teach: [
+            'De LMRA, de laatste minuut risicoanalyse, is een korte check op de werkplek, vlak voor de start, door de mensen die het werk gaan doen. Hij komt uit de VCA, de Nederlandse veiligheidschecklist en het certificaat voor elke aannemer (contractor): een bedrijf dat je inhuurt om op jouw terrein te werken.\n\nPlannen en vergunningen worden op kantoor gemaakt. De LMRA vangt wat er sindsdien veranderd is: een lekkende afsluiter, iemand die boven je werkt, een andere machine dan op de werkorder, het blad waarop staat welke klus waar moet gebeuren.',
+          ],
+          why: ['Een plan wordt op kantoor gemaakt, op basis van hoe de plek er eerder uitzag. Alleen de mensen die er vlak voor de start staan, zien wat er sindsdien is veranderd.'],
+          simpler: ['Denk aan iemand die de auto van de oprit wil rijden. Voor het wegrijden loopt die persoon even om de auto heen: ligt er speelgoed, staat er een kind? Het kost nauwelijks tijd en het vangt wat het plan van vanochtend niet kon weten.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'questions',
+          title: 'De vaste vragen',
+          teach: [
+            'Vaste vragen: Weet ik wat ik moet doen en hoe? Wat kan hier en nu misgaan? Zijn de maatregelen uit de werkorder en de vergunning genomen?\n\nHeb ik het goede gereedschap en de goede PBM? Hebben anderen om mij heen er last van? Is een antwoord nee of onduidelijk, dan begin je niet.\n\nEen goede LMRA duurt meestal één tot drie minuten en gaat hardop. Veel bedrijven gebruiken een zakkaartje met de vragen als geheugensteun.',
+          ],
+          why: ['Vaste vragen dwingen je langs dezelfde punten, ook als je haast hebt. Een nee of onduidelijk antwoord betekent dat een maatregel ontbreekt of dat je iets niet weet, en daar begint een ongeval.'],
+          simpler: ['Denk aan een piloot met een checklist voor de start. Elke regel wordt hardop langs gelopen, ook op een vlucht die al vaak is gevlogen. Staat een regel op rood, dan gaat het toestel niet de baan op.'],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'stop',
+          title: 'Het recht om te stoppen',
+          teach: [
+            'Leg het werk stil als het onveilig is. Volgens artikel 29 van de Arbowet heeft een werknemer recht op werkonderbreking als er naar zijn redelijk oordeel ernstig gevaar is dat zo direct dreigt dat er geen tijd is om op de inspectie te wachten.\n\nHij houdt zijn loon, moet zijn leidinggevende meteen inlichten, en de onderbreking wordt zo snel mogelijk gemeld bij de Nederlandse Arbeidsinspectie. Veel bedrijven geven iedereen een stopregel, ook bezoekers en aannemers. Stoppen is niet falen; doorgaan terwijl je twijfelt wel.',
+          ],
+          why: ['Wie het werk doet, ziet het gevaar het snelst en kan direct ingrijpen. Het recht om te stoppen met behoud van loon haalt de angst weg om door te werken terwijl het niet veilig voelt.'],
+          simpler: ['Denk aan een strandwacht. Ziet die gevaarlijke stroming, dan gaat de rode vlag omhoog, zonder dat iemand toestemming hoeft te geven. Ook als het loos alarm blijkt, krijgt de wacht daar geen straf voor.'],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'ritual',
+          title: 'Als de LMRA een ritueel wordt',
+          teach: [
+            'De valkuil is dat de LMRA een afvinklijstje wordt. Een kaartje dat in twee seconden is getekend, checkt niks.\n\nGoede teams benoemen de risico’s hardop samen, en een leidinggevende vraagt af en toe: “Wat kwamen jullie tegen?” Een stop waarvoor iemand wordt bedankt in plaats van gestraft, is wat ervoor zorgt dat mensen blijven stoppen.\n\nWat je hoort als het werkt: “Wacht even, die afsluiter stond vanochtend niet open.”',
+            'Deskundigen discussiëren over het kaartje. Sommige bedrijven houden het als bewijs voor audits; andere schaffen het af, omdat een getekend kaartje het gesprek kan vervangen dat het juist moest uitlokken. Hoe dan ook: de toets is of er na een LMRA ooit een klus wordt stilgelegd.\n\nLet ook op tijdsdruk: ploegen die per klus worden gemeten of betaald, slaan de LMRA als eerste over.\n\nEen scherpe vraag: “Wanneer heeft iemand voor het laatst een klus stilgelegd na de LMRA, en wat gebeurde er toen met hem?”',
+          ],
+          why: [
+            'Een check werkt alleen als hij het denken op gang brengt. Een kaartje dat in seconden is getekend, vervangt het gesprek, en dan staat er een handtekening op de plek van de controle.',
+            'Wie per klus wordt gemeten, verliest tijd bij elke stop en leert dat de check iets kost. Daarom verdwijnt de LMRA het eerst waar de druk het hoogst is.',
+          ],
+          simpler: [
+            'Denk aan een wekker die je uit gewoonte meteen snoozet. De wekker gaat elke ochtend af, maar je wordt er niet echt wakker van. Een kaartje dat in seconden is getekend, doet hetzelfde: het gebeurt, maar er wordt niets mee gecheckt.',
+            'Denk aan een tegelzetter die per vierkante meter wordt betaald. Elke minuut meten of de ondergrond vlak is, kost verdiensten, dus dat slaat de tegelzetter snel over. Zo gaat het ook met een check op een klus waar tijd geld is.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'example',
+          title: 'Een nat dak',
+          example: {
+            kind: 'worked',
+            text: 'Twee onderhoudsmonteurs moeten een motor van een dakventilator vervangen. Op de werkorder staat: via de vaste ladder naar boven. Bij de ladder doen ze hun LMRA.\n\nHet heeft geregend, dus het dak is nat en glad. En ze horen een aannemer lassen op hetzelfde dak, wat niet op hun werkorder stond. Ze beginnen niet.\n\nZe bellen de leidinggevende van de aannemer en degene die de lasvergunning heeft afgegeven, spreken af wie waar en wanneer werkt, en checken dat de dakrand bij de ventilator een leuning heeft. Een uur later beginnen ze, met de lasser aan de andere kant van het dak.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Twee onderhoudsmonteurs moeten een motor van een dakventilator vervangen. Op de werkorder staat: via de vaste ladder naar boven. Bij de ladder doen ze hun LMRA.\n\nHet heeft geregend, dus het dak is nat en glad. En ze horen een aannemer lassen op hetzelfde dak, wat niet op hun werkorder stond. Ze beginnen niet.\n\nZe bellen de leidinggevende van de aannemer en degene die de lasvergunning heeft afgegeven, spreken af wie waar en wanneer werkt, en checken dat de dakrand bij de ventilator een leuning heeft. Een uur later beginnen ze, met de lasser aan de andere kant van het dak.',
-      },
       said: 'Wat engineers zeggen: “Voordat we beginnen: wat is hier anders dan wat op de werkorder staat?”',
       recall: [
         {
@@ -128,24 +267,61 @@ export default {
           answer: 'Kaartjes in seconden getekend, zonder risicogesprek',
           why: 'Een handtekening zonder nadenken checkt niks. De andere drie zijn tekenen dat het werkt.',
         },
+        {
+          q: 'Een ploeg gaat een pomp vervangen. Bij de LMRA ziet iemand dat de werkorder een andere pomp noemt dan de pomp die er staat. De klant wacht al. Wat doet de ploeg?',
+          options: ['Beginnen met de pomp die er staat en de werkorder later aanpassen', 'Niet beginnen en met de planner uitzoeken welke pomp bedoeld is', 'Beginnen en de leidinggevende na afloop inlichten', 'De werkorder zelf aanpassen en meteen doorwerken'],
+          answer: 'Niet beginnen en met de planner uitzoeken welke pomp bedoeld is',
+          why: 'Een afwijking tussen werkorder en werkplek is precies wat de LMRA moet vangen. Een onduidelijk antwoord betekent stoppen en uitzoeken, ook als de klant wacht.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Welke vragen horen bij een LMRA?',
+          kind: 'all',
+          options: ['Wat kost deze klus, en wie betaalt een nieuwe werkorder?', 'Wat kan hier en nu misgaan?', 'Zijn de maatregelen uit de werkorder en de vergunning genomen?', 'Wie heeft de planning gemaakt?', 'Heb ik het goede gereedschap en de goede PBM?'],
+          answers: ['Wat kan hier en nu misgaan?', 'Zijn de maatregelen uit de werkorder en de vergunning genomen?', 'Heb ik het goede gereedschap en de goede PBM?'],
+          why: 'De LMRA gaat over de situatie op de plek: wat kan misgaan, zijn de maatregelen genomen en heb je het goede gereedschap. Kosten en planning horen er niet bij.',
+        },
+        {
+          q: 'Koppel elke situatie aan wat daarbij hoort.',
+          kind: 'match',
+          pairs: [
+            ['Een antwoord op een LMRA-vraag is onduidelijk', 'Niet beginnen tot het duidelijk is'],
+            ['Er dreigt ernstig en direct gevaar', 'Het werk stilleggen en de leidinggevende inlichten'],
+            ['Een stop wordt bedankt in plaats van gestraft', 'Mensen blijven stoppen'],
+            ['Ploegen worden per klus betaald', 'De LMRA wordt als eerste overgeslagen'],
+          ],
+          why: 'Elk antwoord volgt uit de tekst: onduidelijk is stoppen, ernstig gevaar geeft het recht om stil te leggen, bedanken houdt het stoppen levend, en tijdsdruk zet de LMRA onder druk.',
+        },
       ],
       situation: {
         scene: 'Bij een netbeheerder, het bedrijf dat het regionale stroomnet beheert, meet je hoeveel tijd ploegen per klus kwijt zijn. Je ziet dat een ploeg bij de deur van een station de LMRA overslaat.\n\nDe ploegleider knipoogt: “Scheelt vijf minuten. Je zit ons toch te meten?”',
         ask: 'Wat doe je?',
         model: 'Ik zou hem meteen zeggen dat ik niet wil dat iemand door mijn metingen de LMRA overslaat: die hoort bij de klus, en zo neem ik hem ook mee. Ik zou vragen hem nu te doen, voordat ze naar binnen gaan. Achteraf zou ik het bij mijn sponsor, de manager die mij heeft ingehuurd, melden en de manier aanpassen waarop ik de meting presenteer, zodat geen ploeg het gevoel krijgt dat veiligheidsstappen hen traag laten lijken.',
-        rubric: [
-          'Vraagt de ploeg de LMRA te doen voordat ze verdergaan',
-          'Maakt duidelijk dat de LMRA bij de klus hoort',
-          'Past de meting aan zodat die mensen niet aanzet tot het overslaan van veiligheidsstappen',
-        ],
+        rubric: ['Vraagt de ploeg de LMRA te doen voordat ze verdergaan', 'Maakt duidelijk dat de LMRA bij de klus hoort', 'Past de meting aan zodat die mensen niet aanzet tot het overslaan van veiligheidsstappen'],
       },
       sayIt: 'Leg een nieuwe consultant in 60 seconden uit wat een LMRA is en waarom iedereen onveilig werk mag stilleggen.',
       terms: [
-        { term: 'LMRA', def: 'Laatste minuut risicoanalyse: een korte, hardop gedane check op de werkplek door de mensen die het werk doen, vlak voor de start.' },
-        { term: 'VCA', def: 'Veiligheid, Gezondheid en Milieu Checklist Aannemers: de Nederlandse checklist en certificering voor aannemers.' },
-        { term: 'Aannemer', def: 'Een bedrijf, of iemand die daar werkt, dat is ingehuurd om een klus op het terrein van een ander te doen.' },
-        { term: 'Werkorder', def: 'Het document waarin staat welke klus waar moet gebeuren, met welke maatregelen.' },
-        { term: 'Werkonderbreking', def: 'Het recht om het werk stil te leggen bij ernstig, direct gevaar (Arbowet artikel 29); veel bedrijven geven dat aan iedereen.' },
+        {
+          term: 'LMRA',
+          def: 'Laatste minuut risicoanalyse: een korte, hardop gedane check op de werkplek door de mensen die het werk doen, vlak voor de start.',
+        },
+        {
+          term: 'VCA',
+          def: 'Veiligheid, Gezondheid en Milieu Checklist Aannemers: de Nederlandse checklist en certificering voor aannemers.',
+        },
+        {
+          term: 'Aannemer',
+          def: 'Een bedrijf, of iemand die daar werkt, dat is ingehuurd om een klus op het terrein van een ander te doen.',
+        },
+        {
+          term: 'Werkorder',
+          def: 'Het document waarin staat welke klus waar moet gebeuren, met welke maatregelen.',
+        },
+        {
+          term: 'Werkonderbreking',
+          def: 'Het recht om het werk stil te leggen bij ernstig, direct gevaar (Arbowet artikel 29); veel bedrijven geven dat aan iedereen.',
+        },
       ],
     },
     {
@@ -160,19 +336,66 @@ export default {
           why: 'Training helpt mensen een barrière te bedienen, zoals reageren op een alarm. Op zichzelf stopt het geen pers. Procedures met een geteste reactie kunnen wel barrières zijn, dus “alleen hardware” klopt ook niet.',
         },
       ],
-      teach: [
-        'Een barrière is alles wat voorkomt dat een gevaar tot schade leidt, of de schade beperkt als het toch gebeurt: een afscherming, een beveiliging, een overdrukventiel, een alarm met een getrainde reactie. De eerste les van dit onderwerp zette maatregelen op soort; deze les vraagt of elke barrière echt werkt, en hoe vaak hij faalt.\n\nHet gatenkaasmodel (Swiss cheese model) van James Reason (1990) tekent barrières als plakken kaas met gaten. Een ongeval gebeurt als de gaten in meerdere plakken op één lijn komen.',
-        'Een bowtie tekent één risico op één blad. In het midden staat het top event: het moment dat je de controle verliest, zoals “stoter zakt terwijl er iemand onder staat”. Links staan de oorzaken (threats) die het kunnen veroorzaken, elk met preventieve barrières. Rechts staan de gevolgen, elk met herstelbarrières (recovery barriers) die de schade beperken.\n\nDe methode verspreidde zich in de jaren negentig door de olie- en gasindustrie; veel procesbedrijven gebruiken hem nu voor hun grootste risico’s.',
-        'Niet elke lijn op een bowtie is een echte barrière. Een goede barrière hoort bij één oorzaak, staat los van de andere barrières, is te testen en heeft een eigenaar. “Training” en “bewustzijn” ondersteunen barrières; op zichzelf zijn het zelden barrières.\n\nEen escalatiefactor is een omstandigheid waardoor een barrière faalt: een overbrugde beveiliging, een sensor die niet gekalibreerd is, een nachtdienst met één persoon. Die krijgt eigen barrières, zoals een register van overbruggingen met een einddatum.',
-        'Ruwe getallen helpen vergelijken. Treedt een oorzaak ongeveer twee keer per jaar op en faalt elk van twee onafhankelijke barrières bij ongeveer één op de tien keer, dan volgt het top event ongeveer 2 × 0,1 × 0,1 = 0,02 keer per jaar: eens in ongeveer 50 jaar. Procesbedrijven doen dit formeel met LOPA (layer of protection analysis).\n\nHet addertje zit in het woord onafhankelijk. Twee barrières met één gedeelde sensor, één voeding of één vermoeide operator falen samen, en dan is het veel slechter dan de vermenigvuldiging zegt.',
-        'In goede fabrieken zie je bowties voor de grootste risico’s en een barrière-overzicht: welke barrières zijn vandaag niet in orde, en wat vangt dat op?\n\nWat vaak misgaat: een bowtie die één keer voor de audit is gemaakt en nooit meer gebruikt, tien barrières per lijn waarvan er twee te testen zijn, overbruggingen die maanden blijven. Deskundigen discussiëren over de getallen: faalkansen zijn vaak schattingen, dus gebruik ze om opties te vergelijken, niet om veiligheid te bewijzen.\n\nEen scherpe vraag: “Welke barrières op deze bowtie zijn nu niet in orde?”',
+      parts: [
+        {
+          id: 'bowtie',
+          title: 'Barrières en de bowtie',
+          teach: [
+            'Een barrière is alles wat voorkomt dat een gevaar tot schade leidt, of de schade beperkt als het toch gebeurt: een afscherming, een beveiliging, een overdrukventiel, een alarm met een getrainde reactie. Tot nu toe ging het om welke maatregel het sterkst is; nu gaat het erom of elke barrière echt werkt, en hoe vaak hij faalt.\n\nHet gatenkaasmodel (Swiss cheese model) van James Reason (1990) tekent barrières als plakken kaas met gaten. Een ongeval gebeurt als de gaten in meerdere plakken op één lijn komen.',
+            'Een bowtie tekent één risico op één blad. In het midden staat het top event: het moment dat je de controle verliest, zoals “stoter zakt terwijl er iemand onder staat”. Links staan de oorzaken (threats) die het kunnen veroorzaken, elk met preventieve barrières. Rechts staan de gevolgen, elk met herstelbarrières (recovery barriers) die de schade beperken.\n\nDe methode verspreidde zich in de jaren negentig door de olie- en gasindustrie; veel procesbedrijven gebruiken hem nu voor hun grootste risico’s.',
+          ],
+          why: [
+            'Een enkele barrière heeft altijd gaten: slijtage, vergissingen, uitval. Pas als er meerdere staan en hun gaten niet gelijk liggen, komt een gevaar er niet meer doorheen.',
+            'Eén blad met oorzaken links en gevolgen rechts laat zien waar je een gebeurtenis kunt voorkomen en waar je alleen de schade kunt beperken. Het top event in het midden is het scharnierpunt.',
+          ],
+          simpler: [
+            'Denk aan een stapel gordijnen voor een raam. In elk gordijn zit een gaatje, maar licht komt er pas doorheen als de gaatjes recht achter elkaar liggen. Hoe meer gordijnen en hoe verder de gaatjes uit elkaar, hoe donkerder de kamer blijft.',
+            'Denk aan een sluis. Links komen alle boten aanvaren en rechts varen ze weg. De sluisdeur in het midden is het moment waar alles om draait: vóór de deur voorkom je problemen, erachter beperk je de schade.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'barrier',
+          title: 'Wat een echte barrière is',
+          teach: [
+            'Niet elke lijn op een bowtie is een echte barrière. Een goede barrière hoort bij één oorzaak, staat los van de andere barrières, is te testen en heeft een eigenaar. “Training” en “bewustzijn” ondersteunen barrières; op zichzelf zijn het zelden barrières.\n\nEen escalatiefactor is een omstandigheid waardoor een barrière faalt: een overbrugde beveiliging, een sensor die niet gekalibreerd is, een nachtdienst met één persoon. Die krijgt eigen barrières, zoals een register van overbruggingen met een einddatum.',
+          ],
+          why: ['Een barrière die van een andere afhangt of aan niemand toebehoort, faalt ongemerkt. Onafhankelijk, testbaar en met een eigenaar maakt een barrière betrouwbaar.'],
+          simpler: ['Denk aan een reservesleutel onder de bloempot. Is niet afgesproken dat iemand de sleutel bijhoudt en uitprobeert, dan merk je pas bij de dichte deur dat hij niet past. Een echte barrière heeft zo iemand en kan worden getest.'],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'numbers',
+          title: 'Ruwe getallen en gedeelde zwakte',
+          teach: [
+            'Ruwe getallen helpen vergelijken. Treedt een oorzaak ongeveer twee keer per jaar op en faalt elk van twee onafhankelijke barrières bij ongeveer één op de tien keer, dan volgt het top event ongeveer 2 × 0,1 × 0,1 = 0,02 keer per jaar: eens in ongeveer 50 jaar. Procesbedrijven doen dit formeel met LOPA (layer of protection analysis).\n\nHet addertje zit in het woord onafhankelijk. Twee barrières met één gedeelde sensor, één voeding of één vermoeide operator falen samen, en dan is het veel slechter dan de vermenigvuldiging zegt.',
+          ],
+          why: ['Kleine faalkansen vermenigvuldigen geeft een veel kleinere kans, maar alleen als de barrières niet samen uitvallen. Eén gedeeld onderdeel maakt de som te optimistisch.'],
+          simpler: ['Denk aan een regenjas en een paraplu. Soms vergeet je de jas, soms de paraplu, maar zelden laat je ze samen thuis, dus je wordt zelden nat. Hangen ze aan dezelfde haak achter de deur, dan blijven ze op dezelfde dag samen hangen.'],
+          ask: ['r1'],
+        },
+        {
+          id: 'field',
+          title: 'De bowtie in de praktijk',
+          teach: [
+            'In goede fabrieken zie je bowties voor de grootste risico’s en een barrière-overzicht: welke barrières zijn vandaag niet in orde, en wat vangt dat op?\n\nWat vaak misgaat: een bowtie die één keer voor de audit is gemaakt en nooit meer gebruikt, tien barrières per lijn waarvan er twee te testen zijn, overbruggingen die maanden blijven. Deskundigen discussiëren over de getallen: faalkansen zijn vaak schattingen, dus gebruik ze om opties te vergelijken, niet om veiligheid te bewijzen.\n\nEen scherpe vraag: “Welke barrières op deze bowtie zijn nu niet in orde?”',
+          ],
+          why: ['Een bowtie die alleen voor de audit is gemaakt, wordt niet bijgehouden en dus niet geloofd. Pas als iemand regelmatig vraagt welke barrières nu niet in orde zijn, blijft het blad in contact met de vloer.'],
+          simpler: ['Denk aan een routekaart van een wandeling die lang niet is bijgewerkt. De paden zijn verlegd en een brug is weg, maar de kaart beweert iets anders. Een bowtie die niet wordt bijgehouden, geeft dezelfde valse zekerheid.'],
+          ask: ['r2'],
+        },
+        {
+          id: 'example',
+          title: 'Heftruck en looppad',
+          example: {
+            kind: 'faded',
+            text: 'Een heftruckroute bij een onderdelenfabrikant kruist een looppad dat orderpickers ongeveer 200 keer per dienst oversteken. Top event: heftruck en voetganger op dezelfde plek. Oorzaken: een blinde hoek, een afgeleide chauffeur, voetgangers die afsnijden.\n\nPreventieve barrières op de conceptbowtie: een spiegel, een snelheidslimiet van 6 km/u, een training. Gevolg: iemand wordt geraakt. Herstelbarrières: een blauw waarschuwingslicht op de heftruck, EHBO. De veiligheidskundige zegt: “De helft hiervan is geen barrière.”',
+            ask: 'Welke punten zijn echte barrières, welke hooguit ondersteuning, en wat is de sterkste barrière die je zou kunnen toevoegen?',
+            reveal: 'De snelheidslimiet telt alleen als hij wordt afgedwongen, bijvoorbeeld met een snelheidsbegrenzer op de truck; dan beperkt hij ook de schade, omdat lagere snelheid een minder harde klap geeft. De spiegel helpt, maar hangt ervan af dat iemand kijkt. De training ondersteunt barrières; het is er geen. Het waarschuwingslicht waarschuwt vóór de klap, dus het is een zwakke preventieve maatregel, en EHBO werkt pas na de schade. De sterkste toevoeging is fysieke scheiding: een hekwerk met een oversteek met poortje, zodat truck en voetganger niet tegelijk op dezelfde plek kunnen zijn.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een heftruckroute bij een onderdelenfabrikant kruist een looppad dat orderpickers ongeveer 200 keer per dienst oversteken. Top event: heftruck en voetganger op dezelfde plek. Oorzaken: een blinde hoek, een afgeleide chauffeur, voetgangers die afsnijden.\n\nPreventieve barrières op de conceptbowtie: een spiegel, een snelheidslimiet van 6 km/u, een training. Gevolg: iemand wordt geraakt. Herstelbarrières: een blauw waarschuwingslicht op de heftruck, EHBO. De veiligheidskundige zegt: “De helft hiervan is geen barrière.”',
-        ask: 'Welke punten zijn echte barrières, welke hooguit ondersteuning, en wat is de sterkste barrière die je zou kunnen toevoegen?',
-        reveal: 'De snelheidslimiet telt alleen als hij wordt afgedwongen, bijvoorbeeld met een snelheidsbegrenzer op de truck; dan beperkt hij ook de schade, omdat lagere snelheid een minder harde klap geeft. De spiegel helpt, maar hangt ervan af dat iemand kijkt. De training ondersteunt barrières; het is er geen. Het waarschuwingslicht waarschuwt vóór de klap, dus het is een zwakke preventieve maatregel, en EHBO werkt pas na de schade. De sterkste toevoeging is fysieke scheiding: een hekwerk met een oversteek met poortje, zodat truck en voetganger niet tegelijk op dezelfde plek kunnen zijn.',
-      },
       said: 'Wat veiligheidskundigen zeggen: “Laat me de barrière zien, wie de eigenaar is en wanneer hij voor het laatst is getest. Anders is het een wens.”',
       recall: [
         {
@@ -182,12 +405,10 @@ export default {
           why: 'Links ervan staan de oorzaken en preventieve barrières, rechts de gevolgen en herstelbarrières.',
         },
         {
-          q: 'Een oorzaak treedt ongeveer 4 keer per jaar op. Twee onafhankelijke barrières staan tussen die oorzaak en het top event, en elk faalt bij ongeveer 1 op de 20 keer. Hoeveel jaar zit er gemiddeld ongeveer tussen twee top events?',
-          number: 100,
-          tolerance: 1,
-          unit: 'jaar',
-          hint: 'Vermenigvuldig de frequentie per jaar met de faalkans van elke barrière, en neem dan één gedeeld door de uitkomst.',
-          why: '4 × 0,05 × 0,05 = 0,01 top events per jaar, dus ongeveer eens in de 100 jaar, maar alleen als de barrières echt onafhankelijk zijn.',
+          q: 'Een oorzaak treedt regelmatig op en elke barrière faalt soms. Wat doet een extra, echt onafhankelijke barrière met het aantal top events per jaar?',
+          options: ['Het top event gebeurt even vaak, maar met minder schade', 'Het top event gebeurt vaker, want er kan meer falen', 'Het top event gebeurt veel minder vaak, want de faalkansen worden vermenigvuldigd', 'Niks, zolang de eerste barrière werkt'],
+          answer: 'Het top event gebeurt veel minder vaak, want de faalkansen worden vermenigvuldigd',
+          why: 'Alleen als de barrières onafhankelijk zijn, vermenigvuldig je hun faalkansen en wordt de kans veel kleiner. Delen ze een sensor, dan geldt die som niet.',
         },
         {
           q: 'Twee “onafhankelijke” barrières leunen allebei op dezelfde niveausensor. Wat betekent dat?',
@@ -201,24 +422,61 @@ export default {
           answer: 'Een beveiliging die maanden is overbrugd',
           why: 'Een escalatiefactor is een omstandigheid waardoor een barrière faalt. De andere drie zijn barrières die werken.',
         },
+        {
+          q: 'Op de bowtie voor het overvullen van een tank staat als barrière: “operator kijkt naar het peil”. Welke toevoeging maakt er een echte barrière van?',
+          options: ['Een training overvullen, jaarlijks herhaald', 'Een tweede operator die het peil ook mag aflezen', 'Een bord bij de tank met het hoogste toegestane peil', 'Een hoogpeilschakelaar die de pomp stopt, met een eigenaar die hem test'],
+          answer: 'Een hoogpeilschakelaar die de pomp stopt, met een eigenaar die hem test',
+          why: 'Een schakelaar werkt onafhankelijk van de aandacht van de operator, is te testen en heeft een eigenaar. Training, bord en een tweede kijker blijven leunen op aandacht.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk onderdeel van een bowtie aan zijn plek of rol.',
+          kind: 'match',
+          pairs: [
+            ['Oorzaak', 'Links, met preventieve barrières'],
+            ['Top event', 'Het midden: de controle is weg'],
+            ['Gevolg', 'Rechts, met herstelbarrières'],
+            ['Escalatiefactor', 'Omstandigheid waardoor een barrière faalt'],
+          ],
+          why: 'Links van het top event voorkom je, rechts beperk je. Een escalatiefactor ligt niet op de lijn zelf, maar ondermijnt een barrière erop.',
+        },
+        {
+          q: 'Wat maakt een lijn op een bowtie tot een echte barrière in plaats van ondersteuning?',
+          kind: 'all',
+          options: ['Hij staat in de procedure', 'Hij hoort bij één oorzaak', 'De ploeg is erop getraind', 'Hij staat los van de andere barrières', 'Hij is te testen', 'Hij heeft een eigenaar'],
+          answers: ['Hij hoort bij één oorzaak', 'Hij staat los van de andere barrières', 'Hij is te testen', 'Hij heeft een eigenaar'],
+          why: 'Specifiek, onafhankelijk, testbaar en met een eigenaar: dat maakt een barrière echt. Een procedure of training ondersteunt hooguit.',
+        },
       ],
       situation: {
         scene: 'Bij een levensmiddelenbedrijf moet je een vullijn versnellen. De bowtie voor “ammoniaklek uit de koelinstallatie” toont zes barrières. De onderhoudschef vertelt terloops dat er twee buiten werking zijn: een gasdetector die op een onderdeel wacht, en een afsluiter die sinds het voorjaar “tijdelijk” openstaat.',
         ask: 'Wat kaart je aan, en bij wie?',
         model: 'Ik zou het vandaag bij de plantmanager en de veiligheidskundige neerleggen, niet in mijn projectrapport: twee van de zes barrières zijn niet in orde, een ervan al maanden. Ik zou vragen wat dat nu opvangt, zoals een draagbare detector of extra rondes, en wanneer het onderdeel komt. En ik zou een eenvoudig register voorstellen van barrières die niet in orde zijn, dat in het dagelijkse overleg langskomt, zodat “tijdelijk” een einddatum krijgt.',
-        rubric: [
-          'Escaleert de defecte barrières snel naar de juiste mensen',
-          'Vraagt wat de ontbrekende barrières intussen opvangt',
-          'Stelt een routine voor die defecte barrières zichtbaar houdt',
-        ],
+        rubric: ['Escaleert de defecte barrières snel naar de juiste mensen', 'Vraagt wat de ontbrekende barrières intussen opvangt', 'Stelt een routine voor die defecte barrières zichtbaar houdt'],
       },
       sayIt: 'Leg een plantmanager in 60 seconden uit wat een bowtie laat zien en waarom onafhankelijke barrières ertoe doen.',
       terms: [
-        { term: 'Barrière', def: 'Alles wat voorkomt dat een gevaar tot schade leidt, of de schade beperkt; hoort specifiek, onafhankelijk en testbaar te zijn.' },
-        { term: 'Bowtie', def: 'Eén risico op één blad: oorzaken en preventieve barrières links, het top event in het midden, gevolgen en herstelbarrières rechts.' },
-        { term: 'Top event', def: 'Het moment dat de controle over een gevaar verloren gaat, in het midden van een bowtie.' },
-        { term: 'Gatenkaasmodel', def: 'Reasons beeld van barrières als plakken met gaten; een ongeval gebeurt als de gaten op één lijn komen.' },
-        { term: 'Escalatiefactor', def: 'Een omstandigheid waardoor een barrière faalt, zoals een overbrugging, een niet-gekalibreerde sensor of iemand die ontbreekt.' },
+        {
+          term: 'Barrière',
+          def: 'Alles wat voorkomt dat een gevaar tot schade leidt, of de schade beperkt; hoort specifiek, onafhankelijk en testbaar te zijn.',
+        },
+        {
+          term: 'Bowtie',
+          def: 'Eén risico op één blad: oorzaken en preventieve barrières links, het top event in het midden, gevolgen en herstelbarrières rechts.',
+        },
+        {
+          term: 'Top event',
+          def: 'Het moment dat de controle over een gevaar verloren gaat, in het midden van een bowtie.',
+        },
+        {
+          term: 'Gatenkaasmodel',
+          def: 'Reasons beeld van barrières als plakken met gaten; een ongeval gebeurt als de gaten op één lijn komen.',
+        },
+        {
+          term: 'Escalatiefactor',
+          def: 'Een omstandigheid waardoor een barrière faalt, zoals een overbrugging, een niet-gekalibreerde sensor of iemand die ontbreekt.',
+        },
       ],
     },
     {
@@ -233,19 +491,66 @@ export default {
           why: 'Een oefening, audit of 5S-ronde ziet het misschien achteraf. Een wijzigingstoets vraagt vóór de verplaatsing of layout, verkeer of vluchtwegen veranderen.',
         },
       ],
-      teach: [
-        'Elke verbetering verandert de risico’s. Een nieuwe layout verplaatst looppaden, een snellere omstelling zet twee mensen tegelijk bij een pers, een kleinere buffer betekent meer heftruckritten, en kanbanrekken kunnen een vluchtweg blokkeren. Leanprojecten maken precies de veranderingen die een RI&E van twee jaar geleden niet voorzag.\n\nArtikel 5 van de Arbowet eist dat de RI&E wordt bijgewerkt als veranderde werkmethoden of arbeidsomstandigheden daar aanleiding toe geven. Wijzigingsbeheer (management of change, MOC) zorgt dat dat vóór de verandering gebeurt, niet erna.',
-        'Een gangbare routine: beschrijf de wijziging en waarom; toets hem met een korte checklist (raakt het energie, layout, verkeer, chemicaliën, afschermingen, bezetting, software?); zo ja, een risicobespreking met operators, onderhoud en de veiligheidskundige; acties; goedkeuring; en een opstartcontrole (pre-startup review, op veel locaties PSSR), een rondgang vlak voor de livegang om te checken dat de acties zijn gedaan.\n\nISO 45001, de internationale norm voor managementsystemen voor gezond en veilig werken (2018), vraagt om een proces voor geplande wijzigingen. Voor wijzigingen aan besturingen: zie IT/OT op de fabrieksvloer.',
-        'Tijdelijke wijzigingen zijn de gevaarlijkste. Een bypassslang, een geleende pomp of een handmatige omweg “voor twee weken” slaat de beoordeling over omdat hij niet bedoeld is om te blijven, en dan blijft hij toch.\n\nHet klassieke voorbeeld is Flixborough, Engeland, 1974. Een tijdelijke leiding werd aangelegd om een reactor te omzeilen die voor reparatie was weggehaald, zonder goed ontwerp of beoordeling. Hij bezweek, het ontsnapte cyclohexaan explodeerde, en 28 mensen kwamen om. Geef elke tijdelijke wijziging een einddatum en een eigenaar.',
-        'Voor een consultant is dit praktisch. Zet de wijzigingstoets in je kaizensjabloon, nodig de veiligheidskundige uit voor de workshop die de nieuwe layout ontwerpt, en plan de opstartcontrole in de livedatum.\n\nOok veranderingen in mensen tellen. Minder operators per lijn, een nieuw ploegenrooster, of een leidinggevende rol die in een slankere organisatie verdwijnt, kan een barrière weghalen die nergens stond, zoals de ervaren collega die altijd de vergrendeling controleerde.',
-        'Wat vaak misgaat: het MOC-formulier wordt ná de wijziging ingevuld, toetsvragen worden uit gewoonte met “nee” beantwoord, en kleine wijzigingen stapelen zich op. Deskundigen discussiëren over de drempel: alles toetsen en mensen verdrinken in papier; te weinig toetsen en de riskante wijziging glipt erdoor. Veel bedrijven gebruiken een toets van één blad voor elke wijziging en een volledige beoordeling alleen als de toets daar aanleiding toe geeft.\n\nEen scherpe vraag: “Welke van onze verbeteringen dit jaar gingen door wijzigingsbeheer, en wat veranderde de beoordeling?”',
+      parts: [
+        {
+          id: 'why',
+          title: 'Waarom elke wijziging telt',
+          teach: [
+            'Elke verbetering verandert de risico’s. Een nieuwe layout verplaatst looppaden, een snellere omstelling zet twee mensen tegelijk bij een pers, een kleinere buffer betekent meer heftruckritten, en kanbanrekken kunnen een vluchtweg blokkeren. Leanprojecten maken precies de veranderingen die een RI&E van twee jaar geleden niet voorzag.\n\nArtikel 5 van de Arbowet eist dat de RI&E wordt bijgewerkt als veranderde werkmethoden of arbeidsomstandigheden daar aanleiding toe geven. Wijzigingsbeheer (management of change, MOC) zorgt dat dat vóór de verandering gebeurt, niet erna.',
+          ],
+          why: ['Elke verbetering verschuift hoe mensen, voertuigen en energie zich door de fabriek bewegen. Een RI&E van vóór de verandering beschrijft dus een situatie die niet meer bestaat.'],
+          simpler: ['Denk aan een kast die in huis wordt verschoven. Nu staat hij voor de deur van de bijkeuken en niemand dacht eraan dat je daar dagelijks langs moet. Vooraf kijken wat de verplaatsing raakt, voorkomt dat.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'routine',
+          title: 'De routine van wijzigingsbeheer',
+          teach: [
+            'Een gangbare routine: beschrijf de wijziging en waarom; toets hem met een korte checklist (raakt het energie, layout, verkeer, chemicaliën, afschermingen, bezetting, software?); zo ja, een risicobespreking met operators, onderhoud en de veiligheidskundige; acties; goedkeuring; en een opstartcontrole (pre-startup review, op veel locaties PSSR), een rondgang vlak voor de livegang om te checken dat de acties zijn gedaan.\n\nISO 45001, de internationale norm voor managementsystemen voor gezond en veilig werken (2018), vraagt om een proces voor geplande wijzigingen. Ook een wijziging in de besturingssoftware van een machine telt als wijziging.',
+          ],
+          why: ['Een korte toets vooraf kost weinig, en alleen wijzigingen die iets raken krijgen een volledige beoordeling. De opstartcontrole bewijst dat afgesproken acties echt zijn gedaan, niet alleen zijn opgeschreven.'],
+          simpler: ['Denk aan een nieuwe keuken. Vooraf meet de monteur of alles past en overleg je over de aansluitingen. Vlak voor de oplevering loop je samen langs kranen en kasten om te zien of alles is gedaan zoals afgesproken.'],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'temporary',
+          title: 'Tijdelijke wijzigingen',
+          teach: [
+            'Tijdelijke wijzigingen zijn de gevaarlijkste. Een bypassslang, een geleende pomp of een handmatige omweg “voor twee weken” slaat de beoordeling over omdat hij niet bedoeld is om te blijven, en dan blijft hij toch.\n\nHet klassieke voorbeeld is Flixborough, Engeland, 1974. Een tijdelijke leiding werd aangelegd om een reactor te omzeilen die voor reparatie was weggehaald, zonder goed ontwerp of beoordeling. Hij bezweek, het ontsnapte cyclohexaan explodeerde, en 28 mensen kwamen om. Geef elke tijdelijke wijziging een einddatum en een eigenaar.',
+          ],
+          why: ['Een tijdelijke aanpassing voelt als niets, dus niemand beoordeelt haar. Zolang de oplossing werkt, is er geen reden om haar op te ruimen, en zo wordt tijdelijk blijvend.'],
+          simpler: ['Denk aan een stuk tuinslang met een klem als noodreparatie. Het was voor een weekend bedoeld, maar het lekt niet meer, dus blijft het jaren zitten, tot de klem het begeeft.'],
+          ask: ['r1'],
+        },
+        {
+          id: 'people',
+          title: 'Mensen en valkuilen',
+          teach: [
+            'Voor een consultant is dit praktisch. Zet de wijzigingstoets in je kaizensjabloon, nodig de veiligheidskundige uit voor de workshop die de nieuwe layout ontwerpt, en plan de opstartcontrole in de livedatum.\n\nOok veranderingen in mensen tellen. Minder operators per lijn, een nieuw ploegenrooster, of een leidinggevende rol die in een slankere organisatie verdwijnt, kan een barrière weghalen die nergens stond, zoals de ervaren collega die altijd de vergrendeling controleerde.',
+            'Wat vaak misgaat: het MOC-formulier wordt ná de wijziging ingevuld, toetsvragen worden uit gewoonte met “nee” beantwoord, en kleine wijzigingen stapelen zich op. Deskundigen discussiëren over de drempel: alles toetsen en mensen verdrinken in papier; te weinig toetsen en de riskante wijziging glipt erdoor. Veel bedrijven gebruiken een toets van één blad voor elke wijziging en een volledige beoordeling alleen als de toets daar aanleiding toe geeft.\n\nEen scherpe vraag: “Welke van onze verbeteringen dit jaar gingen door wijzigingsbeheer, en wat veranderde de beoordeling?”',
+          ],
+          why: [
+            'Veel veiligheid zit in mensen die nergens als maatregel staan beschreven. Haal zo iemand weg of verschuif een taak, en de beveiliging verdwijnt zonder dat een tekening verandert.',
+            'Een formulier na de wijziging toetst niets meer, want het werk is al gedaan. Een korte toets voor alles en een volledige beoordeling alleen waar het nodig is, houdt de last draaglijk en de aandacht scherp.',
+          ],
+          simpler: [
+            'Denk aan de portier van een kantoor die altijd merkt als iemand zonder pas binnenkomt. Het staat in geen enkel handboek. Verdwijnt de portier bij een reorganisatie, dan let niemand meer op de deur.',
+            'Denk aan een bouwtekening die pas na het metselen wordt getekend. Dan klopt het papier met de muur, maar de fouten zitten er al in. Een wijzigingstoets achteraf doet hetzelfde.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'example',
+          title: 'Twee persen verplaatsen',
+          example: {
+            kind: 'faded',
+            text: 'Een kaizenteam bij een onderdelenfabrikant zet twee persen dichter bij elkaar om lopen te besparen: 40 meter minder per cyclus. De wijzigingstoets vraagt naar energie, layout, verkeer, chemicaliën, afschermingen, bezetting en software. Het team zet bij layout en verkeer “ja”.',
+            ask: 'Naar welke risico’s moet de beoordeling kijken, en wat moet de opstartcontrole nagaan voordat de persen weer draaien?',
+            reveal: 'Layout: is er nog ruimte om de afschermingen helemaal te openen en vergrendeld aan de persen te werken, zijn de scheidingspunten nog bereikbaar en gelabeld, is de vluchtweg nog vrij en breed genoeg? Verkeer: kan de heftruck die de coils brengt nog draaien zonder het pad van de operator te kruisen? De opstartcontrole loopt de cel met een operator, onderhoud en de veiligheidskundige, test de beveiligingen en noodstoppen, controleert de bijgewerkte LOTO-bladen, en pas dan wordt de livegang getekend. In de RI&E komt een notitie dat de cel is veranderd.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een kaizenteam bij een onderdelenfabrikant zet twee persen dichter bij elkaar om lopen te besparen: 40 meter minder per cyclus. De wijzigingstoets vraagt naar energie, layout, verkeer, chemicaliën, afschermingen, bezetting en software. Het team zet bij layout en verkeer “ja”.',
-        ask: 'Naar welke risico’s moet de beoordeling kijken, en wat moet de opstartcontrole nagaan voordat de persen weer draaien?',
-        reveal: 'Layout: is er nog ruimte om de afschermingen helemaal te openen en vergrendeld aan de persen te werken, zijn de scheidingspunten nog bereikbaar en gelabeld, is de vluchtweg nog vrij en breed genoeg? Verkeer: kan de heftruck die de coils brengt nog draaien zonder het pad van de operator te kruisen? De opstartcontrole loopt de cel met een operator, onderhoud en de veiligheidskundige, test de beveiligingen en noodstoppen, controleert de bijgewerkte LOTO-bladen, en pas dan wordt de livegang getekend. In de RI&E komt een notitie dat de cel is veranderd.',
-      },
       said: 'Wat engineers zeggen: “Voordat we iets verplaatsen: is dit door wijzigingsbeheer gegaan, en wanneer is de opstartcontrole?”',
       recall: [
         {
@@ -272,23 +577,52 @@ export default {
           answer: 'De chef schrappen die de vergrendelingen controleerde',
           why: 'Mensen werken vaak als barrière zonder dat het ergens staat. Veranderingen in bezetting horen in de wijzigingstoets.',
         },
+        {
+          q: 'Een teamleider wil een gehuurde pomp voor een proef met een tijdelijke slang aansluiten, “maar twee weken”. Wat vraag je?',
+          options: ['Niks: na twee weken is het toch weer weg', 'Een nieuw label op de gehuurde pomp', 'Of de slang CE-gemarkeerd is', 'Een korte toets vooraf, een einddatum en een eigenaar voor de slang'],
+          answer: 'Een korte toets vooraf, een einddatum en een eigenaar voor de slang',
+          why: 'Tijdelijke wijzigingen slaan de beoordeling over en blijven vaak. Een toets vooraf, een einddatum en een eigenaar houden “tijdelijk” eerlijk.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de routine van wijzigingsbeheer in de juiste volgorde.',
+          kind: 'order',
+          items: ['Beschrijf de wijziging en waarom', 'Toets met een korte checklist', 'Risicobespreking met operators, onderhoud en veiligheidskundige', 'Goedkeuring', 'Opstartcontrole vlak voor de livegang'],
+          why: 'Beschrijven en toetsen komen voor de bespreking, goedkeuring pas als de acties bekend zijn, en de opstartcontrole bewijst vlak voor de start dat ze gedaan zijn.',
+        },
+        {
+          q: 'Welke van deze veranderingen in een fabriek horen vooraf door een wijzigingstoets?',
+          kind: 'all',
+          options: ['Een lamp vervangen door dezelfde lamp', 'Minder operators per lijn', 'Een nieuwe layout met kortere looppaden', 'Een nieuw afdelingsbord naast de werkplek', 'Een nieuw ploegenrooster'],
+          answers: ['Minder operators per lijn', 'Een nieuwe layout met kortere looppaden', 'Een nieuw ploegenrooster'],
+          why: 'Layout, bezetting en roosters kunnen risico’s en onzichtbare barrières veranderen. Een lamp vervangen door dezelfde verandert niets aan het risico.',
+        },
       ],
       situation: {
         scene: 'Bij een netbeheerder leid je een project om de reistijd van storingsploegen te verkorten: één monteur in plaats van twee doet het routineschakelwerk in netstations. De business case ziet er goed uit: 18% meer klussen per dag.',
         ask: 'Wat doe je voordat dit naar de directie gaat?',
         model: 'Ik zou het eerst door wijzigingsbeheer halen, met de IV, de veiligheidskundige en de ploegen. De tweede persoon bij schakelwerk is vaak een barrière: die controleert het schakelprogramma, kan hulp halen en kan handelen na een vlamboog. De beoordeling kan laten zien welke klussen één persoon veilig kan doen en welke niet, en wat er moet veranderen, zoals schakelen op afstand of een controle per telefoon. Die 18% telt alleen voor de klussen die erdoor komen.',
-        rubric: [
-          'Haalt de bezettingswijziging door wijzigingsbeheer met de juiste rollen',
-          'Ziet de tweede persoon als mogelijke barrière',
-          'Beperkt de business case tot wat door de beoordeling komt',
-        ],
+        rubric: ['Haalt de bezettingswijziging door wijzigingsbeheer met de juiste rollen', 'Ziet de tweede persoon als mogelijke barrière', 'Beperkt de business case tot wat door de beoordeling komt'],
       },
       sayIt: 'Leg een kaizenteam in 60 seconden uit waarom elke verbetering een korte wijzigingstoets nodig heeft.',
       terms: [
-        { term: 'Wijzigingsbeheer', def: 'Management of change (MOC): de vaste manier om een wijziging aan te vragen, te beoordelen, uit te voeren en vast te leggen.' },
-        { term: 'Opstartcontrole', def: 'Een rondgang vlak voor een wijziging live gaat, om te checken dat de acties uit de risicobespreking zijn gedaan.' },
-        { term: 'Tijdelijke wijziging', def: 'Een wijziging die kort bedoeld is, zoals een bypass of een omweg; vraagt een einddatum, een eigenaar en dezelfde beoordeling.' },
-        { term: 'ISO 45001', def: 'De internationale norm (2018) voor managementsystemen voor gezond en veilig werken; certificering is vrijwillig.' },
+        {
+          term: 'Wijzigingsbeheer',
+          def: 'Management of change (MOC): de vaste manier om een wijziging aan te vragen, te beoordelen, uit te voeren en vast te leggen.',
+        },
+        {
+          term: 'Opstartcontrole',
+          def: 'Een rondgang vlak voor een wijziging live gaat, om te checken dat de acties uit de risicobespreking zijn gedaan.',
+        },
+        {
+          term: 'Tijdelijke wijziging',
+          def: 'Een wijziging die kort bedoeld is, zoals een bypass of een omweg; vraagt een einddatum, een eigenaar en dezelfde beoordeling.',
+        },
+        {
+          term: 'ISO 45001',
+          def: 'De internationale norm (2018) voor managementsystemen voor gezond en veilig werken; certificering is vrijwillig.',
+        },
       ],
     },
     {

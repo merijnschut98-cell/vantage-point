@@ -19,22 +19,74 @@ export default {
           why: 'Substitution, replacing the hazard with something less harmful, removes it at the source. Signs, schedules and masks only work as long as people use them right.',
         },
       ],
-      teach: [
-        'A hazard is anything that can cause harm: a rotating shaft, 400 volts, a forklift, a solvent (a liquid that dissolves grease and gives off vapour), a ladder. Risk combines how likely harm is with how bad it would be.\n\nThe same hazard can carry little or a lot of risk. 400 volts behind a closed cover that nobody opens carries little; the same 400 volts during maintenance, with the cover off, carries a lot.',
-        'Every Dutch employer with staff must have a risk inventory and evaluation, the RI&E, under article 5 of the Arbowet, the Dutch Working Conditions Act. It rates the risks and comes with a plan of action: which measure, who, by when.\n\nMost employers must have it checked by a certified expert (article 14). Firms with at most 25 employees that use a recognised sector RI&E, a ready-made version for their industry, are exempt. As a consultant, ask for it: it shows what the site sees as its main risks.',
-        'The hierarchy of controls ranks measures, strongest first. Eliminate: remove the hazard. Substitute: use something less hazardous. Engineering control: a physical measure, such as a guard (a cover over moving parts), an interlock (a switch that stops the machine when the guard opens) or extraction (suction that removes fumes). Administrative: procedures, training, signs. Last, PPE: personal protective equipment such as gloves, glasses and masks.\n\nArticle 3 of the Arbowet sets the same order: the source first, then collective measures, then individual ones.',
-        'Many Dutch sites score risks with the Fine and Kinney method: risk score = probability × exposure (how often people are near the hazard) × effect (how bad the harm would be), each from a fixed table. In the classic table, scores above 400 fall in the top band, “consider stopping the work”; many sites set their own bands.\n\nExperts argue about these scores. They look exact, but two people often score the same task far apart. Use them to rank risks, never as proof that something is safe.',
-        'What you see on the floor: guards held open with cable ties, interlocks bypassed with a wire or a spare key to save time, and a sign or a training session where a guard should be. Sites lean on the bottom of the hierarchy because it is cheap and fast to put in place.\n\nA sharp question: “For the top five risks in the RI&E, which measures sit at the top of the hierarchy, and which rely only on people being careful?”',
+      parts: [
+        {
+          id: 'hazard',
+          title: 'Hazard, risk and the RI&E',
+          teach: [
+            'A hazard is anything that can cause harm: a rotating shaft, 400 volts, a forklift, a solvent (a liquid that dissolves grease and gives off vapour), a ladder. Risk combines how likely harm is with how bad it would be.\n\nThe same hazard can carry little or a lot of risk. 400 volts behind a closed cover that nobody opens carries little; the same 400 volts during maintenance, with the cover off, carries a lot.',
+            'Every Dutch employer with staff must have a risk inventory and evaluation, the RI&E, under article 5 of the Arbowet, the Dutch Working Conditions Act. It rates the risks and comes with a plan of action: which measure, who, by when.\n\nMost employers must have it checked by a certified expert (article 14). Firms with at most 25 employees that use a recognised sector RI&E, a ready-made version for their industry, are exempt. As a consultant, ask for it: it shows what the site sees as its main risks.',
+          ],
+          why: [
+            'Harm only happens when a hazard and a person actually meet. So risk depends on how close and how often that happens, not just on how big the hazard is.',
+            'A risk nobody wrote down gets no owner and no date. A plan of action with who, what and when turns a list of worries into a list of commitments.',
+          ],
+          simpler: [
+            'Think of a deep ditch beside a field. The ditch is the hazard. With a sturdy fence around it and nobody nearby, the risk is small. Take the fence away and let children play there, and the same hazard becomes a big risk.',
+            'Think of a list for renovating a house. It says what can go wrong, such as a leaking roof, and for each item who deals with it and by when. Without those names and dates the list is just paper that nobody acts on.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'strategy',
+          title: 'The hierarchy of controls',
+          teach: [
+            'The hierarchy of controls ranks measures, strongest first. Eliminate: remove the hazard. Substitute: use something less hazardous. Engineering control: a physical measure, such as a guard (a cover over moving parts), an interlock (a switch that stops the machine when the guard opens) or extraction (suction that removes fumes). Administrative: procedures, training, signs. Last, PPE: personal protective equipment such as gloves, glasses and masks.\n\nArticle 3 of the Arbowet sets the same order: the source first, then collective measures, then individual ones.',
+          ],
+          why: ['A measure at the source keeps working when people are tired or rushed. The more a measure depends on behaviour, the more often it fails, which is why procedures and PPE sit at the bottom.'],
+          simpler: ['Think of a dripping tap in the bathroom. Turning off the water supply or replacing the tap is strongest. A drip tray helps too. A note on the floor or putting on boots only softens it. The further from the leak, the weaker the fix.'],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'ranking',
+          title: 'Ranking risks',
+          teach: [
+            'Many Dutch sites score risks with the Fine and Kinney method: risk score = probability × exposure (how often people are near the hazard) × effect (how bad the harm would be), each from a fixed table. In many tables, scores above about 400 fall in the top band, “consider stopping the work”; many sites set their own bands.\n\nExperts argue about these scores. They look exact, but two people often score the same task far apart. Use them to rank risks, never as proof that something is safe.',
+          ],
+          why: ['A score combines probability, exposure and effect into one number, so risks can be set side by side. People chose the table values, so the result is an opinion expressed in numbers.'],
+          simpler: ['Think of an emergency room. A nurse quickly judges how serious and how urgent each patient is and puts everyone in order. That order says who is at the front, not who is healthy. A risk score does the same with risks.'],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'floor',
+          title: 'What you see on the floor',
+          teach: [
+            'What you see on the floor: guards held open with cable ties, interlocks bypassed with a wire or a spare key to save time, and a sign or a training session where a guard should be. Sites lean on the bottom of the hierarchy because it is cheap and fast to put in place.\n\nA sharp question: “For the top five risks in the RI&E, which measures sit at the top of the hierarchy, and which rely only on people being careful?”',
+          ],
+          why: ['Measures at the bottom are cheap and quick, but they only work while people remember them every single time. A guard left open protects nobody.'],
+          simpler: ['Think of a loose step in a staircase. A note saying watch out is quick to put up, but the step stays loose and everybody must remember it every day. Fixing the step truly removes the problem.'],
+          ask: ['r1'],
+        },
+        {
+          id: 'example',
+          title: 'Cleaning a mixing tank',
+          example: {
+            kind: 'worked',
+            text: 'A parts manufacturer. Operators clean a mixing tank by hand every day with a solvent, from outside the tank, and complain of headaches.\n\nThe team walks down the hierarchy. Eliminate: could the tank need cleaning less often? Partly: a scraper on the mixer halves the residue, the layer left on the tank wall.\n\nSubstitute: a water-based cleaner works for most residue. Engineering: local extraction, a suction hood at the tank opening. Administrative: a short instruction for the remaining solvent jobs.\n\nPPE: a respirator only for those remaining jobs. Result: the hazard is mostly gone at the source, and the mask is the last line of defence, not the first.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A parts manufacturer. Operators clean a mixing tank by hand every day with a solvent, from outside the tank, and complain of headaches.\n\nThe team walks down the hierarchy. Eliminate: could the tank need cleaning less often? Partly: a scraper on the mixer halves the residue, the layer left on the tank wall.\n\nSubstitute: a water-based cleaner works for most residue. Engineering: local extraction, a suction hood at the tank opening. Administrative: a short instruction for the remaining solvent jobs.\n\nPPE: a respirator only for those remaining jobs. Result: the hazard is mostly gone at the source, and the mask is the last line of defence, not the first.',
-      },
       said: 'What engineers say: “Don’t start with gloves and a sign. Can we get rid of it, or put a guard on it?”',
       recall: [
         {
           q: 'What is the order of the hierarchy of controls, from strongest to weakest?',
-          options: ['PPE, administrative controls, engineering controls, substitution, elimination', 'Elimination, substitution, engineering controls, administrative controls, PPE', 'Engineering controls, elimination, substitution, administrative controls, PPE', 'Substitution, elimination, engineering controls, administrative controls, PPE'],
+          options: [
+            'PPE, administrative controls, engineering controls, substitution, elimination',
+            'Elimination, substitution, engineering controls, administrative controls, PPE',
+            'Engineering controls, elimination, substitution, administrative controls, PPE',
+            'Substitution, elimination, engineering controls, administrative controls, PPE',
+          ],
           answer: 'Elimination, substitution, engineering controls, administrative controls, PPE',
           why: 'Measures at the source work without anyone having to do the right thing. PPE depends on every person, every time.',
         },
@@ -55,28 +107,68 @@ export default {
           number: 270,
           tolerance: 0.5,
           unit: '',
-          why: '3 × 6 × 15 = 270. In the classic table that is the band just below the top (200 to 400, “high risk, correct immediately”); many sites use their own bands. The score ranks risks against each other; it does not say the task is safe or unsafe on its own.',
+          why: '3 × 6 × 15 = 270. In many tables that is the band just below the top (about 200 to 400, “high risk, correct immediately”); many sites use their own bands. The score ranks risks against each other; it does not say the task is safe or unsafe on its own.',
           hint: 'Multiply the three table values together; the score has no unit.',
+        },
+        {
+          q: 'In a woodworking shop a lot of sawdust hangs in the sawing area. The director wants to act quickly and considers dust masks for everyone. Which improvement is stronger than those masks?',
+          options: ['A sign at the entrance saying dust is harmful', 'A dust awareness training for the sawyers', 'Extraction at the saw that pulls the dust away directly', 'Masks of a better brand with a double filter'],
+          answer: 'Extraction at the saw that pulls the dust away directly',
+          why: 'Extraction deals with the dust at the source, so it works even if somebody forgets the mask. Sign, training and mask all lean on people.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each measure to its place in the hierarchy of controls.',
+          kind: 'match',
+          pairs: [
+            ['Scrap the ladder: the job is done from the ground', 'Eliminate'],
+            ['Use a less toxic paint', 'Substitute'],
+            ['A sound-damping hood over the machine', 'Engineering control'],
+            ['Hearing protection for people working close by', 'PPE'],
+          ],
+          why: 'Removing or weakening the hazard itself ranks highest. A hood works on the source of the noise, hearing protection only on the wearer.',
+        },
+        {
+          q: 'Which statements about the Fine and Kinney risk score are true?',
+          kind: 'all',
+          options: ['A low score proves the task is safe', 'It puts risks in order, so you can tackle the biggest first', 'The bands are the same everywhere', 'Two people can score the same task far apart', 'It replaces the RI&E'],
+          answers: ['It puts risks in order, so you can tackle the biggest first', 'Two people can score the same task far apart'],
+          why: 'The score is a tool for ranking. It proves nothing about safety, the bands differ per site, and it belongs with the RI&E, not instead of it.',
         },
       ],
       situation: {
         scene: 'You’re on a productivity project at a parts manufacturer. A supervisor proposes to take the guard off a press during changeovers, the switch from one product to the next: “It costs five minutes each time, and our operators are careful.”',
         ask: 'How do you respond?',
         model: 'I’d say no to removing the guard: it’s an engineering control, and “being careful” is the weakest kind of measure. The five minutes are real, though, so let’s look at why the guard is slow. Maybe a quick-release guard with an interlock would help, or preparing more of the changeover while the press is still running. I’d bring in the safety advisor and maintenance to look at it with us.',
-        rubric: [
-          'Refuses to trade the guard for time',
-          'Explains why care by people is weaker than a guard',
-          'Looks for the time saving elsewhere, with the right experts',
-        ],
+        rubric: ['Refuses to trade the guard for time', 'Explains why care by people is weaker than a guard', 'Looks for the time saving elsewhere, with the right experts'],
       },
       sayIt: 'Explain the hierarchy of controls to a new colleague in 60 seconds, with one example from a factory.',
       terms: [
-        { term: 'Hazard', def: 'Anything that can cause harm, such as moving parts, electricity, a vehicle or a chemical.' },
-        { term: 'Risk', def: 'How likely harm is, combined with how bad it would be.' },
-        { term: 'RI&E', def: 'Risk inventory and evaluation: the risk assessment every Dutch employer must have, with a plan of action (Arbowet article 5).' },
-        { term: 'Hierarchy of controls', def: 'Elimination, substitution, engineering, administrative, PPE: strongest measure first.' },
-        { term: 'Engineering control', def: 'A physical measure on the machine or workplace, such as a guard, an interlock or extraction, that works whatever people do.' },
-        { term: 'PPE', def: 'Personal protective equipment, such as gloves, glasses, hearing protection and masks: the last line of defence.' },
+        {
+          term: 'Hazard',
+          def: 'Anything that can cause harm, such as moving parts, electricity, a vehicle or a chemical.',
+        },
+        {
+          term: 'Risk',
+          def: 'How likely harm is, combined with how bad it would be.',
+        },
+        {
+          term: 'RI&E',
+          def: 'Risk inventory and evaluation: the risk assessment every Dutch employer must have, with a plan of action (Arbowet article 5).',
+        },
+        {
+          term: 'Hierarchy of controls',
+          def: 'Elimination, substitution, engineering, administrative, PPE: strongest measure first.',
+        },
+        {
+          term: 'Engineering control',
+          def: 'A physical measure on the machine or workplace, such as a guard, an interlock or extraction, that works whatever people do.',
+        },
+        {
+          term: 'PPE',
+          def: 'Personal protective equipment, such as gloves, glasses, hearing protection and masks: the last line of defence.',
+        },
       ],
     },
     {
@@ -91,17 +183,64 @@ export default {
           why: 'LMRA stands for last-minute risk analysis: the last check that catches what changed since the job was planned.',
         },
       ],
-      teach: [
-        'The LMRA, the last-minute risk analysis, is a short check at the workplace, just before starting, by the people who will do the work. It comes from VCA, the Dutch safety checklist and certificate for any contractor: a firm hired to work on someone else’s site.\n\nPlans and permits are made in an office. The LMRA catches what has changed since: a leaking valve, someone working above you, a different machine than on the work order, the sheet that says which job to do where.',
-        'Typical questions: Do I know what to do and how? What can go wrong here and now? Are the measures from the work order and permit in place?\n\nDo I have the right tools and PPE? Are others around me affected? If an answer is no or unclear, you don’t start.\n\nA good LMRA usually takes one to three minutes and is spoken out loud. Many sites use a pocket card with the questions as a reminder.',
-        'Stop when it is unsafe. Under article 29 of the Arbowet, employees may stop work when, in their reasonable judgement, there is serious danger so immediate that there is no time to wait for the inspectorate.\n\nThey keep their pay. They must tell their supervisor right away, and the stop is reported to the Netherlands Labour Authority as soon as possible. Many sites widen this into a stop-work right for everyone, including visitors and contractors. Stopping is not failing; carrying on when unsure is.',
-        'The trap is the LMRA turning into a ticked form. A card signed in two seconds checks nothing.\n\nGood teams name the risks out loud together, and a supervisor sometimes asks: “What did you find?” A stop that is thanked, not punished, is what keeps people stopping.\n\nWhat you hear when it works: “Hang on, that valve wasn’t open this morning.”',
-        'Experts argue about the card. Some sites keep it as proof for audits; others drop it, because a signed card can replace the conversation it was meant to trigger. Either way, the test is whether jobs are ever stopped after an LMRA.\n\nWatch time pressure too: crews who are measured or paid per job skip the LMRA first.\n\nA sharp question: “When did someone last stop a job after the LMRA, and what happened to them?”',
+      parts: [
+        {
+          id: 'what',
+          title: 'What an LMRA is',
+          teach: [
+            'The LMRA, the last-minute risk analysis, is a short check at the workplace, just before starting, by the people who will do the work. It comes from VCA, the Dutch safety checklist and certificate for any contractor: a firm hired to work on someone else’s site.\n\nPlans and permits are made in an office. The LMRA catches what has changed since: a leaking valve, someone working above you, a different machine than on the work order, the sheet that says which job to do where.',
+          ],
+          why: ['A plan is made at the office, based on how the place looked before. Only the people standing there just before the start can see what has changed since.'],
+          simpler: ['Think of someone about to drive the car off the driveway. Before pulling away they walk round the car: is there a toy, is there a child? It costs hardly any time and it catches what this morning’s plan could not know.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'questions',
+          title: 'The fixed questions',
+          teach: [
+            'Typical questions: Do I know what to do and how? What can go wrong here and now? Are the measures from the work order and permit in place?\n\nDo I have the right tools and PPE? Are others around me affected? If an answer is no or unclear, you don’t start.\n\nA good LMRA usually takes one to three minutes and is spoken out loud. Many sites use a pocket card with the questions as a reminder.',
+          ],
+          why: ['Fixed questions force you past the same points even when you are in a hurry. A no or an unclear answer means a measure is missing or you do not know something, and that is where accidents start.'],
+          simpler: ['Think of a pilot with a checklist before take-off. Every line is read out loud, even on a route flown many times. If a line is on red, the plane does not move onto the runway.'],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'stop',
+          title: 'The right to stop',
+          teach: [
+            'Stop when it is unsafe. Under article 29 of the Arbowet, employees may stop work when, in their reasonable judgement, there is serious danger so immediate that there is no time to wait for the inspectorate.\n\nThey keep their pay. They must tell their supervisor right away, and the stop is reported to the Netherlands Labour Authority as soon as possible. Many sites widen this into a stop-work right for everyone, including visitors and contractors. Stopping is not failing; carrying on when unsure is.',
+          ],
+          why: ['The people doing the work see the danger fastest and can act at once. The right to stop with pay takes away the fear of carrying on while it does not feel safe.'],
+          simpler: ['Think of a lifeguard on a beach. On seeing a dangerous current, the red flag goes up, and nobody has to give permission. Even if it turns out to be a false alarm, the lifeguard is not punished for it.'],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'ritual',
+          title: 'When the LMRA becomes a ritual',
+          teach: [
+            'The trap is the LMRA turning into a ticked form. A card signed in two seconds checks nothing.\n\nGood teams name the risks out loud together, and a supervisor sometimes asks: “What did you find?” A stop that is thanked, not punished, is what keeps people stopping.\n\nWhat you hear when it works: “Hang on, that valve wasn’t open this morning.”',
+            'Experts argue about the card. Some sites keep it as proof for audits; others drop it, because a signed card can replace the conversation it was meant to trigger. Either way, the test is whether jobs are ever stopped after an LMRA.\n\nWatch time pressure too: crews who are measured or paid per job skip the LMRA first.\n\nA sharp question: “When did someone last stop a job after the LMRA, and what happened to them?”',
+          ],
+          why: [
+            'A check only works if it gets people thinking. A card signed in seconds replaces the conversation, and then a signature sits where the check should be.',
+            'People measured per job lose time with every stop and learn that the check costs them. So the LMRA disappears first where the pressure is highest.',
+          ],
+          simpler: [
+            'Think of an alarm clock you snooze out of habit. It goes off every morning, but it never really wakes you up. A card signed in seconds does the same: it happens, but nothing actually gets checked.',
+            'Think of a tiler who is paid per square metre. Every minute spent checking whether the floor is level costs earnings, so the tiler soon skips it. The same happens to a check on a job where time is money.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'example',
+          title: 'A wet roof',
+          example: {
+            kind: 'worked',
+            text: 'Two maintenance technicians are to replace a motor on a roof fan. The work order says: up the fixed ladder. At the ladder they do their LMRA.\n\nIt has rained, so the roof is wet and slippery. And they hear a contractor welding on the same roof, which was not on their work order. They don’t start.\n\nThey call the contractor’s supervisor and the person who issued the welding permit, agree who works where and when, and check that the roof edge near the fan has a guardrail. They start an hour later, with the welder at the other end of the roof.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Two maintenance technicians are to replace a motor on a roof fan. The work order says: up the fixed ladder. At the ladder they do their LMRA.\n\nIt has rained, so the roof is wet and slippery. And they hear a contractor welding on the same roof, which was not on their work order. They don’t start.\n\nThey call the contractor’s supervisor and the person who issued the welding permit, agree who works where and when, and check that the roof edge near the fan has a guardrail. They start an hour later, with the welder at the other end of the roof.',
-      },
       said: 'What engineers say: “Before we start: what’s different here from what’s on the work order?”',
       recall: [
         {
@@ -128,24 +267,61 @@ export default {
           answer: 'Cards signed in seconds with no talk about risks',
           why: 'A signature without thinking checks nothing. The other three are signs that it works.',
         },
+        {
+          q: 'A crew is about to replace a pump. During the LMRA somebody sees that the work order names a different pump from the one that stands there. The customer is already waiting. What does the crew do?',
+          options: ['Start on the pump that is there and fix the work order later', 'Do not start and find out with the planner which pump is meant', 'Start and inform the supervisor afterwards', 'Change the work order themselves and carry on at once'],
+          answer: 'Do not start and find out with the planner which pump is meant',
+          why: 'A mismatch between work order and workplace is exactly what the LMRA must catch. An unclear answer means stop and find out, even when the customer is waiting.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Which questions belong in an LMRA?',
+          kind: 'all',
+          options: ['What does this job cost, and who pays for a new work order?', 'What can go wrong here and now?', 'Have the measures from the work order and the permit been taken?', 'Who made the planning?', 'Do I have the right tools and the right PPE?'],
+          answers: ['What can go wrong here and now?', 'Have the measures from the work order and the permit been taken?', 'Do I have the right tools and the right PPE?'],
+          why: 'The LMRA is about the situation on the spot: what can go wrong, are the measures taken, and do you have the right tools. Cost and planning do not belong in it.',
+        },
+        {
+          q: 'Match each situation to what goes with it.',
+          kind: 'match',
+          pairs: [
+            ['An answer to an LMRA question is unclear', 'Do not start until it is clear'],
+            ['Serious and immediate danger threatens', 'Stop the work and inform the supervisor'],
+            ['A stop is thanked rather than punished', 'People keep stopping'],
+            ['Crews are paid per job', 'The LMRA is skipped first'],
+          ],
+          why: 'Each answer follows from the text: unclear means stop, serious danger gives the right to stop work, thanking keeps stopping alive, and time pressure puts the LMRA under strain.',
+        },
       ],
       situation: {
         scene: 'At a grid operator, the company that runs the local power network, you are timing how long crews spend per job. You notice one crew skipping the LMRA at the substation door.\n\nThe crew leader winks: “Saves five minutes. You’re measuring us, right?”',
         ask: 'What do you do?',
         model: 'I’d tell him straight away that I don’t want my measuring to make anyone skip the LMRA: it counts as part of the job, and I’ll record it that way. I’d ask him to do it now, before they go in. Afterwards I’d tell my sponsor, the manager who hired me, and adjust how I present the study, so no crew feels that safety steps make them look slow.',
-        rubric: [
-          'Asks the crew to do the LMRA before they continue',
-          'Makes clear the LMRA counts as part of the job',
-          'Changes the measurement so it doesn’t push people to skip safety steps',
-        ],
+        rubric: ['Asks the crew to do the LMRA before they continue', 'Makes clear the LMRA counts as part of the job', 'Changes the measurement so it doesn’t push people to skip safety steps'],
       },
       sayIt: 'Explain to a new consultant in 60 seconds what an LMRA is and why anyone may stop unsafe work.',
       terms: [
-        { term: 'LMRA', def: 'Last-minute risk analysis: a short spoken check at the workplace by the people doing the job, just before they start.' },
-        { term: 'VCA', def: 'The Dutch safety, health and environment checklist and certificate scheme for contractors.' },
-        { term: 'Contractor', def: 'A firm, or its worker, hired to do a job on someone else’s site.' },
-        { term: 'Work order', def: 'The document that says which job to do, where, and with which measures.' },
-        { term: 'Stop-work right', def: 'The right to stop work in serious, immediate danger (Arbowet article 29); many sites extend it to everyone.' },
+        {
+          term: 'LMRA',
+          def: 'Last-minute risk analysis: a short spoken check at the workplace by the people doing the job, just before they start.',
+        },
+        {
+          term: 'VCA',
+          def: 'The Dutch safety, health and environment checklist and certificate scheme for contractors.',
+        },
+        {
+          term: 'Contractor',
+          def: 'A firm, or its worker, hired to do a job on someone else’s site.',
+        },
+        {
+          term: 'Work order',
+          def: 'The document that says which job to do, where, and with which measures.',
+        },
+        {
+          term: 'Stop-work right',
+          def: 'The right to stop work in serious, immediate danger (Arbowet article 29); many sites extend it to everyone.',
+        },
       ],
     },
     {
@@ -160,19 +336,66 @@ export default {
           why: 'Training helps people run a barrier, such as responding to an alarm. On its own it stops no press. Procedures with a tested response can be barriers, so “hardware only” is wrong too.',
         },
       ],
-      teach: [
-        'A barrier is anything that stops a hazard from turning into harm, or limits the harm once it happens: a guard, an interlock, a relief valve, an alarm with a trained response. The first lesson of this topic ranked measures by type; this one asks whether each barrier really works, and how often it fails.\n\nJames Reason’s Swiss cheese model (1990) pictures barriers as slices of cheese with holes in them. An accident happens when the holes in several slices line up.',
-        'A bow-tie draws one risk on one page. In the middle sits the top event: the moment control is lost, such as “ram falls while someone is under it”. On the left are the threats that can cause it, each with its preventive barriers. On the right are the consequences, each with its recovery barriers that limit the harm.\n\nThe method spread through the oil and gas industry in the 1990s; many process plants now use it for their major risks.',
-        'Not every line on a bow-tie is a real barrier. A good barrier is specific to one threat, independent of the other barriers, testable, and has an owner. “Training” and “awareness” support barriers; they are rarely barriers on their own.\n\nAn escalation factor is a condition that makes a barrier fail: a bypassed interlock, a sensor out of calibration, a night shift with one person. It gets its own barriers, such as a register of bypasses with an end date.',
-        'Rough numbers help to compare. If a threat occurs about twice a year and two independent barriers each fail on about one demand in ten, the top event follows about 2 × 0.1 × 0.1 = 0.02 times a year: once in about 50 years. Process plants formalise this as LOPA, layer of protection analysis.\n\nThe catch is the word independent. Two barriers that share one sensor, one power supply or one tired operator fail together, and the result is far worse than the multiplication suggests.',
-        'In good plants you see bow-ties for the top risks and a barrier overview: which barriers are degraded today, and what covers for them.\n\nTypical failures: a bow-tie made once for the audit and never used again, ten barriers per line of which two can be tested, bypasses that stay for months. Experts argue about the numbers: failure rates are often guesses, so use them to compare options, not to prove safety.\n\nA sharp question: “Which barriers on this bow-tie are degraded right now?”',
+      parts: [
+        {
+          id: 'bowtie',
+          title: 'Barriers and the bowtie',
+          teach: [
+            'A barrier is anything that stops a hazard from turning into harm, or limits the harm once it happens: a guard, an interlock, a relief valve, an alarm with a trained response. So far the question was which measure is strongest; now it is whether each barrier really works, and how often it fails.\n\nJames Reason’s Swiss cheese model (1990) pictures barriers as slices of cheese with holes in them. An accident happens when the holes in several slices line up.',
+            'A bow-tie draws one risk on one page. In the middle sits the top event: the moment control is lost, such as “ram falls while someone is under it”. On the left are the threats that can cause it, each with its preventive barriers. On the right are the consequences, each with its recovery barriers that limit the harm.\n\nThe method spread through the oil and gas industry in the 1990s; many process plants now use it for their major risks.',
+          ],
+          why: [
+            'A single barrier always has holes: wear, slips, outages. Only when there are several, and their holes do not line up, can a hazard no longer get through.',
+            'One sheet with causes on the left and consequences on the right shows where you can prevent an event and where you can only limit the harm. The top event in the middle is the pivot.',
+          ],
+          simpler: [
+            'Think of a stack of curtains in front of a window. Each curtain has a little hole, but light only gets through if the holes sit right behind each other. The more curtains and the further the holes are apart, the darker the room stays.',
+            'Think of a canal lock. On the left the boats come sailing in and on the right they sail away. The lock gate in the middle is the moment everything turns on: before the gate you prevent problems, behind it you limit the damage.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'barrier',
+          title: 'What makes a real barrier',
+          teach: [
+            'Not every line on a bow-tie is a real barrier. A good barrier is specific to one threat, independent of the other barriers, testable, and has an owner. “Training” and “awareness” support barriers; they are rarely barriers on their own.\n\nAn escalation factor is a condition that makes a barrier fail: a bypassed interlock, a sensor out of calibration, a night shift with one person. It gets its own barriers, such as a register of bypasses with an end date.',
+          ],
+          why: ['A barrier that depends on another one or belongs to nobody fails unnoticed. Being independent, testable and having an owner is what makes a barrier dependable.'],
+          simpler: ['Think of a spare key under the flowerpot. If nobody has agreed to keep it up and try it out, you only find out at the locked door that it does not fit. A real barrier has such a person and can be tested.'],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'numbers',
+          title: 'Rough numbers and shared weakness',
+          teach: [
+            'Rough numbers help to compare. If a threat occurs about twice a year and two independent barriers each fail on about one demand in ten, the top event follows about 2 × 0.1 × 0.1 = 0.02 times a year: once in about 50 years. Process plants formalise this as LOPA, layer of protection analysis.\n\nThe catch is the word independent. Two barriers that share one sensor, one power supply or one tired operator fail together, and the result is far worse than the multiplication suggests.',
+          ],
+          why: ['Multiplying small failure chances gives a much smaller chance, but only if the barriers do not fail together. One shared part makes the sum too optimistic.'],
+          simpler: ['Think of a raincoat and an umbrella. Sometimes you forget the coat, sometimes the umbrella, but you rarely leave them at home together, so you rarely get wet. If they hang on the same hook behind the door, they stay hanging there together on the same day.'],
+          ask: ['r1'],
+        },
+        {
+          id: 'field',
+          title: 'The bowtie in practice',
+          teach: [
+            'In good plants you see bow-ties for the top risks and a barrier overview: which barriers are degraded today, and what covers for them.\n\nTypical failures: a bow-tie made once for the audit and never used again, ten barriers per line of which two can be tested, bypasses that stay for months. Experts argue about the numbers: failure rates are often guesses, so use them to compare options, not to prove safety.\n\nA sharp question: “Which barriers on this bow-tie are degraded right now?”',
+          ],
+          why: ['A bowtie made only for the audit is not kept up and so not believed. Only when somebody regularly asks which barriers are not in order now does the sheet stay in touch with the floor.'],
+          simpler: ['Think of a walking map that has not been updated for a long time. Paths have moved and a bridge is gone, but the map claims otherwise. A bowtie that is not kept up gives the same false comfort.'],
+          ask: ['r2'],
+        },
+        {
+          id: 'example',
+          title: 'Forklift and walkway',
+          example: {
+            kind: 'faded',
+            text: 'A forklift route at a parts manufacturer crosses a walkway that pickers cross about 200 times per shift. Top event: forklift and pedestrian in the same spot. Threats: a blind corner, a distracted driver, pedestrians taking a shortcut.\n\nPreventive barriers on the draft bow-tie: a mirror, a speed limit of 6 km/h, a training. Consequence: someone is hit. Recovery barriers: a blue warning light on the forklift, first aid. The safety advisor says: “Half of these are not barriers.”',
+            ask: 'Which items are real barriers, which are support at best, and what is the strongest barrier you could add?',
+            reveal: 'The speed limit only counts if it is enforced, for example by a speed limiter on the truck; then it also limits the harm, because lower speed means a softer hit. The mirror helps but depends on someone looking. The training supports barriers; it is not one. The warning light gives a warning before the hit, so it is a weak preventive measure, and first aid only acts after harm. The strongest addition is physical separation: a rail with a gated crossing, so truck and pedestrian can’t be in the same spot at the same time.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A forklift route at a parts manufacturer crosses a walkway that pickers cross about 200 times per shift. Top event: forklift and pedestrian in the same spot. Threats: a blind corner, a distracted driver, pedestrians taking a shortcut.\n\nPreventive barriers on the draft bow-tie: a mirror, a speed limit of 6 km/h, a training. Consequence: someone is hit. Recovery barriers: a blue warning light on the forklift, first aid. The safety advisor says: “Half of these are not barriers.”',
-        ask: 'Which items are real barriers, which are support at best, and what is the strongest barrier you could add?',
-        reveal: 'The speed limit only counts if it is enforced, for example by a speed limiter on the truck; then it also limits the harm, because lower speed means a softer hit. The mirror helps but depends on someone looking. The training supports barriers; it is not one. The warning light gives a warning before the hit, so it is a weak preventive measure, and first aid only acts after harm. The strongest addition is physical separation: a rail with a gated crossing, so truck and pedestrian can’t be in the same spot at the same time.',
-      },
       said: 'What safety engineers say: “Show me the barrier, who owns it and when it was last tested. Otherwise it’s a wish.”',
       recall: [
         {
@@ -182,12 +405,10 @@ export default {
           why: 'Threats and preventive barriers sit on the left of it, consequences and recovery barriers on the right.',
         },
         {
-          q: 'A threat occurs about 4 times a year. Two independent barriers stand between it and the top event, and each fails on about 1 demand in 20. On average, about how many years pass between top events?',
-          number: 100,
-          tolerance: 1,
-          unit: 'years',
-          hint: 'Multiply the yearly frequency by each barrier’s chance of failing, then take one divided by the result.',
-          why: '4 × 0.05 × 0.05 = 0.01 top events per year, so about once in 100 years, but only if the barriers really are independent.',
+          q: 'A cause occurs regularly and each barrier fails now and then. What does one extra, truly independent barrier do to the number of top events per year?',
+          options: ['The top event happens as often, but with less harm', 'The top event happens more often, since more can fail', 'The top event happens far less often, since the failure chances are multiplied', 'Nothing, as long as the first barrier works'],
+          answer: 'The top event happens far less often, since the failure chances are multiplied',
+          why: 'Only if the barriers are independent do you multiply their failure chances and get a much smaller chance. If they share a sensor, that sum does not hold.',
         },
         {
           q: 'Two “independent” barriers both rely on the same level sensor. What does that mean?',
@@ -201,24 +422,61 @@ export default {
           answer: 'An interlock bypassed with a wire for months',
           why: 'An escalation factor is a condition that makes a barrier fail. The other three are barriers that work.',
         },
+        {
+          q: 'On the bowtie for overfilling a tank, one barrier reads: “operator watches the level”. Which addition makes it a real barrier?',
+          options: ['A training on overfilling, repeated yearly', 'A second operator who may also read the level', 'A sign at the tank with the highest allowed level', 'A high-level switch that stops the pump, with an owner who tests it'],
+          answer: 'A high-level switch that stops the pump, with an owner who tests it',
+          why: 'A switch works regardless of the operator’s attention, can be tested and has an owner. Training, a sign and a second pair of eyes still lean on attention.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each part of a bowtie to its place or role.',
+          kind: 'match',
+          pairs: [
+            ['Threat', 'On the left, with preventive barriers'],
+            ['Top event', 'The middle: control is lost'],
+            ['Consequence', 'On the right, with recovery barriers'],
+            ['Escalation factor', 'A condition that makes a barrier fail'],
+          ],
+          why: 'Left of the top event you prevent, right of it you limit. An escalation factor does not sit on the line itself but undermines a barrier on it.',
+        },
+        {
+          q: 'What makes a line on a bowtie a real barrier rather than just a supporting measure?',
+          kind: 'all',
+          options: ['It is in the procedure', 'It belongs to one threat', 'The crew is trained on it', 'It stands apart from the other barriers', 'It can be tested', 'It has an owner'],
+          answers: ['It belongs to one threat', 'It stands apart from the other barriers', 'It can be tested', 'It has an owner'],
+          why: 'Specific, independent, testable and with an owner: that makes a barrier real. A procedure or training at most supports.',
+        },
       ],
       situation: {
         scene: 'At a food plant you are asked to speed up a filling line. The bow-tie for “ammonia leak from the cooling system” shows six barriers. The maintenance lead mentions that two are out of order: a gas detector waiting for a part, and a valve that has been “temporarily” open since spring.',
         ask: 'What do you raise, and with whom?',
         model: 'I’d raise it with the plant manager and the safety advisor today, not in my project report: two of six barriers are degraded, one of them for months. I’d ask what covers for them now, such as a portable detector or extra rounds, and when the part arrives. And I’d suggest a simple register of degraded barriers that the daily meeting reviews, so “temporary” gets an end date.',
-        rubric: [
-          'Escalates the degraded barriers promptly to the right people',
-          'Asks what covers for the missing barriers in the meantime',
-          'Proposes a routine that keeps degraded barriers visible',
-        ],
+        rubric: ['Escalates the degraded barriers promptly to the right people', 'Asks what covers for the missing barriers in the meantime', 'Proposes a routine that keeps degraded barriers visible'],
       },
       sayIt: 'Explain to a plant manager in 60 seconds what a bow-tie shows and why independent barriers matter.',
       terms: [
-        { term: 'Barrier', def: 'Anything that stops a hazard from turning into harm, or limits the harm; it should be specific, independent and testable.' },
-        { term: 'Bow-tie', def: 'A one-page picture of one risk: threats and preventive barriers on the left, the top event in the middle, consequences and recovery barriers on the right.' },
-        { term: 'Top event', def: 'The moment control over a hazard is lost, in the middle of a bow-tie.' },
-        { term: 'Swiss cheese model', def: 'Reason’s picture of barriers as slices with holes; an accident happens when the holes line up.' },
-        { term: 'Escalation factor', def: 'A condition that makes a barrier fail, such as a bypass, a sensor out of calibration or a missing person.' },
+        {
+          term: 'Barrier',
+          def: 'Anything that stops a hazard from turning into harm, or limits the harm; it should be specific, independent and testable.',
+        },
+        {
+          term: 'Bow-tie',
+          def: 'A one-page picture of one risk: threats and preventive barriers on the left, the top event in the middle, consequences and recovery barriers on the right.',
+        },
+        {
+          term: 'Top event',
+          def: 'The moment control over a hazard is lost, in the middle of a bow-tie.',
+        },
+        {
+          term: 'Swiss cheese model',
+          def: 'Reason’s picture of barriers as slices with holes; an accident happens when the holes line up.',
+        },
+        {
+          term: 'Escalation factor',
+          def: 'A condition that makes a barrier fail, such as a bypass, a sensor out of calibration or a missing person.',
+        },
       ],
     },
     {
@@ -233,19 +491,66 @@ export default {
           why: 'A drill, an audit or a 5S round may spot it afterwards. A change screen asks before the move whether layout, traffic or escape routes are affected.',
         },
       ],
-      teach: [
-        'Every improvement changes the risks. A new layout moves walkways, a faster changeover puts two people at a press at once, a smaller buffer means more forklift runs, and kanban racks can block an escape route. Lean projects create exactly the changes that an RI&E written two years ago did not foresee.\n\nArticle 5 of the Arbowet requires the RI&E to be brought up to date when changed work methods or working conditions give reason to. Management of change, MOC, makes that happen before the change, not after.',
-        'A typical routine: describe the change and why; screen it with a short checklist (does it touch energy, layout, traffic, chemicals, guards, staffing, software?); if yes, a risk review with operators, maintenance and the safety advisor; actions; approval; and a pre-startup review, a walk-through just before go-live to check the actions are done.\n\nISO 45001, the international standard for occupational health and safety management systems (2018), asks for a process to manage planned changes. For changes to control systems, see IT/OT on the shop floor.',
-        'Temporary changes are the dangerous ones. A bypass hose, a borrowed pump or a manual workaround “for two weeks” skips the review because it is not meant to last, and then it does.\n\nThe classic case is Flixborough, England, 1974. A temporary pipe was fitted to bypass a reactor taken out for repair, without proper design or review. It failed, the escaping cyclohexane exploded, and 28 people died. Give every temporary change an end date and an owner.',
-        'For a consultant this is practical. Put the change screen in your kaizen template, invite the safety advisor to the workshop that designs the new layout, and plan the pre-startup review into the go-live date.\n\nPeople changes count too. Fewer operators per line, a new shift pattern, or a supervisor role dropped in a leaner organisation can remove a barrier nobody wrote down, such as the experienced person who always checked the lockout.',
-        'Typical failures: the MOC form filled in after the change, screening questions answered “no” out of habit, and small changes that add up. Experts argue about the threshold: screen everything and people drown in paperwork; screen too little and the risky change slips through. Many sites use a one-page screen for every change and a full review only when the screen scores.\n\nA sharp question: “Which of our improvements this year went through MOC, and what did the review change?”',
+      parts: [
+        {
+          id: 'why',
+          title: 'Why every change counts',
+          teach: [
+            'Every improvement changes the risks. A new layout moves walkways, a faster changeover puts two people at a press at once, a smaller buffer means more forklift runs, and kanban racks can block an escape route. Lean projects create exactly the changes that an RI&E written two years ago did not foresee.\n\nArticle 5 of the Arbowet requires the RI&E to be brought up to date when changed work methods or working conditions give reason to. Management of change, MOC, makes that happen before the change, not after.',
+          ],
+          why: ['Every improvement shifts how people, vehicles and energy move through the plant. An RI&E from before the change describes a situation that no longer exists.'],
+          simpler: ['Think of a cupboard that is pushed to another spot in the house. Now it stands in front of the utility room door and nobody thought you need to pass there every day. Looking beforehand at what the move touches prevents that.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'routine',
+          title: 'The change routine',
+          teach: [
+            'A typical routine: describe the change and why; screen it with a short checklist (does it touch energy, layout, traffic, chemicals, guards, staffing, software?); if yes, a risk review with operators, maintenance and the safety advisor; actions; approval; and a pre-startup review, a walk-through just before go-live to check the actions are done.\n\nISO 45001, the international standard for occupational health and safety management systems (2018), asks for a process to manage planned changes. A change to a machine’s control software counts as a change too.',
+          ],
+          why: ['A short check beforehand costs little, and only changes that touch something get a full review. The start-up review proves that agreed actions are really done, not just written down.'],
+          simpler: ['Think of a new kitchen. Beforehand the fitter measures whether everything fits and you discuss the connections. Just before hand-over you walk past taps and cupboards together to see that everything was done as agreed.'],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'temporary',
+          title: 'Temporary changes',
+          teach: [
+            'Temporary changes are the dangerous ones. A bypass hose, a borrowed pump or a manual workaround “for two weeks” skips the review because it is not meant to last, and then it does.\n\nThe classic case is Flixborough, England, 1974. A temporary pipe was fitted to bypass a reactor taken out for repair, without proper design or review. It failed, the escaping cyclohexane exploded, and 28 people died. Give every temporary change an end date and an owner.',
+          ],
+          why: ['A temporary fix feels like nothing, so nobody reviews it. As long as the fix works there is no reason to clear it away, and so temporary becomes permanent.'],
+          simpler: ['Think of a piece of garden hose with a clamp as an emergency repair. It was meant for a weekend, but it no longer leaks, so it stays for years, until the clamp gives way.'],
+          ask: ['r1'],
+        },
+        {
+          id: 'people',
+          title: 'People and pitfalls',
+          teach: [
+            'For a consultant this is practical. Put the change screen in your kaizen template, invite the safety advisor to the workshop that designs the new layout, and plan the pre-startup review into the go-live date.\n\nPeople changes count too. Fewer operators per line, a new shift pattern, or a supervisor role dropped in a leaner organisation can remove a barrier nobody wrote down, such as the experienced person who always checked the lockout.',
+            'Typical failures: the MOC form filled in after the change, screening questions answered “no” out of habit, and small changes that add up. Experts argue about the threshold: screen everything and people drown in paperwork; screen too little and the risky change slips through. Many sites use a one-page screen for every change and a full review only when the screen scores.\n\nA sharp question: “Which of our improvements this year went through MOC, and what did the review change?”',
+          ],
+          why: [
+            'A lot of safety sits in people who are never written down as a measure. Remove such a person or shift a task, and the protection disappears without any drawing changing.',
+            'A form filled in after the change checks nothing, because the work is already done. A short check for everything and a full review only where needed keeps the burden bearable and attention sharp.',
+          ],
+          simpler: [
+            'Think of the doorman of an office who always notices when somebody comes in without a pass. It is in no handbook. If the doorman goes in a reorganisation, nobody watches the door any more.',
+            'Think of a building drawing that is only made after the bricklaying. Then the paper matches the wall, but the mistakes are already built in. A change review afterwards does the same.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'example',
+          title: 'Moving two presses',
+          example: {
+            kind: 'faded',
+            text: 'A kaizen team at a parts manufacturer moves two presses closer together to cut walking: 40 metres less per cycle. The change screen asks about energy, layout, traffic, chemicals, guards, staffing and software. The team marks layout and traffic “yes”.',
+            ask: 'Which risks should the review look at, and what should the pre-startup review check before the presses run again?',
+            reveal: 'Layout: is there still room to open the guards fully and to work on the presses under lockout, are the isolation points still reachable and labelled, is the escape route still clear and wide enough? Traffic: can the forklift that brings coils still turn without crossing the operator’s path? The pre-startup review walks the cell with an operator, maintenance and the safety advisor, tests the interlocks and emergency stops, checks the updated lockout sheets, and only then signs off go-live. The RI&E gets a note that the cell changed.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A kaizen team at a parts manufacturer moves two presses closer together to cut walking: 40 metres less per cycle. The change screen asks about energy, layout, traffic, chemicals, guards, staffing and software. The team marks layout and traffic “yes”.',
-        ask: 'Which risks should the review look at, and what should the pre-startup review check before the presses run again?',
-        reveal: 'Layout: is there still room to open the guards fully and to work on the presses under lockout, are the isolation points still reachable and labelled, is the escape route still clear and wide enough? Traffic: can the forklift that brings coils still turn without crossing the operator’s path? The pre-startup review walks the cell with an operator, maintenance and the safety advisor, tests the interlocks and emergency stops, checks the updated lockout sheets, and only then signs off go-live. The RI&E gets a note that the cell changed.',
-      },
       said: 'What engineers say: “Before we move anything: has this been through MOC, and when is the pre-startup walk?”',
       recall: [
         {
@@ -272,23 +577,52 @@ export default {
           answer: 'Dropping the supervisor who checked lockouts',
           why: 'People often act as barriers without it being on paper. Staffing changes belong in the change screen.',
         },
+        {
+          q: 'A team leader wants to connect a rented pump for a trial with a temporary hose, “just two weeks”. What do you ask for?',
+          options: ['Nothing: after two weeks it is gone anyway', 'A new label on the rented pump', 'Whether the hose is CE-marked', 'A short check beforehand, an end date and an owner for the hose'],
+          answer: 'A short check beforehand, an end date and an owner for the hose',
+          why: 'Temporary changes skip the review and often stay. A check beforehand, an end date and an owner keep “temporary” honest.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the change management routine in the right order.',
+          kind: 'order',
+          items: ['Describe the change and why', 'Screen with a short checklist', 'Risk discussion with operators, maintenance and safety officer', 'Approval', 'Start-up review just before going live'],
+          why: 'Describing and screening come before the discussion, approval only once the actions are known, and the start-up review proves just before the start that they are done.',
+        },
+        {
+          q: 'Which of these changes in a plant should go through a change screening beforehand?',
+          kind: 'all',
+          options: ['Replacing a lamp with the same lamp', 'Fewer operators per line', 'A new layout with shorter walking routes', 'A new name sign on the production line', 'A new shift pattern'],
+          answers: ['Fewer operators per line', 'A new layout with shorter walking routes', 'A new shift pattern'],
+          why: 'Layout, staffing and shift patterns can change risks and invisible barriers. Replacing a lamp with the same one changes nothing about the risk.',
+        },
       ],
       situation: {
         scene: 'At a grid operator you lead a project to cut the travel time of repair crews by letting one technician, instead of two, do routine switching in distribution substations. The business case looks good: 18% more jobs per day.',
         ask: 'What do you do before this goes to the board?',
         model: 'I’d put it through MOC first, with the IV, the safety advisor and the crews. The second person on a switching job is often a barrier: they check the switching programme, can call for help and can act after an arc flash. The review may show which jobs one person can do safely and which not, and what has to change, such as remote switching or a check by phone. The 18% only counts for the jobs that pass.',
-        rubric: [
-          'Puts the staffing change through MOC with the right roles',
-          'Recognises the second person as a possible barrier',
-          'Limits the business case to what passes the review',
-        ],
+        rubric: ['Puts the staffing change through MOC with the right roles', 'Recognises the second person as a possible barrier', 'Limits the business case to what passes the review'],
       },
       sayIt: 'Explain to a kaizen team in 60 seconds why every improvement needs a short management of change screen.',
       terms: [
-        { term: 'Management of change', def: 'MOC: the fixed way to request, assess, carry out and record a change.' },
-        { term: 'Pre-startup review', def: 'A walk-through just before a change goes live, to check that the actions from the risk review are done.' },
-        { term: 'Temporary change', def: 'A change meant to last a short time, such as a bypass or a workaround; it needs an end date, an owner and the same review.' },
-        { term: 'ISO 45001', def: 'The international standard (2018) for occupational health and safety management systems; certification is voluntary.' },
+        {
+          term: 'Management of change',
+          def: 'MOC: the fixed way to request, assess, carry out and record a change.',
+        },
+        {
+          term: 'Pre-startup review',
+          def: 'A walk-through just before a change goes live, to check that the actions from the risk review are done.',
+        },
+        {
+          term: 'Temporary change',
+          def: 'A change meant to last a short time, such as a bypass or a workaround; it needs an end date, an owner and the same review.',
+        },
+        {
+          term: 'ISO 45001',
+          def: 'The international standard (2018) for occupational health and safety management systems; certification is voluntary.',
+        },
       ],
     },
     {

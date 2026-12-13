@@ -3625,6 +3625,34 @@
       "workaround",
       "phaseout",
       "experts"
+    ],
+    "eng.safety.risk": [
+      "hazard",
+      "strategy",
+      "ranking",
+      "floor",
+      "example"
+    ],
+    "eng.safety.lmra": [
+      "what",
+      "questions",
+      "stop",
+      "ritual",
+      "example"
+    ],
+    "eng.safety.bowtie": [
+      "bowtie",
+      "barrier",
+      "numbers",
+      "field",
+      "example"
+    ],
+    "eng.safety.change": [
+      "why",
+      "routine",
+      "temporary",
+      "people",
+      "example"
     ]
   }
 }
