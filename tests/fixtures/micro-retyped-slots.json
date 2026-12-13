@@ -81,6 +81,8 @@
     "eng.maintenance.tpm#r0": "12.5-hour sum ((9 - 4) x 2.5, downtime saved when breakdowns fall), now: how to estimate the downtime saved (fewer breakdowns times the average hours per breakdown)",
     "eng.maintenance.cmms#r0": "960-hour backlog / 240 = 4 weeks, now: what a backlog of under two weeks of crew time may show (the crew may not be finding the work)",
     "eng.maintenance.metrics#r1": "50 / (50 + 2.5) = 95.2% sum, now: why the availability inside OEE is usually lower than MTBF / (MTBF + MTTR)",
-    "eng.reliability.rcm#r3": "4.8 months test-interval sum (2 x 10 years x 0.02 x 12), now: what accepting double the unavailability does to the test interval (it doubles, as the interval is proportional to it)"
+    "eng.reliability.rcm#r3": "4.8 months test-interval sum (2 x 10 years x 0.02 x 12), now: what accepting double the unavailability does to the test interval (it doubles, as the interval is proportional to it)",
+    "eng.reliability.spares#r0": "8,000 euro expected shortage cost sum (800 hours x 500 euro x 2%), now: how the expected shortage cost per year is found (the chance of failure per year times the downtime cost during the lead time)",
+    "eng.reliability.lcc#r0": "46,300 euro present value sum (100,000 / 1.08 to the power 10), now: what discounting at 8% does to a cost ten years away (it is worth less than half today)"
   }
 }

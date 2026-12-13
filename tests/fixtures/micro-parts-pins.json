@@ -4061,6 +4061,38 @@
       "grid",
       "traps",
       "case"
+    ],
+    "eng.reliability.mtbf": [
+      "reliab",
+      "rate",
+      "notlife",
+      "const",
+      "traps",
+      "case"
+    ],
+    "eng.reliability.availability": [
+      "split",
+      "wait",
+      "lever",
+      "cost",
+      "report",
+      "case"
+    ],
+    "eng.reliability.spares": [
+      "groups",
+      "basis",
+      "lead",
+      "shelf",
+      "dead",
+      "case"
+    ],
+    "eng.reliability.lcc": [
+      "total",
+      "discount",
+      "annual",
+      "replace",
+      "downtime",
+      "case"
     ]
   }
 }

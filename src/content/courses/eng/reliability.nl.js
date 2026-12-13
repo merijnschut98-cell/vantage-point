@@ -257,7 +257,7 @@ export default {
           title: 'Vroeg, willekeurig of slijtage',
           teach: [
             'Bèta onder 1: vroege uitval, ook wel kindersterfte (infant mortality). De faalkans daalt met de leeftijd. Oorzaken: montagefouten, slechte inbedrijfname (de eerste opstart en controles), productiefouten en schade door onderhoud zelf. Oplossing: beter monteren, uitlijnen (assen in één lijn), smeren en opstarten; vervangen op een vast interval maakt het erger.\n\nBèta rond 1: willekeurige uitval. Een oud onderdeel valt net zo snel uit als een nieuw, dus een vast interval levert niets op. Opties: conditiebewaking (trillingen of olie volgen om uitval aan te zien komen), herontwerp, of doordraaien tot storing.',
-            'Bèta boven 1: slijtage. Storingen clusteren rond een leeftijd, dus gepland vervangen kan werken, maar alleen als het cluster smal is. Slijtage en vermoeiing (scheurtjes door herhaalde belasting) geven vaak een bèta van ongeveer 2 tot 4 (een vuistregel uit de praktijk; vermoeiing van kogellagers zit vaak dichter bij 1,5).\n\nDe klassieke luchtvaartstudie van Nowlan en Heap (United Airlines-data, 1978) vond bij zo’n 11% van de onderdelen een duidelijk verband met leeftijd. Neem dat getal niet over voor jouw fabriek; neem de les mee: slijtage is zeldzamer dan mensen denken.',
+            'Bèta boven 1: slijtage. Storingen clusteren rond een leeftijd, dus gepland vervangen kan werken, maar alleen als het cluster smal is. Slijtage en vermoeiing (scheurtjes door herhaalde belasting) geven vaak een bèta van ongeveer 2 tot 4 (een vuistregel uit de praktijk; vermoeiing van kogellagers zit vaak dichter bij 1,5).\n\nDe klassieke luchtvaartstudie van Nowlan en Heap (United Airlines-data, 1978) vond dat maar bij zo’n 6% van de onderdelen uitgesproken slijtage optrad. Neem dat getal niet over voor jouw fabriek; neem de les mee: slijtage is zeldzamer dan mensen denken.',
           ],
           why: [
             'Bij vroege uitval zit de fout in montage of opstart, en wie alles vervangt, zet elk onderdeel opnieuw in die risicovolle fase. Bij willekeurige uitval verandert leeftijd niets aan de kans, dus een vast interval helpt niet.',
@@ -2496,26 +2496,114 @@ export default {
           why: 'De MTBF komt uit de willekeurige storingen in het huidige park. Slijtage na 40 tot 60 jaar zit helemaal niet in die getallen.',
         },
       ],
-      teach: [
-        'Betrouwbaarheid (reliability) als getal is de kans dat een asset na een bepaalde tijd onder vastgelegde omstandigheden nog werkt, geschreven als R(t). R(1 jaar) = 0,95 betekent dat 95 van de 100 units naar verwachting een jaar zonder storing draaien.\n\nDe module Onderhoud berekent MTBF en MTTR uit de storingslijst van een machine. Deze les kijkt wat die getallen betekenen voor een heel park, en wat ze niet betekenen.',
-        'Uit parkdata haal je een faalkans (failure rate): storingen gedeeld door de tijd die alle units samen draaiden. 2.000 transformatoren gedurende één jaar zijn 2.000 unitjaren (unit-years); 10 storingen geven 10 ÷ 2.000 = 0,005 per unitjaar, 0,5% per jaar.\n\nDe MTBF (mean time between failures, gemiddelde tijd tussen storingen) is één gedeeld door die faalkans: 200 jaar. Voor onderdelen die je weggooit in plaats van repareert, zoals een lager of een zekering, zeggen engineers MTTF, mean time to failure.',
-        'MTBF is geen levensduur. De 200 jaar beschrijft de willekeurige storingen van het huidige park, vooral jonge en middelbare units; slijtage na 40 tot 60 jaar zit er niet in.\n\nHetzelfde geldt voor een datasheet: een harde schijf met “1,2 miljoen uur MTBF” draait geen 137 jaar. Het betekent dat binnen zijn ontwerplevensduur ruwweg 8.760 ÷ 1.200.000 = 0,73% van de schijven per draaijaar uitvalt.',
-        'Is uitval willekeurig, dan heb je een constante faalkans (constant failure rate, Weibull-bèta rond 1), en R(t) = e^(−t ÷ MTBF). Op t = MTBF is R = e^(−1) = 36,8%: maar ongeveer een derde van de units haalt de MTBF.\n\nVoor korte tijden is R ≈ 1 − t ÷ MTBF. Een pomp met een MTBF van 5 jaar heeft zo’n 82% kans op een jaar zonder storing: e^(−0,2) = 0,819. Bij een constante faalkans tellen de faalkansen van onderdelen in serie gewoon op.',
-        'Valkuilen: een MTBF uit drie storingen, wat nauwelijks meer is dan een gok; kalenderuren en draaiuren door elkaar; en MTBF’s middelen in plaats van faalkansen optellen.\n\nDe scherpe vraag bij elke MTBF: “In welke uren, uit hoeveel storingen, en over welke leeftijden?” Een getal van een leverancier uit een handboekvoorspelling kan ver afliggen van wat jouw site ziet.',
+      parts: [
+        {
+          id: 'reliab',
+          title: 'Betrouwbaarheid als getal',
+          teach: [
+            'Betrouwbaarheid (reliability) als getal is de kans dat een asset na een bepaalde tijd onder vastgelegde omstandigheden nog werkt, geschreven als R(t). R(1 jaar) = 0,95 betekent dat 95 van de 100 units naar verwachting een jaar zonder storing draaien.\n\nBij één machine volg je de MTBF en de MTTR (mean time to repair, gemiddelde reparatietijd) uit de storingslijst. Hier gaat het om wat die getallen voor een heel park betekenen, en wat niet.',
+          ],
+          why: [
+            'Een kans per unit laat zich omrekenen naar een aantal units in een park. Zo wordt een getal over de tijd een verwachting voor het hele park.',
+          ],
+          simpler: [
+            'Van een doos batterijen werken er na een jaar in de la nog de meeste. Dat deel is de kans dat een batterij na een jaar nog werkt, en daarmee kun je voorspellen hoeveel er in een grote doos nog goed zijn.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'rate',
+          title: 'Faalkans en MTBF',
+          teach: [
+            'Uit parkdata haal je een faalkans (failure rate): storingen gedeeld door de tijd die alle units samen draaiden. 2.000 transformatoren gedurende één jaar zijn 2.000 unitjaren (unit-years); 10 storingen geven 0,005 per unitjaar, 0,5% per jaar.\n\nDe MTBF (mean time between failures, gemiddelde tijd tussen storingen) is één gedeeld door die faalkans: 200 jaar. Voor onderdelen die je weggooit in plaats van repareert, zoals een lager of een zekering, zeggen engineers MTTF, mean time to failure.',
+          ],
+          why: [
+            'Een park draait veel meer uren dan één unit, dus je telt de uren van alle units op. Eén gedeeld door de faalkans geeft de gemiddelde tijd tussen storingen.',
+          ],
+          simpler: [
+            'Tel in een stad alle uren die alle stoplichten samen brandden en deel het aantal uitvallers daardoor. Dan weet je hoe vaak per uur een stoplicht uitvalt, en dat getal omdraaien geeft de gemiddelde tijd tussen uitval.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'notlife',
+          title: 'MTBF is geen levensduur',
+          teach: [
+            'MTBF is geen levensduur. De 200 jaar beschrijft de willekeurige storingen van het huidige park, vooral jonge en middelbare units; slijtage na 40 tot 60 jaar zit er niet in.\n\nHetzelfde geldt voor een datasheet: een harde schijf met “1,2 miljoen uur MTBF” draait geen 137 jaar. Het betekent dat binnen zijn ontwerplevensduur ruwweg 0,7% van de schijven per draaijaar uitvalt.',
+          ],
+          why: [
+            'De MTBF komt uit hoe vaak het park nu uitvalt en zegt niets over wanneer een enkele unit versleten is. Slijtage komt pas later en zit er nog niet in.',
+          ],
+          simpler: [
+            'Dat er in een groot bos gemiddeld elke week wel ergens een tak afbreekt, zegt niets over hoe lang een tak blijft zitten. Het zegt hoe vaak het in het hele bos gebeurt.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'const',
+          title: 'Constante faalkans',
+          teach: [
+            'Is uitval willekeurig, dan heb je een constante faalkans (constant failure rate, Weibull-bèta rond 1), en R(t) = e^(−t ÷ MTBF). Op t = MTBF is R ongeveer 37%: maar ongeveer een derde van de units haalt de MTBF.\n\nVoor korte tijden is R ongeveer 1 − t ÷ MTBF. Een pomp met een MTBF van 5 jaar heeft zo’n 82% kans op een jaar zonder storing. Bij een constante faalkans tellen de faalkansen van onderdelen in serie gewoon op.',
+          ],
+          why: ['Bij willekeurige uitval is elk moment even riskant, dus vallen er ook vroeg al units uit. Daardoor haalt maar een minderheid de MTBF.'],
+          simpler: [
+            'Gooi je een dobbelsteen tot een bepaald getal komt, dan is het gemiddeld aantal worpen een eerlijke verwachting. Toch is ruim een derde van de spelers op dat moment nog niet klaar.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'traps',
+          title: 'Valkuilen',
+          teach: [
+            'Valkuilen: een MTBF uit drie storingen, wat nauwelijks meer is dan een gok; kalenderuren en draaiuren door elkaar; en MTBF’s middelen in plaats van faalkansen optellen.\n\nDe scherpe vraag bij elke MTBF: “In welke uren, uit hoeveel storingen, en over welke leeftijden?” Een getal van een leverancier uit een handboekvoorspelling kan ver afliggen van wat jouw site ziet.',
+          ],
+          why: [
+            'Een getal is zo goed als de uren en storingen erachter. Met weinig storingen of verkeerde uren zegt het gemiddelde weinig over het park.',
+          ],
+          simpler: [
+            'Een attractie in een pretpark is alleen in het seizoen open. Meet je storingen per kalenderuur in plaats van per draaiuur, dan lijkt de attractie betrouwbaarder dan ze is. En een paar ritten zeggen weinig.',
+          ],
+          ask: ['r4', 'c1'],
+        },
+        {
+          id: 'case',
+          title: 'De transportbandaandrijvingen',
+          example: {
+            kind: 'worked',
+            text: 'Een distributiecentrum heeft 120 identieke transportbandaandrijvingen, die elk 6.000 uur per jaar draaien. In twee jaar vielen er 18 aandrijvingen uit.\n\nDat zijn 1.440.000 unituren en dus een faalkans van zo’n 0,0000125 per uur. De MTBF is 80.000 draaiuren, zo’n 13 jaar draaien.\n\nVerwachte storingen per jaar in het hele park: 9. De kans dat één aandrijving een jaar zonder storing draait, bij willekeurige uitval: ongeveer 93%.\n\nHet magazijn rekent dus op zo’n negen aandrijvingsstoringen per jaar, niet op “MTBF 13 jaar, dus er gaat niets stuk”.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een distributiecentrum heeft 120 identieke transportbandaandrijvingen, die elk 6.000 uur per jaar draaien. In twee jaar vielen er 18 aandrijvingen uit.\n\nUnituren: 120 × 2 × 6.000 = 1.440.000. Faalkans: 18 ÷ 1.440.000 = 0,0000125 per uur. MTBF = 1 ÷ 0,0000125 = 80.000 draaiuren, zo’n 13 jaar draaien.\n\nVerwachte storingen per jaar in het hele park: 120 × 6.000 ÷ 80.000 = 9. Kans dat één aandrijving een jaar zonder storing draait, bij willekeurige uitval: e^(−6.000 ÷ 80.000) = e^(−0,075) = 92,8%.\n\nHet magazijn rekent dus op zo’n negen aandrijvingsstoringen per jaar, niet op “MTBF 13 jaar, dus er gaat niets stuk”.',
-      },
       said: 'Wat engineers zeggen: “MTBF tweehonderd jaar? Prima, voor het park. Vertel me hoeveel er komende winter uitvallen.”',
       recall: [
         {
-          q: 'Een site heeft 500 identieke afsluiters. In één jaar vielen er 4 uit. Wat is de faalkans, in % per jaar?',
-          number: 0.8,
-          tolerance: 0.05,
-          unit: '% per jaar',
-          hint: 'Deel de storingen door de unitjaren en vermenigvuldig met 100.',
-          why: '4 ÷ 500 unitjaren = 0,008 per jaar, dus 0,8% per jaar (MTBF 125 jaar).',
+          q: 'Wat betekent R(1 jaar) = 0,95 voor een park van 200 identieke units?',
+          options: [
+            'Naar verwachting vallen er 95 units uit',
+            'Naar verwachting draaien ongeveer 190 units het jaar zonder storing',
+            'Een unit gaat gemiddeld 0,95 jaar mee',
+            'Na een jaar is 5% van de storingen opgelost',
+          ],
+          answer: 'Naar verwachting draaien ongeveer 190 units het jaar zonder storing',
+          why: 'R is de kans dat een unit na een jaar nog werkt. Van 200 units is 95% ongeveer 190.',
+        },
+        {
+          q: 'Een site heeft 500 identieke afsluiters. In één jaar vielen er 4 uit. Wat is de faalkans?',
+          options: ['0,8% per jaar', '8% per jaar', '0,08% per jaar', '125% per jaar'],
+          answer: '0,8% per jaar',
+          why: 'De faalkans is storingen gedeeld door unitjaren: 4 ÷ 500 = 0,008 per jaar, dus 0,8% per jaar. De MTBF is 125 jaar.',
+        },
+        {
+          q: 'Een fabrikant noemt een MTBF van 100 jaar voor een kabelsoort. Wat zegt dat getal?',
+          options: [
+            'Een kabel gaat ongeveer 100 jaar mee',
+            'De helft van de kabels is na 100 jaar uitgevallen',
+            'Na 100 jaar is een kabel afgeschreven',
+            'In het park valt per jaar ongeveer één op de 100 kabels uit',
+          ],
+          answer: 'In het park valt per jaar ongeveer één op de 100 kabels uit',
+          why: 'De MTBF volgt uit de storingen van het park en zegt niets over slijtage. Eén gedeeld door 100 jaar is een faalkans van 1% per jaar.',
         },
         {
           q: 'Een motor valt willekeurig uit met een MTBF van 10 jaar. Welke uitspraak over één jaar draaien klopt het best?',
@@ -2526,19 +2614,43 @@ export default {
             'Ongeveer 99 op 100 draaien het jaar zonder storing, want 10 jaar is lang',
           ],
           answer: 'Ongeveer 9 op 10 motoren draaien het jaar zonder storing',
-          why: 'Voor een korte tijd is R ≈ 1 − t ÷ MTBF = 1 − 1 ÷ 10, dus ongeveer 90% draait het jaar zonder storing. MTBF is geen mediane levensduur: bij t = MTBF draait nog maar ongeveer 37%.',
-        },
-        {
-          q: 'De uitval is willekeurig (constante faalkans). Welk deel van de units draait nog op een leeftijd gelijk aan de MTBF?',
-          options: ['Ongeveer 37%', 'Ongeveer 50%', 'Ongeveer 63%', 'Ongeveer 90%'],
-          answer: 'Ongeveer 37%',
-          why: 'R(MTBF) = e^(−1) = 0,368. De 63% is het deel dat dan is uitgevallen.',
+          why: 'Voor een korte tijd is R ongeveer 1 − t ÷ MTBF = 1 − 1 ÷ 10, dus ongeveer 90% draait het jaar zonder storing. MTBF is geen mediane levensduur: bij t = MTBF draait nog maar ongeveer 37%.',
         },
         {
           q: 'Twee onderdelen in serie vallen willekeurig uit, met 0,02 en 0,03 storingen per jaar. Wat is de faalkans van het paar?',
-          options: ['0,025 storingen per jaar', '0,0006 storingen per jaar', '0,05 storingen per jaar', '0,03 storingen per jaar'],
+          options: ['0,05 storingen per jaar', '0,025 storingen per jaar', '0,0006 storingen per jaar', '0,03 storingen per jaar'],
           answer: '0,05 storingen per jaar',
           why: 'In serie stopt elke storing het paar, dus constante faalkansen tellen op: 0,02 + 0,03 = 0,05 per jaar, een MTBF van 20 jaar.',
+        },
+        {
+          q: 'De uitval is willekeurig (constante faalkans). Welk deel van de units draait nog op een leeftijd gelijk aan de MTBF?',
+          options: ['Ongeveer 63%', 'Ongeveer 90%', 'Ongeveer 37%', 'Ongeveer 50%'],
+          answer: 'Ongeveer 37%',
+          why: 'R(MTBF) = e^(−1) = 0,368. De 63% is het deel dat dan is uitgevallen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen om uit parkdata een MTBF te krijgen in volgorde.',
+          kind: 'order',
+          items: ['De unitjaren van het park optellen', 'De storingen delen door de unitjaren', 'Eén delen door die faalkans'],
+          why: 'Eerst de gedeelde draaitijd, dan de faalkans, en de MTBF is het omgekeerde daarvan.',
+        },
+        {
+          q: 'Welke van deze zijn valkuilen bij een MTBF? Selecteer alles wat past.',
+          kind: 'all',
+          options: [
+            'Een getal uit een lange reeks storingen gebruiken',
+            'Een MTBF uit drie storingen gebruiken',
+            'Kalenderuren en draaiuren door elkaar halen',
+            'MTBF’s middelen in plaats van faalkansen optellen',
+          ],
+          answers: [
+            'Een MTBF uit drie storingen gebruiken',
+            'Kalenderuren en draaiuren door elkaar halen',
+            'MTBF’s middelen in plaats van faalkansen optellen',
+          ],
+          why: 'Weinig storingen, verkeerde uren en middelen van MTBF’s geven een getal dat niets betekent. Een lange reeks storingen is juist de goede basis.',
         },
       ],
       situation: {
@@ -2592,54 +2704,152 @@ export default {
           why: 'Twintig van de 24 verloren uren per storing zijn wachten. Dat wachten terugbrengen tot een paar uur scheelt veel meer dan een uur van de reparatie of 10% meer tijd tussen storingen.',
         },
       ],
-      teach: [
-        'Beschikbaarheid is MTBF ÷ (MTBF + MTTR): het deel van de tijd dat de asset kan draaien. De module Onderhoud berekent hem uit de storingslijst.\n\nHandboeken splitsen hem in tweeën. Inherente beschikbaarheid (inherent availability) telt alleen de actieve reparatietijd (active repair time), het echte sleutelwerk: wat het ontwerp en de vaardigheid van de monteurs toelaten. Operationele beschikbaarheid (operational availability) telt de hele stop, van storing tot weer draaien, en dat is wat een MTTR uit de storingslijst je geeft.',
-        'Het verschil is het wachten: de storing opmerken, een monteur vinden, een werkvergunning krijgen, en de logistieke wachttijd (logistic delay) op onderdelen. Voorbeeld: MTBF 2.000 uur, actieve reparatie 4 uur: inherente beschikbaarheid 2.000 ÷ 2.004 = 99,80%.\n\nTel 20 uur wachten op en de hele stop is 24 uur: operationele beschikbaarheid 2.000 ÷ 2.024 = 98,81%. Bij 8.000 draaiuren per jaar zijn dat 4 storingen: 96 uur verloren in plaats van 16.',
-        'In veel fabrieken is wachten het grootste deel van de stilstand, niet de reparatie. Daarmee zijn reservedelen en reactietijd net zo goed betrouwbaarheidshefbomen als de MTBF: een deel op de plank naast de lijn, een kit klaar voor de klus, een monteur met consignatiedienst (oproepbaar, on call) voor de bottleneck.\n\nDe volgende lessen in dit onderwerp werken uit welke reservedelen je op voorraad houdt en hoe je repareren en vervangen over de levensduur vergelijkt.',
-        'Stilstandkosten per jaar = storingen per jaar × uren stil per storing × kosten per uur. De kosten per uur zijn alleen gemiste marge waar de productie echt verloren gaat, op een bottleneck of een uitverkochte lijn; elders zijn het vooral overuren om in te halen.\n\nVoorbeeld: 4 storingen × 24 uur × €1.200 = €115.200 per jaar. Breng het wachten terug naar 4 uur en de stop wordt 8 uur: €38.400, een besparing van €76.800 per jaar.',
-        'Beschikbaarheid alleen kan misleiden. 99% klinkt hoog, maar bij een asset die het hele jaar draait is dat 87,6 uur stil. Dezelfde 99% uit één lange stop of vijftig korte doet anders pijn: korte, vaak voorkomende stops verstoren kwaliteit en opstarten.\n\nNetbeheerders splitsen uitvalminuten net zo: in 2025 zat een Nederlandse klant door onvoorziene onderbrekingen zo’n 23 minuten zonder stroom, uit zo’n 0,32 onderbrekingen van elk zo’n 74 minuten (Netbeheer Nederland); gepland werk kwam daar zo’n 27 minuten bij. Meld altijd hoe vaak en hoe lang, niet alleen het percentage.',
+      parts: [
+        {
+          id: 'split',
+          title: 'Twee soorten beschikbaarheid',
+          teach: [
+            'Beschikbaarheid is MTBF ÷ (MTBF + MTTR): het deel van de tijd dat de asset kan draaien.\n\nHandboeken splitsen hem in tweeën. Inherente beschikbaarheid (inherent availability) telt alleen de actieve reparatietijd (active repair time), het echte sleutelwerk: wat het ontwerp en de vaardigheid van de monteurs toelaten. Operationele beschikbaarheid (operational availability) telt de hele stop, van storing tot weer draaien, en dat is wat een MTTR uit de storingslijst je geeft.',
+          ],
+          why: ['Wie alleen het sleutelwerk telt, ziet wat het ontwerp toelaat. Wie de hele stop telt, ziet wat de fabriek echt beleeft.'],
+          simpler: [
+            'Een bezoek aan de tandarts duurt zelf kort. Maar de afwezigheid van je werk telt ook het wachten, de formulieren en het zoeken naar een vrije stoel. Alleen de behandeling is inherent; de hele afwezigheid is operationeel.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'wait',
+          title: 'Waar de tijd blijft',
+          teach: [
+            'Het verschil is het wachten: de storing opmerken, een monteur vinden, een werkvergunning krijgen, en de logistieke wachttijd (logistic delay) op onderdelen. Voorbeeld: bij een MTBF van 2.000 uur en 4 uur actieve reparatie is de inherente beschikbaarheid 99,80%.\n\nTel je 20 uur wachten op, dan is de hele stop 24 uur en daalt de operationele beschikbaarheid naar 98,81%. Bij 8.000 draaiuren per jaar zijn dat 4 storingen: 96 uur verloren in plaats van 16.',
+          ],
+          why: [
+            'Wachten telt even zwaar als repareren, want de machine staat in beide gevallen stil. Bij veel wachten per storing loopt de verloren tijd snel op.',
+          ],
+          simpler: [
+            'Zelf invullen van een paspoortaanvraag kost weinig tijd, maar op een afspraak, op de pasfoto en op de bezorging wachten kost dagen. Het wachten is het grootste deel van de tijd tot je het document hebt.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'lever',
+          title: 'Reservedelen en reactietijd',
+          teach: [
+            'In veel fabrieken is wachten het grootste deel van de stilstand, niet de reparatie. Daarmee zijn reservedelen en reactietijd net zo goed betrouwbaarheidshefbomen als de MTBF: een deel op de plank naast de lijn, een kit klaar voor de klus, een monteur met consignatiedienst (oproepbaar, on call) voor de bottleneck.\n\nHoeveel van zo’n deel je op voorraad houdt, is een eigen afweging tussen kosten en risico.',
+          ],
+          why: [
+            'Stilstand per storing hangt af van de reparatie én van het wachten. Wie het wachten verkort, wint evenveel tijd als wie de storing zelf zeldzamer maakt.',
+          ],
+          simpler: [
+            'Wie een reservesleutel in een sleutelkastje bij de poort heeft, staat veel korter buiten dan wie een slotenmaker moet laten komen. Dichtbij en klaar scheelt meer dan sneller sleutelen.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'cost',
+          title: 'Wat stilstand kost',
+          teach: [
+            'Stilstandkosten per jaar = storingen per jaar × uren stil per storing × kosten per uur. De kosten per uur zijn alleen gemiste marge waar de productie echt verloren gaat, op een bottleneck of een uitverkochte lijn; elders zijn het vooral overuren om in te halen.\n\nBij 4 storingen van 24 uur en €1.200 per uur is dat €115.200 per jaar. Brengt het wachten de stop terug naar 8 uur, dan is het nog €38.400: een besparing van €76.800 per jaar.',
+          ],
+          why: ['Stilstand kost alleen echt geld als de productie niet meer is in te halen. Waar dat wel kan, zitten de kosten in het inhalen.'],
+          simpler: [
+            'Een kapper die een uur dicht is, mist alleen de klanten die niet terugkomen. Een klant die de volgende dag komt, wordt gewoon later geholpen en kost hooguit extra moeite.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'report',
+          title: 'Percentage en patroon',
+          teach: [
+            'Beschikbaarheid alleen kan misleiden. 99% klinkt hoog, maar bij een asset die het hele jaar draait is dat 87,6 uur stil. Dezelfde 99% uit één lange stop of vijftig korte doet anders pijn: korte, vaak voorkomende stops verstoren kwaliteit en opstarten.',
+            'Netbeheerders splitsen uitvalminuten net zo: in 2024 zat een Nederlandse klant door onvoorziene onderbrekingen zo’n 24 minuten zonder stroom, uit zo’n 0,34 onderbrekingen van elk zo’n 70 minuten (Netbeheer Nederland). Meld altijd hoe vaak en hoe lang, niet alleen het percentage.',
+          ],
+          why: [
+            'Een percentage verbergt hoe de stilstand is verdeeld. Veel korte stops en weinig lange stops geven hetzelfde getal maar een ander probleem.',
+            'Uitvalduur is frequentie maal duur. Die twee zijn verschillende knoppen, dus je rapporteert ze apart.',
+          ],
+          simpler: [
+            'Een trein die de meeste ritten op tijd rijdt, kan toch een dag helemaal uitvallen. Een reiziger merkt het verschil tussen steeds wat te laat en een dag niets.',
+            'Een weerstation meldt niet alleen de neerslag van het jaar, maar ook hoeveel buien er waren en hoe lang ze duurden. Eén zware bui is een ander probleem dan veel lichte.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'case',
+          title: 'De vuller op de bottleneck',
+          example: {
+            kind: 'worked',
+            text: 'Een vuller op de bottleneck draait 6.000 uur per jaar en valt 6 keer uit: MTBF 1.000 uur. Elke reparatie kost 1,5 uur sleutelwerk, maar de onderdelen komen uit een centraal magazijn op 2 km en de monteur staat vaak bij een andere lijn: gemiddeld 3,5 uur wachten. Gemiste marge: €2.000 per uur.\n\nDe inherente beschikbaarheid is 99,85%, de operationele 99,50%. De stilstand is 6 stops van 5 uur: 30 uur, ofwel €60.000 per jaar.\n\nHet team legt een kit kritieke reservedelen van €5.000 bij de lijn en geeft de vuller voorrang bij de monteur. Het wachten zakt naar 1 uur: 6 stops van 2,5 uur, 15 uur, €30.000 per jaar. Besparing €30.000 per jaar voor een kit van €5.000.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een vuller op de bottleneck draait 6.000 uur per jaar en valt 6 keer uit: MTBF 1.000 uur. Elke reparatie kost 1,5 uur sleutelwerk, maar de onderdelen komen uit een centraal magazijn op 2 km en de monteur staat vaak bij een andere lijn: gemiddeld 3,5 uur wachten. Gemiste marge: €2.000 per uur.\n\nInherente beschikbaarheid: 1.000 ÷ 1.001,5 = 99,85%. Operationeel: 1.000 ÷ 1.005 = 99,50%. Stilstand: 6 × 5 uur = 30 uur, × €2.000 = €60.000 per jaar.\n\nHet team legt een kit kritieke reservedelen van €5.000 bij de lijn en geeft de vuller voorrang bij de monteur. Het wachten zakt naar 1 uur: 6 × 2,5 = 15 uur, €30.000 per jaar. Besparing €30.000 per jaar voor een kit van €5.000.',
-      },
       said: 'Wat engineers zeggen: “De reparatie duurde een uur. De andere vier waren de wandeling naar het magazijn en het zoeken naar de sleutel.”',
       recall: [
         {
-          q: 'Een machine heeft een MTBF van 400 uur, en elke storing legt hem in totaal 8 uur stil, van storing tot weer draaien. Wat is zijn operationele beschikbaarheid, in %?',
-          number: 98.04,
-          tolerance: 0.1,
-          unit: '%',
-          hint: 'Deel de MTBF door de MTBF plus de hele stop per storing.',
-          why: '400 ÷ (400 + 8) = 400 ÷ 408 = 0,9804, dus 98,04%.',
+          q: 'Een machine heeft een MTBF van 400 uur, en elke storing legt de machine in totaal 8 uur stil, van storing tot weer draaien. Wat is de operationele beschikbaarheid?',
+          options: ['95%', '98%', '99,8%', '92%'],
+          answer: '98%',
+          why: '400 ÷ (400 + 8) = 400 ÷ 408 = 0,9804, dus ongeveer 98%.',
         },
         {
-          q: 'Een pers is geen bottleneck: de lijn erachter heeft ruimte over. Hoe tel je de kosten per uur van zijn stilstand?',
+          q: 'Een pers is geen bottleneck: de lijn erachter heeft ruimte over. Hoe tel je de kosten per uur van de stilstand van de pers?',
           options: [
+            'Vooral als overwerk om in te halen, niet als gemiste marge',
             'Tegen de volle marge per uur, zoals op een bottleneck',
             'Tegen nul, want stilstand van die pers kost niets',
-            'Vooral als overwerk om in te halen, niet als gemiste marge',
             'Tegen het uurtarief van de monteur voor de reparatie',
           ],
           answer: 'Vooral als overwerk om in te halen, niet als gemiste marge',
-          why: 'De kosten per uur zijn alleen gemiste marge waar echt productie verloren gaat, op een bottleneck of een uitverkochte lijn. Elders is het vooral overwerk om in te halen.',
+          why: 'De kosten per uur zijn alleen gemiste marge waar echt productie verloren gaat. Elders is het vooral overwerk om in te halen.',
         },
         {
           q: 'Wat telt operationele beschikbaarheid mee dat inherente beschikbaarheid weglaat?',
           options: [
             'De geplande stops voor preventief onderhoud',
-            'Wachten op mensen, vergunningen en onderdelen',
             'De tijd dat de monteur echt aan het sleutelen is',
+            'Wachten op mensen, vergunningen en onderdelen',
             'De tijd dat de machine gewoon draait',
           ],
           answer: 'Wachten op mensen, vergunningen en onderdelen',
           why: 'Inherente beschikbaarheid telt alleen de actieve reparatie; operationele beschikbaarheid telt de hele stop, met elke soort wachten erbij.',
         },
         {
-          q: 'Een asset draait het hele jaar door, 8.760 uur. Zijn beschikbaarheid is 99%. Hoe lang ligt hij ongeveer stil per jaar?',
-          options: ['Ongeveer 88 uur per jaar', 'Ongeveer 9 uur in een jaar', 'Ongeveer 1 uur per week', 'Ongeveer 1 uur per dag'],
+          q: 'Een asset draait het hele jaar door, 8.760 uur. De beschikbaarheid is 99%. Hoe lang ligt de asset ongeveer stil per jaar?',
+          options: ['Ongeveer 9 uur in een jaar', 'Ongeveer 1 uur per week', 'Ongeveer 1 uur per dag', 'Ongeveer 88 uur per jaar'],
           answer: 'Ongeveer 88 uur per jaar',
           why: '1% van 8.760 uur is 87,6 uur, meer dan drie en een halve dag.',
+        },
+        {
+          q: 'Waarom zijn reservedelen en reactietijd net zo goed hefbomen als de MTBF?',
+          options: [
+            'Ze verhogen de MTBF van de asset zelf',
+            'Ze verkorten de stilstand per storing, die net zo zwaar telt',
+            'Ze verkorten de actieve reparatietijd van het sleutelwerk',
+            'Ze verlagen het aantal storingen per jaar',
+          ],
+          answer: 'Ze verkorten de stilstand per storing, die net zo zwaar telt',
+          why: 'Verloren tijd is storingen maal stilstand per storing. Het wachten verkorten verkleint de tweede factor, net zoals een hogere MTBF de eerste verkleint.',
+        },
+        {
+          q: 'Wat meld je naast het beschikbaarheidspercentage? Selecteer alles wat past.',
+          kind: 'all',
+          options: ['De verwachte omzet van volgend jaar', 'Hoe vaak de asset stilstond', 'Hoe lang een stop duurde', 'Waar de tijd tijdens de stop bleef'],
+          answers: ['Hoe vaak de asset stilstond', 'Hoe lang een stop duurde', 'Waar de tijd tijdens de stop bleef'],
+          why: 'Een percentage verbergt hoe vaak en hoe lang de stops waren en waar de tijd bleef. De verwachte omzet zegt niets over de stilstand.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het meet.',
+          kind: 'match',
+          pairs: [
+            ['Inherente beschikbaarheid', 'Telt alleen de actieve reparatietijd'],
+            ['Operationele beschikbaarheid', 'Telt de hele stop, ook het wachten'],
+            ['Actieve reparatietijd', 'Het echte sleutelwerk aan de storing'],
+            ['Logistieke wachttijd', 'Wachten tot onderdelen bij de klus zijn'],
+          ],
+          why: 'Inherent en operationeel verschillen precies in het wachten; de actieve reparatie en de logistieke wachttijd zijn de twee delen.',
         },
       ],
       situation: {
@@ -2693,28 +2903,97 @@ export default {
           why: 'Zo’n reservedeel is een verzekering. Beoordeel het op de stilstand die het bespaart terwijl je op een nieuwe wacht (de levertijd), vergeleken met de jaarlijkse kosten om het aan te houden (de voorraadkosten), niet op hoe vaak het gebruikt wordt.',
         },
       ],
-      teach: [
-        'Reservedelen vallen in drie groepen. Verbruiksdelen, zoals filters en riemen, gebruik je regelmatig en lopen op een bestelpunt: zakt de voorraad tot dat niveau, dan bestel je opnieuw. Revisiedelen, zoals motoren en pompen, gaan naar een werkplaats voor revisie en komen terug.\n\nEen verzekeringsdeel, ook kritiek reservedeel genoemd, gebruik je zelden, is duur en lastig te krijgen, en beschermt een kritieke asset. Beoordeel het op het risico dat het afdekt, niet op hoe vaak het beweegt.',
-        'De basistoets: houd het deel op voorraad als de verwachte kosten van het niet hebben hoger zijn dan de kosten van aanhouden.\n\nVoorraadkosten zijn de jaarlijkse kosten van het aanhouden: vastgelegd kapitaal, ruimte, verzekering, veroudering en incourantheid (het deel wordt onbruikbaar). Voor reservedelen zet men ze vaak op 15 tot 25% van de waarde per jaar, een vuistregel. Verwachte tekortkosten zijn de kans op uitval per jaar maal de stilstandkosten tijdens de levertijd.',
-        'Levertijd, van bestellen tot het deel op locatie is, is de grote hefboom. Een nieuwe reductor kan 16 weken duren; een revisiebedrijf bouwt er misschien een op in twee weken; een zusterfabriek leent er een uit in twee dagen.\n\nKortere levertijd betekent minder stilstand en kan het deel op de plank overbodig maken. Netbeheerders delen daarom distributietransformatoren en mobiele units tussen regio’s; na 2021 liepen de levertijden voor nieuwe transformatoren in veel landen op tot een jaar of langer.',
-        'Een deel op de plank moet het doen op de dag zelf. Assen van motoren en reductoren in opslag moet je af en toe ronddraaien om de lagers te sparen; rubberen afdichtingen verouderen; elektronica kan firmware of batterijen nodig hebben.\n\nDe vraag die een zwak reservedelenbeleid blootlegt: “Wanneer hebben we voor het laatst gecheckt of dit deel past en werkt, en staat in het CMMS waar het ligt?” Het CMMS is de onderhoudssoftware met de assets, werkorders en voorraad.',
-        'De gewone verspilling zit ergens anders: dode voorraad. Delen voor machines die jaren geleden zijn gesloopt, hetzelfde deel onder drie artikelnummers, en min/max-niveaus die een monteur ooit instelde en niemand meer bekeek. Min/max betekent: bestel bij als de voorraad het minimum raakt, tot aan het maximum.\n\nEen reservedelenreview schrapt eerst die dode voorraad, voordat je aan de verzekeringsdelen komt. Over de reductor kunnen finance en onderhoud ruziën; niemand pleit voor delen van een machine die in 2015 vertrok.',
+      parts: [
+        {
+          id: 'groups',
+          title: 'Drie soorten reservedelen',
+          teach: [
+            'Reservedelen vallen in drie groepen. Verbruiksdelen, zoals filters en riemen, gebruik je regelmatig en lopen op een bestelpunt: zakt de voorraad tot dat niveau, dan bestel je opnieuw. Revisiedelen, zoals motoren en pompen, gaan naar een werkplaats voor revisie en komen terug.\n\nEen verzekeringsdeel, ook kritiek reservedeel genoemd, gebruik je zelden, is duur en lastig te krijgen, en beschermt een kritieke asset. Beoordeel het op het risico dat het afdekt, niet op hoe vaak het beweegt.',
+          ],
+          why: [
+            'Elke groep heeft een eigen logica: verbruik stuurt de bestelling, revisie gaat heen en weer, en een verzekering beoordeel je op risico. Zo kies je per deel de juiste regel.',
+          ],
+          simpler: [
+            'In een EHBO-doos gebruik je pleisters vaak en vul je ze aan als de doos bijna leeg is. Een AED hangt jaren zonder gebruik, maar mag niet ontbreken. Het eerste stuur je op verbruik, het tweede op risico.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'basis',
+          title: 'De basistoets',
+          teach: [
+            'De basistoets: houd het deel op voorraad als de verwachte kosten van het niet hebben hoger zijn dan de kosten van aanhouden.\n\nVoorraadkosten zijn de jaarlijkse kosten van het aanhouden: vastgelegd kapitaal, ruimte, verzekering, veroudering en incourantheid (het deel wordt onbruikbaar). Voor reservedelen zet men ze vaak op 15 tot 25% van de waarde per jaar, een vuistregel. Verwachte tekortkosten zijn de kans op uitval per jaar maal de stilstandkosten tijdens de levertijd.',
+          ],
+          why: ['Een deel op de plank kost elk jaar geld, en het ontbreken ervan kost geld met een bepaalde kans. De toets zet die twee tegen elkaar.'],
+          simpler: [
+            'Een reservebril in de la kost bijna niets, maar bespaart dagen zonder zicht als de bril breekt. Je bewaart hem als niet kunnen zien duurder is dan de ruimte in de la.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'lead',
+          title: 'Levertijd als hefboom',
+          teach: [
+            'Levertijd, van bestellen tot het deel op locatie is, is de grote hefboom. Een nieuwe reductor kan 16 weken duren; een revisiebedrijf bouwt er misschien een op in twee weken; een zusterfabriek leent er een uit in twee dagen.\n\nKortere levertijd betekent minder stilstand en kan het deel op de plank overbodig maken. Netbeheerders delen daarom distributietransformatoren en mobiele units tussen regio’s; na 2021 liepen de levertijden voor nieuwe transformatoren in veel landen sterk op.',
+          ],
+          why: ['Het deel op de plank dekt de wachttijd tot een nieuw deel er is. Wordt die wachttijd korter, dan is er minder om af te dekken.'],
+          simpler: [
+            'Wie bloemen nodig heeft voor morgen, hoeft er geen te bewaren als de bloemist dezelfde dag bezorgt. Hoe korter de levertijd, hoe minder je zelf in huis hoeft te halen.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'shelf',
+          title: 'Werken op de dag zelf',
+          teach: [
+            'Een deel op de plank moet het doen op de dag zelf. Assen van motoren en reductoren in opslag moet je af en toe ronddraaien om de lagers te sparen; rubberen afdichtingen verouderen; elektronica kan firmware of batterijen nodig hebben.\n\nDe vraag die een zwak reservedelenbeleid blootlegt: “Wanneer hebben we voor het laatst gecheckt of dit deel past en werkt, en staat in het CMMS waar het ligt?” Het CMMS is de onderhoudssoftware met de assets, werkorders en voorraad.',
+          ],
+          why: [
+            'Een deel dat jaren ligt, verandert: lagers, rubber en batterijen verouderen. Pas als je het test, weet je dat het op de dag zelf nog werkt.',
+          ],
+          simpler: [
+            'Een boormachine die jaren in de schuur ligt, heeft een lege accu en stugge ringen. Wie de machine niet af en toe test, merkt dat pas als je haar nodig hebt.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'dead',
+          title: 'Dode voorraad',
+          teach: [
+            'De gewone verspilling zit ergens anders: dode voorraad. Delen voor machines die jaren geleden zijn gesloopt, hetzelfde deel onder drie artikelnummers, en min/max-niveaus die een monteur ooit instelde en niemand meer bekeek. Min/max betekent: bestel bij als de voorraad het minimum raakt, tot aan het maximum.\n\nEen reservedelenreview schrapt eerst die dode voorraad, voordat je aan de verzekeringsdelen komt. Over de reductor kunnen finance en onderhoud ruziën; niemand pleit voor delen van een machine die in 2015 vertrok.',
+          ],
+          why: [
+            'Dode voorraad kost geld en beschermt niets, dus het schrappen ervan is onomstreden. Dat levert ruimte en kapitaal op voordat je de lastige keuzes maakt.',
+          ],
+          simpler: [
+            'Op een zolder staan spullen voor apparaten die al lang weg zijn, en veel dingen staan dubbel. Opruimen begint daar, niet bij de kostbare noodvoorraad.',
+          ],
+          ask: ['r5', 'c0'],
+        },
+        {
+          id: 'case',
+          title: 'De reservereductor',
+          example: {
+            kind: 'faded',
+            text: 'Een kunststoffabriek heeft een reservereductor van €80.000 voor de hoofdextruder (de machine die kunststof smelt en door een matrijs perst). De extruder draait 24/7 en kost €1.500 marge per uur als hij stilstaat. Een nieuwe reductor heeft 14 weken levertijd.\n\nUit de historie blijkt dat de reductor ongeveer eens in de 20 jaar uitvalt. De voorraadkosten zijn 20% per jaar. De controller wil het deel verkopen om werkkapitaal (working capital, het geld dat in voorraad vastzit) vrij te maken.',
+            ask: 'Wat zou jij nu doen?',
+            reveal: 'Reken het eerst door. De voorraadkosten zijn 20% van €80.000: €16.000 per jaar. Zonder reserve betekent een storing 14 weken stilstand, ruim 2.300 uur, tegen €1.500 per uur ongeveer €3,5 miljoen.\n\nBij 5% kans per jaar (eens in de 20 jaar) zijn de verwachte tekortkosten ongeveer €176.000 per jaar, elf keer de voorraadkosten. Houden dus.\n\nToets daarna de alternatieven die het antwoord kunnen veranderen: kan een revisiebedrijf de reductor in twee weken opbouwen, kan een zusterfabriek één reserve delen, kan de OEM een kortere levertijd garanderen? En check of het deel nog in goede staat is.',
+          },
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een kunststoffabriek heeft een reservereductor van €80.000 voor de hoofdextruder (de machine die kunststof smelt en door een matrijs perst). De extruder draait 24/7 en kost €1.500 marge per uur als hij stilstaat. Een nieuwe reductor heeft 14 weken levertijd.\n\nUit de historie blijkt dat de reductor ongeveer eens in de 20 jaar uitvalt. De voorraadkosten zijn 20% per jaar. De controller wil het deel verkopen om werkkapitaal (working capital, het geld dat in voorraad vastzit) vrij te maken.',
-        ask: 'Wat zou jij nu doen?',
-        reveal: 'Reken het eerst door. Voorraadkosten: 20% van €80.000 = €16.000 per jaar. Zonder reserve betekent een storing 14 weken × 168 uur = 2.352 uur stilstand × €1.500 = ongeveer €3,5 miljoen.\n\nBij 5% kans per jaar (eens in de 20 jaar) zijn de verwachte tekortkosten ongeveer €176.000 per jaar, elf keer de voorraadkosten. Houden dus.\n\nToets daarna de alternatieven die het antwoord kunnen veranderen: kan een revisiebedrijf de reductor in twee weken opbouwen, kan een zusterfabriek één reserve delen, kan de OEM een kortere levertijd garanderen? En check of het deel nog in goede staat is.',
-      },
       said: 'Wat engineers zeggen: “Die reductor is een verzekering. Een verzekering beoordeel je niet op hoe vaak je claimt.”',
       recall: [
         {
-          q: 'Een reservedeel van €40.000 beschermt een machine met 2% kans op uitval per jaar. Zonder het deel verlies je 800 productie-uren à €500 marge per uur. Wat zijn de verwachte kosten per jaar van het niet op voorraad hebben?',
-          number: 8000,
-          tolerance: 200,
-          unit: '€',
-          hint: 'Reken uit wat één storing zonder reservedeel kost en vermenigvuldig met de jaarkans.',
-          why: '800 × €500 = €400.000 per storing × 2% = €8.000 per jaar, ongeveer gelijk aan 20% voorraadkosten (€8.000), dus andere factoren beslissen.',
+          q: 'Hoe bepaal je de verwachte tekortkosten per jaar als een kritiek reservedeel ontbreekt?',
+          options: [
+            'De aanschafprijs van het deel maal de kans op uitval',
+            'De jaarlijkse voorraadkosten gedeeld door de levertijd',
+            'De kans op uitval per jaar maal de stilstandkosten tijdens de levertijd',
+            'De stilstandkosten per uur maal het aantal uren in een jaar',
+          ],
+          answer: 'De kans op uitval per jaar maal de stilstandkosten tijdens de levertijd',
+          why: 'Een tekort kost pas geld als er een storing komt en het deel ontbreekt. Je weegt de stilstandkosten tijdens de levertijd dus met de kans op uitval per jaar.',
         },
         {
           q: 'Wat kost het als vuistregel per jaar om een reservedeel aan te houden?',
@@ -2738,11 +3017,57 @@ export default {
           options: [
             'Af en toe de as ronddraaien om de lagers te sparen',
             'Niets: gesloten motoren verouderen niet zolang ze in opslag liggen',
-            'De motor buiten bewaren zodat hij kan ademen',
+            'De motor buiten bewaren zodat de motor kan ademen',
             'De lagers jaarlijks vervangen, ook zonder gebruik',
           ],
           answer: 'Af en toe de as ronddraaien om de lagers te sparen',
           why: 'Stilstaan, zeker met trillingen in de buurt, kan lagers beschadigen; ronddraaien verdeelt het vet en verplaatst de belasting naar een vers punt.',
+        },
+        {
+          q: 'Motoren en pompen die voor revisie naar een werkplaats gaan en terugkomen: tot welke groep reservedelen horen ze?',
+          options: ['Verbruiksdelen', 'Revisiedelen', 'Verzekeringsdelen', 'Dode voorraad'],
+          answer: 'Revisiedelen',
+          why: 'Revisiedelen gaan naar een werkplaats en komen terug. Verbruiksdelen gebruik je op, verzekeringsdelen bewaar je tegen risico.',
+        },
+        {
+          q: 'Welke van deze horen bij dode voorraad? Selecteer alles wat past.',
+          kind: 'all',
+          options: [
+            'Een kritiek reservedeel dat al jaren ongebruikt ligt',
+            'Delen voor een machine die jaren geleden is gesloopt',
+            'Hetzelfde deel onder drie artikelnummers',
+            'Min/max-niveaus die niemand meer bekeek',
+          ],
+          answers: [
+            'Delen voor een machine die jaren geleden is gesloopt',
+            'Hetzelfde deel onder drie artikelnummers',
+            'Min/max-niveaus die niemand meer bekeek',
+          ],
+          why: 'Dode voorraad is voorraad zonder bestemming of zonder zicht erop. Een kritiek reservedeel dat nooit gebruikt is, kan juist goed bewaard geld zijn.',
+        },
+        {
+          q: 'Een verbruiksdeel zoals een filter loopt op. Op welk moment bestel je opnieuw?',
+          options: [
+            'Als het laatste filter is opgebruikt',
+            'Op de eerste van de maand',
+            'Als de voorraad het bestelpunt bereikt',
+            'Als de monteur erom vraagt',
+          ],
+          answer: 'Als de voorraad het bestelpunt bereikt',
+          why: 'Het bestelpunt is zo gekozen dat het nieuwe deel binnen is voordat de plank leeg is.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Verzekeringsdeel', 'Zelden gebruikt, duur, beschermt een kritieke asset'],
+            ['Voorraadkosten', 'Wat aanhouden per jaar kost: kapitaal, ruimte, veroudering'],
+            ['Levertijd', 'Van bestellen tot het deel op locatie is'],
+            ['Min/max', 'Bijbestellen bij het minimum, tot het maximum'],
+          ],
+          why: 'Elk begrip is een onderdeel van de afweging tussen aanhouden en het risico van een tekort.',
         },
       ],
       situation: {
@@ -2795,28 +3120,99 @@ export default {
           why: 'Bij pompen, ventilatoren en compressoren die veel draaien, is energie meestal vele malen groter dan de aanschafprijs (een vuistregel uit de handleidingen van de pompindustrie; check het per geval).',
         },
       ],
-      teach: [
-        'Levensduurkosten (LCC) tellen alles op wat een asset over zijn leven kost: aanschaf, installatie, energie, bediening, onderhoud, stilstand en afvoer. De aanschafprijs is alleen het zichtbare deel.\n\nBij pompen, ventilatoren en compressoren die het grootste deel van het jaar draaien, is energie vaak de grootste post en kan de aanschaf 10% of minder zijn. Dat is een vuistregel, gesteund door handleidingen uit de pompindustrie, zoals de gids van Europump en het Hydraulic Institute over levensduurkosten van pompen (2001).',
-        'Vergelijk opties over dezelfde periode, en reken toekomstige kosten terug naar vandaag met een discontovoet (discount rate): het jaarlijkse rendement dat het bedrijf op zijn geld verwacht. Bij 8% per jaar heeft €1 die je over tien jaar uitgeeft een contante waarde van ongeveer €0,46, want 1 ÷ 1,08 tot de macht 10 = 0,46.\n\nZonder verdisconteren wegen toekomstige kosten te zwaar: opties die nu goedkoop zijn maar later duur, lijken slechter dan ze zijn, en opties met een grote investering juist beter.',
-        'Equivalente jaarkosten maken van het totaal van elke optie één jaarbedrag, zoals een hypotheeklast. Dat helpt als de levensduren verschillen: een pomp van 10 jaar tegen een van 15 jaar.\n\nWelke rente je kiest, is een klassieke discussie. Finance gebruikt vaak de eigen kapitaalkosten (cost of capital: wat het bedrijf voor zijn geld betaalt), meestal rond 6 tot 10%; netbeheerders werken met een rente die de toezichthouder vaststelt. Een hogere rente bevoordeelt opties die nu goedkoop zijn. Vraag welke rente is gebruikt en wat er verschuift bij twee procentpunt meer.',
-        'Repareren of vervangen is niet “reparatiekosten tegen nieuwprijs”. Vergelijk de toekomstige kosten van het oude houden (reparaties, toenemende storingen, stilstand, energie) met de toekomstige kosten van het nieuwe, inclusief de prijs.\n\nWat je in het verleden aan het oude hebt uitgegeven, is sunk cost (verzonken kosten) en telt niet mee. Sommige bedrijven hanteren “vervangen als de reparatie meer dan 50 tot 60% van nieuw kost”; dat is een grove vuistregel, geen analyse.',
-        'Stilstandkosten geven vaak de doorslag en zijn het meest omstreden getal. Gemiste marge telt alleen als je de productie niet kunt inhalen, meestal op een bottleneck. Elders zijn de echte kosten vaak overuren.\n\nDe vraag die een zwakke business case blootlegt: “Waar komt dit uurbedrag vandaan, en verliezen we echt de verkoop?” Kijk daarna hoeveel het antwoord verschuift als de energieprijs of de faalkans verandert.',
+      parts: [
+        {
+          id: 'total',
+          title: 'Alle kosten over het leven',
+          teach: [
+            'Levensduurkosten (LCC) tellen alles op wat een asset over zijn leven kost: aanschaf, installatie, energie, bediening, onderhoud, stilstand en afvoer. De aanschafprijs is alleen het zichtbare deel.\n\nBij pompen, ventilatoren en compressoren die het grootste deel van het jaar draaien, is energie vaak de grootste post en kan de aanschaf 10% of minder zijn. Dat is een vuistregel, gesteund door handleidingen uit de pompindustrie, zoals de gids van Europump en het Hydraulic Institute over levensduurkosten van pompen (2001).',
+          ],
+          why: ['De aanschafprijs is eenmalig, maar energie en onderhoud lopen elk jaar door. Over een lang leven weegt dat laatste vaak zwaarder.'],
+          simpler: [
+            'Een goedkoop koffiezetapparaat kost bij aanschaf weinig, maar de bonen, het ontkalken en de kapotte kan komen er nog bij. Na jaren is de aanschaf maar een klein deel van het totaal.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'discount',
+          title: 'Terugrekenen naar vandaag',
+          teach: [
+            'Vergelijk opties over dezelfde periode, en reken toekomstige kosten terug naar vandaag met een discontovoet (discount rate): het jaarlijkse rendement dat het bedrijf op zijn geld verwacht. Bij 8% per jaar is €1 die je over tien jaar uitgeeft vandaag ongeveer €0,46 waard.\n\nZonder verdisconteren wegen toekomstige kosten te zwaar: opties die nu goedkoop zijn maar later duur, lijken slechter dan ze zijn, en opties met een grote investering juist beter.',
+          ],
+          why: [
+            'Geld dat je nu hebt, kun je laten renderen. Daarom is een uitgave later vandaag minder waard, en vergelijk je opties pas eerlijk als je ze naar dezelfde dag terugrekent.',
+          ],
+          simpler: [
+            'Wie je geld belooft dat je pas over lange tijd krijgt, neemt liever nu een iets kleiner bedrag: dat nu zet je op een spaarrekening en het groeit. Zo is een uitgave later vandaag minder waard.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'annual',
+          title: 'Jaarkosten en rente',
+          teach: [
+            'Equivalente jaarkosten maken van het totaal van elke optie één jaarbedrag, zoals een hypotheeklast. Dat helpt als de levensduren verschillen: een pomp van 10 jaar tegen een van 15 jaar.\n\nWelke rente je kiest, is een klassieke discussie. Finance gebruikt vaak de eigen kapitaalkosten (cost of capital: wat het bedrijf voor zijn geld betaalt), meestal rond 6 tot 10%; netbeheerders werken met een rente die de toezichthouder vaststelt. Een hogere rente bevoordeelt opties die nu goedkoop zijn. Vraag welke rente is gebruikt en wat er verschuift bij twee procentpunt meer.',
+          ],
+          why: [
+            'Een optie met een lang leven kost in totaal meer maar ook langer. Door het totaal over de jaren te verdelen, vergelijk je wat het per jaar kost.',
+          ],
+          simpler: [
+            'Wie een kortlevende en een langlevende stofzuiger vergelijkt, deelt het totaal van elk over de jaren dat die meegaat. Dan zie je pas wat de stofzuiger per jaar kost.',
+          ],
+          ask: ['r6', 'c0'],
+        },
+        {
+          id: 'replace',
+          title: 'Repareren of vervangen',
+          teach: [
+            'Repareren of vervangen is niet “reparatiekosten tegen nieuwprijs”. Vergelijk de toekomstige kosten van het oude houden (reparaties, toenemende storingen, stilstand, energie) met de toekomstige kosten van het nieuwe, inclusief de prijs.\n\nWat je in het verleden aan het oude hebt uitgegeven, is sunk cost (verzonken kosten) en telt niet mee. Sommige bedrijven hanteren “vervangen als de reparatie meer dan 50 tot 60% van nieuw kost”; dat is een grove vuistregel, geen analyse.',
+          ],
+          why: [
+            'Wat al is uitgegeven, krijg je niet terug, welke keuze je ook maakt. Alleen wat de opties vanaf nu verschillend kosten, kan het besluit sturen.',
+          ],
+          simpler: [
+            'Wie al veel geld in het repareren van een oude wasmachine stak, kijkt nu alleen naar wat het houden en het nieuwe vanaf nu kosten. Het verleden krijg je niet terug, welke keuze je ook maakt.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'downtime',
+          title: 'De kosten van stilstand',
+          teach: [
+            'Stilstandkosten geven vaak de doorslag en zijn het meest omstreden getal. Gemiste marge telt alleen als je de productie niet kunt inhalen, meestal op een bottleneck. Elders zijn de echte kosten vaak overuren.\n\nDe vraag die een zwakke business case blootlegt: “Waar komt dit uurbedrag vandaan, en verliezen we echt de verkoop?” Kijk daarna hoeveel het antwoord verschuift als de energieprijs of de faalkans verandert.',
+          ],
+          why: [
+            'Een uurbedrag voor stilstand is een aanname over verloren verkoop. Toets het, want een kleine verandering ervan kan het hele besluit omkeren.',
+          ],
+          simpler: [
+            'Als een veiling een uur later begint, wordt alles nog steeds verkocht, alleen later: de kosten zitten in overwerk. Valt de veiling uit zonder inhaaldag, dan is de omzet weg.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'case',
+          title: 'De oude compressor',
+          example: {
+            kind: 'faded',
+            text: 'Een 20 jaar oude persluchtcompressor van 90 kW met vast toerental heeft een revisie van het schroefelement nodig (airend: het paar schroeven dat de lucht samenperst): offerte €18.000. Hij gebruikt zo’n 500.000 kWh per jaar à €0,20 per kWh. Een nieuwe toerengeregelde (VSD) compressor, waarvan de motor langzamer draait als er minder lucht nodig is, kost €65.000; de leverancier belooft 25% energiebesparing.\n\nOnderhoud aan de oude kost €8.000 per jaar en stijgt; aan de nieuwe zo’n €3.000. De onderhoudsmanager wil repareren: “€18k is een stuk minder dan €65k.”',
+            ask: 'Wat zou jij nu doen?',
+            reveal: 'Vergelijk de toekomstige kosten, niet de twee prijzen. Energie kost zo’n €100.000 per jaar, dus 25% bespaart €25.000 per jaar. Onderhoudsbesparing: zo’n €5.000 per jaar. De extra investering is €47.000, dus een simpele terugverdientijd van ongeveer 1,6 jaar.\n\nDat ziet er sterk uit, maar toets de belofte. VSD-besparing hangt af van hoeveel de luchtvraag schommelt; bij een vrijwel constante vollast is die klein. Log twee weken de echte vraag voordat je beslist.\n\nCheck ook eerst de lekkages: lekken kosten vaak 20 tot 30% van de perslucht (een vuistregel uit de persluchtrichtlijnen van het Amerikaanse ministerie van Energie, DOE), en ze dichten verkleint de last voor beide opties.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een 20 jaar oude persluchtcompressor van 90 kW met vast toerental heeft een revisie van het schroefelement nodig (airend: het paar schroeven dat de lucht samenperst): offerte €18.000. Hij gebruikt zo’n 500.000 kWh per jaar à €0,20 per kWh. Een nieuwe toerengeregelde (VSD) compressor, waarvan de motor langzamer draait als er minder lucht nodig is, kost €65.000; de leverancier belooft 25% energiebesparing.\n\nOnderhoud aan de oude kost €8.000 per jaar en stijgt; aan de nieuwe zo’n €3.000. De onderhoudsmanager wil repareren: “€18k is een stuk minder dan €65k.”',
-        ask: 'Wat zou jij nu doen?',
-        reveal: 'Vergelijk de toekomstige kosten, niet de twee prijzen. Energie: 500.000 kWh × €0,20 = €100.000 per jaar, dus 25% bespaart €25.000 per jaar. Onderhoudsbesparing: zo’n €5.000 per jaar. Extra investering: €65.000 − €18.000 = €47.000, dus een simpele terugverdientijd van ongeveer 1,6 jaar (47.000 ÷ 30.000).\n\nDat ziet er sterk uit, maar toets de belofte. VSD-besparing hangt af van hoeveel de luchtvraag schommelt; bij een vrijwel constante vollast is die klein. Log twee weken de echte vraag voordat je beslist.\n\nCheck ook eerst de lekkages: lekken kosten vaak 20 tot 30% van de perslucht (een vuistregel uit de persluchtrichtlijnen van het Amerikaanse ministerie van Energie, DOE), en ze dichten verkleint de last voor beide opties.',
-      },
       said: 'Wat engineers zeggen: “Vertel me niet dat repareren goedkoper is. Vertel me wat de komende tien jaar kosten, allebei.”',
       recall: [
         {
-          q: 'Wat is €100.000 die je over tien jaar uitgeeft vandaag waard, bij een discontovoet van 8% per jaar?',
-          number: 46300,
-          tolerance: 500,
-          unit: '€',
-          hint: 'Deel het bedrag door 1,08 tot de macht van het aantal jaren.',
-          why: '€100.000 ÷ 1,08 tot de macht 10 = €100.000 ÷ 2,159 ≈ €46.300.',
+          q: 'Een uitgave over tien jaar wordt verdisconteerd tegen 8% per jaar. Hoe verhoudt haar waarde van vandaag zich tot het bedrag zelf?',
+          options: [
+            'Ze is vandaag minder dan de helft waard',
+            'Ze is vandaag net zoveel waard',
+            'Ze is vandaag meer waard, want de prijzen stijgen',
+            'Ze is vandaag ongeveer 80% waard',
+          ],
+          answer: 'Ze is vandaag minder dan de helft waard',
+          why: 'Een uitgave later telt vandaag minder: bij 8% per jaar is €1 over tien jaar ongeveer €0,46 waard, dus minder dan de helft.',
         },
         {
           q: 'Een machine kreeg vorig jaar een revisie van €120.000. Nu is er weer een reparatie van €30.000 nodig. Hoe telt die €120.000 van vorig jaar mee in de beslissing?',
@@ -2832,9 +3228,9 @@ export default {
         {
           q: 'Een machine die geen bottleneck is, heeft ruim overcapaciteit. Wat zijn realistisch de kosten van een uur stilstand?',
           options: [
-            'De volle marge van de productie die hij had gemaakt',
+            'De volle marge van de productie die de machine had gemaakt',
             'Nul: een stop zonder gemiste verkoop kost niets',
-            'De aanschafprijs gedeeld door zijn levensduur in uren',
+            'De aanschafprijs gedeeld door de levensduur in uren',
             'Vooral de kosten van later inhalen, zoals overuren',
           ],
           answer: 'Vooral de kosten van later inhalen, zoals overuren',
@@ -2846,10 +3242,57 @@ export default {
             'Dezelfde periode en alle kosten voor elke optie',
             'De laagste aanschafprijs als vertrekpunt voor alle opties',
             'Alleen de kosten die het onderhoudsbudget zelf betaalt',
-            'De kosten die de leverancier in zijn offerte noemt',
+            'De kosten die de leverancier in de offerte noemt',
           ],
           answer: 'Dezelfde periode en alle kosten voor elke optie',
           why: 'Verschillende periodes of ontbrekende kostensoorten kantelen de vergelijking al voordat je begint.',
+        },
+        {
+          q: 'Welke van deze horen bij de levensduurkosten van een asset? Selecteer alles wat past.',
+          kind: 'all',
+          options: [
+            'De verkoopwinst op wat de asset maakt',
+            'Energie over de hele levensduur',
+            'Stilstand door storingen',
+            'Afvoer aan het einde van het leven',
+          ],
+          answers: ['Energie over de hele levensduur', 'Stilstand door storingen', 'Afvoer aan het einde van het leven'],
+          why: 'Levensduurkosten tellen aanschaf, installatie, energie, bediening, onderhoud, stilstand en afvoer. De verkoopwinst is opbrengst, geen kost.',
+        },
+        {
+          q: 'Een bedrijf vervangt als de reparatie meer dan 50% van nieuw kost. Wat is dat?',
+          options: [
+            'Een voorschrift van de toezichthouder',
+            'Een grove vuistregel, geen analyse van toekomstige kosten',
+            'Een nauwkeurige berekening van de levensduurkosten',
+            'Een regel die sunk cost beslissend maakt',
+          ],
+          answer: 'Een grove vuistregel, geen analyse van toekomstige kosten',
+          why: 'Zo’n percentage kijkt naar de prijzen van nu en niet naar wat de opties de komende jaren kosten. Het is een startpunt, geen besluit.',
+        },
+        {
+          q: 'Waarom reken je bij een besluit over repareren of vervangen equivalente jaarkosten uit?',
+          options: [
+            'Om de aanschafprijs uit de vergelijking te halen',
+            'Om de energie uit de vergelijking te halen',
+            'Om opties met een verschillende levensduur te vergelijken',
+            'Om de discontovoet niet te hoeven kiezen',
+          ],
+          answer: 'Om opties met een verschillende levensduur te vergelijken',
+          why: 'Een jaarbedrag per optie maakt een pomp met een korte en een met een lange levensduur vergelijkbaar.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het is.',
+          kind: 'match',
+          pairs: [
+            ['Levensduurkosten', 'Alle kosten van een asset over zijn leven'],
+            ['Discontovoet', 'Het percentage waarmee je toekomstig geld terugrekent'],
+            ['Contante waarde', 'Wat een toekomstige uitgave vandaag waard is'],
+            ['Equivalente jaarkosten', 'Levensduurkosten omgerekend naar een jaarbedrag'],
+          ],
+          why: 'De discontovoet rekent terug, de contante waarde is het resultaat, en jaarkosten maken optie met een andere levensduur vergelijkbaar.',
         },
       ],
       situation: {

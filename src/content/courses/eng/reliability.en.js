@@ -257,7 +257,7 @@ export default {
           title: 'Early, random or wear-out',
           teach: [
             'Beta below 1: early failures, also called infant mortality. The failure rate falls with age. Causes: assembly errors, poor commissioning (the first start-up and checks), manufacturing faults and damage from maintenance itself. Fix: better assembly, alignment (shafts in one line), lubrication and start-up; replacing at a fixed interval makes it worse.\n\nBeta around 1: random failure. An old part is as likely to fail as a new one, so a fixed interval buys nothing. Options: condition monitoring (follow vibration or oil to see failure coming), redesign, or run to failure.',
-            'Beta above 1: wear-out. Failures cluster around an age, so scheduled replacement can work, but only if the cluster is tight. Wear and fatigue (cracks from repeated loading) often give a beta of about 2 to 4 (a rule of thumb; fatigue of ball bearings is often closer to 1.5).\n\nThe classic aviation study by Nowlan and Heap (United Airlines data, 1978) found a clear link with age in only about 11% of the parts. Do not copy that number; the lesson is that wear-out is rarer than people think.',
+            'Beta above 1: wear-out. Failures cluster around an age, so scheduled replacement can work, but only if the cluster is tight. Wear and fatigue (cracks from repeated loading) often give a beta of about 2 to 4 (a rule of thumb; fatigue of ball bearings is often closer to 1.5).\n\nThe classic aviation study by Nowlan and Heap (United Airlines data, 1978) found pronounced wear-out in only about 6% of the parts. Do not copy that number; the lesson is that wear-out is rarer than people think.',
           ],
           why: [
             'With early failures the fault sits at the start, in assembly or start-up, and replacing everything puts every part back into that risky phase. With random failures age does not change the chance, so a fixed interval does not help.',
@@ -2487,49 +2487,157 @@ export default {
           why: 'The MTBF comes from the random failures in today’s fleet. Wear-out at 40 to 60 years is not in those numbers at all.',
         },
       ],
-      teach: [
-        'Reliability as a number is the chance that an asset still works after a given time under stated conditions, written R(t). R(1 year) = 0.95 means 95 out of 100 units are expected to run a year without failing.\n\nThe module Maintenance computes MTBF and MTTR from a machine’s stop list. This lesson looks at what those numbers mean for a whole fleet, and what they do not mean.',
-        'From fleet data you get a failure rate: failures divided by the time all units ran together. 2,000 transformers for one year are 2,000 unit-years; 10 failures give 10 ÷ 2,000 = 0.005 per unit-year, 0.5% a year.\n\nMTBF (mean time between failures) is one divided by that rate: 200 years. For parts that are thrown away rather than repaired, such as a bearing or a fuse, engineers say MTTF, mean time to failure.',
-        'MTBF is not a life. The 200 years describes the random failures of today’s fleet, mostly young and middle-aged; wear-out at 40 to 60 years is not in it.\n\nThe same goes for a data sheet: a hard disk with “1.2 million hours MTBF” will not run for 137 years. It means that, within its rated life, roughly 8,760 ÷ 1,200,000 = 0.73% of disks fail per year of running.',
-        'If failures are random, you have a constant failure rate (Weibull beta around 1), and R(t) = e^(−t ÷ MTBF). At t = MTBF, R = e^(−1) = 36.8%: only about a third of units survive to the MTBF.\n\nFor short times R ≈ 1 − t ÷ MTBF. A pump with an MTBF of 5 years has about an 82% chance of a year without failure: e^(−0.2) = 0.819. With a constant rate, failure rates of parts in series simply add up.',
-        'Pitfalls: an MTBF from three failures, which is barely more than a guess; mixing calendar hours and running hours; and averaging MTBFs instead of adding failure rates.\n\nThe sharp question for any MTBF: “In which hours, from how many failures, and over which ages?” A supplier’s figure from a handbook prediction can be far from what your site sees.',
+      parts: [
+        {
+          id: 'reliab',
+          title: 'Reliability as a number',
+          teach: [
+            'Reliability as a number is the chance that an asset still works after a given time under stated conditions, written R(t). R(1 year) = 0.95 means 95 out of 100 units are expected to run a year without failing.\n\nFor one machine you read MTBF and MTTR (mean time to repair) from the stop list. Here the question is what those numbers mean for a whole fleet, and what they do not mean.',
+          ],
+          why: [
+            'A chance per unit can be turned into a number of units in a fleet. That makes a number about time into an expectation for the whole fleet.',
+          ],
+          simpler: [
+            'Of a box of batteries kept in a drawer, most still work after a year. That share is the chance that a battery still works after a year, and with it you can predict how many in a big box are still good.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'rate',
+          title: 'Failure rate and MTBF',
+          teach: [
+            'From fleet data you get a failure rate: failures divided by the time all units ran together. 2,000 transformers for one year are 2,000 unit-years; 10 failures give 0.005 per unit-year, 0.5% a year.\n\nMTBF (mean time between failures) is one divided by that rate: 200 years. For parts that are thrown away rather than repaired, such as a bearing or a fuse, engineers say MTTF, mean time to failure.',
+          ],
+          why: [
+            'A fleet runs far more hours than one unit, so you add up the hours of all units. One divided by the failure rate gives the average time between failures.',
+          ],
+          simpler: [
+            'In a city, add up all the hours that all traffic lights were burning and divide the number of breakdowns by it. That tells you how often per hour a light fails, and turning that number round gives the average time between failures.',
+          ],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'notlife',
+          title: 'MTBF is not a life',
+          teach: [
+            'MTBF is not a life. The 200 years describes the random failures of today’s fleet, mostly young and middle-aged; wear-out at 40 to 60 years is not in it.\n\nThe same goes for a data sheet: a hard disk with “1.2 million hours MTBF” will not run for 137 years. It means that, within its rated life, roughly 0.7% of disks fail per year of running.',
+          ],
+          why: [
+            'The MTBF comes from how often the fleet fails now and says nothing about when a single unit wears out. Wear-out comes later and is not in it yet.',
+          ],
+          simpler: [
+            'That in a large forest a branch breaks off somewhere about every week says nothing about how long a branch stays on. It says how often it happens in the whole forest.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'const',
+          title: 'Constant failure rate',
+          teach: [
+            'If failures are random, you have a constant failure rate (Weibull beta around 1), and R(t) = e^(−t ÷ MTBF). At t = MTBF, R is about 37%: only about a third of units survive to the MTBF.\n\nFor short times R is about 1 − t ÷ MTBF. A pump with an MTBF of 5 years has about an 82% chance of a year without failure. With a constant rate, failure rates of parts in series simply add up.',
+          ],
+          why: ['With random failure every moment is equally risky, so units also fail early. That is why only a minority reach the MTBF.'],
+          simpler: [
+            'If you throw a die until a given number comes up, the average number of throws is a fair expectation. Yet more than a third of the players are still not done at that point.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'traps',
+          title: 'Pitfalls',
+          teach: [
+            'Pitfalls: an MTBF from three failures, which is barely more than a guess; mixing calendar hours and running hours; and averaging MTBFs instead of adding failure rates.\n\nThe sharp question for any MTBF: “In which hours, from how many failures, and over which ages?” A supplier’s figure from a handbook prediction can be far from what your site sees.',
+          ],
+          why: [
+            'A figure is only as good as the hours and failures behind it. With few failures or the wrong hours, the average says little about the fleet.',
+          ],
+          simpler: [
+            'A ride in an amusement park is open only in the season. Count breakdowns per calendar hour instead of per running hour and the ride looks more reliable than it is. And a few rides say little.',
+          ],
+          ask: ['r4', 'c1'],
+        },
+        {
+          id: 'case',
+          title: 'The conveyor drives',
+          example: {
+            kind: 'worked',
+            text: 'A distribution centre has 120 identical conveyor drives, each running 6,000 hours a year. In two years there were 18 drive failures.\n\nThat is 1,440,000 unit-hours and so a failure rate of about 0.0000125 per hour. MTBF is 80,000 running hours, about 13 years of running.\n\nExpected failures per year across the fleet: 9. Chance that one drive runs a year without failing, if failures are random: about 93%.\n\nSo the stores plan for about nine drive failures a year, not “MTBF 13 years, so nothing will fail”.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A distribution centre has 120 identical conveyor drives, each running 6,000 hours a year. In two years there were 18 drive failures.\n\nUnit-hours: 120 × 2 × 6,000 = 1,440,000. Failure rate: 18 ÷ 1,440,000 = 0.0000125 per hour. MTBF = 1 ÷ 0.0000125 = 80,000 running hours, about 13 years of running.\n\nExpected failures per year across the fleet: 120 × 6,000 ÷ 80,000 = 9. Chance that one drive runs a year without failing, if failures are random: e^(−6,000 ÷ 80,000) = e^(−0.075) = 92.8%.\n\nSo the stores plan for about nine drive failures a year, not “MTBF 13 years, so nothing will fail”.',
-      },
       said: 'What engineers say: “MTBF two hundred years? Sure, for the fleet. Tell me how many will fail next winter.”',
       recall: [
         {
-          q: 'A site has 500 identical valves. In one year 4 of them failed. What is the failure rate, in % per year?',
-          number: 0.8,
-          tolerance: 0.05,
-          unit: '% per year',
-          hint: 'Divide the failures by the unit-years, then multiply by 100.',
-          why: '4 ÷ 500 unit-years = 0.008 per year, so 0.8% a year (MTBF 125 years).',
+          q: 'What does R(1 year) = 0.95 mean for a fleet of 200 identical units?',
+          options: [
+            '95 units are expected to fail',
+            'About 190 units are expected to run the year without failing',
+            'A unit lasts 0.95 years on average',
+            'After a year 5% of the failures have been solved',
+          ],
+          answer: 'About 190 units are expected to run the year without failing',
+          why: 'R is the chance that a unit still works after a year. Of 200 units, 95% is about 190.',
         },
         {
-          q: 'A motor fails at random with an MTBF of 10 years. Which statement about a single year of running is closest?',
+          q: 'A site has 500 identical valves. In one year 4 failed. What is the failure rate?',
+          options: ['0.8% a year', '8% a year', '0.08% a year', '125% a year'],
+          answer: '0.8% a year',
+          why: 'The failure rate is failures divided by unit-years: 4 ÷ 500 = 0.008 a year, so 0.8% a year. The MTBF is 125 years.',
+        },
+        {
+          q: 'A maker quotes an MTBF of 100 years for a type of cable. What does that figure say?',
+          options: [
+            'A cable lasts about 100 years',
+            'Half of the cables have failed after 100 years',
+            'After 100 years a cable is written off',
+            'In the fleet about one in 100 cables fails per year',
+          ],
+          answer: 'In the fleet about one in 100 cables fails per year',
+          why: 'The MTBF follows from the fleet’s failures and says nothing about wear-out. One divided by 100 years is a failure rate of 1% a year.',
+        },
+        {
+          q: 'A motor fails at random with an MTBF of 10 years. Which statement about one year of running fits best?',
           options: [
             'About 1 in 10 motors runs the year without failing',
             'About 9 in 10 motors run the year without failing',
-            'About half the motors run the year without failing, as 10 years is the median life',
-            'About 99 in 100 motors run the year without failing, as 10 years is a long life',
+            'About half run the year without failing, as 10 years is the median life',
+            'About 99 in 100 run the year without failing, as 10 years is long',
           ],
           answer: 'About 9 in 10 motors run the year without failing',
-          why: 'For a short time R ≈ 1 − t ÷ MTBF = 1 − 1 ÷ 10, so about 90% run the year without failing. MTBF is not a median life: at t = MTBF only about 37% are still running.',
+          why: 'For a short time R is about 1 − t ÷ MTBF = 1 − 1 ÷ 10, so about 90% run the year without failing. MTBF is not a median life: at t = MTBF only about 37% are still running.',
         },
         {
-          q: 'Failures are random (constant failure rate). What share of units is still running at an age equal to the MTBF?',
-          options: ['About 37%', 'About 50%', 'About 63%', 'About 90%'],
+          q: 'Two parts in series fail at random, at 0.02 and 0.03 failures a year. What is the failure rate of the pair?',
+          options: ['0.05 failures a year', '0.025 failures a year', '0.0006 failures a year', '0.03 failures a year'],
+          answer: '0.05 failures a year',
+          why: 'In series any failure stops the pair, so constant failure rates add up: 0.02 + 0.03 = 0.05 a year, an MTBF of 20 years.',
+        },
+        {
+          q: 'Failures are random (constant failure rate). What share of the units is still running at an age equal to the MTBF?',
+          options: ['About 63%', 'About 90%', 'About 37%', 'About 50%'],
           answer: 'About 37%',
           why: 'R(MTBF) = e^(−1) = 0.368. The 63% is the share that has failed by then.',
         },
+      ],
+      practice: [
         {
-          q: 'Two parts in series fail at random, at 0.02 and 0.03 failures per year. What is the failure rate of the pair?',
-          options: ['0.025 failures per year', '0.0006 failures per year', '0.05 failures per year', '0.03 failures per year'],
-          answer: '0.05 failures per year',
-          why: 'In series either failure stops the pair, so constant failure rates add: 0.02 + 0.03 = 0.05 a year, an MTBF of 20 years.',
+          q: 'Put the steps to get an MTBF from fleet data in order.',
+          kind: 'order',
+          items: ['Add up the unit-years of the fleet', 'Divide the failures by the unit-years', 'Divide one by that failure rate'],
+          why: 'First the shared running time, then the failure rate, and the MTBF is the inverse of it.',
+        },
+        {
+          q: 'Which of these are pitfalls with an MTBF? Select all that apply.',
+          kind: 'all',
+          options: [
+            'Using a figure from a long series of failures',
+            'Using an MTBF from three failures',
+            'Mixing calendar hours and running hours',
+            'Averaging MTBFs instead of adding failure rates',
+          ],
+          answers: ['Using an MTBF from three failures', 'Mixing calendar hours and running hours', 'Averaging MTBFs instead of adding failure rates'],
+          why: 'Few failures, the wrong hours and averaged MTBFs give a figure that means nothing. A long series of failures is the good basis.',
         },
       ],
       situation: {
@@ -2583,54 +2691,152 @@ export default {
           why: 'Twenty of the 24 hours lost per failure are waiting. Cutting the wait to a few hours saves far more than an hour off the repair or 10% more time between failures.',
         },
       ],
-      teach: [
-        'Availability is MTBF ÷ (MTBF + MTTR): the share of time the asset can run. The module Maintenance computes it from the stop list.\n\nTextbooks split it in two. Inherent availability counts only the active repair time, the hands-on work of fixing it: what the design and the repair skills allow. Operational availability counts the whole stop, from failure to running again, which is what an MTTR from a stop list gives you.',
-        'The difference is the waiting: noticing the failure, finding a technician, getting a permit and the logistic delay of waiting for parts. Example: MTBF 2,000 hours, active repair 4 hours: inherent availability 2,000 ÷ 2,004 = 99.80%.\n\nAdd 20 hours of waiting and the whole stop is 24 hours: operational availability 2,000 ÷ 2,024 = 98.81%. At 8,000 running hours a year that is 4 failures: 96 hours lost instead of 16.',
-        'In many plants waiting is the biggest share of downtime, not the repair. That makes spares and response time reliability levers, just like MTBF: a part on the shelf next to the line, a kit ready for the job, a technician on call for the bottleneck.\n\nThe next lessons in this topic work out which spares to stock and how to compare repair and replacement over the life.',
-        'Downtime cost per year = failures per year × hours down per failure × cost per hour. The cost per hour is lost margin only where output is really lost, on a bottleneck or a sold-out line; elsewhere it is mostly overtime to catch up.\n\nExample: 4 failures × 24 hours × €1,200 = €115,200 a year. Cut the waiting to 4 hours and the stop drops to 8 hours: €38,400, a saving of €76,800 a year.',
-        'Availability alone can mislead. 99% sounds high, but on an asset that runs all year it is 87.6 hours down. The same 99% from one long stop or fifty short ones hurts differently: short, frequent stops upset quality and start-ups.\n\nGrid operators split outage minutes the same way: in 2025 unplanned outages left a Dutch customer without power for about 23 minutes, from about 0.32 interruptions of about 74 minutes each (Netbeheer Nederland); planned work added about 27 minutes. Report how often and how long, not just the percentage.',
+      parts: [
+        {
+          id: 'split',
+          title: 'Two kinds of availability',
+          teach: [
+            'Availability is MTBF ÷ (MTBF + MTTR): the share of time the asset can run.\n\nTextbooks split it in two. Inherent availability counts only the active repair time, the hands-on work of fixing it: what the design and the repair skills allow. Operational availability counts the whole stop, from failure to running again, which is what an MTTR from a stop list gives you.',
+          ],
+          why: ['Counting only the hands-on work shows what the design allows. Counting the whole stop shows what the plant really experiences.'],
+          simpler: [
+            'A visit to the dentist is short in itself. But your absence from work also counts the waiting, the forms and finding a free chair. Only the treatment is inherent; the whole absence is operational.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'wait',
+          title: 'Where the time goes',
+          teach: [
+            'The difference is the waiting: noticing the failure, finding a technician, getting a permit and the logistic delay of waiting for parts. Example: with an MTBF of 2,000 hours and 4 hours of active repair, inherent availability is 99.80%.\n\nAdd 20 hours of waiting and the whole stop is 24 hours: operational availability falls to 98.81%. At 8,000 running hours a year that is 4 failures: 96 hours lost instead of 16.',
+          ],
+          why: [
+            'Waiting counts as heavily as repairing, because the machine is down in both cases. With a lot of waiting per failure, the lost time adds up fast.',
+          ],
+          simpler: [
+            'Filling in a passport application takes little time, but waiting for an appointment, the photo and the delivery takes days. The waiting is most of the time until you hold the document.',
+          ],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'lever',
+          title: 'Spares and response time',
+          teach: [
+            'In many plants waiting is the biggest share of downtime, not the repair. That makes spares and response time reliability levers, just like MTBF: a part on the shelf next to the line, a kit ready for the job, a technician on call for the bottleneck.\n\nHow much of such a part to hold is its own trade-off between cost and risk.',
+          ],
+          why: [
+            'Downtime per failure depends on the repair and on the waiting. Whoever cuts the waiting wins as much time as whoever makes the failure rarer.',
+          ],
+          simpler: [
+            'Someone with a spare key in a key box by the gate stands outside far shorter than someone who has to call a locksmith. Close and ready beats faster fixing.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'cost',
+          title: 'What downtime costs',
+          teach: [
+            'Downtime cost per year = failures per year × hours down per failure × cost per hour. The cost per hour is lost margin only where output is really lost, on a bottleneck or a sold-out line; elsewhere it is mostly overtime to catch up.\n\nWith 4 failures of 24 hours at €1,200 an hour, that is €115,200 a year. If the waiting is cut so that the stop falls to 8 hours, it is €38,400: a saving of €76,800 a year.',
+          ],
+          why: ['Downtime only costs real money when the output cannot be made up. Where it can, the cost lies in the catching up.'],
+          simpler: [
+            'A hairdresser who is closed for an hour only misses the customers who do not come back. A customer who comes the next day is simply helped later and costs a little extra effort at most.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'report',
+          title: 'Percentage and pattern',
+          teach: [
+            'Availability alone can mislead. 99% sounds high, but for an asset that runs all year it is 87.6 hours down. The same 99% from one long stop or fifty short ones hurts differently: short, frequent stops upset quality and start-ups.',
+            'Grid operators split outage minutes the same way: in 2024 a Dutch customer was without power for about 24 minutes because of unplanned interruptions, from about 0.34 interruptions of about 70 minutes each (Netbeheer Nederland). Always report how often and how long, not only the percentage.',
+          ],
+          why: [
+            'A percentage hides how the downtime is spread. Many short stops and few long ones give the same figure but a different problem.',
+            'Outage time is frequency times duration. Those are different levers, so you report them separately.',
+          ],
+          simpler: [
+            'A train that is on time on most journeys can still be out for a whole day. A traveller notices the difference between being a little late every time and having nothing for a day.',
+            'A weather station reports not only the year’s rainfall but also how many showers there were and how long they lasted. One heavy downpour is a different problem from many light showers.',
+          ],
+          ask: ['r5'],
+        },
+        {
+          id: 'case',
+          title: 'The bottleneck filler',
+          example: {
+            kind: 'worked',
+            text: 'A bottleneck filler runs 6,000 hours a year and fails 6 times: MTBF 1,000 hours. Each repair takes 1.5 hours of hands-on work, but the parts come from a central store 2 km away and the technician is often on another line: on average 3.5 hours of waiting. Lost margin: €2,000 per hour.\n\nInherent availability is 99.85%, operational 99.50%. Downtime is 6 stops of 5 hours: 30 hours, or €60,000 a year.\n\nThe team puts a €5,000 kit of critical spares at the line and gives the filler first call on the technician. Waiting falls to 1 hour: 6 stops of 2.5 hours, 15 hours, €30,000 a year. Saving €30,000 a year for a €5,000 kit.',
+          },
+          ask: ['r3'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A bottleneck filler runs 6,000 hours a year and fails 6 times: MTBF 1,000 hours. Each repair takes 1.5 hours of hands-on work, but the parts come from a central store 2 km away and the technician is often on another line: on average 3.5 hours of waiting. Lost margin: €2,000 per hour.\n\nInherent availability: 1,000 ÷ 1,001.5 = 99.85%. Operational: 1,000 ÷ 1,005 = 99.50%. Downtime: 6 × 5 hours = 30 hours, × €2,000 = €60,000 a year.\n\nThe team puts a €5,000 kit of critical spares at the line and gives the filler first call on the technician. Waiting falls to 1 hour: 6 × 2.5 = 15 hours, €30,000 a year. Saving €30,000 a year for a €5,000 kit.',
-      },
       said: 'What engineers say: “The repair took an hour. The other four were the walk to the store and the search for the key.”',
       recall: [
         {
-          q: 'A machine has an MTBF of 400 hours, and each failure stops it for 8 hours in total, from failure to running again. What is its operational availability, in %?',
-          number: 98.04,
-          tolerance: 0.1,
-          unit: '%',
-          hint: 'Divide the MTBF by the MTBF plus the whole stop per failure.',
-          why: '400 ÷ (400 + 8) = 400 ÷ 408 = 0.9804, so 98.04%.',
+          q: 'A machine has an MTBF of 400 hours, and each failure stops the machine for 8 hours in all, from failure to running again. What is the operational availability?',
+          options: ['95%', '98%', '99.8%', '92%'],
+          answer: '98%',
+          why: '400 ÷ (400 + 8) = 400 ÷ 408 = 0.9804, so about 98%.',
         },
         {
-          q: 'A press is not a bottleneck: the line behind it has spare capacity. How do you count the cost per hour of its downtime?',
+          q: 'A press is not a bottleneck: the line behind it has spare capacity. How do you count the cost per hour of the press’s downtime?',
           options: [
-            'At the full margin per hour, as on a bottleneck',
-            'At zero, since downtime on that press costs nothing',
             'Mostly as overtime to catch up, not as lost margin',
+            'At the full margin per hour, as on a bottleneck',
+            'At zero, because downtime of that press costs nothing',
             'At the technician’s hourly rate for the repair',
           ],
           answer: 'Mostly as overtime to catch up, not as lost margin',
-          why: 'The cost per hour is lost margin only where output is really lost, on a bottleneck or a sold-out line. Elsewhere it is mostly overtime to catch up.',
+          why: 'The cost per hour is lost margin only where output is really lost. Elsewhere it is mostly overtime to catch up.',
         },
         {
           q: 'What does operational availability count that inherent availability leaves out?',
           options: [
             'The planned stops for preventive maintenance',
+            'The time the technician is actually working on it',
             'Waiting for people, permits and parts',
-            'The hands-on repair time of the technician',
-            'The time the machine is running normally',
+            'The time the machine is simply running',
           ],
           answer: 'Waiting for people, permits and parts',
-          why: 'Inherent availability counts only active repair; operational availability counts the whole stop, including every kind of waiting.',
+          why: 'Inherent availability counts only the active repair; operational availability counts the whole stop, with every kind of waiting.',
         },
         {
-          q: 'An asset runs all year round, 8,760 hours. Its availability is 99%. Roughly how long is it down per year?',
-          options: ['About 88 hours a year', 'About 9 hours in a year', 'About 1 hour a week', 'About 1 hour a day'],
+          q: 'An asset runs all year, 8,760 hours. Its availability is 99%. About how long is it down per year?',
+          options: ['About 9 hours a year', 'About 1 hour a week', 'About 1 hour a day', 'About 88 hours a year'],
           answer: 'About 88 hours a year',
           why: '1% of 8,760 hours is 87.6 hours, more than three and a half days.',
+        },
+        {
+          q: 'Why are spares and response time reliability levers just like MTBF?',
+          options: [
+            'They raise the asset’s own MTBF',
+            'They shorten the downtime per failure, which counts as heavily',
+            'They shorten the active repair time of the hands-on work',
+            'They lower the number of failures per year',
+          ],
+          answer: 'They shorten the downtime per failure, which counts as heavily',
+          why: 'Lost time is failures times downtime per failure. Cutting the waiting shrinks the second factor, just as a higher MTBF shrinks the first.',
+        },
+        {
+          q: 'What do you report besides the availability percentage? Select all that apply.',
+          kind: 'all',
+          options: ['Next year’s expected turnover', 'How often the asset stopped', 'How long a stop lasted', 'Where the time went during the stop'],
+          answers: ['How often the asset stopped', 'How long a stop lasted', 'Where the time went during the stop'],
+          why: 'A percentage hides how often and how long the stops were and where the time went. Next year’s turnover says nothing about downtime.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it measures.',
+          kind: 'match',
+          pairs: [
+            ['Inherent availability', 'Counts only the active repair time'],
+            ['Operational availability', 'Counts the whole stop, waiting included'],
+            ['Active repair time', 'The hands-on work of fixing the failure'],
+            ['Logistic delay', 'Waiting until parts are at the job'],
+          ],
+          why: 'Inherent and operational differ exactly in the waiting; active repair and logistic delay are two of its parts.',
         },
       ],
       situation: {
@@ -2684,56 +2890,160 @@ export default {
           why: 'A spare like this is insurance. Judge it on the downtime it saves while you wait for a new one (the lead time), compared with the yearly cost of keeping it (the holding cost), not on how often it is used.',
         },
       ],
-      teach: [
-        'Spares fall into three groups. Consumables, such as filters and belts, are used regularly and run on a reorder point: when stock drops to that level, you order again. Repairables, such as motors and pumps, go out to a workshop for overhaul and come back.\n\nAn insurance spare, also called a critical spare, is rarely used, expensive and slow to get, and it protects a critical asset. Judge it on the risk it covers, not on how often it moves.',
-        'The basic test: stock the part if the expected cost of not having it is higher than the cost of holding it.\n\nHolding cost is the yearly cost of keeping it: capital tied up, space, insurance, ageing and obsolescence (the part becoming useless). For spares it is often put at 15 to 25% of the part value per year, a rule of thumb. Expected shortage cost is the chance of failure per year times the downtime cost during the lead time.',
-        'Lead time, from ordering a part until it is on site, is the big lever. A new gearbox may take 16 weeks; a repair shop may rebuild one in two weeks; a sister site may lend one in two days.\n\nShorter lead time lowers the downtime and can make the shelf spare unnecessary. Grid operators pool distribution transformers and mobile units across regions for this reason; after 2021, lead times for new transformers stretched to a year or more in many countries.',
-        'A spare on the shelf must work on the day. Motor and gearbox shafts in storage need turning now and then to protect the bearings; rubber seals age; electronics can need firmware or batteries.\n\nThe question that exposes a weak spares policy: “When did we last check that this spare fits and works, and does the CMMS show where it is?” The CMMS is the maintenance software that holds assets, work orders and stock.',
-        'Common waste sits elsewhere: dead stock. Spares for machines scrapped years ago, the same part stocked under three part numbers, and min/max levels a technician set once and nobody reviewed. Min/max means: reorder when stock hits the minimum, up to the maximum.\n\nA spares review cuts this dead stock first, before touching the insurance spares. Finance and maintenance may argue about the gearbox; nobody argues for parts of a machine that left in 2015.',
+      parts: [
+        {
+          id: 'groups',
+          title: 'Three kinds of spares',
+          teach: [
+            'Spares fall into three groups. Consumables, such as filters and belts, are used regularly and run on a reorder point: when stock drops to that level, you order again. Repairables, such as motors and pumps, go out to a workshop for overhaul and come back.\n\nAn insurance spare, also called a critical spare, is rarely used, expensive and slow to get, and it protects a critical asset. Judge it on the risk it covers, not on how often it moves.',
+          ],
+          why: [
+            'Each group has its own logic: use drives the ordering, repairables go back and forth, and an insurance spare is judged on risk. So you pick the right rule per part.',
+          ],
+          simpler: [
+            'In a first-aid box you use plasters often and refill them when the box is nearly empty. A defibrillator hangs for years unused but must not be missing. The first you steer on use, the second on risk.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'basis',
+          title: 'The basic test',
+          teach: [
+            'The basic test: stock the part if the expected cost of not having it is higher than the cost of holding it.\n\nHolding cost is the yearly cost of keeping it: capital tied up, space, insurance, ageing and obsolescence (the part becoming useless). For spares it is often put at 15 to 25% of the part value per year, a rule of thumb. Expected shortage cost is the chance of failure per year times the downtime cost during the lead time.',
+          ],
+          why: ['A part on the shelf costs money every year, and not having it costs money with some chance. The test sets those two against each other.'],
+          simpler: [
+            'A spare pair of glasses in a drawer costs next to nothing, but saves days without sight if the pair breaks. You keep it when being unable to see costs more than the space in the drawer.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'lead',
+          title: 'Lead time as a lever',
+          teach: [
+            'Lead time, from ordering a part until it is on site, is the big lever. A new gearbox may take 16 weeks; a repair shop may rebuild one in two weeks; a sister site may lend one in two days.\n\nShorter lead time lowers the downtime and can make the shelf spare unnecessary. Grid operators pool distribution transformers and mobile units across regions for this reason; after 2021, lead times for new transformers stretched sharply in many countries.',
+          ],
+          why: ['The shelf spare covers the wait until a new part arrives. If that wait gets shorter, there is less to cover.'],
+          simpler: [
+            'If you need flowers for tomorrow, you need not keep any when the florist delivers the same day. The shorter the lead time, the less you have to hold yourself.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'shelf',
+          title: 'Working on the day',
+          teach: [
+            'A spare on the shelf must work on the day. Motor and gearbox shafts in storage need turning now and then to protect the bearings; rubber seals age; electronics can need firmware or batteries.\n\nThe question that exposes a weak spares policy: “When did we last check that this spare fits and works, and does the CMMS show where it is?” The CMMS is the maintenance software that holds assets, work orders and stock.',
+          ],
+          why: ['A part that lies for years changes: bearings, rubber and batteries age. Only by testing it do you know it still works on the day.'],
+          simpler: [
+            'A drill that has lain in the shed for years has a flat battery and stiff seals. Anyone who does not test it now and then finds out only when it is needed.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'dead',
+          title: 'Dead stock',
+          teach: [
+            'Common waste sits elsewhere: dead stock. Spares for machines scrapped years ago, the same part stocked under three part numbers, and min/max levels a technician set once and nobody reviewed. Min/max means: reorder when stock hits the minimum, up to the maximum.\n\nA spares review cuts this dead stock first, before touching the insurance spares. Finance and maintenance may argue about the gearbox; nobody argues for parts of a machine that left in 2015.',
+          ],
+          why: [
+            'Dead stock costs money and protects nothing, so cutting it is uncontroversial. It frees space and capital before you make the hard choices.',
+          ],
+          simpler: [
+            'In an attic stand things for appliances long gone, and many things are there twice. Clearing out starts there, not with the costly emergency supplies.',
+          ],
+          ask: ['r5', 'c0'],
+        },
+        {
+          id: 'case',
+          title: 'The spare gearbox',
+          example: {
+            kind: 'faded',
+            text: 'A plastics plant keeps an €80,000 spare gearbox for its main extruder (the machine that melts and pushes plastic through a die). The extruder runs 24/7 and loses €1,500 of margin per hour when it stops. A new gearbox takes 14 weeks to deliver.\n\nBased on the plant’s history, the gearbox fails about once in 20 years. Holding cost is 20% per year. The finance controller wants to sell the spare to free up working capital, the cash tied up in stock.',
+            ask: 'What would you do next?',
+            reveal: 'Do the numbers first. Holding cost is 20% of €80,000: €16,000 per year. Without the spare, a failure means 14 weeks of downtime, over 2,300 hours, at €1,500 an hour about €3.5 million.\n\nAt a 5% yearly chance (once in 20 years), the expected shortage cost is about €176,000 per year, eleven times the holding cost. Keep it.\n\nThen test the alternatives that could change the answer: can a repair shop rebuild the gearbox in two weeks, can a sister site share one spare, can the OEM guarantee a shorter lead time? And check that the spare is still in good condition.',
+          },
+          ask: ['r6'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A plastics plant keeps an €80,000 spare gearbox for its main extruder (the machine that melts and pushes plastic through a die). The extruder runs 24/7 and loses €1,500 of margin per hour when it stops. A new gearbox takes 14 weeks to deliver.\n\nBased on the plant’s history, the gearbox fails about once in 20 years. Holding cost is 20% per year. The finance controller wants to sell the spare to free up working capital, the cash tied up in stock.',
-        ask: 'What would you do next?',
-        reveal: 'Do the numbers first. Holding cost: 20% of €80,000 = €16,000 per year. Without the spare, a failure means 14 weeks × 168 hours = 2,352 hours of downtime × €1,500 = about €3.5 million.\n\nAt a 5% yearly chance (once in 20 years), the expected shortage cost is about €176,000 per year, eleven times the holding cost. Keep it.\n\nThen test the alternatives that could change the answer: can a repair shop rebuild the gearbox in two weeks, can a sister site share one spare, can the OEM guarantee a shorter lead time? And check that the spare is still in good condition.',
-      },
       said: 'What engineers say: “That gearbox is insurance. You don’t judge insurance by how often you claim.”',
       recall: [
         {
-          q: 'A €40,000 spare protects a machine with a 2% yearly chance of failure. Without the spare you lose 800 hours of production at €500 of margin per hour. What is the expected cost per year of not stocking it?',
-          number: 8000,
-          tolerance: 200,
-          unit: '€',
-          hint: 'Work out what one failure costs without the spare, then multiply by the yearly chance.',
-          why: '800 × €500 = €400,000 per failure × 2% = €8,000 per year, about the same as a 20% holding cost (€8,000), so other factors decide.',
+          q: 'How do you work out the expected shortage cost per year when a critical spare is missing?',
+          options: [
+            'The purchase price of the part times the chance of failure',
+            'The yearly holding cost divided by the lead time',
+            'The chance of failure per year times the downtime cost during the lead time',
+            'The downtime cost per hour times the number of hours in a year',
+          ],
+          answer: 'The chance of failure per year times the downtime cost during the lead time',
+          why: 'A shortage only costs money when a failure comes and the part is missing. So you weigh the downtime cost during the lead time by the chance of failure per year.',
         },
         {
-          q: 'As a rule of thumb, what does it cost per year to hold a spare?',
+          q: 'As a rule of thumb, what does it cost per year to hold a spare part?',
           options: ['About 2 to 5% of its value', 'About 5 to 10% of its value', 'About 50% of its value', 'About 15 to 25% of its value'],
           answer: 'About 15 to 25% of its value',
           why: 'Capital, space, insurance, ageing and obsolescence add up to roughly 15 to 25% a year.',
         },
         {
-          q: 'Which change most often removes the need for an expensive insurance spare, such as a spare gearbox?',
+          q: 'Which change most often makes an expensive insurance spare, such as a spare gearbox, unnecessary?',
           options: [
-            'Raising its reorder point so a new one is ordered sooner',
-            'Shorter lead time, via a repair shop or a shared pool',
-            'Moving it to a different warehouse closer to the machine',
-            'Adding a yearly inspection of the spare to the PM plan',
+            'Raising the reorder point so a new one is ordered sooner',
+            'Shorter lead time, through a repair shop or a pool',
+            'Moving it to another store closer to the machine',
+            'Putting a yearly inspection of the spare in the PM plan',
           ],
-          answer: 'Shorter lead time, via a repair shop or a shared pool',
-          why: 'Shorter lead time cuts the downtime a failure causes, which is what the spare insures.',
+          answer: 'Shorter lead time, through a repair shop or a pool',
+          why: 'Shorter lead time lowers the downtime after a failure, and that downtime is exactly what the spare insures.',
         },
         {
-          q: 'A spare motor has sat in the store for four years. What should regular store maintenance include?',
+          q: 'A spare motor has been in the store for four years. What belongs in its care in storage?',
           options: [
             'Turning the shaft now and then to protect the bearings',
-            'Nothing: sealed motors do not age while they sit in storage',
+            'Nothing: sealed motors do not age while they are stored',
             'Keeping the motor outdoors so it can breathe',
-            'Replacing the bearings yearly, even without use',
+            'Replacing the bearings once a year, even without use',
           ],
           answer: 'Turning the shaft now and then to protect the bearings',
-          why: 'Standing still, especially with vibration nearby, can damage bearings; turning the shaft spreads the grease and moves the load to a fresh spot.',
+          why: 'Standing still, especially with vibration nearby, can damage bearings; turning spreads the grease and moves the load to a fresh spot.',
+        },
+        {
+          q: 'Motors and pumps that go to a workshop for overhaul and come back: which group of spares do they belong to?',
+          options: ['Consumables', 'Repairables', 'Insurance spares', 'Dead stock'],
+          answer: 'Repairables',
+          why: 'Repairables go to a workshop and come back. Consumables are used up; insurance spares are held against risk.',
+        },
+        {
+          q: 'Which of these belong to dead stock? Select all that apply.',
+          kind: 'all',
+          options: [
+            'A critical spare that has lain unused for years',
+            'Spares for a machine scrapped years ago',
+            'The same part under three part numbers',
+            'Min/max levels nobody reviewed',
+          ],
+          answers: ['Spares for a machine scrapped years ago', 'The same part under three part numbers', 'Min/max levels nobody reviewed'],
+          why: 'Dead stock is stock with no purpose or no one watching. A critical spare that was never used can be money well kept.',
+        },
+        {
+          q: 'A consumable such as a filter runs down. When do you order again?',
+          options: ['When the last filter is used up', 'On the first of the month', 'When stock reaches the reorder point', 'When a technician asks for it'],
+          answer: 'When stock reaches the reorder point',
+          why: 'The reorder point is chosen so that the new part arrives before the shelf is empty.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Insurance spare', 'Rarely used, expensive, protects a critical asset'],
+            ['Holding cost', 'What keeping it costs per year: capital, space, ageing'],
+            ['Lead time', 'From ordering until the part is on site'],
+            ['Min/max', 'Reorder at the minimum, up to the maximum'],
+          ],
+          why: 'Each term is part of the trade-off between holding stock and the risk of a shortage.',
         },
       ],
       situation: {
@@ -2786,61 +3096,172 @@ export default {
           why: 'For pumps, fans and compressors that run a lot, energy usually dwarfs the purchase price (a rule of thumb from pump industry guides; check per case).',
         },
       ],
-      teach: [
-        'Life-cycle cost (LCC) adds up everything an asset costs over its life: purchase, installation, energy, operation, maintenance, downtime and disposal. The purchase price is only the visible part.\n\nFor pumps, fans and compressors running most of the year, energy is often the biggest cost and the purchase price can be 10% or less. That is a rule of thumb, backed by pump-industry guides such as the Europump and Hydraulic Institute guide on pump life-cycle costs (2001).',
-        'Compare options over the same time horizon, and bring future costs back to today with a discount rate: the yearly return the company expects on its money. At 8% a year, €1 spent ten years from now has a present value of about €0.46, because 1 ÷ 1.08 to the power 10 = 0.46.\n\nWithout discounting, future costs weigh too heavily: options that are cheap now but costly later look worse than they are, and high-investment options look better.',
-        'Equivalent annual cost turns each option’s total into one yearly figure, like a mortgage payment. That helps when lives differ: a pump that lasts 10 years against one that lasts 15.\n\nWhich rate to use is a classic argument. Finance often uses the company’s cost of capital (what it pays for its money), commonly around 6 to 10%; regulated grid operators work with a rate set by the regulator. A higher rate favours cheap-now options. Ask which rate was used and how the answer moves at two points higher.',
-        'Repair or replace is not “repair cost versus new price”. Compare the future costs of keeping the old asset (repairs, rising failures, downtime, energy) with the future costs of the new one, including its price.\n\nWhat was spent on the old asset in the past is a sunk cost and does not count. Some firms use “replace when the repair costs over 50 to 60% of new”; that is a crude rule of thumb, not an analysis.',
-        'Downtime cost often decides the case and is the most disputed number. Lost margin only counts if the lost output cannot be made up, typically on a bottleneck. Elsewhere the real cost may be overtime.\n\nThe question that exposes a weak case: “Where does this cost per hour come from, and do we actually lose the sale?” Then check how much the answer moves if the energy price or the failure rate changes.',
+      parts: [
+        {
+          id: 'total',
+          title: 'All costs over the life',
+          teach: [
+            'Life-cycle cost (LCC) adds up everything an asset costs over its life: purchase, installation, energy, operation, maintenance, downtime and disposal. The purchase price is only the visible part.\n\nFor pumps, fans and compressors running most of the year, energy is often the biggest cost and the purchase price can be 10% or less. That is a rule of thumb, backed by pump-industry guides such as the Europump and Hydraulic Institute guide on pump life-cycle costs (2001).',
+          ],
+          why: ['The purchase price is a one-off, but energy and maintenance run on every year. Over a long life that second part often weighs more.'],
+          simpler: [
+            'A cheap coffee machine costs little to buy, but the beans, the descaling and a broken jug come on top. After years, the purchase is only a small part of the total.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'discount',
+          title: 'Bringing costs back to today',
+          teach: [
+            'Compare options over the same time horizon, and bring future costs back to today with a discount rate: the yearly return the company expects on its money. At 8% a year, €1 spent ten years from now has a present value of about €0.46.\n\nWithout discounting, future costs weigh too heavily: options that are cheap now but costly later look worse than they are, and high-investment options look better.',
+          ],
+          why: [
+            'Money you hold now can earn a return. So a later cost is worth less today, and you compare options fairly only when you bring them back to the same day.',
+          ],
+          simpler: [
+            'If someone promises you money you will only get after a long time, you would rather take a slightly smaller amount now: you put it on a savings account and it grows. That is why a later cost is worth less today.',
+          ],
+          ask: ['r0', 'r3'],
+        },
+        {
+          id: 'annual',
+          title: 'Annual cost and the rate',
+          teach: [
+            'Equivalent annual cost turns each option’s total into one yearly figure, like a mortgage payment. That helps when lives differ: a pump that lasts 10 years against one that lasts 15.\n\nWhich rate to use is a classic argument. Finance often uses the company’s cost of capital (what it pays for its money), commonly around 6 to 10%; regulated grid operators work with a rate set by the regulator. A higher rate favours cheap-now options. Ask which rate was used and how the answer moves at two points higher.',
+          ],
+          why: [
+            'An option with a long life costs more in total but also lasts longer. Spreading the total over the years lets you compare what it costs per year.',
+          ],
+          simpler: [
+            'If you compare a short-lived and a long-lived vacuum cleaner, you divide the total of each by the years it lasts. Only then do you see what each costs per year.',
+          ],
+          ask: ['r6', 'c0'],
+        },
+        {
+          id: 'replace',
+          title: 'Repair or replace',
+          teach: [
+            'Repair or replace is not “repair cost versus new price”. Compare the future costs of keeping the old asset (repairs, rising failures, downtime, energy) with the future costs of the new one, including its price.\n\nWhat was spent on the old asset in the past is a sunk cost and does not count. Some firms use “replace when the repair costs over 50 to 60% of new”; that is a crude rule of thumb, not an analysis.',
+          ],
+          why: [
+            'What is already spent does not come back, whichever you choose. Only what the options cost differently from now on can steer the decision.',
+          ],
+          simpler: [
+            'Someone who has already put a lot of money into repairing an old washing machine looks only at what keeping it and buying a new one cost from now on. The past does not come back, whichever you choose.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'downtime',
+          title: 'The cost of downtime',
+          teach: [
+            'Downtime cost often decides the case and is the most disputed number. Lost margin only counts if the lost output cannot be made up, typically on a bottleneck. Elsewhere the real cost may be overtime.\n\nThe question that exposes a weak case: “Where does this cost per hour come from, and do we actually lose the sale?” Then check how much the answer moves if the energy price or the failure rate changes.',
+          ],
+          why: ['An hourly figure for downtime is an assumption about lost sales. Test it, because a small change in it can turn the whole decision.'],
+          simpler: [
+            'If an auction starts an hour late, everything is still sold, only later: the cost is in overtime. If the auction is cancelled with no catch-up day, the turnover is gone.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'case',
+          title: 'The old compressor',
+          example: {
+            kind: 'faded',
+            text: 'A 20-year-old 90 kW fixed-speed air compressor needs an airend overhaul (the airend is the pair of screws that compresses the air): quote €18,000. It uses about 500,000 kWh a year at €0.20 per kWh. A new variable-speed (VSD) compressor, whose motor slows down when less air is needed, costs €65,000; the vendor claims 25% energy savings.\n\nMaintenance on the old unit is €8,000 a year and rising; on the new one about €3,000. The maintenance manager wants to repair: “€18k is a lot less than €65k.”',
+            ask: 'What would you do next?',
+            reveal: 'Compare the future costs, not the two prices. Energy costs about €100,000 a year, so 25% saves €25,000 a year. Maintenance saving: about €5,000 a year. The extra investment is €47,000, so a simple payback time of about 1.6 years.\n\nThat looks strong, but test the claim. VSD savings depend on how much the air demand varies; on a near-constant full load they are small. Log the actual demand for two weeks before deciding.\n\nAlso check leaks first: leaks often waste 20 to 30% of compressed air (a rule of thumb from the US Department of Energy’s compressed-air guidance), and fixing them shrinks the load for either option.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A 20-year-old 90 kW fixed-speed air compressor needs an airend overhaul (the airend is the pair of screws that compresses the air): quote €18,000. It uses about 500,000 kWh a year at €0.20 per kWh. A new variable-speed (VSD) compressor, whose motor slows down when less air is needed, costs €65,000; the vendor claims 25% energy savings.\n\nMaintenance on the old unit is €8,000 a year and rising; on the new one about €3,000. The maintenance manager wants to repair: “€18k is a lot less than €65k.”',
-        ask: 'What would you do next?',
-        reveal: 'Compare the future costs, not the two prices. Energy: 500,000 kWh × €0.20 = €100,000 a year, so 25% saves €25,000 a year. Maintenance saving: about €5,000 a year. Extra investment: €65,000 − €18,000 = €47,000, so a simple payback time of about 1.6 years (47,000 ÷ 30,000).\n\nThat looks strong, but test the claim. VSD savings depend on how much the air demand varies; on a near-constant full load they are small. Log the actual demand for two weeks before deciding.\n\nAlso check leaks first: leaks often waste 20 to 30% of compressed air (a rule of thumb from the US Department of Energy’s compressed-air guidance), and fixing them shrinks the load for either option.',
-      },
       said: 'What engineers say: “Don’t tell me the repair is cheaper. Tell me what the next ten years cost both ways.”',
       recall: [
         {
-          q: 'At an 8% yearly discount rate, what is €100,000 spent ten years from now worth today?',
-          number: 46300,
-          tolerance: 500,
-          unit: '€',
-          hint: 'Divide the amount by 1.08 raised to the power of the number of years.',
-          why: '€100,000 ÷ 1.08 to the power 10 = €100,000 ÷ 2.159 ≈ €46,300.',
+          q: 'A cost ten years from now is discounted at 8% a year. How does its value today compare with the amount itself?',
+          options: [
+            'It is worth less than half today',
+            'It is worth just as much today',
+            'It is worth more today, because prices rise',
+            'It is worth about 80% today',
+          ],
+          answer: 'It is worth less than half today',
+          why: 'A later cost counts for less today: at 8% a year, €1 in ten years is worth about €0.46, so less than half.',
         },
         {
-          q: 'A machine had a €120,000 overhaul last year. Now it needs another €30,000 repair. How does last year’s €120,000 count in the decision?',
+          q: 'A machine had an overhaul of €120,000 last year. Now another repair of €30,000 is needed. How does last year’s €120,000 count in the decision?',
           options: [
             'It argues for repairing, to protect the investment',
-            'It should be spread over the remaining life',
+            'You must spread it over the remaining life',
             'It does not count: it is a sunk cost',
-            'It argues for replacing, since the machine is costly',
+            'It argues for replacing, because the machine is expensive',
           ],
           answer: 'It does not count: it is a sunk cost',
-          why: 'Only future costs differ between the options; past spending is the same whichever you choose.',
+          why: 'Only future costs differ between the options; what you already spent is the same whichever you choose.',
         },
         {
-          q: 'A machine that is not the bottleneck has plenty of spare capacity. What is the realistic cost of an hour of its downtime?',
+          q: 'A machine that is not a bottleneck has plenty of spare capacity. What is the realistic cost of an hour of downtime?',
           options: [
             'The full margin of the output it would have made',
-            'Zero: a stop without lost sales costs nothing',
-            'The machine’s purchase price divided by its hours of life',
+            'Zero: a stop without a lost sale costs nothing',
+            'The purchase price divided by the life in hours',
             'Mostly the cost of catching up later, such as overtime',
           ],
           answer: 'Mostly the cost of catching up later, such as overtime',
-          why: 'If output can be made up, no sale is lost; the cost is the effort of catching up.',
+          why: 'If you can make up the output, you lose no sales; the cost lies in the catching up.',
         },
         {
-          q: 'You compare two pumps on life-cycle cost (LCC) for an investment proposal. What does that comparison need above all to be fair?',
+          q: 'You compare two pumps on life-cycle cost (LCC) for an investment proposal. What does that comparison need most to be fair?',
           options: [
-            'The same horizon and all cost types for each option',
-            'The lowest purchase price as the starting point for all',
-            'Only the costs that the maintenance budget pays for',
-            'The costs that the supplier quotes in its offer',
+            'The same period and all the costs for each option',
+            'The lowest purchase price as the starting point for all options',
+            'Only the costs the maintenance budget itself pays',
+            'The costs the supplier names in the quote',
           ],
-          answer: 'The same horizon and all cost types for each option',
-          why: 'Different horizons or missing cost types tilt the comparison before you start.',
+          answer: 'The same period and all the costs for each option',
+          why: 'Different periods or missing cost types tip the comparison before you start.',
+        },
+        {
+          q: 'Which of these belong to the life-cycle cost of an asset? Select all that apply.',
+          kind: 'all',
+          options: ['The sales profit on what the asset makes', 'Energy over its whole life', 'Downtime from failures', 'Disposal at the end of its life'],
+          answers: ['Energy over its whole life', 'Downtime from failures', 'Disposal at the end of its life'],
+          why: 'Life-cycle cost counts purchase, installation, energy, operation, maintenance, downtime and disposal. Sales profit is income, not cost.',
+        },
+        {
+          q: 'A company replaces when the repair costs more than 50% of new. What is that?',
+          options: [
+            'A rule laid down by the regulator',
+            'A crude rule of thumb, not an analysis of future costs',
+            'An accurate calculation of life-cycle cost',
+            'A rule that makes sunk cost decisive',
+          ],
+          answer: 'A crude rule of thumb, not an analysis of future costs',
+          why: 'Such a percentage looks at today’s prices, not at what the options cost over the coming years. It is a starting point, not a decision.',
+        },
+        {
+          q: 'Why do you work out equivalent annual cost when you decide on repair or replacement?',
+          options: [
+            'To take the purchase price out of the comparison',
+            'To take the energy out of the comparison',
+            'To compare options with different lives',
+            'To avoid having to choose a discount rate',
+          ],
+          answer: 'To compare options with different lives',
+          why: 'A yearly figure per option makes a pump with a short life and one with a long life comparable.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it is.',
+          kind: 'match',
+          pairs: [
+            ['Life-cycle cost', 'All the costs of an asset over its life'],
+            ['Discount rate', 'The percentage used to bring future money back to today'],
+            ['Present value', 'What a future cost is worth today'],
+            ['Equivalent annual cost', 'Life-cycle cost turned into a yearly figure'],
+          ],
+          why: 'The discount rate brings costs back, the present value is the result, and annual cost makes options with different lives comparable.',
         },
       ],
       situation: {
