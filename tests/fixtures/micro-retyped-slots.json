@@ -92,6 +92,14 @@
     "eng.spc.tampering#r0": "0.0141 mm sum (0.010 x sqrt 2 after the variance doubles), now: how much larger the spread gets in the funnel experiment (about 41%)",
     "eng.reliability.rcm#r3": "4.8 months test-interval sum (2 x 10 years x 0.02 x 12), now: what accepting double the unavailability does to the test interval (it doubles, as the interval is proportional to it)",
     "eng.reliability.spares#r0": "8,000 euro expected shortage cost sum (800 hours x 500 euro x 2%), now: how the expected shortage cost per year is found (the chance of failure per year times the downtime cost during the lead time)",
-    "eng.reliability.lcc#r0": "46,300 euro present value sum (100,000 / 1.08 to the power 10), now: what discounting at 8% does to a cost ten years away (it is worth less than half today)"
+    "eng.reliability.lcc#r0": "46,300 euro present value sum (100,000 / 1.08 to the power 10), now: what discounting at 8% does to a cost ten years away (it is worth less than half today)",
+    "eng.cost.costprice#r0": "3 x 70 / 150 = 1.40 setup cost per part sum, now: how the setup cost per part changes when a batch is ten times smaller (the same setup over fewer parts, so ten times as much per part)",
+    "eng.cost.costprice#r1": "12 / 0.96 = 12.50 cost per good part sum, now: what a good part costs when 4% is scrapped late (a little over the cost per started part, as the good parts carry the lost ones)",
+    "eng.cost.hourrate#r1": "400,000 / 10 = 40,000 straight-line depreciation sum, now: how the residual value changes the yearly depreciation (a higher residual value leaves less to write off each year)",
+    "eng.cost.hourrate#r2": "5% x 200,000 = 10,000 imputed interest sum, now: why imputed interest is taken on half the purchase price (the tied-up capital shrinks with depreciation, so on average about half is tied up)",
+    "eng.cost.shouldcost#r0": "0.85 x 40 = 34 minutes learning-curve sum (unit 200 on an 85% curve), now: what the 85% of a learning curve tells you (each doubling of cumulative volume cuts the time per unit to 85%)",
+    "eng.cost.shouldcost#r1": "40 x 0.85 x 0.85 = 28.9 minutes two-doubling sum (unit 400), now: how the curve compounds over a further doubling (the percentage applies again to the time of the previous doubling, not to the first unit)",
+    "eng.cost.contribution#r1": "240,000 / 8 = 30,000 break-even volume sum, now: what a higher price does to the break-even volume (each unit contributes more, so fewer units are needed to cover the same fixed costs)",
+    "eng.cost.capex#r1": "10,000 / 1.10 squared = 8,264 discounting sum, now: what money received in two years is worth today at 10% (divide by 1.10 for each year of waiting, about 8,300)"
   }
 }

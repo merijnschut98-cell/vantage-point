@@ -4410,6 +4410,116 @@
       "replace",
       "downtime",
       "case"
+    ],
+    "eng.cost.costprice": [
+      "lines",
+      "setup",
+      "scrap",
+      "overhead",
+      "practice"
+    ],
+    "eng.cost.hourrate": [
+      "rate",
+      "hours",
+      "fixed",
+      "interest",
+      "practice"
+    ],
+    "eng.cost.abc": [
+      "keys",
+      "steps",
+      "tdabc",
+      "capacity",
+      "practice"
+    ],
+    "eng.cost.shouldcost": [
+      "estimate",
+      "breakdown",
+      "index",
+      "learning",
+      "practice"
+    ],
+    "eng.cost.contribution": [
+      "fixedvar",
+      "extra",
+      "bottleneck",
+      "breakeven",
+      "practice"
+    ],
+    "eng.cost.makebuy": [
+      "relevant",
+      "tco",
+      "capacity",
+      "strategy",
+      "practice"
+    ],
+    "eng.cost.pricing": [
+      "words",
+      "floor",
+      "target",
+      "gap",
+      "practice"
+    ],
+    "eng.cost.profitability": [
+      "whale",
+      "cts",
+      "avoid",
+      "change",
+      "practice"
+    ],
+    "eng.cost.cashflow": [
+      "plvscash",
+      "capexopex",
+      "depr",
+      "sunk",
+      "practice"
+    ],
+    "eng.cost.capex": [
+      "payback",
+      "npv",
+      "cash",
+      "test",
+      "practice"
+    ],
+    "eng.cost.appraisal": [
+      "discount",
+      "irr",
+      "flows",
+      "practice"
+    ],
+    "eng.cost.capexboard": [
+      "board",
+      "scenarios",
+      "bias",
+      "delay",
+      "practice"
+    ],
+    "eng.cost.inventory": [
+      "stock",
+      "holding",
+      "effects",
+      "days",
+      "practice"
+    ],
+    "eng.cost.waste": [
+      "quality",
+      "scrap",
+      "rework",
+      "cashwaste",
+      "practice"
+    ],
+    "eng.cost.vsc": [
+      "abs",
+      "why",
+      "vsc",
+      "box",
+      "practice"
+    ],
+    "eng.cost.savings": [
+      "bridge",
+      "price",
+      "proof",
+      "practice"
     ]
   }
 }
