@@ -4216,6 +4216,30 @@
       "pareto",
       "mes",
       "routine"
+    ],
+    "eng.lines.autobasics": [
+      "four",
+      "labour",
+      "volvar",
+      "quality"
+    ],
+    "eng.lines.payback": [
+      "formula",
+      "net",
+      "shifts"
+    ],
+    "eng.lines.business": [
+      "case",
+      "cost",
+      "flex",
+      "notauto",
+      "benefits"
+    ],
+    "eng.lines.risk": [
+      "npv",
+      "numbers",
+      "fail",
+      "sens"
     ]
   }
 }

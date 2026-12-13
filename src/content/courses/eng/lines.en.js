@@ -3753,7 +3753,12 @@ export default {
         },
         {
           q: 'Why are micro-stops often missed?',
-          options: ['They happen at night', 'They are counted as changeovers', 'They are short, reset quickly and rarely logged', 'They do not affect output'],
+          options: [
+            'Operators log them as long breakdowns',
+            'They are counted as changeovers',
+            'They are short, reset quickly and rarely logged',
+            'They do not affect output',
+          ],
           answer: 'They are short, reset quickly and rarely logged',
           why: 'Writing stops down by hand captures long breakdowns, not 30-second jams.',
         },
@@ -4054,21 +4059,91 @@ export default {
           why: 'It is repetitive, heavy, high in volume and always the same product.',
         },
       ],
+      parts: [
+        {
+        id: 'four',
+        title: 'Four questions',
+        teach: [
+          'Automation means a machine does work a person did, from a press with an automatic feed to a full robot cell. Whether it makes sense comes down to four questions: how much labour does it replace, how many products, how much variation, and what does it do for quality?\n\nAsk them in that order on any gemba walk where someone says “we should automate this”.',
+        ],
+        why: [
+          'Four questions in a fixed order stop a talk about robots from jumping to a machine before the case is clear. Starting from labour keeps the talk on money and people, not on technology.',
+        ],
+        simpler: [
+          'Think of an intake talk at the family doctor. Before any treatment is chosen, the doctor goes through the same questions in the same sequence, so nothing gets skipped just because a shiny device already sits in the room.',
+        ],
+        ask: ['r4', 'c0'],
+      },
+        {
+        id: 'labour',
+        title: 'Labour',
+        teach: [
+          'Labour first. Labour cost is the wage plus the employer’s costs; for an operator in the Netherlands that is roughly €50,000 to €60,000 a year. A cell that replaces one operator per shift saves one person on one shift, three people on three shifts.\n\nThere is more than money: heavy, hot or boring work that people do not want, and staff that are hard to find.',
+        ],
+        why: [
+          'Labour saving is the main money in most cases, and it grows with the number of shifts replaced. Heavy, hot or boring work and scarce staff add reasons that are not in the wage.',
+        ],
+        simpler: [
+          'Think of a food truck. The truck costs the same whether it serves lunch only or lunch and dinner, but it earns more the longer its hatch stays open.',
+        ],
+        ask: ['r0'],
+      },
+        {
+        id: 'volvar',
+        title: 'Volume and variation',
+        teach: [
+          'Then volume and variation. Annual volume is the number of products per year: automation likes many identical products. Variation makes it hard: many variants, parts that arrive in different positions, and soft parts such as cables, foam or fabric.\n\nThe rule of thumb: high volume and little variation, automate; low volume and a lot of variation, leave it to people and help them with good fixtures and instructions.',
+        ],
+        why: [
+          'Many identical products spread the cost of a machine over lots of output, while variation asks a machine to cope with differences it cannot notice. High volume with little variation is where machines win.',
+        ],
+        simpler: [
+          'Think of a printing press. Running thousands of identical posters is cheap per poster, but a press that must change paper, ink and format for every order loses its advantage.',
+        ],
+        ask: ['r1', 'r2'],
+      },
+        {
+        id: 'quality',
+        title: 'Quality and the integrator',
+        teach: [
+          'Quality: a machine repeats the same motion every time, so quality gets steadier, but only if the incoming parts are steady too.\n\nThe cell itself is usually built by an integrator: the company that designs, builds and programs the complete cell, with a robot from a robot maker plus grippers, guarding, conveyors and software. Ask early who that will be, and who maintains the cell afterwards.',
+        ],
+        why: [
+          'A machine repeats the motion exactly, which steadies quality only when the incoming parts stay steady as well. The integrator turns loose hardware into a working cell, so ask early who builds and maintains it.',
+        ],
+        simpler: [
+          'Think of a rubber stamp. It marks every letter in the same way, yet crooked envelopes still get crooked marks. Steady input matters as much as the stamp.',
+        ],
+        example: {
+          kind: 'worked',
+          text: 'At the end of a line, an operator stacks boxes of 12 kg on pallets. Assume 2 shifts, one operator per shift at €55,000 a year, 400 boxes per shift, 220 working days a year and one box size.\n\nLabour: 2 × €55,000 = €110,000 a year. Volume: 400 × 2 × 220 = 176,000 boxes a year, all the same. Variation: none. Ergonomics: 400 × 12 = 4,800 kg lifted per operator per shift.\n\nAll four questions point the same way: a classic job for a palletising robot. Compare a station that builds 30 cable harnesses a day in 40 variants: low volume, high variation and soft parts. Leave that to people.',
+        },
+        ask: ['r3', 'c1'],
+      },
+      ],
       said: 'What engineers say: “That stacking job is a textbook palletiser.” Palletising, stacking boxes on pallets, is one of the most common first robot jobs.',
       recall: [
         {
-          q: 'A cell replaces one operator per shift on 3 shifts. Each operator costs €55,000 a year. How much labour cost does it save per year, in euros?',
-          number: 165000,
-          tolerance: 100,
-          unit: '€',
-          why: '3 × €55,000 = €165,000.',
+          q: 'A cell replaces one operator per shift. Why does the same cell save three times as much labour cost on three shifts as on one?',
+          options: [
+            'Each shift would otherwise need its own operator, so the saving grows with the shifts',
+            'The robot works faster in later shifts than in the first shift',
+            'The operator’s wage rises with every extra shift of the cell',
+            'The integrator charges less per shift when the cell runs longer',
+          ],
+          answer: 'Each shift would otherwise need its own operator, so the saving grows with the shifts',
+          why: 'Each shift would otherwise need its own operator, so the labour saving of the cell grows with the number of shifts.',
         },
         {
-          q: 'A line makes 500 products per shift on 2 shifts, 220 days a year. What is the annual volume?',
-          number: 220000,
-          tolerance: 100,
-          unit: 'products',
-          why: '500 × 2 × 220 = 220,000 products.',
+          q: 'Which figures do you need to find the annual volume of a line?',
+          options: [
+            'Products per shift, shifts per day and working days per year',
+            'The operator’s wage, the capex and the shifts of the cell',
+            'The cycle time, the number of variants and the integrator’s scrap',
+            'The weight of the products and the size of the pallet',
+          ],
+          answer: 'Products per shift, shifts per day and working days per year',
+          why: 'Annual volume follows from products per shift, shifts and working days per year.',
         },
         {
           q: 'Which makes a task the hardest to automate?',
@@ -4081,6 +4156,41 @@ export default {
           options: ['Makes the robot arm', 'Runs the cell on the night shift', 'Designs, builds and programs the complete cell', 'Finances the investment'],
           answer: 'Designs, builds and programs the complete cell',
           why: 'The robot maker supplies the arm; the integrator turns it into a working cell.',
+        },
+        {
+          q: 'Someone says on a gemba walk: “we should automate this”. Which question do you ask first?',
+          options: [
+            'How much labour does it replace?',
+            'How many variants does the product have?',
+            'Which integrator builds the cell?',
+            'Which robot brand fits the cell best?',
+          ],
+          answer: 'How much labour does it replace?',
+          why: 'The order is labour, volume, variation and quality; the integrator comes later.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the four questions about automating in the order you ask them.',
+          kind: 'order',
+          items: [
+            'How much labour does it replace?',
+            'How many products are there per year?',
+            'How much variation is there?',
+            'What does it do for quality?',
+          ],
+          why: 'Labour first, then volume, then variation and then quality.',
+        },
+        {
+          q: 'Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Automation', 'A machine does work that a person did'],
+            ['Labour cost', 'The wage plus the employer’s costs'],
+            ['Annual volume', 'The number of products per year'],
+            ['Integrator', 'The company that designs, builds and programs the complete cell'],
+          ],
+          why: 'The terms belong to the four questions: labour, volume and the builder of the cell.',
         },
       ],
       situation: {
@@ -4108,16 +4218,6 @@ export default {
           def: 'The company that designs, builds and programs the complete automated cell.',
         },
       ],
-      teach: [
-        'Automation means a machine does work a person did, from a press with an automatic feed to a full robot cell. Whether it makes sense comes down to four questions: how much labour does it replace, how many products, how much variation, and what does it do for quality?\n\nAsk them in that order on any gemba walk where someone says “we should automate this”.',
-        'Labour first. Labour cost is the wage plus the employer’s costs; for an operator in the Netherlands that is roughly €50,000 to €60,000 a year. A cell that replaces one operator per shift saves one person on one shift, three people on three shifts.\n\nThere is more than money: heavy, hot or boring work that people do not want, and staff that are hard to find.',
-        'Then volume and variation. Annual volume is the number of products per year: automation likes many identical products. Variation makes it hard: many variants, parts that arrive in different positions, and soft parts such as cables, foam or fabric.\n\nThe rule of thumb: high volume and little variation, automate; low volume and a lot of variation, leave it to people and help them with good fixtures and instructions.',
-        'Quality: a machine repeats the same motion every time, so quality gets steadier, but only if the incoming parts are steady too.\n\nThe cell itself is usually built by an integrator: the company that designs, builds and programs the complete cell, with a robot from a robot maker plus grippers, guarding, conveyors and software. Ask early who that will be, and who maintains the cell afterwards.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'At the end of a line, an operator stacks boxes of 12 kg on pallets. Assume 2 shifts, one operator per shift at €55,000 a year, 400 boxes per shift, 220 working days a year and one box size.\n\nLabour: 2 × €55,000 = €110,000 a year. Volume: 400 × 2 × 220 = 176,000 boxes a year, all the same. Variation: none. Ergonomics: 400 × 12 = 4,800 kg lifted per operator per shift.\n\nAll four questions point the same way: a classic job for a palletising robot. Compare a station that builds 30 cable harnesses a day in 40 variants: low volume, high variation and soft parts. Leave that to people.',
-      },
     },
     {
       id: 'eng.lines.payback',
@@ -4132,21 +4232,77 @@ export default {
           why: '€200,000 / €50,000 per year = 4 years.',
         },
       ],
+      parts: [
+        {
+        id: 'formula',
+        title: 'The payback formula',
+        teach: [
+          'Payback time = investment / yearly net saving. It answers one question: after how many years has the cell earned its cost back? Many manufacturers want automation to pay back within 2 to 3 years.\n\nThe investment is called capex, capital expenditure: money spent once on equipment. Count all of it: robot, grippers, guarding, conveyors, integration, training and spare parts. The robot itself is often a minority of it.',
+        ],
+        why: [
+          'Payback turns an investment into the question a manager asks: how long until the money is back. Counting every part of the cost keeps the answer honest.',
+        ],
+        simpler: [
+          'Think of buying sewing machines to make curtains for sale. The question is how many months of sales it takes before the purchase price is earned back, counting thread and repairs too.',
+        ],
+        ask: ['r2', 'c0'],
+      },
+        {
+        id: 'net',
+        title: 'Net saving and running costs',
+        teach: [
+          'The net saving is what stops going out each year, minus the new running costs. Labour saving = operators per shift × shifts × cost per operator. Running costs are what the cell itself costs each year: maintenance, energy, spare parts and a technician’s time.\n\nForget the running costs and the payback looks better than it is.',
+        ],
+        why: [
+          'Savings only count after the new running costs are taken off, because the cell itself costs money every year. Forgetting them makes the payback look better than it is.',
+        ],
+        simpler: [
+          'Think of solar panels on a roof. The electricity bill drops, but the panels need cleaning and the inverter gets replaced now and then, so the real yearly gain is smaller than the bill suggests.',
+        ],
+        ask: ['r0', 'c1'],
+      },
+        {
+        id: 'shifts',
+        title: 'Shifts matter most',
+        teach: [
+          'Shifts matter most. The same cell on one shift saves one operator, on three shifts three, for almost the same capex. That is why automation pays back much faster in plants that run two or three shifts.\n\nA saving only counts if money really stops going out: someone leaves, a vacancy stays unfilled, or temporary staff or overtime stop. “It frees half an operator” saves nothing until one of those happens.',
+        ],
+        why: [
+          'The same machine is a good or a poor investment depending on the shifts it runs: capex barely changes while the saving grows with each shift. A saving also counts only when money really stops going out.',
+        ],
+        simpler: [
+          'Think of washing machines in a laundromat. Used only in the mornings they hardly repay their price, but running from dawn to midnight they pay for themselves quickly.',
+        ],
+        example: {
+          kind: 'worked',
+          text: 'A cell that loads a press costs €280,000 all-in. It replaces one operator per shift at €55,000 a year. Its running costs are €12,000 a year.\n\nOn 2 shifts: 2 × €55,000 − €12,000 = €98,000 a year; €280,000 / €98,000 = 2.9 years. Inside the 2-to-3-year hurdle, just.\n\nOn 3 shifts: 3 × €55,000 − €12,000 = €153,000; payback 1.8 years.\n\nOn 1 shift: €55,000 − €12,000 = €43,000; payback 6.5 years. The same machine is a good or a bad investment depending on the shifts it runs.',
+        },
+        ask: ['r1', 'r3'],
+      },
+      ],
       said: 'What controllers say: “Show me the payback on the shifts we actually run.” Controllers are the finance people who check investment cases.',
       recall: [
         {
-          q: 'A cell costs €360,000. It replaces one operator per shift on 2 shifts at €55,000 each, and its running costs are €20,000 a year. What is the payback time, in years?',
-          number: 4,
-          tolerance: 0.05,
-          unit: 'years',
-          why: '2 × €55,000 − €20,000 = €90,000; €360,000 / €90,000 = 4 years.',
+          q: 'A cell replaces one operator per shift on two shifts, and has running costs. Which calculation gives the net saving per year?',
+          options: [
+            'Operator cost times two shifts, minus the running costs',
+            'Operator cost minus two times the running costs',
+            'The investment divided by the operator cost',
+            'Operator cost plus the running costs',
+          ],
+          answer: 'Operator cost times two shifts, minus the running costs',
+          why: 'The gross labour saving is operators per shift times shifts times cost per operator; the running costs come off it.',
         },
         {
-          q: 'The same cell (€360,000, running costs €20,000 a year) runs on 3 shifts, replacing one €55,000 operator per shift. What is the payback time now, in years?',
-          number: 2.48,
-          tolerance: 0.05,
-          unit: 'years',
-          why: '3 × €55,000 − €20,000 = €145,000; €360,000 / €145,000 = 2.48 years.',
+          q: 'The same cell runs on three shifts instead of two, with the same running costs. What happens to the payback time?',
+          options: [
+            'It gets clearly shorter, since the saving grows while the investment stays the same',
+            'It stays the same, since extra shifts do not change the investment',
+            'It gets longer, since the cell has to work in more shifts',
+            'It gets longer, since extra wage costs appear on the night shift',
+          ],
+          answer: 'It gets clearly shorter, since the saving grows while the investment stays the same',
+          why: 'More shifts replace more operators for nearly the same investment, so the payback time gets shorter.',
         },
         {
           q: 'Which of these belongs in the capex of a robot cell?',
@@ -4156,9 +4312,33 @@ export default {
         },
         {
           q: 'When does “it frees half an operator” become a real saving?',
-          options: ['Always', 'When the robot is new', 'When payback is under 2 years', 'When someone leaves, a vacancy stays unfilled or overtime stops'],
+          options: [
+            'As soon as the investment is made',
+            'When the robot is new',
+            'When payback is under 2 years',
+            'When someone leaves, a vacancy stays unfilled or overtime stops',
+          ],
           answer: 'When someone leaves, a vacancy stays unfilled or overtime stops',
           why: 'Only then does money really stop going out.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Payback time', 'The investment divided by the yearly net saving'],
+            ['Capex', 'Money spent once on equipment'],
+            ['Net saving', 'What stops going out each year, minus new running costs'],
+            ['Running costs', 'What the cell itself costs each year in maintenance and energy'],
+          ],
+          why: 'Payback uses the investment and the net saving; running costs come off the saving.',
+        },
+        {
+          q: 'Put the steps towards a payback time in the right order.',
+          kind: 'order',
+          items: ['Determine the full capex', 'Work out the labour saving per year', 'Subtract the running costs', 'Divide the investment by the net saving'],
+          why: 'First the investment and the saving, then the running costs come off, and finally divide.',
         },
       ],
       situation: {
@@ -4190,15 +4370,6 @@ export default {
           def: 'What the equipment itself costs each year: maintenance, energy, spare parts, support.',
         },
       ],
-      teach: [
-        'Payback time = investment / yearly net saving. It answers one question: after how many years has the cell earned its cost back? Many manufacturers want automation to pay back within 2 to 3 years.\n\nThe investment is called capex, capital expenditure: money spent once on equipment. Count all of it: robot, grippers, guarding, conveyors, integration, training and spare parts. The robot itself is often a minority of it.',
-        'The net saving is what stops going out each year, minus the new running costs. Labour saving = operators per shift × shifts × cost per operator. Running costs are what the cell itself costs each year: maintenance, energy, spare parts and a technician’s time.\n\nForget the running costs and the payback looks better than it is.',
-        'Shifts matter most. The same cell on one shift saves one operator, on three shifts three, for almost the same capex. That is why automation pays back much faster in plants that run two or three shifts.\n\nA saving only counts if money really stops going out: someone leaves, a vacancy stays unfilled, or temporary staff or overtime stop. “It frees half an operator” saves nothing until one of those happens (see eng.cost).',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'A cell that loads a press costs €280,000 all-in. It replaces one operator per shift at €55,000 a year. Its running costs are €12,000 a year.\n\nOn 2 shifts: 2 × €55,000 − €12,000 = €98,000 a year; €280,000 / €98,000 = 2.9 years. Inside the 2-to-3-year hurdle, just.\n\nOn 3 shifts: 3 × €55,000 − €12,000 = €153,000; payback 1.8 years.\n\nOn 1 shift: €55,000 − €12,000 = €43,000; payback 6.5 years. The same machine is a good or a bad investment depending on the shifts it runs.',
-      },
     },
     {
       id: 'eng.lines.business',
@@ -4212,6 +4383,80 @@ export default {
           answer: 'Around a quarter to a third',
           why: 'Grippers, guarding, integration, engineering and programming usually cost more than the robot.',
         },
+      ],
+      parts: [
+        {
+        id: 'case',
+        title: 'The savings in the case',
+        teach: [
+          'Payback time = investment / yearly net savings. Many manufacturers want automation to pay back within 2 to 3 years.\n\nThe savings are mostly labour. An operator in the Netherlands costs roughly €50,000 to €60,000 a year, wage plus employer costs, so replacing one operator per shift on two shifts saves around €110,000. Subtract maintenance, energy and support for the cell.',
+        ],
+        why: [
+          'A business case sets the yearly saving against the total cost of the cell, so the first step is finding which labour it really replaces. Without that link the payback is only a guess.',
+        ],
+        simpler: ['Think of a shopping list for a party. The budget only makes sense after you know how many guests really come, not how many were invited.'],
+        ask: ['r0'],
+      },
+        {
+        id: 'cost',
+        title: 'The whole cost and the ramp-up',
+        teach: [
+          'The robot is often only a quarter to a third of the cell cost. Add grippers, guarding, conveyors, sensors, programming, project management and the integrator: the company that designs, builds and programs the whole cell.\n\nThen ramp-up: a new cell often needs 3 to 6 months to reach its target output, and during that time the people it replaces are still needed.',
+        ],
+        why: [
+          'The robot arm is a small part of the bill: grippers, guarding, integration and programming add the most. Then the start-up months, when the replaced people are still needed, delay the savings.',
+        ],
+        simpler: [
+          'Think of fitting out a new restaurant. The oven takes a limited part of the budget; ventilation, plumbing, installation and permits add up to far more, and the dining room earns little in the opening weeks.',
+        ],
+        ask: ['r2', 'c1'],
+      },
+        {
+        id: 'flex',
+        title: 'Flexibility',
+        teach: [
+          'Flexibility is the hidden risk. If the product has 2 years of life left and payback is 3 years, the cell must be reusable or the case fails.\n\nMany variants, uncertain volumes or frequent design changes make automation harder. Ask what happens to the cell when the product ends, and what it costs to adapt it to the next one.',
+        ],
+        why: [
+          'A cell that cannot move to the next product has only the years left on the current product to pay itself back. Reuse extends those years, which is why it can decide a case.',
+        ],
+        simpler: [
+          'Think of a rented stall at a festival. When the festival ends soon, the stall must move on to another event, or the money spent on its fit-out is lost.',
+        ],
+        ask: ['r3'],
+      },
+        {
+        id: 'notauto',
+        title: 'When not to automate',
+        teach: [
+          'When not to automate: when the process is unstable, with lots of scrap (parts that must be thrown away), because you automate the problems; when volume is low and there are many variants; when the task needs judgement or delicate handling; or when a simpler fix, such as a fixture or a better layout, solves most of it.\n\nAn unattended robot cannot react to a problem the way an operator does.',
+        ],
+        why: [
+          'Automating an unstable process multiplies its problems, because a machine cannot judge a bad part the way an operator does. A simpler fix such as a fixture often gives most of the gain for far less money.',
+        ],
+        simpler: ['Think of speeding up a copier that keeps jamming. The jams only arrive sooner, and nobody stands next to it to clear them.'],
+        ask: ['r1'],
+      },
+        {
+        id: 'benefits',
+        title: 'Benefits and sharp questions',
+        teach: [
+          'Automation also brings benefits beyond cost: better ergonomics (no heavy lifting), steadier quality and less dependence on scarce staff. Put them in the case, but say which are hard money, savings that show up in the accounts, and which are not.\n\nEngineers and finance argue about the assumptions. Sharp questions: “what does the quote include?”, “what output per hour did you assume, and is that after micro-stops?” and “who fixes it on the night shift?”',
+        ],
+        why: [
+          'Benefits such as ergonomics, steadier quality and less dependence on scarce staff belong in the case, but only those that show in the accounts are hard money. Say clearly which is which.',
+        ],
+        simpler: [
+          'Think of wall insulation. Lower heating bills show in the accounts, while a more comfortable living room is real but never appears as a saving.',
+        ],
+        example: {
+          kind: 'faded',
+          text: 'A cell for loading a CNC machine (a computer-controlled machine that cuts metal) costs €300,000 all-in. It replaces one operator per shift on two shifts, at €55,000 per operator per year. Maintenance and support cost €10,000 a year.\n\nThe part it loads is for a customer programme (the customer’s contract for this part) that ends in 2 years. The machine is unstable today: 6% scrap and frequent tool breakage, meaning the cutting tool snaps.',
+          ask: 'What would you do next?',
+          reveal: 'Savings: 2 × €55,000 − €10,000 = €100,000 a year, so payback is 3 years, longer than the programme’s remaining 2 years. Ask whether the cell can be reused for the next part, which changes the case.\n\nThen stabilise the process first: a robot loading a machine with 6% scrap and tool breakage will stop all the time, with nobody there to react. Bring scrap and breakage down, then revisit the case with a realistic ramp-up, often 3 to 6 months.',
+        },
+        ask: ['r4', 'c0'],
+      },
       ],
       said: 'What engineers say: “Don’t automate a mess. Get the process stable first, then we talk robots.” Stable means it makes good parts in a predictable way, without frequent scrap or breakdowns.',
       recall: [
@@ -4245,6 +4490,47 @@ export default {
           answer: 'Can the cell be reused for the next product?',
           why: 'Reuse extends the period over which the investment earns itself back.',
         },
+        {
+          q: 'A quote promises a high output per hour for a new cell. Which question tests that promise best?',
+          options: [
+            'Was that output measured after micro-stops, and in a real test?',
+            'How many grippers does the cell in the quote have?',
+            'How many people at the supplier worked on the quote?',
+            'How large is the output printed in the datasheet?',
+          ],
+          answer: 'Was that output measured after micro-stops, and in a real test?',
+          why: 'An output on paper says little; ask whether it was measured after micro-stops and in a real test.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Ramp-up', 'The months a new cell needs to reach its target output'],
+            ['Scrap', 'Parts that are made wrong and must be thrown away'],
+            ['Integrator', 'The company that designs, builds and programs the whole cell'],
+            ['Hard money', 'A saving that shows up in the accounts'],
+          ],
+          why: 'Ramp-up and scrap weigh on the case; hard money is the saving that shows in the accounts.',
+        },
+        {
+          q: 'What belongs in an honest business case for a robot cell? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The price of the robot, without grippers and guarding',
+            'Grippers, guarding and integration in the cost',
+            'The months of ramp-up in which the replaced people are still needed',
+            'What happens to the cell when the product ends',
+            'Full output from the first day without ramp-up',
+          ],
+          answers: [
+            'Grippers, guarding and integration in the cost',
+            'The months of ramp-up in which the replaced people are still needed',
+            'What happens to the cell when the product ends',
+          ],
+          why: 'An honest case counts all the costs, the ramp-up and the reuse.',
+        },
       ],
       situation: {
         scene: 'You’re at a metalworking supplier. The managing director wants to automate the welding station “because we can’t find welders”. The engineering team has a quote for €450,000 from an integrator and no business case.',
@@ -4267,19 +4553,6 @@ export default {
           def: 'Parts that are made wrong and must be thrown away or melted down.',
         },
       ],
-      teach: [
-        'Payback time = investment / yearly net savings. Many manufacturers want automation to pay back within 2 to 3 years.\n\nThe savings are mostly labour. An operator in the Netherlands costs roughly €50,000 to €60,000 a year, wage plus employer costs, so replacing one operator per shift on two shifts saves around €110,000. Subtract maintenance, energy and support for the cell.',
-        'The robot is often only a quarter to a third of the cell cost. Add grippers, guarding, conveyors, sensors, programming, project management and the integrator: the company that designs, builds and programs the whole cell.\n\nThen ramp-up: a new cell often needs 3 to 6 months to reach its target output, and during that time the people it replaces are still needed.',
-        'Flexibility is the hidden risk. If the product has 2 years of life left and payback is 3 years, the cell must be reusable or the case fails.\n\nMany variants, uncertain volumes or frequent design changes make automation harder. Ask what happens to the cell when the product ends, and what it costs to adapt it to the next one.',
-        'When not to automate: when the process is unstable, with lots of scrap (parts that must be thrown away), because you automate the problems; when volume is low and there are many variants; when the task needs judgement or delicate handling; or when a simpler fix, such as a fixture or a better layout, solves most of it.\n\nAn unattended robot cannot react to a problem the way an operator does.',
-        'Automation also brings benefits beyond cost: better ergonomics (no heavy lifting), steadier quality and less dependence on scarce staff. Put them in the case, but say which are hard money, savings that show up in the accounts, and which are not.\n\nEngineers and finance argue about the assumptions. Sharp questions: “what does the quote include?”, “what output per hour did you assume, and is that after micro-stops?” and “who fixes it on the night shift?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A cell for loading a CNC machine (a computer-controlled machine that cuts metal) costs €300,000 all-in. It replaces one operator per shift on two shifts, at €55,000 per operator per year. Maintenance and support cost €10,000 a year.\n\nThe part it loads is for a customer programme (the customer’s contract for this part) that ends in 2 years. The machine is unstable today: 6% scrap and frequent tool breakage, meaning the cutting tool snaps.',
-        ask: 'What would you do next?',
-        reveal: 'Savings: 2 × €55,000 − €10,000 = €100,000 a year, so payback is 3 years, longer than the programme’s remaining 2 years. Ask whether the cell can be reused for the next part, which changes the case.\n\nThen stabilise the process first: a robot loading a machine with 6% scrap and tool breakage will stop all the time, with nobody there to react. Bring scrap and breakage down, then revisit the case with a realistic ramp-up, often 3 to 6 months.',
-      },
     },
     {
       id: 'eng.lines.risk',
@@ -4299,21 +4572,93 @@ export default {
           why: 'Payback says nothing about whether the savings last long enough.',
         },
       ],
+      parts: [
+        {
+        id: 'npv',
+        title: 'NPV instead of payback',
+        teach: [
+          'Payback ignores what happens after payback and when the money comes. NPV, net present value, does not. It discounts each year’s cash to today at the discount rate, the return the company requires (often between 6 and 12%), and subtracts the investment. A euro in a later year is worth less today, and the later, the less.\n\nNPV above zero: the project earns more than required. Here we apply that to automation.',
+        ],
+        why: [
+          'Payback ignores when money comes and what happens after payback, while NPV weighs both. A positive NPV means the project earns more than the return the company requires.',
+        ],
+        simpler: [
+          'Think of a lottery prize paid out later. The amount that arrives next month beats the same amount after a long wait, because money in hand can be put to work.',
+        ],
+        ask: ['r0', 'r1'],
+      },
+        {
+        id: 'numbers',
+        title: 'Ramp-up loss and residual value',
+        teach: [
+          'Two numbers make or break an automation case. The ramp-up loss: in the first months the cell makes less than planned while the people it replaces are still needed, so year 1 often saves far less. Put it in, for example at half the saving.\n\nThe residual value: what the cell is worth at the end. A standard robot can be reused or sold; product-specific grippers and fixtures are often worth nothing.',
+        ],
+        why: [
+          'A new cell makes less than planned at the start while the replaced people are still needed, and product-specific tooling is often worth nothing at the end. Both move the case a lot.',
+        ],
+        simpler: [
+          'Think of a new tram line. At the opening the carriages run nearly empty while the full crew is paid, and when the line closes the special rails find no buyer.',
+        ],
+        ask: ['r2', 'r4'],
+      },
+        {
+        id: 'fail',
+        title: 'Why projects fail',
+        teach: [
+          'Why automation projects fail, in practice: the process was not stable; the parts varied more than assumed; the cycle time came from a datasheet instead of a test; nobody in-house can maintain or change the programs; or the scope kept growing.\n\nFlexibility has value: a cell that can take the next product extends the years of saving, often more than any other assumption.',
+        ],
+        why: [
+          'Most failures trace back to assumptions nobody tested: a stable process, steady parts, a real cycle time, someone to maintain the cell. Flexibility adds years of saving, often more than any other assumption.',
+        ],
+        simpler: [
+          'Think of a stage set built from a drawing. If the floor is weaker than assumed or nobody brought the right tools, the plan fails long before opening night.',
+        ],
+        ask: ['r5', 'c1'],
+      },
+        {
+        id: 'sens',
+        title: 'Sensitivity analysis',
+        teach: [
+          'A sensitivity analysis changes one assumption at a time and shows what happens to the NPV: saving 30% lower, ramp-up 6 months longer, product life 2 years shorter. It shows which assumption the case really rests on.\n\nQuestions a director respects: “What is the NPV if the product stops 2 years early? What ramp-up did you assume? What can we reuse, and who maintains it at night?”',
+        ],
+        why: [
+          'Changing one assumption at a time shows which one the case really rests on, so the discussion goes to the number that matters. A director then sees how fragile or robust the plan is.',
+        ],
+        simpler: [
+          'Think of packing a rucksack for a trek. Trying lighter food, less water or less clothing separately shows which choice the weight really depends on.',
+        ],
+        example: {
+          kind: 'faded',
+          text: 'A cell costs €300,000. The plan saves €100,000 net a year, but in year 1 ramp-up halves that to €50,000. The product runs 4 years; the grippers and fixture have no residual value. The discount rate is 8%.\n\nStep 1: simple payback is 3.5 years: €250,000 back after 3 years, the last €50,000 in the first half of year 4.',
+          ask: 'What is the NPV, and what would change the decision?',
+          reveal: 'Discounted to today at 8%, the four years together are worth about €285,000, less than the €300,000 that goes in: an NPV of about −€15,000. The case fails, although a 3.5-year payback sounded acceptable.\n\nIf the cell can be reused for the next product for 2 more years, that adds about €131,000 in today’s money: an NPV of about +€116,000. Reuse decides the case, so design for it and ask the integrator what it costs.',
+        },
+        ask: ['r3', 'c0'],
+      },
+      ],
       said: 'What finance directors say: “Payback is a speed, not a value. Show me the NPV with a realistic ramp-up.”',
       recall: [
         {
-          q: 'A saving of €110,000 arrives one year from now. The discount rate is 10%. What is it worth today, in euros?',
-          number: 100000,
-          tolerance: 500,
-          unit: '€',
-          why: '€110,000 / 1.10 = €100,000.',
+          q: 'A saving arrives in a year. Why is it worth less today than the same amount now?',
+          options: [
+            'Money now can earn a return, so later money is discounted at the required return',
+            'Because the saving of the cell is lower in the second year',
+            'Because the integrator claims part of the saving back later',
+            'Because the residual value of the cell is already written off',
+          ],
+          answer: 'Money now can earn a return, so later money is discounted at the required return',
+          why: 'Money today can be put to work; that is why NPV discounts later money at the discount rate.',
         },
         {
-          q: 'A project costs €180,000 now and saves €110,000 in year 1 and €121,000 in year 2. The discount rate is 10%. What is the NPV, in euros?',
-          number: 20000,
-          tolerance: 500,
-          unit: '€',
-          why: '€110,000 / 1.1 = €100,000; €121,000 / 1.21 = €100,000; €200,000 − €180,000 = €20,000.',
+          q: 'A project has a positive NPV at the chosen discount rate. What does that tell you?',
+          options: [
+            'It earns more than the return the company requires',
+            'It pays back within two years',
+            'The cell has no ramp-up loss',
+            'The residual value of the cell is zero',
+          ],
+          answer: 'It earns more than the return the company requires',
+          why: 'A positive NPV means the project earns more than the required return.',
         },
         {
           q: 'What is the residual value of a cell?',
@@ -4326,6 +4671,60 @@ export default {
           options: ['The exact NPV', 'How the NPV changes when one key assumption changes', 'The robot’s payload', 'The cheapest integrator'],
           answer: 'How the NPV changes when one key assumption changes',
           why: 'It shows which assumption the case really rests on.',
+        },
+        {
+          q: 'Which two assumptions can move an automation case the most in a real project?',
+          options: [
+            'The ramp-up loss and the residual value',
+            'The robot brand and the colour of the gripper',
+            'The cable length and the size of the cell',
+            'The number of robot axes and the size of the cabinet',
+          ],
+          answer: 'The ramp-up loss and the residual value',
+          why: 'Ramp-up loss and residual value often decide whether the case holds.',
+        },
+        {
+          q: 'The cycle time in a quote comes from a datasheet, not from a test. What is the risk?',
+          options: [
+            'The cell makes less in practice than the case assumes',
+            'The residual value of the cell is guessed too high',
+            'The discount rate has to go up',
+            'The sensitivity analysis is then not allowed',
+          ],
+          answer: 'The cell makes less in practice than the case assumes',
+          why: 'A datasheet says little about stops and parts in practice, so the saving may disappoint.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['NPV', 'All future cash discounted to today, minus the investment'],
+            ['Ramp-up loss', 'The saving missed while a new cell runs below plan'],
+            ['Residual value', 'What the equipment is still worth at the end of the project'],
+            ['Sensitivity analysis', 'Changing one assumption at a time to see how much the result moves'],
+          ],
+          why: 'Each term fits a step in the reasoning: value today, start-up, remainder and sensitivity.',
+        },
+        {
+          q: 'Which reasons can make an automation project fail? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The cell was bought too cheaply',
+            'The process was not stable',
+            'The parts varied more than assumed',
+            'The cycle time came from a datasheet instead of a test',
+            'Nobody in-house can maintain the programs',
+            'The cell could be reused for the next product',
+          ],
+          answers: [
+            'The process was not stable',
+            'The parts varied more than assumed',
+            'The cycle time came from a datasheet instead of a test',
+            'Nobody in-house can maintain the programs',
+          ],
+          why: 'An unstable process, varying parts, an untested cycle time and missing maintenance make projects fail.',
         },
       ],
       situation: {
@@ -4361,18 +4760,6 @@ export default {
           def: 'Changing one assumption at a time to see how much the result moves.',
         },
       ],
-      teach: [
-        'Payback ignores what happens after payback and when the money comes. NPV, net present value, does not. It discounts each year’s cash to today at the discount rate, the return the company requires (often between 6 and 12%), and subtracts the investment. A euro in year n is worth 1 / (1 + r) to the power n today.\n\nNPV above zero: the project earns more than required. The module eng.cost covers the method; here we apply it to automation.',
-        'Two numbers make or break an automation case. The ramp-up loss: in the first months the cell makes less than planned while the people it replaces are still needed, so year 1 often saves far less. Put it in, for example at half the saving.\n\nThe residual value: what the cell is worth at the end. A standard robot can be reused or sold; product-specific grippers and fixtures are often worth nothing.',
-        'Why automation projects fail, in practice: the process was not stable; the parts varied more than assumed; the cycle time came from a datasheet instead of a test; nobody in-house can maintain or change the programs; or the scope kept growing.\n\nFlexibility has value: a cell that can take the next product extends the years of saving, often more than any other assumption.',
-        'A sensitivity analysis changes one assumption at a time and shows what happens to the NPV: saving 30% lower, ramp-up 6 months longer, product life 2 years shorter. It shows which assumption the case really rests on.\n\nQuestions a director respects: “What is the NPV if the product stops 2 years early? What ramp-up did you assume? What can we reuse, and who maintains it at night?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A cell costs €300,000. The plan saves €100,000 net a year, but in year 1 ramp-up halves that to €50,000. The product runs 4 years; the grippers and fixture have no residual value. The discount rate is 8%, so the factors for years 1 to 4 are 0.926, 0.857, 0.794 and 0.735.\n\nStep 1: year 1 is worth €50,000 × 0.926 = €46,300 today. Simple payback is 3.5 years: €250,000 back after 3 years, the last €50,000 in the first half of year 4.',
-        ask: 'What is the NPV, and what would change the decision?',
-        reveal: 'Years 2 to 4: €85,700 + €79,400 + €73,500 = €238,600. Plus €46,300 gives €284,900, minus €300,000: an NPV of −€15,100 with these rounded factors (−€15,084 with exact ones), so about −€15,000. The case fails, although a 3.5-year payback sounded acceptable.\n\nIf the cell can be reused for the next product for 2 more years (factors 0.681 and 0.630), that adds about €68,100 + €63,000 = €131,100: an NPV of about +€116,000. Reuse decides the case, so design for it and ask the integrator what it costs.',
-      },
     },
   ],
 };

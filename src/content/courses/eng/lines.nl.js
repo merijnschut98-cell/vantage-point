@@ -3782,7 +3782,7 @@ export default {
         {
           q: 'Waarom worden microstops vaak gemist?',
           options: [
-            'Ze gebeuren ’s nachts',
+            'Operators noteren ze als lange storingen',
             'Ze worden als omstellen geteld',
             'Ze zijn kort, worden snel gereset en zelden geregistreerd',
             'Ze hebben geen invloed op de output',
@@ -4092,21 +4092,91 @@ export default {
           why: 'Het is repeterend, zwaar, hoog in volume en altijd hetzelfde product.',
         },
       ],
+      parts: [
+        {
+        id: 'four',
+        title: 'Vier vragen',
+        teach: [
+          'Automatisering betekent dat een machine werk doet dat een mens deed, van een pers met automatische toevoer tot een complete robotcel. Of het zinvol is, hangt af van vier vragen: hoeveel arbeid vervangt het, hoeveel producten, hoeveel variatie, en wat doet het voor de kwaliteit?\n\nStel ze in die volgorde op elke gemba walk waar iemand zegt “dit moeten we automatiseren”.',
+        ],
+        why: [
+          'Vier vragen in vaste volgorde voorkomen dat een gesprek over robots meteen naar een machine springt voordat de zaak helder is. Beginnen bij arbeid houdt het gesprek bij geld en mensen, niet bij techniek.',
+        ],
+        simpler: [
+          'Denk aan het intakegesprek bij de huisarts. Voordat er behandeling gekozen wordt, loopt de arts de vragen steeds in dezelfde volgorde langs, zodat niets wordt overgeslagen omdat er al glimmend apparaat in de kamer staat.',
+        ],
+        ask: ['r4', 'c0'],
+      },
+        {
+        id: 'labour',
+        title: 'Arbeid',
+        teach: [
+          'Eerst arbeid. Loonkosten zijn het loon plus de werkgeverslasten; voor een operator in Nederland is dat zo’n € 50.000 tot € 60.000 per jaar. Een cel die één operator per dienst vervangt, scheelt één persoon bij één dienst, drie mensen bij drie diensten.\n\nHet gaat niet alleen om geld: zwaar, heet of saai werk dat mensen niet willen, en personeel dat moeilijk te vinden is.',
+        ],
+        why: [
+          'Arbeidsbesparing is in de meeste gevallen het grootste bedrag, en het groeit met het aantal diensten dat wordt vervangen. Zwaar, heet of saai werk en schaarse mensen voegen redenen toe die niet in het loon zitten.',
+        ],
+        simpler: [
+          'Denk aan foodtrucks. De wagen kost evenveel bij alleen lunch als bij lunch plus diner, maar verdient meer naarmate de luiken langer open staan.',
+        ],
+        ask: ['r0'],
+      },
+        {
+        id: 'volvar',
+        title: 'Volume en variatie',
+        teach: [
+          'Dan volume en variatie. Het jaarvolume is het aantal producten per jaar: automatisering houdt van veel gelijke producten. Variatie maakt het lastig: veel varianten, onderdelen die in wisselende posities aankomen, en slappe onderdelen zoals kabels, schuim of stof.\n\nDe vuistregel: hoog volume en weinig variatie, automatiseren; laag volume en veel variatie, laat het aan mensen en help ze met goede mallen en instructies.',
+        ],
+        why: [
+          'Veel gelijke producten verdelen de kosten van een machine over veel output, terwijl variatie van de machine vraagt verschillen aan te kunnen die ze niet opmerkt. Veel volume met weinig variatie is waar machines winnen.',
+        ],
+        simpler: [
+          'Denk aan drukpersen. Duizenden gelijke posters draaien is goedkoop per poster, maar persen die voor elke bestelling papier, inkt en formaat moeten wisselen verliezen het voordeel.',
+        ],
+        ask: ['r1', 'r2'],
+      },
+        {
+        id: 'quality',
+        title: 'Kwaliteit en de integrator',
+        teach: [
+          'Kwaliteit: een machine maakt elke keer dezelfde beweging, dus de kwaliteit wordt stabieler, maar alleen als de aangeleverde onderdelen ook stabiel zijn.\n\nDe cel zelf wordt meestal gebouwd door een integrator: het bedrijf dat de complete cel ontwerpt, bouwt en programmeert, met een robot van een robotfabrikant plus grijpers, afscherming, banden en software. Vraag vroeg wie dat wordt, en wie de cel daarna onderhoudt.',
+        ],
+        why: [
+          'Een machine herhaalt de beweging precies, wat de kwaliteit alleen stabiel maakt als ook de aangeleverde onderdelen gelijkmatig blijven. De integrator maakt van losse onderdelen een werkende cel, dus vraag vroeg wie ze bouwt en onderhoudt.',
+        ],
+        simpler: [
+          'Denk aan rubberstempels. Ze drukken elke brief op dezelfde manier af, maar scheve enveloppen krijgen toch scheve afdrukken. Gelijkmatige aanvoer telt even zwaar als de stempel.',
+        ],
+        example: {
+          kind: 'worked',
+          text: 'Aan het eind van een lijn stapelt een operator dozen van 12 kg op pallets. Ga uit van 2 diensten, één operator per dienst à € 55.000 per jaar, 400 dozen per dienst, 220 werkdagen per jaar en één doosmaat.\n\nArbeid: 2 × € 55.000 = € 110.000 per jaar. Volume: 400 × 2 × 220 = 176.000 dozen per jaar, allemaal gelijk. Variatie: geen. Ergonomie: 400 × 12 = 4.800 kg tillen per operator per dienst.\n\nAlle vier de vragen wijzen dezelfde kant op: een klassieke klus voor een palletiseerrobot. Vergelijk een station dat 30 kabelbomen per dag bouwt in 40 varianten: laag volume, veel variatie en slappe onderdelen. Laat dat aan mensen.',
+        },
+        ask: ['r3', 'c1'],
+      },
+      ],
       said: 'Wat engineers zeggen: “Die stapelplek is een schoolvoorbeeld voor een palletiseerder.” Palletiseren, dozen op pallets stapelen, is een van de meest gebruikte eerste robotklussen.',
       recall: [
         {
-          q: 'Een cel vervangt één operator per dienst bij 3 diensten. Elke operator kost € 55.000 per jaar. Hoeveel loonkosten bespaart hij per jaar, in euro?',
-          number: 165000,
-          tolerance: 100,
-          unit: '€',
-          why: '3 × € 55.000 = € 165.000.',
+          q: 'Een cel vervangt één operator per dienst. Waarom bespaart dezelfde cel bij drie diensten drie keer zoveel loonkosten als bij één dienst?',
+          options: [
+            'Elke dienst zou anders een eigen operator nodig hebben, dus de besparing groeit met de diensten',
+            'De robot werkt in latere diensten sneller dan in de eerste dienst',
+            'Het loon van de operator stijgt per extra dienst van de cel',
+            'De integrator rekent minder per dienst als de cel langer draait',
+          ],
+          answer: 'Elke dienst zou anders een eigen operator nodig hebben, dus de besparing groeit met de diensten',
+          why: 'Elke dienst zou anders een eigen operator nodig hebben, dus de arbeidsbesparing van de cel groeit met het aantal diensten.',
         },
         {
-          q: 'Een lijn maakt 500 producten per dienst, 2 diensten, 220 dagen per jaar. Wat is het jaarvolume?',
-          number: 220000,
-          tolerance: 100,
-          unit: 'producten',
-          why: '500 × 2 × 220 = 220.000 producten.',
+          q: 'Welke gegevens heb je nodig om het jaarvolume van een lijn te bepalen?',
+          options: [
+            'Producten per dienst, diensten per dag en werkdagen per jaar',
+            'Het loon van de operator, de capex en de diensten van de cel',
+            'De cyclustijd, het aantal varianten en de afkeur van de integrator',
+            'Het gewicht van de producten en de grootte van de pallet',
+          ],
+          answer: 'Producten per dienst, diensten per dag en werkdagen per jaar',
+          why: 'Het jaarvolume volgt uit producten per dienst, diensten en werkdagen per jaar.',
         },
         {
           q: 'Wat maakt een taak het lastigst om te automatiseren?',
@@ -4124,6 +4194,36 @@ export default {
           ],
           answer: 'Hij ontwerpt, bouwt en programmeert de complete cel',
           why: 'De robotfabrikant levert de arm; de integrator maakt er een werkende cel van.',
+        },
+        {
+          q: 'Iemand zegt tijdens een gemba walk: “we moeten dit automatiseren”. Welke vraag stel je eerst?',
+          options: [
+            'Hoeveel arbeid vervangt het?',
+            'Hoeveel varianten heeft het product?',
+            'Welke integrator bouwt de cel?',
+            'Welke machine van welk merk past het best?',
+          ],
+          answer: 'Hoeveel arbeid vervangt het?',
+          why: 'De volgorde is arbeid, volume, variatie en kwaliteit; de integrator komt daarna.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de vier vragen over automatiseren in de volgorde waarin je ze stelt.',
+          kind: 'order',
+          items: ['Hoeveel arbeid vervangt het?', 'Hoeveel producten zijn er per jaar?', 'Hoeveel variatie is er?', 'Wat doet het voor de kwaliteit?'],
+          why: 'Eerst arbeid, dan volume, dan variatie en dan kwaliteit.',
+        },
+        {
+          q: 'Koppel elke term aan de omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Automatisering', 'Een machine doet werk dat een mens deed'],
+            ['Loonkosten', 'Het loon plus de werkgeverslasten'],
+            ['Jaarvolume', 'Het aantal producten per jaar'],
+            ['Integrator', 'Het bedrijf dat de complete cel ontwerpt, bouwt en programmeert'],
+          ],
+          why: 'De termen horen bij de vier vragen: arbeid, volume en de bouwer van de cel.',
         },
       ],
       situation: {
@@ -4151,16 +4251,6 @@ export default {
           def: 'Het bedrijf dat de complete geautomatiseerde cel ontwerpt, bouwt en programmeert.',
         },
       ],
-      teach: [
-        'Automatisering betekent dat een machine werk doet dat een mens deed, van een pers met automatische toevoer tot een complete robotcel. Of het zinvol is, hangt af van vier vragen: hoeveel arbeid vervangt het, hoeveel producten, hoeveel variatie, en wat doet het voor de kwaliteit?\n\nStel ze in die volgorde op elke gemba walk waar iemand zegt “dit moeten we automatiseren”.',
-        'Eerst arbeid. Loonkosten zijn het loon plus de werkgeverslasten; voor een operator in Nederland is dat zo’n € 50.000 tot € 60.000 per jaar. Een cel die één operator per dienst vervangt, scheelt één persoon bij één dienst, drie mensen bij drie diensten.\n\nHet gaat niet alleen om geld: zwaar, heet of saai werk dat mensen niet willen, en personeel dat moeilijk te vinden is.',
-        'Dan volume en variatie. Het jaarvolume is het aantal producten per jaar: automatisering houdt van veel gelijke producten. Variatie maakt het lastig: veel varianten, onderdelen die in wisselende posities aankomen, en slappe onderdelen zoals kabels, schuim of stof.\n\nDe vuistregel: hoog volume en weinig variatie, automatiseren; laag volume en veel variatie, laat het aan mensen en help ze met goede mallen en instructies.',
-        'Kwaliteit: een machine maakt elke keer dezelfde beweging, dus de kwaliteit wordt stabieler, maar alleen als de aangeleverde onderdelen ook stabiel zijn.\n\nDe cel zelf wordt meestal gebouwd door een integrator: het bedrijf dat de complete cel ontwerpt, bouwt en programmeert, met een robot van een robotfabrikant plus grijpers, afscherming, banden en software. Vraag vroeg wie dat wordt, en wie de cel daarna onderhoudt.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Aan het eind van een lijn stapelt een operator dozen van 12 kg op pallets. Ga uit van 2 diensten, één operator per dienst à € 55.000 per jaar, 400 dozen per dienst, 220 werkdagen per jaar en één doosmaat.\n\nArbeid: 2 × € 55.000 = € 110.000 per jaar. Volume: 400 × 2 × 220 = 176.000 dozen per jaar, allemaal gelijk. Variatie: geen. Ergonomie: 400 × 12 = 4.800 kg tillen per operator per dienst.\n\nAlle vier de vragen wijzen dezelfde kant op: een klassieke klus voor een palletiseerrobot. Vergelijk een station dat 30 kabelbomen per dag bouwt in 40 varianten: laag volume, veel variatie en slappe onderdelen. Laat dat aan mensen.',
-      },
     },
     {
       id: 'eng.lines.payback',
@@ -4175,21 +4265,77 @@ export default {
           why: '€ 200.000 / € 50.000 per jaar = 4 jaar.',
         },
       ],
+      parts: [
+        {
+        id: 'formula',
+        title: 'De formule voor terugverdientijd',
+        teach: [
+          'Terugverdientijd = investering / jaarlijkse netto besparing. Hij beantwoordt één vraag: na hoeveel jaar heeft de cel zijn kosten terugverdiend? Veel fabrikanten willen dat automatisering zich binnen 2 tot 3 jaar terugverdient.\n\nDe investering heet capex, capital expenditure: geld dat je één keer uitgeeft aan apparatuur. Tel alles mee: robot, grijpers, afscherming, banden, integratie, training en reserveonderdelen. De robot zelf is daar vaak maar een klein deel van.',
+        ],
+        why: [
+          'Terugverdientijd maakt van een investering de vraag die een manager stelt: hoe lang duurt het voordat het geld terug is. Alle onderdelen van de kosten meetellen houdt het antwoord eerlijk.',
+        ],
+        simpler: [
+          'Denk aan het kopen van naaimachines om gordijnen te verkopen. De vraag is hoeveel maanden verkoop het kost voordat de aanschafprijs is terugverdiend, inclusief garen en reparaties.',
+        ],
+        ask: ['r2', 'c0'],
+      },
+        {
+        id: 'net',
+        title: 'Netto besparing en lopende kosten',
+        teach: [
+          'De netto besparing is wat er elk jaar niet meer uitgaat, min de nieuwe lopende kosten. Arbeidsbesparing = operators per dienst × diensten × kosten per operator. Lopende kosten zijn wat de cel zelf elk jaar kost: onderhoud, energie, reserveonderdelen en tijd van een monteur.\n\nVergeet je de lopende kosten, dan ziet de terugverdientijd er beter uit dan hij is.',
+        ],
+        why: [
+          'Besparingen tellen pas na aftrek van de nieuwe lopende kosten, omdat de cel zelf elk jaar geld kost. Ze vergeten laat de terugverdientijd mooier lijken dan het is.',
+        ],
+        simpler: [
+          'Denk aan zonnepanelen op daken. De stroomrekening daalt, maar de panelen moeten schoon blijven en de omvormer wordt vervangen, dus de echte jaaropbrengst is kleiner dan de rekening doet vermoeden.',
+        ],
+        ask: ['r0', 'c1'],
+      },
+        {
+        id: 'shifts',
+        title: 'Diensten tellen het zwaarst',
+        teach: [
+          'Diensten tellen het zwaarst. Dezelfde cel bespaart bij één dienst één operator, bij drie diensten drie, voor bijna dezelfde capex. Daarom verdient automatisering zich veel sneller terug in fabrieken die in twee of drie ploegen draaien.\n\nEen besparing telt alleen als er echt geld niet meer uitgaat: iemand vertrekt, een vacature blijft open, of uitzendkrachten of overuren stoppen. “Het maakt een halve operator vrij” bespaart niks tot een van die dingen gebeurt.',
+        ],
+        why: [
+          'Dezelfde machine is een goede of slechte investering naargelang de diensten die ze draait: de investering blijft bijna gelijk, de besparing groeit per dienst. Een besparing telt pas als er echt geen geld meer weggaat.',
+        ],
+        simpler: [
+          'Denk aan wasmachines in wasserettes. Alleen ’s ochtends gebruikt verdienen ze hun prijs amper terug, maar van zonsopgang tot middernacht draaiend betalen ze zich snel terug.',
+        ],
+        example: {
+          kind: 'worked',
+          text: 'Een cel die een pers belaadt, kost alles bij elkaar € 280.000. Hij vervangt één operator per dienst à € 55.000 per jaar. De lopende kosten zijn € 12.000 per jaar.\n\nBij 2 diensten: 2 × € 55.000 − € 12.000 = € 98.000 per jaar; € 280.000 / € 98.000 = 2,9 jaar. Net binnen de grens van 2 tot 3 jaar.\n\nBij 3 diensten: 3 × € 55.000 − € 12.000 = € 153.000; terugverdientijd 1,8 jaar.\n\nBij 1 dienst: € 55.000 − € 12.000 = € 43.000; terugverdientijd 6,5 jaar. Dezelfde machine is een goede of een slechte investering, afhankelijk van de diensten waarin hij draait.',
+        },
+        ask: ['r1', 'r3'],
+      },
+      ],
       said: 'Wat controllers zeggen: “Laat me de terugverdientijd zien op de diensten die we echt draaien.” Controllers zijn de financiële mensen die investeringsvoorstellen checken.',
       recall: [
         {
-          q: 'Een cel kost € 360.000. Hij vervangt één operator per dienst bij 2 diensten à € 55.000, en de lopende kosten zijn € 20.000 per jaar. Wat is de terugverdientijd, in jaren?',
-          number: 4,
-          tolerance: 0.05,
-          unit: 'jaar',
-          why: '2 × € 55.000 − € 20.000 = € 90.000; € 360.000 / € 90.000 = 4 jaar.',
+          q: 'Een cel vervangt één operator per dienst bij twee diensten, en heeft lopende kosten. Welke berekening geeft de netto besparing per jaar?',
+          options: [
+            'Operatorkosten maal twee diensten, min de lopende kosten',
+            'Operatorkosten min twee keer de lopende kosten',
+            'De investering gedeeld door de operatorkosten',
+            'Operatorkosten plus de lopende kosten',
+          ],
+          answer: 'Operatorkosten maal twee diensten, min de lopende kosten',
+          why: 'De bruto arbeidsbesparing is operators per dienst maal diensten maal kosten per operator; daar gaan de lopende kosten af.',
         },
         {
-          q: 'Dezelfde cel (€ 360.000, lopende kosten € 20.000 per jaar) draait in 3 diensten en vervangt per dienst één operator van € 55.000. Wat is de terugverdientijd nu, in jaren?',
-          number: 2.48,
-          tolerance: 0.05,
-          unit: 'jaar',
-          why: '3 × € 55.000 − € 20.000 = € 145.000; € 360.000 / € 145.000 = 2,48 jaar.',
+          q: 'Dezelfde cel draait in drie diensten in plaats van twee, met dezelfde lopende kosten. Wat gebeurt er met de terugverdientijd?',
+          options: [
+            'Hij wordt duidelijk korter, want de besparing groeit terwijl de investering gelijk blijft',
+            'Hij blijft gelijk, want de investering verandert niet door extra diensten',
+            'Hij wordt langer, want de cel moet in meer diensten werken',
+            'Hij wordt langer, want de operators in de nachtdiensten kosten extra',
+          ],
+          answer: 'Hij wordt duidelijk korter, want de besparing groeit terwijl de investering gelijk blijft',
+          why: 'Meer diensten vervangen meer operators voor bijna dezelfde investering, dus de terugverdientijd wordt korter.',
         },
         {
           q: 'Welke hoort bij de capex van een robotcel?',
@@ -4200,13 +4346,37 @@ export default {
         {
           q: 'Wanneer wordt “het maakt een halve operator vrij” een echte besparing?',
           options: [
-            'Altijd',
+            'Zodra de investering is gedaan',
             'Als de robot nieuw is',
             'Als de terugverdientijd onder 2 jaar ligt',
             'Als iemand vertrekt, een vacature open blijft of overuren stoppen',
           ],
           answer: 'Als iemand vertrekt, een vacature open blijft of overuren stoppen',
           why: 'Pas dan gaat er echt geld niet meer uit.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan de omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Terugverdientijd', 'De investering gedeeld door de jaarlijkse netto besparing'],
+            ['Capex', 'Geld dat eenmalig aan apparatuur wordt uitgegeven'],
+            ['Netto besparing', 'Wat er per jaar niet meer uitgaat, min nieuwe lopende kosten'],
+            ['Lopende kosten', 'Wat de cel zelf per jaar kost aan onderhoud en energie'],
+          ],
+          why: 'De terugverdientijd gebruikt de investering en de netto besparing; lopende kosten gaan van de besparing af.',
+        },
+        {
+          q: 'Zet de stappen naar een terugverdientijd in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'De volledige capex bepalen',
+            'De arbeidsbesparing per jaar uitrekenen',
+            'De lopende kosten aftrekken',
+            'De investering delen door de netto besparing',
+          ],
+          why: 'Eerst de investering en de besparing, dan de lopende kosten eraf en tot slot delen.',
         },
       ],
       situation: {
@@ -4238,15 +4408,6 @@ export default {
           def: 'Wat de apparatuur zelf elk jaar kost: onderhoud, energie, reserveonderdelen, ondersteuning.',
         },
       ],
-      teach: [
-        'Terugverdientijd = investering / jaarlijkse netto besparing. Hij beantwoordt één vraag: na hoeveel jaar heeft de cel zijn kosten terugverdiend? Veel fabrikanten willen dat automatisering zich binnen 2 tot 3 jaar terugverdient.\n\nDe investering heet capex, capital expenditure: geld dat je één keer uitgeeft aan apparatuur. Tel alles mee: robot, grijpers, afscherming, banden, integratie, training en reserveonderdelen. De robot zelf is daar vaak maar een klein deel van.',
-        'De netto besparing is wat er elk jaar niet meer uitgaat, min de nieuwe lopende kosten. Arbeidsbesparing = operators per dienst × diensten × kosten per operator. Lopende kosten zijn wat de cel zelf elk jaar kost: onderhoud, energie, reserveonderdelen en tijd van een monteur.\n\nVergeet je de lopende kosten, dan ziet de terugverdientijd er beter uit dan hij is.',
-        'Diensten tellen het zwaarst. Dezelfde cel bespaart bij één dienst één operator, bij drie diensten drie, voor bijna dezelfde capex. Daarom verdient automatisering zich veel sneller terug in fabrieken die in twee of drie ploegen draaien.\n\nEen besparing telt alleen als er echt geld niet meer uitgaat: iemand vertrekt, een vacature blijft open, of uitzendkrachten of overuren stoppen. “Het maakt een halve operator vrij” bespaart niks tot een van die dingen gebeurt (zie eng.cost).',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Een cel die een pers belaadt, kost alles bij elkaar € 280.000. Hij vervangt één operator per dienst à € 55.000 per jaar. De lopende kosten zijn € 12.000 per jaar.\n\nBij 2 diensten: 2 × € 55.000 − € 12.000 = € 98.000 per jaar; € 280.000 / € 98.000 = 2,9 jaar. Net binnen de grens van 2 tot 3 jaar.\n\nBij 3 diensten: 3 × € 55.000 − € 12.000 = € 153.000; terugverdientijd 1,8 jaar.\n\nBij 1 dienst: € 55.000 − € 12.000 = € 43.000; terugverdientijd 6,5 jaar. Dezelfde machine is een goede of een slechte investering, afhankelijk van de diensten waarin hij draait.',
-      },
     },
     {
       id: 'eng.lines.business',
@@ -4260,6 +4421,82 @@ export default {
           answer: 'Zo’n kwart tot een derde',
           why: 'Grijpers, afscherming, integratie, engineering en programmeren kosten meestal meer dan de robot.',
         },
+      ],
+      parts: [
+        {
+        id: 'case',
+        title: 'De besparingen in de case',
+        teach: [
+          'Terugverdientijd = investering / jaarlijkse netto besparing. Veel fabrikanten willen dat automatisering zich binnen 2 tot 3 jaar terugverdient.\n\nDe besparing is vooral arbeid. Een operator kost in Nederland zo’n € 50.000 tot € 60.000 per jaar, loon plus werkgeverslasten, dus één operator per dienst vervangen in twee diensten scheelt zo’n € 110.000. Trek daar onderhoud, energie en ondersteuning voor de cel van af.',
+        ],
+        why: [
+          'Een businesscase zet de jaarlijkse besparing tegen de totale kosten van de cel, dus de eerste stap is uitzoeken welke arbeid echt vervangen wordt. Zonder die koppeling is de terugverdientijd alleen een gok.',
+        ],
+        simpler: ['Denk aan boodschappenlijstjes voor feestjes. Het budget klopt pas als je weet hoeveel gasten echt komen, niet het aantal uitnodigingen.'],
+        ask: ['r0'],
+      },
+        {
+        id: 'cost',
+        title: 'De hele kostprijs en de opstart',
+        teach: [
+          'De robot is vaak maar een kwart tot een derde van de kosten van de cel. Tel grijpers, afscherming, banden, sensoren, programmeren, projectleiding en de integrator op: het bedrijf dat de hele cel ontwerpt, bouwt en programmeert.\n\nDan de opstartfase: een nieuwe cel heeft vaak 3 tot 6 maanden nodig om zijn doeloutput te halen, en in die tijd zijn de mensen die hij vervangt nog gewoon nodig.',
+        ],
+        why: [
+          'De robotarm is maar klein deel van de rekening: grijpers, afscherming, integratie en programmeren komen er het meest bij. Daarna vertragen de opstartmaanden, waarin de vervangen mensen nog nodig blijven, de besparingen.',
+        ],
+        simpler: [
+          'Denk aan het inrichten van nieuwe restaurants. De oven neemt beperkt deel van het budget in; afzuiging, leidingwerk, installatie en vergunningen kosten samen veel meer, en de eetzaal verdient weinig in de openingsweken.',
+        ],
+        ask: ['r2', 'c1'],
+      },
+        {
+        id: 'flex',
+        title: 'Flexibiliteit',
+        teach: [
+          'Flexibiliteit is het verborgen risico. Heeft het product nog 2 jaar te gaan en is de terugverdientijd 3 jaar, dan moet de cel herbruikbaar zijn, anders klopt de case niet.\n\nVeel varianten, onzekere volumes of vaak ontwerpwijzigingen maken automatiseren lastiger. Vraag wat er met de cel gebeurt als het product stopt, en wat het kost om hem om te bouwen voor het volgende.',
+        ],
+        why: [
+          'Een cel die niet naar het volgende product kan, heeft alleen de resterende jaren van het huidige product om zich terug te verdienen. Hergebruik verlengt die jaren, daarom kan het een case beslissen.',
+        ],
+        simpler: [
+          'Denk aan gehuurde kraampjes op festivals. Eindigt het festival binnenkort, dan moet de kraam naar andere evenementen verder, anders gaat het geld voor de inrichting verloren.',
+        ],
+        ask: ['r3'],
+      },
+        {
+        id: 'notauto',
+        title: 'Wanneer niet automatiseren',
+        teach: [
+          'Wanneer niet automatiseren: als het proces instabiel is, met veel afkeur (producten die weg moeten), want dan automatiseer je de problemen; als het volume laag is en er veel varianten zijn; als de taak beoordeling of voorzichtig hanteren vraagt; of als een simpelere oplossing, zoals een mal of een betere layout, het meeste al oplost.\n\nEen robot zonder toezicht kan niet op een probleem reageren zoals een operator dat doet.',
+        ],
+        why: [
+          'Een instabiel proces automatiseren vermenigvuldigt de problemen, omdat een machine een slecht onderdeel niet kan beoordelen zoals een operator. Een simpelere oplossing zoals een mal geeft vaak het meeste voordeel voor veel minder geld.',
+        ],
+        simpler: [
+          'Denk aan kopieerapparaten die steeds vastlopen. Sneller laten draaien brengt de storingen alleen eerder, en niemand staat erbij om ze te verhelpen.',
+        ],
+        ask: ['r1'],
+      },
+        {
+        id: 'benefits',
+        title: 'Voordelen en scherpe vragen',
+        teach: [
+          'Automatisering levert ook meer op dan kosten: betere ergonomie (geen zwaar tilwerk), stabielere kwaliteit en minder afhankelijkheid van schaars personeel. Zet het in de case, maar zeg wat harde euro’s zijn, besparingen die je terugziet in de cijfers, en wat niet.\n\nEngineers en finance discussiëren over de aannames. Scherpe vragen: “wat zit er in de offerte?”, “met welke output per uur heb je gerekend, en is dat na microstops?” en “wie lost het op in de nachtdienst?”',
+        ],
+        why: [
+          'Voordelen zoals ergonomie, stabielere kwaliteit en minder afhankelijkheid van schaars personeel horen in de case, maar alleen wat in de cijfers terugkomt is harde euro. Zeg duidelijk welke welke is.',
+        ],
+        simpler: [
+          'Denk aan muurisolatie. Lagere stookkosten zie je terug in de boeken, terwijl meer comfort in de woonkamer echt is maar nergens als besparing verschijnt.',
+        ],
+        example: {
+          kind: 'faded',
+          text: 'Een cel die een CNC-machine (een computergestuurde machine die metaal verspaant) moet beladen, kost alles bij elkaar € 300.000. Hij vervangt één operator per dienst in twee diensten, à € 55.000 per operator per jaar. Onderhoud en ondersteuning kosten € 10.000 per jaar.\n\nHet onderdeel dat hij inlegt, hoort bij een klantprogramma (het contract van de klant voor dit onderdeel) dat over 2 jaar stopt. De machine is nu instabiel: 6% afkeur en vaak gereedschapsbreuk, dus het snijgereedschap breekt af.',
+          ask: 'Wat zou jij nu doen?',
+          reveal: 'Besparing: 2 × € 55.000 − € 10.000 = € 100.000 per jaar, dus de terugverdientijd is 3 jaar, langer dan de 2 jaar die het programma nog loopt. Vraag of de cel hergebruikt kan worden voor het volgende onderdeel; dat verandert de case.\n\nMaak daarna eerst het proces stabiel: een robot die een machine met 6% afkeur en gereedschapsbreuk belaadt, staat steeds stil, zonder iemand die reageert. Breng afkeur en breuk omlaag en reken de case daarna opnieuw, met een realistische opstartfase, vaak 3 tot 6 maanden.',
+        },
+        ask: ['r4', 'c0'],
+      },
       ],
       said: 'Wat engineers zeggen: “Ga geen puinhoop automatiseren. Eerst het proces stabiel, dan praten we over robots.” Stabiel betekent: het maakt voorspelbaar goede producten, zonder veel afkeur of storingen.',
       recall: [
@@ -4298,6 +4535,47 @@ export default {
           answer: 'Kan de cel hergebruikt worden voor het volgende product?',
           why: 'Hergebruik verlengt de periode waarin de investering zich terugverdient.',
         },
+        {
+          q: 'Een offerte belooft een hoge output per uur voor een nieuwe cel. Welke vraag toetst die belofte het best?',
+          options: [
+            'Is die output gemeten na microstops, en in een echte test?',
+            'Hoeveel grijpers heeft de cel in de offerte?',
+            'Hoeveel mensen hebben bij de leverancier aan de offerte gewerkt?',
+            'Hoe groot staat de output in de datasheet afgedrukt?',
+          ],
+          answer: 'Is die output gemeten na microstops, en in een echte test?',
+          why: 'Een output op papier zegt weinig; vraag of ze na microstops en in een echte test gemeten is.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan de omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Opstartfase', 'De maanden die een nieuwe cel nodig heeft om de doeloutput te halen'],
+            ['Afkeur', 'Onderdelen die verkeerd zijn gemaakt en weg moeten'],
+            ['Integrator', 'Het bedrijf dat de hele cel ontwerpt, bouwt en programmeert'],
+            ['Harde euro', 'Een besparing die je terugziet in de cijfers'],
+          ],
+          why: 'Opstart en afkeur drukken de case; harde euro’s zijn de besparingen die in de cijfers terugkomen.',
+        },
+        {
+          q: 'Wat hoort in een eerlijke businesscase voor een robotcel? Kies alles wat past.',
+          kind: 'all',
+          options: [
+            'De prijs van de robot, zonder grijpers en afscherming',
+            'Grijpers, afscherming en integratie in de kosten',
+            'De maanden opstart waarin de vervangen mensen nog nodig zijn',
+            'Wat er met de cel gebeurt als het product stopt',
+            'Volle output vanaf de eerste dag zonder opstart',
+          ],
+          answers: [
+            'Grijpers, afscherming en integratie in de kosten',
+            'De maanden opstart waarin de vervangen mensen nog nodig zijn',
+            'Wat er met de cel gebeurt als het product stopt',
+          ],
+          why: 'Een eerlijke case telt alle kosten, de opstartfase en het hergebruik mee.',
+        },
       ],
       situation: {
         scene: 'Je bent bij een toeleverancier in de metaal. De directeur wil het lasstation automatiseren, “want we kunnen geen lassers vinden”. Het engineeringteam heeft een offerte van € 450.000 van een integrator, en geen businesscase.',
@@ -4320,19 +4598,6 @@ export default {
           def: 'Producten die fout gemaakt zijn en weggegooid of omgesmolten moeten worden.',
         },
       ],
-      teach: [
-        'Terugverdientijd = investering / jaarlijkse netto besparing. Veel fabrikanten willen dat automatisering zich binnen 2 tot 3 jaar terugverdient.\n\nDe besparing is vooral arbeid. Een operator kost in Nederland zo’n € 50.000 tot € 60.000 per jaar, loon plus werkgeverslasten, dus één operator per dienst vervangen in twee diensten scheelt zo’n € 110.000. Trek daar onderhoud, energie en ondersteuning voor de cel van af.',
-        'De robot is vaak maar een kwart tot een derde van de kosten van de cel. Tel grijpers, afscherming, banden, sensoren, programmeren, projectleiding en de integrator op: het bedrijf dat de hele cel ontwerpt, bouwt en programmeert.\n\nDan de opstartfase: een nieuwe cel heeft vaak 3 tot 6 maanden nodig om zijn doeloutput te halen, en in die tijd zijn de mensen die hij vervangt nog gewoon nodig.',
-        'Flexibiliteit is het verborgen risico. Heeft het product nog 2 jaar te gaan en is de terugverdientijd 3 jaar, dan moet de cel herbruikbaar zijn, anders klopt de case niet.\n\nVeel varianten, onzekere volumes of vaak ontwerpwijzigingen maken automatiseren lastiger. Vraag wat er met de cel gebeurt als het product stopt, en wat het kost om hem om te bouwen voor het volgende.',
-        'Wanneer niet automatiseren: als het proces instabiel is, met veel afkeur (producten die weg moeten), want dan automatiseer je de problemen; als het volume laag is en er veel varianten zijn; als de taak beoordeling of voorzichtig hanteren vraagt; of als een simpelere oplossing, zoals een mal of een betere layout, het meeste al oplost.\n\nEen robot zonder toezicht kan niet op een probleem reageren zoals een operator dat doet.',
-        'Automatisering levert ook meer op dan kosten: betere ergonomie (geen zwaar tilwerk), stabielere kwaliteit en minder afhankelijkheid van schaars personeel. Zet het in de case, maar zeg wat harde euro’s zijn, besparingen die je terugziet in de cijfers, en wat niet.\n\nEngineers en finance discussiëren over de aannames. Scherpe vragen: “wat zit er in de offerte?”, “met welke output per uur heb je gerekend, en is dat na microstops?” en “wie lost het op in de nachtdienst?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een cel die een CNC-machine (een computergestuurde machine die metaal verspaant) moet beladen, kost alles bij elkaar € 300.000. Hij vervangt één operator per dienst in twee diensten, à € 55.000 per operator per jaar. Onderhoud en ondersteuning kosten € 10.000 per jaar.\n\nHet onderdeel dat hij inlegt, hoort bij een klantprogramma (het contract van de klant voor dit onderdeel) dat over 2 jaar stopt. De machine is nu instabiel: 6% afkeur en vaak gereedschapsbreuk, dus het snijgereedschap breekt af.',
-        ask: 'Wat zou jij nu doen?',
-        reveal: 'Besparing: 2 × € 55.000 − € 10.000 = € 100.000 per jaar, dus de terugverdientijd is 3 jaar, langer dan de 2 jaar die het programma nog loopt. Vraag of de cel hergebruikt kan worden voor het volgende onderdeel; dat verandert de case.\n\nMaak daarna eerst het proces stabiel: een robot die een machine met 6% afkeur en gereedschapsbreuk belaadt, staat steeds stil, zonder iemand die reageert. Breng afkeur en breuk omlaag en reken de case daarna opnieuw, met een realistische opstartfase, vaak 3 tot 6 maanden.',
-      },
     },
     {
       id: 'eng.lines.risk',
@@ -4352,21 +4617,93 @@ export default {
           why: 'De terugverdientijd zegt niks over of de besparing lang genoeg doorloopt.',
         },
       ],
+      parts: [
+        {
+        id: 'npv',
+        title: 'NPV in plaats van terugverdientijd',
+        teach: [
+          'De terugverdientijd negeert wat er na het terugverdienen gebeurt en wanneer het geld binnenkomt. De NPV, net present value (netto contante waarde), doet dat wel. Die rekent het geld van elk jaar terug naar vandaag met de disconteringsvoet, het geëiste rendement (vaak 6 tot 12%), en trekt de investering eraf. Een euro in een later jaar is vandaag minder waard, en hoe later, hoe minder.\n\nNPV boven nul: het project verdient meer dan geëist. De methode zelf staat in eng.cost; hier passen we hem toe op automatisering.',
+        ],
+        why: [
+          'Terugverdientijd negeert wanneer het geld komt en wat er na het terugverdienen gebeurt, terwijl de NPV beide meeweegt. Een positieve NPV betekent dat het project meer oplevert dan het rendement dat het bedrijf eist.',
+        ],
+        simpler: [
+          'Denk aan loterijprijzen die later worden uitgekeerd. Het bedrag dat volgende maand komt is beter dan hetzelfde bedrag na lange wachttijd, want geld in de hand kan meteen werken.',
+        ],
+        ask: ['r0', 'r1'],
+      },
+        {
+        id: 'numbers',
+        title: 'Opstartverlies en restwaarde',
+        teach: [
+          'Twee getallen maken of breken een automatiseringscase. Het opstartverlies: in de eerste maanden maakt de cel minder dan gepland, terwijl de mensen die hij vervangt nog nodig zijn, dus jaar 1 bespaart vaak veel minder. Neem het mee, bijvoorbeeld als de halve besparing.\n\nDe restwaarde: wat de cel aan het eind nog waard is. Een standaardrobot kun je hergebruiken of verkopen; productspecifieke grijpers en mallen zijn vaak niks meer waard.',
+        ],
+        why: [
+          'Een nieuwe cel maakt in het begin minder dan gepland terwijl de vervangen mensen nog nodig blijven, en productspecifieke tooling is aan het eind vaak niets waard. Beide verschuiven de case sterk.',
+        ],
+        simpler: [
+          'Denk aan nieuwe tramlijnen. Bij de opening rijden de wagens bijna leeg terwijl de volledige bemanning betaald wordt, en na sluiting vinden de speciale rails geen koper.',
+        ],
+        ask: ['r2', 'r4'],
+      },
+        {
+        id: 'fail',
+        title: 'Waarom projecten mislukken',
+        teach: [
+          'Waarom automatiseringsprojecten in de praktijk mislukken: het proces was niet stabiel; de onderdelen varieerden meer dan gedacht; de cyclustijd kwam uit een datasheet in plaats van een test; niemand in huis kan de programma’s onderhouden of aanpassen; of de scope bleef groeien.\n\nFlexibiliteit heeft waarde: een cel die het volgende product aankan, verlengt de jaren van besparing, vaak meer dan welke andere aanname ook.',
+        ],
+        why: [
+          'De meeste mislukkingen komen voort uit aannames die niemand testte: een stabiel proces, gelijkmatige onderdelen, een echte cyclustijd, iemand die de cel onderhoudt. Flexibiliteit voegt jaren besparing toe, vaak meer dan elke andere aanname.',
+        ],
+        simpler: [
+          'Denk aan podiumdecors die naar tekening gebouwd worden. Is de vloer zwakker dan aangenomen of heeft niemand het goede gereedschap meegebracht, dan faalt het plan ruim voor de première.',
+        ],
+        ask: ['r5', 'c1'],
+      },
+        {
+        id: 'sens',
+        title: 'Gevoeligheidsanalyse',
+        teach: [
+          'Een gevoeligheidsanalyse verandert één aanname tegelijk en laat zien wat er met de NPV gebeurt: besparing 30% lager, opstartfase 6 maanden langer, productleven 2 jaar korter. Zo zie je op welke aanname de case echt rust.\n\nVragen die een directeur serieus neemt: “Wat is de NPV als het product 2 jaar eerder stopt? Met welke opstartfase heb je gerekend? Wat kunnen we hergebruiken, en wie onderhoudt het ’s nachts?”',
+        ],
+        why: [
+          'Aannames afzonderlijk veranderen laat zien waarop de case echt rust, zodat het gesprek naar het getal gaat dat telt. Een directeur ziet dan hoe kwetsbaar of robuust het plan is.',
+        ],
+        simpler: [
+          'Denk aan wandelaars die hun rugzak inpakken. Lichter eten, minder water of minder kleding apart proberen laat zien waar het gewicht echt van afhangt.',
+        ],
+        example: {
+          kind: 'faded',
+          text: 'Een cel kost € 300.000. Het plan bespaart netto € 100.000 per jaar, maar in jaar 1 halveert de opstartfase dat tot € 50.000. Het product loopt 4 jaar; de grijpers en de mal hebben geen restwaarde. De disconteringsvoet is 8%.\n\nStap 1: de eenvoudige terugverdientijd is 3,5 jaar: € 250.000 terug na 3 jaar, de laatste € 50.000 in de eerste helft van jaar 4.',
+          ask: 'Wat is de NPV, en wat zou de beslissing veranderen?',
+          reveal: 'Teruggerekend naar vandaag met 8% zijn de vier jaar samen zo’n € 285.000 waard, minder dan de € 300.000 die erin gaat: een NPV van zo’n −€ 15.000. De case valt om, terwijl 3,5 jaar terugverdientijd acceptabel klonk.\n\nKan de cel nog 2 jaar mee voor het volgende product, dan komt er zo’n € 131.000 aan huidige waarde bij: een NPV van zo’n +€ 116.000. Hergebruik beslist de case, dus ontwerp erop en vraag de integrator wat het kost.',
+        },
+        ask: ['r3', 'c0'],
+      },
+      ],
       said: 'Wat financieel directeuren zeggen: “Terugverdientijd is een snelheid, geen waarde. Laat me de NPV zien met een realistische opstartfase.”',
       recall: [
         {
-          q: 'Over één jaar komt een besparing van € 110.000 binnen. De disconteringsvoet is 10%. Wat is die vandaag waard, in euro?',
-          number: 100000,
-          tolerance: 500,
-          unit: '€',
-          why: '€ 110.000 / 1,10 = € 100.000.',
+          q: 'Over een jaar komt een besparing binnen. Waarom is die vandaag minder waard dan hetzelfde bedrag nu?',
+          options: [
+            'Geld van nu kan rendement opleveren, dus later geld wordt teruggerekend met het eisenrendement',
+            'Omdat de besparing van de cel in het tweede jaar altijd lager uitvalt',
+            'Omdat de integrator een deel van de besparing later terugvraagt',
+            'Omdat de restwaarde van de cel dan al is afgeschreven',
+          ],
+          answer: 'Geld van nu kan rendement opleveren, dus later geld wordt teruggerekend met het eisenrendement',
+          why: 'Geld van vandaag kan werken; daarom rekent de NPV later geld terug met de disconteringsvoet.',
         },
         {
-          q: 'Een project kost nu € 180.000 en bespaart € 110.000 in jaar 1 en € 121.000 in jaar 2. De disconteringsvoet is 10%. Wat is de NPV, in euro?',
-          number: 20000,
-          tolerance: 500,
-          unit: '€',
-          why: '€ 110.000 / 1,1 = € 100.000; € 121.000 / 1,21 = € 100.000; € 200.000 − € 180.000 = € 20.000.',
+          q: 'Een project heeft bij de gekozen disconteringsvoet een positieve NPV. Wat zegt dat?',
+          options: [
+            'Het levert meer op dan het rendement dat het bedrijf eist',
+            'Het verdient zich binnen twee jaar terug',
+            'De cel heeft geen opstartverlies',
+            'De restwaarde van de cel is nul',
+          ],
+          answer: 'Het levert meer op dan het rendement dat het bedrijf eist',
+          why: 'Een positieve NPV betekent dat het project meer oplevert dan het geëiste rendement.',
         },
         {
           q: 'Wat is de restwaarde van een cel?',
@@ -4384,6 +4721,60 @@ export default {
           ],
           answer: 'Hoe de NPV verandert als één belangrijke aanname verandert',
           why: 'Zo zie je op welke aanname de case echt rust.',
+        },
+        {
+          q: 'Welke twee aannames kunnen een automatiseringscase in een echt project het sterkst verschuiven?',
+          options: [
+            'Het opstartverlies en de restwaarde',
+            'Het robotmerk en de kleur van de grijper',
+            'De lengte van de kabel en de kleur van de grijpers',
+            'Het aantal robotassen en de kleur van de grijpers',
+          ],
+          answer: 'Het opstartverlies en de restwaarde',
+          why: 'Opstartverlies en restwaarde bepalen vaak of de case standhoudt.',
+        },
+        {
+          q: 'De cyclustijd in een offerte komt uit een datasheet, niet uit een test. Wat is het risico?',
+          options: [
+            'De cel haalt in de praktijk minder dan de case aanneemt',
+            'De restwaarde van de cel wordt te hoog geschat',
+            'De disconteringsvoet moet omhoog',
+            'De gevoeligheidsanalyse is dan verboden',
+          ],
+          answer: 'De cel haalt in de praktijk minder dan de case aanneemt',
+          why: 'Een datasheet zegt weinig over stops en onderdelen in de praktijk, dus de besparing kan tegenvallen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan de omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['NPV', 'Alle toekomstige geldstromen teruggerekend naar vandaag, min de investering'],
+            ['Opstartverlies', 'De besparing die mist terwijl een nieuwe cel onder plan draait'],
+            ['Restwaarde', 'Wat de apparatuur aan het eind van het project nog waard is'],
+            ['Gevoeligheidsanalyse', 'Eén aanname per keer veranderen om te zien hoeveel het resultaat beweegt'],
+          ],
+          why: 'Elke term hoort bij een stap in de redenering: waarde vandaag, opstart, rest en gevoeligheid.',
+        },
+        {
+          q: 'Welke redenen kunnen een automatiseringsproject laten mislukken? Kies alles wat past.',
+          kind: 'all',
+          options: [
+            'De besparing werd te laag ingeschat',
+            'Het proces was niet stabiel',
+            'De onderdelen varieerden meer dan aangenomen',
+            'De cyclustijd kwam uit een datasheet in plaats van een test',
+            'Niemand in huis kan de programma’s onderhouden',
+            'De cel kon worden hergebruikt voor het volgende product',
+          ],
+          answers: [
+            'Het proces was niet stabiel',
+            'De onderdelen varieerden meer dan aangenomen',
+            'De cyclustijd kwam uit een datasheet in plaats van een test',
+            'Niemand in huis kan de programma’s onderhouden',
+          ],
+          why: 'Instabiel proces, wisselende onderdelen, een ongeteste cyclustijd en ontbrekend onderhoud laten projecten mislukken.',
         },
       ],
       situation: {
@@ -4419,18 +4810,6 @@ export default {
           def: 'Eén aanname tegelijk veranderen om te zien hoeveel de uitkomst verschuift.',
         },
       ],
-      teach: [
-        'De terugverdientijd negeert wat er na het terugverdienen gebeurt en wanneer het geld binnenkomt. De NPV, net present value (netto contante waarde), doet dat wel. Die rekent het geld van elk jaar terug naar vandaag met de disconteringsvoet, het geëiste rendement (vaak 6 tot 12%), en trekt de investering eraf. Een euro in jaar n is vandaag 1 / (1 + r) tot de macht n waard.\n\nNPV boven nul: het project verdient meer dan geëist. De methode zelf staat in eng.cost; hier passen we hem toe op automatisering.',
-        'Twee getallen maken of breken een automatiseringscase. Het opstartverlies: in de eerste maanden maakt de cel minder dan gepland, terwijl de mensen die hij vervangt nog nodig zijn, dus jaar 1 bespaart vaak veel minder. Neem het mee, bijvoorbeeld als de halve besparing.\n\nDe restwaarde: wat de cel aan het eind nog waard is. Een standaardrobot kun je hergebruiken of verkopen; productspecifieke grijpers en mallen zijn vaak niks meer waard.',
-        'Waarom automatiseringsprojecten in de praktijk mislukken: het proces was niet stabiel; de onderdelen varieerden meer dan gedacht; de cyclustijd kwam uit een datasheet in plaats van een test; niemand in huis kan de programma’s onderhouden of aanpassen; of de scope bleef groeien.\n\nFlexibiliteit heeft waarde: een cel die het volgende product aankan, verlengt de jaren van besparing, vaak meer dan welke andere aanname ook.',
-        'Een gevoeligheidsanalyse verandert één aanname tegelijk en laat zien wat er met de NPV gebeurt: besparing 30% lager, opstartfase 6 maanden langer, productleven 2 jaar korter. Zo zie je op welke aanname de case echt rust.\n\nVragen die een directeur serieus neemt: “Wat is de NPV als het product 2 jaar eerder stopt? Met welke opstartfase heb je gerekend? Wat kunnen we hergebruiken, en wie onderhoudt het ’s nachts?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een cel kost € 300.000. Het plan bespaart netto € 100.000 per jaar, maar in jaar 1 halveert de opstartfase dat tot € 50.000. Het product loopt 4 jaar; de grijpers en de mal hebben geen restwaarde. De disconteringsvoet is 8%, dus de factoren voor jaar 1 tot 4 zijn 0,926, 0,857, 0,794 en 0,735.\n\nStap 1: jaar 1 is vandaag € 50.000 × 0,926 = € 46.300 waard. De eenvoudige terugverdientijd is 3,5 jaar: € 250.000 terug na 3 jaar, de laatste € 50.000 in de eerste helft van jaar 4.',
-        ask: 'Wat is de NPV, en wat zou de beslissing veranderen?',
-        reveal: 'Jaar 2 tot 4: € 85.700 + € 79.400 + € 73.500 = € 238.600. Plus € 46.300 is € 284.900, min € 300.000: een NPV van −€ 15.100 met deze afgeronde factoren (−€ 15.084 met de exacte), dus zo’n −€ 15.000. De case valt om, terwijl 3,5 jaar terugverdientijd acceptabel klonk.\n\nKan de cel nog 2 jaar mee voor het volgende product (factoren 0,681 en 0,630), dan komt er zo’n € 68.100 + € 63.000 = € 131.100 bij: een NPV van zo’n +€ 116.000. Hergebruik beslist de case, dus ontwerp erop en vraag de integrator wat het kost.',
-      },
     },
   ],
 };
