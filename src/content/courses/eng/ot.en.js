@@ -1676,32 +1676,99 @@ export default {
             "The historian stores thousands of almost identical values",
             "The temperature is controlled much more accurately because of it",
             "The historian has to back up its data more often",
-            "The operator sees the value later on his screen"
+            "The operator sees the value later on the screen"
           ],
           "answer": "The historian stores thousands of almost identical values",
           "why": "A fixed interval of one second gives 86,400 values a day, even when nothing happens. That is why historians use a deadband and compression."
         }
       ],
-      "teach": [
-        "A tag is one named measurement or status from the control system: the temperature of zone 3, the counter of press 2, the status “running”. A mid-sized plant has thousands to tens of thousands of them.\n\nEach stored value of a tag has three parts: the value, the time and a quality (good or not). Without time and quality, a value is worth little in an analysis.",
-        "A historian is a database built to store tag values with timestamps for years and return them quickly as a trend. Well-known names are AVEVA PI (formerly OSIsoft PI), Ignition with a historian module, and Canary; such names are examples, not advice.\n\nAn ordinary database can do it too, but it runs into limits at millions of values a day.",
-        "The sample interval is how often a value is read: every second, every ten seconds, every minute. Rule of thumb: choose it by the speed of the process. An oven wall changes in minutes, a pressure spike in milliseconds.\n\nThe arithmetic is simple: 400 tags every second is 400 × 86,400 = 34.56 million values a day.",
-        "That is why historians do not store everything. A deadband is a threshold: a new value is only kept if it differs from the previous one by more than a set amount, for example 0.5 °C. This is also called report by exception: only report when something changes.\n\nCompression goes further: the historian keeps only the points needed to redraw the line within an error margin. The best-known algorithm is called swinging door.",
-        "What experts debate: how hard to compress. Too loose and you miss a short spike behind a quality problem; too tight and storage grows fast.\n\nTypical mistake: the supplier’s default settings never reviewed, so an important pressure is stored only once a minute. Sharp question: “Which tags do we need for quality analysis, and with what deadband are they stored?”"
+      "parts": [
+        {
+          "id": "tag",
+          "title": "Tags and the historian",
+          "teach": [
+            "A tag is one named measurement or status from the control system: the temperature of zone 3, the counter of press 2, the status “running”. A mid-sized plant has thousands to tens of thousands of them.\n\nEach stored value of a tag has three parts: the value, the time and a quality (good or not). Without time and quality, a value is worth little in an analysis.",
+            "A historian is a database built to store tag values with timestamps for years and return them quickly as a trend. Well-known names are AVEVA PI (formerly OSIsoft PI), Ignition with a historian module, and Canary; such names are examples, not advice.\n\nAn ordinary database can do it too, but it runs into limits at millions of values a day."
+          ],
+          "why": [
+            "Analysis needs to know what was measured, when, and whether to trust it. A tag names the measurement, and the value, time and quality make each stored point usable on its own.",
+            "A historian is built for one pattern: values with a time that are written constantly and read back as a curve. A general database is built for many jobs, so it struggles when the volume gets very large."
+          ],
+          "simpler": [
+            "A bird-watcher’s notebook gives each line the name of the bird, the time of the sighting and a note on whether the view was clear or doubtful. A line without the time or the note is worth little later.",
+            "A seismograph draws a line on a paper roll that keeps turning for years. You can pull out any day and see its shape at a glance. A box of loose notes would hold the same facts but be slow to search."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "interval",
+          "title": "Interval and deadband",
+          "teach": [
+            "The sample interval is how often a value is read: every second, every ten seconds, every minute. Rule of thumb: choose it by the speed of the process. An oven wall changes in minutes, a pressure spike in milliseconds.\n\nIt adds up fast: 400 tags read every second give about 35 million values a day.",
+            "That is why historians do not store everything. A deadband is a threshold: a new value is only kept if it differs from the previous one by more than a set amount, for example 0.5 °C. This is also called report by exception: only report when something changes.\n\nCompression goes further: the historian keeps only the points needed to redraw the line within an error margin. The best-known algorithm is called swinging door."
+          ],
+          "why": [
+            "Reading too slowly misses what happens fast, and reading too fast fills storage with nothing new. The speed of the process is the fair guide for the interval.",
+            "Most readings repeat the one before. A threshold drops the repeats, and a curve fit keeps just enough points to redraw the line, so storage shrinks without losing the shape."
+          ],
+          "simpler": [
+            "A film of a hummingbird needs a flood of pictures to catch each wing beat. A film of a glacier needs a picture a day. You choose by how fast the subject moves.",
+            "A hiking app saves your position only when you have moved far enough from the previously saved point. Standing still adds nothing; walking down the path adds points where the path bends."
+          ],
+          "ask": [
+            "r1",
+            "r0"
+          ]
+        },
+        {
+          "id": "spike",
+          "title": "How hard to compress",
+          "teach": [
+            "What experts debate: how hard to compress. Too loose and you miss a short spike behind a quality problem; too tight and storage grows fast.\n\nTypical mistake: the supplier’s default settings never reviewed, so an important pressure is stored only once a minute. Sharp question: “Which tags do we need for quality analysis, and with what deadband are they stored?”"
+          ],
+          "why": [
+            "A short spike is a rare event with a large effect. With a loose filter it vanishes and the quality problem leaves no trace; with a tight filter storage grows. What you want to find sets the balance."
+          ],
+          "simpler": [
+            "A museum camera that records only big movements saves a lot of space. If the setting is so high that a quick hand at a display case is ignored, the very moment you needed is missing."
+          ],
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "A brewery with 400 tags",
+          "example": {
+            "kind": "worked",
+            "text": "A brewery wants 400 tags from the brewhouse in the historian, read every second.\n\nStep 1: values per day without a filter: about 35 million. Step 2: most tags are temperatures and levels that change slowly. With a deadband, the supplier’s trial leaves about 10%: some 3.5 million a day. Step 3: the three pressure tags of the filtration get no deadband, because a short spike there is exactly what quality wants to see. Step 4: record the interval and deadband per group of tags, with the reason."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "A brewery wants 400 tags from the brewhouse in the historian, read every second.\n\nStep 1: values per day without a filter: 400 × 86,400 = 34.56 million. Step 2: most tags are temperatures and levels that change slowly. With a deadband, the supplier’s trial leaves about 10%: some 3.5 million a day. Step 3: the three pressure tags of the filtration get no deadband, because a short spike there is exactly what quality wants to see. Step 4: record the interval and deadband per group of tags, with the reason."
-      },
       "said": "What the process engineer says: “I want that pressure raw. Compress the tank temperatures by all means, nothing happens fast there anyway.”",
       "recall": [
         {
-          "q": "A line has 250 tags read every 5 seconds, without a deadband. How many values go into the historian per hour?",
-          "number": 180000,
-          "tolerance": 0.5,
-          "unit": "values",
-          "hint": "How many readings per tag fit in an hour at one reading every 5 seconds? Multiply by the number of tags.",
-          "why": "3,600 s / 5 s = 720 readings per tag per hour; 720 × 250 tags = 180,000 values per hour."
+          "q": "Which of these reduce the number of values a historian has to store?",
+          "kind": "all",
+          "options": [
+            "A deadband on a slow temperature tag",
+            "A shorter sample interval",
+            "Compression such as swinging door",
+            "A quality stored with the value",
+            "Report by exception"
+          ],
+          "answers": [
+            "A deadband on a slow temperature tag",
+            "Compression such as swinging door",
+            "Report by exception"
+          ],
+          "why": "A deadband, compression and report by exception all keep only the values that matter. A shorter interval stores more, and a quality adds information instead of removing it."
         },
         {
           "q": "What does a deadband of 0.5 °C on a temperature tag do?",
@@ -1735,6 +1802,42 @@ export default {
           ],
           "answer": "A short spike is exactly what you look for in a problem",
           "why": "Filtering too loosely can remove the brief deviation that explains a quality problem."
+        },
+        {
+          "q": "Which of these tags needs the shortest sample interval?",
+          "options": [
+            "The wall temperature of an oven that heats up slowly",
+            "The pressure in a filter, where spikes last milliseconds",
+            "The level of a large storage tank that fills in hours",
+            "The outside temperature measured at the gate of the plant"
+          ],
+          "answer": "The pressure in a filter, where spikes last milliseconds",
+          "why": "The interval follows the speed of the process. A spike of milliseconds needs fast reading, while slow temperatures and levels can be read far less often."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Tag",
+              "One named measurement or status from the control system"
+            ],
+            [
+              "Historian",
+              "A database for tag values with timestamps over years"
+            ],
+            [
+              "Sample interval",
+              "How often a value is read"
+            ],
+            [
+              "Deadband",
+              "A threshold that a new value must exceed to be kept"
+            ]
+          ],
+          "why": "A tag is one named measurement, the historian stores its values in time, the sample interval sets how often it is read and the deadband decides which values are kept."
         }
       ],
       "situation": {
@@ -1788,17 +1891,76 @@ export default {
           "why": "Bare registers are numbers without explanation. Every interface then has to work out by hand what 3 or 7 means."
         }
       ],
-      "teach": [
-        "OPC UA (Open Platform Communications Unified Architecture) is an open standard for reading and writing machine data, also published as IEC 62541. The first version appeared in 2008. Its predecessor, OPC Classic from the 1990s, only worked on Windows; OPC UA works on any platform.\n\nThe default port is 4840, as listed with the ports in IT fundamentals.",
-        "OPC UA works with a client and a server. The OPC server runs in the PLC, the machine or a gateway and offers the data. A client, such as the MES or SCADA, connects and asks for what it needs.\n\nThe server shows not a bare list but an information model: a tree of objects with names, units and relations, for example Machine → Injection unit → Temperature zone 1 in °C. A client can browse that tree.",
-        "Instead of asking again and again (polling), a client can take a subscription: the server reports by itself when a value changes. That saves network traffic and you miss less.\n\nSecurity is built in: connections can be signed and encrypted, and client and server recognise each other with a certificate, a digital proof of identity. Those certificates expire; that is a known cause of interfaces that suddenly stop.",
-        "An information model per machine only half helps if every builder does it differently. A companion specification is an agreed model for one kind of machine. Examples: EUROMAP 77 for injection moulding machines, umati for machine tools, and PackML for packaging lines.\n\nIf the builder delivers to such a specification, every machine of that kind looks the same to the MES.",
-        "What you hear: “the machine has OPC UA” still means little. It can be a full model or a few loose values, secured or not.\n\nTypical mistake: security switched off during commissioning and never switched back on. Sharp question for the machine builder: “Which companion specification do you follow, which values are in it, and does the connection run signed and encrypted?”"
+      "parts": [
+        {
+          "id": "model",
+          "title": "Client, server, model",
+          "teach": [
+            "OPC UA (Open Platform Communications Unified Architecture) is an open standard for reading and writing machine data, also published as IEC 62541. The first version appeared in 2008. Its predecessor, OPC Classic from the 1990s, only worked on Windows; OPC UA works on any platform.\n\nThe default port is 4840: a port is a numbered entry on a computer where a service listens for connections.",
+            "OPC UA works with a client and a server. The OPC server runs in the PLC, the machine or a gateway and offers the data. A client, such as the MES or SCADA, connects and asks for what it needs.\n\nThe server shows not a bare list but an information model: a tree of objects with names, units and relations, for example Machine → Injection unit → Temperature zone 1 in °C. A client can browse that tree."
+          ],
+          "why": [
+            "An open standard works across brands and operating systems, so a plant is not tied to one vendor. That is why it replaced OPC Classic, which only ran on Windows.",
+            "A client has to know what a number means before it can use it. An information model puts names, units and relations next to the values, so the client can browse instead of guess."
+          ],
+          "simpler": [
+            "A travel adapter fits sockets in every country, where an old plug only fitted at home. You carry an adapter and stop worrying about which country you are in.",
+            "A menu in a restaurant has dish names, short descriptions and prices. A list that only says “dish A, dish B” would make every guest guess what arrives at the table."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "safe",
+          "title": "Subscriptions and security",
+          "teach": [
+            "Instead of asking again and again (polling), a client can take a subscription: the server reports by itself when a value changes. That saves network traffic and you miss less.\n\nSecurity is built in: connections can be signed and encrypted, and client and server recognise each other with a certificate, a digital proof of identity. Those certificates expire; that is a known cause of interfaces that suddenly stop."
+          ],
+          "why": [
+            "Asking again and again wastes traffic and still misses changes between two questions. A subscription lets the server speak up only when something changes, and certificates make sure it speaks to the right client."
+          ],
+          "simpler": [
+            "A magazine subscription brings the new issue to you when it appears, so you stop walking to the kiosk to ask. To get it delivered you show a membership card, and the card runs out on a date."
+          ],
+          "ask": [
+            "r2",
+            "r3"
+          ]
+        },
+        {
+          "id": "companion",
+          "title": "Agreed models and buying",
+          "teach": [
+            "An information model per machine only half helps if every builder does it differently. A companion specification is an agreed model for one kind of machine. Examples: EUROMAP 77 for injection moulding machines, umati for machine tools, and PackML for packaging lines.\n\nIf the builder delivers to such a specification, every machine of that kind looks the same to the MES.",
+            "What you hear: “the machine has OPC UA” still means little. It can be a full model or a few loose values, secured or not.\n\nTypical mistake: security switched off during commissioning and never switched back on. Sharp question for the machine builder: “Which companion specification do you follow, which values are in it, and does the connection run signed and encrypted?”"
+          ],
+          "why": [
+            "A model per machine only helps if two machines of one kind use the same one. A companion specification is that agreement, so the MES can treat machines of one kind the same.",
+            "A claim like “has OPC UA” says little about how much is built in. The useful questions are about which model, which values and how the link is protected."
+          ],
+          "simpler": [
+            "Office paper has an agreed size, so every printer, folder and drawer in any office takes it without fuss. Machines that follow an agreed model fit into any MES in the same way.",
+            "A watch labelled waterproof can mean a splash or a deep dive. A garden shed “has a lock”, but nobody says whether the lock is shut. Ask what the label really covers."
+          ],
+          "ask": [
+            "r1",
+            "c0",
+            "c1"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Three injection moulding machines",
+          "example": {
+            "kind": "worked",
+            "text": "A plastics processor buys three injection moulding machines from two brands and wants to connect them to the MES.\n\nStep 1: require OPC UA to EUROMAP 77 in the quotation. Step 2: at handover the integrator browses the information model with an OPC UA client and checks that cycle counter, status, order and mould are in it. Step 3: the MES takes a subscription on those values instead of asking every second. Step 4: the connection runs signed and encrypted; the certificates get an expiry date in the maintenance plan. Step 5: the machines of both brands look the same in the MES."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "A plastics processor buys three injection moulding machines from two brands and wants to connect them to the MES.\n\nStep 1: require OPC UA to EUROMAP 77 in the quotation. Step 2: at handover the integrator browses the information model with an OPC UA client and checks that cycle counter, status, order and mould are in it. Step 3: the MES takes a subscription on those values instead of asking every second. Step 4: the connection runs signed and encrypted; the certificates get an expiry date in the maintenance plan. Step 5: the machines of both brands look the same in the MES."
-      },
       "said": "What the integrator says: “If the builder supplies EUROMAP 77, I’m done in a day. With loose registers I spend a week puzzling.”",
       "recall": [
         {
@@ -1828,22 +1990,76 @@ export default {
           "options": [
             "The machine has made too many parts",
             "The default port 4840 has worn out",
-            "A certificate has expired",
+            "A certificate has run past its expiry date",
             "The companion specification has become too old"
           ],
-          "answer": "A certificate has expired",
+          "answer": "A certificate has run past its expiry date",
           "why": "Client and server recognise each other with certificates that have an expiry date. Put that date in the maintenance plan."
         },
         {
           "q": "What is the advantage of a subscription over polling?",
           "options": [
             "The client then needs no certificate or password",
-            "The data is then booked into the ERP automatically",
+            "The data is then booked into the ERP automatically at once",
             "The machine can then work without a PLC as well",
             "The server reports changes itself, with less traffic"
           ],
           "answer": "The server reports changes itself, with less traffic",
           "why": "With polling the client asks again and again, even when nothing has changed."
+        },
+        {
+          "q": "During commissioning of a machine the OPC UA security is switched off. What is the usual risk?",
+          "options": [
+            "The machine refuses to start production",
+            "Certificates expire at the same moment",
+            "The information model is deleted from the server",
+            "The security stays off and the link runs open"
+          ],
+          "answer": "The security stays off and the link runs open",
+          "why": "Security is often switched off to get things running and then forgotten. The connection then works fine, but anyone on the network can use it."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each OPC UA term to what it is.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Client",
+              "The side that asks for data, such as the MES or SCADA"
+            ],
+            [
+              "Server",
+              "The side in the PLC, machine or gateway that offers the data"
+            ],
+            [
+              "Information model",
+              "A tree of objects with names, units and relations"
+            ],
+            [
+              "Certificate",
+              "A digital proof of identity for client and server"
+            ]
+          ],
+          "why": "The client asks, the server offers, the information model gives the data meaning and certificates prove who is who."
+        },
+        {
+          "q": "Which of these are built into OPC UA?",
+          "kind": "all",
+          "options": [
+            "Signed and encrypted connections",
+            "A price list of machine builders",
+            "Certificates for client and server",
+            "Subscriptions that report changes",
+            "An information model with names and units"
+          ],
+          "answers": [
+            "Signed and encrypted connections",
+            "Certificates for client and server",
+            "Subscriptions that report changes",
+            "An information model with names and units"
+          ],
+          "why": "OPC UA brings security, certificates, subscriptions and an information model. A price list of builders is no part of a protocol."
         }
       ],
       "situation": {
@@ -1901,28 +2117,90 @@ export default {
           "why": "The broker receives all messages and forwards them to whoever has subscribed to them."
         }
       ],
-      "teach": [
-        "MQTT is a lightweight messaging protocol, devised in 1999 by Andy Stanford-Clark (IBM) and Arlen Nipper to monitor oil pipelines over satellite. It is now an OASIS standard and also ISO/IEC 20922.\n\nIt works with publish/subscribe: a sender publishes a message without knowing who reads it, and readers subscribe to what they want. In between sits the broker: the server that receives and forwards messages. Common ports are 1883, and 8883 with encryption.",
-        "Each message has a topic: an address with layers separated by slashes, for example company/tilburg/pressshop/press2/status. This is where the ISA-95 naming convention comes back.\n\nA subscription can use a wildcard: + stands for exactly one layer, # for all layers below. company/tilburg/pressshop/+/status gives the status of all presses; company/tilburg/# everything from Tilburg.",
-        "QoS (quality of service) sets how surely a message arrives. QoS 0: at most once, without acknowledgement. QoS 1: at least once, but sometimes twice. QoS 2: exactly once, with more back and forth.\n\nTwo handy features: with a retained message the broker keeps the latest message sent with that flag on a topic, so a new reader sees the current state at once. A last will reports automatically that a device has gone offline unexpectedly.",
-        "MQTT says nothing about what is inside a message. One machine sends “22.5”, another {\"temp\": 22.5, \"unit\": \"C\"}. That makes integration hard.\n\nSparkplug is a specification from the Eclipse Foundation on top of MQTT, since 2023 also ISO/IEC 20237. It fixes the structure of topics and messages, and has a device report which values it has when it starts up and that it is gone when it drops out.",
-        "What experts debate: OPC UA or MQTT. Often it is both: OPC UA close to the machine, where its information model is strong; MQTT to spread data from many sources to many readers. OPC UA itself also has a variant that can publish over MQTT.\n\nTypical mistake: a broker without login and encryption, where anyone on the network can read and write. Sharp question: “Who may publish on which topic?”"
+      "parts": [
+        {
+          "id": "pubsub",
+          "title": "Publish, subscribe, topics",
+          "teach": [
+            "MQTT is a lightweight messaging protocol, devised in 1999 by Andy Stanford-Clark (IBM) and Arlen Nipper to monitor oil pipelines over satellite. It is now an OASIS standard and also ISO/IEC 20922.\n\nIt works with publish/subscribe: a sender publishes a message without knowing who reads it, and readers subscribe to what they want. In between sits the broker: the server that receives and forwards messages. Common ports are 1883, and 8883 with encryption.",
+            "Each message has a topic: an address with layers separated by slashes, for example company/tilburg/pressshop/press2/status. This is where the ISA-95 naming convention comes back.\n\nA subscription can use a wildcard: + stands for exactly one layer, # for all layers below. company/tilburg/pressshop/+/status gives the status of all presses; company/tilburg/# everything from Tilburg."
+          ],
+          "why": [
+            "When a sender does not know its readers, new readers can be added without touching the sender. The broker in the middle makes that possible, because it keeps the list of who wants what.",
+            "A topic is an address with layers, and a wildcard lets one subscription cover a whole branch. That works only when topics follow a fixed naming order, which is why the plant hierarchy returns here."
+          ],
+          "simpler": [
+            "On a notice board in a village hall people pin notes under headings without knowing who reads them. Readers look only under the headings they care about. The board itself holds the notes in between.",
+            "A zoo has signposts: Africa, then savannah, then giraffes. A visitor can ask for everything on the way to the savannah or for everything in Africa, without naming each animal."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "qos",
+          "title": "QoS, retained and last will",
+          "teach": [
+            "QoS (quality of service) sets how surely a message arrives. QoS 0: at most once, without acknowledgement. QoS 1: at least once, but sometimes twice. QoS 2: exactly once, with more back and forth.\n\nTwo handy features: with a retained message the broker keeps the latest message sent with that flag on a topic, so a new reader sees the current state at once. A last will reports automatically that a device has gone offline unexpectedly."
+          ],
+          "why": [
+            "More checking costs more effort and time on every message. QoS lets you choose how sure delivery must be per kind of message, and retained and last will cover what a quiet or vanished device cannot say."
+          ],
+          "simpler": [
+            "A text message can be sent without any check, with a read receipt, or followed by a call to confirm it was understood. More checking costs more effort, so you use it only for what matters."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "sparkplug",
+          "title": "Sparkplug and trade-offs",
+          "teach": [
+            "MQTT says nothing about what is inside a message. One machine sends “22.5”, another {\"temp\": 22.5, \"unit\": \"C\"}. That makes integration hard.\n\nSparkplug is a specification from the Eclipse Foundation on top of MQTT, since 2023 also ISO/IEC 20237. It fixes the structure of topics and messages, and has a device report which values it has when it starts up and that it is gone when it drops out.",
+            "What experts debate: OPC UA or MQTT. Often it is both: OPC UA close to the machine, where its information model is strong; MQTT to spread data from many sources to many readers. OPC UA itself also has a variant that can publish over MQTT.\n\nTypical mistake: a broker without login and encryption, where anyone on the network can read and write. Sharp question: “Who may publish on which topic?”"
+          ],
+          "why": [
+            "A shared transport does not mean a shared meaning. Without agreed content, every pair of sender and reader must settle the layout by hand, and Sparkplug is that agreement.",
+            "Each protocol is strong in a different place. A model close to the machine and a light messaging layer for many readers solve different problems, and an open broker undoes the benefit of both."
+          ],
+          "simpler": [
+            "In an orchestra every player reads the same sheet music, so the group can play together. If each player invented a notation, the music would fall apart even with every instrument tuned.",
+            "A shared notebook left on a park bench is easy for anyone to use, and that is the problem. Anyone passing can read it and also write in it, so you must decide who may add what."
+          ],
+          "ask": [
+            "r2",
+            "r4",
+            "c1"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Naming a press shop",
+          "example": {
+            "kind": "faded",
+            "text": "A metals company in Tilburg publishes machine data to a broker. The naming is company/site/area/machine/measurement. The press shop has four presses (press1 to press4); the welding department is called welding. Press 2 publishes its status on company/tilburg/pressshop/press2/status.\n\nAn OEE dashboard needs only the status of each press. A maintenance tool wants everything from the welding department.",
+            "ask": "Which two topics with wildcards do you subscribe the dashboard and the maintenance tool to, and which QoS do you choose for a status message that comes again every few seconds?",
+            "reveal": "Dashboard: company/tilburg/pressshop/+/status. The + catches press1 to press4, and also a fifth press added later. Maintenance tool: company/tilburg/welding/#, everything under the welding department.\n\nFor a status that comes again every few seconds, QoS 0 or 1 is enough: a missed message is soon made up. Set it as a retained message, so the dashboard sees the current state as soon as it starts. QoS 2 delivers exactly once per hop, sender to broker and broker to reader, but does not tell the sender that the MES really processed the message. For a completion report, add an acknowledgement in the application."
+          },
+          "ask": [
+            "r0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "A metals company in Tilburg publishes machine data to a broker. The naming is company/site/area/machine/measurement. The press shop has four presses (press1 to press4); the welding department is called welding. Press 2 publishes its status on company/tilburg/pressshop/press2/status.\n\nAn OEE dashboard needs only the status of each press. A maintenance tool wants everything from the welding department.",
-        "ask": "Which two topics with wildcards do you subscribe the dashboard and the maintenance tool to, and which QoS do you choose for a status message that comes again every few seconds?",
-        "reveal": "Dashboard: company/tilburg/pressshop/+/status. The + catches press1 to press4, and also a fifth press added later. Maintenance tool: company/tilburg/welding/#, everything under the welding department.\n\nFor a status that comes again every few seconds, QoS 0 or 1 is enough: a missed message is soon made up. Set it as a retained message, so the dashboard sees the current state as soon as it starts. QoS 2 delivers exactly once per hop, sender to broker and broker to reader, but does not tell the sender that the MES really processed the message. For a completion report, add an acknowledgement in the application."
-      },
       "said": "What the OT architect says: “OPC UA at the machine, MQTT to the rest. And no broker without certificates.”",
       "recall": [
         {
-          "q": "A site has 40 machines that each publish a status message every 10 seconds. How many messages does the broker handle per day?",
-          "number": 345600,
-          "tolerance": 0.5,
-          "unit": "messages",
-          "hint": "First work out how many messages one machine sends per day: seconds per day divided by the interval.",
-          "why": "86,400 s / 10 s = 8,640 messages per machine per day; 8,640 × 40 = 345,600 messages per day."
+          "q": "A device loses power and drops off the network unexpectedly. Which MQTT feature reports automatically that it is gone?",
+          "options": [
+            "Retained message",
+            "Last will",
+            "The # wildcard",
+            "QoS 2"
+          ],
+          "answer": "Last will",
+          "why": "A last will is stored at the broker when the device connects and is sent if the device disappears without saying goodbye."
         },
         {
           "q": "A dashboard subscribes to plant/line1/+/status. What does the wildcard + mean in that subscription?",
@@ -1940,7 +2218,7 @@ export default {
           "options": [
             "A faster connection over satellite or 4G",
             "A fixed structure for topics, messages and status",
-            "Its own historian that keeps the messages for years",
+            "Its own historian that keeps the messages for years on end",
             "Encryption, which MQTT itself cannot use"
           ],
           "answer": "A fixed structure for topics, messages and status",
@@ -1951,15 +2229,68 @@ export default {
           "options": [
             "Last will",
             "QoS 0",
-            "The # wildcard",
+            "The # wildcard under a topic",
             "Retained message"
           ],
           "answer": "Retained message",
           "why": "The broker keeps the last message on the topic and hands it to a new reader at once."
+        },
+        {
+          "q": "A plant uses both OPC UA and MQTT. Which split makes sense?",
+          "options": [
+            "MQTT at the machine and OPC UA for the ERP",
+            "The same protocol at the machine, in the cloud and at the ERP",
+            "OPC UA near the machine and MQTT for many readers",
+            "OPC UA for orders and MQTT for the screens of the operators"
+          ],
+          "answer": "OPC UA near the machine and MQTT for many readers",
+          "why": "OPC UA has the strong information model close to the machine, and MQTT is light and good at sending data from many sources to many readers."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each MQTT term to what it does.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Publisher",
+              "Sends a message without knowing who reads it"
+            ],
+            [
+              "Subscriber",
+              "Asks for the topics it wants to receive"
+            ],
+            [
+              "Broker",
+              "Receives the messages and forwards them"
+            ],
+            [
+              "Topic",
+              "The address of a message, with layers separated by slashes"
+            ]
+          ],
+          "why": "A publisher sends, a subscriber asks, the broker passes messages on and the topic says where a message belongs."
+        },
+        {
+          "q": "A plant wants all senders on its broker to follow the same rules. Which of these does Sparkplug fix on top of MQTT?",
+          "kind": "all",
+          "options": [
+            "The speed of a satellite link",
+            "The structure of topics",
+            "The price of the broker",
+            "The structure of messages",
+            "A device reporting which values it has at start-up"
+          ],
+          "answers": [
+            "The structure of topics",
+            "The structure of messages",
+            "A device reporting which values it has at start-up"
+          ],
+          "why": "Sparkplug fixes how topics and messages are built and lets a device announce what it offers. It has nothing to do with link speed or price."
         }
       ],
       "situation": {
-        "scene": "At a packaging maker an enthusiastic engineer has put an MQTT broker on an old PC. Twenty machines publish to it and three dashboards read along. There is no login, and he made up the topic names himself. The plant manager wants to roll it out to the other sites.",
+        "scene": "At a packaging maker an enthusiastic engineer has put an MQTT broker on an old PC. Twenty machines publish to it and three dashboards read along. There is no login, and the topic names were made up on the spot. The plant manager wants to roll it out to the other sites.",
         "ask": "What do you say without stifling the initiative?",
         "model": "Great that it works; it shows the data is there. Before we roll out, we arrange three things. A fixed topic structure following the ISA-95 hierarchy, or Sparkplug, so that every site does the same. Login and encryption, with agreements on who may publish on which topic. And a broker on managed hardware with an owner, not on an old PC. I involve the engineer as the driver.",
         "rubric": [
@@ -2013,28 +2344,90 @@ export default {
           "why": "A central hub replaces many separate interfaces, but transactions such as orders still need acknowledgement and their own logic."
         }
       ],
-      "teach": [
-        "A unified namespace (UNS) is an architecture idea: one central place, usually an MQTT broker, where every system publishes its current data in one shared structure, and where every other system can read it. The structure often follows the ISA-95 hierarchy.\n\nThe term is usually credited to the American consultant Walker Reynolds and became popular after 2020. It is not a standard: there is no official definition, and suppliers mean different things by it.",
-        "The idea is a hub: one node that all systems talk to, instead of a point-to-point interface between every pair of systems.\n\nThe arithmetic shows the difference. With 8 systems that all talk to each other, there are up to 8 × 7 / 2 = 28 separate interfaces. With a hub each system has one: 8 in total. A new system connects to the hub and can read everything at once.",
-        "A UNS mainly holds the current state: how things are now. Is press 2 running, which order is on, how many parts. For history you still need a historian or database.\n\nA transaction also fits poorly: an action that must happen exactly once and completely, with acknowledgement, such as an order from ERP to MES or a goods receipt. For that you still need an interface with acknowledgement and error handling.",
-        "The hard part is not the technology but data governance: the agreements on who publishes which data, in which structure, with which names and units, and who guards that. Without those agreements the broker becomes a junk attic where nobody finds anything.\n\nOn top of that the broker becomes a critical system: if it fails or is hacked, everything is hit. So it needs redundancy and strict access rules.",
-        "What experts debate: whether UNS is a real improvement or old ideas in new packaging. The reasonable middle: it is a useful pattern for sharing data, if you start small and manage it well.\n\nTypical mistake: “we are building a UNS” as the goal, without a question it must answer. Sharp question: “Which problem are we solving, and which three systems do we connect first?”"
+      "parts": [
+        {
+          "id": "hub",
+          "title": "The idea of a hub",
+          "teach": [
+            "A unified namespace (UNS) is an architecture idea: one central place, usually an MQTT broker, where every system publishes its current data in one shared structure, and where every other system can read it. The structure often follows the ISA-95 hierarchy.\n\nThe term is usually credited to the American consultant Walker Reynolds and became popular after 2020. It is not a standard: there is no official definition, and suppliers mean different things by it.",
+            "The idea is a hub: one node that all systems talk to, instead of a point-to-point interface between every pair of systems.\n\nThe difference is large. With 8 systems that all talk to each other there can be 28 separate interfaces, and each new system adds one for every system already there. With a hub each system has one: 8 in total. A new system connects to the hub and can read everything at once."
+          ],
+          "why": [
+            "One shared structure means a new system only needs to learn it once, instead of learning every other system. That is the appeal of a common place for current data.",
+            "Direct links grow with every pair of systems, while hub links grow with every system. So the hub stays manageable as the plant adds systems."
+          ],
+          "simpler": [
+            "A shared whiteboard in a team room lets each team write the state of its work in the same layout. Anyone who walks in can read it all, and nobody has to ask each team separately.",
+            "An airline hub lets passengers change planes at a central airport instead of needing a direct flight between every pair of towns. New towns only need a route to the hub."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "fit",
+          "title": "What fits and what not",
+          "teach": [
+            "A UNS mainly holds the current state: how things are now. Is press 2 running, which order is on, how many parts. For history you still need a historian or database.\n\nA transaction also fits poorly: an action that must happen exactly once and completely, with acknowledgement, such as an order from ERP to MES or a goods receipt. For that you still need an interface with acknowledgement and error handling."
+          ],
+          "why": [
+            "A hub shares the latest value, and a missed value is replaced at the next update. An action that must happen exactly once cannot be left to that, because nobody would notice a loss."
+          ],
+          "simpler": [
+            "A scoreboard at a sports match shows the score now, and an old score is soon replaced. A signed contract is different: someone must confirm that the signature really arrived."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "govern",
+          "title": "Governance and where to start",
+          "teach": [
+            "The hard part is not the technology but data governance: the agreements on who publishes which data, in which structure, with which names and units, and who guards that. Without those agreements the broker becomes a junk attic where nobody finds anything.\n\nOn top of that the broker becomes a critical system: if it fails or is hacked, everything is hit. So it needs redundancy and strict access rules.",
+            "What experts debate: whether UNS is a real improvement or old ideas in new packaging. The reasonable middle: it is a useful pattern for sharing data, if you start small and manage it well.\n\nTypical mistake: “we are building a UNS” as the goal, without a question it must answer. Sharp question: “Which problem are we solving, and which three systems do we connect first?”"
+          ],
+          "why": [
+            "A shared place works only if everyone follows the same rules for names and units. A hub that everything depends on also becomes a single point of failure, so it needs backup and access control.",
+            "A tool without a question to answer tends to grow into a project without an end. A named problem and a short list of first systems keeps the effort measurable."
+          ],
+          "simpler": [
+            "A shared garage where everyone dumps boxes with no labels and no rules soon holds nothing you can find. It takes agreements on labels and shelves to keep it useful.",
+            "Buying a drill because everybody praises it, without a hole to make, leaves you with an expensive tool and no result. Name the hole before you buy."
+          ],
+          "ask": [
+            "r3",
+            "r4",
+            "c1"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Eight systems and a hub",
+          "example": {
+            "kind": "faded",
+            "text": "A plant has 8 systems: ERP, MES, SCADA, historian, quality system, maintenance system (CMMS), an energy monitor and an OEE dashboard. There are now 11 point-to-point interfaces. An integrator proposes a UNS with an MQTT broker as the hub.\n\nPlanning wants orders to go from the ERP to the MES via the UNS. Maintenance wants to read machine statuses from the UNS.",
+            "ask": "Which of the two wishes fits a UNS well, which does not, and why?",
+            "reveal": "Reading machine statuses fits well: it is current state, many readers want it, and a missed message is made up at the next status update.\n\nOrders from ERP to MES fit poorly: that is a transaction. An order must arrive exactly once, the MES must acknowledge it, and someone must see a failure. That works through an interface with acknowledgement and an error queue; the UNS may then publish which order is running. So the 11 interfaces become fewer, not zero."
+          },
+          "ask": [
+            "r0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "A plant has 8 systems: ERP, MES, SCADA, historian, quality system, maintenance system (CMMS), an energy monitor and an OEE dashboard. There are now 11 point-to-point interfaces. An integrator proposes a UNS with an MQTT broker as the hub.\n\nPlanning wants orders to go from the ERP to the MES via the UNS. Maintenance wants to read machine statuses from the UNS.",
-        "ask": "Which of the two wishes fits a UNS well, which does not, and why?",
-        "reveal": "Reading machine statuses fits well: it is current state, many readers want it, and a missed message is made up at the next status update.\n\nOrders from ERP to MES fit poorly: that is a transaction. An order must arrive exactly once, the MES must acknowledge it, and someone must see a failure. That works through an interface with acknowledgement and an error queue; the UNS may then publish which order is running. So the 11 interfaces become fewer, not zero."
-      },
       "said": "What the architect says: “The UNS shows how things are now. What has to happen, like an order, still goes through an interface with acknowledgement.”",
       "recall": [
         {
-          "q": "A plant has 10 systems. If every system has its own interface with every other system, how many point-to-point interfaces is that?",
-          "number": 45,
-          "tolerance": 0.5,
-          "unit": "interfaces",
-          "hint": "Every system with every other: n times (n − 1), and count each interface only once.",
-          "why": "10 × 9 = 90; divided by 2, because A-B is the same interface as B-A: 45 interfaces."
+          "q": "All plant data now flows through one MQTT broker. What does that make the broker?",
+          "options": [
+            "A spare part that can be added later on in the project",
+            "A critical system that needs backup and access rules",
+            "A database that replaces the historian in the plant",
+            "An interface that can be left unmanaged for years"
+          ],
+          "answer": "A critical system that needs backup and access rules",
+          "why": "When everything goes through one place, a failure or a break-in hits everything, so the broker needs redundancy and tight access rules."
         },
         {
           "q": "A supplier calls the unified namespace a standard. What is the unified namespace formally?",
@@ -2068,10 +2461,62 @@ export default {
           ],
           "answer": "Data governance: agreements on names and ownership",
           "why": "The technology is up in a day. Without agreements and someone guarding them, it becomes a junk attic."
+        },
+        {
+          "q": "A manager wants to start a unified namespace project. What should come first?",
+          "options": [
+            "Buying the largest broker on the market",
+            "Naming the problem and the systems to start with",
+            "Moving the history of the historian to the broker",
+            "Asking the suppliers for their own topic layouts"
+          ],
+          "answer": "Naming the problem and the systems to start with",
+          "why": "A UNS built as a goal in itself has no way to show success. A named problem and a small first set of systems make it measurable."
+        }
+      ],
+      "practice": [
+        {
+          "q": "A plant sets up a unified namespace on an MQTT broker. Which of these fit it badly?",
+          "kind": "all",
+          "options": [
+            "The current status of press 2 in the press shop",
+            "An order from the ERP that must reach the MES without duplicates",
+            "Which order is running on that press now",
+            "Ten years of temperature history from the historian",
+            "The number of parts the press has made so far"
+          ],
+          "answers": [
+            "An order from the ERP that must reach the MES without duplicates",
+            "Ten years of temperature history from the historian"
+          ],
+          "why": "A UNS shares how things are now. Transactions need acknowledgement and history belongs in a historian."
+        },
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Hub",
+              "A central node that all systems talk to"
+            ],
+            [
+              "Point-to-point interface",
+              "A direct interface between one pair of systems"
+            ],
+            [
+              "Current state",
+              "How things are right now"
+            ],
+            [
+              "Transaction",
+              "An action that must happen exactly once, with acknowledgement"
+            ]
+          ],
+          "why": "A hub replaces direct links, a UNS mostly carries the current state, and a transaction still needs its own acknowledgement."
         }
       ],
       "situation": {
-        "scene": "The operations director of a group with four plants comes back from a trade fair: “We’re going to build a unified namespace. All interfaces out, everything through the broker.” He asks you to make a plan.",
+        "scene": "The operations director of a group with four plants comes back from a trade fair: “We’re going to build a unified namespace. All interfaces out, everything through the broker.” The director asks you to make a plan.",
         "ask": "How do you respond, and what do you propose as the first step?",
         "model": "I say a UNS is a good pattern for sharing data, but not a goal in itself. I propose starting with one concrete problem, for example live downtime per machine for production and maintenance, on one site with three systems. We agree the topic structure and a data owner up front. Orders and bookings stay on their current interfaces with acknowledgement. After three months we decide on rollout.",
         "rubric": [

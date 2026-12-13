@@ -4458,6 +4458,30 @@
       "failure",
       "owner",
       "case"
+    ],
+    "eng.ot.historian": [
+      "tag",
+      "interval",
+      "spike",
+      "case"
+    ],
+    "eng.ot.opcua": [
+      "model",
+      "safe",
+      "companion",
+      "case"
+    ],
+    "eng.ot.mqtt": [
+      "pubsub",
+      "qos",
+      "sparkplug",
+      "case"
+    ],
+    "eng.ot.uns": [
+      "hub",
+      "fit",
+      "govern",
+      "case"
     ]
   }
 }

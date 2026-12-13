@@ -1676,32 +1676,99 @@ export default {
             "De historian slaat duizenden bijna gelijke waarden op",
             "De temperatuur wordt daardoor veel nauwkeuriger geregeld",
             "De historian moet vaker een back-up maken van de data",
-            "De operator ziet de waarde later op zijn scherm"
+            "De operator ziet de waarde later op het scherm"
           ],
           "answer": "De historian slaat duizenden bijna gelijke waarden op",
           "why": "Een vast interval van één seconde geeft 86.400 waarden per dag, ook als er niets gebeurt. Daarom gebruiken historians een deadband en compressie."
         }
       ],
-      "teach": [
-        "Een tag is één benoemde meetwaarde of status uit de besturing: de temperatuur van zone 3, de teller van pers 2, de status “draait”. Een middelgrote fabriek heeft er duizenden tot tienduizenden.\n\nElke opgeslagen waarde van een tag heeft drie delen: de waarde, het tijdstip en een kwaliteit (goed of niet). Zonder tijdstip en kwaliteit is een waarde in een analyse weinig waard.",
-        "Een historian is een database die gebouwd is om tagwaarden met tijdstempel op te slaan, jarenlang, en snel terug te geven als trend. Bekende namen zijn AVEVA PI (vroeger OSIsoft PI), Ignition met een historiemodule en Canary; zulke namen zijn voorbeelden, geen advies.\n\nEen gewone database kan het ook, maar loopt bij miljoenen waarden per dag tegen grenzen aan.",
-        "Het sample-interval is hoe vaak een waarde wordt uitgelezen: elke seconde, elke tien seconden, elke minuut. Vuistregel: kies het op de snelheid van het proces. Een ovenwand verandert in minuten, een drukpiek in milliseconden.\n\nDe som is eenvoudig: 400 tags elke seconde is 400 × 86.400 = 34,56 miljoen waarden per dag.",
-        "Daarom slaan historians niet alles op. Een deadband is een drempel: een nieuwe waarde wordt pas bewaard als hij meer dan een ingestelde hoeveelheid afwijkt van de vorige, bijvoorbeeld 0,5 °C. Dat heet ook report by exception: alleen melden als er iets verandert.\n\nCompressie gaat verder: de historian bewaart alleen punten die nodig zijn om de lijn binnen een foutmarge na te tekenen. Het bekendste algoritme heet swinging door.",
-        "Wat experts bespreken: hoe streng je comprimeert. Te ruim en je mist een korte piek bij een kwaliteitsprobleem; te krap en de opslag groeit hard.\n\nTypische fout: de standaardinstellingen van de leverancier nooit nagelopen, waardoor een belangrijke druk maar elke minuut wordt bewaard. Scherpe vraag: “Welke tags hebben we nodig voor kwaliteitsanalyse, en met welke deadband worden die bewaard?”"
+      "parts": [
+        {
+          "id": "tag",
+          "title": "Tags en de historian",
+          "teach": [
+            "Een tag is één benoemde meetwaarde of status uit de besturing: de temperatuur van zone 3, de teller van pers 2, de status “draait”. Een middelgrote fabriek heeft er duizenden tot tienduizenden.\n\nElke opgeslagen waarde van een tag heeft drie delen: de waarde, het tijdstip en een kwaliteit (goed of niet). Zonder tijdstip en kwaliteit is een waarde in een analyse weinig waard.",
+            "Een historian is een database die gebouwd is om tagwaarden met tijdstempel op te slaan, jarenlang, en snel terug te geven als trend. Bekende namen zijn AVEVA PI (vroeger OSIsoft PI), Ignition met een historiemodule en Canary; zulke namen zijn voorbeelden, geen advies.\n\nEen gewone database kan het ook, maar loopt bij miljoenen waarden per dag tegen grenzen aan."
+          ],
+          "why": [
+            "Voor een analyse moet je weten wat er gemeten is, wanneer, en of je het kunt vertrouwen. Een tag benoemt de meting, en waarde, tijd en kwaliteit maken elk opgeslagen punt op zichzelf bruikbaar.",
+            "Een historian is gebouwd voor een patroon: waarden met een tijd die voortdurend worden weggeschreven en als curve worden teruggelezen. Een gewone database is voor veel taken gebouwd en krijgt het moeilijk bij heel grote volumes."
+          ],
+          "simpler": [
+            "In het notitieboekje van een vogelaar staat bij elke regel de naam van de vogel, het tijdstip van de waarneming en een opmerking of het zicht goed of twijfelachtig was. Een regel zonder tijd of opmerking is later weinig waard.",
+            "Een seismograaf tekent een lijn op een papierrol die jarenlang doordraait. Je trekt er elke dag uit en ziet de vorm meteen. Een doos met losse briefjes bevat dezelfde feiten, maar is traag om te doorzoeken."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "interval",
+          "title": "Interval en deadband",
+          "teach": [
+            "Het sample-interval is hoe vaak een waarde wordt uitgelezen: elke seconde, elke tien seconden, elke minuut. Vuistregel: kies het op de snelheid van het proces. Een ovenwand verandert in minuten, een drukpiek in milliseconden.\n\nHet loopt snel op: 400 tags die elke seconde worden uitgelezen geven ongeveer 35 miljoen waarden per dag.",
+            "Daarom slaan historians niet alles op. Een deadband is een drempel: een nieuwe waarde wordt pas bewaard als die meer dan een ingestelde hoeveelheid afwijkt van de vorige, bijvoorbeeld 0,5 °C. Dat heet ook report by exception: alleen melden als er iets verandert.\n\nCompressie gaat verder: de historian bewaart alleen punten die nodig zijn om de lijn binnen een foutmarge na te tekenen. Het bekendste algoritme heet swinging door."
+          ],
+          "why": [
+            "Te langzaam lezen mist wat snel gebeurt, en te snel lezen vult de opslag met niets nieuws. De snelheid van het proces is de eerlijke maat voor het interval.",
+            "De meeste metingen herhalen de vorige. Een drempel laat de herhalingen vallen, en een curvebenadering houdt net genoeg punten over om de lijn na te tekenen, zodat de opslag krimpt zonder dat de vorm verloren gaat."
+          ],
+          "simpler": [
+            "Een film van een kolibrie heeft elke seconde veel beelden nodig. Een film van een gletsjer heeft genoeg aan een beeld per dag. Je kiest naar hoe snel het onderwerp beweegt.",
+            "Een wandel-app slaat je positie alleen op als je ver genoeg bent gelopen sinds het vorige opgeslagen punt. Stilstaan voegt niets toe; langs het pad lopen voegt punten toe waar het pad draait."
+          ],
+          "ask": [
+            "r1",
+            "r0"
+          ]
+        },
+        {
+          "id": "spike",
+          "title": "Hoe streng comprimeren",
+          "teach": [
+            "Wat experts bespreken: hoe streng je comprimeert. Te ruim en je mist een korte piek bij een kwaliteitsprobleem; te krap en de opslag groeit hard.\n\nTypische fout: de standaardinstellingen van de leverancier nooit nagelopen, waardoor een belangrijke druk maar elke minuut wordt bewaard. Scherpe vraag: “Welke tags hebben we nodig voor kwaliteitsanalyse, en met welke deadband worden die bewaard?”"
+          ],
+          "why": [
+            "Een korte piek is een zeldzame gebeurtenis met een groot effect. Bij een ruim filter verdwijnt de piek en blijft er geen spoor van het probleem; bij een krap filter groeit de opslag. Wat je wilt vinden, bepaalt de balans."
+          ],
+          "simpler": [
+            "Een museumcamera die alleen grote bewegingen opneemt, bespaart veel ruimte. Staat de gevoeligheid zo hoog dat een snelle hand bij een vitrine wordt genegeerd, dan ontbreekt precies het moment dat je nodig had."
+          ],
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Een brouwerij met 400 tags",
+          "example": {
+            "kind": "worked",
+            "text": "Een brouwerij wil 400 tags van de brouwzaal in de historian, elke seconde uitgelezen.\n\nStap 1: waarden per dag zonder filter: ongeveer 35 miljoen. Stap 2: de meeste tags zijn temperaturen en niveaus die langzaam veranderen. Met een deadband blijft volgens de proef van de leverancier ongeveer 10% over: zo’n 3,5 miljoen per dag. Stap 3: de drie druktags van de filtratie krijgen geen deadband, want een korte piek daar is precies wat kwaliteit wil zien. Stap 4: leg per groep tags het interval en de deadband vast, met de reden erbij."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Een brouwerij wil 400 tags van de brouwzaal in de historian, elke seconde uitgelezen.\n\nStap 1: waarden per dag zonder filter: 400 × 86.400 = 34,56 miljoen. Stap 2: de meeste tags zijn temperaturen en niveaus die langzaam veranderen. Met een deadband blijft volgens de proef van de leverancier ongeveer 10% over: zo’n 3,5 miljoen per dag. Stap 3: de drie druktags van de filtratie krijgen geen deadband, want een korte piek daar is precies wat kwaliteit wil zien. Stap 4: leg per groep tags het interval en de deadband vast, met de reden erbij."
-      },
       "said": "Wat de procesengineer zegt: “Die druk wil ik onbewerkt. Comprimeer de tanktemperaturen maar, daar gebeurt toch niets snel.”",
       "recall": [
         {
-          "q": "Een lijn heeft 250 tags die elke 5 seconden worden uitgelezen, zonder deadband. Hoeveel waarden komen er per uur in de historian?",
-          "number": 180000,
-          "tolerance": 0.5,
-          "unit": "waarden",
-          "hint": "Hoeveel uitlezingen per tag passen in een uur bij één uitlezing per 5 seconden? Vermenigvuldig met het aantal tags.",
-          "why": "3.600 s / 5 s = 720 uitlezingen per tag per uur; 720 × 250 tags = 180.000 waarden per uur."
+          "q": "Welke van deze verminderen het aantal waarden dat een historian moet opslaan?",
+          "kind": "all",
+          "options": [
+            "Een deadband op een trage temperatuurtag",
+            "Een korter sample-interval",
+            "Compressie zoals swinging door",
+            "Een kwaliteit bij de opgeslagen waarde",
+            "Report by exception"
+          ],
+          "answers": [
+            "Een deadband op een trage temperatuurtag",
+            "Compressie zoals swinging door",
+            "Report by exception"
+          ],
+          "why": "Een deadband, compressie en report by exception bewaren alleen de waarden die ertoe doen. Een korter interval slaat meer op, en een kwaliteit voegt informatie toe in plaats van weg te halen."
         },
         {
           "q": "Wat doet een deadband van 0,5 °C op een temperatuurtag?",
@@ -1735,12 +1802,48 @@ export default {
           ],
           "answer": "Een korte piek is precies wat je bij een probleem zoekt",
           "why": "Te ruim filteren kan de korte afwijking weghalen die een kwaliteitsprobleem verklaart."
+        },
+        {
+          "q": "Welke van deze tags heeft het kortste sample-interval nodig?",
+          "options": [
+            "De wandtemperatuur van een oven die langzaam opwarmt",
+            "De druk in een filter, waar pieken milliseconden duren",
+            "Het niveau van een grote opslagtank die in uren vol raakt",
+            "De buitentemperatuur bij de fabriekspoort, als tagwaarde uitgelezen"
+          ],
+          "answer": "De druk in een filter, waar pieken milliseconden duren",
+          "why": "Het interval volgt de snelheid van het proces. Een piek van milliseconden vraagt snel uitlezen, terwijl trage temperaturen en niveaus veel minder vaak hoeven."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke term aan wat die betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Tag",
+              "Een benoemde meetwaarde of status uit de besturing"
+            ],
+            [
+              "Historian",
+              "Een database voor tagwaarden met tijdstempel over jaren"
+            ],
+            [
+              "Sample-interval",
+              "Hoe vaak een waarde wordt uitgelezen"
+            ],
+            [
+              "Deadband",
+              "Een drempel die een nieuwe waarde moet overschrijden om bewaard te worden"
+            ]
+          ],
+          "why": "Een tag is een benoemde meting, de historian bewaart de waarden in de tijd, het sample-interval bepaalt hoe vaak er wordt gelezen en de deadband beslist welke waarden bewaard blijven."
         }
       ],
       "situation": {
         "scene": "Bij een farmaceutisch bedrijf zoekt kwaliteit de oorzaak van een afgekeurde batch. In de historian staat de druk van de vulmachine als een vlakke lijn. De operator weet zeker dat er die nacht een drukdip was.",
         "ask": "Wat vraag je aan de beheerder van de historian?",
-        "model": "Ik vraag met welk sample-interval en welke deadband of compressie die druktag wordt bewaard. Als hij elke minuut of met een ruime deadband wordt opgeslagen, kan een dip van een paar seconden er niet in staan. Dan kijken we of de PLC of het SCADA-alarmlog de dip wel heeft. En ik stel voor de kritieke tags van het vulproces opnieuw in te stellen, met kwaliteit erbij om te bepalen welke dat zijn.",
+        "model": "Ik vraag met welk sample-interval en welke deadband of compressie die druktag wordt bewaard. Als die elke minuut of met een ruime deadband wordt opgeslagen, kan een dip van een paar seconden er niet in staan. Dan kijken we of de PLC of het SCADA-alarmlog de dip wel heeft. En ik stel voor de kritieke tags van het vulproces opnieuw in te stellen, met kwaliteit erbij om te bepalen welke dat zijn.",
         "rubric": [
           "Vraagt naar sample-interval, deadband en compressie van de tag",
           "Zoekt de dip in een andere bron, zoals het alarmlog",
@@ -1763,7 +1866,7 @@ export default {
         },
         {
           "term": "Deadband",
-          "def": "Drempel: een nieuwe waarde wordt pas bewaard als hij genoeg afwijkt van de vorige."
+          "def": "Drempel: een nieuwe waarde wordt pas bewaard als die genoeg afwijkt van de vorige."
         },
         {
           "term": "Compressie",
@@ -1788,17 +1891,76 @@ export default {
           "why": "Kale registers zijn getallen zonder uitleg. Elke koppeling moet dan met de hand uitzoeken wat 3 of 7 betekent."
         }
       ],
-      "teach": [
-        "OPC UA (Open Platform Communications Unified Architecture) is een open standaard om data uit machines te lezen en te schrijven, ook uitgegeven als IEC 62541. De eerste versie verscheen in 2008. De voorganger, OPC Classic uit de jaren negentig, werkte alleen op Windows; OPC UA werkt op elk platform.\n\nDe standaardpoort is 4840, zoals in IT-fundamenten bij de poorten staat.",
-        "OPC UA werkt met een client en een server. De OPC-server draait in de PLC, de machine of een gateway en biedt de data aan. Een client, zoals het MES of SCADA, maakt verbinding en vraagt wat hij nodig heeft.\n\nDe server toont geen kale lijst maar een informatiemodel (information model): een boom van objecten met namen, eenheden en onderlinge relaties, bijvoorbeeld Machine → Spuitunit → Temperatuur zone 1 in °C. Een client kan door die boom bladeren (browse).",
-        "In plaats van steeds te vragen (polling), kan een client een abonnement (subscription) nemen: de server meldt zelf als een waarde verandert. Dat scheelt netwerkverkeer en je mist minder.\n\nBeveiliging zit erin: verbindingen kunnen worden ondertekend en versleuteld, en client en server herkennen elkaar met een certificaat, een digitaal identiteitsbewijs. Die certificaten verlopen; dat is een bekende oorzaak van koppelingen die ineens stoppen.",
-        "Een informatiemodel per machine helpt maar half als elke bouwer het anders doet. Een companion specification is een afgesproken model voor één soort machine. Voorbeelden: EUROMAP 77 voor spuitgietmachines, umati voor gereedschapsmachines, en PackML voor verpakkingslijnen.\n\nLevert de bouwer volgens zo’n specificatie, dan ziet elke machine van die soort er voor het MES hetzelfde uit.",
-        "Wat je hoort: “de machine heeft OPC UA” betekent nog weinig. Het kan een volledig model zijn of een paar losse waarden, wel of niet beveiligd.\n\nTypische fout: beveiliging uitgezet tijdens het opstarten en nooit meer aangezet. Scherpe vraag aan de machinebouwer: “Welke companion specification volgt u, welke waarden zitten erin, en draait de verbinding met ondertekening en versleuteling?”"
+      "parts": [
+        {
+          "id": "model",
+          "title": "Client, server, model",
+          "teach": [
+            "OPC UA (Open Platform Communications Unified Architecture) is een open standaard om data uit machines te lezen en te schrijven, ook uitgegeven als IEC 62541. De eerste versie verscheen in 2008. De voorganger, OPC Classic uit de jaren negentig, werkte alleen op Windows; OPC UA werkt op elk platform.\n\nDe standaardpoort is 4840: een poort is een genummerd aansluitpunt op een computer waar een dienst naar verbindingen luistert.",
+            "OPC UA werkt met een client en een server. De OPC-server draait in de PLC, de machine of een gateway en biedt de data aan. Een client, zoals het MES of SCADA, maakt verbinding en vraagt om wat nodig is.\n\nDe server toont geen kale lijst maar een informatiemodel (information model): een boom van objecten met namen, eenheden en onderlinge relaties, bijvoorbeeld Machine → Spuitunit → Temperatuur zone 1 in °C. Een client kan door die boom bladeren (browse)."
+          ],
+          "why": [
+            "Een open standaard werkt over merken en besturingssystemen heen, dus een fabriek zit niet vast aan een leverancier. Daarom verving OPC UA het OPC Classic dat alleen op Windows draaide.",
+            "Een client moet weten wat een getal betekent voordat die het kan gebruiken. Een informatiemodel zet namen, eenheden en relaties naast de waarden, zodat de client kan bladeren in plaats van gokken."
+          ],
+          "simpler": [
+            "Een reisstekker past op stopcontacten in elk land, waar een oude stekker alleen thuis paste. Je neemt een stekker mee en hoeft niet meer te letten op in welk land je bent.",
+            "Een menukaart in een restaurant heeft gerechten met een korte omschrijving en een prijs. Een lijst die alleen “gerecht A, gerecht B” zegt, laat elke gast gokken wat er op tafel komt."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "safe",
+          "title": "Abonnementen en beveiliging",
+          "teach": [
+            "In plaats van steeds te vragen (polling), kan een client een abonnement (subscription) nemen: de server meldt zelf als een waarde verandert. Dat scheelt netwerkverkeer en je mist minder.\n\nBeveiliging zit erin: verbindingen kunnen worden ondertekend en versleuteld, en client en server herkennen elkaar met een certificaat, een digitaal identiteitsbewijs. Die certificaten verlopen; dat is een bekende oorzaak van koppelingen die ineens stoppen."
+          ],
+          "why": [
+            "Steeds vragen kost verkeer en mist nog steeds wat tussen twee vragen verandert. Met een abonnement spreekt de server pas als er iets verandert, en certificaten zorgen dat de server tegen de juiste client spreekt."
+          ],
+          "simpler": [
+            "Een tijdschriftabonnement brengt het nieuwe nummer bij je langs zodra het verschijnt, zodat je niet steeds naar de kiosk hoeft om te vragen. Om het te laten bezorgen toon je een lidmaatschapskaart, en die kaart loopt af op een datum."
+          ],
+          "ask": [
+            "r2",
+            "r3"
+          ]
+        },
+        {
+          "id": "companion",
+          "title": "Afgesproken modellen en inkopen",
+          "teach": [
+            "Een informatiemodel per machine helpt maar half als elke bouwer het anders doet. Een companion specification is een afgesproken model voor één soort machine. Voorbeelden: EUROMAP 77 voor spuitgietmachines, umati voor gereedschapsmachines, en PackML voor verpakkingslijnen.\n\nLevert de bouwer volgens zo’n specificatie, dan ziet elke machine van die soort er voor het MES hetzelfde uit.",
+            "Wat je hoort: “de machine heeft OPC UA” betekent nog weinig. Het kan een volledig model zijn of een paar losse waarden, wel of niet beveiligd.\n\nTypische fout: beveiliging uitgezet tijdens het opstarten en nooit meer aangezet. Scherpe vraag aan de machinebouwer: “Welke companion specification volgt u, welke waarden zitten erin, en draait de verbinding met ondertekening en versleuteling?”"
+          ],
+          "why": [
+            "Een model per machine helpt alleen als machines van dezelfde soort hetzelfde model gebruiken. Een companion specification is die afspraak, zodat het MES machines van een soort hetzelfde kan behandelen.",
+            "Een uitspraak als “heeft OPC UA” zegt weinig over hoeveel erin zit. De bruikbare vragen gaan over welk model, welke waarden en hoe de verbinding is beschermd."
+          ],
+          "simpler": [
+            "Kantoorpapier heeft een afgesproken formaat, dus elke printer, ordner en lade op elk kantoor neemt het zonder gedoe. Machines die een afgesproken model volgen, passen op dezelfde manier in elk MES.",
+            "Een horloge met het opschrift waterdicht kan een spatje betekenen of een diepe duik. Een tuinschuur “heeft een slot”, maar niemand zegt of het slot dicht zit. Vraag waar het opschrift echt voor staat."
+          ],
+          "ask": [
+            "r1",
+            "c0",
+            "c1"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Drie spuitgietmachines",
+          "example": {
+            "kind": "worked",
+            "text": "Een kunststofverwerker koopt drie spuitgietmachines van twee merken en wil ze aan het MES koppelen.\n\nStap 1: eis in de offerte OPC UA volgens EUROMAP 77. Stap 2: bij de oplevering bladert de integrator met een OPC UA-client door het informatiemodel en checkt of cyclusteller, status, order en matrijs erin zitten. Stap 3: het MES neemt een abonnement op die waarden in plaats van elke seconde te vragen. Stap 4: de verbinding draait met ondertekening en versleuteling; de certificaten krijgen een einddatum in de onderhoudsplanning. Stap 5: de machines van beide merken zien er in het MES hetzelfde uit."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Een kunststofverwerker koopt drie spuitgietmachines van twee merken en wil ze aan het MES koppelen.\n\nStap 1: eis in de offerte OPC UA volgens EUROMAP 77. Stap 2: bij de oplevering bladert de integrator met een OPC UA-client door het informatiemodel en checkt of cyclusteller, status, order en matrijs erin zitten. Stap 3: het MES neemt een abonnement op die waarden in plaats van elke seconde te vragen. Stap 4: de verbinding draait met ondertekening en versleuteling; de certificaten krijgen een einddatum in de onderhoudsplanning. Stap 5: de machines van beide merken zien er in het MES hetzelfde uit."
-      },
       "said": "Wat de integrator zegt: “Als de bouwer EUROMAP 77 levert, ben ik in een dag klaar. Met losse registers ben ik een week aan het puzzelen.”",
       "recall": [
         {
@@ -1828,10 +1990,10 @@ export default {
           "options": [
             "De machine heeft te veel stuks gemaakt",
             "De standaardpoort 4840 is versleten",
-            "Een certificaat is verlopen",
+            "Een certificaat is over de einddatum heen",
             "De companion specification is te oud geworden"
           ],
-          "answer": "Een certificaat is verlopen",
+          "answer": "Een certificaat is over de einddatum heen",
           "why": "Client en server herkennen elkaar met certificaten met een einddatum. Zet die einddatum in de onderhoudsplanning."
         },
         {
@@ -1844,6 +2006,60 @@ export default {
           ],
           "answer": "De server meldt zelf veranderingen, met minder verkeer",
           "why": "Bij polling vraagt de client steeds opnieuw, ook als er niets veranderd is."
+        },
+        {
+          "q": "Tijdens het opstarten van een machine wordt de OPC UA-beveiliging uitgezet. Wat is het gebruikelijke risico?",
+          "options": [
+            "De machine weigert de productie te starten",
+            "Certificaten verlopen op hetzelfde moment",
+            "Het informatiemodel wordt van de server gewist en opnieuw opgebouwd",
+            "De beveiliging blijft uit en de verbinding loopt onbeveiligd"
+          ],
+          "answer": "De beveiliging blijft uit en de verbinding loopt onbeveiligd",
+          "why": "Beveiliging wordt vaak uitgezet om iets aan de praat te krijgen en dan vergeten. De verbinding werkt dan prima, maar iedereen op het netwerk kan er gebruik van maken."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke OPC UA-term aan wat het is.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Client",
+              "De kant die data opvraagt, zoals het MES of SCADA"
+            ],
+            [
+              "Server",
+              "De kant in de PLC, machine of gateway die de data aanbiedt"
+            ],
+            [
+              "Informatiemodel",
+              "Een boom van objecten met namen, eenheden en relaties"
+            ],
+            [
+              "Certificaat",
+              "Een digitaal identiteitsbewijs voor client en server"
+            ]
+          ],
+          "why": "De client vraagt, de server biedt aan, het informatiemodel geeft de data betekenis en certificaten bewijzen wie wie is."
+        },
+        {
+          "q": "Welke van deze zitten in OPC UA ingebouwd?",
+          "kind": "all",
+          "options": [
+            "Ondertekende en versleutelde verbindingen",
+            "Een prijslijst van machinebouwers",
+            "Certificaten voor client en server",
+            "Abonnementen die veranderingen melden",
+            "Een informatiemodel met namen en eenheden"
+          ],
+          "answers": [
+            "Ondertekende en versleutelde verbindingen",
+            "Certificaten voor client en server",
+            "Abonnementen die veranderingen melden",
+            "Een informatiemodel met namen en eenheden"
+          ],
+          "why": "OPC UA brengt beveiliging, certificaten, abonnementen en een informatiemodel mee. Een prijslijst van bouwers hoort niet bij een protocol."
         }
       ],
       "situation": {
@@ -1901,28 +2117,90 @@ export default {
           "why": "De broker ontvangt alle berichten en stuurt ze door naar wie zich erop heeft geabonneerd."
         }
       ],
-      "teach": [
-        "MQTT is een licht berichtenprotocol, in 1999 bedacht door Andy Stanford-Clark (IBM) en Arlen Nipper om oliepijpleidingen via satelliet te bewaken. Het is nu een OASIS-standaard en ook ISO/IEC 20922.\n\nHet werkt met publish/subscribe: een zender publiceert een bericht zonder te weten wie het leest, en lezers abonneren zich op wat ze willen. Ertussen zit de broker: de server die berichten ontvangt en doorstuurt. Gangbare poorten zijn 1883, en 8883 met versleuteling.",
-        "Elk bericht heeft een topic: een adres met lagen, gescheiden door schuine strepen, bijvoorbeeld bedrijf/tilburg/perserij/pers2/status. Daar komt de naamgevingsconventie van ISA-95 terug.\n\nEen abonnement kan een wildcard gebruiken, een jokerteken: + staat voor precies één laag, # voor alle lagen eronder. bedrijf/tilburg/perserij/+/status geeft de status van alle persen; bedrijf/tilburg/# alles van Tilburg.",
-        "QoS (quality of service) bepaalt hoe zeker een bericht aankomt. QoS 0: hooguit één keer, zonder bevestiging. QoS 1: minstens één keer, maar soms dubbel. QoS 2: precies één keer, met meer heen-en-weer.\n\nTwee handige functies: bij een retained message bewaart de broker het laatste bericht met die markering op een topic, zodat een nieuwe lezer meteen de huidige stand ziet. Een last will meldt automatisch dat een apparaat onverwacht offline is.",
-        "MQTT zegt niets over wat er in een bericht staat. De ene machine stuurt “22.5”, de andere {\"temp\": 22.5, \"unit\": \"C\"}. Dat maakt koppelen lastig.\n\nSparkplug is een specificatie van de Eclipse Foundation bovenop MQTT, sinds 2023 ook ISO/IEC 20237. Het legt de opbouw van topics en berichten vast, en laat een apparaat bij opstarten melden welke waarden het heeft en bij uitvallen dat het weg is.",
-        "Wat experts bespreken: OPC UA of MQTT. Vaak is het allebei: OPC UA dicht bij de machine, waar het informatiemodel sterk is; MQTT om data van veel bronnen naar veel lezers te verspreiden. OPC UA kent zelf ook een variant die over MQTT kan publiceren.\n\nTypische fout: een broker zonder inlog en versleuteling, waar iedereen in het netwerk op kan lezen en schrijven. Scherpe vraag: “Wie mag op welk topic publiceren?”"
+      "parts": [
+        {
+          "id": "pubsub",
+          "title": "Publish, subscribe, topics",
+          "teach": [
+            "MQTT is een licht berichtenprotocol, in 1999 bedacht door Andy Stanford-Clark (IBM) en Arlen Nipper om oliepijpleidingen via satelliet te bewaken. Het is nu een OASIS-standaard en ook ISO/IEC 20922.\n\nHet werkt met publish/subscribe: een zender publiceert een bericht zonder te weten wie het leest, en lezers abonneren zich op wat ze willen. Ertussen zit de broker: de server die berichten ontvangt en doorstuurt. Gangbare poorten zijn 1883, en 8883 met versleuteling.",
+            "Elk bericht heeft een topic: een adres met lagen, gescheiden door schuine strepen, bijvoorbeeld bedrijf/tilburg/perserij/pers2/status. Daar komt de naamgevingsconventie van ISA-95 terug.\n\nEen abonnement kan een wildcard gebruiken, een jokerteken: + staat voor precies één laag, # voor alle lagen eronder. bedrijf/tilburg/perserij/+/status geeft de status van alle persen; bedrijf/tilburg/# alles van Tilburg."
+          ],
+          "why": [
+            "Als een zender de lezers niet kent, kunnen er lezers bijkomen zonder dat de zender wordt aangepast. De broker ertussen maakt dat mogelijk, want die houdt bij wie wat wil hebben.",
+            "Een topic is een adres met lagen, en een wildcard laat een abonnement een hele tak dekken. Dat werkt alleen als topics een vaste volgorde van namen volgen, daarom komt de hiërarchie van de fabriek hier terug."
+          ],
+          "simpler": [
+            "Op een prikbord in een buurthuis hangen mensen briefjes onder kopjes zonder te weten wie ze leest. Lezers kijken alleen onder de kopjes die hen aangaan. Het bord zelf houdt de briefjes ertussen vast.",
+            "Een dierentuin heeft bordjes: Afrika, dan savanne, dan giraffen. Een bezoeker kan vragen om alles op weg naar de savanne of om alles in Afrika, zonder elk dier te noemen."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "qos",
+          "title": "QoS, retained en last will",
+          "teach": [
+            "QoS (quality of service) bepaalt hoe zeker een bericht aankomt. QoS 0: hooguit één keer, zonder bevestiging. QoS 1: minstens één keer, maar soms dubbel. QoS 2: precies één keer, met meer heen-en-weer.\n\nTwee handige functies: bij een retained message bewaart de broker het laatste bericht met die markering op een topic, zodat een nieuwe lezer meteen de huidige stand ziet. Een last will meldt automatisch dat een apparaat onverwacht offline is."
+          ],
+          "why": [
+            "Meer controle kost meer moeite en tijd bij elk bericht. Met QoS kies je per soort bericht hoe zeker de aankomst moet zijn, en retained en last will dekken wat een stil of verdwenen apparaat zelf niet kan zeggen."
+          ],
+          "simpler": [
+            "Een sms kun je zonder enige controle versturen, met een leesbevestiging, of gevolgd door een telefoontje om te checken dat het begrepen is. Meer controle kost meer moeite, dus gebruik je het voor wat telt."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "sparkplug",
+          "title": "Sparkplug en afwegingen",
+          "teach": [
+            "MQTT zegt niets over wat er in een bericht staat. De ene machine stuurt “22.5”, de andere {\"temp\": 22.5, \"unit\": \"C\"}. Dat maakt koppelen lastig.\n\nSparkplug is een specificatie van de Eclipse Foundation bovenop MQTT, sinds 2023 ook ISO/IEC 20237. Het legt de opbouw van topics en berichten vast, en laat een apparaat bij opstarten melden welke waarden het heeft en bij uitvallen dat het weg is.",
+            "Wat experts bespreken: OPC UA of MQTT. Vaak is het allebei: OPC UA dicht bij de machine, waar het informatiemodel sterk is; MQTT om data van veel bronnen naar veel lezers te verspreiden. OPC UA kent zelf ook een variant die over MQTT kan publiceren.\n\nTypische fout: een broker zonder inlog en versleuteling, waar iedereen in het netwerk op kan lezen en schrijven. Scherpe vraag: “Wie mag op welk topic publiceren?”"
+          ],
+          "why": [
+            "Een gedeeld transport betekent geen gedeelde betekenis. Zonder afgesproken inhoud moet elk paar zender en lezer de opbouw met de hand regelen, en Sparkplug is die afspraak.",
+            "Elk protocol is sterk op een andere plek. Een model dicht bij de machine en een lichte berichtenlaag voor veel lezers lossen verschillende problemen op, en een open broker maakt het voordeel van beide ongedaan."
+          ],
+          "simpler": [
+            "In een orkest leest elke speler dezelfde bladmuziek, zodat de groep samen kan spelen. Zou elke speler een eigen notatie verzinnen, dan viel de muziek uit elkaar, ook als alle instrumenten gestemd zijn.",
+            "Een gedeeld schriftje op een parkbank is makkelijk voor iedereen om te gebruiken, en dat is het probleem. Wie langskomt kan het lezen en erin schrijven, dus je moet bepalen wie wat mag toevoegen."
+          ],
+          "ask": [
+            "r2",
+            "r4",
+            "c1"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Een perserij benoemen",
+          "example": {
+            "kind": "faded",
+            "text": "Een metaalbedrijf in Tilburg publiceert machinedata naar een broker. De naamgeving is bedrijf/site/gebied/machine/meetwaarde. De perserij heeft vier persen (pers1 tot pers4), de lasafdeling heet lassen. Pers 2 publiceert de status op bedrijf/tilburg/perserij/pers2/status.\n\nEen OEE-dashboard heeft van elke pers alleen de status nodig. Een onderhoudstool wil alles van de lasafdeling.",
+            "ask": "Op welke twee topics met wildcards abonneer je het dashboard en de onderhoudstool, en welke QoS kies je voor een statusbericht dat elke paar seconden opnieuw komt?",
+            "reveal": "Dashboard: bedrijf/tilburg/perserij/+/status. De + vangt pers1 tot pers4, en ook een vijfde pers die later bijkomt. Onderhoudstool: bedrijf/tilburg/lassen/#, alles onder de lasafdeling.\n\nVoor een status die elke paar seconden opnieuw komt, is QoS 0 of 1 genoeg: een gemist bericht wordt snel ingehaald. Zet de status als retained message, zodat het dashboard bij opstarten meteen de huidige stand ziet. QoS 2 levert precies één keer per traject, van zender naar broker en van broker naar lezer, maar vertelt de zender niet dat het MES het bericht echt verwerkt heeft. Voor een gereedmelding hoort er dus een bevestiging in de toepassing bij."
+          },
+          "ask": [
+            "r0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Een metaalbedrijf in Tilburg publiceert machinedata naar een broker. De naamgeving is bedrijf/site/gebied/machine/meetwaarde. De perserij heeft vier persen (pers1 tot pers4), de lasafdeling heet lassen. Pers 2 publiceert zijn status op bedrijf/tilburg/perserij/pers2/status.\n\nEen OEE-dashboard heeft van elke pers alleen de status nodig. Een onderhoudstool wil alles van de lasafdeling.",
-        "ask": "Op welke twee topics met wildcards abonneer je het dashboard en de onderhoudstool, en welke QoS kies je voor een statusbericht dat elke paar seconden opnieuw komt?",
-        "reveal": "Dashboard: bedrijf/tilburg/perserij/+/status. De + vangt pers1 tot pers4, en ook een vijfde pers die later bijkomt. Onderhoudstool: bedrijf/tilburg/lassen/#, alles onder de lasafdeling.\n\nVoor een status die elke paar seconden opnieuw komt, is QoS 0 of 1 genoeg: een gemist bericht wordt snel ingehaald. Zet hem als retained message, zodat het dashboard bij opstarten meteen de huidige stand ziet. QoS 2 levert precies één keer per traject, van zender naar broker en van broker naar lezer, maar vertelt de zender niet dat het MES het bericht echt verwerkt heeft. Voor een gereedmelding hoort er dus een bevestiging in de toepassing bij."
-      },
       "said": "Wat de OT-architect zegt: “OPC UA aan de machine, MQTT naar de rest. En geen broker zonder certificaten.”",
       "recall": [
         {
-          "q": "Een site heeft 40 machines die elk elke 10 seconden een statusbericht publiceren. Hoeveel berichten verwerkt de broker per dag?",
-          "number": 345600,
-          "tolerance": 0.5,
-          "unit": "berichten",
-          "hint": "Reken eerst uit hoeveel berichten één machine per dag stuurt: seconden per dag gedeeld door het interval.",
-          "why": "86.400 s / 10 s = 8.640 berichten per machine per dag; 8.640 × 40 = 345.600 berichten per dag."
+          "q": "Een apparaat valt uit en verdwijnt onverwacht van het netwerk. Welke MQTT-functie meldt automatisch dat het weg is?",
+          "options": [
+            "Retained message",
+            "Last will",
+            "De wildcard #",
+            "QoS 2"
+          ],
+          "answer": "Last will",
+          "why": "Een last will wordt bij de broker bewaard zodra het apparaat verbinding maakt, en verstuurd als het apparaat verdwijnt zonder af te melden."
         },
         {
           "q": "Een dashboard abonneert zich op fabriek/lijn1/+/status. Wat betekent de wildcard + in dat abonnement?",
@@ -1940,7 +2218,7 @@ export default {
           "options": [
             "Een snellere verbinding via satelliet of 4G",
             "Een vaste opbouw van topics, berichten en status",
-            "Een eigen historian die de berichten bewaart",
+            "Een eigen historian die de berichten jarenlang bewaart",
             "Versleuteling, die MQTT zelf niet kan gebruiken"
           ],
           "answer": "Een vaste opbouw van topics, berichten en status",
@@ -1951,15 +2229,68 @@ export default {
           "options": [
             "Last will",
             "QoS 0",
-            "De wildcard #",
+            "De wildcard # onder een topic",
             "Retained message"
           ],
           "answer": "Retained message",
           "why": "De broker bewaart het laatste bericht op het topic en geeft het meteen aan een nieuwe lezer."
+        },
+        {
+          "q": "Een fabriek gebruikt zowel OPC UA als MQTT. Welke verdeling is zinvol?",
+          "options": [
+            "MQTT bij de machine en OPC UA voor het ERP",
+            "Hetzelfde protocol bij de machine, in de cloud en bij het ERP",
+            "OPC UA dicht bij de machine en MQTT voor veel lezers",
+            "OPC UA voor orders en MQTT voor het scherm van de operator"
+          ],
+          "answer": "OPC UA dicht bij de machine en MQTT voor veel lezers",
+          "why": "OPC UA heeft het sterke informatiemodel dicht bij de machine, en MQTT is licht en goed in data van veel bronnen naar veel lezers sturen."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke MQTT-term aan wat het doet.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Publisher",
+              "Stuurt een bericht zonder te weten wie het leest"
+            ],
+            [
+              "Subscriber",
+              "Vraagt om de topics waarvan het berichten wil ontvangen"
+            ],
+            [
+              "Broker",
+              "Ontvangt de berichten en stuurt ze door"
+            ],
+            [
+              "Topic",
+              "Het adres van een bericht, met lagen gescheiden door schuine strepen"
+            ]
+          ],
+          "why": "Een publisher stuurt, een subscriber vraagt, de broker geeft berichten door en het topic zegt waar een bericht bij hoort."
+        },
+        {
+          "q": "Een fabriek wil dat alle zenders op de broker dezelfde regels volgen. Welke van deze legt Sparkplug vast bovenop MQTT?",
+          "kind": "all",
+          "options": [
+            "De snelheid van de MQTT-verbinding",
+            "De opbouw van topics",
+            "De prijs van de broker",
+            "De opbouw van berichten",
+            "Een apparaat dat bij opstarten meldt welke waarden het heeft"
+          ],
+          "answers": [
+            "De opbouw van topics",
+            "De opbouw van berichten",
+            "Een apparaat dat bij opstarten meldt welke waarden het heeft"
+          ],
+          "why": "Sparkplug legt vast hoe topics en berichten zijn opgebouwd en laat een apparaat melden wat het aanbiedt. Met verbindingssnelheid of prijs heeft het niets te maken."
         }
       ],
       "situation": {
-        "scene": "Bij een fabrikant van verpakkingen heeft een enthousiaste engineer een MQTT-broker op een oude pc gezet. Twintig machines publiceren erop, drie dashboards lezen mee. Er is geen inlog, en de topicnamen heeft hij zelf verzonnen. De plantmanager wil het uitrollen naar de andere sites.",
+        "scene": "Bij een fabrikant van verpakkingen heeft een enthousiaste engineer een MQTT-broker op een oude pc gezet. Twintig machines publiceren erop, drie dashboards lezen mee. Er is geen inlog, en de topicnamen zijn ter plekke verzonnen. De plantmanager wil het uitrollen naar de andere sites.",
         "ask": "Wat zeg je, zonder het initiatief te smoren?",
         "model": "Mooi dat het werkt; het laat zien dat de data er is. Voordat we uitrollen, regelen we drie dingen. Een vaste topicstructuur volgens de ISA-95-hiërarchie, of Sparkplug, zodat elke site hetzelfde doet. Inlog en versleuteling, met afspraken over wie op welk topic mag publiceren. En een broker op beheerde hardware met een eigenaar, niet op een oude pc. De engineer betrek ik als trekker.",
         "rubric": [
@@ -2013,28 +2344,90 @@ export default {
           "why": "Een centrale hub vervangt veel losse koppelingen, maar transacties zoals orders vragen nog steeds bevestiging en eigen logica."
         }
       ],
-      "teach": [
-        "Een unified namespace (UNS) is een architectuuridee: één centrale plek, meestal een MQTT-broker, waar elk systeem zijn actuele gegevens publiceert in één gedeelde structuur, en waar elk ander systeem ze kan lezen. De structuur volgt vaak de ISA-95-hiërarchie.\n\nDe term wordt meestal toegeschreven aan de Amerikaanse consultant Walker Reynolds en is na 2020 populair geworden. Het is geen norm: er bestaat geen officiële definitie, en leveranciers verstaan er verschillende dingen onder.",
-        "Het idee is een hub: één knooppunt waar alle systemen mee praten, in plaats van een punt-tot-puntkoppeling (point-to-point interface) tussen elk paar systemen.\n\nDe som laat het verschil zien. Bij 8 systemen die allemaal met elkaar praten, zijn er tot 8 × 7 / 2 = 28 losse koppelingen. Met een hub heeft elk systeem er één: 8 in totaal. Een nieuw systeem sluit aan op de hub en kan meteen alles lezen.",
-        "Een UNS bevat vooral de huidige toestand (current state): hoe het nu is. Draait pers 2, welke order loopt, hoeveel stuks. Voor de geschiedenis heb je nog steeds een historian of database nodig.\n\nOok een transactie (transaction) past er slecht in: een handeling die precies één keer en volledig moet gebeuren, met bevestiging, zoals een order van ERP naar MES of een goederenontvangst. Daarvoor blijft een koppeling met bevestiging en foutafhandeling nodig.",
-        "Het moeilijke deel is niet de techniek maar datagovernance: de afspraken over wie welke data publiceert, in welke structuur, met welke namen en eenheden, en wie dat bewaakt. Zonder die afspraken wordt de broker een rommelzolder waar niemand meer iets vindt.\n\nDaarbij wordt de broker een cruciaal systeem: valt hij uit of wordt hij gehackt, dan raakt het alles. Hij heeft dus redundantie en strenge toegangsregels nodig.",
-        "Wat experts bespreken: of UNS een echte verbetering is of oude ideeën in een nieuwe verpakking. Het redelijke midden: het is een nuttig patroon om data te delen, als je het klein begint en goed beheert.\n\nTypische fout: “we bouwen een UNS” als doel, zonder vraag die het moet beantwoorden. Scherpe vraag: “Welk probleem lossen we op, en welke drie systemen sluiten we als eerste aan?”"
+      "parts": [
+        {
+          "id": "hub",
+          "title": "Het idee van een hub",
+          "teach": [
+            "Een unified namespace (UNS) is een architectuuridee: één centrale plek, meestal een MQTT-broker, waar elk systeem de eigen actuele gegevens publiceert in één gedeelde structuur, en waar elk ander systeem ze kan lezen. De structuur volgt vaak de ISA-95-hiërarchie.\n\nDe term wordt meestal toegeschreven aan de Amerikaanse consultant Walker Reynolds en is na 2020 populair geworden. Het is geen norm: er bestaat geen officiële definitie, en leveranciers verstaan er verschillende dingen onder.",
+            "Het idee is een hub: één knooppunt waar alle systemen mee praten, in plaats van een punt-tot-puntkoppeling (point-to-point interface) tussen elk paar systemen.\n\nHet verschil is groot. Bij 8 systemen die allemaal met elkaar praten kunnen er 28 losse koppelingen zijn, en elk nieuw systeem voegt er een toe voor elk systeem dat er al is. Met een hub heeft elk systeem er één: 8 in totaal. Een nieuw systeem sluit aan op de hub en kan meteen alles lezen."
+          ],
+          "why": [
+            "Met een gedeelde structuur hoeft een nieuw systeem die maar één keer te leren, in plaats van elk ander systeem. Dat is de aantrekkingskracht van een gemeenschappelijke plek voor actuele data.",
+            "Directe koppelingen groeien met elk paar systemen, hubkoppelingen groeien met elk systeem. De hub blijft dus beheersbaar als de fabriek systemen toevoegt."
+          ],
+          "simpler": [
+            "Op een gedeeld whiteboard in een teamkamer schrijft elk team de stand van het werk in dezelfde indeling. Wie binnenloopt leest alles, en niemand hoeft elk team apart te vragen.",
+            "Een luchtvaartmaatschappij met een knooppuntluchthaven laat reizigers overstappen op een centrale luchthaven, in plaats van een directe vlucht tussen elke stad te eisen. Nieuwe steden hebben alleen een route naar de hub nodig."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "fit",
+          "title": "Wat past en wat niet",
+          "teach": [
+            "Een UNS bevat vooral de huidige toestand (current state): hoe het nu is. Draait pers 2, welke order loopt, hoeveel stuks. Voor de geschiedenis heb je nog steeds een historian of database nodig.\n\nOok een transactie (transaction) past er slecht in: een handeling die precies één keer en volledig moet gebeuren, met bevestiging, zoals een order van ERP naar MES of een goederenontvangst. Daarvoor blijft een koppeling met bevestiging en foutafhandeling nodig."
+          ],
+          "why": [
+            "Een hub deelt de nieuwste waarde, en een gemiste waarde wordt bij de volgende update vervangen. Een handeling die precies één keer moet gebeuren kun je daaraan niet overlaten, want niemand merkt dat ze verloren gaat."
+          ],
+          "simpler": [
+            "Een scorebord bij een sportwedstrijd toont de stand van nu, en een oude stand wordt snel vervangen. Een getekend contract is anders: iemand moet bevestigen dat de handtekening echt is aangekomen."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "govern",
+          "title": "Governance en waar te beginnen",
+          "teach": [
+            "Het moeilijke deel is niet de techniek maar datagovernance: de afspraken over wie welke data publiceert, in welke structuur, met welke namen en eenheden, en wie dat bewaakt. Zonder die afspraken wordt de broker een rommelzolder waar niemand meer iets vindt.\n\nDaarbij wordt de broker een cruciaal systeem: valt de broker uit of wordt die gehackt, dan raakt het alles. De broker heeft dus redundantie en strenge toegangsregels nodig.",
+            "Wat experts bespreken: of UNS een echte verbetering is of oude ideeën in een nieuwe verpakking. Het redelijke midden: het is een nuttig patroon om data te delen, als je het klein begint en goed beheert.\n\nTypische fout: “we bouwen een UNS” als doel, zonder vraag die het moet beantwoorden. Scherpe vraag: “Welk probleem lossen we op, en welke drie systemen sluiten we als eerste aan?”"
+          ],
+          "why": [
+            "Een gedeelde plek werkt alleen als iedereen dezelfde regels volgt voor namen en eenheden. Een hub waar alles van afhangt, wordt ook een enkel punt van uitval, dus heeft die back-up en toegangscontrole nodig.",
+            "Een hulpmiddel zonder vraag om te beantwoorden groeit gemakkelijk uit tot een project zonder einde. Een benoemd probleem en een korte lijst met systemen om mee te beginnen houdt de inspanning meetbaar."
+          ],
+          "simpler": [
+            "In een gedeelde garage waar iedereen dozen neerzet zonder etiketten en zonder regels, vind je al snel niets meer terug. Er zijn afspraken over etiketten en planken nodig om de garage bruikbaar te houden.",
+            "Een boormachine kopen omdat iedereen er lovend over is, zonder gat om te boren, geeft je een dure machine en geen resultaat. Bedenk het gat voordat je koopt."
+          ],
+          "ask": [
+            "r3",
+            "r4",
+            "c1"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Acht systemen en een hub",
+          "example": {
+            "kind": "faded",
+            "text": "Een fabriek heeft 8 systemen: ERP, MES, SCADA, historian, kwaliteitssysteem, onderhoudssysteem (CMMS), een energiemonitor en een OEE-dashboard. Er lopen nu 11 punt-tot-puntkoppelingen. Een integrator stelt een UNS voor, met een MQTT-broker als hub.\n\nDe planning wil dat orders van het ERP via de UNS naar het MES gaan. Onderhoud wil machinestatussen uit de UNS lezen.",
+            "ask": "Welke van de twee wensen past goed bij een UNS, welke niet, en waarom?",
+            "reveal": "Machinestatussen lezen past goed: het is huidige toestand, veel lezers willen het, en een gemist bericht wordt bij de volgende statusmelding ingehaald.\n\nOrders van ERP naar MES passen slecht: dat is een transactie. Een order moet precies één keer aankomen, het MES moet de order bevestigen, en bij een fout moet iemand het zien. Dat kan via een koppeling met bevestiging en foutwachtrij; de UNS mag daarna wel publiceren welke order er loopt. De 11 koppelingen worden dus minder, niet nul."
+          },
+          "ask": [
+            "r0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Een fabriek heeft 8 systemen: ERP, MES, SCADA, historian, kwaliteitssysteem, onderhoudssysteem (CMMS), een energiemonitor en een OEE-dashboard. Er lopen nu 11 punt-tot-puntkoppelingen. Een integrator stelt een UNS voor, met een MQTT-broker als hub.\n\nDe planning wil dat orders van het ERP via de UNS naar het MES gaan. Onderhoud wil machinestatussen uit de UNS lezen.",
-        "ask": "Welke van de twee wensen past goed bij een UNS, welke niet, en waarom?",
-        "reveal": "Machinestatussen lezen past goed: het is huidige toestand, veel lezers willen het, en een gemist bericht wordt bij de volgende statusmelding ingehaald.\n\nOrders van ERP naar MES passen slecht: dat is een transactie. Een order moet precies één keer aankomen, het MES moet hem bevestigen, en bij een fout moet iemand het zien. Dat kan via een koppeling met bevestiging en foutwachtrij; de UNS mag daarna wel publiceren welke order er loopt. De 11 koppelingen worden dus minder, niet nul."
-      },
       "said": "Wat de architect zegt: “De UNS laat zien hoe het nu is. Wat er moet gebeuren, zoals een order, gaat nog steeds via een koppeling met bevestiging.”",
       "recall": [
         {
-          "q": "Een fabriek heeft 10 systemen. Als elk systeem met elk ander systeem een eigen koppeling heeft, hoeveel punt-tot-puntkoppelingen zijn dat?",
-          "number": 45,
-          "tolerance": 0.5,
-          "unit": "koppelingen",
-          "hint": "Elk systeem met elk ander: n keer (n − 1), en tel elke koppeling maar één keer.",
-          "why": "10 × 9 = 90; gedeeld door 2, want A-B is dezelfde koppeling als B-A: 45 koppelingen."
+          "q": "Alle fabrieksdata loopt nu via een MQTT-broker. Wat maakt dat van de broker?",
+          "options": [
+            "Een extra broker die later in het project kan worden toegevoegd",
+            "Een cruciaal systeem dat back-up en strenge toegang nodig heeft",
+            "Een database die de historian in de fabriek vervangt",
+            "Een koppeling die jarenlang onbeheerd kan blijven"
+          ],
+          "answer": "Een cruciaal systeem dat back-up en strenge toegang nodig heeft",
+          "why": "Als alles via één plek loopt, raakt een uitval of inbraak alles, dus de broker heeft redundantie en strakke toegangsregels nodig."
         },
         {
           "q": "Een leverancier noemt de unified namespace een standaard. Wat is de unified namespace formeel?",
@@ -2045,7 +2438,7 @@ export default {
             "Een architectuuridee zonder officiële definitie"
           ],
           "answer": "Een architectuuridee zonder officiële definitie",
-          "why": "De term is populair geworden via consultants en leveranciers; er is geen norm die hem vastlegt."
+          "why": "De term is populair geworden via consultants en leveranciers; er is geen norm die dat vastlegt."
         },
         {
           "q": "Een fabriek zet een unified namespace op. Welke gegevens passen daar het best in?",
@@ -2068,10 +2461,62 @@ export default {
           ],
           "answer": "Datagovernance: afspraken over namen en eigenaarschap",
           "why": "De techniek staat in een dag. Zonder afspraken en iemand die ze bewaakt, wordt het een rommelzolder."
+        },
+        {
+          "q": "Een manager wil een project voor een unified namespace starten. Wat moet er het eerst komen?",
+          "options": [
+            "De grootste broker op de markt voor de groep kopen",
+            "Het probleem benoemen en de systemen om mee te beginnen",
+            "De historie van de historian naar de nieuwe broker verhuizen",
+            "De leveranciers vragen om een eigen topic-opbouw"
+          ],
+          "answer": "Het probleem benoemen en de systemen om mee te beginnen",
+          "why": "Een UNS als doel op zich heeft geen manier om succes te tonen. Een benoemd probleem en een kleine eerste set systemen maken het meetbaar."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Een fabriek zet een unified namespace op een MQTT-broker op. Welke van deze passen er slecht in?",
+          "kind": "all",
+          "options": [
+            "De huidige status van pers 2 in de perserij",
+            "Een order van het ERP die zonder dubbelen bij het MES moet aankomen",
+            "Welke order er nu op die pers loopt",
+            "Tien jaar temperatuurhistorie uit de historian",
+            "Het aantal stuks dat de pers tot nu toe heeft gemaakt"
+          ],
+          "answers": [
+            "Een order van het ERP die zonder dubbelen bij het MES moet aankomen",
+            "Tien jaar temperatuurhistorie uit de historian"
+          ],
+          "why": "Een UNS deelt hoe het nu is. Transacties vragen bevestiging en historie hoort in een historian."
+        },
+        {
+          "q": "Koppel elke term aan wat die betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Hub",
+              "Een centraal knooppunt waarmee alle systemen praten"
+            ],
+            [
+              "Punt-tot-puntkoppeling",
+              "Een directe koppeling tussen twee systemen"
+            ],
+            [
+              "Huidige toestand",
+              "Hoe het op dit moment is"
+            ],
+            [
+              "Transactie",
+              "Een handeling die precies één keer moet gebeuren, met bevestiging"
+            ]
+          ],
+          "why": "Een hub vervangt directe koppelingen, een UNS draagt vooral de huidige toestand, en een transactie heeft nog steeds een eigen bevestiging nodig."
         }
       ],
       "situation": {
-        "scene": "De directeur operations van een groep met vier fabrieken komt terug van een beurs: “We gaan een unified namespace bouwen. Alle koppelingen eruit, alles via de broker.” Hij vraagt jou een plan te maken.",
+        "scene": "De directeur operations van een groep met vier fabrieken komt terug van een beurs: “We gaan een unified namespace bouwen. Alle koppelingen eruit, alles via de broker.” De directeur vraagt jou een plan te maken.",
         "ask": "Hoe reageer je, en wat stel je als eerste stap voor?",
         "model": "Ik zeg dat een UNS een goed patroon is om data te delen, maar geen doel op zich. Ik stel voor te beginnen met één concreet probleem, bijvoorbeeld stilstand per machine live zichtbaar voor productie en onderhoud, op één site met drie systemen. We leggen vooraf de topicstructuur en een data-eigenaar vast. Orders en boekingen houden we op hun huidige koppelingen met bevestiging. Na drie maanden beslissen we over uitrol.",
         "rubric": [

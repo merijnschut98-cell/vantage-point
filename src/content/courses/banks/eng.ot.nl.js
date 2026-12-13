@@ -327,7 +327,7 @@ export default {
       id: "b30",
       topic: "protocols",
       level: 4,
-      source: { lesson: "eng.ot.uns", quote: "zijn actuele gegevens publiceert in één gedeelde structuur, en waar elk ander systeem ze kan lezen" },
+      source: { lesson: "eng.ot.uns", quote: "de eigen actuele gegevens publiceert in één gedeelde structuur, en waar elk ander systeem ze kan lezen" },
       q: "Twee teams discussiëren over de opbouw van de topics van een nieuwe UNS. Het ene team wil een boom per bronsysteem (erp/…, mes/…, scada/…). Het andere wil één boom naar plaats in de fabriek (bedrijf/site/gebied/lijn/…). Wat is het sterkste argument voor het tweede?",
       options: ["De MQTT-specificatie eist een boom naar plaats, terwijl een boom per systeem niet is toegestaan in de standaard","Lezers vinden gegevens op de plek waar ze op de vloer thuishoren, zonder te hoeven weten welk systeem ze bewaart","Met een boom per systeem werken wildcards niet, dus abonneren op de status van meerdere persen tegelijk kan dan niet meer","Een boom naar plaats is sneller, want de broker stuurt minder berichten door de lagen"],
       answer: "Lezers vinden gegevens op de plek waar ze op de vloer thuishoren, zonder te hoeven weten welk systeem ze bewaart",
