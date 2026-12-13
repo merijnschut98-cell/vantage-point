@@ -1809,7 +1809,7 @@ export default {
           ],
           simpler: [
             'Think of loose building bricks clicked together into a bridge. Each brick is sturdy, but whether the bridge holds depends on how they are put together. Whoever builds the bridge has to judge the bridge.',
-            'Think of a warranty certificate for a new washing machine. It covers the appliance, not the wrong hose that was connected later. A supplier’s CE declaration likewise covers only what that supplier made.',
+            'Think of a warranty certificate for a new vacuum cleaner. It covers the appliance, not the wrong hose that was connected later. A supplier’s CE declaration likewise covers only what that supplier made.',
           ],
           ask: ['r4'],
         },
@@ -1932,17 +1932,66 @@ export default {
           why: 'Cuts and sprains come from different situations than falls, crushings or explosions. You need to look at the serious ones on their own.',
         },
       ],
-      teach: [
-        'A near miss is an event that could have caused harm but didn’t: a pallet falling where, by luck, nobody stood. Reporting near misses gives you lessons for free.\n\nThe Heinrich pyramid (1931): for every serious injury, 29 minor ones and 300 events without injury. Bird later published 1 : 10 : 30 : 600: one serious injury, 10 minor ones, 30 with only property damage, 600 near misses.',
-        'The limits: the ratios vary widely, and serious and fatal events often have different causes than cuts and sprains. Safety people call them SIF: serious injuries and fatalities.\n\nBP’s Texas City refinery, where 15 people died in an explosion in 2005, had good figures for personal injuries. So look specifically at what can cause serious harm: released energy, work at height, vehicles, failed isolations.',
-        'Learning without blame. Most incidents involve normal people in a system that made the mistake easy: poor design, time pressure, unclear procedures.\n\nA just culture (James Reason, Sidney Dekker) separates honest mistakes, which you learn from, from reckless behaviour, which has consequences. Punish people for reporting and the reports stop, while the risks stay.',
-        'Dutch law sets a reporting duty: the employer must report a work accident that causes death, permanent injury or a hospital admission to the Netherlands Labour Authority immediately (Arbowet, article 9).\n\nThe employer also keeps a list of those accidents and of accidents that led to more than three working days of absence. Inside the company: care for the people, secure the scene, investigate with those involved, fix the system, and share what you learned.',
-        'The classic safety number is the lost-time injury: an injury that keeps someone off work after the day it happened. It counts harm after the fact, and it can be gamed by moving injured people to light work.\n\nExperts argue for counting what prevents harm too: near misses reported, actions closed, serious risks fixed.\n\nA sharp question: “Which of our incidents last year could have killed someone, and what did we change after each one?”',
+      parts: [
+        {
+          id: 'nearmiss',
+          title: 'What a near miss is',
+          teach: [
+            'A near miss is an event that could have caused harm but didn’t: a pallet falling where, by luck, nobody stood. Reporting near misses gives you lessons for free.\n\nThe Heinrich pyramid (1931): for every serious injury, 29 minor ones and 300 events without injury. Bird later published 1 : 10 : 30 : 600: one serious injury, 10 minor ones, 30 with only property damage, 600 near misses.',
+          ],
+          why: ['A near miss has the same causes as an accident but costs nobody anything. Reporting it gives you the lesson without the harm.'],
+          simpler: ['Think of a roof tile that blows off in a storm and lands next to the pavement. Nobody is hurt, but now you know the tiles are loose. You get the lesson for free, before the next tile does hit somebody.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'sif',
+          title: 'Serious injury and the limits',
+          teach: [
+            'The limits: the ratios vary widely, and serious and fatal events often have different causes than cuts and sprains. Safety people call them SIF: serious injuries and fatalities.\n\nBP’s Texas City refinery, where 15 people died in an explosion in 2005, had good figures for personal injuries. So look specifically at what can cause serious harm: released energy, work at height, vehicles, failed isolations.',
+          ],
+          why: ['Minor and serious injuries come from different situations, such as cutting yourself versus a fall or an explosion. So a low count of cuts says nothing about the risk of deaths, and that needs its own look.'],
+          simpler: ['Think of a house where a glass rarely breaks. That says nothing about the gas pipe in the cellar, because a leaking pipe has different causes from a glass slipping out of your hand. That pipe has to be checked separately.'],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'blame',
+          title: 'Learning without blame',
+          teach: [
+            'Learning without blame. Most incidents involve normal people in a system that made the mistake easy: poor design, time pressure, unclear procedures.\n\nA just culture (James Reason, Sidney Dekker) separates honest mistakes, which you learn from, from reckless behaviour, which has consequences. Punish people for reporting and the reports stop, while the risks stay.',
+          ],
+          why: ['People who are punished for reporting keep quiet. Then the signals you could have used to improve the system disappear, while the risks stay.'],
+          simpler: [
+            'Think of a child who spills milk. If the child is scolded, the next puddle gets swept under the cupboard in secret. If the parent says thanks and fetches a cloth, the child reports the next puddle at once. Pouring milk across the room on purpose does bring a consequence.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'duty',
+          title: 'Reporting duty and counting',
+          teach: [
+            'Dutch law sets a reporting duty: the employer must report a work accident that causes death, permanent injury or a hospital admission to the Netherlands Labour Authority immediately (Arbowet, article 9).\n\nThe employer also keeps a list of those accidents and of accidents that led to more than three working days of absence. Inside the company: care for the people, secure the scene, investigate with those involved, fix the system, and share what you learned.',
+            'The classic safety number is the lost-time injury: an injury that keeps someone off work after the day it happened. It counts harm after the fact, and it can be gamed by moving injured people to light work.\n\nExperts argue for counting what prevents harm too: near misses reported, actions closed, serious risks fixed.\n\nA sharp question: “Which of our incidents last year could have killed someone, and what did we change after each one?”',
+          ],
+          why: [
+            'The law wants serious accidents to reach the regulator at once, so they can be looked into quickly. A list kept at the company itself keeps the lighter accidents visible too.',
+            'A figure that only counts injury after the fact can look better by moving injured people to light work. If you also count what prevents harm, you see the work that gives protection.',
+          ],
+          simpler: [
+            'Think of the logbook of a ship. Every incident goes in it, and after a serious disaster the coastguard is called at once. The lighter incidents stay in the ship’s own book, so the owner can look back later at what happened.',
+            'Think of a driving school that only counts how many pupils fail. That measures the damage afterwards. The practice hours and the lessons on right of way, which prevent failing, appear nowhere in the overview.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'example',
+          title: 'Forklift at the corner',
+          example: {
+            kind: 'worked',
+            text: 'At a parts manufacturer, a reversing forklift nearly hits a planner at the corner of a warehouse aisle. She reports it. The safety advisor doesn’t ask “who wasn’t paying attention?” but walks the spot with her and the driver.\n\nThey find a blind corner; the racks were moved last month; and the marked walkway takes a long way round, so people take the shortcut. The fixes: a physical barrier, a marked crossing at the corner, a mirror, and the walkway along the shortest route. The planner hears what changed, and the next week two more near misses are reported.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a parts manufacturer, a reversing forklift nearly hits a planner at the corner of a warehouse aisle. She reports it. The safety advisor doesn’t ask “who wasn’t paying attention?” but walks the spot with her and the driver.\n\nThey find a blind corner; the racks were moved last month; and the marked walkway takes a long way round, so people take the shortcut. The fixes: a physical barrier, a marked crossing at the corner, a mirror, and the walkway along the shortest route. The planner hears what changed, and the next week two more near misses are reported.',
-      },
       said: 'What engineers say: “Thanks for reporting it. Let’s go and look at where it happened.”',
       recall: [
         {
@@ -1969,25 +2018,64 @@ export default {
           answer: 'It learns from errors, but acts on recklessness',
           why: 'People keep reporting when honest mistakes aren’t punished, while reckless behaviour is still addressed.',
         },
+        {
+          q: 'A technician reports that last week a gas cylinder nearly fell off a trolley, in a place where nobody stood. The crew wants to close the report because nothing happened. What is the best response?',
+          options: ['Note the report and wait to see whether it happens again', 'Ask the technician why the cylinder was not secured better', 'Walk to the trolley together and look at why the cylinder could fall', 'Send a message about careful handling of gas cylinders'],
+          answer: 'Walk to the trolley together and look at why the cylinder could fall',
+          why: 'A near miss is a free lesson. Looking at the spot together shows what in the system made the fall possible, without a question of blame.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what goes with it.',
+          kind: 'match',
+          pairs: [
+            ['Near miss', 'A pallet falls where nobody stood'],
+            ['Heinrich pyramid', 'Fixed ratio from 1931, not a law of nature'],
+            ['SIF', 'Serious injuries and fatalities'],
+            ['Texas City', 'Good injury figures before a major explosion'],
+          ],
+          why: 'Each term follows from the text: a near miss is a free lesson, the pyramid is a ratio, SIF needs its own attention, and Texas City showed that good injury figures do not say enough.',
+        },
+        {
+          q: 'Put the steps after an incident inside the company in the right order.',
+          kind: 'order',
+          items: ['Care for the people', 'Secure the scene', 'Investigate with those involved', 'Fix the system', 'Share what you learned'],
+          why: 'First the people and the scene, then the investigation with those who were there, then the fix to the system and finally sharing the lesson.',
+        },
       ],
       situation: {
         scene: 'The plant manager of a parts manufacturer wants a big screen at the entrance showing “days without a lost-time injury”, with a team bonus at 100 days. He asks what you think.',
         ask: 'What do you advise?',
         model: 'I’d say I like that he wants safety visible, but a bonus on injury-free days can make people stop reporting, or come to work injured. I’d put on the screen what shows active safety work: near misses reported, actions closed, and progress on the serious risks such as forklifts and lockout. And I’d keep any reward away from the injury count itself.',
-        rubric: [
-          'Appreciates the intent to make safety visible',
-          'Explains how a bonus on injury-free days can hide incidents',
-          'Proposes measures that show learning and serious risks',
-        ],
+        rubric: ['Appreciates the intent to make safety visible', 'Explains how a bonus on injury-free days can hide incidents', 'Proposes measures that show learning and serious risks'],
       },
       sayIt: 'Explain to a plant manager in 60 seconds why near misses matter and why blaming people makes a site less safe.',
       terms: [
-        { term: 'Near miss', def: 'An event that could have hurt someone but didn’t; an early warning you want reported.' },
-        { term: 'Heinrich pyramid', def: 'Heinrich’s 1931 ratio of 1 serious to 29 minor injuries to 300 no-injury events; a reason to report near misses, not a law of nature.' },
-        { term: 'SIF', def: 'Serious injuries and fatalities: events that need their own analysis, because their causes often differ from minor injuries.' },
-        { term: 'Just culture', def: 'Learning from honest mistakes, while reckless behaviour still has consequences.' },
-        { term: 'Reporting duty', def: 'Under Arbowet article 9: death, permanent injury or hospital admission must be reported to the Netherlands Labour Authority immediately.' },
-        { term: 'Lost-time injury', def: 'A work injury that keeps someone off work after the day it happened; a lagging measure that counts harm afterwards.' },
+        {
+          term: 'Near miss',
+          def: 'An event that could have hurt someone but didn’t; an early warning you want reported.',
+        },
+        {
+          term: 'Heinrich pyramid',
+          def: 'Heinrich’s 1931 ratio of 1 serious to 29 minor injuries to 300 no-injury events; a reason to report near misses, not a law of nature.',
+        },
+        {
+          term: 'SIF',
+          def: 'Serious injuries and fatalities: events that need their own analysis, because their causes often differ from minor injuries.',
+        },
+        {
+          term: 'Just culture',
+          def: 'Learning from honest mistakes, while reckless behaviour still has consequences.',
+        },
+        {
+          term: 'Reporting duty',
+          def: 'Under Arbowet article 9: death, permanent injury or hospital admission must be reported to the Netherlands Labour Authority immediately.',
+        },
+        {
+          term: 'Lost-time injury',
+          def: 'A work injury that keeps someone off work after the day it happened; a lagging measure that counts harm afterwards.',
+        },
       ],
     },
     {
@@ -2002,17 +2090,64 @@ export default {
           why: 'Why did reaching in make sense, and why could a hand get caught at all? Retraining sits at the bottom of the hierarchy of controls.',
         },
       ],
-      teach: [
-        'An incident investigation asks what happened, why it made sense to the people at the time, and what in the system has to change. It does not ask who to blame.\n\nStart fast: care for the people, make the scene safe, keep evidence such as photos, machine settings and logbooks, and talk to those involved, ideally within a day, before memories fade and blend. After a serious accident the Netherlands Labour Authority may investigate too; your own investigation runs alongside.',
-        'Build a timeline: what happened, in what order, with what each person saw and knew at each moment. Then look for contributing factors at several levels: the task, the equipment, the work environment and the organisation, such as staffing, planning, pressure and procedures.\n\nThe 5 whys and the fishbone diagram help here; see Engineering problem solving. Stopping at the first “why” usually ends at a person. Keep asking why that person’s action made sense.',
-        'That question rests on local rationality: people do what makes sense to them, given their goals, knowledge and focus at that moment. Sidney Dekker builds his approach to investigations on it.\n\nThe trap is hindsight bias: once you know the outcome, the warning signs look obvious and the people involved look careless. They didn’t know what you know now. Ask instead: “What did you see, what did you expect, what made this the normal way to work?”',
-        '“Human error” is where an investigation starts, not where it ends. Actions follow the hierarchy of controls: change the design or the equipment first, procedures and training last. “Retrain the operator” and “remind everyone to be careful” are the weakest actions, and the most common.\n\nClose the loop: each action gets an owner and a date, the people involved hear what changed, and someone checks months later whether the change still works.',
-        'Typical failures: the report names a person and a training as the fix, the investigation drags on until nobody remembers, and actions are closed on paper but not on the floor. Experts argue whether a single root cause exists at all; many prefer to name several contributing factors.\n\nA sharp question: “Of the actions from our last ten investigations, how many changed the equipment or the design, and how many were a training or a warning?”',
+      parts: [
+        {
+          id: 'start',
+          title: 'Starting fast',
+          teach: [
+            'An incident investigation asks what happened, why it made sense to the people at the time, and what in the system has to change. It does not ask who to blame.\n\nStart fast: care for the people, make the scene safe, keep evidence such as photos, machine settings and logbooks, and talk to those involved, ideally within a day, before memories fade and blend. After a serious accident the Netherlands Labour Authority may investigate too; your own investigation runs alongside.',
+          ],
+          why: ['Anyone who looks for blame after an incident gets silent people. Recording evidence quickly and talking before memories fade keeps the story close to what really happened.'],
+          simpler: ['Think of a cellar that has flooded. Whoever takes photos at once of the water level, the wet walls and the drain can show later what happened. Wait a week and everything is cleared up and nobody remembers it well.'],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'timeline',
+          title: 'Timeline and factors',
+          teach: [
+            'Build a timeline: what happened, in what order, with what each person saw and knew at each moment. Then look for contributing factors at several levels: the task, the equipment, the work environment and the organisation, such as staffing, planning, pressure and procedures.\n\nThe 5 whys (asking “why?” again and again) and the fishbone diagram, which sorts causes into groups, help here. Stopping at the first “why” usually ends at a person. Keep asking why that person’s action made sense.',
+          ],
+          why: ['A timeline puts events in order next to what people saw and knew at the time. Only then do you see which task, equipment, surroundings and organisation factors played a part, instead of stopping at the person.'],
+          simpler: ['Think of a photo album of a trip. The photos are in the order of the day, with a note on what you saw and thought at the time. Only by paging through the album from the start do you understand why you took a wrong turn that day.'],
+          ask: ['r3'],
+        },
+        {
+          id: 'reason',
+          title: 'Why it made sense',
+          teach: [
+            'That question rests on local rationality: people do what makes sense to them, given their goals, knowledge and focus at that moment. Sidney Dekker builds his approach to investigations on it.\n\nThe trap is hindsight bias: once you know the outcome, the warning signs look obvious and the people involved look careless. They didn’t know what you know now. Ask instead: “What did you see, what did you expect, what made this the normal way to work?”',
+          ],
+          why: ['People act on what seems logical to them at that moment. Anyone who knows the outcome sees the warnings more sharply than those involved did and judges too harshly, so you miss what pushed them that way.'],
+          simpler: ['Think of a thriller whose ending you already know. All the clues suddenly look obvious and the characters seem to make foolish choices. But those characters did not know the ending, so their choices simply looked logical at the time.'],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'actions',
+          title: 'Actions and what goes wrong',
+          teach: [
+            '“Human error” is where an investigation starts, not where it ends. Actions follow the hierarchy of controls: change the design or the equipment first, procedures and training last. “Retrain the operator” and “remind everyone to be careful” are the weakest actions, and the most common.\n\nClose the loop: each action gets an owner and a date, the people involved hear what changed, and someone checks months later whether the change still works.',
+            'Typical failures: the report names a person and a training as the fix, the investigation drags on until nobody remembers, and actions are closed on paper but not on the floor. Experts argue whether a single root cause exists at all; many prefer to name several contributing factors.\n\nA sharp question: “Of the actions from our last ten investigations, how many changed the equipment or the design, and how many were a training or a warning?”',
+          ],
+          why: [
+            'An action that changes the equipment or the design works even when someone is tired or in a hurry. Training and warnings need attention again and again, and are the first to drop away under pressure.',
+            'A report that ends at a person changes nothing about the place where the next person stands. An action closed only on paper leaves the situation on the floor the same.',
+          ],
+          simpler: [
+            'Think of a table with a sharp corner in the hallway. A sign saying “watch out” helps for a while, but people forget it when they are in a hurry. Corner guards on the table work even when nobody is thinking about it.',
+            'Think of a club that writes down action points after the members’ meeting. If nobody asks next time what came of them, everything sits neatly in the minutes and nothing changes in the clubhouse.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'example',
+          title: 'Changing the blade',
+          example: {
+            kind: 'worked',
+            text: 'At a parts manufacturer a technician cuts his hand on a blade while changing it on a slitting machine, which cuts wide coils into strips. First draft of the report: “Did not wear cut-resistant gloves. Action: retrain.”\n\nThe investigator builds a timeline with him. It was the third changeover that shift; the gloves in the cabinet were the wrong size; changing the blade needs two hands and a hook, and the hook had been missing for weeks; the night shift does it the same way.\n\nContributing factors: a missing tool, wrong gloves, time pressure from three changeovers. Actions: a holder that keeps the blade covered while changing, the hook on a shadow board, gloves in all sizes, a look at why there are three changeovers. Retraining drops off the list.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'At a parts manufacturer a technician cuts his hand on a blade while changing it on a slitting machine, which cuts wide coils into strips. First draft of the report: “Did not wear cut-resistant gloves. Action: retrain.”\n\nThe investigator builds a timeline with him. It was the third changeover that shift; the gloves in the cabinet were the wrong size; changing the blade needs two hands and a hook, and the hook had been missing for weeks; the night shift does it the same way.\n\nContributing factors: a missing tool, wrong gloves, time pressure from three changeovers. Actions: a holder that keeps the blade covered while changing, the hook on a shadow board, gloves in all sizes, a look at why there are three changeovers. Retraining drops off the list.',
-      },
       said: 'What safety engineers say: “Don’t ask why he did something stupid. Ask why it made sense to him at that moment.”',
       recall: [
         {
@@ -2039,24 +2174,68 @@ export default {
           answer: 'It shows what people saw and knew, in order',
           why: 'Causes only make sense against what people knew at each moment, not against what you know now.',
         },
+        {
+          q: 'After a serious accident the plant wants to clear the spot quickly so production can continue. What must be on record before the spot is released?',
+          options: ['The people involved have already signed the draft report', 'The insurer has assessed the size of the damage', 'The Labour Authority has taken over the investigation', 'Photos, machine settings and logbooks have been recorded'],
+          answer: 'Photos, machine settings and logbooks have been recorded',
+          why: 'Evidence disappears once the spot is cleared and memories fade. The plant’s investigation runs alongside the inspectorate’s, so you do not hand it over.',
+        },
+        {
+          q: 'A driver drove too fast in the warehouse and hit a rack. The draft says “drove too fast”. Which question moves the investigation forward?',
+          options: ['How often has this driver been spoken to before about the way of driving?', 'Why was fast driving the normal way here to keep to the schedule?', 'Which punishment fits the damage done to the rack?', 'Who put the speed rule into the house rules?'],
+          answer: 'Why was fast driving the normal way here to keep to the schedule?',
+          why: 'The investigation looks for why the action made sense at the time. That points to planning and pressure in the system, not to punishment or an earlier warning.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the first steps after a serious incident in the right order.',
+          kind: 'order',
+          items: ['Care for the people', 'Make the scene safe', 'Keep the evidence', 'Talk to those involved'],
+          why: 'First the people and the scene, then record the evidence and talk to those who were there, ideally within a day.',
+        },
+        {
+          q: 'Which points belong to closing an investigation?',
+          kind: 'all',
+          options: [
+            'A poster that reminds people to be careful counts as a strong action',
+            'An action gets an owner and a date',
+            'The report names the person who did the action as the cause',
+            'The people involved hear what has changed',
+            'Months later somebody checks whether the change still works',
+          ],
+          answers: ['An action gets an owner and a date', 'The people involved hear what has changed', 'Months later somebody checks whether the change still works'],
+          why: 'The loop is closed with an owner and a date, feedback to those involved and a check later. Posters and a person as the cause are the weakest outcomes.',
+        },
       ],
       situation: {
         scene: 'At a grid operator a cable jointer touched a cable he believed was dead. It was live: he had tested the wrong cable, because the switching programme listed the wrong cable number. His gloves saved him. The manager wants a short report “so we can move on”: wrong cable, retrain.',
         ask: 'What do you advise?',
         model: 'I’d say this was a near miss that could have killed someone, so it deserves a proper investigation, not a one-liner. The questions are how a wrong number got into the switching programme and past the checks, and why the cable on site couldn’t be identified for certain. I’d ask the IV, the jointer and the planner to build the timeline together, and look for fixes in the system, such as cable labelling and a second check of the programme.',
-        rubric: [
-          'Treats it as a serious near miss, not a closed case',
-          'Asks how the error got past the system’s checks',
-          'Proposes a joint timeline and fixes in the system',
-        ],
+        rubric: ['Treats it as a serious near miss, not a closed case', 'Asks how the error got past the system’s checks', 'Proposes a joint timeline and fixes in the system'],
       },
       sayIt: 'Explain to a supervisor in 60 seconds why “human error” is where an investigation starts, not where it ends.',
       terms: [
-        { term: 'Incident investigation', def: 'The structured search for what happened, why it made sense at the time and what in the system must change.' },
-        { term: 'Timeline', def: 'The order of events, moment by moment, with what each person saw and knew.' },
-        { term: 'Contributing factor', def: 'A condition in the task, equipment, environment or organisation that helped the incident happen.' },
-        { term: 'Local rationality', def: 'People do what makes sense to them, given their goals, knowledge and focus at the time.' },
-        { term: 'Hindsight bias', def: 'Seeing warning signs as obvious once you know the outcome.' },
+        {
+          term: 'Incident investigation',
+          def: 'The structured search for what happened, why it made sense at the time and what in the system must change.',
+        },
+        {
+          term: 'Timeline',
+          def: 'The order of events, moment by moment, with what each person saw and knew.',
+        },
+        {
+          term: 'Contributing factor',
+          def: 'A condition in the task, equipment, environment or organisation that helped the incident happen.',
+        },
+        {
+          term: 'Local rationality',
+          def: 'People do what makes sense to them, given their goals, knowledge and focus at the time.',
+        },
+        {
+          term: 'Hindsight bias',
+          def: 'Seeing warning signs as obvious once you know the outcome.',
+        },
       ],
     },
     {
@@ -2071,19 +2250,66 @@ export default {
           why: 'The number improves while the risks stay. The plant loses its early warnings.',
         },
       ],
-      teach: [
-        'The most quoted safety figure is LTIF, the lost-time injury frequency: lost-time injuries per million hours worked. LTIF = lost-time injuries × 1,000,000 ÷ hours worked. US firms often use TRIR, the total recordable incident rate: recordable injuries, those needing more than first aid, with or without time off, × 200,000 ÷ hours worked; 200,000 hours is about 100 full-time people for a year.\n\nBoth are lagging indicators: they measure the result after the fact.',
-        'At plant level these rates are shaky. A site of 250 people works roughly 400,000 hours a year; one injury more or less moves its LTIF by 2.5. Small numbers jump around, so a record year can be luck.\n\nAnd they mostly count minor injuries. As the lesson on near misses showed, a low LTIF says little about the risk of serious injuries and fatalities, the SIF. Texas City had good figures.',
-        'A leading indicator moves before the result and points to what to do. In safety: near misses reported, LMRAs after which work was stopped, safety walks done and what they found, investigation actions closed on time, degraded barriers fixed within a week, interlocks tested.\n\nGood ones are tied to the serious risks and measure quality, not just counts: “interlocks tested and working” beats “toolbox talks held”.',
-        'Campbell’s law, from Performance management, bites hard in safety. Tie a bonus to LTIF and people hide injuries or send the injured back on light work. In a 2012 memo OSHA, the US workplace safety regulator, warned that incentives whose loss would stop a reasonable worker from reporting an injury can be unlawful discrimination under US law.\n\nLeading indicators get gamed too: a near-miss target brings trivial reports, a walk target brings walks without talks. Reward the learning, not the number.',
-        'What you see: an LTIF chart at the entrance, a safety cross on the team board (a calendar shaped like a cross, each day green or red), and in better plants a short set of leading indicators reviewed weekly. Experts argue whether to drop LTIF at site level; many keep it for comparison but stop setting targets on it.\n\nA sharp question: “Which of our safety indicators would warn us before someone gets seriously hurt?”',
+      parts: [
+        {
+          id: 'lagging',
+          title: 'Lagging figures',
+          teach: [
+            'The most quoted safety figure is LTIF, the lost-time injury frequency: lost-time injuries per million hours worked. LTIF = lost-time injuries × 1,000,000 ÷ hours worked. US firms often use TRIR, the total recordable incident rate: recordable injuries, those needing more than first aid, with or without time off, × 200,000 ÷ hours worked; 200,000 hours is about 100 full-time people for a year.\n\nBoth are lagging indicators: they measure the result after the fact.',
+          ],
+          why: ['A figure per hour worked makes plants of different sizes comparable. It only counts what has already happened, so it measures the result and not what you can do about it.'],
+          simpler: ['Think of a school report at the end of the year. The marks show how the year went, but you can no longer change anything about it. They do not tell you what to do next month.'],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'shaky',
+          title: 'Why they are shaky',
+          teach: [
+            'At plant level these rates are shaky. A site of 250 people works roughly 400,000 hours a year; one injury more or less moves its LTIF by 2.5. Small numbers jump around, so a record year can be luck.\n\nAnd they mostly count minor injuries. So a low LTIF says little about the risk of serious injuries and fatalities, the SIF. Texas City had good figures.',
+          ],
+          why: ['With few hours and few accidents, the outcome shifts a lot with each accident. So a good year can be luck, and injuries that are minor say little about serious ones.'],
+          simpler: ['Think of the weather on a random day. A rainy day in a dry month says nothing about the climate. With few measurements the average jumps all over the place, and a sunny weekend can be pure luck.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'leading',
+          title: 'Leading indicators',
+          teach: [
+            'A leading indicator moves before the result and points to what to do. In safety: near misses reported, LMRAs after which work was stopped, safety walks done and what they found, investigation actions closed on time, degraded barriers fixed within a week, interlocks tested.\n\nGood ones are tied to the serious risks and measure quality, not just counts: “interlocks tested and working” beats “toolbox talks held”.',
+          ],
+          why: ['A leading indicator measures what you do before anything goes wrong, such as tested safeguards. That shows whether the protection against serious risks works, while it still costs nobody anything.'],
+          simpler: ['Think of your teeth. The number of cavities only shows when it has gone wrong, but whether you brush daily and clean between your teeth can be seen beforehand. You can steer on that before the dentist has to do anything.'],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'gaming',
+          title: 'Campbell’s law at work',
+          teach: [
+            'Campbell’s law bites hard in safety. Tie a bonus to LTIF and people hide injuries or send the injured back on light work. In a 2012 memo OSHA, the US workplace safety regulator, warned that incentives whose loss would stop a reasonable worker from reporting an injury can be unlawful discrimination under US law.\n\nLeading indicators get gamed too: a near-miss target brings trivial reports, a walk target brings walks without talks. Reward the learning, not the number.',
+            'What you see: an LTIF chart at the entrance, a safety cross on the team board (a calendar shaped like a cross, each day green or red), and in better plants a short set of leading indicators reviewed weekly. Experts argue whether to drop LTIF at site level; many keep it for comparison but stop setting targets on it.\n\nA sharp question: “Which of our safety indicators would warn us before someone gets seriously hurt?”',
+          ],
+          why: [
+            'Once a number decides rewards, it is smarter to improve the number than the work. So reports disappear or turn trivial, and the question of what you learn stays unanswered.',
+            'A graph at the entrance mostly shows the past. A short set of leading indicators that comes round weekly gives the crew a chance to adjust before the figure gets worse.',
+          ],
+          simpler: [
+            'Think of a call centre where staff are rewarded for short calls. Soon they put the phone down while the customer still has questions. The figure looks wonderful, but the work has got worse.',
+            'Think of the dashboard of a motor boat. The fuel gauge shows how much is still to come, the logbook of the previous trip only what has been. Anyone who wants to sail ahead mostly looks at the gauges.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'example',
+          title: 'A bonus and falling reports',
+          example: {
+            kind: 'faded',
+            text: 'A plant of 180 people worked 300,000 hours last year and had 3 lost-time injuries. This year, with the same hours, it had 1. Management wants to announce that safety improved by two thirds and pay the safety bonus. Meanwhile near-miss reports fell from 140 to 60.',
+            ask: 'The LTIF falls from about 10 to about 3.3. What would you tell management?',
+            reveal: 'The difference is three accidents against one. With numbers this small the drop can be chance. The fall in near-miss reports is the warning sign: it may mean people stopped reporting, perhaps because of the bonus. I’d hold the announcement, find out why reporting fell, and move any reward away from injury counts towards leading indicators on the serious risks.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A plant of 180 people worked 300,000 hours last year and had 3 lost-time injuries. This year, with the same hours, it had 1. Management wants to announce that safety improved by two thirds and pay the safety bonus. Meanwhile near-miss reports fell from 140 to 60.',
-        ask: 'Calculate both LTIFs, and say what you would tell management.',
-        reveal: 'Last year: 3 × 1,000,000 ÷ 300,000 = 10. This year: 1 × 1,000,000 ÷ 300,000 ≈ 3.3. With numbers this small the drop can be chance. The fall in near-miss reports is the warning sign: it may mean people stopped reporting, perhaps because of the bonus. I’d hold the announcement, find out why reporting fell, and move any reward away from injury counts towards leading indicators on the serious risks.',
-      },
       said: 'What safety managers say: “LTIF tells me how last year went. I want to know what’s about to go wrong.”',
       recall: [
         {
@@ -2095,12 +2321,10 @@ export default {
           why: '2 × 1,000,000 ÷ 500,000 = 4 lost-time injuries per million hours.',
         },
         {
-          q: 'The same plant had 6 recordable injuries in those 500,000 hours. What is its TRIR, in recordable injuries per 200,000 hours worked?',
-          number: 2.4,
-          tolerance: 0.05,
-          unit: 'per 200,000 hours',
-          hint: 'Multiply the recordable injuries by 200,000, then divide by the hours worked.',
-          why: '6 × 200,000 ÷ 500,000 = 2.4 recordable injuries per 200,000 hours.',
+          q: 'How does the TRIR differ from the LTIF in what is counted?',
+          options: ['The TRIR counts near misses instead of injuries', 'The TRIR counts injuries per year, the LTIF per quarter', 'The TRIR also counts recordable injuries without lost time', 'The TRIR counts the hours of the crew who got hurt'],
+          answer: 'The TRIR also counts recordable injuries without lost time',
+          why: 'The TRIR counts recordable injuries that need more than first aid, with or without lost time. The LTIF only counts injuries that cause lost time.',
         },
         {
           q: 'Which is the best leading indicator for the risk of a press crushing someone?',
@@ -2114,24 +2338,71 @@ export default {
           answer: 'Injuries get hidden; the work gets distorted',
           why: 'The more a number decides rewards, the more it is corrupted and the more it bends the work it watches.',
         },
+        {
+          q: 'A site has had a low LTIF for years. What does that say about the risk of fatal accidents there?',
+          options: ['Little, because the LTIF mostly counts minor injuries', 'That risk is small, because the figures are good', 'That risk is as small as at a site with more accidents', 'That risk falls by itself as long as the LTIF keeps falling'],
+          answer: 'Little, because the LTIF mostly counts minor injuries',
+          why: 'Texas City had good figures for personal injuries and still suffered a major explosion. Serious risks need their own indicators.',
+        },
+        {
+          q: 'A department of thirty people had an LTIF of zero for two years. What is the wisest conclusion?',
+          options: [
+            'The department demonstrably works more safely than the rest of the plant',
+            'The department can hand its safety budget to other departments',
+            'With so few hours, zero can be luck; also look at leading indicators',
+            'There is no reason to keep having near misses reported there',
+          ],
+          answer: 'With so few hours, zero can be luck; also look at leading indicators',
+          why: 'Small numbers jump around, so zero says little. Leading indicators show whether the protection really works.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Which of these safety indicators in the plant are leading ones?',
+          kind: 'all',
+          options: ['The LTIF of the department', 'Near misses reported', 'The TRIR of the plant', 'Safeguards tested and in order', 'Investigation actions closed on time'],
+          answers: ['Near misses reported', 'Safeguards tested and in order', 'Investigation actions closed on time'],
+          why: 'Leading indicators move before the result and show what you are doing. LTIF and TRIR count the injury afterwards.',
+        },
+        {
+          q: 'Match each target or bonus to what happens according to the text.',
+          kind: 'match',
+          pairs: [
+            ['A bonus on the LTIF', 'Injuries are hidden or put on light work'],
+            ['A target on near misses', 'Trivial reports'],
+            ['A target on safety walks', 'Walks without talks'],
+          ],
+          why: 'The more a number decides rewards, the more it gets gamed. Leading indicators get distorted too, so reward the learning.',
+        },
       ],
       situation: {
         scene: 'The plant manager of a parts manufacturer asks you to design a safety dashboard for the monthly meeting. His draft has three tiles: LTIF, TRIR and “days without accident”.',
         ask: 'What do you propose?',
         model: 'I’d keep LTIF as one lagging figure, without a target or bonus on it, and drop “days without accident”, which mostly rewards silence. Next to it I’d put three or four leading indicators tied to our serious risks: lockout audits passed, interlocks tested and working, degraded barriers fixed within a week, investigation actions closed on time. Plus one quality check: a sample of near-miss reports and what changed after them.',
-        rubric: [
-          'Keeps a lagging figure but without targets or bonus',
-          'Adds leading indicators tied to the serious risks',
-          'Measures the quality of learning, not just counts',
-        ],
+        rubric: ['Keeps a lagging figure but without targets or bonus', 'Adds leading indicators tied to the serious risks', 'Measures the quality of learning, not just counts'],
       },
       sayIt: 'Explain to a plant manager in 60 seconds why a low LTIF does not prove the plant is safe.',
       terms: [
-        { term: 'LTIF', def: 'Lost-time injury frequency: lost-time injuries × 1,000,000 ÷ hours worked.' },
-        { term: 'TRIR', def: 'Total recordable incident rate: recordable injuries × 200,000 ÷ hours worked; the common US measure.' },
-        { term: 'Lagging indicator', def: 'Measures the result after the fact, like on-time delivery last month.' },
-        { term: 'Leading indicator', def: 'Moves before the result and points to what to do, like materials ready before the start.' },
-        { term: 'Campbell’s law', def: 'The more a number is used for important decisions, the more it is corrupted and the more it distorts the work it monitors (Campbell, 1979).' },
+        {
+          term: 'LTIF',
+          def: 'Lost-time injury frequency: lost-time injuries × 1,000,000 ÷ hours worked.',
+        },
+        {
+          term: 'TRIR',
+          def: 'Total recordable incident rate: recordable injuries × 200,000 ÷ hours worked; the common US measure.',
+        },
+        {
+          term: 'Lagging indicator',
+          def: 'Measures the result after the fact, like on-time delivery last month.',
+        },
+        {
+          term: 'Leading indicator',
+          def: 'Moves before the result and points to what to do, like materials ready before the start.',
+        },
+        {
+          term: 'Campbell’s law',
+          def: 'The more a number is used for important decisions, the more it is corrupted and the more it distorts the work it monitors (Campbell, 1979).',
+        },
       ],
     },
     {
@@ -2146,19 +2417,66 @@ export default {
           why: 'Safety-II looks at everyday work and how people adapt to make it succeed, alongside learning from failures.',
         },
       ],
-      teach: [
-        'Traditional safety, which Erik Hollnagel calls Safety-I, defines safety as few things going wrong: count the accidents, find the causes, add barriers and rules. In Safety-I and Safety-II (2014) he adds Safety-II: safety as the ability to succeed under varying conditions, so that as many things as possible go right.\n\nSafety-II studies normal work: how people adapt every day to missing parts, time pressure and odd faults, and mostly succeed. It adds to Safety-I; it does not replace it.',
-        'The gap between work-as-imagined, how planners, managers and procedures think the work goes, and work-as-done, how it is really done, is normal. A procedure nobody can follow on a night shift is not a discipline problem; it is a design problem.\n\nLearning teams ask crews how a job really goes, before anything goes wrong. For a Lean consultant this is familiar ground: it is the gemba, applied to safety.',
-        'Patrick Hudson’s safety culture ladder, used in Shell’s Hearts and Minds programme, has five rungs: pathological (who cares, as long as we’re not caught), reactive (safety matters after an accident), calculative (systems, audits and lots of numbers), proactive (working on problems before they happen) and generative (safety is how we work).\n\nIt is a good conversation tool; the Dutch Safety Culture Ladder certification, now run by NEN, uses similar rungs. Experts warn it is not a validated measurement: one department can be calculative and the next reactive.',
-        'Sidney Dekker contrasts retributive and restorative just culture. Retributive asks: which rule was broken, by whom, and what is the consequence? Restorative asks: who was hurt, what do they need, and whose job is it to meet that need? The people who made the mistake are often among the hurt.\n\nNone of this works without psychological safety, the shared belief that people can admit mistakes and disagree without being punished. Leading people covers how to build it.',
-        'ISO 45001 asks top management to lead on safety and to consult and involve workers, which fits all of this; a certificate alone creates no culture. Typical failures: a culture survey every two years with no follow-up, Safety-II used as an excuse to drop barriers, and leaders who say “stop the work” but praise the crew that didn’t.\n\nExperts argue how new Safety-II really is. A sharp question: “What did we learn this month from work that went right?”',
+      parts: [
+        {
+          id: 'safety2',
+          title: 'Safety-I and Safety-II',
+          teach: [
+            'Traditional safety, which Erik Hollnagel calls Safety-I, defines safety as few things going wrong: count the accidents, find the causes, add barriers and rules. In Safety-I and Safety-II (2014) he adds Safety-II: safety as the ability to succeed under varying conditions, so that as many things as possible go right.\n\nSafety-II studies normal work: how people adapt every day to missing parts, time pressure and odd faults, and mostly succeed. It adds to Safety-I; it does not replace it.',
+          ],
+          why: ['Learning only from what goes wrong leaves out the many times the work did succeed. If you also look at how people adjust and succeed day by day, you learn what keeps things safe.'],
+          simpler: ['Think of a football match. You can count the goals against, but you can also study how the defence usually stops attacks. The ways of looking complete each other, and you do not sack the keeper because the defence plays well.'],
+          ask: ['r3'],
+        },
+        {
+          id: 'gap',
+          title: 'Work as it really goes',
+          teach: [
+            'The gap between work-as-imagined, how planners, managers and procedures think the work goes, and work-as-done, how it is really done, is normal. A procedure nobody can follow on a night shift is not a discipline problem; it is a design problem.\n\nLearning teams ask crews how a job really goes, before anything goes wrong. For a Lean consultant this is familiar ground: it is the gemba, applied to safety.',
+          ],
+          why: ['A procedure describes work as it was imagined, while practice varies with tools, time and disturbances. The gap is therefore normal and often points to a design problem you can solve with the crew.'],
+          simpler: ['Think of a lawn with neat tiles along the edge. Yet a bare path has been trodden straight across the grass. That path is not the walkers’ mistake but a sign that the design does not fit how people walk.'],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'ladder',
+          title: 'The culture ladder',
+          teach: [
+            'Patrick Hudson’s safety culture ladder, which grew out of the oil and gas industry, has five rungs: pathological (who cares, as long as we’re not caught), reactive (safety matters after an accident), calculative (systems, audits and lots of numbers), proactive (working on problems before they happen) and generative (safety is how we work).\n\nIt is a good conversation tool; the Dutch Safety Culture Ladder certification uses similar rungs. Experts warn it is not a validated measurement: one department can be calculative and the next reactive.',
+          ],
+          why: ['A ladder with rungs makes the talk about culture concrete: where are we, and what is the next rung? It is not a measurement, because departments can stand on different rungs.'],
+          simpler: ['Think of learning a foreign language. You start with no words, then you react to what happens to you, later you explain it with rules, and in the end you think in it. That ladder is handy to talk about, but not a precise test.'],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'repair',
+          title: 'Repair, trust and leaders',
+          teach: [
+            'Sidney Dekker contrasts retributive and restorative just culture. Retributive asks: which rule was broken, by whom, and what is the consequence? Restorative asks: who was hurt, what do they need, and whose job is it to meet that need? The people who made the mistake are often among the hurt.\n\nNone of this works without psychological safety, the shared belief that people can admit mistakes and disagree without being punished. You build it by thanking people for bad news instead of punishing it.',
+            'ISO 45001 asks top management to lead on safety and to consult and involve workers, which fits all of this; a certificate alone creates no culture. Typical failures: a culture survey every two years with no follow-up, Safety-II used as an excuse to drop barriers, and leaders who say “stop the work” but praise the crew that didn’t.\n\nExperts argue how new Safety-II really is. A sharp question: “What did we learn this month from work that went right?”',
+          ],
+          why: [
+            'Asking who was hurt and what they need keeps those involved in the conversation. Without the feeling that you may say it, people do not report mistakes and you do not see the problems.',
+            'A certificate shows that a system exists, but not how people choose under pressure. Leaders who say one thing and reward the opposite teach the floor what really counts.',
+          ],
+          simpler: [
+            'Think of a broken window in the clubhouse. You can ask who kicked the ball, but you can also ask who is now left in the cold and what is needed to repair the window. That question keeps the kicker in the conversation.',
+            'Think of a hotel with many stars on the front. The stars say that facilities exist, not whether breakfast was good this morning. If you only look at the sign, you miss what the guests really experience.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'example',
+          title: 'Fourteen steps, eleven done',
+          example: {
+            kind: 'faded',
+            text: 'At a grid operator the procedure for replacing a fuse in a distribution substation has 14 steps. Crews tell a learning team they do 11: three steps need a tool that only one van carries, so they skip them and compensate with extra care. Nobody has been hurt in years. Management’s first reaction: a campaign on following procedures.',
+            ask: 'Which approach would you suggest instead, and what would a restorative response to the gap look like?',
+            reveal: 'Treat the gap as information about work-as-done: find out which three steps are skipped, which risk each one controls, and what would make them doable, such as the tool in every van or a redesigned step. Rewrite the procedure with the crews, so the written version matches what can safely be done. No blame for the crews who told you; thank them, because they made the gap visible. A campaign alone would push the gap out of sight.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'At a grid operator the procedure for replacing a fuse in a distribution substation has 14 steps. Crews tell a learning team they do 11: three steps need a tool that only one van carries, so they skip them and compensate with extra care. Nobody has been hurt in years. Management’s first reaction: a campaign on following procedures.',
-        ask: 'Which approach would you suggest instead, and what would a restorative response to the gap look like?',
-        reveal: 'Treat the gap as information about work-as-done: find out which three steps are skipped, which risk each one controls, and what would make them doable, such as the tool in every van or a redesigned step. Rewrite the procedure with the crews, so the written version matches what can safely be done. No blame for the crews who told you; thank them, because they made the gap visible. A campaign alone would push the gap out of sight.',
-      },
       said: 'What safety leaders say: “Tell me how the job really goes. I’d rather know the gap than pretend it isn’t there.”',
       recall: [
         {
@@ -2185,24 +2503,61 @@ export default {
           answer: 'Safety-II adds to Safety-I; barriers stay',
           why: 'Hollnagel presents the two as complementary. Learning from what goes right is no reason to remove protection.',
         },
+        {
+          q: 'A plant is ISO 45001 certified, but the management keeps praising the crew who carried on after management had said: stop the work. What does that say?',
+          options: ['The culture is in order, because the certificate exists', 'A certificate alone does not make a culture; practice counts', 'The crews took the call too literally', 'The certificate should be reviewed more often by an auditor'],
+          answer: 'A certificate alone does not make a culture; practice counts',
+          why: 'Leaders who ask for stopping but praise carrying on teach the crew what really counts. The system on paper does not change that.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Which statements about the gap between procedure and practice are right?',
+          kind: 'all',
+          options: ['The gap shows which people work carelessly', 'The gap is normal', 'A procedure nobody can follow on the night shift is a design problem', 'A campaign to follow the procedure closes the gap', 'Learning teams ask crews how a job really goes, before anything goes wrong'],
+          answers: ['The gap is normal', 'A procedure nobody can follow on the night shift is a design problem', 'Learning teams ask crews how a job really goes, before anything goes wrong'],
+          why: 'Work-as-done normally differs from work-as-imagined. Such a gap is a design problem and a source to learn from, not a reason for punishment or a campaign.',
+        },
+        {
+          q: 'Match each rung of Hudson’s ladder to what goes with it.',
+          kind: 'match',
+          pairs: [
+            ['Pathological', 'Who cares, as long as we are not caught'],
+            ['Reactive', 'Safety matters after an accident'],
+            ['Calculative', 'Systems, audits and lots of numbers'],
+            ['Proactive', 'Working on problems before they happen'],
+          ],
+          why: 'Each rung has its own attitude: from caring little, through reacting and measuring, to looking ahead. Generative, where safety is how we work, comes above these.',
+        },
       ],
       situation: {
         scene: 'You run a Lean programme at a parts manufacturer. On a gemba walk an operator quietly tells you that the official lockout sheet for his machine misses an air tank, and that everyone bleeds it “their own way”. He asks you not to mention his name: last year a colleague got a warning after reporting a problem.',
         ask: 'What do you do?',
         model: 'I’d thank him and keep his name out of it. The missing air tank is a serious gap, so I’d raise it today with the maintenance lead as something I saw on my walk, and ask for the sheet to be checked and fixed before the next lockout. Separately, the fear he describes is the bigger finding: I’d tell the plant manager, without names, that people don’t feel safe to report, and suggest how leaders respond to bad news as a first fix.',
-        rubric: [
-          'Protects the reporter and still gets the hazard fixed fast',
-          'Treats the fear of reporting as a finding in itself',
-          'Takes it to leadership with a concrete first step',
-        ],
+        rubric: ['Protects the reporter and still gets the hazard fixed fast', 'Treats the fear of reporting as a finding in itself', 'Takes it to leadership with a concrete first step'],
       },
       sayIt: 'Explain to a management team in 60 seconds what Safety-II adds to traditional safety, without dropping any barriers.',
       terms: [
-        { term: 'Safety-II', def: 'Hollnagel’s view of safety as the ability to succeed under varying conditions, studying why normal work goes right; it adds to Safety-I.' },
-        { term: 'Work-as-done', def: 'How the work is really done, as opposed to work-as-imagined in plans and procedures.' },
-        { term: 'Safety culture ladder', def: 'Hudson’s five rungs: pathological, reactive, calculative, proactive, generative; a conversation tool, not a precise measurement.' },
-        { term: 'Restorative just culture', def: 'Dekker’s version of just culture that asks who was hurt, what they need and whose job it is to meet that need.' },
-        { term: 'Psychological safety', def: 'The shared belief that people can admit mistakes and disagree without being punished for it (Edmondson).' },
+        {
+          term: 'Safety-II',
+          def: 'Hollnagel’s view of safety as the ability to succeed under varying conditions, studying why normal work goes right; it adds to Safety-I.',
+        },
+        {
+          term: 'Work-as-done',
+          def: 'How the work is really done, as opposed to work-as-imagined in plans and procedures.',
+        },
+        {
+          term: 'Safety culture ladder',
+          def: 'Hudson’s five rungs: pathological, reactive, calculative, proactive, generative; a conversation tool, not a precise measurement.',
+        },
+        {
+          term: 'Restorative just culture',
+          def: 'Dekker’s version of just culture that asks who was hurt, what they need and whose job it is to meet that need.',
+        },
+        {
+          term: 'Psychological safety',
+          def: 'The shared belief that people can admit mistakes and disagree without being punished for it (Edmondson).',
+        },
       ],
     },
   ],

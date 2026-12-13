@@ -3709,6 +3709,34 @@
       "substantial",
       "assembly",
       "example"
+    ],
+    "eng.safety.incidents": [
+      "nearmiss",
+      "sif",
+      "blame",
+      "duty",
+      "example"
+    ],
+    "eng.safety.investigate": [
+      "start",
+      "timeline",
+      "reason",
+      "actions",
+      "example"
+    ],
+    "eng.safety.indicators": [
+      "lagging",
+      "shaky",
+      "leading",
+      "gaming",
+      "example"
+    ],
+    "eng.safety.culture": [
+      "safety2",
+      "gap",
+      "ladder",
+      "repair",
+      "example"
     ]
   }
 }

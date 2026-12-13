@@ -1821,7 +1821,7 @@ export default {
           ],
           simpler: [
             'Denk aan losse legoblokken die je aan elkaar klikt tot een brug. Elk blok is stevig, maar of de brug draagt, hangt af van hoe ze samen zijn gebouwd. Wie de brug bouwt, moet de brug beoordelen.',
-            'Denk aan een garantiebewijs voor een nieuwe wasmachine. Het geldt voor het apparaat, niet voor de verkeerde slang die later is aangesloten. Een CE-verklaring van een leverancier dekt zo alleen wat die leverancier zelf maakte.',
+            'Denk aan een garantiebewijs voor een nieuwe stofzuiger. Het geldt voor het apparaat, niet voor de verkeerde slang die later is aangesloten. Een CE-verklaring van een leverancier dekt zo alleen wat die leverancier zelf maakte.',
           ],
           ask: ['r4'],
         },
@@ -1949,17 +1949,64 @@ export default {
           why: 'Snijwonden en verstuikingen komen uit andere situaties dan vallen, beknelling of explosies. Naar de ernstige moet je apart kijken.',
         },
       ],
-      teach: [
-        'Een bijna-ongeval is een gebeurtenis die schade had kunnen doen maar dat niet deed: een pallet die valt waar toevallig niemand stond. Bijna-ongevallen melden levert je gratis lessen op.\n\nDe piramide van Heinrich (1931): op elk ernstig letsel 29 lichte en 300 voorvallen zonder letsel. Bird publiceerde later 1 : 10 : 30 : 600: één ernstig letsel, 10 lichte, 30 met alleen materiële schade, 600 bijna-ongevallen.',
-        'De grenzen: de verhoudingen verschillen enorm, en ernstige en dodelijke ongevallen hebben vaak andere oorzaken dan snijwonden en verstuikingen. Veiligheidsmensen noemen die SIF: serious injuries and fatalities, ernstig letsel en dodelijke ongevallen.\n\nDe BP-raffinaderij in Texas City, waar in 2005 15 mensen omkwamen bij een explosie, had goede cijfers voor persoonlijk letsel. Kijk dus apart naar wat ernstige schade kan doen: vrijkomende energie, werken op hoogte, voertuigen, falende scheidingen.',
-        'Leren zonder schuld. Bij de meeste incidenten zijn gewone mensen betrokken in een systeem dat de fout makkelijk maakte: slecht ontwerp, tijdsdruk, onduidelijke procedures.\n\nEen just culture (James Reason, Sidney Dekker) maakt onderscheid tussen eerlijke fouten, waar je van leert, en roekeloos gedrag, dat gevolgen heeft. Straf je mensen voor melden, dan stoppen de meldingen, en blijven de risico’s.',
-        'De wet kent een meldplicht: de werkgever moet een arbeidsongeval met dodelijke afloop, blijvend letsel of een ziekenhuisopname direct melden bij de Nederlandse Arbeidsinspectie (Arbowet, artikel 9).\n\nDaarnaast houdt hij een lijst bij van die ongevallen en van ongevallen die tot meer dan drie werkdagen verzuim leidden. Binnen het bedrijf: zorg voor de mensen, stel de plek veilig, onderzoek het samen met de betrokkenen, pas het systeem aan, en deel wat je hebt geleerd.',
-        'Het klassieke veiligheidscijfer is het verzuimongeval (lost-time injury): letsel waardoor iemand na de dag van het ongeval niet kan werken. Het telt schade achteraf, en je kunt het mooier maken door gewonde mensen licht werk te geven.\n\nDeskundigen pleiten ervoor ook te tellen wat schade voorkomt: gemelde bijna-ongevallen, afgeronde acties, aangepakte ernstige risico’s.\n\nEen scherpe vraag: “Welke van onze incidenten vorig jaar hadden iemand het leven kunnen kosten, en wat hebben we na elk ervan veranderd?”',
+      parts: [
+        {
+          id: 'nearmiss',
+          title: 'Wat een bijna-ongeval is',
+          teach: [
+            'Een bijna-ongeval is een gebeurtenis die schade had kunnen doen maar dat niet deed: een pallet die valt waar toevallig niemand stond. Bijna-ongevallen melden levert je gratis lessen op.\n\nDe piramide van Heinrich (1931): op elk ernstig letsel 29 lichte en 300 voorvallen zonder letsel. Bird publiceerde later 1 : 10 : 30 : 600: één ernstig letsel, 10 lichte, 30 met alleen materiële schade, 600 bijna-ongevallen.',
+          ],
+          why: ['Een bijna-ongeval heeft dezelfde oorzaken als een ongeval, maar kost niemand iets. Wie het meldt, krijgt de les zonder de schade.'],
+          simpler: ['Denk aan een dakpan die tijdens een storm van het dak waait en naast de stoep valt. Niemand raakt gewond, maar nu weet je dat de pannen los zitten. Je krijgt de les gratis, voordat de volgende pan wel iemand treft.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'sif',
+          title: 'Ernstig letsel en de grenzen',
+          teach: [
+            'De grenzen: de verhoudingen verschillen enorm, en ernstige en dodelijke ongevallen hebben vaak andere oorzaken dan snijwonden en verstuikingen. Veiligheidsmensen noemen die SIF: serious injuries and fatalities, ernstig letsel en dodelijke ongevallen.\n\nDe BP-raffinaderij in Texas City, waar in 2005 15 mensen omkwamen bij een explosie, had goede cijfers voor persoonlijk letsel. Kijk dus apart naar wat ernstige schade kan doen: vrijkomende energie, werken op hoogte, voertuigen, falende scheidingen.',
+          ],
+          why: ['Licht letsel en ernstig letsel komen uit verschillende situaties, zoals snijden tegenover vallen of een explosie. Daarom zegt een laag aantal sneden niets over het risico op doden, en moet je daar apart naar kijken.'],
+          simpler: ['Denk aan een huis waar zelden een glas sneuvelt. Dat zegt niets over de gasleiding in de kelder, want een lekkende leiding heeft andere oorzaken dan een glas dat uit je hand glipt. Zo’n leiding moet je apart laten keuren.'],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'blame',
+          title: 'Leren zonder schuld',
+          teach: [
+            'Leren zonder schuld. Bij de meeste incidenten zijn gewone mensen betrokken in een systeem dat de fout makkelijk maakte: slecht ontwerp, tijdsdruk, onduidelijke procedures.\n\nEen just culture (James Reason, Sidney Dekker) maakt onderscheid tussen eerlijke fouten, waar je van leert, en roekeloos gedrag, dat gevolgen heeft. Straf je mensen voor melden, dan stoppen de meldingen, en blijven de risico’s.',
+          ],
+          why: ['Mensen die voor melden worden gestraft, houden hun mond. Dan verdwijnen de signalen waarmee je het systeem had kunnen verbeteren, terwijl de risico’s blijven.'],
+          simpler: ['Denk aan een kind dat melk morst. Wordt het uitgescholden, dan veegt het de volgende plas stiekem onder de kast. Zegt de ouder bedankt en pakt een doek, dan meldt het kind de volgende plas meteen. Melk met opzet door de kamer gooien krijgt wel een gevolg.'],
+          ask: ['r3'],
+        },
+        {
+          id: 'duty',
+          title: 'Meldplicht en verzuimcijfers',
+          teach: [
+            'De wet kent een meldplicht: de werkgever moet een arbeidsongeval met dodelijke afloop, blijvend letsel of een ziekenhuisopname direct melden bij de Nederlandse Arbeidsinspectie (Arbowet, artikel 9).\n\nDaarnaast houdt hij een lijst bij van die ongevallen en van ongevallen die tot meer dan drie werkdagen verzuim leidden. Binnen het bedrijf: zorg voor de mensen, stel de plek veilig, onderzoek het samen met de betrokkenen, pas het systeem aan, en deel wat je hebt geleerd.',
+            'Het klassieke veiligheidscijfer is het verzuimongeval (lost-time injury): letsel waardoor iemand na de dag van het ongeval niet kan werken. Het telt schade achteraf, en je kunt het mooier maken door gewonde mensen licht werk te geven.\n\nDeskundigen pleiten ervoor ook te tellen wat schade voorkomt: gemelde bijna-ongevallen, afgeronde acties, aangepakte ernstige risico’s.\n\nEen scherpe vraag: “Welke van onze incidenten vorig jaar hadden iemand het leven kunnen kosten, en wat hebben we na elk ervan veranderd?”',
+          ],
+          why: [
+            'De wet wil dat zware ongevallen direct bij de toezichthouder komen, zodat er snel onderzocht kan worden. Een lijst bij het bedrijf zelf houdt ook de lichtere ongevallen zichtbaar.',
+            'Een cijfer dat alleen letsel achteraf telt, kan mooier worden door gewonden licht werk te geven. Tel je ook wat schade voorkomt, dan zie je het werk dat bescherming oplevert.',
+          ],
+          simpler: [
+            'Denk aan het logboek van een schip. Elke bijzonderheid komt erin, en bij een ernstige ramp wordt de kustwacht meteen gebeld. De lichtere voorvallen blijven in het eigen boek staan, zodat de reder later kan terugzien wat er gebeurde.',
+            'Denk aan een rijschool die alleen telt hoeveel leerlingen zakken. Dat meet de schade achteraf. De uren oefenen en de lessen over voorrang, die zakken juist voorkomen, staan nergens in het overzicht.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'example',
+          title: 'Heftruck bij de hoek',
+          example: {
+            kind: 'worked',
+            text: 'Bij een onderdelenfabrikant raakt een achteruitrijdende heftruck bijna een planner op de hoek van een magazijnpad. Zij meldt het. De veiligheidskundige vraagt niet “wie lette er niet op?”, maar loopt met haar en de chauffeur naar de plek.\n\nZe zien een blinde hoek; de stellingen zijn vorige maand verplaatst; en het gemarkeerde looppad gaat met een grote omweg, dus mensen nemen de kortste route. De oplossingen: een fysieke afscheiding, een gemarkeerde oversteek op de hoek, een spiegel, en het looppad langs de kortste route. De planner hoort wat er veranderd is, en de week erna komen er nog twee meldingen van bijna-ongevallen binnen.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een onderdelenfabrikant raakt een achteruitrijdende heftruck bijna een planner op de hoek van een magazijnpad. Zij meldt het. De veiligheidskundige vraagt niet “wie lette er niet op?”, maar loopt met haar en de chauffeur naar de plek.\n\nZe zien een blinde hoek; de stellingen zijn vorige maand verplaatst; en het gemarkeerde looppad gaat met een grote omweg, dus mensen nemen de kortste route. De oplossingen: een fysieke afscheiding, een gemarkeerde oversteek op de hoek, een spiegel, en het looppad langs de kortste route. De planner hoort wat er veranderd is, en de week erna komen er nog twee meldingen van bijna-ongevallen binnen.',
-      },
       said: 'Wat engineers zeggen: “Goed dat je het meldt. Laten we gaan kijken waar het gebeurde.”',
       recall: [
         {
@@ -1986,25 +2033,64 @@ export default {
           answer: 'Leren van fouten, optreden tegen roekeloosheid',
           why: 'Mensen blijven melden als eerlijke fouten niet worden gestraft, terwijl roekeloos gedrag wel wordt aangepakt.',
         },
+        {
+          q: 'Een monteur meldt dat vorige week een gasfles bijna van een karretje viel, op een plek waar niemand stond. De ploeg wil de melding afdoen omdat er niets gebeurde. Wat is de beste reactie?',
+          options: ['De melding noteren en afwachten of dit nog een keer gebeurt', 'De monteur aanspreken op waarom de fles niet beter was vastgezet', 'Samen naar het karretje lopen en kijken waarom de fles kon vallen', 'Een bericht over voorzichtig werken met gasflessen rondsturen'],
+          answer: 'Samen naar het karretje lopen en kijken waarom de fles kon vallen',
+          why: 'Een bijna-ongeval is een gratis les. Samen naar de plek kijken laat zien wat in het systeem de val mogelijk maakte, zonder schuldvraag.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat erbij hoort.',
+          kind: 'match',
+          pairs: [
+            ['Bijna-ongeval', 'Pallet valt waar niemand stond'],
+            ['Piramide van Heinrich', 'Vaste verhouding uit 1931, geen natuurwet'],
+            ['SIF', 'Ernstig letsel en dodelijke ongevallen'],
+            ['Texas City', 'Goede letselcijfers vóór een zware explosie'],
+          ],
+          why: 'Elk begrip volgt uit de tekst: een bijna-ongeval is een gratis les, de piramide is een verhouding, SIF vraagt eigen aandacht, en Texas City liet zien dat goede letselcijfers niet genoeg zeggen.',
+        },
+        {
+          q: 'Zet de stappen na een incident binnen het bedrijf in de juiste volgorde.',
+          kind: 'order',
+          items: ['Zorg voor de mensen', 'Stel de plek veilig', 'Onderzoek het samen met de betrokkenen', 'Pas het systeem aan', 'Deel wat je hebt geleerd'],
+          why: 'Eerst de mensen en de plek, dan het onderzoek samen met wie erbij waren, daarna de aanpassing van het systeem en tot slot het delen van de les.',
+        },
       ],
       situation: {
         scene: 'De plantmanager van een onderdelenfabrikant wil bij de ingang een groot scherm met “dagen zonder verzuimongeval”, en een teambonus bij 100 dagen. Hij vraagt wat jij ervan vindt.',
         ask: 'Wat adviseer je?',
         model: 'Ik zou zeggen dat ik het goed vind dat hij veiligheid zichtbaar wil maken, maar dat een bonus op dagen zonder ongeval ertoe kan leiden dat mensen niet meer melden, of gewond aan het werk blijven. Ik zou op het scherm zetten wat actief veiligheidswerk laat zien: gemelde bijna-ongevallen, afgeronde acties, en de voortgang op de ernstige risico’s zoals heftrucks en vergrendelen. En ik zou een beloning nooit aan het aantal ongevallen zelf koppelen.',
-        rubric: [
-          'Waardeert de bedoeling om veiligheid zichtbaar te maken',
-          'Legt uit hoe een bonus op dagen zonder ongeval incidenten kan verbergen',
-          'Stelt maatstaven voor die leren en ernstige risico’s laten zien',
-        ],
+        rubric: ['Waardeert de bedoeling om veiligheid zichtbaar te maken', 'Legt uit hoe een bonus op dagen zonder ongeval incidenten kan verbergen', 'Stelt maatstaven voor die leren en ernstige risico’s laten zien'],
       },
       sayIt: 'Leg een plantmanager in 60 seconden uit waarom bijna-ongevallen ertoe doen en waarom mensen de schuld geven een bedrijf minder veilig maakt.',
       terms: [
-        { term: 'Bijna-ongeval', def: 'Een voorval waarbij iemand gewond had kunnen raken maar dat niet gebeurde; een vroege waarschuwing die je gemeld wilt zien.' },
-        { term: 'Piramide van Heinrich', def: 'Heinrichs verhouding uit 1931: 1 ernstig letsel, 29 lichte, 300 voorvallen zonder letsel; een reden om bijna-ongevallen te melden, geen natuurwet.' },
-        { term: 'SIF', def: 'Serious injuries and fatalities: ernstig letsel en dodelijke ongevallen, die een eigen analyse vragen omdat hun oorzaken vaak anders zijn.' },
-        { term: 'Just culture', def: 'Leren van eerlijke fouten, terwijl roekeloos gedrag wel gevolgen heeft.' },
-        { term: 'Meldplicht', def: 'Volgens Arbowet artikel 9: dodelijk ongeval, blijvend letsel of ziekenhuisopname direct melden bij de Nederlandse Arbeidsinspectie.' },
-        { term: 'Verzuimongeval', def: 'Een arbeidsongeval waardoor iemand na de dag van het ongeval niet kan werken; een cijfer dat schade achteraf telt.' },
+        {
+          term: 'Bijna-ongeval',
+          def: 'Een voorval waarbij iemand gewond had kunnen raken maar dat niet gebeurde; een vroege waarschuwing die je gemeld wilt zien.',
+        },
+        {
+          term: 'Piramide van Heinrich',
+          def: 'Heinrichs verhouding uit 1931: 1 ernstig letsel, 29 lichte, 300 voorvallen zonder letsel; een reden om bijna-ongevallen te melden, geen natuurwet.',
+        },
+        {
+          term: 'SIF',
+          def: 'Serious injuries and fatalities: ernstig letsel en dodelijke ongevallen, die een eigen analyse vragen omdat hun oorzaken vaak anders zijn.',
+        },
+        {
+          term: 'Just culture',
+          def: 'Leren van eerlijke fouten, terwijl roekeloos gedrag wel gevolgen heeft.',
+        },
+        {
+          term: 'Meldplicht',
+          def: 'Volgens Arbowet artikel 9: dodelijk ongeval, blijvend letsel of ziekenhuisopname direct melden bij de Nederlandse Arbeidsinspectie.',
+        },
+        {
+          term: 'Verzuimongeval',
+          def: 'Een arbeidsongeval waardoor iemand na de dag van het ongeval niet kan werken; een cijfer dat schade achteraf telt.',
+        },
       ],
     },
     {
@@ -2019,17 +2105,64 @@ export default {
           why: 'Waarom was erin grijpen logisch, en waarom kon een hand er überhaupt bekneld raken? Opnieuw trainen staat onderaan de arbeidshygiënische strategie.',
         },
       ],
-      teach: [
-        'Een incidentonderzoek vraagt wat er gebeurde, waarom het voor de betrokkenen op dat moment logisch was, en wat er in het systeem moet veranderen. Het vraagt niet wie de schuld krijgt.\n\nBegin snel: zorg voor de mensen, maak de plek veilig, bewaar bewijs zoals foto’s, machine-instellingen en logboeken, en praat met de betrokkenen, het liefst binnen een dag, voordat herinneringen vervagen en door elkaar lopen. Na een ernstig ongeval kan ook de Nederlandse Arbeidsinspectie onderzoeken; je eigen onderzoek loopt daarnaast.',
-        'Maak een tijdlijn: wat gebeurde er, in welke volgorde, met wat elke persoon op elk moment zag en wist. Zoek dan bijdragende factoren op meerdere niveaus: de taak, de machine, de werkomgeving en de organisatie, zoals bezetting, planning, druk en procedures.\n\nDe 5 keer waarom en het visgraatdiagram (fishbone diagram) helpen hierbij; zie Technisch probleemoplossen. Wie bij de eerste “waarom” stopt, komt meestal bij een persoon uit. Blijf vragen waarom wat die persoon deed logisch was.',
-        'Die vraag rust op lokale rationaliteit (local rationality): mensen doen wat voor hen logisch is, gegeven hun doelen, kennis en aandacht op dat moment. Sidney Dekker bouwt zijn aanpak van onderzoek daarop.\n\nDe valkuil is wijsheid achteraf (hindsight bias): zodra je de afloop kent, lijken de waarschuwingssignalen duidelijk en de betrokkenen slordig. Zij wisten niet wat jij nu weet. Vraag liever: “Wat zag je, wat verwachtte je, waardoor was dit de normale manier van werken?”',
-        '“Menselijke fout” is waar een onderzoek begint, niet waar het eindigt. Acties volgen de arbeidshygiënische strategie: eerst het ontwerp of de machine veranderen, procedures en training als laatste. “Operator opnieuw trainen” en “iedereen herinneren aan voorzichtigheid” zijn de zwakste acties, en de meest voorkomende.\n\nMaak de cirkel rond: elke actie krijgt een eigenaar en een datum, de betrokkenen horen wat er veranderd is, en iemand controleert maanden later of de verandering nog werkt.',
-        'Wat vaak misgaat: het rapport noemt een persoon en een training als oplossing, het onderzoek sleept zo lang dat niemand het zich nog herinnert, en acties zijn op papier afgerond maar niet op de vloer. Deskundigen discussiëren of er wel één grondoorzaak bestaat; velen noemen liever meerdere bijdragende factoren.\n\nEen scherpe vraag: “Hoeveel acties uit onze laatste tien onderzoeken veranderden de machine of het ontwerp, en hoeveel waren een training of een waarschuwing?”',
+      parts: [
+        {
+          id: 'start',
+          title: 'Snel beginnen',
+          teach: [
+            'Een incidentonderzoek vraagt wat er gebeurde, waarom het voor de betrokkenen op dat moment logisch was, en wat er in het systeem moet veranderen. Het vraagt niet wie de schuld krijgt.\n\nBegin snel: zorg voor de mensen, maak de plek veilig, bewaar bewijs zoals foto’s, machine-instellingen en logboeken, en praat met de betrokkenen, het liefst binnen een dag, voordat herinneringen vervagen en door elkaar lopen. Na een ernstig ongeval kan ook de Nederlandse Arbeidsinspectie onderzoeken; je eigen onderzoek loopt daarnaast.',
+          ],
+          why: ['Wie na een incident naar schuld zoekt, krijgt zwijgende mensen. Door snel bewijs vast te leggen en te praten voordat herinneringen vervagen, blijft het verhaal dicht bij wat er echt gebeurde.'],
+          simpler: ['Denk aan een kelder die onder water is gelopen. Wie meteen foto’s maakt van het waterpeil, de natte muren en de afvoer, kan later laten zien wat er gebeurde. Wacht je een week, dan is alles opgeruimd en weet niemand het nog goed.'],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'timeline',
+          title: 'Tijdlijn en factoren',
+          teach: [
+            'Maak een tijdlijn: wat gebeurde er, in welke volgorde, met wat elke persoon op elk moment zag en wist. Zoek dan bijdragende factoren op meerdere niveaus: de taak, de machine, de werkomgeving en de organisatie, zoals bezetting, planning, druk en procedures.\n\nDe 5 keer waarom (steeds opnieuw “waarom?” vragen) en het visgraatdiagram (fishbone diagram), waarin je oorzaken in groepen ordent, helpen hierbij. Wie bij de eerste “waarom” stopt, komt meestal bij een persoon uit. Blijf vragen waarom wat die persoon deed logisch was.',
+          ],
+          why: ['Een tijdlijn zet gebeurtenissen op volgorde naast wat mensen op dat moment zagen en wisten. Pas dan zie je welke factoren in taak, machine, omgeving en organisatie meespeelden, in plaats van te stoppen bij de persoon.'],
+          simpler: ['Denk aan een fotoalbum van een reis. De foto’s staan op volgorde van de dag, met erbij wat je toen zag en dacht. Pas door het album van voor naar achter te bekijken, begrijp je waarom je die dag een verkeerde afslag nam.'],
+          ask: ['r3'],
+        },
+        {
+          id: 'reason',
+          title: 'Waarom het logisch was',
+          teach: [
+            'Die vraag rust op lokale rationaliteit (local rationality): mensen doen wat voor hen logisch is, gegeven hun doelen, kennis en aandacht op dat moment. Sidney Dekker bouwt zijn aanpak van onderzoek daarop.\n\nDe valkuil is wijsheid achteraf (hindsight bias): zodra je de afloop kent, lijken de waarschuwingssignalen duidelijk en de betrokkenen slordig. Zij wisten niet wat jij nu weet. Vraag liever: “Wat zag je, wat verwachtte je, waardoor was dit de normale manier van werken?”',
+          ],
+          why: ['Mensen handelen naar wat hen op dat moment logisch lijkt. Wie de afloop kent, ziet de waarschuwingen scherper dan de betrokkenen en oordeelt te streng, dus je mist wat hen die kant op duwde.'],
+          simpler: ['Denk aan een thriller waarvan je de ontknoping al kent. Alle aanwijzingen lijken opeens overduidelijk en de personages nemen domme besluiten. Maar die personages kenden het einde niet, dus hun keuzes leken op dat moment gewoon logisch.'],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'actions',
+          title: 'Acties en wat misgaat',
+          teach: [
+            '“Menselijke fout” is waar een onderzoek begint, niet waar het eindigt. Acties volgen de arbeidshygiënische strategie: eerst het ontwerp of de machine veranderen, procedures en training als laatste. “Operator opnieuw trainen” en “iedereen herinneren aan voorzichtigheid” zijn de zwakste acties, en de meest voorkomende.\n\nMaak de cirkel rond: elke actie krijgt een eigenaar en een datum, de betrokkenen horen wat er veranderd is, en iemand controleert maanden later of de verandering nog werkt.',
+            'Wat vaak misgaat: het rapport noemt een persoon en een training als oplossing, het onderzoek sleept zo lang dat niemand het zich nog herinnert, en acties zijn op papier afgerond maar niet op de vloer. Deskundigen discussiëren of er wel één grondoorzaak bestaat; velen noemen liever meerdere bijdragende factoren.\n\nEen scherpe vraag: “Hoeveel acties uit onze laatste tien onderzoeken veranderden de machine of het ontwerp, en hoeveel waren een training of een waarschuwing?”',
+          ],
+          why: [
+            'Een actie die de machine of het ontwerp verandert, werkt ook als iemand moe of gehaast is. Training en waarschuwingen vragen telkens opnieuw aandacht en vallen als eerste weg onder druk.',
+            'Een rapport dat bij een persoon eindigt, verandert niets aan de plek waar de volgende persoon staat. Een actie die alleen op papier is afgerond, laat de situatie op de vloer hetzelfde.',
+          ],
+          simpler: [
+            'Denk aan een tafel met een scherpe hoek in de gang. Een bordje met “pas op” helpt een tijdje, maar mensen vergeten het als ze haast hebben. Hoekbeschermers op de tafel werken ook als niemand eraan denkt.',
+            'Denk aan een vereniging die na de ledenvergadering actiepunten noteert. Vraagt niemand de volgende keer wat ervan terecht kwam, dan staat alles netjes in de notulen en verandert er niets in de kantine.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'example',
+          title: 'Het mes wisselen',
+          example: {
+            kind: 'worked',
+            text: 'Bij een onderdelenfabrikant snijdt een monteur zich aan een mes bij het wisselen ervan op een langssnijmachine, die brede coils in stroken snijdt. Eerste concept van het rapport: “Droeg geen snijbestendige handschoenen. Actie: opnieuw trainen.”\n\nDe onderzoeker maakt met hem een tijdlijn. Het was de derde omstelling die dienst; de handschoenen in de kast waren de verkeerde maat; het mes wisselen vraagt twee handen en een haak, en die haak was al weken weg; de nachtdienst doet het precies zo.\n\nBijdragende factoren: ontbrekend gereedschap, verkeerde handschoenen, tijdsdruk door drie omstellingen. Acties: een houder die het mes afdekt tijdens het wisselen, de haak op een schaduwbord, handschoenen in alle maten, en uitzoeken waarom er drie omstellingen zijn. Opnieuw trainen valt van de lijst.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Bij een onderdelenfabrikant snijdt een monteur zich aan een mes bij het wisselen ervan op een langssnijmachine, die brede coils in stroken snijdt. Eerste concept van het rapport: “Droeg geen snijbestendige handschoenen. Actie: opnieuw trainen.”\n\nDe onderzoeker maakt met hem een tijdlijn. Het was de derde omstelling die dienst; de handschoenen in de kast waren de verkeerde maat; het mes wisselen vraagt twee handen en een haak, en die haak was al weken weg; de nachtdienst doet het precies zo.\n\nBijdragende factoren: ontbrekend gereedschap, verkeerde handschoenen, tijdsdruk door drie omstellingen. Acties: een houder die het mes afdekt tijdens het wisselen, de haak op een schaduwbord, handschoenen in alle maten, en uitzoeken waarom er drie omstellingen zijn. Opnieuw trainen valt van de lijst.',
-      },
       said: 'Wat veiligheidskundigen zeggen: “Vraag niet waarom hij iets doms deed. Vraag waarom het voor hem op dat moment logisch was.”',
       recall: [
         {
@@ -2056,24 +2189,73 @@ export default {
           answer: 'Het toont wat mensen zagen en wisten, op volgorde',
           why: 'Oorzaken snap je pas tegen wat mensen op elk moment wisten, niet tegen wat jij nu weet.',
         },
+        {
+          q: 'Na een ernstig ongeval wil de fabriek de plek snel opruimen om door te kunnen produceren. Wat moet vastliggen voordat de plek wordt vrijgegeven?',
+          options: ['De betrokkenen hebben het conceptrapport al ondertekend', 'De verzekeraar heeft de schade van het incident vastgesteld', 'De Arbeidsinspectie heeft het onderzoek overgenomen', 'Foto’s, machine-instellingen en logboeken zijn vastgelegd'],
+          answer: 'Foto’s, machine-instellingen en logboeken zijn vastgelegd',
+          why: 'Bewijs verdwijnt zodra de plek wordt opgeruimd en herinneringen vervagen. Het onderzoek van de fabriek loopt naast dat van de inspectie, dus je neemt het niet over.',
+        },
+        {
+          q: 'Een chauffeur reed te hard in de loods en reed tegen een stelling. In het concept staat “te hard gereden”. Welke vraag brengt het onderzoek verder?',
+          options: [
+            'Hoe vaak is deze chauffeur eerder aangesproken op het rijgedrag?',
+            'Waarom was snel rijden hier de normale manier om de planning te halen?',
+            'Welke straf past bij de schade die aan de stelling is ontstaan?',
+            'Wie heeft de snelheidsregel in het reglement bij dit incident opgesteld?',
+          ],
+          answer: 'Waarom was snel rijden hier de normale manier om de planning te halen?',
+          why: 'Het onderzoek zoekt waarom de handeling op dat moment logisch was. Dat wijst naar planning en druk in het systeem, niet naar straf of een eerdere waarschuwing.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de eerste stappen na een ernstig incident in de juiste volgorde.',
+          kind: 'order',
+          items: ['Zorg voor de mensen', 'Maak de plek veilig', 'Bewaar het bewijs', 'Praat met de betrokkenen'],
+          why: 'Eerst de mensen en de plek, daarna het bewijs vastleggen en praten met wie erbij waren, het liefst binnen een dag.',
+        },
+        {
+          q: 'Welke punten horen bij het afronden van een onderzoek?',
+          kind: 'all',
+          options: [
+            'Een poster die aan voorzichtigheid herinnert, geldt als sterke actie',
+            'Een actie krijgt een eigenaar en een datum',
+            'Het rapport benoemt de persoon die de handeling deed als oorzaak',
+            'De betrokkenen horen wat er veranderd is',
+            'Maanden later controleert iemand of de verandering nog werkt',
+          ],
+          answers: ['Een actie krijgt een eigenaar en een datum', 'De betrokkenen horen wat er veranderd is', 'Maanden later controleert iemand of de verandering nog werkt'],
+          why: 'De cirkel is rond met een eigenaar en datum, terugkoppeling aan de betrokkenen en een controle later. Posters en een persoon als oorzaak zijn de zwakste uitkomsten.',
+        },
       ],
       situation: {
         scene: 'Bij een netbeheerder raakte een kabelmonteur een kabel aan die volgens hem spanningsloos was. Hij stond onder spanning: de monteur had de verkeerde kabel gemeten, omdat het schakelprogramma het verkeerde kabelnummer noemde. Zijn handschoenen redden hem. De manager wil een kort rapport “zodat we verder kunnen”: verkeerde kabel, opnieuw trainen.',
         ask: 'Wat adviseer je?',
         model: 'Ik zou zeggen dat dit een bijna-ongeval was dat iemand het leven had kunnen kosten, dus het verdient een echt onderzoek, geen oneliner. De vragen zijn hoe een verkeerd nummer in het schakelprogramma en langs de controles kwam, en waarom de kabel ter plaatse niet zeker te herkennen was. Ik zou de IV, de monteur en de planner vragen samen de tijdlijn te maken, en oplossingen in het systeem zoeken, zoals kabelmarkering en een tweede controle van het programma.',
-        rubric: [
-          'Behandelt het als ernstig bijna-ongeval, niet als afgesloten zaak',
-          'Vraagt hoe de fout langs de controles van het systeem kwam',
-          'Stelt een gezamenlijke tijdlijn en oplossingen in het systeem voor',
-        ],
+        rubric: ['Behandelt het als ernstig bijna-ongeval, niet als afgesloten zaak', 'Vraagt hoe de fout langs de controles van het systeem kwam', 'Stelt een gezamenlijke tijdlijn en oplossingen in het systeem voor'],
       },
       sayIt: 'Leg een leidinggevende in 60 seconden uit waarom “menselijke fout” het begin van een onderzoek is, niet het eind.',
       terms: [
-        { term: 'Incidentonderzoek', def: 'Het gestructureerd zoeken naar wat er gebeurde, waarom het op dat moment logisch was en wat er in het systeem moet veranderen.' },
-        { term: 'Tijdlijn', def: 'De volgorde van gebeurtenissen, moment voor moment, met wat elke persoon zag en wist.' },
-        { term: 'Bijdragende factor', def: 'Een omstandigheid in de taak, machine, omgeving of organisatie die het incident hielp ontstaan.' },
-        { term: 'Lokale rationaliteit', def: 'Mensen doen wat voor hen logisch is, gegeven hun doelen, kennis en aandacht op dat moment.' },
-        { term: 'Wijsheid achteraf', def: 'Waarschuwingssignalen duidelijk vinden zodra je de afloop kent.' },
+        {
+          term: 'Incidentonderzoek',
+          def: 'Het gestructureerd zoeken naar wat er gebeurde, waarom het op dat moment logisch was en wat er in het systeem moet veranderen.',
+        },
+        {
+          term: 'Tijdlijn',
+          def: 'De volgorde van gebeurtenissen, moment voor moment, met wat elke persoon zag en wist.',
+        },
+        {
+          term: 'Bijdragende factor',
+          def: 'Een omstandigheid in de taak, machine, omgeving of organisatie die het incident hielp ontstaan.',
+        },
+        {
+          term: 'Lokale rationaliteit',
+          def: 'Mensen doen wat voor hen logisch is, gegeven hun doelen, kennis en aandacht op dat moment.',
+        },
+        {
+          term: 'Wijsheid achteraf',
+          def: 'Waarschuwingssignalen duidelijk vinden zodra je de afloop kent.',
+        },
       ],
     },
     {
@@ -2088,19 +2270,66 @@ export default {
           why: 'Het cijfer verbetert terwijl de risico’s blijven. De fabriek verliest haar vroege waarschuwingen.',
         },
       ],
-      teach: [
-        'Het meest genoemde veiligheidscijfer is de LTIF (lost-time injury frequency): verzuimongevallen per miljoen gewerkte uren. LTIF = verzuimongevallen × 1.000.000 ÷ gewerkte uren. Amerikaanse bedrijven gebruiken vaak de TRIR (total recordable incident rate): registreerbare letsels, die meer dan EHBO vragen, met of zonder verzuim, × 200.000 ÷ gewerkte uren; 200.000 uur is ongeveer 100 voltijders gedurende een jaar.\n\nAllebei zijn het achterlopende indicatoren: ze meten het resultaat achteraf.',
-        'Op fabrieksniveau zijn deze cijfers wankel. Een locatie met 250 mensen werkt ruwweg 400.000 uur per jaar; één ongeval meer of minder verschuift de LTIF met 2,5. Kleine aantallen springen heen en weer, dus een recordjaar kan geluk zijn.\n\nEn ze tellen vooral licht letsel. Zoals de les over bijna-ongevallen liet zien, zegt een lage LTIF weinig over het risico op ernstig letsel en dodelijke ongevallen, de SIF. Texas City had goede cijfers.',
-        'Een voorlopende indicator beweegt vóór het resultaat en laat zien wat je moet doen. In veiligheid: gemelde bijna-ongevallen, LMRA’s waarna het werk werd stilgelegd, gelopen veiligheidsrondes en wat ze vonden, onderzoeksacties die op tijd af zijn, defecte barrières die binnen een week zijn hersteld, geteste beveiligingen.\n\nGoede voorlopende indicatoren horen bij de ernstige risico’s en meten kwaliteit, niet alleen aantallen: “beveiligingen getest en in orde” is beter dan “toolboxmeetings gehouden”.',
-        'De wet van Campbell, uit Sturen op prestaties, bijt hard in veiligheid. Koppel een bonus aan de LTIF en mensen verzwijgen letsel of sturen gewonden terug op licht werk. In een memo uit 2012 waarschuwde OSHA, de Amerikaanse toezichthouder op arbeidsveiligheid, dat beloningen waarvan het verlies een redelijke werknemer ervan weerhoudt een ongeval te melden, onder de Amerikaanse wet onrechtmatige discriminatie kunnen zijn.\n\nOok voorlopende indicatoren worden bespeeld: een doel voor bijna-ongevallen levert triviale meldingen op, een doel voor rondes levert rondes zonder gesprek. Beloon het leren, niet het cijfer.',
-        'Wat je ziet: een LTIF-grafiek bij de ingang, een veiligheidskruis op het teambord (een kalender in de vorm van een kruis, elke dag groen of rood), en in betere fabrieken een korte set voorlopende indicatoren die wekelijks langskomt. Deskundigen discussiëren of de LTIF op locatieniveau moet verdwijnen; velen houden hem om te vergelijken, maar zetten er geen doel meer op.\n\nEen scherpe vraag: “Welke van onze veiligheidsindicatoren zou ons waarschuwen voordat iemand ernstig gewond raakt?”',
+      parts: [
+        {
+          id: 'lagging',
+          title: 'Achterlopende cijfers',
+          teach: [
+            'Het meest genoemde veiligheidscijfer is de LTIF (lost-time injury frequency): verzuimongevallen per miljoen gewerkte uren. LTIF = verzuimongevallen × 1.000.000 ÷ gewerkte uren. Amerikaanse bedrijven gebruiken vaak de TRIR (total recordable incident rate): registreerbare letsels, die meer dan EHBO vragen, met of zonder verzuim, × 200.000 ÷ gewerkte uren; 200.000 uur is ongeveer 100 voltijders gedurende een jaar.\n\nAllebei zijn het achterlopende indicatoren: ze meten het resultaat achteraf.',
+          ],
+          why: ['Een cijfer per gewerkt uur maakt fabrieken van verschillende grootte vergelijkbaar. Het telt alleen wat al is gebeurd, dus het meet het resultaat en niet wat je eraan kunt doen.'],
+          simpler: ['Denk aan een rapport aan het eind van het schooljaar. De cijfers laten zien hoe het jaar ging, maar je kunt er niets meer aan veranderen. Ze zeggen niet wat je volgende maand moet doen.'],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'shaky',
+          title: 'Waarom ze wankel zijn',
+          teach: [
+            'Op fabrieksniveau zijn deze cijfers wankel. Een locatie met 250 mensen werkt ruwweg 400.000 uur per jaar; één ongeval meer of minder verschuift de LTIF met 2,5. Kleine aantallen springen heen en weer, dus een recordjaar kan geluk zijn.\n\nEn ze tellen vooral licht letsel. Een lage LTIF zegt daarom weinig over het risico op ernstig letsel en dodelijke ongevallen, de SIF. Texas City had goede cijfers.',
+          ],
+          why: ['Bij weinig uren en weinig ongevallen schuift de uitkomst met elk ongeval flink op. Een goed jaar kan dus toeval zijn, en letsel dat licht is zegt weinig over zwaar letsel.'],
+          simpler: ['Denk aan het weer op een willekeurige dag. Een regenachtige dag in een droge maand zegt niets over het klimaat. Met weinig metingen springt het gemiddelde alle kanten op, en een zonnig weekend kan puur geluk zijn.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'leading',
+          title: 'Voorlopende indicatoren',
+          teach: [
+            'Een voorlopende indicator beweegt vóór het resultaat en laat zien wat je moet doen. In veiligheid: gemelde bijna-ongevallen, LMRA’s waarna het werk werd stilgelegd, gelopen veiligheidsrondes en wat ze vonden, onderzoeksacties die op tijd af zijn, defecte barrières die binnen een week zijn hersteld, geteste beveiligingen.\n\nGoede voorlopende indicatoren horen bij de ernstige risico’s en meten kwaliteit, niet alleen aantallen: “beveiligingen getest en in orde” is beter dan “toolboxmeetings gehouden”.',
+          ],
+          why: ['Een voorlopende indicator meet wat je doet voordat er iets misgaat, zoals geteste beveiligingen. Zo zie je of de bescherming bij ernstige risico’s werkt, terwijl het nog niemand kost.'],
+          simpler: ['Denk aan je tanden. Het aantal gaatjes zie je pas als het mis is, maar of je dagelijks poetst en tussen je tanden schoonmaakt, zie je vooraf. Daar kun je op sturen voordat de tandarts iets hoeft te doen.'],
+          ask: ['r2', 'c0'],
+        },
+        {
+          id: 'gaming',
+          title: 'De wet van Campbell',
+          teach: [
+            'De wet van Campbell bijt hard in veiligheid. Koppel een bonus aan de LTIF en mensen verzwijgen letsel of sturen gewonden terug op licht werk. In een memo uit 2012 waarschuwde OSHA, de Amerikaanse toezichthouder op arbeidsveiligheid, dat beloningen waarvan het verlies een redelijke werknemer ervan weerhoudt een ongeval te melden, onder de Amerikaanse wet onrechtmatige discriminatie kunnen zijn.\n\nOok voorlopende indicatoren worden bespeeld: een doel voor bijna-ongevallen levert triviale meldingen op, een doel voor rondes levert rondes zonder gesprek. Beloon het leren, niet het cijfer.',
+            'Wat je ziet: een LTIF-grafiek bij de ingang, een veiligheidskruis op het teambord (een kalender in de vorm van een kruis, elke dag groen of rood), en in betere fabrieken een korte set voorlopende indicatoren die wekelijks langskomt. Deskundigen discussiëren of de LTIF op locatieniveau moet verdwijnen; velen houden hem om te vergelijken, maar zetten er geen doel meer op.\n\nEen scherpe vraag: “Welke van onze veiligheidsindicatoren zou ons waarschuwen voordat iemand ernstig gewond raakt?”',
+          ],
+          why: [
+            'Zodra een cijfer over beloning beslist, is het slimmer het cijfer te verbeteren dan het werk. Daarom verdwijnen meldingen of worden ze triviaal, en blijft de vraag wat je leert onbeantwoord.',
+            'Een grafiek bij de ingang laat vooral het verleden zien. Een korte set voorlopende indicatoren die wekelijks langskomt, geeft de ploeg een kans om bij te sturen voordat het cijfer verslechtert.',
+          ],
+          simpler: [
+            'Denk aan een callcenter waar medewerkers worden beloond op korte gesprekken. Al snel leggen ze de hoorn neer terwijl de klant nog vragen heeft. Het cijfer ziet er prachtig uit, maar het werk is slechter geworden.',
+            'Denk aan het dashboard van een motorboot. De brandstofmeter laat zien hoeveel er nog komt, het logboek van de vorige reis alleen wat geweest is. Wie vooruit wil varen, kijkt vooral naar de meters.',
+          ],
+          ask: ['r3', 'c1'],
+        },
+        {
+          id: 'example',
+          title: 'Een bonus en dalende meldingen',
+          example: {
+            kind: 'faded',
+            text: 'Een fabriek met 180 mensen werkte vorig jaar 300.000 uur en had 3 verzuimongevallen. Dit jaar, met evenveel uren, had ze er 1. Het management wil aankondigen dat de veiligheid met twee derde is verbeterd en de veiligheidsbonus uitbetalen. Intussen daalden de meldingen van bijna-ongevallen van 140 naar 60.',
+            ask: 'De LTIF daalt van ongeveer 10 naar ongeveer 3,3. Wat zou je het management vertellen?',
+            reveal: 'Het verschil is drie ongevallen tegen één. Met zulke kleine aantallen kan de daling toeval zijn. De daling in meldingen van bijna-ongevallen is het waarschuwingssignaal: het kan betekenen dat mensen zijn gestopt met melden, misschien door de bonus. Ik zou de aankondiging uitstellen, uitzoeken waarom het melden daalde, en een eventuele beloning loskoppelen van ongevalscijfers, richting voorlopende indicatoren op de ernstige risico’s.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een fabriek met 180 mensen werkte vorig jaar 300.000 uur en had 3 verzuimongevallen. Dit jaar, met evenveel uren, had ze er 1. Het management wil aankondigen dat de veiligheid met twee derde is verbeterd en de veiligheidsbonus uitbetalen. Intussen daalden de meldingen van bijna-ongevallen van 140 naar 60.',
-        ask: 'Reken beide LTIF’s uit, en zeg wat je het management zou vertellen.',
-        reveal: 'Vorig jaar: 3 × 1.000.000 ÷ 300.000 = 10. Dit jaar: 1 × 1.000.000 ÷ 300.000 ≈ 3,3. Met zulke kleine aantallen kan de daling toeval zijn. De daling in meldingen van bijna-ongevallen is het waarschuwingssignaal: het kan betekenen dat mensen zijn gestopt met melden, misschien door de bonus. Ik zou de aankondiging uitstellen, uitzoeken waarom het melden daalde, en een eventuele beloning loskoppelen van ongevalscijfers, richting voorlopende indicatoren op de ernstige risico’s.',
-      },
       said: 'Wat veiligheidsmanagers zeggen: “De LTIF vertelt me hoe vorig jaar ging. Ik wil weten wat er straks misgaat.”',
       recall: [
         {
@@ -2112,12 +2341,10 @@ export default {
           why: '2 × 1.000.000 ÷ 500.000 = 4 verzuimongevallen per miljoen uur.',
         },
         {
-          q: 'Dezelfde fabriek had in die 500.000 uur 6 registreerbare letsels. Wat is de TRIR, in registreerbare letsels per 200.000 gewerkte uren?',
-          number: 2.4,
-          tolerance: 0.05,
-          unit: 'per 200.000 uur',
-          hint: 'Vermenigvuldig de registreerbare letsels met 200.000, en deel door de gewerkte uren.',
-          why: '6 × 200.000 ÷ 500.000 = 2,4 registreerbare letsels per 200.000 uur.',
+          q: 'Waarin verschilt de TRIR van de LTIF in wat er wordt geteld?',
+          options: ['De TRIR telt bijna-ongevallen in plaats van letsel', 'De TRIR telt letsel per jaar, de LTIF per kwartaal', 'De TRIR telt ook registreerbaar letsel zonder verzuim', 'De TRIR telt de uren van de ploeg die gewond raakte'],
+          answer: 'De TRIR telt ook registreerbaar letsel zonder verzuim',
+          why: 'De TRIR telt registreerbare letsels die meer dan EHBO vragen, met of zonder verzuim. De LTIF telt alleen letsel dat verzuim geeft.',
         },
         {
           q: 'Wat is de beste voorlopende indicator voor het risico dat een pers iemand verplettert?',
@@ -2131,24 +2358,71 @@ export default {
           answer: 'Letsel wordt verzwegen; het werk raakt vervormd',
           why: 'Hoe meer een cijfer over beloning beslist, hoe meer het wordt vervalst en hoe meer het het werk verbuigt dat het volgt.',
         },
+        {
+          q: 'Een locatie heeft al jaren een lage LTIF. Wat zegt dat over het risico op dodelijke ongevallen daar?',
+          options: ['Weinig, want de LTIF telt vooral licht letsel', 'Dat risico is klein, want de cijfers zijn goed', 'Dat risico is even klein als bij een locatie met meer ongevallen', 'Dat risico daalt vanzelf zolang de LTIF blijft dalen'],
+          answer: 'Weinig, want de LTIF telt vooral licht letsel',
+          why: 'Texas City had goede cijfers voor persoonlijk letsel en toch een zware explosie. Ernstige risico’s vragen hun eigen indicatoren.',
+        },
+        {
+          q: 'Een afdeling van dertig mensen had twee jaar lang een LTIF van nul. Wat is de verstandigste conclusie?',
+          options: [
+            'De afdeling werkt aantoonbaar veiliger dan de rest van de fabriek',
+            'De afdeling kan het veiligheidsbudget aan andere afdelingen geven',
+            'Bij zo weinig uren kan nul geluk zijn; kijk ook naar voorlopende indicatoren',
+            'Er is geen reden om bijna-ongevallen daar nog te laten melden',
+          ],
+          answer: 'Bij zo weinig uren kan nul geluk zijn; kijk ook naar voorlopende indicatoren',
+          why: 'Kleine aantallen springen heen en weer, dus nul zegt weinig. Voorlopende indicatoren laten zien of de bescherming echt werkt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Welke van deze veiligheidsindicatoren voor de hele fabriek zijn voorlopende indicatoren?',
+          kind: 'all',
+          options: ['De LTIF van de afdeling', 'Gemelde bijna-ongevallen', 'De TRIR van de fabriek', 'Beveiligingen getest en in orde', 'Onderzoeksacties die op tijd af zijn'],
+          answers: ['Gemelde bijna-ongevallen', 'Beveiligingen getest en in orde', 'Onderzoeksacties die op tijd af zijn'],
+          why: 'Voorlopende indicatoren bewegen vóór het resultaat en laten zien wat je doet. LTIF en TRIR tellen het letsel achteraf.',
+        },
+        {
+          q: 'Koppel elk doel of elke bonus aan wat er volgens de tekst gebeurt.',
+          kind: 'match',
+          pairs: [
+            ['Bonus op de LTIF', 'Letsel wordt verzwegen of licht werk'],
+            ['Doel op bijna-ongevallen', 'Triviale meldingen'],
+            ['Doel op veiligheidsrondes', 'Rondes zonder gesprek'],
+          ],
+          why: 'Hoe meer een cijfer over beloning beslist, hoe meer het wordt bespeeld. Ook voorlopende indicatoren worden zo vervormd, dus beloon het leren.',
+        },
       ],
       situation: {
         scene: 'De plantmanager van een onderdelenfabrikant vraagt jou een veiligheidsdashboard te ontwerpen voor het maandoverleg. Zijn concept heeft drie tegels: LTIF, TRIR en “dagen zonder ongeval”.',
         ask: 'Wat stel je voor?',
         model: 'Ik zou de LTIF houden als één achterlopend cijfer, zonder doel of bonus erop, en “dagen zonder ongeval” schrappen, want dat beloont vooral zwijgen. Ernaast zou ik drie of vier voorlopende indicatoren zetten die bij onze ernstige risico’s horen: geslaagde LOTO-audits, beveiligingen getest en in orde, defecte barrières binnen een week hersteld, onderzoeksacties op tijd af. Plus één kwaliteitscheck: een steekproef van meldingen van bijna-ongevallen en wat er daarna veranderde.',
-        rubric: [
-          'Houdt een achterlopend cijfer, maar zonder doelen of bonus',
-          'Voegt voorlopende indicatoren toe die bij de ernstige risico’s horen',
-          'Meet de kwaliteit van het leren, niet alleen aantallen',
-        ],
+        rubric: ['Houdt een achterlopend cijfer, maar zonder doelen of bonus', 'Voegt voorlopende indicatoren toe die bij de ernstige risico’s horen', 'Meet de kwaliteit van het leren, niet alleen aantallen'],
       },
       sayIt: 'Leg een plantmanager in 60 seconden uit waarom een lage LTIF niet bewijst dat de fabriek veilig is.',
       terms: [
-        { term: 'LTIF', def: 'Lost-time injury frequency: verzuimongevallen × 1.000.000 ÷ gewerkte uren.' },
-        { term: 'TRIR', def: 'Total recordable incident rate: registreerbare letsels × 200.000 ÷ gewerkte uren; de gangbare Amerikaanse maat.' },
-        { term: 'Achterlopende indicator', def: 'Meet het resultaat achteraf, zoals de leverbetrouwbaarheid van vorige maand.' },
-        { term: 'Voorlopende indicator', def: 'Beweegt vóór het resultaat en laat zien wat je moet doen, zoals materiaal dat voor de start klaarligt.' },
-        { term: 'Wet van Campbell', def: 'Hoe meer een cijfer wordt gebruikt voor belangrijke besluiten, hoe meer het wordt vervalst en hoe meer het het werk verstoort dat het volgt (Campbell, 1979).' },
+        {
+          term: 'LTIF',
+          def: 'Lost-time injury frequency: verzuimongevallen × 1.000.000 ÷ gewerkte uren.',
+        },
+        {
+          term: 'TRIR',
+          def: 'Total recordable incident rate: registreerbare letsels × 200.000 ÷ gewerkte uren; de gangbare Amerikaanse maat.',
+        },
+        {
+          term: 'Achterlopende indicator',
+          def: 'Meet het resultaat achteraf, zoals de leverbetrouwbaarheid van vorige maand.',
+        },
+        {
+          term: 'Voorlopende indicator',
+          def: 'Beweegt vóór het resultaat en laat zien wat je moet doen, zoals materiaal dat voor de start klaarligt.',
+        },
+        {
+          term: 'Wet van Campbell',
+          def: 'Hoe meer een cijfer wordt gebruikt voor belangrijke besluiten, hoe meer het wordt vervalst en hoe meer het het werk verstoort dat het volgt (Campbell, 1979).',
+        },
       ],
     },
     {
@@ -2163,19 +2437,66 @@ export default {
           why: 'Safety-II kijkt naar alledaags werk en hoe mensen zich aanpassen om het te laten lukken, naast leren van wat misgaat.',
         },
       ],
-      teach: [
-        'Traditionele veiligheid, door Erik Hollnagel Safety-I genoemd, ziet veiligheid als zo weinig mogelijk dat misgaat: ongevallen tellen, oorzaken zoeken, barrières en regels toevoegen. In Safety-I and Safety-II (2014) voegt hij Safety-II toe: veiligheid als het vermogen om onder wisselende omstandigheden te slagen, zodat zoveel mogelijk goed gaat.\n\nSafety-II bestudeert normaal werk: hoe mensen zich elke dag aanpassen aan ontbrekende onderdelen, tijdsdruk en vreemde storingen, en meestal slagen. Het komt bovenop Safety-I; het vervangt het niet.',
-        'Het verschil tussen work-as-imagined, hoe planners, managers en procedures denken dat het werk gaat, en work-as-done, hoe het echt gaat, is normaal. Een procedure die niemand in een nachtdienst kan volgen, is geen disciplineprobleem; het is een ontwerpprobleem.\n\nLeerteams (learning teams) vragen ploegen hoe een klus echt gaat, voordat er iets misgaat. Voor een leanconsultant is dit bekend terrein: het is de gemba, toegepast op veiligheid.',
-        'De veiligheidscultuurladder (safety culture ladder) van Patrick Hudson, gebruikt in het Hearts and Minds-programma van Shell, heeft vijf treden: pathologisch (maakt niet uit, zolang we niet gepakt worden), reactief (veiligheid telt na een ongeval), calculatief (systemen, audits en veel cijfers), proactief (problemen aanpakken voordat ze ontstaan) en generatief (veiligheid is hoe we werken).\n\nHet is een goed gespreksinstrument; de Nederlandse Safety Culture Ladder (vroeger Veiligheidsladder), nu van NEN, kent vergelijkbare treden. Deskundigen waarschuwen dat het geen gevalideerde meting is: de ene afdeling kan calculatief zijn en de volgende reactief.',
-        'Sidney Dekker zet vergeldende tegenover herstelgerichte just culture. Vergeldend vraagt: welke regel is overtreden, door wie, en wat is de consequentie? Herstelgericht vraagt: wie is er geraakt, wat hebben ze nodig, en wiens taak is het om daarin te voorzien? Wie de fout maakte, hoort vaak zelf bij de geraakten.\n\nNiets hiervan werkt zonder psychologische veiligheid, het gedeelde gevoel dat je fouten kunt toegeven en het oneens kunt zijn zonder gestraft te worden. Mensen leiden behandelt hoe je die opbouwt.',
-        'ISO 45001 vraagt de top om leiding te geven aan veiligheid en werknemers te raadplegen en te betrekken, wat hier allemaal bij past; een certificaat alleen maakt geen cultuur. Wat vaak misgaat: een cultuuronderzoek om de twee jaar zonder vervolg, Safety-II als excuus om barrières te schrappen, en leiders die “leg het werk stil” zeggen maar de ploeg prijzen die doorwerkte.\n\nDeskundigen discussiëren hoe nieuw Safety-II echt is. Een scherpe vraag: “Wat hebben we deze maand geleerd van werk dat goed ging?”',
+      parts: [
+        {
+          id: 'safety2',
+          title: 'Safety-I en Safety-II',
+          teach: [
+            'Traditionele veiligheid, door Erik Hollnagel Safety-I genoemd, ziet veiligheid als zo weinig mogelijk dat misgaat: ongevallen tellen, oorzaken zoeken, barrières en regels toevoegen. In Safety-I and Safety-II (2014) voegt hij Safety-II toe: veiligheid als het vermogen om onder wisselende omstandigheden te slagen, zodat zoveel mogelijk goed gaat.\n\nSafety-II bestudeert normaal werk: hoe mensen zich elke dag aanpassen aan ontbrekende onderdelen, tijdsdruk en vreemde storingen, en meestal slagen. Het komt bovenop Safety-I; het vervangt het niet.',
+          ],
+          why: ['Alleen leren van wat misgaat laat de vele keren buiten beeld waarop het werk wel slaagde. Kijk je ook naar hoe mensen dagelijks aanpassen en slagen, dan leer je wat de veiligheid in stand houdt.'],
+          simpler: ['Denk aan een voetbalwedstrijd. Je kunt de doelpunten tegen tellen, maar je kunt ook bestuderen hoe de verdediging aanvallen meestal tegenhoudt. De manieren van kijken vullen elkaar aan, en je stuurt de keeper niet weg omdat de verdediging goed speelt.'],
+          ask: ['r3'],
+        },
+        {
+          id: 'gap',
+          title: 'Het werk zoals het gaat',
+          teach: [
+            'Het verschil tussen work-as-imagined, hoe planners, managers en procedures denken dat het werk gaat, en work-as-done, hoe het echt gaat, is normaal. Een procedure die niemand in een nachtdienst kan volgen, is geen disciplineprobleem; het is een ontwerpprobleem.\n\nLeerteams (learning teams) vragen ploegen hoe een klus echt gaat, voordat er iets misgaat. Voor een leanconsultant is dit bekend terrein: het is de gemba, toegepast op veiligheid.',
+          ],
+          why: ['Een procedure beschrijft werk zoals het bedacht is, terwijl de praktijk wisselt met gereedschap, tijd en storingen. Het verschil is daarom normaal en wijst vaak op een ontwerpprobleem dat je met de ploeg kunt oplossen.'],
+          simpler: ['Denk aan een grasveld met nette tegels langs de rand. Toch is er een kaal pad dwars over het gras getrapt. Dat pad is geen fout van de wandelaars maar een teken dat het ontwerp niet past bij hoe mensen lopen.'],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'ladder',
+          title: 'De cultuurladder',
+          teach: [
+            'De veiligheidscultuurladder (safety culture ladder) van Patrick Hudson, ontstaan in de olie- en gasindustrie, heeft vijf treden: pathologisch (maakt niet uit, zolang we niet gepakt worden), reactief (veiligheid telt na een ongeval), calculatief (systemen, audits en veel cijfers), proactief (problemen aanpakken voordat ze ontstaan) en generatief (veiligheid is hoe we werken).\n\nHet is een goed gespreksinstrument; de Nederlandse Safety Culture Ladder kent vergelijkbare treden. Deskundigen waarschuwen dat het geen gevalideerde meting is: de ene afdeling kan calculatief zijn en de volgende reactief.',
+          ],
+          why: ['Een ladder met treden maakt het gesprek over cultuur concreet: waar staan we, en wat is de volgende trede? Het is geen meting, want afdelingen kunnen op verschillende treden staan.'],
+          simpler: ['Denk aan het leren van een vreemde taal. Je begint zonder woorden, dan reageer je op wat je overkomt, later leg je het uit met regels, en uiteindelijk denk je erin. Die trap is handig om over te praten, maar geen precieze toets.'],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'repair',
+          title: 'Herstel, vertrouwen en leiders',
+          teach: [
+            'Sidney Dekker zet vergeldende tegenover herstelgerichte just culture. Vergeldend vraagt: welke regel is overtreden, door wie, en wat is de consequentie? Herstelgericht vraagt: wie is er geraakt, wat hebben ze nodig, en wiens taak is het om daarin te voorzien? Wie de fout maakte, hoort vaak zelf bij de geraakten.\n\nNiets hiervan werkt zonder psychologische veiligheid, het gedeelde gevoel dat je fouten kunt toegeven en het oneens kunt zijn zonder gestraft te worden. Die bouw je op door slecht nieuws te bedanken in plaats van te straffen.',
+            'ISO 45001 vraagt de top om leiding te geven aan veiligheid en werknemers te raadplegen en te betrekken, wat hier allemaal bij past; een certificaat alleen maakt geen cultuur. Wat vaak misgaat: een cultuuronderzoek om de twee jaar zonder vervolg, Safety-II als excuus om barrières te schrappen, en leiders die “leg het werk stil” zeggen maar de ploeg prijzen die doorwerkte.\n\nDeskundigen discussiëren hoe nieuw Safety-II echt is. Een scherpe vraag: “Wat hebben we deze maand geleerd van werk dat goed ging?”',
+          ],
+          why: [
+            'Wie na een fout vraagt wie is geraakt en wat nodig is, houdt de betrokkenen in het gesprek. Zonder het gevoel dat je het mag zeggen, melden mensen fouten niet en zie je de problemen niet.',
+            'Een certificaat toont dat een systeem bestaat, maar niet hoe mensen onder druk kiezen. Leiders die iets zeggen en het tegenovergestelde belonen, leren de vloer wat echt telt.',
+          ],
+          simpler: [
+            'Denk aan een kapotte ruit in het clubhuis. Je kunt vragen wie de bal schopte, maar je kunt ook vragen wie nu in de kou zit en wat nodig is om de ruit te herstellen. Die vraag houdt de schopper in het gesprek.',
+            'Denk aan een hotel met veel sterren op de gevel. De sterren zeggen dat er voorzieningen zijn, niet of het ontbijt vanochtend goed was. Kijk je alleen naar het bordje, dan mis je wat de gasten echt meemaken.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'example',
+          title: 'Veertien stappen, elf gedaan',
+          example: {
+            kind: 'faded',
+            text: 'Bij een netbeheerder heeft de procedure voor het vervangen van een zekering in een netstation 14 stappen. Ploegen vertellen een leerteam dat ze er 11 doen: drie stappen vragen gereedschap dat maar één bus aan boord heeft, dus slaan ze die over en compenseren met extra voorzichtigheid. Er is al jaren niemand gewond geraakt. De eerste reactie van het management: een campagne over procedures volgen.',
+            ask: 'Welke aanpak zou je in plaats daarvan voorstellen, en hoe ziet een herstelgerichte reactie op het verschil eruit?',
+            reveal: 'Behandel het verschil als informatie over work-as-done: zoek uit welke drie stappen worden overgeslagen, welk risico elke stap beheerst, en wat ze uitvoerbaar maakt, zoals het gereedschap in elke bus of een anders ontworpen stap. Herschrijf de procedure met de ploegen, zodat de papieren versie klopt met wat veilig kan. Geen schuld voor de ploegen die het vertelden; bedank ze, want zij maakten het verschil zichtbaar. Een campagne alleen duwt het verschil uit het zicht.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Bij een netbeheerder heeft de procedure voor het vervangen van een zekering in een netstation 14 stappen. Ploegen vertellen een leerteam dat ze er 11 doen: drie stappen vragen gereedschap dat maar één bus aan boord heeft, dus slaan ze die over en compenseren met extra voorzichtigheid. Er is al jaren niemand gewond geraakt. De eerste reactie van het management: een campagne over procedures volgen.',
-        ask: 'Welke aanpak zou je in plaats daarvan voorstellen, en hoe ziet een herstelgerichte reactie op het verschil eruit?',
-        reveal: 'Behandel het verschil als informatie over work-as-done: zoek uit welke drie stappen worden overgeslagen, welk risico elke stap beheerst, en wat ze uitvoerbaar maakt, zoals het gereedschap in elke bus of een anders ontworpen stap. Herschrijf de procedure met de ploegen, zodat de papieren versie klopt met wat veilig kan. Geen schuld voor de ploegen die het vertelden; bedank ze, want zij maakten het verschil zichtbaar. Een campagne alleen duwt het verschil uit het zicht.',
-      },
       said: 'Wat veiligheidsleiders zeggen: “Vertel me hoe de klus echt gaat. Ik ken liever het verschil dan dat we doen alsof het er niet is.”',
       recall: [
         {
@@ -2202,24 +2523,67 @@ export default {
           answer: 'Safety-II vult Safety-I aan; barrières blijven',
           why: 'Hollnagel ziet de twee als aanvullend. Leren van wat goed gaat is geen reden om bescherming weg te halen.',
         },
+        {
+          q: 'Een fabriek is ISO 45001-gecertificeerd, maar de leiding prijst telkens de ploeg die doorwerkte nadat zij had gezegd: leg het werk stil. Wat zegt dat?',
+          options: ['De cultuur is in orde, want het certificaat is er', 'Een certificaat alleen maakt nog geen cultuur; de praktijk telt', 'De ploegen hebben de oproep te letterlijk genomen', 'Het certificaat moet vaker door een auditor worden bekeken'],
+          answer: 'Een certificaat alleen maakt nog geen cultuur; de praktijk telt',
+          why: 'Leiders die stilleggen vragen maar doorwerken prijzen, leren de ploeg wat echt telt. Het systeem op papier verandert dat niet.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Welke uitspraken over het verschil tussen de procedure en de praktijk op de vloer kloppen?',
+          kind: 'all',
+          options: [
+            'Het verschil laat zien welke mensen slordig werken',
+            'Het verschil is normaal',
+            'Een procedure die niemand in de nachtdienst kan volgen, is een ontwerpprobleem',
+            'Een campagne om de procedure te volgen lost het verschil op',
+            'Leerteams vragen ploegen hoe een klus echt gaat, voordat er iets misgaat',
+          ],
+          answers: ['Het verschil is normaal', 'Een procedure die niemand in de nachtdienst kan volgen, is een ontwerpprobleem', 'Leerteams vragen ploegen hoe een klus echt gaat, voordat er iets misgaat'],
+          why: 'Work-as-done wijkt normaal af van work-as-imagined. Zo’n verschil is een ontwerpprobleem en een bron om van te leren, geen reden tot straf of een campagne.',
+        },
+        {
+          q: 'Koppel elke trede van Hudsons ladder aan wat erbij hoort.',
+          kind: 'match',
+          pairs: [
+            ['Pathologisch', 'Maakt niet uit, zolang we niet gepakt worden'],
+            ['Reactief', 'Veiligheid telt na een ongeval'],
+            ['Calculatief', 'Systemen, audits en veel cijfers'],
+            ['Proactief', 'Problemen aanpakken voordat ze ontstaan'],
+          ],
+          why: 'Elke trede heeft een eigen houding: van weinig om geven, via reageren en meten, tot vooruitkijken. Generatief, waar veiligheid is hoe we werken, komt daarboven.',
+        },
       ],
       situation: {
         scene: 'Je leidt een leanprogramma bij een onderdelenfabrikant. Tijdens een gemba walk vertelt een operator je zachtjes dat het officiële LOTO-blad van zijn machine een luchtketel mist, en dat iedereen die “op zijn eigen manier” leeg laat lopen. Hij vraagt je zijn naam niet te noemen: vorig jaar kreeg een collega een waarschuwing nadat hij een probleem had gemeld.',
         ask: 'Wat doe je?',
         model: 'Ik zou hem bedanken en zijn naam erbuiten houden. De ontbrekende luchtketel is een serieus gat, dus ik zou het vandaag bij de onderhoudschef neerleggen als iets wat ik op mijn ronde zag, en vragen het blad te controleren en te verbeteren vóór de volgende vergrendeling. Los daarvan is de angst die hij beschrijft de grotere bevinding: ik zou de plantmanager, zonder namen, vertellen dat mensen zich niet veilig voelen om te melden, en als eerste stap voorstellen hoe leiders op slecht nieuws reageren.',
-        rubric: [
-          'Beschermt de melder en laat het gevaar toch snel oplossen',
-          'Ziet de angst om te melden als bevinding op zich',
-          'Brengt het naar de leiding met een concrete eerste stap',
-        ],
+        rubric: ['Beschermt de melder en laat het gevaar toch snel oplossen', 'Ziet de angst om te melden als bevinding op zich', 'Brengt het naar de leiding met een concrete eerste stap'],
       },
       sayIt: 'Leg een managementteam in 60 seconden uit wat Safety-II toevoegt aan traditionele veiligheid, zonder barrières te schrappen.',
       terms: [
-        { term: 'Safety-II', def: 'Hollnagels kijk op veiligheid als het vermogen om onder wisselende omstandigheden te slagen, met de vraag waarom normaal werk goed gaat; komt bovenop Safety-I.' },
-        { term: 'Work-as-done', def: 'Hoe het werk echt gaat, tegenover work-as-imagined in plannen en procedures.' },
-        { term: 'Veiligheidscultuurladder', def: 'Hudsons vijf treden: pathologisch, reactief, calculatief, proactief, generatief; een gespreksinstrument, geen precieze meting.' },
-        { term: 'Herstelgerichte just culture', def: 'Dekkers versie van just culture die vraagt wie geraakt is, wat ze nodig hebben en wiens taak het is daarin te voorzien.' },
-        { term: 'Psychologische veiligheid', def: 'Het gedeelde gevoel dat je fouten kunt toegeven en het oneens kunt zijn zonder daarvoor gestraft te worden (Edmondson).' },
+        {
+          term: 'Safety-II',
+          def: 'Hollnagels kijk op veiligheid als het vermogen om onder wisselende omstandigheden te slagen, met de vraag waarom normaal werk goed gaat; komt bovenop Safety-I.',
+        },
+        {
+          term: 'Work-as-done',
+          def: 'Hoe het werk echt gaat, tegenover work-as-imagined in plannen en procedures.',
+        },
+        {
+          term: 'Veiligheidscultuurladder',
+          def: 'Hudsons vijf treden: pathologisch, reactief, calculatief, proactief, generatief; een gespreksinstrument, geen precieze meting.',
+        },
+        {
+          term: 'Herstelgerichte just culture',
+          def: 'Dekkers versie van just culture die vraagt wie geraakt is, wat ze nodig hebben en wiens taak het is daarin te voorzien.',
+        },
+        {
+          term: 'Psychologische veiligheid',
+          def: 'Het gedeelde gevoel dat je fouten kunt toegeven en het oneens kunt zijn zonder daarvoor gestraft te worden (Edmondson).',
+        },
       ],
     },
   ],
