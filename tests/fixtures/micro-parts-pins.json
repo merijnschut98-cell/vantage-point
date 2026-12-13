@@ -4191,6 +4191,31 @@
       "pattern",
       "frozen",
       "flex"
+    ],
+    "eng.lines.plc": [
+      "three",
+      "io",
+      "scan",
+      "steps"
+    ],
+    "eng.lines.safety": [
+      "assess",
+      "estop",
+      "pl",
+      "ce"
+    ],
+    "eng.lines.oee_auto": [
+      "oee",
+      "states",
+      "bottleneck",
+      "linked",
+      "robot"
+    ],
+    "eng.lines.stoppages": [
+      "log",
+      "pareto",
+      "mes",
+      "routine"
     ]
   }
 }

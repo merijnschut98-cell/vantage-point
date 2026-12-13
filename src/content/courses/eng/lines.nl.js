@@ -464,11 +464,15 @@ export default {
       said: 'Wat engineers zeggen: “De buffer is er wel, maar hij loopt nooit meer vol voor de volgende stop.” Dan heeft het station ervoor te weinig overcapaciteit.',
       recall: [
         {
-          q: 'Een station na een buffer doet 40 seconden per product. Het station vóór de buffer heeft stops tot 4 minuten. Hoeveel plekken heeft de buffer nodig om het station erna aan het werk te houden?',
-          number: 6,
-          tolerance: 0.5,
-          unit: 'plekken',
-          why: '4 minuten = 240 seconden; 240 / 40 = 6 plekken.',
+          q: 'Een station na een buffer doet 40 seconden over een product. Het station vóór de buffer heeft stops tot 4 minuten. Hoe bepaal je de buffer om het station erna te voeden?',
+          options: [
+            'De langste stop delen door de cyclustijd na de buffer: ongeveer 6 plaatsen',
+            'De cyclustijd vóór de buffer nemen en verdubbelen',
+            'De kortste stop gebruiken, want langere stops vragen andere maatregelen',
+            'De stations in de lijn tellen en per station een plaats toevoegen',
+          ],
+          answer: 'De langste stop delen door de cyclustijd na de buffer: ongeveer 6 plaatsen',
+          why: 'De buffer moet bevatten wat het station erna tijdens de langste stop verbruikt: 240 seconden bij 40 seconden per product is 6 plaatsen.',
         },
         {
           q: 'Het station vóór een buffer is maar iets sneller dan het station erna. Wat betekent dat voor de buffer na een lange stop?',
@@ -3305,14 +3309,81 @@ export default {
           why: 'Een actuator laat iets bewegen; de andere zien of melden iets.',
         },
       ],
+      parts: [
+        {
+        id: 'three',
+        title: 'Sensor, PLC, actuator',
+        teach: [
+          'Elke geautomatiseerde machine heeft drie delen. Een sensor ziet iets: ligt er een onderdeel, is de deur dicht, is de druk bereikt? De PLC, de programmable logic controller, is de kleine industriële computer in de besturingskast die beslist wat er daarna gebeurt. Een actuator doet iets: een pneumatische cilinder (lucht duwt een zuiger naar buiten), een motor, een ventiel, een grijper.\n\nEen machine werkt dus als een mens: ogen, een brein en handen.',
+        ],
+        why: [
+          'Een machine heeft iets nodig dat de situatie waarneemt, iets dat beslist en iets dat handelt, dus die rollen horen bij aparte onderdelen. De PLC zit ertussen en koppelt wat gezien wordt aan wat er gebeurt.',
+        ],
+        simpler: [
+          'Denk aan liften. De knoppen en vloersensoren zien waar mensen heen willen, de besturing beslist welke verdieping volgt, en de motor en remmen doen het verplaatsen. Geen van die onderdelen kan het werk van de andere doen.',
+        ],
+        film: true,
+        ask: ['r4'],
+      },
+        {
+        id: 'io',
+        title: 'Ingangen en uitgangen',
+        teach: [
+          'Elke sensor zit op een ingang van de PLC, elke actuator op een uitgang: samen de I/O. De meeste ingangen zijn gewoon aan of uit, meestal op 24 volt: onderdeel aanwezig, ja of nee. Sommige zijn analoog en geven een waarde door, zoals een druk of een temperatuur.\n\nAls een machine stilvalt, is de vraag bijna altijd: op welke ingang wachtte de PLC, en kwam die?',
+        ],
+        why: [
+          'Elke sensor en actuator op een genummerde ingang of uitgang aansluiten maakt het programma een reeks vragen over benoemde signalen. Een stilstaande machine los je dan op door te vragen welke ingang nooit kwam.',
+        ],
+        simpler: [
+          'Denk aan lichtschakelaars en lampen. De schakelaar geeft aan of uit door, en de lamp reageert. Blijft de lamp donker, dan vraag je of het signaal van de schakelaar kwam, niet of de stroom overal fout is.',
+        ],
+        ask: ['r1', 'c0'],
+      },
+        {
+        id: 'scan',
+        title: 'De scancyclus',
+        teach: [
+          'De PLC werkt in een scancyclus: alle ingangen lezen, het programma van boven naar beneden doorlopen, alle uitgangen schrijven, en opnieuw. Eén scan duurt meestal een paar tot enkele tientallen milliseconden, snel genoeg voor de meeste machines.\n\nHet programma is vaak geschreven als ladderdiagram, dat eruitziet als een elektrisch schema met sporten, of als gestructureerde tekst (structured text). De norm IEC 61131-3 legt die talen vast, zodat programma’s van verschillende merken op elkaar lijken, al heeft elk merk zijn eigen software.',
+        ],
+        why: [
+          'De PLC herhaalt dezelfde cyclus zo snel dat de machine direct lijkt te reageren. Standaardtalen zorgen dat technici van verschillende merken elkaars programma’s kunnen lezen.',
+        ],
+        simpler: [
+          'Denk aan vuurtorens waarvan de lichtbundel steeds rondgaat. Tussen de sweeps wordt niets gezien, maar de sweeps volgen elkaar zo snel op dat schepen altijd op tijd gewaarschuwd worden. De PLC-scan werkt als die sweep.',
+        ],
+        ask: ['r0', 'c1'],
+      },
+        {
+        id: 'steps',
+        title: 'HMI en programmastappen',
+        teach: [
+          'De operator praat met de machine via de HMI, de human-machine interface: het touchscreen met de status, de alarmen en de recepten.\n\nHet programma loopt in stappen: wachten op onderdeel, klemmen, checken, persen, loslaten. Komt de voorwaarde voor de volgende stap nooit, dan wacht de machine. Daarom kan een vuile of verschoven sensor een hele lijn stilleggen. Een interlock, een regel in de PLC die de volgende stap blokkeert tot alle checks OK zijn, werkt net zo.',
+        ],
+        why: [
+          'Een programma in stappen gaat pas door als aan de voorwaarde van de stap voldaan is. Bevestigt een sensor nooit, dan wacht de machine eindeloos, daarom kan een vuile sensor een lijn stilzetten.',
+        ],
+        simpler: [
+          'Denk aan montagehandleidingen van kasten uit dozen. Je begint niet aan de volgende stap voordat het onderdeel van de huidige stap goed zit. Ontbreekt de schroef, dan wacht je, en niets in de handleiding gaat vanzelf verder.',
+        ],
+        example: {
+          kind: 'worked',
+          text: 'Een persstation valt stil en de signaalzuil wordt geel. Op de HMI staat: “Stap 3: wacht op klem dicht”.\n\nLees het zoals de PLC. In stap 2 zette hij de uitgang “klem sluiten” aan; die opent een luchtventiel, zodat een cilinder de klem dichtduwt. Stap 3 wacht op de ingang “klem dicht”, een kleine sensor op de cilinder. Met een scancyclus van 10 milliseconden heeft de PLC die ingang 100 keer per seconde gecheckt; hij is niet traag, hij wacht.\n\nKijk dus naar de klem. Is hij dicht? Dan zit het probleem in de sensor: verschoven, vuil of een kapotte kabel. Staat hij open? Dan zit het in de lucht of het ventiel.',
+        },
+        ask: ['r2', 'r3'],
+      },
+      ],
       said: 'Wat monteurs zeggen: “Hij hangt in stap 3, hij krijgt klem-dicht niet binnen.” Ze lezen het stapnummer op de HMI voordat ze iets aanraken.',
       recall: [
         {
-          q: 'Een PLC heeft een scancyclus van 20 milliseconden. Hoe vaak per seconde leest hij zijn ingangen?',
-          number: 50,
-          tolerance: 0.5,
-          unit: 'keer',
-          why: '1.000 ms / 20 ms = 50 keer per seconde.',
+          q: 'Een machine wacht in stap 3 op een ingang, terwijl de PLC-scan maar enkele milliseconden duurt. Wat zegt dat?',
+          options: [
+            'De PLC is te traag voor de machine',
+            'De PLC is niet traag, maar wacht op de ingang',
+            'Het programma moet sneller gescand worden',
+            'De actuator is sneller dan de scan',
+          ],
+          answer: 'De PLC is niet traag, maar wacht op de ingang',
+          why: 'De scan is snel; de machine wacht omdat de ingang van de stap niet komt.',
         },
         {
           q: 'Welke van deze is een ingang van de PLC?',
@@ -3331,6 +3402,36 @@ export default {
           options: ['Of de PLC vervangen moet worden', 'Of de actuator echt bewogen heeft', 'Of het programma herschreven moet worden', 'Of de takt klopt'],
           answer: 'Of de actuator echt bewogen heeft',
           why: 'Bewoog hij wel, dan ligt het aan de sensor; zo niet, aan de lucht, het ventiel of de aandrijving.',
+        },
+        {
+          q: 'Welk onderdeel van een machine speelt de rol van ogen, hersenen en handen?',
+          options: [
+            'Respectievelijk de PLC, de sensor en de HMI',
+            'Respectievelijk de sensor, de PLC en de actuator',
+            'Respectievelijk de actuator, de HMI en de sensor',
+            'Respectievelijk de HMI, de actuator en de PLC',
+          ],
+          answer: 'Respectievelijk de sensor, de PLC en de actuator',
+          why: 'De sensor ziet, de PLC beslist en de actuator handelt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan de omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Sensor', 'Aangesloten op een ingang van de PLC'],
+            ['Actuator', 'Aangesloten op een uitgang van de PLC'],
+            ['HMI', 'Touchscreen met toestand, alarmen en recepten'],
+            ['Interlock', 'Regel die de volgende stap blokkeert tot alle checks goed zijn'],
+          ],
+          why: 'Sensoren geven ingangen, actuatoren krijgen uitgangen, de HMI laat het zien en een interlock houdt de volgende stap tegen.',
+        },
+        {
+          q: 'Zet de stappen van een scancyclus in de goede volgorde.',
+          kind: 'order',
+          items: ['Alle ingangen lezen', 'Het programma van boven naar beneden uitvoeren', 'Alle uitgangen schrijven', 'Opnieuw beginnen'],
+          why: 'Een scan leest eerst de ingangen, voert dan het programma uit, schrijft de uitgangen en begint opnieuw.',
         },
       ],
       situation: {
@@ -3370,16 +3471,6 @@ export default {
           def: 'Een PLC-programmeertaal die eruitziet als een elektrisch schema met sporten.',
         },
       ],
-      teach: [
-        'Elke geautomatiseerde machine heeft drie delen. Een sensor ziet iets: ligt er een onderdeel, is de deur dicht, is de druk bereikt? De PLC, de programmable logic controller, is de kleine industriële computer in de besturingskast die beslist wat er daarna gebeurt. Een actuator doet iets: een pneumatische cilinder (lucht duwt een zuiger naar buiten), een motor, een ventiel, een grijper.\n\nEen machine werkt dus als een mens: ogen, een brein en handen.',
-        'Elke sensor zit op een ingang van de PLC, elke actuator op een uitgang: samen de I/O. De meeste ingangen zijn gewoon aan of uit, meestal op 24 volt: onderdeel aanwezig, ja of nee. Sommige zijn analoog en geven een waarde door, zoals een druk of een temperatuur.\n\nAls een machine stilvalt, is de vraag bijna altijd: op welke ingang wachtte de PLC, en kwam die?',
-        'De PLC werkt in een scancyclus: alle ingangen lezen, het programma van boven naar beneden doorlopen, alle uitgangen schrijven, en opnieuw. Eén scan duurt meestal een paar tot enkele tientallen milliseconden, snel genoeg voor de meeste machines.\n\nHet programma is vaak geschreven als ladderdiagram, dat eruitziet als een elektrisch schema met sporten, of als gestructureerde tekst (structured text). De norm IEC 61131-3 legt die talen vast, zodat programma’s van verschillende merken op elkaar lijken, al heeft elk merk zijn eigen software.',
-        'De operator praat met de machine via de HMI, de human-machine interface: het touchscreen met de status, de alarmen en de recepten.\n\nHet programma loopt in stappen: wachten op onderdeel, klemmen, checken, persen, loslaten. Komt de voorwaarde voor de volgende stap nooit, dan wacht de machine. Daarom kan een vuile of verschoven sensor een hele lijn stilleggen. Een interlock, een regel in de PLC die de volgende stap blokkeert tot alle checks OK zijn, werkt net zo.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Een persstation valt stil en de signaalzuil wordt geel. Op de HMI staat: “Stap 3: wacht op klem dicht”.\n\nLees het zoals de PLC. In stap 2 zette hij de uitgang “klem sluiten” aan; die opent een luchtventiel, zodat een cilinder de klem dichtduwt. Stap 3 wacht op de ingang “klem dicht”, een kleine sensor op de cilinder. Met een scancyclus van 10 milliseconden heeft de PLC die ingang 100 keer per seconde gecheckt; hij is niet traag, hij wacht.\n\nKijk dus naar de klem. Is hij dicht? Dan zit het probleem in de sensor: verschoven, vuil of een kapotte kabel. Staat hij open? Dan zit het in de lucht of het ventiel.',
-      },
     },
     {
       id: 'eng.lines.safety',
@@ -3394,6 +3485,80 @@ export default {
           why: 'Een noodstop loslaten of resetten mag de machine nooit vanzelf laten starten.',
         },
       ],
+      parts: [
+        {
+        id: 'assess',
+        title: 'Risicobeoordeling en afscherming',
+        teach: [
+          'Machineveiligheid begint met een risicobeoordeling (risk assessment): wie kan gewond raken, hoe, hoe erg en hoe vaak? Daarna de volgorde van maatregelen: het gevaar wegontwerpen, dan afschermen, dan waarschuwen en instrueren.\n\nAfscherming (guarding) is vaste hekken, deuren met een interlock (hier een veiligheidsschakelaar die de gevaarlijke beweging stopt als de deur opengaat) en lichtschermen, rijen lichtstralen die de machine stoppen als een hand ze onderbreekt.',
+        ],
+        why: [
+          'Het gevaar wegnemen werkt blijvend, een afscherming werkt zolang ze op de plek blijft, en een waarschuwing hangt van mensen af. De volgorde van maatregelen volgt dus hoeveel elke maatregel van gedrag afhangt.',
+        ],
+        simpler: [
+          'Denk aan zwembaden. Geen diepe kant aanleggen neemt het gevaar weg, hekken met zelfsluitende hekjes beschermen ertegen, en borden ‘niet rennen’ waarschuwen alleen. De borden leunen op mensen, de hekken niet.',
+        ],
+        pictures: [
+          {
+            id: 'eng.lines.safety.order',
+            alt: 'De volgorde van maatregelen: het gevaar wegontwerpen, afschermen, waarschuwen en instrueren.',
+          },
+        ],
+        ask: ['r4', 'c0'],
+      },
+        {
+        id: 'estop',
+        title: 'De noodstop',
+        teach: [
+          'De noodstop is de rode knop op een gele achtergrond. Hij stopt de machine, door de energie meteen weg te nemen of door eerst af te remmen en dan de energie weg te nemen (stopcategorie 0 of 1 in EN 60204-1), hij blijft ingedrukt staan, en resetten mag niets laten starten.\n\nHet is een extra maatregel voor als het misgaat. Hij vervangt nooit de afscherming: een machine die alleen veilig is als iemand op tijd bij de knop komt, is niet veilig.',
+        ],
+        why: [
+          'Een noodstop wordt gebruikt als de normale bescherming heeft gefaald, dus de noodstop moet direct werken en blijven staan tot bewust resetten. Een machine die erop leunt als hoofdbescherming is al onveilig.',
+        ],
+        simpler: [
+          'Denk aan zwemvesten bij zeiltochten. Ze dienen voor het moment dat er iets misgaat, niet om het schip veilig te besturen. Plannen die op de vesten leunen in plaats van aan boord te blijven, deugen al niet.',
+        ],
+        ask: ['r2', 'c1'],
+      },
+        {
+        id: 'pl',
+        title: 'Performance levels',
+        teach: [
+          'Een veiligheidsfunctie is wat het veiligheidssysteem doet, zoals “deur open, robot stopt”. ISO 13849-1 bepaalt hoe betrouwbaar die moet zijn, als performance level van PL a (laagst) tot PL e (hoogst).\n\nDe risicobeoordeling bepaalt het vereiste niveau met drie vragen: hoe ernstig is het letsel, hoe vaak loopt iemand het risico, en kan hij nog wegkomen? Om dat niveau te halen, draait de veiligheidsfunctie op een veiligheidsrelais (safety relay) of veiligheids-PLC (safety PLC), daarvoor gebouwd en getest, niet op de gewone PLC.',
+        ],
+        why: [
+          'Hoe ernstiger, vaker en onvermijdelijker het gevaar, hoe betrouwbaarder de veiligheidsfunctie moet werken. Een performance level maakt van die antwoorden een eis aan hardware en ontwerp.',
+        ],
+        simpler: [
+          'Denk aan bouwvoorschriften voor aardbevingen. Ziekenhuizen in aardbevingsgebieden moeten veel meer weerstaan dan tuinhuisjes, omdat de schade groter is en mensen niet makkelijk weg kunnen. De vereiste sterkte volgt het risico.',
+        ],
+        pictures: [
+          {
+            id: 'eng.lines.safety.level',
+            alt: 'Drie vragen bepalen het performance level: ernst, blootstelling en wegkomen.',
+          },
+        ],
+        example: {
+          kind: 'worked',
+          text: 'Een operator opent de deur van een robotcel zo’n 10 keer per uur om klare onderdelen te pakken. De veiligheidsfunctie: “deur open, robot stopt”. Welk performance level is nodig?\n\nErnst: een robotarm kan ernstig, blijvend letsel geven, dus ernstig. Blootstelling: we gaan ervan uit dat 10 keer per uur als vaak telt; dat is onze lezing, geen getal uit de norm. Ontwijken: in deze zone beweegt de robot langzaam, dus wegkomen is mogelijk.\n\nIn de risicograaf van ISO 13849-1 geeft ernstig, vaak en ontwijken mogelijk PL d. Was de robot snel geweest, dus nauwelijks te ontwijken, dan werd het PL e. De deurschakelaar, het veiligheidsrelais en de stop van de robot moeten dat niveau samen halen.',
+        },
+        ask: ['r0', 'r3'],
+      },
+        {
+        id: 'ce',
+        title: 'CE-markering en de regels',
+        teach: [
+          'In de EU heeft een machine een CE-markering nodig: de maker verklaart dat hij aan de veiligheidsregels voldoet, onderbouwd met een risicobeoordeling en een technisch dossier. Nu is dat de Machinerichtlijn 2006/42/EG. Vanaf 20 januari 2027 vervangt de Machineverordening (EU) 2023/1230 die; machines die daarvoor onder de richtlijn op de markt kwamen, mogen in gebruik blijven.\n\nLet op: wie machines tot een lijn koppelt, of een machine ingrijpend wijzigt, kan juridisch de maker worden en moet dan zelf voor de CE-markering zorgen.',
+        ],
+        why: [
+          'CE-markering is de eigen verklaring van de maker dat de machine aan de regels voldoet, dus de maker heeft de risicobeoordeling en het dossier nodig. Machines koppelen of er flink aan veranderen kan jou de maker maken.',
+        ],
+        simpler: [
+          'Denk aan het typeplaatje op huishoudapparaten. Daarop staat dat de maker verantwoordelijk is voor het voldoen aan de regels, en de maker moet de tests daarachter kunnen tonen. Wie het apparaat ombouwt neemt die verantwoordelijkheid over.',
+        ],
+        ask: ['r1'],
+      },
+      ],
       said: 'Wat veiligheidskundigen zeggen: “Welk PL vroeg de risicobeoordeling, en wat hebben jullie gebouwd?” Vereist en gebouwd moeten kloppen.',
       recall: [
         {
@@ -3404,26 +3569,56 @@ export default {
         },
         {
           q: 'Vanaf wanneer geldt de EU-Machineverordening 2023/1230 in plaats van de Machinerichtlijn?',
-          options: ['Die geldt al sinds 2006', 'Vanaf 20 januari 2027', 'Vanaf 2030', 'Alleen voor nieuwe robots'],
+          options: ['Die geldt al sinds 2006', 'Vanaf 20 januari 2027', 'Vanaf 2030', 'Voor nieuwe robots'],
           answer: 'Vanaf 20 januari 2027',
           why: 'Vanaf die datum vervangt hij Richtlijn 2006/42/EG.',
         },
         {
           q: 'Waarom is een noodstop alleen nooit genoeg?',
-          options: [
-            'Hij is te duur',
-            'Hij werkt alleen op robots',
-            'Iemand moet hem op tijd bereiken; afscherming voorkomt het gevaar',
-            'Hij heeft een PLC nodig',
-          ],
+          options: ['Hij is te duur', 'Hij werkt op robots', 'Iemand moet hem op tijd bereiken; afscherming voorkomt het gevaar', 'Hij heeft een PLC nodig'],
           answer: 'Iemand moet hem op tijd bereiken; afscherming voorkomt het gevaar',
           why: 'Het is een extra maatregel voor als het misgaat, niet de bescherming zelf.',
         },
         {
-          q: 'In de risicograaf van ISO 13849-1: letsel ernstig, blootstelling vaak, ontwijken nauwelijks mogelijk. Welk vereist performance level volgt daaruit?',
-          options: ['PL a', 'PL c', 'PL d', 'PL e'],
-          answer: 'PL e',
-          why: 'Alle drie de antwoorden wijzen op het hoogste risico, dus het hoogste niveau.',
+          q: 'Welke vragen bepalen samen het vereiste performance level in de risicograaf van ISO 13849-1?',
+          options: [
+            'Hoe duur de machine is, hoe oud en hoe groot',
+            'Hoe ernstig het letsel is, hoe vaak iemand blootstaat en of hij kan ontsnappen',
+            'Hoeveel operators er zijn, hoe vaak ze trainen en hoe lang de dienst duurt',
+            'Welke PLC er zit, welk merk de relais hebben en welke kleur de kast heeft',
+          ],
+          answer: 'Hoe ernstig het letsel is, hoe vaak iemand blootstaat en of hij kan ontsnappen',
+          why: 'Ernst, blootstelling en de mogelijkheid om te ontsnappen bepalen samen het vereiste niveau.',
+        },
+        {
+          q: 'In welke volgorde zet je maatregelen in voor een gevaar op een machine?',
+          options: [
+            'Eerst waarschuwen, dan afschermen, dan het gevaar wegontwerpen',
+            'Eerst het gevaar wegontwerpen, dan afschermen, dan waarschuwen en instrueren',
+            'Eerst afschermen, dan instrueren, dan een noodstop plaatsen',
+            'Eerst een noodstop plaatsen, dan pas de risicobeoordeling doen',
+          ],
+          answer: 'Eerst het gevaar wegontwerpen, dan afschermen, dan waarschuwen en instrueren',
+          why: 'Wat het gevaar wegneemt gaat voor, afscherming volgt, en waarschuwen en instrueren zijn de zwakste maatregelen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de maatregelen tegen een machinegevaar van sterk naar zwak.',
+          kind: 'order',
+          items: ['Het gevaar wegontwerpen', 'Het gevaar afschermen', 'Waarschuwen en instrueren'],
+          why: 'Wegontwerpen werkt blijvend, afscherming werkt zolang ze op de plek blijft, en waarschuwen hangt van mensen af.',
+        },
+        {
+          q: 'Koppel elke term aan de omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Stopcategorie 0', 'Vermogen direct afsluiten'],
+            ['Stopcategorie 1', 'Eerst remmen, dan vermogen afsluiten'],
+            ['PL a', 'Laagste eis aan de betrouwbaarheid'],
+            ['PL e', 'Hoogste eis aan de betrouwbaarheid'],
+          ],
+          why: 'De stopcategorieën beschrijven hoe de noodstop stopt, de PL’s hoe betrouwbaar de veiligheidsfunctie moet zijn.',
         },
       ],
       situation: {
@@ -3459,28 +3654,6 @@ export default {
           def: 'EU-Verordening 2023/1230, die de Machinerichtlijn vervangt vanaf 20 januari 2027.',
         },
       ],
-      pictures: [
-        {
-          id: 'eng.lines.safety.order',
-          after: 0,
-          alt: 'De volgorde van maatregelen: het gevaar wegontwerpen, afschermen, waarschuwen en instrueren.',
-        },
-        {
-          id: 'eng.lines.safety.level',
-          after: 2,
-          alt: 'Drie vragen bepalen het performance level: ernst, blootstelling en wegkomen.',
-        },
-      ],
-      teach: [
-        'Machineveiligheid begint met een risicobeoordeling (risk assessment): wie kan gewond raken, hoe, hoe erg en hoe vaak? Daarna de volgorde van maatregelen: het gevaar wegontwerpen, dan afschermen, dan waarschuwen en instrueren.\n\nAfscherming (guarding) is vaste hekken, deuren met een interlock (hier een veiligheidsschakelaar die de gevaarlijke beweging stopt als de deur opengaat) en lichtschermen, rijen lichtstralen die de machine stoppen als een hand ze onderbreekt.',
-        'De noodstop is de rode knop op een gele achtergrond. Hij stopt de machine, door de energie meteen weg te nemen of door eerst af te remmen en dan de energie weg te nemen (stopcategorie 0 of 1 in EN 60204-1), hij blijft ingedrukt staan, en resetten mag niets laten starten.\n\nHet is een extra maatregel voor als het misgaat. Hij vervangt nooit de afscherming: een machine die alleen veilig is als iemand op tijd bij de knop komt, is niet veilig.',
-        'Een veiligheidsfunctie is wat het veiligheidssysteem doet, zoals “deur open, robot stopt”. ISO 13849-1 bepaalt hoe betrouwbaar die moet zijn, als performance level van PL a (laagst) tot PL e (hoogst).\n\nDe risicobeoordeling bepaalt het vereiste niveau met drie vragen: hoe ernstig is het letsel, hoe vaak loopt iemand het risico, en kan hij nog wegkomen? Om dat niveau te halen, draait de veiligheidsfunctie op een veiligheidsrelais (safety relay) of veiligheids-PLC (safety PLC), daarvoor gebouwd en getest, niet op de gewone PLC.',
-        'In de EU heeft een machine een CE-markering nodig: de maker verklaart dat hij aan de veiligheidsregels voldoet, onderbouwd met een risicobeoordeling en een technisch dossier. Nu is dat de Machinerichtlijn 2006/42/EG. Vanaf 20 januari 2027 vervangt de Machineverordening (EU) 2023/1230 die; machines die daarvoor onder de richtlijn op de markt kwamen, mogen in gebruik blijven.\n\nLet op: wie machines tot een lijn koppelt, of een machine ingrijpend wijzigt, kan juridisch de maker worden en moet dan zelf voor de CE-markering zorgen.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'Een operator opent de deur van een robotcel zo’n 10 keer per uur om klare onderdelen te pakken. De veiligheidsfunctie: “deur open, robot stopt”. Welk performance level is nodig?\n\nErnst: een robotarm kan ernstig, blijvend letsel geven, dus ernstig. Blootstelling: we gaan ervan uit dat 10 keer per uur als vaak telt; dat is onze lezing, geen getal uit de norm. Ontwijken: in deze zone beweegt de robot langzaam, dus wegkomen is mogelijk.\n\nIn de risicograaf van ISO 13849-1 geeft ernstig, vaak en ontwijken mogelijk PL d. Was de robot snel geweest, dus nauwelijks te ontwijken, dan werd het PL e. De deurschakelaar, het veiligheidsrelais en de stop van de robot moeten dat niveau samen halen.',
-      },
     },
     {
       id: 'eng.lines.oee_auto',
@@ -3495,6 +3668,85 @@ export default {
           answer: 'Microstops van een paar seconden tot een paar minuten',
           why: 'Korte vastlopers worden snel gereset en zelden opgeschreven, maar samen zijn ze een groot deel van de verloren tijd.',
         },
+      ],
+      parts: [
+        {
+        id: 'oee',
+        title: 'OEE en microstops',
+        teach: [
+          'OEE, overall equipment effectiveness, is het deel van de ideale output dat een lijn echt haalt: beschikbaarheid (draait hij?) × prestatie (op volle snelheid?) × kwaliteit (goede producten?).\n\nOp geautomatiseerde lijnen is het grote verborgen verlies de microstop: een stop van een paar seconden tot een paar minuten, zoals een onderdeel dat vastzit in een toevoer (het apparaat dat onderdelen aanlevert), een sensor die verkeerd leest, een operator die op reset drukt. Ze worden zelden opgeschreven, maar kosten vaak 10 tot 20% van de output.',
+        ],
+        why: [
+          'Korte stops worden snel gereset en zelden opgeschreven, dus ze ontsnappen aan handmatige registratie maar tellen op over een dienst. OEE vermenigvuldigt beschikbaarheid, prestatie en kwaliteit, dus elk verlies verlaagt het geheel.',
+        ],
+        simpler: [
+          'Denk aan druppelende kranen. Elke druppel is minuscuul en niemand houdt ze bij, toch loopt de emmer eronder in de loop van de dag vol. Microstops laten output op dezelfde stille manier weglekken.',
+        ],
+        film: true,
+        ask: ['r3', 'c1'],
+      },
+        {
+        id: 'states',
+        title: 'Machinetoestanden',
+        teach: [
+          'Alleen machinedata laat microstops zien: tel stops per uur, niet alleen uren stilstand.\n\nDe PLC, de besturingscomputer van de machine, kan per station op elk moment de machinestatussen loggen: draaien, storing, starved (wacht op een onderdeel van stroomopwaarts, de stations ervoor) of blocked (kan zijn onderdeel niet kwijt stroomafwaarts, aan de stations erna). Is een station vaak starved, dan wacht het op iets ervoor; vaak blocked, op iets erna.',
+        ],
+        why: [
+          'Alleen een registratie van toestanden per station laat zien waar de tijd heen gaat, want ze scheidt een kapot station van een wachtend station. Starved wijst stroomopwaarts en blocked stroomafwaarts.',
+        ],
+        simpler: [
+          'Denk aan loketten met rijen wachtenden. De medewerker zit stil als er niemand komt, loopt vast als de printer uitvalt en kan niets doorgeven als het volgende loket vol zit. Elke toestand wijst naar andere oorzaken.',
+        ],
+        ask: ['r1', 'c0'],
+      },
+        {
+        id: 'bottleneck',
+        title: 'De verborgen bottleneck',
+        teach: [
+          'De verborgen bottleneck is het station dat het grootste deel van de tijd draait en zelden starved of blocked is. Dat is niet altijd het station met de langzaamste cyclus op papier: een snel station met veel microstops kan de lijn ophouden.\n\nZoek hem op in de statusdata, en zet daar de verbeterkracht en de bufferbescherming neer. Kijk na elke verbetering opnieuw, want de bottleneck verschuift.',
+        ],
+        why: [
+          'Het station dat altijd bezig is en nooit wacht, beperkt de hele lijn. De rest verbeteren levert niets op, en na elke verbetering kan een ander station de beperking worden.',
+        ],
+        simpler: [
+          'Denk aan rivieren met smalle bruggen. Verkeer voor de brug staat in de file, verkeer erna rijdt vrij, en wegen elders verbreden verandert niets. Alleen de brug verbreden helpt, en dan wordt het volgende knelpunt zichtbaar.',
+        ],
+        ask: ['r2'],
+      },
+        {
+        id: 'linked',
+        title: 'Beschikbaarheid bij star koppelen',
+        teach: [
+          'In een star gekoppelde lijn, zonder buffers, vermenigvuldigen beschikbaarheden zich: vier machines van 90% geven 0,9 tot de macht 4, zo’n 66%, en vijf van 95% geven zo’n 77%. Buffers winnen daar een deel van terug.\n\nMeet de lijn-OEE bij de bottleneck of aan het eind van de lijn, tegen de ideale cyclus van de bottleneck: de snelste cyclus waarvoor hij gebouwd is.',
+        ],
+        why: [
+          'Zonder buffers legt een stop ergens alles stil, dus beschikbaarheden vermenigvuldigen en de lijn valt ver onder elke machine. Buffers laten machines doorlopen en winnen een deel terug.',
+        ],
+        simpler: [
+          'Denk aan kettingen waarvan elke schakel soms kan breken. De kans dat de hele ketting heel blijft ligt lager dan die van elke schakel, en lange kettingen houden minder. Buffers werken als extra lussen die de andere schakels sparen.',
+        ],
+        ask: ['r0'],
+      },
+        {
+        id: 'robot',
+        title: 'Een robot is niet vanzelf sneller',
+        teach: [
+          'Een robot is niet vanzelf sneller. Een robotstation met een cyclus van 36 seconden maakt er op papier 100 per uur. Bij 90% beschikbaarheid en 20 microstops per uur van elk 30 seconden (10 van de 60 minuten kwijt, dus hij draait 50/60 = 0,83 van de tijd) haalt hij echt 100 × 0,9 × 0,83 = 75 per uur, minder dan een mens die steeds 45 seconden per product doet en er 80 maakt.\n\nDe scherpe vraag: “hoeveel stops per uur, en hoe lang duurt elke stop?”',
+        ],
+        why: [
+          'Een cyclustijd op papier negeert stops, dus een snel station met veel korte stops kan minder maken dan een gestaag, langzamer station. Stops per uur en hun duur maken van het papieren getal het echte.',
+        ],
+        simpler: [
+          'Denk aan de schildpad en de haas. De haas is op papier veel sneller, maar de dutjes onderweg beslissen de race. Robots met veel korte stops verliezen zo van gestage werkers.',
+        ],
+        example: {
+          kind: 'faded',
+          text: 'Een bottellijn heeft zes machines achter elkaar. Op het scherm van elke machine staat een beschikbaarheid boven 90%. De lijn-OEE is 58%. Het team wil de vuller vervangen, de machine die de flessen vult, die op papier de langzaamste is.\n\nDe volgorde is vuller, sluiter (zet de doppen erop), etiketteerder. PLC-data van een week: vuller draait 71%, blocked 22%; sluiter draait 68%, blocked 25%; etiketteerder draait 74%, storing 23%, starved 2%, blocked 1%. De etiketteerder logt zo’n 40 stops per uur, de meeste korter dan een minuut.',
+          ask: 'Wat zou jij nu doen?',
+          reveal: 'De etiketteerder is de echte bottleneck: hij draait het grootste deel van de tijd, wacht bijna nooit, en de sluiter en vuller ervoor zijn zo’n kwart van de tijd blocked. Een nieuwe vuller zou alleen vaker blocked zijn, dus levert niks op.\n\nDe etiketteerder verliest bijna een kwart van zijn tijd aan 40 microstops per uur, dus focus daar: log een week de stopredenen, los de top twee op, en kijk of een grotere buffer vóór de etiketteerder helpt. Kijk daarna opnieuw naar de statusdata, want de bottleneck kan verschuiven.',
+        },
+        ask: ['r4'],
+      },
       ],
       said: 'Wat engineers zeggen: “Kijk naar de statussen, niet naar de snelheden. De etiketteerder valt nooit droog, dat is je beperking.” Nooit droogvallen betekent: hij wacht nooit op flessen; de beperking is de machine die de lijn begrenst.',
       recall: [
@@ -3530,13 +3782,54 @@ export default {
         {
           q: 'Waarom worden microstops vaak gemist?',
           options: [
-            'Ze gebeuren alleen ’s nachts',
+            'Ze gebeuren ’s nachts',
             'Ze worden als omstellen geteld',
             'Ze zijn kort, worden snel gereset en zelden geregistreerd',
             'Ze hebben geen invloed op de output',
           ],
           answer: 'Ze zijn kort, worden snel gereset en zelden geregistreerd',
           why: 'Wie stops met de hand opschrijft, ziet lange storingen, geen vastlopers van 30 seconden.',
+        },
+        {
+          q: 'Een robotstation haalt op papier 100 per uur. Welke vraag laat zien wat het echt maakt?',
+          options: [
+            'Hoeveel assen heeft de robot op het station?',
+            'Hoeveel stops per uur zijn er en hoe lang duurt elke stop?',
+            'Wat is de merknaam van de robot in de cel?',
+            'Hoe snel is de cyclus volgens de datasheet?',
+          ],
+          answer: 'Hoeveel stops per uur zijn er en hoe lang duurt elke stop?',
+          why: 'Een korte cyclus op papier zegt weinig zonder het aantal stops per uur en hun duur.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke machinetoestand aan de omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['Running', 'Het station produceert'],
+            ['Faulted', 'Het station staat stil door een storing'],
+            ['Starved', 'Het station wacht op een onderdeel van stroomopwaarts'],
+            ['Blocked', 'Het station kan zijn onderdeel niet kwijt stroomafwaarts'],
+          ],
+          why: 'Starved wijst naar iets stroomopwaarts en blocked naar iets stroomafwaarts; faulted is een eigen storing.',
+        },
+        {
+          q: 'Welke uitspraken over microstops op een geautomatiseerde lijn kloppen? Kies alles wat past.',
+          kind: 'all',
+          options: [
+            'Ze kosten weinig output omdat ze kort zijn',
+            'Stops per uur tellen laat ze zien, uren stilstand niet',
+            'Machinedata uit de PLC laat ze zien',
+            'Ze vallen duidelijk op in het rapport over lange storingen',
+            'Een onderdeel dat vastloopt in de toevoer kan ze veroorzaken',
+          ],
+          answers: [
+            'Stops per uur tellen laat ze zien, uren stilstand niet',
+            'Machinedata uit de PLC laat ze zien',
+            'Een onderdeel dat vastloopt in de toevoer kan ze veroorzaken',
+          ],
+          why: 'Microstops zijn kort en ontsnappen aan uren-stilstand; PLC-data en stops per uur laten ze zien.',
         },
       ],
       situation: {
@@ -3568,19 +3861,6 @@ export default {
           def: 'Het station dat de lijn echt begrenst: draait het meest, wacht zelden, vaak niet het langzaamste op papier.',
         },
       ],
-      teach: [
-        'OEE, overall equipment effectiveness, is het deel van de ideale output dat een lijn echt haalt: beschikbaarheid (draait hij?) × prestatie (op volle snelheid?) × kwaliteit (goede producten?).\n\nOp geautomatiseerde lijnen is het grote verborgen verlies de microstop: een stop van een paar seconden tot een paar minuten, zoals een onderdeel dat vastzit in een toevoer (het apparaat dat onderdelen aanlevert), een sensor die verkeerd leest, een operator die op reset drukt. Ze worden zelden opgeschreven, maar kosten vaak 10 tot 20% van de output.',
-        'Alleen machinedata laat microstops zien: tel stops per uur, niet alleen uren stilstand.\n\nDe PLC, de besturingscomputer van de machine, kan per station op elk moment de machinestatussen loggen: draaien, storing, starved (wacht op een onderdeel van stroomopwaarts, de stations ervoor) of blocked (kan zijn onderdeel niet kwijt stroomafwaarts, aan de stations erna). Is een station vaak starved, dan wacht het op iets ervoor; vaak blocked, op iets erna.',
-        'De verborgen bottleneck is het station dat het grootste deel van de tijd draait en zelden starved of blocked is. Dat is niet altijd het station met de langzaamste cyclus op papier: een snel station met veel microstops kan de lijn ophouden.\n\nZoek hem op in de statusdata, en zet daar de verbeterkracht en de bufferbescherming neer. Kijk na elke verbetering opnieuw, want de bottleneck verschuift.',
-        'In een star gekoppelde lijn, zonder buffers, vermenigvuldigen beschikbaarheden zich: vier machines van 90% geven 0,9 tot de macht 4, zo’n 66%, en vijf van 95% geven zo’n 77%. Buffers winnen daar een deel van terug.\n\nMeet de lijn-OEE bij de bottleneck of aan het eind van de lijn, tegen de ideale cyclus van de bottleneck: de snelste cyclus waarvoor hij gebouwd is.',
-        'Een robot is niet vanzelf sneller. Een robotstation met een cyclus van 36 seconden maakt er op papier 100 per uur. Bij 90% beschikbaarheid en 20 microstops per uur van elk 30 seconden (10 van de 60 minuten kwijt, dus hij draait 50/60 = 0,83 van de tijd) haalt hij echt 100 × 0,9 × 0,83 = 75 per uur, minder dan een mens die steeds 45 seconden per product doet en er 80 maakt.\n\nDe scherpe vraag: “hoeveel stops per uur, en hoe lang duurt elke stop?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'Een bottellijn heeft zes machines achter elkaar. Op het scherm van elke machine staat een beschikbaarheid boven 90%. De lijn-OEE is 58%. Het team wil de vuller vervangen, de machine die de flessen vult, die op papier de langzaamste is.\n\nDe volgorde is vuller, sluiter (zet de doppen erop), etiketteerder. PLC-data van een week: vuller draait 71%, blocked 22%; sluiter draait 68%, blocked 25%; etiketteerder draait 74%, storing 23%, starved 2%, blocked 1%. De etiketteerder logt zo’n 40 stops per uur, de meeste korter dan een minuut.',
-        ask: 'Wat zou jij nu doen?',
-        reveal: 'De etiketteerder is de echte bottleneck: hij draait het grootste deel van de tijd, wacht bijna nooit, en de sluiter en vuller ervoor zijn zo’n kwart van de tijd blocked. Een nieuwe vuller zou alleen vaker blocked zijn, dus levert niks op.\n\nDe etiketteerder verliest bijna een kwart van zijn tijd aan 40 microstops per uur, dus focus daar: log een week de stopredenen, los de top twee op, en kijk of een grotere buffer vóór de etiketteerder helpt. Kijk daarna opnieuw naar de statusdata, want de bottleneck kan verschuiven.',
-      },
     },
     {
       id: 'eng.lines.stoppages',
@@ -3594,20 +3874,100 @@ export default {
             'Bij het nieuwste alarm',
             'Bij het alarm dat het vaakst komt',
             'Bij de alarmen gesorteerd op verloren tijd, en op aantal',
-            'Bij allemaal tegelijk',
+            'Bij de alarmen uit de log in één keer',
           ],
           answer: 'Bij de alarmen gesorteerd op verloren tijd, en op aantal',
           why: 'Verloren tijd laat zien waar de meeste output heen gaat; het aantal laat de vele korte stops zien.',
         },
       ],
+      parts: [
+        {
+        id: 'log',
+        title: 'De alarmlog',
+        teach: [
+          'Elke stop laat een spoor achter in de PLC: de alarmlog, een lijst met tijd, alarmcode, tekst en duur. Ruwe logs misleiden, want één vastloper kan vijf alarmen achter elkaar geven.\n\nHet first-out alarm is het eerste alarm in zo’n keten, meestal de oorzaak; de rest volgt eruit. Vraag of de machine first-out vastlegt. Zo niet, dan jagen mensen op symptomen, zoals “deur open”, terwijl de echte oorzaak een vastgelopen toevoer was.',
+        ],
+        why: [
+          'Een storing kan een hele keten alarmen afvuren, dus de log toont veel regels voor één oorzaak. Het eerste alarm in de keten wijst naar de oorzaak; de rest klinkt na als echo’s.',
+        ],
+        simpler: [
+          'Denk aan rijen dominostenen. Valt de beginsteen om, dan volgen de rest binnen seconden, en camerabeelden laten tientallen stenen rammelen. Alleen die beginval vertelt wat het startte.',
+        ],
+        ask: ['r1', 'r4'],
+      },
+        {
+        id: 'pareto',
+        title: 'Pareto op aantal en minuten',
+        teach: [
+          'Zet de stops in een pareto-diagram: staven van groot naar klein. Maak hem twee keer. Op aantal zie je de microstops (stops van seconden tot een paar minuten): veel, kort en vaak genegeerd. Op verloren minuten zie je de lange storingen.\n\nMeestal pakken een paar oorzaken het grootste deel van het verlies. Gebruik per machine een korte, vaste lijst stopredenen, geen vrije tekst, anders loopt het diagram vol met “overig”.',
+        ],
+        why: [
+          'Sorteren op aantal en op minuten beantwoordt twee vragen: wat stopt het vaakst en wat kost de meeste tijd. Enkele oorzaken domineren meestal beide, dus de top van het diagram is waar inspanning loont.',
+        ],
+        simpler: [
+          'Denk aan huishoudboekjes. Uitgaven van groot naar klein ordenen toont snel dat de huur en andere grote posten het meeste geld opslokken, terwijl de vele kleine posten nauwelijks tellen. Stops zo ordenen laat zien waar besparen loont.',
+        ],
+        pictures: [
+          {
+            id: 'eng.lines.stoppages.pareto',
+            alt: 'Hetzelfde pareto-diagram twee keer: op aantal laat het microstops zien, op verloren minuten de lange storingen.',
+          },
+        ],
+        ask: ['r2', 'r0'],
+      },
+        {
+        id: 'mes',
+        title: 'MES en redenen',
+        teach: [
+          'Een MES, een manufacturing execution system (de softwarelaag boven de PLC’s), haalt statussen en alarmen op uit elke PLC en voegt de order, de variant, de dienst en de reden van de operator toe. Het laat de lijn-OEE live zien.\n\nEen bekende valkuil: bij elke stop van 20 seconden om een reden vragen. Operators kiezen dan het eerste item uit de lijst om door te kunnen, en de data is waardeloos. Gangbaar: korte stops automatisch indelen op de alarmcode, en mensen alleen naar de lange vragen.',
+        ],
+        why: [
+          'Statussen, alarmen, orders en diensten op één plek koppelen toont de hele lijn, niet één machine. Maar bij elke korte stop een reden eisen laat mensen klikken wat dan ook, dus korte stops moeten via de alarmcode worden ingedeeld.',
+        ],
+        simpler: [
+          'Denk aan luchtverkeersleidingstorens. Ze voegen de positie van elk vliegtuig samen tot live overzicht, maar vragen piloten niet om elke kleine koerswijziging uit te leggen. Automatische data dekt de kleine dingen, mensen leggen de grote uit.',
+        ],
+        ask: ['r3', 'c0'],
+      },
+        {
+        id: 'routine',
+        title: 'Van data naar actie',
+        teach: [
+          'Data helpt pas als iemand ermee aan de slag gaat. Een kort dagelijks overleg aan de lijn bekijkt de topstops van gisteren, geeft elke stop een eigenaar en checkt het pareto-diagram opnieuw na een verbetering.\n\nVragen die geloofwaardig klinken: “Leggen jullie first-out alarmen vast? Waar ligt de grens tussen een microstop en een storing? Wie kijkt elke ochtend naar de top drie, en wat is er vorige maand veranderd?”',
+        ],
+        why: [
+          'Een diagram zonder eigenaar verandert niets, want niemand wordt gevraagd te handelen. Dagelijks naar de topstops kijken, met een naam per stop en een controle na de verbetering, maakt van data verbetering.',
+        ],
+        simpler: [
+          'Denk aan korte teamoverleggen voor wedstrijden. Het team kijkt naar wat gisteren misging, geeft elk probleem aan iemand en controleert de volgende keer of het beter ging.',
+        ],
+        pictures: [
+          {
+            id: 'eng.lines.stoppages.routine',
+            alt: 'Het dagelijkse overleg: topstops van gisteren, een eigenaar per stop, pareto opnieuw checken.',
+          },
+        ],
+        example: {
+          kind: 'faded',
+          text: 'De alarmlog van een assemblagelijn over één week van 10 diensten toont drie topalarmen. “Onderdeel niet aanwezig in nest”: 1.200 keer, elk 20 seconden. “Servostoring”: 6 keer, elk 25 minuten. “Deur geopend”: 300 keer, elk 30 seconden.\n\nStap 1, verloren tijd: onderdeel niet aanwezig kost ongeveer 400 minuten; servostoring ongeveer 150 minuten; deur geopend ook ongeveer 150 minuten.',
+          ask: 'Welke pak je als eerste aan, en hoe?',
+          reveal: '“Onderdeel niet aanwezig” staat bovenaan op aantal én op minuten: 120 microstops per dienst. Waarschijnlijk een toevoerprobleem, dus check eerst de first-out data: is het het eerste alarm, of het gevolg van een vastgelopen toevoer? Kijk dan naar de toevoer, bijvoorbeeld met een slow-motion video.\n\nVraag waarom de deur 300 keer opengaat: waarschijnlijk om diezelfde onderdelen los te halen, dus dat verdwijnt misschien met de eerste oplossing. De servostoring is zeldzaam maar lang; die gaat als aparte zaak naar onderhoud.',
+        },
+        ask: ['r5', 'c1'],
+      },
+      ],
       said: 'Wat engineers zeggen: “Vertrouw niet op het topalarm, vertrouw op de first-out.” Het eerste alarm in een keten is meestal de oorzaak.',
       recall: [
         {
-          q: 'Een alarm komt 900 keer in een week en elke stop duurt 20 seconden. Hoeveel minuten productie kost dat die week?',
-          number: 300,
-          tolerance: 1,
-          unit: 'min',
-          why: '900 × 20 = 18.000 seconden; 18.000 / 60 = 300 minuten.',
+          q: 'Een alarm komt in een week veel keer voor en elke stop duurt maar 20 seconden. Waarom kan het toch meer kosten dan een zeldzame storing van 25 minuten?',
+          options: [
+            'Korte stops tellen op tot meer verloren tijd dan een zeldzame storing',
+            'Een korte stop kost per keer meer tijd dan een lange storing',
+            'Een zeldzame storing telt niet mee in de verloren tijd van de OEE',
+            'Alarmen van korte stops zijn meestal first-out alarmen',
+          ],
+          answer: 'Korte stops tellen op tot meer verloren tijd dan een zeldzame storing',
+          why: 'Vaak herhaalde microstops tellen op tot meer verloren tijd dan een zeldzame, lange storing.',
         },
         {
           q: 'Wat is een first-out alarm?',
@@ -3624,7 +3984,7 @@ export default {
           q: 'Waarom maak je een pareto-diagram van stops zowel op aantal als op verloren minuten?',
           options: [
             'Aantal toont de vele korte stops, minuten tonen waar de meeste tijd heen gaat',
-            'Aantal klopt nooit',
+            'Aantal klopt niet zonder minuten',
             'Minuten bevatten ook kwaliteitsverlies',
             'Het MES vraagt erom',
           ],
@@ -3641,6 +4001,47 @@ export default {
           ],
           answer: 'Ze kiezen maar een reden om door te kunnen, dus de data wordt onbetrouwbaar',
           why: 'Korte stops kun je beter automatisch indelen op de alarmcode.',
+        },
+        {
+          q: 'Waarom geeft een rauwe alarmlog van een lijn een misleidend beeld van de echte oorzaken van de stops?',
+          options: [
+            'Eén storing kan een hele rij alarmen veroorzaken',
+            'De PLC legt de grote storingen niet vast in de log',
+            'Alarmen komen pas na een week in de log terecht',
+            'De log bevat de alarmen van de operator, niet die van de machine',
+          ],
+          answer: 'Eén storing kan een hele rij alarmen veroorzaken',
+          why: 'Eén vastloper kan vijf alarmen na elkaar afvuren, dus de rauwe log toont veel regels voor één oorzaak.',
+        },
+        {
+          q: 'Wat zorgt ervoor dat data uit een alarmlog of pareto echt tot een verbetering van de lijn leidt?',
+          options: [
+            'Een eigenaar per topstop en dagelijks opnieuw naar het pareto kijken',
+            'Een groter scherm voor de alarmen van de lijn',
+            'Operators bij een stop een reden laten typen in het MES',
+            'Een maandelijks rapport over de stops voor de directie',
+          ],
+          answer: 'Een eigenaar per topstop en dagelijks opnieuw naar het pareto kijken',
+          why: 'Data helpt alleen als iemand erop handelt: een naam per topstop en een controle na elke verbetering.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke term aan de omschrijving.',
+          kind: 'match',
+          pairs: [
+            ['First-out alarm', 'Het eerste alarm in een keten, meestal de oorzaak'],
+            ['Microstop', 'Stop van seconden tot een paar minuten'],
+            ['Pareto-diagram', 'Staven van groot naar klein'],
+            ['MES', 'Verzamelt statussen en alarmen van alle PLC’s'],
+          ],
+          why: 'Het first-out alarm is de oorzaak, microstops zijn de korte stops, het pareto ordent ze en het MES verzamelt de data.',
+        },
+        {
+          q: 'Zet de stappen van het dagelijkse overleg bij de lijn in de goede volgorde.',
+          kind: 'order',
+          items: ['Kijken naar de topstops van gisteren', 'Elke topstop een eigenaar geven', 'Na een verbetering het pareto opnieuw controleren'],
+          why: 'Het overleg kijkt naar de stops, geeft ze een eigenaar en controleert na een verbetering of het pareto verandert.',
         },
       ],
       situation: {
@@ -3672,30 +4073,6 @@ export default {
           def: 'Manufacturing execution system: software die machinedata verzamelt en koppelt aan orders, diensten en redenen.',
         },
       ],
-      pictures: [
-        {
-          id: 'eng.lines.stoppages.pareto',
-          after: 1,
-          alt: 'Hetzelfde pareto-diagram twee keer: op aantal laat het microstops zien, op verloren minuten de lange storingen.',
-        },
-        {
-          id: 'eng.lines.stoppages.routine',
-          after: 3,
-          alt: 'Het dagelijkse overleg: topstops van gisteren, een eigenaar per stop, pareto opnieuw checken.',
-        },
-      ],
-      teach: [
-        'Elke stop laat een spoor achter in de PLC: de alarmlog, een lijst met tijd, alarmcode, tekst en duur. Ruwe logs misleiden, want één vastloper kan vijf alarmen achter elkaar geven.\n\nHet first-out alarm is het eerste alarm in zo’n keten, meestal de oorzaak; de rest volgt eruit. Vraag of de machine first-out vastlegt. Zo niet, dan jagen mensen op symptomen, zoals “deur open”, terwijl de echte oorzaak een vastgelopen toevoer was.',
-        'Zet de stops in een pareto-diagram: staven van groot naar klein. Maak hem twee keer. Op aantal zie je de microstops (stops van seconden tot een paar minuten): veel, kort en vaak genegeerd. Op verloren minuten zie je de lange storingen.\n\nMeestal pakken een paar oorzaken het grootste deel van het verlies. Gebruik per machine een korte, vaste lijst stopredenen, geen vrije tekst, anders loopt het diagram vol met “overig”.',
-        'Een MES, een manufacturing execution system (zie eng.industry40), haalt statussen en alarmen op uit elke PLC en voegt de order, de variant, de dienst en de reden van de operator toe. Het laat de lijn-OEE live zien.\n\nEen bekende valkuil: bij elke stop van 20 seconden om een reden vragen. Operators kiezen dan het eerste item uit de lijst om door te kunnen, en de data is waardeloos. Gangbaar: korte stops automatisch indelen op de alarmcode, en mensen alleen naar de lange vragen.',
-        'Data helpt pas als iemand ermee aan de slag gaat. Een kort dagelijks overleg aan de lijn bekijkt de topstops van gisteren, geeft elke stop een eigenaar en checkt het pareto-diagram opnieuw na een verbetering.\n\nVragen die geloofwaardig klinken: “Leggen jullie first-out alarmen vast? Waar ligt de grens tussen een microstop en een storing? Wie kijkt elke ochtend naar de top drie, en wat is er vorige maand veranderd?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'De alarmlog van een assemblagelijn over één week van 10 diensten toont drie topalarmen. “Onderdeel niet aanwezig in nest”: 1.200 keer, elk 20 seconden. “Servostoring”: 6 keer, elk 25 minuten. “Deur geopend”: 300 keer, elk 30 seconden.\n\nStap 1, verloren tijd: onderdeel niet aanwezig 1.200 × 20 = 24.000 seconden, 400 minuten; servostoring 6 × 25 = 150 minuten; deur geopend 300 × 30 = 9.000 seconden, 150 minuten.',
-        ask: 'Welke pak je als eerste aan, en hoe?',
-        reveal: '“Onderdeel niet aanwezig” staat bovenaan op aantal én op minuten: 120 microstops per dienst. Waarschijnlijk een toevoerprobleem, dus check eerst de first-out data: is het het eerste alarm, of het gevolg van een vastgelopen toevoer? Kijk dan naar de toevoer, bijvoorbeeld met een slow-motion video.\n\nVraag waarom de deur 300 keer opengaat: waarschijnlijk om diezelfde onderdelen los te halen, dus dat verdwijnt misschien met de eerste oplossing. De servostoring is zeldzaam maar lang; die gaat als aparte zaak naar onderhoud.',
-      },
     },
     {
       id: 'eng.lines.autobasics',

@@ -464,11 +464,15 @@ export default {
       said: 'What engineers say: “The buffer is there, but it never fills up again before the next stop.” That means the station in front of it has too little spare capacity.',
       recall: [
         {
-          q: 'A station after a buffer takes 40 seconds per product. The station before the buffer has stops of up to 4 minutes. How many places does the buffer need to keep the station after it fed?',
-          number: 6,
-          tolerance: 0.5,
-          unit: 'places',
-          why: '4 minutes = 240 seconds; 240 / 40 = 6 places.',
+          q: 'A station after a buffer takes 40 seconds per product. The station before the buffer has stops of up to 4 minutes. How do you size the buffer to keep the station after it fed?',
+          options: [
+            'Divide the longest stop by the cycle time after the buffer: about 6 places',
+            'Take the cycle time before the buffer and double it',
+            'Use the shortest stop, because longer stops need other measures',
+            'Count the stations in the line and add a place for each',
+          ],
+          answer: 'Divide the longest stop by the cycle time after the buffer: about 6 places',
+          why: 'The buffer must hold what the station after it uses during the longest stop: 240 seconds at 40 seconds each is 6 places.',
         },
         {
           q: 'The station before a buffer is only slightly faster than the station after it. What does that mean for the buffer after a long stop?',
@@ -3277,14 +3281,81 @@ export default {
           why: 'An actuator makes something move; the others detect or report something.',
         },
       ],
+      parts: [
+        {
+        id: 'three',
+        title: 'Sensor, PLC, actuator',
+        teach: [
+          'Every automated machine has three parts. A sensor sees something: is a part there, is the door closed, has the pressure been reached? The PLC, the programmable logic controller, is the small industrial computer in the control cabinet that decides what happens next. An actuator acts: a pneumatic cylinder (air pushes a piston out), a motor, a valve, a gripper.\n\nSo a machine works like a person: eyes, a brain and hands.',
+        ],
+        why: [
+          'A machine needs something to sense the situation, something to decide and something to act, so these roles are separate parts. The PLC sits in between and links what is sensed to what happens.',
+        ],
+        simpler: [
+          'Think of an elevator. The buttons and floor sensors see where people want to go, the controller decides which floor comes next, and the motor and brakes do the moving. None of these parts can do the others’ job.',
+        ],
+        film: true,
+        ask: ['r4'],
+      },
+        {
+        id: 'io',
+        title: 'Inputs and outputs',
+        teach: [
+          'Each sensor is wired to an input of the PLC, each actuator to an output: together the I/O. Most inputs are simply on or off, usually at 24 volts: part present, yes or no. Some are analogue and carry a value, such as a pressure or a temperature.\n\nWhen a machine stops, the question is almost always: which input did the PLC wait for, and did it come?',
+        ],
+        why: [
+          'Wiring each sensor and actuator to a numbered input or output makes the program a set of questions about named signals. A stopped machine can then be debugged by asking which input never came.',
+        ],
+        simpler: [
+          'Think of a light switch and a bulb. The switch sends on or off, and the lamp reacts. If the lamp stays dark, you ask whether the switch sent its signal, not whether the electricity is wrong everywhere.',
+        ],
+        ask: ['r1', 'c0'],
+      },
+        {
+        id: 'scan',
+        title: 'The scan cycle',
+        teach: [
+          'The PLC works in a scan cycle: read all inputs, run the program from top to bottom, write all outputs, and start again. One scan typically takes from a few to some tens of milliseconds, fast enough for most machines.\n\nThe program is often written as a ladder diagram, which looks like an electrical drawing with rungs, or as structured text. The standard IEC 61131-3 defines these languages, so programs from different brands look alike, although each brand keeps its own software.',
+        ],
+        why: [
+          'The PLC repeats the same cycle over and over so fast that the machine seems to react at once. Standard languages mean engineers from different brands can read each other’s programs.',
+        ],
+        simpler: [
+          'Think of a lighthouse beam that sweeps round again and again. Between sweeps nothing is seen, but the sweeps follow each other so fast that ships always get a warning in time. A PLC scan works like that sweep.',
+        ],
+        ask: ['r0', 'c1'],
+      },
+        {
+        id: 'steps',
+        title: 'HMI and program steps',
+        teach: [
+          'The operator talks to the machine through the HMI, the human-machine interface: the touch screen that shows the state, the alarms and the recipes.\n\nThe program runs in steps: wait for part, clamp, check, press, release. If the condition for the next step never comes, the machine waits, which is why a dirty or shifted sensor can stop a whole line. An interlock, a rule in the PLC that blocks the next step until all checks are OK, works the same way.',
+        ],
+        why: [
+          'A program in steps goes on only when the condition of the current step is met. If a sensor never confirms, the machine waits for ever, which is why a dirty sensor can stop a line.',
+        ],
+        simpler: [
+          'Think of flat-pack furniture instructions. You do not start the next step before the part in the current step sits right. If a screw is missing, you wait, and nothing in the instructions moves on by itself.',
+        ],
+        example: {
+          kind: 'worked',
+          text: 'A press station stops and the stack light turns yellow. The HMI says: “Step 3: waiting for clamp closed”.\n\nRead it like the PLC. In step 2 it switched on the output “close clamp”, which opens an air valve so a cylinder pushes the clamp. Step 3 waits for the input “clamp closed”, a small sensor on the cylinder. With a scan cycle of 10 milliseconds, the PLC has checked that input 100 times per second; it is not slow, it is waiting.\n\nSo look at the clamp. Is it closed? Then the sensor is the problem: shifted, dirty or a broken cable. Is it open? Then the air or the valve is the problem.',
+        },
+        ask: ['r2', 'r3'],
+      },
+      ],
       said: 'What technicians say: “It’s hanging in step 3, it never gets clamp closed.” They read the step number on the HMI before they touch anything.',
       recall: [
         {
-          q: 'A PLC has a scan cycle of 20 milliseconds. How many times per second does it read its inputs?',
-          number: 50,
-          tolerance: 0.5,
-          unit: 'times',
-          why: '1,000 ms / 20 ms = 50 times per second.',
+          q: 'A machine waits in step 3 for an input, while the PLC scan takes only a few milliseconds. What does that tell you?',
+          options: [
+            'The PLC is too slow for the machine',
+            'The PLC is not slow, it is waiting for the input',
+            'The program has to be scanned faster',
+            'The actuator is faster than the scan',
+          ],
+          answer: 'The PLC is not slow, it is waiting for the input',
+          why: 'The scan is fast; the machine waits because the input of the step does not come.',
         },
         {
           q: 'Which of these is an input of the PLC?',
@@ -3303,6 +3374,36 @@ export default {
           options: ['Whether the PLC needs replacing', 'Whether the actuator really moved', 'Whether the program needs rewriting', 'Whether the takt is right'],
           answer: 'Whether the actuator really moved',
           why: 'If it moved, the sensor is at fault; if not, the air, the valve or the drive.',
+        },
+        {
+          q: 'Which parts of a machine play the roles of eyes, brain and hands?',
+          options: [
+            'The PLC, the sensor and the HMI respectively',
+            'The sensor, the PLC and the actuator respectively',
+            'The actuator, the HMI and the sensor respectively',
+            'The HMI, the actuator and the PLC respectively',
+          ],
+          answer: 'The sensor, the PLC and the actuator respectively',
+          why: 'The sensor sees, the PLC decides and the actuator acts.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Sensor', 'Wired to an input of the PLC'],
+            ['Actuator', 'Wired to an output of the PLC'],
+            ['HMI', 'Touch screen with state, alarms and recipes'],
+            ['Interlock', 'A rule that blocks the next step until all checks are OK'],
+          ],
+          why: 'Sensors give inputs, actuators take outputs, the HMI shows it and an interlock holds the next step back.',
+        },
+        {
+          q: 'Put the steps of a scan cycle in the right order.',
+          kind: 'order',
+          items: ['Read all inputs', 'Run the program from top to bottom', 'Write all outputs', 'Start again'],
+          why: 'A scan reads the inputs, runs the program, writes the outputs and starts again.',
         },
       ],
       situation: {
@@ -3342,16 +3443,6 @@ export default {
           def: 'A PLC programming language that looks like an electrical drawing with rungs.',
         },
       ],
-      teach: [
-        'Every automated machine has three parts. A sensor sees something: is a part there, is the door closed, has the pressure been reached? The PLC, the programmable logic controller, is the small industrial computer in the control cabinet that decides what happens next. An actuator acts: a pneumatic cylinder (air pushes a piston out), a motor, a valve, a gripper.\n\nSo a machine works like a person: eyes, a brain and hands.',
-        'Each sensor is wired to an input of the PLC, each actuator to an output: together the I/O. Most inputs are simply on or off, usually at 24 volts: part present, yes or no. Some are analogue and carry a value, such as a pressure or a temperature.\n\nWhen a machine stops, the question is almost always: which input did the PLC wait for, and did it come?',
-        'The PLC works in a scan cycle: read all inputs, run the program from top to bottom, write all outputs, and start again. One scan typically takes from a few to some tens of milliseconds, fast enough for most machines.\n\nThe program is often written as a ladder diagram, which looks like an electrical drawing with rungs, or as structured text. The standard IEC 61131-3 defines these languages, so programs from different brands look alike, although each brand keeps its own software.',
-        'The operator talks to the machine through the HMI, the human-machine interface: the touch screen that shows the state, the alarms and the recipes.\n\nThe program runs in steps: wait for part, clamp, check, press, release. If the condition for the next step never comes, the machine waits, which is why a dirty or shifted sensor can stop a whole line. An interlock, a rule in the PLC that blocks the next step until all checks are OK, works the same way.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'A press station stops and the stack light turns yellow. The HMI says: “Step 3: waiting for clamp closed”.\n\nRead it like the PLC. In step 2 it switched on the output “close clamp”, which opens an air valve so a cylinder pushes the clamp. Step 3 waits for the input “clamp closed”, a small sensor on the cylinder. With a scan cycle of 10 milliseconds, the PLC has checked that input 100 times per second; it is not slow, it is waiting.\n\nSo look at the clamp. Is it closed? Then the sensor is the problem: shifted, dirty or a broken cable. Is it open? Then the air or the valve is the problem.',
-      },
     },
     {
       id: 'eng.lines.safety',
@@ -3371,6 +3462,80 @@ export default {
           why: 'Releasing or resetting an emergency stop must never restart the machine by itself.',
         },
       ],
+      parts: [
+        {
+        id: 'assess',
+        title: 'Risk assessment and guarding',
+        teach: [
+          'Machine safety starts with a risk assessment: who can get hurt, how, how badly and how often? Then the order of measures: design the hazard away, then guard it, then warn and instruct.\n\nGuarding is fixed fences, doors with an interlock (here a safety switch that stops the dangerous motion when the door opens) and light curtains, rows of light beams that stop the machine when a hand breaks them.',
+        ],
+        why: [
+          'Removing the hazard works for good, a guard works while it stays in place, and a warning depends on people. So the order of measures follows how much each one depends on behaviour.',
+        ],
+        simpler: [
+          'Think of a swimming pool. Not building a deep end removes the danger, a fence with a self-closing gate guards against it, and a sign saying no running only warns. The sign relies on people, the fence does not.',
+        ],
+        pictures: [
+          {
+            id: 'eng.lines.safety.order',
+            alt: 'The order of measures: design the hazard away, guard it, warn and instruct.',
+          },
+        ],
+        ask: ['r4', 'c0'],
+      },
+        {
+        id: 'estop',
+        title: 'The emergency stop',
+        teach: [
+          'The emergency stop is the red button on a yellow background. It stops the machine, by cutting power at once or by braking first and then cutting power (stop category 0 or 1 in EN 60204-1), it stays pressed in, and resetting it must not restart anything.\n\nIt is an extra measure for when something goes wrong. It never replaces guarding: a machine that is only safe if someone reaches the button in time is not safe.',
+        ],
+        why: [
+          'An emergency stop is used when the normal protection has failed, so it must work at once and stay put until deliberately reset. A machine that depends on it as its main protection is already unsafe.',
+        ],
+        simpler: [
+          'Think of life jackets on a sailing trip. They are there for the moment something goes wrong, not for steering the vessel safely. A plan that relies on them instead of staying on board is already a poor plan.',
+        ],
+        ask: ['r2', 'c1'],
+      },
+        {
+        id: 'pl',
+        title: 'Performance levels',
+        teach: [
+          'A safety function is what the safety system does, such as “door opens, robot stops”. ISO 13849-1 sets how reliable it must be, as a performance level from PL a (lowest) to PL e (highest).\n\nThe risk assessment sets the required level from three questions: how severe is the injury, how often is someone exposed, and can they get out of the way? To reach that level, the safety function runs on a safety relay or safety PLC, built and tested for it, not on the normal PLC.',
+        ],
+        why: [
+          'The more severe, frequent and unavoidable the danger, the more reliable the safety function must be. A performance level turns those answers into a requirement for the hardware and the design.',
+        ],
+        simpler: [
+          'Think of an earthquake building code. A hospital in a quake zone must withstand far more than a garden shed, because the harm is higher and people cannot easily leave. The required strength follows the risk.',
+        ],
+        pictures: [
+          {
+            id: 'eng.lines.safety.level',
+            alt: 'Three questions set the performance level: severity, exposure and getting away.',
+          },
+        ],
+        example: {
+          kind: 'worked',
+          text: 'An operator opens the door of a robot cell about 10 times per hour to take out finished parts. The safety function: “door opens, robot stops”. Which performance level does it need?\n\nSeverity: a robot arm can cause serious, lasting injury, so severe. Exposure: we assume 10 times an hour counts as frequent; that is our reading, not a number from the standard. Avoiding: in this zone the robot moves slowly, so getting out of the way is possible.\n\nIn the risk graph of ISO 13849-1, severe, frequent and possible to avoid gives PL d. Had the robot been fast, so hard to avoid, it would be PL e. The door switch, the safety relay and the robot’s stop must reach that level together.',
+        },
+        ask: ['r0', 'r3'],
+      },
+        {
+        id: 'ce',
+        title: 'CE marking and the rules',
+        teach: [
+          'In the EU a machine needs CE marking: the maker declares it meets the safety rules, backed by a risk assessment and a technical file. Today that is the Machinery Directive 2006/42/EC. From 20 January 2027 the Machinery Regulation (EU) 2023/1230 replaces it; machines placed on the market before then under the Directive may stay in use.\n\nWatch out: whoever links machines into a line, or substantially modifies one, can become the maker in law and then owes the CE marking.',
+        ],
+        why: [
+          'CE marking is the maker’s own declaration that the machine meets the rules, so the maker needs the risk assessment and file to back it up. Linking machines or changing one a lot can make you that maker.',
+        ],
+        simpler: [
+          'Think of the rating label on a household appliance. It says the maker takes responsibility for meeting the rules, and the maker must be able to show the tests behind it. Anyone who rebuilds the appliance takes over that responsibility.',
+        ],
+        ask: ['r1'],
+      },
+      ],
       said: 'What safety engineers say: “Which PL did the risk assessment ask for, and what did you build?” Required and built must match.',
       recall: [
         {
@@ -3381,21 +3546,56 @@ export default {
         },
         {
           q: 'From when does the EU Machinery Regulation 2023/1230 apply in place of the Machinery Directive?',
-          options: ['It has applied since 2006', 'From 20 January 2027', 'From 2030', 'Only for new robots'],
+          options: ['It has applied since 2006', 'From 20 January 2027', 'From 2030', 'For new robots'],
           answer: 'From 20 January 2027',
           why: 'It replaces Directive 2006/42/EC from that date.',
         },
         {
           q: 'Why is an emergency stop never enough on its own?',
-          options: ['It is too expensive', 'It only works on robots', 'Someone must reach it in time; guarding prevents the danger', 'It needs a PLC'],
+          options: ['It is too expensive', 'It works on robots', 'Someone must reach it in time; guarding prevents the danger', 'It needs a PLC'],
           answer: 'Someone must reach it in time; guarding prevents the danger',
           why: 'It is an extra measure for when something goes wrong, not the protection itself.',
         },
         {
-          q: 'In the ISO 13849-1 risk graph: injury severe, exposure frequent, avoiding hardly possible. Which required performance level follows?',
-          options: ['PL a', 'PL c', 'PL d', 'PL e'],
-          answer: 'PL e',
-          why: 'All three answers point to the highest risk, so the highest level.',
+          q: 'Which questions together set the required performance level in the risk graph of ISO 13849-1?',
+          options: [
+            'How expensive the machine is, how old and how large',
+            'How severe the injury is, how often someone is exposed and whether they can get away',
+            'How many operators there are, how often they train and how long the shift is',
+            'Which PLC is fitted, which brand the relays are and what colour the cabinet is',
+          ],
+          answer: 'How severe the injury is, how often someone is exposed and whether they can get away',
+          why: 'Severity, exposure and the chance to get away together set the required level.',
+        },
+        {
+          q: 'In which order do you apply measures against a hazard on a machine?',
+          options: [
+            'Warn first, then guard, then design the hazard away',
+            'Design the hazard away, then guard, then warn and instruct',
+            'Guard first, then instruct, then fit an emergency stop',
+            'Fit an emergency stop first, and do the risk assessment afterwards',
+          ],
+          answer: 'Design the hazard away, then guard, then warn and instruct',
+          why: 'Whatever removes the hazard goes first, guarding follows, and warning and instructing are the weakest measures.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the measures against a machine hazard from strong to weak.',
+          kind: 'order',
+          items: ['Design the hazard away', 'Guard the hazard', 'Warn and instruct'],
+          why: 'Designing it away works for good, a guard works while it stays in place, and warnings depend on people.',
+        },
+        {
+          q: 'Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['Stop category 0', 'Cut power at once'],
+            ['Stop category 1', 'Brake first, then cut power'],
+            ['PL a', 'Lowest demand on reliability'],
+            ['PL e', 'Highest demand on reliability'],
+          ],
+          why: 'The stop categories describe how the emergency stop stops, the PLs how reliable the safety function must be.',
         },
       ],
       situation: {
@@ -3431,28 +3631,6 @@ export default {
           def: 'EU Regulation 2023/1230, which replaces the Machinery Directive from 20 January 2027.',
         },
       ],
-      pictures: [
-        {
-          id: 'eng.lines.safety.order',
-          after: 0,
-          alt: 'The order of measures: design the hazard away, guard it, warn and instruct.',
-        },
-        {
-          id: 'eng.lines.safety.level',
-          after: 2,
-          alt: 'Three questions set the performance level: severity, exposure and getting away.',
-        },
-      ],
-      teach: [
-        'Machine safety starts with a risk assessment: who can get hurt, how, how badly and how often? Then the order of measures: design the hazard away, then guard it, then warn and instruct.\n\nGuarding is fixed fences, doors with an interlock (here a safety switch that stops the dangerous motion when the door opens) and light curtains, rows of light beams that stop the machine when a hand breaks them.',
-        'The emergency stop is the red button on a yellow background. It stops the machine, by cutting power at once or by braking first and then cutting power (stop category 0 or 1 in EN 60204-1), it stays pressed in, and resetting it must not restart anything.\n\nIt is an extra measure for when something goes wrong. It never replaces guarding: a machine that is only safe if someone reaches the button in time is not safe.',
-        'A safety function is what the safety system does, such as “door opens, robot stops”. ISO 13849-1 sets how reliable it must be, as a performance level from PL a (lowest) to PL e (highest).\n\nThe risk assessment sets the required level from three questions: how severe is the injury, how often is someone exposed, and can they get out of the way? To reach that level, the safety function runs on a safety relay or safety PLC, built and tested for it, not on the normal PLC.',
-        'In the EU a machine needs CE marking: the maker declares it meets the safety rules, backed by a risk assessment and a technical file. Today that is the Machinery Directive 2006/42/EC. From 20 January 2027 the Machinery Regulation (EU) 2023/1230 replaces it; machines placed on the market before then under the Directive may stay in use.\n\nWatch out: whoever links machines into a line, or substantially modifies one, can become the maker in law and then owes the CE marking.',
-      ],
-      example: {
-        kind: 'worked',
-        text: 'An operator opens the door of a robot cell about 10 times per hour to take out finished parts. The safety function: “door opens, robot stops”. Which performance level does it need?\n\nSeverity: a robot arm can cause serious, lasting injury, so severe. Exposure: we assume 10 times an hour counts as frequent; that is our reading, not a number from the standard. Avoiding: in this zone the robot moves slowly, so getting out of the way is possible.\n\nIn the risk graph of ISO 13849-1, severe, frequent and possible to avoid gives PL d. Had the robot been fast, so hard to avoid, it would be PL e. The door switch, the safety relay and the robot’s stop must reach that level together.',
-      },
     },
     {
       id: 'eng.lines.oee_auto',
@@ -3467,6 +3645,85 @@ export default {
           answer: 'Micro-stops of seconds to a few minutes',
           why: 'Short jams are reset quickly and rarely written down, but they add up to a large share of lost time.',
         },
+      ],
+      parts: [
+        {
+        id: 'oee',
+        title: 'OEE and micro-stops',
+        teach: [
+          'OEE, overall equipment effectiveness, is the share of the ideal output a line really makes: availability (is it running?) × performance (at full speed?) × quality (good parts?).\n\nOn automated lines the big hidden loss is micro-stops: stops of a few seconds to a few minutes, such as a part stuck in a feeder (the device that supplies parts), a sensor misreading, an operator pressing reset. They are rarely written down, yet often cost 10 to 20% of output.',
+        ],
+        why: [
+          'Short stops are reset quickly and rarely written down, so they hide from hand records but add up over a shift. OEE multiplies availability, performance and quality, so each loss lowers the whole.',
+        ],
+        simpler: [
+          'Think of a dripping tap. Each drop is tiny and nobody keeps count, yet the bucket underneath fills up over a day. Micro-stops drain output in the same quiet way.',
+        ],
+        film: true,
+        ask: ['r3', 'c1'],
+      },
+        {
+        id: 'states',
+        title: 'Machine states',
+        teach: [
+          'Only machine data shows micro-stops: count stops per hour, not just hours of downtime.\n\nThe PLC, the machine’s control computer, can log machine states for each station at every moment: running, faulted (stopped by a fault), starved (waiting for a part from upstream, the stations before it) or blocked (it cannot pass its part downstream, to the stations after it). A station that is often starved waits on something upstream; often blocked, on something downstream.',
+        ],
+        why: [
+          'Only a record of states per station shows where time goes, because it separates a station that is broken from one that is waiting. Starved points upstream and blocked points downstream.',
+        ],
+        simpler: [
+          'Think of a ticket counter with a queue. The clerk sits idle when nobody comes, is stuck when the printer fails, and cannot hand over when the next window is full. Each state points to a different cause.',
+        ],
+        ask: ['r1', 'c0'],
+      },
+        {
+        id: 'bottleneck',
+        title: 'The hidden bottleneck',
+        teach: [
+          'The hidden bottleneck is the station that is running the largest share of time and is rarely starved or blocked. It is not always the one with the slowest cycle on paper: a fast station with many micro-stops can hold up the line.\n\nFind it in the state data, then put the improvement effort and buffer protection there. And look again after each fix, because the bottleneck moves.',
+        ],
+        why: [
+          'The station that is always busy and never waits is the one limiting the whole line. Improving others adds nothing, and after each fix another station may become the limit.',
+        ],
+        simpler: [
+          'Think of a river with a narrow bridge. Traffic before the bridge queues, traffic after it flows freely, and widening roads elsewhere changes nothing. Only widening the bridge helps, and then the next narrow spot shows.',
+        ],
+        ask: ['r2'],
+      },
+        {
+        id: 'linked',
+        title: 'Hard-linked availability',
+        teach: [
+          'In a hard-linked line, without buffers, availabilities multiply: four machines at 90% give 0.9 to the power 4, about 66%, and five at 95% give about 77%. Buffers win part of that back.\n\nMeasure line OEE at the bottleneck or at the end of the line, against the ideal cycle of the bottleneck: the fastest cycle it is built to run.',
+        ],
+        why: [
+          'Without buffers a stop anywhere stops everything, so availabilities multiply and the line falls well below any machine. Buffers let machines keep going and win part of that back.',
+        ],
+        simpler: [
+          'Think of a chain where each link has a small chance of snapping. The chance that the whole chain survives is lower than that of any link, and longer chains are weaker. Buffers act like extra loops that spare the other links.',
+        ],
+        ask: ['r0'],
+      },
+        {
+        id: 'robot',
+        title: 'A robot is not automatically faster',
+        teach: [
+          'A robot is not automatically faster. A robot station with a 36-second cycle makes 100 an hour on paper. At 90% availability and 20 micro-stops an hour of 30 seconds each (10 of every 60 minutes lost, so it runs 50/60 = 0.83 of the time), it really makes 100 × 0.9 × 0.83 = 75 an hour, fewer than a person working steadily at 45 seconds per product, who makes 80.\n\nThe sharp question: “how many stops per hour, and how long is each?”',
+        ],
+        why: [
+          'A cycle time on paper ignores stops, so a fast station with many short stops can make less than a steady, slower one. Stops per hour and their length turn the paper figure into the real one.',
+        ],
+        simpler: [
+          'Think of the tortoise and the hare. The hare is far faster on paper, but the naps along the way decide the race. A robot with many short stops loses to a steady worker in the same way.',
+        ],
+        example: {
+          kind: 'faded',
+          text: 'A bottling line has six machines in a row. Each machine’s screen shows availability above 90%. Line OEE is 58%. The team plans to replace the filler, the machine that fills the bottles, which is the slowest on paper.\n\nThe order is filler, capper (puts the caps on), labeller. PLC data for a week show: filler running 71%, blocked 22%; capper running 68%, blocked 25%; labeller running 74%, faulted 23%, starved 2%, blocked 1%. The labeller logs about 40 stops an hour, most under a minute.',
+          ask: 'What would you do next?',
+          reveal: 'The labeller is the real bottleneck: it has the highest running share, almost never waits, and the capper and filler before it are blocked about a quarter of the time. A new filler would only be blocked more, so it adds nothing.\n\nThe labeller loses almost a quarter of its time to 40 micro-stops an hour, so focus there: log the stop reasons for a week, fix the top two, and check whether a bigger buffer before the labeller helps. Then look at the state data again, because the bottleneck may move.',
+        },
+        ask: ['r4'],
+      },
       ],
       said: 'What engineers say: “Look at the states, not the speeds. The labeller never starves, that’s your constraint.” Never starves means it never waits for bottles; the constraint is the machine that limits the line.',
       recall: [
@@ -3496,14 +3753,50 @@ export default {
         },
         {
           q: 'Why are micro-stops often missed?',
-          options: [
-            'They only happen at night',
-            'They are counted as changeovers',
-            'They are short, reset quickly and rarely logged',
-            'They do not affect output',
-          ],
+          options: ['They happen at night', 'They are counted as changeovers', 'They are short, reset quickly and rarely logged', 'They do not affect output'],
           answer: 'They are short, reset quickly and rarely logged',
           why: 'Writing stops down by hand captures long breakdowns, not 30-second jams.',
+        },
+        {
+          q: 'A robot station makes 100 an hour on paper. Which question shows what it really makes?',
+          options: [
+            'How many axes does the robot have on the station?',
+            'How many stops per hour are there, and how long is each stop?',
+            'What is the brand of the robot in the cell?',
+            'How fast is the cycle according to the datasheet?',
+          ],
+          answer: 'How many stops per hour are there, and how long is each stop?',
+          why: 'A short cycle on paper says little without the number of stops per hour and their length.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each machine state to its description.',
+          kind: 'match',
+          pairs: [
+            ['Running', 'The station is producing'],
+            ['Faulted', 'The station stands still because of a fault'],
+            ['Starved', 'The station waits for a part from upstream'],
+            ['Blocked', 'The station cannot pass its part downstream'],
+          ],
+          why: 'Starved points to something upstream and blocked to something downstream; faulted is the station’s own fault.',
+        },
+        {
+          q: 'Which statements about micro-stops on an automated line are right? Select all that apply.',
+          kind: 'all',
+          options: [
+            'They cost little output because they are short',
+            'Counting stops per hour shows them, hours of downtime do not',
+            'Machine data from the PLC shows them',
+            'They stand out clearly in the long breakdown report',
+            'A part stuck in the feeder can cause them',
+          ],
+          answers: [
+            'Counting stops per hour shows them, hours of downtime do not',
+            'Machine data from the PLC shows them',
+            'A part stuck in the feeder can cause them',
+          ],
+          why: 'Micro-stops are short and escape hours-of-downtime records; PLC data and stops per hour reveal them.',
         },
       ],
       situation: {
@@ -3535,19 +3828,6 @@ export default {
           def: 'The station that really limits the line: running most, rarely waiting, often not the slowest on paper.',
         },
       ],
-      teach: [
-        'OEE, overall equipment effectiveness, is the share of the ideal output a line really makes: availability (is it running?) × performance (at full speed?) × quality (good parts?).\n\nOn automated lines the big hidden loss is micro-stops: stops of a few seconds to a few minutes, such as a part stuck in a feeder (the device that supplies parts), a sensor misreading, an operator pressing reset. They are rarely written down, yet often cost 10 to 20% of output.',
-        'Only machine data shows micro-stops: count stops per hour, not just hours of downtime.\n\nThe PLC, the machine’s control computer, can log machine states for each station at every moment: running, faulted (stopped by a fault), starved (waiting for a part from upstream, the stations before it) or blocked (it cannot pass its part downstream, to the stations after it). A station that is often starved waits on something upstream; often blocked, on something downstream.',
-        'The hidden bottleneck is the station that is running the largest share of time and is rarely starved or blocked. It is not always the one with the slowest cycle on paper: a fast station with many micro-stops can hold up the line.\n\nFind it in the state data, then put the improvement effort and buffer protection there. And look again after each fix, because the bottleneck moves.',
-        'In a hard-linked line, without buffers, availabilities multiply: four machines at 90% give 0.9 to the power 4, about 66%, and five at 95% give about 77%. Buffers win part of that back.\n\nMeasure line OEE at the bottleneck or at the end of the line, against the ideal cycle of the bottleneck: the fastest cycle it is built to run.',
-        'A robot is not automatically faster. A robot station with a 36-second cycle makes 100 an hour on paper. At 90% availability and 20 micro-stops an hour of 30 seconds each (10 of every 60 minutes lost, so it runs 50/60 = 0.83 of the time), it really makes 100 × 0.9 × 0.83 = 75 an hour, fewer than a person working steadily at 45 seconds per product, who makes 80.\n\nThe sharp question: “how many stops per hour, and how long is each?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'A bottling line has six machines in a row. Each machine’s screen shows availability above 90%. Line OEE is 58%. The team plans to replace the filler, the machine that fills the bottles, which is the slowest on paper.\n\nThe order is filler, capper (puts the caps on), labeller. PLC data for a week show: filler running 71%, blocked 22%; capper running 68%, blocked 25%; labeller running 74%, faulted 23%, starved 2%, blocked 1%. The labeller logs about 40 stops an hour, most under a minute.',
-        ask: 'What would you do next?',
-        reveal: 'The labeller is the real bottleneck: it has the highest running share, almost never waits, and the capper and filler before it are blocked about a quarter of the time. A new filler would only be blocked more, so it adds nothing.\n\nThe labeller loses almost a quarter of its time to 40 micro-stops an hour, so focus there: log the stop reasons for a week, fix the top two, and check whether a bigger buffer before the labeller helps. Then look at the state data again, because the bottleneck may move.',
-      },
     },
     {
       id: 'eng.lines.stoppages',
@@ -3561,20 +3841,100 @@ export default {
             'With the newest alarm',
             'With the alarm that fires most often',
             'With the alarms sorted by lost time, and by count',
-            'With all of them at once',
+            'With the alarms of the log in one go',
           ],
           answer: 'With the alarms sorted by lost time, and by count',
           why: 'Lost time shows where most output goes; count shows the frequent short stops.',
         },
       ],
+      parts: [
+        {
+        id: 'log',
+        title: 'The alarm log',
+        teach: [
+          'Every stop leaves a trace in the PLC: the alarm log, a list with the time, an alarm code, a text and the duration. Raw logs mislead, because one jam can fire five alarms in a row.\n\nThe first-out alarm is the first alarm in such a chain, usually the cause; the rest follow from it. Ask whether the machine records first-out. If not, people chase symptoms, such as “door open”, when the real cause was a feeder jam.',
+        ],
+        why: [
+          'One fault can set off a whole chain of alarms, so the log shows many entries for a single cause. The first alarm in the chain points at the cause; the rest are its echoes.',
+        ],
+        simpler: [
+          'Think of a row of dominoes. When the opening tile falls, the rest follow within seconds, and a camera would show tens of tiles clattering. Only that opening fall tells you what started it.',
+        ],
+        ask: ['r1', 'r4'],
+      },
+        {
+        id: 'pareto',
+        title: 'Pareto by count and minutes',
+        teach: [
+          'Sort the stops in a Pareto chart: bars from largest to smallest. Make it twice. By count, it shows micro-stops (stops of seconds to a few minutes): many, short and often ignored. By lost minutes, it shows the long breakdowns.\n\nA few causes usually take most of the loss. Use a short, fixed list of stop reasons per machine, not free text, or the chart fills up with “other”.',
+        ],
+        why: [
+          'Sorting by count and by minutes answers two questions: what stops most often and what costs most time. A few causes usually dominate both, so the top of the chart is where effort pays.',
+        ],
+        simpler: [
+          'Think of a household budget. Listing expenses from big to small shows quickly that rent and other big items eat most of the money, and the many small items hardly matter. Ordering stops the same way shows where to save.',
+        ],
+        pictures: [
+          {
+            id: 'eng.lines.stoppages.pareto',
+            alt: 'The same Pareto chart twice: by count it shows micro-stops, by lost minutes the long breakdowns.',
+          },
+        ],
+        ask: ['r2', 'r0'],
+      },
+        {
+        id: 'mes',
+        title: 'MES and reasons',
+        teach: [
+          'An MES, a manufacturing execution system (the software layer above the PLCs), collects states and alarms from every PLC and adds the order, the variant, the shift and the reason the operator gives. It shows line OEE live.\n\nA common trap: asking a reason for every 20-second stop. Operators then pick the first item in the list to get going, and the data is worthless. Common practice: classify short stops automatically from the alarm code, and ask people only about the long ones.',
+        ],
+        why: [
+          'Linking states, alarms, orders and shifts in one place shows the whole line, not one machine. But forcing a reason for every short stop makes people click anything, so short stops should be classified by the alarm code.',
+        ],
+        simpler: [
+          'Think of an air traffic control tower. It combines the position of every aircraft into a live overview, but it does not ask pilots to explain each small course correction. Automatic data covers the small things, people explain the big ones.',
+        ],
+        ask: ['r3', 'c0'],
+      },
+        {
+        id: 'routine',
+        title: 'From data to action',
+        teach: [
+          'Data only helps when someone acts on it. A short daily meeting at the line looks at yesterday’s top stops, gives each one an owner, and checks the Pareto again after a fix.\n\nQuestions that sound credible: “Do you log first-out alarms? Where is the cut-off between a micro-stop and a breakdown? Who looks at the top three each morning, and what changed last month?”',
+        ],
+        why: [
+          'A chart without an owner changes nothing, because nobody is asked to act. A daily look at the top stops, with a name per stop and a recheck after the fix, turns data into improvement.',
+        ],
+        simpler: [
+          'Think of a short huddle before a game. The team looks at what went wrong yesterday, gives each problem to a player, and checks next time whether it got better.',
+        ],
+        pictures: [
+          {
+            id: 'eng.lines.stoppages.routine',
+            alt: 'The daily meeting: yesterday’s top stops, an owner for each, check the Pareto again.',
+          },
+        ],
+        example: {
+          kind: 'faded',
+          text: 'An assembly line’s alarm log for one week of 10 shifts shows three top alarms. “Part not present in nest”: 1,200 times, 20 seconds each. “Servo fault”: 6 times, 25 minutes each. “Door opened”: 300 times, 30 seconds each.\n\nStep 1, lost time: part not present costs about 400 minutes; servo fault about 150 minutes; door opened also about 150 minutes.',
+          ask: 'Which do you attack first, and how?',
+          reveal: '“Part not present” is the top by count and by minutes: 120 micro-stops per shift. It is probably a feeder problem, so first check the first-out data: is it the first alarm, or a result of a feeder jam? Then watch the feeder, for example with a slow-motion video.\n\nAsk why the door is opened 300 times: likely to clear those same parts, so it may disappear with the first fix. The servo fault is rare but long; it goes to maintenance as a separate case.',
+        },
+        ask: ['r5', 'c1'],
+      },
+      ],
       said: 'What engineers say: “Don’t trust the top alarm, trust the first-out.” The first alarm in a chain is usually the cause.',
       recall: [
         {
-          q: 'An alarm fires 900 times in a week and each stop lasts 20 seconds. How many minutes of production does it cost that week?',
-          number: 300,
-          tolerance: 1,
-          unit: 'min',
-          why: '900 × 20 = 18,000 seconds; 18,000 / 60 = 300 minutes.',
+          q: 'An alarm fires many times in a week and each stop lasts only 20 seconds. Why can it still cost more than a rare 25-minute breakdown?',
+          options: [
+            'Short stops add up to more lost time than a rare breakdown',
+            'A short stop costs more time per occurrence than a long breakdown',
+            'A rare breakdown does not count in the lost time of the OEE',
+            'Alarms of short stops are usually first-out alarms',
+          ],
+          answer: 'Short stops add up to more lost time than a rare breakdown',
+          why: 'Micro-stops repeated often add up to more lost time than a rare, long breakdown.',
         },
         {
           q: 'What is a first-out alarm?',
@@ -3591,7 +3951,7 @@ export default {
           q: 'Why make a Pareto of stops both by count and by lost minutes?',
           options: [
             'Count shows the frequent short stops, minutes shows where most time goes',
-            'Count is always wrong',
+            'Count is wrong without minutes',
             'Minutes include quality losses',
             'The MES requires both',
           ],
@@ -3603,6 +3963,47 @@ export default {
           options: ['The OEE rises', 'They pick any reason to get going, so the data becomes unreliable', 'The PLC slows down', 'The stops disappear'],
           answer: 'They pick any reason to get going, so the data becomes unreliable',
           why: 'Short stops are better classified automatically from the alarm code.',
+        },
+        {
+          q: 'Why does a raw alarm log of a line give a misleading picture of the real causes of the stops?',
+          options: [
+            'One fault can set off a whole row of alarms',
+            'The PLC does not record the big faults in the log',
+            'Alarms reach the log only after a week',
+            'The log holds the operator’s alarms, not the machine’s',
+          ],
+          answer: 'One fault can set off a whole row of alarms',
+          why: 'One jam can fire five alarms in a row, so the raw log shows many entries for a single cause.',
+        },
+        {
+          q: 'What makes data from an alarm log or Pareto actually lead to an improvement on the line?',
+          options: [
+            'An owner per top stop and a daily look at the Pareto again',
+            'A bigger screen for the alarms of the line',
+            'Making operators type a reason in the MES at a stop',
+            'A monthly report about the stops for the management',
+          ],
+          answer: 'An owner per top stop and a daily look at the Pareto again',
+          why: 'Data only helps when someone acts on it: a name per top stop and a recheck after each fix.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to its description.',
+          kind: 'match',
+          pairs: [
+            ['First-out alarm', 'The first alarm in a chain, usually the cause'],
+            ['Micro-stop', 'A stop of seconds to a few minutes'],
+            ['Pareto chart', 'Bars from largest to smallest'],
+            ['MES', 'Collects states and alarms from every PLC'],
+          ],
+          why: 'The first-out alarm is the cause, micro-stops are the short stops, the Pareto orders them and the MES collects the data.',
+        },
+        {
+          q: 'Put the steps of the daily meeting at the line in the right order.',
+          kind: 'order',
+          items: ['Look at yesterday’s top stops', 'Give each top stop an owner', 'Check the Pareto again after a fix'],
+          why: 'The meeting looks at the stops, gives them an owner and checks after a fix whether the Pareto changes.',
         },
       ],
       situation: {
@@ -3634,30 +4035,6 @@ export default {
           def: 'Manufacturing execution system: software that collects machine data and links it to orders, shifts and reasons.',
         },
       ],
-      pictures: [
-        {
-          id: 'eng.lines.stoppages.pareto',
-          after: 1,
-          alt: 'The same Pareto chart twice: by count it shows micro-stops, by lost minutes the long breakdowns.',
-        },
-        {
-          id: 'eng.lines.stoppages.routine',
-          after: 3,
-          alt: 'The daily meeting: yesterday’s top stops, an owner for each, check the Pareto again.',
-        },
-      ],
-      teach: [
-        'Every stop leaves a trace in the PLC: the alarm log, a list with the time, an alarm code, a text and the duration. Raw logs mislead, because one jam can fire five alarms in a row.\n\nThe first-out alarm is the first alarm in such a chain, usually the cause; the rest follow from it. Ask whether the machine records first-out. If not, people chase symptoms, such as “door open”, when the real cause was a feeder jam.',
-        'Sort the stops in a Pareto chart: bars from largest to smallest. Make it twice. By count, it shows micro-stops (stops of seconds to a few minutes): many, short and often ignored. By lost minutes, it shows the long breakdowns.\n\nA few causes usually take most of the loss. Use a short, fixed list of stop reasons per machine, not free text, or the chart fills up with “other”.',
-        'An MES, a manufacturing execution system (see eng.industry40), collects states and alarms from every PLC and adds the order, the variant, the shift and the reason the operator gives. It shows line OEE live.\n\nA common trap: asking a reason for every 20-second stop. Operators then pick the first item in the list to get going, and the data is worthless. Common practice: classify short stops automatically from the alarm code, and ask people only about the long ones.',
-        'Data only helps when someone acts on it. A short daily meeting at the line looks at yesterday’s top stops, gives each one an owner, and checks the Pareto again after a fix.\n\nQuestions that sound credible: “Do you log first-out alarms? Where is the cut-off between a micro-stop and a breakdown? Who looks at the top three each morning, and what changed last month?”',
-      ],
-      example: {
-        kind: 'faded',
-        text: 'An assembly line’s alarm log for one week of 10 shifts shows three top alarms. “Part not present in nest”: 1,200 times, 20 seconds each. “Servo fault”: 6 times, 25 minutes each. “Door opened”: 300 times, 30 seconds each.\n\nStep 1, lost time: part not present 1,200 × 20 = 24,000 seconds, 400 minutes; servo fault 6 × 25 = 150 minutes; door opened 300 × 30 = 9,000 seconds, 150 minutes.',
-        ask: 'Which do you attack first, and how?',
-        reveal: '“Part not present” is the top by count and by minutes: 120 micro-stops per shift. It is probably a feeder problem, so first check the first-out data: is it the first alarm, or a result of a feeder jam? Then watch the feeder, for example with a slow-motion video.\n\nAsk why the door is opened 300 times: likely to clear those same parts, so it may disappear with the first fix. The servo fault is rare but long; it goes to maintenance as a separate case.',
-      },
     },
     {
       id: 'eng.lines.autobasics',
