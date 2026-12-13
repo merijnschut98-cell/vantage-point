@@ -1294,27 +1294,74 @@ export default {
       pre: [
         {
           q: 'Operators hoeven bij normaal werk nooit bij een tandwielkast te komen. Welke afscherming past het best?',
-          options: ['Een vaste kap die alleen met gereedschap los kan', 'Een beveiligde deur die ze op elk moment kunnen openen', 'Een bord met “niet in grijpen”', 'Tweehandenbediening op de startknop van de machine'],
+          options: ['Een vaste kap die alleen met gereedschap los kan', 'Een beveiligde deur die ze op elk moment kunnen openen', 'Een bord met “niet in de machine grijpen”', 'Tweehandenbediening op de startknop van de machine'],
           answer: 'Een vaste kap die alleen met gereedschap los kan',
           why: 'Waar niemand bij hoeft, is een vaste afscherming eenvoudig, goedkoop en lastig te omzeilen. Een bord is de zwakste maatregel.',
         },
       ],
-      teach: [
-        'De meeste ongevallen met machines gebeuren in de gevarenzone (danger zone): waar delen bewegen, snijden, persen, intrekken of knellen. Afscherming houdt mensen eruit, of stopt de beweging voordat ze er zijn.\n\nEen vaste afscherming (fixed guard) zit zo vast dat je hem alleen met gereedschap los krijgt: een kap, een hekwerk, een gaaspaneel. Gebruik die waar niemand er bij normaal werk in hoeft. Hij is eenvoudig, goedkoop en lastig te omzeilen, en daarom de eerste keus.',
-        'Waar mensen er regelmatig in moeten, gebruik je een beveiligde afscherming (interlocked guard): een deur of kap met een veiligheidsschakelaar die de gevaarlijke beweging stopt als hij opengaat, en opnieuw starten blokkeert zolang hij open is. Sommige houden de deur ook dicht tot de beweging stilstaat, voor machines die uitlopen.\n\nEen lichtscherm (light curtain), een rij lichtstralen die de machine stopt als een hand of lichaam ze onderbreekt, beveiligt een opening zonder deur. Het werkt alleen als het ver genoeg weg staat, zodat de machine op tijd stilstaat.',
-        'Tweehandenbediening (two-hand control) laat de operator twee knoppen tegelijk indrukken, op een vaste afstand van elkaar, om een slag te starten, dus beide handen zitten op de knoppen, niet in de pers. Het beschermt alleen wie drukt, niet een collega aan de overkant.\n\nHet Arbobesluit (hoofdstuk 7, arbeidsmiddelen) eist dat de werkgever machines veilig houdt zolang ze in gebruik zijn. Een beveiliging of noodstop scheidt de machine niet van haar energie: voor reparatie binnenin vergrendel je hem (zie de les over vergrendelen). Noodstoppen en Europese ontwerpregels: zie Lijnen en automatisering.',
-        'Een beveiliging omzeilen (defeating; ook wel overbruggen of manipuleren) is haar buiten werking zetten: een schakelaar met tape, een reservebediening in een deurschakelaar geprikt, een overbrugd lichtscherm, een afscherming die eraf blijft. In een enquête voor de Duitse ongevallenverzekeraars (HVBG-rapport, 2006) schatten zo’n 1.000 veiligheidsdeskundigen in de metaal dat ongeveer een derde van de beveiligingen op machines werd omzeild, blijvend of af en toe.\n\nOmzeilen vertelt je bijna altijd iets: de afscherming zit het werk in de weg. Dat oplossen is een ontwerpvraag, niet alleen een kwestie van discipline.',
-        'Wat je ziet: gaashekken, deuren met veiligheidsschakelaars, lichtschermen met aan elke kant een paal, en op slechte dagen een tiewrap aan een deur of een sleutel die in een schakelaar blijft zitten. Wat vaak misgaat: een afscherming die er bij elke omstelling af moet, een lichtscherm dat dichterbij is gezet om vloerruimte te winnen, een kap die met de helft van de bouten terug is gezet.\n\nEen scherpe vraag: “Hoe vaak moet deze afscherming per dienst open, en waarvoor?”',
+      parts: [
+        {
+          id: 'guards',
+          title: 'Vaste en beveiligde afscherming',
+          teach: [
+            'De meeste ongevallen met machines gebeuren in de gevarenzone (danger zone): waar delen bewegen, snijden, persen, intrekken of knellen. Afscherming houdt mensen eruit, of stopt de beweging voordat ze er zijn.\n\nEen vaste afscherming (fixed guard) zit zo vast dat je hem alleen met gereedschap los krijgt: een kap, een hekwerk, een gaaspaneel. Gebruik die waar niemand er bij normaal werk in hoeft. Hij is eenvoudig, goedkoop en lastig te omzeilen, en daarom de eerste keus.',
+            'Waar mensen er regelmatig in moeten, gebruik je een beveiligde afscherming (interlocked guard): een deur of kap met een veiligheidsschakelaar die de gevaarlijke beweging stopt als hij opengaat, en opnieuw starten blokkeert zolang hij open is. Sommige houden de deur ook dicht tot de beweging stilstaat, voor machines die uitlopen.\n\nEen lichtscherm (light curtain), een rij lichtstralen die de machine stopt als een hand of lichaam ze onderbreekt, beveiligt een opening zonder deur. Het werkt alleen als het ver genoeg weg staat, zodat de machine op tijd stilstaat.',
+          ],
+          why: [
+            'Een beweging die je niet ziet aankomen verwondt in een fractie van een seconde. Een vaste afscherming zorgt dat er niets te bereiken valt, zonder dat iemand eraan hoeft te denken.',
+            'Waar mensen regelmatig binnen moeten, is een vaste kap in de weg en gaat hij eraf. Een schakelaar die de beweging stopt bij openen houdt de toegang vrij en de bescherming intact.',
+          ],
+          simpler: [
+            'Denk aan het vaste gaas om de ventilator in een kantoor. Het zit met schroeven vast, je steekt er niet zomaar een vinger in en niemand hoeft eraan te denken als de ventilator draait. Zo werkt een vaste afscherming.',
+            'Denk aan een wasmachine met een vergrendelde deur. Zolang de trommel draait, gaat de deur niet open, en pas als het wassen is gestopt kun je erin. Zo werkt een deur met veiligheidsschakelaar.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'twohand',
+          title: 'Tweehandenbediening en de wet',
+          teach: [
+            'Tweehandenbediening (two-hand control) laat de operator twee knoppen tegelijk indrukken, op een vaste afstand van elkaar, om een slag te starten, dus beide handen zitten op de knoppen, niet in de pers. Het beschermt alleen wie drukt, niet een collega aan de overkant.\n\nHet Arbobesluit (hoofdstuk 7, arbeidsmiddelen) eist dat de werkgever machines veilig houdt zolang ze in gebruik zijn. Een beveiliging of noodstop scheidt de machine niet van haar energie: voor reparatie binnenin vergrendel je hem met je eigen slot en label.',
+          ],
+          why: ['Beide knoppen indrukken houdt beide handen van de drukker buiten de gevarenzone. Een collega aan de andere kant staat er niet bij, dus voor die blijft het gevaar bestaan.'],
+          simpler: ['Denk aan een speelgoedtrein die alleen rijdt zolang je de knop op de besturing indrukt. Je eigen hand is veilig bij de besturing, maar een kind dat bij de rails staat wordt daar niet door beschermd.'],
+          ask: ['r1'],
+        },
+        {
+          id: 'defeat',
+          title: 'Beveiligingen omzeilen',
+          teach: [
+            'Een beveiliging omzeilen (defeating; ook wel overbruggen of manipuleren) is haar buiten werking zetten: een schakelaar met tape, een reservebediening in een deurschakelaar geprikt, een overbrugd lichtscherm, een afscherming die eraf blijft. In een enquête voor de Duitse ongevallenverzekeraars (HVBG-rapport, 2006) schatten zo’n 1.000 veiligheidsdeskundigen in de metaal dat ongeveer een derde van de beveiligingen op machines werd omzeild, blijvend of af en toe.\n\nOmzeilen vertelt je bijna altijd iets: de afscherming zit het werk in de weg. Dat oplossen is een ontwerpvraag, niet alleen een kwestie van discipline.',
+          ],
+          why: ['Mensen omzeilen een beveiliging omdat die het werk in de weg zit, niet omdat veiligheid ze niets zegt. Zolang de reden blijft, komt de omzeiling terug, hoe vaak je ook waarschuwt.'],
+          simpler: ['Denk aan een tuinhekje dat steeds openstaat omdat niemand met een kruiwagen er doorheen past. Een bordje dat het hek dicht moet, helpt niet. Een breder hek lost het op.'],
+          ask: ['r2', 'r3', 'c1'],
+        },
+        {
+          id: 'floor',
+          title: 'Wat je op de vloer ziet',
+          teach: [
+            'Wat je ziet: gaashekken, deuren met veiligheidsschakelaars, lichtschermen met aan elke kant een paal, en op slechte dagen een tiewrap aan een deur of een sleutel die in een schakelaar blijft zitten. Wat vaak misgaat: een afscherming die er bij elke omstelling af moet, een lichtscherm dat dichterbij is gezet om vloerruimte te winnen, een kap die met de helft van de bouten terug is gezet.\n\nEen scherpe vraag: “Hoe vaak moet deze afscherming per dienst open, en waarvoor?”',
+          ],
+          why: ['Een afscherming die bij elke omstelling opnieuw gedemonteerd moet worden, kost tijd en blijft dus uit. De vraag hoe vaak en waarvoor hij open moet, laat zien waar het ontwerp het werk tegenwerkt.'],
+          simpler: ['Denk aan een tas met een lastige rits die elke dag open moet. Klemt de rits steeds, dan laat je hem openstaan. Maak je de rits soepel, dan doe je hem vanzelf dicht. Zo gaat het met afschermingen.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'example',
+          title: 'Een verpakkingsmachine',
+          example: {
+            kind: 'worked',
+            text: 'Een verpakkingsmachine bij een levensmiddelenbedrijf. Operators halen ongeveer 12 keer per dienst een opstopping weg door een vaste kap met vier bouten te openen; om tijd te winnen ontbreken er nu twee bouten en wordt de kap met de hand eraf getild.\n\nHet team loopt de opties af. Eerst de bron: waarom loopt hij vast? Een versleten geleider veroorzaakt de meeste opstoppingen; vervangen halveert ze. Dan de afscherming: de kap wordt een beveiligde deur met scharnieren, zodat openen de machine stopt, en die pas weer kan starten als de deur dicht is en is gereset.\n\nResultaat: van 12 naar ongeveer 6 opstoppingen per dienst, elk in 20 seconden opgelost in plaats van twee minuten, en niemand tilt nog een kap van een draaiende machine.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een verpakkingsmachine bij een levensmiddelenbedrijf. Operators halen ongeveer 12 keer per dienst een opstopping weg door een vaste kap met vier bouten te openen; om tijd te winnen ontbreken er nu twee bouten en wordt de kap met de hand eraf getild.\n\nHet team loopt de opties af. Eerst de bron: waarom loopt hij vast? Een versleten geleider veroorzaakt de meeste opstoppingen; vervangen halveert ze. Dan de afscherming: de kap wordt een beveiligde deur met scharnieren, zodat openen de machine stopt, en die pas weer kan starten als de deur dicht is en is gereset.\n\nResultaat: van 12 naar ongeveer 6 opstoppingen per dienst, elk in 20 seconden opgelost in plaats van twee minuten, en niemand tilt nog een kap van een draaiende machine.',
-      },
       said: 'Wat engineers zeggen: “Als ze de kap er steeds af halen, zit de kap in de weg. Laten we de reden oplossen.”',
       recall: [
         {
           q: 'Wat doet een beveiligde afscherming?',
-          options: ['Hij houdt mensen op afstand, maar de machine blijft doorlopen als hij opengaat', 'Hij waarschuwt met een zoemer als iemand dichtbij komt', 'Hij stopt de beweging bij openen en blokkeert herstart', 'Hij vraagt een code in voordat de machine kan starten'],
+          options: ['Hij houdt mensen op afstand, maar de machine blijft doorlopen als hij opengaat', 'Hij waarschuwt met een zoemer als iemand dichtbij de machine komt', 'Hij stopt de beweging bij openen en blokkeert herstart', 'Hij vraagt een code in voordat de machine kan starten'],
           answer: 'Hij stopt de beweging bij openen en blokkeert herstart',
           why: 'De veiligheidsschakelaar werkt op de machine zelf, wat de operator ook doet.',
         },
@@ -1336,24 +1383,67 @@ export default {
           answer: 'De afscherming zit het werk in de weg',
           why: 'Mensen omzeilen afschermingen om het werk gedaan te krijgen. Los de reden op, en houd de afscherming.',
         },
+        {
+          q: 'Een afscherming blijft bij elke omstelling uit, en iemand wil alle operators nog een keer waarschuwen. Welke vraag levert meer op?',
+          options: ['Welke operator zet de afscherming het vaakst uit?', 'Hoe vaak moet de afscherming per dienst open, en waarvoor?', 'Wanneer werd de operator voor het laatst getraind in afschermingen?', 'Hoeveel borden hangen er bij de machine?'],
+          answer: 'Hoe vaak moet de afscherming per dienst open, en waarvoor?',
+          why: 'Omzeilen vertelt dat de afscherming het werk in de weg zit. Wie dat ontwerpprobleem vindt, kan het oplossen, en dat werkt beter dan opnieuw waarschuwen.',
+        },
+        {
+          q: 'Na een layoutwijziging is een lichtscherm bij een pers dichterbij gezet om vloerruimte te winnen. Wat is het risico?',
+          options: ['De afscherming gaat sneller stuk', 'De pers stopt mogelijk te laat bij een onderbreking', 'De machine heeft meer onderhoud nodig', 'De operators moeten een langere route lopen'],
+          answer: 'De pers stopt mogelijk te laat bij een onderbreking',
+          why: 'Een lichtscherm werkt alleen als het ver genoeg weg staat dat de machine op tijd stilstaat. Dichterbij zetten kan de bescherming laten vervallen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke afscherming of beveiliging aan wanneer je hem kiest of wat hij doet.',
+          kind: 'match',
+          pairs: [
+            ['Vaste afscherming', 'Waar niemand bij normaal werk in hoeft'],
+            ['Beveiligde afscherming', 'Waar mensen er regelmatig in moeten'],
+            ['Lichtscherm', 'Beveiligt een opening zonder deur'],
+            ['Tweehandenbediening', 'Beschermt alleen wie de knoppen indrukt'],
+          ],
+          why: 'De keuze volgt uit hoe vaak mensen erin moeten. Een lichtscherm beveiligt een opening, tweehandenbediening beschermt alleen de drukker.',
+        },
+        {
+          q: 'Wat zijn voorbeelden van het omzeilen van een beveiliging?',
+          kind: 'all',
+          options: ['Een schakelaar met tape vastzetten', 'Een lichtscherm op de berekende afstand zetten', 'Een reservesleutel in een deurschakelaar prikken', 'Een deurschakelaar volgens plan testen', 'Een lichtscherm overbruggen'],
+          answers: ['Een schakelaar met tape vastzetten', 'Een reservesleutel in een deurschakelaar prikken', 'Een lichtscherm overbruggen'],
+          why: 'Omzeilen is een beveiliging buiten werking zetten. Testen en op de berekende afstand plaatsen houdt haar juist werkend.',
+        },
       ],
       situation: {
         scene: 'Bij een metaalbedrijf neem je de omsteltijden op van een kantbank, een machine die plaatmetaal buigt. De operator haalt bij elke omstelling, zo’n 8 keer per dienst, een zijafscherming weg en zet die terug met één bout in plaats van vier. “Die andere drie houden me alleen maar op.”',
         ask: 'Wat doe je en wat stel je voor?',
         model: 'Ik zou hem en de teamleider meteen zeggen dat de afscherming helemaal vast moet zitten voor de volgende run. Daarna zou ik de bouten als omstelprobleem behandelen: waarom moet de afscherming er überhaupt af, en kan de gereedschapswissel van voren? Is toegang echt nodig, dan kunnen onderhoud en de veiligheidskundige kijken naar een scharnierende, beveiligde afscherming. Dat lost veiligheid en omsteltijd samen op.',
-        rubric: [
-          'Laat de afscherming goed terugzetten voordat de kantbank weer draait',
-          'Vraagt waarom de afscherming er überhaupt af moet',
-          'Stelt met de juiste mensen een beveiligde of herontworpen afscherming voor',
-        ],
+        rubric: ['Laat de afscherming goed terugzetten voordat de kantbank weer draait', 'Vraagt waarom de afscherming er überhaupt af moet', 'Stelt met de juiste mensen een beveiligde of herontworpen afscherming voor'],
       },
       sayIt: 'Leg een operator in 60 seconden het verschil uit tussen een vaste afscherming, een beveiligde afscherming en een lichtscherm.',
       terms: [
-        { term: 'Vaste afscherming', def: 'Een afscherming die zo vastzit dat hij alleen met gereedschap los kan, zoals een kap of een hekwerk.' },
-        { term: 'Beveiligde afscherming', def: 'Een deur of kap met een veiligheidsschakelaar die de gevaarlijke beweging stopt als hij opengaat en herstarten blokkeert zolang hij open is.' },
-        { term: 'Lichtscherm', def: 'Een rij lichtstralen die de machine stopt als een hand of lichaam ze onderbreekt.' },
-        { term: 'Tweehandenbediening', def: 'Een start waarvoor twee knoppen tegelijk ingedrukt moeten worden, op een vaste afstand van elkaar; beschermt alleen wie drukt.' },
-        { term: 'Beveiliging omzeilen', def: 'Een beveiliging buiten werking zetten, zoals een schakelaar aftapen of een afscherming eraf laten.' },
+        {
+          term: 'Vaste afscherming',
+          def: 'Een afscherming die zo vastzit dat hij alleen met gereedschap los kan, zoals een kap of een hekwerk.',
+        },
+        {
+          term: 'Beveiligde afscherming',
+          def: 'Een deur of kap met een veiligheidsschakelaar die de gevaarlijke beweging stopt als hij opengaat en herstarten blokkeert zolang hij open is.',
+        },
+        {
+          term: 'Lichtscherm',
+          def: 'Een rij lichtstralen die de machine stopt als een hand of lichaam ze onderbreekt.',
+        },
+        {
+          term: 'Tweehandenbediening',
+          def: 'Een start waarvoor twee knoppen tegelijk ingedrukt moeten worden, op een vaste afstand van elkaar; beschermt alleen wie drukt.',
+        },
+        {
+          term: 'Beveiliging omzeilen',
+          def: 'Een beveiliging buiten werking zetten, zoals een schakelaar aftapen of een afscherming eraf laten.',
+        },
       ],
     },
     {
@@ -1368,17 +1458,64 @@ export default {
           why: 'Dan staan afschermingen open, zijn mensen binnen, en staat er soms nog energie op.',
         },
       ],
-      teach: [
-        'Voor machines is de basisnorm voor risicobeoordeling ISO 12100 (NEN-EN-ISO 12100:2010). Die legt de stappen vast: bepaal de grenzen van de machine (waarvoor, wie gebruikt hem, waar, en in welke levensfasen (phases of life)), zoek de gevaren, schat het risico, beoordeel of het aanvaardbaar is, en verlaag het.\n\nDezelfde stappen werken voor een bestaande machine op een locatie, bijvoorbeeld als een leanverandering de manier verandert waarop mensen hem gebruiken.',
-        'De driestappenmethode (three-step method) van ISO 12100 zet risicoverlaging op volgorde. Eerst inherent veilig ontwerp: het gevaar weghalen of kleiner maken, zoals minder kracht, lagere snelheid, geen knelpunten. Dan beveiligen: afschermingen en beveiligingen, plus aanvullende maatregelen zoals een noodstop. Dan informatie voor gebruik: waarschuwingen, instructies en training.\n\nHet spiegelt de arbeidshygiënische strategie. Wat na alle drie overblijft is restrisico, dat de gebruiksaanwijzing moet beschrijven.',
-        'In de levensfasen zit het risico verstopt: bouwen, instellen, produceren, schoonmaken, storingzoeken, onderhoud, slopen. Een machine die in productie veilig is, kan bij instellen of schoonmaken gevaarlijk zijn, met afschermingen open en mensen binnen.\n\nEen goede beoordeling vraagt per taak: wie doet het, hoe vaak, met welke afschermingen open, en met welke energie er nog op? Operators kennen die taken het best; een beoordeling die alleen aan een bureau is geschreven, mist ze.',
-        'Waar een beveiliging de machine op tijd moet stoppen, volgt haar plek uit de veiligheidsafstand van ISO 13855, S = K × T + C, uitgelegd in Lijnen en automatisering (de les over de robotcel). Het punt voor een beoordeling: T, de totale stoptijd (stopping time), ligt niet vast.\n\nRemmen slijten, lasten en snelheden veranderen. Voor een hand die met de 2.000 mm/s uit de norm beweegt, vraagt elke 0,1 s extra stoptijd 200 mm meer afstand.',
-        'Wat vaak misgaat: een lichtscherm dat na een layoutwijziging dichterbij is gezet, terwijl de stoptijd groeide omdat de rem sleet. Meet de stoptijd, haal hem niet uit de catalogus; veel bedrijven controleren hem jaarlijks met een stoptijdmeter.\n\nDeskundigen discussiëren over scoremethoden voor machinerisico: er bestaan meerdere grafieken en tabellen, en die geven verschillende antwoorden. Waar het om gaat is dat de beoordeling per taak gebeurt, met de mensen die het werk doen.\n\nEen scherpe vraag: “Wanneer is deze stoptijd voor het laatst gemeten?”',
+      parts: [
+        {
+          id: 'steps',
+          title: 'ISO 12100 en de driestappenmethode',
+          teach: [
+            'Voor machines is de basisnorm voor risicobeoordeling ISO 12100 (NEN-EN-ISO 12100:2010). Die legt de stappen vast: bepaal de grenzen van de machine (waarvoor, wie gebruikt hem, waar, en in welke levensfasen (phases of life)), zoek de gevaren, schat het risico, beoordeel of het aanvaardbaar is, en verlaag het.\n\nDezelfde stappen werken voor een bestaande machine op een locatie, bijvoorbeeld als een leanverandering de manier verandert waarop mensen hem gebruiken.',
+            'De driestappenmethode (three-step method) van ISO 12100 zet risicoverlaging op volgorde. Eerst inherent veilig ontwerp: het gevaar weghalen of kleiner maken, zoals minder kracht, lagere snelheid, geen knelpunten. Dan beveiligen: afschermingen en beveiligingen, plus aanvullende maatregelen zoals een noodstop. Dan informatie voor gebruik: waarschuwingen, instructies en training.\n\nHet spiegelt de arbeidshygiënische strategie. Wat na alle drie overblijft is restrisico, dat de gebruiksaanwijzing moet beschrijven.',
+          ],
+          why: [
+            'Zonder vaste stappen beoordeelt iedereen anders en blijft er iets liggen. De stappen dwingen je te bepalen waar de machine voor dient, voordat je gevaren zoekt.',
+            'Een gevaar dat je wegontwerpt is weg voor iedereen en voor altijd. Een afscherming of waarschuwing werkt pas als iemand ze goed gebruikt, en blijft dus afhankelijk van gedrag.',
+          ],
+          simpler: [
+            'Denk aan een reis plannen. Je bepaalt waar je heen gaat en met wie, zoekt wat er mis kan gaan, zoals een gesloten pas of een staking, weegt hoe erg dat is en regelt een alternatief.',
+            'Denk aan een speeltuin. Het sterkst is de glijbaan lager te bouwen, zodat een val klein blijft. Daarna komt een hek rond de rand. Een bordje met oppassen is het zwakst. Wat na al die maatregelen overblijft, is het restrisico.',
+          ],
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'phases',
+          title: 'Levensfasen en taken',
+          teach: [
+            'In de levensfasen zit het risico verstopt: bouwen, instellen, produceren, schoonmaken, storingzoeken, onderhoud, slopen. Een machine die in productie veilig is, kan bij instellen of schoonmaken gevaarlijk zijn, met afschermingen open en mensen binnen.\n\nEen goede beoordeling vraagt per taak: wie doet het, hoe vaak, met welke afschermingen open, en met welke energie er nog op? Operators kennen die taken het best; een beoordeling die alleen aan een bureau is geschreven, mist ze.',
+          ],
+          why: ['Een machine is niet in elke fase hetzelfde: bij instellen en schoonmaken staan afschermingen open en zijn mensen binnen. Operators kennen die taken, dus met hen is de beoordeling pas compleet.'],
+          simpler: ['Denk aan een grasmaaier. Het maaien zelf is bekend en veilig. Maar het mes vrijmaken van takken of afstellen gebeurt met de kap open en de handen vlakbij, en daar zit het gevaar. Dat doe je alleen met de motor uit en de stekker los.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'stoptime',
+          title: 'Stoptijd en veiligheidsafstand',
+          teach: [
+            'Waar een beveiliging de machine op tijd moet stoppen, volgt haar plek uit de veiligheidsafstand van ISO 13855, S = K × T + C, waarin S de afstand is, K de naderingssnelheid van een hand, T de totale stoptijd en C een toeslag. Het punt voor een beoordeling: T, de totale stoptijd (stopping time), ligt niet vast.\n\nRemmen slijten, lasten en snelheden veranderen. Voor een hand die met de 2.000 mm/s uit de norm beweegt, vraagt elke 0,1 s extra stoptijd 200 mm meer afstand.',
+          ],
+          why: ['Een rem remt met de tijd minder goed, dus dezelfde machine heeft later meer afstand nodig om te stoppen. Een scherm op een catalogusgetal beschermt dan op papier, niet in de praktijk.'],
+          simpler: ['Denk aan een slee op een besneeuwde helling. Op verse sneeuw stop je snel, maar wordt de baan gladder, dan schuif je verder door. De afstand die vorige week genoeg was, geldt vandaag niet meer.'],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'measure',
+          title: 'Meten in plaats van aannemen',
+          teach: [
+            'Wat vaak misgaat: een lichtscherm dat na een layoutwijziging dichterbij is gezet, terwijl de stoptijd groeide omdat de rem sleet. Meet de stoptijd, haal hem niet uit de catalogus; veel bedrijven controleren hem jaarlijks met een stoptijdmeter.\n\nDeskundigen discussiëren over scoremethoden voor machinerisico: er bestaan meerdere grafieken en tabellen, en die geven verschillende antwoorden. Waar het om gaat is dat de beoordeling per taak gebeurt, met de mensen die het werk doen.\n\nEen scherpe vraag: “Wanneer is deze stoptijd voor het laatst gemeten?”',
+          ],
+          why: ['Een afstand die ooit klopte, blijft alleen kloppen als de stoptijd even kort blijft. Meten laat zien of dat zo is; een catalogus of een oud rapport doet dat niet.'],
+          simpler: ['Denk aan een badkamerweegschaal die nooit wordt geijkt. De weegschaal gaf ooit het juiste gewicht, maar na jaren wijkt ze misschien duidelijk af. Alleen opnieuw wegen met een gekeurd gewicht laat het zien.'],
+          ask: ['r3'],
+        },
+        {
+          id: 'example',
+          title: 'Een lichtscherm en een versleten rem',
+          example: {
+            kind: 'worked',
+            text: 'Een lichtscherm met een resolutie van 14 mm (het ziet een vinger, dus C = 0) beveiligt een kleine pers. Bij de installatie reageerde het scherm in 0,02 s en stond de pers in 0,15 s stil: samen 0,17 s. Daar hoort een afstand van 340 mm bij, en daar werd het scherm gezet.\n\nBij de jaarlijkse controle meet onderhoud een persstop van 0,22 s: de rem is versleten. De totale stoptijd is nu 0,24 s, en daar hoort 480 mm bij. Dat is nog onder 500 mm, dus de naderingssnelheid blijft gelijk.\n\nHet scherm staat nu 140 mm te dichtbij. De oplossing is de rem, niet snel het scherm verzetten: repareren, opnieuw meten, en pas dan draaien.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'Een lichtscherm met een resolutie van 14 mm (het ziet een vinger, dus C = 0) beveiligt een kleine pers. Bij de installatie reageerde het scherm in 0,02 s en stond de pers in 0,15 s stil: T = 0,17 s, S = 2.000 × 0,17 = 340 mm. Het scherm kwam op precies 340 mm.\n\nBij de jaarlijkse controle meet onderhoud een persstop van 0,22 s: de rem is versleten. Nieuwe T = 0,02 + 0,22 = 0,24 s, dus S = 2.000 × 0,24 = 480 mm. Dat is onder 500 mm, dus geen herberekening met de lagere snelheid.\n\nHet scherm staat nu 140 mm te dichtbij. De oplossing is de rem, niet snel het scherm verzetten: repareren, opnieuw meten, en pas dan draaien.',
-      },
       said: 'Wat veiligheidskundigen zeggen: “Gemeten stoptijd graag. De catalogus weet niks van onze rem.”',
       recall: [
         {
@@ -1394,12 +1531,12 @@ export default {
           why: 'Geen machine is zonder risico. Wat overblijft, moet in de gebruiksaanwijzing staan.',
         },
         {
-          q: 'Een lichtscherm is geplaatst voor een totale stoptijd van 0,15 s. De jaarlijkse controle meet nu 0,20 s. Met een naderingssnelheid K = 2.000 mm/s (beide afstanden blijven onder 500 mm, dus K verandert niet): hoeveel mm verder van de gevarenzone moet het scherm komen?',
-          number: 100,
+          q: 'Volgens de vuistregel in de tekst vraagt elke extra 0,1 s stoptijd 200 mm meer afstand. Door slijtage van de rem groeit de stoptijd van een pers met 0,3 s. Hoeveel mm verder moet het lichtscherm komen?',
+          number: 600,
           tolerance: 1,
           unit: 'mm',
-          hint: 'Alleen de extra stoptijd telt: vermenigvuldig dat verschil met de naderingssnelheid.',
-          why: '0,20 − 0,15 = 0,05 s; 2.000 × 0,05 = 100 mm verder weg, of een gerepareerde rem.',
+          hint: 'Tel hoeveel keer 0,1 s in 0,3 s past en vermenigvuldig met 200 mm.',
+          why: '0,3 s is drie keer 0,1 s, dus 3 × 200 = 600 mm verder weg, of de rem repareren.',
         },
         {
           q: 'Waarom meet je een stoptijd in plaats van hem uit de catalogus te halen?',
@@ -1407,24 +1544,66 @@ export default {
           answer: 'Remmen slijten, dus de echte tijd kan groeien',
           why: 'Een langere stoptijd betekent dat de beveiliging te dichtbij kan staan om de machine op tijd te stoppen.',
         },
+        {
+          q: 'Een veiligheidskundige maakt de risicobeoordeling van een machine alleen aan zijn bureau. Wat mist hij waarschijnlijk?',
+          options: ['Taken als instellen en schoonmaken, die operators kennen', 'Het bouwjaar en het type van de machine', 'De afmetingen van de hal waarin de machine staat', 'De leveringsvoorwaarden van de machine'],
+          answer: 'Taken als instellen en schoonmaken, die operators kennen',
+          why: 'Het risico zit in de taken, vooral als afschermingen open staan. Dat weet je pas als je met de mensen praat die het werk doen.',
+        },
+        {
+          q: 'Een afdeling wil een lichtscherm bij een pers dichterbij zetten, want de vloer is krap. Wat is de eerste vraag?',
+          options: ['Of de operators het met de nieuwe plek eens zijn', 'Of het scherm nog niet te oud is voor de pers', 'Wat de gemeten stoptijd is en of de afstand nog past', 'Of de nieuwe plek makkelijk schoon te houden is'],
+          answer: 'Wat de gemeten stoptijd is en of de afstand nog past',
+          why: 'De afstand volgt uit de echte stoptijd van nu. Zonder meting weet je niet of het scherm de pers nog op tijd kan stoppen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Zet de stappen van de risicobeoordeling volgens ISO 12100 in de juiste volgorde.',
+          kind: 'order',
+          items: ['Bepaal de grenzen van de machine', 'Zoek de gevaren', 'Schat het risico', 'Beoordeel of het aanvaardbaar is', 'Verlaag het risico'],
+          why: 'Je moet eerst weten waarvoor de machine dient, dan kun je gevaren zoeken, het risico schatten, beoordelen en pas dan verlagen.',
+        },
+        {
+          q: 'Koppel elke stap van de driestappenmethode aan wat die inhoudt.',
+          kind: 'match',
+          pairs: [
+            ['Inherent veilig ontwerp', 'Het gevaar wegontwerpen of kleiner maken'],
+            ['Beveiligen', 'Afschermingen, beveiligingen en een noodstop'],
+            ['Informatie voor gebruik', 'Waarschuwingen, instructies en training'],
+            ['Restrisico', 'Wat na alle stappen overblijft'],
+          ],
+          why: 'De volgorde loopt van sterk naar zwak: eerst het gevaar zelf, dan beveiligen, dan informeren. Wat overblijft, beschrijft de gebruiksaanwijzing.',
+        },
       ],
       situation: {
         scene: 'Bij een onderdelenfabrikant wil een kaizenteam een lichtscherm op een pers 200 mm dichterbij zetten, om vloerruimte vrij te maken voor een nieuw rek. De teamleider vraagt jou de layout goed te keuren.',
         ask: 'Wat zeg je?',
         model: 'Ik zou hem nog niet goedkeuren. De plek van het scherm komt uit de veiligheidsafstand: stoptijd maal naderingssnelheid. Dichterbij kan alleen als de pers ook sneller stopt. Ik zou onderhoud vragen de stoptijd te meten en de veiligheidskundige om het na te rekenen. Past het niet, dan zoeken we de vloerruimte ergens anders, of krijgt de pers eerst een snellere rem.',
-        rubric: [
-          'Keurt het verzetten van de beveiliging niet goed zonder controle',
-          'Koppelt de plek aan de gemeten stoptijd',
-          'Haalt onderhoud en de veiligheidskundige erbij, met alternatieven',
-        ],
+        rubric: ['Keurt het verzetten van de beveiliging niet goed zonder controle', 'Koppelt de plek aan de gemeten stoptijd', 'Haalt onderhoud en de veiligheidskundige erbij, met alternatieven'],
       },
       sayIt: 'Leg een kaizenteam in 60 seconden uit waarom je een lichtscherm niet zomaar dichterbij kunt zetten.',
       terms: [
-        { term: 'ISO 12100', def: 'De basisnorm voor risicobeoordeling en risicoverlaging van machines (NEN-EN-ISO 12100:2010).' },
-        { term: 'Driestappenmethode', def: 'De volgorde van risicoverlaging in ISO 12100: inherent veilig ontwerp, beveiligen, informatie voor gebruik.' },
-        { term: 'Restrisico', def: 'Het risico dat overblijft nadat de maatregelen zijn genomen.' },
-        { term: 'Levensfasen', def: 'De fasen in het leven van een machine, van bouwen en instellen tot schoonmaken, onderhoud en slopen; elke fase vraagt een eigen blik op risico.' },
-        { term: 'Veiligheidsafstand', def: 'De minimale afstand tussen een beveiliging en het gevaarlijke punt, volgens ISO 13855: S = K × T + C.' },
+        {
+          term: 'ISO 12100',
+          def: 'De basisnorm voor risicobeoordeling en risicoverlaging van machines (NEN-EN-ISO 12100:2010).',
+        },
+        {
+          term: 'Driestappenmethode',
+          def: 'De volgorde van risicoverlaging in ISO 12100: inherent veilig ontwerp, beveiligen, informatie voor gebruik.',
+        },
+        {
+          term: 'Restrisico',
+          def: 'Het risico dat overblijft nadat de maatregelen zijn genomen.',
+        },
+        {
+          term: 'Levensfasen',
+          def: 'De fasen in het leven van een machine, van bouwen en instellen tot schoonmaken, onderhoud en slopen; elke fase vraagt een eigen blik op risico.',
+        },
+        {
+          term: 'Veiligheidsafstand',
+          def: 'De minimale afstand tussen een beveiliging en het gevaarlijke punt, volgens ISO 13855: S = K × T + C.',
+        },
       ],
     },
     {
@@ -1439,19 +1618,66 @@ export default {
           why: 'Een veiligheidsfunctie draait op een veiligheidsrelais of veiligheids-PLC, ontworpen en getest om veilig te falen.',
         },
       ],
-      teach: [
-        'Een veiligheidsfunctie is wat het veiligheidssysteem doet als een risico optreedt, zoals “deur open, robot stopt”. Lijnen en automatisering laat zien hoe de risicograaf van ISO 13849-1 het vereiste performance level (PLr) bepaalt, van PL a tot PL e. Dit niveau gaat over de andere helft: bewijzen dat wat er gebouwd is dat niveau haalt.\n\nElk PL hoort bij een band voor de kans op een gevaarlijk falen per uur. PL d betekent tussen één op de tien miljoen en één op de miljoen per uur.',
-        'Het behaalde PL komt uit vier dingen. De categorie is de structuur: B en 1 zijn één kanaal; 2 voegt een periodieke test toe; 3 en 4 gebruiken twee kanalen, zodat één fout de functie niet wegneemt. MTTFd is de gemiddelde tijd tot een gevaarlijk falen van elk kanaal, in jaren. Diagnostische dekking (diagnostic coverage, DC) is het deel van de gevaarlijke fouten dat het systeem ontdekt. En maatregelen tegen falen door een gemeenschappelijke oorzaak (common cause failure).\n\nDe norm combineert ze in een grafiek; SISTEMA rekent het uit.',
-        'Categorie 3 is gangbaar voor PL d: twee kanalen, en een enkele fout wordt bij of vóór de volgende vraag ontdekt waar dat redelijkerwijs kan, al kunnen sommige fouten zich ongemerkt opstapelen. Categorie 4 ontdekt fouten zo goed dat ze zich niet kunnen opstapelen.\n\nEen gangbare deur: twee schakelaars, een die opent en een die sluit als de deur opengaat, aangesloten op een veiligheidsrelais dat controleert of ze het eens zijn. Blijft één schakelaar hangen, dan ziet het relais het verschil en weigert het een herstart.',
-        'Validatie controleert het resultaat, volgens ISO 13849-2: de veiligheidsfunctie doet wat de specificatie zegt, en het PL wordt gehaald. Daar horen fouttesten bij: een draad lostrekken, een contact overbruggen, en kijken of het systeem naar een veilige toestand gaat.\n\nIEC 62061 is een alternatieve norm, met SIL (safety integrity level) in plaats van PL. Fabrieken kom je met allebei tegen; een leverancier hoort te zeggen welke hij gebruikte en de berekening te laten zien.',
-        'Wat je ziet: een veiligheidsrelais of veiligheids-PLC in een eigen deel van de kast, en een validatierapport in het technisch dossier. Wat vaak misgaat: een veiligheidsfunctie die in de software is aangepast zonder nieuwe validatie, twee kanalen door één kabel die bekneld kan raken, een onderdeel vervangen door een type dat niet voor veiligheid is.\n\nDeskundigen discussiëren over de betrouwbaarheidsdata: MTTFd-waarden komen vaak uit algemene tabellen, niet uit praktijkdata.\n\nEen scherpe vraag: “Waar is het validatierapport van deze veiligheidsfunctie, en is er sindsdien iets veranderd?”',
+      parts: [
+        {
+          id: 'pl',
+          title: 'Veiligheidsfunctie en PL',
+          teach: [
+            'Een veiligheidsfunctie is wat het veiligheidssysteem doet als een risico optreedt, zoals “deur open, robot stopt”. De risicograaf van ISO 13849-1 bepaalt het vereiste performance level (PLr), van PL a tot PL e, onder meer uit de ernst van het letsel. Hier gaat het om het bewijs dat wat gebouwd is dat niveau haalt.\n\nElk PL hoort bij een band voor de kans op een gevaarlijk falen per uur. PL d betekent tussen één op de tien miljoen en één op de miljoen per uur.',
+          ],
+          why: ['Een band voor de kans op gevaarlijk falen per uur zet het ene ontwerp naast het andere. Hoe hoger het PL, hoe kleiner die kans mag zijn, dus hoe beter de functie bij falen veilig moet blijven.'],
+          simpler: ['Denk aan rookmelders. Sommige typen falen zeer zelden, andere vaker. Voor de slaapzaal van een hotel kies je het type dat het zeldzaamst faalt. Een performance level geeft dat verschil weer in een letter.'],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'four',
+          title: 'Waar het behaalde PL uit komt',
+          teach: [
+            'Het behaalde PL komt uit vier dingen. De categorie is de structuur: B en 1 zijn één kanaal; 2 voegt een periodieke test toe; 3 en 4 gebruiken twee kanalen, zodat één fout de functie niet wegneemt. MTTFd is de gemiddelde tijd tot een gevaarlijk falen van elk kanaal, in jaren. Diagnostische dekking (diagnostic coverage, DC) is het deel van de gevaarlijke fouten dat het systeem ontdekt. En maatregelen tegen falen door een gemeenschappelijke oorzaak (common cause failure).\n\nDe norm combineert ze in een grafiek; SISTEMA rekent het uit.',
+          ],
+          why: ['Een veiligheidsfunctie is zo sterk als haar zwakste kant: structuur, betrouwbaarheid, het ontdekken van fouten en bescherming tegen één oorzaak voor alles. Pas samen bepalen ze het behaalde niveau.'],
+          simpler: ['Denk aan een slot op een voordeur. Hoe goed het beschermt, hangt af van de stevigheid van het slot, de kwaliteit van de scharnieren, of je merkt dat iemand heeft geprobeerd in te breken en of een kapot raam de deur ook opent.'],
+          ask: ['r1'],
+        },
+        {
+          id: 'cat3',
+          title: 'Categorie 3 en een deur',
+          teach: [
+            'Categorie 3 is gangbaar voor PL d: twee kanalen, en een enkele fout wordt bij of vóór de volgende vraag ontdekt waar dat redelijkerwijs kan, al kunnen sommige fouten zich ongemerkt opstapelen. Categorie 4 ontdekt fouten zo goed dat ze zich niet kunnen opstapelen.\n\nEen gangbare deur: twee schakelaars, een die opent en een die sluit als de deur opengaat, aangesloten op een veiligheidsrelais dat controleert of ze het eens zijn. Blijft één schakelaar hangen, dan ziet het relais het verschil en weigert het een herstart.',
+          ],
+          why: ['Met twee kanalen valt de functie niet weg als een kanaal uitvalt, en het relais ziet dat ze het niet eens zijn. Zo wordt een enkele fout opgemerkt voordat een tweede de functie echt breekt.'],
+          simpler: ['Denk aan een rechtszaak waarin getuigen naast elkaar worden gehoord. Zeggen ze hetzelfde, dan gaat de zaak door. Verschillen de verhalen, dan weet de rechter dat er iets niet klopt en gaat de zaak niet verder.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'validate',
+          title: 'Validatie en wijzigingen',
+          teach: [
+            'Validatie controleert het resultaat, volgens ISO 13849-2: de veiligheidsfunctie doet wat de specificatie zegt, en het PL wordt gehaald. Daar horen fouttesten bij: een draad lostrekken, een contact overbruggen, en kijken of het systeem naar een veilige toestand gaat.\n\nIEC 62061 is een alternatieve norm, met SIL (safety integrity level) in plaats van PL. Fabrieken kom je met allebei tegen; een leverancier hoort te zeggen welke hij gebruikte en de berekening te laten zien.',
+            'Wat je ziet: een veiligheidsrelais of veiligheids-PLC in een eigen deel van de kast, en een validatierapport in het technisch dossier. Wat vaak misgaat: een veiligheidsfunctie die in de software is aangepast zonder nieuwe validatie, twee kanalen door één kabel die bekneld kan raken, een onderdeel vervangen door een type dat niet voor veiligheid is.\n\nDeskundigen discussiëren over de betrouwbaarheidsdata: MTTFd-waarden komen vaak uit algemene tabellen, niet uit praktijkdata.\n\nEen scherpe vraag: “Waar is het validatierapport van deze veiligheidsfunctie, en is er sindsdien iets veranderd?”',
+          ],
+          why: [
+            'Een berekening zegt wat een ontwerp zou moeten halen; alleen een test laat zien of het zo werkt. Door fouten te veroorzaken zie je of het systeem echt in een veilige toestand valt.',
+            'Een kleine aanpassing in software of kabelroute kan kanalen weer aan elkaar koppelen of een test weghalen. Het validatierapport hoort daarom bij de versie van de functie die nu draait.',
+          ],
+          simpler: [
+            'Denk aan een brandoefening op school. Op papier is de vluchtroute in orde, maar pas als de bel echt afgaat zie je of iedereen de goede kant op loopt. Validatie is de oefening voor een veiligheidsfunctie.',
+            'Denk aan een reisverzekering die gold voor de oorspronkelijke reis. Verleng je de reis of ga je naar een ander land, dan dekt de polis niet meer wat je doet. Een validatierapport geldt zo voor de versie die is getest.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'example',
+          title: 'Een robotcel-deur',
+          example: {
+            kind: 'faded',
+            text: 'Een deur van een robotcel heeft PL d nodig, volgens de risicograaf. De integrator bouwde: twee deurschakelaars, allebei op een veiligheidsrelais dat ze vergelijkt; MTTFd hoog op beide kanalen; diagnostische dekking laag (ongeveer 60%); maatregelen tegen falen door een gemeenschappelijke oorzaak als voldoende gescoord.',
+            ask: 'Welke categorie is dit, haalt het waarschijnlijk PL d, en wat hoort er bij de validatie?',
+            reveal: 'Twee kanalen, met een relais dat een enkele fout ontdekt, is categorie 3. In de grafiek van ISO 13849-1 haalt categorie 3 met lage DC en hoge MTTFd PL d, dus het voldoet aan het vereiste niveau, mits de maatregelen tegen een gemeenschappelijke oorzaak echt kloppen. De validatie volgens ISO 13849-2 controleert de specificatie, rekent het PL na en test fouten: één schakelaar loskoppelen, één kanaal kortsluiten, en controleren dat de robot stopt en niet herstart.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een deur van een robotcel heeft PL d nodig, volgens de risicograaf. De integrator bouwde: twee deurschakelaars, allebei op een veiligheidsrelais dat ze vergelijkt; MTTFd hoog op beide kanalen; diagnostische dekking laag (ongeveer 60%); maatregelen tegen falen door een gemeenschappelijke oorzaak als voldoende gescoord.',
-        ask: 'Welke categorie is dit, haalt het waarschijnlijk PL d, en wat hoort er bij de validatie?',
-        reveal: 'Twee kanalen, met een relais dat een enkele fout ontdekt, is categorie 3. In de grafiek van ISO 13849-1 haalt categorie 3 met lage DC en hoge MTTFd PL d, dus het voldoet aan het vereiste niveau, mits de maatregelen tegen een gemeenschappelijke oorzaak echt kloppen. De validatie volgens ISO 13849-2 controleert de specificatie, rekent het PL na en test fouten: één schakelaar loskoppelen, één kanaal kortsluiten, en controleren dat de robot stopt en niet herstart.',
-      },
       said: 'Wat veiligheidskundigen zeggen: “Vereist PL d, prima. Laat me nu het behaalde PL en het validatierapport zien.”',
       recall: [
         {
@@ -1478,25 +1704,65 @@ export default {
           answer: 'Tussen één op de tien miljoen en één op de miljoen',
           why: 'PL d loopt van 10⁻⁷ tot 10⁻⁶ per uur; PL e is de band daaronder, PL a de hoogste band.',
         },
+        {
+          q: 'Een ontwerper bouwt een deurbewaking met één schakelaar op een veiligheidsrelais, met een hoge MTTFd. Wat ontbreekt er voor een hoog niveau?',
+          options: ['Een tweede kanaal met diagnostiek tegen enkele fouten', 'Een grotere kast voor het veiligheidsrelais', 'Een tweede deur met een zwaarder veiligheidsslot', 'Een extra training over veiligheidsfuncties'],
+          answer: 'Een tweede kanaal met diagnostiek tegen enkele fouten',
+          why: 'Met één kanaal kan één fout de functie wegnemen, hoe betrouwbaar het onderdeel ook is. Twee kanalen met een controle vangen dat op.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Categorie', 'De structuur van de functie: kanalen en tests'],
+            ['MTTFd', 'Gemiddelde tijd tot een gevaarlijk falen van een kanaal, in jaren'],
+            ['Diagnostische dekking', 'Het deel van de gevaarlijke fouten dat het systeem ontdekt'],
+            ['Gemeenschappelijke oorzaak', 'Een oorzaak die meerdere kanalen tegelijk laat falen'],
+          ],
+          why: 'Elk begrip is een van de vier bouwstenen van het behaalde PL. Samen bepalen ze hoe sterk de functie is.',
+        },
+        {
+          q: 'Welke van deze handelingen horen bij de validatie van een veiligheidsfunctie?',
+          kind: 'all',
+          options: ['De catalogusgegevens van de leverancier overnemen', 'Een draad lostrekken', 'De machine een week zonder storing laten draaien', 'Een contact overbruggen', 'Controleren dat het systeem naar een veilige toestand gaat'],
+          answers: ['Een draad lostrekken', 'Een contact overbruggen', 'Controleren dat het systeem naar een veilige toestand gaat'],
+          why: 'Validatie veroorzaakt fouten en kijkt wat het systeem doet. Een catalogus of een week storingsvrij draaien bewijst niet dat de functie bij een fout veilig blijft.',
+        },
       ],
       situation: {
         scene: 'Bij een verpakkingsbedrijf levert de integrator van een nieuwe robotcel een dik technisch dossier op. De projectleider vraagt jou op de opleverlijst “veiligheid OK” af te vinken, want “hij heeft een CE-markering”.',
         ask: 'Wat controleer of vraag je eerst?',
         model: 'Ik ben niet degene die het veiligheidsontwerp beoordeelt, maar ik kan de goede vragen stellen. Per veiligheidsfunctie: welk PL was vereist, welk PL is behaald, en waar is het validatierapport met de fouttesten? Zijn de stoptijden ter plaatse gemeten? Ik zou onze veiligheidsengineer vragen die bladzijden te bekijken voordat iemand iets afvinkt. Een CE-markering is de verklaring van de maker, geen bewijs dat onze cel, zoals hij hier staat, is gevalideerd.',
-        rubric: [
-          'Vinkt niet af op basis van alleen de CE-markering',
-          'Vraagt per veiligheidsfunctie naar vereist en behaald PL en de validatie',
-          'Haalt een bevoegde engineer erbij om het te beoordelen',
-        ],
+        rubric: ['Vinkt niet af op basis van alleen de CE-markering', 'Vraagt per veiligheidsfunctie naar vereist en behaald PL en de validatie', 'Haalt een bevoegde engineer erbij om het te beoordelen'],
       },
       sayIt: 'Leg een projectleider in 60 seconden uit wat categorie, MTTFd en diagnostische dekking zeggen over een veiligheidsfunctie.',
       terms: [
-        { term: 'Veiligheidsfunctie', def: 'Wat het veiligheidssysteem doet als een risico optreedt, zoals de robot stoppen als de deur opengaat.' },
-        { term: 'Performance level', def: 'De betrouwbaarheid van een veiligheidsfunctie volgens ISO 13849-1, van PL a (laagst) tot PL e (hoogst).' },
-        { term: 'Categorie', def: 'De structuur van een veiligheidsfunctie in ISO 13849-1, van B en 1 (één kanaal) tot 3 en 4 (twee kanalen).' },
-        { term: 'MTTFd', def: 'Mean time to dangerous failure: de gemiddelde tijd tot een gevaarlijk falen van één kanaal, in jaren.' },
-        { term: 'Diagnostische dekking', def: 'Het deel van de gevaarlijke fouten dat een veiligheidssysteem zelf ontdekt.' },
-        { term: 'Validatie', def: 'Volgens ISO 13849-2, met fouttesten, nagaan dat een veiligheidsfunctie doet wat gespecificeerd is en haar PL haalt.' },
+        {
+          term: 'Veiligheidsfunctie',
+          def: 'Wat het veiligheidssysteem doet als een risico optreedt, zoals de robot stoppen als de deur opengaat.',
+        },
+        {
+          term: 'Performance level',
+          def: 'De betrouwbaarheid van een veiligheidsfunctie volgens ISO 13849-1, van PL a (laagst) tot PL e (hoogst).',
+        },
+        {
+          term: 'Categorie',
+          def: 'De structuur van een veiligheidsfunctie in ISO 13849-1, van B en 1 (één kanaal) tot 3 en 4 (twee kanalen).',
+        },
+        {
+          term: 'MTTFd',
+          def: 'Mean time to dangerous failure: de gemiddelde tijd tot een gevaarlijk falen van één kanaal, in jaren.',
+        },
+        {
+          term: 'Diagnostische dekking',
+          def: 'Het deel van de gevaarlijke fouten dat een veiligheidssysteem zelf ontdekt.',
+        },
+        {
+          term: 'Validatie',
+          def: 'Volgens ISO 13849-2, met fouttesten, nagaan dat een veiligheidsfunctie doet wat gespecificeerd is en haar PL haalt.',
+        },
       ],
     },
     {
@@ -1511,19 +1777,66 @@ export default {
           why: 'Machines die gekoppeld zijn en samen worden bestuurd, kunnen een nieuw samenstel vormen, met eigen risico’s op de koppelpunten.',
         },
       ],
-      teach: [
-        'Nieuwe machines die in de EU op de markt komen, hebben een CE-markering: de verklaring van de maker dat ze aan de EU-veiligheidsregels voldoen. Lijnen en automatisering behandelt de basis. Vanaf 20 januari 2027 vervangt de Machineverordening (EU) 2023/1230 de Machinerichtlijn 2006/42/EG; machines die daarvoor onder de richtlijn op de markt kwamen, mogen in gebruik blijven.\n\nEen verordening geldt direct, met dezelfde tekst in elke lidstaat. Ze voegt uitdrukkelijke regels toe voor software, bescherming tegen corruptie (corruption) inclusief cyberaanvallen, en machines waarvan het gedrag zich ontwikkelt, zoals met AI.',
-        'Machines die al in gebruik zijn, vallen onder andere regels. De Europese richtlijn arbeidsmiddelen (2009/104/EG), in Nederland hoofdstuk 7 van het Arbobesluit, eist dat de werkgever elk arbeidsmiddel veilig houdt, hoe oud ook. Een oude pers zonder CE-markering moet toch aan de minimumeisen voldoen, vaak na een retrofit (ombouw): nieuwe afschermingen, een veiligheidsrelais, tweehandenbediening.\n\nDe vraag bij een oude machine is dus niet “heeft hij CE?”, maar “is hij veilig genoeg voor hoe we hem nu gebruiken?”',
-        'De verordening definieert een substantiële wijziging (substantial modification): een wijziging, fysiek of digitaal, die de maker niet voorzag, die een nieuw gevaar geeft of een risico vergroot, en die nieuwe beschermende maatregelen vraagt. Wie hem uitvoert, geldt als fabrikant van de gewijzigde machine, met alle plichten: risicobeoordeling, technisch dossier, verklaring en CE-markering.\n\nDe snelheid van een robot verhogen, een functie aan een pers toevoegen of veiligheidssoftware herschrijven kan eronder vallen; een onderdeel één op één vervangen meestal niet.',
-        'Machines koppelen tot een lijn kan een samenstel van machines (assembly of machinery) opleveren: machines die zo zijn opgesteld en bestuurd dat ze samen als geheel werken. Het samenstel heeft dan een eigen conformiteitsbeoordeling nodig, meestal door wie het ontwerpt en integreert: de fabriek of haar integrator.\n\nVoor een leanconsultant is dat direct relevant. Twee machines verbinden met een transportband, een gedeelde noodstop toevoegen of er een robot tussen zetten kan losse machines met CE-markering veranderen in een nieuw samenstel dat een eigen CE-markering nodig heeft.',
-        'Wat vaak misgaat: een lijn die intern is omgebouwd zonder dat iemand de rol van fabrikant neemt, de CE-verklaring van één leverancier die wordt gezien als dekking voor de hele lijn, en veiligheidssoftware die een aannemer aanpast zonder dat het wordt vastgelegd. Deskundigen en aangemelde instanties (notified bodies) discussiëren nog over waar “substantieel” precies begint; verwacht dat richtsnoeren en rechtspraak het scherper maken.\n\nEen scherpe vraag: “Wie is de fabrikant van deze lijn zoals hij er nu staat?”',
+      parts: [
+        {
+          id: 'regulation',
+          title: 'De Machineverordening',
+          teach: [
+            'Nieuwe machines die in de EU op de markt komen, hebben een CE-markering: de verklaring van de maker dat ze aan de EU-veiligheidsregels voldoen. Vanaf 20 januari 2027 vervangt de Machineverordening (EU) 2023/1230 de Machinerichtlijn 2006/42/EG; machines die daarvoor onder de richtlijn op de markt kwamen, mogen in gebruik blijven.\n\nEen verordening geldt direct, met dezelfde tekst in elke lidstaat. Ze voegt uitdrukkelijke regels toe voor software, bescherming tegen corruptie (corruption) inclusief cyberaanvallen, en machines waarvan het gedrag zich ontwikkelt, zoals met AI.',
+          ],
+          why: ['Een verordening geldt rechtstreeks, zonder dat elke lidstaat eigen wetgeving maakt. Daardoor gelden dezelfde eisen overal, ook voor software en cyberbeveiliging.'],
+          simpler: ['Denk aan een verkeersbord dat in elk land hetzelfde betekent. Een verordening is zo’n gelijke regel voor iedereen, zonder dat elk land een eigen versie schrijft. Machines van vóór de nieuwe regel blijven onder de oude.'],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'oldmachines',
+          title: 'Oude machines in gebruik',
+          teach: [
+            'Machines die al in gebruik zijn, vallen onder andere regels. De Europese richtlijn arbeidsmiddelen (2009/104/EG), in Nederland hoofdstuk 7 van het Arbobesluit, eist dat de werkgever elk arbeidsmiddel veilig houdt, hoe oud ook. Een oude pers zonder CE-markering moet toch aan de minimumeisen voldoen, vaak na een retrofit (ombouw): nieuwe afschermingen, een veiligheidsrelais, tweehandenbediening.\n\nDe vraag bij een oude machine is dus niet “heeft hij CE?”, maar “is hij veilig genoeg voor hoe we hem nu gebruiken?”',
+          ],
+          why: ['De werkgever is verantwoordelijk voor wat er op de vloer draait, ook als een machine oud is. Daarom telt niet of er een CE-markering op zit, maar of de machine veilig is voor het gebruik van nu.'],
+          simpler: ['Denk aan een tweedehands kinderstoel die al lang in huis staat. Niemand vraagt of de stoel ooit een keurmerk had; je kijkt of de gordel nog werkt en de poten stevig zijn. Zo kijkt de wet naar een oude machine.'],
+          ask: ['r2'],
+        },
+        {
+          id: 'substantial',
+          title: 'Substantiële wijziging',
+          teach: [
+            'De verordening definieert een substantiële wijziging (substantial modification): een wijziging, fysiek of digitaal, die de maker niet voorzag, die een nieuw gevaar geeft of een risico vergroot, en die nieuwe beschermende maatregelen vraagt. Wie hem uitvoert, geldt als fabrikant van de gewijzigde machine, met alle plichten: risicobeoordeling, technisch dossier, verklaring en CE-markering.\n\nDe snelheid van een robot verhogen, een functie aan een pers toevoegen of veiligheidssoftware herschrijven kan eronder vallen; een onderdeel één op één vervangen meestal niet.',
+          ],
+          why: ['Wie een machine verandert op een manier die de maker niet voorzag, brengt nieuwe gevaren in die de maker nooit heeft beoordeeld. Daarom neemt de uitvoerder de plichten van de maker over voor het gewijzigde deel.'],
+          simpler: ['Denk aan iemand die een keukenkastje ombouwt tot trapje om op te klimmen. De timmerman die het kastje maakte, dacht niet aan klimmen. Wie het kastje zo omvormt, moet nu zelf zorgen dat het veilig is.'],
+          ask: ['r1', 'r3', 'c1'],
+        },
+        {
+          id: 'assembly',
+          title: 'Samenstel van machines',
+          teach: [
+            'Machines koppelen tot een lijn kan een samenstel van machines (assembly of machinery) opleveren: machines die zo zijn opgesteld en bestuurd dat ze samen als geheel werken. Het samenstel heeft dan een eigen conformiteitsbeoordeling nodig, meestal door wie het ontwerpt en integreert: de fabriek of haar integrator.\n\nVoor een leanconsultant is dat direct relevant. Twee machines verbinden met een transportband, een gedeelde noodstop toevoegen of er een robot tussen zetten kan losse machines met CE-markering veranderen in een nieuw samenstel dat een eigen CE-markering nodig heeft.',
+            'Wat vaak misgaat: een lijn die intern is omgebouwd zonder dat iemand de rol van fabrikant neemt, de CE-verklaring van één leverancier die wordt gezien als dekking voor de hele lijn, en veiligheidssoftware die een aannemer aanpast zonder dat het wordt vastgelegd. Deskundigen en aangemelde instanties (notified bodies) discussiëren nog over waar “substantieel” precies begint; verwacht dat richtsnoeren en rechtspraak het scherper maken.\n\nEen scherpe vraag: “Wie is de fabrikant van deze lijn zoals hij er nu staat?”',
+          ],
+          why: [
+            'Machines die samen worden bestuurd, beïnvloeden elkaar op de koppelpunten, en dat risico stond in geen van de handleidingen. Daarom heeft het geheel een eigen beoordeling nodig.',
+            'Een CE-verklaring van een leverancier gaat over wat de leverancier zelf leverde. Wat de fabriek eromheen bouwt, zit daar niet in, en dus heeft niemand het geheel beoordeeld.',
+          ],
+          simpler: [
+            'Denk aan losse legoblokken die je aan elkaar klikt tot een brug. Elk blok is stevig, maar of de brug draagt, hangt af van hoe ze samen zijn gebouwd. Wie de brug bouwt, moet de brug beoordelen.',
+            'Denk aan een garantiebewijs voor een nieuwe wasmachine. Het geldt voor het apparaat, niet voor de verkeerde slang die later is aangesloten. Een CE-verklaring van een leverancier dekt zo alleen wat die leverancier zelf maakte.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'example',
+          title: 'Twee persen en een robot',
+          example: {
+            kind: 'faded',
+            text: 'Een onderdelenfabrikant koppelt twee persen met CE-markering met een nieuwe robot die de delen ertussen verplaatst. Eén nieuwe lijn-PLC bestuurt alle drie, met één gedeeld noodstopcircuit. Het project start in 2026; de lijn gaat in maart 2027 live.',
+            ask: 'Welke regels gelden bij de livegang, wie is de fabrikant, en wat moet er zijn voordat de lijn draait?',
+            reveal: 'Bij de livegang in maart 2027 geldt waarschijnlijk de Machineverordening, omdat het samenstel na 20 januari 2027 in bedrijf wordt gesteld. De persen en de robot werken nu samen onder één besturing, dus de lijn is een samenstel van machines. Wie het integreert, de fabriek of de integrator zoals contractueel afgesproken, wordt de fabrikant: een risicobeoordeling van de hele lijn inclusief de overdrachtszones, een technisch dossier, een EU-conformiteitsverklaring en CE-markering voor het samenstel. Leg in het contract vast wie die rol neemt voordat het project start.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'Een onderdelenfabrikant koppelt twee persen met CE-markering met een nieuwe robot die de delen ertussen verplaatst. Eén nieuwe lijn-PLC bestuurt alle drie, met één gedeeld noodstopcircuit. Het project start in 2026; de lijn gaat in maart 2027 live.',
-        ask: 'Welke regels gelden bij de livegang, wie is de fabrikant, en wat moet er zijn voordat de lijn draait?',
-        reveal: 'Bij de livegang in maart 2027 geldt de Machineverordening, omdat het samenstel na 20 januari 2027 in bedrijf wordt gesteld. De persen en de robot werken nu samen onder één besturing, dus de lijn is een samenstel van machines. Wie het integreert, de fabriek of de integrator zoals contractueel afgesproken, wordt de fabrikant: een risicobeoordeling van de hele lijn inclusief de overdrachtszones, een technisch dossier, een EU-conformiteitsverklaring en CE-markering voor het samenstel. Leg in het contract vast wie die rol neemt voordat het project start.',
-      },
       said: 'Wat veiligheidskundigen zeggen: “Zodra we ze koppelen, wordt iemand de fabrikant. Laten we op papier zetten wie.”',
       recall: [
         {
@@ -1546,28 +1859,82 @@ export default {
         },
         {
           q: 'Een fabriek past een machine aan. Welke wijziging telt het meest waarschijnlijk als substantiële wijziging?',
-          options: ['Een robot sneller zetten zodat er nieuwe afschermingen nodig zijn', 'Een versleten motor vervangen door een identieke van dezelfde maker', 'Een slijtdeel vervangen door een gelijkwaardig deel van een ander merk', 'Een extra sensor plaatsen die meetwaarden logt voor de rapportage'],
+          options: [
+            'Een robot sneller zetten zodat er nieuwe afschermingen nodig zijn',
+            'Een versleten motor vervangen door een identieke van dezelfde maker',
+            'Een slijtdeel vervangen door een gelijkwaardig deel van een ander merk',
+            'Een extra sensor plaatsen die meetwaarden van de machine logt',
+          ],
           answer: 'Een robot sneller zetten zodat er nieuwe afschermingen nodig zijn',
           why: 'Dat geeft een hoger risico dat nieuwe beschermende maatregelen vraagt. Eén-op-één vervangen doet dat niet.',
+        },
+        {
+          q: 'Een leverancier levert een robot met CE-markering en een eigen besturing aan een bestaande lijn. De fabriek vertrouwt op de CE-verklaring van de leverancier voor de hele lijn. Wat is het risico?',
+          options: ['De CE-verklaring is te kort geldig voor de lijn', 'De leverancier mag geen CE-markering voeren', 'De verklaring dekt de robot, niet de hele lijn', 'De fabriek moet de robot opnieuw laten keuren'],
+          answer: 'De verklaring dekt de robot, niet de hele lijn',
+          why: 'Een verklaring dekt wat de leverancier zelf maakte. De koppeling met bestaande machines kan een samenstel vormen dat een eigen beoordeling nodig heeft.',
+        },
+        {
+          q: 'Een aannemer past de veiligheidssoftware van een bestaande machine aan; aan de hardware verandert niets. Kan dit toch een substantiële wijziging zijn?',
+          options: ['Nee: een wijziging telt pas als er metaal verandert', 'Nee, software valt buiten de verordening', 'Ja, maar dan moet de aannemer CE-gemarkeerd zijn', 'Ja: ook een digitale wijziging die een nieuw gevaar geeft of een risico vergroot telt'],
+          answer: 'Ja: ook een digitale wijziging die een nieuw gevaar geeft of een risico vergroot telt',
+          why: 'De verordening noemt wijzigingen, fysiek of digitaal. Telt het als substantieel, dan wordt de uitvoerder fabrikant van de gewijzigde machine.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elk begrip aan wat het betekent.',
+          kind: 'match',
+          pairs: [
+            ['Machineverordening (EU) 2023/1230', 'Vervangt de Machinerichtlijn vanaf 20 januari 2027'],
+            ['Arbobesluit hoofdstuk 7', 'Houdt arbeidsmiddelen in gebruik veilig, ook oude'],
+            ['Substantiële wijziging', 'Maakt de uitvoerder tot fabrikant van de gewijzigde machine'],
+            ['Samenstel van machines', 'Machines die als geheel samenwerken en een eigen beoordeling vragen'],
+          ],
+          why: 'De verordening is de nieuwe regel voor nieuwe machines, het Arbobesluit geldt voor wat al draait, en wijzigen of koppelen kan je tot fabrikant maken.',
+        },
+        {
+          q: 'Welke van deze uitspraken over de Machineverordening van 2027 kloppen volgens de tekst?',
+          kind: 'all',
+          options: [
+            'Ze verbiedt oude machines zonder CE-markering',
+            'Ze geldt direct, met dezelfde tekst in de hele EU',
+            'Ze is een richtlijn waaraan lidstaten eigen invulling geven',
+            'Ze voegt regels toe voor software en cyberaanvallen',
+            'Machines die eerder onder de richtlijn op de markt kwamen, mogen in gebruik blijven',
+          ],
+          answers: ['Ze geldt direct, met dezelfde tekst in de hele EU', 'Ze voegt regels toe voor software en cyberaanvallen', 'Machines die eerder onder de richtlijn op de markt kwamen, mogen in gebruik blijven'],
+          why: 'Een verordening geldt rechtstreeks en voegt eisen voor software toe. Eerder verhandelde machines mogen blijven draaien, maar moeten als arbeidsmiddel veilig blijven.',
         },
       ],
       situation: {
         scene: 'Bij een levensmiddelenbedrijf biedt een leverancier aan om de snelheid van een palletiseerrobot met 30% te verhogen via een software-update, “geen hardware nodig”. Productie wil het vóór kerst live hebben.',
         ask: 'Wat vraag je voordat het live gaat?',
         model: 'Ik zou vragen of de hogere snelheid het risico verandert: stopafstanden groeien, dus het lichtscherm en de veiligheidsafstanden passen misschien niet meer. Zijn er nieuwe beschermende maatregelen nodig, dan kan het een substantiële wijziging zijn, en dan wordt iemand fabrikant met alle plichten. Ik wil dat de leverancier en onze veiligheidsengineer schriftelijk zeggen wie dat is, de afstanden narekenen en de veiligheidsfuncties valideren vóór de livegang. Kerst komt daarna.',
-        rubric: [
-          'Ziet dat een software-wijziging het risico kan veranderen',
-          'Brengt substantiële wijziging ter sprake en wie fabrikant wordt',
-          'Vraagt om narekenen en validatie vóór de livegang',
-        ],
+        rubric: ['Ziet dat een software-wijziging het risico kan veranderen', 'Brengt substantiële wijziging ter sprake en wie fabrikant wordt', 'Vraagt om narekenen en validatie vóór de livegang'],
       },
       sayIt: 'Leg een plantmanager in 60 seconden uit waarom machines koppelen of sneller zetten de fabriek tot fabrikant kan maken.',
       terms: [
-        { term: 'CE-markering', def: 'De verklaring van de maker dat een machine aan de EU-veiligheidsregels voldoet.' },
-        { term: 'Machineverordening', def: 'EU-Verordening 2023/1230, die de Machinerichtlijn vervangt vanaf 20 januari 2027.' },
-        { term: 'Arbeidsmiddel', def: 'Elke machine, elk gereedschap of elke installatie die op het werk wordt gebruikt; de werkgever moet die veilig houden volgens hoofdstuk 7 van het Arbobesluit.' },
-        { term: 'Substantiële wijziging', def: 'Een wijziging aan een machine, fysiek of digitaal, die de maker niet voorzag, die een nieuw gevaar geeft of een risico vergroot en nieuwe beschermende maatregelen vraagt; wie hem uitvoert, wordt fabrikant.' },
-        { term: 'Samenstel van machines', def: 'Machines die zo zijn opgesteld en bestuurd dat ze samen als geheel werken; heeft een eigen conformiteitsbeoordeling en CE-markering nodig.' },
+        {
+          term: 'CE-markering',
+          def: 'De verklaring van de maker dat een machine aan de EU-veiligheidsregels voldoet.',
+        },
+        {
+          term: 'Machineverordening',
+          def: 'EU-Verordening 2023/1230, die de Machinerichtlijn vervangt vanaf 20 januari 2027.',
+        },
+        {
+          term: 'Arbeidsmiddel',
+          def: 'Elke machine, elk gereedschap of elke installatie die op het werk wordt gebruikt; de werkgever moet die veilig houden volgens hoofdstuk 7 van het Arbobesluit.',
+        },
+        {
+          term: 'Substantiële wijziging',
+          def: 'Een wijziging aan een machine, fysiek of digitaal, die de maker niet voorzag, die een nieuw gevaar geeft of een risico vergroot en nieuwe beschermende maatregelen vraagt; wie hem uitvoert, wordt fabrikant.',
+        },
+        {
+          term: 'Samenstel van machines',
+          def: 'Machines die zo zijn opgesteld en bestuurd dat ze samen als geheel werken; heeft een eigen conformiteitsbeoordeling en CE-markering nodig.',
+        },
       ],
     },
     {

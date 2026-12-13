@@ -3681,6 +3681,34 @@
       "zones",
       "labels",
       "example"
+    ],
+    "eng.safety.guarding": [
+      "guards",
+      "twohand",
+      "defeat",
+      "floor",
+      "example"
+    ],
+    "eng.safety.machinerisk": [
+      "steps",
+      "phases",
+      "stoptime",
+      "measure",
+      "example"
+    ],
+    "eng.safety.safetyfunction": [
+      "pl",
+      "four",
+      "cat3",
+      "validate",
+      "example"
+    ],
+    "eng.safety.modify": [
+      "regulation",
+      "oldmachines",
+      "substantial",
+      "assembly",
+      "example"
     ]
   }
 }

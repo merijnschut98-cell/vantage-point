@@ -1287,17 +1287,64 @@ export default {
           why: 'Where nobody needs access, a fixed guard is simple, cheap and hard to defeat. A sign is the weakest measure.',
         },
       ],
-      teach: [
-        'Most machine injuries happen in the danger zone: where parts move, cut, press, pull in or crush. Guarding keeps people out of it, or stops the motion before they get there.\n\nA fixed guard is fastened so that it can only be removed with a tool: a cover, a fence, a mesh panel. Use it where nobody needs to reach in during normal work. It is simple, cheap and hard to defeat, which makes it the first choice.',
-        'Where people must reach in regularly, an interlocked guard is used: a door or cover with a safety switch that stops the dangerous motion when it opens, and prevents a restart while open. Some also lock the door shut until the motion has stopped, for machines that run on.\n\nA light curtain, a row of light beams that stops the machine when a hand or body breaks them, protects an opening without a door. It must sit far enough away for the machine to stop in time.',
-        'Two-hand control makes the operator press two buttons at once, a set distance apart, to start a stroke, so both hands are on the buttons, not in the press. It protects only the person pressing, not a colleague opposite.\n\nThe Arbobesluit (Working Conditions Decree, chapter 7 on work equipment) requires the employer to keep machines safe throughout their use. An interlock or emergency stop does not isolate a machine: for repairs inside, lock it out (see the lockout lesson). Emergency stops and EU design rules: see Lines and automation.',
-        'Defeating means making a safety device not work: a taped switch, a spare actuator stuck in a door switch, a light curtain bridged, a guard left off. In a survey for the German accident insurers (HVBG report, 2006), about 1,000 safety experts in metalworking estimated that about a third of protective devices on machines were defeated, permanently or now and then.\n\nA defeat almost always tells you something: the guard gets in the way of the work. Fixing that is a design task, not only a discipline task.',
-        'What you see: mesh fences, doors with safety switches, light curtains with a column on each side, and on bad days a cable tie on a door or a key left in a switch. Typical failures: a guard that must come off for every changeover, a light curtain moved closer to save floor space, a guard put back with half its bolts.\n\nA sharp question: “How often does this guard have to be opened per shift, and for what?”',
+      parts: [
+        {
+          id: 'guards',
+          title: 'Fixed and interlocked guards',
+          teach: [
+            'Most machine injuries happen in the danger zone: where parts move, cut, press, pull in or crush. Guarding keeps people out of it, or stops the motion before they get there.\n\nA fixed guard is fastened so that it can only be removed with a tool: a cover, a fence, a mesh panel. Use it where nobody needs to reach in during normal work. It is simple, cheap and hard to defeat, which makes it the first choice.',
+            'Where people must reach in regularly, an interlocked guard is used: a door or cover with a safety switch that stops the dangerous motion when it opens, and prevents a restart while open. Some also lock the door shut until the motion has stopped, for machines that run on.\n\nA light curtain, a row of light beams that stops the machine when a hand or body breaks them, protects an opening without a door. It must sit far enough away for the machine to stop in time.',
+          ],
+          why: [
+            'A movement you do not see coming injures in a fraction of a second. A fixed guard makes sure there is nothing to reach, without anyone having to think about it.',
+            'Where people have to get in regularly, a fixed cover is in the way and comes off. A switch that stops the movement on opening keeps access free and the protection intact.',
+          ],
+          simpler: [
+            'Think of the fixed mesh around a fan in an office. It is held with screws, you do not just push a finger in, and nobody needs to think about it while the fan runs. That is how a fixed guard works.',
+            'Think of a washing machine with a locked door. While the drum turns, the door will not open, and only once the wash has stopped can you reach in. That is how a door with a safety switch works.',
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'twohand',
+          title: 'Two-hand control and the law',
+          teach: [
+            'Two-hand control makes the operator press two buttons at once, a set distance apart, to start a stroke, so both hands are on the buttons, not in the press. It protects only the person pressing, not a colleague opposite.\n\nThe Arbobesluit (Working Conditions Decree, chapter 7 on work equipment) requires the employer to keep machines safe throughout their use. An interlock or emergency stop does not isolate a machine: for repairs inside, lock it out with your own lock and tag.',
+          ],
+          why: ['Pressing both buttons keeps both hands of the operator out of the danger zone. A colleague on the other side is not covered, so for them the danger remains.'],
+          simpler: ['Think of a toy train that only runs while you press the button on the controller. Your own hand is safe at the controller, but a child standing by the track is not protected by that.'],
+          ask: ['r1'],
+        },
+        {
+          id: 'defeat',
+          title: 'Defeating safeguards',
+          teach: [
+            'Defeating means making a safety device not work: a taped switch, a spare actuator stuck in a door switch, a light curtain bridged, a guard left off. In a survey for the German accident insurers (HVBG report, 2006), about 1,000 safety experts in metalworking estimated that about a third of protective devices on machines were defeated, permanently or now and then.\n\nA defeat almost always tells you something: the guard gets in the way of the work. Fixing that is a design task, not only a discipline task.',
+          ],
+          why: ['People defeat a safeguard because it gets in the way of the work, not because safety means nothing to them. As long as the reason stays, the defeat returns, however often you warn.'],
+          simpler: ['Think of a garden gate that keeps standing open because nobody with a wheelbarrow fits through. A sign saying keep the gate shut does not help. A wider gate solves it.'],
+          ask: ['r2', 'r3', 'c1'],
+        },
+        {
+          id: 'floor',
+          title: 'What you see on the floor',
+          teach: [
+            'What you see: mesh fences, doors with safety switches, light curtains with a column on each side, and on bad days a cable tie on a door or a key left in a switch. Typical failures: a guard that must come off for every changeover, a light curtain moved closer to save floor space, a guard put back with half its bolts.\n\nA sharp question: “How often does this guard have to be opened per shift, and for what?”',
+          ],
+          why: ['A guard that has to be taken apart at every changeover costs time and so stays off. Asking how often and why it has to open shows where the design works against the job.'],
+          simpler: ['Think of a bag with a stubborn zip that has to open every day. If the zip keeps jamming, you leave it open. Make the zip smooth and you close it without thinking. Guards are the same.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'example',
+          title: 'A packaging machine',
+          example: {
+            kind: 'worked',
+            text: 'A packaging machine at a food plant. Operators clear jams about 12 times per shift by opening a fixed cover held by four bolts; to save time, two bolts are now missing and the cover is lifted off by hand.\n\nThe team walks through the options. Source first: why does it jam? A worn guide causes most jams; replacing it halves them. Then the guard: the cover becomes an interlocked door on hinges, so opening it stops the machine, which can’t restart until the door is shut and reset.\n\nResult: jams drop from 12 to about 6 per shift, each cleared in 20 seconds instead of two minutes, and nobody lifts a cover off a running machine.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A packaging machine at a food plant. Operators clear jams about 12 times per shift by opening a fixed cover held by four bolts; to save time, two bolts are now missing and the cover is lifted off by hand.\n\nThe team walks through the options. Source first: why does it jam? A worn guide causes most jams; replacing it halves them. Then the guard: the cover becomes an interlocked door on hinges, so opening it stops the machine, which can’t restart until the door is shut and reset.\n\nResult: jams drop from 12 to about 6 per shift, each cleared in 20 seconds instead of two minutes, and nobody lifts a cover off a running machine.',
-      },
       said: 'What engineers say: “If they keep taking the guard off, the guard is in the way. Let’s fix the reason.”',
       recall: [
         {
@@ -1324,24 +1371,67 @@ export default {
           answer: 'The guard gets in the way of the work',
           why: 'People defeat guards to get the job done. Fix the reason, and keep the guard.',
         },
+        {
+          q: 'A guard stays off at every changeover, and somebody wants to warn all operators once more. Which question gets you further?',
+          options: ['Which operator takes the guard off most often?', 'How often does the guard have to open per shift, and for what?', 'When was the operator last trained on guards?', 'How many signs hang by the machine?'],
+          answer: 'How often does the guard have to open per shift, and for what?',
+          why: 'Defeating tells you the guard gets in the way of the work. Finding that design problem lets you solve it, which works better than warning again.',
+        },
+        {
+          q: 'After a layout change a light curtain at a press was moved closer to win floor space. What is the risk?',
+          options: ['The curtain wears out sooner', 'The press may stop too late after an interruption', 'The machine needs more maintenance', 'The operators have to take a longer route'],
+          answer: 'The press may stop too late after an interruption',
+          why: 'A light curtain only works if it stands far enough away for the machine to stop in time. Moving it closer can make the protection lapse.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each guard or safeguard to when you choose it or what it does.',
+          kind: 'match',
+          pairs: [
+            ['Fixed guard', 'Where nobody has to go in during normal work'],
+            ['Interlocked guard', 'Where people have to go in regularly'],
+            ['Light curtain', 'Guards an opening without a door'],
+            ['Two-hand control', 'Protects only the person pressing the buttons'],
+          ],
+          why: 'The choice follows from how often people have to get in. A light curtain guards an opening, two-hand control protects only the operator pressing.',
+        },
+        {
+          q: 'What are examples of defeating a safeguard?',
+          kind: 'all',
+          options: ['Taping a switch down', 'Placing a light curtain at the calculated distance', 'Poking a spare key into a door switch', 'Testing a door switch as planned', 'Bridging a light curtain'],
+          answers: ['Taping a switch down', 'Poking a spare key into a door switch', 'Bridging a light curtain'],
+          why: 'Defeating is putting a safeguard out of action. Testing it and placing it at the calculated distance keeps it working.',
+        },
       ],
       situation: {
         scene: 'At a metal plant you time changeovers on a press brake, a machine that bends sheet metal. The operator removes a side guard at every changeover, about 8 times a shift, and puts it back with one bolt instead of four. “The other three just slow me down.”',
         ask: 'What do you do and suggest?',
         model: 'I’d tell him and the team leader right away that the guard must be fully fixed before the next run. Then I’d treat the bolts as a changeover problem: why must the guard come off at all, and could the tool change be done from the front? If access is really needed, maintenance and the safety advisor can look at a hinged, interlocked guard. That fixes safety and changeover time together.',
-        rubric: [
-          'Has the guard properly refitted before the press runs again',
-          'Asks why the guard has to come off at all',
-          'Proposes an interlocked or redesigned guard with the right people',
-        ],
+        rubric: ['Has the guard properly refitted before the press runs again', 'Asks why the guard has to come off at all', 'Proposes an interlocked or redesigned guard with the right people'],
       },
       sayIt: 'Explain to an operator in 60 seconds the difference between a fixed guard, an interlocked guard and a light curtain.',
       terms: [
-        { term: 'Fixed guard', def: 'A guard fastened so that it can only be removed with a tool, such as a cover or a fence.' },
-        { term: 'Interlocked guard', def: 'A door or cover with a safety switch that stops the dangerous motion when it opens and prevents a restart while open.' },
-        { term: 'Light curtain', def: 'A row of light beams that stops the machine when a hand or body breaks them.' },
-        { term: 'Two-hand control', def: 'A start that needs two buttons pressed at once, a set distance apart; it protects only the person pressing.' },
-        { term: 'Defeating', def: 'Making a safety device not work, such as taping a switch or leaving a guard off.' },
+        {
+          term: 'Fixed guard',
+          def: 'A guard fastened so that it can only be removed with a tool, such as a cover or a fence.',
+        },
+        {
+          term: 'Interlocked guard',
+          def: 'A door or cover with a safety switch that stops the dangerous motion when it opens and prevents a restart while open.',
+        },
+        {
+          term: 'Light curtain',
+          def: 'A row of light beams that stops the machine when a hand or body breaks them.',
+        },
+        {
+          term: 'Two-hand control',
+          def: 'A start that needs two buttons pressed at once, a set distance apart; it protects only the person pressing.',
+        },
+        {
+          term: 'Defeating',
+          def: 'Making a safety device not work, such as taping a switch or leaving a guard off.',
+        },
       ],
     },
     {
@@ -1356,17 +1446,64 @@ export default {
           why: 'Then guards are open, people are inside, and some energy may still be on.',
         },
       ],
-      teach: [
-        'For machines, the basic standard for risk assessment is ISO 12100 (EN ISO 12100:2010). It sets the steps: define the limits of the machine (what it is for, who uses it, where, and in which phases of its life), identify the hazards, estimate the risk, evaluate whether it is acceptable, and reduce it.\n\nThe same steps work for an existing machine on a site, for example when a Lean change alters how people use it.',
-        'The three-step method of ISO 12100 sets the order of risk reduction. First, inherently safe design: remove the hazard or make it smaller, such as lower force, lower speed, no pinch points. Second, safeguarding: guards and safety devices, plus complementary measures such as an emergency stop. Third, information for use: warnings, instructions and training.\n\nIt mirrors the hierarchy of controls. What remains after all three is residual risk, which the instructions must describe.',
-        'Phases of life are where risk hides: building, setting, production, cleaning, fault-finding, maintenance, scrapping. A machine that is safe in production can be dangerous during setting or cleaning, with guards open and people inside.\n\nA good assessment asks for each task: who does it, how often, with which guards open, and with which energy still on? Operators know these tasks best; an assessment written only at a desk misses them.',
-        'Where a safety device must stop the machine in time, its position follows from the safety distance in ISO 13855, S = K × T + C, explained in Lines and automation (the robot cell lesson). The point for an assessment: T, the total stopping time, is not fixed.\n\nBrakes wear, loads and speeds change. For a hand moving at the standard’s 2,000 mm/s, every extra 0.1 s of stopping time needs another 200 mm of distance.',
-        'Typical failures: a light curtain moved closer after a layout change, while the stopping time grew because the brake wore. Measure the stopping time, don’t take it from the catalogue; many sites check it yearly with a stop-time meter.\n\nExperts argue about scoring methods for machine risk: several graphs and tables exist, and they give different answers. What counts is that the assessment is done per task, with the people who do the work.\n\nA sharp question: “When was this stopping time last measured?”',
+      parts: [
+        {
+          id: 'steps',
+          title: 'ISO 12100 and the three-step method',
+          teach: [
+            'For machines, the basic standard for risk assessment is ISO 12100 (EN ISO 12100:2010). It sets the steps: define the limits of the machine (what it is for, who uses it, where, and in which phases of its life), identify the hazards, estimate the risk, evaluate whether it is acceptable, and reduce it.\n\nThe same steps work for an existing machine on a site, for example when a Lean change alters how people use it.',
+            'The three-step method of ISO 12100 sets the order of risk reduction. First, inherently safe design: remove the hazard or make it smaller, such as lower force, lower speed, no pinch points. Second, safeguarding: guards and safety devices, plus complementary measures such as an emergency stop. Third, information for use: warnings, instructions and training.\n\nIt mirrors the hierarchy of controls. What remains after all three is residual risk, which the instructions must describe.',
+          ],
+          why: [
+            'Without fixed steps everybody assesses differently and something gets left out. The steps force you to decide what the machine is for before you look for hazards.',
+            'A hazard you design out is gone for everybody and for good. A guard or warning only works if somebody uses it well, and so stays dependent on behaviour.',
+          ],
+          simpler: [
+            'Think of planning a trip. You decide where you are going and with whom, look for what can go wrong, such as a closed pass or a strike, weigh how bad it is and arrange an alternative.',
+            'Think of a playground. Strongest is to build the slide lower, so a fall stays small. Then comes a fence around the edge. A sign saying watch out is weakest. What is left after all those measures is the residual risk.',
+          ],
+          ask: ['r0', 'r1', 'c0'],
+        },
+        {
+          id: 'phases',
+          title: 'Life phases and tasks',
+          teach: [
+            'Phases of life are where risk hides: building, setting, production, cleaning, fault-finding, maintenance, scrapping. A machine that is safe in production can be dangerous during setting or cleaning, with guards open and people inside.\n\nA good assessment asks for each task: who does it, how often, with which guards open, and with which energy still on? Operators know these tasks best; an assessment written only at a desk misses them.',
+          ],
+          why: ['A machine is not the same in every phase: during setting and cleaning guards are open and people are inside. Operators know those tasks, so with them the assessment is complete.'],
+          simpler: ['Think of a lawn mower. Mowing itself is familiar and safe. But freeing the blade from twigs or adjusting it happens with the cover open and hands close by, and that is where the danger is. You only do that with the motor off and the plug out.'],
+          ask: ['r4'],
+        },
+        {
+          id: 'stoptime',
+          title: 'Stopping time and safety distance',
+          teach: [
+            'Where a safety device must stop the machine in time, its position follows from the safety distance in ISO 13855, S = K × T + C, where S is the distance, K the approach speed of a hand, T the total stopping time and C an allowance. The point for an assessment: T, the total stopping time, is not fixed.\n\nBrakes wear, loads and speeds change. For a hand moving at the standard’s 2,000 mm/s, every extra 0.1 s of stopping time needs another 200 mm of distance.',
+          ],
+          why: ['A brake brakes less well over time, so the same machine later needs more distance to stop. A curtain placed on a catalogue figure then protects on paper, not in practice.'],
+          simpler: ['Think of a sled on a snowy slope. On fresh snow you stop quickly, but if the track gets slicker, you slide further. The distance that was enough last week does not hold today.'],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'measure',
+          title: 'Measure, do not assume',
+          teach: [
+            'Typical failures: a light curtain moved closer after a layout change, while the stopping time grew because the brake wore. Measure the stopping time, don’t take it from the catalogue; many sites check it yearly with a stop-time meter.\n\nExperts argue about scoring methods for machine risk: several graphs and tables exist, and they give different answers. What counts is that the assessment is done per task, with the people who do the work.\n\nA sharp question: “When was this stopping time last measured?”',
+          ],
+          why: ['A distance that was once right stays right only if the stopping time stays as short. Measuring shows whether it does; a catalogue or an old report does not.'],
+          simpler: ['Think of a bathroom scale that is never calibrated. It once showed the right weight, but after years it may be off noticeably. Only weighing again with a certified weight shows it.'],
+          ask: ['r3'],
+        },
+        {
+          id: 'example',
+          title: 'Light curtain, worn brake',
+          example: {
+            kind: 'worked',
+            text: 'A light curtain with a 14 mm resolution (it detects a finger, so C = 0) guards a small press. At installation the curtain responded in 0.02 s and the press stopped in 0.15 s: together 0.17 s. That needs a distance of 340 mm, and that is where the curtain was set.\n\nAt the yearly check maintenance measures a press stop of 0.22 s: the brake has worn. The total stopping time is now 0.24 s, and that needs 480 mm. That is still below 500 mm, so the approach speed stays the same.\n\nThe curtain is now 140 mm too close. The fix is the brake, not a quick move of the curtain: repair it, measure again, and only then run.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'worked',
-        text: 'A light curtain with a 14 mm resolution (it detects a finger, so C = 0) guards a small press. At installation the curtain responded in 0.02 s and the press stopped in 0.15 s: T = 0.17 s, S = 2,000 × 0.17 = 340 mm. The curtain was set at exactly 340 mm.\n\nAt the yearly check maintenance measures a press stop of 0.22 s: the brake has worn. New T = 0.02 + 0.22 = 0.24 s, so S = 2,000 × 0.24 = 480 mm. That is below 500 mm, so no recalculation with the slower speed.\n\nThe curtain is now 140 mm too close. The fix is the brake, not a quick move of the curtain: repair it, measure again, and only then run.',
-      },
       said: 'What safety engineers say: “Measured stopping time, please. The catalogue doesn’t know about our brake.”',
       recall: [
         {
@@ -1382,12 +1519,12 @@ export default {
           why: 'No machine is free of risk. What is left must be described in the instructions for use.',
         },
         {
-          q: 'A light curtain was placed for a total stopping time of 0.15 s. The yearly check now measures 0.20 s. With an approach speed K = 2,000 mm/s (both distances stay below 500 mm, so K does not change), how many mm further from the danger zone must the curtain be?',
-          number: 100,
+          q: 'By the rule of thumb in the text, every extra 0.1 s of stopping time needs 200 mm more distance. Because of brake wear the stopping time of a press grows by 0.3 s. How many mm further must the light curtain go?',
+          number: 600,
           tolerance: 1,
           unit: 'mm',
-          hint: 'Only the extra stopping time matters: multiply that difference by the approach speed.',
-          why: '0.20 − 0.15 = 0.05 s; 2,000 × 0.05 = 100 mm further away, or a repaired brake.',
+          hint: 'Count how many times 0.1 s fits in 0.3 s and multiply by 200 mm.',
+          why: '0.3 s is three times 0.1 s, so 3 × 200 = 600 mm further away, or repair the brake.',
         },
         {
           q: 'Why should a stopping time be measured rather than taken from the catalogue?',
@@ -1395,24 +1532,66 @@ export default {
           answer: 'Brakes wear, so the real time can grow',
           why: 'A longer stopping time means the safety device may sit too close for the machine to stop in time.',
         },
+        {
+          q: 'A safety officer writes the risk assessment of a machine at a desk alone. What are they likely to miss?',
+          options: ['Tasks like setting and cleaning, which operators know', 'The year of build and the type of the machine', 'The dimensions of the hall the machine stands in', 'The delivery terms of the machine'],
+          answer: 'Tasks like setting and cleaning, which operators know',
+          why: 'The risk is in the tasks, above all when guards are open. You only learn that by talking to the people who do the work.',
+        },
+        {
+          q: 'A department wants to move a light curtain at a press closer, because the floor is tight. What is the first question?',
+          options: ['Whether the operators like the new spot', 'Whether the curtain is not too old for the press', 'What the measured stopping time is and whether the distance still fits', 'Whether the new spot is easy to keep clean'],
+          answer: 'What the measured stopping time is and whether the distance still fits',
+          why: 'The distance follows from the real stopping time of today. Without measuring, you do not know whether the curtain can still stop the press in time.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Put the steps of the risk assessment under ISO 12100 in the right order.',
+          kind: 'order',
+          items: ['Determine the limits of the machine', 'Identify the hazards', 'Estimate the risk', 'Evaluate whether it is acceptable', 'Reduce the risk'],
+          why: 'You must know what the machine is for before you can find hazards, estimate the risk, evaluate it and only then reduce it.',
+        },
+        {
+          q: 'Match each step of the three-step method to what it involves.',
+          kind: 'match',
+          pairs: [
+            ['Inherently safe design', 'Designing the hazard out or making it smaller'],
+            ['Safeguarding', 'Guards, protective devices and an emergency stop'],
+            ['Information for use', 'Warnings, instructions and training'],
+            ['Residual risk', 'What is left after all steps'],
+          ],
+          why: 'The order runs from strong to weak: the hazard itself, then safeguarding, then informing. What remains is described in the instructions.',
+        },
       ],
       situation: {
         scene: 'At a parts manufacturer a kaizen team wants to move a light curtain on a press 200 mm closer, to free floor space for a new rack. The team leader asks you to sign off the layout.',
         ask: 'What do you say?',
         model: 'I wouldn’t sign it off yet. The curtain’s position comes from the safety distance: stopping time times approach speed. Moving it closer is only possible if the press also stops faster. I’d ask maintenance to measure the stopping time and the safety advisor to recalculate. If it doesn’t fit, we find the floor space somewhere else, or the press gets a faster brake first.',
-        rubric: [
-          'Does not approve moving the safety device without a check',
-          'Links the position to the measured stopping time',
-          'Brings in maintenance and the safety advisor, with alternatives',
-        ],
+        rubric: ['Does not approve moving the safety device without a check', 'Links the position to the measured stopping time', 'Brings in maintenance and the safety advisor, with alternatives'],
       },
       sayIt: 'Explain to a kaizen team in 60 seconds why a light curtain can’t simply be moved closer.',
       terms: [
-        { term: 'ISO 12100', def: 'The basic standard for risk assessment and risk reduction of machines (EN ISO 12100:2010).' },
-        { term: 'Three-step method', def: 'ISO 12100’s order of risk reduction: inherently safe design, safeguarding, information for use.' },
-        { term: 'Residual risk', def: 'The risk that remains after the measures have been taken.' },
-        { term: 'Phases of life', def: 'The stages of a machine’s life, from building and setting to cleaning, maintenance and scrapping; each needs its own look at risk.' },
-        { term: 'Safety distance', def: 'The minimum distance between a protective device and the danger point, from ISO 13855: S = K × T + C.' },
+        {
+          term: 'ISO 12100',
+          def: 'The basic standard for risk assessment and risk reduction of machines (EN ISO 12100:2010).',
+        },
+        {
+          term: 'Three-step method',
+          def: 'ISO 12100’s order of risk reduction: inherently safe design, safeguarding, information for use.',
+        },
+        {
+          term: 'Residual risk',
+          def: 'The risk that remains after the measures have been taken.',
+        },
+        {
+          term: 'Phases of life',
+          def: 'The stages of a machine’s life, from building and setting to cleaning, maintenance and scrapping; each needs its own look at risk.',
+        },
+        {
+          term: 'Safety distance',
+          def: 'The minimum distance between a protective device and the danger point, from ISO 13855: S = K × T + C.',
+        },
       ],
     },
     {
@@ -1427,19 +1606,66 @@ export default {
           why: 'A safety function runs on a safety relay or safety PLC, designed and tested to fail safe.',
         },
       ],
-      teach: [
-        'A safety function is what the safety system does when a risk occurs, such as “door opens, robot stops”. Lines and automation shows how the risk graph of ISO 13849-1 sets the required performance level, PLr, from PL a to PL e. This level covers the other half: proving that what was built reaches it.\n\nEach PL matches a band of probability of a dangerous failure per hour. PL d means between one in ten million and one in a million per hour.',
-        'The achieved PL comes from four things. The category is the structure: B and 1 are one channel; 2 adds a periodic test; 3 and 4 use two channels, so one fault doesn’t lose the function. MTTFd is the mean time to a dangerous failure of each channel, in years. Diagnostic coverage, DC, is the share of dangerous faults the system detects itself. And measures against common cause failure: one cause taking out both channels.\n\nThe standard combines them in a chart; tools such as SISTEMA do the sums.',
-        'Category 3 is common for PL d: two channels, and a single fault is detected at or before the next demand wherever reasonably practicable, though some faults can build up unseen. Category 4 detects faults so well that they can’t build up.\n\nA typical door: two switches, one that opens and one that closes when the door opens, wired to a safety relay that checks they agree. If one switch sticks, the relay sees the mismatch and refuses a restart.',
-        'Validation checks the result, under ISO 13849-2: the safety function does what its specification says, and the PL is reached. It includes fault tests: pull a wire, bridge a contact, and see that the system goes to a safe state.\n\nIEC 62061 is an alternative standard, with SIL (safety integrity level) instead of PL. Plants meet both; a supplier should say which one they used and show the calculation.',
-        'What you see: a safety relay or safety PLC in its own part of the cabinet, and a validation report in the technical file. Typical failures: a safety function changed in software without new validation, two channels run through one cable that can be crushed, a part replaced by a non-safety type.\n\nExperts argue about the reliability data: MTTFd values often come from generic tables, not field data.\n\nA sharp question: “Where is the validation report for this safety function, and did anything change since?”',
+      parts: [
+        {
+          id: 'pl',
+          title: 'Safety function and PL',
+          teach: [
+            'A safety function is what the safety system does when a risk occurs, such as “door opens, robot stops”. The risk graph of ISO 13849-1 sets the required performance level, PLr, from PL a to PL e, based on things like the severity of injury. Here the point is proving that what was built reaches it.\n\nEach PL matches a band of probability of a dangerous failure per hour. PL d means between one in ten million and one in a million per hour.',
+          ],
+          why: ['A band for the chance of a dangerous failure per hour sets one design beside another. The higher the PL, the smaller that chance must be, so the better the function has to stay safe when something fails.'],
+          simpler: ['Think of smoke detectors. Some types fail very rarely, others more often. For a hotel dormitory you pick the type that fails least. A performance level shows that difference in a letter.'],
+          ask: ['r3', 'c0'],
+        },
+        {
+          id: 'four',
+          title: 'What makes up the PL',
+          teach: [
+            'The achieved PL comes from four things. The category is the structure: B and 1 are one channel; 2 adds a periodic test; 3 and 4 use two channels, so one fault doesn’t lose the function. MTTFd is the mean time to a dangerous failure of each channel, in years. Diagnostic coverage, DC, is the share of dangerous faults the system detects itself. And measures against common cause failure: one cause taking out both channels.\n\nThe standard combines them in a chart; tools such as SISTEMA do the sums.',
+          ],
+          why: ['A safety function is as strong as its weakest side: structure, reliability, detecting faults and protection against one cause for everything. Only together do they set the achieved level.'],
+          simpler: ['Think of the lock on a front door. How well it protects depends on how sturdy the lock is, how good the hinges are, whether you notice that someone has tried to break in and whether a broken window also opens the door.'],
+          ask: ['r1'],
+        },
+        {
+          id: 'cat3',
+          title: 'Category 3 and a door',
+          teach: [
+            'Category 3 is common for PL d: two channels, and a single fault is detected at or before the next demand wherever reasonably practicable, though some faults can build up unseen. Category 4 detects faults so well that they can’t build up.\n\nA typical door: two switches, one that opens and one that closes when the door opens, wired to a safety relay that checks they agree. If one switch sticks, the relay sees the mismatch and refuses a restart.',
+          ],
+          why: ['With two channels the function does not disappear when one channel fails, and the relay sees that they disagree. So a single fault is noticed before a second one really breaks the function.'],
+          simpler: ['Think of a court case in which witnesses are heard side by side. If they say the same, the case goes on. If the stories differ, the judge knows something is wrong and the case does not continue.'],
+          ask: ['r0'],
+        },
+        {
+          id: 'validate',
+          title: 'Validation and changes',
+          teach: [
+            'Validation checks the result, under ISO 13849-2: the safety function does what its specification says, and the PL is reached. It includes fault tests: pull a wire, bridge a contact, and see that the system goes to a safe state.\n\nIEC 62061 is an alternative standard, with SIL (safety integrity level) instead of PL. Plants meet both; a supplier should say which one they used and show the calculation.',
+            'What you see: a safety relay or safety PLC in its own part of the cabinet, and a validation report in the technical file. Typical failures: a safety function changed in software without new validation, two channels run through one cable that can be crushed, a part replaced by a non-safety type.\n\nExperts argue about the reliability data: MTTFd values often come from generic tables, not field data.\n\nA sharp question: “Where is the validation report for this safety function, and did anything change since?”',
+          ],
+          why: [
+            'A calculation says what a design should achieve; only a test shows whether it does. By causing faults you see whether the system really goes to a safe state.',
+            'A small change in software or cable route can couple channels again or remove a test. The validation report therefore belongs to the version of the function that runs now.',
+          ],
+          simpler: [
+            'Think of a fire drill at school. On paper the escape route is fine, but only when the bell really rings do you see whether everybody walks the right way. Validation is the drill for a safety function.',
+            'Think of travel insurance that was valid for the original trip. If you extend the trip or go to another country, the policy no longer covers what you do. A validation report is valid in the same way for the version that was tested.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'example',
+          title: 'A robot cell door',
+          example: {
+            kind: 'faded',
+            text: 'A robot cell door needs PL d, from the risk graph. The integrator built: two door switches, both wired to a safety relay that compares them; MTTFd high on both channels; diagnostic coverage low (about 60%); measures against common cause failure scored as sufficient.',
+            ask: 'Which category is this, does it plausibly reach PL d, and what should validation include?',
+            reveal: 'Two channels, with the relay detecting a single fault, is category 3. In the ISO 13849-1 chart, category 3 with low DC and high MTTFd reaches PL d, so it meets the required level, provided the common cause measures really hold. Validation under ISO 13849-2 checks the specification, recalculates the PL and tests faults: disconnect one switch, short one channel, and check that the robot stops and won’t restart.',
+          },
+          ask: ['r4'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A robot cell door needs PL d, from the risk graph. The integrator built: two door switches, both wired to a safety relay that compares them; MTTFd high on both channels; diagnostic coverage low (about 60%); measures against common cause failure scored as sufficient.',
-        ask: 'Which category is this, does it plausibly reach PL d, and what should validation include?',
-        reveal: 'Two channels, with the relay detecting a single fault, is category 3. In the ISO 13849-1 chart, category 3 with low DC and high MTTFd reaches PL d, so it meets the required level, provided the common cause measures really hold. Validation under ISO 13849-2 checks the specification, recalculates the PL and tests faults: disconnect one switch, short one channel, and check that the robot stops and won’t restart.',
-      },
       said: 'What safety engineers say: “Required PL d, fine. Now show me the achieved PL and the validation report.”',
       recall: [
         {
@@ -1466,25 +1692,65 @@ export default {
           answer: 'Between one in ten million and one in a million',
           why: 'PL d is from 10⁻⁷ up to 10⁻⁶ per hour; PL e is the band below that, PL a the highest band.',
         },
+        {
+          q: 'A designer builds door monitoring with one switch on a safety relay, with a high MTTFd. What is missing for a high level?',
+          options: ['A second channel with diagnostics against single faults', 'A bigger cabinet for the safety relay', 'A second door with a heavier safety lock', 'An extra training on safety functions'],
+          answer: 'A second channel with diagnostics against single faults',
+          why: 'With one channel a single fault can remove the function, however reliable the part is. Two channels with a check catch that.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Category', 'The structure of the function: channels and tests'],
+            ['MTTFd', 'Mean time to a dangerous failure of a channel, in years'],
+            ['Diagnostic coverage', 'The share of dangerous faults the system detects'],
+            ['Common cause failure', 'One cause that makes several channels fail at the same time'],
+          ],
+          why: 'Each term is one of the four building blocks of the achieved PL. Together they set how strong the function is.',
+        },
+        {
+          q: 'Which of these actions belong to the validation of a safety function?',
+          kind: 'all',
+          options: ['Copying the supplier’s catalogue data', 'Pulling a wire loose', 'Running the machine a week without trouble', 'Bridging a contact', 'Checking that the system goes to a safe state'],
+          answers: ['Pulling a wire loose', 'Bridging a contact', 'Checking that the system goes to a safe state'],
+          why: 'Validation causes faults and watches what the system does. A catalogue or a week without trouble does not prove that the function stays safe at a fault.',
+        },
       ],
       situation: {
         scene: 'At a packaging plant the integrator of a new robot cell hands over a thick technical file. The project manager asks you to tick “safety OK” on the handover checklist, since “it has a CE mark”.',
         ask: 'What do you check or ask for first?',
         model: 'I’m not the one to judge the safety design, but I can ask the right questions. For each safety function: what PL was required, what PL was achieved, and where is the validation report with the fault tests? Were the stopping times measured on site? I’d ask our safety engineer to review those pages before anyone ticks the box. A CE mark is the maker’s declaration, not proof that our cell, as installed, was validated.',
-        rubric: [
-          'Does not tick the box on the CE mark alone',
-          'Asks for required and achieved PL and validation per safety function',
-          'Brings in a qualified engineer to review',
-        ],
+        rubric: ['Does not tick the box on the CE mark alone', 'Asks for required and achieved PL and validation per safety function', 'Brings in a qualified engineer to review'],
       },
       sayIt: 'Explain to a project manager in 60 seconds what category, MTTFd and diagnostic coverage say about a safety function.',
       terms: [
-        { term: 'Safety function', def: 'What the safety system does when a risk occurs, such as stopping the robot when the door opens.' },
-        { term: 'Performance level', def: 'The reliability of a safety function under ISO 13849-1, from PL a (lowest) to PL e (highest).' },
-        { term: 'Category', def: 'The structure of a safety function in ISO 13849-1, from B and 1 (one channel) to 3 and 4 (two channels).' },
-        { term: 'MTTFd', def: 'Mean time to dangerous failure of one channel, in years.' },
-        { term: 'Diagnostic coverage', def: 'The share of dangerous faults a safety system detects itself.' },
-        { term: 'Validation', def: 'Checking under ISO 13849-2, with fault tests, that a safety function does what was specified and reaches its PL.' },
+        {
+          term: 'Safety function',
+          def: 'What the safety system does when a risk occurs, such as stopping the robot when the door opens.',
+        },
+        {
+          term: 'Performance level',
+          def: 'The reliability of a safety function under ISO 13849-1, from PL a (lowest) to PL e (highest).',
+        },
+        {
+          term: 'Category',
+          def: 'The structure of a safety function in ISO 13849-1, from B and 1 (one channel) to 3 and 4 (two channels).',
+        },
+        {
+          term: 'MTTFd',
+          def: 'Mean time to dangerous failure of one channel, in years.',
+        },
+        {
+          term: 'Diagnostic coverage',
+          def: 'The share of dangerous faults a safety system detects itself.',
+        },
+        {
+          term: 'Validation',
+          def: 'Checking under ISO 13849-2, with fault tests, that a safety function does what was specified and reaches its PL.',
+        },
       ],
     },
     {
@@ -1499,19 +1765,66 @@ export default {
           why: 'Machines linked and controlled to work together can form a new assembly, with its own risks at the links.',
         },
       ],
-      teach: [
-        'New machines placed on the EU market carry CE marking: the maker’s declaration that they meet the EU safety rules. Lines and automation covers the basics. From 20 January 2027 the Machinery Regulation (EU) 2023/1230 replaces the Machinery Directive 2006/42/EC; machines placed on the market before that date under the Directive may stay in use.\n\nA regulation applies directly, with the same text in every member state. It adds explicit rules for software, protection against corruption including cyber attacks, and machines whose behaviour evolves, such as with AI.',
-        'Machines already in use fall under other rules. The EU directive on work equipment (2009/104/EC), in Dutch law chapter 7 of the Arbobesluit, requires the employer to keep every machine in use safe, whatever its age. An old press without CE marking must still meet the minimum requirements, often after a retrofit: new guards, a safety relay, two-hand control.\n\nSo the question for an old machine is not “does it have CE?” but “is it safe enough for how we use it now?”',
-        'The Regulation defines a substantial modification: a change, physical or digital, that the maker did not foresee, that creates a new hazard or increases a risk, and that needs new protective measures. Whoever makes it is treated as the manufacturer of the modified machine, with the full duties: risk assessment, technical file, declaration and CE marking.\n\nRaising a robot’s speed, adding a function to a press or rewriting safety software can qualify; replacing a part like for like usually does not.',
-        'Linking machines into a line can create an assembly of machinery: machines arranged and controlled to work together as a whole. The assembly then needs its own conformity assessment, usually by whoever designs and integrates it: the plant or its integrator.\n\nFor a Lean consultant this matters directly. Connecting two machines with a conveyor, adding a shared emergency stop or a robot between them can turn separate CE-marked machines into a new assembly that needs its own CE marking.',
-        'Typical failures: a line rebuilt in-house with nobody taking the role of manufacturer, one supplier’s CE declaration taken as cover for the whole line, and safety software changed by a contractor without a record. Experts and notified bodies still argue where exactly “substantial” begins; expect guidance and case law to sharpen it.\n\nA sharp question: “Who is the manufacturer of this line as it stands today?”',
+      parts: [
+        {
+          id: 'regulation',
+          title: 'The Machinery Regulation',
+          teach: [
+            'New machines placed on the EU market carry CE marking: the maker’s declaration that they meet the EU safety rules. From 20 January 2027 the Machinery Regulation (EU) 2023/1230 replaces the Machinery Directive 2006/42/EC; machines placed on the market before that date under the Directive may stay in use.\n\nA regulation applies directly, with the same text in every member state. It adds explicit rules for software, protection against corruption including cyber attacks, and machines whose behaviour evolves, such as with AI.',
+          ],
+          why: ['A regulation applies directly, without each member state writing its own law. So the same requirements apply everywhere, including for software and cybersecurity.'],
+          simpler: ['Think of a road sign that means the same in every country. A regulation is such an equal rule for everybody, without each country writing its own version. Machines from before the new rule stay under the old one.'],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'oldmachines',
+          title: 'Old machines in use',
+          teach: [
+            'Machines already in use fall under other rules. The EU directive on work equipment (2009/104/EC), in Dutch law chapter 7 of the Arbobesluit, requires the employer to keep every machine in use safe, whatever its age. An old press without CE marking must still meet the minimum requirements, often after a retrofit: new guards, a safety relay, two-hand control.\n\nSo the question for an old machine is not “does it have CE?” but “is it safe enough for how we use it now?”',
+          ],
+          why: ['The employer is responsible for what runs on the floor, even if a machine is old. What counts is not a CE marking but whether the machine is safe for how it is used now.'],
+          simpler: ['Think of a second-hand child seat that has been in the house for a long time. Nobody asks whether the seat once had a quality mark; you check whether the belt still works and the legs are sturdy. That is how the law looks at an old machine.'],
+          ask: ['r2'],
+        },
+        {
+          id: 'substantial',
+          title: 'Substantial modification',
+          teach: [
+            'The Regulation defines a substantial modification: a change, physical or digital, that the maker did not foresee, that creates a new hazard or increases a risk, and that needs new protective measures. Whoever makes it is treated as the manufacturer of the modified machine, with the full duties: risk assessment, technical file, declaration and CE marking.\n\nRaising a robot’s speed, adding a function to a press or rewriting safety software can qualify; replacing a part like for like usually does not.',
+          ],
+          why: ['Whoever changes a machine in a way the maker did not foresee brings in new hazards the maker never assessed. So the one who does it takes over the maker’s duties for the changed part.'],
+          simpler: ['Think of somebody who converts a kitchen cabinet into a step to climb on. The carpenter who made the cabinet never thought of climbing. Whoever turns the cabinet into that now has to make sure it is safe.'],
+          ask: ['r1', 'r3', 'c1'],
+        },
+        {
+          id: 'assembly',
+          title: 'Assemblies of machinery',
+          teach: [
+            'Linking machines into a line can create an assembly of machinery: machines arranged and controlled to work together as a whole. The assembly then needs its own conformity assessment, usually by whoever designs and integrates it: the plant or its integrator.\n\nFor a Lean consultant this matters directly. Connecting two machines with a conveyor, adding a shared emergency stop or a robot between them can turn separate CE-marked machines into a new assembly that needs its own CE marking.',
+            'Typical failures: a line rebuilt in-house with nobody taking the role of manufacturer, one supplier’s CE declaration taken as cover for the whole line, and safety software changed by a contractor without a record. Experts and notified bodies still argue where exactly “substantial” begins; expect guidance and case law to sharpen it.\n\nA sharp question: “Who is the manufacturer of this line as it stands today?”',
+          ],
+          why: [
+            'Machines controlled together affect each other at the interfaces, and that risk was in none of the manuals. So the whole needs an assessment of its own.',
+            'A supplier’s CE declaration covers what the supplier itself delivered. What the plant builds around it is not in there, so nobody has assessed the whole.',
+          ],
+          simpler: [
+            'Think of loose building bricks clicked together into a bridge. Each brick is sturdy, but whether the bridge holds depends on how they are put together. Whoever builds the bridge has to judge the bridge.',
+            'Think of a warranty certificate for a new washing machine. It covers the appliance, not the wrong hose that was connected later. A supplier’s CE declaration likewise covers only what that supplier made.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'example',
+          title: 'Two presses and a robot',
+          example: {
+            kind: 'faded',
+            text: 'A parts manufacturer links two CE-marked presses with a new robot that moves parts between them. One new line PLC controls all three, with one shared emergency-stop circuit. The project starts in 2026; the line goes live in March 2027.',
+            ask: 'Which rules apply at go-live, who is the manufacturer, and what must exist before the line runs?',
+            reveal: 'At go-live in March 2027 the Machinery Regulation probably applies, because the assembly is put into service after 20 January 2027. The presses and robot now work together under common control, so the line is an assembly of machinery. Whoever integrates it, the plant or the integrator as agreed by contract, becomes its manufacturer: a risk assessment of the whole line including the transfer zones, a technical file, a declaration of conformity and CE marking for the assembly. Settle in the contract who takes that role before the project starts.',
+          },
+          ask: ['r5'],
+        },
       ],
-      example: {
-        kind: 'faded',
-        text: 'A parts manufacturer links two CE-marked presses with a new robot that moves parts between them. One new line PLC controls all three, with one shared emergency-stop circuit. The project starts in 2026; the line goes live in March 2027.',
-        ask: 'Which rules apply at go-live, who is the manufacturer, and what must exist before the line runs?',
-        reveal: 'At go-live in March 2027 the Machinery Regulation applies, because the assembly is put into service after 20 January 2027. The presses and robot now work together under common control, so the line is an assembly of machinery. Whoever integrates it, the plant or the integrator as agreed by contract, becomes its manufacturer: a risk assessment of the whole line including the transfer zones, a technical file, a declaration of conformity and CE marking for the assembly. Settle in the contract who takes that role before the project starts.',
-      },
       said: 'What safety engineers say: “The moment we link them, somebody becomes the manufacturer. Let’s decide who, on paper.”',
       recall: [
         {
@@ -1538,24 +1851,73 @@ export default {
           answer: 'Raising a robot’s speed so new guards are needed',
           why: 'It creates a higher risk that needs new protective measures. Like-for-like replacement does not.',
         },
+        {
+          q: 'A supplier delivers a CE-marked robot with its own controller to an existing line. The plant relies on the supplier’s CE declaration for the whole line. What is the risk?',
+          options: ['The CE declaration is valid too briefly for the line', 'The supplier may not carry a CE marking', 'The declaration covers the robot, not the whole line', 'The plant must have the robot inspected again'],
+          answer: 'The declaration covers the robot, not the whole line',
+          why: 'A declaration covers what the supplier itself made. Coupling to existing machines can form an assembly that needs its own assessment.',
+        },
+        {
+          q: 'A contractor changes the safety software of an existing machine; nothing changes in the hardware. Can this still be a substantial modification?',
+          options: ['No: a change counts once metal changes', 'No, software falls outside the regulation', 'Yes, but then the contractor must be CE-marked', 'Yes: a digital change that creates a new hazard or increases a risk counts too'],
+          answer: 'Yes: a digital change that creates a new hazard or increases a risk counts too',
+          why: 'The regulation speaks of changes, physical or digital. If it counts as substantial, the one doing it becomes the manufacturer of the changed machine.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Machinery Regulation (EU) 2023/1230', 'Replaces the Machinery Directive from 20 January 2027'],
+            ['Arbobesluit chapter 7', 'Keeps work equipment in use safe, old equipment too'],
+            ['Substantial modification', 'Makes the one doing it the manufacturer of the changed machine'],
+            ['Assembly of machinery', 'Machines that work together as a whole and need an assessment of their own'],
+          ],
+          why: 'The regulation is the new rule for new machines, the Arbobesluit covers what already runs, and changing or coupling can make you a manufacturer.',
+        },
+        {
+          q: 'Which of these statements about the Machinery Regulation of 2027 are true according to the text?',
+          kind: 'all',
+          options: [
+            'It bans old machines without a CE marking',
+            'It applies directly, with the same text across the EU',
+            'It is a directive that member states fill in themselves',
+            'It adds rules for software and cyber attacks',
+            'Machines placed on the market earlier under the directive may stay in use',
+          ],
+          answers: ['It applies directly, with the same text across the EU', 'It adds rules for software and cyber attacks', 'Machines placed on the market earlier under the directive may stay in use'],
+          why: 'A regulation applies directly and adds requirements for software. Machines placed earlier may keep running, but must stay safe as work equipment.',
+        },
       ],
       situation: {
         scene: 'At a food plant a supplier offers to raise the speed of a palletising robot by 30% through a software update, “no hardware needed”. Production wants it live before Christmas.',
         ask: 'What do you ask before it goes live?',
         model: 'I’d ask whether the higher speed changes the risk: stopping distances grow, so the light curtain and safety distances may no longer fit. If new protective measures are needed, it can be a substantial modification, and then someone becomes the manufacturer with the full duties. I’d want the supplier and our safety engineer to say in writing who that is, recalculate the distances and validate the safety functions before go-live. Christmas comes after that.',
-        rubric: [
-          'Recognises that a software change can alter the risk',
-          'Raises substantial modification and who becomes the manufacturer',
-          'Asks for recalculation and validation before go-live',
-        ],
+        rubric: ['Recognises that a software change can alter the risk', 'Raises substantial modification and who becomes the manufacturer', 'Asks for recalculation and validation before go-live'],
       },
       sayIt: 'Explain to a plant manager in 60 seconds why linking or speeding up machines can make the plant the manufacturer.',
       terms: [
-        { term: 'CE marking', def: 'The maker’s declaration that a machine meets the EU safety rules.' },
-        { term: 'Machinery Regulation', def: 'EU Regulation 2023/1230, which replaces the Machinery Directive from 20 January 2027.' },
-        { term: 'Work equipment', def: 'Any machine, tool or installation used at work; the employer must keep it safe under chapter 7 of the Arbobesluit.' },
-        { term: 'Substantial modification', def: 'A change to a machine, physical or digital, not foreseen by the maker, that creates a new hazard or raises a risk and needs new protective measures; whoever makes it becomes the manufacturer.' },
-        { term: 'Assembly of machinery', def: 'Machines arranged and controlled to work together as a whole; it needs its own conformity assessment and CE marking.' },
+        {
+          term: 'CE marking',
+          def: 'The maker’s declaration that a machine meets the EU safety rules.',
+        },
+        {
+          term: 'Machinery Regulation',
+          def: 'EU Regulation 2023/1230, which replaces the Machinery Directive from 20 January 2027.',
+        },
+        {
+          term: 'Work equipment',
+          def: 'Any machine, tool or installation used at work; the employer must keep it safe under chapter 7 of the Arbobesluit.',
+        },
+        {
+          term: 'Substantial modification',
+          def: 'A change to a machine, physical or digital, not foreseen by the maker, that creates a new hazard or raises a risk and needs new protective measures; whoever makes it becomes the manufacturer.',
+        },
+        {
+          term: 'Assembly of machinery',
+          def: 'Machines arranged and controlled to work together as a whole; it needs its own conformity assessment and CE marking.',
+        },
       ],
     },
     {
