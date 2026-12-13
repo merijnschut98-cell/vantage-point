@@ -3863,6 +3863,32 @@
       "proof",
       "critic",
       "brackets"
+    ],
+    "eng.spc.measerror": [
+      "error",
+      "width",
+      "adds",
+      "floor"
+    ],
+    "eng.spc.msa": [
+      "twoways",
+      "parts",
+      "split",
+      "truth"
+    ],
+    "eng.spc.attribute": [
+      "study",
+      "errors",
+      "eighty",
+      "samples",
+      "paint"
+    ],
+    "eng.spc.uncertainty": [
+      "type1",
+      "nested",
+      "wheeler",
+      "guard",
+      "expert"
     ]
   }
 }
