@@ -1554,26 +1554,83 @@ export default {
           why: "Without a concrete prediction you can’t compare the result with anything, so you learn nothing from it.",
         },
       ],
-      teach: [
-        "PDCA stands for Plan, Do, Check, Act: the cycle behind every improvement in Lean. Plan: understand the problem and its cause, choose a countermeasure and predict the result. Do: try it, on a small scale. Check: compare the result with the prediction. Act: standardise what worked, or adjust and go round again.\n\nIt goes back to Walter Shewhart’s cycle (1939). W. Edwards Deming taught it in Japan from 1950, and Japanese managers turned it into PDCA.",
-        "Deming later preferred PDSA: Plan, Do, Study, Act. “Check” sounds like inspecting; “study” means learning from the gap between what you expected and what happened.\n\nThat is why the prediction is the heart of the cycle. Write it as a hypothesis, a testable “if... then... because...”: “If we check coolant concentration daily, rust spots drop below 1% within two weeks, because the concentration no longer falls below 5%.” Many practitioners say Plan deserves the most time of the four.",
-        "Do it small: one machine, one shift, a few days. A trial, a small-scale test of a change, is cheap to undo and quick to read.\n\nCheck honestly. If the result matches the prediction, your understanding of the cause was probably right. If not, something in your picture was wrong, and that is information, not failure. Before you judge, know the normal variation (the Measuring before concluding lesson in this module).",
-        "Act is not “take action”. It means: decide what to do with what you learned. If it worked, standardise it, so it becomes the new way of working, and share it with similar lines (the Land module of Projects covers SDCA, the cycle that keeps a standard alive, and yokoten, spreading it to other lines). If it didn’t, go back to Plan with what you now know.\n\nThen the next cycle starts. Improvement is many turns of the wheel, not one big project.",
-        "What you see in practice: Plan, Do, Do, Do. A change is made, the next fire comes, and nobody checks. Or Check happens, but against no prediction, so every result looks like success.\n\nExperts argue about cycle size: a large A3 cycle over months, or many small experiments a week, as in Toyota Kata (the Leading people module of Projects). Most plants need both. A sharp question: “What did you expect to happen, and what actually happened?”",
+      parts: [
+        {
+          id: "cycle",
+          title: "The cycle and the prediction",
+          teach: [
+            "PDCA stands for Plan, Do, Check, Act: the cycle behind every improvement in Lean. Plan: understand the problem and its cause, choose a countermeasure and predict the result. Do: try it, on a small scale. Check: compare the result with the prediction. Act: standardise what worked, or adjust and go round again.\n\nIt goes back to Walter Shewhart’s cycle (1939). W. Edwards Deming taught it in Japan from 1950, and Japanese managers turned it into PDCA.",
+            "Deming later preferred PDSA: Plan, Do, Study, Act. “Check” sounds like inspecting; “study” means learning from the gap between what you expected and what happened.\n\nThat is why the prediction is the heart of the cycle. Write it as a hypothesis, a testable “if... then... because...”: “If we check coolant concentration daily, rust spots drop below 1% within two weeks, because the concentration no longer falls below 5%.” Many practitioners say Plan deserves the most time of the four.",
+          ],
+          why: [
+            "Improvement that is never tried and checked is a guess dressed up as a plan. The four steps turn every change into an experiment with a result you can compare.",
+            "Without a prediction, any result can be explained afterwards. A written if-then-because makes the gap between expectation and outcome visible, and that gap is what teaches.",
+          ],
+          simpler: [
+            "Think of tuning a guitar. You decide how far to turn the peg, turn it a little, listen to the result, compare it with the note you wanted, and then keep it or adjust.",
+            "Think of writing down your score guess before the match kicks off. Afterwards the gap between your guess and the result shows what you misjudged. Without the written guess you would say you knew it all along.",
+          ],
+          ask: ["r1", "r3"],
+        },
+        {
+          id: "trial",
+          title: "Doing it small, checking honestly",
+          teach: [
+            "Do it small: one machine, one shift, a few days. A trial, a small-scale test of a change, is cheap to undo and quick to read.\n\nCheck honestly. If the result matches the prediction, your understanding of the cause was probably right. If not, something in your picture was wrong, and that is information, not failure. Before you judge, know the normal variation: how far the result wanders from day to day without any change.",
+          ],
+          why: [
+            "A small trial limits the damage if the idea is wrong and gives a quick answer, so more cycles fit in the same time. Honest checking turns a surprise into the next hypothesis.",
+          ],
+          simpler: [
+            "Think of testing the water with your toe before you dive in. Little is lost if it is cold, the answer comes immediately, and you can try a different spot straight away.",
+          ],
+          ask: ["r2", "r0"],
+        },
+        {
+          id: "act",
+          title: "Act: deciding what comes next",
+          teach: [
+            "Act is not “take action”. It means: decide what to do with what you learned. If it worked, standardise it, so it becomes the new way of working, and share it with similar lines (Toyota people call spreading a standard to other lines yokoten). If it didn’t, go back to Plan with what you now know.\n\nThen the next cycle starts. Improvement is many turns of the wheel, not one big project.",
+          ],
+          why: [
+            "What is learned but not turned into a new standard fades again. Acting on the result, by standardising or by going back to Plan, makes the next turn start higher.",
+          ],
+          simpler: [
+            "Think of a path that walkers have worn across the grass. When enough people use it, the park lays paving on it so it stays. The paving is the standard, and the next improvement starts from the paved path.",
+          ],
+          ask: ["r4"],
+        },
+        {
+          id: "practice",
+          title: "Practice: Plan, Do, Do, Do",
+          teach: [
+            "What you see in practice: Plan, Do, Do, Do. A change is made, the next fire comes, and nobody checks. Or Check happens, but against no prediction, so every result looks like success.\n\nExperts argue about cycle size: a large A3 cycle over months, or many small experiments a week, as in Toyota Kata (Mike Rother, 2009). Most plants need both. A sharp question: “What did you expect to happen, and what actually happened?”",
+          ],
+          example: {
+            kind: "worked",
+            text: "A CNC machining shop sees rust spots on 3% of steel parts. The coolant, the oil-water mix that cools the cutting, is topped up by eye.\n\nPlan: the operators measure for a week and find the coolant concentration falls from 7% to under 5% by Friday; below 5% it stops protecting against rust. Countermeasure: a daily check with a refractometer, a small instrument that reads the concentration, and a top-up table. Prediction: rust spots below 1% within two weeks.\n\nDo: on one machine for two weeks.\n\nCheck: concentration stays between 6% and 8%; rust spots 0.8%. The prediction held.\n\nAct: the check goes into the daily start-up list on all six machines, and the team writes down what it learned for the other shop.",
+          },
+          why: [
+            "A change that nobody checks teaches nothing, and a check against no prediction makes every result look like success. Both leave the team no wiser than before.",
+          ],
+          simpler: [
+            "Think of a thermostat that is turned without anyone reading the room temperature. The knob moved and the house feels different, but nobody knows whether the new setting is what made the difference.",
+          ],
+          ask: ["r5"],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "A CNC machining shop sees rust spots on 3% of steel parts. The coolant, the oil-water mix that cools the cutting, is topped up by eye.\n\nPlan: the operators measure for a week and find the coolant concentration falls from 7% to under 5% by Friday; below 5% it stops protecting against rust. Countermeasure: a daily check with a refractometer, a small instrument that reads the concentration, and a top-up table. Prediction: rust spots below 1% within two weeks.\n\nDo: on one machine for two weeks.\n\nCheck: concentration stays between 6% and 8%; rust spots 0.8%. The prediction held.\n\nAct: the check goes into the daily start-up list on all six machines, and the team writes down what it learned for the other shop.",
-      },
       said: "What engineers say: “We tried it and it seemed better. What did you expect, and how much better?”",
       recall: [
         {
-          q: "Team A runs one PDCA trial every two weeks. Team B runs one-day trials, 4 per week. Over 12 weeks, how many more trials does team B run than team A?",
-          number: 42,
-          tolerance: 0.5,
-          unit: "trials",
-          hint: "Count each team’s trials over the 12 weeks separately, then subtract.",
-          why: "Team A: 12 / 2 = 6 trials. Team B: 4 × 12 = 48 trials. 48 − 6 = 42 more.",
+          q: "A team can run one big trial every two weeks, or small trials of a day each, several a week. What is the main benefit of the small trials?",
+          options: [
+            "They need no prediction, since they are so small",
+            "More turns of the cycle in the same weeks, each cheap to undo",
+            "They give more precise answers than one big trial",
+            "They need no check, since the effect is obvious",
+          ],
+          answer: "More turns of the cycle in the same weeks, each cheap to undo",
+          why: "Small trials are cheap to undo and quick to read, so the team learns from many more cycles in the same time.",
         },
         {
           q: "Besides the countermeasure, what belongs in the Plan step?",
@@ -1607,6 +1664,36 @@ export default {
           ],
           answer: "“Study” stresses learning, not inspecting",
           why: "Deming felt “check” suggests inspection; the point is to learn from the gap between prediction and result.",
+        },
+        {
+          q: "A trial matched its prediction. Which of these belong in the Act step? Select all that apply.",
+          kind: "all",
+          options: [
+            "File the result and call the improvement finished",
+            "Standardise it as the new way of working",
+            "Go back to Plan with what you learned",
+            "Share it with similar lines",
+            "Start the next cycle on the next problem",
+          ],
+          answers: [
+            "Standardise it as the new way of working",
+            "Share it with similar lines",
+            "Start the next cycle on the next problem",
+          ],
+          why: "When the prediction held, Act is: make it the standard, share it with similar lines and begin the next turn. Going back to Plan is for a trial that did not work.",
+        },
+        {
+          q: "Match each situation to the PDCA mistake it shows.",
+          kind: "match",
+          pairs: [
+            ["Change after change goes in and nobody looks at the result", "Skipping Check"],
+            [
+              "The plan says only “expect better”, so every result looks like success",
+              "A prediction nobody can fail",
+            ],
+            ["The trial runs on all lines for a month", "Not small enough to read or undo"],
+          ],
+          why: "Each situation breaks one rule of the cycle: check every change, predict something checkable and do it small.",
         },
       ],
       situation: {
@@ -1656,26 +1743,83 @@ export default {
           why: "Every box has to follow from the one before. A vague current condition means the countermeasure rests on an opinion.",
         },
       ],
-      teach: [
-        "An A3 report is Toyota’s way of telling a problem-solving story on one sheet of A3 paper (297 by 420 mm). John Shook describes it in Managing to Learn (Lean Enterprise Institute, 2008).\n\nThe left side holds background, current condition, target and analysis: understanding the problem, the heart of Plan in PDCA. The right side holds countermeasures and the plan (the rest of Plan), and the follow-up, where Check and Act happen. There is no official layout; the logic matters, not the template.",
-        "The left side. Background: why this problem matters to the business. Current condition: how the process works now, as a sketch or chart from the floor, with numbers and the point of cause. The target: what, how much, by when, written as a result, not as an action.\n\nAnalysis: the root cause, shown with the simplest tool that makes cause and effect clear, often a 5 whys or a fishbone from the first topic.",
-        "The right side. Countermeasures: each one linked to a root cause on the left. Plan: who does what, by when. Follow-up: how you will check the result against the prediction, and what comes next, such as standardising and sharing.\n\nRead an A3 from top left to bottom right: each box should follow from the one before. If a countermeasure fixes something the analysis never found, the story breaks.",
-        "One page forces choices: a chart instead of a paragraph, the three facts that matter instead of all twenty. Each box should be readable in seconds.\n\nThe A3 owner, the one person responsible for the problem, writes it, often in pencil, because it changes as he learns. He talks it through with everyone affected before any decision: nemawashi, Japanese for preparing the ground. The Intake module of Projects covers the problem statement at the top; the Run module, the A3 as a status report.",
-        "What you see in practice: an A3 written after the work, as a report for the wall. Or a software template with twelve boxes, filled in to complete the form.\n\nExperts argue about templates: they help beginners, but they tempt people to fill boxes instead of thinking. Shook’s point is that the A3 is a way to think and to talk, not a form. A sharp question: “Which root cause does this countermeasure address?”",
+      parts: [
+        {
+          id: "sheet",
+          title: "The sheet and the left side",
+          teach: [
+            "An A3 report is Toyota’s way of telling a problem-solving story on one sheet of A3 paper (297 by 420 mm). John Shook describes it in Managing to Learn (Lean Enterprise Institute, 2008).\n\nThe left side holds background, current condition, target and analysis: understanding the problem, the heart of Plan in PDCA. The right side holds countermeasures and the plan (the rest of Plan), and the follow-up, where Check and Act happen. There is no official layout; the logic matters, not the template.",
+            "The left side. Background: why this problem matters to the business. Current condition: how the process works now, as a sketch or chart from the floor, with numbers and the point of cause. The target: what, how much, by when, written as a result, not as an action.\n\nAnalysis: the root cause, shown with the simplest tool that makes cause and effect clear, often a 5 whys or a fishbone.",
+          ],
+          why: [
+            "Putting the whole story on one sheet forces the writer to see how the parts connect. Understanding on the left and action on the right follows the Plan-Do-Check-Act cycle.",
+            "Each box on the left answers the question the next box needs: why it matters, how it is now, what you want and what causes the gap. Without them the countermeasure rests on opinion.",
+          ],
+          simpler: [
+            "Think of a boarding pass. On the left is where you depart and when, on the right where you are going and which seat you get. Everything you need sits on that card.",
+            "Think of the plan for a mountain hike: why you go, where you stand now, which summit you want to reach by sunset and what blocks the path. Only then do you choose a route.",
+          ],
+          ask: ["r1", "r4"],
+        },
+        {
+          id: "right",
+          title: "Right side and reading order",
+          teach: [
+            "The right side. Countermeasures: each one linked to a root cause on the left. Plan: who does what, by when. Follow-up: how you will check the result against the prediction, and what comes next, such as standardising and sharing.\n\nRead an A3 from top left to bottom right: each box should follow from the one before. If a countermeasure fixes something the analysis never found, the story breaks.",
+          ],
+          why: [
+            "Linking each countermeasure to a root cause shows whether it addresses what was found. Reading from top left to bottom right exposes any step that does not follow from the one before.",
+          ],
+          simpler: [
+            "Think of a bridge built out from the banks of a river. The parts must meet in the middle. If the part from the right bank points to a different spot than the part from the left bank, the bridge never connects.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "owner",
+          title: "The owner and nemawashi",
+          teach: [
+            "One page forces choices: a chart instead of a paragraph, the three facts that matter instead of all twenty. Each box should be readable in seconds.\n\nThe A3 owner, the one person responsible for the problem, writes it, often in pencil, because it changes as he learns. He talks it through with everyone affected before any decision: nemawashi, Japanese for preparing the ground.",
+          ],
+          why: [
+            "One page leaves no room for padding, so the writer has to decide which facts matter. Talking it through before deciding means those affected helped shape it and will back it.",
+          ],
+          simpler: [
+            "Think of a gardener who digs around a young tree and cuts the roots in good time before moving it. Prepared in advance, the tree takes hold in the new soil. A decision prepared with those affected takes hold the same way.",
+          ],
+          ask: ["r2", "r3"],
+        },
+        {
+          id: "practice",
+          title: "In practice: the A3 afterwards",
+          teach: [
+            "What you see in practice: an A3 written after the work, as a report for the wall. Or a software template with twelve boxes, filled in to complete the form.\n\nExperts argue about templates: they help beginners, but they tempt people to fill boxes instead of thinking. Shook’s point is that the A3 is a way to think and to talk, not a form. A sharp question: “Which root cause does this countermeasure address?”",
+          ],
+          example: {
+            kind: "worked",
+            text: "A sheet-metal plant. Press line 3 stops on misfeeds: the strip of steel doesn’t move into the die correctly. The team leader writes her first A3.\n\nBackground: press 3 is the bottleneck for the biggest customer. Current condition: 14 misfeed stops per shift, 9 minutes each, so 126 minutes per shift; all on coils (rolls of steel strip) from one supplier, worst at the end of each coil. Target: under 4 stops per shift by 30 June.\n\nAnalysis, 5 whys: the strip slips in the feeder, because its oil film varies; the oil varies because the coil end is drier; the feeder rollers were set for an oiled strip.\n\nCountermeasure: a feeder roller pressure for dry strip, plus a check of the oil film at coil change. Plan: maintenance by 10 June. Follow-up: count stops for two weeks; predicted under 4 per shift.",
+          },
+          why: [
+            "An A3 written after the work records a story that is already decided, so nobody thinks while writing it. A template invites filling in boxes, while the thinking is the point.",
+          ],
+          simpler: [
+            "Think of a travel diary. Notes made during the trip show what you doubted and decided as you went. A diary written at home afterwards is tidy, but the thinking behind the choices is gone.",
+          ],
+          ask: ["r5"],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "A sheet-metal plant. Press line 3 stops on misfeeds: the strip of steel doesn’t move into the die correctly. The team leader writes her first A3.\n\nBackground: press 3 is the bottleneck for the biggest customer. Current condition: 14 misfeed stops per shift, 9 minutes each, so 126 minutes per shift; all on coils (rolls of steel strip) from one supplier, worst at the end of each coil. Target: under 4 stops per shift by 30 June.\n\nAnalysis, 5 whys: the strip slips in the feeder, because its oil film varies; the oil varies because the coil end is drier; the feeder rollers were set for an oiled strip.\n\nCountermeasure: a feeder roller pressure for dry strip, plus a check of the oil film at coil change. Plan: maintenance by 10 June. Follow-up: count stops for two weeks; predicted under 4 per shift.",
-      },
       said: "What engineers say: “Your countermeasure is fine, but I can’t find its cause on the left side.”",
       recall: [
         {
-          q: "A press has 14 misfeed stops per shift, 9 minutes each. The A3 target is 4 stops per shift. How many minutes per shift does reaching the target give back?",
-          number: 90,
-          tolerance: 1,
-          unit: "minutes",
-          hint: "Find how many fewer stops per shift the target means, then multiply by the minutes per stop.",
-          why: "14 − 4 = 10 fewer stops; 10 × 9 = 90 minutes per shift.",
+          q: "A team has filled in the right side of its A3. What does the follow-up box hold?",
+          options: [
+            "The list of earlier countermeasures from this team",
+            "How the result will be checked against the prediction, and what comes next",
+            "The names of the people who signed the A3",
+            "The costs spent on the analysis so far",
+          ],
+          answer: "How the result will be checked against the prediction, and what comes next",
+          why: "Follow-up says how the result will be checked against the prediction and what happens next, such as standardising and sharing.",
         },
         {
           q: "What does the left side of an A3 correspond to?",
@@ -1709,6 +1853,34 @@ export default {
           ],
           answer: "Talking a proposal through with those affected first",
           why: "Nemawashi prepares the ground, so the decision itself goes quickly and holds.",
+        },
+        {
+          q: "Match each box on the left side of an A3 to what it holds.",
+          kind: "match",
+          pairs: [
+            ["Background", "Why the problem matters to the business"],
+            ["Current condition", "How the process works now, with numbers and the point of cause"],
+            ["Target", "What, how much and by when, written as a result"],
+            ["Analysis", "The root cause, shown with the simplest tool that makes it clear"],
+          ],
+          why: "Each box answers one question: why it matters, how it is now, what you want and what causes the gap.",
+        },
+        {
+          q: "Which of these are signs of an A3 that has become a form? Select all that apply.",
+          kind: "all",
+          options: [
+            "The boxes follow from one another",
+            "The A3 was written after the work, as a report for the wall",
+            "The owner talked it through with those affected before deciding",
+            "A software template with twelve boxes, filled in to complete the form",
+            "A countermeasure fixes something the analysis did not find",
+          ],
+          answers: [
+            "The A3 was written after the work, as a report for the wall",
+            "A software template with twelve boxes, filled in to complete the form",
+            "A countermeasure fixes something the analysis did not find",
+          ],
+          why: "A report written afterwards, boxes filled in to complete a template and a countermeasure without a cause on the left all show an A3 that is not used for thinking.",
         },
       ],
       situation: {
@@ -1762,28 +1934,85 @@ export default {
           why: "Sorting is containment: it stops bad parts reaching the customer, but the process keeps making them.",
         },
       ],
-      teach: [
-        "The 8D, for eight disciplines, is the standard problem-solving report in automotive (car makers and their suppliers) and much of industry. Ford made it standard in the late 1980s.\n\nD1 build the team. D2 describe the problem in numbers. D3 contain it. D4 find the root cause. D5 choose and prove the permanent action. D6 implement and validate it. D7 prevent recurrence. D8 close and thank the team.\n\nMany versions add D0: decide whether an 8D is needed and take emergency action.",
-        "Containment (D3) protects the customer while you search. Quarantine stock (block it so nobody uses or ships it) at your plant, in transit and at the customer, sort it, and mark the first clean shipment. Customers often expect it within 24 hours (a common rule, not a law).\n\nIt is expensive and leaky: people sorting by eye miss some defects, often 10–20% as a rule of thumb. Containment buys time. It is never the fix, and a team that stops after D3 will see the problem again.",
-        "A real root cause (D4), the cause that, once removed, stops the problem, has two legs. The occurrence cause: why the process made the bad part. The escape cause: why your checks let it through. Both need evidence, not opinion.\n\n“Operator error” is not a root cause; it only moves the question to why the process allowed the error, and why nothing caught it.\n\nThe Quality basics module introduces the 8D form; the A3 from the last lesson tells the same story for problems inside the plant.",
-        "The permanent action (D5–D6) removes or blocks the cause. D7 updates the FMEA (the table of what can go wrong and how it is prevented), the control plan (the list of which checks run where, how often) and the work instructions, and checks sister processes.\n\nThe question that exposes a weak 8D: “If we did nothing else, what would stop this happening again tomorrow?” If the answer is “people will be more careful”, the 8D is not done.",
-        "What you see in practice: a D3 within a day, then weeks of silence, and a D4 that says “operator error” or “training”. Customers typically want D4 and D5 within about ten working days and closure within a few months; a quick report gets accepted more easily than a true one.\n\nExperts argue about who writes the 8D: the quality department alone writes fast and learns little; a team with the operator and the setter (who sets up the machine) takes longer but finds the cause.",
+      parts: [
+        {
+          id: "steps",
+          title: "The eight disciplines and containment",
+          teach: [
+            "The 8D, for eight disciplines, is the standard problem-solving report in automotive (car makers and their suppliers) and much of industry. Ford made it standard in the late 1980s.\n\nD1 build the team. D2 describe the problem in numbers. D3 contain it. D4 find the root cause. D5 choose and prove the permanent action. D6 implement and validate it. D7 prevent recurrence. D8 close and thank the team.\n\nMany versions add D0: decide whether an 8D is needed and take emergency action.",
+            "Containment (D3) protects the customer while you search. Quarantine stock (block it so nobody uses or ships it) at your plant, in transit and at the customer, sort it, and mark the first clean shipment. Customers often expect it within 24 hours (a common rule, not a law).\n\nIt is expensive and leaky: people sorting by eye miss some defects, often 10–20% as a rule of thumb. Containment buys time. It is never the fix, and a team that stops after D3 will see the problem again.",
+          ],
+          why: [
+            "A fixed sequence stops a team from jumping to a fix before the problem is described and the cause is proven. Each step leaves a result the customer can check.",
+            "While the cause is unknown, bad parts keep flowing. Containment protects the customer in the meantime, but because people miss defects and the cause stays, it only buys time.",
+          ],
+          simpler: [
+            "Think of a hospital emergency room. The patient is stabilised, the problem is described, the cause is diagnosed, the treatment is chosen, and only after that does the patient go home. Skipping a step puts the patient at risk.",
+            "Think of a lifeguard. The swimmer is pulled out of the water straight away, which protects them. It does not explain why they got into trouble, and without that the same thing happens on the next swim.",
+          ],
+          ask: ["r4", "r3", "r0"],
+        },
+        {
+          id: "rootcause",
+          title: "Two legs of the root cause",
+          teach: [
+            "A real root cause (D4), the cause that, once removed, stops the problem, has two legs. The occurrence cause: why the process made the bad part. The escape cause: why your checks let it through. Both need evidence, not opinion.\n\n“Operator error” is not a root cause; it only moves the question to why the process allowed the error, and why nothing caught it.\n\nThe A3 tells the same story for problems inside the plant.",
+          ],
+          why: [
+            "Two things must go wrong for a defect to reach a customer: the process makes it and the checks miss it. Fixing only one leaves the other open, so both need proof.",
+          ],
+          simpler: [
+            "Think of a break-in. The questions are how the burglar got in through the window and why the alarm stayed silent. Fixing the window and ignoring the alarm leaves the next break-in unnoticed.",
+          ],
+          ask: ["r1", "r2"],
+        },
+        {
+          id: "permanent",
+          title: "The permanent action and D7",
+          teach: [
+            "The permanent action (D5–D6) removes or blocks the cause. D7 updates the FMEA (the table of what can go wrong and how it is prevented), the control plan (the list of which checks run where, how often) and the work instructions, and checks sister processes.\n\nThe question that exposes a weak 8D: “If we did nothing else, what would stop this happening again tomorrow?” If the answer is “people will be more careful”, the 8D is not done.",
+          ],
+          why: [
+            "A cause removed in one place but left in the documents returns with the next shift change or new machine. Updating the FMEA and control plan makes the fix stick.",
+          ],
+          simpler: [
+            "Think of repairing a footpath after a flood. Fixing the washed-out spot alone leaves the weak ditch upstream untouched. It only lasts when you also strengthen all similar ditches and note it in the maintenance book.",
+          ],
+          ask: ["r5"],
+        },
+        {
+          id: "practice",
+          title: "In practice: fast or true",
+          teach: [
+            "What you see in practice: a D3 within a day, then weeks of silence, and a D4 that says “operator error” or “training”. Customers typically want D4 and D5 within about ten working days and closure within a few months; a quick report gets accepted more easily than a true one.\n\nExperts argue about who writes the 8D: the quality department alone writes fast and learns little; a team with the operator and the setter (who sets up the machine) takes longer but finds the cause.",
+          ],
+          example: {
+            kind: "faded",
+            text: "A tier-2 supplier (a supplier to a supplier of the car maker) ships plastic housings with short shots (parts where the plastic did not fill the mould completely) to a car-parts customer.\n\nD3: 100% visual sort of 9,000 parts, 140 rejects found. D4 in the draft 8D reads “operator did not check the parts”. D5 reads “operator retrained, extra visual check added”. The quality manager wants to send it to the customer today.",
+            ask: "What would you do next?",
+            reveal: "Push back before it goes out. “Operator did not check” is the escape side, and only half of it: why was a visual check the only barrier?\n\nThe occurrence cause is missing completely: why did the mould make short shots? Ask for data on shot size (how much plastic is injected per cycle), injection pressure, melt temperature, material drying and blocked vents (tiny air outlets in the mould), split by cavity (each part-shaped hollow in the mould) and time.\n\nThe permanent action should stop short shots being made (for example a process window, fixed limits with alarms) and detect them automatically (a pressure sensor inside the mould or a part-weight check), not rely on more watching. Then update the PFMEA (the FMEA for the process steps) and the control plan, and check the other moulds that run the same material.",
+          },
+          why: [
+            "A fast but shallow report gets accepted, so the team feels no push to dig deeper. The people closest to the process, such as the operator and the setter, know where the cause can hide.",
+          ],
+          simpler: [
+            "Think of an investigation into the mess at a school. The head can write a neat report from the office, but the cleaners and pupils who were there know where it went wrong.",
+          ],
+          ask: ["r6"],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "A tier-2 supplier (a supplier to a supplier of the car maker) ships plastic housings with short shots (parts where the plastic did not fill the mould completely) to a car-parts customer.\n\nD3: 100% visual sort of 9,000 parts, 140 rejects found. D4 in the draft 8D reads “operator did not check the parts”. D5 reads “operator retrained, extra visual check added”. The quality manager wants to send it to the customer today.",
-        ask: "What would you do next?",
-        reveal: "Push back before it goes out. “Operator did not check” is the escape side, and only half of it: why was a visual check the only barrier?\n\nThe occurrence cause is missing completely: why did the mould make short shots? Ask for data on shot size (how much plastic is injected per cycle), injection pressure, melt temperature, material drying and blocked vents (tiny air outlets in the mould), split by cavity (each part-shaped hollow in the mould) and time.\n\nThe permanent action should stop short shots being made (for example a process window, fixed limits with alarms) and detect them automatically (a pressure sensor inside the mould or a part-weight check), not rely on more watching. Then update the PFMEA (the FMEA for the process steps) and the control plan, and check the other moulds that run the same material.",
-      },
       said: "What engineers say: “D3 is in place, the customer is clean. But we haven’t got a D4 yet, we’ve only got a theory.”",
       recall: [
         {
-          q: "You hold 12,000 parts with a 2% defect rate. A visual sort catches 85% of the bad parts. How many bad parts still reach the customer?",
-          number: 36,
-          tolerance: 1,
-          unit: "parts",
-          hint: "Work out how many bad parts are in stock first, then what share of them the sort misses.",
-          why: "12,000 × 2% = 240 bad parts; 15% escape the sort, so 240 × 0.15 = 36.",
+          q: "A supplier sorts a batch by eye and ships the parts it passes. How many of the bad parts should it expect to slip through?",
+          options: [
+            "A small share, often 10–20%",
+            "Nothing slips through, since the whole batch was checked",
+            "Most of them, since eyes cannot find defects",
+            "Half of them, since sorting by eye is a coin toss",
+          ],
+          answer: "A small share, often 10–20%",
+          why: "People sorting by eye miss some defects, often 10–20% as a rule of thumb, so containment is leaky.",
         },
         {
           q: "The team wants to close D4, the root-cause step. When is that step really complete?",
@@ -1817,6 +2046,48 @@ export default {
           ],
           answer: "It misses some defects and leaves the cause in place",
           why: "Sorting is containment; the process still makes the defect.",
+        },
+        {
+          q: "Put these 8D steps in the order the team takes them.",
+          kind: "order",
+          items: [
+            "Describe the problem in numbers (D2)",
+            "Contain it (D3)",
+            "Find the root cause (D4)",
+            "Choose and prove the permanent action (D5)",
+            "Prevent recurrence (D7)",
+          ],
+          why: "The problem is described first, then contained, then the cause is found, the permanent action chosen and proven, and finally recurrence is prevented.",
+        },
+        {
+          q: "Which of these belong to D7, preventing recurrence? Select all that apply.",
+          kind: "all",
+          options: [
+            "Retrain the operator who made the error",
+            "Update the FMEA",
+            "Update the control plan",
+            "Add a visual sort to the batches",
+            "Update the work instructions",
+            "Check sister processes",
+          ],
+          answers: [
+            "Update the FMEA",
+            "Update the control plan",
+            "Update the work instructions",
+            "Check sister processes",
+          ],
+          why: "D7 updates the FMEA, the control plan and the work instructions and checks sister processes. Retraining and more sorting do not remove the cause.",
+        },
+        {
+          q: "Who should write the 8D in a plant that wants to find the cause?",
+          options: [
+            "The quality department alone, because it is fastest",
+            "A team with the operator and the setter, even if it takes longer",
+            "The sales contact of the customer, who knows the complaint best",
+            "The plant manager, because they sign it in the end",
+          ],
+          answer: "A team with the operator and the setter, even if it takes longer",
+          why: "The people who run and set up the machine know where the cause can hide, so a team with them takes longer but finds it.",
         },
       ],
       situation: {
@@ -1870,28 +2141,85 @@ export default {
           why: "The A3 develops the person who writes it. Rewriting it for her solves this problem and teaches nothing.",
         },
       ],
-      teach: [
-        "In Managing to Learn, Shook tells the story of a manager, Ken, coaching a young manager, Desi, through his A3. The A3 goes back and forth several times. Ken doesn’t rewrite it; he asks questions until Desi sees the gaps himself.\n\nThat is the role of a mentor: someone more experienced who develops the A3 owner’s thinking through questions, without taking the problem over. At Toyota, solving the problem and developing the person count equally.",
-        "Review it box by box. Is the background linked to a business goal? Does the current condition show facts from the floor and a point of cause, or opinions? Is the target a result, with a number and a date?\n\nDoes the analysis reach a cause that explains where the problem does and doesn’t occur, as in the is/is-not lesson? Does each countermeasure address a confirmed cause? Does the follow-up say how the result will be checked against a prediction?",
-        "Typical defects. A disguised solution: a countermeasure written as the problem, such as “we have no vision system”, which decides the cause before any analysis. A jump from current condition straight to countermeasures, with an empty analysis.\n\nA target that is an action (“install a new dryer”) instead of a result. And shotgun countermeasures: many changes started at once, so nobody can tell which one worked.",
-        "Shook also stresses that the owner often has responsibility without authority: she must solve a problem that crosses departments she doesn’t manage. The A3 is how she earns agreement: by showing her facts and logic to each department in turn.\n\nThe same back-and-forth runs between levels as catchball: a proposal is passed up and down, each level adding what it knows, until both agree. The Performance management module of Projects covers catchball in hoshin kanri, Toyota-style policy deployment.",
-        "Experts argue about A3s at companies that copied the format: boxes filled in for the file, reviewed for neatness, not logic. Shook’s answer is that the A3 is not the point; the thinking and the conversation are.\n\nAs a consultant you will often be the mentor for a team leader’s A3. Keep the pen in her hand. Two questions do most of the work: “How do you know that is the cause?” and “What do you expect to see when this works?”",
+      parts: [
+        {
+          id: "mentor",
+          title: "The mentor and the boxes",
+          teach: [
+            "In Managing to Learn, Shook tells the story of a manager, Ken, coaching a young manager, Desi, through his A3. The A3 goes back and forth several times. Ken doesn’t rewrite it; he asks questions until Desi sees the gaps himself.\n\nThat is the role of a mentor: someone more experienced who develops the A3 owner’s thinking through questions, without taking the problem over. At Toyota, solving the problem and developing the person count equally.",
+            "Review it box by box. Is the background linked to a business goal? Does the current condition show facts from the floor and a point of cause, or opinions? Is the target a result, with a number and a date?\n\nDoes the analysis reach a cause that explains where the problem does and doesn’t occur (the is/is-not test)? Does each countermeasure address a confirmed cause? Does the follow-up say how the result will be checked against a prediction?",
+          ],
+          why: [
+            "A reviewer who rewrites the A3 fixes this sheet and teaches nothing. Questions make the owner find the gap, and what you find yourself you remember and repeat.",
+            "Each box has its own job, so each box has its own question. Reviewing box by box finds the place where the story first breaks, instead of arguing about the whole page.",
+          ],
+          simpler: [
+            "Think of a swimming lesson. The pool attendant could carry you across the pool, but you would learn nothing. Standing at the edge and asking you to try again, they make you find the stroke yourself.",
+            "Think of a pilot’s checklist before take-off. Each item is checked on its own: fuel, flaps, instruments. A fault is found at the item where it sits, not by looking at the aircraft in general.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "defects",
+          title: "Typical defects in an A3",
+          teach: [
+            "Typical defects. A disguised solution: a countermeasure written as the problem, such as “we have no vision system”, which decides the cause before any analysis. A jump from current condition straight to countermeasures, with an empty analysis.\n\nA target that is an action (“install a new dryer”) instead of a result. And shotgun countermeasures: many changes started at once, so nobody can tell which one worked.",
+          ],
+          why: [
+            "A disguised solution settles the cause in advance, and a shotgun of changes hides which one worked. Both stop the A3 from showing how cause and effect are linked.",
+          ],
+          simpler: [
+            "Think of taking all sorts of remedies at the same moment when you feel ill. You get better, but you never learn which remedy helped, and most of them you perhaps did not need.",
+          ],
+          ask: ["r1", "r2"],
+        },
+        {
+          id: "authority",
+          title: "Responsibility without authority",
+          teach: [
+            "Shook also stresses that the owner often has responsibility without authority: she must solve a problem that crosses departments she doesn’t manage. The A3 is how she earns agreement: by showing her facts and logic to each department in turn.\n\nThe same back-and-forth runs between levels as catchball: a proposal is passed up and down, each level adding what it knows, until both agree.",
+          ],
+          why: [
+            "A problem that crosses departments cannot be fixed by the orders of a single person. Showing facts and logic to each department in turn is how the owner earns agreement, and catchball does the same between levels.",
+          ],
+          simpler: [
+            "Think of organising the school fair. The organiser has no power over the sports club, the choir and the chip stand, but can show each of them the plan and ask what they need. Going round gets everyone behind it.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "practice",
+          title: "Practice: leave the pen",
+          teach: [
+            "Experts argue about A3s at companies that copied the format: boxes filled in for the file, reviewed for neatness, not logic. Shook’s answer is that the A3 is not the point; the thinking and the conversation are.\n\nAs a consultant you will often be the mentor for a team leader’s A3. Keep the pen in her hand. Two questions do most of the work: “How do you know that is the cause?” and “What do you expect to see when this works?”",
+          ],
+          example: {
+            kind: "faded",
+            text: "A plastics plant. A team leader brings you his first A3, on splay marks, silver streaks on moulded parts caused by moisture in the plastic.\n\nProblem: “We need a new dryer.” Current condition: “Material is often wet.” Target: “New dryer installed by Q3.” Analysis: empty. Countermeasure: buy a dryer for 40,000 euros, retrain the operators, change the material supplier, add a moisture check at goods-in. He wants your support for the investment request tomorrow.",
+            ask: "How do you review it?",
+            reveal: "Start with what’s good: a real problem, on one page, and he came to you before the meeting. Then ask, box by box.\n\nThe problem names a solution: what do we actually see? Splay on how many parts, which machines, since when? “Often wet”: measured how, how wet, against what limit? The target is an action: what result, by when, such as splay under 0.5%?\n\nThe analysis is missing, so ask him to go and see: is the existing dryer reaching its temperature and dew point (how dry its air is)? Is the material dried long enough at high output? Four countermeasures at once would hide which one worked.\n\nAdvise him to postpone the investment request by two weeks, collect the facts and come back. Don’t write any box for him.",
+          },
+          why: [
+            "A neat A3 can hide thin thinking, and a neat review can hide the same. Keeping the pen in the owner’s hand and asking two questions keeps the learning with the person who has to act.",
+          ],
+          simpler: [
+            "Think of a climbing wall. The person holding the rope on the ground asks which hold you will take next, but never climbs for you.",
+          ],
+          ask: ["r4", "r5"],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "A plastics plant. A team leader brings you his first A3, on splay marks, silver streaks on moulded parts caused by moisture in the plastic.\n\nProblem: “We need a new dryer.” Current condition: “Material is often wet.” Target: “New dryer installed by Q3.” Analysis: empty. Countermeasure: buy a dryer for 40,000 euros, retrain the operators, change the material supplier, add a moisture check at goods-in. He wants your support for the investment request tomorrow.",
-        ask: "How do you review it?",
-        reveal: "Start with what’s good: a real problem, on one page, and he came to you before the meeting. Then ask, box by box.\n\nThe problem names a solution: what do we actually see? Splay on how many parts, which machines, since when? “Often wet”: measured how, how wet, against what limit? The target is an action: what result, by when, such as splay under 0.5%?\n\nThe analysis is missing, so ask him to go and see: is the existing dryer reaching its temperature and dew point (how dry its air is)? Is the material dried long enough at high output? Four countermeasures at once would hide which one worked.\n\nAdvise him to postpone the investment request by two weeks, collect the facts and come back. Don’t write any box for him.",
-      },
       said: "What engineers say: “I sent my A3 back to him three times. The fourth version was better than anything I could have written.”",
       recall: [
         {
-          q: "An A3 target was to cut misfeeds from 14 to 4 per shift. At the follow-up after four weeks the press has 8 misfeeds per shift. What share of the planned reduction has been reached, in percent?",
-          number: 60,
-          tolerance: 1,
-          unit: "%",
-          hint: "Planned reduction first: start minus target. Then compare it with the reduction so far.",
-          why: "Planned: 14 − 4 = 10 stops. Reached: 14 − 8 = 6 stops. 6 / 10 = 60%.",
+          q: "A reviewer goes through an A3 box by box. Which question belongs to the current-condition box?",
+          options: [
+            "Is the target a result, with a number and a date, not an action?",
+            "Does the countermeasure address a confirmed cause from the analysis?",
+            "Does it show facts from the floor and a point of cause, not opinions?",
+            "Is the background linked to a business goal of the plant?",
+          ],
+          answer: "Does it show facts from the floor and a point of cause, not opinions?",
+          why: "The current condition shows how the process works now, with facts from the floor and the point of cause rather than opinions. The other questions belong to other boxes.",
         },
         {
           q: "An A3’s problem statement reads: “We need a new dryer.” What is wrong with it?",
@@ -1925,6 +2253,36 @@ export default {
           ],
           answer: "Catchball: passing a proposal between levels until both agree",
           why: "Each level adds what it knows; the agreement that comes out of it holds.",
+        },
+        {
+          q: "Which of these are good review questions for an A3 owner? Select all that apply.",
+          kind: "all",
+          options: [
+            "Can you rewrite this box so it reads better?",
+            "How do you know that is the cause?",
+            "Shall I draft the analysis for you?",
+            "What do you expect to see when this works?",
+            "Where does the problem occur, and where does it not?",
+          ],
+          answers: [
+            "How do you know that is the cause?",
+            "What do you expect to see when this works?",
+            "Where does the problem occur, and where does it not?",
+          ],
+          why: "A good review question sends the owner back to the facts and the prediction. Offering to rewrite or draft a box takes the pen out of their hand.",
+        },
+        {
+          q: "Match each remark about A3s to the idea behind it.",
+          kind: "match",
+          pairs: [
+            [
+              "The owner has to solve a problem across departments they do not manage",
+              "Responsibility without authority",
+            ],
+            ["An A3 filled in neatly for the file", "Reviewed for neatness, not logic"],
+            ["What Shook says matters more than the format", "The thinking and the conversation"],
+          ],
+          why: "Each remark names one idea from the lesson: authority, review of form and the real point of an A3.",
         },
       ],
       situation: {

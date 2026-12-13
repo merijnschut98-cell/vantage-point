@@ -1551,31 +1551,88 @@ export default {
           why: "Zonder concrete voorspelling kun je het resultaat nergens mee vergelijken, dus leer je er niets van.",
         },
       ],
-      teach: [
-        "PDCA staat voor Plan, Do, Check, Act: plannen, doen, checken, bijsturen, de cyclus achter elke verbetering in Lean. Plan: begrijp het probleem en de oorzaak, kies een tegenmaatregel en voorspel het resultaat. Do: probeer het, klein. Check: vergelijk het resultaat met de voorspelling. Act: standaardiseer wat werkte, of stuur bij en ga nog een rondje.\n\nHet gaat terug op de cyclus van Walter Shewhart (1939). W. Edwards Deming leerde hem vanaf 1950 in Japan, en Japanse managers maakten er PDCA van.",
-        "Deming gaf later de voorkeur aan PDSA: Plan, Do, Study, Act. “Check” klinkt als inspecteren; “study” betekent leren van het verschil tussen wat je verwachtte en wat er gebeurde.\n\nDaarom is de voorspelling het hart van de cyclus. Schrijf hem als hypothese, een toetsbaar “als... dan... omdat...”: “Als we de koelemulsie dagelijks meten, zakken roestplekken binnen twee weken onder 1%, omdat de concentratie dan niet meer onder 5% komt.” Veel praktijkmensen zeggen dat Plan de meeste tijd verdient van de vier.",
-        "Doe het klein: één machine, één dienst, een paar dagen. Een proef (trial), een kleinschalige test van een verandering, is goedkoop terug te draaien en snel af te lezen.\n\nCheck eerlijk. Klopt het resultaat met de voorspelling, dan klopte je beeld van de oorzaak waarschijnlijk. Zo niet, dan zat er iets fout in je beeld, en dat is informatie, geen mislukking. Ken de normale variatie (normal variation) voordat je oordeelt (de les Meten voor je concludeert in deze module).",
-        "Act is niet “actie ondernemen”. Het betekent: beslissen wat je doet met wat je leerde. Werkte het, standaardiseer het dan, zodat het de nieuwe werkwijze wordt, en deel het met vergelijkbare lijnen (de module Landen bij Projecten behandelt SDCA, de cyclus die een standaard levend houdt, en yokoten, het verspreiden naar andere lijnen). Werkte het niet, ga dan terug naar Plan met wat je nu weet.\n\nDan begint de volgende cyclus. Verbeteren is vele rondjes van het wiel, niet één groot project.",
-        "Wat je in de praktijk ziet: Plan, Do, Do, Do. Er wordt iets veranderd, de volgende brand komt, en niemand checkt. Of er wordt wel gecheckt, maar tegen geen enkele voorspelling, dus elk resultaat lijkt een succes.\n\nDeskundigen verschillen over de grootte van de cyclus: een grote A3-cyclus over maanden, of veel kleine experimenten per week, zoals in Toyota Kata (de module Mensen leiden bij Projecten). De meeste fabrieken hebben allebei nodig. Scherpe vraag: “Wat verwachtte je, en wat gebeurde er echt?”",
+      parts: [
+        {
+          id: "cycle",
+          title: "De cyclus en de voorspelling",
+          teach: [
+            "PDCA staat voor Plan, Do, Check, Act: plannen, doen, checken, bijsturen, de cyclus achter elke verbetering in Lean. Plan: begrijp het probleem en de oorzaak, kies een tegenmaatregel en voorspel het resultaat. Do: probeer het, klein. Check: vergelijk het resultaat met de voorspelling. Act: standaardiseer wat werkte, of stuur bij en ga nog een rondje.\n\nHet gaat terug op de cyclus van Walter Shewhart (1939). W. Edwards Deming leerde hem vanaf 1950 in Japan, en Japanse managers maakten er PDCA van.",
+            "Deming gaf later de voorkeur aan PDSA: Plan, Do, Study, Act. “Check” klinkt als inspecteren; “study” betekent leren van het verschil tussen wat je verwachtte en wat er gebeurde.\n\nDaarom is de voorspelling het hart van de cyclus. Schrijf hem als hypothese, een toetsbaar “als... dan... omdat...”: “Als we de koelemulsie dagelijks meten, zakken roestplekken binnen twee weken onder 1%, omdat de concentratie dan niet meer onder 5% komt.” Veel praktijkmensen zeggen dat Plan de meeste tijd verdient van de vier.",
+          ],
+          why: [
+            "Verbeteren dat nooit wordt geprobeerd en gecheckt, is een gok in een plan vermomd. De vier stappen maken van elke verandering een experiment met een resultaat dat je kunt vergelijken.",
+            "Zonder voorspelling is elk resultaat achteraf uit te leggen. Een opgeschreven als-dan-omdat maakt het gat tussen verwachting en uitkomst zichtbaar, en dat gat leert je iets.",
+          ],
+          simpler: [
+            "Denk aan het stemmen van de gitaar. Je bedenkt hoeveel je de stemschroef draait, draait ze beetje bij beetje, luistert naar het resultaat, vergelijkt met de toon die je wilde en houdt het of stelt bij.",
+            "Denk aan het opschrijven van je voorspelde uitslag voordat de wedstrijd begint. Na afloop laat het verschil tussen je voorspelling en de uitslag zien wat je verkeerd inschatte. Zonder opgeschreven voorspelling zeg je dat je het wel wist.",
+          ],
+          ask: ["r1", "r3"],
+        },
+        {
+          id: "trial",
+          title: "Klein doen, eerlijk checken",
+          teach: [
+            "Doe het klein: één machine, één dienst, een paar dagen. Een proef (trial), een kleinschalige test van een verandering, is goedkoop terug te draaien en snel af te lezen.\n\nCheck eerlijk. Klopt het resultaat met de voorspelling, dan klopte je beeld van de oorzaak waarschijnlijk. Zo niet, dan zat er iets fout in je beeld, en dat is informatie, geen mislukking. Ken de normale variatie (normal variation) voordat je oordeelt: hoe ver het resultaat van dag tot dag schommelt zonder dat er iets verandert.",
+          ],
+          why: [
+            "Een kleine proef beperkt de schade als het idee fout is en geeft snel antwoord, dus er passen meer cycli in dezelfde tijd. Eerlijk checken maakt van een verrassing de volgende hypothese.",
+          ],
+          simpler: [
+            "Denk aan het testen van het water met je teen voordat je erin duikt. Je verliest weinig als het koud is, het antwoord komt meteen, en je kunt direct elders proberen.",
+          ],
+          ask: ["r2", "r0"],
+        },
+        {
+          id: "act",
+          title: "Act: de volgende stap",
+          teach: [
+            "Act is niet “actie ondernemen”. Het betekent: beslissen wat je doet met wat je leerde. Werkte het, standaardiseer het dan, zodat het de nieuwe werkwijze wordt, en deel het met vergelijkbare lijnen (bij Toyota heet het verspreiden van een standaard naar andere lijnen yokoten). Werkte het niet, ga dan terug naar Plan met wat je nu weet.\n\nDan begint de volgende cyclus. Verbeteren is vele rondjes van het wiel, niet één groot project.",
+          ],
+          why: [
+            "Wat je leert maar niet in een nieuwe standaard vastlegt, vervaagt weer. Handelen op het resultaat, door te standaardiseren of terug te gaan naar Plan, laat de volgende ronde hoger beginnen.",
+          ],
+          simpler: [
+            "Denk aan het olifantenpad dat wandelaars over het gras hebben uitgesleten. Gebruiken genoeg mensen het, dan legt het park er tegels op zodat het blijft. De tegels vormen de standaard, en de volgende verbetering begint vanaf het betegelde pad.",
+          ],
+          ask: ["r4"],
+        },
+        {
+          id: "practice",
+          title: "Praktijk: Plan, Do, Do, Do",
+          teach: [
+            "Wat je in de praktijk ziet: Plan, Do, Do, Do. Er wordt iets veranderd, de volgende brand komt, en niemand checkt. Of er wordt wel gecheckt, maar tegen geen enkele voorspelling, dus elk resultaat lijkt een succes.\n\nDeskundigen verschillen over de grootte van de cyclus: een grote A3-cyclus over maanden, of veel kleine experimenten per week, zoals in Toyota Kata (Mike Rother, 2009). De meeste fabrieken hebben allebei nodig. Scherpe vraag: “Wat verwachtte je, en wat gebeurde er echt?”",
+          ],
+          example: {
+            kind: "worked",
+            text: "Een CNC-verspaningsbedrijf ziet roestplekken op 3% van de stalen delen. De koelemulsie (coolant), het olie-watermengsel dat het verspanen koelt, wordt op het oog bijgevuld.\n\nPlan: de operators meten een week en vinden dat de concentratie van 7% zakt naar onder 5% op vrijdag; onder 5% beschermt hij niet meer tegen roest. Tegenmaatregel: een dagelijkse meting met een refractometer, een klein instrument dat de concentratie afleest, en een bijvultabel. Voorspelling: roestplekken onder 1% binnen twee weken.\n\nDo: op één machine, twee weken.\n\nCheck: de concentratie blijft tussen 6% en 8%; roestplekken 0,8%. De voorspelling klopte.\n\nAct: de meting gaat in de dagelijkse opstartlijst van alle zes machines, en het team schrijft op wat het leerde voor de andere hal.",
+          },
+          why: [
+            "Een verandering die niemand checkt, leert niets, en een check tegen geen voorspelling laat elk resultaat op succes lijken. Beide laten het team niet wijzer achter.",
+          ],
+          simpler: [
+            "Denk aan de thermostaat die wordt verzet zonder dat iemand de kamertemperatuur afleest. De knop is gedraaid en het huis voelt anders, maar niemand weet of de nieuwe stand het verschil maakte.",
+          ],
+          ask: ["r5"],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "Een CNC-verspaningsbedrijf ziet roestplekken op 3% van de stalen delen. De koelemulsie (coolant), het olie-watermengsel dat het verspanen koelt, wordt op het oog bijgevuld.\n\nPlan: de operators meten een week en vinden dat de concentratie van 7% zakt naar onder 5% op vrijdag; onder 5% beschermt hij niet meer tegen roest. Tegenmaatregel: een dagelijkse meting met een refractometer, een klein instrument dat de concentratie afleest, en een bijvultabel. Voorspelling: roestplekken onder 1% binnen twee weken.\n\nDo: op één machine, twee weken.\n\nCheck: de concentratie blijft tussen 6% en 8%; roestplekken 0,8%. De voorspelling klopte.\n\nAct: de meting gaat in de dagelijkse opstartlijst van alle zes machines, en het team schrijft op wat het leerde voor de andere hal.",
-      },
       said: "Wat engineers zeggen: “We hebben het geprobeerd en het leek beter. Wat verwachtte je, en hoeveel beter?”",
       recall: [
         {
-          q: "Team A doet elke twee weken één PDCA-proef. Team B doet proeven van één dag, 4 per week. Hoeveel proeven doet team B in 12 weken meer dan team A?",
-          number: 42,
-          tolerance: 0.5,
-          unit: "proeven",
-          hint: "Tel voor elk team apart de proeven in 12 weken, en trek ze van elkaar af.",
-          why: "Team A: 12 / 2 = 6 proeven. Team B: 4 × 12 = 48 proeven. 48 − 6 = 42 meer.",
+          q: "Een team kan elke twee weken één grote proef doen, of kleine proeven van een dag, meerdere per week. Wat is het belangrijkste voordeel van de kleine proeven?",
+          options: [
+            "Ze hebben geen voorspelling nodig, want ze zijn zo klein",
+            "Meer rondes van de cyclus in dezelfde weken, elk goedkoop terug te draaien",
+            "Ze geven preciezere antwoorden dan één grote proef",
+            "Ze hoeven niet gecheckt, want het effect is duidelijk",
+          ],
+          answer: "Meer rondes van de cyclus in dezelfde weken, elk goedkoop terug te draaien",
+          why: "Kleine proeven zijn goedkoop terug te draaien en snel af te lezen, dus het team leert van veel meer cycli in dezelfde tijd.",
         },
         {
           q: "Wat hoort er naast de tegenmaatregel in de stap Plan?",
           options: [
-            "De lijst van mensen die je bedankt als het klaar is",
+            "De lijst van operators die je bedankt als de proef klaar is",
             "De definitieve werkinstructie voor de lijnen",
             "De auditdatum voor de nieuwe standaard",
             "Een voorspelling van het resultaat dat je verwacht",
@@ -1604,6 +1661,42 @@ export default {
           ],
           answer: "“Study” benadrukt leren, niet inspecteren",
           why: "Deming vond dat “check” naar inspectie klinkt; het gaat om leren van het verschil tussen voorspelling en resultaat.",
+        },
+        {
+          q: "Een proef kwam overeen met de voorspelling. Welke van deze horen in de stap Act? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Het resultaat archiveren en de verbetering klaar noemen",
+            "Het standaardiseren als de nieuwe werkwijze",
+            "Terug naar Plan met wat je leerde",
+            "Het delen met vergelijkbare lijnen",
+            "De volgende cyclus starten op het volgende probleem",
+          ],
+          answers: [
+            "Het standaardiseren als de nieuwe werkwijze",
+            "Het delen met vergelijkbare lijnen",
+            "De volgende cyclus starten op het volgende probleem",
+          ],
+          why: "Als de voorspelling klopte, is Act: de nieuwe standaard maken, delen met vergelijkbare lijnen en de volgende ronde beginnen. Terug naar Plan is voor een proef die niet werkte.",
+        },
+        {
+          q: "Koppel elke situatie aan de PDCA-fout die erin zit.",
+          kind: "match",
+          pairs: [
+            [
+              "De ene verandering na de andere gaat erin en niemand kijkt naar het resultaat",
+              "Check overslaan",
+            ],
+            [
+              "Het plan zegt alleen “verwacht beter”, dus elk resultaat lijkt een succes",
+              "Een voorspelling die niemand kan falen",
+            ],
+            [
+              "De proef draait een maand op alle lijnen",
+              "Niet klein genoeg om af te lezen of terug te draaien",
+            ],
+          ],
+          why: "Elke situatie breekt een regel van de cyclus: check elke verandering, voorspel iets controleerbaars en doe het klein.",
         },
       ],
       situation: {
@@ -1653,26 +1746,83 @@ export default {
           why: "Elk vak moet volgen uit het vorige. Een vage huidige situatie betekent dat de tegenmaatregel op een mening rust.",
         },
       ],
-      teach: [
-        "Een A3-rapport is Toyota’s manier om een probleemoplosverhaal te vertellen op één vel A3-papier (297 bij 420 mm). John Shook beschrijft het in Managing to Learn (Lean Enterprise Institute, 2008).\n\nDe linkerkant bevat achtergrond, huidige situatie, doel en analyse: het probleem begrijpen, de kern van Plan in PDCA. De rechterkant bevat tegenmaatregelen en het plan (de rest van Plan), en de opvolging, waar Check en Act gebeuren. Er is geen officiële indeling; de logica telt, niet het sjabloon.",
-        "De linkerkant. Achtergrond: waarom dit probleem ertoe doet voor het bedrijf. Huidige situatie: hoe het proces nu werkt, als schets of grafiek van de vloer, met cijfers en het punt van ontstaan. Het doel, als streefwaarde (target): wat, hoeveel, wanneer, geschreven als resultaat, niet als actie.\n\nAnalyse: de grondoorzaak, getoond met het eenvoudigste gereedschap dat oorzaak en gevolg duidelijk maakt, vaak een 5 keer waarom of een visgraat uit het eerste onderwerp.",
-        "De rechterkant. Tegenmaatregelen: elk gekoppeld aan een grondoorzaak links. Plan: wie doet wat, wanneer. Opvolging (follow-up): hoe je het resultaat tegen de voorspelling checkt, en wat er daarna komt, zoals standaardiseren en delen.\n\nLees een A3 van linksboven naar rechtsonder: elk vak moet volgen uit het vorige. Lost een tegenmaatregel iets op wat de analyse nooit vond, dan breekt het verhaal.",
-        "Eén pagina dwingt tot kiezen: een grafiek in plaats van een alinea, de drie feiten die ertoe doen in plaats van alle twintig. Elk vak moet in seconden leesbaar zijn.\n\nDe A3-eigenaar, de ene persoon die verantwoordelijk is voor het probleem, schrijft hem, vaak in potlood, omdat hij verandert naarmate hij leert. Hij bespreekt hem met iedereen die het raakt voordat er besloten wordt: nemawashi, Japans voor de grond voorbereiden. De module Intake bij Projecten behandelt de probleemstelling bovenaan; de module Uitvoeren de A3 als statusrapport.",
-        "Wat je in de praktijk ziet: een A3 die na het werk geschreven wordt, als rapport voor aan de muur. Of een softwaresjabloon met twaalf vakken, ingevuld om het formulier af te hebben.\n\nDeskundigen verschillen over sjablonen: ze helpen beginners, maar verleiden mensen om vakken te vullen in plaats van na te denken. Shooks punt is dat de A3 een manier van denken en praten is, geen formulier. Scherpe vraag: “Welke grondoorzaak pakt deze tegenmaatregel aan?”",
+      parts: [
+        {
+          id: "sheet",
+          title: "Het blad en de linkerkant",
+          teach: [
+            "Een A3-rapport is Toyota’s manier om een probleemoplosverhaal te vertellen op één vel A3-papier (297 bij 420 mm). John Shook beschrijft het in Managing to Learn (Lean Enterprise Institute, 2008).\n\nDe linkerkant bevat achtergrond, huidige situatie, doel en analyse: het probleem begrijpen, de kern van Plan in PDCA. De rechterkant bevat tegenmaatregelen en het plan (de rest van Plan), en de opvolging, waar Check en Act gebeuren. Er is geen officiële indeling; de logica telt, niet het sjabloon.",
+            "De linkerkant. Achtergrond: waarom dit probleem ertoe doet voor het bedrijf. Huidige situatie: hoe het proces nu werkt, als schets of grafiek van de vloer, met cijfers en het punt van ontstaan. Het doel, als streefwaarde (target): wat, hoeveel, wanneer, geschreven als resultaat, niet als actie.\n\nAnalyse: de grondoorzaak, getoond met het eenvoudigste gereedschap dat oorzaak en gevolg duidelijk maakt, vaak een 5 keer waarom of een visgraat.",
+          ],
+          why: [
+            "Het hele verhaal op het blad zetten dwingt de schrijver te zien hoe de delen samenhangen. Begrip links en actie rechts volgt de cyclus Plan-Do-Check-Act.",
+            "Elk vak links beantwoordt de vraag die het volgende vak nodig heeft: waarom het ertoe doet, hoe het nu is, wat je wilt en wat het gat veroorzaakt. Zonder die vakken rust de tegenmaatregel op een mening.",
+          ],
+          simpler: [
+            "Denk aan de instapkaart voor het vliegtuig. Links staat waar je vertrekt en hoe laat, rechts waar je naartoe gaat en welke stoel je krijgt. Alles wat je nodig hebt staat op die kaart.",
+            "Denk aan het plan voor de bergwandeling: waarom je gaat, waar je nu staat, welke top je voor zonsondergang wilt halen en wat de weg blokkeert. Pas dan kies je de route.",
+          ],
+          ask: ["r1", "r4"],
+        },
+        {
+          id: "right",
+          title: "De rechterkant en de volgorde",
+          teach: [
+            "De rechterkant. Tegenmaatregelen: elk gekoppeld aan een grondoorzaak links. Plan: wie doet wat, wanneer. Opvolging (follow-up): hoe je het resultaat tegen de voorspelling checkt, en wat er daarna komt, zoals standaardiseren en delen.\n\nLees een A3 van linksboven naar rechtsonder: elk vak moet volgen uit het vorige. Lost een tegenmaatregel iets op wat de analyse nooit vond, dan breekt het verhaal.",
+          ],
+          why: [
+            "Elke tegenmaatregel aan een grondoorzaak koppelen laat zien of die aanpakt wat gevonden is. Van linksboven naar rechtsonder lezen legt elke stap bloot die niet uit de vorige volgt.",
+          ],
+          simpler: [
+            "Denk aan de brug die vanaf de oevers van de rivier wordt gebouwd. De bouwdelen moeten elkaar in het midden raken. Wijst het bouwdeel van de rechteroever naar andere plek dan het bouwdeel van de linkeroever, dan sluit de brug niet aan.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "owner",
+          title: "De eigenaar en nemawashi",
+          teach: [
+            "Eén pagina dwingt tot kiezen: een grafiek in plaats van een alinea, de drie feiten die ertoe doen in plaats van alle twintig. Elk vak moet in seconden leesbaar zijn.\n\nDe A3-eigenaar, de ene persoon die verantwoordelijk is voor het probleem, schrijft hem, vaak in potlood, omdat hij verandert naarmate hij leert. Hij bespreekt hem met iedereen die het raakt voordat er besloten wordt: nemawashi, Japans voor de grond voorbereiden.",
+          ],
+          why: [
+            "Een pagina laat geen ruimte voor opvulling, dus de schrijver moet kiezen welke feiten ertoe doen. Het vooraf doorspreken betekent dat de betrokkenen eraan meegebouwd hebben en erachter staan.",
+          ],
+          simpler: [
+            "Denk aan de tuinman die ruim op tijd rond de jonge boom graaft en de wortels insteekt voor de verhuizing. Zo voorbereid slaat de boom aan in de nieuwe grond. Besluiten die samen met de betrokkenen voorbereid werden, slaan op dezelfde manier aan.",
+          ],
+          ask: ["r2", "r3"],
+        },
+        {
+          id: "practice",
+          title: "In de praktijk: de A3 achteraf",
+          teach: [
+            "Wat je in de praktijk ziet: een A3 die na het werk geschreven wordt, als rapport voor aan de muur. Of een softwaresjabloon met twaalf vakken, ingevuld om het formulier af te hebben.\n\nDeskundigen verschillen over sjablonen: ze helpen beginners, maar verleiden mensen om vakken te vullen in plaats van na te denken. Shooks punt is dat de A3 een manier van denken en praten is, geen formulier. Scherpe vraag: “Welke grondoorzaak pakt deze tegenmaatregel aan?”",
+          ],
+          example: {
+            kind: "worked",
+            text: "Een plaatbewerkingsbedrijf. Perslijn 3 valt stil op aanvoerfouten (misfeeds): de staalstrip schuift niet goed de stempel in. De teamleider schrijft haar eerste A3.\n\nAchtergrond: pers 3 is de bottleneck voor de grootste klant. Huidige situatie: 14 aanvoerstops per dienst, 9 minuten elk, dus 126 minuten per dienst; allemaal op coils (rollen staalstrip) van één leverancier, het ergst aan het eind van elke coil. Doel: minder dan 4 stops per dienst vóór 30 juni.\n\nAnalyse, 5 keer waarom: de strip slipt in de aanvoer, omdat de oliefilm wisselt; de olie wisselt omdat het eind van de coil droger is; de aanvoerrollen waren ingesteld op geoliede strip.\n\nTegenmaatregel: een rolaandrukking voor droge strip, plus een controle van de oliefilm bij coilwissel. Plan: onderhoud vóór 10 juni. Opvolging: twee weken stops tellen; voorspeld minder dan 4 per dienst.",
+          },
+          why: [
+            "Een A3 die na het werk wordt geschreven, legt een verhaal vast dat al besloten is, dus niemand denkt tijdens het schrijven. Een sjabloon nodigt uit tot vakken invullen, terwijl het denken de bedoeling is.",
+          ],
+          simpler: [
+            "Denk aan het reisdagboek. Aantekeningen tijdens de reis laten zien waarover je twijfelde en wat je onderweg besloot. Het dagboek dat je thuis achteraf schrijft, is netjes, maar het denkwerk achter de keuzes is weg.",
+          ],
+          ask: ["r5"],
+        },
       ],
-      example: {
-        kind: "worked",
-        text: "Een plaatbewerkingsbedrijf. Perslijn 3 valt stil op aanvoerfouten (misfeeds): de staalstrip schuift niet goed de stempel in. De teamleider schrijft haar eerste A3.\n\nAchtergrond: pers 3 is de bottleneck voor de grootste klant. Huidige situatie: 14 aanvoerstops per dienst, 9 minuten elk, dus 126 minuten per dienst; allemaal op coils (rollen staalstrip) van één leverancier, het ergst aan het eind van elke coil. Doel: minder dan 4 stops per dienst vóór 30 juni.\n\nAnalyse, 5 keer waarom: de strip slipt in de aanvoer, omdat de oliefilm wisselt; de olie wisselt omdat het eind van de coil droger is; de aanvoerrollen waren ingesteld op geoliede strip.\n\nTegenmaatregel: een rolaandrukking voor droge strip, plus een controle van de oliefilm bij coilwissel. Plan: onderhoud vóór 10 juni. Opvolging: twee weken stops tellen; voorspeld minder dan 4 per dienst.",
-      },
       said: "Wat engineers zeggen: “Je tegenmaatregel is prima, maar ik kan de oorzaak ervan links niet vinden.”",
       recall: [
         {
-          q: "Een pers heeft 14 aanvoerstops per dienst, van 9 minuten elk. Het A3-doel is 4 stops per dienst. Hoeveel minuten per dienst levert het halen van het doel op?",
-          number: 90,
-          tolerance: 1,
-          unit: "minuten",
-          hint: "Bepaal hoeveel stops per dienst minder het doel betekent, en vermenigvuldig met de minuten per stop.",
-          why: "14 − 4 = 10 stops minder; 10 × 9 = 90 minuten per dienst.",
+          q: "Een team heeft de rechterkant van zijn A3 ingevuld. Wat staat er in het vak opvolging?",
+          options: [
+            "De lijst van eerdere tegenmaatregelen van dit team",
+            "Hoe het resultaat tegen de voorspelling gecheckt wordt, en wat daarna komt",
+            "De namen van de mensen die de A3 tekenden",
+            "De kosten die tot nu toe aan de analyse zijn besteed",
+          ],
+          answer: "Hoe het resultaat tegen de voorspelling gecheckt wordt, en wat daarna komt",
+          why: "Opvolging zegt hoe het resultaat tegen de voorspelling gecheckt wordt en wat daarna gebeurt, zoals standaardiseren en delen.",
         },
         {
           q: "Waar komt de linkerkant van een A3 mee overeen?",
@@ -1690,7 +1840,7 @@ export default {
           options: [
             "De consultant, om het team tijd te besparen en het meteen goed te doen",
             "De kwaliteitsafdeling, zodat de analyse in één stijl wordt geschreven",
-            "De plantmanager, zodra het hele project klaar en afgesloten is",
+            "De fabrieksleiding, zodra de analyse klaar en afgesloten is",
             "De eigenaar van het probleem, met feedback van wie het raakt",
           ],
           answer: "De eigenaar van het probleem, met feedback van wie het raakt",
@@ -1706,6 +1856,34 @@ export default {
           ],
           answer: "Een voorstel eerst doorpraten met wie het raakt",
           why: "Nemawashi bereidt de grond voor, zodat het besluit zelf snel gaat en standhoudt.",
+        },
+        {
+          q: "Koppel elk vak aan de linkerkant van een A3 aan wat erin staat.",
+          kind: "match",
+          pairs: [
+            ["Achtergrond", "Waarom het probleem ertoe doet voor het bedrijf"],
+            ["Huidige situatie", "Hoe het proces nu werkt, met cijfers en het punt van ontstaan"],
+            ["Doel", "Wat, hoeveel en wanneer, geschreven als resultaat"],
+            ["Analyse", "De grondoorzaak, getoond met het eenvoudigste gereedschap dat het duidelijk maakt"],
+          ],
+          why: "Elk vak beantwoordt een vraag: waarom het ertoe doet, hoe het nu is, wat je wilt en wat het gat veroorzaakt.",
+        },
+        {
+          q: "Welke van deze zijn tekenen van een A3 die een formulier is geworden? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "De vakken volgen uit elkaar",
+            "De A3 is na het werk geschreven, als rapport voor de wand",
+            "De eigenaar heeft het vooraf met de betrokkenen doorgesproken",
+            "Een softwaresjabloon met twaalf vakken, ingevuld om het formulier af te krijgen",
+            "Een tegenmaatregel lost iets op wat de analyse niet vond",
+          ],
+          answers: [
+            "De A3 is na het werk geschreven, als rapport voor de wand",
+            "Een softwaresjabloon met twaalf vakken, ingevuld om het formulier af te krijgen",
+            "Een tegenmaatregel lost iets op wat de analyse niet vond",
+          ],
+          why: "Een rapport achteraf, vakken invullen voor het sjabloon en een tegenmaatregel zonder oorzaak links laten allemaal zien dat de A3 niet voor denken wordt gebruikt.",
         },
       ],
       situation: {
@@ -1759,28 +1937,85 @@ export default {
           why: "Sorteren is indammen: het houdt foute delen weg bij de klant, maar het proces blijft ze maken.",
         },
       ],
-      teach: [
-        "De 8D, van acht disciplines, is hét probleemoplossingsrapport in automotive (autofabrikanten en hun toeleveranciers) en een groot deel van de industrie. Ford maakte het eind jaren tachtig tot standaard.\n\nD1 team samenstellen. D2 het probleem in cijfers beschrijven. D3 indammen. D4 de grondoorzaak vinden. D5 de blijvende maatregel kiezen en bewijzen. D6 invoeren en valideren. D7 herhaling voorkomen. D8 afsluiten en het team bedanken.\n\nVeel versies hebben ook een D0: is een 8D nodig, en welke noodmaatregel nemen we.",
-        "Indammen (D3) beschermt de klant terwijl je zoekt. Zet voorraad in quarantaine (blokkeer hem, zodat niemand hem gebruikt of verstuurt) bij jou, onderweg en bij de klant, sorteer, en markeer de eerste schone levering. Klanten verwachten dat vaak binnen 24 uur (een gangbare eis, geen wet).\n\nHet is duur en lek: mensen die op het oog sorteren missen een deel van de fouten, als vuistregel vaak 10–20%. Indammen koopt tijd. Het is nooit de oplossing, en een team dat na D3 stopt, ziet het probleem terug.",
-        "Een echte grondoorzaak (D4), de oorzaak die het probleem stopt als je hem weghaalt, heeft twee poten. De ontstaansoorzaak: waarom maakte het proces een fout deel? De ontsnappingsoorzaak: waarom liet jouw controle het door? Allebei met bewijs, niet met een mening.\n\n“Operatorfout” is geen grondoorzaak; het verschuift de vraag alleen naar waarom het proces die fout toeliet, en waarom niemand hem ving.\n\nDe module Kwaliteit: de basis introduceert het 8D-formulier; de A3 uit de vorige les vertelt hetzelfde verhaal voor problemen binnen de fabriek.",
-        "De blijvende maatregel (D5–D6) haalt de oorzaak weg of blokkeert hem. In D7 pas je de FMEA aan (de tabel van wat er mis kan gaan en hoe je dat voorkomt), het control plan (welke controles waar en hoe vaak) en de werkinstructies, en kijk je naar vergelijkbare processen.\n\nDe vraag die een zwakke 8D blootlegt: “Als we verder niks doen, wat houdt dit morgen tegen?” Is het antwoord “mensen letten beter op”, dan is de 8D niet af.",
-        "Wat je in de praktijk ziet: een D3 binnen een dag, dan weken stilte, en een D4 met “operatorfout” of “training”. Klanten willen D4 en D5 meestal binnen zo’n tien werkdagen en afsluiting binnen een paar maanden; een snel rapport wordt makkelijker geaccepteerd dan een kloppend rapport.\n\nDeskundigen discussiëren over wie de 8D schrijft: de kwaliteitsafdeling alleen schrijft snel en leert weinig; een team met de operator en de insteller (die de machine klaarzet) doet er langer over maar vindt de oorzaak.",
+      parts: [
+        {
+          id: "steps",
+          title: "De acht disciplines en indammen",
+          teach: [
+            "De 8D, van acht disciplines, is hét probleemoplossingsrapport in automotive (autofabrikanten en hun toeleveranciers) en een groot deel van de industrie. Ford maakte het eind jaren tachtig tot standaard.\n\nD1 team samenstellen. D2 het probleem in cijfers beschrijven. D3 indammen. D4 de grondoorzaak vinden. D5 de blijvende maatregel kiezen en bewijzen. D6 invoeren en valideren. D7 herhaling voorkomen. D8 afsluiten en het team bedanken.\n\nVeel versies hebben ook een D0: is een 8D nodig, en welke noodmaatregel nemen we.",
+            "Indammen (D3) beschermt de klant terwijl je zoekt. Zet voorraad in quarantaine (blokkeer hem, zodat niemand hem gebruikt of verstuurt) bij jou, onderweg en bij de klant, sorteer, en markeer de eerste schone levering. Klanten verwachten dat vaak binnen 24 uur (een gangbare eis, geen wet).\n\nHet is duur en lek: mensen die op het oog sorteren missen een deel van de fouten, als vuistregel vaak 10–20%. Indammen koopt tijd. Het is nooit de oplossing, en een team dat na D3 stopt, ziet het probleem terug.",
+          ],
+          why: [
+            "Een vaste volgorde houdt een team ervan af naar een oplossing te springen voordat het probleem beschreven en de oorzaak bewezen is. Elke stap laat een resultaat achter dat de klant kan controleren.",
+            "Zolang de oorzaak onbekend is, blijven foute delen doorstromen. Indammen beschermt de klant intussen, maar omdat mensen defecten missen en de oorzaak blijft, koop je er alleen tijd mee.",
+          ],
+          simpler: [
+            "Denk aan de spoedeisende hulp. De patiënt wordt stabiel gemaakt, het probleem wordt beschreven, de oorzaak wordt vastgesteld, de behandeling gekozen, en pas daarna gaat de patiënt naar huis. Stappen overslaan brengt de patiënt in gevaar.",
+            "Denk aan de strandwacht. De zwemmer wordt meteen uit het water gehaald, en dat beschermt. Het verklaart niet waarom die zwemmer in de problemen kwam, en zonder dat gebeurt hetzelfde bij de volgende zwemmer.",
+          ],
+          ask: ["r4", "r3", "r0"],
+        },
+        {
+          id: "rootcause",
+          title: "Twee poten van de grondoorzaak",
+          teach: [
+            "Een echte grondoorzaak (D4), de oorzaak die het probleem stopt als je hem weghaalt, heeft twee poten. De ontstaansoorzaak: waarom maakte het proces een fout deel? De ontsnappingsoorzaak: waarom liet jouw controle het door? Allebei met bewijs, niet met een mening.\n\n“Operatorfout” is geen grondoorzaak; het verschuift de vraag alleen naar waarom het proces die fout toeliet, en waarom niemand hem ving.\n\nDe A3 vertelt hetzelfde verhaal voor problemen binnen de fabriek.",
+          ],
+          why: [
+            "Er moeten twee dingen misgaan voordat een defect de klant bereikt: het proces maakt het en de controles missen het. Alleen het ene herstellen laat het andere open, dus beide hebben bewijs nodig.",
+          ],
+          simpler: [
+            "Denk aan de inbraak. Hoe kwam de inbreker door het raam, en waarom zweeg het alarm? Het raam repareren en het alarm negeren laat de volgende inbraak onopgemerkt.",
+          ],
+          ask: ["r1", "r2"],
+        },
+        {
+          id: "permanent",
+          title: "De blijvende maatregel en D7",
+          teach: [
+            "De blijvende maatregel (D5–D6) haalt de oorzaak weg of blokkeert hem. In D7 pas je de FMEA aan (de tabel van wat er mis kan gaan en hoe je dat voorkomt), het control plan (welke controles waar en hoe vaak) en de werkinstructies, en kijk je naar vergelijkbare processen.\n\nDe vraag die een zwakke 8D blootlegt: “Als we verder niks doen, wat houdt dit morgen tegen?” Is het antwoord “mensen letten beter op”, dan is de 8D niet af.",
+          ],
+          why: [
+            "Een oorzaak die op één plek is weggehaald maar in de documenten blijft, komt terug bij de volgende ploegwissel of nieuwe machine. De FMEA en het control plan aanpassen laat de fix blijven.",
+          ],
+          simpler: [
+            "Denk aan het herstel van het wandelpad na de overstroming. Alleen de weggespoelde plek herstellen laat de zwakke sloot stroomopwaarts ongemoeid. Het blijft pas goed als je alle vergelijkbare sloten versterkt en het in het onderhoudsboek noteert.",
+          ],
+          ask: ["r5"],
+        },
+        {
+          id: "practice",
+          title: "In de praktijk: snel of waar",
+          teach: [
+            "Wat je in de praktijk ziet: een D3 binnen een dag, dan weken stilte, en een D4 met “operatorfout” of “training”. Klanten willen D4 en D5 meestal binnen zo’n tien werkdagen en afsluiting binnen een paar maanden; een snel rapport wordt makkelijker geaccepteerd dan een kloppend rapport.\n\nDeskundigen discussiëren over wie de 8D schrijft: de kwaliteitsafdeling alleen schrijft snel en leert weinig; een team met de operator en de insteller (die de machine klaarzet) doet er langer over maar vindt de oorzaak.",
+          ],
+          example: {
+            kind: "faded",
+            text: "Een tier-2-leverancier (een leverancier van een toeleverancier van de autofabrikant) levert kunststof behuizingen met short shots (delen waarbij het plastic de matrijs niet helemaal heeft gevuld) aan een klant in de autotoeleveringsindustrie.\n\nD3: 100% visueel sorteren van 9.000 stuks, 140 afgekeurd. In het concept-8D staat bij D4 “operator heeft de delen niet gecontroleerd”. Bij D5: “operator opnieuw getraind, extra visuele controle toegevoegd”. De kwaliteitsmanager wil hem vandaag naar de klant sturen.",
+            ask: "Wat zou jij nu doen?",
+            reveal: "Eerst terugduwen voordat hij de deur uitgaat. “Operator heeft niet gecontroleerd” is de ontsnappingskant, en maar de helft daarvan: waarom was een visuele check de enige barrière?\n\nDe ontstaansoorzaak ontbreekt helemaal: waarom maakte de matrijs short shots? Vraag data op over doseerslag (hoeveel kunststof er per cyclus wordt ingespoten), inspuitdruk, smelttemperatuur, drogen van het granulaat (de kunststofkorrels) en dichte ontluchtingen (vents, piepkleine luchtuitgangen in de matrijs), uitgesplitst per caviteit (elke holte in de vorm van het deel in de matrijs) en in de tijd.\n\nDe blijvende maatregel moet voorkomen dat short shots ontstaan (bijvoorbeeld een procesvenster, vaste grenzen met alarmen) en ze automatisch detecteren (een druksensor in de matrijs of een gewichtscontrole), niet leunen op beter kijken. Pas daarna de PFMEA (de FMEA voor de processtappen) en het control plan aan, en check de andere matrijzen die hetzelfde materiaal draaien.",
+          },
+          why: [
+            "Een snel maar oppervlakkig rapport wordt geaccepteerd, dus het team voelt geen drang dieper te graven. De mensen het dichtst bij het proces, zoals de operator en de insteller, weten waar de oorzaak zich kan verschuilen.",
+          ],
+          simpler: [
+            "Denk aan het onderzoek naar de rommel op school. De directeur schrijft het rapport snel en netjes vanaf kantoor, maar de schoonmakers en leerlingen die erbij waren, weten waar het misging.",
+          ],
+          ask: ["r6"],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "Een tier-2-leverancier (een leverancier van een toeleverancier van de autofabrikant) levert kunststof behuizingen met short shots (delen waarbij het plastic de matrijs niet helemaal heeft gevuld) aan een klant in de autotoeleveringsindustrie.\n\nD3: 100% visueel sorteren van 9.000 stuks, 140 afgekeurd. In het concept-8D staat bij D4 “operator heeft de delen niet gecontroleerd”. Bij D5: “operator opnieuw getraind, extra visuele controle toegevoegd”. De kwaliteitsmanager wil hem vandaag naar de klant sturen.",
-        ask: "Wat zou jij nu doen?",
-        reveal: "Eerst terugduwen voordat hij de deur uitgaat. “Operator heeft niet gecontroleerd” is de ontsnappingskant, en maar de helft daarvan: waarom was een visuele check de enige barrière?\n\nDe ontstaansoorzaak ontbreekt helemaal: waarom maakte de matrijs short shots? Vraag data op over doseerslag (hoeveel kunststof er per cyclus wordt ingespoten), inspuitdruk, smelttemperatuur, drogen van het granulaat (de kunststofkorrels) en dichte ontluchtingen (vents, piepkleine luchtuitgangen in de matrijs), uitgesplitst per caviteit (elke holte in de vorm van het deel in de matrijs) en in de tijd.\n\nDe blijvende maatregel moet voorkomen dat short shots ontstaan (bijvoorbeeld een procesvenster, vaste grenzen met alarmen) en ze automatisch detecteren (een druksensor in de matrijs of een gewichtscontrole), niet leunen op beter kijken. Pas daarna de PFMEA (de FMEA voor de processtappen) en het control plan aan, en check de andere matrijzen die hetzelfde materiaal draaien.",
-      },
       said: "Wat engineers zeggen: “D3 staat, de klant is schoon. Maar we hebben nog geen D4, we hebben alleen een theorie.”",
       recall: [
         {
-          q: "Je hebt 12.000 delen met 2% fouten. Een visuele sortering vangt 85% van de foute delen. Hoeveel foute delen bereiken de klant toch?",
-          number: 36,
-          tolerance: 1,
-          unit: "delen",
-          hint: "Reken eerst uit hoeveel foute delen er op voorraad liggen, en dan welk deel daarvan de sortering mist.",
-          why: "12.000 × 2% = 240 foute delen; 15% glipt erdoor, dus 240 × 0,15 = 36.",
+          q: "Een leverancier sorteert een partij op het oog en verscheept de delen die de sortering goedkeurt. Hoeveel van de foute delen mag de leverancier verwachten dat er doorheen glippen?",
+          options: [
+            "Een klein deel, vaak 10–20%",
+            "Geen, want de hele partij is gecontroleerd",
+            "De meeste, want ogen kunnen defecten niet vinden",
+            "De helft, want sorteren op het oog is een muntworp",
+          ],
+          answer: "Een klein deel, vaak 10–20%",
+          why: "Mensen die op het oog sorteren missen een deel van de defecten, vaak 10–20% als vuistregel, dus indammen lekt.",
         },
         {
           q: "Het team wil D4, de stap van de grondoorzaak, afsluiten. Wanneer is die stap echt af?",
@@ -1814,6 +2049,48 @@ export default {
           ],
           answer: "Het mist een deel van de fouten en laat de oorzaak bestaan",
           why: "Sorteren is indammen; het proces maakt de fout nog steeds.",
+        },
+        {
+          q: "Zet deze 8D-stappen in de volgorde waarin het team ze neemt.",
+          kind: "order",
+          items: [
+            "Het probleem in cijfers beschrijven (D2)",
+            "Het indammen (D3)",
+            "De grondoorzaak vinden (D4)",
+            "De blijvende maatregel kiezen en bewijzen (D5)",
+            "Herhaling voorkomen (D7)",
+          ],
+          why: "Het probleem wordt beschreven, daarna ingedamd, dan wordt de oorzaak gevonden, de blijvende maatregel gekozen en bewezen, en ten slotte herhaling voorkomen.",
+        },
+        {
+          q: "Welke van deze horen bij D7, het voorkomen van herhaling? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "De operator die de fout maakte opnieuw trainen",
+            "De FMEA aanpassen",
+            "Het control plan aanpassen",
+            "Een visuele sortering aan de partijen toevoegen",
+            "De werkinstructies aanpassen",
+            "Vergelijkbare processen nakijken",
+          ],
+          answers: [
+            "De FMEA aanpassen",
+            "Het control plan aanpassen",
+            "De werkinstructies aanpassen",
+            "Vergelijkbare processen nakijken",
+          ],
+          why: "D7 past de FMEA, het control plan en de werkinstructies aan en kijkt vergelijkbare processen na. Hertrainen en meer sorteren halen de oorzaak niet weg.",
+        },
+        {
+          q: "Wie moet de 8D schrijven in een fabriek die de oorzaak wil vinden?",
+          options: [
+            "De kwaliteitsafdeling zonder anderen, want die is het snelst",
+            "Een team met de operator en de insteller, ook al duurt het langer",
+            "De verkoopcontactpersoon van de klant, die de klacht het best kent",
+            "De fabrieksdirecteur, want die tekent het rapport uiteindelijk",
+          ],
+          answer: "Een team met de operator en de insteller, ook al duurt het langer",
+          why: "De mensen die de machine bedienen en instellen weten waar de oorzaak kan zitten, dus een team met hen duurt langer maar vindt haar.",
         },
       ],
       situation: {
@@ -1867,28 +2144,85 @@ export default {
           why: "De A3 ontwikkelt de persoon die hem schrijft. Hem voor haar herschrijven lost dit probleem op en leert haar niets.",
         },
       ],
-      teach: [
-        "In Managing to Learn vertelt Shook het verhaal van een manager, Ken, die een jonge manager, Desi, door zijn A3 coacht. De A3 gaat een paar keer heen en weer. Ken herschrijft niets; hij stelt vragen tot Desi de gaten zelf ziet.\n\nDat is de rol van een mentor: iemand met meer ervaring die het denken van de A3-eigenaar ontwikkelt met vragen, zonder het probleem over te nemen. Bij Toyota tellen het probleem oplossen en de persoon ontwikkelen even zwaar.",
-        "Bespreek hem vak voor vak. Is de achtergrond gekoppeld aan een bedrijfsdoel? Toont de huidige situatie feiten van de vloer en een punt van ontstaan, of meningen? Is het doel een resultaat, met een getal en een datum?\n\nKomt de analyse uit bij een oorzaak die verklaart waar het probleem wel en niet optreedt, zoals in de les is/is-niet? Pakt elke tegenmaatregel een bevestigde oorzaak aan? Zegt de opvolging hoe het resultaat tegen een voorspelling gecheckt wordt?",
-        "Typische fouten. Een verkapte oplossing: een tegenmaatregel die als probleem is opgeschreven, zoals “we hebben geen camerasysteem”, waarmee de oorzaak vastligt vóór elke analyse. Een sprong van huidige situatie meteen naar tegenmaatregelen, met een lege analyse.\n\nEen doel dat een actie is (“nieuwe droger installeren”) in plaats van een resultaat. En hagelschot-tegenmaatregelen: veel veranderingen tegelijk gestart, zodat niemand kan zeggen welke werkte.",
-        "Shook benadrukt ook dat de eigenaar vaak verantwoordelijkheid heeft zonder zeggenschap: ze moet een probleem oplossen dat over afdelingen loopt die ze niet aanstuurt. De A3 is hoe ze instemming verdient: door haar feiten en logica aan elke afdeling te laten zien.\n\nHetzelfde heen en weer loopt tussen niveaus als catchball: een voorstel gaat op en neer, elk niveau voegt toe wat het weet, tot beide het eens zijn. De module Sturen op prestaties bij Projecten behandelt catchball in hoshin kanri, beleidsontplooiing op z’n Toyota’s.",
-        "Deskundigen verschillen over A3’s bij bedrijven die het formaat kopieerden: vakken ingevuld voor het dossier, beoordeeld op netheid, niet op logica. Shooks antwoord is dat de A3 niet het punt is; het denken en het gesprek zijn het punt.\n\nAls consultant ben je vaak de mentor voor de A3 van een teamleider. Laat de pen in haar hand. Twee vragen doen het meeste werk: “Hoe weet je dat dat de oorzaak is?” en “Wat verwacht je te zien als dit werkt?”",
+      parts: [
+        {
+          id: "mentor",
+          title: "De mentor en de vakken",
+          teach: [
+            "In Managing to Learn vertelt Shook het verhaal van een manager, Ken, die een jonge manager, Desi, door zijn A3 coacht. De A3 gaat een paar keer heen en weer. Ken herschrijft niets; hij stelt vragen tot Desi de gaten zelf ziet.\n\nDat is de rol van een mentor: iemand met meer ervaring die het denken van de A3-eigenaar ontwikkelt met vragen, zonder het probleem over te nemen. Bij Toyota tellen het probleem oplossen en de persoon ontwikkelen even zwaar.",
+            "Bespreek hem vak voor vak. Is de achtergrond gekoppeld aan een bedrijfsdoel? Toont de huidige situatie feiten van de vloer en een punt van ontstaan, of meningen? Is het doel een resultaat, met een getal en een datum?\n\nKomt de analyse uit bij een oorzaak die verklaart waar het probleem wel en niet optreedt (de is/is-niet-toets)? Pakt elke tegenmaatregel een bevestigde oorzaak aan? Zegt de opvolging hoe het resultaat tegen een voorspelling gecheckt wordt?",
+          ],
+          why: [
+            "Een beoordelaar die de A3 herschrijft, repareert dit blad en leert niets. Vragen laten de eigenaar het gat zelf vinden, en wat je zelf vindt, onthoud je en herhaal je.",
+            "Elk vak heeft een eigen taak, dus elk vak heeft een eigen vraag. Vak voor vak beoordelen vindt de plek waar het verhaal begint te breken, in plaats van te twisten over de hele pagina.",
+          ],
+          simpler: [
+            "Denk aan de zwemles. De badmeester kan je naar de overkant dragen, maar dan leer je niets. Staat die langs de kant en vraagt je het opnieuw te proberen, dan vind je de slag zelf.",
+            "Denk aan de checklist van de piloot voor het opstijgen. Elk punt wordt apart nagelopen: brandstof, kleppen, instrumenten. Fouten vind je bij het punt waar ze zitten, niet door in het algemeen naar het vliegtuig te kijken.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "defects",
+          title: "Typische fouten in een A3",
+          teach: [
+            "Typische fouten. Een verkapte oplossing: een tegenmaatregel die als probleem is opgeschreven, zoals “we hebben geen camerasysteem”, waarmee de oorzaak vastligt vóór elke analyse. Een sprong van huidige situatie meteen naar tegenmaatregelen, met een lege analyse.\n\nEen doel dat een actie is (“nieuwe droger installeren”) in plaats van een resultaat. En hagelschot-tegenmaatregelen: veel veranderingen tegelijk gestart, zodat niemand kan zeggen welke werkte.",
+          ],
+          why: [
+            "Een vermomde oplossing beslist de oorzaak vooraf, en een hagelschot aan veranderingen verbergt welke werkte. Beide houden de A3 ervan af te laten zien hoe oorzaak en gevolg samenhangen.",
+          ],
+          simpler: [
+            "Denk aan het innemen van allerlei middeltjes tegelijk als je ziek bent. Je knapt op, maar je leert nooit welk middel hielp, en de meeste had je misschien niet nodig.",
+          ],
+          ask: ["r1", "r2"],
+        },
+        {
+          id: "authority",
+          title: "Verantwoordelijkheid zonder gezag",
+          teach: [
+            "Shook benadrukt ook dat de eigenaar vaak verantwoordelijkheid heeft zonder zeggenschap: ze moet een probleem oplossen dat over afdelingen loopt die ze niet aanstuurt. De A3 is hoe ze instemming verdient: door haar feiten en logica aan elke afdeling te laten zien.\n\nHetzelfde heen en weer loopt tussen niveaus als catchball: een voorstel gaat op en neer, elk niveau voegt toe wat het weet, tot beide het eens zijn.",
+          ],
+          why: [
+            "Een probleem dat over afdelingen loopt, los je niet op met de bevelen van één persoon. Feiten en logica aan elke afdeling laten zien is hoe de eigenaar instemming verdient, en catchball doet hetzelfde tussen niveaus.",
+          ],
+          simpler: [
+            "Denk aan het organiseren van het schoolfeest. De organisator heeft geen gezag over de sportclub, het koor en de frietkraam, maar kan elk het plan laten zien en vragen wat ze nodig hebben. Door de rondes staat uiteindelijk iedereen erachter.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "practice",
+          title: "Praktijk: blijf van de pen af",
+          teach: [
+            "Deskundigen verschillen over A3’s bij bedrijven die het formaat kopieerden: vakken ingevuld voor het dossier, beoordeeld op netheid, niet op logica. Shooks antwoord is dat de A3 niet het punt is; het denken en het gesprek zijn het punt.\n\nAls consultant ben je vaak de mentor voor de A3 van een teamleider. Laat de pen in haar hand. Twee vragen doen het meeste werk: “Hoe weet je dat dat de oorzaak is?” en “Wat verwacht je te zien als dit werkt?”",
+          ],
+          example: {
+            kind: "faded",
+            text: "Een kunststoffabriek. Een teamleider brengt je zijn eerste A3, over splay, zilverachtige strepen op spuitgietdelen door vocht in de kunststof.\n\nProbleem: “We hebben een nieuwe droger nodig.” Huidige situatie: “Materiaal is vaak nat.” Doel: “Nieuwe droger geïnstalleerd in Q3.” Analyse: leeg. Tegenmaatregel: een droger kopen voor 40.000 euro, de operators opnieuw trainen, van materiaalleverancier wisselen, een vochtcontrole bij de ingang toevoegen. Hij wil morgen je steun voor de investeringsaanvraag.",
+            ask: "Hoe bespreek je hem?",
+            reveal: "Begin bij wat goed is: een echt probleem, op één pagina, en hij kwam vóór het overleg naar je toe. Vraag dan, vak voor vak.\n\nHet probleem noemt een oplossing: wat zien we eigenlijk? Splay op hoeveel delen, welke machines, sinds wanneer? “Vaak nat”: hoe gemeten, hoe nat, tegen welke grens? Het doel is een actie: welk resultaat, wanneer, bijvoorbeeld splay onder 0,5%?\n\nDe analyse ontbreekt, dus vraag hem te gaan kijken: haalt de huidige droger zijn temperatuur en dauwpunt (hoe droog zijn lucht is)? Wordt het materiaal lang genoeg gedroogd bij hoge output? Vier tegenmaatregelen tegelijk verbergen welke werkte.\n\nAdviseer de investeringsaanvraag twee weken uit te stellen, de feiten te verzamelen en terug te komen. Schrijf geen enkel vak voor hem.",
+          },
+          why: [
+            "Een nette A3 kan dun denkwerk verbergen, en een nette beoordeling ook. De pen in de hand van de eigenaar laten en twee vragen stellen houdt het leren bij de persoon die moet handelen.",
+          ],
+          simpler: [
+            "Denk aan de klimmuur. Wie op de grond het touw vasthoudt, vraagt welke greep je nu pakt, maar klimt nooit voor je.",
+          ],
+          ask: ["r4", "r5"],
+        },
       ],
-      example: {
-        kind: "faded",
-        text: "Een kunststoffabriek. Een teamleider brengt je zijn eerste A3, over splay, zilverachtige strepen op spuitgietdelen door vocht in de kunststof.\n\nProbleem: “We hebben een nieuwe droger nodig.” Huidige situatie: “Materiaal is vaak nat.” Doel: “Nieuwe droger geïnstalleerd in Q3.” Analyse: leeg. Tegenmaatregel: een droger kopen voor 40.000 euro, de operators opnieuw trainen, van materiaalleverancier wisselen, een vochtcontrole bij de ingang toevoegen. Hij wil morgen je steun voor de investeringsaanvraag.",
-        ask: "Hoe bespreek je hem?",
-        reveal: "Begin bij wat goed is: een echt probleem, op één pagina, en hij kwam vóór het overleg naar je toe. Vraag dan, vak voor vak.\n\nHet probleem noemt een oplossing: wat zien we eigenlijk? Splay op hoeveel delen, welke machines, sinds wanneer? “Vaak nat”: hoe gemeten, hoe nat, tegen welke grens? Het doel is een actie: welk resultaat, wanneer, bijvoorbeeld splay onder 0,5%?\n\nDe analyse ontbreekt, dus vraag hem te gaan kijken: haalt de huidige droger zijn temperatuur en dauwpunt (hoe droog zijn lucht is)? Wordt het materiaal lang genoeg gedroogd bij hoge output? Vier tegenmaatregelen tegelijk verbergen welke werkte.\n\nAdviseer de investeringsaanvraag twee weken uit te stellen, de feiten te verzamelen en terug te komen. Schrijf geen enkel vak voor hem.",
-      },
       said: "Wat engineers zeggen: “Ik heb zijn A3 drie keer teruggestuurd. De vierde versie was beter dan alles wat ik zelf had kunnen schrijven.”",
       recall: [
         {
-          q: "Een A3-doel was aanvoerfouten van 14 naar 4 per dienst te brengen. Bij de opvolging na vier weken heeft de pers 8 aanvoerfouten per dienst. Welk deel van de geplande daling is gehaald, in procenten?",
-          number: 60,
-          tolerance: 1,
-          unit: "%",
-          hint: "Eerst de geplande daling: begin min doel. Vergelijk die met de daling tot nu toe.",
-          why: "Gepland: 14 − 4 = 10 stops. Gehaald: 14 − 8 = 6 stops. 6 / 10 = 60%.",
+          q: "Een beoordelaar loopt een A3 vak voor vak door. Welke vraag hoort bij het vak huidige situatie?",
+          options: [
+            "Is het doel een resultaat, met een getal en een datum, geen actie?",
+            "Pakt de tegenmaatregel een bevestigde oorzaak uit de analyse aan?",
+            "Toont het feiten van de vloer en een punt van ontstaan, geen meningen?",
+            "Is de achtergrond gekoppeld aan een bedrijfsdoel van de fabriek?",
+          ],
+          answer: "Toont het feiten van de vloer en een punt van ontstaan, geen meningen?",
+          why: "De huidige situatie toont hoe het proces nu werkt, met feiten van de vloer en het punt van ontstaan in plaats van meningen. De andere vragen horen bij andere vakken.",
         },
         {
           q: "De probleemstelling van een A3 luidt: “We hebben een nieuwe droger nodig.” Wat is daar mis mee?",
@@ -1922,6 +2256,36 @@ export default {
           ],
           answer: "Catchball: een voorstel tussen niveaus heen en weer spelen tot beide het eens zijn",
           why: "Elk niveau voegt toe wat het weet; de afspraak die eruit komt, houdt stand.",
+        },
+        {
+          q: "Welke van deze zijn goede beoordelingsvragen voor een A3-eigenaar? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Kun je dit vak herschrijven zodat het beter leest?",
+            "Hoe weet je dat dit de oorzaak is?",
+            "Zal ik de analyse voor je opstellen?",
+            "Wat verwacht je te zien als dit werkt?",
+            "Waar komt het probleem voor, en waar niet?",
+          ],
+          answers: [
+            "Hoe weet je dat dit de oorzaak is?",
+            "Wat verwacht je te zien als dit werkt?",
+            "Waar komt het probleem voor, en waar niet?",
+          ],
+          why: "Een goede beoordelingsvraag stuurt de eigenaar terug naar de feiten en de voorspelling. Aanbieden om een vak te herschrijven of op te stellen haalt de pen uit de hand van de eigenaar.",
+        },
+        {
+          q: "Koppel elke opmerking over A3’s aan het idee erachter.",
+          kind: "match",
+          pairs: [
+            [
+              "De eigenaar moet een probleem oplossen dat over afdelingen loopt die niet onder de eigenaar vallen",
+              "Verantwoordelijkheid zonder zeggenschap",
+            ],
+            ["Een A3 die netjes is ingevuld voor het dossier", "Beoordeeld op netheid, niet op logica"],
+            ["Wat volgens Shook meer telt dan het format", "Het denken en het gesprek"],
+          ],
+          why: "Elke opmerking noemt een idee uit de les: zeggenschap, beoordeling van vorm en het echte doel van een A3.",
         },
       ],
       situation: {

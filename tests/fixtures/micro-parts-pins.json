@@ -3802,6 +3802,30 @@
       "interaction",
       "goodpractice",
       "practice"
+    ],
+    "eng.improve.pdca": [
+      "cycle",
+      "trial",
+      "act",
+      "practice"
+    ],
+    "eng.improve.a3": [
+      "sheet",
+      "right",
+      "owner",
+      "practice"
+    ],
+    "eng.improve.8d": [
+      "steps",
+      "rootcause",
+      "permanent",
+      "practice"
+    ],
+    "eng.improve.a3review": [
+      "mentor",
+      "defects",
+      "authority",
+      "practice"
     ]
   }
 }
