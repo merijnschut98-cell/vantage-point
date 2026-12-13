@@ -406,7 +406,7 @@ export default {
       id: "b36",
       topic: "control",
       level: 2,
-      source: { lesson: "eng.lines.safety", quote: "De risicobeoordeling bepaalt het vereiste niveau met drie vragen: hoe ernstig is het letsel, hoe vaak loopt iemand het risico, en kan hij nog wegkomen?" },
+      source: { lesson: "eng.lines.safety", quote: "De risicobeoordeling bepaalt het vereiste niveau met drie vragen: hoe ernstig is het letsel, hoe vaak loopt iemand het risico, en kan diegene nog wegkomen?" },
       kind: "mc",
       q: "Twee robotcellen zijn gelijk, behalve dat operators de deur van cel P twee keer per dag openen en de deur van cel Q dertig keer per uur. Wat betekent dat voor het vereiste performance level van de deurveiligheidsfunctie?",
       options: ["Q kan een hoger niveau nodig hebben, want blootstelling telt mee in de risicobeoordeling en is daar veel groter","Beide hebben hetzelfde niveau nodig, want dat wordt bepaald door de ernst van het letsel","Geen van beide heeft een niveau nodig: performance levels gelden voor noodstoppen, niet voor deuren","P heeft het hogere niveau nodig, want een onverwachte opening is gevaarlijker voor de operator als hij zelden voorkomt"],

@@ -542,7 +542,7 @@ export default {
       id: "b48",
       topic: "business",
       level: 4,
-      source: { lesson: "eng.lines.risk", quote: "It discounts each year’s cash to today at the discount rate, the return the company requires (often between 6 and 12%), and subtracts the investment." },
+      source: { lesson: "eng.lines.risk", quote: "It discounts each year’s cash to today at the discount rate, the return the company requires (often somewhere around 6 to 12%, set by finance), and subtracts the investment." },
       kind: "mc",
       q: "A company raises its required return, the discount rate, from 8% to 12%. The cash flows of an automation case stay the same. What happens?",
       options: ["The NPV rises, because the company now demands a higher return","No change, because the discount rate is relevant for projects that are financed with a loan, not for this one, not for this one, not for this one, not for this one, not for this one","The payback time gets longer, because later savings are worth less","The NPV falls, later savings lose the most value, and the simple payback time does not change"],

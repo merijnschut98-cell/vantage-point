@@ -10,7 +10,7 @@ const PICTURES = {
     kind: 'flow',
     steps: [
       { label: L('WIP = throughput × lead time', 'onderhanden werk = output × doorlooptijd') },
-      { label: L('40 / 112 = 0.36 hour', '40 / 112 = 0,36 uur') },
+      { label: L('about 21 minutes in the line', 'zo’n 21 minuten in de lijn') },
       { label: L('close to the planned 20 minutes', 'dicht bij de geplande 20 minuten') },
     ],
   },
@@ -125,7 +125,7 @@ const PICTURES = {
     steps: [
       { label: L('how severe is the injury', 'hoe ernstig is het letsel') },
       { label: L('how often is someone exposed', 'hoe vaak loopt iemand het risico') },
-      { label: L('can they get out of the way', 'kan hij nog wegkomen') },
+      { label: L('can they get out of the way', 'kan diegene nog wegkomen') },
       { label: L('performance level', 'performance level') },
     ],
   },
