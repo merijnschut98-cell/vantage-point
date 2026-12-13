@@ -3517,6 +3517,114 @@
       "andon",
       "a3",
       "debate"
+    ],
+    "pm.itproject.requirements": [
+      "what",
+      "process",
+      "testable",
+      "needs",
+      "pitfalls"
+    ],
+    "pm.itproject.mvp": [
+      "buckets",
+      "wont",
+      "term",
+      "whole"
+    ],
+    "pm.itproject.fitgap": [
+      "gap",
+      "custom",
+      "standard",
+      "legit",
+      "lean"
+    ],
+    "pm.itproject.scopegov": [
+      "triangle",
+      "reserve",
+      "matrix",
+      "inflation",
+      "legal"
+    ],
+    "pm.itproject.saas": [
+      "ways",
+      "parties",
+      "money",
+      "plant",
+      "who"
+    ],
+    "pm.itproject.selection": [
+      "steps",
+      "matrix",
+      "demo",
+      "reference",
+      "pitfalls"
+    ],
+    "pm.itproject.tco": [
+      "tco",
+      "hours",
+      "curves",
+      "estimates",
+      "experts"
+    ],
+    "pm.itproject.contract": [
+      "types",
+      "milestones",
+      "exit",
+      "gdpr",
+      "watch"
+    ],
+    "pm.itproject.rollout": [
+      "phases",
+      "golive",
+      "bang",
+      "mes",
+      "timing"
+    ],
+    "pm.itproject.migration": [
+      "data",
+      "cleanse",
+      "etl",
+      "sign",
+      "late"
+    ],
+    "pm.itproject.cutover": [
+      "plan",
+      "gono",
+      "ponr",
+      "clock"
+    ],
+    "pm.itproject.hypercare": [
+      "team",
+      "rhythm",
+      "exit",
+      "pitfalls"
+    ],
+    "pm.itproject.uat": [
+      "levels",
+      "keyusers",
+      "scripts",
+      "signoff",
+      "pitfalls"
+    ],
+    "pm.itproject.defects": [
+      "record",
+      "triage",
+      "retest",
+      "exit"
+    ],
+    "pm.itproject.roles": [
+      "role",
+      "auth",
+      "trainer",
+      "env",
+      "pitfalls"
+    ],
+    "pm.itproject.change": [
+      "usage",
+      "shadow",
+      "workaround",
+      "phaseout",
+      "experts"
     ]
   }
 }
