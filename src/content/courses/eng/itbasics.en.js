@@ -48,7 +48,7 @@ export default {
             "A device only knows the addresses in its own subnet. For everything else it hands the traffic to the router, its default gateway, which knows the way to other subnets."
           ],
           "simpler": [
-            "Think of a roundabout between villages. If you stay in your own village you never need it. To get to another village you go through the roundabout, which knows the way to every village."
+            "Think of a school with a caretaker. Pupils in the same classroom simply talk to each other. A message for another building goes through the caretaker, who knows the way."
           ],
           "ask": [
             "r2"
@@ -790,9 +790,9 @@ export default {
             "The network cable is nearly full, so a faster one is needed",
             "The network cable is just big enough: no more tags will fit",
             "The traffic is too small to matter, so bandwidth need not be looked at",
-            "The tag data fills only a small part of the cable; camera images are the real heavy load"
+            "The tag data fills a small part of the cable; camera images are heavier"
           ],
-          "answer": "The tag data fills only a small part of the cable; camera images are the real heavy load",
+          "answer": "The tag data fills a small part of the cable; camera images are heavier",
           "why": "About 0.5 Mbit/s is a fraction of 1,000 Mbit/s. Machine data is small; camera images for quality inspection can fill a connection."
         },
         {
@@ -1196,7 +1196,7 @@ export default {
             "Every message to the cloud travels a long way and waits for an answer. That travel time is latency and does not go away with a faster computer, only by doing the fast work close to the machine."
           ],
           "simpler": [
-            "Think of an echo in a mountain valley. You shout and the echo only comes back after a moment. If you need a quick reaction you do not wait for it and sort it out where you stand."
+            "Think of a conversation with an astronaut in a space station. Every answer comes with a noticeable delay. For a relaxed chat that does not matter, but what must happen straight away you arrange with help that is close by."
           ],
           "ask": [
             "r2"
@@ -1355,15 +1355,15 @@ export default {
       "title": "Backups, RPO and RTO",
       "pre": [
         {
-          "q": "The backup of the MES (the production system) runs every night at 02:00. At 15:00 the server crashes and the disk can’t be saved. How many hours of production data have you lost?",
+          "q": "The backup of the MES (the production system) runs every night at 02:00. At 15:00 the server crashes and the disk can’t be saved. What have you lost?",
           "options": [
-            "Nothing, a backup exists",
-            "About 2 hours",
-            "About 13 hours",
-            "About 24 hours"
+            "Nothing, because a backup of the MES exists",
+            "The last minutes before the crash itself",
+            "Everything entered since the backup at 02:00",
+            "A whole week of production data from the MES"
           ],
-          "answer": "About 13 hours",
-          "why": "Everything after the last backup at 02:00 is gone: from 02:00 to 15:00 is 13 hours."
+          "answer": "Everything entered since the backup at 02:00",
+          "why": "Everything after the last backup at 02:00 is gone, including what was entered later that day."
         }
       ],
       "parts": [
@@ -1425,7 +1425,7 @@ export default {
             "Each copy can vanish for a different reason: a broken disk, fire or ransomware. Different storage, a different place and a copy that cannot be changed let at least one copy survive."
           ],
           "simpler": [
-            "Think of family photos you keep on your phone, on a disk and with a relative. If the phone breaks or your home catches fire, a copy still exists."
+            "Think of family photos you keep on paper in a folder, on a disk and with a relative. If the disk breaks or your home catches fire, a copy still exists."
           ],
           "ask": [
             "r2",
@@ -1588,15 +1588,15 @@ export default {
       "title": "Availability and what an outage costs",
       "pre": [
         {
-          "q": "A cloud provider promises 99.9% availability per year. How many hours of outage per year still fall within that?",
+          "q": "A cloud provider promises 99.9% availability per year. What does that promise mean?",
           "options": [
-            "Under 1 hour",
-            "Almost 9 hours",
-            "About 36 hours",
-            "About 88 hours"
+            "The system runs without a single interruption per year",
+            "A small part of the time the system is allowed to be down",
+            "The system is down once a year for maintenance",
+            "The system is available on 99.9% of the days of the year"
           ],
-          "answer": "Almost 9 hours",
-          "why": "A year has 8,760 hours; 0.1% of that is 8.76 hours."
+          "answer": "A small part of the time the system is allowed to be down",
+          "why": "Availability is the share of time a system works. 99.9% therefore leaves a small share in which the system may be down."
         }
       ],
       "parts": [
@@ -1818,7 +1818,7 @@ export default {
             "The database checks when you fill in a value whether it fits the type of the column. That keeps rubbish out of the data and lets you calculate with it reliably later."
           ],
           "simpler": [
-            "Think of a filing cabinet with fixed drawers. Everything you keep gets a place of its own, and a clerk can quickly find something again. A database is such a cabinet for a program.",
+            "Think of a car park with numbered bays. Every car has a bay of its own, and with the number you quickly find a car again. A database is such a car park for a program.",
             "Think of a sticker album with a slot for each sticker. Only the right sticker fits that slot, anything else does not fit. A column works like that: only data of the right kind fits in."
           ],
           "ask": [
@@ -2097,7 +2097,7 @@ export default {
             "A heavy query asks a lot of work from the database the line also runs on. A copy takes over that work, so production notices nothing."
           ],
           "simpler": [
-            "Think of a copy of the building plan that hangs in the site hut. Everyone may look at it and draw on it, while the original stays safe in the office. Work on the building site simply carries on."
+            "Think of a busy restaurant. Guests who want to know about the dishes read the menu instead of questioning the cook during service. The kitchen simply keeps working."
           ],
           "example": {
             "kind": "worked",
@@ -2276,7 +2276,7 @@ export default {
             "Whoever starts the day at a different time puts different hours in the same day. So part of a shift can belong to one day in one report and to another day in the other."
           ],
           "simpler": [
-            "Think of a video call with family abroad. For you it is morning, for them still night. If you do not agree which clock counts, you are each ready at different moments."
+            "Think of a web shop that promises: ordered before midnight, delivered tomorrow. Midnight on which clock? Without an agreement on the clock you are sometimes in time and sometimes just too late."
           ],
           "ask": [
             "r1"
@@ -2311,8 +2311,8 @@ export default {
             "Differences are not always wrong, as long as the name makes clear what is measured. When numbers clash you have to compare four things side by side."
           ],
           "simpler": [
-            "Think of the rulebook of a league. Every match uses the same rules, so the table is the same everywhere. If every team used rules of its own, the table would mean nothing.",
-            "Think of step counters on a watch and on a phone. They do not count exactly the same and start at a different moment. Only when you know what each counter does can you compare the numbers."
+            "Think of the traffic rules. Everyone follows the same rules, so at every junction it is clear who has priority. If each driver followed rules of their own, it would clash all the time.",
+            "Think of step counters from different brands. They do not count exactly the same and start at a different moment. Only when you know what each counter does can you compare the numbers."
           ],
           "example": {
             "kind": "faded",
@@ -2340,16 +2340,15 @@ export default {
           "why": "Extract, transform, load: fetch, convert, load, often once a night."
         },
         {
-          "q": "A system stores time in UTC. It is summer in the Netherlands. A stop began at 05:30 UTC. What time was that on the plant clock?",
+          "q": "The MES counts the day from 06:00 to 06:00 local time, the data warehouse report from 00:00 to 00:00 UTC. What does that mean for the night shift?",
           "options": [
-            "06:30",
-            "05:30",
-            "03:30",
-            "07:30"
+            "The figures are the same, because a day stays a day wherever you start it",
+            "The data warehouse uses a different unit than the MES for the minutes",
+            "The MES leaves the night shift out of the count because it runs past midnight",
+            "Part of the night shift falls on a different day in the two reports"
           ],
-          "answer": "07:30",
-          "hint": "Is Dutch time ahead of UTC or behind it, and by how much in summer?",
-          "why": "In summer Dutch time runs two hours ahead of UTC: 05:30 UTC is 07:30 on the plant clock, so in the early shift if it starts at 06:00."
+          "answer": "Part of the night shift falls on a different day in the two reports",
+          "why": "The day starts at a different moment in each report. So part of the night shift belongs to one day in one report and to another day in the other report."
         },
         {
           "q": "The MES screen and a data-warehouse report differ in the afternoon. The data warehouse refreshes at 03:00. What is a logical explanation?",
@@ -2543,7 +2542,7 @@ export default {
             "Cleaning in the report repairs only that report. At the source you improve the data once, and every report afterwards uses the better version."
           ],
           "simpler": [
-            "Think of purifying water at the source or fitting a filter on every tap. Purify at the source and the water is good everywhere. With filters on the taps you have to fit every new tap again."
+            "Think of a scale that shows too much. Adjust the scale itself and every weighing afterwards is right. Write a correction next to each weight and you have to do it again for every new weighing."
           ],
           "example": {
             "kind": "faded",
@@ -2559,16 +2558,15 @@ export default {
       "said": "What the data analyst says: “Your number is exactly three times too high. That’s fan-out: you tied stops and operators together through the order.”",
       "recall": [
         {
-          "q": "An order has 2 operators and 5 stops. You join operators and stops to the order through the order number and add up the downtime minutes. What do you expect of that total?",
+          "q": "After joining stops and operators to an order, the total of downtime minutes is much higher than in the MES. The join gave no error message. What do you check first?",
           "options": [
-            "Twice too high: each stop counts once for every operator",
-            "It is right, because each stop appears in it once",
-            "Too low, because stops without an operator drop out",
-            "Five times too high: once per stop"
+            "Compare the number of rows before and after the join",
+            "Whether the database still has enough storage space on the server",
+            "Whether the report is set to the right time zone",
+            "Whether the operators still have an active account in the MES"
           ],
-          "answer": "Twice too high: each stop counts once for every operator",
-          "hint": "How often does each stop appear after the join?",
-          "why": "Each stop is combined with each operator, so with 2 operators every stop counts twice. The total is twice as high."
+          "answer": "Compare the number of rows before and after the join",
+          "why": "A join that repeats rows gives no error message. You see it in the row count: it is higher after the join than before."
         },
         {
           "q": "In some rows the column with downtime minutes holds NULL. How do you read that, before you calculate an average?",
@@ -2777,11 +2775,11 @@ export default {
             "A complaint that the system is slow does not yet say which layer is the cause. Only measuring where the time goes shows where to look for the solution."
           ],
           "simpler": [
-            "Think of a parcel that arrives late. It may sit at the pick-up point, get stuck at the sorting centre or stay behind with the courier. Only when you check the tracking do you know where the delay is."
+            "Think of a slow queue at a supermarket checkout. It may be the scanner, the cashier or the card terminal. Only when you measure where the time goes do you know what to fix."
           ],
           "example": {
             "kind": "worked",
-            "text": "An operator scans a material slip on the terminal. What happens?\n\nStep 1, presentation layer: the browser on the terminal sends the scanned code to the MES server. Step 2, application layer: the server checks the rule “does this material fit the order on this line?” Step 3, database layer: the server looks up order and material in the database and records the scan. Step 4: the answer “OK, order started” goes back to the screen.\n\nIf it takes 8 seconds instead of 1, any of those steps can be the cause. Measuring which one is work for IT."
+            "text": "An operator scans a material slip on the terminal. What happens?\n\nStep 1, presentation layer: the browser on the terminal sends the scanned code to the MES server. Step 2, application layer: the server checks the rule “does this material fit the order on this line?” Step 3, database layer: the server looks up order and material in the database and records the scan. Step 4: the answer “OK, order started” goes back to the screen.\n\nIf it takes 8 seconds instead of 1, any of those steps can be the cause."
           },
           "ask": [
             "r5"
@@ -2813,7 +2811,7 @@ export default {
           "why": "The application layer holds the business rules. The screen shows, the database stores."
         },
         {
-          "q": "A plant has two MES servers. Server A serves lines 1 to 3, with 8 terminals per line; server B serves lines 4 and 5, with 6 terminals per line. Server A fails; every terminal is still switched on. How many terminals can no longer report?",
+          "q": "A plant has two MES servers. Server A serves three lines, with 8 terminals per line; server B serves two lines, with 6 terminals per line. Server A fails; every terminal is still switched on. How many terminals can no longer report?",
           "number": 24,
           "tolerance": 0.1,
           "unit": "terminals",
@@ -2852,11 +2850,11 @@ export default {
           "q": "Operators complain that the system is slow all day. What do you ask IT first?",
           "options": [
             "Whether the operators can get a newer terminal with a faster processor",
-            "Whether it is slow in the screen, on the application server or in the database, and whether there are measurements of that",
+            "Whether it is slow in the screen, on the application server or in the database",
             "Whether the server can be replaced by a pricier one with more memory",
             "Whether the operators can change their password and log in again"
           ],
-          "answer": "Whether it is slow in the screen, on the application server or in the database, and whether there are measurements of that",
+          "answer": "Whether it is slow in the screen, on the application server or in the database",
           "why": "“Slow” does not say in which layer the problem sits. First measure where the time goes: in the screen, on the application server or in the database."
         }
       ],
@@ -2983,7 +2981,7 @@ export default {
             "The first digit of a status code says on which side it went wrong. With 4xx the request was wrong, with 5xx the receiver could not carry it out, so you know at once who has to look."
           ],
           "simpler": [
-            "Think of a traffic light. Green says you can go, red that you must stop, and the colour tells you straight away what is going on. A code too shows what is the matter immediately."
+            "Think of a cash machine. Type a wrong PIN and the mistake is yours. If the screen says ‘out of order’, it is the bank’s problem. A message like that tells you straight away whose problem it is."
           ],
           "ask": [
             "r1",
@@ -3000,7 +2998,7 @@ export default {
             "The ERP knows what was planned, the MES what really happened. Both directions are needed for stock and cost price to be right. Middleware translates, so not every pair of systems needs a connection of its own."
           ],
           "simpler": [
-            "Think of an interpreter at a meeting with guests from different countries. Everybody talks to the interpreter instead of to each guest separately. When a guest joins, only a new link is needed."
+            "Think of an interpreter at a meeting with guests from different countries. Everybody talks to the interpreter instead of to each guest separately. When a guest joins, they simply talk to the interpreter too."
           ],
           "ask": [
             "r2"
@@ -3182,7 +3180,7 @@ export default {
             "With a synchronous interface the sender depends on the pace of the receiver. A queue decouples the two: the sender drops off the message and carries on."
           ],
           "simpler": [
-            "Think of a phone call and a voicemail. With a call the other person has to pick up, or you stand waiting. With voicemail you leave your message and carry on, and the other person listens later."
+            "Think of a doorbell and a letterbox. With a doorbell the other person has to open the door, or you stand waiting. In a letterbox you leave your message and walk on, and the other person reads it later."
           ],
           "ask": [
             "r0"
@@ -3198,7 +3196,7 @@ export default {
             "If the answer is lost, the sender does not know whether the message arrived, so it sends again. Only a receiver that ignores a known number prevents the repeat from counting twice."
           ],
           "simpler": [
-            "Think of the on button of a lamp. Press it again and the lamp stays on, nothing extra happens. A message that arrives again should work the same way."
+            "Think of a lamp with a separate on button. Press on again and the lamp stays on, nothing extra happens. A message that arrives again should work the same way."
           ],
           "ask": [
             "r1"
@@ -3214,7 +3212,7 @@ export default {
             "A message in the error queue is a report that did not reach the receiver. Without someone looking into it, the queue grows and the gap with reality gets ever larger."
           ],
           "simpler": [
-            "Think of a lost property office. What nobody could deliver is kept there waiting for a person to sort it out. If nobody looks, it piles up and everything gets lost."
+            "Think of a lost property office. What nobody could deliver is kept there waiting for a person to sort it out. If nobody checks what is there, everything stays and nobody gets back what was lost."
           ],
           "ask": [
             "r3"
@@ -3289,10 +3287,10 @@ export default {
           "options": [
             "The ERP refuses the report with an error message",
             "Too few pieces are in stock in the ERP",
-            "Far too many pieces are in stock in the ERP, with no error message",
+            "Far too many pieces in the ERP, with no error message",
             "The ERP corrects the unit by itself and nothing goes wrong"
           ],
-          "answer": "Far too many pieces are in stock in the ERP, with no error message",
+          "answer": "Far too many pieces in the ERP, with no error message",
           "why": "A mapping error gives no error message, only wrong numbers. Booking boxes as pieces gives far too many pieces in stock."
         },
         {
@@ -3465,7 +3463,7 @@ export default {
             "After the end date the supplier no longer provides security updates, so new weak spots stay open. Paid updates or shielding bridge that period until the machine is replaced."
           ],
           "simpler": [
-            "Think of an old smartphone that gets no more updates. It still works, but new leaks are no longer fixed. If you keep using it, you keep it away from anything sensitive."
+            "Think of an old lock on your front door that the maker no longer improves. The lock still works, but new ways of breaking it open are no longer fixed. If you keep using it, you add an extra bolt."
           ],
           "ask": [
             "r2"
@@ -3532,12 +3530,12 @@ export default {
         {
           "q": "An MES update starts on Saturday, the lines restart on Monday at 06:00. Restoring and checking the old version takes hours. How do you determine the last moment to decide on a rollback?",
           "options": [
-            "Count back from Monday 06:00, minus the time that restoring and checking take",
+            "Count back from Monday 06:00, minus the time for restoring and checking",
             "Count from the start of the update and decide after half the time",
             "Decide as soon as the first complaint from an operator comes in",
             "Wait until Monday 06:00 and then see whether the lines can start"
           ],
-          "answer": "Count back from Monday 06:00, minus the time that restoring and checking take",
+          "answer": "Count back from Monday 06:00, minus the time for restoring and checking",
           "hint": "Count back from the moment everything has to run again.",
           "why": "A rollback must be done before the lines start. So you count back from Monday 06:00, minus the time that restoring and checking take."
         },

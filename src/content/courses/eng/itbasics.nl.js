@@ -48,7 +48,7 @@ export default {
             "Een apparaat kent alleen de adressen in het eigen subnet. Voor al het andere geeft het verkeer af aan de router, de standaardgateway, die de weg naar andere subnetten weet."
           ],
           "simpler": [
-            "Denk aan een rotonde tussen dorpen. Blijf je in het eigen dorp, dan heb je de rotonde niet nodig. Wil je naar een ander dorp, dan ga je via de rotonde, die de weg naar elk dorp kent."
+            "Denk aan een school met een conciërge. Leerlingen in hetzelfde lokaal praten gewoon met elkaar. Moet een bericht naar een ander gebouw, dan geeft de conciërge het door, want die kent de weg."
           ],
           "ask": [
             "r2"
@@ -525,7 +525,7 @@ export default {
             "Elke verbinding die buiten de firewall om loopt, maakt de rest van het ontwerp onbruikbaar. Een modem van een leverancier is zo’n verbinding, omdat niemand die ziet of controleert."
           ],
           "simpler": [
-            "Denk aan een zwembad met een stevig hek, maar met een gat in het gaas bij de struiken. Het hek geeft schijnveiligheid, want kinderen vinden dat gat zo."
+            "Denk aan een zwembad met een stevig hek, maar met een gat in het gaas bij de struiken. Het hek lijkt veilig, maar kinderen vinden dat gat zo."
           ],
           "example": {
             "kind": "faded",
@@ -790,9 +790,9 @@ export default {
             "De netwerkkabel zit bijna vol, dus er is een snellere nodig",
             "De netwerkkabel is net groot genoeg: meer tags passen er niet bij",
             "Het verkeer is te klein om iets te betekenen, dus bandbreedte hoeft niet bekeken te worden",
-            "De tagdata vult maar een klein deel van de kabel; camerabeelden zijn de echte zware belasting"
+            "De tagdata vult een klein deel van de kabel; camerabeelden zijn zwaarder"
           ],
-          "answer": "De tagdata vult maar een klein deel van de kabel; camerabeelden zijn de echte zware belasting",
+          "answer": "De tagdata vult een klein deel van de kabel; camerabeelden zijn zwaarder",
           "why": "Zo’n 0,5 Mbit/s is een fractie van 1.000 Mbit/s. Machinedata is klein; camerabeelden voor kwaliteitscontrole kunnen een verbinding wel vullen."
         },
         {
@@ -1196,7 +1196,7 @@ export default {
             "Elk bericht naar de cloud reist een grote afstand en wacht op antwoord. Die reistijd heet latentie en verdwijnt niet met een snellere computer, alleen door het snelle werk dicht bij de machine te doen."
           ],
           "simpler": [
-            "Denk aan een echo in een bergdal. Roep je, dan komt de echo pas na een moment terug. Heb je maar een korte reactie nodig, dan wacht je daar niet op en los je het zelf op waar je staat."
+            "Denk aan een gesprek met een astronaut in een ruimtestation. Elk antwoord komt met een merkbare vertraging. Voor een rustig gesprek maakt dat niet uit, maar wat meteen moet, regel je met hulp die dichtbij is."
           ],
           "ask": [
             "r2"
@@ -1355,15 +1355,15 @@ export default {
       "title": "Back-ups, RPO en RTO",
       "pre": [
         {
-          "q": "De back-up van het MES (het productiesysteem) draait elke nacht om 02:00. Om 15:00 crasht de server en de schijf is niet te redden. Hoeveel uur aan productiedata ben je kwijt?",
+          "q": "De back-up van het MES (het productiesysteem) draait elke nacht om 02:00. Om 15:00 crasht de server en de schijf is niet te redden. Wat ben je kwijt?",
           "options": [
-            "Niets, er is toch een back-up",
-            "Ongeveer 2 uur",
-            "Ongeveer 13 uur",
-            "Ongeveer 24 uur"
+            "Niets, want er bestaat toch een back-up van het MES",
+            "De laatste minuten vóór de crash zelf",
+            "Alles wat sinds de back-up van 02:00 is ingevoerd",
+            "Een hele week aan productiedata van het MES"
           ],
-          "answer": "Ongeveer 13 uur",
-          "why": "Alles na de laatste back-up van 02:00 is weg: van 02:00 tot 15:00 is 13 uur."
+          "answer": "Alles wat sinds de back-up van 02:00 is ingevoerd",
+          "why": "Alles na de laatste back-up van 02:00 is weg, ook wat daarna die dag is ingevoerd."
         }
       ],
       "parts": [
@@ -1425,7 +1425,7 @@ export default {
             "Elke kopie kan om een andere reden verdwijnen: een kapotte schijf, brand of ransomware. Andere opslag, een andere plek en een kopie die niet te wijzigen is, laten minstens een kopie overleven."
           ],
           "simpler": [
-            "Denk aan familiefoto’s die je op je telefoon, op een schijf en bij een familielid bewaart. Gaat het toestel stuk of is er brand in je woning, dan bestaat er nog altijd een kopie."
+            "Denk aan familiefoto’s die je op papier in een map, op een schijf en bij een familielid bewaart. Gaat de schijf stuk of brandt je woning af, dan bestaat er nog altijd een kopie."
           ],
           "ask": [
             "r2",
@@ -1588,15 +1588,15 @@ export default {
       "title": "Beschikbaarheid en wat uitval kost",
       "pre": [
         {
-          "q": "Een cloudaanbieder belooft 99,9% beschikbaarheid per jaar. Hoeveel uur uitval per jaar valt daar nog binnen?",
+          "q": "Een cloudaanbieder belooft 99,9% beschikbaarheid per jaar. Wat betekent die belofte?",
           "options": [
-            "Minder dan 1 uur",
-            "Bijna 9 uur",
-            "Ongeveer 36 uur",
-            "Ongeveer 88 uur"
+            "Het systeem werkt zonder één onderbreking per jaar",
+            "Een klein deel van de tijd mag het systeem uitvallen",
+            "Het systeem valt één keer per jaar uit voor onderhoud",
+            "Het systeem is op 99,9% van de dagen van het jaar beschikbaar"
           ],
-          "answer": "Bijna 9 uur",
-          "why": "Een jaar heeft 8.760 uur; 0,1% daarvan is 8,76 uur."
+          "answer": "Een klein deel van de tijd mag het systeem uitvallen",
+          "why": "Beschikbaarheid is het deel van de tijd dat een systeem werkt. 99,9% laat dus een klein deel over waarin het systeem mag uitvallen."
         }
       ],
       "parts": [
@@ -1702,7 +1702,7 @@ export default {
           "why": "Zo raak je bij een korte storing geen data kwijt. Overschakelen naar een reservesysteem heet failover."
         },
         {
-          "q": "Een leverancier haalt zijn SLA niet en de lijnen stonden 8 uur stil. Wat krijg je meestal vergoed?",
+          "q": "Een leverancier haalt de SLA niet en de lijnen stonden 8 uur stil. Wat krijg je meestal vergoed?",
           "options": [
             "Een korting op de maandprijs van de dienst",
             "De productieschade van de acht uur stilstand",
@@ -1818,7 +1818,7 @@ export default {
             "De database controleert bij het invullen of een waarde past bij het soort kolom. Zo komt er geen rommel in de data en kun je er later betrouwbaar mee rekenen."
           ],
           "simpler": [
-            "Denk aan een archiefkast met vaste laden. Alles wat je bewaart krijgt een eigen plek, en een medewerker vindt er snel weer iets uit terug. Een database is zo’n kast voor een programma.",
+            "Denk aan een parkeergarage met genummerde vakken. Elke auto heeft een eigen vak, en met het nummer vind je een auto snel terug. Een database is zo’n garage voor een programma.",
             "Denk aan een plakboek met een vakje voor elk plaatje. In dat vakje past alleen het juiste soort plaatje, ander materiaal past er niet in. Een kolom werkt zo: er past alleen het juiste soort gegeven in."
           ],
           "ask": [
@@ -2097,7 +2097,7 @@ export default {
             "Een zware query vraagt veel rekenwerk van de database waar de lijn ook op draait. Een kopie neemt dat werk over, dus de productie merkt er niets van."
           ],
           "simpler": [
-            "Denk aan een kopie van de bouwtekening die in de keet hangt. Iedereen mag erin kijken en erop tekenen, terwijl het origineel veilig in het kantoor blijft. Het werk op de bouwplaats loopt gewoon door."
+            "Denk aan een druk restaurant. Gasten die iets over de gerechten willen weten, lezen de menukaart in plaats van de kok tijdens de bediening te ondervragen. De keuken kan gewoon doorwerken."
           ],
           "example": {
             "kind": "worked",
@@ -2276,7 +2276,7 @@ export default {
             "Wie de dag op een ander tijdstip laat beginnen, legt andere uren in dezelfde dag. Daardoor kan een deel van een dienst bij de ene dag horen in het ene rapport en bij een andere in het andere."
           ],
           "simpler": [
-            "Denk aan een videobel met familie in het buitenland. Bij jou is het ochtend, bij hen nog nacht. Spreek je niet af welke klok geldt, dan staan jullie op verschillende momenten klaar."
+            "Denk aan een webwinkel die belooft: vóór middernacht besteld, morgen in huis. Middernacht volgens welke klok? Zonder afspraak over de klok ben je soms op tijd en soms net te laat."
           ],
           "ask": [
             "r1"
@@ -2311,8 +2311,8 @@ export default {
             "Verschillen zijn niet altijd fout, zolang de naam duidelijk maakt wat er gemeten wordt. Bij een botsing moet je vier dingen naast elkaar leggen."
           ],
           "simpler": [
-            "Denk aan het spelregelboekje van een competitie. Elke wedstrijd gebruikt dezelfde regels, dus de stand is overal gelijk. Elke ploeg zijn eigen regels gebruiken zou de stand betekenisloos maken.",
-            "Denk aan stappentellers op een horloge en op een telefoon. Ze tellen niet precies hetzelfde mee en beginnen op een ander moment. Pas als je weet wat elke teller doet, kun je de cijfers vergelijken."
+            "Denk aan de verkeersregels. Iedereen volgt dezelfde regels, dus op elke kruising is duidelijk wie voorrang heeft. Volgt elke bestuurder eigen regels, dan botst het steeds.",
+            "Denk aan stappentellers van verschillende merken. Ze tellen niet precies hetzelfde mee en beginnen op een ander moment. Pas als je weet wat elke teller doet, kun je de cijfers vergelijken."
           ],
           "example": {
             "kind": "faded",
@@ -2340,16 +2340,15 @@ export default {
           "why": "Extract, transform, load: ophalen, omzetten, inladen, vaak één keer per nacht."
         },
         {
-          "q": "Een systeem slaat tijd op in UTC. Het is zomer in Nederland. Een stilstand begon om 05:30 UTC. Hoe laat was dat op de klok in de fabriek?",
+          "q": "Het MES telt de dag van 06:00 tot 06:00 lokale tijd, het rapport uit het datawarehouse van 00:00 tot 00:00 UTC. Wat betekent dat voor de nachtdienst?",
           "options": [
-            "06:30",
-            "05:30",
-            "03:30",
-            "07:30"
+            "De cijfers zijn gelijk, want een dag blijft een dag, waar je hem ook begint",
+            "Het datawarehouse rekent met een andere eenheid dan het MES voor de minuten",
+            "Het MES laat de nachtdienst buiten de telling omdat die over middernacht loopt",
+            "Een deel van de nachtdienst valt in beide rapporten op een andere dag"
           ],
-          "answer": "07:30",
-          "hint": "Loopt de Nederlandse tijd voor of achter op UTC, en hoeveel in de zomer?",
-          "why": "In de zomer loopt de Nederlandse tijd twee uur voor op UTC: 05:30 UTC is 07:30 op de fabrieksklok, dus in de vroege dienst als die om 06:00 begint."
+          "answer": "Een deel van de nachtdienst valt in beide rapporten op een andere dag",
+          "why": "De dag begint in beide rapporten op een ander moment. Daardoor valt een deel van de nachtdienst in het ene rapport bij de ene dag en in het andere rapport bij een andere dag."
         },
         {
           "q": "Het MES-scherm en een datawarehouse-rapport verschillen ’s middags. Het datawarehouse wordt om 03:00 ververst. Wat is een logische verklaring?",
@@ -2543,7 +2542,7 @@ export default {
             "Opschonen in het rapport herstelt alleen dat rapport. Aan de bron verbeter je de gegevens eenmaal, en elke rapportage erna gebruikt de betere versie."
           ],
           "simpler": [
-            "Denk aan water zuiveren bij de bron of een filter op elke kraan zetten. Zuiver je bij de bron, dan is het water overal goed. Met filters op de kranen moet je elke nieuwe kraan opnieuw voorzien."
+            "Denk aan een weegschaal die te veel aanwijst. Stel je de weegschaal zelf goed af, dan kloppen alle wegingen daarna. Schrijf je bij elk gewicht een correctie op, dan moet je dat bij elke nieuwe weging opnieuw doen."
           ],
           "example": {
             "kind": "faded",
@@ -2559,16 +2558,15 @@ export default {
       "said": "Wat de data-analist zegt: “Je cijfer is precies drie keer te hoog. Dat is fan-out: je hebt stilstanden en operators via de order aan elkaar geknoopt.”",
       "recall": [
         {
-          "q": "Een order heeft 2 operators en 5 stilstanden. Je koppelt operators en stilstanden via het ordernummer aan de order en telt de minuten stilstand op. Wat verwacht je van dat totaal?",
+          "q": "Na het koppelen van stilstanden en operators aan een order is het totaal aantal stilstandminuten veel hoger dan in het MES. De koppeling gaf geen foutmelding. Wat controleer je eerst?",
           "options": [
-            "Twee keer te hoog: elke stilstand telt voor elke operator mee",
-            "Het klopt, want elke stilstand staat er een keer in",
-            "Te laag, want stilstanden zonder operator vallen weg",
-            "Vijf keer te hoog: een keer per stilstand"
+            "Het aantal rijen vóór en na de koppeling vergelijken",
+            "Of de database nog genoeg opslagruimte op de server heeft",
+            "Of het rapport met de juiste tijdzone is ingesteld",
+            "Of de operators nog een actief account in het MES hebben"
           ],
-          "answer": "Twee keer te hoog: elke stilstand telt voor elke operator mee",
-          "hint": "Hoe vaak staat elke stilstand er na de koppeling in?",
-          "why": "Elke stilstand wordt met elke operator gecombineerd, dus bij 2 operators telt elke stilstand twee keer mee. Het totaal is dubbel zo hoog."
+          "answer": "Het aantal rijen vóór en na de koppeling vergelijken",
+          "why": "Een koppeling die rijen herhaalt, geeft geen foutmelding. Je ziet het aan het aantal rijen: dat is na de koppeling hoger dan ervoor."
         },
         {
           "q": "In de kolom met stilstandminuten staat bij sommige rijen NULL. Hoe lees je dat, voordat je een gemiddelde uitrekent?",
@@ -2777,11 +2775,11 @@ export default {
             "Een klacht dat het systeem traag is, zegt nog niet welke laag de oorzaak is. Pas meten waar de tijd blijft, laat zien waar je de oplossing moet zoeken."
           ],
           "simpler": [
-            "Denk aan een pakket dat te laat aankomt. Het kan bij het afhaalpunt blijven liggen, in het sorteercentrum vastzitten of bij de bezorger achterblijven. Pas als je de tracking bekijkt, weet je waar de vertraging zit."
+            "Denk aan een trage rij bij de kassa van een supermarkt. Het kan aan de scanner liggen, aan de kassamedewerker of aan de betaalterminal. Pas als je meet waar de tijd blijft, weet je wat je moet aanpakken."
           ],
           "example": {
             "kind": "worked",
-            "text": "Een operator scant een materiaalbon op de terminal. Wat gebeurt er?\n\nStap 1, presentatielaag: de browser op de terminal stuurt de gescande code naar de MES-server. Stap 2, applicatielaag: de server controleert de regel “past dit materiaal bij de order op deze lijn?” Stap 3, databaselaag: de server zoekt order en materiaal op in de database en legt de scan vast. Stap 4: het antwoord “OK, order gestart” gaat terug naar het scherm.\n\nDuurt het 8 seconden in plaats van 1, dan kan elk van die stappen de oorzaak zijn. Meten welke, is werk voor IT."
+            "text": "Een operator scant een materiaalbon op de terminal. Wat gebeurt er?\n\nStap 1, presentatielaag: de browser op de terminal stuurt de gescande code naar de MES-server. Stap 2, applicatielaag: de server controleert de regel “past dit materiaal bij de order op deze lijn?” Stap 3, databaselaag: de server zoekt order en materiaal op in de database en legt de scan vast. Stap 4: het antwoord “OK, order gestart” gaat terug naar het scherm.\n\nDuurt het 8 seconden in plaats van 1, dan kan elk van die stappen de oorzaak zijn."
           },
           "ask": [
             "r5"
@@ -2813,7 +2811,7 @@ export default {
           "why": "De applicatielaag bevat de bedrijfsregels. Het scherm toont, de database bewaart."
         },
         {
-          "q": "Een fabriek heeft twee MES-servers. Server A bedient lijn 1 tot en met 3, met 8 terminals per lijn; server B bedient lijn 4 en 5, met 6 terminals per lijn. Server A valt uit; alle terminals staan nog aan. Hoeveel terminals kunnen niet meer melden?",
+          "q": "Een fabriek heeft twee MES-servers. Server A bedient drie lijnen, met 8 terminals per lijn; server B bedient twee lijnen, met 6 terminals per lijn. Server A valt uit; alle terminals staan nog aan. Hoeveel terminals kunnen niet meer melden?",
           "number": 24,
           "tolerance": 0.1,
           "unit": "terminals",
@@ -2852,11 +2850,11 @@ export default {
           "q": "Operators klagen dat het systeem de hele dag traag is. Wat vraag je IT als eerste?",
           "options": [
             "Of de operators een nieuwere terminal kunnen krijgen met een snellere processor",
-            "Of het traag is in het scherm, op de applicatieserver of in de database, en of daar metingen van zijn",
+            "Of het traag is in het scherm, op de applicatieserver of in de database",
             "Of de server vervangen kan worden door een duurdere met meer geheugen",
             "Of de operators hun wachtwoord kunnen wijzigen en opnieuw inloggen"
           ],
-          "answer": "Of het traag is in het scherm, op de applicatieserver of in de database, en of daar metingen van zijn",
+          "answer": "Of het traag is in het scherm, op de applicatieserver of in de database",
           "why": "“Traag” zegt niet in welke laag het probleem zit. Eerst meten waar de tijd blijft: in het scherm, op de applicatieserver of in de database."
         }
       ],
@@ -2983,7 +2981,7 @@ export default {
             "Het eerste cijfer van een statuscode zegt aan welke kant het misging. Bij 4xx klopte het verzoek niet, bij 5xx kon de ontvanger het niet uitvoeren, dus je weet meteen wie moet zoeken."
           ],
           "simpler": [
-            "Denk aan een stoplicht. Groen zegt dat je door kunt, rood dat je moet stoppen, en de kleur laat zien dat het niet aan de weg zelf ligt. Een code geeft ook meteen aan wat er aan de hand is."
+            "Denk aan een pinautomaat. Toets je een verkeerde pincode in, dan ligt het aan jou. Staat er ‘buiten werking’, dan ligt het aan de bank. Zo’n melding vertelt je meteen aan wie het ligt."
           ],
           "ask": [
             "r1",
@@ -3000,7 +2998,7 @@ export default {
             "Het ERP weet wat er gepland is, het MES wat er echt gebeurde. Beide richtingen zijn nodig om voorraad en kostprijs te laten kloppen. Middleware vertaalt, zodat niet elk paar systemen een eigen verbinding nodig heeft."
           ],
           "simpler": [
-            "Denk aan een tolk bij een vergadering met gasten uit verschillende landen. Iedereen praat met de tolk in plaats van met elke gast apart. Komt er een gast bij, dan is er maar een nieuwe verbinding nodig."
+            "Denk aan een tolk bij een vergadering met gasten uit verschillende landen. Iedereen praat met de tolk in plaats van met elke gast apart. Komt er een gast bij, dan praat die ook gewoon met de tolk."
           ],
           "ask": [
             "r2"
@@ -3182,7 +3180,7 @@ export default {
             "Bij een synchrone koppeling hangt de verzender aan het tempo van de ontvanger. Een wachtrij ontkoppelt die twee: de verzender zet het bericht neer en gaat door."
           ],
           "simpler": [
-            "Denk aan een telefoongesprek en een voicemail. Bij bellen moet de ander opnemen, anders sta je te wachten. Bij voicemail spreek je je bericht in en ga je door, en de ander luistert het later af."
+            "Denk aan een deurbel en een brievenbus. Bij een deurbel moet de ander opendoen, anders sta je te wachten. In een brievenbus laat je je bericht achter en loop je door, en de ander leest het later."
           ],
           "ask": [
             "r0"
@@ -3198,7 +3196,7 @@ export default {
             "Als het antwoord verloren gaat, weet de verzender niet of het bericht aankwam, dus stuurt die opnieuw. Alleen een ontvanger die een bekend nummer negeert, voorkomt dat de herhaling dubbel telt."
           ],
           "simpler": [
-            "Denk aan de aan-knop van een lamp. Druk je er nog eens op, dan blijft de lamp aan en gebeurt er niets extra. Zo hoort een bericht dat opnieuw komt ook te werken."
+            "Denk aan een lamp met een aparte aan-knop. Druk je opnieuw op aan, dan blijft de lamp aan en gebeurt er niets extra. Zo hoort een bericht dat opnieuw komt ook te werken."
           ],
           "ask": [
             "r1"
@@ -3214,7 +3212,7 @@ export default {
             "Een bericht in de foutwachtrij is een melding die de ontvanger niet bereikte. Zonder iemand die erin kijkt, groeit de rij en wordt het verschil met de werkelijkheid steeds groter."
           ],
           "simpler": [
-            "Denk aan een balie voor gevonden voorwerpen. Wat niemand kon afleveren, ligt daar en wacht op een mens die het uitzoekt. Kijkt niemand erin, dan stapelt het zich op en raakt alles kwijt."
+            "Denk aan een balie voor gevonden voorwerpen. Wat niemand kon afleveren, ligt daar en wacht op een mens die het uitzoekt. Kijkt niemand wat er ligt, dan blijft alles liggen en krijgt niemand terug wat verloren was."
           ],
           "ask": [
             "r3"
@@ -3289,10 +3287,10 @@ export default {
           "options": [
             "Het ERP weigert de melding met een foutmelding",
             "Er staan te weinig stuks op voorraad in het ERP",
-            "Er staan veel te veel stuks op voorraad in het ERP, zonder foutmelding",
+            "Er staan veel te veel stuks in het ERP, zonder foutmelding",
             "Het ERP corrigeert de eenheid vanzelf en niets gaat mis"
           ],
-          "answer": "Er staan veel te veel stuks op voorraad in het ERP, zonder foutmelding",
+          "answer": "Er staan veel te veel stuks in het ERP, zonder foutmelding",
           "why": "Een mappingfout geeft geen foutmelding, alleen verkeerde getallen. Dozen als stuks boeken geeft veel te veel stuks op voorraad."
         },
         {
@@ -3465,7 +3463,7 @@ export default {
             "Na de einddatum levert de leverancier geen beveiligingsupdates meer, dus nieuwe zwakke plekken blijven open. Betaalde updates of afscherming overbruggen die periode tot de machine vervangen wordt."
           ],
           "simpler": [
-            "Denk aan een oude smartphone die geen updates meer krijgt. De telefoon werkt nog, maar nieuwe lekken worden niet meer gedicht. Gebruik je de telefoon toch, dan houd je die uit de buurt van gevoelige zaken."
+            "Denk aan een oud slot op je voordeur waar de fabrikant geen verbeteringen meer voor maakt. Het slot werkt nog, maar nieuwe manieren om het open te breken worden niet meer verholpen. Gebruik je het slot toch, dan zet je er een extra grendel bij."
           ],
           "ask": [
             "r2"
@@ -3532,12 +3530,12 @@ export default {
         {
           "q": "Een MES-update begint op zaterdag, de lijnen starten maandag om 06:00. Terugzetten en controleren van de oude versie kost uren. Hoe bepaal je het laatste moment om tot een rollback te besluiten?",
           "options": [
-            "Terugrekenen vanaf maandag 06:00, min de tijd die terugzetten en controleren kosten",
+            "Terugrekenen vanaf maandag 06:00, min de tijd voor terugzetten en controleren",
             "Rekenen vanaf het begin van de update en na de helft van de tijd beslissen",
             "Besluiten zodra de eerste klacht van een operator binnenkomt",
             "Wachten tot maandag 06:00 en dan pas kijken of de lijnen kunnen starten"
           ],
-          "answer": "Terugrekenen vanaf maandag 06:00, min de tijd die terugzetten en controleren kosten",
+          "answer": "Terugrekenen vanaf maandag 06:00, min de tijd voor terugzetten en controleren",
           "hint": "Reken terug vanaf het moment waarop alles weer moet draaien.",
           "why": "Een rollback moet klaar zijn voordat de lijnen starten. Je rekent dus terug vanaf maandag 06:00, min de tijd die terugzetten en controleren kosten."
         },
