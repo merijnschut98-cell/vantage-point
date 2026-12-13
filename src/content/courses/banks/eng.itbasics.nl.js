@@ -20,7 +20,7 @@ export default {
       id: "b2",
       topic: "network",
       level: 1,
-      source: { lesson: "eng.itbasics.ipaddress", quote: "Hoor je “hij komt er niet bij”, dan is de eerste vraag: zitten ze in hetzelfde subnet, en zo niet, mag het verkeer ertussen door?" },
+      source: { lesson: "eng.itbasics.ipaddress", quote: "Hoor je “ik kom er niet bij”, dan is de eerste vraag: zitten ze in hetzelfde subnet, en zo niet, mag het verkeer ertussen door?" },
       kind: "match",
       q: "Koppel elk verschijnsel aan het eerste dat je controleert.",
       pairs: [["Twee pc’s op 192.168.40.12 en 192.168.40.230 (allebei /24) moeten bestanden uitwisselen","Zelfde subnet: de switch alleen is genoeg"],["Een pc op 192.168.40.12/24 moet een server op 192.168.41.12/24 bereiken","Verschillende subnetten: het verkeer gaat via de router of firewall"],["Een pc bereikt elk apparaat in zijn eigen subnet maar niets daarbuiten, terwijl de pc van een collega in hetzelfde subnet overal bij kan","De standaardgateway die op die pc is ingesteld"]],

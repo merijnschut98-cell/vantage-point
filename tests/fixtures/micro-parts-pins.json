@@ -4291,6 +4291,32 @@
       "measure",
       "software",
       "thinking"
+    ],
+    "eng.itbasics.ipaddress": [
+      "subnet",
+      "router",
+      "dns",
+      "floor"
+    ],
+    "eng.itbasics.vlan": [
+      "vlan",
+      "firewall",
+      "request",
+      "paper"
+    ],
+    "eng.itbasics.segment": [
+      "itot",
+      "patch",
+      "dmz",
+      "zones",
+      "modem"
+    ],
+    "eng.itbasics.netdesign": [
+      "flat",
+      "inventory",
+      "bandwidth",
+      "spof",
+      "measure"
     ]
   }
 }
