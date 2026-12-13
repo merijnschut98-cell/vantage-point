@@ -3137,7 +3137,7 @@ export default {
           id: 'discount',
           title: 'Terugrekenen naar vandaag',
           teach: [
-            'Vergelijk opties over dezelfde periode, en reken toekomstige kosten terug naar vandaag met een discontovoet (discount rate): het jaarlijkse rendement dat het bedrijf op zijn geld verwacht. Bij 8% per jaar is €1 die je over tien jaar uitgeeft vandaag ongeveer €0,46 waard.\n\nZonder verdisconteren wegen toekomstige kosten te zwaar: opties die nu goedkoop zijn maar later duur, lijken slechter dan ze zijn, en opties met een grote investering juist beter.',
+            'Vergelijk opties over dezelfde periode, en reken toekomstige kosten terug naar vandaag met een discontovoet (discount rate): het jaarlijkse rendement dat het bedrijf op zijn geld verwacht. Bij 8% per jaar heeft €1 die je over tien jaar uitgeeft een contante waarde van ongeveer €0,46.\n\nZonder verdisconteren wegen toekomstige kosten te zwaar: opties die nu goedkoop zijn maar later duur, lijken slechter dan ze zijn, en opties met een grote investering juist beter.',
           ],
           why: [
             'Geld dat je nu hebt, kun je laten renderen. Daarom is een uitgave later vandaag minder waard, en vergelijk je opties pas eerlijk als je ze naar dezelfde dag terugrekent.',
