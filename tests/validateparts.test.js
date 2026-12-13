@@ -169,7 +169,7 @@ test('the pending list: an unsplit lesson over the cap must be listed, a listed 
 
 test('lesson-calc-pending.json lists only real, unsplit, over-the-cap Engineering lessons (the ratchet)', async () => {
   const pending = JSON.parse(fs.readFileSync(new URL('./fixtures/lesson-calc-pending.json', import.meta.url), 'utf8')).lessons;
-  assert.ok(pending.length > 0);
+  // The ratchet reached its end on 13 Dec: the list may now be empty. Every Engineering lesson is still checked below.
   assert.equal(new Set(pending).size, pending.length);
   const eng = MODULES.filter((m) => m.subject === 'eng');
   for (const id of pending) assert.ok(eng.some((m) => m.lessons.includes(id)), `${id} is not an Engineering lesson`);
