@@ -370,7 +370,7 @@ function renderStart(app, root, showBreak, note) {
       startHead(app),
       tourEntry(app),
       flairNote(app, note),
-      // Andon right above the one begin button: "the one below" is that button.
+      // Ken right above the one begin button: "the one below" is that button.
       guideGreeting(app, { subject: 'start', goal: true, pick: begin.subject === 'speak' ? null : begin }),
       beginButton(app, begin),
       h('p', { class: 'start-or muted small' }, t('startOr')),
@@ -429,15 +429,15 @@ function subjectHeader(app) {
       s.freezes ? h('span', { class: 'freezes', title: t('freezesTitle') }, ico('snowflake'), ` ${s.freezes}`) : null));
 }
 
-// Andon on a subject home speaks only when he has something to say: the daily-goal line, small
-// beside the tower. No introduction here (that is the start screen's), no day line, no bubble.
+// Ken on a subject home speaks only when he has something to say: the daily-goal line, small
+// beside the wolf. No introduction here (that is the start screen's), no day line, no bubble.
 export function speakGreeting(app) {
   if (!guideOn(app.state)) return null;
   const line = goalLine(app);
   if (!line) return null;
   const status = statusModel({ due: dueFor(app, 'speak'), goalDone: goalProgress(app.state, app.today()).done });
   return h('div', { class: 'guide-greeting guide-quiet', 'data-subject': 'speak', 'data-line': 'goal', 'data-status': status.status },
-    guide(app.state, { mood: 'idle', size: 32, status }), line);
+    guide(app.state, { mood: 'idle', size: 48 }), line);
 }
 
 export function renderHome(app, _params, root) {

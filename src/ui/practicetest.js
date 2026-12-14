@@ -5,7 +5,7 @@ import { exitTarget, FROM_MODULE } from '../core/moduleexit.js';
 import { h, aiErrorText } from './dom.js';
 import { ico } from './icons.js';
 import { renderQuiz } from './quiz.js';
-import { guide, guideOn } from './guide.js';
+import { guideSays } from './guide.js';
 import { celebration } from './flairui.js';
 import { progressBar } from './home.js';
 import { MODULES, topicsOf, loadBank, loadBlueprint, hasBank } from '../content/courses/index.js';
@@ -77,8 +77,8 @@ function bars(t, rows) {
 }
 
 // The result card (UI phase 3, F2): the score leads (one large figure with a thin bar that marks the
-// pass line), then the sentence and the count; Andon follows the result, never the goal: a miss lights
-// the middle segment, a pass celebrates. XP and the daily goal are quiet lines under him.
+// pass line), then the sentence and the count; Ken follows the result, never the goal: a miss shows
+// he sits, a pass celebrates. XP and the daily goal are quiet lines under him.
 export function testResultCard(app, res, { meta, spec, subject }) {
   const t = app.t;
   const c = celebration(app, { ...res, xp: res.xp || 0 }, { mark: h('p', { class: 'done-mark' }, ico('notebook-pen')), subject, outcome: res.passed ? 'pass' : 'miss', say: false });
@@ -166,7 +166,7 @@ export function renderTest(app, params, root) {
   main.replaceChildren(
     h('section', { class: 'card test-intro' },
       h('h1', { class: 'card-title' }, title),
-      guideOn(app.state) ? h('div', { class: 'guide-line' }, guide(app.state, { mood: 'idle', size: 32 }), h('p', { class: 'small' }, t('guideTest'))) : null,
+      guideSays(app.state, { mood: 'idle', size: 48, line: t('guideTest') }),
       intro,
       h('p', { class: 'small muted' }, spec.final ? t('testRulesFinal', PASS_PCT, GOLD_PCT) : t('testRules', PASS_PCT)),
       rec ? h('p', { class: 'small test-best' }, t('testBest', rec.best, rec.attempts)) : null),

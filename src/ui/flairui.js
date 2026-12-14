@@ -7,7 +7,7 @@ import { storedMedal, medalFor, goalProgress, goalOf, GOALS, setGoal, storedTitl
 import { isStreakAlive, levelFromXp, dayKey } from '../core/progress.js';
 import { celebrationOf } from '../core/flair.js';
 import { cheerOn, cueFor, play as playCue } from '../core/sound.js';
-import { guide, guideLine, guideSvg, guideOn, guideFigure, statusModel, andonIntroSeen, markAndonIntroSeen } from './guide.js';
+import { guide, guideSays, guideLine, guideOn, statusModel, statusLine, andonIntroSeen, markAndonIntroSeen } from './guide.js';
 import { dueSignal } from '../core/course.js';
 import { introFilm } from './film.js';
 import { introSeen } from '../core/course.js';
@@ -196,13 +196,13 @@ function goalQuiet(app, result, gained) {
 }
 
 // A result (a passed lesson, a test, a micro lesson) is told first and the moment follows it: the
-// lead nodes (score, sentence, XP) come before Andon when there is a moment; without one (a retake)
+// lead nodes (score, sentence, XP) come before Ken when there is a moment; without one (a retake)
 // the existing mark stays on top, as before.
 export function ledByResult(c, lead) {
   return c.after ? [...lead, ...c.nodes] : [...c.nodes, ...lead];
 }
 
-// outcome 'miss' (a failed test): Andon shows the miss (middle segment, ochre), nothing is celebrated,
+// outcome 'miss' (a failed test): Ken shows the miss (he sits), nothing is celebrated,
 // no sound; XP and the goal are quiet lines. say: false drops the lesson's done line (a test is not a lesson). 'pass' (default): the guide lights all segments; only a
 // title or a medal is a big moment, the goal is never one.
 export function celebration(app, result, { mark = null, play = playCue, subject = null, gained = null, outcome = 'pass', say = true } = {}) {
@@ -218,7 +218,7 @@ export function celebration(app, result, { mark = null, play = playCue, subject 
   const quiet = (miss ? rest : rest.slice(1)).filter((x) => x.kind !== 'lesson').map((x) => h('p', { class: 'quiet-line small' }, itemText(t, app.lang, x)));
   const goalLine = goalQuiet(app, result, gained);
   // One guide line at most: on a plain lesson, a done line from the pool.
-  const line = say && !miss && big.kind === 'lesson' && guide(app.state) ? h('p', { class: 'guide-say small muted' }, guideLine(t, 'guideDone', today)) : null;
+  const doneLine = say && !miss && big.kind === 'lesson' && guideOn(app.state) ? guideLine(t, 'guideDone', today) : '';
   const parts = miss
     ? [...(result.xp > 0 ? [`+${result.xp} XP`] : []), ...rest.map((x) => itemText(t, app.lang, x)), ...(result.goalReached ? [t('goalReached')] : [])]
     : [
@@ -232,19 +232,20 @@ export function celebration(app, result, { mark = null, play = playCue, subject 
     const cue = cueFor(c);
     if (cue && cheerOn(app.state.settings)) play(cue, app.state.settings);
   }
-  const figure = miss ? guide(app.state, { mood: 'wrong', size: 48 }) : (guide(app.state, { mood: 'celebrate', size: 64 }) || mark);
+  // The done line is Ken's one bubble; without a line he is just there (or the mark, with the guide off).
+  const figure = miss ? guide(app.state, { mood: 'wrong', size: 48 })
+    : (doneLine ? guideSays(app.state, { mood: 'celebrate', size: 72, line: doneLine }) : (guide(app.state, { mood: 'celebrate', size: 72 }) || mark));
   return {
     big,
     summary,
     after: true,
     goal: goalLine,
     nodes: [
-      figure ? h('div', { class: `celebrate-head${miss ? ' result-andon' : ''}` }, figure) : null,
+      figure ? h('div', { class: `celebrate-head${miss ? ' result-andon' : ''}${doneLine ? ' has-bubble' : ''}` }, figure) : null,
       miss ? null : bigNode(t, app.lang, big, subject),
       miss && result.xp > 0 ? h('p', { class: 'quiet-line small mono result-xp' }, `+${result.xp} XP`) : null,
       ...quiet,
       goalLine,
-      line,
       live,
     ].filter(Boolean),
   };
@@ -257,7 +258,7 @@ export function goalLeftText(app) {
   return !g.xp || g.done ? null : app.t('goalLeft', g.goal - g.xp);
 }
 
-// The daily-goal line under Andon's bubble: "Nog 12 XP tot je dagdoel." It
+// The daily-goal line under Ken's bubble: "Nog 12 XP tot je dagdoel." It
 // says what is left to do; the start screen's ring already shows (and reads
 // out) "Dagdoel: 18 van 30 XP". Null before the first XP of the day and once
 // the goal is reached.
@@ -268,12 +269,12 @@ export function goalLine(app) {
   return h('p', { class: 'goal-line small muted', 'data-xp': g.xp, 'data-goal': g.goal }, left);
 }
 
-// ---- Andon visible (v17 Task 8) ----
+// ---- Ken visible (v17 Task 8) ----
 // He was there all along but small; now he greets on the home screens and
 // presents the intro on a module screen. Decoration plus at most one line,
 // never a button, hidden everywhere (no gap) when the guide is off.
 
-// The name of a course step, for Andon to say instead of "the one below":
+// The name of a course step, for Ken to say instead of "the one below":
 // from the index alone, so it is final on first paint (no swap that moves the
 // cards under the bubble): the lesson's topic, else the module title; a review
 // by what it asks (its own mid-sentence wording). Null when there is no step.
@@ -290,9 +291,9 @@ export function stepName(app, pick) {
 // On a home screen, above the first card: 80 px, one line. Null when the
 // guide is off, so nothing is left where he stood. `pick` is the course step
 // the screen shows (the subject's pick, or the one behind the begin button):
-// Andon names it, or says all is done; else a line from the day pool.
+// Ken names it, or says all is done; else a line from the day pool.
 // With `goal` the daily-goal line (XP left) sits under the bubble as a
-// separate small line, not a second Andon sentence: one Andon and one guide
+// separate small line, not a second Ken sentence: one Ken and one guide
 // line per screen. It shows after the first XP of the day, while the goal is open.
 export function guideGreeting(app, { subject = null, goal = false, pick = null } = {}) {
   if (!guideOn(app.state)) return null;
@@ -313,12 +314,15 @@ export function guideGreeting(app, { subject = null, goal = false, pick = null }
   const name = !intro ? stepName(app, pick) : null;
   const allDone = !intro && pick && pick.reason === 'done';
   const kind = intro ? 'intro' : allDone ? 'done' : name ? 'step' : 'day';
-  const say = intro ? app.t('guideMeet')
+  // The status goes into the bubble when nothing names a step: what waits.
+  const say = intro ? app.t('kenIntro')
     : allDone ? app.t('courseWhy_done')
-      : name ? app.t('guideStep', name) : guideLine(app.t, 'guideHome', today);
+      : name ? app.t('guideStep', name)
+        : model.due > 0 ? statusLine(app.t, model) : guideLine(app.t, 'guideHome', today);
+  // He walks in the first time and sits beside you after that.
   return h('div', { class: 'guide-greeting', 'data-subject': subject || '', 'data-line': kind, 'data-status': model.status },
-    guideFigure(app.state, { mood: 'idle', size: 80, status: model, blink: first, statusText: app.t(model.status === 'due' ? 'guideStatusDue' : 'guideStatusOk') }),
-    h('p', { class: 'guide-say' }, say),
+    guideSays(app.state, { mood: intro ? 'go' : 'idle', size: 72, line: say }),
+    h('span', { class: 'sr' }, statusLine(app.t, model)),
     goal ? goalLine(app) : null);
 }
 
@@ -334,7 +338,7 @@ export function dueFor(app, subject) {
   return course('eng') + course('pm') + speak();
 }
 
-// What Andon shows with a module's intro, from the state alone (pure): idle
+// What Ken shows with a module's intro, from the state alone (pure): idle
 // with a line until the intro is seen, then the top light and no line. Null
 // for a module without an intro film or with the guide off.
 export function introGuideModel(state, meta) {
@@ -349,18 +353,17 @@ export function guideIntro(app, meta, heading = null) {
   if (!m) return null;
   const status = statusModel({ due: dueFor(app, meta.subject) });
   return h('div', { class: 'guide-intro', 'data-mood': m.mood, 'data-status': status.status },
-    guideFigure(app.state, { mood: m.mood, size: 72, status, statusText: app.t(status.status === 'due' ? 'guideStatusDue' : 'guideStatusOk') }),
+    guide(app.state, { mood: m.mood, size: 72 }),
     h('div', { class: 'guide-intro-text' },
       heading,
-      m.line ? h('p', { class: 'guide-say' }, app.t(m.line)) : null));
+      m.line ? h('p', { class: 'bubble guide-say' }, app.t(m.line)) : null,
+      h('span', { class: 'sr' }, statusLine(app.t, status))));
 }
 
-// The intro was watched while the screen is open: light the top and drop the
-// line in place (the video is not re-rendered).
+// The intro was watched while the screen is open: drop the bubble in
+// place (the video is not re-rendered).
 export function guideIntroSeen(el) {
   if (!el) return;
-  const a = el.querySelector('.guide');
-  if (a) a.innerHTML = guideSvg('right', { status: statusModel({ due: el.getAttribute('data-status') === 'due' ? 1 : 0 }) });
   const say = el.querySelector('.guide-say');
   if (say) {
     // The bubble is taller than the tower: keep the block's height so nothing below moves.

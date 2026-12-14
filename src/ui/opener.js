@@ -1,14 +1,13 @@
 // The level opener (v17 Task 19): a few sentences that say what changes at a
 // level of a topic. Two shapes. Before a lesson at level 2 to 4 that he has not
-// seen the opener of, Andon says it with one filled button that starts the
+// seen the opener of, Ken says it with one filled button that starts the
 // lesson (with the guide off the same card shows without him). On the module
 // screen, an info button on the level path reads it again as a plain inline
-// card, without Andon (the screen has his one figure already) and without
+// card, without Ken (the screen has his one figure already) and without
 // touching what is seen.
 import { h } from './dom.js';
 import { ico } from './icons.js';
-import { guideFigure } from './guide.js';
-import { statusModel } from './guide.js';
+import { guide, statusModel, statusLine } from './guide.js';
 import { dueFor } from './flairui.js';
 
 const levelName = (t, level) => t(`level_${level}`);
@@ -17,14 +16,14 @@ const levelName = (t, level) => t(`level_${level}`);
 export function openerCard(app, { subject, level, text, onBegin }) {
   const t = app.t;
   const status = statusModel({ due: dueFor(app, subject) });
-  const figure = guideFigure(app.state, { mood: 'idle', size: 72, status, statusText: t(status.status === 'due' ? 'guideStatusDue' : 'guideStatusOk') });
+  const figure = guide(app.state, { mood: 'idle', size: 72 });
   const title = h('h2', { class: 'opener-title', id: 'opener-title', tabindex: '-1' }, t('openerChanges', levelName(t, level)));
   const begin = h('button', { type: 'button', class: 'btn btn-primary btn-big opener-begin', onclick: onBegin }, t('openerBegin'));
   const body = figure
-    // Andon beside the title; his bubble holds the text.
+    // Ken beside the title; his bubble holds the text.
     ? h('div', { class: 'guide-intro opener-guide', 'data-mood': 'idle', 'data-status': status.status },
       figure,
-      h('div', { class: 'guide-intro-text' }, title, h('p', { class: 'guide-say opener-text' }, text)))
+      h('div', { class: 'guide-intro-text' }, title, h('p', { class: 'bubble guide-say opener-text' }, text), h('span', { class: 'sr' }, statusLine(t, status))))
     : h('div', { class: 'opener-plain' }, title, h('p', { class: 'opener-text' }, text));
   return [h('section', { class: 'card opener-card', 'aria-labelledby': 'opener-title' }, body), begin];
 }

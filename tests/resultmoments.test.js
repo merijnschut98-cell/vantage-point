@@ -1,5 +1,5 @@
-// UI phase 3 (F2, D2 a): the result moments. The score leads; Andon follows the result (a miss lights
-// the middle segment, ochre, and never celebrates); the daily goal is one quiet line with the small
+// UI phase 3 (F2, D2 a): the result moments. The score leads; Ken follows the result (a miss shows him
+// sitting and never celebrates); the daily goal is one quiet line with the small
 // ring; the same rules hold on the lesson-done card and the micro-lesson finish.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -20,7 +20,7 @@ const TODAY = '2026-12-11';
 const app = (over = {}) => ({ t, lang: 'nl', today: () => TODAY, state: { ...defaultState(), xpDays: { [TODAY]: 30 }, settings: { ...defaultState().settings, ...(over.settings || {}) } }, ...over.app });
 const mark = () => { const m = document.createElement('p'); m.className = 'done-mark'; return m; };
 const wrap = (nodes) => { const d = document.createElement('div'); d.append(...nodes.filter(Boolean)); return d; };
-const seg = (el, cls) => (el.querySelector('.guide').innerHTML.match(new RegExp(`<g class="g-seg ${cls}([^"]*)"`)) || [])[1] || '';
+const pose = (el) => el.querySelector('img.guide').getAttribute('src');
 
 const META = MODULES.find((m) => m.id === 'pm.plan');
 const SPEC = specOf(META, 'pm.plan/level/1');
@@ -45,14 +45,12 @@ test('goal not reached yet: the quiet line says what is left', () => {
   assert.equal(el.querySelector('.result-goal').textContent, 'Nog 12 XP tot je dagdoel.');
 });
 
-test('a miss: Andon lights the middle segment only, no celebration, no big moment, no sound, goal as a quiet line', () => {
+test('a miss: Ken sits, no celebration, no big moment, no sound, goal as a quiet line', () => {
   const plays = [];
   const c = celebration(app({ settings: { cheer: true } }), miss, { mark: mark(), play: (n) => plays.push(n), outcome: 'miss' });
   const el = wrap(c.nodes);
-  assert.match(seg(el, 'g-mid'), /warn/);
-  assert.doesNotMatch(seg(el, 'g-top'), /\bon\b/);
-  assert.doesNotMatch(seg(el, 'g-low'), /\bon\b/);
-  assert.match(el.querySelector('.guide').innerHTML, /s-wrong/);
+  assert.equal(pose(el), 'brand/ken/sit.webp');
+  assert.equal(el.querySelectorAll('.bubble').length, 0, 'a miss celebrates nothing and says nothing');
   assert.equal(el.querySelectorAll('.celebrate-big').length, 0);
   assert.equal(c.big, null);
   assert.deepEqual(plays, []);
@@ -78,9 +76,9 @@ test('a miss with the guide off: no figure and no mark (the score card says it)'
   assert.equal(el.querySelector('.done-mark'), null);
 });
 
-test('a pass: Andon lights all three segments', () => {
+test('a pass: Ken looks out over the view', () => {
   const el = wrap(celebration(app(), pass, { mark: mark(), play: () => {}, outcome: 'pass' }).nodes);
-  for (const s of ['g-low', 'g-mid', 'g-top']) assert.match(seg(el, s), /\bon\b/, s);
+  assert.equal(pose(el), 'brand/ken/back.webp');
 });
 
 test('the test result card: the score leads, then the sentence, the count, and only then Andon', () => {
@@ -104,16 +102,16 @@ test('the test result card: the score leads, then the sentence, the count, and o
   }
 });
 
-test('the test result card: Andon follows pass or miss, never the goal', () => {
+test('the test result card: Ken follows pass or miss, never the goal', () => {
   const a = app();
   const m = testResultCard(a, miss, { meta: META, spec: SPEC, subject: 'pm' });
-  assert.match(m.querySelector('.guide').innerHTML, /s-wrong/);
+  assert.equal(pose(m), 'brand/ken/sit.webp');
   assert.equal(m.querySelectorAll('.celebrate-big').length, 0);
   assert.ok(!m.classList.contains('celebrate'));
   assert.ok(m.classList.contains('missed'));
   assert.match(m.textContent, /Je haalt het vanaf 80%/);
   const p = testResultCard(a, pass, { meta: META, spec: SPEC, subject: 'pm' });
-  assert.match(p.querySelector('.guide').innerHTML, /s-celebrate/);
+  assert.equal(pose(p), 'brand/ken/back.webp');
   assert.ok(p.classList.contains('celebrate'));
   assert.doesNotMatch(p.textContent, /Je haalt het vanaf/);
   assert.equal(p.querySelector('.guide-say'), null, 'no lesson done line ("Les binnen") on a test');

@@ -103,7 +103,7 @@ test('button and status text meet AA (4.5:1) in both themes', () => {
 
 test('no gradients, no pills, no retired colours in the stylesheet', () => {
   assert.ok(!/gradient\(/.test(css), 'gradient');
-  assert.ok(!/border-radius:[^;]*\b(999|[1-9]\d)px/.test(css), 'radius above 10px');
+  assert.ok(!/border-radius:[^;]*\b(999|1[5-9]|[2-9]\d)px/.test(css), 'radius above 14px');
   assert.ok(!/@keyframes (pop|confetti)\b/.test(css), 'pop or confetti keyframes');
   assert.ok(!/#d8b45c|#e08472/i.test(css), 'gold or coral');
   assert.ok(!/border-left:\s*\d+px solid/.test(css), 'coloured left-border card');

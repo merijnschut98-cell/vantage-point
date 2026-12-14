@@ -80,7 +80,7 @@ function todayCard(app, subject, pick) {
   return h('section', { class: 'card today-card course-today' },
     h('p', { class: 'today-label' }, t('courseNext')),
     what,
-    // All done: Andon above already says the done sentence; with him off, the card says it.
+    // All done: Ken above already says the done sentence; with him off, the card says it.
     pick.reason === 'done' && guideOn(app.state) ? null : why,
     pick.reason === 'done' ? null : h('button', {
       class: 'btn btn-primary today-go',
@@ -275,9 +275,9 @@ export function mapProgress(state, subject, map, t) {
 }
 
 // The blocks of a subject home, top to bottom. "Your next step" comes first, directly below the
-// Andon, on phone and desktop (12 Dec). A subject with a map shows it next (v17). Under a map the
+// Ken, on phone and desktop (12 Dec). A subject with a map shows it next (v17). Under a map the
 // list is one row ("All modules as a list"); without one the tracks are folds. A field's film lives in its modules' screens.
-// The XP left for the daily goal is Andon's line in the greeting above these.
+// The XP left for the daily goal is Ken's line in the greeting above these.
 export const homeOrder = (subject, hasMap) => (hasMap
   ? ['next', 'map', 'quick', 'due', 'tracks']
   : ['next', 'quick', 'due', 'tracks']);

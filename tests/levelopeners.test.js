@@ -163,11 +163,11 @@ const { topicPath, pathModel } = await import('../src/ui/pathmap.js');
 const appFor = (state, lang = 'nl') => ({ t: translator(lang), lang, state, today: () => '2026-11-02' });
 const wrap = (nodes) => { const d = document.createElement('div'); nodes.forEach((n) => d.append(n)); return d; };
 
-test('openerCard: Andon says the text, one filled button; with the guide off the card stays without Andon', () => {
+test('openerCard: Ken says the text, one filled button; with the guide off the card stays without him', () => {
   let began = 0;
   const on = wrap(openerCard(appFor(defaultState()), { subject: 'pm', level: 2, text: 'Tekst twee.', onBegin: () => { began += 1; } }));
-  assert.equal(on.querySelectorAll('.guide').length, 1, 'one Andon');
-  assert.equal(on.querySelector('.guide-name').textContent.startsWith('Andon'), true);
+  assert.equal(on.querySelectorAll('img.guide').length, 1, 'one Ken');
+  assert.equal(on.querySelectorAll('.bubble').length, 1, 'one bubble');
   assert.equal(on.querySelector('.guide-say').textContent, 'Tekst twee.');
   assert.equal(on.querySelector('.opener-title').textContent, 'Wat verandert op Werkkennis');
   assert.equal(on.querySelectorAll('.btn-primary').length, 1);
@@ -182,7 +182,7 @@ test('openerCard: Andon says the text, one filled button; with the guide off the
   assert.equal(off.querySelector('.btn-primary').textContent, 'Start', 'en: Start');
 });
 
-test('openerInline has no Andon, a heading and a close button', () => {
+test('openerInline has no Ken, a heading and a close button', () => {
   let closed = 0;
   const { el } = openerInline(translator('en'), { level: 3, text: 'Text three.', onClose: () => { closed += 1; } });
   assert.equal(el.querySelector('.guide'), null);

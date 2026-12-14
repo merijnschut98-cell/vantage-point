@@ -106,8 +106,8 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
   const model = moduleModel(app.state, meta, app.lang);
   const blurb = () => h('p', { class: 'module-blurb-text' }, model.blurb);
 
-  // Andon stands beside the heading with one line; the video's end lights his
-  // top segment in place. With the guide off the heading stands alone.
+  // Ken stands beside the heading with one line; the video's end takes his
+  // bubble goes in place. With the guide off the heading stands alone.
   const heading = h('h2', { class: 'topic-title module-intro-title' }, t('moduleIntro'));
   const andon = model.hasIntro ? guideIntro(app, meta, heading) : null;
   const intro = model.hasIntro
