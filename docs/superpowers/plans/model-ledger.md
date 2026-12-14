@@ -630,3 +630,7 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-13 | eng.lines micro lessons (24 lessons) | sonnet | 188 | 71 min | 211k | DONE: 24 lessons split, 4 calcs (pinned), lint baseline lowered, ISO/TS 15066 claim softened |
 | 2026-12-13 | Review eng.lines micro lessons | sonnet | 94 | 40 min | 181k | DONE: 101 nl simplers natural, ~15 question moves, 7 arithmetic to concept, keys rebalanced, ~30 key lengths, 2 bank near-copies, 5 rules of thumb softened |
 | 2026-12-13 | eng.ot micro lessons (16 lessons) | sonnet | 116 | 54 min | 365k | DONE: 16 lessons split, 4 calcs kept, 8 to concept, Windows/NIS2/S7 claims softened |
+| 2026-12-14 | Look Task 2: tokens, Figtree, thin line | sonnet | 35 | 31 min | 136k | DONE: light tokens, Figtree, no uppercase labels, 2 px bars |
+| 2026-12-14 | Look Task 3: Ken the wolf with a bubble | sonnet | 57 | 12 min | 200k | DONE: painted wolf, bubble, kenIntro, no learner-facing Andon |
+| 2026-12-14 | Look Task 4: lesson part line | sonnet | 21 | 8 min | 115k | DONE: 2 px line, petrol dot, "2 of 5" (key partLine; partOf was taken) |
+| 2026-12-14 | Look Task 8: look back and Ken's medal | sonnet | 40 | 7 min | 174k | DONE: look-back card per level test, ken medal with backfill |
