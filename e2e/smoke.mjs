@@ -1564,10 +1564,13 @@ await step('journey path and the theme setting', async () => {
   });
   await page.reload();
   await page.getByRole('button', { name: /Voortgang/ }).click();
-  await page.locator('.journey-card .ms.next').waitFor();
-  if ((await page.locator('.journey-card .ms.reached').count()) !== 3) throw new Error('expected 3 reached milestones');
-  await page.locator('.journey-card').scrollIntoViewIfNeeded();
-  await shot('26-journey');
+  await page.locator('.badges-card').waitFor();
+  if ((await page.locator('.badges-card .badges-mini').count()) !== 3) throw new Error('expected 3 badges on the card');
+  await page.locator('.badges-card').click();
+  await page.locator('.badge-btn.earned').first().waitFor();
+  if ((await page.locator('.badge-btn.earned').count()) !== 3) throw new Error('expected 3 earned badges on the shelf');
+  await shot('26-badges');
+  await page.getByRole('button', { name: /Sluiten/ }).click();
   await page.getByRole('button', { name: /Instellingen/ }).click();
   await page.getByRole('button', { name: 'Licht', exact: true }).click();
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'light');
