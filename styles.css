@@ -551,10 +551,10 @@ input[type="password"], input[type="text"], input[type="search"], input[type="da
 .badges-card-go { display: inline-flex; color: var(--muted); }
 .badges-card-go .ico { width: 16px; height: 16px; }
 
-.badges-top { display: flex; align-items: flex-end; gap: 12px; padding: 4px 0 8px; }
+.badges-top { display: flex; align-items: center; gap: 12px; padding: 4px 0 8px; }
 .badges-ken { flex: none; border: 0; background: none; padding: 0; line-height: 0; cursor: pointer; border-radius: var(--radius-md); -webkit-tap-highlight-color: transparent; }
 .badges-count { margin: 0 0 8px; font-size: var(--text-sm); }
-.badges-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; }
+.badges-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .badge-btn {
   display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 0; padding: 0; border: 0; background: none;
   font: inherit; color: var(--heading); cursor: pointer; border-radius: var(--radius-md);
@@ -565,7 +565,7 @@ input[type="password"], input[type="text"], input[type="search"], input[type="da
 
 .badge-face { display: block; position: relative; width: 100%; max-width: 104px; aspect-ratio: 1; border-radius: 50%; box-sizing: border-box; border: 1px solid var(--muted); overflow: hidden; }
 .badge-face.earned { border-color: var(--accent); }
-.badge-face.locked { border-color: var(--ink); background: none; }
+.badge-face.locked { border-color: color-mix(in srgb, var(--muted) 55%, transparent); background: none; }
 .badge-art { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; padding: 4px; box-sizing: border-box; }
 .badge-seal {
   display: grid; place-items: center; width: 100%; height: 100%; box-sizing: border-box; border-radius: 50%;
@@ -1602,6 +1602,7 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .guide { display: block; flex: none; width: auto; max-width: none; object-fit: contain; user-select: none; -webkit-user-drag: none; }
 .guide-48 { height: 48px; }
 .guide-72 { height: 72px; }
+.guide-96 { height: 96px; }
 .guide-124 { height: 124px; }
 .guide.flip { transform: scaleX(-1); }
 .guide-says, .guide-greeting > .guide-says { display: flex; align-items: center; gap: 16px; width: 100%; min-width: 0; margin: 0; }

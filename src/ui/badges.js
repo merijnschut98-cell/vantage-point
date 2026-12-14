@@ -114,8 +114,8 @@ export function renderBadges(app, _params, root) {
     countEl.textContent = t('badgesCount', earnedCount(app.state), BADGES.length);
   };
   // Ken, always, even with the guide off: the one tappable wolf (Curious).
-  const wolf = guide(app.state, { mood: 'idle', size: 124 })
-    || h('img', { class: 'guide guide-124', src: 'brand/ken/sit.webp', alt: '', draggable: 'false' });
+  const wolf = guide(app.state, { mood: 'idle', size: 96 })
+    || h('img', { class: 'guide guide-96', src: 'brand/ken/sit.webp', alt: '', draggable: 'false' });
   const ken = h('button', { type: 'button', class: 'badges-ken', 'aria-label': t('badgeKenTap'), onclick: () => {
     const before = badgeTs(app.state, 'curious');
     const next = noteKenTap(app.state, Date.now());
