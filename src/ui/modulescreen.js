@@ -113,7 +113,9 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
   // Ken stands beside the heading with one line; the video's end takes his
   // bubble goes in place. With the guide off the heading stands alone.
   const heading = h('h2', { class: 'topic-title module-intro-title' }, t('moduleIntro'));
-  const andon = model.hasIntro ? guideIntro(app, meta, heading) : null;
+  // One wolf on the screen: when the look back shows, Ken stands there and the intro heading stands alone.
+  const lookPending = newLookBacks(app.state).find((x) => x.moduleId === meta.id);
+  const andon = model.hasIntro && !lookPending ? guideIntro(app, meta, heading) : null;
   const intro = model.hasIntro
     ? h('section', { class: 'module-intro' },
       andon || heading,
@@ -147,7 +149,7 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
   });
   // The look back: the first time the screen opens after a level test opens, one sheet at a time.
   // Marked shown on either button (and at once, so a redraw never shows it a second time).
-  const pending = newLookBacks(app.state).find((x) => x.moduleId === meta.id);
+  const pending = lookPending;
   let sheet = null;
   if (pending) {
     const { level } = pending;

@@ -228,6 +228,11 @@ export function celebration(app, result, { mark = null, play = playCue, subject 
   // On a miss a title or medal earned on the way (stored by awardFlair) is still told, as a quiet line.
   const rest = all.filter((x) => x.kind !== 'goal' && !(miss && x.kind === 'lesson'));
   const big = miss ? null : (rest[0] || c.big);
+  // The name's meaning is told here: it no longer waits for the start screen.
+  if (big && big.kind === 'ken' && (app.state.ui || {}).kenPending) {
+    const { kenPending, ...ui } = app.state.ui;
+    app.setState({ ...app.state, ui });
+  }
   const quiet = (miss ? rest : rest.slice(1)).filter((x) => x.kind !== 'lesson').map((x) => h('p', { class: 'quiet-line small' }, itemText(t, app.lang, x)));
   const goalLine = goalQuiet(app, result, gained);
   // One guide line at most: on a plain lesson, a done line from the pool.

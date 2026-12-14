@@ -182,7 +182,7 @@ export function awardFlair(state, now, modules = MODULES) {
   }
   // Ken's name medal: a one-off, earned with the first passed level test, told once.
   const ken = !hasKenMedal(next) && kenMedalEarned(next, modules);
-  if (ken) next = { ...next, kenMedal: { ts: now } };
+  if (ken) next = { ...next, kenMedal: { ts: now }, ui: { ...(next.ui || {}), kenPending: true } };
   return { state: next, medals, speakMedals, titles, ken };
 }
 
@@ -226,13 +226,13 @@ export function backfillFlair(state, now, modules = MODULES) {
   return { state: { ...next, ui: { ...(next.ui || {}), flairBackfilled: true, ...(summary ? { flairNote: summary } : {}) } }, summary };
 }
 
-// One big moment per screen: title, then medal, then the daily goal, then
+// One big moment per screen: Ken's name medal, then title, then medal, then the daily goal, then
 // the lesson itself (XP earned). The rest become quiet lines.
 export function celebrationOf(result) {
   const r = result || {};
   const items = [
-    ...(r.titles || []).map((x) => ({ kind: 'title', ...x })),
     ...(r.ken ? [{ kind: 'ken' }] : []),
+    ...(r.titles || []).map((x) => ({ kind: 'title', ...x })),
     ...(r.medals || []).map((x) => ({ kind: 'medal', ...x })),
     ...(r.speakMedals || []).map((x) => ({ kind: 'medal', ...x })),
     ...(r.goalReached ? [{ kind: 'goal' }] : []),

@@ -309,6 +309,7 @@ test('one level test passed: awardFlair adds the ken medal once', () => {
   const first = awardFlair(kenState(85), 5, [KM]);
   assert.equal(first.ken, true);
   assert.deepEqual(first.state.kenMedal, { ts: 5 });
+  assert.equal(first.state.ui.kenPending, true, 'pending until a celebration or the start screen tells it');
   const second = awardFlair(first.state, 9, [KM]);
   assert.equal(second.ken, false);
   assert.deepEqual(second.state.kenMedal, { ts: 5 });
@@ -319,6 +320,7 @@ test('ken is the big moment of a celebration, once', () => {
   assert.equal(c.big.kind, 'ken');
   assert.equal(c.quiet.filter((x) => x.kind === 'ken').length, 0);
   assert.equal(celebrationOf({ ken: false, xp: 10 }).big.kind, 'lesson');
+  assert.equal(celebrationOf({ ken: true, titles: [{ subject: 'eng', rank: 1 }] }).big.kind, 'ken', 'ken comes before a title, so the meaning is never a quiet line');
 });
 
 test('backfillFlair gives an old state with a passed level test the medal, even after the flair backfill ran', () => {
