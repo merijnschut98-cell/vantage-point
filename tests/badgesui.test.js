@@ -65,15 +65,15 @@ test('the screen renders 24 badge buttons with names; a locked secret one is "Se
 });
 
 test('earned badges carry the earned class and a painting only where one exists', () => {
-  const s = { ...old(), badges: { earlyWolf: 5000, flawless: 6000 } };
+  const s = { ...old(), badges: { earlyWolf: 5000, firstWords: 6000 } };
   const btns = screen(mkApp(s)).querySelectorAll('.badge-btn');
   const of = (id) => btns.find((b) => b.getAttribute('data-id') === id);
   assert.ok(of('earlyWolf').classList.contains('earned'));
   assert.equal(of('earlyWolf').querySelectorAll('img').length, 1);
   assert.match(of('earlyWolf').querySelector('img').getAttribute('src'), /^brand\/badges\/earlyWolf\.webp$/);
-  assert.ok(PAINTED.includes('earlyWolf') && !PAINTED.includes('flawless'));
-  assert.equal(of('flawless').querySelectorAll('img').length, 0);
-  assert.equal(of('flawless').querySelector('.badge-seal').textContent, 'F');
+  assert.ok(PAINTED.includes('earlyWolf') && !PAINTED.includes('firstWords'));
+  assert.equal(of('firstWords').querySelectorAll('img').length, 0);
+  assert.equal(of('firstWords').querySelector('.badge-seal').textContent, 'F');
   assert.equal(of('nightHowl').querySelectorAll('img').length, 0, 'a locked painted badge is an outline on the shelf');
   assert.ok(!of('summit').classList.contains('earned'));
   assert.equal(of('summit').querySelectorAll('img').length, 0);

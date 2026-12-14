@@ -4,7 +4,7 @@
 // module does not upgrade reliably. Reminder texts are precomputed by the page.
 
 const META = 'spraakwater-meta';
-const CACHE = 'vantage-point-v724';
+const CACHE = 'vantage-point-v725';
 // Films (v14b): MP4s from the public Supabase bucket, put here by the page after
 // a first full view (src/ui/film.js, cacheFilm). Never precached; kept across
 // shell versions.
@@ -16,6 +16,7 @@ const SHELL = [
   'brand/tokens.css', 'brand/mark.svg', 'brand/mark-on-dark.svg',
   'brand/mountain.webp', 'brand/ken/sit.webp', 'brand/ken/walk.webp', 'brand/ken/back.webp',
   'brand/badges/ken.webp', 'brand/badges/earlyWolf.webp', 'brand/badges/nightHowl.webp', 'brand/badges/packRunner.webp', 'brand/badges/lookBack.webp', 'brand/badges/curious.webp',
+  'brand/badges/filmBuff.webp', 'brand/badges/flawless.webp', 'brand/badges/comeback.webp', 'brand/badges/summit.webp', 'brand/badges/fullMoon.webp', 'brand/badges/bilingual.webp',
   'fonts/Fraunces-Variable.woff2', 'fonts/Fraunces-Italic-Variable.woff2', 'fonts/Inter-Variable.woff2', 'fonts/Inter-Italic-Variable.woff2',
   'fonts/Figtree-Variable.woff2', 'fonts/JetBrainsMono-Variable.woff2', 'fonts/JetBrainsMono-Italic-Variable.woff2',
   'src/app.js', 'src/i18n.js',

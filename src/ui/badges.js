@@ -9,7 +9,7 @@ import { BADGES, badgeTs, earnedCount, noteKenTap, badgeName } from '../core/bad
 
 // The badges that have a painting in brand/badges/. Listed so the rest never ask for a file that
 // is not there (no 404s); a painting that still fails to load falls back to the seal as well.
-export const PAINTED = ['ken', 'earlyWolf', 'nightHowl', 'packRunner', 'lookBack', 'curious'];
+export const PAINTED = ['ken', 'earlyWolf', 'nightHowl', 'packRunner', 'lookBack', 'curious', 'filmBuff', 'flawless', 'comeback', 'summit', 'fullMoon', 'bilingual'];
 
 const def = (id) => BADGES.find((b) => b.id === id);
 const nameOf = badgeName;
