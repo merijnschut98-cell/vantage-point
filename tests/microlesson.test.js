@@ -64,7 +64,7 @@ test('a split lesson opens at nextPart: the first part not done, with the part b
   await tick();
   assert.equal(segs(root).length, 4);
   assert.deepEqual(segs(root).map((s) => s.className), ['part part-done', 'part part-done', 'part part-current', 'part part-todo']);
-  assert.equal(label(root), `Microles 3 van 4: ${lessonNl.parts[2].title}`);
+  assert.equal(bar(root).getAttribute('aria-label'), `Microles 3 van 4: ${lessonNl.parts[2].title}`);
   assert.equal(root.querySelector('.pre-card'), null, 'only the first part starts with the guess');
   assert.equal(root.querySelector('.steps'), null, 'the old step row is not shown for a split lesson');
 });
@@ -89,7 +89,7 @@ test('the part bar marks done parts as buttons that jump back without XP', async
   assert.equal(jumps[0].getAttribute('aria-label'), `Terug naar microles 1: ${lessonNl.parts[0].title}`);
   jumps[0].click();
   await tick();
-  assert.equal(label(root), `Microles 1 van 4: ${lessonNl.parts[0].title}`);
+  assert.equal(label(root), '2 van 4', 'the label counts the parts done');
   const xp = app.state.xp;
   await playPart(root);
   assert.equal(app.state.xp, xp, 'a part he did already gives no XP');
@@ -117,7 +117,7 @@ test('finishing a part shows the finish moment with the XP and the next title; V
   assert.equal(calls.length, 0);
   root.querySelector('.part-next-btn').click();
   await tick();
-  assert.equal(label(root), `Microles 2 van 4: ${lessonNl.parts[1].title}`);
+  assert.equal(bar(root).getAttribute('aria-label'), `Microles 2 van 4: ${lessonNl.parts[1].title}`);
   assert.ok(!root.querySelector('.part-finish'));
 });
 
@@ -141,7 +141,7 @@ test('the last part ends in the lesson card with the bonus, and the lesson is pa
   const root = document.createElement('div');
   renderLesson(app, params, root);
   await tick();
-  assert.equal(label(root), `Microles 4 van 4: ${lessonNl.parts[3].title}`);
+  assert.equal(bar(root).getAttribute('aria-label'), `Microles 4 van 4: ${lessonNl.parts[3].title}`);
   await playPart(root);
   assert.equal(root.querySelector('.part-finish'), null, 'no finish moment after the last part: the lesson card');
   const card = root.querySelector('.lesson-done');
@@ -162,9 +162,25 @@ test('partBar: states, labels and the jump callback', () => {
   el.querySelector('button.part-jump').click();
   assert.deepEqual(jumped, [0]);
   assert.equal(el.querySelectorAll('button').length, 1, 'only a done part is a button');
-  assert.equal(el.querySelector('.part-bar-label').textContent, `Microles 2 van 4: ${parts[1].title}`);
+  assert.equal(el.querySelector('.part-bar-label').textContent, '1 van 4');
+  assert.equal(el.querySelector('.part-bar').getAttribute('aria-label'), `Microles 2 van 4: ${parts[1].title}`, 'screen readers still hear the current part');
   const noCurrent = partBar(t, parts, new Set(['push']), null, () => {});
-  assert.equal(noCurrent.querySelector('.part-bar-label').textContent, 'Microlessen');
+  assert.equal(noCurrent.querySelector('.part-bar-label').textContent, '1 van 4');
+  assert.equal(noCurrent.querySelector('.part-bar').getAttribute('aria-label'), 'Microlessen');
+});
+
+test('partBar: the wrapper carries the share done as --done, the label says "2 of 5"', () => {
+  const five = Array.from({ length: 5 }, (_, i) => ({ id: `p${i}`, title: `Part ${i}` }));
+  const en = translator('en');
+  const el = partBar(en, five, new Set(['p0', 'p1']), 2, () => {});
+  assert.match(el.getAttribute('style'), /--done:\s*0\.4(;|$)/);
+  assert.equal(el.querySelector('.part-bar-label').textContent, '2 of 5');
+  assert.equal(partBar(t, five, new Set(['p0', 'p1']), 2).querySelector('.part-bar-label').textContent, '2 van 5');
+  assert.match(partBar(t, five, new Set(), 0).getAttribute('style'), /--done:\s*0(;|$)/);
+  assert.match(partBar(t, five, new Set(five.map((p) => p.id)), null).getAttribute('style'), /--done:\s*1(;|$)/);
+  const jumps = el.querySelectorAll('button.part-jump');
+  assert.equal(jumps.length, 2);
+  assert.ok(jumps.every((b) => b.getAttribute('aria-label')));
 });
 
 test('an unsplit lesson still runs as before, with the step row', async () => {

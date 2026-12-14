@@ -1511,16 +1511,6 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 /* ---- Micro lessons (a lesson in 3 to 8 short parts) ----
    Rendered at the end state; the animation only runs from the start values, so reduced motion
    (which kills animation above) loses nothing. */
-.part-bar-wrap { margin: 0 0 12px; }
-.part-bar { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
-.part { flex: 1 1 0; min-width: 0; min-height: 24px; display: flex; align-items: stretch; }
-.part-seg, .part-jump { flex: 1; min-height: 24px; border-radius: 3px; background: var(--line); border: 0; padding: 0; }
-.part-done .part-seg, .part-done .part-jump { background: var(--accent); }
-.part-current .part-seg { background: var(--primary); }
-.part-jump { cursor: pointer; min-height: 32px; }
-.part-jump:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.part-bar-label { margin: 8px 0 0; font-family: var(--font-mono); font-size: var(--text-xs); }
-@media (hover: hover) { .part-jump:hover { background: var(--accent-dark); } }
 
 /* The path stop with some, not all, micro lessons done: a thin ring and "3/6" under the level. */
 .path-stop .part-arc { position: absolute; inset: 0; line-height: 0; }
@@ -1582,5 +1572,16 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 }
 /* The jump controls reach 44 px: the done step fills its tab with the button; a part segment stays thin and grows a hit area. */
 .step-done { padding-block: 0; }
-.part-jump { position: relative; }
+
+/* Look Task 4: part line */
+.part-bar-wrap { --fill: var(--accent); position: relative; margin: 0 0 12px; }
+.part-bar { list-style: none; margin: 0; padding: 0; display: flex; gap: 0; position: relative; height: 32px; }
+.part-bar::before { content: ''; position: absolute; left: 0; right: 0; top: 15px; height: 2px; border-radius: 1px; background: var(--hairline, var(--line)); }
+.part-bar::after { content: ''; position: absolute; left: 0; top: 15px; height: 2px; width: calc(var(--done, 0) * 100%); border-radius: 1px; background: var(--fill); }
+.part { flex: 1 1 0; min-width: 0; display: flex; align-items: stretch; position: relative; z-index: 1; }
+.part-seg, .part-jump { flex: 1; min-height: 32px; background: transparent; border: 0; padding: 0; }
+.part-jump { position: relative; cursor: pointer; }
 .part-jump::before { content: ''; position: absolute; inset: -6px 0; }
+.part-jump:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; border-radius: 3px; }
+.part-bar-wrap::after { content: ''; position: absolute; left: calc(var(--done, 0) * 100%); top: 11px; width: 10px; height: 10px; transform: translateX(-50%); border-radius: 50%; background: var(--fill); pointer-events: none; }
+.part-bar-label { margin: 4px 0 0; font-size: var(--text-xs); }

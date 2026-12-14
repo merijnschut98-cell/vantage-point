@@ -130,16 +130,18 @@ export const partFilmText = (part) => [...(part.teach || []), ...(part.example ?
 // marked. A done segment is a button back to that part (a review: no XP the second time).
 // current: the index, or null on the finish moment (the one just done shows as done).
 export function partBar(t, parts, doneSet, current, onJump = null) {
-  const label = current != null ? t('partOfTitle', current + 1, parts.length, parts[current].title) : t('partsLabel');
-  return h('div', { class: 'part-bar-wrap' },
-    h('ol', { class: 'part-bar', 'aria-label': t('partsLabel') }, parts.map((p, i) => {
+  const aria = current != null ? t('partOfTitle', current + 1, parts.length, parts[current].title) : t('partsLabel');
+  const done = parts.filter((p) => doneSet.has(p.id)).length;
+  const share = parts.length ? Math.round((done / parts.length) * 1000) / 1000 : 0;
+  return h('div', { class: 'part-bar-wrap', style: `--done: ${share}` },
+    h('ol', { class: 'part-bar', 'aria-label': aria }, parts.map((p, i) => {
       const state = i === current ? 'current' : doneSet.has(p.id) ? 'done' : 'todo';
       const inner = onJump && state === 'done'
         ? h('button', { type: 'button', class: 'part-jump', 'aria-label': t('partGoTo', i + 1, p.title), onclick: () => onJump(i) })
         : h('span', { class: 'part-seg', 'aria-hidden': 'true' });
       return h('li', { class: `part part-${state}`, 'aria-current': state === 'current' ? 'step' : null }, inner);
     })),
-    h('p', { class: 'part-bar-label small muted', 'aria-live': 'polite' }, label));
+    h('p', { class: 'part-bar-label small muted', 'aria-live': 'polite' }, t('partLine', done, parts.length)));
 }
 
 // How long the lesson waits for the level openers to load before it starts without one.
