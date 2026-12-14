@@ -184,7 +184,7 @@ export function applyTest(state, { subject, testId, questions, results, lang }, 
     tests: { ...(c.tests || {}), [testId]: record },
     sessions: [{ day: today, kind: 'test', testId, moduleId: parsed.moduleId || null, correct: score.correct, total: score.total, ts: now }, ...(c.sessions || [])].slice(0, SESSIONS_CAP),
   } } };
-  const won = awardFlair(next, now);
+  const won = awardFlair(next, now, undefined, { finished: true });
   return { state: won.state, xp, ...score, record, medals: won.medals, speakMedals: won.speakMedals, titles: won.titles, ken: won.ken, goalReached: goalJustReached(state, won.state, today) };
 }
 

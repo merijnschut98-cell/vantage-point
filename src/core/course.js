@@ -132,7 +132,7 @@ function finishLesson(state, { subject, lessonId, before, perfect, results, now 
     lessons: { ...c.lessons, [lessonId]: { ...before, read: before.read || now, passed: before.passed || now, ...(before.perfect || perfect ? { perfect: before.perfect || now } : {}) } },
   }, { day: today, kind: 'lesson', lessonId, correct: results.filter(Boolean).length, total: results.length, ts: now }));
   // v16 flair: medals and titles this lesson earned.
-  return awardFlair(next, now);
+  return awardFlair(next, now, undefined, { finished: true });
 }
 
 // Spaced recall of a lesson's own #r answers. Only these are spaced; term questions,

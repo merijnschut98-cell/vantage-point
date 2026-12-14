@@ -163,6 +163,7 @@ function itemText(t, lang, item) {
   if (item.kind === 'title') return t('titleNew', t(`title_${item.rank}`));
   if (item.kind === 'goal') return t('goalReached');
   if (item.kind === 'ken') return t('kenMedalEarned');
+  if (item.kind === 'badge') return t('badgeUnlocked', t('badge_' + item.id));
   if (item.kind === 'medal') {
     const meta = item.moduleId ? MODULES.find((m) => m.id === item.moduleId) : null;
     const name = meta ? (meta.title[lang] || meta.title.en) : t(`group_${item.groupId}`);

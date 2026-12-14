@@ -331,3 +331,29 @@ test('backfillFlair gives an old state with a passed level test the medal, even 
   assert.equal(backfillFlair(r.state, 8, [KM]).state, r.state, 'a second call changes nothing');
   assert.equal(hasKenMedal(backfillFlair(kenState(40, { ui: { flairBackfilled: true } }), 7, [KM]).state), false);
 });
+
+test('afterSync never unlocks early wolf, night howl or comeback (Review Focus 1)', () => {
+  const at5 = new Date(2026, 11, 14, 5, 0).getTime();
+  const s = { ...defaultState(), days: { '2026-11-01': 2, '2026-12-14': 1 } };
+  const after = afterSync(s, at5, MODS);
+  assert.ok(!after.badges || (!after.badges.earlyWolf && !after.badges.nightHowl && !after.badges.comeback));
+  const fin = awardFlair(s, at5, MODS, { finished: true });
+  assert.deepEqual(fin.badges.sort(), ['comeback', 'earlyWolf']);
+  assert.equal(fin.state.badges.earlyWolf, at5);
+});
+
+test('celebrationOf: a badge is a quiet line, never the big moment', () => {
+  const c = celebrationOf({ badges: ['earlyWolf'], xp: 5 });
+  assert.equal(c.big.kind, 'lesson');
+  assert.deepEqual(c.quiet, [{ kind: 'badge', id: 'earlyWolf' }]);
+  const m = celebrationOf({ badges: ['summit'], medals: [{ subject: 'eng', moduleId: 'eng.m1', tier: 'gold' }], goalReached: true, xp: 5 });
+  assert.equal(m.big.kind, 'medal');
+  assert.deepEqual(m.quiet.map((x) => x.kind), ['badge', 'goal', 'lesson']);
+  assert.equal(celebrationOf({ badges: ['summit'], xp: 0 }).big, null);
+});
+
+test('backfillFlair gives rule badges every start, outside the once-only guard', () => {
+  const s = { ...defaultState(), streak: { count: 9, lastDay: '2026-12-14' }, ui: { flairBackfilled: true } };
+  const r = backfillFlair(s, NOW, MODS);
+  assert.equal(r.state.badges.packRunner, NOW);
+});
