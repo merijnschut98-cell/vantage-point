@@ -14,6 +14,7 @@ const SHELL = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
   'brand/tokens.css', 'brand/mark.svg', 'brand/mark-on-dark.svg',
+  'brand/mountain.webp', 'brand/ken/sit.webp', 'brand/ken/walk.webp', 'brand/ken/back.webp',
   'fonts/Fraunces-Variable.woff2', 'fonts/Fraunces-Italic-Variable.woff2', 'fonts/Inter-Variable.woff2', 'fonts/Inter-Italic-Variable.woff2',
   'fonts/JetBrainsMono-Variable.woff2', 'fonts/JetBrainsMono-Italic-Variable.woff2',
   'src/app.js', 'src/i18n.js',
