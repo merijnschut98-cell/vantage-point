@@ -637,3 +637,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-14 | Review look wave 1 (tasks 1-4, 8) | opus | 29 | 4 min | 169k | DONE: Ken medal backfill never ran for old learners (fixed), ken before titles, one wolf on module screen; medal list not built yet |
 | 2026-12-14 | Look Task 5: the view at lesson end | sonnet | 34 | 9 min | 163k | DONE: mountain with route dots, wolf in corner, one button, rest behind More |
 | 2026-12-14 | Look Task 6: home, where you stand | sonnet | 35 | 9 min | 158k | DONE: standing panel with four levels, Continue card with Ken |
+| 2026-12-14 | Look Task 7: e2e/look.mjs, Ken in medal list, tracked labels | sonnet | 43 | 11 min | 167k | DONE: 20 screens ok at 390/320 light/dark |

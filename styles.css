@@ -962,7 +962,7 @@ html.figure-full-open, html.figure-full-open body { overflow: hidden; }
 
 /* Lesson step indicator: Guess · Read · Example · Check. */
 .steps { list-style: none; margin: 0 0 12px; padding: 0; display: flex; gap: 4px; }
-.lesson-place { margin: 0 0 8px; font-family: var(--font-mono); font-size: var(--text-xs); }
+.lesson-place { margin: 0 0 8px; font-family: var(--font-read, var(--font-body)); font-size: var(--text-sm); color: var(--muted); }
 .step {
   flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px 8px; text-align: center;
   font-size: var(--text-sm); font-weight: 500; color: var(--muted);
