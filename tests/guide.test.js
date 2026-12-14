@@ -262,13 +262,15 @@ test('every home shows at most one Andon and one guide line, also with the daily
   }
 });
 
-const sayOf = (root) => root.querySelector('.guide-greeting .guide-say').textContent;
+// Look Task 6: on a course home Ken sits in the Continue card; on the start screen he still greets.
+const sayEl = (root) => root.querySelector('.guide-greeting .guide-say') || root.querySelector('.course-today .guide-say');
+const sayOf = (root) => sayEl(root).textContent;
 const isDayOrStep = (txt) => tNl('guideHome').includes(txt) || /^Vandaag: één stap\. Begin met /.test(txt) || txt === tNl('courseWhy_done');
 
 test('every home with the goal half done: a separate small goal line (XP today / goal) under the bubble; the bubble is never the XP left', () => {
   for (const subject of ['start', 'speak', 'pm', 'eng']) {
     const root = renderHomeOf(subject, halfDone());
-    const line = root.querySelector('.guide-greeting .goal-line');
+    const line = root.querySelector('.guide-greeting .goal-line') || root.querySelector('.goal-line');
     if (subject === 'speak') {
       // Speaking: only the goal line, small beside the tower; no bubble to compare with.
       assert.ok(line, 'speak: goal line');
@@ -281,9 +283,9 @@ test('every home with the goal half done: a separate small goal line (XP today /
     // The clearer wording: what is left to do, not a second "x van y" beside the ring.
     assert.equal(line.textContent, 'Nog 12 XP tot je dagdoel.');
     assert.equal(line.tagName, 'P');
-    assert.notEqual(line, root.querySelector('.guide-greeting .guide-say'), 'not Andon\'s sentence');
+    assert.notEqual(line, sayEl(root), 'not Andon\'s sentence');
     assert.doesNotMatch(sayOf(root), /XP/, `${subject}: the greeting no longer carries the XP left`);
-    assert.ok(isDayOrStep(sayOf(root)), `${subject}: ${sayOf(root)}`);
+    assert.ok(subject === 'pm' || subject === 'eng' ? sayOf(root).length > 3 : isDayOrStep(sayOf(root)), `${subject}: ${sayOf(root)}`);
     assert.equal(renderHomeOf(subject, stOn()).querySelector('.goal-line'), null, 'nothing done yet: no goal line');
     assert.equal(renderHomeOf(subject, { ...stOn(), xpDays: { '2026-11-02': 30 } }).querySelector('.goal-line'), null, 'goal reached: no goal line');
   }
@@ -292,9 +294,9 @@ test('every home with the goal half done: a separate small goal line (XP today /
 test('Andon names the step instead of pointing below (Projects and Engineering homes, the start screen)', () => {
   for (const subject of ['pm', 'eng']) {
     const root = renderHomeOf(subject, stOn());
-    assert.match(sayOf(root), /^Vandaag: één stap\. Begin met \S/, subject);
+    // the Continue card's button names the step; Ken's bubble says why and never points below
+    assert.match(root.querySelector('.course-today .today-go').textContent, /Verder met \S/, subject);
     assert.doesNotMatch(sayOf(root), /hieronder/);
-    assert.equal(root.querySelector('.guide-greeting').getAttribute('data-line'), 'step');
   }
   assert.doesNotMatch(sayOf(renderHomeOf('start', stOn())), /hieronder|below/);
 });
@@ -341,7 +343,7 @@ test('everything done on the Projects home: the done sentence is said once (Ando
   const st = { ...stOn(), courses: { pm: { lessons, sessions: [], tests: tested } } };
   const count = (root) => root.textContent.split(tNl('courseWhy_done')).length - 1;
   const root = renderHomeOf('pm', st);
-  assert.equal(root.querySelector('.guide-greeting').getAttribute('data-line'), 'done');
+  assert.equal(root.querySelector('.course-today').getAttribute('data-reason'), 'done');
   assert.equal(count(root), 1);
   assert.equal(root.querySelectorAll('.map-place.is-next').length, 0, 'the map marks nothing');
   // with the guide off the card keeps the sentence

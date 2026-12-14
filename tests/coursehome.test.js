@@ -61,3 +61,38 @@ test('zoneGroups: the zones of the map, same names and order, with their modules
   assert.equal(zoneGroups('eng', engMap).find((g) => g.field.id === 'eng.field.run').modules.length, 4);
   assert.deepEqual(zoneGroups('eng', null), null, 'no map, no zones: the tracks stay');
 });
+
+// Look Task 6: the home shows one standing panel above one Continue card with exactly one bubble.
+import { installFakeDom } from './fixtures/fakedom.js';
+import { defaultState } from '../src/core/storage.js';
+import { translator } from '../src/i18n.js';
+installFakeDom();
+const { courseHome, continueLine } = await import('../src/ui/coursehome.js');
+const fakeApp = (state) => ({
+  t: translator('en'), lang: 'en', state, today: () => '2026-12-14', go() {}, setState() {}, openModule: () => new Promise(() => {}),
+});
+test('course home: one .standing panel above the start card, which holds exactly one .bubble', () => {
+  const el = courseHome(fakeApp(defaultState()), 'eng');
+  assert.equal(el.querySelectorAll('.standing').length, 1);
+  const kids = el.children;
+  const iStand = kids.findIndex((k) => k.classList.contains('standing'));
+  const iCard = kids.findIndex((k) => k.classList.contains('course-today'));
+  assert.ok(iStand >= 0 && iCard > iStand, 'panel above the card');
+  assert.equal(el.querySelectorAll('.course-today .bubble').length, 1);
+  assert.equal(el.querySelectorAll('.bubble').length, 1, 'one Ken bubble on the screen');
+  assert.equal(el.querySelectorAll('.course-today .today-go').length, 1);
+});
+test('course home with the guide off: no wolf, no bubble, the same sentence as text, the panel stays', () => {
+  const s = { ...defaultState(), settings: { ...defaultState().settings, guide: false } };
+  const el = courseHome(fakeApp(s), 'eng');
+  assert.equal(el.querySelectorAll('.bubble').length, 0);
+  assert.equal(el.querySelectorAll('img.guide').length, 0);
+  assert.equal(el.querySelectorAll('.standing').length, 1);
+  assert.ok(el.querySelector('.course-today .today-why').textContent.length > 3);
+});
+test('continueLine: reviews due say the status; a split lesson says what is left', () => {
+  const t = translator('en');
+  assert.match(continueLine(t, 'en', { reason: 'lesson' }, null, 3), /3 questions are waiting/);
+  assert.match(continueLine(t, 'en', { reason: 'lesson', part: { index: 1, total: 4 } }, null, 0), /3 micro lessons are left/);
+  assert.match(continueLine(t, 'en', { reason: 'lesson', part: { index: 3, total: 4 } }, null, 0), /One micro lesson is left/);
+});
