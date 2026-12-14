@@ -228,3 +228,23 @@ test('renderModule review: a Speaking module still to come never opens; it goes 
   renderModule(a.app, { subject: 'speak', moduleId: 'speak.words' }, fakeRoot());
   assert.deepEqual(a.calls.map((c) => c.slice(0, 2)), [['setSubject', 'speak']]);
 });
+
+// Badges (Task 3): opening the look back test unlocks lookBack and says so.
+test('renderModule: the look back open button unlocks the lookBack badge and toasts it', () => {
+  const meta = MODULES.find((m) => m.id === 'pm.intake');
+  const basis = meta.topics.map((x) => x.levels[0]);
+  const base = defaultState();
+  const state = { ...base, courses: { ...base.courses, pm: { ...base.courses.pm, lessons: Object.fromEntries(basis.map((id) => [id, { passed: 1 }])) } } };
+  const { app, calls } = fakeApp(state);
+  const toasts = [];
+  app.toast = (x) => toasts.push(x);
+  const root = fakeRoot();
+  renderModule(app, { subject: 'pm', moduleId: 'pm.intake' }, root);
+  const open = root.querySelector('.look-back-open');
+  assert.ok(open, 'the sheet shows');
+  assert.equal((app.state.badges || {}).lookBack, undefined, 'not before the button');
+  open.click();
+  assert.equal(typeof app.state.badges.lookBack, 'number');
+  assert.deepEqual(toasts, [app.t('badgeUnlocked', app.t('badge_lookBack'))]);
+  assert.equal(calls.at(-1)[1], 'test');
+});

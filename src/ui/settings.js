@@ -1,4 +1,4 @@
-import { goalPicker } from './flairui.js';
+import { goalPicker, unlockBadgeToast } from './flairui.js';
 import { h, aiErrorText } from './dom.js';
 import { syncSection } from './sync.js';
 import { ico } from './icons.js';
@@ -194,7 +194,7 @@ export function renderSettings(app, _params, root) {
     h('header', { class: 'top' }, h('h1', { class: 'round-title' }, t('settingsTitle')), status),
     h('main', { class: 'screen settings' },
       group('language',
-        segmented(s.lang, [['nl', 'Nederlands'], ['en', 'English']], (v) => set({ lang: v }, true))),
+        segmented(s.lang, [['nl', 'Nederlands'], ['en', 'English']], (v) => { const changed = v !== s.lang; set({ lang: v }, true); if (changed) unlockBadgeToast(app, 'bilingual'); })),
       // Sync between devices, above the coach: most people need it before a key.
       syncSection(app),
       group('coach',

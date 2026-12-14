@@ -12,7 +12,7 @@ import { loadOpeners, loadIntroTexts } from '../content/courses/index.js';
 import { openerInline } from './opener.js';
 import { pathModel } from './pathmap.js';
 import { filmStep, introFilm, closeFilms, filmButton } from './film.js';
-import { guideIntro, guideIntroSeen } from './flairui.js';
+import { guideIntro, guideIntroSeen, unlockBadgeToast } from './flairui.js';
 import { drillTile } from './home.js';
 import { speakModuleModel, comingTopicsOf } from '../core/speakmodules.js';
 import { lookBackSheet } from './lookback.js';
@@ -157,7 +157,7 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
     sheet = lookBackSheet(app, {
       moduleId: meta.id,
       level,
-      onOpen: () => app.go('test', { subject: meta.subject, moduleId: meta.id, testId: levelTestId(meta.id, level), from: FROM_MODULE }),
+      onOpen: () => { unlockBadgeToast(app, 'lookBack'); app.go('test', { subject: meta.subject, moduleId: meta.id, testId: levelTestId(meta.id, level), from: FROM_MODULE }); },
       onLater: () => sheet.remove(),
     });
   }

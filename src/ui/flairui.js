@@ -6,6 +6,7 @@ import { ico } from './icons.js';
 import { storedMedal, medalFor, goalProgress, goalOf, GOALS, setGoal, storedTitle, titleNextNeeds, TIERS, hasKenMedal } from '../core/flair.js';
 import { isStreakAlive, levelFromXp, dayKey } from '../core/progress.js';
 import { celebrationOf } from '../core/flair.js';
+import { unlockBadge, badgeTs } from '../core/badges.js';
 import { cheerOn, cueFor, play as playCue } from '../core/sound.js';
 import { guide, guideSays, guideLine, guideOn, statusModel, statusLine, andonIntroSeen, markAndonIntroSeen } from './guide.js';
 import { dueSignal } from '../core/course.js';
@@ -152,6 +153,15 @@ export function medalsLine(t, state, subject) {
   return hasKenMedal(state) ? `${line} · ${t('kenMedalName')}` : line;
 }
 
+// A badge unlocked from the UI (language, look back): stored once, told once with a toast.
+// True when it was new. `now` is a parameter for tests.
+export function unlockBadgeToast(app, id, now = Date.now()) {
+  if (badgeTs(app.state, id) !== null) return false;
+  app.setState(unlockBadge(app.state, id, now));
+  app.toast(app.t('badgeUnlocked', app.t('badge_' + id)));
+  return true;
+}
+
 // ---- The celebration ----
 // One composed moment inside the done card: the guide lights its segments
 // bottom to top (or the existing mark when the guide is off), the daily ring
@@ -224,7 +234,11 @@ export function celebration(app, result, { mark = null, play = playCue, subject 
   const t = app.t;
   const c = celebrationOf(result);
   const miss = outcome === 'miss';
-  if (!c.big && !miss) return { nodes: [mark], big: null, summary: '', after: false };
+  if (!c.big && !miss) {
+    // A retake gives no celebration, but a badge it unlocked is stored, so it is still told, quietly.
+    const lines = c.quiet.filter((x) => x.kind === 'badge').map((x) => h('p', { class: 'quiet-line small' }, itemText(t, app.lang, x)));
+    return { nodes: [mark, ...lines], big: null, summary: '', after: false };
+  }
   const today = app.today();
   const all = [c.big, ...c.quiet].filter(Boolean);
   // On a miss a title or medal earned on the way (stored by awardFlair) is still told, as a quiet line.

@@ -216,3 +216,50 @@ test('dueFor: the speaking home counts its prompt reviews and the course reviews
   const skipped = { ...withCourse, courses: { ...withCourse.courses, speak: { ...((withCourse.courses || {}).speak || { lessons: {} }), dueSkip: day } } };
   assert.equal(dueFor(app(skipped, [{}]), 'speak'), 1, 'a skipped speaking queue stays quiet, the prompts do not');
 });
+
+// ---- Badges in the UI (Task 3) ----
+const { unlockBadgeToast } = await import('../src/ui/flairui.js');
+
+test('celebration: a zero-XP retake that unlocked a badge tells it as a quiet line', () => {
+  const c = celebration(celebApp(), { xp: 0, medals: [], titles: [], badges: ['earlyWolf'] }, { mark: mark(), play: () => {} });
+  const el = wrap(c.nodes);
+  assert.equal(c.big, null);
+  assert.deepEqual(el.querySelectorAll('.quiet-line').map((x) => x.textContent), ['Badge behaald: Vroege wolf']);
+  assert.ok(el.querySelector('.done-mark'), 'the mark stays');
+  assert.equal(el.querySelectorAll('.celebrate-big').length, 0);
+});
+
+test('unlockBadgeToast: stores the badge and toasts its name once; a known badge stays silent', () => {
+  const toasts = [];
+  const app = { t, lang: 'nl', state: defaultState(), setState(s) { this.state = s; }, toast: (x) => toasts.push(x) };
+  assert.equal(unlockBadgeToast(app, 'bilingual', 5), true);
+  assert.equal(app.state.badges.bilingual, 5);
+  assert.deepEqual(toasts, [t('badgeUnlocked', t('badge_bilingual'))]);
+  assert.equal(unlockBadgeToast(app, 'bilingual', 9), false);
+  assert.equal(app.state.badges.bilingual, 5);
+  assert.equal(toasts.length, 1);
+});
+
+test('the done screen heads the unlocked milestones with the badges title', async () => {
+  const { renderDone } = await import('../src/ui/done.js');
+  const app = { ...celebApp(), go() {} };
+  const root = document.createElement('div');
+  renderDone(app, { xp: 10, milestones: ['firstWords'] }, root);
+  const heads = root.querySelectorAll('h2').map((x) => x.textContent);
+  assert.ok(heads.includes(t('badgesUnlockedTitle')));
+  assert.ok(root.textContent.includes(t('ms_firstWords')));
+});
+
+test('settings: picking the other language unlocks bilingual and toasts; picking the same one does not', async () => {
+  const { renderSettings } = await import('../src/ui/settings.js');
+  const toasts = [];
+  const app = { t, lang: 'nl', state: defaultState(), today: () => TODAY, go() {}, toast: (x) => toasts.push(x), setState(s) { this.state = s; }, updateSettings(p) { this.state = { ...this.state, settings: { ...this.state.settings, ...p } }; this.lang = this.state.settings.lang; } };
+  const root = document.createElement('div');
+  renderSettings(app, {}, root);
+  const pick = (label) => root.querySelectorAll('.segmented button').find((x) => x.textContent === label).click();
+  pick('Nederlands');
+  assert.equal((app.state.badges || {}).bilingual, undefined, 'same language: nothing');
+  pick('English');
+  assert.equal(typeof app.state.badges.bilingual, 'number');
+  assert.deepEqual(toasts, [t('badgeUnlocked', t('badge_bilingual'))]);
+});
