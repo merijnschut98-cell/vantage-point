@@ -7,7 +7,7 @@
 // with the manifest. It reads the film list from the manifest, so films that the
 // app no longer uses are not copied. No key or password passes through this script:
 // wrangler uses the login from `wrangler login`.
-import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -21,7 +21,12 @@ if (!bucket && !check) {
   process.exit(1);
 }
 
-const manifest = JSON.parse(readFileSync(new URL('../src/content/courses/films/manifest.json', import.meta.url), 'utf8'));
+// The film list: the repository's manifest when this file sits in the repository,
+// otherwise the live site's copy, so the script also works as a single file.
+const LOCAL = new URL('../src/content/courses/films/manifest.json', import.meta.url);
+const manifest = existsSync(LOCAL)
+  ? JSON.parse(readFileSync(LOCAL, 'utf8'))
+  : await (await fetch('https://www.vantagepoint-academy.nl/src/content/courses/films/manifest.json')).json();
 const SOURCE = 'https://ysybqtdzcutmyabfwijl.supabase.co/storage/v1/object/public/films';
 const jobs = [];
 for (const [id, film] of Object.entries(manifest.films)) {
@@ -52,7 +57,7 @@ try {
     const file = join(dir, `${j.id}.${j.lang}.mp4`);
     writeFileSync(file, Buffer.from(await res.arrayBuffer()));
     execFileSync(npx, ['wrangler', 'r2', 'object', 'put', `${bucket}/${j.id}/${j.lang}.mp4`,
-      '--file', file, '--content-type', 'video/mp4', '--cache-control', 'public, max-age=31536000', '--remote'],
+      '--file', file, '--content-type', 'video/mp4', '--cache-control', 'public,max-age=31536000', '--remote'],
       { stdio: ['ignore', 'ignore', 'inherit'], shell: process.platform === 'win32' });
     rmSync(file);
     console.log(`${n}/${jobs.length}  ${j.id}/${j.lang}.mp4`);
