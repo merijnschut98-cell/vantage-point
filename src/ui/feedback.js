@@ -89,7 +89,7 @@ export function renderFeedback(app, params, root) {
     else if (completedQuests.length) play('quest', app.state.settings);
     completedQuests.forEach((id, i) => setTimeout(() => app.toast(`${t('questDone')}: ${t(`quest_${id}`)} · +15 XP`), i * 900));
     if (newMilestones.length) {
-      const msg = newMilestones.length === 1 ? t('milestoneToast', t(`ms_${newMilestones[0]}`)) : t('milestonesToast', newMilestones.length);
+      const msg = newMilestones.length === 1 ? t('badgeUnlocked', t(`ms_${newMilestones[0]}`)) : t('badgesUnlockedToast', newMilestones.length);
       setTimeout(() => app.toast(msg), completedQuests.length * 900);
     }
     // v16 flair: a title, medal or the daily goal outside a lesson session

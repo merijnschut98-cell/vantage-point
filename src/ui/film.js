@@ -12,6 +12,7 @@ import { h } from './dom.js';
 import { ico } from './icons.js';
 import { figureTheme, figureAvailable } from './figure.js';
 import { say, hush } from '../core/voice.js';
+import { markFilmSeen, filmIdOf } from '../core/badges.js';
 
 const REF = /^([a-z]+(?:\.[a-z0-9]+)+)(?:#([1-9]))?$/;
 
@@ -258,6 +259,12 @@ const segNodes = (seg) => seg.map((p) => (typeof p === 'string' ? p
 // The Film step's body. text(): the lesson's own text, the last fallback.
 // onSeen (v17): called once when the video plays to its end. The HTML film
 // sends no "last scene" message to this page, so only the video reports it.
+// A film watched to the end is remembered by its id (for the film buff badge); a URL that is no app film is ignored.
+export function noteFilmSeen(app, url) {
+  const id = filmIdOf(url);
+  if (id) app.setState(markFilmSeen(app.state, id));
+}
+
 export function filmStep(app, lesson, level, { text, onSeen = () => {} } = {}) {
   const t = app.t;
   const lang = app.lang === 'en' ? 'en' : 'nl';
@@ -315,7 +322,7 @@ export function filmStep(app, lesson, level, { text, onSeen = () => {} } = {}) {
       cacheFilm(vid.url).then((ok) => { if (ok) kept(); else { keep.disabled = false; keep.replaceChildren(ico('download'), ' ', t('filmKeepFailed')); } });
     };
     Promise.resolve().then(() => globalThis.caches && globalThis.caches.open(FILMS_CACHE)).then((c) => c && c.match(vid.url)).then((hit) => { if (hit) kept(); }).catch(() => {});
-    video.addEventListener('ended', () => { if (!seen) { seen = true; onSeen(); } cacheFilm(vid.url).then((ok) => { if (ok) kept(); }); });
+    video.addEventListener('ended', () => { if (!seen) { seen = true; noteFilmSeen(app, vid.url); onSeen(); } cacheFilm(vid.url).then((ok) => { if (ok) kept(); }); });
     // speed: 1× · 1,25× · 1,5×, the same for every film on this device
     const rate = (r) => { video.defaultPlaybackRate = r; video.playbackRate = r; };
     const speed = h('button', { type: 'button', class: 'btn btn-ghost small film-speed', 'aria-label': t('filmSpeed') }, speedLabel(speedPref.read(), lang));

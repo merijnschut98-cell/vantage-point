@@ -806,3 +806,16 @@ test('films never reuse the player\'s own class names (a render hides .fp-bar an
     }
   }
 });
+
+test('a film watched to the end is remembered by its id; a URL that is no app film is ignored', async () => {
+  const { noteFilmSeen } = await import('../src/ui/film.js');
+  const app = { state: { filmsSeen: [] }, setState(s) { this.state = s; } };
+  noteFilmSeen(app, 'https://pub-abc.r2.dev/eng.joining.arc/nl.mp4?v=1');
+  assert.deepEqual(app.state.filmsSeen, ['eng.joining.arc']);
+  noteFilmSeen(app, 'https://pub-abc.r2.dev/eng.joining.arc/en.mp4');
+  assert.deepEqual(app.state.filmsSeen, ['eng.joining.arc'], 'the same film twice counts once');
+  noteFilmSeen(app, 'http://example.com/x.mp4');
+  assert.deepEqual(app.state.filmsSeen, ['eng.joining.arc']);
+  const src = fs.readFileSync(new URL('../src/ui/film.js', import.meta.url), 'utf8');
+  assert.match(src, /'ended', \(\) => \{ if \(!seen\) \{ seen = true; noteFilmSeen\(app, vid\.url\)/, 'the ended handler records it');
+});
