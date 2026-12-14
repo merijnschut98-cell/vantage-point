@@ -180,7 +180,7 @@ h1.round-title { margin: 0; }
 }
 .card-title, .today-label {
   font-family: var(--font-read); font-size: var(--text-sm); font-weight: 500;
-  letter-spacing: var(--tracking-label); color: var(--muted); margin: 0 0 8px; line-height: 1.4;
+  letter-spacing: 0; color: var(--muted); margin: 0 0 8px; line-height: 1.4;
 }
 .card-title:not(:first-child) { margin-top: 16px; }
 .section-title { font-size: var(--text-base); margin: 8px 0 0; }
@@ -1316,7 +1316,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .tour-subject { display: flex; align-items: center; gap: 8px; margin: 0; font-size: var(--text-lg); color: var(--heading); }
 .tour-subject .ico { color: var(--accent-dark); }
 .tour-line, .tour-counts { margin: 0; }
-.tour-counts { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted); letter-spacing: var(--tracking-label); }
+.tour-counts { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted); }
 .tour-zones { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
 .tour-zone { width: 100%; display: flex; align-items: center; gap: 8px; padding: 8px 4px; min-height: 44px; background: none; border: 0; border-bottom: 1px solid var(--border-subtle); color: var(--heading); font: inherit; text-align: left; cursor: pointer; }
 .tour-zones li:last-child .tour-zone { border-bottom: 0; }
