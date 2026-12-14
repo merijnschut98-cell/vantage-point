@@ -640,3 +640,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-14 | Look Task 7: e2e/look.mjs, Ken in medal list, tracked labels | sonnet | 43 | 11 min | 167k | DONE: 20 screens ok at 390/320 light/dark |
 | 2026-12-14 | Final review look branch (tasks 1-8) | opus | 28 | 4 min | 153k | DONE: no must-fix; walked line now counts parts done, unused bubble option dropped |
 | 2026-12-14 | Builder check, badges design | opus | 15 | 3 min | 126k | 7 questions, all settled as Claude's calls |
+| 2026-12-14 | Badges Task 1: catalogue, rules, strings | sonnet | 15 | 4 min | 143k | DONE: 16 tests added, merged |
