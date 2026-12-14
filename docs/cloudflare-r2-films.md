@@ -46,7 +46,7 @@ In a terminal, in the repository folder:
 
 ```
 npx wrangler login
-node scripts/r2-copy-films.mjs --bucket vantage-films
+node scripts/r2-copy-films.mjs --bucket vantage-films --public https://pub-<letters>.r2.dev
 ```
 
 - `wrangler login` opens your browser once; allow it. No key is typed anywhere.

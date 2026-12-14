@@ -1,8 +1,9 @@
 // Copy every film the app uses from Supabase storage to a Cloudflare R2 bucket.
 // Run on your own computer, after `npx wrangler login`:
-//   node scripts/r2-copy-films.mjs --bucket vantage-films
+//   node scripts/r2-copy-films.mjs --bucket vantage-films --public https://pub-xxxx.r2.dev
 //   node scripts/r2-copy-films.mjs --bucket vantage-films --check https://pub-xxxx.r2.dev
-// The first form uploads (it skips nothing, so a rerun simply overwrites).
+// The first form uploads; with --public it skips films already in R2, so a rerun resumes.
+// Each film gets four tries; a film that still fails is listed at the end.
 // The second form uploads nothing: it asks R2 for each film and compares the size
 // with the manifest. It reads the film list from the manifest, so films that the
 // app no longer uses are not copied. No key or password passes through this script:
@@ -47,22 +48,44 @@ if (check) {
 }
 
 const npx = process.platform === 'win32' ? 'npx.cmd' : 'npx';
+const publicUrl = arg('--public');
+// Already in R2 with the right size (needs --public): skipped, so a rerun resumes.
+async function present(j) {
+  if (!publicUrl) return false;
+  try {
+    const r = await fetch(`${publicUrl.replace(/\/$/, '')}/${j.id}/${j.lang}.mp4`, { method: 'HEAD' });
+    return r.ok && Number(r.headers.get('content-length')) === j.bytes;
+  } catch { return false; }
+}
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const dir = mkdtempSync(join(tmpdir(), 'films-'));
 let n = 0;
+const failed = [];
 try {
   for (const j of jobs) {
     n++;
-    const res = await fetch(`${SOURCE}/${j.id}/${j.lang}.mp4`);
-    if (!res.ok) throw new Error(`download failed: ${j.id}/${j.lang}.mp4 (${res.status})`);
-    const file = join(dir, `${j.id}.${j.lang}.mp4`);
-    writeFileSync(file, Buffer.from(await res.arrayBuffer()));
-    execFileSync(npx, ['wrangler', 'r2', 'object', 'put', `${bucket}/${j.id}/${j.lang}.mp4`,
-      '--file', file, '--content-type', 'video/mp4', '--cache-control', 'public,max-age=31536000', '--remote'],
-      { stdio: ['ignore', 'ignore', 'inherit'], shell: process.platform === 'win32' });
-    rmSync(file);
-    console.log(`${n}/${jobs.length}  ${j.id}/${j.lang}.mp4`);
+    if (await present(j)) { console.log(`${n}/${jobs.length}  ${j.id}/${j.lang}.mp4  already there`); continue; }
+    let done = false;
+    for (let attempt = 1; attempt <= 4 && !done; attempt++) {
+      try {
+        const res = await fetch(`${SOURCE}/${j.id}/${j.lang}.mp4`);
+        if (!res.ok) throw new Error(`download ${res.status}`);
+        const file = join(dir, `${j.id}.${j.lang}.mp4`);
+        writeFileSync(file, Buffer.from(await res.arrayBuffer()));
+        execFileSync(npx, ['wrangler', 'r2', 'object', 'put', `${bucket}/${j.id}/${j.lang}.mp4`,
+          '--file', file, '--content-type', 'video/mp4', '--cache-control', 'public,max-age=31536000', '--remote'],
+          { stdio: ['ignore', 'ignore', 'ignore'], shell: process.platform === 'win32' });
+        rmSync(file, { force: true });
+        done = true;
+      } catch (e) {
+        console.log(`   try ${attempt} failed for ${j.id}/${j.lang}.mp4, waiting before the next try`);
+        await wait(attempt * 10000);
+      }
+    }
+    if (done) console.log(`${n}/${jobs.length}  ${j.id}/${j.lang}.mp4`);
+    else { failed.push(`${j.id}/${j.lang}.mp4`); console.log(`${n}/${jobs.length}  ${j.id}/${j.lang}.mp4  FAILED, moving on`); }
   }
 } finally {
   rmSync(dir, { recursive: true, force: true });
 }
-console.log('done. Now run the --check form with the public URL of the bucket.');
+console.log(failed.length ? `done, ${failed.length} failed: run the same command again to retry them` : 'done. Now run the --check form with the public URL of the bucket.');
