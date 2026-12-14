@@ -99,6 +99,50 @@ const SCREENS = [
     },
   },
   { name: 'module-lookback', setup: async (page) => { await seed(page, stateOf({ basis: true })); await page.evaluate(([m]) => window.__app.go('module', { subject: 'eng', moduleId: m }), [MODULE]); await page.locator('.look-back').waitFor(); } },
+  {
+    name: 'badges',
+    setup: async (page) => {
+      const st = stateOf();
+      st.milestones = ['firstWords', 'threeDays'];
+      st.kenMedal = { ts: Date.UTC(2026, 10, 3, 12) };
+      st.badges = { earlyWolf: Date.UTC(2026, 11, 3, 6), lookBack: Date.UTC(2026, 11, 5, 9) };
+      await seed(page, st);
+      await page.evaluate(() => window.__app.go('badges'));
+      await page.locator('.badges-grid').waitFor();
+    },
+    extra: async (page, check) => {
+      check((await page.locator('.badge-btn').count()) === 24, 'the shelf has 24 badges');
+      const cols = await page.evaluate(() => new Set([...document.querySelectorAll('.badge-btn')].slice(0, 6).map((b) => Math.round(b.getBoundingClientRect().left))).size);
+      check(cols === 3, `the grid has 3 columns (${cols})`);
+    },
+  },
+  {
+    name: 'badge-sheet',
+    setup: async (page) => {
+      const st = stateOf();
+      st.badges = { earlyWolf: Date.UTC(2026, 11, 3, 6) };
+      await seed(page, st);
+      await page.evaluate(() => window.__app.go('badges'));
+      await page.locator('.badges-grid').waitFor();
+      await page.locator('.badge-btn[data-id="earlyWolf"]').click();
+      await page.locator('.badge-sheet').waitFor();
+    },
+    extra: async (page, check) => {
+      const b = await page.locator('.badge-sheet').boundingBox();
+      const vp = page.viewportSize();
+      check(b && b.x >= 0 && b.x + b.width <= vp.width && b.y >= 0 && b.y + b.height <= vp.height + 1, `the sheet lies inside the screen (${JSON.stringify(b)})`);
+      check(await page.evaluate(() => document.activeElement && document.activeElement.classList.contains('badge-sheet-close')), 'focus is on the close button');
+    },
+  },
+  {
+    name: 'badge-sheet-secret',
+    setup: async (page) => {
+      await seed(page, stateOf());
+      await page.evaluate(() => window.__app.go('badges'));
+      await page.locator('.badge-btn[data-id="curious"]').click();
+      await page.locator('.badge-sheet').waitFor();
+    },
+  },
 ];
 
 async function run(browser, server, out, size, scheme, screen) {

@@ -4,7 +4,7 @@ import { levelFromXp, DRILLS, dayKey } from '../core/progress.js';
 import { navBar } from './home.js';
 import { weeklyReview } from '../core/review.js';
 import { calibration, localCalibration, skillRadar, listenCalibration } from '../core/calibration.js';
-import { MILESTONES } from '../core/milestones.js';
+import { badgesCard } from './badges.js';
 import { masteryOf } from '../core/mastery.js';
 import { masteryBadge } from './home.js';
 import { subjectBar } from './subjectbar.js';
@@ -24,6 +24,7 @@ function courseProgress(app, subject) {
   return h('main', { class: 'screen progress course-progress' },
     titleCard(app, subject),
     goalCard(app),
+    badgesCard(app),
     h('section', { class: 'card' },
       h('h2', { class: 'card-title' }, t('courseOwned')),
       sum.tracks.filter((x) => x.total).map((x) => h('div', { class: 'week-row' },
@@ -188,23 +189,6 @@ function skillCard(app) {
     h('p', { class: 'small muted' }, r.source === 'coach' ? t('skillsCoach', coached) : t('skillsLocal')));
 }
 
-// One vertical path: reached (checked), the next one highlighted, the rest muted.
-function journeyCard(app) {
-  const t = app.t;
-  const have = new Set(app.state.milestones || []);
-  const next = MILESTONES.find((m) => !have.has(m.id));
-  return h('section', { class: 'card journey-card' },
-    h('h2', { class: 'card-title' }, t('journeyTitle')),
-    h('ol', { class: 'journey' }, MILESTONES.map((m) => {
-      const state = have.has(m.id) ? 'reached' : m === next ? 'next' : 'later';
-      return h('li', { class: `ms ${state}` },
-        h('span', { class: 'ms-dot', 'aria-hidden': 'true' }, state === 'reached' ? ico('check') : ''),
-        h('span', { class: 'ms-text' },
-          h('b', {}, t(`ms_${m.id}`), state === 'next' ? h('small', { class: 'ms-next' }, ` · ${t('journeyNext')}`) : null),
-          h('small', {}, t(`msHow_${m.id}`))));
-    })));
-}
-
 // What he learned from real events (My real week reflections).
 function reflectionsCard(app) {
   const t = app.t;
@@ -307,7 +291,7 @@ export function renderProgress(app, _params, root) {
         h('div', { class: 'stat' }, h('b', {}, minutes), h('span', {}, t('minutesSpoken')))),
       h('button', { class: 'btn btn-ghost week-btn', onclick: () => app.go('weekly') }, ico('calendar'), ' ', t('weekChange')),
       reflectionsCard(app),
-      journeyCard(app),
+      badgesCard(app),
       skillCard(app),
       calibrationCard(app),
       wordsCard(app),

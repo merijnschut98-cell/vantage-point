@@ -42,6 +42,7 @@ import { renderGlossary } from './ui/glossary.js';
 import { renderApply } from './ui/apply.js';
 import { renderListenback } from './ui/listenback.js';
 import { renderModule } from './ui/modulescreen.js';
+import { renderBadges } from './ui/badges.js';
 
 const SCREENS = {
   home: renderHome,
@@ -64,6 +65,7 @@ const SCREENS = {
   apply: renderApply,
   listenback: renderListenback,
   module: renderModule,
+  badges: renderBadges,
 };
 
 const storage = (() => {
