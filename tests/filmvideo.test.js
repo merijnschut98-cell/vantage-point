@@ -574,7 +574,7 @@ test('render mode shows no caption band: the video subtitles come from its WebVT
 
 // ------------------------------------------------------------ the manifest
 test('manifest: the public URL pattern and an entry per film and language', () => {
-  assert.equal(MANIFEST_BASE, 'https://ysybqtdzcutmyabfwijl.supabase.co/storage/v1/object/public/films');
+  assert.equal(MANIFEST_BASE, 'https://pub-11fcc989fdb04e8cb2f67d14e92da596.r2.dev');
   assert.equal(filmUrl(MANIFEST_BASE, 'eng.machining.turning', 'en'), `${MANIFEST_BASE}/eng.machining.turning/en.mp4`);
   const m1 = manifestWith(null, 'eng.x.y', 'nl', { dur: 181.26, bytes: 9000000, scenes: [0, 20.5] });
   assert.equal(m1.base, MANIFEST_BASE);
@@ -645,7 +645,7 @@ test('the manifest floor accepts the shortest narration the kit lets through', (
   assert.ok(MIN_VIDEO_S <= words / FASTEST_WPS, `${words} words at ${FASTEST_WPS} words a second is ${(words / FASTEST_WPS).toFixed(1)} s, under the ${MIN_VIDEO_S} s floor`);
 });
 
-test('the committed manifest: every film has nl and en, an https URL on the films bucket, sizes and durations', () => {
+test('the committed manifest: every film has nl and en, an https URL in the R2 films bucket, sizes and durations', () => {
   const m = JSON.parse(fs.readFileSync('src/content/courses/films/manifest.json', 'utf8'));
   assert.equal(m.base, MANIFEST_BASE);
   assert.ok(Object.keys(m.films).length >= 1);
@@ -659,7 +659,7 @@ test('the committed manifest: every film has nl and en, an https URL on the film
       assert.ok(v.bytes > 100000 && v.bytes < 60e6, `${id} ${lang}: ${v.bytes} bytes`);
       assert.ok(fs.existsSync(v.vtt) && fs.readFileSync(v.vtt, 'utf8').startsWith('WEBVTT'), `${id} ${lang}: captions ${v.vtt}`);
       assert.ok(v.scenes[0] === 0 && v.scenes.every((s, i) => i === 0 || s > v.scenes[i - 1]) && v.scenes.at(-1) < v.dur, `${id} ${lang}: scene starts`);
-      assert.match(videoOf(m, id, lang).url, /^https:\/\/[a-z]+\.supabase\.co\/storage\/v1\/object\/public\/films\/[a-z0-9._]+\/(nl|en)\.mp4\?v=\d+$/);
+      assert.match(videoOf(m, id, lang).url, /^https:\/\/pub-[a-f0-9]{32}\.r2\.dev\/[a-z0-9._]+\/(nl|en)\.mp4\?v=\d+$/);
     }
   }
 });
@@ -749,7 +749,12 @@ test('byte ranges: the response parts (206 with Content-Range, 200 for no range,
 });
 
 test('the film URL test: only the public films bucket', () => {
-  const { isFilmUrl } = rangeLib();
+  const { isFilmUrl, movedFilmUrl } = rangeLib();
+  assert.equal(isFilmUrl('https://pub-11fcc989fdb04e8cb2f67d14e92da596.r2.dev/eng.machining.turning/nl.mp4?v=12'), true);
+  assert.equal(isFilmUrl('https://pub-11fcc989fdb04e8cb2f67d14e92da596.r2.dev/other/x.png'), false);
+  assert.equal(isFilmUrl('https://pub-00000000000000000000000000000000.r2.dev/eng.x/nl.mp4'), false);
+  assert.equal(movedFilmUrl('https://ysybqtdzcutmyabfwijl.supabase.co/storage/v1/object/public/films/eng.x.y/nl.mp4?v=9'), 'https://pub-11fcc989fdb04e8cb2f67d14e92da596.r2.dev/eng.x.y/nl.mp4?v=9');
+  assert.equal(movedFilmUrl('https://pub-11fcc989fdb04e8cb2f67d14e92da596.r2.dev/eng.x.y/nl.mp4'), null);
   assert.equal(isFilmUrl('https://ysybqtdzcutmyabfwijl.supabase.co/storage/v1/object/public/films/eng.machining.turning/nl.mp4'), true);
   assert.equal(isFilmUrl('https://ysybqtdzcutmyabfwijl.supabase.co/storage/v1/object/public/other/x.mp4'), false);
   assert.equal(isFilmUrl('https://evil.example/storage/v1/object/public/films/x/nl.mp4'), false);

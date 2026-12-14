@@ -41,4 +41,5 @@ Every `Agent` call carries an explicit `model` (`haiku`, `sonnet`, `opus` or `fa
 - Decisions for Merijn are asked as multiple choice. When the permission check refuses an agent's commit and its checks are green, the integrator commits it (Merijn, 4 Dec); the integrator always pushes, after the checks.
 - The live plan and its queue: `docs/superpowers/plans/2026-11-18-v18-merijn-improvements.md`.
 - Film length (Merijn, 14 Nov): a video is as long as its content needs. A minute, or even half a minute, is enough when that says it; do not pad a film to reach a length. Every film brief gives the length as "what the content needs", not a target to fill.
+- Film files (Merijn, 14 Dec): the MP4s live in the Cloudflare R2 bucket `vantage-films`, no longer in Supabase storage. Merijn uploads new ones with wrangler (`docs/cloudflare-r2-films.md`, "Later: new films"); Claude has no R2 key.
 - Film rules and the integrator notes: `docs/superpowers/plans/2026-11-11-v16-notes.md`. Background plan: `docs/superpowers/plans/2026-11-13-v17-big-picture.md`.

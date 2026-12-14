@@ -4,7 +4,7 @@
 // module does not upgrade reliably. Reminder texts are precomputed by the page.
 
 const META = 'spraakwater-meta';
-const CACHE = 'vantage-point-v717';
+const CACHE = 'vantage-point-v718';
 // Films (v14b): MP4s from the public Supabase bucket, put here by the page after
 // a first full view (src/ui/film.js, cacheFilm). Never precached; kept across
 // shell versions.
@@ -76,8 +76,18 @@ self.addEventListener('install', (e) => {
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
     .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== META && k !== FILMS).map((k) => caches.delete(k))))
+    .then(moveKeptFilms)
     .then(() => self.clients.claim()));
 });
+
+// Films kept offline under their old Supabase address move to their R2 address, so nothing is downloaded again.
+function moveKeptFilms() {
+  return caches.open(FILMS).then((c) => c.keys().then((reqs) => Promise.all(reqs.map((req) => {
+    const to = movedFilmUrl(req.url);
+    if (!to) return null;
+    return c.match(req).then((res) => (res ? c.put(to, res) : null)).then(() => c.delete(req));
+  })))).catch(() => {});
+}
 
 // Same-origin: cache first, refresh in the background. Everything else: network.
 self.addEventListener('fetch', (e) => {

@@ -187,7 +187,7 @@ export function filmButton(app, ref, level, { video = false, text = null, labelK
 // is missing too, the lesson's own text, so the learner is never stuck.
 
 export const MANIFEST_URL = 'src/content/courses/films/manifest.json';
-const BASE = /^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\/films$/;
+const BASE = /^https:\/\/pub-[a-f0-9]{32}\.r2\.dev$/;
 
 // The video of film `id` in the app language, opened at a start scene (1-based).
 export function videoOf(manifest, id, lang, scene = null) {
