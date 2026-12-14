@@ -7,6 +7,7 @@ import { masteryOf } from './mastery.js';
 import { DRILL_GROUPS } from './layout.js';
 import { finalTestId, GOLD_PCT } from './testrules.js';
 import { settleParts } from './micro.js';
+import { kenMedalEarned } from './lookback.js';
 
 export { creditXp, XP_DAYS_KEEP, GOALS, DEFAULT_GOAL, goalOf, goalProgress, goalJustReached, setGoal, isPerfect } from './xp.js';
 
@@ -73,6 +74,10 @@ export function newSpeakMedals(state, now, groups = DRILL_GROUPS) {
     return rankOf(tier) > rankOf(storedSpeakMedal(state, g.id)) ? [{ groupId: g.id, tier }] : [];
   });
 }
+
+// ---- Ken's name medal ----
+// Not a tier of the lesson medals: one seal with his name, stored as state.kenMedal = { ts }.
+export const hasKenMedal = (state) => !!(state && state.kenMedal && typeof state.kenMedal.ts === 'number');
 
 // ---- Titles ----
 // Merijn's answers (Q2): Leerling, Gezel, Vakman, Meester (i18n title_1..4).
@@ -175,7 +180,10 @@ export function awardFlair(state, now, modules = MODULES) {
   if (titles.length) {
     next = { ...next, titles: { ...(next.titles || {}), ...Object.fromEntries(titles.map((t) => [t.subject, { rank: t.rank, ts: now }])) } };
   }
-  return { state: next, medals, speakMedals, titles };
+  // Ken's name medal: a one-off, earned with the first passed level test, told once.
+  const ken = !hasKenMedal(next) && kenMedalEarned(next, modules);
+  if (ken) next = { ...next, kenMedal: { ts: now } };
+  return { state: next, medals, speakMedals, titles, ken };
 }
 
 // After a sync merge: what another device earned is stored here too, quietly
@@ -188,6 +196,11 @@ export const afterSync = (state, now, modules = MODULES) => awardFlair(settlePar
 // titles quietly, never silver or gold (old sessions did not log hints).
 // Once per device (ui.flairBackfilled); a summary for one quiet line.
 export function backfillFlair(state, now, modules = MODULES) {
+  // Ken's medal for a learner who already passed a level test comes whatever the device's
+  // flair backfill says (it ran long ago): stored here, shown once as a celebration on the next open.
+  if (!hasKenMedal(state) && kenMedalEarned(state, modules)) {
+    state = { ...state, kenMedal: { ts: now }, ui: { ...(state.ui || {}), kenPending: true } };
+  }
   const ui = state.ui || {};
   if (ui.flairBackfilled) return { state, summary: null };
   let next = state;
@@ -219,6 +232,7 @@ export function celebrationOf(result) {
   const r = result || {};
   const items = [
     ...(r.titles || []).map((x) => ({ kind: 'title', ...x })),
+    ...(r.ken ? [{ kind: 'ken' }] : []),
     ...(r.medals || []).map((x) => ({ kind: 'medal', ...x })),
     ...(r.speakMedals || []).map((x) => ({ kind: 'medal', ...x })),
     ...(r.goalReached ? [{ kind: 'goal' }] : []),

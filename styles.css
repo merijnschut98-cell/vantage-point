@@ -1087,28 +1087,6 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 @keyframes vp-light { from { opacity: 0.35; } }
 @keyframes vp-draw { from { stroke-dashoffset: var(--draw-from, 100); } }
 
-/* The guide: Andon, a stack light. Housing in hairline heading, tones from the card. */
-.guide { display: inline-flex; flex: none; line-height: 0; }
-.guide-svg { height: 100%; width: auto; overflow: visible; }
-.guide-32 { height: 32px; }
-.guide-48 { height: 48px; }
-.guide-64 { height: 64px; }
-.guide-svg path, .guide-svg ellipse { stroke: var(--heading); stroke-width: 0.35; stroke-linejoin: round; }
-.guide-svg .g-halo { fill: var(--line); stroke: none; opacity: 0.6; }
-.guide-svg .t-top { fill: var(--card); }
-.guide-svg .t-left { fill: color-mix(in srgb, var(--line) 55%, var(--card)); }
-.guide-svg .t-right { fill: var(--line); }
-.guide-svg .g-screw { fill: var(--heading); }
-.guide-svg .g-seg .t-top { fill: color-mix(in srgb, var(--line) 40%, var(--card)); }
-.guide-svg .g-seg.on .t-top { fill: color-mix(in srgb, var(--accent) 70%, var(--card)); }
-.guide-svg .g-seg.on .t-left { fill: var(--accent); }
-.guide-svg .g-seg.on .t-right { fill: color-mix(in srgb, var(--accent) 75%, var(--heading)); }
-.guide-svg .g-seg.warn .t-top { fill: color-mix(in srgb, var(--ok) 70%, var(--card)); }
-.guide-svg .g-seg.warn .t-left { fill: var(--ok); }
-.guide-svg .g-seg.warn .t-right { fill: color-mix(in srgb, var(--ok) 75%, var(--heading)); }
-.guide-svg .g-seg.on, .guide-svg .g-seg.warn { animation: vp-light var(--motion-base) var(--ease-entrance) both; }
-.guide-svg.s-celebrate .g-mid { animation-delay: var(--motion-stagger); }
-.guide-svg.s-celebrate .g-top { animation-delay: calc(2 * var(--motion-stagger)); }
 .guide-line { display: flex; gap: 8px; align-items: center; margin: 8px 0 0; }
 .guide-line p { margin: 0; }
 
@@ -1320,25 +1298,10 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
    ran the zones past the card's edges and, at 320 px, scrolled the page sideways.)
    At 390 px it is 324 px wide: every place is still 58 px or more (checkMap's 44 px). */
 
-/* Andon visible (v17 Task 8): greets on the home screens, presents the module intro.
-   Decoration plus one line, never a button; the row keeps its height when the line goes. */
-.guide-72 { height: 72px; }
-.guide-80 { height: 80px; }
-.guide-96 { height: 96px; }
+/* Ken visible (v17 Task 8): greets on the home screens, presents the module intro.
+   A picture plus one line, never a button; the row keeps its height when the line goes. Look Task 3 below. */
 .guide-greeting { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 8px 0 4px; }
 .guide-greeting .goal-line { flex: 1 1 100%; margin: -4px 0 0; }
-.guide-figure { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; flex: none; }
-.guide-name { font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.06em; color: var(--heading); line-height: 1.2; }
-/* The line sits in a speech bubble whose tail points at the tower. */
-.guide-greeting .guide-say, .guide-intro .guide-say { position: relative; margin: 0; flex: 1; min-width: 0; padding: 8px 12px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); background: var(--card); font-size: var(--text-base); line-height: 1.4; color: var(--heading); overflow-wrap: anywhere; }
-.guide-greeting .guide-say::before, .guide-intro .guide-say::before { content: ''; position: absolute; left: -7px; top: 50%; width: 12px; height: 12px; margin-top: -8px; transform: rotate(45deg); background: var(--card); box-shadow: -1px 1px 0 var(--border-subtle); }
-@keyframes vp-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
-/* On track: the bottom light burns the brand success green (--good), as a
-   running andon does; petrol stays for the milestone lights. */
-.guide-svg.st-ok .g-seg.g-low.on .t-top { fill: color-mix(in srgb, var(--good) 70%, var(--card)); }
-.guide-svg.st-ok .g-seg.g-low.on .t-left { fill: var(--good); }
-.guide-svg.st-ok .g-seg.g-low.on .t-right { fill: color-mix(in srgb, var(--good) 75%, var(--heading)); }
-.guide-svg .g-seg.blink { animation: vp-blink calc(2 * var(--motion-slow)) ease-in-out 3; }
 .guide-intro { display: flex; align-items: center; gap: 12px; margin: 0 0 8px; }
 .guide-intro-text { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
 .guide-intro .module-intro-title { margin: 0; }
@@ -1585,3 +1548,52 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .part-jump:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; border-radius: 3px; }
 .part-bar-wrap::after { content: ''; position: absolute; left: calc(var(--done, 0) * 100%); top: 11px; width: 10px; height: 10px; transform: translateX(-50%); border-radius: 50%; background: var(--fill); pointer-events: none; }
 .part-bar-label { margin: 4px 0 0; font-size: var(--text-xs); }
+
+/* Look Task 3: Ken */
+/* The wolf is a painted picture on a transparent ground: no halo, no frame. Sizes are heights. */
+.guide { display: block; flex: none; width: auto; max-width: none; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+.guide-48 { height: 48px; }
+.guide-72 { height: 72px; }
+.guide-124 { height: 124px; }
+.guide.flip { transform: scaleX(-1); }
+.guide-says, .guide-greeting > .guide-says { display: flex; align-items: center; gap: 16px; width: 100%; min-width: 0; margin: 0; }
+.guide-greeting { flex-wrap: wrap; }
+/* The bubble: card surface, hairline, 14 px corners, a 10 px tail on the wolf's side. It wraps and never pushes the wolf off screen. */
+.guide-says .bubble, .guide-intro .bubble, .opener-guide .bubble {
+  position: relative; display: block; flex: 1 1 0; min-width: 0; margin: 0; padding: 12px 16px;
+  border: 1px solid var(--hairline, var(--border)); border-radius: 14px; background: var(--card); color: var(--ink);
+  font-family: var(--font-read, var(--font-body)); font-size: var(--text-base); font-weight: 400; line-height: 22px; text-align: left;
+  overflow-wrap: anywhere;
+}
+.guide-says .bubble::before, .guide-intro .bubble::before, .opener-guide .bubble::before {
+  content: ''; position: absolute; left: -6px; top: 20px; width: 10px; height: 10px; transform: rotate(45deg);
+  background: var(--card); box-shadow: -1px 1px 0 var(--hairline, var(--border));
+}
+.guide-intro .bubble, .opener-guide .bubble { margin-top: 8px; }
+.guide-intro .guide, .opener-guide .guide { align-self: flex-start; }
+.celebrate-head.has-bubble { justify-content: stretch; margin: 8px 0; }
+.review-head + .guide-says { margin: 8px 0 12px; }
+.test-intro > .guide-says { margin: 8px 0 12px; }
+/* On a card the bubble takes the page ground, so it still reads as a bubble. */
+.card .guide-says .bubble { background: var(--bg); }
+.card .guide-says .bubble::before { background: var(--bg); }
+
+/* Look Task 8: look back */
+.look-back { display: flex; align-items: flex-end; gap: 16px; margin: 0 0 16px; padding: 16px; background: var(--card, var(--bg)); border: 1px solid var(--hairline, var(--border)); border-radius: 14px; }
+.look-back-wolf { flex: none; line-height: 0; }
+.look-back-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.look-back-level { margin: 0; font-size: var(--text-base); line-height: 1.5; font-weight: 500; color: var(--muted); }
+.look-back-line { margin: 0; font-size: var(--text-md); line-height: 1.5; color: var(--heading, var(--ink)); overflow-wrap: anywhere; }
+.look-back-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.look-back-actions .btn { min-height: 44px; }
+.look-back-intro { margin: 0 0 8px; }
+.celebrate-ken { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: left; }
+.celebrate-ken .medal { flex-direction: column; }
+.celebrate-ken .medal-word { text-transform: none; letter-spacing: 0; font-size: var(--text-base); }
+.celebrate-ken .guide-says { width: 100%; }
+.ken-meaning { margin: 0; font-size: var(--text-base); line-height: 1.5; text-align: center; }
+.ken-medal-card { margin: 8px 0 16px; }
+@media (max-width: 360px) {
+  .look-back { flex-direction: column; align-items: stretch; }
+  .look-back-wolf { align-self: flex-start; }
+}

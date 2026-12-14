@@ -8,7 +8,7 @@ import { startQuiz, answerQuiz, backQuiz, continueQuiz, hintQuiz, skipQuiz, judg
 import { questionHint } from '../core/hint.js';
 import { kindOf, grade, answerText, valueText } from '../core/questionkinds.js';
 import { hasBody, kindBody } from './quizkinds.js';
-import { guide, guideLine } from './guide.js';
+import { guide, guideSays, guideLine } from './guide.js';
 
 const shown = (q, v) => valueText(q, v);
 const correct = (q) => answerText(q);
@@ -191,14 +191,15 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
   function reviewCard() {
     // a flagged question ("Klopt niet") is not a miss: it is left out of the score
     const misses = lastPass.filter((x) => !x.ok && !(flag && flag.isFlagged(x.q))).length;
-    // The guide reacts here, not per tap: all right lights the top (no line),
-    // a miss lights the middle ochre with one line, once per quiz.
-    const g = guide(app.state, { mood: misses ? 'wrong' : 'right', size: 32 });
-    const say = g && misses && !saidWrong ? guideLine(t, 'guideWrong', app.today ? app.today() : '') : null;
+    // The guide reacts here, not per tap: all right, Ken sits beside the heading
+    // (no line); a miss, he says one line in a bubble, once per quiz.
+    const say = guide(app.state) && misses && !saidWrong ? guideLine(t, 'guideWrong', app.today ? app.today() : '') : null;
     if (say) saidWrong = true;
+    const speaking = say ? guideSays(app.state, { mood: 'wrong', size: 48, line: say }) : null;
+    const g = speaking ? null : guide(app.state, { mood: misses ? 'wrong' : 'right', size: 48 });
     return h('section', { class: 'card quiz-review' },
       h('div', { class: 'review-head' }, g, h('h2', { class: 'card-title' }, misses ? t('quizReview') : t('quizClean'))),
-      say ? h('p', { class: 'guide-say small muted' }, say) : null,
+      speaking,
       // Where he used a hint: marked, so he sees what is not really his yet.
       lastPass.map(({ q, value, ok, hinted }) => (flag && flag.isFlagged(q) ? h('div', { class: 'review-row flagged' },
         h('p', { class: 'quiz-q' }, q.q),

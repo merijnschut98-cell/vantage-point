@@ -9,7 +9,7 @@ import { MODULES, isComing } from '../content/courses/index.js';
 import TIPS from '../content/tips.js';
 import { upcoming, needsReflection, unusedSkill } from '../core/realweek.js';
 import { EVENT_ICON, fmtDay, startRehearsal } from './realweek.js';
-import { startHead, subjectTitle, guideGreeting, goalLine, dueFor } from './flairui.js';
+import { startHead, kenMedalNode, subjectTitle, guideGreeting, goalLine, dueFor } from './flairui.js';
 import { guide, guideOn, statusModel } from './guide.js';
 import { goalProgress } from '../core/flair.js';
 import { h, DRILL_ICON, enableOnFail, rowCard } from './dom.js';
@@ -357,7 +357,7 @@ function flairNote(app, note) {
 
 // The start screen: under the Vantage Point name, one today card per subject,
 // and the streak and level in one quiet line.
-function renderStart(app, root, showBreak, note) {
+function renderStart(app, root, showBreak, note, ken = false) {
   const t = app.t;
   const s = app.state;
   const today = app.today();
@@ -370,8 +370,10 @@ function renderStart(app, root, showBreak, note) {
       startHead(app),
       tourEntry(app),
       flairNote(app, note),
-      // Andon right above the one begin button: "the one below" is that button.
-      guideGreeting(app, { subject: 'start', goal: true, pick: begin.subject === 'speak' ? null : begin }),
+      // Ken right above the one begin button: "the one below" is that button.
+      // One Ken bubble per screen: the one-time name medal takes the greeting's place that once.
+      ken ? h('section', { class: 'card ken-medal-card' }, kenMedalNode(app.t, app.state))
+        : guideGreeting(app, { subject: 'start', goal: true, pick: begin.subject === 'speak' ? null : begin }),
       beginButton(app, begin),
       h('p', { class: 'start-or muted small' }, t('startOr')),
       h('div', { class: 'start-cards' }, cards.map((c) => startCard(app, c))),
@@ -429,15 +431,15 @@ function subjectHeader(app) {
       s.freezes ? h('span', { class: 'freezes', title: t('freezesTitle') }, ico('snowflake'), ` ${s.freezes}`) : null));
 }
 
-// Andon on a subject home speaks only when he has something to say: the daily-goal line, small
-// beside the tower. No introduction here (that is the start screen's), no day line, no bubble.
+// Ken on a subject home speaks only when he has something to say: the daily-goal line, small
+// beside the wolf. No introduction here (that is the start screen's), no day line, no bubble.
 export function speakGreeting(app) {
   if (!guideOn(app.state)) return null;
   const line = goalLine(app);
   if (!line) return null;
   const status = statusModel({ due: dueFor(app, 'speak'), goalDone: goalProgress(app.state, app.today()).done });
   return h('div', { class: 'guide-greeting guide-quiet', 'data-subject': 'speak', 'data-line': 'goal', 'data-status': status.status },
-    guide(app.state, { mood: 'idle', size: 32, status }), line);
+    guide(app.state, { mood: 'idle', size: 48 }), line);
 }
 
 export function renderHome(app, _params, root) {
@@ -447,10 +449,10 @@ export function renderHome(app, _params, root) {
   // Gentle, once a day: the streak broke, but the total never resets. And,
   // on the start screen, the one-time flair line. Decided before drawing.
   const once = homeNotices(s, today, { broke: app.broke, onStart: app.subject === 'start' });
-  const { showBreak, note } = once;
+  const { showBreak, note, ken } = once;
   if (once.state !== s) app.setState(once.state);
 
-  if (app.subject === 'start') { renderStart(app, root, showBreak, note); return; }
+  if (app.subject === 'start') { renderStart(app, root, showBreak, note, ken); return; }
   // A course subject: its own home under the same header and bar.
   if (app.subject !== 'speak') {
     root.append(subjectHeader(app), subjectBar(app), courseHome(app, app.subject), navBar(app, 'home'));

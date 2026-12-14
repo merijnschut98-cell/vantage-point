@@ -1,106 +1,47 @@
-// The guide (v16 flair): "Andon", a small stack light like on every
-// production line. No face; its character is light and one short line.
-// Right lights the top segment petrol, a miss lights the middle ochre (never
-// red: a miss is not an alarm), a celebration lights all three bottom to top.
-// Drawn isometric like the course figures (azimuth 45°, elevation 30°; a lit
-// top, a left and a right side tone; painted bottom to top), about a dozen
-// solids. Every fill comes from a CSS class, so both themes come for free.
+// Ken, the guide: a painted wolf (brand/ken/) who speaks in a bubble. He has no
+// face to read: his posture and his words carry the meaning, and praise stays
+// sparing. Three poses: sitting and reading along, walking ahead, and sitting
+// with his back to us looking out. The picture is decoration (empty alt); what
+// he says is text.
 import { h } from './dom.js';
 
-const C = Math.cos(Math.PI / 6);
-const S = 0.5;
-const K = Math.SQRT2; // a circle of radius r on the floor: rx = r·√2·cos30, ry = r·√2·sin30
-const f = (n) => Math.round(n * 100) / 100;
-const pt = (x, y, z) => `${f((x - y) * C)},${f((x + y) * S - z)}`;
-
-// A box w × d from z0 to z1 on the axis: top, left (y+) and right (x+) faces.
-function box(w, d, z0, z1) {
-  const a = w / 2;
-  const b = d / 2;
-  return [
-    `<path class="t-left" d="M${pt(-a, b, z0)} L${pt(a, b, z0)} L${pt(a, b, z1)} L${pt(-a, b, z1)} Z"/>`,
-    `<path class="t-right" d="M${pt(a, b, z0)} L${pt(a, -b, z0)} L${pt(a, -b, z1)} L${pt(a, b, z1)} Z"/>`,
-    `<path class="t-top" d="M${pt(-a, -b, z1)} L${pt(a, -b, z1)} L${pt(a, b, z1)} L${pt(-a, b, z1)} Z"/>`,
-  ].join('');
-}
-
-// A cylinder of radius r from z0 to z1: left and right halves of the side, then the top.
-function cyl(r, z0, z1) {
-  const rx = f(r * K * C);
-  const ry = f(r * K * S);
-  const y0 = f(-z0);
-  const y1 = f(-z1);
-  return [
-    `<path class="t-left" d="M${-rx},${y0} L${-rx},${y1} A${rx} ${ry} 0 0 0 0,${f(y1 + ry)} L0,${f(y0 + ry)} A${rx} ${ry} 0 0 1 ${-rx},${y0} Z"/>`,
-    `<path class="t-right" d="M0,${f(y0 + ry)} L0,${f(y1 + ry)} A${rx} ${ry} 0 0 0 ${rx},${y1} L${rx},${y0} A${rx} ${ry} 0 0 1 0,${f(y0 + ry)} Z"/>`,
-    `<ellipse class="t-top" cx="0" cy="${y1}" rx="${rx}" ry="${ry}"/>`,
-  ].join('');
-}
-
-// Stack, bottom to top (z in world units).
-const SEG_R = 6;
-const SEG_H = 7;
-const LIT = { idle: [], right: ['g-top'], wrong: [], celebrate: ['g-low', 'g-mid', 'g-top'] };
-
-// Andon always shows how things stand (v17 Andon visible, point 1): the
-// bottom light burns petrol when nothing waits, the middle one burns ochre
-// when reviews are due (position says it too, not the colour alone), and the
-// top one joins when today's goal is reached. Milestone moods add to these.
-// Pure: the caller counts what is due.
+// How things stand, pure: the caller counts what is due.
 export function statusModel({ due = 0, goalDone = false } = {}) {
   const waiting = due > 0;
   return {
     status: waiting ? 'due' : 'ok',
+    due,
+    goalDone,
     on: [...(waiting ? [] : ['g-low']), ...(goalDone ? ['g-top'] : [])],
     warn: waiting ? ['g-mid'] : [],
-    // The light that blinks in the introduction: the status light.
     key: waiting ? 'g-mid' : 'g-low',
   };
 }
 
-export function guideSvg(mood = 'idle', { status = null, blink = false } = {}) {
-  const lit = [...(LIT[mood] || []), ...(status ? status.on : [])];
-  const warnSegs = [...(mood === 'wrong' ? ['g-mid'] : []), ...(status ? status.warn : [])];
-  const seg = (cls, z0) => `<g class="g-seg ${cls}${lit.includes(cls) ? ' on' : ''}${warnSegs.includes(cls) ? ' warn' : ''}${blink && status && status.key === cls ? ' blink' : ''}">${cyl(SEG_R, z0, z0 + SEG_H)}</g>`;
-  const screws = [[-7, -7], [7, -7], [7, 7], [-7, 7]].map(([x, y]) => {
-    const [sx, sy] = pt(x, y, 3).split(',');
-    return `<circle class="g-screw" cx="${sx}" cy="${sy}" r="0.6"/>`;
-  }).join('');
-  const parts = [
-    `<ellipse class="g-halo" cx="0" cy="${f(10 * K * S * 0.75)}" rx="${f(13 * K * C)}" ry="${f(13 * K * S)}"/>`,
-    `<g class="g-housing">${box(20, 20, 0, 3)}</g>`, // base plate
-    screws, // corner screws on the plate
-    `<g class="g-housing">${box(11, 11, 3, 5)}</g>`, // plinth
-    `<g class="g-housing">${cyl(1.6, 5, 10)}</g>`, // pole
-    `<g class="g-housing">${cyl(SEG_R + 0.5, 10, 10.8)}</g>`, // mounting flange
-    seg('g-low', 10.8),
-    `<g class="g-housing">${cyl(SEG_R + 0.4, 17.8, 18.6)}</g>`, // divider ring
-    seg('g-mid', 18.6),
-    `<g class="g-housing">${cyl(SEG_R + 0.4, 25.6, 26.4)}</g>`, // divider ring
-    seg('g-top', 26.4),
-    `<g class="g-housing">${cyl(SEG_R + 0.5, 33.4, 34.6)}</g>`, // cap
-    `<g class="g-housing">${cyl(2, 34.6, 36)}</g>`, // cap knob
-  ];
-  return `<svg class="guide-svg s-${mood}${status ? ` st-${status.status}` : ''}" viewBox="-20 -39 40 50" aria-hidden="true" focusable="false">${parts.join('')}</svg>`;
+// The sentence for a status: what waits, else the goal reached, else that all is clear.
+export function statusLine(t, model = {}) {
+  if (model.due > 0) return t('andonDue', model.due);
+  return t(model.goalDone ? 'andonGoal' : 'andonClear');
 }
+
+const POSE = { go: 'walk', view: 'back', celebrate: 'back' };
+export const poseFor = (mood) => POSE[mood] || 'sit';
 
 // The guide is on unless he turned it off in Settings (device-only).
 export const guideOn = (state) => !(state && state.settings && state.settings.guide === false);
 
-// The guide as an element (32 px beside a line, 64 px on a done card), or
-// null when it is turned off.
-export function guide(state, { mood = 'idle', size = 32, status = null, blink = false } = {}) {
+// Ken as a picture (48, 72 or 124 px high), or null when the guide is off.
+export function guide(state, { mood = 'idle', size = 48, flip = false } = {}) {
   if (!guideOn(state)) return null;
-  return h('span', { class: `guide guide-${size}`, 'aria-hidden': 'true', html: guideSvg(mood, { status, blink }) });
+  return h('img', { class: `guide guide-${size}${flip ? ' flip' : ''}`, src: `brand/ken/${poseFor(mood)}.webp`, alt: '', draggable: 'false' });
 }
 
-// The tower with his name under it: the drawing stays decorative, the name
-// (and, for a screen reader, how things stand) is text. Null with the guide off.
-export function guideFigure(state, { statusText = '', ...opts } = {}) {
-  const el = guide(state, opts);
-  if (!el) return null;
-  return h('span', { class: 'guide-figure' }, el,
-    h('span', { class: 'guide-name' }, 'Andon', statusText ? h('span', { class: 'sr' }, `: ${statusText}`) : null));
+// Ken with one bubble beside him. Null with the guide off or no line, so
+// nothing is left where he stood (no bubble without a speaker).
+export function guideSays(state, { mood = 'idle', size = 72, line = '' } = {}) {
+  const wolf = line ? guide(state, { mood, size }) : null;
+  if (!wolf) return null;
+  return h('div', { class: 'guide-says' }, wolf, h('p', { class: 'bubble guide-say' }, line));
 }
 
 // Has he introduced himself on this device? Device-only (state.ui), see storage.

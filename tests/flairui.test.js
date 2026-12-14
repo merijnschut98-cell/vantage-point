@@ -153,10 +153,9 @@ test('celebration shows one big moment and lists the others as quiet lines', () 
   assert.deepEqual(medal.querySelectorAll('.quiet-line').map((x) => x.className.includes('result-goal')), [true], 'only the goal line (UI phase 3)');
 });
 
-test('the end state is the rendered default (segments lit, ring at the new value) so reduced motion loses nothing', () => {
+test('the end state is the rendered default (Ken looking out, ring at the new value) so reduced motion loses nothing', () => {
   const el = wrap(celebration(celebApp(), { xp: 20, goalReached: true, medals: [], titles: [] }, { mark: mark(), play: () => {} }).nodes);
-  const g = el.querySelector('.guide').innerHTML;
-  for (const seg of ['g-low', 'g-mid', 'g-top']) assert.match(g, new RegExp(`${seg} on`));
+  assert.equal(el.querySelector('img.guide').getAttribute('src'), 'brand/ken/back.webp');
   const ring = el.querySelector('.goal-ring');
   assert.equal(ring.getAttribute('aria-label'), 'Dagdoel: 30 van 30 XP');
   assert.match(ring.querySelector('.gring-wrap').innerHTML, /stroke-dashoffset="0"/, 'drawn at the new value');

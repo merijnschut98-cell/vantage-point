@@ -67,6 +67,8 @@ const validMedal = (m) => isObject(m) && MEDAL_TIERS.includes(m.tier) && isTs(m.
 export const cleanMedals = (v, keys = null) => Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter(([k, m]) => (!keys || keys.includes(k)) && validMedal(m)).map(([k, m]) => [k, { tier: m.tier, ts: m.ts }]));
 export const cleanSpeakMedals = (v) => cleanMedals(v, SPEAK_GROUPS);
 export const cleanTitles = (v) => Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter(([k, t]) => ['eng', 'pm', 'speak'].includes(k) && isObject(t) && Number.isInteger(t.rank) && t.rank >= 1 && t.rank <= 4 && isTs(t.ts)).map(([k, t]) => [k, { rank: t.rank, ts: t.ts }]));
+// Ken's name medal (Look T8): { ts } once earned, else null. Never lowered; the earlier ts wins in a sync.
+export const cleanKenMedal = (v) => (isObject(v) && isTs(v.ts) ? { ts: v.ts } : null);
 const validCheck = (c) => isObject(c) && isDay(c.last) && Number.isInteger(c.best) && c.best >= 0 && Number.isInteger(c.total) && c.total >= c.best && (c.perfect === null || c.perfect === undefined || isTs(c.perfect));
 export const cleanChecks = (v) => Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter(([, c]) => validCheck(c)).map(([k, c]) => [k, { last: c.last, best: c.best, total: c.total, perfect: c.perfect ?? null }]));
 
@@ -134,6 +136,7 @@ export function load(backend, modules = MODULES) {
   merged.dailyGoal = cleanGoal(parsed.dailyGoal);
   merged.titles = cleanTitles(parsed.titles);
   merged.speakMedals = cleanSpeakMedals(parsed.speakMedals);
+  if (cleanKenMedal(parsed.kenMedal)) merged.kenMedal = cleanKenMedal(parsed.kenMedal); else delete merged.kenMedal;
   if (typeof merged.settings.guide !== 'boolean') merged.settings.guide = true;
   if (typeof merged.settings.cheer !== 'boolean') merged.settings.cheer = false;
   if (![10, 20, 40, 0].includes(merged.settings.reviewCap)) merged.settings.reviewCap = 20;
@@ -148,6 +151,9 @@ export function load(backend, modules = MODULES) {
   if ('subject' in merged.ui && !['start', 'speak', 'eng', 'pm'].includes(merged.ui.subject)) delete merged.ui.subject;
   // Andon has introduced himself on this device (device only: it is about this screen, not the learner).
   if ('andonIntro' in merged.ui && merged.ui.andonIntro !== true) delete merged.ui.andonIntro;
+  // The look-back sheets already shown on this device: a list of "<moduleId>:<level>" (device only).
+  if ('lookBack' in merged.ui) merged.ui.lookBack = Array.isArray(merged.ui.lookBack) ? merged.ui.lookBack.filter((x) => typeof x === 'string').slice(-400) : [];
+  if ('kenPending' in merged.ui && merged.ui.kenPending !== true) delete merged.ui.kenPending;
   if ('moreOpen' in merged.ui && typeof merged.ui.moreOpen !== 'boolean') delete merged.ui.moreOpen;
   // Which drill groups on the speaking home are open (device only).
   if ('drillGroups' in merged.ui) {

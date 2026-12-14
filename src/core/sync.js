@@ -4,7 +4,7 @@
 import { cleanParts } from './micro.js';
 import { cleanVoiceLog } from './voicelog.js';
 import { mergeUnclear, cleanUnclear } from './unclear.js';
-import { cleanPlans, cleanLessons, strings, cleanXpDays, cleanGoal, cleanMedals, cleanSpeakMedals, cleanTitles, cleanChecks, cleanTests, MEDAL_TIERS } from './storage.js';
+import { cleanPlans, cleanLessons, strings, cleanXpDays, cleanGoal, cleanMedals, cleanSpeakMedals, cleanTitles, cleanKenMedal, cleanChecks, cleanTests, MEDAL_TIERS } from './storage.js';
 
 const HISTORY_CAP = 200;
 const SESSIONS_CAP = 200;
@@ -207,6 +207,7 @@ function clean(r) {
   out.unclear = cleanUnclear(r.unclear);
   out.titles = cleanTitles(r.titles);
   out.speakMedals = cleanSpeakMedals(r.speakMedals);
+  if (cleanKenMedal(r.kenMedal)) out.kenMedal = cleanKenMedal(r.kenMedal); else delete out.kenMedal;
   if (isObj(r.courses)) {
     out.courses = Object.fromEntries(Object.entries(r.courses).map(([k, c]) => [k, isObj(c) ? { ...c, ...(isObj(c.lessons) ? { lessons: cleanLessons(c.lessons) } : {}), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests) } : c]));
   }
@@ -244,6 +245,7 @@ export function mergeStates(local, remote) {
   m.xpDays = perKey(cleanXpDays(l.xpDays), r.xpDays, Math.max);
   m.dailyGoal = laterGoal(l.dailyGoal, r.dailyGoal);
   m.titles = mergeTitles(l.titles, r.titles);
+  { const a = cleanKenMedal(l.kenMedal); const b = cleanKenMedal(r.kenMedal); const k = a && b ? (b.ts < a.ts ? b : a) : (a || b); if (k) m.kenMedal = k; else delete m.kenMedal; }
   m.speakMedals = perKey(cleanSpeakMedals(l.speakMedals), r.speakMedals, higher(tierRank));
   m.seen = perKey(l.seen, r.seen, Math.max);
   m.drillLevels = perKey(l.drillLevels, r.drillLevels, Math.max);
