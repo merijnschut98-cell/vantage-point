@@ -3,7 +3,7 @@
 // their word, never by colour alone (gold is retired; petrol is the accent).
 import { h } from './dom.js';
 import { ico } from './icons.js';
-import { storedMedal, medalFor, goalProgress, goalOf, GOALS, setGoal, storedTitle, titleNextNeeds, TIERS } from '../core/flair.js';
+import { storedMedal, medalFor, goalProgress, goalOf, GOALS, setGoal, storedTitle, titleNextNeeds, TIERS, hasKenMedal } from '../core/flair.js';
 import { isStreakAlive, levelFromXp, dayKey } from '../core/progress.js';
 import { celebrationOf } from '../core/flair.js';
 import { cheerOn, cueFor, play as playCue } from '../core/sound.js';
@@ -148,7 +148,8 @@ export function titleNextLine(t, state, subject, now) {
 export function medalsLine(t, state, subject) {
   const all = subject === 'speak' ? (state.speakMedals || {}) : ((((state.courses || {})[subject]) || {}).medals || {});
   const n = (tier) => Object.values(all).filter((m) => m && m.tier === tier).length;
-  return t('medalsCount', ...TIERS.map(n));
+  const line = t('medalsCount', ...TIERS.map(n));
+  return hasKenMedal(state) ? `${line} · ${t('kenMedalName')}` : line;
 }
 
 // ---- The celebration ----

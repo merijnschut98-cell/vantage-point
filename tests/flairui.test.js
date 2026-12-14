@@ -131,6 +131,8 @@ test('progress shows titleNext with the missing levels and medals', () => {
   assert.equal(titleNextLine(t, defaultState(), 'speak', NOW), t('titleNextSpeak', 'Leerling'));
   const medals = engWith({ medals: { 'eng.flow': { tier: 'gold', ts: 1 }, 'eng.quality': { tier: 'bronze', ts: 1 } } });
   assert.equal(medalsLine(t, medals, 'eng'), '1 brons · 0 zilver · 1 goud');
+  assert.equal(medalsLine(t, { ...medals, kenMedal: { ts: 5 } }, 'eng'), '1 brons · 0 zilver · 1 goud · Ken');
+  assert.equal(medalsLine(translator('en'), { ...defaultState(), kenMedal: { ts: 5 } }, 'speak').endsWith(' · Ken'), true);
 });
 
 // ---- The celebration (task 19) ----
