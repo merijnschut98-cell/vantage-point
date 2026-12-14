@@ -1619,3 +1619,29 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .course-today .guide-says { margin: 0 0 16px; }
 .course-today .today-go { margin-top: 0; min-height: 48px; }
 .goal-line { margin: 8px 0 0; }
+/* Look Task 5: the view */
+.lesson-view { text-align: left; margin: -16px -16px 0; }
+.view-hero { position: relative; overflow: hidden; line-height: 0; background: var(--card); border-bottom: 1px solid var(--hairline); }
+.view-mountain { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.view-route { position: absolute; inset: 0; pointer-events: none; }
+.view-route svg { display: block; width: 100%; height: 100%; }
+.view-route polyline { stroke: var(--card); stroke-width: 2px; stroke-dasharray: 1 6; stroke-linecap: round; }
+.route-dot { position: absolute; width: 14px; height: 14px; transform: translate(-50%, -50%); box-sizing: border-box; border-radius: 50%; background: var(--card); border: 2px solid var(--card); pointer-events: none; }
+.route-dot.done { background: var(--card); border-color: var(--accent); }
+.route-dot.summit { width: 18px; height: 18px; background: var(--accent); border-color: var(--card); }
+.view-wolf { position: absolute; right: 8px; bottom: -8px; pointer-events: none; }
+.view-body { display: flex; flex-direction: column; gap: 12px; padding: 20px 16px 8px; }
+.view-walked, .view-place { margin: 0; font-size: var(--text-sm); line-height: 1.5; }
+.view-title { margin: 0; font-family: var(--font-display); font-size: var(--text-xl); font-weight: 500; line-height: 1.2; color: var(--heading); }
+.view-gist { margin: 0; font-family: var(--font-read, var(--font-body)); font-size: var(--text-md); line-height: 1.6; color: var(--ink); }
+.view-quiet { display: flex; flex-direction: column; gap: 4px; }
+.view-quiet p { margin: 0; font-size: var(--text-sm); }
+.view-quiet .celebrate-ken { align-items: stretch; }
+.lesson-view .btn-primary { width: 100%; margin-top: 8px; min-height: 48px; }
+.view-back { align-self: center; min-height: 44px; }
+.lesson-view .more { border-top: 1px solid var(--hairline); padding-top: 4px; }
+.lesson-view .more > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--muted); font-size: var(--text-base); }
+.more-body { display: flex; flex-direction: column; gap: 12px; padding: 8px 0 16px; }
+.more-body .btn { width: 100%; justify-content: center; }
+.more-body .card { margin: 0; }
+.view-quiet .quiet-line, .view-quiet .xp-line { justify-content: flex-start; text-align: left; }

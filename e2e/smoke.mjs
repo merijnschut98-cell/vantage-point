@@ -659,7 +659,7 @@ await step('a full lesson: guess, read, example, quiz with one miss, review, pas
   if (!st.courses.eng.lessons['eng.flow.takt'].passed) throw new Error('lesson not passed');
   if (st.courseReviews['nl|eng.flow.takt#r0'].box !== 1 || st.courseReviews['nl|eng.flow.takt#r1'].box !== 2) throw new Error('queue boxes wrong');
   if (lesson.recall.length !== Object.keys(st.courseReviews).length) throw new Error('not every question scheduled');
-  await page.locator('.lesson-done ~ .btn', { hasText: 'Terug naar de cursus' }).click();
+  await page.locator('.lesson-done .btn', { hasText: 'Terug naar de cursus' }).click();
   await page.locator('.course-today .today-what', { hasText: /Lijnbalancering|De bottleneck/ }).waitFor();
   await page.locator('.subject-tab', { hasText: 'Spreken' }).click();
   await page.locator('.btn-hero').waitFor();
@@ -2653,7 +2653,7 @@ await step('use it this week: plan at lesson end, check back two days later', as
   await onePrimary(p, 'lesson done with the plan field');
   await p.locator('.plan-card .plan-input').fill('Als de planner maandag de takt noemt, dan vraag ik hoe die berekend is.');
   await shotP('90-plan-field');
-  await p.locator('.lesson-done ~ .btn', { hasText: 'Terug naar de cursus' }).click();
+  await p.locator('.lesson-done .btn', { hasText: 'Terug naar de cursus' }).click();
   await p.locator('.course-home').waitFor();
   let st = await p.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')));
   if (!st.courses.eng.plans[0] || !st.courses.eng.plans[0].text.startsWith('Als de planner')) throw new Error('plan not saved');
@@ -3010,7 +3010,7 @@ await step('polish: quiz back shows the earlier answer; Raden and Lezen buttons 
   await p.locator('.quiz-review .btn-primary').click();
   await p.locator('.lesson-done').waitFor();
   // The plan field directly under the done card; a quiet "Bewaard" after typing.
-  if (!(await p.locator('.lesson-done + .plan-card').count())) throw new Error('plan field is not right under the done card');
+  if (!(await p.locator('.lesson-done .more .plan-card').count())) throw new Error('plan field is not behind More on the view');
   await p.locator('.plan-card .plan-input').fill('Als de planner de takt noemt, vraag ik hoe die berekend is.');
   await p.locator('.plan-card .plan-saved[aria-live="polite"]', { hasText: 'Bewaard' }).waitFor({ timeout: 3000 });
   const draft = await p.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).ui.planDraft);
@@ -3249,7 +3249,7 @@ await step('module return: a lesson opened from the module screen ends on the mo
   await playLesson(p, 'eng', 'machining', 'eng.machining.tools');
   await onePrimary(p, 'lesson done (module origin)');
   // The next-level button keeps the origin: play the Expert lesson it opens.
-  await p.locator('.lesson-done ~ .next-level').click();
+  await p.locator('.lesson-done .btn-primary').click();
   await p.locator('.lesson-place', { hasText: 'Draaien · Expert' }).waitFor();
   await playLesson(p, 'eng', 'machining', 'eng.machining.quality');
   // The done card's primary opens the situation; it still carries the origin, so its primary returns to the module screen.

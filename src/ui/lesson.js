@@ -10,6 +10,7 @@ import { metaOf, placeOf, loadOpeners, loadPictures } from '../content/courses/i
 import { pictureSvg } from './picture.js';
 import { openerCard } from './opener.js';
 import { placeLabel } from './coursehome.js';
+import { lessonView } from './lessonview.js';
 import { runExplain, runExplainBack } from '../core/coursecoach.js';
 import { figureFrame } from './figure.js';
 import { filmStep, filmButton, closeFilms } from './film.js';
@@ -535,38 +536,47 @@ export function renderLesson(app, params, root) {
       return h('details', { class: 'card explain-back' }, h('summary', {}, t('ebTitle')), body);
     }
 
-    // In a topic module: the suggested next lesson, quiet (the primary stays the
-    // situation). From the module screen the module's own next; from a home the
-    // subject's next step, as the start card says (another module's title first).
-    function nextLevelBtn() {
+    // In a topic module: the suggested next lesson. From the module screen the module's own next;
+    // from a home the subject's next step, as the start card says (another module's title first).
+    function nextStep() {
       if (!place) return null;
       const next = !meta ? null : lessonEndNext(app.state, meta, lesson.id, (params || {}).from === FROM_MODULE);
       if (!next) return null;
       const other = next.moduleId !== meta.id ? metaOf(next.moduleId) : null;
       const at = placeLabel(t, app.lang, next.lessonId);
-      const label = other ? [other.title[app.lang] || other.title.en, at].filter(Boolean).join(' · ') : at;
-      return h('button', { class: 'btn btn-ghost next-level', onclick: () => app.go('lesson', nextParams(params, { subject, moduleId: next.moduleId, lessonId: next.lessonId })) },
-        ico('chevron-right'), ' ', t('nextLevel', label));
+      const label = other ? [other.title[app.lang] || other.title.en, at].filter(Boolean).join(' \u00b7 ') : at;
+      return { label, go: () => app.go('lesson', nextParams(params, { subject, moduleId: next.moduleId, lessonId: next.lessonId })) };
     }
 
-    // The done card: the celebration lives inside it (v16 flair); a retake
-    // passes quietly with the existing mark.
+    // The end of a lesson is the view (look Task 5): the mountain, the gist, one button on.
+    // The celebration's own Ken figure gives way to the wolf in the picture (one Ken, one bubble
+    // at most); a medal's bubble stays. Plan, guess, explain back, situation and say-it sit behind More.
     function done(res) {
       finished = true;
-      const xp = res.xp;
-      const c = celebration(app, res, { mark: h('p', { class: 'done-mark' }, ico('graduation-cap')), subject });
-      show(h('section', { class: `card lesson-done${c.big ? ' celebrate' : ''}` },
-        ...ledByResult(c, [
-          h('h2', { class: 'card-title' }, t('lessonPassed')),
-          xp ? h('p', { class: 'xp-line xp-rise' }, res.bonusXp ? t('lessonBonusLine', res.partXp, res.bonusXp) : `+${xp} XP`) : h('p', { class: 'muted' }, t('lessonRetake'))]),
-        h('p', { class: 'muted small' }, t('lessonComesBack'))),
-      planCard(),
-      guessCard(),
-      explainBack(),
-      h('button', { class: 'btn btn-primary btn-big', onclick: () => app.go('situation', nextParams(params, { subject, moduleId, lessonId: lesson.id })) }, ico('drama'), ' ', t('openSituation')),
-      nextLevelBtn(),
-      h('button', { class: 'btn btn-ghost', onclick: () => app.startSayIt(subject, moduleId, lesson.id) }, ico('mic'), ' ', t('openSayIt')),
-      h('button', { class: 'btn btn-ghost', onclick: exit }, t('backToCourse')));
+      const c = celebration(app, res, { mark: h('p', { class: 'done-mark' }, ico('graduation-cap')), subject, say: false });
+      const told = c.nodes.filter((n) => n && !/\b(celebrate-head|done-mark)\b/.test(n.className || ''));
+      const step = nextStep();
+      main.replaceChildren(lessonView(app, {
+        lesson,
+        partsDone: parts ? doneSet().size : 1,
+        partsTotal: parts ? parts.length : 1,
+        place: placeText,
+        celebration: [
+          res.xp ? h('p', { class: 'xp-line xp-rise' }, res.bonusXp ? t('lessonBonusLine', res.partXp, res.bonusXp) : `+${res.xp} XP`) : h('p', { class: 'muted' }, t('lessonRetake')),
+          ...told,
+        ],
+        next: step,
+        onNext: step && step.go,
+        onBack: exit,
+        more: [
+          h('button', { class: 'btn btn-ghost', onclick: () => app.go('situation', nextParams(params, { subject, moduleId, lessonId: lesson.id })) }, ico('drama'), ' ', t('openSituation')),
+          h('button', { class: 'btn btn-ghost', onclick: () => app.startSayIt(subject, moduleId, lesson.id) }, ico('mic'), ' ', t('openSayIt')),
+          explainBack(),
+          planCard(),
+          guessCard(),
+          h('p', { class: 'muted small' }, t('lessonComesBack')),
+        ],
+      }));
     }
 
     // v17 Task 19: the first time he opens a lesson at level 2 to 4 of a topic,
