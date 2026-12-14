@@ -634,3 +634,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-14 | Look Task 3: Ken the wolf with a bubble | sonnet | 57 | 12 min | 200k | DONE: painted wolf, bubble, kenIntro, no learner-facing Andon |
 | 2026-12-14 | Look Task 4: lesson part line | sonnet | 21 | 8 min | 115k | DONE: 2 px line, petrol dot, "2 of 5" (key partLine; partOf was taken) |
 | 2026-12-14 | Look Task 8: look back and Ken's medal | sonnet | 40 | 7 min | 174k | DONE: look-back card per level test, ken medal with backfill |
+| 2026-12-14 | Review look wave 1 (tasks 1-4, 8) | opus | 29 | 4 min | 169k | DONE: Ken medal backfill never ran for old learners (fixed), ken before titles, one wolf on module screen; medal list not built yet |
+| 2026-12-14 | Look Task 5: the view at lesson end | sonnet | 34 | 9 min | 163k | DONE: mountain with route dots, wolf in corner, one button, rest behind More |
+| 2026-12-14 | Look Task 6: home, where you stand | sonnet | 35 | 9 min | 158k | DONE: standing panel with four levels, Continue card with Ken |
