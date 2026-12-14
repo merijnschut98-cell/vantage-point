@@ -9,7 +9,7 @@ import { MODULES, isComing } from '../content/courses/index.js';
 import TIPS from '../content/tips.js';
 import { upcoming, needsReflection, unusedSkill } from '../core/realweek.js';
 import { EVENT_ICON, fmtDay, startRehearsal } from './realweek.js';
-import { startHead, subjectTitle, guideGreeting, goalLine, dueFor } from './flairui.js';
+import { startHead, kenMedalNode, subjectTitle, guideGreeting, goalLine, dueFor } from './flairui.js';
 import { guide, guideOn, statusModel } from './guide.js';
 import { goalProgress } from '../core/flair.js';
 import { h, DRILL_ICON, enableOnFail, rowCard } from './dom.js';
@@ -357,7 +357,7 @@ function flairNote(app, note) {
 
 // The start screen: under the Vantage Point name, one today card per subject,
 // and the streak and level in one quiet line.
-function renderStart(app, root, showBreak, note) {
+function renderStart(app, root, showBreak, note, ken = false) {
   const t = app.t;
   const s = app.state;
   const today = app.today();
@@ -371,7 +371,9 @@ function renderStart(app, root, showBreak, note) {
       tourEntry(app),
       flairNote(app, note),
       // Ken right above the one begin button: "the one below" is that button.
-      guideGreeting(app, { subject: 'start', goal: true, pick: begin.subject === 'speak' ? null : begin }),
+      // One Ken bubble per screen: the one-time name medal takes the greeting's place that once.
+      ken ? h('section', { class: 'card ken-medal-card' }, kenMedalNode(app.t, app.state))
+        : guideGreeting(app, { subject: 'start', goal: true, pick: begin.subject === 'speak' ? null : begin }),
       beginButton(app, begin),
       h('p', { class: 'start-or muted small' }, t('startOr')),
       h('div', { class: 'start-cards' }, cards.map((c) => startCard(app, c))),
@@ -447,10 +449,10 @@ export function renderHome(app, _params, root) {
   // Gentle, once a day: the streak broke, but the total never resets. And,
   // on the start screen, the one-time flair line. Decided before drawing.
   const once = homeNotices(s, today, { broke: app.broke, onStart: app.subject === 'start' });
-  const { showBreak, note } = once;
+  const { showBreak, note, ken } = once;
   if (once.state !== s) app.setState(once.state);
 
-  if (app.subject === 'start') { renderStart(app, root, showBreak, note); return; }
+  if (app.subject === 'start') { renderStart(app, root, showBreak, note, ken); return; }
   // A course subject: its own home under the same header and bar.
   if (app.subject !== 'speak') {
     root.append(subjectHeader(app), subjectBar(app), courseHome(app, app.subject), navBar(app, 'home'));

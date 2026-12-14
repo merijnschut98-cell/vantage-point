@@ -15,6 +15,10 @@ import { filmStep, introFilm, closeFilms, filmButton } from './film.js';
 import { guideIntro, guideIntroSeen } from './flairui.js';
 import { drillTile } from './home.js';
 import { speakModuleModel, comingTopicsOf } from '../core/speakmodules.js';
+import { lookBackSheet } from './lookback.js';
+import { newLookBacks, markLookBack } from '../core/lookback.js';
+import { FROM_MODULE } from '../core/moduleexit.js';
+import { levelTestId } from '../core/testrules.js';
 import { topicsSection, moduleEnd, levelTestRows, continueButton } from './coursehome.js';
 
 // The module of an id, or null (a deep link or a restored session may point at
@@ -141,6 +145,20 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
       if (typeof card.title.focus === 'function') card.title.focus({ preventScroll: true });
     }, () => {});
   });
+  // The look back: the first time the screen opens after a level test opens, one sheet at a time.
+  // Marked shown on either button (and at once, so a redraw never shows it a second time).
+  const pending = newLookBacks(app.state).find((x) => x.moduleId === meta.id);
+  let sheet = null;
+  if (pending) {
+    const { level } = pending;
+    app.setState(markLookBack(app.state, meta.id, level));
+    sheet = lookBackSheet(app, {
+      moduleId: meta.id,
+      level,
+      onOpen: () => app.go('test', { subject: meta.subject, moduleId: meta.id, testId: levelTestId(meta.id, level), from: FROM_MODULE }),
+      onLater: () => sheet.remove(),
+    });
+  }
   root.append(h('main', { class: 'screen module-screen' },
     h('button', { class: 'btn btn-quiet small lesson-back', onclick: () => app.setSubject(meta.subject) },
       ico('chevron-left'), ' ', t('backToCourse')),
@@ -151,6 +169,7 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
       model.field ? h('p', { class: 'module-field muted small' }, model.field.title[app.lang] || model.field.title.en) : null,
       model.fieldFilm ? h('div', { class: 'field-film' },
         filmButton(app, model.fieldFilm, null, { video: true, labelKey: 'fieldFilmWatch', text: () => h('p', { class: 'muted small' }, model.field.blurb[app.lang] || model.field.blurb.en) })) : null),
+    sheet,
     intro,
     // The next step sits right under the intro (UI phase 5, F8), not after the path and the tests.
     continueButton(app, meta, model.next, 'btn btn-primary module-continue'),

@@ -161,6 +161,7 @@ export function medalsLine(t, state, subject) {
 function itemText(t, lang, item) {
   if (item.kind === 'title') return t('titleNew', t(`title_${item.rank}`));
   if (item.kind === 'goal') return t('goalReached');
+  if (item.kind === 'ken') return t('kenMedalEarned');
   if (item.kind === 'medal') {
     const meta = item.moduleId ? MODULES.find((m) => m.id === item.moduleId) : null;
     const name = meta ? (meta.title[lang] || meta.title.en) : t(`group_${item.groupId}`);
@@ -169,12 +170,24 @@ function itemText(t, lang, item) {
   return `+${item.xp} XP`;
 }
 
-function bigNode(t, lang, big, subject) {
+// Ken's name medal: a one-off seal with his name (not a tier), and the meaning of the name in his
+// bubble, here and nowhere else. With the guide off the meaning is a plain line, so it is still told.
+export function kenMedalNode(t, state) {
+  const speech = guideSays(state, { mood: 'view', size: 72, line: t('kenMedal') });
+  return h('div', { class: 'celebrate-big celebrate-ken' },
+    h('span', { class: 'medal medal-ken medal-56' },
+      h('span', { class: 'seal-wrap', html: '<svg class="seal" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="seal-ring draw" cx="12" cy="12" r="10" pathLength="100" /><circle class="seal-fill" cx="12" cy="12" r="3.5" /></svg>' }),
+      h('span', { class: 'medal-word' }, t('kenMedalName'))),
+    speech || h('p', { class: 'ken-meaning' }, t('kenMedal')));
+}
+
+function bigNode(t, lang, big, subject, state = null) {
   if (big.kind === 'title') {
     return h('div', { class: 'celebrate-big celebrate-title' },
       h('p', { class: 'celebrate-kicker' }, t(`subject_${big.subject || subject}`)),
       h('h3', { class: 'celebrate-name' }, itemText(t, lang, big)));
   }
+  if (big.kind === 'ken') return kenMedalNode(t, state);
   if (big.kind === 'medal') {
     return h('div', { class: 'celebrate-big celebrate-medal' },
       medalSeal(t, big.tier, 56, { draw: true }),
@@ -233,7 +246,8 @@ export function celebration(app, result, { mark = null, play = playCue, subject 
     if (cue && cheerOn(app.state.settings)) play(cue, app.state.settings);
   }
   // The done line is Ken's one bubble; without a line he is just there (or the mark, with the guide off).
-  const figure = miss ? guide(app.state, { mood: 'wrong', size: 48 })
+  // The name medal brings his own Ken and bubble (one bubble per screen), so no second figure above it.
+  const figure = !miss && big.kind === 'ken' ? null : miss ? guide(app.state, { mood: 'wrong', size: 48 })
     : (doneLine ? guideSays(app.state, { mood: 'celebrate', size: 72, line: doneLine }) : (guide(app.state, { mood: 'celebrate', size: 72 }) || mark));
   return {
     big,
@@ -242,7 +256,7 @@ export function celebration(app, result, { mark = null, play = playCue, subject 
     goal: goalLine,
     nodes: [
       figure ? h('div', { class: `celebrate-head${miss ? ' result-andon' : ''}${doneLine ? ' has-bubble' : ''}` }, figure) : null,
-      miss ? null : bigNode(t, app.lang, big, subject),
+      miss ? null : bigNode(t, app.lang, big, subject, app.state),
       miss && result.xp > 0 ? h('p', { class: 'quiet-line small mono result-xp' }, `+${result.xp} XP`) : null,
       ...quiet,
       goalLine,

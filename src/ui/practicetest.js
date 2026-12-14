@@ -166,6 +166,7 @@ export function renderTest(app, params, root) {
   main.replaceChildren(
     h('section', { class: 'card test-intro' },
       h('h1', { class: 'card-title' }, title),
+      spec.type === 'level' ? h('p', { class: 'look-back-intro muted small' }, t('lookBackIntro', t(`level_${spec.level}`))) : null,
       guideSays(app.state, { mood: 'idle', size: 48, line: t('guideTest') }),
       intro,
       h('p', { class: 'small muted' }, spec.final ? t('testRulesFinal', PASS_PCT, GOLD_PCT) : t('testRules', PASS_PCT)),

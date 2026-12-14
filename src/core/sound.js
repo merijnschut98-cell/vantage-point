@@ -17,7 +17,7 @@ export const cheerOn = (settings) => soundOn(settings) && !!settings && settings
 export function cueFor(celebration) {
   const big = celebration && celebration.big;
   if (!big) return null;
-  return big.kind === 'title' || big.kind === 'medal' ? 'medal' : 'lesson';
+  return big.kind === 'title' || big.kind === 'medal' || big.kind === 'ken' ? 'medal' : 'lesson';
 }
 
 export const soundOn = (settings) => !settings || settings.sound !== false;

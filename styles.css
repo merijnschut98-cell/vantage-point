@@ -1558,3 +1558,23 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 /* On a card the bubble takes the page ground, so it still reads as a bubble. */
 .card .guide-says .bubble { background: var(--bg); }
 .card .guide-says .bubble::before { background: var(--bg); }
+
+/* Look Task 8: look back */
+.look-back { display: flex; align-items: flex-end; gap: 16px; margin: 0 0 16px; padding: 16px; background: var(--card, var(--bg)); border: 1px solid var(--hairline, var(--border)); border-radius: 14px; }
+.look-back-wolf { flex: none; line-height: 0; }
+.look-back-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.look-back-level { margin: 0; font-size: var(--text-base); line-height: 1.5; font-weight: 500; color: var(--muted); }
+.look-back-line { margin: 0; font-size: var(--text-md); line-height: 1.5; color: var(--heading, var(--ink)); overflow-wrap: anywhere; }
+.look-back-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.look-back-actions .btn { min-height: 44px; }
+.look-back-intro { margin: 0 0 8px; }
+.celebrate-ken { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: left; }
+.celebrate-ken .medal { flex-direction: column; }
+.celebrate-ken .medal-word { text-transform: none; letter-spacing: 0; font-size: var(--text-base); }
+.celebrate-ken .guide-says { width: 100%; }
+.ken-meaning { margin: 0; font-size: var(--text-base); line-height: 1.5; text-align: center; }
+.ken-medal-card { margin: 8px 0 16px; }
+@media (max-width: 360px) {
+  .look-back { flex-direction: column; align-items: stretch; }
+  .look-back-wolf { align-self: flex-start; }
+}
