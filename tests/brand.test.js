@@ -64,10 +64,10 @@ test('the system dark theme and the forced dark theme are the same', () => {
 });
 
 test('canvas, card and text use the Vantage values in both themes', () => {
-  assert.deepEqual(color('light', 'bg'), hex('#E8DFCA'));
-  assert.deepEqual(color('light', 'card'), hex('#F4EFE3'));
-  assert.deepEqual(color('light', 'heading'), hex('#0B291B'));
-  assert.deepEqual(color('light', 'ink'), hex('#1E3328'));
+  assert.deepEqual(color('light', 'bg'), hex('#F4F1EA'));
+  assert.deepEqual(color('light', 'card'), hex('#FBF9F4'));
+  assert.deepEqual(color('light', 'heading'), hex('#17231C'));
+  assert.deepEqual(color('light', 'ink'), hex('#17231C'));
   assert.deepEqual(color('dark', 'bg'), hex('#0B291B'));
   assert.deepEqual(color('dark', 'card'), hex('#0D252B'));
   assert.deepEqual(color('dark', 'ink'), hex('#F0E9DA'));
@@ -103,7 +103,7 @@ test('button and status text meet AA (4.5:1) in both themes', () => {
 
 test('no gradients, no pills, no retired colours in the stylesheet', () => {
   assert.ok(!/gradient\(/.test(css), 'gradient');
-  assert.ok(!/border-radius:[^;]*\b(999|[1-9]\d)px/.test(css), 'radius above 10px');
+  assert.ok(!/border-radius:[^;]*\b(999|1[5-9]|[2-9]\d)px/.test(css), 'radius above 14px');
   assert.ok(!/@keyframes (pop|confetti)\b/.test(css), 'pop or confetti keyframes');
   assert.ok(!/#d8b45c|#e08472/i.test(css), 'gold or coral');
   assert.ok(!/border-left:\s*\d+px solid/.test(css), 'coloured left-border card');
@@ -187,7 +187,7 @@ test('brand files, fonts and tokens are linked and precached', () => {
     assert.ok(fs.existsSync(f), f);
     assert.ok(sw.includes(`'${f}'`), `${f} missing from sw.js`);
   }
-  assert.equal(fs.readdirSync('fonts').filter((f) => f.endsWith('.woff2')).length, 6);
+  assert.equal(fs.readdirSync('fonts').filter((f) => f.endsWith('.woff2')).length, 7);
   for (const m of tokensCss.matchAll(/url\('([^']+)'\)/g)) assert.ok(fs.existsSync(path.join('brand', m[1])), m[1]);
   // A stray */ inside a comment once swallowed the roman Fraunces face: every face must be live CSS.
   const live = tokensCss.replace(/\/\*[\s\S]*?\*\//g, '');

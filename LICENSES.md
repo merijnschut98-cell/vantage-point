@@ -1,6 +1,6 @@
 # Third-party licences
 
-Vantage Point ships three kinds of third-party material: the three typefaces of the Vantage design system, a small set of Lucide icons, and (in the hosted explainer videos) Piper narration voices.
+Vantage Point ships three kinds of third-party material: the typefaces of the Vantage design system and Figtree for reading, a small set of Lucide icons, and (in the hosted explainer videos) Piper narration voices.
 
 ## Fonts (SIL Open Font License 1.1)
 
@@ -8,9 +8,10 @@ The files in `fonts/` are self-hosted variable builds, unmodified:
 
 - **Fraunces** (`Fraunces-Variable.woff2`, `Fraunces-Italic-Variable.woff2`): Copyright 2018 The Fraunces Project Authors (https://github.com/undercasetype/Fraunces)
 - **Inter** (`Inter-Variable.woff2`, `Inter-Italic-Variable.woff2`): Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
+- **Figtree** (`Figtree-Variable.woff2`): Copyright 2022 The Figtree Project Authors (https://github.com/erikdkennedy/figtree)
 - **JetBrains Mono** (`JetBrainsMono-Variable.woff2`, `JetBrainsMono-Italic-Variable.woff2`): Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
 
-All three are licensed under the SIL Open Font License, Version 1.1:
+All four are licensed under the SIL Open Font License, Version 1.1:
 
 ```
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
