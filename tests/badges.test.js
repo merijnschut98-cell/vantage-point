@@ -150,14 +150,14 @@ test('flawless reads best against the full score (best is a percent, 100 is ever
   assert.ok(!newBadges(rec(95), NOON).includes('flawless'));
 });
 
-test('summit: a passed Expert level test; lookBack backfills from ui.lookBack', () => {
+test('summit: a passed Expert level test; lookBack is never a rule badge', () => {
   const m = banked('eng').find((x) => x.lessons.length) || banked('eng')[0];
   const base = defaultState();
   const rec = (n, best) => ({ ...base, courses: { ...base.courses, eng: { ...base.courses.eng, tests: { [`${m.id}/level/${n}`]: { best, last: best, attempts: 1 } } } } });
   assert.ok(newBadges(rec(4, 85), NOON).includes('summit'));
   assert.ok(!newBadges(rec(4, 70), NOON).includes('summit'));
   assert.ok(!newBadges(rec(3, 95), NOON).includes('summit'));
-  assert.ok(newBadges({ ...base, ui: { lookBack: ['x:1'] } }, NOON).includes('lookBack'));
+  assert.ok(!newBadges({ ...base, ui: { lookBack: ['x:1'] } }, NOON).includes('lookBack'), 'only the open tap unlocks it');
   assert.ok(!newBadges({ ...base, ui: { lookBack: [] } }, NOON).includes('lookBack'));
 });
 

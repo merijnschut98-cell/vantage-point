@@ -819,3 +819,16 @@ test('a film watched to the end is remembered by its id; a URL that is no app fi
   const src = fs.readFileSync(new URL('../src/ui/film.js', import.meta.url), 'utf8');
   assert.match(src, /'ended', \(\) => \{ if \(!seen\) \{ seen = true; noteFilmSeen\(app, vid\.url\)/, 'the ended handler records it');
 });
+
+test('noteFilmSeen: the tenth film unlocks Film buff and says so, once', async () => {
+  const { noteFilmSeen } = await import('../src/ui/film.js');
+  const { defaultState } = await import('../src/core/storage.js');
+  const { translator } = await import('../src/i18n.js');
+  const toasts = [];
+  const app = { t: translator('en'), state: { ...defaultState(), filmsSeen: Array.from({ length: 9 }, (_, i) => `eng.f${i}`) }, setState(s) { this.state = s; }, toast(m) { toasts.push(m); } };
+  noteFilmSeen(app, 'https://pub-abc.r2.dev/eng.joining.arc/nl.mp4');
+  assert.equal(typeof app.state.badges.filmBuff, 'number');
+  assert.equal(toasts.length, 1);
+  noteFilmSeen(app, 'https://pub-abc.r2.dev/eng.other/nl.mp4');
+  assert.equal(toasts.length, 1);
+});

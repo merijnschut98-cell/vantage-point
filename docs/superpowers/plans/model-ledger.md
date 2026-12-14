@@ -646,3 +646,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-14 | Badges Task 4: shelf UI | sonnet | 26 | 7 min | 158k | DONE: 14 tests, merged |
 | 2026-12-14 | Review badges Tasks 1-2 | opus | 15 | 1 min | 114k | 1 must-fix (intro counted twice) + 4 should-fix, all fixed |
 | 2026-12-14 | Review badges Task 3 | sonnet | 5 | 0.5 min | 99k | no must-fix; rule badges on speaking screens fixed |
+| 2026-12-14 | Final review badges | opus | 26 | 3 min | 153k | 2 must-fix (parts silent, look back rule) + 2 should-fix, all fixed |

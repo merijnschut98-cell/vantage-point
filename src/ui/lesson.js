@@ -433,7 +433,7 @@ export function renderLesson(app, params, root) {
       finished = true; // the bar shows this part as done; no part is the current one
       show(partFinish(app, {
         index: pi, total: parts.length, doneBefore: before, doneAfter: partsDone(lessonsNow(), lesson.id, partIds),
-        xp: res.xp, goalReached: res.goalReached, next: { title: parts[to].title },
+        xp: res.xp, goalReached: res.goalReached, badges: res.badges || [], next: { title: parts[to].title },
         onNext: () => { finished = false; pi = to; stage = 'read'; item = 0; draw(); },
         onLater: exit,
       }));

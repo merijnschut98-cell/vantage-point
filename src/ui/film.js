@@ -12,7 +12,7 @@ import { h } from './dom.js';
 import { ico } from './icons.js';
 import { figureTheme, figureAvailable } from './figure.js';
 import { say, hush } from '../core/voice.js';
-import { markFilmSeen, filmIdOf } from '../core/badges.js';
+import { markFilmSeen, filmIdOf, newBadges, unlockBadge, badgeName } from '../core/badges.js';
 
 const REF = /^([a-z]+(?:\.[a-z0-9]+)+)(?:#([1-9]))?$/;
 
@@ -262,7 +262,14 @@ const segNodes = (seg) => seg.map((p) => (typeof p === 'string' ? p
 // A film watched to the end is remembered by its id (for the film buff badge); a URL that is no app film is ignored.
 export function noteFilmSeen(app, url) {
   const id = filmIdOf(url);
-  if (id) app.setState(markFilmSeen(app.state, id));
+  if (!id) return;
+  const now = Date.now();
+  app.setState(markFilmSeen(app.state, id));
+  // The tenth film is told here, at its end (not later, silently, by a sync or a start).
+  if (newBadges(app.state, now).includes('filmBuff')) {
+    app.setState(unlockBadge(app.state, 'filmBuff', now));
+    if (app.toast) app.toast(app.t('badgeUnlocked', badgeName(app.t, 'filmBuff')));
+  }
 }
 
 export function filmStep(app, lesson, level, { text, onSeen = () => {} } = {}) {

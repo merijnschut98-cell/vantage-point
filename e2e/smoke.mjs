@@ -1565,10 +1565,10 @@ await step('journey path and the theme setting', async () => {
   await page.reload();
   await page.getByRole('button', { name: /Voortgang/ }).click();
   await page.locator('.badges-card').waitFor();
-  if ((await page.locator('.badges-card .badges-mini').count()) !== 3) throw new Error('expected 3 badges on the card');
+  if ((await page.locator('.badges-card .badges-mini').count()) !== 3) throw new Error('expected 3 badges on the card (the last three)');
   await page.locator('.badges-card').click();
   await page.locator('.badge-btn.earned').first().waitFor();
-  if ((await page.locator('.badge-btn.earned').count()) !== 3) throw new Error('expected 3 earned badges on the shelf');
+  if ((await page.locator('.badge-btn.earned').count()) < 3) throw new Error('expected at least 3 earned badges on the shelf (time badges can add more)');
   await shot('26-badges');
   await page.getByRole('button', { name: /Sluiten/ }).click();
   await page.getByRole('button', { name: /Instellingen/ }).click();

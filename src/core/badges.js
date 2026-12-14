@@ -140,7 +140,6 @@ export function newBadges(state, now, { finished = false, modules = MODULES } = 
     ['nightHowl', () => finished && (hour >= 23 || hour < 4)],
     ['comeback', () => finished && cameBack(state, now)],
     ['packRunner', () => ((state && state.streak && state.streak.count) || 0) >= PACK_DAYS],
-    ['lookBack', () => Array.isArray(state && state.ui && state.ui.lookBack) && state.ui.lookBack.length > 0],
     ['filmBuff', () => filmCount(state, modules) >= FILM_BUFF_COUNT],
     ['flawless', () => flawless(state)],
     ['summit', () => summit(state, modules)],
