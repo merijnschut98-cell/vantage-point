@@ -75,7 +75,7 @@ Kind: **open** means the name or hint says what to do; **secret** means the ridd
 | summit | Summit / Top | an Expert level test passed | open | Pass an Expert test / Haal een Experttoets |
 | fullMoon | Full moon / Volle maan | gold on every module of one subject | open | Earn gold on every module of one subject / Haal goud op elke module van een vak |
 | bilingual | Bilingual / Tweetalig | the app language switched (either way) | secret | Some say it better in another tongue / Soms zeg je het beter in een andere taal |
-| curious | Curious / Nieuwsgierig | Ken tapped five times within a few seconds | secret | The wolf likes attention / De wolf houdt van aandacht |
+| curious | Curious / Nieuwsgierig | the Ken at the top of the Badges screen tapped five times within a few seconds | secret | The wolf likes attention / De wolf houdt van aandacht |
 | firstWords … tableTopics | the 12 existing milestones, with their current names | their current rules (`MILESTONES`) | open | their current `msHow_*` lines |
 
 Each badge also has a one-line story for its earned sheet (en and nl), written with the build in Ken's calm tone, for example "The pack hunts at dawn" for Early wolf.
@@ -87,8 +87,17 @@ Each badge also has a one-line story for its earned sheet (en and nl), written w
 - **When badges are checked.**
   - Rule-based badges (`earlyWolf`, `streak`, `flawless`, and so on) are checked where `awardFlair` already runs, and once on app start (the `backfillFlair` call), so old learners get what they have already earned. `earlyWolf` and `nightHowl` can only be judged at the moment of finishing, so they are not backfilled.
   - Easter eggs are checked at their event.
-- **Film buff** needs a count of films seen to the end. `film.js` already calls `onSeen` once per film. Count distinct film ids in `state.filmsSeen` (synced).
-- **Progress screen.** The `journeyCard` is replaced by the Badges card. The done screen's "Milestones reached" block shows badges unlocked instead.
+- **Film buff** counts distinct films seen to the end (the video's `ended` event). Today only module intros pass `onSeen` (src/ui/modulescreen.js); the build also passes it from lesson films (src/ui/lesson.js). Seen ids go in a new synced `state.filmsSeen` (array of film ids). Backfill from `state.seenIntros`. HTML-frame films without an MP4 do not count.
+- **Curious** lives on the Badges screen only: that screen always shows Ken at the top (even with the guide turned off), as a button labelled "Ken". Elsewhere Ken stays a decorative picture. (Claude's call: one tappable Ken keeps accessibility simple and makes the riddle solvable on the shelf itself.)
+- **"A lesson or round finished"** means wherever `awardFlair` runs: a lesson or micro lesson, a practice or level test, a speaking round. Review sessions do not count. Early wolf, Night howl and Comeback are checked there with the finish time.
+- **Comeback** compares the finish day with the last practised day before it (`state.days`).
+- **Pack runner** uses `streak.count >= 7`, frozen days included (they are part of the streak the learner sees). Backfill from the current streak only.
+- **Look back** unlocks when the learner taps the look-back sheet's open button. Backfill: any entry in `ui.lookBack` on this device.
+- **Full moon** counts course subjects only (Engineering, Projects). "Every module" means every module of that subject that has a practice bank (`hasBank`); modules still being written do not block it. Speaking drill-group medals do not count.
+- **Milestone badges** keep being checked where they are today (speaking rounds, src/core/round.js). Course badges are checked in `awardFlair` and `backfillFlair` (src/core/flair.js; `backfillFlair` runs at start in src/app.js).
+- **Where unlocks are told.** Course lessons and tests use the celebration in `flairui.js` (a quiet line "Badge unlocked: X"). Speaking rounds use `renderDone` (src/ui/done.js), whose "Milestones reached" block becomes "Badges unlocked", and the toast in src/ui/feedback.js names the badge.
+- **Ken on medal surfaces** (the medals line and the home card) stays as it is; the shelf is an extra place to find him, not a move.
+- **Progress screen.** The `journeyCard` is replaced by the Badges card. 
 - **Paintings** live at `brand/badges/<id>.webp`, about 40 kB each, and are listed in the `SHELL` when they arrive. A missing file falls back to the drawn seal.
 - **Accessibility.** Each badge in the grid is a button with its name (or "Secret badge") as its label. The sheet traps focus and closes on Escape, like the look-back sheet.
 
@@ -104,3 +113,7 @@ Each badge also has a one-line story for its earned sheet (en and nl), written w
 - The exact layout of the drawn seal fallback, within the brand tokens.
 - The wording of each badge's story line, in Ken's tone, reviewed before merge.
 - The time window for "five taps" on Ken (a few seconds is enough).
+
+## Builder check
+
+A reviewer read this as the builder. Every open point was a call Claude could make from the code; they are written into Rules above, and none needed Merijn.
