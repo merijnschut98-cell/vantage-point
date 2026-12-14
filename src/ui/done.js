@@ -1,3 +1,4 @@
+import { badgeName } from '../core/badges.js';
 import { h, bestLabel } from './dom.js';
 import { ico } from './icons.js';
 import { celebration } from './flairui.js';
@@ -26,7 +27,7 @@ export function renderDone(app, { xp = 0, levelUp = false, highlights = [], mile
       wins.map((b) => h('p', {}, ico('award'), ' ', bestLabel(t, b)))) : null,
     milestones.length ? h('section', { class: 'card highlights' },
       h('h2', { class: 'card-title' }, t('badgesUnlockedTitle')),
-      milestones.map((id) => h('p', {}, ico('milestone'), ' ', t(`ms_${id}`)))) : null,
+      milestones.map((id) => h('p', {}, ico('milestone'), ' ', badgeName(t, id)))) : null,
     h('div', { class: 'done-row' },
       h('div', { class: 'streak on big' }, ico('flame'), h('b', {}, app.state.streak.count), h('span', {}, t('streak', app.state.streak.count))),
       h('div', { class: 'muted' }, `${t('questsTitle')}: ${qDone}/${quests.length}`)),

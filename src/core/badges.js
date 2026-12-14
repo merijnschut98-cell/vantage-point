@@ -78,10 +78,13 @@ export function markFilmSeen(state, filmId) {
 }
 
 // Films watched to the end: filmsSeen plus the module intros seen that are not already in it.
-function filmCount(state) {
+function filmCount(state, modules = MODULES) {
   const seen = new Set(seenFilms(state));
   for (const c of Object.values((state && state.courses) || {})) {
-    for (const id of (c && Array.isArray(c.seenIntros) ? c.seenIntros : [])) if (typeof id === 'string') seen.add(id);
+    for (const id of (c && Array.isArray(c.seenIntros) ? c.seenIntros : [])) {
+      const m = typeof id === 'string' && modules.find((x) => x.id === id);
+      if (m && m.intro) seen.add(m.intro);
+    }
   }
   return seen.size;
 }
@@ -104,7 +107,12 @@ const dayGap = (a, b) => {
 
 function cameBack(state, now) {
   const today = dayKey(new Date(now));
-  const before = Object.keys((state && state.days) || {}).filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k) && k < today && state.days[k] > 0).sort();
+  // Any practice counts as "there": speaking days, and course sessions (lessons, parts, tests).
+  const days = Object.keys((state && state.days) || {}).filter((k) => /^\d{4}-\d{2}-\d{2}$/.test(k) && state.days[k] > 0);
+  for (const c of Object.values((state && state.courses) || {})) {
+    for (const s of (c && Array.isArray(c.sessions) ? c.sessions : [])) if (s && typeof s.ts === 'number') days.push(dayKey(new Date(s.ts)));
+  }
+  const before = days.filter((k) => k < today).sort();
   return before.length > 0 && dayGap(before[before.length - 1], today) >= COMEBACK_DAYS;
 }
 
@@ -128,15 +136,18 @@ function fullMoon(state, modules) {
 export function newBadges(state, now, { finished = false, modules = MODULES } = {}) {
   const hour = new Date(now).getHours();
   const rules = [
-    ['earlyWolf', () => finished && hour < 7],
+    ['earlyWolf', () => finished && hour >= 4 && hour < 7],
     ['nightHowl', () => finished && (hour >= 23 || hour < 4)],
     ['comeback', () => finished && cameBack(state, now)],
     ['packRunner', () => ((state && state.streak && state.streak.count) || 0) >= PACK_DAYS],
     ['lookBack', () => Array.isArray(state && state.ui && state.ui.lookBack) && state.ui.lookBack.length > 0],
-    ['filmBuff', () => filmCount(state) >= FILM_BUFF_COUNT],
+    ['filmBuff', () => filmCount(state, modules) >= FILM_BUFF_COUNT],
     ['flawless', () => flawless(state)],
     ['summit', () => summit(state, modules)],
     ['fullMoon', () => fullMoon(state, modules)],
   ];
   return rules.filter(([id, test]) => badgeTs(state, id) === null && test()).map(([id]) => id);
 }
+
+// A badge's name in the learner's language: Ken's own, a milestone's old name, else badge_<id>.
+export const badgeName = (t, id) => (id === 'ken' ? t('kenMedalName') : (BADGES.find((b) => b.id === id) || {}).source === 'milestone' ? t(`ms_${id}`) : t(`badge_${id}`));

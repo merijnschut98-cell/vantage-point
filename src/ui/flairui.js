@@ -6,7 +6,7 @@ import { ico } from './icons.js';
 import { storedMedal, medalFor, goalProgress, goalOf, GOALS, setGoal, storedTitle, titleNextNeeds, TIERS, hasKenMedal } from '../core/flair.js';
 import { isStreakAlive, levelFromXp, dayKey } from '../core/progress.js';
 import { celebrationOf } from '../core/flair.js';
-import { unlockBadge, badgeTs } from '../core/badges.js';
+import { unlockBadge, badgeTs, badgeName } from '../core/badges.js';
 import { cheerOn, cueFor, play as playCue } from '../core/sound.js';
 import { guide, guideSays, guideLine, guideOn, statusModel, statusLine, andonIntroSeen, markAndonIntroSeen } from './guide.js';
 import { dueSignal } from '../core/course.js';
@@ -158,7 +158,7 @@ export function medalsLine(t, state, subject) {
 export function unlockBadgeToast(app, id, now = Date.now()) {
   if (badgeTs(app.state, id) !== null) return false;
   app.setState(unlockBadge(app.state, id, now));
-  app.toast(app.t('badgeUnlocked', app.t('badge_' + id)));
+  app.toast(app.t('badgeUnlocked', badgeName(app.t, id)));
   return true;
 }
 
@@ -173,7 +173,7 @@ function itemText(t, lang, item) {
   if (item.kind === 'title') return t('titleNew', t(`title_${item.rank}`));
   if (item.kind === 'goal') return t('goalReached');
   if (item.kind === 'ken') return t('kenMedalEarned');
-  if (item.kind === 'badge') return t('badgeUnlocked', t('badge_' + item.id));
+  if (item.kind === 'badge') return t('badgeUnlocked', badgeName(t, item.id));
   if (item.kind === 'medal') {
     const meta = item.moduleId ? MODULES.find((m) => m.id === item.moduleId) : null;
     const name = meta ? (meta.title[lang] || meta.title.en) : t(`group_${item.groupId}`);

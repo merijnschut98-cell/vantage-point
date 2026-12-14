@@ -78,9 +78,10 @@ test('filmBuff: ten distinct films, a film twice or in both languages counts onc
   assert.ok(!newBadges(s, NOON).includes('filmBuff'));
   const dup = { ...s, filmsSeen: [...ids, 'eng.f0'] };
   assert.ok(!newBadges(dup, NOON).includes('filmBuff'));
-  const intro = { ...s, courses: { ...s.courses, pm: { ...s.courses.pm, seenIntros: ['pm.plan'] } } };
+  const m = MODULES.find((x) => x.intro);
+  const intro = { ...s, courses: { ...s.courses, [m.subject]: { ...s.courses[m.subject], seenIntros: [m.id] } } };
   assert.ok(newBadges(intro, NOON).includes('filmBuff'));
-  const alsoSeen = { ...s, courses: { ...s.courses, pm: { ...s.courses.pm, seenIntros: ['eng.f3'] } } };
+  const alsoSeen = { ...intro, filmsSeen: [...ids.slice(0, 8), m.intro] };
   assert.ok(!newBadges(alsoSeen, NOON).includes('filmBuff'), 'an intro already in filmsSeen is not counted twice');
 });
 
@@ -158,4 +159,24 @@ test('summit: a passed Expert level test; lookBack backfills from ui.lookBack', 
   assert.ok(!newBadges(rec(3, 95), NOON).includes('summit'));
   assert.ok(newBadges({ ...base, ui: { lookBack: ['x:1'] } }, NOON).includes('lookBack'));
   assert.ok(!newBadges({ ...base, ui: { lookBack: [] } }, NOON).includes('lookBack'));
+});
+
+test('badgeName: Ken, a milestone and a new badge each use their own key', async () => {
+  const { badgeName } = await import('../src/core/badges.js');
+  const t = (k) => k;
+  assert.equal(badgeName(t, 'ken'), 'kenMedalName');
+  assert.equal(badgeName(t, 'firstWords'), 'ms_firstWords');
+  assert.equal(badgeName(t, 'earlyWolf'), 'badge_earlyWolf');
+});
+
+test('review fixes: no Early wolf at 01:00, an intro counts once, course sessions count as being there', () => {
+  const s = defaultState();
+  assert.equal(newBadges(s, new Date(2026, 11, 14, 1, 0).getTime(), { finished: true }).includes('earlyWolf'), false);
+  assert.equal(newBadges(s, new Date(2026, 11, 14, 1, 0).getTime(), { finished: true }).includes('nightHowl'), true);
+  const m = MODULES.find((x) => x.intro);
+  const both = { ...s, filmsSeen: [m.intro], courses: { [m.subject]: { seenIntros: [m.id] } } };
+  assert.equal(markFilmSeen(both, m.intro), both);
+  const now = new Date(2026, 11, 14, 12, 0).getTime();
+  const away = { ...s, days: { '2026-11-20': 10 }, courses: { eng: { sessions: [{ ts: new Date(2026, 11, 10, 12, 0).getTime(), kind: 'lesson' }] } } };
+  assert.equal(newBadges(away, now, { finished: true }).includes('comeback'), false);
 });

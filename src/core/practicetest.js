@@ -185,7 +185,7 @@ export function applyTest(state, { subject, testId, questions, results, lang }, 
     sessions: [{ day: today, kind: 'test', testId, moduleId: parsed.moduleId || null, correct: score.correct, total: score.total, ts: now }, ...(c.sessions || [])].slice(0, SESSIONS_CAP),
   } } };
   const won = awardFlair(next, now, undefined, { finished: true });
-  return { state: won.state, xp, ...score, record, medals: won.medals, speakMedals: won.speakMedals, titles: won.titles, ken: won.ken, goalReached: goalJustReached(state, won.state, today) };
+  return { state: won.state, xp, ...score, record, badges: won.badges, medals: won.medals, speakMedals: won.speakMedals, titles: won.titles, ken: won.ken, goalReached: goalJustReached(state, won.state, today) };
 }
 
 // For a topic title in the results: the topic's index title, from the meta.

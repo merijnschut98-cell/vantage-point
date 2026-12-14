@@ -5,14 +5,14 @@
 import { h } from './dom.js';
 import { ico } from './icons.js';
 import { guide } from './guide.js';
-import { BADGES, badgeTs, earnedCount, noteKenTap } from '../core/badges.js';
+import { BADGES, badgeTs, earnedCount, noteKenTap, badgeName } from '../core/badges.js';
 
 // The badges that have a painting in brand/badges/. Listed so the rest never ask for a file that
 // is not there (no 404s); a painting that still fails to load falls back to the seal as well.
 export const PAINTED = ['ken', 'earlyWolf', 'nightHowl', 'packRunner', 'lookBack', 'curious'];
 
 const def = (id) => BADGES.find((b) => b.id === id);
-const nameOf = (t, id) => (id === 'ken' ? t('kenMedalName') : def(id).source === 'milestone' ? t(`ms_${id}`) : t(`badge_${id}`));
+const nameOf = badgeName;
 const hintOf = (t, id) => (id === 'ken' ? t('badgeHint_ken') : def(id).source === 'milestone' ? t(`msHow_${id}`) : t(`badgeHint_${id}`));
 const storyOf = (t, id) => (id === 'ken' ? t('kenMedal') : t(`badgeStory_${id}`));
 const secretLocked = (state, id) => def(id).kind === 'secret' && badgeTs(state, id) === null;

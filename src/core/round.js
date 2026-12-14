@@ -64,6 +64,7 @@ export function applyRound(state, round, today, now) {
     completedQuests: q.completed,
     newBests: b.newBests,
     newMilestones: reached,
+    badges: won.badges,
     medals: won.medals,
     speakMedals: won.speakMedals,
     titles: won.titles,
