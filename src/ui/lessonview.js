@@ -59,7 +59,7 @@ export function lessonView(app, { lesson, partsDone = 0, partsTotal = 1, place =
   return h('section', { class: 'lesson-done lesson-view' },
     hero,
     h('div', { class: 'view-body' },
-      h('p', { class: 'view-walked muted' }, t('viewWalked', lesson.title, total)),
+      h('p', { class: 'view-walked muted' }, t('viewWalked', doneN)),
       h('h2', { class: 'view-title' }, t('viewTitle')),
       lesson.gist ? h('p', { class: 'view-gist' }, lesson.gist) : null,
       quiet.length ? h('div', { class: 'view-quiet' }, quiet) : null,

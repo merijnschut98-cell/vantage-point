@@ -70,13 +70,12 @@ export function continueLine(t, lang, pick, meta, due = 0) {
 }
 
 // The Continue card (Look Task 6): Ken walking with one bubble, then one primary button. With the guide
-// off, the same sentence is plain text and nothing is left where he stood. `bubble: false` (the medal
-// card already has Ken's bubble on this screen) gives plain text too.
-function todayCard(app, subject, pick, due = 0, { bubble = true } = {}) {
+// off, the same sentence is plain text and nothing is left where he stood.
+function todayCard(app, subject, pick, due = 0) {
   const t = app.t;
   const meta = pick.moduleId ? MODULES.find((m) => m.id === pick.moduleId) : null;
   const line = continueLine(t, app.lang, pick, meta, due);
-  const says = bubble ? guideSays(app.state, { mood: 'go', size: 72, line }) : null;
+  const says = guideSays(app.state, { mood: 'go', size: 72, line });
   const name = pick.reason === 'lesson' ? stepName(app, pick) : null;
   const label = name ? t('courseGoLesson', name) : t('courseGo');
   return h('section', { class: 'card today-card course-today', 'data-reason': pick.reason },
