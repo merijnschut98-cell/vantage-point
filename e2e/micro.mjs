@@ -91,7 +91,7 @@ const widthSection = (width) => async ({ browser, server, out }) => {
   await page.reload();
   await openSample(page);
   const lab = await page.locator('.part-bar-label').textContent();
-  check(/2 van 4|2\/4|2 of 4/.test(lab), `${width}: after reload the label says part 2, got "${lab}"`);
+  check(/1 van 4|1\/4|1 of 4/.test(lab), `${width}: after reload the label counts 1 done, got "${lab}"`);
   check(await page.locator('.part-bar .part-done').count() === 1, `${width}: one done segment after reload`);
   await ctx.close();
   return errors;

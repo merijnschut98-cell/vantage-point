@@ -129,7 +129,7 @@ test('the step and part jumps reach 44 px', () => {
   assert.equal(val(CSS, '.step-jump', 'min-height'), '44px');
   assert.equal(val(BLOCK, '.step-done', 'padding-block'), '0', 'the done step has no padding of its own: the button fills it');
   // the part bar keeps its thin segments: the button grows a hit area, 32 px plus 6 px above and below (44 px)
-  assert.equal(val(CSS, '.part-jump', 'min-height'), '32px');
+  assert.equal(val(BLOCK, '.part-jump', 'min-height'), '32px');
   assert.equal(val(BLOCK, '.part-jump', 'position'), 'relative');
   assert.equal(val(BLOCK, '.part-jump::before', 'inset'), '-6px 0');
 });
