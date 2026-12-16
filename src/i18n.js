@@ -73,6 +73,7 @@ const STRINGS = {
     // Micro lessons (a lesson in 3 to 8 short parts)
     partsLabel: 'Micro lessons', partOf: (n, total) => `Micro lesson ${n} of ${total}`, partOfTitle: (n, total, title) => `Micro lesson ${n} of ${total}: ${title}`, partLine: (a, b) => `${a} of ${b}`,
     partGoTo: (n, title) => `Back to micro lesson ${n}: ${title}`, partsDone: (done, total) => `${done} of ${total} micro lessons done`, partsCount: (n) => `${n} micro lessons`,
+    reelAnswerFirst: 'Answer the question first', reelNext: 'Next', reelBack: 'Back',
     partFinishTitle: 'Micro lesson done', partNextUp: (title) => `Next: ${title}`, partNextBtn: 'Next micro lesson', partLater: 'Later',
     partDoneLive: (n, total, xp) => (xp ? `Micro lesson ${n} of ${total} done, plus ${xp} XP` : `Micro lesson ${n} of ${total} done`), lessonBonusLine: (xp, bonus) => `+${xp} XP · +${bonus} bonus`,
     set_language: 'Language', set_coach: 'Coach and API key', set_practice: 'Practice', set_appearance: 'Appearance', set_data: 'Data',
@@ -736,6 +737,7 @@ const STRINGS = {
     // Microlessen (een les in 3 tot 8 korte delen)
     partsLabel: 'Microlessen', partOf: (n, total) => `Microles ${n} van ${total}`, partOfTitle: (n, total, title) => `Microles ${n} van ${total}: ${title}`, partLine: (a, b) => `${a} van ${b}`,
     partGoTo: (n, title) => `Terug naar microles ${n}: ${title}`, partsDone: (done, total) => `${done} van ${total} microlessen klaar`, partsCount: (n) => `${n} microlessen`,
+    reelAnswerFirst: 'Beantwoord eerst de vraag', reelNext: 'Verder', reelBack: 'Terug',
     partFinishTitle: 'Microles klaar', partNextUp: (title) => `Volgende: ${title}`, partNextBtn: 'Volgende microles', partLater: 'Later',
     partDoneLive: (n, total, xp) => (xp ? `Microles ${n} van ${total} klaar, plus ${xp} XP` : `Microles ${n} van ${total} klaar`), lessonBonusLine: (xp, bonus) => `+${xp} XP · +${bonus} bonus`,
     set_language: 'Taal', set_coach: 'Coach en API-sleutel', set_practice: 'Oefenen', set_appearance: 'Weergave', set_data: 'Gegevens',

@@ -1128,6 +1128,25 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .part-finish.animating .ring-arc.grow { animation: vp-draw 250ms var(--ease-entrance) both; }
 .part-finish.animating .part-xp { animation: part-xp 600ms var(--ease-entrance) 150ms both; }
 
+/* Lesson reel: full-height cards that page one at a time (src/ui/reelpager.js). */
+.reel { position: relative; height: calc(100dvh - var(--reel-offset, 160px)); overflow: hidden; touch-action: pan-y; overscroll-behavior: contain; }
+.reel-track { height: 100%; transform: translateY(0); transition: transform 260ms cubic-bezier(0.2, 0, 0, 1); will-change: transform; }
+.reel-instant .reel-track, .reel-still .reel-track { transition: none; }
+.reel-card {
+  height: 100%; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch;
+  display: flex; flex-direction: column; gap: 12px;
+  background: var(--card); border: 1px solid var(--hairline); border-radius: 14px; padding: 16px; box-shadow: var(--shadow-card);
+}
+.reel-card > .reel-row { margin-top: auto; display: flex; gap: 8px; padding-top: 12px; }
+.reel-card > .reel-row .btn { flex: 1; }
+.reel-card.reel-blocked { border-color: var(--accent); }
+.reel-hint { position: absolute; left: 16px; right: 16px; bottom: 80px; margin: 0; padding: 8px 12px; text-align: center; background: var(--primary); color: var(--on-primary); border-radius: 10px; opacity: 0; pointer-events: none; transition: opacity var(--motion-fast) var(--ease-standard); }
+.reel-hint:not(:empty) { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .reel-track { transition: none; }
+  .reel-hint { transition: none; }
+}
+
 /* ---- v16 flair ----
    Every colour is an existing variable; every duration a motion token. The
    rendered default is the end state, animations only run from the start
