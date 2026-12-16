@@ -118,7 +118,13 @@ function matchChain(el, parts, root) {
 
 export function installFakeDom() {
   globalThis.Node = FakeNode;
-  globalThis.document = { createElement: (t) => new FakeElement(t), createElementNS: (_ns, t) => new FakeElement(t), createTextNode: (t) => new FakeText(t), documentElement: new FakeElement('html') };
+  globalThis.document = { createElement: (t) => new FakeElement(t), createElementNS: (_ns, t) => new FakeElement(t), createTextNode: (t) => new FakeText(t), documentElement: new FakeElement('html'),
+    activeElement: null,
+    // Document-level events (the reel pager's keys): dispatchEvent(type, extra) runs the listeners still added.
+    listeners: {},
+    addEventListener(type, fn) { (this.listeners[type] = this.listeners[type] || []).push(fn); },
+    removeEventListener(type, fn) { this.listeners[type] = (this.listeners[type] || []).filter((f) => f !== fn); },
+    dispatchEvent(type, extra = {}) { for (const fn of [...(this.listeners[type] || [])]) fn({ target: this, preventDefault() {}, ...extra }); } };
   if (!globalThis.CSS) globalThis.CSS = { escape: (v) => String(v).replace(/["\\]/g, '\\$&') };
   if (!globalThis.window) globalThis.window = { scrollTo() {}, matchMedia: () => ({ matches: false }) };
   return { FakeElement };
