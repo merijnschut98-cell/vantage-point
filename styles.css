@@ -1694,3 +1694,14 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .more-body .btn { width: 100%; justify-content: center; }
 .more-body .card { margin: 0; }
 .view-quiet .quiet-line, .view-quiet .xp-line { justify-content: flex-start; text-align: left; }
+
+/* Lesson reel: quiz rows */
+.quiz-done-rows { margin-bottom: 12px; }
+.quiz-done-row { border-top: 1px solid var(--border-subtle); padding: 8px 0; }
+.quiz-done-row .quiz-done-q { margin: 0 0 4px; font-size: var(--text-base); font-weight: 500; color: var(--heading); }
+.quiz-done-row p { margin: 0 0 4px; }
+.quiz-done-row.ok .mark { color: var(--good); }
+.quiz-done-row.miss .mark { color: var(--bad); }
+.quiz-done-row.flagged { opacity: 0.7; }
+.quiz-again { margin: 0 0 8px; }
+.quiz-recap .quiz-done-row:first-child { border-top: 0; }

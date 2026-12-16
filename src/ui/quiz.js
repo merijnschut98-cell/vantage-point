@@ -14,26 +14,54 @@ const shown = (q, v) => valueText(q, v);
 const correct = (q) => answerText(q);
 const KIND_LABEL = { best: 'kindBest', all: 'kindAll', gap: 'kindGap', order: 'kindOrder', match: 'kindMatch' };
 
+// The right answer; an order or a set of pairs reads better as a list.
+function answerNode(q) {
+  const kind = kindOf(q);
+  if (kind === 'order') return h('ol', { class: 'review-list small' }, q.items.map((x) => h('li', {}, h('b', {}, x))));
+  if (kind === 'match') return h('ul', { class: 'review-list small' }, q.pairs.map(([l, r]) => h('li', {}, h('b', {}, `${l} → ${r}`))));
+  return h('p', { class: 'small' }, h('b', {}, correct(q)));
+}
+
+// quizRecap (reel): a finished micro lesson's questions, read-only, with the right answers.
+export function quizRecap(app, questions) {
+  const t = app.t;
+  return h('section', { class: 'card quiz-recap' },
+    questions.map((q) => h('div', { class: 'quiz-done-row ok' },
+      h('p', { class: 'quiz-done-q' }, h('span', { class: 'mark' }, ico('check')), ' ', q.q),
+      answerNode(q),
+      q.why ? h('p', { class: 'muted small' }, q.why) : null)));
+}
+
 // termsOf(question): the terms of the question's lesson, for the hint.
 // onePass (level and topic tests): one pass, no hint, no back, no retry
 // passes; the review ends the quiz.
 // skippable (due sessions, v18): an "Overslaan" under each first-pass question; it is not an answer.
 // onScore (onePass only, v18 T2): called once, with the first-try results, as soon as the
 // last question is answered, before the review card, so closing on the review loses nothing.
+// inline (lesson reel): feedback after every answer as a compact row (.quiz-done-row) above the next
+// question on the same card; no back button, no review card; a miss comes again after the pass. The
+// rows of earlier passes stay. onProgress({ answered, total, done }) after every answer (optional).
 // flag (onePass, v18 T3, the AI extra tests): { canFlag(q), isFlagged(q), onFlag(q) }. A "Klopt niet" button under the
 // questions it applies to; flagged before answering it moves on (unanswered, the caller leaves it out of the score), in the
 // review it marks the row. The caller keeps the list.
-export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = () => [], onePass = false, skippable = false, onScore = null, flag = null }, box) {
+export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = () => [], onePass = false, skippable = false, onScore = null, flag = null, inline = false, onProgress = null }, box) {
   const t = app.t;
   let st = startQuiz(questions);
   let scored = false;
   let lastPass = [];
   let saidWrong = false; // the guide's line on a miss comes once per quiz (v16)
+  const rows = []; // inline: the answered rows, kept across draw() and passes
+  let drawn = false;
 
   const answer = (value) => {
     const q = questions[st.order[st.i]];
     lastPass.push({ q, value, ok: judge(q, value), hinted: !!(st.hints || {})[q.id] });
     st = answerQuiz(st, questions, value);
+    if (inline) {
+      const last = lastPass[lastPass.length - 1];
+      rows.push(doneRow(last));
+      if (onProgress) onProgress({ answered: Object.keys(st.answers).length, total: questions.length, done: st.phase === 'review' && !st.misses.length });
+    }
     if (onePass && onScore && !scored && st.phase !== 'ask') { scored = true; onScore(st.firstTry, st.sure || {}); }
     draw();
   };
@@ -101,11 +129,11 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
     const q = questions[st.order[st.i]];
     // Within a pass: take back the last answer. Before the first: back out of
     // the quiz (in a lesson, to the example).
-    const backBtn = onePass ? null : st.i > 0
+    const backBtn = onePass || inline ? null : st.i > 0
       ? h('button', { class: 'btn btn-quiet small quiz-back', onclick: back }, ico('chevron-left'), ' ', t('quizBack'))
       : (onBack && st.pass === 1 ? h('button', { class: 'btn btn-quiet small lesson-back', onclick: onBack }, ico('chevron-left'), ' ', t('lessonBack')) : null);
     const skip = skipBtn();
-    const progress = h('p', { class: 'quiz-progress muted small' }, `${st.pass > 1 ? `${t('quizAgain')} · ` : ''}${st.i + 1}/${st.order.length}`);
+    const progress = h('p', { class: 'quiz-progress muted small' }, `${st.pass > 1 && !inline ? `${t('quizAgain')} · ` : ''}${st.i + 1}/${st.order.length}`);
     // Back on a question he already answered: show what he picked.
     const prev = st.prev && st.prev.id === q.id && st.prev.value != null && !hasBody(kindOf(q)) ? String(st.prev.value) : null;
     const picked = prev ? h('p', { class: 'quiz-picked muted small', 'aria-live': 'polite' }, t('quizPicked', shown(q, prev))) : null;
@@ -180,12 +208,15 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
     return null;
   }
 
-  // The right answer; an order or a set of pairs reads better as a list.
-  function answerNode(q) {
-    const kind = kindOf(q);
-    if (kind === 'order') return h('ol', { class: 'review-list small' }, q.items.map((x) => h('li', {}, h('b', {}, x))));
-    if (kind === 'match') return h('ul', { class: 'review-list small' }, q.pairs.map(([l, r]) => h('li', {}, h('b', {}, `${l} → ${r}`))));
-    return h('p', { class: 'small' }, h('b', {}, correct(q)));
+  // Inline: one answered question as a compact row, the right answer and why under it.
+  function doneRow({ q, value, ok }) {
+    if (flag && flag.isFlagged(q)) return h('div', { class: 'quiz-done-row flagged' }, h('p', { class: 'quiz-done-q' }, q.q), h('p', { class: 'muted small' }, t('testFlagged')));
+    return h('div', { class: `quiz-done-row ${ok ? 'ok' : 'miss'}${'guess' in q ? ' guess-row-back' : ''}` },
+      h('p', { class: 'quiz-done-q' }, h('span', { class: 'mark' }, ico(ok ? 'check' : 'x')), ' ', q.q),
+      'guess' in q ? guessSteps(q, value) : [
+        ok ? null : h('p', { class: 'small' }, t('quizYours', shown(q, value))),
+        answerNode(q)],
+      q.why ? h('p', { class: 'muted small' }, q.why) : null);
   }
 
   function reviewCard() {
@@ -221,15 +252,28 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
   }
 
   function draw() {
+    // Inline: a finished pass goes straight on (the misses again, or done); there is no review card.
+    if (inline && st.phase === 'review') {
+      st = continueQuiz(st);
+      lastPass = [];
+      if (st.phase === 'done') { box.replaceChildren(h('section', { class: 'card quiz-card' }, h('div', { class: 'quiz-done-rows' }, rows))); drawn = true; onDone(st.firstTry, st.sure || {}); return; }
+    }
     // sure is !hinted: the screens pass it on to the scheduling as before.
     if (st.phase === 'done') { onDone(st.firstTry, st.sure || {}); return; }
     // A keyboard or screen reader user who just answered lands on the next
     // card's heading, not on the page body (an input still takes focus itself).
     const had = typeof box.contains === 'function' && typeof document !== 'undefined' && box.contains(document.activeElement);
-    box.replaceChildren(st.phase === 'review' ? reviewCard() : askCard());
-    const head = had ? box.querySelector('.card-title, .quiz-q') : null;
+    let card;
+    if (inline) {
+      card = askCard();
+      const again = st.pass > 1 ? h('p', { class: 'quiz-again muted small', 'aria-live': 'polite' }, t('reelAgain')) : null;
+      card.prepend(...[rows.length ? h('div', { class: 'quiz-done-rows' }, rows) : null, again].filter(Boolean));
+    } else card = st.phase === 'review' ? reviewCard() : askCard();
+    box.replaceChildren(card);
+    const head = (inline ? drawn : had) ? box.querySelector(inline ? '.quiz-q' : '.card-title, .quiz-q') : null;
     if (head && head.focus) { head.setAttribute('tabindex', '-1'); head.focus({ preventScroll: true }); }
-    window.scrollTo(0, 0);
+    drawn = true;
+    if (!inline) window.scrollTo(0, 0);
   }
   draw();
 }
