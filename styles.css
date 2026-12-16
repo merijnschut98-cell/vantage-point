@@ -1137,9 +1137,22 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
   display: flex; flex-direction: column; gap: 12px;
   background: var(--card); border: 1px solid var(--hairline); border-radius: 14px; padding: 16px; box-shadow: var(--shadow-card);
 }
-.reel-card > .reel-row { margin-top: auto; display: flex; gap: 8px; padding-top: 12px; }
+/* the buttons stay on screen while a long card scrolls under them */
+.reel-card { padding-bottom: 0; }
+.reel-card > .reel-row { position: sticky; bottom: 0; margin-top: auto; display: flex; gap: 8px; padding: 12px 0 16px; background: var(--card); }
 .reel-card > .reel-row .btn { flex: 1; }
 .reel-card.reel-blocked { border-color: var(--accent); }
+.lesson .reel-card { margin: 0; }
+.reel-card:focus { outline: none; }
+.screen.lesson.reel-on { padding-bottom: 16px; }
+.reel-card > .reel-row .reel-prev { flex: 0 0 auto; }
+.reel-card > .reel-row .reel-next[hidden] { display: none; }
+/* the cards inside a reel card (the quiz, the recap, a card of the old builders) lose their own frame */
+.reel-card .card { margin: 0; padding: 0; border: 0; box-shadow: none; background: none; }
+.reel-card.reel-done { padding: 0; border: 0; box-shadow: none; background: none; }
+/* what the micro lesson before earned, quiet, at the top of the next card */
+.reel-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding-bottom: 8px; border-bottom: 1px solid var(--hairline); }
+.reel-strip p { margin: 0; }
 .reel-hint { position: absolute; left: 16px; right: 16px; bottom: 80px; margin: 0; padding: 8px 12px; text-align: center; background: var(--primary); color: var(--on-primary); border-radius: 10px; opacity: 0; pointer-events: none; transition: opacity var(--motion-fast) var(--ease-standard); }
 .reel-hint:not(:empty) { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
@@ -1723,4 +1736,4 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .quiz-done-row.miss .mark { color: var(--bad); }
 .quiz-done-row.flagged { opacity: 0.7; }
 .quiz-again { margin: 0 0 8px; }
-.quiz-recap .quiz-done-row:first-child { border-top: 0; }
+.quiz-recap .quiz-done-row:first-child, .quiz-done-rows .quiz-done-row:first-child { border-top: 0; }

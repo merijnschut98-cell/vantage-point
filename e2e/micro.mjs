@@ -3,6 +3,10 @@
 // Checks: no horizontal scroll, part bar segments fit and are tappable, the finish moment shows with
 // its two buttons and does not move on by itself, a reload resumes at the next part, reduced motion
 // shows the end state at once.
+// The old flow runs under moduleId eng.sample (not in REEL_MODULES); the lesson reel runs the same sample lesson under
+// eng.gridbasics (reelSection): no horizontal scroll or page scroll, a forward swipe or key on an unanswered question card
+// stays on it, a reload after part 1 resumes on part 2's first card with one segment filled, reduced motion changes cards
+// without a transition.
 // Run: node e2e/micro.mjs [outDir]. e2e/smoke.mjs runs the same sections as steps (microSections).
 import { startServer } from './serve.mjs';
 import { createRequire } from 'node:module';
@@ -188,7 +192,8 @@ const helpSection = (width, { scheme = 'light', reduced = false, shot = false } 
   const flags = () => page.evaluate(() => window.__app.state.unclear);
   check(Object.keys(await flags()).length === 0, 'no flag before a tap');
   // block 1 of the band part: a simpler text
-  const btn = page.locator('.help-btn');
+  const CUR = '.reel-card:not([aria-hidden])'; // the voltage lesson is a reel: only the card on screen counts
+  const btn = page.locator(`${CUR} .help-btn`);
   check(await btn.count() === 1, 'the teach screen has one "Snap ik niet" button');
   check((await btn.textContent()).trim() === 'Snap ik niet', 'the label says Snap ik niet');
   const order = await page.evaluate(() => { const c = document.querySelector('.teach-card'); const kids = [...c.children].map((k) => k.className.split(' ')[0]); return kids.indexOf('help') > kids.indexOf('teach-text'); });
@@ -225,9 +230,9 @@ const helpSection = (width, { scheme = 'light', reduced = false, shot = false } 
   await page.keyboard.press('Space');
   check(await btn.getAttribute('aria-expanded') === 'false', 'Space folds it');
   // block 2 of the band part
-  await page.locator('.teach-card ~ .btn-primary').click();
+  await page.locator(`${CUR} .reel-next`).click();
   await page.waitForTimeout(100);
-  const btn2 = page.locator('.help-btn');
+  const btn2 = page.locator(`${CUR} .help-btn`);
   const panel2 = page.locator(`[id="${await btn2.getAttribute('aria-controls')}"]`);
   check(await btn2.count() === 1 && await panel2.getAttribute('id') !== panelId, 'the next block has its own button and panel');
   await btn2.click();
@@ -241,6 +246,124 @@ const helpSection = (width, { scheme = 'light', reduced = false, shot = false } 
   if (shot) await page.screenshot({ path: `${out}/help-voltage-band-nosimpler-${width}${scheme === 'dark' ? '-dark' : ''}.png`, fullPage: true });
   const persisted = await page.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).unclear);
   check(persisted && Object.keys(persisted).length === 2, 'the flags are saved on the device');
+  await ctx.close();
+  return errors;
+};
+
+
+// ---- The lesson reel: the same sample lesson served under the pilot module id ----
+const CUR = '.reel-card:not([aria-hidden])';
+async function openReel(page) {
+  await page.waitForFunction(() => window.__app);
+  await page.evaluate(async () => {
+    const { sampleModule } = await import('/tests/fixtures/micro-sample.js');
+    const { normaliseModule } = await import('/src/content/courses/index.js');
+    const mod = normaliseModule(sampleModule('nl'));
+    window.__app.openModuleTerms = () => Promise.resolve(mod);
+    window.__app.openModule = () => Promise.resolve(mod);
+    window.__app.go('lesson', { subject: 'eng', moduleId: 'eng.gridbasics', lessonId: 'eng.sample.grid' });
+  });
+  await page.locator('.reel').waitFor();
+}
+const reelIndex = (page) => page.evaluate(() => [...document.querySelectorAll('.reel-card')].findIndex((c) => !c.hasAttribute('aria-hidden')));
+// Answers the question on the card on screen with the right answer (the sample's mc and best questions); returns false when none is open.
+const answerOnCard = (page) => page.evaluate(async () => {
+  const { sampleLesson } = await import('/tests/fixtures/micro-sample.js');
+  const l = sampleLesson('nl');
+  const all = [...l.recall, ...l.practice, ...l.pre];
+  const card = document.querySelector('.reel-card:not([aria-hidden])');
+  const qEl = card.querySelector('.quiz-card .quiz-q, .pre-card .quiz-q');
+  const opts = [...card.querySelectorAll('.opt')];
+  if (!qEl || !opts.length) return false;
+  const q = all.find((x) => x.q === qEl.textContent);
+  (opts.find((o) => q && o.textContent === q.answer) || opts[0]).click();
+  return true;
+});
+
+const reelSection = (width) => async ({ browser, server, out }) => {
+  const errors = [];
+  const tag = `[reel ${width}]`;
+  const check = (ok, msg) => { if (!ok) errors.push(`${tag} ${msg}`); };
+  const ctx = await browser.newContext({ viewport: { width, height: width === 320 ? 640 : 700 }, deviceScaleFactor: 2, serviceWorkers: 'block' });
+  await ctx.addInitScript(SKIP_WELCOME);
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(`${tag} ${e.message}`));
+  await page.goto(server.base);
+  await openReel(page);
+  const fits = async (where) => {
+    await noOverflow(page, `${tag} ${where}`, check);
+    const o = await page.evaluate(() => ({ sh: document.documentElement.scrollHeight, ch: document.documentElement.clientHeight }));
+    check(o.sh <= o.ch, `${where}: the page scrolls, the card should fill the screen (${o.sh} > ${o.ch})`);
+  };
+  await fits('first card');
+  check(await page.locator('.part-bar li').count() === 4 && await page.locator('.dots').count() === 0, 'one part bar of four segments and no dots');
+  check(await page.locator('.part-finish').count() === 0, 'no .part-finish in the reel');
+  await page.screenshot({ path: `${out}/reel-${width}-pre.png` });
+  // a forward swipe (mouse drag) and a key on the unanswered guess card stay on it
+  const box = await page.locator('.reel').boundingBox();
+  const swipeUp = async () => {
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height - 40);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 4 });
+    await page.mouse.move(box.x + box.width / 2, box.y + 40, { steps: 4 });
+    await page.mouse.up();
+    await page.waitForTimeout(150);
+  };
+  await swipeUp();
+  check(await reelIndex(page) === 0, 'a forward swipe on the unanswered guess card stays on it');
+  await page.keyboard.press('PageDown');
+  check(await reelIndex(page) === 0 && (await page.locator('.reel-hint').textContent()) === 'Beantwoord eerst de vraag', 'PageDown on it stays and says to answer first');
+  check(await answerOnCard(page), 'the guess card has options');
+  await page.keyboard.press('PageDown');
+  await page.waitForTimeout(350);
+  check(await reelIndex(page) === 1, 'the guess is given: PageDown moves to the first read card');
+  await fits('read card');
+  await page.screenshot({ path: `${out}/reel-${width}-read.png` });
+  await page.keyboard.press('PageDown');
+  await page.waitForTimeout(350);
+  check(await reelIndex(page) === 2 && await page.locator(`${CUR} .quiz-q`).count() === 1, 'the question card');
+  await swipeUp();
+  check(await reelIndex(page) === 2, 'a forward swipe on an unanswered question card stays on it');
+  await page.keyboard.press('ArrowDown');
+  check(await reelIndex(page) === 2, 'ArrowDown stays too');
+  check(await page.locator(`${CUR} .reel-next`).isHidden(), 'no Verder button on a locked card');
+  await answerOnCard(page);
+  await page.waitForTimeout(150);
+  check(await page.locator(`${CUR} .quiz-done-row`).count() === 1 && await page.locator(`${CUR} .quiz-q`).count() === 1, 'one answered row above the next question');
+  await fits('question card, one answered');
+  await page.screenshot({ path: `${out}/reel-${width}-question.png` });
+  await answerOnCard(page);
+  await page.waitForTimeout(150);
+  check(await page.locator('.part-bar .part-done').count() === 1, 'the segment fills when the micro lesson is done');
+  await page.locator(`${CUR} .reel-next`).click();
+  await page.waitForTimeout(350);
+  check(await reelIndex(page) === 3 && await page.locator(`${CUR} .reel-strip`).count() === 1, 'the next card opens with the strip');
+  await fits('card with the strip');
+  await page.screenshot({ path: `${out}/reel-${width}-strip.png` });
+  // a reload opens on part 2's first card with one segment filled
+  await page.reload();
+  await openReel(page);
+  check(await page.locator('.part-bar .part-done').count() === 1, 'one done segment after reload');
+  check((await page.locator(`${CUR}`).textContent()).includes('Energie is vermogen maal tijd'), "after reload the reel is on part 2's first card");
+  await fits('after reload');
+  await ctx.close();
+  return errors;
+};
+
+const reelReducedSection = async ({ browser, server }) => {
+  const errors = [];
+  const check = (ok, msg) => { if (!ok) errors.push(`[reel reduced] ${msg}`); };
+  const ctx = await browser.newContext({ viewport: { width: 360, height: 700 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
+  await ctx.addInitScript(SKIP_WELCOME);
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(`[reel reduced] ${e.message}`));
+  await page.goto(server.base);
+  await openReel(page);
+  const dur = () => page.evaluate(() => getComputedStyle(document.querySelector('.reel-track')).transitionDuration);
+  check(/^0s(, 0s)*$/.test(await dur()), `no slide under reduced motion (${await dur()})`);
+  await answerOnCard(page);
+  await page.keyboard.press('PageDown');
+  check(await reelIndex(page) === 1, 'the card changes at once');
   await ctx.close();
   return errors;
 };
@@ -279,6 +402,8 @@ const pitchSection = (width) => async ({ browser, server }) => {
 export const microSections = [
   ...[320, 360, 390].map((w) => ({ name: `micro lessons at ${w} px: split lesson, finish moment, reload resumes`, run: widthSection(w) })),
   { name: 'micro lessons: reduced motion shows the finish moment settled', run: reducedSection },
+  ...[320, 360, 390].map((w) => ({ name: `lesson reel at ${w} px: no scroll, the question card locks forward, the strip, reload resumes`, run: reelSection(w) })),
+  { name: 'lesson reel: reduced motion changes cards without a slide', run: reelReducedSection },
   ...[320, 390].map((w) => ({ name: `speaking topic 2 (pitch) at ${w} px: five parts, two done, the why fold after the text, no horizontal scroll`, run: pitchSection(w) })),
   ...[320, 390].map((w) => ({ name: `the why at ${w} px: visible on the voltage band part, unfolds by tap and keyboard, no horizontal scroll`, run: whySection(w) })),
   { name: 'the why in dark mode with reduced motion: the depth opens without animating', run: whySection(390, { scheme: 'dark', reduced: true }) },
@@ -304,5 +429,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   await browser.close();
   server.stop();
   if (errors.length) { console.log('\n' + errors.join('\n')); process.exit(1); }
-  console.log('ok   micro lessons at 320, 360 and 390 px; reload resumes; reduced motion');
+  console.log('ok   micro lessons and the lesson reel at 320, 360 and 390 px; reload resumes; reduced motion');
 }
