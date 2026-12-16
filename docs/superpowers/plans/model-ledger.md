@@ -651,3 +651,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-16 | Lesson reel Task 2, inline quiz mode | sonnet | — | — | — | done, 6 tests, merged |
 | 2026-12-16 | Lesson reel Task 1, card logic | sonnet | 9 | 2.6 min | 111k | done, 12 tests, merged |
 | 2026-12-16 | Lesson reel Task 3, pager | sonnet | 11 | 4.5 min | 122k | done, 16 tests, merged |
+| 2026-12-16 | Lesson reel Task 4, reel in lesson screen | sonnet | 68 | 18 min | 269k | done, 8 tests, e2e ok; review pending |
