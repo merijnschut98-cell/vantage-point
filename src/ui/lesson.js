@@ -535,6 +535,9 @@ export function renderLesson(app, params, root) {
         lastRes = res;
         unlock(i);
         refreshBar();
+        // the question he was on is gone: a keyboard or screen reader user lands on Verder, not on the page body
+        const a = typeof document !== 'undefined' ? document.activeElement : null;
+        if (nextBtns[i] && (!a || a === document.body || !a.isConnected) && typeof nextBtns[i].focus === 'function') nextBtns[i].focus({ preventScroll: true });
         const badges = res.badges || [];
         if (cards[i + 1] && cards[i + 1].kind !== 'done' && (res.xp > 0 || badges.length || res.goalReached)) {
           strips[i + 1] = { index: pidx, xp: res.xp, badges, goalReached: res.goalReached, cued: false };

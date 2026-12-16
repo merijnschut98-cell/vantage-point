@@ -1129,7 +1129,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .part-finish.animating .part-xp { animation: part-xp 600ms var(--ease-entrance) 150ms both; }
 
 /* Lesson reel: full-height cards that page one at a time (src/ui/reelpager.js). */
-.reel { position: relative; height: calc(100dvh - var(--reel-offset, 160px)); overflow: hidden; touch-action: pan-y; overscroll-behavior: contain; }
+.reel { position: relative; height: calc(100vh - var(--reel-offset, 160px)); height: calc(100dvh - var(--reel-offset, 160px)); overflow: hidden; touch-action: pan-y; overscroll-behavior: contain; }
 .reel-track { height: 100%; transform: translateY(0); transition: transform 260ms cubic-bezier(0.2, 0, 0, 1); will-change: transform; }
 .reel-instant .reel-track, .reel-still .reel-track { transition: none; }
 .reel-card {
@@ -1736,4 +1736,9 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .quiz-done-row.miss .mark { color: var(--bad); }
 .quiz-done-row.flagged { opacity: 0.7; }
 .quiz-again { margin: 0 0 8px; }
+/* inline rows (the reel): the question on one line, so the next question's options stay in view */
+.quiz-done-rows .quiz-done-q { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; font-size: var(--text-sm); }
+.quiz-done-rows .quiz-done-row.ok { padding: 4px 0; }
+.quiz-done-rows .quiz-done-row.ok .quiz-done-q { margin: 0; font-weight: 400; color: var(--ink-2); }
+.quiz-done-rows .quiz-done-row .review-list { margin: 0 0 4px; }
 .quiz-recap .quiz-done-row:first-child, .quiz-done-rows .quiz-done-row:first-child { border-top: 0; }

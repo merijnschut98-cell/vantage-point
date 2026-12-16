@@ -197,3 +197,50 @@ test('a module that is not in the pilot keeps the old flow with its finish momen
   }
   assert.ok(root.querySelector('.part-finish'));
 });
+
+test('XP comes once per part: swiping back and forth over an answered question card adds nothing', async () => {
+  const { app } = fakeApp();
+  const root = await open(app);
+  cur(root).querySelector('.opt').click();
+  key('PageDown'); key('PageDown');
+  answerAll(cur(root));
+  assert.equal(app.state.xp, 4);
+  for (let i = 0; i < 3; i++) { key('PageDown'); key('ArrowUp'); key('ArrowUp'); key('PageDown'); }
+  assert.equal(at(root), 2);
+  assert.equal(app.state.xp, 4);
+  assert.equal(root.querySelectorAll('.part-done').length, 1);
+});
+
+test('when the questions are done, focus goes to Verder (it was on the question that is gone)', async () => {
+  const { app } = fakeApp();
+  const root = await open(app);
+  cur(root).querySelector('.opt').click();
+  key('PageDown'); key('PageDown');
+  const card = cur(root);
+  const nextBtn = card.querySelector('.reel-next');
+  let focused = false;
+  nextBtn.focus = () => { focused = true; };
+  answerAll(card);
+  assert.equal(nextBtn.hidden, false);
+  assert.ok(focused);
+});
+
+test('leaving the lesson screen removes the reel keys and the resize handler', async () => {
+  const { app } = fakeApp();
+  const added = [];
+  const removed = [];
+  const w = globalThis.window;
+  w.addEventListener = (type, fn) => added.push([type, fn]);
+  w.removeEventListener = (type, fn) => removed.push([type, fn]);
+  try {
+    const before = (document.listeners.keydown || []).length;
+    const root = await open(app);
+    assert.equal((document.listeners.keydown || []).length, before + 1);
+    assert.ok(added.some(([type]) => type === 'resize'));
+    stops.pop()();
+    assert.equal((document.listeners.keydown || []).length, before);
+    const resize = added.find(([type]) => type === 'resize')[1];
+    assert.ok(removed.some(([type, fn]) => type === 'resize' && fn === resize));
+    assert.ok(root);
+  } finally { delete w.addEventListener; delete w.removeEventListener; }
+});
