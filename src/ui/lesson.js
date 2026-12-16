@@ -3,8 +3,8 @@
 import { exitTarget, nextParams, FROM_MODULE } from '../core/moduleexit.js';
 import { h } from './dom.js';
 import { ico } from './icons.js';
-import { renderQuiz } from './quiz.js';
-import { celebration, ledByResult } from './flairui.js';
+import { renderQuiz, quizRecap } from './quiz.js';
+import { celebration, ledByResult, goalRing } from './flairui.js';
 import { applyLesson, applyPart, partQuiz, partDone, partsDone, nextPart, markOpened, openerDue, markLevelSeen, openerToShow, openerWithin, lessonEndNext, savePlanDraft, commitPlanDraft, newPlanId, lessonPhases, filmIsMain, filmAtEnd, picturesAfter, lessonSteps, lessonQuiz, guessFeedback, lessonBack, paragraphs, linkTerms, glossary } from '../core/course.js';
 import { metaOf, placeOf, loadOpeners, loadPictures } from '../content/courses/index.js';
 import { pictureSvg } from './picture.js';
@@ -15,6 +15,11 @@ import { runExplain, runExplainBack } from '../core/coursecoach.js';
 import { figureFrame } from './figure.js';
 import { filmStep, filmButton, closeFilms } from './film.js';
 import { partFinish } from './partfinish.js';
+import { reelOn, reelCards, firstCardOf, gated } from '../core/reel.js';
+import { reelPager } from './reelpager.js';
+import { badgeName } from '../core/badges.js';
+import { goalProgress } from '../core/flair.js';
+import { cheerOn, play as playCue } from '../core/sound.js';
 import { voicePart } from './voicepart.js';
 import { unclearKey, hasUnclear, markUnclear } from '../core/unclear.js';
 
@@ -157,6 +162,7 @@ export function renderLesson(app, params, root) {
   const main = h('main', { class: 'screen lesson' }, h('p', { class: 'muted loading' }, '…'));
   let onLeave = null; // the plan from the done card is saved on the way out
   let voiceLive = null; // the voice part on screen: its microphone and recording go when the screen changes
+  let reelStop = null; // the lesson reel's pager and listeners
   root.append(
     h('header', { class: 'top round-top' },
       h('button', { class: 'icon-btn', 'aria-label': t('close'), onclick: exit }, ico('x')),
@@ -182,7 +188,7 @@ export function renderLesson(app, params, root) {
     const pics = lesson.pictures && lesson.pictures.length ? loadPictures(moduleId).catch(() => ({})) : Promise.resolve({});
     return pics.then((pictures) => { if (seq === app.navSeq) run(lesson, meta, glossary([{ ...mod, id: moduleId }]), mod, pictures); });
   }).catch(fail);
-  return () => { closeFilms(); if (voiceLive) { voiceLive.cleanup(); voiceLive = null; } if (onLeave) onLeave(); };
+  return () => { closeFilms(); if (voiceLive) { voiceLive.cleanup(); voiceLive = null; } if (reelStop) { reelStop(); reelStop = null; } if (onLeave) onLeave(); };
 
   function run(lesson, meta, terms = [], mod = { lessons: [] }, pictures = {}) {
     // The pictures that sit after a teach block (or 'example'): figure with the drawing, alt text on the svg.
@@ -193,6 +199,7 @@ export function renderLesson(app, params, root) {
     const phases = lessonPhases(lesson);
     // Micro lessons: a split lesson runs its parts (design 3.1); an unsplit one runs as before.
     const parts = Array.isArray(lesson.parts) && lesson.parts.length ? lesson.parts : null;
+    const reelMode = !!parts && reelOn(moduleId); // a split lesson of a pilot module is a reel of cards
     const partIds = parts ? parts.map((x) => x.id) : [];
     const lessonsNow = () => ((app.state.courses || {})[subject] || {}).lessons || {};
     let pi = 0; // the part he is in
@@ -252,37 +259,15 @@ export function renderLesson(app, params, root) {
     }
 
     function draw() {
+      if (reelMode) { drawReel(); return; }
       closeFilms(); // a film never plays on under another step
       if (voiceLive) { voiceLive.cleanup(); voiceLive = null; }
       const phase = parts ? (stage === 'pre' ? 'pre' : 'part') : phases[p];
       window.scrollTo(0, 0);
       if (phase === 'part') { drawPart(); return; }
       if (phase === 'pre') {
-        const q = lesson.pre[pre];
-        const pick = (o) => {
-          if (guesses[pre] == null) guesses[pre] = o;
-          show(h('section', { class: 'card pre-card' },
-            h('p', { class: 'quiz-q' }, q.q),
-            h('p', { class: 'muted' }, t('preGuessed', guesses[pre]))),
-          h('button', {
-            class: 'btn btn-primary btn-big pre-next',
-            onclick: afterPre,
-          }, t('quizNext')), back());
-        };
-        if (guesses[pre] != null) { pick(guesses[pre]); return; }
-        if ('number' in q) {
-          const input = h('input', { type: 'text', inputmode: 'decimal', class: 'text-input quiz-num', placeholder: t('numericPh'), 'aria-label': t('numericPh') });
-          show(h('section', { class: 'card pre-card' },
-            h('p', { class: 'muted small' }, t('preHint')),
-            h('p', { class: 'quiz-q' }, q.q),
-            h('div', { class: 'quiz-num-row' }, input, q.unit ? h('span', { class: 'quiz-unit' }, q.unit) : null)),
-          h('button', { class: 'btn btn-primary btn-big pre-next', onclick: () => pick(input.value.trim() || '?') }, t('quizNext')), back());
-          return;
-        }
-        show(h('section', { class: 'card pre-card' },
-          h('p', { class: 'muted small' }, t('preHint')),
-          h('p', { class: 'quiz-q' }, q.q),
-          h('div', { class: 'quiz-opts' }, q.options.map((o) => h('button', { class: 'opt', onclick: () => pick(o) }, o)))), back());
+        const { nodes, button } = preNodes(pre, { onPick: draw, onNext: afterPre });
+        show(h('section', { class: 'card pre-card' }, ...nodes), button, back());
         return;
       }
       if (phase === 'teach') {
@@ -337,14 +322,40 @@ export function renderLesson(app, params, root) {
       }
     }
 
-    // The example: a card, and its way on. A faded example asks first and reveals; a worked one just goes on.
-    function exampleNodes(onNext, back) {
+    // One guess of the start (a number or a pick) as card nodes plus the button that goes with it: the
+    // guess card of the old flow and the reel's guess card both draw from this. Once guessed, the guess
+    // is kept in `guesses` and never changes; onPick runs after a guess, onNext is the way on.
+    function preNodes(n, { onPick, onNext }) {
+      const q = lesson.pre[n];
+      const nextBtn = (onclick) => h('button', { class: 'btn btn-primary btn-big pre-next', onclick }, t('quizNext'));
+      const pick = (o) => { if (guesses[n] == null) guesses[n] = o; onPick(); };
+      if (guesses[n] != null) {
+        return { nodes: [h('p', { class: 'quiz-q' }, q.q), h('p', { class: 'muted' }, t('preGuessed', guesses[n]))], button: nextBtn(onNext), answered: true };
+      }
+      if ('number' in q) {
+        const input = h('input', { type: 'text', inputmode: 'decimal', class: 'text-input quiz-num', placeholder: t('numericPh'), 'aria-label': t('numericPh') });
+        return {
+          nodes: [h('p', { class: 'muted small' }, t('preHint')), h('p', { class: 'quiz-q' }, q.q),
+            h('div', { class: 'quiz-num-row' }, input, q.unit ? h('span', { class: 'quiz-unit' }, q.unit) : null)],
+          button: nextBtn(() => pick(input.value.trim() || '?')), answered: false,
+        };
+      }
+      return {
+        nodes: [h('p', { class: 'muted small' }, t('preHint')), h('p', { class: 'quiz-q' }, q.q),
+          h('div', { class: 'quiz-opts' }, q.options.map((o) => h('button', { class: 'opt', onclick: () => pick(o) }, o)))],
+        button: null, answered: false,
+      };
+    }
+
+    // The example's body, for a card of the old flow and for the reel's card alike. A faded example asks
+    // first and reveals; a worked one just goes on. A faded example calls afterReveal(revealEl) once the answer shows.
+    function exampleContent(afterReveal) {
       const ex = lesson.example;
       const level = place && place.level;
       if (ex.kind === 'faded') {
         const input = h('textarea', { class: 'text-input', rows: 3, placeholder: t('lessonWhatNextPh'), 'aria-label': ex.ask });
         const reveal = h('div', {});
-        return [h('section', { class: 'card example-card' },
+        return [
           prose('teach-text', ex.text, terms), picturesOf('example'),
           h('p', { class: 'example-ask' }, h('b', {}, ex.ask)),
           input,
@@ -353,21 +364,27 @@ export function renderLesson(app, params, root) {
             class: 'btn btn-primary reveal-btn',
             onclick: (e) => {
               e.currentTarget.remove();
-              reveal.replaceChildren(prose('teach-text reveal', ex.reveal, terms),
-                h('button', { class: 'btn btn-primary', onclick: onNext }, t('quizNext')));
+              reveal.replaceChildren(prose('teach-text reveal', ex.reveal, terms));
+              afterReveal(reveal);
             },
-          }, t('reveal'))), back];
+          }, t('reveal'))];
       }
-      return [h('section', { class: 'card example-card' },
-        prose('teach-text', ex.text, terms), picturesOf('example'), filmLink(level)),
-      h('button', { class: 'btn btn-primary btn-big', onclick: onNext }, t('quizNext')), back];
+      return [prose('teach-text', ex.text, terms), picturesOf('example'), filmLink(level)];
+    }
+
+    // The example: a card, and its way on.
+    function exampleNodes(onNext, back) {
+      const nextBtn = (cls) => h('button', { class: cls, onclick: onNext }, t('quizNext'));
+      if (lesson.example.kind === 'faded') {
+        return [h('section', { class: 'card example-card' }, ...exampleContent((reveal) => reveal.append(nextBtn('btn btn-primary')))), back];
+      }
+      return [h('section', { class: 'card example-card' }, ...exampleContent()), nextBtn('btn btn-primary btn-big'), back];
     }
 
     // ---- Micro lessons (design 3.1): one part at a time ----
     // Read (one screen per block, then the example), then the part's questions, then the finish moment.
     function drawPart() {
       const part = parts[pi];
-      const level = place && place.level;
       if (stage === 'check') {
         const box = h('div', {});
         show(box);
@@ -382,7 +399,6 @@ export function renderLesson(app, params, root) {
       const items = partItems(pi);
       const it = items[item];
       const lastItem = item === items.length - 1;
-      const lastPart = pi === parts.length - 1;
       const goOn = () => { if (lastItem) { stage = 'check'; item = 0; draw(); } else { item += 1; draw(); } };
       if (it.kind === 'example') { show(...exampleNodes(goOn, back()).filter(Boolean)); return; }
       if (it.kind === 'voice') {
@@ -393,33 +409,249 @@ export function renderLesson(app, params, root) {
         return;
       }
       if (it.kind === 'film') {
-        const whyHere = whyBlock(t, part, 0);
         // A main film is the "watch" step of its own part: the video, "Lees mee" under it, the part's text when no film can play.
-        show(h('section', { class: 'card film-card' },
-          pi === 0 && lesson.gist ? h('p', { class: 'gist' }, lesson.gist) : null,
-          filmStep(app, lesson, level, { text: () => prose('teach-text', partFilmText(part), terms) }),
-          whyHere,
-          (part.teach || []).map((_, k) => picturesOf(starts[pi] + k)),
-          lastPart && lesson.said ? h('p', { class: 'said' }, lesson.said) : null),
+        show(h('section', { class: 'card film-card' }, ...filmNodes(pi)),
         h('button', { class: 'btn btn-primary btn-big film-next', onclick: goOn }, t('quizNext')), back());
         return;
       }
-      const filmHere = part.film && lesson.film;
-      const whyHere = whyBlock(t, part, it.k);
       show(
-        h('section', { class: 'card teach-card' }, dots(items.length, item),
-          item === 0 && pi === 0 && lesson.gist ? h('p', { class: 'gist' }, lesson.gist) : null,
-          // a text-first film: offered at the start of the part it belongs to
-          item === 0 && filmHere && !filmAtEnd(lesson) ? filmButton(app, lesson.film, level, { video: true }) : null,
-          prose('teach-text', it.text, terms),
-          picturesOf(it.g),
-          whyHere,
-          helpBlock(app, lesson, part, it.k, { terms }),
-          lastItem && filmHere && filmAtEnd(lesson) ? filmLink(level) : null,
-          lastItem && lastPart ? h('p', { class: 'said' }, lesson.said) : null,
-          lastItem && lastPart && lesson.figure ? figureFrame(app, lesson.figure, level) : null,
-          lastItem && lastPart && app.state.settings.apiKey ? explainBox(lesson) : null),
+        h('section', { class: 'card teach-card' }, dots(items.length, item), ...teachNodes(pi, it, { first: item === 0, last: lastItem })),
         h('button', { class: 'btn btn-primary btn-big', onclick: goOn }, t('quizNext')), back());
+    }
+
+    // The body of a main-film part's card (also the reel's film card).
+    function filmNodes(i) {
+      const part = parts[i];
+      const level = place && place.level;
+      return [
+        i === 0 && lesson.gist ? h('p', { class: 'gist' }, lesson.gist) : null,
+        filmStep(app, lesson, level, { text: () => prose('teach-text', partFilmText(part), terms) }),
+        whyBlock(t, part, 0),
+        (part.teach || []).map((_, k) => picturesOf(starts[i] + k)),
+        i === parts.length - 1 && lesson.said ? h('p', { class: 'said' }, lesson.said) : null,
+      ];
+    }
+
+    // The body of a teach card (also the reel's read card). it: { k, g, text }. first: the first read card of the
+    // part (the gist, a text-first film). last: its last read card (the film link, and on the last part the
+    // said line, the figure and the explain box). tail: the block's picture, why and "Snap ik niet" (a block
+    // split over several cards shows them under its last piece).
+    function teachNodes(i, it, { first = false, last = false, tail = true } = {}) {
+      const part = parts[i];
+      const level = place && place.level;
+      const lastPart = i === parts.length - 1;
+      const filmHere = part.film && lesson.film;
+      return [
+        first && i === 0 && lesson.gist ? h('p', { class: 'gist' }, lesson.gist) : null,
+        // a text-first film: offered at the start of the part it belongs to
+        first && filmHere && !filmAtEnd(lesson) ? filmButton(app, lesson.film, level, { video: true }) : null,
+        prose('teach-text', it.text, terms),
+        tail ? picturesOf(it.g) : null,
+        tail ? whyBlock(t, part, it.k) : null,
+        tail ? helpBlock(app, lesson, part, it.k, { terms }) : null,
+        last && filmHere && filmAtEnd(lesson) ? filmLink(level) : null,
+        last && lastPart ? h('p', { class: 'said' }, lesson.said) : null,
+        last && lastPart && lesson.figure ? figureFrame(app, lesson.figure, level) : null,
+        last && lastPart && app.state.settings.apiKey ? explainBox(lesson) : null,
+      ];
+    }
+
+
+    // ---- The lesson reel (design 2026-12-16): a split lesson of a pilot module as full-screen cards ----
+    // Read cards, then one question card per micro lesson, then the next micro lesson. The progress line is
+    // the part bar (a segment fills when its whole micro lesson is done). Cards are built when first entered
+    // and kept, so an answered question card keeps its rows; a film or voice card is built fresh each time.
+    function drawReel() {
+      const level = place && place.level;
+      const cards = reelCards(lesson, { filmMain: filmIsMain(lesson) });
+      const passedAtOpen = !!(lessonsNow()[lesson.id] || {}).passed;
+      const doneAtOpen = doneSet();
+      // A part he already did shows its questions read-only with the answers; a passed lesson can be redone.
+      const answerable = (i) => passedAtOpen || !doneAtOpen.has(partIds[i]);
+      const startPart = nextPart(lessonsNow(), lesson.id, partIds);
+      const start = startPart === 0 ? 0 : firstCardOf(cards, startPart);
+      const els = cards.map(() => h('section', { class: 'card', tabindex: '-1' }));
+      const built = new Set();
+      const stale = new Set(); // film and voice cards left behind: built fresh when he comes back
+      const unlocked = new Set();
+      const nextBtns = {};
+      const strips = {}; // card index -> what the micro lesson before it earned
+      let lastRes = null;
+      let barEl = null;
+      let entered = 0;
+      let pager = null;
+
+      // The card's lock: a guess, a question card, a voice take and a faded example ask something first.
+      const gate = (i) => {
+        const c = cards[i];
+        if (unlocked.has(i)) return false;
+        if (c.kind === 'pre') return startPart === 0;
+        if (c.kind === 'quiz') return answerable(c.part);
+        if (gated(c)) return !doneAtOpen.has(partIds[c.part]);
+        return false;
+      };
+      const setGate = (i, open) => {
+        if (open) unlocked.add(i); else unlocked.delete(i);
+        pager.lock(i, !open);
+        if (nextBtns[i]) nextBtns[i].hidden = !open;
+      };
+      const unlock = (i) => setGate(i, true);
+      // The last read card of its micro lesson: the question card follows.
+      const lastRead = (i) => !!cards[i + 1] && cards[i + 1].kind === 'quiz' && cards[i].kind !== 'quiz' && cards[i].kind !== 'pre';
+      const isLastPart = (i) => cards[i].part === parts.length - 1;
+      const endExtras = () => [
+        h('p', { class: 'said' }, lesson.said),
+        lesson.figure ? figureFrame(app, lesson.figure, level) : null,
+        app.state.settings.apiKey ? explainBox(lesson) : null,
+      ];
+
+      const curPart = () => {
+        const c = cards[pager.index()];
+        const i = c.kind === 'pre' ? 0 : c.part;
+        return i == null || doneSet().has(partIds[i]) ? null : i;
+      };
+      const makeBar = () => partBar(t, parts, doneSet(), curPart(), (i) => pager.go(firstCardOf(cards, i)));
+      const refreshBar = () => { if (!barEl) return; const n = makeBar(); barEl.replaceWith(n); barEl = n; };
+
+      const stripNode = (s) => {
+        const goal = s.goalReached ? goalProgress(app.state, app.today()) : null;
+        return h('div', { class: 'reel-strip' },
+          s.xp > 0 ? h('p', { class: 'xp-line part-xp' }, `+${s.xp} XP`) : null,
+          ...s.badges.map((id) => h('p', { class: 'quiet-line small part-badge' }, t('badgeUnlocked', badgeName(t, id)))),
+          goal ? h('p', { class: 'part-goal quiet-line small' }, goalRing(t, goal, { small: true }), h('span', {}, t('goalReached'))) : null,
+          h('p', { class: 'sr', 'aria-live': 'polite' }, t('partDoneLive', s.index + 1, parts.length, s.xp)));
+      };
+      const attachStrip = (i) => {
+        const s = strips[i];
+        els[i].prepend(stripNode(s));
+        if (!s.cued) { s.cued = true; try { if (cheerOn(app.state.settings)) playCue('part', app.state.settings); } catch { /* no sound */ } }
+      };
+
+      // A micro lesson's questions are answered: record it, unlock the card, fill the segment; what it earned
+      // opens the next card as a strip. The last card is the lesson's done card.
+      function partAnswered(i, pidx, firstTry, sure) {
+        const res = applyPart(app.state, { subject, lessonId: lesson.id, partId: parts[pidx].id, partIds, firstTry, sure, lang: app.lang }, app.today(), Date.now());
+        app.setState(res.state);
+        lastRes = res;
+        unlock(i);
+        refreshBar();
+        // the question he was on is gone: a keyboard or screen reader user lands on Verder, not on the page body
+        const a = typeof document !== 'undefined' ? document.activeElement : null;
+        if (nextBtns[i] && (!a || a === document.body || !a.isConnected) && typeof nextBtns[i].focus === 'function') nextBtns[i].focus({ preventScroll: true });
+        const badges = res.badges || [];
+        if (cards[i + 1] && cards[i + 1].kind !== 'done' && (res.xp > 0 || badges.length || res.goalReached)) {
+          strips[i + 1] = { index: pidx, xp: res.xp, badges, goalReached: res.goalReached, cued: false };
+          if (built.has(i + 1)) attachStrip(i + 1);
+        }
+      }
+
+      // After an answer the newest feedback row goes to the top of the card, the next question under it (a scroll away
+      // when the card is short: the feedback is read first).
+      const showLatest = (el) => {
+        const rows = el.querySelectorAll('.quiz-done-row');
+        const last = rows[rows.length - 1];
+        if (!last || typeof last.getBoundingClientRect !== 'function') return;
+        el.scrollTop += last.getBoundingClientRect().top - el.getBoundingClientRect().top - 8;
+      };
+
+      function build(i) {
+        if (built.has(i)) return;
+        built.add(i);
+        const c = cards[i];
+        const el = els[i];
+        const part = c.part != null ? parts[c.part] : null;
+        const locked = gate(i);
+        pager.lock(i, locked);
+        const body = [];
+        let row = null;
+        if (c.kind !== 'done') {
+          const prevBtn = i > 0 ? h('button', { type: 'button', class: 'btn btn-quiet reel-prev', onclick: () => pager.prev() }, ico('chevron-left'), ' ', t('reelBack')) : null;
+          const nextBtn = h('button', { type: 'button', class: 'btn btn-primary reel-next', hidden: locked, onclick: () => pager.next() }, t('reelNext'));
+          nextBtns[i] = nextBtn;
+          row = h('div', { class: 'reel-row' }, prevBtn, nextBtn);
+        }
+        if (c.kind === 'pre') {
+          el.classList.add('pre-card');
+          const box = h('div', { class: 'pre-box' });
+          let n = 0;
+          const drawPre = () => {
+            const lastGuess = n === lesson.pre.length - 1;
+            const { nodes, button, answered } = preNodes(n, { onPick: drawPre, onNext: () => { n += 1; drawPre(); } });
+            if (answered && lastGuess) unlock(i);
+            box.replaceChildren(...nodes, ...(answered && lastGuess ? [] : [button].filter(Boolean)));
+          };
+          drawPre();
+          body.push(box);
+        } else if (c.kind === 'teach') {
+          el.classList.add('teach-card');
+          body.push(...teachNodes(c.part, { k: c.k, g: c.g, text: c.text }, { first: i === firstCardOf(cards, c.part), last: lastRead(i), tail: c.piece === c.pieces - 1 }));
+        } else if (c.kind === 'film') {
+          el.classList.add('film-card');
+          body.push(...filmNodes(c.part), ...(lastRead(i) && isLastPart(i) ? [lesson.figure ? figureFrame(app, lesson.figure, level) : null, app.state.settings.apiKey ? explainBox(lesson) : null] : []));
+        } else if (c.kind === 'voice') {
+          el.classList.add('voice-card');
+          voiceLive = voicePart(app, { lessonId: lesson.id, part, onChange: (ok) => setGate(i, ok) });
+          body.push(voiceLive.el, ...(lastRead(i) && isLastPart(i) ? endExtras() : []));
+        } else if (c.kind === 'example') {
+          el.classList.add('example-card');
+          body.push(...exampleContent(() => unlock(i)), ...(lastRead(i) && isLastPart(i) ? endExtras() : []));
+        } else if (c.kind === 'quiz') {
+          el.classList.add('quiz-pane');
+          const questions = partQuizFor(lesson, c.part, mod, guesses);
+          if (!answerable(c.part)) body.push(quizRecap(app, questions));
+          else {
+            const box = h('div', { class: 'quiz-box' });
+            body.push(box);
+            renderQuiz(app, {
+              questions, termsOf: () => terms, inline: true,
+              onProgress: () => { Promise.resolve().then(() => showLatest(el)); },
+              onDone: (firstTry, sure) => { partAnswered(i, c.part, firstTry, sure); Promise.resolve().then(() => showLatest(el)); },
+            }, box);
+          }
+        } else {
+          el.classList.add('reel-done');
+          body.push(doneView(lastRes || { xp: 0, partXp: 0, bonusXp: 0, badges: [], medals: [], speakMedals: [], titles: [], goalReached: false }));
+        }
+        el.replaceChildren(...body.filter(Boolean), ...(row ? [row] : []));
+        if (strips[i]) attachStrip(i);
+      }
+
+      pager = reelPager(app, {
+        onLeave(i) {
+          // a film never plays on under another card, a recording stops with its card
+          closeFilms();
+          for (const v of els[i].querySelectorAll('video')) if (typeof v.pause === 'function') v.pause();
+          if (cards[i].kind === 'voice' && voiceLive) { voiceLive.cleanup(); voiceLive = null; }
+          if (cards[i].kind === 'voice' || cards[i].kind === 'film') stale.add(i);
+        },
+        onEnter(i) {
+          if (stale.delete(i)) { els[i].replaceChildren(); built.delete(i); }
+          build(i);
+          refreshBar();
+          measure();
+          entered += 1;
+          if (typeof els[i].focus === 'function') els[i].focus({ preventScroll: true });
+        },
+      });
+      els.forEach((el) => pager.add(el));
+      pager.go(start, { instant: true });
+      build(start);
+      barEl = makeBar();
+
+      // The card fills the screen under the header, the place line and the part bar.
+      const reelEl = pager.el;
+      function measure() {
+        if (!pager || typeof pager.el.getBoundingClientRect !== 'function' || !main.style || typeof main.style.setProperty !== 'function') return;
+        const top = pager.el.getBoundingClientRect().top + (window.scrollY || 0);
+        main.style.setProperty('--reel-offset', `${Math.round(top + 16)}px`);
+      }
+      main.classList.add('reel-on');
+      window.scrollTo(0, 0);
+      main.replaceChildren(...[placeText ? h('p', { class: 'lesson-place muted small' }, placeText) : null, barEl, reelEl].filter(Boolean));
+      measure();
+      const canListen = typeof window.addEventListener === 'function';
+      if (canListen) window.addEventListener('resize', measure);
+      reelStop = () => { pager.destroy(); if (canListen) window.removeEventListener('resize', measure); };
     }
 
     // A part's questions are answered: record it, then the finish moment, or the lesson's done card after the last.
@@ -551,12 +783,13 @@ export function renderLesson(app, params, root) {
     // The end of a lesson is the view (look Task 5): the mountain, the gist, one button on.
     // The celebration's own Ken figure gives way to the wolf in the picture (one Ken, one bubble
     // at most); a medal's bubble stays. Plan, guess, explain back, situation and say-it sit behind More.
-    function done(res) {
+    function done(res) { main.replaceChildren(doneView(res)); }
+    function doneView(res) {
       finished = true;
       const c = celebration(app, res, { mark: h('p', { class: 'done-mark' }, ico('graduation-cap')), subject, say: false });
       const told = c.nodes.filter((n) => n && !/\b(celebrate-head|done-mark)\b/.test(n.className || ''));
       const step = nextStep();
-      main.replaceChildren(lessonView(app, {
+      return lessonView(app, {
         lesson,
         partsDone: parts ? doneSet().size : 1,
         partsTotal: parts ? parts.length : 1,
@@ -576,7 +809,7 @@ export function renderLesson(app, params, root) {
           guessCard(),
           h('p', { class: 'muted small' }, t('lessonComesBack')),
         ],
-      }));
+      });
     }
 
     // v17 Task 19: the first time he opens a lesson at level 2 to 4 of a topic,

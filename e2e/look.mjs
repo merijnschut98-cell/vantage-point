@@ -40,21 +40,23 @@ async function playToEnd(page) {
       const l = mod.lessons.find((x) => x.id === lessonId);
       const all = [...(l.pre || []), ...(l.practice || []), ...(l.recall || [])];
       const click = (el) => el && el.click();
-      if (document.querySelector('.quiz-review')) return click(document.querySelector('.quiz-review .btn-primary'));
-      const qEl = document.querySelector('.quiz-card .quiz-q, .pre-card .quiz-q');
-      const primary = [...document.querySelectorAll('.screen.lesson .btn-primary')].at(-1);
+      // in the lesson reel only the card on screen counts (the others stay in the page, hidden from view)
+      const scope = document.querySelector('.reel-card:not([aria-hidden])') || document;
+      if (scope.querySelector('.quiz-review')) return click(scope.querySelector('.quiz-review .btn-primary'));
+      const qEl = scope.querySelector('.quiz-card .quiz-q, .pre-card .quiz-q');
+      const primary = [...scope.querySelectorAll(scope === document ? '.screen.lesson .btn-primary' : '.btn-primary')].filter((b) => !b.hidden && !b.closest('[hidden]')).at(-1);
       if (qEl) {
         const q = all.find((x) => x.q === qEl.textContent);
-        const opts = [...document.querySelectorAll('.opt')];
+        const opts = [...scope.querySelectorAll('.opt')];
         const kind = q && q.kind || 'mc';
-        if (document.querySelector('.pre-card')) return click(opts[0] || primary);
+        if (scope.querySelector('.pre-card') || scope.classList.contains('pre-card')) return click(opts[0] || primary);
         if (kind === 'gap') {
-          if (document.querySelector('.quiz-card .chosen, .quiz-card [aria-pressed="true"]')) return click(primary);
-          const pick = [...document.querySelectorAll('.quiz-card button')].find((b) => q.accept.includes(b.textContent.trim()));
+          if (scope.querySelector('.quiz-card .chosen, .quiz-card [aria-pressed="true"]')) return click(primary);
+          const pick = [...scope.querySelectorAll('.quiz-card button')].find((b) => q.accept.includes(b.textContent.trim()));
           if (pick) return click(pick);
-          const input = document.querySelector('input.text-input, .quiz-card input');
+          const input = scope.querySelector('input.text-input, .quiz-card input');
           if (input) { input.value = q.accept[0]; input.dispatchEvent(new Event('input', { bubbles: true })); }
-          return click(primary || [...document.querySelectorAll('.quiz-card button')].at(-1));
+          return click(primary || [...scope.querySelectorAll('.quiz-card button')].at(-1));
         }
         if (kind === 'all') {
           if (opts.some((o) => o.getAttribute('aria-pressed') === 'true')) return click(primary);

@@ -25,7 +25,30 @@ test('inline: answered question becomes a row, next question on the same box, no
   assert.equal(box.querySelector('.quiz-back'), null);
   assert.equal(box.querySelectorAll('.opt').length, 4);
   assert.ok(box.querySelector('.quiz-q').textContent.includes('Vraag twee'));
-  assert.ok(box.querySelector('.quiz-done-row').textContent.includes('Waarom een'));
+});
+
+test('inline: a right answer is one compact line, the question with a check and nothing under it', () => {
+  const box = document.createElement('div');
+  renderQuiz(fakeApp(), { questions: qs(), inline: true, onDone() {} }, box);
+  box.querySelectorAll('.opt')[0].click();
+  const row = box.querySelector('.quiz-done-row.ok');
+  assert.equal(row.children.length, 1, 'only the question line');
+  assert.ok(row.querySelector('.quiz-done-q .ico-check'));
+  assert.ok(row.querySelector('.quiz-done-q').textContent.includes('Vraag een'));
+  assert.ok(!row.textContent.includes('Waarom een'), 'no why under a right answer');
+});
+
+test('inline: a miss row is the question with a cross, the right answer and the why, small', () => {
+  const box = document.createElement('div');
+  renderQuiz(fakeApp(), { questions: qs(), inline: true, onDone() {} }, box);
+  box.querySelectorAll('.opt')[1].click();
+  const row = box.querySelector('.quiz-done-row.miss');
+  assert.ok(row.querySelector('.quiz-done-q .ico-x'));
+  assert.ok(row.querySelector('.quiz-done-q').textContent.includes('Vraag een'));
+  assert.ok(row.textContent.includes('juist'));
+  const why = row.querySelectorAll('p').find((p) => p.textContent === 'Waarom een');
+  assert.ok(why && why.classList.contains('small'));
+  assert.ok(!row.textContent.includes(tNl('quizYours', 'fout')), 'no "your answer" line: the row stays small');
 });
 
 test('inline: a miss shows the given and right answer, then the question comes again, onDone once', () => {
@@ -38,7 +61,6 @@ test('inline: a miss shows the given and right answer, then the question comes a
   assert.equal(box.querySelector('.quiz-review'), null);
   const miss = box.querySelector('.quiz-done-row.miss');
   assert.ok(miss);
-  assert.ok(miss.textContent.includes(tNl('quizYours', 'fout')));
   assert.ok(box.textContent.includes(tNl('reelAgain')));
   assert.ok(box.querySelector('.quiz-q').textContent.includes('Vraag twee'));
   assert.equal(optText(box).length, 4);
@@ -59,13 +81,17 @@ test('inline: onProgress after every answer', () => {
   assert.deepEqual(seen.map((p) => p.done), [false, true]);
 });
 
-test('inline: the guess-back question shows its guess steps in the row', () => {
+test('inline: the guess-back question shows its guess steps in a miss row, one line when right', () => {
   const box = document.createElement('div');
   const q = { ...qs()[0], guess: 'fout' };
   renderQuiz(fakeApp(), { questions: [q, qs()[1]], inline: true, onDone() {} }, box);
   assert.ok(box.querySelector('.quiz-guess'));
   box.querySelectorAll('.opt')[0].click();
-  assert.ok(box.querySelector('.quiz-done-row .guess-steps'));
+  assert.equal(box.querySelector('.quiz-done-row .guess-steps'), null);
+  const box2 = document.createElement('div');
+  renderQuiz(fakeApp(), { questions: [q, qs()[1]], inline: true, onDone() {} }, box2);
+  box2.querySelectorAll('.opt')[1].click();
+  assert.ok(box2.querySelector('.quiz-done-row.miss .guess-steps'));
 });
 
 test('without inline the review card still follows the pass', () => {

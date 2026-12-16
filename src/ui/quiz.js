@@ -208,14 +208,15 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
     return null;
   }
 
-  // Inline: one answered question as a compact row, the right answer and why under it.
+  // Inline: one answered question as a compact row (spec call 2). Right: one line, the check and the
+  // question (clamped in the CSS). A miss: the cross and the question, then the right answer and the why, small.
   function doneRow({ q, value, ok }) {
     if (flag && flag.isFlagged(q)) return h('div', { class: 'quiz-done-row flagged' }, h('p', { class: 'quiz-done-q' }, q.q), h('p', { class: 'muted small' }, t('testFlagged')));
-    return h('div', { class: `quiz-done-row ${ok ? 'ok' : 'miss'}${'guess' in q ? ' guess-row-back' : ''}` },
-      h('p', { class: 'quiz-done-q' }, h('span', { class: 'mark' }, ico(ok ? 'check' : 'x')), ' ', q.q),
-      'guess' in q ? guessSteps(q, value) : [
-        ok ? null : h('p', { class: 'small' }, t('quizYours', shown(q, value))),
-        answerNode(q)],
+    const line = h('p', { class: 'quiz-done-q' }, h('span', { class: 'mark' }, ico(ok ? 'check' : 'x')), ' ', q.q);
+    if (ok) return h('div', { class: 'quiz-done-row ok' }, line);
+    return h('div', { class: `quiz-done-row miss${'guess' in q ? ' guess-row-back' : ''}` },
+      line,
+      'guess' in q ? guessSteps(q, value) : answerNode(q),
       q.why ? h('p', { class: 'muted small' }, q.why) : null);
   }
 
