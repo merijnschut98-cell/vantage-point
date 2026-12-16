@@ -1,0 +1,66 @@
+// The lesson reel (design 2026-12-16): which full-screen cards a split lesson has.
+// Pure logic, no DOM. The pager and the lesson screen build on it.
+
+// The pilot: modules that show their split lessons as a reel. One place to switch it on.
+export const REEL_MODULES = ['eng.gridbasics'];
+export const reelOn = (moduleId) => REEL_MODULES.includes(moduleId);
+
+const wordCount = (s) => (s.match(/\S+/g) || []).length;
+
+// Split `text` into pieces of at most maxWords words. Prefer the paragraph break (blank line)
+// closest to the middle, else the sentence end closest to the middle; never inside a sentence.
+export function splitBlock(text, maxWords = 90) {
+  const src = String(text == null ? '' : text);
+  const total = wordCount(src);
+  if (total <= maxWords) return [src];
+  const half = total / 2;
+  // Candidate cuts as [index where the left piece ends, index where the right piece starts].
+  const nearest = (re) => {
+    let best = null;
+    for (const m of src.matchAll(re)) {
+      const left = src.slice(0, m.index + m[1].length).trim();
+      const right = src.slice(m.index + m[0].length).trim();
+      if (!left || !right) continue;
+      const d = Math.abs(wordCount(left) - half);
+      if (!best || d < best.d) best = { d, left, right };
+    }
+    return best;
+  };
+  const cut = nearest(/()\n[ \t]*\n\s*/g) || nearest(/([.?!])\s+/g);
+  if (!cut) return [src];
+  return [...splitBlock(cut.left, maxWords), ...splitBlock(cut.right, maxWords)];
+}
+
+// The cards of a lesson. Card = { kind, part, k?, g?, text?, piece?, pieces?, faded? }.
+// Lessons without parts have no reel: they get the pre card (if any), one teach card per block and the done card.
+export function reelCards(lesson, { filmMain = false } = {}) {
+  const cards = [];
+  if ((lesson.pre || []).length) cards.push({ kind: 'pre', part: 0 });
+  let g = 0;
+  (lesson.parts || []).forEach((part, i) => {
+    const blocks = part.teach || [];
+    if (filmMain && part.film) {
+      cards.push({ kind: 'film', part: i });
+      g += blocks.length;
+    } else {
+      blocks.forEach((text, k) => {
+        const pieces = splitBlock(text);
+        pieces.forEach((p, piece) => cards.push({ kind: 'teach', part: i, k, g, text: p, piece, pieces: pieces.length }));
+        g += 1;
+      });
+      if (part.voice) cards.push({ kind: 'voice', part: i });
+      if (part.example) cards.push({ kind: 'example', part: i, faded: part.example.kind === 'faded' });
+    }
+    cards.push({ kind: 'quiz', part: i });
+  });
+  cards.push({ kind: 'done', part: null });
+  return cards;
+}
+
+// The index of a part's first card after the pre card (its first read card, or its question card when it has none).
+export function firstCardOf(cards, part) {
+  return cards.findIndex((c) => c.part === part && c.kind !== 'pre');
+}
+
+// A gated card keeps the forward swipe locked until the learner has done what it asks.
+export const gated = (card) => card.kind === 'pre' || card.kind === 'quiz' || card.kind === 'voice' || (card.kind === 'example' && !!card.faded);
