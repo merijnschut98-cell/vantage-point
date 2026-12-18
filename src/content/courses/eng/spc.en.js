@@ -7,15 +7,15 @@ export default {
       "title": "Measurement error: what every reading carries",
       "pre": [
         {
-          "q": "The parts from a lathe really spread with a standard deviation (σ, the typical distance of a part from the average) of 0.008 mm. The gauge adds its own random spread of 0.006 mm. What spread do you see in the readings?",
+          "q": "Two operators measure the same part with the same gauge and read it 0.01 mm apart. What does that tell you most likely?",
           "options": [
-            "0.002 mm, the difference between the two spreads",
-            "0.014 mm, the sum of the two",
-            "0.010 mm, a bit more than the parts alone",
-            "0.008 mm, because the gauge noise cancels out"
+            "Measuring has variation of its own: a reading is the part plus a measurement error",
+            "One of the two operators measures wrongly, so that operator needs retraining on the gauge",
+            "The part is probably out of tolerance, since both operators should read the same value",
+            "The gauge is probably worn out and should be checked against a master or replaced"
           ],
-          "answer": "0.010 mm, a bit more than the parts alone",
-          "why": "Variances (σ squared) add, not sigmas. The readings spread about a quarter wider than the parts do: 0.010 mm."
+          "answer": "Measuring has variation of its own: a reading is the part plus a measurement error",
+          "why": "Measuring is a process with its own variation: the person, the gauge and the method all add a little. Two honest readings that differ a bit are normal, and a gauge study tells you how big the scatter is."
         }
       ],
       "parts": [
@@ -2662,15 +2662,15 @@ export default {
       "title": "SPC at the machine: what, who and how often",
       "pre": [
         {
-          "q": "A press makes 600 parts an hour. The operator checks a subgroup every two hours. A shift starts right after a check and is caught at the next one. How many parts are suspect?",
+          "q": "A gauge has time for 10 measurements an hour. Plan A is one subgroup of 10 parts, once an hour. Plan B is subgroups of 2 parts, five times an hour. Which plan usually spots a process that starts to drift sooner?",
           "options": [
-            "600",
-            "2,400",
-            "120",
-            "1,200"
+            "Plan A, since 10 parts at a time give a more exact picture of the process",
+            "Plan B, since looking more often finds a change sooner, even with fewer parts",
+            "Both find it at about the same time, because both plans measure 10 parts an hour",
+            "Neither plan shows a drift reliably unless far more than 10 parts an hour are measured"
           ],
-          "answer": "1,200",
-          "why": "Everything made since the last good check is suspect: 600 × 2 = 1,200 parts."
+          "answer": "Plan B, since looking more often finds a change sooner, even with fewer parts",
+          "why": "A drift is found at the next check after it starts, so more frequent checks catch it sooner. Small subgroups taken often usually beat big ones taken rarely, because fewer parts are at risk between checks."
         }
       ],
       "parts": [

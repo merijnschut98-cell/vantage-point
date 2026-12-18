@@ -561,19 +561,11 @@ export default {
       id: 'b29',
       topic: 'heat',
       level: 4,
-      source: {
-        lesson: 'eng.fluids.recovery',
-        quote: 'The cleaning interval that costs least is where the average cost per production hour, energy loss plus cleaning, is lowest.'
-      },
+      source: { lesson: 'eng.fluids.recovery', quote: 'In batch plants the timing rarely fits, so thermal storage, such as a hot water buffer tank, bridges the gap.' },
       kind: 'order',
-      q: 'A dairy wants to set the cleaning interval of its plate heater on cost instead of on habit. Put the steps in the order in which they are taken.',
-      items: [
-        'Trend U from the plant’s own temperatures and flows after each clean',
-        'Turn the fall in U into extra energy cost per hour since the clean',
-        'Add the cost of one clean to that loss, for each cleaning interval that is considered',
-        'Pick the interval at which the average cost per production hour is lowest'
-      ],
-      why: 'First you need the fouling curve: U measured after each clean. Then you can value the energy that the fouling wastes per hour, add what a clean costs for each interval you consider, and pick the interval where the total per production hour is lowest. Plants that clean every Friday rarely know where that point is. Check the trend again after a few cleans, since the real deposit rate differs per product and season.'
+      q: 'A batch plant wants to recover waste heat between its process steps. Put the steps in the order in which they are taken.',
+      items: ['List the hot streams that need cooling and the cold streams that need heating', 'Match the streams that fit in temperature', 'Check at what times each matched stream is available', 'Add thermal storage where the times do not fit', 'After start-up, check that each recovery exchanger is in service and what temperature it reaches'],
+      why: 'You cannot match streams before you know them. A match needs the right temperatures and also the right moment; in batch plants the timing rarely fits, and storage such as a hot water buffer tank bridges the gap. The last check is for the typical failure: a recovery exchanger that is bypassed while everyone thinks it works.',
     },
     {
       id: 'b30',
