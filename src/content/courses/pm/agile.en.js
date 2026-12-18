@@ -702,8 +702,8 @@ export default {
           q: 'A factory replaces the same label printer on 20 lines with a known new model. Which approach fits best?',
           options: [
             'A sequential plan with a fixed roll-out schedule',
-            'Scrum with two-week sprints and a review after each round',
-            'No plan at all: replace each printer when it breaks down',
+            'Scrum with two-week sprints and a review after the round',
+            'No plan: replace a printer when it breaks down',
             'First a year of research into printer types',
           ],
           answer: 'A sequential plan with a fixed roll-out schedule',
@@ -1033,7 +1033,7 @@ export default {
           options: [
             'Looks after value: what comes first and why',
             'Writes code with the Developers',
-            'Assigns the tasks to the Developers each day',
+            'Assigns the tasks to the Developers daily',
             'Takes the minutes and books the meetings',
           ],
           answer: 'Looks after value: what comes first and why',
@@ -1494,7 +1494,7 @@ export default {
             'The Sprint Goal',
             'The Definition of Done',
             'The Product Goal',
-            'The velocity',
+            'The Product Increment',
           ],
           answer: 'The Product Goal',
           why: 'Product Backlog and Product Goal; Sprint Backlog and Sprint Goal; Increment and Definition of Done.',
@@ -2418,7 +2418,7 @@ export default {
           q: 'Why can’t you compare the story points of two teams?',
           options: [
             'Points are calibrated per team: one team’s 5 is not another’s',
-            'Story points are confidential and may only be seen by the team itself',
+            'Story points are confidential and meant for the team itself',
             'One team works longer hours, so the comparison is unfair',
             'You can, as long as both teams have sprints of equal length',
           ],
@@ -2625,12 +2625,12 @@ export default {
         {
           q: 'What is a probabilistic forecast?',
           options: [
-            'A forecast with a chance attached, such as 85% by 1 March',
+            'A date with a chance attached, such as 85% by 1 March',
             'A date the team will certainly hit, because it is based on data',
             'An estimate in story points, converted into days by the team',
             'The Product Owner’s best guess, adjusted for holidays',
           ],
-          answer: 'A forecast with a chance attached, such as 85% by 1 March',
+          answer: 'A date with a chance attached, such as 85% by 1 March',
           why: 'The sponsor sees the uncertainty and chooses how much certainty is needed.',
         },
         {
@@ -2877,9 +2877,9 @@ export default {
         {
           q: 'What do you set down in the Definition of Workflow?',
           options: [
-            'The columns of the board and who is assigned to each card',
+            'The columns of the board and who is assigned to a card',
             'What a work item is, start and finish, steps, limits and rules',
-            'The price and deadline of each work item',
+            'The price and deadline of the work item',
             'The names, roles and working hours of the team members',
           ],
           answer: 'What a work item is, start and finish, steps, limits and rules',
@@ -3103,7 +3103,7 @@ export default {
           options: [
             'An agreed maximum of items at once in a step',
             'A cap on working hours per week',
-            'A deadline that each work item must meet',
+            'A deadline that a work item must meet',
             'The number of people allowed in the team',
           ],
           answer: 'An agreed maximum of items at once in a step',
@@ -3361,7 +3361,7 @@ export default {
             'When WIP grows substantially over the period',
             'When the team has fewer than five people',
             'When the sprints are shorter than two weeks',
-            'When the items differ a lot in size from each other',
+            'When the items differ a lot in size',
           ],
           answer: 'When WIP grows substantially over the period',
           why: 'The law needs a stable system: what comes in goes out on average. If WIP grows, that condition is broken. Items of different sizes are fine: the law holds for averages.',
@@ -3576,7 +3576,7 @@ export default {
         {
           q: 'What is a service level expectation?',
           options: [
-            'A contract with penalty clauses for every late item',
+            'A contract with penalty clauses for a late item',
             'The average cycle time over the last quarter',
             'The number of items the team promises per week',
             'A time with a chance: 85% done within 8 days',
@@ -3590,7 +3590,7 @@ export default {
             'Testing is getting faster than the other steps',
             'Work is piling up in test: probably the bottleneck',
             'Less new work is coming in',
-            'The team has nearly finished all the work',
+            'The team has nearly finished the work',
           ],
           answer: 'Work is piling up in test: probably the bottleneck',
           why: 'A thicker band means more items at once in that step: more goes in than comes out.',

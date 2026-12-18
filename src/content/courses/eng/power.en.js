@@ -1358,8 +1358,8 @@ export default {
         },
         {
           q: 'A packaging machine must stop a product at an exact position, to a tenth of a millimetre, many times a minute. Which kind of drive fits?',
-          options: ['A direct-on-line motor with a brake', 'A soft starter with a stop ramp', 'A servo with position feedback', 'A star-delta starter and a timer'],
-          answer: 'A servo with position feedback',
+          options: ['A direct-on-line motor with a brake', 'A soft starter with a stop ramp', 'A servo with closed-loop feedback', 'A star-delta starter and a timer'],
+          answer: 'A servo with closed-loop feedback',
           why: 'Servos use an encoder to control position precisely; the others don’t control position at all.',
         },
         {
@@ -2150,8 +2150,8 @@ export default {
         },
         {
           q: 'A hydraulic machine has an accumulator. Before maintenance, the pump is switched off and locked out. What else must be done?',
-          options: ['That is enough: the system is now safe', 'Bleed off the accumulator pressure', 'Drain the oil from the tank first', 'Replace the return-line filters first'],
-          answer: 'Bleed off the accumulator pressure',
+          options: ['That is enough: the system is now safe', 'Bleed off the stored pressure', 'Drain the oil from the tank first', 'Replace the return-line filters first'],
+          answer: 'Bleed off the stored pressure',
           why: 'An accumulator holds oil under pressure after the pump stops and can move parts or spray oil. Raised loads must also be supported or lowered.',
         },
         {

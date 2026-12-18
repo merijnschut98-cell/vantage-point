@@ -8,7 +8,7 @@ export default {
       pre: [
         {
           q: 'Een straat heeft 100 woningen met elk een aansluiting van 3 × 25 A, zo’n 17 kVA. Met welke piek voor de hele straat rekent een netplanner traditioneel, als de huizen op gas verwarmen?',
-          options: ['Zo’n 100 tot 150 kVA, ver onder de som', 'Zo’n 850 kVA: de helft van die som, voor de zekerheid', 'Zo’n 1.700 kVA: de som van alle aansluitingen', 'Zo’n 17 kVA: zo groot als één enkele aansluiting'],
+          options: ['Zo’n 100 tot 150 kVA, ver onder de som', 'Zo’n 850 kVA: de helft van die som, voor de zekerheid', 'Zo’n 1.700 kVA: de som van de aansluitingen', 'Zo’n 17 kVA: zo groot als één enkele aansluiting'],
           answer: 'Zo’n 100 tot 150 kVA, ver onder de som',
           why: 'Niet iedereen piekt tegelijk. Traditioneel rekende men met 1 tot 1,5 kVA per woning in de piek.',
         },
@@ -844,7 +844,7 @@ export default {
       pre: [
         {
           q: 'Twee MS-strengen vormen samen een ring en kunnen elk 250 A dragen. Streng A piekt op 170 A, streng B op 140 A. Kan B na een storing aan het begin van A alle klanten van A overnemen?',
-          options: ['Ja, want elke streng zit onder de 250 A', 'Ja, mits het omschakelen binnen een uur gebeurt', 'Nee, want samen komen ze boven de 250 A', 'Nee, want ringen kunnen niet omschakelen'],
+          options: ['Ja, want beide strengen zitten onder de 250 A', 'Ja, mits het omschakelen binnen een uur gebeurt', 'Nee, want samen komen ze boven de 250 A', 'Nee, want ringen kunnen niet omschakelen'],
           answer: 'Nee, want samen komen ze boven de 250 A',
           why: '170 + 140 = 310 A: meer dan één streng van 250 A kan dragen.',
         },

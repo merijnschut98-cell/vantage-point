@@ -2,11 +2,8 @@
   "eng.flow": {},
   "eng.quality": {},
   "eng.mechanics": {
-    "absolute": 36,
     "offtopic": 27,
     "shortstem": 6,
-    "echo": 3,
-    "length": 4,
     "definition": 3
   },
   "eng.maintenance": {
@@ -18,7 +15,6 @@
   },
   "eng.power": {
     "offtopic": 15,
-    "echo": 4,
     "definition": 1,
     "shortstem": 1
   },
@@ -30,8 +26,7 @@
     "shortstem": 24
   },
   "eng.joining": {
-    "offtopic": 19,
-    "absolute": 12,
+    "offtopic": 20,
     "shortstem": 5,
     "definition": 4
   },
@@ -67,7 +62,6 @@
     "shortstem": 25
   },
   "eng.gridplanning": {
-    "absolute": 9,
     "offtopic": 19,
     "shortstem": 5,
     "definition": 3
@@ -90,12 +84,9 @@
     "offtopic": 1
   },
   "pm.agile": {
-    "offtopic": 43,
-    "absolute": 17,
+    "offtopic": 44,
     "definition": 13,
-    "shortstem": 28,
-    "echo": 4,
-    "length": 1
+    "shortstem": 28
   },
   "pm.devops": {
     "offtopic": 1

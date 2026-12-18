@@ -702,8 +702,8 @@ export default {
           q: 'Een fabriek vervangt op 20 lijnen dezelfde labelprinter door een bekend nieuw type. Welke aanpak past het best?',
           options: [
             'Een plan op volgorde met een vaste uitrolplanning',
-            'Scrum met sprints van twee weken en na elke ronde een review',
-            'Geen plan: elke printer vervangen als hij kapotgaat',
+            'Scrum met sprints van twee weken en een review na de ronde',
+            'Geen plan: een printer vervangen als hij kapotgaat',
             'Eerst een jaar onderzoek naar printertypes',
           ],
           answer: 'Een plan op volgorde met een vaste uitrolplanning',
@@ -804,7 +804,7 @@ export default {
         {
           q: 'Wanneer levert agile het meest op?',
           options: [
-            'Als alles vooraf bekend is en niets verandert',
+            'Als de eisen vooraf bekend zijn en stabiel blijven',
             'Als er veel onzeker is over wat je maakt of hoe',
             'Als het contract prijs en scope vastlegt',
             'Als het team groot is en veel afspraken heeft',
@@ -1033,7 +1033,7 @@ export default {
           options: [
             'Bewaakt de waarde: wat eerst komt en waarom',
             'Schrijft mee aan de code',
-            'Verdeelt elke dag de taken over de Developers',
+            'Verdeelt dagelijks de taken over de Developers',
             'Notuleert en plant de vergaderingen',
           ],
           answer: 'Bewaakt de waarde: wat eerst komt en waarom',
@@ -1494,7 +1494,7 @@ export default {
             'Het Sprint Goal',
             'De Definition of Done',
             'Het Product Goal',
-            'De velocity',
+            'Het Product Increment',
           ],
           answer: 'Het Product Goal',
           why: 'Product Backlog en Product Goal; Sprint Backlog en Sprint Goal; Increment en Definition of Done.',
@@ -1620,10 +1620,10 @@ export default {
         {
           q: 'Staan user stories, story points of velocity in de Scrum Guide van 2020?',
           options: [
-            'Ja, alle drie zijn verplicht',
-            'Alleen story points',
+            'Ja, de drie zijn verplicht',
+            'Story points wel, de rest niet',
             'Nee, geen van drieën',
-            'Alleen user stories',
+            'User stories wel, de rest niet',
           ],
           answer: 'Nee, geen van drieën',
           why: 'De Guide spreekt alleen van Product Backlog-items. Stories en points zijn populaire aanvullingen, geen onderdeel van Scrum.',
@@ -1711,12 +1711,12 @@ export default {
         {
           q: 'Wat werd in de Scrum Guide van 2020 vervangen door “zelfsturend”?',
           options: [
-            'Zelforganiserend',
+            'Zelforganiserend, door het team',
             'Hiërarchisch',
             'Gestuurd door de Product Owner',
             'Projectmatig',
           ],
-          answer: 'Zelforganiserend',
+          answer: 'Zelforganiserend, door het team',
           why: 'Zelfsturend gaat verder: het team bepaalt wie wat doet, wanneer en hoe.',
         },
         {
@@ -2418,7 +2418,7 @@ export default {
           q: 'Waarom kun je de story points van twee teams niet vergelijken?',
           options: [
             'Punten zijn per team geijkt: de 5 van het ene team is niet die van het andere',
-            'Story points zijn vertrouwelijk en alleen voor het team zelf bedoeld',
+            'Story points zijn vertrouwelijk en voor het team zelf bedoeld',
             'Het ene team werkt langere uren, dus de vergelijking is oneerlijk',
             'Dat kan wel, zolang beide teams even lange sprints hebben',
           ],
@@ -2625,12 +2625,12 @@ export default {
         {
           q: 'Wat is een probabilistische voorspelling?',
           options: [
-            'Een voorspelling met een kans erbij, zoals 85% vóór 1 maart',
+            'Een datum met een kans erbij, zoals 85% vóór 1 maart',
             'Een datum die het team zeker haalt, omdat hij op data rust',
             'Een schatting in story points, door het team omgerekend naar dagen',
             'De beste gok van de Product Owner, gecorrigeerd voor vakanties',
           ],
-          answer: 'Een voorspelling met een kans erbij, zoals 85% vóór 1 maart',
+          answer: 'Een datum met een kans erbij, zoals 85% vóór 1 maart',
           why: 'De opdrachtgever ziet de onzekerheid en kiest zelf hoeveel zekerheid nodig is.',
         },
         {
@@ -2638,7 +2638,7 @@ export default {
           options: [
             'Werk dijt uit tot de beschikbare tijd',
             'Mensen toevoegen aan een softwareproject dat uitloopt, vertraagt het verder',
-            'Alles wat mis kan gaan, gaat ook mis',
+            'Wat mis kan gaan, gaat ook mis',
             'Zodra een maat een doel wordt, is het geen goede maat meer',
           ],
           answer: 'Zodra een maat een doel wordt, is het geen goede maat meer',
@@ -2877,9 +2877,9 @@ export default {
         {
           q: 'Wat leg je vast in de Definition of Workflow?',
           options: [
-            'De kolommen van het bord en wie op elke kaart staat',
+            'De kolommen van het bord en wie aan een kaart werkt',
             'Wat een werkitem is, begin en klaar, stappen, limieten en regels',
-            'De prijs en deadline van elk werkitem',
+            'De prijs en deadline van het werkitem',
             'De namen, rollen en werktijden van de teamleden',
           ],
           answer: 'Wat een werkitem is, begin en klaar, stappen, limieten en regels',
@@ -3103,7 +3103,7 @@ export default {
           options: [
             'Een afgesproken maximum aan items tegelijk in een stap',
             'Een maximum aan werkuren per week',
-            'Een deadline waaraan elk werkitem moet voldoen',
+            'Een deadline waaraan een werkitem moet voldoen',
             'Het aantal mensen dat in het team mag',
           ],
           answer: 'Een afgesproken maximum aan items tegelijk in een stap',
@@ -3576,7 +3576,7 @@ export default {
         {
           q: 'Wat is een service level expectation?',
           options: [
-            'Een contract met boeteclausules voor elk te laat item',
+            'Een contract met boeteclausules voor een te laat item',
             'De gemiddelde cycle time over het afgelopen kwartaal',
             'Het aantal items dat het team per week belooft',
             'Een tijd met een kans: 85% klaar binnen 8 dagen',

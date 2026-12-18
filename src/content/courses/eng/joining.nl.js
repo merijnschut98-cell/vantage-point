@@ -419,10 +419,10 @@ export default {
         {
           q: 'Een lasmethode is gekwalificeerd op een proefplaat van 12 mm. Mag je er zonder meer platen van 30 mm mee lassen?',
           options: [
-            'Ja, een lasmethode geldt voor elke dikte',
+            'Ja, een lasmethode geldt ook voor dikkere platen',
             'Nee: 30 mm valt buiten het gekwalificeerde diktebereik',
             'Ja, zolang de lasser ervaren is',
-            'Alleen als je een andere draad neemt',
+            'Ja, als je ander toevoegmateriaal neemt',
           ],
           answer: 'Nee: 30 mm valt buiten het gekwalificeerde diktebereik',
           why: 'Een kwalificatie geldt voor een bereik rond de geteste situatie, voor dikte tot zo’n twee keer de proefplaat.',
@@ -2681,7 +2681,7 @@ export default {
       pre: [
         {
           q: 'Als je een bout aandraait met een momentsleutel, hoeveel van die draaikracht gaat er naar het uitrekken van de bout, dus naar klemkracht?',
-          options: ['Zo’n 90%', 'Zo’n 50%', 'Alles', 'Zo’n 10–15%'],
+          options: ['Zo’n 90%', 'Zo’n 50%', 'Zo’n 75%', 'Zo’n 10–15%'],
           answer: 'Zo’n 10–15%',
           why: 'Grofweg de helft gaat verloren aan wrijving onder de kop en zo’n 40% aan wrijving in de schroefdraad.',
         },
@@ -3127,7 +3127,7 @@ export default {
         {
           q: 'Een voorgespannen boutverbinding krijgt van buiten een trekkracht van 10 kN. Hoeveel daarvan komt er extra in de bout?',
           options: [
-            'Alles: de volle 10 kN extra in de bout',
+            'De volle 10 kN extra in de bout',
             'Niets: de delen nemen de hele kracht op',
             'Een klein deel; de rest ontlast de delen',
             'De helft: 5 kN extra in de bout',
@@ -4848,7 +4848,7 @@ export default {
       pre: [
         {
           q: 'Een staalbouwer levert in EXC2. Welk deel van ISO 3834 hoort daar volgens EN 1090-2 bij?',
-          options: ['Deel 2: uitgebreid', 'Deel 3: standaard', 'Deel 4: elementair', 'Geen enkel deel'],
+          options: ['Deel 2: uitgebreid', 'Deel 3: standaard', 'Deel 4: elementair', 'Geen van de delen'],
           answer: 'Deel 3: standaard',
           why: 'EXC1 hoort bij deel 4, EXC2 bij deel 3, EXC3 en EXC4 bij deel 2.',
         },
@@ -4979,12 +4979,12 @@ export default {
           kind: 'all',
           options: [
             'Hij moet de lasser met het mooiste werk zijn',
-            'Hij is verantwoordelijk voor alles rond het lassen',
+            'Hij is verantwoordelijk voor de lasprocessen in het bedrijf',
             'Zijn niveau is dat van een basislasser',
             'Zijn niveau hangt af van klasse, staalsoort en plaatdikte',
           ],
           answers: [
-            'Hij is verantwoordelijk voor alles rond het lassen',
+            'Hij is verantwoordelijk voor de lasprocessen in het bedrijf',
             'Zijn niveau hangt af van klasse, staalsoort en plaatdikte',
           ],
           why: 'De coördinator is verantwoordelijk voor alles wat met lassen te maken heeft, en zijn niveau volgt uit klasse, staalsoort en plaatdikte. Hij hoeft niet de beste lasser te zijn.',

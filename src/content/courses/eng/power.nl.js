@@ -886,8 +886,8 @@ export default {
         },
         {
           q: 'Een nieuwe premium motor op een ventilator bespaarde minder dan de rendementswinst beloofde. Wat is de waarschijnlijkste reden?',
-          options: ['Zijn hogere IE-klasse verlaagt de arbeidsfactor', 'Hij heeft een dikkere kabel en grotere zekering nodig', 'Hij draait sneller, dus de ventilator trekt meer', 'Hij draait op een lagere voedingsspanning dan eerst'],
-          answer: 'Hij draait sneller, dus de ventilator trekt meer',
+          options: ['Zijn hogere IE-klasse verlaagt de arbeidsfactor', 'Hij heeft een dikkere kabel en grotere zekering nodig', 'Hij loopt op een hoger toerental, dus de last trekt meer', 'Hij draait op een lagere voedingsspanning dan eerst'],
+          answer: 'Hij loopt op een hoger toerental, dus de last trekt meer',
           why: 'Het vermogen van een ventilator stijgt met de derde macht van het toerental, dus een paar toeren meer kan een deel van de winst tenietdoen.',
         },
         {
@@ -2447,8 +2447,8 @@ export default {
       recall: [
         {
           q: 'De stempel van een hydraulische pers staat omhoog en de pomp is vergrendeld. Wat maakt het veilig om onder de stempel te reiken?',
-          options: ['De pompmotor uitschakelen in de kast', 'Stempel blokkeren, nul druk aantonen', 'Het stuurventiel met de hand dichtzetten', 'De noodstop indrukken en vergrendelen'],
-          answer: 'Stempel blokkeren, nul druk aantonen',
+          options: ['De pompmotor uitschakelen in de kast', 'Mechanisch blokkeren en nul druk aantonen', 'Het stuurventiel met de hand dichtzetten', 'De noodstop indrukken en vergrendelen'],
+          answer: 'Mechanisch blokkeren en nul druk aantonen',
           why: 'Een opgeheven stempel is opgeslagen energie: hij moet mechanisch geblokkeerd zijn en de druk aantoonbaar weg, voordat iemand eronder reikt.',
         },
         {

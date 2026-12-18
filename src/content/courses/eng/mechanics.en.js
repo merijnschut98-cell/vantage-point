@@ -141,7 +141,7 @@ export default {
         },
         {
           q: 'A press hits a part once every second, all day. What kind of load is that on the press frame?',
-          options: ['Static', 'Dynamic', 'No load', 'Only a weight load'],
+          options: ['Static', 'Dynamic', 'No load', 'A weight load'],
           answer: 'Dynamic',
           why: 'The load changes with every stroke; repeated changing loads are dynamic.',
         },
@@ -238,7 +238,7 @@ export default {
           options: [
             'The aluminium rod',
             'The steel rod',
-            'Both stretch exactly the same',
+            'Both stretch the same',
             'Neither: elastic means no stretch',
           ],
           answer: 'The aluminium rod',
@@ -354,7 +354,7 @@ export default {
             'Swap to high-strength steel of the same dimensions',
             'Make the section taller or add stiffeners',
             'Paint it to protect against corrosion damage',
-            'Tighten all the frame bolts a lot harder than before',
+            'Tighten the frame bolts a lot harder than before',
           ],
           answer: 'Make the section taller or add stiffeners',
           why: 'All steels have about the same E; only more material in the right place adds stiffness.',
@@ -362,10 +362,10 @@ export default {
         {
           q: 'A beam is made twice as tall, with the same width and material. What happens to its bending stiffness?',
           options: [
-            'It doubles',
+            'It becomes twice as large',
             'It becomes four times as large',
             'It becomes eight times as large',
-            'It stays the same, as only the width counts',
+            'It stays the same, as the width decides',
           ],
           answer: 'It becomes eight times as large',
           why: 'Bending stiffness rises with height cubed: 2 × 2 × 2 = 8.',
@@ -463,7 +463,7 @@ export default {
             'On edge, the bar is taller in the load direction',
             'On edge, the steel is harder because it was rolled that way',
             'On edge, the load is shared by more of the supports',
-            'It is the same bar, so it only feels stiffer',
+            'It is the same bar, so it just feels stiffer',
           ],
           answer: 'On edge, the bar is taller in the load direction',
           why: 'Bending strength rises with the height squared and stiffness with the height cubed; on edge the height in the load direction is 60 mm instead of 20 mm.',
@@ -781,7 +781,7 @@ export default {
           options: [
             'A model singularity: add the real radius',
             'The part really sees 590 MPa and will yield at once',
-            'The finest mesh is always right, so 590 MPa is the design value',
+            'The finest mesh is right, so 590 MPa is the design value',
             'The software is unreliable and FEA should be dropped',
           ],
           answer: 'A model singularity: add the real radius',
@@ -1097,7 +1097,7 @@ export default {
         {
           q: 'Aluminium and many hardened steels show no clear point where they start to yield. Which value does the lab report instead?',
           options: [
-            'Only the tensile strength, as yield cannot be measured',
+            'The tensile strength, as yield cannot be measured',
             'The hardness, converted to a yield value',
             'The stress at the moment the bar breaks',
             'The stress that leaves 0.2% permanent stretch',
@@ -1320,7 +1320,7 @@ export default {
             'J2 is impact tested at −20 °C, JR at +20 °C',
             'J2 has a higher yield strength than JR, by about 10%',
             'J2 contains more chromium, so it rusts less',
-            'JR is for welding, J2 only for bolting',
+            'JR is for welding, J2 for bolting',
           ],
           answer: 'J2 is impact tested at −20 °C, JR at +20 °C',
           why: 'Both need 27 J in the Charpy test; JR at +20 °C, J2 at −20 °C (EN 10025-2). The yield strength is the same.',
@@ -1662,10 +1662,10 @@ export default {
           options: [
             'Accept it: 620 is close enough to 650 for most use',
             'Accept it, but tighten the bolts a little less',
-            'Hold the batch: it fails its own certificate',
+            'Hold the batch: it misses the required value',
             'Retest the hardness and use that instead',
           ],
-          answer: 'Hold the batch: it fails its own certificate',
+          answer: 'Hold the batch: it misses the required value',
           why: 'The certificate itself shows non-conformity; the batch goes on hold until engineering and the supplier decide.',
         },
         {
@@ -1763,7 +1763,7 @@ export default {
             'Fatigue: millions of load cycles grew a crack',
             'A single overload that went past the yield strength',
             'The steel softened from heat in the bearing',
-            'Corrosion of the surface paint only',
+            'Corrosion of the surface paint',
           ],
           answer: 'Fatigue: millions of load cycles grew a crack',
           why: 'Repeated stress far below yield can still grow a crack over time.',
@@ -2206,12 +2206,12 @@ export default {
         {
           q: 'A part vibrates with the same stress swing as before, but now a steady pulling stress is added on top. What happens to its fatigue life?',
           options: [
-            'It gets shorter',
-            'It stays the same, as only the swing counts',
+            'It gets shorter, as tension opens cracks',
+            'It stays the same, as the swing counts',
             'It gets longer, as the part is held tight',
             'It becomes unlimited, as the load is steadier',
           ],
-          answer: 'It gets shorter',
+          answer: 'It gets shorter, as tension opens cracks',
           why: 'For unwelded parts, a tensile mean stress lowers the stress swing a part can survive (Goodman and similar rules).',
         },
       ],
@@ -2332,9 +2332,9 @@ export default {
           q: 'A Miner calculation gives D = 1 at the end of the planned life. What does that mean?',
           options: [
             'Predicted failure, with wide real-life scatter',
-            'The part is guaranteed to last exactly the planned life',
-            'The part has used none of its fatigue life',
-            'The stress is exactly at the endurance limit of the part',
+            'The part is guaranteed to last the planned life',
+            'The part has used up nothing of its fatigue life',
+            'The stress is at the endurance limit of the part',
           ],
           answer: 'Predicted failure, with wide real-life scatter',
           why: 'Miner’s rule is approximate; failures in tests range from roughly D = 0.3 to 3.',
@@ -2425,7 +2425,7 @@ export default {
         {
           q: 'On a vibrating frame, why does a fatigue crack almost always start at a weld and not in the plate next to it?',
           options: [
-            'Weld metal is always much softer than the plate',
+            'Weld metal is much softer than the plate',
             'Welds are painted less well, so they rust',
             'The weld is the thinnest part of the frame',
             'The weld toe is a notch, with residual stress',
@@ -2641,7 +2641,7 @@ export default {
       pre: [
         {
           q: 'A steel part weighs 3 kg. An aluminium part of exactly the same shape weighs roughly how much?',
-          options: ['3 kg, as the shape is the same', 'About 2 kg', 'About 1 kg', 'About 0.3 kg'],
+          options: ['About 3 kg: same shape', 'About 2 kg', 'About 1 kg', 'About 0.3 kg'],
           answer: 'About 1 kg',
           why: 'Aluminium (2,700 kg/m³) is about a third as dense as steel (7,850 kg/m³).',
         },
@@ -2855,7 +2855,7 @@ export default {
           q: 'A medium-carbon steel shaft is heated until red-hot and then quenched in water. What happens to it?',
           options: [
             'It becomes soft and easy to machine',
-            'Nothing changes; only slow cooling matters',
+            'Nothing changes; slow cooling matters',
             'It becomes stainless at the surface',
             'It becomes very hard and brittle',
           ],
@@ -2970,7 +2970,7 @@ export default {
             'Painting the frame before machining',
             'Stress relieving after welding',
             'Quenching the frame in cold water',
-            'A hardness test on each of the welds',
+            'A hardness test on the welds',
           ],
           answer: 'Stress relieving after welding',
           why: 'Welding leaves internal stresses; machining releases them and the part moves. Stress relieving removes them first.',
@@ -3288,9 +3288,9 @@ export default {
           q: 'Aluminium costs several times more per kg than structural steel. Can an aluminium part still be the cheaper option?',
           options: [
             'Yes, per part: less mass, faster machining',
-            'No: the price per kg always decides in the end',
-            'Only if it is welded rather than machined',
-            'Only for parts under 100 grams',
+            'No: the price per kg decides in the end',
+            'Yes, but it must be welded rather than machined',
+            'Yes, but it must stay under 100 grams',
           ],
           answer: 'Yes, per part: less mass, faster machining',
           why: 'Aluminium weighs about a third of steel and machines much faster, so the cost per part can come out lower.',
@@ -3403,7 +3403,7 @@ export default {
           options: [
             'Yes: 303 is the same steel, just cheaper',
             'Yes, if the parts are polished',
-            'Only if the welds get painted',
+            'Yes, if the welds get painted',
             'No: 303 corrodes faster and welds poorly',
           ],
           answer: 'No: 303 corrodes faster and welds poorly',

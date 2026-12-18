@@ -8,7 +8,7 @@ export default {
       pre: [
         {
           q: 'A street has 100 homes, each with a 3 × 25 A connection, about 17 kVA. Which peak for the whole street did a grid planner traditionally assume, if the homes heat with gas?',
-          options: ['About 100 to 150 kVA, well below the sum', 'About 850 kVA: half of that sum, to be safe', 'About 1,700 kVA: the sum of all connections', 'About 17 kVA: the size of one single connection'],
+          options: ['About 100 to 150 kVA, well below the sum', 'About 850 kVA: half of that sum, to be safe', 'About 1,700 kVA: the sum of the connections', 'About 17 kVA: the size of one single connection'],
           answer: 'About 100 to 150 kVA, well below the sum',
           why: 'Not everyone peaks at once. Traditionally planners used 1 to 1.5 kVA per home at peak.',
         },
@@ -455,7 +455,7 @@ export default {
         },
         {
           q: 'A 60 MW data centre applies for a connection at a station. How does the planner put that into the forecast?',
-          options: ['As an extra percent of autonomous growth each year', 'Not at all: large customers are already in the scenarios', 'Spread over ten years, so growth stays smooth', 'As a separate step in the year it connects'],
+          options: ['As an extra percent of autonomous growth per year', 'No: large customers are already in the scenarios', 'Spread over ten years, so growth stays smooth', 'As a separate step in the year it connects'],
           answer: 'As a separate step in the year it connects',
           why: 'A large request gives a jump, not gradual growth; as a percentage the bottleneck lands in the wrong year.',
         },
@@ -512,7 +512,7 @@ export default {
       pre: [
         {
           q: 'A planner checks an LV cable for one moment: the coldest evening, all heat pumps on, a fixed factor for chargers. What does that miss?',
-          options: ['Nothing: the peak at that one moment is all that counts', 'The cost of the cable work per metre of trench', 'How often and how long the limit is exceeded', 'The voltage at the customer at the far end of the cable'],
+          options: ['Nothing: the peak at that one moment is what counts', 'The cost of the cable work per metre of trench', 'How often and how long the limit is exceeded', 'The voltage at the customer at the far end of the cable'],
           answer: 'How often and how long the limit is exceeded',
           why: 'A snapshot gives one number; whether it is 3 or 300 hours a year, you can’t see.',
         },
@@ -844,7 +844,7 @@ export default {
       pre: [
         {
           q: 'Two MV feeders form a ring and can each carry 250 A. Feeder A peaks at 170 A, feeder B at 140 A. After a fault at the start of A, can B take over all of A’s customers?',
-          options: ['Yes, because each feeder is below 250 A', 'Yes, provided the switching happens within an hour', 'No, because together they exceed 250 A', 'No, because rings cannot switch over'],
+          options: ['Yes, because both feeders are below 250 A', 'Yes, provided the switching happens within an hour', 'No, because together they exceed 250 A', 'No, because rings cannot switch over'],
           answer: 'No, because together they exceed 250 A',
           why: '170 + 140 = 310 A: more than one 250 A feeder can carry.',
         },
@@ -1771,7 +1771,7 @@ export default {
         },
         {
           q: 'Why do grid operators increasingly rank on people rather than money?',
-          options: ['People are now scarcer than budget', 'The ACM forbids ranking projects on money', 'People are the largest cost item', 'Money only counts after building'],
+          options: ['People are now scarcer than budget', 'The ACM forbids ranking projects on money', 'People are the largest cost item', 'Money counts after building'],
           answer: 'People are now scarcer than budget',
           why: 'Budgets grew fast; the number of designers, work planners and fitters did not.',
         },
@@ -1838,7 +1838,7 @@ export default {
       pre: [
         {
           q: 'A grid operator doubles its budget for grid expansion. Why does that not give twice as much built grid?',
-          options: ['The number of people and crews that can do the work', 'Contractors who raise their rates when there is more work', 'The ACM, which only releases the extra money after a year', 'Copper and aluminium becoming scarcer with the demand'],
+          options: ['The number of people and crews that can do the work', 'Contractors who raise their rates when there is more work', 'The ACM, which releases the extra money after a year', 'Copper and aluminium becoming scarcer with the demand'],
           answer: 'The number of people and crews that can do the work',
           why: 'The budget does not decide how much gets built; people and crews are the limit, and they do not grow with the money.',
         },
@@ -2644,9 +2644,9 @@ export default {
         {
           q: 'Flex costs more in year 3 than the deferral yields, and a reinforcement needs preparation. What is the best plan?',
           kind: 'best',
-          options: ['Start the reinforcement only in year 3, when flex gets too expensive, and then build fast', 'Extend the flex until the reinforcement is no longer needed, without building', 'Scrap the reinforcement, because flex started cheaper, and have no safety net', 'Start preparing now, so the reinforcement stands in year 3, with a safety net'],
+          options: ['Start the reinforcement in year 3, when flex gets too expensive, and then build fast', 'Extend the flex until the reinforcement is no longer needed, without building', 'Scrap the reinforcement, because flex started cheaper, and have no safety net', 'Start preparing now, so the reinforcement stands in year 3, with a safety net'],
           answer: 'Start preparing now, so the reinforcement stands in year 3, with a safety net',
-          close: 'Start the reinforcement only in year 3, when flex gets too expensive, and then build fast',
+          close: 'Start the reinforcement in year 3, when flex gets too expensive, and then build fast',
           why: 'Building takes long, so preparation must start before the break-even year. A safety net covers the risk that the flex does not come.',
         },
       ],

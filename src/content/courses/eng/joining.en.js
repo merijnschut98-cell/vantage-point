@@ -412,7 +412,7 @@ export default {
             'Yes, a welding procedure covers any thickness',
             'No: 30 mm is outside the qualified thickness range',
             'Yes, as long as the welder is experienced',
-            'Only if you switch to a different wire',
+            'Yes, if you switch to a different filler material',
           ],
           answer: 'No: 30 mm is outside the qualified thickness range',
           why: 'A qualification covers a range around what was tested, for thickness up to about twice the test plate.',
@@ -2062,7 +2062,7 @@ export default {
       pre: [
         {
           q: 'A steel structure falls in execution class EXC2 under EN 1090-2. Which ISO 5817 quality level usually applies to its welds?',
-          options: ['B', 'C', 'D', 'None, the welder chooses'],
+          options: ['B', 'C', 'D', 'No level, the welder chooses'],
           answer: 'C',
           why: 'EN 1090-2 links EXC1 to level D, EXC2 to C and EXC3 to B, unless the drawing says otherwise.',
         },
@@ -2676,7 +2676,7 @@ export default {
       pre: [
         {
           q: 'When you tighten a bolt with a torque wrench, how much of the turning force ends up stretching the bolt into clamping force?',
-          options: ['About 90%', 'About 50%', 'All of it', 'About 10–15%'],
+          options: ['About 90%', 'About 50%', 'About 75%', 'About 10–15%'],
           answer: 'About 10–15%',
           why: 'Roughly half is lost to friction under the head and about 40% to friction in the thread.',
         },
@@ -3122,8 +3122,8 @@ export default {
         {
           q: 'A preloaded bolted joint gets an external pulling force of 10 kN. How much of it ends up as extra load in the bolt?',
           options: [
-            'All of it: the full 10 kN extra in the bolt',
-            'None of it: the parts take the whole force',
+            'The full 10 kN extra in the bolt',
+            'Nothing: the parts take the whole force',
             'A small share; the rest relieves the clamped parts',
             'Half of it: 5 kN extra in the bolt',
           ],
@@ -4113,7 +4113,7 @@ export default {
           q: 'What helps against galvanic corrosion between aluminium and steel? Pick all correct answers.',
           kind: 'all',
           options: [
-            'Pressing the metals against each other without a layer',
+            'Pressing the metals directly against one another',
             'Putting an insulating adhesive layer between them',
             'Using an aluminium rivet in a large steel sheet',
             'Keeping the design dry and sealed',
@@ -4423,7 +4423,7 @@ export default {
           options: [
             'To about 5 mm, a fingertip',
             'To about ±0.6 mm, half the wire diameter',
-            'Not at all: the robot sees the seam itself',
+            'It does not matter: the robot sees the seam itself',
             'To about 0.01 mm, like machining',
           ],
           answer: 'To about ±0.6 mm, half the wire diameter',
@@ -4843,7 +4843,7 @@ export default {
       pre: [
         {
           q: 'A steel fabricator supplies to EXC2. Which part of ISO 3834 goes with it under EN 1090-2?',
-          options: ['Part 2: comprehensive', 'Part 3: standard', 'Part 4: elementary', 'No part at all'],
+          options: ['Part 2: comprehensive', 'Part 3: standard', 'Part 4: elementary', 'No part'],
           answer: 'Part 3: standard',
           why: 'EXC1 goes with part 4, EXC2 with part 3, EXC3 and EXC4 with part 2.',
         },
