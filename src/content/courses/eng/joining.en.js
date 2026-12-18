@@ -226,8 +226,8 @@ export default {
       pre: [
         {
           q: 'A MAG welder turns up the wire feed speed. What does that mainly change?',
-          options: ['The gas flow', 'The current: amps', 'The travel speed', 'The wire diameter'],
-          answer: 'The current: amps',
+          options: ['The gas flow', 'The current: more amps', 'The travel speed', 'The wire diameter'],
+          answer: 'The current: more amps',
           why: 'A MAG power source holds the voltage constant; more wire per minute draws more current.',
         },
       ],
@@ -299,11 +299,11 @@ export default {
           q: 'A shop switches from 1.0 mm to 1.2 mm wire on the same machine, at the same wire feed speed. What happens to the weld metal deposited per hour?',
           options: [
             'It stays the same, because the wire speed is the same',
-            'It rises: thicker wire holds more metal per metre',
+            'It rises, because thicker wire holds more metal per metre',
             'It falls, because the arc has to melt a thicker wire',
             'It depends on the travel speed, not on the wire',
           ],
-          answer: 'It rises: thicker wire holds more metal per metre',
+          answer: 'It rises, because thicker wire holds more metal per metre',
           why: 'A thicker wire has a bigger cross-section, so every metre of it holds more metal. At the same wire speed, more metal reaches the pool every minute.',
         },
         {
@@ -410,11 +410,11 @@ export default {
           q: 'A welding procedure was qualified on a 12 mm test plate. Can you simply use it on 30 mm plate?',
           options: [
             'Yes, a welding procedure covers any thickness',
-            'No: 30 mm is outside the qualified range',
+            'No: 30 mm is outside the qualified thickness range',
             'Yes, as long as the welder is experienced',
             'Yes, if you switch to a different filler material',
           ],
-          answer: 'No: 30 mm is outside the qualified range',
+          answer: 'No: 30 mm is outside the qualified thickness range',
           why: 'A qualification covers a range around what was tested, for thickness up to about twice the test plate.',
         },
       ],
@@ -809,7 +809,7 @@ export default {
       pre: [
         {
           q: 'Roughly how many spot welds hold a typical car body together?',
-          options: ['About 500', 'About 1,500–2,000', 'About 4,000–5,000', 'About 20,000–25,000'],
+          options: ['About 500', 'About 1,500', 'About 4,000–5,000', 'About 20,000'],
           answer: 'About 4,000–5,000',
           why: 'A body-in-white (the bare car body before painting) typically has several thousand spot welds, almost all made by robots.',
         },
@@ -1323,12 +1323,12 @@ export default {
         {
           q: 'A button is oval and measures more in one direction than the other. How do you determine the button diameter?',
           options: [
-            'The average of the largest and smallest diameter',
+            'The average of the largest and the smallest diameter',
             'The largest diameter, that is the best measurement',
             'The smallest diameter, because that holds the spot',
             'The button diameter divided by the sheet thickness',
           ],
-          answer: 'The average of the largest and smallest diameter',
+          answer: 'The average of the largest and the smallest diameter',
           why: 'A button is rarely perfectly round. You measure the largest and smallest diameter at right angles and take the average to compare with the requirement.',
         },
         {
@@ -1539,7 +1539,7 @@ export default {
             'Zinc is a harder metal than the steel',
             'The zinc layer insulates the sheets',
             'The zinc melts early and lowers the resistance',
-            'Galvanised steel is thicker than uncoated steel',
+            'Galvanised steel is thicker than uncoated',
           ],
           answer: 'The zinc melts early and lowers the resistance',
           why: 'Less resistance at the interface means less heat per amp.',
@@ -1997,12 +1997,12 @@ export default {
           q: 'A welder is sent to weld a joint vertical-up, but the only WPS on the floor was qualified for the flat position. What does the welding coordinator say is the best action?',
           kind: 'best',
           options: [
-            'Stop: get a WPS and qualification for vertical-up',
+            'Stop: get a WPS and qualification that cover vertical-up',
             'Carry on: the position does not change the procedure',
             'Carry on: the welder has a certificate, which is enough',
             'Use the flat WPS but raise the current for the position',
           ],
-          answer: 'Stop: get a WPS and qualification for vertical-up',
+          answer: 'Stop: get a WPS and qualification that cover vertical-up',
           close: 'Carry on: the position does not change the procedure',
           why: 'Position is an essential variable: a qualification only covers the positions that were tested. Without a WPS that covers vertical-up the weld is not covered, however good it looks.',
         },
@@ -2156,21 +2156,21 @@ export default {
           options: [
             'Radiography with a radiation source',
             'Magnetic testing with a yoke',
-            'Ultrasonic testing, angle probe',
+            'Ultrasonic testing with an angle probe',
             'Dye penetrant with red liquid',
           ],
-          answer: 'Ultrasonic testing, angle probe',
+          answer: 'Ultrasonic testing with an angle probe',
           why: 'An angle probe hits the weld side wall, where lack of fusion lies, and UT finds planar flaws in thick plate best.',
         },
         {
           q: 'A weld must be ultrasonically tested before release. Who may perform and assess the test?',
           options: [
             'An experienced welder from the shift',
-            'An NDT operator, ISO 9712 level 2',
+            'An NDT operator with ISO 9712 level 2',
             'The planner who schedules the welds',
             'The customer who buys the structure',
           ],
-          answer: 'An NDT operator, ISO 9712 level 2',
+          answer: 'An NDT operator with ISO 9712 level 2',
           why: 'Level 2 may test and assess; level 3 writes the procedures.',
         },
         {
@@ -2374,12 +2374,12 @@ export default {
         {
           q: 'A welded frame distorts after it has been machined. What is the cause, and what helps?',
           options: [
-            'Residual stress: relieve it before machining',
+            'Residual stress; stress relieving before machining',
             'Porosity; weld the seam again',
             'Lack of fusion; add extra weld passes',
             'A hydrogen crack; wait longer before machining',
           ],
-          answer: 'Residual stress: relieve it before machining',
+          answer: 'Residual stress; stress relieving before machining',
           why: 'Machining removes material and releases the residual stress; relieving it first takes most of it out.',
         },
         {
@@ -2404,11 +2404,11 @@ export default {
           kind: 'best',
           options: [
             'Organise a welding course for the welders',
-            'Put the repairs in a Pareto by defect',
+            'Put the repairs in a Pareto by defect and pattern',
             'Lower the quality level of the welds',
             'Remove the repair rate from the report',
           ],
-          answer: 'Put the repairs in a Pareto by defect',
+          answer: 'Put the repairs in a Pareto by defect and pattern',
           close: 'Organise a welding course for the welders',
           why: 'A Pareto shows which defect and which pattern give the most repairs, so you tackle what pays off most first. A course without that data rarely fixes anything.',
         },
@@ -2572,12 +2572,12 @@ export default {
         {
           q: 'Why does an engineer use the stress area rather than the full cross-section of the bolt?',
           options: [
-            'Because the bolt breaks in the thread, with less steel',
+            'Because the bolt breaks in the thread, where there is less steel',
             'Because the head of the bolt is weaker than the thread',
             'Because the standard demands a safety factor on the bolt',
             'Because the nut carries the force of the bolt',
           ],
-          answer: 'Because the bolt breaks in the thread, with less steel',
+          answer: 'Because the bolt breaks in the thread, where there is less steel',
           why: 'The thread has less cross-section than the shank; that is the weakest point.',
         },
         {
@@ -2775,12 +2775,12 @@ export default {
         {
           q: 'Which statement about torque and clamp force is right?',
           options: [
-            'The same torque can give different clamp forces: friction varies',
+            'The same torque can give very different clamp forces, because friction varies',
             'The same torque gives the same clamp force on any bolt of that size',
             'A higher torque gives a lower clamp force because of friction',
             'The clamp force follows from the strength class, not from friction',
           ],
-          answer: 'The same torque can give different clamp forces: friction varies',
+          answer: 'The same torque can give very different clamp forces, because friction varies',
           why: 'Most of the torque is lost to friction under the head and in the thread, and that friction differs per bolt. So the same torque can leave very different preloads.',
         },
         {
@@ -3013,11 +3013,11 @@ export default {
           q: 'Why is the angle a measure of the stretch of the bolt in torque-angle tightening?',
           options: [
             'The angle measures how warm the thread gets from friction',
-            'A fixed nut travel per degree stretches the bolt',
+            'The nut moves a fixed distance per degree, and that stretches the bolt',
             'The angle is a direct signal of the friction in the thread',
             'The pitch changes as the angle gets larger',
           ],
-          answer: 'A fixed nut travel per degree stretches the bolt',
+          answer: 'The nut moves a fixed distance per degree, and that stretches the bolt',
           why: 'The pitch fixes how far the nut moves per revolution. That distance is shared between stretching the bolt and compressing the parts, so the angle gives the stretch.',
         },
         {
@@ -3035,11 +3035,11 @@ export default {
           q: 'In torque tightening the preload differs from bolt to bolt. Which quantity determines that difference most?',
           options: [
             'The length of the wrench you turn with',
-            'The friction of thread and head',
+            'The friction coefficient of thread and head',
             'The colour of the coating on the bolt',
             'The ambient temperature around the bolt',
           ],
-          answer: 'The friction of thread and head',
+          answer: 'The friction coefficient of thread and head',
           why: 'Most of the torque goes into friction, so a difference in friction gives the largest difference in preload. That is why you ask which friction coefficient the specification assumes.',
         },
         {
@@ -3670,10 +3670,10 @@ export default {
           options: [
             'Carry on, because the adhesive in the drum is still good',
             'Raise the robot speed to make up the time',
-            'Purge or replace the mixer: the adhesive is curing',
+            'Purge or replace the mixer, because the adhesive in it is curing',
             'Leave the parts in the oven longer after bonding',
           ],
-          answer: 'Purge or replace the mixer: the adhesive is curing',
+          answer: 'Purge or replace the mixer, because the adhesive in it is curing',
           why: 'The mixer holds adhesive that is already mixed; after the open time it no longer bonds well.',
         },
         {
@@ -4085,11 +4085,11 @@ export default {
           q: 'A structure combines aluminium and steel at a wet outdoor spot. Which combination gives the highest corrosion risk?',
           options: [
             'A steel rivet in a large aluminium sheet',
-            'A small aluminium rivet in steel sheet',
+            'A small aluminium rivet in a large steel sheet',
             'Two steel sheets with a steel bolt',
             'Aluminium on aluminium with adhesive',
           ],
-          answer: 'A small aluminium rivet in steel sheet',
+          answer: 'A small aluminium rivet in a large steel sheet',
           why: 'A small anode against a large cathode dissolves fast; here the aluminium rivet is the anode.',
         },
         {
@@ -4297,23 +4297,23 @@ export default {
         {
           q: 'A consultant finds that the arc burns during only a small part of the cycle time of a robot cell. What does that tell her?',
           options: [
-            'Much of the cycle is waiting or moving',
+            'Much of the cycle is waiting or moving, not welding',
             'The robot welds too fast for its wire',
             'The shielding gas is being wasted between welds',
             'The operator loads the parts too quickly',
           ],
-          answer: 'Much of the cycle is waiting or moving',
+          answer: 'Much of the cycle is waiting or moving, not welding',
           why: 'Cycle time is the sum of welding, loading, waiting and moving. If the arc burns for only a small part of it, most of the cycle goes to steps in which the robot is not welding.',
         },
         {
           q: 'What does a torch cleaning station do?',
           options: [
             'Recalibrate the robot after a breakdown',
-            'Clean the gas nozzle and cut the wire',
+            'Clean the gas nozzle and cut the wire to length',
             'Extract the welding fume above the cell',
             'Degrease the workpieces before welding',
           ],
-          answer: 'Clean the gas nozzle and cut the wire',
+          answer: 'Clean the gas nozzle and cut the wire to length',
           why: 'A clean nozzle keeps the gas flow right and prevents porosity.',
         },
         {
@@ -4734,7 +4734,7 @@ export default {
           options: [
             'The wire per metre of weld',
             'The shielding gas per metre',
-            'The power rating of the power source',
+            'The power of the power source',
             'Labour and machine time per metre',
           ],
           answer: 'Labour and machine time per metre',
@@ -4766,24 +4766,24 @@ export default {
         {
           q: 'Why do you use the operating factor to improve and not to hold welders to account?',
           options: [
-            'Grinding and preparing is needed work without an arc',
+            'Grinding and preparing is necessary work without a burning arc',
             'The welder cannot measure the operating factor himself',
             'A high operating factor means a bad weld',
             'The number does not change if the welder works faster',
           ],
-          answer: 'Grinding and preparing is needed work without an arc',
+          answer: 'Grinding and preparing is necessary work without a burning arc',
           why: 'A welder who grinds or prepares does necessary work but lets no arc burn. The good question is where the time goes that is not arc time.',
         },
         {
           q: 'A robot cell reaches only forty percent operating factor. What is the best proposal?',
           kind: 'best',
           options: [
-            'First find where the other time goes',
+            'First find out where the other time goes',
             'Make the robot weld faster per part',
             'Replace the robot with welders by hand',
             'Lower the hourly rate of the robot cell',
           ],
-          answer: 'First find where the other time goes',
+          answer: 'First find out where the other time goes',
           close: 'Make the robot weld faster per part',
           why: 'The factor is low because of time without an arc, such as loading, waiting and changing. Welding faster does not change that, so you first find out where that time goes.',
         },

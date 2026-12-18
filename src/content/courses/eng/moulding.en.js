@@ -127,8 +127,8 @@ export default {
         },
         {
           q: 'A designer makes a 15 × 20 cm housing five millimetres taller, in the direction the mould opens. What happens to the projected area?',
-          options: ['The area grows with the extra height', 'The area stays the same in the press direction', 'The area gets smaller because the housing is sturdier', 'The area doubles because the wall is taller'],
-          answer: 'The area stays the same in the press direction',
+          options: ['The area grows with the extra height', 'The area stays the same: you look along the press direction', 'The area gets smaller because the housing is sturdier', 'The area doubles because the wall is taller'],
+          answer: 'The area stays the same: you look along the press direction',
           why: 'The projected area is the shadow seen along the press direction. Extra height in that direction does not change the shadow.',
         },
       ],
@@ -281,8 +281,8 @@ export default {
         },
         {
           q: 'A data sheet gives a maximum residence time of 5 minutes. The calculated residence time is 3 minutes, but the press stands still at temperature for an hour every afternoon. What do you look at?',
-          options: ['The standstill: the plastic sits hot much longer', 'The calculation: 3 minutes stays under the limit', 'The barrel: it has to be bigger for this press', 'The press temperature at start-up'],
-          answer: 'The standstill: the plastic sits hot much longer',
+          options: ['The standstill: the plastic then sits hot for much longer', 'The calculation: 3 minutes stays under the limit', 'The barrel: it has to be bigger for this press', 'The press temperature at start-up'],
+          answer: 'The standstill: the plastic then sits hot for much longer',
           why: 'The calculation assumes a running press. During a stop the plastic sits hot and waits, so the real residence time is much longer.',
         },
       ],
@@ -758,8 +758,8 @@ export default {
         },
         {
           q: 'A designer puts a solid boss for a screw in a lid with a thin wall. Which part decides the cooling time of the whole part?',
-          options: ['The average of the walls', 'The solid boss, the thickest part', 'The thin wall: that is where most plastic is', 'The tie bars of the press'],
-          answer: 'The solid boss, the thickest part',
+          options: ['The average of the walls', 'The solid boss: the thickest part must be stiff', 'The thin wall: that is where most plastic is', 'The tie bars of the press'],
+          answer: 'The solid boss: the thickest part must be stiff',
           why: 'The part may only leave when its thickest section is stiff enough. A solid boss cools much more slowly than the thin wall around it.',
         },
         {
@@ -923,14 +923,14 @@ export default {
         },
         {
           q: 'Water leaves the mould much warmer than it went in. What does that suggest?',
-          options: ['Too little flow: scale or a kink', 'The mould temperature is set too low', 'The holding time is set too short', 'The clamp force is set too high'],
-          answer: 'Too little flow: scale or a kink',
+          options: ['Too little flow, from scale or a kink', 'The mould temperature is set too low', 'The holding time is set too short', 'The clamp force is set too high'],
+          answer: 'Too little flow, from scale or a kink',
           why: 'With enough flow the water warms only a few degrees; a big rise means it moves too slowly to carry the heat away.',
         },
         {
           q: 'Why do datasheets for PA give a fairly warm mould temperature?',
-          options: ['So that the heater bands last longer', 'Cold slows crystals: later shrinkage', 'So that the parts take colour better', 'To save energy per part'],
-          answer: 'Cold slows crystals: later shrinkage',
+          options: ['So that the heater bands last longer', 'Cold slows crystals, so later shrinkage', 'So that the parts take colour better', 'To save energy per part'],
+          answer: 'Cold slows crystals, so later shrinkage',
           why: 'PA is semi-crystalline; crystals that do not form in the mould form later, and the part shrinks in stock.',
         },
         {
@@ -1137,8 +1137,8 @@ export default {
       pre: [
         {
           q: 'For a typical small technical part, which cost line is often the largest per part?',
-          options: ['The packaging of the part', 'The machine time per part', 'The colour masterbatch in the plastic', 'The energy of the dryer'],
-          answer: 'The machine time per part',
+          options: ['The packaging of the part', 'The machine time: the hourly rate per part', 'The colour masterbatch in the plastic', 'The energy of the dryer'],
+          answer: 'The machine time: the hourly rate per part',
           why: 'A small part uses little plastic, but every part takes press time, and that time is paid by the hour.',
         },
       ],
@@ -1221,8 +1221,8 @@ export default {
         },
         {
           q: 'The mould is in the piece price, but the volumes disappoint. What happens to the moulder?',
-          options: ['The mould cost per part falls because the mould wears less', 'The moulder does not earn the mould back at low volume', 'The customer automatically pays the difference', 'The machine cost per part falls with the volume'],
-          answer: 'The moulder does not earn the mould back at low volume',
+          options: ['The mould cost per part falls because the mould wears less', 'The moulder does not earn the mould back while the volume stays low', 'The customer automatically pays the difference', 'The machine cost per part falls with the volume'],
+          answer: 'The moulder does not earn the mould back while the volume stays low',
           why: 'The mould is spread over an agreed number of parts. If there are fewer, part of the mould stays unpaid.',
         },
         {
@@ -1245,8 +1245,8 @@ export default {
         },
         {
           q: 'The customer wants to pay for the mould in the example separately and own it. What changes in the cost per part?',
-          options: ['The mould item drops out of the piece price', 'The machine item drops out, because the mould is paid for', 'The material gets cheaper, because there is less scrap', 'Nothing: a mould belongs in the piece price'],
-          answer: 'The mould item drops out of the piece price',
+          options: ['The mould item drops out of the piece price, the rest stays', 'The machine item drops out, because the mould is paid for', 'The material gets cheaper, because there is less scrap', 'Nothing: a mould belongs in the piece price'],
+          answer: 'The mould item drops out of the piece price, the rest stays',
           why: 'If the mould is paid separately, the moulder does not have to spread it over the parts. Material and machine remain.',
         },
       ],
@@ -1294,8 +1294,8 @@ export default {
       pre: [
         {
           q: 'Nylon (PA) granules come straight from an opened bag. What is the main risk if you mould them without drying?',
-          options: ['The colour is off', 'The mould gets too hot', 'Nothing, nylon comes dry from the supplier', 'Brittle parts and silver streaks'],
-          answer: 'Brittle parts and silver streaks',
+          options: ['The colour is off', 'The mould gets too hot', 'Nothing, nylon comes dry from the supplier', 'Brittle parts and silver streaks from moisture'],
+          answer: 'Brittle parts and silver streaks from moisture',
           why: 'Nylon absorbs moisture from the air; in the hot barrel that water attacks the plastic and turns to steam streaks.',
         },
       ],
@@ -1403,8 +1403,8 @@ export default {
         },
         {
           q: 'Why do customers limit the percentage of regrind?',
-          options: ['Regrind is more expensive than new granules', 'Regrind gives the part another colour', 'Each pass through the barrel weakens it', 'Regrind sticks in the hopper and blocks it'],
-          answer: 'Each pass through the barrel weakens it',
+          options: ['Regrind is more expensive than new granules', 'Regrind gives the part another colour', 'Each pass through the barrel weakens the plastic', 'Regrind sticks in the hopper and blocks it'],
+          answer: 'Each pass through the barrel weakens the plastic',
           why: 'Heat and the rubbing in the screw shorten the long molecules, which lowers strength.',
         },
         {
@@ -1421,8 +1421,8 @@ export default {
         },
         {
           q: 'Which plastics shrink more and warp more easily?',
-          options: ['Amorphous ones, such as ABS, PC and PS', 'Semi-crystalline ones, like PP and PA', 'Both families shrink about equally', 'That depends on the colour'],
-          answer: 'Semi-crystalline ones, like PP and PA',
+          options: ['Amorphous ones, such as ABS, PC and PS', 'Semi-crystalline ones, such as PP and PA', 'Both families shrink about equally', 'That depends on the colour'],
+          answer: 'Semi-crystalline ones, such as PP and PA',
           why: 'Crystals form only in semi-crystalline plastic, and they pack the chains closer. That is extra shrinkage, and they do not form at the same speed everywhere.',
         },
       ],
@@ -1570,8 +1570,8 @@ export default {
         },
         {
           q: 'Why does a semi-crystalline plastic need fast injection?',
-          options: ['It melts sharply and sets fast once cooler', 'It is so runny that it leaks out of the cavity', 'It absorbs water while the cavity is filling', 'It is cheaper than an amorphous plastic'],
-          answer: 'It melts sharply and sets fast once cooler',
+          options: ['It melts sharply and sets fast below its melting point', 'It is so runny that it leaks out of the cavity', 'It absorbs water while the cavity is filling', 'It is cheaper than an amorphous plastic'],
+          answer: 'It melts sharply and sets fast below its melting point',
           why: 'Once the melt drops below its melting point it freezes fast, so the cavity must be filled before that.',
         },
         {
@@ -1885,8 +1885,8 @@ export default {
         },
         {
           q: 'Why compare materials on price per part and not on price per kilo?',
-          options: ['Cheaper per kilo can still cost more per part', 'The price per kilo is not in the quote of the supplier', 'The weight of a part varies per batch of the press', 'A lower price per part means a better product'],
-          answer: 'Cheaper per kilo can still cost more per part',
+          options: ['Cheaper per kilo can still cost more per part through its weight', 'The price per kilo is not in the quote of the supplier', 'The weight of a part varies per batch of the press', 'A lower price per part means a better product'],
+          answer: 'Cheaper per kilo can still cost more per part through its weight',
           why: 'A denser grade needs more kilos for the same volume. Price per part is volume times density times price per kilo.',
         },
         {
@@ -1909,8 +1909,8 @@ export default {
         },
         {
           q: 'Which question shows an engineer weighs risk and not only price when choosing a grade?',
-          options: ['What if this grade is unavailable for three months?', 'Which supplier has the lowest price per kilo this month?', 'In which colours and packagings does this grade come?', 'How many kilos of this grade fit in one bag?'],
-          answer: 'What if this grade is unavailable for three months?',
+          options: ['What happens if this grade is unavailable for three months?', 'Which supplier has the lowest price per kilo this month?', 'In which colours and packagings does this grade come?', 'How many kilos of this grade fit in one bag?'],
+          answer: 'What happens if this grade is unavailable for three months?',
           why: 'Price per kilo says nothing about supply. A grade that suddenly cannot be had stops the process, so the risk question is about what happens then.',
         },
       ],
@@ -2065,8 +2065,8 @@ export default {
         },
         {
           q: 'Why can warpage pass inspection at the machine and still fail at the customer?',
-          options: ['Inspectors are not trained well enough', 'Parts keep shrinking and bending for hours', 'The customer uses a different gauge than the factory', 'Warpage is more common in cold weather'],
-          answer: 'Parts keep shrinking and bending for hours',
+          options: ['Inspectors are not trained well enough', 'Parts keep shrinking and bending for hours after moulding', 'The customer uses a different gauge than the factory', 'Warpage is more common in cold weather'],
+          answer: 'Parts keep shrinking and bending for hours after moulding',
           why: 'Shrinkage continues after ejection, so a warm part can still move.',
         },
         {
@@ -2409,14 +2409,14 @@ export default {
         },
         {
           q: 'A new part warps. What is the common first step before steel is touched?',
-          options: ['Correct the steel at once after one trial', 'Stabilise the process, measure on a fixture', 'Raise the clamp force until the part is flat', 'Switch to another material for the part'],
-          answer: 'Stabilise the process, measure on a fixture',
+          options: ['Correct the steel at once after one trial', 'Stabilise the process and measure on a fixture', 'Raise the clamp force until the part is flat', 'Switch to another material for the part'],
+          answer: 'Stabilise the process and measure on a fixture',
           why: 'Steel is corrected once, on reliable measurements, not on warm parts from an unstable process.',
         },
         {
           q: 'A glass-filled cover warps because of its fibre orientation. Which steel change attacks that cause?',
-          options: ['Another gate position: another fibre direction', 'A higher holding pressure on the part', 'A lower temperature of both mould halves together', 'A longer drying time for the granules'],
-          answer: 'Another gate position: another fibre direction',
+          options: ['Another gate position, so the fibres lie differently', 'A higher holding pressure on the part', 'A lower temperature of both mould halves', 'A longer drying time for the granules'],
+          answer: 'Another gate position, so the fibres lie differently',
           why: 'The fibres follow the flow, and the gate decides how it runs. Another gate position changes the orientation itself, where process settings only work against the shrinkage.',
         },
       ],
@@ -2593,8 +2593,8 @@ export default {
         },
         {
           q: 'A DOE reports a main effect for the holding time. What does that number say?',
-          options: ['How much the result moves between its low and high', 'Whether it works together with another setting or not', 'Which setting was changed first', 'How many runs the setting needs'],
-          answer: 'How much the result moves between its low and high',
+          options: ['How much the result moves between its low and high value', 'Whether it works together with another setting', 'Which setting was changed first', 'How many runs the setting needs'],
+          answer: 'How much the result moves between its low and high value',
           why: 'The main effect is the average result at high minus the average at low. Whether one setting depends on another is something else: an interaction.',
         },
       ],
@@ -2943,8 +2943,8 @@ export default {
         },
         {
           q: 'Why does the engineer first put everything back to the approved setting sheet?',
-          options: ['Then a known point exists to search from', 'Then the mould is good again by itself', 'Then nothing needs to be logged any more', 'Then the operator can keep tweaking'],
-          answer: 'Then a known point exists to search from',
+          options: ['Then there is a known point to search from', 'Then the mould is good again by itself', 'Then nothing needs to be logged any more', 'Then the operator can keep tweaking'],
+          answer: 'Then there is a known point to search from',
           why: 'Fourteen changes by four people hide the cause. First go back to a known point, only then look for what differs.',
         },
       ],
@@ -3326,8 +3326,8 @@ export default {
       pre: [
         {
           q: 'A customer orders a new mould for a mid-size technical part. What is a realistic lead time from order to the first trial parts?',
-          options: ['About one week', '10 to 16 weeks', 'About two years', 'About two days'],
-          answer: '10 to 16 weeks',
+          options: ['About one week', 'About 10 to 16 weeks', 'About two years', 'About two days'],
+          answer: 'About 10 to 16 weeks',
           why: 'Design, steel, machining, assembly and first trials usually take about three months or more.',
         },
       ],
@@ -3596,14 +3596,14 @@ export default {
         },
         {
           q: 'Which feature makes a slide necessary?',
-          options: ['A thick wall somewhere in the part', 'A long flow path for the plastic', 'An undercut, like a side hole', 'A large flat surface on the part'],
-          answer: 'An undercut, like a side hole',
+          options: ['A thick wall somewhere in the part', 'A long flow path for the plastic', 'An undercut, such as a side hole or snap hook', 'A large flat surface on the part'],
+          answer: 'An undercut, such as a side hole or snap hook',
           why: 'An undercut blocks straight release, so a block must move sideways first.',
         },
         {
           q: 'The housing mould has a slide in each cavity. What do two slides add, besides tooling cost?',
-          options: ['More moving parts that need maintenance', 'More cooling channels in the mould itself', 'A lower clamp force', 'Less flash at the parting line of the mould'],
-          answer: 'More moving parts that need maintenance',
+          options: ['More moving parts that wear and need maintenance', 'More cooling channels in the mould', 'A lower clamp force', 'Less flash at the parting line'],
+          answer: 'More moving parts that wear and need maintenance',
           why: 'Every slide is extra steel that moves and wears. Slides make a shape possible, but they add cost and maintenance.',
         },
       ],
@@ -3914,8 +3914,8 @@ export default {
         },
         {
           q: 'A customer asks for a PPAP run on a new mould. What does a significant production run require, unless the customer agrees otherwise?',
-          options: ['At least 30 parts from the toolroom bench', 'At least 300 consecutive parts at rate', 'One perfect part from the first cavity', 'A full week of production at the press'],
-          answer: 'At least 300 consecutive parts at rate',
+          options: ['At least 30 parts from the toolroom bench', 'At least 300 consecutive parts at production rate', 'One perfect part from the first cavity', 'A full week of production at the press'],
+          answer: 'At least 300 consecutive parts at production rate',
           why: 'The AIAG PPAP manual sets 300 consecutive parts as the default.',
         },
         {
@@ -3944,8 +3944,8 @@ export default {
         },
         {
           q: 'The life volume of the product turns out to be only 200,000 parts. Quote A is a class 103 mould at €45,000, quote B a class 101 mould at €75,000. Which do you favour?',
-          options: ['Quote A: its class lasts long enough, costs less', 'Quote B: the highest class is the safe choice here', 'Neither: the mould has to be rebuilt halfway', 'Either: they cost the same per part'],
-          answer: 'Quote A: its class lasts long enough, costs less',
+          options: ['Quote A: its class lasts long enough and costs less', 'Quote B: the highest class is the safe choice here', 'Neither: the mould has to be rebuilt halfway', 'Either: they cost the same per part'],
+          answer: 'Quote A: its class lasts long enough and costs less',
           why: 'A class 103 mould is built for under 500,000 cycles, plenty for this volume. The steel of class 101 would be paid for but never used.',
         },
       ],

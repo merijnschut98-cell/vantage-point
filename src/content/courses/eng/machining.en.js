@@ -277,8 +277,8 @@ export default {
         },
         {
           q: 'Why do shops often take a separate finishing pass after the roughing passes?',
-          options: ['One pass cannot reach the right size, because the tool has to cool down in between', 'Roughing removes most metal fast; a gentler pass then sets size and surface', 'A finishing pass at a higher feed gives a smoother surface than roughing does', 'The first pass cuts to the right size, and the second cleans the chips off'],
-          answer: 'Roughing removes most metal fast; a gentler pass then sets size and surface',
+          options: ['One pass cannot reach the right size, because the tool has to cool down in between', 'Roughing takes off most of the metal quickly; a gentler pass then gives the size and surface', 'A finishing pass at a higher feed gives a smoother surface than roughing does', 'The first pass cuts to the right size, and the second cleans the chips off'],
+          answer: 'Roughing takes off most of the metal quickly; a gentler pass then gives the size and surface',
           why: 'Roughing runs hard to remove metal fast and leaves a rough surface. A separate gentler pass at a low feed then gives the final size and surface without that load on the part.',
         },
       ],
@@ -330,8 +330,8 @@ export default {
       pre: [
         {
           q: 'You are finish turning a shaft: the last, fine cut. What mainly decides how rough the surface gets?',
-          options: ['The cutting speed', 'The feed and the nose radius', 'The depth of cut', 'The hardness of the workpiece'],
-          answer: 'The feed and the nose radius',
+          options: ['The cutting speed', 'The feed and the rounding of the insert’s tip', 'The depth of cut', 'The hardness of the workpiece'],
+          answer: 'The feed and the rounding of the insert’s tip',
           why: 'In finish turning the tip of the insert leaves a fine spiral track. The distance between the tracks is the feed; the rounding of the tip decides how deep the grooves are.',
         },
       ],
@@ -559,8 +559,8 @@ export default {
         },
         {
           q: 'A turn-mill centre has to drill a hole in the side of a turned part. What does the C-axis do for that?',
-          options: ['It moves the tool sideways above the centre line', 'It stops the spindle at a set angle', 'It pushes the bar forward into the spindle', 'It clamps the part in the spindle'],
-          answer: 'It stops the spindle at a set angle',
+          options: ['It moves the tool sideways above the centre line', 'It stops the spindle at a set angle for driven tools', 'It pushes the bar forward into the spindle', 'It clamps the part in the spindle'],
+          answer: 'It stops the spindle at a set angle for driven tools',
           why: 'Without a C-axis the spindle only spins freely. With one you can stop it at an angle and put holes or flats at fixed places around the part.',
         },
         {
@@ -630,8 +630,8 @@ export default {
       pre: [
         {
           q: 'What makes a machining centre different from a plain milling machine?',
-          options: ['It is smaller and cheaper, made for light work', 'It is CNC-controlled and swaps its own tools', 'The part spins while the tool stays in place', 'It has no spindle, because the table does the cutting'],
-          answer: 'It is CNC-controlled and swaps its own tools',
+          options: ['It is smaller and cheaper, made for light work', 'It is CNC-controlled and swaps its own tools from a magazine', 'The part spins while the tool stays in place', 'It has no spindle, because the table does the cutting'],
+          answer: 'It is CNC-controlled and swaps its own tools from a magazine',
           why: 'A machining centre is a CNC milling machine with an automatic tool changer. So one program can face, mill pockets, drill and tap without anyone stepping in.',
         },
       ],
@@ -715,8 +715,8 @@ export default {
         },
         {
           q: 'What is a pocket in milling?',
-          options: ['The space behind the machine door', 'A hole straight through the part', 'The outer outline of the part', 'A recess with a floor'],
-          answer: 'A recess with a floor',
+          options: ['The space behind the machine door', 'A hole straight through the part', 'The outer outline of the part', 'A recess with a floor, milled into the part'],
+          answer: 'A recess with a floor, milled into the part',
           why: 'A pocket is a tray in the part; the outer outline is called the contour.',
         },
         {
@@ -857,8 +857,8 @@ export default {
         },
         {
           q: 'Why do engineers work with feed per tooth, and not just with the F in the program?',
-          options: ['Because fz is the chip thickness per edge: it sets the cut', 'Because the F in the program is the same on any machine', 'Because fz is a fixed number for any cutter and material', 'Because a table feed in mm/min does not affect the cycle time'],
-          answer: 'Because fz is the chip thickness per edge: it sets the cut',
+          options: ['Because fz is the chip thickness per edge, which decides whether it cuts well', 'Because the F in the program is the same on any machine', 'Because fz is a fixed number for any cutter and material', 'Because a table feed in mm/min does not affect the cycle time'],
+          answer: 'Because fz is the chip thickness per edge, which decides whether it cuts well',
           why: 'F depends on speed and number of teeth; fz is what the edge actually feels, and what the supplier specifies.',
         },
         {
@@ -983,8 +983,8 @@ export default {
       recall: [
         {
           q: 'The cutter sits only a small way sideways in the material and the catalogue gives a chip thickness. What do you do with the feed per tooth?',
-          options: ['Lower it, because the cutting edge is loaded more heavily', 'Choose it as small as possible, because a thin chip is safe', 'Raise it, so the real chip is as thick as intended', 'Leave it the same as the catalogue'],
-          answer: 'Raise it, so the real chip is as thick as intended',
+          options: ['Lower it, because the cutting edge is loaded more heavily', 'Choose it as small as possible, because a thin chip is safe', 'Raise it, so that the real chip is as thick as the catalogue intends', 'Leave it the same as the catalogue'],
+          answer: 'Raise it, so that the real chip is as thick as the catalogue intends',
           why: 'With a small width of cut the real chip is thinner than the feed per tooth. Raise the feed per tooth and the real chip is as intended again, so the cutter does not scrape.',
         },
         {
@@ -1356,8 +1356,8 @@ export default {
       pre: [
         {
           q: 'A drawing says “Ø10 H7” next to a hole. What does H7 mean?',
-          options: ['The hole must be 7 mm deep, with a small margin', 'The hardness class of the material around the hole', 'A tolerance class: 10.000 to 10.015 mm', 'A pattern of seven holes of Ø10'],
-          answer: 'A tolerance class: 10.000 to 10.015 mm',
+          options: ['The hole must be 7 mm deep, with a small margin', 'The hardness class of the material around the hole', 'A tolerance class: the hole may measure 10.000 to 10.015 mm', 'A pattern of seven holes of Ø10'],
+          answer: 'A tolerance class: the hole may measure 10.000 to 10.015 mm',
           why: 'H7 is a tolerance class from the ISO 286 standard. At Ø10 it means: no smaller than 10.000 and no larger than 10.015 mm.',
         },
       ],
@@ -1440,8 +1440,8 @@ export default {
         },
         {
           q: 'A hole Ø10 H7 measures 9.995 mm. Is that allowed?',
-          options: ['Yes, because that is within a hundredth of the size', 'Yes, because H7 gives a band around the nominal size', 'No: with H the hole is never below nominal size', 'No, because H7 only allows a smaller hole'],
-          answer: 'No: with H the hole is never below nominal size',
+          options: ['Yes, because that is within a hundredth of the size', 'Yes, because H7 gives a band around the nominal size', 'No, because with H the hole is never below nominal size', 'No, because H7 only allows a smaller hole'],
+          answer: 'No, because with H the hole is never below nominal size',
           why: 'The H in H7 says the hole may never be smaller than the nominal size. So the band only goes upward, from 10.000 to 10.015 mm.',
         },
         {
@@ -1452,8 +1452,8 @@ export default {
         },
         {
           q: 'What is a fit?',
-          options: ['The tolerance of the hole alone, such as H7', 'The range of sizes one drill can make', 'Hole and shaft tolerances together', 'The clamping of a part for drilling'],
-          answer: 'Hole and shaft tolerances together',
+          options: ['The tolerance of the hole alone, such as H7', 'The range of sizes one drill can make', 'Hole and shaft tolerances together: they decide slide or press', 'The clamping of a part for drilling'],
+          answer: 'Hole and shaft tolerances together: they decide slide or press',
           why: 'H7/g6 slides, H7/p6 has to be pressed in. The two codes together make the fit.',
         },
         {
@@ -1511,8 +1511,8 @@ export default {
       pre: [
         {
           q: 'Why is a hole 20 mm deep at Ø2 much harder than a hole 20 mm deep at Ø20?',
-          options: ['Because thin drills cost more and the machine must slow down a lot', 'Because the coolant is thinner in small holes', 'Because the spindle has to turn slower for thin drills', 'The thin hole is ten times as deep as wide, so chips cannot escape'],
-          answer: 'The thin hole is ten times as deep as wide, so chips cannot escape',
+          options: ['Because thin drills cost more and the machine must slow down a lot', 'Because the coolant is thinner in small holes', 'Because the spindle has to turn slower for thin drills', 'Because the hole is ten times as deep as wide, so chips cannot escape'],
+          answer: 'Because the hole is ten times as deep as wide, so chips cannot escape',
           why: '20 / 2 = 10 × D against 20 / 20 = 1 × D. The ratio of depth to diameter decides, not the depth itself.',
         },
       ],
@@ -1768,8 +1768,8 @@ export default {
         },
         {
           q: 'A new supplier sends CMM reports in which every hole is exactly half of what your own measurement gives. What is the most likely explanation?',
-          options: ['His machine is twice as accurate as yours at drilling holes in steel', 'His report gives the distance, yours the position as a diameter', 'He drills the holes at another place than on the drawing', 'His drawing has another size for the holes in the report'],
-          answer: 'His report gives the distance, yours the position as a diameter',
+          options: ['His machine is twice as accurate as yours at drilling holes in steel', 'His report shows the distance to the exact spot, yours the position as a diameter', 'He drills the holes at another place than on the drawing', 'His drawing has another size for the holes in the report'],
+          answer: 'His report shows the distance to the exact spot, yours the position as a diameter',
           why: 'A distance is a radius and the position is a diameter, so half of the position. So always check what the report states.',
         },
       ],
@@ -1919,8 +1919,8 @@ export default {
         },
         {
           q: 'A manager asks how to judge the crash risk of a program before it runs on the machine. Which question tells most?',
-          options: ['Who wrote the program, and how long have they been programming?', 'How many lines of code does the program have?', 'Is it proven: has it run before, and where is the master?', 'Which control brand will run the program?'],
-          answer: 'Is it proven: has it run before, and where is the master?',
+          options: ['Who wrote the program, and how long have they been programming?', 'How many lines of code does the program have?', 'Is it proven: has it run before without problems, and where is the master?', 'Which control brand will run the program?'],
+          answer: 'Is it proven: has it run before without problems, and where is the master?',
           why: 'A program that has run before without problems has already been tested on the machine, and one master version keeps old errors from coming back. Length, author and control brand say little about the risk.',
         },
         {
@@ -2246,8 +2246,8 @@ export default {
         },
         {
           q: 'A new tool is put into the magazine in the middle of a batch. Which step catches a wrong length before the first cut?',
-          options: ['A touch probe sets the work offset G54 again', 'The first part is measured after the batch', 'A tool setter in the machine checks the length', 'The cutter radius compensation is switched on again'],
-          answer: 'A tool setter in the machine checks the length',
+          options: ['A touch probe sets the work offset G54 again', 'The first part is measured after the batch', 'A tool setter in the machine checks the length after the change', 'The cutter radius compensation is switched on again'],
+          answer: 'A tool setter in the machine checks the length after the change',
           why: 'A tool setter in the machine measures the tool after every change and updates the length by itself, so nothing is typed. A probe on the work offset or the radius offset says nothing about tool length.',
         },
       ],
@@ -2458,8 +2458,8 @@ export default {
       pre: [
         {
           q: 'Why do most CNC shops cut with carbide tools rather than tool steel (HSS)?',
-          options: ['Carbide is cheaper to buy and lasts longer in storage', 'Carbide stays hard when hot, so it cuts much faster', 'Carbide is easier to sharpen on the shop floor', 'HSS is too soft to cut any steel'],
-          answer: 'Carbide stays hard when hot, so it cuts much faster',
+          options: ['Carbide is cheaper to buy and lasts longer in storage', 'Carbide stays hard when hot, so it cuts about three to four times faster', 'Carbide is easier to sharpen on the shop floor', 'HSS is too soft to cut any steel'],
+          answer: 'Carbide stays hard when hot, so it cuts about three to four times faster',
           why: 'In mild steel an HSS drill runs at about 20 to 30 m/min, a solid carbide drill at about 80 to 120 m/min.',
         },
       ],
@@ -2543,8 +2543,8 @@ export default {
       recall: [
         {
           q: 'Why does a setter turn a worn insert to the next edge instead of regrinding it?',
-          options: ['Regrinding needs a grinding machine next to every lathe', 'Each edge is fresh and in the same place, so size stays', 'Turning the insert saves the setter from reading the tool number', 'A ground insert has a different thickness and fits no holder'],
-          answer: 'Each edge is fresh and in the same place, so size stays',
+          options: ['Regrinding needs a grinding machine next to every lathe', 'Each edge is a fresh cutting edge in the same place, so the size stays', 'Turning the insert saves the setter from reading the tool number', 'A ground insert has a different thickness and fits no holder'],
+          answer: 'Each edge is a fresh cutting edge in the same place, so the size stays',
           why: 'By turning, a fresh cutting edge ends up in the same place in the holder, so the size does not change and the setter does not have to correct anything.',
         },
         {
@@ -2879,8 +2879,8 @@ export default {
         },
         {
           q: 'A machine runs unmanned at night. What prevents a stop when an edge reaches its limit at 2 a.m.?',
-          options: ['A higher feed so the batch is finished before 2 a.m.', 'A sister tool in the magazine that takes over', 'A lower spindle speed for the tools in the program', 'A longer program that cuts the same part twice'],
-          answer: 'A sister tool in the magazine that takes over',
+          options: ['A higher feed so the batch is finished before 2 a.m.', 'A sister tool in the magazine that takes over when the counter runs out', 'A lower spindle speed for the tools in the program', 'A longer program that cuts the same part twice'],
+          answer: 'A sister tool in the magazine that takes over when the counter runs out',
           why: 'The control switches to the spare by itself; nobody has to be there.',
         },
         {
@@ -3027,8 +3027,8 @@ export default {
         },
         {
           q: 'A shop introduces tool standardisation across all its machines. What does that mainly bring?',
-          options: ['Higher cutting speeds for the whole shop', 'Fewer items and proven cutting data', 'Longer tool life for an edge in the cut', 'No more need for presetting the tools'],
-          answer: 'Fewer items and proven cutting data',
+          options: ['Higher cutting speeds for the whole shop', 'Fewer items, fewer changes between jobs and proven cutting data', 'Longer tool life for an edge in the cut', 'No more need for presetting the tools'],
+          answer: 'Fewer items, fewer changes between jobs and proven cutting data',
           why: 'The gain is in stock, purchasing, setups and knowledge, not in the cut itself.',
         },
         {
@@ -3193,8 +3193,8 @@ export default {
         },
         {
           q: 'A pallet holds four parts in four fixture positions. Parts from one position are always worse. Where do you look first?',
-          options: ['The CAM program', 'The material certificate (the steel mill’s test report)', 'The operator’s training', 'The spot where the bad ones are clamped'],
-          answer: 'The spot where the bad ones are clamped',
+          options: ['The CAM program', 'The material certificate (the steel mill’s test report)', 'The operator’s training', 'The spot where the bad ones are clamped: locating points, jaws, chips'],
+          answer: 'The spot where the bad ones are clamped: locating points, jaws, chips',
           why: 'A problem tied to one position points to the workholding there: its locating points, its jaws, or chips under the part.',
         },
         {
@@ -3347,8 +3347,8 @@ export default {
       recall: [
         {
           q: 'A part comes warm out of the machine and is measured straight away. Why is that a risk?',
-          options: ['The measuring machine overheats from the warm part', 'The part is bigger warm than at 20 °C, so it shrinks later', 'The part is bigger cold than warm, so the measurement comes out higher', 'The roughness of the surface is higher warm than cold'],
-          answer: 'The part is bigger warm than at 20 °C, so it shrinks later',
+          options: ['The measuring machine overheats from the warm part', 'The part is bigger warm than at 20 °C and shrinks later, so the size changes', 'The part is bigger cold than warm, so the measurement comes out higher', 'The roughness of the surface is higher warm than cold'],
+          answer: 'The part is bigger warm than at 20 °C and shrinks later, so the size changes',
           why: 'Metal expands with heat. A size that measures within tolerance at 30 °C may be too small at 20 °C.',
         },
         {
@@ -3377,8 +3377,8 @@ export default {
         },
         {
           q: 'The shop warms up by 10 °C. Which grows more, an aluminium block or a steel block of the same size?',
-          options: ['The aluminium block, which expands more', 'The steel block, since steel is the heavier metal', 'Both grow the same, since they have the same size', 'Neither grows, since heat changes just the surface'],
-          answer: 'The aluminium block, which expands more',
+          options: ['The aluminium block, since aluminium expands about twice as much', 'The steel block, since steel is the heavier metal', 'Both grow the same, since they have the same size', 'Neither grows, since heat changes just the surface'],
+          answer: 'The aluminium block, since aluminium expands about twice as much',
           why: 'For each degree, aluminium expands about twice as much as steel. The same temperature change therefore moves an aluminium part’s size about twice as far.',
         },
       ],
@@ -3538,8 +3538,8 @@ export default {
         },
         {
           q: 'A supplier reports a GRR of 22 % on a safety dimension. What do you advise?',
-          options: ['Conditionally acceptable: improve it for safety', 'Fine, below 30 % the measuring system is good', 'Fine, the resolution is fine enough for the tolerance', 'Make the tolerance of the safety dimension wider'],
-          answer: 'Conditionally acceptable: improve it for safety',
+          options: ['Only conditionally acceptable: improve it for a safety dimension', 'Fine, below 30 % the measuring system is good', 'Fine, the resolution is fine enough for the tolerance', 'Make the tolerance of the safety dimension wider'],
+          answer: 'Only conditionally acceptable: improve it for a safety dimension',
           why: 'At 22 % the system is conditionally acceptable, and a safety dimension asks for a stricter standard. So improve the measuring first.',
         },
       ],
@@ -3590,8 +3590,8 @@ export default {
       pre: [
         {
           q: 'A CNC mill makes good parts all afternoon, but the first parts on Monday morning are 0.02 mm off. What is the most likely cause?',
-          options: ['The operator on Monday', 'The cold machine grows as it warms up', 'The material batch that was used on Monday', 'The program version that was used on Monday'],
-          answer: 'The cold machine grows as it warms up',
+          options: ['The operator on Monday', 'The machine is still cold and grows as it warms up', 'The material batch of Monday', 'The program version of Monday'],
+          answer: 'The machine is still cold and grows as it warms up',
           why: 'Spindle, screws and frame expand as they warm up; positions move until the machine is at a stable temperature.',
         },
       ],
@@ -3668,14 +3668,14 @@ export default {
       recall: [
         {
           q: 'A customer demands a Cpk of at least 1.33 for a series. What does that say about the position of the process mean?',
-          options: ['The process makes about 1.33 % scrap', 'The scatter is 1.33 times as wide as the tolerance band', 'The mean is at least 4 standard deviations from a limit', 'The tolerance is 1.33 mm wide on the drawing of the part'],
-          answer: 'The mean is at least 4 standard deviations from a limit',
+          options: ['The process makes about 1.33 % scrap', 'The scatter is 1.33 times as wide as the tolerance band', 'The mean lies at least four standard deviations from a limit', 'The tolerance is 1.33 mm wide on the drawing'],
+          answer: 'The mean lies at least four standard deviations from a limit',
           why: 'Cpk 1.33 is the distance to the nearest limit divided by three standard deviations. So the distance is four standard deviations.',
         },
         {
           q: 'Cpk falls from 1.6 in the morning to 1.0 in the afternoon, while the spread stays the same. What changed?',
-          options: ['The measuring system', 'The average drifted, from heat or wear', 'The tolerance on the drawing of the part', 'The number of operators on the shift'],
-          answer: 'The average drifted, from heat or wear',
+          options: ['The measuring system', 'The process average drifted, from heat or wear', 'The tolerance on the drawing', 'The number of operators on the shift'],
+          answer: 'The process average drifted, from heat or wear',
           why: 'Same spread, lower Cpk: the average has moved towards a limit.',
         },
         {
