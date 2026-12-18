@@ -1,4 +1,4 @@
-// perf.kpis (English), topic define (K4), DRAFT: Basis and Gevorderd; Werkkennis is the old pm.perform.kpicard and is reworked later.
+// perf.kpis (English), topic define (K4), DRAFT: Basis, Gevorderd and Expert; Werkkennis is the old pm.perform.kpicard. Expert (perf.kpis.dictionary) is written under the recommended answer to open point 3 (option a: tool-neutral with one Power BI example); Merijn has not answered yet.
 export default {
   lessons: [
     {
@@ -374,6 +374,212 @@ export default {
         { term: 'Measuring side by side', def: 'Calculating the old and the new number for the same weeks for a period, to see the effect of the rule.' },
         { term: 'Restating', def: 'Recalculating the old years from the raw data with the new rule, so the series continues.' },
         { term: 'New series', def: 'Starting over with the new rule and saying that old and new cannot be compared.' },
+      ],
+    },
+    {
+      id: 'perf.kpis.dictionary',
+      gist: 'A KPI dictionary records what shared numbers mean and who may change a definition; a local variant gets a name of its own.',
+      title: 'Who owns the definition?',
+      pre: [
+        {
+          q: 'Three plants of a group each report “delivery reliability”, each with a rule of its own. The group wants one dictionary of definitions. Which question do you ask first?',
+          options: ['Which software package will hold and maintain the dictionary', 'How many numbers should the first dictionary hold', 'Which plant has the highest number at the moment', 'Who decides when a definition in the dictionary changes'],
+          answer: 'Who decides when a definition in the dictionary changes',
+          why: 'Without someone who decides on changes, the dictionary is a pile of private rules again after half a year. The package, the size and the highest number come later or do not matter.',
+        },
+      ],
+      parts: [
+        {
+          id: 'book',
+          title: 'A dictionary of numbers',
+          teach: [
+            'As soon as a company has several plants, reports and dashboards, the same name gets several meanings. “Delivery reliability” in the report of plant 1 is not that of plant 2, and the monthly board report calculates it in yet another way. A KPI dictionary is one place where every number that goes beyond one team is written down, with its definition.',
+            'An entry in the dictionary is the KPI card (name, formula, what counts, source, owner, target and action limit) with three things added: a version number, the date from which it applies, and what changed since the previous version. So the dictionary is the card with a history.\n\nPut in the numbers that are used beyond one team: in the board report, in a comparison between plants or in a target. A dictionary with all four hundred numbers does not get maintained, and an outdated dictionary is worse than none.',
+          ],
+          why: [
+            'One name with several meanings makes every meeting start again with the question which number it is.',
+            'The dictionary is only worth something if people can rely on it. That is why you keep it small and up to date.',
+          ],
+          simpler: [
+            'Think of a company abbreviation that means something different in every department. Only when one list says what it means does the fuss in meetings stop.',
+            'Think of a train timetable. It does not have to hold every bus in the city, but what it holds must be right and current.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'who',
+          title: 'Who may change it',
+          teach: [
+            'Two roles often get mixed up. The owner of the number has to make it move, such as the plant manager. The owner of the definition manages what the number means: someone who knows the decision it serves and has no stake in a nicer number. If they are the same person, a disappointing number can be fixed with a softer rule instead of with better work.',
+            'A change goes through fixed steps. A proposal names the decision that goes wrong because of the old rule. The owner of the definition has old and new measured side by side. The users of the number are warned before the effective date. The dictionary gets a new version and the old one stays.\n\nWhat is not allowed: a report builder who changes the formula in one report without the dictionary changing. Then two numbers exist under one name.',
+          ],
+          why: [
+            'Someone who gains from an outcome should not be able to change the rule on their own. A second person makes sure a change has a good reason.',
+            'A change outside the dictionary is invisible. Only when everything goes through the dictionary can someone see what changed and why.',
+          ],
+          simpler: [
+            'Think of a football match. The rules are not set by the players or the coach of one team, but by a body outside the match. That keeps it fair, also when it gets tense.',
+            'Think of a law that can only change through parliament. A town cannot quietly bring in its own version without anyone noticing.',
+          ],
+          ask: ['r1', 'c2'],
+        },
+        {
+          id: 'local',
+          title: 'Group or local',
+          teach: [
+            'You know the trade-off between one rule for everyone and a rule per plant from “Comparing plants” in the lesson on changing a definition. Here the question is who decides it and how it is written in the dictionary. The group definition applies to what is compared, added up or shown to the board. A local variant may exist if a plant needs something different to steer itself.',
+            'Three agreements make that workable. One: the same name means the same definition. A plant that counts differently gives its number a name of its own, such as “delivery reliability, confirmed date”, with an entry of its own and a reference to the group number. Two: the group manages the group rule and the plant manages its variant. Three: a variant gets a date on which someone decides whether it may stay.',
+          ],
+          why: [
+            'A plant does not have to give up its own steering, as long as the group number does not run through it under the same name.',
+            'The same name with a different rule is worse than a different name, because nobody sees the difference. A name of its own makes it visible.',
+          ],
+          simpler: [
+            'Think of a company outing. The group picks one menu for the shared evening, and whoever wants something else orders it separately under their own name.',
+            'Think of two people who are both called Jan. At the office one of them gets a surname added. Then everybody knows who is meant.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'model',
+          title: 'One calculation in one place',
+          teach: [
+            'An example from Power BI. If every report holds its own calculation of delivery reliability, every plant with its own report has its own number. Better is to put the calculation once as a measure in the semantic model, the layer under the reports. Every report that connects to that model uses the same measure, and a change carries through to them. A change to that measure goes through the owner of the definition.\n\nThe point is the principle, not the package.',
+          ],
+          why: [
+            'A calculation that sits in one place does not have to be maintained in every report. That stops reports drifting apart unnoticed.',
+          ],
+          simpler: [
+            'Think of one family cookbook, against a private version on a loose note for each person. With the cookbook nobody has to hunt for the note.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'check',
+          title: 'The check before the board',
+          teach: [
+            'Before a number goes to the board, you go through five things. Definition: is it in the dictionary, in the current version? Source: where does it come from and when was the data updated? Version: is the rule the same as in the previous report, or is there a break on the chart? Owner: who answers questions? And one sentence about what the number hides.',
+            'That last sentence is the hardest and the most useful. An average hides the outliers, a percentage hides the volumes and a group number hides the plant that lags. Write it for the board in plain words, such as: “This number says nothing about the large orders that are late.” If you cannot, take another look at the number before it leaves.',
+          ],
+          why: [
+            'The board decides on a number without the chance to question it. What you do not check is therefore never checked.',
+            'The sentence about what the number hides forces you to think about where a director could read it wrongly.',
+          ],
+          simpler: [
+            'Think of a pilot who goes through a list before take-off. It takes two minutes, and it covers what you can no longer fix in the air.',
+            'Think of a parcel you send. You check address, contents, date and sender beforehand, because the receiver cannot change them afterwards.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A group with three plants sends the board a delivery reliability of 94%. It is the average of the three plants. Plant 2 measures against the first confirmed date, the other two against the requested date. Plant 3 moved to a new planning system last month and has not been checked. The paper goes to the board tomorrow. You can let it go or look at it first.',
+            ask: 'What do you check first, and what do you put in the paper?',
+            reveal: 'Go through the five points. Definition: there are two rules under one name, so 94% is not a number that exists. Convert plant 2 to the requested date, or show its number separately under a name of its own. Version and source: ask for plant 3 whether the system changed the rule and over which weeks you can lay them side by side. Owner: name who answers questions.\n\nThen put one sentence under the number, such as: “This is an average of three plants; plant 2 still measures differently, so it is not on the same line.” If there is no time to find out, add that sentence and call the number provisional.',
+          },
+          ask: ['r4', 'c0'],
+        },
+      ],
+      said: 'What you hear in projects: “Which number is the right one now? The one in the board report or the one in our own dashboard?”',
+      recall: [
+        {
+          q: 'An entry in a KPI dictionary holds something extra compared with the KPI card of a team. What is it?',
+          options: ['A target for next year and an action limit for the number', 'A version number, the effective date and what changed', 'A chart of the last five years with the trend', 'The names of the people who look at the number'],
+          answer: 'A version number, the effective date and what changed',
+          why: 'The dictionary is the card with a history. Target and action limit are already on the card, and a chart or a list of viewers does not belong there.',
+        },
+        {
+          q: 'Why is it risky if the owner of a number can also change the definition alone, without a second look?',
+          options: ['A disappointing number can then be fixed with a softer rule instead of with better work', 'The owner does not know the rule well enough to write it down', 'The dictionary fills up because owners add new numbers too often', 'The owner is not allowed to see the data in the system'],
+          answer: 'A disappointing number can then be fixed with a softer rule instead of with better work',
+          why: 'Someone who gains from the outcome should not be able to change the rule alone. That the owner does not know the rule or lacks access is not the problem here.',
+        },
+        {
+          kind: 'best',
+          q: 'Plant 2 measures delivery reliability against the first confirmed date and wants to keep it that way. The group reports against the requested date. What is your best advice?',
+          options: ['Give the plant’s number a name of its own and refer to the group number in the dictionary', 'Let the plant’s number keep the same name, with a footnote in the group report about its other rule', 'Take the rule of the plant with the highest number as the group rule', 'Have the plant replace its rule with the average of the other two'],
+          answer: 'Give the plant’s number a name of its own and refer to the group number in the dictionary',
+          close: 'Let the plant’s number keep the same name, with a footnote in the group report about its other rule',
+          why: 'With a name of its own the difference is visible and the plant keeps its number. A footnote under the same name gets missed. Taking the best plant’s rule or an average says nothing about what the decision needs.',
+        },
+        {
+          q: 'Three reports of one group each have their own calculation of scrap. What is the best step to clean this up in Power BI?',
+          options: ['Add a note with the formula to the reports, so users know which formula is used in that report', 'Put the calculation once as a measure in the shared model and have the reports connect to it', 'Merge the three reports into one big report with three tabs', 'Average the three outcomes in a fourth report for the board'],
+          answer: 'Put the calculation once as a measure in the shared model and have the reports connect to it',
+          why: 'If the calculation sits in one place, the reports cannot drift apart. A note or a merge leaves the three formulas in place, and an average adds a fourth.',
+        },
+        {
+          q: 'A number for the board has a definition, a source, a version and an owner. What is still missing from the check?',
+          options: ['A second number that measures the same thing, as confirmation', 'A chart with the scores of the three plants', 'One sentence about what the number hides', 'An approval from the group controller'],
+          answer: 'One sentence about what the number hides',
+          why: 'The fifth check is what a director could read wrongly. A second number, a plant chart or a signature does not replace it.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each finding to the check before the board that it concerns.',
+          kind: 'match',
+          pairs: [
+            ['The data was last updated three weeks ago', 'Source'],
+            ['Nobody knows who manages the formula', 'Owner'],
+            ['The rule changed and the chart shows no break', 'Version'],
+            ['The average hides a few large orders that are far too late', 'What it hides'],
+          ],
+          why: 'Old data is a matter of the source, unknown management of the owner, an unmarked change of the version, and outliers that disappear in the average belong to what the number hides.',
+        },
+        {
+          q: 'Which agreements belong to a group definition with local variants? Pick all that apply.',
+          kind: 'all',
+          options: [
+            'The same name means the same definition',
+            'A local variant gets a name of its own and an entry of its own in the dictionary',
+            'A plant adjusts the group definition in its own report if the outcome fits better',
+            'A local variant stays on without anyone looking at it any more',
+          ],
+          answers: [
+            'The same name means the same definition',
+            'A local variant gets a name of its own and an entry of its own in the dictionary',
+          ],
+          why: 'The same name with another rule makes numbers incomparable without anyone seeing it. An adjustment in a plant’s own report goes around the dictionary, and a variant has a date on which someone decides whether it may stay.',
+        },
+        {
+          q: 'You change a definition in the dictionary. Put the steps in the right order.',
+          kind: 'order',
+          items: [
+            'A proposal names the decision that goes wrong',
+            'The owner of the definition measures old and new side by side',
+            'The users of the number are warned',
+            'The dictionary gets a new version with an effective date',
+          ],
+          why: 'First the reason, then measuring the effect, then warning the users, and only then letting the new version start. That way the jump is explained before anyone sees it.',
+        },
+      ],
+      situation: {
+        scene: 'You are at a group with three plants. The finance director wants one delivery reliability for the board every quarter. The plant manager of plant 2 has her own rule and her own Power BI report and says: “My number does not change, it steers my work.”',
+        ask: 'What do you propose?',
+        model: 'I put the group definition in the dictionary and give plant 2’s number a name of its own, with a reference to the group number, so her board stays as it is. We put the group calculation once in the shared model, so all the reports use the same one. Anyone who wants to change the group definition makes a proposal and gets a new version with a date.',
+        rubric: [
+          'Puts a group definition in the dictionary and gives the local variant a name of its own',
+          'Lets the local number stand and refers to the group number',
+          'Names one calculation in the shared model and a change through a proposal with a new version',
+        ],
+        pushback: {
+          lines: [
+            '“Now we have two numbers for the same thing. Isn’t that just confusing?”',
+            '“Nothing changes for my report, so why should I help with a dictionary?”',
+          ],
+          model: '“They are two different numbers, which is why they get two names. What is confusing is when they carry the same name. For your report nothing changes. You only have to let your variant be entered in the dictionary, so nobody mixes up the group number and yours.”',
+          rubric: [
+            'Explains that two names are less confusing than one name with two rules',
+            'Shows that her own report stays as it is',
+            'Asks only for the variant to be entered in the dictionary',
+          ],
+        },
+      },
+      sayIt: 'Explain to a finance director in 60 seconds why a KPI dictionary needs an owner and what you check before a number goes to the board.',
+      terms: [
+        { term: 'KPI dictionary', def: 'One place where every shared number is written down with its definition and version; the KPI card with a history.' },
+        { term: 'Owner of the definition', def: 'The person who manages what a number means and has no stake in a nicer number.' },
+        { term: 'Local variant', def: 'A rule of a plant next to the group definition, with a name of its own and an entry of its own in the dictionary.' },
+        { term: 'What it hides', def: 'One sentence with a number for the board about what that number does not show, such as outliers in an average.' },
       ],
     },
   ],

@@ -14,4 +14,17 @@ export default {
       ],
     },
   },
+  // perf.kpis.scorecard, part four: one goal with the four perspectives, one example number each
+  'perf.kpis.scorecard.four': {
+    kind: 'tree',
+    root: {
+      label: L('delivering reliably', 'betrouwbaar leveren'),
+      children: [
+        { label: L('financial', 'financieel'), children: [{ label: L('margin per order', 'marge per order') }] },
+        { label: L('customer', 'klant'), children: [{ label: L('delivery reliability against the requested date', 'leverbetrouwbaarheid tegen de gevraagde datum') }] },
+        { label: L('internal processes', 'interne processen'), children: [{ label: L('scrap on the press line', 'uitval in de perslijn') }] },
+        { label: L('learning and growth', 'leren en groeien'), children: [{ label: L('the share of operators who can change over on their own', 'het aandeel operators dat zelfstandig kan omstellen') }] },
+      ],
+    },
+  },
 };

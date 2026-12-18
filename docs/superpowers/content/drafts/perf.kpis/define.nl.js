@@ -1,4 +1,4 @@
-// perf.kpis (Nederlands), onderwerp define (K4), DRAFT: Basis en Gevorderd; Werkkennis is de oude pm.perform.kpicard en wordt later herwerkt.
+// perf.kpis (Nederlands), onderwerp define (K4), DRAFT: Basis, Gevorderd en Expert; Werkkennis is de oude pm.perform.kpicard. Expert (perf.kpis.dictionary) is geschreven onder het aanbevolen antwoord op open punt 3 (optie a: toolneutraal met één Power BI-voorbeeld); Merijn heeft nog niet geantwoord.
 export default {
   lessons: [
     {
@@ -374,6 +374,212 @@ export default {
         { term: 'Naast elkaar meten', def: 'Een periode het oude en het nieuwe cijfer voor dezelfde weken uitrekenen, om het effect van de regel te zien.' },
         { term: 'Herberekenen', def: 'De oude jaren uit de ruwe gegevens opnieuw uitrekenen met de nieuwe regel, zodat de reeks doorloopt.' },
         { term: 'Nieuwe reeks', def: 'Opnieuw beginnen met de nieuwe regel en erbij zeggen dat oud en nieuw niet te vergelijken zijn.' },
+      ],
+    },
+    {
+      id: 'perf.kpis.dictionary',
+      gist: 'Een KPI-woordenboek legt vast wat gedeelde cijfers betekenen en wie een definitie mag wijzigen; een lokale variant krijgt een eigen naam.',
+      title: 'Wie is eigenaar van de definitie?',
+      pre: [
+        {
+          q: 'Drie fabrieken van een concern rapporteren elk “leverbetrouwbaarheid”, elk met een eigen regel. Het concern wil één woordenboek met definities. Welke vraag stel je als eerste?',
+          options: ['Welk softwarepakket gaat het woordenboek straks bevatten en bijhouden', 'Hoeveel cijfers moeten er in het eerste woordenboek staan', 'Welke fabriek heeft op dit moment het hoogste cijfer', 'Wie beslist wanneer een definitie in het woordenboek verandert'],
+          answer: 'Wie beslist wanneer een definitie in het woordenboek verandert',
+          why: 'Zonder iemand die over wijzigingen beslist, is het woordenboek na een half jaar weer een verzameling eigen regels. Pakket, omvang en het hoogste cijfer komen later of spelen geen rol.',
+        },
+      ],
+      parts: [
+        {
+          id: 'book',
+          title: 'Een woordenboek van cijfers',
+          teach: [
+            'Zodra een bedrijf meerdere fabrieken, rapporten en dashboards heeft, krijgt dezelfde naam meerdere betekenissen. “Leverbetrouwbaarheid” in het rapport van fabriek 1 is niet die van fabriek 2, en het maandrapport voor het bestuur rekent het weer anders. Een KPI-woordenboek is één plek waar elk cijfer dat verder gaat dan één team staat opgeschreven, met zijn definitie.',
+            'Een regel in het woordenboek is de KPI-kaart (naam, formule, wat telt, bron, eigenaar, doel en actiegrens) met drie dingen erbij: een versienummer, de datum vanaf wanneer het geldt, en wat er veranderd is ten opzichte van de vorige versie. Het woordenboek is dus de kaart met geschiedenis.\n\nZet er cijfers in die buiten één team worden gebruikt: in het bestuursverslag, in een vergelijking tussen fabrieken of in een doel. Een woordenboek met alle vierhonderd cijfers wordt niet bijgehouden, en een verouderd woordenboek is erger dan geen.',
+          ],
+          why: [
+            'Eén naam met meerdere betekenissen laat elke vergadering opnieuw beginnen bij de vraag welk cijfer het is.',
+            'Het woordenboek heeft alleen waarde als mensen erop kunnen vertrouwen. Daarom houd je het klein en actueel.',
+          ],
+          simpler: [
+            'Denk aan een bedrijfsafkorting die in elke afdeling iets anders betekent. Pas als er één lijst hangt met wat het betekent, stopt het gedoe in vergaderingen.',
+            'Denk aan een spoorboekje. Het hoeft niet elke bus van de stad te bevatten, maar wat erin staat moet kloppen en actueel zijn.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'who',
+          title: 'Wie mag wijzigen',
+          teach: [
+            'Twee rollen lopen vaak door elkaar. De eigenaar van het cijfer moet het laten bewegen, zoals de plantmanager. De eigenaar van de definitie beheert wat het cijfer betekent: iemand die het besluit kent waarvoor het dient en zelf geen baat heeft bij een mooier cijfer. Zijn het dezelfde mensen, dan kan een tegenvallend cijfer worden opgelost met een soepelere regel in plaats van met beter werk.',
+            'Een wijziging verloopt in vaste stappen. Een voorstel noemt het besluit dat nu fout gaat door de oude regel. De eigenaar van de definitie laat oud en nieuw naast elkaar meten. De gebruikers van het cijfer worden gewaarschuwd vóór de ingangsdatum. Het woordenboek krijgt een nieuwe versie en de oude blijft staan.\n\nWat niet mag: een rapportbouwer die de formule in één rapport aanpast zonder dat het woordenboek verandert. Dan bestaan er twee cijfers met één naam.',
+          ],
+          why: [
+            'Wie baat heeft bij een uitkomst, moet de regel niet alleen kunnen aanpassen. Een tweede persoon maakt dat een wijziging om een goede reden gebeurt.',
+            'Een wijziging buiten het woordenboek om is onzichtbaar. Pas als alles via het woordenboek loopt, kan iemand zien wat er veranderde en waarom.',
+          ],
+          simpler: [
+            'Denk aan een voetbalwedstrijd. De regels worden niet bepaald door de spelers of de trainer van een van de teams, maar door een bond buiten de wedstrijd. Zo blijft het eerlijk, ook als het spannend wordt.',
+            'Denk aan een wet die alleen via de Tweede Kamer kan veranderen. Een gemeente kan niet stilletjes haar eigen versie invoeren zonder dat het opvalt.',
+          ],
+          ask: ['r1', 'c2'],
+        },
+        {
+          id: 'local',
+          title: 'Groep of lokaal',
+          teach: [
+            'De afweging tussen één regel voor iedereen en een eigen regel per fabriek ken je uit “Fabrieken vergelijken” in de les over een definitie veranderen. Hier gaat het om wie dat beslist en hoe het in het woordenboek staat. De groepsdefinitie geldt voor wat wordt vergeleken, opgeteld of aan het bestuur getoond. Een lokale variant mag bestaan als een fabriek iets anders nodig heeft om zelf te sturen.',
+            'Drie afspraken maken dat werkbaar. Eén: dezelfde naam betekent dezelfde definitie. Een fabriek die anders telt, geeft haar cijfer een eigen naam, zoals “leverbetrouwbaarheid, bevestigde datum”, met een eigen regel en een verwijzing naar het groepscijfer. Twee: de groep beheert de groepsregel en de fabriek haar variant. Drie: een variant krijgt een datum waarop iemand beslist of ze mag blijven.',
+          ],
+          why: [
+            'Een fabriek hoeft haar eigen sturing niet op te geven, zolang het groepscijfer er niet onder dezelfde naam doorheen loopt.',
+            'Een gelijke naam met een andere regel is erger dan een andere naam, want niemand ziet het verschil. Een eigen naam maakt het zichtbaar.',
+          ],
+          simpler: [
+            'Denk aan een bedrijfsuitje. De groep kiest één menu voor de gezamenlijke avond, en wie iets anders wil eten, bestelt het apart onder zijn eigen naam.',
+            'Denk aan twee mensen die allebei “Jan” heten. Op kantoor krijgt een van hen een achternaam erbij. Zo weet iedereen over wie het gaat.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'model',
+          title: 'Eén berekening op één plek',
+          teach: [
+            'Een voorbeeld uit Power BI. Bevat elk rapport zijn eigen berekening van leverbetrouwbaarheid, dan heeft elke fabriek met haar eigen rapport een eigen cijfer. Beter is de berekening één keer te zetten als measure in het semantisch model, de laag onder de rapporten. Elk rapport dat op dat model aansluit gebruikt dezelfde measure, en een wijziging werkt door in al die rapporten. Een wijziging van die measure loopt via de eigenaar van de definitie.\n\nHet gaat om het principe, niet om het pakket.',
+          ],
+          why: [
+            'Een berekening op één plek hoeft niet in elk rapport te worden bijgehouden. Dat voorkomt dat rapporten ongemerkt uit elkaar lopen.',
+          ],
+          simpler: [
+            'Denk aan één kookboek voor het hele gezin, tegenover een eigen versie op een los briefje bij iedere persoon. Met het kookboek hoeft niemand het briefje te zoeken.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'check',
+          title: 'De check voor de directie',
+          teach: [
+            'Voor een cijfer naar het bestuur gaat, loop je vijf dingen langs. Definitie: staat het in het woordenboek, in de huidige versie? Bron: waar komt het vandaan en wanneer zijn de gegevens bijgewerkt? Versie: is de regel gelijk aan die van het vorige rapport, of staat er een breuk op de grafiek? Eigenaar: wie beantwoordt vragen? En één zin over wat het cijfer verbergt.',
+            'Die laatste zin is de lastigste en de nuttigste. Een gemiddelde verbergt de uitschieters, een percentage de aantallen en een groepscijfer de fabriek die achterblijft. Schrijf hem voor het bestuur op in gewone woorden, zoals: “Dit cijfer zegt niets over de grote orders die te laat zijn.” Lukt dat niet, kijk dan nog even naar het cijfer voor het de deur uitgaat.',
+          ],
+          why: [
+            'Het bestuur beslist op een cijfer zonder de kans om het te navragen. Wat jij niet nagaat, wordt dus nooit nagegaan.',
+            'De zin over wat het cijfer verbergt dwingt je om te bedenken waar een bestuurder verkeerd uit kan lezen.',
+          ],
+          simpler: [
+            'Denk aan een piloot die voor het opstijgen een lijstje afloopt. Het kost twee minuten, en het gaat om de dingen die je in de lucht niet meer kunt herstellen.',
+            'Denk aan een pakketje dat je verstuurt. Adres, inhoud, datum en afzender controleer je vooraf, want de ontvanger kan het daarna niet meer aanpassen.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een concern met drie fabrieken stuurt het bestuur een leverbetrouwbaarheid van 94%. Het is het gemiddelde van de drie fabrieken. Fabriek 2 meet tegen de eerst bevestigde datum, de andere twee tegen de gevraagde datum. Fabriek 3 stapte vorige maand over op een nieuw planningssysteem en is niet nagelopen. Het stuk gaat morgen naar het bestuur. Je kunt het laten gaan of er eerst nog naar kijken.',
+            ask: 'Wat ga je eerst na, en wat zet je in het stuk?',
+            reveal: 'Loop de vijf punten langs. Definitie: er zijn twee regels onder één naam, dus 94% is geen bestaand cijfer. Reken fabriek 2 om naar de gevraagde datum, of toon haar cijfer apart onder een eigen naam. Versie en bron: vraag voor fabriek 3 na of het systeem de regel veranderd heeft en over welke weken je ze naast elkaar kunt leggen. Eigenaar: noem wie vragen beantwoordt.\n\nZet daarna één zin onder het cijfer, zoals: “Dit is een gemiddelde van drie fabrieken; fabriek 2 meet nog anders en ligt dus niet op één lijn.” Is er geen tijd om het uit te zoeken, zet dan die zin erbij en noem het cijfer voorlopig.',
+          },
+          ask: ['r4', 'c0'],
+        },
+      ],
+      said: 'Wat je hoort in projecten: “Welk cijfer is nu het goede? Dat uit het bestuursverslag of dat uit ons eigen dashboard?”',
+      recall: [
+        {
+          q: 'Een regel in het KPI-woordenboek heeft iets extra’s boven de KPI-kaart van een team. Wat is dat?',
+          options: ['Een doel voor het komende jaar en een actiegrens bij het cijfer', 'Een versienummer, de ingangsdatum en wat er veranderde', 'Een grafiek van de laatste vijf jaar met de trend', 'De namen van de mensen die het cijfer bekijken'],
+          answer: 'Een versienummer, de ingangsdatum en wat er veranderde',
+          why: 'Het woordenboek is de kaart met geschiedenis. Doel en actiegrens staan al op de kaart, en een grafiek of lijst van kijkers hoort er niet bij.',
+        },
+        {
+          q: 'Waarom is het riskant als de eigenaar van een cijfer ook zelf, zonder tweede blik, de definitie mag wijzigen?',
+          options: ['Een tegenvallend cijfer kan dan worden opgelost met een soepelere regel in plaats van met beter werk', 'De eigenaar kent de regel niet goed genoeg om hem op te schrijven', 'Het woordenboek raakt vol doordat eigenaren te vaak nieuwe cijfers toevoegen', 'De eigenaar mag de gegevens uit het systeem niet inzien'],
+          answer: 'Een tegenvallend cijfer kan dan worden opgelost met een soepelere regel in plaats van met beter werk',
+          why: 'Wie baat heeft bij de uitkomst, moet de regel niet in zijn eentje kunnen aanpassen. Dat de eigenaar de regel niet kent of geen toegang heeft, is hier niet het probleem.',
+        },
+        {
+          kind: 'best',
+          q: 'Fabriek 2 meet leverbetrouwbaarheid tegen de eerst bevestigde datum en wil dat zo houden. Het concern rapporteert tegen de gevraagde datum. Wat is je beste advies?',
+          options: ['Haar cijfer een eigen naam geven en in het woordenboek verwijzen naar het groepscijfer', 'Haar cijfer dezelfde naam laten houden, met een voetnoot in het concernrapport over de andere regel', 'De regel van de fabriek met het hoogste cijfer als groepsregel nemen', 'De fabriek haar regel laten vervangen door het gemiddelde van de andere twee'],
+          answer: 'Haar cijfer een eigen naam geven en in het woordenboek verwijzen naar het groepscijfer',
+          close: 'Haar cijfer dezelfde naam laten houden, met een voetnoot in het concernrapport over de andere regel',
+          why: 'Met een eigen naam is het verschil zichtbaar en kan de fabriek haar eigen cijfer houden. Een voetnoot onder dezelfde naam wordt gemist. De regel van de beste fabriek nemen of een gemiddelde zegt niets over wat het besluit nodig heeft.',
+        },
+        {
+          q: 'Drie rapporten van één concern hebben elk een eigen berekening van uitval. Wat is de beste stap om dit in Power BI op te ruimen?',
+          options: ['Per rapport een notitie met de formule zetten, zodat gebruikers weten welke formule in dat rapport wordt gebruikt', 'De berekening één keer als measure in het gedeelde model zetten en de rapporten daarop laten aansluiten', 'De drie rapporten samenvoegen tot één groot rapport met drie tabbladen', 'De drie uitkomsten middelen in een vierde rapport voor het bestuur'],
+          answer: 'De berekening één keer als measure in het gedeelde model zetten en de rapporten daarop laten aansluiten',
+          why: 'Staat de berekening op één plek, dan kunnen de rapporten niet uit elkaar lopen. Een notitie of een samenvoeging laat de drie formules bestaan, en een gemiddelde maakt er een vierde bij.',
+        },
+        {
+          q: 'Een cijfer voor het bestuur heeft een definitie, een bron, een versie en een eigenaar. Wat ontbreekt er nog in de check?',
+          options: ['Een tweede cijfer dat hetzelfde meet, ter bevestiging', 'Een grafiek met de scores van de drie fabrieken', 'Eén zin over wat het cijfer verbergt', 'Een goedkeuring van de controller van het concern'],
+          answer: 'Eén zin over wat het cijfer verbergt',
+          why: 'De vijfde controle is wat een bestuurder verkeerd kan lezen. Een tweede cijfer, een fabrieksgrafiek of een handtekening vervangt dat niet.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Koppel elke bevinding aan de controle voor de directie die het betreft.',
+          kind: 'match',
+          pairs: [
+            ['De gegevens zijn voor het laatst drie weken geleden bijgewerkt', 'Bron'],
+            ['Niemand weet wie de formule beheert', 'Eigenaar'],
+            ['De regel is gewijzigd en de grafiek toont geen breuk', 'Versie'],
+            ['Het gemiddelde verbergt een paar grote orders die ver te laat zijn', 'Wat het verbergt'],
+          ],
+          why: 'Verouderde gegevens zijn een kwestie van de bron, een onbekend beheer van de eigenaar, een ongemarkeerde wijziging van de versie, en uitschieters die in het gemiddelde verdwijnen horen bij wat het cijfer verbergt.',
+        },
+        {
+          q: 'Welke afspraken horen bij een groepsdefinitie met lokale varianten? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Dezelfde naam betekent dezelfde definitie',
+            'Een lokale variant krijgt een eigen naam en een eigen regel in het woordenboek',
+            'Een fabriek past de groepsdefinitie in haar eigen rapport aan als de uitkomst beter past',
+            'Een lokale variant blijft staan zonder dat iemand er nog naar kijkt',
+          ],
+          answers: [
+            'Dezelfde naam betekent dezelfde definitie',
+            'Een lokale variant krijgt een eigen naam en een eigen regel in het woordenboek',
+          ],
+          why: 'Een gelijke naam met een andere regel maakt cijfers onvergelijkbaar zonder dat iemand het ziet. Een aanpassing in een eigen rapport omzeilt het woordenboek, en een variant heeft een datum waarop iemand beslist of ze mag blijven.',
+        },
+        {
+          q: 'Je wijzigt een definitie in het woordenboek. Zet de stappen in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Een voorstel noemt het besluit dat nu fout gaat',
+            'De eigenaar van de definitie meet oud en nieuw naast elkaar',
+            'De gebruikers van het cijfer worden gewaarschuwd',
+            'Het woordenboek krijgt een nieuwe versie met ingangsdatum',
+          ],
+          why: 'Eerst de reden, dan het effect meten, dan de gebruikers waarschuwen, en pas dan de nieuwe versie laten ingaan. Zo is de sprong uitgelegd voordat iemand hem ziet.',
+        },
+      ],
+      situation: {
+        scene: 'Je zit bij een concern met drie fabrieken. De financieel directeur wil elk kwartaal één leverbetrouwbaarheid voor het bestuur. De plantmanager van fabriek 2 heeft haar eigen regel en haar eigen Power BI-rapport en zegt: “Mijn cijfer verandert niet, het stuurt mijn werk.”',
+        ask: 'Wat stel je voor?',
+        model: 'Ik zet de groepsdefinitie in het woordenboek en geef het cijfer van fabriek 2 een eigen naam, met een verwijzing naar het groepscijfer, zodat haar bord blijft zoals het is. De groepsberekening zetten we één keer in het gedeelde model, zodat alle rapporten dezelfde gebruiken. Wie de groepsdefinitie wil wijzigen, doet een voorstel en krijgt een nieuwe versie met datum.',
+        rubric: [
+          'Zet een groepsdefinitie in het woordenboek en geeft de lokale variant een eigen naam',
+          'Laat het lokale cijfer bestaan en verwijst naar het groepscijfer',
+          'Noemt één berekening in het gedeelde model en een wijziging via een voorstel met nieuwe versie',
+        ],
+        pushback: {
+          lines: [
+            '“Nu hebben we twee cijfers voor hetzelfde. Dat is toch juist verwarrend?”',
+            '“Voor ons rapport verandert er niets, dus waarom moet ik meewerken aan een woordenboek?”',
+          ],
+          model: '“Het zijn twee verschillende cijfers, en daarom krijgen ze twee namen. Verwarrend is het als ze dezelfde naam dragen. Voor jouw rapport verandert er niets. Je hoeft alleen je variant in het woordenboek te laten zetten, zodat niemand het concerncijfer en dat van jou nog door elkaar haalt.”',
+          rubric: [
+            'Legt uit dat twee namen minder verwarrend zijn dan één naam met twee regels',
+            'Laat zien dat het eigen rapport blijft zoals het is',
+            'Vraagt alleen om opname van de variant in het woordenboek',
+          ],
+        },
+      },
+      sayIt: 'Leg een financieel directeur in 60 seconden uit waarom een KPI-woordenboek een eigenaar nodig heeft en wat je controleert voor een cijfer naar het bestuur gaat.',
+      terms: [
+        { term: 'KPI-woordenboek', def: 'Eén plek waar elk gedeeld cijfer met zijn definitie en versie staat opgeschreven; de KPI-kaart met geschiedenis.' },
+        { term: 'Eigenaar van de definitie', def: 'Degene die beheert wat een cijfer betekent, en zelf geen baat heeft bij een mooier cijfer.' },
+        { term: 'Lokale variant', def: 'Een eigen regel van een fabriek naast de groepsdefinitie, met een eigen naam en een eigen regel in het woordenboek.' },
+        { term: 'Wat het verbergt', def: 'Eén zin bij een cijfer voor het bestuur over wat dat cijfer niet laat zien, zoals uitschieters in een gemiddelde.' },
       ],
     },
   ],
