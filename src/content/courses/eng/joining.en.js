@@ -125,7 +125,7 @@ export default {
           q: 'What is the main job of the shielding gas?',
           options: [
             'Cooling the torch',
-            'Making the arc brighter',
+            'Adding filler metal to the weld pool',
             'Cleaning the part before welding',
             'Keeping air away from the weld pool',
           ],
@@ -1347,7 +1347,7 @@ export default {
           options: [
             'The resistance or the tip movement',
             'The sound the gun makes',
-            'The colour of the weld spot',
+            'The distance between two spots',
             'The temperature of the cooling water',
           ],
           answer: 'The resistance or the tip movement',
@@ -1846,10 +1846,10 @@ export default {
         {
           q: 'What is a WPS (welding procedure specification)?',
           options: [
-            'A ranking of the best welders on the shift',
+            'The certificate that allows a welder to weld',
             'The inspection report of a finished weld',
             'The instruction for how a weld must be made',
-            'The price list for welding work',
+            'The drawing with the weld symbols',
           ],
           answer: 'The instruction for how a weld must be made',
           why: 'A WPS tells the welder exactly how to make that weld.',
@@ -1969,7 +1969,7 @@ export default {
         {
           q: 'What is the difference between a WPQR and a WPS?',
           options: [
-            'They are the same document in two languages',
+            'The WPS is the test report; the WPQR is the instruction',
             'The WPQR proves the method; the WPS instructs the welder',
             'The WPS qualifies the welder; the WPQR qualifies the robot',
             'The WPQR is needed for robots, the WPS for people',
@@ -2163,7 +2163,7 @@ export default {
           why: 'An angle probe hits the weld side wall, where lack of fusion lies, and UT finds planar flaws in thick plate best.',
         },
         {
-          q: 'Who may perform and assess an ultrasonic test for release?',
+          q: 'A weld must be ultrasonically tested before release. Who may perform and assess the test?',
           options: [
             'An experienced welder from the shift',
             'An NDT operator with ISO 9712 level 2',
@@ -2471,7 +2471,7 @@ export default {
             'The length of the bolt in millimetres',
             'The strength: tensile and yield strength',
             'The tightening torque it needs, in Nm',
-            'The year and factory it was made in',
+            'The coating, for example whether the bolt is galvanised',
           ],
           answer: 'The strength: tensile and yield strength',
           why: '10 × 100 = 1,000 MPa tensile strength; 0.9 of that, 900 MPa, is the yield strength.',
@@ -4082,7 +4082,7 @@ export default {
           why: 'The number of rivets per product times the number of products turns a few cents into a large yearly amount. That is why you weigh the consumables per year in the choice.',
         },
         {
-          q: 'Which combination gives the highest corrosion risk in a wet environment?',
+          q: 'A structure combines aluminium and steel at a wet outdoor spot. Which combination gives the highest corrosion risk?',
           options: [
             'A steel rivet in a large aluminium sheet',
             'A small aluminium rivet in a large steel sheet',
@@ -4730,7 +4730,7 @@ export default {
           why: 'The efficiency is the part of the wire that ends up in the weld. If less ends up there, you must buy more wire for the same amount of weld metal.',
         },
         {
-          q: 'What is usually the biggest item in the cost per metre of weld?',
+          q: 'A welding shop looks for where its weld cost per metre comes from. What is usually the biggest item in the cost per metre of weld?',
           options: [
             'The wire per metre of weld',
             'The shielding gas per metre',
@@ -4937,7 +4937,7 @@ export default {
           why: 'The coordinator confirms the welders’ certificates at fixed intervals, so more welders means more signatures. Welding or training people is not part of that role.',
         },
         {
-          q: 'Which part of ISO 3834 has the strictest quality requirements?',
+          q: 'A fabricator picks a part of ISO 3834 for its quality system. Which part has the strictest quality requirements?',
           options: [
             'Part 4: elementary',
             'Part 3: standard',
@@ -4948,7 +4948,7 @@ export default {
           why: 'EXC3 and EXC4 need the comprehensive quality requirements of part 2.',
         },
         {
-          q: 'What is needed for the CE marking of a load-bearing steel structure?',
+          q: 'A steel fabricator supplies a load-bearing steel structure in the EU. What is needed for its CE marking?',
           options: [
             'Approval of the drawings by the customer',
             'A certified factory production control',

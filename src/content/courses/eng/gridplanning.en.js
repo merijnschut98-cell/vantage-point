@@ -1108,7 +1108,7 @@ export default {
           why: 'During planned work you often run without reserve. If something fails then, the consequences are smaller at low load.',
         },
         {
-          q: 'In an MV ring, what is the reserve after a cable fault?',
+          q: 'A cable in an MV ring fails because of digging damage. What is the reserve afterwards?',
           options: ['Switching over via the normally open point', 'A second cable that takes over without interruption', 'A battery that sits in an MV station', 'An emergency generator at the affected customers'],
           answer: 'Switching over via the normally open point',
           why: 'MV rings are operated open; customers lose supply and are then restored by closing the open point.',
@@ -1435,7 +1435,7 @@ export default {
         },
         {
           q: 'An investment plan shows that the grid operator cannot make all necessary investments in time. What does the ACM do?',
-          options: ['It reports the underinvestment to the minister', 'It raises the grid operator’s tariffs at once', 'It takes over the grid area from the grid operator for a while', 'Nothing: that is outside the review'],
+          options: ['It reports the underinvestment to the minister', 'It raises the grid operator’s tariffs at once', 'It takes over the grid area from the grid operator for a while', 'It fines the grid operator'],
           answer: 'It reports the underinvestment to the minister',
           why: 'Article 5.8 of the Energy Act; in April 2026 the ACM made such a report for six grid operators.',
         },
@@ -1764,7 +1764,7 @@ export default {
           why: 'When people are scarcer than money, MW per team-year shows what a project yields per unit of scarcity. The cost in euros then says less.',
         },
         {
-          q: 'What does the ACM’s prioritisation framework actually decide?',
+          q: 'Customers are queuing for grid capacity and the ACM has set up a framework. What does the ACM’s prioritisation framework actually decide?',
           options: ['Which projects in the investment plan are built first', 'The order of customers in the queue', 'The level of grid tariffs per customer group', 'Which grid operator gets a new area'],
           answer: 'The order of customers in the queue',
           why: 'It is about who gets free capacity first, not about the order of building.',
@@ -1936,13 +1936,13 @@ export default {
           why: 'Standardisation saves time in almost every step of the chain, and materials can move between jobs.',
         },
         {
-          q: 'What do contractors on a framework agreement most need from the grid operator?',
+          q: 'A grid operator works with contractors on a framework agreement. What do those contractors most need from the grid operator?',
           options: ['Higher hourly rates', 'Fewer inspections on site', 'A steady flow of build-ready packages', 'Their own authority to switch the grid'],
           answer: 'A steady flow of build-ready packages',
           why: 'Erratic or incomplete release leaves crews idle and leads to overtime and claims.',
         },
         {
-          q: 'Where does improvement work in grid construction usually pay off most?',
+          q: 'A grid operator wants to speed up grid construction with improvement work. Where does improvement work in grid construction usually pay off most?',
           options: ['Making field crews work faster', 'Buying more vans and tools for the crews', 'Longer working days in summer', 'Waiting and rework around the field work'],
           answer: 'Waiting and rework around the field work',
           why: 'Field work is a small part of the lead time; waiting and rework are the large part.',
@@ -2283,7 +2283,7 @@ export default {
         },
         {
           q: 'What is the biggest practical risk of flex contracts?',
-          options: ['The ACM forbids them for businesses', 'The customer doesn’t really curtail when needed', 'They raise the voltage at the end of the feeder', 'They require a new substation'],
+          options: ['They make a new grid connection mandatory for the customer', 'The customer doesn’t really curtail when needed', 'They raise the voltage at the end of the feeder', 'They require a new substation'],
           answer: 'The customer doesn’t really curtail when needed',
           why: 'Flex is only real if it is delivered and measured; otherwise the cable gets overloaded anyway.',
         },
@@ -2615,13 +2615,13 @@ export default {
           why: 'Flex costs a fixed payment to stand ready and a payment for actually shifting; the break-even year is the year in which those costs exceed the deferral.',
         },
         {
-          q: 'When does deferring a reinforcement with flex stop paying off?',
+          q: 'A grid operator postpones a cable reinforcement and buys flex instead. When does deferring with flex stop paying off?',
           options: ['When the customer with flex has to pay a higher tariff', 'When flex costs more per year than the deferral yields', 'After five years, according to the System Code rules', 'When the cable is more than 80% loaded at peak'],
           answer: 'When flex costs more per year than the deferral yields',
           why: 'From that break-even year, building is cheaper than continuing to shift.',
         },
         {
-          q: 'Why does flex on a growing bottleneck get more expensive every year?',
+          q: 'A grid operator buys flex for a bottleneck that keeps growing. Why does flex on a growing bottleneck get more expensive every year?',
           options: ['Each year there are more hours and MW above the limit', 'The ACM raises the regulated flex price a bit every single year', 'Batteries wear out and get more expensive to replace each year', 'Customers become less flexible and ask more money every year'],
           answer: 'Each year there are more hours and MW above the limit',
           why: 'The load duration curve moves up, so shifting is needed more often and in larger amounts.',

@@ -125,7 +125,7 @@ export default {
           q: 'Wat is de belangrijkste taak van het beschermgas?',
           options: [
             'De toorts koelen',
-            'De boog feller maken',
+            'Lasmetaal aan het smeltbad toevoegen',
             'Het werkstuk schoonmaken voor het lassen',
             'De lucht weghouden van het smeltbad',
           ],
@@ -695,7 +695,7 @@ export default {
       said: 'Wat engineers zeggen: “Het is S690, die WBZ wordt snel hard. Voorwarmen blijft, draad uit de droogkast, en niet testen voordat de wachttijd voorbij is.”',
       recall: [
         {
-          q: 'Wat zegt het koolstofequivalent (CEV) van een staal?',
+          q: 'Een staal heeft een hoog koolstofequivalent (CEV). Wat zegt dat je?',
           options: [
             'Hoeveel koolstof het staal in totaal bevat',
             'Hoe sterk het staal is bij kamertemperatuur',
@@ -1357,7 +1357,7 @@ export default {
           options: [
             'De weerstand of de kapbeweging',
             'Het geluid dat de tang maakt',
-            'De kleur van het laspunt',
+            'De afstand tussen twee laspunten',
             'De temperatuur van de elektrode',
           ],
           answer: 'De weerstand of de kapbeweging',
@@ -1856,10 +1856,10 @@ export default {
         {
           q: 'Wat is een LMB (lasmethodebeschrijving, in het Engels WPS)?',
           options: [
-            'Een ranglijst van de beste lassers van de ploeg',
+            'Het certificaat waarmee een lasser mag lassen',
             'Het keuringsrapport van een afgeronde las',
             'De instructie hoe een las gemaakt moet worden',
-            'De prijslijst voor laswerk',
+            'De tekening met de lasnaadsymbolen',
           ],
           answer: 'De instructie hoe een las gemaakt moet worden',
           why: 'Een LMB vertelt de lasser precies hoe hij die las maakt.',
@@ -1974,7 +1974,7 @@ export default {
         {
           q: 'Wat is het verschil tussen een LMK (WPQR) en een LMB (WPS)?',
           options: [
-            'Het is hetzelfde document in twee talen',
+            'De LMB is het testrapport, de LMK de lasinstructie',
             'De LMK bewijst de methode, de LMB is de lasinstructie',
             'De LMB kwalificeert de lasser, de LMK kwalificeert de robot',
             'De LMK is nodig voor robots, de LMB voor mensen',
@@ -2168,7 +2168,7 @@ export default {
           why: 'Een hoekkop raakt de lasflank, waar bindingsfouten liggen, en UT vindt platte fouten in dikke plaat het best.',
         },
         {
-          q: 'Wie mag een ultrasone meting uitvoeren en beoordelen voor de vrijgave?',
+          q: 'Een las moet voor de vrijgave ultrasoon worden gecontroleerd. Wie mag de meting uitvoeren en beoordelen?',
           options: [
             'Een ervaren lasser uit de ploeg',
             'Een NDO-operator met ISO 9712 niveau 2',
@@ -2476,7 +2476,7 @@ export default {
             'De lengte van de bout in millimeters',
             'De sterkte: treksterkte en vloeigrens',
             'Het aanhaalmoment dat nodig is, in Nm',
-            'Het jaar en de fabriek van productie',
+            'De coating, bijvoorbeeld of de bout verzinkt is',
           ],
           answer: 'De sterkte: treksterkte en vloeigrens',
           why: '10 × 100 = 1.000 MPa treksterkte; 0,9 daarvan, 900 MPa, is de vloeigrens.',
@@ -4087,7 +4087,7 @@ export default {
           why: 'Het aantal nagels per product maal het aantal producten maakt van een paar cent een groot jaarbedrag. Daarom weeg je de verbruiksdelen per jaar mee in de keuze.',
         },
         {
-          q: 'Welke combinatie geeft in een natte omgeving het grootste corrosierisico?',
+          q: 'Een constructie combineert aluminium en staal op een natte plek buiten. Welke combinatie geeft het grootste corrosierisico?',
           options: [
             'Een stalen nagel in een grote aluminium plaat',
             'Een kleine aluminium nagel in een grote stalen plaat',
@@ -4732,7 +4732,7 @@ export default {
           why: 'Het rendement is het deel van de draad dat in de las komt. Komt er minder in, dan moet je meer draad inkopen voor dezelfde hoeveelheid lasmetaal.',
         },
         {
-          q: 'Wat is meestal de grootste post in de kosten per meter las?',
+          q: 'Een lasbedrijf zoekt waar de laskosten per meter vandaan komen. Wat is meestal de grootste post in de kosten per meter las?',
           options: [
             'De draad per meter las',
             'Het beschermgas per meter',
@@ -4942,7 +4942,7 @@ export default {
           why: 'De coördinator bevestigt de certificaten van de lassers met vaste tussenpozen, dus meer lassers betekent meer handtekeningen. Zelf lassen of opleiden hoort niet bij die rol.',
         },
         {
-          q: 'Welk deel van ISO 3834 heeft de strengste kwaliteitseisen?',
+          q: 'Een constructiebedrijf kiest een deel van ISO 3834 voor zijn kwaliteitssysteem. Welk deel heeft de strengste kwaliteitseisen?',
           options: [
             'Deel 4: elementair',
             'Deel 3: standaard',
@@ -4953,7 +4953,7 @@ export default {
           why: 'EXC3 en EXC4 vragen de uitgebreide kwaliteitseisen van deel 2.',
         },
         {
-          q: 'Wat is nodig voor de CE-markering van een dragende staalconstructie?',
+          q: 'Een staalbouwer levert een dragende staalconstructie in de EU. Wat is nodig voor de CE-markering ervan?',
           options: [
             'Goedkeuring van de tekeningen door de klant',
             'Een gecertificeerde fabrieksproductiecontrole',

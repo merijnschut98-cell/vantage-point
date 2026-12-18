@@ -98,7 +98,7 @@ export default {
         },
         {
           q: 'What is the RI&E?',
-          options: ['The VCA certificate that contractors need at customer sites', 'The required risk assessment, with a plan of action', 'An insurance form filled in when the policy renews', 'The report the inspectorate writes after an accident'],
+          options: ['The VCA certificate that contractors need at customer sites', 'The required risk assessment, with a plan of action', 'The yearly inspection of machines by an accredited body', 'The report the inspectorate writes after an accident'],
           answer: 'The required risk assessment, with a plan of action',
           why: 'Under article 5 of the Arbowet, every employer with staff must have one, with a plan of who does what by when.',
         },
@@ -1044,7 +1044,7 @@ export default {
         },
         {
           q: 'Which test is typically required on the permit before someone enters a tank?',
-          options: ['A noise measurement', 'A gas measurement', 'A vibration measurement', 'An eye test'],
+          options: ['A wall thickness measurement', 'A gas measurement', 'A vibration measurement', 'A pressure test'],
           answer: 'A gas measurement',
           why: 'A confined space can hold too little oxygen, flammable gas or toxic gas, none of which you can reliably see or smell.',
         },

@@ -1108,7 +1108,7 @@ export default {
           why: 'Tijdens gepland werk draai je vaak zonder reserve. Valt er dan iets uit, dan zijn de gevolgen bij weinig belasting kleiner.',
         },
         {
-          q: 'Wat is in een MS-ring de reserve na een kabelstoring?',
+          q: 'Een kabel in een MS-ring valt uit door graafschade. Wat is daarna de reserve?',
           options: ['Omschakelen via het normaal openpunt in de ring', 'Een tweede kabel die zonder onderbreking overneemt', 'Een batterij die in een MS-station staat', 'Een noodaggregaat bij de getroffen klanten'],
           answer: 'Omschakelen via het normaal openpunt in de ring',
           why: 'MS-ringen worden open bedreven; klanten vallen uit en worden daarna hersteld door het open punt te sluiten.',
@@ -1435,7 +1435,7 @@ export default {
         },
         {
           q: 'Een investeringsplan laat zien dat de netbeheerder niet alle noodzakelijke investeringen op tijd kan doen. Wat doet de ACM?',
-          options: ['Ze meldt de onderinvestering aan de minister', 'Ze verhoogt direct de tarieven van de netbeheerder', 'Ze neemt het netgebied tijdelijk over van de netbeheerder', 'Niets: dat valt buiten de toetsing'],
+          options: ['Ze meldt de onderinvestering aan de minister', 'Ze verhoogt direct de tarieven van de netbeheerder', 'Ze neemt het netgebied tijdelijk over van de netbeheerder', 'Ze legt de netbeheerder een boete op'],
           answer: 'Ze meldt de onderinvestering aan de minister',
           why: 'Artikel 5.8 van de Energiewet; in april 2026 deed de ACM zo’n melding voor zes netbeheerders.',
         },
@@ -1764,7 +1764,7 @@ export default {
           why: 'Als mensen schaarser zijn dan geld, laat MW per teamjaar zien wat een project per eenheid schaarste oplevert. De kosten in euro’s zeggen dan minder.',
         },
         {
-          q: 'Wat bepaalt het prioriteringskader van de ACM eigenlijk?',
+          q: 'Klanten staan in de rij voor netcapaciteit en de ACM heeft een kader opgesteld. Wat bepaalt het prioriteringskader van de ACM eigenlijk?',
           options: ['Welke projecten in het investeringsplan eerst gebouwd worden', 'De volgorde van klanten in de wachtrij voor capaciteit', 'De hoogte van de nettarieven per klantgroep', 'Welke netbeheerder een nieuw gebied krijgt'],
           answer: 'De volgorde van klanten in de wachtrij voor capaciteit',
           why: 'Het gaat over wie als eerste vrije capaciteit krijgt, niet over de bouwvolgorde.',
@@ -1936,13 +1936,13 @@ export default {
           why: 'Standaardiseren scheelt tijd in bijna elke stap van de keten, en materiaal kan tussen klussen schuiven.',
         },
         {
-          q: 'Wat hebben aannemers op een raamcontract het meest nodig van de netbeheerder?',
+          q: 'Een netbeheerder werkt met aannemers op een raamcontract. Wat hebben die aannemers het meest nodig van de netbeheerder?',
           options: ['Hogere tarieven per uur', 'Minder inspecties op het werk', 'Een gelijkmatige stroom bouwklare pakketten', 'Eigen bevoegdheid om te schakelen in het net'],
           answer: 'Een gelijkmatige stroom bouwklare pakketten',
           why: 'Grillig of onvolledig vrijgeven laat ploegen stilstaan en leidt tot overwerk en claims.',
         },
         {
-          q: 'Waar levert verbeterwerk in de netbouw meestal het meest op?',
+          q: 'Een netbeheerder wil de netbouw versnellen met verbeterwerk. Waar levert verbeterwerk in de netbouw meestal het meest op?',
           options: ['Ploegen in het veld sneller laten werken', 'Meer bussen en gereedschap kopen voor de ploegen', 'Langere werkdagen in de zomer', 'Wachten en herstelwerk rond het veldwerk'],
           answer: 'Wachten en herstelwerk rond het veldwerk',
           why: 'Veldwerk is een klein deel van de doorlooptijd; het wachten en het herstelwerk zijn het grote deel.',
@@ -2283,7 +2283,7 @@ export default {
         },
         {
           q: 'Wat is het grootste praktische risico van flexcontracten?',
-          options: ['Ze zijn voor bedrijven verboden door de ACM', 'De klant regelt niet echt terug als het moet', 'Ze verhogen de spanning aan het eind van de streng', 'Ze vragen om een nieuw onderstation'],
+          options: ['Ze maken een nieuwe netaansluiting voor de klant verplicht', 'De klant regelt niet echt terug als het moet', 'Ze verhogen de spanning aan het eind van de streng', 'Ze vragen om een nieuw onderstation'],
           answer: 'De klant regelt niet echt terug als het moet',
           why: 'Flex is alleen echt als het geleverd en gemeten wordt; anders raakt de kabel alsnog overbelast.',
         },
@@ -2615,13 +2615,13 @@ export default {
           why: 'Flex kost een vaste vergoeding om klaar te staan en een vergoeding voor het echt schuiven; het omslagjaar is het jaar waarin die kosten het uitstel overtreffen.',
         },
         {
-          q: 'Wanneer stopt het uitstellen van een verzwaring met flex met lonen?',
+          q: 'Een netbeheerder stelt een kabelverzwaring uit en koopt in plaats daarvan flex in. Wanneer stopt het uitstellen met flex met lonen?',
           options: ['Als de klant met flex een hoger tarief betaalt', 'Als de flex per jaar meer kost dan het uitstel', 'Na vijf jaar, volgens de Systeemcode', 'Als de kabel meer dan 80% belast is'],
           answer: 'Als de flex per jaar meer kost dan het uitstel',
           why: 'Vanaf dat omslagjaar is bouwen goedkoper dan blijven schuiven.',
         },
         {
-          q: 'Waarom wordt flex op een groeiend knelpunt elk jaar duurder?',
+          q: 'Een netbeheerder koopt flex in voor een knelpunt dat blijft groeien. Waarom wordt flex op een groeiend knelpunt elk jaar duurder?',
           options: ['Elk jaar zijn er meer uren en MW boven de grens', 'De ACM verhoogt de gereguleerde flexprijs elk jaar een beetje', 'Batterijen slijten en worden elk jaar duurder om te vervangen', 'Klanten worden elk jaar minder flexibel en vragen meer geld'],
           answer: 'Elk jaar zijn er meer uren en MW boven de grens',
           why: 'De belastingduurkromme schuift omhoog, dus er moet vaker en meer geschoven worden.',

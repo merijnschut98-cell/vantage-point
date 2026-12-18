@@ -358,7 +358,7 @@ export default {
           options: [
             'Overstappen op hogesterktestaal met dezelfde afmetingen',
             'Het profiel hoger maken of verstijvingen toevoegen',
-            'Het verven tegen corrosieschade aan het frame',
+            'Het frame op een lagere temperatuur bedrijven',
             'De framebouten een stuk harder aandraaien dan eerst',
           ],
           answer: 'Het profiel hoger maken of verstijvingen toevoegen',
@@ -797,7 +797,7 @@ export default {
           options: [
             'Hoeveel elementen had het mesh in totaal?',
             'Welk softwarepakket en welke versie is gebruikt?',
-            'Is de plot in kleur of in grijstinten gemaakt?',
+            'Hoe lang heeft de berekening gerekend?',
             'Welke lasten en opleggingen, vergeleken met wat?',
           ],
           answer: 'Welke lasten en opleggingen, vergeleken met wat?',
@@ -1544,7 +1544,7 @@ export default {
           q: 'Op het eind van een stalen staaf staat een geverfde code als “H 4417852”. Wat is dat?',
           options: [
             'Het ordernummer van de klant, voor de expeditie',
-            'Het gewicht van de staaf in gram, voor het voorraadbeheersysteem',
+            'Het tekeningnummer van het onderdeel dat eruit gemaakt wordt',
             'Het chargenummer, dat de staaf aan zijn certificaat koppelt',
             'De prijscode van de staalhandel',
           ],
@@ -1652,7 +1652,7 @@ export default {
           why: 'Een 3.1 geeft specifieke uitslagen van de partij; een 2.2 niet-specifieke uitslagen, een 2.1 helemaal geen.',
         },
         {
-          q: 'Welke verwisseling kan een handheld XRF-analyser niet betrouwbaar vinden?',
+          q: 'Bij de ingangscontrole zoek je verwisseld staal met een handheld XRF-analyser. Welke verwisseling kan hij niet betrouwbaar vinden?',
           options: [
             '304 geleverd in plaats van 316, allebei rvs',
             'Messing geleverd in plaats van brons',
@@ -2542,9 +2542,9 @@ export default {
           why: 'De kerf van de lasteen en de restspanningen bepalen het; normen geven dezelfde detailcategorie voor alle constructiestaalsoorten.',
         },
         {
-          q: 'Welke behandeling verhoogt de vermoeiingssterkte van een bestaande lasteen?',
+          q: 'Een gelaste staalconstructie gaat bij de lasteen scheuren door vermoeiing. Welke behandeling verhoogt de vermoeiingssterkte van een bestaande lasteen?',
           options: [
-            'De las verven met een dikke laag',
+            'De las met een staalborstel schoonmaken en ontvetten',
             'Er een extra laslaag bovenop leggen',
             'De teen gladslijpen, of HFMI-hameren',
             'De las roodgloeiend maken en in water afkoelen',
@@ -2954,7 +2954,7 @@ export default {
       recall: [
         {
           q: 'Welke hardheidsschaal gebruik je meestal voor gehard staal?',
-          options: ['Brinell (HB)', 'Rockwell C (HRC)', 'Shore A (voor rubber)', 'Mohs (voor mineralen)'],
+          options: ['Brinell (HB)', 'Rockwell C (HRC)', 'Charpy (kerfslagenergie)', 'Mohs (voor mineralen)'],
           answer: 'Rockwell C (HRC)',
           why: 'HRC is de standaardschaal voor gehard staal; HB voor zachter staal en gietwerk.',
         },
@@ -3188,7 +3188,7 @@ export default {
           why: 'Het getal in de naam geldt voor de dunste producten. Bij 16 tot 40 mm dikte geeft de norm een minimum van 345 MPa. Dat gebruik je voor de beugel.',
         },
         {
-          q: 'Wat betekent “+QT” achter een staalnaam?',
+          q: 'Op het certificaat van een as staat 42CrMo4+QT. Wat betekent “+QT” achter de staalnaam?',
           options: [
             'Veredeld: gehard en ontlaten',
             'Kwaliteit getest door een derde partij',
@@ -3199,7 +3199,7 @@ export default {
           why: 'QT (quenched and tempered) is de leveringstoestand veredeld: gehard en daarna ontlaten voor taaiheid.',
         },
         {
-          q: 'Wat vertelt de naam X2CrNiMo17-12-2 je?',
+          q: 'Een tekening van een pomp schrijft X2CrNiMo17-12-2 voor. Wat vertelt die staalnaam je?',
           options: [
             'Een laaggelegeerd staal met 2% koolstof, 17% nikkel en wat chroom',
             'Een gereedschapsstaal om mee te snijden, gehard tot 17 HRC',

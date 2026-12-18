@@ -98,7 +98,7 @@ export default {
         },
         {
           q: 'Wat is de RI&E?',
-          options: ['Het VCA-certificaat dat aannemers nodig hebben bij klanten', 'De verplichte risicobeoordeling, met een plan van aanpak', 'Een formulier van de verzekeraar bij de verlenging', 'Het rapport dat de inspectie na een ongeval schrijft'],
+          options: ['Het VCA-certificaat dat aannemers nodig hebben bij klanten', 'De verplichte risicobeoordeling, met een plan van aanpak', 'De jaarlijkse keuring van machines door een erkende instantie', 'Het rapport dat de inspectie na een ongeval schrijft'],
           answer: 'De verplichte risicobeoordeling, met een plan van aanpak',
           why: 'Volgens artikel 5 van de Arbowet moet elke werkgever met personeel er een hebben, met een plan van wie wat wanneer doet.',
         },
@@ -1051,7 +1051,7 @@ export default {
         },
         {
           q: 'Welke meting staat meestal op de vergunning voordat iemand een tank in gaat?',
-          options: ['Een geluidsmeting', 'Een gasmeting', 'Een trillingsmeting', 'Een oogtest'],
+          options: ['Een wanddiktemeting', 'Een gasmeting', 'Een trillingsmeting', 'Een drukproef'],
           answer: 'Een gasmeting',
           why: 'In een besloten ruimte kan te weinig zuurstof zijn, of brandbaar of giftig gas, en dat zie of ruik je niet betrouwbaar.',
         },
