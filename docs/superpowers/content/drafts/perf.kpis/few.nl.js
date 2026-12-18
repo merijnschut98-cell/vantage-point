@@ -19,7 +19,7 @@ export default {
           title: 'Drie toetsen per cijfer',
           teach: [
             'Op het Basis-niveau leerde je dat een cijfer waar niemand iets mee doet een rapportagecijfer is. Nu ga je kiezen. Een persteam van een onderdelenfabrikant heeft een lange lijst en jij haalt er de paar uit die sturen. Gebruik drie toetsen per cijfer. Eén: kan dit team het deze week bewegen? Twee: verandert er een beslissing als het stijgt of daalt? Drie: staat er een naam bij van iemand die ervoor antwoordt?',
-            'Slaagt een cijfer voor alle drie, dan is het een stuurcijfer voor dit team. Zakt het op de eerste toets, dan stuurt iemand anders erop en gaat het naar het rapport. Zakt het op de tweede, dan mist niemand het en kan het weg. Heeft het geen eigenaar, zoek er dan eerst een. De tweede toets past bij het idee van Hubbard (2014) dat een meting alleen waarde heeft als ze een beslissing kan veranderen.',
+            'Slaagt een cijfer voor alle drie, dan is het een stuurcijfer voor dit team. Zakt het op de eerste toets, dan stuurt iemand anders erop en gaat het naar het rapport. Zakt het op de tweede, dan mist niemand het en kan het weg. Heeft het geen eigenaar, zoek er dan eerst een. De tweede toets past bij het idee van Hubbard (2014): een meting doet ertoe omdat ze een beslissing kan veranderen.',
           ],
           why: [
             'Elke toets dekt een ander gat. Wat het team niet kan bewegen maakt machteloos, wat geen beslissing verandert is ruis, en wat geen eigenaar heeft blijft liggen.',
@@ -70,8 +70,8 @@ export default {
           id: 'no',
           title: 'Wie zegt nee, en waarom',
           teach: [
-            'Stel je wilt een cijfer schrappen en de ploegleider zegt: “Dat hoort erbij.” Ga niet in discussie over de toetsen. Vraag: “Wat doe je anders als dit cijfer stijgt of daalt?” Meestal komt een van drie antwoorden. Het wordt van buiten gevraagd, dan gaat het naar het rapport. Het is voor de zekerheid, dan kan het van het bord met een weg terug. Of er komt geen antwoord, en dan is het eigenlijk al een rapportagecijfer.',
-            'Stel bij twijfel een proef voor: zes weken van het bord, nog wel in het rapport, en daarna kijken of iemand het mist. Zo is het besluit niet onomkeerbaar. Dit gaat over het bord van één team en één ploegleider. Hoe je een heel bord van een directeur opruimt, met eigenaars die zichtbaarheid verliezen, leer je op het Expert-niveau.',
+            'Stel je wilt een cijfer schrappen en de ploegleider zegt: “Dat hoort erbij.” Ga niet in discussie over de toetsen. Vraag: “Wat doe je anders als dit cijfer stijgt of daalt?” Meestal komt een van drie antwoorden. Het wordt van buiten gevraagd, dan gaat het naar het rapport. Het is voor de zekerheid, dan kan het van het bord met een weg terug. Of er komt geen antwoord: dan stuurt het niet, en gaat het naar het rapport als iemand anders het leest, of anders weg.',
+            'Bij twijfel werkt een proef vaak goed, al is het niet de enige weg: bijvoorbeeld zes weken van het bord, nog wel in het rapport, en daarna kijken of iemand het mist. Zo is het besluit niet onomkeerbaar. Dit gaat over het bord van één team en één ploegleider. Hoe je een heel bord van een directeur opruimt, met eigenaars die zichtbaarheid verliezen, leer je op het Expert-niveau.',
           ],
           why: [
             'Een vraag naar wat iemand anders gaat doen haalt het gesprek weg van smaak en brengt het bij gedrag. Het antwoord laat zien of een cijfer stuurt, wordt gevraagd of niets doet.',
@@ -153,9 +153,9 @@ export default {
             'Vraag wie het leest en wat die er anders door doet',
             'Besluit: naar het rapport of weg',
             'Vertel het de eigenaar voordat het bord verandert',
-            'Noteer wat vertrekt, wanneer en waarom',
+            'Haal het van het bord en zet het op de lijst van wat vertrok',
           ],
-          why: 'Eerst weet je wie het gebruikt, daarna kies je de bestemming, dan hoort de eigenaar het van jou en tot slot leg je het vast zodat het terug te vinden is.',
+          why: 'Eerst weet je wie het gebruikt, daarna kies je de bestemming, dan hoort de eigenaar het van jou en pas daarna verandert het bord, met een notitie zodat het terug te vinden is.',
         },
       ],
       situation: {
@@ -181,10 +181,10 @@ export default {
       title: 'Een set die zichzelf bewaakt',
       pre: [
         {
-          q: 'Een persteam duwt op stuks per uur, met uitval in procenten als bewaker. De operators tellen de uitval zelf. Wat gebeurt er waarschijnlijk?',
-          options: ['De uitval wordt nauwkeuriger omdat de operators hem het best kennen', 'De directie let meer op uitval en minder op stuks per uur dan eerst', 'Het team duwt minder hard omdat de uitval nu zichtbaar is voor de directie', 'Slechte stuks tellen minder vaak als uitval, zodat de bewaker mooi oogt'],
-          answer: 'Slechte stuks tellen minder vaak als uitval, zodat de bewaker mooi oogt',
-          why: 'Wie op het duwcijfer wordt beoordeeld, heeft belang bij een mooie bewaker. Daarom moet iemand anders de bewaker meten.',
+          q: 'Een fabrieksdirecteur wil dat zijn tien teams dezelfde set van vijf cijfers krijgen. Wat is het grootste risico van die keuze?',
+          options: ['De teams zijn onderling moeilijker te vergelijken', 'De sets groeien snel weer uit tot een lang bord', 'Teams gaan een cijfer met dezelfde naam anders tellen', 'Teams sturen op cijfers die ze niet kunnen bewegen'],
+          answer: 'Teams sturen op cijfers die ze niet kunnen bewegen',
+          why: 'Een standaardset past niet bij elk team, dus een deel van de cijfers ligt buiten wat het team bewegen kan. Vergelijken wordt juist makkelijker, en uitgroeien en eigen telwijzen zijn de risico’s van lokale sets.',
         },
       ],
       parts: [
@@ -193,7 +193,7 @@ export default {
           title: 'Elk duwcijfer een bewaker',
           teach: [
             'Een cijfer waar een team op wordt gestuurd noem je een duwcijfer: het trekt het werk één kant op. Stel bij elk duwcijfer de vraag: hoe verbeter ik dit cijfer zonder het werk te verbeteren? Bij stuks per uur is dat sneller werken met meer uitval. Het cijfer dat dat laat zien is de bewaker. Vaste paren zijn output met kwaliteit, snelheid met veiligheid en kosten met service. Je kiest de bewaker dus bij het duwcijfer, niet andersom.',
-            'Een bewaker werkt alleen als iemand anders hem meet dan wie op het duwcijfer wordt beoordeeld: laat de volgende stap of de kwaliteitsdienst de uitval tellen. Spreek ook vooraf af wat rood bij de bewaker betekent: een groen duwcijfer met een rode bewaker telt niet als groen. In een project heet dit een balanceermaat (Projecten, Meten). Op een teambord blijft hij staan en heeft hij een eigenaar.',
+            'Een bewaker is betrouwbaarder als iemand anders hem meet dan wie op het duwcijfer wordt beoordeeld: laat de volgende stap of de kwaliteitsdienst de uitval tellen. Spreek ook vooraf af wat rood bij de bewaker betekent: een groen duwcijfer met een rode bewaker telt niet als groen. In een project heet dit een tegenmaat (Projecten, Meten). Op een teambord blijft hij staan en heeft hij een eigenaar.',
           ],
           why: [
             'Een duwcijfer kan op twee manieren groen worden: door beter werk of door iets weg te duwen. De bewaker laat zien welke van de twee het is.',
@@ -209,7 +209,7 @@ export default {
           id: 'levels',
           title: 'Een set per niveau',
           teach: [
-            'Een directeur, een regiomanager en een team hebben elk een eigen set. De directeur van een netbeheerder let op klantminuten verloren. De regiomanager let op het aandeel storingen dat binnen de afgesproken hersteltijd is opgelost. Het team let op wat het deze week kan bewegen. Elke set bevat dus andere cijfers, geen dezelfde cijfers in kleiner formaat.',
+            'Een directeur, een regiomanager en een team hebben elk een eigen set. De directeur van een netbeheerder let op verloren klantminuten. De regiomanager let op het aandeel storingen dat binnen de afgesproken hersteltijd is opgelost. Het team let op wat het deze week kan bewegen. Elke set bevat dus andere cijfers, geen dezelfde cijfers in kleiner formaat.',
             'De sets sluiten toch op elkaar aan. Elk teamcijfer verklaart een deel van het cijfer erboven. De storingsploeg let op de tijd tot de eerste monteur ter plaatse, met herhaalstoringen binnen dertig dagen als bewaker. De planning let op afspraken uitgevoerd op de geplande dag en de onderhoudsploeg op preventief onderhoud op tijd. Zo loopt er een lijn van team naar directeur. Hoe doelen langs die lijn doorlopen staat in Doelen en targets.',
           ],
           why: [
@@ -223,7 +223,7 @@ export default {
           pictures: [
             {
               id: 'perf.kpis.basket.levels',
-              alt: 'Boom met bovenaan klantminuten verloren en eronder drie teams, elk met hun eigen cijfers: storingsploeg, planning en onderhoudsploeg.',
+              alt: 'Boom met bovenaan verloren klantminuten en eronder drie teams, elk met hun eigen cijfers: storingsploeg, planning en onderhoudsploeg.',
             },
           ],
           ask: ['r2', 'c1'],
@@ -255,7 +255,7 @@ export default {
           id: 'test',
           title: 'Hoe je een set toetst',
           teach: [
-            'Neely, Gregory en Platts (1995) bekijken prestatiemeting op drie niveaus: de losse maat, de set als geheel en de omgeving. Een lijst goede losse cijfers is dus nog geen goede set. Toets de set zelf. Eén: kan het team alles groen krijgen terwijl het doel erboven niet beweegt? Dan mist er een cijfer. Twee: kan een duwcijfer verbeteren zonder dat een bewaker het merkt? Dan mist er een bewaker.',
+            'Neely, Gregory en Platts (1995) bekijken een meetsysteem op drie niveaus: de losse maat, de set als geheel en hoe die set past bij de omgeving waarin hij werkt. Een lijst goede losse cijfers is dus nog geen goede set. Toets de set zelf. Eén: kan het team alles groen krijgen terwijl het doel erboven niet beweegt? Dan mist er een cijfer. Twee: kan een duwcijfer verbeteren zonder dat een bewaker het merkt? Dan mist er een bewaker.',
             'Drie: wordt een beslissing slechter als je een cijfer weghaalt? Zo niet, dan kan het weg. Doe deze toetsen na een kwartaal opnieuw, want teams leren een set te bespelen. Hoe dat bespelen werkt staat in Gedrag en prikkels. Een toets die je één keer doet, houdt niet lang stand.',
           ],
           why: [
@@ -285,7 +285,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'De regionale directeur stuurt op klantminuten verloren. Het storingsteam wil als enige cijfer ook klantminuten verloren, zodat iedereen dezelfde taal spreekt. Welk antwoord is het beste?',
+          q: 'De regionale directeur stuurt op verloren klantminuten. Het storingsteam wil als enige cijfer ook verloren klantminuten, zodat iedereen dezelfde taal spreekt. Welk antwoord is het beste?',
           options: ['Hetzelfde cijfer nemen, zodat team en directeur dezelfde taal spreken', 'Een teamcijfer kiezen dat klantminuten verklaart, met een bewaker', 'Het team een vrij cijfer laten kiezen dat het zelf prettig vindt', 'Klantminuten per ploeg uitsplitsen en de ploegleiders erop beoordelen'],
           answer: 'Een teamcijfer kiezen dat klantminuten verklaart, met een bewaker',
           close: 'Hetzelfde cijfer nemen, zodat team en directeur dezelfde taal spreken',
@@ -321,7 +321,7 @@ export default {
           kind: 'match',
           q: 'Koppel elk niveau aan een cijfer dat erbij past.',
           pairs: [
-            ['Directeur van de netbeheerder', 'Klantminuten verloren per jaar'],
+            ['Directeur van de netbeheerder', 'Verloren klantminuten per jaar'],
             ['Regiomanager', 'Aandeel storingen binnen de afgesproken hersteltijd'],
             ['Storingsploeg', 'Tijd tot de eerste monteur ter plaatse'],
           ],
@@ -348,7 +348,7 @@ export default {
       situation: {
         scene: 'Je bent adviseur bij een onderdelenfabrikant. De persen en de lakstraat hebben elk een eigen bord. De fabrieksdirecteur wil dat beide borden dezelfde zes cijfers tonen, zodat hij ze kan vergelijken. De ploegleiders zeggen dat drie van de zes niet door hen worden bewogen.',
         ask: 'Wat stel je voor?',
-        model: 'Ik stel een kern van twee cijfers voor die beide teams kunnen bewegen en die de directeur kan optellen, zoals leverbetrouwbaarheid per orderregel en eerste-keer-goed. Daarnaast krijgt elk team twee of drie eigen cijfers, elk met een bewaker die iemand buiten het team meet. De drie cijfers die de teams niet bewegen gaan naar het rapport. Na een kwartaal toetsen we of de set nog klopt.',
+        model: 'Ik stel een kern van twee cijfers voor die beide teams kunnen bewegen en die de directeur kan optellen, zoals eerste-keer-goed en naleving van het productieprogramma. Daarnaast krijgt elk team twee of drie eigen cijfers, elk met een bewaker die iemand buiten het team meet. De drie cijfers die de teams niet bewegen gaan naar het rapport. Na een kwartaal toetsen we of de set nog klopt.',
         rubric: [
           'Kiest een kleine gemeenschappelijke kern voor de vergelijking',
           'Geeft elk duwcijfer een onafhankelijk gemeten bewaker',
@@ -369,8 +369,8 @@ export default {
       pre: [
         {
           q: 'Een nieuwe manager wil een bord van 46 cijfers terugbrengen tot negen. Waar loopt ze waarschijnlijk het meest tegenaan?',
-          options: ['Mensen voelen dat hun werk minder zichtbaar wordt', 'De cijfers zijn technisch lastig uit het systeem te verwijderen', 'De directie let niet op het bord', 'Er is geen software om cijfers te verbergen'],
-          answer: 'Mensen voelen dat hun werk minder zichtbaar wordt',
+          options: ['Mensen voelen dat hun eigen werk minder zichtbaar wordt', 'De cijfers zijn lastig uit het systeem te halen', 'Ze heeft te weinig data om de goede negen te kiezen', 'De directie wil een nieuw dashboard en geen kortere lijst'],
+          answer: 'Mensen voelen dat hun eigen werk minder zichtbaar wordt',
           why: 'Een cijfer is ook een stukje status voor zijn eigenaar. Weerstand gaat daarom vaak over zichtbaarheid en erkenning, niet over techniek.',
         },
       ],
@@ -430,8 +430,8 @@ export default {
           id: 'prune',
           title: 'Schrappen zonder ruzie',
           teach: [
-            'Een werkbare volgorde. Sorteer elk cijfer met de vraag en de drie toetsen. Praat apart met elke eigenaar. Leg het voorstel voor aan degene die over het bord beslist. Zet verplaatste cijfers een kwartaal in het rapport, een gangbare afspraak in de praktijk en geen wet. Schrap daarna wat niemand heeft opgevraagd. Leg vast wat is vertrokken en waarom, zodat terugkomen kan met een reden.',
-            'Zo verlies je niemand onderweg. Het kwartaal is een test: vraagt niemand er in die tijd naar, dan was het een rapportagecijfer zonder lezer. Wat een toezichthouder eist blijft in het rapport, hoe klein het bord ook wordt. Zorg dat die cijfers de definitie en de bron houden die erbij horen.',
+            'Een werkbare volgorde. Sorteer elk cijfer met de vraag en de drie toetsen. Praat apart met elke eigenaar. Leg het voorstel voor aan degene die over het bord beslist. Zet verplaatste cijfers een tijd in het rapport, bijvoorbeeld een kwartaal: één verstandige aanpak, geen regel. Schrap daarna wat niemand heeft opgevraagd. Leg vast wat is vertrokken en waarom, zodat terugkomen kan met een reden.',
+            'Zo verlies je niemand onderweg. Die periode is een test: vraagt niemand er in die tijd naar, dan was het een rapportagecijfer zonder lezer. Wat een toezichthouder eist blijft in het rapport, hoe klein het bord ook wordt. Zorg dat die cijfers de definitie en de bron houden die erbij horen.',
           ],
           why: [
             'Elke stap haalt een reden voor verzet weg: de vraag geeft een onderbouwing, het gesprek voorkomt de overval en het kwartaal verkleint het risico. Samen maken ze het voorstel moeilijk te weigeren.',
@@ -471,7 +471,7 @@ export default {
       recall: [
         {
           q: 'De nieuwe regiomanager vraagt in het eerste overleg wie het bord van 46 cijfers als geheel beheert en niemand reageert. Wat zegt dat, en wat betekent het voor haar plan?',
-          options: ['De cijfers zijn slecht gekozen, dus ze begint met een nieuwe set van nul', 'Niemand beheert het geheel, dus ze spreekt eerst een beheerder af', 'Het bord wordt niet gebruikt, dus ze kan het meeste direct schrappen', 'De eigenaars zijn onzeker, dus ze legt de lijst eerst aan de directeur voor'],
+          options: ['De cijfers zijn slecht gekozen, dus ze begint een nieuwe set', 'Niemand beheert het geheel, dus ze spreekt eerst een beheerder af', 'Het bord wordt niet gebruikt, dus ze kan het meeste direct schrappen', 'De eigenaars zijn onzeker, dus ze gaat eerst naar de directeur'],
           answer: 'Niemand beheert het geheel, dus ze spreekt eerst een beheerder af',
           why: 'Een bord groeit doordat niemand over het geheel gaat. Zonder beheerder en grens komt het na een schoonmaak terug. Direct schrappen of een nieuwe set slaat de eigenaars over en roept verzet op.',
         },
@@ -491,9 +491,9 @@ export default {
         },
         {
           q: 'Je wilt vijftien informatiecijfers van het bord halen zonder dat iemand iets kwijtraakt. Welke afspraak helpt daar het meest bij?',
-          options: ['Ze meteen niet meer meten, zodat het bord echt leeg is en blijft', 'Ze een kwartaal in het rapport zetten en kijken wie ze gebruikt', 'Ze laten staan tot de volgende bestuurswissel en dan opnieuw kijken', 'Ze naar een tweede bord verplaatsen waar de eigenaars ze bijhouden'],
-          answer: 'Ze een kwartaal in het rapport zetten en kijken wie ze gebruikt',
-          why: 'In het rapport verliest niemand iets en het kwartaal laat zien of iemand ze gebruikt. Meteen stoppen of verstoppen op een tweede bord roept verzet of een nieuw vuilnisbord op.',
+          options: ['Ze meteen niet meer meten, zodat het bord echt leeg is en blijft', 'Ze een vaste periode in het rapport zetten en kijken wie ernaar vraagt', 'Ze laten staan tot de volgende bestuurswissel en dan opnieuw kijken', 'Ze naar een tweede bord verplaatsen waar de eigenaars ze bijhouden'],
+          answer: 'Ze een vaste periode in het rapport zetten en kijken wie ernaar vraagt',
+          why: 'In het rapport verliest niemand iets en de periode, bijvoorbeeld een kwartaal, laat zien of iemand ze gebruikt. Meteen stoppen of verstoppen op een tweede bord roept verzet of een nieuw vuilnisbord op.',
         },
         {
           kind: 'best',
@@ -559,7 +559,7 @@ export default {
       sayIt: 'Leg een afdelingschef in 60 seconden uit waarom je eerst apart met elke eigenaar praat voordat je cijfers van een bord haalt.',
       terms: [
         { term: 'Schrapvraag', def: 'De vraag “toen dit cijfer de vorige keer rood werd, wat deed iemand toen?”' },
-        { term: 'Kwartaalproef', def: 'Een verplaatst cijfer staat een kwartaal in het rapport; vraagt niemand ernaar, dan stopt het meten.' },
+        { term: 'Kwartaalproef', def: 'Een verplaatst cijfer staat een tijd in het rapport, bijvoorbeeld een kwartaal; vraagt niemand ernaar, dan stopt het meten.' },
         { term: 'Bordbeheerder', def: 'Eén persoon die over het bord als geheel gaat en de grens op het aantal cijfers bewaakt.' },
       ],
     },

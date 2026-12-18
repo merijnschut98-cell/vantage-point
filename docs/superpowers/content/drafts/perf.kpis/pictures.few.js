@@ -7,7 +7,7 @@ export default {
   'perf.kpis.basket.levels': {
     kind: 'tree',
     root: {
-      label: L('customer minutes lost', 'klantminuten verloren'),
+      label: L('customer minutes lost', 'verloren klantminuten'),
       children: [
         { label: L('outage crew', 'storingsploeg'), children: [
           { label: L('time to the first technician on site', 'tijd tot de eerste monteur ter plaatse') },

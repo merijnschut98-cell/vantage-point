@@ -19,7 +19,7 @@ export default {
           title: 'Three tests for each number',
           teach: [
             'At Basis level you learned that a number nobody acts on is a reporting number. Now you choose. A press team at a parts manufacturer has a long list and you pick the few that steer. Use three tests per number. One: can this team move it this week? Two: does a decision change when it rises or falls? Three: does someone with a name answer for it?',
-            'If a number passes all three, it is a steering number for this team. If it fails the first test, someone else steers on it and it goes to the report. If it fails the second, nobody would miss it and it can go. If it has no owner, find one first. The second test fits Hubbard’s (2014) idea that a measurement is only worth having if it can change a decision.',
+            'If a number passes all three, it is a steering number for this team. If it fails the first test, someone else steers on it and it goes to the report. If it fails the second, nobody would miss it and it can go. If it has no owner, find one first. The second test fits Hubbard’s (2014) idea: a measurement matters because it can change a decision.',
           ],
           why: [
             'Each test covers a different gap. What the team cannot move leaves it helpless, what changes no decision is noise, and what has no owner gets left lying.',
@@ -70,8 +70,8 @@ export default {
           id: 'no',
           title: 'Who says no, and why',
           teach: [
-            'Say you propose dropping a number and the shift lead says: “It belongs there.” Do not argue about the tests. Ask: “What do you do differently when this number rises or falls?” Usually one of three answers comes. Someone outside asks for it, so it goes to the report. It is there to be safe, so it can leave the board with a way back. Or there is no answer, and then it is already a reporting number.',
-            'When in doubt, propose a trial: six weeks off the board, still in the report, and then see whether anyone misses it. That way the decision is not final. This is about one team’s board and one shift lead. How to clean up a director’s whole board, where owners lose visibility, you learn at Expert level.',
+            'Say you propose dropping a number and the shift lead says: “It belongs there.” Do not argue about the tests. Ask: “What do you do differently when this number rises or falls?” Usually one of three answers comes. Someone outside asks for it, so it goes to the report. It is there to be safe, so it can leave the board with a way back. Or there is no answer: then it does not steer, and it goes to the report if someone else reads it, or else it goes.',
+            'When in doubt, a trial often works well, though it is not the only way: for example six weeks off the board, still in the report, and then see whether anyone misses it. That way the decision is not final. This is about one team’s board and one shift lead. How to clean up a director’s whole board, where owners lose visibility, you learn at Expert level.',
           ],
           why: [
             'A question about what someone else will do moves the talk from taste to behaviour. The answer shows whether a number steers, is asked for or does nothing.',
@@ -100,7 +100,7 @@ export default {
         },
         {
           q: 'The number “energy use per month” sits on the press board. Facilities already reports it to management and the team cannot move it. What do you do with it?',
-          options: ['Move it from the board to the report, where management reads it', 'Remove it from the board and the report, because nobody steers on it', 'Leave it on the board and name facilities as owner of the number', 'Leave it on the board, with a target and an owner next to it'],
+          options: ['Move it from the board to the report, where management reads it', 'Remove it from the board and the report, because the team does not miss it', 'Leave it on the board and name facilities as owner of the number', 'Leave it on the board, with a target and an owner next to it'],
           answer: 'Move it from the board to the report, where management reads it',
           why: 'Someone else needs this number, so it goes to the report and not away. A target or another owner does not change the fact that the team cannot move it.',
         },
@@ -153,9 +153,9 @@ export default {
             'Ask who reads it and what they do differently because of it',
             'Decide: to the report or gone',
             'Tell the owner before the board changes',
-            'Note what leaves, when and why',
+            'Take it off the board and add it to the list of what left',
           ],
-          why: 'First you know who uses it, then you choose where it goes, then the owner hears it from you and finally you record it so it can be found again.',
+          why: 'First you know who uses it, then you choose where it goes, then the owner hears it from you and only then does the board change, with a note so it can be found again.',
         },
       ],
       situation: {
@@ -181,10 +181,10 @@ export default {
       title: 'A set that guards itself',
       pre: [
         {
-          q: 'A press team pushes on parts per hour, with scrap in percent as the guard. The operators count the scrap themselves. What is likely to happen?',
-          options: ['Scrap becomes more accurate because the operators know it best', 'Management watches scrap more closely and parts per hour less', 'The team pushes less hard because scrap is now visible to management', 'Bad parts are counted as scrap less often, so the guard looks good'],
-          answer: 'Bad parts are counted as scrap less often, so the guard looks good',
-          why: 'Whoever is judged on the push number has an interest in a good-looking guard. So someone else must measure the guard.',
+          q: 'A plant director wants their ten teams to get the same set of five numbers. What is the biggest risk of that choice?',
+          options: ['The teams become harder to compare side by side', 'The sets soon grow back into a long board', 'Teams start to count a number with the same name differently', 'Teams steer on numbers they cannot move'],
+          answer: 'Teams steer on numbers they cannot move',
+          why: 'A standard set does not fit every team, so some of the numbers lie outside what the team can move. Comparing actually gets easier, and growing back and own counting rules are the risks of local sets.',
         },
       ],
       parts: [
@@ -193,7 +193,7 @@ export default {
           title: 'Every push number a guard',
           teach: [
             'A number a team is steered on is a push number: it pulls the work one way. For each push number ask: how can I improve this number without improving the work? With parts per hour that is working faster with more scrap. The number that shows it is the guard. Standard pairs are output with quality, speed with safety and cost with service. So you choose the guard for the push number, not the other way round.',
-            'A guard only works if someone other than the person judged on the push number measures it: let the next step or the quality department count the scrap. Also agree beforehand what red means for the guard: a green push number with a red guard does not count as green. In a project this is called a balancing measure (Projects, Measure). On a team board it stays and has an owner.',
+            'A guard is more reliable if someone other than the person judged on the push number measures it: let the next step or the quality department count the scrap. Also agree beforehand what red means for the guard: a green push number with a red guard does not count as green. In a project this is called a balancing measure (Projects, Measure). On a team board it stays and has an owner.',
           ],
           why: [
             'A push number can turn green in two ways: by better work or by pushing something aside. The guard shows which of the two it is.',
@@ -255,7 +255,7 @@ export default {
           id: 'test',
           title: 'How to test a set',
           teach: [
-            'Neely, Gregory and Platts (1995) look at performance measurement on three levels: the single measure, the set as a whole and the environment. A list of good single numbers is therefore not yet a good set. Test the set itself. One: can the team turn everything green while the goal above does not move? Then a number is missing. Two: can a push number improve without a guard noticing? Then a guard is missing.',
+            'Neely, Gregory and Platts (1995) look at a measurement system on three levels: the single measure, the set as a whole and how that set fits the environment it works in. A list of good single numbers is therefore not yet a good set. Test the set itself. One: can the team turn everything green while the goal above does not move? Then a number is missing. Two: can a push number improve without a guard noticing? Then a guard is missing.',
             'Three: does a decision get worse if you remove a number? If not, it can go. Repeat these tests after a quarter, because teams learn to play a set. How that works is in Behaviour and incentives. A test you do only once does not last long.',
           ],
           why: [
@@ -273,8 +273,8 @@ export default {
       recall: [
         {
           q: 'The planning team of a grid operator steers on “jobs done per week” and the team lead wants to push that number even harder. Which number do you choose as the guard?',
-          options: ['The number of jobs scheduled for next week', 'The average travel time of the technicians per job', 'The number of repeat visits because the work was not finished', 'The number of technicians employed'],
-          answer: 'The number of repeat visits because the work was not finished',
+          options: ['The number of jobs scheduled for next week', 'The average travel time of the technicians per job', 'The number of repeat visits for unfinished work', 'The number of technicians employed'],
+          answer: 'The number of repeat visits for unfinished work',
           why: 'Doing more jobs can come at the cost of finished work, and repeat visits show that. Travel time and headcount say nothing about it.',
         },
         {
@@ -348,7 +348,7 @@ export default {
       situation: {
         scene: 'You are an adviser at a parts manufacturer. The presses and the paint line each have their own board. The plant director wants both boards to show the same six numbers so they can compare them. The shift leads say that three of the six are not moved by them.',
         ask: 'What do you propose?',
-        model: 'I propose a core of two numbers that both teams can move and the director can add up, such as delivery reliability per order line and first-time-right. On top of that each team gets two or three of its own numbers, each with a guard that someone outside the team measures. The three numbers the teams do not move go to the report. After a quarter we test whether the set still holds.',
+        model: 'I propose a core of two numbers that both teams can move and the director can add up, such as first-time-right and adherence to the production schedule. On top of that each team gets two or three of its own numbers, each with a guard that someone outside the team measures. The three numbers the teams do not move go to the report. After a quarter we test whether the set still holds.',
         rubric: [
           'Chooses a small common core for comparison',
           'Gives each push number an independently measured guard',
@@ -369,8 +369,8 @@ export default {
       pre: [
         {
           q: 'A new manager wants to cut a board of 46 numbers to nine. Where is she most likely to meet resistance?',
-          options: ['People feel their work becomes less visible', 'The numbers are technically hard to remove from the system', 'Management does not look at the board', 'There is no software to hide numbers'],
-          answer: 'People feel their work becomes less visible',
+          options: ['People feel their own work becomes less visible', 'The numbers are hard to remove from the system', 'She has too little data to choose the right nine', 'Management wants a new dashboard, not a shorter list'],
+          answer: 'People feel their own work becomes less visible',
           why: 'A number is also a bit of status for its owner. Resistance is therefore often about visibility and recognition, not about technology.',
         },
       ],
@@ -430,8 +430,8 @@ export default {
           id: 'prune',
           title: 'Pruning without a fight',
           teach: [
-            'A workable order. Sort each number with the question and the three tests. Talk to each owner separately. Put the proposal to whoever decides about the board. Move relocated numbers to the report for a quarter, a common arrangement in practice and not a law. Then drop what nobody asked for. Record what left and why, so a number can come back with a reason.',
-            'That way you lose nobody on the way. The quarter is a test: if nobody asks for it in that time, it was a reporting number without a reader. What a regulator demands stays in the report, however small the board becomes. Make sure those numbers keep the definition and source that belong to them.',
+            'A workable order. Sort each number with the question and the three tests. Talk to each owner separately. Put the proposal to whoever decides about the board. Move relocated numbers to the report for a while, for example a quarter: one sensible approach, not a rule. Then drop what nobody asked for. Record what left and why, so a number can come back with a reason.',
+            'That way you lose nobody on the way. That period is a test: if nobody asks for it in that time, it was a reporting number without a reader. What a regulator demands stays in the report, however small the board becomes. Make sure those numbers keep the definition and source that belong to them.',
           ],
           why: [
             'Each step removes a reason for resistance: the question gives grounds, the conversation prevents the ambush and the quarter reduces the risk. Together they make the proposal hard to refuse.',
@@ -471,8 +471,8 @@ export default {
       recall: [
         {
           q: 'In the first meeting the new regional manager asks who manages the board of 46 numbers as a whole and nobody responds. What does that say, and what does it mean for her plan?',
-          options: ['The numbers were badly chosen, so she starts a new set from scratch', 'Nobody manages the whole, so she first agrees a manager', 'The board is not used, so she can drop most of it at once', 'The owners are unsure, so she first puts the list to the director'],
-          answer: 'Nobody manages the whole, so she first agrees a manager',
+          options: ['The numbers were badly chosen, so she starts a new set', 'Nobody manages the whole, so she first agrees who will', 'The board is not used, so she can drop most of it at once', 'The owners are unsure, so she goes to the director first'],
+          answer: 'Nobody manages the whole, so she first agrees who will',
           why: 'A board grows because nobody is in charge of the whole. Without a manager and a limit it comes back after a cleanup. Dropping at once or starting a new set skips the owners and invites resistance.',
         },
         {
@@ -491,9 +491,9 @@ export default {
         },
         {
           q: 'You want to take fifteen information numbers off the board without anyone losing anything. Which agreement helps most?',
-          options: ['Stop measuring them at once so the board is really empty and stays empty', 'Keep them in the report for a quarter and then see who uses them', 'Leave them until the next change of management and then look again', 'Move them to a second board that the owners keep up themselves'],
-          answer: 'Keep them in the report for a quarter and then see who uses them',
-          why: 'In the report nobody loses anything and the quarter shows whether anyone uses them. Stopping at once or hiding them on a second board invites resistance or a new dumping ground.',
+          options: ['Stop measuring them at once so the board is really empty and stays empty', 'Keep them in the report for a set period and see who asks for them', 'Leave them until the next change of management and then look again', 'Move them to a second board that the owners keep up themselves'],
+          answer: 'Keep them in the report for a set period and see who asks for them',
+          why: 'In the report nobody loses anything and the period, for example a quarter, shows whether anyone uses them. Stopping at once or hiding them on a second board invites resistance or a new dumping ground.',
         },
         {
           kind: 'best',
@@ -559,7 +559,7 @@ export default {
       sayIt: 'Explain to a department head in 60 seconds why you talk to each owner separately before you take numbers off a board.',
       terms: [
         { term: 'Pruning question', def: 'The question “when this number went red last time, what did someone do?”' },
-        { term: 'Quarter trial', def: 'A relocated number stays in the report for a quarter; if nobody asks for it, the measuring stops.' },
+        { term: 'Quarter trial', def: 'A relocated number stays in the report for a while, for example a quarter; if nobody asks for it, the measuring stops.' },
         { term: 'Board manager', def: 'One person in charge of the board as a whole, who guards the limit on the number of numbers.' },
       ],
     },
