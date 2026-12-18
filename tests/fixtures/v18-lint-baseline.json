@@ -47,12 +47,12 @@
     "duplicate": 0
   },
   "eng.lines": {
-    "absolute": 44,
-    "offtopic": 63,
-    "length": 58,
-    "echo": 7,
-    "shortstem": 29,
-    "definition": 14
+    "absolute": 2,
+    "offtopic": 33,
+    "length": 2,
+    "echo": 4,
+    "shortstem": 11,
+    "definition": 6
   },
   "eng.cost": {},
   "eng.itbasics": {},

@@ -659,7 +659,7 @@ await step('a full lesson: guess, read, example, quiz with one miss, review, pas
   if (!st.courses.eng.lessons['eng.flow.takt'].passed) throw new Error('lesson not passed');
   if (st.courseReviews['nl|eng.flow.takt#r0'].box !== 1 || st.courseReviews['nl|eng.flow.takt#r1'].box !== 2) throw new Error('queue boxes wrong');
   if (lesson.recall.length !== Object.keys(st.courseReviews).length) throw new Error('not every question scheduled');
-  await page.locator('.lesson-done ~ .btn', { hasText: 'Terug naar de cursus' }).click();
+  await page.locator('.lesson-done .btn', { hasText: 'Terug naar de cursus' }).click();
   await page.locator('.course-today .today-what', { hasText: /Lijnbalancering|De bottleneck/ }).waitFor();
   await page.locator('.subject-tab', { hasText: 'Spreken' }).click();
   await page.locator('.btn-hero').waitFor();
@@ -1564,10 +1564,13 @@ await step('journey path and the theme setting', async () => {
   });
   await page.reload();
   await page.getByRole('button', { name: /Voortgang/ }).click();
-  await page.locator('.journey-card .ms.next').waitFor();
-  if ((await page.locator('.journey-card .ms.reached').count()) !== 3) throw new Error('expected 3 reached milestones');
-  await page.locator('.journey-card').scrollIntoViewIfNeeded();
-  await shot('26-journey');
+  await page.locator('.badges-card').waitFor();
+  if ((await page.locator('.badges-card .badges-mini').count()) !== 3) throw new Error('expected 3 badges on the card (the last three)');
+  await page.locator('.badges-card').click();
+  await page.locator('.badge-btn.earned').first().waitFor();
+  if ((await page.locator('.badge-btn.earned').count()) < 3) throw new Error('expected at least 3 earned badges on the shelf (time badges can add more)');
+  await shot('26-badges');
+  await page.getByRole('button', { name: /Sluiten/ }).click();
   await page.getByRole('button', { name: /Instellingen/ }).click();
   await page.getByRole('button', { name: 'Licht', exact: true }).click();
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'light');
@@ -2653,7 +2656,7 @@ await step('use it this week: plan at lesson end, check back two days later', as
   await onePrimary(p, 'lesson done with the plan field');
   await p.locator('.plan-card .plan-input').fill('Als de planner maandag de takt noemt, dan vraag ik hoe die berekend is.');
   await shotP('90-plan-field');
-  await p.locator('.lesson-done ~ .btn', { hasText: 'Terug naar de cursus' }).click();
+  await p.locator('.lesson-done .btn', { hasText: 'Terug naar de cursus' }).click();
   await p.locator('.course-home').waitFor();
   let st = await p.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')));
   if (!st.courses.eng.plans[0] || !st.courses.eng.plans[0].text.startsWith('Als de planner')) throw new Error('plan not saved');
@@ -3010,7 +3013,7 @@ await step('polish: quiz back shows the earlier answer; Raden and Lezen buttons 
   await p.locator('.quiz-review .btn-primary').click();
   await p.locator('.lesson-done').waitFor();
   // The plan field directly under the done card; a quiet "Bewaard" after typing.
-  if (!(await p.locator('.lesson-done + .plan-card').count())) throw new Error('plan field is not right under the done card');
+  if (!(await p.locator('.lesson-done .more .plan-card').count())) throw new Error('plan field is not behind More on the view');
   await p.locator('.plan-card .plan-input').fill('Als de planner de takt noemt, vraag ik hoe die berekend is.');
   await p.locator('.plan-card .plan-saved[aria-live="polite"]', { hasText: 'Bewaard' }).waitFor({ timeout: 3000 });
   const draft = await p.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).ui.planDraft);
@@ -3249,7 +3252,7 @@ await step('module return: a lesson opened from the module screen ends on the mo
   await playLesson(p, 'eng', 'machining', 'eng.machining.tools');
   await onePrimary(p, 'lesson done (module origin)');
   // The next-level button keeps the origin: play the Expert lesson it opens.
-  await p.locator('.lesson-done ~ .next-level').click();
+  await p.locator('.lesson-done .btn-primary').click();
   await p.locator('.lesson-place', { hasText: 'Draaien · Expert' }).waitFor();
   await playLesson(p, 'eng', 'machining', 'eng.machining.quality');
   // The done card's primary opens the situation; it still carries the origin, so its primary returns to the module screen.
@@ -3532,13 +3535,12 @@ await step('Andon: greets on the home screens, presents the intro on a module sc
     const g = p.locator(`${main} .guide-greeting`);
     if (await g.count() !== 1) throw new Error(`${where}: ${await g.count()} greetings`);
     const r = await g.locator('.guide').evaluate((e) => { const b = e.getBoundingClientRect(); return { h: b.height, w: b.width }; });
-    if (Math.abs(r.h - 80) > 1) throw new Error(`${where}: Andon ${r.h}px, expected 80`);
-    if (!/^Andon\b/.test(await g.locator('.guide-name').evaluate((e) => e.firstChild && e.firstChild.textContent))) throw new Error(`${where}: no name under the tower`);
+    if (Math.abs(r.h - 72) > 1) throw new Error(`${where}: Ken ${r.h}px, expected 72`);
+    if (await g.locator('.guide-name').count()) throw new Error(`${where}: a name label under the picture`);
     if (await g.locator('.guide-say').count() !== 1) throw new Error(`${where}: not exactly one line`);
     if (!(await g.locator('.guide-say').innerText()).trim()) throw new Error(`${where}: empty line`);
     if (await g.locator('button, a, [role="button"]').count()) throw new Error(`${where}: Andon is interactive`);
-    // one status light always burns: the bottom one (on track) or the middle one (reviews due)
-    if (await g.locator('.g-seg.g-low.on, .g-seg.g-mid.warn').count() !== 1) throw new Error(`${where}: not exactly one status light`);
+    if (await g.locator('img.guide').count() !== 1 || await g.locator('.bubble').count() !== 1) throw new Error(`${where}: not one wolf with one bubble`);
     // he is the first thing under the header: above the first card
     const above = await p.evaluate(({ main }) => {
       const m = document.querySelector(main);
@@ -3561,7 +3563,7 @@ await step('Andon: greets on the home screens, presents the intro on a module sc
   };
   await greeting('Engineering home', '.course-eng');
   // A fresh device: he introduces himself once; the next home has its day line.
-  if ((await p.locator('.course-eng .guide-greeting .guide-say').innerText()).trim() !== 'Ik ben Andon. Ik wijs je de weg.') throw new Error('no introduction on a fresh device');
+  if ((await p.locator('.course-eng .guide-greeting .guide-say').innerText()).trim() !== (await p.evaluate(() => window.__app.t('kenIntro')))) throw new Error('no introduction on a fresh device');
   await onePrimary(p, 'Engineering home with Andon');
   await both('andon-eng');
   // Speaking home: above the first band; the one filled button stays.
@@ -3623,7 +3625,6 @@ await step('Andon: greets on the home screens, presents the intro on a module sc
   const gh = await gi.locator('.guide').evaluate((e) => e.getBoundingClientRect().height);
   if (Math.abs(gh - 72) > 1) throw new Error(`Andon at the intro is ${gh}px, expected 72`);
   if ((await gi.locator('.guide-say').innerText()).trim() !== 'Eerst het grote plaatje, dan de details.') throw new Error('intro line');
-  if (await gi.locator('.g-top.on').count()) throw new Error('top light on before the intro was seen');
   if (await gi.locator('.module-intro-title').count() !== 1) throw new Error('the heading is not beside Andon');
   const sideBySide = await gi.evaluate((e) => {
     const a = e.querySelector('.guide').getBoundingClientRect();
@@ -3641,7 +3642,7 @@ await step('Andon: greets on the home screens, presents the intro on a module sc
   if (await sideways()) throw new Error('module screen scrolls sideways with Andon');
   // The video ends: his top light comes on in place, the line goes, nothing moves, the video is not re-rendered.
   await ms.locator('video.film-video').evaluate((v) => v.dispatchEvent(new Event('ended')));
-  await ms.locator('.guide-intro .g-top.on').waitFor({ timeout: 4000 });
+  await gi.locator('.guide-say').waitFor({ state: 'detached', timeout: 4000 });
   if (await gi.locator('.guide-say').count()) throw new Error('the line stays after the intro was seen');
   if (!(await ms.locator('video.film-video').getAttribute('data-keep'))) throw new Error('the video was re-rendered');
   const after = await ms.evaluate((el) => ({ topics: el.querySelector('.topics').getBoundingClientRect().top, intro: el.querySelector('.module-intro').getBoundingClientRect().height }));
@@ -3649,10 +3650,10 @@ await step('Andon: greets on the home screens, presents the intro on a module sc
   await both('andon-module-seen');
   // A reload: seen from the start, lit, no line.
   await p.reload();
-  await p.locator('.module-screen .guide-intro .g-top.on').waitFor({ timeout: 8000 }).catch(async () => {
+  await p.locator('.module-screen .guide-intro').waitFor({ timeout: 8000 }).catch(async () => {
     // a reload may land on the course home; open the module again
     await clickModuleRow(p, 'Verspanen');
-    await p.locator('.module-screen .guide-intro .g-top.on').waitFor({ timeout: 8000 });
+    await p.locator('.module-screen .guide-intro').waitFor({ timeout: 8000 });
   });
   if (await p.locator('.module-screen .guide-intro .guide-say').count()) throw new Error('a seen intro shows a line');
 
@@ -4117,8 +4118,8 @@ await step('flair: start ring and title, path map with the bronze seal, an old c
     if ('number' in q) { await p.locator('.quiz-card .quiz-num').fill(String(i === 0 ? q.number + 1000 : q.number).replace('.', ',')); await p.locator('.quiz-card .btn-primary').click(); }
     else await optExact(p, '.quiz-card', i === 0 ? q.options.find((o) => o !== q.answer) : q.answer).click();
   }
-  await p.locator('.quiz-review .guide .g-mid.warn').waitFor();
-  if (await p.locator('.quiz-review .guide-say').count() !== 1) throw new Error('Andon says one line on a miss');
+  await p.locator('.quiz-review img.guide').waitFor();
+  if (await p.locator('.quiz-review .bubble').count() !== 1) throw new Error('Ken says one line on a miss');
   await shotP('flair-05-andon-review-390');
   await dark(true);
   await shotP('flair-05-andon-review-390-dark');
@@ -4197,8 +4198,8 @@ await step('practice tests: module screen rows, one pass without hints, score an
   if (!(await p.locator('.test-done .result-count .sr', { hasText: '%' }).count())) throw new Error('the score has no text after the heading');
   if (!(await p.locator('.test-done > .result-goal:last-child').count())) throw new Error('the goal line is not under the topic bars');
   if (passed) {
-    if (!(await p.locator('.test-done .guide .g-top.on').count())) throw new Error('guide not lit on a pass');
-  } else if (!(await p.locator('.test-done .guide .g-mid.warn').count()) || (await p.locator('.test-done .guide .g-top.on').count())) throw new Error('Andon does not show the miss');
+    if (!(await p.locator('.test-done img.guide[src$="back.webp"]').count())) throw new Error('Ken does not look out on a pass');
+  } else if (!(await p.locator('.test-done img.guide[src$="sit.webp"]').count())) throw new Error('Ken does not show the miss');
   if ((await p.locator('.test-done .result-goal .goal-ring').count()) !== 1 || (await p.locator('.test-done .goal-ring').count()) !== 1) throw new Error('the goal is not one quiet line with the small ring');
   if (await p.locator('.test-done .result-goal .goal-ring').getAttribute('aria-label') !== 'Dagdoel: 30 van 30 XP') throw new Error('ring not at the new value');
   await shotP('flair-04-celebration-390');
@@ -4207,8 +4208,8 @@ await step('practice tests: module screen rows, one pass without hints, score an
   await p.emulateMedia({ colorScheme: 'light' });
   // Reduced motion: the end state is there at once.
   await p.emulateMedia({ reducedMotion: 'reduce' });
-  const opacity = await p.locator('.test-done .guide .g-seg.on, .test-done .guide .g-seg.warn').first().evaluate((e) => getComputedStyle(e).opacity);
-  if (opacity !== '1') throw new Error(`reduced motion: segment opacity ${opacity}`);
+  const opacity = await p.locator('.test-done img.guide').first().evaluate((e) => getComputedStyle(e).opacity);
+  if (opacity !== '1') throw new Error(`reduced motion: Ken opacity ${opacity}`);
   await p.screenshot({ path: `${out}/flair-04-celebration-390-reduced.png`, fullPage: true });
   await p.emulateMedia({ reducedMotion: 'no-preference' });
   const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')));

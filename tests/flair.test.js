@@ -281,3 +281,79 @@ test('after a sync merge awardFlair runs quietly: marks stored, no celebration',
   const same = afterSync(merged, NOW + 1, MODS);
   assert.equal(same, merged);
 });
+
+// ---- Look Task 8: Ken's name medal ----
+import { hasKenMedal } from '../src/core/flair.js';
+import { meta as tinyMeta } from './fixtures/bank/tiny.js';
+import { BANKS as BANKS_KEN } from '../src/content/courses/index.js';
+
+BANKS_KEN.push('tiny.mod');
+const KM = { ...tinyMeta, questions: Object.fromEntries(tinyMeta.lessons.map((id) => [id, 4])), title: { nl: 'Tiny', en: 'Tiny' }, blurb: { nl: '', en: '' } };
+const kenState = (best, extra = {}) => ({
+  ...defaultState(),
+  ...extra,
+  courses: { ...defaultState().courses, tiny: {
+    lessons: Object.fromEntries(tinyMeta.topics.map((t) => [t.levels[0], { passed: 1 }])), sessions: [],
+    tests: best == null ? {} : { 'tiny.mod/level/1': { best, last: best, attempts: 1, lastDay: '2026-12-01', byTopic: {}, items: [] } },
+  } },
+});
+
+test('no level test passed: no ken medal', () => {
+  const r = awardFlair(kenState(null), 5, [KM]);
+  assert.equal(r.ken, false);
+  assert.equal(hasKenMedal(r.state), false);
+  assert.equal(hasKenMedal(awardFlair(kenState(70), 5, [KM]).state), false);
+});
+
+test('one level test passed: awardFlair adds the ken medal once', () => {
+  const first = awardFlair(kenState(85), 5, [KM]);
+  assert.equal(first.ken, true);
+  assert.deepEqual(first.state.kenMedal, { ts: 5 });
+  assert.equal(first.state.ui.kenPending, true, 'pending until a celebration or the start screen tells it');
+  const second = awardFlair(first.state, 9, [KM]);
+  assert.equal(second.ken, false);
+  assert.deepEqual(second.state.kenMedal, { ts: 5 });
+});
+
+test('ken is the big moment of a celebration, once', () => {
+  const c = celebrationOf({ ken: true, medals: [{ moduleId: 'x', tier: 'bronze' }], xp: 10 });
+  assert.equal(c.big.kind, 'ken');
+  assert.equal(c.quiet.filter((x) => x.kind === 'ken').length, 0);
+  assert.equal(celebrationOf({ ken: false, xp: 10 }).big.kind, 'lesson');
+  assert.equal(celebrationOf({ ken: true, titles: [{ subject: 'eng', rank: 1 }] }).big.kind, 'ken', 'ken comes before a title, so the meaning is never a quiet line');
+});
+
+test('backfillFlair gives an old state with a passed level test the medal, even after the flair backfill ran', () => {
+  const old = kenState(90, { ui: { flairBackfilled: true } });
+  const r = backfillFlair(old, 7, [KM]);
+  assert.deepEqual(r.state.kenMedal, { ts: 7 });
+  assert.equal(r.state.ui.kenPending, true);
+  assert.equal(backfillFlair(r.state, 8, [KM]).state, r.state, 'a second call changes nothing');
+  assert.equal(hasKenMedal(backfillFlair(kenState(40, { ui: { flairBackfilled: true } }), 7, [KM]).state), false);
+});
+
+test('afterSync never unlocks early wolf, night howl or comeback (Review Focus 1)', () => {
+  const at5 = new Date(2026, 11, 14, 5, 0).getTime();
+  const s = { ...defaultState(), days: { '2026-11-01': 2, '2026-12-14': 1 } };
+  const after = afterSync(s, at5, MODS);
+  assert.ok(!after.badges || (!after.badges.earlyWolf && !after.badges.nightHowl && !after.badges.comeback));
+  const fin = awardFlair(s, at5, MODS, { finished: true });
+  assert.deepEqual(fin.badges.sort(), ['comeback', 'earlyWolf']);
+  assert.equal(fin.state.badges.earlyWolf, at5);
+});
+
+test('celebrationOf: a badge is a quiet line, never the big moment', () => {
+  const c = celebrationOf({ badges: ['earlyWolf'], xp: 5 });
+  assert.equal(c.big.kind, 'lesson');
+  assert.deepEqual(c.quiet, [{ kind: 'badge', id: 'earlyWolf' }]);
+  const m = celebrationOf({ badges: ['summit'], medals: [{ subject: 'eng', moduleId: 'eng.m1', tier: 'gold' }], goalReached: true, xp: 5 });
+  assert.equal(m.big.kind, 'medal');
+  assert.deepEqual(m.quiet.map((x) => x.kind), ['badge', 'goal', 'lesson']);
+  assert.equal(celebrationOf({ badges: ['summit'], xp: 0 }).big, null);
+});
+
+test('backfillFlair gives rule badges every start, outside the once-only guard', () => {
+  const s = { ...defaultState(), streak: { count: 9, lastDay: '2026-12-14' }, ui: { flairBackfilled: true } };
+  const r = backfillFlair(s, NOW, MODS);
+  assert.equal(r.state.badges.packRunner, NOW);
+});

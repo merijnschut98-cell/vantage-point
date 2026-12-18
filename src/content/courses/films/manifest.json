@@ -1,5 +1,5 @@
 {
-  "base": "https://ysybqtdzcutmyabfwijl.supabase.co/storage/v1/object/public/films",
+  "base": "https://pub-11fcc989fdb04e8cb2f67d14e92da596.r2.dev",
   "pattern": "{base}/{id}/{lang}.mp4",
   "films": {
     "eng.mechanics.fatigue": {

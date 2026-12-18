@@ -623,3 +623,33 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-13 | Review eng.spc micro lessons | sonnet | 73 | 17 min | 318k | DONE: 80 nl simplers made natural, 5 picture repeats, 2 physics fixes, 6 generic he, ~16 question fixes, 2 calcs made one-step |
 | 2026-12-13 | eng.reliability micro lessons (16 lessons) | sonnet | ? + 119 | ? + 44 min | ? + 318k | DONE: 16 lessons split, 4 calcs kept, 3 pinned retyped, outage figures updated to 2024 |
 | 2026-12-13 | Review eng.reliability micro lessons | sonnet | 106 | 30 min | 141k | DONE: ~30 simplers, 5 pronouns, ~25 questions, 6 arithmetic mc made concept, Abernethy/pooling softened |
+| 2026-12-13 | eng.cost micro lessons (16 lessons) | sonnet | 159 | 57 min | 349k | DONE: 16 lessons split, 4 calcs kept, 8 pinned retyped, 6 claims softened |
+| 2026-12-13 | Review eng.cost micro lessons | sonnet | 82 | 21 min | 131k | DONE: 80 nl simplers natural, ~15 pictures, 6 arithmetic to concept, 3 order fixes, 15 key lengths, RJ 220 dropped |
+| 2026-12-13 | eng.itbasics micro lessons (16 lessons) | sonnet | 98 | 38 min | 317k | DONE: 16 lessons split, 4 calcs kept, 5 retyped to mc, Windows ESU claim open |
+| 2026-12-13 | Review eng.itbasics micro lessons | sonnet | 57 | 15 min | 305k | DONE: 3 calcs to concept, 3 leaks, 5 key lengths, 2 pronouns, 16 simpler rewrites, Windows ESU confirmed |
+| 2026-12-13 | eng.lines micro lessons (24 lessons) | sonnet | 188 | 71 min | 211k | DONE: 24 lessons split, 4 calcs (pinned), lint baseline lowered, ISO/TS 15066 claim softened |
+| 2026-12-13 | Review eng.lines micro lessons | sonnet | 94 | 40 min | 181k | DONE: 101 nl simplers natural, ~15 question moves, 7 arithmetic to concept, keys rebalanced, ~30 key lengths, 2 bank near-copies, 5 rules of thumb softened |
+| 2026-12-13 | eng.ot micro lessons (16 lessons) | sonnet | 116 | 54 min | 365k | DONE: 16 lessons split, 4 calcs kept, 8 to concept, Windows/NIS2/S7 claims softened |
+| 2026-12-14 | Look Task 2: tokens, Figtree, thin line | sonnet | 35 | 31 min | 136k | DONE: light tokens, Figtree, no uppercase labels, 2 px bars |
+| 2026-12-14 | Look Task 3: Ken the wolf with a bubble | sonnet | 57 | 12 min | 200k | DONE: painted wolf, bubble, kenIntro, no learner-facing Andon |
+| 2026-12-14 | Look Task 4: lesson part line | sonnet | 21 | 8 min | 115k | DONE: 2 px line, petrol dot, "2 of 5" (key partLine; partOf was taken) |
+| 2026-12-14 | Look Task 8: look back and Ken's medal | sonnet | 40 | 7 min | 174k | DONE: look-back card per level test, ken medal with backfill |
+| 2026-12-14 | Review look wave 1 (tasks 1-4, 8) | opus | 29 | 4 min | 169k | DONE: Ken medal backfill never ran for old learners (fixed), ken before titles, one wolf on module screen; medal list not built yet |
+| 2026-12-14 | Look Task 5: the view at lesson end | sonnet | 34 | 9 min | 163k | DONE: mountain with route dots, wolf in corner, one button, rest behind More |
+| 2026-12-14 | Look Task 6: home, where you stand | sonnet | 35 | 9 min | 158k | DONE: standing panel with four levels, Continue card with Ken |
+| 2026-12-14 | Look Task 7: e2e/look.mjs, Ken in medal list, tracked labels | sonnet | 43 | 11 min | 167k | DONE: 20 screens ok at 390/320 light/dark |
+| 2026-12-14 | Final review look branch (tasks 1-8) | opus | 28 | 4 min | 153k | DONE: no must-fix; walked line now counts parts done, unused bubble option dropped |
+| 2026-12-14 | Builder check, badges design | opus | 15 | 3 min | 126k | 7 questions, all settled as Claude's calls |
+| 2026-12-14 | Badges Task 1: catalogue, rules, strings | sonnet | 15 | 4 min | 143k | DONE: 16 tests added, merged |
+| 2026-12-14 | Badges Task 2: sync | sonnet | 7 | 4 min | 95k | DONE: 3 tests, merged |
+| 2026-12-14 | Badges Task 3: unlock events | sonnet | 20 | 4 min | 129k | DONE: hooks + toast, merged |
+| 2026-12-14 | Badges Task 4: shelf UI | sonnet | 26 | 7 min | 158k | DONE: 14 tests, merged |
+| 2026-12-14 | Review badges Tasks 1-2 | opus | 15 | 1 min | 114k | 1 must-fix (intro counted twice) + 4 should-fix, all fixed |
+| 2026-12-14 | Review badges Task 3 | sonnet | 5 | 0.5 min | 99k | no must-fix; rule badges on speaking screens fixed |
+| 2026-12-14 | Final review badges | opus | 26 | 3 min | 153k | 2 must-fix (parts silent, look back rule) + 2 should-fix, all fixed |
+| 2026-12-16 | Builder check, lesson reel design | opus | — | — | — | 7 questions + 4 gaps, all settled as Claude's calls |
+| 2026-12-16 | Lesson reel Task 2, inline quiz mode | sonnet | — | — | — | done, 6 tests, merged |
+| 2026-12-16 | Lesson reel Task 1, card logic | sonnet | 9 | 2.6 min | 111k | done, 12 tests, merged |
+| 2026-12-16 | Lesson reel Task 3, pager | sonnet | 11 | 4.5 min | 122k | done, 16 tests, merged |
+| 2026-12-16 | Lesson reel Task 4, reel in lesson screen | sonnet | 68 | 18 min | 269k | done, 8 tests, e2e ok; review pending |
+| 2026-12-16 | Lesson reel review and fixes | opus | 40 | 9 min | 172k | 1 must (answered row) + 3 should fixed, 3 nits left |

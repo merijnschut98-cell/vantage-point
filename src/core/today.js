@@ -92,8 +92,10 @@ export function homeNotices(state, today, { broke = false, onStart = false } = {
   const ui = state.ui || {};
   const showBreak = !!broke && ui.seenBreak !== today && (state.streak || {}).count > 0;
   const note = onStart && ui.flairNote ? ui.flairNote : null;
-  if (!showBreak && !note) return { state, showBreak: false, note: null };
-  const { flairNote, ...rest } = ui;
-  const nextUi = { ...(note ? rest : ui), ...(showBreak ? { seenBreak: today } : {}) };
-  return { state: { ...state, ui: nextUi }, showBreak, note };
+  // Ken's medal stored by the backfill for earlier work: told once, on the next open of the start screen.
+  const ken = onStart && ui.kenPending === true;
+  if (!showBreak && !note && !ken) return { state, showBreak: false, note: null, ken: false };
+  const { flairNote, kenPending, ...rest } = ui;
+  const nextUi = { ...(note || ken ? rest : ui), ...(showBreak ? { seenBreak: today } : {}) };
+  return { state: { ...state, ui: nextUi }, showBreak, note, ken };
 }

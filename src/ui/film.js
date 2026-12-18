@@ -12,6 +12,7 @@ import { h } from './dom.js';
 import { ico } from './icons.js';
 import { figureTheme, figureAvailable } from './figure.js';
 import { say, hush } from '../core/voice.js';
+import { markFilmSeen, filmIdOf, newBadges, unlockBadge, badgeName } from '../core/badges.js';
 
 const REF = /^([a-z]+(?:\.[a-z0-9]+)+)(?:#([1-9]))?$/;
 
@@ -187,7 +188,7 @@ export function filmButton(app, ref, level, { video = false, text = null, labelK
 // is missing too, the lesson's own text, so the learner is never stuck.
 
 export const MANIFEST_URL = 'src/content/courses/films/manifest.json';
-const BASE = /^https:\/\/[a-z0-9]+\.supabase\.co\/storage\/v1\/object\/public\/films$/;
+const BASE = /^https:\/\/pub-[a-f0-9]{32}\.r2\.dev$/;
 
 // The video of film `id` in the app language, opened at a start scene (1-based).
 export function videoOf(manifest, id, lang, scene = null) {
@@ -258,6 +259,19 @@ const segNodes = (seg) => seg.map((p) => (typeof p === 'string' ? p
 // The Film step's body. text(): the lesson's own text, the last fallback.
 // onSeen (v17): called once when the video plays to its end. The HTML film
 // sends no "last scene" message to this page, so only the video reports it.
+// A film watched to the end is remembered by its id (for the film buff badge); a URL that is no app film is ignored.
+export function noteFilmSeen(app, url) {
+  const id = filmIdOf(url);
+  if (!id) return;
+  const now = Date.now();
+  app.setState(markFilmSeen(app.state, id));
+  // The tenth film is told here, at its end (not later, silently, by a sync or a start).
+  if (newBadges(app.state, now).includes('filmBuff')) {
+    app.setState(unlockBadge(app.state, 'filmBuff', now));
+    if (app.toast) app.toast(app.t('badgeUnlocked', badgeName(app.t, 'filmBuff')));
+  }
+}
+
 export function filmStep(app, lesson, level, { text, onSeen = () => {} } = {}) {
   const t = app.t;
   const lang = app.lang === 'en' ? 'en' : 'nl';
@@ -315,7 +329,7 @@ export function filmStep(app, lesson, level, { text, onSeen = () => {} } = {}) {
       cacheFilm(vid.url).then((ok) => { if (ok) kept(); else { keep.disabled = false; keep.replaceChildren(ico('download'), ' ', t('filmKeepFailed')); } });
     };
     Promise.resolve().then(() => globalThis.caches && globalThis.caches.open(FILMS_CACHE)).then((c) => c && c.match(vid.url)).then((hit) => { if (hit) kept(); }).catch(() => {});
-    video.addEventListener('ended', () => { if (!seen) { seen = true; onSeen(); } cacheFilm(vid.url).then((ok) => { if (ok) kept(); }); });
+    video.addEventListener('ended', () => { if (!seen) { seen = true; noteFilmSeen(app, vid.url); onSeen(); } cacheFilm(vid.url).then((ok) => { if (ok) kept(); }); });
     // speed: 1× · 1,25× · 1,5×, the same for every film on this device
     const rate = (r) => { video.defaultPlaybackRate = r; video.playbackRate = r; };
     const speed = h('button', { type: 'button', class: 'btn btn-ghost small film-speed', 'aria-label': t('filmSpeed') }, speedLabel(speedPref.read(), lang));

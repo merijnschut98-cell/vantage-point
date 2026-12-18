@@ -26,7 +26,7 @@ test('the shorthand font keeps to the scale and weights too', () => {
 });
 
 test('font weights are 400 to 600', () => {
-  const bad = decls('font-weight').filter((d) => !/^(400|500|600|normal|inherit)$/.test(d.value));
+  const bad = decls('font-weight').filter((d) => d.sel !== '@font-face' && !/^(400|500|600|normal|inherit)$/.test(d.value));
   assert.deepEqual(bad.map((d) => `${d.sel}: ${d.value}`), []);
   for (const d of decls('font')) assert.doesNotMatch(d.value, /^(650|700|800|bold)/, `${d.sel}: ${d.value}`);
 });

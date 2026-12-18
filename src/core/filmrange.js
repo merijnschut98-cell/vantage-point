@@ -41,14 +41,26 @@ function rangeParts(header, size, type) {
   };
 }
 
-// Only the films bucket of the app's own Supabase project.
+// The films live in the app's Cloudflare R2 bucket (since 14 Dec 2026); before that in its
+// Supabase films bucket, which phones may still hold in their films cache.
+var FILMS_R2 = 'https://pub-11fcc989fdb04e8cb2f67d14e92da596.r2.dev';
+var FILMS_OLD = 'https://ysybqtdzcutmyabfwijl.supabase.co/storage/v1/object/public/films';
+
+// Only the app's own films: an R2 film or an old Supabase one.
 function isFilmUrl(href) {
   try {
     var u = new URL(href);
-    return u.protocol === 'https:' && u.hostname === 'ysybqtdzcutmyabfwijl.supabase.co' && u.pathname.indexOf('/storage/v1/object/public/films/') === 0;
+    if (u.protocol !== 'https:') return false;
+    if (u.origin === FILMS_R2) return /^\/[a-z0-9_.]+\/(nl|en)\.mp4$/.test(u.pathname);
+    return u.hostname === 'ysybqtdzcutmyabfwijl.supabase.co' && u.pathname.indexOf('/storage/v1/object/public/films/') === 0;
   } catch (e) {
     return false;
   }
+}
+
+// The R2 address of a film kept under its old Supabase address (query kept); null for anything else.
+function movedFilmUrl(href) {
+  return typeof href === 'string' && href.indexOf(FILMS_OLD + '/') === 0 ? FILMS_R2 + href.slice(FILMS_OLD.length) : null;
 }
 
 // A Response for the request's range, cut from the cached whole film.

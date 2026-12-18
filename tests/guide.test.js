@@ -4,35 +4,51 @@ import { installFakeDom } from './fixtures/fakedom.js';
 import { translator } from '../src/i18n.js';
 
 installFakeDom();
-const { guideSvg, guide, guideLine, guideOn } = await import('../src/ui/guide.js');
-const segs = (svg, cls) => [...svg.matchAll(/<g class="([^"]*\bg-seg\b[^"]*)"/g)].map((m) => m[1]).find((c) => c.includes(cls));
+const { poseFor, guide, guideSays, statusLine, guideLine, guideOn } = await import('../src/ui/guide.js');
 
-test('guide renders three segments; state right lights the top, wrong the middle, celebrate all', () => {
-  const idle = guideSvg('idle');
-  for (const c of ['g-top', 'g-mid', 'g-low']) assert.ok(segs(idle, c), c);
-  assert.ok(!/\b(on|warn)\b/.test(['g-top', 'g-mid', 'g-low'].map((c) => segs(idle, c)).join(' ')));
-  const right = guideSvg('right');
-  assert.match(segs(right, 'g-top'), /\bon\b/);
-  assert.doesNotMatch(segs(right, 'g-mid'), /\b(on|warn)\b/);
-  const wrong = guideSvg('wrong');
-  assert.match(segs(wrong, 'g-mid'), /\bwarn\b/);
-  assert.doesNotMatch(segs(wrong, 'g-top'), /\bon\b/);
-  const all = guideSvg('celebrate');
-  for (const c of ['g-top', 'g-mid', 'g-low']) assert.match(segs(all, c), /\bon\b/, c);
+test('poseFor: go walks, view and celebrate look out, the rest sit', () => {
+  assert.equal(poseFor('go'), 'walk');
+  assert.equal(poseFor('view'), 'back');
+  assert.equal(poseFor('celebrate'), 'back');
+  for (const m of ['idle', 'right', 'wrong', undefined]) assert.equal(poseFor(m), 'sit', String(m));
 });
 
-test('guide SVG is aria-hidden and uses no hex colours (fills come from CSS classes)', () => {
-  for (const st of ['idle', 'right', 'wrong', 'celebrate']) {
-    const svg = guideSvg(st);
-    assert.match(svg, /aria-hidden="true"/);
-    assert.doesNotMatch(svg, /#[0-9a-f]{3,6}\b/i);
-    assert.doesNotMatch(svg, /\b(fill|stroke)="(?!none)/, 'no inline paint');
-    assert.doesNotMatch(svg, /rgb\(/);
+test('guide() is the picture of Ken: an img with the pose, an empty alt, a size class and no drawing', () => {
+  const st = { settings: { guide: true } };
+  for (const [mood, pose] of [['idle', 'sit'], ['right', 'sit'], ['wrong', 'sit'], ['go', 'walk'], ['view', 'back'], ['celebrate', 'back']]) {
+    const el = guide(st, { mood, size: 72 });
+    assert.equal(el.tagName, 'IMG');
+    assert.equal(el.getAttribute('src'), `brand/ken/${pose}.webp`);
+    assert.equal(el.getAttribute('alt'), '');
+    assert.ok(el.classList.contains('guide') && el.classList.contains('guide-72'));
+    assert.ok(!el.classList.contains('flip'));
   }
-  // Isometric solids: a dozen or so, each with a lit top and two side tones.
-  const svg = guideSvg('idle');
-  assert.ok((svg.match(/class="t-top/g) || []).length >= 10);
-  assert.ok((svg.match(/class="t-left/g) || []).length >= 10);
+  assert.ok(guide(st, { size: 124, flip: true }).classList.contains('flip'));
+  assert.ok(guide(st).classList.contains('guide-48'), 'default size 48');
+  assert.equal(guide({ settings: { guide: false } }, { mood: 'go' }), null);
+});
+
+test('guideSays(): the picture and exactly one bubble with the line; null without a line or with the guide off', () => {
+  const st = { settings: { guide: true } };
+  const el = guideSays(st, { mood: 'go', size: 72, line: 'Ik loop met je mee.' });
+  assert.ok(el.classList.contains('guide-says'));
+  assert.equal(el.querySelectorAll('img.guide').length, 1);
+  const b = el.querySelectorAll('.bubble');
+  assert.equal(b.length, 1);
+  assert.equal(b[0].textContent, 'Ik loop met je mee.');
+  assert.equal(guideSays(st, { mood: 'idle', line: '' }), null);
+  assert.equal(guideSays(st, { mood: 'idle' }), null);
+  assert.equal(guideSays({ settings: { guide: false } }, { mood: 'idle', line: 'x' }), null);
+});
+
+test('statusLine: the due sentence names the count, clear and goal are their own sentences, nl and en', () => {
+  for (const [t, lang] of [[translator('nl'), 'nl'], [translator('en'), 'en']]) {
+    assert.match(statusLine(t, { due: 6 }), /6/, lang);
+    assert.equal(statusLine(t, { due: 0 }), t('andonClear'));
+    assert.equal(statusLine(t, { due: 0, goalDone: true }), t('andonGoal'));
+    assert.equal(statusLine(t, { due: 2, goalDone: true }), t('andonDue', 2), 'due comes first');
+    for (const x of [statusLine(t, { due: 6 }), t('andonClear'), t('andonGoal')]) assert.doesNotMatch(x, /!/);
+  }
 });
 
 test('guideLine picks from the pool seeded by day and never repeats the last line', () => {
@@ -54,11 +70,11 @@ test('guide is not rendered when settings.guide is false', () => {
   assert.equal(guideOn({ settings: { guide: false } }), false);
   assert.equal(guideOn({ settings: {} }), true);
   assert.equal(guide({ settings: { guide: false } }, { mood: 'right' }), null);
-  const el = guide({ settings: { guide: true } }, { mood: 'wrong', size: 32 });
-  assert.equal(el.getAttribute('aria-hidden'), 'true');
+  const el = guide({ settings: { guide: true } }, { mood: 'wrong', size: 48 });
+  assert.equal(el.getAttribute('alt'), '');
   assert.ok(el.classList.contains('guide'));
-  assert.ok(el.classList.contains('guide-32'));
-  assert.match(el.innerHTML, /g-mid[^"]*warn/);
+  assert.ok(el.classList.contains('guide-48'));
+  assert.equal(el.tagName, 'IMG');
 });
 
 // ---- The guide in the quiz review and on the course home (task 20) ----
@@ -69,29 +85,30 @@ const tNl = translator('nl');
 const qs = [{ id: 'x#r0', q: 'q0', options: ['a', 'b', 'c', 'd'], answer: 'a', why: 'w' }, { id: 'x#r1', q: 'q1', options: ['a', 'b', 'c', 'd'], answer: 'a', why: 'w' }];
 const quizApp = (settings = {}) => ({ t: tNl, lang: 'nl', today: () => '2026-11-02', state: { ...defaultState(), settings: { ...defaultState().settings, ...settings } } });
 
-test('quiz review: all right lights the top with no line; misses light the middle with one line, once per quiz', () => {
+test('quiz review: all right shows Ken with no line; a miss shows him with one bubble, once per quiz', () => {
   const box = document.createElement('div');
   renderQuiz(quizApp(), { questions: qs, onDone() {} }, box);
   box.querySelectorAll('.opt')[0].click();
   box.querySelectorAll('.opt')[0].click();
-  const clean = box.querySelector('.quiz-review .guide');
-  assert.match(clean.innerHTML, /g-top on/);
-  assert.equal(box.querySelector('.quiz-review .guide-say'), null, 'right answers need no praise');
+  const clean = box.querySelector('.quiz-review img.guide');
+  assert.ok(clean, 'all right: the wolf sits beside the heading');
+  assert.equal(box.querySelector('.quiz-review .bubble'), null, 'right answers need no praise');
 
   const b2 = document.createElement('div');
   renderQuiz(quizApp(), { questions: qs, onDone() {} }, b2);
   b2.querySelectorAll('.opt')[1].click();
   b2.querySelectorAll('.opt')[1].click();
-  assert.match(b2.querySelector('.quiz-review .guide').innerHTML, /g-mid warn/);
-  const say = b2.querySelectorAll('.quiz-review .guide-say');
+  assert.ok(b2.querySelector('.quiz-review img.guide'));
+  const say = b2.querySelectorAll('.quiz-review .bubble');
   assert.equal(say.length, 1);
+  assert.equal(b2.querySelectorAll('.quiz-review img.guide').length, 1, 'one wolf with the bubble');
   assert.ok(tNl('guideWrong').includes(say[0].textContent));
   assert.equal(say[0].getAttribute('aria-live'), null, 'the review already says right and wrong');
   b2.querySelector('.quiz-review .btn-primary').click(); // second pass: the two misses
   b2.querySelectorAll('.opt')[1].click();
   b2.querySelectorAll('.opt')[0].click();
-  assert.ok(b2.querySelector('.quiz-review .guide'));
-  assert.equal(b2.querySelector('.quiz-review .guide-say'), null, 'the line comes once per quiz');
+  assert.ok(b2.querySelector('.quiz-review img.guide'));
+  assert.equal(b2.querySelector('.quiz-review .bubble'), null, 'the line comes once per quiz');
 });
 
 test('goalLeft only after the first lesson of the day and while the goal is open', () => {
@@ -107,7 +124,7 @@ test('settings guide off: no guide anywhere, the done card keeps its mark', () =
   box.querySelectorAll('.opt')[1].click();
   box.querySelectorAll('.opt')[1].click();
   assert.equal(box.querySelector('.guide'), null);
-  assert.equal(box.querySelector('.guide-say'), null);
+  assert.equal(box.querySelector('.bubble'), null);
 });
 
 // ---- Andon visible (v17 Task 8): the greeting on the homes, the presenter on the module screen ----
@@ -122,12 +139,13 @@ const stOn = () => ({ ...defaultState(), ui: { andonIntro: true } }); // intro a
 const stNew = () => defaultState();
 const stOff = () => ({ ...defaultState(), settings: { ...defaultState().settings, guide: false } });
 
-test('guideGreeting: Andon at 80 px with one line from the day pool; null when the guide is off', () => {
+test('guideGreeting: Ken at 72 px with one line from the day pool; null when the guide is off', () => {
   const el = guideGreeting(appFor(stOn()), { subject: 'speak' });
   assert.ok(el.classList.contains('guide-greeting'));
   const a = el.querySelector('.guide');
-  assert.ok(a.classList.contains('guide-80'));
-  assert.match(a.innerHTML, /s-idle/);
+  assert.equal(a.tagName, 'IMG');
+  assert.ok(a.classList.contains('guide-72'));
+  assert.equal(a.getAttribute('src'), 'brand/ken/sit.webp');
   const lines = el.querySelectorAll('.guide-say');
   assert.equal(lines.length, 1, 'at most one line');
   assert.ok(tNl('guideHome').includes(lines[0].textContent));
@@ -150,29 +168,28 @@ test('guideGreeting: the pool is calm, in both languages, and rotates with the d
   assert.ok(seen.size > 1);
 });
 
-test('introGuideModel: idle with a line until the intro is seen, then the top light and no line; no intro, no Andon', () => {
+test('introGuideModel: idle with a line until the intro is seen, then no line; no intro, no Ken', () => {
   assert.deepEqual(introGuideModel(stOn(), withIntro), { mood: 'idle', line: 'guideIntro' });
   assert.deepEqual(introGuideModel(markIntroSeen(stOn(), 'pm.run'), withIntro), { mood: 'right', line: null });
   assert.equal(introGuideModel(stOn(), noIntro), null);
   assert.equal(introGuideModel(stOff(), withIntro), null);
 });
 
-test('guideIntro: 72 px, the line while unseen, lit and silent once seen; null without intro or with the guide off', () => {
+test('guideIntro: 72 px, the line while unseen, silent once seen; null without intro or with the guide off', () => {
   const el = guideIntro(appFor(stOn()), withIntro);
   const a = el.querySelector('.guide');
   assert.ok(a.classList.contains('guide-72'));
-  assert.match(a.innerHTML, /s-idle/);
-  assert.doesNotMatch(a.innerHTML, /g-top on/);
+  assert.equal(a.getAttribute('src'), 'brand/ken/sit.webp');
   assert.equal(el.querySelector('.guide-say').textContent, 'Eerst het grote plaatje, dan de details.');
   assert.equal(guideIntro(appFor(stOn(), tEn, 'en'), withIntro).querySelector('.guide-say').textContent, 'The big picture first, then the details.');
   const seen = guideIntro(appFor(markIntroSeen(stOn(), 'pm.run')), withIntro);
-  assert.match(seen.querySelector('.guide').innerHTML, /g-top on/);
+  assert.ok(seen.querySelector('img.guide'));
   assert.equal(seen.querySelector('.guide-say'), null);
   assert.equal(guideIntro(appFor(stOn()), noIntro), null);
   assert.equal(guideIntro(appFor(stOff()), withIntro), null);
 });
 
-test('guideIntro: the heading goes beside him; guideIntroSeen lights the top in place and drops the line', () => {
+test('guideIntro: the heading goes beside him; guideIntroSeen drops the line in place', () => {
   const heading = document.createElement('h2');
   heading.textContent = 'Begin hier';
   const el = guideIntro(appFor(stOn()), withIntro, heading);
@@ -182,24 +199,23 @@ test('guideIntro: the heading goes beside him; guideIntroSeen lights the top in 
   guideIntroSeen(el);
   assert.equal(el.style.minHeight, '118px', 'the block keeps its height when the bubble goes: nothing below moves');
   assert.equal(el.querySelector('.guide'), guideEl, 'same element, no re-render');
-  assert.match(guideEl.innerHTML, /g-top on/);
   assert.equal(el.querySelector('.guide-say'), null);
   assert.ok(el.querySelector('h2'));
   guideIntroSeen(el); // idempotent
-  assert.match(guideEl.innerHTML, /g-top on/);
+  assert.equal(el.querySelector('.guide'), guideEl);
 });
 
-test('Andon is decoration plus one line: never a button or link, aria-hidden', () => {
+test('Ken is a picture plus one line: never a button or link, empty alt', () => {
   for (const el of [guideGreeting(appFor(stOn()), { subject: 'speak' }), guideIntro(appFor(stOn()), withIntro)]) {
     assert.equal(el.querySelectorAll('button, a').length, 0);
-    assert.equal(el.querySelector('.guide').getAttribute('aria-hidden'), 'true');
+    assert.equal(el.querySelector('.guide').getAttribute('alt'), '');
   }
 });
 
-test('guide sizes 72 and 96 have styles', async () => {
+test('guide sizes 48, 72 and 124 have styles', async () => {
   const fs = await import('node:fs');
   const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
-  for (const n of [72, 80, 96]) assert.match(css, new RegExp(`\\.guide-${n}\\b`));
+  for (const n of [48, 72, 124]) assert.match(css, new RegExp(`\\.guide-${n}\\b`));
 });
 
 // ---- Review (Task 8): the start screen greets too, and no home shows two guide lines ----
@@ -222,7 +238,7 @@ test('start screen: Andon greets between the head and the one begin button; gone
   const g = kids.findIndex((e) => e.classList.contains('guide-greeting'));
   assert.ok(g >= 0, 'a greeting on the start screen');
   assert.equal(kids[g].getAttribute('data-subject'), 'start');
-  assert.ok(kids[g].querySelector('.guide-80'));
+  assert.ok(kids[g].querySelector('.guide-72'));
   assert.ok(kids.findIndex((e) => e.classList.contains('start-head-wrap')) < g, 'under the head');
   assert.ok(kids.findIndex((e) => e.classList.contains('begin-btn')) > g, 'above the begin button');
   const off = renderHomeOf('start', stOff());
@@ -246,13 +262,15 @@ test('every home shows at most one Andon and one guide line, also with the daily
   }
 });
 
-const sayOf = (root) => root.querySelector('.guide-greeting .guide-say').textContent;
+// Look Task 6: on a course home Ken sits in the Continue card; on the start screen he still greets.
+const sayEl = (root) => root.querySelector('.guide-greeting .guide-say') || root.querySelector('.course-today .guide-say');
+const sayOf = (root) => sayEl(root).textContent;
 const isDayOrStep = (txt) => tNl('guideHome').includes(txt) || /^Vandaag: één stap\. Begin met /.test(txt) || txt === tNl('courseWhy_done');
 
 test('every home with the goal half done: a separate small goal line (XP today / goal) under the bubble; the bubble is never the XP left', () => {
   for (const subject of ['start', 'speak', 'pm', 'eng']) {
     const root = renderHomeOf(subject, halfDone());
-    const line = root.querySelector('.guide-greeting .goal-line');
+    const line = root.querySelector('.guide-greeting .goal-line') || root.querySelector('.goal-line');
     if (subject === 'speak') {
       // Speaking: only the goal line, small beside the tower; no bubble to compare with.
       assert.ok(line, 'speak: goal line');
@@ -265,9 +283,9 @@ test('every home with the goal half done: a separate small goal line (XP today /
     // The clearer wording: what is left to do, not a second "x van y" beside the ring.
     assert.equal(line.textContent, 'Nog 12 XP tot je dagdoel.');
     assert.equal(line.tagName, 'P');
-    assert.notEqual(line, root.querySelector('.guide-greeting .guide-say'), 'not Andon\'s sentence');
+    assert.notEqual(line, sayEl(root), 'not Andon\'s sentence');
     assert.doesNotMatch(sayOf(root), /XP/, `${subject}: the greeting no longer carries the XP left`);
-    assert.ok(isDayOrStep(sayOf(root)), `${subject}: ${sayOf(root)}`);
+    assert.ok(subject === 'pm' || subject === 'eng' ? sayOf(root).length > 3 : isDayOrStep(sayOf(root)), `${subject}: ${sayOf(root)}`);
     assert.equal(renderHomeOf(subject, stOn()).querySelector('.goal-line'), null, 'nothing done yet: no goal line');
     assert.equal(renderHomeOf(subject, { ...stOn(), xpDays: { '2026-11-02': 30 } }).querySelector('.goal-line'), null, 'goal reached: no goal line');
   }
@@ -276,9 +294,9 @@ test('every home with the goal half done: a separate small goal line (XP today /
 test('Andon names the step instead of pointing below (Projects and Engineering homes, the start screen)', () => {
   for (const subject of ['pm', 'eng']) {
     const root = renderHomeOf(subject, stOn());
-    assert.match(sayOf(root), /^Vandaag: één stap\. Begin met \S/, subject);
+    // the Continue card's button names the step; Ken's bubble says why and never points below
+    assert.match(root.querySelector('.course-today .today-go').textContent, /Verder met \S/, subject);
     assert.doesNotMatch(sayOf(root), /hieronder/);
-    assert.equal(root.querySelector('.guide-greeting').getAttribute('data-line'), 'step');
   }
   assert.doesNotMatch(sayOf(renderHomeOf('start', stOn())), /hieronder|below/);
 });
@@ -325,7 +343,7 @@ test('everything done on the Projects home: the done sentence is said once (Ando
   const st = { ...stOn(), courses: { pm: { lessons, sessions: [], tests: tested } } };
   const count = (root) => root.textContent.split(tNl('courseWhy_done')).length - 1;
   const root = renderHomeOf('pm', st);
-  assert.equal(root.querySelector('.guide-greeting').getAttribute('data-line'), 'done');
+  assert.equal(root.querySelector('.course-today').getAttribute('data-reason'), 'done');
   assert.equal(count(root), 1);
   assert.equal(root.querySelectorAll('.map-place.is-next').length, 0, 'the map marks nothing');
   // with the guide off the card keeps the sentence
@@ -336,66 +354,51 @@ test('everything done on the Projects home: the done sentence is said once (Ando
 const { statusModel, andonIntroSeen, markAndonIntroSeen, leaveAndonIntro } = await import('../src/ui/guide.js');
 const dueState = (st = stOn()) => ({ ...st, courseReviews: { 'nl|q1': { subject: 'eng', lesson: 'l', box: 1, due: '2026-11-01' } } });
 
-test('statusModel: nothing due burns the bottom light, due burns the middle (ochre), goal done adds the top; pure', () => {
-  assert.deepEqual(statusModel({}), { status: 'ok', on: ['g-low'], warn: [], key: 'g-low' });
-  assert.deepEqual(statusModel({ due: 3 }), { status: 'due', on: [], warn: ['g-mid'], key: 'g-mid' });
-  assert.deepEqual(statusModel({ due: 0, goalDone: true }).on, ['g-low', 'g-top']);
-  assert.deepEqual(statusModel({ due: 2, goalDone: true }).on, ['g-top']);
+test('statusModel: what is due and whether the goal is done; pure', () => {
+  assert.deepEqual(statusModel({}), { status: 'ok', due: 0, goalDone: false, on: ['g-low'], warn: [], key: 'g-low' });
+  assert.deepEqual(statusModel({ due: 3 }), { status: 'due', due: 3, goalDone: false, on: [], warn: ['g-mid'], key: 'g-mid' });
+  assert.equal(statusModel({ due: 0, goalDone: true }).goalDone, true);
+  assert.equal(statusModel({ due: 2, goalDone: true }).due, 2);
 });
 
-test('guideSvg with a status: one light always on; plain moods unchanged; blink only on the status light', () => {
-  const ok = guideSvg('idle', { status: statusModel({}) });
-  assert.match(segs(ok, 'g-low'), /\bon\b/);
-  assert.doesNotMatch(segs(ok, 'g-mid'), /\b(on|warn)\b/);
-  assert.match(ok, /st-ok/);
-  const due = guideSvg('idle', { status: statusModel({ due: 1 }) });
-  assert.match(segs(due, 'g-mid'), /\bwarn\b/);
-  assert.doesNotMatch(segs(due, 'g-low'), /\bon\b/);
-  assert.match(due, /st-due/);
-  assert.doesNotMatch(due, /blink/);
-  const b = guideSvg('idle', { status: statusModel({ due: 1 }), blink: true });
-  assert.equal((b.match(/blink/g) || []).length, 1);
-  assert.match(segs(b, 'g-mid'), /blink/);
-  assert.doesNotMatch(guideSvg('idle'), /\b(on|warn|blink)\b/);
-  for (const c of ['g-top', 'g-mid', 'g-low']) assert.match(segs(guideSvg('celebrate', { status: statusModel({ due: 1 }) }), c), /\bon\b/);
-});
-
-test('greeting: speech bubble with the name under the tower, status as text for a screen reader, tower aria-hidden', () => {
+test('greeting: Ken with one bubble, the status as text for a screen reader, the picture has an empty alt', () => {
   const el = guideGreeting(appFor(stOn()), { subject: 'start' });
   assert.equal(el.getAttribute('data-status'), 'ok');
-  const fig = el.querySelector('.guide-figure');
-  assert.equal(fig.querySelector('.guide').getAttribute('aria-hidden'), 'true');
-  assert.equal(fig.querySelector('.guide-name').textContent, 'Andon: alles op koers');
-  assert.ok(fig.querySelector('.guide-name .sr'));
-  assert.equal(el.querySelectorAll('.guide-name').length, 1);
-  assert.equal(el.querySelectorAll('.guide-say').length, 1);
-  assert.equal(guideGreeting(appFor(stOn(), tEn, 'en'), { subject: 'start' }).querySelector('.guide-name').textContent, 'Andon: all on track');
+  assert.equal(el.querySelector('img.guide').getAttribute('alt'), '');
+  assert.equal(el.querySelectorAll('.bubble').length, 1);
+  assert.equal(el.querySelectorAll('.guide-name').length, 0, 'no name label under the picture');
+  assert.equal(el.querySelector('.sr').textContent, tNl('andonClear'));
+  assert.equal(guideGreeting(appFor(stOn(), tEn, 'en'), { subject: 'start' }).querySelector('.sr').textContent, tEn('andonClear'));
   const waiting = guideGreeting(appFor(dueState()), { subject: 'eng' });
   assert.equal(waiting.getAttribute('data-status'), 'due');
-  assert.match(waiting.querySelector('.guide').innerHTML, /g-mid[^"]*warn/);
-  assert.match(waiting.querySelector('.guide-name').textContent, /er staan vragen klaar/);
+  assert.equal(waiting.querySelector('.sr').textContent, tNl('andonDue', 1));
   assert.equal(guideGreeting(appFor(dueState()), { subject: 'pm' }).getAttribute('data-status'), 'ok', 'a course home counts its own queue');
   assert.equal(guideGreeting(appFor(dueState()), { subject: 'start' }).getAttribute('data-status'), 'due', 'the start screen counts all');
-  assert.match(guideGreeting(appFor({ ...stOn(), xpDays: { '2026-11-02': 30 } }), { subject: 'pm' }).querySelector('.guide').innerHTML, /g-top on/);
+  assert.equal(guideGreeting(appFor({ ...stOn(), xpDays: { '2026-11-02': 30 } }), { subject: 'pm' }).querySelector('.sr').textContent, tNl('andonGoal'));
 });
 
-test('introduction: once per device, a short line, the status light blinks, marked at once (device-only ui flag)', () => {
+test('greeting: with questions waiting and no step to name, the bubble says how many', () => {
+  const el = guideGreeting(appFor(dueState()), { subject: 'start' });
+  assert.equal(el.getAttribute('data-line'), 'day');
+  assert.equal(el.querySelector('.bubble').textContent, tNl('andonDue', 1));
+});
+
+test('introduction: once per device, Ken walks in with kenIntro, marked at once (device-only ui flag)', () => {
   const app = appFor(stNew());
   let saved = null;
   app.setState = (s) => { saved = s; app.state = s; };
   const first = guideGreeting(app, { subject: 'start' });
   assert.equal(first.getAttribute('data-line'), 'intro');
-  assert.equal(first.querySelector('.guide-say').textContent, 'Ik ben Andon. Ik wijs je de weg.');
-  assert.match(first.querySelector('.guide').innerHTML, /g-low[^"]*blink/);
+  assert.equal(first.querySelector('.guide-say').textContent, tNl('kenIntro'));
+  assert.equal(first.querySelector('.guide').getAttribute('src'), 'brand/ken/walk.webp');
   assert.equal(saved.ui.andonIntro, true);
   // A redraw of a home in the same visit (sync after boot, subject switch)
-  // keeps the introduction, without blinking again, and marks nothing more.
+  // keeps the introduction and marks nothing more.
   let writes = 0;
   app.setState = (s) => { writes += 1; app.state = s; };
   const again = guideGreeting(app, { subject: 'start', goal: true });
   assert.equal(again.getAttribute('data-line'), 'intro', 'a redraw does not swallow the introduction');
-  assert.equal(again.querySelector('.guide-say').textContent, 'Ik ben Andon. Ik wijs je de weg.');
-  assert.doesNotMatch(again.querySelector('.guide').innerHTML, /blink/, 'blinks once');
+  assert.equal(again.querySelector('.guide-say').textContent, tNl('kenIntro'));
   assert.equal(writes, 0, 'marked only once');
   // Switching subject is a navigation of his own: the next home has its day line.
   assert.notEqual(guideGreeting(app, { subject: 'eng' }).getAttribute('data-line'), 'intro', 'a subject switch ends it');
@@ -408,11 +411,11 @@ test('introduction: once per device, a short line, the status light blinks, mark
   assert.notEqual(guideGreeting(app2, { subject: 'pm' }).getAttribute('data-line'), 'intro', 'after leaving home');
   const second = guideGreeting(app, { subject: 'start' });
   assert.notEqual(second.getAttribute('data-line'), 'intro');
-  assert.doesNotMatch(second.querySelector('.guide').innerHTML, /blink/);
+  assert.equal(second.querySelector('.guide').getAttribute('src'), 'brand/ken/sit.webp');
   assert.ok(tNl('guideHome').includes(second.querySelector('.guide-say').textContent));
   // A fresh visit (new app session) with the flag stored: no introduction.
   assert.notEqual(guideGreeting(appFor(app.state), { subject: 'start' }).getAttribute('data-line'), 'intro');
-  assert.equal(guideGreeting(appFor(stNew(), tEn, 'en'), { subject: 'start' }).querySelector('.guide-say').textContent, "I'm Andon. I'll show you the way.");
+  assert.equal(guideGreeting(appFor(stNew(), tEn, 'en'), { subject: 'start' }).querySelector('.guide-say').textContent, tEn('kenIntro'));
   const off = appFor(stOff());
   let touched = false;
   off.setState = () => { touched = true; };
@@ -431,11 +434,11 @@ test('introduction: one Andon and one line on a first start, on the start screen
   assert.deepEqual(guideCount(renderHomeOf('speak', stNew())), { andons: 0, lines: 0 }, 'speak');
 });
 
-test('storage keeps ui.andonIntro only as true; css has bubble, name and a blink that reduced motion switches off', async () => {
+test('storage keeps ui.andonIntro only as true; css has the wolf, the bubble and its tail', async () => {
   const fs = await import('node:fs');
   const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
-  for (const sel of ['.guide-figure', '.guide-name', '.guide-say::before', 'vp-blink']) assert.ok(css.includes(sel), sel);
-  assert.match(css, /prefers-reduced-motion: reduce\) \{\s*\* \{ animation: none !important/);
+  for (const sel of ['.guide.flip', '.guide-says', '.guide-says .bubble::before']) assert.ok(css.includes(sel), sel);
+  for (const gone of ['.g-seg', '.g-housing', '.g-halo', '.guide-svg']) assert.ok(!css.includes(gone), `${gone} is gone`);
   const { load } = await import('../src/core/storage.js');
   const backend = (v) => ({ getItem: () => JSON.stringify({ ui: { andonIntro: v } }), setItem() {} });
   assert.equal(load(backend(true)).ui.andonIntro, true);
@@ -449,8 +452,15 @@ test('the introduction ends on the next navigation away from the homes, not on a
   assert.match(src, /if \(screen !== 'home'\) leaveAndonIntro\(this\)/);
 });
 
-test('status on track burns the brand success green, not petrol (an andon is green when running)', async () => {
-  const fs = await import('node:fs');
-  const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
-  assert.match(css, /\.guide-svg\.st-ok \.g-seg\.g-low\.on \.t-left \{ fill: var\(--good\); \}/);
+test('Ken is introduced as the guide and the name is not explained; Andon is not seen by the learner', () => {
+  for (const [t, who] of [[tNl, 'nl'], [tEn, 'en']]) {
+    const intro = t('kenIntro');
+    assert.match(intro, /Ken/, who);
+    assert.doesNotMatch(intro, /!/);
+    assert.doesNotMatch(intro, /ken is|betekent|means|beyond my ken/i, `${who}: the meaning waits for the medal`);
+    for (const key of ['guideShow', 'guideHelp', 'guideWrong', 'kenIntro', 'andonDue', 'andonClear', 'andonGoal', 'guideStatusOk', 'guideStatusDue']) {
+      const v = [].concat(t(key, 3)).join(' ');
+      assert.doesNotMatch(v, /andon/i, `${who} ${key}`);
+    }
+  }
 });

@@ -1,3 +1,4 @@
+import { badgeName } from '../core/badges.js';
 // The finish moment after a micro lesson (design 2026-12-10, 3.3; Merijn 10 Dec: a little more
 // festive than the usual calm style, like a reel). A ring grows from the old count to the new one,
 // "+3 XP" rises, one line says what is done and what comes next. 900 ms in all, skippable with a
@@ -24,7 +25,7 @@ const reducedMotion = () => typeof window !== 'undefined' && typeof window.match
 
 // res: { index (0-based), total, doneBefore, doneAfter, xp, goalReached, next: { title } | null, onNext, onLater }.
 // opts: { play, ms } for tests. Returns the section; the caller puts it on the screen.
-export function partFinish(app, { index, total, doneBefore, doneAfter, xp = 0, goalReached = false, next = null, onNext, onLater }, { play = playCue, ms = PART_FINISH_MS } = {}) {
+export function partFinish(app, { index, total, doneBefore, doneAfter, xp = 0, goalReached = false, badges = [], next = null, onNext, onLater }, { play = playCue, ms = PART_FINISH_MS } = {}) {
   const t = app.t;
   const reduced = reducedMotion();
   let timer = null;
@@ -42,6 +43,7 @@ export function partFinish(app, { index, total, doneBefore, doneAfter, xp = 0, g
       h('span', { class: 'part-count mono' }, `${doneAfter}/${total}`)),
     h('h2', { class: 'card-title part-title' }, t('partFinishTitle')),
     xp > 0 ? h('p', { class: 'xp-line part-xp' }, `+${xp} XP`) : null,
+    ...badges.map((id) => h('p', { class: 'quiet-line small part-badge' }, t('badgeUnlocked', badgeName(t, id)))),
     next ? h('p', { class: 'muted part-next' }, t('partNextUp', next.title)) : null,
     goal ? h('p', { class: 'part-goal quiet-line small', 'aria-hidden': 'true' }, goalRing(t, goal, { small: true }), h('span', {}, t('goalReached'))) : null,
     h('p', { class: 'sr', 'aria-live': 'polite' }, live),

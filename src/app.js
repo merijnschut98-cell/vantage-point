@@ -42,6 +42,7 @@ import { renderGlossary } from './ui/glossary.js';
 import { renderApply } from './ui/apply.js';
 import { renderListenback } from './ui/listenback.js';
 import { renderModule } from './ui/modulescreen.js';
+import { renderBadges } from './ui/badges.js';
 
 const SCREENS = {
   home: renderHome,
@@ -64,6 +65,7 @@ const SCREENS = {
   apply: renderApply,
   listenback: renderListenback,
   module: renderModule,
+  badges: renderBadges,
 };
 
 const storage = (() => {
@@ -359,7 +361,8 @@ app.applyTheme();
 // A plan typed on a lesson-done card when the app was closed: keep it as the plan.
 if ((app.state.ui || {}).planDraft) app.setState(commitPlanDraft(app.state, app.today(), newPlanId()));
 // First v16 start: medals and titles for what he already did, quietly, once (Q7).
-if (!(app.state.ui || {}).flairBackfilled) app.setState(backfillFlair(app.state, Date.now()).state);
+// Ken's name medal for earlier work is checked on every start (backfillFlair returns the same state when nothing changes).
+{ const back = backfillFlair(app.state, Date.now()).state; if (back !== app.state) app.setState(back); }
 
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();

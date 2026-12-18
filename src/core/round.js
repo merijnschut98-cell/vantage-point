@@ -55,7 +55,7 @@ export function applyRound(state, round, today, now) {
   next = q.state;
   const reached = newMilestones(next);
   if (reached.length) next = { ...next, milestones: [...(next.milestones || []), ...reached] };
-  const won = awardFlair(next, now);
+  const won = awardFlair(next, now, undefined, { finished: true });
   next = won.state;
   return {
     state: next,
@@ -64,6 +64,7 @@ export function applyRound(state, round, today, now) {
     completedQuests: q.completed,
     newBests: b.newBests,
     newMilestones: reached,
+    badges: won.badges,
     medals: won.medals,
     speakMedals: won.speakMedals,
     titles: won.titles,

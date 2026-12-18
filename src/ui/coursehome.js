@@ -5,10 +5,11 @@ import { masteryBadge, realWeekEntry, progressBar } from './home.js';
 import { MODULES, TRACKS, FIELDS, topicsOf, placeOf, moduleOf, hasBank, partsOf } from '../content/courses/index.js';
 import { mapFor } from '../content/courses/maps/index.js';
 import { subjectMap } from './subjectmap.js';
-import { guideOn } from './guide.js';
+import { guideOn, guideSays, statusLine } from './guide.js';
+import { standingPanel } from './standing.js';
 import { courseTodayPick, moduleMastery, nextLesson, levelsDone, dueNow, dueWaiting, dueSkipped, skipDueToday, partsDone } from '../core/course.js';
 import { pathModel, topicPath } from './pathmap.js';
-import { medalSeal, metaSeal, moduleEndModel, guideGreeting, goldNote } from './flairui.js';
+import { medalSeal, metaSeal, moduleEndModel, goalLine, goldNote, stepName } from './flairui.js';
 import { testRows, testLabel } from './practicetest.js';
 import { specOf, testStatus, topicTestId } from '../core/practicetest.js';
 import { mapNextModule } from '../core/coursereview.js';
@@ -61,31 +62,28 @@ export function openPick(app, subject, pick) {
   return null;
 }
 
-function todayCard(app, subject, pick) {
+// What Ken says in the Continue card: the reviews that wait, else what is left of the lesson, else why this step.
+export function continueLine(t, lang, pick, meta, due = 0) {
+  if (due > 0) return statusLine(t, { due });
+  if (pick.reason === 'lesson' && pick.part) return t('andonLeft', pick.part.total - pick.part.index);
+  return pickWhy(t, lang, pick, meta);
+}
+
+// The Continue card (Look Task 6): Ken walking with one bubble, then one primary button. With the guide
+// off, the same sentence is plain text and nothing is left where he stood.
+function todayCard(app, subject, pick, due = 0) {
   const t = app.t;
   const meta = pick.moduleId ? MODULES.find((m) => m.id === pick.moduleId) : null;
-  const what = h('p', { class: 'today-what' }, ico(COURSE_ICON[pick.reason]), ' ',
-    meta ? modTitle(app, meta) : t(`courseWhat_${pick.reason}`, pick.count || 0));
-  // The lesson title lives in the module file: fill it in once it is loaded.
-  const why = h('p', { class: 'muted small today-why' }, pickWhy(t, app.lang, pick, meta));
-  if (pick.lessonId && meta) {
-    app.openModule(subject, meta.id).then((mod) => {
-      const l = mod.lessons.find((x) => x.id === pick.lessonId);
-      if (l && what.isConnected) what.replaceChildren(ico(COURSE_ICON[pick.reason]), ' ', l.title);
-      // the micro lesson's title lives in the module file too
-      const part = pick.part && pick.part.resume && l && l.parts && l.parts[pick.part.index];
-      if (part && why.isConnected) why.textContent = `${why.textContent} · ${part.title}`;
-    }).catch(() => {});
-  }
-  return h('section', { class: 'card today-card course-today' },
-    h('p', { class: 'today-label' }, t('courseNext')),
-    what,
-    // All done: Andon above already says the done sentence; with him off, the card says it.
-    pick.reason === 'done' && guideOn(app.state) ? null : why,
+  const line = continueLine(t, app.lang, pick, meta, due);
+  const says = guideSays(app.state, { mood: 'go', size: 72, line });
+  const name = pick.reason === 'lesson' ? stepName(app, pick) : null;
+  const label = name ? t('courseGoLesson', name) : t('courseGo');
+  return h('section', { class: 'card today-card course-today', 'data-reason': pick.reason },
+    says || h('p', { class: 'today-why', 'aria-live': 'polite' }, line),
     pick.reason === 'done' ? null : h('button', {
       class: 'btn btn-primary today-go',
       onclick: (e) => { const btn = e.currentTarget; btn.disabled = true; enableOnFail(btn, openPick(app, subject, pick)); },
-    }, ico('play'), ' ', t('courseGo')),
+    }, ico('play'), ' ', label),
     // Too many reviews today: skip them, no penalty; the lesson becomes the next step (v18 F3).
     pick.reason === 'due' ? h('button', {
       class: 'btn btn-ghost small today-skip',
@@ -275,9 +273,9 @@ export function mapProgress(state, subject, map, t) {
 }
 
 // The blocks of a subject home, top to bottom. "Your next step" comes first, directly below the
-// Andon, on phone and desktop (12 Dec). A subject with a map shows it next (v17). Under a map the
+// Ken, on phone and desktop (12 Dec). A subject with a map shows it next (v17). Under a map the
 // list is one row ("All modules as a list"); without one the tracks are folds. A field's film lives in its modules' screens.
-// The XP left for the daily goal is Andon's line in the greeting above these.
+// The XP left for the daily goal is Ken's line in the greeting above these.
 export const homeOrder = (subject, hasMap) => (hasMap
   ? ['next', 'map', 'quick', 'due', 'tracks']
   : ['next', 'quick', 'due', 'tracks']);
@@ -327,7 +325,7 @@ export function courseHome(app, subject) {
   const tracks = map ? [allModulesRow(app, subject, map)] : TRACKS[subject].map((track) => trackSection(app, subject, track, track === first));
   const blocks = {
     map: () => mapCard(app, subject, map, pick),
-    next: () => todayCard(app, subject, pick),
+    next: () => todayCard(app, subject, pick, due),
     // Begrippen and Mijn echte week: one compact row under the next step.
     quick: () => h('div', { class: 'quick-row' },
       h('button', { class: 'btn btn-ghost small glossary-entry', onclick: () => app.go('glossary', { subject }) }, ico('library'), ' ', t('glossary')),
@@ -337,6 +335,7 @@ export function courseHome(app, subject) {
   };
   return h('main', { class: `screen home course-home course-${subject}` },
     h('h1', { class: 'sr' }, t(`subject_${subject}`)),
-    guideGreeting(app, { subject, goal: true, pick: { subject, ...pick } }),
-    ...homeOrder(subject, Boolean(map)).flatMap((k) => blocks[k]()));
+    standingPanel(app, subject),
+    ...homeOrder(subject, Boolean(map)).flatMap((k) => blocks[k]()),
+    guideOn(app.state) ? goalLine(app) : null);
 }

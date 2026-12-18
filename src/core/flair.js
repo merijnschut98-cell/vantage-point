@@ -7,6 +7,10 @@ import { masteryOf } from './mastery.js';
 import { DRILL_GROUPS } from './layout.js';
 import { finalTestId, GOLD_PCT } from './testrules.js';
 import { settleParts } from './micro.js';
+import { kenMedalEarned } from './lookback.js';
+import { newBadges, hasKenMedal } from './badges.js';
+
+export { hasKenMedal };
 
 export { creditXp, XP_DAYS_KEEP, GOALS, DEFAULT_GOAL, goalOf, goalProgress, goalJustReached, setGoal, isPerfect } from './xp.js';
 
@@ -73,6 +77,9 @@ export function newSpeakMedals(state, now, groups = DRILL_GROUPS) {
     return rankOf(tier) > rankOf(storedSpeakMedal(state, g.id)) ? [{ groupId: g.id, tier }] : [];
   });
 }
+
+// ---- Ken's name medal ----
+// Not a tier of the lesson medals: one seal with his name, stored as state.kenMedal = { ts }.
 
 // ---- Titles ----
 // Merijn's answers (Q2): Leerling, Gezel, Vakman, Meester (i18n title_1..4).
@@ -156,7 +163,7 @@ export function newTitles(state, now, modules = MODULES) {
 
 // Stores what the rules newly give (medals first: titles count them) with
 // the moment it was earned. Nothing new: the same state object back.
-export function awardFlair(state, now, modules = MODULES) {
+export function awardFlair(state, now, modules = MODULES, { finished = false } = {}) {
   let next = state;
   const medals = [];
   for (const subject of COURSE_SUBJECTS) {
@@ -175,7 +182,13 @@ export function awardFlair(state, now, modules = MODULES) {
   if (titles.length) {
     next = { ...next, titles: { ...(next.titles || {}), ...Object.fromEntries(titles.map((t) => [t.subject, { rank: t.rank, ts: now }])) } };
   }
-  return { state: next, medals, speakMedals, titles };
+  // Ken's name medal: a one-off, earned with the first passed level test, told once.
+  const ken = !hasKenMedal(next) && kenMedalEarned(next, modules);
+  if (ken) next = { ...next, kenMedal: { ts: now }, ui: { ...(next.ui || {}), kenPending: true } };
+  // Badges by rule: the time badges only when a lesson or round just finished (never after a sync).
+  const badges = newBadges(next, now, { finished, modules });
+  if (badges.length) next = { ...next, badges: { ...(next.badges && typeof next.badges === 'object' ? next.badges : {}), ...Object.fromEntries(badges.map((id) => [id, now])) } };
+  return { state: next, medals, speakMedals, titles, ken, badges };
 }
 
 // After a sync merge: what another device earned is stored here too, quietly
@@ -188,6 +201,14 @@ export const afterSync = (state, now, modules = MODULES) => awardFlair(settlePar
 // titles quietly, never silver or gold (old sessions did not log hints).
 // Once per device (ui.flairBackfilled); a summary for one quiet line.
 export function backfillFlair(state, now, modules = MODULES) {
+  // Ken's medal for a learner who already passed a level test comes whatever the device's
+  // flair backfill says (it ran long ago): stored here, shown once as a celebration on the next open.
+  if (!hasKenMedal(state) && kenMedalEarned(state, modules)) {
+    state = { ...state, kenMedal: { ts: now }, ui: { ...(state.ui || {}), kenPending: true } };
+  }
+  // Rule badges for what was already earned: every start, quietly, never the time badges.
+  const owed = newBadges(state, now, { modules });
+  if (owed.length) state = { ...state, badges: { ...(state.badges && typeof state.badges === 'object' ? state.badges : {}), ...Object.fromEntries(owed.map((id) => [id, now])) } };
   const ui = state.ui || {};
   if (ui.flairBackfilled) return { state, summary: null };
   let next = state;
@@ -213,18 +234,22 @@ export function backfillFlair(state, now, modules = MODULES) {
   return { state: { ...next, ui: { ...(next.ui || {}), flairBackfilled: true, ...(summary ? { flairNote: summary } : {}) } }, summary };
 }
 
-// One big moment per screen: title, then medal, then the daily goal, then
+// One big moment per screen: Ken's name medal, then title, then medal, then the daily goal, then
 // the lesson itself (XP earned). The rest become quiet lines.
 export function celebrationOf(result) {
   const r = result || {};
   const items = [
+    ...(r.ken ? [{ kind: 'ken' }] : []),
     ...(r.titles || []).map((x) => ({ kind: 'title', ...x })),
     ...(r.medals || []).map((x) => ({ kind: 'medal', ...x })),
     ...(r.speakMedals || []).map((x) => ({ kind: 'medal', ...x })),
+    ...(r.badges || []).map((id) => ({ kind: 'badge', id })),
     ...(r.goalReached ? [{ kind: 'goal' }] : []),
     ...(r.xp > 0 ? [{ kind: 'lesson', xp: r.xp }] : []),
   ];
-  return { big: items[0] || null, quiet: items.slice(1) };
+  // A badge is never the big moment: it is a quiet line under whatever is.
+  const big = items.find((x) => x.kind !== 'badge') || null;
+  return { big, quiet: items.filter((x) => x !== big) };
 }
 
 // What is still missing for the next rank of a course subject; null at

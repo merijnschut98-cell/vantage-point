@@ -132,7 +132,7 @@ function finishLesson(state, { subject, lessonId, before, perfect, results, now 
     lessons: { ...c.lessons, [lessonId]: { ...before, read: before.read || now, passed: before.passed || now, ...(before.perfect || perfect ? { perfect: before.perfect || now } : {}) } },
   }, { day: today, kind: 'lesson', lessonId, correct: results.filter(Boolean).length, total: results.length, ts: now }));
   // v16 flair: medals and titles this lesson earned.
-  return awardFlair(next, now);
+  return awardFlair(next, now, undefined, { finished: true });
 }
 
 // Spaced recall of a lesson's own #r answers. Only these are spaced; term questions,
@@ -156,7 +156,7 @@ export function applyLesson(state, { subject, lessonId, firstTry, sure = {}, lan
   let next = countRound(state, today, xp);
   next = { ...next, courseReviews: scheduleRecall(next.courseReviews || {}, { firstTry, sure, lessonId, subject, lang }, today) };
   const won = finishLesson(next, { subject, lessonId, before, perfect: isPerfect(firstTry, sure), results: Object.values(firstTry || {}), now }, today);
-  return { state: won.state, xp, medals: won.medals, speakMedals: won.speakMedals, titles: won.titles, goalReached: goalJustReached(state, won.state, today) };
+  return { state: won.state, xp, badges: won.badges, medals: won.medals, speakMedals: won.speakMedals, titles: won.titles, goalReached: goalJustReached(state, won.state, today) };
 }
 
 // A micro lesson counts for the streak and gives its XP, but not as a round: `days`
@@ -193,7 +193,7 @@ export function applyPart(state, { subject, lessonId, partId, partIds, firstTry,
   }
   return {
     state: won.state, xp: gained + bonusXp, partXp: gained, bonusXp, lessonDone: complete,
-    medals: won.medals, speakMedals: won.speakMedals, titles: won.titles, goalReached: goalJustReached(state, won.state, today),
+    badges: won.badges, medals: won.medals, speakMedals: won.speakMedals, titles: won.titles, goalReached: goalJustReached(state, won.state, today),
   };
 }
 

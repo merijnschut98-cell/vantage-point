@@ -291,3 +291,33 @@ test('seenIntros merge is capped at 200', () => {
   const withSeen = (list) => ({ ...base(), courses: { ...base().courses, pm: { lessons: {}, sessions: [], plans: [], prepped: [], seenIntros: list } } });
   assert.equal(mergeStates(withSeen(ids(0, 150)), withSeen(ids(100, 250))).courses.pm.seenIntros.length, 200);
 });
+
+test('badges merge per id keeping the smaller ts, in either order; filmsSeen is a sorted union', () => {
+  const a = { ...base(), badges: { earlyWolf: 5 }, filmsSeen: ['b', 'a'] };
+  const b = { ...base(), badges: { earlyWolf: 3, summit: 9 }, filmsSeen: ['a', 'c'] };
+  const m = mergeStates(a, b);
+  assert.deepEqual(m.badges, { earlyWolf: 3, summit: 9 });
+  assert.deepEqual(m.filmsSeen, ['a', 'b', 'c']);
+  const m2 = mergeStates(b, a);
+  assert.deepEqual(m2.badges, m.badges);
+  assert.deepEqual(m2.filmsSeen, m.filmsSeen);
+  assert.deepEqual(mergeStates(m, m).badges, m.badges);
+});
+
+test('a malformed badges or filmsSeen field from another device is dropped without throwing or unlocking anything', () => {
+  const local = { ...base(), badges: { summit: 4 }, filmsSeen: ['a'] };
+  for (const bad of ['x', null, 7, [], { nope: 1, summit: 'soon', ken: -1, fullMoon: NaN, earlyWolf: Infinity }]) {
+    const m = mergeStates(local, { ...base(), badges: bad, filmsSeen: bad });
+    assert.deepEqual(m.badges, { summit: 4 });
+    assert.deepEqual(m.filmsSeen, ['a']);
+  }
+  assert.deepEqual(mergeStates(local, { ...base(), badges: ['summit'] }).badges, { summit: 4 });
+  const m = mergeStates({ ...base(), badges: 'x', filmsSeen: 'x' }, { ...base(), filmsSeen: [1, null, 'z'] });
+  assert.deepEqual(m.badges, {});
+  assert.deepEqual(m.filmsSeen, ['z']);
+});
+
+test('filmsSeen merge is capped at 500', () => {
+  const ids = (a, b) => Array.from({ length: b - a }, (_, i) => `f${String(a + i).padStart(4, '0')}`);
+  assert.equal(mergeStates({ ...base(), filmsSeen: ids(0, 400) }, { ...base(), filmsSeen: ids(300, 700) }).filmsSeen.length, 500);
+});

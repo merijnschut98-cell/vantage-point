@@ -4,7 +4,8 @@
 import { cleanParts } from './micro.js';
 import { cleanVoiceLog } from './voicelog.js';
 import { mergeUnclear, cleanUnclear } from './unclear.js';
-import { cleanPlans, cleanLessons, strings, cleanXpDays, cleanGoal, cleanMedals, cleanSpeakMedals, cleanTitles, cleanChecks, cleanTests, MEDAL_TIERS } from './storage.js';
+import { BADGES, FILMS_SEEN_CAP } from './badges.js';
+import { cleanPlans, cleanLessons, strings, cleanXpDays, cleanGoal, cleanMedals, cleanSpeakMedals, cleanTitles, cleanKenMedal, cleanChecks, cleanTests, MEDAL_TIERS } from './storage.js';
 
 const HISTORY_CAP = 200;
 const SESSIONS_CAP = 200;
@@ -17,6 +18,16 @@ const LOCAL_ONLY = ['settings', 'ui', 'plan'];
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const arr = (v) => (Array.isArray(v) ? v : []);
 const obj = (v) => (isObj(v) ? v : {});
+
+// Badges: { id: ts } for known ids only, ts a finite number >= 0. The merge keeps the earlier ts, so an unlock never goes away.
+const BADGE_IDS = new Set(BADGES.map((b) => b.id));
+const cleanBadges = (v) => Object.fromEntries(Object.entries(obj(v)).filter(([k, t]) => BADGE_IDS.has(k) && typeof t === 'number' && Number.isFinite(t) && t >= 0));
+const mergeBadges = (a, b) => {
+  const out = cleanBadges(a);
+  for (const [k, t] of Object.entries(cleanBadges(b))) out[k] = k in out ? Math.min(out[k], t) : t;
+  return out;
+};
+const cleanFilmsSeen = (v) => [...new Set(strings(v))].sort().slice(0, FILMS_SEEN_CAP);
 
 export function syncable(state) {
   const out = { ...state };
@@ -207,6 +218,9 @@ function clean(r) {
   out.unclear = cleanUnclear(r.unclear);
   out.titles = cleanTitles(r.titles);
   out.speakMedals = cleanSpeakMedals(r.speakMedals);
+  if (cleanKenMedal(r.kenMedal)) out.kenMedal = cleanKenMedal(r.kenMedal); else delete out.kenMedal;
+  out.badges = cleanBadges(r.badges);
+  out.filmsSeen = cleanFilmsSeen(r.filmsSeen);
   if (isObj(r.courses)) {
     out.courses = Object.fromEntries(Object.entries(r.courses).map(([k, c]) => [k, isObj(c) ? { ...c, ...(isObj(c.lessons) ? { lessons: cleanLessons(c.lessons) } : {}), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests) } : c]));
   }
@@ -244,6 +258,9 @@ export function mergeStates(local, remote) {
   m.xpDays = perKey(cleanXpDays(l.xpDays), r.xpDays, Math.max);
   m.dailyGoal = laterGoal(l.dailyGoal, r.dailyGoal);
   m.titles = mergeTitles(l.titles, r.titles);
+  { const a = cleanKenMedal(l.kenMedal); const b = cleanKenMedal(r.kenMedal); const k = a && b ? (b.ts < a.ts ? b : a) : (a || b); if (k) m.kenMedal = k; else delete m.kenMedal; }
+  m.badges = mergeBadges(l.badges, r.badges);
+  m.filmsSeen = cleanFilmsSeen([...strings(l.filmsSeen), ...strings(r.filmsSeen)]);
   m.speakMedals = perKey(cleanSpeakMedals(l.speakMedals), r.speakMedals, higher(tierRank));
   m.seen = perKey(l.seen, r.seen, Math.max);
   m.drillLevels = perKey(l.drillLevels, r.drillLevels, Math.max);

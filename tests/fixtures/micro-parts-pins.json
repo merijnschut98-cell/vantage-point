@@ -4506,6 +4506,377 @@
       "roles",
       "money",
       "case"
+    ],
+    "eng.cost.costprice": [
+      "lines",
+      "setup",
+      "scrap",
+      "overhead",
+      "practice"
+    ],
+    "eng.cost.hourrate": [
+      "rate",
+      "hours",
+      "fixed",
+      "interest",
+      "practice"
+    ],
+    "eng.cost.abc": [
+      "keys",
+      "steps",
+      "tdabc",
+      "capacity",
+      "practice"
+    ],
+    "eng.cost.shouldcost": [
+      "estimate",
+      "breakdown",
+      "index",
+      "learning",
+      "practice"
+    ],
+    "eng.cost.contribution": [
+      "fixedvar",
+      "extra",
+      "bottleneck",
+      "breakeven",
+      "practice"
+    ],
+    "eng.cost.makebuy": [
+      "relevant",
+      "tco",
+      "capacity",
+      "strategy",
+      "practice"
+    ],
+    "eng.cost.pricing": [
+      "words",
+      "floor",
+      "target",
+      "gap",
+      "practice"
+    ],
+    "eng.cost.profitability": [
+      "whale",
+      "cts",
+      "avoid",
+      "change",
+      "practice"
+    ],
+    "eng.cost.cashflow": [
+      "plvscash",
+      "capexopex",
+      "depr",
+      "sunk",
+      "practice"
+    ],
+    "eng.cost.capex": [
+      "payback",
+      "npv",
+      "cash",
+      "test",
+      "practice"
+    ],
+    "eng.cost.appraisal": [
+      "discount",
+      "irr",
+      "flows",
+      "practice"
+    ],
+    "eng.cost.capexboard": [
+      "board",
+      "scenarios",
+      "bias",
+      "delay",
+      "practice"
+    ],
+    "eng.cost.inventory": [
+      "stock",
+      "holding",
+      "effects",
+      "days",
+      "practice"
+    ],
+    "eng.cost.waste": [
+      "quality",
+      "scrap",
+      "rework",
+      "cashwaste",
+      "practice"
+    ],
+    "eng.cost.vsc": [
+      "abs",
+      "why",
+      "vsc",
+      "box",
+      "practice"
+    ],
+    "eng.cost.savings": [
+      "bridge",
+      "price",
+      "proof",
+      "practice"
+    ],
+    "eng.itbasics.ipaddress": [
+      "subnet",
+      "router",
+      "dns",
+      "floor"
+    ],
+    "eng.itbasics.vlan": [
+      "vlan",
+      "firewall",
+      "request",
+      "paper"
+    ],
+    "eng.itbasics.segment": [
+      "itot",
+      "patch",
+      "dmz",
+      "zones",
+      "modem"
+    ],
+    "eng.itbasics.netdesign": [
+      "flat",
+      "inventory",
+      "bandwidth",
+      "spof",
+      "measure"
+    ],
+    "eng.itbasics.server": [
+      "onprem",
+      "vm",
+      "cloud",
+      "life",
+      "limits"
+    ],
+    "eng.itbasics.saas": [
+      "models",
+      "saas",
+      "shared",
+      "latency",
+      "rhythm"
+    ],
+    "eng.itbasics.backup": [
+      "backup",
+      "rporto",
+      "cost",
+      "rule",
+      "limits"
+    ],
+    "eng.itbasics.availability": [
+      "sla",
+      "failover",
+      "fallback",
+      "chain"
+    ],
+    "eng.itbasics.tables": [
+      "basics",
+      "keys",
+      "oneplace",
+      "practice"
+    ],
+    "eng.itbasics.sql": [
+      "intro",
+      "basics",
+      "group",
+      "join",
+      "practice"
+    ],
+    "eng.itbasics.reports": [
+      "causes",
+      "time",
+      "refresh",
+      "source"
+    ],
+    "eng.itbasics.datamodel": [
+      "fanout",
+      "null",
+      "star",
+      "owner",
+      "practice"
+    ],
+    "eng.itbasics.clientserver": [
+      "client",
+      "web",
+      "layers",
+      "account",
+      "practice"
+    ],
+    "eng.itbasics.api": [
+      "api",
+      "rest",
+      "status",
+      "pattern",
+      "practice"
+    ],
+    "eng.itbasics.integration": [
+      "queue",
+      "retry",
+      "errorq",
+      "mapping",
+      "practice"
+    ],
+    "eng.itbasics.releases": [
+      "version",
+      "notes",
+      "otap",
+      "support",
+      "rollback"
+    ],
+    "eng.lines.linebasics": [
+      "follow",
+      "slowest",
+      "takt",
+      "kinds"
+    ],
+    "eng.lines.layout": [
+      "types",
+      "buffer",
+      "inspect",
+      "hard"
+    ],
+    "eng.lines.buffers": [
+      "blocked",
+      "size",
+      "refill",
+      "protect",
+      "gearbox"
+    ],
+    "eng.lines.simulation": [
+      "averages",
+      "when",
+      "validate",
+      "ramp",
+      "check"
+    ],
+    "eng.lines.robotbasics": [
+      "axes",
+      "tool",
+      "tcp",
+      "pendant",
+      "teach"
+    ],
+    "eng.lines.robots": [
+      "types",
+      "payload",
+      "cycle",
+      "guard"
+    ],
+    "eng.lines.robotcell": [
+      "cycle",
+      "swap",
+      "feeding",
+      "distance"
+    ],
+    "eng.lines.vision": [
+      "vision",
+      "offline",
+      "collab",
+      "fit",
+      "takt"
+    ],
+    "eng.lines.errors": [
+      "why",
+      "shingo",
+      "strength",
+      "see"
+    ],
+    "eng.lines.pokayoke": [
+      "levels",
+      "sensors",
+      "interlock",
+      "inspect",
+      "false"
+    ],
+    "eng.lines.sensors": [
+      "start",
+      "light",
+      "force",
+      "validate",
+      "proof"
+    ],
+    "eng.lines.detection": [
+      "pfmea",
+      "order",
+      "escapes",
+      "reaction",
+      "rabbit"
+    ],
+    "eng.lines.variants": [
+      "what",
+      "ways",
+      "batch",
+      "cost",
+      "coffee"
+    ],
+    "eng.lines.linechange": [
+      "recipe",
+      "parts",
+      "smed",
+      "servo"
+    ],
+    "eng.lines.mixed": [
+      "what",
+      "balance",
+      "sums",
+      "rules",
+      "supply"
+    ],
+    "eng.lines.sequencing": [
+      "level",
+      "pattern",
+      "frozen",
+      "flex"
+    ],
+    "eng.lines.plc": [
+      "three",
+      "io",
+      "scan",
+      "steps"
+    ],
+    "eng.lines.safety": [
+      "assess",
+      "estop",
+      "pl",
+      "ce"
+    ],
+    "eng.lines.oee_auto": [
+      "oee",
+      "states",
+      "bottleneck",
+      "linked",
+      "robot"
+    ],
+    "eng.lines.stoppages": [
+      "log",
+      "pareto",
+      "mes",
+      "routine"
+    ],
+    "eng.lines.autobasics": [
+      "four",
+      "labour",
+      "volvar",
+      "quality"
+    ],
+    "eng.lines.payback": [
+      "formula",
+      "net",
+      "shifts"
+    ],
+    "eng.lines.business": [
+      "case",
+      "cost",
+      "flex",
+      "notauto",
+      "benefits"
+    ],
+    "eng.lines.risk": [
+      "npv",
+      "numbers",
+      "fail",
+      "sens"
     ]
   }
 }

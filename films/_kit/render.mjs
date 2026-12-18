@@ -9,8 +9,8 @@
 // (Playwright), and pipes the frames and the narration track into ffmpeg:
 // H.264 (yuv420p, crf 26, faststart) and AAC in an MP4.
 //
-// Writes films-out/<id>/<lang>.mp4 (git-ignored; uploaded to the public
-// Supabase bucket `films` as <id>/<lang>.mp4), the poster
+// Writes films-out/<id>/<lang>.mp4 (git-ignored; Merijn uploads it to the Cloudflare R2
+// bucket `vantage-films` as <id>/<lang>.mp4, see docs/cloudflare-r2-films.md), the poster
 // src/content/courses/films/<id>.jpg, a 390 px phone check
 // films-out/<id>/<lang>.phone.jpg, and records duration, size and scene starts
 // in src/content/courses/films/manifest.json. --seconds renders only the start

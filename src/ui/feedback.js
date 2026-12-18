@@ -1,3 +1,4 @@
+import { badgeName } from '../core/badges.js';
 import { h, aiErrorText, bestLabel } from './dom.js';
 import { ico } from './icons.js';
 import { updateBests } from '../core/bests.js';
@@ -73,10 +74,12 @@ export function renderFeedback(app, params, root) {
     // already picked a new one on this screen.
     if (params.fixUsed && !st.fixChosen && (app.state.ui || {}).nextFix) app.setState({ ...app.state, ui: { ...app.state.ui, nextFix: null } });
     const now = Date.now();
-    const { state, xp, levelUp, completedQuests = [], newBests = [], newMilestones = [], medals = [], speakMedals = [], titles = [], goalReached = false } = applyRound(app.state, {
+    const { state, xp, levelUp, completedQuests = [], newBests = [], newMilestones: reachedMs = [], badges: ruleBadges = [], medals = [], speakMedals = [], titles = [], goalReached = false } = applyRound(app.state, {
       prompt, transcript, durationS, targetS, metrics, lang, mode,
       rating: st.rating, coach: st.coach, prepS, retry: !!previous, cleanRun: clean, modifier, selfFix: st.selfFix || '',
     }, app.today(), now);
+    // Milestones and the rule badges (Early wolf, Comeback…) are told as one list of badges unlocked.
+    const newMilestones = [...reachedMs, ...ruleBadges];
     // Recording on: keep it to listen back to (this device only, the last 20).
     // Same timestamp as the history entry, so a listen-back can find its round.
     if (audio && app.state.settings.record) {
@@ -89,7 +92,7 @@ export function renderFeedback(app, params, root) {
     else if (completedQuests.length) play('quest', app.state.settings);
     completedQuests.forEach((id, i) => setTimeout(() => app.toast(`${t('questDone')}: ${t(`quest_${id}`)} · +15 XP`), i * 900));
     if (newMilestones.length) {
-      const msg = newMilestones.length === 1 ? t('milestoneToast', t(`ms_${newMilestones[0]}`)) : t('milestonesToast', newMilestones.length);
+      const msg = newMilestones.length === 1 ? t('badgeUnlocked', badgeName(t, newMilestones[0])) : t('badgesUnlockedToast', newMilestones.length);
       setTimeout(() => app.toast(msg), completedQuests.length * 900);
     }
     // v16 flair: a title, medal or the daily goal outside a lesson session

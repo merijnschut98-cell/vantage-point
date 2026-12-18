@@ -97,3 +97,8 @@ test('a line that is left out leaves no "null" on the screen (seen in the browse
     assert.ok(!/null|undefined/.test(texts(el)), `${JSON.stringify(over)}: ${texts(el)}`);
   }
 });
+
+test('a badge earned in a part is told on the finish card', () => {
+  const el = partFinish(app(), { ...base, badges: ['earlyWolf'], onNext() {}, onLater() {} }, { play: () => {} });
+  assert.match(texts(el), /Vroege wolf/);
+});
