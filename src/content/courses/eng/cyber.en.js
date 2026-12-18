@@ -914,6 +914,93 @@ export default {
           "why": "IEC 62443 splits the tasks over three roles. The plant remains owner of the risk, but can set requirements for the other two."
         }
       ],
+      "parts": [
+        {
+          "id": "differs",
+          "title": "Why OT is different",
+          "teach": [
+            "OT security is a field of its own. Installations last 15 to 25 years, old protocols (the agreed languages between machines) often have no password check, and the consequences are physical: broken machines, environmental damage, danger to people.\n\nWell-known examples: Stuxnet (discovered in 2010) sabotaged centrifuges in Iran by manipulating PLCs. TRITON (2017) targeted the safety system of a petrochemical plant in Saudi Arabia: the system that shuts an installation down safely when things go wrong."
+          ],
+          "why": [
+            "A plant machine is built to run for decades and to behave safely, not to be updated often. When it fails it breaks things or hurts people, so quick IT habits such as frequent patching do not simply carry over."
+          ],
+          "simpler": [
+            "Think of a lighthouse next to a phone. A phone is replaced every few years and updated every week. A lighthouse stands for generations, cannot be switched off for a night, and when it fails ships are in danger. OT is the lighthouse, so it needs its own way of staying safe."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "standard",
+          "title": "The standard series",
+          "teach": [
+            "IEC 62443 is the international series of standards for securing an industrial automation and control system (IACS): PLCs, HMIs, SCADA and the networks between them. It comes from the US ISA99 committee and the IEC.\n\nIt has four groups: general (part 1), policies and procedures for the plant (part 2), system requirements (part 3) and component requirements (part 4). You do not need the numbers; you do need who does what."
+          ],
+          "why": [
+            "A plant is a chain of owner, builders and makers. One series with a part for each link lets every party ask the next one for the same things, in the same words."
+          ],
+          "simpler": [
+            "Think of a building code. The owner, the builder and the maker of doors and windows all follow one rulebook, each with their own chapter. IEC 62443 is that rulebook for plant security, so you can ask each party for exactly what you need."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "roles",
+          "title": "Three roles",
+          "teach": [
+            "Three roles share the work, and each delivers something different. The asset owner, the plant, owns the installation and runs a security programme (part 2-1). The service provider, such as the system integrator or maintenance firm, builds or maintains it; part 2-4 describes what you may require of him. The product supplier makes the PLCs, HMIs and software: a secure development process (part 4-1) and components that meet part 4-2.\n\nSo in a purchase contract you can ask for exactly what you need."
+          ],
+          "why": [
+            "Security can fail in what is made, in how it is built and in how it is run, and each sits in other hands. Naming who delivers what lets you write it into a contract."
+          ],
+          "simpler": [
+            "Think of a restaurant. The maker builds safe ovens, the installer fits them properly, and the owner keeps the kitchen clean and follows the rules. If it is unclear who does which, nobody can be held to account. The three roles make that clear."
+          ],
+          "ask": [
+            "r1",
+            "r5"
+          ]
+        },
+        {
+          "id": "depth",
+          "title": "Defence in depth",
+          "teach": [
+            "The core idea is defence in depth: never rely on one measure. Layers are, for example, a locked cabinet (physical), zones and firewalls (network), personal accounts, switching off unused services and USB ports (hardening), monitoring and procedures.\n\nIf one layer fails, the next still holds the attacker up. For the consultant this means: security belongs in the machine specification (URS, user requirement specification), not only at handover."
+          ],
+          "why": [
+            "No single measure is perfect, and attackers look for the gap in whichever one you pick. With several different layers the gap in one is covered by another, so the attacker has to get through all of them."
+          ],
+          "simpler": [
+            "Think of a castle with a moat, a wall, a gate, guards and an inner keep. One layer may be crossed, but the next one stops the intruder and gives the guards time to notice. Plant security stacks layers in the same way."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "purchase",
+          "title": "Security in the purchase",
+          "teach": [
+            "Experts debate certification. There are certificates for components and development processes (such as ISASecure), but many plants mainly use the standard as a purchasing checklist.\n\nTypical mistake: buying a new line and only starting on security at the factory acceptance test (FAT). By then default passwords and open ports are built in. Sharp question: “Does our machine specification say which IEC 62443 requirements the supplier must meet?”"
+          ],
+          "why": [
+            "Default passwords and open ports get built in at the factory, where avoiding them is cheap. Once the line stands, removing them costs a lot, so the demand belongs in the specification before the order."
+          ],
+          "simpler": [
+            "Think of building a house. Asking for a good lock on the door while it is being built is easy and cheap. Cutting out the door later to fit one is expensive. Writing the security demands in the specification is asking for the lock before the builder starts."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "A plant writes the specification (URS) for a new packaging line.\n\nStep 1: the plant is the asset owner and decides which zone the line goes into and how strictly that zone must be secured. Step 2: the system integrator, as service provider, must work to IEC 62443-2-4: no default passwords, unused ports closed, a list of all connections. Step 3: the components must demonstrably meet IEC 62443-4-2, or the supplier explains what is missing. Step 4: remote access only through the plant’s jump host. Step 5: all of this is tested at the FAT."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
+      ],
       "said": "What the OT engineer says: “If it is not in the URS, we get default passwords and an open USB port. Afterwards we pay for extras.”",
       "recall": [
         {
@@ -939,12 +1026,15 @@ export default {
           "why": "The product supplier makes PLCs, HMIs and software. Part 4-1 covers his development process, part 4-2 what the components must be able to do."
         },
         {
-          "q": "A line from 2012 has HMIs on Windows 7. Free support for Windows 7 ended in January 2020. The line must run until 2032. How many years does it then run without free security updates?",
-          "number": 12,
-          "tolerance": 0.5,
-          "unit": "years",
-          "hint": "Count from the year support ended to the year the line is taken out.",
-          "why": "2032 − 2020 = 12 years without free updates. Microsoft sold paid extensions until 2023; after that only shielding is left, which is why zones and firewalls matter so much in OT."
+          "q": "A line from 2012 has HMIs on Windows 7, for which free support ended in January 2020. The line must run until 2032. What does that mean for its security?",
+          "options": [
+            "It runs for years without free security updates, so shielding with zones and firewalls matters even more",
+            "Nothing special: an HMI on old Windows is not a security target for attackers",
+            "The line must be replaced at once, because Windows 7 may not legally run any more",
+            "The supplier of the line has to keep the Windows 7 HMIs up to date"
+          ],
+          "answer": "It runs for years without free security updates, so shielding with zones and firewalls matters even more",
+          "why": "After the end of support the flaws that are found stay open. In OT you often cannot replace the HMI quickly, so shielding the line becomes the main defence."
         },
         {
           "q": "Management wants to secure the plant mainly with one strong firewall. What is the objection from defence in depth?",
@@ -956,6 +1046,41 @@ export default {
           ],
           "answer": "If that one layer fails, nothing else stops the attacker",
           "why": "No measure is perfect. Physical, network, accounts, hardening and monitoring together hold an attacker up if one layer fails."
+        },
+        {
+          "q": "Put the steps of the packaging line purchase in order.",
+          "kind": "order",
+          "items": [
+            "The plant decides which zone the line goes into and how strict it must be",
+            "The integrator works to the service-provider part (2-4): no default passwords, a list of connections",
+            "The components must meet the component part (4-2), or the supplier explains what is missing",
+            "Remote access is only allowed through the plant’s jump host",
+            "Everything is tested at the factory acceptance test"
+          ],
+          "why": "The asset owner starts, because the zone and its strictness set the demands. The test at the end checks that the rest was delivered."
+        },
+        {
+          "q": "Match each party or idea to what it delivers.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Asset owner",
+              "Owns the installation and runs a security programme"
+            ],
+            [
+              "Service provider",
+              "Builds or maintains the system, as part 2-4 describes"
+            ],
+            [
+              "Product supplier",
+              "Makes the PLCs, HMIs and software"
+            ],
+            [
+              "Defence in depth",
+              "Several layers, so one failure does not open everything"
+            ]
+          ],
+          "why": "Each IEC 62443 role has its own deliverable, and defence in depth is the idea that no single layer carries the whole defence."
         }
       ],
       "situation": {
@@ -994,18 +1119,7 @@ export default {
           "term": "Defence in depth",
           "def": "Several layers of measures, so one failing layer does not give an attacker a free run."
         }
-      ],
-      "teach": [
-        "OT security is a field of its own. Installations last 15 to 25 years, old protocols often have no password check (see IT fundamentals), and the consequences are physical: broken machines, environmental damage, danger to people.\n\nWell-known examples: Stuxnet (discovered in 2010) sabotaged centrifuges in Iran by manipulating PLCs. TRITON (2017) targeted the safety system of a petrochemical plant in Saudi Arabia: the system that shuts an installation down safely when things go wrong.",
-        "IEC 62443 is the international series of standards for securing an industrial automation and control system (IACS): PLCs, HMIs, SCADA and the networks between them. It comes from the US ISA99 committee and the IEC.\n\nIt has four groups: general (part 1), policies and procedures for the plant (part 2), system requirements (part 3) and component requirements (part 4). You do not need the numbers; you do need who does what.",
-        "In IT/OT on the shop floor you met the three roles; here is what each delivers. The asset owner, the plant, owns the installation and runs a security programme (part 2-1). The service provider, such as the system integrator or maintenance firm, builds or maintains it; part 2-4 describes what you may require of him. The product supplier makes the PLCs, HMIs and software: a secure development process (part 4-1) and components that meet part 4-2.\n\nSo in a purchase contract you can ask for exactly what you need.",
-        "The core idea is defence in depth: never rely on one measure. Layers are, for example, a locked cabinet (physical), zones and firewalls (network, see IT fundamentals), personal accounts, switching off unused services and USB ports (hardening), monitoring and procedures.\n\nIf one layer fails, the next still holds the attacker up. For the consultant this means: security belongs in the machine specification (URS, user requirement specification), not only at handover.",
-        "Experts debate certification. There are certificates for components and development processes (such as ISASecure), but many plants mainly use the standard as a purchasing checklist.\n\nTypical mistake: buying a new line and only starting on security at the factory acceptance test (FAT). By then default passwords and open ports are built in. Sharp question: “Does our machine specification say which IEC 62443 requirements the supplier must meet?”"
-      ],
-      "example": {
-        "kind": "worked",
-        "text": "A plant writes the specification (URS) for a new packaging line.\n\nStep 1: the plant is the asset owner and decides which zone the line goes into and how strictly that zone must be secured. Step 2: the system integrator, as service provider, must work to IEC 62443-2-4: no default passwords, unused ports closed, a list of all connections. Step 3: the components must demonstrably meet IEC 62443-4-2, or the supplier explains what is missing. Step 4: remote access only through the plant’s jump host. Step 5: all of this is tested at the FAT."
-      }
+      ]
     },
     {
       "id": "eng.cyber.zones",
@@ -1024,6 +1138,93 @@ export default {
           "why": "A safety system is the last line of defence. It gets its own zone with stricter requirements, so a problem in the control system does not reach it."
         }
       ],
+      "parts": [
+        {
+          "id": "method",
+          "title": "The method in five steps",
+          "teach": [
+            "Zones and conduits are groups of devices and the controlled connections between them. IEC 62443-3-2 gives a fixed method to work them out, in short:\n\nStep 1: define the system under consideration: what belongs to it and where does it end? Step 2: an initial risk assessment: what is the worst that can happen? Step 3: divide into zones and conduits. Step 4: a detailed risk assessment per zone, which sets its security level (next lesson). Step 5: record the requirements; the asset owner approves them."
+          ],
+          "why": [
+            "Risk decides how strict a zone must be, but you can only judge risk once you know what the system is. So the method goes from scope to a first risk check, to zones, and back to risk in detail."
+          ],
+          "simpler": [
+            "Think of planning the fire safety of a site. You first decide which buildings you mean, then what could burn, then divide them into fire compartments, then check each compartment closely. The zones method follows the same order."
+          ],
+          "ask": [
+            "r0",
+            "r5"
+          ]
+        },
+        {
+          "id": "zone",
+          "title": "What belongs in a zone",
+          "teach": [
+            "A zone is a group of devices with the same security requirements. Rules of thumb for grouping: group what has the same function, the same risk and the same owner. Keep the office (IT) and control (OT) apart.\n\nPut a safety system (safety instrumented system, SIS) in a zone of its own. Treat wireless devices and service technicians’ temporarily connected laptops separately, as well as devices of outside parties."
+          ],
+          "why": [
+            "What shares a function, a risk and an owner can share one set of rules and defences. Mixing things with different risks forces the strictest rule on everything, or leaves weak spots open."
+          ],
+          "simpler": [
+            "Think of the rooms of a hospital. Operating theatres, wards and the canteen each have their own rules for who may enter. Putting them in one open room would force everybody to follow either every rule or none. A zone groups what needs the same protection."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "conduit",
+          "title": "Conduits and data diodes",
+          "teach": [
+            "A conduit is the connection between two zones. For each conduit you record: which zones, which protocols and ports, which direction, and who the owner is. The fewer conduits, the less there is to manage.\n\nThe strictest form is a data diode: hardware that literally lets traffic go one way only, for example measurements from OT to the office. Nothing can physically get back through."
+          ],
+          "why": [
+            "Every connection between zones is a way in or out. Few connections, each with fixed ports and direction, leave fewer places to watch. A data diode makes the other direction physically impossible."
+          ],
+          "simpler": [
+            "Think of a castle with a few gates, each with a guard who knows which carts may pass. More gates need more guards. A data diode is a gate with a one-way turnstile: things can go out, and nothing can come back in."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "layout",
+          "title": "A typical plant layout",
+          "teach": [
+            "A common layout in a plant: an office zone, a DMZ (in-between network), a zone for plant-wide systems such as MES, historian and SCADA server, a cell zone per line with PLCs and HMIs, and a zone of its own for the safety system.\n\nThe layers of the plant (ISA-95 and the Purdue model) are taught in the module IT/OT on the shop floor. Zones do not have to follow those layers exactly: they follow the risk."
+          ],
+          "why": [
+            "Several layers should stand between the internet and the machines. The in-between network and the plant-wide systems zone keep the cells from being reached straight from the office. Zones follow risk, not the layers on a drawing."
+          ],
+          "simpler": [
+            "Think of a harbour with an outer gate, a customs area, a warehouse zone and then the quays. A truck passes each checkpoint in turn. The plant layout works the same way: office, in-between network, plant systems and then the cells with the machines."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "A food plant has an office, a DMZ, plant-wide systems (MES, historian), three production lines and an ammonia cooling plant with a safety system.\n\nStep 1, zones: office, DMZ, plant systems, line 1, line 2, line 3, cooling with safety system: seven zones. Step 2, conduits: office–DMZ, DMZ–plant systems, plant systems to each line (three), plant systems–cooling: six conduits. Step 3: the cooling only sends measurements out, so it gets a data diode. Step 4: for each conduit, note which ports and which direction."
+          },
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "finer",
+          "title": "How fine, and hidden paths",
+          "teach": [
+            "Experts debate how fine to go: one zone per line or per hall? Finer gives more control, but more conduits and rules to maintain.\n\nTypical mistake: zones on paper, while in reality everything hangs on one switch in one VLAN (virtual network). Or USB sticks and a 4G modem as invisible conduits. Sharp question: “Which connections really go in and out of this zone, including USB and 4G?”"
+          ],
+          "why": [
+            "A zone only exists if its boundary is real. A shared switch, a USB stick or a 4G modem goes around the boundary and turns the zone into a drawing. Finer zones give more control but add rules to maintain."
+          ],
+          "simpler": [
+            "Think of a house with a fence drawn on the plan. If the fence has a gap, or a ladder leans against it, the fence on paper protects nothing. USB sticks and 4G modems are the gaps and ladders of a plant, so they have to be counted too."
+          ],
+          "ask": [
+            "r2"
+          ]
+        }
+      ],
       "said": "What the OT engineer says: “Nice drawing, but the service technician just plugs his laptop into the line 2 switch. That is a conduit too.”",
       "recall": [
         {
@@ -1038,12 +1239,15 @@ export default {
           "why": "First know what you are looking at and where it ends; then the risks, and only then the zones and conduits."
         },
         {
-          "q": "A plant has the zones office, DMZ, plant systems, five line zones and one zone with a safety system connected only to line 2. The office talks only to the DMZ, the DMZ to the plant systems, and the plant systems to each line. How many conduits are there?",
-          "number": 8,
-          "tolerance": 0.5,
-          "unit": "conduits",
-          "hint": "Count one conduit per connection between two zones. Start at the office and work towards the lines and the safety system.",
-          "why": "Office–DMZ (1), DMZ–plant systems (1), plant systems to five lines (5), safety system–line 2 (1): 8 in total."
+          "q": "A food plant adds a sixth production line that connects only to the plant-wide systems zone. What does that add to the zone layout?",
+          "options": [
+            "One zone and one conduit, with ports, direction and owner recorded",
+            "One zone, because the connection falls under the plant systems zone already",
+            "One conduit, because a line does not need a zone of its own",
+            "Nothing, as long as the line hangs on the same switch as the others"
+          ],
+          "answer": "One zone and one conduit, with ports, direction and owner recorded",
+          "why": "A new group of devices with its own risk is a new zone, and its connection is a conduit that needs its ports, direction and owner. Sharing a switch would hide the boundary."
         },
         {
           "q": "Why must USB sticks count in a zone layout?",
@@ -1066,6 +1270,34 @@ export default {
           ],
           "answer": "It physically lets traffic go one way only",
           "why": "A data diode lets measurements out, for example, but nothing can get back into the zone."
+        },
+        {
+          "q": "Which of these get a zone of their own, or are kept apart from the rest? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "The safety system (SIS) of the plant",
+            "Wireless devices on the plant floor",
+            "Three PLCs of one line, same owner, same risk",
+            "Devices of outside parties"
+          ],
+          "answers": [
+            "The safety system (SIS) of the plant",
+            "Wireless devices on the plant floor",
+            "Devices of outside parties"
+          ],
+          "why": "A safety system, wireless devices, service laptops and outside parties each carry their own risk. Devices with the same function, risk and owner belong together."
+        },
+        {
+          "q": "Put the steps of the zone method in order.",
+          "kind": "order",
+          "items": [
+            "Define the system under consideration",
+            "Make an initial risk assessment",
+            "Divide into zones and conduits",
+            "Make a detailed risk assessment per zone",
+            "Record the requirements and let the asset owner approve them"
+          ],
+          "why": "Each step feeds the next: you need the scope before the risk, the risk before the zones and the zones before the detailed per-zone risk."
         }
       ],
       "situation": {
@@ -1104,18 +1336,7 @@ export default {
           "term": "Data diode",
           "def": "Hardware that physically lets traffic go one way only."
         }
-      ],
-      "teach": [
-        "In IT fundamentals you met zones and conduits: groups of devices and the controlled connections between them. IEC 62443-3-2 gives a fixed method to work them out, in short:\n\nStep 1: define the system under consideration: what belongs to it and where does it end? Step 2: an initial risk assessment: what is the worst that can happen? Step 3: divide into zones and conduits. Step 4: a detailed risk assessment per zone, which sets its security level (next lesson). Step 5: record the requirements; the asset owner approves them.",
-        "A zone is a group of devices with the same security requirements. Rules of thumb for grouping: group what has the same function, the same risk and the same owner. Keep the office (IT) and control (OT) apart.\n\nPut a safety system (safety instrumented system, SIS) in a zone of its own. Treat wireless devices and service technicians’ temporarily connected laptops separately, as well as devices of outside parties.",
-        "A conduit is the connection between two zones. For each conduit you record: which zones, which protocols and ports, which direction, and who the owner is. The fewer conduits, the less there is to manage.\n\nThe strictest form is a data diode: hardware that literally lets traffic go one way only, for example measurements from OT to the office. Nothing can physically get back through.",
-        "A common layout in a plant: an office zone, a DMZ (in-between network), a zone for plant-wide systems such as MES, historian and SCADA server, a cell zone per line with PLCs and HMIs, and a zone of its own for the safety system.\n\nThe layers of the plant (ISA-95 and the Purdue model) are taught in the module IT/OT on the shop floor. Zones do not have to follow those layers exactly: they follow the risk.",
-        "Experts debate how fine to go: one zone per line or per hall? Finer gives more control, but more conduits and rules to maintain.\n\nTypical mistake: zones on paper, while in reality everything hangs on one switch in one VLAN (virtual network). Or USB sticks and a 4G modem as invisible conduits. Sharp question: “Which connections really go in and out of this zone, including USB and 4G?”"
-      ],
-      "example": {
-        "kind": "worked",
-        "text": "A food plant has an office, a DMZ, plant-wide systems (MES, historian), three production lines and an ammonia cooling plant with a safety system.\n\nStep 1, zones: office, DMZ, plant systems, line 1, line 2, line 3, cooling with safety system: seven zones. Step 2, conduits: office–DMZ, DMZ–plant systems, plant systems to each line (three), plant systems–cooling: six conduits. Step 3: the cooling only sends measurements out, so it gets a data diode. Step 4: for each conduit, note which ports and which direction."
-      }
+      ]
     },
     {
       "id": "eng.cyber.seclevels",
@@ -1132,6 +1353,95 @@ export default {
           ],
           "answer": "SL 3 keeps out attackers with OT knowledge and more means",
           "why": "The levels rise with the attacker’s strength. SL 2 stops a deliberate attack with simple means, SL 3 an organised group with knowledge of industrial systems."
+        }
+      ],
+      "parts": [
+        {
+          "id": "levels",
+          "title": "Four levels of attacker",
+          "teach": [
+            "A security level (SL) says how strong an attacker a zone must withstand. SL 1: accidental or casual misuse, such as a technician plugging in the wrong laptop. SL 2: deliberate, with simple means and general skills. SL 3: deliberate, with sophisticated means, knowledge of industrial systems and moderate resources, such as an organised criminal group. SL 4: the same with extensive resources and high motivation, such as a state."
+          ],
+          "why": [
+            "Plants face different attackers, so the standard names the attacker a zone must hold off. That turns “how secure is secure enough” into a concrete choice for each zone."
+          ],
+          "simpler": [
+            "Think of bike locks. A thin lock stops a passer-by with a sudden idea. A thick one stops a thief with a tool. A garage vault is meant for a professional crew. A security level says which kind of intruder you design the lock for."
+          ],
+          "ask": [
+            "r2",
+            "r5"
+          ]
+        },
+        {
+          "id": "kinds",
+          "title": "Target, capability, achieved",
+          "teach": [
+            "There are three kinds. The target level (SL-T) follows from the risk assessment: this is how strict this zone must be. The capability level (SL-C) is what a component or system can deliver, if it is set up correctly. The achieved level (SL-A) is what you have really reached in practice.\n\nIf the achieved level is below the target, you have a gap and need extra measures."
+          ],
+          "why": [
+            "Three levels answer three questions: what the zone needs, what a product can do, and what you really have. Comparing them shows where the gap is."
+          ],
+          "simpler": [
+            "Think of an exam. The target is the pass mark, the capability is what the student can do on a good day, and the achieved level is the actual result. The gap between result and pass mark shows what still needs extra measures."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "vector",
+          "title": "A row of seven",
+          "teach": [
+            "An SL is not one number but a row of seven: one per foundational requirement. The seven are: identification and authentication, use control, system integrity, data confidentiality, restricted data flow, timely response to events and resource availability.\n\nA cell zone may, for example, have target 2 for most requirements, but 3 for restricted data flow, because a vulnerable safety system sits behind it."
+          ],
+          "why": [
+            "A zone can be strong in one respect and weak in another, such as good at login but poor at limiting data flow. One number would hide that, so each requirement gets its own level."
+          ],
+          "simpler": [
+            "Think of a school report with a grade per subject instead of one average. A student can score high in maths and low in languages. The row of seven levels shows where a zone is strong and where it falls short."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "A cell zone has as its target level, per foundational requirement 1 to 7: 2, 2, 2, 1, 3, 2, 2. The new HMI you want to install has as its capability level: 1, 2, 2, 1, 2, 2, 2. Requirement 1 (identification and authentication) falls short because the HMI only knows a shared login.",
+            "ask": "On which foundational requirements does the HMI fall short, and which measure fits each?",
+            "reveal": "Two gaps: requirement 1 (capability 1, target 2) and requirement 5, restricted data flow (capability 2, target 3).\n\nRequirement 1: personal logins through a central service, or a compensating control such as badge login on a layer in front of it. Requirement 5: solve it at zone level, with a conduit with strict firewall rules or a data diode. The other five requirements are met."
+          },
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "choose",
+          "title": "Choosing levels in practice",
+          "teach": [
+            "In practice many plants choose target 2 for ordinary cell zones and 3 for critical parts; target 4 is rare and expensive. Ask suppliers for the capability level per component, preferably shown with a certificate under IEC 62443-4-2 (such as ISASecure), otherwise with their own declaration.\n\nIf a component has a lower capability level than the zone’s target, you make up for it with measures at zone level, such as a stricter conduit."
+          ],
+          "why": [
+            "Higher levels ask for more protection and cost more, and most plants face attackers of ordinary skill. So a level is raised only where the risk is high, and the rest is made up at zone level."
+          ],
+          "simpler": [
+            "Think of the locks of a house. The front door gets a strong lock, the garden shed a simple one, and a weak window latch is secured with a bar. Plants choose levels the same way: strict where the risk is high, and extra measures around a weak part."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "marketing",
+          "title": "Reading a supplier’s claim",
+          "teach": [
+            "Experts warn about marketing: “our PLC is SL 2” means at most capability level 2, and only if set up correctly. It says nothing about your zone.\n\nTypical mistakes: demanding target 4 everywhere, which is unaffordable, or picking a target level without a risk assessment behind it. Sharp question: “Which target level belongs to this zone, and which risk assessment is it based on?”"
+          ],
+          "why": [
+            "A product’s level only says what it could deliver in the best set-up. Your zone also depends on how it is configured and what surrounds it, so the label on a product cannot answer for the zone."
+          ],
+          "simpler": [
+            "Think of a car sold as five-star safe. The rating describes the car under test conditions, not how you drive it or whether the belts are on. A component with a security level is the same: the zone only reaches that level if everything around it is set up well."
+          ],
+          "ask": [
+            "r3"
+          ]
         }
       ],
       "said": "What the supplier says: “Our PLC is certified for SL 2.” What the OT engineer says back: “Good. And how do I set it up so my zone reaches that too?”",
@@ -1176,6 +1486,45 @@ export default {
           ],
           "answer": "A component’s SL-C is not the zone’s SL-A",
           "why": "The achieved level depends on the settings, the other components and the zone’s conduits. A certified PLC with a default password does not reach it."
+        },
+        {
+          "q": "Which of these are sensible in practice? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "A target of 2 for ordinary cell zones and 3 for critical parts",
+            "A target of 4 everywhere, to be safe",
+            "Asking suppliers for the capability level per component",
+            "A stricter conduit to make up for a component with a lower capability level"
+          ],
+          "answers": [
+            "A target of 2 for ordinary cell zones and 3 for critical parts",
+            "Asking suppliers for the capability level per component",
+            "A stricter conduit to make up for a component with a lower capability level"
+          ],
+          "why": "Many plants pick 2 for ordinary cells and 3 for critical parts, ask suppliers for capability levels, and make up gaps at zone level. Target 4 everywhere is unaffordable and not tied to a risk assessment."
+        },
+        {
+          "q": "Match each security level to the attacker it is meant for.",
+          "kind": "match",
+          "pairs": [
+            [
+              "SL 1",
+              "Accidental or casual misuse"
+            ],
+            [
+              "SL 2",
+              "Deliberate, with simple means and general skills"
+            ],
+            [
+              "SL 3",
+              "Sophisticated means, OT knowledge, moderate resources"
+            ],
+            [
+              "SL 4",
+              "The same with extensive resources and high motivation"
+            ]
+          ],
+          "why": "Each step up assumes a stronger attacker, from a technician’s mistake up to a state."
         }
       ],
       "situation": {
@@ -1210,20 +1559,7 @@ export default {
           "term": "Foundational requirement",
           "def": "One of IEC 62443’s seven security areas, such as identification or restricted data flow."
         }
-      ],
-      "teach": [
-        "A security level (SL) says how strong an attacker a zone must withstand. SL 1: accidental or casual misuse, such as a technician plugging in the wrong laptop. SL 2: deliberate, with simple means and general skills. SL 3: deliberate, with sophisticated means, knowledge of industrial systems and moderate resources, such as an organised criminal group. SL 4: the same with extensive resources and high motivation, such as a state.",
-        "There are three kinds. The target level (SL-T) follows from the risk assessment: this is how strict this zone must be. The capability level (SL-C) is what a component or system can deliver, if it is set up correctly. The achieved level (SL-A) is what you have really reached in practice.\n\nIf the achieved level is below the target, you have a gap and need extra measures.",
-        "An SL is not one number but a row of seven: one per foundational requirement. The seven are: identification and authentication, use control, system integrity, data confidentiality, restricted data flow, timely response to events and resource availability.\n\nA cell zone may, for example, have target 2 for most requirements, but 3 for restricted data flow, because a vulnerable safety system sits behind it.",
-        "In practice many plants choose target 2 for ordinary cell zones and 3 for critical parts; target 4 is rare and expensive. Ask suppliers for the capability level per component, preferably shown with a certificate under IEC 62443-4-2 (such as ISASecure), otherwise with their own declaration.\n\nIf a component has a lower capability level than the zone’s target, you make up for it with measures at zone level, such as a stricter conduit.",
-        "Experts warn about marketing: “our PLC is SL 2” means at most capability level 2, and only if set up correctly. It says nothing about your zone.\n\nTypical mistakes: demanding target 4 everywhere, which is unaffordable, or picking a target level without a risk assessment behind it. Sharp question: “Which target level belongs to this zone, and which risk assessment is it based on?”"
-      ],
-      "example": {
-        "kind": "faded",
-        "text": "A cell zone has as its target level, per foundational requirement 1 to 7: 2, 2, 2, 1, 3, 2, 2. The new HMI you want to install has as its capability level: 1, 2, 2, 1, 2, 2, 2. Requirement 1 (identification and authentication) falls short because the HMI only knows a shared login.",
-        "ask": "On which foundational requirements does the HMI fall short, and which measure fits each?",
-        "reveal": "Two gaps: requirement 1 (capability 1, target 2) and requirement 5, restricted data flow (capability 2, target 3).\n\nRequirement 1: personal logins through a central service, or a compensating control such as badge login on a layer in front of it. Requirement 5: solve it at zone level, with a conduit with strict firewall rules or a data diode. The other five requirements are met."
-      }
+      ]
     },
     {
       "id": "eng.cyber.otpatch",
@@ -1242,6 +1578,95 @@ export default {
           "why": "Untested patches can stop a line, and doing nothing leaves the hole open. Reduce the risk now, for example with stricter firewall rules, and patch as planned."
         }
       ],
+      "parts": [
+        {
+          "id": "remote",
+          "title": "Safe remote access",
+          "teach": [
+            "Remote access runs through a jump host, a controlled stepping-stone computer in the plant network that outside technicians must pass. Good practice on top: a personal account per technician, MFA, a session the plant releases each time and then closes again, a time window, recording or logging of what happens, and access to only that one machine.\n\nIn incident reports, poorly secured remote access keeps coming back as a way in, often through software that is always on."
+          ],
+          "why": [
+            "Remote access is a door that is open to the outside by design. Tying it to a person, a session and a log keeps the door shut when nobody needs it, and shows who went through."
+          ],
+          "simpler": [
+            "Think of a builder who must work in your house while you are away. You do not give him a key for good. You open the door for the job, note who came in and when, and lock up when he leaves."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "cvss",
+          "title": "CVE, CVSS and KEV",
+          "teach": [
+            "A CVE (Common Vulnerabilities and Exposures) is the public number of a known vulnerability, such as CVE-2017-0144: the Windows flaw NotPetya used in 2017. The CVSS score (Common Vulnerability Scoring System) gives the severity from 0 to 10.\n\nBut in OT the score alone is not enough. What counts is: can an attacker reach the flaw from where he is, and is it already being exploited? CISA’s KEV catalogue (known exploited vulnerabilities) lists flaws that are demonstrably exploited: a stronger signal than the score."
+          ],
+          "why": [
+            "A score measures how bad a flaw could be in general, not whether anyone can reach it in your plant or is using it. Reachability and actual use decide the real risk."
+          ],
+          "simpler": [
+            "Think of a storm warning that says the storm is very severe. It does not tell you whether it will pass over your village. For a flaw, the score is how severe the storm is. You still ask: can it reach us, and is it already hitting others?"
+          ],
+          "ask": [
+            "r0",
+            "r3"
+          ]
+        },
+        {
+          "id": "process",
+          "title": "The patch process",
+          "teach": [
+            "IEC TR 62443-2-3 describes the patch process in steps. Know what you have (the asset inventory). Follow advisories from suppliers and from CISA (ICS advisories). Assess whether the flaw affects you. Wait for the qualified patch: the supplier’s approval for your system. Test on a test system or one line. Install in the patch window, a planned stop. Make sure you can go back (back-out plan)."
+          ],
+          "why": [
+            "A patch can break a machine as easily as fix it. So each step guards against that: know what is affected, wait for approval, test, and keep a way back before touching a running line."
+          ],
+          "simpler": [
+            "Think of a pilot before take-off: which plane, read the notices, test the controls, and only then go, with a plan for if something fails. Patching a plant follows that routine, because a line cannot simply be restarted when a patch goes wrong."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "compensate",
+          "title": "Compensating controls",
+          "teach": [
+            "While patching is not possible, or not yet, a compensating control lowers the risk. Examples: a stricter firewall rule, switching off an unused service or port, letting only approved programs run (application whitelisting), removing the route to the internet, or extra monitoring.\n\nA stronger form is virtual patching: an intrusion prevention system in the network that recognises and blocks attacks on that specific flaw. Record every such control with an end date, otherwise temporary becomes permanent."
+          ],
+          "why": [
+            "A flaw can only be abused if the attacker can reach it. Blocking the route, switching off the service or watching the traffic lowers the risk without touching the machine itself."
+          ],
+          "simpler": [
+            "Think of a broken lock on a shed that cannot be replaced until spring. Meanwhile you put a bar across the door, a light on the path and a note to check it. Compensating controls are the bar and the light: they lower the risk until the real fix, and you note when to remove them."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "balance",
+          "title": "Patch by risk",
+          "teach": [
+            "Experts clash between “patch everything” and “if it runs, leave it”. The sensible middle is risk-based: first what is reachable and really exploited, the rest in ordinary stops.\n\nTypical mistakes: no asset inventory, so when an advisory comes nobody knows whether you are affected; and the builder’s remote support software that is always on. Sharp question: “How long from a critical advisory to the patch on our lines, and what do we do in the meantime?”"
+          ],
+          "why": [
+            "Patching everything at once is impossible with few planned stops, and doing nothing leaves exploited flaws open. Ordering by reach and use spends the few stops where an attacker would really strike."
+          ],
+          "simpler": [
+            "Think of a fire chief with only a few trucks on a hot summer day. He sends them first to the buildings that are most exposed and already smoking, not to the ones that merely look old. Patching in OT works that way: the few stops go to the most exposed and exploited flaws."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "36 HMIs need a security patch. Each planned stop allows 6 of them: test, install, restart and check. There is a planned stop every 6 weeks.\n\nThe HMIs reachable from the DMZ carry the most risk.",
+            "ask": "How long until all 36 HMIs are patched, and what do you do until then?",
+            "reveal": "36 / 6 = 6 stops; 6 × 6 weeks = 36 weeks, about eight months.\n\nIn the meantime: patch the HMIs reachable from the DMZ first, block the flaw’s port from outside the zone (a compensating control, with an end date), and watch traffic to that port more closely. Also ask whether one extra short stop could halve the lead time."
+          },
+          "ask": [
+            "r5"
+          ]
+        }
+      ],
       "said": "What the machine builder says: “We haven’t tested that patch on your version yet. Give us two weeks; until then, block port 445 from outside the zone.”",
       "recall": [
         {
@@ -1256,12 +1681,15 @@ export default {
           "why": "CVSS measures severity in general. Whether the flaw is reachable in your plant and being exploited you must judge separately, for example with the KEV catalogue."
         },
         {
-          "q": "48 PLCs need new firmware. The first planned stop is a test stop with no roll-out; after that, 8 per stop are possible. There is a stop every 4 weeks, the first in week 4. In which week is the last PLC done?",
-          "number": 28,
-          "tolerance": 0.5,
-          "unit": "week",
-          "hint": "First count how many stops you need in total, including the test stop. Each stop is 4 weeks after the previous one.",
-          "why": "48 / 8 = 6 stops for the roll-out, plus 1 test stop = 7 stops. Stops in week 4, 8, 12, …: the 7th stop falls in week 7 × 4 = 28."
+          "q": "A critical flaw is found in a PLC that can only be updated at the yearly stop, eight months away. What do you do in the meantime?",
+          "options": [
+            "Add a compensating control, such as a stricter firewall rule, and record an end date for it",
+            "Nothing, because the supplier has no approved patch yet",
+            "Stop the line until the yearly stop",
+            "Install the patch now, outside the patch window"
+          ],
+          "answer": "Add a compensating control, such as a stricter firewall rule, and record an end date for it",
+          "why": "A compensating control lowers the risk while patching is not possible. Without an end date it would stay forever; patching outside the window risks the line itself."
         },
         {
           "q": "Which set-up of remote access for a machine builder is best?",
@@ -1284,6 +1712,41 @@ export default {
           ],
           "answer": "It shows which flaws are demonstrably being exploited",
           "why": "With few stops you want to close the flaws attackers really use first. A high score on an unreachable flaw can wait."
+        },
+        {
+          "q": "Put these steps of the OT patch process in order.",
+          "kind": "order",
+          "items": [
+            "Know what you have: the asset inventory",
+            "Assess whether the flaw affects you",
+            "Wait for the supplier’s approval",
+            "Test on a test system or one line",
+            "Install in the patch window, with a way back"
+          ],
+          "why": "You cannot judge a flaw without knowing your assets, and you only install after approval and a test, in a planned stop with a back-out plan."
+        },
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "CVE",
+              "The public number of a known vulnerability"
+            ],
+            [
+              "CVSS",
+              "A severity score from 0 to 10"
+            ],
+            [
+              "KEV catalogue",
+              "A list of flaws that are demonstrably exploited"
+            ],
+            [
+              "Virtual patching",
+              "Blocking attacks on a flaw in the network"
+            ]
+          ],
+          "why": "A CVE names the flaw and CVSS scores it in general. The KEV list shows what is really exploited, and virtual patching blocks that in the network while the machine stays as it is."
         }
       ],
       "situation": {
@@ -1322,20 +1785,7 @@ export default {
           "term": "Compensating control",
           "def": "Another protection that lowers the risk while a system cannot be patched (yet); record it with an end date."
         }
-      ],
-      "teach": [
-        "Remote access runs through a jump host, as you saw in IT fundamentals. Good practice on top: a personal account per technician, MFA, a session the plant releases each time and then closes again, a time window, recording or logging of what happens, and access to only that one machine.\n\nIn incident reports, poorly secured remote access keeps coming back as a way in, often through software that is always on.",
-        "A CVE (Common Vulnerabilities and Exposures) is the public number of a known vulnerability, such as CVE-2017-0144: the Windows flaw NotPetya used in 2017. The CVSS score (Common Vulnerability Scoring System) gives the severity from 0 to 10.\n\nBut in OT the score alone is not enough. What counts is: can an attacker reach the flaw from where he is, and is it already being exploited? CISA’s KEV catalogue (known exploited vulnerabilities) lists flaws that are demonstrably exploited: a stronger signal than the score.",
-        "In IT/OT on the shop floor you met the qualified patch, the patch window and the compensating control. IEC TR 62443-2-3 puts them in one process. Know what you have (the asset inventory). Follow advisories from suppliers and from CISA (ICS advisories). Assess whether the flaw affects you. Wait for the supplier’s approval. Test on a test system or one line. Install in the patch window, a planned stop. Make sure you can go back (back-out plan).",
-        "While patching is not possible, or not yet, a compensating control lowers the risk. Examples: a stricter firewall rule, switching off an unused service or port, letting only approved programs run (application whitelisting), removing the route to the internet, or extra monitoring.\n\nA stronger form is virtual patching: an intrusion prevention system in the network that recognises and blocks attacks on that specific flaw. Record every such control with an end date, otherwise temporary becomes permanent.",
-        "Experts clash between “patch everything” and “if it runs, leave it”. The sensible middle is risk-based: first what is reachable and really exploited, the rest in ordinary stops.\n\nTypical mistakes: no asset inventory, so when an advisory comes nobody knows whether you are affected; and the builder’s remote support software that is always on. Sharp question: “How long from a critical advisory to the patch on our lines, and what do we do in the meantime?”"
-      ],
-      "example": {
-        "kind": "faded",
-        "text": "36 HMIs need a security patch. Each planned stop allows 6 of them: test, install, restart and check. There is a planned stop every 6 weeks.\n\nThe HMIs reachable from the DMZ carry the most risk.",
-        "ask": "How long until all 36 HMIs are patched, and what do you do until then?",
-        "reveal": "36 / 6 = 6 stops; 6 × 6 weeks = 36 weeks, about eight months.\n\nIn the meantime: patch the HMIs reachable from the DMZ first, block the flaw’s port from outside the zone (a compensating control, with an end date), and watch traffic to that port more closely. Also ask whether one extra short stop could halve the lead time."
-      }
+      ]
     },
     {
       "id": "eng.cyber.nis2",

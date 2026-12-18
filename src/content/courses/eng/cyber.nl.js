@@ -914,6 +914,93 @@ export default {
           "why": "IEC 62443 verdeelt de taken over drie rollen. De fabriek blijft eigenaar van het risico, maar kan eisen stellen aan de andere twee."
         }
       ],
+      "parts": [
+        {
+          "id": "differs",
+          "title": "Waarom OT anders is",
+          "teach": [
+            "OT-beveiliging is een vak apart. Installaties gaan 15 tot 25 jaar mee, oude protocollen (de afgesproken talen tussen machines) kennen vaak geen wachtwoordcontrole, en de gevolgen zijn fysiek: kapotte machines, milieuschade, gevaar voor mensen.\n\nBekende voorbeelden: Stuxnet (ontdekt in 2010) saboteerde centrifuges in Iran door PLC’s te manipuleren. TRITON (2017) richtte zich op het veiligheidssysteem van een petrochemische fabriek in Saudi-Arabië: het systeem dat een installatie veilig stillegt als het misgaat."
+          ],
+          "why": [
+            "Een fabrieksmachine is gebouwd om tientallen jaren te draaien en veilig te werken, niet om vaak bijgewerkt te worden. Faalt hij, dan gaat er iets kapot of raakt iemand gewond, dus snelle IT-gewoontes zoals vaak patchen gaan niet zomaar mee."
+          ],
+          "simpler": [
+            "Denk aan een vuurtoren naast een telefoon. Een telefoon wordt om de paar jaar vervangen en elke week bijgewerkt. Een vuurtoren staat generaties, kan niet een nacht uit, en als hij faalt raken schepen in gevaar. OT is de vuurtoren, dus die heeft een eigen manier nodig om veilig te blijven."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "standard",
+          "title": "De normenreeks",
+          "teach": [
+            "IEC 62443 is de internationale normenreeks voor de beveiliging van een industrieel automatiseringssysteem (industrial automation and control system, IACS): PLC’s, HMI’s, SCADA en de netwerken ertussen. De reeks komt uit de Amerikaanse ISA99-commissie en de IEC.\n\nHij heeft vier groepen: algemeen (deel 1), beleid en procedures voor de fabriek (deel 2), eisen aan het systeem (deel 3) en eisen aan componenten (deel 4). Je hoeft de nummers niet te kennen; wel wie wat doet."
+          ],
+          "why": [
+            "Een fabriek is een keten van eigenaar, bouwers en makers. Eén reeks met een deel voor elke schakel laat elke partij de volgende om dezelfde dingen vragen, in dezelfde woorden."
+          ],
+          "simpler": [
+            "Denk aan het bouwbesluit. De eigenaar, de bouwer en de maker van deuren en ramen volgen één regelboek, elk met een eigen hoofdstuk. IEC 62443 is dat regelboek voor fabrieksbeveiliging, zodat je elke partij precies kunt vragen wat je nodig hebt."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "roles",
+          "title": "Drie rollen",
+          "teach": [
+            "Drie rollen verdelen het werk en elke rol levert iets anders. De asseteigenaar (asset owner), de fabriek, bezit de installatie en regelt een beveiligingsprogramma (deel 2-1). De dienstverlener (service provider), zoals de systeemintegrator of het onderhoudsbedrijf, bouwt of onderhoudt hem; deel 2-4 beschrijft wat je van hem mag eisen. De productleverancier (product supplier) maakt de PLC’s, HMI’s en software: een veilig ontwikkelproces (deel 4-1) en componenten die aan deel 4-2 voldoen.\n\nZo kun je in een inkoopcontract precies vragen wat je nodig hebt."
+          ],
+          "why": [
+            "Beveiliging kan falen in wat gemaakt is, in hoe het gebouwd is en in hoe het draait, en elk ligt in andere handen. Benoemen wie wat levert laat je het in een contract zetten."
+          ],
+          "simpler": [
+            "Denk aan een restaurant. De maker bouwt veilige ovens, de installateur plaatst ze goed, en de eigenaar houdt de keuken schoon en volgt de regels. Is onduidelijk wie wat doet, dan kun je niemand aanspreken. De drie rollen maken dat duidelijk."
+          ],
+          "ask": [
+            "r1",
+            "r5"
+          ]
+        },
+        {
+          "id": "depth",
+          "title": "Gelaagde verdediging",
+          "teach": [
+            "Kerngedachte is gelaagde verdediging (defence in depth): nooit vertrouwen op één maatregel. Lagen zijn bijvoorbeeld een afgesloten kast (fysiek), zones en firewalls (netwerk), persoonlijke accounts, het uitzetten van ongebruikte diensten en usb-poorten (hardening), bewaking en procedures.\n\nValt één laag weg, dan houdt de volgende de aanvaller nog op. Voor de consultant betekent het: beveiliging hoort in de machinespecificatie (URS, user requirement specification), niet pas bij de oplevering."
+          ],
+          "why": [
+            "Geen enkele maatregel is perfect en aanvallers zoeken de opening in de maatregel die je kiest. Met meerdere verschillende lagen dekt de ene de opening in de andere af, dus de aanvaller moet door alle heen."
+          ],
+          "simpler": [
+            "Denk aan een kasteel met een gracht, een muur, een poort, wachters en een binnentoren. Eén laag kan worden overgestoken, maar de volgende houdt de indringer tegen en geeft de wachters tijd om het te merken. Fabrieksbeveiliging stapelt lagen op dezelfde manier."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "purchase",
+          "title": "Beveiliging bij de inkoop",
+          "teach": [
+            "Experts discussiëren over certificering. Er bestaan certificaten voor componenten en ontwikkelprocessen (zoals ISASecure), maar veel fabrieken gebruiken de norm vooral als checklist bij inkoop.\n\nTypische fout: een nieuwe lijn kopen en pas bij de fabrieksacceptatietest (FAT, factory acceptance test) over beveiliging beginnen. Dan zijn standaardwachtwoorden en open poorten al ingebouwd. Scherpe vraag: “Staat in onze machinespecificatie welke IEC 62443-eisen de leverancier moet halen?”"
+          ],
+          "why": [
+            "Standaardwachtwoorden en open poorten worden in de fabriek ingebouwd, waar ze vermijden weinig kost. Staat de lijn eenmaal, dan kost weghalen veel, dus de eis hoort vóór de bestelling in de specificatie."
+          ],
+          "simpler": [
+            "Denk aan het bouwen van een huis. Een goed slot op de deur vragen terwijl het gebouwd wordt is makkelijk en goedkoop. De deur later uitzagen om er een te plaatsen is duur. Beveiligingseisen in de specificatie zetten is om het slot vragen voordat de bouwer begint."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Een fabriek schrijft de specificatie (URS) voor een nieuwe verpakkingslijn.\n\nStap 1: de fabriek is asseteigenaar en bepaalt in welke zone de lijn komt en hoe streng die zone beveiligd moet zijn. Stap 2: de systeemintegrator moet als dienstverlener werken volgens IEC 62443-2-4: geen standaardwachtwoorden, ongebruikte poorten dicht, een lijst van alle verbindingen. Stap 3: de componenten moeten aantoonbaar voldoen aan IEC 62443-4-2, of de leverancier legt uit wat ontbreekt. Stap 4: toegang op afstand alleen via de jumphost van de fabriek. Stap 5: dit alles wordt getest bij de FAT."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
+      ],
       "said": "Wat de OT-engineer zegt: “Als het niet in de URS staat, krijgen we standaardwachtwoorden en een open usb-poort. Achteraf betalen we meerwerk.”",
       "recall": [
         {
@@ -939,12 +1026,15 @@ export default {
           "why": "De productleverancier maakt PLC’s, HMI’s en software. Deel 4-1 gaat over zijn ontwikkelproces, deel 4-2 over wat de componenten moeten kunnen."
         },
         {
-          "q": "Een lijn uit 2012 heeft HMI’s op Windows 7. De gratis ondersteuning van Windows 7 stopte in januari 2020. De lijn moet nog draaien tot 2032. Hoeveel jaar draait hij dan zonder gratis beveiligingsupdates?",
-          "number": 12,
-          "tolerance": 0.5,
-          "unit": "jaar",
-          "hint": "Tel vanaf het jaar waarin de ondersteuning stopte tot het jaar waarin de lijn eruit gaat.",
-          "why": "2032 − 2020 = 12 jaar zonder gratis updates. Microsoft verkocht betaalde verlenging tot 2023; daarna is alleen afscherming nog over, en daarom zijn zones en firewalls in OT zo belangrijk."
+          "q": "Een lijn uit 2012 heeft HMI’s op Windows 7, waarvoor de gratis ondersteuning in januari 2020 stopte. De lijn moet nog tot 2032 draaien. Wat betekent dat voor de beveiliging?",
+          "options": [
+            "Hij draait jaren zonder gratis beveiligingsupdates, dus afschermen met zones en firewalls is extra belangrijk",
+            "Niets bijzonders: een HMI op een oud Windows is geen doelwit voor aanvallers",
+            "De lijn moet meteen vervangen worden, want Windows 7 mag wettelijk niet meer draaien",
+            "De leverancier van de lijn moet de HMI’s met Windows 7 up-to-date houden"
+          ],
+          "answer": "Hij draait jaren zonder gratis beveiligingsupdates, dus afschermen met zones en firewalls is extra belangrijk",
+          "why": "Na het einde van de ondersteuning blijven gevonden lekken open. In OT kun je de HMI vaak niet snel vervangen, dus afschermen wordt de belangrijkste verdediging."
         },
         {
           "q": "De directie wil de beveiliging van de fabriek vooral met één sterke firewall regelen. Wat is het bezwaar vanuit gelaagde verdediging?",
@@ -956,6 +1046,41 @@ export default {
           ],
           "answer": "Als die ene laag faalt, is er niets meer dat de aanvaller stopt",
           "why": "Geen maatregel is perfect. Fysiek, netwerk, accounts, hardening en bewaking samen houden een aanvaller op als één laag faalt."
+        },
+        {
+          "q": "Zet de stappen van de inkoop van de verpakkingslijn op volgorde.",
+          "kind": "order",
+          "items": [
+            "De fabriek bepaalt in welke zone de lijn komt en hoe streng die moet zijn",
+            "De integrator werkt volgens het deel voor dienstverleners (2-4): geen standaardwachtwoorden, een lijst van verbindingen",
+            "De componenten voldoen aan het componentendeel (4-2), of de leverancier legt uit wat ontbreekt",
+            "Toegang op afstand mag alleen via de jumphost van de fabriek",
+            "Alles wordt getest bij de fabrieksacceptatietest"
+          ],
+          "why": "De asseteigenaar begint, want de zone en haar strengheid bepalen de eisen. De test aan het eind controleert dat de rest geleverd is."
+        },
+        {
+          "q": "Koppel elke partij of gedachte aan wat zij oplevert.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Asseteigenaar",
+              "Bezit de installatie en regelt een beveiligingsprogramma"
+            ],
+            [
+              "Dienstverlener",
+              "Bouwt of onderhoudt het systeem, zoals deel 2-4 beschrijft"
+            ],
+            [
+              "Productleverancier",
+              "Maakt de PLC’s, HMI’s en software"
+            ],
+            [
+              "Gelaagde verdediging",
+              "Meerdere lagen, zodat één storing niet alles opent"
+            ]
+          ],
+          "why": "Elke rol uit IEC 62443 heeft een eigen opbrengst, en gelaagde verdediging is de gedachte dat geen enkele laag de hele verdediging draagt."
         }
       ],
       "situation": {
@@ -994,18 +1119,7 @@ export default {
           "term": "Gelaagde verdediging",
           "def": "Meerdere lagen maatregelen, zodat één falende laag een aanvaller niet vrij baan geeft."
         }
-      ],
-      "teach": [
-        "OT-beveiliging is een vak apart. Installaties gaan 15 tot 25 jaar mee, oude protocollen kennen vaak geen wachtwoordcontrole (zie IT-fundamenten), en de gevolgen zijn fysiek: kapotte machines, milieuschade, gevaar voor mensen.\n\nBekende voorbeelden: Stuxnet (ontdekt in 2010) saboteerde centrifuges in Iran door PLC’s te manipuleren. TRITON (2017) richtte zich op het veiligheidssysteem van een petrochemische fabriek in Saudi-Arabië: het systeem dat een installatie veilig stillegt als het misgaat.",
-        "IEC 62443 is de internationale normenreeks voor de beveiliging van een industrieel automatiseringssysteem (industrial automation and control system, IACS): PLC’s, HMI’s, SCADA en de netwerken ertussen. De reeks komt uit de Amerikaanse ISA99-commissie en de IEC.\n\nHij heeft vier groepen: algemeen (deel 1), beleid en procedures voor de fabriek (deel 2), eisen aan het systeem (deel 3) en eisen aan componenten (deel 4). Je hoeft de nummers niet te kennen; wel wie wat doet.",
-        "In IT/OT op de fabrieksvloer zag je de drie rollen; hier wat elk levert. De asseteigenaar (asset owner), de fabriek, bezit de installatie en regelt een beveiligingsprogramma (deel 2-1). De dienstverlener (service provider), zoals de systeemintegrator of het onderhoudsbedrijf, bouwt of onderhoudt hem; deel 2-4 beschrijft wat je van hem mag eisen. De productleverancier (product supplier) maakt de PLC’s, HMI’s en software: een veilig ontwikkelproces (deel 4-1) en componenten die aan deel 4-2 voldoen.\n\nZo kun je in een inkoopcontract precies vragen wat je nodig hebt.",
-        "Kerngedachte is gelaagde verdediging (defence in depth): nooit vertrouwen op één maatregel. Lagen zijn bijvoorbeeld een afgesloten kast (fysiek), zones en firewalls (netwerk, zie IT-fundamenten), persoonlijke accounts, het uitzetten van ongebruikte diensten en usb-poorten (hardening), bewaking en procedures.\n\nValt één laag weg, dan houdt de volgende de aanvaller nog op. Voor de consultant betekent het: beveiliging hoort in de machinespecificatie (URS, user requirement specification), niet pas bij de oplevering.",
-        "Experts discussiëren over certificering. Er bestaan certificaten voor componenten en ontwikkelprocessen (zoals ISASecure), maar veel fabrieken gebruiken de norm vooral als checklist bij inkoop.\n\nTypische fout: een nieuwe lijn kopen en pas bij de fabrieksacceptatietest (FAT, factory acceptance test) over beveiliging beginnen. Dan zijn standaardwachtwoorden en open poorten al ingebouwd. Scherpe vraag: “Staat in onze machinespecificatie welke IEC 62443-eisen de leverancier moet halen?”"
-      ],
-      "example": {
-        "kind": "worked",
-        "text": "Een fabriek schrijft de specificatie (URS) voor een nieuwe verpakkingslijn.\n\nStap 1: de fabriek is asseteigenaar en bepaalt in welke zone de lijn komt en hoe streng die zone beveiligd moet zijn. Stap 2: de systeemintegrator moet als dienstverlener werken volgens IEC 62443-2-4: geen standaardwachtwoorden, ongebruikte poorten dicht, een lijst van alle verbindingen. Stap 3: de componenten moeten aantoonbaar voldoen aan IEC 62443-4-2, of de leverancier legt uit wat ontbreekt. Stap 4: toegang op afstand alleen via de jumphost van de fabriek. Stap 5: dit alles wordt getest bij de FAT."
-      }
+      ]
     },
     {
       "id": "eng.cyber.zones",
@@ -1024,6 +1138,93 @@ export default {
           "why": "Een veiligheidssysteem is de laatste verdedigingslinie. Het krijgt een eigen zone met strengere eisen, zodat een probleem in de besturing het niet raakt."
         }
       ],
+      "parts": [
+        {
+          "id": "method",
+          "title": "De methode in vijf stappen",
+          "teach": [
+            "Zones en conduits zijn groepen apparaten en de gecontroleerde verbindingen ertussen. IEC 62443-3-2 geeft een vaste methode om ze te bepalen, in het kort:\n\nStap 1: het systeem in scope bepalen (system under consideration): wat hoort erbij en waar houdt het op? Stap 2: een eerste risicobeoordeling (risk assessment): wat is het ergste dat kan gebeuren? Stap 3: indelen in zones en conduits. Stap 4: per zone een gedetailleerde risicobeoordeling, die het securitylevel bepaalt (volgende les). Stap 5: de eisen vastleggen; de asseteigenaar keurt ze goed."
+          ],
+          "why": [
+            "Risico bepaalt hoe streng een zone moet zijn, maar je kunt risico pas beoordelen als je weet wat het systeem is. Daarom loopt de methode van afbakening naar een eerste risicocheck, naar zones en terug naar risico in detail."
+          ],
+          "simpler": [
+            "Denk aan het plannen van de brandveiligheid van een terrein. Eerst bepaal je welke gebouwen je bedoelt, dan wat er kan branden, dan deel je ze in brandcompartimenten en dan controleer je elk compartiment nauwkeurig. De zonemethode volgt dezelfde volgorde."
+          ],
+          "ask": [
+            "r0",
+            "r5"
+          ]
+        },
+        {
+          "id": "zone",
+          "title": "Wat in een zone hoort",
+          "teach": [
+            "Een zone is een groep apparaten met dezelfde beveiligingseisen. Vuistregels voor het indelen: groepeer wat dezelfde functie, hetzelfde risico en dezelfde eigenaar heeft. Houd kantoor (IT) en besturing (OT) gescheiden.\n\nZet een veiligheidssysteem (safety instrumented system, SIS) in een eigen zone. Behandel draadloze apparaten en tijdelijk aangesloten laptops van servicemonteurs apart, net als apparaten van externe partijen."
+          ],
+          "why": [
+            "Wat functie, risico en eigenaar deelt, kan één set regels en verdediging delen. Dingen met verschillend risico mengen dwingt de strengste regel voor alles af, of laat zwakke plekken open."
+          ],
+          "simpler": [
+            "Denk aan de ruimtes van een ziekenhuis. Operatiekamers, afdelingen en de kantine hebben elk eigen regels over wie er mag komen. Alles in één open ruimte zou iedereen dwingen tot elke regel of geen enkele. Een zone groepeert wat dezelfde bescherming nodig heeft."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "conduit",
+          "title": "Conduits en data-diodes",
+          "teach": [
+            "Een conduit is de verbinding tussen twee zones. Per conduit leg je vast: welke zones, welke protocollen en poorten, welke richting en wie de eigenaar is. Hoe minder conduits, hoe minder er te beheren valt.\n\nDe strengste vorm is een data-diode: hardware die verkeer letterlijk maar één kant op laat, bijvoorbeeld meetwaarden van OT naar kantoor. Terug kan er fysiek niets doorheen."
+          ],
+          "why": [
+            "Elke verbinding tussen zones is een weg in of uit. Weinig verbindingen, elk met vaste poorten en richting, laten minder plekken om te bewaken. Een data-diode maakt de andere richting fysiek onmogelijk."
+          ],
+          "simpler": [
+            "Denk aan een kasteel met een paar poorten, elk met een wachter die weet welke karren erdoor mogen. Meer poorten vragen meer wachters. Een data-diode is een poort met een draaihek in één richting: er kan iets naar buiten, maar niets kan terug naar binnen."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "layout",
+          "title": "Een gebruikelijke indeling",
+          "teach": [
+            "Een gangbare indeling in een fabriek: een zone kantoor, een DMZ (tussennetwerk), een zone voor de fabrieksbrede systemen zoals MES, historian en SCADA-server, per lijn een celzone met PLC’s en HMI’s, en een eigen zone voor het veiligheidssysteem.\n\nDe lagen van de fabriek (ISA-95 en het Purdue-model) leer je in de module IT/OT op de fabrieksvloer. De zones hoeven niet precies die lagen te volgen: ze volgen het risico."
+          ],
+          "why": [
+            "Er horen meerdere lagen te staan tussen internet en machines. Het tussennetwerk en de zone met fabrieksbrede systemen zorgen dat de cellen niet rechtstreeks vanaf kantoor bereikbaar zijn. Zones volgen risico, niet de lagen op een tekening."
+          ],
+          "simpler": [
+            "Denk aan een haven met een buitenpoort, een douaneterrein, een opslagzone en dan de kades. Een vrachtwagen passeert elk controlepunt om de beurt. De fabrieksindeling werkt zo: kantoor, tussennetwerk, fabriekssystemen en dan de cellen met de machines."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Een voedingsfabriek heeft kantoor, een DMZ, fabrieksbrede systemen (MES, historian), drie productielijnen en een ammoniakkoeling met een veiligheidssysteem.\n\nStap 1, zones: kantoor, DMZ, fabriekssystemen, lijn 1, lijn 2, lijn 3, koeling met veiligheidssysteem: zeven zones. Stap 2, conduits: kantoor–DMZ, DMZ–fabriekssystemen, fabriekssystemen naar elke lijn (drie), fabriekssystemen–koeling: zes conduits. Stap 3: de koeling stuurt alleen meetwaarden naar buiten, dus daar komt een data-diode. Stap 4: per conduit noteren welke poorten en welke richting."
+          },
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "finer",
+          "title": "Hoe fijn, en verborgen wegen",
+          "teach": [
+            "Experts discussiëren over de fijnheid: één zone per lijn of per hal? Fijner geeft meer controle, maar meer conduits en regels om te onderhouden.\n\nTypische fout: zones op papier, terwijl in werkelijkheid alles op één switch in één VLAN (virtueel netwerk) hangt. Of usb-sticks en een 4G-modem als onzichtbare conduits. Scherpe vraag: “Welke verbindingen gaan er echt in en uit deze zone, ook usb en 4G?”"
+          ],
+          "why": [
+            "Een zone bestaat alleen als haar grens echt is. Een gedeelde switch, een usb-stick of een 4G-modem omzeilt de grens en maakt van de zone een tekening. Fijnere zones geven meer controle, maar voegen regels toe om te onderhouden."
+          ],
+          "simpler": [
+            "Denk aan een huis met een hek op de plattegrond. Heeft het hek een gat, of staat er een ladder tegenaan, dan beschermt het hek op papier niets. Usb-sticks en 4G-modems zijn de gaten en ladders van een fabriek, dus ze moeten ook meetellen."
+          ],
+          "ask": [
+            "r2"
+          ]
+        }
+      ],
       "said": "Wat de OT-engineer zegt: “Mooie tekening, maar de servicemonteur prikt zijn laptop gewoon in de switch van lijn 2. Dat is ook een conduit.”",
       "recall": [
         {
@@ -1038,12 +1239,15 @@ export default {
           "why": "Eerst weten wat je bekijkt en waar het ophoudt; daarna de risico’s, en pas dan de zones en conduits."
         },
         {
-          "q": "Een fabriek heeft de zones kantoor, DMZ, fabriekssystemen, vijf lijnzones en één zone met een veiligheidssysteem dat alleen met lijn 2 verbonden is. Kantoor praat alleen met de DMZ, de DMZ met de fabriekssystemen, en de fabriekssystemen met elke lijn. Hoeveel conduits zijn er?",
-          "number": 8,
-          "tolerance": 0.5,
-          "unit": "conduits",
-          "hint": "Tel per verbinding tussen twee zones één conduit. Begin bij kantoor en werk naar de lijnen en het veiligheidssysteem.",
-          "why": "Kantoor–DMZ (1), DMZ–fabriekssystemen (1), fabriekssystemen naar vijf lijnen (5), veiligheidssysteem–lijn 2 (1): samen 8."
+          "q": "Een voedingsfabriek voegt een zesde productielijn toe die alleen op de zone met fabrieksbrede systemen aansluit. Wat komt er in de zone-indeling bij?",
+          "options": [
+            "Eén zone en één conduit, met poorten, richting en eigenaar vastgelegd",
+            "Een zone, want de verbinding valt al onder de zone met fabriekssystemen",
+            "Een conduit, want een lijn heeft geen eigen zone nodig",
+            "Niets, zolang de lijn aan dezelfde switch hangt als de andere"
+          ],
+          "answer": "Eén zone en één conduit, met poorten, richting en eigenaar vastgelegd",
+          "why": "Een nieuwe groep apparaten met een eigen risico is een nieuwe zone, en haar verbinding is een conduit die poorten, richting en eigenaar nodig heeft. Een gedeelde switch zou de grens verbergen."
         },
         {
           "q": "Waarom moeten usb-sticks meetellen bij een zone-indeling?",
@@ -1066,6 +1270,34 @@ export default {
           ],
           "answer": "Hij laat verkeer fysiek maar één kant op",
           "why": "Een data-diode laat bijvoorbeeld meetwaarden naar buiten, maar er kan niets terug de zone in."
+        },
+        {
+          "q": "Welke van deze dingen krijgen een eigen zone, of worden apart gehouden? Selecteer alles wat past.",
+          "kind": "all",
+          "options": [
+            "Het veiligheidssysteem (SIS) van de fabriek",
+            "Draadloze apparaten op de werkvloer",
+            "De drie PLC’s van één lijn, zelfde eigenaar",
+            "Apparaten van externe partijen"
+          ],
+          "answers": [
+            "Het veiligheidssysteem (SIS) van de fabriek",
+            "Draadloze apparaten op de werkvloer",
+            "Apparaten van externe partijen"
+          ],
+          "why": "Een veiligheidssysteem, draadloze apparaten, servicelaptops en externe partijen brengen elk een eigen risico mee. Apparaten met dezelfde functie, hetzelfde risico en dezelfde eigenaar horen bij elkaar."
+        },
+        {
+          "q": "Zet de stappen van de zonemethode op volgorde.",
+          "kind": "order",
+          "items": [
+            "Het systeem in scope bepalen",
+            "Een eerste risicobeoordeling maken",
+            "Indelen in zones en conduits",
+            "Per zone een gedetailleerde risicobeoordeling maken",
+            "De eisen vastleggen en door de asseteigenaar laten goedkeuren"
+          ],
+          "why": "Elke stap voedt de volgende: eerst de scope, dan het risico, dan de zones en dan het gedetailleerde risico per zone."
         }
       ],
       "situation": {
@@ -1104,18 +1336,7 @@ export default {
           "term": "Data-diode",
           "def": "Hardware die verkeer fysiek maar één kant op laat."
         }
-      ],
-      "teach": [
-        "In IT-fundamenten zag je zones en conduits: groepen apparaten en de gecontroleerde verbindingen ertussen. IEC 62443-3-2 geeft een vaste methode om ze te bepalen, in het kort:\n\nStap 1: het systeem in scope bepalen (system under consideration): wat hoort erbij en waar houdt het op? Stap 2: een eerste risicobeoordeling (risk assessment): wat is het ergste dat kan gebeuren? Stap 3: indelen in zones en conduits. Stap 4: per zone een gedetailleerde risicobeoordeling, die het securitylevel bepaalt (volgende les). Stap 5: de eisen vastleggen; de asseteigenaar keurt ze goed.",
-        "Een zone is een groep apparaten met dezelfde beveiligingseisen. Vuistregels voor het indelen: groepeer wat dezelfde functie, hetzelfde risico en dezelfde eigenaar heeft. Houd kantoor (IT) en besturing (OT) gescheiden.\n\nZet een veiligheidssysteem (safety instrumented system, SIS) in een eigen zone. Behandel draadloze apparaten en tijdelijk aangesloten laptops van servicemonteurs apart, net als apparaten van externe partijen.",
-        "Een conduit is de verbinding tussen twee zones. Per conduit leg je vast: welke zones, welke protocollen en poorten, welke richting en wie de eigenaar is. Hoe minder conduits, hoe minder er te beheren valt.\n\nDe strengste vorm is een data-diode: hardware die verkeer letterlijk maar één kant op laat, bijvoorbeeld meetwaarden van OT naar kantoor. Terug kan er fysiek niets doorheen.",
-        "Een gangbare indeling in een fabriek: een zone kantoor, een DMZ (tussennetwerk), een zone voor de fabrieksbrede systemen zoals MES, historian en SCADA-server, per lijn een celzone met PLC’s en HMI’s, en een eigen zone voor het veiligheidssysteem.\n\nDe lagen van de fabriek (ISA-95 en het Purdue-model) leer je in de module IT/OT op de fabrieksvloer. De zones hoeven niet precies die lagen te volgen: ze volgen het risico.",
-        "Experts discussiëren over de fijnheid: één zone per lijn of per hal? Fijner geeft meer controle, maar meer conduits en regels om te onderhouden.\n\nTypische fout: zones op papier, terwijl in werkelijkheid alles op één switch in één VLAN (virtueel netwerk) hangt. Of usb-sticks en een 4G-modem als onzichtbare conduits. Scherpe vraag: “Welke verbindingen gaan er echt in en uit deze zone, ook usb en 4G?”"
-      ],
-      "example": {
-        "kind": "worked",
-        "text": "Een voedingsfabriek heeft kantoor, een DMZ, fabrieksbrede systemen (MES, historian), drie productielijnen en een ammoniakkoeling met een veiligheidssysteem.\n\nStap 1, zones: kantoor, DMZ, fabriekssystemen, lijn 1, lijn 2, lijn 3, koeling met veiligheidssysteem: zeven zones. Stap 2, conduits: kantoor–DMZ, DMZ–fabriekssystemen, fabriekssystemen naar elke lijn (drie), fabriekssystemen–koeling: zes conduits. Stap 3: de koeling stuurt alleen meetwaarden naar buiten, dus daar komt een data-diode. Stap 4: per conduit noteren welke poorten en welke richting."
-      }
+      ]
     },
     {
       "id": "eng.cyber.seclevels",
@@ -1132,6 +1353,95 @@ export default {
           ],
           "answer": "SL 3 weert aanvallers met OT-kennis en meer middelen",
           "why": "De levels lopen op met de kracht van de aanvaller. SL 2 houdt een opzettelijke aanval met eenvoudige middelen tegen, SL 3 een georganiseerde groep met kennis van industriële systemen."
+        }
+      ],
+      "parts": [
+        {
+          "id": "levels",
+          "title": "Vier niveaus van aanvaller",
+          "teach": [
+            "Een securitylevel (SL) zegt hoe sterk een aanvaller is die een zone moet kunnen weerstaan. SL 1: per ongeluk of toevallig misbruik, zoals een monteur die de verkeerde laptop aansluit. SL 2: opzettelijk, met eenvoudige middelen en algemene kennis. SL 3: opzettelijk, met geavanceerde middelen, kennis van industriële systemen en matige middelen, zoals een georganiseerde criminele groep. SL 4: hetzelfde met ruime middelen en hoge motivatie, zoals een staat."
+          ],
+          "why": [
+            "Fabrieken krijgen met verschillende aanvallers te maken, dus de norm noemt de aanvaller die een zone moet weerstaan. Dat maakt van “hoe veilig is veilig genoeg” een concrete keuze per zone."
+          ],
+          "simpler": [
+            "Denk aan fietssloten. Een dun slot houdt een voorbijganger met een plotseling idee tegen. Een dik slot houdt een dief met gereedschap tegen. Een garagekluis is voor een professionele ploeg. Een securitylevel zegt voor welk soort indringer je het slot ontwerpt."
+          ],
+          "ask": [
+            "r2",
+            "r5"
+          ]
+        },
+        {
+          "id": "kinds",
+          "title": "Doel, capaciteit, bereikt",
+          "teach": [
+            "Er zijn drie soorten. Het doelniveau (SL-T, target) volgt uit de risicobeoordeling: zo streng moet deze zone zijn. Het capaciteitsniveau (SL-C, capability) is wat een component of systeem kan leveren, als het goed is ingesteld. Het bereikt niveau (SL-A, achieved) is wat je in de praktijk echt hebt gehaald.\n\nLigt het bereikte niveau lager dan het doel, dan heb je een gat (gap) en zijn er extra maatregelen nodig."
+          ],
+          "why": [
+            "Drie niveaus beantwoorden drie vragen: wat de zone nodig heeft, wat een product kan en wat je echt hebt. Ze vergelijken laat zien waar het gat zit."
+          ],
+          "simpler": [
+            "Denk aan een tentamen. Het doel is de voldoende, de capaciteit is wat de student op een goede dag kan en het bereikte niveau is de werkelijke uitslag. Het gat tussen uitslag en voldoende laat zien welke extra maatregelen nog nodig zijn."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "vector",
+          "title": "Een rij van zeven",
+          "teach": [
+            "Een SL is niet één cijfer, maar een rij van zeven: één per fundamentele eis (foundational requirement). Die zeven zijn: identificatie en authenticatie, gebruikscontrole, systeemintegriteit, vertrouwelijkheid van data, beperkte datastroom, tijdige reactie op gebeurtenissen en beschikbaarheid van middelen.\n\nEen celzone kan bijvoorbeeld voor de meeste eisen doel 2 hebben, maar voor beperkte datastroom 3, omdat er een kwetsbaar veiligheidssysteem achter zit."
+          ],
+          "why": [
+            "Een zone kan op één punt sterk zijn en op een ander zwak, zoals goed in inloggen maar slecht in het beperken van dataverkeer. Eén getal zou dat verbergen, dus elke eis krijgt een eigen niveau."
+          ],
+          "simpler": [
+            "Denk aan een schoolrapport met een cijfer per vak in plaats van één gemiddelde. Een leerling kan hoog scoren voor wiskunde en laag voor talen. De rij van zeven niveaus laat zien waar een zone sterk is en waar hij tekortschiet."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Een celzone heeft als doelniveau, per fundamentele eis van 1 tot 7: 2, 2, 2, 1, 3, 2, 2. Het nieuwe HMI dat je wilt plaatsen heeft als capaciteitsniveau: 1, 2, 2, 1, 2, 2, 2. Eis 1 (identificatie en authenticatie) blijft achter omdat het HMI alleen een gedeelde login kent.",
+            "ask": "Bij welke fundamentele eisen schiet het HMI tekort, en welke maatregel past bij elk?",
+            "reveal": "Twee gaten: eis 1 (capaciteit 1, doel 2) en eis 5, beperkte datastroom (capaciteit 2, doel 3).\n\nEis 1: persoonlijke logins via een centrale voorziening, of een compenserende maatregel zoals inloggen met een badge op een laag ervoor. Eis 5: oplossen op zoneniveau, met een conduit met strikte firewallregels of een data-diode. De andere vijf eisen worden gehaald."
+          },
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "choose",
+          "title": "Niveaus kiezen in de praktijk",
+          "teach": [
+            "In de praktijk kiezen veel fabrieken doel 2 voor gewone celzones en 3 voor kritieke delen; doel 4 is zeldzaam en duur. Vraag leveranciers naar het capaciteitsniveau per component, liefst aangetoond met een certificaat volgens IEC 62443-4-2 (zoals ISASecure), anders met een eigen verklaring.\n\nHeeft een component een lager capaciteitsniveau dan het doel van de zone, dan vang je dat op met maatregelen op zoneniveau, zoals een strengere conduit."
+          ],
+          "why": [
+            "Hogere niveaus vragen meer bescherming en kosten meer, en de meeste fabrieken krijgen met gewone aanvallers te maken. Een niveau gaat dus alleen omhoog waar het risico hoog is, en de rest vang je op zoneniveau op."
+          ],
+          "simpler": [
+            "Denk aan de sloten van een huis. De voordeur krijgt een sterk slot, het tuinhuisje een eenvoudig slot en een zwak raamgrendeltje wordt met een stang beveiligd. Fabrieken kiezen niveaus zo: streng waar het risico hoog is, en extra maatregelen rond een zwak onderdeel."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "marketing",
+          "title": "Een claim van de leverancier lezen",
+          "teach": [
+            "Experts waarschuwen voor marketing: “onze PLC is SL 2” betekent hooguit capaciteitsniveau 2, en alleen als hij goed is ingesteld. Het zegt niets over je zone.\n\nTypische fouten: overal doel 4 eisen, wat onbetaalbaar is, of een doelniveau kiezen zonder risicobeoordeling eronder. Scherpe vraag: “Welk doelniveau hoort bij deze zone, en op welke risicobeoordeling is dat gebaseerd?”"
+          ],
+          "why": [
+            "Het niveau van een product zegt alleen wat het in de beste opstelling kan leveren. Je zone hangt ook af van de instelling en wat eromheen staat, dus het etiket van een product kan niet voor de zone instaan."
+          ],
+          "simpler": [
+            "Denk aan een auto die als vijfsterrenveilig wordt verkocht. De beoordeling beschrijft de auto onder testomstandigheden, niet hoe jij rijdt of of de gordels om zijn. Een component met een securitylevel is hetzelfde: de zone haalt dat niveau pas als alles eromheen goed is ingesteld."
+          ],
+          "ask": [
+            "r3"
+          ]
         }
       ],
       "said": "Wat de leverancier zegt: “Onze PLC is gecertificeerd voor SL 2.” Wat de OT-engineer terugzegt: “Mooi. En hoe stel ik hem in zodat mijn zone dat ook haalt?”",
@@ -1176,6 +1486,45 @@ export default {
           ],
           "answer": "SL-C van een component is niet de SL-A van de zone",
           "why": "Het bereikte niveau hangt af van de instellingen, de andere componenten en de conduits van de zone. Een gecertificeerde PLC met standaardwachtwoord haalt het niet."
+        },
+        {
+          "q": "Welke van deze dingen zijn verstandig in de praktijk? Selecteer alles wat past.",
+          "kind": "all",
+          "options": [
+            "Doelniveau 2 voor gewone celzones en 3 voor kritieke delen",
+            "Overal doelniveau 4, voor de zekerheid",
+            "Leveranciers per component om het capaciteitsniveau vragen",
+            "Een strengere conduit om een component met een lager capaciteitsniveau te compenseren"
+          ],
+          "answers": [
+            "Doelniveau 2 voor gewone celzones en 3 voor kritieke delen",
+            "Leveranciers per component om het capaciteitsniveau vragen",
+            "Een strengere conduit om een component met een lager capaciteitsniveau te compenseren"
+          ],
+          "why": "Veel fabrieken kiezen 2 voor gewone cellen en 3 voor kritieke delen, vragen leveranciers om capaciteitsniveaus en dichten gaten op zoneniveau. Overal doelniveau 4 is onbetaalbaar en niet gebaseerd op een risicobeoordeling."
+        },
+        {
+          "q": "Koppel elk securitylevel aan de aanvaller waarvoor het bedoeld is.",
+          "kind": "match",
+          "pairs": [
+            [
+              "SL 1",
+              "Onopzettelijk of toevallig misbruik"
+            ],
+            [
+              "SL 2",
+              "Opzettelijk, met eenvoudige middelen en algemene vaardigheden"
+            ],
+            [
+              "SL 3",
+              "Geavanceerde middelen, OT-kennis, gemiddelde middelen"
+            ],
+            [
+              "SL 4",
+              "Hetzelfde met uitgebreide middelen en sterke motivatie"
+            ]
+          ],
+          "why": "Elke stap omhoog gaat uit van een sterkere aanvaller, van de vergissing van een monteur tot een staat."
         }
       ],
       "situation": {
@@ -1210,20 +1559,7 @@ export default {
           "term": "Fundamentele eis",
           "def": "Een van de zeven beveiligingsgebieden van IEC 62443, zoals identificatie of beperkte datastroom."
         }
-      ],
-      "teach": [
-        "Een securitylevel (SL) zegt hoe sterk een aanvaller is die een zone moet kunnen weerstaan. SL 1: per ongeluk of toevallig misbruik, zoals een monteur die de verkeerde laptop aansluit. SL 2: opzettelijk, met eenvoudige middelen en algemene kennis. SL 3: opzettelijk, met geavanceerde middelen, kennis van industriële systemen en matige middelen, zoals een georganiseerde criminele groep. SL 4: hetzelfde met ruime middelen en hoge motivatie, zoals een staat.",
-        "Er zijn drie soorten. Het doelniveau (SL-T, target) volgt uit de risicobeoordeling: zo streng moet deze zone zijn. Het capaciteitsniveau (SL-C, capability) is wat een component of systeem kan leveren, als het goed is ingesteld. Het bereikt niveau (SL-A, achieved) is wat je in de praktijk echt hebt gehaald.\n\nLigt het bereikte niveau lager dan het doel, dan heb je een gat (gap) en zijn er extra maatregelen nodig.",
-        "Een SL is niet één cijfer, maar een rij van zeven: één per fundamentele eis (foundational requirement). Die zeven zijn: identificatie en authenticatie, gebruikscontrole, systeemintegriteit, vertrouwelijkheid van data, beperkte datastroom, tijdige reactie op gebeurtenissen en beschikbaarheid van middelen.\n\nEen celzone kan bijvoorbeeld voor de meeste eisen doel 2 hebben, maar voor beperkte datastroom 3, omdat er een kwetsbaar veiligheidssysteem achter zit.",
-        "In de praktijk kiezen veel fabrieken doel 2 voor gewone celzones en 3 voor kritieke delen; doel 4 is zeldzaam en duur. Vraag leveranciers naar het capaciteitsniveau per component, liefst aangetoond met een certificaat volgens IEC 62443-4-2 (zoals ISASecure), anders met een eigen verklaring.\n\nHeeft een component een lager capaciteitsniveau dan het doel van de zone, dan vang je dat op met maatregelen op zoneniveau, zoals een strengere conduit.",
-        "Experts waarschuwen voor marketing: “onze PLC is SL 2” betekent hooguit capaciteitsniveau 2, en alleen als hij goed is ingesteld. Het zegt niets over je zone.\n\nTypische fouten: overal doel 4 eisen, wat onbetaalbaar is, of een doelniveau kiezen zonder risicobeoordeling eronder. Scherpe vraag: “Welk doelniveau hoort bij deze zone, en op welke risicobeoordeling is dat gebaseerd?”"
-      ],
-      "example": {
-        "kind": "faded",
-        "text": "Een celzone heeft als doelniveau, per fundamentele eis van 1 tot 7: 2, 2, 2, 1, 3, 2, 2. Het nieuwe HMI dat je wilt plaatsen heeft als capaciteitsniveau: 1, 2, 2, 1, 2, 2, 2. Eis 1 (identificatie en authenticatie) blijft achter omdat het HMI alleen een gedeelde login kent.",
-        "ask": "Bij welke fundamentele eisen schiet het HMI tekort, en welke maatregel past bij elk?",
-        "reveal": "Twee gaten: eis 1 (capaciteit 1, doel 2) en eis 5, beperkte datastroom (capaciteit 2, doel 3).\n\nEis 1: persoonlijke logins via een centrale voorziening, of een compenserende maatregel zoals inloggen met een badge op een laag ervoor. Eis 5: oplossen op zoneniveau, met een conduit met strikte firewallregels of een data-diode. De andere vijf eisen worden gehaald."
-      }
+      ]
     },
     {
       "id": "eng.cyber.otpatch",
@@ -1242,6 +1578,95 @@ export default {
           "why": "Ongeteste patches kunnen een lijn stilleggen, en niets doen laat het gat open. Verklein het risico nu, bijvoorbeeld met strengere firewallregels, en patch gepland."
         }
       ],
+      "parts": [
+        {
+          "id": "remote",
+          "title": "Veilige toegang op afstand",
+          "teach": [
+            "Toegang op afstand (remote access) loopt via een jumphost, een bewaakte tussencomputer in het fabrieksnetwerk waar externe monteurs langs moeten. Goede praktijk daarbovenop: een persoonlijk account per monteur, MFA, een sessie die de fabriek per keer vrijgeeft en daarna weer dichtzet, een tijdvenster, opname of logging van wat er gebeurt, en toegang tot alleen die ene machine.\n\nIn incidentrapporten komt slecht beveiligde toegang op afstand steeds terug als manier om binnen te komen, vaak via software die altijd aan staat."
+          ],
+          "why": [
+            "Toegang op afstand is een deur die per ontwerp naar buiten openstaat. Hem koppelen aan een persoon, een sessie en een log houdt de deur dicht als niemand hem nodig heeft, en toont wie erdoor ging."
+          ],
+          "simpler": [
+            "Denk aan een bouwer die in je huis moet werken terwijl je weg bent. Je geeft hem geen sleutel voor altijd. Je doet de deur open voor de klus, noteert wie er binnenkwam en wanneer, en sluit af als hij weg is."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "cvss",
+          "title": "CVE, CVSS en KEV",
+          "teach": [
+            "Een CVE (Common Vulnerabilities and Exposures) is het openbare nummer van een bekende kwetsbaarheid, zoals CVE-2017-0144: het Windows-lek dat NotPetya in 2017 gebruikte. De CVSS-score (Common Vulnerability Scoring System) geeft de ernst van 0 tot 10.\n\nMaar in OT is de score alleen niet genoeg. Wat telt is: is het lek bereikbaar vanaf waar een aanvaller zit, en wordt het al misbruikt? De KEV-catalogus van CISA (known exploited vulnerabilities) somt lekken op die aantoonbaar worden misbruikt: een sterker signaal dan de score."
+          ],
+          "why": [
+            "Een score meet hoe erg een lek in het algemeen kan zijn, niet of iemand er in jouw fabriek bij kan of het gebruikt. Bereikbaarheid en echt gebruik bepalen het werkelijke risico."
+          ],
+          "simpler": [
+            "Denk aan een stormwaarschuwing die zegt dat de storm zeer zwaar is. Dat zegt niet of hij over jouw dorp trekt. Bij een lek is de score hoe zwaar de storm is. Je vraagt nog steeds: kan het ons bereiken, en slaat het al toe bij anderen?"
+          ],
+          "ask": [
+            "r0",
+            "r3"
+          ]
+        },
+        {
+          "id": "process",
+          "title": "Het patchproces",
+          "teach": [
+            "IEC TR 62443-2-3 beschrijft het patchproces in stappen. Weet wat je hebt (de assetinventaris). Volg meldingen van leveranciers en van CISA (ICS advisories). Beoordeel of het lek jou raakt. Wacht op de gekwalificeerde patch: de goedkeuring van de leverancier voor jouw systeem. Test op een testsysteem of één lijn. Installeer in het patchvenster, een geplande stop. Zorg dat je terug kunt (back-out plan)."
+          ],
+          "why": [
+            "Een patch kan een machine net zo goed kapotmaken als repareren. Elke stap beschermt daartegen: weten wat geraakt wordt, op goedkeuring wachten, testen en een weg terug houden voordat je een draaiende lijn aanraakt."
+          ],
+          "simpler": [
+            "Denk aan een piloot voor het opstijgen: welk toestel, de berichten lezen, de besturing testen en pas dan gaan, met een plan voor als iets faalt. Patchen in een fabriek volgt die routine, omdat een lijn niet zomaar herstart als een patch misgaat."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "compensate",
+          "title": "Compenserende maatregelen",
+          "teach": [
+            "Zolang patchen niet of nog niet kan, verkleint een compenserende maatregel (compensating control) het risico. Voorbeelden: een strengere firewallregel, een ongebruikte dienst of poort uitzetten, alleen goedgekeurde programma’s laten draaien (application whitelisting), de route naar internet weghalen, of extra bewaking.\n\nEen sterkere vorm is virtueel patchen (virtual patching): een inbraakpreventiesysteem in het netwerk dat aanvallen op juist dat lek herkent en tegenhoudt. Leg elke zo’n maatregel vast met een einddatum, anders wordt tijdelijk permanent."
+          ],
+          "why": [
+            "Een lek kan alleen misbruikt worden als de aanvaller erbij kan. De route blokkeren, de dienst uitzetten of het verkeer bewaken verlaagt het risico zonder de machine zelf aan te raken."
+          ],
+          "simpler": [
+            "Denk aan een kapot slot op een schuur dat pas in het voorjaar vervangen kan worden. Intussen leg je een balk voor de deur, zet je een lamp op het pad en een briefje om te controleren. Compenserende maatregelen zijn de balk en de lamp: ze verlagen het risico tot de echte reparatie, en je noteert wanneer ze weg moeten."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "balance",
+          "title": "Patchen op risico",
+          "teach": [
+            "Experts botsen tussen “alles patchen” en “draait het, blijf eraf”. De verstandige middenweg is risicogestuurd: eerst wat bereikbaar is en echt misbruikt wordt, de rest in gewone stops.\n\nTypische fouten: geen assetinventaris, waardoor bij een melding niemand weet of je geraakt bent; en hulpsoftware van de bouwer voor toegang op afstand die altijd aanstaat. Scherpe vraag: “Hoe lang duurt het van een kritieke melding tot de patch op onze lijnen, en wat doen we in de tussentijd?”"
+          ],
+          "why": [
+            "Alles tegelijk patchen kan niet met weinig geplande stops, en niets doen laat misbruikte lekken open. Ordenen op bereik en gebruik besteedt de weinige stops waar een aanvaller echt zou toeslaan."
+          ],
+          "simpler": [
+            "Denk aan een brandweercommandant met maar een paar wagens op een hete zomerdag. Hij stuurt ze eerst naar de gebouwen die het meest bloot staan en al roken, niet naar de gebouwen die alleen oud lijken. Patchen in OT werkt zo: de weinige stops gaan naar de lekken die het meest bloot staan en misbruikt worden."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Op 36 HMI’s moet een beveiligingspatch. Per geplande stop lukt het om er 6 te doen: testen, installeren, herstarten en controleren. Er is elke 6 weken een geplande stop.\n\nDe HMI’s die bereikbaar zijn vanuit de DMZ lopen het meeste risico.",
+            "ask": "Hoe lang duurt het voordat alle 36 HMI’s gepatcht zijn, en wat doe je tot die tijd?",
+            "reveal": "36 / 6 = 6 stops; 6 × 6 weken = 36 weken, zo’n acht maanden.\n\nIn de tussentijd: de HMI’s die bereikbaar zijn vanuit de DMZ als eerste patchen, de poort van het lek blokkeren vanaf buiten de zone (compenserende maatregel, met einddatum), en extra letten op verkeer naar die poort. Vraag ook of een extra korte stop de doorlooptijd kan halveren."
+          },
+          "ask": [
+            "r5"
+          ]
+        }
+      ],
       "said": "Wat de machinebouwer zegt: “Die patch hebben we nog niet getest op jullie versie. Geef ons twee weken; blokkeer tot die tijd poort 445 vanaf buiten de zone.”",
       "recall": [
         {
@@ -1256,12 +1681,15 @@ export default {
           "why": "CVSS meet de ernst in het algemeen. Of het lek bij jou bereikbaar is en misbruikt wordt, moet je apart beoordelen, bijvoorbeeld met de KEV-catalogus."
         },
         {
-          "q": "Op 48 PLC’s moet nieuwe firmware. De eerste geplande stop is een teststop zonder uitrol; daarna lukt het om er 8 per stop te doen. Er is elke 4 weken een stop, de eerste valt in week 4. In welke week is de laatste PLC klaar?",
-          "number": 28,
-          "tolerance": 0.5,
-          "unit": "week",
-          "hint": "Tel eerst hoeveel stops je in totaal nodig hebt, de teststop meegerekend. Elke stop ligt 4 weken na de vorige.",
-          "why": "48 / 8 = 6 stops voor de uitrol, plus 1 teststop = 7 stops. Stops in week 4, 8, 12, … : de 7e stop valt in week 7 × 4 = 28."
+          "q": "In een PLC wordt een kritiek lek gevonden dat pas bij de jaarlijkse stop, over acht maanden, kan worden bijgewerkt. Wat doe je intussen?",
+          "options": [
+            "Een compenserende maatregel nemen, zoals een strengere firewallregel, en er een einddatum voor vastleggen",
+            "Niets, want de leverancier heeft nog geen goedgekeurde patch",
+            "De lijn stilzetten tot de jaarlijkse stop",
+            "De patch nu installeren, buiten het patchvenster"
+          ],
+          "answer": "Een compenserende maatregel nemen, zoals een strengere firewallregel, en er een einddatum voor vastleggen",
+          "why": "Een compenserende maatregel verlaagt het risico zolang patchen niet kan. Zonder einddatum blijft hij eeuwig staan; patchen buiten het venster brengt de lijn zelf in gevaar."
         },
         {
           "q": "Welke inrichting van toegang op afstand voor een machinebouwer is het best?",
@@ -1284,6 +1712,41 @@ export default {
           ],
           "answer": "Hij laat zien welke lekken aantoonbaar worden misbruikt",
           "why": "Met beperkte stops wil je eerst de lekken dichten die aanvallers echt gebruiken. Een hoge score op een onbereikbaar lek kan wachten."
+        },
+        {
+          "q": "Zet deze stappen van het OT-patchproces op volgorde.",
+          "kind": "order",
+          "items": [
+            "Weten wat je hebt: de assetinventaris",
+            "Beoordelen of het lek jou raakt",
+            "Wachten op de goedkeuring van de leverancier",
+            "Testen op een testsysteem of één lijn",
+            "Installeren in het patchvenster, met een weg terug"
+          ],
+          "why": "Je kunt een lek niet beoordelen zonder je assets te kennen, en je installeert pas na goedkeuring en een test, in een geplande stop met een back-outplan."
+        },
+        {
+          "q": "Koppel elke term aan wat hij betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "CVE",
+              "Het openbare nummer van een bekend lek"
+            ],
+            [
+              "CVSS",
+              "Een ernstscore van 0 tot 10"
+            ],
+            [
+              "KEV-catalogus",
+              "Een lijst van lekken die aantoonbaar worden misbruikt"
+            ],
+            [
+              "Virtueel patchen",
+              "Aanvallen op een lek in het netwerk blokkeren"
+            ]
+          ],
+          "why": "Een CVE benoemt het lek en CVSS scoort het in het algemeen. De KEV-lijst laat zien wat echt wordt misbruikt, en virtueel patchen blokkeert dat in het netwerk terwijl de machine blijft zoals hij is."
         }
       ],
       "situation": {
@@ -1322,20 +1785,7 @@ export default {
           "term": "Compenserende maatregel",
           "def": "Andere bescherming die het risico verkleint zolang een systeem (nog) niet gepatcht kan worden; leg hem vast met een einddatum."
         }
-      ],
-      "teach": [
-        "Toegang op afstand (remote access) loopt via een jumphost, zag je in IT-fundamenten. Goede praktijk daarbovenop: een persoonlijk account per monteur, MFA, een sessie die de fabriek per keer vrijgeeft en daarna weer dichtzet, een tijdvenster, opname of logging van wat er gebeurt, en toegang tot alleen die ene machine.\n\nIn incidentrapporten komt slecht beveiligde toegang op afstand steeds terug als manier om binnen te komen, vaak via software die altijd aan staat.",
-        "Een CVE (Common Vulnerabilities and Exposures) is het openbare nummer van een bekende kwetsbaarheid, zoals CVE-2017-0144: het Windows-lek dat NotPetya in 2017 gebruikte. De CVSS-score (Common Vulnerability Scoring System) geeft de ernst van 0 tot 10.\n\nMaar in OT is de score alleen niet genoeg. Wat telt is: is het lek bereikbaar vanaf waar een aanvaller zit, en wordt het al misbruikt? De KEV-catalogus van CISA (known exploited vulnerabilities) somt lekken op die aantoonbaar worden misbruikt: een sterker signaal dan de score.",
-        "In IT/OT op de fabrieksvloer zag je de gekwalificeerde patch, het patchvenster en de compenserende maatregel. IEC TR 62443-2-3 zet ze in één proces. Weet wat je hebt (de assetinventaris). Volg meldingen van leveranciers en van CISA (ICS advisories). Beoordeel of het lek jou raakt. Wacht op goedkeuring van de leverancier. Test op een testsysteem of één lijn. Installeer in het patchvenster, een geplande stop. Zorg dat je terug kunt (back-out plan).",
-        "Zolang patchen niet of nog niet kan, verkleint een compenserende maatregel (compensating control) het risico. Voorbeelden: een strengere firewallregel, een ongebruikte dienst of poort uitzetten, alleen goedgekeurde programma’s laten draaien (application whitelisting), de route naar internet weghalen, of extra bewaking.\n\nEen sterkere vorm is virtueel patchen (virtual patching): een inbraakpreventiesysteem in het netwerk dat aanvallen op juist dat lek herkent en tegenhoudt. Leg elke zo’n maatregel vast met een einddatum, anders wordt tijdelijk permanent.",
-        "Experts botsen tussen “alles patchen” en “draait het, blijf eraf”. De verstandige middenweg is risicogestuurd: eerst wat bereikbaar is en echt misbruikt wordt, de rest in gewone stops.\n\nTypische fouten: geen assetinventaris, waardoor bij een melding niemand weet of je geraakt bent; en hulpsoftware van de bouwer voor toegang op afstand die altijd aanstaat. Scherpe vraag: “Hoe lang duurt het van een kritieke melding tot de patch op onze lijnen, en wat doen we in de tussentijd?”"
-      ],
-      "example": {
-        "kind": "faded",
-        "text": "Op 36 HMI’s moet een beveiligingspatch. Per geplande stop lukt het om er 6 te doen: testen, installeren, herstarten en controleren. Er is elke 6 weken een geplande stop.\n\nDe HMI’s die bereikbaar zijn vanuit de DMZ lopen het meeste risico.",
-        "ask": "Hoe lang duurt het voordat alle 36 HMI’s gepatcht zijn, en wat doe je tot die tijd?",
-        "reveal": "36 / 6 = 6 stops; 6 × 6 weken = 36 weken, zo’n acht maanden.\n\nIn de tussentijd: de HMI’s die bereikbaar zijn vanuit de DMZ als eerste patchen, de poort van het lek blokkeren vanaf buiten de zone (compenserende maatregel, met einddatum), en extra letten op verkeer naar die poort. Vraag ook of een extra korte stop de doorlooptijd kan halveren."
-      }
+      ]
     },
     {
       "id": "eng.cyber.nis2",

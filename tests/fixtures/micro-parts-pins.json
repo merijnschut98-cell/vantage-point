@@ -4809,6 +4809,34 @@
       "creep",
       "admin",
       "ot"
+    ],
+    "eng.cyber.iec62443": [
+      "differs",
+      "standard",
+      "roles",
+      "depth",
+      "purchase"
+    ],
+    "eng.cyber.zones": [
+      "method",
+      "zone",
+      "conduit",
+      "layout",
+      "finer"
+    ],
+    "eng.cyber.seclevels": [
+      "levels",
+      "kinds",
+      "vector",
+      "choose",
+      "marketing"
+    ],
+    "eng.cyber.otpatch": [
+      "remote",
+      "cvss",
+      "process",
+      "compensate",
+      "balance"
     ]
   }
 }
