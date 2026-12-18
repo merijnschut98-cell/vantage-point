@@ -3333,7 +3333,7 @@ export default {
           "options": [
             "Omdat OT-systemen na tien jaar vervangen moeten worden",
             "Omdat de kosten anders in pieken komen, na storingen",
-            "Omdat het ERP OT-kosten niet op losse projecten kan boeken",
+            "Omdat zo de OT-systemen in één grote ronde vervangen kunnen worden",
             "Omdat het de licenties van het MES en de historian betaalt"
           ],
           "answer": "Omdat de kosten anders in pieken komen, na storingen",

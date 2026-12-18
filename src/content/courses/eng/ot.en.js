@@ -3333,7 +3333,7 @@ export default {
           "options": [
             "Because OT systems have to be replaced after ten years",
             "Because costs otherwise come in peaks, after failures",
-            "Because the ERP cannot book OT costs on separate projects",
+            "Because it lets the plant swap its OT systems in one big batch",
             "Because it pays the licences of the MES and the historian"
           ],
           "answer": "Because costs otherwise come in peaks, after failures",

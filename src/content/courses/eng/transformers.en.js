@@ -2667,7 +2667,7 @@ export default {
         },
         {
           q: 'A grid operator wants to make its replacement programme for old stations cheaper by bundling. What is bundling in such a programme?',
-          options: ['Ordering transformers in bundles of ten', 'Replacing and reinforcing in one single job', 'Replacing the stations of one age group in a single year', 'Replacing the stations with the most customers first'],
+          options: ['Ordering transformers in bundles of ten', 'Replacing and reinforcing in one single job', 'Replacing the stations of one age group in a single year', 'Spreading an old station’s customers over neighbouring stations'],
           answer: 'Replacing and reinforcing in one single job',
           why: 'Where a street needs reinforcement, the old station is replaced by a bigger one in the same job: one dig, one outage.',
         },
