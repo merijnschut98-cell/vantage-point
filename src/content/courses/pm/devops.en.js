@@ -125,7 +125,7 @@ export default {
           q: 'What is an artefact in a pipeline?',
           options: [
             'The fixed package of built software that no longer changes',
-            'The report with the test results for that version',
+            'The report with the test results and the findings for that version',
             'The list of changes since the previous version',
             'A temporary copy of the code to build from',
           ],
@@ -136,7 +136,7 @@ export default {
           q: 'Which problem did DevOps set out to solve?',
           options: [
             'Too few servers for the new software',
-            'Too expensive licences for development tools',
+            'Too expensive licences for the development tools and the test environments',
             'Too many meetings between IT and the business about the software',
             'The wall between builders who want change and operators who want calm',
           ],
@@ -340,7 +340,7 @@ export default {
           q: 'What does the test pyramid say?',
           options: [
             'Many fast unit tests, fewer integration tests, few end-to-end',
-            'Mostly end-to-end tests, because they are the most real',
+            'Mostly end-to-end tests, because they are the closest to practice',
             'Roughly as many of the three kinds, for balance',
             'Test by hand first, automate afterwards',
           ],
@@ -1521,7 +1521,7 @@ export default {
           options: [
             'They cover large companies in the United States and Asia',
             'They come from a survey: mostly software teams estimate themselves',
-            'They are based on fewer than a hundred teams',
+            'They are based on fewer than a hundred teams from a handful of companies',
             'They measure speed and say nothing about stability',
           ],
           answer: 'They come from a survey: mostly software teams estimate themselves',
@@ -2547,7 +2547,7 @@ export default {
           options: [
             'Old versions are deleted automatically after an update',
             'The old version expects the old database, new data doesn’t fit',
-            'Going back needs written permission from the supplier',
+            'Going back needs written permission from the supplier of the system',
             'The old version no longer has a licence after the update',
           ],
           answer: 'The old version expects the old database, new data doesn’t fit',
@@ -2684,7 +2684,7 @@ export default {
             'Who decides, on which signal, how long it takes and who does it',
             'The total cost of the update and who has to pay for it',
             'The list of new features and who is going to test them',
-            'The list of database users and the rights they have',
+            'The list of the users of the database and which rights they have',
           ],
           answer: 'Who decides, on which signal, how long it takes and who does it',
           why: 'During an outage there is no time to work that out. Recording and practising beforehand saves precious minutes.',
