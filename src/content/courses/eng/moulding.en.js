@@ -770,8 +770,8 @@ export default {
         },
         {
           q: 'Why does a real cycle that is slower than the quoted cycle hurt the business?',
-          options: ['The price assumes the calculated cycle', 'The plastic gets more expensive because of it', 'The machine uses less power', 'The mould wears faster because of it'],
-          answer: 'The price assumes the calculated cycle',
+          options: ['The price is based on a faster, theoretical time', 'The plastic gets more expensive because of it', 'The machine uses less power', 'The mould wears faster because of it'],
+          answer: 'The price is based on a faster, theoretical time',
           why: 'More machine hours go into each part while the price stays fixed.',
         },
         {
@@ -2237,8 +2237,8 @@ export default {
         },
         {
           q: 'All cavities have short shots since a new material batch went into the dryer this morning. Where do you look first?',
-          options: ['At the vents of one cavity', 'At the material, its moisture and batch', 'At the clamp force across all cavities', 'At the ejector pins of the mould'],
-          answer: 'At the material, its moisture and batch',
+          options: ['At the vents of one cavity', 'At the resin, its moisture and lot', 'At the clamp force across the cavities', 'At the ejector pins of the mould'],
+          answer: 'At the resin, its moisture and lot',
           why: 'All cavities and a clear “since when” point at what changed for all of them: the material.',
         },
         {
@@ -2817,7 +2817,7 @@ export default {
       pre: [
         {
           q: 'In scientific moulding (setting up a process with measured studies), most of the cavity is filled on injection speed. When does the machine switch to holding pressure?',
-          options: ['At half of the cavity full', 'Only when the part is completely full', 'At about 95 to 98% full', 'After a fixed time in seconds'],
+          options: ['At half of the cavity full', 'When the part is completely full', 'At about 95 to 98% full', 'After a fixed time in seconds'],
           answer: 'At about 95 to 98% full',
           why: 'Filling on speed to almost full and then packing on pressure makes the process stable from shot to shot.',
         },
@@ -3262,8 +3262,8 @@ export default {
         },
         {
           q: 'Which change to the press, the mould or the material typically triggers revalidation of the whole process?',
-          options: ['A new operator on the night shift', 'Moving the mould to another press', 'Weighing a shot every hour', 'Cleaning the vents during a shift check'],
-          answer: 'Moving the mould to another press',
+          options: ['A new operator on the night shift', 'Moving the tool to another machine', 'Weighing a shot on the hour', 'Cleaning the vents during a shift check'],
+          answer: 'Moving the tool to another machine',
           why: 'Another press can change what the process does, so the evidence has to be renewed.',
         },
         {
@@ -3294,7 +3294,7 @@ export default {
         {
           q: 'Which changes typically trigger revalidation of a moulding process? Select all that apply.',
           kind: 'all',
-          options: ['A new operator', 'A major mould repair', 'A new material supplier', 'Weighing a shot every hour'],
+          options: ['A new operator', 'A major mould repair', 'A new material supplier', 'Weighing a shot on the hour'],
           answers: ['A major mould repair', 'A new material supplier'],
           why: 'A repair or another supplier changes what the process does. A new operator or the weighing does not.',
         },

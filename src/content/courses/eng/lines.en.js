@@ -425,7 +425,7 @@ export default {
       recall: [
         {
           q: 'The station before a buffer sometimes stops. What decides how many places the buffer needs to keep the station after it working through such a stop?',
-          options: ['The cycle time before the buffer, doubled', 'The stop length divided by the cycle time after the buffer', 'The shortest stop, because longer ones need other measures', 'The number of stations, one place for each'],
+          options: ['The cycle time before the buffer, doubled', 'The stop length divided by the cycle time after the buffer', 'The shortest stop, because longer ones need other measures', 'The number of stations, one place per station'],
           answer: 'The stop length divided by the cycle time after the buffer',
           why: 'The station after the buffer uses one product per cycle, so the buffer must hold the stop length divided by that cycle time.',
         },
@@ -1849,7 +1849,7 @@ export default {
         },
         {
           q: 'Which sensor can detect a liquid through the wall of a plastic bottle?',
-          options: ['A capacitive sensor', 'An inductive sensor', 'A photoelectric sensor aimed at the bottle', 'A torque sensor on the robot'],
+          options: ['A capacitive sensor', 'An inductive sensor', 'A photoelectric sensor', 'A torque sensor on the robot'],
           answer: 'A capacitive sensor',
           why: 'A capacitive sensor reacts to non-metals too, also through a plastic wall.',
         },
@@ -2041,7 +2041,7 @@ export default {
           why: 'Everything since the last good check was not really checked, so it is set aside and judged again.',
         },
         {
-          q: 'In the AIAG-VDA PFMEA of 2019, which table replaced the old risk priority number?',
+          q: 'In the AIAG-VDA PFMEA of 2019, which table replaced the old RPN?',
           options: ['Action priority', 'Cpk', 'OEE', 'Takt'],
           answer: 'Action priority',
           why: 'A table of severity, occurrence and detection gives high, medium or low priority, with severity weighted most.',
@@ -3291,7 +3291,7 @@ export default {
         },
         {
           q: 'A station on an automated line is “blocked” most of the time. What does that mean?',
-          options: ['It is broken down', 'It cannot pass its parts downstream', 'It is waiting for parts from upstream', 'It is being changed over to another product'],
+          options: ['It is broken down and waits for the technician', 'It cannot pass its parts downstream', 'It is waiting for parts from upstream', 'It is being changed over to another product'],
           answer: 'It cannot pass its parts downstream',
           why: 'Blocked means the next station or buffer is full, so it has to hold its part.',
         },
@@ -3951,8 +3951,8 @@ export default {
         },
         {
           q: 'The product’s remaining life is shorter than the payback time of the cell. Which question matters most?',
-          options: ['Can the cell be reused for the next product?', 'Is the robot the newest model on the market?', 'Can the line run at a faster pace?', 'Can we lease the robot instead of buying it?'],
-          answer: 'Can the cell be reused for the next product?',
+          options: ['Can the cell be put to work on something else later?', 'Is the robot the newest model on the market?', 'Can the line run at a faster pace?', 'Can we lease the robot instead of buying it?'],
+          answer: 'Can the cell be put to work on something else later?',
           why: 'Reuse extends the period over which the investment earns itself back.',
         },
         {

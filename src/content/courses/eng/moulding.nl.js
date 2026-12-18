@@ -770,8 +770,8 @@ export default {
         },
         {
           q: 'Waarom doet een echte cyclus die langzamer is dan de gecalculeerde cyclus pijn?',
-          options: ['De prijs gaat uit van de gecalculeerde cyclus', 'De kunststof wordt er duurder van', 'De machine verbruikt minder stroom', 'De matrijs slijt er sneller van'],
-          answer: 'De prijs gaat uit van de gecalculeerde cyclus',
+          options: ['De prijs is gebaseerd op een snellere, theoretische tijd', 'De kunststof wordt er duurder van', 'De machine verbruikt minder stroom', 'De matrijs slijt er sneller van'],
+          answer: 'De prijs is gebaseerd op een snellere, theoretische tijd',
           why: 'Er gaan meer machine-uren in elk product, terwijl de prijs vastligt.',
         },
         {
@@ -2237,7 +2237,7 @@ export default {
         },
         {
           q: 'Alle holtes geven short shots sinds vanochtend een nieuwe materiaalpartij in de droger ging. Waar kijk je eerst?',
-          options: ['Naar de ontluchting van een holte', 'Naar het materiaal: het vocht en de partij', 'Naar de sluitkracht bij alle holtes', 'Naar de uitwerppennen van de matrijs'],
+          options: ['Naar de ontluchting van een holte', 'Naar het materiaal: het vocht en de partij', 'Naar de sluitkracht bij de holtes', 'Naar de uitwerppennen van de matrijs'],
           answer: 'Naar het materiaal: het vocht en de partij',
           why: 'Alle holtes en een duidelijk “sinds wanneer” wijzen naar wat voor allemaal veranderde: het materiaal.',
         },
@@ -2963,7 +2963,7 @@ export default {
         {
           q: 'Wat kan de oorzaak zijn als operators moeten blijven bijdraaien? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Een nieuwe operator', 'Nat materiaal', 'Een verstopt koelkanaal', 'Een versleten terugslagring', 'Een matrijs met een nieuwe kleur voor de operators'],
+          options: ['Een nieuwe operator', 'Nat materiaal', 'Een verstopt koelkanaal', 'Een versleten terugslagring', 'Een matrijs met een nieuwe kleur'],
           answers: ['Nat materiaal', 'Een verstopt koelkanaal', 'Een versleten terugslagring'],
           why: 'Nat materiaal, een verstopt koelkanaal en een lekkende terugslagring veranderen allemaal wat de smelt of het staal doet.',
         },

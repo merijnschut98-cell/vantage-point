@@ -426,13 +426,13 @@ export default {
         },
         {
           q: 'Why does vacuum interrupt MV currents so well?',
-          options: ['Vacuum conducts no current, so no arc forms', 'The arc is blown out by a jet of compressed air', 'Its metal vapour condenses within microseconds', 'The contacts open much further than in any other breaker'],
+          options: ['Vacuum conducts no current, so no arc forms', 'The arc is blown out by a jet of compressed air', 'Its metal vapour condenses within microseconds', 'The contacts open much wider than in other breakers'],
           answer: 'Its metal vapour condenses within microseconds',
           why: 'An arc does form in the metal vapour, but the gap recovers its strength very fast; the contacts only move about a centimetre.',
         },
         {
           q: 'What does mechanical endurance class M2 mean?',
-          options: ['The breaker may only be operated by hand', 'It has been tested for 10,000 operations', 'It is rated to switch capacitor banks', 'It needs no maintenance during its life'],
+          options: ['The breaker must be operated by hand', 'It has been tested for 10,000 operations', 'It is rated to switch capacitor banks', 'It needs no maintenance during its life'],
           answer: 'It has been tested for 10,000 operations',
           why: 'M1 covers 2,000 operations; M2 is for frequent switching, 10,000 operations.',
         },
@@ -592,7 +592,7 @@ export default {
         },
         {
           q: 'Why is a type test the deciding proof of a fault rating?',
-          options: ['It is cheaper than any calculation of the fault level', 'It is done by the grid operator on every panel it installs', 'It checks the panel’s settings against the current network', 'It proves in a lab that the design survives that current'],
+          options: ['It is cheaper than any calculation of the fault level', 'It is done by the grid operator on the panels it installs', 'It checks the panel’s settings against the current network', 'It proves in a lab that the design survives that current'],
           answer: 'It proves in a lab that the design survives that current',
           why: 'A rating is only proven if the design was tested at that current; looking solid is no proof.',
         },
@@ -748,7 +748,7 @@ export default {
         },
         {
           q: 'What does a typical ring main unit contain?',
-          options: ['A row of panels, each with its own circuit breaker and relay, as in a primary substation', 'A transformer with a load-break switch and LV fuses, with no panels for the ring', 'Two cable panels for the ring and one transformer panel', 'Only a transformer panel; the ring cables are switched separately'],
+          options: ['A row of panels with their own circuit breaker and relay per panel, as in a primary substation', 'A transformer with a load-break switch and LV fuses, with no panels for the ring', 'Two cable panels for the ring and one transformer panel', 'A transformer panel; the ring cables are switched separately'],
           answer: 'Two cable panels for the ring and one transformer panel',
           why: 'The RMU connects the secondary substation into the ring and feeds the transformer.',
         },
@@ -819,7 +819,7 @@ export default {
       pre: [
         {
           q: 'An MV ring has remote-controlled switches in a few secondary substations. After a cable fault, how long does restoring most customers typically take?',
-          options: ['About a day, until the crew has found the fault', 'Minutes instead of one to two hours', 'Exactly as long as without automation', 'Only until the cable has been repaired'],
+          options: ['About a day, until the crew has found the fault', 'Minutes instead of one to two hours', 'As long as without automation', 'Until the cable has been repaired'],
           answer: 'Minutes instead of one to two hours',
           why: 'The control room can isolate the fault and switch remotely, without waiting for a technician to drive out.',
         },
@@ -911,13 +911,13 @@ export default {
         },
         {
           q: 'How do fault indicators help find a fault?',
-          options: ['They measure the temperature of each cable section and report the hottest one to the control room', 'They switch the faulty section off automatically before the breaker trips', 'The fault lies between the last indicator that saw fault current and the first that did not', 'They show the voltage at each home on the ring'],
-          answer: 'The fault lies between the last indicator that saw fault current and the first that did not',
+          options: ['They measure the temperature of the cable sections and report the hottest one to the control room', 'They switch the faulty section off automatically before the breaker trips', 'The fault lies between the last unit that saw fault current and the first one that did not', 'They show the voltage at the homes on the ring'],
+          answer: 'The fault lies between the last unit that saw fault current and the first one that did not',
           why: 'Fault current flows from the source up to the fault, not beyond it.',
         },
         {
           q: 'Why do operators not automate every secondary substation?',
-          options: ['The cost per station never outweighs the gain, in any station of the ring', 'Remote control only works in stations far from the substation', 'More remote-controlled switches make the ring slower to switch', 'It costs too much; key stations in the right places already give most of the benefit'],
+          options: ['The cost per station does not outweigh the gain anywhere on the ring', 'Remote control works best in stations far from the substation', 'More remote-controlled switches make the ring slower to switch', 'It costs too much; key stations in the right places already give most of the benefit'],
           answer: 'It costs too much; key stations in the right places already give most of the benefit',
           why: 'Two or three switch points split the ring into sections that can be restored separately.',
         },
@@ -977,8 +977,8 @@ export default {
       pre: [
         {
           q: 'A storm cuts the AC supply to a substation’s own lights and sockets. A cable fault follows on one feeder. What lets the protection still trip the breaker?',
-          options: ['The fault current itself drives the breaker open', 'The station battery', 'A technician who drives out and opens the breaker by hand', 'Nothing; the breaker cannot trip without AC power'],
-          answer: 'The station battery',
+          options: ['The fault current itself drives the breaker open', 'The station’s battery', 'A technician who drives out and opens the breaker by hand', 'Nothing; the breaker cannot trip without AC power'],
+          answer: 'The station’s battery',
           why: 'Relays, trip coils and remote control run on DC from a station battery, so protection works when the AC supply is gone.',
         },
       ],
@@ -1237,7 +1237,7 @@ export default {
         },
         {
           q: 'From when are new F-gas switchgear units above 24 kV up to 52 kV banned?',
-          options: ['1 January 2026, the same date as for 24 kV', '1 January 2030', '1 January 2035, together with virgin SF6', 'Never; only up to 24 kV is covered'],
+          options: ['1 January 2026, the same date as for 24 kV', '1 January 2030', '1 January 2035, together with virgin SF6', 'Not banned above 24 kV'],
           answer: '1 January 2030',
           why: 'Up to 24 kV: 2026; above 24 to 52 kV: 2030. The 2035 date is about servicing with recycled SF6.',
         },
@@ -1249,7 +1249,7 @@ export default {
         },
         {
           q: 'What changes from 1 January 2035 for the installed SF6 fleet?',
-          options: ['Servicing must in principle use recycled SF6', 'All installed SF6 switchgear must be removed', 'SF6 units may no longer be operated at all', 'Nothing; the rules only cover new equipment'],
+          options: ['Servicing must in principle use recycled SF6', 'Installed SF6 switchgear must be removed', 'SF6 units may no longer be operated', 'Nothing; the rules are meant for new equipment'],
           answer: 'Servicing must in principle use recycled SF6',
           why: 'Installed units may stay; topping up and servicing then use recovered and cleaned gas, with narrow exceptions.',
         },
@@ -1411,13 +1411,13 @@ export default {
       recall: [
         {
           q: 'A voltage transformer turns 10 kV into about 100 V. Why not connect the relay straight to the 10 kV?',
-          options: ['A relay only measures current, so the voltage is protected separately', 'The network voltage is too inaccurate for a relay to measure', 'The standard only allows a relay on direct voltage', 'Relays and the people around them must work with a safe standard value'],
+          options: ['A relay measures current, so the voltage is protected separately', 'The network voltage is too inaccurate for a relay to measure', 'The standard allows a relay on direct voltage', 'Relays and the people around them must work with a safe standard value'],
           answer: 'Relays and the people around them must work with a safe standard value',
           why: 'A voltage transformer scales the network voltage down to a safe standard value, so relays and the people around them do not come into contact with 10 kV.',
         },
         {
           q: 'Where must the lower overcurrent setting lie?',
-          options: ['Just below the normal load current, to be on the safe side', 'Above the highest normal load and below the lowest fault current', 'Exactly at the cable rating, the current the cable can carry', 'Above the highest fault current, so that it never trips by mistake at all'],
+          options: ['Just below the normal load current, to be on the safe side', 'Above the highest normal load and below the lowest fault current', 'At the cable rating, the current the cable can carry', 'Above the highest fault current, so that it does not trip by mistake, not even briefly'],
           answer: 'Above the highest normal load and below the lowest fault current',
           why: 'Otherwise it either trips on normal load or misses real faults.',
         },
@@ -1487,8 +1487,8 @@ export default {
       pre: [
         {
           q: 'A short circuit occurs in one LV street cable. In a well-designed grid, what switches off?',
-          options: ['Only the fuse of that street cable', 'The whole secondary substation', 'The whole MV ring of stations', 'The feeder breaker in the substation'],
-          answer: 'Only the fuse of that street cable',
+          options: ['Only the fuse closest to the fault', 'The whole secondary substation', 'The whole MV ring of stations', 'The feeder breaker in the substation'],
+          answer: 'Only the fuse closest to the fault',
           why: 'Selectivity means the protection closest to the fault clears it, and everything upstream stays on.',
         },
       ],
@@ -1568,7 +1568,7 @@ export default {
         },
         {
           q: 'What does time grading do?',
-          options: ['It makes all relays along the feeder trip at the very same moment, to be fast', 'It switches the ring over automatically to the other side after a fault', 'It measures the length of the cable to the fault from the substation', 'It lets the nearest relay trip first and upstream relays wait a little longer'],
+          options: ['It makes the relays along the feeder trip at the same moment, to be fast', 'It switches the ring over automatically to the other side after a fault', 'It measures the length of the cable to the fault from the substation', 'It lets the nearest relay trip first and upstream relays wait a little longer'],
           answer: 'It lets the nearest relay trip first and upstream relays wait a little longer',
           why: 'Each step upstream adds a delay so the nearest device clears the fault first.',
         },
@@ -1887,13 +1887,13 @@ export default {
         },
         {
           q: 'Which protection change usually fixes sympathetic tripping?',
-          options: ['A higher instantaneous stage on every feeder bay', 'Directional overcurrent protection on the feeder', 'A larger fuse in the park’s transformer panel', 'Switching the park off at every voltage dip'],
-          answer: 'Directional overcurrent protection on the feeder',
+          options: ['A higher instantaneous stage on the feeder bays', 'Directional overcurrent relays on the feeder', 'A larger fuse in the park’s transformer panel', 'Switching the park off at a voltage dip'],
+          answer: 'Directional overcurrent relays on the feeder',
           why: 'A directional relay trips only for current flowing out to a fault on its own feeder, not for current flowing back from the park.',
         },
         {
           q: 'Why can loss-of-mains protection and fault ride-through pull against each other?',
-          options: ['Both are set by the same relay in the substation', 'Fault ride-through only applies to wind turbines', 'Loss-of-mains protection is not allowed in the Netherlands', 'The park must stay on for a dip but go off for an island'],
+          options: ['Both are set by the same relay in the substation', 'Fault ride-through does not apply to solar parks', 'Loss-of-mains protection is not allowed in the Netherlands', 'The park must stay on for a dip but go off for an island'],
           answer: 'The park must stay on for a dip but go off for an island',
           why: 'A dip from a distant fault and the start of an island can look alike; settings must separate them.',
         },
@@ -2051,7 +2051,7 @@ export default {
         },
         {
           q: 'Why earth and short-circuit after verifying it is dead?',
-          options: ['It is faster than measuring again at every step of the work', 'To protect against a back-feed or someone switching on by mistake', 'To measure the current that is still flowing in the cable', 'Because the control room can then switch the cable back on automatically'],
+          options: ['It is faster than measuring again during the work', 'To protect against a back-feed or someone switching on by mistake', 'To measure the current that is still flowing in the cable', 'Because the control room can then switch the cable back on automatically'],
           answer: 'To protect against a back-feed or someone switching on by mistake',
           why: 'If voltage returns, the earth carries it away and the protection trips.',
         },
@@ -2199,7 +2199,7 @@ export default {
         },
         {
           q: 'Why is a dark voltage indicator lamp on an RMU not enough proof that a cable is dead?',
-          options: ['The lamp only works on low-voltage cables', 'The lamp shows the earth connection, not the three phases', 'The lamp needs a full minute to warm up after switching', 'The lamp or its sensor may simply have failed'],
+          options: ['The lamp is meant for low-voltage cables', 'The lamp shows the earth connection, not the three phases', 'The lamp needs a full minute to warm up after switching', 'The lamp or its sensor may simply have failed'],
           answer: 'The lamp or its sensor may simply have failed',
           why: 'That is why the indicator is checked first, and all three phases are read.',
         },
@@ -2211,7 +2211,7 @@ export default {
         },
         {
           q: 'Why are both ends of a dead cable earthed, even when only one end could be switched on?',
-          options: ['It halves the fault current that flows in each earthing set', 'A single set has too much resistance over a long cable to carry the fault', 'Induced voltage from parallel live cables can appear on it', 'It lets the protection in the substation see and measure the earth'],
+          options: ['It halves the fault current that flows in an individual earthing set', 'A single set has too much resistance over a long cable to carry the fault', 'Induced voltage from parallel live cables can appear on it', 'It lets the protection in the substation see and measure the earth'],
           answer: 'Induced voltage from parallel live cables can appear on it',
           why: 'A long dead cable next to live ones can pick up voltage; earths at both ends keep it at earth potential.',
         },
@@ -2228,7 +2228,7 @@ export default {
         },
         {
           q: 'Why does MV equipment have a built-in voltage detecting system?',
-          options: ['A tester does not measure accurately enough at 10 kV', 'The system closes the earthing switch itself once the cable is dead', 'The conductors are inside a closed cabinet, so a small tester cannot reach them', 'The interlock only releases when the system indicates voltage'],
+          options: ['A tester does not measure accurately enough at 10 kV', 'The system closes the earthing switch itself once the cable is dead', 'The conductors are inside a closed cabinet, so a small tester cannot reach them', 'The interlock releases once the system indicates voltage'],
           answer: 'The conductors are inside a closed cabinet, so a small tester cannot reach them',
           why: 'In a closed cabinet a small tester cannot touch the conductor. That is why fixed capacitive sensors are built in, showing per phase whether there is voltage.',
         },
@@ -2272,7 +2272,7 @@ export default {
       pre: [
         {
           q: 'A crew from a contractor works at Liander one week and at Stedin the next. Why do they work under much the same operating rules at both?',
-          options: ['Each operator copies the other’s manual', 'The contractor writes the rules for both', 'Both follow the same law, which lists every step', 'Grid operators share sector rules, the BEI'],
+          options: ['The operators copy one another’s manual', 'The contractor writes the rules for both', 'Both follow the same law, which lists the steps', 'Grid operators share sector rules, the BEI'],
           answer: 'Grid operators share sector rules, the BEI',
           why: 'BEI-BHS and BEI-BLS turn NEN 3840 and NEN 3140 into one set of rules and one appointment policy for the Dutch grid operators.',
         },
@@ -2359,7 +2359,7 @@ export default {
       recall: [
         {
           q: 'What do BEI-BHS and BEI-BLS do?',
-          options: ['They replace NEN 3140 and 3840', 'They set the tariffs for switching work by contractors', 'They turn the NEN standards into shared sector rules', 'They list the switching programmes for every Dutch substation'],
+          options: ['They replace NEN 3140 and 3840', 'They set the tariffs for switching work by contractors', 'They turn the NEN standards into shared sector rules', 'They list the switching programmes for the Dutch substations'],
           answer: 'They turn the NEN standards into shared sector rules',
           why: 'BEI builds on the standards, it does not replace them; it gives one appointment policy and way of working across operators.',
         },
@@ -2433,8 +2433,8 @@ export default {
       pre: [
         {
           q: 'A factory has its own 10 kV installation behind its grid connection. Who is responsible for the safe operation of that installation?',
-          options: ['The factory, which must appoint its own IV', 'The grid operator, because it is on its grid', 'The installer who built it, for its whole life', 'The energy supplier that sells the electricity'],
-          answer: 'The factory, which must appoint its own IV',
+          options: ['The company itself, which must appoint its own IV', 'The grid operator, because it is on its grid', 'The installer who built it, for its whole life', 'The energy supplier that sells the electricity'],
+          answer: 'The company itself, which must appoint its own IV',
           why: 'Behind the ownership boundary the installation is the customer’s; under NEN 3840 and the working conditions law the customer arranges an IV.',
         },
       ],
@@ -2526,8 +2526,8 @@ export default {
         },
         {
           q: 'What divides the grid operator’s equipment from the customer’s at an MV connection?',
-          options: ['The main fuse in the building’s own LV switchboard', 'The meter of the energy supplier in the MV room', 'The ownership boundary in the connection agreement', 'The fence around the factory site'],
-          answer: 'The ownership boundary in the connection agreement',
+          options: ['The main fuse in the building’s own LV switchboard', 'The meter of the energy supplier in the MV room', 'The ownership boundary laid down in the contract', 'The fence around the factory site'],
+          answer: 'The ownership boundary laid down in the contract',
           why: 'The connection agreement sets the boundary; behind it the customer owns the installation and is responsible for it.',
         },
         {
@@ -2538,7 +2538,7 @@ export default {
         },
         {
           q: 'How often does NEN 3840 ask at least for a visual check of an MV installation?',
-          options: ['Only after a fault has occurred', 'Once a year', 'Once every five years', 'Only when the installation is extended'],
+          options: ['After a fault has occurred', 'Once a year', 'Once in five years', 'On an extension'],
           answer: 'Once a year',
           why: 'At least a yearly visual check; the IV decides whether measurements such as thermography or partial discharge are needed too.',
         },

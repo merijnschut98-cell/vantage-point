@@ -426,13 +426,13 @@ export default {
         },
         {
           q: 'Waarom onderbreekt vacuüm MS-stromen zo goed?',
-          options: ['Vacuüm geleidt geen stroom, dus er ontstaat geen boog', 'De boog wordt uitgeblazen met een straal perslucht', 'De metaaldamp slaat binnen microseconden neer', 'De contacten gaan veel verder open dan in elke andere schakelaar'],
+          options: ['Vacuüm geleidt geen stroom, dus er ontstaat geen boog', 'De boog wordt uitgeblazen met een straal perslucht', 'De metaaldamp slaat binnen microseconden neer', 'De contacten gaan veel wijder open dan in andere schakelaars'],
           answer: 'De metaaldamp slaat binnen microseconden neer',
           why: 'Er ontstaat wel een boog in de metaaldamp, maar de ruimte herstelt heel snel; de contacten bewegen maar zo’n centimeter.',
         },
         {
           q: 'Wat betekent mechanische levensduurklasse M2?',
-          options: ['De schakelaar mag alleen met de hand bediend worden', 'Hij is beproefd voor 10.000 schakelingen', 'Hij is geschikt om condensatorbanken te schakelen', 'Hij heeft zijn hele leven geen onderhoud nodig'],
+          options: ['De schakelaar moet met de hand bediend worden', 'Hij is beproefd voor 10.000 schakelingen', 'Hij is geschikt om condensatorbanken te schakelen', 'Hij heeft zijn hele leven geen onderhoud nodig'],
           answer: 'Hij is beproefd voor 10.000 schakelingen',
           why: 'M1 dekt 2.000 schakelingen; M2 is voor vaak schakelen, 10.000 schakelingen.',
         },
@@ -592,7 +592,7 @@ export default {
         },
         {
           q: 'Waarom is een typekeuring het beslissende bewijs voor een foutwaarde?',
-          options: ['Het is goedkoper dan elke berekening van het kortsluitvermogen', 'De netbeheerder doet hem op elk veld dat hij plaatst', 'Hij controleert de instellingen van het veld tegen het huidige net', 'Hij bewijst in een lab dat het ontwerp die stroom overleeft'],
+          options: ['Het is goedkoper dan een berekening van het kortsluitvermogen', 'De netbeheerder doet hem op de velden die hij plaatst', 'Hij controleert de instellingen van het veld tegen het huidige net', 'Hij bewijst in een lab dat het ontwerp die stroom overleeft'],
           answer: 'Hij bewijst in een lab dat het ontwerp die stroom overleeft',
           why: 'Een waarde is alleen bewezen als het ontwerp op die stroom beproefd is; er stevig uitzien is geen bewijs.',
         },
@@ -748,7 +748,7 @@ export default {
         },
         {
           q: 'Wat zit er in een typische RMU?',
-          options: ['Een rij velden met elk een eigen vermogensschakelaar en relais, zoals in een onderstation', 'Een transformator met een lastscheider en LS-zekeringen, zonder velden voor de ring', 'Twee kabelvelden voor de ring en één transformatorveld', 'Alleen een transformatorveld; de ringkabels worden apart geschakeld'],
+          options: ['Een rij velden met een eigen vermogensschakelaar en relais per veld, zoals in een onderstation', 'Een transformator met een lastscheider en LS-zekeringen, zonder velden voor de ring', 'Twee kabelvelden voor de ring en één transformatorveld', 'Een transformatorveld; de ringkabels worden apart geschakeld'],
           answer: 'Twee kabelvelden voor de ring en één transformatorveld',
           why: 'De RMU koppelt het netstation in de ring en voedt de transformator.',
         },
@@ -819,7 +819,7 @@ export default {
       pre: [
         {
           q: 'Een MS-ring heeft in een paar netstations schakelaars die op afstand bediend worden. Hoe lang duurt het na een kabelstoring meestal om de meeste klanten terug te schakelen?',
-          options: ['Zo’n dag, tot de ploeg de fout gevonden heeft', 'Minuten in plaats van één à twee uur', 'Precies even lang als zonder automatisering', 'Pas als de kabel gerepareerd is'],
+          options: ['Zo’n dag, tot de ploeg de fout gevonden heeft', 'Minuten in plaats van één à twee uur', 'Even lang als zonder automatisering', 'Pas als de kabel gerepareerd is'],
           answer: 'Minuten in plaats van één à twee uur',
           why: 'Het bedrijfsvoeringscentrum kan de fout vrijschakelen en op afstand schakelen, zonder te wachten tot een monteur ter plaatse is.',
         },
@@ -911,13 +911,13 @@ export default {
         },
         {
           q: 'Hoe helpen kortsluitverklikkers een fout te vinden?',
-          options: ['Ze meten de temperatuur van elk kabelstuk en melden het warmste aan het bedrijfsvoeringscentrum', 'Ze schakelen het defecte stuk automatisch af voordat de vermogensschakelaar uitschakelt', 'De fout zit tussen de laatste verklikker die foutstroom zag en de eerste die niks zag', 'Ze laten de spanning bij elke woning op de ring zien'],
+          options: ['Ze meten de temperatuur van de kabelstukken en melden het warmste aan het bedrijfsvoeringscentrum', 'Ze schakelen het defecte stuk automatisch af voordat de vermogensschakelaar uitschakelt', 'De fout zit tussen de laatste verklikker die foutstroom zag en de eerste die niks zag', 'Ze laten de spanning bij de woningen op de ring zien'],
           answer: 'De fout zit tussen de laatste verklikker die foutstroom zag en de eerste die niks zag',
           why: 'Foutstroom loopt van de bron tot aan de fout, niet verder.',
         },
         {
           q: 'Waarom automatiseren netbeheerders niet elk netstation?',
-          options: ['De kosten per station wegen niet op tegen de winst, in geen enkel station van de ring', 'Afstandsbediening werkt alleen in stations die ver van het onderstation liggen', 'Meer afstandsbediende schakelaars maken de ring trager te schakelen', 'Het kost te veel; sleutelstations op de goede plekken geven al het meeste voordeel'],
+          options: ['De kosten per station wegen nergens op de ring op tegen de winst', 'Afstandsbediening werkt pas in stations die ver van het onderstation liggen', 'Meer afstandsbediende schakelaars maken de ring trager te schakelen', 'Het kost te veel; sleutelstations op de goede plekken geven al het meeste voordeel'],
           answer: 'Het kost te veel; sleutelstations op de goede plekken geven al het meeste voordeel',
           why: 'Twee of drie schakelpunten verdelen de ring in stukken die je los kunt terugschakelen.',
         },
@@ -1237,7 +1237,7 @@ export default {
         },
         {
           q: 'Vanaf wanneer zijn nieuwe schakelinstallaties met F-gassen boven 24 kV tot 52 kV verboden?',
-          options: ['1 januari 2026, dezelfde datum als voor 24 kV', '1 januari 2030', '1 januari 2035, samen met nieuw SF6', 'Nooit; alleen tot 24 kV valt eronder'],
+          options: ['1 januari 2026, dezelfde datum als voor 24 kV', '1 januari 2030', '1 januari 2035, samen met nieuw SF6', 'Geen verbod boven 24 kV'],
           answer: '1 januari 2030',
           why: 'Tot 24 kV: 2026; boven 24 tot 52 kV: 2030. De datum 2035 gaat over onderhoud met gerecycled SF6.',
         },
@@ -1249,7 +1249,7 @@ export default {
         },
         {
           q: 'Wat verandert er vanaf 1 januari 2035 voor het geplaatste SF6-bestand?',
-          options: ['Onderhoud moet in principe met gerecycled SF6', 'Alle geplaatste SF6-installaties moeten eruit', 'SF6-installaties mogen helemaal niet meer bediend worden', 'Niets; de regels gaan alleen over nieuwe apparatuur'],
+          options: ['Onderhoud moet in principe met gerecycled SF6', 'De geplaatste SF6-installaties moeten eruit', 'SF6-installaties mogen helemaal niet meer bediend worden', 'Niets; de regels zijn voor nieuwe apparatuur bedoeld'],
           answer: 'Onderhoud moet in principe met gerecycled SF6',
           why: 'Geplaatste installaties mogen blijven; bijvullen en onderhoud gebeuren dan met teruggewonnen en gereinigd gas, met smalle uitzonderingen.',
         },
@@ -1411,13 +1411,13 @@ export default {
       recall: [
         {
           q: 'Een spanningstransformator maakt van 10 kV zo’n 100 V. Waarom sluit je het relais niet gewoon direct op de 10 kV aan?',
-          options: ['Een relais meet alleen stroom, dus de spanning wordt apart beveiligd', 'De netspanning is voor een relais te onnauwkeurig om te meten', 'De norm staat een relais alleen op gelijkspanning toe', 'Relais en de mensen eromheen moeten met een veilige standaardwaarde werken'],
+          options: ['Een relais meet stroom, dus de spanning wordt apart beveiligd', 'De netspanning is voor een relais te onnauwkeurig om te meten', 'De norm staat een relais op gelijkspanning toe', 'Relais en de mensen eromheen moeten met een veilige standaardwaarde werken'],
           answer: 'Relais en de mensen eromheen moeten met een veilige standaardwaarde werken',
           why: 'Een spanningstransformator schaalt de netspanning terug naar een veilige standaardwaarde, zodat relais en mensen eromheen niet met 10 kV in aanraking komen.',
         },
         {
           q: 'Waar moet de lagere overstroominstelling liggen?',
-          options: ['Net onder de normale belastingstroom, voor de zekerheid', 'Boven de hoogste normale belasting en onder de laagste foutstroom', 'Precies op de kabelbelastbaarheid, de stroom die de kabel aankan', 'Boven de hoogste foutstroom, zodat hij nooit per ongeluk afschakelt, ook niet even'],
+          options: ['Net onder de normale belastingstroom, voor de zekerheid', 'Boven de hoogste normale belasting en onder de laagste foutstroom', 'Op de kabelbelastbaarheid, de stroom die de kabel aankan', 'Boven de hoogste foutstroom, zodat hij niet per ongeluk afschakelt, ook niet even'],
           answer: 'Boven de hoogste normale belasting en onder de laagste foutstroom',
           why: 'Anders schakelt hij af bij normale belasting of mist hij echte fouten.',
         },
@@ -1487,8 +1487,8 @@ export default {
       pre: [
         {
           q: 'Er ontstaat kortsluiting in één LS-straatkabel. Wat schakelt er in een goed ontworpen net uit?',
-          options: ['Alleen de zekering van die straatkabel', 'Het hele netstation', 'De hele MS-ring met stations', 'De vermogensschakelaar in het onderstation'],
-          answer: 'Alleen de zekering van die straatkabel',
+          options: ['Alleen de zekering die het dichtst bij de fout zit', 'Het hele netstation', 'De hele MS-ring met stations', 'De vermogensschakelaar in het onderstation'],
+          answer: 'Alleen de zekering die het dichtst bij de fout zit',
           why: 'Selectiviteit betekent dat de beveiliging die het dichtst bij de fout zit hem afschakelt, en alles daarboven aan blijft.',
         },
       ],
@@ -1568,7 +1568,7 @@ export default {
         },
         {
           q: 'Wat doet tijdselectiviteit?',
-          options: ['Alle relais langs de streng op precies hetzelfde moment laten afschakelen, zodat het net zo snel mogelijk weer veilig is', 'De ring na een fout automatisch omschakelen naar de andere kant', 'De lengte van de kabel tot aan de fout meten vanuit het onderstation', 'Het dichtstbijzijnde relais eerst laten afschakelen en de relais erboven net wat langer laten wachten'],
+          options: ['De relais langs de streng op hetzelfde moment laten afschakelen, zodat het net zo snel mogelijk weer veilig is', 'De ring na een fout automatisch omschakelen naar de andere kant', 'De lengte van de kabel tot aan de fout meten vanuit het onderstation', 'Het dichtstbijzijnde relais eerst laten afschakelen en de relais erboven net wat langer laten wachten'],
           answer: 'Het dichtstbijzijnde relais eerst laten afschakelen en de relais erboven net wat langer laten wachten',
           why: 'Elke stap omhoog krijgt extra vertraging, zodat het dichtstbijzijnde apparaat de fout eerst afschakelt.',
         },
@@ -1799,7 +1799,7 @@ export default {
       pre: [
         {
           q: 'Beveiliging van een MS-streng is gebouwd voor stroom die van het onderstation naar de klanten loopt. Wat verandert er als een zonnepark op die streng wordt aangesloten?',
-          options: ['Niets: het park is alleen een extra klant en trekt stroom', 'De foutstroom wordt groter, dus relais schakelen sneller af', 'Stroom kan ook de andere kant op lopen, dus een relais kan een fout verkeerd zien', 'De streng krijgt een hogere spanning, dus de relais moeten opnieuw geijkt worden'],
+          options: ['Niets: het park is een extra klant en trekt stroom', 'De foutstroom wordt groter, dus relais schakelen sneller af', 'Stroom kan ook de andere kant op lopen, dus een relais kan een fout verkeerd zien', 'De streng krijgt een hogere spanning, dus de relais moeten opnieuw geijkt worden'],
           answer: 'Stroom kan ook de andere kant op lopen, dus een relais kan een fout verkeerd zien',
           why: 'Een park voedt stroom in het net, dus de stroom op de streng kan ook van de klant naar het onderstation lopen. Beveiliging die één richting verwacht, kan een fout dan verkeerd zien of missen.',
         },
@@ -1887,13 +1887,13 @@ export default {
         },
         {
           q: 'Welke verandering aan de beveiliging lost onterecht afschakelen meestal op?',
-          options: ['Een hogere directe trap op elk veld in het station', 'Richtingsgevoelige overstroombeveiliging op de streng', 'Een grotere zekering in het transformatorveld van het park', 'Het park afschakelen bij elke spanningsdip'],
+          options: ['Een hogere directe trap op de velden in het station', 'Richtingsgevoelige overstroombeveiliging op de streng', 'Een grotere zekering in het transformatorveld van het park', 'Het park afschakelen bij een spanningsdip'],
           answer: 'Richtingsgevoelige overstroombeveiliging op de streng',
           why: 'Een richtingsgevoelig relais schakelt alleen af bij stroom die naar een fout op zijn eigen streng loopt, niet bij stroom die uit het park terugkomt.',
         },
         {
           q: 'Waarom kunnen netontkoppelbeveiliging en fault ride-through tegen elkaar in werken?',
-          options: ['Ze worden allebei door één relais in het onderstation ingesteld', 'Fault ride-through geldt alleen voor windturbines', 'Netontkoppelbeveiliging is in Nederland niet toegestaan', 'Het park moet aanblijven bij een dip maar afgaan bij een eiland'],
+          options: ['Ze worden allebei door één relais in het onderstation ingesteld', 'Fault ride-through geldt niet voor zonneparken', 'Netontkoppelbeveiliging is in Nederland niet toegestaan', 'Het park moet aanblijven bij een dip maar afgaan bij een eiland'],
           answer: 'Het park moet aanblijven bij een dip maar afgaan bij een eiland',
           why: 'Een dip door een fout ver weg en het begin van een eiland kunnen op elkaar lijken; de instellingen moeten ze uit elkaar houden.',
         },
@@ -2051,7 +2051,7 @@ export default {
         },
         {
           q: 'Waarom aarden en kortsluiten nadat je spanningsloos hebt gemeten?',
-          options: ['Dat is sneller dan bij elke stap van het werk opnieuw meten', 'Om te beschermen tegen terugvoeding of iemand die per ongeluk inschakelt', 'Om de stroom te meten die nog in de kabel loopt', 'Omdat het bedrijfsvoeringscentrum de kabel dan weer automatisch kan inschakelen'],
+          options: ['Dat is sneller dan tijdens het werk opnieuw meten', 'Om te beschermen tegen terugvoeding of iemand die per ongeluk inschakelt', 'Om de stroom te meten die nog in de kabel loopt', 'Omdat het bedrijfsvoeringscentrum de kabel dan weer automatisch kan inschakelen'],
           answer: 'Om te beschermen tegen terugvoeding of iemand die per ongeluk inschakelt',
           why: 'Komt er toch spanning op, dan voert de aarding die af en schakelt de beveiliging af.',
         },
@@ -2199,7 +2199,7 @@ export default {
         },
         {
           q: 'Waarom is een donker lampje van de spanningsaanwijzer op een RMU niet genoeg bewijs dat een kabel spanningsloos is?',
-          options: ['Het lampje werkt alleen op laagspanningskabels', 'Het lampje toont de aardverbinding, niet de drie fasen', 'Het lampje moet na het schakelen een volle minuut opwarmen', 'Het lampje of de sensor kan gewoon kapot zijn'],
+          options: ['Het lampje is bedoeld voor laagspanningskabels', 'Het lampje toont de aardverbinding, niet de drie fasen', 'Het lampje moet na het schakelen een volle minuut opwarmen', 'Het lampje of de sensor kan gewoon kapot zijn'],
           answer: 'Het lampje of de sensor kan gewoon kapot zijn',
           why: 'Daarom wordt de aanwijzer eerst gecontroleerd, en worden alle drie de fasen afgelezen.',
         },
@@ -2211,7 +2211,7 @@ export default {
         },
         {
           q: 'Waarom worden beide einden van een spanningsloze kabel geaard, ook als maar één einde ingeschakeld kan worden?',
-          options: ['Het halveert de foutstroom die door elke afzonderlijke aardgarnituur loopt', 'Een enkel garnituur heeft bij een lange kabel te veel weerstand om de fout af te voeren', 'Parallelle kabels onder spanning kunnen er spanning op induceren', 'Zo kan de beveiliging in het onderstation de aarding zien en meten'],
+          options: ['Het halveert de foutstroom die door een afzonderlijk aardgarnituur loopt', 'Eén garnituur heeft bij een lange kabel te veel weerstand om de fout af te voeren', 'Parallelle kabels onder spanning kunnen er spanning op induceren', 'Zo kan de beveiliging in het onderstation de aarding zien en meten'],
           answer: 'Parallelle kabels onder spanning kunnen er spanning op induceren',
           why: 'Een lange spanningsloze kabel naast kabels onder spanning kan spanning oppikken; aardingen aan beide einden houden hem op aardpotentiaal.',
         },
@@ -2228,7 +2228,7 @@ export default {
         },
         {
           q: 'Waarom heeft MS-apparatuur een ingebouwd spanningsaanwijssysteem?',
-          options: ['Een tester meet bij 10 kV niet nauwkeurig genoeg', 'Het systeem sluit de aardingsschakelaar zelf zodra de kabel dood is', 'De geleiders zitten in een gesloten kast, dus een kleine tester kan er niet bij', 'De vergrendeling gaat alleen open als het systeem spanning aanwijst'],
+          options: ['Een tester meet bij 10 kV niet nauwkeurig genoeg', 'Het systeem sluit de aardingsschakelaar zelf zodra de kabel dood is', 'De geleiders zitten in een gesloten kast, dus een kleine tester kan er niet bij', 'De vergrendeling gaat open zodra het systeem spanning aanwijst'],
           answer: 'De geleiders zitten in een gesloten kast, dus een kleine tester kan er niet bij',
           why: 'In een gesloten kast kan een kleine tester de geleider niet raken. Daarom zitten er vaste capacitieve sensoren in, die per fase aanwijzen of er spanning is.',
         },
@@ -2272,7 +2272,7 @@ export default {
       pre: [
         {
           q: 'Een ploeg van een aannemer werkt de ene week bij Liander en de volgende bij Stedin. Waarom werken ze bij allebei met grotendeels dezelfde bedrijfsvoeringsregels?',
-          options: ['Elke netbeheerder kopieert het handboek van de ander', 'De aannemer schrijft de regels voor allebei', 'Allebei volgen dezelfde wet, die elke stap noemt', 'Netbeheerders delen sectorregels, de BEI'],
+          options: ['De netbeheerders kopiëren elkaars handboek', 'De aannemer schrijft de regels voor allebei', 'Allebei volgen dezelfde wet, die de stappen noemt', 'Netbeheerders delen sectorregels, de BEI'],
           answer: 'Netbeheerders delen sectorregels, de BEI',
           why: 'BEI-BHS en BEI-BLS maken van NEN 3840 en NEN 3140 één set regels en één aanwijzingsbeleid voor de Nederlandse netbeheerders.',
         },
@@ -2359,7 +2359,7 @@ export default {
       recall: [
         {
           q: 'Wat doen BEI-BHS en BEI-BLS?',
-          options: ['Ze vervangen NEN 3140 en 3840', 'Ze leggen de tarieven vast voor schakelwerk door aannemers', 'Ze maken van de NEN-normen gedeelde sectorregels', 'Ze geven de schakelprogramma’s voor elk Nederlands onderstation'],
+          options: ['Ze vervangen NEN 3140 en 3840', 'Ze leggen de tarieven vast voor schakelwerk door aannemers', 'Ze maken van de NEN-normen gedeelde sectorregels', 'Ze geven de schakelprogramma’s voor de Nederlandse onderstations'],
           answer: 'Ze maken van de NEN-normen gedeelde sectorregels',
           why: 'BEI bouwt op de normen en vervangt ze niet; het geeft één aanwijzingsbeleid en werkwijze over de netbeheerders heen.',
         },
@@ -2433,8 +2433,8 @@ export default {
       pre: [
         {
           q: 'Een fabriek heeft een eigen 10 kV-installatie achter zijn netaansluiting. Wie is verantwoordelijk voor de veilige bedrijfsvoering van die installatie?',
-          options: ['De fabriek, die een eigen IV moet aanwijzen', 'De netbeheerder, want hij zit op zijn net', 'De installateur die hem bouwde, zijn hele leven lang', 'De energieleverancier die de stroom verkoopt'],
-          answer: 'De fabriek, die een eigen IV moet aanwijzen',
+          options: ['Het bedrijf zelf, dat een eigen IV moet aanwijzen', 'De netbeheerder, want hij zit op zijn net', 'De installateur die hem bouwde, zijn hele leven lang', 'De energieleverancier die de stroom verkoopt'],
+          answer: 'Het bedrijf zelf, dat een eigen IV moet aanwijzen',
           why: 'Achter de eigendomsgrens is de installatie van de klant; volgens NEN 3840 en de Arbowet regelt de klant een IV.',
         },
       ],
@@ -2538,7 +2538,7 @@ export default {
         },
         {
           q: 'Hoe vaak vraagt NEN 3840 minstens een visuele controle van een MS-installatie?',
-          options: ['Alleen nadat er een storing is geweest', 'Eens per jaar', 'Eens per vijf jaar', 'Alleen als de installatie wordt uitgebreid'],
+          options: ['Pas na een storing', 'Eens per jaar', 'Eens per vijf jaar', 'Pas bij een uitbreiding'],
           answer: 'Eens per jaar',
           why: 'Minstens een jaarlijkse visuele controle; de IV beslist of metingen zoals thermografie of partiële ontladingen ook nodig zijn.',
         },

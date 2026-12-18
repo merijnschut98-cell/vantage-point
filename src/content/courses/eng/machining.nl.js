@@ -102,13 +102,13 @@ export default {
         },
         {
           q: 'Een geharde lagerzitting moet binnen ±0,005 mm van de tekeningmaat blijven. Met welk proces werk je hem af?',
-          options: ['Boren', 'Voordraaien (snel, grof draaien)', 'Zagen', 'Slijpen'],
+          options: ['Boren', 'Snel, grof draaien', 'Zagen', 'Slijpen'],
           answer: 'Slijpen',
           why: 'Slijpen haalt een paar micron (duizendsten van een millimeter) en werkt op gehard staal.',
         },
         {
           q: 'Wat draait er bij draaien?',
-          options: ['Het gereedschap', 'Het werkstuk', 'Allebei', 'Geen van beide, de tafel beweegt'],
+          options: ['Het gereedschap', 'Het werkstuk', 'Allebei', 'De tafel'],
           answer: 'Het werkstuk',
           why: 'Op een draaibank draait het werkstuk en beweegt de beitel erlangs. Bij frezen is het andersom.',
         },
@@ -265,7 +265,7 @@ export default {
         },
         {
           q: 'Wat gebeurt er met het oppervlak als je de voeding verhoogt?',
-          options: ['Het wordt gladder', 'Er verandert niets', 'Het wordt ruwer', 'Dat hangt af van de snijsnelheid, niets anders'],
+          options: ['Het wordt gladder', 'Er verandert niets', 'Het wordt ruwer', 'Dat hangt van de snijsnelheid af'],
           answer: 'Het wordt ruwer',
           why: 'Een grotere voeding laat bredere, diepere gereedschapssporen achter.',
         },
@@ -330,8 +330,8 @@ export default {
       pre: [
         {
           q: 'Je draait een as na: de laatste, fijne snede. Wat bepaalt vooral hoe ruw het oppervlak wordt?',
-          options: ['De snijsnelheid', 'De voeding en de ronding van de punt van de wisselplaat', 'De snedediepte', 'De kleur van de koelvloeistof'],
-          answer: 'De voeding en de ronding van de punt van de wisselplaat',
+          options: ['De snijsnelheid', 'De voeding en de punt-ronding van de wisselplaat', 'De snedediepte', 'De kleur van de koelvloeistof'],
+          answer: 'De voeding en de punt-ronding van de wisselplaat',
           why: 'Bij nadraaien laat de punt van de wisselplaat een fijn schroefspoor achter. De afstand tussen de sporen is de voeding; de ronding van de punt bepaalt hoe diep de groefjes zijn.',
         },
       ],
@@ -2389,8 +2389,8 @@ export default {
         },
         {
           q: 'De simulatie toonde geen botsing, maar de machine raakte een klem. Wat is de waarschijnlijkste oorzaak?',
-          options: ['De besturing maakte een fout bij het lezen van het programma', 'De mal of klem in de simulatie klopt niet met de werkelijkheid', 'De voeding in het programma stond te hoog', 'De koeling stond uit tijdens de beweging'],
-          answer: 'De mal of klem in de simulatie klopt niet met de werkelijkheid',
+          options: ['De besturing maakte een fout bij het lezen van het programma', 'De opspanning in het model wijkt af van de echte situatie', 'De voeding in het programma stond te hoog', 'De koeling stond uit tijdens de beweging'],
+          answer: 'De opspanning in het model wijkt af van de echte situatie',
           why: 'Een simulatie controleert tegen zijn modellen; een fout model geeft een vals groen licht.',
         },
         {
@@ -3257,7 +3257,7 @@ export default {
       pre: [
         {
           q: 'Een boring (een nauwkeurig gat) heeft een tolerantie van ±0,005 mm. Waarmee meet je die?',
-          options: ['Een stalen liniaal met fijne streepjes', 'Een schuifmaat met digitaal display', 'Een rolmaat', 'Een binnenmeter of luchtmeter'],
+          options: ['Een stalen liniaal met fijne streepjes', 'Een schuifmaat met digitaal display', 'Een rolmaat van 5 m', 'Een binnenmeter of luchtmeter'],
           answer: 'Een binnenmeter of luchtmeter',
           why: 'Een schuifmaat, het meetgereedschap met een schuivende bek, is in de praktijk goed tot zo’n ±0,02 à 0,03 mm. Dit vraagt een speciale gatmeter: een boringmeter met kleine meetpennen, of een luchtmeter die via luchtstroom meet.',
         },
@@ -3674,8 +3674,8 @@ export default {
         },
         {
           q: 'De Cpk zakt van 1,6 ’s ochtends naar 1,0 ’s middags, terwijl de spreiding gelijk blijft. Wat is er veranderd?',
-          options: ['Het meetsysteem', 'Het procesgemiddelde is verschoven, door warmte of slijtage', 'De tolerantie op de tekening', 'Het aantal operators in de ploeg'],
-          answer: 'Het procesgemiddelde is verschoven, door warmte of slijtage',
+          options: ['Het meetsysteem', 'Het gemiddelde is verschoven, door warmte of slijtage', 'De tolerantie op de tekening', 'Het aantal operators in de ploeg'],
+          answer: 'Het gemiddelde is verschoven, door warmte of slijtage',
           why: 'Zelfde spreiding, lagere Cpk: het gemiddelde is naar een grens geschoven.',
         },
         {

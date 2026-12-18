@@ -25,11 +25,9 @@
   "eng.spc": {},
   "eng.reliability": {},
   "eng.machining": {
-    "length": 9,
     "offtopic": 61,
     "definition": 18,
-    "shortstem": 24,
-    "echo": 4
+    "shortstem": 24
   },
   "eng.joining": {
     "offtopic": 19,
@@ -38,19 +36,13 @@
     "definition": 4
   },
   "eng.moulding": {
-    "length": 1,
-    "absolute": 5,
-    "echo": 2,
     "offtopic": 32,
     "shortstem": 9,
     "definition": 6,
     "duplicate": 0
   },
   "eng.lines": {
-    "absolute": 2,
     "offtopic": 33,
-    "length": 2,
-    "echo": 4,
     "shortstem": 11,
     "definition": 6
   },
@@ -70,12 +62,9 @@
     "offtopic": 20
   },
   "eng.switchgear": {
-    "absolute": 43,
-    "offtopic": 28,
+    "offtopic": 26,
     "definition": 16,
-    "shortstem": 25,
-    "echo": 7,
-    "length": 1
+    "shortstem": 25
   },
   "eng.gridplanning": {
     "absolute": 9,

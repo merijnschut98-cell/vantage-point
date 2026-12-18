@@ -102,13 +102,13 @@ export default {
         },
         {
           q: 'A hardened bearing seat must stay within ±0.005 mm of its drawing size. Which process finishes it?',
-          options: ['Drilling', 'Rough turning (fast, coarse cuts)', 'Sawing', 'Grinding'],
+          options: ['Drilling', 'Rough turning', 'Sawing', 'Grinding'],
           answer: 'Grinding',
           why: 'Grinding holds a few microns (thousandths of a millimetre) and works on hardened steel.',
         },
         {
           q: 'In turning, what spins?',
-          options: ['The tool', 'The workpiece', 'Both', 'Neither, the table moves'],
+          options: ['The tool', 'The workpiece', 'Both', 'The table'],
           answer: 'The workpiece',
           why: 'On a lathe the part spins and the cutting tool moves along it. In milling it is the other way round.',
         },
@@ -258,14 +258,14 @@ export default {
           why: 'The time of a pass is the length divided by how fast the tool moves along. More feed means moving along faster, so a shorter pass.',
         },
         {
-          q: 'Which cutting parameter affects tool wear the most?',
+          q: 'Which setting affects tool wear the most?',
           options: ['Depth of cut', 'Cutting speed', 'Feed', 'Length of the cut'],
           answer: 'Cutting speed',
           why: 'Speed drives the heat at the edge, and heat drives wear.',
         },
         {
           q: 'What happens to the surface finish when you raise the feed?',
-          options: ['It gets smoother', 'Nothing changes', 'It gets rougher', 'It depends on the speed, nothing else'],
+          options: ['It gets smoother', 'Nothing changes', 'It gets rougher', 'It depends on the speed'],
           answer: 'It gets rougher',
           why: 'A bigger feed leaves wider, deeper tool marks.',
         },
@@ -1913,7 +1913,7 @@ export default {
         },
         {
           q: 'What is the most common cause of a scrapped first part after a setup?',
-          options: ['A wrong work or tool offset', 'A bug in the CAM software', 'Wrong material', 'A worn spindle bearing (the bearing the spindle turns in)'],
+          options: ['A wrong work or tool offset', 'A bug in the CAM software', 'Wrong material', 'A worn spindle bearing'],
           answer: 'A wrong work or tool offset',
           why: 'Offsets are measured and typed in by hand at every setup; proven programs are usually right.',
         },
@@ -2389,8 +2389,8 @@ export default {
         },
         {
           q: 'The simulation showed no collision, but the machine hit a clamp. What is the most likely cause?',
-          options: ['The control made a mistake while reading the program', 'The fixture or clamp in the simulation does not match reality', 'The feed in the program was set too high', 'The coolant was switched off during the move'],
-          answer: 'The fixture or clamp in the simulation does not match reality',
+          options: ['The control made a mistake while reading the program', 'The fixture in the model does not match the real set-up', 'The feed in the program was set too high', 'The coolant was switched off during the move'],
+          answer: 'The fixture in the model does not match the real set-up',
           why: 'A simulation checks against its models; a wrong model gives a false all-clear.',
         },
         {
@@ -3193,8 +3193,8 @@ export default {
         },
         {
           q: 'A pallet holds four parts in four fixture positions. Parts from one position are always worse. Where do you look first?',
-          options: ['The CAM program', 'The material certificate (the steel mill’s test report)', 'The operator’s training', 'That fixture position: locating points, jaws, chips'],
-          answer: 'That fixture position: locating points, jaws, chips',
+          options: ['The CAM program', 'The material certificate (the steel mill’s test report)', 'The operator’s training', 'The spot where the bad ones are clamped: locating points, jaws, chips'],
+          answer: 'The spot where the bad ones are clamped: locating points, jaws, chips',
           why: 'A problem tied to one position points to the workholding there: its locating points, its jaws, or chips under the part.',
         },
         {
@@ -3257,7 +3257,7 @@ export default {
       pre: [
         {
           q: 'A bore (an accurate hole) has a tolerance of ±0.005 mm. What do you measure it with?',
-          options: ['A steel ruler with fine marks', 'A caliper with a digital display', 'A tape measure', 'A bore gauge or air gauge'],
+          options: ['A steel ruler with fine marks', 'A caliper with a digital display', 'A tape measure of 5 m', 'A bore gauge or air gauge'],
           answer: 'A bore gauge or air gauge',
           why: 'A caliper, the sliding measuring tool, is good to about ±0.02 to 0.03 mm in practice. This needs a dedicated hole gauge: a bore gauge with small measuring pins, or an air gauge that measures by air flow.',
         },

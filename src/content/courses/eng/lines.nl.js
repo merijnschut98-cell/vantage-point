@@ -1849,7 +1849,7 @@ export default {
         },
         {
           q: 'Welke sensor kan een vloeistof zien door de wand van een kunststof fles?',
-          options: ['Een capacitieve sensor', 'Een inductieve sensor', 'Een foto-elektrische sensor op de fles gericht', 'Een momentsensor'],
+          options: ['Een capacitieve sensor', 'Een inductieve sensor', 'Een foto-elektrische sensor', 'Een momentsensor'],
           answer: 'Een capacitieve sensor',
           why: 'Een capacitieve sensor reageert ook op niet-metalen, ook door een kunststof wand heen.',
         },
@@ -2214,8 +2214,8 @@ export default {
       recall: [
         {
           q: 'Een lijn staat een deel van de dienst stil voor omstellen. Wat betekent dat voor de output van de dienst?',
-          options: ['Die blijft gelijk, want de buffers vangen de omstelminuten op', 'Die daalt, want tijdens omstellen maakt de lijn niets', 'Die stijgt, want de stations rusten uit', 'Die daalt door het aantal wissels, niet door de duur'],
-          answer: 'Die daalt, want tijdens omstellen maakt de lijn niets',
+          options: ['Die blijft gelijk, want de buffers vangen de omstelminuten op', 'Die daalt, want in die tijd maakt de lijn niets', 'Die stijgt, want de stations rusten uit', 'Die daalt door het aantal wissels, niet door de duur'],
+          answer: 'Die daalt, want in die tijd maakt de lijn niets',
           why: 'Elke minuut omstellen is een minuut zonder output, dus de dienst maakt minder producten.',
         },
         {
@@ -3291,7 +3291,7 @@ export default {
         },
         {
           q: 'Een station op een geautomatiseerde lijn is het grootste deel van de tijd “blocked”. Wat betekent dat?',
-          options: ['Het is kapot', 'Het kan zijn onderdelen niet kwijt stroomafwaarts', 'Het wacht op onderdelen van stroomopwaarts', 'Het wordt omgesteld naar een ander product'],
+          options: ['Het is kapot gegaan en wacht op de monteur', 'Het kan zijn onderdelen niet kwijt stroomafwaarts', 'Het wacht op onderdelen van stroomopwaarts', 'Het wordt omgesteld naar een ander product'],
           answer: 'Het kan zijn onderdelen niet kwijt stroomafwaarts',
           why: 'Blocked betekent dat het volgende station of de buffer vol is, dus het moet zijn onderdeel vasthouden.',
         },
@@ -3954,12 +3954,12 @@ export default {
         {
           q: 'Het product heeft nog minder jaren te gaan dan de terugverdientijd van de cel. Welke vraag doet er dan het meest toe?',
           options: [
-            'Kan de cel hergebruikt worden voor het volgende product?',
+            'Kan de cel straks voor iets anders worden ingezet?',
             'Is de robot het nieuwste model op de markt?',
             'Kan de lijn op een hoger tempo draaien?',
             'Kunnen we de robot leasen in plaats van kopen?',
           ],
-          answer: 'Kan de cel hergebruikt worden voor het volgende product?',
+          answer: 'Kan de cel straks voor iets anders worden ingezet?',
           why: 'Hergebruik verlengt de periode waarin de investering zich terugverdient.',
         },
         {
@@ -4092,7 +4092,7 @@ export default {
       recall: [
         {
           q: 'Over een jaar komt een besparing binnen. Waarom is die vandaag minder waard dan hetzelfde bedrag nu?',
-          options: ['Omdat de besparing van de cel in het tweede jaar altijd lager uitvalt', 'Omdat de integrator een deel van de besparing later terugvraagt', 'Omdat de restwaarde van de cel dan al is afgeschreven', 'Geld van nu kan rendement opleveren, dus later geld wordt teruggerekend met het eisenrendement'],
+          options: ['Omdat de besparing van de cel in het tweede jaar meestal lager uitvalt', 'Omdat de integrator een deel van de besparing later terugvraagt', 'Omdat de restwaarde van de cel dan al is afgeschreven', 'Geld van nu kan rendement opleveren, dus later geld wordt teruggerekend met het eisenrendement'],
           answer: 'Geld van nu kan rendement opleveren, dus later geld wordt teruggerekend met het eisenrendement',
           why: 'Geld van vandaag kan werken; daarom rekent de NPV later geld terug met de disconteringsvoet.',
         },
