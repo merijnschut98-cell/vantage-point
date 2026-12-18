@@ -561,19 +561,11 @@ export default {
       id: 'b29',
       topic: 'heat',
       level: 4,
-      source: {
-        lesson: 'eng.fluids.recovery',
-        quote: 'Het reinigingsinterval dat het minst kost, ligt waar de gemiddelde kosten per productie-uur, energieverlies plus reinigen, het laagst zijn.'
-      },
+      source: { lesson: 'eng.fluids.recovery', quote: 'In batchfabrieken past de timing zelden, dus overbrugt warmteopslag, zoals een buffertank met heet water, het gat.' },
       kind: 'order',
-      q: 'Een zuivelfabriek wil het reinigingsinterval van zijn plaatverwarmer bepalen op kosten in plaats van op gewoonte. Zet de stappen in de volgorde waarin ze worden genomen.',
-      items: [
-        'U in een trend zetten uit de eigen temperaturen en debieten van de fabriek na elke reiniging',
-        'De daling van U omrekenen naar extra energiekosten per uur sinds de reiniging',
-        'De kosten van één reiniging bij dat verlies optellen, voor elk interval dat wordt overwogen',
-        'Het interval kiezen waarbij de gemiddelde kosten per productie-uur het laagst zijn'
-      ],
-      why: 'Eerst heb je de vervuilingscurve nodig: U gemeten na elke reiniging. Dan kun je de energie waarderen die de vervuiling per uur verspilt, de kosten van een reiniging erbij tellen voor elk interval dat je overweegt, en het interval kiezen waar het totaal per productie-uur het laagst is. Fabrieken die “elke vrijdag” reinigen, weten zelden waar dat punt ligt. Controleer de trend na een paar reinigingen opnieuw, want de echte aangroei verschilt per product en seizoen.'
+      q: 'Een batchfabriek wil restwarmte terugwinnen tussen haar processtappen. Zet de stappen in de volgorde waarin je ze neemt.',
+      items: ['De hete stromen die gekoeld moeten worden en de koude stromen die verwarmd moeten worden op een rij zetten', 'De stromen koppelen die qua temperatuur passen', 'Nagaan op welke tijden elke gekoppelde stroom beschikbaar is', 'Warmteopslag toevoegen waar de tijden niet passen', 'Na de start controleren of elke terugwinwisselaar in bedrijf is en welke temperatuur hij haalt'],
+      why: 'Je kunt geen stromen koppelen voordat je ze kent. Een koppeling heeft de juiste temperaturen nodig en ook het juiste moment; in batchfabrieken past de timing zelden, en warmteopslag zoals een buffertank met heet water overbrugt het gat. De laatste check is voor de typische fout: een terugwinwisselaar die omzeild wordt terwijl iedereen denkt dat hij werkt.',
     },
     {
       id: 'b30',

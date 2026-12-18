@@ -109,12 +109,12 @@ export default {
       id: "b10",
       topic: "risk",
       level: 4,
-      source: { lesson: "eng.safety.change", quote: "de vaste manier om een wijziging aan te vragen, te beoordelen, uit te voeren en vast te leggen." },
+      source: { lesson: "eng.safety.change", quote: "Wat vaak misgaat: het MOC-formulier wordt ná de wijziging ingevuld, toetsvragen worden uit gewoonte met “nee” beantwoord, en kleine wijzigingen stapelen zich op." },
       kind: "all",
-      q: "Welke van deze voorgestelde wijzigingen in een fabriek moeten door de wijzigingsscreening voordat ze plaatsvinden? Selecteer alles wat past.",
-      options: ["De versleten band van een transportband vervangen door een identieke band van dezelfde leverancier", "Operators de storingen op de verpakkingslijn laten verhelpen die tot nu toe door onderhoud werden verholpen", "De productcodes op het teambord hernoemen zodat ze bij het nieuwe planningssysteem passen", "De overlap van 15 minuten bij de ploegenwissel schrappen om productietijd te winnen", "Een ander type scheidingsafsluiter plaatsen op de persluchttoevoer van een pers"],
-      answers: ["Operators de storingen op de verpakkingslijn laten verhelpen die tot nu toe door onderhoud werden verholpen", "De overlap van 15 minuten bij de ploegenwissel schrappen om productietijd te winnen", "Een ander type scheidingsafsluiter plaatsen op de persluchttoevoer van een pers"],
-      why: "Een taak bij andere mensen leggen of een overdracht schrappen kan een barrière weghalen die niemand heeft opgeschreven, zoals de instructie bij de ploegenwissel, en een andere scheidingsafsluiter verandert de vergrendelprocedure. Een gelijke band en een hernoemde code raken geen energie, indeling, verkeer, afschermingen, bezetting of software.",
+      q: "Welke van deze zijn typische fouten in een routine voor wijzigingsbeheer? Kies alles wat past.",
+      options: ["Een screening van één pagina, ingevuld bij elke wijziging", "Het MOC-formulier dat ná de wijziging wordt ingevuld", "Een veiligheidskundige die wordt uitgenodigd voor de workshop waarin de nieuwe indeling wordt ontworpen", "Toetsvragen die uit gewoonte met ‘nee’ worden beantwoord", "Kleine wijzigingen die zich opstapelen zonder gescreend te zijn"],
+      answers: ["Het MOC-formulier dat ná de wijziging wordt ingevuld", "Toetsvragen die uit gewoonte met ‘nee’ worden beantwoord", "Kleine wijzigingen die zich opstapelen zonder gescreend te zijn"],
+      why: "Typische fouten zijn het MOC-formulier dat ná de wijziging wordt ingevuld, toetsvragen die uit gewoonte met ‘nee’ worden beantwoord, en kleine wijzigingen die zich opstapelen. Een screening van één pagina bij elke wijziging doen veel locaties, en de veiligheidskundige uitnodigen voor de indelingsworkshop is de praktijk die zulke fouten voorkomt.",
     },
     // ---- energy ----
     {

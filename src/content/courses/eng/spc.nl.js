@@ -7,15 +7,15 @@ export default {
       "title": "Meetfout: wat elke meting meedraagt",
       "pre": [
         {
-          "q": "De onderdelen van een draaibank spreiden echt met een standaardafwijking (σ, de gemiddelde afstand van een onderdeel tot het gemiddelde) van 0,008 mm. Het meetmiddel voegt een eigen toevallige spreiding van 0,006 mm toe. Welke spreiding zie je in de metingen?",
+          "q": "Twee operators meten hetzelfde onderdeel met hetzelfde meetmiddel en lezen 0,01 mm uit elkaar af. Wat zegt dat waarschijnlijk?",
           "options": [
-            "0,002 mm, het verschil tussen de twee spreidingen",
-            "0,014 mm, de som van de twee",
-            "0,010 mm, iets meer dan de onderdelen zelf",
-            "0,008 mm, want de meetruis valt tegen elkaar weg"
+            "Elke meting heeft een eigen variatie, dus een meting is het onderdeel plus een fout",
+            "Eén van de twee operators meet verkeerd en moet bijgeschoold worden",
+            "Het onderdeel valt buiten de tolerantie, want twee metingen horen gelijk te zijn",
+            "Het meetmiddel is kapot en moet meteen vervangen worden"
           ],
-          "answer": "0,010 mm, iets meer dan de onderdelen zelf",
-          "why": "Varianties (σ in het kwadraat) tellen op, sigma’s niet. De metingen spreiden zo’n kwart breder dan de onderdelen: 0,010 mm."
+          "answer": "Elke meting heeft een eigen variatie, dus een meting is het onderdeel plus een fout",
+          "why": "Meten is een proces met een eigen variatie: de persoon, het meetmiddel en de methode voegen elk een beetje toe. Twee eerlijke metingen die iets verschillen zijn normaal, en een meetmiddelstudie vertelt hoe groot de spreiding is."
         }
       ],
       "parts": [
@@ -2662,15 +2662,15 @@ export default {
       "title": "SPC aan de machine: wat, wie en hoe vaak",
       "pre": [
         {
-          "q": "Een pers maakt 600 stuks per uur. De operator meet elke twee uur een subgroep. Een verschuiving begint vlak na een meting en wordt bij de volgende gevangen. Hoeveel stuks zijn verdacht?",
+          "q": "Een meetmiddel heeft tijd voor 10 metingen per uur. Plan A is één subgroep van 10 stuks, één keer per uur. Plan B zijn subgroepen van 2 stuks, vijf keer per uur. Welk plan ziet een proces dat gaat driften meestal eerder?",
           "options": [
-            "600",
-            "2.400",
-            "120",
-            "1.200"
+            "Plan A, want 10 stuks geven een nauwkeuriger beeld van het proces",
+            "Plan B, want vaker kijken vindt een verandering eerder, ook met minder stuks per keer",
+            "Geen van beide: ze meten evenveel stuks, dus ze vinden een drift even snel",
+            "Geen van beide: een drift is niet te zien zonder de hele productie uit te zetten"
           ],
-          "answer": "1.200",
-          "why": "Alles wat sinds de laatste goede controle is gemaakt, is verdacht: 600 × 2 = 1.200 stuks."
+          "answer": "Plan B, want vaker kijken vindt een verandering eerder, ook met minder stuks per keer",
+          "why": "Een drift wordt bij de eerstvolgende controle na het begin gevonden, dus vaker controleren vangt hem eerder. Kleine subgroepen die vaak worden genomen verslaan meestal grote die zelden worden genomen, omdat er minder stuks op het spel staan tussen controles."
         }
       ],
       "parts": [

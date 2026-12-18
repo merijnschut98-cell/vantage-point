@@ -109,12 +109,12 @@ export default {
       id: "b10",
       topic: "risk",
       level: 4,
-      source: { lesson: "eng.safety.change", quote: "the fixed way to request, assess, carry out and record a change." },
+      source: { lesson: "eng.safety.change", quote: "Typical failures: the MOC form filled in after the change, screening questions answered “no” out of habit, and small changes that add up." },
       kind: "all",
-      q: "Which of these proposed changes at a plant should go through the change screen before they happen? Select all that apply.",
-      options: ["Replacing the worn belt of a conveyor with an identical belt from the same supplier", "Letting operators clear jams on the packing line that maintenance used to clear", "Renaming the product codes on the team board to match the new planning system", "Dropping the 15-minute overlap at shift change to gain production time", "Fitting another type of isolation valve on the compressed-air feed of a press"],
-      answers: ["Letting operators clear jams on the packing line that maintenance used to clear", "Dropping the 15-minute overlap at shift change to gain production time", "Fitting another type of isolation valve on the compressed-air feed of a press"],
-      why: "Moving a task to other people or dropping a handover can remove a barrier nobody wrote down, such as the briefing at shift change, and a different isolation valve changes the lockout procedure. A like-for-like belt and a renamed code do not touch energy, layout, traffic, guards, staffing or software.",
+      q: "Which of these are typical failures of a change management routine? Select all that apply.",
+      options: ["A one-page screen filled in for every change", "The MOC form filled in after the change", "A safety advisor invited to the workshop that designs the new layout", "Screening questions answered ‘no’ out of habit", "Small changes that add up without being screened"],
+      answers: ["The MOC form filled in after the change", "Screening questions answered ‘no’ out of habit", "Small changes that add up without being screened"],
+      why: "Typical failures are the MOC form filled in after the change, screening questions answered ‘no’ out of habit, and small changes that add up. A one-page screen for every change is what many sites do, and inviting the safety advisor to the layout workshop is the practice that prevents such failures.",
     },
     // ---- energy ----
     {
