@@ -587,7 +587,7 @@ export default {
         quote: 'Give feedback privately and soon after, about specific behaviour and its effect',
       },
       kind: 'best',
-      q: 'You observed the weekly review of a distribution centre. The director kept looking at their phone during the presentations of two team leaders and did not come back to what they said. The third team leader kept their red number short and asked no questions. Which feedback to them, in private, is best?',
+      q: 'You observed the weekly review of a distribution centre. The director kept looking at their phone during the presentations of two team leaders and did not come back to what the team leaders said. The third team leader kept their red number short and asked no questions. Which feedback to the director, in private, is best?',
       options: [
         '“You were uninterested, and that makes team leaders less willing to show things. It looks as if your phone matters more than their numbers, and I think they feel that too.”',
         '“I saw you looking at your phone during two presentations; after that the third team leader kept their red number short and asked nothing. What did you want from it?”',
@@ -656,7 +656,7 @@ export default {
         quote: 'it works only if leaders look at it at fixed times and follow up the actions',
       },
       kind: 'mc',
-      q: 'A plant manager says they value the team boards, but they visit them only “when there is time”, and actions on the boards often stay open for weeks. What is the best change for them?',
+      q: 'A plant manager says they value the team boards, but visit them only “when there is time”, and actions on the boards often stay open for weeks. What is the best change for them?',
       options: [
         'Ask each team leader to email them a photo of the board every week, which they can look at when they have time',
         'Plan fixed times at each board in their week and ask owners what became of the open actions',

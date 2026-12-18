@@ -32,7 +32,7 @@ export default {
       level: 2,
       source: { lesson: "eng.cyber.phishing", quote: "calling back on a number you already had" },
       kind: "mc",
-      q: "An operator gets a phone call from someone who says they are from the machine builder. They give the correct serial number of the line and asks for the code for remote access, because a fault is about to happen. What is the best reaction?",
+      q: "An operator gets a phone call from someone who says they are from the machine builder. They give the correct serial number of the line and ask for the code for remote access, because a fault is about to happen. What is the best reaction?",
       options: ["Give the code: the caller knows the serial number, so they really belong to the machine builder","Ask them to send a mail from their company address first, and then give the code","Ask for their name and department at the machine builder, and give the code if they name them without hesitation","Hand over nothing, call back on the number in the service contract and report the call to IT"],
       answer: "Hand over nothing, call back on the number in the service contract and report the call to IT",
       why: "The serial number is right, but an attacker can have looked it up beforehand: that is spear phishing over the phone. A name and department are just as easy to know, and a mail from a company address can be faked. You verify only through a channel you already had, such as the number in the contract, and you report the call, even if the caller turns out to be genuine.",

@@ -107,7 +107,7 @@ export default {
       level: 3,
       source: { lesson: 'pm.devops.trunk', quote: 'Many teams therefore keep pull requests small and review within a few hours.' },
       kind: 'mc',
-      q: 'A developer opens a pull request of 40 lines. They wait two days for a review and meanwhile keeps building on the same branch; the pull request grows to 900 lines and is still waiting. Which agreement breaks this pattern best?',
+      q: 'A developer opens a pull request of 40 lines. The developer waits two days for a review and meanwhile keeps building on the same branch; the pull request grows to 900 lines and is still waiting. Which agreement breaks this pattern best?',
       options: [
         'Open each piece once it works, even when small, and let same-day reviews come before new work',
         'Add a second reviewer, so the reviews become more thorough and the wait is worth it',

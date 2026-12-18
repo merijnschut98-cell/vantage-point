@@ -283,10 +283,10 @@ export default {
       topic: 'outage',
       level: 2,
       source: { lesson: 'eng.gridops.control', quote: 'Larger small-consumption connections (3 × 35 to 3 × 80 A) get € 195 plus € 100 per 4 hours.' },
-      q: 'A customer with a house connection of 3 × 25 A phones the operator after a street fault. The neighbour on the same cable was without power from 22:00 to 03:30; the caller’s own house was back at 01:30. The neighbour says the operator owes them money. What do you tell the two?',
+      q: 'A customer with a house connection of 3 × 25 A phones the operator after a street fault. The neighbour on the same cable was without power from 22:00 to 03:30; the caller’s own house was back at 01:30. The neighbour says the operator owes a payment. What do you tell the two?',
       options: ['Both are entitled to a fixed payment, since they were on the same cable and had the same fault that night', 'Only the neighbour: 5.5 hours is over 4 hours and 3.5 hours is not; it is paid unasked within 6 months', 'Neither, since compensation only follows after a written claim to the operator', 'Neither, since a fault in a street cable is excluded from the compensation scheme'],
       answer: 'Only the neighbour: 5.5 hours is over 4 hours and 3.5 hours is not; it is paid unasked within 6 months',
-      why: 'The compensation scheme pays from an interruption of 4 hours, and a small connection of 3 × 25 A gets € 35 for 4 to 8 hours. The neighbour had 5.5 hours, so they get it, unasked and within 6 months. The caller had 3.5 hours, so nothing. Only planned work and some exceptional situations are excluded, not an ordinary street fault.',
+      why: 'The compensation scheme pays from an interruption of 4 hours, and a small connection of 3 × 25 A gets € 35 for 4 to 8 hours. The neighbour had 5.5 hours, so the neighbour gets it, unasked and within 6 months. The caller had 3.5 hours, so nothing. Only planned work and some exceptional situations are excluded, not an ordinary street fault.',
     },
     {
       id: 'b27',

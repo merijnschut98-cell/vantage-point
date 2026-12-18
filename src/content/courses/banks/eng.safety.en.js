@@ -133,9 +133,9 @@ export default {
       level: 1,
       source: { lesson: "eng.safety.loto", quote: "The proven state before work starts: a start attempt does nothing, measurements and gauges read zero." },
       q: "A technician locks the switch labelled “mixer 2” and then tries to start mixer 2. It starts running. What does this tell them?",
-      options: ["The start button needs a reset after locking, so a second attempt will show whether the mixer is isolated", "It is a normal result: a start attempt checks the controls and not the power, so they continue with the next step", "The control circuit is separate from the power, so they add a tag and carries on", "The mixer is not isolated: the lock is on the wrong switch or a second source feeds it, so they trace the supply"],
+      options: ["The start button needs a reset after locking, so a second attempt will show whether the mixer is isolated", "It is a normal result: a start attempt checks the controls and not the power, so they continue with the next step", "The control circuit is separate from the power, so they add a tag and carry on", "The mixer is not isolated: the lock is on the wrong switch or a second source feeds it, so they trace the supply"],
       answer: "The mixer is not isolated: the lock is on the wrong switch or a second source feeds it, so they trace the supply",
-      why: "Trying to start is the check that the isolation works. A mixer that runs still has energy: the lock sits on a wrongly labelled switch, or there is another source nobody listed. They leave everything locked, keeps their hands out and traces the supply. Trying again, ignoring the result or adding a tag leaves them reaching into a live machine.",
+      why: "Trying to start is the check that the isolation works. A mixer that runs still has energy: the lock sits on a wrongly labelled switch, or there is another source nobody listed. They leave everything locked, keep their hands out and trace the supply. Trying again, ignoring the result or adding a tag leaves them reaching into a live machine.",
     },
     {
       id: "b13",
@@ -166,7 +166,7 @@ export default {
       q: "A cable-pulling contractor arrives at a plant to work in a duct next to live low-voltage cables. The contractor’s foreman leads the job. Who gives the plant’s permission before the work starts?",
       options: ["The foreman, as the person in control of the work for the contractor on site","The person in control of the installation (IV) for that part of the plant","A skilled person (VP) on the contractor’s crew","The plant manager, as owner of the site"],
       answer: "The person in control of the installation (IV) for that part of the plant",
-      why: "The IV controls the installation and its safe operation, so the IV gives permission for work on it. The foreman is the person in control of the work (WV): they lead the job but does not grant access. A skilled person judges the risks and the plant manager owns the site, but neither is the appointed IV for the installation.",
+      why: "The IV controls the installation and its safe operation, so the IV gives permission for work on it. The foreman is the person in control of the work (WV): they lead the job but do not grant access. A skilled person judges the risks and the plant manager owns the site, but neither is the appointed IV for the installation.",
     },
     {
       id: "b16",
@@ -358,8 +358,8 @@ export default {
       level: 1,
       source: { lesson: "eng.safety.incidents", quote: "A work injury that keeps someone off work after the day it happened; a lagging measure that counts harm afterwards." },
       q: "On Monday an operator burns their hand, is treated by the first-aider and finishes their shift. A colleague hurts their back on Monday, goes home and is back on Wednesday. Which of the two counts as a lost-time injury?",
-      options: ["Both, since both were injured at work","The burn, because it is the more visible injury","The back injury, because they were off work after the day of the injury","Neither of them, because lost time counts from a full week of absence at the earliest"],
-      answer: "The back injury, because they were off work after the day of the injury",
+      options: ["Both, since both were injured at work","The burn, because it is the more visible injury","The back injury, because the colleague was off work after the day of the injury","Neither of them, because lost time counts from a full week of absence at the earliest"],
+      answer: "The back injury, because the colleague was off work after the day of the injury",
       why: "A lost-time injury keeps someone off work after the day it happened. The operator with the burn finished their shift, so their injury does not count, however visible it is. The colleague with the back injury was absent on Tuesday, so that one does. It does not take a week of absence to count.",
     },
     {

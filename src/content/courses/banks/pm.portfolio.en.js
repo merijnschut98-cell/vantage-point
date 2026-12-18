@@ -394,7 +394,7 @@ export default {
       options: [
         'Approve them as they stand, since no request exceeds the limit',
         'Ask the manager to merge the three into one request of €170k and approve that themselves',
-        'Return two of the requests and let them spread them over the coming year, to stay within the limit',
+        'Return two of the requests and let the requester spread them over the coming year, to stay within the limit',
         'Treat the three as one investment of €170k and send it to the level that approves that amount',
       ],
       answer: 'Treat the three as one investment of €170k and send it to the level that approves that amount',

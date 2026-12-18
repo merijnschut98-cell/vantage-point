@@ -18,7 +18,7 @@ export default {
       source: { lesson: 'pm.lead.power', quote: 'The sixth is information power: having facts others need.' },
       kind: 'match',
       q: 'Match each source of power to its example.',
-      pairs: [['Legitimate power', 'The plant manager decides that every shift fills in the form'], ['Reward power', 'The team leader gives whoever suggests the most improvements a Friday off'], ['Expert power', 'Operators ask you how to measure a changeover well, because you can explain it'], ['Information power', 'You have last month’s downtime figures that the planner needs themselves']],
+      pairs: [['Legitimate power', 'The plant manager decides that every shift fills in the form'], ['Reward power', 'The team leader gives whoever suggests the most improvements a Friday off'], ['Expert power', 'Operators ask you how to measure a changeover well, because you can explain it'], ['Information power', 'You have last month’s downtime figures that the planner needs for their own work']],
       why: 'Legitimate power is the right to decide and reward power the ability to reward; both belong to a role. Expert power comes from what you can do, information power from facts that someone else needs.',
     },
     {
@@ -94,7 +94,7 @@ export default {
       options: ['Go through the figures with them once more, so that they see the pilot is sound', 'Ask their boss to overrule the no, so that the pilot can start on schedule anyway', 'Give their team the audit step in the pilot, with their name under the result', 'Make the coalition behind the pilot visible, so that saying no costs them more'],
       answer: 'Give their team the audit step in the pilot, with their name under the result',
       close: 'Make the coalition behind the pilot visible, so that saying no costs them more',
-      why: 'Their no is about status and an old injury, not about the pilot, so more figures answer a question they did not ask. The first network move is to find their interest and change the plan so that they gain instead of loses: here, ownership and credit for their team. Making the coalition visible can help but is the second move. Going to their boss usually backfires.',
+      why: 'Their no is about status and an old injury, not about the pilot, so more figures answer a question they did not ask. The first network move is to find their interest and change the plan so that they gain instead of lose: here, ownership and credit for their team. Making the coalition visible can help but is the second move. Going to their boss usually backfires.',
     },
     {
       id: 'b10',

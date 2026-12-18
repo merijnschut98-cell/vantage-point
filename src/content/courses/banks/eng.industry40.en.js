@@ -377,7 +377,7 @@ export default {
         "quote": "Many sites review all alerts monthly and remove those nobody acted on."
       },
       "kind": "best",
-      "q": "A plant lets any engineer create alerts in its data platform. After a year there are 400 rules, and the maintenance lead says they act on about one alert in twenty. Management wants a central team to approve every new alert, but engineers say useful alerts would then never get made. What is the best way forward?",
+      "q": "A plant lets any engineer create alerts in its data platform. After a year there are 400 rules, and the maintenance lead says only about one alert in twenty gets acted on. Management wants a central team to approve every new alert, but engineers say useful alerts would then never get made. What is the best way forward?",
       "options": [
         "Move creation to the central team, so that the rules stay consistent and the number of alerts stays low",
         "Keep creation open, but require an owner and an action for each alert, and drop unused ones monthly",

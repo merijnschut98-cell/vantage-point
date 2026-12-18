@@ -422,7 +422,7 @@ export default {
       level: 4,
       source: { lesson: 'pm.stuck.recovery', quote: 'Measure on milestones with evidence, not on a percentage complete.' },
       q: 'Which milestone for the end of week 2 of a recovery plan is the best?',
-      options: ['The changeover work is 60% complete, as reported by the team lead in the weekly status update', 'The changeover card is in use on all three lines, and Friday’s stop log shows it', 'The team has spent the 20 days planned for the changeover work', 'The sponsor says they are satisfied with how the changeover work is going and sees good progress'],
+      options: ['The changeover work is 60% complete, as reported by the team lead in the weekly status update', 'The changeover card is in use on all three lines, and Friday’s stop log shows it', 'The team has spent the 20 days planned for the changeover work', 'The sponsor says they are satisfied with how the changeover work is going and see good progress'],
       answer: 'The changeover card is in use on all three lines, and Friday’s stop log shows it',
       why: 'A recovery milestone is something that is done or not, with evidence anyone can see. “60% complete” and “days spent” measure effort and a feeling, and the sponsor’s satisfaction is an opinion. A card in use, shown in the stop log, can be checked by anyone.',
     },

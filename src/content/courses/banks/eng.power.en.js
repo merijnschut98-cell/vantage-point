@@ -387,7 +387,7 @@ export default {
       level: 2,
       source: { lesson: 'eng.power.hydraulics', quote: 'That injection injury looks like a small prick but can cost a finger or a hand: treat it as a medical emergency.' },
       kind: 'best',
-      q: 'While looking for a leak on a press at 180 bar, a fitter is hit on the hand by a fine jet from a pinhole in a hose. They see a tiny wet spot and feels nothing worse than a sting: no pain, no bleeding. They want to finish their shift. What is the best response?',
+      q: 'While looking for a leak on a press at 180 bar, a fitter is hit on the hand by a fine jet from a pinhole in a hose. They see a tiny wet spot and feel nothing worse than a sting: no pain, no bleeding. They want to finish their shift. What is the best response?',
       options: ['Wash and cover the spot, and let them see the company doctor tomorrow if the hand swells, or sooner if it starts to hurt, since the oil can spread', 'Let them finish the shift, keeping the hand raised, and watch the spot for changes', 'Squeeze the spot to press the oil out and cover it with a plaster', 'Send them to the hospital at once and tell them it is high-pressure oil, because the damage is under the skin and may not hurt at first'],
       answer: 'Send them to the hospital at once and tell them it is high-pressure oil, because the damage is under the skin and may not hurt at first',
       close: 'Wash and cover the spot, and let them see the company doctor tomorrow if the hand swells, or sooner if it starts to hurt, since the oil can spread',

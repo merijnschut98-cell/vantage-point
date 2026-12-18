@@ -173,7 +173,7 @@ export default {
       level: 2,
       source: { lesson: 'pm.land.resistance', quote: 'When you don’t know what’s behind it, have a coffee with the person, one-on-one, away from the meeting.' },
       q: 'Your most experienced setter says in meetings that the new planning board “is for office people”, and their colleagues follow them. What do you do first?',
-      options: ['Tell their manager that they are blocking the change, so that it gets dealt with', 'Explain the benefits of the board in a presentation to the whole shift', 'Let their colleagues start with the board and wait until they follows', 'Ask them for a coffee and ask what worries them'],
+      options: ['Tell their manager that they are blocking the change, so that it gets dealt with', 'Explain the benefits of the board in a presentation to the whole shift', 'Let their colleagues start with the board and wait until they follow', 'Ask them for a coffee and ask what worries them'],
       answer: 'Ask them for a coffee and ask what worries them',
       why: 'Resistance tells you something real: a loss, extra work, an earlier failed project or a flaw you cannot see. A one-on-one coffee finds out which. Labelling them as a blocker sticks and closes the door.',
     },

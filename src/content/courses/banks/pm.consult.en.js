@@ -462,16 +462,16 @@ export default {
       level: 3,
       source: { lesson: 'pm.consult.dilemmas', quote: 'A choice where two legitimate values clash, so no option is clean.' },
       kind: 'best',
-      q: 'A utility’s operations director asks you to interview 30 planners about their workload, to feed a plan that, as they tell you in confidence, will cut ten posts. It is not public yet. They want you to tell the planners the interviews are “to improve how we work”. Which response is best?',
+      q: 'A utility’s operations director asks you to interview 30 planners about their workload, to feed a plan that, as the director tells you in confidence, will cut ten posts. It is not public yet. The director wants you to tell the planners the interviews are “to improve how we work”. Which response is best?',
       options: [
-        'Run the interviews as asked and use their wording, so that you do not break their confidence or their trust in you',
+        'Run the interviews as asked and use the director’s wording, so that you do not break the director’s confidence or trust in you',
         'Refuse the assignment, because the planners are being kept in the dark about what the interviews are really for, and you cannot take part in that',
-        'Run them only if they either tells the planners beforehand what the plan may mean for jobs, or holds the interviews until they can',
-        'Run the interviews with their wording, but quietly tell a planner you trust what the plan will probably mean for the team'
+        'Run them only if the director either tells the planners beforehand what the plan may mean for jobs, or holds the interviews until the director can',
+        'Run the interviews with the director’s wording, but quietly tell a planner you trust what the plan will probably mean for the team'
       ],
-      answer: 'Run them only if they either tells the planners beforehand what the plan may mean for jobs, or holds the interviews until they can',
+      answer: 'Run them only if the director either tells the planners beforehand what the plan may mean for jobs, or holds the interviews until the director can',
       close: 'Refuse the assignment, because the planners are being kept in the dark about what the interviews are really for, and you cannot take part in that',
-      why: 'Two legitimate values clash: your confidence to the director and honesty to the planners. Going ahead with their wording makes you part of the misleading, and a quiet warning breaks their confidence. Refusing at once ends the conversation before they have had a choice. What serves both is a real choice for them: say beforehand what the plan may mean, or wait until they can.'
+      why: 'Two legitimate values clash: your confidence to the director and honesty to the planners. Going ahead with the director’s wording makes you part of the misleading, and a quiet warning breaks the director’s confidence. Refusing at once ends the conversation before the director has had a choice. What serves both is a real choice for the director: say beforehand what the plan may mean, or wait until the director can.'
     },
     {
       id: 'b27',
@@ -498,7 +498,7 @@ export default {
       level: 4,
       source: { lesson: 'pm.consult.walkaway', quote: 'Ending your part in an assignment because you can’t stand behind what is asked.' },
       kind: 'best',
-      q: 'You write the final report for a manufacturer’s board. The sponsor’s new shift plan missed its target at three of the four pilot sites. They accept your report but asks you to change “three of the four sites” to “most sites” in the summary. The table with all four sites stays in the appendix. What is the best response?',
+      q: 'You write the final report for a manufacturer’s board. The sponsor’s new shift plan missed its target at three of the four pilot sites. The sponsor accepts your report but asks you to change “three of the four sites” to “most sites” in the summary. The table with all four sites stays in the appendix. What is the best response?',
       options: [
         'Withdraw: once the sponsor edits your wording, the report is no longer yours and you cannot stand behind it any more',
         'Accept “most sites”, because it is still true, and keep the full table with the four sites in the appendix',

@@ -227,7 +227,7 @@ export default {
       q: 'The client’s operations director asks you to add one more analysis to a fixed-price project that is already full. Which question helps them make the choice themselves?',
       options: ['“Why was this analysis not part of the original request when we started?”', '“Do you realise that this falls outside the agreed scope of the project?”', '“Could your own team do the extra analysis instead of us?”', '“What would you drop from the current plan to make room for this?”'],
       answer: '“What would you drop from the current plan to make room for this?”',
-      why: 'It makes the trade visible and leaves the priority with the client, who owns it. The other questions blame them for the request, remind them of the contract or push the work away, and none of them gives them a choice to make.',
+      why: 'It makes the trade visible and leaves the priority with the client, who owns it. The other questions blame the client for the request, remind the client of the contract or push the work away, and none of them gives the client a choice to make.',
     },
     {
       id: 'b22',
