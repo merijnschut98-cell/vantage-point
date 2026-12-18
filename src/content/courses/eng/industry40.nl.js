@@ -95,7 +95,7 @@ export default {
             "Een getal kun je volgen en verbeteren; een gevoel niet. Door elke dimensie in een slagingspercentage te vatten zie je ook welke dimensie echt het probleem is, zodat de moeite op de goede plek komt."
           ],
           "simpler": [
-            "Een arts zegt niet dat je je niet lekker voelt. Hij meet je temperatuur en bloeddruk, zodat je ziet wat er mis is en of het beter wordt. Een slagingspercentage doet dat voor data: een getal per dimensie, zoals het aandeel stops met een reden."
+            "Een arts zegt niet alleen dat je je niet lekker voelt, maar meet je temperatuur en bloeddruk, zodat je ziet wat er mis is en of het beter wordt. Een slagingspercentage doet dat voor data: een getal per dimensie, zoals het aandeel stops met een reden."
           ],
           "example": {
             "kind": "worked",
@@ -113,9 +113,9 @@ export default {
           "why": "Volledigheid is het aandeel records dat slaagt: 2.088 van de 2.400 hebben een reden, zo’n 87%. De 13% is het gat, niet de volledigheid.",
           "options": [
             "Zo’n 13%: het aandeel stops zonder reden",
-            "Zo’n 87%: het aandeel stops met een reden",
+            "Onbekend tot eerst de juistheid is gecontroleerd",
             "312: het aantal stops zonder reden",
-            "Onbekend tot eerst de juistheid is gecontroleerd"
+            "Zo’n 87%: het aandeel stops met een reden"
           ],
           "answer": "Zo’n 87%: het aandeel stops met een reden"
         },
@@ -144,8 +144,8 @@ export default {
         {
           "q": "Het MES toont 9.800 goede stuks voor een order, ERP 9.500. Welke dimensie is als eerste in het geding?",
           "options": [
-            "Uniciteit",
             "Consistentie",
+            "Uniciteit",
             "Volledigheid",
             "Tijdigheid"
           ],
@@ -158,23 +158,23 @@ export default {
           "options": [
             "Het log kan goed genoeg zijn voor het maanddiagram en te slecht voor het live scherm",
             "Datakwaliteit is hetzelfde, waarvoor je de data ook gebruikt",
-            "Tijdigheid weegt zwaarder voor het live scherm dan voor het maanddiagram",
+            "De zes dimensies geven je woorden om te benoemen wat tekortschiet",
             "Een goede score op één dimensie bewijst dat de data voor ieder gebruik deugen",
             "Kwaliteit meet je aan de taak die de data moeten doen"
           ],
           "answers": [
             "Het log kan goed genoeg zijn voor het maanddiagram en te slecht voor het live scherm",
-            "Tijdigheid weegt zwaarder voor het live scherm dan voor het maanddiagram",
+            "De zes dimensies geven je woorden om te benoemen wat tekortschiet",
             "Kwaliteit meet je aan de taak die de data moeten doen"
           ],
-          "why": "Kwaliteit is geschiktheid voor het gebruik, dus één log kan slagen voor een maanddiagram en falen voor een live scherm, waar leeftijd het zwaarst weegt. Eén goede dimensie zegt niets over de andere."
+          "why": "Kwaliteit is geschiktheid voor het gebruik, dus één log kan slagen voor een maanddiagram en falen voor een live scherm. De zes dimensies benoemen wat precies tekortschiet, en één goede dimensie zegt niets over de andere."
         },
         {
           "q": "Een collega zegt: “de stopdata zijn slecht”. Wat is de nuttigste vervolgstap?",
           "options": [
             "De stopdata vervangen door een nieuwe export en doorgaan",
-            "Meten welk aandeel records door een regel komt, per dimensie",
             "De records die vreemd lijken verwijderen en doorgaan als eerst",
+            "Meten welk aandeel records door een regel komt, per dimensie",
             "Wachten tot de juistheid van de stops één voor één is gecontroleerd"
           ],
           "answer": "Meten welk aandeel records door een regel komt, per dimensie",
@@ -631,7 +631,7 @@ export default {
             "Stilstand en de redenen daarvan vastleggen",
             "Materiaal en onderhanden werk volgen"
           ],
-          "why": "Het MES zit tussen plan en machine: orders, materiaal, kwaliteit, stilstand. Inkoop en voorraad horen bij het ERP, en de besturingslogica draait in de PLC."
+          "why": "Het MES zit tussen plan en machine: orders, materiaal, kwaliteit, stilstand. Kiezen welke klantorders je aanneemt en tegen welke prijs hoort bij het ERP, en de besturingslogica draait in de PLC."
         },
         {
           "q": "Een planner vindt één foute cyclustijd in de stamdata van een product. Waarom kan die ene waarde de fabriek zo veel kosten?",
@@ -714,7 +714,7 @@ export default {
           "options": [
             "Excel kan de hoeveelheid data uit een MES niet aan",
             "De analisten mogen data uit het MES niet aanpassen",
-            "Het maandrapport komt daardoor twee dagen later bij managers",
+            "Het maandrapport komt daardoor twee dagen later bij de managers aan",
             "Dezelfde fouten komen terug, want bij de bron verandert niets"
           ],
           "answer": "Dezelfde fouten komen terug, want bij de bron verandert niets",
@@ -818,18 +818,18 @@ export default {
           "why": "De percentages vermenigvuldigen: 0,96 × 0,94 × 0,90 is zo’n 0,81, lager dan zelfs de 90% van de zwakste controle. Onafhankelijke controles versterken elkaar niet.",
           "options": [
             "Ongeveer het gemiddelde van de drie percentages",
-            "Minder dan de zwakste losse controle doorlaat",
+            "Meer dan een losse controle, omdat de controles elkaar steunen",
             "Hetzelfde aandeel als de zwakste losse controle",
-            "Meer dan een losse controle, omdat de controles elkaar steunen"
+            "Minder dan de zwakste losse controle doorlaat"
           ],
           "answer": "Minder dan de zwakste losse controle doorlaat"
         },
         {
           "q": "Een manager twijfelt of hij een Power BI-rapport kan vertrouwen. Wat laat de scorekaart datakwaliteit hem zien?",
           "options": [
-            "Het aantal supporttickets over het MES deze maand",
             "De slagingspercentages van de regels, bij het rapport",
-            "Een lijst van de Power BI-rapporten en wie ze opende",
+            "Het aantal supporttickets over het MES deze maand",
+            "Een lijst van de Power BI-rapporten en wie ze geopend heeft",
             "Hoe vaak het rapport de afgelopen maand is vernieuwd"
           ],
           "answer": "De slagingspercentages van de regels, bij het rapport",
@@ -861,11 +861,11 @@ export default {
           "q": "Een leverancier van stamdata zegt dat zijn records ISO 8000 volgen. Wat levert dat de fabriek vooral op?",
           "options": [
             "Een belofte dat de records in de fabriek geen fouten bevatten",
-            "Een gedeelde manier om records als materialen te beschrijven en uit te wisselen",
             "Een wettelijke plicht om de fabrieksdata jaarlijks te certificeren",
+            "Een gedeelde manier om records te beschrijven en uit te wisselen",
             "Automatisch opschonen van de data in de rapportagetool"
           ],
-          "answer": "Een gedeelde manier om records als materialen te beschrijven en uit te wisselen",
+          "answer": "Een gedeelde manier om records te beschrijven en uit te wisselen",
           "why": "De stamdata-delen van ISO 8000 leggen vast hoe records worden beschreven en uitgewisseld, zodat een ander systeem ze kan lezen. Fouten verdwijnen er niet vanzelf door, en weinig fabrieken certificeren."
         },
         {
@@ -979,7 +979,7 @@ export default {
             "Een los getal heeft niets om mee te vergelijken. Het doel zegt waar je wilt staan en de trend waar je naartoe gaat, dus samen maken ze van een getal een boodschap."
           ],
           "simpler": [
-            "Stel je voor dat een vriend vertelt hoeveel kilo hij weegt. Je weet niet of dat goed nieuws is. Voeg zijn doel en de laatste weken toe, en je weet of hij op koers ligt. Een KPI werkt precies zo."
+            "Stel je voor dat je je gewicht op de weegschaal afleest. Je weet niet of dat goed nieuws is. Voeg je doel en de laatste weken toe, en je weet of je op koers ligt. Een KPI werkt precies zo."
           ],
           "ask": [
             "r0"
@@ -1078,9 +1078,9 @@ export default {
           "q": "Waar is een dashboard volgens Few vooral voor?",
           "options": [
             "Data diepgaand verkennen om nieuwe oorzaken van verlies te vinden",
-            "De belangrijkste getallen in één oogopslag volgen",
+            "Het dagelijkse overleg op de vloer vervangen",
             "De KPI’s van de fabriek bewaren zodat ze later terug te vinden zijn",
-            "Het dagelijkse overleg op de vloer vervangen"
+            "De belangrijkste getallen in één oogopslag volgen"
           ],
           "answer": "De belangrijkste getallen in één oogopslag volgen",
           "why": "Few scheidt volgen, waar een dashboard voor is, van analyseren, dat in rapporten hoort."
@@ -1175,9 +1175,9 @@ export default {
           "q": "Lijn A draaide 10 geplande uren op 90% OEE, lijn B 90 geplande uren op 60% OEE. Een kaart in Power BI middelt de twee percentages en toont 75%. Wat is er mis?",
           "options": [
             "Niets: het gemiddelde van de twee lijnen is 75%",
-            "Lijn B draaide veel langer, dus die moet zwaarder wegen",
+            "Lijn A heeft de hoogste OEE, dus die moet zwaarder wegen",
             "OEE per lijn mag je niet combineren tot één getal voor de fabriek",
-            "Lijn A heeft de hoogste OEE, dus die moet zwaarder wegen"
+            "Lijn B draaide veel langer, dus die moet zwaarder wegen"
           ],
           "answer": "Lijn B draaide veel langer, dus die moet zwaarder wegen",
           "why": "Gewogen naar geplande tijd is de OEE van de fabriek (9 + 54) ÷ 100 = 63%, geen 75%."
@@ -1226,7 +1226,7 @@ export default {
             "Een percentage van sommen hangt af van welke rijen in beeld zijn. Een DAX-meting wordt herberekend voor het filter op het scherm, dus hij deelt telkens de juiste sommen; een opgeslagen kolom legt één antwoord per rij vast."
           ],
           "simpler": [
-            "Denk aan een klassengemiddelde. Voor één leerling is het gewoon zijn eigen cijfer. Voor een klas tel je de cijfers op en deel je door de leerlingen in die klas. Je kunt niet zomaar de percentages van twee klassen van verschillende grootte middelen. Een DAX-meting doet het optellen en delen voor elke groep die je kiest."
+            "Denk aan een klassengemiddelde. Voor één leerling is het gewoon het eigen cijfer. Voor een klas tel je de cijfers op en deel je door de leerlingen in die klas. Je kunt niet zomaar de percentages van twee klassen van verschillende grootte middelen. Een DAX-meting doet het optellen en delen voor elke groep die je kiest."
           ],
           "example": {
             "kind": "worked",
@@ -1277,10 +1277,10 @@ export default {
           "q": "Lijn 1 draaide 20 geplande uren met 60% OEE en lijn 2 draaide 80 geplande uren met 90% OEE. Hoe bouwt Power BI hieruit de OEE van de fabriek?",
           "why": "Een ratio bouw je uit sommen: de productieve uren van beide lijnen gedeeld door de geplande uren. Het gewone gemiddelde, 75%, geeft de kleine lijn evenveel gewicht als de grote.",
           "options": [
-            "Het gewone gemiddelde van de twee OEE-percentages nemen",
             "De totale productieve tijd delen door de totale geplande tijd",
+            "Het gewone gemiddelde van de twee OEE-percentages nemen",
             "De OEE nemen van de lijn met de meeste geplande uren",
-            "De twee percentages optellen en delen door het aantal lijnen"
+            "De twee percentages optellen en de som delen door het aantal lijnen"
           ],
           "answer": "De totale productieve tijd delen door de totale geplande tijd"
         },
@@ -1296,7 +1296,7 @@ export default {
           "why": "Een meting rekent voor wat je filtert; een berekende kolom ligt per rij vast zodra de data laden."
         },
         {
-          "q": "Een Pro-werkruimte vernieuwt om 06:00. Om 15:00 noemt de productiemanager het rapport “live”. Wat zeg je hem?",
+          "q": "Een Pro-werkruimte vernieuwt om 06:00. Om 15:00 noemt de productiemanager het rapport “live”. Wat zeg je tegen de manager?",
           "options": [
             "Het is live, want Power BI streamt de data",
             "Het toont gisteren, want Pro vernieuwt één keer per dag",
@@ -1336,7 +1336,7 @@ export default {
         {
           "q": "Vijf analisten bouwden elk hun eigen OEE-model, en de fabrieksmanager ziet in verschillende rapporten verschillende OEE-cijfers. Wat lost dit het best op?",
           "options": [
-            "Een regel dat analisten geen rapporten meer mogen bouwen",
+            "Een regel dat analisten geen eigen rapporten meer mogen bouwen",
             "Een berekende kolom die de dagpercentages middelt",
             "Eén gecertificeerd semantisch model dat de rapporten delen",
             "Een langer vernieuwschema voor de bestaande rapporten"
@@ -1486,7 +1486,7 @@ export default {
             "Een scherm neem je in één blik alleen op als het weinig toont, groot en op een vaste plek. Kleur alleen schiet tekort voor wie rood en groen niet onderscheidt, dus een symbool of tekst herhaalt de boodschap."
           ],
           "simpler": [
-            "Een verkeerslicht werkt omdat het groot en simpel is en altijd op dezelfde plek hangt. Voor mensen die geen kleuren zien zit rood ook bovenaan en groen onderaan. Een fabrieksscherm moet net zo makkelijk zijn: groot, weinig items, en een symbool naast de kleur."
+            "Een verkeerslicht werkt omdat het groot en simpel is en altijd op dezelfde plek hangt. Wie rood en groen niet uit elkaar houdt, ziet nog steeds dat rood bovenaan zit en groen onderaan. Een fabrieksscherm moet net zo makkelijk zijn: groot, weinig items, en een symbool naast de kleur."
           ],
           "ask": [
             "r2"
@@ -1522,7 +1522,7 @@ export default {
           "why": "Het plan delen over de uren die kunnen produceren houdt het doel eerlijk: pauzes gaan eruit, en een zakkend doel zou het gat verbergen dat het bord moet laten zien.",
           "options": [
             "Het plan gedeeld door de uren waarin echt geproduceerd wordt",
-            "Het totaal van de hele dienst herhaald in het eerste uur",
+            "Het totaal van de hele dienst herhaald in het eerste uur van de dienst",
             "Het beste uur van vorige week voor de hele dienst",
             "Een doel dat zakt zodra een uur achterloopt"
           ],
@@ -1551,22 +1551,22 @@ export default {
           "why": "Grofweg 1 op de 12 mannen heeft een rood-groene kleurzienstoornis; voeg een symbool of tekst toe."
         },
         {
-          "q": "Boven de lijn hangt een lamp waarmee een operator laat zien dat hij hulp nodig heeft. Welk hulpmiddel is dat?",
+          "q": "Boven de lijn hangt een lamp waarmee een operator laat zien dat er hulp nodig is. Welk hulpmiddel is dat?",
           "options": [
             "Een prestatiebord dat het plan per dienst toont",
-            "Een andon: een signaal om hulp te roepen",
             "Een pareto: de grootste verliesoorzaken op een rij",
+            "Een andon: een signaal om hulp te roepen",
             "Een kort overleg bij de lijn als de dienst begint"
           ],
           "answer": "Een andon: een signaal om hulp te roepen",
           "why": "Een andon, vaak een lamp of geluid, roept direct hulp op als er een probleem is."
         },
         {
-          "q": "Een fabrieksmanager wil zijn nieuwe Power BI-rapport, met acht filters, voor de operators boven lijn 3 hangen. Wat is het grootste probleem?",
+          "q": "Een fabrieksmanager wil het nieuwe Power BI-rapport, met acht filters, voor de operators boven lijn 3 hangen. Wat is het grootste probleem?",
           "options": [
             "Het rapport beantwoordt een bureauvraag, niet wat de lijn dit uur moet doen",
             "Power BI kan een rapport niet op een groot scherm tonen",
-            "Operators houden niet van kleur op een scherm boven hun lijn",
+            "Operators houden niet van veel kleur op een groot scherm boven hun eigen lijn",
             "Het rapport zou een licentie voor de lijnleider nodig hebben"
           ],
           "answer": "Het rapport beantwoordt een bureauvraag, niet wat de lijn dit uur moet doen",
@@ -1760,7 +1760,7 @@ export default {
             "Mensen lezen ze, want meer alerts houden hen alert",
             "Niemand kan er zoveel per dienst lezen, dus de belangrijke verdrinkt",
             "De hoeveelheid doet minder ter zake dan de kleur van de e-mails",
-            "Het aantal is prima zolang de e-mails naar een verzendlijst gaan"
+            "Het aantal is prima zolang de e-mails maar naar een grote verzendlijst gaan"
           ],
           "answer": "Niemand kan er zoveel per dienst lezen, dus de belangrijke verdrinkt"
         },
@@ -1956,7 +1956,7 @@ export default {
             "Een directe verbinding met een PLC belast een machine die zijn eigen cyclus op tijd moet houden, en kan een ingang voor een aanvaller openen. Wie de machine en het netwerk kent, kan dat risico beoordelen."
           ],
           "simpler": [
-            "Denk aan iemand die de buschauffeur vragen stelt terwijl hij rijdt. Dat kan hem van de weg afleiden. Veiliger is het de meldkamer te vragen, die zijn meldingen al ontvangt. Lezen uit systemen die de data al verzamelen is als de meldkamer vragen."
+            "Denk aan een passagier die de buschauffeur steeds vragen stelt terwijl de bus rijdt. Dat kan de chauffeur van de weg afleiden. Veiliger is het de meldkamer te vragen, die de meldingen van de bus al ontvangt. Lezen uit systemen die de data al verzamelen is als de meldkamer vragen."
           ],
           "example": {
             "kind": "worked",
@@ -1970,12 +1970,15 @@ export default {
       "said": "Wat engineers zeggen: “De PLC weet de telling. SAP weet wat we geboekt hebben. Dat is niet hetzelfde getal.”",
       "recall": [
         {
-          "q": "De PLC telde vorige week 10.400 cycli; in ERP staan 10.000 stuks geboekt. Welk percentage van de PLC-cycli komt niet terug in ERP?",
-          "number": 3.8,
-          "tolerance": 0.1,
-          "unit": "%",
-          "hint": "Bepaal eerst het verschil tussen cycli en geboekte stuks, en vergelijk dat met de PLC-telling.",
-          "why": "400 ÷ 10.400 ≈ 3,8%: afkeur, testcycli en boekingsgaten zitten allemaal in dat verschil."
+          "q": "De PLC telde vorige week 10.400 cycli; in ERP staan 10.000 stuks geboekt. Een manager vraagt welk getal fout is. Wat zeg je?",
+          "options": [
+            "De PLC: een teller van cycli is niet te vertrouwen naast geboekte stuks",
+            "Het ERP, want de PLC zit het dichtst bij de machine en heeft dus het juiste getal",
+            "Geen van beide: ze tellen iets anders, dus spreek af welke telt voor welke KPI",
+            "Beide: twee systemen die dezelfde week meten horen gelijk te zijn"
+          ],
+          "answer": "Geen van beide: ze tellen iets anders, dus spreek af welke telt voor welke KPI",
+          "why": "De PLC telt cycli, het MES goede en foute stuks, het ERP wat er geboekt is. Elk klopt voor zijn eigen doel; de vraag is welke telt voor welke KPI."
         },
         {
           "q": "Waar worden procesmetingen met tijdstempel, zoals elke seconde een temperatuur, meestal opgeslagen?",
@@ -2391,10 +2394,10 @@ export default {
             "Toegang hoort bij eigenaarschap. Rolgebaseerde toegang (role-based access) geeft rechten per rol, niet per persoon: teamleiders zien hun lijn, controllers de kosten. Persoonsgegevens, zoals welke operator welke stop registreerde, vallen onder de AVG (GDPR); in Nederland heeft de ondernemingsraad instemmingsrecht als data gebruikt kunnen worden om personeel te volgen (WOR, artikel 27 lid 1 sub l).\n\nSpreek vooraf af waar de data wel en niet voor gebruikt worden."
           ],
           "why": [
-            "Rechten aan een persoon moet je bijwerken als hij van baan wisselt; rechten aan een rol volgen de baan vanzelf. Persoonsgegevens brengen wettelijke plichten mee, omdat ze kunnen worden gebruikt om mensen te beoordelen."
+            "Rechten aan een persoon moet je bijwerken als die van baan wisselt; rechten aan een rol volgen de baan vanzelf. Persoonsgegevens brengen wettelijke plichten mee, omdat ze kunnen worden gebruikt om mensen te beoordelen."
           ],
           "simpler": [
-            "Denk aan sleutels op kantoor. Je kunt elke persoon een sleutel geven en hem innemen als hij weggaat, of je geeft een sleutel aan de functie van receptionist en geeft hem door. Rolgebaseerde toegang is de tweede manier, dus niemand houdt een sleutel die hij niet meer nodig heeft."
+            "Denk aan sleutels op kantoor. Je kunt elke persoon een sleutel geven en die innemen als iemand weggaat, of je geeft een sleutel aan de functie van receptionist en geeft die door. Rolgebaseerde toegang is de tweede manier, dus niemand houdt een sleutel die niet meer nodig is."
           ],
           "ask": [
             "r3",
@@ -2433,7 +2436,7 @@ export default {
             "De belofte houdt, want de meeste nachten waren op tijd",
             "De belofte is gemist, dus de producent moet handelen en de gebruikers informeren",
             "De gebruikers moeten hun verwachting verlagen naar het gemiddelde",
-            "Het contract is pas gebroken als een maand achter elkaar te laat is"
+            "Het contract is pas gebroken als een hele maand achter elkaar te laat is gebleven"
           ],
           "answer": "De belofte is gemist, dus de producent moet handelen en de gebruikers informeren"
         },
@@ -2490,8 +2493,8 @@ export default {
         {
           "q": "Na een MES-update is er een stopcategorie bijgekomen, en het financiële rapport boekt die stops nu als geplande tijd. Productie en financiën wijzen naar elkaar. Wie beslist wat de categorie betekent?",
           "options": [
-            "IT, want die draait de servers",
-            "De MES-leverancier, die de categorie toevoegde",
+            "IT, want die draait de servers en de database achter het MES",
+            "De MES-leverancier, want die voegde de nieuwe categorie toe in zijn update",
             "De data-eigenaar voor stilstand, in productie, met de steward",
             "De afdeling financiën, want die ziet het geld"
           ],
@@ -2638,7 +2641,7 @@ export default {
           "id": "security",
           "title": "OT-beveiliging",
           "teach": [
-            "OT-security is niet optioneel. Netwerksegmentatie deelt het netwerk op in zones met gecontroleerde verbindingen (de aanpak van IEC 62443); laat PLC’s nooit direct met internet praten; stuur data naar buiten via een DMZ, een bufferzone tussen fabrieks- en kantoornetwerk; en houd toegang op afstand onder controle.\n\nDe Europese NIS2-richtlijn, sinds 15 augustus 2026 Nederlandse wet via de Cyberbeveiligingswet, verbreedt die plichten voor veel maakbedrijven (zie Cybersecurity, eng.cyber). Betrek OT-security vroeg: zien ze het project pas laat, dan stoppen ze het laat."
+            "OT-security is niet optioneel. Netwerksegmentatie deelt het netwerk op in zones met gecontroleerde verbindingen (de aanpak van IEC 62443); laat PLC’s nooit direct met internet praten; stuur data naar buiten via een DMZ, een bufferzone tussen fabrieks- en kantoornetwerk; en houd toegang op afstand onder controle.\n\nDe Europese NIS2-richtlijn, sinds 15 augustus 2026 Nederlandse wet via de Cyberbeveiligingswet, verbreedt die plichten voor maakbedrijven in meerdere sectoren (zie Cybersecurity, eng.cyber). Betrek OT-security vroeg: zien ze het project pas laat, dan stoppen ze het laat."
           ],
           "why": [
             "Besturingssystemen zijn gebouwd om veilig te draaien, niet om aanvallers te weren, dus je moet ze weghouden van het internet en van het kantoornetwerk. Zones met weinig gecontroleerde poorten beperken wat een inbraak kan bereiken."
@@ -2677,7 +2680,7 @@ export default {
             "Het is eenmalig zoals de sensoren, dus een jaarlijkse regel is niet nodig",
             "Ze komt jaarlijks terug, dus over meerdere jaren kan ze de hardware overtreffen",
             "Ze wordt uit het IT-budget betaald, dus valt buiten het project",
-            "Ze wordt in de loop der jaren goedkoper, dus kan ze aan het begin wegblijven"
+            "Ze wordt in de loop der jaren goedkoper, dus kan ze aan het begin nog wegblijven"
           ],
           "answer": "Ze komt jaarlijks terug, dus over meerdere jaren kan ze de hardware overtreffen"
         },
@@ -2871,7 +2874,7 @@ export default {
             "Een flexibel model met weinig voorbeelden kan elke kronkel volgen, ook de toevallige. Die kronkels komen niet terug in nieuwe data, dus de score zakt als het model de echte wereld ontmoet."
           ],
           "simpler": [
-            "Een leerling die de antwoorden van het tentamen van vorig jaar uit het hoofd leert, scoort perfect op dat tentamen en slecht op een nieuw. Hij leerde de antwoorden, niet de stof. Overfitting is hetzelfde: het model leert de trainingsdata uit het hoofd, ruis inbegrepen, in plaats van het patroon."
+            "Een leerling die de antwoorden van het tentamen van vorig jaar uit het hoofd leert, scoort perfect op dat tentamen en slecht op een nieuw. Die leerde de antwoorden, niet de stof. Overfitting is hetzelfde: het model leert de trainingsdata uit het hoofd, ruis inbegrepen, in plaats van het patroon."
           ],
           "example": {
             "kind": "worked",
@@ -2892,7 +2895,7 @@ export default {
             "De wet sorteert AI naar hoeveel schade hij mensen kan doen. Werknemers beoordelen of volgen kan hun loon en baan raken, dus daarvoor gelden strengere plichten dan voor afkeur voorspellen, wat een proces raakt."
           ],
           "simpler": [
-            "Verkeersregels zijn strenger voor een vrachtwagen dan voor een fiets, omdat een vrachtwagen meer schade kan doen. De EU AI-verordening werkt zo: AI die mensen op hun werk beoordeelt krijgt strengere regels dan AI die afkeur voorspelt. Data kunnen verschuiven, dus check de actuele tekst."
+            "Verkeersregels zijn strenger voor een vrachtwagen dan voor een fiets, omdat een vrachtwagen meer schade kan doen. De EU AI-verordening werkt zo: AI die mensen op hun werk beoordeelt krijgt strengere regels dan AI die afkeur voorspelt. De deadlines kunnen nog verschuiven, dus check de actuele tekst."
           ],
           "ask": [
             "r3"
@@ -2953,14 +2956,14 @@ export default {
             "Een persoon schrijft de regel: stop de lijn als de temperatuur boven een grens komt",
             "Een model leert uit gelabelde beelden welke stukken gekrast zijn",
             "Een regel keurt een stuk af als de diameter boven 10,05 mm komt",
-            "Een model groepeert op elkaar lijkende producten zelf, zonder labels"
+            "Een model leert uit eerdere storingen welke sensorpatronen eraan voorafgaan"
           ],
           "answers": [
             "Een model vindt uit duizenden eerdere batches welke instellingen bij afkeur horen",
             "Een model leert uit gelabelde beelden welke stukken gekrast zijn",
-            "Een model groepeert op elkaar lijkende producten zelf, zonder labels"
+            "Een model leert uit eerdere storingen welke sensorpatronen eraan voorafgaan"
           ],
-          "why": "Machine learning vindt een patroon uit voorbeelden, met of zonder labels. Een regel die een mens schreef, zoals een grens, is niet geleerd."
+          "why": "Machine learning vindt een patroon uit voorbeelden. Een regel die een mens schreef, zoals een grens, is niet geleerd."
         }
       ],
       "practice": [
@@ -3071,7 +3074,7 @@ export default {
             "Storingen zijn zeldzaam, maar normaal draaien is er in overvloed, dus een model kan leren hoe normaal eruitziet. Alles ver van dat patroon wordt gemarkeerd, maar “ver van normaal” omvat onschuldige veranderingen en fouten."
           ],
           "simpler": [
-            "Een nachtwaker die weet hoe het gebouw elke nacht klinkt, hoort een vreemd geluid zonder ooit een inbreker te hebben gehoord. Hij weet niet of het een inbreker of een kat is. Hij weet alleen dat het anders is, dus iemand moet gaan kijken."
+            "Een nachtwaker die weet hoe het gebouw elke nacht klinkt, hoort een vreemd geluid zonder ooit een inbreker te hebben gehoord. Of het een inbreker of een kat is, kan de nachtwaker niet zeggen. Het geluid is alleen anders, dus iemand moet gaan kijken."
           ],
           "ask": [
             "r1"
@@ -3146,7 +3149,7 @@ export default {
           "options": [
             "Het heeft een grote set oude storingen nodig om van te kunnen leren",
             "Het leert hoe normaal eruitziet, niet storingen",
-            "Het geeft de oorzaak van de storing erbij, zodat de monteur weet wat hij moet doen",
+            "Het geeft de oorzaak van de storing erbij, zodat de monteur weet wat er moet gebeuren",
             "Het werkt pas als de machine een digitale tweeling heeft"
           ],
           "answer": "Het leert hoe normaal eruitziet, niet storingen",
@@ -3344,7 +3347,7 @@ export default {
             "Het model kopieert de labels die het te zien krijgt, inclusief de onenigheid van de inspecteurs. Het herkent alleen wat de trainingsbeelden bevatten, dus zeldzame fouten en nieuwe materialen vallen buiten wat het leerde."
           ],
           "simpler": [
-            "Een nieuwe collega leert van de voorbeelden die je hem laat zien. Wijzen twee ervaren collega’s hetzelfde stuk aan en zeggen ze iets anders, dan leert hij de verwarring. Ziet hij een bepaalde fout nooit, dan herkent hij hem niet als hij komt."
+            "Een nieuwe collega leert van de voorbeelden die je laat zien. Wijzen twee ervaren collega’s hetzelfde stuk aan en zeggen ze iets anders, dan leert de nieuwe collega de verwarring. Wordt een bepaalde fout nooit getoond, dan herkent die collega de fout niet als hij komt."
           ],
           "ask": [
             "r5"
@@ -3658,7 +3661,7 @@ export default {
           "why": "Validatie tegen de huidige werkelijkheid, binnen een paar procent, is de basis om wat-als-scenario’s te vertrouwen."
         },
         {
-          "q": "Een lijnbouwer zegt dat hij virtuele inbedrijfstelling gebruikt voor de nieuwe lijn. Wat doet zijn team dan voordat de machines er staan?",
+          "q": "Een lijnbouwer past virtuele inbedrijfstelling toe voor de nieuwe lijn. Wat doet het team dan voordat de machines er staan?",
           "options": [
             "De oplevering aan de klant op afstand laten aftekenen, via video",
             "Het energieverbruik van de nieuwe lijn simuleren",
@@ -3675,7 +3678,7 @@ export default {
             "Eén run met toevallige storingen geeft één mogelijke uitkomst",
             "Eén run is genoeg als de animatie er gladjes uitziet",
             "Veel replicaties, vaak tien tot dertig of meer, tonen de spreiding",
-            "Een bestuur dat één getal hoort, ziet het als een ruwe schatting",
+            "Een directie die één getal hoort, ziet het als een ruwe schatting",
             "Een bandbreedte is eerlijker dan één getal"
           ],
           "answers": [
@@ -3683,7 +3686,7 @@ export default {
             "Veel replicaties, vaak tien tot dertig of meer, tonen de spreiding",
             "Een bandbreedte is eerlijker dan één getal"
           ],
-          "why": "Elke run is één mogelijke uitkomst, dus je hebt veel replicaties nodig en meld je het bereik. Een bestuur dat één getal hoort ziet het als een belofte, niet als een schatting."
+          "why": "Elke run is één mogelijke uitkomst, dus je hebt veel replicaties nodig en meld je het bereik. Een directie die één getal hoort ziet het als een belofte, niet als een schatting."
         },
         {
           "q": "Een klant wil een 3D-model van de hele fabriek, live bijgewerkt, maar niemand kan een beslissing noemen die het zou veranderen. Wat zeg je?",

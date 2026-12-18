@@ -95,7 +95,7 @@ export default {
             "A number can be tracked and improved; a feeling cannot. Turning each dimension into a pass rate also shows which dimension is the actual problem, so effort goes to the right place."
           ],
           "simpler": [
-            "A doctor does not say that you feel unwell. He measures your temperature and blood pressure, so you can see what is wrong and whether it improves. A pass rate does that for data: a figure per dimension, such as the share of stops that have a reason."
+            "A doctor does not just say that you feel unwell: she measures your temperature and blood pressure, so you can see what is wrong and whether it improves. A pass rate does that for data: a figure per dimension, such as the share of stops that have a reason."
           ],
           "example": {
             "kind": "worked",
@@ -113,9 +113,9 @@ export default {
           "why": "Completeness is the share of records that pass: 2,088 of 2,400 have a reason, about 87%. The 13% is the gap, not the completeness.",
           "options": [
             "About 13%: the share of stops without a reason",
-            "About 87%: the share of stops with a reason",
+            "Unknown until the accuracy has been checked first",
             "312: the number of stops without a reason",
-            "Unknown until the accuracy has been checked first"
+            "About 87%: the share of stops with a reason"
           ],
           "answer": "About 87%: the share of stops with a reason"
         },
@@ -144,8 +144,8 @@ export default {
         {
           "q": "The MES shows 9,800 good parts for an order, ERP shows 9,500. Which dimension is at stake first?",
           "options": [
-            "Uniqueness",
             "Consistency",
+            "Uniqueness",
             "Completeness",
             "Timeliness"
           ],
@@ -158,23 +158,23 @@ export default {
           "options": [
             "The log can be good enough for the monthly chart and too poor for the live screen",
             "Data quality is the same whatever the data are used for",
-            "Timeliness matters more for the live screen than for the monthly chart",
+            "The six dimensions give you words to name what falls short",
             "A good score on one dimension proves the data fit any use",
             "Quality is judged against the job the data must do"
           ],
           "answers": [
             "The log can be good enough for the monthly chart and too poor for the live screen",
-            "Timeliness matters more for the live screen than for the monthly chart",
+            "The six dimensions give you words to name what falls short",
             "Quality is judged against the job the data must do"
           ],
-          "why": "Quality means fit for the use, so one log can pass for a monthly chart and fail for a live screen, where age matters most. One good dimension says nothing about the others."
+          "why": "Quality means fit for the use, so one log can pass for a monthly chart and fail for a live screen. The six dimensions name what exactly falls short, and one good dimension says nothing about the others."
         },
         {
           "q": "A colleague says “the stop data are bad”. What is the most useful next step?",
           "options": [
             "Replace the stop data by a fresh export and carry on",
-            "Measure the share of records that pass a rule, per dimension",
             "Delete the records that look odd and carry on as before",
+            "Measure the share of records that pass a rule, per dimension",
             "Wait until accuracy has been checked for the stops one by one"
           ],
           "answer": "Measure the share of records that pass a rule, per dimension",
@@ -631,7 +631,7 @@ export default {
             "Recording downtime and its reasons",
             "Tracking material and work in progress"
           ],
-          "why": "The MES sits between plan and machine: orders, material, quality, downtime. Buying and stock belong to the ERP, and the control logic runs in the PLC."
+          "why": "The MES sits between plan and machine: orders, material, quality, downtime. Choosing which customer orders to accept and at what price belongs to the ERP, and the control logic runs in the PLC."
         },
         {
           "q": "A planner finds one wrong cycle time in the master data of a product. Why can that single value be so costly for the plant?",
@@ -714,7 +714,7 @@ export default {
           "options": [
             "Excel cannot handle the data volumes that an MES produces",
             "The analysts are not allowed to change data from the MES",
-            "The monthly report then reaches managers two days late",
+            "The monthly report then reaches the managers two days later than before",
             "The same errors return because nothing changes at the source"
           ],
           "answer": "The same errors return because nothing changes at the source",
@@ -818,17 +818,17 @@ export default {
           "why": "The shares multiply: 0.96 × 0.94 × 0.90 is about 0.81, below even the 90% of the weakest check. Independent checks do not back each other up.",
           "options": [
             "About the average of the three pass rates",
-            "Fewer than the weakest single check lets through",
+            "More than a single check, because the checks support one another",
             "The same share as the weakest single check",
-            "More than a single check, because the checks support one another"
+            "Fewer than the weakest single check lets through"
           ],
           "answer": "Fewer than the weakest single check lets through"
         },
         {
           "q": "A manager doubts whether he can trust a Power BI report. What does the data quality scorecard show him?",
           "options": [
-            "The number of support tickets raised about the MES this month",
             "Pass rates of the quality rules, next to the report",
+            "The number of support tickets raised about the MES this month",
             "A list of the Power BI reports and who has opened them",
             "How often the report was refreshed in the past month"
           ],
@@ -861,8 +861,8 @@ export default {
           "q": "A supplier of master data says its records follow ISO 8000. What does that mostly give the plant?",
           "options": [
             "A promise that the records in the plant contain no errors",
-            "A shared way to describe and swap records like materials",
             "A legal duty to certify the plant data once a year",
+            "A shared way to describe and swap records like materials",
             "Automatic cleaning of the data inside the reporting tool"
           ],
           "answer": "A shared way to describe and swap records like materials",
@@ -979,7 +979,7 @@ export default {
             "A bare number has nothing to be compared with. The target says where you want to be and the trend says where you are heading, so together they turn a number into a message."
           ],
           "simpler": [
-            "Imagine a friend telling you how many kilos he weighs. You cannot tell whether that is good news. Add his goal and the last few weeks, and you know whether he is on track. A KPI works the same way."
+            "Imagine you read your weight on the scales. You cannot tell whether that is good news. Add your goal and the last few weeks, and you know whether you are on track. A KPI works the same way."
           ],
           "ask": [
             "r0"
@@ -1078,9 +1078,9 @@ export default {
           "q": "According to Few, what is a dashboard mainly for?",
           "options": [
             "Exploring data in depth to find new causes of losses",
-            "Monitoring the key numbers at a glance",
+            "Replacing the daily meeting on the shop floor",
             "Storing the plant’s KPIs so they can be found again later",
-            "Replacing the daily meeting on the shop floor"
+            "Monitoring the key numbers at a glance"
           ],
           "answer": "Monitoring the key numbers at a glance",
           "why": "Few separates monitoring, which is what a dashboard is for, from analysis, which belongs in reports."
@@ -1175,9 +1175,9 @@ export default {
           "q": "Line A ran 10 planned hours at 90% OEE, line B 90 planned hours at 60% OEE. A Power BI card averages the two percentages and shows 75%. What is wrong?",
           "options": [
             "Nothing: the average of the two lines is 75%",
-            "Line B ran far longer, so it should weigh more",
+            "Line A has the highest OEE, so it should weigh more",
             "OEE per line cannot be combined into one number for the plant",
-            "Line A has the highest OEE, so it should weigh more"
+            "Line B ran far longer, so it should weigh more"
           ],
           "answer": "Line B ran far longer, so it should weigh more",
           "why": "Weighted by planned time the plant OEE is (9 + 54) ÷ 100 = 63%, not 75%."
@@ -1277,10 +1277,10 @@ export default {
           "q": "Line 1 ran 20 planned hours at 60% OEE and line 2 ran 80 planned hours at 90% OEE. How should Power BI build the plant OEE from them?",
           "why": "A ratio is built from sums: the hours of productive time of both lines over the hours planned. The plain average, 75%, gives the small line the same weight as the large one.",
           "options": [
-            "Take the plain average of the two OEE percentages",
             "Divide the total productive time by the total planned time",
+            "Take the plain average of the two OEE percentages",
             "Take the OEE of the line with the most planned hours",
-            "Add the two percentages and divide by the number of lines"
+            "Add the two percentages and divide the sum by the number of lines"
           ],
           "answer": "Divide the total productive time by the total planned time"
         },
@@ -1296,7 +1296,7 @@ export default {
           "why": "A measure is calculated for whatever you filter on; a calculated column is fixed per row when the data load."
         },
         {
-          "q": "A Pro workspace refreshes at 06:00. At 15:00 the production manager calls the report “live”. What do you tell him?",
+          "q": "A Pro workspace refreshes at 06:00. At 15:00 the production manager calls the report “live”. What do you say to the manager?",
           "options": [
             "It is live, because Power BI streams the data",
             "It shows yesterday, because Pro refreshes once a day",
@@ -1486,7 +1486,7 @@ export default {
             "People take in a screen at a glance only when it shows few things, large and in a fixed place. Colour alone fails for people who cannot tell red from green, so a symbol or text must repeat the message."
           ],
           "simpler": [
-            "A traffic light works because it is big, simple and in the same place. For people who cannot see colours, the red light is also on top and the green below. A plant screen should be as easy: big, few items, and a symbol next to the colour."
+            "A traffic light works because it is big, simple and in the same place. Someone who cannot tell red from green can still see that red is on top and green below. A plant screen should be as easy: big, few items, and a symbol next to the colour."
           ],
           "ask": [
             "r2"
@@ -1524,7 +1524,7 @@ export default {
             "The plan spread over the productive hours, breaks left out",
             "The whole shift total repeated in the first hour",
             "The best hour of last week used for the whole shift",
-            "A target that is lowered once an hour falls behind"
+            "A target that is lowered as soon as an hour falls behind plan"
           ],
           "answer": "The plan spread over the productive hours, breaks left out"
         },
@@ -1551,22 +1551,22 @@ export default {
           "why": "Roughly 1 in 12 men has a red-green colour vision deficiency; add a symbol or text."
         },
         {
-          "q": "Above the line hangs a lamp with which an operator shows he needs help. Which tool is that?",
+          "q": "Above the line hangs a lamp with which an operator shows that help is needed. Which tool is that?",
           "options": [
             "A performance board that shows the plan per shift",
-            "An andon: a signal to call for help",
             "A Pareto: the biggest causes of loss in a row",
+            "An andon: a signal to call for help",
             "A short meeting at the line when the shift starts"
           ],
           "answer": "An andon: a signal to call for help",
           "why": "An andon, often a light or a sound, calls for help at once when there is a problem."
         },
         {
-          "q": "A plant manager wants to hang his new Power BI report, with eight filters, above line 3 for the operators. What is the main problem?",
+          "q": "A plant manager wants to hang the new Power BI report, with eight filters, above line 3 for the operators. What is the main problem?",
           "options": [
             "The report answers a desk question, not what the line must do this hour",
             "Power BI cannot show a report on a large screen",
-            "Operators dislike colour on a screen above their line",
+            "Operators dislike colour on a big screen that hangs above their own line",
             "The report would need a licence for the line leader"
           ],
           "answer": "The report answers a desk question, not what the line must do this hour",
@@ -1760,7 +1760,7 @@ export default {
             "People read them, because more alerts keep them attentive",
             "Nobody can read that many per shift, so the important one drowns",
             "The volume matters less than the colour of the e-mails",
-            "The count is fine as long as the e-mails go to a mailing list"
+            "The count is fine, as long as the e-mails go to one big mailing list"
           ],
           "answer": "Nobody can read that many per shift, so the important one drowns"
         },
@@ -1956,7 +1956,7 @@ export default {
             "A direct connection to a PLC adds load to a machine that must keep its own cycle on time, and can open a way in for an attacker. Only people who know the machine and network can judge that."
           ],
           "simpler": [
-            "Think of someone who asks the driver of a bus questions while he is driving. It might distract him from the road. It is safer to ask the dispatch office, which already receives his reports. Reading from systems that already collect the data is like asking the dispatcher."
+            "Think of a passenger who keeps asking the bus driver questions while the bus is moving. That can distract the driver from the road. It is safer to ask the dispatch office, which already receives the bus’s reports. Reading from systems that already collect the data is like asking the dispatcher."
           ],
           "example": {
             "kind": "worked",
@@ -1970,12 +1970,15 @@ export default {
       "said": "What engineers say: “The PLC knows the count. SAP knows what we booked. Those aren’t the same number.”",
       "recall": [
         {
-          "q": "The PLC counted 10,400 cycles last week; ERP shows 10,000 parts booked. What percentage of PLC cycles does not show up in ERP?",
-          "number": 3.8,
-          "tolerance": 0.1,
-          "unit": "%",
-          "hint": "Find the gap between cycles and booked parts first, then compare it with the PLC count.",
-          "why": "400 ÷ 10,400 ≈ 3.8%: scrap, test cycles and booking gaps all live in that difference."
+          "q": "The PLC counted 10,400 cycles last week; ERP shows 10,000 parts booked. A manager asks which number is wrong. What do you say?",
+          "options": [
+            "The PLC: a machine counter cannot be trusted next to an ERP booking",
+            "The ERP, because the PLC sits closest to the machine, so its count is right",
+            "Neither: they count different things, so agree which counts for which KPI",
+            "Both: two systems that measure the same week should agree"
+          ],
+          "answer": "Neither: they count different things, so agree which counts for which KPI",
+          "why": "The PLC counts cycles, the MES good and bad parts, the ERP what was booked. Each is right for its own purpose, so the question is which one counts for which KPI."
         },
         {
           "q": "Where are time-stamped process values, such as temperatures every second, usually stored?",
@@ -2432,7 +2435,7 @@ export default {
           "options": [
             "The promise holds, because most nights were on time",
             "The promise was missed, so the producer must act and tell the users",
-            "The users must lower their expectations to the average",
+            "The users must lower their expectations to match the average of the nights",
             "The contract is broken once a month in a row is late"
           ],
           "answer": "The promise was missed, so the producer must act and tell the users"
@@ -2453,7 +2456,7 @@ export default {
           "options": [
             "The price users pay the IT department per report",
             "Fields, meaning, freshness and how changes are announced",
-            "The Power BI licences and access rights of the users",
+            "The Power BI licences and the access rights of the users concerned",
             "The servers on which the data are stored"
           ],
           "answer": "Fields, meaning, freshness and how changes are announced",
@@ -2490,8 +2493,8 @@ export default {
         {
           "q": "After an MES update a stop category was added, and the finance report now books those stops as planned time. Production and finance blame each other. Who should decide what the category means?",
           "options": [
-            "IT, because it runs the servers",
-            "The MES supplier, who added the category",
+            "IT, because it runs the servers and the database behind the MES",
+            "The MES supplier, because it added the new category in its update",
             "The data owner for downtime, in production, with the steward",
             "The finance department, because it sees the money"
           ],
@@ -2638,7 +2641,7 @@ export default {
           "id": "security",
           "title": "OT security",
           "teach": [
-            "OT security is not optional. Network segmentation splits the network into zones with controlled connections (the IEC 62443 approach); keep PLCs off the internet; send data out through a DMZ, a buffer zone between plant and office networks; and control remote access.\n\nThe EU NIS2 directive, Dutch law since 15 August 2026 through the Cybersecurity Act, widens these duties for many manufacturers (see Cybersecurity, eng.cyber). Involve OT security early: if they see the project late, they stop it late."
+            "OT security is not optional. Network segmentation splits the network into zones with controlled connections (the IEC 62443 approach); keep PLCs off the internet; send data out through a DMZ, a buffer zone between plant and office networks; and control remote access.\n\nThe EU NIS2 directive, Dutch law since 15 August 2026 through the Cybersecurity Act, widens these duties for manufacturers in several sectors (see Cybersecurity, eng.cyber). Involve OT security early: if they see the project late, they stop it late."
           ],
           "why": [
             "Control systems were built to run safely, not to defend against attackers, so they must be kept away from the internet and from the office network. Zones with few controlled gates limit what a break-in can reach."
@@ -2871,7 +2874,7 @@ export default {
             "A flexible model with few examples can fit every wiggle, including random ones. Those wiggles do not come back in new data, so the score falls when the model meets the real world."
           ],
           "simpler": [
-            "A pupil who memorises last year’s exam answers scores perfectly on that exam and badly on a new one. He learned the answers, not the subject. Overfitting is the same: the model memorises the training data, noise included, instead of the pattern."
+            "A pupil who memorises last year’s exam answers scores perfectly on that exam and badly on a new one. The pupil learned the answers, not the subject. Overfitting is the same: the model memorises the training data, noise included, instead of the pattern."
           ],
           "example": {
             "kind": "worked",
@@ -2892,7 +2895,7 @@ export default {
             "The law sorts AI by how much harm it can do to people. Judging or monitoring workers can affect their pay and jobs, so it gets stricter duties than predicting scrap, which affects a process."
           ],
           "simpler": [
-            "Traffic rules are stricter for a lorry than for a bicycle, because a lorry can do more harm. The EU AI Act works the same way: AI that judges people at work gets stricter rules than AI that predicts scrap. Dates may move, so check the current text."
+            "Traffic rules are stricter for a lorry than for a bicycle, because a lorry can do more harm. The EU AI Act works the same way: AI that judges people at work gets stricter rules than AI that predicts scrap. The deadlines may still move, so check the current text."
           ],
           "ask": [
             "r3"
@@ -2953,14 +2956,14 @@ export default {
             "A person writes the rule: stop the line when the temperature is over a limit",
             "A model learns from labelled images which parts are scratched",
             "A rule rejects a part when its diameter is over 10.05 mm",
-            "A model groups similar products by itself, without labels"
+            "A model learns from past failures which sensor patterns come before them"
           ],
           "answers": [
             "A model finds which settings go with scrap from thousands of past batches",
             "A model learns from labelled images which parts are scratched",
-            "A model groups similar products by itself, without labels"
+            "A model learns from past failures which sensor patterns come before them"
           ],
-          "why": "Machine learning finds a pattern from examples, with or without labels. A rule that a person wrote, such as a limit, is not learned."
+          "why": "Machine learning finds a pattern from examples. A rule that a person wrote, such as a limit, is not learned."
         }
       ],
       "practice": [
@@ -3071,7 +3074,7 @@ export default {
             "Failures are rare, but normal running is plentiful, so a model can learn what normal looks like. Anything far from that pattern is flagged, but “far from normal” covers harmless changes as well as faults."
           ],
           "simpler": [
-            "A night watchman who knows how the building sounds every night notices a strange noise without ever having heard a burglar. He cannot tell whether it is a burglar or a cat. He only knows it is different, so someone must go and look."
+            "A night watchman who knows how the building sounds every night notices a strange noise without ever having heard a burglar. What it is, a burglar or a cat, the watchman cannot tell. The noise is only different, so someone must go and look."
           ],
           "ask": [
             "r1"
@@ -3344,7 +3347,7 @@ export default {
             "The model copies the labels it is shown, including the inspectors’ disagreements. It can only recognise what the training images contained, so rare defects and new materials fall outside what it learned."
           ],
           "simpler": [
-            "A new trainee learns from the examples you show him. If two experienced colleagues point at the same part and say different things, he learns the confusion. If he never sees a certain defect, he will not know it when it appears."
+            "A new trainee learns from the examples you show. If two experienced colleagues point at the same part and say different things, the trainee learns the confusion. If a certain defect is never shown, the trainee will not know it when it appears."
           ],
           "ask": [
             "r5"
@@ -3590,7 +3593,7 @@ export default {
           "id": "reps",
           "title": "Replications and ranges",
           "teach": [
-            "A simulation with random breakdowns gives a different answer every run. One replication is one such run; run many, often 10 to 30 or more, because one run proves nothing, and report the spread.\n\n“Between 940 and 1,080 parts per shift” is more honest than “1,010”. A board that hears one number will treat it as a promise."
+            "A simulation with random breakdowns gives a different answer every run. One replication is one such run; run many, often 10 to 30 or more, because one run proves nothing, and report the spread.\n\n“Between 940 and 1,080 parts per shift” is more honest than “1,010”. A management team that hears one number will treat it as a promise."
           ],
           "why": [
             "Random breakdowns make each run different, as with throwing dice. One throw says little about the odds; many throws show the range. A single number from one run hides that spread."
@@ -3658,7 +3661,7 @@ export default {
           "why": "Validation against current reality, within a few percent, is the basis for trusting what-if scenarios."
         },
         {
-          "q": "A line builder says he uses virtual commissioning for the new line. What does his team do before the machines are there?",
+          "q": "A line builder uses virtual commissioning for the new line. What does the team do before the machines are there?",
           "options": [
             "Have the customer sign off the handover of the new line remotely, by video",
             "Simulate the energy use of the new line",
@@ -3675,7 +3678,7 @@ export default {
             "One run with random breakdowns gives one possible outcome",
             "One run is enough when the animation looks smooth",
             "Many replications, often ten to thirty or more, show the spread",
-            "A board that hears one number treats it as a rough estimate",
+            "A management team that hears one number treats it as a rough estimate",
             "A range is more honest than a single number"
           ],
           "answers": [
@@ -3683,7 +3686,7 @@ export default {
             "Many replications, often ten to thirty or more, show the spread",
             "A range is more honest than a single number"
           ],
-          "why": "Each run is one possible outcome, so many replications are needed and the range is what you report. A board that hears one number treats it as a promise, not as an estimate."
+          "why": "Each run is one possible outcome, so many replications are needed and the range is what you report. A management team that hears one number treats it as a promise, not as an estimate."
         },
         {
           "q": "A client wants a 3D model of the whole plant, updated live, but nobody can name a decision it would change. What do you say?",
