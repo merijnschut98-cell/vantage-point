@@ -37,7 +37,7 @@ export default {
       level: 1,
       source: { lesson: 'pm.devops.pipeline', quote: 'A pipeline works like standard work for software: every change follows the same route, so the outcome is predictable.' },
       kind: 'best',
-      q: 'A city council puts a new version of its permits portal live every two weeks. An administrator follows twelve steps from a Word document. Last month he skipped step 7, so the portal ran for a day with old data. Which proposal to the IT manager is best?',
+      q: 'A city council puts a new version of its permits portal live every two weeks. An administrator follows twelve steps from a Word document. Last month they skipped step 7, so the portal ran for a day with old data. Which proposal to the IT manager is best?',
       options: [
         'Turn the document into a script that always runs the steps in the same order, and let the pipeline start it',
         'Have a second administrator tick off the steps on the document while the first carries them out, so a skipped step stands out',
@@ -107,7 +107,7 @@ export default {
       level: 3,
       source: { lesson: 'pm.devops.trunk', quote: 'Many teams therefore keep pull requests small and review within a few hours.' },
       kind: 'mc',
-      q: 'A developer opens a pull request of 40 lines. He waits two days for a review and meanwhile keeps building on the same branch; the pull request grows to 900 lines and is still waiting. Which agreement breaks this pattern best?',
+      q: 'A developer opens a pull request of 40 lines. They wait two days for a review and meanwhile keeps building on the same branch; the pull request grows to 900 lines and is still waiting. Which agreement breaks this pattern best?',
       options: [
         'Open each piece once it works, even when small, and let same-day reviews come before new work',
         'Add a second reviewer, so the reviews become more thorough and the wait is worth it',

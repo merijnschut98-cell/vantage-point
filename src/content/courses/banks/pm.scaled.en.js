@@ -96,7 +96,7 @@ export default {
       level: 4,
       source: { lesson: 'pm.scaled.configs', quote: 'The best question: which teams must deliver together to give a user something working?' },
       kind: 'best',
-      q: 'Maasveld’s IT director wants to divide the trains by department (infrastructure, applications and data) and put a portfolio layer on top “just to be safe”. The current customer requests, such as the capacity check, touch the three departments. What is the best first question to ask him?',
+      q: 'Maasveld’s IT director wants to divide the trains by department (infrastructure, applications and data) and put a portfolio layer on top “just to be safe”. The current customer requests, such as the capacity check, touch the three departments. What is the best first question to ask them?',
       options: ['Which money and strategy problem does the train not solve now, so a portfolio layer is needed?', 'How many people are in a department, so that the trains land between 50 and 125?', 'Who becomes the Solution Train Engineer who aligns the three trains?', 'Which teams have to deliver together to give the applicant something that works?'],
       answer: 'Which teams have to deliver together to give the applicant something that works?',
       close: 'Which money and strategy problem does the train not solve now, so a portfolio layer is needed?',

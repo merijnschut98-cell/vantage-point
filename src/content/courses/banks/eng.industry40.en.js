@@ -299,7 +299,7 @@ export default {
         "quote": "Data from servers inside the plant pass through an on-premises data gateway."
       },
       "kind": "mc",
-      "q": "An analyst publishes a report to the Power BI service. It works on his laptop, but the scheduled refresh fails every morning, because the data sit on a SQL server inside the plant. What is missing?",
+      "q": "An analyst publishes a report to the Power BI service. It works on their laptop, but the scheduled refresh fails every morning, because the data sit on a SQL server inside the plant. What is missing?",
       "options": [
         "An on-premises data gateway between the service and the plant server",
         "A Premium licence, because a Pro workspace cannot refresh data from a SQL server",
@@ -318,7 +318,7 @@ export default {
         "quote": "IT fundamentals (eng.itbasics) explains the star schema and why careless joins double-count."
       },
       "kind": "mc",
-      "q": "An analyst joins the stop table to the order table in the model, and the join gives each stop one row per order line. The downtime hours in the report are now 1.8 times the MES total. Where should he look first?",
+      "q": "An analyst joins the stop table to the order table in the model, and the join gives each stop one row per order line. The downtime hours in the report are now 1.8 times the MES total. Where should they look first?",
       "options": [
         "At the refresh schedule: the report shows a mix of old and new data",
         "At the report page: the chart type decides how hours are added up",
@@ -377,12 +377,12 @@ export default {
         "quote": "Many sites review all alerts monthly and remove those nobody acted on."
       },
       "kind": "best",
-      "q": "A plant lets any engineer create alerts in its data platform. After a year there are 400 rules, and the maintenance lead says he acts on about one alert in twenty. Management wants a central team to approve every new alert, but engineers say useful alerts would then never get made. What is the best way forward?",
+      "q": "A plant lets any engineer create alerts in its data platform. After a year there are 400 rules, and the maintenance lead says they act on about one alert in twenty. Management wants a central team to approve every new alert, but engineers say useful alerts would then never get made. What is the best way forward?",
       "options": [
         "Move creation to the central team, so that the rules stay consistent and the number of alerts stays low",
         "Keep creation open, but require an owner and an action for each alert, and drop unused ones monthly",
         "Keep the rules as they are and mute the ones that fire more than ten times a week, to cut the noise",
-        "Send the alerts to a shared mailbox that the maintenance lead reads daily, before his first meeting"
+        "Send the alerts to a shared mailbox that the maintenance lead reads daily, before their first meeting"
       ],
       "answer": "Keep creation open, but require an owner and an action for each alert, and drop unused ones monthly",
       "close": "Move creation to the central team, so that the rules stay consistent and the number of alerts stays low",
@@ -789,11 +789,11 @@ export default {
       "options": [
         "Label 2,000 more images in the same way, so that the disagreement between the inspectors averages out",
         "Train on the images where both inspectors agree and leave out the images that they dispute",
-        "Let a third inspector settle the disagreements on the 500 images and train the model on his verdicts",
+        "Let a third inspector settle the disagreements on the 500 images and train the model on their verdicts",
         "Let the inspectors first agree what counts as a defect near the edge, then relabel the disputed ones"
       ],
       "answer": "Let the inspectors first agree what counts as a defect near the edge, then relabel the disputed ones",
-      "close": "Let a third inspector settle the disagreements on the 500 images and train the model on his verdicts",
+      "close": "Let a third inspector settle the disagreements on the 500 images and train the model on their verdicts",
       "why": "The model learns the inspectors’ disagreement, so the first problem is the unwritten line between good and defect. Agreeing on that line with example images, and relabelling the disputed images, gives consistent labels. A third inspector settles single cases without fixing the criterion, leaving out disputed images removes exactly the borderline cases the system will meet, and more images labelled the same way add more disagreement."
     },
     {
