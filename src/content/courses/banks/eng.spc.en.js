@@ -407,8 +407,8 @@ export default {
       source: { lesson: "eng.spc.patterns", quote: "something changed at one moment, such as a tool, a material lot, an operator or a setting" },
       kind: "all",
       q: "On a chart the averages make a sudden, lasting step up. Which of these could produce exactly that pattern? Select all that apply.",
-      options: ["A new coil of material with a harder skin starts at the beginning of the shift","The measuring fixture was exchanged for another one with an offset of 0.01 mm, for the readings on the chart","The fixture warming up from the start of the shift, so that the averages slowly creep up","The cutting fluid thinning as water evaporates, so that the averages slowly creep up","Burrs building up on the clamp during the shift, so that the averages gradually creep up"],
-      answers: ["A new coil of material with a harder skin starts at the beginning of the shift","The measuring fixture was exchanged for another one with an offset of 0.01 mm, for the readings on the chart"],
+      options: ["A new coil of material with a harder skin starts at the beginning of the shift","The measuring fixture was exchanged for one with an offset of 0.01 mm, which moves the averages","The fixture warming up slowly from the start of the shift, which moves the averages","The cutting fluid slowly thinning as water evaporates, which moves the averages","Burrs slowly building up on the clamp during the shift, which moves the averages"],
+      answers: ["A new coil of material with a harder skin starts at the beginning of the shift","The measuring fixture was exchanged for one with an offset of 0.01 mm, which moves the averages"],
       why: "A sudden, lasting step means something changed at one moment: a new material lot, or a different gauge or fixture. The measurement system counts as a possible cause too. Warming up, thinning fluid and build-up change the process gradually and show as a trend, not a step.",
     },
     {

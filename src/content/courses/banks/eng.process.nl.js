@@ -143,7 +143,7 @@ export default {
       level: 1,
       source: {"lesson":"eng.process.variables","quote":"Recepten en balansen rekenen in kilo’s, dus vraag wat een meter echt toont: volume of massa."},
       q: "Een tankwagen lost glucosestroop. De volumemeter van de fabriek toont 17 m³, terwijl op de vrachtbrief 24 ton staat. De inkoper zegt dat de leverancier te weinig heeft geleverd. Wat is de beste eerste stap?",
-      options: ["De meter vertrouwen, want een meting op locatie is betrouwbaarder dan een vrachtbrief die iemand anders heeft geschreven","De 17 m³ met de dichtheid omrekenen naar kilo’s voordat je vergelijkt: de meter telt volume, de brief massa","De vrachtbrief vertrouwen, want 17 is veel minder dan 24 en de volumemeter zal wel zijn afgedreven","De meter meteen laten kalibreren, want een gekalibreerde meter kan uitmaken welk getal klopt"],
+      options: ["De meter vertrouwen, want een meting op locatie is betrouwbaarder dan een vrachtbrief die iemand anders heeft geschreven","De 17 m³ met de dichtheid omrekenen naar kilo’s voordat je vergelijkt: de meter telt volume, de brief massa","De vrachtbrief vertrouwen, want 17 is veel minder dan 24 en de volumemeter zal wel zijn afgedreven","De meter meteen laten kalibreren, want zo’n groot verschil betekent dat de meter fout is"],
       answer: "De 17 m³ met de dichtheid omrekenen naar kilo’s voordat je vergelijkt: de meter telt volume, de brief massa",
       why: "De meter telt kubieke meters en de vrachtbrief telt tonnen, dus de twee getallen zijn nog niet te vergelijken. Glucosestroop is veel dichter dan water: bij zo’n 1.400 kg per m³ is 17 m³ ongeveer 24 ton. Reken dus eerst om met de dichtheid. Pas als de cijfers dan nog verschillen, heeft kalibreren of de leverancier aanspreken zin.",
     },

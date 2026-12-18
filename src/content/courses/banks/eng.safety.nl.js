@@ -112,7 +112,7 @@ export default {
       source: { lesson: "eng.safety.change", quote: "Wat vaak misgaat: het MOC-formulier wordt ná de wijziging ingevuld, toetsvragen worden uit gewoonte met “nee” beantwoord, en kleine wijzigingen stapelen zich op." },
       kind: "all",
       q: "Welke van deze zijn typische fouten in een routine voor wijzigingsbeheer? Kies alles wat past.",
-      options: ["Een screening van één pagina, ingevuld bij de wijzigingen", "Het MOC-formulier dat ná de wijziging wordt ingevuld", "Een veiligheidskundige die wordt uitgenodigd voor de workshop waarin de nieuwe indeling wordt ontworpen", "Toetsvragen die uit gewoonte met ‘nee’ worden beantwoord", "Kleine wijzigingen die zich opstapelen zonder gescreend te zijn"],
+      options: ["Een screening van één pagina, ingevuld zodra een wijziging wordt gepland", "Het MOC-formulier dat ná de wijziging wordt ingevuld", "Een veiligheidskundige die wordt uitgenodigd voor de workshop waarin de nieuwe indeling wordt ontworpen", "Toetsvragen die uit gewoonte met ‘nee’ worden beantwoord", "Kleine wijzigingen die zich opstapelen zonder gescreend te zijn"],
       answers: ["Het MOC-formulier dat ná de wijziging wordt ingevuld", "Toetsvragen die uit gewoonte met ‘nee’ worden beantwoord", "Kleine wijzigingen die zich opstapelen zonder gescreend te zijn"],
       why: "Typische fouten zijn het MOC-formulier dat ná de wijziging wordt ingevuld, toetsvragen die uit gewoonte met ‘nee’ worden beantwoord, en kleine wijzigingen die zich opstapelen. Een screening van één pagina bij elke wijziging doen veel locaties, en de veiligheidskundige uitnodigen voor de indelingsworkshop is de praktijk die zulke fouten voorkomt.",
     },

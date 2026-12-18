@@ -112,7 +112,7 @@ export default {
       source: { lesson: "eng.safety.change", quote: "Typical failures: the MOC form filled in after the change, screening questions answered “no” out of habit, and small changes that add up." },
       kind: "all",
       q: "Which of these are typical failures of a change management routine? Select all that apply.",
-      options: ["A one-page screen filled in for the changes", "The MOC form filled in after the change", "A safety advisor invited to the workshop that designs the new layout", "Screening questions answered ‘no’ out of habit", "Small changes that add up without being screened"],
+      options: ["A one-page screen filled in when a change is planned", "The MOC form filled in after the change", "A safety advisor invited to the workshop that designs the new layout", "Screening questions answered ‘no’ out of habit", "Small changes that add up without being screened"],
       answers: ["The MOC form filled in after the change", "Screening questions answered ‘no’ out of habit", "Small changes that add up without being screened"],
       why: "Typical failures are the MOC form filled in after the change, screening questions answered ‘no’ out of habit, and small changes that add up. A one-page screen for every change is what many sites do, and inviting the safety advisor to the layout workshop is the practice that prevents such failures.",
     },

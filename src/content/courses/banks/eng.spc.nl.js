@@ -407,8 +407,8 @@ export default {
       source: { lesson: "eng.spc.patterns", quote: "er veranderde op één moment iets, zoals een gereedschap, een materiaalpartij, een operator of een instelling" },
       kind: "all",
       q: "Op een kaart maken de gemiddelden een plotselinge, blijvende stap omhoog. Welke van deze oorzaken kan precies dat patroon geven? Selecteer alles wat past.",
-      options: ["Een nieuwe coil materiaal met een hardere huid begint aan het begin van de dienst","De meetopspanning is vervangen door een andere, met een afwijking van 0,01 mm bij de metingen op de kaart","De opspanning die vanaf het begin van de dienst opwarmt, waardoor de gemiddelden langzaam oplopen","De koelvloeistof die dunner wordt doordat water verdampt, waardoor de gemiddelden langzaam oplopen","Bramen die zich tijdens de dienst ophopen op de klem, waardoor de gemiddelden geleidelijk oplopen"],
-      answers: ["Een nieuwe coil materiaal met een hardere huid begint aan het begin van de dienst","De meetopspanning is vervangen door een andere, met een afwijking van 0,01 mm bij de metingen op de kaart"],
+      options: ["Een nieuwe coil materiaal met een hardere huid begint aan het begin van de dienst","De meetopspanning is vervangen door een met een afwijking van 0,01 mm, waardoor de gemiddelden verschuiven","De opspanning die vanaf het begin van de dienst langzaam opwarmt, waardoor de gemiddelden verschuiven","De koelvloeistof die langzaam dunner wordt doordat water verdampt, waardoor de gemiddelden verschuiven","Bramen die zich tijdens de dienst geleidelijk ophopen op de klem, waardoor de gemiddelden verschuiven"],
+      answers: ["Een nieuwe coil materiaal met een hardere huid begint aan het begin van de dienst","De meetopspanning is vervangen door een met een afwijking van 0,01 mm, waardoor de gemiddelden verschuiven"],
       why: "Een plotselinge, blijvende stap betekent dat er op één moment iets veranderde: een nieuwe materiaalpartij, of een ander meetmiddel of een andere opspanning. Het meetsysteem telt dus ook als mogelijke oorzaak. Opwarmen, dunner worden en ophoping veranderen het proces geleidelijk en geven een trend, geen stap.",
     },
     {
