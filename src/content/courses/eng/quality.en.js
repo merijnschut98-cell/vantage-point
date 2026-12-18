@@ -1111,7 +1111,7 @@ export default {
     },
     {
       id: "eng.quality.capability",
-      gist: "Cp compares spread with tolerance, Cpk also counts centring; 1.33 is the usual minimum for running production.",
+      gist: "Cp compares spread with tolerance, Cpk also counts centring; 1.33 is a common minimum for running production.",
       film: "eng.quality.capability",
       figure: "eng.quality.capability",
       title: "Capability: Cp and Cpk",
@@ -1241,7 +1241,7 @@ export default {
           q: "A customer asks for a minimum Cpk for running production. Which value is usual for that?",
           options: ["0.67", "1.00", "1.33", "3.00"],
           answer: "1.33",
-          why: "1.33 is the usual minimum; 1.67 for new processes and safety characteristics.",
+          why: "1.33 is a common minimum; 1.67 is often asked for new processes and safety characteristics.",
         },
         {
           q: "A supplier reports a Cpk of 1.6 but a Ppk of 1.0. What does that point to?",

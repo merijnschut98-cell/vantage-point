@@ -1106,7 +1106,7 @@ export default {
     },
     {
       id: "eng.quality.capability",
-      gist: "Cp vergelijkt spreiding met tolerantie, Cpk telt ook het centreren mee; 1,33 is het gangbare minimum voor lopende productie.",
+      gist: "Cp vergelijkt spreiding met tolerantie, Cpk telt ook het centreren mee; 1,33 is een gangbaar minimum voor lopende productie.",
       film: "eng.quality.capability",
       figure: "eng.quality.capability",
       title: "Procesgeschiktheid: Cp en Cpk",
@@ -1236,7 +1236,7 @@ export default {
           q: "Een klant vraagt een minimum Cpk voor lopende productie. Welke waarde is daarvoor gangbaar?",
           options: ["0,67", "1,00", "1,33", "3,00"],
           answer: "1,33",
-          why: "1,33 is het gebruikelijke minimum; 1,67 voor nieuwe processen en veiligheidskenmerken.",
+          why: "1,33 is een gangbaar minimum; 1,67 vragen klanten vaak voor nieuwe processen en veiligheidskenmerken.",
         },
         {
           q: "Een leverancier meldt een Cpk van 1,6 maar een Ppk van 1,0. Wat wijst dat aan?",
