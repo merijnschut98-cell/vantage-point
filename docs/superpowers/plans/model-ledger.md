@@ -711,3 +711,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-18 | Opus review perf.kpis K1 drafts | opus | - | - | - | 12 fixes (Neely wording, hedged own advice, contradicting line, pre/recall overlap, Dutch terms), 24471b5 |
 | 2026-12-18 | Opus review perf.kpis define/tree drafts | opus | - | - | - | 13 fixes (answer-length reverse tell, 4 partly-true options, Deming 1986, pronouns, simpler texts), 57fa20b |
 | 2026-12-18 | Opus review perf.kpis lead drafts | opus | - | - | - | 14 fixes (a wrong key, Goodhart/Strathern, HSG254 wording, nonsense distractors, self-contradiction, reverse length tell), 89f6d70 |
+| 2026-12-18 | Draft perf.kpis scorecard, dictionary (recommended options) | sonnet | 50 | 10 min | 233k | 18cb91e; Kaplan-Norton 1992 read in full |
+| 2026-12-18 | Opus review perf.kpis scorecard, dictionary | opus | - | - | - | 12 fixes (wrong back-reference, weak distractor, owner roles, plant pronoun, word limit), d3b16e8 |
