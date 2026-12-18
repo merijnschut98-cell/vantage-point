@@ -664,3 +664,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-18 | Bank/lesson overlap cleanup (queue h) | sonnet | 122 | 48 min | 139k | ~45 bank items rewritten, copy list emptied, 2 spc pres; suspects listed; review running |
 | 2026-12-18 | Hard cases design | opus | — | — | — | design + 2 worked cases, 8 MC decisions for Merijn |
 | 2026-12-18 | Speaking voice topics 3 and 4 (8 lessons) | sonnet | 49 | 28 min | 325k | breath + clarity topics, 10 voice parts; opus review running |
+| 2026-12-18 | Review bank overlap rewrites | sonnet | 57 | 14 min | 253k | 15 fixes, merged v732 |
+| 2026-12-18 | Film round step 1: fix scripts | sonnet | 119 | 25 min | 254k | 8 items fixed, 12 films pending render; sonnet review running |
