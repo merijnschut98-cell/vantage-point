@@ -1804,6 +1804,93 @@ export default {
           "why": "The European deadline was 17 October 2024, but the Netherlands was late. According to the official bulletin, the act entered into force on 15 August 2026."
         }
       ],
+      "parts": [
+        {
+          "id": "directive",
+          "title": "A directive, not a law",
+          "teach": [
+            "NIS2 is a European directive (Directive (EU) 2022/2555) on the cybersecurity of important organisations. It follows the first NIS directive of 2016 and covers many more sectors and companies.\n\nA directive does not work directly: each country must turn it into its own law. The deadline for that was 17 October 2024. Many countries, the Netherlands among them, were late."
+          ],
+          "why": [
+            "An EU directive sets a goal and leaves the route to each member state, so it binds nobody until a national law exists. That is why deadlines and national laws can differ."
+          ],
+          "simpler": [
+            "Think of a head office sending every branch the same instruction: reach this result by this date. Each branch writes its own local rules to get there. The directive is the instruction, and each country’s law is the branch’s version."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "dutch",
+          "title": "The Dutch act and its date",
+          "teach": [
+            "In the Netherlands that law is the Dutch Cybersecurity Act. It replaces the older Network and Information Systems Security Act. The House of Representatives passed it on 15 April 2026, the Senate on 7 July 2026, and according to the official Bulletin of Acts and Decrees (2026, 187 and 189) it has applied since 15 August 2026.\n\nThe details are in a supporting decree and ministerial regulations. Legislation can still be adjusted: check the current state with the NCSC."
+          ],
+          "why": [
+            "A law takes several steps: both chambers vote and a supporting decree fills in the details. So the date it applies can lag the European deadline, and the details can still change."
+          ],
+          "simpler": [
+            "Think of a road project. The plan is approved by council and province, and the exact rules for the crossings are written afterwards. Until the last paper is signed, a detail can still shift. That is why you check the current state with the NCSC."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "four",
+          "title": "Four obligations",
+          "teach": [
+            "The act imposes four things. The duty of care: take appropriate measures to secure your systems. The reporting obligation: report serious incidents quickly. The registration obligation: register with the NCSC (National Cyber Security Centre) with your details and sector. And supervision: per sector a regulator checks that you do it; for makers of electronics, electrical equipment, machinery and vehicles that is the Dutch Authority for Digital Infrastructure (RDI).\n\nOn top of that, the board itself is responsible."
+          ],
+          "why": [
+            "A rule works only if someone must act, can be found, tells what went wrong and is checked. The four obligations cover exactly that: care, registration, reporting and supervision."
+          ],
+          "simpler": [
+            "Think of a restaurant. It must keep the kitchen clean, report a food poisoning at once, be in the register of the food authority, and be inspected now and then. The act asks the same four things of a plant: care, reporting, registration and supervision."
+          ],
+          "ask": [
+            "r2",
+            "r5"
+          ]
+        },
+        {
+          "id": "reach",
+          "title": "Who feels it",
+          "teach": [
+            "For manufacturing this is new. According to reports from August 2026, an estimated 8,000-plus Dutch organisations fall under the act, and shortly after the start fewer than half had registered.\n\nEven those not covered feel it: customers who are covered must assess their suppliers. So a supplier gets questionnaires and contract requirements on security."
+          ],
+          "why": [
+            "A covered customer is itself answerable for its suppliers, so it passes the demands down the chain. A supplier can feel the law without falling under it."
+          ],
+          "simpler": [
+            "Think of a restaurant that must prove its kitchen is clean. It also asks its vegetable supplier how he washes and stores the produce. The supplier is not inspected by the authority, but he still gets the questions. Suppliers of covered customers feel the act in the same way."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "board",
+          "title": "Not just an IT project",
+          "teach": [
+            "Experts debate the burden on mid-sized companies against the need, now that ransomware stops plants.\n\nTypical mistake: treating it as an IT project. The act puts responsibility with the board, and the measures also touch purchasing, production and HR. Sharp question: “Have we established whether the Dutch Cybersecurity Act covers us, and are we registered with the NCSC?”"
+          ],
+          "why": [
+            "The measures touch purchasing, production and HR, and only the board can decide across those. So the law puts responsibility with the board, and an IT-only approach falls short."
+          ],
+          "simpler": [
+            "Think of safety at work. It does not belong to one department; the director is answerable and every department takes part. The cyber act treats security the same way: the board is responsible, and the first steps are about who owns it and what is missing."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "After an article about the new act, the managing director of a machine builder asks: “What do we need to do this month?”\n\nStep 1: establish whether we are covered, based on sector and size (next lesson). Step 2: if so, register with the NCSC through its portal, mijn.ncsc.nl. Step 3: appoint one owner who reports to the board. Step 4: a first scan of the duty of care: what do we have, what is missing? Step 5: test the reporting route: who reports, within what time, where? Step 6: have the board approve the measures."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
+      ],
       "said": "What the compliance officer says: “This is not an IT project. The board signs off the measures and must take a training itself.”",
       "recall": [
         {
@@ -1818,12 +1905,15 @@ export default {
           "why": "NIS2 is a European directive; the Dutch Cybersecurity Act is the Dutch implementation of it."
         },
         {
-          "q": "The European deadline for implementing NIS2 was 17 October 2024. The Dutch act entered into force on 15 August 2026. How many months later was that, rounded to whole months?",
-          "number": 22,
-          "tolerance": 1,
-          "unit": "months",
-          "hint": "First count the whole years from October 2024, then the months to mid-August 2026.",
-          "why": "From 17 October 2024 to 17 July 2026 is 21 months; to 15 August adds almost a month: rounded, 22 months."
+          "q": "The European deadline for NIS2 was 17 October 2024; the Dutch act applies from 15 August 2026. What does that tell you?",
+          "options": [
+            "The Netherlands was late, and details can still change, so check the current state with the NCSC",
+            "Companies had no security duties whatsoever before August 2026",
+            "The directive applied directly in the Netherlands in the meantime",
+            "The EU moved its deadline to 2026"
+          ],
+          "answer": "The Netherlands was late, and details can still change, so check the current state with the NCSC",
+          "why": "A directive needs a national law, and the Dutch one came about two years after the deadline. The dates come from the Bulletin of Acts and Decrees; details can still be adjusted."
         },
         {
           "q": "What does the registration obligation involve?",
@@ -1846,6 +1936,34 @@ export default {
           ],
           "answer": "Questionnaires and security requirements from its customer",
           "why": "Under the duty of care the customer must secure its supply chain, and passes those requirements on to its suppliers."
+        },
+        {
+          "q": "Put the first steps for a company in the order the example gives.",
+          "kind": "order",
+          "items": [
+            "Establish whether we are covered, by sector and size",
+            "Register with the NCSC",
+            "Appoint one owner who reports to the board",
+            "Do a first scan of the duty of care",
+            "Test the reporting route"
+          ],
+          "why": "You can only register once you know you are covered, and the owner and the scan come before the reporting test, which needs people and facts to be in place."
+        },
+        {
+          "q": "Which of these does the act impose on organisations that are covered? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "A duty of care: appropriate measures",
+            "A duty to certify the OT components of the organisation",
+            "Registration with the NCSC",
+            "Reporting of serious incidents"
+          ],
+          "answers": [
+            "A duty of care: appropriate measures",
+            "Registration with the NCSC",
+            "Reporting of serious incidents"
+          ],
+          "why": "The act imposes the duty of care, the reporting obligation and registration, with supervision by a regulator on top. It does not prescribe certificates for components."
         }
       ],
       "situation": {
@@ -1884,18 +2002,7 @@ export default {
           "term": "NCSC",
           "def": "National Cyber Security Centre: the Dutch government’s central point of contact for cybersecurity."
         }
-      ],
-      "teach": [
-        "NIS2 is a European directive (Directive (EU) 2022/2555) on the cybersecurity of important organisations. It follows the first NIS directive of 2016 and covers many more sectors and companies.\n\nA directive does not work directly: each country must turn it into its own law. The deadline for that was 17 October 2024. Many countries, the Netherlands among them, were late.",
-        "In the Netherlands that law is the Dutch Cybersecurity Act. It replaces the older Network and Information Systems Security Act. The House of Representatives passed it on 15 April 2026, the Senate on 7 July 2026, and according to the official Bulletin of Acts and Decrees (2026, 187 and 189) it has applied since 15 August 2026.\n\nThe details are in a supporting decree and ministerial regulations. Legislation can still be adjusted: check the current state with the NCSC.",
-        "The act imposes four things. The duty of care: take appropriate measures to secure your systems. The reporting obligation: report serious incidents quickly. The registration obligation: register with the NCSC (National Cyber Security Centre) with your details and sector. And supervision: per sector a regulator checks that you do it; for makers of electronics, electrical equipment, machinery and vehicles that is the Dutch Authority for Digital Infrastructure (RDI).\n\nOn top of that, the board itself is responsible.",
-        "For manufacturing this is new. According to reports from August 2026, an estimated 8,000-plus Dutch organisations fall under the act, and shortly after the start fewer than half had registered.\n\nEven those not covered feel it: customers who are covered must assess their suppliers. So a supplier gets questionnaires and contract requirements on security.",
-        "Experts debate the burden on mid-sized companies against the need, now that ransomware stops plants.\n\nTypical mistake: treating it as an IT project. The act puts responsibility with the board, and the measures also touch purchasing, production and HR. Sharp question: “Have we established whether the Dutch Cybersecurity Act covers us, and are we registered with the NCSC?”"
-      ],
-      "example": {
-        "kind": "worked",
-        "text": "After an article about the new act, the managing director of a machine builder asks: “What do we need to do this month?”\n\nStep 1: establish whether we are covered, based on sector and size (next lesson). Step 2: if so, register with the NCSC through its portal, mijn.ncsc.nl. Step 3: appoint one owner who reports to the board. Step 4: a first scan of the duty of care: what do we have, what is missing? Step 5: test the reporting route: who reports, within what time, where? Step 6: have the board approve the measures."
-      }
+      ]
     },
     {
       "id": "eng.cyber.scope",
@@ -1914,6 +2021,93 @@ export default {
           "why": "Size alone is not enough: the sector must also be in the act. Plastic products are not on the manufacturing list. Its customers in the food sector are covered and set requirements."
         }
       ],
+      "parts": [
+        {
+          "id": "tests",
+          "title": "Two tests: sector and size",
+          "teach": [
+            "Whether you are covered depends on two tests: sector and size. The sectors are in two annexes of NIS2.\n\nAnnex I lists sectors of high criticality, such as energy, transport, banking, health care, drinking water and digital infrastructure. Annex II lists other critical sectors, such as postal services, waste management, chemicals, food, manufacturing of certain products, digital providers and research."
+          ],
+          "why": [
+            "The law targets sectors whose failure would hurt society, and organisations big enough to matter. So it uses a sector test and a size test, and you must pass both."
+          ],
+          "simpler": [
+            "Think of a club with two entry rules: you must be in the right line of business and be big enough. Pass one and not the other and you stay out. The annexes list the lines of business, and the size rule is the second gate."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "manuf",
+          "title": "Which manufacturing counts",
+          "teach": [
+            "Manufacturing in Annex II covers making: medical devices; computer, electronic and optical products; electrical equipment; machinery; motor vehicles and trailers; and other transport equipment. Chemicals and food (production, processing and wholesale) are separate sectors.\n\nNot listed are, for example, metal products, plastics and paper. The classification follows the European NACE codes, in the Netherlands the activity code in your Chamber of Commerce registration. The NCSC has a referral chart per sector to work it through."
+          ],
+          "why": [
+            "The list follows a fixed European classification of activities, so what counts depends on what you make, not on what you call yourself. A product on the list brings you in."
+          ],
+          "simpler": [
+            "Think of a library that sorts books by a fixed code. A book goes on the shelf for its subject, not for what the cover says. A company is sorted by the activity code in its Chamber of Commerce registration, so you check the code, not the name on the door."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "size",
+          "title": "The size test",
+          "teach": [
+            "Then size. From a medium-sized enterprise you are covered: 50 or more employees, or annual turnover and balance sheet total both above €10 million. Small and micro companies are generally outside the act, with a few exceptions, such as certain digital services.\n\nLarge is 250 or more employees, or turnover above €50 million and balance sheet above €43 million. Note: in a group, linked companies often count too, under the European SME definition."
+          ],
+          "why": [
+            "Bigger organisations do more damage when they fail and can afford more protection. The law uses the European size definition so everyone counts the same way, including linked companies."
+          ],
+          "simpler": [
+            "Think of a sports league that groups clubs by size. A club’s size is not only the team in your town: if it is part of a bigger club, the whole club counts. The act counts companies in the same way, so a small subsidiary of a big group may not be small."
+          ],
+          "ask": [
+            "r0",
+            "r3"
+          ]
+        },
+        {
+          "id": "entity",
+          "title": "Essential or important",
+          "teach": [
+            "Whoever is covered is an essential entity or an important entity. Essential are mainly large organisations in Annex I. Important is the rest, including large manufacturers in Annex II, such as a big machine builder or food plant.\n\nThe obligations are the same: duty of care, reporting, registration. The difference is in supervision and the level of fines: for essential entities the regulator checks on its own initiative, for important ones usually only after a signal."
+          ],
+          "why": [
+            "Failure at large providers of vital services hurts most, so regulators watch those without waiting for a problem. For the rest a check after a signal is enough. The duties are the same; only the oversight differs."
+          ],
+          "simpler": [
+            "Think of an inspector for health. A large hospital gets a visit every year without any reason. A small bakery is checked mostly after a complaint. The rules for both are the same; the amount of inspection and the size of the fine differ."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "supply",
+          "title": "Still in the chain",
+          "teach": [
+            "Those outside the act can still get requirements as a supply chain partner: a covered customer must assess its suppliers.\n\nTypical mistakes: counting only the Dutch subsidiary while the group is much larger, or thinking “we make parts, so not us” when it is electrical equipment. Experts point out the boundary is sometimes unclear; if in doubt, get legal advice. Sharp question: “What is our activity code, and how big are we including the group?”"
+          ],
+          "why": [
+            "Attackers reach a big target through small suppliers, so covered customers must check their chain. A supplier outside the act still gets requirements through the contract."
+          ],
+          "simpler": [
+            "Think of a chain, which is only as strong as its weakest link. A covered customer must show the whole chain holds, so it tests each link. A supplier that is not covered by the law is still tested, through questions and contract terms."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Three companies, all three independent.\n\nA makes electric motors, 140 employees. Step 1, sector: electrical equipment, Annex II. Step 2, size: 140 is medium-sized. So: important entity.\n\nB is a food producer with 400 employees and €120 million turnover. Sector: food, Annex II. Size: large. Still an important entity, because food is in Annex II.\n\nC is a metal stamping shop with 80 employees that supplies car makers. Sector: metal products, not in the annexes. So not itself, but as a supply chain partner of the car maker, C does get requirements."
+          },
+          "ask": [
+            "r5"
+          ]
+        }
+      ],
       "said": "What the lawyer says: “First the activity code, then the size with the whole group included. Only then do we know if we are important, essential or neither.”",
       "recall": [
         {
@@ -1928,12 +2122,15 @@ export default {
           "why": "That is the threshold of a medium-sized enterprise. Small and micro companies are generally outside the act."
         },
         {
-          "q": "Four independent companies: (1) a machine builder with 60 employees; (2) a dairy plant with 30 employees, €25 million turnover and €14 million balance sheet; (3) a plastic injection moulder with 300 employees; (4) an electronics assembler with 40 employees, €12 million turnover and €8 million balance sheet. How many are covered themselves?",
-          "number": 2,
-          "tolerance": 0.5,
-          "unit": "companies",
-          "hint": "Test each company twice: is its sector in the annexes, and does it pass the size threshold by headcount or by turnover plus balance sheet?",
-          "why": "(1) machinery and 60 employees: yes. (2) food, turnover and balance sheet both above €10 million: yes. (3) plastics are not in the annexes: no. (4) fewer than 50 employees and balance sheet not above €10 million: small, so no. Together 2."
+          "q": "A plastic injection moulder with 300 employees asks whether the act covers it. What do you tell them?",
+          "options": [
+            "Probably not by sector, but as a supplier it may get requirements",
+            "Yes, because it has over 250 employees, whatever its sector",
+            "Yes, because manufacturers are covered above 50 employees",
+            "No, and its customers will not ask anything of it"
+          ],
+          "answer": "Probably not by sector, but as a supplier it may get requirements",
+          "why": "Plastics are not in the annexes, so the sector test fails even for a large company. Covered customers may still pass requirements on to it."
         },
         {
           "q": "A food plant has 500 employees. What kind of entity is it as a rule?",
@@ -1956,6 +2153,46 @@ export default {
           ],
           "answer": "Have it checked: linked companies often count too",
           "why": "For size, the act follows the European SME definition, in which linked and partner companies often count. Then the subsidiary may still be above the threshold."
+        },
+        {
+          "q": "Which of these makers are in the manufacturing list of the act (Annex II)? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "A maker of medical devices",
+            "A maker of plastic products",
+            "A maker of machinery",
+            "A metal stamping shop",
+            "A maker of electrical equipment"
+          ],
+          "answers": [
+            "A maker of medical devices",
+            "A maker of machinery",
+            "A maker of electrical equipment"
+          ],
+          "why": "Medical devices, machinery and electrical equipment are listed. Metal products and plastics are not, although such makers may still be suppliers of covered customers."
+        },
+        {
+          "q": "Match each company to how the act treats it.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Electric motor maker with 140 staff",
+              "Important entity, covered itself"
+            ],
+            [
+              "Metal stamping shop with 80 staff, supplying car makers",
+              "Not covered itself, but gets supplier requirements"
+            ],
+            [
+              "A large hospital group",
+              "Essential entity"
+            ],
+            [
+              "An electronics assembler with 40 staff and a small balance sheet",
+              "Small, so generally outside the act"
+            ]
+          ],
+          "why": "Sector and size decide. Electrical equipment is in Annex II and 140 staff is medium-sized; a large organisation in Annex I is essential; metal products are not listed; small companies are generally outside."
         }
       ],
       "situation": {
@@ -1994,18 +2231,7 @@ export default {
           "term": "Supply chain partner",
           "def": "Supplier or customer in the chain, which can get security requirements through contracts."
         }
-      ],
-      "teach": [
-        "Whether you are covered depends on two tests: sector and size. The sectors are in two annexes of NIS2.\n\nAnnex I lists sectors of high criticality, such as energy, transport, banking, health care, drinking water and digital infrastructure. Annex II lists other critical sectors, such as postal services, waste management, chemicals, food, manufacturing of certain products, digital providers and research.",
-        "Manufacturing in Annex II covers making: medical devices; computer, electronic and optical products; electrical equipment; machinery; motor vehicles and trailers; and other transport equipment. Chemicals and food (production, processing and wholesale) are separate sectors.\n\nNot listed are, for example, metal products, plastics and paper. The classification follows the European NACE codes, in the Netherlands the activity code in your Chamber of Commerce registration. The NCSC has a referral chart per sector to work it through.",
-        "Then size. From a medium-sized enterprise you are covered: 50 or more employees, or annual turnover and balance sheet total both above €10 million. Small and micro companies are generally outside the act, with a few exceptions, such as certain digital services.\n\nLarge is 250 or more employees, or turnover above €50 million and balance sheet above €43 million. Note: in a group, linked companies often count too, under the European SME definition.",
-        "Whoever is covered is an essential entity or an important entity. Essential are mainly large organisations in Annex I. Important is the rest, including large manufacturers in Annex II, such as a big machine builder or food plant.\n\nThe obligations are the same: duty of care, reporting, registration. The difference is in supervision and the level of fines: for essential entities the regulator checks on its own initiative, for important ones usually only after a signal.",
-        "Those outside the act can still get requirements as a supply chain partner: a covered customer must assess its suppliers.\n\nTypical mistakes: counting only the Dutch subsidiary while the group is much larger, or thinking “we make parts, so not us” when it is electrical equipment. Experts point out the boundary is sometimes unclear; if in doubt, get legal advice. Sharp question: “What is our activity code, and how big are we including the group?”"
-      ],
-      "example": {
-        "kind": "worked",
-        "text": "Three companies, all three independent.\n\nA makes electric motors, 140 employees. Step 1, sector: electrical equipment, Annex II. Step 2, size: 140 is medium-sized. So: important entity.\n\nB is a food producer with 400 employees and €120 million turnover. Sector: food, Annex II. Size: large. Still an important entity, because food is in Annex II.\n\nC is a metal stamping shop with 80 employees that supplies car makers. Sector: metal products, not in the annexes. So not itself, but as a supply chain partner of the car maker, C does get requirements."
-      }
+      ]
     },
     {
       "id": "eng.cyber.dutyofcare",
@@ -2022,6 +2248,96 @@ export default {
           ],
           "answer": "The board, which approves them and oversees them",
           "why": "NIS2 puts responsibility with the board: approve, oversee the implementation and take training itself."
+        }
+      ],
+      "parts": [
+        {
+          "id": "appropriate",
+          "title": "What “appropriate” means",
+          "teach": [
+            "The duty of care asks for appropriate measures: technical, operational and organisational, to manage the risks to your network and information systems and to prevent or limit the impact of incidents.\n\nAn appropriate measure is in proportion to the risk, the size of the company and the cost. A mid-sized plant does not have to do what a bank does. The approach is broad (all-hazards): fire or a power cut count too."
+          ],
+          "why": [
+            "Risks differ from plant to plant, so a fixed list of measures would be too heavy for some and too light for others. Asking for proportion makes you justify the choice you made."
+          ],
+          "simpler": [
+            "Think of the lock on a house. A cottage in a quiet village needs a decent lock, a jeweller needs a vault. Neither is wrong: the lock matches what is inside and what it costs. The duty of care asks the same of a plant."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "ten",
+          "title": "The ten topics",
+          "teach": [
+            "NIS2 (Article 21) names ten topics you must at least cover: risk analysis and policy; incident handling; business continuity, with backups, recovery and crisis management; supply chain security; security in acquisition, development and maintenance, including vulnerabilities; testing whether the measures work; basic hygiene and training; encryption (cryptography); personnel, access control and asset management; and MFA and secured communication.\n\nIn the Netherlands a supporting decree works this out further."
+          ],
+          "why": [
+            "A plant can fail through many routes, from a bad supplier to a missing backup. Naming ten areas keeps you from guarding one door while another stands open."
+          ],
+          "simpler": [
+            "Think of a safety check of a house. You look at the doors, windows, smoke alarm, fuse box and insurance, not only the front door. The ten topics are that checklist for cyber risks, so no area is forgotten."
+          ],
+          "ask": [
+            "r3",
+            "r4"
+          ]
+        },
+        {
+          "id": "board",
+          "title": "The board is answerable",
+          "teach": [
+            "Management accountability is new and sharp. The board approves the measures, oversees the implementation and takes training itself so it can judge risks. Board members can be held to account: the Dutch act allows a personal fine of up to €25,000, and for essential entities the regulator can, as a last resort, ask a court to suspend a director.\n\nFor the consultant: this is a topic for the board meeting, not only for IT."
+          ],
+          "why": [
+            "Measures cost money and touch every department, and only the board can allocate both. By making the board answerable, the law has security decided where the budget is."
+          ],
+          "simpler": [
+            "Think of a ship. The crew does the daily work, but the captain is answerable for the voyage and must know the risks. A board approves, oversees and learns like a captain, because it cannot hand its answerability to the engine room."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "supervision",
+          "title": "Supervision and fines",
+          "teach": [
+            "Supervision differs. For essential entities the regulator checks even without cause. For important entities there is ex post supervision: usually only after an incident or signal.\n\nNIS2 sets maximum fines of at least €10 million or 2% of worldwide annual turnover for essential entities, and €7 million or 1.4% for important ones, whichever is higher. The Dutch act uses exactly these maxima for breaches of the duty of care and the reporting obligation, and up to €1 million for other breaches."
+          ],
+          "why": [
+            "A regulator cannot check everyone all the time. It looks ahead at sectors where failure hurts most, and reacts after a signal for the rest. Fines are tied to turnover so they sting large companies too."
+          ],
+          "simpler": [
+            "Think of a fire brigade that inspects hospitals every year, but visits a small shop only after a complaint. The rules are the same; the checks differ. Large fines are scaled to turnover, so they also sting a big company."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "practice",
+          "title": "Compliance is not a tool",
+          "teach": [
+            "In practice: lay the ten topics next to what exists, such as a quality system with PDCA (plan-do-check-act). ISO 27001 or IEC 62443-2-1 can serve as a framework; certification is not mandatory for most companies, and advisers disagree on it.\n\nTypical mistakes: buying a tool and calling it compliance, or a 200-page policy nobody reads. Sharp question: “Which of the ten topics can we show with evidence today?”"
+          ],
+          "why": [
+            "A tool is one measure, while the duty of care covers ten topics and needs evidence you can show. Laying the topics next to what you already have reveals the gaps."
+          ],
+          "simpler": [
+            "Think of a school report. Buying one expensive book is not passing the year. You go through each subject, see which are fine and which are weak, and make a plan. The first scan does that for the ten topics: what is in order, half done or missing."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "A machine builder with 180 employees, an important entity, does a first scan of the ten topics. In order: MFA on email, offline backups, an asset list for the office. Half: a policy without a risk analysis, training only for new staff. Missing: an incident procedure with reporting deadlines, requirements for suppliers with remote access, a restore test of the backups, and an asset list for the plant.",
+            "ask": "Which three things do you tackle first, and why those?",
+            "reveal": "First the incident procedure with reporting deadlines: the reporting obligation applies at once, and without a procedure you will not make 24 hours. Then supply chain security for remote access: a much-used way in. Then the restore test: a backup that has never been restored is a hope, not a measure.\n\nAfter that the risk analysis, because it underpins everything, and the plant asset list."
+          },
+          "ask": [
+            "r5"
+          ]
         }
       ],
       "said": "What the managing director says: “I have to sign for this? Then I want an overview every quarter of where we stand.”",
@@ -2066,6 +2382,59 @@ export default {
           ],
           "answer": "Rules for the machine builder’s remote access",
           "why": "Supply chain security is about the risks from suppliers and service providers, such as their access to your systems."
+        },
+        {
+          "q": "Which of these belong to the ten topics of the duty of care (Article 21)? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Business continuity, with backups and crisis management",
+            "A mandatory ISO 27001 certificate for the duty of care",
+            "Supply chain security",
+            "One fixed antivirus brand for the duty of care",
+            "MFA and secured communication"
+          ],
+          "answers": [
+            "Business continuity, with backups and crisis management",
+            "Supply chain security",
+            "MFA and secured communication"
+          ],
+          "why": "Continuity, supply chain security and MFA with secured communication are among the ten topics. The duty of care prescribes neither a certificate nor a brand."
+        },
+        {
+          "q": "A plant director buys an expensive monitoring tool and says: “Now we comply with the duty of care.” What is the problem?",
+          "options": [
+            "The duty of care covers ten topics and needs evidence; one tool is one measure",
+            "The tool must first be certified by the NCSC",
+            "Nothing: for a mid-sized plant one good tool is enough",
+            "The tool should be replaced yearly to comply"
+          ],
+          "answer": "The duty of care covers ten topics and needs evidence; one tool is one measure",
+          "why": "Compliance is shown by laying the ten topics next to what exists and keeping evidence. A single tool leaves most of the topics untouched."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Essential entity",
+              "The regulator checks even without cause"
+            ],
+            [
+              "Important entity",
+              "Checked mainly after an incident or signal"
+            ],
+            [
+              "Board member",
+              "Can be fined personally, up to €25,000"
+            ],
+            [
+              "Appropriate measure",
+              "In proportion to risk, size and cost"
+            ]
+          ],
+          "why": "Supervision differs by entity type; the board is personally answerable; “appropriate” always means proportionate."
         }
       ],
       "situation": {
@@ -2100,20 +2469,7 @@ export default {
           "term": "Ex post supervision",
           "def": "Supervision that usually starts only after an incident or signal; applies to important entities."
         }
-      ],
-      "teach": [
-        "The duty of care asks for appropriate measures: technical, operational and organisational, to manage the risks to your network and information systems and to prevent or limit the impact of incidents.\n\nAn appropriate measure is in proportion to the risk, the size of the company and the cost. A mid-sized plant does not have to do what a bank does. The approach is broad (all-hazards): fire or a power cut count too.",
-        "NIS2 (Article 21) names ten topics you must at least cover: risk analysis and policy; incident handling; business continuity, with backups, recovery and crisis management; supply chain security; security in acquisition, development and maintenance, including vulnerabilities; testing whether the measures work; basic hygiene and training; encryption (cryptography); personnel, access control and asset management; and MFA and secured communication.\n\nIn the Netherlands a supporting decree works this out further.",
-        "Management accountability is new and sharp. The board approves the measures, oversees the implementation and takes training itself so it can judge risks. Board members can be held to account: the Dutch act allows a personal fine of up to €25,000, and for essential entities the regulator can, as a last resort, ask a court to suspend a director.\n\nFor the consultant: this is a topic for the board meeting, not only for IT.",
-        "Supervision differs. For essential entities the regulator checks even without cause. For important entities there is ex post supervision: usually only after an incident or signal.\n\nNIS2 sets maximum fines of at least €10 million or 2% of worldwide annual turnover for essential entities, and €7 million or 1.4% for important ones, whichever is higher. The Dutch act uses exactly these maxima for breaches of the duty of care and the reporting obligation, and up to €1 million for other breaches.",
-        "In practice: lay the ten topics next to what exists, such as a quality system with PDCA (plan-do-check-act). ISO 27001 or IEC 62443-2-1 can serve as a framework; certification is not mandatory for most companies, and advisers disagree on it.\n\nTypical mistakes: buying a tool and calling it compliance, or a 200-page policy nobody reads. Sharp question: “Which of the ten topics can we show with evidence today?”"
-      ],
-      "example": {
-        "kind": "faded",
-        "text": "A machine builder with 180 employees, an important entity, does a first scan of the ten topics. In order: MFA on email, offline backups, an asset list for the office. Half: a policy without a risk analysis, training only for new staff. Missing: an incident procedure with reporting deadlines, requirements for suppliers with remote access, a restore test of the backups, and an asset list for the plant.",
-        "ask": "Which three things do you tackle first, and why those?",
-        "reveal": "First the incident procedure with reporting deadlines: the reporting obligation applies at once, and without a procedure you will not make 24 hours. Then supply chain security for remote access: a much-used way in. Then the restore test: a backup that has never been restored is a hope, not a measure.\n\nAfter that the risk analysis, because it underpins everything, and the plant asset list."
-      }
+      ]
     },
     {
       "id": "eng.cyber.reporting",
@@ -2130,6 +2486,95 @@ export default {
           ],
           "answer": "Monday at 03:00, within 24 hours",
           "why": "The early warning is due within 24 hours of becoming aware of a significant incident. The clock runs at weekends too."
+        }
+      ],
+      "parts": [
+        {
+          "id": "significant",
+          "title": "What is significant",
+          "teach": [
+            "The reporting obligation applies to a significant incident: one that causes or can cause severe disruption of your service or financial loss, or can cause considerable damage to others. A ministerial regulation sets thresholds that decide when that is the case.\n\nIn practice, ransomware that stops a production line or deliveries is almost always significant. When in doubt, most lawyers advise: report."
+          ],
+          "why": [
+            "The law wants to hear about incidents that can spread or hurt others, not every virus alert. Severe disruption or financial loss is the line between routine noise and something an authority must see."
+          ],
+          "simpler": [
+            "Think of a fire brigade that wants a call for a real fire, not for burnt toast. A significant incident is the real fire: a hit that can stop your service or cost serious money. A small, contained annoyance does not count."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "three",
+          "title": "Three reports",
+          "teach": [
+            "NIS2 (Article 23) has three steps. The early warning: within 24 hours of becoming aware of the incident, saying whether malicious intent is suspected and whether other countries may be affected. The incident notification: within 72 hours, with a first assessment of severity and impact and, if you have them, traces of the attack (indicators of compromise).\n\nThe final report: within one month of the incident notification, with description, cause, measures and any cross-border effects."
+          ],
+          "why": [
+            "Early on little is known but others may be at risk, so the first step is a quick warning. Details come only after investigation, so the law spreads the reports over three steps instead of waiting."
+          ],
+          "simpler": [
+            "Think of a car accident. First you call the emergency number at once: there has been an accident. A bit later you give the police a first description. Weeks later you write the full report with the cause. The three reports work the same way."
+          ],
+          "ask": [
+            "r0",
+            "r1"
+          ]
+        },
+        {
+          "id": "progress",
+          "title": "Progress and interim reports",
+          "teach": [
+            "If the incident is not over after a month, you send a progress report, and the final report within a month after it has been handled. If the CSIRT or regulator asks, you also send an interim report in between.\n\nYou report to your CSIRT (the team that helps with incidents; for most manufacturers the NCSC) and to your regulator, through the government’s reporting portal. If the incident affects your customers, you must also inform them without delay where needed."
+          ],
+          "why": [
+            "Some incidents run on for weeks. A progress report keeps the authority informed while it lasts, and the final report waits until it is handled. An interim report is sent only when asked."
+          ],
+          "simpler": [
+            "Think of a building site delayed by a flood. The owner gets a progress note while the work lasts, and a final report once it is finished. If the municipality asks for an update in between, you send that too."
+          ],
+          "ask": [
+            "r5"
+          ]
+        },
+        {
+          "id": "others",
+          "title": "Other reports alongside",
+          "teach": [
+            "Other obligations often run alongside. If personal data leaked, it is also a personal data breach, which under the GDPR you report within 72 hours to the Dutch Data Protection Authority, unless it is unlikely to harm the people involved. On top: a police report, your insurer, which often has its own deadline, and customers under contract.\n\nThe clock starts when you become aware of the incident, not when the investigation is finished."
+          ],
+          "why": [
+            "One incident can break several rules at once, each with its own authority and clock. Running them side by side is faster than one after another, and every clock starts when you become aware."
+          ],
+          "simpler": [
+            "Think of a burglary at a shop. You inform the police, the insurer and the landlord, each with its own form and deadline. A cyber incident also reaches several parties at once, and the clocks start when you notice it."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "prepare",
+          "title": "Prepare before it happens",
+          "teach": [
+            "Preparation is everything. Record who decides whether something is significant, who reports, where the login for the reporting portal is kept, and make sure that works at weekends too. Experts debate reporting early with half the information against waiting for certainty; the law chooses early.\n\nTypical mistake: finding out at hour 60 that nobody knows how to report. Sharp question: “Who decides within a few hours whether an incident is significant, on a Sunday too?”"
+          ],
+          "why": [
+            "The first 72 hours pass quickly, often at an awkward moment such as a weekend. If roles and logins are arranged beforehand, nobody has to invent the procedure in the middle of a crisis."
+          ],
+          "simpler": [
+            "Think of a fire drill. On the day of a real fire you do not read the plan; everybody already knows who calls, who leads and where to meet. A reporting plan with named people and a working login does the same for a cyber incident."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Thursday 15:00 an operator sees that files on an HMI no longer open. Thursday 18:00 IT confirms: ransomware, and the line has stopped. At that moment the company is aware of a significant incident.\n\nSo the early warning must be in by Friday 18:00 at the latest, the incident notification by Sunday 18:00. The company sends the incident notification on Saturday at 11:00. The incident is handled after ten days.",
+            "ask": "When must the final report be in at the latest, and which other report do you check if customer data was encrypted too?",
+            "reveal": "One month after the incident notification of Saturday 11:00: at the latest on the same date a month later. Because the incident was handled within that month, no progress report is needed.\n\nIf personal data was also affected, it is a personal data breach: report it within 72 hours of discovery to the Dutch Data Protection Authority, separately from the report under the Dutch Cybersecurity Act."
+          },
+          "ask": [
+            "r2"
+          ]
         }
       ],
       "said": "What the crisis manager says: “The investigation is still running, but the 24-hour report goes out now. We can add to it later.”",
@@ -2174,6 +2619,44 @@ export default {
           ],
           "answer": "Report to the Dutch Data Protection Authority",
           "why": "The GDPR has its own reporting obligation for personal data breaches. It runs alongside the reporting obligation of the Dutch Cybersecurity Act."
+        },
+        {
+          "q": "Which of these are probably significant incidents? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "An incident in which ransomware stops a production line",
+            "An incident in which a spam filter blocks a phishing email",
+            "An incident that stops deliveries to customers for days",
+            "An incident in which an employee resets a forgotten password"
+          ],
+          "answers": [
+            "An incident in which ransomware stops a production line",
+            "An incident that stops deliveries to customers for days"
+          ],
+          "why": "A significant incident causes or can cause severe disruption or financial loss. A blocked phishing email or a password reset is routine."
+        },
+        {
+          "q": "Match each report to its deadline or moment.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Early warning",
+              "Within 24 hours of becoming aware"
+            ],
+            [
+              "Incident notification",
+              "Within 72 hours, with a first assessment"
+            ],
+            [
+              "Final report",
+              "Within one month of the notification"
+            ],
+            [
+              "Progress report",
+              "When the incident is not over after a month"
+            ]
+          ],
+          "why": "The three steps run on 24 hours, 72 hours and one month; if the incident lasts longer, a progress report keeps the authority informed."
         }
       ],
       "situation": {
@@ -2212,20 +2695,7 @@ export default {
           "term": "Personal data breach",
           "def": "Incident in which personal data has leaked; under the GDPR to be reported within 72 hours."
         }
-      ],
-      "teach": [
-        "The reporting obligation applies to a significant incident: one that causes or can cause severe disruption of your service or financial loss, or can cause considerable damage to others. A ministerial regulation sets thresholds that decide when that is the case.\n\nIn practice, ransomware that stops a production line or deliveries is almost always significant. When in doubt, most lawyers advise: report.",
-        "NIS2 (Article 23) has three steps. The early warning: within 24 hours of becoming aware of the incident, saying whether malicious intent is suspected and whether other countries may be affected. The incident notification: within 72 hours, with a first assessment of severity and impact and, if you have them, traces of the attack (indicators of compromise).\n\nThe final report: within one month of the incident notification, with description, cause, measures and any cross-border effects.",
-        "If the incident is not over after a month, you send a progress report, and the final report within a month after it has been handled. If the CSIRT or regulator asks, you also send an interim report in between.\n\nYou report to your CSIRT (the team that helps with incidents; for most manufacturers the NCSC) and to your regulator, through the government’s reporting portal. If the incident affects your customers, you must also inform them without delay where needed.",
-        "Other obligations often run alongside. If personal data leaked, it is also a personal data breach, which under the GDPR you report within 72 hours to the Dutch Data Protection Authority, unless it is unlikely to harm the people involved. On top: a police report, your insurer, which often has its own deadline, and customers under contract.\n\nThe clock starts when you become aware of the incident, not when the investigation is finished.",
-        "Preparation is everything. Record who decides whether something is significant, who reports, where the login for the reporting portal is kept, and make sure that works at weekends too. Experts debate reporting early with half the information against waiting for certainty; the law chooses early.\n\nTypical mistake: finding out at hour 60 that nobody knows how to report. Sharp question: “Who decides within a few hours whether an incident is significant, on a Sunday too?”"
-      ],
-      "example": {
-        "kind": "faded",
-        "text": "Thursday 15:00 an operator sees that files on an HMI no longer open. Thursday 18:00 IT confirms: ransomware, and the line has stopped. At that moment the company is aware of a significant incident.\n\nSo the early warning must be in by Friday 18:00 at the latest, the incident notification by Sunday 18:00. The company sends the incident notification on Saturday at 11:00. The incident is handled after ten days.",
-        "ask": "When must the final report be in at the latest, and which other report do you check if customer data was encrypted too?",
-        "reveal": "One month after the incident notification of Saturday 11:00: at the latest on the same date a month later. Because the incident was handled within that month, no progress report is needed.\n\nIf personal data was also affected, it is a personal data breach: report it within 72 hours of discovery to the Dutch Data Protection Authority, separately from the report under the Dutch Cybersecurity Act."
-      }
+      ]
     },
     {
       "id": "eng.cyber.ircycle",

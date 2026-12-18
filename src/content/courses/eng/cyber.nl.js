@@ -1804,6 +1804,93 @@ export default {
           "why": "De Europese deadline was 17 oktober 2024, maar Nederland was laat. Volgens het Staatsblad trad de wet op 15 augustus 2026 in werking."
         }
       ],
+      "parts": [
+        {
+          "id": "directive",
+          "title": "Een richtlijn, geen wet",
+          "teach": [
+            "NIS2 is een Europese richtlijn (Richtlijn (EU) 2022/2555) voor de cyberbeveiliging van belangrijke organisaties. Hij volgt de eerste NIS-richtlijn uit 2016 op en geldt voor veel meer sectoren en bedrijven.\n\nEen richtlijn werkt niet rechtstreeks: elk land moet hem omzetten in een eigen wet. De deadline daarvoor was 17 oktober 2024. Veel landen, waaronder Nederland, waren te laat."
+          ],
+          "why": [
+            "Een EU-richtlijn stelt een doel en laat de route aan de lidstaat, dus hij bindt niemand zolang er geen nationale wet is. Daarom kunnen deadlines en nationale wetten verschillen."
+          ],
+          "simpler": [
+            "Denk aan een hoofdkantoor dat elk filiaal dezelfde opdracht stuurt: bereik dit resultaat voor deze datum. Elk filiaal schrijft zelf de lokale regels om er te komen. De richtlijn is de opdracht en de wet van elk land is de versie van het filiaal."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "dutch",
+          "title": "De Nederlandse wet en haar datum",
+          "teach": [
+            "In Nederland heet die wet de Cyberbeveiligingswet (Cbw). Hij vervangt de oudere Wet beveiliging netwerk- en informatiesystemen (Wbni). De Tweede Kamer stemde in op 15 april 2026, de Eerste Kamer op 7 juli 2026, en volgens het Staatsblad (2026, 187 en 189) geldt de wet sinds 15 augustus 2026.\n\nDe details staan in het Cyberbeveiligingsbesluit en ministeriële regelingen. Wetgeving kan nog bijgesteld worden: controleer de actuele stand bij het NCSC."
+          ],
+          "why": [
+            "Een wet kent meerdere stappen: beide Kamers stemmen en een uitvoeringsbesluit vult de details in. Daarom kan de datum van inwerkingtreding achterlopen op de Europese deadline, en kunnen details nog veranderen."
+          ],
+          "simpler": [
+            "Denk aan een wegenproject. Het plan wordt door gemeente en provincie goedgekeurd en de precieze regels voor de kruisingen worden daarna geschreven. Tot de laatste papieren getekend zijn, kan een detail nog verschuiven. Daarom check je de actuele stand bij het NCSC."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "four",
+          "title": "Vier verplichtingen",
+          "teach": [
+            "De wet legt vier dingen op. De zorgplicht (duty of care): passende maatregelen nemen om je systemen te beveiligen. De meldplicht (reporting obligation): ernstige incidenten snel melden. De registratieplicht (registration obligation): je inschrijven bij het NCSC (Nationaal Cyber Security Centrum) met je gegevens en sector. En toezicht: per sector houdt een toezichthouder in de gaten of je het doet; voor makers van elektronica, elektrische apparatuur, machines en voertuigen is dat de Rijksinspectie Digitale Infrastructuur (RDI).\n\nDaarbovenop is het bestuur zelf verantwoordelijk."
+          ],
+          "why": [
+            "Een regel werkt alleen als iemand moet handelen, vindbaar is, vertelt wat er misging en gecontroleerd wordt. De vier verplichtingen dekken precies dat: zorg, registratie, melden en toezicht."
+          ],
+          "simpler": [
+            "Denk aan een restaurant. Het moet de keuken schoonhouden, een voedselvergiftiging direct melden, in het register van de voedselautoriteit staan en af en toe geïnspecteerd worden. De wet vraagt van een fabriek dezelfde vier dingen: zorg, melden, registratie en toezicht."
+          ],
+          "ask": [
+            "r2",
+            "r5"
+          ]
+        },
+        {
+          "id": "reach",
+          "title": "Wie het voelt",
+          "teach": [
+            "Voor de maakindustrie is dit nieuw. Volgens berichten van augustus 2026 vallen naar schatting ruim 8.000 Nederlandse organisaties onder de wet, en had kort na de start nog geen helft zich geregistreerd.\n\nOok wie er zelf niet onder valt, merkt het: klanten die wel onder de wet vallen, moeten hun leveranciers beoordelen. Een toeleverancier krijgt dus vragenlijsten en contracteisen over beveiliging."
+          ],
+          "why": [
+            "Een klant die onder de wet valt is zelf aanspreekbaar op zijn leveranciers, dus hij geeft de eisen door aan de keten. Een leverancier kan de wet voelen zonder eronder te vallen."
+          ],
+          "simpler": [
+            "Denk aan een restaurant dat moet bewijzen dat de keuken schoon is. Het vraagt ook de groenteleverancier hoe hij de groente wast en bewaart. De leverancier wordt niet door de autoriteit gecontroleerd, maar krijgt wel de vragen. Leveranciers van klanten die onder de wet vallen voelen de wet zo."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "board",
+          "title": "Niet alleen een IT-project",
+          "teach": [
+            "Experts discussiëren over de lasten voor middelgrote bedrijven tegen de noodzaak, nu ransomware fabrieken stillegt.\n\nTypische fout: het zien als een IT-project. De wet legt de verantwoordelijkheid juist bij het bestuur, en de maatregelen raken ook inkoop, productie en HR. Scherpe vraag: “Hebben we vastgesteld of we onder de Cyberbeveiligingswet vallen, en staan we geregistreerd bij het NCSC?”"
+          ],
+          "why": [
+            "De maatregelen raken inkoop, productie en HR, en alleen de directie kan daar overheen beslissen. Daarom legt de wet de verantwoordelijkheid bij de directie, en schiet een puur IT-aanpak tekort."
+          ],
+          "simpler": [
+            "Denk aan veiligheid op het werk. Die hoort niet bij één afdeling; de directeur is aanspreekbaar en elke afdeling doet mee. De cyberwet behandelt beveiliging net zo: de directie is verantwoordelijk, en de eerste stappen gaan over wie het beheert en wat er ontbreekt."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "De directeur van een machinebouwer vraagt na een artikel over de nieuwe wet: “Wat moeten we de komende maand doen?”\n\nStap 1: vaststellen of we eronder vallen, aan de hand van sector en omvang (volgende les). Stap 2: zo ja, registreren bij het NCSC, via het portaal mijn.ncsc.nl. Stap 3: één eigenaar aanwijzen die het bestuur rapporteert. Stap 4: een eerste scan op de zorgplicht: wat hebben we al, wat ontbreekt? Stap 5: de meldroute testen: wie meldt, binnen welke tijd, waar? Stap 6: het bestuur de maatregelen laten goedkeuren."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
+      ],
       "said": "Wat de compliance officer zegt: “Dit is geen IT-project. Het bestuur tekent voor de maatregelen en moet zelf een training volgen.”",
       "recall": [
         {
@@ -1818,12 +1905,15 @@ export default {
           "why": "NIS2 is een Europese richtlijn; de Cyberbeveiligingswet is de Nederlandse omzetting ervan."
         },
         {
-          "q": "De Europese deadline voor het omzetten van NIS2 was 17 oktober 2024. De Nederlandse wet trad in werking op 15 augustus 2026. Hoeveel maanden later was dat, afgerond op hele maanden?",
-          "number": 22,
-          "tolerance": 1,
-          "unit": "maanden",
-          "hint": "Tel eerst de hele jaren vanaf oktober 2024, en dan de maanden tot half augustus 2026.",
-          "why": "Van 17 oktober 2024 tot 17 juli 2026 is 21 maanden; tot 15 augustus komt daar bijna een maand bij: afgerond 22 maanden."
+          "q": "De Europese deadline voor NIS2 was 17 oktober 2024; de Nederlandse wet geldt vanaf 15 augustus 2026. Wat zegt dat?",
+          "options": [
+            "Nederland was te laat, en details kunnen nog veranderen, dus check de actuele stand bij het NCSC",
+            "Bedrijven hadden vóór augustus 2026 helemaal geen beveiligingsplichten",
+            "De richtlijn gold in de tussentijd rechtstreeks in Nederland",
+            "De deadline is door de EU naar 2026 verschoven"
+          ],
+          "answer": "Nederland was te laat, en details kunnen nog veranderen, dus check de actuele stand bij het NCSC",
+          "why": "Een richtlijn heeft een nationale wet nodig, en de Nederlandse kwam zo’n twee jaar na de deadline. De data komen uit het Staatsblad; details kunnen nog worden aangepast."
         },
         {
           "q": "Wat houdt de registratieplicht in?",
@@ -1846,6 +1936,34 @@ export default {
           ],
           "answer": "Vragenlijsten en beveiligingseisen van zijn klant",
           "why": "De klant moet onder de zorgplicht zijn keten beveiligen, en geeft die eisen door aan zijn leveranciers."
+        },
+        {
+          "q": "Zet de eerste stappen voor een bedrijf in de volgorde van het voorbeeld.",
+          "kind": "order",
+          "items": [
+            "Vaststellen of we eronder vallen, op sector en omvang",
+            "Registreren bij het NCSC",
+            "Eén eigenaar aanwijzen die aan de directie rapporteert",
+            "Een eerste scan van de zorgplicht doen",
+            "De meldroute testen"
+          ],
+          "why": "Je kunt pas registreren als je weet dat je eronder valt, en de eigenaar en de scan komen vóór de test van de meldroute, die mensen en feiten nodig heeft."
+        },
+        {
+          "q": "Welke van deze dingen legt de wet op aan organisaties die eronder vallen? Selecteer alles wat past.",
+          "kind": "all",
+          "options": [
+            "Een zorgplicht: passende maatregelen",
+            "Een plicht om OT-onderdelen van de organisatie te certificeren",
+            "Registratie bij het NCSC",
+            "Het melden van ernstige incidenten"
+          ],
+          "answers": [
+            "Een zorgplicht: passende maatregelen",
+            "Registratie bij het NCSC",
+            "Het melden van ernstige incidenten"
+          ],
+          "why": "De wet legt de zorgplicht, de meldplicht en registratie op, met toezicht van een toezichthouder erbovenop. Certificaten voor onderdelen schrijft ze niet voor."
         }
       ],
       "situation": {
@@ -1884,18 +2002,7 @@ export default {
           "term": "NCSC",
           "def": "Nationaal Cyber Security Centrum: het centrale aanspreekpunt van de overheid voor cyberbeveiliging."
         }
-      ],
-      "teach": [
-        "NIS2 is een Europese richtlijn (Richtlijn (EU) 2022/2555) voor de cyberbeveiliging van belangrijke organisaties. Hij volgt de eerste NIS-richtlijn uit 2016 op en geldt voor veel meer sectoren en bedrijven.\n\nEen richtlijn werkt niet rechtstreeks: elk land moet hem omzetten in een eigen wet. De deadline daarvoor was 17 oktober 2024. Veel landen, waaronder Nederland, waren te laat.",
-        "In Nederland heet die wet de Cyberbeveiligingswet (Cbw). Hij vervangt de oudere Wet beveiliging netwerk- en informatiesystemen (Wbni). De Tweede Kamer stemde in op 15 april 2026, de Eerste Kamer op 7 juli 2026, en volgens het Staatsblad (2026, 187 en 189) geldt de wet sinds 15 augustus 2026.\n\nDe details staan in het Cyberbeveiligingsbesluit en ministeriële regelingen. Wetgeving kan nog bijgesteld worden: controleer de actuele stand bij het NCSC.",
-        "De wet legt vier dingen op. De zorgplicht (duty of care): passende maatregelen nemen om je systemen te beveiligen. De meldplicht (reporting obligation): ernstige incidenten snel melden. De registratieplicht (registration obligation): je inschrijven bij het NCSC (Nationaal Cyber Security Centrum) met je gegevens en sector. En toezicht: per sector houdt een toezichthouder in de gaten of je het doet; voor makers van elektronica, elektrische apparatuur, machines en voertuigen is dat de Rijksinspectie Digitale Infrastructuur (RDI).\n\nDaarbovenop is het bestuur zelf verantwoordelijk.",
-        "Voor de maakindustrie is dit nieuw. Volgens berichten van augustus 2026 vallen naar schatting ruim 8.000 Nederlandse organisaties onder de wet, en had kort na de start nog geen helft zich geregistreerd.\n\nOok wie er zelf niet onder valt, merkt het: klanten die wel onder de wet vallen, moeten hun leveranciers beoordelen. Een toeleverancier krijgt dus vragenlijsten en contracteisen over beveiliging.",
-        "Experts discussiëren over de lasten voor middelgrote bedrijven tegen de noodzaak, nu ransomware fabrieken stillegt.\n\nTypische fout: het zien als een IT-project. De wet legt de verantwoordelijkheid juist bij het bestuur, en de maatregelen raken ook inkoop, productie en HR. Scherpe vraag: “Hebben we vastgesteld of we onder de Cyberbeveiligingswet vallen, en staan we geregistreerd bij het NCSC?”"
-      ],
-      "example": {
-        "kind": "worked",
-        "text": "De directeur van een machinebouwer vraagt na een artikel over de nieuwe wet: “Wat moeten we de komende maand doen?”\n\nStap 1: vaststellen of we eronder vallen, aan de hand van sector en omvang (volgende les). Stap 2: zo ja, registreren bij het NCSC, via het portaal mijn.ncsc.nl. Stap 3: één eigenaar aanwijzen die het bestuur rapporteert. Stap 4: een eerste scan op de zorgplicht: wat hebben we al, wat ontbreekt? Stap 5: de meldroute testen: wie meldt, binnen welke tijd, waar? Stap 6: het bestuur de maatregelen laten goedkeuren."
-      }
+      ]
     },
     {
       "id": "eng.cyber.scope",
@@ -1914,6 +2021,93 @@ export default {
           "why": "Omvang alleen is niet genoeg: de sector moet ook in de wet staan. Kunststofproducten staan niet in de lijst van de maakindustrie. Zijn klanten in de voedingssector vallen er wel onder en stellen eisen."
         }
       ],
+      "parts": [
+        {
+          "id": "tests",
+          "title": "Twee toetsen: sector en omvang",
+          "teach": [
+            "Of je eronder valt, hangt af van twee toetsen: sector en omvang. De sectoren staan in twee bijlagen van NIS2 (Annex I en II).\n\nBijlage I bevat sectoren met hoge kritikaliteit, zoals energie, transport, banken, gezondheidszorg, drinkwater en digitale infrastructuur. Bijlage II bevat andere kritieke sectoren, zoals post, afvalbeheer, chemische stoffen, levensmiddelen, de maakindustrie voor bepaalde producten, digitale aanbieders en onderzoek."
+          ],
+          "why": [
+            "De wet richt zich op sectoren waarvan uitval de samenleving raakt, en op organisaties die groot genoeg zijn om ertoe te doen. Daarom is er een sectortoets en een omvangtoets, en je moet door beide heen."
+          ],
+          "simpler": [
+            "Denk aan een club met twee toelatingsregels: je moet in de juiste branche zitten en groot genoeg zijn. Voldoe je aan één en niet aan de ander, dan blijf je erbuiten. De bijlagen noemen de branches en de omvangregel is de tweede poort."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "manuf",
+          "title": "Welke productie telt mee",
+          "teach": [
+            "De maakindustrie in bijlage II gaat over het maken van: medische hulpmiddelen; computers, elektronische en optische producten; elektrische apparatuur; machines; motorvoertuigen en aanhangers; en andere transportmiddelen. Daarnaast zijn chemie en levensmiddelen (productie, verwerking en groothandel) aparte sectoren.\n\nNiet genoemd zijn bijvoorbeeld metaalproducten, kunststof en papier. De indeling volgt de Europese NACE-codes, in Nederland de SBI-code van je inschrijving bij de KvK. Het NCSC heeft een verwijsboom om het na te lopen."
+          ],
+          "why": [
+            "De lijst volgt een vaste Europese indeling van activiteiten, dus wat telt hangt af van wat je maakt, niet van hoe je jezelf noemt. Een product op de lijst haalt je erbinnen."
+          ],
+          "simpler": [
+            "Denk aan een bibliotheek die boeken op een vaste code sorteert. Een boek komt op de plank voor zijn onderwerp, niet voor wat de kaft zegt. Een bedrijf wordt gesorteerd op de activiteitencode in het KvK-register, dus je kijkt naar de code, niet naar de naam op de deur."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "size",
+          "title": "De omvangtoets",
+          "teach": [
+            "Dan de omvang. Vanaf een middelgrote onderneming (medium-sized enterprise) val je eronder: 50 of meer medewerkers, of een jaaromzet én een balanstotaal van elk meer dan €10 miljoen. Klein en micro vallen in de regel buiten de wet, op een paar uitzonderingen na, zoals bepaalde digitale diensten.\n\nGroot is 250 of meer medewerkers, of meer dan €50 miljoen omzet en meer dan €43 miljoen balans. Let op: bij een concern tellen gekoppelde bedrijven vaak mee, volgens de Europese definitie van het mkb."
+          ],
+          "why": [
+            "Grotere organisaties richten meer schade aan als ze uitvallen en kunnen meer bescherming betalen. De wet gebruikt de Europese omvangdefinitie zodat iedereen hetzelfde telt, ook gelieerde bedrijven."
+          ],
+          "simpler": [
+            "Denk aan een sportbond die clubs op grootte indeelt. De grootte van een club is niet alleen het team in jouw stad: hoort het bij een grotere club, dan telt de hele club mee. De wet telt bedrijven zo, dus een kleine dochter van een grote groep is misschien niet klein."
+          ],
+          "ask": [
+            "r0",
+            "r3"
+          ]
+        },
+        {
+          "id": "entity",
+          "title": "Essentieel of belangrijk",
+          "teach": [
+            "Wie eronder valt, is een essentiële entiteit (essential entity) of een belangrijke entiteit (important entity). Essentieel zijn vooral grote organisaties in bijlage I. Belangrijk is de rest, ook grote fabrikanten in bijlage II, zoals een grote machinebouwer of voedingsfabriek.\n\nDe plichten zijn dezelfde: zorgplicht, meldplicht, registratie. Het verschil zit in het toezicht en de hoogte van boetes: bij essentiële entiteiten controleert de toezichthouder uit zichzelf, bij belangrijke meestal pas na een signaal."
+          ],
+          "why": [
+            "Uitval bij grote aanbieders van vitale diensten raakt het meest, dus toezichthouders letten daar op zonder op een probleem te wachten. Voor de rest volstaat een controle na een signaal. De plichten zijn gelijk; alleen het toezicht verschilt."
+          ],
+          "simpler": [
+            "Denk aan een inspecteur voor de gezondheidszorg. Een groot ziekenhuis krijgt elk jaar zonder reden een bezoek. Een kleine bakker wordt vooral na een klacht gecontroleerd. De regels zijn voor beide gelijk; de hoeveelheid inspectie en de hoogte van de boete verschillen."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "supply",
+          "title": "Toch in de keten",
+          "teach": [
+            "Wie zelf buiten de wet valt, kan als ketenpartner (supply chain partner) toch eisen krijgen: een klant onder de wet moet zijn toeleveranciers beoordelen.\n\nTypische fouten: alleen de Nederlandse BV tellen terwijl het concern veel groter is, of denken “wij maken onderdelen, dus niet wij” terwijl het om elektrische apparatuur gaat. Experts wijzen erop dat de grens soms onduidelijk is; laat het bij twijfel juridisch toetsen. Scherpe vraag: “Wat is onze SBI-code, en hoe groot zijn we inclusief het concern?”"
+          ],
+          "why": [
+            "Aanvallers bereiken een groot doelwit via kleine leveranciers, dus klanten die onder de wet vallen moeten hun keten controleren. Een leverancier buiten de wet krijgt toch eisen via het contract."
+          ],
+          "simpler": [
+            "Denk aan een ketting, die zo sterk is als zijn zwakste schakel. Een klant die onder de wet valt moet laten zien dat de hele keten houdt, dus hij test elke schakel. Een leverancier die niet onder de wet valt wordt toch getest, via vragen en contractvoorwaarden."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Drie bedrijven, alle drie zelfstandig.\n\nA maakt elektromotoren, 140 medewerkers. Stap 1, sector: elektrische apparatuur, bijlage II. Stap 2, omvang: 140 is middelgroot. Dus: belangrijke entiteit.\n\nB is een voedingsproducent met 400 medewerkers en €120 miljoen omzet. Sector: levensmiddelen, bijlage II. Omvang: groot. Toch belangrijke entiteit, omdat levensmiddelen in bijlage II staat.\n\nC is een metaalponserij met 80 medewerkers die aan autofabrikanten levert. Sector: metaalproducten, niet in de bijlagen. Dus zelf niet, maar als ketenpartner van de autofabrikant krijgt C wel eisen."
+          },
+          "ask": [
+            "r5"
+          ]
+        }
+      ],
       "said": "Wat de jurist zegt: “Eerst de SBI-code, dan de omvang met het hele concern erbij. Pas dan weten we of we belangrijk, essentieel of geen van beide zijn.”",
       "recall": [
         {
@@ -1928,12 +2122,15 @@ export default {
           "why": "Dat is de grens van een middelgrote onderneming. Klein en micro vallen in de regel buiten de wet."
         },
         {
-          "q": "Vier zelfstandige bedrijven: (1) een machinebouwer met 60 medewerkers; (2) een zuivelfabriek met 30 medewerkers, €25 miljoen omzet en €14 miljoen balans; (3) een kunststof spuitgieterij met 300 medewerkers; (4) een elektronica-assemblage met 40 medewerkers, €12 miljoen omzet en €8 miljoen balans. Hoeveel vallen er zelf onder de wet?",
-          "number": 2,
-          "tolerance": 0.5,
-          "unit": "bedrijven",
-          "hint": "Toets elk bedrijf twee keer: staat de sector in de bijlagen, en haalt het de omvangsgrens met medewerkers of met omzet én balans?",
-          "why": "(1) machines en 60 medewerkers: ja. (2) levensmiddelen, omzet en balans beide boven €10 miljoen: ja. (3) kunststof staat niet in de bijlagen: nee. (4) minder dan 50 medewerkers en balans niet boven €10 miljoen: klein, dus nee. Samen 2."
+          "q": "Een kunststofspuitgieter met 300 medewerkers vraagt of de wet voor hem geldt. Wat zeg je?",
+          "options": [
+            "Waarschijnlijk niet op sector, maar als leverancier kan het bedrijf eisen krijgen",
+            "Ja, want het heeft meer dan 250 medewerkers, ongeacht de sector",
+            "Ja, want fabrikanten vallen er boven de 50 medewerkers onder",
+            "Nee, en zijn klanten vragen niets van het bedrijf"
+          ],
+          "answer": "Waarschijnlijk niet op sector, maar als leverancier kan het bedrijf eisen krijgen",
+          "why": "Kunststof staat niet in de bijlagen, dus de sectortoets mislukt ook bij een groot bedrijf. Klanten die onder de wet vallen kunnen er toch eisen aan doorgeven."
         },
         {
           "q": "Een voedingsfabriek heeft 500 medewerkers. Wat voor entiteit is hij in de regel?",
@@ -1956,6 +2153,46 @@ export default {
           ],
           "answer": "Laat het toetsen: gekoppelde bedrijven tellen vaak mee",
           "why": "Voor de omvang volgt de wet de Europese mkb-definitie, waarin gekoppelde en partnerbedrijven vaak meetellen. Dan kan de BV toch boven de grens komen."
+        },
+        {
+          "q": "Welke van deze makers staan in de productielijst van de wet (bijlage II)? Selecteer alles wat past.",
+          "kind": "all",
+          "options": [
+            "Een maker van medische hulpmiddelen",
+            "Een maker van kunststofproducten",
+            "Een maker van machines",
+            "Een metaalstampbedrijf",
+            "Een maker van elektrische apparatuur"
+          ],
+          "answers": [
+            "Een maker van medische hulpmiddelen",
+            "Een maker van machines",
+            "Een maker van elektrische apparatuur"
+          ],
+          "why": "Medische hulpmiddelen, machines en elektrische apparatuur staan op de lijst. Metaalproducten en kunststof niet, al kunnen zulke makers wel leverancier van een klant onder de wet zijn."
+        },
+        {
+          "q": "Koppel elk bedrijf aan hoe de wet het behandelt.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Maker van elektromotoren met 140 medewerkers",
+              "Belangrijke entiteit, valt er zelf onder"
+            ],
+            [
+              "Metaalstampbedrijf met 80 medewerkers dat autofabrikanten levert",
+              "Valt er zelf niet onder, maar krijgt leverancierseisen"
+            ],
+            [
+              "Een grote ziekenhuisgroep",
+              "Essentiële entiteit"
+            ],
+            [
+              "Een elektronica-assembleur met 40 medewerkers en een klein balanstotaal",
+              "Klein, dus in de regel buiten de wet"
+            ]
+          ],
+          "why": "Sector en omvang beslissen. Elektrische apparatuur staat in bijlage II en 140 medewerkers is middelgroot; een grote organisatie in bijlage I is essentieel; metaalproducten staan niet op de lijst; kleine bedrijven vallen er in de regel buiten."
         }
       ],
       "situation": {
@@ -1994,18 +2231,7 @@ export default {
           "term": "Ketenpartner",
           "def": "Leverancier of afnemer in de keten, die via contracten beveiligingseisen kan krijgen."
         }
-      ],
-      "teach": [
-        "Of je eronder valt, hangt af van twee toetsen: sector en omvang. De sectoren staan in twee bijlagen van NIS2 (Annex I en II).\n\nBijlage I bevat sectoren met hoge kritikaliteit, zoals energie, transport, banken, gezondheidszorg, drinkwater en digitale infrastructuur. Bijlage II bevat andere kritieke sectoren, zoals post, afvalbeheer, chemische stoffen, levensmiddelen, de maakindustrie voor bepaalde producten, digitale aanbieders en onderzoek.",
-        "De maakindustrie in bijlage II gaat over het maken van: medische hulpmiddelen; computers, elektronische en optische producten; elektrische apparatuur; machines; motorvoertuigen en aanhangers; en andere transportmiddelen. Daarnaast zijn chemie en levensmiddelen (productie, verwerking en groothandel) aparte sectoren.\n\nNiet genoemd zijn bijvoorbeeld metaalproducten, kunststof en papier. De indeling volgt de Europese NACE-codes, in Nederland de SBI-code van je inschrijving bij de KvK. Het NCSC heeft een verwijsboom om het na te lopen.",
-        "Dan de omvang. Vanaf een middelgrote onderneming (medium-sized enterprise) val je eronder: 50 of meer medewerkers, of een jaaromzet én een balanstotaal van elk meer dan €10 miljoen. Klein en micro vallen in de regel buiten de wet, op een paar uitzonderingen na, zoals bepaalde digitale diensten.\n\nGroot is 250 of meer medewerkers, of meer dan €50 miljoen omzet en meer dan €43 miljoen balans. Let op: bij een concern tellen gekoppelde bedrijven vaak mee, volgens de Europese definitie van het mkb.",
-        "Wie eronder valt, is een essentiële entiteit (essential entity) of een belangrijke entiteit (important entity). Essentieel zijn vooral grote organisaties in bijlage I. Belangrijk is de rest, ook grote fabrikanten in bijlage II, zoals een grote machinebouwer of voedingsfabriek.\n\nDe plichten zijn dezelfde: zorgplicht, meldplicht, registratie. Het verschil zit in het toezicht en de hoogte van boetes: bij essentiële entiteiten controleert de toezichthouder uit zichzelf, bij belangrijke meestal pas na een signaal.",
-        "Wie zelf buiten de wet valt, kan als ketenpartner (supply chain partner) toch eisen krijgen: een klant onder de wet moet zijn toeleveranciers beoordelen.\n\nTypische fouten: alleen de Nederlandse BV tellen terwijl het concern veel groter is, of denken “wij maken onderdelen, dus niet wij” terwijl het om elektrische apparatuur gaat. Experts wijzen erop dat de grens soms onduidelijk is; laat het bij twijfel juridisch toetsen. Scherpe vraag: “Wat is onze SBI-code, en hoe groot zijn we inclusief het concern?”"
-      ],
-      "example": {
-        "kind": "worked",
-        "text": "Drie bedrijven, alle drie zelfstandig.\n\nA maakt elektromotoren, 140 medewerkers. Stap 1, sector: elektrische apparatuur, bijlage II. Stap 2, omvang: 140 is middelgroot. Dus: belangrijke entiteit.\n\nB is een voedingsproducent met 400 medewerkers en €120 miljoen omzet. Sector: levensmiddelen, bijlage II. Omvang: groot. Toch belangrijke entiteit, omdat levensmiddelen in bijlage II staat.\n\nC is een metaalponserij met 80 medewerkers die aan autofabrikanten levert. Sector: metaalproducten, niet in de bijlagen. Dus zelf niet, maar als ketenpartner van de autofabrikant krijgt C wel eisen."
-      }
+      ]
     },
     {
       "id": "eng.cyber.dutyofcare",
@@ -2022,6 +2248,96 @@ export default {
           ],
           "answer": "Het bestuur, dat ze goedkeurt en erop toeziet",
           "why": "NIS2 legt de verantwoordelijkheid bij het bestuur: goedkeuren, toezien op de uitvoering en zelf training volgen."
+        }
+      ],
+      "parts": [
+        {
+          "id": "appropriate",
+          "title": "Wat “passend” betekent",
+          "teach": [
+            "De zorgplicht vraagt passende maatregelen (appropriate measures): technisch, operationeel en organisatorisch, om risico’s voor je netwerk- en informatiesystemen te beheersen en de gevolgen van incidenten te voorkomen of te beperken.\n\nEen passende maatregel staat in verhouding tot het risico, de omvang van het bedrijf en de kosten. Een middelgrote fabriek hoeft niet te doen wat een bank doet. De aanpak is breed (all-hazards): ook brand of een stroomstoring tellen mee."
+          ],
+          "why": [
+            "Risico’s verschillen per fabriek, dus een vaste lijst maatregelen zou voor sommigen te zwaar en voor anderen te licht zijn. Evenredigheid vragen dwingt je de gemaakte keuze te verantwoorden."
+          ],
+          "simpler": [
+            "Denk aan het slot op een huis. Een huisje in een rustig dorp heeft een degelijk slot nodig, een juwelier een kluis. Geen van beide is fout: het slot past bij wat erin zit en wat het kost. De zorgplicht vraagt hetzelfde van een fabriek."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "ten",
+          "title": "De tien onderwerpen",
+          "teach": [
+            "NIS2 (artikel 21) noemt tien onderwerpen die je minstens moet regelen: risicoanalyse en beleid; incidentbehandeling; bedrijfscontinuïteit (business continuity), met back-ups, herstel en crisisbeheer; ketenbeveiliging (supply chain security); beveiliging bij aanschaf, ontwikkeling en onderhoud, inclusief kwetsbaarheden; toetsen of de maatregelen werken; basishygiëne en training; versleuteling (cryptografie); personeel, toegangsbeheer en assetbeheer; en MFA en beveiligde communicatie.\n\nIn Nederland werkt het Cyberbeveiligingsbesluit dit verder uit."
+          ],
+          "why": [
+            "Een fabriek kan via veel routes falen, van een slechte leverancier tot een ontbrekende back-up. Tien gebieden benoemen voorkomt dat je één deur bewaakt terwijl een andere openstaat."
+          ],
+          "simpler": [
+            "Denk aan een veiligheidscheck van een huis. Je kijkt naar deuren, ramen, rookmelder, groepenkast en verzekering, niet alleen naar de voordeur. De tien onderwerpen zijn die checklist voor cyberrisico’s, zodat geen gebied vergeten wordt."
+          ],
+          "ask": [
+            "r3",
+            "r4"
+          ]
+        },
+        {
+          "id": "board",
+          "title": "De directie is aanspreekbaar",
+          "teach": [
+            "De bestuursverantwoordelijkheid (management accountability) is nieuw en scherp. Het bestuur keurt de maatregelen goed, ziet toe op de uitvoering en volgt zelf een training om risico’s te kunnen beoordelen. Bestuurders kunnen erop worden aangesproken: de Cyberbeveiligingswet kent een persoonlijke boete tot €25.000, en bij essentiële entiteiten kan de toezichthouder in het uiterste geval de rechter vragen een bestuurder te schorsen.\n\nVoor de consultant: dit is een onderwerp voor de directievergadering, niet alleen voor IT."
+          ],
+          "why": [
+            "Maatregelen kosten geld en raken elke afdeling, en alleen de directie kan beide toewijzen. Door de directie aanspreekbaar te maken laat de wet beveiliging beslissen waar het budget zit."
+          ],
+          "simpler": [
+            "Denk aan een schip. De bemanning doet het dagelijks werk, maar de kapitein is aanspreekbaar voor de reis en moet de risico’s kennen. Een directie keurt goed, houdt toezicht en leert als een kapitein, want ze kan haar verantwoordelijkheid niet aan de machinekamer overdragen."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "supervision",
+          "title": "Toezicht en boetes",
+          "teach": [
+            "Het toezicht verschilt. Bij essentiële entiteiten controleert de toezichthouder ook zonder aanleiding. Bij belangrijke entiteiten is er toezicht achteraf (ex post supervision): meestal pas na een incident of signaal.\n\nNIS2 zet de maximale boetes op minstens €10 miljoen of 2% van de wereldwijde jaaromzet voor essentiële entiteiten, en €7 miljoen of 1,4% voor belangrijke, telkens het hoogste bedrag. De Cyberbeveiligingswet neemt precies deze maxima over voor overtreding van de zorgplicht en de meldplicht, en tot €1 miljoen voor andere overtredingen."
+          ],
+          "why": [
+            "Een toezichthouder kan niet iedereen altijd controleren. Hij kijkt vooruit bij sectoren waar uitval het hardst raakt en reageert voor de rest na een signaal. Boetes zijn aan omzet gekoppeld, zodat ze ook grote bedrijven raken."
+          ],
+          "simpler": [
+            "Denk aan een brandweer die ziekenhuizen elk jaar inspecteert, maar een kleine winkel alleen na een klacht bezoekt. De regels zijn gelijk; de controles verschillen. Hoge boetes zijn aan omzet gekoppeld, dus ze raken ook een groot bedrijf."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "practice",
+          "title": "Naleving is geen tool",
+          "teach": [
+            "Praktisch: leg de tien onderwerpen naast wat er al is, zoals een kwaliteitssysteem met PDCA (plan-do-check-act). ISO 27001 of IEC 62443-2-1 kunnen als kader dienen; certificering is voor de meeste bedrijven niet verplicht, en daarover verschillen adviseurs van mening.\n\nTypische fouten: een tool kopen en het compliance noemen, of een beleid van 200 pagina’s dat niemand leest. Scherpe vraag: “Welke van de tien onderwerpen kunnen we vandaag met bewijs laten zien?”"
+          ],
+          "why": [
+            "Een tool is één maatregel, terwijl de zorgplicht tien onderwerpen omvat en bewijs vraagt dat je kunt tonen. De onderwerpen naast wat je al hebt leggen laat de gaten zien."
+          ],
+          "simpler": [
+            "Denk aan een schoolrapport. Eén duur boek kopen is niet overgaan. Je loopt elk vak langs, ziet welke goed en welke zwak zijn en maakt een plan. De eerste scan doet dat voor de tien onderwerpen: wat is op orde, half gedaan of ontbreekt."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Een machinebouwer van 180 medewerkers, een belangrijke entiteit, doet een eerste scan op de tien onderwerpen. Op orde: MFA op mail, offline back-ups, een assetlijst van kantoor. Half: een beleid zonder risicoanalyse, training alleen voor nieuwe medewerkers. Ontbreekt: een incidentprocedure met meldtermijnen, eisen aan leveranciers met toegang op afstand, een hersteltest van de back-ups, en een assetlijst van de fabriek.",
+            "ask": "Welke drie dingen pak je als eerste aan, en waarom die?",
+            "reveal": "Eerst de incidentprocedure met meldtermijnen: de meldplicht geldt meteen, en zonder procedure haal je 24 uur niet. Dan ketenbeveiliging voor toegang op afstand: dat is een veelgebruikte binnenkomstroute. Dan de hersteltest: een back-up die nooit is teruggezet, is een hoop, geen maatregel.\n\nDaarna de risicoanalyse, want die onderbouwt alles, en de assetlijst van de fabriek."
+          },
+          "ask": [
+            "r5"
+          ]
         }
       ],
       "said": "Wat de directeur zegt: “Ik moet hiervoor tekenen? Dan wil ik elk kwartaal een overzicht van waar we staan.”",
@@ -2066,6 +2382,59 @@ export default {
           ],
           "answer": "Eisen aan de toegang op afstand van de machinebouwer",
           "why": "Ketenbeveiliging gaat over de risico’s van leveranciers en dienstverleners, zoals hun toegang tot je systemen."
+        },
+        {
+          "q": "Welke van deze onderwerpen horen bij de tien onderwerpen van de zorgplicht (artikel 21)? Selecteer alles wat past.",
+          "kind": "all",
+          "options": [
+            "Bedrijfscontinuïteit, met back-ups en crisisbeheer",
+            "Een verplicht ISO 27001-certificaat voor de zorgplicht",
+            "Beveiliging van de toeleveringsketen",
+            "Eén vast antivirusmerk voor de zorgplicht",
+            "MFA en beveiligde communicatie"
+          ],
+          "answers": [
+            "Bedrijfscontinuïteit, met back-ups en crisisbeheer",
+            "Beveiliging van de toeleveringsketen",
+            "MFA en beveiligde communicatie"
+          ],
+          "why": "Continuïteit, ketenbeveiliging en MFA met beveiligde communicatie horen bij de tien onderwerpen. De zorgplicht schrijft geen certificaat en geen merk voor."
+        },
+        {
+          "q": "Een fabrieksdirecteur koopt een dure monitoringtool en zegt: “Nu voldoen we aan de zorgplicht.” Wat is het probleem?",
+          "options": [
+            "De zorgplicht omvat tien onderwerpen en vraagt bewijs; een tool is één maatregel",
+            "De tool moet eerst door het NCSC gecertificeerd worden",
+            "Niets: voor een middelgrote fabriek is één goede tool genoeg",
+            "De tool moet jaarlijks vervangen worden om te voldoen"
+          ],
+          "answer": "De zorgplicht omvat tien onderwerpen en vraagt bewijs; een tool is één maatregel",
+          "why": "Naleving toon je door de tien onderwerpen naast wat er is te leggen en bewijs te bewaren. Eén tool laat de meeste onderwerpen onaangeroerd."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke term aan wat hij betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Essentiële entiteit",
+              "De toezichthouder controleert ook zonder aanleiding"
+            ],
+            [
+              "Belangrijke entiteit",
+              "Wordt vooral na een incident of signaal gecontroleerd"
+            ],
+            [
+              "Bestuurder",
+              "Kan persoonlijk beboet worden, tot €25.000"
+            ],
+            [
+              "Passende maatregel",
+              "Evenredig aan risico, omvang en kosten"
+            ]
+          ],
+          "why": "Het toezicht verschilt per soort entiteit; de directie is persoonlijk aanspreekbaar; “passend” betekent altijd evenredig."
         }
       ],
       "situation": {
@@ -2100,20 +2469,7 @@ export default {
           "term": "Toezicht achteraf",
           "def": "Toezicht dat meestal pas start na een incident of signaal; geldt voor belangrijke entiteiten."
         }
-      ],
-      "teach": [
-        "De zorgplicht vraagt passende maatregelen (appropriate measures): technisch, operationeel en organisatorisch, om risico’s voor je netwerk- en informatiesystemen te beheersen en de gevolgen van incidenten te voorkomen of te beperken.\n\nEen passende maatregel staat in verhouding tot het risico, de omvang van het bedrijf en de kosten. Een middelgrote fabriek hoeft niet te doen wat een bank doet. De aanpak is breed (all-hazards): ook brand of een stroomstoring tellen mee.",
-        "NIS2 (artikel 21) noemt tien onderwerpen die je minstens moet regelen: risicoanalyse en beleid; incidentbehandeling; bedrijfscontinuïteit (business continuity), met back-ups, herstel en crisisbeheer; ketenbeveiliging (supply chain security); beveiliging bij aanschaf, ontwikkeling en onderhoud, inclusief kwetsbaarheden; toetsen of de maatregelen werken; basishygiëne en training; versleuteling (cryptografie); personeel, toegangsbeheer en assetbeheer; en MFA en beveiligde communicatie.\n\nIn Nederland werkt het Cyberbeveiligingsbesluit dit verder uit.",
-        "De bestuursverantwoordelijkheid (management accountability) is nieuw en scherp. Het bestuur keurt de maatregelen goed, ziet toe op de uitvoering en volgt zelf een training om risico’s te kunnen beoordelen. Bestuurders kunnen erop worden aangesproken: de Cyberbeveiligingswet kent een persoonlijke boete tot €25.000, en bij essentiële entiteiten kan de toezichthouder in het uiterste geval de rechter vragen een bestuurder te schorsen.\n\nVoor de consultant: dit is een onderwerp voor de directievergadering, niet alleen voor IT.",
-        "Het toezicht verschilt. Bij essentiële entiteiten controleert de toezichthouder ook zonder aanleiding. Bij belangrijke entiteiten is er toezicht achteraf (ex post supervision): meestal pas na een incident of signaal.\n\nNIS2 zet de maximale boetes op minstens €10 miljoen of 2% van de wereldwijde jaaromzet voor essentiële entiteiten, en €7 miljoen of 1,4% voor belangrijke, telkens het hoogste bedrag. De Cyberbeveiligingswet neemt precies deze maxima over voor overtreding van de zorgplicht en de meldplicht, en tot €1 miljoen voor andere overtredingen.",
-        "Praktisch: leg de tien onderwerpen naast wat er al is, zoals een kwaliteitssysteem met PDCA (plan-do-check-act). ISO 27001 of IEC 62443-2-1 kunnen als kader dienen; certificering is voor de meeste bedrijven niet verplicht, en daarover verschillen adviseurs van mening.\n\nTypische fouten: een tool kopen en het compliance noemen, of een beleid van 200 pagina’s dat niemand leest. Scherpe vraag: “Welke van de tien onderwerpen kunnen we vandaag met bewijs laten zien?”"
-      ],
-      "example": {
-        "kind": "faded",
-        "text": "Een machinebouwer van 180 medewerkers, een belangrijke entiteit, doet een eerste scan op de tien onderwerpen. Op orde: MFA op mail, offline back-ups, een assetlijst van kantoor. Half: een beleid zonder risicoanalyse, training alleen voor nieuwe medewerkers. Ontbreekt: een incidentprocedure met meldtermijnen, eisen aan leveranciers met toegang op afstand, een hersteltest van de back-ups, en een assetlijst van de fabriek.",
-        "ask": "Welke drie dingen pak je als eerste aan, en waarom die?",
-        "reveal": "Eerst de incidentprocedure met meldtermijnen: de meldplicht geldt meteen, en zonder procedure haal je 24 uur niet. Dan ketenbeveiliging voor toegang op afstand: dat is een veelgebruikte binnenkomstroute. Dan de hersteltest: een back-up die nooit is teruggezet, is een hoop, geen maatregel.\n\nDaarna de risicoanalyse, want die onderbouwt alles, en de assetlijst van de fabriek."
-      }
+      ]
     },
     {
       "id": "eng.cyber.reporting",
@@ -2130,6 +2486,95 @@ export default {
           ],
           "answer": "Maandag om 03:00, binnen 24 uur",
           "why": "De vroegtijdige waarschuwing moet binnen 24 uur nadat je je bewust werd van een significant incident. De klok loopt ook in het weekend."
+        }
+      ],
+      "parts": [
+        {
+          "id": "significant",
+          "title": "Wat significant is",
+          "teach": [
+            "De meldplicht geldt voor een significant incident: een incident dat ernstige verstoring van je dienst of financieel verlies veroorzaakt of kan veroorzaken, of anderen aanzienlijke schade kan berokkenen. Een ministeriële regeling geeft drempelwaarden die bepalen wanneer dat zo is.\n\nIn de praktijk is ransomware die een productielijn of de levering stillegt bijna altijd significant. Bij twijfel adviseren de meeste juristen: melden."
+          ],
+          "why": [
+            "De wet wil horen van incidenten die zich kunnen verspreiden of anderen kunnen schaden, niet van elke virusmelding. Ernstige verstoring of financieel verlies is de grens tussen routineruis en iets wat een autoriteit moet zien."
+          ],
+          "simpler": [
+            "Denk aan een brandweer die gebeld wil worden voor een echte brand, niet voor aangebrande toast. Een significant incident is de echte brand: een klap die je dienst kan stilleggen of veel geld kan kosten. Een kleine, beperkte ergernis telt niet."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "three",
+          "title": "Drie meldingen",
+          "teach": [
+            "NIS2 (artikel 23) kent drie stappen. De vroegtijdige waarschuwing (early warning): binnen 24 uur nadat je je bewust werd van het incident, met de vraag of er vermoedelijk kwade opzet is en of het andere landen kan raken. De incidentmelding (incident notification): binnen 72 uur, met een eerste inschatting van ernst en gevolgen en, als je die hebt, sporen van de aanval (indicators of compromise).\n\nHet eindrapport (final report): binnen een maand na de incidentmelding, met beschrijving, oorzaak, maatregelen en eventuele grensoverschrijdende gevolgen."
+          ],
+          "why": [
+            "Aan het begin is weinig bekend maar kunnen anderen risico lopen, dus de eerste stap is een snelle waarschuwing. Details komen pas na onderzoek, dus de wet spreidt de meldingen over drie stappen in plaats van te wachten."
+          ],
+          "simpler": [
+            "Denk aan een auto-ongeluk. Eerst bel je meteen het alarmnummer: er is een ongeluk gebeurd. Even later geef je de politie een eerste beschrijving. Weken later schrijf je het volledige rapport met de oorzaak. De drie meldingen werken zo."
+          ],
+          "ask": [
+            "r0",
+            "r1"
+          ]
+        },
+        {
+          "id": "progress",
+          "title": "Voortgangs- en tussenrapport",
+          "teach": [
+            "Is het incident na een maand nog niet voorbij, dan stuur je een voortgangsrapport, en het eindrapport binnen een maand nadat het is afgehandeld. Vraagt het CSIRT of de toezichthouder erom, dan stuur je ook een tussentijds verslag.\n\nJe meldt bij je CSIRT (het team dat helpt bij incidenten; voor de meeste fabrikanten het NCSC) en bij je toezichthouder, via het meldportaal van de overheid. Raakt het incident je klanten, dan moet je ook hen waar nodig zonder vertraging informeren."
+          ],
+          "why": [
+            "Sommige incidenten lopen weken door. Een voortgangsrapport houdt de autoriteit op de hoogte zolang het duurt, en het eindrapport wacht tot het is afgehandeld. Een tussenrapport stuur je alleen op verzoek."
+          ],
+          "simpler": [
+            "Denk aan een bouwplaats die door een overstroming vertraagd is. De eigenaar krijgt een voortgangsbericht zolang het werk duurt en een eindrapport als het klaar is. Vraagt de gemeente tussendoor om een update, dan stuur je die ook."
+          ],
+          "ask": [
+            "r5"
+          ]
+        },
+        {
+          "id": "others",
+          "title": "Andere meldingen ernaast",
+          "teach": [
+            "Er lopen vaak andere plichten naast. Zijn persoonsgegevens gelekt, dan is het ook een datalek (personal data breach), dat je volgens de AVG (de privacywet, GDPR) binnen 72 uur meldt bij de Autoriteit Persoonsgegevens, tenzij het waarschijnlijk geen risico geeft voor de betrokkenen. Daarnaast: aangifte bij de politie, je verzekeraar, die vaak een eigen termijn heeft, en klanten volgens contract.\n\nDe klok begint als je je bewust wordt van het incident, niet als het onderzoek klaar is."
+          ],
+          "why": [
+            "Eén incident kan meerdere regels tegelijk raken, elk met een eigen autoriteit en klok. Ze naast elkaar laten lopen gaat sneller dan na elkaar, en elke klok start zodra je het weet."
+          ],
+          "simpler": [
+            "Denk aan een inbraak in een winkel. Je meldt het bij de politie, de verzekeraar en de verhuurder, elk met een eigen formulier en termijn. Een cyberincident raakt ook meerdere partijen tegelijk, en de klokken starten zodra je het merkt."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "prepare",
+          "title": "Voorbereiden voordat het gebeurt",
+          "teach": [
+            "Voorbereiden is alles. Leg vast wie beslist of iets significant is, wie meldt, waar de inloggegevens van het meldportaal liggen, en zorg dat dat ook in het weekend werkt. Experts discussiëren over vroeg melden met halve informatie of wachten op zekerheid; de wet kiest voor vroeg.\n\nTypische fout: op uur 60 ontdekken dat niemand weet hoe je moet melden. Scherpe vraag: “Wie beslist bij ons binnen een paar uur of een incident significant is, ook op zondag?”"
+          ],
+          "why": [
+            "De eerste 72 uur gaan snel voorbij, vaak op een ongelukkig moment zoals een weekend. Als rollen en logins vooraf geregeld zijn, hoeft niemand midden in een crisis de procedure te bedenken."
+          ],
+          "simpler": [
+            "Denk aan een ontruimingsoefening. Op de dag van een echte brand lees je het plan niet; iedereen weet al wie belt, wie leidt en waar je verzamelt. Een meldplan met namen en een werkende login doet hetzelfde bij een cyberincident."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Donderdag 15:00 ziet een operator dat bestanden op een HMI niet meer openen. Donderdag 18:00 bevestigt IT: ransomware, en de lijn ligt stil. Op dat moment is het bedrijf zich bewust van een significant incident.\n\nDe vroegtijdige waarschuwing moet dus uiterlijk vrijdag 18:00 binnen zijn, de incidentmelding uiterlijk zondag 18:00. Het bedrijf stuurt de incidentmelding op zaterdag om 11:00. Het incident is na tien dagen afgehandeld.",
+            "ask": "Wanneer moet het eindrapport uiterlijk binnen zijn, en welke andere melding check je als ook klantgegevens versleuteld zijn?",
+            "reveal": "Een maand na de incidentmelding van zaterdag 11:00: uiterlijk op dezelfde datum een maand later. Omdat het incident binnen die maand is afgehandeld, is geen voortgangsrapport nodig.\n\nZijn er ook persoonsgegevens geraakt, dan is het een datalek: binnen 72 uur na ontdekking melden bij de Autoriteit Persoonsgegevens, apart van de melding onder de Cyberbeveiligingswet."
+          },
+          "ask": [
+            "r2"
+          ]
         }
       ],
       "said": "Wat de crisismanager zegt: “Het onderzoek loopt nog, maar de 24-uursmelding gaat er nu uit. Aanvullen kan later.”",
@@ -2174,6 +2619,44 @@ export default {
           ],
           "answer": "Een datalekmelding bij de Autoriteit Persoonsgegevens",
           "why": "De AVG heeft een eigen meldplicht voor datalekken. Die loopt naast de meldplicht van de Cyberbeveiligingswet."
+        },
+        {
+          "q": "Welke van deze incidenten zijn waarschijnlijk significant? Selecteer alles wat past.",
+          "kind": "all",
+          "options": [
+            "Een incident waarbij ransomware een productielijn stilzet",
+            "Een incident waarbij een spamfilter een phishingmail blokkeert",
+            "Een incident dat de leveringen aan klanten dagenlang stilzet",
+            "Een incident waarbij een medewerker een vergeten wachtwoord reset"
+          ],
+          "answers": [
+            "Een incident waarbij ransomware een productielijn stilzet",
+            "Een incident dat de leveringen aan klanten dagenlang stilzet"
+          ],
+          "why": "Een significant incident veroorzaakt of kan ernstige verstoring of financieel verlies veroorzaken. Een geblokkeerde phishingmail of een wachtwoordreset is routine."
+        },
+        {
+          "q": "Koppel elke melding aan haar termijn of moment.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Vroegtijdige waarschuwing",
+              "Binnen 24 uur nadat je het weet"
+            ],
+            [
+              "Incidentmelding",
+              "Binnen 72 uur, met een eerste beoordeling"
+            ],
+            [
+              "Eindrapport",
+              "Binnen een maand na de melding"
+            ],
+            [
+              "Voortgangsrapport",
+              "Als het incident na een maand nog loopt"
+            ]
+          ],
+          "why": "De drie stappen lopen op 24 uur, 72 uur en een maand; duurt het incident langer, dan houdt een voortgangsrapport de autoriteit op de hoogte."
         }
       ],
       "situation": {
@@ -2212,20 +2695,7 @@ export default {
           "term": "Datalek",
           "def": "Incident waarbij persoonsgegevens zijn gelekt; volgens de AVG binnen 72 uur te melden."
         }
-      ],
-      "teach": [
-        "De meldplicht geldt voor een significant incident: een incident dat ernstige verstoring van je dienst of financieel verlies veroorzaakt of kan veroorzaken, of anderen aanzienlijke schade kan berokkenen. Een ministeriële regeling geeft drempelwaarden die bepalen wanneer dat zo is.\n\nIn de praktijk is ransomware die een productielijn of de levering stillegt bijna altijd significant. Bij twijfel adviseren de meeste juristen: melden.",
-        "NIS2 (artikel 23) kent drie stappen. De vroegtijdige waarschuwing (early warning): binnen 24 uur nadat je je bewust werd van het incident, met de vraag of er vermoedelijk kwade opzet is en of het andere landen kan raken. De incidentmelding (incident notification): binnen 72 uur, met een eerste inschatting van ernst en gevolgen en, als je die hebt, sporen van de aanval (indicators of compromise).\n\nHet eindrapport (final report): binnen een maand na de incidentmelding, met beschrijving, oorzaak, maatregelen en eventuele grensoverschrijdende gevolgen.",
-        "Is het incident na een maand nog niet voorbij, dan stuur je een voortgangsrapport, en het eindrapport binnen een maand nadat het is afgehandeld. Vraagt het CSIRT of de toezichthouder erom, dan stuur je ook een tussentijds verslag.\n\nJe meldt bij je CSIRT (het team dat helpt bij incidenten; voor de meeste fabrikanten het NCSC) en bij je toezichthouder, via het meldportaal van de overheid. Raakt het incident je klanten, dan moet je ook hen waar nodig zonder vertraging informeren.",
-        "Er lopen vaak andere plichten naast. Zijn persoonsgegevens gelekt, dan is het ook een datalek (personal data breach), dat je volgens de AVG (de privacywet, GDPR) binnen 72 uur meldt bij de Autoriteit Persoonsgegevens, tenzij het waarschijnlijk geen risico geeft voor de betrokkenen. Daarnaast: aangifte bij de politie, je verzekeraar, die vaak een eigen termijn heeft, en klanten volgens contract.\n\nDe klok begint als je je bewust wordt van het incident, niet als het onderzoek klaar is.",
-        "Voorbereiden is alles. Leg vast wie beslist of iets significant is, wie meldt, waar de inloggegevens van het meldportaal liggen, en zorg dat dat ook in het weekend werkt. Experts discussiëren over vroeg melden met halve informatie of wachten op zekerheid; de wet kiest voor vroeg.\n\nTypische fout: op uur 60 ontdekken dat niemand weet hoe je moet melden. Scherpe vraag: “Wie beslist bij ons binnen een paar uur of een incident significant is, ook op zondag?”"
-      ],
-      "example": {
-        "kind": "faded",
-        "text": "Donderdag 15:00 ziet een operator dat bestanden op een HMI niet meer openen. Donderdag 18:00 bevestigt IT: ransomware, en de lijn ligt stil. Op dat moment is het bedrijf zich bewust van een significant incident.\n\nDe vroegtijdige waarschuwing moet dus uiterlijk vrijdag 18:00 binnen zijn, de incidentmelding uiterlijk zondag 18:00. Het bedrijf stuurt de incidentmelding op zaterdag om 11:00. Het incident is na tien dagen afgehandeld.",
-        "ask": "Wanneer moet het eindrapport uiterlijk binnen zijn, en welke andere melding check je als ook klantgegevens versleuteld zijn?",
-        "reveal": "Een maand na de incidentmelding van zaterdag 11:00: uiterlijk op dezelfde datum een maand later. Omdat het incident binnen die maand is afgehandeld, is geen voortgangsrapport nodig.\n\nZijn er ook persoonsgegevens geraakt, dan is het een datalek: binnen 72 uur na ontdekking melden bij de Autoriteit Persoonsgegevens, apart van de melding onder de Cyberbeveiligingswet."
-      }
+      ]
     },
     {
       "id": "eng.cyber.ircycle",

@@ -4837,6 +4837,34 @@
       "process",
       "compensate",
       "balance"
+    ],
+    "eng.cyber.nis2": [
+      "directive",
+      "dutch",
+      "four",
+      "reach",
+      "board"
+    ],
+    "eng.cyber.scope": [
+      "tests",
+      "manuf",
+      "size",
+      "entity",
+      "supply"
+    ],
+    "eng.cyber.dutyofcare": [
+      "appropriate",
+      "ten",
+      "board",
+      "supervision",
+      "practice"
+    ],
+    "eng.cyber.reporting": [
+      "significant",
+      "three",
+      "progress",
+      "others",
+      "prepare"
     ]
   }
 }
