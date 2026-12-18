@@ -21,3 +21,4 @@ Not written yet: K3 Gevorderd (balanced scorecard, open point 2), K4 Expert (KPI
 - The draft lessons carry plain-text cross-links ("Projecten, Meten", "Doelen en targets", "Gedrag en prikkels"); adjust to the final module titles.
 - The K4 Expert lesson (dictionary) must only refer back to the "Fabrieken vergelijken" part of `change` for one rule versus a local rule, not teach it again.
 - "Operationele definitie" and "Driver" are defined in the drafts and in the old lessons; keep one definition each when the old lessons move.
+- To check before wiring: the 4DX note says the book's cases come from the authors' own client work; the chain example assumes a grid meter is fitted on a separate visit after the connection job (check with someone from the field).
