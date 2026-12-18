@@ -1,0 +1,145 @@
+WEBVTT
+
+1
+00:00:00.839 --> 00:00:01.907
+Dit is een robotcel.
+
+2
+00:00:02.604 --> 00:00:06.853
+Een industriële robot, vastgeschroefd aan de vloer, met een hek eromheen.
+
+3
+00:00:07.804 --> 00:00:10.567
+Links voert een band onderdelen aan tot tegen een aanslag,
+
+4
+00:00:10.822 --> 00:00:13.109
+zodat elk onderdeel op een bekende plek ligt.
+
+5
+00:00:14.103 --> 00:00:16.785
+De robot zet ze op de laadtafel van de machine rechts.
+
+6
+00:00:17.763 --> 00:00:20.573
+Buiten het hek staat de besturing, met de aandrijvingen.
+
+7
+00:00:21.244 --> 00:00:24.878
+Elk gewricht heeft een servomotor die naar een exacte positie rijdt.
+
+8
+00:00:25.882 --> 00:00:29.052
+Zo herhaalt hij dezelfde cyclus, dag in, dag uit.
+
+9
+00:00:30.365 --> 00:00:32.107
+Elk draaiend gewricht is een as (axis).
+
+10
+00:00:32.791 --> 00:00:35.960
+De voet draait de arm rond, schouder en elleboog tillen,
+
+11
+00:00:36.366 --> 00:00:38.955
+en drie assen in de pols draaien en kantelen de hand.
+
+12
+00:00:40.002 --> 00:00:41.291
+Op de pols zit een grijper (gripper).
+
+13
+00:00:41.986 --> 00:00:45.028
+Twee of drie vingers die op perslucht om het product sluiten.
+
+14
+00:00:45.997 --> 00:00:48.598
+Een zuignap houdt een plat product met vacuüm vast.
+
+15
+00:00:49.254 --> 00:00:52.959
+Voor lassen is het gereedschap een lastoorts, voor lijmen een lijmpistool.
+
+16
+00:00:53.568 --> 00:00:56.552
+Dezelfde robot belaadt vandaag een machine en last morgen.
+
+17
+00:00:57.243 --> 00:00:58.857
+Het gereedschap bepaalt de klus.
+
+18
+00:00:59.821 --> 00:01:02.457
+Het programma is een lijst posities van één punt.
+
+19
+00:01:03.151 --> 00:01:06.332
+Dat is de TCP (tool centre point), de werkende punt van het gereedschap,
+
+20
+00:01:06.610 --> 00:01:09.907
+bij een grijper tussen de vingers en bij een lastoorts het puntje van de draad.
+
+21
+00:01:10.898 --> 00:01:15.576
+Raakt het gereedschap verbogen bij een botsing, dan zit elke positie evenveel naast.
+
+22
+00:01:16.252 --> 00:01:18.737
+Na een crash controleert de insteller de TCP.
+
+23
+00:01:19.976 --> 00:01:21.996
+Posities leer je in met de teach pendant.
+
+24
+00:01:22.721 --> 00:01:26.143
+Een zware tablet aan een kabel, met een joystick en een noodstop.
+
+25
+00:01:27.076 --> 00:01:29.851
+Achterop zit de vrijgaveknop (enabling switch), met drie standen.
+
+26
+00:01:30.539 --> 00:01:32.222
+Alleen in het midden beweegt de robot.
+
+27
+00:01:32.926 --> 00:01:36.037
+Laat je los, of knijp je hard van schrik, dan stopt hij.
+
+28
+00:01:37.015 --> 00:01:41.462
+In handbediening beweegt het gereedschap hooguit 250 millimeter per seconde,
+
+29
+00:01:41.694 --> 00:01:46.106
+de grens uit de veiligheidsnormen voor robots, ISO 10218.
+
+30
+00:01:46.793 --> 00:01:50.195
+Een punt 1.500 millimeter verderop kost dus minstens 6 seconden,
+
+31
+00:01:50.427 --> 00:01:51.553
+en in de praktijk langer.
+
+32
+00:01:52.186 --> 00:01:55.681
+De insteller werkt in kleine stapjes en checkt de positie met het oog.
+
+33
+00:01:56.685 --> 00:01:59.959
+Met de cel leeg draait hij in automatisch op volle snelheid,
+
+34
+00:02:00.238 --> 00:02:02.723
+en dezelfde beweging duurt ruim onder een seconde.
+
+35
+00:02:03.395 --> 00:02:05.543
+Inleren van een nieuw product kan uren kosten.
+
+36
+00:02:06.241 --> 00:02:07.913
+Een cyclus daarna duurt seconden.

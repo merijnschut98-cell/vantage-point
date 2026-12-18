@@ -1,0 +1,201 @@
+WEBVTT
+
+1
+00:00:00.834 --> 00:00:03.632
+At this station eight screws go into a housing.
+
+2
+00:00:04.333 --> 00:00:05.924
+How do you make sure none is forgotten?
+
+3
+00:00:06.629 --> 00:00:08.475
+First the sensors that watch along,
+
+4
+00:00:08.719 --> 00:00:11.761
+then the interlock that releases only after the eighth screw.
+
+5
+00:00:13.047 --> 00:00:14.626
+Error-proofing has two levels.
+
+6
+00:00:15.339 --> 00:00:17.266
+Preventing makes the error impossible,
+
+7
+00:00:17.475 --> 00:00:20.795
+with a fixture with a pin or a plug that fits only one way.
+
+8
+00:00:21.524 --> 00:00:24.717
+Detecting sees the error at once and stops the process.
+
+9
+00:00:25.460 --> 00:00:29.837
+Preventing beats detecting, and detecting beats inspecting at the end.
+
+10
+00:00:30.890 --> 00:00:33.306
+If you cannot, detect the error and stop.
+
+11
+00:00:34.032 --> 00:00:37.944
+An inductive sensor sees metal a few millimetres away, without touching.
+
+12
+00:00:38.665 --> 00:00:39.513
+Here the bracket.
+
+13
+00:00:40.550 --> 00:00:42.802
+A photoelectric sensor works with light.
+
+14
+00:00:43.568 --> 00:00:45.867
+The housing in the fixture breaks the beam.
+
+15
+00:00:46.822 --> 00:00:50.374
+A vision camera checks presence, position, colour or a label.
+
+16
+00:00:51.051 --> 00:00:53.001
+A torque nutrunner checks every screw,
+
+17
+00:00:53.106 --> 00:00:55.370
+the tightening torque and the angle it turned.
+
+18
+00:00:56.448 --> 00:00:57.888
+They report to the PLC.
+
+19
+00:00:58.550 --> 00:01:01.453
+The small industrial computer that runs the machine.
+
+20
+00:01:02.717 --> 00:01:06.873
+First operators drove the 8 screws with an ordinary hand screwdriver.
+
+21
+00:01:07.598 --> 00:01:13.159
+About one housing in 2,000 lacked one, and the final check caught about 85 percent.
+
+22
+00:01:13.917 --> 00:01:18.642
+Now the nutrunner measures the torque and angle of every screw, and the PLC counts.
+
+23
+00:01:19.681 --> 00:01:21.991
+The interlock is a rule in the PLC.
+
+24
+00:01:22.642 --> 00:01:25.881
+The next step is allowed only when every check is OK.
+
+25
+00:01:26.602 --> 00:01:30.015
+The press goes down only when both product sensors confirm,
+
+26
+00:01:30.213 --> 00:01:33.615
+and here the clamp releases the housing only at eight OKs.
+
+27
+00:01:34.369 --> 00:01:38.247
+Without an interlock a sensor is just a lamp that people learn to ignore.
+
+28
+00:01:39.228 --> 00:01:40.412
+An extra inspector?
+
+29
+00:01:41.134 --> 00:01:45.151
+By a common rule of thumb you catch about 80 to 90 percent by eye.
+
+30
+00:01:45.903 --> 00:01:51.952
+Of 400 ppm made, with 85 percent caught, 60 ppm still reach the customer.
+
+31
+00:01:52.929 --> 00:01:55.646
+The customer has complained three times this quarter,
+
+32
+00:01:55.820 --> 00:01:58.386
+and the quality manager wants a second inspector.
+
+33
+00:01:59.088 --> 00:02:02.676
+That one catches part of what the first misses, but not everything,
+
+34
+00:02:02.827 --> 00:02:04.452
+and costs money every shift.
+
+35
+00:02:05.175 --> 00:02:07.405
+Go to the source, the nutrunner that counts,
+
+36
+00:02:07.555 --> 00:02:10.423
+with the interlock that releases only at eight OKs.
+
+37
+00:02:11.170 --> 00:02:13.063
+Show the screw order on a screen,
+
+38
+00:02:13.202 --> 00:02:16.859
+and follow the bypassing and the false alarms in the first weeks.
+
+39
+00:02:17.920 --> 00:02:19.592
+Watch for a false reject too.
+
+40
+00:02:20.275 --> 00:02:22.400
+A good product the check turns down.
+
+41
+00:02:23.042 --> 00:02:24.860
+Too loose lets defects through.
+
+42
+00:02:25.623 --> 00:02:27.560
+Too tight gives false rejects.
+
+43
+00:02:28.618 --> 00:02:32.809
+If a camera rejects 3 percent good products, operators get angry,
+
+44
+00:02:32.960 --> 00:02:35.410
+and soon someone finds the bypass key.
+
+45
+00:02:36.374 --> 00:02:38.765
+On the floor, look for a bent sensor holder,
+
+46
+00:02:38.893 --> 00:02:41.552
+tape over a sensor or a bypass key on the panel.
+
+47
+00:02:42.203 --> 00:02:44.513
+Those are signs that a check is being avoided.
+
+48
+00:02:45.555 --> 00:02:48.434
+Engineers argue about how strict to set a check.
+
+49
+00:02:49.124 --> 00:02:53.780
+So ask how often each check is bypassed and how often it gives a false alarm.
+
+50
+00:02:54.442 --> 00:02:56.416
+Then you know whether it really works.

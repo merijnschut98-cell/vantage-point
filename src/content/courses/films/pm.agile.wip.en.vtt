@@ -1,0 +1,141 @@
+WEBVTT
+
+1
+00:00:00.836 --> 00:00:02.694
+A board shows the work per step.
+
+2
+00:00:03.411 --> 00:00:06.604
+But what if the team starts everything at once and little gets done?
+
+3
+00:00:07.305 --> 00:00:09.012
+Here you learn how to limit that.
+
+4
+00:00:10.356 --> 00:00:14.761
+WIP is work in progress, started and not done, as in the factory.
+
+5
+00:00:15.467 --> 00:00:18.671
+It costs money, hides problems and slows things.
+
+6
+00:00:19.733 --> 00:00:23.495
+A WIP limit is a maximum per column or for the whole system,
+
+7
+00:00:23.599 --> 00:00:25.201
+such as test at most two.
+
+8
+00:00:25.874 --> 00:00:29.032
+When the column is full you start nothing new, and that is pull.
+
+9
+00:00:29.992 --> 00:00:34.212
+Five things at once means switching, and context switching costs time.
+
+10
+00:00:34.822 --> 00:00:37.921
+Gerald Weinberg estimated that two projects cost about
+
+11
+00:00:37.968 --> 00:00:41.230
+twenty percent and five projects about three quarters.
+
+12
+00:00:42.301 --> 00:00:44.867
+Worse still, each item sits idle longer.
+
+13
+00:00:45.600 --> 00:00:48.004
+Everyone is busy, and the customer waits.
+
+14
+00:00:49.349 --> 00:00:50.069
+Column full?
+
+15
+00:00:50.688 --> 00:00:53.335
+Pick nothing new, but help finish further right.
+
+16
+00:00:54.069 --> 00:00:56.553
+That is swarming, finishing one item together.
+
+17
+00:00:57.608 --> 00:01:01.045
+A developer helps test, or an engineer does a colleague's check.
+
+18
+00:01:01.742 --> 00:01:03.437
+Odd, but the team delivers more.
+
+19
+00:01:04.413 --> 00:01:08.720
+The starting number is about the people in the step, or a few fewer, then adjust.
+
+20
+00:01:09.438 --> 00:01:12.721
+Too loose changes nothing, too tight leaves people waiting.
+
+21
+00:01:13.763 --> 00:01:16.642
+Lean knows this as a supermarket or a fixed buffer.
+
+22
+00:01:17.350 --> 00:01:21.030
+The limit makes the bottleneck visible, because work piles up there.
+
+23
+00:01:22.010 --> 00:01:24.251
+Typical mistakes are stretching limits when
+
+24
+00:01:24.309 --> 00:01:26.933
+busy and limits per person instead of per step.
+
+25
+00:01:27.637 --> 00:01:29.448
+Also no rule for a full column.
+
+26
+00:01:30.434 --> 00:01:32.535
+Some use one limit for the whole system.
+
+27
+00:01:33.231 --> 00:01:36.052
+Ask a team what it does when the next column is full.
+
+28
+00:01:37.317 --> 00:01:42.019
+An IT team of five at a dairy plant has fifteen work items in progress.
+
+29
+00:01:42.792 --> 00:01:44.592
+A request takes six weeks.
+
+30
+00:01:45.736 --> 00:01:49.080
+The limits are build at most four and test at most two.
+
+31
+00:01:50.097 --> 00:01:51.699
+In week one test is full.
+
+32
+00:01:52.376 --> 00:01:53.223
+A fifth in build?
+
+33
+00:01:53.969 --> 00:01:57.544
+No, the developer helps test, and an item is done that day.
+
+34
+00:01:58.568 --> 00:02:00.762
+After six weeks there are six at once,
+
+35
+00:02:00.936 --> 00:02:04.442
+not fifteen, and a request takes about two and a half weeks.

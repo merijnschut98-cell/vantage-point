@@ -1,0 +1,9 @@
+{
+  "about": "Why design (docs/superpowers/specs/2026-12-12-why-design.md): split lessons that do not yet have a why for every teach block (why, and optionally whyMore, next to teach). A ratchet: a lesson leaves this list in the commit that gives it every why; none is ever added.",
+  "lessons": [
+    "speak.voice.chunk",
+    "speak.voice.pace",
+    "speak.voice.pause",
+    "speak.voice.silence"
+  ]
+}

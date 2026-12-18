@@ -1,0 +1,82 @@
+{
+  "eng.flow": {},
+  "eng.quality": {},
+  "eng.mechanics": {
+    "offtopic": 25
+  },
+  "eng.maintenance": {
+    "offtopic": 17
+  },
+  "eng.drawings": {},
+  "eng.safety": {
+    "offtopic": 29
+  },
+  "eng.power": {
+    "offtopic": 13
+  },
+  "eng.spc": {},
+  "eng.reliability": {},
+  "eng.machining": {
+    "offtopic": 38
+  },
+  "eng.joining": {
+    "offtopic": 14
+  },
+  "eng.moulding": {
+    "offtopic": 28,
+    "duplicate": 0
+  },
+  "eng.lines": {
+    "offtopic": 30
+  },
+  "eng.cost": {},
+  "eng.itbasics": {},
+  "eng.ot": {
+    "offtopic": 20
+  },
+  "eng.cyber": {},
+  "eng.industry40": {},
+  "eng.process": {},
+  "eng.fluids": {},
+  "eng.gridbasics": {},
+  "eng.transformers": {
+    "offtopic": 15
+  },
+  "eng.switchgear": {
+    "offtopic": 23
+  },
+  "eng.gridplanning": {
+    "offtopic": 17
+  },
+  "pm.stuck": {
+    "offtopic": 35
+  },
+  "pm.lead": {
+    "offtopic": 14
+  },
+  "pm.perform": {},
+  "pm.negotiate": {},
+  "pm.outside": {
+    "offtopic": 31
+  },
+  "pm.portfolio": {
+    "offtopic": 23
+  },
+  "pm.consult": {
+    "offtopic": 1
+  },
+  "pm.agile": {
+    "offtopic": 33
+  },
+  "pm.devops": {
+    "offtopic": 1
+  },
+  "pm.itproject": {
+    "absolute": 0,
+    "offtopic": 7,
+    "definition": 0,
+    "shortstem": 0,
+    "echo": 0,
+    "nobody": 0
+  }
+}

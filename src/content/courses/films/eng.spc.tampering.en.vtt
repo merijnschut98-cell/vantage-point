@@ -1,0 +1,233 @@
+WEBVTT
+
+1
+00:00:00.837 --> 00:00:04.041
+An operator measures every shaft that comes off the machine,
+
+2
+00:00:04.180 --> 00:00:06.653
+and moves the offset when there is a deviation.
+
+3
+00:00:07.351 --> 00:00:08.849
+With the best of intentions.
+
+4
+00:00:09.627 --> 00:00:12.135
+What does that do to the spread, and what can you do better?
+
+5
+00:00:13.472 --> 00:00:17.210
+Tampering is adjusting a stable process on random variation.
+
+6
+00:00:17.901 --> 00:00:22.313
+After every part the operator moves the setting by the deviation of that part.
+
+7
+00:00:23.405 --> 00:00:26.284
+But each deviation is mostly random noise.
+
+8
+00:00:27.016 --> 00:00:29.686
+Correcting for it puts a second noise on top.
+
+9
+00:00:30.420 --> 00:00:31.407
+That is tampering.
+
+10
+00:00:32.398 --> 00:00:35.045
+On the chart you see a zig-zag from part to part.
+
+11
+00:00:35.837 --> 00:00:38.809
+And there is more spread than the gauge study explains.
+
+12
+00:00:39.856 --> 00:00:42.236
+Operators do it with the best intentions,
+
+13
+00:00:42.445 --> 00:00:46.590
+especially with a tight tolerance and a digital readout with three decimals.
+
+14
+00:00:47.337 --> 00:00:49.880
+Like the grinder who says he keeps it on nominal.
+
+15
+00:00:51.147 --> 00:00:52.958
+The funnel experiment shows it.
+
+16
+00:00:53.694 --> 00:00:54.251
+W.
+
+17
+00:00:54.919 --> 00:01:00.271
+Edwards Deming popularised it in his book Out of the Crisis of 1986.
+
+18
+00:01:01.038 --> 00:01:03.511
+Marbles drop through a funnel onto a target.
+
+19
+00:01:04.616 --> 00:01:08.307
+If the funnel stays still, they land in a cloud around the target.
+
+20
+00:01:09.115 --> 00:01:10.566
+That is the ordinary spread.
+
+21
+00:01:11.632 --> 00:01:15.185
+If you move the funnel after every drop to correct the last miss,
+
+22
+00:01:15.394 --> 00:01:19.005
+the standard deviation rises by about 41 percent.
+
+23
+00:01:20.030 --> 00:01:22.329
+The variance, sigma squared, doubles.
+
+24
+00:01:23.073 --> 00:01:25.883
+So does the operator who adjusts after every part.
+
+25
+00:01:26.967 --> 00:01:29.324
+Other rules in the experiment are worse.
+
+26
+00:01:30.104 --> 00:01:34.144
+If you hang the funnel over the last landing spot, the pattern wanders off.
+
+27
+00:01:35.416 --> 00:01:37.715
+The rule is to adjust only on a signal.
+
+28
+00:01:38.383 --> 00:01:41.077
+A control chart tells you when a shift is real.
+
+29
+00:01:41.718 --> 00:01:44.319
+Between signals you leave the machine alone.
+
+30
+00:01:45.277 --> 00:01:48.551
+For known drift, such as wear of a tool or grinding wheel,
+
+31
+00:01:48.736 --> 00:01:50.303
+you plan wear compensation.
+
+32
+00:01:51.015 --> 00:01:53.755
+A fixed offset after a set number of parts,
+
+33
+00:01:53.917 --> 00:01:56.924
+or an adjustment when the average passes an agreed line.
+
+34
+00:01:57.572 --> 00:02:00.753
+That catches the predictable part without chasing noise.
+
+35
+00:02:01.816 --> 00:02:04.150
+So that becomes the agreement for the grinder.
+
+36
+00:02:04.866 --> 00:02:05.644
+Do not adjust,
+
+37
+00:02:05.783 --> 00:02:10.346
+unless the chart gives a signal or the average of five parts passes a fixed line.
+
+38
+00:02:10.971 --> 00:02:13.293
+Plus a planned correction for wear of the wheel.
+
+39
+00:02:13.968 --> 00:02:16.371
+Explain it with the funnel, not as blame.
+
+40
+00:02:17.660 --> 00:02:20.458
+A reaction plan turns a signal into action.
+
+41
+00:02:21.131 --> 00:02:22.918
+Who does what, and how fast.
+
+42
+00:02:23.785 --> 00:02:26.908
+Stop or not, what you check, who you call and how you record it.
+
+43
+00:02:27.657 --> 00:02:31.233
+You check the tool, the material lot, the temperature and the setting.
+
+44
+00:02:32.246 --> 00:02:35.206
+The plan also says what happens to the suspect parts.
+
+45
+00:02:35.948 --> 00:02:38.502
+That is everything made since the last good check,
+
+46
+00:02:38.642 --> 00:02:41.962
+because the cause may have started at any moment after it.
+
+47
+00:02:42.714 --> 00:02:44.374
+Keep them apart and check them.
+
+48
+00:02:45.053 --> 00:02:48.594
+Without a reaction plan charts collect points and nobody moves.
+
+49
+00:02:49.971 --> 00:02:52.479
+Automatic feedback follows the same logic.
+
+50
+00:02:53.179 --> 00:02:56.209
+A gauge in the machine adjusts the CNC offset.
+
+51
+00:02:56.989 --> 00:02:58.196
+That needs filtering.
+
+52
+00:02:58.920 --> 00:03:02.647
+Adjust on a trend or on the average of several parts, not on one reading.
+
+53
+00:03:03.646 --> 00:03:06.212
+Sharp question for the automation engineer.
+
+54
+00:03:06.902 --> 00:03:09.758
+What is the correction rule, how often does it step in,
+
+55
+00:03:09.967 --> 00:03:13.090
+and has anyone compared the spread with the correction switched off?
+
+56
+00:03:14.027 --> 00:03:15.361
+Check after two weeks.
+
+57
+00:03:16.159 --> 00:03:18.446
+If tampering was the biggest extra source,
+
+58
+00:03:18.632 --> 00:03:21.709
+the standard deviation drops by roughly 30 percent.

@@ -1,0 +1,201 @@
+WEBVTT
+
+1
+00:00:00.832 --> 00:00:03.456
+Een onderstation heeft meestal twee transformatoren.
+
+2
+00:00:04.135 --> 00:00:08.002
+Wat gebeurt er met het net als er één uitvalt, en hoeveel capaciteit heb je dan nog?
+
+3
+00:00:08.701 --> 00:00:09.974
+Daar gaat het om bij N-1.
+
+4
+00:00:11.256 --> 00:00:15.401
+N-1 betekent dat het net blijft leveren als één willekeurig component uitvalt.
+
+5
+00:00:16.127 --> 00:00:19.355
+N is alles in bedrijf, min één de zwaarste enkele uitval.
+
+6
+00:00:20.325 --> 00:00:22.810
+Dat kan een trafo zijn, een kabel of een lijn.
+
+7
+00:00:23.507 --> 00:00:24.238
+Ook de rail (busbar),
+
+8
+00:00:24.552 --> 00:00:28.047
+de dikke geleider waar alle in- en uitgaande circuits op aansluiten.
+
+9
+00:00:28.994 --> 00:00:32.465
+Het dekt geen twee storingen tegelijk en geen storing tijdens onderhoud.
+
+10
+00:00:33.143 --> 00:00:36.510
+Dan is er vaak geen reserve, dus plan je onderhoud bij lage belasting.
+
+11
+00:00:37.523 --> 00:00:43.131
+Sinds 1 januari 2026 eist de Energiewet die reserve vanaf 110 kilovolt,
+
+12
+00:00:43.340 --> 00:00:45.534
+met de trafo’s naar het regionale net.
+
+13
+00:00:46.228 --> 00:00:49.026
+Eén storing mag hooguit een korte onderbreking geven.
+
+14
+00:00:49.721 --> 00:00:52.322
+De precieze grenzen staan in de actuele codes.
+
+15
+00:00:53.314 --> 00:00:56.646
+In een middenspanningsring is de reserve omschakelen, binnen uren.
+
+16
+00:00:57.347 --> 00:00:59.321
+In de laagspanning wacht je op de reparatie.
+
+17
+00:01:00.628 --> 00:01:02.544
+Zo’n reserve kost capaciteit.
+
+18
+00:01:03.266 --> 00:01:07.329
+Twee trafo’s van 40 megavoltampère geven een vaste capaciteit (firm capacity)
+
+19
+00:01:07.376 --> 00:01:08.351
+van zo’n 40,
+
+20
+00:01:08.513 --> 00:01:09.349
+geen 80.
+
+21
+00:01:10.089 --> 00:01:13.096
+Dat is wat er overblijft als het grootste component eruit ligt.
+
+22
+00:01:14.092 --> 00:01:16.960
+Het grootste deel van het jaar staat de helft stil als reserve.
+
+23
+00:01:17.649 --> 00:01:22.198
+Voor een paar kabels geldt hetzelfde, dus het station is half leeg en vol tegelijk.
+
+24
+00:01:23.202 --> 00:01:25.756
+Bij kou kan een trafo een paar uur over zijn grens,
+
+25
+00:01:26.023 --> 00:01:28.473
+dus planners rekenen soms iets boven de 40.
+
+26
+00:01:29.790 --> 00:01:33.621
+Met congestie overal verkopen netbeheerders die reserve als non-firm.
+
+27
+00:01:34.336 --> 00:01:38.388
+Normaal bruikbaar, bij uitval of onderhoud teruggeregeld of afgeschakeld.
+
+28
+00:01:39.374 --> 00:01:41.220
+TenneT noemde dat de vluchtstrook (emergency lane) gebruiken.
+
+29
+00:01:41.911 --> 00:01:44.349
+Je ruilt leveringszekerheid in voor capaciteit nu.
+
+30
+00:01:45.318 --> 00:01:47.617
+Het contract zegt wie dat risico draagt,
+
+31
+00:01:47.791 --> 00:01:50.635
+en het bedrijfsvoeringscentrum moet binnen minuten terugregelen.
+
+32
+00:01:51.299 --> 00:01:54.945
+Een valkuil is non-firm verkopen zonder ooit te testen of dat lukt.
+
+33
+00:01:55.938 --> 00:01:59.317
+Experts twisten of strikte N-1 overal betaalbaar blijft,
+
+34
+00:01:59.456 --> 00:02:02.893
+of dat klanten liever een zeldzame onderbreking nemen dan jaren wachten.
+
+35
+00:02:03.576 --> 00:02:05.085
+Stel twee scherpe vragen.
+
+36
+00:02:05.777 --> 00:02:08.691
+Is deze grens thermisch, of is het de N-1-reserve?
+
+37
+00:02:09.416 --> 00:02:11.378
+En wat als de andere trafo in onderhoud is?
+
+38
+00:02:12.668 --> 00:02:13.353
+Een voorbeeld.
+
+39
+00:02:14.092 --> 00:02:16.681
+Twee trafo’s van 40 megavoltampère.
+
+40
+00:02:17.383 --> 00:02:22.097
+De piek is 46 en groeit met 2 per jaar, en over 6 jaar komt er een nieuw station.
+
+41
+00:02:22.803 --> 00:02:25.601
+Er wachten een koelhuis van 3 en een batterij van 4.
+
+42
+00:02:26.240 --> 00:02:27.018
+Wat zou jij nu doen?
+
+43
+00:02:28.004 --> 00:02:30.268
+Het station zit al 6 boven N-1.
+
+44
+00:02:30.927 --> 00:02:36.000
+Valt in de piek een trafo uit, dan draagt de andere 46, 115 procent.
+
+45
+00:02:36.715 --> 00:02:40.802
+Een paar koude uren kan dat, als je belasting naar buurstations kunt omschakelen.
+
+46
+00:02:41.770 --> 00:02:43.662
+Nieuwe vaste aanvragen kunnen niet.
+
+47
+00:02:44.337 --> 00:02:49.132
+Maar in normaal bedrijf staat zo’n 34 megavoltampère aan trafocapaciteit stil.
+
+48
+00:02:49.802 --> 00:02:54.469
+Bied daarom beide aanvragen non-firm aan, teruggeregeld als een trafo eruit ligt.
+
+49
+00:02:55.473 --> 00:02:56.390
+Let ook op de groei.
+
+50
+00:02:57.090 --> 00:02:59.381
+Over 3 jaar is de piek al 52.

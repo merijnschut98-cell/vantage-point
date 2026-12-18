@@ -1,0 +1,3556 @@
+// eng.quality (NL): Kwaliteit: de basis: toleranties en meten, spreiding en procesgeschiktheid, SPC en regelkaarten, risico en beheersing (4 onderwerpen × 4 niveaus).
+export default {
+  lessons: [
+    {
+      id: "eng.quality.tolerance",
+      gist: "Een tolerantie begrenst een maat tussen LSL en USL; nauwer kost geld, en een fout kost grofweg tien keer meer bij elke stap verder.",
+      title: "Nominale maat, tolerantie en specgrenzen",
+      pre: [
+        {
+          q: "Een as staat op tekening als Ø20 ±0,05 mm: een diameter van 20 mm, die 0,05 mm groter of kleiner mag zijn. Hij meet 20,06 mm. Wat is het?",
+          options: [
+            "Goed: hij zit maar 0,06 van de nominale maat af",
+            "Buiten spec: afkeuren of een deviatie aanvragen",
+            "Goed, want de totale tolerantie is 0,1 mm",
+            "Goed, zolang het volgende deel er wel in zit",
+          ],
+          answer: "Buiten spec: afkeuren of een deviatie aanvragen",
+          why: "De bovengrens is 20,05. Alles daarboven is afwijkend, hoe klein het verschil ook is.",
+        },
+      ],
+      parts: [
+        {
+          id: "nominal",
+          title: "Nominale maat en tolerantie",
+          teach: [
+            "De nominale maat (nominal) is de doelwaarde van een maat op de tekening. Ø betekent diameter, dus Ø20 is iets ronds van 20 mm doorsnee.\n\nDe tolerantie is hoeveel een onderdeel mag afwijken en nog steeds werkt. Ø20 ±0,05 betekent een ondergrens (LSL, lower spec limit) van 19,95 en een bovengrens (USL, upper spec limit) van 20,05: een tolerantieveld van 0,10 mm. Spec is kort voor specificatie. De twee specgrenzen zijn de randen van wat de klant accepteert.",
+          ],
+          why: [
+            "Een onderdeel is nooit precies de doelmaat, dus de tekening moet zeggen hoe ver het mag afwijken. Die grenzen maken van ongeveer goed een duidelijk ja of nee.",
+          ],
+          simpler: [
+            "Denk aan de voordeur van je huis en het kozijn eromheen. De deur hoeft niet op de millimeter de maat van de opening te hebben. Ze moet er wel in passen en niet te los zitten. De randen van dat kozijn vormen de specgrenzen.",
+          ],
+          pictures: [
+            {
+              id: "eng.quality.tolerance.limits",
+              alt: "Tabel met twee toleranties als grenzen: Ø20 ±0,05 loopt van 19,95 tot 20,05, Ø12 +0,018/0 van 12,000 tot 12,018.",
+            },
+          ],
+          ask: ["r0", "c0"],
+        },
+        {
+          id: "unequal",
+          title: "Ongelijke toleranties",
+          teach: [
+            "Toleranties kunnen ongelijk zijn. Ø12 +0,018/0 loopt van 12,000 tot 12,018: het gat mag iets groter, nooit kleiner. Verspaners praten in micron (duizendsten van een millimeter), dus ze zeggen “nul tot plus achttien”.\n\nTer vergelijking: een mensenhaar is zo’n 70 micron dik. Een tolerantie van ±0,01 mm is een zevende haar naar elke kant.",
+          ],
+          why: [
+            "Een as moet in een gat kunnen: is het gat te klein, dan past niets, is het iets te groot, dan werkt het vaak nog. De toegestane afwijking volgt dus wat de functie aankan, soms maar naar één kant.",
+          ],
+          simpler: [
+            "Denk aan je schoenen. Iets te ruim loopt nog prima, maar te krap knelt en kun je niet dragen. Daarom mag de maat naar de ruime kant afwijken en liever niet naar de krappe kant. Zo werkt ook het gat met tolerantie naar de ruime kant.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "general",
+          title: "De algemene tolerantie",
+          teach: [
+            "Elke maat die telt voor passing of functie heeft een tolerantie. Maten zonder eigen tolerantie vallen onder de algemene tolerantie in de stempel (title block: het kader rechtsonder op de tekening), vaak ISO 2768-m: ±0,2 mm voor maten boven 6 tot en met 30 mm.\n\n“Er stond geen tolerantie op” klopt dus bijna nooit. Scherpe vraag: “Welke algemene tolerantie gebruikt deze tekening?”",
+          ],
+          why: [
+            "Een tekening kan niet bij elke maat een eigen tolerantie noemen. Een standaardregel in de hoek vangt de rest op, zodat geen maat vrij blijft.",
+          ],
+          simpler: [
+            "Denk aan de huisregels op de camping. Bij elke plek hangt geen apart bordje, maar de regels bij de ingang gelden overal waar niets anders staat. De algemene tolerantie in de hoek van de tekening werkt zo voor alle maten zonder eigen bordje.",
+          ],
+          ask: ["r2"],
+        },
+        {
+          id: "cost",
+          title: "Nauwer kost geld",
+          teach: [
+            "Nauwer kost geld. Een tolerantie halveren kan betekenen: een betere machine, langzamer verspanen, een extra slijpstap en meer meten.\n\nEen lagerzitting (de diameter waar een kogellager op zit) heeft misschien ±0,01 mm nodig; een gat in een afdekplaat kan prima met ±0,2. Ontwerp en productie botsen hier vaak over: de ontwerper zet er “voor de zekerheid” een decimaal bij, de productie betaalt hem. Een goede engineer vraagt wat de functie nodig heeft.",
+          ],
+          why: [
+            "Een kleinere tolerantie vraagt een stabielere machine, rustiger werken en meer controle. Elk daarvan kost tijd of apparatuur, dus de prijs loopt op met de nauwkeurigheid.",
+          ],
+          simpler: [
+            "Denk aan schilderijen ophangen. Wat scheef hangen valt nauwelijks op en gaat snel. Wil je ze perfect recht, dan pak je de waterpas, meet je ruim en hang je ze regelmatig opnieuw. Meer nauwkeurigheid kost zo steeds meer moeite.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "outspec",
+          title: "Buiten spec: wat nu?",
+          teach: [
+            "Een onderdeel buiten de grenzen is afwijkend (nonconforming): afkeuren, nabewerken, of zo gebruiken (“use as is”) met een schriftelijke deviatie, ook wel concessie, van de klant.\n\nDe kosten worden grofweg tien keer zo hoog bij elke stap verder, de “1-10-100-regel”: €1 bij de machine, €10 bij de assemblage, €100 bij de klant, en een terugroepactie (recall) kost nog veel meer. Vraag dus: “Waar zouden we dit vinden, en hoe snel?”",
+          ],
+          why: [
+            "Elke volgende stap bouwt voort op het foute deel, en bij de klant komen sorteren, klachten en schade erbij. Daarom loont vroeg vinden zo sterk.",
+          ],
+          simpler: [
+            "Denk aan de scheur in het ei die je al bij het breken ziet: weggooien kost bijna niets. Merk je de scheur pas als het beslag klaar is, dan is al het werk eromheen weg. Hoe later je de fout ziet, hoe meer er al op is gebouwd.",
+          ],
+          pictures: [
+            {
+              id: "eng.quality.tolerance.cost",
+              alt: "Drie stappen: dezelfde fout kost €1 bij de machine, €10 bij de assemblage en €100 bij de klant.",
+            },
+          ],
+          ask: ["r4"],
+        },
+        {
+          id: "batch",
+          title: "Voorbeeld: de partij bussen",
+          example: {
+            kind: "worked",
+            text: "Een bus (een kort metalen buisje) heeft een boring, een nauwkeurig gat, van Ø12 +0,018/0, dus tussen 12,000 en 12,018 mm. In een serie van 500 meten 15 boringen 12,021: 3% buiten spec. Bij de machine gevonden kost dat 15 afgekeurde bussen, zo’n €67,50 aan materiaal en werk.\n\nDezelfde 15 bij de klant gevonden: die blokkeert de hele partij, een sorteerbedrijf controleert alle 500 stuks (€400), de klant rekent €250 klachtkosten en jij schrijft een 8D (een formeel probleemrapport voor de klant). Samen ruim €700: ongeveer tien keer zoveel, plus een deuk in je leveranciersrating (de score die de klant bijhoudt van jouw kwaliteit en levering).",
+          },
+          ask: ["r5"],
+        },
+      ],
+      said: "Wat engineers zeggen: “Hij is 20,06 op twintig plus-min vijf honderdste, dus hij zit erbuiten. Of we keuren hem af, of kwaliteit vraagt een deviatie aan bij de klant.”",
+      recall: [
+        {
+          q: "Een maat is Ø40 ±0,1 mm. Hoe breed is het tolerantieveld (van ondergrens tot bovengrens), in mm?",
+          number: 0.2,
+          tolerance: 0.001,
+          unit: "mm",
+          hint: "Zoek de ondergrens en de bovengrens, en trek de ondergrens van de bovengrens af.",
+          why: "Van 39,9 tot 40,1 is een veld van 0,2 mm.",
+        },
+        {
+          q: "Een maat is 25 +0,05/−0,02 mm. Wat is de ondergrens van die maat?",
+          options: ["24,98 mm", "25,02 mm", "24,95 mm", "25,05 mm"],
+          answer: "24,98 mm",
+          why: "De min-kant is 0,02, dus de ondergrens is 25 − 0,02 = 24,98 mm. De 25,05 mm is juist de bovengrens.",
+        },
+        {
+          q: "Bij een boorgat op de tekening staat geen eigen tolerantie. Welke grens geldt dan voor die maat?",
+          options: [
+            "Er geldt geen grens, de maat is vrij",
+            "De algemene tolerantie uit de hoek van de tekening",
+            "De nauwste tolerantie die elders op de tekening staat",
+            "Wat de machine van de dag toevallig haalt",
+          ],
+          answer: "De algemene tolerantie uit de hoek van de tekening",
+          why: "Maten zonder eigen tolerantie vallen onder de algemene tolerantie, bijvoorbeeld ISO 2768-m.",
+        },
+        {
+          q: "Een ontwerper wil voor de zekerheid alle toleranties twee keer zo nauw maken. Waarom is dat meestal geen goed plan?",
+          options: [
+            "De tekeningsoftware laat zulke grenzen niet toe",
+            "Klanten kijken niet naar toleranties op tekeningen",
+            "De kwaliteit van het onderdeel verandert er niet van",
+            "Nauwere maten vragen meer bewerking, tijd en meetwerk",
+          ],
+          answer: "Nauwere maten vragen meer bewerking, tijd en meetwerk",
+          why: "De tolerantie hoort de functie te volgen; elke extra decimaal kost geld.",
+        },
+        {
+          q: "Een deel meet buiten de specgrenzen. Welke beslissingen kunnen daarna volgen? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Afkeuren",
+            "De ondergrens op de tekening zelf ruimer maken",
+            "Nabewerken tot het weer past",
+            "Het deel zonder iets te zeggen toch leveren",
+            "Gebruiken zoals het is, met schriftelijke deviatie van de klant",
+          ],
+          answers: [
+            "Afkeuren",
+            "Nabewerken tot het weer past",
+            "Gebruiken zoals het is, met schriftelijke deviatie van de klant",
+          ],
+          why: "Afkeuren, nabewerken of gebruiken met een deviatie van de klant: dat zijn de wegen. De tekening aanpassen of zwijgend leveren hoort daar niet bij.",
+        },
+        {
+          q: "Zet de plekken waar je een fout vindt van goedkoopst naar duurst.",
+          kind: "order",
+          items: ["Bij de machine", "Bij de assemblage", "Bij de klant"],
+          why: "Volgens de 1-10-100-regel kost dezelfde fout bij de machine het minst, bij de assemblage meer en bij de klant het meest.",
+        },
+      ],
+      practice: [
+        {
+          q: "Koppel elke term aan wat hij betekent.",
+          kind: "match",
+          pairs: [
+            ["Nominale maat", "De doelwaarde van de maat op de tekening"],
+            ["Ondergrens (LSL)", "De kleinste maat die nog goed is"],
+            ["Bovengrens (USL)", "De grootste maat die nog goed is"],
+            ["Tolerantieveld", "De afstand tussen onder- en bovengrens"],
+          ],
+          why: "De nominale maat is het doel, de specgrenzen zijn de randen, het veld daartussen is de tolerantie.",
+        },
+      ],
+      situation: {
+        scene: "Je bent bij een verspaningsbedrijf (een bedrijf dat metalen onderdelen maakt door materiaal weg te snijden op draai- en freesmachines) na een klacht van de klant: 40 behuizingen met een boring 0,01 mm boven de bovengrens. De kwaliteitsmanager wil de interne tolerantie op alle boringen halveren, “voor de zekerheid”.",
+        ask: "Wat vraag je voordat iedereen akkoord gaat met dat plan?",
+        model: "Hoeveel stuks zaten erbuiten, hoe ver, en van welke machine en welke ploeg: is dit één oorzaak of een algemeen spreidingsprobleem? Alle boringen halveren maakt alles duurder voor één maat. En is die boring met deze tolerantie echt functioneel, of kunnen we de klant vragen of die ruimer mag?",
+        rubric: [
+          "Vraagt naar de feiten: hoeveel, hoe ver buiten spec, waar en wanneer",
+          "Zet vraagtekens bij overal nauwer maken vanwege de kosten",
+          "Vraagt of de tolerantie past bij de functie (en met de klant te bespreken is)",
+        ],
+      },
+      sayIt: "Leg een nieuwe planner in 60 seconden uit wat nominale maat, tolerantie en specgrenzen zijn, en waarom buiten spec snel duur wordt.",
+      terms: [
+        {
+          term: "Nominale maat",
+          def: "De doelwaarde van een maat op de tekening.",
+        },
+        {
+          term: "Tolerantie",
+          def: "De toegestane afwijking van de nominale maat; de breedte tussen de specgrenzen.",
+        },
+        {
+          term: "Specgrenzen",
+          def: "Boven- en ondergrens van de specificatie (USL, LSL): de randen van wat goed is.",
+        },
+        {
+          term: "Algemene tolerantie",
+          def: "De tolerantie in de stempel die geldt voor elke maat zonder eigen tolerantie.",
+        },
+        {
+          term: "Afwijkend",
+          def: "Buiten de specgrenzen: afkeuren, nabewerken of vrijgeven met een deviatie.",
+        },
+        {
+          term: "Deviatie",
+          def: "Schriftelijk akkoord van de klant om afwijkende delen toch te gebruiken; ook concessie genoemd.",
+        },
+      ],
+    },
+    {
+      id: "eng.quality.gauges",
+      gist: "Kies het meetmiddel bij de tolerantie: de resolutie is hoogstens een tiende van het tolerantieveld, en kalibratie en temperatuur (20 °C) tellen mee.",
+      title: "Meetmiddelen: schuifmaat, micrometer en kalibratie",
+      pre: [
+        {
+          q: "Een digitale schuifmaat (een meetlat met een schuivende bek) leest af op 0,01 mm. Je moet een as controleren van Ø10 ±0,01 mm, dus een tolerantieveld van 0,02 mm breed. Is dat meetmiddel goed genoeg?",
+          options: [
+            "Ja, de afleesstap past binnen de tolerantie",
+            "Nee, één afleesstap is al de helft van het tolerantieveld",
+            "Ja, als je het deel drie keer meet en het gemiddelde neemt",
+            "Ja, zolang de schuifmaat deze maand gekalibreerd is",
+          ],
+          answer: "Nee, één afleesstap is al de helft van het tolerantieveld",
+          why: "Vuistregel van tien: de kleinste afleesstap is hoogstens een tiende van het tolerantieveld, hier 0,002 mm. Een schuifmaat van 0,01 mm kan het verschil tussen goed en fout niet zien. Drie keer meten of kalibreren maakt de stappen niet kleiner.",
+        },
+      ],
+      parts: [
+        {
+          id: "tools",
+          title: "Schuifmaat en micrometer",
+          teach: [
+            "Elke maat op de tekening moet iemand kunnen meten, en het meetmiddel (gauge) kies je bij de tolerantie. De schuifmaat (caliper) is het zakmes van de werkplaats: twee bekken en een schuivende lat, voor buitenmaten, binnenmaten en diepte. Digitaal leest hij af op 0,01 mm.\n\nDe micrometer, in de werkplaats ook schroefmaat genoemd, klemt het deel tussen twee vlakjes met een fijne schroef en leest af op 0,001 mm. Hij meet over een klein bereik, bijvoorbeeld 25 tot 50 mm.",
+          ],
+          why: [
+            "Elk meetmiddel meet op een andere manier en over een ander bereik. De juiste keuze hangt af van wat je meet en hoe klein het verschil is dat telt.",
+          ],
+          simpler: [
+            "Denk aan de gereedschapskist thuis, met duimstok en rolmaat. Voor de plank pak je de duimstok, voor de hele kamer de rolmaat. Zo past elk meetmiddel bij het bereik en de nauwkeurigheid, en kies je het bij de klus.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "holes",
+          title: "Gaten en vormen meten",
+          teach: [
+            "Voor gaten gebruik je een boringmeter (bore gauge) die je eerst op nul zet in een instelring, of een vaste kaliber: een pen of ring die er wel of niet in past (go/no-go). Een kaliber zegt alleen goed of fout, geen getal, maar is snel en moeilijk verkeerd te gebruiken.\n\nVoor vormen en de plaats van gaten ten opzichte van elkaar gaat het deel naar de meetkamer, op een coördinatenmeetmachine (CMM): een taster die punten aftast en de vorm in 3D uitrekent.",
+          ],
+          why: [
+            "Een gat meet je niet met gewone bekken, en een kaliber beantwoordt maar één vraag. Goed of fout is snel en moeilijk fout te doen; een getal of een vorm kost meer tijd en apparatuur.",
+          ],
+          simpler: [
+            "Denk aan de blokkendoos van de peuter. Het blok past door het gat of past niet. Je weet niet hoeveel speling er is, maar je ziet meteen dat het klopt. Het go/no-go-kaliber werkt als zo’n gat.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "rule",
+          title: "Resolutie en de vuistregel",
+          teach: [
+            "Resolutie (resolution) is de kleinste stap die het meetmiddel kan tonen. Nauwkeurigheid (accuracy) is hoe dicht de uitlezing bij de echte waarde ligt. Een goedkope digitale schuifmaat toont 0,01 mm, maar kan er makkelijk 0,02 naast zitten, zeker als je hard knijpt.\n\nVuistregel van tien (rule of ten): de resolutie is hoogstens een tiende van het tolerantieveld. Bij een veld van 0,04 mm wil je dus 0,004 mm of fijner. Meer cijfers op het scherm zijn geen garantie voor een betere meting.",
+          ],
+          why: [
+            "Het meetmiddel ziet alleen verschillen die groter uitvallen dan de eigen afleesstap. Is die stap grof ten opzichte van de tolerantie, dan zie je goed en fout niet meer uit elkaar.",
+          ],
+          simpler: [
+            "Denk aan de weegschaal in de badkamer die alleen in kilo’s afleest. Het slokje water dat je drinkt, zie je op die schaal niet. Voor kleine verschillen heb je fijnere weegschalen nodig, en schermen met veel cijfers lossen dat niet op.",
+          ],
+          ask: ["r2"],
+        },
+        {
+          id: "calibrate",
+          title: "Kalibratie",
+          teach: [
+            "Kalibratie (calibration) is het meetmiddel vergelijken met een referentie waarvan de maat bekend is, zoals een eindmaat (gauge block: een stalen blokje met een heel precieze dikte), in een keten die terug te voeren is tot een nationale of internationale standaard. Elk meetmiddel heeft een nummer en een volgende kalibratiedatum.\n\nISO 9001 (paragraaf 7.1.5.2) eist ook dat je bij een afgekeurd meetmiddel nagaat of je eerdere goedkeuringen nog kunt vertrouwen. Dat laatste vergeten fabrieken vaak.",
+          ],
+          why: [
+            "Een meetmiddel verschuift langzaam door slijtage en stoten, zonder dat het scherm dat toont. Alleen vergelijken met een bekende referentie laat zien hoe ver het ernaast zit.",
+          ],
+          simpler: [
+            "Denk aan de keukenklok die langzaam voorloopt. Dat zie je pas als je de klok naast het tijdsein van de radio zet. Kalibreren is zo vergelijken met de bron waarvan je de juiste waarde kent, en dan noteren hoe ver het ernaast zat.",
+          ],
+          ask: ["r3", "c0"],
+        },
+        {
+          id: "warm",
+          title: "Temperatuur telt mee",
+          teach: [
+            "Temperatuur telt. Maten op tekening gelden bij 20 °C (ISO 1). Staal zet zo’n 0,0115 mm uit per meter lengte per graad. Een as van 100 mm die 10 graden te warm uit de machine komt, meet daardoor ruim 0,01 mm te groot. Bij een tolerantie van ±0,01 mm is dat het hele verschil.\n\nScherpe vraag aan de machine: “Meet je hem direct, nog warm, of na het afkoelen, en weet de meetkamer dat?”",
+          ],
+          why: [
+            "Metaal zet uit als het warmer wordt. Een deel dat warm uit de machine komt, is dus echt iets groter dan bedoeld, ook als de meter in orde is.",
+          ],
+          simpler: [
+            "Denk aan het brugdek met uitzetvoegen. In de zomerzon wordt de brug langer, daarom zitten er spleten in het wegdek. Metaal in het warme deel doet hetzelfde, en dus meet je pas als het deel is afgekoeld tot de referentietemperatuur.",
+          ],
+          ask: ["r4"],
+        },
+        {
+          id: "bushing",
+          title: "Voorbeeld: de bus op Ø30",
+          example: {
+            kind: "worked",
+            text: "Een bus (een kort metalen buisje) heeft een buitendiameter van Ø30 ±0,015 mm: een tolerantieveld van 0,030 mm. Vuistregel van tien: je hebt een resolutie van 0,003 mm of fijner nodig. De schuifmaat (0,01 mm) valt af; een micrometer van 25 tot 50 mm (0,001 mm) past.\n\nDe operator meet direct uit de machine, terwijl het deel zo’n 8 graden warmer is dan 20 °C. Het deel meet daardoor ruim 0,0028 mm te groot: bijna een tiende van het tolerantieveld. Afspraak: het deel eerst laten afkoelen tot werkplaatstemperatuur, bijvoorbeeld tien minuten op een stalen plaat in de meetkamer, en dan meten.",
+          },
+          ask: ["r5"],
+        },
+      ],
+      said: "Wat engineers zeggen: “Met een schuifmaat ga je geen plus-min vijftien micron meten. Pak de micrometer, en laat hem eerst even afkoelen.”",
+      recall: [
+        {
+          q: "In de werkplaats moet een buitenmaat worden afgelezen tot op een duizendste millimeter. Welk meetmiddel hoort daarbij?",
+          options: ["Een digitale schuifmaat", "Een go/no-go-kaliber", "Een micrometer", "Een coördinatenmeetmachine"],
+          answer: "Een micrometer",
+          why: "Een micrometer leest af op 0,001 mm. De schuifmaat leest op 0,01 mm, het kaliber geeft geen getal en de CMM is voor vorm en plaats.",
+        },
+        {
+          q: "Koppel elk meetmiddel aan wat het je geeft.",
+          kind: "match",
+          pairs: [
+            ["Schuifmaat", "Een aflezing op 0,01 mm"],
+            ["Micrometer", "Een aflezing op 0,001 mm"],
+            ["Go/no-go-kaliber", "Een oordeel, zonder getal"],
+            ["Coördinatenmeetmachine", "Aangetaste punten en een berekende vorm in 3D"],
+          ],
+          why: "Een schuifmaat en een micrometer geven aflezingen van verschillende fijnheid, een go/no-go-kaliber alleen een oordeel en een meetmachine een berekende vorm.",
+        },
+        {
+          q: "Een digitale meter toont vier cijfers achter de komma, maar zit er 0,02 mm naast. Wat is dat?",
+          options: [
+            "Fijne resolutie, maar slechte nauwkeurigheid",
+            "Grove resolutie, maar goede nauwkeurigheid",
+            "Goede kalibratie, maar slechte herhaalbaarheid",
+            "Een meetfout van de vuistregel van tien",
+          ],
+          answer: "Fijne resolutie, maar slechte nauwkeurigheid",
+          why: "Resolutie is hoe fijn je afleest, nauwkeurigheid hoe dicht je bij de echte waarde zit. Veel cijfers garanderen het tweede niet.",
+        },
+        {
+          q: "Bij de jaarlijkse kalibratie blijkt een boringmeter 0,008 mm verkeerd te meten. Wat eist ISO 9001 dan, naast het afstellen?",
+          options: [
+            "Een nieuwe sticker met de volgende kalibratiedatum is genoeg",
+            "Nagaan of eerder goedgekeurde delen nog te vertrouwen zijn",
+            "De meter afschrijven en een nieuwe kopen",
+            "Niets, want kalibratie is in ISO 9001 vrijblijvend",
+          ],
+          answer: "Nagaan of eerder goedgekeurde delen nog te vertrouwen zijn",
+          why: "Paragraaf 7.1.5.2 vraagt dat je beoordeelt of eerdere meetuitkomsten nog geldig zijn, en zo nodig actie neemt op die delen.",
+        },
+        {
+          q: "Een stalen deel komt warm uit de machine en wordt direct gemeten. Wat gebeurt er met de uitkomst?",
+          options: [
+            "Het deel meet te klein, want warm staal krimpt",
+            "Het deel meet naar verhouding juist, want de meter corrigeert",
+            "De uitkomst blijft gelijk, want staal reageert niet op warmte",
+            "Het deel meet te groot, want warm staal zet uit",
+          ],
+          answer: "Het deel meet te groot, want warm staal zet uit",
+          why: "Staal zet uit bij warmte, dus een warm deel meet groter dan bij 20 °C. Laat het eerst afkoelen.",
+        },
+        {
+          q: "Een as heeft een tolerantieveld van 0,06 mm. Welk meetmiddel is volgens de vuistregel van tien fijn genoeg?",
+          options: [
+            "Een schuifmaat met afleesstap 0,05 mm",
+            "Een micrometer met afleesstap 0,001 mm",
+            "Een digitale schuifmaat met afleesstap 0,01 mm",
+            "Een schuifmaat met afleesstap 0,02 mm",
+          ],
+          answer: "Een micrometer met afleesstap 0,001 mm",
+          why: "Een tiende van 0,06 mm is 0,006 mm: alleen de micrometer leest zo fijn af. De digitale schuifmaat op 0,01 mm is net te grof.",
+        },
+      ],
+      practice: [
+        {
+          q: "Wat hoort bij kalibratie van een meetmiddel? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Vergelijken met een referentie, zoals een eindmaat",
+            "De operator stelt het meetmiddel naar eigen smaak bij",
+            "Een keten die terug te voeren is tot een nationale of internationale standaard",
+            "Het meetmiddel blijft in de kast liggen tot het stuk is",
+          ],
+          answers: [
+            "Vergelijken met een referentie, zoals een eindmaat",
+            "Een keten die terug te voeren is tot een nationale of internationale standaard",
+          ],
+          why: "Kalibratie vergelijkt met een bekende referentie, via een herleidbare keten. Naar eigen smaak bijstellen of nooit controleren is geen kalibratie.",
+        },
+      ],
+      situation: {
+        scene: "Je doet als junior Lean-consultant een project bij een verspaningsbedrijf om wachttijd te verkorten. Operators wachten gemiddeld 40 minuten op de meetkamer voordat ze een nieuwe order mogen starten. De kwaliteitsmanager wil een tweede coördinatenmeetmachine kopen, van zo’n €150.000.",
+        ask: "Wat vraag je voordat die investering doorgaat?",
+        model: "Welke kenmerken moeten echt op de CMM, en welke kunnen aan de machine met een micrometer of kaliber? Wordt elk eerste stuk volledig gemeten, of alleen de kritische maten? Zijn de meetmiddelen aan de machine gekalibreerd en fijn genoeg volgens de vuistregel van tien? Als de helft van de metingen naar de machine kan, is de wachtrij misschien weg zonder tweede CMM.",
+        rubric: [
+          "Vraagt welke kenmerken echt een CMM nodig hebben",
+          "Vraagt of meten aan de machine kan, met geschikte en gekalibreerde meetmiddelen",
+          "Koppelt het aan de wachttijd in plaats van meteen een investering te kiezen",
+        ],
+      },
+      sayIt: "Leg een nieuwe operator in 60 seconden uit hoe hij kiest tussen schuifmaat en micrometer, en waarom de temperatuur van het deel ertoe doet.",
+      terms: [
+        {
+          term: "Schuifmaat",
+          def: "Meetlat met een schuivende bek voor buiten-, binnen- en dieptematen; digitaal meestal op 0,01 mm.",
+        },
+        {
+          term: "Micrometer",
+          def: "Schroefmaat: klemt het deel met een fijne schroef en leest af op 0,001 mm, over een klein bereik.",
+        },
+        {
+          term: "Resolutie",
+          def: "De kleinste stap die een meetmiddel kan tonen; hoogstens een tiende van het tolerantieveld.",
+        },
+        {
+          term: "Nauwkeurigheid",
+          def: "Hoe dicht de uitlezing bij de echte waarde ligt.",
+        },
+        {
+          term: "Kalibratie",
+          def: "Een meetmiddel vergelijken met een bekende referentie, herleidbaar tot een nationale of internationale standaard.",
+        },
+        {
+          term: "Vuistregel van tien",
+          def: "Rule of ten: de resolutie van het meetmiddel is hoogstens een tiende van het tolerantieveld.",
+        },
+      ],
+    },
+    {
+      id: "eng.quality.gdt",
+      gist: "Een ±-maat zegt niet alles: GD&T begrenst vorm, richting en plaats vanaf referenties, en een positietolerantie op MMC geeft bonustolerantie.",
+      title: "Vorm- en plaatstoleranties (GD&T)",
+      pre: [
+        {
+          q: "Bij een gat staat op tekening een kadertje met het positiesymbool, “Ø0,1” en de letters A, B en C. Wat betekent dat ruwweg?",
+          options: [
+            "Het gat mag 0,1 mm groter zijn dan de tekening zegt",
+            "Het gat mag in de diepte 0,1 mm afwijken van de tekening",
+            "Het hart van het gat ligt binnen Ø0,1 van de ideale plek",
+            "Het gat mag tot 0,1 mm van rond afwijken",
+          ],
+          answer: "Het hart van het gat ligt binnen Ø0,1 van de ideale plek",
+          why: "Een positietolerantie gaat over de plaats van het hart van het gat, gemeten vanaf referentievlakken A, B en C. De maat van het gat zelf staat er los van.",
+        },
+      ],
+      parts: [
+        {
+          id: "beyond",
+          title: "Waarom ± niet genoeg is",
+          teach: [
+            "Een ±-maat zegt niet alles. Een as kan overal Ø20,00 meten en toch krom zijn; een gat kan de goede maat hebben en op de verkeerde plek zitten. Daarom is er GD&T (geometric dimensioning and tolerancing, vorm- en plaatstoleranties): symbolen voor vorm (vlakheid, rondheid), richting (haaksheid, evenwijdigheid) en plaats (positie).\n\nEr zijn twee normenfamilies: ASME Y14.5 (editie 2018) in Amerika, en ISO 1101 met de ISO GPS-normen in Europa. Ze lijken op elkaar, maar verschillen in details.",
+          ],
+          why: [
+            "Een maat zegt alleen iets over de doorsnede of lengte, niet over de vorm of de plek. Een as kan overal even dik blijven en toch krom lopen, dus voor vorm en plaats heb je eigen regels nodig.",
+          ],
+          simpler: [
+            "Denk aan de plank uit de bouwmarkt die overal gelijk dik is maar krom ligt. Met alleen de dikte keur je de plank niet af, terwijl ze als vloerplank onbruikbaar is. Daarom meet je ook of het hout recht ligt.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "frame",
+          title: "Tolerantiekader en referenties",
+          teach: [
+            "Elk geometrisch kenmerk staat in een tolerantiekader (feature control frame): een rijtje vakjes met het symbool, de tolerantiewaarde en de referenties. Een referentievlak (datum) is een vlak of as waar je vanaf meet, met een letter: A, B, C.\n\nDe volgorde telt: het deel ligt eerst met drie punten op A, dan met twee punten tegen B, dan met één tegen C. Zo leggen ontwerper, verspaner en meetkamer het deel op dezelfde manier neer. Andere volgorde, andere uitkomst.",
+          ],
+          why: [
+            "Een deel heeft geen vaste plek om vanaf te meten, tenzij de tekening die aanwijst. Door de volgorde van de referenties vast te leggen, leggen alle partijen het deel hetzelfde neer en komen ze tot dezelfde uitslag.",
+          ],
+          simpler: [
+            "Denk aan het leggen van de tegelvloer. Je schuift de tegels tegen de achterwand en daarna tegen de zijwand. Begin je bij de andere wand, dan komt elke tegel ergens anders te liggen. Referenties werken zo: de volgorde bepaalt hoe het deel ligt.",
+          ],
+          ask: ["r1", "c0"],
+        },
+        {
+          id: "flatpos",
+          title: "Vlakheid en positie",
+          teach: [
+            "Vlakheid (flatness) zegt hoeveel een vlak mag golven: alle punten liggen tussen twee evenwijdige vlakken op bijvoorbeeld 0,05 mm afstand. Er hoort geen referentie bij.\n\nPositietolerantie (position) is in de praktijk de belangrijkste: het hart van een gat ligt binnen een cilindertje rond de ideale plek. Met ±0,1 in X en Y krijg je een vierkant van 0,2 × 0,2 mm. Een rond veld van Ø0,28 past om dat vierkant en geeft zo’n 57% meer ruimte voor dezelfde functie.",
+          ],
+          why: [
+            "Vlakheid beperkt hoe het oppervlak zelf golft, los van waar het staat. Positie beperkt waar het hart van een gat zit; een rond veld past beter bij hoe een bout of pen erin gaat dan een vierkant.",
+          ],
+          simpler: [
+            "Denk aan de tafel waarop je het bord zet. De tafel moet vlak liggen, anders wiebelt het bord. Maar waar het gat voor de parasol zit, is weer iets anders: dat gat moet op de plek zitten waar de parasol past.",
+          ],
+          ask: ["r2", "c1"],
+        },
+        {
+          id: "mmc",
+          title: "MMC en bonustolerantie",
+          teach: [
+            "MMC (maximum material condition, maximale materiaalconditie) is de maat waarbij er het meeste materiaal is: het kleinste gat of de dikste as. Staat er een omcirkelde M achter de positietolerantie, dan krijg je bonustolerantie: hoe verder het gat van MMC af zit, hoe meer het mag verschuiven, want de bout past er dan nog steeds door.\n\nVoorbeeld: gat Ø10,0 tot 10,2 mm met positie Ø0,1 op MMC. Meet het gat 10,15 mm, dan mag de positie Ø0,25 afwijken.",
+          ],
+          why: [
+            "Een gat dat groter is dan het kleinste toegestane gat geeft een bout meer ruimte om te schuiven. Die extra ruimte mag je daarom aan de positie geven zonder dat de bout vastloopt.",
+          ],
+          simpler: [
+            "Denk aan de brievenbus die ruimer is dan de brief. Hoe groter de sleuf, hoe slordiger je de envelop erin kunt steken. Zo geeft het grotere gat meer ruimte voor de positie die wat afwijkt, en toch past de bout.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "norms",
+          title: "ASME of ISO: welke norm?",
+          teach: [
+            "Waar experts over discussiëren: ASME gaat standaard uit van de envelopregel (Rule #1): op MMC moet de vorm perfect zijn. ISO 8015 gaat uit van onafhankelijkheid: maat en vorm worden los gecontroleerd, tenzij de tekening de envelop expliciet vraagt. Een Europese tekening met Amerikaanse ogen lezen, of omgekeerd, geeft discussies over afkeur.\n\nScherpe vraag: “Volgens welke norm is deze tekening gemaakt, en meet de meetkamer daar ook naar?”",
+          ],
+          why: [
+            "Beide normen willen hetzelfde bereiken, maar verschillen in de standaardaanname over maat en vorm. Wie niet weet welke norm geldt, meet hetzelfde deel op een andere manier en komt tot een andere uitslag.",
+          ],
+          simpler: [
+            "Denk aan de datum met schuine strepen. In Amerika staat de maand voor de dag, in Europa andersom. Dezelfde schrijfwijze krijgt andere betekenis, dus je moet weten welke norm de schrijver gebruikte.",
+          ],
+          ask: ["r4"],
+        },
+        {
+          id: "plate",
+          title: "Voorbeeld: de afdekplaat",
+          example: {
+            kind: "faded",
+            text: "Een afdekplaat heeft vier gaten van Ø8,0 tot 8,2 mm, met positie Ø0,2 op MMC ten opzichte van A, B en C. De CMM meet bij gat 3 een diameter van 8,15 mm en een positieafwijking van Ø0,30: het hart zit 0,09 mm te ver in X en 0,12 mm te ver in Y, en de CMM rekent die twee zelf om naar één getal.\n\nZonder bonus is dat afkeur, want 0,30 is meer dan 0,2.",
+            ask: "Hoeveel positietolerantie heeft gat 3 met de bonus van MMC, en is het deel goed?",
+            reveal: "MMC van het gat is het kleinste gat: 8,0 mm. Het gat meet 8,15 mm, dus 0,15 mm bonus. Toegestaan: Ø0,2 + 0,15 = Ø0,35. Gemeten 0,30: goed, met 0,05 mm marge.\n\nDe bonus is geen gratis geld: het gat zit flink verschoven, vooral in Y. Afspraak met de productie: goedkeuren, en de nulpunt-offset van het boorprogramma in Y corrigeren voordat het volgende gat kleiner uitvalt en de bonus verdwijnt.",
+          },
+          ask: ["r5"],
+        },
+      ],
+      said: "Wat engineers zeggen: “Positie nul komma twee op MMC, en dat gat zit op 8,15: dan heb je vijftien honderdste bonus. Hij is goed, maar zet de offset in Y wel terug.”",
+      recall: [
+        {
+          q: "Een gat heeft precies de goede diameter, maar het hart zit 0,3 mm naast de plek op de tekening. Welke tolerantie vangt zo’n fout op?",
+          options: [
+            "De ±-tolerantie op de diameter van het gat",
+            "Een positietolerantie ten opzichte van de referenties",
+            "De vlakheid van het oppervlak eromheen",
+            "De algemene tolerantie in het titelblok van de tekening",
+          ],
+          answer: "Een positietolerantie ten opzichte van de referenties",
+          why: "Een ±-maat zegt niets over de plek. Een positietolerantie begrenst waar het hart van het gat zit, gemeten vanaf de referenties.",
+        },
+        {
+          q: "Waarom staan de referenties A, B en C in een vaste volgorde in het tolerantiekader van een positietolerantie?",
+          options: [
+            "Het deel rust op A, dan B, dan C, dus de volgorde telt",
+            "A is het duurste vlak om te maken en C het goedkoopste",
+            "Het is alfabetisch, dus de volgorde maakt voor het meten niets uit",
+            "De verspaner moet de vlakken in die volgorde frezen",
+          ],
+          answer: "Het deel rust op A, dan B, dan C, dus de volgorde telt",
+          why: "De volgorde bepaalt hoe het deel bij het meten wordt uitgelijnd. Een andere volgorde kan een andere uitkomst geven.",
+        },
+        {
+          q: "Een vlak heeft een vlakheidstolerantie van 0,05 mm. Wat zegt dat over de punten van dat vlak?",
+          options: [
+            "Het deel mag op die plek 0,05 mm dunner zijn",
+            "Ze mogen 0,05 mm scheef staan ten opzichte van referentie A",
+            "De ruwheid van het vlak is overal hoogstens 0,05 mm",
+            "Ze liggen tussen twee evenwijdige vlakken op 0,05 mm afstand",
+          ],
+          answer: "Ze liggen tussen twee evenwijdige vlakken op 0,05 mm afstand",
+          why: "Vlakheid is een vormtolerantie zonder referentie: hoeveel het vlak mag golven, niet hoe het staat.",
+        },
+        {
+          q: "Een gat van Ø12,0 tot 12,3 mm heeft positie Ø0,1 op MMC en meet 12,2 mm. Hoeveel positietolerantie is nu toegestaan?",
+          options: [
+            "Ø0,1, want de bonus is hier niet van toepassing",
+            "Ø0,2, want de bonus is de helft van het gatverschil",
+            "Ø0,3, want de bonus is het verschil met de MMC-maat",
+            "Ø0,4, want de bonus komt boven op de gatmaat",
+          ],
+          answer: "Ø0,3, want de bonus is het verschil met de MMC-maat",
+          why: "MMC is het kleinste gat, 12,0 mm. Het gat is 0,2 mm groter, dus 0,2 mm bonus bovenop de 0,1: Ø0,3.",
+        },
+        {
+          q: "Een Amerikaanse klant levert de tekening, maar de Europese meetkamer meet maat en vorm los van elkaar. Waar kan dat om draaien?",
+          options: [
+            "ASME kent geen referenties en ISO wel, dus een positie is niet te meten",
+            "ASME gaat uit van de envelopregel, ISO 8015 van onafhankelijkheid van maat en vorm",
+            "ISO leunt op ±-maten en ASME op positietoleranties, dus ze zijn niet te vergelijken",
+            "De twee normen gebruiken een ander symbool voor vlakheid, verder niets",
+          ],
+          answer: "ASME gaat uit van de envelopregel, ISO 8015 van onafhankelijkheid van maat en vorm",
+          why: "ASME vraagt standaard een perfecte vorm op MMC, ISO controleert maat en vorm los. Dezelfde tekening kan zo tot verschillende afkeur leiden.",
+        },
+        {
+          q: "Een gat van Ø8,0 tot 8,2 mm heeft positie Ø0,2 op MMC. Het meet 8,05 mm met een positieafwijking van Ø0,22. Wat is het oordeel?",
+          options: [
+            "Goed: met bonus 0,05 is Ø0,25 toegestaan",
+            "Afkeur: 0,22 is meer dan de getekende 0,2",
+            "Afkeur: het gat is groter dan het kleinste gat",
+            "Goed: een positietolerantie geldt pas boven Ø0,5",
+          ],
+          answer: "Goed: met bonus 0,05 is Ø0,25 toegestaan",
+          why: "MMC is 8,0 mm, het gat meet 8,05, dus 0,05 bonus: toegestaan Ø0,25. De gemeten 0,22 valt daarbinnen.",
+        },
+      ],
+      practice: [
+        {
+          q: "Zet de stappen waarmee een deel bij het meten op de referenties A, B en C wordt neergelegd in de juiste volgorde.",
+          kind: "order",
+          items: [
+            "Het deel ligt met drie punten op A",
+            "Het deel gaat met twee punten tegen B",
+            "Het deel gaat met één punt tegen C",
+          ],
+          why: "Eerst A met drie punten, dan B met twee, dan C met één: elke stap zet een richting vast.",
+        },
+        {
+          q: "Koppel elk begrip aan wat het begrenst.",
+          kind: "match",
+          pairs: [
+            ["Vlakheid", "Hoeveel een vlak mag golven"],
+            ["Positietolerantie", "Waar het hart van een gat zit, binnen een cilindertje"],
+            ["Referentievlak", "Het vlak of de as waar de meting vanaf start"],
+            ["Tolerantiekader", "De vakjes met symbool, waarde en referenties"],
+          ],
+          why: "Elk begrip heeft zijn eigen taak in de tekening: vorm, plaats, uitgangspunt en het kader dat ze samenbrengt.",
+        },
+      ],
+      situation: {
+        scene: "Je doet een Lean-project bij een plaatwerker die frames last en daarna freest. De meetkamer keurt 1 op de 8 frames af op de positie van de montagegaten; de productie zegt dat de bouten “gewoon passen” bij de klant. De tekening komt van een Amerikaanse klant.",
+        ask: "Wat vraag je?",
+        model: "Volgens welke norm is de tekening gemaakt, ASME Y14.5 of ISO, en staat er MMC achter de positietolerantie? Rekent de meetkamer die bonustolerantie mee? En hoe wordt het frame bij het meten uitgelijnd op A, B en C: is dat hetzelfde als in de opspanning bij het frezen? Als de bonus niet wordt meegerekend, keuren we misschien goede frames af.",
+        rubric: [
+          "Vraagt naar de norm (ASME of ISO) en of er MMC op staat",
+          "Vraagt of de meetkamer de bonustolerantie meerekent",
+          "Vraagt naar de uitlijning op de referentievlakken bij meten en maken",
+        ],
+      },
+      sayIt: "Leg een inkoper in 60 seconden uit wat een positietolerantie op MMC is, en waarom die goedkoper kan zijn dan ±-maten.",
+      terms: [
+        {
+          term: "GD&T",
+          def: "Geometric dimensioning and tolerancing: symbolen voor vorm, richting en plaats op een tekening.",
+        },
+        {
+          term: "Tolerantiekader",
+          def: "Het rijtje vakjes met symbool, tolerantiewaarde en referenties van een geometrisch kenmerk.",
+        },
+        {
+          term: "Referentievlak",
+          def: "Datum: een vlak of as met een letter (A, B, C) waar je vanaf meet, in vaste volgorde.",
+        },
+        {
+          term: "Vlakheid",
+          def: "Alle punten van een vlak liggen tussen twee evenwijdige vlakken op de tolerantieafstand.",
+        },
+        {
+          term: "Positietolerantie",
+          def: "Het hart van een gat of pen ligt binnen een cilindertje rond de ideale plek.",
+        },
+        {
+          term: "MMC",
+          def: "Maximum material condition: kleinste gat of dikste as; op MMC geeft afwijking van die maat bonustolerantie.",
+        },
+      ],
+    },
+    {
+      id: "eng.quality.stackup",
+      gist: "Worst case telt toleranties op, RSS de wortel uit de som van de kwadraten; RSS past bij gecentreerde, stabiele processen met bewaakte Cpk.",
+      title: "Tolerantiestapeling: worst case en RSS",
+      pre: [
+        {
+          q: "Vier ringen van elk 10 ±0,1 mm dik liggen gestapeld op een as. Wat is in het slechtste geval de afwijking van de totale lengte van 40 mm?",
+          options: ["±0,4 mm", "±0,1 mm", "±0,2 mm", "±0,04 mm"],
+          answer: "±0,4 mm",
+          why: "In het slechtste geval zitten alle vier tegelijk op dezelfde grens: 4 × 0,1 = ±0,4 mm.",
+        },
+      ],
+      parts: [
+        {
+          id: "chain",
+          title: "Maatketen en sluitmaat",
+          teach: [
+            "Een tolerantiestapeling (tolerance stack-up) rekent uit wat de toleranties van losse delen samen doen in een samenstelling. Je volgt een maatketen (dimension chain): een rij maten van het ene vlak naar het andere, rond de spleet of overlap die je wilt weten.\n\nDie spleet of overlap heet de sluitmaat (closing dimension): de speling tussen een lager en een borgring, de spleet tussen een deur en het frame. Die maat staat vaak op geen enkele tekening, maar daar merkt de klant het.",
+          ],
+          why: [
+            "Losse delen hebben elk een eigen spreiding, maar de klant merkt de spleet die daaruit ontstaat. Die spleet is de optelling van maten uit verschillende tekeningen, dus je moet de hele keten volgen.",
+          ],
+          simpler: [
+            "Denk aan de keukenkastjes onder het aanrecht. Elk kastje wijkt iets af in hoogte, en de ruimte tussen kastje en blad is de optelling van alle kleine afwijkingen onderweg. Wie die spleet wil voorspellen, telt alle maten in de rij mee.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "worst",
+          title: "Worst case: alles tegelijk slecht",
+          teach: [
+            "De worst case-methode telt alle toleranties gewoon op: elk deel tegelijk op zijn slechtste grens. Vier delen van ±0,1 mm geven ±0,4 mm. Dat is zeker: als elk deel binnen spec is, past de samenstelling altijd.\n\nHet nadeel: bij veel delen worden de toleranties per deel onbetaalbaar nauw, omdat je een kans van bijna nul afdekt. Dat alle delen tegelijk op hun bovengrens zitten, gebeurt bij gecentreerde processen vrijwel nooit.",
+          ],
+          why: [
+            "Als alle delen tegelijk op hun slechtste grens zitten, is de uitkomst het slechtst mogelijke. Wie daarop rekent, weet zeker dat het past, maar betaalt voor een toeval dat bijna nooit gebeurt.",
+          ],
+          simpler: [
+            "Denk aan de reistijd naar het vliegveld. Je rekent op alle files tegelijk, plus lange rijen bij de balie en de gemiste bus, en vertrekt veel vroeger. Je bent altijd op tijd, maar je betaalt met veel wachttijd. Worst case werkt zo.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "rss",
+          title: "RSS: de statistische methode",
+          teach: [
+            "De statistische methode, RSS (root sum of squares, de wortel uit de som van de kwadraten), telt spreidingen op zoals kansen dat doen: vier delen van ±0,1 mm geven samen ±0,2 mm. Half zo breed als worst case.\n\nDe aannames: elk deel komt uit een gecentreerd, stabiel proces met een normale verdeling, en elke tolerantie is ±3σ. Dan valt zo’n 99,7% van de samenstellingen binnen ±0,2. Met tien delen van ±0,1 wint RSS nog meer: ±0,32 tegen ±1,0.",
+          ],
+          why: [
+            "Afwijkingen van losse delen heffen elkaar vaak deels op: het ene deel is te groot, het andere te klein. Daardoor valt de som van veel delen meestal smaller uit dan het optellen van de grenzen.",
+          ],
+          simpler: [
+            "Denk aan het opstapelen van boeken op de plank. Sommige boeken meten wat meer in dikte, andere wat minder. Meestal compenseert dat, dus de hele stapel wijkt veel minder af dan wanneer alle boeken tegelijk te dik uitvallen.",
+          ],
+          ask: ["r2", "c0"],
+        },
+        {
+          id: "bender",
+          title: "Correctiefactor 1,5",
+          teach: [
+            "Waar experts over discussiëren: echte processen zitten zelden precies in het midden. Daarom vermenigvuldigen veel engineers de RSS-uitkomst met een correctiefactor, vaak 1,5. Die wordt vaak toegeschreven aan Arthur Bender, in de jaren zestig, die zuivere RSS in de praktijk te optimistisch vond: een ervaringsfactor, niet afgeleid uit de theorie. Vier delen geven dan ±0,3: tussen RSS en worst case in.\n\nVuistregel, geen wet: worst case bij weinig delen of bij veiligheid; RSS alleen als je de procesgeschiktheid van de leveranciers kent en bewaakt.",
+          ],
+          why: [
+            "De berekening veronderstelt dat elk proces precies in het midden zit, en dat is zelden zo. De factor is een ervaringsregel die dat verschil afdekt zonder het uit te rekenen.",
+          ],
+          simpler: [
+            "Denk aan de weersverwachting die zonnig zegt, terwijl jij toch de extra jas meeneemt. De verwachting klopt meestal, maar ze gaat uit van gemiddelden. Die factor is de extra jas: de ruwe veiligheidsmarge omdat de werkelijkheid rommeliger is.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "traps",
+          title: "Valkuilen in een stapeling",
+          teach: [
+            "Typische fouten: een maat in de keten vergeten, zoals de dikte van een pakking (gasket) of de speling in een lager; met de verkeerde richting rekenen (een maat die de spleet groter maakt telt plus, eentje die hem kleiner maakt telt min); en RSS rekenen met delen van een leverancier die structureel tegen de bovengrens zit.\n\nScherpe vraag aan de ontwerper: “Is deze stapeling worst case of RSS, en met welke Cpk heb je gerekend?”",
+          ],
+          why: [
+            "Een stapeling is zo goed als de lijst van maten die erin zit. Mist er een maat, staat een teken verkeerd of klopt de aanname over het proces niet, dan lijkt de uitkomst betrouwbaar terwijl dat niet zo is.",
+          ],
+          simpler: [
+            "Denk aan het kasboek van het huishouden. Vergeet je de abonnementen, zet je de uitgave bij de inkomsten of schat je de boodschappen te laag, dan klopt het eindbedrag niet, hoe netjes je ook optelt.",
+          ],
+          ask: ["r4"],
+        },
+        {
+          id: "motor",
+          title: "Voorbeeld: het motorhuis",
+          example: {
+            kind: "faded",
+            text: "Een elektromotor: in een huis van 60,0 ±0,10 mm diep zitten een lager van 20,0 ±0,05, een afstandsbus van 25,0 ±0,05 en een tweede lager van 14,5 ±0,05 mm. De sluitmaat is de axiale speling, ruim 0,5 mm nominaal. De ontwerper eist minstens 0,2 mm speling, anders loopt het lager warm.\n\nMet deze toleranties geeft worst case een speling tussen 0,25 en 0,75 mm: altijd minstens 0,2, dus veilig.",
+            ask: "De inkoper wil het huis ruimer maken, ±0,20 mm, want dat scheelt €1,10 per stuk. De ontwerper rekent: worst case geeft minimaal 0,15 mm speling, RSS zo’n 0,28 mm en RSS met factor 1,5 zo’n 0,17 mm. Welke methode haalt de eis van 0,2 mm, en wat vraag je dan?",
+            reveal: "Alleen zuivere RSS haalt de 0,2 mm; worst case en RSS met factor 1,5 zijn te krap. Dat klopt alleen met een bewezen gecentreerd huis. Vraag de huisleverancier dus eerst om een Cpk van minstens 1,33 op die diepte, en weeg €1,10 af tegen het risico van warmlopers.",
+          },
+          ask: ["r5"],
+        },
+      ],
+      said: "Wat engineers zeggen: “Worst case kom je op vijftien honderdste speling, dat is te krap. Met RSS gaat het, maar alleen als die huizen echt in het midden zitten. Laat de Cpk zien.”",
+      recall: [
+        {
+          q: "Tussen een lager en een borgring zit speling die op geen enkele tekening staat, maar die de klant wel merkt. Hoe heet die maat in een stapeling?",
+          options: ["De nominale maat", "De algemene tolerantie", "De sluitmaat", "De referentiemaat"],
+          answer: "De sluitmaat",
+          why: "De sluitmaat is de spleet of overlap aan het eind van de maatketen. De losse maten staan op de tekeningen, de sluitmaat zelf meestal niet.",
+        },
+        {
+          q: "Een ontwerper kiest worst case voor een stapeling met veel delen. Wat is het gevolg voor de toleranties van de losse delen?",
+          options: [
+            "Ze mogen ruimer, want worst case is statistisch gunstig",
+            "Ze worden nauw en duur, om een zeldzaam geval af te dekken",
+            "Ze veranderen niet, want de methode kijkt naar de sluitmaat",
+            "Ze vervallen, want de sluitmaat wordt apart gekeurd",
+          ],
+          answer: "Ze worden nauw en duur, om een zeldzaam geval af te dekken",
+          why: "Worst case telt alle toleranties op, dus bij veel delen moet elk deel nauw zijn. Dat dekt een kans af die bij gecentreerde processen bijna nul is.",
+        },
+        {
+          q: "Een ontwerper twijfelt tussen worst case en RSS voor een stapeling. Onder welke omstandigheden is RSS een verantwoorde keuze?",
+          options: [
+            "Bij een veiligheidskenmerk met weinig delen",
+            "Als de leverancier RSS in de offerte voorstelt",
+            "Bij gecentreerde, stabiele processen met bewaakte Cpk",
+            "Wanneer de uitkomst zo klein mogelijk moet worden",
+          ],
+          answer: "Bij gecentreerde, stabiele processen met bewaakte Cpk",
+          why: "RSS neemt aan dat de delen gecentreerd en normaal verdeeld zijn. Klopt dat niet, dan is de uitkomst te optimistisch.",
+        },
+        {
+          q: "Een ontwerper past de correctiefactor 1,5 toe op een RSS-uitkomst. Waar komt de gecorrigeerde tolerantie te liggen?",
+          options: [
+            "Tussen de RSS-uitkomst en de worst-case-uitkomst",
+            "Onder de RSS-uitkomst, omdat de factor voor het midden corrigeert",
+            "Boven de worst-case-uitkomst, voor extra veiligheid",
+            "Op de worst-case-uitkomst",
+          ],
+          answer: "Tussen de RSS-uitkomst en de worst-case-uitkomst",
+          why: "De factor maakt RSS wijder maar blijft onder worst case: vier delen van ±0,1 mm geven ±0,2 mm met RSS, ±0,3 mm gecorrigeerd en ±0,4 mm met worst case.",
+        },
+        {
+          q: "Welke dingen gaan vaak mis bij een tolerantiestapeling? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Een maat in de keten vergeten, zoals de dikte van een pakking",
+            "Worst case rekenen bij een veiligheidskenmerk",
+            "Een maat met de verkeerde richting laten meetellen",
+            "De Cpk van de leverancier opvragen",
+            "RSS gebruiken met delen die structureel tegen de bovengrens zitten",
+            "De speling in een lager niet in de keten opnemen",
+          ],
+          answers: [
+            "Een maat in de keten vergeten, zoals de dikte van een pakking",
+            "Een maat met de verkeerde richting laten meetellen",
+            "RSS gebruiken met delen die structureel tegen de bovengrens zitten",
+            "De speling in een lager niet in de keten opnemen",
+          ],
+          why: "Een vergeten maat, een verkeerd teken en RSS met niet-gecentreerde delen zijn de bekende fouten. Worst case bij veiligheid en de Cpk opvragen zijn juist goede gewoonten.",
+        },
+        {
+          q: "Een tweede huis krijgt ±0,30 mm. Worst case geeft minimaal 0,05 mm speling, RSS zo’n 0,19 mm. De eis is 0,2 mm. Wat is de conclusie?",
+          options: [
+            "Goed: RSS komt vlak bij de 0,2 mm speling en dat is genoeg",
+            "Goed: worst case telt hier niet mee",
+            "Goed, zodra de correctiefactor op RSS is gezet",
+            "Afkeur: met worst case én RSS wordt de eis niet gehaald",
+          ],
+          answer: "Afkeur: met worst case én RSS wordt de eis niet gehaald",
+          why: "Geen van beide methodes haalt de 0,2 mm, en de factor 1,5 maakt de RSS-spreiding breder, dus de speling wordt nog kleiner. Het huis moet nauwer of de eis moet omlaag.",
+        },
+      ],
+      practice: [
+        {
+          q: "Koppel elk begrip uit een stapeling aan wat het is.",
+          kind: "match",
+          pairs: [
+            ["Maatketen", "De rij maten van vlak naar vlak rond de spleet"],
+            ["Sluitmaat", "De spleet of overlap aan het eind van de keten"],
+            ["Worst case", "Alle toleranties tegelijk op de slechtste grens"],
+            ["RSS", "De wortel uit de som van de kwadraten"],
+          ],
+          why: "De keten loopt van vlak naar vlak, de sluitmaat staat aan het eind, en worst case en RSS zijn twee manieren om de toleranties samen te nemen.",
+        },
+      ],
+      situation: {
+        scene: "Je zit bij een machinebouwer in een overleg over een kostenreductieproject. De inkoper stelt voor om bij tien gefreesde delen in één samenstelling de toleranties te verruimen van ±0,05 naar ±0,1 mm, “want de RSS zegt dat het past”. Een spleet in die samenstelling is bij de klant zichtbaar.",
+        ask: "Wat vraag je voordat het project doorgaat?",
+        model: "Wat is de eis aan die spleet, en hoe ziet de maatketen eruit: zitten er maten in zonder eigen tolerantie, zoals een pakking? Op welke Cpk is de RSS gebaseerd, en zitten de leveranciers nu echt gecentreerd? Is er met een correctiefactor zoals 1,5 gerekend? En kunnen we een proefserie meten voordat we de tekeningen wijzigen?",
+        rubric: [
+          "Vraagt naar de eis aan de sluitmaat en of de keten compleet is",
+          "Vraagt op welke Cpk en aannames de RSS is gebaseerd",
+          "Stelt een check voor (correctiefactor, proefserie) voordat tekeningen veranderen",
+        ],
+      },
+      sayIt: "Leg een inkoper in 60 seconden uit wat het verschil is tussen worst case en RSS, en wanneer je RSS mag gebruiken.",
+      terms: [
+        {
+          term: "Tolerantiestapeling",
+          def: "Uitrekenen wat de toleranties van losse delen samen doen in een samenstelling.",
+        },
+        {
+          term: "Maatketen",
+          def: "De rij maten van vlak naar vlak rond de spleet of overlap die je wilt weten.",
+        },
+        {
+          term: "Sluitmaat",
+          def: "De spleet of overlap aan het eind van de maatketen, zoals een axiale speling.",
+        },
+        {
+          term: "Worst case",
+          def: "Alle toleranties optellen alsof elk deel tegelijk op zijn slechtste grens zit.",
+        },
+        {
+          term: "RSS",
+          def: "Root sum of squares: de wortel uit de som van de gekwadrateerde toleranties; neemt gecentreerde processen aan.",
+        },
+      ],
+    },
+    {
+      id: "eng.quality.variation",
+      gist: "Gewone oorzaken geven stabiele spreiding die je alleen met het systeem verandert; speciale oorzaken zoek je op, en bijsturen op ruis vergroot de spreiding.",
+      film: "eng.quality.variation",
+      title: "Spreiding: gewone en speciale oorzaken",
+      pre: [
+        {
+          q: "Twee machines maken een onderdeel van 10 ±0,05 mm. Allebei zitten ze gemiddeld precies op 10,00 mm. Welke maakt meer afkeur?",
+          options: [
+            "Geen van beide, het gemiddelde zit op nominaal",
+            "De nieuwste",
+            "Die met de grootste spreiding",
+            "De snelste",
+          ],
+          answer: "Die met de grootste spreiding",
+          why: "Bij hetzelfde gemiddelde duwt een bredere spreiding meer delen over de grenzen.",
+        },
+      ],
+      parts: [
+        {
+          id: "meansd",
+          title: "Gemiddelde en standaardafwijking",
+          teach: [
+            "Geen twee onderdelen zijn gelijk, ook niet van dezelfde machine met een minuut ertussen. Engineers beschrijven die spreiding (variation) met twee getallen.\n\nHet gemiddelde (mean) zegt waar het proces zit. De standaardafwijking (σ, de Griekse letter sigma) is de typische afstand van een onderdeel tot het gemiddelde: hoe breed het proces spreidt. Kleine σ: de delen liggen dicht bij elkaar; grote σ: ze liggen alle kanten op.",
+          ],
+          why: [
+            "Geen proces maakt twee identieke delen. Met het gemiddelde en de standaardafwijking beschrijf je waar het proces zit en hoe breed het uitwaaiert, zonder elk deel apart te noemen.",
+          ],
+          simpler: [
+            "Denk aan de pijltjes die je op het dartbord gooit. Het midden van alle pijltjes laat zien waar je mikt, de breedte van de wolk laat zien hoe wild je gooit. Veel pijltjes samen zeggen meer dan elk pijltje apart.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "bell",
+          title: "De klokvorm",
+          teach: [
+            "Veel metingen volgen een normale verdeling: de klokvorm, met de meeste delen rond het gemiddelde en steeds minder verder weg. Dan valt zo’n 68% binnen ±1σ van het gemiddelde, 95% binnen ±2σ en 99,7% binnen ±3σ.\n\nGemiddeld 10,00 mm met een σ van 0,01 legt bijna alles tussen 9,97 en 10,03. Echte data is niet altijd een nette klok: slijtage van het gereedschap geeft een helling, twee machines door elkaar geven twee bulten.",
+          ],
+          why: [
+            "Veel kleine invloeden die elkaar deels opheffen geven meestal een klokvorm: de meeste delen vallen midden in, weinig delen ver weg. Daardoor horen bij de afstanden in σ vaste percentages.",
+          ],
+          simpler: [
+            "Denk aan de lengte van de mensen op de markt. De meesten zitten rond het gemiddelde, heel kleine en heel lange mensen zie je zelden. Zo valt ook de maat van onderdelen: veel in het midden, weinig aan de randen.",
+          ],
+          ask: ["r1", "c0"],
+        },
+        {
+          id: "common",
+          title: "Gewone oorzaken",
+          teach: [
+            "Spreiding met een gewone oorzaak (common cause) komt uit de vele kleine bronnen die er altijd zijn: materiaal, temperatuur, speling in de spil (een heel klein beetje ruimte in de draaiende as), hoe de operator het doet. Dat geeft een stabiele, voorspelbare spreiding.\n\nDie krijg je alleen omlaag door het systeem te veranderen: een betere machine, opspanning (fixture: wat het onderdeel vasthoudt) of methode. Dat is een beslissing van het management, niet iets wat de operator aan de machine oplost.",
+          ],
+          why: [
+            "Gewone spreiding komt uit invloeden die bij het systeem horen: materiaal, temperatuur, speling. Zolang je die niet aanpakt, blijft de spreiding gelijk, hoe goed de operator ook werkt.",
+          ],
+          simpler: [
+            "Denk aan de broodrooster, waar het brood soms wat donkerder of lichter uitkomt door kleine verschillen in het brood en de stand. Wil je die schommeling kleiner, dan heb je betere apparatuur nodig, niet meer aandacht bij elke snee.",
+          ],
+          ask: ["r4"],
+        },
+        {
+          id: "special",
+          title: "Speciale oorzaken",
+          teach: [
+            "Speciale oorzaken (special cause) komen van een concrete gebeurtenis: een gebroken beitel, een nieuwe rol staal, een koude machine op maandagochtend, een nieuwe operator. Je ziet een sprong, een trend of een uitschieter (één punt ver van de rest). Die zoek je op, los je op en voorkom je.\n\nW. Edwards Deming, de Amerikaanse kwaliteitspionier, stelde dat de meeste problemen in het systeem zitten, niet bij mensen; vaak wordt 85 tot 94% genoemd.",
+          ],
+          why: [
+            "Een speciale oorzaak is een concrete gebeurtenis die het proces verplaatst. Omdat de oorzaak aanwijsbaar is, kun je die vinden en wegnemen, anders dan de achtergrondruis van gewone oorzaken.",
+          ],
+          simpler: [
+            "Denk aan de waterkoker die ineens veel langer over het koken doet. Dat is geen toeval maar kalkaanslag. Zo’n duidelijke oorzaak geeft sprongen in het gedrag, en die kun je opsporen en verhelpen.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "tamper",
+          title: "Bijsturen op ruis",
+          teach: [
+            "Gewone spreiding behandelen als een speciale oorzaak maakt het erger. Een operator die na elk onderdeel de offset (de correctiewaarde in het machineprogramma) bijstelt en zo de ruis achternaloopt, vergroot de spreiding met zo’n 40%: dat heet tampering, of “bijsturen op ruis”.\n\nDe eerste vraag is dus altijd: is er iets veranderd, of is dit gewoon hoe breed het proces is?",
+          ],
+          why: [
+            "Elke aanpassing op basis van de laatste meting voegt de ruis van die meting toe aan het proces. Zo komen de ruisbronnen op elkaar, en wordt de spreiding groter.",
+          ],
+          simpler: [
+            "Denk aan de douchekraan die je telkens verstelt omdat het water even warmer of kouder voelt. Je jaagt de schommelingen na en het water wordt onrustiger. Laat de kraan staan, tenzij de temperatuur echt blijvend verandert.",
+          ],
+          film: true,
+          ask: ["r2"],
+        },
+        {
+          id: "monday",
+          title: "Voorbeeld: de maandagochtend",
+          example: {
+            kind: "worked",
+            text: "Een draaibank (een machine die het werkstuk laat draaien tegen een snijbeitel) maakt assen Ø20 ±0,05. Donderdag 25 stuks: gemiddeld 20,003, σ 0,008. Drie sigma is 0,024, dus bijna alles zit tussen 19,979 en 20,027: ruim binnen 19,95 tot 20,05. Gewone spreiding; blijf van de machine af.\n\nMaandag 06:00 zitten de eerste 10 stuks gemiddeld op 20,025, en om 07:00 weer op 20,005. Die sprong is een speciale oorzaak: de machine is koud na het weekend en de maten verschuiven tijdens het opwarmen. De oplossing is een opwarmprogramma van 20 minuten, niet elk uur aan de offsets draaien.",
+          },
+          ask: ["r5"],
+        },
+      ],
+      said: "Wat engineers zeggen: “Dat is gewoon de normale spreiding, niet aankomen. Maar die sprong op maandagochtend, daar is iets. Wat is er veranderd?”",
+      recall: [
+        {
+          q: "Een operator zegt dat zijn proces gemiddeld 10,00 mm is met een σ van 0,01 mm. Wat zegt die σ over het proces?",
+          options: [
+            "De typische afstand van een deel tot het gemiddelde",
+            "Het aantal delen dat buiten de specgrenzen valt",
+            "Hoe ver het gemiddelde van de nominale maat af zit",
+            "Hoeveel delen het proces per minuut maakt",
+          ],
+          answer: "De typische afstand van een deel tot het gemiddelde",
+          why: "σ zegt hoe breed het proces spreidt rond het gemiddelde. Het gemiddelde zelf zegt waar het proces zit; σ zegt niets over de grenzen op de tekening.",
+        },
+        {
+          q: "Een proces volgt een normale verdeling. Welk deel van de onderdelen valt dan ongeveer binnen ±3σ van het gemiddelde?",
+          options: ["Zo’n 68%", "Zo’n 95%", "Zo’n 99,7%", "Zo’n 50%"],
+          answer: "Zo’n 99,7%",
+          why: "68% valt binnen 1σ, 95% binnen 2σ en 99,7% binnen 3σ. Hoe breder de band, hoe meer delen erin vallen.",
+        },
+        {
+          q: "Een stabiel proces draait. Een operator stelt na elk onderdeel de gereedschapsoffset bij op basis van de laatste meting. Wat gebeurt er?",
+          options: [
+            "De spreiding wordt groter",
+            "De spreiding wordt kleiner",
+            "Het proces blijft gelijk",
+            "Het gemiddelde verschuift, de spreiding niet",
+          ],
+          answer: "De spreiding wordt groter",
+          why: "Reageren op gewone ruis voegt spreiding toe: tampering.",
+        },
+        {
+          q: "Welke hiervan is een speciale oorzaak?",
+          options: [
+            "Kleine temperatuurschommelingen over de dag",
+            "Normale speling in de spillagers",
+            "Een nieuwe staalrol van een andere leverancier",
+            "Het gebruikelijke verschil tussen delen in één serie",
+          ],
+          answer: "Een nieuwe staalrol van een andere leverancier",
+          why: "Het is een concrete, aanwijsbare gebeurtenis die het proces verschuift.",
+        },
+        {
+          q: "Welke bronnen van spreiding zijn gewone oorzaken? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Kleine schommelingen in de temperatuur",
+            "Een gebroken beitel",
+            "Een nieuwe rol staal van een andere leverancier",
+            "Een koude machine op maandagochtend",
+            "Speling in de spil",
+          ],
+          answers: ["Kleine schommelingen in de temperatuur", "Speling in de spil"],
+          why: "Temperatuurschommelingen en speling zijn er altijd en horen bij het systeem. Een gebroken beitel, een nieuwe rol en een koude machine zijn concrete gebeurtenissen.",
+        },
+        {
+          q: "Dinsdag springt het gemiddelde van de assen plotseling omhoog, vlak nadat een nieuwe rol staal is binnengekomen. Wat is de beste reactie?",
+          kind: "best",
+          options: [
+            "De offset bijstellen naar het nieuwe gemiddelde",
+            "De sprong als gewone spreiding beschouwen en doorgaan",
+            "Het nieuwe gemiddelde als normaal accepteren",
+            "Zoeken wat er veranderd is, en dat oplossen of voorkomen",
+          ],
+          answer: "Zoeken wat er veranderd is, en dat oplossen of voorkomen",
+          close: "De offset bijstellen naar het nieuwe gemiddelde",
+          why: "Een sprong na een concrete gebeurtenis is een speciale oorzaak: opsporen en wegnemen. Blind bijstellen leert niets en kan de spreiding vergroten.",
+        },
+      ],
+      practice: [
+        {
+          q: "Koppel elk begrip aan wat het betekent.",
+          kind: "match",
+          pairs: [
+            ["Gemiddelde", "Waar het proces zit"],
+            ["Standaardafwijking", "Hoe breed het proces spreidt"],
+            ["Normale verdeling", "De klokvorm met de meeste delen in het midden"],
+            ["Tampering", "Bijsturen op ruis, waardoor de spreiding groeit"],
+          ],
+          why: "Het gemiddelde is de plek, σ de breedte, de normale verdeling de vorm en tampering de fout van bijsturen op ruis.",
+        },
+      ],
+      situation: {
+        scene: "Je bent bij een plaatbewerker. De afkeur op één kantbank (een machine die plaatstaal buigt) is in twee weken van 1% naar 4% gegaan. De operator zegt: “Dat is gewoon normale spreiding, het materiaal is nooit hetzelfde.”",
+        ask: "Wat vraag je om een speciale oorzaak te onderscheiden van gewone spreiding?",
+        model: "Is de afkeur op een bepaald moment gesprongen, of is het langzaam opgelopen? Wat is er rond dat moment veranderd: een nieuwe materiaalbatch, ander gereedschap, een andere operator, een ander programma? Als we de kanthoek per uur over de afgelopen twee weken plotten, zien we of het een verschuiving is of gewoon bredere spreiding, en dat bepaalt of we een gebeurtenis zoeken of het proces aanpakken.",
+        rubric: [
+          "Vraagt wanneer het veranderde: een sprong of een geleidelijk verloop",
+          "Vraagt wat er veranderde aan materiaal, gereedschap, mensen of programma",
+          "Stelt voor de data in de tijd te plotten om de twee te scheiden",
+        ],
+      },
+      sayIt: "Leg een teamleider in 60 seconden het verschil uit tussen gewone en speciale oorzaken, en waarom na elk onderdeel bijstellen een slecht idee is.",
+      terms: [
+        {
+          term: "Gemiddelde",
+          def: "De gemiddelde waarde: waar het proces zit.",
+        },
+        {
+          term: "Standaardafwijking",
+          def: "σ (sigma): hoe breed het proces rond het gemiddelde spreidt.",
+        },
+        {
+          term: "Normale verdeling",
+          def: "De klokvorm: 68% binnen ±1σ, 95% binnen ±2σ, 99,7% binnen ±3σ.",
+        },
+        {
+          term: "Gewone oorzaak",
+          def: "Spreiding uit vele kleine, altijd aanwezige bronnen; verander het systeem om die te verkleinen.",
+        },
+        {
+          term: "Speciale oorzaak",
+          def: "Spreiding door een concrete gebeurtenis; opzoeken en wegnemen.",
+        },
+        {
+          term: "Tampering",
+          def: "Een stabiel proces na elk onderdeel bijstellen; de spreiding wordt er groter van.",
+        },
+      ],
+    },
+    {
+      id: "eng.quality.capability",
+      gist: "Cp vergelijkt spreiding met tolerantie, Cpk telt ook het centreren mee; 1,33 is een gangbaar minimum voor lopende productie.",
+      film: "eng.quality.capability",
+      figure: "eng.quality.capability",
+      title: "Procesgeschiktheid: Cp en Cpk",
+      pre: [
+        {
+          q: "Een perfect gecentreerd proces heeft een Cpk van 1,0 (een score voor hoe goed de spreiding binnen de tolerantie past; hoger is beter). Hoeveel onderdelen per miljoen vallen er ongeveer buiten spec?",
+          options: ["Zo’n 3", "Zo’n 60", "Zo’n 27.000", "Zo’n 2.700"],
+          answer: "Zo’n 2.700",
+          why: "Cpk 1,0 betekent dat de specgrenzen op ±3σ liggen, dus 0,3% valt erbuiten: 2.700 ppm.",
+        },
+      ],
+      parts: [
+        {
+          id: "cp",
+          title: "Cp: past de spreiding?",
+          teach: [
+            "Procesgeschiktheid (capability) zegt of een proces binnen de tolerantie kan blijven: je vergelijkt de spreiding van het proces met de breedte van de tolerantie.\n\nCp = tolerantiebreedte / 6σ, omdat ±3σ, zes sigma breed, 99,7% van de delen bevat. Met een tolerantie van 0,10 mm en een σ van 0,0125 mm is 6σ 0,075, dus Cp = 1,33: de spreiding gebruikt driekwart van de tolerantie. Cp zegt alleen of het proces zou passen als het precies in het midden zat.",
+          ],
+          why: [
+            "Cp zet de breedte van het proces naast de breedte van de tolerantie. Past de brede spreiding ruim in het veld, dan kan het proces binnen de grenzen blijven, mits het gecentreerd zit.",
+          ],
+          simpler: [
+            "Denk aan de auto en het parkeervak. Is de auto smaller dan het vak, dan past de auto er in principe in. Cp vergelijkt de breedte van de auto met die van het vak, en zegt nog niet of je in het midden staat.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "cpk",
+          title: "Cpk: ook het midden telt",
+          teach: [
+            "Cpk telt het centreren mee: de afstand van het gemiddelde tot de dichtstbijzijnde specgrens, gedeeld door 3σ.\n\nSchuif hetzelfde proces 0,025 mm richting de bovengrens, dan is er nog 0,025 mm over: Cpk = 0,025 / 0,0375 = 0,67. Cp is nog steeds 1,33, maar nu maak je afkeur. Cpk is nooit hoger dan Cp; ze zijn alleen gelijk als het proces precies in het midden zit.",
+          ],
+          why: [
+            "Een proces dat tegen één grens schuurt, maakt daar afkeur, ook als de spreiding klein is. Cpk kijkt daarom naar de kleinste ruimte tot een grens, de plek waar het misgaat.",
+          ],
+          simpler: [
+            "Denk aan de boot in de sluis. De boot is smaller dan de sluis, maar ligt tegen de wand aan de linkerkant. Dan schuurt de romp, hoeveel ruimte er rechts ook is. De ruimte aan de krappe kant telt.",
+          ],
+          film: true,
+          ask: ["r1"],
+        },
+        {
+          id: "targets",
+          title: "Doelen: 1,33 en 1,67",
+          teach: [
+            "Doelen: 1,33 is een gangbaar minimum voor lopende productie (je klant kan een andere eis stellen). Gecentreerd liggen de grenzen dan op ±4σ: zo’n 63 ppm (parts per million, delen per miljoen) erbuiten. 1,67 (±5σ, minder dan 1 ppm) vragen klanten vaak voor nieuwe processen en veiligheidskenmerken.\n\nCpk 1,0 betekent zo’n 2.700 ppm. Onder de 1,0 maak je elke dag afkeur en heb je meestal 100% controle nodig.",
+          ],
+          why: [
+            "Hoe meer sigma’s tussen het midden en de grens passen, hoe kleiner het stukje van de klokvorm dat erbuiten valt. Daarom hoort bij elke Cpk een vast aantal afgekeurde delen per miljoen.",
+          ],
+          simpler: [
+            "Denk aan de dijk langs de rivier. Hoe hoger de dijk boven het gewone waterpeil, hoe zeldzamer de overstroming. Met hogere Cpk staat de dijk hoger: het gaat veel minder vaak mis.",
+          ],
+          ask: ["r3", "c0"],
+        },
+        {
+          id: "ppk",
+          title: "Ppk: over dagen",
+          teach: [
+            "Cp en Cpk gebruiken de korte-termijnspreiding: binnen kleine groepjes delen die direct na elkaar gemaakt zijn. Ppk gebruikt de totale spreiding van alle gemeten delen, inclusief verloop tussen uren en dagen. Klanten vragen hem bij een opstartstudie, vaak met een Ppk van minstens 1,67.\n\nLigt de Ppk veel lager dan de Cpk, dan zwerft het proces in de tijd. En geen van deze getallen zegt iets als het proces niet stabiel was tijdens de meting.",
+          ],
+          why: [
+            "Binnen een klein groepje delen is de spreiding klein, omdat alles in dezelfde omstandigheden is gemaakt. Over dagen komen verloop, wisselingen en slijtage erbij, dus de totale spreiding is groter.",
+          ],
+          simpler: [
+            "Denk aan de temperatuur in de woonkamer. Binnen het uur blijft die bijna gelijk. Over de hele winter loopt ze op en neer met het weer en de stookgewoonten. De korte en de lange spreiding verschillen dus.",
+          ],
+          ask: ["r4"],
+        },
+        {
+          id: "reading",
+          title: "Het verschil lezen",
+          teach: [
+            "Het verschil tussen Cp en Cpk vertelt je de oplossing. Cp hoog en Cpk laag: centreren, vaak één offset. Allebei laag: de spreiding moet omlaag, en dat betekent opspanning, machine of methode, en dat kost echt geld.\n\nStatistici waarschuwen dat een Cpk uit 30 delen een grote foutmarge heeft. Klanten willen meestal minstens 50 delen voor een machinestudie, en zo’n 100 of meer, in 25 steekproeven, voor een processtudie. Scherpe vraag: “Hoeveel stuks, over hoeveel dagen?”",
+          ],
+          why: [
+            "Cp en Cpk samen laten zien welk probleem je hebt: te breed of te scheef. Een scheef proces corrigeer je met een offset, een te breed proces vraagt een andere machine, opspanning of methode.",
+          ],
+          simpler: [
+            "Denk aan de kledingkast in de slaapkamernis. Is de kast te breed, dan moet je kleiner kopen. Staat de kast te scheef in de nis, dan schuif je de kast op en past ze wel. Te breed en te scheef vragen andere oplossingen.",
+          ],
+          ask: ["r2"],
+        },
+        {
+          id: "bore",
+          title: "Voorbeeld: de boring Ø30",
+          example: {
+            kind: "worked",
+            text: "Een boring is Ø30 +0,04/0: grenzen 30,000 en 30,040, tolerantie 0,040. Vijftig delen geven gemiddeld 30,026 met een σ van 0,004, dus 3σ = 0,012 en 6σ = 0,024. Cp = 0,040 / 0,024 = 1,67: de spreiding is prima.\n\nCpk = (30,040 − 30,026) / 0,012 = 1,17: niet geschikt tegen een doel van 1,33, omdat het gemiddelde te dicht tegen de bovengrens zit. Een offset van −0,006 zet het gemiddelde op 30,020: Cpk = 0,020 / 0,012 = 1,67. Eén offset, geen investering.",
+          },
+          ask: ["r5"],
+        },
+      ],
+      said: "Wat engineers zeggen: “Cp is 1,67 maar Cpk is 1,17, dus het is niet de spreiding, hij zit uit het midden. Offset verschuiven en we zijn er.”",
+      recall: [
+        {
+          q: "De tolerantiebreedte is 0,06 mm en 6σ van het proces is ook 0,06 mm. Wat is de Cp?",
+          number: 1,
+          tolerance: 0.01,
+          unit: "",
+          hint: "Cp is de tolerantiebreedte gedeeld door zes sigma.",
+          why: "Cp = 0,06 / 0,06 = 1,0: de spreiding vult de tolerantie precies.",
+        },
+        {
+          q: "Een proces zit dicht tegen de bovengrens van de tolerantie. Welke afstand gebruikt Cpk om dat te beoordelen?",
+          options: [
+            "Gemiddelde tot de dichtstbijzijnde specgrens, gedeeld door 3σ",
+            "De breedte van de tolerantie, gedeeld door 6σ",
+            "Van het gemiddelde tot de nominale maat, gedeeld door σ",
+            "Van de ondergrens tot de bovengrens, gedeeld door het gemiddelde",
+          ],
+          answer: "Gemiddelde tot de dichtstbijzijnde specgrens, gedeeld door 3σ",
+          why: "Cpk telt het midden mee: de kleinste afstand van het gemiddelde tot een specgrens, gedeeld door 3σ. De tolerantiebreedte door 6σ is juist Cp.",
+        },
+        {
+          q: "Een proces heeft een Cp van 1,8 en een Cpk van 0,9. Wat doe je eerst?",
+          options: [
+            "Een nauwkeuriger machine kopen",
+            "Het proces centreren",
+            "De tolerantie verruimen",
+            "Honderd procent controle invoeren en het daarbij laten",
+          ],
+          answer: "Het proces centreren",
+          why: "De spreiding past ruim; het gemiddelde zit alleen te dicht tegen een grens.",
+        },
+        {
+          q: "Een klant vraagt een minimum Cpk voor lopende productie. Welke waarde is daarvoor gangbaar?",
+          options: ["0,67", "1,00", "1,33", "3,00"],
+          answer: "1,33",
+          why: "1,33 is een gangbaar minimum; 1,67 vragen klanten vaak voor nieuwe processen en veiligheidskenmerken.",
+        },
+        {
+          q: "Een leverancier meldt een Cpk van 1,6 maar een Ppk van 1,0. Wat wijst dat aan?",
+          options: [
+            "Het gemiddelde ligt naast de nominale maat",
+            "Het proces zwerft over uren en dagen",
+            "De tolerantie is te nauw getekend",
+            "Cp moet dan ook laag zijn",
+          ],
+          answer: "Het proces zwerft over uren en dagen",
+          why: "Cpk gebruikt de korte-termijnspreiding, Ppk de totale. Ligt Ppk veel lager, dan komt de extra spreiding van verloop over de tijd.",
+        },
+        {
+          q: "Wat klopt er over Cp en Cpk? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Cpk is lager dan Cp of gelijk daaraan",
+            "Cp telt het centreren van het proces mee",
+            "Bij een gecentreerd proces zijn Cp en Cpk gelijk",
+            "Cpk gebruikt de afstand tot de nominale maat",
+            "Cp zegt of de spreiding in de tolerantie zou passen",
+          ],
+          answers: [
+            "Cpk is lager dan Cp of gelijk daaraan",
+            "Bij een gecentreerd proces zijn Cp en Cpk gelijk",
+            "Cp zegt of de spreiding in de tolerantie zou passen",
+          ],
+          why: "Cp kijkt alleen naar breedte, Cpk telt ook het centreren, dus Cpk is nooit hoger en bij een gecentreerd proces gelijk. Cpk meet tot de dichtstbijzijnde specgrens, niet tot de nominale maat.",
+        },
+      ],
+      practice: [
+        {
+          q: "Zet deze Cpk-waarden van veel naar weinig afkeur per miljoen, bij een gecentreerd proces.",
+          kind: "order",
+          items: ["Cpk 1,0", "Cpk 1,33", "Cpk 1,67"],
+          why: "Cpk 1,0 geeft zo’n 2.700 ppm, 1,33 zo’n 63 ppm en 1,67 minder dan 1 ppm.",
+        },
+      ],
+      situation: {
+        scene: "Je zit in een leveranciersoverleg bij een automotive klant. De leverancier laat een Cpk van 1,52 zien op een veiligheidskritische diameter en zegt: “Dus we zijn capabel, klaar.”",
+        ask: "Wat vraag je voordat je dat getal accepteert?",
+        model: "Over hoeveel stuks en hoeveel dagen is dat gemeten? Was het proces in die periode stabiel, en mogen we de regelkaart zien (de metingen uitgezet in de tijd)? Een Cpk van 30 stuks op één goede ochtend zegt weinig. En heeft iemand het meetmiddel zelf gecontroleerd (een gauge R&R-studie)? Want meetruis zit ook in die σ.",
+        rubric: [
+          "Vraagt naar het aantal stuks en de meetperiode",
+          "Vraagt of het proces stabiel was (regelkaart) tijdens de studie",
+          "Vraagt of het meetsysteem gecontroleerd is",
+        ],
+      },
+      sayIt: "Leg een productiemanager in 60 seconden uit wat Cp en Cpk betekenen, en waarom een hoge Cp met een lage Cpk goed nieuws is.",
+      terms: [
+        {
+          term: "Procesgeschiktheid",
+          def: "Of een proces binnen de tolerantie kan blijven; uitgedrukt in Cp, Cpk of Ppk.",
+        },
+        {
+          term: "Cp",
+          def: "Tolerantiebreedte gedeeld door 6σ: zou de spreiding passen als hij gecentreerd is?",
+        },
+        {
+          term: "Cpk",
+          def: "Afstand van gemiddelde tot de dichtstbijzijnde grens gedeeld door 3σ: past hij waar hij nu zit?",
+        },
+        {
+          term: "Ppk",
+          def: "Zoals Cpk, maar met de totale spreiding van alle gemeten delen; gevraagd bij een opstartstudie.",
+        },
+        {
+          term: "ppm",
+          def: "Parts per million: afwijkende delen per miljoen.",
+        },
+      ],
+    },
+    {
+      id: "eng.quality.capstudy",
+      gist: "Een machinestudie (Cmk) meet minstens 50 delen direct na elkaar, een processtudie over dagen; controleer eerst meetmiddel en stabiliteit.",
+      title: "Een capability-studie opzetten en lezen",
+      pre: [
+        {
+          q: "Een leverancier toont een Cpk van 1,40 uit 25 delen, gemeten op één ochtend. Hoe sterk is dat bewijs dat het proces de eis van 1,33 haalt?",
+          options: [
+            "Sterk: 1,40 ligt boven de eis van 1,33",
+            "Zwak: de foutmarge bij 25 delen is groot",
+            "Sterk, want de 25 delen zaten binnen spec",
+            "Dat hangt af van de leverancier van de delen",
+          ],
+          answer: "Zwak: de foutmarge bij 25 delen is groot",
+          why: "Een Cpk uit 25 delen is een schatting met een brede band; de echte waarde kan ruim onder de 1,33 liggen. En één ochtend laat het verloop over dagen niet zien.",
+        },
+      ],
+      parts: [
+        {
+          id: "kinds",
+          title: "Machinestudie en processtudie",
+          teach: [
+            "Een capability-studie is een kleine meetcampagne, in twee soorten. Een machinestudie (machine study) meet zo’n 50 delen direct na elkaar, met één operator, één batch materiaal en één gereedschap: wat kan de machine zelf? Daar komt de Cmk uit (machine capability index), waarvoor automotive klanten vaak 1,67 of hoger vragen.\n\nEen processtudie (process study) meet over dagen of weken, met alle normale wisselingen: ploegen, batches, gereedschapswissels. Daar komen Cpk en Ppk uit, met als gangbaar minimum 1,33.",
+          ],
+          why: [
+            "Wie alles constant houdt, ziet wat de machine alleen kan. Wie de normale wisselingen toelaat, ziet wat de klant in de praktijk krijgt. Die twee uitkomsten horen niet door elkaar.",
+          ],
+          simpler: [
+            "Denk aan de nieuwe fiets die je test op het rustige, vlakke pad. Zo zie je wat de fiets zelf kan. Pas als je maandenlang naar werk fietst, in regen en wind, merk je wat de dagelijkse praktijk ervan maakt.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "order",
+          title: "De volgorde van de studie",
+          teach: [
+            "De volgorde: eerst het meetmiddel controleren (een gauge R&R: een studie die laat zien hoeveel spreiding het meetmiddel zelf toevoegt), dan de delen meten en in volgorde vastleggen, dan een regelkaart: was het proces stabiel? Pas daarna een Cpk uitrekenen. Kijk ook naar het histogram, een staafdiagram van hoe vaak elke maat voorkomt: één nette bult, of twee?\n\nTwee bulten betekent vaak twee machines, twee matrijsholtes (cavities) of twee ploegen door elkaar. Eén Cpk over dat mengsel zegt weinig; splits de data.",
+          ],
+          why: [
+            "Een Cpk is alleen zinvol als de meting klopt en het proces stabiel is. Daarom controleer je het meetmiddel en de stabiliteit voordat je een getal uitrekent dat alle andere gesprekken stuurt.",
+          ],
+          simpler: [
+            "Denk aan het verven van de muur. Je plakt de randen af, controleert de kleur op de verfkaart en kijkt naar het weer. Pas daarna rol je. Draai je de volgorde om, dan zit de verf straks op de plint.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "interval",
+          title: "Hoe zeker is een Cpk?",
+          teach: [
+            "Een Cpk uit een steekproef is een schatting met een betrouwbaarheidsinterval (confidence interval): de band waarin de echte waarde waarschijnlijk ligt. Met een gangbare benaderingsformule (beschreven in het NIST e-Handbook of Statistical Methods) geeft een gemeten Cpk van 1,33 uit 30 delen een 95%-interval waarvan de onderkant rond de 1,0 ligt. Met 125 delen ligt die onderkant rond de 1,16.\n\nDaarom vragen klanten meer delen, of een hogere Cpk als er weinig delen zijn.",
+          ],
+          why: [
+            "Een steekproef is maar een deel van het proces, dus de Cpk daaruit is een schatting. Met meer delen komt die schatting dichter bij de echte waarde en wordt de onzekere band smaller.",
+          ],
+          simpler: [
+            "Denk aan de sterrenwaardering van het restaurant op de reisapp. Met weinig stemmen kan de score ver naast de werkelijkheid zitten. Met veel stemmen wordt de score betrouwbaarder, al blijft het schatten.",
+          ],
+          ask: ["r2"],
+        },
+        {
+          id: "plan",
+          title: "Plan voor splitsen en aantallen",
+          teach: [
+            "Plan de studie zo dat je de data later kunt splitsen. Leg elke meting vast in productievolgorde, met datum en tijd, machine, matrijsholte, ploeg, operator en materiaalbatch. Zonder die labels kom je er nooit achter waar een tweede bult vandaan komt.\n\nHoeveel: minstens 50 opeenvolgende delen voor een machinestudie. Voor een processtudie minstens 100 metingen in 25 of meer steekproeven (kleine groepjes delen direct na elkaar gemaakt), verspreid over een paar dagen, zoals het AIAG PPAP-handboek vraagt.",
+          ],
+          why: [
+            "Labels bij elke meting leggen vast wat er veranderde. Zonder die labels kun je een mengsel van machines of ploegen achteraf niet meer uit elkaar halen, en moet je de studie herhalen.",
+          ],
+          simpler: [
+            "Denk aan de vakantiefoto’s op de telefoon. Zonder datum en plaats weet je later niet meer welke foto van welke dag is. Met de labels erbij sorteer je alles alsnog, ook als je het album pas maanden later opent.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "read",
+          title: "De uitkomst lezen",
+          teach: [
+            "Lees de uitkomst als vergelijking. Cmk hoog, Ppk laag: de machine is in orde; de extra spreiding komt van wat er tussen uren en dagen verandert, zoals batches, gereedschapswissels en ploegen. Allebei laag: kijk naar de machine of de opspanning zelf.\n\nBij een eenzijdige specificatie (one-sided specification), zoals vlakheid maximaal 0,05 mm, reken je de Cpk alleen naar die ene grens. Zulke data zijn vaak scheef, en dan past de gewone normale verdeling slecht: laat een statisticus kiezen welke verdeling past. Scherpe vraag: “Over hoeveel dagen, en was het stabiel?”",
+          ],
+          why: [
+            "Cmk en Ppk naast elkaar laten zien waar de oorzaak zit. Is de machine goed maar de langere studie slecht, dan komt de spreiding van wat er tussen uren en dagen verandert.",
+          ],
+          simpler: [
+            "Denk aan de printer die in de testruimte prima werkt, maar op de drukke afdeling regelmatig vastloopt. Het apparaat is niet slecht, het papier en de drukte wisselen. Zoek wat er tussen testruimte en afdeling verandert.",
+          ],
+          ask: ["r4", "c0"],
+        },
+        {
+          id: "lathe",
+          title: "Voorbeeld: de nieuwe draaibank",
+          example: {
+            kind: "faded",
+            text: "Een nieuwe CNC-draaibank (een computergestuurde draaibank) draait een as op Ø25 ±0,020 mm. De machinestudie met 50 opeenvolgende delen geeft een Cmk van 1,78: boven de 1,67 die de klant vraagt.\n\nDrie weken later volgt de processtudie: 125 metingen in 25 steekproeven, over alle ploegen en vier materiaalbatches. Het gemiddelde ligt iets dichter bij de bovengrens en de totale spreiding is groter dan in de machinestudie. De Ppk komt uit op 0,93.",
+            ask: "Wat zegt het verschil tussen Cmk en Ppk, en wat doe je?",
+            reveal: "Een Ppk van 0,93 ligt ruim onder de 1,33.\n\nDe machine zelf kan het; de extra spreiding komt van wat er in die weken verandert. Splits de metingen per ploeg, batch en gereedschapswissel, en zoek op de regelkaart naar sprongen. Een nieuwe machine helpt niet; een opwarmroutine, een vaste offset na een gereedschapswissel of een afspraak over het materiaal misschien wel.",
+          },
+          ask: ["r5"],
+        },
+      ],
+      said: "Wat engineers zeggen: “De machinestudie geeft een Cmk van 1,78, maar over drie weken is de Ppk 0,93. Het is niet de machine, het is wat er tussen ploegen en batches verandert. Splits die data.”",
+      recall: [
+        {
+          q: "Een leverancier meet 50 delen direct na elkaar, met één operator, één batch materiaal en één gereedschap. Wat laat die studie vooral zien?",
+          options: [
+            "Of het meetmiddel goed genoeg is voor de tolerantie",
+            "Hoe het proces over weken verloopt, met de ploegen",
+            "Wat de machine zelf kan bij weinig wisselingen",
+            "Hoe goed de operator is opgeleid voor de machine",
+          ],
+          answer: "Wat de machine zelf kan bij weinig wisselingen",
+          why: "Een machinestudie houdt alles behalve de machine constant en geeft de Cmk.",
+        },
+        {
+          q: "Zet de stappen van een capability-studie in de goede volgorde, van het begin tot het eind van de studie.",
+          kind: "order",
+          items: [
+            "Het meetmiddel controleren",
+            "De delen meten en in volgorde vastleggen",
+            "Op een regelkaart kijken of het proces stabiel was",
+            "De Cpk uitrekenen",
+          ],
+          why: "Eerst het meetmiddel, dan meten en vastleggen, dan de stabiliteit en pas daarna de Cpk.",
+        },
+        {
+          q: "Een leverancier meet voor dezelfde machine nog veel meer delen en komt opnieuw op een Cpk van 1,33 uit. Wat verandert er aan het betrouwbaarheidsinterval?",
+          options: [
+            "De band blijft gelijk omdat de Cpk gelijk blijft",
+            "De band wordt breder omdat er meer ruis in de data komt",
+            "De Cpk zelf stijgt omdat het gemiddelde verbetert",
+            "De band wordt smaller en de onderkant komt hoger te liggen",
+          ],
+          answer: "De band wordt smaller en de onderkant komt hoger te liggen",
+          why: "Met meer delen wordt de schatting nauwkeuriger; de band om de Cpk krimpt.",
+        },
+        {
+          q: "Een klant vraagt een processtudie voor een nieuw onderdeel. Welke opzet van de studie past daarbij het best?",
+          options: [
+            "De delen van één ochtend, direct na elkaar gemeten",
+            "Minstens 100 metingen in 25 steekproeven, verspreid over dagen",
+            "50 delen met één operator, één batch en één gereedschap",
+            "Het gemiddelde van de laatste drie maanden uit het archief",
+          ],
+          answer: "Minstens 100 metingen in 25 steekproeven, verspreid over dagen",
+          why: "Een processtudie laat de normale wisselingen toe en duurt dagen; de opzet met 50 delen in een rij is de machinestudie.",
+        },
+        {
+          q: "Machinestudie en processtudie geven allebei een lage uitkomst voor dezelfde machine. Waar zoek je de oorzaak?",
+          options: [
+            "Bij de machine of de opspanning zelf",
+            "Bij wisselende ploegen en batches",
+            "Bij de huur van de machine",
+            "Bij de opleiding van de operator",
+          ],
+          answer: "Bij de machine of de opspanning zelf",
+          why: "Als ook de constante machinestudie laag is, ligt het aan de machine of opspanning; wisselingen zijn dan niet de hoofdoorzaak.",
+        },
+        {
+          q: "Een leverancier bewijst met een machinestudie dat een nieuwe pers capabel is: een Cmk van 1,9 uit 50 opeenvolgende delen. Wat laat dat bewijs nog niet zien?",
+          options: [
+            "Wat de pers zelf kan als de omstandigheden gelijk blijven",
+            "Hoe het proces over weken verloopt, met ploegen en batches",
+            "Hoe dicht het gemiddelde bij de dichtstbijzijnde specgrens ligt",
+            "Hoeveel standaardafwijkingen er tussen gemiddelde en grens passen",
+          ],
+          answer: "Hoe het proces over weken verloopt, met ploegen en batches",
+          why: "Een machinestudie houdt de omstandigheden met opzet constant en laat dus de machine op zijn best zien. Wat er tussen ploegen, batches en gereedschapswissels verandert, zie je pas in een processtudie over dagen of weken.",
+        },
+      ],
+      practice: [
+        {
+          q: "Koppel elk begrip aan de uitleg.",
+          kind: "match",
+          pairs: [
+            ["Cmk", "Cpk uit opeenvolgende delen onder constante omstandigheden"],
+            ["Processtudie", "Studie over dagen of weken met alle normale wisselingen"],
+            ["Betrouwbaarheidsinterval", "De band waarin de echte waarde waarschijnlijk ligt"],
+            ["Eenzijdige specificatie", "Een kenmerk met maar één grens"],
+          ],
+          why: "Elk begrip heeft een eigen rol: Cmk voor de machine, de processtudie voor de praktijk, het interval voor de onzekerheid en de eenzijdige specificatie voor één grens.",
+        },
+      ],
+      situation: {
+        scene: "Je ondersteunt een spuitgieter bij de opstart van een nieuw product voor een automotive klant. De matrijs heeft vier holtes: vier delen per schot. De quality engineer laat een Ppk van 1,45 zien over 125 delen, maar het histogram heeft een schouder aan de rechterkant.",
+        ask: "Wat vraag je?",
+        model: "Zijn de 125 delen gemengd over de vier holtes? Kunnen we de data per holte splitsen: misschien zit één holte apart, en is de echte vraag of die holte binnen spec blijft. Over hoeveel productiedagen liep de studie, was de regelkaart stabiel, en is het meetmiddel gecontroleerd met een gauge R&R?",
+        rubric: [
+          "Herkent de schouder als mogelijk mengsel van holtes",
+          "Stelt voor de data per holte te splitsen",
+          "Vraagt naar periode, stabiliteit en meetsysteem",
+        ],
+      },
+      sayIt: "Leg een projectleider in 60 seconden uit waarom een Cpk uit 30 delen op één ochtend weinig zegt, en wat een goede studie nodig heeft.",
+      terms: [
+        {
+          term: "Cmk",
+          def: "Machine capability index: Cpk uit zo’n 50 opeenvolgende delen onder constante omstandigheden.",
+        },
+        {
+          term: "Processtudie",
+          def: "Process study: een capability-studie over dagen of weken, met alle normale wisselingen; geeft Cpk en Ppk.",
+        },
+        {
+          term: "Betrouwbaarheidsinterval",
+          def: "De band waarin de echte waarde waarschijnlijk ligt; smaller met meer delen.",
+        },
+        {
+          term: "Eenzijdige specificatie",
+          def: "Een kenmerk met maar één grens, zoals vlakheid maximaal 0,05 mm; je rekent alleen Cpk naar die grens.",
+        },
+      ],
+    },
+    {
+      id: "eng.quality.sigma",
+      gist: "Sigma-niveau is op korte termijn ruwweg 3 × Cpk; DPMO telt fouten per miljoen kansen; 6σ = 3,4 DPMO neemt een verschuiving van 1,5σ aan.",
+      title: "Sigma-niveau, DPMO en ketenrendement",
+      pre: [
+        {
+          q: "Zes sigma wordt vaak vertaald als 3,4 fouten per miljoen kansen. Klopt dat voor een perfect gecentreerd proces met de specgrenzen op ±6σ?",
+          options: [
+            "Ja, dan is het gewoon 3,4 per miljoen",
+            "Nee, dan is het zo’n 2.700 per miljoen kansen",
+            "Nee, dan is het zo’n 63 per miljoen",
+            "Nee, veel minder: 3,4 geldt na verschuiving",
+          ],
+          answer: "Nee, veel minder: 3,4 geldt na verschuiving",
+          why: "Gecentreerd op ±6σ is het zo’n 0,002 per miljoen. De 3,4 komt uit de aanname dat het gemiddelde op lange termijn 1,5σ verschuift, waardoor de grens op 4,5σ komt.",
+        },
+      ],
+      parts: [
+        {
+          id: "level",
+          title: "Het sigma-niveau",
+          teach: [
+            "Six Sigma ontstond rond 1986 bij Motorola, met engineer Bill Smith, en werd later groot bij GE. Het sigma-niveau (sigma level) zegt hoeveel standaardafwijkingen er passen tussen het procesgemiddelde en de dichtstbijzijnde specgrens. Op korte termijn is het ruwweg 3 × Cpk.\n\nIn de praktijk zegt iemand “we zitten op 4 sigma” en bedoelt een foutpercentage. Dan moet je weten hoe dat getal is berekend, want er zijn twee gebruiken.",
+          ],
+          why: [
+            "Hoe meer standaardafwijkingen tussen het gemiddelde en de grens passen, hoe minder delen erbuiten vallen. Het sigma-niveau drukt die ruimte uit in één getal, dus alleen als je weet hoe het is berekend, kun je het vergelijken.",
+          ],
+          simpler: [
+            "Denk aan de koffiebeker die je door de gang draagt. Hoe meer ruimte tussen het koffiepeil en de rand, hoe minder je morst. Het sigma-niveau telt zulke ruimte in stappen van de gebruikelijke schommeling.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "dpmo",
+          title: "DPMO: fouten per kans",
+          teach: [
+            "DPMO (defects per million opportunities, fouten per miljoen kansen) telt fouten per kans op een fout, niet per product. Een printplaat met 500 soldeerpunten heeft 500 kansen per stuk. 1.000 platen met samen 35 slechte soldeerpunten geven 70 DPMO.\n\nHandig om ongelijke producten te vergelijken, maar ook te bespelen: tel meer kansen per product en je DPMO daalt, terwijl er niets beter wordt.",
+          ],
+          why: [
+            "Een product met veel kansen op een fout lijkt snel slechter dan een eenvoudig product. Door per kans te tellen vergelijk je ongelijke producten eerlijker, maar wie kansen bijtelt, maakt het cijfer mooier zonder beter proces.",
+          ],
+          simpler: [
+            "Denk aan de typefouten in nieuwsbrieven. Lange brieven hebben meer woorden en dus meer kansen op fouten. Eerlijk vergelijken doe je per woord, niet per brief. Tel je extra woorden mee, dan lijkt het beter dan het is.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "shift",
+          title: "De 1,5σ-verschuiving",
+          teach: [
+            "De 1,5σ-verschuiving (1.5 sigma shift): Motorola nam aan dat het gemiddelde van een proces op lange termijn tot 1,5σ kan verlopen. Een “6 sigma”-proces wordt dan op lange termijn gerekend als 4,5σ van de grens: 3,4 DPMO. Zonder die aanname geeft een gecentreerd 6σ-proces zo’n 0,002 ppm.\n\nDe gebruikelijke tabel, met de verschuiving meegerekend: 3σ is 66.807 DPMO, 4σ is 6.210, 5σ is 233, 6σ is 3,4.",
+          ],
+          why: [
+            "Op lange termijn verloopt het gemiddelde van een proces. Motorola rekende daarom met een grens die dichterbij komt, en daarom staat zes sigma in de tabel voor veel meer fouten dan een gecentreerd proces zou geven.",
+          ],
+          simpler: [
+            "Denk aan de luchtballon die door de wind langzaam van de koers afdrijft. Wie verwacht dat de ballon ver afdrijft, kiest het ruimere landingsveld. De aanname over het afdrijven bepaalt hoeveel ruimte je rekent.",
+          ],
+          ask: ["r2"],
+        },
+        {
+          id: "debate",
+          title: "Wat experts betwisten",
+          teach: [
+            "Waar experts over discussiëren: de 1,5 is een ervaringsgetal, geen natuurwet. Statisticus Donald Wheeler bekritiseert dit: er is geen goede grond voor: niets garandeert dat een onvoorspelbaar proces niet meer dan 1,5σ verloopt. Een stabiel proces met een goede regelkaart verloopt mogelijk veel minder, een onbeheerst proces veel meer.\n\nPraktisch: vraag altijd of een sigma-niveau met of zonder verschuiving is gerekend, en kijk liever naar gemeten ppm en Ppk.",
+          ],
+          why: [
+            "De 1,5 komt uit ervaring en niet uit een bewijs. Hoeveel een proces echt verloopt, hangt af van hoe goed het wordt bewaakt, dus een vast getal past niet bij elk proces.",
+          ],
+          simpler: [
+            "Denk aan de vuistregel dat de spits aan het eind van de middag begint. Gemiddeld klopt dat, maar niet elke dag en niet op elke weg. Vuistregels helpen, tot je ze voor natuurwetten houdt.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "rty",
+          title: "Ketenrendement en verborgen fabriekje",
+          teach: [
+            "Voor een hele lijn kijk je naar rendement. Goed-in-één-keer (first pass yield, FPY) is het deel van de producten dat een stap doorloopt zonder herstel of afkeur. Het ketenrendement (rolled throughput yield, RTY) vermenigvuldigt de FPY van alle stappen: 95%, 98% en 97% geven samen zo’n 90%.\n\nHet verschil zit in het verborgen fabriekje (hidden factory): de herstelplek die in geen eindcijfer opduikt, omdat een hersteld product gewoon als goed telt.",
+          ],
+          why: [
+            "Elke stap die een product eerst moet herstellen, haalt dat product uit de goed-in-één-keer. Samen laten alle stappen een lager ketenrendement zien dan het eindcijfer, omdat herstel daar als goed telt.",
+          ],
+          simpler: [
+            "Denk aan de estafette waarin elke loper de stok meestal goed doorgeeft. Toch valt de stok onderweg regelmatig, en samen komt de ploeg lang niet altijd goed over de streep. Het eindresultaat verbergt de gemiste overdrachten.",
+          ],
+          ask: ["r4", "c0"],
+        },
+        {
+          id: "line",
+          title: "Voorbeeld: de modulelijn",
+          example: {
+            kind: "faded",
+            text: "Een lijn voor elektronicamodules heeft vier stappen. FPY per stap: solderen 96%, in-circuit testen 92%, behuizing monteren 99%, eindtest 97%. Het managementrapport toont alleen de eindtest: “97% goed”.\n\nHet ketenrendement van de hele lijn komt uit op zo’n 85%.",
+            ask: "Wat zegt dat ketenrendement naast de 97% uit het rapport, en waar zou jij als consultant als eerste kijken?",
+            reveal: "Het rapport laat 97% zien, maar van elke 1.000 modules gaan er zo’n 150 minstens één keer naar herstel of afkeur.\n\nDe grootste lekkage is het testen: 8 op de 100 modules vallen daar uit. Daar begin je, met een pareto-diagram van de foutcodes; vaak blijkt een deel daarvan een soldeerfout die pas bij het testen zichtbaar wordt.",
+          },
+          ask: ["r5"],
+        },
+      ],
+      said: "Wat engineers zeggen: “Zeg je vier sigma met of zonder die anderhalve verschuiving? En wat is de RTY? Want 97% aan het eind zegt niks over wat er in de herstelhoek gebeurt.”",
+      recall: [
+        {
+          q: "Een manager vraagt wat het sigma-niveau van een lijn eigenlijk meet. Welk antwoord klopt het best?",
+          options: [
+            "Het aantal stappen waarin het proces is opgedeeld",
+            "Het aantal fouten dat het proces maakt per miljoen geproduceerde delen",
+            "Het aantal standaardafwijkingen tot de dichtstbijzijnde specgrens",
+            "Het aantal metingen waarmee de standaardafwijking is bepaald",
+          ],
+          answer: "Het aantal standaardafwijkingen tot de dichtstbijzijnde specgrens",
+          why: "Het sigma-niveau telt hoeveel standaardafwijkingen er tussen het gemiddelde en de dichtstbijzijnde grens passen.",
+        },
+        {
+          q: "Een afdeling vergelijkt een eenvoudig product met weinig kansen op fouten en een ingewikkeld product met veel kansen. Waarom is DPMO daarvoor handig?",
+          options: [
+            "DPMO laat zien welke machine de fouten maakt",
+            "DPMO telt de fouten die de klant ziet",
+            "DPMO deelt de fouten door het aantal medewerkers op de lijn",
+            "Fouten worden per kans geteld, dus vergelijkbaar",
+          ],
+          answer: "Fouten worden per kans geteld, dus vergelijkbaar",
+          why: "Per kans tellen maakt ongelijke producten vergelijkbaar. Het zegt niets over wie of wat de fouten veroorzaakt.",
+        },
+        {
+          q: "Motorola rekende de sigma-tabel met een verschuiving van het gemiddelde. Over welke periode en hoe ver gaat die aanname uit?",
+          options: [
+            "Op lange termijn tot 1,5σ",
+            "Op korte termijn tot 0,5σ",
+            "Binnen een dag tot 3σ",
+            "Bij een gecentreerd proces tot 6σ",
+          ],
+          answer: "Op lange termijn tot 1,5σ",
+          why: "De aanname is verloop op lange termijn tot 1,5σ.",
+        },
+        {
+          q: "Een trainer zegt dat de 1,5σ-verschuiving een natuurwet is. Wat is daar het beste tegenin te brengen?",
+          options: [
+            "Het klopt, want Motorola mat het bij de processen in de fabrieken",
+            "Het is een ervaringsgetal: stabiele processen verschuiven minder",
+            "Het klopt voor een proces met veel stappen, maar niet met weinig stappen",
+            "Het getal is te klein, het hoort 3σ te zijn",
+          ],
+          answer: "Het is een ervaringsgetal: stabiele processen verschuiven minder",
+          why: "Het getal is een aanname uit ervaring. Hoe goed een proces wordt bewaakt, bepaalt hoeveel het verloopt.",
+        },
+        {
+          q: "Een lijn heeft stappen met een goed-in-één-keer tussen 92% en 99%. Welke uitspraken over het ketenrendement kloppen? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Het is lager dan de goed-in-één-keer van de afzonderlijke stappen",
+            "Een product dat onderweg is hersteld, drukt het toch omlaag",
+            "Het is gelijk aan de goed-in-één-keer van de laatste stap",
+            "Het is het gemiddelde van de goed-in-één-keer per stap",
+            "Het maakt het verborgen fabriekje zichtbaar",
+          ],
+          answers: [
+            "Het is lager dan de goed-in-één-keer van de afzonderlijke stappen",
+            "Een product dat onderweg is hersteld, drukt het toch omlaag",
+            "Het maakt het verborgen fabriekje zichtbaar",
+          ],
+          why: "Het ketenrendement vermenigvuldigt alle stappen en is dus lager dan elke stap. Het telt herstel mee en laat het verborgen fabriekje zien. Het is niet de laatste stap en geen gemiddelde.",
+        },
+        {
+          q: "Een fabriek meldt 98% goed bij de eindinspectie, terwijl bij die inspectie dagelijks herstelwerk plaatsvindt. Wat is de beste eerste vraag?",
+          kind: "best",
+          options: [
+            "Hoe vaak de eindinspectie per dag wordt uitgevoerd",
+            "Of de klant 98% goed accepteert",
+            "Wat de goed-in-één-keer per stap is, met herstel",
+            "Hoeveel inspecteurs er bij de eindinspectie werken",
+          ],
+          answer: "Wat de goed-in-één-keer per stap is, met herstel",
+          close: "Of de klant 98% goed accepteert",
+          why: "Het herstel zit in geen eindcijfer. Per stap kijken laat zien waar de producten uitvallen.",
+        },
+      ],
+      practice: [
+        {
+          q: "Koppel elk begrip aan de uitleg.",
+          kind: "match",
+          pairs: [
+            ["Sigma-niveau", "Aantal standaardafwijkingen tussen gemiddelde en dichtstbijzijnde grens"],
+            ["DPMO", "Fouten per miljoen kansen op een fout"],
+            ["Goed-in-één-keer", "Deel van de producten dat een stap zonder herstel doorloopt"],
+            ["Verborgen fabriekje", "Herstelwerk dat in geen eindcijfer zichtbaar is"],
+          ],
+          why: "Het sigma-niveau meet de ruimte, DPMO telt fouten per kans, FPY kijkt naar één stap en het verborgen fabriekje is het herstel dat het eindcijfer niet laat zien.",
+        },
+      ],
+      situation: {
+        scene: "De directeur van een kunststofverwerker vertelt trots dat zijn fabriek “op 5 sigma” zit. Jij doet daar een Lean-scan en ziet bij de eindcontrole een herstelhoek waar drie mensen fulltime werken.",
+        ask: "Wat vraag je om dat getal te begrijpen?",
+        model: "Hoe is die 5 sigma berekend: als DPMO met de 1,5σ-verschuiving, of uit een Ppk? Wat telt als een kans? En komt het van de eindcontrole of van elke stap? Ik zou graag de FPY per stap zien, inclusief wat er in de herstelhoek gebeurt. Die drie mensen zijn een verborgen fabriekje dat in het eindcijfer niet zichtbaar is.",
+        rubric: [
+          "Vraagt hoe het sigma-niveau is berekend (verschuiving, wat telt als kans)",
+          "Vraagt naar FPY per stap en het ketenrendement",
+          "Benoemt de herstelhoek als verborgen fabriekje",
+        ],
+      },
+      sayIt: "Leg een directeur in 60 seconden uit waarom 97% goed aan het eind van de lijn iets anders is dan het ketenrendement.",
+      terms: [
+        {
+          term: "Sigma-niveau",
+          def: "Aantal standaardafwijkingen tussen gemiddelde en dichtstbijzijnde grens; vaak met een 1,5σ-verschuiving vertaald naar DPMO.",
+        },
+        {
+          term: "DPMO",
+          def: "Defects per million opportunities: fouten per miljoen kansen op een fout.",
+        },
+        {
+          term: "1,5σ-verschuiving",
+          def: "Motorola’s aanname dat het gemiddelde op lange termijn 1,5σ verloopt; omstreden.",
+        },
+        {
+          term: "Goed-in-één-keer",
+          def: "First pass yield (FPY): deel van de producten dat een stap zonder herstel of afkeur doorloopt.",
+        },
+        {
+          term: "Ketenrendement",
+          def: "Rolled throughput yield (RTY): de FPY van alle stappen met elkaar vermenigvuldigd.",
+        },
+        {
+          term: "Verborgen fabriekje",
+          def: "Hidden factory: het herstel en nabewerken dat in geen eindcijfer zichtbaar is, omdat een hersteld product als goed telt.",
+        },
+      ],
+    },
+    {
+      id: "eng.quality.datatools",
+      gist: "Turflijst, histogram, pareto en verloopgrafiek tonen waar fouten zitten en wanneer; een maandgemiddelde verbergt alles, dus kijk per dag of ploeg.",
+      title: "Data in beeld: turflijst, pareto en verloopgrafiek",
+      pre: [
+        {
+          q: "Een lijn heeft deze maand 200 afgekeurde delen, verdeeld over tien foutsoorten. Waar begin je?",
+          options: [
+            "Bij de foutsoort die het laatst voorkwam",
+            "Bij de tien foutsoorten tegelijk, dan is het snel klaar",
+            "Bij de foutsoort die het makkelijkst op te lossen is",
+            "Bij de paar foutsoorten met de meeste afkeur",
+          ],
+          answer: "Bij de paar foutsoorten met de meeste afkeur",
+          why: "Meestal geven een paar foutsoorten het grootste deel van de afkeur. Daar levert je tijd het meeste op; een pareto-diagram laat zien welke dat zijn.",
+        },
+      ],
+      parts: [
+        {
+          id: "tally",
+          title: "Turflijst",
+          teach: [
+            "Kaoru Ishikawa, een Japanse kwaliteitspionier, noemde zeven eenvoudige hulpmiddelen waarmee volgens hem de meeste kwaliteitsproblemen op te lossen zijn. Drie ervan gebruik je bijna elke week: de turflijst, het histogram en het pareto-diagram.\n\nDe turflijst (check sheet) is de eenvoudigste: een formulier naast de machine waarop de operator met een streepje noteert welke fout er optreedt, en wanneer. Het werkt alleen als de foutsoorten vooraf duidelijk benoemd zijn, anders schrijft iedereen iets anders op.",
+          ],
+          why: [
+            "Wat je niet telt, zie je niet. Een turflijst vangt de fouten op het moment dat ze optreden, met vaste namen, zodat de streepjes van verschillende mensen bij elkaar passen.",
+          ],
+          simpler: [
+            "Denk aan de boodschappenlijst in de bijkeuken waar je met streepjes bijhoudt wat op is. Het werkt alleen als de woorden hetzelfde betekenen: staat bij de ene melk en bij de andere zuivel, dan kun je niets optellen.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "histogram",
+          title: "Histogram",
+          teach: [
+            "Het histogram is een staafdiagram van hoe vaak elke waarde voorkomt: de gemeten maten in klassen van bijvoorbeeld 0,005 mm, met per klasse een staaf. Zo zie je in één blik de vorm van de spreiding: één nette klok, scheef, of twee bulten.\n\nTeken de specgrenzen erbij. Ligt de bult in het midden met ruimte aan beide kanten, of schuurt hij tegen een grens?",
+          ],
+          why: [
+            "Een gemiddelde vat alle metingen in een getal samen en verbergt de vorm. Een histogram laat zien waar de metingen zich ophopen, en dus of ze bij elkaar zitten, scheef liggen of in twee groepen uiteenvallen.",
+          ],
+          simpler: [
+            "Denk aan het potje kleingeld dat je per muntsoort in stapeltjes legt. De hoogte van de stapeltjes laat meteen zien waar de meeste munten zitten en of er verschillende hoopjes liggen.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "pareto",
+          title: "Pareto-diagram",
+          teach: [
+            "Het pareto-diagram (Pareto chart) zet de foutsoorten op volgorde van groot naar klein, met een lijn voor het opgetelde percentage. Vaak geeft een klein aantal oorzaken het grootste deel van de problemen: de bekende 80/20-regel, die kwaliteitsgoeroe Joseph Juran naar econoom Vilfredo Pareto noemde.\n\nLet op: 80/20 is een patroon, geen wet; het kan ook 60/40 zijn. En tel op kosten als dat kan: veel kleine krasjes kosten soms minder dan één klantklacht.",
+          ],
+          why: [
+            "Problemen komen zelden gelijk verdeeld voor: weinig oorzaken veroorzaken meestal het grootste deel van de schade. Door te rangschikken van groot naar klein richt je de beperkte tijd op wat het meeste oplevert.",
+          ],
+          simpler: [
+            "Denk aan de opruimdag in de garage. Komt bijna alle rommel uit maar weinig dozen, dan ruim je die dozen op en niet ieder spijkertje apart. Rangschikken laat zien waar de meeste winst zit.",
+          ],
+          ask: ["r2", "c0"],
+        },
+        {
+          id: "runchart",
+          title: "Verloopgrafiek",
+          teach: [
+            "De verloopgrafiek (run chart) zet een meting uit in de tijd, met de mediaan (median) als middellijn: de middelste waarde, met evenveel punten erboven als eronder. Het is de voorloper van de regelkaart, een van Ishikawa’s zeven, maar zonder regelgrenzen.\n\nVeelgebruikte regels, onder meer van het Amerikaanse IHI (Institute for Healthcare Improvement): 6 of meer punten op rij aan één kant van de mediaan is een verschuiving; 5 of meer op rij omhoog of omlaag is een trend. Andere bronnen gebruiken iets andere aantallen.",
+          ],
+          why: [
+            "Zodra metingen in tijdsvolgorde staan, zie je patronen die in een stapel getallen verdwijnen. De mediaan als middellijn maakt reeksen aan een kant zichtbaar, zonder dat je grenzen hoeft uit te rekenen.",
+          ],
+          simpler: [
+            "Denk aan de stappenteller op de telefoon die elke dag je stappen laat zien. De lijn door de dagen laat zien of je langzaam minder gaat lopen, of dat er na de verhuizing sprongen in zitten.",
+          ],
+          ask: ["r3", "r4"],
+        },
+        {
+          id: "month",
+          title: "Waarom de tijd erbij moet",
+          teach: [
+            "Waarom de tijd erbij moet: een maandgemiddelde verbergt alles. Een afkeur van zo’n 3% per maand kan elke dag 3% zijn, of 27 dagen 1% en drie dagen 20%. Dat zijn twee heel verschillende problemen: het eerste zit in het systeem, het tweede in een gebeurtenis.\n\nScherpe vraag bij elk maandcijfer: “Mag ik dit per dag zien, of per ploeg?”",
+          ],
+          why: [
+            "Een gemiddelde over de maand mengt rustige en onrustige dagen tot een getal. Dezelfde 3% kan uit het systeem komen of uit een gebeurtenis, en die vragen een andere aanpak.",
+          ],
+          simpler: [
+            "Denk aan de gemiddelde maandtemperatuur van het zwembad. Die kan lauw uitvallen omdat het water elke dag lauw was, of omdat het meestal koud was en op sommige dagen heet. Het gemiddelde verbergt welke verklaring klopt.",
+          ],
+          ask: ["r5"],
+        },
+        {
+          id: "stamping",
+          title: "Voorbeeld: het stansbedrijf",
+          example: {
+            kind: "worked",
+            text: "Bij een stansbedrijf (een bedrijf dat plaatdelen uit metaal ponst) turft de operator een week lang de afkeur: braam (een scherpe rand) 62, maat buiten spec 25, kras 14, verkeerd materiaal 6, overig 13. Samen 120.\n\nIn het pareto-diagram is braam 52% van alle afkeur, braam en maat samen 73%. Daar begint het team. De verloopgrafiek van braam per dag: maandag tot woensdag 7, 8 en 8, donderdag 18, vrijdag 21. Woensdagavond is de pons (het snijgereedschap in de pers, punch) niet geslepen, terwijl dat volgens plan wel moest. Geen machineprobleem, maar een onderhoudsafspraak.",
+          },
+          ask: ["r6"],
+        },
+      ],
+      said: "Wat engineers zeggen: “Eerst turven, dan een pareto. Braam is de helft van alles, en het piekt aan het eind van de week: wanneer wordt die pons geslepen?”",
+      recall: [
+        {
+          q: "Een operator turft bij de machine met streepjes de afkeur. Wat hoort er behalve de foutsoort ook op de turflijst?",
+          options: [
+            "Wanneer de fout optrad",
+            "Wat de fout heeft gekost",
+            "Hoe de fout het beste op te lossen is",
+            "Wie de fout heeft veroorzaakt",
+          ],
+          answer: "Wanneer de fout optrad",
+          why: "De turflijst telt welke fout en wanneer. Het tijdstip maakt later een verloopgrafiek mogelijk.",
+        },
+        {
+          q: "Wat laat een histogram wél zien en een gemiddelde niet?",
+          options: [
+            "De volgorde van de metingen in de tijd",
+            "De vorm van de spreiding, zoals bulten",
+            "Welke operator het deel op de lijn maakte",
+            "De oorzaak van de afkeur",
+          ],
+          answer: "De vorm van de spreiding, zoals bulten",
+          why: "Een histogram toont de verdeling. De volgorde in de tijd zie je juist niet: daarvoor heb je een verloopgrafiek.",
+        },
+        {
+          q: "Zet deze foutsoorten in de volgorde van een pareto-diagram, van groot naar klein.",
+          kind: "order",
+          items: ["Kras (36)", "Deuk (20)", "Maat buiten spec (12)", "Verkeerd etiket (7)"],
+          why: "Het pareto-diagram zet de foutsoorten van groot naar klein.",
+        },
+        {
+          q: "Een verloopgrafiek toont 7 punten op rij boven de mediaan. Wat zegt dat volgens de gangbare regels?",
+          options: [
+            "De mediaan is verkeerd berekend",
+            "De punten op rij zijn gewoon toeval",
+            "Dat zegt niets, want er staan geen regelgrenzen op",
+            "Waarschijnlijk is het proces verschoven",
+          ],
+          answer: "Waarschijnlijk is het proces verschoven",
+          why: "6 of meer punten aan één kant van de mediaan is bij toeval onwaarschijnlijk; het wijst op een verschuiving.",
+        },
+        {
+          q: "Vijf dagen afkeur in stuks: 4, 9, 2, 7 en 5. Wat is de mediaan?",
+          options: ["5,4", "7", "5", "9"],
+          answer: "5",
+          why: "Op volgorde: 2, 4, 5, 7, 9; de middelste is 5. Het gemiddelde is 5,4, en dat is iets anders.",
+        },
+        {
+          q: "Een maandrapport toont 3% afkeur voor de hele fabriek. Wat is de beste reactie?",
+          kind: "best",
+          options: [
+            "Vragen om de cijfers per dag of per ploeg",
+            "Iedereen vragen beter op te letten",
+            "De afkeur in het volgende rapport vergelijken met de maand ervoor",
+            "Het doel voor de hele fabriek aanscherpen",
+          ],
+          answer: "Vragen om de cijfers per dag of per ploeg",
+          close: "De afkeur in het volgende rapport vergelijken met de maand ervoor",
+          why: "Een maandgemiddelde verbergt of het in het systeem zit of in een gebeurtenis. Per dag of ploeg zie je dat.",
+        },
+        {
+          q: "De afkeur per dag blijft dagenlang laag en springt halverwege de week omhoog en blijft daar. Waar zoek je de oorzaak?",
+          options: [
+            "In de turflijst, die verkeerd is ingevuld door de ploeg",
+            "In het systeem, want het gemiddelde klopt",
+            "In een gebeurtenis rond die sprong, zoals een wissel",
+            "In de mediaan, die verkeerd is berekend in het systeem",
+          ],
+          answer: "In een gebeurtenis rond die sprong, zoals een wissel",
+          why: "Een sprong op een bepaald moment wijst op een gebeurtenis, niet op de gewone ruis van het systeem.",
+        },
+      ],
+      practice: [
+        {
+          q: "Koppel elk hulpmiddel aan hoe het eruitziet.",
+          kind: "match",
+          pairs: [
+            ["Turflijst", "Een formulier met een streepje per fout"],
+            ["Histogram", "Staven met hoe vaak elke maat voorkomt"],
+            ["Pareto-diagram", "Foutsoorten van groot naar klein, met een cumulatieve lijn"],
+            ["Verloopgrafiek", "Metingen in tijdsvolgorde rond de mediaan"],
+          ],
+          why: "Elk hulpmiddel heeft een eigen beeld: streepjes, staven per klasse, geordende foutsoorten met een cumulatieve lijn en metingen in de tijd.",
+        },
+      ],
+      situation: {
+        scene: "Je eerste week als junior consultant bij een metaalbedrijf. De plantmanager laat een maandrapport zien: afkeur 2,8%, doel 2%. “Iedereen moet beter opletten,” zegt hij. Er is geen uitsplitsing naar foutsoort, dag of ploeg.",
+        ask: "Wat stel je voor om te beginnen?",
+        model: "Kunnen we twee weken een eenvoudige turflijst bij de grootste afkeurbronnen leggen, met vaste foutsoorten, per ploeg en per dag? Dan maken we een pareto-diagram om te zien welke twee of drie fouten het meeste uitmaken, en een verloopgrafiek per dag om te zien of het constant is of pieken heeft. Dan weten we of het om een gebeurtenis gaat of om het systeem, in plaats van iedereen beter te laten opletten.",
+        rubric: [
+          "Stelt voor eerst data te verzamelen met vaste foutsoorten (turflijst)",
+          "Gebruikt een pareto-diagram om de grootste foutsoorten te kiezen",
+          "Wil het verloop in de tijd zien om gebeurtenis en systeem te scheiden",
+        ],
+      },
+      sayIt: "Leg een teamleider in 60 seconden uit hoe hij met een turflijst en een pareto-diagram kiest welk probleem hij eerst aanpakt.",
+      terms: [
+        {
+          term: "Turflijst",
+          def: "Check sheet: formulier waarop je met streepjes telt welke fout wanneer voorkomt.",
+        },
+        {
+          term: "Histogram",
+          def: "Staafdiagram van hoe vaak elke waarde voorkomt; toont de vorm van de spreiding.",
+        },
+        {
+          term: "Pareto-diagram",
+          def: "Foutsoorten van groot naar klein, met een lijn voor het opgetelde percentage.",
+        },
+        {
+          term: "Verloopgrafiek",
+          def: "Run chart: metingen in de tijd met de mediaan als middellijn, zonder regelgrenzen.",
+        },
+        {
+          term: "Mediaan",
+          def: "De middelste waarde als je alles op volgorde zet.",
+        },
+      ],
+    },
+    {
+      id: "eng.quality.spc",
+      gist: "Een regelkaart toont een meting in de tijd met regelgrenzen op ±3σ; regelgrenzen zijn geen specgrenzen, en een kaart zonder reactieplan is behang.",
+      film: "eng.quality.spc",
+      title: "Regelkaarten (SPC)",
+      pre: [
+        {
+          q: "Een X-bar-kaart zet elk uur het gemiddelde van een paar gemeten delen uit, met twee regelgrenzen. Waar komen die regelgrenzen vandaan?",
+          options: [
+            "Uit de regelgrenzen van een andere kaart",
+            "Uit de eisen van de klant",
+            "Uit de handleiding van de machine",
+            "Uit de eigen meetdata van het proces",
+          ],
+          answer: "Uit de eigen meetdata van het proces",
+          why: "Regelgrenzen liggen op ±3σ van wat het proces zelf doet: de stem van het proces, niet van de klant.",
+        },
+      ],
+      parts: [
+        {
+          id: "chart",
+          title: "De regelkaart",
+          teach: [
+            "SPC (statistical process control, statistische procesbeheersing) betekent een proces met eenvoudige statistiek in de gaten houden terwijl het draait, zodat je een verandering ziet voordat er slechte delen van komen. Het belangrijkste hulpmiddel is de regelkaart (control chart): een meting uitgezet in de tijd, met een middellijn en twee regelgrenzen.\n\nWalter Shewhart bedacht hem in de jaren twintig bij Bell Labs. Hij hangt nog steeds op borden naast machines.",
+          ],
+          why: [
+            "Wie een proces tijdens het draaien volgt, ziet een verandering aankomen voordat er afkeur is. Een middellijn en grenzen maken van een rij metingen een beeld waarop je meteen ziet wat gewoon is en wat niet.",
+          ],
+          simpler: [
+            "Denk aan de hartslagmeter op het horloge die je rondje bijhoudt. De lijn door de tijd en de gewone band laten zien dat je hartslag verandert voordat je buiten adem bent. Zo grijp je in voordat het misgaat.",
+          ],
+          ask: ["r7"],
+        },
+        {
+          id: "xbar",
+          title: "X-bar/R-kaart",
+          teach: [
+            "De klassieker is de X-bar/R-kaart. Elk uur meet je een steekproef (subgroup) van bijvoorbeeld 5 delen die direct na elkaar gemaakt zijn, en je zet het gemiddelde (X-bar) en de range (R, grootste min kleinste) uit. X-bar laat zien of het midden verschuift; R of de spreiding verandert.\n\nDe regelgrenzen liggen op ±3σ van wat je uitzet: bij X-bar ±3σ van de gemiddelden, berekend uit de eigen data van het proces.",
+          ],
+          why: [
+            "Het gemiddelde van een steekproef laat zien of het midden verschuift, de range of de spreiding verandert. Twee kaarten naast elkaar vangen dus twee soorten verandering.",
+          ],
+          simpler: [
+            "Denk aan de trajectcontrole langs de snelweg. De gemiddelde snelheid van de voorbijgekomen auto’s zegt of het verkeer opschuift, het verschil tussen snelste en langzaamste of het rustig of grillig rijdt.",
+          ],
+          ask: ["r0", "r4"],
+        },
+        {
+          id: "limits",
+          title: "Regelgrenzen en specgrenzen",
+          teach: [
+            "Regelgrenzen zijn geen specgrenzen. Specgrenzen zijn wat de klant nodig heeft; regelgrenzen zijn wat het proces normaal doet.\n\nEen punt kan binnen de regelgrenzen liggen en toch buiten spec (het proces is niet capabel), of buiten de regelgrenzen en nog binnen spec (er is iets veranderd: grijp in voordat het afkeur wordt). Specgrenzen horen niet op een X-bar-kaart, want gemiddelden spreiden minder dan losse delen.",
+          ],
+          why: [
+            "Specgrenzen komen uit de behoefte van de klant, regelgrenzen uit het gedrag van het proces. Daardoor kan een punt binnen de regelgrenzen toch buiten spec liggen, en omgekeerd.",
+          ],
+          simpler: [
+            "Denk aan de koelkast. De eis voor houdbaarheid staat op de verpakking, maar wat de koelkast normaal doet zie je alleen als je de temperatuur bijhoudt. De eis en het gewone gedrag hoeven niet samen te vallen.",
+          ],
+          ask: ["r1", "r3"],
+        },
+        {
+          id: "rules",
+          title: "Regels voor een signaal",
+          teach: [
+            "De regels die een speciale oorzaak signaleren: één punt buiten een regelgrens; 7 punten op rij aan één kant van de middellijn (sommige fabrieken gebruiken 8 of 9); 6 of meer punten op rij die steeds stijgen of dalen; 2 van de 3 punten voorbij 2σ aan dezelfde kant. Bij elk daarvan: stoppen en kijken.\n\nDe afweging: meer regels vangen meer veranderingen, maar geven ook meer loos alarm.",
+          ],
+          why: [
+            "Bij toeval maken punten geen lange reeksen aan een kant of in dezelfde richting. Zo’n reeks wijst dus op een oorzaak, ook als geen punt buiten de grenzen valt.",
+          ],
+          simpler: [
+            "Denk aan de bloemen in de vaas. Geen dag springt eruit, maar als ze dagen achter elkaar verder doorbuigen, weet je dat het water op raakt. Reeksen vertellen meer dan losse punten.",
+          ],
+          film: true,
+          ask: ["r2"],
+        },
+        {
+          id: "reaction",
+          title: "Het reactieplan",
+          teach: [
+            "Het zwakke punt in de meeste fabrieken: de kaarten worden keurig ingevuld, maar niemand reageert. Elke kaart heeft een reactieplan nodig: wat doet de operator als een regel afgaat, wie wordt gebeld, en wat gebeurt er met de delen sinds de laatste goede meting.\n\nEen kaart zonder reactie is behang. Scherpe vraag bij het bord: “Wanneer heeft deze kaart voor het laatst iemand de machine laten stilzetten?”",
+          ],
+          why: [
+            "Een signaal levert alleen iets op als iemand weet wat te doen. Zonder afspraak over actie en over de delen sinds de goede meting, blijft de kaart een invulritueel.",
+          ],
+          simpler: [
+            "Denk aan de rookmelder die piept. Zonder afspraak over wat je dan doet, hangt het apparaat voor niets aan het plafond. Pas met afspraken over het alarm doet de melder wat nodig is.",
+          ],
+          ask: ["r5", "c0"],
+        },
+        {
+          id: "shafts",
+          title: "Voorbeeld: de assen",
+          example: {
+            kind: "worked",
+            text: "Assen Ø20 ±0,05, elk uur een steekproef van 5. Totaalgemiddelde (het gemiddelde van alle steekproefgemiddelden) 20,000, gemiddelde range 0,020. Bij n = 5 is de tabelconstante A2 0,577, dus de grenzen zijn 20,000 ± 0,577 × 0,020: 19,9885 tot 20,0115.\n\nVan 10:00 tot 16:00 zijn de gemiddelden 20,002, 20,004, 20,005, 20,006, 20,008, 20,009, 20,011. Allemaal binnen de grenzen, ver binnen spec, maar zeven keer op rij omhoog: een trend.\n\nSlijtage van de wisselplaat (het verwisselbare snijpuntje). De operator wisselt hem om 16:10, voordat er één deel buiten spec is.",
+          },
+          ask: ["r6"],
+        },
+      ],
+      said: "Wat engineers zeggen: “Hij zit nog binnen spec, maar dat is zeven keer op rij omhoog. Dat is de wisselplaat, nu wisselen en we maken geen enkel slecht deel.”",
+      recall: [
+        {
+          q: "Een proces wordt onrustiger en de spreiding groeit. Wat gebeurt er met de regelgrenzen die uit de eigen data van dat proces worden berekend?",
+          options: [
+            "Ze blijven gelijk aan de specgrenzen",
+            "Ze blijven waar de klant ze neerzet",
+            "Ze komen verder uit elkaar",
+            "Ze komen dichter bij elkaar",
+          ],
+          answer: "Ze komen verder uit elkaar",
+          why: "Regelgrenzen zijn ±3σ van wat het proces zelf doet. Meer spreiding geeft wijdere grenzen; ze volgen niet de wensen van de klant.",
+        },
+        {
+          q: "Een punt valt buiten de regelgrens, maar het deel zit nog binnen spec. Wat doe je?",
+          options: [
+            "Niets, het deel is goed genoeg",
+            "Nu de speciale oorzaak opzoeken",
+            "De regelgrenzen ruimer maken",
+            "De serie afkeuren",
+          ],
+          answer: "Nu de speciale oorzaak opzoeken",
+          why: "Er is iets veranderd in het proces; het vinden voordat delen buiten spec gaan is precies de bedoeling.",
+        },
+        {
+          q: "Negen punten liggen op rij boven de middellijn, binnen de regelgrenzen. Wat betekent dat?",
+          options: [
+            "De kaart is verkeerd getekend",
+            "Dat is gewoon ruis binnen de grenzen",
+            "Het proces is capabel",
+            "Het procesgemiddelde is verschoven",
+          ],
+          answer: "Het procesgemiddelde is verschoven",
+          why: "Een lange reeks aan één kant is bij toeval onwaarschijnlijk; het wijst op een verschuiving.",
+        },
+        {
+          q: "Waarom horen specgrenzen niet op een X-bar-kaart?",
+          options: [
+            "Gemiddelden spreiden minder dan losse delen",
+            "Klanten staan het niet toe",
+            "Ze liggen op dezelfde plek als de regelgrenzen",
+            "Specgrenzen zijn vertrouwelijk",
+          ],
+          answer: "Gemiddelden spreiden minder dan losse delen",
+          why: "Een gemiddelde kan er prima uitzien terwijl losse delen uit de steekproef buiten spec zitten.",
+        },
+        {
+          q: "Elk uur worden delen direct na elkaar gemeten. Welke twee getallen zet je per steekproef uit op een X-bar/R-kaart?",
+          options: [
+            "Het aantal delen en het percentage fout",
+            "De hoogste en de laagste steekproef",
+            "Het gemiddelde en de tolerantie",
+            "Het gemiddelde en de range",
+          ],
+          answer: "Het gemiddelde en de range",
+          why: "X-bar is het gemiddelde van de steekproef, R de range: grootste min kleinste.",
+        },
+        {
+          q: "Wat hoort in een reactieplan bij een regelkaart? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Wie de operator belt als een regel afgaat",
+            "De naam van de leverancier van de kaart",
+            "Wat de operator doet als een regel afgaat",
+            "Welke afbeelding op het bord hangt",
+            "Wat er gebeurt met delen sinds de goede meting",
+          ],
+          answers: [
+            "Wie de operator belt als een regel afgaat",
+            "Wat de operator doet als een regel afgaat",
+            "Wat er gebeurt met delen sinds de goede meting",
+          ],
+          why: "Een reactieplan zegt wat de operator doet, wie hij belt en wat er met de delen sinds de laatste goede meting gebeurt.",
+        },
+        {
+          q: "Zeven gemiddelden stijgen op rij, alle binnen de regelgrenzen en ver binnen spec. Wat is een goede reactie?",
+          options: [
+            "Wachten tot een punt buiten de regelgrens valt en dan ingrijpen",
+            "De regelgrenzen verbreden",
+            "De oorzaak van de trend opzoeken voordat er afkeur is",
+            "De steekproef kleiner maken",
+          ],
+          answer: "De oorzaak van de trend opzoeken voordat er afkeur is",
+          why: "Een trend wijst op een oorzaak die doorgaat, zoals slijtage. Ingrijpen voor er afkeur is, is het doel van de kaart.",
+        },
+        {
+          q: "Waarom bewaak je een proces met een regelkaart in plaats van de delen na afloop te keuren?",
+          options: [
+            "Keuren achteraf is wettelijk verboden",
+            "Je ziet een verandering voor er slechte delen komen",
+            "De kaart vervangt de tolerantie op de tekening van het deel",
+            "Een kaart maakt de operator overbodig",
+          ],
+          answer: "Je ziet een verandering voor er slechte delen komen",
+          why: "SPC volgt het proces terwijl het draait, zodat je ingrijpt voordat er afkeur ontstaat.",
+        },
+      ],
+      practice: [
+        {
+          q: "Koppel elk begrip aan de uitleg.",
+          kind: "match",
+          pairs: [
+            ["Regelgrenzen", "Wat het proces normaal doet"],
+            ["Specgrenzen", "Wat de klant nodig heeft"],
+            ["Range (R)", "Grootste min kleinste in de steekproef"],
+            ["Reactieplan", "Wat je doet en wie je belt bij een signaal"],
+          ],
+          why: "Regelgrenzen komen uit het proces, specgrenzen uit de klant, R uit de steekproef en het reactieplan zegt wat er na een signaal gebeurt.",
+        },
+      ],
+      situation: {
+        scene: "Je loopt langs het SPC-bord bij een spuitgieterij (een fabriek die gesmolten kunststof in matrijzen perst). De kaarten zijn keurig ingevuld.\n\nOp twee ervan liggen deze week drie punten buiten de regelgrenzen. Er staat niets bij geschreven.",
+        ask: "Wat vraag je de teamleider?",
+        model: "Wat doet de operator als een punt buiten de grenzen valt, is er een reactieplan? Wie kijkt er naar deze kaarten, en wanneer heeft iemand voor het laatst ingegrepen op basis van een kaart? Als het antwoord “niemand” is, maken we het reactieplan echt, of stoppen we met invullen en besteden die tijd beter.",
+        rubric: [
+          "Vraagt naar het reactieplan",
+          "Vraagt wie de kaarten bekijkt en wanneer er voor het laatst is ingegrepen",
+          "Benoemt de keuze: laten werken of stoppen met het ritueel",
+        ],
+      },
+      sayIt: "Leg een operator in 60 seconden uit waarom regelgrenzen niet hetzelfde zijn als specgrenzen, en wat hij doet als een punt erbuiten valt.",
+      terms: [
+        {
+          term: "SPC",
+          def: "Statistical process control: een lopend proces bewaken met regelkaarten.",
+        },
+        {
+          term: "Regelkaart",
+          def: "Een meting uitgezet in de tijd, met een middellijn en regelgrenzen.",
+        },
+        {
+          term: "Regelgrenzen",
+          def: "±3σ van wat je uitzet, uit de eigen data van het proces: wat het proces normaal doet.",
+        },
+        {
+          term: "X-bar/R-kaart",
+          def: "Kaart met gemiddelden en ranges van steekproeven in de tijd.",
+        },
+        {
+          term: "Steekproef",
+          def: "Een klein groepje, bijvoorbeeld 5 delen direct na elkaar gemaakt, dat je samen meet.",
+        },
+        {
+          term: "Reactieplan",
+          def: "Wat je doet, en wie je belt, als een kaart een signaal geeft.",
+        },
+      ],
+    },
+    {
+      id: "eng.quality.chartchoice",
+      gist: "Kies de kaart naar je data: meetwaarden of tellingen, in steekproeven of los; meten ziet een verandering met veel minder stuks dan tellen.",
+      title: "De juiste kaart: I-MR, p-kaart en c-kaart",
+      pre: [
+        {
+          q: "Een lakstraat controleert elke dag alle panelen en schrijft op hoeveel er zijn afgekeurd. Wat voor data is dat?",
+          options: [
+            "Attributieve data: elk paneel is alleen goed of fout",
+            "Continue data, want de uitkomst is een getal",
+            "Continue data, zodra er meer dan 100 panelen gecontroleerd zijn",
+            "Helemaal geen data, tot iemand een percentage uitrekent",
+          ],
+          answer: "Attributieve data: elk paneel is alleen goed of fout",
+          why: "Goed of fout beoordelen en tellen geeft attributieve data. Continue data zijn meetwaarden op een schaal, zoals millimeters of graden; die zeggen meer per stuk.",
+        },
+      ],
+      parts: [
+        {
+          id: "data",
+          title: "Meten of tellen",
+          teach: [
+            "De X-bar/R-kaart past niet overal. De keuze hangt af van twee vragen: wat voor data heb je, en hoeveel metingen per moment?\n\nContinue data (variables data) zijn meetwaarden op een schaal: millimeters, graden, bar, seconden. Attributieve data (attribute data) zijn tellingen: goed of fout, aantal krassen, aantal fouten op een formulier. Continue data zeggen meer per meting; met attributieve data heb je veel meer stuks nodig om dezelfde verandering te zien.",
+          ],
+          why: [
+            "Een meetwaarde zegt hoeveel, een telling alleen of iets goed of fout was. Daardoor laat een meetwaarde een kleine verandering met veel minder stuks zien dan een telling.",
+          ],
+          simpler: [
+            "Denk aan het schoolexamen. Het cijfer op fijne schaal laat kleine verschillen tussen leerlingen meteen zien. Zeg je alleen geslaagd of gezakt, dan heb je veel meer leerlingen nodig voordat het verschil zichtbaar wordt.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "imr",
+          title: "De I-MR-kaart",
+          teach: [
+            "De I-MR-kaart (individuals and moving range) is voor losse metingen: één batch per dag, één temperatuur per uur, één dichtheid per tank. Je zet elke meting uit (I) en het verschil met de vorige meting (MR, moving range).\n\nDe grenzen komen uit het gemiddelde en de gemiddelde moving range, met een vaste tabelconstante. Een I-MR-kaart is gevoelig voor scheve data; kijk eerst naar het histogram.",
+          ],
+          why: [
+            "Zonder steekproef is er geen spreiding binnen een groepje om grenzen op te baseren. De I-MR-kaart gebruikt daarom het verschil tussen opeenvolgende metingen als maat voor de gewone ruis.",
+          ],
+          simpler: [
+            "Denk aan de maandelijkse meterstand van de gasmeter. Je hebt elke maand maar één waarde. Hoeveel de stand van maand tot maand verspringt, vertelt hoe onrustig het verbruik gewoonlijk is.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "pc",
+          title: "p-kaart en c-kaart",
+          teach: [
+            "De p-kaart volgt het percentage foute stuks per steekproef, bijvoorbeeld per dag: 6 fout op 300 is p = 2%. De grenzen liggen op drie standaardafwijkingen van het gemiddelde percentage en hangen af van n, het aantal stuks. Wisselt n per dag, dan bewegen de grenzen mee: dat hoort zo.\n\nDe c-kaart telt fouten per eenheid van vaste grootte: krassen per autodak, lekken per 100 meter las. De grenzen volgen uit het gemiddelde aantal fouten.",
+          ],
+          why: [
+            "Bij tellingen hangt de ruis af van hoeveel stuks of hoeveel ruimte je bekijkt. Een p-kaart rekent daarom per steekproef met een percentage, een c-kaart met fouten per eenheid van gelijke grootte.",
+          ],
+          simpler: [
+            "Denk aan de gaten in het wegdek. Je kunt het deel van de straten tellen dat gaten heeft, of het aantal gaten per kilometer. Wat je telt en hoeveel weg je bekijkt, bepaalt welke maat eerlijk is.",
+          ],
+          ask: ["r2"],
+        },
+        {
+          id: "pitfalls",
+          title: "Valkuilen",
+          teach: [
+            "Valkuilen: een p-kaart bij heel weinig fouten, zoals 0,1% bij 100 stuks per dag, geeft een kaart vol nullen; dan is de tijd tussen fouten bijhouden nuttiger. Een X-bar-kaart op losse metingen, met een verzonnen steekproef van vijf opeenvolgende batches, geeft verkeerde grenzen en dus loos alarm of gemiste signalen.\n\nEn attributieve kaarten zien een verandering pas laat. Kun je meten in plaats van tellen, doe dat.",
+          ],
+          why: [
+            "Een kaart werkt alleen als de data bij de aannames passen. Bij heel weinig fouten of verzonnen steekproeven geven de grenzen een verkeerd beeld, en leren operators de kaart te negeren.",
+          ],
+          simpler: [
+            "Denk aan de regenmeter in de tuin die je maar op sommige dagen leegt. Staat er vaak niets in, dan zeggen de standen weinig. Zet je losse buien bij elkaar alsof ze bij elkaar horen, dan klopt het gemiddelde ook niet.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "tree",
+          title: "De keuzeboom",
+          teach: [
+            "In goede fabrieken hangt de keuzeboom naast het SPC-bord. Meetwaarden in steekproeven van 2 tot 10: X-bar/R. Losse meetwaarden: I-MR. Percentage fout: p-kaart. Aantal fouten per eenheid: c-kaart, of de u-kaart als de eenheden verschillen in grootte.\n\nEr bestaan nog varianten: de np-kaart telt het aantal foute stuks in plaats van het percentage, en de X-bar/S-kaart gebruikt de standaardafwijking in plaats van de range bij grotere steekproeven. Scherpe vraag bij elke kaart: “Waarom deze kaart, en wat gebeurt er als hij alarm geeft?”",
+          ],
+          why: [
+            "De juiste kaart volgt uit het soort data en uit hoe de metingen worden gegroepeerd. Met die twee vragen als boom hoeft niemand de keuze opnieuw uit te vinden bij elke nieuwe kaart.",
+          ],
+          simpler: [
+            "Denk aan de wegwijzer bij de splitsing in het bos. Je loopt niet blind: elk bordje vraagt waar je heen wilt en wijst het pad. Zo wijst de keuzeboom van data en groepering naar de kaart die past.",
+          ],
+          ask: ["r4", "c0"],
+        },
+        {
+          id: "paint",
+          title: "Voorbeeld: de lakstraat",
+          example: {
+            kind: "faded",
+            text: "Een lakstraat bij een metaalwarenfabriek. Elke dag worden alle gelakte panelen gecontroleerd, zo’n 400 per dag. Over 20 dagen is het gemiddelde foutpercentage 3,0% (vlekken, druipers, te dunne laag). De p-kaart daarvoor heeft grenzen van ongeveer 0,4% en 5,6%.",
+            ask: "Dinsdag zijn er 26 foute panelen op 400, vrijdag 1 op 400. Welke dagen geven een signaal, en wat doe je met elk?",
+            reveal: "Dinsdag: 26 op 400 is 6,5%, boven de 5,6%: een speciale oorzaak. Zoek wat er die dag anders was: een nieuwe lakbatch, de luchtvochtigheid, een verstopt spuitpistool.\n\nVrijdag: 1 op 400 is 0,25%, onder de 0,4%: ook een signaal, maar de goede kant op. Of er ging echt iets beter (leer ervan), of er werd die dag minder streng gecontroleerd. Beide zijn het uitzoeken waard.",
+          },
+          ask: ["r5"],
+        },
+      ],
+      said: "Wat engineers zeggen: “Je hebt één meting per batch, dus geen X-bar-kaart. Zet het op een I-MR. En die afkeurtelling per dag gaat op een p-kaart, met grenzen die meebewegen met het aantal.”",
+      recall: [
+        {
+          q: "Je wilt een kleine verschuiving in een proces met zo weinig mogelijk stuks ontdekken. Welke soort data kies je bij voorkeur?",
+          options: [
+            "Meetwaarden op een schaal, geen tellingen",
+            "Tellingen van afgekeurde stuks per dag",
+            "Het percentage klachten per maand",
+            "Het aantal krassen per paneel in de fabriek",
+          ],
+          answer: "Meetwaarden op een schaal, geen tellingen",
+          why: "Een meetwaarde zegt hoeveel, een telling alleen goed of fout. Zo zie je met meten een verschuiving eerder.",
+        },
+        {
+          q: "Een operator zet van elke geleverde batch de dichtheid uit, plus het verschil met de vorige batch. Welke kaart is dat?",
+          options: ["Een X-bar/R-kaart", "Een I-MR-kaart", "Een p-kaart", "Een c-kaart"],
+          answer: "Een I-MR-kaart",
+          why: "Eén meting per keer en het verschil met de vorige is de I-MR-kaart.",
+        },
+        {
+          q: "Een drukkerij telt per dag het percentage foute vellen van de gecontroleerde vellen, en de vlekken per 100 meter van een papierrol. Welke kaarten horen daarbij?",
+          options: [
+            "I-MR voor de vellen, X-bar/R voor de vlekken",
+            "X-bar/R voor de vellen, p-kaart voor de vlekken",
+            "p-kaart voor de vellen, c-kaart voor de vlekken",
+            "c-kaart voor de vellen, I-MR voor de vlekken",
+          ],
+          answer: "p-kaart voor de vellen, c-kaart voor de vlekken",
+          why: "Een percentage foute stuks hoort op een p-kaart, fouten per eenheid van vaste grootte op een c-kaart.",
+        },
+        {
+          q: "Welke werkwijzen zijn valkuilen bij het kiezen en gebruiken van kaarten? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Een p-kaart bij bijna geen fouten, met veel nullen",
+            "Grenzen die meebewegen met het aantal stuks per dag",
+            "Een c-kaart voor krassen per autodak",
+            "Een I-MR-kaart op scheve data zonder naar het histogram te kijken",
+            "Een X-bar/R-kaart voor metingen in steekproeven",
+          ],
+          answers: [
+            "Een p-kaart bij bijna geen fouten, met veel nullen",
+            "Een I-MR-kaart op scheve data zonder naar het histogram te kijken",
+          ],
+          why: "Een p-kaart vol nullen en een I-MR-kaart op scheve data zonder histogram geven een verkeerd beeld. Meebewegende grenzen, een c-kaart voor krassen per dak en X-bar/R voor steekproeven zijn juist goed gebruik.",
+        },
+        {
+          q: "Een fabriek telt het aantal krassen per autodak, en de daken verschillen per model in grootte. Welke kaart past het best?",
+          options: ["Een X-bar/R-kaart", "Een p-kaart", "Een I-MR-kaart", "Een u-kaart"],
+          answer: "Een u-kaart",
+          why: "Fouten per eenheid horen op een c-kaart, en als de eenheden verschillen in grootte op een u-kaart.",
+        },
+        {
+          q: "Op een dag worden maar 100 panelen gecontroleerd in plaats van de gebruikelijke 400. Wat gebeurt er met de grenzen van de p-kaart?",
+          options: [
+            "Ze blijven gelijk, want het gemiddelde is gelijk",
+            "Ze liggen verder uit elkaar door de kleinere steekproef",
+            "Ze liggen dichter bij elkaar, omdat er minder fouten zijn",
+            "De kaart mag die dag niet worden ingevuld",
+          ],
+          answer: "Ze liggen verder uit elkaar door de kleinere steekproef",
+          why: "De grenzen bewegen mee met het aantal stuks: bij minder stuks schommelt het percentage meer, dus liggen ze verder uit elkaar.",
+        },
+      ],
+      practice: [
+        {
+          q: "Koppel elke kaart aan wat erop staat.",
+          kind: "match",
+          pairs: [
+            ["X-bar/R-kaart", "Gemiddelden en ranges van steekproeven"],
+            ["I-MR-kaart", "Elke meting en het verschil met de vorige"],
+            ["p-kaart", "Het percentage fout per steekproef"],
+            ["c-kaart", "Het aantal fouten per eenheid van vaste grootte"],
+          ],
+          why: "Elke kaart zet een eigen soort data uit: gemiddelden en ranges van steekproeven, losse metingen met hun verschil, een percentage of een aantal per eenheid.",
+        },
+      ],
+      situation: {
+        scene: "Je helpt een voedingsmiddelenfabriek met een Lean-project rond vulgewichten. Er hangt een X-bar/R-kaart voor het gewicht van zakken chips: de operator weegt elk uur vijf zakken achter elkaar. Daarnaast hangt een kaart met “klachten per week”, een getal tussen 0 en 3, met de grenzen van een X-bar-kaart erop.",
+        ask: "Wat vraag je over de keuze van de kaarten?",
+        model: "De gewichtskaart klopt: meetwaarden in steekproeven van vijf. Maar de klachtenkaart telt gebeurtenissen; daar past een c-kaart, of bij zo weinig klachten de tijd tussen klachten. Wie heeft die grenzen berekend, en hoe? En kunnen we bij de klachten iets meten in plaats van tellen, bijvoorbeeld het gewicht van de teruggestuurde zakken?",
+        rubric: [
+          "Bevestigt dat de X-bar/R-kaart past bij meetwaarden in steekproeven",
+          "Herkent de klachten als telling: c-kaart of tijd tussen klachten",
+          "Zoekt een meetwaarde in plaats van een telling",
+        ],
+      },
+      sayIt: "Leg een kwaliteitsmedewerker in 60 seconden uit hoe hij kiest tussen een X-bar/R-, I-MR-, p- en c-kaart.",
+      terms: [
+        {
+          term: "Continue data",
+          def: "Variables data: meetwaarden op een schaal, zoals mm, bar of seconden.",
+        },
+        {
+          term: "Attributieve data",
+          def: "Attribute data: tellingen, zoals goed of fout of het aantal krassen.",
+        },
+        {
+          term: "I-MR-kaart",
+          def: "Kaart voor losse metingen: elke meting en het verschil met de vorige; de grenzen komen uit het gemiddelde en de gemiddelde MR.",
+        },
+        {
+          term: "p-kaart",
+          def: "Kaart voor het percentage foute stuks per steekproef; de grenzen bewegen mee met het aantal stuks.",
+        },
+        {
+          term: "c-kaart",
+          def: "Kaart voor het aantal fouten per eenheid van vaste grootte; de grenzen volgen uit het gemiddelde aantal fouten.",
+        },
+      ],
+    },
+    {
+      id: "eng.quality.spcpractice",
+      gist: "Zet de grenzen vast uit een fase 1-studie; elke extra regel vangt kleine verschuivingen eerder, maar geeft meer loos alarm.",
+      title: "SPC in de praktijk: steekproeven, grenzen en loos alarm",
+      pre: [
+        {
+          q: "Een regelkaart gebruikt alleen de regel “één punt buiten de regelgrenzen van ±3σ”. Hoe vaak geeft die bij een stabiel proces gemiddeld loos alarm?",
+          options: [
+            "Eens per 370 punten",
+            "Eens per 20 punten",
+            "Eens per 100 punten",
+            "Niet, als het proces stabiel is",
+          ],
+          answer: "Eens per 370 punten",
+          why: "Buiten ±3σ valt bij toeval 0,27% van de punten: 1 / 0,0027 ≈ 370.",
+        },
+      ],
+      parts: [
+        {
+          id: "setup",
+          title: "Steekproef en vaste grenzen",
+          teach: [
+            "Twee keuzes bij het opzetten maken of breken een kaart. Een rationele steekproef (rational subgroup) bevat delen die onder zo gelijk mogelijke omstandigheden zijn gemaakt, zoals vijf op rij uit één holte. De grenzen komen uit een fase 1-studie (Phase I study): 20 tot 25 steekproeven, punten met een bekende speciale oorzaak eruit, en dan vastzetten. In fase 2 bewaak je met die vaste grenzen.\n\nGrenzen die je elke week herberekent, schuiven mee met het probleem.",
+          ],
+          why: [
+            "Een rationele steekproef bevat alleen korte-termijnruis, dus de range blijft klein en de grenzen blijven scherp. Vaste grenzen uit fase 1 laten een verschuiving zien in plaats van de verschuiving mee te nemen.",
+          ],
+          simpler: [
+            "Denk aan de streepjes op de muur waarmee de lengte van kinderen wordt bijgehouden. Zet je het streepje bij elke meting op de nieuwste stand, dan zie je de groei nooit. Vaste referentiepunten maken verschil zichtbaar.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "arl",
+          title: "Loos alarm en ARL",
+          teach: [
+            "Elke regel geeft soms loos alarm (false alarm): een signaal terwijl er niets veranderd is. De ARL (average run length, gemiddelde runlengte) zegt na hoeveel punten dat gemiddeld gebeurt. Met alleen de regel “één punt buiten 3σ” is dat zo’n 370 punten.\n\nDe vier Western Electric-regels (1956) voegen patronen toe: 2 van 3 punten voorbij 2σ, 4 van 5 voorbij 1σ, 8 op rij aan één kant. Met alle vier aan daalt de ARL naar zo’n 92 punten (Champ en Woodall, 1987).",
+          ],
+          why: [
+            "Elke regel is gevoelig voor toeval: soms lijkt een patroon op een signaal terwijl er niets veranderde. Meer regels vangen kleine verschuivingen eerder, maar tellen hun kansen op loos alarm bij elkaar op.",
+          ],
+          simpler: [
+            "Denk aan de babyfoon. Zet je die gevoeliger, dan hoor je het kuchje eerder, maar ook de kat veroorzaakt dan alarm. Gevoeligheid en loos alarm gaan hand in hand.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "falsealarm",
+          title: "Loos alarm tegengaan",
+          teach: [
+            "Loze alarmen tellen op over de kaarten. Tien kaarten met elk 8 punten per dag en alle vier de regels aan geven bijna één loos alarm per dag, ergens in de fabriek. Operators leren dan snel de kaarten te negeren.\n\nDe andere kant: de extra regels zien een kleine verschuiving veel eerder dan de 3σ-regel alleen. Zet ze dus aan waar een kleine verschuiving telt, zoals bij een veiligheidskenmerk, en houd elders de ene regel.",
+          ],
+          why: [
+            "Loze alarmen tellen op over alle kaarten en regels. Als operators merken dat de meeste alarmen niets opleveren, negeren ze ook het alarm dat echt is, dus het aantal regels en kaarten moet bij het belang passen.",
+          ],
+          simpler: [
+            "Denk aan de herder die telkens wolf roept. Na veel valse meldingen komt niemand meer kijken, ook niet als de wolf er echt is. Alarmen die te vaak afgaan, verliezen hun waarde.",
+          ],
+          ask: ["r2"],
+        },
+        {
+          id: "precontrol",
+          title: "Pre-control",
+          teach: [
+            "Pre-control is een eenvoudig alternatief: groen is de middelste helft van de tolerantie, geel de buitenste kwarten, rood buiten spec. Twee keer geel op rij, of één keer rood: stoppen en bijstellen. Het werd in 1954 bedacht bij adviesbureau Rath & Strong en later gepromoot door Dorian Shainin.\n\nCritici, onder anderen Ledolter en Swersey (1997), vinden het vooral bruikbaar bij heel capabele processen; bij een matige Cpk leidt het tot bijsturen op ruis.",
+          ],
+          why: [
+            "Pre-control kijkt alleen naar de plek in de tolerantie, niet naar de spreiding van het proces. Dat werkt als het proces ruim binnen de tolerantie blijft; bij een krap proces reageert het op ruis en stuurt het onnodig bij.",
+          ],
+          simpler: [
+            "Denk aan het verkeerslicht. Groen betekent doorrijden, oranje opletten, rood stoppen. Het licht kijkt alleen naar de stand van het verkeer, niet naar hoe druk de kruising normaal is.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "rollout",
+          title: "Uitrol en automatisch meten",
+          teach: [
+            "Bij een SPC-uitrol vraagt een expert eerst: welke kenmerken? Niet alles op een kaart, alleen kenmerken uit het control plan (het document dat per kenmerk vastlegt hoe het wordt bewaakt) die de klant raken of die een procesverandering het eerst laten zien, zoals een perskracht of een temperatuur.\n\nAutomatisch meten verandert het spel. Met een meting per seconde hangen opeenvolgende punten aan elkaar (autocorrelatie, autocorrelation), en geven gewone grenzen steeds alarm. Dan zijn andere methodes nodig, en een statisticus.",
+          ],
+          why: [
+            "Niet elk kenmerk verdient een kaart, want elke kaart kost aandacht. Bij heel vaak meten lijken opeenvolgende waarden op elkaar, waardoor gewone grenzen te nauw worden en alarm geven zonder reden.",
+          ],
+          simpler: [
+            "Denk aan de webcam in de tuin die elke seconde foto’s maakt. Opeenvolgende foto’s lijken sterk op elkaar. Behandel je ze als losse waarnemingen, dan lijkt de kleinste verandering telkens gewichtig.",
+          ],
+          ask: ["r4", "c0"],
+        },
+        {
+          id: "castings",
+          title: "Voorbeeld: de gieterij",
+          example: {
+            kind: "faded",
+            text: "Een aluminiumgieterij (een fabriek die gesmolten aluminium in stalen matrijzen giet) heeft 15 X-bar/R-kaarten, elk met 8 steekproeven per dag en alle vier de Western Electric-regels aan. Dat geeft zo’n 1,3 loze alarmen per dag bij een stabiel proces.\n\nDe teamleiders zeggen “die kaarten geven toch altijd loos alarm” en reageren niet meer.",
+            ask: "Wat verandert er in het aantal loze alarmen als je alleen de 3σ-regel gebruikt, en wat adviseer je?",
+            reveal: "Dan zijn het er zo’n 0,3 per dag: ongeveer eens per drie dagen. Weinig genoeg om elk alarm echt te bekijken.\n\nAdvies: alle vier de regels alleen op de twee of drie kenmerken waar een kleine verschuiving telt, zoals de wanddikte van een drukdicht huis; op de rest de ene 3σ-regel. Check met het control plan of alle 15 kaarten nodig zijn. En laat elk alarm eindigen in een notitie: wat gevonden, wat gedaan.",
+          },
+          ask: ["r5"],
+        },
+      ],
+      said: "Wat engineers zeggen: “Vijftien kaarten met alle regels aan, dat is elke dag een loos alarm. Geen wonder dat niemand meer kijkt. Alle vier de regels alleen waar een kleine verschuiving pijn doet.”",
+      recall: [
+        {
+          q: "Een teamleider rekent elke maandag de regelgrenzen opnieuw uit met de data van de vorige week. Wat is het gevolg?",
+          options: [
+            "De kaart wordt met de weken nauwkeuriger",
+            "Langzame verschuivingen zie je niet meer",
+            "Er komen veel meer loze alarmen",
+            "Niets, als de formule goed is",
+          ],
+          answer: "Langzame verschuivingen zie je niet meer",
+          why: "De grenzen schuiven mee met het proces, dus een verloop blijft binnen de grenzen.",
+        },
+        {
+          q: "Een fabriek zet bij elke kaart alle regels aan in plaats van alleen de 3σ-regel. Waarom komen er dan vaker loze alarmen?",
+          options: [
+            "Elke regel heeft een eigen kans op loos alarm",
+            "De regels meten de spreiding van het proces opnieuw",
+            "De grenzen worden smaller van de extra regels",
+            "Operators letten door de regels beter op",
+          ],
+          answer: "Elke regel heeft een eigen kans op loos alarm",
+          why: "Elke extra regel voegt een eigen kans op loos alarm toe, zodat het totaal stijgt.",
+        },
+        {
+          q: "Welke maatregelen verminderen loos alarm op de werkvloer zonder echte signalen te missen? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Op de kaarten de strengste regels aanzetten",
+            "Extra regels aanzetten waar een kleine verschuiving telt",
+            "De grenzen verruimen tot de specgrenzen",
+            "Kaarten houden voor kenmerken die de klant raken",
+            "De grenzen wekelijks opnieuw berekenen",
+          ],
+          answers: [
+            "Extra regels aanzetten waar een kleine verschuiving telt",
+            "Kaarten houden voor kenmerken die de klant raken",
+          ],
+          why: "Extra regels alleen waar een kleine verschuiving telt en minder kaarten, gekozen op het belang, verminderen loos alarm. Strengere regels overal, verruimde grenzen en wekelijks herberekenen verhogen de kans op loos alarm of missen echte signalen.",
+        },
+        {
+          q: "Bij pre-control meet je een deel en kijkt in welke zone van de tolerantie het valt. Welke zone is groen?",
+          options: [
+            "Het hele gebied binnen spec",
+            "Het gebied binnen ±3σ van het gemiddelde",
+            "De middelste helft van de tolerantie",
+            "De buitenste kwarten van de tolerantie",
+          ],
+          answer: "De middelste helft van de tolerantie",
+          why: "Groen is de middelste helft, geel de buitenste kwarten en rood buiten spec. Pre-control werkt met de tolerantie, niet met de spreiding van het proces.",
+        },
+        {
+          q: "Een sensor logt elke seconde een temperatuur. Een kaart met gewone grenzen geeft de hele dag alarm, terwijl het product in orde is. Wat is de waarschijnlijke reden?",
+          options: [
+            "De sensor moet gekalibreerd worden",
+            "De grenzen zijn met de verkeerde constante berekend",
+            "Het proces is instabiel en moet stoppen",
+            "Opeenvolgende metingen hangen samen",
+          ],
+          answer: "Opeenvolgende metingen hangen samen",
+          why: "Bij een meting per seconde ligt elk punt dicht bij het vorige (autocorrelatie), dus komen de gewone grenzen te smal uit. Zulke data vragen andere methodes.",
+        },
+        {
+          q: "Operators negeren de kaarten omdat die toch vaak loos alarm geven. Wat is daarvan het gevaar?",
+          options: [
+            "De grenzen worden automatisch ruimer",
+            "Een echt signaal wordt dan ook genegeerd",
+            "De ARL van de kaart stijgt",
+            "De regels gaan vanzelf uit",
+          ],
+          answer: "Een echt signaal wordt dan ook genegeerd",
+          why: "Wie gewend raakt aan loos alarm, negeert ook het alarm dat echt is.",
+        },
+      ],
+      practice: [
+        {
+          q: "Koppel elk begrip aan de uitleg.",
+          kind: "match",
+          pairs: [
+            ["Rationele steekproef", "Delen gemaakt onder zo gelijk mogelijke omstandigheden"],
+            ["Fase 1-studie", "Steekproeven om de regelgrenzen te bepalen en vast te zetten"],
+            ["ARL", "Na hoeveel punten een kaart gemiddeld een signaal geeft"],
+            ["Autocorrelatie", "Opeenvolgende metingen die samenhangen"],
+          ],
+          why: "Elk begrip hoort bij een eigen onderdeel: de opzet van steekproeven, het vastzetten van grenzen, de gemiddelde tijd tot signaal en samenhangende metingen.",
+        },
+      ],
+      situation: {
+        scene: "Een fabrikant van remonderdelen heeft net 40 nieuwe regelkaarten ingevoerd: op elk kenmerk van de tekening één. De operators klagen dat ze de helft van hun tijd kaarten invullen, en de kaarten geven samen meerdere keren per dienst alarm, meestal zonder dat er iets te vinden is.",
+        ask: "Wat vraag je om dit werkbaar te maken?",
+        model: "Welke kenmerken raken de klant of laten een procesverandering het eerst zien, volgens het control plan en de FMEA? Daar houden we kaarten; de rest gaat naar een lagere meetfrequentie. Hoeveel regels staan er aan per kaart? Met 40 kaarten en alle Western Electric-regels krijg je bijna zeker meerdere loze alarmen per dienst. En hoe zijn de steekproeven en grenzen bepaald?",
+        rubric: [
+          "Wil minder kaarten, gekozen via control plan en FMEA",
+          "Legt het verband tussen aantal kaarten, regels en loos alarm",
+          "Vraagt hoe steekproeven en grenzen zijn bepaald",
+        ],
+      },
+      sayIt: "Leg een plantmanager in 60 seconden uit waarom 40 regelkaarten niet beter zijn dan 8, en wat loze alarmen kosten.",
+      terms: [
+        {
+          term: "Rationele steekproef",
+          def: "Rational subgroup: delen gemaakt onder zo gelijk mogelijke omstandigheden, zodat de range alleen korte-termijnruis bevat.",
+        },
+        {
+          term: "Fase 1-studie",
+          def: "Phase I study: 20 tot 25 steekproeven om de regelgrenzen te bepalen en vast te zetten.",
+        },
+        {
+          term: "Loos alarm",
+          def: "False alarm: een signaal op de kaart terwijl er niets veranderd is.",
+        },
+        {
+          term: "ARL",
+          def: "Average run length: na hoeveel punten een kaart gemiddeld een signaal geeft; bij één 3σ-regel zo’n 370.",
+        },
+        {
+          term: "Pre-control",
+          def: "Bijsturen met zones in de tolerantie: groen de middelste helft, geel de buitenste kwarten, rood buiten spec.",
+        },
+        {
+          term: "Autocorrelatie",
+          def: "Autocorrelation: opeenvolgende metingen die samenhangen, zoals bij heel vaak automatisch meten; gewone grenzen geven dan te veel alarm.",
+        },
+      ],
+    },
+    {
+      id: "eng.quality.nonconform",
+      gist: "Zet afwijkend product in quarantaine, ga bij inperking terug tot de laatste goede meting, en leg de beslissing vast in een afwijkingsrapport (NCR).",
+      title: "Afwijkend product: quarantaine, inperking en NCR",
+      pre: [
+        {
+          q: "Een operator ontdekt om 14:00 dat een maat buiten spec zit, sinds een onbekend moment. De laatste goede meting was om 10:00. Welke delen zet je apart?",
+          options: [
+            "Alleen het deel dat hij zelf net gemeten heeft",
+            "Alle delen sinds de laatste goede meting",
+            "Alle delen uit de ploegen van vandaag",
+            "Nog niets: eerst moet de oorzaak gevonden zijn",
+          ],
+          answer: "Alle delen sinds de laatste goede meting",
+          why: "Alles na 10:00 kan fout zijn. Eerst die delen veiligstellen, dan pas de oorzaak zoeken.",
+        },
+      ],
+      parts: [
+        {
+          id: "quarantine",
+          title: "Quarantaine",
+          teach: [
+            "Een afwijkend deel dat ontdekt is, moet eerst stoppen met bewegen. Quarantaine (quarantine) betekent: apart zetten en duidelijk markeren, meestal met een rood label, in een rode bak of in een afgesloten kooi, zodat niemand het per ongeluk verder stuurt.\n\nISO 9001, de internationale norm voor kwaliteitsmanagement, eist in paragraaf 8.7 dat afwijkend product wordt herkend en beheerst, zodat het niet onbedoeld wordt gebruikt of geleverd.",
+          ],
+          why: [
+            "Een afwijkend deel dat blijft rondlopen, kan onbedoeld worden ingebouwd of geleverd. Door het meteen apart te zetten en zichtbaar te markeren, maak je verwarring met goede delen onmogelijk.",
+          ],
+          simpler: [
+            "Denk aan de bedorven appel in de fruitschaal. Haal je de appel meteen eruit, dan blijft de rest goed. Blijft de appel liggen, dan wordt die meegegeten of tast die de andere appels aan.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "containment",
+          title: "Inperking",
+          teach: [
+            "Inperking (containment) is de snelle actie om de klant te beschermen zolang je de oorzaak nog niet kent. Je gaat terug tot de laatste goede meting en zet alles daarna in quarantaine: bij de machine, in het magazijn, onderweg en bij de klant.\n\nDaarna sorteer je: elk deel controleren, vaak met extra mensen of een extern sorteerbedrijf. De grootste vergissing is te kort teruggaan, “alleen de bak van vanochtend”, terwijl de fout gisteren al begon.",
+          ],
+          why: [
+            "Zolang de oorzaak onbekend is, weet je niet wanneer de fout begon. Daarom ga je terug tot het laatste moment waarop het zeker goed was, en neem je alles daarna mee.",
+          ],
+          simpler: [
+            "Denk aan de terugroepactie voor babyvoeding. Je haalt alle potjes terug vanaf de datum waarop de fout mogelijk begon, ook die al in de winkel en bij de klant staan. Te kort terughalen laat gevaarlijke potjes achter.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "ncr",
+          title: "Het afwijkingsrapport",
+          teach: [
+            "Alles komt in een afwijkingsrapport (nonconformance report, NCR): wat, hoeveel, welk ordernummer, wie het ontdekte, en welke beslissing. De mogelijke beslissingen: afkeuren (schroot), nabewerken (rework) tot het deel weer aan de tekening voldoet, repareren tot het bruikbaar is maar niet volgens tekening, of gebruiken zoals het is (“use as is”) met een deviatie van de klant.\n\nNabewerken en repareren lijken op elkaar, maar alleen nabewerken levert weer een deel volgens tekening op.",
+          ],
+          why: [
+            "Een beslissing zonder vastlegging is later niet te herleiden. Het rapport legt vast wat er was en wat er met het deel gebeurde, zodat de klant en het team het kunnen terugvinden.",
+          ],
+          simpler: [
+            "Denk aan het schadeformulier van de verzekering. Daarop staat wat er stuk is, hoeveel schade, wie het zag en wat er besloten wordt. Zonder formulier is er later gedoe over wat er echt gebeurde.",
+          ],
+          ask: ["r2", "c0"],
+        },
+        {
+          id: "mrb",
+          title: "Wie beslist: de MRB",
+          teach: [
+            "Wie beslist? In veel fabrieken een MRB (material review board): kwaliteit, productie en engineering samen, soms met inkoop. Ze wegen functie, risico en kosten. Een veiligheidskenmerk geef je nooit zonder de klant vrij.\n\nBronnen die naar de Amerikaanse kwaliteitsvereniging ASQ verwijzen, noemen kosten van slechte kwaliteit (cost of poor quality) die bij veel bedrijven kunnen oplopen tot 15 à 20% van de omzet, bij sommige tot 40%. Dat zijn ruwe schattingen uit tweede hand, maar wel een reden om het te meten.",
+          ],
+          why: [
+            "Een beslissing over afwijkend product raakt functie, risico en kosten tegelijk. Verschillende afdelingen aan tafel kijken vanuit elk hun hoek, en een veiligheidskenmerk blijft bij de klant.",
+          ],
+          simpler: [
+            "Denk aan de vergadering van de flatbewoners over de kapotte lift. Techniek, bewoners en eigenaar wegen samen kosten en risico. Alleen de goedkoopste oplossing kiezen kan later veel duurder uitvallen.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "waiting",
+          title: "Wachten op een beslissing",
+          teach: [
+            "Een bekend beeld bij een Lean-scan: de rode kooi die vol staat met “even wachten op een beslissing”, wekenlang. Elk deel daarin is geld en ruimte, en informatie die veroudert: na drie weken weet niemand meer van welke machine het kwam.\n\nScherpe vragen: “Hoe oud is het oudste deel in quarantaine? Wie beslist, en binnen hoeveel dagen?”",
+          ],
+          why: [
+            "Delen die wachten kosten ruimte en geld, en hun geschiedenis vervaagt. Een vaste termijn en een eigenaar dwingen een beslissing af voordat de informatie weg is.",
+          ],
+          simpler: [
+            "Denk aan de rommella waarin de kapotte spullen liggen die je later wilt repareren. Elk ding neemt plaats in, en na jaren weet niemand meer waarvan het was. Zonder moment om te beslissen blijft de la vol.",
+          ],
+          ask: ["r4"],
+        },
+        {
+          id: "turning",
+          title: "Voorbeeld: de draaierij",
+          example: {
+            kind: "worked",
+            text: "Bij een draaierij meet de operator om 14:00 een boring van 12,025 mm, terwijl de bovengrens 12,018 mm is. De laatste goede meting was om 10:00. De machine maakt 30 delen per uur, dus zo’n 120 delen zijn verdacht: 85 liggen nog bij de machine, 35 staan al in het magazijn.\n\nInperking: machine stoppen, alle 120 in quarantaine met een rood label, het magazijn blokkeert de partij in het systeem. Sorteren met een kaliber, 30 seconden per deel: een uur werk. Uitkomst: 22 delen buiten spec. NCR aangemaakt. MRB-besluit: nabewerken kan niet, want het gat is al te groot, dus 22 delen afkeur.",
+          },
+          ask: ["r5"],
+        },
+      ],
+      said: "Wat engineers zeggen: “Laatste goede meting was om tien uur? Dan gaat alles van daarna in quarantaine, ook wat al in het magazijn staat. Eerst inperken, dan de oorzaak.”",
+      recall: [
+        {
+          q: "Een operator vindt een deel dat buiten spec zit. Wat doe je direct met dat deel?",
+          options: [
+            "Het deel meteen als schroot afkeuren zonder rapport",
+            "Doorsturen naar de volgende stap met een notitie op het deel",
+            "Bij de machine laten liggen tot de ploegleider komt",
+            "Apart zetten en duidelijk markeren",
+          ],
+          answer: "Apart zetten en duidelijk markeren",
+          why: "Het deel moet stoppen met bewegen: apart en duidelijk gemarkeerd, zodat niemand het verder stuurt.",
+        },
+        {
+          q: "Een fout is ontdekt en niemand kent de oorzaak. Wat is het doel van de inperking die je meteen start?",
+          options: [
+            "De klant beschermen zolang de oorzaak onbekend is",
+            "Zo snel mogelijk de oorzaak van de fout vinden",
+            "De ploeg met de fout aanwijzen",
+            "Het afwijkingsrapport netjes invullen",
+          ],
+          answer: "De klant beschermen zolang de oorzaak onbekend is",
+          why: "Inperking is snel en tijdelijk: verdachte delen veiligstellen en sorteren. De oorzaak zoek je daarna.",
+        },
+        {
+          q: "Welke gegevens horen in een afwijkingsrapport? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Wat er afwijkt en hoeveel delen het zijn",
+            "De verkoopprijs van het deel",
+            "Het ordernummer",
+            "Wie de afwijking ontdekte",
+            "De privégegevens van de operator",
+            "De beslissing over het deel",
+          ],
+          answers: [
+            "Wat er afwijkt en hoeveel delen het zijn",
+            "Het ordernummer",
+            "Wie de afwijking ontdekte",
+            "De beslissing over het deel",
+          ],
+          why: "Een afwijkingsrapport legt vast wat, hoeveel, welk ordernummer, wie het ontdekte en welke beslissing. Prijs en privégegevens horen er niet in.",
+        },
+        {
+          q: "Een afwijking raakt een veiligheidskenmerk en de MRB wil de delen gebruiken zoals ze zijn. Wie moet daarvoor akkoord geven?",
+          options: [
+            "De ploegleider die de afwijking beoordeelt",
+            "De inkoper van de afwijkende delen",
+            "De klant, via een deviatie voor de afwijking",
+            "De operator die het ontdekte",
+          ],
+          answer: "De klant, via een deviatie voor de afwijking",
+          why: "Een veiligheidskenmerk geef je nooit zonder de klant vrij; gebruiken zoals het is vraagt een deviatie van de klant.",
+        },
+        {
+          q: "De rode kooi staat weken vol met delen die wachten op een beslissing. Wat is de beste vraag om te stellen?",
+          kind: "best",
+          options: [
+            "Wie de delen in de kooi heeft gezet op de werkvloer",
+            "Hoe oud het oudste deel is en wie wanneer beslist",
+            "Of de kooi groter gemaakt kan worden voor deze delen",
+            "Welke kleur label het beste gebruikt kan worden",
+          ],
+          answer: "Hoe oud het oudste deel is en wie wanneer beslist",
+          close: "Wie de delen in de kooi heeft gezet op de werkvloer",
+          why: "Wachtende delen kosten geld en ruimte, en hun informatie veroudert. Een termijn en een eigenaar maken een beslissing af te dwingen.",
+        },
+        {
+          q: "Zet de acties in de goede volgorde nadat een operator een afwijkend deel heeft gevonden.",
+          kind: "order",
+          items: [
+            "Het deel in quarantaine zetten",
+            "Terug tot de laatste goede meting en alles daarna in quarantaine zetten",
+            "De verdachte delen sorteren",
+            "Een afwijkingsrapport maken met de beslissing",
+          ],
+          why: "Eerst stoppen met bewegen, dan inperken, dan sorteren en tot slot de beslissing vastleggen in het rapport.",
+        },
+      ],
+      practice: [
+        {
+          q: "Koppel elk begrip aan de uitleg.",
+          kind: "match",
+          pairs: [
+            ["Quarantaine", "Verdachte delen apart zetten en markeren"],
+            ["Inperking", "De klant beschermen terwijl de oorzaak onbekend is"],
+            ["Nabewerken", "Het deel weer aan de tekening laten voldoen"],
+            ["MRB", "Kwaliteit, productie en engineering die samen beslissen"],
+          ],
+          why: "Quarantaine is apart zetten, inperking beschermt de klant, nabewerken herstelt het deel naar de tekening en de MRB beslist samen.",
+        },
+      ],
+      situation: {
+        scene: "Je doet een Lean-scan bij een plaatbewerker. In de hoek staan drie rode kooien vol delen in quarantaine. Op sommige labels staat een datum van zeven weken geleden. Niemand weet precies wie erover beslist.",
+        ask: "Wat vraag je, en wat stel je voor?",
+        model: "Hoeveel delen en welke waarde staan hier, en hoe oud is het oudste? Wie beslist nu over vrijgeven, nabewerken of afkeuren? Ik zou een vaste MRB voorstellen, bijvoorbeeld twee keer per week een kwartier met kwaliteit, productie en engineering, met als regel dat niets langer dan vijf werkdagen in quarantaine staat. En elke NCR krijgt een eigenaar.",
+        rubric: [
+          "Vraagt naar hoeveelheid, waarde en ouderdom van de quarantaine",
+          "Vraagt wie beslist",
+          "Stelt een vast ritme (MRB) met een termijn en een eigenaar voor",
+        ],
+      },
+      sayIt: "Leg een nieuwe teamleider in 60 seconden uit wat hij doet als een operator een afwijkend deel vindt, van quarantaine tot NCR.",
+      terms: [
+        {
+          term: "Quarantaine",
+          def: "Verdachte of afwijkende delen apart zetten en markeren, zodat niemand ze verder stuurt.",
+        },
+        {
+          term: "Inperking",
+          def: "Containment: snel alle verdachte delen veiligstellen en sorteren om de klant te beschermen.",
+        },
+        {
+          term: "Afwijkingsrapport",
+          def: "Nonconformance report (NCR): vastlegging van wat er afwijkt, hoeveel, en welke beslissing.",
+        },
+        {
+          term: "Nabewerken",
+          def: "Rework: een afwijkend deel bewerken tot het weer aan de tekening voldoet.",
+        },
+        {
+          term: "MRB",
+          def: "Material review board: kwaliteit, productie en engineering die samen over afwijkend product beslissen.",
+        },
+      ],
+    },
+    {
+      id: "eng.quality.fmea",
+      gist: "Een FMEA vindt risico's vóór de start met scores voor ernst, kans en detectie; alleen een ontwerpwijziging verlaagt de ernst.",
+      title: "FMEA: risico’s vóór de start",
+      pre: [
+        {
+          q: "In een risicoanalyse krijgt elke fout drie scores van 1 tot 10. Faalwijze 1 scoort ernst (severity) 10, kans op optreden (occurrence) 4, detectie (detection) 3 (een hoge detectiescore betekent dat de fout makkelijk doorglipt); vermenigvuldigd is de RPN (risk priority number, risicoprioriteitsgetal) 120. Faalwijze 2 scoort 4, 6, 6: RPN 144. Welke pak je eerst aan?",
+          options: [
+            "Faalwijze 1, want ernst 10 gaat voor",
+            "Faalwijze 2, want die heeft de hoogste RPN",
+            "Allebei even hard",
+            "Geen van beide, ze zitten allebei onder de 200",
+          ],
+          answer: "Faalwijze 1, want ernst 10 gaat voor",
+          why: "Een ernst van 9 of 10 betekent een veiligheids- of wettelijk risico; daar komt actie op, wat de RPN ook is.",
+        },
+      ],
+      parts: [
+        {
+          id: "scope",
+          title: "Wat is een FMEA?",
+          teach: [
+            "Een FMEA (failure mode and effects analysis) is een gestructureerde teamsessie om risico’s vóór de start op papier te vinden, in plaats van bij de klant. Een PFMEA (proces-FMEA) kijkt naar elke processtap; een DFMEA (design-FMEA) naar elke ontwerpfunctie.\n\nPer regel vraagt het team: hoe kan het misgaan (de faalwijze), wat gebeurt er dan (het effect), waarom zou het gebeuren (de oorzaak), en wat doen we al om het te voorkomen of te ontdekken (de beheersmaatregelen, controls)?",
+          ],
+          why: [
+            "Op papier kost een fout niets, bij de klant veel. Door per stap te vragen wat er mis kan gaan, wat het effect is en wat al gebeurt, vind je risico’s terwijl veranderen nog goedkoop is.",
+          ],
+          simpler: [
+            "Denk aan het draaiboek van de bruiloft. Vooraf bedenk je wat kan misgaan, wat dan gebeurt en wat je er alvast aan doet. Op de dag zelf is regenen op de tafels veel lastiger op te lossen.",
+          ],
+          ask: ["r4"],
+        },
+        {
+          id: "scores",
+          title: "Ernst, kans en detectie",
+          teach: [
+            "Elke regel krijgt drie scores van 1 tot 10. Ernst (severity): hoe erg het effect is; 9 of 10 is veiligheid of wetgeving. Kans op optreden (occurrence): hoe waarschijnlijk de oorzaak is. Detectie (detection): hoe groot de kans is dat we het vinden voordat het de deur uitgaat.\n\nLet op: detectie is omgekeerd. 1 betekent vrijwel zeker gevonden, 10 geen kans. Het klassieke risicogetal is de RPN = S × O × D, van 1 tot 1.000.",
+          ],
+          why: [
+            "Een risico heeft drie kanten: hoe erg, hoe vaak en hoe laat je het merkt. Door ze apart te scoren, zie je waar de zwakte zit, en de omgekeerde detectieschaal bewaakt dat een hoog getal altijd slecht betekent.",
+          ],
+          simpler: [
+            "Denk aan het lek in het dak. Hoe erg is het water in huis, hoe vaak regent het zo hard, en hoe snel merk je de druppels op zolder? Elke vraag krijgt eigen score, en samen zeggen ze hoe gevaarlijk het lek is.",
+          ],
+          ask: ["r0", "r1"],
+        },
+        {
+          id: "rpn",
+          title: "RPN en Action Priority",
+          teach: [
+            "De RPN heeft nadelen: heel verschillende risico’s krijgen hetzelfde getal, en teams leren net onder de drempel voor actie te scoren.\n\nHet AIAG-VDA FMEA-handboek (2019, de gezamenlijke Amerikaanse en Duitse automotive-standaard) heeft hem vervangen door Action Priority (AP): hoog, midden of laag, uit een tabel die eerst naar ernst kijkt, dan kans op optreden, dan detectie. Veel fabrieken laten nog allebei zien.",
+          ],
+          why: [
+            "Een product van drie scores verbergt welke score hoog is. Action Priority kijkt daarom eerst naar de ernst, zodat een ernstig risico niet verdwijnt achter een laag getal.",
+          ],
+          simpler: [
+            "Denk aan de kleuren van het reisadvies: groen, oranje of rood. De kleur zegt meteen hoe ernstig het is, in plaats van dat je de reden uit rekenwerk moet halen.",
+          ],
+          ask: ["r5"],
+        },
+        {
+          id: "levers",
+          title: "Welke maatregel verlaagt welke score?",
+          teach: [
+            "Elke score heeft zijn eigen hefboom. Alleen een ontwerpwijziging verlaagt de ernst, want ernst gaat over het effect. Preventie verlaagt de kans op optreden: beter gereedschap, of een poka-yoke, een voorziening die de fout onmogelijk maakt. Betere controles verlagen de detectiescore.\n\nEen typische fout: het team beantwoordt een risico met ernst 9 met “operators trainen”. Training is een van de zwakste maatregelen; vraag wat er verandert aan de machine of het product.",
+          ],
+          why: [
+            "Elke score hangt aan iets anders: het effect, de oorzaak of het vinden. Daarom helpt alleen een maatregel op de juiste plek, en training grijpt aan op niets in het product of de machine.",
+          ],
+          simpler: [
+            "Denk aan de trap met de losse tegel. Zachte vloer eronder maakt vallen minder erg, de tegel vervangen voorkomt het vallen, en bordjes laten je de tegel sneller opmerken. Ze pakken verschillende kanten van het probleem aan.",
+          ],
+          ask: ["r2", "c0"],
+        },
+        {
+          id: "timing",
+          title: "Timing en teamsamenstelling",
+          teach: [
+            "Timing is alles. Een FMEA vóór de design freeze (de datum waarna het ontwerp niet meer mag veranderen) kan product en proces nog veranderen. Eentje die na de start van productie wordt geschreven, alleen om het goedkeuringsdossier voor de klant te vullen (het dossier waarmee een leverancier bewijst dat het proces goede delen kan maken), is papierwerk.\n\nBij een goede FMEA zitten ontwerp, procesengineering, kwaliteit, onderhoud en een operator aan tafel, en hij wordt na elke klacht bijgewerkt.",
+          ],
+          why: [
+            "Zolang het ontwerp nog kan veranderen, kost een bevinding weinig. Daarna wordt de FMEA papierwerk, en een team zonder de mensen van de werkvloer mist de risico’s die zij zien.",
+          ],
+          simpler: [
+            "Denk aan het verhuisplan. Voordat de verhuiswagen komt, kun je de route nog aanpassen. Daarna sta je met de bank in het trapgat en helpt geen plan meer.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "hub",
+          title: "Voorbeeld: het wielnaafhuis",
+          example: {
+            kind: "worked",
+            text: "Stap: een lager in een wielnaafhuis persen (het deel waarin het wiel draait). Faalwijze: lager niet volledig op zijn plek. Effect: lager loopt uit, geluid, mogelijk schade aan het wiel: S = 8.\n\nOorzaak: te lage perskracht door versleten gereedschap: O = 5. Huidige controle: de operator kijkt ernaar: D = 7. De RPN is dan 280.\n\nActie: kracht-wegbewaking op de pers (die meet de kracht tegen de verplaatsing) die elk deel afkeurt waarvan de curve buiten de toegestane band komt: D = 2. De nieuwe RPN is 80. De ernst blijft 8, want alleen een ontwerpwijziging maakt het effect minder erg.",
+          },
+          ask: ["r6"],
+        },
+      ],
+      said: "Wat engineers zeggen: “Ernst negen en we vertrouwen op een visuele check? Dat is op z’n best een detectie van zeven. Daar moet vóór de start van productie een poka-yoke op.”",
+      recall: [
+        {
+          q: "Een faalwijze scoort ernst 7, kans op optreden 4, detectie 5. Wat is de RPN?",
+          number: 140,
+          tolerance: 0.5,
+          unit: "",
+          why: "RPN = S × O × D = 7 × 4 × 5 = 140.",
+        },
+        {
+          q: "Wat betekent een detectiescore van 1?",
+          options: [
+            "De fout wordt vrijwel zeker niet ontdekt",
+            "De fout wordt vrijwel zeker ontdekt",
+            "De fout komt zelden voor",
+            "De fout is onschadelijk",
+          ],
+          answer: "De fout wordt vrijwel zeker ontdekt",
+          why: "De detectieschaal is omgekeerd: laag is goed.",
+        },
+        {
+          q: "Welke actie kan de ernstscore verlagen?",
+          options: [
+            "Een cameracontrole toevoegen om het effect te zien",
+            "De operators trainen op het effect van de fout",
+            "Vaker onderhoud doen aan de machine",
+            "Het ontwerp veranderen zodat het effect minder erg is",
+          ],
+          answer: "Het ontwerp veranderen zodat het effect minder erg is",
+          why: "Ernst gaat over het effect; alleen het ontwerp veranderen verandert het effect.",
+        },
+        {
+          q: "Wanneer levert een FMEA het meeste op?",
+          options: [
+            "Voordat ontwerp en proces vastliggen",
+            "Direct na de eerste klantklacht",
+            "Als het goedkeuringsdossier wordt samengesteld",
+            "Bij de start van de productie",
+          ],
+          answer: "Voordat ontwerp en proces vastliggen",
+          why: "Dan kunnen de bevindingen het product en het proces nog goedkoop veranderen.",
+        },
+        {
+          q: "Een team bedenkt per processtap hoe het misgaat, wat het effect is en wat al gebeurt om het te voorkomen. Welke sessie is dit?",
+          options: [
+            "Een gauge R&R-studie van de processtap",
+            "Een capability-studie van de processtap",
+            "Een proces-FMEA",
+            "Een regelkaart-training",
+          ],
+          answer: "Een proces-FMEA",
+          why: "Per processtap risico’s vinden vóór de start is een proces-FMEA.",
+        },
+        {
+          q: "Welke uitspraken over RPN en Action Priority (AP) kloppen? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Heel verschillende risico’s kunnen dezelfde RPN krijgen",
+            "AP is dezelfde berekening als de RPN onder een andere naam",
+            "AP geeft de uitkomst hoog, midden of laag",
+            "AP kijkt eerst naar de ernst",
+            "Een RPN onder de drempel maakt een ernstig risico veilig",
+          ],
+          answers: [
+            "Heel verschillende risico’s kunnen dezelfde RPN krijgen",
+            "AP geeft de uitkomst hoog, midden of laag",
+            "AP kijkt eerst naar de ernst",
+          ],
+          why: "De RPN geeft verschillende risico’s hetzelfde getal. AP geeft hoog, midden of laag uit een tabel die eerst naar de ernst kijkt. AP is niet dezelfde berekening en een lage RPN maakt een ernstig risico niet veilig.",
+        },
+        {
+          q: "Een faalwijze scoort ernst 9, kans 3 en detectie 8 en wordt nu afgedekt met een visuele controle. Wat is de beste volgende stap?",
+          kind: "best",
+          options: [
+            "De faalwijze laten staan, de kans is laag",
+            "De operators extra trainen",
+            "De ernstscore verlagen op papier",
+            "Detectie automatiseren of een poka-yoke",
+          ],
+          answer: "Detectie automatiseren of een poka-yoke",
+          close: "De operators extra trainen",
+          why: "Bij hoge ernst telt de beheersmaatregel. Een poka-yoke of automatische detectie werkt niet op aandacht; training is een van de zwakste maatregelen.",
+        },
+      ],
+      practice: [
+        {
+          q: "Koppel elke maatregel aan de score die hij verlaagt.",
+          kind: "match",
+          pairs: [
+            ["Het ontwerp aanpassen", "De ernst"],
+            ["Een poka-yoke die de fout voorkomt", "De kans op optreden"],
+            ["Een betere controle", "De detectiescore"],
+          ],
+          why: "Het ontwerp verandert het effect, preventie verlaagt de kans en een betere controle verlaagt de detectiescore.",
+        },
+      ],
+      situation: {
+        scene: "Je helpt een klant een nieuwe assemblagelijn op te starten, over zes weken. De PFMEA is door één kwaliteitsengineer gekopieerd van een oudere lijn. Elke RPN zit onder de 100.",
+        ask: "Wat vraag je?",
+        model: "Wie zaten er in de sessie, en wat is er anders aan deze lijn dan aan de oude: nieuwe machines, nieuwe productkenmerken, nieuwe leveranciers? Welke regels hebben een ernst van 9 of 10, en wat is daar de detectiemaatregel: als dat een visuele check is, wil ik dat vóór de start opgepakt zien. Kunnen we ontwerp, onderhoud en een operator twee halve dagen bij elkaar krijgen?",
+        rubric: [
+          "Vraagt wie hem gemaakt heeft en wat er nieuw is ten opzichte van de gekopieerde lijn",
+          "Gaat direct naar de punten met hoge ernst en hun beheersmaatregelen",
+          "Stelt een echte multidisciplinaire sessie vóór de start voor",
+        ],
+      },
+      sayIt: "Leg een projectsponsor in 60 seconden uit wat een FMEA is en waarom hij na de start te laat is.",
+      terms: [
+        {
+          term: "Faalwijze",
+          def: "De manier waarop iets mis kan gaan in een stap of functie.",
+        },
+        {
+          term: "Ernst",
+          def: "Severity: score 1–10 voor hoe erg het effect is; 9–10 is veiligheid of wetgeving.",
+        },
+        {
+          term: "Kans op optreden",
+          def: "Occurrence: score 1–10 voor hoe waarschijnlijk de oorzaak is.",
+        },
+        {
+          term: "Detectie",
+          def: "Detection: score 1–10 voor de kans dat de fout ontsnapt; 1 = vrijwel zeker gevonden.",
+        },
+        {
+          term: "RPN",
+          def: "Risk priority number (risicoprioriteitsgetal): ernst × kans op optreden × detectie.",
+        },
+        {
+          term: "Action Priority (AP)",
+          def: "AIAG-VDA-beoordeling (hoog, midden, laag) die eerst naar de ernst kijkt.",
+        },
+      ],
+    },
+    {
+      id: "eng.quality.controlplan",
+      gist: "Het control plan legt per stap vast wat je controleert en wat bij afwijking gebeurt; een gauge R&R toetst het meetmiddel zelf.",
+      title: "Control plan, meten en PPAP",
+      pre: [
+        {
+          q: "Een gauge R&R-studie (een test van hoeveel een meetmiddel zelf spreidt) laat zien dat het meetsysteem 45% van de tolerantie gebruikt. Wat betekent dat?",
+          options: [
+            "Het meetmiddel is prima geschikt voor dit kenmerk",
+            "45% van de gemeten delen wordt afgekeurd",
+            "Bijna de helft van de tolerantie is meetruis",
+            "Het proces is voor 45% capabel volgens de studie",
+          ],
+          answer: "Bijna de helft van de tolerantie is meetruis",
+          why: "Dicht bij de grenzen kun je goed/fout-beslissingen niet vertrouwen; boven de 30% is het meetmiddel niet acceptabel.",
+        },
+      ],
+      parts: [
+        {
+          id: "plan",
+          title: "Het control plan",
+          teach: [
+            "Het control plan (beheersplan) is een tabel die per processtap zegt welke kenmerken je controleert: de spec, het meetmiddel (gauge), steekproefgrootte en frequentie, wie meet, hoe het wordt vastgelegd en het reactieplan. Het is de brug van de FMEA naar de werkvloer.\n\nVoorbeeldregel: “Boring Ø30 +0,021/0, luchtmeter (meet de boring met luchtdruk), 1 op de 20 stuks, operator, SPC-kaart; bij afwijking: stoppen, terug tot de laatste goede meting in quarantaine, teamleider bellen.”",
+          ],
+          why: [
+            "Een risico dat de FMEA vindt, helpt pas als iemand op de werkvloer er iets mee doet. Het control plan zet per stap vast wat je controleert, hoe en wat er bij een afwijking gebeurt.",
+          ],
+          simpler: [
+            "Denk aan het keuringsrapport van de APK. Per onderdeel staat wat wordt bekeken, hoe, hoe vaak en wat er gebeurt bij afkeur. Zo hoeft de monteur niet te raden wat er wordt verwacht.",
+          ],
+          ask: ["r2"],
+        },
+        {
+          id: "msa",
+          title: "Meten is ook een proces",
+          teach: [
+            "Meten is zelf ook een proces, met eigen spreiding. MSA (measurement system analysis, meetsysteemanalyse) controleert hoeveel.\n\nDe bekendste studie is de gauge R&R: bijvoorbeeld 10 delen, 3 operators, elk deel 3 keer gemeten, 90 metingen in totaal. Herhaalbaarheid (repeatability) is de spreiding als dezelfde persoon hetzelfde deel meet met hetzelfde meetmiddel. Reproduceerbaarheid (reproducibility) is het verschil tussen mensen. R&R staat voor die twee samen.",
+          ],
+          why: [
+            "Elke meting bevat de spreiding van het meetmiddel en de mensen. Door dezelfde delen vaker en door verschillende mensen te laten meten, scheid je die meetruis van de echte spreiding.",
+          ],
+          simpler: [
+            "Denk aan de juryleden bij de kunstschaatswedstrijd. Dezelfde sprong krijgt van verschillende juryleden andere scores, en zelfs hetzelfde jurylid scoort de herhaling anders. Het cijfer zegt dan deels iets over het beoordelen en niet alleen over de schaatser.",
+          ],
+          ask: ["r4", "c0"],
+        },
+        {
+          id: "pct",
+          title: "Hoeveel meetruis is acceptabel?",
+          teach: [
+            "De uitkomst geef je als % van de tolerantie: de meetspreiding (6σ van het meetmiddel) gedeeld door de tolerantiebreedte. Onder de 10%: goed. 10 tot 30%: acceptabel, afhankelijk van toepassing en kosten. Boven de 30%: niet acceptabel.\n\nBij 30% kan een deel dicht bij de grens de ene keer goed en de volgende keer fout gemeten worden. Dan zijn ploegen het oneens, en krijgen mensen de schuld van het meetmiddel.",
+          ],
+          why: [
+            "Als de meetspreiding een groot deel van de tolerantie opeet, valt een deel dicht bij de grens de ene keer goed en de volgende keer fout. Daarom beoordeel je het meetmiddel naar hoeveel van de tolerantie het gebruikt.",
+          ],
+          simpler: [
+            "Denk aan de koortsthermometer die zelf flink schommelt. Dan zegt de uitslag meer over de thermometer dan over de patiënt, vooral dicht bij de grens van koorts. Hoe groter de schommeling, hoe minder je de uitslag kunt vertrouwen.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "rule",
+          title: "Resolutie: de vuistregel van tien",
+          teach: [
+            "Vuistregel van tien: de resolutie van het meetmiddel, de kleinste stap die het kan tonen, is hoogstens een tiende van de tolerantie. Een schuifmaat die op 0,01 mm afleest, is nutteloos bij een tolerantie van 0,02 mm; dan heb je een micrometer (schroefmaat) nodig die op 0,001 mm afleest.\n\nScherpe vraag vóór elke Cpk-discussie: “Heeft dit meetmiddel een R&R gehad, met de mensen die er echt mee meten?”",
+          ],
+          why: [
+            "Meetmiddelen meten niet fijner dan hun kleinste afleesstap. Is die stap al groot ten opzichte van de tolerantie, dan kun je goede en foute delen niet meer onderscheiden.",
+          ],
+          simpler: [
+            "Denk aan de stopwatch om sprinters te timen. Stopwatches die alleen hele minuten tonen, helpen niets bij sprints. Het apparaat moet fijnere stappen kunnen tonen dan het verschil dat je zoekt.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "ppap",
+          title: "PPAP",
+          teach: [
+            "PPAP (Production Part Approval Process) is het automotive-pakket dat een leverancier indient voordat hij seriedelen mag leveren: tekening en maatrapport, FMEA, control plan, MSA, capability-studies, monsterdelen en een getekende Part Submission Warrant (PSW), het samenvattingsblad.\n\nLevel 3, alles ingediend, is standaard. Onder al dat papier beantwoordt het één vraag: kan dit proces goede delen maken, op tempo?",
+          ],
+          why: [
+            "Een klant wil vóór de serie zien dat een proces goede delen kan maken op tempo. Het pakket bundelt daarom het bewijs: tekening, risico’s, beheersplan, meetsysteem en capability.",
+          ],
+          simpler: [
+            "Denk aan de generale repetitie voor de première. Je laat vooraf zien dat alles kan, op tempo, met de echte spelers. Wie de repetitie overslaat, laat het publiek de fouten ontdekken.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "shaft",
+          title: "Voorbeeld: de as van 20 mm",
+          example: {
+            kind: "faded",
+            text: "Regel in het control plan voor een as met buitendiameter 20 ±0,02 mm (tolerantie 0,04 mm). Het voorstel is een digitale schuifmaat met 0,01 mm resolutie. Vuistregel van tien: je hebt 0,004 mm of beter nodig, dus de schuifmaat valt af.\n\nHet alternatief is een micrometer (0,001 mm). Een gauge R&R van 10 delen × 3 operators × 3 herhalingen geeft 90 metingen en een meetspreiding (6σ) van 0,006 mm.",
+            ask: "Valt de micrometer in een acceptabele band van %GRR, en wat zet je in het control plan?",
+            reveal: "De meetspreiding is 0,006 mm op een tolerantie van 0,04 mm: zo’n 15% van de tolerantie. Dat valt in de band van 10 tot 30%: acceptabel, afhankelijk van toepassing en kosten.\n\nIn het control plan: kenmerk Ø20 ±0,02, micrometer 0,001 mm, 5 delen per uur, operator, SPC-kaart, en een reactieplan bij een signaal. Vraag ook of de R&R is gedaan door de mensen die er echt mee meten.",
+          },
+          ask: ["r5"],
+        },
+      ],
+      said: "Wat engineers zeggen: “Voordat we over de Cpk gaan discussiëren: heeft iemand een R&R op dat meetmiddel gedaan? Als die 40% van de tolerantie opeet, meten we ruis.”",
+      recall: [
+        {
+          q: "De tolerantie is 0,05 mm. Wat is volgens de vuistregel van tien de grofste resolutie die je meetmiddel mag hebben, in mm?",
+          number: 0.005,
+          tolerance: 0.0001,
+          unit: "mm",
+          why: "Een tiende van de tolerantie: 0,05 / 10 = 0,005 mm.",
+        },
+        {
+          q: "Een gauge R&R toont dat het meetmiddel 20% van de tolerantie gebruikt, en een beter meetmiddel kost veel geld. Wat is de beste conclusie?",
+          kind: "best",
+          options: [
+            "Onbruikbaar voor goed/fout-beslissingen",
+            "Goed, want het is onder de 30%",
+            "Niet acceptabel, want het is boven de 10%",
+            "Acceptabel, afhankelijk van kosten",
+          ],
+          answer: "Acceptabel, afhankelijk van kosten",
+          close: "Goed, want het is onder de 30%",
+          why: "Tussen 10 en 30% is een meetmiddel acceptabel, afhankelijk van toepassing en kosten. Onder de 10% is het goed, boven de 30% niet acceptabel.",
+        },
+        {
+          q: "Je schrijft een regel voor een boring in een control plan. Welke gegevens horen daar in thuis?",
+          options: [
+            "De kostprijs en verkoopprijs van de boring",
+            "Het meetmiddel, de steekproef en het reactieplan",
+            "De ploegvoorkeuren en pauzetijden van de operators",
+            "De omzet en betaalafspraken van de leverancier",
+          ],
+          answer: "Het meetmiddel, de steekproef en het reactieplan",
+          why: "Een control plan zegt wat je controleert, met welk meetmiddel, hoe vaak, door wie, en wat je doet als het misgaat.",
+        },
+        {
+          q: "Een leverancier dient een PPAP in met tekening, FMEA, control plan en capability-studies. Wat moet dat pakket vooral aantonen?",
+          options: [
+            "Dat de leverancier een geldig ISO-certificaat heeft",
+            "Dat de tekening klopt",
+            "Dat het proces goede delen kan maken op tempo",
+            "Dat de prijs van het pakket is afgesproken",
+          ],
+          answer: "Dat het proces goede delen kan maken op tempo",
+          why: "Alle onderdelen samen laten geschiktheid, beheersing en meten zien vóór de serielevering.",
+        },
+        {
+          q: "Een gauge R&R laat tien delen door drie operators meten, elk deel drie keer. Wat kun je daarmee beoordelen? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Of het proces capabel is",
+            "Hoe goed één persoon met hetzelfde meetmiddel hetzelfde deel herhaalt",
+            "Hoe snel de operators meten",
+            "Het verschil in uitkomst tussen de operators",
+          ],
+          answers: [
+            "Hoe goed één persoon met hetzelfde meetmiddel hetzelfde deel herhaalt",
+            "Het verschil in uitkomst tussen de operators",
+          ],
+          why: "De studie scheidt herhaalbaarheid (dezelfde persoon, hetzelfde meetmiddel) van reproduceerbaarheid (verschil tussen mensen). Capability en meettempo meet ze niet.",
+        },
+        {
+          q: "Een kenmerk heeft een tolerantie van 0,10 mm. Het voorgestelde meetmiddel leest af op 0,05 mm. Wat is de beste reactie?",
+          kind: "best",
+          options: [
+            "Een fijner meetmiddel kiezen: resolutie te grof",
+            "De metingen herhalen en middelen",
+            "De tolerantie ruimer maken",
+            "Het meetmiddel accepteren, het leest immers fijn af",
+          ],
+          answer: "Een fijner meetmiddel kiezen: resolutie te grof",
+          close: "De metingen herhalen en middelen",
+          why: "Een tiende van 0,10 mm is 0,01 mm. Een meetmiddel van 0,05 mm is veel te grof; middelen maakt de afleesstap niet fijner.",
+        },
+      ],
+      practice: [
+        {
+          q: "Koppel elk begrip aan de uitleg.",
+          kind: "match",
+          pairs: [
+            ["Herhaalbaarheid", "Spreiding als één persoon hetzelfde deel meet met hetzelfde meetmiddel"],
+            ["Reproduceerbaarheid", "Verschil in uitkomst tussen mensen"],
+            ["PSW", "Het getekende samenvattingsblad van een PPAP"],
+            ["Control plan", "Tabel met wat je controleert en wat bij afwijking gebeurt"],
+          ],
+          why: "Herhaalbaarheid en reproduceerbaarheid zijn de twee delen van R&R, de PSW vat de PPAP samen en het control plan zegt wat je controleert.",
+        },
+      ],
+      situation: {
+        scene: "Je bent bij een fabriek waar de dagdienst delen afkeurt die de nachtdienst goedkeurt. Ze gebruiken allebei dezelfde boringmeter. De productiemanager wijt het aan “de mentaliteit in de nacht”.",
+        ask: "Wat vraag je voordat dit een discussie over mensen wordt?",
+        model: "Is deze meter door een gauge R&R gegaan, met mensen uit beide ploegen? Meten ze op dezelfde plek en diepte, met dezelfde instelring (de referentiering waarop je de meter op nul zet)? Als de reproduceerbaarheid het probleem is, ligt het aan de methode of het meetmiddel, niet aan de mentaliteit, en lossen we het op met een duidelijke meetinstructie.",
+        rubric: [
+          "Vraagt om een gauge R&R met operators uit beide ploegen",
+          "Vraagt naar de meetmethode (waar, hoe, instelring)",
+          "Haalt de discussie weg van schuld en naar het meetsysteem",
+        ],
+      },
+      sayIt: "Leg een productiemanager in 60 seconden uit waarom je eerst het meetmiddel controleert voordat je een capability-getal vertrouwt.",
+      terms: [
+        {
+          term: "Control plan",
+          def: "Tabel met per stap wat je controleert, hoe, hoe vaak, door wie, en het reactieplan.",
+        },
+        {
+          term: "Gauge R&R",
+          def: "Studie naar meetspreiding: herhaalbaarheid en reproduceerbaarheid, als % van de tolerantie.",
+        },
+        {
+          term: "Herhaalbaarheid",
+          def: "Spreiding als één persoon hetzelfde deel een paar keer meet met hetzelfde meetmiddel.",
+        },
+        {
+          term: "Reproduceerbaarheid",
+          def: "Verschil in uitkomst tussen verschillende mensen die dezelfde delen meten.",
+        },
+        {
+          term: "PPAP",
+          def: "Production Part Approval Process: het bewijs van de leverancier vóór serielevering.",
+        },
+        {
+          term: "PSW",
+          def: "Part Submission Warrant: het getekende samenvattingsblad van een PPAP.",
+        },
+      ],
+    },
+    {
+      id: "eng.quality.eightd",
+      gist: "Een sterk 8D vindt twee oorzaken, waarom de fout ontstond en waarom hij ontsnapte, en bewijst ze door de fout aan en uit te zetten.",
+      title: "8D: de echte oorzaak en het weglekpunt",
+      pre: [
+        {
+          q: "Na een klantklacht schrijft het team als oorzaak: “menselijke fout, operator lette niet op”. Maatregel: “operator opnieuw geïnstrueerd”. Wat is het probleem?",
+          options: [
+            "Niets: de oorzaak en de maatregel staan erin",
+            "Het rapport is te kort voor de klant",
+            "Het stopt bij een persoon, niet bij het proces",
+            "De maatregel had een waarschuwing moeten zijn",
+          ],
+          answer: "Het stopt bij een persoon, niet bij het proces",
+          why: "Waarom kon een mens die fout maken, en waarom zag niets in het proces hem? Instructie alleen voorkomt herhaling zelden.",
+        },
+      ],
+      parts: [
+        {
+          id: "steps",
+          title: "De stappen van 8D",
+          teach: [
+            "8D (eight disciplines, acht stappen) is de standaardmethode om een klantklacht structureel op te lossen. Ford ontwikkelde de methode in de jaren tachtig; het handboek Team Oriented Problem Solving (1987) wordt vaak als bron genoemd; later kwam er een stap D0 bij, voorbereiden en noodmaatregelen.\n\nDe stappen: D1 team, D2 probleem beschrijven, D3 inperking, D4 oorzaak, D5 maatregel kiezen, D6 invoeren en controleren, D7 herhaling voorkomen, ook op andere producten, en D8 het team bedanken en afsluiten.",
+          ],
+          why: [
+            "Een vaste reeks stappen voorkomt dat een team meteen naar een oplossing springt. Eerst het probleem en de klant beschermen, dan de oorzaak, dan de maatregel en tot slot herhaling voorkomen.",
+          ],
+          simpler: [
+            "Denk aan de brand in de keuken. Je blust de vlammen en zet mensen in veiligheid, zoekt uit hoe het begon, haalt die oorzaak weg en kijkt of andere keukens in het gebouw dezelfde fout hebben. Die stappen horen in vaste volgorde.",
+          ],
+          ask: ["r0"],
+        },
+        {
+          id: "isnot",
+          title: "Probleembeschrijving en visgraat",
+          teach: [
+            "D2 wordt onderschat. Een goede probleembeschrijving zegt wat, waar, wanneer en hoeveel, én wat het niet is: “boring te groot, alleen op machine 4, alleen in de nachtdienst, niet op machine 5 met hetzelfde programma”. Dat “is / is niet” sluit al de helft van de oorzaken uit.\n\nVoor D4 gebruik je het Ishikawa-diagram (Ishikawa diagram), ook visgraat (fishbone) genoemd: de mogelijke oorzaken in groepen, de 6 M’s: mens, machine, methode, materiaal, meting en milieu (de omgeving).",
+          ],
+          why: [
+            "Wat een probleem niet is, sluit oorzaken uit: wat anders is bij de foute machine dan bij de goede, wijst naar de oorzaak. Het visgraatdiagram zorgt dat je geen groep oorzaken vergeet.",
+          ],
+          simpler: [
+            "Denk aan het uitzoeken waarom de lamp uitvalt. Alleen in de gang, niet in de keuken met dezelfde zekering. Wat niet kapot is, sluit oorzaken uit en laat zien waar je moet zoeken.",
+          ],
+          ask: ["r1"],
+        },
+        {
+          id: "whys",
+          title: "5 keer waarom en het weglekpunt",
+          teach: [
+            "Daarna graaf je door met 5 keer waarom (5 whys), een methode die Toyota groot maakte: blijf vragen waarom, tot je bij iets komt wat je in het proces kunt veranderen. Vijf is een richtgetal, geen regel.\n\nEen sterk 8D heeft twee oorzaken: waarom is de fout ontstaan, en waarom is hij ontsnapt? Het weglekpunt (escape point) is de eerste plek in het proces waar de fout gevonden had moeten worden en niet werd gevonden.",
+          ],
+          why: [
+            "Een fout heeft twee oorzaken: waarom ontstond ze en waarom werd ze niet gevonden. Blijven vragen waarom brengt je bij iets in het proces dat je kunt veranderen, in plaats van bij een persoon.",
+          ],
+          simpler: [
+            "Denk aan het kind dat telkens waarom vraagt. Elk antwoord roept nieuwe vragen op, tot je bij het echte antwoord komt dat je kunt aanpakken. Bij het weglekpunt vraag je waarom niemand het zag.",
+          ],
+          ask: ["r2"],
+        },
+        {
+          id: "proof",
+          title: "Een oorzaak bewijzen",
+          teach: [
+            "Een oorzaak is pas bewezen als je het probleem aan en uit kunt zetten: oorzaak terug, fout terug; oorzaak weg, fout weg. Zonder die test is het een vermoeden.\n\nDe corrigerende maatregel (corrective action) neemt de oorzaak blijvend weg. Dat is iets anders dan de inperking, die alleen de klant beschermt. Klantrichtlijnen verschillen, maar vaak moet de inperking binnen 24 uur staan en het volledige 8D binnen enkele weken.",
+          ],
+          why: [
+            "Een vermoeden kan op toeval berusten. Als je het probleem aan en uit kunt zetten door de oorzaak terug te brengen en weg te halen, weet je dat de oorzaak echt bij de fout hoort.",
+          ],
+          simpler: [
+            "Denk aan de wasmachine die lekt zodra het katoenprogramma draait. Zet je dat programma aan, dan lekt het. Zet je het uit, dan blijft het droog. Dan weet je dat het programma de oorzaak is, en niet de kat in de keuken.",
+          ],
+          ask: ["r3"],
+        },
+        {
+          id: "critic",
+          title: "Sterke en zwakke maatregelen",
+          teach: [
+            "Waar experts kritisch op zijn: 8D-rapporten die op papier kloppen, met “menselijke fout” als oorzaak en “training” als maatregel. Dat is een rode vlag: waarom kon een mens die fout maken, en waarom zag niets hem?\n\nSterke maatregelen staan hoog op de ladder: eerst het ontwerp aanpassen of een poka-yoke (een voorziening die de fout onmogelijk maakt), dan automatische detectie, en pas daarna instructie en training.",
+          ],
+          why: [
+            "Training en een extra controle hangen af van aandacht, die op een drukke dag wegvalt. Een ontwerp of poka-yoke werkt ook zonder dat iemand eraan denkt, dus het staat bovenaan de ladder.",
+          ],
+          simpler: [
+            "Denk aan de gemiste afspraak met “menselijke fout” als reden. Herinneringen in de agenda die zelf piepen, werken beter dan beloven dat je er voortaan aan denkt. Zo werken ingebouwde voorzieningen beter dan instructie.",
+          ],
+          ask: ["r4", "c0"],
+        },
+        {
+          id: "brackets",
+          title: "Voorbeeld: de beugels",
+          example: {
+            kind: "faded",
+            text: "Een klant vindt 18 beugels voor remleidingen zonder schroefdraad in het tweede gat, in een levering van 6.000 stuks. D2: alleen beugels uit de nachtdienst van 12 maart, alleen het tweede gat. D3: 24.000 beugels in voorraad en onderweg gesorteerd met een draadkaliber; 41 gevonden.\n\nWaarom geen draad? De tap (het gereedschap dat schroefdraad snijdt) was gebroken. Waarom liep de machine door? De breukdetectie stond uit. Waarom stond die uit? Hij gaf loos alarm na een programmawijziging, en is toen uitgezet.",
+            ask: "Wat zijn de oorzaak van ontstaan, het weglekpunt en de corrigerende maatregelen?",
+            reveal: "Ontstaan: de tap brak (verder graven: was hij over zijn standtijd heen?). De systeemoorzaak is dat de breukdetectie uit kon zonder dat iemand het wist.\n\nWeglekpunt: de machine zelf, want de detectie die het had moeten zien stond uit. De eindcontrole was maar een steekproef van 5 per 500.\n\nMaatregelen: detectie opnieuw ingesteld voor het nieuwe programma, uitzetten alleen met een code van de teamleider, en een gebroken tap aan en uit getest. D7: alle machines met breukdetectie nagelopen.",
+          },
+          ask: ["r5"],
+        },
+      ],
+      said: "Wat engineers zeggen: “Training is geen maatregel. Waarom kon die breukdetectie uit zonder dat iemand het merkte? Dat is je weglekpunt, en dat moet dicht.”",
+      recall: [
+        {
+          q: "In welke stap van een 8D bescherm je de klant met een tijdelijke maatregel, nog voordat de oorzaak bekend is?",
+          options: ["D3, inperking", "D4, oorzaak zoeken", "D5, maatregel kiezen", "D7, herhaling voorkomen"],
+          answer: "D3, inperking",
+          why: "D3 is de inperking: de klant beschermen terwijl je de oorzaak nog zoekt.",
+        },
+        {
+          q: "Welke gegevens horen in een goede probleembeschrijving (D2)? Kies alle juiste antwoorden.",
+          kind: "all",
+          options: [
+            "Waar en wanneer het probleem optreedt",
+            "Wie er de schuld aan heeft",
+            "Wat het probleem niet is, bij gelijke omstandigheden",
+            "Welke maatregel al is gekozen",
+            "Hoeveel delen het probleem treft",
+          ],
+          answers: [
+            "Waar en wanneer het probleem optreedt",
+            "Wat het probleem niet is, bij gelijke omstandigheden",
+            "Hoeveel delen het probleem treft",
+          ],
+          why: "Een goede beschrijving zegt wat, waar, wanneer en hoeveel, en wat het niet is. Schuld en maatregel horen er niet in.",
+        },
+        {
+          q: "Een boring ontstaat te groot en de klant vindt de fout pas, hoewel er een eindcontrole bestaat. Welke plek is het weglekpunt?",
+          options: [
+            "De processtap waar de boring ontstond",
+            "De eindcontrole, die de fout had moeten vinden",
+            "De plek bij de klant waar de fout werd gevonden",
+            "Het magazijn waar de boringen lagen",
+          ],
+          answer: "De eindcontrole, die de fout had moeten vinden",
+          why: "Het weglekpunt is de eerste plek waar de fout gevonden had moeten worden en niet werd gevonden.",
+        },
+        {
+          q: "Het team denkt dat een versleten tap de ontbrekende schroefdraad veroorzaakt. Wanneer is die oorzaak bewezen?",
+          options: [
+            "Als iedereen in het team het ermee eens is",
+            "Als de leverancier van de tap de oorzaak erkent",
+            "Als 5 keer waarom bij de operator eindigt",
+            "Als je de fout aan en uit kunt zetten met de tap",
+          ],
+          answer: "Als je de fout aan en uit kunt zetten met de tap",
+          why: "Oorzaak terug, fout terug; oorzaak weg, fout weg. Zonder die test is het een vermoeden.",
+        },
+        {
+          q: "Het team zoekt een corrigerende maatregel voor een fout die bij handmatige montage steeds opnieuw ontstaat. Welke maatregel is meestal het sterkst?",
+          options: [
+            "De operators opnieuw trainen op de werkinstructie",
+            "Een extra visuele controle bij de montage",
+            "Een poka-yoke die de fout onmogelijk maakt",
+            "Een waarschuwingsbord bij de machine",
+          ],
+          answer: "Een poka-yoke die de fout onmogelijk maakt",
+          why: "Een poka-yoke hangt niet af van aandacht. Training, borden en visuele controles wel.",
+        },
+        {
+          q: "Zet deze 8D-stappen in de goede volgorde, van het begin tot het eind.",
+          kind: "order",
+          items: [
+            "D2 het probleem beschrijven",
+            "D3 inperking",
+            "D4 de oorzaak vinden",
+            "D5 een maatregel kiezen",
+            "D6 invoeren en controleren",
+          ],
+          why: "Eerst beschrijven, dan de klant beschermen, de oorzaak vinden, een maatregel kiezen en die invoeren en controleren.",
+        },
+      ],
+      practice: [
+        {
+          q: "Koppel elk begrip aan de uitleg.",
+          kind: "match",
+          pairs: [
+            ["Weglekpunt", "De eerste plek waar de fout gevonden had moeten worden"],
+            ["5 keer waarom", "Blijven vragen waarom tot je bij een oorzaak in het proces komt"],
+            ["Poka-yoke", "Een voorziening die de fout onmogelijk maakt"],
+            ["Corrigerende maatregel", "Neemt de oorzaak blijvend weg"],
+          ],
+          why: "Het weglekpunt verklaart waarom de fout ontsnapte, 5 keer waarom zoekt de oorzaak, een poka-yoke voorkomt de fout en een corrigerende maatregel haalt de oorzaak weg.",
+        },
+      ],
+      situation: {
+        scene: "Je zit als junior consultant bij een leverancier van stalen beugels in de review van een 8D voor een grote automotive klant. In D4 staat: “oorzaak: operator vergat de meting”. D5: “operator opnieuw geïnstrueerd, extra controle bij de eindcontrole”. De klant heeft het rapport afgekeurd.",
+        ask: "Welke vragen stel je om het 8D sterker te maken?",
+        model: "Waarom kon de meting vergeten worden: is hij verplicht in de werkinstructie, en houdt het systeem bij of hij gedaan is? Waarom zag niets daarna het foute deel: dat is het weglekpunt. Kunnen we de oorzaak aan en uit zetten om hem te bewijzen? En welke maatregel maakt de fout onmogelijk of automatisch zichtbaar, in plaats van een extra controle die net zo goed vergeten kan worden?",
+        rubric: [
+          "Vraagt door voorbij de persoon naar het proces (waarom kon het)",
+          "Vraagt naar het weglekpunt en hoe de oorzaak bewezen is",
+          "Zoekt een sterkere maatregel dan instructie of extra controle",
+        ],
+      },
+      sayIt: "Leg een productiemanager in 60 seconden uit waarom een 8D twee oorzaken nodig heeft, en waarom training zelden de oplossing is.",
+      terms: [
+        {
+          term: "8D",
+          def: "Eight disciplines: methode in acht stappen (plus D0) om een klantklacht structureel op te lossen.",
+        },
+        {
+          term: "Ishikawa-diagram",
+          def: "Visgraat: mogelijke oorzaken in groepen, zoals mens, machine, methode, materiaal, meting en milieu.",
+        },
+        {
+          term: "5 keer waarom",
+          def: "5 whys: blijven vragen waarom, tot je bij een oorzaak komt die je in het proces kunt veranderen.",
+        },
+        {
+          term: "Weglekpunt",
+          def: "Escape point: de eerste plek waar de fout gevonden had moeten worden en niet werd gevonden.",
+        },
+        {
+          term: "Corrigerende maatregel",
+          def: "Corrective action: neemt de oorzaak blijvend weg; anders dan inperking, die alleen de klant beschermt.",
+        },
+        {
+          term: "Poka-yoke",
+          def: "Een voorziening of ontwerp dat een fout onmogelijk maakt, of hem meteen zichtbaar maakt.",
+        },
+      ],
+    },
+  ],
+};
