@@ -678,3 +678,7 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-18 | Lint pass eng.machining, switchgear, lines, moulding | sonnet | 40 | 13 min | 191k | 261 to 122 findings (rest false positives), review running |
 | 2026-12-18 | Review lint pass Projects | sonnet | 20 | 7 min | 132k | 1 partly-true distractor and 1 stem fixed, merged v736 |
 | 2026-12-18 | Review lint pass Engineering | sonnet | 16 | 6 min | 145k | 7 partly-true distractors fixed, merged v736 |
+| 2026-12-18 | Lint pass eng.ot, transformers, power, maintenance, gridbasics | sonnet | 26 | 5 min | 158k | 79 to 65 findings (rest false positives), review running |
+| 2026-12-18 | Lint pass eng.mechanics, safety, gridplanning, joining | sonnet | 20 | 6 min | 166k | about 30 questions, all definition/shortstem gone, review running |
+| 2026-12-18 | Review lint pass eng3 | sonnet | - | - | - | approve, 2 distractors fixed |
+| 2026-12-18 | Review lint pass eng2 | sonnet | - | - | - | 2 distractors and 1 nl stem fixed, merged v737 |
