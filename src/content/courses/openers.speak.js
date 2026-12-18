@@ -32,4 +32,18 @@ export default {
       en: 'At Expert you choose your melody on purpose, even when you are nervous. You fit it to the message and to the language. The answer is a choice, not a rule.',
     },
   },
+  'speak.voice/breath': {
+    2: {
+      nl: 'Op Werkkennis ga je van weten naar doen. Je kiest vooraf waar je ademt en oefent dat met een tekst. Daarna maak je van je warming-up een vaste gewoonte.',
+      en: 'At Working knowledge you move from knowing to doing. You choose beforehand where you breathe and practise it with a text. Then you turn your warm-up into a daily habit.',
+    },
+    3: {
+      nl: 'Op Gevorderd gaat het om je adem als het spannend wordt. Je leert een rustige uitademing en een herstart midden in een zin. Zo houd je je stem onder controle, ook als je hart klopt.',
+      en: 'At Advanced it is about your breath when things get tense. You learn a calm exhale and a restart in the middle of a sentence. That keeps your voice under control, even when your heart is pounding.',
+    },
+    4: {
+      nl: 'Op Expert gaat het om je stem over een hele dag. Je plant rust, water en stille momenten in en je herkent signalen dat je stem overbelast is. Je weet ook wanneer je naar de huisarts gaat.',
+      en: 'At Expert it is about your voice across a whole day. You plan rest, water and quiet moments, and you recognise signs that your voice is overloaded. You also know when to see your GP.',
+    },
+  },
 };

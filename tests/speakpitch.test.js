@@ -16,9 +16,9 @@ const meta = metaOf('speak.voice');
 const raw = async (lang) => (await import(`../src/content/courses/speak/voice.${lang}.js`)).default.lessons;
 
 test('the module index lists the pitch topic with four levels, after the pace topic', () => {
-  assert.deepEqual(meta.topics.map((t) => t.id), ['pace', 'pitch']);
+  assert.deepEqual(meta.topics.slice(0, 2).map((t) => t.id), ['pace', 'pitch']);
   assert.deepEqual(meta.topics[1].levels, PITCH);
-  assert.deepEqual(meta.lessons, [...PACE, ...PITCH]);
+  assert.deepEqual(meta.lessons.slice(0, 8), [...PACE, ...PITCH]);
   assert.ok(!meta.comingTopics.some((t) => t.id === 'pitch'), 'a written topic is not listed as coming');
   for (const id of PITCH) assert.equal(meta.questions[id], 5);
 });

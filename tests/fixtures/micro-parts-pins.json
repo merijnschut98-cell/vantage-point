@@ -4877,6 +4877,33 @@
       "numbers",
       "fail",
       "sens"
+    ],
+    "speak.voice.breath": [
+      "machine",
+      "lowhigh",
+      "hold",
+      "warmup",
+      "listen"
+    ],
+    "speak.voice.breathpoints": [
+      "groups",
+      "places",
+      "long",
+      "daily",
+      "listen"
+    ],
+    "speak.voice.calm": [
+      "stress",
+      "exhale",
+      "reset",
+      "before"
+    ],
+    "speak.voice.voiceday": [
+      "load",
+      "signs",
+      "floor",
+      "compare",
+      "kaizen"
     ]
   }
 }
