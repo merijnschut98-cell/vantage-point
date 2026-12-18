@@ -952,26 +952,105 @@ export default {
           "why": "In een paar seconden leest niemand 24 tegels. Zonder duidelijke focus verdwijnen de getallen die ertoe doen."
         }
       ],
-      "teach": [
-        "Stephen Few, een bekende schrijver over dashboardontwerp, definieert een dashboard als een visuele weergave van de belangrijkste informatie die nodig is om een of meer doelen te halen, op één scherm, zodat je het in één oogopslag kunt volgen.\n\nDaar volgen drie dingen uit. Een dashboard dient een doel en een publiek. Het toont alleen de belangrijkste getallen. En het is om te volgen, niet om te graven; graven hoort in een apart rapport.",
-        "Een KPI, een key performance indicator, is een getal dat laat zien of je op koers ligt voor een doel: OEE, first pass yield (goed in één keer), leverbetrouwbaarheid. Een KPI zonder doelwaarde en trend zegt weinig: “OEE 71%” is pas goed of slecht naast “doel 75%, zes weken stijgend”.\n\nMensen uit het vak adviseren vaak een handvol KPI’s per dashboard, grofweg vijf tot negen; dat is een vuistregel uit de praktijk, geen wet. Hoe je elke KPI zo definieert dat niemand discussieert, staat in Sturen op prestaties.",
-        "Combineer achterlopende en voorlopende indicatoren. Een achterlopende indicator laat het resultaat achteraf zien, zoals het afkeurpercentage van vorige week. Een voorlopende indicator beweegt vóór het resultaat, zoals het aandeel omstellingen volgens de standaard, of het aantal openstaande onderhoudsacties.\n\nAchterlopende indicatoren vertellen of je gewonnen hebt; voorlopende vertellen wat je maandag moet doen.",
-        "Edward Tufte, een statisticus die bekend is van zijn boeken over grafieken, bedacht de data-inktratio: het deel van de inkt in een grafiek dat data laat zien. Verhoog die door weg te halen wat geen data toont: 3D-effecten, zware rasterlijnen, achtergronden. Versiering die niets toevoegt noemde hij chartjunk.\n\nIn de praktijk: een simpele staaf of lijn met het doel als dunne lijn wint van een meter (gauge), die veel ruimte kost voor één getal.",
-        "Waar experts over discussiëren: Few houdt vast aan één scherm zonder scrollen; anderen vinden dat achterhaald door telefoons en doorklikken. De meesten zijn het erover eens dat het eerste scherm de hoofdvraag moet beantwoorden.\n\nTypische fout: een dashboard gebouwd op welke data er zijn, niet op wat iemand moet beslissen. De scherpe vraag: “Wie kijkt hiernaar, in welk overleg, en wat beslist die ermee?”"
+      "parts": [
+        {
+          "id": "purpose",
+          "title": "Waar een dashboard voor dient",
+          "teach": [
+            "Stephen Few, een bekende schrijver over dashboardontwerp, definieert een dashboard als een visuele weergave van de belangrijkste informatie die nodig is om een of meer doelen te halen, op één scherm, zodat je het in één oogopslag kunt volgen.\n\nDaar volgen drie dingen uit. Een dashboard dient een doel en een publiek. Het toont alleen de belangrijkste getallen. En het is om te volgen, niet om te graven; graven hoort in een apart rapport."
+          ],
+          "why": [
+            "In één oogopslag neem je maar een paar dingen in je op. Een scherm dat monitoren met uitzoeken mengt, laat de lezer zoeken, dus Few houdt ze uit elkaar: het dashboard toont de stand, een rapport bevat het detail."
+          ],
+          "simpler": [
+            "Denk aan het dashboard van een auto. Het toont snelheid, brandstof en waarschuwingslampjes, dus je ziet in één blik of alles goed gaat. Het toont niet het hele motorlogboek; daarvoor ga je naar de garage. Een fabrieksdashboard is hetzelfde: een snelle blik, met het detail elders."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "kpi",
+          "title": "KPI, doel en trend",
+          "teach": [
+            "Een KPI, een key performance indicator, is een getal dat laat zien of je op koers ligt voor een doel: OEE, first pass yield (goed in één keer), leverbetrouwbaarheid. Een KPI zonder doelwaarde en trend zegt weinig: “OEE 71%” is pas goed of slecht naast “doel 75%, zes weken stijgend”.\n\nMensen uit het vak adviseren vaak een handvol KPI’s per dashboard, grofweg vijf tot negen; dat is een vuistregel uit de praktijk, geen wet. Hoe je elke KPI zo definieert dat niemand discussieert, staat in Sturen op prestaties."
+          ],
+          "why": [
+            "Een los getal heeft niets om mee te vergelijken. Het doel zegt waar je wilt staan en de trend waar je naartoe gaat, dus samen maken ze van een getal een boodschap."
+          ],
+          "simpler": [
+            "Stel je voor dat een vriend vertelt hoeveel kilo hij weegt. Je weet niet of dat goed nieuws is. Voeg zijn doel en de laatste weken toe, en je weet of hij op koers ligt. Een KPI werkt precies zo."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "lead",
+          "title": "Achterlopend en voorlopend",
+          "teach": [
+            "Combineer achterlopende en voorlopende indicatoren. Een achterlopende indicator laat het resultaat achteraf zien, zoals het afkeurpercentage van vorige week. Een voorlopende indicator beweegt vóór het resultaat, zoals het aandeel omstellingen volgens de standaard, of het aantal openstaande onderhoudsacties.\n\nAchterlopende indicatoren vertellen of je gewonnen hebt; voorlopende vertellen wat je maandag moet doen."
+          ],
+          "why": [
+            "Een resultaat kun je pas melden nadat het is gebeurd, dus het komt te laat om te veranderen. Een voorlopende indicator meet iets wat het resultaat veroorzaakt, dus hij beweegt eerder en laat tijd om te handelen."
+          ],
+          "simpler": [
+            "Denk aan een voetbalwedstrijd. De einduitslag is het achterlopende getal: het vertelt wie won, als er niets meer kan veranderen. De schoten op doel zijn het voorlopende getal: ze tonen hoe de wedstrijd loopt terwijl je nog van tactiek kunt wisselen."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "ink",
+          "title": "Minder inkt, meer data",
+          "teach": [
+            "Edward Tufte, een statisticus die bekend is van zijn boeken over grafieken, bedacht de data-inktratio: het deel van de inkt in een grafiek dat data laat zien. Verhoog die door weg te halen wat geen data toont: 3D-effecten, zware rasterlijnen, achtergronden. Versiering die niets toevoegt noemde hij chartjunk.\n\nIn de praktijk: een simpele staaf of lijn met het doel als dunne lijn wint van een meter (gauge), die veel ruimte kost voor één getal."
+          ],
+          "why": [
+            "Elke extra streep, schaduw of effect strijdt met de data om het oog. De lezer moet langs de versiering kijken om bij de getallen te komen, dus weghalen maakt de grafiek sneller te lezen."
+          ],
+          "simpler": [
+            "Denk aan een verkeersbord. Het heeft een simpel plaatje en niets anders, dus je begrijpt het in een flits. Stel je hetzelfde bord voor vol extra plaatjes en schaduwen: je zou de boodschap missen. Een grafiek werkt als het bord; houd wat de boodschap draagt."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "decide",
+          "title": "Wie beslist wat",
+          "teach": [
+            "Waar experts over discussiëren: Few houdt vast aan één scherm zonder scrollen; anderen vinden dat achterhaald door telefoons en doorklikken. De meesten zijn het erover eens dat het eerste scherm de hoofdvraag moet beantwoorden.\n\nTypische fout: een dashboard gebouwd op welke data er zijn, niet op wat iemand moet beslissen. De scherpe vraag: “Wie kijkt hiernaar, in welk overleg, en wat beslist die ermee?”"
+          ],
+          "why": [
+            "Een dashboard dat is gebouwd op de data die toevallig bestaan beantwoordt niemands vraag. Beginnen bij de beslissing die iemand moet nemen vertelt welke paar getallen op het scherm horen."
+          ],
+          "simpler": [
+            "Voor je een tas pakt, vraag je waar je heen gaat. Een strandreis en een skireis vragen om andere spullen. Voor je een dashboard bouwt, vraag je wie het gebruikt en wat die beslist. Dat vertelt je wat erop moet."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Een plantmanager vraagt je een dashboard met 24 tegels te verbeteren dat niemand gebruikt.\n\nStap 1: vraag wie het gebruikt en wanneer. Antwoord: de plantmanager, in het ochtendoverleg van 15 minuten. Stap 2: vraag wat hij daar beslist: welke lijn vandaag hulp krijgt. Stap 3: houd de getallen die die beslissing steunen: OEE per lijn gisteren tegen het doel, het grootste verlies per lijn, veiligheidsincidenten en te late orders. Stap 4: toon elk als staaf met een dunne doellijn en een trend van zes weken, zonder meters of 3D. Stap 5: zet de andere tegels in een rapport achter een klik. Vraag na twee weken of het overleg korter werd."
+          },
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Een plantmanager vraagt je een dashboard met 24 tegels te verbeteren dat niemand gebruikt.\n\nStap 1: vraag wie het gebruikt en wanneer. Antwoord: de plantmanager, in het ochtendoverleg van 15 minuten. Stap 2: vraag wat hij daar beslist: welke lijn vandaag hulp krijgt. Stap 3: houd de getallen die die beslissing steunen: OEE per lijn gisteren tegen het doel, het grootste verlies per lijn, veiligheidsincidenten en te late orders. Stap 4: toon elk als staaf met een dunne doellijn en een trend van zes weken, zonder meters of 3D. Stap 5: zet de andere tegels in een rapport achter een klik. Vraag na twee weken of het overleg korter werd."
-      },
       "said": "Wat de plantmanager zegt: “Ik heb geen veertig getallen nodig. Ik wil weten welke lijn mij vandaag nodig heeft.”",
       "recall": [
         {
-          "q": "Het afkeurpercentage op vijf dagen met gelijke productie was 1,2%, 1,8%, 1,5%, 2,4% en 1,6%. Wat was het afkeurpercentage van de week, in %?",
-          "number": 1.7,
-          "tolerance": 0.05,
-          "unit": "%",
-          "hint": "Bij gelijke volumes per dag weegt elke dag even zwaar: tel de vijf percentages op en deel.",
-          "why": "(1,2 + 1,8 + 1,5 + 2,4 + 1,6) ÷ 5 = 8,5 ÷ 5 = 1,7%. Bij ongelijke volumes weeg je naar volume."
+          "q": "Een fabrieksdashboard toont de tegel “OEE 71%”. De manager vraagt of dat goed is. Wat heb je naast het getal nodig om hem te antwoorden?",
+          "why": "Een getal is pas goed of slecht naast een doel, en de trend laat zien of het beter wordt. Grootte en kleur voegen niets toe aan de betekenis.",
+          "options": [
+            "Een doel en de trend van de afgelopen weken",
+            "Een grotere tegel in een felle kleur",
+            "De OEE-cijfers van de andere fabrieken in het concern",
+            "Een wijzer in plaats van het getal"
+          ],
+          "answer": "Een doel en de trend van de afgelopen weken"
         },
         {
           "q": "Welke is een voorlopende indicator voor afkeur?",
@@ -1005,6 +1084,48 @@ export default {
           ],
           "answer": "De belangrijkste getallen in één oogopslag volgen",
           "why": "Few scheidt volgen, waar een dashboard voor is, van analyseren, dat in rapporten hoort."
+        },
+        {
+          "q": "Welke van deze vragen horen thuis voordat je een dashboard bouwt? Kies alle juiste.",
+          "kind": "all",
+          "options": [
+            "Wie kijkt ernaar, en in welk overleg?",
+            "Welke data zijn het makkelijkst uit het MES te halen?",
+            "Wat gaan ze ermee beslissen?",
+            "Hoeveel metertjes passen er op één scherm?",
+            "Welke getallen ondersteunen die beslissing?"
+          ],
+          "answers": [
+            "Wie kijkt ernaar, en in welk overleg?",
+            "Wat gaan ze ermee beslissen?",
+            "Welke getallen ondersteunen die beslissing?"
+          ],
+          "why": "Een dashboard dient een beslissing: wie, in welk overleg, welke getallen. Wat makkelijk te halen is en hoeveel metertjes er passen zijn de verkeerde startpunten."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke term aan zijn betekenis.",
+          "kind": "match",
+          "pairs": [
+            [
+              "KPI",
+              "Een getal dat laat zien of je op koers ligt naar een doel"
+            ],
+            [
+              "Achterlopende indicator",
+              "Toont het resultaat achteraf"
+            ],
+            [
+              "Voorlopende indicator",
+              "Beweegt eerder dan het resultaat"
+            ],
+            [
+              "Chartjunk",
+              "Versiering die geen informatie toevoegt"
+            ]
+          ],
+          "why": "Een KPI toont de voortgang naar een doel. Een achterlopende indicator meldt het resultaat; een voorlopende beweegt eerder. Chartjunk is inkt die geen data draagt."
         }
       ],
       "situation": {
@@ -1062,26 +1183,106 @@ export default {
           "why": "Gewogen naar geplande tijd is de OEE van de fabriek (9 + 54) ÷ 100 = 63%, geen 75%."
         }
       ],
-      "teach": [
-        "Power BI, de rapportagetool van Microsoft, heeft drie lagen. Power Query haalt data op en vormt ze: verbinden met een database of bestand, kolommen verwijderen, tabellen samenvoegen. Het semantisch model bevat de opgeschoonde tabellen, hun relaties en de berekeningen; Microsoft noemde het tot 2023 een dataset. Het rapport is de pagina’s met visuals erbovenop.\n\nDe meeste fouten zitten in de eerste twee lagen, niet in de visuals.",
-        "Een goed semantisch model is een stermodel (star schema): een feitentabel met gebeurtenissen, zoals stops of gemaakte stuks, met daaromheen dimensietabellen voor machine, product, datum en dienst. IT-fundamenten (eng.itbasics) legt het stermodel uit en waarom slordige koppelingen dubbel tellen.\n\nZet eerst het model goed; een rommelig model maakt elke visual traag en elk getal verdacht.",
-        "Berekeningen schrijf je in DAX, de formuletaal van Power BI. Een DAX-meting (measure) rekent op het moment dat je kijkt, voor het filter dat actief is: OEE voor lijn 3 in week 44. Een berekende kolom rekent één keer per rij als de data laden, zoals een kolom in Excel.\n\nVerhoudingen zoals OEE, afkeurpercentage en leverbetrouwbaarheid moeten metingen zijn die sommen delen, in DAX: DIVIDE(som van de volledig productieve tijd, som van de geplande tijd). Dagpercentages middelen geeft een fout antwoord als dagen of lijnen verschillen in omvang.",
-        "Data in de Power BI-service, de cloudkant, worden alleen bijgewerkt bij een vernieuwing. Een geplande vernieuwing draait op vaste tijden: tot 8 keer per dag met een Pro-licentie en tot 48 keer met Premium Per User of een Premium- of Fabric-capaciteit, volgens de documentatie van Microsoft. Data van servers in de fabriek gaan via een on-premises data gateway.\n\nEen rapport is dus nooit “live” tenzij het daarvoor gebouwd is; het toont de stand bij de laatste vernieuwing.",
-        "Waar experts over discussiëren: selfservice, waarbij elke analist een eigen model bouwt, of één gecertificeerd model dat veel rapporten delen. Selfservice gaat snel; een gedeeld model houdt één definitie van OEE.\n\nTypische fout: OEE als berekende kolom, samengevat met “gemiddelde”. De scherpe vraag: “Is deze KPI een meting die sommen deelt, en wanneer zijn de data voor het laatst vernieuwd?”"
+      "parts": [
+        {
+          "id": "layers",
+          "title": "Drie lagen",
+          "teach": [
+            "Power BI, de rapportagetool van Microsoft, heeft drie lagen. Power Query haalt data op en vormt ze: verbinden met een database of bestand, kolommen verwijderen, tabellen samenvoegen. Het semantisch model bevat de opgeschoonde tabellen, hun relaties en de berekeningen; Microsoft noemde het tot 2023 een dataset. Het rapport is de pagina’s met visuals erbovenop.\n\nDe meeste fouten zitten in de eerste twee lagen, niet in de visuals."
+          ],
+          "why": [
+            "Data stromen door stappen, en een fout die vroeg wordt gemaakt zit in alles wat erop wordt gebouwd. Daarom zitten de meeste fouten in het ophalen en modelleren, ver voor een visual wordt getekend."
+          ],
+          "simpler": [
+            "Denk aan een keuken. De één koopt en bereidt de ingrediënten voor, een ander houdt ze geordend in kasten en recepten, en de ober serveert de borden. Zijn de ingrediënten fout, dan redt geen opmaak het gerecht. Power Query bereidt voor, het model ordent, het rapport serveert."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "star",
+          "title": "Het sterschema",
+          "teach": [
+            "Een goed semantisch model is een stermodel (star schema): een feitentabel met gebeurtenissen, zoals stops of gemaakte stuks, met daaromheen dimensietabellen voor machine, product, datum en dienst. IT-fundamenten (eng.itbasics) legt het stermodel uit en waarom slordige koppelingen dubbel tellen.\n\nZet eerst het model goed; een rommelig model maakt elke visual traag en elk getal verdacht."
+          ],
+          "why": [
+            "Een centrale tabel met gebeurtenissen met kleine opzoektabellen eromheen betekent dat elk feit één keer is opgeslagen en via één route wordt gevonden. Slordige koppelingen tussen tabellen geven meer routes, en dan tellen dezelfde uren dubbel."
+          ],
+          "simpler": [
+            "Denk aan een wiel met een naaf en spaken. De naaf is de lijst van alles wat er gebeurde. Elke spaak is een kleine lijst die zegt wie, wat en wanneer. Omdat er één route van de naaf naar elke spaak is, wordt niets dubbel geteld."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "measure",
+          "title": "Metingen die sommen delen",
+          "teach": [
+            "Berekeningen schrijf je in DAX, de formuletaal van Power BI. Een DAX-meting (measure) rekent op het moment dat je kijkt, voor het filter dat actief is: OEE voor lijn 3 in week 44. Een berekende kolom rekent één keer per rij als de data laden, zoals een kolom in Excel.\n\nVerhoudingen zoals OEE, afkeurpercentage en leverbetrouwbaarheid moeten metingen zijn die sommen delen, in DAX: DIVIDE(som van de volledig productieve tijd, som van de geplande tijd). Dagpercentages middelen geeft een fout antwoord als dagen of lijnen verschillen in omvang."
+          ],
+          "why": [
+            "Een percentage van sommen hangt af van welke rijen in beeld zijn. Een DAX-meting wordt herberekend voor het filter op het scherm, dus hij deelt telkens de juiste sommen; een opgeslagen kolom legt één antwoord per rij vast."
+          ],
+          "simpler": [
+            "Denk aan een klassengemiddelde. Voor één leerling is het gewoon zijn eigen cijfer. Voor een klas tel je de cijfers op en deel je door de leerlingen in die klas. Je kunt niet zomaar de percentages van twee klassen van verschillende grootte middelen. Een DAX-meting doet het optellen en delen voor elke groep die je kiest."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Je bouwt een weekpagina met OEE voor twee lijnen. Lijn 1 had 100 geplande uren en 70 uur volledig productieve tijd; lijn 2 had 20 geplande uren en 18 volledig productieve uren.\n\nStap 1, per lijn: lijn 1 = 70 ÷ 100 = 70%; lijn 2 = 18 ÷ 20 = 90%. Stap 2, het foute totaal: de percentages middelen geeft (70 + 90) ÷ 2 = 80%. Stap 3, het goede totaal: deel de sommen, (70 + 18) ÷ (100 + 20) = 88 ÷ 120 ≈ 73%. Stap 4: schrijf OEE als DAX-meting die de opgetelde volledig productieve tijd deelt door de opgetelde geplande tijd, zodat elk filter, van één dienst tot de hele fabriek, het goede getal geeft."
+          },
+          "ask": [
+            "r0",
+            "r1"
+          ]
+        },
+        {
+          "id": "refresh",
+          "title": "Vernieuwen en gateway",
+          "teach": [
+            "Data in de Power BI-service, de cloudkant, worden alleen bijgewerkt bij een vernieuwing. Een geplande vernieuwing draait op vaste tijden: tot 8 keer per dag met een Pro-licentie en tot 48 keer met Premium Per User of een Premium- of Fabric-capaciteit, volgens de documentatie van Microsoft. Data van servers in de fabriek gaan via een on-premises data gateway.\n\nEen rapport is dus nooit “live” tenzij het daarvoor gebouwd is; het toont de stand bij de laatste vernieuwing."
+          ],
+          "why": [
+            "Het rapport bewaart een opgeslagen kopie van de data. Alleen een vernieuwing kopieert nieuwe data binnen, en elke vernieuwing kost capaciteit, dus de dienst staat per dag een beperkt aantal toe."
+          ],
+          "simpler": [
+            "Denk aan een krant. Hij toont de wereld zoals die was toen hij werd gedrukt, hoe lang je ook blijft kijken. Voor iets nieuws moet een nieuwe editie worden gedrukt. Een geplande vernieuwing is het drukken van een nieuwe editie."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "shared",
+          "title": "Eén gedeeld model",
+          "teach": [
+            "Waar experts over discussiëren: selfservice, waarbij elke analist een eigen model bouwt, of één gecertificeerd model dat veel rapporten delen. Selfservice gaat snel; een gedeeld model houdt één definitie van OEE.\n\nTypische fout: OEE als berekende kolom, samengevat met “gemiddelde”. De scherpe vraag: “Is deze KPI een meting die sommen deelt, en wanneer zijn de data voor het laatst vernieuwd?”"
+          ],
+          "why": [
+            "Schrijft elke analist zijn eigen formule, dan kunnen twee rapporten OEE verschillend definiëren. Eén gedeeld model bevat één definitie, dus elk rapport dat het gebruikt geeft hetzelfde antwoord."
+          ],
+          "simpler": [
+            "Stel je voor dat elke kok in een kantine een ander recept voor dezelfde soep gebruikt. Klanten proeven elke dag een andere soep. Eén gedeeld receptenboek geeft elke keer dezelfde soep. Een gedeeld model doet dat voor een KPI."
+          ],
+          "ask": [
+            "r5"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Je bouwt een weekpagina met OEE voor twee lijnen. Lijn 1 had 100 geplande uren en 70 uur volledig productieve tijd; lijn 2 had 20 geplande uren en 18 volledig productieve uren.\n\nStap 1, per lijn: lijn 1 = 70 ÷ 100 = 70%; lijn 2 = 18 ÷ 20 = 90%. Stap 2, het foute totaal: de percentages middelen geeft (70 + 90) ÷ 2 = 80%. Stap 3, het goede totaal: deel de sommen, (70 + 18) ÷ (100 + 20) = 88 ÷ 120 ≈ 73%. Stap 4: schrijf OEE als DAX-meting die de opgetelde volledig productieve tijd deelt door de opgetelde geplande tijd, zodat elk filter, van één dienst tot de hele fabriek, het goede getal geeft."
-      },
       "said": "Wat de analist zegt: “Middel nooit een percentage. Tel de teller op, tel de noemer op, en deel dan.”",
       "recall": [
         {
-          "q": "Lijn 1: 20 geplande uren op 60% OEE. Lijn 2: 80 geplande uren op 90% OEE. Wat is de gezamenlijke OEE, gewogen naar geplande tijd, in %?",
-          "number": 84,
-          "tolerance": 0.5,
-          "unit": "%",
-          "hint": "Reken elke OEE terug naar volledig productieve uren, tel die op en deel door alle geplande uren.",
-          "why": "0,60 × 20 = 12 uur en 0,90 × 80 = 72 uur volledig productieve tijd; 84 ÷ 100 = 84%. Het gewone gemiddelde, 75%, is fout."
+          "q": "Lijn 1 draaide 20 geplande uren met 60% OEE en lijn 2 draaide 80 geplande uren met 90% OEE. Hoe bouwt Power BI hieruit de OEE van de fabriek?",
+          "why": "Een ratio bouw je uit sommen: de productieve uren van beide lijnen gedeeld door de geplande uren. Het gewone gemiddelde, 75%, geeft de kleine lijn evenveel gewicht als de grote.",
+          "options": [
+            "Het gewone gemiddelde van de twee OEE-percentages nemen",
+            "De totale productieve tijd delen door de totale geplande tijd",
+            "De OEE nemen van de lijn met de meeste geplande uren",
+            "De twee percentages optellen en delen door het aantal lijnen"
+          ],
+          "answer": "De totale productieve tijd delen door de totale geplande tijd"
         },
         {
           "q": "Wat is het verschil tussen een meting en een berekende kolom in Power BI?",
@@ -1115,6 +1316,58 @@ export default {
           ],
           "answer": "Power Query",
           "why": "Power Query verbindt, schoont op en voegt samen; DAX rekent in het model; de gateway geeft data alleen door."
+        },
+        {
+          "q": "Welke beweringen beschrijven een goed semantisch model voor een prestatierapport? Kies alle juiste.",
+          "kind": "all",
+          "options": [
+            "Een feitentabel met gebeurtenissen zoals stops of geproduceerde stuks",
+            "Een rommelig model is onschuldig zolang de visuals er netjes uitzien",
+            "Dimensietabellen voor machine, product, datum en dienst",
+            "Eén enorme platte tabel met de machine- en productgegevens op de rijen",
+            "De visuals zijn belangrijker dan het model eronder"
+          ],
+          "answers": [
+            "Een feitentabel met gebeurtenissen zoals stops of geproduceerde stuks",
+            "Dimensietabellen voor machine, product, datum en dienst"
+          ],
+          "why": "Een sterschema heeft een feitentabel met gebeurtenissen en dimensietabellen eromheen. Een rommelig model maakt visuals traag en getallen verdacht, hoe de visuals er ook uitzien."
+        },
+        {
+          "q": "Vijf analisten bouwden elk hun eigen OEE-model, en de fabrieksmanager ziet in verschillende rapporten verschillende OEE-cijfers. Wat lost dit het best op?",
+          "options": [
+            "Een regel dat analisten geen rapporten meer mogen bouwen",
+            "Een berekende kolom die de dagpercentages middelt",
+            "Eén gecertificeerd semantisch model dat de rapporten delen",
+            "Een langer vernieuwschema voor de bestaande rapporten"
+          ],
+          "answer": "Eén gecertificeerd semantisch model dat de rapporten delen",
+          "why": "Verschillende cijfers komen van verschillende definities. Eén gedeeld model houdt één definitie van OEE, ten koste van wat snelheid bij het bouwen van nieuwe rapporten."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elk onderdeel van Power BI aan zijn taak.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Power Query",
+              "Haalt de data op en vormt ze"
+            ],
+            [
+              "Semantisch model",
+              "Bevat de tabellen, relaties en berekeningen"
+            ],
+            [
+              "Rapport",
+              "De pagina’s met visuals erbovenop"
+            ],
+            [
+              "Geplande vernieuwing",
+              "Kopieert nieuwe data binnen op vaste momenten"
+            ]
+          ],
+          "why": "Power Query bereidt de data voor, het semantisch model ordent en rekent, het rapport toont, en de vernieuwing brengt nieuwe data binnen."
         }
       ],
       "situation": {
@@ -1172,28 +1425,108 @@ export default {
           "why": "Hij moet het nu weten, in de dienst, zodat hij nog kan bijsturen. De andere weergaven komen te laat en tonen te veel."
         }
       ],
-      "teach": [
-        "Een scherm op de vloer en een managementrapport beantwoorden verschillende vragen. Het scherm bij de lijn vraagt: liggen we nu op plan, en zo niet, wat is het probleem? Het managementrapport vraagt: waar zitten de structurele verliezen, en waar zetten we aandacht en geld op in?\n\nDe twee door elkaar halen is de meest gemaakte fout: een managementrapport op een scherm van 55 inch boven de lijn, vol filters waar niemand op kan klikken.",
-        "Veel Lean-fabrieken werken met getrapt overleg (tiered meetings): tier 1 bij de lijn aan het begin van elke dienst, tier 2 voor de afdeling, tier 3 voor de fabriek, waarbij elke laag doorgeeft wat hij zelf niet kan oplossen. Hoe die ladder loopt, staat in Landen (Getrapt overleg en escaleren).\n\nElke laag heeft een eigen beeld nodig. Tier 1 wil deze dienst en dit uur; tier 2 gisteren en deze week; tier 3 trends, pareto-diagrammen en acties over weken.",
-        "De klassieke weergave voor tier 1 is het uur-per-uurbord (hour-by-hour chart): per uur het plan, het werkelijke aantal, het verschil en een korte reden (zie Sturen op prestaties, Een prestatiebord dat stuurt). De kracht is dat het team het ziet vollopen en binnen het uur ingrijpt.\n\nEen andon is het signaal dat een medewerker of machine geeft als er iets mis is, vaak een lamp of geluid, zodat er snel hulp komt. Een scherm kan andon-oproepen tonen, maar vervangt de oproep zelf niet.",
-        "Visueel management betekent normaal en afwijkend in één oogopslag zichtbaar maken. Vuistregel: iedereen die langsloopt, moet in een paar seconden zien of het op plan loopt. Dus: grote getallen, leesbaar op meters afstand, weinig kleuren, het doel zichtbaar, niet scrollen.\n\nVertrouw niet alleen op rood en groen: grofweg 1 op de 12 mannen heeft een rood-groene kleurzienstoornis. Voeg een symbool of tekst toe. Een managementrapport mag meer detail dragen en drill-down bieden: doorklikken van een totaal naar de delen.",
-        "Waar experts over discussiëren: automatische schermen of borden met de hand. Schermen zijn altijd actueel; met de hand schrijven laat het team over elk uur nadenken en eigenaar van het getal zijn. Veel fabrieken automatiseren het tellen en houden de redenen handwerk.\n\nTypische fout: het scherm toont OEE, een getal dat het team binnen het uur niet kan veranderen. De scherpe vraag: “Wat kunnen de mensen die naar dit scherm kijken het komende uur veranderen, en laat het scherm dat zien?”"
+      "parts": [
+        {
+          "id": "question",
+          "title": "Twee schermen, twee vragen",
+          "teach": [
+            "Een scherm op de vloer en een managementrapport beantwoorden verschillende vragen. Het scherm bij de lijn vraagt: liggen we nu op plan, en zo niet, wat is het probleem? Het managementrapport vraagt: waar zitten de structurele verliezen, en waar zetten we aandacht en geld op in?\n\nDe twee door elkaar halen is de meest gemaakte fout: een managementrapport op een scherm van 55 inch boven de lijn, vol filters waar niemand op kan klikken."
+          ],
+          "why": [
+            "Een scherm bij de lijn wordt in seconden gelezen door iemand die nu kan handelen; een rapport wordt aan een bureau bestudeerd. Het moment van gebruik bepaalt wat de lezer kan opnemen."
+          ],
+          "simpler": [
+            "Denk aan het dashboard van een auto en een servicerapport van de garage. Tijdens het rijden kijk je naar snelheid en brandstof. Het garagerapport, met alle details, is om achteraf bij te zitten. Het garagerapport op het dashboard zetten zou alleen in de weg zitten."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "tiers",
+          "title": "Tiers en hun beelden",
+          "teach": [
+            "Veel Lean-fabrieken werken met getrapt overleg (tiered meetings): tier 1 bij de lijn aan het begin van elke dienst, tier 2 voor de afdeling, tier 3 voor de fabriek, waarbij elke laag doorgeeft wat hij zelf niet kan oplossen. Hoe die ladder loopt, staat in Landen (Getrapt overleg en escaleren).\n\nElke laag heeft een eigen beeld nodig. Tier 1 wil deze dienst en dit uur; tier 2 gisteren en deze week; tier 3 trends, pareto-diagrammen en acties over weken."
+          ],
+          "why": [
+            "Een probleem los je op het laagste niveau op dat het kan, en je geeft het alleen door als het niet lukt. Elk niveau heeft de tijdspanne nodig die het kan beïnvloeden: het team dit uur, de fabriek over weken."
+          ],
+          "simpler": [
+            "Denk aan een school. Een docent lost een rumoerige klas zelf op. Blijft het gebeuren, dan zegt ze het tegen de sectieleider, en een probleem voor de hele school gaat naar de rector. Elk niveau kijkt naar een andere tijdspanne en lost op wat het kan."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "hour",
+          "title": "Het uur-per-uurbord",
+          "teach": [
+            "De klassieke weergave voor tier 1 is het uur-per-uurbord (hour-by-hour chart): per uur het plan, het werkelijke aantal, het verschil en een korte reden (zie Sturen op prestaties, Een prestatiebord dat stuurt). De kracht is dat het team het ziet vollopen en binnen het uur ingrijpt.\n\nEen andon is het signaal dat een medewerker of machine geeft als er iets mis is, vaak een lamp of geluid, zodat er snel hulp komt. Een scherm kan andon-oproepen tonen, maar vervangt de oproep zelf niet."
+          ],
+          "why": [
+            "Een getal dat uur voor uur wordt ingevuld geeft het team de kans te reageren terwijl de dienst nog loopt. Een cijfer dat de volgende dag komt meldt alleen wat niet meer te veranderen is."
+          ],
+          "simpler": [
+            "Denk aan een marathonloopster met een horloge dat elke kilometer haar tempo toont. Ze kan op tijd versnellen of vertragen. Een horloge dat alleen de eindtijd aan de finish toont geeft haar niets om op te handelen."
+          ],
+          "ask": [
+            "r0",
+            "r3"
+          ]
+        },
+        {
+          "id": "visual",
+          "title": "In één blik zichtbaar",
+          "teach": [
+            "Visueel management betekent normaal en afwijkend in één oogopslag zichtbaar maken. Vuistregel: iedereen die langsloopt, moet in een paar seconden zien of het op plan loopt. Dus: grote getallen, leesbaar op meters afstand, weinig kleuren, het doel zichtbaar, niet scrollen.\n\nVertrouw niet alleen op rood en groen: grofweg 1 op de 12 mannen heeft een rood-groene kleurzienstoornis. Voeg een symbool of tekst toe. Een managementrapport mag meer detail dragen en drill-down bieden: doorklikken van een totaal naar de delen."
+          ],
+          "why": [
+            "Een scherm neem je in één blik alleen op als het weinig toont, groot en op een vaste plek. Kleur alleen schiet tekort voor wie rood en groen niet onderscheidt, dus een symbool of tekst herhaalt de boodschap."
+          ],
+          "simpler": [
+            "Een verkeerslicht werkt omdat het groot en simpel is en altijd op dezelfde plek hangt. Voor mensen die geen kleuren zien zit rood ook bovenaan en groen onderaan. Een fabrieksscherm moet net zo makkelijk zijn: groot, weinig items, en een symbool naast de kleur."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "automate",
+          "title": "Scherm of whiteboard",
+          "teach": [
+            "Waar experts over discussiëren: automatische schermen of borden met de hand. Schermen zijn altijd actueel; met de hand schrijven laat het team over elk uur nadenken en eigenaar van het getal zijn. Veel fabrieken automatiseren het tellen en houden de redenen handwerk.\n\nTypische fout: het scherm toont OEE, een getal dat het team binnen het uur niet kan veranderen. De scherpe vraag: “Wat kunnen de mensen die naar dit scherm kijken het komende uur veranderen, en laat het scherm dat zien?”"
+          ],
+          "why": [
+            "Een machine telt moeiteloos maar kan niet zeggen waarom het uur achterbleef. Het opschrijven van de reden laat het team naar het getal kijken en het zich toe-eigenen, dus veel fabrieken automatiseren de telling en houden de reden menselijk."
+          ],
+          "simpler": [
+            "Een scorebord in een sporthal telt de punten zelf, dus niemand hoeft dat te doen. Maar de coach praat nog steeds met de spelers over waarom de punten wegzakten. Een vloerscherm telt automatisch; het team levert de reden."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Een plantmanager is trots op het nieuwe Power BI-rapport: OEE per lijn, een pareto-diagram van verliezen, weektrends, acht filters. Hij wil het op grote schermen boven elke lijn, “zodat operators zien hoe ze het doen”.\n\nDe operators werken in diensten van acht uur; het rapport vernieuwt om 06:00 en toont OEE tot en met gisteren.",
+            "ask": "Wat zou jij nu doen?",
+            "reveal": "Houd het rapport voor het tier 2- en tier 3-overleg; daar past het. Stel voor de lijn een apart scherm voor dat voor de dienst gebouwd is: per uur het plan, het werkelijke aantal en het verschil, de huidige stop en de duur, en andon-oproepen, elke paar minuten bijgewerkt uit de machinedata, met grote getallen en zonder filters.\n\nSpreek met de teamleiders af wat ze doen als een uur achterloopt, en laat het team de reden invullen. Test het een maand op één lijn voordat je schermen voor alle lijnen koopt."
+          },
+          "ask": [
+            "r5"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Een plantmanager is trots op het nieuwe Power BI-rapport: OEE per lijn, een pareto-diagram van verliezen, weektrends, acht filters. Hij wil het op grote schermen boven elke lijn, “zodat operators zien hoe ze het doen”.\n\nDe operators werken in diensten van acht uur; het rapport vernieuwt om 06:00 en toont OEE tot en met gisteren.",
-        "ask": "Wat zou jij nu doen?",
-        "reveal": "Houd het rapport voor het tier 2- en tier 3-overleg; daar past het. Stel voor de lijn een apart scherm voor dat voor de dienst gebouwd is: per uur het plan, het werkelijke aantal en het verschil, de huidige stop en de duur, en andon-oproepen, elke paar minuten bijgewerkt uit de machinedata, met grote getallen en zonder filters.\n\nSpreek met de teamleiders af wat ze doen als een uur achterloopt, en laat het team de reden invullen. Test het een maand op één lijn voordat je schermen voor alle lijnen koopt."
-      },
       "said": "Wat de teamleider zegt: “Aan de OEE van gisteren heb ik niks. Vertel me of we dit uur achterlopen.”",
       "recall": [
         {
-          "q": "Het dienstplan is 3.360 stuks in 7 productieve uren. Wat is het doel per uur op het uur-per-uurbord?",
-          "number": 480,
-          "tolerance": 0.5,
-          "unit": "stuks",
-          "hint": "Verdeel het dienstplan gelijk over alleen de productieve uren.",
-          "why": "3.360 ÷ 7 = 480 stuks per uur. Pauzes tellen niet mee, dus het doel per uur is eerlijk."
+          "q": "Een dienstplan is 3.360 stuks in 7 productieve uren, met pauzes ertussen. Hoe stel je op het uur-per-uurbord het doel per uur in?",
+          "why": "Het plan delen over de uren die kunnen produceren houdt het doel eerlijk: pauzes gaan eruit, en een zakkend doel zou het gat verbergen dat het bord moet laten zien.",
+          "options": [
+            "Het plan gedeeld door de uren waarin echt geproduceerd wordt",
+            "Het totaal van de hele dienst herhaald in het eerste uur",
+            "Het beste uur van vorige week voor de hele dienst",
+            "Een doel dat zakt zodra een uur achterloopt"
+          ],
+          "answer": "Het plan gedeeld door de uren waarin echt geproduceerd wordt"
         },
         {
           "q": "Een team ontwerpt een tier 1-scherm dat bij de lijn komt te hangen. Welk overzicht hoort daarop?",
@@ -1227,6 +1560,55 @@ export default {
           ],
           "answer": "Een andon: een signaal om hulp te roepen",
           "why": "Een andon, vaak een lamp of geluid, roept direct hulp op als er een probleem is."
+        },
+        {
+          "q": "Een fabrieksmanager wil zijn nieuwe Power BI-rapport, met acht filters, voor de operators boven lijn 3 hangen. Wat is het grootste probleem?",
+          "options": [
+            "Het rapport beantwoordt een bureauvraag, niet wat de lijn dit uur moet doen",
+            "Power BI kan een rapport niet op een groot scherm tonen",
+            "Operators houden niet van kleur op een scherm boven hun lijn",
+            "Het rapport zou een licentie voor de lijnleider nodig hebben"
+          ],
+          "answer": "Het rapport beantwoordt een bureauvraag, niet wat de lijn dit uur moet doen",
+          "why": "Een managementrapport beantwoordt waar de structurele verliezen zitten. De lijn moet weten of hij nu op plan ligt, en niemand klikt filters aan vanaf de vloer."
+        },
+        {
+          "q": "Welke beweringen over automatische schermen en handgeschreven borden kloppen? Kies alle juiste.",
+          "kind": "all",
+          "options": [
+            "Een scherm blijft actueel zonder dat iemand schrijft",
+            "Een scherm kan de andon-oproep zelf vervangen",
+            "Met de hand schrijven laat het team nadenken over het uur",
+            "OEE is een goed getal voor een scherm waarop het team dit uur moet handelen",
+            "Veel fabrieken automatiseren de telling en houden de redenen met de hand"
+          ],
+          "answers": [
+            "Een scherm blijft actueel zonder dat iemand schrijft",
+            "Met de hand schrijven laat het team nadenken over het uur",
+            "Veel fabrieken automatiseren de telling en houden de redenen met de hand"
+          ],
+          "why": "Schermen zijn actueel en borden laten het team het getal toe-eigenen, dus fabrieken combineren ze. Een scherm toont andon-oproepen maar mag de oproep niet vervangen, en het team kan OEE niet binnen het uur veranderen."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elk overleg aan het beeld dat het nodig heeft.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Teamleider bij de lijn (tier 1)",
+              "Deze dienst en dit uur"
+            ],
+            [
+              "Afdelingsoverleg (tier 2)",
+              "Gisteren en deze week"
+            ],
+            [
+              "Fabrieksoverleg (tier 3)",
+              "Trends, pareto-diagrammen en acties over weken"
+            ]
+          ],
+          "why": "Elke tier heeft de tijdspanne nodig die hij kan beïnvloeden: de lijn dit uur, de afdeling deze week, de fabriek over weken."
         }
       ],
       "situation": {
@@ -1280,28 +1662,107 @@ export default {
           "why": "Te veel alerts leren mensen ze te negeren, ook die ene die ertoe doet."
         }
       ],
-      "teach": [
-        "Zodra de data stromen, is het verleidelijk om bij elke afwijking een alert te sturen. Alertmoeheid (alert fatigue) is het gevolg: mensen krijgen zo veel alerts dat ze ze niet meer lezen, en de alert die ertoe doet verdrinkt.\n\nProcesbesturing kent hetzelfde probleem met alarmen; de richtlijn EEMUA 191 noemt ongeveer één alarm per 10 minuten per operator bij normaal bedrijf zeer waarschijnlijk acceptabel (zie Procestechniek, eng.process). Alerts uit een dataplatform verdienen dezelfde discipline.",
-        "Een goede alert slaagt voor drie tests. Hij vraagt om actie (actionable): iemand kan en moet nu iets doen. Hij heeft een eigenaar: één benoemde rol, geen mailinglijst. En hij is zeldzaam genoeg om serieus genomen te worden.\n\nAls niemand erop zou handelen, is het informatie. Dan hoort het op een dashboard of in een dagrapport, niet in een alert.",
-        "Leg de alertdrempel, de waarde waarbij hij afgaat, op de eigen variatie van het proces, niet op het doel. Een doel zegt waar je wilt zijn; normale variatie zegt wanneer er echt iets veranderd is. Regelgrenzen (control limits) uit statistische procesbeheersing (zie eng.spc) doen precies dat; op een kaart met uur- of dagwaarden is één punt daarbuiten al een signaal.\n\nVoeg bij snelle sensorwaarden persistentie toe: alleen alarmeren als de waarde bijvoorbeeld drie aflezingen achter elkaar buiten de grens blijft, zodat één ruizige aflezing niemand wakker maakt.",
-        "Ontwerp de route. Bundel verwante alerts in één bericht, zodat tien sensoren op één machine één alert geven, niet tien. Gebruik escalatie: reageert de eerste eigenaar niet binnen een afgesproken tijd, dan gaat de alert naar het volgende niveau.\n\nMeet de alertprecisie: het aandeel alerts dat tot een echte actie leidde. Een team dat op 5% van zijn alerts handelt, krijgt 95% ruis.",
-        "Waar experts over discussiëren: wie alerts mag toevoegen. Mag iedereen het, dan vermenigvuldigen ze; mag alleen een centraal team het, dan komen nuttige alerts er nooit. Veel locaties lopen elke maand alle alerts na en schrappen die waar niemand op handelde.\n\nTypische fout: alerts op KPI-doelen, zoals OEE onder 75%, die elke dienst afgaan omdat het doel ambitieus is. De scherpe vraag: “Wat heeft iemand gedaan de laatste tien keer dat deze alert afging?”"
+      "parts": [
+        {
+          "id": "fatigue",
+          "title": "Alertmoeheid",
+          "teach": [
+            "Zodra de data stromen, is het verleidelijk om bij elke afwijking een alert te sturen. Alertmoeheid (alert fatigue) is het gevolg: mensen krijgen zo veel alerts dat ze ze niet meer lezen, en de alert die ertoe doet verdrinkt.\n\nProcesbesturing kent hetzelfde probleem met alarmen; de richtlijn EEMUA 191 noemt ongeveer één alarm per 10 minuten per operator bij normaal bedrijf zeer waarschijnlijk acceptabel (zie Procestechniek, eng.process). Alerts uit een dataplatform verdienen dezelfde discipline."
+          ],
+          "why": [
+            "Mensen kunnen maar aan een beperkt aantal dingen aandacht geven. Betekenen de meeste alerts niets, dan leren mensen ze overslaan, en de zeldzame alert die ertoe doet wordt met de rest overgeslagen."
+          ],
+          "simpler": [
+            "Denk aan de jongen die wolf riep. Na genoeg vals alarm kwam niemand meer toen de wolf er echt was. Een alertsysteem dat steeds afgaat leert mensen hetzelfde: ze stoppen met kijken."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "tests",
+          "title": "Drie toetsen voor een alert",
+          "teach": [
+            "Een goede alert slaagt voor drie tests. Hij vraagt om actie (actionable): iemand kan en moet nu iets doen. Hij heeft een eigenaar: één benoemde rol, geen mailinglijst. En hij is zeldzaam genoeg om serieus genomen te worden.\n\nAls niemand erop zou handelen, is het informatie. Dan hoort het op een dashboard of in een dagrapport, niet in een alert."
+          ],
+          "why": [
+            "Een alert onderbreekt iemand, dus hij moet die onderbreking terugverdienen. Kan niemand handelen, heeft niemand hem in beheer, of gaat hij constant af, dan kost de onderbreking meer dan hij oplevert."
+          ],
+          "simpler": [
+            "Een telefoontje midden in de nacht is alleen acceptabel als er iets dringends moet gebeuren, de juiste persoon wordt gebeld, en het niet elke nacht gebeurt. Een alert die deze toetsen niet haalt had een notitie in het ochtendrapport moeten zijn."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "threshold",
+          "title": "Waar de drempel hoort",
+          "teach": [
+            "Leg de alertdrempel, de waarde waarbij hij afgaat, op de eigen variatie van het proces, niet op het doel. Een doel zegt waar je wilt zijn; normale variatie zegt wanneer er echt iets veranderd is. Regelgrenzen (control limits) uit statistische procesbeheersing (zie eng.spc) doen precies dat; op een kaart met uur- of dagwaarden is één punt daarbuiten al een signaal.\n\nVoeg bij snelle sensorwaarden persistentie toe: alleen alarmeren als de waarde bijvoorbeeld drie aflezingen achter elkaar buiten de grens blijft, zodat één ruizige aflezing niemand wakker maakt."
+          ],
+          "why": [
+            "Elk proces schommelt een beetje rond zijn gemiddelde. Een drempel binnen die schommeling gaat af op ruis; een drempel erbuiten alleen als er echt iets veranderd is. Een doel negeert de schommeling helemaal."
+          ],
+          "simpler": [
+            "Denk aan een waterkoker waarvan de temperatuur een beetje schommelt. Gaat het alarm bij elke kleine verandering af, dan luister je niet meer. Zet je het net buiten de gebruikelijke schommeling, dan rinkelt het alleen als er echt iets anders is. Een doel is waar je hoopt dat de temperatuur blijft, niet waar hij normaal varieert."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "route",
+          "title": "Groeperen en escaleren",
+          "teach": [
+            "Ontwerp de route. Bundel verwante alerts in één bericht, zodat tien sensoren op één machine één alert geven, niet tien. Gebruik escalatie: reageert de eerste eigenaar niet binnen een afgesproken tijd, dan gaat de alert naar het volgende niveau.\n\nMeet de alertprecisie: het aandeel alerts dat tot een echte actie leidde. Een team dat op 5% van zijn alerts handelt, krijgt 95% ruis."
+          ],
+          "why": [
+            "Tien sensoren aan één machine delen meestal één oorzaak, dus tien berichten zijn eigenlijk één probleem dat tien keer wordt verteld. Meten hoeveel alerts tot actie leidden laat zien of de opzet de aandacht waard is die hij kost."
+          ],
+          "simpler": [
+            "Breekt er brand uit in een gebouw, dan wil je één duidelijk telefoontje naar de brandweer, geen tien telefoontjes vanaf de verdiepingen. Neemt niemand op, dan gaat het gesprek naar de volgende. Tellen hoeveel gesprekken echte hulp opleverden laat zien of het systeem werkt."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "review",
+          "title": "Regels snoeien",
+          "teach": [
+            "Waar experts over discussiëren: wie alerts mag toevoegen. Mag iedereen het, dan vermenigvuldigen ze; mag alleen een centraal team het, dan komen nuttige alerts er nooit. Veel locaties lopen elke maand alle alerts na en schrappen die waar niemand op handelde.\n\nTypische fout: alerts op KPI-doelen, zoals OEE onder 75%, die elke dienst afgaan omdat het doel ambitieus is. De scherpe vraag: “Wat heeft iemand gedaan de laatste tien keer dat deze alert afging?”"
+          ],
+          "why": [
+            "Regels worden alleen toegevoegd, omdat elke regel nuttig lijkt als hij wordt geschreven. Regelmatig kijken wat mensen met elke alert deden haalt de regels weg die geen aandacht meer verdienden."
+          ],
+          "simpler": [
+            "Denk aan een kledingkast waar alleen maar nieuwe kleren bij komen. Na een paar jaar vind je niets meer. Af en toe haal je eruit wat niet is gedragen. Een alertlijst heeft dezelfde opruiming nodig: schrap de regels waar niemand iets mee deed."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Een voedingsfabriek heeft 85 alertregels in haar dataplatform: OEE onder het doel, afkeur boven het doel, temperaturen buiten de grenzen, elk per mail naar een lijst van 30 mensen. Vorige week leverde dat 1.260 mails op. Een echte koelstoring op lijn 4 werd pas door de volgende dienst opgemerkt, terwijl er wel een alert was verstuurd.\n\nDe operationeel manager vraagt je “de alerts werkend te krijgen”.",
+            "ask": "Wat zou jij nu doen?",
+            "reveal": "Zet de 85 regels op een rij met hoe vaak elke regel vorige maand afging en hoe vaak iemand handelde. Maak van elke regel waar niemand op handelt een dashboarditem, vooral die op KPI-doelen.\n\nGeef de rest elk één eigenaar, leg de drempel op de normale variatie, eis persistentie en bundel alerts per machine. Stuur veiligheids- en kwaliteitskritische alerts, zoals de koeling, naar een telefoon met escalatie. Meet daarna elke maand de alertprecisie en loop de regels na met hun eigenaren."
+          },
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Een voedingsfabriek heeft 85 alertregels in haar dataplatform: OEE onder het doel, afkeur boven het doel, temperaturen buiten de grenzen, elk per mail naar een lijst van 30 mensen. Vorige week leverde dat 1.260 mails op. Een echte koelstoring op lijn 4 werd pas door de volgende dienst opgemerkt, terwijl er wel een alert was verstuurd.\n\nDe operationeel manager vraagt je “de alerts werkend te krijgen”.",
-        "ask": "Wat zou jij nu doen?",
-        "reveal": "Zet de 85 regels op een rij met hoe vaak elke regel vorige maand afging en hoe vaak iemand handelde. Maak van elke regel waar niemand op handelt een dashboarditem, vooral die op KPI-doelen.\n\nGeef de rest elk één eigenaar, leg de drempel op de normale variatie, eis persistentie en bundel alerts per machine. Stuur veiligheids- en kwaliteitskritische alerts, zoals de koeling, naar een telefoon met escalatie. Meet daarna elke maand de alertprecisie en loop de regels na met hun eigenaren."
-      },
       "said": "Wat de onderhoudsleider zegt: “Als alles een alert is, is niets een alert. Geef me er drie per dag die ik niet kan negeren.”",
       "recall": [
         {
-          "q": "Een fabriek draait drie diensten per dag, zeven dagen per week. Het dataplatform verstuurde vorige week 1.260 alerts. Hoeveel alerts is dat gemiddeld per dienst?",
-          "number": 60,
-          "tolerance": 0.5,
-          "unit": "alerts",
-          "hint": "Tel eerst hoeveel diensten de fabriek in die week draaide.",
-          "why": "3 × 7 = 21 diensten; 1.260 ÷ 21 = 60 alerts per dienst, veel te veel om te lezen."
+          "q": "Een dataplatform stuurt in een week 1.260 alerts naar een fabriek die drie diensten per dag en zeven dagen per week draait. Wat doet die hoeveelheid met de ontvangers?",
+          "why": "Verdeeld over de diensten zijn het er zo’n zestig per dienst, veel meer dan iemand leest. Mensen filteren ze weg, en de ene echte alert raakt tussen de rest zoek.",
+          "options": [
+            "Mensen lezen ze, want meer alerts houden hen alert",
+            "Niemand kan er zoveel per dienst lezen, dus de belangrijke verdrinkt",
+            "De hoeveelheid doet minder ter zake dan de kleur van de e-mails",
+            "Het aantal is prima zolang de e-mails naar een verzendlijst gaan"
+          ],
+          "answer": "Niemand kan er zoveel per dienst lezen, dus de belangrijke verdrinkt"
         },
         {
           "q": "Een systeem stuurt een melding naar het onderhoudsteam. Wanneer is dat een alert die echt om actie vraagt?",
@@ -1335,6 +1796,36 @@ export default {
           ],
           "answer": "De meeste alerts zijn ruis en moeten weg",
           "why": "Een alertprecisie van 5% betekent dat 95% van de alerts tot niets leidde: snoeien en opnieuw afstellen."
+        },
+        {
+          "q": "Welke van deze dingen houden een alertsysteem bruikbaar? Kies alle juiste.",
+          "kind": "all",
+          "options": [
+            "De alerts van één machine groeperen in één bericht",
+            "Een nieuwe alertregel toevoegen als iemand erom vraagt",
+            "Escaleren naar het volgende niveau als de eigenaar niet op tijd reageert",
+            "De alerts naar een verzendlijst sturen zodat iemand ze ziet",
+            "De alerts maandelijks beoordelen en wegdoen waar niemand iets mee deed"
+          ],
+          "answers": [
+            "De alerts van één machine groeperen in één bericht",
+            "Escaleren naar het volgende niveau als de eigenaar niet op tijd reageert",
+            "De alerts maandelijks beoordelen en wegdoen waar niemand iets mee deed"
+          ],
+          "why": "Groeperen snijdt ruis weg, escaleren zorgt dat iemand reageert, en een maandelijkse beoordeling snoeit de regels. Een verzendlijst betekent dat niemand eigenaar is, en ongecontroleerde nieuwe regels vermenigvuldigen."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Een fabriek heeft 85 alertregels en niemand leest ze. Zet deze stappen op volgorde, van eerst naar laatst.",
+          "kind": "order",
+          "items": [
+            "Elke regel opsommen met hoe vaak hij afging en hoe vaak iemand handelde",
+            "De regels waar niemand op handelt omzetten in dashboarditems",
+            "De rest één eigenaar geven en een drempel op basis van normale variatie",
+            "Elke maand de alertprecisie meten"
+          ],
+          "why": "Zoek eerst uit wat echt wordt gebruikt. Zet dan wat niemand opvolgt op een dashboard, stem de rest af met een eigenaar en een goede drempel, en blijf de precisie meten."
         }
       ],
       "situation": {

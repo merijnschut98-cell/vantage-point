@@ -952,26 +952,105 @@ export default {
           "why": "In a few seconds nobody reads 24 tiles. Without a clear focus, the numbers that matter disappear."
         }
       ],
-      "teach": [
-        "Stephen Few, a well-known writer on dashboard design, defines a dashboard as a visual display of the most important information needed to reach one or more objectives, arranged on a single screen so it can be monitored at a glance.\n\nThree things follow. A dashboard serves a purpose and an audience. It shows only the most important numbers. And it is for monitoring, not for digging; digging belongs in a separate report.",
-        "A KPI, a key performance indicator, is a number that shows whether you are on track for a goal: OEE, first-pass yield, on-time delivery. A KPI without a target and a trend says little: “OEE 71%” is good or bad only next to “target 75%, rising for six weeks”.\n\nPractitioners often advise a handful of KPIs per dashboard, roughly five to nine; that is a rule of thumb from experience, not a law. How to define each KPI so nobody argues is in Performance management.",
-        "Mix lagging and leading indicators. A lagging indicator shows the result after the fact, such as last week’s scrap rate. A leading indicator moves before the result does, such as the share of changeovers done to the standard, or the number of open maintenance actions.\n\nLagging indicators tell you whether you won; leading indicators tell you what to do on Monday.",
-        "Edward Tufte, a statistician known for his books on charts, coined the data-ink ratio: the share of the ink on a chart that shows data. Raise it by removing what does not: 3D effects, heavy gridlines, backgrounds. Decoration that adds nothing he called chartjunk.\n\nIn practice: a simple bar or line with the target as a thin line beats a gauge, which uses a lot of space for one number.",
-        "What experts argue about: Few insists on one screen without scrolling; others say phones and drill-downs make that outdated. Most agree that the first screen must answer the main question.\n\nTypical failure: a dashboard built from what data exist, not from what someone must decide. The sharp question: “Who looks at this, in which meeting, and what do they decide with it?”"
+      "parts": [
+        {
+          "id": "purpose",
+          "title": "What a dashboard is for",
+          "teach": [
+            "Stephen Few, a well-known writer on dashboard design, defines a dashboard as a visual display of the most important information needed to reach one or more objectives, arranged on a single screen so it can be monitored at a glance.\n\nThree things follow. A dashboard serves a purpose and an audience. It shows only the most important numbers. And it is for monitoring, not for digging; digging belongs in a separate report."
+          ],
+          "why": [
+            "A glance takes in only a few things. A screen that mixes monitoring with digging makes the reader hunt, so Few keeps them apart: the dashboard shows the state, a report holds the detail."
+          ],
+          "simpler": [
+            "Think of the dashboard of a car. It shows speed, fuel and warning lights, so you see at a glance whether all is well. It does not show the full engine log; for that you go to the garage. A plant dashboard is the same: a quick look, with the detail kept elsewhere."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "kpi",
+          "title": "KPI, target and trend",
+          "teach": [
+            "A KPI, a key performance indicator, is a number that shows whether you are on track for a goal: OEE, first-pass yield, on-time delivery. A KPI without a target and a trend says little: “OEE 71%” is good or bad only next to “target 75%, rising for six weeks”.\n\nPractitioners often advise a handful of KPIs per dashboard, roughly five to nine; that is a rule of thumb from experience, not a law. How to define each KPI so nobody argues is in Performance management."
+          ],
+          "why": [
+            "A bare number has nothing to be compared with. The target says where you want to be and the trend says where you are heading, so together they turn a number into a message."
+          ],
+          "simpler": [
+            "Imagine a friend telling you how many kilos he weighs. You cannot tell whether that is good news. Add his goal and the last few weeks, and you know whether he is on track. A KPI works the same way."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "lead",
+          "title": "Lagging and leading",
+          "teach": [
+            "Mix lagging and leading indicators. A lagging indicator shows the result after the fact, such as last week’s scrap rate. A leading indicator moves before the result does, such as the share of changeovers done to the standard, or the number of open maintenance actions.\n\nLagging indicators tell you whether you won; leading indicators tell you what to do on Monday."
+          ],
+          "why": [
+            "A result can only be reported after it has happened, so it comes too late to change. A leading indicator measures something that causes the result, so it moves first and leaves time to act."
+          ],
+          "simpler": [
+            "Think of a football match. The final score is the lagging number: it tells you who won, when nothing can change any more. The shots on goal are the leading number: they show how the match is going while you can still switch tactics."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "ink",
+          "title": "Less ink, more data",
+          "teach": [
+            "Edward Tufte, a statistician known for his books on charts, coined the data-ink ratio: the share of the ink on a chart that shows data. Raise it by removing what does not: 3D effects, heavy gridlines, backgrounds. Decoration that adds nothing he called chartjunk.\n\nIn practice: a simple bar or line with the target as a thin line beats a gauge, which uses a lot of space for one number."
+          ],
+          "why": [
+            "Every extra stroke, shade or effect competes with the data for the eye. The reader has to look past the decoration to reach the numbers, so removing it makes the chart faster to read."
+          ],
+          "simpler": [
+            "Think of a road sign. It has a simple picture and nothing else, so you understand it in a flash. Imagine the same sign covered in extra pictures and shadows: you would miss the message. A chart works like the sign; keep what carries the message."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "decide",
+          "title": "Who decides what",
+          "teach": [
+            "What experts argue about: Few insists on one screen without scrolling; others say phones and drill-downs make that outdated. Most agree that the first screen must answer the main question.\n\nTypical failure: a dashboard built from what data exist, not from what someone must decide. The sharp question: “Who looks at this, in which meeting, and what do they decide with it?”"
+          ],
+          "why": [
+            "A dashboard built from the data that happen to exist answers nobody’s question. Starting from the decision someone must take tells you which few numbers belong on the screen."
+          ],
+          "simpler": [
+            "Before you pack a bag, you ask where you are going. A beach trip and a ski trip need different things. Before you build a dashboard, ask who will use it and what they decide. That tells you what to put on it."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "A plant manager asks you to improve a dashboard with 24 tiles that nobody uses.\n\nStep 1: ask who uses it and when. Answer: the plant manager, in the 15-minute morning meeting. Step 2: ask what he decides there: which line gets help today. Step 3: keep the numbers that support that decision: OEE per line yesterday against target, the biggest loss per line, safety incidents and late orders. Step 4: show each as a bar with a thin target line and a six-week trend, without gauges or 3D. Step 5: move the other tiles to a report behind a click. After two weeks, ask whether the meeting got shorter."
+          },
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "A plant manager asks you to improve a dashboard with 24 tiles that nobody uses.\n\nStep 1: ask who uses it and when. Answer: the plant manager, in the 15-minute morning meeting. Step 2: ask what he decides there: which line gets help today. Step 3: keep the numbers that support that decision: OEE per line yesterday against target, the biggest loss per line, safety incidents and late orders. Step 4: show each as a bar with a thin target line and a six-week trend, without gauges or 3D. Step 5: move the other tiles to a report behind a click. After two weeks, ask whether the meeting got shorter."
-      },
       "said": "What the plant manager says: “I don’t need forty numbers. I need to know which line needs me today.”",
       "recall": [
         {
-          "q": "The scrap rate on five days with equal production was 1.2%, 1.8%, 1.5%, 2.4% and 1.6%. What was the scrap rate for the week, in %?",
-          "number": 1.7,
-          "tolerance": 0.05,
-          "unit": "%",
-          "hint": "With equal volumes each day, every day weighs the same: add the five rates and divide.",
-          "why": "(1.2 + 1.8 + 1.5 + 2.4 + 1.6) ÷ 5 = 8.5 ÷ 5 = 1.7%. With unequal volumes you would weight by volume."
+          "q": "A plant dashboard shows the tile “OEE 71%”. The manager asks whether that is good. What do you need next to the number to answer him?",
+          "why": "A number is good or bad only against a goal, and the trend shows whether it is getting better. Size and colour add nothing to the meaning.",
+          "options": [
+            "A target and the trend of the last weeks",
+            "A larger tile in a brighter colour",
+            "The OEE figures of the other plants in the group",
+            "A gauge with a needle in place of the number"
+          ],
+          "answer": "A target and the trend of the last weeks"
         },
         {
           "q": "Which is a leading indicator for scrap?",
@@ -1005,6 +1084,48 @@ export default {
           ],
           "answer": "Monitoring the key numbers at a glance",
           "why": "Few separates monitoring, which is what a dashboard is for, from analysis, which belongs in reports."
+        },
+        {
+          "q": "Which of these questions belong before you build a dashboard? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Who looks at it, and in which meeting?",
+            "Which data are easiest to pull from the MES?",
+            "What will they decide with it?",
+            "How many gauges can fit on one screen?",
+            "Which numbers support that decision?"
+          ],
+          "answers": [
+            "Who looks at it, and in which meeting?",
+            "What will they decide with it?",
+            "Which numbers support that decision?"
+          ],
+          "why": "A dashboard serves a decision: who, in which meeting, which numbers. What is easy to pull and how many gauges fit are the wrong starting points."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to its meaning.",
+          "kind": "match",
+          "pairs": [
+            [
+              "KPI",
+              "A number that shows whether you are on track for a goal"
+            ],
+            [
+              "Lagging indicator",
+              "Shows the result after the fact"
+            ],
+            [
+              "Leading indicator",
+              "Moves before the result does"
+            ],
+            [
+              "Chartjunk",
+              "Decoration that adds no information"
+            ]
+          ],
+          "why": "A KPI shows progress to a goal. A lagging indicator reports the result; a leading one moves earlier. Chartjunk is ink that carries no data."
         }
       ],
       "situation": {
@@ -1062,26 +1183,106 @@ export default {
           "why": "Weighted by planned time the plant OEE is (9 + 54) ÷ 100 = 63%, not 75%."
         }
       ],
-      "teach": [
-        "Power BI, Microsoft’s reporting tool, has three layers. Power Query fetches and shapes data: connecting to a database or file, removing columns, merging tables. The semantic model holds the cleaned tables, their relationships and the calculations; Microsoft called it a dataset until 2023. The report is the pages of visuals on top.\n\nMost errors live in the first two layers, not in the visuals.",
-        "A good semantic model is a star schema: a fact table of events, such as stops or produced parts, surrounded by dimension tables for machine, product, date and shift. IT fundamentals (eng.itbasics) explains the star schema and why careless joins double-count.\n\nGet the model right first; a messy model makes every visual slow and every number suspect.",
-        "Calculations are written in DAX, Power BI’s formula language. A DAX measure calculates at the moment you look, for whatever filter is active: OEE for line 3 in week 44. A calculated column calculates once per row when the data load, like a column in Excel.\n\nRatios such as OEE, scrap rate and on-time delivery must be measures that divide sums, in DAX: DIVIDE(sum of fully productive time, sum of planned time). Averaging daily percentages gives the wrong answer when days or lines differ in size.",
-        "Data in the Power BI service, the cloud side, only update on refresh. A scheduled refresh runs at set times: up to 8 a day with a Pro licence and up to 48 with Premium Per User or a Premium or Fabric capacity, according to Microsoft’s documentation. Data from servers inside the plant pass through an on-premises data gateway.\n\nSo a report is never “live” unless it is built for it; it shows the state at the last refresh.",
-        "What experts argue about: self-service, where every analyst builds a model, versus one certified model that many reports share. Self-service is fast; a shared model keeps one definition of OEE.\n\nTypical failure: OEE as a calculated column, summarised with “average”. The sharp question: “Is this KPI a measure that divides sums, and when was the data last refreshed?”"
+      "parts": [
+        {
+          "id": "layers",
+          "title": "Three layers",
+          "teach": [
+            "Power BI, Microsoft’s reporting tool, has three layers. Power Query fetches and shapes data: connecting to a database or file, removing columns, merging tables. The semantic model holds the cleaned tables, their relationships and the calculations; Microsoft called it a dataset until 2023. The report is the pages of visuals on top.\n\nMost errors live in the first two layers, not in the visuals."
+          ],
+          "why": [
+            "Data flow through steps, and a mistake made early is carried into everything built on it. That is why most errors sit in fetching and modelling, long before a visual is drawn."
+          ],
+          "simpler": [
+            "Think of a kitchen. One person buys and prepares the ingredients, another keeps them organised on shelves and in recipes, and the waiter serves the plates. If the ingredients are wrong, no plating can fix the dish. Power Query prepares, the model organises, the report serves."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "star",
+          "title": "The star schema",
+          "teach": [
+            "A good semantic model is a star schema: a fact table of events, such as stops or produced parts, surrounded by dimension tables for machine, product, date and shift. IT fundamentals (eng.itbasics) explains the star schema and why careless joins double-count.\n\nGet the model right first; a messy model makes every visual slow and every number suspect."
+          ],
+          "why": [
+            "A central table of events with small lookup tables around it means each fact is stored once and found by one route. Careless links between tables give more than one route, and then the same hours are counted twice."
+          ],
+          "simpler": [
+            "Think of a wheel with a hub and spokes. The hub is the list of everything that happened. Each spoke is a small list that tells you who, what and when. Because there is one route from the hub to each spoke, nothing is counted twice."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "measure",
+          "title": "Measures that divide sums",
+          "teach": [
+            "Calculations are written in DAX, Power BI’s formula language. A DAX measure calculates at the moment you look, for whatever filter is active: OEE for line 3 in week 44. A calculated column calculates once per row when the data load, like a column in Excel.\n\nRatios such as OEE, scrap rate and on-time delivery must be measures that divide sums, in DAX: DIVIDE(sum of fully productive time, sum of planned time). Averaging daily percentages gives the wrong answer when days or lines differ in size."
+          ],
+          "why": [
+            "A percentage of sums depends on which rows are in view. A measure is recalculated for the filter on screen, so it divides the right sums each time; a stored column fixes one answer per row and cannot."
+          ],
+          "simpler": [
+            "Think of a class average. For one pupil it is just their own mark. For a class you add the marks and divide by the pupils in that class. You cannot simply average the percentages of two classes of different sizes. A measure does the adding and dividing for whatever group you pick."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "You build a weekly OEE page for two lines. Line 1 had 100 planned hours and 70 hours of fully productive time; line 2 had 20 planned hours and 18 fully productive hours.\n\nStep 1, per line: line 1 = 70 ÷ 100 = 70%; line 2 = 18 ÷ 20 = 90%. Step 2, the wrong total: averaging the percentages gives (70 + 90) ÷ 2 = 80%. Step 3, the right total: divide the sums, (70 + 18) ÷ (100 + 20) = 88 ÷ 120 ≈ 73%. Step 4: write OEE as a DAX measure that divides summed fully productive time by summed planned time, so every filter, from one shift to the whole plant, gives the right number."
+          },
+          "ask": [
+            "r0",
+            "r1"
+          ]
+        },
+        {
+          "id": "refresh",
+          "title": "Refresh and gateway",
+          "teach": [
+            "Data in the Power BI service, the cloud side, only update on refresh. A scheduled refresh runs at set times: up to 8 a day with a Pro licence and up to 48 with Premium Per User or a Premium or Fabric capacity, according to Microsoft’s documentation. Data from servers inside the plant pass through an on-premises data gateway.\n\nSo a report is never “live” unless it is built for it; it shows the state at the last refresh."
+          ],
+          "why": [
+            "The report keeps a stored copy of the data. Only a refresh copies new data in, and each one takes capacity, so the service allows a limited number a day."
+          ],
+          "simpler": [
+            "Think of a newspaper. It shows the world as it was when it was printed, however long you keep looking. A new edition has to be printed to show anything new. A scheduled refresh is the printing of a new edition."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "shared",
+          "title": "One shared model",
+          "teach": [
+            "What experts argue about: self-service, where every analyst builds a model, versus one certified model that many reports share. Self-service is fast; a shared model keeps one definition of OEE.\n\nTypical failure: OEE as a calculated column, summarised with “average”. The sharp question: “Is this KPI a measure that divides sums, and when was the data last refreshed?”"
+          ],
+          "why": [
+            "If every analyst writes their own formula, two reports can define OEE differently. One shared model holds one definition, so every report that uses it gives the same answer."
+          ],
+          "simpler": [
+            "Imagine every cook in a canteen using a different recipe for the same soup. Customers would taste a different soup each day. One shared recipe book gives the same soup every time. A shared model does that for a KPI."
+          ],
+          "ask": [
+            "r5"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "You build a weekly OEE page for two lines. Line 1 had 100 planned hours and 70 hours of fully productive time; line 2 had 20 planned hours and 18 fully productive hours.\n\nStep 1, per line: line 1 = 70 ÷ 100 = 70%; line 2 = 18 ÷ 20 = 90%. Step 2, the wrong total: averaging the percentages gives (70 + 90) ÷ 2 = 80%. Step 3, the right total: divide the sums, (70 + 18) ÷ (100 + 20) = 88 ÷ 120 ≈ 73%. Step 4: write OEE as a DAX measure that divides summed fully productive time by summed planned time, so every filter, from one shift to the whole plant, gives the right number."
-      },
       "said": "What the analyst says: “Never average a percentage. Sum the top, sum the bottom, then divide.”",
       "recall": [
         {
-          "q": "Line 1: 20 planned hours at 60% OEE. Line 2: 80 planned hours at 90% OEE. What is the combined OEE, weighted by planned time, in %?",
-          "number": 84,
-          "tolerance": 0.5,
-          "unit": "%",
-          "hint": "Turn each OEE back into fully productive hours, add them, and divide by all planned hours.",
-          "why": "0.60 × 20 = 12 h and 0.90 × 80 = 72 h of fully productive time; 84 ÷ 100 = 84%. The plain average, 75%, is wrong."
+          "q": "Line 1 ran 20 planned hours at 60% OEE and line 2 ran 80 planned hours at 90% OEE. How should Power BI build the plant OEE from them?",
+          "why": "A ratio is built from sums: the hours of productive time of both lines over the hours planned. The plain average, 75%, gives the small line the same weight as the large one.",
+          "options": [
+            "Take the plain average of the two OEE percentages",
+            "Divide the total productive time by the total planned time",
+            "Take the OEE of the line with the most planned hours",
+            "Add the two percentages and divide by the number of lines"
+          ],
+          "answer": "Divide the total productive time by the total planned time"
         },
         {
           "q": "What is the difference between a measure and a calculated column in Power BI?",
@@ -1115,6 +1316,58 @@ export default {
           ],
           "answer": "Power Query",
           "why": "Power Query connects, cleans and merges; DAX calculates in the model; the gateway only passes data through."
+        },
+        {
+          "q": "Which statements describe a good semantic model for a performance report? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "A fact table of events such as stops or produced parts",
+            "A messy model is harmless as long as the visuals look neat",
+            "Dimension tables for machine, product, date and shift",
+            "One huge flat table that repeats the machine data on the rows",
+            "The visuals matter more than the model underneath"
+          ],
+          "answers": [
+            "A fact table of events such as stops or produced parts",
+            "Dimension tables for machine, product, date and shift"
+          ],
+          "why": "A star schema has a fact table of events and dimension tables around it. A messy model makes visuals slow and numbers suspect, whatever the visuals look like."
+        },
+        {
+          "q": "Five analysts each built their own OEE model, and the plant manager sees different OEE figures in different reports. What fixes this best?",
+          "options": [
+            "A rule that analysts may not build reports any more",
+            "A calculated column that averages the daily percentages",
+            "One certified semantic model that the reports share",
+            "A longer refresh schedule for the existing reports"
+          ],
+          "answer": "One certified semantic model that the reports share",
+          "why": "Different figures come from different definitions. One shared model keeps one definition of OEE, at the price of some speed in building new reports."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each Power BI part to its job.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Power Query",
+              "Fetches and shapes the data"
+            ],
+            [
+              "Semantic model",
+              "Holds the tables, relationships and calculations"
+            ],
+            [
+              "Report",
+              "The pages of visuals on top"
+            ],
+            [
+              "Scheduled refresh",
+              "Copies new data in at set times"
+            ]
+          ],
+          "why": "Power Query prepares the data, the semantic model organises and calculates, the report shows, and the refresh brings new data in."
         }
       ],
       "situation": {
@@ -1172,28 +1425,108 @@ export default {
           "why": "He needs to know now, in the shift, so he can still act. The other displays come too late and show too much."
         }
       ],
-      "teach": [
-        "A shop-floor screen and a management report answer different questions. The screen at the line asks: are we on plan right now, and if not, what is the problem? The management report asks: where are the structural losses, and where do we put attention and money?\n\nMixing them is the most common mistake: a management report on a 55-inch screen above the line, full of filters nobody can click.",
-        "Many Lean plants run tiered meetings: tier 1 at the line at the start of each shift, tier 2 for the department, tier 3 for the plant, each passing up the problems it cannot solve. How the ladder runs is in Land (Tiered meetings and escalation).\n\nEach tier needs its own view. Tier 1 needs this shift and this hour; tier 2 yesterday and this week; tier 3 trends, Pareto charts and actions over weeks.",
-        "The classic tier-1 display is the hour-by-hour chart: per hour the plan, the actual, the gap and a short reason (see Performance management, A performance board that steers). Its power is that the team sees it fill and acts within the hour.\n\nAn andon is the signal a worker or machine gives when something is wrong, often a light or a sound, so help comes fast. A screen can show andon calls, but should not replace the call itself.",
-        "Visual management means making normal and abnormal visible at a glance. Rule of thumb: anyone walking past should see in a few seconds whether things are on plan. So: large numbers readable from several metres, few colours, the target visible, no scrolling.\n\nDo not rely on red and green alone: roughly 1 in 12 men has a red-green colour vision deficiency. Add a symbol or text. A management report can carry more detail and allow drill-down: clicking from a total into its parts.",
-        "What experts argue about: automatic screens or hand-written boards. Screens are always up to date; writing by hand makes the team think about each hour and own the number. Many plants automate the counting and keep the reasons by hand.\n\nTypical failure: the screen shows OEE, a number the team cannot change within the hour. The sharp question: “What can the people who look at this screen change in the next hour, and does the screen show it?”"
+      "parts": [
+        {
+          "id": "question",
+          "title": "Two screens, two questions",
+          "teach": [
+            "A shop-floor screen and a management report answer different questions. The screen at the line asks: are we on plan right now, and if not, what is the problem? The management report asks: where are the structural losses, and where do we put attention and money?\n\nMixing them is the most common mistake: a management report on a 55-inch screen above the line, full of filters nobody can click."
+          ],
+          "why": [
+            "A screen at the line is read in seconds by someone who can act now; a report is studied at a desk. The moment of use decides what the reader can take in."
+          ],
+          "simpler": [
+            "Think of a car dashboard and a service report from the garage. While driving you glance at speed and fuel. The garage report, with all the detail, is for sitting down afterwards. Showing the garage report on the car dashboard would only get in the way."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "tiers",
+          "title": "Tiers and their views",
+          "teach": [
+            "Many Lean plants run tiered meetings: tier 1 at the line at the start of each shift, tier 2 for the department, tier 3 for the plant, each passing up the problems it cannot solve. How the ladder runs is in Land (Tiered meetings and escalation).\n\nEach tier needs its own view. Tier 1 needs this shift and this hour; tier 2 yesterday and this week; tier 3 trends, Pareto charts and actions over weeks."
+          ],
+          "why": [
+            "A problem should be solved at the lowest level that can solve it, and passed up only when it cannot. Each level needs the time span it can influence: the team this hour, the plant over weeks."
+          ],
+          "simpler": [
+            "Think of a school. A teacher handles a noisy class herself. If it keeps happening, she tells the head of department, and a problem for the whole school goes to the head teacher. Each level looks at a different time span and solves what it can."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "hour",
+          "title": "The hour-by-hour chart",
+          "teach": [
+            "The classic tier-1 display is the hour-by-hour chart: per hour the plan, the actual, the gap and a short reason (see Performance management, A performance board that steers). Its power is that the team sees it fill and acts within the hour.\n\nAn andon is the signal a worker or machine gives when something is wrong, often a light or a sound, so help comes fast. A screen can show andon calls, but should not replace the call itself."
+          ],
+          "why": [
+            "A number that fills in hour by hour gives the team a chance to react while the shift is still running. A figure that arrives next day only reports what can no longer be changed."
+          ],
+          "simpler": [
+            "Think of a marathon runner with a watch that shows the pace every kilometre. She can speed up or slow down in time. A watch that shows only the final time at the finish gives her nothing to act on."
+          ],
+          "ask": [
+            "r0",
+            "r3"
+          ]
+        },
+        {
+          "id": "visual",
+          "title": "Visible at a glance",
+          "teach": [
+            "Visual management means making normal and abnormal visible at a glance. Rule of thumb: anyone walking past should see in a few seconds whether things are on plan. So: large numbers readable from several metres, few colours, the target visible, no scrolling.\n\nDo not rely on red and green alone: roughly 1 in 12 men has a red-green colour vision deficiency. Add a symbol or text. A management report can carry more detail and allow drill-down: clicking from a total into its parts."
+          ],
+          "why": [
+            "People take in a screen at a glance only when it shows few things, large and in a fixed place. Colour alone fails for people who cannot tell red from green, so a symbol or text must repeat the message."
+          ],
+          "simpler": [
+            "A traffic light works because it is big, simple and in the same place. For people who cannot see colours, the red light is also on top and the green below. A plant screen should be as easy: big, few items, and a symbol next to the colour."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "automate",
+          "title": "Screen or whiteboard",
+          "teach": [
+            "What experts argue about: automatic screens or hand-written boards. Screens are always up to date; writing by hand makes the team think about each hour and own the number. Many plants automate the counting and keep the reasons by hand.\n\nTypical failure: the screen shows OEE, a number the team cannot change within the hour. The sharp question: “What can the people who look at this screen change in the next hour, and does the screen show it?”"
+          ],
+          "why": [
+            "A machine counts without effort but cannot say why the hour fell behind. Writing the reason makes the team look at the number and own it, so many plants automate the count and keep the reason human."
+          ],
+          "simpler": [
+            "A scoreboard in a sports hall counts the points by itself, so nobody has to. But the coach still talks to the players about why the points slipped. A shop-floor screen counts automatically; the team supplies the reason."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "A plant manager is proud of the new Power BI report: OEE per line, a Pareto chart of losses, weekly trends, eight filters. He wants it on large screens above every line “so operators see how they are doing”.\n\nThe operators work eight-hour shifts; the report refreshes at 06:00 and shows OEE up to yesterday.",
+            "ask": "What would you do next?",
+            "reveal": "Keep the report for the tier 2 and tier 3 meetings; it fits there. For the line, propose a separate screen built for the shift: per hour the plan, the actual and the gap, the current stop and its length, and andon calls, updated every few minutes from the machine data, with large numbers and no filters.\n\nAgree with the team leaders what they will do when an hour falls behind, and let the team add the reason. Test it on one line for a month before buying screens for all."
+          },
+          "ask": [
+            "r5"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "A plant manager is proud of the new Power BI report: OEE per line, a Pareto chart of losses, weekly trends, eight filters. He wants it on large screens above every line “so operators see how they are doing”.\n\nThe operators work eight-hour shifts; the report refreshes at 06:00 and shows OEE up to yesterday.",
-        "ask": "What would you do next?",
-        "reveal": "Keep the report for the tier 2 and tier 3 meetings; it fits there. For the line, propose a separate screen built for the shift: per hour the plan, the actual and the gap, the current stop and its length, and andon calls, updated every few minutes from the machine data, with large numbers and no filters.\n\nAgree with the team leaders what they will do when an hour falls behind, and let the team add the reason. Test it on one line for a month before buying screens for all."
-      },
       "said": "What the team leader says: “Yesterday’s OEE doesn’t help me. Tell me if we’re behind this hour.”",
       "recall": [
         {
-          "q": "A shift plan is 3,360 parts in 7 productive hours. What is the target per hour on the hour-by-hour chart?",
-          "number": 480,
-          "tolerance": 0.5,
-          "unit": "parts",
-          "hint": "Spread the shift plan evenly over the productive hours only.",
-          "why": "3,360 ÷ 7 = 480 parts an hour. Breaks are left out, so the target per hour is honest."
+          "q": "A shift plan is 3,360 parts over 7 productive hours, with breaks in between. How should the hour-by-hour chart set the target per hour?",
+          "why": "Dividing the plan over the hours that can produce keeps the target honest: breaks are left out, and a falling target would hide the gap the chart exists to show.",
+          "options": [
+            "The plan spread over the productive hours, breaks left out",
+            "The whole shift total repeated in the first hour",
+            "The best hour of last week used for the whole shift",
+            "A target that is lowered once an hour falls behind"
+          ],
+          "answer": "The plan spread over the productive hours, breaks left out"
         },
         {
           "q": "A team designs a tier-1 screen that will hang at the line. Which overview belongs on it?",
@@ -1227,6 +1560,55 @@ export default {
           ],
           "answer": "An andon: a signal to call for help",
           "why": "An andon, often a light or a sound, calls for help at once when there is a problem."
+        },
+        {
+          "q": "A plant manager wants to hang his new Power BI report, with eight filters, above line 3 for the operators. What is the main problem?",
+          "options": [
+            "The report answers a desk question, not what the line must do this hour",
+            "Power BI cannot show a report on a large screen",
+            "Operators dislike colour on a screen above their line",
+            "The report would need a licence for the line leader"
+          ],
+          "answer": "The report answers a desk question, not what the line must do this hour",
+          "why": "A management report answers where the structural losses are. The line needs to know whether it is on plan now, and nobody can click filters from the floor."
+        },
+        {
+          "q": "Which statements about automatic screens and hand-written boards are true? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "A screen stays up to date without anyone writing",
+            "A screen can replace the andon call itself",
+            "Writing by hand makes the team think about the hour",
+            "OEE is a good number for a screen the team must act on this hour",
+            "Many plants automate the count and keep the reasons by hand"
+          ],
+          "answers": [
+            "A screen stays up to date without anyone writing",
+            "Writing by hand makes the team think about the hour",
+            "Many plants automate the count and keep the reasons by hand"
+          ],
+          "why": "Screens are current and boards make the team own the number, so plants combine them. A screen shows andon calls but must not replace the call, and the team cannot change OEE within the hour."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each meeting to the view it needs.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Team leader at the line (tier 1)",
+              "This shift and this hour"
+            ],
+            [
+              "Department meeting (tier 2)",
+              "Yesterday and this week"
+            ],
+            [
+              "Plant meeting (tier 3)",
+              "Trends, Pareto charts and actions over weeks"
+            ]
+          ],
+          "why": "Each tier needs the time span it can influence: the line this hour, the department this week, the plant over weeks."
         }
       ],
       "situation": {
@@ -1280,28 +1662,107 @@ export default {
           "why": "Too many alerts teach people to ignore them, including the one that matters."
         }
       ],
-      "teach": [
-        "Once data flow, it is tempting to send an alert for every deviation. Alert fatigue is what follows: people get so many alerts that they stop reading them, and the one that matters drowns.\n\nProcess control has the same problem with alarms; the guideline EEMUA 191 treats about one alarm per 10 minutes per operator in normal running as very likely acceptable (see Process technology, eng.process). Alerts from a data platform deserve the same discipline.",
-        "A good alert passes three tests. It is actionable: someone can and must do something now. It has an owner: one named role, not a mailing list. And it is rare enough to be taken seriously.\n\nIf no one would act on it, it is information. It belongs on a dashboard or in a daily report, not in an alert.",
-        "Set the alert threshold, the value that triggers it, on the process’s own variation, not on the target. A target says where you want to be; normal variation says when something has really changed. Control limits from statistical process control (see eng.spc) do exactly that; on a chart of hourly or daily values, one point outside them is already a signal.\n\nFor fast sensor readings, add persistence: alert only when a value stays out for, say, three readings in a row, so one noisy reading wakes nobody.",
-        "Design the route. Group related alerts into one message, so ten sensors on one machine give one alert, not ten. Use escalation: if the first owner does not respond within a set time, the alert goes to the next level.\n\nMeasure alert precision: the share of alerts that led to a real action. A team that acts on 5% of its alerts gets 95% noise.",
-        "What experts argue about: who may add alerts. If anyone can, they multiply; if only a central team can, useful ones never get made. Many sites review all alerts monthly and remove those nobody acted on.\n\nTypical failure: alerts on KPI targets, such as OEE below 75%, that fire every shift because the target is ambitious. The sharp question: “What did someone do the last ten times this alert fired?”"
+      "parts": [
+        {
+          "id": "fatigue",
+          "title": "Alert fatigue",
+          "teach": [
+            "Once data flow, it is tempting to send an alert for every deviation. Alert fatigue is what follows: people get so many alerts that they stop reading them, and the one that matters drowns.\n\nProcess control has the same problem with alarms; the guideline EEMUA 191 treats about one alarm per 10 minutes per operator in normal running as very likely acceptable (see Process technology, eng.process). Alerts from a data platform deserve the same discipline."
+          ],
+          "why": [
+            "People can give attention to only so many things. When most alerts mean nothing, people learn to skip them, and the rare alert that matters is skipped with the rest."
+          ],
+          "simpler": [
+            "Remember the boy who cried wolf. After enough false alarms, nobody came when the wolf was real. An alert system that fires all the time trains people in the same way: they stop looking."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "tests",
+          "title": "Three tests for an alert",
+          "teach": [
+            "A good alert passes three tests. It is actionable: someone can and must do something now. It has an owner: one named role, not a mailing list. And it is rare enough to be taken seriously.\n\nIf no one would act on it, it is information. It belongs on a dashboard or in a daily report, not in an alert."
+          ],
+          "why": [
+            "An alert interrupts someone, so it must repay the interruption. If nobody can act, if nobody owns it, or if it fires constantly, the interruption costs more than it gives."
+          ],
+          "simpler": [
+            "A phone call at night is acceptable only if something urgent needs doing, the right person is called, and it does not happen night after night. An alert that fails these tests should have been a note in the morning report."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "threshold",
+          "title": "Where the threshold sits",
+          "teach": [
+            "Set the alert threshold, the value that triggers it, on the process’s own variation, not on the target. A target says where you want to be; normal variation says when something has really changed. Control limits from statistical process control (see eng.spc) do exactly that; on a chart of hourly or daily values, one point outside them is already a signal.\n\nFor fast sensor readings, add persistence: alert only when a value stays out for, say, three readings in a row, so one noisy reading wakes nobody."
+          ],
+          "why": [
+            "Every process wobbles a little around its average. A threshold inside that wobble fires on noise; one set outside it fires only when something has really changed. A target ignores the wobble altogether."
+          ],
+          "simpler": [
+            "Think of a kettle whose temperature wobbles a little. If the alarm goes off at every small change, you stop listening. Set it just outside the usual wobble and it rings only when something is truly different. A target is where you hope the temperature stays, not where it normally varies."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "route",
+          "title": "Grouping and escalation",
+          "teach": [
+            "Design the route. Group related alerts into one message, so ten sensors on one machine give one alert, not ten. Use escalation: if the first owner does not respond within a set time, the alert goes to the next level.\n\nMeasure alert precision: the share of alerts that led to a real action. A team that acts on 5% of its alerts gets 95% noise."
+          ],
+          "why": [
+            "Ten sensors on one machine usually share one cause, so ten messages are really one problem told ten times. Measuring how many alerts led to action shows whether the setup is worth the attention it takes."
+          ],
+          "simpler": [
+            "If a fire breaks out in a building, you want one clear call to the fire brigade, not ten phone calls from the floors. If nobody answers, the call goes to the next person. Counting how many calls led to real help tells you whether the system works."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "review",
+          "title": "Pruning the rules",
+          "teach": [
+            "What experts argue about: who may add alerts. If anyone can, they multiply; if only a central team can, useful ones never get made. Many sites review all alerts monthly and remove those nobody acted on.\n\nTypical failure: alerts on KPI targets, such as OEE below 75%, that fire every shift because the target is ambitious. The sharp question: “What did someone do the last ten times this alert fired?”"
+          ],
+          "why": [
+            "Rules only get added, because each looks useful when it is written. A regular look at what people did with each alert is what removes the rules that stopped earning attention."
+          ],
+          "simpler": [
+            "Think of a wardrobe that only ever gets new clothes. After a few years nothing can be found. Every so often you take out what has not been worn. An alert list needs the same clear-out: drop the rules that nobody acted on."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "A food plant set up 85 alert rules in its data platform: OEE below target, scrap above target, temperatures outside limits, each sent by e-mail to a list of 30 people. Last week they produced 1,260 e-mails. A real cooling failure on line 4 was noticed only by the next shift, although an alert had been sent.\n\nThe operations manager asks you to “make the alerts work”.",
+            "ask": "What would you do next?",
+            "reveal": "List the 85 rules with how often each fired last month and how often someone acted. Turn every rule nobody acts on into a dashboard item, especially those on KPI targets.\n\nFor the rest, give each one owner, base the threshold on normal variation, require persistence, and group alerts per machine. Route safety- and quality-critical ones, such as the cooling, to a phone with escalation. Then measure alert precision each month and review the rules with their owners."
+          },
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "A food plant set up 85 alert rules in its data platform: OEE below target, scrap above target, temperatures outside limits, each sent by e-mail to a list of 30 people. Last week they produced 1,260 e-mails. A real cooling failure on line 4 was noticed only by the next shift, although an alert had been sent.\n\nThe operations manager asks you to “make the alerts work”.",
-        "ask": "What would you do next?",
-        "reveal": "List the 85 rules with how often each fired last month and how often someone acted. Turn every rule nobody acts on into a dashboard item, especially those on KPI targets.\n\nFor the rest, give each one owner, base the threshold on normal variation, require persistence, and group alerts per machine. Route safety- and quality-critical ones, such as the cooling, to a phone with escalation. Then measure alert precision each month and review the rules with their owners."
-      },
       "said": "What the maintenance lead says: “When everything’s an alert, nothing is. Give me three a day I can’t ignore.”",
       "recall": [
         {
-          "q": "A plant runs three shifts a day, seven days a week. Its data platform sent 1,260 alerts last week. How many alerts is that per shift on average?",
-          "number": 60,
-          "tolerance": 0.5,
-          "unit": "alerts",
-          "hint": "First count how many shifts the plant ran in that week.",
-          "why": "3 × 7 = 21 shifts; 1,260 ÷ 21 = 60 alerts a shift, far too many to read."
+          "q": "A data platform sends 1,260 alerts in a week, to a plant that runs three shifts a day, seven days a week. What does that volume do to the people receiving them?",
+          "why": "Spread over the shifts, the alerts come to about sixty a shift, far more than anyone reads. People filter them out, and the one real alert is lost among the rest.",
+          "options": [
+            "People read them, because more alerts keep them attentive",
+            "Nobody can read that many per shift, so the important one drowns",
+            "The volume matters less than the colour of the e-mails",
+            "The count is fine as long as the e-mails go to a mailing list"
+          ],
+          "answer": "Nobody can read that many per shift, so the important one drowns"
         },
         {
           "q": "A system sends a message to the maintenance team. When is that an alert that really calls for action?",
@@ -1335,6 +1796,36 @@ export default {
           ],
           "answer": "Most alerts are noise and need pruning",
           "why": "An alert precision of 5% means 95% of the alerts led to nothing: prune and retune them."
+        },
+        {
+          "q": "Which of these keep an alert system useful? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Group the alerts of one machine into one message",
+            "Add a new alert rule whenever someone asks for one",
+            "Escalate to the next level if the owner does not respond in time",
+            "Send the alerts to a mailing list so someone sees them",
+            "Review the alerts monthly and remove those nobody acted on"
+          ],
+          "answers": [
+            "Group the alerts of one machine into one message",
+            "Escalate to the next level if the owner does not respond in time",
+            "Review the alerts monthly and remove those nobody acted on"
+          ],
+          "why": "Grouping cuts noise, escalation makes sure someone responds, and a monthly review prunes the rules. A list of recipients means nobody owns it, and unchecked new rules multiply."
+        }
+      ],
+      "practice": [
+        {
+          "q": "A plant has 85 alert rules and nobody reads them. Put these steps in order, from first to last.",
+          "kind": "order",
+          "items": [
+            "List each rule with how often it fired and how often someone acted",
+            "Turn the rules nobody acts on into dashboard items",
+            "Give the rest one owner and a threshold based on normal variation",
+            "Measure the alert precision every month"
+          ],
+          "why": "First find out what is really used. Then move what nobody acts on to a dashboard, tune the rest with an owner and a sound threshold, and keep measuring the precision."
         }
       ],
       "situation": {

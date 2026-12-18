@@ -4809,6 +4809,34 @@
       "iso",
       "multiply",
       "owner"
+    ],
+    "eng.industry40.kpi": [
+      "purpose",
+      "kpi",
+      "lead",
+      "ink",
+      "decide"
+    ],
+    "eng.industry40.powerbi": [
+      "layers",
+      "star",
+      "measure",
+      "refresh",
+      "shared"
+    ],
+    "eng.industry40.floor": [
+      "question",
+      "tiers",
+      "hour",
+      "visual",
+      "automate"
+    ],
+    "eng.industry40.alerts": [
+      "fatigue",
+      "tests",
+      "threshold",
+      "route",
+      "review"
     ]
   }
 }
