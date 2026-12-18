@@ -4877,6 +4877,118 @@
       "numbers",
       "fail",
       "sens"
+    ],
+    "eng.industry40.dimensions": [
+      "fit",
+      "complete",
+      "timely",
+      "accuracy",
+      "measure"
+    ],
+    "eng.industry40.machinedata": [
+      "auto",
+      "signal",
+      "retrofit",
+      "sampling",
+      "clean"
+    ],
+    "eng.industry40.mes": [
+      "job",
+      "master",
+      "oee",
+      "reason",
+      "trace"
+    ],
+    "eng.industry40.dqrules": [
+      "rules",
+      "source",
+      "iso",
+      "multiply",
+      "owner"
+    ],
+    "eng.industry40.kpi": [
+      "purpose",
+      "kpi",
+      "lead",
+      "ink",
+      "decide"
+    ],
+    "eng.industry40.powerbi": [
+      "layers",
+      "star",
+      "measure",
+      "refresh",
+      "shared"
+    ],
+    "eng.industry40.floor": [
+      "question",
+      "tiers",
+      "hour",
+      "visual",
+      "automate"
+    ],
+    "eng.industry40.alerts": [
+      "fatigue",
+      "tests",
+      "threshold",
+      "route",
+      "review"
+    ],
+    "eng.industry40.stack": [
+      "five",
+      "scales",
+      "truth",
+      "ot",
+      "tap"
+    ],
+    "eng.industry40.pipeline": [
+      "layers",
+      "elt",
+      "store",
+      "latency",
+      "lineage"
+    ],
+    "eng.industry40.ownership": [
+      "roles",
+      "contract",
+      "mesh",
+      "access",
+      "decide"
+    ],
+    "eng.industry40.case": [
+      "loss",
+      "tco",
+      "pilot",
+      "security",
+      "adoption"
+    ],
+    "eng.industry40.ml": [
+      "what",
+      "labels",
+      "data",
+      "overfit",
+      "law"
+    ],
+    "eng.industry40.predictive": [
+      "strategies",
+      "anomaly",
+      "rul",
+      "judge",
+      "start"
+    ],
+    "eng.industry40.vision": [
+      "kinds",
+      "limits",
+      "errors",
+      "training",
+      "shadow"
+    ],
+    "eng.industry40.twin": [
+      "kinds",
+      "des",
+      "valid",
+      "reps",
+      "toy"
     ]
   }
 }
