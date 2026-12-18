@@ -2,9 +2,7 @@
   "eng.flow": {},
   "eng.quality": {},
   "eng.mechanics": {
-    "offtopic": 27,
-    "shortstem": 6,
-    "definition": 3
+    "offtopic": 25
   },
   "eng.maintenance": {
     "offtopic": 17
@@ -22,9 +20,7 @@
     "offtopic": 41
   },
   "eng.joining": {
-    "offtopic": 17,
-    "shortstem": 5,
-    "definition": 4
+    "offtopic": 14
   },
   "eng.moulding": {
     "offtopic": 28,
@@ -50,9 +46,7 @@
     "offtopic": 23
   },
   "eng.gridplanning": {
-    "offtopic": 19,
-    "shortstem": 5,
-    "definition": 3
+    "offtopic": 17
   },
   "pm.stuck": {
     "offtopic": 35

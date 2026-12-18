@@ -353,7 +353,7 @@ export default {
           options: [
             'Swap to high-strength steel of the same dimensions',
             'Make the section taller or add stiffeners',
-            'Paint it to protect against corrosion damage',
+            'Run the frame at a lower temperature',
             'Tighten the frame bolts a lot harder than before',
           ],
           answer: 'Make the section taller or add stiffeners',
@@ -792,7 +792,7 @@ export default {
           options: [
             'How many elements did the mesh have in total?',
             'Which software package and version was used?',
-            'Was the plot made in colour or in grey tones?',
+            'How long did the calculation run?',
             'Which loads and supports, compared with what?',
           ],
           answer: 'Which loads and supports, compared with what?',
@@ -1539,7 +1539,7 @@ export default {
           q: 'A steel bar has a painted code like “H 4417852” on its end. What is that?',
           options: [
             'The order number of the customer, for the dispatch department',
-            'The bar’s weight in grams, for the stock system',
+            'The drawing number of the part that will be made from it',
             'The heat number, linking the bar to its certificate',
             'The price code of the stockholder',
           ],
@@ -1647,7 +1647,7 @@ export default {
           why: 'A 3.1 gives specific test results for the batch; a 2.2 gives non-specific results, a 2.1 none at all.',
         },
         {
-          q: 'Which mix-up can a handheld XRF analyser not reliably detect?',
+          q: 'At incoming inspection you look for mixed-up steel with a handheld XRF analyser. Which mix-up can it not reliably detect?',
           options: [
             '304 delivered instead of 316, both stainless',
             'Brass delivered instead of bronze',
@@ -2537,9 +2537,9 @@ export default {
           why: 'The weld toe notch and residual stresses govern; codes give the same detail category for all structural steel grades.',
         },
         {
-          q: 'Which treatment raises the fatigue strength of an existing weld toe?',
+          q: 'A welded steel structure cracks at the weld toe from fatigue. Which treatment raises the fatigue strength of an existing weld toe?',
           options: [
-            'Painting the weld with a thick coat',
+            'Cleaning the weld with a wire brush and degreasing it',
             'Adding an extra layer of weld on top',
             'Grinding the toe smooth, or HFMI peening',
             'Heating the weld red-hot and quenching it in water',
@@ -2949,7 +2949,7 @@ export default {
       recall: [
         {
           q: 'Which hardness scale is typically used for hardened steel?',
-          options: ['Brinell (HB)', 'Rockwell C (HRC)', 'Shore A (for rubber)', 'Mohs (for minerals)'],
+          options: ['Brinell (HB)', 'Rockwell C (HRC)', 'Charpy (impact energy)', 'Mohs (for minerals)'],
           answer: 'Rockwell C (HRC)',
           why: 'HRC is the standard scale for hardened steels; HB for softer steels and castings.',
         },
@@ -3183,7 +3183,7 @@ export default {
           why: 'The number in the name applies to the thinnest products. For 16 to 40 mm thickness the standard gives a minimum of 345 MPa. That is what you use for the bracket.',
         },
         {
-          q: 'What does “+QT” behind a steel name mean?',
+          q: 'The certificate of a shaft says 42CrMo4+QT. What does “+QT” behind the steel name mean?',
           options: [
             'Quenched and tempered',
             'Quality tested by a third party',
@@ -3194,7 +3194,7 @@ export default {
           why: 'QT is the delivery condition quenched and tempered: hardened, then tempered for toughness.',
         },
         {
-          q: 'What does the name X2CrNiMo17-12-2 tell you?',
+          q: 'A drawing for a pump specifies X2CrNiMo17-12-2. What does that steel name tell you?',
           options: [
             'A low-alloy steel with 2% carbon, 17% nickel and some chromium',
             'A tool steel for cutting, hardened to 17 HRC',
