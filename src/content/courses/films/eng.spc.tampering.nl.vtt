@@ -1,241 +1,241 @@
 WEBVTT
 
 1
-00:00:00.827 --> 00:00:03.463
+00:00:00.832 --> 00:00:03.398
 Een operator meet elke as die van de machine komt,
 
 2
-00:00:03.718 --> 00:00:06.040
+00:00:03.665 --> 00:00:05.999
 en verzet de correctie als er een afwijking is.
 
 3
-00:00:06.706 --> 00:00:07.937
+00:00:06.665 --> 00:00:07.849
 Met de beste bedoelingen.
 
 4
-00:00:08.580 --> 00:00:10.994
+00:00:08.513 --> 00:00:10.952
 Wat doet dat met de spreiding, en wat kun je beter doen?
 
 5
-00:00:12.326 --> 00:00:16.181
+00:00:12.269 --> 00:00:16.193
 Overbijsturen is een stabiel proces bijstellen op toevallige variatie.
 
 6
-00:00:16.901 --> 00:00:18.933
+00:00:16.906 --> 00:00:18.927
 Na elk onderdeel verzet de operator de
 
 7
-00:00:18.991 --> 00:00:21.034
+00:00:18.985 --> 00:00:21.109
 instelling met de afwijking van dat onderdeel.
 
 8
-00:00:22.004 --> 00:00:24.396
+00:00:22.070 --> 00:00:24.462
 Maar elke afwijking is vooral toevallige ruis.
 
 9
-00:00:25.073 --> 00:00:28.011
+00:00:25.159 --> 00:00:28.097
 Wie daarop corrigeert, zet er een tweede ruis bovenop.
 
 10
-00:00:28.648 --> 00:00:31.360
+00:00:28.711 --> 00:00:31.432
 Dat is overbijsturen (tampering), in het Engels tampering.
 
 11
-00:00:32.353 --> 00:00:34.768
+00:00:32.430 --> 00:00:34.857
 Op de kaart zie je een zigzag van stuk tot stuk.
 
 12
-00:00:35.449 --> 00:00:37.574
+00:00:35.555 --> 00:00:37.633
 En er is meer spreiding dan de meetstudie verklaart.
 
 13
-00:00:38.577 --> 00:00:40.899
+00:00:38.642 --> 00:00:40.929
 Operators doen het met de beste bedoelingen,
 
 14
-00:00:41.178 --> 00:00:45.532
+00:00:41.196 --> 00:00:45.527
 zeker bij een krappe tolerantie en een digitale uitlezing met drie decimalen.
 
 15
-00:00:46.201 --> 00:00:48.686
+00:00:46.198 --> 00:00:48.648
 Zoals de slijper die zegt dat hij hem op nominaal houdt.
 
 16
-00:00:49.985 --> 00:00:51.901
+00:00:49.935 --> 00:00:51.816
 Het trechterexperiment (funnel experiment) laat het zien.
 
 17
-00:00:52.600 --> 00:00:52.879
+00:00:52.536 --> 00:00:52.826
 W.
 
 18
-00:00:53.622 --> 00:00:58.347
+00:00:53.554 --> 00:00:58.326
 Edwards Deming maakte het bekend in zijn boek Out of the Crisis uit 1986.
 
 19
-00:00:59.092 --> 00:01:00.996
+00:00:59.046 --> 00:01:00.904
 Knikkers vallen door een trechter op een doel.
 
 20
-00:01:01.948 --> 00:01:04.851
+00:01:01.864 --> 00:01:04.836
 Blijft de trechter stil, dan landen ze in een wolk rond het doel.
 
 21
-00:01:05.487 --> 00:01:06.729
+00:01:05.479 --> 00:01:06.721
 Dat is de gewone spreiding.
 
 22
-00:01:07.695 --> 00:01:11.050
+00:01:07.693 --> 00:01:11.141
 Verzet je de trechter na elke worp om de laatste misser te corrigeren,
 
 23
-00:01:11.271 --> 00:01:14.290
+00:01:11.408 --> 00:01:14.368
 dan stijgt de standaardafwijking met zo’n 41 procent.
 
 24
-00:01:15.296 --> 00:01:18.442
+00:01:15.377 --> 00:01:18.547
 De variantie, sigma in het kwadraat, verdubbelt.
 
 25
-00:01:19.158 --> 00:01:21.689
+00:01:19.223 --> 00:01:21.727
 Dat doet ook de operator die na elk stuk bijstelt.
 
 26
-00:01:22.717 --> 00:01:25.248
+00:01:22.758 --> 00:01:25.301
 Andere regels in het experiment zijn nog erger.
 
 27
-00:01:25.918 --> 00:01:29.711
+00:01:25.969 --> 00:01:29.796
 Hang je de trechter boven de laatste landingsplek, dan dwaalt het patroon weg.
 
 28
-00:01:31.035 --> 00:01:33.125
+00:01:31.098 --> 00:01:33.199
 De regel is alleen bijstellen op een signaal.
 
 29
-00:01:33.823 --> 00:01:36.807
+00:01:33.899 --> 00:01:36.813
 Een regelkaart vertelt je wanneer een verschuiving echt is.
 
 30
-00:01:37.473 --> 00:01:39.644
+00:01:37.471 --> 00:01:39.561
 Tussen signalen laat je de machine met rust.
 
 31
-00:01:40.621 --> 00:01:44.498
+00:01:40.563 --> 00:01:44.440
 Voor bekend verloop, zoals slijtage van gereedschap of slijpschijf,
 
 32
-00:01:44.731 --> 00:01:46.414
+00:01:44.708 --> 00:01:46.449
 plan je slijtagecompensatie (wear compensation).
 
 33
-00:01:47.079 --> 00:01:49.320
+00:01:47.110 --> 00:01:49.432
 Een vaste correctie na een vast aantal stuks,
 
 34
-00:01:49.587 --> 00:01:52.594
+00:01:49.699 --> 00:01:52.660
 of bijstellen als het gemiddelde een afgesproken lijn passeert.
 
 35
-00:01:53.305 --> 00:01:56.788
+00:01:53.352 --> 00:01:56.742
 Zo vang je het voorspelbare deel op zonder achter ruis aan te jagen.
 
 36
-00:01:57.788 --> 00:01:59.437
+00:01:57.740 --> 00:01:59.447
 Zo wordt de afspraak voor de slijper.
 
 37
-00:02:00.108 --> 00:02:01.014
+00:02:00.098 --> 00:02:00.969
 Niet bijstellen,
 
 38
-00:02:01.270 --> 00:02:02.999
+00:02:01.224 --> 00:02:02.942
 tenzij de kaart een signaal geeft of het
 
 39
-00:02:03.034 --> 00:02:05.379
+00:02:02.977 --> 00:02:05.415
 gemiddelde van vijf stuks een vaste lijn passeert.
 
 40
-00:02:06.046 --> 00:02:08.925
+00:02:06.074 --> 00:02:08.872
 Plus een geplande correctie voor slijtage van de schijf.
 
 41
-00:02:09.610 --> 00:02:11.989
+00:02:09.557 --> 00:02:11.914
 Leg het uit met de trechter, niet als verwijt.
 
 42
-00:02:13.284 --> 00:02:15.200
+00:02:13.197 --> 00:02:15.101
 Een reactieplan (reaction plan) maakt van een signaal een actie.
 
 43
-00:02:15.898 --> 00:02:17.604
+00:02:15.798 --> 00:02:17.435
 Wie doet wat, en hoe snel.
 
 44
-00:02:18.314 --> 00:02:22.064
+00:02:18.163 --> 00:02:21.983
 Stoppen of niet, wat je checkt, wie je belt en hoe je het vastlegt.
 
 45
-00:02:22.755 --> 00:02:27.086
+00:02:22.673 --> 00:02:27.212
 Je checkt het gereedschap, de materiaalpartij, de temperatuur en de instelling.
 
 46
-00:02:28.033 --> 00:02:30.622
+00:02:28.177 --> 00:02:30.859
 Het plan zegt ook wat er gebeurt met de verdachte delen (suspect parts).
 
 47
-00:02:31.254 --> 00:02:34.189
+00:02:31.498 --> 00:02:34.401
 Dat is alles wat sinds de laatste goede controle is gemaakt,
 
 48
-00:02:34.386 --> 00:02:36.917
+00:02:34.586 --> 00:02:37.105
 want de oorzaak kan op elk moment daarna zijn begonnen.
 
 49
-00:02:37.575 --> 00:02:39.421
+00:02:37.756 --> 00:02:39.602
 Houd ze apart en controleer ze.
 
 50
-00:02:40.129 --> 00:02:43.914
+00:02:40.323 --> 00:02:44.061
 Zonder reactieplan verzamelen kaarten punten en komt niemand in beweging.
 
 51
-00:02:45.221 --> 00:02:48.031
+00:02:45.373 --> 00:02:48.241
 Automatische terugkoppeling volgt dezelfde logica.
 
 52
-00:02:48.722 --> 00:02:51.857
+00:02:48.915 --> 00:02:52.108
 Een meting in de machine past de correctie van de CNC aan.
 
 53
-00:02:52.481 --> 00:02:53.758
+00:02:52.729 --> 00:02:53.971
 Dat heeft filtering nodig.
 
 54
-00:02:54.543 --> 00:02:58.816
+00:02:54.748 --> 00:02:59.055
 Stel bij op een trend of op het gemiddelde van meerdere stuks, niet op één meting.
 
 55
-00:02:59.832 --> 00:03:02.108
+00:03:00.061 --> 00:03:02.395
 Scherpe vraag aan de automatiseringsengineer.
 
 56
-00:03:02.772 --> 00:03:05.477
+00:03:03.057 --> 00:03:05.691
 Wat is de correctieregel, hoe vaak grijpt hij in,
 
 57
-00:03:05.802 --> 00:03:08.914
+00:03:05.982 --> 00:03:09.175
 en heeft iemand de spreiding vergeleken met de correctie uitgeschakeld?
 
 58
-00:03:09.889 --> 00:03:10.806
+00:03:10.161 --> 00:03:11.043
 Check na twee weken.
 
 59
-00:03:11.492 --> 00:03:13.756
+00:03:11.751 --> 00:03:14.050
 Was overbijsturen de grootste extra bron,
 
 60
-00:03:13.976 --> 00:03:16.739
+00:03:14.236 --> 00:03:17.022
 dan zakt de standaardafwijking met ruwweg 30 procent.

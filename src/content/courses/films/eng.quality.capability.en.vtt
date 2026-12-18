@@ -1,205 +1,205 @@
 WEBVTT
 
 1
-00:00:00.836 --> 00:00:04.633
+00:00:00.832 --> 00:00:04.548
 In the rack lie 50 measured bores, between the two spec limits.
 
 2
-00:00:05.359 --> 00:00:08.261
+00:00:05.280 --> 00:00:08.183
 The question is whether the spread fits in the tolerance,
 
 3
-00:00:08.482 --> 00:00:10.514
+00:00:08.392 --> 00:00:10.366
 and whether the process sits in the middle.
 
 4
-00:00:11.774 --> 00:00:15.327
+00:00:11.638 --> 00:00:15.109
 Capability says whether a process can stay within the tolerance.
 
 5
-00:00:16.098 --> 00:00:19.314
+00:00:15.874 --> 00:00:19.078
 You compare the spread of the process with the width of the tolerance.
 
 6
-00:00:20.369 --> 00:00:23.469
+00:00:20.145 --> 00:00:23.268
 Cp is the tolerance width divided by six sigma,
 
 7
-00:00:23.609 --> 00:00:28.520
+00:00:23.407 --> 00:00:28.399
 because three sigma on either side holds 99.7 percent of the parts.
 
 8
-00:00:29.270 --> 00:00:34.239
+00:00:29.137 --> 00:00:34.141
 If the spread uses three quarters of the tolerance, the Cp is 1.33.
 
 9
-00:00:35.198 --> 00:00:36.045
+00:00:35.090 --> 00:00:35.984
 An example.
 
 10
-00:00:36.723 --> 00:00:40.450
+00:00:36.664 --> 00:00:40.461
 A bore of 30 millimetres with a tolerance of 0.04.
 
 11
-00:00:41.146 --> 00:00:43.607
+00:00:41.164 --> 00:00:43.649
 Fifty measured parts give a mean and a sigma.
 
 12
-00:00:44.611 --> 00:00:47.781
+00:00:44.669 --> 00:00:47.792
 Six sigma takes up only a small part of the tolerance.
 
 13
-00:00:48.561 --> 00:00:52.462
+00:00:48.554 --> 00:00:52.455
 The Cp of this bore is 1.67, so the spread is fine.
 
 14
-00:00:53.441 --> 00:00:56.867
+00:00:53.429 --> 00:00:56.911
 Cp looks only at the width, not at where the middle sits.
 
 15
-00:00:58.195 --> 00:01:00.227
+00:00:58.257 --> 00:01:00.254
 Cpk counts the centring too.
 
 16
-00:01:00.932 --> 00:01:05.622
+00:01:00.967 --> 00:01:05.553
 It is the distance from the mean to the nearest spec limit, divided by three sigma.
 
 17
-00:01:06.628 --> 00:01:10.401
+00:01:06.559 --> 00:01:10.251
 Shift the same process a quarter of the tolerance toward the upper limit.
 
 18
-00:01:11.188 --> 00:01:13.243
+00:01:11.023 --> 00:01:13.182
 Then too little is left for three sigma.
 
 19
-00:01:13.956 --> 00:01:20.505
+00:01:13.918 --> 00:01:20.419
 The Cpk drops to 0.67 while Cp stays at 1.33, and you make scrap.
 
 20
-00:01:21.225 --> 00:01:23.396
+00:01:21.137 --> 00:01:23.238
 Cpk is never higher than Cp.
 
 21
-00:01:24.049 --> 00:01:27.485
+00:01:23.905 --> 00:01:27.353
 They are only equal when the process sits exactly in the middle.
 
 22
-00:01:28.423 --> 00:01:29.259
+00:01:28.316 --> 00:01:29.142
 Back to the bore.
 
 23
-00:01:29.926 --> 00:01:34.350
+00:01:29.818 --> 00:01:34.125
 The mean sits close to the upper limit, so the Cpk is 1.17.
 
 24
-00:01:34.985 --> 00:01:38.491
+00:01:34.782 --> 00:01:38.358
 That is not good enough against a target of 1.33.
 
 25
-00:01:39.447 --> 00:01:41.978
+00:01:39.309 --> 00:01:41.840
 A small offset moves the mean back toward the middle.
 
 26
-00:01:42.649 --> 00:01:45.087
+00:01:42.506 --> 00:01:44.909
 Then the Cpk is 1.67.
 
 27
-00:01:45.794 --> 00:01:47.559
+00:01:45.608 --> 00:01:47.373
 One offset, no investment.
 
 28
-00:01:48.623 --> 00:01:52.861
+00:01:48.430 --> 00:01:52.656
 As a target, 1.33 is a common minimum for running production,
 
 29
-00:01:53.070 --> 00:01:55.613
+00:01:52.865 --> 00:01:55.361
 though your customer may set a different requirement.
 
 30
-00:01:56.357 --> 00:02:00.618
+00:01:56.115 --> 00:02:00.376
 Centred that is four sigma, with about 63 ppm out of spec.
 
 31
-00:02:01.352 --> 00:02:02.768
+00:02:01.106 --> 00:02:02.522
 That is parts per million.
 
 32
-00:02:03.440 --> 00:02:08.592
+00:02:03.195 --> 00:02:08.370
 For new processes and safety characteristics customers often ask 1.67,
 
 33
-00:02:08.720 --> 00:02:10.926
+00:02:08.498 --> 00:02:10.704
 five sigma, with under 1 ppm.
 
 34
-00:02:11.890 --> 00:02:15.861
+00:02:11.666 --> 00:02:15.602
 At a Cpk of 1.0 that is about 2,700 ppm.
 
 35
-00:02:16.522 --> 00:02:21.456
+00:02:16.222 --> 00:02:21.121
 Below 1.0 you make scrap every day and usually need a hundred percent inspection.
 
 36
-00:02:22.754 --> 00:02:25.598
+00:02:22.414 --> 00:02:25.200
 Cp and Cpk use the short-term spread.
 
 37
-00:02:26.301 --> 00:02:30.446
+00:02:25.924 --> 00:02:30.173
 That is the spread within small groups of parts made directly one after another.
 
 38
-00:02:31.435 --> 00:02:34.581
+00:02:31.156 --> 00:02:34.221
 Ppk uses the overall spread of all measured parts,
 
 39
-00:02:34.709 --> 00:02:37.298
+00:02:34.361 --> 00:02:36.996
 including the drift between hours and days.
 
 40
-00:02:38.014 --> 00:02:43.447
+00:02:37.716 --> 00:02:43.184
 Customers ask for it in a launch study, often with a Ppk of at least 1.67.
 
 41
-00:02:44.425 --> 00:02:48.814
+00:02:44.167 --> 00:02:48.521
 If the Ppk is far below the Cpk, the process wanders over time.
 
 42
-00:02:49.481 --> 00:02:51.907
+00:02:49.173 --> 00:02:51.553
 And none of these numbers means anything if the
 
 43
-00:02:51.942 --> 00:02:54.404
+00:02:51.600 --> 00:02:54.003
 process was not stable during the measurement.
 
 44
-00:02:55.424 --> 00:02:58.895
+00:02:55.044 --> 00:02:58.481
 The difference between Cp and Cpk tells you the fix.
 
 45
-00:02:59.744 --> 00:03:03.900
+00:02:59.238 --> 00:03:03.476
 Cp high and Cpk low means centring, often with one offset.
 
 46
-00:03:04.623 --> 00:03:07.026
+00:03:04.188 --> 00:03:06.533
 Both low means the spread must come down.
 
 47
-00:03:07.708 --> 00:03:11.237
+00:03:07.230 --> 00:03:10.876
 That takes fixture, machine or method, and that costs real money.
 
 48
-00:03:12.244 --> 00:03:15.344
+00:03:11.886 --> 00:03:15.021
 A Cpk from 30 parts has a large margin of error.
 
 49
-00:03:16.030 --> 00:03:19.873
+00:03:15.718 --> 00:03:19.549
 For a machine study customers usually want at least 50 parts.
 
 50
-00:03:20.598 --> 00:03:24.940
+00:03:20.281 --> 00:03:24.693
 For a process study about 100 or more, in 25 subgroups.
 
 51
-00:03:25.708 --> 00:03:29.249
+00:03:25.457 --> 00:03:29.009
 So the sharp question is how many parts, over how many days.
