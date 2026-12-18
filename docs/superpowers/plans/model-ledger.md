@@ -655,3 +655,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-16 | Lesson reel review and fixes | opus | 40 | 9 min | 172k | 1 must (answered row) + 3 should fixed, 3 nits left |
 | 2026-12-18 | The World subject design | opus | — | — | — | design written, 9 MC decisions for Merijn |
 | 2026-12-18 | Review eng.ot micro lessons | sonnet | — | — | — | ESU date restored, NL parity, ~30 asks moved to the right part; merged |
+| 2026-12-18 | Lint pass: lesson questions in 9 modules | sonnet | 56 | 14.5 min | 223k | ~85 questions reworded; absolute/echo/length to 0 in scope; review running |
+| 2026-12-18 | eng.industry40 micro lessons (16 lessons) | sonnet | 55 | 28 min | 335k | 16 lessons x 5 parts, 4 calcs kept; review running |
+| 2026-12-18 | Review lint pass | sonnet | 24 | 4.8 min | 184k | 11 small fixes; merged |

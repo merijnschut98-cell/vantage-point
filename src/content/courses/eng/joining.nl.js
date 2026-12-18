@@ -4933,13 +4933,13 @@ export default {
         {
           q: 'Een staalbouwer neemt meer lassers aan. Waarom groeit het werk van de lascoördinator mee?',
           options: [
-            'Hij bevestigt de lassercertificaten regelmatig',
-            'Hij moet de lassen zelf uitvoeren',
+            'Elk lassercertificaat moet regelmatig bevestigd worden',
+            'De coördinator moet de lassen zelf uitvoeren',
             'Meer lassers vragen een hogere uitvoeringsklasse',
-            'Hij moet de lassers in de ploeg opleiden',
+            'De coördinator moet de lassers in de ploeg opleiden',
           ],
-          answer: 'Hij bevestigt de lassercertificaten regelmatig',
-          why: 'De coördinator bevestigt de certificaten van de lassers met vaste tussenpozen, dus meer lassers betekent meer handtekeningen. Hij hoeft niet zelf te lassen of op te leiden.',
+          answer: 'Elk lassercertificaat moet regelmatig bevestigd worden',
+          why: 'De coördinator bevestigt de certificaten van de lassers met vaste tussenpozen, dus meer lassers betekent meer handtekeningen. Zelf lassen of opleiden hoort niet bij die rol.',
         },
         {
           q: 'Welk deel van ISO 3834 heeft de strengste kwaliteitseisen?',

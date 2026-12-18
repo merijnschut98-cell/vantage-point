@@ -4928,13 +4928,13 @@ export default {
         {
           q: 'A steel fabricator hires more welders. Why does the work of the welding coordinator grow with it?',
           options: [
-            'He confirms the welder certificates regularly',
-            'He has to carry out the welds himself',
+            'Each welder certificate needs a regular confirmation',
+            'The coordinator has to carry out the welds',
             'More welders require a higher execution class',
-            'He has to train the welders in the shift',
+            'The coordinator has to train the welders in the shift',
           ],
-          answer: 'He confirms the welder certificates regularly',
-          why: 'The coordinator confirms the welders’ certificates at fixed intervals, so more welders means more signatures. He does not have to weld or train people himself.',
+          answer: 'Each welder certificate needs a regular confirmation',
+          why: 'The coordinator confirms the welders’ certificates at fixed intervals, so more welders means more signatures. Welding or training people is not part of that role.',
         },
         {
           q: 'Which part of ISO 3834 has the strictest quality requirements?',
