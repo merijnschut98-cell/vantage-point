@@ -136,8 +136,8 @@ export default {
       source: { lesson: "eng.itbasics.server", quote: "Systemen die de lijn direct sturen, staan daarom meestal nog on-prem." },
       kind: "all",
       q: "Een fabriek verhuist systemen naar een cloudaanbieder en laat haar internetlijn zoals die is. Bij welke hiervan zou de lijn binnen minuten stilvallen als de verbinding wegviel, zodat er een lokale terugval moet zijn? Selecteer alles wat klopt.",
-      options: ["De inlogcontrole voor de terminals op de lijn, die bij elke operator die inlogt een cloudmap raadpleegt","De dienst die de volgende werkorder vrijgeeft aan de verpakkingslijn als de huidige afloopt","De what-if-planningstool die de planner gebruikt om het productieplan van volgende week voor te bereiden","De cloudopslag die foto’s van de lijn bewaart voor audits","De onderdelencatalogus die onderhoud gebruikt bij het bestellen van onderdelen"],
-      answers: ["De inlogcontrole voor de terminals op de lijn, die bij elke operator die inlogt een cloudmap raadpleegt","De dienst die de volgende werkorder vrijgeeft aan de verpakkingslijn als de huidige afloopt"],
+      options: ["De inlogcontrole voor de terminals op de lijn, die bij het inloggen van een operator een cloudmap raadpleegt","De dienst die de volgende werkorder vrijgeeft aan de verpakkingslijn als de huidige afloopt","De what-if-planningstool die de planner gebruikt om het productieplan voor de lijn van volgende week voor te bereiden","De cloudopslag die foto’s van de lijn bewaart voor audits","De onderdelencatalogus die onderhoud gebruikt bij het bestellen van onderdelen"],
+      answers: ["De inlogcontrole voor de terminals op de lijn, die bij het inloggen van een operator een cloudmap raadpleegt","De dienst die de volgende werkorder vrijgeeft aan de verpakkingslijn als de huidige afloopt"],
       why: "Wat de lijn nodig heeft voor de volgende stap moet er zijn als de verbinding er niet is: zonder inlog kan niemand aan het werk, en de lijn stopt als de volgende werkorder niet binnenkomt. Een planningstool, auditfoto’s en een onderdelencatalogus kunnen een uur wachten zonder dat er iets stilvalt.",
     },
     {
@@ -383,9 +383,9 @@ export default {
       source: { lesson: "eng.itbasics.api", quote: "Realtime geeft actuele voorraad, maar elke storing is meteen voelbaar; batch is eenvoudiger, maar het ERP loopt altijd achter." },
       kind: "best",
       q: "Het ERP heeft het aantal goede stuks per lijn nodig voor een dagelijks kostenrapport, en overdag kijkt niemand ernaar. Een engineer stelt een realtime aanroep naar het ERP voor bij elke pallet. Wat is de beste kijk hierop?",
-      options: ["Akkoord: realtime houdt het ERP continu gelijk met de lijn, en dat is de extra moeite en de kosten waard","Akkoord: realtime is eenvoudiger te beheren dan een batch, want er hoeft geen bestand te worden klaargezet en ingepland","Een batch per uur of per nacht is genoeg en eenvoudiger; bewaar realtime voor cijfers die nu nodig zijn","Realtime kiezen, maar via een wachtrij, zodat het ERP uit kan vallen zonder dat iemand het merkt"],
+      options: ["Akkoord: realtime houdt het ERP continu gelijk met de lijn, en dat is de extra moeite en de kosten waard","Akkoord: realtime is eenvoudiger te beheren dan een batch, want er hoeft geen bestand te worden klaargezet en ingepland","Een batch per uur of per nacht is genoeg en eenvoudiger; bewaar realtime voor cijfers die nu nodig zijn","Realtime per pallet kiezen, maar via een wachtrij, zodat het ERP uit kan vallen zonder dat iemand het merkt"],
       answer: "Een batch per uur of per nacht is genoeg en eenvoudiger; bewaar realtime voor cijfers die nu nodig zijn",
-      close: "Realtime kiezen, maar via een wachtrij, zodat het ERP uit kan vallen zonder dat iemand het merkt",
+      close: "Realtime per pallet kiezen, maar via een wachtrij, zodat het ERP uit kan vallen zonder dat iemand het merkt",
       why: "Realtime geeft actuele cijfers, maar elke onderbreking merk je meteen en het kost meer om te bouwen en draaiende te houden. Voor een rapport dat één keer per dag wordt gelezen is een batch eenvoudiger en voldoende. Realtime verdient zijn kosten waar iemand binnen het uur op het cijfer handelt.",
     },
     {

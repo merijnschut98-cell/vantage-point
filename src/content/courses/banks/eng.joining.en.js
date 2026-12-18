@@ -404,7 +404,7 @@ export default {
       level: 3,
       source: { lesson: "eng.joining.rivets", quote: "Treat that trend like a control chart in SPC: act before it reaches the limit, not after." },
       q: "A cell sets self-piercing rivets in a door panel. All force-displacement curves are inside the window, but since the last die change the average final force has risen week after week and now sits close to the upper limit. What do you do?",
-      options: ["Nothing yet: while the curves stay inside the window, the joints are good", "Widen the window, since the average has moved and the old window no longer fits", "Saw out a joint every hour to prove they are good, until a curve falls outside", "Treat it as a trend: check the die for wear now and act before a curve crosses the limit"],
+      options: ["Nothing yet: while the curves stay inside the window, the joints are good", "Widen the window, since the average has moved and the old window no longer fits the process", "Saw out a joint per hour to prove they are good, and act once a curve falls outside the window", "Treat it as a trend: check the die for wear now and act before a curve crosses the limit"],
       answer: "Treat it as a trend: check the die for wear now and act before a curve crosses the limit",
       why: "The curves still pass, but a slow rise of the average is a trend, and like a control chart in SPC it is acted on before it reaches the limit, not after. A die that wears is the usual suspect after a die change. Waiting means producing joints at the edge of the window, a wider window removes the protection, and sawing joints is slow, so only a few can be checked per shift.",
     },
