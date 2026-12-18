@@ -388,7 +388,7 @@ export default {
             "Who slips, on what kind of work, since when?",
             "Who drew up the action list, and on which date?",
             "How many actions are on the list in total?",
-            "Which actions were committed to the longest time ago?"
+            "Which actions were committed longest ago?"
           ],
           "answer": "Who slips, on what kind of work, since when?",
           "why": "Who, what kind of work and since when show whether it sits with a person, a kind of work or the whole system."

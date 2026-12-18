@@ -407,7 +407,7 @@ export default {
       recall: [
         {
           q: 'Een transformator van 1.000 kVA loopt warm, terwijl de meter 640 kW toont. Wat verklaart dat het beste?',
-          options: ['Hij draagt kVA, en bij een lage arbeidsfactor is dat veel meer dan kW', 'De kW-meter loopt achter, dus de echte kW zijn nu hoger dan hij toont', 'Blindvermogen wordt in de wikkelingen omgezet in nuttige kW', 'Een transformator wordt vanzelf warm zodra hij boven 60% belast is'],
+          options: ['Hij draagt kVA, en bij een lage arbeidsfactor is dat veel meer dan kW', 'De kW-meter loopt achter, dus de echte kW zijn hoger dan hij toont', 'Blindvermogen wordt in de wikkelingen omgezet in nuttige kW', 'Een transformator wordt vanzelf warm zodra hij boven 60% van zijn nominale belasting belast is'],
           answer: 'Hij draagt kVA, en bij een lage arbeidsfactor is dat veel meer dan kW',
           why: 'Kabels en transformatoren dragen schijnbaar vermogen in kVA. Bij een lage arbeidsfactor is dat veel hoger dan de kW op de meter, en dat verwarmt de transformator.',
         },
@@ -892,7 +892,7 @@ export default {
         },
         {
           q: 'Een afdeling wil een werkende motor vervangen door een IE4-motor, terwijl de pomp erachter het debiet smoort met een klep. Wat is de scherpste vraag?',
-          options: ['Welk merk IE4-motor de laagste aanschafprijs heeft in deze maat', 'Hoeveel jaar de oude motor nog meegaat zonder extra onderhoud', 'Of de motor bij die belasting een hogere isolatieklasse nodig heeft dan de oude', 'Wat de motor aandrijft, hoeveel uur hij draait en wat het systeem wegsmoort'],
+          options: ['Welk merk IE4-motor de laagste aanschafprijs heeft in deze maat bij deze dealer', 'Hoeveel jaar de oude motor nog meegaat zonder extra onderhoud', 'Of de motor bij die belasting een hogere isolatieklasse nodig heeft dan de oude', 'Wat de motor aandrijft, hoeveel uur hij draait en wat het systeem wegsmoort'],
           answer: 'Wat de motor aandrijft, hoeveel uur hij draait en wat het systeem wegsmoort',
           why: 'De motor is vaak het kleinste deel van het verlies: de machine, de smoorklep en de overbrenging tellen zwaarder dan een paar punten rendement.',
         },
@@ -1965,7 +1965,7 @@ export default {
       recall: [
         {
           q: 'De productie ligt stil, maar de compressor draait nog regelmatig in last. Wat vertelt dat je?',
-          options: ['De compressor staat op een te hoge druk afgesteld voor dit net', 'De droger vraagt in het weekend extra lucht', 'Er ontsnapt lucht door lekken, want niemand gebruikt hem', 'De compressor is te klein voor de fabriek'],
+          options: ['De compressor staat op een te hoge druk afgesteld voor deze fabriek', 'De droger vraagt in het weekend extra lucht', 'Er ontsnapt lucht door lekken, want niemand gebruikt hem', 'De compressor is te klein voor de fabriek'],
           answer: 'Er ontsnapt lucht door lekken, want niemand gebruikt hem',
           why: 'Als niets lucht gebruikt, is wat de compressor nog levert gelijk aan wat weglekt. Hoe vaker hij in last draait, hoe groter de lekkage.',
         },
@@ -1989,7 +1989,7 @@ export default {
         },
         {
           q: 'Perslucht is schoon en handig. Waarom kijkt een energiespecialist er toch kritisch naar?',
-          options: ['De lucht is te vuil voor cilinders en gereedschap', 'Het vraagt veel meer ruimte en leidingwerk dan elektrische aandrijving', 'Het is de duurste manier om energie in een fabriek rond te brengen', 'Cilinders slijten er sneller door dan door olie'],
+          options: ['De lucht is te vuil voor cilinders en gereedschap', 'Het vraagt veel meer ruimte dan elektrische aandrijving in dezelfde fabriek', 'Het is de duurste manier om energie in een fabriek rond te brengen', 'Cilinders slijten er sneller door dan door olie'],
           answer: 'Het is de duurste manier om energie in een fabriek rond te brengen',
           why: 'Veel van de energie wordt warmte en lekt weg, daarom is perslucht de duurste utility. Het gemak zit juist in het overal gebruiken.',
         },
@@ -2453,7 +2453,7 @@ export default {
         },
         {
           q: 'Een verpakkingslijn maakt duizenden snelle, precieze slagen per dag met pneumatische cilinders en kleine lasten. Wat is het meest de moeite van het bekijken waard?',
-          options: ['Of elektrische actuatoren het met veel minder energie kunnen', 'Of hydrauliek op 200 bar goedkoper is in gebruik en onderhoud', 'Of de cilinders een grotere boring kunnen krijgen', 'Of de compressor een hogere druk aan het net kan leveren'],
+          options: ['Of elektrische actuatoren het met veel minder energie kunnen', 'Of hydrauliek op 200 bar goedkoper is in gebruik en onderhoud', 'Of de cilinders een grotere boring kunnen krijgen', 'Of de compressor een hogere druk kan leveren'],
           answer: 'Of elektrische actuatoren het met veel minder energie kunnen',
           why: 'Pneumatiek draait op de duurste energie in de fabriek. Voor frequente, precieze bewegingen gebruiken elektrische actuatoren veel minder energie; hydrauliek wint pas bij zeer grote krachten.',
         },

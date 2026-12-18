@@ -2590,7 +2590,7 @@ export default {
         {
           "q": "Een toezegging blijft liggen, ook na een gesprek onder vier ogen. Hoe breng je het in de stuurgroep?",
           "options": [
-            "Als beschuldiging, zodat de hele zaal ziet wie het tegenhoudt",
+            "Als beschuldiging, zodat de zaal ziet wie het tegenhoudt en waarom",
             "Niet melden, je lost het buiten de stuurgroep op",
             "Als feit met het gevolg, en de vraag of het besluit blijft",
             "Via een collega van die persoon, om hem te sparen"
@@ -2721,7 +2721,7 @@ export default {
         {
           "q": "Twee afdelingshoofden zijn het al weken oneens over je project, en elk heeft vanuit zijn eigen doelen gelijk. Wat werkt meestal het best?",
           "options": [
-            "Een compromis uitwerken waar je zelf volledig achter staat",
+            "Een compromis uitwerken waar je zelf achter staat, voor beide hoofden",
             "Kiezen voor de afdeling met de meeste invloed",
             "Blijven bemiddelen tot ze er samen uitkomen",
             "Met beiden de keuze voorleggen aan hun gezamenlijke baas"

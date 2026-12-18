@@ -892,7 +892,7 @@ export default {
         },
         {
           q: 'A department wants to replace a working motor by an IE4 motor, while the pump behind it throttles the flow with a valve. What is the sharpest question?',
-          options: ['Which brand of IE4 motor has the lowest purchase price in this size and from this dealer', 'How many years the old motor will last without extra maintenance', 'Whether the motor needs a higher insulation class at that load', 'What the motor drives, how many hours it runs and what the system throttles away'],
+          options: ['Which brand of IE4 motor has the lowest purchase price in this size and from this dealer', 'How many years the old motor will last without extra maintenance', 'Whether the motor needs a higher insulation class at that load than the old one', 'What the motor drives, how many hours it runs and what the system throttles away'],
           answer: 'What the motor drives, how many hours it runs and what the system throttles away',
           why: 'The motor is often the smallest part of the loss: the machine, the throttle valve and the transmission weigh more than a few points of efficiency.',
         },
@@ -1663,7 +1663,7 @@ export default {
         },
         {
           q: 'A capacitor bank in a plant with many drives resonates around 250 Hz. Why is that dangerous?',
-          options: ['That is the 5th harmonic of many drives, so the bank currents shoot up', 'That is the grid frequency, so the bank draws its full power there', 'At 250 Hz the power factor of the drives is at its lowest', 'That is the switching frequency of the drives, which stresses the insulation'],
+          options: ['That is the 5th harmonic of many drives, so the bank currents shoot up', 'That is the grid frequency, so the bank draws its full power there from the grid', 'At 250 Hz the power factor of the drives is at its lowest', 'That is the switching frequency of the drives, which stresses the insulation'],
           answer: 'That is the 5th harmonic of many drives, so the bank currents shoot up',
           why: 'The 5th harmonic sits at 5 × 50 = 250 Hz. If the resonance of bank and transformer falls there, currents rise: fuses blow and capacitors bulge.',
         },
@@ -1989,7 +1989,7 @@ export default {
         },
         {
           q: 'Compressed air is clean and handy. Why does an energy specialist still look at it critically?',
-          options: ['The air is too dirty for the cylinders and tools to use', 'It needs much more room and piping than electric drives', 'It is the costliest way to deliver energy in a plant', 'Cylinders wear faster on it than on oil'],
+          options: ['The air is too dirty for the cylinders and tools to use', 'It needs much more room than electric drives in the same plant', 'It is the costliest way to deliver energy in a plant', 'Cylinders wear faster on it than on oil'],
           answer: 'It is the costliest way to deliver energy in a plant',
           why: 'Much of the energy turns into heat and leaks away, which is why compressed air is the most expensive utility. The convenience is exactly why it is used everywhere.',
         },
