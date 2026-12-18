@@ -394,7 +394,7 @@ export default {
           title: 'A dictionary of numbers',
           teach: [
             'As soon as a company has several plants, reports and dashboards, the same name gets several meanings. “Delivery reliability” in the report of plant 1 is not that of plant 2, and the monthly board report calculates it in yet another way. A KPI dictionary is one place where every number that goes beyond one team is written down, with its definition.',
-            'An entry in the dictionary is the KPI card (name, formula, what counts, source, owner) with three things added: a version number, the date from which it applies, and what changed compared with the previous version. So the dictionary is the card with a history.\n\nPut in the numbers that are used beyond one team: in the board report, in a comparison between plants or in a target. A dictionary with all four hundred numbers does not get maintained, and an outdated dictionary is worse than none.',
+            'An entry in the dictionary is the KPI card (name, formula, what counts, source, owner, target and action limit) with three things added: a version number, the date from which it applies, and what changed since the previous version. So the dictionary is the card with a history.\n\nPut in the numbers that are used beyond one team: in the board report, in a comparison between plants or in a target. A dictionary with all four hundred numbers does not get maintained, and an outdated dictionary is worse than none.',
           ],
           why: [
             'One name with several meanings makes every meeting start again with the question which number it is.',
@@ -411,14 +411,14 @@ export default {
           title: 'Who may change it',
           teach: [
             'Two roles often get mixed up. The owner of the number has to make it move, such as the plant manager. The owner of the definition manages what the number means: someone who knows the decision it serves and has no stake in a nicer number. If they are the same person, a disappointing number can be fixed with a softer rule instead of with better work.',
-            'A change follows steps you know from the lesson on changing a definition. A proposal names the decision that goes wrong because of the old rule. The owner of the definition has old and new measured side by side. The users of the number are warned before the effective date. The dictionary gets a new version and the old one stays.\n\nWhat is not allowed: a report builder who changes the formula in one report without the dictionary changing. Then two numbers exist under one name.',
+            'A change goes through fixed steps. A proposal names the decision that goes wrong because of the old rule. The owner of the definition has old and new measured side by side. The users of the number are warned before the effective date. The dictionary gets a new version and the old one stays.\n\nWhat is not allowed: a report builder who changes the formula in one report without the dictionary changing. Then two numbers exist under one name.',
           ],
           why: [
             'Someone who gains from an outcome should not be able to change the rule on their own. A second person makes sure a change has a good reason.',
             'A change outside the dictionary is invisible. Only when everything goes through the dictionary can someone see what changed and why.',
           ],
           simpler: [
-            'Think of a football match. The referee decides the rules, not the players or the coach of one team. That keeps it fair, also when it gets tense.',
+            'Think of a football match. The rules are not set by the players or the coach of one team, but by a body outside the match. That keeps it fair, also when it gets tense.',
             'Think of a law that can only change through parliament. A town cannot quietly bring in its own version without anyone noticing.',
           ],
           ask: ['r1', 'c2'],
@@ -428,7 +428,7 @@ export default {
           title: 'Group or local',
           teach: [
             'You know the trade-off between one rule for everyone and a rule per plant from “Comparing plants” in the lesson on changing a definition. Here the question is who decides it and how it is written in the dictionary. The group definition applies to what is compared, added up or shown to the board. A local variant may exist if a plant needs something different to steer itself.',
-            'Three agreements make that workable. One: the same name means the same definition. A plant that counts differently gives its number a name of its own, such as “delivery reliability, confirmed date”, with an entry of its own and a reference to the group number. Two: the group manages the group rule and the plant manages her variant. Three: a variant gets a date on which someone decides whether it may stay.',
+            'Three agreements make that workable. One: the same name means the same definition. A plant that counts differently gives its number a name of its own, such as “delivery reliability, confirmed date”, with an entry of its own and a reference to the group number. Two: the group manages the group rule and the plant manages its variant. Three: a variant gets a date on which someone decides whether it may stay.',
           ],
           why: [
             'A plant does not have to give up its own steering, as long as the group number does not run through it under the same name.',
@@ -444,7 +444,7 @@ export default {
           id: 'model',
           title: 'One calculation in one place',
           teach: [
-            'An example from Power BI. If every report holds its own calculation of delivery reliability, every plant with its own report has its own number. Better is to put the calculation once as a measure in the semantic model, the layer under the reports. Every report that connects to that model uses the same measure, and a change carries through to them. The owner of the definition manages that measure.\n\nThe point is the principle, not the package: any set-up with one calculation works this way.',
+            'An example from Power BI. If every report holds its own calculation of delivery reliability, every plant with its own report has its own number. Better is to put the calculation once as a measure in the semantic model, the layer under the reports. Every report that connects to that model uses the same measure, and a change carries through to them. A change to that measure goes through the owner of the definition.\n\nThe point is the principle, not the package.',
           ],
           why: [
             'A calculation that sits in one place does not have to be maintained in every report. That stops reports drifting apart unnoticed.',
@@ -473,7 +473,7 @@ export default {
             kind: 'faded',
             text: 'A group with three plants sends the board a delivery reliability of 94%. It is the average of the three plants. Plant 2 measures against the first confirmed date, the other two against the requested date. Plant 3 moved to a new planning system last month and has not been checked. The paper goes to the board tomorrow. You can let it go or look at it first.',
             ask: 'What do you check first, and what do you put in the paper?',
-            reveal: 'Go through the five points. Definition: there are two rules under one name, so 94% is not a number that exists. Convert plant 2 to the requested date, or show hers separately under a name of its own. Version and source: ask for plant 3 whether the system changed the rule and over which weeks you can lay them side by side. Owner: name who answers questions.\n\nThen put one sentence under the number, such as: “This is an average of three plants; plant 2 still measures differently, so it is not on the same line.” If there is no time to find out, add that sentence and call the number provisional.',
+            reveal: 'Go through the five points. Definition: there are two rules under one name, so 94% is not a number that exists. Convert plant 2 to the requested date, or show its number separately under a name of its own. Version and source: ask for plant 3 whether the system changed the rule and over which weeks you can lay them side by side. Owner: name who answers questions.\n\nThen put one sentence under the number, such as: “This is an average of three plants; plant 2 still measures differently, so it is not on the same line.” If there is no time to find out, add that sentence and call the number provisional.',
           },
           ask: ['r4', 'c0'],
         },
@@ -495,10 +495,10 @@ export default {
         {
           kind: 'best',
           q: 'Plant 2 measures delivery reliability against the first confirmed date and wants to keep it that way. The group reports against the requested date. What is your best advice?',
-          options: ['Give her number a name of its own and refer to the group number in the dictionary', 'Let her number keep the same name, with a footnote in the group report about her other rule', 'Take the rule of the plant with the highest number as the group rule', 'Have the plant replace her rule with the average of the other two'],
-          answer: 'Give her number a name of its own and refer to the group number in the dictionary',
-          close: 'Let her number keep the same name, with a footnote in the group report about her other rule',
-          why: 'With a name of its own the difference is visible and the plant keeps her number. A footnote under the same name gets missed. Taking the best plant’s rule or an average says nothing about what the decision needs.',
+          options: ['Give the plant’s number a name of its own and refer to the group number in the dictionary', 'Let the plant’s number keep the same name, with a footnote in the group report about its other rule', 'Take the rule of the plant with the highest number as the group rule', 'Have the plant replace its rule with the average of the other two'],
+          answer: 'Give the plant’s number a name of its own and refer to the group number in the dictionary',
+          close: 'Let the plant’s number keep the same name, with a footnote in the group report about its other rule',
+          why: 'With a name of its own the difference is visible and the plant keeps its number. A footnote under the same name gets missed. Taking the best plant’s rule or an average says nothing about what the decision needs.',
         },
         {
           q: 'Three reports of one group each have their own calculation of scrap. What is the best step to clean this up in Power BI?',
@@ -531,14 +531,14 @@ export default {
           options: [
             'The same name means the same definition',
             'A local variant gets a name of its own and an entry of its own in the dictionary',
-            'A plant adjusts the group definition in her own report if the outcome fits better',
+            'A plant adjusts the group definition in its own report if the outcome fits better',
             'A local variant stays on without anyone looking at it any more',
           ],
           answers: [
             'The same name means the same definition',
             'A local variant gets a name of its own and an entry of its own in the dictionary',
           ],
-          why: 'The same name with another rule makes numbers incomparable without anyone seeing it. An adjustment in her own report goes around the dictionary, and a variant has a date on which someone decides whether it may stay.',
+          why: 'The same name with another rule makes numbers incomparable without anyone seeing it. An adjustment in a plant’s own report goes around the dictionary, and a variant has a date on which someone decides whether it may stay.',
         },
         {
           q: 'You change a definition in the dictionary. Put the steps in the right order.',

@@ -184,7 +184,7 @@ export default {
           id: 'four',
           title: 'Vier invalshoeken',
           teach: [
-            'Een bedrijf kan op één punt goed scoren en op een ander ongemerkt achteropraken. Daarom publiceerden Robert Kaplan en David Norton in 1992 de balanced scorecard: een kleine set cijfers die een bedrijfsonderdeel vanuit vier invalshoeken bekijkt, zoals een piloot meer meters nodig heeft.\n\nElke invalshoek is een vraag. Klant: hoe zien klanten ons? Interne processen: waarin moeten we uitblinken? Leren en groeien: kunnen we blijven verbeteren en waarde blijven maken? Financieel: hoe kijken de aandeelhouders naar ons? In 1992 heette het innovatie en leren.',
+            'Een bedrijf kan op één punt goed scoren en op een ander ongemerkt achteropraken. Daarom publiceerden Robert Kaplan en David Norton in 1992 de balanced scorecard: een kleine set cijfers die een bedrijfsonderdeel vanuit vier invalshoeken bekijkt, zoals een piloot meer meters nodig heeft.\n\nElke invalshoek is een vraag. Klant: hoe zien klanten ons? Interne processen: waarin moeten we uitblinken? Leren en groeien: kunnen we blijven verbeteren en waarde blijven maken? Financieel: hoe kijken de aandeelhouders naar ons? In 1992 heette leren en groeien nog innovatie en leren.',
             'Een voorbeeld bij een onderdelenfabrikant met een doel: betrouwbaar leveren. Financieel: marge per order. Klant: leverbetrouwbaarheid tegen de gevraagde datum. Interne processen: uitval in de perslijn. Leren en groeien: het aandeel operators dat zelfstandig kan omstellen.\n\nDe cijfers zijn niet nieuw. Nieuw is de vraag: staat er bij elke invalshoek iets? Een invalshoek is een manier van kijken, geen afdeling: interne processen is niet “de productie”.',
           ],
           why: [
@@ -207,7 +207,7 @@ export default {
           id: 'miss',
           title: 'Wat de boom mist',
           teach: [
-            'Een driverboom is scherp op één vraag: waar hangt dit resultaat van af? Dat is zijn kracht en zijn grens. Wat niet aan het resultaat bovenaan hangt, komt er niet in. Een boom voor de kosten per goed stuk toont materiaal, uitval en omsteltijd, maar niet wat klanten van de levering vinden en niet of de ploegen over een jaar nog kunnen omstellen.\n\nHet gat zit meestal aan de trage kant, die pas na maanden werkt.',
+            'Een driverboom is scherp op één vraag: waar hangt dit resultaat van af? Dat is zijn kracht en zijn grens. Wat niet aan het resultaat bovenaan hangt, komt er niet in. Een boom voor de kosten per goed stuk toont materiaal, uitval en omsteltijd, maar niet wat klanten van de levering vinden en niet of de ploegen over een jaar nog kunnen omstellen.\n\nHet gat zit meestal aan de trage kant, die pas na maanden effect heeft.',
             'De scorecard voegt een controle toe, geen berekening. Zet je cijfers onder de vier invalshoeken en kijk waar het leeg is. Een lege invalshoek is geen fout maar een vraag: weten we dat niet, of kijken we er niet naar? Het omgekeerde telt ook. Staan er zes van de acht cijfers onder één invalshoek, dan stuurt het bord vooral die kant.',
           ],
           why: [
@@ -242,7 +242,7 @@ export default {
           title: 'Hoeveel maatstaven op welk niveau',
           teach: [
             'De scorecard maakt de stroom cijfers kleiner. Kaplan en Norton schreven in 1992 dat bedrijven zelden te weinig maatstaven hebben en vaker nieuwe blijven toevoegen. De scorecard moest de directie dwingen de handvol maatstaven te kiezen die het meest tellen.\n\nIn latere artikelen en boeken noemen ze voor een bedrijfsonderdeel ruwweg vijftien tot vijfentwintig maatstaven over de vier invalshoeken. Neem dat als richtgetal, niet als regel. De toets: kan het managementteam ze in één gesprek bespreken?',
-            'Lager in de organisatie wordt het aantal kleiner. Een team stuurt op maar een paar cijfers tegelijk, zoals de eerste les van dit onderwerp liet zien. Een scorecard voor een fabriek kan wel twintig cijfers tellen, terwijl een ploeg er drie tot zeven nodig heeft. De cijfers van het team horen bij de scorecard van de fabriek, maar zijn niet dezelfde lijst.\n\nBij elke invalshoek ligt het gewicht anders. Een fabriek met een tevreden klantenkring heeft misschien weinig aan vier klantcijfers, en meer aan een tweede cijfer over vaardigheden.',
+            'Lager in de organisatie wordt het aantal kleiner. Een team stuurt op maar een paar cijfers tegelijk, zoals het eerste onderwerp van deze module liet zien. Een scorecard voor een fabriek kan wel twintig cijfers tellen, terwijl een ploeg er drie tot zeven nodig heeft. De cijfers van het team horen bij de scorecard van de fabriek, maar zijn niet dezelfde lijst.\n\nBij elke invalshoek ligt het gewicht anders. Een fabriek met een tevreden klantenkring heeft misschien weinig aan vier klantcijfers, en meer aan een tweede cijfer over vaardigheden.',
           ],
           why: [
             'Een lange lijst is makkelijk te maken en moeilijk te gebruiken. Een getal als richting helpt om te schrappen voordat het bord vol staat.',
@@ -285,9 +285,9 @@ export default {
         },
         {
           q: 'Een scorecard voor één bedrijfsonderdeel telt 41 maatstaven. Wat is je eerste reactie?',
-          options: ['Prima: een invalshoek vraagt om ongeveer tien maatstaven', 'Dat is veel: vraag per maatstaf welk besluit eraan hangt en schrap', 'Te weinig: een scorecard heeft er pas honderd nodig voor een volledig beeld', 'Houd de lijst zoals hij is en geef de teams de volledige lijst om op te sturen'],
+          options: ['Dat is normaal: een invalshoek vraagt om ongeveer tien maatstaven', 'Dat is veel: vraag per maatstaf welk besluit eraan hangt en schrap', 'Prima, zolang de maatstaven onder de vier invalshoeken vallen', 'Houd de lijst zoals hij is en geef de teams de volledige lijst om op te sturen'],
           answer: 'Dat is veel: vraag per maatstaf welk besluit eraan hangt en schrap',
-          why: 'Kaplan en Norton noemen ruwweg vijftien tot vijfentwintig maatstaven voor een bedrijfsonderdeel en wilden juist het aantal beperken. De vraag naar het besluit helpt schrappen.',
+          why: 'Kaplan en Norton noemen ruwweg vijftien tot vijfentwintig maatstaven voor een bedrijfsonderdeel en wilden juist het aantal beperken. De vraag naar het besluit helpt schrappen. Sorteren onder de invalshoeken toont de balans, maar maakt de lijst niet korter.',
         },
         {
           q: 'Waarom hoort bij een ploegbord een kleinere set dan bij de scorecard van de fabriek?',

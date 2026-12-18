@@ -394,7 +394,7 @@ export default {
           title: 'Een woordenboek van cijfers',
           teach: [
             'Zodra een bedrijf meerdere fabrieken, rapporten en dashboards heeft, krijgt dezelfde naam meerdere betekenissen. “Leverbetrouwbaarheid” in het rapport van fabriek 1 is niet die van fabriek 2, en het maandrapport voor het bestuur rekent het weer anders. Een KPI-woordenboek is één plek waar elk cijfer dat verder gaat dan één team staat opgeschreven, met zijn definitie.',
-            'Een regel in het woordenboek is de KPI-kaart (naam, formule, wat telt, bron, eigenaar) met drie dingen erbij: een versienummer, de datum vanaf wanneer het geldt, en wat er veranderd is ten opzichte van de vorige versie. Het woordenboek is dus de kaart met geschiedenis.\n\nZet er cijfers in die buiten één team worden gebruikt: in het bestuursverslag, in een vergelijking tussen fabrieken of in een doel. Een woordenboek met alle vierhonderd cijfers wordt niet bijgehouden, en een verouderd woordenboek is erger dan geen.',
+            'Een regel in het woordenboek is de KPI-kaart (naam, formule, wat telt, bron, eigenaar, doel en actiegrens) met drie dingen erbij: een versienummer, de datum vanaf wanneer het geldt, en wat er veranderd is ten opzichte van de vorige versie. Het woordenboek is dus de kaart met geschiedenis.\n\nZet er cijfers in die buiten één team worden gebruikt: in het bestuursverslag, in een vergelijking tussen fabrieken of in een doel. Een woordenboek met alle vierhonderd cijfers wordt niet bijgehouden, en een verouderd woordenboek is erger dan geen.',
           ],
           why: [
             'Eén naam met meerdere betekenissen laat elke vergadering opnieuw beginnen bij de vraag welk cijfer het is.',
@@ -411,14 +411,14 @@ export default {
           title: 'Wie mag wijzigen',
           teach: [
             'Twee rollen lopen vaak door elkaar. De eigenaar van het cijfer moet het laten bewegen, zoals de plantmanager. De eigenaar van de definitie beheert wat het cijfer betekent: iemand die het besluit kent waarvoor het dient en zelf geen baat heeft bij een mooier cijfer. Zijn het dezelfde mensen, dan kan een tegenvallend cijfer worden opgelost met een soepelere regel in plaats van met beter werk.',
-            'Een wijziging verloopt in stappen die je kent uit de les over een definitie veranderen. Een voorstel noemt het besluit dat nu fout gaat door de oude regel. De eigenaar van de definitie laat oud en nieuw naast elkaar meten. De gebruikers van het cijfer worden gewaarschuwd vóór de ingangsdatum. Het woordenboek krijgt een nieuwe versie en de oude blijft staan.\n\nWat niet mag: een rapportbouwer die de formule in één rapport aanpast zonder dat het woordenboek verandert. Dan bestaan er twee cijfers met één naam.',
+            'Een wijziging verloopt in vaste stappen. Een voorstel noemt het besluit dat nu fout gaat door de oude regel. De eigenaar van de definitie laat oud en nieuw naast elkaar meten. De gebruikers van het cijfer worden gewaarschuwd vóór de ingangsdatum. Het woordenboek krijgt een nieuwe versie en de oude blijft staan.\n\nWat niet mag: een rapportbouwer die de formule in één rapport aanpast zonder dat het woordenboek verandert. Dan bestaan er twee cijfers met één naam.',
           ],
           why: [
             'Wie baat heeft bij een uitkomst, moet de regel niet alleen kunnen aanpassen. Een tweede persoon maakt dat een wijziging om een goede reden gebeurt.',
             'Een wijziging buiten het woordenboek om is onzichtbaar. Pas als alles via het woordenboek loopt, kan iemand zien wat er veranderde en waarom.',
           ],
           simpler: [
-            'Denk aan een voetbalwedstrijd. De scheidsrechter bepaalt de regels, niet de spelers of de trainer van een van de teams. Zo blijft het eerlijk, ook als het spannend wordt.',
+            'Denk aan een voetbalwedstrijd. De regels worden niet bepaald door de spelers of de trainer van een van de teams, maar door een bond buiten de wedstrijd. Zo blijft het eerlijk, ook als het spannend wordt.',
             'Denk aan een wet die alleen via de Tweede Kamer kan veranderen. Een gemeente kan niet stilletjes haar eigen versie invoeren zonder dat het opvalt.',
           ],
           ask: ['r1', 'c2'],
@@ -444,7 +444,7 @@ export default {
           id: 'model',
           title: 'Eén berekening op één plek',
           teach: [
-            'Een voorbeeld uit Power BI. Bevat elk rapport zijn eigen berekening van leverbetrouwbaarheid, dan heeft elke fabriek met haar eigen rapport een eigen cijfer. Beter is de berekening één keer te zetten als measure in het semantisch model, de laag onder de rapporten. Elk rapport dat op dat model aansluit gebruikt dezelfde measure, en een wijziging werkt door in al die rapporten. De eigenaar van de definitie beheert die measure.\n\nHet gaat om het principe, niet om het pakket: elke opzet waarin de berekening één keer staat, werkt zo.',
+            'Een voorbeeld uit Power BI. Bevat elk rapport zijn eigen berekening van leverbetrouwbaarheid, dan heeft elke fabriek met haar eigen rapport een eigen cijfer. Beter is de berekening één keer te zetten als measure in het semantisch model, de laag onder de rapporten. Elk rapport dat op dat model aansluit gebruikt dezelfde measure, en een wijziging werkt door in al die rapporten. Een wijziging van die measure loopt via de eigenaar van de definitie.\n\nHet gaat om het principe, niet om het pakket.',
           ],
           why: [
             'Een berekening op één plek hoeft niet in elk rapport te worden bijgehouden. Dat voorkomt dat rapporten ongemerkt uit elkaar lopen.',
@@ -459,7 +459,7 @@ export default {
           title: 'De check voor de directie',
           teach: [
             'Voor een cijfer naar het bestuur gaat, loop je vijf dingen langs. Definitie: staat het in het woordenboek, in de huidige versie? Bron: waar komt het vandaan en wanneer zijn de gegevens bijgewerkt? Versie: is de regel gelijk aan die van het vorige rapport, of staat er een breuk op de grafiek? Eigenaar: wie beantwoordt vragen? En één zin over wat het cijfer verbergt.',
-            'Die laatste zin is de lastigste en de nuttigste. Een gemiddelde verbergt de uitschieters, een percentage de aantallen en een groepscijfer de fabriek die achterblijft. Schrijf hem voor het bestuur op in gewone woorden, zoals: “Dit cijfer zegt niets over de grote orders die later zijn.” Lukt dat niet, kijk dan nog even naar het cijfer voor het de deur uitgaat.',
+            'Die laatste zin is de lastigste en de nuttigste. Een gemiddelde verbergt de uitschieters, een percentage de aantallen en een groepscijfer de fabriek die achterblijft. Schrijf hem voor het bestuur op in gewone woorden, zoals: “Dit cijfer zegt niets over de grote orders die te laat zijn.” Lukt dat niet, kijk dan nog even naar het cijfer voor het de deur uitgaat.',
           ],
           why: [
             'Het bestuur beslist op een cijfer zonder de kans om het te navragen. Wat jij niet nagaat, wordt dus nooit nagegaan.',

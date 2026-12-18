@@ -184,7 +184,7 @@ export default {
           id: 'four',
           title: 'Four perspectives',
           teach: [
-            'A company can score well on one point and fall behind on another. So in 1992 Robert Kaplan and David Norton published the balanced scorecard: a small set of numbers that views a business unit from four perspectives, as a pilot needs several dials.\n\nEach perspective is a question. Customer: how do customers see us? Internal processes: what must we excel at? Learning and growth: can we keep improving and create value? Financial: how do shareholders see us? In 1992 learning and growth was called innovation and learning.',
+            'A company can score well on one point and fall behind on another. So in 1992 Robert Kaplan and David Norton published the balanced scorecard: a small set of numbers that views a business unit from four perspectives, as a pilot needs several dials.\n\nEach perspective is a question. Customer: how do customers see us? Internal processes: what must we excel at? Learning and growth: can we keep improving and create value? Financial: how do shareholders see us? In 1992 learning and growth was still called innovation and learning.',
             'An example for a parts manufacturer with the goal of delivering reliably. Financial: margin per order. Customer: delivery reliability against the requested date. Internal processes: scrap on the press line. Learning and growth: the share of operators who can change over on their own.\n\nThe numbers are not new. The new thing is the question: is there something under every perspective? A perspective is a way of looking, not a department: internal processes is not “production”.',
           ],
           why: [
@@ -207,7 +207,7 @@ export default {
           id: 'miss',
           title: 'What the tree misses',
           teach: [
-            'A driver tree is sharp on one question: what does this result depend on? That is its strength and its limit. What does not hang on the result at the top does not get in. A tree for the cost per good part shows material, scrap and changeover time, but not what customers think of the delivery and not whether the crews can still change over in a year.\n\nThe gap is usually on the slow side, which only works after months.',
+            'A driver tree is sharp on one question: what does this result depend on? That is its strength and its limit. What does not hang on the result at the top does not get in. A tree for the cost per good part shows material, scrap and changeover time, but not what customers think of the delivery and not whether the crews can still change over in a year.\n\nThe gap is usually on the slow side, which only shows its effect after months.',
             'The scorecard adds a check, not a calculation. Put your numbers under the four perspectives and look at where it is empty. An empty perspective is not a mistake but a question: do we not know that, or are we not looking? The reverse counts too. If six of eight numbers sit under one perspective, the board mostly steers that side.',
           ],
           why: [
@@ -242,7 +242,7 @@ export default {
           title: 'How many measures at which level',
           teach: [
             'The scorecard makes the stream of numbers smaller. Kaplan and Norton wrote in 1992 that companies rarely have too few measures and more often keep adding new ones. The scorecard was meant to force management to pick the handful of measures that matter most.\n\nIn later articles and books they mention roughly fifteen to twenty-five measures for a business unit, over the four perspectives. Take that as a rough guide, not a rule. The test: can the management team discuss them in one meeting?',
-            'Lower in the organisation the number gets smaller. A team steers on only a few numbers at a time, as the first lesson of this topic showed. A scorecard for a plant can hold twenty numbers, while a crew needs three to seven. The team’s numbers belong with the plant’s scorecard, but they are not the same list.\n\nThe weight differs per perspective. A plant with a satisfied customer base may get little from four customer numbers, and more from a second number about skills.',
+            'Lower in the organisation the number gets smaller. A team steers on only a few numbers at a time, as the first topic of this module showed. A scorecard for a plant can hold twenty numbers, while a crew needs three to seven. The team’s numbers belong with the plant’s scorecard, but they are not the same list.\n\nThe weight differs per perspective. A plant with a satisfied customer base may get little from four customer numbers, and more from a second number about skills.',
           ],
           why: [
             'A long list is easy to make and hard to use. A rough number helps you cut before the board is full.',
@@ -285,14 +285,14 @@ export default {
         },
         {
           q: 'A scorecard for one business unit holds 41 measures. What is your first reaction?',
-          options: ['Fine: a perspective calls for about ten measures', 'That is a lot: ask for each measure which decision hangs on it', 'Too few: a scorecard needs a hundred for a full picture', 'Keep the list as it is and give the teams the full list to steer on'],
-          answer: 'That is a lot: ask for each measure which decision hangs on it',
-          why: 'Kaplan and Norton mention roughly fifteen to twenty-five measures for a business unit and wanted to limit the number. The question about the decision helps you cut.',
+          options: ['That is normal: a perspective calls for about ten measures', 'That is a lot: ask which decision hangs on each measure, and cut', 'Fine, as long as each measure sits under one of the four perspectives', 'Keep the list as it is and give the teams the full list to steer on'],
+          answer: 'That is a lot: ask which decision hangs on each measure, and cut',
+          why: 'Kaplan and Norton mention roughly fifteen to twenty-five measures for a business unit and wanted to limit the number. The question about the decision helps you cut. Sorting under the perspectives shows balance but does not make the list shorter.',
         },
         {
           q: 'Why does a crew board get a smaller set than the plant’s scorecard?',
-          options: ['A crew has no customers and so lacks perspectives that belong to the plant', 'Crews understand numbers less well than managers and prefer it simple', 'A crew steers on a few numbers it can move itself this week', 'A scorecard is meant for the top layer, so lower layers need no numbers'],
-          answer: 'A crew steers on a few numbers it can move itself this week',
+          options: ['A crew has no customers and so lacks perspectives that belong to the plant', 'Crews understand numbers less well than managers and prefer it simple', 'A crew steers on a few numbers it can move and track itself this week', 'A scorecard is meant for the top layer, so lower layers need no numbers'],
+          answer: 'A crew steers on a few numbers it can move and track itself this week',
           why: 'The crew board is for steering. A crew has customers too, and it is not about understanding numbers: it is about what the crew can move itself.',
         },
       ],
