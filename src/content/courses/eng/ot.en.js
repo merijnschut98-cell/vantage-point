@@ -1,1154 +1,3432 @@
 // eng.ot (EN): IT/OT on the shop floor, in 4 topics × 4 levels: ISA-95 and Purdue, PLC to ERP, OPC UA and MQTT, IT/OT convergence.
 export default {
-  lessons: [
+  "lessons": [
     {
-      id: 'eng.ot.levels',
-      gist: 'ISA-95 splits systems into five levels from 0 to 4, and the most useful feature for placing one is its timescale.',
-      title: 'The five levels of ISA-95',
-      pre: [
+      "id": "eng.ot.levels",
+      "gist": "ISA-95 splits systems into five levels from 0 to 4, and the most useful feature for placing one is its timescale.",
+      "title": "The five levels of ISA-95",
+      "pre": [
         {
-          q: 'A planner wants to know which system decides the order in which today’s jobs run on line 3. At which ISA-95 level does that task belong?',
-          options: ['Level 1: the sensors and actuators that measure and move at the machine', 'Level 2: monitoring and operating the machines on the line', 'Level 3: running production per day, shift and hour', 'Level 4: business planning per month and per week'],
-          answer: 'Level 3: running production per day, shift and hour',
-          why: 'The sequence of orders within a day or shift is production control: level 3, usually the MES. ERP at level 4 says which orders must be finished this week, not in which order they run on the line today.',
+          "q": "A planner wants to know which system decides the order in which today’s jobs run on line 3. At which ISA-95 level does that task belong?",
+          "options": [
+            "Level 1: the sensors and actuators that measure and move at the machine",
+            "Level 2: monitoring and operating the machines on the line",
+            "Level 3: running production per day, shift and hour",
+            "Level 4: business planning per month and per week"
+          ],
+          "answer": "Level 3: running production per day, shift and hour",
+          "why": "The sequence of orders within a day or shift is production control: level 3, usually the MES. ERP at level 4 says which orders must be finished this week, not in which order they run on the line today."
+        }
+      ],
+      "parts": [
+        {
+          "id": "five",
+          "title": "Levels 0 to 2",
+          "teach": [
+            "ISA-95 is an international standard, also published as IEC 62264, that describes how a plant’s systems fit together, from the machine up to the business system. Its first part appeared in 2000.\n\nYou do not need to read the standard. You need its levels to speak the same language as IT, OT (operational technology, the technology that controls machines) and suppliers. There are five, from 0 to 4.",
+            "Level 0 is the physical process: the steel being pressed, the dough rising. Level 1 measures and moves: sensors such as a photo eye, actuators such as a valve or motor.\n\nLevel 2 monitors and controls. This is where the PLC (programmable logic controller) belongs, the industrial computer that runs a machine; some drawings put it at level 1. SCADA (supervisory control and data acquisition) sits here too: the system operators use to watch and run a whole installation on screens. It loops: read inputs, run program, set outputs."
+          ],
+          "why": [
+            "A plant runs hundreds of systems with different jobs and speeds. A shared set of levels gives IT, OT and suppliers the same words for where a job belongs, so they stop talking past each other.",
+            "Everything in the plant starts as something physical that gets measured. A controller has to react to that again and again within moments, so it sits next to the machine, while the screens for people sit further up."
+          ],
+          "simpler": [
+            "Think of a football stadium. Some people work on the pitch, some at the gates, some in the ticket office and some on the club board. Each group has its own job and its own speed, and a plan of the stadium shows who does what.",
+            "In a greenhouse a thermometer measures the air and a small thermostat opens the window when it gets warm, all day long without asking anyone. The wall display in the owner’s cabin shows how every greenhouse is doing."
+          ],
+          "ask": [
+            "r4"
+          ]
         },
+        {
+          "id": "top",
+          "title": "Levels 3 and 4",
+          "teach": [
+            "Level 3 runs production: which order on which line, what was used, made and scrapped. This is usually done by an MES (manufacturing execution system).\n\nLevel 4 is business planning: customer orders, purchasing, stock and cost, in an ERP (enterprise resource planning) system such as SAP or Microsoft Dynamics. The standard is mostly about the boundary between levels 3 and 4: which information goes back and forth there."
+          ],
+          "why": [
+            "Making things needs planning on very different time scales. What to make this quarter is a business question; which job runs on line 3 this shift depends on what happens on the floor right now."
+          ],
+          "simpler": [
+            "Picture a theatre. The board decides which plays are staged this season. The stage manager runs tonight’s show: who enters when and what went wrong. Season plans and tonight’s show are different jobs, done at different speeds."
+          ],
+          "ask": [
+            "r0",
+            "r2"
+          ]
+        },
+        {
+          "id": "scale",
+          "title": "The timescale",
+          "teach": [
+            "The most useful distinction is the timescale: how fast decisions are made at that level. The standard gives months, weeks and days for level 4, and days, shifts, hours, minutes and seconds for level 3. Levels 1 and 2 work in seconds and fractions of a second.\n\nA second question helps too: what happens if this system is down for an hour? If the PLC fails, the machine stops. If the ERP fails, the line usually keeps running.",
+            "What you see on the floor: the PLC in the control cabinet, the SCADA screen in the control room, an MES terminal next to the line, and the ERP on the planner’s laptop.\n\nTypical mistake: “we take OEE from SAP”. ERP knows what was booked, not what the machine did minute by minute. Sharp question for every data project: “At which level does this number arise, and at which level do we want to use it?”"
+          ],
+          "why": [
+            "The nearer a system sits to the machine, the sooner a delay shows up in the product. A level that decides in fractions of a second cannot wait for a slow system, while a level that plans weeks ahead can.",
+            "A booking in the ERP is a total written down after the fact. How a machine behaved minute by minute only exists where the machine is controlled, so a number built from bookings cannot show it."
+          ],
+          "simpler": [
+            "A kettle switches off the moment the water boils, but the energy bill is worked out weeks later. If the kettle’s switch breaks you notice straight away. If the billing office is shut for an hour, nobody at home notices.",
+            "A bank statement tells you what was paid during the month. It does not tell you when you stood hesitating at the cash point. For those moments you need the camera at the cash point, not the statement."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Placing six systems",
+          "example": {
+            "kind": "worked",
+            "text": "A plastics processor has six systems. Place each on a level.\n\nStep 1: the temperature sensor in the mould measures the process: level 1. Step 2: the PLC of the moulding machine and the SCADA screen in the control room: level 2. Step 3: the MES that assigns orders to machines and records scrap: level 3. Step 4: the ERP with customer orders and stock: level 4. Step 5: the quality system for inspection reports works per order and shift: level 3. Step 6: check with the timescale; the sensor works in milliseconds, the ERP in days. It fits."
+          },
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      teach: [
-        'ISA-95 is an international standard, also published as IEC 62264, that describes how a plant’s systems fit together, from the machine up to the business system. Its first part appeared in 2000.\n\nYou do not need to read the standard. You need its levels to speak the same language as IT, OT (operational technology, the technology that controls machines) and suppliers. There are five, from 0 to 4.',
-        'Level 0 is the physical process: the steel being pressed, the dough rising. Level 1 measures and moves: sensors such as a photo eye, actuators such as a valve or motor.\n\nLevel 2 monitors and controls. This is where the PLC (programmable logic controller) belongs, the industrial computer that runs a machine; some drawings put it at level 1. SCADA (supervisory control and data acquisition) sits here too: the system operators use to watch and run a whole installation on screens. How a PLC works is in Lines and automation.',
-        'Level 3 runs production: which order on which line, what was used, made and scrapped. This is usually done by an MES (manufacturing execution system).\n\nLevel 4 is business planning: customer orders, purchasing, stock and cost, in an ERP (enterprise resource planning) system such as SAP or Microsoft Dynamics. The standard is mostly about the boundary between levels 3 and 4: which information goes back and forth there.',
-        'The most useful distinction is the timescale: how fast decisions are made at that level. The standard gives months, weeks and days for level 4, and days, shifts, hours, minutes and seconds for level 3. Levels 1 and 2 work in seconds and fractions of a second.\n\nA second question helps too: what happens if this system is down for an hour? If the PLC fails, the machine stops. If the ERP fails, the line usually keeps running.',
-        'What you see on the floor: the PLC in the control cabinet, the SCADA screen in the control room, an MES terminal next to the line, and the ERP on the planner’s laptop.\n\nTypical mistake: “we take OEE from SAP”. ERP knows what was booked, not what the machine did minute by minute. Sharp question for every data project: “At which level does this number arise, and at which level do we want to use it?”',
+      "said": "What the OT engineer says: “That’s a level-3 question. My PLC knows nothing about orders, it only knows the mould is closed.”",
+      "recall": [
+        {
+          "q": "Which system belongs at level 4 in ISA-95?",
+          "options": [
+            "The ERP with customer orders, purchasing and stock",
+            "The MES that releases orders per line and per shift",
+            "The SCADA screen in the plant’s control room",
+            "The PLC that runs the machine step by step"
+          ],
+          "answer": "The ERP with customer orders, purchasing and stock",
+          "why": "Level 4 is business planning in months, weeks and days. MES is level 3; SCADA and the PLC are level 2 (the PLC sometimes 1)."
+        },
+        {
+          "q": "What is the most useful feature for placing a system on an ISA-95 level?",
+          "options": [
+            "The software supplier and its licensing model",
+            "The timescale on which the system makes decisions",
+            "The number of users who log in to the system daily",
+            "The place in the building where the server stands"
+          ],
+          "answer": "The timescale on which the system makes decisions",
+          "why": "Seconds and faster is levels 1 and 2, days down to seconds is level 3, months down to days is level 4."
+        },
+        {
+          "q": "What is the ISA-95 standard mainly about?",
+          "options": [
+            "How PLCs of different brands run the same program",
+            "Which firewall to put between the office and the plant",
+            "How a sensor passes its signal to the PLC on the floor",
+            "Information between production control and planning"
+          ],
+          "answer": "Information between production control and planning",
+          "why": "The centre of gravity of ISA-95 is the boundary between level 3 (MES) and level 4 (ERP): which data goes back and forth there."
+        },
+        {
+          "q": "The ERP is down for an hour. What usually happens on the line?",
+          "options": [
+            "The machines stop at once, because they get no more instructions",
+            "The PLCs freeze and have to be restarted",
+            "The line keeps running; bookings are caught up later",
+            "The operators wait until the ERP is back, because they do not start without an order"
+          ],
+          "answer": "The line keeps running; bookings are caught up later",
+          "why": "The higher the level, the less direct its effect on the machine. If a PLC fails, the machine does stop."
+        },
+        {
+          "q": "Which of these sit at ISA-95 levels 1 and 2, close to the machine?",
+          "kind": "all",
+          "options": [
+            "A photo eye that sees a cap on the conveyor",
+            "The ERP with customer orders and stock",
+            "The PLC that runs the moulding machine",
+            "The MES that releases orders per line",
+            "The SCADA screen in the control room"
+          ],
+          "answers": [
+            "A photo eye that sees a cap on the conveyor",
+            "The PLC that runs the moulding machine",
+            "The SCADA screen in the control room"
+          ],
+          "why": "Sensors are level 1, the PLC and SCADA are level 2. The MES (level 3) and the ERP (level 4) work on orders and plans, not on the machine itself."
+        }
       ],
-      example: {
-        kind: 'worked',
-        text: 'A plastics processor has six systems. Place each on a level.\n\nStep 1: the temperature sensor in the mould measures the process: level 1. Step 2: the PLC of the moulding machine and the SCADA screen in the control room: level 2. Step 3: the MES that assigns orders to machines and records scrap: level 3. Step 4: the ERP with customer orders and stock: level 4. Step 5: the quality system for inspection reports works per order and shift: level 3. Step 6: check with the timescale; the sensor works in milliseconds, the ERP in days. It fits.',
+      "practice": [
+        {
+          "q": "Match each ISA-95 level to the timescale it works on.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Level 4: the ERP",
+              "Months, weeks and days"
+            ],
+            [
+              "Level 3: the MES",
+              "Days, shifts, hours, minutes and seconds"
+            ],
+            [
+              "Levels 1 and 2: sensors and PLC",
+              "Seconds and fractions of a second"
+            ]
+          ],
+          "why": "The higher the level, the slower the decisions: months to days at level 4, days down to seconds at level 3, and seconds or faster at levels 1 and 2."
+        }
+      ],
+      "situation": {
+        "scene": "At a dairy plant the IT manager says at a kick-off: “For the OEE project we’ll simply connect the ERP to the machines.” The production manager nods; the OT engineer looks doubtful.",
+        "ask": "What do you ask to bring the conversation to the right level?",
+        "model": "I first ask which numbers we need and how fast: downtime per minute and per cause, or booked output per order? The first arise at level 2, in the PLCs and SCADA; the ERP at level 4 only gets what is booked per order. Then I propose to collect the machine data at level 2 or 3, and use the ERP only for order and product information.",
+        "rubric": [
+          "Asks which numbers are needed and on what timescale",
+          "Explains at which level those numbers arise",
+          "Proposes collecting machine data low and using ERP for context"
+        ]
       },
-      said: 'What the OT engineer says: “That’s a level-3 question. My PLC knows nothing about orders, it only knows the mould is closed.”',
-      recall: [
+      "sayIt": "Explain the five levels of ISA-95 to a new colleague in 60 seconds, with one example per level from a single plant.",
+      "terms": [
         {
-          q: 'Which system belongs at level 4 in ISA-95?',
-          options: ['The ERP with customer orders, purchasing and stock', 'The MES that releases orders per line and per shift', 'The SCADA screen in the plant’s control room', 'The PLC that runs the machine step by step'],
-          answer: 'The ERP with customer orders, purchasing and stock',
-          why: 'Level 4 is business planning in months, weeks and days. MES is level 3; SCADA and the PLC are level 2 (the PLC sometimes 1).',
+          "term": "ISA-95",
+          "def": "International standard (IEC 62264) that divides a plant’s systems into levels 0 to 4 and describes the information between MES and ERP."
         },
         {
-          q: 'What is the most useful feature for placing a system on an ISA-95 level?',
-          options: ['The software supplier and its licensing model', 'The timescale on which the system makes decisions', 'The number of users who log in to the system daily', 'The place in the building where the server stands'],
-          answer: 'The timescale on which the system makes decisions',
-          why: 'Seconds and faster is levels 1 and 2, days down to seconds is level 3, months down to days is level 4.',
+          "term": "PLC",
+          "def": "Programmable logic controller: the industrial computer that runs a machine step by step."
         },
         {
-          q: 'What is the ISA-95 standard mainly about?',
-          options: ['How PLCs of different brands run the same program', 'Which firewall to put between the office and the plant', 'How a sensor passes its signal to the PLC on the floor', 'Information between production control and planning'],
-          answer: 'Information between production control and planning',
-          why: 'The centre of gravity of ISA-95 is the boundary between level 3 (MES) and level 4 (ERP): which data goes back and forth there.',
+          "term": "SCADA",
+          "def": "Supervisory control and data acquisition: a system to monitor and operate a whole installation on screens."
         },
         {
-          q: 'The ERP is down for an hour. What usually happens on the line?',
-          options: ['The machines stop at once, because they get no more instructions', 'The PLCs freeze and have to be restarted', 'The line keeps running; bookings are caught up later', 'The operators wait until the ERP is back, because they do not start without an order'],
-          answer: 'The line keeps running; bookings are caught up later',
-          why: 'The higher the level, the less direct its effect on the machine. If a PLC fails, the machine does stop.',
+          "term": "MES",
+          "def": "Manufacturing execution system: runs orders per line and records consumption, output, scrap and downtime."
         },
-      ],
-      situation: {
-        scene: 'At a dairy plant the IT manager says at a kick-off: “For the OEE project we’ll simply connect the ERP to the machines.” The production manager nods; the OT engineer looks doubtful.',
-        ask: 'What do you ask to bring the conversation to the right level?',
-        model: 'I first ask which numbers we need and how fast: downtime per minute and per cause, or booked output per order? The first arise at level 2, in the PLCs and SCADA; the ERP at level 4 only gets what is booked per order. Then I propose to collect the machine data at level 2 or 3, and use the ERP only for order and product information.',
-        rubric: [
-          'Asks which numbers are needed and on what timescale',
-          'Explains at which level those numbers arise',
-          'Proposes collecting machine data low and using ERP for context',
-        ],
-      },
-      sayIt: 'Explain the five levels of ISA-95 to a new colleague in 60 seconds, with one example per level from a single plant.',
-      terms: [
-        { term: 'ISA-95', def: 'International standard (IEC 62264) that divides a plant’s systems into levels 0 to 4 and describes the information between MES and ERP.' },
-        { term: 'PLC', def: 'Programmable logic controller: the industrial computer that runs a machine step by step.' },
-        { term: 'SCADA', def: 'Supervisory control and data acquisition: a system to monitor and operate a whole installation on screens.' },
-        { term: 'MES', def: 'Manufacturing execution system: runs orders per line and records consumption, output, scrap and downtime.' },
-        { term: 'ERP', def: 'Enterprise resource planning: the business system for customer orders, purchasing, stock and cost, such as SAP.' },
-        { term: 'Timescale', def: 'How fast decisions are made at a level: from fractions of a second in the PLC to months in the ERP.' },
-      ],
+        {
+          "term": "ERP",
+          "def": "Enterprise resource planning: the business system for customer orders, purchasing, stock and cost, such as SAP."
+        },
+        {
+          "term": "Timescale",
+          "def": "How fast decisions are made at a level: from fractions of a second in the PLC to months in the ERP."
+        }
+      ]
     },
     {
-      id: 'eng.ot.purdue',
-      gist: 'ISA-95 is a functional model of tasks, Purdue mostly a network architecture; level 3 can mean a task or a network zone.',
-      title: 'ISA-95 and the Purdue model: two maps of the same plant',
-      pre: [
+      "id": "eng.ot.purdue",
+      "gist": "ISA-95 is a functional model of tasks, Purdue mostly a network architecture; level 3 can mean a task or a network zone.",
+      "title": "ISA-95 and the Purdue model: two maps of the same plant",
+      "pre": [
         {
-          q: 'A security consultant says: “The historian must move to level 3.5.” Which model is he using?',
-          options: ['The ISA-95 functional model for the boundary between MES and ERP', 'The OSI model with seven layers for network protocols', 'The V-model for testing software and machines', 'The Purdue model, with the industrial DMZ at 3.5'],
-          answer: 'The Purdue model, with the industrial DMZ at 3.5',
-          why: 'ISA-95 has no level 3.5. In the Purdue model, as security people use it, 3.5 is the buffer network between plant and office.',
+          "q": "A security consultant says: “The historian must move to level 3.5.” Which model is that consultant using?",
+          "options": [
+            "The ISA-95 functional model for the boundary between MES and ERP",
+            "The OSI model with seven layers for network protocols",
+            "The V-model for testing software and machines",
+            "The Purdue model, with the industrial DMZ at 3.5"
+          ],
+          "answer": "The Purdue model, with the industrial DMZ at 3.5",
+          "why": "ISA-95 has no level 3.5. In the Purdue model, as security people use it, 3.5 is the buffer network between plant and office."
+        }
+      ],
+      "parts": [
+        {
+          "id": "maps",
+          "title": "Two maps, one plant",
+          "teach": [
+            "Two models draw almost the same picture and are often mixed up.\n\nThe Purdue model comes from the work of Theodore Williams and a consortium around Purdue University in the early 1990s. It was meant to describe information flows in an automated plant. Security specialists now use it mainly as a network architecture: which system sits in which part of the network, and which traffic may pass between them.",
+            "ISA-95 built on Purdue, but it is a functional model: it describes which tasks exist and which information passes between them. An information flow is one such fixed exchange, for example the production schedule from ERP to MES.\n\nSo ISA-95 says nothing about cables or firewalls. An MES running in the cloud still does level-3 work."
+          ],
+          "why": [
+            "Two groups drew a map of the same plant for different reasons: one to describe information, the other to protect networks. That is why the pictures look alike but answer different questions.",
+            "A functional model lists only jobs and what they hand to each other. It does not care where a computer stands, so the job keeps its level when the software moves."
+          ],
+          "simpler": [
+            "A city has a road map and a map of its water pipes. They follow the same streets, but the road map tells you where traffic can drive and the pipe map where water can flow. Mixing them up gives wrong answers.",
+            "A flat-pack manual says: attach the legs, then fit the shelf. It does not say which room you do it in. Carry the job to the garage and it is still the same step."
+          ],
+          "ask": [
+            "r0",
+            "r4"
+          ]
         },
+        {
+          "id": "layers",
+          "title": "Layers and the DMZ",
+          "teach": [
+            "The Purdue model as you see it on security slides usually has six layers. Levels 0 to 3 are the plant, as in ISA-95. Level 4 is the site’s office network, level 5 the enterprise network with the central systems and the connection to the internet.\n\nBetween 3 and 4 sits level 3.5: the industrial DMZ (demilitarized zone), a buffer network between plant and office where traffic is checked. That layer was not in the original model; practitioners added it later."
+          ],
+          "why": [
+            "Security people needed a way to say which systems may talk to which. Layers by distance from the machine give that, and a buffer between plant and office stops direct contact."
+          ],
+          "simpler": [
+            "A castle has an outer gate, a courtyard and a keep. Visitors from outside get no further than the courtyard, where the guards check everything. The treasure stays deep inside, in the keep."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "meaning",
+          "title": "What “level 3” means",
+          "teach": [
+            "The confusion lies in the words “level 3”. An MES supplier means a task: running orders. A network administrator means a part of the network: the plant network below the DMZ. A cloud MES is functionally level 3, but in the network it sits beyond level 5.\n\nSo always ask: “Do you mean what the system does, or where it sits in the network?” Drawings also differ by source; the numbering is a habit, not a law.",
+            "What experts debate: whether the Purdue model still fits as a network architecture now that cloud services and wireless sensors arrive. Most keep the layers as a way of thinking and route new traffic through the DMZ.\n\nTypical mistake: a slide with neat layers while in reality everything hangs in one network. Sharp question: “Show me the drawing, and then the firewall rules that go with it.”"
+          ],
+          "why": [
+            "The same words, level 3, name a job to the supplier and a place to the network administrator. Neither is wrong; the confusion comes from answering a question the other person did not ask.",
+            "A drawing only claims that traffic is separated; the rules in the firewalls are what make the claim true. Cloud services and wireless sensors add routes that neat layers do not show."
+          ],
+          "simpler": [
+            "Take the word bridge. A sailor means the deck where the ship is steered, a road engineer means a crossing over a river. Each is right in their own world, so you ask which bridge is meant before you answer.",
+            "A seating plan of a concert hall shows emergency stairs, but you only trust them after you have walked them. A neat drawing of layers is the plan; the firewall rules are the walking."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "A cloud MES connected",
+          "example": {
+            "kind": "worked",
+            "text": "A cloud MES must send work orders to the lines and get counts back.\n\nStep 1, function (ISA-95): orders and counts are level-3 work. Step 2, network (Purdue): the MES sits beyond level 5, the machines at levels 1 and 2. Step 3: no connection started from outside may reach the plant network. Step 4: a small MES connector at level 3 opens a connection outwards to a relay in the industrial DMZ at level 3.5, which talks to the cloud; orders come in over that connection. Step 5: record both maps in the design."
+          },
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      teach: [
-        'Two models draw almost the same picture and are often mixed up.\n\nThe Purdue model comes from the work of Theodore Williams and a consortium around Purdue University in the early 1990s. It was meant to describe information flows in an automated plant. Security specialists now use it mainly as a network architecture: which system sits in which part of the network, and which traffic may pass between them.',
-        'ISA-95 built on Purdue, but it is a functional model: it describes which tasks exist and which information passes between them. An information flow is one such fixed exchange, for example the production schedule from ERP to MES.\n\nSo ISA-95 says nothing about cables or firewalls. An MES running in the cloud still does level-3 work.',
-        'The Purdue model as you see it on security slides usually has six layers. Levels 0 to 3 are the plant, as in ISA-95. Level 4 is the site’s office network, level 5 the enterprise network with the central systems and the connection to the internet.\n\nBetween 3 and 4 sits level 3.5: the industrial DMZ (demilitarized zone), the buffer network from IT fundamentals. That layer was not in the original model; practitioners added it later.',
-        'The confusion lies in the words “level 3”. An MES supplier means a task: running orders. A network administrator means a part of the network: the plant network below the DMZ. A cloud MES is functionally level 3, but in the network it sits beyond level 5.\n\nSo always ask: “Do you mean what the system does, or where it sits in the network?” Drawings also differ by source; the numbering is a habit, not a law.',
-        'What experts debate: whether the Purdue model still fits as a network architecture now that cloud services and wireless sensors arrive. Most keep the layers as a way of thinking and route new traffic through the DMZ.\n\nTypical mistake: a slide with neat layers while in reality everything hangs in one network. Sharp question: “Show me the drawing, and then the firewall rules that go with it.”',
+      "said": "What the network administrator says: “Functionally it may be level 3, but in my network nothing from outside gets further than 3.5.”",
+      "recall": [
+        {
+          "q": "What is the main difference between ISA-95 and the Purdue model as security people use it?",
+          "options": [
+            "ISA-95 describes tasks, Purdue mainly network zones",
+            "ISA-95 is older than Purdue and replaces it entirely",
+            "Purdue has four levels and ISA-95 has six of them",
+            "Purdue covers ERP, ISA-95 covers the PLCs"
+          ],
+          "answer": "ISA-95 describes tasks, Purdue mainly network zones",
+          "why": "ISA-95 is a functional model; Purdue is mostly used as a network architecture, with the DMZ at 3.5."
+        },
+        {
+          "q": "An MES runs as a service in the cloud. At which ISA-95 level does it belong functionally?",
+          "options": [
+            "Level 5, because it runs in the cloud",
+            "Level 3, because it runs production",
+            "Level 3.5, because it sits between plant and office",
+            "Level 2, because it processes machine data"
+          ],
+          "answer": "Level 3, because it runs production",
+          "why": "Where the server stands does not change the task. In the network it does sit outside the plant, and that needs a safe route."
+        },
+        {
+          "q": "What sits at level 3.5 in the Purdue model?",
+          "options": [
+            "The sensors and actuators on the machines themselves",
+            "The industrial DMZ between plant and office",
+            "The ERP and the other central business systems",
+            "The SCADA system in the control room"
+          ],
+          "answer": "The industrial DMZ between plant and office",
+          "why": "Level 3.5 was added later as a buffer network: office and plant both talk to the DMZ, not directly to each other."
+        },
+        {
+          "q": "A supplier shows a slide with neat Purdue layers. What do you ask to check that the layers really exist?",
+          "options": [
+            "How many layers are on the slide",
+            "Which firewall rules separate the layers",
+            "Whether the slide follows the house style",
+            "Which version of ISA-95 the supplier uses"
+          ],
+          "answer": "Which firewall rules separate the layers",
+          "why": "Layers on paper prove nothing. Only the rules between the network zones show whether the separation is real."
+        },
+        {
+          "q": "Which questions does the Purdue model, as security people use it, help you answer?",
+          "kind": "all",
+          "options": [
+            "Which network zone a system sits in",
+            "Which tasks a plant has to do to make an order",
+            "Which traffic may pass between two zones",
+            "How the production schedule travels from ERP to MES",
+            "How many operators the plant needs per shift"
+          ],
+          "answers": [
+            "Which network zone a system sits in",
+            "Which traffic may pass between two zones"
+          ],
+          "why": "Purdue is used as a network map: where a system sits and what may cross between zones. Tasks and the information between them are the questions of ISA-95."
+        }
       ],
-      example: {
-        kind: 'worked',
-        text: 'A cloud MES must send work orders to the lines and get counts back. (The simpler case, a historian copy in the DMZ for a report, is in IT fundamentals, lesson “Why the OT network stands apart”.)\n\nStep 1, function (ISA-95): orders and counts are level-3 work. Step 2, network (Purdue): the MES sits beyond level 5, the machines at levels 1 and 2. Step 3: no connection started from outside may reach the plant network. Step 4: a small MES connector at level 3 opens a connection outwards to a relay in the industrial DMZ at level 3.5, which talks to the cloud; orders come in over that connection. Step 5: record both maps in the design.',
+      "practice": [
+        {
+          "q": "Match each part of the Purdue model to what it is.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Levels 0 to 3",
+              "The plant itself, as in ISA-95"
+            ],
+            [
+              "Level 4",
+              "The office network of the site"
+            ],
+            [
+              "Level 5",
+              "The enterprise network with the central systems and the internet connection"
+            ]
+          ],
+          "why": "Levels 0 to 3 are the plant, level 4 is the office network of the site and level 5 the enterprise network with the connection to the internet."
+        }
+      ],
+      "situation": {
+        "scene": "In a project meeting about a new MES the supplier says: “We’re at level 3, so we need access to all the PLCs.” The network administrator replies: “Level 3 is our plant network, and you’re not getting in there from the cloud.” The conversation stalls.",
+        "ask": "How do you help the two understand each other?",
+        "model": "I say they are both right, but talking about different things. The supplier means the task: the MES runs production, which is level 3 in ISA-95. The network administrator means the place: level 3 for them is the network below the DMZ. Then I propose we draw together which data the MES needs from which machine, and route it through the DMZ at level 3.5.",
+        "rubric": [
+          "Names the difference between function (ISA-95) and network (Purdue)",
+          "Acknowledges both positions",
+          "Proposes a concrete route through the DMZ"
+        ]
       },
-      said: 'What the network administrator says: “Functionally it may be level 3, but in my network nothing from outside gets further than 3.5.”',
-      recall: [
+      "sayIt": "Explain in 60 seconds why “level 3” means something different to an MES supplier and to a network administrator.",
+      "terms": [
         {
-          q: 'What is the main difference between ISA-95 and the Purdue model as security people use it?',
-          options: ['ISA-95 describes tasks, Purdue mainly network zones', 'ISA-95 is older than Purdue and replaces it entirely', 'Purdue has four levels and ISA-95 has six of them', 'Purdue covers ERP, ISA-95 covers the PLCs'],
-          answer: 'ISA-95 describes tasks, Purdue mainly network zones',
-          why: 'ISA-95 is a functional model; Purdue is mostly used as a network architecture, with the DMZ at 3.5.',
+          "term": "Purdue model",
+          "def": "Reference model from the 1990s, now mainly used as a network architecture with layers 0 to 5 and the DMZ at 3.5."
         },
         {
-          q: 'An MES runs as a service in the cloud. At which ISA-95 level does it belong functionally?',
-          options: ['Level 5, because it runs in the cloud', 'Level 3, because it runs production', 'Level 3.5, because it sits between plant and office', 'Level 2, because it processes machine data'],
-          answer: 'Level 3, because it runs production',
-          why: 'Where the server stands does not change the task. In the network it does sit outside the plant, and that needs a safe route.',
+          "term": "Industrial DMZ",
+          "def": "Buffer network at level 3.5 between plant and office; both sides talk to it, not to each other."
         },
         {
-          q: 'What sits at level 3.5 in the Purdue model?',
-          options: ['The sensors and actuators on the machines themselves', 'The industrial DMZ between plant and office', 'The ERP and the other central business systems', 'The SCADA system in the control room'],
-          answer: 'The industrial DMZ between plant and office',
-          why: 'Level 3.5 was added later as a buffer network: office and plant both talk to the DMZ, not directly to each other.',
+          "term": "Functional model",
+          "def": "A model that describes which tasks exist and which information passes between them, regardless of where systems sit."
         },
         {
-          q: 'A supplier shows a slide with neat Purdue layers. What do you ask to check that the layers really exist?',
-          options: ['How many layers are on the slide', 'Which firewall rules separate the layers', 'Whether the slide follows the house style', 'Which version of ISA-95 the supplier uses'],
-          answer: 'Which firewall rules separate the layers',
-          why: 'Layers on paper prove nothing. Only the rules between the network zones show whether the separation is real.',
+          "term": "Information flow",
+          "def": "A fixed exchange of data between two tasks, such as the production schedule from ERP to MES."
         },
-      ],
-      situation: {
-        scene: 'In a project meeting about a new MES the supplier says: “We’re at level 3, so we need access to all the PLCs.” The network administrator replies: “Level 3 is our plant network, and you’re not getting in there from the cloud.” The conversation stalls.',
-        ask: 'How do you help the two understand each other?',
-        model: 'I say they are both right, but talking about different things. The supplier means the task: the MES runs production, which is level 3 in ISA-95. The network administrator means the place: his level 3 is the network below the DMZ. Then I propose we draw together which data the MES needs from which machine, and route it through the DMZ at level 3.5.',
-        rubric: [
-          'Names the difference between function (ISA-95) and network (Purdue)',
-          'Acknowledges both positions',
-          'Proposes a concrete route through the DMZ',
-        ],
-      },
-      sayIt: 'Explain in 60 seconds why “level 3” means something different to an MES supplier and to a network administrator.',
-      terms: [
-        { term: 'Purdue model', def: 'Reference model from the 1990s, now mainly used as a network architecture with layers 0 to 5 and the DMZ at 3.5.' },
-        { term: 'Industrial DMZ', def: 'Buffer network at level 3.5 between plant and office; both sides talk to it, not to each other.' },
-        { term: 'Functional model', def: 'A model that describes which tasks exist and which information passes between them, regardless of where systems sit.' },
-        { term: 'Information flow', def: 'A fixed exchange of data between two tasks, such as the production schedule from ERP to MES.' },
-        { term: 'Enterprise network', def: 'Level 5 in the Purdue model: the company’s central systems and the connection to the internet.' },
-      ],
+        {
+          "term": "Enterprise network",
+          "def": "Level 5 in the Purdue model: the company’s central systems and the connection to the internet."
+        }
+      ]
     },
     {
-      id: 'eng.ot.hierarchy',
-      gist: 'Using the ISA-95 equipment hierarchy as a naming convention makes data from all sites comparable; MOM splits level-3 work into production, quality, maintenance and inventory.',
-      title: 'The equipment hierarchy and the four operations areas',
-      pre: [
+      "id": "eng.ot.hierarchy",
+      "gist": "Using the ISA-95 equipment hierarchy as a naming convention makes data from all sites comparable; MOM splits level-3 work into production, quality, maintenance and inventory.",
+      "title": "The equipment hierarchy and the four operations areas",
+      "pre": [
         {
-          q: 'Two plants of the same company call the same machine “Press 2” and “P02-TLB”. What is the biggest drawback?',
-          options: ['Maintenance orders the wrong spare parts for the machine', 'The PLCs cannot handle names that contain digits', 'Data from the two sites is hard to compare', 'The supplier charges a higher licence price'],
-          answer: 'Data from the two sites is hard to compare',
-          why: 'Without fixed naming, someone has to work out by hand each time which machine is which. That costs time and causes errors in reports.',
+          "q": "Two plants of the same company call the same machine “Press 2” and “P02-TLB”. What is the biggest drawback?",
+          "options": [
+            "Maintenance orders the wrong spare parts for the machine",
+            "The PLCs cannot handle names that contain digits",
+            "Data from the two sites is hard to compare",
+            "The supplier charges a higher licence price"
+          ],
+          "answer": "Data from the two sites is hard to compare",
+          "why": "Without fixed naming, someone has to work out by hand each time which machine is which. That costs time and causes errors in reports."
+        }
+      ],
+      "parts": [
+        {
+          "id": "ladder",
+          "title": "The ladder from company to unit",
+          "teach": [
+            "ISA-95 also gives a fixed way to divide up a company’s equipment: the equipment hierarchy. From large to small: enterprise, site (one location), area (such as the press shop), work center and work unit.\n\nThe division looks dull, but nearly every data or MES project gets stuck when it is missing.",
+            "A work center is a group of equipment that together does one kind of work. The standard names four kinds: a production line (discrete parts), a process cell (batches, such as a mixer), a production unit (continuous process, such as a column) and a storage zone.\n\nA work unit is the smallest piece you collect data on: one press, one oven, one robot."
+          ],
+          "why": [
+            "Every machine must be findable again in reports, plans and data. A fixed ladder from the company down to the single machine gives each piece of equipment exactly one place.",
+            "Data is only useful at the size where something can be switched, repaired or measured. The smallest piece you collect data on is that unit; the group around it shows how the pieces work together."
+          ],
+          "simpler": [
+            "On a campsite you find any camper by naming the site, the field, the row and the tent, always in that order. The same steps work for every camper, so nobody gets lost.",
+            "In a choir the group performs, and each singer is the smallest part you can hear on its own. If the sound goes wrong you look at the singers; to judge the performance you look at the whole choir."
+          ],
+          "ask": [
+            "r0",
+            "c0"
+          ]
         },
+        {
+          "id": "mom",
+          "title": "The four operations areas",
+          "teach": [
+            "Part 3 of ISA-95 describes the level-3 tasks as MOM (manufacturing operations management). MOM has four operations areas: production, quality, maintenance and inventory.\n\nThis helps you read an MES proposal. A package that does “everything” is often strong in production and weak in maintenance or quality. Ask per area what is standard and what is custom work."
+          ],
+          "why": [
+            "Level-3 work is too broad to buy or judge as a single lump. Splitting it into four areas lets you check each area on its own, because a package strong in one is often weak in another."
+          ],
+          "simpler": [
+            "A toolbox sold as having every tool may hold a fine hammer and a poor saw. When you buy it you check each tool on its own, not the label on the lid that says complete."
+          ],
+          "ask": [
+            "r1",
+            "r4"
+          ]
+        },
+        {
+          "id": "names",
+          "title": "Names and depth",
+          "teach": [
+            "In practice the hierarchy becomes a naming convention: a fixed rule for how you name equipment and measurements, for example company/tilburg/pressshop/line3/press2/temperature. Each layer a fixed word, always in the same order.\n\nThose paths come back in the historian, in the MES and in the addresses that MQTT messages are sent under (MQTT is a messaging method for plant data). Choose them well now and you will not have to translate later.",
+            "What experts debate: how deep to go. Too coarse (only lines) and you cannot see which machine is down; too fine (every valve) and nobody maintains the list.\n\nTypical mistake: every site invents its own names, and the group report compares apples with pears. Sharp question: “Who maintains the list of names, and what happens when a machine is added?”"
+          ],
+          "why": [
+            "A program can only join data from two sites when the names have the same shape. Fixed layers in a fixed order let software read a path without a person explaining it.",
+            "Each extra layer of detail costs someone upkeep, while a missing layer hides where the problem is. The right depth is the one the team will really keep up to date."
+          ],
+          "simpler": [
+            "A phone number starts with a country code, then an area code, then the number itself. Because the parts always come in the same order, any exchange can route a call without asking anyone.",
+            "If you sort clothes only into tops and bottoms, a shirt is hard to find. If you sort every sock by colour and week, you give up after a month. The wardrobe that stays tidy has just enough drawers."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Naming a bakery group",
+          "example": {
+            "kind": "faded",
+            "text": "A bakery group has two sites. In Breda, the area “Bread” has two lines, each with a dough mixer, a proofer and an oven. The group wants to compare energy use per oven.\n\nThe naming convention becomes company/site/area/line/work unit. The mixer on line 1 in Breda is therefore baker/breda/bread/line1/mixer.",
+            "ask": "What is the path of the oven on line 2 in Breda, and in which MOM area does comparing energy use per oven to plan maintenance fall?",
+            "reveal": "The path is baker/breda/bread/line2/oven: the same layers in the same order, only line and work unit change.\n\nComparing energy use to spot wear and plan maintenance falls in the maintenance area. If you use the same figures to set the cost price per loaf, it becomes a question for production or the ERP. The area depends on the purpose, not on the number."
+          },
+          "ask": [
+            "r2"
+          ]
+        }
       ],
-      teach: [
-        'ISA-95 also gives a fixed way to divide up a company’s equipment: the equipment hierarchy. From large to small: enterprise, site (one location), area (such as the press shop), work center and work unit.\n\nThe division looks dull, but nearly every data or MES project gets stuck when it is missing.',
-        'A work center is a group of equipment that together does one kind of work. The standard names four kinds: a production line (discrete parts), a process cell (batches, such as a mixer), a production unit (continuous process, such as a column) and a storage zone.\n\nA work unit is the smallest piece you collect data on: one press, one oven, one robot.',
-        'Part 3 of ISA-95 describes the level-3 tasks as MOM (manufacturing operations management). MOM has four operations areas: production, quality, maintenance and inventory.\n\nThis helps you read an MES proposal. A package that does “everything” is often strong in production and weak in maintenance or quality. Ask per area what is standard and what is custom work.',
-        'In practice the hierarchy becomes a naming convention: a fixed rule for how you name equipment and measurements, for example company/tilburg/pressshop/line3/press2/temperature. Each layer a fixed word, always in the same order.\n\nThose paths come back in the historian, the MES and later in MQTT topics (see the topic OPC UA and MQTT). Choose them well now and you will not have to translate later.',
-        'What experts debate: how deep to go. Too coarse (only lines) and you cannot see which machine is down; too fine (every valve) and nobody maintains the list.\n\nTypical mistake: every site invents its own names, and the group report compares apples with pears. Sharp question: “Who maintains the list of names, and what happens when a machine is added?”',
+      "said": "What the data engineer says: “First the list of names, then the dashboards. Otherwise I build a translation table for every site.”",
+      "recall": [
+        {
+          "q": "Put the layers of the ISA-95 equipment hierarchy in order, from the largest to the smallest.",
+          "kind": "order",
+          "items": [
+            "Enterprise",
+            "Site",
+            "Area",
+            "Work center",
+            "Work unit"
+          ],
+          "why": "The hierarchy runs from the whole company down to the smallest piece of equipment you collect data on."
+        },
+        {
+          "q": "Which four operations areas does ISA-95 distinguish within MOM at level 3?",
+          "options": [
+            "Production, quality, maintenance and inventory",
+            "Purchasing, sales, finance and human resources",
+            "Sensors, control, monitoring and planning",
+            "Network, servers, databases and applications"
+          ],
+          "answer": "Production, quality, maintenance and inventory",
+          "why": "Part 3 of ISA-95 describes these four areas. Purchasing and finance belong to level 4."
+        },
+        {
+          "q": "A plant builds the ISA-95 equipment hierarchy for its MES. What is a work unit in it?",
+          "options": [
+            "A group of equipment that together makes one end product",
+            "A branch of the company with its own management team",
+            "A planned production order with a fixed start and end date",
+            "The smallest piece of equipment you collect data on"
+          ],
+          "answer": "The smallest piece of equipment you collect data on",
+          "why": "For example one press or one oven. Lines and cells are work centers; a location is a site."
+        },
+        {
+          "q": "Why does a fixed naming convention pay off in a group with several sites?",
+          "options": [
+            "Otherwise maintenance cannot link the machines to a site",
+            "Data from all sites becomes directly comparable",
+            "That way maintenance no longer needs its own system",
+            "It makes buying spare parts cheaper per site"
+          ],
+          "answer": "Data from all sites becomes directly comparable",
+          "why": "With the same layers in the same order you find the same machine in the same place in the path everywhere."
+        },
+        {
+          "q": "A supplier says its MES package “does everything”. Which question shows what you really get?",
+          "options": [
+            "How many other sites already use this package in daily production",
+            "Which of the four areas are standard and which are custom work",
+            "Which database and operating system the package needs to run on",
+            "How many PLC brands the package can read on the plant floor"
+          ],
+          "answer": "Which of the four areas are standard and which are custom work",
+          "why": "MOM has four areas: production, quality, maintenance and inventory. Packages are often strong in production and weak in the others, so you ask per area."
+        }
       ],
-      example: {
-        kind: 'faded',
-        text: 'A bakery group has two sites. In Breda, the area “Bread” has two lines, each with a dough mixer, a proofer and an oven. The group wants to compare energy use per oven.\n\nThe naming convention becomes company/site/area/line/work unit. The mixer on line 1 in Breda is therefore baker/breda/bread/line1/mixer.',
-        ask: 'What is the path of the oven on line 2 in Breda, and in which MOM area does comparing energy use per oven to plan maintenance fall?',
-        reveal: 'The path is baker/breda/bread/line2/oven: the same layers in the same order, only line and work unit change.\n\nComparing energy use to spot wear and plan maintenance falls in the maintenance area. If you use the same figures to set the cost price per loaf, it becomes a question for production or the ERP. The area depends on the purpose, not on the number.',
+      "practice": [
+        {
+          "q": "Match each kind of work center to what it makes or does.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Production line",
+              "Discrete parts, such as pressed lids"
+            ],
+            [
+              "Process cell",
+              "Batches, such as in a mixer"
+            ],
+            [
+              "Production unit",
+              "A continuous process, such as a column"
+            ]
+          ],
+          "why": "ISA-95 names a production line for discrete parts, a process cell for batches and a production unit for continuous processes."
+        }
+      ],
+      "situation": {
+        "scene": "A metals group with three sites wants a shared OEE dashboard. Each site sends an Excel file of machine names: Tilburg uses numbers, Ghent abbreviations, Pilsen Czech names. The IT manager wants to “just start on the interfaces”.",
+        "ask": "What do you propose as the first step, and who needs to be involved?",
+        "model": "Before we build interfaces, we agree one naming convention based on the ISA-95 hierarchy: company, site, area, line, work unit, with fixed words per layer. Each site puts its machines in that list, with the old name next to it. For that I need an OT engineer and someone from production per site, and one owner who maintains the list when machines are added.",
+        "rubric": [
+          "Proposes a naming convention based on the hierarchy first",
+          "Keeps the old names alongside for the transition",
+          "Names an owner who maintains the list"
+        ]
       },
-      said: 'What the data engineer says: “First the list of names, then the dashboards. Otherwise I build a translation table for every site.”',
-      recall: [
+      "sayIt": "Explain to a plant manager in 60 seconds why a fixed list of machine names is needed before you build a group dashboard.",
+      "terms": [
         {
-          q: 'A site has 3 areas. Each area has 4 lines and each line has 5 work units. How many work units go into the list of names?',
-          number: 60,
-          tolerance: 0.5,
-          unit: 'work units',
-          hint: 'Multiply the counts per layer of the hierarchy with each other.',
-          why: '3 areas × 4 lines = 12 lines; 12 × 5 work units = 60 work units.',
+          "term": "Equipment hierarchy",
+          "def": "ISA-95 division of enterprise, site, area and work center down to work unit."
         },
         {
-          q: 'Which four operations areas does ISA-95 distinguish within MOM at level 3?',
-          options: ['Production, quality, maintenance and inventory', 'Purchasing, sales, finance and human resources', 'Sensors, control, monitoring and planning', 'Network, servers, databases and applications'],
-          answer: 'Production, quality, maintenance and inventory',
-          why: 'Part 3 of ISA-95 describes these four areas. Purchasing and finance belong to level 4.',
+          "term": "Work center",
+          "def": "A group of equipment that together does one kind of work, such as a production line or a process cell."
         },
         {
-          q: 'A plant builds the ISA-95 equipment hierarchy for its MES. What is a work unit in it?',
-          options: ['A group of equipment that together makes one end product', 'A branch of the company with its own management team', 'A planned production order with a fixed start and end date', 'The smallest piece of equipment you collect data on'],
-          answer: 'The smallest piece of equipment you collect data on',
-          why: 'For example one press or one oven. Lines and cells are work centers; a location is a site.',
+          "term": "Work unit",
+          "def": "The smallest piece of equipment you collect data on, such as one press or one oven."
         },
         {
-          q: 'Why does a fixed naming convention pay off in a group with several sites?',
-          options: ['Otherwise maintenance cannot link the machines to a site', 'Data from all sites becomes directly comparable', 'That way maintenance no longer needs its own system', 'It makes buying spare parts cheaper per site'],
-          answer: 'Data from all sites becomes directly comparable',
-          why: 'With the same layers in the same order you find the same machine in the same place in the path everywhere.',
+          "term": "MOM",
+          "def": "Manufacturing operations management: the level-3 tasks, in four areas: production, quality, maintenance and inventory."
         },
-      ],
-      situation: {
-        scene: 'A metals group with three sites wants a shared OEE dashboard. Each site sends an Excel file of machine names: Tilburg uses numbers, Ghent abbreviations, Pilsen Czech names. The IT manager wants to “just start on the interfaces”.',
-        ask: 'What do you propose as the first step, and who needs to be involved?',
-        model: 'Before we build interfaces, we agree one naming convention based on the ISA-95 hierarchy: company, site, area, line, work unit, with fixed words per layer. Each site puts its machines in that list, with the old name next to it. For that I need an OT engineer and someone from production per site, and one owner who maintains the list when machines are added.',
-        rubric: [
-          'Proposes a naming convention based on the hierarchy first',
-          'Keeps the old names alongside for the transition',
-          'Names an owner who maintains the list',
-        ],
-      },
-      sayIt: 'Explain to a plant manager in 60 seconds why a fixed list of machine names is needed before you build a group dashboard.',
-      terms: [
-        { term: 'Equipment hierarchy', def: 'ISA-95 division of enterprise, site, area and work center down to work unit.' },
-        { term: 'Work center', def: 'A group of equipment that together does one kind of work, such as a production line or a process cell.' },
-        { term: 'Work unit', def: 'The smallest piece of equipment you collect data on, such as one press or one oven.' },
-        { term: 'MOM', def: 'Manufacturing operations management: the level-3 tasks, in four areas: production, quality, maintenance and inventory.' },
-        { term: 'Naming convention', def: 'A fixed rule for how you name equipment and measurements, with fixed layers in a fixed order.' },
-      ],
+        {
+          "term": "Naming convention",
+          "def": "A fixed rule for how you name equipment and measurements, with fixed layers in a fixed order."
+        }
+      ]
     },
     {
-      id: 'eng.ot.beyond',
-      gist: 'Choose per task where it belongs: milliseconds in the PLC, and an edge layer with site autonomy runs critical tasks locally when the connection drops.',
-      title: 'Where the pyramid creaks: cloud, edge and IIoT',
-      pre: [
+      "id": "eng.ot.beyond",
+      "gist": "Choose per task where it belongs: milliseconds in the PLC, and an edge layer with site autonomy runs critical tasks locally when the connection drops.",
+      "title": "Where the pyramid creaks: cloud, edge and IIoT",
+      "pre": [
         {
-          q: 'A supplier says: “With our cloud platform the automation pyramid is dead.” What is the best response?',
-          options: ['Agree: the ISA-95 levels are no longer needed with the cloud', 'Refuse: a plant may not send any data to the cloud', 'Agree, provided the cloud is in a European data centre', 'Ask which tasks stay local if the internet line goes down'],
-          answer: 'Ask which tasks stay local if the internet line goes down',
-          why: 'The tasks of the levels remain, even when the software moves. The question is which tasks the site must be able to do without the internet.',
+          "q": "A supplier says: “With our cloud platform the automation pyramid is dead.” What is the best response?",
+          "options": [
+            "Agree: the ISA-95 levels are no longer needed with the cloud",
+            "Refuse: a plant may not send any data to the cloud",
+            "Agree, provided the cloud is in a European data centre",
+            "Ask which tasks stay local if the internet line goes down"
+          ],
+          "answer": "Ask which tasks stay local if the internet line goes down",
+          "why": "The tasks of the levels remain, even when the software moves. The question is which tasks the site must be able to do without the internet."
+        }
+      ],
+      "parts": [
+        {
+          "id": "drift",
+          "title": "IIoT and the cloud MES",
+          "teach": [
+            "The pyramid assumes a chain: sensor to PLC, PLC to SCADA, SCADA to MES, MES to ERP. Each level talks only to its neighbours.\n\nThat is shifting. IIoT (industrial internet of things) means sensors and devices that send data themselves, often wirelessly and sometimes straight to the cloud. A vibration sensor on a pump then skips SCADA and MES.",
+            "MES is moving too. A cloud MES runs as a supplier’s service in a data centre, no longer on a server in the plant. Advantages: no servers of your own, fast updates, one system for all sites.\n\nDisadvantage: the plant depends on the internet line. If an operator cannot start an order without the cloud, the line stops when the provider has an outage."
+          ],
+          "why": [
+            "Cheap wireless sensors can send data straight to a cloud service, so data no longer has to climb through every level in turn. The chain is a habit of older wiring, not a law of nature.",
+            "A cloud service runs on the supplier’s servers, which saves you the upkeep. But everything you do with it now travels over a line you do not control."
+          ],
+          "simpler": [
+            "Putting out a fire used to need a chain of people passing buckets from hand to hand. A hose brings water straight to the fire and skips every person in between.",
+            "Watching a film by streaming means no shelf of discs and always the newest version. But when the wifi drops the screen goes dark, while a disc keeps playing."
+          ],
+          "ask": [
+            "r0"
+          ]
         },
+        {
+          "id": "edge",
+          "title": "The edge layer",
+          "teach": [
+            "The answer that keeps coming back is an edge layer: computers in or near the plant that collect, filter and buffer data before it goes to the cloud, and that run critical tasks locally.\n\nWith it comes site autonomy: how long a site can keep producing without central systems or the internet. A good requirement is concrete, for example: “eight hours of production without the cloud, then catch up on everything.”"
+          ],
+          "why": [
+            "A small computer inside the plant can hold data and keep the key jobs running while the outside link is down. That is how a site keeps working with a cut cable."
+          ],
+          "simpler": [
+            "A lighthouse has its own lamp and its own generator. When the mainland power fails, the light keeps turning and the ships are still guided."
+          ],
+          "ask": [
+            "r2",
+            "r3"
+          ]
+        },
+        {
+          "id": "place",
+          "title": "Where a task belongs",
+          "teach": [
+            "How to decide where a task belongs. One: what response time is needed? Milliseconds belong in the PLC, never in the cloud. Two: what happens if the connection drops? If the line then stops, the task belongs locally or needs a local fallback: an alternative way of working, such as orders already stored on the edge.\n\nThree: who runs it? A task without an owner on the floor falls over at the first outage.",
+            "What experts debate: whether the pyramid is dead. The reasonable middle: the ISA-95 functions remain useful as a map of tasks; the strict chain in the network is loosening.\n\nTypical mistake: a shiny cloud architecture with no answer to “what if the line is down?”. Sharp question for the supplier: “Show me what the operator sees when the internet is gone for a whole shift.”"
+          ],
+          "why": [
+            "A task belongs where its hardest need can be met. Response time decides how close it must sit, the effect of a lost link decides whether a local copy is needed, and an owner decides whether anyone fixes it.",
+            "The functions of control, production and planning stay needed even when the wiring changes, so the map of tasks keeps its use. What loosens is the fixed chain between them."
+          ],
+          "simpler": [
+            "At home the umbrella stands by the entrance because you need it in a moment. The winter coat lives in the attic: you rarely need it and can fetch it later. Where a thing is kept follows how fast and how often you need it.",
+            "When the telephone replaced the telegraph, the job of getting a message to someone far away stayed. The wires and the devices changed, the job did not."
+          ],
+          "ask": [
+            "r1",
+            "c0",
+            "c1"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "A packaging cloud MES",
+          "example": {
+            "kind": "faded",
+            "text": "A packaging company chooses a cloud MES. That MES releases orders, sends the recipe (the settings per product) to the machines, records downtime and produces the OEE report. Last year the internet line was down twice for half a day.\n\nThe supplier wants to keep everything in the cloud. The production manager wants no downtime because of the internet.",
+            "ask": "Which tasks must be able to continue locally, and which can wait until the connection is back?",
+            "reveal": "Locally the site must be able to start orders and send recipes to the machines, and record downtime and counts. You arrange that with an edge layer that already holds the orders for the next shift and buffers the data until the cloud is back.\n\nThe OEE report and the analyses can wait; they are still useful a few hours later. Write the requirement down as site autonomy, for example eight hours without the cloud, and have the supplier prove it in a test."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      teach: [
-        'The pyramid assumes a chain: sensor to PLC, PLC to SCADA, SCADA to MES, MES to ERP. Each level talks only to its neighbours.\n\nThat is shifting. IIoT (industrial internet of things) means sensors and devices that send data themselves, often wirelessly and sometimes straight to the cloud. A vibration sensor on a pump then skips SCADA and MES.',
-        'MES is moving too. A cloud MES runs as a supplier’s service in a data centre, no longer on a server in the plant. Advantages: no servers of your own, fast updates, one system for all sites.\n\nDisadvantage: the plant depends on the internet line. If an operator cannot start an order without the cloud, the line stops when the provider has an outage.',
-        'The answer that keeps coming back is an edge layer: computers in or near the plant that collect, filter and buffer data before it goes to the cloud, and that run critical tasks locally.\n\nWith it comes site autonomy: how long a site can keep producing without central systems or the internet. A good requirement is concrete, for example: “eight hours of production without the cloud, then catch up on everything.”',
-        'How to decide where a task belongs. One: what response time is needed? Milliseconds belong in the PLC, never in the cloud. Two: what happens if the connection drops? If the line then stops, the task belongs locally or needs a local fallback: an alternative way of working, such as orders already stored on the edge.\n\nThree: who runs it? A task without an owner on the floor falls over at the first outage.',
-        'What experts debate: whether the pyramid is dead. The reasonable middle: the ISA-95 functions remain useful as a map of tasks; the strict chain in the network is loosening.\n\nTypical mistake: a shiny cloud architecture with no answer to “what if the line is down?”. Sharp question for the supplier: “Show me what the operator sees when the internet is gone for a whole shift.”',
+      "said": "What the production manager says: “Cloud is fine by me. But if the provider goes down, I still want to pack.”",
+      "recall": [
+        {
+          "q": "Last year the internet line was down for 6 hours in total. Line 2 makes 150 pieces per hour and cannot start orders without the cloud MES. How many pieces were lost, assuming the line could otherwise have run normally?",
+          "number": 900,
+          "tolerance": 0.5,
+          "unit": "pieces",
+          "hint": "Multiply the hours without a connection by the output per hour.",
+          "why": "6 hours × 150 pieces per hour = 900 pieces not made."
+        },
+        {
+          "q": "A plant moves many functions to a cloud MES. Where does a task belong that must respond within a few milliseconds?",
+          "options": [
+            "In the cloud MES, because that is where most computing power is",
+            "In the PLC at the machine, right next to the process",
+            "In the ERP, because the orders are there",
+            "In the edge layer in the office network"
+          ],
+          "answer": "In the PLC at the machine, right next to the process",
+          "why": "Only the control at the machine reliably reaches such response times. A round trip to the cloud already takes tens of milliseconds, and the line can drop."
+        },
+        {
+          "q": "A group connects its plants to one cloud. What does site autonomy mean for a plant in that group?",
+          "options": [
+            "How long a site runs without central systems",
+            "A site picks its own MES supplier",
+            "A site has its own IT department and its own budget",
+            "A site may decide on its own security rules"
+          ],
+          "answer": "How long a site runs without central systems",
+          "why": "It is a requirement on the architecture, for example being able to run for eight hours without the cloud."
+        },
+        {
+          "q": "A plant moves to a cloud MES. What role does the edge layer play between the machines and that cloud?",
+          "options": [
+            "It replaces the PLCs of the machines on the line",
+            "It translates PLC data into the format of the ERP",
+            "It buffers data and runs critical tasks locally",
+            "It makes the internet line faster and cheaper"
+          ],
+          "answer": "It buffers data and runs critical tasks locally",
+          "why": "The edge layer absorbs a loss of connection: data is kept and the most important tasks carry on."
+        },
+        {
+          "q": "A supplier demonstrates a cloud MES with impressive dashboards. Which request tests the design best?",
+          "options": [
+            "A list of the dashboard features, per site and per line",
+            "A price per site that holds for the first years of the contract",
+            "What the operator sees when the internet is gone for a whole shift",
+            "A reference visit at a plant in the same country that uses the same cloud"
+          ],
+          "answer": "What the operator sees when the internet is gone for a whole shift",
+          "why": "Dashboards show the good days. The plant lives or dies by what the operator can still do when the line to the cloud is cut."
+        }
       ],
-      example: {
-        kind: 'faded',
-        text: 'A packaging company chooses a cloud MES. That MES releases orders, sends the recipe (the settings per product) to the machines, records downtime and produces the OEE report. Last year the internet line was down twice for half a day.\n\nThe supplier wants to keep everything in the cloud. The production manager wants no downtime because of the internet.',
-        ask: 'Which tasks must be able to continue locally, and which can wait until the connection is back?',
-        reveal: 'Locally the site must be able to start orders and send recipes to the machines, and record downtime and counts. You arrange that with an edge layer that already holds the orders for the next shift and buffers the data until the cloud is back.\n\nThe OEE report and the analyses can wait; they are still useful a few hours later. Write the requirement down as site autonomy, for example eight hours without the cloud, and have the supplier prove it in a test.',
+      "practice": [
+        {
+          "q": "Which of these decide where a task belongs: in the PLC, at the edge or in the cloud?",
+          "kind": "all",
+          "options": [
+            "How fast the task has to respond",
+            "What happens to the line when the connection drops",
+            "Which brand of cloud the supplier prefers",
+            "Who on the floor looks after the task",
+            "How many dashboards the task feeds"
+          ],
+          "answers": [
+            "How fast the task has to respond",
+            "What happens to the line when the connection drops",
+            "Who on the floor looks after the task"
+          ],
+          "why": "Response time, the effect of a lost connection and a local owner decide where a task belongs. The brand of cloud and the number of dashboards do not."
+        },
+        {
+          "q": "Match each task to the place where it belongs.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Stopping a press within milliseconds",
+              "The PLC at the machine"
+            ],
+            [
+              "Keeping orders and recipes available when the cloud line drops",
+              "The edge layer"
+            ],
+            [
+              "Comparing results of five sites in one report",
+              "The cloud platform"
+            ]
+          ],
+          "why": "Milliseconds belong in the PLC, jobs that must survive a lost connection belong at the edge, and reports across sites can sit in the cloud."
+        }
+      ],
+      "situation": {
+        "scene": "The CIO of a food group wants to move all MES functions of five sites to one cloud platform, “so we can get rid of all those local servers”. You are there as process consultant. The plant managers are not in the room.",
+        "ask": "What do you contribute without shooting the plan down?",
+        "model": "One platform for five sites is a good goal. But I want to record per site what must keep running if the connection drops: starting orders, sending recipes to the machines and recording counts. For that we ask for an edge layer and a site-autonomy requirement, for example eight hours. I propose we set that requirement with the plant managers and test it in the tender.",
+        "rubric": [
+          "Supports the goal of the plan",
+          "Names which tasks must keep running locally",
+          "Proposes a measurable site-autonomy requirement, set with the plant managers"
+        ]
       },
-      said: 'What the production manager says: “Cloud is fine by me. But if the provider goes down, I still want to pack.”',
-      recall: [
+      "sayIt": "Explain to a CIO in 60 seconds which tasks of a cloud MES must be able to keep running locally, and why.",
+      "terms": [
         {
-          q: 'Last year the internet line was down for 6 hours in total. Line 2 makes 150 pieces per hour and cannot start orders without the cloud MES. How many pieces were lost, assuming the line could otherwise have run normally?',
-          number: 900,
-          tolerance: 0.5,
-          unit: 'pieces',
-          hint: 'Multiply the hours without a connection by the output per hour.',
-          why: '6 hours × 150 pieces per hour = 900 pieces not made.',
+          "term": "IIoT",
+          "def": "Industrial internet of things: sensors and devices that send data themselves, sometimes straight to the cloud."
         },
         {
-          q: 'A plant moves many functions to a cloud MES. Where does a task belong that must respond within a few milliseconds?',
-          options: ['In the cloud MES, because that is where most computing power is', 'In the PLC at the machine', 'In the ERP, because the orders are there', 'In the edge layer in the office network'],
-          answer: 'In the PLC at the machine',
-          why: 'Only the control at the machine reliably reaches such response times. A round trip to the cloud already takes tens of milliseconds, and the line can drop.',
+          "term": "Cloud MES",
+          "def": "An MES that runs as a supplier’s service in a data centre instead of on a server in the plant."
         },
         {
-          q: 'A group connects its plants to one cloud. What does site autonomy mean for a plant in that group?',
-          options: ['How long a site runs without central systems', 'A site picks its own MES supplier', 'A site has its own IT department and its own budget', 'A site may decide on its own security rules'],
-          answer: 'How long a site runs without central systems',
-          why: 'It is a requirement on the architecture, for example being able to run for eight hours without the cloud.',
+          "term": "Edge layer",
+          "def": "Computers in or near the plant that collect, filter and buffer data and run critical tasks locally."
         },
         {
-          q: 'A plant moves to a cloud MES. What role does the edge layer play between the machines and that cloud?',
-          options: ['It replaces the PLCs of the machines on the line', 'It translates PLC data into the format of the ERP', 'It buffers data and runs critical tasks locally', 'It makes the internet line faster and cheaper'],
-          answer: 'It buffers data and runs critical tasks locally',
-          why: 'The edge layer absorbs a loss of connection: data is kept and the most important tasks carry on.',
+          "term": "Site autonomy",
+          "def": "How long a site can keep producing without central systems or the internet."
         },
-      ],
-      situation: {
-        scene: 'The CIO of a food group wants to move all MES functions of five sites to one cloud platform, “so we can get rid of all those local servers”. You are there as process consultant. The plant managers are not in the room.',
-        ask: 'What do you contribute without shooting the plan down?',
-        model: 'One platform for five sites is a good goal. But I want to record per site what must keep running if the connection drops: starting orders, sending recipes to the machines and recording counts. For that we ask for an edge layer and a site-autonomy requirement, for example eight hours. I propose we set that requirement with the plant managers and test it in the tender.',
-        rubric: [
-          'Supports the goal of the plan',
-          'Names which tasks must keep running locally',
-          'Proposes a measurable site-autonomy requirement, set with the plant managers',
-        ],
-      },
-      sayIt: 'Explain to a CIO in 60 seconds which tasks of a cloud MES must be able to keep running locally, and why.',
-      terms: [
-        { term: 'IIoT', def: 'Industrial internet of things: sensors and devices that send data themselves, sometimes straight to the cloud.' },
-        { term: 'Cloud MES', def: 'An MES that runs as a supplier’s service in a data centre instead of on a server in the plant.' },
-        { term: 'Edge layer', def: 'Computers in or near the plant that collect, filter and buffer data and run critical tasks locally.' },
-        { term: 'Site autonomy', def: 'How long a site can keep producing without central systems or the internet.' },
-        { term: 'Local fallback', def: 'An alternative way of working on site when the connection to central systems drops.' },
-      ],
+        {
+          "term": "Local fallback",
+          "def": "An alternative way of working on site when the connection to central systems drops."
+        }
+      ]
     },
     {
-      id: 'eng.ot.systems',
-      gist: 'A production order comes from the ERP with its BOM and routing; if the master data is wrong, everything after it is wrong.',
-      title: 'From PLC to ERP: one order through every system',
-      pre: [
+      "id": "eng.ot.systems",
+      "gist": "A production order comes from the ERP with its BOM and routing; if the master data is wrong, everything after it is wrong.",
+      "title": "From PLC to ERP: one order through every system",
+      "pre": [
         {
-          q: 'Where is the bill of materials usually kept: which materials, and how much, go into one product?',
-          options: ['In the PLC of the machine that makes the product', 'In the ERP, as master data for the product', 'In the SCADA system of the control room', 'In the historian, as a measurement with a timestamp'],
-          answer: 'In the ERP, as master data for the product',
-          why: 'Bills of materials and routings are master data and are usually managed in the ERP. The MES gets a copy with the order.',
+          "q": "Where is the bill of materials usually kept: which materials, and how much, go into one product?",
+          "options": [
+            "In the PLC of the machine that makes the product",
+            "In the ERP, as master data for the product",
+            "In the SCADA system of the control room",
+            "In the historian, as a measurement with a timestamp"
+          ],
+          "answer": "In the ERP, as master data for the product",
+          "why": "Bills of materials and routings are master data and are usually managed in the ERP. The MES gets a copy with the order."
+        }
+      ],
+      "parts": [
+        {
+          "id": "five",
+          "title": "Five systems, one order",
+          "teach": [
+            "Five kinds of systems work together on one order. The ERP knows what the customer wants and when. The MES spreads the work over lines and shifts. SCADA monitors the installation. The PLC runs the machine. And the HMI (human-machine interface), the touch screen on the machine, is where the operator sees and operates everything.\n\nThe PLC is the controller that runs the machine and SCADA is the screen system that watches the whole installation. The point here is what they pass to each other.",
+            "It starts with a production order in the ERP: make 2,000 caps of type A, ready on Thursday. Two lists belong to that order.\n\nThe bill of materials (BOM) says which materials go into one product and how much: 25 grams of granulate per cap. The routing says which operations, in which order, on which work center and how long: injection moulding on machine 4, 12 seconds per cycle."
+          ],
+          "why": [
+            "One order touches planning, scheduling, supervision, control and operation, and each job needs different information at a different speed. Giving each job its own system lets each be built for what it must do.",
+            "A plant must know what goes into a product and how it is made before it can plan. The BOM answers the first, the routing the second, so the ERP can work out material and time for any quantity."
+          ],
+          "simpler": [
+            "In a hospital the booking desk knows who needs treatment and when. The ward planner spreads patients over rooms and shifts. A monitor watches the heartbeats of the whole ward, the pump at a bed gives the medicine, and its small screen is where the nurse reads and presses.",
+            "A knitting pattern has a wool list: how much wool goes into a jumper. It also has the steps: which stitches in what order, and how long each part takes. Wool list and steps together tell you what to buy and how much time to plan for any number of jumpers."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
         },
+        {
+          "id": "master",
+          "title": "Master data",
+          "teach": [
+            "Bill of materials and routing are master data: fixed information that comes back in many orders, such as part numbers, bills of materials and standard times. It is usually managed in the ERP and sent as a copy to the MES.\n\nIf the master data is wrong, everything after it is wrong. If it says 10 seconds cycle time while the machine manages 12, every shift looks too slow."
+          ],
+          "why": [
+            "Master data is read by every order, so one wrong figure is copied into all of them. The error is not made again and again; it is made once and then repeated in every report."
+          ],
+          "simpler": [
+            "A bathroom scale that is set too high makes everybody who steps on it look heavier than they are, week after week. Nobody’s diet is the problem; the fault sits in the scale and it shows up in every reading."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "whohas",
+          "title": "Who keeps what",
+          "teach": [
+            "Who keeps what differs per company, but usually like this: the ERP has the order, the bill of materials and the stock. The MES has the actual start and stop times, scrap with reasons, and which material batch went into which product. The PLC has the current settings and the counter. SCADA and the historian keep the measurements over time.",
+            "What you hear in practice: “that’s in SAP” and “that’s in the machine” about the same number. Both can be true.\n\nTypical mistake: master data is copied once when the MES goes in and never maintained afterwards. Sharp question: “Who changes a cycle time when the machine gets faster, and in which system?”"
+          ],
+          "why": [
+            "Each system sits where its data is created. The order is born in the ERP, the real start times in the MES and the counter in the PLC, so each keeps what it knows from direct contact.",
+            "A number can live in two systems with different ages, so two people quote it and differ. A copy made at start-up and then left alone slowly goes out of date, because no one owns the change."
+          ],
+          "simpler": [
+            "In a hotel the front desk holds the bookings and the guests’ names. Housekeeping knows which rooms are really cleaned and ready. The key card holds the code that works right now. Each fact lives where it is created.",
+            "A wall thermometer and a weather app each show the outside temperature, and each can be right because the app updated a while ago. Copy the app reading into a notebook and never refresh it, and by next season the notebook is plain wrong."
+          ],
+          "ask": [
+            "r0",
+            "r4"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "One order through the plant",
+          "example": {
+            "kind": "worked",
+            "text": "Follow one order: 2,000 caps, 25 grams of granulate per cap, on moulding machine 4.\n\nStep 1: the ERP creates the production order and calculates the material: 2,000 × 25 g = 50 kg of granulate. Step 2: the MES schedules the order on Tuesday early shift on machine 4. Step 3: the operator starts the order on the HMI; the PLC loads the settings for type A. Step 4: the PLC counts every cycle, SCADA shows progress, the historian stores the temperatures. Step 5: at the end the MES reports 1,960 good and 40 scrap back to the ERP."
+          },
+          "ask": [
+            "r2"
+          ]
+        }
       ],
-      teach: [
-        'Five kinds of systems work together on one order. The ERP knows what the customer wants and when. The MES spreads the work over lines and shifts. SCADA monitors the installation. The PLC runs the machine. And the HMI (human-machine interface), the touch screen on the machine, is where the operator sees and operates everything.\n\nThe PLC and SCADA were explained in the previous topic; here the point is what they pass to each other.',
-        'It starts with a production order in the ERP: make 2,000 caps of type A, ready on Thursday. Two lists belong to that order.\n\nThe bill of materials (BOM) says which materials go into one product and how much: 25 grams of granulate per cap. The routing says which operations, in which order, on which work center and how long: injection moulding on machine 4, 12 seconds per cycle.',
-        'Bill of materials and routing are master data: fixed information that comes back in many orders, such as part numbers, bills of materials and standard times. It is usually managed in the ERP and sent as a copy to the MES.\n\nIf the master data is wrong, everything after it is wrong. If it says 10 seconds cycle time while the machine manages 12, every shift looks too slow.',
-        'Who keeps what differs per company, but usually like this: the ERP has the order, the bill of materials and the stock. The MES has the actual start and stop times, scrap with reasons, and which material batch went into which product. The PLC has the current settings and the counter. SCADA and the historian keep the measurements over time.',
-        'What you hear in practice: “that’s in SAP” and “that’s in the machine” about the same number. Both can be true.\n\nTypical mistake: master data is copied once when the MES goes in and never maintained afterwards. Sharp question: “Who changes a cycle time when the machine gets faster, and in which system?”',
+      "said": "What the planner says: “In SAP the order is at 2,000. What the machine actually makes of it, I only hear tomorrow from the MES.”",
+      "recall": [
+        {
+          "q": "Which of these does the MES usually hold, rather than the ERP?",
+          "kind": "all",
+          "options": [
+            "The bill of materials of a product",
+            "The actual start and stop times",
+            "Scrap with the reasons",
+            "Which material batch went into which product",
+            "The stock of granulate in the warehouse"
+          ],
+          "answers": [
+            "The actual start and stop times",
+            "Scrap with the reasons",
+            "Which material batch went into which product"
+          ],
+          "why": "The MES keeps what really happened on the floor: times, scrap and batches. The bill of materials and the stock are kept in the ERP."
+        },
+        {
+          "q": "What does a product’s routing say?",
+          "options": [
+            "Which materials go into the product and how much",
+            "Which truck route the product takes to the customer",
+            "Which operations, in what order, where and how long",
+            "Which operator may run which machine"
+          ],
+          "answer": "Which operations, in what order, where and how long",
+          "why": "The materials are in the bill of materials; the routing describes the operations, the work center and the standard time."
+        },
+        {
+          "q": "Where does an operator see and operate the machine?",
+          "options": [
+            "On the HMI, the touch screen on the machine",
+            "On the ERP screen in the office",
+            "In the historian, through a trend chart",
+            "In the PLC, through the blinking lights on the card"
+          ],
+          "answer": "On the HMI, the touch screen on the machine",
+          "why": "The HMI is the operating screen. SCADA monitors several machines; the ERP is for planning and booking."
+        },
+        {
+          "q": "The master data says 10 seconds cycle time; the machine manages 12. What do you see in the reports?",
+          "options": [
+            "Every shift seems to perform better than it does",
+            "The machine is automatically set to run faster",
+            "The MES adjusts the master data to the real time automatically",
+            "Every shift seems slower than it really is"
+          ],
+          "answer": "Every shift seems slower than it really is",
+          "why": "The standard is too tight, so every actual time looks like a loss. Wrong master data distorts every figure after it."
+        },
+        {
+          "q": "A planner quotes a cycle time for a product from SAP, and the operator quotes another from the machine. What is the best step to take?",
+          "options": [
+            "Find out which system owns the cycle time and who may change it",
+            "Delete the SAP number at once and trust the machine from now on",
+            "Keep the SAP number, because the ERP is the official record of the plant",
+            "Use the average of the two numbers in the reports"
+          ],
+          "answer": "Find out which system owns the cycle time and who may change it",
+          "why": "Two numbers for the same thing mean a copy has drifted. You fix it by finding the owner of the number, not by picking a winner."
+        }
       ],
-      example: {
-        kind: 'worked',
-        text: 'Follow one order: 2,000 caps, 25 grams of granulate per cap, on moulding machine 4.\n\nStep 1: the ERP creates the production order and calculates the material: 2,000 × 25 g = 50 kg of granulate. Step 2: the MES schedules the order on Tuesday early shift on machine 4. Step 3: the operator starts the order on the HMI; the PLC loads the settings for type A. Step 4: the PLC counts every cycle, SCADA shows progress, the historian stores the temperatures. Step 5: at the end the MES reports 1,960 good and 40 scrap back to the ERP.',
+      "practice": [
+        {
+          "q": "Match each system to its job on one order.",
+          "kind": "match",
+          "pairs": [
+            [
+              "The ERP",
+              "Knows what the customer wants and when"
+            ],
+            [
+              "The MES",
+              "Spreads the work over lines and shifts"
+            ],
+            [
+              "SCADA",
+              "Monitors the installation"
+            ],
+            [
+              "The PLC",
+              "Runs the machine"
+            ]
+          ],
+          "why": "The ERP holds the customer’s order, the MES divides the work over lines and shifts, SCADA watches the installation and the PLC runs the machine."
+        }
+      ],
+      "situation": {
+        "scene": "At a furniture maker the production manager complains that the MES “always” shows 15% performance loss on the saw line, while the operators say they run at full speed.",
+        "ask": "What do you investigate first, and with whom?",
+        "model": "I first check the master data: which standard time per board is in the routing in the ERP, and does it match what the saw can really do? I compare the routing time with the cycle time the PLC measures, together with the process planner and the OT engineer. If the standard is too tight, we correct the routing and then look at the loss again.",
+        "rubric": [
+          "Considers wrong master data as a cause",
+          "Compares the routing time with the measured cycle time",
+          "Involves the owner of the master data and the OT engineer"
+        ]
       },
-      said: 'What the planner says: “In SAP the order is at 2,000. What the machine actually makes of it, I only hear tomorrow from the MES.”',
-      recall: [
+      "sayIt": "In 60 seconds, follow one production order from ERP via MES and PLC back to ERP, and say what each system contributes.",
+      "terms": [
         {
-          q: 'An order is 4,000 cups. According to the bill of materials, one cup takes 15 grams of granulate. How many kilograms of granulate does the ERP reserve?',
-          number: 60,
-          tolerance: 0.5,
-          unit: 'kg',
-          hint: 'Number of cups times grams per cup, then convert grams to kilograms.',
-          why: '4,000 × 15 g = 60,000 g; divided by 1,000 = 60 kg.',
+          "term": "HMI",
+          "def": "Human-machine interface: the operating screen on the machine, where the operator sees and operates."
         },
         {
-          q: 'What does a product’s routing say?',
-          options: ['Which materials go into the product and how much', 'Which truck route the product takes to the customer', 'Which operations, in what order, where and how long', 'Which operator may run which machine'],
-          answer: 'Which operations, in what order, where and how long',
-          why: 'The materials are in the bill of materials; the routing describes the operations, the work center and the standard time.',
+          "term": "Production order",
+          "def": "An instruction in the ERP to make a quantity of a product by a date."
         },
         {
-          q: 'Where does an operator see and operate the machine?',
-          options: ['On the HMI, the touch screen on the machine', 'On the ERP screen in the office', 'In the historian, through a trend chart', 'In the PLC, through the blinking lights on the card'],
-          answer: 'On the HMI, the touch screen on the machine',
-          why: 'The HMI is the operating screen. SCADA monitors several machines; the ERP is for planning and booking.',
+          "term": "Bill of materials",
+          "def": "BOM: which materials go into one product and how much."
         },
         {
-          q: 'The master data says 10 seconds cycle time; the machine manages 12. What do you see in the reports?',
-          options: ['Every shift seems to perform better than it does', 'The machine is automatically set to run faster', 'The MES adjusts the master data to the real time automatically', 'Every shift seems slower than it really is'],
-          answer: 'Every shift seems slower than it really is',
-          why: 'The standard is too tight, so every actual time looks like a loss. Wrong master data distorts every figure after it.',
+          "term": "Routing",
+          "def": "Which operations a product gets, in which order, on which work center and how long."
         },
-      ],
-      situation: {
-        scene: 'At a furniture maker the production manager complains that the MES “always” shows 15% performance loss on the saw line, while the operators say they run at full speed.',
-        ask: 'What do you investigate first, and with whom?',
-        model: 'I first check the master data: which standard time per board is in the routing in the ERP, and does it match what the saw can really do? I compare the routing time with the cycle time the PLC measures, together with the process planner and the OT engineer. If the standard is too tight, we correct the routing and then look at the loss again.',
-        rubric: [
-          'Considers wrong master data as a cause',
-          'Compares the routing time with the measured cycle time',
-          'Involves the owner of the master data and the OT engineer',
-        ],
-      },
-      sayIt: 'In 60 seconds, follow one production order from ERP via MES and PLC back to ERP, and say what each system contributes.',
-      terms: [
-        { term: 'HMI', def: 'Human-machine interface: the operating screen on the machine, where the operator sees and operates.' },
-        { term: 'Production order', def: 'An instruction in the ERP to make a quantity of a product by a date.' },
-        { term: 'Bill of materials', def: 'BOM: which materials go into one product and how much.' },
-        { term: 'Routing', def: 'Which operations a product gets, in which order, on which work center and how long.' },
-        { term: 'Master data', def: 'Fixed information that comes back in many orders, such as parts, bills of materials and standard times.' },
-      ],
+        {
+          "term": "Master data",
+          "def": "Fixed information that comes back in many orders, such as parts, bills of materials and standard times."
+        }
+      ]
     },
     {
-      id: 'eng.ot.orderflow',
-      gist: 'Orders go down from ERP to MES, confirmations go up; backflush books material on the confirmed quantity, so scrap must be confirmed too.',
-      title: 'Orders down, confirmations up',
-      pre: [
+      "id": "eng.ot.orderflow",
+      "gist": "Orders go down from ERP to MES, confirmations go up; backflush books material on the confirmed quantity, so scrap must be confirmed too.",
+      "title": "Orders down, confirmations up",
+      "pre": [
         {
-          q: 'The ERP only backflushes an order’s material when the good parts are confirmed. What happens to the material of the scrapped parts?',
-          options: ['It is booked automatically and separately as waste', 'It is still in ERP stock, but it is gone', 'It is booked twice on the next order', 'The ERP sends an alarm to the PLC at once'],
-          answer: 'It is still in ERP stock, but it is gone',
-          why: 'If only good parts count for the booking, the consumption of the scrap is missing. ERP stock is then higher than what is really there.',
+          "q": "The ERP only backflushes an order’s material when the good parts are confirmed. What happens to the material of the scrapped parts?",
+          "options": [
+            "It is booked automatically and separately as waste",
+            "It is still in ERP stock, but it is gone",
+            "It is booked twice on the next order",
+            "The ERP sends an alarm to the PLC at once"
+          ],
+          "answer": "It is still in ERP stock, but it is gone",
+          "why": "If only good parts count for the booking, the consumption of the scrap is missing. ERP stock is then higher than what is really there."
+        }
+      ],
+      "parts": [
+        {
+          "id": "flows",
+          "title": "Two flows between levels",
+          "teach": [
+            "ISA-95 describes two main flows between levels 4 and 3. Down goes the production schedule: what must be made. Up goes the production performance: what was really made and used. In short: orders down, confirmations up.\n\nMaster data also goes down, and sometimes a capacity overview goes up.",
+            "Down: the ERP sends the production order to the MES. The MES turns it into a work order: the job for one line or machine in one shift, in the right sequence.\n\nAt the start, the MES or the operator sends the recipe to the PLC. A recipe is the set of settings for that product: temperatures, speeds, times. That way nobody has to type them in by hand."
+          ],
+          "why": [
+            "Planning and reporting travel in opposite directions and carry different content. Orders carry intentions and confirmations carry facts, so keeping them apart shows where a mismatch starts.",
+            "The ERP thinks in orders and quantities, while a line thinks in shifts and sequence. The work order translates between them, and the recipe saves typing settings that could go wrong."
+          ],
+          "simpler": [
+            "A mountain stream runs downhill while salmon swim up against it. In a plant the plan runs down like the stream, and the report of what really happened swims back up.",
+            "A gardener gets a list for today: which gardens, in which order. For each lawn the mower has a setting that says how short to cut. The list is the job for the day and the setting saves guessing."
+          ],
+          "ask": [
+            "r0",
+            "r2"
+          ]
         },
+        {
+          "id": "back",
+          "title": "Confirmation and goods receipt",
+          "teach": [
+            "Up: the PLC counts, the MES collects counts, scrap and downtime. At the end of the order or shift the MES sends a confirmation to the ERP: so many good, so many scrap, so many hours.\n\nThe ERP uses it to book a goods receipt: the good parts go into stock. In SAP this is movement type 101, for example; the consumed material is booked out with 261."
+          ],
+          "why": [
+            "Stock in the ERP is only right if what was made arrives there in a form it can book. The confirmation is the message that carries this, so its content decides what the stock shows."
+          ],
+          "simpler": [
+            "A farmer tells the dairy how many crates of eggs were collected this morning, and the dairy writes that into its stock list. If the farmer forgets the cracked eggs, the list and the crates no longer agree."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
+        },
+        {
+          "id": "backflush",
+          "title": "Backflush and scrap",
+          "teach": [
+            "Many companies use backflush: the ERP books the material out automatically from the bill of materials and the confirmed quantity, instead of scanning every bag of granulate. That saves a lot of manual work.\n\nBut backflush calculates with the standard and the confirmed quantity. If scrap is higher than the bill of materials assumes, or only the good quantity counts, the stock is no longer right. In SAP, confirmed scrap is normally included; the gap then comes from scrap that is never confirmed.",
+            "What you hear in practice: “stock in SAP is never right”. The cause is often in the confirmation: too late, wrong unit, or scrap that is not included.\n\nSharp question: “How often do we confirm, per part, per shift or per order, and is scrap confirmed too?” Per part is usually too much for the ERP; per week too little for the planner."
+          ],
+          "why": [
+            "Backflush trades accuracy for effort: it books material from a formula instead of from a count. It is therefore only as good as the formula and the quantity fed into it.",
+            "Stock errors show up in the ERP but are made at the moment of confirming. So the useful questions are about timing, unit and scrap at that moment, not about recounting the warehouse."
+          ],
+          "simpler": [
+            "A café writes down the milk used from the number of coffees sold. Spilled coffees are never rung up, so the notebook says there is more milk than the jug really holds.",
+            "A club’s cash list never matches the money in the tin. The cause is usually in how payments get written down: late, in the wrong currency, or not at all. Counting the tin again does not repair that."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Scrap that was not confirmed",
+          "example": {
+            "kind": "worked",
+            "text": "Order: 1,000 caps, bill of materials 25 grams of granulate per cap. Made: 960 good, 40 scrap.\n\nStep 1: the MES confirms 960 good, but the 40 scrap is left out. Step 2: the ERP books a goods receipt of 960 caps. Step 3: backflush on the confirmed quantity books out 960 × 25 g = 24 kg of granulate. Step 4: really used is 1,000 × 25 g = 25 kg, because the scrap also took material. Step 5: after this order the ERP shows 1 kg of granulate too much. Fix: confirm the scrap too, so backflush calculates with the total quantity, or book the scrap separately as consumption."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      teach: [
-        'ISA-95 describes two main flows between levels 4 and 3. Down goes the production schedule: what must be made. Up goes the production performance: what was really made and used. In short: orders down, confirmations up.\n\nMaster data also goes down, and sometimes a capacity overview goes up.',
-        'Down: the ERP sends the production order to the MES. The MES turns it into a work order: the job for one line or machine in one shift, in the right sequence.\n\nAt the start, the MES or the operator sends the recipe to the PLC. A recipe is the set of settings for that product: temperatures, speeds, times. That way nobody has to type them in by hand.',
-        'Up: the PLC counts, the MES collects counts, scrap and downtime. At the end of the order or shift the MES sends a confirmation to the ERP: so many good, so many scrap, so many hours.\n\nThe ERP uses it to book a goods receipt: the good parts go into stock. In SAP this is movement type 101, for example; the consumed material is booked out with 261.',
-        'Many companies use backflush: the ERP books the material out automatically from the bill of materials and the confirmed quantity, instead of scanning every bag of granulate. That saves a lot of manual work.\n\nBut backflush calculates with the standard and the confirmed quantity. If scrap is higher than the bill of materials assumes, or only the good quantity counts, the stock is no longer right. In SAP, confirmed scrap is normally included; the gap then comes from scrap that is never confirmed.',
-        'What you hear in practice: “stock in SAP is never right”. The cause is often in the confirmation: too late, wrong unit, or scrap that is not included.\n\nSharp question: “How often do we confirm, per part, per shift or per order, and is scrap confirmed too?” Per part is usually too much for the ERP; per week too little for the planner.',
+      "said": "What the logistics manager says: “According to SAP we have three bags left. In the warehouse there’s nothing.”",
+      "recall": [
+        {
+          "q": "The ERP sends a production order to the MES. What does the MES turn it into?",
+          "options": [
+            "A goods receipt that puts the parts into stock",
+            "A recipe with the temperatures and speeds",
+            "A confirmation that tells the planner what is done",
+            "A work order for one line or machine in one shift"
+          ],
+          "answer": "A work order for one line or machine in one shift",
+          "why": "The production order is the ERP’s total. The MES breaks it into work orders that fit lines, machines and shifts."
+        },
+        {
+          "q": "What goes up from MES to ERP according to ISA-95?",
+          "options": [
+            "The production schedule with this week’s orders",
+            "The recipes with the settings of the machines",
+            "The performance: what was made and consumed",
+            "The bills of materials and routings of new products"
+          ],
+          "answer": "The performance: what was made and consumed",
+          "why": "Schedule and master data go down; performance goes up: made, scrapped, consumed, hours."
+        },
+        {
+          "q": "What is a recipe in this chain?",
+          "options": [
+            "The set of machine settings for one product",
+            "The list of materials that go into the product",
+            "The order in which jobs run on the line",
+            "The proof that an order was completed properly"
+          ],
+          "answer": "The set of machine settings for one product",
+          "why": "The recipe goes to the PLC: temperatures, speeds and times. The materials are in the bill of materials."
+        },
+        {
+          "q": "What is backflush?",
+          "options": [
+            "Sending an order back to the ERP when it does not fit",
+            "Flushing a machine after a product change",
+            "Returning surplus material to the warehouse",
+            "Booking material out automatically via the BOM"
+          ],
+          "answer": "Booking material out automatically via the BOM",
+          "why": "It saves scanning, but calculates with the standard. If the standard is wrong, or scrap does not count, stock drifts."
+        },
+        {
+          "q": "A confirmation reaches the ERP. What does the ERP do with the good parts?",
+          "options": [
+            "Books a goods receipt that puts them into stock",
+            "Sends a new recipe to the PLC",
+            "Creates a work order for the next shift of the line",
+            "Changes the bill of materials of the product"
+          ],
+          "answer": "Books a goods receipt that puts them into stock",
+          "why": "The confirmation gives the ERP the numbers to book. Good parts go into stock as a goods receipt, and the consumed material is booked out."
+        }
       ],
-      example: {
-        kind: 'worked',
-        text: 'Order: 1,000 caps, bill of materials 25 grams of granulate per cap. Made: 960 good, 40 scrap.\n\nStep 1: the MES confirms 960 good, but the 40 scrap is left out. Step 2: the ERP books a goods receipt of 960 caps. Step 3: backflush on the confirmed quantity books out 960 × 25 g = 24 kg of granulate. Step 4: really used is 1,000 × 25 g = 25 kg, because the scrap also took material. Step 5: after this order the ERP shows 1 kg of granulate too much. Fix: confirm the scrap too, so backflush calculates with the total quantity, or book the scrap separately as consumption.',
+      "practice": [
+        {
+          "q": "Put these steps in the order they happen when an order is reported up.",
+          "kind": "order",
+          "items": [
+            "The PLC counts the parts",
+            "The MES collects counts, scrap and downtime",
+            "The MES sends a confirmation to the ERP",
+            "The ERP books the goods receipt"
+          ],
+          "why": "The count starts at the PLC, the MES collects and reports it, and the ERP books it."
+        },
+        {
+          "q": "Which of these can make the stock in the ERP drift from the stock on the shelf?",
+          "kind": "all",
+          "options": [
+            "Backflush on a bill of materials that is out of date",
+            "A recipe sent to the PLC at the start",
+            "A confirmation sent in the wrong unit",
+            "A PLC that counts the cycles",
+            "A work order planned in a good sequence"
+          ],
+          "answers": [
+            "Backflush on a bill of materials that is out of date",
+            "A confirmation sent in the wrong unit"
+          ],
+          "why": "Backflush uses the bill of materials and the confirmation to book material, so an old bill or a wrong unit makes the stock drift. A recipe, counting and sequencing do not touch the stock."
+        }
+      ],
+      "situation": {
+        "scene": "At a printing company the paper stock in the ERP differs 3 to 5% from the physical count every month. The controller wants an extra count each week. The production manager says the machines “just have a lot of make-ready waste”: sheets lost while starting up.",
+        "ask": "Which questions do you ask to find the cause?",
+        "model": "I want to know how paper is booked out: by backflush from the bill of materials, and if so, on the good or the total quantity? Is the make-ready waste in the bill of materials or in the confirmation? And how often does the MES confirm? I put a week of confirmations next to the real consumption; if the make-ready waste is not booked, we fix it there, not with extra counts.",
+        "rubric": [
+          "Asks how backflush works and on which quantity",
+          "Asks whether make-ready waste and scrap are confirmed",
+          "Looks for the cause in the confirmation instead of counting more"
+        ]
       },
-      said: 'What the logistics manager says: “According to SAP we have three bags left. In the warehouse there’s nothing.”',
-      recall: [
+      "sayIt": "Explain to a controller in 60 seconds how a confirmation from the MES changes the stock in the ERP, and where it goes wrong.",
+      "terms": [
         {
-          q: 'An order: 2,000 parts made, of which 1,900 good and 100 scrap. The bill of materials says 40 grams per part. Backflush books out on the good parts only. How many kilograms of material are booked out too little?',
-          number: 4,
-          tolerance: 0.05,
-          unit: 'kg',
-          hint: 'Which parts did use material, but did not count for the booking?',
-          why: '100 scrapped parts × 40 g = 4,000 g = 4 kg used but not booked out.',
+          "term": "Work order",
+          "def": "The MES job for one line or machine in one shift, derived from the production order."
         },
         {
-          q: 'What goes up from MES to ERP according to ISA-95?',
-          options: ['The production schedule with this week’s orders', 'The recipes with the settings of the machines', 'The performance: what was made and consumed', 'The bills of materials and routings of new products'],
-          answer: 'The performance: what was made and consumed',
-          why: 'Schedule and master data go down; performance goes up: made, scrapped, consumed, hours.',
+          "term": "Recipe",
+          "def": "The set of machine settings for one product, such as temperatures, speeds and times."
         },
         {
-          q: 'What is a recipe in this chain?',
-          options: ['The set of machine settings for one product', 'The list of materials that go into the product', 'The order in which jobs run on the line', 'The proof that an order was completed properly'],
-          answer: 'The set of machine settings for one product',
-          why: 'The recipe goes to the PLC: temperatures, speeds and times. The materials are in the bill of materials.',
+          "term": "Confirmation",
+          "def": "Message from MES to ERP with how many good and scrapped parts were made and how long it took."
         },
         {
-          q: 'What is backflush?',
-          options: ['Sending an order back to the ERP when it does not fit', 'Flushing a machine after a product change', 'Returning surplus material to the warehouse', 'Booking material out automatically via the BOM'],
-          answer: 'Booking material out automatically via the BOM',
-          why: 'It saves scanning, but calculates with the standard. If the standard is wrong, or scrap does not count, stock drifts.',
+          "term": "Goods receipt",
+          "def": "Booking in the ERP that puts finished parts into stock."
         },
-      ],
-      situation: {
-        scene: 'At a printing company the paper stock in the ERP differs 3 to 5% from the physical count every month. The controller wants an extra count each week. The production manager says the machines “just have a lot of make-ready waste”: sheets lost while starting up.',
-        ask: 'Which questions do you ask to find the cause?',
-        model: 'I want to know how paper is booked out: by backflush from the bill of materials, and if so, on the good or the total quantity? Is the make-ready waste in the bill of materials or in the confirmation? And how often does the MES confirm? I put a week of confirmations next to the real consumption; if the make-ready waste is not booked, we fix it there, not with extra counts.',
-        rubric: [
-          'Asks how backflush works and on which quantity',
-          'Asks whether make-ready waste and scrap are confirmed',
-          'Looks for the cause in the confirmation instead of counting more',
-        ],
-      },
-      sayIt: 'Explain to a controller in 60 seconds how a confirmation from the MES changes the stock in the ERP, and where it goes wrong.',
-      terms: [
-        { term: 'Work order', def: 'The MES job for one line or machine in one shift, derived from the production order.' },
-        { term: 'Recipe', def: 'The set of machine settings for one product, such as temperatures, speeds and times.' },
-        { term: 'Confirmation', def: 'Message from MES to ERP with how many good and scrapped parts were made and how long it took.' },
-        { term: 'Goods receipt', def: 'Booking in the ERP that puts finished parts into stock.' },
-        { term: 'Backflush', def: 'Booking material out automatically from the bill of materials and the confirmed quantity.' },
-      ],
+        {
+          "term": "Backflush",
+          "def": "Booking material out automatically from the bill of materials and the confirmed quantity."
+        }
+      ]
     },
     {
-      id: 'eng.ot.handshake',
-      gist: 'A cumulative counter survives a missed reading; the link must recognise rollover and reset, and a handshake prevents lost parts.',
-      title: 'The link between machine and MES',
-      pre: [
+      "id": "eng.ot.handshake",
+      "gist": "A cumulative counter survives a missed reading; the link must recognise rollover and reset, and a handshake prevents lost parts.",
+      "title": "The link between machine and MES",
+      "pre": [
         {
-          q: 'A PLC counter can count up to 65,535 and then jumps back to 0. At 10:00 it reads 65,000, at 11:00 it reads 300. What does a naive interface calculate?',
-          options: ['An output of 835 parts in that hour', 'A negative output, or an error', '300 parts, because it starts again', 'Nothing, the PLC reports the rollover to the MES itself'],
-          answer: 'A negative output, or an error',
-          why: '300 − 65,000 is negative. An interface that does not know about rollover reports nonsense or skips the hour.',
+          "q": "A PLC counter can count up to 65,535 and then jumps back to 0. At 10:00 it reads 65,000, at 11:00 it reads 300. What does a naive interface calculate?",
+          "options": [
+            "An output of 835 parts in that hour",
+            "A negative output, or an error message",
+            "300 parts, because it starts again",
+            "Nothing, the PLC reports the rollover to the MES itself"
+          ],
+          "answer": "A negative output, or an error message",
+          "why": "300 − 65,000 is negative. An interface that does not know about rollover reports nonsense or skips the hour."
+        }
+      ],
+      "parts": [
+        {
+          "id": "counter",
+          "title": "Counters, rollover and reset",
+          "teach": [
+            "A lot goes wrong between PLC and MES in small things. Take the counter. A cumulative counter keeps going up: 10,000, 10,001, 10,002. The MES calculates output as the difference between two readings.\n\nThat is robust: if the MES misses a reading, the difference is still right at the next one. A counter that resets to zero after each reading loses parts when a reading is missed.",
+            "A counter has a maximum. A 16-bit counter (16 bits, 2¹⁶ = 65,536 values) counts from 0 to 65,535 and then jumps to 0: the rollover. A signed counter, which also has negative values, jumps from 32,767 to −32,768; the idea is the same. A PLC restart can also reset the counter to 0.\n\nThe interface must recognise both: if the new reading is lower than the previous one, it is a rollover or a reset, not negative output."
+          ],
+          "why": [
+            "A difference between two readings does not depend on how often you read. So a missed reading only delays the answer, it does not lose parts.",
+            "A counter is a fixed number of bits, so it has a highest value and then wraps around. A restart or reset also sets it back, so a lower reading has more than one possible cause."
+          ],
+          "simpler": [
+            "A pedometer keeps adding steps all day. Write down the number in the morning and in the evening, and the difference is the day’s walk. If you skip the note at lunchtime, the evening number minus the morning number still gives the right total.",
+            "A gas meter has wheels that turn up to the highest digit and then roll back to the start. A bill that simply subtracts the new reading from the old would show negative use at that moment, which is nonsense."
+          ],
+          "ask": [
+            "r1"
+          ]
         },
+        {
+          "id": "handshake",
+          "title": "The handshake",
+          "teach": [
+            "For important events a handshake is used: an agreed question and answer. The PLC sets a bit “new part ready” with the data; the MES reads it and sets a bit “received”; only then does the PLC get ready for the next part.\n\nThat way no part is lost if the MES is briefly slow. Without a handshake the next part overwrites the previous one."
+          ],
+          "why": [
+            "The PLC runs on its own rhythm and the MES on another. A confirmation in each direction makes the sender wait until the receiver really has the data before it moves on."
+          ],
+          "simpler": [
+            "In a relay race the runner keeps hold of the baton until the next runner has clearly grabbed it. Only then does the runner let go, so the baton is never dropped between hands."
+          ],
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "time",
+          "title": "Source time and quality",
+          "teach": [
+            "Every value should have a time. A source timestamp is the moment the PLC or sensor captured the value, not the moment it arrived. With delay or buffering (store-and-forward, keeping data and sending it later) the difference can be minutes.\n\nIn addition there should be a quality flag: a marker that says whether the value is good, uncertain or bad, for example because the sensor is broken.",
+            "What you hear on the floor: “the MES counts fewer than the machine”. Often a missed reading with a resetting counter, a rollover, or test cycles the PLC counts anyway.\n\nSharp question for the integrator: “What does the interface do on a PLC restart, a rollover and a ten-minute network outage?” A good answer names the rule for each case."
+          ],
+          "why": [
+            "A value is only useful if you know when it was true. The moment of capture stays correct however long the data waits on the way, while the arrival time depends on the network.",
+            "Most gaps between machine and MES come from small things in the link, not from big faults. So the sharp question asks what the interface does in each awkward case, not whether it works on a good day."
+          ],
+          "simpler": [
+            "A holiday photo shows the moment it was taken, not the moment you uploaded it from a café days later. A tag such as “blurry” tells you how far to trust it.",
+            "A turnstile at a festival counts fewer visitors than the tickets sold. The cause is often a gate that was reset or a visitor who slipped in during the reset, not a lazy turnstile."
+          ],
+          "ask": [
+            "r2",
+            "r4",
+            "c1"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "A drop in the reading",
+          "example": {
+            "kind": "faded",
+            "text": "A 16-bit counter (0 to 65,535) on a press. Reading at 08:00: 65,200. At 09:00: 450. At 10:00: 1,650.\n\nFrom 09:00 to 10:00 is simple: 1,650 − 450 = 1,200 strokes. From 08:00 to 09:00 the new reading is lower than the old one: rollover or reset.",
+            "ask": "How many strokes did the press make between 08:00 and 09:00 if it was a rollover, and how do you check it was not a restart after all?",
+            "reveal": "With a rollover: from 65,200 to 65,535 and then to 0 is 65,536 − 65,200 = 336 steps, plus 450 after: 786 strokes. That is plausible but lower than the next hour’s 1,200, so also look for a stop in that hour.\n\nCheck: look in the alarm log or the historian whether the PLC restarted around that time. With a restart the counter would count from 0 and the strokes before the restart are unknown. A good interface records both cases instead of guessing."
+          },
+          "ask": [
+            "r0"
+          ]
+        }
       ],
-      teach: [
-        'A lot goes wrong between PLC and MES in small things. Take the counter. A cumulative counter keeps going up: 10,000, 10,001, 10,002. The MES calculates output as the difference between two readings.\n\nThat is robust: if the MES misses a reading, the difference is still right at the next one. A counter that resets to zero after each reading loses parts when a reading is missed.',
-        'A counter has a maximum. A 16-bit counter (16 bits, 2¹⁶ = 65,536 values) counts from 0 to 65,535 and then jumps to 0: the rollover. A signed counter, which also has negative values, jumps from 32,767 to −32,768; the idea is the same. A PLC restart can also reset the counter to 0.\n\nThe interface must recognise both: if the new reading is lower than the previous one, it is a rollover or a reset, not negative output.',
-        'For important events a handshake is used: an agreed question and answer. The PLC sets a bit “new part ready” with the data; the MES reads it and sets a bit “received”; only then does the PLC get ready for the next part.\n\nThat way no part is lost if the MES is briefly slow. Without a handshake the next part overwrites the previous one.',
-        'Every value should have a time. A source timestamp is the moment the PLC or sensor captured the value, not the moment it arrived. With delay or buffering (store-and-forward, keeping data and sending it later) the difference can be minutes.\n\nIn addition there should be a quality flag: a marker that says whether the value is good, uncertain or bad, for example because the sensor is broken.',
-        'What you hear on the floor: “the MES counts fewer than the machine”. Often a missed reading with a resetting counter, a rollover, or test cycles the PLC counts anyway.\n\nSharp question for the integrator: “What does the interface do on a PLC restart, a rollover and a ten-minute network outage?” A good answer names the rule for each case.',
+      "said": "What the integrator says: “We read the cumulative counter with a source timestamp. On a drop we flag rollover or reset, we never calculate negative.”",
+      "recall": [
+        {
+          "q": "A counter read 9,000 an hour ago and now reads 12, while its maximum is far higher. What is the most likely cause?",
+          "options": [
+            "The counter reached its maximum and rolled over",
+            "The machine ran backwards for a while",
+            "The PLC restarted or the counter was reset",
+            "Parts were returned from the customer"
+          ],
+          "answer": "The PLC restarted or the counter was reset",
+          "why": "A counter that is far from its maximum cannot roll over. A restart or a reset is the likely cause, and the parts before it are not known."
+        },
+        {
+          "q": "Why is a cumulative counter more robust than a counter that resets to zero after each reading?",
+          "options": [
+            "A missed reading is caught up at the next one",
+            "It counts faster, because it does not have to wait",
+            "It cannot roll over, however long the machine runs",
+            "It needs fewer readings from the PLC, so there is less traffic"
+          ],
+          "answer": "A missed reading is caught up at the next one",
+          "why": "The difference between two readings is always right. A resetting counter loses the parts of a missed reading."
+        },
+        {
+          "q": "A MES receives a value from a PLC. Which moment is called the source timestamp of that value?",
+          "options": [
+            "The moment the MES writes the value into its database",
+            "The date on which the PLC was last programmed",
+            "The moment the PLC or sensor captured the value",
+            "The time shown on the clock in the control room"
+          ],
+          "answer": "The moment the PLC or sensor captured the value",
+          "why": "With buffering or delay the arrival time can be minutes later. For downtime and OEE analysis the source time counts."
+        },
+        {
+          "q": "A PLC reports a part to the MES and waits for confirmation. What does such a handshake between PLC and MES prevent?",
+          "options": [
+            "Someone reaching the PLC without a password",
+            "Two PLCs updating the same counter at once",
+            "The machine running faster than the recipe allows",
+            "A part being lost when the MES is briefly slow"
+          ],
+          "answer": "A part being lost when the MES is briefly slow",
+          "why": "The PLC waits for the MES to confirm before it prepares the data of the next part."
+        },
+        {
+          "q": "A value arrives at the MES with the quality flag “bad”. What should the MES do?",
+          "options": [
+            "Store it as bad and keep it out of calculations",
+            "Use it as normal, because the PLC sent it to the MES",
+            "Correct it with the average of the last values",
+            "Stop the line until someone checks the sensor"
+          ],
+          "answer": "Store it as bad and keep it out of calculations",
+          "why": "A quality flag tells you whether to trust a value. A bad value is kept as a fact about the sensor, but it must not feed output or OEE figures."
+        }
       ],
-      example: {
-        kind: 'faded',
-        text: 'A 16-bit counter (0 to 65,535) on a press. Reading at 08:00: 65,200. At 09:00: 450. At 10:00: 1,650.\n\nFrom 09:00 to 10:00 is simple: 1,650 − 450 = 1,200 strokes. From 08:00 to 09:00 the new reading is lower than the old one: rollover or reset.',
-        ask: 'How many strokes did the press make between 08:00 and 09:00 if it was a rollover, and how do you check it was not a restart after all?',
-        reveal: 'With a rollover: from 65,200 to 65,535 and then to 0 is 65,536 − 65,200 = 336 steps, plus 450 after: 786 strokes. That is plausible but lower than the next hour’s 1,200, so also look for a stop in that hour.\n\nCheck: look in the alarm log or the historian whether the PLC restarted around that time. With a restart the counter would count from 0 and the strokes before the restart are unknown. A good interface records both cases instead of guessing.',
+      "practice": [
+        {
+          "q": "Put the steps of a handshake in order.",
+          "kind": "order",
+          "items": [
+            "The PLC sets “new part ready” and the data",
+            "The MES reads the data",
+            "The MES sets “received”",
+            "The PLC prepares the next part"
+          ],
+          "why": "The PLC offers a part, the MES reads and confirms it, and only then does the PLC move on to the next part."
+        },
+        {
+          "q": "Match each situation to the rule a good interface applies.",
+          "kind": "match",
+          "pairs": [
+            [
+              "A reading lower than the one before",
+              "Treat it as a rollover or reset"
+            ],
+            [
+              "A value from a broken sensor",
+              "Give it a quality flag of bad"
+            ],
+            [
+              "A network outage of ten minutes",
+              "Buffer the data and send it later with its source time"
+            ]
+          ],
+          "why": "A drop means rollover or reset, a broken sensor gets a bad flag, and during an outage the data is kept and sent later with the time it was captured."
+        }
+      ],
+      "situation": {
+        "scene": "At a car parts maker the MES on line 5 counts 1 to 2% fewer parts than the PLC every week. The integrator says it is “within tolerance”. The quality manager is worried: in a recall every part must be traceable.",
+        "ask": "What do you ask the integrator, and what do you propose?",
+        "model": "I ask how the interface counts: a cumulative counter or one that resets after each reading? What happens on a rollover, a PLC restart and a network outage? And is there a handshake per part, so the MES confirms every part? For traceability 1 to 2% loss is not acceptable. I propose logging every deviation with its time for a week and putting that next to the alarm log.",
+        "rubric": [
+          "Asks about the counter type and behaviour on rollover, restart and outage",
+          "Asks about a handshake per part for traceability",
+          "Proposes logging deviations with a time and explaining them"
+        ]
       },
-      said: 'What the integrator says: “We read the cumulative counter with a source timestamp. On a drop we flag rollover or reset, we never calculate negative.”',
-      recall: [
+      "sayIt": "Explain to a production manager in 60 seconds why the MES sometimes counts fewer than the machine, and what a good interface does about it.",
+      "terms": [
         {
-          q: 'A 16-bit counter (0 to 65,535) reads 65,400 at 14:00 and 250 at 15:00. There was no restart. How many parts were counted in that hour?',
-          number: 386,
-          tolerance: 0.5,
-          unit: 'parts',
-          hint: 'First count the steps until the counter is back at 0, then add the 15:00 reading.',
-          why: '65,536 − 65,400 = 136 steps to the rollover; 136 + 250 = 386 parts.',
+          "term": "Cumulative counter",
+          "def": "A counter that keeps going up; output is the difference between two readings."
         },
         {
-          q: 'Why is a cumulative counter more robust than a counter that resets to zero after each reading?',
-          options: ['A missed reading is caught up at the next one', 'It counts faster, because it does not have to wait', 'It cannot roll over, however long the machine runs', 'It needs fewer readings from the PLC, so there is less traffic'],
-          answer: 'A missed reading is caught up at the next one',
-          why: 'The difference between two readings is always right. A resetting counter loses the parts of a missed reading.',
+          "term": "Rollover",
+          "def": "A counter reaching its maximum and jumping back to 0, such as a 16-bit counter after 65,535."
         },
         {
-          q: 'A MES receives a value from a PLC. Which moment is called the source timestamp of that value?',
-          options: ['The moment the MES writes the value into its database', 'The date on which the PLC was last programmed', 'The moment the PLC or sensor captured the value', 'The time shown on the clock in the control room'],
-          answer: 'The moment the PLC or sensor captured the value',
-          why: 'With buffering or delay the arrival time can be minutes later. For downtime and OEE analysis the source time counts.',
+          "term": "Handshake",
+          "def": "An agreed question and answer between PLC and MES, so that no data is lost."
         },
         {
-          q: 'A PLC reports a part to the MES and waits for confirmation. What does such a handshake between PLC and MES prevent?',
-          options: ['Someone reaching the PLC without a password', 'Two PLCs updating the same counter at once', 'The machine running faster than the recipe allows', 'A part being lost when the MES is briefly slow'],
-          answer: 'A part being lost when the MES is briefly slow',
-          why: 'The PLC waits for the MES to confirm before it prepares the data of the next part.',
+          "term": "Source timestamp",
+          "def": "The moment the PLC or sensor captured a value, not the moment it arrived."
         },
-      ],
-      situation: {
-        scene: 'At a car parts maker the MES on line 5 counts 1 to 2% fewer parts than the PLC every week. The integrator says it is “within tolerance”. The quality manager is worried: in a recall every part must be traceable.',
-        ask: 'What do you ask the integrator, and what do you propose?',
-        model: 'I ask how the interface counts: a cumulative counter or one that resets after each reading? What happens on a rollover, a PLC restart and a network outage? And is there a handshake per part, so the MES confirms every part? For traceability 1 to 2% loss is not acceptable. I propose logging every deviation with its time for a week and putting that next to the alarm log.',
-        rubric: [
-          'Asks about the counter type and behaviour on rollover, restart and outage',
-          'Asks about a handshake per part for traceability',
-          'Proposes logging deviations with a time and explaining them',
-        ],
-      },
-      sayIt: 'Explain to a production manager in 60 seconds why the MES sometimes counts fewer than the machine, and what a good interface does about it.',
-      terms: [
-        { term: 'Cumulative counter', def: 'A counter that keeps going up; output is the difference between two readings.' },
-        { term: 'Rollover', def: 'A counter reaching its maximum and jumping back to 0, such as a 16-bit counter after 65,535.' },
-        { term: 'Handshake', def: 'An agreed question and answer between PLC and MES, so that no data is lost.' },
-        { term: 'Source timestamp', def: 'The moment the PLC or sensor captured a value, not the moment it arrived.' },
-        { term: 'Quality flag', def: 'A marker on a value that says whether it is good, uncertain or bad.' },
-      ],
+        {
+          "term": "Quality flag",
+          "def": "A marker on a value that says whether it is good, uncertain or bad."
+        }
+      ]
     },
     {
-      id: 'eng.ot.integration',
-      gist: 'A MES-ERP interface needs a system of record, a level of detail, a plan for failures and an owner; reconciliation shows whether it fails silently.',
-      title: 'Judging an MES–ERP interface',
-      pre: [
+      "id": "eng.ot.integration",
+      "gist": "A MES-ERP interface needs a system of record, a level of detail, a plan for failures and an owner; reconciliation shows whether it fails silently.",
+      "title": "Judging an MES–ERP interface",
+      "pre": [
         {
-          q: 'The PLC counts 10,240 parts, the MES 10,160 and the ERP 9,700. Which system is right?',
-          options: ['The PLC, because it is closest to the machine', 'The ERP, because it is the official record', 'The MES, because it sits in the middle', 'All three can be right for their own purpose'],
-          answer: 'All three can be right for their own purpose',
-          why: 'The PLC counts cycles, the MES good and bad parts, the ERP what has been booked so far. You must explain the differences, not polish them away.',
+          "q": "The PLC counts 10,240 parts, the MES 10,160 and the ERP 9,700. Which system is right?",
+          "options": [
+            "The PLC, because it is closest to the machine",
+            "The ERP, because it is the official record",
+            "The MES, because it sits in the middle",
+            "All three can be right for their own purpose"
+          ],
+          "answer": "All three can be right for their own purpose",
+          "why": "The PLC counts cycles, the MES good and bad parts, the ERP what has been booked so far. You must explain the differences, not polish them away."
+        }
+      ],
+      "parts": [
+        {
+          "id": "record",
+          "title": "Who leads, how much detail",
+          "teach": [
+            "Every interface raises the question: which system leads? The system of record for a piece of data is the system where it officially arises and is changed. The others read a copy.\n\nCommon: the ERP leads for parts, bills of materials, routings and orders. The MES for actual times, scrap and which batch went into which product. The PLC for the current settings and counters.",
+            "Granularity is the level of detail at which you exchange data: per part, per shift or per order. The ERP usually wants to hear per order or per shift what was made; every part separately makes it slow and cluttered. The MES, on the other hand, does want to know per part or per minute what happens at the PLC.\n\nChoose deliberately per flow, and write down why."
+          ],
+          "why": [
+            "When two systems hold the same fact, one of them has to be allowed to change it. The system where a fact is created is the natural owner, so copies in other systems are read-only.",
+            "Detail costs capacity: every extra message has to be sent, stored and checked. The right level is the finest one the receiver can really use, so what each side needs decides it."
+          ],
+          "simpler": [
+            "A population register holds the official address of every resident. The bank, the dentist and the tax office carry a copy. If a copy is wrong you change the register, not the copy.",
+            "A marathon gives the newspaper a finishing time and nothing more. The runner’s watch records every step. The newspaper would drown in steps, and the runner would learn nothing from a finishing time alone."
+          ],
+          "ask": [
+            "r1",
+            "r2"
+          ]
         },
+        {
+          "id": "failure",
+          "title": "Outage, queue and reconciliation",
+          "teach": [
+            "Also ask what happens in an outage. If the ERP is down, the MES must keep confirmations and send them later, without sending them twice. If the MES is down, the floor needs a paper or local fallback, and someone to enter it afterwards.\n\nMessages that get stuck belong in an error queue: a list where each failed message waits until someone retries or fixes it. Someone must check that list every day.",
+            "Reconciliation is regularly comparing the same numbers in two systems and explaining the differences. For example every morning: good parts per order in the MES against the ERP.\n\nA small, explained difference is normal, such as the last shift not yet confirmed. A growing, unexplained difference is an interface failing silently."
+          ],
+          "why": [
+            "Systems go down at times, and a message sent while one is down must be neither lost nor sent twice. So a plan is needed for what is kept, where it waits and who looks at it.",
+            "Two systems that should agree can drift apart without any alarm. Comparing the same numbers on a schedule is the only way to see the drift while it is still small."
+          ],
+          "simpler": [
+            "At a station, items left behind go into a lost-property box. If nobody empties the box and looks at what is in it, the owners never get their things back and the pile grows.",
+            "At the end of the evening a cinema compares the tickets sold with the people in the seats. A small gap for a late arrival is fine. A gap that grows week after week means something is wrong at the entrance."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "owner",
+          "title": "The interface owner",
+          "teach": [
+            "Every interface needs an interface owner: one person or team responsible for it working, for picking up errors and for agreeing changes. Without an owner, IT points to the MES supplier and the supplier to the SAP partner.\n\nSharp question in every project: “Who does the operator call at three in the morning when the confirmation gets stuck, and who does that person call?”"
+          ],
+          "why": [
+            "When something stops at the border between two systems, each side can say the fault is on the other side. A named owner removes that argument, because someone is answerable for the whole path."
+          ],
+          "simpler": [
+            "An elevator has an emergency button that rings in a control room. If nobody is named to pick up, the people inside wait and each company points at another. A named person on duty ends that."
+          ],
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "A week on line 2",
+          "example": {
+            "kind": "faded",
+            "text": "Reconciliation over one week on line 2. The PLC counted 10,240 cycles. The MES recorded 9,980 good and 180 scrap: 10,160 together. The ERP has booked 9,700 good parts.\n\nThe operators run a few test cycles at every shift change. Sunday’s night shift is only confirmed on Monday morning. The error queue holds two messages with 0 parts in total.",
+            "ask": "Explain both differences: PLC against MES, and MES against ERP. Which difference calls for action?",
+            "reveal": "PLC against MES: 10,240 − 10,160 = 80 cycles. That fits test cycles at the shift changes, which the PLC counts and the MES does not see as product. Check the number of changes times the test cycles per change.\n\nMES against ERP: 9,980 − 9,700 = 280 good parts. That fits Sunday’s night shift not yet confirmed. If it is in the ERP by Monday afternoon, everything is explained. If the difference is still there then, the interface is failing silently and the interface owner must find out why."
+          },
+          "ask": [
+            "r4"
+          ]
+        }
       ],
-      teach: [
-        'Every interface raises the question: which system leads? The system of record for a piece of data is the system where it officially arises and is changed. The others read a copy.\n\nCommon: the ERP leads for parts, bills of materials, routings and orders. The MES for actual times, scrap and which batch went into which product. The PLC for the current settings and counters.',
-        'Granularity is the level of detail at which you exchange data: per part, per shift or per order. The ERP usually wants to hear per order or per shift what was made; every part separately makes it slow and cluttered. The MES, on the other hand, does want to know per part or per minute what happens at the PLC.\n\nChoose deliberately per flow, and write down why.',
-        'Also ask what happens in an outage. If the ERP is down, the MES must keep confirmations and send them later, without sending them twice. If the MES is down, the floor needs a paper or local fallback, and someone to enter it afterwards.\n\nMessages that get stuck belong in an error queue that someone checks every day; see IT fundamentals, lesson “Interfaces that break”.',
-        'Reconciliation is regularly comparing the same numbers in two systems and explaining the differences. For example every morning: good parts per order in the MES against the ERP.\n\nA small, explained difference is normal, such as the last shift not yet confirmed. A growing, unexplained difference is an interface failing silently.',
-        'Every interface needs an interface owner: one person or team responsible for it working, for picking up errors and for agreeing changes. Without an owner, IT points to the MES supplier and the supplier to the SAP partner.\n\nSharp question in every project: “Who does the operator call at three in the morning when the confirmation gets stuck, and who does that person call?”',
+      "said": "What the SAP consultant says: “The ERP calculates with what is confirmed. If the MES sends nothing, I can book nothing.”",
+      "recall": [
+        {
+          "q": "Which of these belong in a plan for outages of the MES–ERP interface?",
+          "kind": "all",
+          "options": [
+            "Parts are sent to the ERP one by one",
+            "The MES keeps confirmations when the ERP is down and sends them later",
+            "The MES may rewrite master data that differs",
+            "A paper or local fallback when the MES is down",
+            "An error queue that someone checks daily"
+          ],
+          "answers": [
+            "The MES keeps confirmations when the ERP is down and sends them later",
+            "A paper or local fallback when the MES is down",
+            "An error queue that someone checks daily"
+          ],
+          "why": "A good plan keeps messages while a system is down, gives the floor a fallback and puts stuck messages where someone looks. Sending every part or letting both systems change master data makes things worse."
+        },
+        {
+          "q": "Which system is usually the system of record for bills of materials and routings?",
+          "options": [
+            "The ERP",
+            "The MES",
+            "The PLC",
+            "The historian"
+          ],
+          "answer": "The ERP",
+          "why": "Master data is usually managed in the ERP. The MES gets a copy; changing the copy gives two truths."
+        },
+        {
+          "q": "At what granularity does the ERP usually want to hear what was made?",
+          "options": [
+            "Per part, straight after the cycle",
+            "Per order or per shift of the line",
+            "Per hour, for the production meeting",
+            "Per quarter, at the year-end close"
+          ],
+          "answer": "Per order or per shift of the line",
+          "why": "Per part is too much for the ERP; per quarter too little for stock and planning. Per order or shift is common."
+        },
+        {
+          "q": "An interface between the MES and the ERP has an owner. What is the main task of that interface owner?",
+          "options": [
+            "Writing and testing the interface software personally",
+            "Collecting the users’ wishes for the MES",
+            "Keeping the interface working and handling errors",
+            "Deciding which products the plant will make"
+          ],
+          "answer": "Keeping the interface working and handling errors",
+          "why": "Without an owner, IT, the MES supplier and the ERP partner point at each other and errors stay put."
+        },
+        {
+          "q": "After the morning reconciliation of MES against ERP, which difference should worry you most?",
+          "options": [
+            "A small gap because the last shift is not yet confirmed",
+            "A gap that disappears once the late shift is confirmed",
+            "A small gap that matches the test cycles at shift changes",
+            "A gap that grows every week and nobody can explain"
+          ],
+          "answer": "A gap that grows every week and nobody can explain",
+          "why": "Small explained differences are normal. A growing difference without an explanation is an interface failing silently."
+        }
       ],
-      example: {
-        kind: 'faded',
-        text: 'Reconciliation over one week on line 2. The PLC counted 10,240 cycles. The MES recorded 9,980 good and 180 scrap: 10,160 together. The ERP has booked 9,700 good parts.\n\nThe operators run a few test cycles at every shift change. Sunday’s night shift is only confirmed on Monday morning. The error queue holds two messages with 0 parts in total.',
-        ask: 'Explain both differences: PLC against MES, and MES against ERP. Which difference calls for action?',
-        reveal: 'PLC against MES: 10,240 − 10,160 = 80 cycles. That fits test cycles at the shift changes, which the PLC counts and the MES does not see as product. Check the number of changes times the test cycles per change.\n\nMES against ERP: 9,980 − 9,700 = 280 good parts. That fits Sunday’s night shift not yet confirmed. If it is in the ERP by Monday afternoon, everything is explained. If the difference is still there then, the interface is failing silently and the interface owner must find out why.',
+      "practice": [
+        {
+          "q": "Match each problem to the agreement that catches it.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Messages stuck between the systems",
+              "An error queue that is checked every day"
+            ],
+            [
+              "Numbers drifting apart without a signal",
+              "A reconciliation with a limit for action"
+            ],
+            [
+              "Nobody picks up when the link breaks at night",
+              "A named interface owner"
+            ]
+          ],
+          "why": "A stuck message needs a queue someone checks, drift needs a reconciliation with a limit, and a break at night needs an owner who is answerable."
+        }
+      ],
+      "situation": {
+        "scene": "An MES–ERP interface at a cosmetics maker goes live in three weeks. In the steering group you ask who will run the interface after go-live. The IT manager says “the supplier”; the supplier says “we only deliver the software”.",
+        "ask": "What do you propose so that the interface does not fail silently after go-live?",
+        "model": "I propose we fix three things before go-live. One interface owner inside the company, with the supplier as second line. An error queue that is checked every morning. And a daily reconciliation of good parts per order between MES and ERP, with a threshold above which the owner acts. We put that in the go-live criteria.",
+        "rubric": [
+          "Names one interface owner with the supplier as second line",
+          "Arranges an error queue that is checked daily",
+          "Puts a daily reconciliation with an action threshold into the go-live criteria"
+        ]
       },
-      said: 'What the SAP consultant says: “The ERP calculates with what is confirmed. If the MES sends nothing, I can book nothing.”',
-      recall: [
+      "sayIt": "Explain to a steering group in 60 seconds which three agreements keep an MES–ERP interface reliable after go-live.",
+      "terms": [
         {
-          q: 'This month the MES recorded 48,500 good parts, the ERP 46,100. The last shift, 1,900 parts, has not been confirmed yet. How many parts are then still unexplained?',
-          number: 500,
-          tolerance: 0.5,
-          unit: 'parts',
-          hint: 'First work out the total difference between MES and ERP, then subtract the explained part.',
-          why: '48,500 − 46,100 = 2,400 parts difference; 2,400 − 1,900 = 500 parts unexplained.',
+          "term": "System of record",
+          "def": "The system where a piece of data officially arises and is changed."
         },
         {
-          q: 'Which system is usually the system of record for bills of materials and routings?',
-          options: ['The ERP', 'The MES', 'The PLC', 'The historian'],
-          answer: 'The ERP',
-          why: 'Master data is usually managed in the ERP. The MES gets a copy; changing the copy gives two truths.',
+          "term": "Granularity",
+          "def": "The level of detail of an exchange: per part, per shift or per order."
         },
         {
-          q: 'At what granularity does the ERP usually want to hear what was made?',
-          options: ['Per part, straight after the cycle', 'Per order or per shift', 'Per hour, for the production meeting', 'Per quarter, at the year-end close'],
-          answer: 'Per order or per shift',
-          why: 'Per part is too much for the ERP; per quarter too little for stock and planning. Per order or shift is common.',
+          "term": "Reconciliation",
+          "def": "Regularly comparing the same numbers in two systems and explaining the differences."
         },
         {
-          q: 'An interface between the MES and the ERP has an owner. What is the main task of that interface owner?',
-          options: ['Writing and testing the interface software personally', 'Collecting the users’ wishes for the MES', 'Keeping the interface working and handling errors', 'Deciding which products the plant will make'],
-          answer: 'Keeping the interface working and handling errors',
-          why: 'Without an owner, IT, the MES supplier and the ERP partner point at each other and errors stay put.',
-        },
-      ],
-      situation: {
-        scene: 'An MES–ERP interface at a cosmetics maker goes live in three weeks. In the steering group you ask who will run the interface after go-live. The IT manager says “the supplier”; the supplier says “we only deliver the software”.',
-        ask: 'What do you propose so that the interface does not fail silently after go-live?',
-        model: 'I propose we fix three things before go-live. One interface owner inside the company, with the supplier as second line. An error queue that is checked every morning. And a daily reconciliation of good parts per order between MES and ERP, with a threshold above which the owner acts. We put that in the go-live criteria.',
-        rubric: [
-          'Names one interface owner with the supplier as second line',
-          'Arranges an error queue that is checked daily',
-          'Puts a daily reconciliation with an action threshold into the go-live criteria',
-        ],
-      },
-      sayIt: 'Explain to a steering group in 60 seconds which three agreements keep an MES–ERP interface reliable after go-live.',
-      terms: [
-        { term: 'System of record', def: 'The system where a piece of data officially arises and is changed.' },
-        { term: 'Granularity', def: 'The level of detail of an exchange: per part, per shift or per order.' },
-        { term: 'Reconciliation', def: 'Regularly comparing the same numbers in two systems and explaining the differences.' },
-        { term: 'Interface owner', def: 'The person or team responsible for an interface working and for errors being handled.' },
-      ],
+          "term": "Interface owner",
+          "def": "The person or team responsible for an interface working and for errors being handled."
+        }
+      ]
     },
     {
-      id: 'eng.ot.historian',
-      gist: 'A historian stores value, timestamp and quality per tag; a deadband saves storage, but filtering too wide can remove a short spike.',
-      title: 'Tags and the historian',
-      pre: [
+      "id": "eng.ot.historian",
+      "gist": "A historian stores value, timestamp and quality per tag; a deadband saves storage, but filtering too wide can remove a short spike.",
+      "title": "Tags and the historian",
+      "pre": [
         {
-          q: 'A temperature barely changes all shift, but it is stored every second. What is the result?',
-          options: ['The historian stores thousands of almost identical values', 'The temperature is controlled much more accurately because of it', 'The historian has to back up its data more often', 'The operator sees the value later on his screen'],
-          answer: 'The historian stores thousands of almost identical values',
-          why: 'A fixed interval of one second gives 86,400 values a day, even when nothing happens. That is why historians use a deadband and compression.',
+          "q": "A temperature barely changes all shift, but it is stored every second. What is the result?",
+          "options": [
+            "The historian stores thousands of almost identical values",
+            "The temperature is controlled much more accurately because of it",
+            "The historian has to back up its data more often",
+            "The operator sees the value later on the screen"
+          ],
+          "answer": "The historian stores thousands of almost identical values",
+          "why": "A fixed interval of one second gives 86,400 values a day, even when nothing happens. That is why historians use a deadband and compression."
+        }
+      ],
+      "parts": [
+        {
+          "id": "tag",
+          "title": "Tags and the historian",
+          "teach": [
+            "A tag is one named measurement or status from the control system: the temperature of zone 3, the counter of press 2, the status “running”. A mid-sized plant has thousands to tens of thousands of them.\n\nEach stored value of a tag has three parts: the value, the time and a quality (good or not). Without time and quality, a value is worth little in an analysis.",
+            "A historian is a database built to store tag values with timestamps for years and return them quickly as a trend. Well-known names are AVEVA PI (formerly OSIsoft PI), Ignition with a historian module, and Canary; such names are examples, not advice.\n\nAn ordinary database can do it too, but it runs into limits at millions of values a day."
+          ],
+          "why": [
+            "Analysis needs to know what was measured, when, and whether to trust it. A tag names the measurement, and the value, time and quality make each stored point usable on its own.",
+            "A historian is built for one pattern: values with a time that are written constantly and read back as a curve. A general database is built for many jobs, so it struggles when the volume gets very large."
+          ],
+          "simpler": [
+            "A bird-watcher’s notebook gives each line the name of the bird, the time of the sighting and a note on whether the view was clear or doubtful. A line without the time or the note is worth little later.",
+            "A seismograph draws a line on a paper roll that keeps turning for years. You can pull out any day and see its shape at a glance. A box of loose notes would hold the same facts but be slow to search."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
         },
+        {
+          "id": "interval",
+          "title": "Interval and deadband",
+          "teach": [
+            "The sample interval is how often a value is read: every second, every ten seconds, every minute. Rule of thumb: choose it by the speed of the process. An oven wall changes in minutes, a pressure spike in milliseconds.\n\nIt adds up fast: 400 tags read every second give about 35 million values a day.",
+            "That is why historians do not store everything. A deadband is a threshold: a new value is only kept if it differs from the previous one by more than a set amount, for example 0.5 °C. This is also called report by exception: only report when something changes.\n\nCompression goes further: the historian keeps only the points needed to redraw the line within an error margin. The best-known algorithm is called swinging door."
+          ],
+          "why": [
+            "Reading too slowly misses what happens fast, and reading too fast fills storage with nothing new. The speed of the process is the fair guide for the interval.",
+            "Most readings repeat the one before. A threshold drops the repeats, and a curve fit keeps just enough points to redraw the line, so storage shrinks without losing the shape."
+          ],
+          "simpler": [
+            "A film of a hummingbird needs a flood of pictures to catch each wing beat. A film of a glacier needs a picture a day. You choose by how fast the subject moves.",
+            "A hiking app saves your position only when you have moved far enough from the previously saved point. Standing still adds nothing; walking down the path adds points where the path bends."
+          ],
+          "ask": [
+            "r1",
+            "r4"
+          ]
+        },
+        {
+          "id": "spike",
+          "title": "How hard to compress",
+          "teach": [
+            "What experts debate: how hard to compress. Too loose and you miss a short spike behind a quality problem; too tight and storage grows fast.\n\nTypical mistake: the supplier’s default settings never reviewed, so an important pressure is stored only once a minute. Sharp question: “Which tags do we need for quality analysis, and with what deadband are they stored?”"
+          ],
+          "why": [
+            "A short spike is a rare event with a large effect. With a loose filter it vanishes and the quality problem leaves no trace; with a tight filter storage grows. What you want to find sets the balance."
+          ],
+          "simpler": [
+            "A museum camera that records only big movements saves a lot of space. If the setting is so high that a quick hand at a display case is ignored, the very moment you needed is missing."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "A brewery with 400 tags",
+          "example": {
+            "kind": "worked",
+            "text": "A brewery wants 400 tags from the brewhouse in the historian, read every second.\n\nStep 1: values per day without a filter: about 35 million. Step 2: most tags are temperatures and levels that change slowly. With a deadband, the supplier’s trial leaves about 10%: some 3.5 million a day. Step 3: the three pressure tags of the filtration get no deadband, because a short spike there is exactly what quality wants to see. Step 4: record the interval and deadband per group of tags, with the reason."
+          },
+          "ask": [
+            "r0"
+          ]
+        }
       ],
-      teach: [
-        'A tag is one named measurement or status from the control system: the temperature of zone 3, the counter of press 2, the status “running”. A mid-sized plant has thousands to tens of thousands of them.\n\nEach stored value of a tag has three parts: the value, the time and a quality (good or not). Without time and quality, a value is worth little in an analysis.',
-        'A historian is a database built to store tag values with timestamps for years and return them quickly as a trend. Well-known names are AVEVA PI (formerly OSIsoft PI), Ignition with a historian module, and Canary; such names are examples, not advice.\n\nAn ordinary database can do it too, but it runs into limits at millions of values a day.',
-        'The sample interval is how often a value is read: every second, every ten seconds, every minute. Rule of thumb: choose it by the speed of the process. An oven wall changes in minutes, a pressure spike in milliseconds.\n\nThe arithmetic is simple: 400 tags every second is 400 × 86,400 = 34.56 million values a day.',
-        'That is why historians do not store everything. A deadband is a threshold: a new value is only kept if it differs from the previous one by more than a set amount, for example 0.5 °C. This is also called report by exception: only report when something changes.\n\nCompression goes further: the historian keeps only the points needed to redraw the line within an error margin. The best-known algorithm is called swinging door.',
-        'What experts debate: how hard to compress. Too loose and you miss a short spike behind a quality problem; too tight and storage grows fast.\n\nTypical mistake: the supplier’s default settings never reviewed, so an important pressure is stored only once a minute. Sharp question: “Which tags do we need for quality analysis, and with what deadband are they stored?”',
+      "said": "What the process engineer says: “I want that pressure raw. Compress the tank temperatures by all means, nothing happens fast there anyway.”",
+      "recall": [
+        {
+          "q": "Which of these reduce the number of values a historian has to store?",
+          "kind": "all",
+          "options": [
+            "A deadband on a slow temperature tag",
+            "A shorter sample interval",
+            "Compression such as swinging door",
+            "A quality stored with the value",
+            "Report by exception"
+          ],
+          "answers": [
+            "A deadband on a slow temperature tag",
+            "Compression such as swinging door",
+            "Report by exception"
+          ],
+          "why": "A deadband, compression and report by exception all keep only the values that matter. A shorter interval stores more, and a quality adds information instead of removing it."
+        },
+        {
+          "q": "What does a deadband of 0.5 °C on a temperature tag do?",
+          "options": [
+            "The temperature may never deviate by more than 0.5 °C",
+            "The value is from now on read every 0.5 seconds",
+            "The PLC stops the machine if the temperature rises 0.5 °C",
+            "Only a value that differs enough gets stored"
+          ],
+          "answer": "Only a value that differs enough gets stored",
+          "why": "Small fluctuations within the threshold are not kept; that saves a lot of storage."
+        },
+        {
+          "q": "Which three parts belong to every stored tag value?",
+          "options": [
+            "Name, unit and supplier",
+            "Minimum, maximum and average",
+            "Value, time and quality",
+            "Order, product and operator"
+          ],
+          "answer": "Value, time and quality",
+          "why": "Without a time you do not know when; without a quality you do not know whether to trust the value."
+        },
+        {
+          "q": "Why do you often give a critical pressure tag in a quality process no deadband, or a small one?",
+          "options": [
+            "The standard says pressure tags may never be compressed",
+            "A short spike is exactly what you look for in a problem",
+            "Otherwise the historian forgets the unit of the tag",
+            "Otherwise the PLC can no longer control the pressure well"
+          ],
+          "answer": "A short spike is exactly what you look for in a problem",
+          "why": "Filtering too loosely can remove the brief deviation that explains a quality problem."
+        },
+        {
+          "q": "Which of these tags needs the shortest sample interval?",
+          "options": [
+            "The wall temperature of an oven that heats up slowly",
+            "The pressure in a filter, where spikes last milliseconds",
+            "The level of a large storage tank that fills in hours",
+            "The outside temperature measured at the gate of the plant"
+          ],
+          "answer": "The pressure in a filter, where spikes last milliseconds",
+          "why": "The interval follows the speed of the process. A spike of milliseconds needs fast reading, while slow temperatures and levels can be read far less often."
+        }
       ],
-      example: {
-        kind: 'worked',
-        text: 'A brewery wants 400 tags from the brewhouse in the historian, read every second.\n\nStep 1: values per day without a filter: 400 × 86,400 = 34.56 million. Step 2: most tags are temperatures and levels that change slowly. With a deadband, the supplier’s trial leaves about 10%: some 3.5 million a day. Step 3: the three pressure tags of the filtration get no deadband, because a short spike there is exactly what quality wants to see. Step 4: record the interval and deadband per group of tags, with the reason.',
+      "practice": [
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Tag",
+              "One named measurement or status from the control system"
+            ],
+            [
+              "Historian",
+              "A database for tag values with timestamps over years"
+            ],
+            [
+              "Sample interval",
+              "How often a value is read"
+            ],
+            [
+              "Deadband",
+              "A threshold that a new value must exceed to be kept"
+            ]
+          ],
+          "why": "A tag is one named measurement, the historian stores its values in time, the sample interval sets how often it is read and the deadband decides which values are kept."
+        }
+      ],
+      "situation": {
+        "scene": "At a pharmaceutical company quality is looking for the cause of a rejected batch. In the historian the filling machine’s pressure is a flat line. The operator is sure there was a pressure dip that night.",
+        "ask": "What do you ask the historian administrator?",
+        "model": "I ask at what sample interval and with what deadband or compression that pressure tag is stored. If it is stored every minute or with a wide deadband, a dip of a few seconds cannot be in it. Then we check whether the PLC or the SCADA alarm log did catch the dip. And I propose resetting the critical tags of the filling process, with quality deciding which ones those are.",
+        "rubric": [
+          "Asks about the sample interval, deadband and compression of the tag",
+          "Looks for the dip in another source, such as the alarm log",
+          "Proposes resetting critical tags together with quality"
+        ]
       },
-      said: 'What the process engineer says: “I want that pressure raw. Compress the tank temperatures by all means, nothing happens fast there anyway.”',
-      recall: [
+      "sayIt": "Explain to a quality manager in 60 seconds what a historian stores and why a short spike is sometimes missing from it.",
+      "terms": [
         {
-          q: 'A line has 250 tags read every 5 seconds, without a deadband. How many values go into the historian per hour?',
-          number: 180000,
-          tolerance: 0.5,
-          unit: 'values',
-          hint: 'How many readings per tag fit in an hour at one reading every 5 seconds? Multiply by the number of tags.',
-          why: '3,600 s / 5 s = 720 readings per tag per hour; 720 × 250 tags = 180,000 values per hour.',
+          "term": "Tag",
+          "def": "One named measurement or status from the control system, such as the temperature of zone 3."
         },
         {
-          q: 'What does a deadband of 0.5 °C on a temperature tag do?',
-          options: ['The temperature may never deviate by more than 0.5 °C', 'The value is from now on read every 0.5 seconds', 'The PLC stops the machine if the temperature rises 0.5 °C', 'Only a value that differs enough gets stored'],
-          answer: 'Only a value that differs enough gets stored',
-          why: 'Small fluctuations within the threshold are not kept; that saves a lot of storage.',
+          "term": "Historian",
+          "def": "A database that stores tag values with timestamps for years and returns them quickly as a trend."
         },
         {
-          q: 'Which three parts belong to every stored tag value?',
-          options: ['Name, unit and supplier', 'Minimum, maximum and average', 'Value, time and quality', 'Order, product and operator'],
-          answer: 'Value, time and quality',
-          why: 'Without a time you do not know when; without a quality you do not know whether to trust the value.',
+          "term": "Sample interval",
+          "def": "How often a value is read, for example every second or every minute."
         },
         {
-          q: 'Why do you often give a critical pressure tag in a quality process no deadband, or a small one?',
-          options: ['The standard says pressure tags may never be compressed', 'A short spike is exactly what you look for in a problem', 'Otherwise the historian forgets the unit of the tag', 'Otherwise the PLC can no longer control the pressure well'],
-          answer: 'A short spike is exactly what you look for in a problem',
-          why: 'Filtering too loosely can remove the brief deviation that explains a quality problem.',
+          "term": "Deadband",
+          "def": "A threshold: a new value is only stored if it differs enough from the previous one."
         },
-      ],
-      situation: {
-        scene: 'At a pharmaceutical company quality is looking for the cause of a rejected batch. In the historian the filling machine’s pressure is a flat line. The operator is sure there was a pressure dip that night.',
-        ask: 'What do you ask the historian administrator?',
-        model: 'I ask at what sample interval and with what deadband or compression that pressure tag is stored. If it is stored every minute or with a wide deadband, a dip of a few seconds cannot be in it. Then we check whether the PLC or the SCADA alarm log did catch the dip. And I propose resetting the critical tags of the filling process, with quality deciding which ones those are.',
-        rubric: [
-          'Asks about the sample interval, deadband and compression of the tag',
-          'Looks for the dip in another source, such as the alarm log',
-          'Proposes resetting critical tags together with quality',
-        ],
-      },
-      sayIt: 'Explain to a quality manager in 60 seconds what a historian stores and why a short spike is sometimes missing from it.',
-      terms: [
-        { term: 'Tag', def: 'One named measurement or status from the control system, such as the temperature of zone 3.' },
-        { term: 'Historian', def: 'A database that stores tag values with timestamps for years and returns them quickly as a trend.' },
-        { term: 'Sample interval', def: 'How often a value is read, for example every second or every minute.' },
-        { term: 'Deadband', def: 'A threshold: a new value is only stored if it differs enough from the previous one.' },
-        { term: 'Compression', def: 'Keeping only the points needed to redraw the line within an error margin.' },
-      ],
+        {
+          "term": "Compression",
+          "def": "Keeping only the points needed to redraw the line within an error margin."
+        }
+      ]
     },
     {
-      id: 'eng.ot.opcua',
-      gist: 'OPC UA gives machine data meaning through an information model of names, units and relations; a companion specification makes machines of one kind look alike.',
-      title: 'OPC UA: machine data with meaning',
-      pre: [
+      "id": "eng.ot.opcua",
+      "gist": "OPC UA gives machine data meaning through an information model of names, units and relations; a companion specification makes machines of one kind look alike.",
+      "title": "OPC UA: machine data with meaning",
+      "pre": [
         {
-          q: 'A machine builder supplies a list: “register 40001 = counter, register 40002 = status”. What is mainly missing?',
-          options: ['A faster network cable from the cabinet to the machine', 'An encrypted connection between the machine and the MES', 'Meaning: unit, range and what the codes stand for', 'A list of the machine’s alarms'],
-          answer: 'Meaning: unit, range and what the codes stand for',
-          why: 'Bare registers are numbers without explanation. Every interface then has to work out by hand what 3 or 7 means.',
+          "q": "A machine builder supplies a list: “register 40001 = counter, register 40002 = status”. What is mainly missing?",
+          "options": [
+            "A faster network cable from the cabinet to the machine",
+            "An encrypted connection between the machine and the MES",
+            "Meaning: unit, range and what the codes stand for",
+            "A list of the machine’s alarms"
+          ],
+          "answer": "Meaning: unit, range and what the codes stand for",
+          "why": "Bare registers are numbers without explanation. Every interface then has to work out by hand what 3 or 7 means."
+        }
+      ],
+      "parts": [
+        {
+          "id": "model",
+          "title": "Client, server, model",
+          "teach": [
+            "OPC UA (Open Platform Communications Unified Architecture) is an open standard for reading and writing machine data, also published as IEC 62541. The first version appeared in 2008. Its predecessor, OPC Classic from the 1990s, only worked on Windows; OPC UA works on any platform.\n\nThe default port is 4840: a port is a numbered entry on a computer where a service listens for connections.",
+            "OPC UA works with a client and a server. The OPC server runs in the PLC, the machine or a gateway and offers the data. A client, such as the MES or SCADA, connects and asks for what it needs.\n\nThe server shows not a bare list but an information model: a tree of objects with names, units and relations, for example Machine → Injection unit → Temperature zone 1 in °C. A client can browse that tree."
+          ],
+          "why": [
+            "An open standard works across brands and operating systems, so a plant is not tied to one vendor. That is why it replaced OPC Classic, which only ran on Windows.",
+            "A client has to know what a number means before it can use it. An information model puts names, units and relations next to the values, so the client can browse instead of guess."
+          ],
+          "simpler": [
+            "A travel adapter fits sockets in every country, where an old plug only fitted at home. You carry an adapter and stop worrying about which country you are in.",
+            "A menu in a restaurant has dish names, short descriptions and prices. A list that only says “dish A, dish B” would make every guest guess what arrives at the table."
+          ],
+          "ask": [
+            "r0"
+          ]
         },
+        {
+          "id": "safe",
+          "title": "Subscriptions and security",
+          "teach": [
+            "Instead of asking again and again (polling), a client can take a subscription: the server reports by itself when a value changes. That saves network traffic and you miss less.\n\nSecurity is built in: connections can be signed and encrypted, and client and server recognise each other with a certificate, a digital proof of identity. Those certificates expire; that is a known cause of interfaces that suddenly stop."
+          ],
+          "why": [
+            "Asking again and again wastes traffic and still misses changes between two questions. A subscription lets the server speak up only when something changes, and certificates make sure it speaks to the right client."
+          ],
+          "simpler": [
+            "A magazine subscription brings the new issue to you when it appears, so you stop walking to the kiosk to ask. To get it delivered you show a membership card, and the card runs out on a date."
+          ],
+          "ask": [
+            "r2",
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "companion",
+          "title": "Agreed models and buying",
+          "teach": [
+            "An information model per machine only half helps if every builder does it differently. A companion specification is an agreed model for one kind of machine. Examples: EUROMAP 77 for injection moulding machines, umati for machine tools, and PackML for packaging lines.\n\nIf the builder delivers to such a specification, every machine of that kind looks the same to the MES.",
+            "What you hear: “the machine has OPC UA” still means little. It can be a full model or a few loose values, secured or not.\n\nTypical mistake: security switched off during commissioning and never switched back on. Sharp question for the machine builder: “Which companion specification do you follow, which values are in it, and does the connection run signed and encrypted?”"
+          ],
+          "why": [
+            "A model per machine only helps if two machines of one kind use the same one. A companion specification is that agreement, so the MES can treat machines of one kind the same.",
+            "A claim like “has OPC UA” says little about how much is built in. The useful questions are about which model, which values and how the link is protected."
+          ],
+          "simpler": [
+            "Office paper has an agreed size, so every printer, folder and drawer in any office takes it without fuss. Machines that follow an agreed model fit into any MES in the same way.",
+            "A watch labelled waterproof can mean a splash or a deep dive. A garden shed “has a lock”, but nobody says whether the lock is shut. Ask what the label really covers."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Three injection moulding machines",
+          "example": {
+            "kind": "worked",
+            "text": "A plastics processor buys three injection moulding machines from two brands and wants to connect them to the MES.\n\nStep 1: require OPC UA to EUROMAP 77 in the quotation. Step 2: at handover the integrator browses the information model with an OPC UA client and checks that cycle counter, status, order and mould are in it. Step 3: the MES takes a subscription on those values instead of asking every second. Step 4: the connection runs signed and encrypted; the certificates get an expiry date in the maintenance plan. Step 5: the machines of both brands look the same in the MES."
+          },
+          "ask": [
+            "r4",
+            "c1"
+          ]
+        }
       ],
-      teach: [
-        'OPC UA (Open Platform Communications Unified Architecture) is an open standard for reading and writing machine data, also published as IEC 62541. The first version appeared in 2008. Its predecessor, OPC Classic from the 1990s, only worked on Windows; OPC UA works on any platform.\n\nThe default port is 4840, as listed with the ports in IT fundamentals.',
-        'OPC UA works with a client and a server. The OPC server runs in the PLC, the machine or a gateway and offers the data. A client, such as the MES or SCADA, connects and asks for what it needs.\n\nThe server shows not a bare list but an information model: a tree of objects with names, units and relations, for example Machine → Injection unit → Temperature zone 1 in °C. A client can browse that tree.',
-        'Instead of asking again and again (polling), a client can take a subscription: the server reports by itself when a value changes. That saves network traffic and you miss less.\n\nSecurity is built in: connections can be signed and encrypted, and client and server recognise each other with a certificate, a digital proof of identity. Those certificates expire; that is a known cause of interfaces that suddenly stop.',
-        'An information model per machine only half helps if every builder does it differently. A companion specification is an agreed model for one kind of machine. Examples: EUROMAP 77 for injection moulding machines, umati for machine tools, and PackML for packaging lines.\n\nIf the builder delivers to such a specification, every machine of that kind looks the same to the MES.',
-        'What you hear: “the machine has OPC UA” still means little. It can be a full model or a few loose values, secured or not.\n\nTypical mistake: security switched off during commissioning and never switched back on. Sharp question for the machine builder: “Which companion specification do you follow, which values are in it, and does the connection run signed and encrypted?”',
+      "said": "What the integrator says: “If the builder supplies EUROMAP 77, I’m done in a day. With loose registers I spend a week puzzling.”",
+      "recall": [
+        {
+          "q": "What does the OPC UA information model add to a list of values?",
+          "options": [
+            "A faster connection than plain Ethernet can deliver",
+            "Names, units and relations, so meaning",
+            "An archive of the values of the past month",
+            "An encryption of the values so nobody can read them"
+          ],
+          "answer": "Names, units and relations, so meaning",
+          "why": "The client sees not just 213, but “temperature zone 1 in °C” and where it belongs."
+        },
+        {
+          "q": "What is a companion specification?",
+          "options": [
+            "An agreed information model for one kind of machine",
+            "A second OPC server that runs alongside the first as a spare",
+            "The maintenance contract between plant and machine builder",
+            "A manual for the operator at the machine"
+          ],
+          "answer": "An agreed information model for one kind of machine",
+          "why": "Like EUROMAP 77 for injection moulding: every machine of that kind offers the same values in the same way."
+        },
+        {
+          "q": "An OPC UA interface that worked for months stops one day without anyone changing anything. What is a known cause?",
+          "options": [
+            "The machine has made too many parts",
+            "The default port 4840 has worn out",
+            "A certificate has run past its expiry date",
+            "The companion specification has become too old"
+          ],
+          "answer": "A certificate has run past its expiry date",
+          "why": "Client and server recognise each other with certificates that have an expiry date. Put that date in the maintenance plan."
+        },
+        {
+          "q": "What is the advantage of a subscription over polling?",
+          "options": [
+            "The client then needs no certificate or password",
+            "The data is then booked into the ERP automatically at once",
+            "The machine can then work without a PLC as well",
+            "The server reports changes itself, with less traffic"
+          ],
+          "answer": "The server reports changes itself, with less traffic",
+          "why": "With polling the client asks again and again, even when nothing has changed."
+        },
+        {
+          "q": "During commissioning of a machine the OPC UA security is switched off. What is the usual risk?",
+          "options": [
+            "The machine refuses to start production",
+            "Certificates expire at the same moment",
+            "The information model is deleted from the server",
+            "The security stays off and the link runs open"
+          ],
+          "answer": "The security stays off and the link runs open",
+          "why": "Security is often switched off to get things running and then forgotten. The connection then works fine, but anyone on the network can use it."
+        }
       ],
-      example: {
-        kind: 'worked',
-        text: 'A plastics processor buys three injection moulding machines from two brands and wants to connect them to the MES.\n\nStep 1: require OPC UA to EUROMAP 77 in the quotation. Step 2: at handover the integrator browses the information model with an OPC UA client and checks that cycle counter, status, order and mould are in it. Step 3: the MES takes a subscription on those values instead of asking every second. Step 4: the connection runs signed and encrypted; the certificates get an expiry date in the maintenance plan. Step 5: the machines of both brands look the same in the MES.',
+      "practice": [
+        {
+          "q": "Match each OPC UA term to what it is.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Client",
+              "The side that asks for data, such as the MES or SCADA"
+            ],
+            [
+              "Server",
+              "The side in the PLC, machine or gateway that offers the data"
+            ],
+            [
+              "Information model",
+              "A tree of objects with names, units and relations"
+            ],
+            [
+              "Certificate",
+              "A digital proof of identity for client and server"
+            ]
+          ],
+          "why": "The client asks, the server offers, the information model gives the data meaning and certificates prove who is who."
+        },
+        {
+          "q": "Which of these are built into OPC UA?",
+          "kind": "all",
+          "options": [
+            "Signed and encrypted connections",
+            "A price list of machine builders",
+            "Certificates for client and server",
+            "Subscriptions that report changes",
+            "An information model with names and units"
+          ],
+          "answers": [
+            "Signed and encrypted connections",
+            "Certificates for client and server",
+            "Subscriptions that report changes",
+            "An information model with names and units"
+          ],
+          "why": "OPC UA brings security, certificates, subscriptions and an information model. A price list of builders is no part of a protocol."
+        }
+      ],
+      "situation": {
+        "scene": "A food company is buying a new packaging line. The quotation only says “OPC UA interface present”. In two months the line must be connected to the MES.",
+        "ask": "What do you have tightened in the contract before it is signed?",
+        "model": "I have it stated that the line delivers OPC UA to PackML or another agreed companion specification, with a list of the values that must at least be in it: status, counters, downtime reasons and order. The connection must work signed and encrypted. And at handover our integrator tests with a client that everything is there, before we make the final payment.",
+        "rubric": [
+          "Requires a companion specification instead of just “OPC UA”",
+          "Fixes a list of minimum values and the security",
+          "Links a test at handover to the payment"
+        ]
       },
-      said: 'What the integrator says: “If the builder supplies EUROMAP 77, I’m done in a day. With loose registers I spend a week puzzling.”',
-      recall: [
+      "sayIt": "Explain to a buyer in 60 seconds why “the machine has OPC UA” in a quotation is not enough.",
+      "terms": [
         {
-          q: 'What does the OPC UA information model add to a list of values?',
-          options: ['A faster connection than plain Ethernet can deliver', 'Names, units and relations, so meaning', 'An archive of the values of the past month', 'An encryption of the values so nobody can read them'],
-          answer: 'Names, units and relations, so meaning',
-          why: 'The client sees not just 213, but “temperature zone 1 in °C” and where it belongs.',
+          "term": "OPC UA",
+          "def": "Open standard (IEC 62541) for reading and writing machine data, with meaning and security."
         },
         {
-          q: 'What is a companion specification?',
-          options: ['An agreed information model for one kind of machine', 'A second OPC server that runs alongside the first as a spare', 'The maintenance contract between plant and machine builder', 'A manual for the operator at the machine'],
-          answer: 'An agreed information model for one kind of machine',
-          why: 'Like EUROMAP 77 for injection moulding: every machine of that kind offers the same values in the same way.',
+          "term": "OPC server",
+          "def": "Software in the PLC, machine or gateway that offers the data to clients over OPC UA."
         },
         {
-          q: 'An OPC UA interface that worked for months stops one day without anyone changing anything. What is a known cause?',
-          options: ['The machine has made too many parts', 'The default port 4840 has worn out', 'A certificate has expired', 'The companion specification has become too old'],
-          answer: 'A certificate has expired',
-          why: 'Client and server recognise each other with certificates that have an expiry date. Put that date in the maintenance plan.',
+          "term": "Information model",
+          "def": "A tree of objects with names, units and relations that gives data its meaning."
         },
         {
-          q: 'What is the advantage of a subscription over polling?',
-          options: ['The client then needs no certificate or password', 'The data is then booked into the ERP automatically', 'The machine can then work without a PLC as well', 'The server reports changes itself, with less traffic'],
-          answer: 'The server reports changes itself, with less traffic',
-          why: 'With polling the client asks again and again, even when nothing has changed.',
+          "term": "Subscription",
+          "def": "The server reports by itself when a value changes, instead of being asked again and again."
         },
-      ],
-      situation: {
-        scene: 'A food company is buying a new packaging line. The quotation only says “OPC UA interface present”. In two months the line must be connected to the MES.',
-        ask: 'What do you have tightened in the contract before it is signed?',
-        model: 'I have it stated that the line delivers OPC UA to PackML or another agreed companion specification, with a list of the values that must at least be in it: status, counters, downtime reasons and order. The connection must work signed and encrypted. And at handover our integrator tests with a client that everything is there, before we make the final payment.',
-        rubric: [
-          'Requires a companion specification instead of just “OPC UA”',
-          'Fixes a list of minimum values and the security',
-          'Links a test at handover to the payment',
-        ],
-      },
-      sayIt: 'Explain to a buyer in 60 seconds why “the machine has OPC UA” in a quotation is not enough.',
-      terms: [
-        { term: 'OPC UA', def: 'Open standard (IEC 62541) for reading and writing machine data, with meaning and security.' },
-        { term: 'OPC server', def: 'Software in the PLC, machine or gateway that offers the data to clients over OPC UA.' },
-        { term: 'Information model', def: 'A tree of objects with names, units and relations that gives data its meaning.' },
-        { term: 'Subscription', def: 'The server reports by itself when a value changes, instead of being asked again and again.' },
-        { term: 'Certificate', def: 'A digital proof of identity with which client and server recognise each other; it has an expiry date.' },
-        { term: 'Companion specification', def: 'An agreed OPC UA information model for one kind of machine, such as EUROMAP 77 for injection moulding.' },
-      ],
+        {
+          "term": "Certificate",
+          "def": "A digital proof of identity with which client and server recognise each other; it has an expiry date."
+        },
+        {
+          "term": "Companion specification",
+          "def": "An agreed OPC UA information model for one kind of machine, such as EUROMAP 77 for injection moulding."
+        }
+      ]
     },
     {
-      id: 'eng.ot.mqtt',
-      gist: 'MQTT works with publish/subscribe through a broker, with topics and wildcards; it says nothing about content, so Sparkplug fixes that.',
-      title: 'MQTT, the broker and Sparkplug',
-      pre: [
+      "id": "eng.ot.mqtt",
+      "gist": "MQTT works with publish/subscribe through a broker, with topics and wildcards; it says nothing about content, so Sparkplug fixes that.",
+      "title": "MQTT, the broker and Sparkplug",
+      "pre": [
         {
-          q: 'With MQTT, machines send their data to one central point, and systems that want the data pick it up there. What is that central point called?',
-          options: ['The historian', 'The firewall', 'The broker', 'The PLC'],
-          answer: 'The broker',
-          why: 'The broker receives all messages and forwards them to whoever has subscribed to them.',
+          "q": "With MQTT, machines send their data to one central point, and systems that want the data pick it up there. What is that central point called?",
+          "options": [
+            "The historian",
+            "The firewall",
+            "The broker",
+            "The PLC"
+          ],
+          "answer": "The broker",
+          "why": "The broker receives all messages and forwards them to whoever has subscribed to them."
+        }
+      ],
+      "parts": [
+        {
+          "id": "pubsub",
+          "title": "Publish, subscribe, topics",
+          "teach": [
+            "MQTT is a lightweight messaging protocol, devised in 1999 by Andy Stanford-Clark (IBM) and Arlen Nipper to monitor oil pipelines over satellite. It is now an OASIS standard and also ISO/IEC 20922.\n\nIt works with publish/subscribe: a sender publishes a message without knowing who reads it, and readers subscribe to what they want. In between sits the broker: the server that receives and forwards messages. Common ports are 1883, and 8883 with encryption.",
+            "Each message has a topic: an address with layers separated by slashes, for example company/tilburg/pressshop/press2/status. This is where the ISA-95 naming convention comes back.\n\nA subscription can use a wildcard: + stands for exactly one layer, # for all layers below. company/tilburg/pressshop/+/status gives the status of all presses; company/tilburg/# everything from Tilburg."
+          ],
+          "why": [
+            "When a sender does not know its readers, new readers can be added without touching the sender. The broker in the middle makes that possible, because it keeps the list of who wants what.",
+            "A topic is an address with layers, and a wildcard lets one subscription cover a whole branch. That works only when topics follow a fixed naming order, which is why the plant hierarchy returns here."
+          ],
+          "simpler": [
+            "On a notice board in a village hall people pin notes under headings without knowing who reads them. Readers look only under the headings they care about. The board itself holds the notes in between.",
+            "A zoo has signposts: Africa, then savannah, then giraffes. A visitor can ask for everything on the way to the savannah or for everything in Africa, without naming each animal."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
         },
+        {
+          "id": "qos",
+          "title": "QoS, retained and last will",
+          "teach": [
+            "QoS (quality of service) sets how surely a message arrives. QoS 0: at most once, without acknowledgement. QoS 1: at least once, but sometimes twice. QoS 2: exactly once, with more back and forth.\n\nTwo handy features: with a retained message the broker keeps the latest message sent with that flag on a topic, so a new reader sees the current state at once. A last will reports automatically that a device has gone offline unexpectedly."
+          ],
+          "why": [
+            "More checking costs more effort and time on every message. QoS lets you choose how sure delivery must be per kind of message, and retained and last will cover what a quiet or vanished device cannot say."
+          ],
+          "simpler": [
+            "A text message can be sent without any check, with a read receipt, or followed by a call to confirm it was understood. More checking costs more effort, so you use it only for what matters."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "sparkplug",
+          "title": "Sparkplug and trade-offs",
+          "teach": [
+            "MQTT says nothing about what is inside a message. One machine sends “22.5”, another {\"temp\": 22.5, \"unit\": \"C\"}. That makes integration hard.\n\nSparkplug is a specification from the Eclipse Foundation on top of MQTT, since 2023 also ISO/IEC 20237. It fixes the structure of topics and messages, and has a device report which values it has when it starts up and that it is gone when it drops out.",
+            "What experts debate: OPC UA or MQTT. Often it is both: OPC UA close to the machine, where its information model is strong; MQTT to spread data from many sources to many readers. OPC UA itself also has a variant that can publish over MQTT.\n\nTypical mistake: a broker without login and encryption, where anyone on the network can read and write. Sharp question: “Who may publish on which topic?”"
+          ],
+          "why": [
+            "A shared transport does not mean a shared meaning. Without agreed content, every pair of sender and reader must settle the layout by hand, and Sparkplug is that agreement.",
+            "Each protocol is strong in a different place. A model close to the machine and a light messaging layer for many readers solve different problems, and an open broker undoes the benefit of both."
+          ],
+          "simpler": [
+            "In an orchestra every player reads the same sheet music, so the group can play together. If each player invented a notation, the music would fall apart even with every instrument tuned.",
+            "A shared notebook left on a park bench is easy for anyone to use, and that is the problem. Anyone passing can read it and also write in it, so you must decide who may add what."
+          ],
+          "ask": [
+            "r2",
+            "r4",
+            "c1"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Naming a press shop",
+          "example": {
+            "kind": "faded",
+            "text": "A metals company in Tilburg publishes machine data to a broker. The naming is company/site/area/machine/measurement. The press shop has four presses (press1 to press4); the welding department is called welding. Press 2 publishes its status on company/tilburg/pressshop/press2/status.\n\nAn OEE dashboard needs only the status of each press. A maintenance tool wants everything from the welding department.",
+            "ask": "Which two topics with wildcards do you subscribe the dashboard and the maintenance tool to, and which QoS do you choose for a status message that comes again every few seconds?",
+            "reveal": "Dashboard: company/tilburg/pressshop/+/status. The + catches press1 to press4, and also a fifth press added later. Maintenance tool: company/tilburg/welding/#, everything under the welding department.\n\nFor a status that comes again every few seconds, QoS 0 or 1 is enough: a missed message is soon made up. Set it as a retained message, so the dashboard sees the current state as soon as it starts. QoS 2 delivers exactly once per hop, sender to broker and broker to reader, but does not tell the sender that the MES really processed the message. For a completion report, add an acknowledgement in the application."
+          },
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      teach: [
-        'MQTT is a lightweight messaging protocol, devised in 1999 by Andy Stanford-Clark (IBM) and Arlen Nipper to monitor oil pipelines over satellite. It is now an OASIS standard and also ISO/IEC 20922.\n\nIt works with publish/subscribe: a sender publishes a message without knowing who reads it, and readers subscribe to what they want. In between sits the broker: the server that receives and forwards messages. Common ports are 1883, and 8883 with encryption.',
-        'Each message has a topic: an address with layers separated by slashes, for example company/tilburg/pressshop/press2/status. This is where the ISA-95 naming convention comes back.\n\nA subscription can use a wildcard: + stands for exactly one layer, # for all layers below. company/tilburg/pressshop/+/status gives the status of all presses; company/tilburg/# everything from Tilburg.',
-        'QoS (quality of service) sets how surely a message arrives. QoS 0: at most once, without acknowledgement. QoS 1: at least once, but sometimes twice. QoS 2: exactly once, with more back and forth.\n\nTwo handy features: with a retained message the broker keeps the latest message sent with that flag on a topic, so a new reader sees the current state at once. A last will reports automatically that a device has gone offline unexpectedly.',
-        'MQTT says nothing about what is inside a message. One machine sends “22.5”, another {"temp": 22.5, "unit": "C"}. That makes integration hard.\n\nSparkplug is a specification from the Eclipse Foundation on top of MQTT, since 2023 also ISO/IEC 20237. It fixes the structure of topics and messages, and has a device report which values it has when it starts up and that it is gone when it drops out.',
-        'What experts debate: OPC UA or MQTT. Often it is both: OPC UA close to the machine, where its information model is strong; MQTT to spread data from many sources to many readers. OPC UA itself also has a variant that can publish over MQTT.\n\nTypical mistake: a broker without login and encryption, where anyone on the network can read and write. Sharp question: “Who may publish on which topic?”',
+      "said": "What the OT architect says: “OPC UA at the machine, MQTT to the rest. And no broker without certificates.”",
+      "recall": [
+        {
+          "q": "A device loses power and drops off the network unexpectedly. Which MQTT feature reports automatically that it is gone?",
+          "options": [
+            "Retained message",
+            "Last will",
+            "The # wildcard",
+            "QoS 2"
+          ],
+          "answer": "Last will",
+          "why": "A last will is stored at the broker when the device connects and is sent if the device disappears without saying goodbye."
+        },
+        {
+          "q": "A dashboard subscribes to plant/line1/+/status. What does the wildcard + mean in that subscription?",
+          "options": [
+            "Exactly one layer of the topic",
+            "All layers below, however deep",
+            "Only messages with QoS 2",
+            "The last stored message of a topic"
+          ],
+          "answer": "Exactly one layer of the topic",
+          "why": "+ replaces one layer; # replaces all layers below."
+        },
+        {
+          "q": "Two machine builders send MQTT messages in their own layout. What does Sparkplug add to MQTT?",
+          "options": [
+            "A faster connection over satellite or 4G",
+            "A fixed structure for topics, messages and status",
+            "Its own historian that keeps the messages for years on end",
+            "Encryption, which MQTT itself cannot use"
+          ],
+          "answer": "A fixed structure for topics, messages and status",
+          "why": "MQTT leaves the content open; Sparkplug fixes it and handles the status of devices."
+        },
+        {
+          "q": "A new dashboard starts up and must show each machine’s current status at once, not wait for the next message. Which MQTT feature helps?",
+          "options": [
+            "Last will",
+            "QoS 0",
+            "The # wildcard under a topic",
+            "Retained message"
+          ],
+          "answer": "Retained message",
+          "why": "The broker keeps the last message on the topic and hands it to a new reader at once."
+        },
+        {
+          "q": "A plant uses both OPC UA and MQTT. Which split makes sense?",
+          "options": [
+            "MQTT at the machine and OPC UA for the ERP",
+            "The same protocol at the machine, in the cloud and at the ERP",
+            "OPC UA near the machine and MQTT for many readers",
+            "OPC UA for orders and MQTT for the screens of the operators"
+          ],
+          "answer": "OPC UA near the machine and MQTT for many readers",
+          "why": "OPC UA has the strong information model close to the machine, and MQTT is light and good at sending data from many sources to many readers."
+        }
       ],
-      example: {
-        kind: 'faded',
-        text: 'A metals company in Tilburg publishes machine data to a broker. The naming is company/site/area/machine/measurement. The press shop has four presses (press1 to press4); the welding department is called welding. Press 2 publishes its status on company/tilburg/pressshop/press2/status.\n\nAn OEE dashboard needs only the status of each press. A maintenance tool wants everything from the welding department.',
-        ask: 'Which two topics with wildcards do you subscribe the dashboard and the maintenance tool to, and which QoS do you choose for a status message that comes again every few seconds?',
-        reveal: 'Dashboard: company/tilburg/pressshop/+/status. The + catches press1 to press4, and also a fifth press added later. Maintenance tool: company/tilburg/welding/#, everything under the welding department.\n\nFor a status that comes again every few seconds, QoS 0 or 1 is enough: a missed message is soon made up. Set it as a retained message, so the dashboard sees the current state as soon as it starts. QoS 2 delivers exactly once per hop, sender to broker and broker to reader, but does not tell the sender that the MES really processed the message. For a completion report, add an acknowledgement in the application.',
+      "practice": [
+        {
+          "q": "Match each MQTT term to what it does.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Publisher",
+              "Sends a message without knowing who reads it"
+            ],
+            [
+              "Subscriber",
+              "Asks for the topics it wants to receive"
+            ],
+            [
+              "Broker",
+              "Receives the messages and forwards them"
+            ],
+            [
+              "Topic",
+              "The address of a message, with layers separated by slashes"
+            ]
+          ],
+          "why": "A publisher sends, a subscriber asks, the broker passes messages on and the topic says where a message belongs."
+        },
+        {
+          "q": "A plant wants all senders on its broker to follow the same rules. Which of these does Sparkplug fix on top of MQTT?",
+          "kind": "all",
+          "options": [
+            "The speed of a satellite link",
+            "The structure of topics",
+            "The price of the broker",
+            "The structure of messages",
+            "A device reporting which values it has at start-up"
+          ],
+          "answers": [
+            "The structure of topics",
+            "The structure of messages",
+            "A device reporting which values it has at start-up"
+          ],
+          "why": "Sparkplug fixes how topics and messages are built and lets a device announce what it offers. It has nothing to do with link speed or price."
+        }
+      ],
+      "situation": {
+        "scene": "At a packaging maker an enthusiastic engineer has put an MQTT broker on an old PC. Twenty machines publish to it and three dashboards read along. There is no login, and the topic names were made up on the spot. The plant manager wants to roll it out to the other sites.",
+        "ask": "What do you say without stifling the initiative?",
+        "model": "Great that it works; it shows the data is there. Before we roll out, we arrange three things. A fixed topic structure following the ISA-95 hierarchy, or Sparkplug, so that every site does the same. Login and encryption, with agreements on who may publish on which topic. And a broker on managed hardware with an owner, not on an old PC. I involve the engineer as the driver.",
+        "rubric": [
+          "Values the initiative",
+          "Names topic structure and security as conditions for rollout",
+          "Arranges managed hardware and an owner, with the engineer as driver"
+        ]
       },
-      said: 'What the OT architect says: “OPC UA at the machine, MQTT to the rest. And no broker without certificates.”',
-      recall: [
+      "sayIt": "Explain to a production manager in 60 seconds how MQTT works with a broker and topics, using one machine as an example.",
+      "terms": [
         {
-          q: 'A site has 40 machines that each publish a status message every 10 seconds. How many messages does the broker handle per day?',
-          number: 345600,
-          tolerance: 0.5,
-          unit: 'messages',
-          hint: 'First work out how many messages one machine sends per day: seconds per day divided by the interval.',
-          why: '86,400 s / 10 s = 8,640 messages per machine per day; 8,640 × 40 = 345,600 messages per day.',
+          "term": "Publish/subscribe",
+          "def": "Senders publish messages without knowing who reads them; readers subscribe to what they want."
         },
         {
-          q: 'A dashboard subscribes to plant/line1/+/status. What does the wildcard + mean in that subscription?',
-          options: ['Exactly one layer of the topic', 'All layers below, however deep', 'Only messages with QoS 2', 'The last stored message of a topic'],
-          answer: 'Exactly one layer of the topic',
-          why: '+ replaces one layer; # replaces all layers below.',
+          "term": "Broker",
+          "def": "The server that receives MQTT messages and forwards them to subscribers."
         },
         {
-          q: 'Two machine builders send MQTT messages in their own layout. What does Sparkplug add to MQTT?',
-          options: ['A faster connection over satellite or 4G', 'A fixed structure for topics, messages and status', 'Its own historian that keeps the messages for years', 'Encryption, which MQTT itself cannot use'],
-          answer: 'A fixed structure for topics, messages and status',
-          why: 'MQTT leaves the content open; Sparkplug fixes it and handles the status of devices.',
+          "term": "Topic",
+          "def": "The address of an MQTT message, with layers, such as company/tilburg/pressshop/press2/status."
         },
         {
-          q: 'A new dashboard starts up and must show each machine’s current status at once, not wait for the next message. Which MQTT feature helps?',
-          options: ['Last will', 'QoS 0', 'The # wildcard', 'Retained message'],
-          answer: 'Retained message',
-          why: 'The broker keeps the last message on the topic and hands it to a new reader at once.',
+          "term": "Wildcard",
+          "def": "A placeholder in a subscription: + for one layer, # for all layers below."
         },
-      ],
-      situation: {
-        scene: 'At a packaging maker an enthusiastic engineer has put an MQTT broker on an old PC. Twenty machines publish to it and three dashboards read along. There is no login, and he made up the topic names himself. The plant manager wants to roll it out to the other sites.',
-        ask: 'What do you say without stifling the initiative?',
-        model: 'Great that it works; it shows the data is there. Before we roll out, we arrange three things. A fixed topic structure following the ISA-95 hierarchy, or Sparkplug, so that every site does the same. Login and encryption, with agreements on who may publish on which topic. And a broker on managed hardware with an owner, not on an old PC. I involve the engineer as the driver.',
-        rubric: [
-          'Values the initiative',
-          'Names topic structure and security as conditions for rollout',
-          'Arranges managed hardware and an owner, with the engineer as driver',
-        ],
-      },
-      sayIt: 'Explain to a production manager in 60 seconds how MQTT works with a broker and topics, using one machine as an example.',
-      terms: [
-        { term: 'Publish/subscribe', def: 'Senders publish messages without knowing who reads them; readers subscribe to what they want.' },
-        { term: 'Broker', def: 'The server that receives MQTT messages and forwards them to subscribers.' },
-        { term: 'Topic', def: 'The address of an MQTT message, with layers, such as company/tilburg/pressshop/press2/status.' },
-        { term: 'Wildcard', def: 'A placeholder in a subscription: + for one layer, # for all layers below.' },
-        { term: 'QoS', def: 'Quality of service: 0 at most once, 1 at least once, 2 exactly once.' },
-        { term: 'Sparkplug', def: 'A specification on top of MQTT (ISO/IEC 20237) that fixes topics, message content and device status.' },
-      ],
+        {
+          "term": "QoS",
+          "def": "Quality of service: 0 at most once, 1 at least once, 2 exactly once."
+        },
+        {
+          "term": "Sparkplug",
+          "def": "A specification on top of MQTT (ISO/IEC 20237) that fixes topics, message content and device status."
+        }
+      ]
     },
     {
-      id: 'eng.ot.uns',
-      gist: 'A unified namespace is a hub for current state, with no official definition; usually data governance is the hardest part, not the technology.',
-      title: 'Unified namespace: promise and limits',
-      pre: [
+      "id": "eng.ot.uns",
+      "gist": "A unified namespace is a hub for current state, with no official definition; usually data governance is the hardest part, not the technology.",
+      "title": "Unified namespace: promise and limits",
+      "pre": [
         {
-          q: 'A supplier says: “With a unified namespace you no longer need interfaces.” How much of that is true?',
-          options: ['Completely: interfaces disappear once there is a broker', 'Nothing: a unified namespace is another name for ERP', 'Part of it: fewer interfaces, but not everything fits', 'Completely, provided the systems support Sparkplug'],
-          answer: 'Part of it: fewer interfaces, but not everything fits',
-          why: 'A central hub replaces many separate interfaces, but transactions such as orders still need acknowledgement and their own logic.',
+          "q": "A supplier says: “With a unified namespace you no longer need interfaces.” How much of that is true?",
+          "options": [
+            "Completely: interfaces disappear once there is a broker",
+            "Nothing: a unified namespace is another name for ERP",
+            "Part of it: fewer interfaces, but not everything fits",
+            "Completely, provided the systems support Sparkplug"
+          ],
+          "answer": "Part of it: fewer interfaces, but not everything fits",
+          "why": "A central hub replaces many separate interfaces, but transactions such as orders still need acknowledgement and their own logic."
+        }
+      ],
+      "parts": [
+        {
+          "id": "hub",
+          "title": "The idea of a hub",
+          "teach": [
+            "A unified namespace (UNS) is an architecture idea: one central place, usually an MQTT broker, where every system publishes its current data in one shared structure, and where every other system can read it. The structure often follows the ISA-95 hierarchy.\n\nThe term is usually credited to the American consultant Walker Reynolds and became popular after 2020. It is not a standard: there is no official definition, and suppliers mean different things by it.",
+            "The idea is a hub: one node that all systems talk to, instead of a point-to-point interface between every pair of systems.\n\nThe difference is large. With 8 systems that all talk to each other there can be 28 separate interfaces, and each new system adds one for every system already there. With a hub each system has one: 8 in total. A new system connects to the hub and can read everything at once."
+          ],
+          "why": [
+            "One shared structure means a new system only needs to learn it once, instead of learning every other system. That is the appeal of a common place for current data.",
+            "Direct links grow with every pair of systems, while hub links grow with every system. So the hub stays manageable as the plant adds systems."
+          ],
+          "simpler": [
+            "A shared whiteboard in a team room lets each team write the state of its work in the same layout. Anyone who walks in can read it all, and nobody has to ask each team separately.",
+            "An airline hub lets passengers change planes at a central airport instead of needing a direct flight between every pair of towns. New towns only need a route to the hub."
+          ],
+          "ask": [
+            "r1"
+          ]
         },
+        {
+          "id": "fit",
+          "title": "What fits and what not",
+          "teach": [
+            "A UNS mainly holds the current state: how things are now. Is press 2 running, which order is on, how many parts. For history you still need a historian or database.\n\nA transaction also fits poorly: an action that must happen exactly once and completely, with acknowledgement, such as an order from ERP to MES or a goods receipt. For that you still need an interface with acknowledgement and error handling."
+          ],
+          "why": [
+            "A hub shares the latest value, and a missed value is replaced at the next update. An action that must happen exactly once cannot be left to that, because nobody would notice a loss."
+          ],
+          "simpler": [
+            "A scoreboard at a sports match shows the score now, and an old score is soon replaced. A signed contract is different: someone must confirm that the signature really arrived."
+          ],
+          "ask": [
+            "r2",
+            "c1"
+          ]
+        },
+        {
+          "id": "govern",
+          "title": "Governance and where to start",
+          "teach": [
+            "The hard part is not the technology but data governance: the agreements on who publishes which data, in which structure, with which names and units, and who guards that. Without those agreements the broker becomes a junk attic where nobody finds anything.\n\nOn top of that the broker becomes a critical system: if it fails or is hacked, everything is hit. So it needs redundancy and strict access rules.",
+            "What experts debate: whether UNS is a real improvement or old ideas in new packaging. The reasonable middle: it is a useful pattern for sharing data, if you start small and manage it well.\n\nTypical mistake: “we are building a UNS” as the goal, without a question it must answer. Sharp question: “Which problem are we solving, and which three systems do we connect first?”"
+          ],
+          "why": [
+            "A shared place works only if everyone follows the same rules for names and units. A hub that everything depends on also becomes a single point of failure, so it needs backup and access control.",
+            "A tool without a question to answer tends to grow into a project without an end. A named problem and a short list of first systems keeps the effort measurable."
+          ],
+          "simpler": [
+            "A shared garage where everyone dumps boxes with no labels and no rules soon holds nothing you can find. It takes agreements on labels and shelves to keep it useful.",
+            "Buying a drill because everybody praises it, without a hole to make, leaves you with an expensive tool and no result. Name the hole before you buy."
+          ],
+          "ask": [
+            "r3",
+            "r0"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Eight systems and a hub",
+          "example": {
+            "kind": "faded",
+            "text": "A plant has 8 systems: ERP, MES, SCADA, historian, quality system, maintenance system (CMMS), an energy monitor and an OEE dashboard. There are now 11 point-to-point interfaces. An integrator proposes a UNS with an MQTT broker as the hub.\n\nPlanning wants orders to go from the ERP to the MES via the UNS. Maintenance wants to read machine statuses from the UNS.",
+            "ask": "Which of the two wishes fits a UNS well, which does not, and why?",
+            "reveal": "Reading machine statuses fits well: it is current state, many readers want it, and a missed message is made up at the next status update.\n\nOrders from ERP to MES fit poorly: that is a transaction. An order must arrive exactly once, the MES must acknowledge it, and someone must see a failure. That works through an interface with acknowledgement and an error queue; the UNS may then publish which order is running. So the 11 interfaces become fewer, not zero."
+          },
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        }
       ],
-      teach: [
-        'A unified namespace (UNS) is an architecture idea: one central place, usually an MQTT broker, where every system publishes its current data in one shared structure, and where every other system can read it. The structure often follows the ISA-95 hierarchy.\n\nThe term is usually credited to the American consultant Walker Reynolds and became popular after 2020. It is not a standard: there is no official definition, and suppliers mean different things by it.',
-        'The idea is a hub: one node that all systems talk to, instead of a point-to-point interface between every pair of systems.\n\nThe arithmetic shows the difference. With 8 systems that all talk to each other, there are up to 8 × 7 / 2 = 28 separate interfaces. With a hub each system has one: 8 in total. A new system connects to the hub and can read everything at once.',
-        'A UNS mainly holds the current state: how things are now. Is press 2 running, which order is on, how many parts. For history you still need a historian or database.\n\nA transaction also fits poorly: an action that must happen exactly once and completely, with acknowledgement, such as an order from ERP to MES or a goods receipt. For that you still need an interface with acknowledgement and error handling.',
-        'The hard part is not the technology but data governance: the agreements on who publishes which data, in which structure, with which names and units, and who guards that. Without those agreements the broker becomes a junk attic where nobody finds anything.\n\nOn top of that the broker becomes a critical system: if it fails or is hacked, everything is hit. So it needs redundancy and strict access rules.',
-        'What experts debate: whether UNS is a real improvement or old ideas in new packaging. The reasonable middle: it is a useful pattern for sharing data, if you start small and manage it well.\n\nTypical mistake: “we are building a UNS” as the goal, without a question it must answer. Sharp question: “Which problem are we solving, and which three systems do we connect first?”',
+      "said": "What the architect says: “The UNS shows how things are now. What has to happen, like an order, still goes through an interface with acknowledgement.”",
+      "recall": [
+        {
+          "q": "All plant data now flows through one MQTT broker. What does that make the broker?",
+          "options": [
+            "A spare part that can be added later on in the project",
+            "A critical system that needs backup and access rules",
+            "A database that replaces the historian in the plant",
+            "An interface that can be left unmanaged for years"
+          ],
+          "answer": "A critical system that needs backup and access rules",
+          "why": "When everything goes through one place, a failure or a break-in hits everything, so the broker needs redundancy and tight access rules."
+        },
+        {
+          "q": "A supplier calls the unified namespace a standard. What is the unified namespace formally?",
+          "options": [
+            "An official ISO standard since 2016, just like MQTT itself",
+            "A product of one particular supplier",
+            "A part of the ISA-95 standard, part 3",
+            "An architecture idea without an official definition"
+          ],
+          "answer": "An architecture idea without an official definition",
+          "why": "The term became popular through consultants and suppliers; no standard defines it."
+        },
+        {
+          "q": "A plant sets up a unified namespace. Which data fits it best?",
+          "options": [
+            "The current state, such as a machine status",
+            "Orders that must reach the MES without duplicates",
+            "Ten years of trend data for the temperatures",
+            "Raw sensor values that change a thousand times per second"
+          ],
+          "answer": "The current state, such as a machine status",
+          "why": "A UNS shares how things are now. History belongs in a historian, transactions in an interface with acknowledgement."
+        },
+        {
+          "q": "A plant builds a unified namespace. What usually turns out to be the hardest part in practice?",
+          "options": [
+            "Installing an MQTT broker on its own server in the plant",
+            "Data governance: agreements on names and ownership",
+            "Getting the PLC data sent to the broker",
+            "Building a dashboard that shows the status values"
+          ],
+          "answer": "Data governance: agreements on names and ownership",
+          "why": "The technology is up in a day. Without agreements and someone guarding them, it becomes a junk attic."
+        },
+        {
+          "q": "A manager wants to start a unified namespace project. What should come first?",
+          "options": [
+            "Buying the largest broker on the market",
+            "Naming the problem and the systems to start with",
+            "Moving the history of the historian to the broker",
+            "Asking the suppliers for their own topic layouts"
+          ],
+          "answer": "Naming the problem and the systems to start with",
+          "why": "A UNS built as a goal in itself has no way to show success. A named problem and a small first set of systems make it measurable."
+        }
       ],
-      example: {
-        kind: 'faded',
-        text: 'A plant has 8 systems: ERP, MES, SCADA, historian, quality system, maintenance system (CMMS), an energy monitor and an OEE dashboard. There are now 11 point-to-point interfaces. An integrator proposes a UNS with an MQTT broker as the hub.\n\nPlanning wants orders to go from the ERP to the MES via the UNS. Maintenance wants to read machine statuses from the UNS.',
-        ask: 'Which of the two wishes fits a UNS well, which does not, and why?',
-        reveal: 'Reading machine statuses fits well: it is current state, many readers want it, and a missed message is made up at the next status update.\n\nOrders from ERP to MES fit poorly: that is a transaction. An order must arrive exactly once, the MES must acknowledge it, and someone must see a failure. That works through an interface with acknowledgement and an error queue; the UNS may then publish which order is running. So the 11 interfaces become fewer, not zero.',
+      "practice": [
+        {
+          "q": "A plant sets up a unified namespace on an MQTT broker. Which of these fit it badly?",
+          "kind": "all",
+          "options": [
+            "The current status of press 2 in the press shop",
+            "An order from the ERP that must reach the MES without duplicates",
+            "Which order is running on that press now",
+            "Ten years of temperature history from the historian",
+            "The number of parts the press has made so far"
+          ],
+          "answers": [
+            "An order from the ERP that must reach the MES without duplicates",
+            "Ten years of temperature history from the historian"
+          ],
+          "why": "A UNS shares how things are now. Transactions need acknowledgement and history belongs in a historian."
+        },
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Hub",
+              "A central node that all systems talk to"
+            ],
+            [
+              "Point-to-point interface",
+              "A direct interface between one pair of systems"
+            ],
+            [
+              "Current state",
+              "How things are right now"
+            ],
+            [
+              "Transaction",
+              "An action that must happen exactly once, with acknowledgement"
+            ]
+          ],
+          "why": "A hub replaces direct links, a UNS mostly carries the current state, and a transaction still needs its own acknowledgement."
+        }
+      ],
+      "situation": {
+        "scene": "The operations director of a group with four plants comes back from a trade fair: “We’re going to build a unified namespace. All interfaces out, everything through the broker.” The director asks you to make a plan.",
+        "ask": "How do you respond, and what do you propose as the first step?",
+        "model": "I say a UNS is a good pattern for sharing data, but not a goal in itself. I propose starting with one concrete problem, for example live downtime per machine for production and maintenance, on one site with three systems. We agree the topic structure and a data owner up front. Orders and bookings stay on their current interfaces with acknowledgement. After three months we decide on rollout.",
+        "rubric": [
+          "Acknowledges the idea and names the limits, such as transactions",
+          "Starts small with one concrete problem and a few systems",
+          "Fixes topic structure and ownership up front"
+        ]
       },
-      said: 'What the architect says: “The UNS shows how things are now. What has to happen, like an order, still goes through an interface with acknowledgement.”',
-      recall: [
+      "sayIt": "Explain to a director in 60 seconds what a unified namespace does and does not solve.",
+      "terms": [
         {
-          q: 'A plant has 10 systems. If every system has its own interface with every other system, how many point-to-point interfaces is that?',
-          number: 45,
-          tolerance: 0.5,
-          unit: 'interfaces',
-          hint: 'Every system with every other: n times (n − 1), and count each interface only once.',
-          why: '10 × 9 = 90; divided by 2, because A-B is the same interface as B-A: 45 interfaces.',
+          "term": "Unified namespace",
+          "def": "Architecture idea: one central place where systems publish and read their current data in a shared structure; not a standard."
         },
         {
-          q: 'A supplier calls the unified namespace a standard. What is the unified namespace formally?',
-          options: ['An official ISO standard since 2016, just like MQTT itself', 'A product of one particular supplier', 'A part of the ISA-95 standard, part 3', 'An architecture idea without an official definition'],
-          answer: 'An architecture idea without an official definition',
-          why: 'The term became popular through consultants and suppliers; no standard defines it.',
+          "term": "Hub",
+          "def": "One central node that all systems talk to, instead of to each other."
         },
         {
-          q: 'A plant sets up a unified namespace. Which data fits it best?',
-          options: ['The current state, such as a machine status', 'Orders that must reach the MES without duplicates', 'Ten years of trend data for the temperatures', 'Raw sensor values that change a thousand times per second'],
-          answer: 'The current state, such as a machine status',
-          why: 'A UNS shares how things are now. History belongs in a historian, transactions in an interface with acknowledgement.',
+          "term": "Point-to-point interface",
+          "def": "A separate interface between two systems; with many systems there are soon a great many."
         },
         {
-          q: 'A plant builds a unified namespace. What usually turns out to be the hardest part in practice?',
-          options: ['Installing an MQTT broker on its own server in the plant', 'Data governance: agreements on names and ownership', 'Getting the PLC data sent to the broker', 'Building a dashboard that shows the status values'],
-          answer: 'Data governance: agreements on names and ownership',
-          why: 'The technology is up in a day. Without agreements and someone guarding them, it becomes a junk attic.',
+          "term": "Current state",
+          "def": "How things are now, such as which machine is running and which order is on."
         },
-      ],
-      situation: {
-        scene: 'The operations director of a group with four plants comes back from a trade fair: “We’re going to build a unified namespace. All interfaces out, everything through the broker.” He asks you to make a plan.',
-        ask: 'How do you respond, and what do you propose as the first step?',
-        model: 'I say a UNS is a good pattern for sharing data, but not a goal in itself. I propose starting with one concrete problem, for example live downtime per machine for production and maintenance, on one site with three systems. We agree the topic structure and a data owner up front. Orders and bookings stay on their current interfaces with acknowledgement. After three months we decide on rollout.',
-        rubric: [
-          'Acknowledges the idea and names the limits, such as transactions',
-          'Starts small with one concrete problem and a few systems',
-          'Fixes topic structure and ownership up front',
-        ],
-      },
-      sayIt: 'Explain to a director in 60 seconds what a unified namespace does and does not solve.',
-      terms: [
-        { term: 'Unified namespace', def: 'Architecture idea: one central place where systems publish and read their current data in a shared structure; not a standard.' },
-        { term: 'Hub', def: 'One central node that all systems talk to, instead of to each other.' },
-        { term: 'Point-to-point interface', def: 'A separate interface between two systems; with many systems there are soon a great many.' },
-        { term: 'Current state', def: 'How things are now, such as which machine is running and which order is on.' },
-        { term: 'Transaction', def: 'An action that must happen exactly once and completely, with acknowledgement, such as an order or booking.' },
-        { term: 'Data governance', def: 'Agreements on who publishes which data, in which structure and with which names, and who guards that.' },
-      ],
+        {
+          "term": "Transaction",
+          "def": "An action that must happen exactly once and completely, with acknowledgement, such as an order or booking."
+        },
+        {
+          "term": "Data governance",
+          "def": "Agreements on who publishes which data, in which structure and with which names, and who guards that."
+        }
+      ]
     },
     {
-      id: 'eng.ot.ownership',
-      gist: 'Fix per task who does what in a RACI with exactly one A (accountable), especially in grey areas such as the line PC.',
-      title: 'Who owns what?',
-      pre: [
+      "id": "eng.ot.ownership",
+      "gist": "Fix per task who does what in a RACI with exactly one A (accountable), especially in grey areas such as the line PC.",
+      "title": "Who owns what?",
+      "pre": [
         {
-          q: 'On the line stands a Windows PC with a machine’s operating software. Who is responsible for the Windows updates on that PC in most plants?',
-          options: ['Often nobody: it falls between IT, OT and the builder', 'IT, because it is simply a Windows PC', 'The machine builder, because he supplied the PC', 'The operator, because he works with it daily'],
-          answer: 'Often nobody: it falls between IT, OT and the builder',
-          why: 'Such PCs are the classic grey area. Without an agreement nobody patches, or IT patches without asking the builder.',
+          "q": "On the line stands a Windows PC with a machine’s operating software. Who is responsible for the Windows updates on that PC in most plants?",
+          "options": [
+            "Often nobody: it falls between IT, OT and the builder",
+            "IT, because it is simply a Windows PC",
+            "The machine builder, because the builder supplied the PC",
+            "The operator, because the operator works with it daily"
+          ],
+          "answer": "Often nobody: it falls between IT, OT and the builder",
+          "why": "Such PCs are the classic grey area. Without an agreement nobody patches, or IT patches without asking the builder."
+        }
+      ],
+      "parts": [
+        {
+          "id": "parties",
+          "title": "Convergence and the parties",
+          "teach": [
+            "IT/OT convergence is the growing together of office IT and the technology on the floor: the same networks, the same kinds of PCs and servers, and data that flows from the machine to the ERP and the cloud. That brings opportunities, but also the question of who is responsible for what.\n\nThe priorities still differ: OT puts availability and safety first, IT often confidentiality of data.",
+            "Many parties work on the floor. IT runs the network, servers and office systems. The automation or OT department runs PLCs, SCADA and line PCs. Maintenance keeps the machines running. Production uses it all.\n\nFrom outside come the machine builder (OEM, original equipment manufacturer), who supplies the machine with its controls, and the system integrator: a company that connects systems from different suppliers and often writes the PLC or SCADA software."
+          ],
+          "why": [
+            "Once office IT and plant technology share networks and PCs, a fault in one can reach the other. The old split of responsibility no longer fits, so someone must decide who answers for what.",
+            "Each party sees a different part of the line and has different skills and duties. Knowing who does what shows whom to ask when something fails."
+          ],
+          "simpler": [
+            "When rivers join, their water mixes into a wider river. Nothing is wrong with that, but the question of who watches the flood level on the joined stretch suddenly matters.",
+            "On a film set the director leads the scenes, the electricians run the lights and the sound crew the microphones. Visiting companies bring their own cameras and connect them to what is already there."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
         },
+        {
+          "id": "grey",
+          "title": "Grey areas and the RACI",
+          "teach": [
+            "The hardest part is the grey areas: the line PC with Windows, the switch in the machine cabinet, the MES server in the plant, the builder’s remote access. For each, it must be clear who decides, who does the work and who gets called.\n\nA RACI table makes that visible: per task, who is Responsible (does it), Accountable (ultimately answerable, one person), Consulted (is asked) and Informed (is kept up to date)."
+          ],
+          "why": [
+            "A task that sits between two groups tends to be left undone, because each assumes the other will do it. A RACI table puts a name on the answer before something fails."
+          ],
+          "simpler": [
+            "A hedge grows right on the border between plots. Each owner thinks the other trims it, so it grows wild. Writing down who trims which stretch settles it."
+          ],
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        },
+        {
+          "id": "shadow",
+          "title": "Shadow IT and who to call",
+          "teach": [
+            "A well-known source of problems is shadow IT: systems a department buys or builds itself, outside IT and OT. Think of a data collector that production put on the line, or a Raspberry Pi with a dashboard.\n\nOften it solves a real problem, fast. But nobody patches it, nobody backs it up, and when the builder leaves, nobody knows how it works.",
+            "What experts debate: should OT sit under the IT director or under engineering? There is no fixed answer: it depends on the company, and you need clear agreements either way.\n\nTypical mistake: hearing “that belongs to IT” and “that belongs to the builder” at the same time about the same device. Sharp question on the floor: “If this PC breaks tomorrow, who does the operator call, and how long until it runs again?”"
+          ],
+          "why": [
+            "A quick fix made outside the normal channels solves today’s problem and hides the cost. Nobody is on the hook for patches, backups or knowledge, so the risk grows unseen.",
+            "Opinions on where OT belongs differ because each option has costs. What goes wrong in practice is the same either way: a device with several claimed owners and nobody who answers."
+          ],
+          "simpler": [
+            "A homemade shelf bolted into a rented flat without asking the landlord solves a storage problem fast. But nobody checks the screws, and when you move out nobody knows how it was fixed.",
+            "In a group chat each member assumes another member will book the restaurant, so nobody does. Naming a person to book, and a person to call when it fails, solves it."
+          ],
+          "ask": [
+            "r2",
+            "r4"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "A RACI for a line PC",
+          "example": {
+            "kind": "worked",
+            "text": "A line PC runs a labelling machine’s operating software on Windows. Make a RACI for three tasks.\n\nStep 1, Windows updates: R = IT, A = head of automation, C = machine builder (approves the update), I = production manager. Step 2, backup of the PC and the machine software: R = automation, A = head of automation, I = IT. Step 3, failure outside office hours: R = maintenance on-call, A = head of maintenance, C = machine builder for software. Step 4: check that every task has exactly one A. Step 5: hang the table in the cabinet and put it in the maintenance system."
+          },
+          "ask": [
+            "r0"
+          ]
+        }
       ],
-      teach: [
-        'IT/OT convergence is the growing together of office IT and the technology on the floor: the same networks, the same kinds of PCs and servers, and data that flows from the machine to the ERP and the cloud. That brings opportunities, but also the question of who is responsible for what.\n\nThe priorities still differ: OT puts availability and safety first, IT often confidentiality; see IT fundamentals, lesson “Why the OT network stands apart”.',
-        'Many parties work on the floor. IT runs the network, servers and office systems. The automation or OT department runs PLCs, SCADA and line PCs. Maintenance keeps the machines running. Production uses it all.\n\nFrom outside come the machine builder (OEM, original equipment manufacturer), who supplies the machine with its controls, and the system integrator: a company that connects systems from different suppliers and often writes the PLC or SCADA software.',
-        'The hardest part is the grey areas: the line PC with Windows, the switch in the machine cabinet, the MES server in the plant, the builder’s remote access. For each, it must be clear who decides, who does the work and who gets called.\n\nA RACI table makes that visible: per task, who is Responsible (does it), Accountable (ultimately answerable, one person), Consulted (is asked) and Informed (is kept up to date).',
-        'A well-known source of problems is shadow IT: systems a department buys or builds itself, outside IT and OT. Think of a data collector that production put on the line, or a Raspberry Pi with a dashboard.\n\nOften it solves a real problem, fast. But nobody patches it, nobody backs it up, and when the builder leaves, nobody knows how it works.',
-        'What experts debate: should OT sit under the IT director or under engineering? There is no fixed answer; the level-4 lesson of this topic, “Organising IT/OT convergence”, goes into it.\n\nTypical mistake: hearing “that belongs to IT” and “that belongs to the builder” at the same time about the same device. Sharp question on the floor: “If this PC breaks tomorrow, who does the operator call, and how long until it runs again?”',
+      "said": "What the head of automation says: “IT may patch that PC, but only once the builder has approved the update. That’s now on paper.”",
+      "recall": [
+        {
+          "q": "What does the A in a RACI table stand for?",
+          "options": [
+            "Assistant: helps with the work",
+            "Anchor: the contact person for the customer",
+            "Adviser: is asked for advice",
+            "Accountable: the one answerable"
+          ],
+          "answer": "Accountable: the one answerable",
+          "why": "Each task has exactly one A. More than one means nobody in practice."
+        },
+        {
+          "q": "What does a system integrator do?",
+          "options": [
+            "Connects systems from different suppliers",
+            "Builds the mechanical parts of the machine itself",
+            "Runs the office PCs and laptops of the company",
+            "Inspects the machine under the safety law"
+          ],
+          "answer": "Connects systems from different suppliers",
+          "why": "Often the integrator also writes PLC or SCADA software. The machine builder supplies the machine itself."
+        },
+        {
+          "q": "Production has put its own data collector with a dashboard on the line, outside IT and OT. What is the biggest risk?",
+          "options": [
+            "The dashboard shows the figures in the wrong colours and units",
+            "The operators do not trust the dashboard figures",
+            "No patches, no backup, and the knowledge sits with one person",
+            "The data collector sends duplicate bookings to the ERP"
+          ],
+          "answer": "No patches, no backup, and the knowledge sits with one person",
+          "why": "Shadow IT often solves a real problem, but without management it becomes a risk."
+        },
+        {
+          "q": "Which device is a typical grey area between IT and OT?",
+          "options": [
+            "A laptop in the finance department",
+            "The printer of the planning office on the office network",
+            "The telephone exchange at reception",
+            "The line’s Windows PC with machine software"
+          ],
+          "answer": "The line’s Windows PC with machine software",
+          "why": "IT knows Windows, OT knows the machine, the builder knows the software. Without an agreement nobody maintains it."
+        },
+        {
+          "q": "On the floor one person says “that belongs to IT” and another says “that belongs to the builder” about the same device. What does that show?",
+          "options": [
+            "The device sits in a grey area with no agreed owner",
+            "IT and the builder are sharing the work in a good way",
+            "The device is too old to be managed by anyone",
+            "The device must be moved to the office network"
+          ],
+          "answer": "The device sits in a grey area with no agreed owner",
+          "why": "When two groups each point at the other, nobody has been made answerable. That is the typical sign of a grey area, and it is solved with a named owner, not with a move."
+        }
       ],
-      example: {
-        kind: 'worked',
-        text: 'A line PC runs a labelling machine’s operating software on Windows. Make a RACI for three tasks.\n\nStep 1, Windows updates: R = IT, A = head of automation, C = machine builder (approves the update), I = production manager. Step 2, backup of the PC and the machine software: R = automation, A = head of automation, I = IT. Step 3, failure outside office hours: R = maintenance on-call, A = head of maintenance, C = machine builder for software. Step 4: check that every task has exactly one A. Step 5: hang the table in the cabinet and put it in the maintenance system.',
+      "practice": [
+        {
+          "q": "Match each party to its job around the line.",
+          "kind": "match",
+          "pairs": [
+            [
+              "IT",
+              "Runs the network, servers and office systems"
+            ],
+            [
+              "Automation or OT",
+              "Runs PLCs, SCADA and line PCs"
+            ],
+            [
+              "Maintenance",
+              "Keeps the machines running"
+            ],
+            [
+              "The machine builder",
+              "Supplies the machine with its controls"
+            ]
+          ],
+          "why": "IT handles the office side, the OT department the control systems, maintenance the machines, and the machine builder supplies the machine itself."
+        },
+        {
+          "q": "Which statements about a RACI table are right?",
+          "kind": "all",
+          "options": [
+            "R is the party that does the work",
+            "The A has to carry out the work personally",
+            "C is asked before the task is done",
+            "I is told about it and does not decide",
+            "C is the customer of the task"
+          ],
+          "answers": [
+            "R is the party that does the work",
+            "C is asked before the task is done",
+            "I is told about it and does not decide"
+          ],
+          "why": "R does the work, A answers for it, C is consulted and I is informed. The A does not have to do the work."
+        }
+      ],
+      "situation": {
+        "scene": "At a building materials plant, line 1 has been down for six hours: the line PC will not boot. IT says it is a machine PC, the machine builder says it only supplies software, automation says a backup was never agreed.",
+        "ask": "What do you do now, and what do you arrange afterwards?",
+        "model": "Now: I bring IT, automation and the builder together at the table or the line, with one person leading the recovery, and ask the builder for an image or installation files. Afterwards I propose a RACI for all line PCs: who patches, who backs up, who restores, with one accountable person per task. And a restore test per PC, so we know how long it takes.",
+        "rubric": [
+          "Brings the parties together with one recovery lead",
+          "Proposes a RACI for line PCs with one accountable person per task",
+          "Arranges backups and a restore test"
+        ]
       },
-      said: 'What the head of automation says: “IT may patch that PC, but only once the builder has approved the update. That’s now on paper.”',
-      recall: [
+      "sayIt": "Explain to a plant manager in 60 seconds why line PCs fall between IT and OT and how you fix that.",
+      "terms": [
         {
-          q: 'What does the A in a RACI table stand for?',
-          options: ['Assistant: helps with the work', 'Anchor: the contact person for the customer', 'Adviser: is asked for advice', 'Accountable: the one answerable'],
-          answer: 'Accountable: the one answerable',
-          why: 'Each task has exactly one A. More than one means nobody in practice.',
+          "term": "IT/OT convergence",
+          "def": "The growing together of office IT and the technology on the floor: networks, systems and data."
         },
         {
-          q: 'What does a system integrator do?',
-          options: ['Connects systems from different suppliers', 'Builds the mechanical parts of the machine himself', 'Runs the office PCs and laptops of the company', 'Inspects the machine under the safety law'],
-          answer: 'Connects systems from different suppliers',
-          why: 'Often he also writes PLC or SCADA software. The machine builder supplies the machine itself.',
+          "term": "Machine builder",
+          "def": "OEM (original equipment manufacturer): the company that supplies the machine with its controls."
         },
         {
-          q: 'Production has put its own data collector with a dashboard on the line, outside IT and OT. What is the biggest risk?',
-          options: ['The dashboard shows the figures in the wrong colours and units', 'The operators do not trust the dashboard figures', 'No patches, no backup, and the knowledge sits with one person', 'The data collector sends duplicate bookings to the ERP'],
-          answer: 'No patches, no backup, and the knowledge sits with one person',
-          why: 'Shadow IT often solves a real problem, but without management it becomes a risk.',
+          "term": "System integrator",
+          "def": "A company that connects systems from different suppliers and often writes PLC or SCADA software."
         },
         {
-          q: 'Which device is a typical grey area between IT and OT?',
-          options: ['The controller’s laptop in the finance department', 'The printer of the planning office on the office network', 'The telephone exchange at reception', 'The line’s Windows PC with machine software'],
-          answer: 'The line’s Windows PC with machine software',
-          why: 'IT knows Windows, OT knows the machine, the builder knows the software. Without an agreement nobody maintains it.',
+          "term": "RACI",
+          "def": "A table that says per task who does it, who is accountable, who is consulted and who is informed."
         },
-      ],
-      situation: {
-        scene: 'At a building materials plant, line 1 has been down for six hours: the line PC will not boot. IT says it is a machine PC, the machine builder says he only supplies software, automation says a backup was never agreed.',
-        ask: 'What do you do now, and what do you arrange afterwards?',
-        model: 'Now: I bring IT, automation and the builder together at the table or the line, with one person leading the recovery, and ask the builder for an image or installation files. Afterwards I propose a RACI for all line PCs: who patches, who backs up, who restores, with one accountable person per task. And a restore test per PC, so we know how long it takes.',
-        rubric: [
-          'Brings the parties together with one recovery lead',
-          'Proposes a RACI for line PCs with one accountable person per task',
-          'Arranges backups and a restore test',
-        ],
-      },
-      sayIt: 'Explain to a plant manager in 60 seconds why line PCs fall between IT and OT and how you fix that.',
-      terms: [
-        { term: 'IT/OT convergence', def: 'The growing together of office IT and the technology on the floor: networks, systems and data.' },
-        { term: 'Machine builder', def: 'OEM (original equipment manufacturer): the company that supplies the machine with its controls.' },
-        { term: 'System integrator', def: 'A company that connects systems from different suppliers and often writes PLC or SCADA software.' },
-        { term: 'RACI', def: 'A table that says per task who does it, who is accountable, who is consulted and who is informed.' },
-        { term: 'Shadow IT', def: 'Systems a department buys or builds itself, outside IT and OT.' },
-      ],
+        {
+          "term": "Shadow IT",
+          "def": "Systems a department buys or builds itself, outside IT and OT."
+        }
+      ]
     },
     {
-      id: 'eng.ot.patching',
-      gist: 'On the floor you install patches the builder has qualified, in a patch window; if a system cannot be patched, you take a compensating control.',
-      title: 'Patching and lifecycles on the floor',
-      pre: [
+      "id": "eng.ot.patching",
+      "gist": "On the floor you install patches the builder has qualified, in a patch window; if a system cannot be patched, you take a compensating control.",
+      "title": "Patching and lifecycles on the floor",
+      "pre": [
         {
-          q: 'Microsoft ended regular support for Windows 10 on 14 October 2025. Thirty line PCs still run Windows 10. What do you want to know first?',
-          options: ['How much a new PC costs', 'Whether the builder supports his software on Windows 11', 'Whether the operators find Windows 11 nicer to work with', 'How much memory and disk space the PCs have'],
-          answer: 'Whether the builder supports his software on Windows 11',
-          why: 'The builder’s operating software must work on the new Windows and have his approval. Otherwise an upgrade can stop the machine.',
+          "q": "Microsoft ended regular support for Windows 10 on 14 October 2025. Thirty line PCs still run Windows 10. What do you want to know first?",
+          "options": [
+            "How much a new PC costs",
+            "Whether the builder supports the software on Windows 11",
+            "Whether the operators find Windows 11 nicer to work with",
+            "How much memory and disk space the PCs have"
+          ],
+          "answer": "Whether the builder supports the software on Windows 11",
+          "why": "The builder’s operating software must work on the new Windows and have the builder’s approval. Otherwise an upgrade can stop the machine."
+        }
+      ],
+      "parts": [
+        {
+          "id": "patch",
+          "title": "Qualified patches and windows",
+          "teach": [
+            "A patch is an update that fixes a bug or security hole in software. In the office IT often installs them automatically, every month.\n\nOn the floor that is not so simple. A restart stops a line, and a patch can break the machine builder’s software. Many builders therefore issue a qualified patch: an update they have tested and approved for their system first. Installing other patches can cost you the warranty or support.",
+            "So you plan a patch window: a fixed moment when patching is allowed, usually during a planned stop such as the maintenance day or the Christmas shutdown. It comes with a test beforehand, a backup and a way back.\n\nCritical holes do not always wait for the window. Then you decide together with production and the builder whether it must happen sooner."
+          ],
+          "why": [
+            "The builder’s software was tested on a given set of updates, and a restart stops production. So a patch must be tested and approved first, and installed only when stopping is allowed.",
+            "A restart and a possible failure cost production time. A planned stop with a test, a backup and a way back limits that cost, and a serious hole is weighed against the cost of waiting."
+          ],
+          "simpler": [
+            "A pharmacist checks that a new medicine mixes safely with the pills you already take. Taking a different medicine on your own can undo what the doctor planned.",
+            "A railway line is closed on a quiet night for repairs. Everything is ready beforehand: the work is tested, the old part is kept in case, and nobody is surprised at the station next morning. A broken rail can force a closure sooner."
+          ],
+          "ask": [
+            "r1"
+          ]
         },
+        {
+          "id": "control",
+          "title": "When you cannot patch",
+          "teach": [
+            "If a system cannot be patched, you take a compensating control: another protection that lowers the risk. For example putting the system in its own network zone, allowing only necessary traffic, blocking USB ports, or allowing access only through a jump host (a secured intermediate computer).\n\nSuch a control does not fix the hole, but makes it much harder to exploit."
+          ],
+          "why": [
+            "When a hole cannot be closed, the next best thing is making it hard to reach. Isolation and limited traffic lower the chance that anyone gets to the hole at all."
+          ],
+          "simpler": [
+            "A cracked window cannot be replaced yet, so you fit a shutter, a lock bar and a curtain. The crack stays, but it is much harder for anyone to get through."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "life",
+          "title": "Lifecycles and phase-out",
+          "teach": [
+            "Everything in the plant has a lifecycle status: active, phase-out or no longer available. Phase-out means the supplier stops selling and only supplies spare parts and support for a while.\n\nExample: Siemens announced the phase-out of its widely used S7-300 PLCs as of October 2023; since October 2025 they can no longer be ordered new, and spare parts are planned until 2033 (check the supplier’s current notice).",
+            "What experts debate: how long to keep an old system running. A PLC can last twenty years; a Windows version gets patches for about ten. Regular Windows 10 support ended on 14 October 2025; organisations can pay for Extended Security Updates for up to three years, to 10 October 2028; and the long-term (LTSC) editions on many machine PCs run longer.\n\nTypical mistake: only starting replacement when the last spare part is gone. Sharp question: “Which systems are in phase-out, and what is our plan and budget per system?”"
+          ],
+          "why": [
+            "A supplier makes parts for a limited time. Knowing the status of each system shows how many years remain to plan and pay for the replacement.",
+            "Plants run on different clocks: PLC hardware lasts decades and Windows versions fewer years. Replacement started too late happens under pressure, at the highest price and with the least choice."
+          ],
+          "simpler": [
+            "A printer maker stops selling a model but keeps cartridges in stock for some years. The printer keeps working, yet each year cartridges get harder to find and costlier, so now is the time to plan a new printer.",
+            "Waiting to repair the roof until the final tile falls means fixing it in the rain, in a hurry and at the highest price. Checking the tiles each year and saving for it spreads the cost."
+          ],
+          "ask": [
+            "r3",
+            "r0",
+            "c1"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Twelve line PCs",
+          "example": {
+            "kind": "worked",
+            "text": "A plant has 12 line PCs with Windows and operating software from two machine builders. There is a four-hour maintenance day every month.\n\nStep 1: ask both builders for their list of qualified patches; it usually comes a few weeks after Microsoft’s release. Step 2: test the patches first on one PC of each type. Step 3: back up all PCs. Step 4: patch the rest on the maintenance day, with a way back if it goes wrong. Step 5: the two PCs for which the builder no longer supplies patches get a compensating control: their own network zone and USB blocked."
+          },
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        }
       ],
-      teach: [
-        'A patch is an update that fixes a bug or security hole in software. In the office IT often installs them automatically, every month.\n\nOn the floor that is not so simple. A restart stops a line, and a patch can break the machine builder’s software. Many builders therefore issue a qualified patch: an update they have tested and approved for their system first. Installing other patches can cost you the warranty or support.',
-        'So you plan a patch window: a fixed moment when patching is allowed, usually during a planned stop such as the maintenance day or the Christmas shutdown. It comes with a test beforehand, a backup and a way back.\n\nCritical holes do not always wait for the window. Then you decide together with production and the builder whether it must happen sooner.',
-        'If a system cannot be patched, you take a compensating control: another protection that lowers the risk. For example putting the system in its own network zone, allowing only necessary traffic, blocking USB ports, or allowing access only through a jump host (a secured intermediate computer).\n\nSuch a control does not fix the hole, but makes it much harder to exploit.',
-        'Everything in the plant has a lifecycle status: active, phase-out or no longer available. Phase-out means the supplier stops selling and only supplies spare parts and support for a while.\n\nExample: Siemens announced the phase-out of its widely used S7-300 PLCs as of October 2023; since October 2025 they can no longer be ordered new, and spare parts are planned until 2033.',
-        'What experts debate: how long to keep an old system running. A PLC can last twenty years; a Windows version gets patches for about ten. For Windows 10 the paid Extended Security Updates run to October 2028, and the long-term (LTSC) editions on many machine PCs run longer; see IT fundamentals, lesson “Versions, releases and updates”.\n\nTypical mistake: only starting replacement when the last spare part is gone. Sharp question: “Which systems are in phase-out, and what is our plan and budget per system?”',
+      "said": "What the machine builder says: “If you install patches we haven’t qualified, we can’t guarantee support.”",
+      "recall": [
+        {
+          "q": "Spare parts for a PLC series are planned until 2033. It is now 2026. How many years do you have left to plan and carry out the replacement, counting to the end of 2033?",
+          "number": 7,
+          "tolerance": 0.5,
+          "unit": "years",
+          "hint": "Subtract the current year from the year in which spare parts stop.",
+          "why": "2033 − 2026 = 7 years. With dozens of PLCs and limited stops, that is not generous."
+        },
+        {
+          "q": "What is a qualified patch?",
+          "options": [
+            "An update anyone can download for free",
+            "An update installed automatically overnight",
+            "An update the builder has tested and approved",
+            "An update meant for the office PCs of the plant"
+          ],
+          "answer": "An update the builder has tested and approved",
+          "why": "The builder tests whether the software keeps working with the patch. Other patches can cost you support."
+        },
+        {
+          "q": "An old HMI PC can no longer be patched. Which compensating control fits best?",
+          "options": [
+            "Fully restarting the PC once every day",
+            "Installing a newer virus scanner the builder does not know",
+            "Giving the PC a new password every month",
+            "Its own network zone with only the necessary traffic"
+          ],
+          "answer": "Its own network zone with only the necessary traffic",
+          "why": "Shielding makes the hole hard to reach. An unknown virus scanner can itself disrupt the operating software."
+        },
+        {
+          "q": "What does phase-out mean for a PLC series?",
+          "options": [
+            "No more sales, but spare parts for a while",
+            "The PLCs stop working altogether from that date",
+            "The PLC gets a free update to a new version",
+            "The law no longer allows the PLC to be used"
+          ],
+          "answer": "No more sales, but spare parts for a while",
+          "why": "The PLCs keep running, but replacement gets harder and more expensive. Time to plan."
+        },
+        {
+          "q": "A serious security hole is announced in the middle of the month, well before the next patch window. What do you do?",
+          "options": [
+            "Wait for the next patch window without telling production or the builder",
+            "Patch the PCs the same night, before production has been told",
+            "Decide with production and the builder if it must happen sooner",
+            "Switch the PCs off until the day of the next patch window"
+          ],
+          "answer": "Decide with production and the builder if it must happen sooner",
+          "why": "Critical holes do not always wait for the window. The decision is taken with production, who bear the stop, and the builder, who knows what the patch does to the software."
+        }
       ],
-      example: {
-        kind: 'worked',
-        text: 'A plant has 12 line PCs with Windows and operating software from two machine builders. There is a four-hour maintenance day every month.\n\nStep 1: ask both builders for their list of qualified patches; it usually comes a few weeks after Microsoft’s release. Step 2: test the patches first on one PC of each type. Step 3: back up all PCs. Step 4: patch the rest on the maintenance day, with a way back if it goes wrong. Step 5: the two PCs for which the builder no longer supplies patches get a compensating control: their own network zone and USB blocked.',
+      "practice": [
+        {
+          "q": "Match each situation to the measure that fits.",
+          "kind": "match",
+          "pairs": [
+            [
+              "A PC the builder no longer patches",
+              "A compensating control, such as its own network zone"
+            ],
+            [
+              "A restart would stop the line",
+              "Patch in a planned patch window"
+            ],
+            [
+              "A patch could break the builder’s software",
+              "Install only qualified patches"
+            ]
+          ],
+          "why": "A PC that cannot be patched needs a compensating control, a restart belongs in a planned window, and an untested patch could break the software, which is why only qualified patches are installed."
+        },
+        {
+          "q": "Which of these are lifecycle statuses of a system?",
+          "kind": "all",
+          "options": [
+            "Active",
+            "Qualified",
+            "Phase-out",
+            "No longer available",
+            "Compensating"
+          ],
+          "answers": [
+            "Active",
+            "Phase-out",
+            "No longer available"
+          ],
+          "why": "A system is active, in phase-out or no longer available. Qualified is about patches, and compensating about controls."
+        }
+      ],
+      "situation": {
+        "scene": "After a ransomware report at a competitor, the IT manager of a metals company wants to “patch every PC in the plant this week”. The production manager refuses: “Not in our busiest month, and not without the builders.”",
+        "ask": "How do you bring the two together?",
+        "model": "I propose first mapping which PCs there are, which Windows version they run and which builder is behind them. PCs with a critical hole that can be reached from the office we shield extra this week: own zone, only necessary traffic. We ask the builders for the qualified patches and patch in the next patch window, with a test and a backup. That lowers the risk now without hitting production.",
+        "rubric": [
+          "First maps PCs, versions and builders",
+          "Proposes a compensating control for the short term",
+          "Plans patching with qualified patches in a window, with test and backup"
+        ]
       },
-      said: 'What the machine builder says: “If you install patches we haven’t qualified, we can’t guarantee support.”',
-      recall: [
+      "sayIt": "Explain to an IT manager in 60 seconds why you do not patch plant PCs like office PCs, and what you do instead.",
+      "terms": [
         {
-          q: 'Spare parts for a PLC series are planned until 2033. It is now 2026. How many years do you have left to plan and carry out the replacement, counting to the end of 2033?',
-          number: 7,
-          tolerance: 0.5,
-          unit: 'years',
-          hint: 'Subtract the current year from the year in which spare parts stop.',
-          why: '2033 − 2026 = 7 years. With dozens of PLCs and limited stops, that is not generous.',
+          "term": "Patch",
+          "def": "An update that fixes a bug or security hole in software."
         },
         {
-          q: 'What is a qualified patch?',
-          options: ['An update anyone can download for free', 'An update installed automatically overnight', 'An update the builder has tested and approved', 'An update meant for office PCs'],
-          answer: 'An update the builder has tested and approved',
-          why: 'The builder tests whether his software keeps working with the patch. Other patches can cost you support.',
+          "term": "Qualified patch",
+          "def": "An update the machine builder has tested and approved for the system."
         },
         {
-          q: 'An old HMI PC can no longer be patched. Which compensating control fits best?',
-          options: ['Fully restarting the PC once every day', 'Installing a newer virus scanner the builder does not know', 'Giving the PC a new password every month', 'Its own network zone with only the necessary traffic'],
-          answer: 'Its own network zone with only the necessary traffic',
-          why: 'Shielding makes the hole hard to reach. An unknown virus scanner can itself disrupt the operating software.',
+          "term": "Patch window",
+          "def": "A fixed moment when patching is allowed, usually during a planned stop."
         },
         {
-          q: 'What does phase-out mean for a PLC series?',
-          options: ['No more sales, but spare parts for a while', 'The PLCs stop working altogether from that date', 'The PLC gets a free update to a new version', 'The law no longer allows the PLC to be used'],
-          answer: 'No more sales, but spare parts for a while',
-          why: 'The PLCs keep running, but replacement gets harder and more expensive. Time to plan.',
+          "term": "Compensating control",
+          "def": "Another protection that lowers the risk when a system cannot be patched."
         },
-      ],
-      situation: {
-        scene: 'After a ransomware report at a competitor, the IT manager of a metals company wants to “patch every PC in the plant this week”. The production manager refuses: “Not in our busiest month, and not without the builders.”',
-        ask: 'How do you bring the two together?',
-        model: 'I propose first mapping which PCs there are, which Windows version they run and which builder is behind them. PCs with a critical hole that can be reached from the office we shield extra this week: own zone, only necessary traffic. We ask the builders for the qualified patches and patch in the next patch window, with a test and a backup. That lowers the risk now without hitting production.',
-        rubric: [
-          'First maps PCs, versions and builders',
-          'Proposes a compensating control for the short term',
-          'Plans patching with qualified patches in a window, with test and backup',
-        ],
-      },
-      sayIt: 'Explain to an IT manager in 60 seconds why you do not patch plant PCs like office PCs, and what you do instead.',
-      terms: [
-        { term: 'Patch', def: 'An update that fixes a bug or security hole in software.' },
-        { term: 'Qualified patch', def: 'An update the machine builder has tested and approved for his system.' },
-        { term: 'Patch window', def: 'A fixed moment when patching is allowed, usually during a planned stop.' },
-        { term: 'Compensating control', def: 'Another protection that lowers the risk when a system cannot be patched.' },
-        { term: 'Lifecycle status', def: 'A product’s phase at the supplier: active, phase-out or no longer available.' },
-        { term: 'Phase-out', def: 'The supplier stops selling and supplies spare parts and support for a while longer.' },
-      ],
+        {
+          "term": "Lifecycle status",
+          "def": "A product’s phase at the supplier: active, phase-out or no longer available."
+        },
+        {
+          "term": "Phase-out",
+          "def": "The supplier stops selling and supplies spare parts and support for a while longer."
+        }
+      ]
     },
     {
-      id: 'eng.ot.change',
-      gist: 'Management of change reviews and records every change; if the PLC differs from its baseline, someone changed something without recording it.',
-      title: 'Change control on the shop floor',
-      pre: [
+      "id": "eng.ot.change",
+      "gist": "Management of change reviews and records every change; if the PLC differs from its baseline, someone changed something without recording it.",
+      "title": "Change control on the shop floor",
+      "pre": [
         {
-          q: 'At night a technician changes a timer in the PLC to clear a fault, while the machine is running. What is the biggest risk?',
-          options: ['The PLC overheats from the change while running', 'The licence of the PLC software expires at once', 'The machine starts using structurally more power', 'Nobody knows, and it may affect quality'],
-          answer: 'Nobody knows, and it may affect quality',
-          why: 'An undocumented change can hit a product or a safeguard, and the next technician searches endlessly for the difference.',
+          "q": "At night a technician changes a timer in the PLC to clear a fault, while the machine is running. What is the biggest risk?",
+          "options": [
+            "The PLC overheats from the change while running",
+            "The licence of the PLC software expires at once",
+            "The machine starts using structurally more power",
+            "Nobody knows, and it may affect quality"
+          ],
+          "answer": "Nobody knows, and it may affect quality",
+          "why": "An undocumented change can hit a product or a safeguard, and the next technician searches endlessly for the difference."
+        }
+      ],
+      "parts": [
+        {
+          "id": "moc",
+          "title": "Steps, versions and baseline",
+          "teach": [
+            "Management of change (MOC) is the fixed way to request, assess, carry out and record a change to a machine, process or control system. In the process industry it is often mandatory; in manufacturing it is good practice.\n\nThe steps: a request with a reason, an assessment of the risks to safety, quality and production, approval, test, implementation, check and documentation.",
+            "For PLC programs this includes version control: every version of the program is kept, with who changed what and when. There are tools that read the program from the PLC every night and compare it with the last approved version.\n\nThat approved version is called the baseline. If the PLC differs from it, someone has changed something without recording it."
+          ],
+          "why": [
+            "Machines and processes depend on their settings, so an untracked change can hurt safety, quality or output. A fixed route of request, check, approval and record makes each change visible.",
+            "A program kept in many versions with names and dates lets you see what changed and go back. The baseline is the agreed reference, so any difference from it is a change that was not recorded."
+          ],
+          "simpler": [
+            "Moving a load-bearing wall needs a request with a reason, a check of the risks, approval from an authority, a test of the load and a record of the new drawing. Skipping steps is how a ceiling comes down.",
+            "The approved drawing of a building is pinned in the site office. Every night somebody walks round and compares the walls with it. A wall that is not on the drawing was built without anybody writing it down."
+          ],
+          "ask": [
+            "r1",
+            "c0"
+          ]
         },
+        {
+          "id": "online",
+          "title": "Online and emergency changes",
+          "teach": [
+            "Many PLCs allow an online change: editing the program while the machine runs. That is handy during a fault, but risky: a mistake takes effect at once, without a test.\n\nIf a change touches a safety function, such as a light curtain or emergency stop, that function must be validated again: tested to show it still does its job, for instance that the light curtain still stops the machine.",
+            "Sometimes it cannot wait. An emergency change may then go ahead at once, provided an authorised person agrees, and the assessment and documentation happen afterwards within a fixed term, for example one working day.\n\nWithout that rule, emergency changes become the normal route, because the form seems too much work."
+          ],
+          "why": [
+            "An online change skips the test that normally stands between a mistake and the machine. A safety function exists to prevent harm, so it must be proven again after any change that touches it.",
+            "Some faults cannot wait for a form. Letting an authorised person approve at once, with the paperwork soon after, keeps the speed without losing the record."
+          ],
+          "simpler": [
+            "A tightrope walker who adjusts the rope while crossing can fix a wobble right away. A wrong adjustment takes effect immediately too, with no net to catch the walker.",
+            "A fire extinguisher cabinet is opened by breaking the glass, because a fire cannot wait for a form. Afterwards a report is written within a set time, saying who broke it and why."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "balance",
+          "title": "How heavy the process is",
+          "teach": [
+            "What experts debate: how heavy the process should be. Too heavy and technicians bypass it; too light and nobody knows what is in the PLC.\n\nTypical mistake: a fine procedure on paper, but the last backup of the PLC is two years old. Sharp question: “How many PLCs differ from their baseline today, and who looks at that?”"
+          ],
+          "why": [
+            "A procedure that costs too much effort is bypassed, and one without checks leaves the plant blind. The aim is a weight that people keep up, with a backup recent enough to use."
+          ],
+          "simpler": [
+            "When the official footpath is too long, people cut across the grass and wear a muddy shortcut. A heavy procedure does the same, while no path at all leaves a field of tracks that nobody can follow."
+          ],
+          "ask": [
+            "r4",
+            "r0"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "A jammed labelling machine",
+          "example": {
+            "kind": "faded",
+            "text": "On a bottling line the labelling machine keeps jamming at night. The on-call technician extends a timer in the PLC online from 200 to 400 milliseconds. The line runs again.\n\nThe next morning 2% of the bottles have crooked labels. The day shift knows nothing and first looks at the labels and the glue.",
+            "ask": "What should have happened under management of change, and what do you do now?",
+            "reveal": "It should have been an emergency change: the technician calls the authorised person for approval, records the change in the log, and the next working day the effect on quality is assessed.\n\nNow: compare the PLC with the baseline and you see the timer at once. Assess with quality whether 400 milliseconds explains the crooked labels, find the real cause of the jamming, and record the final setting as the new baseline. Then discuss it without blame: the process must be workable at night."
+          },
+          "ask": [
+            "r3",
+            "c1"
+          ]
+        }
       ],
-      teach: [
-        'Management of change (MOC) is the fixed way to request, assess, carry out and record a change to a machine, process or control system. In the process industry it is often mandatory; in manufacturing it is good practice.\n\nThe steps: a request with a reason, an assessment of the risks to safety, quality and production, approval, test, implementation, check and documentation.',
-        'For PLC programs this includes version control: every version of the program is kept, with who changed what and when. There are tools that read the program from the PLC every night and compare it with the last approved version.\n\nThat approved version is called the baseline. If the PLC differs from it, someone has changed something without recording it.',
-        'Many PLCs allow an online change: editing the program while the machine runs. That is handy during a fault, but risky: a mistake takes effect at once, without a test.\n\nIf a change touches a safety function, such as a light curtain or emergency stop, that function must be validated again; see Lines and automation, lesson “Machine safety: emergency stop, guarding and the rules”.',
-        'Sometimes it cannot wait. An emergency change may then go ahead at once, provided an authorised person agrees, and the assessment and documentation happen afterwards within a fixed term, for example one working day.\n\nWithout that rule, emergency changes become the normal route, because the form seems too much work.',
-        'What experts debate: how heavy the process should be. Too heavy and technicians bypass it; too light and nobody knows what is in the PLC.\n\nTypical mistake: a fine procedure on paper, but the last backup of the PLC is two years old. Sharp question: “How many PLCs differ from their baseline today, and who looks at that?”',
+      "said": "What the head of automation says: “Online changes are allowed during a fault. But if it’s not in the log, it didn’t happen, and tomorrow everyone searches for hours.”",
+      "recall": [
+        {
+          "q": "A plant has 60 PLCs. For 18 of them the last backup is more than a year old. What percentage of the PLCs has an outdated backup?",
+          "number": 30,
+          "tolerance": 0.5,
+          "unit": "%",
+          "hint": "Divide the number of PLCs with an old backup by the total, and turn it into a percentage.",
+          "why": "18 / 60 = 0.30, so 30% of the PLCs have a backup more than a year old."
+        },
+        {
+          "q": "A team wants to see what changed in a PLC program after a failure. What is the baseline version they compare against?",
+          "options": [
+            "The last approved version in the archive",
+            "The very first version the machine builder ever supplied",
+            "The version the operator gets to see on the HMI screen",
+            "The version that uses the least memory"
+          ],
+          "answer": "The last approved version in the archive",
+          "why": "If the PLC differs from the baseline, something has changed without being recorded."
+        },
+        {
+          "q": "What must happen when a change touches a safety function, such as a light curtain?",
+          "options": [
+            "Nothing extra for the safety function, as long as the machine runs again afterwards",
+            "The operator must pay extra attention at that machine",
+            "The safety function must be validated again by testing it",
+            "The machine needs a new CE marking from the supplier"
+          ],
+          "answer": "The safety function must be validated again by testing it",
+          "why": "A safety function must demonstrably keep working, so it is tested again. A new CE marking only comes into play with a substantial modification of the machine."
+        },
+        {
+          "q": "A failure forces a quick change to a PLC program. What is the difference between such an emergency change and a normal change?",
+          "options": [
+            "An emergency change goes in the log at the next audit",
+            "Assessment and records may follow, within a fixed term",
+            "An emergency change has to be carried out by the machine builder",
+            "An emergency change is an online change to the PLC"
+          ],
+          "answer": "Assessment and records may follow, within a fixed term",
+          "why": "The change may go ahead at once with an authorised person’s approval, but is still assessed and recorded afterwards."
+        },
+        {
+          "q": "A plant has a fine change procedure on paper, but technicians keep bypassing it. What is the most likely cause?",
+          "options": [
+            "The technicians do not know what a PLC is",
+            "The auditors visit the plant too often",
+            "The PLCs are too new for the procedure",
+            "The procedure is too heavy for daily work"
+          ],
+          "answer": "The procedure is too heavy for daily work",
+          "why": "People bypass a process that costs more effort than the situation seems to need. A lighter route with an emergency rule keeps changes visible."
+        }
       ],
-      example: {
-        kind: 'faded',
-        text: 'On a bottling line the labelling machine keeps jamming at night. The on-call technician extends a timer in the PLC online from 200 to 400 milliseconds. The line runs again.\n\nThe next morning 2% of the bottles have crooked labels. The day shift knows nothing and first looks at the labels and the glue.',
-        ask: 'What should have happened under management of change, and what do you do now?',
-        reveal: 'It should have been an emergency change: the technician calls the authorised person for approval, records the change in the log, and the next working day the effect on quality is assessed.\n\nNow: compare the PLC with the baseline and you see the timer at once. Assess with quality whether 400 milliseconds explains the crooked labels, find the real cause of the jamming, and record the final setting as the new baseline. Then discuss it without blame: the process must be workable at night.',
+      "practice": [
+        {
+          "q": "Put these steps of management of change in order.",
+          "kind": "order",
+          "items": [
+            "A request with a reason",
+            "An assessment of the risks",
+            "Approval",
+            "A test",
+            "Implementation"
+          ],
+          "why": "A change starts with a request, then comes the assessment and the approval, and only after a test is it carried out."
+        },
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Version control",
+              "Every version kept, with who changed what and when"
+            ],
+            [
+              "Baseline",
+              "The last approved version of the program"
+            ],
+            [
+              "Online change",
+              "Editing the program while the machine runs"
+            ],
+            [
+              "Emergency change",
+              "Goes ahead at once, with assessment afterwards within a fixed term"
+            ]
+          ],
+          "why": "Version control keeps the history, the baseline is the reference, an online change is made on a running machine, and an emergency change is assessed after the fact."
+        }
+      ],
+      "situation": {
+        "scene": "At a dairy packaging plant the maintenance team says: “Change control is a four-page form, nobody fills that in at night.” A check shows that 9 of the 40 PLCs differ from their last stored version.",
+        "ask": "What do you propose?",
+        "model": "I would make the process lighter, not scrap it. An emergency change at night becomes a short report: what, why, who approved, with the assessment the next working day. On top of that we set up an automatic nightly comparison of all PLCs with their baseline, and someone reviews the differences in the morning meeting. We go through the 9 differing PLCs first: explain, assess and record them as the new baseline.",
+        "rubric": [
+          "Makes the process workable instead of scrapping it",
+          "Arranges an automatic comparison with the baseline",
+          "Deals with the existing differences first"
+        ]
       },
-      said: 'What the head of automation says: “Online changes are allowed during a fault. But if it’s not in the log, it didn’t happen, and tomorrow everyone searches for hours.”',
-      recall: [
+      "sayIt": "Explain to a maintenance team in 60 seconds why change control on PLCs is needed and how it stays workable at night.",
+      "terms": [
         {
-          q: 'A plant has 60 PLCs. For 18 of them the last backup is more than a year old. What percentage of the PLCs has an outdated backup?',
-          number: 30,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Divide the number of PLCs with an old backup by the total, and turn it into a percentage.',
-          why: '18 / 60 = 0.30, so 30% of the PLCs have a backup more than a year old.',
+          "term": "Management of change",
+          "def": "MOC: the fixed way to request, assess, carry out and record a change."
         },
         {
-          q: 'A team wants to see what changed in a PLC program after a failure. What is the baseline version they compare against?',
-          options: ['The last approved version in the archive', 'The very first version the machine builder ever supplied', 'The version the operator gets to see on his HMI screen', 'The version that uses the least memory'],
-          answer: 'The last approved version in the archive',
-          why: 'If the PLC differs from the baseline, something has changed without being recorded.',
+          "term": "Version control",
+          "def": "Keeping every version of a program, with who changed what and when."
         },
         {
-          q: 'What must happen when a change touches a safety function, such as a light curtain?',
-          options: ['Nothing extra for the safety function, as long as the machine runs again afterwards', 'The operator must pay extra attention at that machine', 'The safety function must be validated again', 'The machine needs a new CE marking from the supplier'],
-          answer: 'The safety function must be validated again',
-          why: 'A safety function must demonstrably keep working, so it is tested again. A new CE marking only comes into play with a substantial modification of the machine; see Lines and automation, lesson “Machine safety: emergency stop, guarding and the rules”.',
+          "term": "Baseline",
+          "def": "The last approved version against which you compare the program in the PLC."
         },
         {
-          q: 'A failure forces a quick change to a PLC program. What is the difference between such an emergency change and a normal change?',
-          options: ['An emergency change goes in the log at the next audit', 'Assessment and records may follow afterwards, within a fixed term', 'An emergency change has to be carried out by the machine builder', 'An emergency change is an online change to the PLC'],
-          answer: 'Assessment and records may follow afterwards, within a fixed term',
-          why: 'The change may go ahead at once with an authorised person’s approval, but is still assessed and recorded afterwards.',
+          "term": "Online change",
+          "def": "Editing a PLC program while the machine runs."
         },
-      ],
-      situation: {
-        scene: 'At a dairy packaging plant the maintenance team says: “Change control is a four-page form, nobody fills that in at night.” A check shows that 9 of the 40 PLCs differ from their last stored version.',
-        ask: 'What do you propose?',
-        model: 'I would make the process lighter, not scrap it. An emergency change at night becomes a short report: what, why, who approved, with the assessment the next working day. On top of that we set up an automatic nightly comparison of all PLCs with their baseline, and someone reviews the differences in the morning meeting. We go through the 9 differing PLCs first: explain, assess and record them as the new baseline.',
-        rubric: [
-          'Makes the process workable instead of scrapping it',
-          'Arranges an automatic comparison with the baseline',
-          'Deals with the existing differences first',
-        ],
-      },
-      sayIt: 'Explain to a maintenance team in 60 seconds why change control on PLCs is needed and how it stays workable at night.',
-      terms: [
-        { term: 'Management of change', def: 'MOC: the fixed way to request, assess, carry out and record a change.' },
-        { term: 'Version control', def: 'Keeping every version of a program, with who changed what and when.' },
-        { term: 'Baseline', def: 'The last approved version against which you compare the program in the PLC.' },
-        { term: 'Online change', def: 'Editing a PLC program while the machine runs.' },
-        { term: 'Emergency change', def: 'A change that may go ahead at once, with assessment and records within a fixed term afterwards.' },
-      ],
+        {
+          "term": "Emergency change",
+          "def": "A change that may go ahead at once, with assessment and records within a fixed term afterwards."
+        }
+      ]
     },
     {
-      id: 'eng.ot.governance',
-      gist: 'Whichever IT/OT model you choose, you need governance: who decides, which standards apply, and a lifecycle budget that spreads replacements.',
-      title: 'Organising IT/OT convergence',
-      pre: [
+      "id": "eng.ot.governance",
+      "gist": "Whichever IT/OT model you choose, you need governance: who decides, which standards apply, and a lifecycle budget that spreads replacements.",
+      "title": "Organising IT/OT convergence",
+      "pre": [
         {
-          q: 'A group with three plants is unsure whether OT should sit under the IT director or under engineering. What is the best starting point?',
-          options: ['OT belongs under IT, because that is the standard', 'OT belongs under engineering, because it is pure technology', 'It does not matter which model, as long as the machines run', 'Agreements on tasks and standards outweigh the reporting line'],
-          answer: 'Agreements on tasks and standards outweigh the reporting line',
-          why: 'No single model works everywhere. What is needed everywhere: who decides, which standards apply and who holds the budget.',
+          "q": "A group with three plants is unsure whether OT should sit under the IT director or under engineering. What is the best starting point?",
+          "options": [
+            "OT belongs under IT, because that is the standard",
+            "OT belongs under engineering, because it is pure technology",
+            "It does not matter which model, as long as the machines run",
+            "Agreements on tasks and standards outweigh reporting lines"
+          ],
+          "answer": "Agreements on tasks and standards outweigh reporting lines",
+          "why": "No single model works everywhere. What is needed everywhere: who decides, which standards apply and who holds the budget."
+        }
+      ],
+      "parts": [
+        {
+          "id": "models",
+          "title": "Three models and governance",
+          "teach": [
+            "There are roughly three models. One: OT sits under IT, with an OT team under the IT director. Advantage: one network and security policy. Risk: too little feel for production.\n\nTwo: OT stays with engineering or the plants and follows the IT standards. Three: a joint OT team with people from both worlds. What works better differs per company; practitioners genuinely disagree on it.",
+            "Whatever the model, governance is needed: the agreements on who decides, which standards apply and how you check they are followed. Often through an OT steering group: a standing meeting of IT, OT, production and maintenance that sets standards and makes the calls.\n\nExamples of standards: the naming convention, network zones, PLC backups, remote access for builders, and which suppliers and products are allowed."
+          ],
+          "why": [
+            "No model removes the need to decide who decides. Each has gains and costs, so the choice depends on the size, skills and risks of the plant, and experts really differ.",
+            "Without agreed rules every site makes its own choices, and what works in one site breaks in another. A standing meeting with all parties sets common rules and settles conflicts."
+          ],
+          "simpler": [
+            "Companies in a shared office building can hand the cleaning and the entrance to the larger company, keep it separate with common rules, or form a joint committee. Each way works only if the tenants agree on it.",
+            "A residents’ association meets regularly to agree rules for the shared spaces: the bins, the noise and the keys. The meeting settles disputes, and the rules are written down so everybody can check them."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
         },
+        {
+          "id": "roles",
+          "title": "Roles in IEC 62443",
+          "teach": [
+            "The IEC 62443 standard gives words for the roles. The asset owner is the company that owns and operates the installation, and stays ultimately responsible. The product supplier supplies the components, such as PLCs. The service provider builds or maintains the installation, such as an integrator.\n\nSecurity itself is a wider subject; the EU rules called NIS2 can also put legal duties on industrial companies."
+          ],
+          "why": [
+            "A shared vocabulary for roles makes contracts and duties clear. The asset owner answers for the installation, however many suppliers and service providers are involved."
+          ],
+          "simpler": [
+            "On a building site the owner of the plot answers for the whole project, the supplier delivers the bricks and beams, and the contractor builds. Each has a clear role, but the owner stays answerable."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "money",
+          "title": "Budget and measures",
+          "teach": [
+            "An often forgotten part is money. OT systems last for years, so replacement comes in peaks. A lifecycle budget spreads it: every year you reserve a share for replacing systems at the end of their life.\n\nFor example, 120 PLCs with a life of 15 years mean about 8 replacements a year. Without a plan they all come at once, usually after a failure.",
+            "What helps to see progress: a few simple measures. The percentage of systems in the asset list, the percentage of PLCs with a recent backup, how long a critical patch waits on average, and the number of firewall exceptions.\n\nTypical mistake: an organisation chart with no budget and no measures. Sharp question: “Who holds the budget for replacing the S7-300s, and when was that decided?”"
+          ],
+          "why": [
+            "OT systems are bought together and wear out together, so replacements bunch up. A yearly reserve turns an unplanned peak into a steady cost.",
+            "What you do not measure you cannot steer. A few simple figures show whether the agreements are being followed and where the gap is."
+          ],
+          "simpler": [
+            "Saving a little each month for a new washing machine beats paying a big bill the day it breaks. The same sum spread over months is easy to carry, while the sudden bill is a shock.",
+            "A pilot reads a handful of gauges: height, speed and fuel. Those simple numbers show whether the flight is on course. A cockpit covered in hundreds of dials would hide that."
+          ],
+          "ask": [
+            "r3",
+            "r4"
+          ]
+        },
+        {
+          "id": "case",
+          "title": "Three plants, one board",
+          "example": {
+            "kind": "faded",
+            "text": "A group has three plants. Plant A has its own strong automation department. Plants B and C each have one technician for everything. Centrally there is an IT department of twelve people without OT knowledge. Together they run 90 line PCs with a life of 6 years.\n\nThe board wants to “bring IT and OT together”, but does not know how.",
+            "ask": "Which model fits, and which three agreements do you arrange first?",
+            "reveal": "A joint model fits well: a small central OT team with people from plant A and IT, which sets standards and supports B and C. The plants stay responsible for their own lines.\n\nFirst agreements: an OT steering group with the plant managers; three standards, namely network zones, PLC backups and remote access; and a lifecycle budget. The 90 PCs wear out over their life, so reserve budget every year and plan the replacements in the existing stops, with the builders."
+          },
+          "ask": [
+            "r0",
+            "c1"
+          ]
+        }
       ],
-      teach: [
-        'There are roughly three models. One: OT sits under IT, with an OT team under the IT director. Advantage: one network and security policy. Risk: too little feel for production.\n\nTwo: OT stays with engineering or the plants and follows the IT standards. Three: a joint OT team with people from both worlds. What works better differs per company; practitioners genuinely disagree on it.',
-        'Whatever the model, governance is needed: the agreements on who decides, which standards apply and how you check they are followed. Often through an OT steering group: a standing meeting of IT, OT, production and maintenance that sets standards and makes the calls.\n\nExamples of standards: the naming convention, network zones, PLC backups, remote access for builders, and which suppliers and products are allowed.',
-        'The IEC 62443 standard gives words for the roles. The asset owner is the company that owns and operates the installation, and stays ultimately responsible. The product supplier supplies the components, such as PLCs. The service provider builds or maintains the installation, such as an integrator.\n\nSecurity itself, and the NIS2 rules in the Dutch Cybersecurity Act, come in the Cybersecurity module.',
-        'An often forgotten part is money. OT systems last for years, so replacement comes in peaks. A lifecycle budget spreads it: every year you reserve a share for replacing systems at the end of their life.\n\nThe arithmetic: 120 PLCs with a life of 15 years is 120 / 15 = 8 replacements a year. Without a plan they all come at once, usually after a failure.',
-        'What helps to see progress: a few simple measures. The percentage of systems in the asset list, the percentage of PLCs with a recent backup, how long a critical patch waits on average, and the number of firewall exceptions.\n\nTypical mistake: an organisation chart with no budget and no measures. Sharp question: “Who holds the budget for replacing the S7-300s, and when was that decided?”',
+      "said": "What the plant manager says: “I’m happy to follow IT standards. But then I want someone on that team who knows what a stop costs.”",
+      "recall": [
+        {
+          "q": "A site has 90 line PCs with a planned life of 6 years. How many PCs must be replaced on average per year?",
+          "number": 15,
+          "tolerance": 0.5,
+          "unit": "PCs per year",
+          "hint": "Divide the number of PCs by the life in years.",
+          "why": "90 PCs / 6 years = 15 PCs per year. That number belongs in the lifecycle budget."
+        },
+        {
+          "q": "A plant has an integrator build a system. Who is the asset owner according to IEC 62443?",
+          "options": [
+            "The maker of the PLCs and the switches in the cabinet",
+            "The integrator who designed and built the system",
+            "The company that owns and operates the installation",
+            "The government body that checks the rules"
+          ],
+          "answer": "The company that owns and operates the installation",
+          "why": "The asset owner stays ultimately responsible, even when suppliers and integrators do the work."
+        },
+        {
+          "q": "A group with several plants sets up an OT steering group. What is the main task of that group?",
+          "options": [
+            "It sets standards together and makes the calls",
+            "It handles the fault reports from the operators",
+            "It buys the new machines for the plants",
+            "It programs the PLCs of the sites itself"
+          ],
+          "answer": "It sets standards together and makes the calls",
+          "why": "It is the standing meeting where IT, OT, production and maintenance decide together on standards and conflicts."
+        },
+        {
+          "q": "A plant pays for OT replacements from separate projects. Why does OT need a lifecycle budget?",
+          "options": [
+            "Because OT systems have to be replaced after ten years",
+            "Because costs otherwise come in peaks, after failures",
+            "Because the insurer demands a fixed amount per machine",
+            "Because it pays the licences of the MES and the historian"
+          ],
+          "answer": "Because costs otherwise come in peaks, after failures",
+          "why": "OT lasts a long time; without a yearly reserve a large bill suddenly arrives, usually at the worst moment."
+        },
+        {
+          "q": "A steering group wants to know whether its agreements are followed. Which figure shows progress in IT/OT governance?",
+          "options": [
+            "The percentage of PLCs with a recent backup",
+            "The number of meetings that the group held",
+            "The number of dashboards on the wall of the control room",
+            "The number of PLCs that the plant bought last year"
+          ],
+          "answer": "The percentage of PLCs with a recent backup",
+          "why": "A good measure shows whether an agreement is kept. The share of PLCs with a recent backup shows that directly, while meetings, dashboards and purchases only show activity."
+        }
       ],
-      example: {
-        kind: 'faded',
-        text: 'A group has three plants. Plant A has its own strong automation department. Plants B and C each have one technician for everything. Centrally there is an IT department of twelve people without OT knowledge. Together they run 90 line PCs with a life of 6 years.\n\nThe board wants to “bring IT and OT together”, but does not know how.',
-        ask: 'Which model fits, which three agreements do you arrange first, and how many line PCs must be replaced on average per year?',
-        reveal: 'A joint model fits well: a small central OT team with people from plant A and IT, which sets standards and supports B and C. The plants stay responsible for their own lines.\n\nFirst agreements: an OT steering group with the plant managers; three standards, namely network zones, PLC backups and remote access; and a lifecycle budget. For the PCs: 90 / 6 = 15 replacements a year. Plan them in the existing stops, with the builders.',
+      "practice": [
+        {
+          "q": "An OT steering group sets standards for a group of plants. Which of these belong to those standards?",
+          "kind": "all",
+          "options": [
+            "The naming convention",
+            "The colour of the HMI screens in one plant",
+            "Network zones",
+            "Backups of PLCs",
+            "Remote access for builders"
+          ],
+          "answers": [
+            "The naming convention",
+            "Network zones",
+            "Backups of PLCs",
+            "Remote access for builders"
+          ],
+          "why": "The group sets the standards that cross the plants: naming, network zones, PLC backups and remote access. The colour of a screen is a local choice."
+        },
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Governance",
+              "Agreements on who decides, which standards apply and how you check them"
+            ],
+            [
+              "OT steering group",
+              "A standing meeting of IT, OT, production and maintenance"
+            ],
+            [
+              "Lifecycle budget",
+              "A yearly reserve for replacing systems at the end of their life"
+            ]
+          ],
+          "why": "Governance is the set of agreements, the steering group is where they are made, and the lifecycle budget pays for replacements."
+        }
+      ],
+      "situation": {
+        "scene": "The CFO of a food group asks: “IT wants an OT team of four people, engineering wants to do it themselves. Which should I choose?” A decision is needed by next week.",
+        "ask": "What do you advise, and what do you base it on?",
+        "model": "I would not start with the reporting line, but with the tasks and agreements. Which standards do we want, such as network zones, backups and remote access, who sets them and who checks? Then you see which team needs which knowledge. Often a small joint team with people from both worlds works, with an OT steering group and a lifecycle budget. I propose taking that decision with three measures, so you can see in a year whether it works.",
+        "rubric": [
+          "Starts with tasks and standards, not the reporting line",
+          "Names a steering group and a lifecycle budget",
+          "Proposes measures to track the result"
+        ]
       },
-      said: 'What the plant manager says: “I’m happy to follow IT standards. But then I want someone on that team who knows what a stop costs.”',
-      recall: [
+      "sayIt": "Explain to a CFO in 60 seconds how you organise IT/OT convergence and why budget is part of it.",
+      "terms": [
         {
-          q: 'A site has 90 line PCs with a planned life of 6 years. How many PCs must be replaced on average per year?',
-          number: 15,
-          tolerance: 0.5,
-          unit: 'PCs per year',
-          hint: 'Divide the number of PCs by the life in years.',
-          why: '90 PCs / 6 years = 15 PCs per year. That number belongs in the lifecycle budget.',
+          "term": "Governance",
+          "def": "The agreements on who decides, which standards apply and how you check they are followed."
         },
         {
-          q: 'A plant has an integrator build a system. Who is the asset owner according to IEC 62443?',
-          options: ['The maker of the PLCs and the switches in the cabinet', 'The integrator who designed and built the system', 'The company that owns and operates the installation', 'The government body that checks the rules'],
-          answer: 'The company that owns and operates the installation',
-          why: 'The asset owner stays ultimately responsible, even when suppliers and integrators do the work.',
+          "term": "OT steering group",
+          "def": "A standing meeting of IT, OT, production and maintenance that sets standards and makes the calls."
         },
         {
-          q: 'A group with several plants sets up an OT steering group. What is the main task of that group?',
-          options: ['It sets standards together and makes the calls', 'It handles the fault reports from the operators', 'It buys the new machines for the plants', 'It programs the PLCs of the sites itself'],
-          answer: 'It sets standards together and makes the calls',
-          why: 'It is the standing meeting where IT, OT, production and maintenance decide together on standards and conflicts.',
+          "term": "Asset owner",
+          "def": "IEC 62443: the company that owns and operates the installation and stays ultimately responsible."
         },
         {
-          q: 'A plant pays for OT replacements from separate projects. Why does OT need a lifecycle budget?',
-          options: ['Because OT systems have to be replaced after ten years', 'Because costs otherwise come in peaks, after failures', 'Because the insurer demands a fixed amount per machine', 'Because it pays the licences of the MES and the historian'],
-          answer: 'Because costs otherwise come in peaks, after failures',
-          why: 'OT lasts a long time; without a yearly reserve a large bill suddenly arrives, usually at the worst moment.',
+          "term": "Product supplier",
+          "def": "IEC 62443: supplies components such as PLCs and switches."
         },
-      ],
-      situation: {
-        scene: 'The CFO of a food group asks: “IT wants an OT team of four people, engineering wants to do it themselves. Which should I choose?” He wants a decision next week.',
-        ask: 'What do you advise, and what do you base it on?',
-        model: 'I would not start with the reporting line, but with the tasks and agreements. Which standards do we want, such as network zones, backups and remote access, who sets them and who checks? Then you see which team needs which knowledge. Often a small joint team with people from both worlds works, with an OT steering group and a lifecycle budget. I propose taking that decision with three measures, so you can see in a year whether it works.',
-        rubric: [
-          'Starts with tasks and standards, not the reporting line',
-          'Names a steering group and a lifecycle budget',
-          'Proposes measures to track the result',
-        ],
-      },
-      sayIt: 'Explain to a CFO in 60 seconds how you organise IT/OT convergence and why budget is part of it.',
-      terms: [
-        { term: 'Governance', def: 'The agreements on who decides, which standards apply and how you check they are followed.' },
-        { term: 'OT steering group', def: 'A standing meeting of IT, OT, production and maintenance that sets standards and makes the calls.' },
-        { term: 'Asset owner', def: 'IEC 62443: the company that owns and operates the installation and stays ultimately responsible.' },
-        { term: 'Product supplier', def: 'IEC 62443: supplies components such as PLCs and switches.' },
-        { term: 'Service provider', def: 'IEC 62443: builds or maintains the installation, such as an integrator.' },
-        { term: 'Lifecycle budget', def: 'A yearly reserve to replace systems at the end of their life.' },
-      ],
-    },
-  ],
+        {
+          "term": "Service provider",
+          "def": "IEC 62443: builds or maintains the installation, such as an integrator."
+        },
+        {
+          "term": "Lifecycle budget",
+          "def": "A yearly reserve to replace systems at the end of their life."
+        }
+      ]
+    }
+  ]
 };
