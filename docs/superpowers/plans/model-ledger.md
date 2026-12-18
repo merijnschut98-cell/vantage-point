@@ -690,3 +690,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-18 | Review bank lint C | sonnet | - | - | - | about 30 options fixed (wrong options turned true after absolute words were removed) |
 | 2026-12-18 | Bank key-length pass (6 banks) | sonnet | 26 | 11 min | 161k | 94 unique-longest keys to 0; review running |
 | 2026-12-18 | Review bank key-length pass | sonnet | - | - | - | 4 options made defensible fixed, reverse tells trimmed, merged v739 |
+| 2026-12-18 | Film render batch (12 films, nl+en) | sonnet | 37 | 136 min | 132k | 24 guards pass; commit 41f127f on film-render held until Merijn uploads to R2 |

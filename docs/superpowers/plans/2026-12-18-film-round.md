@@ -22,3 +22,7 @@ Not a film any more: pm.itproject.cutover (item 4 is a lesson text change only; 
 `tests/fixtures/render-pending.json` is for films that have no video at all (a listed film with a video fails), so these twelve are listed here instead. The render batch re-renders them and then re-shoots the posters (`node films/_kit/render.mjs <id> --poster`).
 
 Item 6: `film: true` of eng.maintenance.condition moved from part `pf` to part `vibration` (the first part asks r0; the film's spoken example is now 10 weeks, not the recall's 8).
+
+## Step 2 done (18 Dec): rendered
+
+All 24 videos rendered, listen guards pass (WER 1.2 to 9.3 percent, longest in-sentence pause 0.40 s). Branch `film-render`, commit 41f127f: manifest entries (duration, bytes, scene starts), VTTs, two posters. **Held, not merged**: the manifest's new scene starts belong to the new videos, so it merges right after Merijn's R2 upload (step 3). The files went to Merijn as `film-round-18dec.zip` with `upload.sh` (run it from the unzipped folder after `npx wrangler login`).
