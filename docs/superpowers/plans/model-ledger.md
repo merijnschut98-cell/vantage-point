@@ -654,3 +654,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-16 | Lesson reel Task 4, reel in lesson screen | sonnet | 68 | 18 min | 269k | done, 8 tests, e2e ok; review pending |
 | 2026-12-16 | Lesson reel review and fixes | opus | 40 | 9 min | 172k | 1 must (answered row) + 3 should fixed, 3 nits left |
 | 2026-12-18 | The World subject design | opus | — | — | — | design written, 9 MC decisions for Merijn |
+| 2026-12-18 | Review eng.ot micro lessons | sonnet | — | — | — | ESU date restored, NL parity, ~30 asks moved to the right part; merged |
