@@ -505,7 +505,7 @@ export default {
       level: 4,
       source: { lesson: 'pm.intake.sensitivity', quote: 'Vaak blijkt één aanname bepalend, bijvoorbeeld of de extra capaciteit verkocht kan worden.' },
       q: 'Je toetst de businesscase voor een tweede verpakkingslijn. Als de extra capaciteit verkocht wordt, is de terugverdientijd 2,5 jaar; als de helft verkocht wordt, 5 jaar. Een 10% hogere folieprijs verschuift het met twee maanden, en een start een maand later met één maand. Waar richt jouw diagnose zich op?',
-      options: ['Op de folieprijs, want dat is de kostenpost die het team het makkelijkst kan beïnvloeden', 'Op de startdatum, want elke maand later start kost een maand aan baten', 'Op elke aanname even diep, zodat niemand kan zeggen dat een factor is overgeslagen', 'Op de vraag of de extra capaciteit verkocht kan worden, want die aanname bepaalt de terugverdientijd'],
+      options: ['Op de folieprijs, want dat is de kostenpost die het team het makkelijkst kan beïnvloeden', 'Op de startdatum, want een maand later starten kost een maand aan baten', 'Op de aannames even diep, zodat niemand kan zeggen dat een factor is overgeslagen', 'Op de vraag of de extra capaciteit verkocht kan worden, want die aanname bepaalt de terugverdientijd'],
       answer: 'Op de vraag of de extra capaciteit verkocht kan worden, want die aanname bepaalt de terugverdientijd',
       why: 'Een gevoeligheidsanalyse laat zien welke aanname de uitkomst het meest bepaalt, en hier is dat de verkoop van de extra capaciteit: die verdubbelt de terugverdientijd, terwijl de folieprijs en een late start hem met maanden verschuiven. Daar hoort de diagnose te zitten. Elke aanname hetzelfde behandelen verdeelt de moeite over factoren die nauwelijks tellen.',
     },

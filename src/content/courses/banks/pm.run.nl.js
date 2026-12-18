@@ -94,7 +94,7 @@ export default {
       level: 4,
       source: { lesson: 'pm.run.exception', quote: 'Smalle grenzen geven controle maar veel escalaties; brede grenzen geven ruimte maar meer verrassingen.' },
       q: 'Een project heeft een vaste lanceerdatum, en een late oplevering kost de klant veel. Het budget heeft wat ruimte. Hoe stel je voor de tolerantiegrenzen met de stuurgroep in te stellen?',
-      options: ['Ruim op tijd en smal op kosten, zodat de stuurgroep het geld in de gaten houdt', 'Ruim op beide, zodat de projectmanager kan sturen zonder iemand te bellen', 'Smal op tijd, zodat een vertraging vroeg wordt gemeld, en ruimer op kosten, waar de ruimte zit', 'Smal op beide, zodat elke kleine afwijking de stuurgroep bereikt'],
+      options: ['Ruim op tijd en smal op kosten, zodat de stuurgroep het geld in de gaten houdt', 'Ruim op beide, zodat de projectmanager kan sturen zonder iemand te bellen', 'Smal op tijd, zodat een vertraging vroeg wordt gemeld, en ruimer op kosten, waar de ruimte zit', 'Smal op beide, zodat een kleine afwijking de stuurgroep al bereikt'],
       answer: 'Smal op tijd, zodat een vertraging vroeg wordt gemeld, en ruimer op kosten, waar de ruimte zit',
       why: 'Tolerantiegrenzen horen strak waar een afwijking het meest pijn doet en ruim waar ruimte is. Smalle grenzen geven controle maar veel escalaties, brede grenzen geven ruimte maar meer verrassingen. Een late lancering kost de klant het meest, dus de tijdgrens is smal en de kostengrens ruimer. Overal smal overspoelt de stuurgroep, overal ruim laat verrassingen toe.',
     },

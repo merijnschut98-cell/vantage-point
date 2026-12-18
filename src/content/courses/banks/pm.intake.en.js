@@ -505,7 +505,7 @@ export default {
       level: 4,
       source: { lesson: 'pm.intake.sensitivity', quote: 'Often one assumption turns out decisive, for example whether the extra capacity can be sold.' },
       q: 'You test the case for a second packing line. If the extra capacity sells, the payback is 2.5 years; if half of it sells, 5 years. A 10% higher film price moves it by two months, and a start one month late by one month. Where does your diagnosis focus?',
-      options: ['On the film price, because it is the cost the team can influence most easily', 'On the start date, because a late start costs a month of benefit each time', 'On every assumption to the same depth, so that nobody can say a factor was left out', 'On whether the extra capacity can be sold, because that assumption decides the payback'],
+      options: ['On the film price, because it is the cost the team can influence most easily', 'On the start date, because starting a month late costs a month of benefit', 'On the assumptions to the same depth, so that nobody can say a factor was left out', 'On whether the extra capacity can be sold, because that assumption decides the payback'],
       answer: 'On whether the extra capacity can be sold, because that assumption decides the payback',
       why: 'A sensitivity analysis shows which assumption moves the outcome most, and here it is the sale of the extra capacity: it doubles the payback, while the film price and a late start change it by months. The diagnosis belongs there. Treating every assumption alike spreads the effort over factors that hardly matter.',
     },
