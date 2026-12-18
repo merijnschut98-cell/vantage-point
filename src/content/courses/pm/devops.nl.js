@@ -125,7 +125,7 @@ export default {
           q: 'Wat is een artefact in een pipeline?',
           options: [
             'Het vaste pakket gebouwde software dat niet meer verandert',
-            'Het verslag met de uitkomsten van de tests bij die versie',
+            'Het verslag met de uitkomsten en bevindingen van de tests bij die versie',
             'De lijst met wijzigingen sinds de vorige versie',
             'Een tijdelijke kopie van de code om op te bouwen',
           ],
@@ -136,7 +136,7 @@ export default {
           q: 'Welk probleem wilde DevOps oplossen?',
           options: [
             'Te weinig servers voor de nieuwe software',
-            'Te dure licenties voor de software van de ontwikkelaars',
+            'Te dure licenties voor de software en de testomgevingen van de ontwikkelaars',
             'Te veel vergaderingen tussen IT en de business over de software',
             'De muur tussen bouwers die willen veranderen en beheerders die rust willen',
           ],
@@ -340,7 +340,7 @@ export default {
           q: 'Wat zegt de testpiramide?',
           options: [
             'Veel snelle unittests, minder integratietests, weinig end-to-end',
-            'Vooral end-to-end-tests, omdat die het meest echt zijn',
+            'Vooral end-to-end-tests, omdat die het meest op de praktijk lijken',
             'Van de drie soorten ongeveer evenveel, voor de balans',
             'Eerst met de hand testen, daarna pas automatiseren',
           ],
@@ -1521,7 +1521,7 @@ export default {
           options: [
             'Ze gaan vooral over teams in de Verenigde Staten en Azië',
             'Ze komen uit een enquête: vooral softwareteams schatten zelf in',
-            'Ze zijn gebaseerd op minder dan honderd teams in totaal',
+            'Ze zijn gebaseerd op minder dan honderd teams uit een handvol bedrijven',
             'Ze meten snelheid en zeggen niets over stabiliteit',
           ],
           answer: 'Ze komen uit een enquête: vooral softwareteams schatten zelf in',
@@ -2547,7 +2547,7 @@ export default {
           options: [
             'Oude versies worden na een update automatisch verwijderd',
             'De oude versie verwacht de oude database, nieuwe gegevens passen niet',
-            'Terugzetten vraagt schriftelijke toestemming van de leverancier',
+            'Terugzetten vraagt schriftelijke toestemming van de leverancier van het systeem',
             'De oude versie heeft geen licentie meer na de update',
           ],
           answer: 'De oude versie verwacht de oude database, nieuwe gegevens passen niet',
@@ -2684,7 +2684,7 @@ export default {
             'Wie besluit, op welk signaal, hoe lang het duurt en wie het doet',
             'De kosten van de update en wie die betaalt',
             'De lijst met nieuwe functies en wie ze test',
-            'De lijst met gebruikers van de database en hun rechten',
+            'De lijst met gebruikers van de database en welke rechten ze hebben',
           ],
           answer: 'Wie besluit, op welk signaal, hoe lang het duurt en wie het doet',
           why: 'Tijdens een storing is geen tijd om dat te bedenken. Vooraf vastleggen en oefenen scheelt kostbare minuten.',
