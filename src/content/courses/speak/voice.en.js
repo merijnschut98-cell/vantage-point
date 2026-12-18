@@ -130,12 +130,12 @@ export default {
           kind: 'best',
           options: [
             'Listening back and seeing what changes for you',
-            'Slowing down to talk as slowly as your colleague does',
+            'Slowing down to talk as slowly as the colleague with the lower number',
             'Leaving the recording as it is and doing nothing more',
             'Stopping recording until your pace has come down a lot',
           ],
           answer: 'Listening back and seeing what changes for you',
-          close: 'Slowing down to talk as slowly as your colleague does',
+          close: 'Slowing down to talk as slowly as the colleague with the lower number',
           why: 'Phones, rooms and voices differ: someone else’s number is not a target. You compare with your own earlier take.',
         },
       ],
@@ -916,7 +916,7 @@ export default {
       recall: [
         {
           q: 'You say: “I am sending the report tomorrow.” You want the listener to hear that it is not today. Which word do you stress?',
-          options: ['Tomorrow', 'I', 'Sending', 'The report'],
+          options: ['Tomorrow', 'I', 'Sending', 'Report'],
           answer: 'Tomorrow',
           why: 'The stress belongs on the word that answers what the listener wants to know. Here that is the moment.',
         },
@@ -1007,7 +1007,7 @@ export default {
       pre: [
         {
           q: 'You say “The delivery is Friday” and your voice goes up at the end. What does the listener often hear?',
-          options: ['A question, or doubt', 'A decision', 'A finished statement', 'A request you can count on'],
+          options: ['A question, or doubt', 'A decision', 'A finished statement', 'A firm request'],
           answer: 'A question, or doubt',
           why: 'A rising tone at the end is quickly read as a question. Even when you are making a statement.',
         },
@@ -1151,8 +1151,8 @@ export default {
           options: [
             'Like a question or doubt',
             'Like a finished decision',
-            'Like an order to the listener',
-            'Like a joke told with a lifted voice',
+            'Like an order',
+            'Like a joke',
           ],
           answer: 'Like a question or doubt',
           why: 'A rise tells the listener that more is coming or that you want an answer.',
@@ -1303,12 +1303,12 @@ export default {
           kind: 'best',
           options: [
             'More movement in your voice and a touch faster',
-            'Louder and with more volume than the first time',
+            'Much louder than the first time',
             'Even slower and lower than in the first version',
             'Stay on the same tone, but add a big smile',
           ],
           answer: 'More movement in your voice and a touch faster',
-          close: 'Louder and with more volume than the first time',
+          close: 'Much louder than the first time',
           why: 'Energy lives in movement and pace, not in loudness. Slower and lower is the version for weight.',
         },
         {
