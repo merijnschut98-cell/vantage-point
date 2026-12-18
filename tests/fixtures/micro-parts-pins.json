@@ -4865,6 +4865,34 @@
       "progress",
       "others",
       "prepare"
+    ],
+    "eng.cyber.ircycle": [
+      "cycle",
+      "detect",
+      "contain",
+      "learn",
+      "floor"
+    ],
+    "eng.cyber.prepare": [
+      "hydro",
+      "plan",
+      "playbook",
+      "fallback",
+      "tabletop"
+    ],
+    "eng.cyber.contain": [
+      "notpetya",
+      "tools",
+      "contain",
+      "eradicate",
+      "floor"
+    ],
+    "eng.cyber.recover": [
+      "order",
+      "clean",
+      "review",
+      "cost",
+      "ransom"
     ]
   }
 }

@@ -2714,6 +2714,93 @@ export default {
           "why": "Loskoppelen stopt verspreiding. Aan laten bewaart sporen in het geheugen. Meteen melden zet de rest in gang."
         }
       ],
+      "parts": [
+        {
+          "id": "cycle",
+          "title": "De cyclus",
+          "teach": [
+            "Incidentrespons (incident response) is de vaste manier om een beveiligingsincident aan te pakken. De bekendste indeling is de klassieke cyclus van NIST (de Amerikaanse standaardenorganisatie), uit de handleiding SP 800-61 van 2012: voorbereiding (preparation); detectie en analyse (detection); indamming, uitroeiing en herstel (recovery); en evaluatie na afloop. Wat je leert, gaat terug naar de voorbereiding.\n\nDe huidige versie (Rev. 3, 2025) vervangt die cyclus door de zes functies van het NIST Cybersecurity Framework 2.0. De meeste plannen en mensen praten nog in de klassieke fases, dus deze les gebruikt die."
+          ],
+          "why": [
+            "Een vaste volgorde voorkomt dat mensen onder stress gaan improviseren, en omdat de laatste fase de eerste voedt, laat elk incident je beter voorbereid achter voor het volgende."
+          ],
+          "simpler": [
+            "Denk aan een brandweer die na elke echte brand ook terugkijkt. Eerst bereidt ze zich voor, dan ziet ze de rook, houdt de brand tegen, blust en bouwt weer op, en vraagt zich ten slotte af wat beter kan. De cyclus loopt in een kring."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "detect",
+          "title": "Voorbereiden en opmerken",
+          "teach": [
+            "Voorbereiding is alles wat je vooraf regelt: een plan, rollen, een contactlijst op papier, offline back-ups en oefenen (meer in de volgende les).\n\nDetectie is merken dat er iets mis is en uitzoeken wat: een melding van de virusscanner, een vreemd gedrag van een HMI, een telefoontje van een klant die rare mails van je krijgt. Hoe eerder je het merkt, hoe kleiner de schade."
+          ],
+          "why": [
+            "Malware blijft zich verspreiden zolang niemand het merkt, dus elk uur vóór ontdekking vergroot de schade. Voorbereiding maakt snel opmerken en handelen mogelijk."
+          ],
+          "simpler": [
+            "Denk aan een lek in een plafond. Een vochtplek die je vroeg ziet kost een emmer en wat verf. Hetzelfde lek na een week haalt het plafond naar beneden. Vroeg opmerken houdt een aanval een vochtplek, en voorbereiding is weten waar de emmer staat."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "contain",
+          "title": "Indammen, uitroeien, herstellen",
+          "teach": [
+            "Indamming (containment) is de verspreiding stoppen: een pc of netwerkdeel isoleren, een account blokkeren, of de verbinding tussen kantoor en fabriek dichtzetten. Daarna uitroeien (eradication): de oorzaak weghalen, zoals malware en het lek waarlangs hij binnenkwam.\n\nDan herstel (recovery): systemen schoon terugzetten, weer aansluiten en extra in de gaten houden."
+          ],
+          "why": [
+            "Verbindingen verbreken stopt de verspreiding voordat je alles weet. Oorzaak weghalen en herbouwen komen daarna, als de aanval niet meer naar andere machines kan."
+          ],
+          "simpler": [
+            "Denk aan een brandwerende deur. Eerst sluit je de deur zodat het vuur andere kamers niet bereikt. Pas daarna blus je het vuur en herstel je de kamer. Indammen is de deur sluiten, en uitroeien en herstellen komen daarna."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "learn",
+          "title": "Evalueren",
+          "teach": [
+            "De laatste fase is de evaluatie (lessons learned): binnen een paar weken met alle betrokkenen terugkijken. Wat ging goed, wat niet, wat was de oorzaak, en welke acties volgen eruit, met eigenaar en datum.\n\nVoor een Lean-consultant voelt dat bekend: het is een A3 of een 5 keer waarom (5 whys), toegepast op een cyberincident."
+          ],
+          "why": [
+            "De zwakke plek waardoor de aanval binnenkwam is er de volgende keer nog, tenzij iemand haar wegneemt. Een evaluatie met eigenaren en data maakt van wat je leerde een vaste actie."
+          ],
+          "simpler": [
+            "Denk aan een voetbalteam dat na een verloren wedstrijd de video bekijkt. Ze zien wat er misging, wie het oplost en voor wanneer, en trainen het dan. Een evaluatie is die videosessie na een cyberincident."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "floor",
+          "title": "Wat te doen op de vloer",
+          "teach": [
+            "Op de vloer: een operator die iets vreemds ziet, start niet opnieuw op, noteert de tijd en belt. Typische fouten: iedereen herstart zijn pc, waarmee sporen verdwijnen; of IT zet het OT-netwerk plat zonder overleg met productie, terwijl een installatie gecontroleerd moet stoppen.\n\nScherpe vraag: “Wie mag bij een cyberincident de verbinding tussen kantoor en fabriek dichtzetten, en weet productie dan wat te doen?”"
+          ],
+          "why": [
+            "Herstarten of uitzetten wist sporen in het geheugen, en een haastig uitgezette installatie kan onveilig stoppen. De eerste zet op de vloer is dus laten staan, de tijd noteren en bellen."
+          ],
+          "simpler": [
+            "Denk aan de plek van een misdrijf. De eerste die er is ruimt niet op: hij laat alles zoals het is, noteert de tijd en belt de politie. Een operator die iets geks ziet doet hetzelfde: niet herstarten, de tijd noteren, hulp bellen."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Maandag 06:40 ziet de planner van een bakkerij een losgeldbericht op zijn pc.\n\nStap 1, detectie: hij trekt de netwerkkabel eruit, laat de pc aan, noteert de tijd en belt de storingslijn van IT. Stap 2, analyse: IT ziet dat ook de bestandsserver versleuteld raakt. Stap 3, indamming: IT sluit de verbinding tussen kantoor en de bakstraten af; productie draait door op de laatste recepten. Stap 4, uitroeiing en herstel: de oorzaak wordt gezocht en weggehaald, daarna gaat de server schoon terug. Stap 5, evaluatie: twee weken later met alle betrokkenen terugkijken."
+          },
+          "ask": [
+            "r3",
+            "r5"
+          ]
+        }
+      ],
       "said": "Wat de IT-manager zegt: “Niet herstarten, kabel eruit, mij bellen. Die drie dingen hangen nu bij elke pc.”",
       "recall": [
         {
@@ -2739,12 +2826,15 @@ export default {
           "why": "Indamming stopt de verspreiding. De contactlijst hoort bij voorbereiding, de evaluatie bij het einde."
         },
         {
-          "q": "Zolang ransomware niet ontdekt wordt, raakt hij gemiddeld 15 extra pc’s per uur. Herstel kost 3 uur werk per pc. Hoeveel uur herstelwerk bespaar je als je het na 2 uur ontdekt in plaats van na 10 uur?",
-          "number": 360,
-          "tolerance": 1,
-          "unit": "uur",
-          "hint": "Begin met het verschil in uren tussen de twee momenten van ontdekking. Hoeveel pc’s scheelt dat?",
-          "why": "10 − 2 = 8 uur eerder; 8 × 15 = 120 pc’s minder; 120 × 3 = 360 uur herstelwerk bespaard."
+          "q": "Ransomware verspreidt zich over de pc’s van een fabriek. Waarom scheelt ontdekking na twee uur in plaats van na tien uur veel herstelwerk?",
+          "options": [
+            "Dan zijn er minder pc’s besmet, dus hoeven er minder opnieuw opgebouwd te worden",
+            "Het losgeld is lager als de ransomware vroeg wordt ontdekt",
+            "Een pc kost minder tijd om te herbouwen als hij vroeg is gevonden",
+            "De verzekeraar herbouwt dan de besmette pc’s voor de fabriek"
+          ],
+          "answer": "Dan zijn er minder pc’s besmet, dus hoeven er minder opnieuw opgebouwd te worden",
+          "why": "Elk uur verspreidt de malware zich over meer pc’s, en elke pc vraagt herstelwerk. Vroeg ontdekken houdt het aantal besmette machines klein."
         },
         {
           "q": "Waarom zet je een besmette pc niet gewoon uit?",
@@ -2756,6 +2846,41 @@ export default {
           ],
           "answer": "Omdat sporen in het geheugen dan verdwijnen",
           "why": "Het geheugen bevat sporen van de aanval die onderzoekers nodig hebben. Loskoppelen van het netwerk stopt de verspreiding zonder die sporen te wissen."
+        },
+        {
+          "q": "Koppel elke fase aan wat ze betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Voorbereiding",
+              "Een plan, rollen, een contactlijst op papier, offline back-ups"
+            ],
+            [
+              "Detectie",
+              "Merken dat er iets mis is en uitzoeken wat"
+            ],
+            [
+              "Indamming",
+              "De verspreiding stoppen, bijvoorbeeld een verbinding sluiten"
+            ],
+            [
+              "Uitroeiing",
+              "De malware en het lek waardoor hij binnenkwam wegnemen"
+            ]
+          ],
+          "why": "Elke fase heeft een eigen taak in de cyclus; herstel en evaluatie volgen na uitroeiing."
+        },
+        {
+          "q": "Zet het voorbeeld van de bakkerij op volgorde.",
+          "kind": "order",
+          "items": [
+            "De planner trekt de netwerkkabel eruit, laat de pc aan en belt IT",
+            "IT ziet dat ook de bestandsserver versleuteld raakt",
+            "IT sluit de verbinding tussen kantoor en bakstraten",
+            "De oorzaak wordt weggehaald en de server gaat schoon terug",
+            "Twee weken later kijkt iedereen terug"
+          ],
+          "why": "Eerst detectie, dan analyse, indamming, uitroeiing en herstel, en als laatste de evaluatie."
         }
       ],
       "situation": {
@@ -2794,18 +2919,7 @@ export default {
           "term": "Evaluatie",
           "def": "Na afloop terugkijken: oorzaak, wat werkte, wat niet, en verbeteracties."
         }
-      ],
-      "teach": [
-        "Incidentrespons (incident response) is de vaste manier om een beveiligingsincident aan te pakken. De bekendste indeling is de klassieke cyclus van NIST (de Amerikaanse standaardenorganisatie), uit de handleiding SP 800-61 van 2012: voorbereiding (preparation); detectie en analyse (detection); indamming, uitroeiing en herstel (recovery); en evaluatie na afloop. Wat je leert, gaat terug naar de voorbereiding.\n\nDe huidige versie (Rev. 3, 2025) vervangt die cyclus door de zes functies van het NIST Cybersecurity Framework 2.0. De meeste plannen en mensen praten nog in de klassieke fases, dus deze les gebruikt die.",
-        "Voorbereiding is alles wat je vooraf regelt: een plan, rollen, een contactlijst op papier, offline back-ups en oefenen (meer in de volgende les).\n\nDetectie is merken dat er iets mis is en uitzoeken wat: een melding van de virusscanner, een vreemd gedrag van een HMI, een telefoontje van een klant die rare mails van je krijgt. Hoe eerder je het merkt, hoe kleiner de schade.",
-        "Indamming (containment) is de verspreiding stoppen: een pc of netwerkdeel isoleren, een account blokkeren, of de verbinding tussen kantoor en fabriek dichtzetten. Daarna uitroeien (eradication): de oorzaak weghalen, zoals malware en het lek waarlangs hij binnenkwam.\n\nDan herstel (recovery): systemen schoon terugzetten, weer aansluiten en extra in de gaten houden.",
-        "De laatste fase is de evaluatie (lessons learned): binnen een paar weken met alle betrokkenen terugkijken. Wat ging goed, wat niet, wat was de oorzaak, en welke acties volgen eruit, met eigenaar en datum.\n\nVoor een Lean-consultant voelt dat bekend: het is een A3 of een 5 keer waarom (5 whys), toegepast op een cyberincident.",
-        "Op de vloer: een operator die iets vreemds ziet, start niet opnieuw op, noteert de tijd en belt. Typische fouten: iedereen herstart zijn pc, waarmee sporen verdwijnen; of IT zet het OT-netwerk plat zonder overleg met productie, terwijl een installatie gecontroleerd moet stoppen.\n\nScherpe vraag: “Wie mag bij een cyberincident de verbinding tussen kantoor en fabriek dichtzetten, en weet productie dan wat te doen?”"
-      ],
-      "example": {
-        "kind": "worked",
-        "text": "Maandag 06:40 ziet de planner van een bakkerij een losgeldbericht op zijn pc.\n\nStap 1, detectie: hij trekt de netwerkkabel eruit, laat de pc aan, noteert de tijd en belt de storingslijn van IT. Stap 2, analyse: IT ziet dat ook de bestandsserver versleuteld raakt. Stap 3, indamming: IT sluit de verbinding tussen kantoor en de bakstraten af; productie draait door op de laatste recepten. Stap 4, uitroeiing en herstel: de oorzaak wordt gezocht en weggehaald, daarna gaat de server schoon terug. Stap 5, evaluatie: twee weken later met alle betrokkenen terugkijken."
-      }
+      ]
     },
     {
       "id": "eng.cyber.prepare",
@@ -2824,6 +2938,93 @@ export default {
           "why": "Hydro isoleerde zijn fabrieken, schakelde waar mogelijk over op handmatig werken, herstelde uit back-ups en hield pers en beleggers dagelijks op de hoogte."
         }
       ],
+      "parts": [
+        {
+          "id": "hydro",
+          "title": "Norsk Hydro",
+          "teach": [
+            "Het voorbeeld van Norsk Hydro: op 19 maart 2019 versleutelde de ransomware LockerGoga volgens latere analyses zo’n 22.000 computers op 170 locaties. Hydro koppelde fabrieken los en schakelde waar mogelijk over op handmatig werk; sommige lijnen stonden stil.\n\nHet bedrijf betaalde geen losgeld, herstelde uit back-ups en communiceerde open, met dagelijkse persmomenten. De schade schatte Hydro later op ongeveer 800 miljoen Noorse kronen, grofweg €80 miljoen; eerdere schattingen lagen lager."
+          ],
+          "why": [
+            "Hydro kon doorwerken omdat het onversleutelde back-ups had, mensen die de handmatige manier nog kenden en besloot niet te betalen. Open nieuws hield het vertrouwen vast terwijl systemen uit waren."
+          ],
+          "simpler": [
+            "Denk aan een winkel waarvan het kassasysteem uitvalt tijdens een uitverkoop. Een team dat nog weet hoe je kassabonnen met de hand schrijft blijft verkopen, en de winkel vertelt klanten wat er speelt. Hydro deed hetzelfde op grote schaal: handwerk, eerlijk nieuws en herstel uit back-ups."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "plan",
+          "title": "Het plan en het crisisteam",
+          "teach": [
+            "Een incidentresponsplan legt vooraf vast wie wat beslist. Wie leidt (de incidentmanager), wanneer gaat het crisisteam van start, en wie zit erin: directie, IT, OT, productie, communicatie, juridisch. Plus een contactlijst met externe partijen: verzekeraar, forensisch bureau, NCSC, belangrijke klanten.\n\nBewaar die op papier en regel out-of-band communicatie: een kanaal dat niet afhangt van je eigen netwerk, zoals een aparte telefoonboom. Mail en Teams kunnen plat liggen of meegelezen worden."
+          ],
+          "why": [
+            "In een crisis kunnen de gewone kanalen uit zijn of door de aanvaller worden meegelezen, en niemand heeft tijd om te bepalen wie leidt. Een plan op papier met een apart kanaal regelt dat vooraf."
+          ],
+          "simpler": [
+            "Denk aan een ontruimingsplan aan de muur. Bij brand wil niemand bespreken wie de leiding heeft of hoe je de familie bereikt. Het plan zegt het vooraf, ook als stroom en telefoon uitvallen. Een incidentplan doet hetzelfde bij een cyberaanval."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "playbook",
+          "title": "Draaiboeken",
+          "teach": [
+            "Een playbook is een stappenplan per scenario: ransomware, overgenomen account, malware in OT, gestolen laptop. Wie doet wat, in welke volgorde, met welke beslismomenten.\n\nVoor een Lean-consultant: het is standaardwerk (standard work) voor een crisis. Net als bij omstellen geldt: wat je vooraf uitwerkt, hoef je onder druk niet te bedenken."
+          ],
+          "why": [
+            "Mensen onder stress vergeten stappen en twisten over de volgorde. Een draaiboek per scenario zet stappen en beslismomenten vooraf op papier, zoals standaardwerk dat op de lijn doet."
+          ],
+          "simpler": [
+            "Denk aan een receptenkaart per gerecht. In een drukke keuken verzint de kok de stappen niet, hij volgt de kaart. Een draaiboek is de kaart voor één soort aanval: ransomware, een gestolen laptop, malware in een machine."
+          ],
+          "ask": [
+            "r5"
+          ]
+        },
+        {
+          "id": "fallback",
+          "title": "Handmatig doordraaien",
+          "teach": [
+            "Een noodprocedure (manual fallback procedure) beschrijft hoe productie doorgaat zonder MES of ERP: papieren werkorders, uitgeprinte stuklijsten en recepten, handgeschreven etiketten, tellen op papier. Hydro kon dat deels omdat ervaren mensen de oude handmatige werkwijze nog kenden.\n\nVraag ook: welke klanten krijgen voorrang als je maar de helft kunt maken? Die keuze wil je niet midden in de nacht voor het eerst maken."
+          ],
+          "why": [
+            "Als MES en ERP uit zijn, kan productie doorlopen als mensen de handmatige manier kennen en formulieren klaar hebben. Zonder oefening gaat die kennis verloren en vindt de eerste poging plaats in de crisis."
+          ],
+          "simpler": [
+            "Denk aan koken zonder elektriciteit. Heb je geoefend op een campingkooktoestel, dan kun je toch een maaltijd serveren, al gaat het langzamer. Heb je het nooit geprobeerd, dan sta je in het donker met rauw eten. Een handmatige noodprocedure is het campingkooktoestel van de fabriek."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Een lijn maakt normaal 400 stuks per uur. In de noodprocedure, met papieren orders en handmatige controle, haalt hij 55% daarvan. Het herstel van MES en ERP duurt naar verwachting twee weken van vijf dagen met 16 productie-uren per dag. De marge is €4 per stuk.\n\nStap 1: handmatig maakt de lijn 220 stuks per uur, dus een verlies van 180 stuks per uur. Stap 2: over 160 uur is dat zo’n 29.000 stuks, ongeveer €115.000 gemiste marge. Stap 3: zonder noodprocedure zou de lijn 160 uur lang alle 400 per uur missen, zo’n €256.000: oefenen loont."
+          },
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "tabletop",
+          "title": "De tabletopoefening",
+          "teach": [
+            "Een tabletopoefening (tabletop exercise) is een scenario dat je met het crisisteam aan tafel doorpraat, in twee à drie uur, zonder systemen te raken. Veel bedrijven doen dat minstens één keer per jaar.\n\nTypische fouten: het plan ligt in een la; de noodprocedure is aangenomen maar nooit geprobeerd; de back-ups zitten in hetzelfde domein en worden meeversleuteld. Scherpe vraag: “Hoeveel uur kunnen we leveren zonder MES en ERP, en hebben we dat ooit geoefend?”"
+          ],
+          "why": [
+            "Een plan lijkt compleet tot iemand het moet gebruiken. Een scenario doorpraten laat ontbrekende rollen, onduidelijke besluiten en onbereikbare mensen zien voordat een echt incident dat doet, zonder risico voor de productie."
+          ],
+          "simpler": [
+            "Denk aan een bordspelversie van een brand: het team zit rond de tafel, iemand leest voor wat er gebeurt en iedereen zegt wat hij zou doen. De gaten komen in een veilige omgeving boven. Een tabletopoefening is dat spel voor een cyberincident."
+          ],
+          "ask": [
+            "r2",
+            "r4"
+          ]
+        }
+      ],
       "said": "Wat de crisismanager zegt: “Het plan ligt op papier in de kluis van de portier. Als Teams plat ligt, bellen we via de telefoonboom.”",
       "recall": [
         {
@@ -2838,12 +3039,15 @@ export default {
           "why": "Bij een grote aanval zijn je eigen systemen niet te vertrouwen. Een papieren lijst en een kanaal buiten je netwerk werken dan nog."
         },
         {
-          "q": "Een lijn maakt normaal 250 stuks per uur, in de noodprocedure 70% daarvan. Herstel duurt 4 weken van 5 dagen met 16 productie-uren per dag. Hoeveel stuks maak je minder dan normaal?",
-          "number": 24000,
-          "tolerance": 10,
-          "unit": "stuks",
-          "hint": "Reken eerst het verlies per uur uit: wat je normaal maakt min wat je handmatig haalt. Dan het aantal productie-uren.",
-          "why": "250 × 0,30 = 75 stuks verlies per uur; 4 × 5 × 16 = 320 uur; 75 × 320 = 24.000 stuks."
+          "q": "Waarom verliest een bedrijf met een geoefende handmatige noodprocedure minder marge tijdens een uitval van MES en ERP van twee weken?",
+          "options": [
+            "De productie draait op lager tempo door in plaats van stil te vallen",
+            "De uitval is eerder voorbij, omdat de noodprocedure het herstel versnelt",
+            "De verzekeraar betaalt de gemiste marge als er een noodprocedure is",
+            "Het ERP is na de uitval niet meer nodig"
+          ],
+          "answer": "De productie draait op lager tempo door in plaats van stil te vallen",
+          "why": "Met papieren orders en geoefende mensen maakt een lijn nog een deel van de normale productie. Zonder noodprocedure gaat alles verloren voor de hele uitval."
         },
         {
           "q": "De directie wil testen wie bij een incident wat beslist en wie wie belt, zonder dat de productie risico loopt. Welke oefening past daarbij?",
@@ -2866,6 +3070,46 @@ export default {
           ],
           "answer": "Open en vaak communiceren hield het vertrouwen vast",
           "why": "Hydro gaf vanaf dag één dagelijks updates. Dat wordt vaak genoemd als voorbeeld van hoe het moet."
+        },
+        {
+          "q": "Koppel elk onderdeel aan waarvoor het dient.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Incidentplan",
+              "Wie wat beslist en wanneer het crisisteam start"
+            ],
+            [
+              "Draaiboek",
+              "Stappenplan voor één scenario"
+            ],
+            [
+              "Handmatige noodprocedure",
+              "Hoe productie doorgaat zonder MES of ERP"
+            ],
+            [
+              "Tabletopoefening",
+              "Een scenario doorpraten zonder systemen aan te raken"
+            ]
+          ],
+          "why": "Plan, draaiboek, noodprocedure en oefening dekken elk een ander deel van de voorbereiding, van wie beslist tot hoe productie met de hand draait."
+        },
+        {
+          "q": "Voor welke van deze situaties zou je een draaiboek schrijven? Selecteer alles wat past.",
+          "kind": "all",
+          "options": [
+            "Ransomware op het kantoornetwerk",
+            "Een geplande onderhoudsstop van een lijn, waar geen draaiboek voor nodig is",
+            "Malware in het OT-netwerk",
+            "Een gestolen laptop",
+            "Een routine-update, waar geen draaiboek voor nodig is"
+          ],
+          "answers": [
+            "Ransomware op het kantoornetwerk",
+            "Malware in het OT-netwerk",
+            "Een gestolen laptop"
+          ],
+          "why": "Een draaiboek is voor incidentscenario’s zoals ransomware, malware in OT en een gestolen laptop. Een geplande stop of een routine-update is gewoon werk."
         }
       ],
       "situation": {
@@ -2904,18 +3148,7 @@ export default {
           "term": "Tabletopoefening",
           "def": "Een scenario aan tafel doorpraten met het crisisteam, zonder systemen te raken."
         }
-      ],
-      "teach": [
-        "Het voorbeeld van Norsk Hydro: op 19 maart 2019 versleutelde de ransomware LockerGoga volgens latere analyses zo’n 22.000 computers op 170 locaties. Hydro koppelde fabrieken los en schakelde waar mogelijk over op handmatig werk; sommige lijnen stonden stil.\n\nHet bedrijf betaalde geen losgeld, herstelde uit back-ups en communiceerde open, met dagelijkse persmomenten. De schade schatte Hydro later op ongeveer 800 miljoen Noorse kronen, grofweg €80 miljoen; eerdere schattingen lagen lager.",
-        "Een incidentresponsplan legt vooraf vast wie wat beslist. Wie leidt (de incidentmanager), wanneer gaat het crisisteam van start, en wie zit erin: directie, IT, OT, productie, communicatie, juridisch. Plus een contactlijst met externe partijen: verzekeraar, forensisch bureau, NCSC, belangrijke klanten.\n\nBewaar die op papier en regel out-of-band communicatie: een kanaal dat niet afhangt van je eigen netwerk, zoals een aparte telefoonboom. Mail en Teams kunnen plat liggen of meegelezen worden.",
-        "Een playbook is een stappenplan per scenario: ransomware, overgenomen account, malware in OT, gestolen laptop. Wie doet wat, in welke volgorde, met welke beslismomenten.\n\nVoor een Lean-consultant: het is standaardwerk (standard work) voor een crisis. Net als bij omstellen geldt: wat je vooraf uitwerkt, hoef je onder druk niet te bedenken.",
-        "Een noodprocedure (manual fallback procedure) beschrijft hoe productie doorgaat zonder MES of ERP: papieren werkorders, uitgeprinte stuklijsten en recepten, handgeschreven etiketten, tellen op papier. Hydro kon dat deels omdat ervaren mensen de oude handmatige werkwijze nog kenden.\n\nVraag ook: welke klanten krijgen voorrang als je maar de helft kunt maken? Die keuze wil je niet midden in de nacht voor het eerst maken.",
-        "Een tabletopoefening (tabletop exercise) is een scenario dat je met het crisisteam aan tafel doorpraat, in twee à drie uur, zonder systemen te raken. Veel bedrijven doen dat minstens één keer per jaar.\n\nTypische fouten: het plan ligt in een la; de noodprocedure is aangenomen maar nooit geprobeerd; de back-ups zitten in hetzelfde domein en worden meeversleuteld. Scherpe vraag: “Hoeveel uur kunnen we leveren zonder MES en ERP, en hebben we dat ooit geoefend?”"
-      ],
-      "example": {
-        "kind": "worked",
-        "text": "Een lijn maakt normaal 400 stuks per uur. In de noodprocedure, met papieren orders en handmatige controle, haalt hij 55% daarvan. Het herstel van MES en ERP duurt naar verwachting twee weken van 5 dagen met 16 productie-uren per dag. De marge is €4 per stuk.\n\nStap 1: handmatig 400 × 0,55 = 220 stuks per uur, dus een verlies van 180 per uur. Stap 2: 2 × 5 × 16 = 160 uur. Stap 3: 180 × 160 = 28.800 stuks minder. Stap 4: × €4 = €115.200 gemiste marge. Stap 5: zonder noodprocedure zou het 400 × 160 × €4 = €256.000 zijn: oefenen loont."
-      }
+      ]
     },
     {
       "id": "eng.cyber.contain",
@@ -2934,6 +3167,95 @@ export default {
           "why": "Aanvallers kaapten het updatemechanisme van M.E.Doc, belastingsoftware die veel bedrijven in Oekraïne gebruikten. Daarna verspreidde het zich zelf."
         }
       ],
+      "parts": [
+        {
+          "id": "notpetya",
+          "title": "NotPetya",
+          "teach": [
+            "NotPetya, 27 juni 2017: de malware kwam binnen via een gekaapte update van M.E.Doc, Oekraïense belastingsoftware. Daarna verspreidde hij zich zelf, via het Windows-lek EternalBlue (de patch bestond al sinds maart 2017) en via beheerderswachtwoorden die hij uit het geheugen haalde.\n\nHij leek op ransomware, maar was een wiper: software die data onherstelbaar vernietigt. Rederij Maersk herinstalleerde in ongeveer tien dagen 45.000 pc’s en 4.000 servers. De totale schade wordt geschat op meer dan 10 miljard dollar."
+          ],
+          "why": [
+            "Een vertrouwd updatekanaal komt langs de gewone verdediging, en een bekend lek plus gestolen beheerderswachtwoorden laten de malware zelf van machine naar machine gaan. Een wiper heeft geen ontgrendeling, dus betalen verandert niets."
+          ],
+          "simpler": [
+            "Denk aan een vergiftigd pakket dat een vertrouwde koerier bezorgt. Je opent het omdat je de afzender vertrouwt, en dan verspreidt het zich uit zichzelf door het huis. En het was geen dief die geld vroeg maar vandalisme: er viel niets terug te kopen. Back-ups waren de enige uitweg."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "tools",
+          "title": "Hulpmiddelen die aanvallen zien",
+          "teach": [
+            "Om aanvallen te zien heb je gereedschap nodig. EDR (endpoint detection and response) is software op pc’s en servers die gedrag bewaakt en een besmette machine kan isoleren. Een SIEM (security information and event management) verzamelt logboeken centraal en zoekt verbanden.\n\nIn OT gebruik je passieve netwerkbewaking (network monitoring): een systeem dat via een spiegelpoort meeluistert zonder PLC’s te storen. Een indicator of compromise is een spoor van een aanval: een bestandskenmerk (hash), een IP-adres, een onbekend account."
+          ],
+          "why": [
+            "Niemand kan elke pc en elk netwerk de hele dag bekijken, dus software let op vreemd gedrag en verzamelt sporen. In OT is stil meeluisteren veiliger dan aftasten, want een scan kan kwetsbare PLC’s van streek maken."
+          ],
+          "simpler": [
+            "Denk aan een gebouw met camera’s en een controlekamer. Een camera bij elke deur kijkt wie er rondloopt en kan de deur zelf op slot doen, terwijl de controlekamer alle opnames verzamelt en patronen ziet. In een fabriek moet de camera alleen stil meekijken, zodat de machines niet gestoord worden."
+          ],
+          "ask": [
+            "r0",
+            "r4"
+          ]
+        },
+        {
+          "id": "contain",
+          "title": "Indammen en bewijs bewaren",
+          "teach": [
+            "Indammen vraagt snelle beslissingen die je vooraf hebt afgesproken: besmette machines isoleren, accounts blokkeren, de conduits tussen zones dichtzetten, vooral tussen kantoor en fabriek. In OT niet zomaar uitzetten: een installatie moet gecontroleerd stoppen, of kan geïsoleerd veilig doordraaien.\n\nBewaar forensisch bewijs (forensic evidence) voordat je herinstalleert: een kopie van geheugen en schijf, en de logboeken. Je hebt het nodig voor de oorzaak, de verzekeraar, de politie en het eindrapport."
+          ],
+          "why": [
+            "Verbindingen verbreken stopt de verspreiding voordat je alles weet, en sporen in geheugen en logs verdwijnen zodra je opnieuw installeert. Dus eerst stoppen, kopiëren wat onderzoekers nodig hebben en pas dan herbouwen."
+          ],
+          "simpler": [
+            "Denk aan een lekkende leiding. Je draait eerst de hoofdkraan dicht en maakt een foto van de schade voor de verzekeraar voordat je gaat schoonmaken. Indammen is de kraan dichtdraaien en bewijs bewaren is de foto maken voordat je repareert."
+          ],
+          "ask": [
+            "r5"
+          ]
+        },
+        {
+          "id": "eradicate",
+          "title": "De oorzaak wegnemen",
+          "teach": [
+            "Uitroeien betekent de oorzaak weghalen: de malware, maar ook het lek en de gestolen wachtwoorden. Reset alle beheerderswachtwoorden en dicht het gat waarlangs de aanvaller binnenkwam. Anders zet je schone systemen terug in een besmet netwerk en begint het opnieuw.\n\nAanvallers zitten vaak al een tijd binnen voordat iemand het merkt; in de jaarlijkse rapporten van Mandiant was de mediaan 10 tot 11 dagen in 2023–2024 en 14 dagen in 2025, en vaak veel langer."
+          ],
+          "why": [
+            "Als het lek of de gestolen wachtwoorden nog werken, loopt de aanvaller zo terug in schone systemen. Wegnemen betekent de ingang dichten, niet alleen de malware verwijderen."
+          ],
+          "simpler": [
+            "Denk aan een huis waar via een kapot raam is ingebroken. Je kunt de rommel opruimen en de gestolen spullen vervangen, maar blijft het raam kapot, dan komt de inbreker terug. Uitroeien repareert het raam en verwisselt de sloten, niet alleen het opruimen."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Na een aanval moet een fabriek 25 servers en 300 pc’s opnieuw installeren. De servers gaan eerst, omdat accounts, bestanden en het MES ervan afhangen. Het team doet 5 servers per dag, en daarna 40 pc’s per dag.\n\nDe servers zijn dus na 25 / 5 = 5 dagen klaar.",
+            "ask": "Na hoeveel dagen is alles weer opgebouwd, en wat leert de vergelijking met Maersk?",
+            "reveal": "Pc’s: 300 / 40 = 7,5 dagen. Totaal 5 + 7,5 = 12,5 dagen, dus ongeveer 13 werkdagen.\n\nMaersk deed 45.000 pc’s in zo’n tien dagen, ongeveer 4.500 per dag, met honderden extra mensen en volledige inzet. Een middelgrote fabriek heeft dat niet. Daarom: vooraf weten wat eerst moet, en vooraf afspraken met een herstelpartner maken."
+          },
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "floor",
+          "title": "Vooraf afspreken",
+          "teach": [
+            "Experts discussiëren over snelheid tegen schade: kantoor en fabriek vroeg scheiden kost productie, te laat scheiden kan de fabriek kosten. Daarom spreek je het vooraf af.\n\nTypische fouten: back-ups terugzetten voordat de binnenkomstroute dicht is, en logboeken maar een week bewaren, zodat je niet kunt terugkijken tot de eerste binnenkomst. Scherpe vraag: “Hoe lang bewaren we logboeken, en is dat lang genoeg om een aanvaller tot zijn eerste stap terug te volgen?”"
+          ],
+          "why": [
+            "Snelheid en schade trekken tegengesteld, en niemand kan die afweging midden in de nacht maken. Zijn de besluiten afgesproken en de logs lang genoeg bewaard, dan is de keuze snel en is het verhaal terug te vinden."
+          ],
+          "simpler": [
+            "Denk aan de regels van een schip voor het sluiten van de waterdichte deuren. Vroeg sluiten laat misschien een kleine hut vollopen; laat sluiten kan het schip laten zinken. De kapitein bepaalt de regel vooraf en het logboek bewaart het verhaal. Een fabriek spreekt vooraf af wanneer kantoor en fabriek gescheiden worden, en bewaart logs lang genoeg."
+          ],
+          "ask": [
+            "r1"
+          ]
+        }
+      ],
       "said": "Wat de forensisch onderzoeker zegt: “Niet herinstalleren voordat wij een kopie hebben. En reset eerst alle beheerderswachtwoorden, anders zijn ze morgen terug.”",
       "recall": [
         {
@@ -2948,12 +3270,15 @@ export default {
           "why": "EDR draait op de machine zelf. Een SIEM verzamelt logboeken centraal; een firewall regelt verkeer tussen zones."
         },
         {
-          "q": "Een aanvaller kwam 23 dagen voor de ontdekking binnen. De logboeken worden 14 dagen bewaard. Over hoeveel dagen van de aanval zijn er geen logboeken meer?",
-          "number": 9,
-          "tolerance": 0.5,
-          "unit": "dagen",
-          "hint": "Vergelijk hoe lang de aanvaller al binnen was met hoe ver de logboeken teruggaan.",
-          "why": "23 − 14 = 9 dagen zonder logboeken, waaronder juist de eerste binnenkomst. Daarom bewaren veel bedrijven logboeken minstens enkele maanden."
+          "q": "Een aanvaller zat er 23 dagen in voordat hij werd ontdekt, en logs worden 14 dagen bewaard. Wat is het probleem?",
+          "options": [
+            "De logs tonen de eerste binnenkomst niet meer, dus de ingang is niet te herleiden",
+            "De laatste 14 dagen volstaan voor een onderzoeker",
+            "De logs zijn te lang om snel te doorzoeken",
+            "Niets, want de back-ups bevatten dezelfde informatie"
+          ],
+          "answer": "De logs tonen de eerste binnenkomst niet meer, dus de ingang is niet te herleiden",
+          "why": "Zonder de eerste stap weet je niet welk lek of account je moet dichten. Daarom bewaren veel bedrijven logs minstens enkele maanden."
         },
         {
           "q": "Waarom zet je back-ups pas terug nadat de binnenkomstroute dicht is?",
@@ -2976,6 +3301,45 @@ export default {
           ],
           "answer": "Omdat het een wiper was die data vernietigde",
           "why": "NotPetya deed alsof het ransomware was, maar er bestond geen werkende manier om de data terug te krijgen. Alleen herinstalleren en back-ups hielpen."
+        },
+        {
+          "q": "Koppel elk hulpmiddel of begrip aan wat het doet.",
+          "kind": "match",
+          "pairs": [
+            [
+              "EDR",
+              "Bewaakt pc’s en servers en kan een machine isoleren"
+            ],
+            [
+              "SIEM",
+              "Verzamelt logs centraal en zoekt verbanden"
+            ],
+            [
+              "Passieve netwerkbewaking",
+              "Luistert mee via een mirrorpoort zonder PLC’s te storen"
+            ],
+            [
+              "Indicator of compromise",
+              "Een spoor van een aanval, zoals een bestandsvingerafdruk"
+            ]
+          ],
+          "why": "EDR werkt op de machine, een SIEM over logs en passieve bewaking luistert mee met OT-verkeer. Een indicator of compromise is het spoor waarnaar ze zoeken."
+        },
+        {
+          "q": "Welke van deze dingen horen bij indammen? Selecteer alles wat past.",
+          "kind": "all",
+          "options": [
+            "Besmette machines isoleren",
+            "De beheerderswachtwoorden resetten en het gat dichten",
+            "Gekaapte accounts blokkeren",
+            "De verbinding tussen kantoor en fabriek sluiten"
+          ],
+          "answers": [
+            "Besmette machines isoleren",
+            "Gekaapte accounts blokkeren",
+            "De verbinding tussen kantoor en fabriek sluiten"
+          ],
+          "why": "Machines isoleren, accounts blokkeren en conduits sluiten stoppen de verspreiding. Wachtwoorden resetten en het gat dichten is uitroeiing, dat komt daarna."
         }
       ],
       "situation": {
@@ -3014,20 +3378,7 @@ export default {
           "term": "Uitroeien",
           "def": "De oorzaak weghalen: malware, het lek en gestolen wachtwoorden."
         }
-      ],
-      "teach": [
-        "NotPetya, 27 juni 2017: de malware kwam binnen via een gekaapte update van M.E.Doc, Oekraïense belastingsoftware. Daarna verspreidde hij zich zelf, via het Windows-lek EternalBlue (de patch bestond al sinds maart 2017) en via beheerderswachtwoorden die hij uit het geheugen haalde.\n\nHij leek op ransomware, maar was een wiper: software die data onherstelbaar vernietigt. Rederij Maersk herinstalleerde in ongeveer tien dagen 45.000 pc’s en 4.000 servers (zie IT-fundamenten voor de kosten). De totale schade wordt geschat op meer dan 10 miljard dollar.",
-        "Om aanvallen te zien heb je gereedschap nodig. EDR (endpoint detection and response) is software op pc’s en servers die gedrag bewaakt en een besmette machine kan isoleren. Een SIEM (security information and event management) verzamelt logboeken centraal en zoekt verbanden.\n\nIn OT gebruik je passieve netwerkbewaking (network monitoring): een systeem dat via een spiegelpoort meeluistert zonder PLC’s te storen. Een indicator of compromise is een spoor van een aanval: een bestandskenmerk (hash), een IP-adres, een onbekend account.",
-        "Indammen vraagt snelle beslissingen die je vooraf hebt afgesproken: besmette machines isoleren, accounts blokkeren, de conduits tussen zones dichtzetten, vooral tussen kantoor en fabriek. In OT niet zomaar uitzetten: een installatie moet gecontroleerd stoppen, of kan geïsoleerd veilig doordraaien.\n\nBewaar forensisch bewijs (forensic evidence) voordat je herinstalleert: een kopie van geheugen en schijf, en de logboeken. Je hebt het nodig voor de oorzaak, de verzekeraar, de politie en het eindrapport.",
-        "Uitroeien betekent de oorzaak weghalen: de malware, maar ook het lek en de gestolen wachtwoorden. Reset alle beheerderswachtwoorden en dicht het gat waarlangs de aanvaller binnenkwam. Anders zet je schone systemen terug in een besmet netwerk en begint het opnieuw.\n\nAanvallers zitten vaak al een tijd binnen voordat iemand het merkt; in de jaarlijkse rapporten van Mandiant was de mediaan 10 tot 11 dagen in 2023–2024 en 14 dagen in 2025, en vaak veel langer.",
-        "Experts discussiëren over snelheid tegen schade: kantoor en fabriek vroeg scheiden kost productie, te laat scheiden kan de fabriek kosten. Daarom spreek je het vooraf af.\n\nTypische fouten: back-ups terugzetten voordat de binnenkomstroute dicht is, en logboeken maar een week bewaren, zodat je niet kunt terugkijken tot de eerste binnenkomst. Scherpe vraag: “Hoe lang bewaren we logboeken, en is dat lang genoeg om een aanvaller tot zijn eerste stap terug te volgen?”"
-      ],
-      "example": {
-        "kind": "faded",
-        "text": "Na een aanval moet een fabriek 25 servers en 300 pc’s opnieuw installeren. De servers gaan eerst, omdat accounts, bestanden en het MES ervan afhangen. Het team doet 5 servers per dag, en daarna 40 pc’s per dag.\n\nDe servers zijn dus na 25 / 5 = 5 dagen klaar.",
-        "ask": "Na hoeveel dagen is alles weer opgebouwd, en wat leert de vergelijking met Maersk?",
-        "reveal": "Pc’s: 300 / 40 = 7,5 dagen. Totaal 5 + 7,5 = 12,5 dagen, dus ongeveer 13 werkdagen.\n\nMaersk deed 45.000 pc’s in zo’n tien dagen, ongeveer 4.500 per dag, met honderden extra mensen en volledige inzet. Een middelgrote fabriek heeft dat niet. Daarom: vooraf weten wat eerst moet, en vooraf afspraken met een herstelpartner maken."
-      }
+      ]
     },
     {
       "id": "eng.cyber.recover",
@@ -3046,6 +3397,96 @@ export default {
           "why": "Zonder netwerk en inlogsysteem werkt niets. Daarna eerst wat de klant en de bottleneck het meest raakt."
         }
       ],
+      "parts": [
+        {
+          "id": "order",
+          "title": "De herstelvolgorde",
+          "teach": [
+            "De herstelvolgorde (recovery order) begint bij de basis: netwerk, het inlogsysteem (Active Directory, waarmee iedereen inlogt) en de back-upomgeving. Daarna de systemen naar bedrijfsbelang: wat de bottleneck en de klantorders voedt, eerst.\n\nVoor een Lean-consultant is dat een waardestroomvraag. Maersk kon zijn inlogsysteem herbouwen omdat één server toevallig offline was door een stroomstoring, en dus niet geraakt. Op zo’n toeval wil je niet rekenen: zorg voor een offline of onveranderbare kopie."
+          ],
+          "why": [
+            "Zonder netwerk en logins werkt niets, en zonder back-upomgeving is niets schoon. Daarna beslist waarde: wat de bottleneck en de klantorders voedt, gaat eerst."
+          ],
+          "simpler": [
+            "Denk aan het herbouwen van een huis na een brand. Eerst de fundering, het water en de stroom, dan de keuken en slaapkamers waar je in woont, en pas later de logeerkamer. Herstel volgt die volgorde: de basis, dan wat de inkomsten laat doorlopen, dan de rest."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Na een aanval moet een fabriek herstellen. Netwerk en inlogsysteem zijn de basis. Dan de keuze tussen: het MES voor de twee bottlenecklijnen (€12.000 marge per uur stilstand), het ERP voor verzending (€5.000 per uur, klanten wachten), de mail (lastig, maar productie draait zonder) en het HR-systeem (de salarisrun is over drie weken).",
+            "ask": "In welke volgorde herstel je, en waarom?",
+            "reveal": "Netwerk en inlogsysteem, dan het MES voor de bottlenecklijnen (€12.000 per uur), dan het ERP voor verzending (€5.000 per uur en klantvertrouwen), dan de mail, en als laatste HR, dat drie weken speling heeft.\n\nDe volgorde volgt de waardestroom en de kosten per uur, niet wie het hardst roept. Leg zo’n volgorde vooraf vast in het plan."
+          },
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "clean",
+          "title": "Schoon terugzetten",
+          "teach": [
+            "Schoon herstel (clean restore) betekent: terugzetten vanaf een back-up van vóór de besmetting, controleren dat die back-up zelf schoon is, liever opnieuw opbouwen dan schoonmaken, en stap voor stap weer aansluiten met extra bewaking.\n\nIn OT: vergelijk PLC-programma’s en recepten met een bekende goede versie voordat je opstart. Een aanvaller kan logica veranderd hebben; dat is integriteit. Start op met productie en veiligheid samen."
+          ],
+          "why": [
+            "Een back-up terugzetten die de malware of de wijzigingen van de aanvaller al bevat, brengt de aanval terug. Dus zet je terug van vóór de besmetting, herbouw je en controleer je of programmalogica nog het origineel is."
+          ],
+          "simpler": [
+            "Denk aan het vervangen van een bedorven partij verf. Je roert geen verse verf in het oude blik: je begint in een schoon blik en test een monster. Schoon terugzetten betekent beginnen met een back-up van vóór de besmetting en PLC-programma’s vergelijken met een bekende goede kopie."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "review",
+          "title": "De evaluatie zonder schuld",
+          "teach": [
+            "De evaluatie na afloop werkt het best als blameless evaluatie: zonder schuldvraag, zodat mensen eerlijk vertellen wat er gebeurde. Doe het binnen een paar weken. Maak een tijdlijn met feiten, zoek de hoofdoorzaak (root cause) met 5 keer waarom, en leg elke verbeteractie (improvement action) vast met eigenaar en datum.\n\nVolg ze op zoals elke Lean-actie. Een evaluatie zonder opvolging is theater."
+          ],
+          "why": [
+            "Mensen verbergen fouten als ze verwijten verwachten, en dan blijft het proces dat de fout toeliet kapot. Een tijdlijn zonder schuld en 5x waarom bereiken de oorzaak in het systeem, en een eigenaar en datum zorgen dat het wordt opgelost."
+          ],
+          "simpler": [
+            "Denk aan een piloot die na een bijna-ongeluk vertelt wat er gebeurde. Mag hij vrijuit spreken, dan leert de maatschappij wat in het cockpitontwerp of de procedure de misstap makkelijk maakte, en past dat aan. Verwijten zouden hem het zwijgen opleggen, dus dezelfde misstap zou opnieuw gebeuren."
+          ],
+          "ask": [
+            "r0",
+            "r5"
+          ]
+        },
+        {
+          "id": "cost",
+          "title": "Kosten en verzekering",
+          "teach": [
+            "De kosten zijn fors. Norsk Hydro schatte zijn schade op ongeveer 800 miljoen Noorse kronen; de verzekering vergoedde een deel. Bij NotPetya weigerde verzekeraar Zurich de claim van Mondelez met een beroep op een uitsluiting voor oorlogshandelingen; de zaak werd in 2022 geschikt. Merck won in de rechtszaak tegen zijn verzekeraars.\n\nLes: lees de uitsluitingen van je cyberverzekering (cyber insurance), en weet wat die vooraf eist, zoals MFA en offline back-ups."
+          ],
+          "why": [
+            "Schade is gemiste productie plus onderzoek en overwerk, min wat de verzekering betaalt, en de polis betaalt alleen binnen haar voorwaarden. De uitsluitingen bepalen dus of een grote claim wordt uitgekeerd."
+          ],
+          "simpler": [
+            "Denk aan een autopolis met een clausule die schade in oorlogstijd uitsluit. Je merkt na het ongeluk dat het kleine lettertje de dekking wegnam. Lees de uitsluitingen van een cyberpolis vooraf, en weet wat de verzekeraar eist, zoals MFA."
+          ],
+          "ask": [
+            "r1",
+            "r3"
+          ]
+        },
+        {
+          "id": "ransom",
+          "title": "Het losgeld betalen?",
+          "teach": [
+            "Losgeld betalen? Politie en NCSC raden het af: er is geen garantie dat je je data terugkrijgt, en je financiert de volgende aanval. Hydro betaalde niet. Toch betalen sommige bedrijven als er geen back-up is; dat blijft een bestuursbeslissing met juridisch advies.\n\nTypische fouten: terug naar de oude situatie zonder de oorzaak te repareren, en acties zonder eigenaar. Scherpe vraag: “Welke drie verbeteracties uit het vorige incident of de vorige oefening zijn echt af?”"
+          ],
+          "why": [
+            "Betalen garandeert de data niet terug en financiert de volgende aanval. Geteste back-ups halen de druk om te betalen weg, dus de beslissing rust meer op voorbereiding dan op het losgeldbericht."
+          ],
+          "simpler": [
+            "Denk aan een ontvoerder die misschien teruggeeft waarvoor je betaalt, en die je onthoudt als iemand die betaalt. Autoriteiten raden betalen af. De beste bescherming is een eigen kopie, zodat je nooit hoeft te onderhandelen."
+          ],
+          "ask": [
+            "r6"
+          ]
+        }
+      ],
       "said": "Wat de plantmanager zegt in de evaluatie: “We zoeken geen schuldige. We zoeken waarom het kon, en wie welke actie oppakt.”",
       "recall": [
         {
@@ -3060,12 +3501,15 @@ export default {
           "why": "Wie straf verwacht, verzwijgt dingen. Zonder schuldvraag komen de echte oorzaken boven, zoals ontbrekende processen."
         },
         {
-          "q": "Een aanval legt de fabriek 5 dagen stil, 16 productie-uren per dag, à €10.000 per uur. Forensisch onderzoek kost €150.000, overwerk €90.000. De verzekering keert €300.000 uit. Wat is de netto schade, in duizenden euro’s?",
-          "number": 740,
-          "tolerance": 1,
-          "unit": "duizend euro",
-          "hint": "Tel eerst de stilstandkosten: dagen maal uren per dag maal kosten per uur. Tel de andere kosten erbij en trek de uitkering af.",
-          "why": "5 × 16 × €10.000 = €800.000; + €150.000 + €90.000 = €1.040.000; − €300.000 = €740.000."
+          "q": "Een aanval legt de fabriek enkele dagen stil. Welke bewering over de kosten klopt?",
+          "options": [
+            "Stilstand, onderzoek en overwerk tellen op, en een uitkering verlaagt de nettoschade",
+            "De gemiste marge is de schade; onderzoek en overwerk horen bij het gewone budget",
+            "De verzekeringsuitkering is zelf een deel van de schade",
+            "De kosten stoppen op de dag dat de systemen weer draaien"
+          ],
+          "answer": "Stilstand, onderzoek en overwerk tellen op, en een uitkering verlaagt de nettoschade",
+          "why": "De schade is stilstand plus onderzoek plus overwerk. Een verzekeringsuitkering gaat van dat totaal af. Kosten zoals verloren klanten kunnen na de herstart doorlopen."
         },
         {
           "q": "Waarom vergelijk je PLC-programma’s met een bekende goede versie voordat je een lijn na een aanval opstart?",
@@ -3088,6 +3532,50 @@ export default {
           ],
           "answer": "Dat je moet weten wat je cyberpolis uitsluit",
           "why": "Zurich beriep zich op een uitsluiting voor oorlogshandelingen; de zaak werd pas in 2022 geschikt. Een verzekering is pas iets waard als je weet wat ze uitsluit."
+        },
+        {
+          "q": "Zet de herstelvolgorde op volgorde.",
+          "kind": "order",
+          "items": [
+            "De basis: netwerk, inlogsysteem en back-upomgeving",
+            "De systemen die de bottleneck en de klantorders voeden",
+            "Systemen die kunnen wachten, zoals een salarisrun over drie weken"
+          ],
+          "why": "Je begint bij waar al het andere van afhangt, dan wat geld verdient, en als laatste wat speling heeft."
+        },
+        {
+          "q": "Koppel elke term aan wat hij betekent.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Schoon terugzetten",
+              "Vanaf een back-up van vóór de besmetting, herbouwd in plaats van schoongemaakt"
+            ],
+            [
+              "Evaluatie zonder schuld",
+              "Een eerlijk verhaal van wat er gebeurde, om de systeemoorzaak te vinden"
+            ],
+            [
+              "Grondoorzaak",
+              "Gevonden met 5x waarom"
+            ],
+            [
+              "Verbeteractie",
+              "Vastgelegd met een eigenaar en een datum"
+            ]
+          ],
+          "why": "Schoon terugzetten voorkomt dat de aanval terugkomt, en de evaluatie zonder schuld, de grondoorzaak en acties met datum zorgen dat het systeem beter wordt."
+        },
+        {
+          "q": "Een bedrijf zonder bruikbare back-ups overweegt het losgeld te betalen. Wat adviseren de politie en het NCSC?",
+          "options": [
+            "Niet betalen: er is geen garantie dat je de data terugkrijgt en je financiert de volgende aanval",
+            "Snel betalen, want de prijs stijgt dagelijks",
+            "Betalen als de verzekeraar akkoord is, want dan zijn de data veilig",
+            "De helft nu betalen en de helft zodra de data terug zijn"
+          ],
+          "answer": "Niet betalen: er is geen garantie dat je de data terugkrijgt en je financiert de volgende aanval",
+          "why": "Betalen financiert de volgende aanval en belooft niets. Sommige bedrijven betalen toch als er geen back-up is; dat blijft een directiebesluit met juridisch advies."
         }
       ],
       "situation": {
@@ -3126,20 +3614,7 @@ export default {
           "term": "Cyberverzekering",
           "def": "Verzekering die schade door cyberincidenten deels dekt, met eigen voorwaarden en uitsluitingen."
         }
-      ],
-      "teach": [
-        "De herstelvolgorde (recovery order) begint bij de basis: netwerk, het inlogsysteem (Active Directory, waarmee iedereen inlogt) en de back-upomgeving. Daarna de systemen naar bedrijfsbelang: wat de bottleneck en de klantorders voedt, eerst.\n\nVoor een Lean-consultant is dat een waardestroomvraag. Maersk kon zijn inlogsysteem herbouwen omdat één server toevallig offline was door een stroomstoring, en dus niet geraakt. Op zo’n toeval wil je niet rekenen: zorg voor een offline of onveranderbare kopie (zie IT-fundamenten, back-ups).",
-        "Schoon herstel (clean restore) betekent: terugzetten vanaf een back-up van vóór de besmetting, controleren dat die back-up zelf schoon is, liever opnieuw opbouwen dan schoonmaken, en stap voor stap weer aansluiten met extra bewaking.\n\nIn OT: vergelijk PLC-programma’s en recepten met een bekende goede versie voordat je opstart. Een aanvaller kan logica veranderd hebben; dat is integriteit. Start op met productie en veiligheid samen.",
-        "De evaluatie na afloop werkt het best als blameless evaluatie: zonder schuldvraag, zodat mensen eerlijk vertellen wat er gebeurde. Doe het binnen een paar weken. Maak een tijdlijn met feiten, zoek de hoofdoorzaak (root cause) met 5 keer waarom, en leg elke verbeteractie (improvement action) vast met eigenaar en datum.\n\nVolg ze op zoals elke Lean-actie. Een evaluatie zonder opvolging is theater.",
-        "De kosten zijn fors. Norsk Hydro schatte zijn schade op ongeveer 800 miljoen Noorse kronen; de verzekering vergoedde een deel. Bij NotPetya weigerde verzekeraar Zurich de claim van Mondelez met een beroep op een uitsluiting voor oorlogshandelingen; de zaak werd in 2022 geschikt. Merck won in de rechtszaak tegen zijn verzekeraars.\n\nLes: lees de uitsluitingen van je cyberverzekering (cyber insurance), en weet wat die vooraf eist, zoals MFA en offline back-ups.",
-        "Losgeld betalen? Politie en NCSC raden het af: er is geen garantie dat je je data terugkrijgt, en je financiert de volgende aanval. Hydro betaalde niet. Toch betalen sommige bedrijven als er geen back-up is; dat blijft een bestuursbeslissing met juridisch advies.\n\nTypische fouten: terug naar de oude situatie zonder de oorzaak te repareren, en acties zonder eigenaar. Scherpe vraag: “Welke drie verbeteracties uit het vorige incident of de vorige oefening zijn echt af?”"
-      ],
-      "example": {
-        "kind": "faded",
-        "text": "Na een aanval moet een fabriek herstellen. Netwerk en inlogsysteem zijn de basis. Dan de keuze tussen: het MES voor de twee bottlenecklijnen (€12.000 marge per uur stilstand), het ERP voor verzending (€5.000 per uur, klanten wachten), de mail (lastig, maar productie draait zonder) en het HR-systeem (de salarisrun is over drie weken).",
-        "ask": "In welke volgorde herstel je, en waarom?",
-        "reveal": "Netwerk en inlogsysteem, dan het MES voor de bottlenecklijnen (€12.000 per uur), dan het ERP voor verzending (€5.000 per uur en klantvertrouwen), dan de mail, en als laatste HR, dat drie weken speling heeft.\n\nDe volgorde volgt de waardestroom en de kosten per uur, niet wie het hardst roept. Leg zo’n volgorde vooraf vast in het plan."
-      }
+      ]
     }
   ]
 };

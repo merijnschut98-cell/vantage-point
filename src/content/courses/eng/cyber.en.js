@@ -2714,6 +2714,93 @@ export default {
           "why": "Disconnecting stops the spread. Leaving it on keeps traces in memory. Reporting at once sets the rest in motion."
         }
       ],
+      "parts": [
+        {
+          "id": "cycle",
+          "title": "The cycle",
+          "teach": [
+            "Incident response is the fixed way of handling a security incident. The best-known breakdown is the classic cycle of NIST (the US standards body), from its guide SP 800-61 of 2012: preparation; detection and analysis; containment, eradication and recovery; and post-incident activity, or lessons learned. What you learn goes back into preparation.\n\nThe current version (Rev. 3, 2025) replaces that cycle with the six functions of the NIST Cybersecurity Framework 2.0. Most plans and people still talk in the classic phases, so this lesson uses them."
+          ],
+          "why": [
+            "A fixed order stops people from improvising under stress, and because the last phase feeds the first, each incident leaves you better prepared for the next."
+          ],
+          "simpler": [
+            "Think of a fire brigade that also reviews after every real fire. First it prepares, then it spots the smoke, stops the fire spreading, puts it out and rebuilds, and finally asks what to do better. The cycle runs in a loop."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "detect",
+          "title": "Prepare and detect",
+          "teach": [
+            "Preparation is everything you arrange in advance: a plan, roles, a contact list on paper, offline backups and practice (more in the next lesson).\n\nDetection is noticing that something is wrong and working out what: an antivirus alert, strange behaviour of an HMI, a call from a customer who gets odd emails from you. The sooner you notice, the smaller the damage."
+          ],
+          "why": [
+            "Malware keeps spreading while nobody notices it, so every hour before detection adds damage. Preparation is what makes noticing and acting fast possible."
+          ],
+          "simpler": [
+            "Think of a leak in a ceiling. A damp spot noticed early costs a bucket and a bit of paint. The same leak noticed after a week brings the ceiling down. Early detection keeps an attack a damp spot, and preparation is knowing where the bucket is."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "contain",
+          "title": "Contain, eradicate, recover",
+          "teach": [
+            "Containment is stopping the spread: isolating a PC or part of the network, blocking an account, or closing the connection between office and plant. Then eradication: removing the cause, such as the malware and the flaw it came in through.\n\nThen recovery: putting systems back clean, reconnecting them and watching them extra closely."
+          ],
+          "why": [
+            "Cutting connections stops the spread before you know everything. Removing the cause and rebuilding come after, when the attack can no longer move on to other machines."
+          ],
+          "simpler": [
+            "Think of a fire door. First you close the door so the fire cannot reach other rooms. Only then do you put out the fire and repair the room. Containment is closing the door, and eradication and recovery come after it."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "learn",
+          "title": "Lessons learned",
+          "teach": [
+            "The last phase is lessons learned: within a few weeks, looking back with everyone involved. What went well, what did not, what was the cause, and which actions follow, with owner and date.\n\nFor a Lean consultant this feels familiar: it is an A3 or 5 whys, applied to a cyber incident."
+          ],
+          "why": [
+            "The weak spot that let the attack in will still be there next time unless someone removes it. A review with owners and dates turns what you learned into a fixed action."
+          ],
+          "simpler": [
+            "Think of a football team watching the video after a lost match. They see what went wrong, who is to fix it and by when, and then they train it. A lessons-learned meeting is that video session after a cyber incident."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "floor",
+          "title": "What to do on the floor",
+          "teach": [
+            "On the floor: an operator who sees something odd does not restart, notes the time and calls. Typical mistakes: everyone restarts their PC, which wipes traces; or IT takes down the OT network without talking to production, while an installation needs a controlled stop.\n\nSharp question: “Who may close the connection between office and plant in a cyber incident, and does production then know what to do?”"
+          ],
+          "why": [
+            "Restarting or switching off wipes traces in memory, and an installation switched off in a hurry may stop in an unsafe way. So the first move on the floor is to leave things alone, note the time and call."
+          ],
+          "simpler": [
+            "Think of a crime scene. The first person there does not tidy up: they leave everything as it is, note the time and call the police. An operator who sees something odd does the same: no restart, note the time, call for help."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Monday 06:40 the planner at a bakery sees a ransom note on his PC.\n\nStep 1, detection: he pulls the network cable, leaves the PC on, notes the time and calls the IT service line. Step 2, analysis: IT sees that the file server is being encrypted too. Step 3, containment: IT closes the connection between the office and the baking lines; production carries on with the latest recipes. Step 4, eradication and recovery: the cause is found and removed, then the server goes back clean. Step 5, lessons learned: two weeks later, a look back with everyone involved."
+          },
+          "ask": [
+            "r3",
+            "r5"
+          ]
+        }
+      ],
       "said": "What the IT manager says: “Don’t restart, pull the cable, call me. Those three things now hang next to every PC.”",
       "recall": [
         {
@@ -2739,12 +2826,15 @@ export default {
           "why": "Containment stops the spread. The contact list belongs to preparation, the review to the end."
         },
         {
-          "q": "While ransomware goes undetected, it hits on average 15 extra PCs per hour. Recovery takes 3 hours of work per PC. How many hours of recovery work do you save by detecting it after 2 hours instead of after 10 hours?",
-          "number": 360,
-          "tolerance": 1,
-          "unit": "hours",
-          "hint": "Start with the difference in hours between the two detection moments. How many PCs does that make?",
-          "why": "10 − 2 = 8 hours earlier; 8 × 15 = 120 fewer PCs; 120 × 3 = 360 hours of recovery work saved."
+          "q": "Ransomware spreads through a plant’s PCs. Why does detecting it after two hours instead of ten hours cut the recovery work?",
+          "options": [
+            "Fewer PCs are infected by then, so fewer have to be rebuilt",
+            "The ransom is lower when the ransomware is detected early",
+            "A PC takes less time to rebuild when it is found early",
+            "The insurer then rebuilds the infected PCs for the plant"
+          ],
+          "answer": "Fewer PCs are infected by then, so fewer have to be rebuilt",
+          "why": "Every hour the malware spreads to more PCs, and each one needs recovery work. Early detection keeps the number of infected machines small."
         },
         {
           "q": "Why don’t you just switch off an infected PC?",
@@ -2756,6 +2846,41 @@ export default {
           ],
           "answer": "Because traces in memory are then lost",
           "why": "Memory holds traces of the attack that investigators need. Disconnecting from the network stops the spread without wiping those traces."
+        },
+        {
+          "q": "Match each phase to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Preparation",
+              "A plan, roles, a paper contact list, offline backups"
+            ],
+            [
+              "Detection",
+              "Noticing that something is wrong and working out what"
+            ],
+            [
+              "Containment",
+              "Stopping the spread, such as closing a connection"
+            ],
+            [
+              "Eradication",
+              "Removing the malware and the flaw it came in through"
+            ]
+          ],
+          "why": "Each phase has its own job in the cycle; recovery and lessons learned follow after eradication."
+        },
+        {
+          "q": "Put the bakery example in order.",
+          "kind": "order",
+          "items": [
+            "The planner pulls the network cable, leaves the PC on and calls IT",
+            "IT sees that the file server is being encrypted too",
+            "IT closes the connection between office and baking lines",
+            "The cause is removed and the server goes back clean",
+            "Two weeks later everyone looks back"
+          ],
+          "why": "Detection comes first, then analysis, containment, eradication and recovery, and last the review."
         }
       ],
       "situation": {
@@ -2794,18 +2919,7 @@ export default {
           "term": "Lessons learned",
           "def": "Looking back afterwards: cause, what worked, what did not, and improvement actions."
         }
-      ],
-      "teach": [
-        "Incident response is the fixed way of handling a security incident. The best-known breakdown is the classic cycle of NIST (the US standards body), from its guide SP 800-61 of 2012: preparation; detection and analysis; containment, eradication and recovery; and post-incident activity, or lessons learned. What you learn goes back into preparation.\n\nThe current version (Rev. 3, 2025) replaces that cycle with the six functions of the NIST Cybersecurity Framework 2.0. Most plans and people still talk in the classic phases, so this lesson uses them.",
-        "Preparation is everything you arrange in advance: a plan, roles, a contact list on paper, offline backups and practice (more in the next lesson).\n\nDetection is noticing that something is wrong and working out what: an antivirus alert, strange behaviour of an HMI, a call from a customer who gets odd emails from you. The sooner you notice, the smaller the damage.",
-        "Containment is stopping the spread: isolating a PC or part of the network, blocking an account, or closing the connection between office and plant. Then eradication: removing the cause, such as the malware and the flaw it came in through.\n\nThen recovery: putting systems back clean, reconnecting them and watching them extra closely.",
-        "The last phase is lessons learned: within a few weeks, looking back with everyone involved. What went well, what did not, what was the cause, and which actions follow, with owner and date.\n\nFor a Lean consultant this feels familiar: it is an A3 or 5 whys, applied to a cyber incident.",
-        "On the floor: an operator who sees something odd does not restart, notes the time and calls. Typical mistakes: everyone restarts their PC, which wipes traces; or IT takes down the OT network without talking to production, while an installation needs a controlled stop.\n\nSharp question: “Who may close the connection between office and plant in a cyber incident, and does production then know what to do?”"
-      ],
-      "example": {
-        "kind": "worked",
-        "text": "Monday 06:40 the planner at a bakery sees a ransom note on his PC.\n\nStep 1, detection: he pulls the network cable, leaves the PC on, notes the time and calls the IT service line. Step 2, analysis: IT sees that the file server is being encrypted too. Step 3, containment: IT closes the connection between the office and the baking lines; production carries on with the latest recipes. Step 4, eradication and recovery: the cause is found and removed, then the server goes back clean. Step 5, lessons learned: two weeks later, a look back with everyone involved."
-      }
+      ]
     },
     {
       "id": "eng.cyber.prepare",
@@ -2824,6 +2938,93 @@ export default {
           "why": "Hydro isolated its plants, switched to manual work where possible, restored from backups and kept press and investors informed daily."
         }
       ],
+      "parts": [
+        {
+          "id": "hydro",
+          "title": "Norsk Hydro",
+          "teach": [
+            "The Norsk Hydro example: on 19 March 2019, the LockerGoga ransomware encrypted, according to later analyses, about 22,000 computers at 170 sites. Hydro disconnected plants and switched to manual work where possible; some lines stopped.\n\nThe company paid no ransom, restored from backups and communicated openly, with daily press briefings. Hydro later estimated the damage at about 800 million Norwegian kroner, roughly €80 million; earlier estimates were lower."
+          ],
+          "why": [
+            "Hydro could keep working because it had backups that were not encrypted, people who still knew the manual way and a decision not to pay. Open news kept trust while systems were down."
+          ],
+          "simpler": [
+            "Think of a shop whose till system fails during a sale. A team that still knows how to write receipts by hand keeps selling, and the shop tells customers what is going on. Hydro did the same at huge scale: manual work, honest news and recovery from backups."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "plan",
+          "title": "The plan and the crisis team",
+          "teach": [
+            "An incident response plan sets out in advance who decides what. Who leads (the incident manager), when the crisis team starts, and who is on it: management, IT, OT, production, communications, legal. Plus a contact list with outside parties: insurer, forensic firm, NCSC, key customers.\n\nKeep it on paper and arrange out-of-band communication: a channel that does not depend on your own network, such as a separate phone tree. Email and Teams may be down or read by the attacker."
+          ],
+          "why": [
+            "In a crisis the usual channels may be down or watched by the attacker, and nobody has time to decide who leads. A plan on paper with a separate channel settles these things in advance."
+          ],
+          "simpler": [
+            "Think of an evacuation plan pinned to the wall. In a fire nobody wants to discuss who gives orders or how to reach the family. The plan says it all beforehand, even when the power and the phones are out. A response plan does the same for a cyber attack."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "playbook",
+          "title": "Playbooks",
+          "teach": [
+            "A playbook is a step-by-step plan per scenario: ransomware, a taken-over account, malware in OT, a stolen laptop. Who does what, in which order, with which decision points.\n\nFor a Lean consultant: it is standard work for a crisis. As with changeovers: what you work out in advance, you do not have to invent under pressure."
+          ],
+          "why": [
+            "People under stress forget steps and argue about order. A playbook per scenario puts steps and decision points on paper in advance, as standard work does on the line."
+          ],
+          "simpler": [
+            "Think of a recipe card for each dish. In a hectic kitchen the cook does not invent the steps, he follows the card. A playbook is the card for one kind of attack: ransomware, a stolen laptop, malware in a machine."
+          ],
+          "ask": [
+            "r5"
+          ]
+        },
+        {
+          "id": "fallback",
+          "title": "Running by hand",
+          "teach": [
+            "A manual fallback procedure describes how production carries on without MES or ERP: paper work orders, printed bills of materials and recipes, handwritten labels, counting on paper. Hydro could partly do this because experienced people still knew the old manual way.\n\nAlso ask: which customers get priority if you can only make half? You do not want to make that choice for the first time in the middle of the night."
+          ],
+          "why": [
+            "When MES and ERP are down, production can still run if people know the manual way and have forms ready. Without practice that knowledge is lost, and the first try happens in the crisis."
+          ],
+          "simpler": [
+            "Think of cooking without electricity. If you have practised on a camping stove, you can still serve dinner, just slower. If you never tried, you stand in the dark with raw food. A manual fallback is the camping stove of the plant."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "A line normally makes 400 pieces per hour. In the manual fallback procedure, with paper orders and manual checks, it reaches 55% of that. Recovering MES and ERP is expected to take two weeks of five days with 16 production hours a day. The margin is €4 per piece.\n\nStep 1: by hand the line makes 220 pieces per hour, so it loses 180 pieces per hour. Step 2: over 160 hours that is about 29,000 pieces, roughly €115,000 of lost margin. Step 3: without any fallback the line would lose all 400 per hour for 160 hours, about €256,000: practice pays."
+          },
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "tabletop",
+          "title": "The tabletop exercise",
+          "teach": [
+            "A tabletop exercise is a scenario the crisis team talks through at a table, in two to three hours, without touching systems. Many companies do one at least once a year.\n\nTypical mistakes: the plan sits in a drawer; the fallback procedure is assumed but never tried; the backups sit in the same domain and get encrypted too. Sharp question: “How many hours can we deliver without MES and ERP, and have we ever practised it?”"
+          ],
+          "why": [
+            "A plan looks complete until someone has to use it. Talking a scenario through shows missing roles, unclear decisions and unreachable people before a real incident does, with no risk to production."
+          ],
+          "simpler": [
+            "Think of a board game version of a fire: the team sits around the table, someone reads out what happens, and everybody says what they would do. The gaps show up in a safe setting. A tabletop exercise is that game for a cyber incident."
+          ],
+          "ask": [
+            "r2",
+            "r4"
+          ]
+        }
+      ],
       "said": "What the crisis manager says: “The plan is on paper in the gatehouse safe. If Teams is down, we use the phone tree.”",
       "recall": [
         {
@@ -2838,12 +3039,15 @@ export default {
           "why": "In a big attack your own systems cannot be trusted. A paper list and a channel outside your network still work then."
         },
         {
-          "q": "A line normally makes 250 pieces per hour, in the fallback procedure 70% of that. Recovery takes 4 weeks of 5 days with 16 production hours a day. How many fewer pieces do you make than normal?",
-          "number": 24000,
-          "tolerance": 10,
-          "unit": "pieces",
-          "hint": "First work out the loss per hour: what you normally make minus what you reach by hand. Then the number of production hours.",
-          "why": "250 × 0.30 = 75 pieces lost per hour; 4 × 5 × 16 = 320 hours; 75 × 320 = 24,000 pieces."
+          "q": "Why does a company with a practised manual fallback procedure lose less margin during a two-week MES and ERP outage?",
+          "options": [
+            "Production carries on at a reduced rate instead of stopping",
+            "The outage ends sooner, because the fallback speeds up the recovery",
+            "The insurer pays the lost margin when a fallback exists",
+            "The ERP is no longer needed after the outage"
+          ],
+          "answer": "Production carries on at a reduced rate instead of stopping",
+          "why": "With paper orders and practised people a line still makes part of its normal output. Without a fallback all of it is lost for the whole outage."
         },
         {
           "q": "Management wants to test who decides what and who calls whom in an incident, without putting production at risk. Which exercise fits?",
@@ -2866,6 +3070,46 @@ export default {
           ],
           "answer": "Open, frequent updates kept customers’ and investors’ trust",
           "why": "Hydro gave daily updates from day one. It is often cited as an example of how to do it."
+        },
+        {
+          "q": "Match each item to what it is for.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Incident response plan",
+              "Who decides what, and when the crisis team starts"
+            ],
+            [
+              "Playbook",
+              "Step-by-step plan for one scenario"
+            ],
+            [
+              "Manual fallback procedure",
+              "How production carries on without MES or ERP"
+            ],
+            [
+              "Tabletop exercise",
+              "Talking a scenario through without touching systems"
+            ]
+          ],
+          "why": "Plan, playbook, fallback and exercise each cover another part of preparing, from who decides to how production runs by hand."
+        },
+        {
+          "q": "For which of these would you write a playbook? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Ransomware on the office network",
+            "A planned maintenance stop of a line, for which no playbook is needed",
+            "Malware found in the OT network",
+            "A stolen laptop",
+            "A routine software update, for which no playbook is needed"
+          ],
+          "answers": [
+            "Ransomware on the office network",
+            "Malware found in the OT network",
+            "A stolen laptop"
+          ],
+          "why": "A playbook is for incident scenarios such as ransomware, malware in OT and a stolen laptop. A planned stop or a routine update is ordinary work."
         }
       ],
       "situation": {
@@ -2904,18 +3148,7 @@ export default {
           "term": "Tabletop exercise",
           "def": "Talking a scenario through at a table with the crisis team, without touching systems."
         }
-      ],
-      "teach": [
-        "The Norsk Hydro example: on 19 March 2019, the LockerGoga ransomware encrypted, according to later analyses, about 22,000 computers at 170 sites. Hydro disconnected plants and switched to manual work where possible; some lines stopped.\n\nThe company paid no ransom, restored from backups and communicated openly, with daily press briefings. Hydro later estimated the damage at about 800 million Norwegian kroner, roughly €80 million; earlier estimates were lower.",
-        "An incident response plan sets out in advance who decides what. Who leads (the incident manager), when the crisis team starts, and who is on it: management, IT, OT, production, communications, legal. Plus a contact list with outside parties: insurer, forensic firm, NCSC, key customers.\n\nKeep it on paper and arrange out-of-band communication: a channel that does not depend on your own network, such as a separate phone tree. Email and Teams may be down or read by the attacker.",
-        "A playbook is a step-by-step plan per scenario: ransomware, a taken-over account, malware in OT, a stolen laptop. Who does what, in which order, with which decision points.\n\nFor a Lean consultant: it is standard work for a crisis. As with changeovers: what you work out in advance, you do not have to invent under pressure.",
-        "A manual fallback procedure describes how production carries on without MES or ERP: paper work orders, printed bills of materials and recipes, handwritten labels, counting on paper. Hydro could partly do this because experienced people still knew the old manual way.\n\nAlso ask: which customers get priority if you can only make half? You do not want to make that choice for the first time in the middle of the night.",
-        "A tabletop exercise is a scenario the crisis team talks through at a table, in two to three hours, without touching systems. Many companies do one at least once a year.\n\nTypical mistakes: the plan sits in a drawer; the fallback procedure is assumed but never tried; the backups sit in the same domain and get encrypted too. Sharp question: “How many hours can we deliver without MES and ERP, and have we ever practised it?”"
-      ],
-      "example": {
-        "kind": "worked",
-        "text": "A line normally makes 400 pieces per hour. In the manual fallback procedure, with paper orders and manual checks, it reaches 55% of that. Recovering MES and ERP is expected to take two weeks of 5 days with 16 production hours a day. The margin is €4 per piece.\n\nStep 1: manually 400 × 0.55 = 220 pieces per hour, so a loss of 180 per hour. Step 2: 2 × 5 × 16 = 160 hours. Step 3: 180 × 160 = 28,800 fewer pieces. Step 4: × €4 = €115,200 lost margin. Step 5: without a fallback it would be 400 × 160 × €4 = €256,000: practice pays."
-      }
+      ]
     },
     {
       "id": "eng.cyber.contain",
@@ -2934,6 +3167,95 @@ export default {
           "why": "Attackers hijacked the update mechanism of M.E.Doc, tax software many companies in Ukraine used. After that it spread by itself."
         }
       ],
+      "parts": [
+        {
+          "id": "notpetya",
+          "title": "NotPetya",
+          "teach": [
+            "NotPetya, 27 June 2017: the malware came in through a hijacked update of M.E.Doc, Ukrainian tax software. Then it spread by itself, through the Windows flaw EternalBlue (the patch had existed since March 2017) and through admin passwords it pulled from memory.\n\nIt looked like ransomware, but was a wiper: software that destroys data beyond recovery. Shipping company Maersk reinstalled 45,000 PCs and 4,000 servers in about ten days. Total damage is estimated at more than 10 billion dollars."
+          ],
+          "why": [
+            "A trusted update channel gets past the usual defences, and a known flaw plus stolen admin passwords let the malware move between machines by itself. A wiper has no unlock, so paying changes nothing."
+          ],
+          "simpler": [
+            "Think of a poisoned parcel delivered by a trusted courier. You open it because you trust the sender, and then it spreads through the house on its own. And it was not a thief asking for money but vandalism: nothing could be bought back. Backups were the only way out."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "tools",
+          "title": "Tools that see attacks",
+          "teach": [
+            "To see attacks you need tools. EDR (endpoint detection and response) is software on PCs and servers that watches behaviour and can isolate an infected machine. A SIEM (security information and event management) collects logs centrally and looks for links.\n\nIn OT you use passive network monitoring: a system that listens in through a mirror port without disturbing PLCs. An indicator of compromise is a trace of an attack: a file fingerprint (hash), an IP address, an unknown account."
+          ],
+          "why": [
+            "No person can watch every PC and network all day, so software watches for odd behaviour and gathers traces. In OT, listening quietly is safer than probing, because a scan can upset fragile PLCs."
+          ],
+          "simpler": [
+            "Think of a building with cameras and a control room. A camera on each door watches who moves around and can lock the door by itself, while the control room collects all the recordings and spots patterns. In a plant the camera must only watch quietly, so it does not disturb the machines."
+          ],
+          "ask": [
+            "r0",
+            "r4"
+          ]
+        },
+        {
+          "id": "contain",
+          "title": "Containing and keeping evidence",
+          "teach": [
+            "Containing calls for quick decisions agreed in advance: isolate infected machines, block accounts, close the conduits between zones, especially between office and plant. In OT do not just switch off: an installation must stop in a controlled way, or can keep running safely in isolation.\n\nKeep forensic evidence before you reinstall: a copy of memory and disk, and the logs. You need it for the cause, the insurer, the police and the final report."
+          ],
+          "why": [
+            "Cutting connections stops the spread before you know everything, and traces in memory and logs vanish once you reinstall. So stop first, copy what investigators need, and only then rebuild."
+          ],
+          "simpler": [
+            "Think of a leak from a pipe. You close the main tap first and take a photo of the damage for the insurer before you start cleaning. Containment is closing the tap, and keeping evidence is taking the photo before you repair."
+          ],
+          "ask": [
+            "r5"
+          ]
+        },
+        {
+          "id": "eradicate",
+          "title": "Eradicating the cause",
+          "teach": [
+            "Eradication means removing the cause: the malware, but also the flaw and the stolen passwords. Reset all admin passwords and close the hole the attacker came in through. Otherwise you put clean systems back into an infected network and it starts again.\n\nAttackers are often inside for a while before anyone notices; in Mandiant’s yearly reports the median was 10 to 11 days in 2023–2024 and 14 days in 2025, and often much longer."
+          ],
+          "why": [
+            "If the flaw or the stolen passwords still work, the attacker walks back into clean systems. Removal means closing the way in, not only deleting the malware."
+          ],
+          "simpler": [
+            "Think of a house burgled through a broken window. You can clear the mess and replace the stolen things, but if the window stays broken the burglar returns. Eradication fixes the window and changes the keys, not only the tidying."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "After an attack a plant must reinstall 25 servers and 300 PCs. The servers go first, because accounts, files and the MES depend on them. The team does 5 servers a day, and after that 40 PCs a day.\n\nSo the servers are done after 25 / 5 = 5 days.",
+            "ask": "After how many days is everything rebuilt, and what does the comparison with Maersk teach?",
+            "reveal": "PCs: 300 / 40 = 7.5 days. Total 5 + 7.5 = 12.5 days, so about 13 working days.\n\nMaersk did 45,000 PCs in about ten days, roughly 4,500 a day, with hundreds of extra people and full effort. A mid-sized plant does not have that. Hence: know in advance what goes first, and make arrangements with a recovery partner in advance."
+          },
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "floor",
+          "title": "Agreeing it in advance",
+          "teach": [
+            "Experts debate speed against damage: separating office and plant early costs output, separating too late can cost the plant. That is why you agree it in advance.\n\nTypical mistakes: restoring backups before the way in is closed, and keeping logs for only a week, so you cannot look back to the first entry. Sharp question: “How long do we keep logs, and is that long enough to trace an attacker back to his first step?”"
+          ],
+          "why": [
+            "Speed and damage pull in opposite directions, and nobody can settle that in the middle of the night. If decisions are agreed and logs kept long enough, the choice is quick and the story can be traced."
+          ],
+          "simpler": [
+            "Think of a ship’s rules for closing the watertight doors. Closing early may flood a small cabin; closing late may sink the ship. The captain decides the rule beforehand, and the logbook keeps the story. A plant agrees in advance when to cut office from plant, and keeps logs long enough."
+          ],
+          "ask": [
+            "r1"
+          ]
+        }
+      ],
       "said": "What the forensic investigator says: “Don’t reinstall before we have a copy. And reset all admin passwords first, or they will be back tomorrow.”",
       "recall": [
         {
@@ -2948,12 +3270,15 @@ export default {
           "why": "EDR runs on the machine itself. A SIEM collects logs centrally; a firewall controls traffic between zones."
         },
         {
-          "q": "An attacker got in 23 days before discovery. Logs are kept for 14 days. For how many days of the attack are there no logs left?",
-          "number": 9,
-          "tolerance": 0.5,
-          "unit": "days",
-          "hint": "Compare how long the attacker had been inside with how far back the logs go.",
-          "why": "23 − 14 = 9 days without logs, including the very first entry. That is why many companies keep logs for at least several months."
+          "q": "An attacker got in 23 days before he was discovered, and logs are kept for 14 days. What is the problem?",
+          "options": [
+            "The logs no longer show the first entry, so the way in cannot be traced",
+            "The last 14 days are enough for an investigator",
+            "The logs are too long to search quickly",
+            "Nothing, because the backups hold the same information"
+          ],
+          "answer": "The logs no longer show the first entry, so the way in cannot be traced",
+          "why": "Without the first step you do not know which flaw or account to close. That is why many companies keep logs for at least several months."
         },
         {
           "q": "Why do you restore backups only after the way in has been closed?",
@@ -2976,6 +3301,45 @@ export default {
           ],
           "answer": "Because it was a wiper that destroyed the data",
           "why": "NotPetya pretended to be ransomware, but there was no working way to get the data back. Only reinstalling and backups helped."
+        },
+        {
+          "q": "Match each tool or term to what it does.",
+          "kind": "match",
+          "pairs": [
+            [
+              "EDR",
+              "Watches PCs and servers and can isolate a machine"
+            ],
+            [
+              "SIEM",
+              "Collects logs centrally and looks for links"
+            ],
+            [
+              "Passive network monitoring",
+              "Listens in through a mirror port without disturbing PLCs"
+            ],
+            [
+              "Indicator of compromise",
+              "A trace of an attack, such as a file fingerprint"
+            ]
+          ],
+          "why": "EDR works on the machine, a SIEM across logs, and passive monitoring listens to OT traffic. An indicator of compromise is the trace they look for."
+        },
+        {
+          "q": "In a cyber incident, which of these actions belong to the containment phase? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Isolating infected machines",
+            "Resetting admin passwords and closing the hole used",
+            "Blocking compromised accounts",
+            "Closing the connection between office and plant"
+          ],
+          "answers": [
+            "Isolating infected machines",
+            "Blocking compromised accounts",
+            "Closing the connection between office and plant"
+          ],
+          "why": "Isolating machines, blocking accounts and closing conduits stop the spread. Resetting passwords and closing the hole is eradication, which comes after."
         }
       ],
       "situation": {
@@ -3014,20 +3378,7 @@ export default {
           "term": "Eradication",
           "def": "Removing the cause: malware, the flaw and stolen passwords."
         }
-      ],
-      "teach": [
-        "NotPetya, 27 June 2017: the malware came in through a hijacked update of M.E.Doc, Ukrainian tax software. Then it spread by itself, through the Windows flaw EternalBlue (the patch had existed since March 2017) and through admin passwords it pulled from memory.\n\nIt looked like ransomware, but was a wiper: software that destroys data beyond recovery. Shipping company Maersk reinstalled 45,000 PCs and 4,000 servers in about ten days (see IT fundamentals for the cost). Total damage is estimated at more than 10 billion dollars.",
-        "To see attacks you need tools. EDR (endpoint detection and response) is software on PCs and servers that watches behaviour and can isolate an infected machine. A SIEM (security information and event management) collects logs centrally and looks for links.\n\nIn OT you use passive network monitoring: a system that listens in through a mirror port without disturbing PLCs. An indicator of compromise is a trace of an attack: a file fingerprint (hash), an IP address, an unknown account.",
-        "Containing calls for quick decisions agreed in advance: isolate infected machines, block accounts, close the conduits between zones, especially between office and plant. In OT do not just switch off: an installation must stop in a controlled way, or can keep running safely in isolation.\n\nKeep forensic evidence before you reinstall: a copy of memory and disk, and the logs. You need it for the cause, the insurer, the police and the final report.",
-        "Eradication means removing the cause: the malware, but also the flaw and the stolen passwords. Reset all admin passwords and close the hole the attacker came in through. Otherwise you put clean systems back into an infected network and it starts again.\n\nAttackers are often inside for a while before anyone notices; in Mandiant’s yearly reports the median was 10 to 11 days in 2023–2024 and 14 days in 2025, and often much longer.",
-        "Experts debate speed against damage: separating office and plant early costs output, separating too late can cost the plant. That is why you agree it in advance.\n\nTypical mistakes: restoring backups before the way in is closed, and keeping logs for only a week, so you cannot look back to the first entry. Sharp question: “How long do we keep logs, and is that long enough to trace an attacker back to his first step?”"
-      ],
-      "example": {
-        "kind": "faded",
-        "text": "After an attack a plant must reinstall 25 servers and 300 PCs. The servers go first, because accounts, files and the MES depend on them. The team does 5 servers a day, and after that 40 PCs a day.\n\nSo the servers are done after 25 / 5 = 5 days.",
-        "ask": "After how many days is everything rebuilt, and what does the comparison with Maersk teach?",
-        "reveal": "PCs: 300 / 40 = 7.5 days. Total 5 + 7.5 = 12.5 days, so about 13 working days.\n\nMaersk did 45,000 PCs in about ten days, roughly 4,500 a day, with hundreds of extra people and full effort. A mid-sized plant does not have that. Hence: know in advance what goes first, and make arrangements with a recovery partner in advance."
-      }
+      ]
     },
     {
       "id": "eng.cyber.recover",
@@ -3046,6 +3397,96 @@ export default {
           "why": "Without network and login system nothing works. After that, first what hits the customer and the bottleneck most."
         }
       ],
+      "parts": [
+        {
+          "id": "order",
+          "title": "The recovery order",
+          "teach": [
+            "The recovery order starts with the basics: network, the login system (Active Directory, which everyone logs in through) and the backup environment. Then systems by business value: what feeds the bottleneck and the customer orders, first.\n\nFor a Lean consultant this is a value stream question. Maersk could rebuild its login system because one server happened to be offline due to a power cut, and so was not hit. You do not want to count on such luck: keep an offline or immutable copy."
+          ],
+          "why": [
+            "Nothing works without network and logins, and nothing is clean without a backup environment. After that, value decides: what feeds the bottleneck and the customer orders goes first."
+          ],
+          "simpler": [
+            "Think of rebuilding a house after a fire. First the foundations, the water and the power, then the kitchen and bedrooms you need to live in, and only later the guest room. Recovery follows that order: basics, then what keeps income flowing, then the rest."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "After an attack a plant must recover. Network and login system are the basis. Then the choice between: the MES for the two bottleneck lines (€12,000 margin per hour of downtime), the ERP for shipping (€5,000 per hour, customers waiting), email (awkward, but production runs without it) and the HR system (the payroll run is in three weeks).",
+            "ask": "In what order do you recover, and why?",
+            "reveal": "Network and login system, then the MES for the bottleneck lines (€12,000 per hour), then the ERP for shipping (€5,000 per hour and customer trust), then email, and last HR, which has three weeks of slack.\n\nThe order follows the value stream and the cost per hour, not who shouts loudest. Record such an order in the plan in advance."
+          },
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "clean",
+          "title": "A clean restore",
+          "teach": [
+            "Clean restore means: restoring from a backup made before the infection, checking that the backup itself is clean, rebuilding rather than cleaning, and reconnecting step by step with extra monitoring.\n\nIn OT: compare PLC programs and recipes with a known good version before starting up. An attacker may have changed logic; that is integrity. Start up with production and safety together."
+          ],
+          "why": [
+            "Restoring a backup that already holds the malware, or the attacker’s changes, brings the attack back. So you restore from before the infection, rebuild rather than clean, and check that program logic is still the original."
+          ],
+          "simpler": [
+            "Think of replacing a spoiled batch of paint. You do not stir fresh paint into the old can: you start in a clean can and test a sample. Restoring clean means starting from a backup made before the infection, and comparing PLC programs with a known good copy."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "review",
+          "title": "The blameless review",
+          "teach": [
+            "The review afterwards works best as a blameless review: without blame, so people say honestly what happened. Do it within a few weeks. Build a timeline of facts, find the root cause with 5 whys, and record each improvement action with owner and date.\n\nFollow them up like any Lean action. A review without follow-up is theatre."
+          ],
+          "why": [
+            "People hide mistakes when they expect blame, and then the process that allowed the mistake stays broken. A blameless timeline and 5 whys reach the cause in the system, and an owner and date make it get fixed."
+          ],
+          "simpler": [
+            "Think of a pilot talking after a near miss. If he may speak freely, the airline learns what in the cockpit design or the procedure made the slip easy, and changes it. Blame would silence him, so the same slip would happen again."
+          ],
+          "ask": [
+            "r0",
+            "r5"
+          ]
+        },
+        {
+          "id": "cost",
+          "title": "Cost and insurance",
+          "teach": [
+            "The costs are large. Norsk Hydro estimated its damage at about 800 million Norwegian kroner; insurance covered part of it. After NotPetya, insurer Zurich refused Mondelez’s claim by invoking an exclusion for acts of war; the case was settled in 2022. Merck won its court case against its insurers.\n\nLesson: read the exclusions of your cyber insurance, and know what it requires in advance, such as MFA and offline backups."
+          ],
+          "why": [
+            "Damage is lost production plus investigation and overtime, minus what insurance pays, and the policy pays only within its terms. So the exclusions decide whether a big claim is paid."
+          ],
+          "simpler": [
+            "Think of a car policy with a clause that excludes damage in wartime. You find out after the accident that the small print removed the cover. Read the exclusions of a cyber policy beforehand, and know what the insurer requires, such as MFA."
+          ],
+          "ask": [
+            "r1",
+            "r3"
+          ]
+        },
+        {
+          "id": "ransom",
+          "title": "Pay the ransom?",
+          "teach": [
+            "Pay the ransom? Police and the NCSC advise against it: there is no guarantee you get your data back, and you fund the next attack. Hydro did not pay. Still, some companies pay when there is no backup; that remains a board decision with legal advice.\n\nTypical mistakes: going back to the old situation without fixing the cause, and actions without an owner. Sharp question: “Which three improvement actions from the last incident or exercise are really done?”"
+          ],
+          "why": [
+            "Paying does not guarantee the data back, and it funds the next attack. Tested backups remove the pressure to pay, so the decision rests on preparation more than on the ransom note."
+          ],
+          "simpler": [
+            "Think of a kidnapper who may or may not return what you pay for, and who will remember you as someone who pays. Authorities advise against paying. The best protection is your own copy, so you never have to negotiate."
+          ],
+          "ask": [
+            "r6"
+          ]
+        }
+      ],
       "said": "What the plant manager says in the review: “We’re not looking for someone to blame. We’re looking for why it could happen, and who takes which action.”",
       "recall": [
         {
@@ -3060,12 +3501,15 @@ export default {
           "why": "Whoever expects punishment keeps things back. Without blame the real causes surface, such as missing processes."
         },
         {
-          "q": "An attack stops the plant for 5 days, 16 production hours a day, at €10,000 per hour. Forensic investigation costs €150,000, overtime €90,000. Insurance pays €300,000. What is the net damage, in thousands of euros?",
-          "number": 740,
-          "tolerance": 1,
-          "unit": "thousand €",
-          "hint": "First add up the downtime cost: days times hours per day times cost per hour. Add the other costs and subtract the payout.",
-          "why": "5 × 16 × €10,000 = €800,000; + €150,000 + €90,000 = €1,040,000; − €300,000 = €740,000."
+          "q": "An attack stops the plant for several days. Which statement about the costs is right?",
+          "options": [
+            "Downtime, investigation and overtime add up, and a payout reduces the net damage",
+            "The lost margin is the damage; investigation and overtime are normal budget",
+            "The insurance payout is itself part of the damage",
+            "The costs stop on the day the systems run again"
+          ],
+          "answer": "Downtime, investigation and overtime add up, and a payout reduces the net damage",
+          "why": "The damage is downtime plus investigation plus overtime. An insurance payout comes off that total. Costs such as customer losses can continue after the restart."
         },
         {
           "q": "Why do you compare PLC programs with a known good version before restarting a line after an attack?",
@@ -3088,6 +3532,50 @@ export default {
           ],
           "answer": "That you must know your policy’s exclusions",
           "why": "Zurich invoked an exclusion for acts of war; the case was only settled in 2022. Insurance is only worth something if you know what it excludes."
+        },
+        {
+          "q": "Put the recovery order in sequence.",
+          "kind": "order",
+          "items": [
+            "The basics: network, login system and backup environment",
+            "The systems that feed the bottleneck and the customer orders",
+            "Systems that can wait, such as a payroll run three weeks away"
+          ],
+          "why": "You start with what everything else depends on, then what earns money, and last what has slack."
+        },
+        {
+          "q": "Match each term to what it means.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Clean restore",
+              "From a backup made before the infection, rebuilt rather than cleaned"
+            ],
+            [
+              "Blameless review",
+              "An honest account of what happened, to find the system cause"
+            ],
+            [
+              "Root cause",
+              "Found with 5 whys"
+            ],
+            [
+              "Improvement action",
+              "Recorded with an owner and a date"
+            ]
+          ],
+          "why": "A clean restore avoids bringing the attack back, and the blameless review, the root cause and dated actions make sure the system gets better."
+        },
+        {
+          "q": "A company without usable backups considers paying the ransom. What do the police and the NCSC advise?",
+          "options": [
+            "Not to pay: there is no guarantee of getting the data back, and it funds the next attack",
+            "To pay quickly, because the price rises daily",
+            "To pay when the insurer agrees, since the data are then safe",
+            "To pay half now and half once the data are back"
+          ],
+          "answer": "Not to pay: there is no guarantee of getting the data back, and it funds the next attack",
+          "why": "Paying funds the next attack and promises nothing. Some companies still pay when there is no backup; that stays a board decision with legal advice."
         }
       ],
       "situation": {
@@ -3126,20 +3614,7 @@ export default {
           "term": "Cyber insurance",
           "def": "Insurance that partly covers damage from cyber incidents, with its own conditions and exclusions."
         }
-      ],
-      "teach": [
-        "The recovery order starts with the basics: network, the login system (Active Directory, which everyone logs in through) and the backup environment. Then systems by business value: what feeds the bottleneck and the customer orders, first.\n\nFor a Lean consultant this is a value stream question. Maersk could rebuild its login system because one server happened to be offline due to a power cut, and so was not hit. You do not want to count on such luck: keep an offline or immutable copy (see IT fundamentals, backups).",
-        "Clean restore means: restoring from a backup made before the infection, checking that the backup itself is clean, rebuilding rather than cleaning, and reconnecting step by step with extra monitoring.\n\nIn OT: compare PLC programs and recipes with a known good version before starting up. An attacker may have changed logic; that is integrity. Start up with production and safety together.",
-        "The review afterwards works best as a blameless review: without blame, so people say honestly what happened. Do it within a few weeks. Build a timeline of facts, find the root cause with 5 whys, and record each improvement action with owner and date.\n\nFollow them up like any Lean action. A review without follow-up is theatre.",
-        "The costs are large. Norsk Hydro estimated its damage at about 800 million Norwegian kroner; insurance covered part of it. After NotPetya, insurer Zurich refused Mondelez’s claim by invoking an exclusion for acts of war; the case was settled in 2022. Merck won its court case against its insurers.\n\nLesson: read the exclusions of your cyber insurance, and know what it requires in advance, such as MFA and offline backups.",
-        "Pay the ransom? Police and the NCSC advise against it: there is no guarantee you get your data back, and you fund the next attack. Hydro did not pay. Still, some companies pay when there is no backup; that remains a board decision with legal advice.\n\nTypical mistakes: going back to the old situation without fixing the cause, and actions without an owner. Sharp question: “Which three improvement actions from the last incident or exercise are really done?”"
-      ],
-      "example": {
-        "kind": "faded",
-        "text": "After an attack a plant must recover. Network and login system are the basis. Then the choice between: the MES for the two bottleneck lines (€12,000 margin per hour of downtime), the ERP for shipping (€5,000 per hour, customers waiting), email (awkward, but production runs without it) and the HR system (the payroll run is in three weeks).",
-        "ask": "In what order do you recover, and why?",
-        "reveal": "Network and login system, then the MES for the bottleneck lines (€12,000 per hour), then the ERP for shipping (€5,000 per hour and customer trust), then email, and last HR, which has three weeks of slack.\n\nThe order follows the value stream and the cost per hour, not who shouts loudest. Record such an order in the plan in advance."
-      }
+      ]
     }
   ]
 };
