@@ -176,7 +176,7 @@ export default {
       pre: [
         {
           q: 'Een netbeheerder bedrijft zijn MS-net op 10 kV. Welke toegekende spanning staat er meestal op de typeplaat van de schakelinstallatie?',
-          options: ['10 kV, gelijk aan de netspanning', '6 kV, om wat veiligheidsmarge te houden', '50 kV, de hoogste die er is', '12 kV, één normstap hoger'],
+          options: ['10 kV, gelijk aan de netspanning', '17,5 kV, twee normstappen hoger', '24 kV, een toegekende spanning met ruime marge', '12 kV, één normstap hoger'],
           answer: '12 kV, één normstap hoger',
           why: 'Apparatuur krijgt een waarde voor de hoogste spanning die het net kan bereiken. Voor 10 kV-netten is dat de standaardwaarde 12 kV; voor 20 kV-netten 24 kV.',
         },
@@ -276,7 +276,7 @@ export default {
         },
         {
           q: 'Welke waarde heeft een lastscheider die ertoe doet als iemand hem op een fout inschakelt?',
-          options: ['Inschakelvermogen', 'Uitschakelvermogen voor kortsluiting', 'Een tijdtrap in seconden', 'Zijn toegekende spanning'],
+          options: ['Inschakelvermogen', 'Uitschakelvermogen voor kortsluiting', 'Zijn nominale stroom bij normaal bedrijf', 'Zijn toegekende spanning'],
           answer: 'Inschakelvermogen',
           why: 'Een lastscheider mag op een fout inschakelen, dus hij heeft een inschakelvermogen; een kortsluiting onderbreken kan hij niet.',
         },
@@ -419,20 +419,20 @@ export default {
           why: 'Klasse E gaat over de elektrische levensduur: E2 kan zijn volledige reeks kortsluitonderbrekingen doen zonder onderhoud tussendoor. Klasse M telt schakelingen, en klasse C gaat over het schakelen van condensatoren.',
         },
         {
-          q: 'Wat is de wederkerende spanning?',
+          q: 'Een vermogensschakelaar onderbreekt een kortsluiting in een wisselstroomnet. Wat is de wederkerende spanning daarbij?',
           options: ['De normale netspanning nadat de fout is afgeschakeld', 'De spanning die het relais via zijn spanningstransformator meet', 'De spanningsval langs de kabel tussen de schakelaar en de fout', 'De spanning over de contacten vlak na de stroomnuldoorgang'],
           answer: 'De spanning over de contacten vlak na de stroomnuldoorgang',
           why: 'Hij stijgt binnen microseconden; de ruimte moet dan al isoleren, anders ontsteekt de boog opnieuw.',
         },
         {
-          q: 'Waarom onderbreekt vacuüm MS-stromen zo goed?',
+          q: 'Een netbeheerder kiest vacuümschakelaars voor een MS-station. Waarom onderbreekt vacuüm MS-stromen zo goed?',
           options: ['Vacuüm geleidt geen stroom, dus er ontstaat geen boog', 'De boog wordt uitgeblazen met een straal perslucht', 'De metaaldamp slaat binnen microseconden neer', 'De contacten gaan veel wijder open dan in andere schakelaars'],
           answer: 'De metaaldamp slaat binnen microseconden neer',
           why: 'Er ontstaat wel een boog in de metaaldamp, maar de ruimte herstelt heel snel; de contacten bewegen maar zo’n centimeter.',
         },
         {
-          q: 'Wat betekent mechanische levensduurklasse M2?',
-          options: ['De schakelaar moet met de hand bediend worden', 'Hij is beproefd voor 10.000 schakelingen', 'Hij is geschikt om condensatorbanken te schakelen', 'Hij heeft zijn hele leven geen onderhoud nodig'],
+          q: 'Op de typeplaat van een vermogensschakelaar staat mechanische levensduurklasse M2. Wat betekent dat?',
+          options: ['Hij is beproefd voor 2.000 schakelingen', 'Hij is beproefd voor 10.000 schakelingen', 'Hij is geschikt om condensatorbanken te schakelen', 'Hij heeft zijn hele leven geen onderhoud nodig'],
           answer: 'Hij is beproefd voor 10.000 schakelingen',
           why: 'M1 dekt 2.000 schakelingen; M2 is voor vaak schakelen, 10.000 schakelingen.',
         },
@@ -585,13 +585,13 @@ export default {
           why: 'Elke extra bron voedt een fout: het kortsluitvermogen stijgt, terwijl de installatie niet meegroeit. Er gebeurt niets tot de eerste zware fout.',
         },
         {
-          q: 'Wat doet railsplitsing met het kortsluitvermogen?',
-          options: ['Het daalt: elke helft wordt door minder bronnen gevoed', 'Het stijgt, omdat de railsecties korter en dus sterker worden', 'Het heeft geen enkel effect', 'Het daalt, omdat de spanning op elke helft zakt'],
+          q: 'Een onderstation splitst zijn rail in twee helften. Wat doet railsplitsing met het kortsluitvermogen?',
+          options: ['Het daalt: elke helft wordt door minder bronnen gevoed', 'Het stijgt, omdat de railsecties korter en dus sterker worden', 'Het blijft gelijk, omdat de transformatoren dezelfde blijven', 'Het daalt, omdat de spanning op elke helft zakt'],
           answer: 'Het daalt: elke helft wordt door minder bronnen gevoed',
           why: 'Met de railkoppeling open wordt een fout op één helft alleen gevoed door de transformatoren op die helft. De prijs is minder reserve als een transformator uitvalt.',
         },
         {
-          q: 'Waarom is een typekeuring het beslissende bewijs voor een foutwaarde?',
+          q: 'Een fabrikant levert bij een schakelveld een typekeuring als bewijs van de foutwaarde. Waarom is die keuring het beslissende bewijs?',
           options: ['Het is goedkoper dan een berekening van het kortsluitvermogen', 'De netbeheerder doet hem op de velden die hij plaatst', 'Hij controleert de instellingen van het veld tegen het huidige net', 'Hij bewijst in een lab dat het ontwerp die stroom overleeft'],
           answer: 'Hij bewijst in een lab dat het ontwerp die stroom overleeft',
           why: 'Een waarde is alleen bewezen als het ontwerp op die stroom beproefd is; er stevig uitzien is geen bewijs.',
@@ -754,7 +754,7 @@ export default {
         },
         {
           q: 'Wat is het grootste voordeel van een gasgeïsoleerde installatie ten opzichte van een luchtgeïsoleerde?',
-          options: ['Hij is veel compacter', 'Hij heeft geen beveiligingsrelais nodig', 'Hij is goedkoper af te voeren', 'Hij werkt zonder hulpvoeding'],
+          options: ['Hij is veel compacter', 'Hij is goedkoper in aanschaf', 'Hij is goedkoper af te voeren', 'Hij is makkelijker op locatie te repareren'],
           answer: 'Hij is veel compacter',
           why: 'SF6 isoleert veel beter dan lucht, dus de delen kunnen dichter op elkaar.',
         },
@@ -917,12 +917,12 @@ export default {
         },
         {
           q: 'Waarom automatiseren netbeheerders niet elk netstation?',
-          options: ['De kosten per station wegen nergens op de ring op tegen de winst', 'Afstandsbediening werkt het best in stations die ver van het onderstation liggen', 'Meer afstandsbediende schakelaars maken de ring trager te schakelen', 'Het kost te veel; sleutelstations op de goede plekken geven al het meeste voordeel'],
+          options: ['De meeste netstations hebben geen ruimte voor een afstandsbediende schakelaar', 'Afstandsbediening werkt het best in stations die ver van het onderstation liggen', 'Meer afstandsbediende schakelaars maken de ring trager te schakelen', 'Het kost te veel; sleutelstations op de goede plekken geven al het meeste voordeel'],
           answer: 'Het kost te veel; sleutelstations op de goede plekken geven al het meeste voordeel',
           why: 'Twee of drie schakelpunten verdelen de ring in stukken die je los kunt terugschakelen.',
         },
         {
-          q: 'Wat doet een zelfherstellende ring?',
+          q: 'Een netbeheerder voert een zelfherstellende ring in voor zijn MS-net. Wat doet die ring bij een kabelstoring?',
           options: ['Hij vindt, scheidt en herstelt automatisch, vaak binnen een minuut', 'Hij repareert het defecte kabelstuk zelf, zonder dat er een monteur nodig is', 'Hij voorkomt storingen door kabels die te warm lopen vooraf af te schakelen', 'Hij vervangt de beveiligingsrelais in het onderstation door software'],
           answer: 'Hij vindt, scheidt en herstelt automatisch, vaak binnen een minuut',
           why: 'Het systeem voert de schakelstappen zelf uit in plaats van een bedrijfsvoerder.',
@@ -1069,7 +1069,7 @@ export default {
           why: 'Relais, uitschakelspoelen en afstandsbediening draaien op de batterij. Hij is berekend op uren ruststroom plus de uitschakelpulsen aan het eind, zodat de beveiliging werkt als de wisselspanning wegvalt.',
         },
         {
-          q: 'Wat doet een gesloten railkoppeling?',
+          q: 'Een onderstation heeft een koppeling tussen zijn rails die dicht staat. Wat doet die koppeling?',
           options: ['Hij splitst de rail, zodat een fout daar door minder bronnen gevoed wordt', 'Hij aardt de railsectie, zodat ploegen er veilig onderhoud aan doen', 'Hij verbindt twee railsecties, zodat de transformatoren de last delen', 'Hij meet de stroom die vanaf de HS-kant het station in gaat'],
           answer: 'Hij verbindt twee railsecties, zodat de transformatoren de last delen',
           why: 'Dicht werken beide secties en hun transformatoren samen; de prijs is een hoger kortsluitvermogen.',
@@ -1729,7 +1729,7 @@ export default {
           why: 'De transformator beperkt het kortsluitvermogen tot ongeveer zijn vermogen gedeeld door uk. Bij de helft van de uk is dat dus ruwweg twee keer zoveel; een hogere uk beperkt meer, maar geeft meer spanningsval.',
         },
         {
-          q: 'Waar dient de maximale foutstroom vooral voor?',
+          q: 'Een ontwerper rekent de maximale foutstroom uit voor een nieuw net. Waar dient de maximale foutstroom vooral voor?',
           options: ['Checken dat het relais een fout aan het eind ziet', 'De tijdtrap tussen relais instellen', 'De klantminuten van een storing berekenen', 'Installaties en kabels kiezen'],
           answer: 'Installaties en kabels kiezen',
           why: 'Apparatuur moet het ergste geval overleven; de minimale is voor de gevoeligheid van de beveiliging.',
@@ -1741,7 +1741,7 @@ export default {
           why: 'c = 1,1 voor de maximale, c = 1,0 voor de minimale in MS-netten.',
         },
         {
-          q: 'Waarom daalt de foutstroom langs een streng?',
+          q: 'De foutstroom is aan het eind van een lange MS-streng veel lager dan aan het begin. Waarom daalt de foutstroom langs een streng?',
           options: ['De relais onderweg nemen een deel van de stroom op', 'De spanningsfactor c zakt met elke kilometer', 'De kabel voegt met elke kilometer impedantie toe', 'Klanten op de streng nemen een deel van de foutstroom af'],
           answer: 'De kabel voegt met elke kilometer impedantie toe',
           why: 'Meer impedantie tussen bron en fout betekent minder stroom: de wet van Ohm.',
@@ -1880,13 +1880,13 @@ export default {
           why: 'Eilandbedrijf brengt ploegen in gevaar die verwachten dat het spanningsloos is, en kan apparatuur beschadigen. Netontkoppelbeveiliging herkent het eiland en schakelt het park binnen seconden af.',
         },
         {
-          q: 'Wat is verblinding van de beveiliging?',
+          q: 'Een studie voor een nieuw park op een streng noemt het risico van verblinding. Wat is verblinding van de beveiliging?',
           options: ['Een park op de streng laat het relais minder foutstroom zien', 'Een relais schakelt een gezonde streng af door stroom uit een park', 'Een park houdt een stuk net onder spanning nadat de schakelaar openging', 'Het scherm van een relais gaat uit als de stationsbatterij faalt'],
           answer: 'Een park op de streng laat het relais minder foutstroom zien',
           why: 'Het park levert zelf een deel van de foutstroom, dus het relais in het onderstation ziet minder en kan een fout ver weg missen of te laat afschakelen.',
         },
         {
-          q: 'Welke verandering aan de beveiliging lost onterecht afschakelen meestal op?',
+          q: 'Een park op een streng zorgt dat een gezonde streng onterecht afschakelt. Welke verandering aan de beveiliging lost dat meestal op?',
           options: ['Een hogere directe trap op de velden in het station', 'Richtingsgevoelige overstroombeveiliging op de streng', 'Een grotere zekering in het transformatorveld van het park', 'Het park afschakelen bij een spanningsdip'],
           answer: 'Richtingsgevoelige overstroombeveiliging op de streng',
           why: 'Een richtingsgevoelig relais schakelt alleen af bij stroom die naar een fout op zijn eigen streng loopt, niet bij stroom die uit het park terugkomt.',
@@ -2358,7 +2358,7 @@ export default {
       said: 'Wat engineers zeggen: “Herhaal maar: station 23, kabel naar 24, aardingsschakelaar erin. Correct, ga je gang.”',
       recall: [
         {
-          q: 'Wat doen BEI-BHS en BEI-BLS?',
+          q: 'Een aannemer hoort over BEI-BHS en BEI-BLS bij het werken in MS-stations. Wat doen die twee documenten?',
           options: ['Ze vervangen NEN 3140 en 3840', 'Ze leggen de tarieven vast voor schakelwerk door aannemers', 'Ze maken van de NEN-normen gedeelde sectorregels', 'Ze geven de schakelprogramma’s voor de Nederlandse onderstations'],
           answer: 'Ze maken van de NEN-normen gedeelde sectorregels',
           why: 'BEI bouwt op de normen en vervangt ze niet; het geeft één aanwijzingsbeleid en werkwijze over de netbeheerders heen.',
@@ -2370,7 +2370,7 @@ export default {
           why: 'Een MS-vermogensschakelaar uitrijden kan gevaarlijk misgaan; een drukknop op een bedieningslessenaar indrukken is niet zo’n handeling.',
         },
         {
-          q: 'Wat staat er in de schriftelijke overdracht van de IV aan de WV?',
+          q: 'Voordat het werk begint draagt de IV de werkplek schriftelijk over aan de WV. Wat staat er in die overdracht?',
           options: ['De naam van de monteur die de kabel repareert en de planning van de klus', 'Wat is uitgeschakeld, waar sloten en aardingen zitten en waar het veilige gebied ophoudt', 'Het schakelprogramma van het hele net en de uitslag van de laatste inspectie', 'De spanningswaarden die het bedrijfsvoeringscentrum op dat moment meet'],
           answer: 'Wat is uitgeschakeld, waar sloten en aardingen zitten en waar het veilige gebied ophoudt',
           why: 'De overdracht legt vast wat veilig is gemaakt: wat is uitgeschakeld, waar de sloten en aardingen zitten en waar het veilige gebied ophoudt.',

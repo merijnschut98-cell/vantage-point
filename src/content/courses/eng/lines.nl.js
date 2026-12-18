@@ -1668,7 +1668,7 @@ export default {
           options: [
             'Een hard alarm naast de pers',
             'Een rood lampje op het machinepaneel',
-            'Hem dagelijks schoonmaken',
+            'Een duurdere sensor met een hogere nauwkeurigheid',
             'Een interlock in de PLC die de volgende stap blokkeert',
           ],
           answer: 'Een interlock in de PLC die de volgende stap blokkeert',
@@ -3105,7 +3105,7 @@ export default {
       recall: [
         {
           q: 'Welke reeks beschrijft de performance levels van ISO 13849-1?',
-          options: ['PL 1 tot PL 5, met 1 als hoogste', 'Klasse A tot klasse C', 'Groen, oranje en rood', 'PL a tot PL e, met e als hoogste'],
+          options: ['PL 1 tot PL 5, met 1 als hoogste', 'Klasse A tot klasse C', 'SIL 1 tot SIL 4, met 4 als hoogste', 'PL a tot PL e, met e als hoogste'],
           answer: 'PL a tot PL e, met e als hoogste',
           why: 'PL a vraagt het minst van een veiligheidsfunctie, PL e het meest.',
         },
@@ -3296,13 +3296,13 @@ export default {
           why: 'Blocked betekent dat het volgende station of de buffer vol is, dus het moet zijn onderdeel vasthouden.',
         },
         {
-          q: 'Welk patroon in de machinestatussen wijst naar de verborgen bottleneck?',
+          q: 'Een lijn haalt zijn output niet en niemand weet waarom. Welk patroon in de machinestatussen wijst naar de verborgen bottleneck?',
           options: ['De hoogste draaitijd, zelden starved of blocked', 'Veel starved-tijd bij de machine', 'De laagste snelheid volgens de datasheet', 'Veel gepland onderhoud aan de machine'],
           answer: 'De hoogste draaitijd, zelden starved of blocked',
           why: 'De bottleneck is altijd aan het werk; de rest wacht op hem.',
         },
         {
-          q: 'Waarom worden microstops vaak gemist?',
+          q: 'Een geautomatiseerde lijn laat weinig stops zien, maar de output blijft laag. Waarom worden microstops vaak gemist?',
           options: [
             'Operators noteren ze als lange storingen',
             'Ze worden als omstellen geteld',
@@ -3467,7 +3467,7 @@ export default {
           why: 'Vaak herhaalde microstops tellen op tot meer verloren tijd dan een zeldzame, lange storing.',
         },
         {
-          q: 'Wat is een first-out alarm?',
+          q: 'Na één storing meldt de besturing tientallen alarmen vlak na elkaar. Wat is een first-out alarm?',
           options: ['Het eerste alarm in een keten, meestal de oorzaak', 'Het alarm dat het vaakst voorkomt', 'Het oudste alarm in de log', 'Het alarm dat een operator als eerste bevestigt'],
           answer: 'Het eerste alarm in een keten, meestal de oorzaak',
           why: 'De alarmen erna volgen eruit.',
@@ -3940,14 +3940,14 @@ export default {
           why: '€ 240.000 / € 80.000 = 3 jaar.',
         },
         {
-          q: 'Welke situatie pleit het sterkst tegen nu automatiseren?',
+          q: 'Een fabriek overweegt een nieuwe robotcel. Welke situatie pleit het sterkst tegen nu automatiseren?',
           options: ['Hoog volume en weinig varianten', 'Een krappe arbeidsmarkt', 'Een zware, repeterende taak', 'Een instabiel proces met veel afkeur'],
           answer: 'Een instabiel proces met veel afkeur',
           why: 'Automatisering vermenigvuldigt de problemen van een instabiel proces, en er is niemand die reageert.',
         },
         {
           q: 'Waarom leveren nieuwe geautomatiseerde cellen in de eerste maanden meestal niet de volle besparing?',
-          options: ['Robots moeten volgens de wet langzaam worden ingereden', 'De opstartfase duurt maanden en operators zijn nog nodig', 'Energieprijzen stijgen na de opstart', 'De terugverdientijd wordt met de verkeerde formule berekend'],
+          options: ['Robots moeten volgens de wet langzaam worden ingereden', 'De opstartfase duurt maanden en operators zijn nog nodig', 'De leverancier rekent in het eerste jaar extra voor service', 'De terugverdientijd wordt met de verkeerde formule berekend'],
           answer: 'De opstartfase duurt maanden en operators zijn nog nodig',
           why: 'Een nieuwe cel heeft vaak een paar maanden nodig om zijn doeloutput te halen.',
         },
@@ -4103,14 +4103,14 @@ export default {
           why: 'Een positieve NPV betekent dat het project meer oplevert dan het geëiste rendement.',
         },
         {
-          q: 'Wat is de restwaarde van een cel?',
+          q: 'Een bedrijf rekent een automatiseringscase door en noemt de restwaarde van de cel. Wat is de restwaarde van een cel?',
           options: ['De besparing die de cel per jaar oplevert', 'Wat hij aan het eind van het project nog waard is', 'Het opstartverlies', 'Het percentage waarmee toekomstig geld wordt verdisconteerd'],
           answer: 'Wat hij aan het eind van het project nog waard is',
           why: 'Herbruikbare robots houden waarde; productspecifieke tooling meestal niet.',
         },
         {
-          q: 'Wat laat een gevoeligheidsanalyse zien?',
-          options: ['De exacte NPV van de cel', 'Het draagvermogen dat de robot heeft', 'Hoe de NPV verandert als één aanname verandert', 'Welke integrator de laagste prijs biedt'],
+          q: 'Een analist voert een gevoeligheidsanalyse uit op een automatiseringscase. Wat laat die analyse zien?',
+          options: ['De exacte NPV van de cel', 'Hoe zeker de leverancier is van zijn offerte', 'Hoe de NPV verandert als één aanname verandert', 'Welke integrator de laagste prijs biedt'],
           answer: 'Hoe de NPV verandert als één aanname verandert',
           why: 'Zo zie je op welke aanname de case echt rust.',
         },

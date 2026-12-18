@@ -1668,7 +1668,7 @@ export default {
           options: [
             'A loud alarm next to the press',
             'A red lamp on the machine panel',
-            'Cleaning it daily',
+            'A pricier sensor with a higher accuracy',
             'An interlock in the PLC that blocks the next step',
           ],
           answer: 'An interlock in the PLC that blocks the next step',
@@ -3105,7 +3105,7 @@ export default {
       recall: [
         {
           q: 'Which range describes the performance levels of ISO 13849-1?',
-          options: ['PL 1 to PL 5, with 1 the highest', 'Class A to class C', 'Green, amber and red', 'PL a to PL e, with e the highest'],
+          options: ['PL 1 to PL 5, with 1 the highest', 'Class A to class C', 'SIL 1 to SIL 4, with 4 the highest', 'PL a to PL e, with e the highest'],
           answer: 'PL a to PL e, with e the highest',
           why: 'PL a asks the least of a safety function, PL e the most.',
         },
@@ -3296,13 +3296,13 @@ export default {
           why: 'Blocked means the next station or buffer is full, so it has to hold its part.',
         },
         {
-          q: 'Which pattern in the machine state data points to the hidden bottleneck?',
+          q: 'A line misses its output and nobody knows why. Which pattern in the machine state data points to the hidden bottleneck?',
           options: ['Highest running time, rarely starved or blocked', 'A lot of starved time', 'The lowest speed on the datasheet', 'The most planned maintenance'],
           answer: 'Highest running time, rarely starved or blocked',
           why: 'The bottleneck is always working; the others wait on it.',
         },
         {
-          q: 'Why are micro-stops often missed?',
+          q: 'An automated line shows few stops, but its output stays low. Why are micro-stops often missed?',
           options: [
             'Operators log them as long breakdowns',
             'They are counted as changeovers',
@@ -3467,7 +3467,7 @@ export default {
           why: 'Micro-stops repeated often add up to more lost time than a rare, long breakdown.',
         },
         {
-          q: 'What is a first-out alarm?',
+          q: 'After one fault the control reports dozens of alarms in a row. What is a first-out alarm?',
           options: ['The first alarm in a chain, usually the cause', 'The alarm with the most counts', 'The oldest alarm in the log', 'The alarm an operator confirms first'],
           answer: 'The first alarm in a chain, usually the cause',
           why: 'The alarms after it follow from it.',
@@ -3938,14 +3938,14 @@ export default {
           why: '€240,000 / €80,000 = 3 years.',
         },
         {
-          q: 'Which situation argues most against automating now?',
+          q: 'A factory considers a new robot cell. Which situation argues most against automating now?',
           options: ['High volume and few variants', 'A tight labour market', 'A heavy, repetitive task', 'An unstable process with high scrap'],
           answer: 'An unstable process with high scrap',
           why: 'Automation multiplies the problems of an unstable process, and no one is there to react.',
         },
         {
           q: 'Why do new automated cells usually not deliver their full savings in the first months?',
-          options: ['Robots have to be run in slowly by law', 'Ramp-up takes months and operators are still needed', 'Energy prices rise after start-up', 'The payback is calculated with the wrong formula'],
+          options: ['Robots have to be run in slowly by law', 'Ramp-up takes months and operators are still needed', 'The supplier charges extra for service in the first year', 'The payback is calculated with the wrong formula'],
           answer: 'Ramp-up takes months and operators are still needed',
           why: 'A new cell often needs a few months to reach its target output.',
         },
@@ -4096,14 +4096,14 @@ export default {
           why: 'A positive NPV means the project earns more than the required return.',
         },
         {
-          q: 'What is the residual value of a cell?',
+          q: 'A company works through an automation case and quotes the residual value of the cell. What is the residual value of a cell?',
           options: ['The saving the cell makes per year', 'What it is still worth at the project end', 'The output lost while the cell starts up', 'The rate used to discount future cash'],
           answer: 'What it is still worth at the project end',
           why: 'Reusable robots keep value; product-specific tooling usually does not.',
         },
         {
-          q: 'What does a sensitivity analysis show?',
-          options: ['The exact NPV of the cell', 'The payload the robot can carry', 'How the NPV changes when one assumption changes', 'Which integrator quotes the lowest price'],
+          q: 'An analyst runs a sensitivity analysis on an automation case. What does that analysis show?',
+          options: ['The exact NPV of the cell', 'How sure the supplier is of its quote', 'How the NPV changes when one assumption changes', 'Which integrator quotes the lowest price'],
           answer: 'How the NPV changes when one assumption changes',
           why: 'It shows which assumption the case really rests on.',
         },

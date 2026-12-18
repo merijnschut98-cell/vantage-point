@@ -176,7 +176,7 @@ export default {
       pre: [
         {
           q: 'A grid operator runs its MV network at 10 kV. Which rated voltage do you usually find on the nameplate of its switchgear?',
-          options: ['10 kV, equal to the network voltage', '6 kV, to leave a safety margin', '50 kV, the highest available', '12 kV, one standard step up'],
+          options: ['10 kV, equal to the network voltage', '17.5 kV, two standard steps up', '24 kV, a rated voltage with a wide margin', '12 kV, one standard step up'],
           answer: '12 kV, one standard step up',
           why: 'Equipment is rated for the highest voltage the network may reach. For 10 kV networks that is the standard value 12 kV; for 20 kV networks, 24 kV.',
         },
@@ -276,7 +276,7 @@ export default {
         },
         {
           q: 'Which rating does a load-break switch have that matters when someone closes it onto a fault?',
-          options: ['Making capacity', 'Breaking capacity for short circuits', 'A grading margin in seconds', 'Its rated voltage'],
+          options: ['Making capacity', 'Breaking capacity for short circuits', 'Its normal current rating', 'Its rated voltage'],
           answer: 'Making capacity',
           why: 'A load-break switch may close onto a fault, so it has a making capacity; it cannot break a short circuit.',
         },
@@ -419,20 +419,20 @@ export default {
           why: 'Class E is about electrical endurance: E2 can do its full series of fault interruptions without maintenance in between. Class M counts operations, and class C is about switching capacitors.',
         },
         {
-          q: 'What is the transient recovery voltage?',
+          q: 'A circuit breaker interrupts a short circuit in an AC network. What is the transient recovery voltage in that case?',
           options: ['The normal network voltage once the fault has been cleared', 'The voltage the relay measures through its voltage transformer', 'The voltage drop along the cable between the breaker and the fault', 'The voltage across the contacts just after the current zero'],
           answer: 'The voltage across the contacts just after the current zero',
           why: 'It rises within microseconds; the gap must already insulate, or the arc re-ignites.',
         },
         {
-          q: 'Why does vacuum interrupt MV currents so well?',
+          q: 'A grid operator picks vacuum breakers for an MV station. Why does vacuum interrupt MV currents so well?',
           options: ['Vacuum conducts no current, so no arc forms', 'The arc is blown out by a jet of compressed air', 'Its metal vapour condenses within microseconds', 'The contacts open much wider than in other breakers'],
           answer: 'Its metal vapour condenses within microseconds',
           why: 'An arc does form in the metal vapour, but the gap recovers its strength very fast; the contacts only move about a centimetre.',
         },
         {
-          q: 'What does mechanical endurance class M2 mean?',
-          options: ['The breaker must be operated by hand', 'It has been tested for 10,000 operations', 'It is rated to switch capacitor banks', 'It needs no maintenance during its life'],
+          q: 'The nameplate of a circuit breaker says mechanical endurance class M2. What does that mean?',
+          options: ['It has been tested for 2,000 operations', 'It has been tested for 10,000 operations', 'It is rated to switch capacitor banks', 'It needs no maintenance during its life'],
           answer: 'It has been tested for 10,000 operations',
           why: 'M1 covers 2,000 operations; M2 is for frequent switching, 10,000 operations.',
         },
@@ -585,13 +585,13 @@ export default {
           why: 'Every extra source feeds a fault: the fault level rises, while the switchgear does not grow with it. Nothing happens until the first heavy fault.',
         },
         {
-          q: 'What does busbar splitting do to the fault level?',
-          options: ['It lowers it: each half is fed by fewer sources', 'It raises it, because the busbar sections get shorter', 'It has no effect at all', 'It lowers it, because the voltage on each half drops'],
+          q: 'A substation splits its busbar into two halves. What does busbar splitting do to the fault level?',
+          options: ['It lowers it: each half is fed by fewer sources', 'It raises it, because the busbar sections get shorter', 'It stays the same, because the transformers stay the same', 'It lowers it, because the voltage on each half drops'],
           answer: 'It lowers it: each half is fed by fewer sources',
           why: 'With the bus coupler open, a fault on one half is fed only by the transformers on that half. The price is less backup when a transformer trips.',
         },
         {
-          q: 'Why is a type test the deciding proof of a fault rating?',
+          q: 'A manufacturer supplies a type test as proof of a panel’s fault rating. Why is that test the deciding proof?',
           options: ['It is cheaper than any calculation of the fault level', 'It is done by the grid operator on the panels it installs', 'It checks the panel’s settings against the current network', 'It proves in a lab that the design survives that current'],
           answer: 'It proves in a lab that the design survives that current',
           why: 'A rating is only proven if the design was tested at that current; looking solid is no proof.',
@@ -754,7 +754,7 @@ export default {
         },
         {
           q: 'What is the main advantage of gas-insulated switchgear over air-insulated?',
-          options: ['It is much more compact', 'It needs no protection relays', 'It is cheaper to dispose of', 'It works without auxiliary power'],
+          options: ['It is much more compact', 'It is cheaper to buy', 'It is cheaper to dispose of', 'It is easier to repair on site'],
           answer: 'It is much more compact',
           why: 'SF6 insulates far better than air, so parts can sit closer together.',
         },
@@ -917,12 +917,12 @@ export default {
         },
         {
           q: 'Why do operators not automate every secondary substation?',
-          options: ['The cost per station does not outweigh the gain anywhere on the ring', 'Remote control works best in stations far from the substation', 'More remote-controlled switches make the ring slower to switch', 'It costs too much; key stations in the right places already give most of the benefit'],
+          options: ['Most secondary substations have no room for a remote-controlled switch', 'Remote control works best in stations far from the substation', 'More remote-controlled switches make the ring slower to switch', 'It costs too much; key stations in the right places already give most of the benefit'],
           answer: 'It costs too much; key stations in the right places already give most of the benefit',
           why: 'Two or three switch points split the ring into sections that can be restored separately.',
         },
         {
-          q: 'What does a self-healing ring do?',
+          q: 'A grid operator introduces a self-healing ring for its MV network. What does that ring do after a cable fault?',
           options: ['Locates, isolates and restores automatically, often within a minute', 'Repairs the faulty cable section itself, without a technician', 'Prevents faults by switching off cables that run too warm beforehand', 'Replaces the protection relays in the substation with software'],
           answer: 'Locates, isolates and restores automatically, often within a minute',
           why: 'The system runs the switching steps itself instead of an operator.',
@@ -1069,7 +1069,7 @@ export default {
           why: 'Relays, trip coils and remote control run on the battery. It is sized for hours of quiescent current plus the trip pulses at the end, so the protection works when the AC supply is gone.',
         },
         {
-          q: 'What does a closed bus coupler do?',
+          q: 'A substation has a coupler between its busbars that is closed. What does that coupler do?',
           options: ['It splits the busbar so a fault there is fed by fewer sources', 'It earths the busbar section so crews can do maintenance on it', 'It joins two busbar sections, so the transformers share the load', 'It measures the current going into the substation from the HV side'],
           answer: 'It joins two busbar sections, so the transformers share the load',
           why: 'Closed, both sections and their transformers work together; the price is a higher fault level.',
@@ -1729,7 +1729,7 @@ export default {
           why: 'The transformer limits the fault level to about its rating divided by uk. At half the uk that is roughly twice as much; a higher uk limits more, but drops more voltage.',
         },
         {
-          q: 'What is the maximum fault current mainly used for?',
+          q: 'A designer calculates the maximum fault current for a new network. What is the maximum fault current mainly used for?',
           options: ['Checking that the relay sees a fault at the far end', 'Setting the grading margin between relays', 'Calculating the customer minutes of an outage', 'Sizing switchgear and cables'],
           answer: 'Sizing switchgear and cables',
           why: 'Equipment must survive the worst case; the minimum is for protection sensitivity.',
@@ -1741,7 +1741,7 @@ export default {
           why: 'c = 1.1 for the maximum, c = 1.0 for the minimum in MV networks.',
         },
         {
-          q: 'Why does the fault current fall along a feeder?',
+          q: 'The fault current at the end of a long MV feeder is far lower than at the start. Why does the fault current fall along a feeder?',
           options: ['The relays along the way absorb part of the current', 'The voltage factor c drops with every kilometre', 'The cable adds impedance with every kilometre', 'Customers on the feeder take part of the fault current'],
           answer: 'The cable adds impedance with every kilometre',
           why: 'More impedance between source and fault means less current: Ohm’s law.',
@@ -1880,13 +1880,13 @@ export default {
           why: 'Islanding endangers crews who expect it to be dead, and can damage equipment. Loss-of-mains protection recognises the island and trips the park within seconds.',
         },
         {
-          q: 'What is protection blinding?',
+          q: 'A study for a new park on a feeder mentions the risk of blinding. What is protection blinding?',
           options: ['A park on the feeder makes the relay see less fault current', 'A relay trips a healthy feeder because of current from a park', 'A park keeps a piece of grid live after the breaker opened', 'A relay screen goes dark when the station battery fails'],
           answer: 'A park on the feeder makes the relay see less fault current',
           why: 'The park supplies part of the fault current itself, so the substation relay sees less and may miss or delay a distant fault.',
         },
         {
-          q: 'Which protection change usually fixes sympathetic tripping?',
+          q: 'A park on a feeder makes a healthy feeder trip without cause. Which protection change usually fixes that sympathetic tripping?',
           options: ['A higher instantaneous stage on the feeder bays', 'Directional overcurrent relays on the feeder', 'A larger fuse in the park’s transformer panel', 'Switching the park off at a voltage dip'],
           answer: 'Directional overcurrent relays on the feeder',
           why: 'A directional relay trips only for current flowing out to a fault on its own feeder, not for current flowing back from the park.',
@@ -2358,7 +2358,7 @@ export default {
       said: 'What engineers say: “Repeat it back to me: station 23, cable to 24, earthing switch in. Correct, go ahead.”',
       recall: [
         {
-          q: 'What do BEI-BHS and BEI-BLS do?',
+          q: 'A contractor hears about BEI-BHS and BEI-BLS when working in MV stations. What do those two documents do?',
           options: ['They replace NEN 3140 and 3840', 'They set the tariffs for switching work by contractors', 'They turn the NEN standards into shared sector rules', 'They list the switching programmes for the Dutch substations'],
           answer: 'They turn the NEN standards into shared sector rules',
           why: 'BEI builds on the standards, it does not replace them; it gives one appointment policy and way of working across operators.',
@@ -2370,7 +2370,7 @@ export default {
           why: 'Racking out an MV breaker can go dangerously wrong; pressing a push button on a control desk is not such an action.',
         },
         {
-          q: 'What does the written handover from the IV to the WV contain?',
+          q: 'Before work starts, the IV hands the work site over to the WV in writing. What does that handover contain?',
           options: ['The name of the technician repairing the cable and the planning of the job', 'What is switched off, where the locks and earths are and where the safe area ends', 'The switching plan of the whole network and the result of the last inspection', 'The voltage values the control room measures at that moment'],
           answer: 'What is switched off, where the locks and earths are and where the safe area ends',
           why: 'The handover records what has been made safe: what is switched off, where the locks and earths are and where the safe area ends.',
