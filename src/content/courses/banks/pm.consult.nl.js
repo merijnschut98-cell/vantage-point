@@ -15,7 +15,7 @@ export default {
         'Al twintig jaar helpen wij brouwerijen en tappers in negen landen om hun bedrijfsvoering efficiënter en betrouwbaarder te laten draaien.',
         'Uw bottellijn staat per ploeg ongeveer 22 keer stil, telkens zo’n 6 minuten. U wilt in oktober onder de 10 stops per ploeg zitten.',
         'Brouwerijen staan onder druk op hun marges en operational excellence is vandaag een beslissende hefboom voor de hele sector geworden.',
-        'Deze offerte beschrijft onze aanpak in drie fasen, het team dat het werk gaat doen en de kosten die bij elke fase horen.'
+        'Deze offerte beschrijft onze aanpak in drie fasen, het team dat het werk gaat doen en de kosten per fase.'
       ],
       answer: 'Uw bottellijn staat per ploeg ongeveer 22 keer stil, telkens zo’n 6 minuten. U wilt in oktober onder de 10 stops per ploeg zitten.',
       why: 'Op pagina één besluit de sponsor of je haar probleem begrepen hebt, dus daar hoort het in haar eigen getallen. Een trend in de sector, je staat van dienst en je methode doen er allemaal toe, maar komen later in het document.'
@@ -99,7 +99,7 @@ export default {
         'Retouren worden per honderd bestellingen geteld, zodat een drukke uitverkoop het cijfer niet vertekent',
         'De bonus volgt de totale omzetgroei van de webwinkel in het contractjaar, die jij mee hebt helpen verhogen',
         'Het resultaat wordt genomen uit de ene beste week van de laatste maand van het contract',
-        'Een bescheiden bonus, alleen betaald als het retourpercentage in het laatste kwartaal onder een afgesproken niveau blijft'
+        'Een bescheiden bonus, betaald als het retourpercentage in het laatste kwartaal onder een afgesproken niveau blijft'
       ],
       answers: [
         'De bonus wordt betaald als het retourpercentage nadat het werk klaar is “duidelijk lager dan eerder” is',
@@ -119,7 +119,7 @@ export default {
         'Vooraf schriftelijk afspreken dat de controller van de klant de methode bepaalt en de berekening doet',
         'Aan het eindrapport een zin toevoegen dat een deel van de fee afhangt van de besparing',
         'Een collega uit haar eigen kantoor de berekening van de besparing laten nakijken voordat die gefactureerd wordt',
-        'Elk besparingsbedrag met een tiende naar beneden afronden, zodat de klant altijd een voorzichtige claim ziet, hoe het project ook afloopt'
+        'Besparingsbedragen met een tiende naar beneden afronden, zodat de klant een voorzichtige claim ziet, hoe het project ook afloopt'
       ],
       answer: 'Vooraf schriftelijk afspreken dat de controller van de klant de methode bepaalt en de berekening doet',
       close: 'Aan het eindrapport een zin toevoegen dat een deel van de fee afhangt van de besparing',
@@ -169,7 +169,7 @@ export default {
         'Een vaste prijs voor een eerste fase van 10 dagen, daarna nacalculatie met een maximum dat je baseert op wat je vond',
         'Een vaste prijs voor de volle 55 dagen van de bovengrens, zodat de klant een zekere rekening heeft en jij het onbekende draagt',
         'Een vaste prijs voor 20 dagen, waarbij jij de uitloop zelf draagt als de schatting te laag blijkt',
-        'Een dagtarief zonder plafond, zodat elke dag die je werkt betaald wordt'
+        'Een dagtarief zonder plafond, zodat de dagen die je werkt betaald worden'
       ],
       answer: 'Een vaste prijs voor een eerste fase van 10 dagen, daarna nacalculatie met een maximum dat je baseert op wat je vond',
       close: 'Een vaste prijs voor de volle 55 dagen van de bovengrens, zodat de klant een zekere rekening heeft en jij het onbekende draagt',
@@ -304,15 +304,15 @@ export default {
       kind: 'all',
       q: 'Welke van deze klantproblemen zijn eerder een warboel dan een puzzel, in de zin van Schein? Selecteer alles wat past.',
       options: [
-        'Waarom één verpakkingsmachine op één lijn elke middag oververhit raakt, terwijl er sensorlogs zijn en één storing wordt vermoed',
+        'Waarom één verpakkingsmachine op één lijn in de middaguren oververhit raakt, terwijl er sensorlogs zijn en één storing wordt vermoed',
         'De klantenservices van twee nutsbedrijven samenvoegen, terwijl systemen, doelen en managers veranderen en niemand weet wat succes is',
         'Een goedkeuringsketen van 12 stappen terugbrengen tot de stappen die de wet echt vereist, met de wettekst bij de hand',
-        'Een universiteit die “een betere studentervaring” wil, terwijl afdelingen, financieringsregels en verwachtingen van studenten steeds verschuiven',
+        'Een universiteit die “een betere studentervaring” wil, terwijl afdelingen, financieringsregels en verwachtingen van studenten blijven verschuiven',
         'Of het prognosemodel de vraag in de winter onderschat, wat je kunt toetsen aan de data van de laatste vijf winters'
       ],
       answers: [
         'De klantenservices van twee nutsbedrijven samenvoegen, terwijl systemen, doelen en managers veranderen en niemand weet wat succes is',
-        'Een universiteit die “een betere studentervaring” wil, terwijl afdelingen, financieringsregels en verwachtingen van studenten steeds verschuiven'
+        'Een universiteit die “een betere studentervaring” wil, terwijl afdelingen, financieringsregels en verwachtingen van studenten blijven verschuiven'
       ],
       why: 'Een puzzel heeft een afgebakende vraag en een antwoord dat je kunt toetsen: een vermoede storing, een wettelijk minimum, een model getoetst aan oude data. Een warboel blijft veranderen, heeft veel oorzaken en geen vaste definitie van succes, zoals bij het samenvoegen van twee servicedesks of een vage wens naar een betere studentervaring.'
     },
@@ -325,12 +325,12 @@ export default {
       q: 'De COO van een winkelketen vraagt je om een plan om “het moreel en de prestaties in de winkels te herstellen”. Jij vermoedt een warboel: de resultaten verschillen per regio, managers wisselen steeds en niemand is het eens over de oorzaak. Welk voorstel is het beste, in de lijn van Schein?',
       options: [
         'Een programma van zes maanden in vier fasen, met het plan vooraf vastgelegd zodat de COO het eindbeeld kan zien',
-        'Eerst een enquête onder alle 4.000 medewerkers, zodat de diagnose op volledige en betrouwbare data van elke winkel rust voordat er iets in de winkels verandert',
+        'Eerst een enquête onder de 4.000 medewerkers, zodat de diagnose rust op volledige en betrouwbare data uit de winkels voordat er iets verandert',
         'Twee weken in drie heel verschillende winkels, daarna één kleine proef die de COO en jij samen kiezen, en een evaluatie van wat die deed',
-        'Een leiderschapsworkshop om de gewenste cultuur af te spreken, gevolgd door een uitrol van de workshopresultaten naar alle winkels'
+        'Een leiderschapsworkshop om de gewenste cultuur af te spreken, gevolgd door een uitrol van de workshopresultaten in de hele keten'
       ],
       answer: 'Twee weken in drie heel verschillende winkels, daarna één kleine proef die de COO en jij samen kiezen, en een evaluatie van wat die deed',
-      close: 'Eerst een enquête onder alle 4.000 medewerkers, zodat de diagnose op volledige en betrouwbare data van elke winkel rust voordat er iets in de winkels verandert',
+      close: 'Eerst een enquête onder de 4.000 medewerkers, zodat de diagnose rust op volledige en betrouwbare data uit de winkels voordat er iets verandert',
       why: 'In een warboel kun je het effect van een groot plan niet voorspellen, dus zet je samen een kleine stap, kijk je wat die doet en kies je de volgende; de stap zelf is deel van de diagnose. Een vast programma of een volledige enquête gaat ervan uit dat het probleem stilstaat, en een workshopresultaat uitrollen slaat het kijken over.'
     },
     {
@@ -343,7 +343,7 @@ export default {
       options: [
         'Het hem onder vier ogen en duidelijk vertellen, met de feiten, op het vertrouwen dat je hebt opgebouwd, en dan bespreken wat te doen',
         'Het in het volgende rapport voor de stuurgroep zetten, met de volledige tabel met cijfers, en de cijfers in de vergadering voor zich laten spreken',
-        'Er eerst losjes op zinspelen in een gesprekje, zodat hij zelf tot de conclusie kan komen en zijn gezicht kan redden',
+        'Er eerst losjes op zinspelen in een gesprekje over zijn project, zodat hij zelf tot de conclusie kan komen en zijn gezicht kan redden',
         'Een collega vragen de boodschap te brengen, omdat je te dicht bij hem staat om objectief te zijn'
       ],
       answer: 'Het hem onder vier ogen en duidelijk vertellen, met de feiten, op het vertrouwen dat je hebt opgebouwd, en dan bespreken wat te doen',
@@ -396,7 +396,7 @@ export default {
       q: 'Een pakketbedrijf wil dat je uitzoekt waarom bezorgingen aan huis te laat zijn. Het biedt je twee jaar GPS-historie per chauffeur aan, met namen en privéadressen. Welke dataverzoeken passen bij de vraag? Selecteer alles wat past.',
       options: [
         'Vertraging per dag en depot over de laatste zes maanden, uit het planningssysteem',
-        'De volledige GPS-historie van elke chauffeur, voor het geval er nog een vraag opkomt',
+        'De volledige GPS-historie van de chauffeurs, voor het geval er nog een vraag opkomt',
         'Geplande en werkelijke aankomsttijd per route, met de chauffeurs vervangen door codes',
         'De privéadressen van de chauffeurs, om te zien hoe ver ze naar het depot rijden',
         'De namen van de chauffeurs met de meeste late stops, om hen aan te spreken'
@@ -437,11 +437,11 @@ export default {
       options: [
         'Ze verwijderen zoals afgesproken, en de klant schriftelijk vragen als je iets wilt houden',
         'Ze houden, want gepseudonimiseerde data zijn geen persoonsgegevens meer',
-        'Ze bewaren in een versleutelde map in je eigen cloudopslag, waar alleen jij bij kunt',
+        'Ze bewaren in een versleutelde map in je eigen cloudopslag, waar jij zelf de sleutel van hebt',
         'Ze zonder de codes doorgeven aan de andere klant, zodat die zijn eigen stops ermee kan vergelijken'
       ],
       answer: 'Ze verwijderen zoals afgesproken, en de klant schriftelijk vragen als je iets wilt houden',
-      close: 'Ze bewaren in een versleutelde map in je eigen cloudopslag, waar alleen jij bij kunt',
+      close: 'Ze bewaren in een versleutelde map in je eigen cloudopslag, waar jij zelf de sleutel van hebt',
       why: 'De overeenkomst zegt waar data staan en wanneer ze weg gaan, en wat je bij de ene klant leert blijft daar. Gepseudonimiseerde data zijn nog altijd tot mensen te herleiden, en een privécloud is niet waar de overeenkomst de data laat staan. Wil je iets houden of hergebruiken, vraag dan eerst schriftelijk de klant.'
     },
     {
@@ -471,7 +471,7 @@ export default {
       options: [
         'De sponsor vraagt je de drie slechtst scorende afdelingen uit een grafiek te halen voordat die naar de raad van bestuur gaat, zodat de boodschap helder blijft',
         'Een teamleider vertelt je in vertrouwen dat ze van plan is te vertrekken, en de sponsor vraagt of er sleutelpersonen weg kunnen gaan',
-        'Je wordt gevraagd vijf dagen te factureren die nooit gewerkt zijn, zodat het werk binnen de budgetpost van de klant voor dit kwartaal blijft',
+        'Je wordt gevraagd vijf dagen te factureren die niet gewerkt zijn, zodat het werk binnen de budgetpost van de klant voor dit kwartaal blijft',
         'Het rooster dat het meest bespaart botst met schooltijden voor 15 operators; een mildere variant bespaart een derde minder. De sponsor vraagt wat je aanraadt'
       ],
       answers: [
@@ -505,13 +505,13 @@ export default {
       kind: 'best',
       q: 'Je trad terug uit een opdracht na een meningsverschil over een rapport. Maanden later vraagt een journalist die over het adviesvak schrijft waarom je die opdracht verliet. Wat is het beste antwoord?',
       options: [
-        'Een korte versie van wat er gebeurde met alle namen weggelaten, want een lezer kan toch niet weten over welke klant het ging',
+        'Een korte versie van wat er gebeurde met de namen weggelaten, want een lezer kan toch niet weten over welke klant het ging',
         'Dat je niet over zaken van een voormalige klant praat, en dat de opdracht uiteindelijk niet goed paste',
         'Het hele verhaal, omdat je de opdracht hebt verlaten, er niet meer aan gebonden bent en de feiten aan jouw kant liggen',
         'Het verhaal “off the record”, nadat hij heeft beloofd dat het niet wordt gedrukt'
       ],
       answer: 'Dat je niet over zaken van een voormalige klant praat, en dat de opdracht uiteindelijk niet goed paste',
-      close: 'Een korte versie van wat er gebeurde met alle namen weggelaten, want een lezer kan toch niet weten over welke klant het ging',
+      close: 'Een korte versie van wat er gebeurde met de namen weggelaten, want een lezer kan toch niet weten over welke klant het ging',
       why: 'Vertrouwelijkheid duurt voort nadat je weg bent. Ook zonder namen kunnen lezers vaak raden wie bedoeld wordt, en “off the record” beschermt niets zodra je het gezegd hebt. Een kort, neutraal antwoord houdt je naam en de informatie van de klant veilig.'
     },
     {
@@ -542,7 +542,7 @@ export default {
         'Bij de afsluiting, in twee zinnen met wat je zag, en vragen of ze erover willen praten',
         'Halverwege het project bij de sponsor aandringen op een bredere scope, zodat jij het ook kunt oplossen',
         'In je eindrapport, in een korte paragraaf met overige observaties en het bewijs erbij',
-        'In elk weekoverleg opnieuw, tot de sponsor akkoord gaat met een tweede project',
+        'Weekoverleg na weekoverleg opnieuw, tot de sponsor akkoord gaat met een tweede project',
         'De gegevens zelf een paar avonden nakijken en de bevindingen als gratis extraatje overhandigen'
       ],
       answers: [
@@ -629,7 +629,7 @@ export default {
       options: [
         'Wachttijden dalen sneller als de ontslagplanner onder de afdeling valt in plaats van onder het bedbureau',
         'Waarom operational excellence belangrijker is dan ooit in een sector onder druk',
-        'Vijf trends in magazijnautomatisering die elke fabrieksdirecteur in 2027 zou moeten kennen',
+        'Vijf trends in magazijnautomatisering die een fabrieksdirecteur in 2027 zou moeten kennen',
         'De meeste veiligheidsvoorraad dient om de politiek rond de prognose te dekken, niet om vraagschommelingen',
         'Wat we leerden van twintig jaar verbeterprojecten in industrie en gezondheidszorg',
         'Stop met rapporteren van de gemiddelde doorlooptijd: die verbergt de orders die je klant pijn doen'
@@ -670,7 +670,7 @@ export default {
       kind: 'best',
       q: 'Een prospect zegt: “Waarom zou ik je betalen voor het beoordelingsmodel? Je geeft het gewoon weg in je artikel.” Wat is het beste antwoord?',
       options: [
-        'Je hebt gelijk, ik haal het model uit het artikel en bied het alleen aan klanten aan',
+        'Je hebt gelijk, ik haal het model uit het artikel en bied het aan klanten aan',
         'Het model in het artikel is maar een vereenvoudigde versie; het volledige model hoort bij de betaalde methode die ik met klanten gebruik',
         'Het artikel is marketing, en de echte waarde van mijn werk zit in methoden die ik niet publiceer',
         'Het model is het makkelijke deel; het werk is het vullen met je eigen data en je mensen het resultaat laten gebruiken'
@@ -708,13 +708,13 @@ export default {
       q: 'Je jaaromzet is €210.000. Je grootste klant betaalt €84.000 en je tweede €60.000. Welke conclusie is de beste?',
       options: [
         'Het is prima: het gebruikelijke waarschuwingsniveau is de helft van je omzet, en met 40% zit je daar ruim onder en hoef je niets te doen',
-        'Concentratie telt alleen als twee klanten samen boven de helft van je omzet komen, en hier doen ze dat, met 69%, dus je moet meteen bijsturen',
+        'De norm is dat twee klanten samen boven de helft van je omzet uitkomen, en hier doen ze dat, met 69%, dus je moet meteen bijsturen',
         'Het is een juridisch probleem: boven 25% behandelt de Belastingdienst je als werknemer',
         'Bij 40% zit je boven de vuistregel van een derde, dus begin het terug te brengen, want het maakt nee zeggen moeilijker'
       ],
       answer: 'Bij 40% zit je boven de vuistregel van een derde, dus begin het terug te brengen, want het maakt nee zeggen moeilijker',
       close: 'Het is prima: het gebruikelijke waarschuwingsniveau is de helft van je omzet, en met 40% zit je daar ruim onder en hoef je niets te doen',
-      why: '€84.000 is 40% van €210.000. De gangbare vuistregel zegt dat één klant boven ongeveer een derde een risico is, en zeker boven de helft, omdat verlies hard aankomt en nee zeggen tegen die klant moeilijk wordt, wat je onafhankelijkheid kost. Het is een vuistregel, geen wet, en schijnzelfstandigheid hangt af van hoe je werkt, niet van een percentage.'
+      why: '€84.000 is 40% van €210.000. De gangbare vuistregel zegt dat één klant boven ongeveer een derde een risico is, en zeker boven de helft, omdat verlies hard aankomt en nee zeggen tegen die klant moeilijk wordt, wat je onafhankelijkheid kost. De vuistregel kijkt naar je grootste klant, niet naar twee klanten samen. De vuistregel kijkt naar je grootste klant, niet naar twee klanten samen. Het is een vuistregel, geen wet, en schijnzelfstandigheid hangt af van hoe je werkt, niet van een percentage.'
     },
     {
       id: 'b41',
@@ -743,7 +743,7 @@ export default {
         'Het advies geven dat de data ondersteunen en niets melden, want het andere project heeft niets met deze vraag te maken',
         'Adviseren niet te verlengen, zodat niemand kan zeggen dat je de leverancier bevoordeelt',
         'De klant vóór je advies schriftelijk melden dat je kantoor een project voor de leverancier doet, en dan je advies met onderbouwing geven',
-        'Weigeren over de verlenging te adviseren, want je kantoor verdient aan de leverancier en de klant zou je motieven nooit zeker kunnen weten'
+        'Weigeren over de verlenging te adviseren, want je kantoor verdient aan de leverancier en de klant zou je motieven niet zeker kunnen weten'
       ],
       answer: 'De klant vóór je advies schriftelijk melden dat je kantoor een project voor de leverancier doet, en dan je advies met onderbouwing geven',
       close: 'Het advies geven dat de data ondersteunen en niets melden, want het andere project heeft niets met deze vraag te maken',

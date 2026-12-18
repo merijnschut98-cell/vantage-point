@@ -10,11 +10,11 @@ export default {
       q: 'After a first meeting, a brewery’s sales director asks you for a proposal. She says the bottling line stops about 22 times per shift, around 6 minutes each time, and she wants fewer than 10 stops per shift by October. Which opening for page one of your proposal works best?',
       options: [
         'For twenty years we have helped breweries and bottlers in nine countries to run their operations more efficiently and more reliably.',
-        'Your bottling line stops about 22 times per shift, around 6 minutes each. You want fewer than 10 stops per shift by October.',
+        'Your bottling line stops about 22 times per shift, for around 6 minutes a time. You want fewer than 10 stops per shift by October.',
         'Breweries are under pressure on their margins, and operational excellence has become a decisive lever for the sector.',
-        'This proposal sets out our approach in three phases, the team that will carry out the work and the fees that belong to each phase.'
+        'This proposal sets out our approach in three phases, the team that will carry out the work and the fees per phase.'
       ],
-      answer: 'Your bottling line stops about 22 times per shift, around 6 minutes each. You want fewer than 10 stops per shift by October.',
+      answer: 'Your bottling line stops about 22 times per shift, for around 6 minutes a time. You want fewer than 10 stops per shift by October.',
       why: 'On page one the sponsor decides whether you understood her problem, so it should be told back in her own numbers. A sector trend, your track record and your method all matter, but they come later in the document.'
     },
     {
@@ -105,7 +105,7 @@ export default {
         'Returns are counted per hundred orders, so that a busy sale does not distort the figure',
         'The bonus follows the shop’s total revenue growth in the contract year, which you helped to raise',
         'The result is taken from the single best week of the final month of the contract',
-        'The bonus is a modest part of the fee, paid only if the return rate stays below an agreed level in the final quarter'
+        'The bonus is a modest part of the fee, paid if the return rate stays below an agreed level in the final quarter'
       ],
       answers: [
         'The bonus is paid if the return rate is “clearly lower than before” once the work has been finished',
@@ -123,12 +123,12 @@ export default {
       q: 'A consultant proposes a fee of which 40% is a success fee on savings that she helps to calculate. Which safeguard for her independence is best?',
       options: [
         'Agree in writing, before the work starts, that the client’s controller sets the method and does the calculation',
-        'Add a sentence to the final report stating that part of her fee depends on the savings, so that every reader can see the interest',
+        'Add a sentence to the final report stating that part of her fee depends on the savings, so that readers can see the interest',
         'Have a colleague from her own firm review the savings calculation before it is invoiced',
-        'Round every savings figure down by a tenth, so that the client always sees a cautious claim, however the project turns out'
+        'Round savings figures down by a tenth, so that the client sees a cautious claim, however the project turns out'
       ],
       answer: 'Agree in writing, before the work starts, that the client’s controller sets the method and does the calculation',
-      close: 'Add a sentence to the final report stating that part of her fee depends on the savings, so that every reader can see the interest',
+      close: 'Add a sentence to the final report stating that part of her fee depends on the savings, so that readers can see the interest',
       why: 'The risk is that your income depends on a number you help to measure. The cleanest safeguard takes the measuring out of your hands: the method is agreed before the work and the client’s controller does the calculation. Disclosure at the end, review by your own firm and a self-imposed discount all leave you in control of the number.'
     },
     {
@@ -175,7 +175,7 @@ export default {
         'A fixed price for a first phase of 10 days, then time and materials with a not-to-exceed amount set from what you found',
         'A fixed price for the full 55 days of the upper estimate, so that the client has a certain bill and you carry the unknown',
         'A fixed price for 20 days, with any overrun absorbed by you if the estimate proves too low',
-        'A day rate without a ceiling, so that every day you work is paid'
+        'A day rate without a ceiling, so that the days you work get paid'
       ],
       answer: 'A fixed price for a first phase of 10 days, then time and materials with a not-to-exceed amount set from what you found',
       close: 'A fixed price for the full 55 days of the upper estimate, so that the client has a certain bill and you carry the unknown',
@@ -313,7 +313,7 @@ export default {
       kind: 'all',
       q: 'Which of these client problems are more a mess than a puzzle, in Schein’s sense? Select all that apply.',
       options: [
-        'Why one packaging machine on a single line overheats every afternoon, when sensor logs exist and one fault is suspected',
+        'Why one packaging machine on a single line overheats in the afternoons, when sensor logs exist and one fault is suspected',
         'Merging the customer desks of two utilities, while systems, targets and managers keep changing and nobody agrees what success is',
         'Cutting a 12-step approval chain down to the steps the law actually requires, with the legal text at hand',
         'A university that wants “a better student experience”, while departments, funding rules and student expectations keep shifting',
@@ -337,12 +337,12 @@ export default {
       q: 'The COO of a retail chain asks you for a plan to “fix morale and performance in the stores”. You suspect a mess: results vary by region, managers keep changing and nobody agrees on the cause. Which proposal fits Schein’s way best?',
       options: [
         'A programme of six months in four phases, with the plan fixed up front so that the COO can see the end state',
-        'A survey of all 4,000 employees first, so that the diagnosis rests on complete, reliable data from every store before anything in the stores is changed',
+        'A survey of the 4,000 employees first, so that the diagnosis rests on complete, reliable data from the stores before anything is changed',
         'Two weeks in three very different stores, then one small trial that the COO and you choose together, and a review of what it did',
-        'A leadership workshop to agree the target culture, followed by a rollout of the workshop results to all stores'
+        'A leadership workshop to agree the target culture, followed by a rollout of the workshop results across the whole chain'
       ],
       answer: 'Two weeks in three very different stores, then one small trial that the COO and you choose together, and a review of what it did',
-      close: 'A survey of all 4,000 employees first, so that the diagnosis rests on complete, reliable data from every store before anything in the stores is changed',
+      close: 'A survey of the 4,000 employees first, so that the diagnosis rests on complete, reliable data from the stores before anything is changed',
       why: 'In a mess you cannot predict the effect of a big plan, so you take a small step together, watch what it does and choose the next one; the step itself is part of the diagnosis. A fixed programme or a full survey assumes the problem holds still, and rolling out a workshop result skips the watching.'
     },
     {
@@ -355,7 +355,7 @@ export default {
       options: [
         'Tell him privately and plainly, with the facts, using the trust you have built, and then discuss what to do',
         'Put it in the next steering group report, with the full table of figures, and let the numbers speak for themselves in the meeting',
-        'Hint at it in a casual chat first, so that he can reach the conclusion on his own and keep his face',
+        'Hint at it in a casual chat about his project first, so that he can reach the conclusion on his own and keep his face',
         'Ask a colleague to bring the message, because you are too close to him to be objective'
       ],
       answer: 'Tell him privately and plainly, with the facts, using the trust you have built, and then discuss what to do',
@@ -408,9 +408,9 @@ export default {
       q: 'A parcel company wants you to find out why home deliveries are late. It offers you two years of GPS history per driver, with names and home addresses. Which data requests fit the question? Select all that apply.',
       options: [
         'Delay per day and depot over the last six months, from the depot’s planning system',
-        'The full GPS history of every driver, in case another question comes up',
+        'The full GPS history of the drivers, in case another question comes up',
         'Planned and actual arrival time per route, with the drivers replaced by codes',
-        'The drivers’ home addresses, to see how far each drives to the depot',
+        'The drivers’ home addresses, to see how far they drive to the depot',
         'The names of the drivers with the most late stops, to talk to them'
       ],
       answers: [
@@ -449,11 +449,11 @@ export default {
       options: [
         'Delete them as agreed, and ask the client in writing if you want to keep anything',
         'Keep them, since pseudonymised data is no longer personal data',
-        'Keep them in an encrypted folder in your own cloud storage, where only you can read them',
+        'Keep them in an encrypted folder in your own cloud storage, where you hold the key',
         'Pass them on to the other client without the codes, so that it can compare its own stops with them'
       ],
       answer: 'Delete them as agreed, and ask the client in writing if you want to keep anything',
-      close: 'Keep them in an encrypted folder in your own cloud storage, where only you can read them',
+      close: 'Keep them in an encrypted folder in your own cloud storage, where you hold the key',
       why: 'The agreement says where data lives and when it goes, and what you learn at one client stays there. Pseudonymised data can still be traced back to people, and a private cloud is not where the agreement lets the data live. If you want to keep or reuse anything, ask the client in writing first.'
     },
     {
@@ -483,7 +483,7 @@ export default {
       options: [
         'The sponsor asks you to remove the three worst-scoring departments from a chart before it goes to the board, so that the message stays clear',
         'A team lead tells you in confidence that she plans to leave, and the sponsor asks whether any key people might go',
-        'You are asked to invoice five days that were never worked, so that the work stays within the client’s budget line for this quarter',
+        'You are asked to invoice five days that were not worked, so that the work stays within the client’s budget line for this quarter',
         'The rota that saves the most clashes with school hours for 15 operators; a gentler one saves a third less. The sponsor asks which you recommend'
       ],
       answers: [
@@ -517,13 +517,13 @@ export default {
       kind: 'best',
       q: 'You withdrew from an assignment after a disagreement over a report. Months later, a journalist writing about the consulting trade asks why you left that assignment. What is the best answer?',
       options: [
-        'A short version of what happened with all names left out, since a reader cannot tell which client it was about',
+        'A short version of what happened with the names left out, since a reader cannot tell which client it was about',
         'That you do not discuss a former client’s affairs, and that the assignment was not the right fit in the end',
         'The full story, because you have left the assignment and are no longer bound by it, and the facts are on your side',
         'The story off the record, after he has promised that it will not be printed'
       ],
       answer: 'That you do not discuss a former client’s affairs, and that the assignment was not the right fit in the end',
-      close: 'A short version of what happened with all names left out, since a reader cannot tell which client it was about',
+      close: 'A short version of what happened with the names left out, since a reader cannot tell which client it was about',
       why: 'Confidentiality continues after you leave. Even without names, readers can often tell who is meant, and “off the record” protects nothing once you have said it. A short, neutral answer keeps your name and the client’s information safe.'
     },
     {
@@ -554,7 +554,7 @@ export default {
         'At the close-out meeting, in two sentences with what you saw, asking whether they want to talk about it',
         'Midway through the project, press the sponsor to widen the scope so that you can fix it too',
         'In your final report, in a short section of other observations, with the evidence',
-        'In every weekly meeting, until the sponsor agrees to a second project',
+        'Again and again in the weekly meetings, until the sponsor agrees to a second project',
         'Check the records yourself on a few evenings and hand over the findings as a free extra'
       ],
       answers: [
@@ -589,7 +589,7 @@ export default {
       q: 'You aim for a yearly revenue of €175,000 at €1,400 a day. You have about 210 working days, and selling, admin and learning will take 40% of them. Which conclusion about the numbers is best?',
       options: [
         'It is easy: the 210 days available leave plenty of room for the 125 billable days that you need',
-        'It is not possible: only 40% of the 210 days is left to bill, which is 84 days, far too few',
+        'It is not possible: just 40% of the 210 days is left to bill, which is 84 days, far too few',
         'It is not possible: at €1,400 a day you would need 175 billable days, and you have fewer than that',
         'It is just possible, with no slack: you need 125 billable days and can bill about 126 of them'
       ],
@@ -641,7 +641,7 @@ export default {
       options: [
         'Waiting times fall faster when the discharge planner reports to the ward, not to the bed office',
         'Why operational excellence matters more than ever in a sector under pressure',
-        'Five trends in warehouse automation that every plant manager should know about in 2027',
+        'Five trends in warehouse automation that a plant manager should know about in 2027',
         'Most safety stock is held to cover forecast politics, not demand variation',
         'What we learned from twenty years of improvement projects in industry and healthcare',
         'Stop reporting average lead time: it hides the orders that hurt your customer'
@@ -661,14 +661,14 @@ export default {
       kind: 'all',
       q: 'You want to write an article about a project at a regional bus operator, the only one in its province with an electric depot. Which details in your draft would still make the client recognisable, even with its name left out? Select all that apply.',
       options: [
-        'That it is the only operator in its province with an electric depot',
+        'That it is the sole operator in its province with an electric depot',
         'That late departures fell by about a third in five months',
         'The name of the town where the depot stands',
         'That the main cause was the way break rosters were built',
         'The exact fleet size, 143 buses, and the date the depot opened'
       ],
       answers: [
-        'That it is the only operator in its province with an electric depot',
+        'That it is the sole operator in its province with an electric depot',
         'The name of the town where the depot stands',
         'The exact fleet size, 143 buses, and the date the depot opened'
       ],
@@ -682,7 +682,7 @@ export default {
       kind: 'best',
       q: 'A prospect says: “Why would I pay you for the assessment template? You give it away in your article.” What is the best reply?',
       options: [
-        'You are right, I will take the template out of the article and offer it only to clients',
+        'You are right, I will take the template out of the article and offer it to clients',
         'The template in the article is a simplified version; the complete template is part of the paid method I use with clients',
         'The article is marketing, and the real value of my work lies in methods that I do not publish',
         'The template is the easy part; the work is filling it with your own data and getting your people to act on it'
@@ -717,13 +717,13 @@ export default {
       q: 'Your yearly revenue is €210,000. Your biggest client pays €84,000 and your second €60,000. Which conclusion is best?',
       options: [
         'It is fine: the usual warning level is half of your revenue, and at 40% you are comfortably below that level of concern',
-        'Concentration only matters when two clients together pass half of your revenue, and here they do, at 69%, so you must cut back at once',
+        'The threshold is that two clients together pass half of your revenue, and here they do, at 69%, so you must cut back at once',
         'It is a legal problem: above 25% the tax authority treats you as an employee',
         'At 40% you are above the one-third rule of thumb, so start bringing it down, because it makes saying no harder'
       ],
       answer: 'At 40% you are above the one-third rule of thumb, so start bringing it down, because it makes saying no harder',
       close: 'It is fine: the usual warning level is half of your revenue, and at 40% you are comfortably below that level of concern',
-      why: '€84,000 is 40% of €210,000. The common rule of thumb says one client above about a third is a risk, and certainly above half, because losing it hurts and saying no to it gets hard, which costs independence. It is a rule of thumb, not a law, and false self-employment depends on how you work, not on a percentage.'
+      why: '€84,000 is 40% of €210,000. The common rule of thumb says one client above about a third is a risk, and certainly above half, because losing it hurts and saying no to it gets hard, which costs independence. The rule looks at your biggest client, not at two clients added together. The rule looks at your biggest client, not at two clients added together. It is a rule of thumb, not a law, and false self-employment depends on how you work, not on a percentage.'
     },
     {
       id: 'b41',
@@ -735,7 +735,7 @@ export default {
       options: [
         'Ask what the other two firms charge per day, so that you can stay just below them and win on price',
         'Ask who will score the quotes and on what, and whether you may take the sponsor through your outline',
-        'Use the three pages for your method and models, since procurement will check the approach first of all',
+        'Use the three pages for your method and models, since procurement will look at the approach before it looks at the price',
         'Offer a discount up front, so that procurement can see that your price is already sharp'
       ],
       answer: 'Ask who will score the quotes and on what, and whether you may take the sponsor through your outline',
@@ -752,7 +752,7 @@ export default {
         'Give the advice that the data supports and mention nothing, since the other project has no bearing on this question',
         'Advise against the extension, so that nobody can say you favour the supplier',
         'Tell the client in writing about your firm’s project for the supplier before you advise, then give your advice with the reasoning',
-        'Decline to advise on the extension at all, since your firm earns from the supplier and the client could never be sure of your motives'
+        'Decline to advise the client on the extension, since your firm earns from the supplier and the client could not be sure of your motives'
       ],
       answer: 'Tell the client in writing about your firm’s project for the supplier before you advise, then give your advice with the reasoning',
       close: 'Give the advice that the data supports and mention nothing, since the other project has no bearing on this question',
