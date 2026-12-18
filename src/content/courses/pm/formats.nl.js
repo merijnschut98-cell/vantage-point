@@ -737,7 +737,7 @@ export default {
           q: 'Een nachtploeg kan nooit bij het weekoverleg van de dagploeg zijn. Wat past het best?',
           options: [
             'Een korte stand-up bij de overdracht en een schriftelijke update',
-            'Het weekoverleg naar de nacht verplaatsen, zodat de nachtploeg erbij kan',
+            'Het weekoverleg naar de nacht verplaatsen, ook voor de dagploeg',
             'De nachtploeg uitsluiten van het systeem',
             'Besluiten pas na afloop aan de nachtploeg melden',
           ],
@@ -1516,10 +1516,10 @@ export default {
           options: [
             'Plak maar, dan kan de groep daar meteen mee aan de slag in plaats van te wachten',
             'We tekenen beide tegelijk op twee muren om tijd te winnen',
-            'Eerst hoe het nu gaat; de gewenste situatie volgt in een tweede sessie',
+            'Eerst hoe het nu echt gaat; de gewenste situatie volgt in een tweede sessie',
             'We slaan de huidige situatie over, want die is bekend genoeg',
           ],
-          answer: 'Eerst hoe het nu gaat; de gewenste situatie volgt in een tweede sessie',
+          answer: 'Eerst hoe het nu echt gaat; de gewenste situatie volgt in een tweede sessie',
           why: 'Pas als de huidige situatie op de muur hangt, zie je wat er te verbeteren valt. Beide tegelijk of overslaan bouwt op een proces dat nog niemand compleet kent.',
         },
       ],
@@ -1763,7 +1763,7 @@ export default {
           q: 'Je plant een online sessie van vier uur voor tien mensen op een digitaal bord. Wat doe je het best?',
           options: [
             'Je laat hem in één blok lopen met een korte pauze',
-            'Je doet de sessie zelf en bedient ook de tool, want dat houdt het simpel',
+            'Je doet de sessie zelf en bedient ook de tool, zonder iemand erbij',
             'Je kort hem in tot twee blokken zonder pauze',
             'Je knipt hem in blokken van hooguit 90 minuten met iemand voor de tool',
           ],
@@ -2015,12 +2015,12 @@ export default {
         {
           q: 'Je gaat een procesbeschrijving maken met een team waar fouten snel aan namen blijven hangen. Wat spreek je vooraf af?',
           options: [
-            'Deelnemers noemen hun eigen fouten hardop in de groep, om het open te houden',
+            'Deelnemers noemen hun eigen fouten hardop in de groep, met hun naam erbij',
             'De manager bepaalt achteraf wie welke stap fout deed',
             'Het papier blijft na afloop in de zaal hangen, zodat anderen het kunnen lezen',
-            'Het gaat over het proces, niet over namen; vooraf staat vast wie het papier ziet',
+            'Het gaat over het proces, niet over namen, en vooraf staat vast wie het papier ziet',
           ],
-          answer: 'Het gaat over het proces, niet over namen; vooraf staat vast wie het papier ziet',
+          answer: 'Het gaat over het proces, niet over namen, en vooraf staat vast wie het papier ziet',
           why: 'Psychologische veiligheid bouw je met regels: proces in plaats van personen, geen namen in de uitkomst en vooraf afspraken over wie het papier ziet. De andere opties maken het juist onveiliger.',
         },
       ],
