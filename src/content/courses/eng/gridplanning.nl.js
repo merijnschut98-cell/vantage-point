@@ -1949,8 +1949,8 @@ export default {
         },
         {
           q: 'Waarom kunnen vroege afspraken met gemeenten, zoals plekken voor stations reserveren in nieuwe wijken, de bouw van het net jaren versnellen?',
-          options: ['Omdat plek en vergunningen vaak langer duren dan bouwen', 'Omdat gemeenten het bouwen van het station zelf betalen', 'Omdat de KLIC-melding daardoor niet meer nodig is', 'Omdat standaardontwerpen dan niet meer hoeven te worden toegepast'],
-          answer: 'Omdat plek en vergunningen vaak langer duren dan bouwen',
+          options: ['Omdat locatie en vergunningen vaak langer duren dan bouwen', 'Omdat gemeenten het bouwen van het station zelf betalen', 'Omdat de KLIC-melding daardoor niet meer nodig is', 'Omdat standaardontwerpen dan niet meer hoeven te worden toegepast'],
+          answer: 'Omdat locatie en vergunningen vaak langer duren dan bouwen',
           why: 'Een plek voor een MS-station of onderstation vinden kan langer duren dan het bouwen, en gemeenten beslissen over de ruimte. Daarom schelen vroege afspraken jaren.',
         },
         {
@@ -2094,8 +2094,8 @@ export default {
       recall: [
         {
           q: 'Drie bedrijven op een terrein pieken los op verschillende momenten. Waar komt de ruimte die een groepscontract oplevert vandaan?',
-          options: ['Uit het verschil tussen de som van de pieken en de gezamenlijke piek', 'Uit een hogere spanning op de gedeelde aansluiting', 'Uit het feit dat de bedrijven samen minder energie verbruiken dan los', 'Uit een lager tarief dat de netbeheerder voor groepen vraagt'],
-          answer: 'Uit het verschil tussen de som van de pieken en de gezamenlijke piek',
+          options: ['Uit het verschil tussen de som van de losse pieken en de gezamenlijke piek', 'Uit een hogere spanning op de gedeelde aansluiting', 'Uit het feit dat de bedrijven samen minder energie verbruiken dan los', 'Uit een lager tarief dat de netbeheerder voor groepen vraagt'],
+          answer: 'Uit het verschil tussen de som van de losse pieken en de gezamenlijke piek',
           why: 'Een groepscontract verdeelt het vermogen onderling: de gezamenlijke piek is lager dan de som van de losse pieken, en dat verschil is de ruimte.',
         },
         {
@@ -2467,8 +2467,8 @@ export default {
         },
         {
           q: 'Waarom kan een netbeheerder niet zelf batterijen bezitten en bedrijven om congestie op te lossen?',
-          options: ['De richtlijn verbiedt dat op smalle uitzonderingen na; contracten sturen', 'Volgens de Europese richtlijn is batterijbezit voorbehouden aan overheden', 'Batterijen zijn voor een netbeheerder te duur om ooit rendabel te zijn', 'Een batterij kan technisch geen invoedingscongestie verlichten, wel afname'],
-          answer: 'De richtlijn verbiedt dat op smalle uitzonderingen na; contracten sturen',
+          options: ['De richtlijn verbiedt dat op smalle uitzonderingen na; sturing gaat via contracten', 'Volgens de Europese richtlijn is batterijbezit voorbehouden aan overheden', 'Batterijen zijn voor een netbeheerder te duur om ooit rendabel te zijn', 'Een batterij kan technisch geen invoedingscongestie verlichten, wel afname'],
+          answer: 'De richtlijn verbiedt dat op smalle uitzonderingen na; sturing gaat via contracten',
           why: 'Netbeheerders mogen batterijen volgens de Europese richtlijn (2019/944) op smalle uitzonderingen na niet zelf bezitten of bedrijven. Ze sturen dus via contracten en prijzen, en dan is de vraag wie in het piekuur beslist.',
         },
       ],

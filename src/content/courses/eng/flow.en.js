@@ -631,8 +631,8 @@ export default {
         },
         {
           q: 'Sales peaks every month and the line has to keep changing its staffing. What does heijunka do about that?',
-          options: ['It shortens takt so the line just copes with the peak', 'It keeps agency workers ready for every peak in demand', 'It schedules the peaks for the best operators', 'It levels demand, with about the same mix each day'],
-          answer: 'It levels demand, with about the same mix each day',
+          options: ['It shortens takt so the line just copes with the peak', 'It keeps agency workers ready for every peak in demand', 'It schedules the peaks for the best operators', 'It levels demand, with the same mix and volume each day'],
+          answer: 'It levels demand, with the same mix and volume each day',
           why: 'Heijunka spreads demand evenly over the days. Then the same staffing and balance keep fitting and the line does not have to change every week.',
         },
       ],
@@ -2212,8 +2212,8 @@ export default {
       recall: [
         {
           q: 'Internal changeover work takes one person 30 minutes. Two people now do it together, with a few minutes of extra coordination each. What do you expect for the time the machine stands still?',
-          options: ['It drops, but by less than half, as the coordination eats up part of it', 'It halves, as two people get the same work done in half the time', 'It stays the same, as the work content of the changeover has not changed', 'It rises, as two people coordinating need more time than one working alone'],
-          answer: 'It drops, but by less than half, as the coordination eats up part of it',
+          options: ['It drops, but by less than half, as coordination eats part of the gain', 'It halves, as two people get the same work done in half the time', 'It stays the same, as the work content of the changeover has not changed', 'It rises, as two people coordinating need more time than one working alone'],
+          answer: 'It drops, but by less than half, as coordination eats part of the gain',
           why: 'Two people split the work, but coordination is a new task for both. With 4 minutes each, for example, 30 minutes becomes 15 + 4 = 19, not 15. Splitting work rarely halves the time cleanly.',
         },
         {

@@ -631,8 +631,8 @@ export default {
         },
         {
           q: 'De verkoop piekt elke maand en de lijn moet steeds van bezetting wisselen. Wat doet heijunka daaraan?',
-          options: ['Het verlaagt de takt zodat de lijn de piek net aankan', 'Het laat uitzendkrachten klaarstaan voor elke piek in de vraag', 'Het zet de pieken in de planning voor de beste operators', 'Het egaliseert de vraag, met elke dag ongeveer dezelfde mix'],
-          answer: 'Het egaliseert de vraag, met elke dag ongeveer dezelfde mix',
+          options: ['Het verlaagt de takt zodat de lijn de piek net aankan', 'Het laat uitzendkrachten klaarstaan voor elke piek in de vraag', 'Het zet de pieken in de planning voor de beste operators', 'Het egaliseert de vraag, met elke dag dezelfde mix en hoeveelheid'],
+          answer: 'Het egaliseert de vraag, met elke dag dezelfde mix en hoeveelheid',
           why: 'Heijunka plant de vraag gelijkmatig over de dagen. Dan blijft dezelfde bezetting en balans langer passen en hoeft de lijn niet elke week om.',
         },
       ],
@@ -2212,8 +2212,8 @@ export default {
       recall: [
         {
           q: 'Intern omstelwerk kost één persoon 30 minuten. Nu doen twee mensen het samen, met een paar minuten extra afstemming per persoon. Wat verwacht je voor de tijd dat de machine stilstaat?',
-          options: ['Die daalt, maar met minder dan de helft, omdat de afstemming een deel opeet', 'Die halveert, omdat twee mensen hetzelfde werk in de helft van de tijd doen', 'Die blijft gelijk, omdat de werkinhoud van de omstelling niet is veranderd', 'Die stijgt, omdat twee mensen die afstemmen meer tijd nodig hebben dan één'],
-          answer: 'Die daalt, maar met minder dan de helft, omdat de afstemming een deel opeet',
+          options: ['Die daalt, maar minder dan half, omdat afstemming een deel van de winst opeet', 'Die halveert, omdat twee mensen hetzelfde werk in de helft van de tijd doen', 'Die blijft gelijk, omdat de werkinhoud van de omstelling niet is veranderd', 'Die stijgt, omdat twee mensen die afstemmen meer tijd nodig hebben dan één'],
+          answer: 'Die daalt, maar minder dan half, omdat afstemming een deel van de winst opeet',
           why: 'Twee mensen verdelen het werk, maar afstemming is een nieuwe taak voor beiden. Met bijvoorbeeld 4 minuten elk gaat 30 minuten naar 15 + 4 = 19, niet naar 15. Werk splitsen geeft zelden een nette halvering.',
         },
         {

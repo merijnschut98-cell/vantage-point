@@ -2094,8 +2094,8 @@ export default {
       recall: [
         {
           q: 'Three companies on a site peak separately at different moments. Where does the room that a group contract frees come from?',
-          options: ['From the difference between the sum of the peaks and the combined peak', 'From a higher voltage on the shared connection', 'From the fact that the companies together use less energy than separately', 'From a lower tariff the grid operator charges for groups'],
-          answer: 'From the difference between the sum of the peaks and the combined peak',
+          options: ['From the difference between the sum of the separate peaks and the combined peak', 'From a higher voltage on the shared connection', 'From the fact that the companies together use less energy than separately', 'From a lower tariff the grid operator charges for groups'],
+          answer: 'From the difference between the sum of the separate peaks and the combined peak',
           why: 'A group contract divides the capacity among them: the combined peak is lower than the sum of the separate peaks, and that difference is the room.',
         },
         {
@@ -2467,8 +2467,8 @@ export default {
         },
         {
           q: 'Why can a grid operator not own and operate batteries itself to resolve congestion?',
-          options: ['The directive bars it except for narrow exceptions; steering is by contract', 'Under the European directive battery ownership is reserved for public bodies', 'Batteries are too expensive for a grid operator ever to be profitable', 'A battery technically cannot relieve feed-in congestion, though it can relieve offtake'],
-          answer: 'The directive bars it except for narrow exceptions; steering is by contract',
+          options: ['The directive bars it except for narrow exceptions; steering goes via contracts', 'Under the European directive battery ownership is reserved for public bodies', 'Batteries are too expensive for a grid operator ever to be profitable', 'A battery technically cannot relieve feed-in congestion, though it can relieve offtake'],
+          answer: 'The directive bars it except for narrow exceptions; steering goes via contracts',
           why: 'Under the European directive (2019/944) grid operators may not own or operate batteries themselves except for narrow exceptions. So they steer through contracts and prices, and the question is who decides in the peak hour.',
         },
       ],
