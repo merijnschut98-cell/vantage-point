@@ -431,8 +431,8 @@ export default {
         },
         {
           q: 'Het station vóór een buffer is maar iets sneller dan het station erna. Wat betekent dat voor de buffer na een lange stop?',
-          options: ['Hij loopt meteen vol, want ook een klein verschil in tempo vult de buffer snel', 'Hij loopt niet vol, want de stations moeten even snel zijn', 'Hij loopt maar langzaam vol, dus een tweede stop kort erna is niet gedekt', 'Hoe groter de buffer, hoe sneller hij vol loopt'],
-          answer: 'Hij loopt maar langzaam vol, dus een tweede stop kort erna is niet gedekt',
+          options: ['Hij loopt meteen vol, want ook een klein verschil in tempo vult de buffer snel', 'Hij loopt niet vol, want de stations moeten even snel zijn', 'Hij loopt maar langzaam vol, dus een tweede stop kort erna is niet helemaal gedekt', 'Hoe groter de buffer, hoe sneller hij vol loopt'],
+          answer: 'Hij loopt maar langzaam vol, dus een tweede stop kort erna is niet helemaal gedekt',
           why: 'Een buffer loopt vol met het verschil tussen de twee snelheden. Een klein verschil geeft een trage hervulling, dus een tweede stop kort na de eerste vindt de buffer maar half vol.',
         },
         {
@@ -2774,8 +2774,8 @@ export default {
         },
         {
           q: 'Welke prijs betaalt een fabriek voor heijunka als varianten in een klein patroon worden gemengd?',
-          options: ['Veel meer wissels tussen varianten, dus omstellen bijna nul', 'Meer voorraad eindproduct van de varianten in het magazijn van de fabriek', 'Grotere series van de varianten op de lijn', 'Een langere takt voor de stations van de lijn'],
-          answer: 'Veel meer wissels tussen varianten, dus omstellen bijna nul',
+          options: ['Veel meer wissels tussen varianten, dus omstellen moet bijna nul zijn', 'Meer voorraad eindproduct van de varianten in het magazijn van de fabriek', 'Grotere series van de varianten op de lijn', 'Een langere takt voor de stations van de lijn'],
+          answer: 'Veel meer wissels tussen varianten, dus omstellen moet bijna nul zijn',
           why: 'Een klein gemengd patroon wisselt bijna bij elk product van variant.',
         },
         {
@@ -3474,7 +3474,7 @@ export default {
         },
         {
           q: 'Waarom maak je een pareto-diagram van stops zowel op aantal als op verloren minuten?',
-          options: ['Aantal is misleidend zonder minuten', 'Aantal toont de korte stops, minuten het tijdverlies', 'Minuten bevatten ook het kwaliteitsverlies van de lijn', 'Het MES-systeem vraagt om deze weergaven'],
+          options: ['Aantal is de echte maat, minuten zijn een extra controle', 'Aantal toont de korte stops, minuten het tijdverlies', 'Minuten bevatten ook het kwaliteitsverlies van de lijn', 'Het MES-systeem vraagt om deze weergaven'],
           answer: 'Aantal toont de korte stops, minuten het tijdverlies',
           why: 'Microstops en storingen vragen een andere aanpak, en elk komt in een ander diagram naar voren.',
         },

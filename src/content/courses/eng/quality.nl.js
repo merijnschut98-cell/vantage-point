@@ -3340,10 +3340,10 @@ export default {
           options: [
             "Niets: de oorzaak en de maatregel staan erin",
             "Het rapport is te kort voor de klant",
-            "Het stopt bij een persoon, niet het proces",
+            "Het stopt bij een persoon, niet bij het proces",
             "De maatregel had een waarschuwing moeten zijn",
           ],
-          answer: "Het stopt bij een persoon, niet het proces",
+          answer: "Het stopt bij een persoon, niet bij het proces",
           why: "Waarom kon een mens die fout maken, en waarom zag niets in het proces hem? Instructie alleen voorkomt herhaling zelden.",
         },
       ],

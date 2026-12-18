@@ -2664,10 +2664,10 @@ export default {
           options: [
             "Whether the case clears the company’s hurdle rate",
             "Whether the board may approve the case without questions",
-            "What if the case is wrong, and is the team credible",
+            "What if the case is wrong, and whether the team is credible",
             "Whether the company’s hurdle rate will fall next year",
           ],
-          answer: "What if the case is wrong, and is the team credible",
+          answer: "What if the case is wrong, and whether the team is credible",
           why: "The board asks three things: does the case clear the hurdle, what happens if we are wrong, and do we believe the team? A slide with only the first leaves the other two open.",
         },
       ],

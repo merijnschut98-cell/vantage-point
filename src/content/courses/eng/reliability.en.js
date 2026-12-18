@@ -2797,12 +2797,12 @@ export default {
         {
           q: 'A press is not a bottleneck: the line behind it has spare capacity. How do you count the cost per hour of the press’s downtime?',
           options: [
-            'Mostly as overtime to catch up, not as lost margin',
+            'As overtime to catch up, not as lost margin',
             'At the full margin per hour, as on a bottleneck',
             'At zero, because downtime of that press costs nothing',
             'At the technician’s hourly rate for the repair',
           ],
-          answer: 'Mostly as overtime to catch up, not as lost margin',
+          answer: 'As overtime to catch up, not as lost margin',
           why: 'The cost per hour is lost margin only where output is really lost. Elsewhere it is mostly overtime to catch up.',
         },
         {
@@ -2821,10 +2821,10 @@ export default {
           options: [
             'The asset with many short stops is the more reliable one',
             'The percentages differ, as the stops are not the same',
-            'Both lost about the same time, yet the problems differ',
+            'Both lost the same time, yet the problems differ',
             'The asset with one long stop is the less available one',
           ],
-          answer: 'Both lost about the same time, yet the problems differ',
+          answer: 'Both lost the same time, yet the problems differ',
           why: 'The same percentage means the same hours lost. One long stop and many short ones are different problems: short stops upset quality and start-ups.',
         },
         {

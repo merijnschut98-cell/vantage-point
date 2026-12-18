@@ -2194,12 +2194,12 @@ export default {
         {
           q: 'Wanneer is een storing een herhaalstoring die om een grondoorzaakanalyse vraagt?',
           options: [
-            'Dezelfde asset en faalwijze, 3 keer of vaker per jaar',
+            'Bij dezelfde asset en faalwijze, 3 keer of vaker per jaar',
             'Bij een storing met de langste stilstand van het jaar',
             'Bij een storing die een monteur zelf niet kon verhelpen',
             'Bij een storing in de eerste maand na een revisie',
           ],
-          answer: 'Dezelfde asset en faalwijze, 3 keer of vaker per jaar',
+          answer: 'Bij dezelfde asset en faalwijze, 3 keer of vaker per jaar',
           why: 'Een herhaling op dezelfde asset en faalwijze laat zien dat de vorige oplossing de oorzaak niet wegnam.',
         },
         {

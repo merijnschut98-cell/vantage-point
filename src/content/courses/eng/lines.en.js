@@ -431,8 +431,8 @@ export default {
         },
         {
           q: 'The station before a buffer is only slightly faster than the station after it. What does that mean for the buffer after a long stop?',
-          options: ['It refills at once, because any difference is enough', 'It does not refill, because the stations must be equally fast to fill it', 'It refills only slowly, so a second stop soon after is not covered', 'The bigger the buffer, the faster it refills'],
-          answer: 'It refills only slowly, so a second stop soon after is not covered',
+          options: ['It refills at once, because any difference is enough', 'It does not refill, because the stations must be equally fast to fill it', 'It refills only slowly, so a second stop soon after is not fully covered', 'The bigger the buffer, the faster it refills'],
+          answer: 'It refills only slowly, so a second stop soon after is not fully covered',
           why: 'A buffer refills at the difference between the two rates. A small difference means a slow refill, so a second stop soon after the first finds the buffer only partly full.',
         },
         {
@@ -2774,8 +2774,8 @@ export default {
         },
         {
           q: 'Which price does a plant pay for heijunka when it mixes the variants in a small pattern?',
-          options: ['Many more switches between variants, so changeovers near zero', 'More finished stock of the variants in the warehouse of the plant', 'Larger batches of the variants on the line', 'A longer takt for the stations of the line'],
-          answer: 'Many more switches between variants, so changeovers near zero',
+          options: ['Many more switches between variants, so changeovers must be near zero', 'More finished stock of the variants in the warehouse of the plant', 'Larger batches of the variants on the line', 'A longer takt for the stations of the line'],
+          answer: 'Many more switches between variants, so changeovers must be near zero',
           why: 'A small mixed pattern switches variant almost every product.',
         },
         {
@@ -3474,7 +3474,7 @@ export default {
         },
         {
           q: 'Why make a Pareto of stops both by count and by lost minutes?',
-          options: ['Count alone is misleading without minutes', 'Count shows the frequent short stops, minutes the lost time', 'Minutes also include the quality losses of the line', 'The MES system requires both views'],
+          options: ['Count is the real measure, minutes just double-check it', 'Count shows the frequent short stops, minutes the lost time', 'Minutes also include the quality losses of the line', 'The MES system requires both views'],
           answer: 'Count shows the frequent short stops, minutes the lost time',
           why: 'Micro-stops and breakdowns need different fixes, and each shows in a different chart.',
         },
