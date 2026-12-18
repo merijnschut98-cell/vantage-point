@@ -257,8 +257,8 @@ export default {
       recall: [
         {
           q: 'What decides the minimum number of stations a line needs?',
-          options: ['The longest task divided by the takt', 'The total work content divided by the takt, rounded up', 'The number of tasks divided by the number of operators', 'The takt divided by the total work content'],
-          answer: 'The total work content divided by the takt, rounded up',
+          options: ['The longest task divided by the takt, rounded up', 'The work content divided by the takt, rounded up', 'The number of tasks divided by the number of operators', 'The takt divided by the total work content'],
+          answer: 'The work content divided by the takt, rounded up',
           why: 'The work content per product has to be spread over the stations, and each station may use at most the takt. Dividing by the takt and rounding up gives the minimum.',
         },
         {
@@ -601,7 +601,7 @@ export default {
       recall: [
         {
           q: 'Work content is 330 seconds per product and takt is 60 seconds. You fill each station to 90% of takt. Why do you need more operators than 330 divided by 60 suggests?',
-          options: ['Operators work more slowly as the shift goes on', 'Work content grows as soon as you build in margin', 'Each station gets less work, so more stations are needed', 'Takt gets shorter as soon as you start filling the stations'],
+          options: ['Operators work more slowly as the shift goes on', 'Work content of the product grows as soon as you build in margin', 'Each station gets less work, so more stations are needed', 'Takt gets shorter as soon as you start filling the stations to 90%'],
           answer: 'Each station gets less work, so more stations are needed',
           why: 'At 90% of takt each station holds less work. The same work therefore spreads over more stations, and each station needs an operator.',
         },
@@ -631,8 +631,8 @@ export default {
         },
         {
           q: 'Sales peaks every month and the line has to keep changing its staffing. What does heijunka do about that?',
-          options: ['It shortens takt so the line just copes with the peak', 'It keeps agency workers ready for every peak in demand', 'It schedules the peaks for the best operators', 'It levels demand: about the same mix and quantity each day'],
-          answer: 'It levels demand: about the same mix and quantity each day',
+          options: ['It shortens takt so the line just copes with the peak', 'It keeps agency workers ready for every peak in demand', 'It schedules the peaks for the best operators', 'It levels demand, with about the same mix each day'],
+          answer: 'It levels demand, with about the same mix each day',
           why: 'Heijunka spreads demand evenly over the days. Then the same staffing and balance keep fitting and the line does not have to change every week.',
         },
       ],
@@ -956,8 +956,8 @@ export default {
         },
         {
           q: 'A plant moves its lines from five to seven days a week to gain hours. A year later the breakdowns have risen. What is the most likely link?',
-          options: ['Weekend operators make more mistakes than weekday operators', 'No quiet moment is left to maintain and improve the machines', 'The extra hours lower the ideal cycle time of the machines', 'More shifts make the OEE definition stricter on breakdowns'],
-          answer: 'No quiet moment is left to maintain and improve the machines',
+          options: ['Weekend operators make more mistakes than weekday operators', 'No quiet moment is left to maintain the machines properly', 'The extra hours lower the ideal cycle time of the machines', 'More shifts make the OEE definition stricter on breakdowns'],
+          answer: 'No quiet moment is left to maintain the machines properly',
           why: 'More running hours leave fewer quiet moments for maintenance. A plant that runs around the clock has no time left to repair or improve, so wear catches up.',
         },
       ],
@@ -1255,8 +1255,8 @@ export default {
         },
         {
           q: 'An order looks loss-making because the cost price is above the price. It runs on machines with plenty of spare capacity. What do you do?',
-          options: ['Turn it down, because the price does not cover the full cost price', 'Accept it, provided the price covers the full cost price', 'Accept it if it brings in throughput without loading the bottleneck', 'Leave it until the cost price of the product has come down'],
-          answer: 'Accept it if it brings in throughput without loading the bottleneck',
+          options: ['Turn it down, because the price does not cover the full cost price', 'Accept it, provided the price covers the full cost price', 'Accept it if it brings throughput without loading the bottleneck', 'Leave it until the cost price of the product has come down'],
+          answer: 'Accept it if it brings throughput without loading the bottleneck',
           why: 'On machines with spare capacity the order costs no extra bottleneck time. The throughput it brings in is profit you would otherwise miss.',
         },
         {
@@ -1753,8 +1753,8 @@ export default {
         },
         {
           q: 'The standard sheet says 12 seconds per part. The line made 1,650 parts in 300 minutes of run time, so performance comes out above 100%. What does that tell you?',
-          options: ['The line is outstanding, so the figure stands and other lines should copy it', 'The parts ran at the line’s true limit, so takt can be shortened', 'The operators run beyond the safe speed of the machine, which is a risk', 'The ideal time on the sheet is too slow, so the standard needs checking first'],
-          answer: 'The ideal time on the sheet is too slow, so the standard needs checking first',
+          options: ['The line is outstanding, so the figure stands and other lines should copy it', 'The parts ran at the line’s true limit, so takt can be shortened', 'The operators run beyond the safe speed of the machine, which is a risk', 'The ideal time on the sheet is too slow, so check the standard first'],
+          answer: 'The ideal time on the sheet is too slow, so check the standard first',
           why: 'Performance above 100% means the line beats its ideal cycle time, which cannot be: the ideal time on the sheet is wrong or outdated. Fix the standard before you trust any OEE.',
         },
         {
@@ -2212,8 +2212,8 @@ export default {
       recall: [
         {
           q: 'Internal changeover work takes one person 30 minutes. Two people now do it together, with a few minutes of extra coordination each. What do you expect for the time the machine stands still?',
-          options: ['It drops, but by less than half, as the coordination eats part of the gain', 'It halves, as two people get the same work done in half the time', 'It stays the same, as the work content of the changeover has not changed', 'It rises, as two people coordinating need more time than one working alone'],
-          answer: 'It drops, but by less than half, as the coordination eats part of the gain',
+          options: ['It drops, but by less than half, as the coordination eats up part of it', 'It halves, as two people get the same work done in half the time', 'It stays the same, as the work content of the changeover has not changed', 'It rises, as two people coordinating need more time than one working alone'],
+          answer: 'It drops, but by less than half, as the coordination eats up part of it',
           why: 'Two people split the work, but coordination is a new task for both. With 4 minutes each, for example, 30 minutes becomes 15 + 4 = 19, not 15. Splitting work rarely halves the time cleanly.',
         },
         {
@@ -2245,8 +2245,8 @@ export default {
       practice: [
         {
           q: 'A first SMED round, with no investment, made a changeover 40% shorter. What usually comes next to shorten it further?',
-          options: ['A second filming of the same changeover by a new team', 'Technical steps such as quick clamps, fixed stops and presetting', 'A bonus for the setter per changeover under target', 'Longer batches, so that the changeover comes round less often'],
-          answer: 'Technical steps such as quick clamps, fixed stops and presetting',
+          options: ['A second filming of the same changeover by a new team', 'Technical steps such as quick clamps, stops and presetting', 'A bonus for the setter per changeover that stays under target', 'Longer batches, so that the changeover comes round less often'],
+          answer: 'Technical steps such as quick clamps, stops and presetting',
           why: 'After the organisational gains of the first round it gets more technical: quick clamps, fixed stops and presetting away from the machine. Longer batches avoid changeovers instead of shortening them.',
         },
         {

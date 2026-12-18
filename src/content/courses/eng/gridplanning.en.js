@@ -774,8 +774,8 @@ export default {
         },
         {
           q: 'Why does the LV cable get only a few percent of the voltage band as its budget in a design guideline?',
-          options: ['Because the band must also be shared with the primary substation and the MV cables', 'Because an LV cable simply carries little current', 'Because the transformer in the distribution substation absorbs the rest of the drop', 'Because the customer measures the voltage at the start of the cable'],
-          answer: 'Because the band must also be shared with the primary substation and the MV cables',
+          options: ['Because the band must also be shared with the primary substation and MV cables', 'Because an LV cable simply carries little current', 'Because the transformer in the distribution substation absorbs the rest of the drop', 'Because the customer measures the voltage at the start of the cable, near the substation'],
+          answer: 'Because the band must also be shared with the primary substation and MV cables',
           why: 'The band of 207 to 253 V must be divided over the whole grid: primary substation, MV cables, transformer and LV cables share the voltage budget.',
         },
         {
@@ -1260,7 +1260,7 @@ export default {
       recall: [
         {
           q: 'A planner wants to express the risk of a rare, long outage in euros per year. Which combination gives that?',
-          options: ['The energy not served times the duration of the outage in hours', 'The repair cost divided by the number of customers affected', 'The chance per year times the energy not served times the value per MWh', 'The annual cost of the measure times its lifetime'],
+          options: ['The energy not served times the duration of the outage in hours, per customer', 'The repair cost divided by the number of customers affected', 'The chance per year times the energy not served times the value per MWh', 'The annual cost of the measure times its lifetime'],
           answer: 'The chance per year times the energy not served times the value per MWh',
           why: 'Risk in euros is the chance of failure per year times the consequence, and the consequence is mainly energy not served times what an MWh is worth.',
         },
@@ -1778,8 +1778,8 @@ export default {
         {
           q: 'A cable reinforcement is at rank 9, replacing old cables in the same street at rank 14. What is the best consideration?',
           kind: 'best',
-          options: ['Follow the ranking strictly, because the order is already justified', 'Do the reinforcement and let the replacement wait until later', 'Combine both and do the reinforcement a bit later, if that saves digging', 'Combine both, even if the reinforcement then comes years later'],
-          answer: 'Combine both and do the reinforcement a bit later, if that saves digging',
+          options: ['Follow the ranking strictly, because the order is already justified', 'Do the reinforcement and let the replacement wait until later', 'Combine both and reinforce a bit later, if that saves digging', 'Combine both, even if the reinforcement then comes years later'],
+          answer: 'Combine both and reinforce a bit later, if that saves digging',
           close: 'Combine both, even if the reinforcement then comes years later',
           why: 'Bundling often saves more than clever ranking. A project may go a bit earlier or later than the ranking says if bundling is decisive, but not by years.',
         },
@@ -1925,8 +1925,8 @@ export default {
       recall: [
         {
           q: 'What determines how many jobs a team of work planners gets ready per year for the crews in the field?',
-          options: ['The number of crews in the field and the contractor’s hourly rates', 'The budget the grid operator has set for next year', 'People, jobs per week and working weeks, with rework taking capacity away', 'The number of requests in the grid operator’s queue for the coming year'],
-          answer: 'People, jobs per week and working weeks, with rework taking capacity away',
+          options: ['The number of crews in the field and the contractor’s hourly rates', 'The budget the grid operator has set for next year', 'People, jobs per week and working weeks, with rework costing capacity', 'The number of requests in the grid operator’s queue for the coming year'],
+          answer: 'People, jobs per week and working weeks, with rework costing capacity',
           why: 'Preparation is a capacity: people times jobs per week times working weeks. Rework costs preparation time again and lowers what comes out net.',
         },
         {
@@ -1949,8 +1949,8 @@ export default {
         },
         {
           q: 'Why can early agreements with municipalities, such as reserving spots for stations in new estates, speed up building the grid by years?',
-          options: ['Because finding a site and getting permits often takes longer than building', 'Because municipalities pay for building the station themselves', 'Because the KLIC notification is then no longer needed', 'Because standard designs then no longer have to be applied'],
-          answer: 'Because finding a site and getting permits often takes longer than building',
+          options: ['Because sites and permits often take longer than building', 'Because municipalities pay for building the station themselves', 'Because the KLIC notification is then no longer needed', 'Because standard designs then no longer have to be applied'],
+          answer: 'Because sites and permits often take longer than building',
           why: 'Finding a site for an MV station or substation can take longer than building, and municipalities decide about space. That is why early agreements save years.',
         },
         {
@@ -2094,8 +2094,8 @@ export default {
       recall: [
         {
           q: 'Three companies on a site peak separately at different moments. Where does the room that a group contract frees come from?',
-          options: ['From the difference between the sum of the separate peaks and the combined peak', 'From a higher voltage on the shared connection', 'From the fact that the companies together use less than separately', 'From a lower tariff the grid operator charges for groups'],
-          answer: 'From the difference between the sum of the separate peaks and the combined peak',
+          options: ['From the difference between the sum of the peaks and the combined peak', 'From a higher voltage on the shared connection', 'From the fact that the companies together use less energy than separately', 'From a lower tariff the grid operator charges for groups'],
+          answer: 'From the difference between the sum of the peaks and the combined peak',
           why: 'A group contract divides the capacity among them: the combined peak is lower than the sum of the separate peaks, and that difference is the room.',
         },
         {
@@ -2467,8 +2467,8 @@ export default {
         },
         {
           q: 'Why can a grid operator not own and operate batteries itself to resolve congestion?',
-          options: ['The directive bars it except for narrow exceptions; the operator steers by contracts', 'Under the European directive battery ownership is reserved for public bodies', 'Batteries are too expensive for a grid operator ever to be profitable', 'A battery technically cannot relieve feed-in congestion, though it can relieve offtake'],
-          answer: 'The directive bars it except for narrow exceptions; the operator steers by contracts',
+          options: ['The directive bars it except for narrow exceptions; steering is by contract', 'Under the European directive battery ownership is reserved for public bodies', 'Batteries are too expensive for a grid operator ever to be profitable', 'A battery technically cannot relieve feed-in congestion, though it can relieve offtake'],
+          answer: 'The directive bars it except for narrow exceptions; steering is by contract',
           why: 'Under the European directive (2019/944) grid operators may not own or operate batteries themselves except for narrow exceptions. So they steer through contracts and prices, and the question is who decides in the peak hour.',
         },
       ],
@@ -2635,8 +2635,8 @@ export default {
         },
         {
           q: 'How does the cost-based regulation of 2027 to 2031 treat flex contracts compared with investments?',
-          options: ['Flex contracts get a lower return than reinforcements of the cable', 'Investments in cables qualify for compensation, flex contracts do not', 'The grid operator gets efficient costs back, for investments and flex contracts alike', 'Flex contracts must be paid from the grid operator’s profit'],
-          answer: 'The grid operator gets efficient costs back, for investments and flex contracts alike',
+          options: ['Flex contracts get a lower return than reinforcements of the cable', 'Investments in cables qualify for compensation, flex contracts do not', 'The grid operator gets efficient costs back, flex contracts included', 'Flex contracts must be paid from the grid operator’s profit'],
+          answer: 'The grid operator gets efficient costs back, flex contracts included',
           why: 'Under cost-based regulation grid operators get efficient costs back, whether they are investments or flex contracts.',
         },
       ],
