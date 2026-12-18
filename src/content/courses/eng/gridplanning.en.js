@@ -1435,7 +1435,7 @@ export default {
         },
         {
           q: 'An investment plan shows that the grid operator cannot make all necessary investments in time. What does the ACM do?',
-          options: ['It reports the underinvestment to the minister', 'It raises the grid operator’s tariffs at once', 'It takes over the grid area from the grid operator for a while', 'It fines the grid operator'],
+          options: ['It reports the underinvestment to the minister', 'It raises the grid operator’s tariffs at once', 'It takes over the grid area from the grid operator for a while', 'It strikes the late investments from the plan'],
           answer: 'It reports the underinvestment to the minister',
           why: 'Article 5.8 of the Energy Act; in April 2026 the ACM made such a report for six grid operators.',
         },
@@ -2283,7 +2283,7 @@ export default {
         },
         {
           q: 'What is the biggest practical risk of flex contracts?',
-          options: ['They make a new grid connection mandatory for the customer', 'The customer doesn’t really curtail when needed', 'They raise the voltage at the end of the feeder', 'They require a new substation'],
+          options: ['They require the customer to get a heavier grid connection', 'The customer doesn’t really curtail when needed', 'They raise the voltage at the end of the feeder', 'They require a new substation'],
           answer: 'The customer doesn’t really curtail when needed',
           why: 'Flex is only real if it is delivered and measured; otherwise the cable gets overloaded anyway.',
         },

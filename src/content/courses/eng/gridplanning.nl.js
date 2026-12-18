@@ -1435,7 +1435,7 @@ export default {
         },
         {
           q: 'Een investeringsplan laat zien dat de netbeheerder niet alle noodzakelijke investeringen op tijd kan doen. Wat doet de ACM?',
-          options: ['Ze meldt de onderinvestering aan de minister', 'Ze verhoogt direct de tarieven van de netbeheerder', 'Ze neemt het netgebied tijdelijk over van de netbeheerder', 'Ze legt de netbeheerder een boete op'],
+          options: ['Ze meldt de onderinvestering aan de minister', 'Ze verhoogt direct de tarieven van de netbeheerder', 'Ze neemt het netgebied tijdelijk over van de netbeheerder', 'Ze schrapt de late investeringen uit het plan'],
           answer: 'Ze meldt de onderinvestering aan de minister',
           why: 'Artikel 5.8 van de Energiewet; in april 2026 deed de ACM zo’n melding voor zes netbeheerders.',
         },
@@ -2283,7 +2283,7 @@ export default {
         },
         {
           q: 'Wat is het grootste praktische risico van flexcontracten?',
-          options: ['Ze maken een nieuwe netaansluiting voor de klant verplicht', 'De klant regelt niet echt terug als het moet', 'Ze verhogen de spanning aan het eind van de streng', 'Ze vragen om een nieuw onderstation'],
+          options: ['Ze vragen de klant om een zwaardere netaansluiting', 'De klant regelt niet echt terug als het moet', 'Ze verhogen de spanning aan het eind van de streng', 'Ze vragen om een nieuw onderstation'],
           answer: 'De klant regelt niet echt terug als het moet',
           why: 'Flex is alleen echt als het geleverd en gemeten wordt; anders raakt de kabel alsnog overbelast.',
         },

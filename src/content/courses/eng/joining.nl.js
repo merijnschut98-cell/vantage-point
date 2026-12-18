@@ -695,7 +695,7 @@ export default {
       said: 'Wat engineers zeggen: “Het is S690, die WBZ wordt snel hard. Voorwarmen blijft, draad uit de droogkast, en niet testen voordat de wachttijd voorbij is.”',
       recall: [
         {
-          q: 'Een staal heeft een hoog koolstofequivalent (CEV). Wat zegt dat je?',
+          q: 'Een staal heeft een hoog koolstofequivalent (CEV). Wat zegt dat over het staal?',
           options: [
             'Hoeveel koolstof het staal in totaal bevat',
             'Hoe sterk het staal is bij kamertemperatuur',
