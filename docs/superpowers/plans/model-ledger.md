@@ -658,3 +658,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-18 | Lint pass: lesson questions in 9 modules | sonnet | 56 | 14.5 min | 223k | ~85 questions reworded; absolute/echo/length to 0 in scope; review running |
 | 2026-12-18 | eng.industry40 micro lessons (16 lessons) | sonnet | 55 | 28 min | 335k | 16 lessons x 5 parts, 4 calcs kept; review running |
 | 2026-12-18 | Review lint pass | sonnet | 24 | 4.8 min | 184k | 11 small fixes; merged |
+| 2026-12-18 | eng.cyber micro lessons (16 lessons) | sonnet | 67 | 31 min | 320k | 16 lessons x 5 parts, 4 calcs kept; review running |
+| 2026-12-18 | Review eng.industry40 micro lessons | sonnet | 64 | 13 min | 263k | 1 calc to tap, 13 longest-answer fixes, positions rebalanced, he/hij removed; merged |
