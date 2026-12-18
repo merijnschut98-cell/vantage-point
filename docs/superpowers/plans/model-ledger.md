@@ -697,5 +697,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-18 | Lesson key-length machining, moulding, joining, gridbasics | sonnet | 65 | 22 min | 307k | 56/45/44/34% to 0% unique-longest (overcorrected: review restores to about 15-20%) |
 | 2026-12-18 | Review key-length pass (machining, moulding, joining, gridbasics) | sonnet | - | 6+ min | - | meaning restored in shortened keys, colon/hedge tells removed, unique-longest back to 16% per module, 9ea48d6 |
 | 2026-12-18 | Lesson key-length pm.stuck, eng.power | sonnet | 28 | 8 min | 142k | 34/29% to 15/16% unique-longest, 94e6706 |
-| 2026-12-18 | Overlap leftovers (spc, flow already fixed; improve b12 replaced) and neutral pronouns in 37 en banks | sonnet | 58 | 9 min | 190k | b80c78d; nl banks left (hij mostly for things); review running |
+| 2026-12-18 | Overlap leftovers (spc, flow already fixed; improve b12 replaced) and neutral pronouns in 37 en banks | sonnet | 58 | 9 min | 190k | b80c78d; nl banks left (hij mostly for things) |
 | 2026-12-18 | Review key-length pm.stuck, eng.power | sonnet | - | - | - | 37 sets; 12 fixes (parity, one partly-true option, intensifiers), 6a1c31a |
+| 2026-12-18 | Review overlap leftovers and pronouns | sonnet | 43 | 11 min | 194k | 13 agreement errors fixed, ambiguous they replaced by role nouns, 3 more eng.improve bank items replaced (b18, b19, b22), 087b473 |
