@@ -6,11 +6,11 @@ New lessons for the Performance management subject, written from `docs/superpowe
 |---|---|---|
 | `few.*.js` | perf.kpis.choose, basket, prune | Werkkennis, Gevorderd, Expert of K1 |
 | `lead.*.js` | perf.kpis.chain, findlead, predict, activity | all four of K2 |
-| `define.*.js` | perf.kpis.meaning, change | Basis and Gevorderd of K4 |
-| `tree.*.js` | perf.kpis.drivers | Basis of K3 |
+| `define.*.js` | perf.kpis.meaning, change, dictionary | Basis, Gevorderd and Expert of K4 (dictionary has five parts: the Power BI example is its own part `model`) |
+| `tree.*.js` | perf.kpis.drivers, scorecard | Basis and Gevorderd of K3 |
 | `pictures.*.js` | data pictures (tree kind), no paintings needed | move to `src/content/courses/pictures/perf.kpis.js` |
 
-Not written yet: K3 Gevorderd (balanced scorecard, open point 2), K4 Expert (KPI dictionary, open point 3), and the four old lessons' rework (open point 1 for their calculation recall slots).
+Not written yet: the four old lessons' rework (open point 1 for their calculation recall slots). `perf.kpis.scorecard` (open point 2) and `perf.kpis.dictionary` (open point 3) are written under the recommended option (a) while Merijn has not answered; each file says so in its first line. If he picks another option, scorecard (2b) folds back into the Basis lesson and dictionary (3b or 3c) drops or spreads the Power BI part.
 
 ## Notes for the rework of the old lessons
 
@@ -22,3 +22,6 @@ Not written yet: K3 Gevorderd (balanced scorecard, open point 2), K4 Expert (KPI
 - The K4 Expert lesson (dictionary) must only refer back to the "Fabrieken vergelijken" part of `change` for one rule versus a local rule, not teach it again.
 - "Operationele definitie" and "Driver" are defined in the drafts and in the old lessons; keep one definition each when the old lessons move.
 - To check before wiring: the 4DX note says the book's cases come from the authors' own client work; the chain example assumes a grid meter is fitted on a separate visit after the connection job (check with someone from the field).
+- `perf.kpis.scorecard` takes the term "Balanced scorecard" from `pm.perform.kpis`; keep one definition when the old lesson moves. `pm.perform.strategymap` must then only recap the scorecard (four perspectives, one line) and keep strategy maps and Nørreklit.
+- The "about 20 to 25 measures" claim is softened to "roughly fifteen to twenty-five, a rough guide" (the 1993 HBR article is reported to say 15 to 20, later sources credit the 1996 book with 20 to 25); the old strategymap lesson still says "twenty to twenty-five" and should be softened the same way. Verified in the 1992 article: the four questions, "innovation and learning" as the third perspective, "companies rarely suffer from having too few measures", the cockpit comparison, and that the scorecard guards against improving one area at the expense of another.
+- `perf.kpis.dictionary` refers to "Fabrieken vergelijken" in `perf.kpis.change` by name and does not re-teach it. The Power BI part only states that a measure defined in the semantic model is shared by every report connected to it (Microsoft Learn, connect to semantic models from Power BI Desktop; report separate from model).

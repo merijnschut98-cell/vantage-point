@@ -1,4 +1,4 @@
-// perf.kpis (English), topic tree (K3), DRAFT: the Basis level only; Werkkennis, Gevorderd and Expert follow later.
+// perf.kpis (English), topic tree (K3), DRAFT: Basis and Gevorderd; Werkkennis and Expert follow later. Gevorderd (perf.kpis.scorecard) is written under the recommended answer to open point 2 (option a: its own lesson); Merijn has not answered yet.
 export default {
   lessons: [
     {
@@ -165,6 +165,203 @@ export default {
         { term: 'Driver tree', def: 'A picture with a result at the top and below it, step by step, what it depends on.' },
         { term: 'Driver', def: 'Something the result above it depends on; each driver is a branch of the tree.' },
         { term: 'Branch', def: 'A part of the tree below a point; branches under one point do not overlap and together tell the whole story.' },
+      ],
+    },
+    {
+      id: 'perf.kpis.scorecard',
+      gist: 'The balanced scorecard checks from four perspectives whether a set of numbers is balanced, and fills in what a driver tree says nothing about.',
+      title: 'The balanced scorecard',
+      pre: [
+        {
+          q: 'The management of a parts manufacturer gets eight numbers every month: cost per part, margin, stock, scrap, lead time, overtime, output and changeover loss. What do you check first to see whether this board is complete?',
+          options: ['Whether it holds enough financial numbers, such as margin and the cost per part made', 'Whether the numbers are stated in the same unit, such as euros', 'Whether it also holds numbers about customers and about the skills of people', 'Whether the numbers are updated daily instead of once a month'],
+          answer: 'Whether it also holds numbers about customers and about the skills of people',
+          why: 'All eight numbers are about money, speed and quality of the work. What a customer notices, and whether people can still do what is needed in a year, is missing. Unit and update frequency say nothing about completeness.',
+        },
+      ],
+      parts: [
+        {
+          id: 'four',
+          title: 'Four perspectives',
+          teach: [
+            'A company can score well on one point and fall behind on another. So in 1992 Robert Kaplan and David Norton published the balanced scorecard: a small set of numbers that views a business unit from four perspectives, as a pilot needs several dials.\n\nEach perspective is a question. Customer: how do customers see us? Internal processes: what must we excel at? Learning and growth: can we keep improving and create value? Financial: how do shareholders see us? In 1992 learning and growth was called innovation and learning.',
+            'An example for a parts manufacturer with the goal of delivering reliably. Financial: margin per order. Customer: delivery reliability against the requested date. Internal processes: scrap on the press line. Learning and growth: the share of operators who can change over on their own.\n\nThe numbers are not new. The new thing is the question: is there something under every perspective? A perspective is a way of looking, not a department: internal processes is not “production”.',
+          ],
+          why: [
+            'One kind of number shows one side. Four questions force you to look at the side that moves slowly, such as skills.',
+            'Kaplan and Norton wrote that the scorecard helps you see whether an improvement in one place was bought at the cost of another. You only see that when the places sit side by side.',
+          ],
+          simpler: [
+            'Think of a visit to the family doctor. Measuring only your weight says little. With blood pressure, blood values and fitness added, you see how you are doing.',
+            'Think of a school report with a grade for maths only. You would not know how language, sport or teamwork are going. The four perspectives are the subjects on the report.',
+          ],
+          pictures: [
+            {
+              id: 'perf.kpis.scorecard.four',
+              alt: 'A goal, delivering reliably, with under it the four perspectives of the scorecard, each with one example number.',
+            },
+          ],
+          ask: ['r0', 'c0'],
+        },
+        {
+          id: 'miss',
+          title: 'What the tree misses',
+          teach: [
+            'A driver tree is sharp on one question: what does this result depend on? That is its strength and its limit. What does not hang on the result at the top does not get in. A tree for the cost per good part shows material, scrap and changeover time, but not what customers think of the delivery and not whether the crews can still change over in a year.\n\nThe gap is usually on the slow side, which only works after months.',
+            'The scorecard adds a check, not a calculation. Put your numbers under the four perspectives and look at where it is empty. An empty perspective is not a mistake but a question: do we not know that, or are we not looking? The reverse counts too. If six of eight numbers sit under one perspective, the board mostly steers that side.',
+          ],
+          why: [
+            'A tree answers the question you ask it. A question you did not ask gets no branch.',
+            'An empty or overfull perspective shows where a board is lopsided, even when every single number is right.',
+          ],
+          simpler: [
+            'Think of a torch in a dark room. You see exactly what falls in the beam and nothing outside it. The scorecard is the light on in the whole room.',
+            'Think of packing for a trip with a list. The list can be full of clothes and still not mention a passport. Looking category by category shows what you forgot.',
+          ],
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'choose',
+          title: 'Tree, scorecard or both',
+          teach: [
+            'What you pick depends on the client’s question. Must one result move, and does a team need to know where to start? Then a driver tree is the tool. Does a management team want to see whether the business unit as a whole is in balance? Then it is a scorecard. The scorecard says something is off, the tree says where to look.',
+            'Often the answer is both. The scorecard gives the overview, with a few numbers under each perspective. When a number turns red, you draw a driver tree under it, and the bottom branches become the numbers of a team. So the board keeps a short view and the team gets the detail.\n\nThe trap is a scorecard that holds the numbers of all the trees together. Then it is no longer an overview.',
+          ],
+          why: [
+            'Overview and cause are two different questions. A tool that answers one well is usually poor at the other.',
+            'A scorecard with too much detail loses its use: nobody can discuss it in one meeting.',
+          ],
+          simpler: [
+            'Think of a car. The dashboard shows that a light is on. The mechanic then looks under the bonnet for the cause. You need both, but not on one screen at the same time.',
+            'Think of a route planner. The map of the whole country shows where you are going. You only use the street map of one town when you get there.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'howmany',
+          title: 'How many measures at which level',
+          teach: [
+            'The scorecard makes the stream of numbers smaller. Kaplan and Norton wrote in 1992 that companies rarely have too few measures and more often keep adding new ones. The scorecard was meant to force management to pick the handful of measures that matter most.\n\nIn later articles and books they mention roughly fifteen to twenty-five measures for a business unit, over the four perspectives. Take that as a rough guide, not a rule. The test: can the management team discuss them in one meeting?',
+            'Lower in the organisation the number gets smaller. A team steers on only a few numbers at a time, as the first lesson of this topic showed. A scorecard for a plant can hold twenty numbers, while a crew needs three to seven. The team’s numbers belong with the plant’s scorecard, but they are not the same list.\n\nThe weight differs per perspective. A plant with a satisfied customer base may get little from four customer numbers, and more from a second number about skills.',
+          ],
+          why: [
+            'A long list is easy to make and hard to use. A rough number helps you cut before the board is full.',
+            'A team can only steer on what it can move this week. The plant’s scorecard is for management and does not fit on a crew board.',
+          ],
+          simpler: [
+            'Think of a shopping list. Twenty things on a list is fine, but at sixty you walk around without knowing what matters.',
+            'Think of a school report for a whole class and a report for one pupil. Both show grades, but the report for one pupil is much shorter and is about what that pupil can do.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'A parts manufacturer has a board with 38 measures: 17 about cost and finance, 14 about processes in the plant, 6 about customers and 1 about people (the number of training hours). The management team discusses the board every month and never gets through it. The director wants “a real scorecard” and asks you to add a few more, for all the departments that feel left out.',
+            ask: 'What do you say, and what do you propose?',
+            reveal: 'Say that the problem is not too little but too much, and lopsided. Put the 38 under the four perspectives: the split shows that people and customers are thinly covered.\n\nPropose cutting instead of adding. Keep a few numbers per perspective that steer a decision, aiming at fifteen to twenty, and move the rest to a report. Add one number about people that says more than training hours, such as the share of operators who can change over on their own. Only after that do you draw a driver tree under a red number, and a team takes its own three to seven numbers from it.',
+          },
+          ask: ['r3', 'r4', 'c2'],
+        },
+      ],
+      said: 'What you hear in projects: “We measure plenty already, but I think we only look at one side.”',
+      recall: [
+        {
+          q: 'Which perspective of the balanced scorecard goes with the question: can we continue to improve and create value?',
+          options: ['The customer perspective', 'The financial perspective', 'The perspective of internal processes', 'The learning and growth perspective'],
+          answer: 'The learning and growth perspective',
+          why: 'It is about the ability to keep improving, for example through skills and systems. Customer, financial and internal processes each have a question of their own.',
+        },
+        {
+          q: 'A driver tree for cost per good part is neat: the branches do not overlap and no cause is missing. Why can a board made of that one tree still be lopsided?',
+          options: ['A tree set up like that counts the time of a branch twice once it has more than three branches', 'It follows one result, so what does not hang on it, such as customers and skills, is left out', 'A driver tree is meant for teams, so managers cannot take numbers for the whole from it', 'A tree is supposed to have financial branches, so what customers notice falls outside it'],
+          answer: 'It follows one result, so what does not hang on it, such as customers and skills, is left out',
+          why: 'A tree answers the question you ask it. Overlap and the number of branches do not matter here, and a tree can also have non-financial branches.',
+        },
+        {
+          kind: 'best',
+          q: 'The management team of a grid operator wants to see every quarter whether the company as a whole is in balance, and then look for where it hurts. What is your best advice?',
+          options: ['A scorecard for the overview, and under a red number a driver tree to find the cause', 'One big driver tree with the numbers of the whole company under it', 'A scorecard, and let the teams decide which numbers they follow', 'A driver tree per director, without a shared overview'],
+          answer: 'A scorecard for the overview, and under a red number a driver tree to find the cause',
+          close: 'A scorecard, and let the teams decide which numbers they follow',
+          why: 'The scorecard gives the overview and the tree finds the cause under a red number. A scorecard with free choice for teams is a good start but lacks the step to the cause. One big tree has no overview, and trees per director give no shared picture.',
+        },
+        {
+          q: 'A scorecard for one business unit holds 41 measures. What is your first reaction?',
+          options: ['Fine: a perspective calls for about ten measures', 'That is a lot: ask for each measure which decision hangs on it', 'Too few: a scorecard needs a hundred for a full picture', 'Keep the list as it is and give the teams the full list to steer on'],
+          answer: 'That is a lot: ask for each measure which decision hangs on it',
+          why: 'Kaplan and Norton mention roughly fifteen to twenty-five measures for a business unit and wanted to limit the number. The question about the decision helps you cut.',
+        },
+        {
+          q: 'Why does a crew board get a smaller set than the plant’s scorecard?',
+          options: ['A crew has no customers and so lacks perspectives that belong to the plant', 'Crews understand numbers less well than managers and prefer it simple', 'A crew steers on a few numbers it can move itself this week', 'A scorecard is meant for the top layer, so lower layers need no numbers'],
+          answer: 'A crew steers on a few numbers it can move itself this week',
+          why: 'The crew board is for steering. A crew has customers too, and it is not about understanding numbers: it is about what the crew can move itself.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Match each number of a parts manufacturer to the perspective of the scorecard.',
+          kind: 'match',
+          pairs: [
+            ['Margin per order', 'Financial'],
+            ['Delivery reliability against the requested date', 'Customer'],
+            ['Scrap on the press line', 'Internal processes'],
+            ['Share of operators who can change over on their own', 'Learning and growth'],
+          ],
+          why: 'Margin is what the shareholders see, delivery reliability what the customer notices, scrap belongs to how the work runs, and changing over alone to the ability to keep improving.',
+        },
+        {
+          q: 'Which of these are signs that a set of numbers is lopsided? Pick all that apply.',
+          kind: 'all',
+          options: [
+            'One perspective is empty',
+            'Six of the eight numbers come from the same perspective',
+            'The perspectives hold different counts of numbers',
+            'A number under the customer perspective steers a decision',
+          ],
+          answers: [
+            'One perspective is empty',
+            'Six of the eight numbers come from the same perspective',
+          ],
+          why: 'An empty or overfull perspective shows the board lights one side only. A different count per perspective is normal, and a customer number that steers a decision is just what you want.',
+        },
+        {
+          q: 'You get a board with 38 numbers and want to bring it into balance. Put the steps in the right order.',
+          kind: 'order',
+          items: [
+            'Put each number under one of the four perspectives',
+            'Count how many numbers sit under each perspective',
+            'Mark a perspective that is empty or overfull',
+            'Keep the numbers per perspective that steer a decision',
+          ],
+          why: 'First you sort, then you count, then you see where it is lopsided, and only then do you choose what stays. Whoever cuts first cuts without knowing what is missing.',
+        },
+      ],
+      situation: {
+        scene: 'You are at a parts manufacturer. The director says: “Our neighbours have a balanced scorecard, we want one too. Just put the numbers we already have into four boxes.”',
+        ask: 'What do you say?',
+        model: 'I first put the existing numbers under the four perspectives, and then we look together at what is empty or overfull. After that I ask for each number which decision hangs on it, and keep a set of about fifteen to twenty. For whatever turns red, I draw a driver tree later.',
+        rubric: [
+          'Sorts the existing numbers under the four perspectives and names the empty or overfull ones',
+          'Asks per number for the decision and limits the count',
+          'Names the driver tree as the follow-up under a red number',
+        ],
+        pushback: {
+          lines: [
+            '“Four boxes with five numbers each is a form, not steering.”',
+            '“Learning and growth is an HR matter, it does not belong on our board.”',
+          ],
+          model: '“That is why I do not stop at filling in the boxes. The board is only good when each number comes with a decision, and that is what makes it steering. And learning and growth is not an HR matter here: if hardly anyone can change over, the customer notices it a year later in the lead time. One number about it is enough to begin.”',
+          rubric: [
+            'Links each number to a decision',
+            'Explains why the learning and growth perspective is not left out',
+            'Keeps it small with one number to begin with',
+          ],
+        },
+      },
+      sayIt: 'Explain to a plant manager in 60 seconds what the balanced scorecard adds to a driver tree.',
+      terms: [
+        { term: 'Balanced scorecard', def: 'A small set of numbers by Kaplan and Norton that looks at a business unit from four perspectives: financial, customer, internal processes, and learning and growth.' },
+        { term: 'Perspective', def: 'One of the four questions with which the scorecard looks at a company; a way of looking, not a department.' },
+        { term: 'Empty perspective', def: 'A perspective with no number under it; a question to find out whether you do not know or are not looking.' },
       ],
     },
   ],
