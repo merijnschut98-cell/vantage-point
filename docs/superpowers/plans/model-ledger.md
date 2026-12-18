@@ -691,3 +691,7 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-18 | Bank key-length pass (6 banks) | sonnet | 26 | 11 min | 161k | 94 unique-longest keys to 0; review running |
 | 2026-12-18 | Review bank key-length pass | sonnet | - | - | - | 4 options made defensible fixed, reverse tells trimmed, merged v739 |
 | 2026-12-18 | Film render batch (12 films, nl+en) | sonnet | 37 | 136 min | 132k | 24 guards pass; commit 41f127f on film-render held until Merijn uploads to R2 |
+| 2026-12-18 | Lesson key-length eng.lines | sonnet | - | - | - | 74% to 14% unique-longest; stopped after one module, ac4f592 |
+| 2026-12-18 | Lesson key-length eng.quality, cost, reliability | sonnet | 21 | 6 min | 174k | 41/35/33% to 13/16/12%, fa56eba |
+| 2026-12-18 | Review key-length pass (lines, quality, cost, reliability) | sonnet | - | - | - | 389 entries; 8 fixes (overclaiming keys, a true distractor, a new tell, parity), a6d52b6 |
+| 2026-12-18 | Lesson key-length machining, moulding, joining, gridbasics | sonnet | - | - | - | running |
