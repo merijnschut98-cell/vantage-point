@@ -253,8 +253,8 @@ export default {
       recall: [
         {
           q: 'Een fabriek draait in het weekend, als er niets gemaakt wordt, nog op een flinke basislast. Waar vind je het snelst een aanwijzing waar die vandaan komt?',
-          options: ['In het gecontracteerd transportvermogen van de aansluiting', 'In de maandpiek van het hoogste kwartier van vorige maand', 'Bij een ronde buiten productietijd, om te zien wat nog aan staat', 'In de kWh per ton van de afgelopen maand'],
-          answer: 'Bij een ronde buiten productietijd, om te zien wat nog aan staat',
+          options: ['In het gecontracteerd transportvermogen van de netaansluiting', 'In de maandpiek van het hoogste kwartier van vorige maand', 'Bij een ronde buiten productietijd, om te zien wat aan staat', 'In de kWh per ton van de afgelopen maand'],
+          answer: 'Bij een ronde buiten productietijd, om te zien wat aan staat',
           why: 'De basislast is vaak vermijdbaar: compressoren die lekken voeden, afzuiging en machines op stand-by. Een ronde buiten productietijd laat dat in een uur zien.',
         },
         {
@@ -407,8 +407,8 @@ export default {
       recall: [
         {
           q: 'Een transformator van 1.000 kVA loopt warm, terwijl de meter 640 kW toont. Wat verklaart dat het beste?',
-          options: ['Hij draagt kVA, en bij een lage arbeidsfactor is dat veel meer dan de kW', 'De kW-meter loopt achter, dus de echte kW zijn hoger dan hij toont', 'Blindvermogen wordt in de wikkelingen omgezet in nuttige kW', 'Een transformator wordt vanzelf warm zodra hij boven 60% belast is'],
-          answer: 'Hij draagt kVA, en bij een lage arbeidsfactor is dat veel meer dan de kW',
+          options: ['Hij draagt kVA, en bij een lage arbeidsfactor is dat veel meer dan kW', 'De kW-meter loopt achter, dus de echte kW zijn hoger dan hij toont', 'Blindvermogen wordt in de wikkelingen omgezet in nuttige kW', 'Een transformator wordt vanzelf warm zodra hij boven 60% van zijn nominale belasting belast is'],
+          answer: 'Hij draagt kVA, en bij een lage arbeidsfactor is dat veel meer dan kW',
           why: 'Kabels en transformatoren dragen schijnbaar vermogen in kVA. Bij een lage arbeidsfactor is dat veel hoger dan de kW op de meter, en dat verwarmt de transformator.',
         },
         {
@@ -880,8 +880,8 @@ export default {
         },
         {
           q: 'Een IE4-motor bespaart op papier ruim één kW tegenover een IE3-motor. Waar hangt de jaarlijkse besparing dan vooral nog van af?',
-          options: ['Van het toerental op het typeplaatje en de netfrequentie', 'Van het aantal draaiuren en de belasting waarop de motor draait', 'Van de lengte van de kabel naar de motor', 'Van de spanning waarop de motor is aangesloten'],
-          answer: 'Van het aantal draaiuren en de belasting waarop de motor draait',
+          options: ['Van het toerental op het typeplaatje en de netfrequentie', 'Van het aantal draaiuren en de belasting van de motor', 'Van de lengte van de kabel naar de motor', 'Van de spanning waarop de motor is aangesloten'],
+          answer: 'Van het aantal draaiuren en de belasting van de motor',
           why: 'De bespaarde kW maal de draaiuren geeft de kWh. Een motor die weinig draait of op lage belasting werkt, verdient de meerprijs van een hogere klasse niet terug.',
         },
         {
@@ -892,7 +892,7 @@ export default {
         },
         {
           q: 'Een afdeling wil een werkende motor vervangen door een IE4-motor, terwijl de pomp erachter het debiet smoort met een klep. Wat is de scherpste vraag?',
-          options: ['Welk merk IE4-motor de laagste aanschafprijs heeft in deze maat', 'Hoeveel jaar de oude motor nog meegaat zonder extra onderhoud', 'Of de motor een hogere isolatieklasse nodig heeft bij die belasting', 'Wat de motor aandrijft, hoeveel uur hij draait en wat het systeem wegsmoort'],
+          options: ['Welk merk IE4-motor de laagste aanschafprijs heeft in deze maat bij deze dealer', 'Hoeveel jaar de oude motor nog meegaat zonder extra onderhoud', 'Of de motor bij die belasting een hogere isolatieklasse nodig heeft dan de oude', 'Wat de motor aandrijft, hoeveel uur hij draait en wat het systeem wegsmoort'],
           answer: 'Wat de motor aandrijft, hoeveel uur hij draait en wat het systeem wegsmoort',
           why: 'De motor is vaak het kleinste deel van het verlies: de machine, de smoorklep en de overbrenging tellen zwaarder dan een paar punten rendement.',
         },
@@ -1055,7 +1055,7 @@ export default {
         },
         {
           q: 'Een motor schakelt af na de derde start binnen een uur. De fabrikant geeft een maximum aantal starts per uur. Wat doe je?',
-          options: ['Het thermisch relais hoger zetten zodat hij niet meer afschakelt', 'Het aantal starts per uur terugbrengen: elke start telt als minuten vollast', 'De isolatieweerstand verhogen met een hogere meetspanning', 'De motor een klasse hoger beveiligen en de afschakeling laten'],
+          options: ['Het thermisch relais hoger zetten zodat hij niet meer afschakelt bij starten', 'Het aantal starts per uur terugbrengen: elke start telt als minuten vollast', 'De isolatieweerstand verhogen met een hogere meetspanning', 'De motor een klasse hoger beveiligen en de afschakeling zo laten als hij staat'],
           answer: 'Het aantal starts per uur terugbrengen: elke start telt als minuten vollast',
           why: 'Starts verwarmen een motor: bij direct inschakelen trekt hij 6 tot 8 keer de nominale stroom. Een hoger relais verstopt het probleem alleen.',
         },
@@ -1657,14 +1657,14 @@ export default {
         },
         {
           q: 'Een fabriek met veel regelaars wil weten of ze aan IEEE 519 voldoet. Waar moet de harmonische vervorming dan worden beoordeeld?',
-          options: ['Op de ingangsklemmen van een afzonderlijke regelaar', 'Waar de fabriek op het net van de netbeheerder aansluit', 'Op de klemmen van een afzonderlijke motor', 'Binnen in de tussenkring van een regelaar'],
+          options: ['Op de ingangsklemmen van een afzonderlijke frequentieregelaar', 'Waar de fabriek op het net van de netbeheerder aansluit', 'Op de klemmen van een afzonderlijke motor', 'Binnen in de tussenkring van een regelaar'],
           answer: 'Waar de fabriek op het net van de netbeheerder aansluit',
           why: 'IEEE 519 legt grenzen op het point of common coupling, waar andere klanten er last van kunnen krijgen, niet bij een regelaar of motor.',
         },
         {
           q: 'Een condensatorbank in een fabriek met veel regelaars resoneert rond 250 Hz. Waarom is dat gevaarlijk?',
-          options: ['Dat is de 5e harmonische van veel regelaars, dus de stromen in de bank schieten op', 'Dat is de netfrequentie, dus de bank trekt daar zijn volle vermogen', 'Bij 250 Hz is de arbeidsfactor van de regelaars het laagst', 'Dat is de schakelfrequentie van de regelaars, die de isolatie belast'],
-          answer: 'Dat is de 5e harmonische van veel regelaars, dus de stromen in de bank schieten op',
+          options: ['Dat is de 5e harmonische van veel regelaars, dus de bankstromen schieten op', 'Dat is de netfrequentie, dus de bank trekt daar zijn volle vermogen uit het net', 'Bij 250 Hz is de arbeidsfactor van de regelaars het laagst', 'Dat is de schakelfrequentie van de regelaars, die de isolatie belast'],
+          answer: 'Dat is de 5e harmonische van veel regelaars, dus de bankstromen schieten op',
           why: 'De 5e harmonische ligt op 5 × 50 = 250 Hz. Valt de resonantie van bank en transformator daar, dan gaan de stromen omhoog: zekeringen springen en condensatoren zwellen op.',
         },
         {
@@ -1965,7 +1965,7 @@ export default {
       recall: [
         {
           q: 'De productie ligt stil, maar de compressor draait nog regelmatig in last. Wat vertelt dat je?',
-          options: ['De compressor staat op een te hoge druk afgesteld', 'De droger vraagt in het weekend extra lucht', 'Er ontsnapt lucht door lekken, want niemand gebruikt hem', 'De compressor is te klein voor de fabriek'],
+          options: ['De compressor staat op een te hoge druk afgesteld voor deze fabriek', 'De droger vraagt in het weekend extra lucht', 'Er ontsnapt lucht door lekken, want niemand gebruikt hem', 'De compressor is te klein voor de fabriek'],
           answer: 'Er ontsnapt lucht door lekken, want niemand gebruikt hem',
           why: 'Als niets lucht gebruikt, is wat de compressor nog levert gelijk aan wat weglekt. Hoe vaker hij in last draait, hoe groter de lekkage.',
         },
@@ -1989,7 +1989,7 @@ export default {
         },
         {
           q: 'Perslucht is schoon en handig. Waarom kijkt een energiespecialist er toch kritisch naar?',
-          options: ['De lucht is te vuil voor cilinders en gereedschap', 'Het vraagt veel meer ruimte dan elektrische aandrijving', 'Het is de duurste manier om energie in een fabriek rond te brengen', 'Cilinders slijten er sneller door dan door olie'],
+          options: ['De lucht is te vuil voor cilinders en gereedschap', 'Het vraagt veel meer ruimte dan elektrische aandrijving in dezelfde fabriek', 'Het is de duurste manier om energie in een fabriek rond te brengen', 'Cilinders slijten er sneller door dan door olie'],
           answer: 'Het is de duurste manier om energie in een fabriek rond te brengen',
           why: 'Veel van de energie wordt warmte en lekt weg, daarom is perslucht de duurste utility. Het gemak zit juist in het overal gebruiken.',
         },
@@ -2453,7 +2453,7 @@ export default {
         },
         {
           q: 'Een verpakkingslijn maakt duizenden snelle, precieze slagen per dag met pneumatische cilinders en kleine lasten. Wat is het meest de moeite van het bekijken waard?',
-          options: ['Of elektrische actuatoren het met veel minder energie kunnen', 'Of hydrauliek op 200 bar goedkoper is', 'Of de cilinders een grotere boring kunnen krijgen', 'Of de compressor een hogere druk kan leveren'],
+          options: ['Of elektrische actuatoren het met veel minder energie kunnen', 'Of hydrauliek op 200 bar goedkoper is in gebruik en onderhoud', 'Of de cilinders een grotere boring kunnen krijgen', 'Of de compressor een hogere druk kan leveren'],
           answer: 'Of elektrische actuatoren het met veel minder energie kunnen',
           why: 'Pneumatiek draait op de duurste energie in de fabriek. Voor frequente, precieze bewegingen gebruiken elektrische actuatoren veel minder energie; hydrauliek wint pas bij zeer grote krachten.',
         },

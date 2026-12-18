@@ -386,7 +386,7 @@ export default {
           "q": "Je zoekt het patroon achter uitlopende acties. Welke vraag helpt daarbij het meest?",
           "options": [
             "Wie loopt uit, op welk soort werk en sinds wanneer?",
-            "Wie heeft de actielijst opgesteld en wanneer?",
+            "Wie heeft de actielijst opgesteld en op welke datum?",
             "Hoeveel acties staan er in totaal op de lijst?",
             "Welke acties zijn het langst geleden toegezegd?"
           ],
@@ -638,7 +638,7 @@ export default {
         {
           "q": "Bestellingen voor het project blijven liggen. Welke gevonden oorzaak kan iemand nog deze week veranderen?",
           "options": [
-            "De cultuur hier is niet gericht op snelheid",
+            "De cultuur hier is niet gericht op snel schakelen",
             "Mensen hebben geen tijd voor projectwerk",
             "Alleen de manager mag tekenen en die is vaak weg",
             "Inkoop is gewoon niet gemotiveerd"
@@ -1079,7 +1079,7 @@ export default {
         {
           "q": "Een leverancier meldt dat de levering van morgen niet komt en je weet nog niet waarom. Wat zet je in je eerste bericht aan de klant?",
           "options": [
-            "Een volledige analyse van de oorzaak, met bewijs",
+            "Een volledige analyse van de oorzaak, met het bewijs erbij",
             "Excuses en een belofte dat het niet meer gebeurt",
             "Wat je weet, wat je nu doet en wanneer je meer hoort",
             "Een geruststelling dat het onder controle is"
@@ -1093,9 +1093,9 @@ export default {
             "Het gemiddelde noemen, alsof het al helemaal vaststaat",
             "Niets zeggen, totdat je zeker weet wat het gaat worden",
             "De hoogste waarde noemen, zodat de klant tevreden is",
-            "De bandbreedte, met waar die van afhangt en wanneer hij krimpt"
+            "De bandbreedte, met wat hem kleiner maakt en wanneer"
           ],
-          "answer": "De bandbreedte, met waar die van afhangt en wanneer hij krimpt",
+          "answer": "De bandbreedte, met wat hem kleiner maakt en wanneer",
           "why": "Eerlijk over de onzekerheid, en toch bruikbaar voor het besluit van de klant."
         },
         {
@@ -1321,11 +1321,11 @@ export default {
           "q": "Welke hulpvraag aan een drukke senior is het makkelijkst te beantwoorden?",
           "options": [
             "Een vraag of er ooit tijd is om samen te kijken",
-            "Context, wat je probeerde, je vraag en wanneer je het nodig hebt",
+            "Context, wat je probeerde, je vraag en je deadline",
             "Een lange mail met de hele geschiedenis van het project",
             "Het verzoek om het probleem een tijdje over te nemen"
           ],
-          "answer": "Context, wat je probeerde, je vraag en wanneer je het nodig hebt",
+          "answer": "Context, wat je probeerde, je vraag en je deadline",
           "why": "Dan hoeft de senior niets uit te zoeken en kan direct beoordelen of een korte reactie genoeg is."
         },
         {
@@ -1856,12 +1856,12 @@ export default {
         {
           "q": "Een project heeft een technisch deel met een duidelijk antwoord en een adoptiedeel waar mensen onvoorspelbaar reageren. Wat doe je?",
           "options": [
-            "Het opknippen: de techniek analyseren, de adoptie uitproberen",
+            "Het opknippen: techniek analyseren, adoptie uitproberen",
             "Het hele project behandelen als een complex probleem",
             "Eerst de adoptie analyseren tot die helemaal duidelijk is",
             "Het hele project overdragen aan de technische expert"
           ],
-          "answer": "Het opknippen: de techniek analyseren, de adoptie uitproberen",
+          "answer": "Het opknippen: techniek analyseren, adoptie uitproberen",
           "why": "Elk deel krijgt de aanpak die bij zijn domein past."
         },
         {
@@ -1974,10 +1974,10 @@ export default {
           "options": [
             "Hem in het volgende overleg erop aanspreken",
             "Meteen naar de sponsor stappen met het probleem",
-            "Hem om een gesprek onder vier ogen vragen en luisteren",
+            "Onder vier ogen een gesprek vragen en luisteren",
             "Om hem heen werken via zijn eigen mensen"
           ],
-          "answer": "Hem om een gesprek onder vier ogen vragen en luisteren",
+          "answer": "Onder vier ogen een gesprek vragen en luisteren",
           "why": "Eerst begrijpen waarom hij niet meewerkt; aanspreken in de groep of escaleren maakt het meestal erger."
         }
       ],
@@ -2086,7 +2086,7 @@ export default {
           "q": "Een manager vreest dat het project zijn afdeling slecht laat lijken. Wat helpt het minst?",
           "options": [
             "Luisteren naar wat hij echt vreest",
-            "Afspreken hoe de cijfers gebracht worden",
+            "Afspreken hoe de cijfers gebracht worden en door wie",
             "Nog een presentatie met de voordelen geven",
             "Hem de cijfers als eerste laten zien"
           ],
@@ -2318,10 +2318,10 @@ export default {
           "options": [
             "Uitleggen waarom de vertraging niet jouw schuld is",
             "Beloven dat je je uiterste best doet om het te halen",
-            "Tempo eruit, de druk erkennen, zeggen wanneer je terugbelt",
-            "Meteen naar zijn baas escaleren voor steun"
+            "Tempo eruit, druk erkennen, zeggen wanneer je terugbelt",
+            "Meteen naar zijn eigen baas escaleren om steun te krijgen"
           ],
-          "answer": "Tempo eruit, de druk erkennen, zeggen wanneer je terugbelt",
+          "answer": "Tempo eruit, druk erkennen, zeggen wanneer je terugbelt",
           "why": "Rust en een duidelijk terugbelmoment werken beter dan verdedigen of beloven in het heetst van de strijd."
         },
         {
@@ -2590,7 +2590,7 @@ export default {
         {
           "q": "Een toezegging blijft liggen, ook na een gesprek onder vier ogen. Hoe breng je het in de stuurgroep?",
           "options": [
-            "Als beschuldiging, zodat de zaal ziet wie het tegenhoudt",
+            "Als beschuldiging, zodat de zaal ziet wie het tegenhoudt en waarom",
             "Niet melden, je lost het buiten de stuurgroep op",
             "Als feit met het gevolg, en de vraag of het besluit blijft",
             "Via een collega van die persoon, om hem te sparen"
@@ -2626,7 +2626,7 @@ export default {
             "Een toezegging zonder naam en datum, met nieuwe vragen erachteraan",
             "Een open bezwaar met argumenten tijdens de stuurgroep",
             "Een verslag dat weergeeft wat de kamer heeft besloten",
-            "Een manager die zelf een datum en een naam noemt bij het besluit"
+            "Een manager die zelf een datum en een naam noemt bij het besluit in de zaal"
           ],
           "answer": "Een toezegging zonder naam en datum, met nieuwe vragen erachteraan",
           "why": "Een vage toezegging laat iemand ja zeggen zonder iets te hoeven doen. De nieuwe vragen houden het besluit open."
@@ -2721,7 +2721,7 @@ export default {
         {
           "q": "Twee afdelingshoofden zijn het al weken oneens over je project, en elk heeft vanuit zijn eigen doelen gelijk. Wat werkt meestal het best?",
           "options": [
-            "Een compromis uitwerken waar je zelf achter staat",
+            "Een compromis uitwerken waar je zelf achter staat, voor beide hoofden",
             "Kiezen voor de afdeling met de meeste invloed",
             "Blijven bemiddelen tot ze er samen uitkomen",
             "Met beiden de keuze voorleggen aan hun gezamenlijke baas"
@@ -2861,8 +2861,8 @@ export default {
           "options": [
             "Een KPI aanpassen of een gedeeld doel invoeren",
             "Een van de twee hoofden laten vervangen",
-            "Het project kleiner en eenvoudiger maken",
-            "Wekelijks extra overleg met beide hoofden"
+            "Het project kleiner en eenvoudiger van opzet maken",
+            "Een extra overleg per week met beide hoofden"
           ],
           "answer": "Een KPI aanpassen of een gedeeld doel invoeren",
           "why": "Zolang de getallen botsen, blijven de mensen botsen."
@@ -2873,7 +2873,7 @@ export default {
             "Ze horen een gekleurde versie, en jij wordt het probleem",
             "Beide hoofden krijgen te veel overleg met elkaar",
             "De gezamenlijke baas hoort er pas te laat van",
-            "Het project krijgt te veel aandacht van het management"
+            "Het project krijgt te veel aandacht van het hogere management"
           ],
           "answer": "Ze horen een gekleurde versie, en jij wordt het probleem",
           "why": "Elke boodschap loopt door jouw filter, dus niemand hoort de ander rechtstreeks en elk beeld wordt gekleurd."
@@ -3090,7 +3090,7 @@ export default {
             "“Kun je het project de komende weken wat meer steunen?”",
             "“Zeg je maandag in het overleg dat de planners een dag vrij zijn?”",
             "“Heb je deze maand een keer tijd om bij te praten?”",
-            "“Wil je de voortgang van het team goed in de gaten houden?”"
+            "“Wil je de voortgang van het team de komende tijd goed in de gaten houden?”"
           ],
           "answer": "“Zeg je maandag in het overleg dat de planners een dag vrij zijn?”",
           "why": "Wie, wat en wanneer zijn duidelijk; hij kan ja of nee zeggen."
@@ -3132,7 +3132,7 @@ export default {
           "q": "Wat is een typische fout in de omgang met je sponsor?",
           "options": [
             "De sponsor pas informeren als het project niet meer te redden is",
-            "Een dag vooraf een alinea sturen met het gevraagde besluit",
+            "Een dag vooraf een alinea sturen met het besluit dat je wilt vragen",
             "Vragen om een besluit met naam en datum erbij",
             "Leggen wat de sponsor toezegt vast en erop terugkomen"
           ],
@@ -3379,7 +3379,7 @@ export default {
           "options": [
             "Het groter maken dan het is: mensen prikken erdoorheen",
             "Het op het bord laten zien voor het hele team",
-            "Het kiezen samen met de mensen die het werk doen",
+            "Het kiezen samen met de mensen die het werk in de praktijk doen",
             "Het vieren en dan meteen de volgende stap bepalen"
           ],
           "answer": "Het groter maken dan het is: mensen prikken erdoorheen",
@@ -3598,7 +3598,7 @@ export default {
             "Nieuw doel, scope, datum, rollen, toezeggingen sponsor, ijkmoment",
             "Een nieuwe einddatum, met de rest van het plan gelijk",
             "Een excuusbrief aan de sponsor, getekend door je partner",
-            "Een belofte van het team om de laatste weken harder te werken"
+            "Een belofte van het team om de laatste weken van het project harder te werken"
           ],
           "answer": "Nieuw doel, scope, datum, rollen, toezeggingen sponsor, ijkmoment",
           "why": "Een herstart werkt alleen als de voorwaarden veranderen, niet alleen de datums."
@@ -3839,7 +3839,7 @@ export default {
             "Een nieuwe visie voor de komende twee jaar",
             "Een lijst met wat er misging",
             "Een paar weken werk met wekelijkse mijlpalen",
-            "Een nieuwe einddatum met dezelfde aanpak"
+            "Een nieuwe einddatum met dezelfde aanpak als eerst"
           ],
           "answer": "Een paar weken werk met wekelijkse mijlpalen",
           "why": "Kort en concreet: wat er in vier tot zes weken af moet, wie het doet en hoe je het elke week ziet."

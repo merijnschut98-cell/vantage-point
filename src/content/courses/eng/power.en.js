@@ -253,8 +253,8 @@ export default {
       recall: [
         {
           q: 'A plant still runs on a sizeable base load at the weekend, when nothing is made. Where do you find the quickest clue to where it comes from?',
-          options: ['In the contracted transport capacity of the connection', 'In the monthly peak of last month’s highest quarter-hour', 'On a walk-round outside production hours, to see what is still on', 'In last month’s kWh per tonne'],
-          answer: 'On a walk-round outside production hours, to see what is still on',
+          options: ['In the contracted transport capacity of the connection', 'In the monthly peak of last month’s highest quarter-hour of use', 'On a walk-round outside production hours, to see what is on', 'In last month’s kWh per tonne'],
+          answer: 'On a walk-round outside production hours, to see what is on',
           why: 'Base load is often avoidable: compressors feeding leaks, extraction and machines on standby. A walk-round outside production hours shows it within an hour.',
         },
         {
@@ -407,8 +407,8 @@ export default {
       recall: [
         {
           q: 'A 1,000 kVA transformer runs warm while the meter shows 640 kW. What explains it best?',
-          options: ['It carries kVA, and at a low power factor that is much more than the kW', 'The kW meter lags, so the real kW are higher than it shows', 'Reactive power is turned into useful kW in the windings', 'A transformer gets warm by itself once it is loaded above 60%'],
-          answer: 'It carries kVA, and at a low power factor that is much more than the kW',
+          options: ['It carries kVA, and at a low power factor that is far more than kW', 'The kW meter lags, so the real kW are higher than it shows', 'Reactive power is turned into useful kW in the windings', 'A transformer gets warm by itself once it is loaded above 60% of rating'],
+          answer: 'It carries kVA, and at a low power factor that is far more than kW',
           why: 'Cables and transformers carry apparent power in kVA. At a low power factor that is much higher than the kW on the meter, and that heats the transformer.',
         },
         {
@@ -880,8 +880,8 @@ export default {
         },
         {
           q: 'An IE4 motor saves a little over one kW on paper against an IE3 motor. What does the yearly saving then still mainly depend on?',
-          options: ['On the speed on the nameplate and the grid frequency', 'On the number of running hours and the load the motor runs at', 'On the length of the cable to the motor', 'On the voltage the motor is connected to'],
-          answer: 'On the number of running hours and the load the motor runs at',
+          options: ['On the speed on the nameplate and the grid frequency', 'On the running hours and the load the motor runs at', 'On the length of the cable to the motor', 'On the voltage the motor is connected to'],
+          answer: 'On the running hours and the load the motor runs at',
           why: 'The saved kW times the running hours gives the kWh. A motor that runs little, or at a low load, does not earn back the extra price of a higher class.',
         },
         {
@@ -892,7 +892,7 @@ export default {
         },
         {
           q: 'A department wants to replace a working motor by an IE4 motor, while the pump behind it throttles the flow with a valve. What is the sharpest question?',
-          options: ['Which brand of IE4 motor has the lowest purchase price in this size', 'How many years the old motor will last without extra maintenance', 'Whether the motor needs a higher insulation class at that load', 'What the motor drives, how many hours it runs and what the system throttles away'],
+          options: ['Which brand of IE4 motor has the lowest purchase price in this size and from this dealer', 'How many years the old motor will last without extra maintenance', 'Whether the motor needs a higher insulation class at that load than the old one', 'What the motor drives, how many hours it runs and what the system throttles away'],
           answer: 'What the motor drives, how many hours it runs and what the system throttles away',
           why: 'The motor is often the smallest part of the loss: the machine, the throttle valve and the transmission weigh more than a few points of efficiency.',
         },
@@ -1055,8 +1055,8 @@ export default {
         },
         {
           q: 'A motor trips after its third start within an hour. The maker gives a maximum number of starts per hour. What do you do?',
-          options: ['Set the overload relay higher so that it no longer trips', 'Bring the number of starts per hour down: each start counts like minutes of full load', 'Raise the insulation resistance with a higher test voltage', 'Protect the motor one class higher and leave the trip'],
-          answer: 'Bring the number of starts per hour down: each start counts like minutes of full load',
+          options: ['Set the overload relay higher so that it no longer trips at starting', 'Bring the starts per hour down: a start counts like minutes of full load', 'Raise the insulation resistance with a higher test voltage on the winding', 'Protect the motor one class higher and leave the trip as it is'],
+          answer: 'Bring the starts per hour down: a start counts like minutes of full load',
           why: 'Starts heat a motor: on a direct start it draws 6 to 8 times rated current. A higher relay setting only hides the problem.',
         },
         {
@@ -1657,14 +1657,14 @@ export default {
         },
         {
           q: 'A plant with many drives wants to know whether it meets IEEE 519. Where must the harmonic distortion then be judged?',
-          options: ['At the input terminals of an individual drive', 'Where the plant connects to the grid operator’s network', 'At the terminals of an individual motor', 'Inside the DC link of a drive'],
+          options: ['At the input terminals of an individual variable speed drive', 'Where the plant connects to the grid operator’s network', 'At the terminals of an individual motor', 'Inside the DC link of a drive'],
           answer: 'Where the plant connects to the grid operator’s network',
           why: 'IEEE 519 sets limits at the point of common coupling, where other customers can be affected, not at a drive or a motor.',
         },
         {
           q: 'A capacitor bank in a plant with many drives resonates around 250 Hz. Why is that dangerous?',
-          options: ['That is the 5th harmonic of many drives, so the currents in the bank shoot up', 'That is the grid frequency, so the bank draws its full power there', 'At 250 Hz the power factor of the drives is at its lowest', 'That is the switching frequency of the drives, which stresses the insulation'],
-          answer: 'That is the 5th harmonic of many drives, so the currents in the bank shoot up',
+          options: ['That is the 5th harmonic of many drives, so the bank currents shoot up', 'That is the grid frequency, so the bank draws its full power there from the grid', 'At 250 Hz the power factor of the drives is at its lowest', 'That is the switching frequency of the drives, which stresses the insulation'],
+          answer: 'That is the 5th harmonic of many drives, so the bank currents shoot up',
           why: 'The 5th harmonic sits at 5 × 50 = 250 Hz. If the resonance of bank and transformer falls there, currents rise: fuses blow and capacitors bulge.',
         },
         {
@@ -1965,7 +1965,7 @@ export default {
       recall: [
         {
           q: 'Production is stopped, but the compressor still runs loaded regularly. What does that tell you?',
-          options: ['The compressor is set to too high a pressure', 'The dryer asks for extra air at the weekend', 'Air is escaping through leaks, because nobody is using it', 'The compressor is too small for the plant'],
+          options: ['The compressor is set to too high a pressure for this plant', 'The dryer asks for extra air at the weekend', 'Air is escaping through leaks, because nobody is using it', 'The compressor is too small for the plant'],
           answer: 'Air is escaping through leaks, because nobody is using it',
           why: 'If nothing uses air, what the compressor still delivers equals what leaks away. The more often it runs loaded, the bigger the leak.',
         },
@@ -1989,8 +1989,8 @@ export default {
         },
         {
           q: 'Compressed air is clean and handy. Why does an energy specialist still look at it critically?',
-          options: ['The air is too dirty for cylinders and tools', 'It needs much more room than electric drives', 'It is the most expensive way to deliver energy in a plant', 'Cylinders wear faster on it than on oil'],
-          answer: 'It is the most expensive way to deliver energy in a plant',
+          options: ['The air is too dirty for the cylinders and tools to use', 'It needs much more room than electric drives in the same plant', 'It is the costliest way to deliver energy in a plant', 'Cylinders wear faster on it than on oil'],
+          answer: 'It is the costliest way to deliver energy in a plant',
           why: 'Much of the energy turns into heat and leaks away, which is why compressed air is the most expensive utility. The convenience is exactly why it is used everywhere.',
         },
         {
@@ -2453,7 +2453,7 @@ export default {
         },
         {
           q: 'A packaging line does thousands of fast, precise strokes a day with pneumatic cylinders and small loads. What is most worth looking at?',
-          options: ['Whether electric actuators can do it with much less energy', 'Whether hydraulics at 200 bar would be cheaper', 'Whether the cylinders can be given a larger bore', 'Whether the compressor can deliver a higher pressure'],
+          options: ['Whether electric actuators can do it with much less energy', 'Whether hydraulics at 200 bar would be cheaper to run and maintain', 'Whether the cylinders can be given a larger bore', 'Whether the compressor can deliver a higher pressure'],
           answer: 'Whether electric actuators can do it with much less energy',
           why: 'Pneumatics runs on the most expensive energy in the plant. For frequent, precise movements electric actuators use much less energy; hydraulics wins only at very large forces.',
         },
