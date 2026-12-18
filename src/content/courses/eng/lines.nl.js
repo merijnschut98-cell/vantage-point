@@ -10,7 +10,7 @@ export default {
       pre: [
         {
           q: 'Wat is een station op een assemblagelijn?',
-          options: ['De band tussen twee stations van de lijn', 'De lampenkolom op een machine', 'Een werkplek waar één vast deel van het werk gebeurt', 'De tijd die één product nodig heeft'],
+          options: ['De transportband die producten naar het volgende station brengt', 'De lampenkolom op een machine', 'Een werkplek waar één vast deel van het werk gebeurt', 'De tijd die één product nodig heeft'],
           answer: 'Een werkplek waar één vast deel van het werk gebeurt',
           why: 'Een lijn is een rij stations, en elk station doet één vast deel van het werk aan het product dat langskomt.',
         },
@@ -82,7 +82,7 @@ export default {
       recall: [
         {
           q: 'Elk product moet de lijn elke 45 seconden verlaten om de vraag van de klant te halen (de takt). Het langzaamste station heeft 50 seconden nodig. Wat gebeurt er over een dienst?',
-          options: ['Weinig, want 50 seconden zit dicht genoeg bij de takt', 'De snellere stations halen het verschil in', 'De takt loopt vanzelf op naar 50 seconden', 'De lijn maakt minder producten dan de klant nodig heeft'],
+          options: ['Weinig, want 50 seconden zit dicht genoeg bij de takt', 'De snellere stations halen het verschil in door harder te werken', 'De takt loopt vanzelf op naar 50 seconden', 'De lijn maakt minder producten dan de klant nodig heeft'],
           answer: 'De lijn maakt minder producten dan de klant nodig heeft',
           why: 'De takt volgt uit de klant en de cyclustijd uit het station. Het langzaamste station zit boven de takt, dus de lijn raakt met elk product iets verder achter.',
         },
@@ -94,19 +94,19 @@ export default {
         },
         {
           q: 'Operators maken het station van 38 seconden sneller, op een lijn waarvan het langzaamste station 52 seconden nodig heeft. Wat gebeurt er met de output van de lijn?',
-          options: ['Ze stijgt met de tijd die dat station wint', 'Ze stijgt, omdat de hele lijn nu sneller is', 'Ze daalt, omdat de stations uit de pas lopen', 'Nauwelijks iets: het station van 52 seconden bepaalt nog steeds het tempo'],
-          answer: 'Nauwelijks iets: het station van 52 seconden bepaalt nog steeds het tempo',
+          options: ['Ze stijgt met de tijd die dat station wint', 'Ze stijgt, omdat de hele lijn nu sneller is', 'Ze daalt, omdat de stations daardoor uit de pas gaan lopen', 'Nauwelijks: het station van 52 seconden bepaalt het tempo'],
+          answer: 'Nauwelijks: het station van 52 seconden bepaalt het tempo',
           why: 'Het langzaamste station bepaalt de output. Sneller werken op een ander station laat producten alleen langer wachten voor het station van 52 seconden.',
         },
         {
           q: 'Een operator legt een onderdeel in en drukt op twee knoppen, daarna doet een pers het werk. Wat voor station is dit?',
-          options: ['Handmatig', 'Halfautomatisch', 'Volautomatisch', 'Een buffer'],
+          options: ['Handmatig', 'Halfautomatisch', 'Volledig automatisch', 'Een buffer'],
           answer: 'Halfautomatisch',
           why: 'Een mens legt in en start, een machine doet het werk.',
         },
         {
           q: 'Je loopt voor het eerst langs een assemblagelijn. Wat is een verstandige manier om te beginnen?',
-          options: ['De operators van de dienst tellen', 'Eén product volgen van begin tot eind, station na station', 'De outputcijfers van de lijn van vorig jaar opvragen', 'Het teststation aan het eind opnemen'],
+          options: ['De operators van de dienst tellen', 'Eén product volgen van begin tot eind, station na station', 'De outputcijfers van de lijn van vorig jaar opvragen bij de planner', 'Het teststation aan het eind opnemen'],
           answer: 'Eén product volgen van begin tot eind, station na station',
           why: 'Als je één product volgt, zie je elke stap, wie of wat die uitvoert en waar het product wacht. Outputcijfers en aantallen mensen zeggen weinig over de stroom zelf.',
         },
@@ -177,7 +177,7 @@ export default {
       pre: [
         {
           q: 'Een lijn heeft vijf stations (werkplekken die elk één vast deel van het werk doen) die zonder buffers aan elkaar gekoppeld zijn, dus er is geen plek voor wachtende producten ertussen. Eén station loopt 2 minuten vast. Wat gebeurt er met de andere vier?',
-          options: ['Die draaien op volle snelheid door', 'Het station ervoor stopt, de rest draait door', 'Binnen een cyclus of twee staan ze allemaal stil', 'Het station erna stopt, de rest draait door'],
+          options: ['Die draaien op volle snelheid door', 'Het station ervoor stopt, de rest draait nog even door', 'Binnen een cyclus of twee staan ze allemaal stil', 'Het station erna stopt, de rest draait door'],
           answer: 'Binnen een cyclus of twee staan ze allemaal stil',
           why: 'Zonder buffers kunnen de stations ervoor hun product niet kwijt (blocked) en krijgen de stations erna niks meer te doen (starved), vrijwel meteen. Een cyclus is de tijd die één station per product nodig heeft.',
         },
@@ -259,8 +259,8 @@ export default {
         },
         {
           q: 'Wat is het grootste nadeel van grote buffers tussen stations?',
-          options: ['Stations gaan er langzamer door draaien', 'Ze geven meer voorraad en wachttijd, en verstoppen problemen', 'Ze maken de lijn getakt en star', 'Ze maken inspectie onmogelijk'],
-          answer: 'Ze geven meer voorraad en wachttijd, en verstoppen problemen',
+          options: ['Stations gaan er langzamer door draaien en vallen vaker stil', 'Meer voorraad en wachttijd, en ze verstoppen problemen', 'Ze maken de lijn getakt en star', 'Ze maken inspectie onmogelijk'],
+          answer: 'Meer voorraad en wachttijd, en ze verstoppen problemen',
           why: 'Een buffer vangt stops op, maar producten wachten langer (meer doorlooptijd, de tijd van begin tot eind) en stops vallen minder op.',
         },
         {
@@ -276,13 +276,13 @@ export default {
         },
         {
           q: 'Wat bepaalt het ritme in een getakte lijn (een lijn die op één vast ritme loopt)?',
-          options: ['De transportband, die op takt loopt', 'Het tempo van de operators', 'De langzaamste leverancier', 'De eindtest'],
+          options: ['De transportband, die op takt loopt', 'Het tempo van de operators bij de stations', 'De langzaamste leverancier', 'De eindtest'],
           answer: 'De transportband, die op takt loopt',
           why: 'In een getakte lijn loopt de band op een vaste snelheid of schuift hij door op takt (de tijd per product), en elk station moet bijblijven.',
         },
         {
           q: 'Acht stations die elk 95% van de tijd draaien, zijn zonder enige buffer aan elkaar gekoppeld. Hoe doet de lijn als geheel het?',
-          options: ['Ongeveer 95%, want de stations zijn aan elkaar gelijk', 'Beter dan 95%, want de stations helpen elkaar', 'Dat hangt af van het langzaamste station', 'Duidelijk minder dan 95%, want elke stop legt de lijn stil'],
+          options: ['Ongeveer 95%, want de stations zijn aan elkaar gelijk in tempo', 'Beter dan 95%, want de stations helpen elkaar', 'Dat hangt af van het langzaamste station', 'Duidelijk minder dan 95%, want elke stop legt de lijn stil'],
           answer: 'Duidelijk minder dan 95%, want elke stop legt de lijn stil',
           why: 'Bij een star gekoppelde lijn legt één stop alles stil, dus de beschikbaarheden vermenigvuldigen en de lijn komt duidelijk lager uit, rond twee derde.',
         },
@@ -346,8 +346,8 @@ export default {
       pre: [
         {
           q: 'Twee stations zijn verbonden door een buffer met plek voor 10 producten. Beide doen precies 30 seconden per product. Na een stop van het tweede station is de buffer vol. Wat gebeurt er daarna met de buffer?',
-          options: ['Die blijft vol, want het eerste station is niet sneller dan het tweede', 'Die loopt binnen een minuut vanzelf weer leeg', 'De buffer loopt over op de vloer', 'Het tweede station versnelt om hem leeg te maken'],
-          answer: 'Die blijft vol, want het eerste station is niet sneller dan het tweede',
+          options: ['Die blijft vol, want station 1 is niet sneller dan station 2', 'Die loopt binnen een minuut vanzelf weer leeg', 'De buffer loopt over op de vloer', 'Het tweede station draait sneller om hem weer leeg te maken'],
+          answer: 'Die blijft vol, want station 1 is niet sneller dan station 2',
           why: 'Een buffer loopt alleen vol of leeg als de ene kant sneller draait dan de andere. Bij gelijke snelheid houdt hij het niveau dat de laatste stop achterliet.',
         },
       ],
@@ -425,25 +425,25 @@ export default {
       recall: [
         {
           q: 'Het station vóór een buffer staat soms stil. Wat bepaalt hoeveel plaatsen de buffer nodig heeft om het station erna door zo’n stop heen te laten werken?',
-          options: ['De cyclustijd vóór de buffer, verdubbeld', 'De duur van de stop gedeeld door de cyclustijd na de buffer', 'De kortste stop, want langere vragen andere maatregelen', 'Het aantal stations, een plaats per station'],
+          options: ['De cyclustijd vóór de buffer, verdubbeld', 'De duur van de stop gedeeld door de cyclustijd na de buffer', 'De kortste stop, want langere stops vragen andere maatregelen', 'Het aantal stations, een plaats per station'],
           answer: 'De duur van de stop gedeeld door de cyclustijd na de buffer',
           why: 'Het station na de buffer verbruikt één product per cyclus, dus de buffer moet de stopduur gedeeld door die cyclustijd bevatten.',
         },
         {
           q: 'Het station vóór een buffer is maar iets sneller dan het station erna. Wat betekent dat voor de buffer na een lange stop?',
-          options: ['Hij loopt meteen vol, want een klein verschil is al genoeg', 'Hij loopt niet vol, want de stations moeten even snel zijn', 'Hij loopt maar langzaam vol, dus een tweede stop kort erna is niet helemaal gedekt', 'Hoe groter de buffer, hoe sneller hij vol loopt'],
-          answer: 'Hij loopt maar langzaam vol, dus een tweede stop kort erna is niet helemaal gedekt',
+          options: ['Hij loopt meteen vol, want ook een klein verschil in tempo vult de buffer snel', 'Hij loopt niet vol, want de stations moeten even snel zijn', 'Hij loopt maar langzaam vol, dus een tweede stop kort erna is niet gedekt', 'Hoe groter de buffer, hoe sneller hij vol loopt'],
+          answer: 'Hij loopt maar langzaam vol, dus een tweede stop kort erna is niet gedekt',
           why: 'Een buffer loopt vol met het verschil tussen de twee snelheden. Een klein verschil geeft een trage hervulling, dus een tweede stop kort na de eerste vindt de buffer maar half vol.',
         },
         {
           q: 'Een lijn heeft één bottleneck. Bij welke stand van de buffers ervoor en erna is die het best beschermd?',
-          options: ['Leeg ervoor en vol erna', 'Beide buffers vol', 'Beide buffers leeg', 'Vol ervoor en bijna leeg erna'],
+          options: ['Bijna leeg ervoor en bijna vol erna', 'Beide buffers vol', 'Beide buffers leeg', 'Vol ervoor en bijna leeg erna'],
           answer: 'Vol ervoor en bijna leeg erna',
           why: 'Een volle buffer ervoor voorkomt starved; ruimte erna voorkomt blocked.',
         },
         {
           q: 'Eén station valt telkens zo’n 2 uur stil. Wat doe je?',
-          options: ['De storingen aanpakken, want een buffer vangt die niet op', 'Een buffer neerzetten voor 2 uur aan producten', 'De hele lijn langzamer zetten om het bij te houden', 'De buffers helemaal uit de lijn halen'],
+          options: ['De storingen aanpakken, want een buffer vangt die niet op', 'Een buffer neerzetten voor 2 uur aan producten', 'De hele lijn langzamer zetten om de storingen bij te houden', 'De buffers helemaal uit de lijn halen'],
           answer: 'De storingen aanpakken, want een buffer vangt die niet op',
           why: 'Buffers zijn voor korte, vaak voorkomende stops. Lange storingen vragen om reparatie en onderhoud, niet om uren voorraad.',
         },
@@ -455,8 +455,8 @@ export default {
         },
         {
           q: 'In een simulatie stijgt de output duidelijk als een buffer groeit van 2 naar 6 plekken, en nauwelijks van 6 naar 12 plekken. Wat suggereert dat?',
-          options: ['De simulatie klopt niet, want de plekken horen evenveel te leveren', 'De buffer loopt na 6 plekken niet meer vol', 'De eerste plekken doen het meeste werk, dus extra plekken geven vooral voorraad en vloerruimte', 'De lijn heeft geen bottleneck meer'],
-          answer: 'De eerste plekken doen het meeste werk, dus extra plekken geven vooral voorraad en vloerruimte',
+          options: ['De simulatie klopt niet, want de extra plekken horen evenveel output te leveren', 'De buffer loopt na 6 plekken niet meer vol', 'De eerste plekken doen het meeste werk, extra plekken geven vooral voorraad', 'De lijn heeft geen bottleneck meer'],
+          answer: 'De eerste plekken doen het meeste werk, extra plekken geven vooral voorraad',
           why: 'De eerste plekken leveren het meeste. Elke extra plek geeft minder output, maar kost dezelfde vloerruimte en hetzelfde onderhanden werk.',
         },
       ],
@@ -608,32 +608,32 @@ export default {
       recall: [
         {
           q: 'Welke drie grootheden verbindt de wet van Little op een stabiele lijn?',
-          options: ['De producten in de lijn, de output en de tijd die een product in de lijn zit', 'De takt, de cyclustijd en het aantal stations', 'De buffergrootte, de duur van een stop en de output', 'De output, de beschikbaarheid en de kwaliteit van de lijn'],
-          answer: 'De producten in de lijn, de output en de tijd die een product in de lijn zit',
+          options: ['De producten in de lijn, de output en de tijd in de lijn', 'De takt, de cyclustijd en het aantal stations', 'De buffergrootte, de duur van een stop en de output', 'De output, de beschikbaarheid en de kwaliteit van de hele lijn'],
+          answer: 'De producten in de lijn, de output en de tijd in de lijn',
           why: 'De wet van Little zegt dat de producten in de lijn gelijk zijn aan de output maal de tijd in de lijn, dus twee grootheden leggen de derde vast.',
         },
         {
           q: 'Een nieuwe lijn krijgt tijdens de opstart weekdoelen voor output en voor OEE. Wat laat OEE in dat plan zien?',
-          options: ['Het aantal stops per uur', 'Het deel van de ideale output dat de lijn echt haalt', 'De tijd die een station per product nodig heeft', 'De kosten van het gemaakte product'],
+          options: ['Het aantal stops per uur', 'Het deel van de ideale output dat de lijn echt haalt', 'De tijd die een station per product nodig heeft op de lijn', 'De kosten van het gemaakte product'],
           answer: 'Het deel van de ideale output dat de lijn echt haalt',
           why: 'OEE is het deel van de ideale output dat echt wordt gehaald. Weekdoelen ervoor laten zien of de lijn naar de ontwerpsnelheid toe klimt.',
         },
         {
           q: 'Welk van deze plannen is een discrete-eventsimulatie waard voordat de order de deur uit gaat?',
-          options: ['Eén losse machine met een gelijkmatige stroom onderdelen', 'De cyclustijd van één handmatige werkbank', 'Een nieuwe gekoppelde lijn met gedeelde robots, buffers en gemengde varianten', 'Een taktberekening uit de klantvraag'],
-          answer: 'Een nieuwe gekoppelde lijn met gedeelde robots, buffers en gemengde varianten',
+          options: ['Eén losse machine met een gelijkmatige stroom van één soort onderdelen', 'De cyclustijd van één handmatige werkbank', 'Een nieuwe gekoppelde lijn met gedeelde robots en gemengde varianten', 'Een taktberekening uit de klantvraag'],
+          answer: 'Een nieuwe gekoppelde lijn met gedeelde robots en gemengde varianten',
           why: 'Simulatie loont waar stops en stations elkaar beïnvloeden, en dat laten gemiddelden niet zien.',
         },
         {
           q: 'Voordat je op een simulatiemodel van een nieuwe lijn vertrouwt, welke eerste test moet het halen?',
-          options: ['Het draait de hele lijn snel op een gewone laptop', 'Het toont de lijn als animatie in drie dimensies', 'Het haalt de doeloutput in de eerste run', 'Het bootst de echte output van een vergelijkbare lijn over een afgelopen periode na'],
-          answer: 'Het bootst de echte output van een vergelijkbare lijn over een afgelopen periode na',
+          options: ['Het draait de hele lijn snel op een gewone laptop zonder haperen', 'Het toont de lijn als animatie in drie dimensies', 'Het haalt de doeloutput in de eerste run', 'Het bootst de echte output van een vergelijkbare lijn na'],
+          answer: 'Het bootst de echte output van een vergelijkbare lijn na',
           why: 'Een model dat niet kan nabootsen wat er gebeurd is, kun je niet vertrouwen voor wat er gaat gebeuren.',
         },
         {
           q: 'Een spreadsheet met gemiddelde cyclustijden en beschikbaarheden zegt dat een gekoppelde lijn 100 per uur maakt. Waarom maakt de echte lijn vaak minder?',
-          options: ['Gemiddelden verbergen hoe stops buren laten droogvallen of verstoppen en overlappen', 'Spreadsheets ronden cyclustijden naar boven af', 'Operators gaan langzamer werken zodra er een model is', 'Beschikbaarheden kun je niet in een spreadsheet zetten'],
-          answer: 'Gemiddelden verbergen hoe stops buren laten droogvallen of verstoppen en overlappen',
+          options: ['Gemiddelden verbergen hoe stops buren laten droogvallen of verstoppen', 'Spreadsheets ronden cyclustijden naar boven af', 'Operators gaan langzamer werken zodra er een model is', 'Beschikbaarheden kun je niet in een spreadsheet zetten omdat ze veranderen'],
+          answer: 'Gemiddelden verbergen hoe stops buren laten droogvallen of verstoppen',
           why: 'Echte stops laten naburige stations droogvallen of verstoppen en kunnen overlappen. Gemiddelden strijken dat glad, dus ze beloven meer dan de lijn maakt.',
         },
         {
@@ -783,14 +783,14 @@ export default {
       recall: [
         {
           q: 'Handbediening van de robot is langzaam en begrensd. Wat is de reden?',
-          options: ['De motoren leveren in handbediening minder vermogen', 'Het programma is in handbediening langer en trager', 'Handbediening bespaart energie in de cel', 'Een insteller staat dicht bij de robot, dus de beweging blijft langzaam'],
-          answer: 'Een insteller staat dicht bij de robot, dus de beweging blijft langzaam',
+          options: ['De motoren leveren in handbediening minder vermogen dan in automatisch', 'Het programma is in handbediening langer en trager', 'Handbediening bespaart energie in de cel', 'Een insteller staat dicht bij de robot, dus blijft de beweging traag'],
+          answer: 'Een insteller staat dicht bij de robot, dus blijft de beweging traag',
           why: 'In handbediening staat een persoon naast de robot; een lage snelheid geeft tijd om te reageren.',
         },
         {
           q: 'Wat is het tool centre point (TCP)?',
-          options: ['De werkende punt van het gereedschap, het punt dat het programma positioneert', 'Het midden van de robotvoet waar de arm op de vloer staat', 'De besturingskast naast de cel', 'De noodstop op de kabel van de pendant'],
-          answer: 'De werkende punt van het gereedschap, het punt dat het programma positioneert',
+          options: ['De werkende punt van het gereedschap, die het programma positioneert', 'Het midden van de robotvoet, het punt waar de arm op de vloer staat', 'De besturingskast naast de cel', 'De noodstop op de kabel van de pendant'],
+          answer: 'De werkende punt van het gereedschap, die het programma positioneert',
           why: 'Elke ingeleerde positie is een positie van de TCP.',
         },
         {
@@ -801,13 +801,13 @@ export default {
         },
         {
           q: 'Hetzelfde robottype last in de ene cel en belaadt een machine in de andere. Wat maakt het verschil?',
-          options: ['Het aantal assen', 'De kleur van het hek', 'Het gereedschap op de pols', 'De besturingskast'],
+          options: ['Het aantal assen', 'De kleur van het hek', 'Het gereedschap op de pols', 'De besturingskast naast de robot'],
           answer: 'Het gereedschap op de pols',
           why: 'Het gereedschap, een grijper of een lastoorts, bepaalt de klus.',
         },
         {
           q: 'Waar zitten de computer en de aandrijvingen die de arm laten bewegen?',
-          options: ['In de grijper op de pols', 'In de teach pendant aan de kabel', 'In het hek rond de cel', 'In de besturingskast naast de arm'],
+          options: ['In de grijper op de pols', 'In de teach pendant aan de lange kabel', 'In het hek rond de cel', 'In de besturingskast naast de arm'],
           answer: 'In de besturingskast naast de arm',
           why: 'De besturingskast bevat de computer en de drives die de motoren aansturen.',
         },
@@ -881,8 +881,8 @@ export default {
       pre: [
         {
           q: 'Een robot heeft een payload van 12 kg (het gewicht dat hij aan zijn pols mag dragen). Zijn grijper, de hand die het product vasthoudt, weegt 3 kg. Wat is het zwaarste product dat hij op volle snelheid kan hanteren?',
-          options: ['12 kg, de volle rating van de robot', 'Hooguit 9 kg, en minder als het gewicht uit het midden zit', '15 kg, want de grijper telt niet mee', 'Zwaardere producten, op lagere snelheid'],
-          answer: 'Hooguit 9 kg, en minder als het gewicht uit het midden zit',
+          options: ['12 kg, de volle rating van de robot', 'Hooguit 9 kg, minder als het gewicht uit het midden zit', '15 kg, want de grijper telt niet mee', 'Zwaardere producten, op een lagere snelheid dan de volle snelheid'],
+          answer: 'Hooguit 9 kg, minder als het gewicht uit het midden zit',
           why: 'De payload is inclusief grijper; een last waarvan het gewicht verder van de pols zit, verlaagt wat de robot kan dragen.',
         },
       ],
@@ -957,12 +957,12 @@ export default {
         {
           q: 'Een product weegt 7 kg en de grijper 5 kg. Het team wil ruim onder de payload van de robot blijven. Welke rating past?',
           options: [
-            'Een rating ruim boven 12 kg, zodat er marge overblijft',
-            'Een rating van 7 kg, want het product telt',
+            'Een rating ruim boven 12 kg, zodat er marge is',
+            'Een rating van 7 kg, want het product telt zwaar mee',
             'Een rating van 5 kg, want de grijper telt',
             'Een rating van 12 kg, op de rand',
           ],
-          answer: 'Een rating ruim boven 12 kg, zodat er marge overblijft',
+          answer: 'Een rating ruim boven 12 kg, zodat er marge is',
           why: 'De payload geldt voor alles aan de flens: grijper plus product, hier 12 kg. De rating moet daar duidelijk boven liggen.',
         },
         {
@@ -984,7 +984,7 @@ export default {
         },
         {
           q: 'Waarom is een echte robotcyclus meestal langer dan de bewegingstijd in de datasheet?',
-          options: ['Robots worden langzamer met de jaren', 'Grijperacties, precies plaatsen en wachten kosten tijd', 'De datasheet rekent met een zwaarder product', 'Robots draaien in de praktijk op halve snelheid'],
+          options: ['Robots worden langzamer met de jaren', 'Grijperacties, precies plaatsen en wachten kosten tijd', 'De datasheet rekent met een zwaarder product', 'Robots draaien in de praktijk op halve snelheid door slijtage'],
           answer: 'Grijperacties, precies plaatsen en wachten kosten tijd',
           why: 'Bewegen is maar een deel van de cyclus; grijperacties, langzaam plaatsen en wachten vullen de rest.',
         },
@@ -1056,8 +1056,8 @@ export default {
       pre: [
         {
           q: 'Een lichtscherm stopt een robot als een hand de stralen onderbreekt. Waarom kun je het niet vlak bij het gevaarlijke punt hangen?',
-          options: ['Lichtschermen werken niet dicht bij metaal', 'Het hek zou dan hoger moeten', 'De robot heeft tijd nodig om te stoppen, en de hand beweegt intussen door', 'Lichtschermen zijn bij robots niet toegestaan'],
-          answer: 'De robot heeft tijd nodig om te stoppen, en de hand beweegt intussen door',
+          options: ['Lichtschermen werken niet dicht bij metaal of bij bewegende delen', 'Het hek zou dan hoger moeten', 'De robot heeft tijd nodig om te stoppen en de hand beweegt door', 'Lichtschermen zijn bij robots niet toegestaan'],
+          answer: 'De robot heeft tijd nodig om te stoppen en de hand beweegt door',
           why: 'De afstand moet zo groot zijn dat de robot stilstaat voordat de hand er is.',
         },
       ],
@@ -1124,8 +1124,8 @@ export default {
       recall: [
         {
           q: 'Een lichtscherm staat op een veiligheidsafstand van 428 mm, berekend met een stoptijd van 0,15 s. Na het monteren van een zwaardere grijper wordt de gemeten stoptijd T langer. Het scherm blijft staan waar het stond. Wat betekent dat voor de veiligheidsafstand?',
-          options: ['Die blijft gelijk, want de resolutie van het scherm bepaalt de afstand', 'Die wordt kleiner, want een zwaardere grijper remt de arm harder', 'De afstand geldt voor persen, niet voor robots', 'De afstand is nu te klein: een hand beweegt verder terwijl de robot nog stopt'],
-          answer: 'De afstand is nu te klein: een hand beweegt verder terwijl de robot nog stopt',
+          options: ['Die blijft gelijk, want de resolutie van het scherm bepaalt de afstand', 'Die wordt kleiner, want een zwaardere grijper remt de arm harder', 'De afstand geldt voor persen, niet voor robots', 'De afstand is te klein: de hand beweegt verder terwijl de robot stopt'],
+          answer: 'De afstand is te klein: de hand beweegt verder terwijl de robot stopt',
           why: 'S = K × T + C: bij een langere stoptijd legt een hand meer afstand af voordat de robot stilstaat, dus het scherm moet verder weg staan.',
         },
         {
@@ -1136,7 +1136,7 @@ export default {
         },
         {
           q: 'Waarom moet je de stoptijd T op de echte cel meten?',
-          options: ['Datasheetwaarden komen bij robots vaak te kort uit', 'Ze worden bij hogere snelheid en payload langer, ook met grijper', 'De norm schrijft een vaste stoptijd voor lichtschermen voor', 'Lichtschermen worden met de jaren trager bij het stoppen'],
+          options: ['Datasheetwaarden komen bij robots vaak te kort uit', 'Ze worden bij hogere snelheid en payload langer, ook met grijper', 'De norm schrijft een vaste stoptijd voor lichtschermen op robots voor', 'Lichtschermen worden met de jaren trager bij het stoppen'],
           answer: 'Ze worden bij hogere snelheid en payload langer, ook met grijper',
           why: 'Een zwaardere, snellere arm heeft langer nodig om te remmen, dus de echte opstelling bepaalt T.',
         },
@@ -1148,7 +1148,7 @@ export default {
         },
         {
           q: 'De robot wacht elke cyclus bij de machinedeur. Waarom levert een snellere robot nauwelijks meer output?',
-          options: ['De robot maakt bij hogere snelheid meer fouten', 'De grijper wordt zwaarder bij hogere snelheid', 'Het lichtscherm moet dan dichterbij hangen', 'De machine bepaalt het tempo, dus het wachten blijft'],
+          options: ['De robot maakt bij hogere snelheid meer fouten bij het plaatsen', 'De grijper wordt zwaarder bij hogere snelheid', 'Het lichtscherm moet dan dichterbij hangen', 'De machine bepaalt het tempo, dus het wachten blijft'],
           answer: 'De machine bepaalt het tempo, dus het wachten blijft',
           why: 'Als de machine het tempo zet, verkort een snellere arm alleen de beweging, niet de stilstand van de machine.',
         },
@@ -1215,8 +1215,8 @@ export default {
       pre: [
         {
           q: 'Een cobot werkt zonder hek naast mensen. Wat begrenst meestal zijn snelheid?',
-          options: ['De kracht en druk die de cobot bij een botsing op een mens mag uitoefenen', 'De lengte van de kabel tussen de robot en de cel', 'De snelheid van de band die de onderdelen aanvoert', 'De grootte van de lens van de camera boven de band'],
-          answer: 'De kracht en druk die de cobot bij een botsing op een mens mag uitoefenen',
+          options: ['De kracht en druk die een cobot bij een botsing mag uitoefenen', 'De lengte van de kabel tussen de robot en de besturingskast van de cel', 'De snelheid van de band die de onderdelen aanvoert', 'De grootte van de lens van de camera die boven de band hangt'],
+          answer: 'De kracht en druk die een cobot bij een botsing mag uitoefenen',
           why: 'Contact mag alleen onder grenzen per lichaamsdeel blijven, en dat betekent meestal langzaam bewegen.',
         },
       ],
@@ -1305,8 +1305,8 @@ export default {
       recall: [
         {
           q: 'De risicobeoordeling staat een cobot naast mensen alleen verlaagde snelheid toe. Welke tijd vergelijk je met de takt?',
-          options: ['De bewegingstijd uit de datasheet op volle snelheid', 'De cyclus bij die verlaagde snelheid, met de rest van de cyclus erbij', 'De tijd die een operator nodig heeft om erheen te lopen', 'De cyclus van de langzaamste machine in de lijn'],
-          answer: 'De cyclus bij die verlaagde snelheid, met de rest van de cyclus erbij',
+          options: ['De bewegingstijd uit de datasheet op volle snelheid', 'De cyclus bij die verlaagde snelheid, met de rest erbij', 'De tijd die een operator nodig heeft om naar de cobot te lopen', 'De cyclus van de langzaamste machine in de lijn'],
+          answer: 'De cyclus bij die verlaagde snelheid, met de rest erbij',
           why: 'Alleen de cyclus bij de toegestane snelheid zegt of de takt gehaald wordt; de datasheet geeft de snelle waarde.',
         },
         {
@@ -1317,19 +1317,19 @@ export default {
         },
         {
           q: 'Wat vraag je aan een leverancier voordat je een demo van bin picking gelooft?',
-          options: ['Het merk van de camera en de lens die erop zit', 'Het aantal assen van de robot die de onderdelen pakt', 'Of de cel een teach pendant voor de insteller meekrijgt', 'Pakpercentage en cyclus op je eigen onderdelen, ook de laatste in de bak'],
-          answer: 'Pakpercentage en cyclus op je eigen onderdelen, ook de laatste in de bak',
+          options: ['Het merk van de camera en de lens die erop zit', 'Het aantal assen van de robot die de onderdelen pakt', 'Of de cel een teach pendant voor de insteller meekrijgt', 'Pakpercentage en cyclus op je eigen onderdelen'],
+          answer: 'Pakpercentage en cyclus op je eigen onderdelen',
           why: 'Demo’s gebruiken makkelijke onderdelen; verhaakte stukken en de laatste in de hoeken bepalen het echte resultaat.',
         },
         {
           q: 'Welke kosten bespaart het bouwen van het programma in een pc-model van de cel vooral?',
-          options: ['De tijd dat de echte cel stilstaat voor het programmeren van een nieuw product', 'Het correctiewerk dat na het programmeren ter plekke overblijft', 'De risicobeoordeling van de toepassing', 'Het ontwerp van de behuizing rond de cel'],
-          answer: 'De tijd dat de echte cel stilstaat voor het programmeren van een nieuw product',
+          options: ['De tijd dat de echte cel stilstaat voor het programmeren', 'Het correctiewerk dat na het programmeren ter plekke overblijft', 'De risicobeoordeling van de toepassing', 'Het ontwerp van de behuizing rond de cel'],
+          answer: 'De tijd dat de echte cel stilstaat voor het programmeren',
           why: 'Het programma wordt op een pc gebouwd en getest terwijl de cel produceert; alleen het corrigeren blijft over.',
         },
         {
           q: 'Platte onderdelen liggen op willekeurige plekken op een bewegende band. Wat voeg je toe?',
-          options: ['Een tweede robot die van de band pakt', 'Een 2D-camera boven de band die zegt waar de robot moet pakken', 'Een robot uit een zwaardere payloadklasse', 'Een lichtscherm langs de band'],
+          options: ['Een tweede robot die van de band pakt', 'Een 2D-camera boven de band die zegt waar de robot moet pakken', 'Een robot uit een zwaardere payloadklasse met een sterkere grijper', 'Een lichtscherm langs de band'],
           answer: 'Een 2D-camera boven de band die zegt waar de robot moet pakken',
           why: 'Een 2D-camera vindt platte onderdelen en geeft de pakplek door, ook terwijl de band doorloopt.',
         },
@@ -1397,7 +1397,7 @@ export default {
       pre: [
         {
           q: 'Een ervaren operator monteert bij één op de paar duizend producten de verkeerde beugel. Wat is de meest waarschijnlijke oorzaak?',
-          options: ['Het maakt de operator niets uit welke beugel het is', 'De operator heeft wekelijks training op de beugels nodig', 'Twee beugels lijken bijna hetzelfde en liggen naast elkaar', 'De lijn loopt te langzaam voor de beugels'],
+          options: ['Het maakt de operator niets uit welke beugel het is', 'De operator heeft wekelijks training op de beugels nodig om ze uit elkaar te houden', 'Twee beugels lijken bijna hetzelfde en liggen naast elkaar', 'De lijn loopt te langzaam voor de beugels'],
           answer: 'Twee beugels lijken bijna hetzelfde en liggen naast elkaar',
           why: 'De meeste vergissingen komen uit de situatie: onderdelen die op elkaar lijken, onderbrekingen, onduidelijke signalen. Niet uit onverschilligheid.',
         },
@@ -1469,19 +1469,19 @@ export default {
       recall: [
         {
           q: 'Waarom telt een kleine kans op een vergissing toch mee op een lijn die steeds hetzelfde doet?',
-          options: ['Operators worden slordiger naarmate de dienst vordert', 'Kleine fouten zijn onzichtbaar voor inspecteurs', 'De kans op een vergissing groeit bij iedere herhaling', 'Honderden herhalingen per dag tellen op tot wekelijks foute producten'],
+          options: ['Operators worden slordiger naarmate de dienst vordert', 'Kleine fouten zijn onzichtbaar voor inspecteurs', 'De kans op een vergissing groeit bij iedere herhaling van dezelfde handeling', 'Honderden herhalingen per dag tellen op tot wekelijks foute producten'],
           answer: 'Honderden herhalingen per dag tellen op tot wekelijks foute producten',
           why: 'Een kleine kans per product wordt bij honderden herhalingen per dag een stroom foute producten, geteld in ppm.',
         },
         {
           q: 'Wat is het verschil tussen een vergissing en een defect?',
-          options: ['Een vergissing is de menselijke handeling; een defect is het foute product dat eruit komt', 'Ze betekenen hetzelfde in een fabriek', 'Een defect komt van een machine, een vergissing van een persoon', 'Een vergissing vindt de klant, een defect de operator'],
-          answer: 'Een vergissing is de menselijke handeling; een defect is het foute product dat eruit komt',
+          options: ['Een vergissing is de menselijke handeling, een defect het foute product', 'Ze betekenen hetzelfde in een fabriek', 'Een defect komt van een machine, een vergissing van een persoon op de lijn', 'Een vergissing vindt de klant, een defect de operator'],
+          answer: 'Een vergissing is de menselijke handeling, een defect het foute product',
           why: 'Het punt van Shingo: vang de vergissing voordat hij een defect wordt.',
         },
         {
           q: 'Welke van deze is de sterkste poka-yoke?',
-          options: ['Een bord boven de bak', 'Een pers die pas dichtgaat als het onderdeel goed ligt', 'Een zoemer als het verkeerde onderdeel wordt gepakt', 'Een opmerking over de pers in de werkinstructie'],
+          options: ['Een bord boven de bak', 'Een pers die pas dichtgaat als het onderdeel goed ligt', 'Een zoemer als het verkeerde onderdeel uit de bak wordt gepakt', 'Een opmerking over de pers in de werkinstructie'],
           answer: 'Een pers die pas dichtgaat als het onderdeel goed ligt',
           why: 'Die zet het proces stil; de andere waarschuwen of informeren alleen.',
         },
@@ -1493,8 +1493,8 @@ export default {
         },
         {
           q: 'Een zoemer klinkt als het verkeerde onderdeel wordt gepakt, maar de pers gaat toch dicht. Wat is de zwakte?',
-          options: ['De zoemer maakt de pers langzamer', 'De zoemer vraagt een tweede operator op de lijn', 'De pers sluit te snel voor een zoemer', 'In een lawaaiige hal of na veel valse alarmen mis je de waarschuwing'],
-          answer: 'In een lawaaiige hal of na veel valse alarmen mis je de waarschuwing',
+          options: ['De zoemer maakt de pers langzamer', 'De zoemer vraagt een tweede operator op de lijn die meeluistert', 'De pers sluit te snel voor een zoemer', 'In een lawaaiige hal of na valse alarmen mis je de waarschuwing'],
+          answer: 'In een lawaaiige hal of na valse alarmen mis je de waarschuwing',
           why: 'Een waarschuwing hangt af van iemand die het merkt; een stop laat de vergissing de volgende stap niet bereiken.',
         },
       ],
@@ -1561,7 +1561,7 @@ export default {
       pre: [
         {
           q: 'Ervaren controleurs kijken met het blote oog of er een clip ontbreekt. Welk deel van de foute producten vangen ze volgens de gangbare vuistregel?',
-          options: ['Zo’n 80 tot 90%', 'Vrijwel 100%', 'Minder dan 10%', 'Ongeveer 50%'],
+          options: ['Zo’n 80 tot 90%', 'Vrijwel 100% van de fouten', 'Minder dan 10%', 'Ongeveer 50%'],
           answer: 'Zo’n 80 tot 90%',
           why: 'Visuele inspectie mist een flink deel van de fouten, vooral zeldzame fouten in eentonig werk.',
         },
@@ -1658,7 +1658,7 @@ export default {
             'Een mal die het onderdeel alleen in de goede stand accepteert',
             'Een camera die producten zonder etiket afkeurt',
             'Een controleur aan het eind van de lijn',
-            'Een schroefmachine die alarm geeft bij een te laag moment',
+            'Een schroefmachine die alarm geeft bij een te laag aanhaalmoment',
           ],
           answer: 'Een mal die het onderdeel alleen in de goede stand accepteert',
           why: 'De fout kan helemaal niet gemaakt worden; de andere drie zien de fout pas als hij al gemaakt is.',
@@ -1668,7 +1668,7 @@ export default {
           options: [
             'Een hard alarm naast de pers',
             'Een rood lampje op het machinepaneel',
-            'Een duurdere sensor met een hogere nauwkeurigheid',
+            'Een duurdere sensor met een hogere nauwkeurigheid en bereik',
             'Een interlock in de PLC die de volgende stap blokkeert',
           ],
           answer: 'Een interlock in de PLC die de volgende stap blokkeert',
@@ -1676,14 +1676,14 @@ export default {
         },
         {
           q: 'Een cameracheck keurt veel goede producten af (valse afkeur). Wat gebeurt er meestal?',
-          options: ['De kwaliteit gaat omhoog', 'Operators gaan hem overbruggen', 'De lijn gaat sneller', 'Klanten klagen minder'],
+          options: ['De kwaliteit van de lijn gaat omhoog', 'Operators gaan hem overbruggen', 'De lijn gaat sneller', 'Klanten klagen minder'],
           answer: 'Operators gaan hem overbruggen',
           why: 'Vals alarm sloopt het vertrouwen, en mensen zoeken een weg om de check heen.',
         },
         {
           q: 'Wat doen de sensoren in het station met wat ze zien?',
-          options: ['Ze stoppen de machine zelf zonder besturing', 'Ze sturen een signaal naar de PLC, die beslist wat er daarna gebeurt', 'Ze bewaren de gegevens tot het eind van de dienst', 'Ze passen de schroefvolgorde op het scherm aan'],
-          answer: 'Ze sturen een signaal naar de PLC, die beslist wat er daarna gebeurt',
+          options: ['Ze stoppen de machine zelf zonder besturing', 'Ze sturen een signaal naar de PLC, die beslist', 'Ze bewaren de gegevens tot het eind van de dienst', 'Ze passen de schroefvolgorde op het scherm aan'],
+          answer: 'Ze sturen een signaal naar de PLC, die beslist',
           why: 'Een sensor levert alleen een signaal; de PLC beslist wat ermee gebeurt, bijvoorbeeld de volgende stap blokkeren.',
         },
       ],
@@ -1843,8 +1843,8 @@ export default {
       recall: [
         {
           q: 'Een inductieve sensor met een bereik opgegeven voor staal wordt verplaatst naar een aluminium onderdeel. Wat gebeurt er met de schakelafstand?',
-          options: ['De afstand wordt langer, want aluminium is lichter dan staal', 'De afstand blijft gelijk, want aluminium is ook een metaal', 'De sensor schakelt over op het zien van kunststof', 'De afstand wordt duidelijk korter dan het opgegeven bereik voor staal'],
-          answer: 'De afstand wordt duidelijk korter dan het opgegeven bereik voor staal',
+          options: ['De afstand wordt langer, want aluminium is lichter dan staal', 'De afstand blijft gelijk, want aluminium is ook een metaal', 'De sensor schakelt over op het zien van kunststof', 'De afstand wordt duidelijk korter dan het bereik voor staal'],
+          answer: 'De afstand wordt duidelijk korter dan het bereik voor staal',
           why: 'Het opgegeven bereik geldt voor staal; bij aluminium, messing of koper is de schakelafstand duidelijk korter.',
         },
         {
@@ -1855,25 +1855,25 @@ export default {
         },
         {
           q: 'Welk extra geeft kracht-wegbewaking op een pers ten opzichte van een aanwezigheidssensor?',
-          options: ['Het is goedkoper dan een aanwezigheidssensor op de pers', 'Hij beoordeelt de verbinding zelf aan de krachtcurve over de slag', 'Het werkt zonder PLC in de besturing', 'Het vervangt de mal die het onderdeel positioneert'],
-          answer: 'Hij beoordeelt de verbinding zelf aan de krachtcurve over de slag',
+          options: ['Het is goedkoper dan een aanwezigheidssensor op de pers', 'Hij beoordeelt de verbinding zelf aan de krachtcurve', 'Het werkt zonder PLC in de besturing', 'Het vervangt de mal die het onderdeel positioneert'],
+          answer: 'Hij beoordeelt de verbinding zelf aan de krachtcurve',
           why: 'Een verkeerd, ontbrekend of gescheurd onderdeel verandert de curve, ook als er wel een onderdeel zit.',
         },
         {
           q: 'Met welke set referentiedelen valideer je een check op een clip goed, voordat die in het controleplan komt?',
-          options: ['Goede delen met een clip, en een flink aantal ervan', 'Eén fout deel zonder clip, één keer door de check', 'Goede delen, delen zonder clip en delen met een half ingedrukte clip', 'De eerste 100 delen die de clipcheck passeren'],
-          answer: 'Goede delen, delen zonder clip en delen met een half ingedrukte clip',
+          options: ['Goede delen met een clip, en een flink aantal ervan per dienst', 'Eén fout deel zonder clip, één keer door de check', 'Goede delen, delen zonder clip en met een half ingedrukte clip', 'De eerste 100 delen die de clipcheck passeren'],
+          answer: 'Goede delen, delen zonder clip en met een half ingedrukte clip',
           why: 'Je moet bewijzen dat elke faalwijze, ook het grensgeval, wordt afgekeurd, en dat goede delen doorgaan.',
         },
         {
           q: 'Een glimmende stalen beugel zit achter een kunststof clip. Wat helpt een reflectietaster om de beugel te negeren en de clip te zien?',
-          options: ['Een helderdere lamp boven de beugel', 'Een tweede beugel achter de eerste', 'Een langere kabel tussen de sensor en de PLC', 'Achtergrondonderdrukking, ingesteld net vóór de beugel'],
+          options: ['Een helderdere lamp boven de beugel', 'Een tweede beugel achter de eerste', 'Een langere kabel tussen de sensor en de PLC in de besturingskast', 'Achtergrondonderdrukking, ingesteld net vóór de beugel'],
           answer: 'Achtergrondonderdrukking, ingesteld net vóór de beugel',
           why: 'Achtergrondonderdrukking negeert alles voorbij een ingestelde afstand, dus de beugel erachter telt niet mee.',
         },
         {
           q: 'Waarom zit er in de referentiedelen ook een clip die half is ingedrukt?',
-          options: ['Het laat zien of de check ook het grensgeval afkeurt', 'Het maakt de test met de clip sneller', 'Een half ingedrukte clip telt als goed deel', 'De sensor heeft een opwarmdeel nodig'],
+          options: ['Het laat zien of de check ook het grensgeval afkeurt', 'Het maakt de test met de clip sneller', 'Een half ingedrukte clip telt gewoon als een goed deel', 'De sensor heeft een opwarmdeel nodig'],
           answer: 'Het laat zien of de check ook het grensgeval afkeurt',
           why: 'Het grensgeval is het moeilijkst te zien; alleen als dat ook wordt afgekeurd, is de check echt bewezen.',
         },
@@ -2036,13 +2036,13 @@ export default {
         },
         {
           q: 'Een check faalt de red rabbit-test aan het eind van een dienst. Wat zegt het reactieplan over de delen sinds de laatste goede check?',
-          options: ['Ze worden vrijgegeven, want eerdere checks waren goed', 'Ze worden afgekeurd zodra de klant erover klaagt', 'Ze gaan naar het magazijn met een extra stempel erop', 'Ze zijn verdacht en worden afgezonderd en op een andere manier gecontroleerd'],
+          options: ['Ze worden vrijgegeven, want de eerdere checks in de dienst waren goed', 'Ze worden afgekeurd zodra de klant erover klaagt', 'Ze gaan naar het magazijn met een extra stempel erop', 'Ze zijn verdacht en worden afgezonderd en op een andere manier gecontroleerd'],
           answer: 'Ze zijn verdacht en worden afgezonderd en op een andere manier gecontroleerd',
           why: 'Alles sinds de laatste goede check is niet echt gecontroleerd, dus het wordt afgezonderd en opnieuw beoordeeld.',
         },
         {
           q: 'In de AIAG-VDA-PFMEA van 2019: welke tabel verving het oude risicoprioriteitsgetal (RPN)?',
-          options: ['De actieprioriteit', 'De Cpk', 'De OEE', 'De takt'],
+          options: ['De actieprioriteit', 'De procesbekwaamheid (Cpk)', 'De OEE', 'De takt'],
           answer: 'De actieprioriteit',
           why: 'Een tabel van ernst, optreden en detectie geeft een hoge, middelste of lage prioriteit, met ernst het zwaarst.',
         },
@@ -2054,13 +2054,13 @@ export default {
         },
         {
           q: 'Een faalwijze scoort 10 voor detectie in de PFMEA. Wat betekent die score voor de check?',
-          options: ['Een gevalideerde sensor met interlock stopt het product', 'De faalwijze komt heel zelden voor', 'Niets in het proces vindt de fout voordat de klant hem ziet', 'De faalwijze krijgt de laagste prioriteit in de tabel'],
+          options: ['Een gevalideerde sensor met interlock stopt het product op tijd', 'De faalwijze komt heel zelden voor', 'Niets in het proces vindt de fout voordat de klant hem ziet', 'De faalwijze krijgt de laagste prioriteit in de tabel'],
           answer: 'Niets in het proces vindt de fout voordat de klant hem ziet',
           why: 'Detectie is achterstevoren geschaald: 10 betekent dat niets de fout vindt, 1 een bewezen automatische check.',
         },
         {
           q: 'Welke faalwijzen vragen om voorkomen of automatische detectie, ook als ze zelden optreden?',
-          options: ['Die met een lage score voor optreden', 'Die weinig kosten in het proces', 'Die de leverancier meldt', 'Die met een veiligheids- of wettelijk effect'],
+          options: ['Die met een lage score voor optreden in de tabel', 'Die weinig kosten in het proces', 'Die de leverancier meldt', 'Die met een veiligheids- of wettelijk effect'],
           answer: 'Die met een veiligheids- of wettelijk effect',
           why: 'Ernst gaat voor: een veiligheids- of wettelijke fout vraagt om voorkomen of automatische detectie, hoe zeldzaam ook.',
         },
@@ -2126,7 +2126,7 @@ export default {
       pre: [
         {
           q: 'Een lijn bouwt twee versies van dezelfde pomp: één met een druksensor, één zonder. Hoe noemen engineers die versies?',
-          options: ['Varianten', 'Batches', 'Stations', 'Buffers'],
+          options: ['Varianten', 'Batches', 'Stations van de lijn', 'Buffers'],
           answer: 'Varianten',
           why: 'Een variant is een versie van hetzelfde product die in een paar onderdelen of stappen verschilt.',
         },
@@ -2220,20 +2220,20 @@ export default {
         },
         {
           q: 'Waar begint en eindigt omstellen?',
-          options: ['Van de lijn stilzetten tot weer op start drukken op het paneel', 'De tijd die het kost om het gereedschap te wisselen op de stilstaande lijn', 'Van het laatste goede product van de ene variant tot het eerste goede product van de volgende op volle snelheid', 'Van het vrijgeven van de order tot de verzending van het product'],
-          answer: 'Van het laatste goede product van de ene variant tot het eerste goede product van de volgende op volle snelheid',
+          options: ['Van de lijn stilzetten tot weer op start drukken op het paneel', 'De tijd die het kost om het gereedschap te wisselen op de stilstaande lijn, zonder het bijstellen', 'Van het laatste goede product van de ene variant tot het eerste goede van de volgende', 'Van het vrijgeven van de order tot de verzending van het product'],
+          answer: 'Van het laatste goede product van de ene variant tot het eerste goede van de volgende',
           why: 'Proefproducten en bijstellen na het wisselen horen ook bij omstellen.',
         },
         {
           q: 'Wat gebeurt er als een lijn grotere series maakt?',
-          options: ['Meer keer omstellen per week', 'Minder voorraad en minder keer omstellen', 'Varianten zijn sneller leverbaar', 'Minder tijd kwijt aan omstellen, maar meer voorraad'],
-          answer: 'Minder tijd kwijt aan omstellen, maar meer voorraad',
+          options: ['Meer keer omstellen per week', 'Minder voorraad, want er wordt minder vaak omgesteld', 'Varianten zijn sneller leverbaar', 'Minder tijd aan omstellen, maar meer voorraad'],
+          answer: 'Minder tijd aan omstellen, maar meer voorraad',
           why: 'Minder wissels kosten minder tijd, maar elke variant wordt verder vooruit gebouwd.',
         },
         {
           q: 'Wat bepaalt hoeveel output een lijn in een dienst aan omstellen verliest?',
-          options: ['Hoe vaak producten worden gewisseld en hoe lang elke wissel duurt', 'Uit hoeveel varianten de klant kan kiezen', 'De takt van de lijn en het aantal operators', 'De grootte van de buffers tussen de stations'],
-          answer: 'Hoe vaak producten worden gewisseld en hoe lang elke wissel duurt',
+          options: ['Hoe vaak producten wisselen en hoe lang elke wissel duurt', 'Uit hoeveel varianten de klant kan kiezen', 'De takt van de lijn en het aantal operators', 'De grootte van de buffers tussen de stations in de lijn zelf'],
+          answer: 'Hoe vaak producten wisselen en hoe lang elke wissel duurt',
           why: 'Elke omstelling kost haar hele duur aan output, dus het verlies groeit met het aantal omstellingen en met de duur van elke omstelling.',
         },
         {
@@ -2308,8 +2308,8 @@ export default {
       pre: [
         {
           q: 'Welk deel van het omstellen duurt op een geautomatiseerde lijn vaak het langst?',
-          options: ['De nieuwe variant kiezen op het scherm', 'Met de orderlijst naar de lijn lopen', 'Nieuwe etiketten printen', 'Bijstellen en proefproducten draaien tot het eerste goede product'],
-          answer: 'Bijstellen en proefproducten draaien tot het eerste goede product',
+          options: ['De nieuwe variant kiezen op het scherm en de order bevestigen', 'Met de orderlijst naar de lijn lopen', 'Nieuwe etiketten printen', 'Bijstellen en proefproducten maken tot een goed product'],
+          answer: 'Bijstellen en proefproducten maken tot een goed product',
           why: 'Proberen en bijstellen kost vaak een groot deel van het omstellen, omdat de instellingen niet in één keer goed zijn.',
         },
       ],
@@ -2380,13 +2380,13 @@ export default {
       recall: [
         {
           q: 'Wat is het doel van SMED als je een gefilmde omstelling van een verpakkingslijn bekijkt?',
-          options: ['Een kortere stop, door extern werk uit de stop te halen', 'Grotere series zodat er minder wordt omgesteld', 'Minder varianten op de lijn', 'Meer varianten op de lijn'],
+          options: ['Een kortere stop, door extern werk uit de stop te halen', 'Grotere series, zodat er minder vaak hoeft te worden omgesteld', 'Minder varianten op de lijn', 'Meer varianten op de lijn'],
           answer: 'Een kortere stop, door extern werk uit de stop te halen',
           why: 'SMED verkort de stop door werk dat bij een draaiende lijn kan, vooraf te doen.',
         },
         {
           q: 'Wat is een recept op een geautomatiseerde lijn?',
-          options: ['Een werkinstructie op papier bij de machine', 'Een opgeslagen set machine-instellingen per variant', 'De stuklijst met de onderdelen van de variant', 'De orderlijst van de dag voor de lijn'],
+          options: ['Een werkinstructie op papier bij de machine', 'Een opgeslagen set machine-instellingen per variant', 'De stuklijst met de onderdelen en hoeveelheden van de variant', 'De orderlijst van de dag voor de lijn'],
           answer: 'Een opgeslagen set machine-instellingen per variant',
           why: 'De PLC laadt snelheden, posities, programma’s en checks voor de gekozen variant.',
         },
@@ -2398,20 +2398,20 @@ export default {
         },
         {
           q: 'Waarom zet je formaatdelen op vaste paspennen?',
-          options: ['Ze zijn goedkoper', 'Dan is het recept niet meer nodig', 'Dan draait de lijn sneller', 'Ze zitten in één keer goed, dus minder bijstellen'],
+          options: ['Ze zijn goedkoper', 'Dan is het recept niet meer nodig', 'Dan draait de lijn sneller en met minder stops in de dienst', 'Ze zitten in één keer goed, dus minder bijstellen'],
           answer: 'Ze zitten in één keer goed, dus minder bijstellen',
           why: 'Bijstellen is vaak het grootste deel van het omstellen; paspennen halen er het meeste van weg.',
         },
         {
           q: 'Een verkeerd recept is een klassieke fout. Hoe voorkomen goede lijnen dat?',
-          options: ['Door het recept aan de order te koppelen, bijvoorbeeld met het scannen van de orderbarcode', 'Door het recept op papier naast de machine te hangen', 'Door de operators het recept te laten onthouden', 'Door het recept pas na de proefproducten te kiezen'],
-          answer: 'Door het recept aan de order te koppelen, bijvoorbeeld met het scannen van de orderbarcode',
+          options: ['Door het recept aan de order te koppelen, bijvoorbeeld met een barcode', 'Door het recept op papier naast de machine te hangen bij de HMI', 'Door de operators het recept te laten onthouden', 'Door het recept pas na de proefproducten te kiezen'],
+          answer: 'Door het recept aan de order te koppelen, bijvoorbeeld met een barcode',
           why: 'Als het recept aan de order hangt, kiest de machine vanzelf het goede en valt de menselijke keuze weg.',
         },
         {
           q: 'Wanneer lonen servo-assen die een geleiderbreedte uit het recept instellen zich terug?',
-          options: ['Als er zelden wordt omgesteld', 'Als er vaak wordt omgesteld, ondanks de hogere kosten vooraf', 'Als de formaatdelen toch al aan paspennen zitten', 'Als de lijn maar een variant draait'],
-          answer: 'Als er vaak wordt omgesteld, ondanks de hogere kosten vooraf',
+          options: ['Als er zelden wordt omgesteld', 'Als er vaak wordt omgesteld, ondanks hogere kosten vooraf', 'Als de formaatdelen toch al aan paspennen zitten in de lijn', 'Als de lijn maar een variant draait'],
+          answer: 'Als er vaak wordt omgesteld, ondanks hogere kosten vooraf',
           why: 'Servo-assen kosten meer vooraf en lonen bij frequente omstellingen: dan is omstellen een recept laden plus een eerste-productcheck.',
         },
       ],
@@ -2482,7 +2482,7 @@ export default {
       pre: [
         {
           q: 'Een station heeft een takt (de tijd per product) van 60 seconden. Model A kost daar 50 seconden, model B 70 seconden. De helft is A, de helft B. Kan het station het bijhouden?',
-          options: ['Nee, want model B is te langzaam voor de takt', 'Ja, in elke volgorde', 'Ja, zolang er nooit twee B’s achter elkaar komen', 'Nee, tenzij B op een andere lijn wordt gebouwd'],
+          options: ['Nee, want model B is te langzaam voor de takt van 60', 'Ja, in elke volgorde', 'Ja, zolang er nooit twee B’s achter elkaar komen', 'Nee, tenzij B op een andere lijn wordt gebouwd'],
           answer: 'Ja, zolang er nooit twee B’s achter elkaar komen',
           why: 'Gemiddeld is het 60 seconden, maar twee B’s achter elkaar zetten de operator 20 seconden achter, zonder A ertussen om dat terug te winnen.',
         },
@@ -2572,33 +2572,33 @@ export default {
           q: 'Op een station kost model A weinig werk en model B veel, en de mix is vooral A. Waar ligt het gewogen gemiddelde van de werkinhoud?',
           why: 'Het gewogen gemiddelde laat elk model meetellen naar zijn aandeel in de mix, dus het ligt tussen de twee en dichter bij het grootste aandeel.',
           options: [
-            'Tussen de twee, dichter bij A omdat A het grootste deel van de mix is',
+            'Tussen de twee, dichter bij A want A is het grootste deel',
             'Bij B, want het zwaarste model beslist',
             'In het midden van de twee, omdat er twee modellen zijn',
             'Boven B, want de modellen tellen op',
           ],
-          answer: 'Tussen de twee, dichter bij A omdat A het grootste deel van de mix is',
+          answer: 'Tussen de twee, dichter bij A want A is het grootste deel',
         },
         {
           q: 'Waarom is balanceren van een mixed-model lijn op alleen het gewogen gemiddelde niet genoeg?',
           options: [
             'Het gemiddelde verandert met de dag van de week',
-            'Het gemiddelde vergeet de operator bij het station',
-            'Een zware variant kan op een station nog steeds boven de takt zitten',
+            'Het gemiddelde vergeet de operator die bij het station staat',
+            'Een zware variant kan op een station boven de takt zitten',
             'Het gemiddelde ligt te hoog voor de lijn',
           ],
-          answer: 'Een zware variant kan op een station nog steeds boven de takt zitten',
+          answer: 'Een zware variant kan op een station boven de takt zitten',
           why: 'De operator moet elke cyclus afhandelen zoals hij komt, niet het gemiddelde.',
         },
         {
           q: 'Welk probleem helpt een volgorderegel als “hooguit 1 op 3 met optie X” voorkomen bij de stations?',
           options: [
-            'Hij spreidt zwaar werk, zodat stations tussen zware cycli kunnen bijkomen',
+            'Hij spreidt zwaar werk, zodat stations kunnen bijkomen',
             'Hij vermindert het aantal varianten op de lijn',
             'Hij maakt de takt korter voor de stations',
-            'Hij maakt het balanceren van het werk overbodig',
+            'Hij maakt het balanceren van het werk overbodig voor de lijn',
           ],
-          answer: 'Hij spreidt zwaar werk, zodat stations tussen zware cycli kunnen bijkomen',
+          answer: 'Hij spreidt zwaar werk, zodat stations kunnen bijkomen',
           why: 'Lichte cycli na een zware geven de operator tijd om bij te komen.',
         },
         {
@@ -2614,14 +2614,14 @@ export default {
         },
         {
           q: 'Een mixed-model lijn werkt op één takt, terwijl de varianten verschillen in werkinhoud. Wat volgt daaruit?',
-          options: ['De cycli duren even lang op het station', 'De takt verandert met de variant op de lijn', 'Het gemiddelde bepaalt de werkinhoud van de cyclus', 'Sommige cycli lopen over de takt en andere houden tijd over'],
+          options: ['De cycli duren even lang op het station', 'De takt verandert met de variant op de lijn', 'Het gemiddelde bepaalt de werkinhoud van de cyclus op het station', 'Sommige cycli lopen over de takt en andere houden tijd over'],
           answer: 'Sommige cycli lopen over de takt en andere houden tijd over',
           why: 'Een vaste takt met verschillende werkinhoud laat sommige cycli uitlopen en andere ruim zijn.',
         },
         {
           q: 'Twee zware varianten komen achter elkaar en zetten de operator ver achter. Wat vangt zulke pieken op?',
-          options: ['Een extra operator die bijspringt waar een zware cyclus uitloopt', 'Een kortere takt voor de lijn en de stations', 'Meer varianten in de mix van de lijn', 'Een scherm met de volgende variant bij het station'],
-          answer: 'Een extra operator die bijspringt waar een zware cyclus uitloopt',
+          options: ['Een extra operator die bijspringt bij een zware cyclus', 'Een kortere takt voor de lijn en de stations', 'Meer varianten in de mix van de lijn', 'Een scherm met de volgende variant bij het station van de operator'],
+          answer: 'Een extra operator die bijspringt bij een zware cyclus',
           why: 'Een floater springt bij waar een zware cyclus uitloopt en vangt zo de pieken op.',
         },
       ],
@@ -2762,37 +2762,37 @@ export default {
       recall: [
         {
           q: 'De dagvraag is 200 van A, 100 van B en 100 van C. Wat houdt het kleinste herhalende patroon vast?',
-          options: ['De productie van A in de ochtend', 'De takt van het station afzonderlijk', 'De verhouding van de mix, in een kort patroon zoals A B A C', 'Evenveel van A, B en C'],
-          answer: 'De verhouding van de mix, in een kort patroon zoals A B A C',
+          options: ['De productie van A in de ochtend', 'De takt van het station afzonderlijk, per variant bekeken in de dag', 'De verhouding van de mix, in een patroon zoals A B A C', 'Evenveel van A, B en C'],
+          answer: 'De verhouding van de mix, in een patroon zoals A B A C',
           why: 'De verhouding is 2 : 1 : 1, dus een kort patroon zoals A B A C houdt de mix vast en wordt de hele dag herhaald.',
         },
         {
           q: 'Welk deel van het proces beschermt een bevroren volgorde vóór de lijn?',
-          options: ['De takt van de lijn in de volgorde van de stations', 'De robotprogramma’s van de stations', 'De kwaliteitschecks bij de lijn', 'Aanvoer in volgorde: leveranciers die in bouwvolgorde leveren'],
-          answer: 'Aanvoer in volgorde: leveranciers die in bouwvolgorde leveren',
+          options: ['De takt van de lijn in de volgorde van de stations en operators', 'De robotprogramma’s van de stations', 'De kwaliteitschecks bij de lijn', 'Aanvoer in volgorde: leveranciers leveren in bouwvolgorde'],
+          answer: 'Aanvoer in volgorde: leveranciers leveren in bouwvolgorde',
           why: 'De onderdelen zijn al in die volgorde onderweg; de volgorde wijzigen geeft ontbrekende onderdelen.',
         },
         {
           q: 'Welke prijs betaalt een fabriek voor heijunka als varianten in een klein patroon worden gemengd?',
-          options: ['Veel meer wissels tussen varianten, dus omstellen moet bijna nul zijn', 'Meer voorraad eindproduct van de varianten in het magazijn', 'Grotere series van de varianten op de lijn', 'Een langere takt voor de stations van de lijn'],
-          answer: 'Veel meer wissels tussen varianten, dus omstellen moet bijna nul zijn',
+          options: ['Veel meer wissels tussen varianten, dus omstellen bijna nul', 'Meer voorraad eindproduct van de varianten in het magazijn van de fabriek', 'Grotere series van de varianten op de lijn', 'Een langere takt voor de stations van de lijn'],
+          answer: 'Veel meer wissels tussen varianten, dus omstellen bijna nul',
           why: 'Een klein gemengd patroon wisselt bijna bij elk product van variant.',
         },
         {
           q: 'Op een station loopt een zware variant boven de takt uit en houdt een lichte tijd over. Wat volgt daaruit voor de volgorde?',
-          options: ['Zware varianten komen het best achter elkaar', 'Na elke zware moeten genoeg lichte volgen om de tijd terug te winnen', 'Lichte varianten horen in het eerste deel van de dag', 'De volgorde maakt dan niets meer uit'],
-          answer: 'Na elke zware moeten genoeg lichte volgen om de tijd terug te winnen',
+          options: ['Zware varianten komen het best achter elkaar', 'Na elke zware moeten genoeg lichte volgen om tijd terug te winnen', 'Lichte varianten horen in het eerste deel van de dag aan de lijn', 'De volgorde maakt dan niets meer uit'],
+          answer: 'Na elke zware moeten genoeg lichte volgen om tijd terug te winnen',
           why: 'Een zware cyclus geeft tijd weg die lichte cycli terugverdienen, dus er moeten genoeg lichte op volgen.',
         },
         {
           q: 'Welke volgorde maakt flexibele automatisering mogelijk op een lijn met veel varianten?',
-          options: ['Grotere series per variant', 'Een langere bevroren volgorde', 'Een volledig gemengde volgorde zonder omstellen', 'Minder varianten in de mix'],
+          options: ['Grotere series per variant', 'Een langere bevroren volgorde van de varianten in de dienst', 'Een volledig gemengde volgorde zonder omstellen', 'Minder varianten in de mix'],
           answer: 'Een volledig gemengde volgorde zonder omstellen',
           why: 'Als elk station elke variant zonder omstellen aankan, kan de volgorde volledig gemengd zijn.',
         },
         {
           q: 'Welke winst levert heijunka bij de stations en bij de leveranciers van de lijn?',
-          options: ['Meer voorraad eindproduct per variant', 'Een langere takt voor de stations', 'Grotere series van de varianten', 'Een gelijkmatige mix van zwaar en licht werk bij de stations'],
+          options: ['Meer voorraad eindproduct per variant in het magazijn van de fabriek', 'Een langere takt voor de stations', 'Grotere series van de varianten', 'Een gelijkmatige mix van zwaar en licht werk bij de stations'],
           answer: 'Een gelijkmatige mix van zwaar en licht werk bij de stations',
           why: 'Stations zien een steady mix van zwaar en licht werk en leveranciers gelijkmatige vraag.',
         },
@@ -2928,25 +2928,25 @@ export default {
       recall: [
         {
           q: 'Een machine staat stil en wacht op een ingang, terwijl de PLC-scan maar enkele milliseconden duurt. Wat zegt dat?',
-          options: ['De PLC is te traag voor de machine', 'De PLC is niet traag, maar wacht op de ingang', 'Het programma moet sneller gescand worden', 'De actuator is sneller dan de scan'],
+          options: ['De PLC is te traag voor de machine', 'De PLC is niet traag, maar wacht op de ingang', 'Het programma moet sneller gescand worden door de PLC', 'De actuator is sneller dan de scan'],
           answer: 'De PLC is niet traag, maar wacht op de ingang',
           why: 'De scan is snel; de machine wacht omdat de ingang van de stap niet komt.',
         },
         {
           q: 'Welke van deze is een ingang van de PLC?',
-          options: ['Een ventiel dat opent of sluit', 'Een motor die een band aandrijft', 'Een sensor die het onderdeel ziet', 'Een lamp in de signaalzuil'],
+          options: ['Een ventiel dat opent of sluit', 'Een motor die een transportband aandrijft', 'Een sensor die het onderdeel ziet', 'Een lamp in de signaalzuil'],
           answer: 'Een sensor die het onderdeel ziet',
           why: 'Sensoren brengen informatie binnen; ventielen, motoren en lampen zijn uitgangen.',
         },
         {
           q: 'Wat kan een operator met de HMI?',
-          options: ['De sensoren van de machine opnieuw bedraden', 'De PLC vervangen als hij stuk is', 'De onderdelen meten die langskomen', 'De machinestatus en alarmen zien, en recepten kiezen'],
-          answer: 'De machinestatus en alarmen zien, en recepten kiezen',
+          options: ['De sensoren van de machine opnieuw bedraden in de kast', 'De PLC vervangen als hij stuk is', 'De onderdelen meten die langskomen', 'De machinestatus en alarmen zien en recepten kiezen'],
+          answer: 'De machinestatus en alarmen zien en recepten kiezen',
           why: 'De HMI is het touchscreen tussen de operator en de PLC.',
         },
         {
           q: 'Een machine staat midden in de cyclus stil. Welke vraag is het nuttigst om mee te beginnen?',
-          options: ['Op welke ingang wachtte de PLC, en kwam die?', 'Moet de PLC vervangen worden?', 'Moet het programma herschreven worden?', 'Klopt de takt van de lijn?'],
+          options: ['Op welke ingang wachtte de PLC, en kwam die?', 'Moet de PLC vervangen worden?', 'Moet het programma van de PLC herschreven worden?', 'Klopt de takt van de lijn?'],
           answer: 'Op welke ingang wachtte de PLC, en kwam die?',
           why: 'Een stilstaande machine is meestal een PLC die op een ingang wacht, dus de eerste vraag is op welke ingang hij wachtte en of die kwam.',
         },
@@ -3022,7 +3022,7 @@ export default {
       pre: [
         {
           q: 'Een operator drukt een noodstop in en trekt de knop daarna weer uit. Wat moet de machine doen?',
-          options: ['Vanzelf verdergaan waar hij stopte', 'Na 10 seconden vanzelf weer starten', 'Stil blijven tot iemand reset en start', 'Langzaam doordraaien'],
+          options: ['Vanzelf verdergaan waar hij stopte', 'Na 10 seconden vanzelf weer starten zonder reset', 'Stil blijven tot iemand reset en start', 'Langzaam doordraaien'],
           answer: 'Stil blijven tot iemand reset en start',
           why: 'Een noodstop loslaten of resetten mag de machine nooit vanzelf laten starten.',
         },
@@ -3123,8 +3123,8 @@ export default {
         },
         {
           q: 'Welke vragen bepalen samen het vereiste performance level in de risicograaf van ISO 13849-1?',
-          options: ['Hoe duur de machine is, hoe oud en hoe groot', 'Hoeveel operators er zijn, hoe vaak ze trainen en hoe lang de dienst duurt', 'Hoe ernstig het letsel is, hoe vaak iemand blootstaat en of diegene kan ontsnappen', 'Welke PLC er zit, welk merk de relais hebben en welke kleur de kast heeft'],
-          answer: 'Hoe ernstig het letsel is, hoe vaak iemand blootstaat en of diegene kan ontsnappen',
+          options: ['Hoe duur de machine is, hoe oud en hoe groot', 'Hoeveel operators er zijn, hoe vaak ze trainen en hoe lang de dienst duurt', 'Ernst van het letsel, hoe vaak iemand blootstaat en of die kan ontsnappen', 'Welke PLC er zit, welk merk de relais hebben en welke kleur de kast heeft'],
+          answer: 'Ernst van het letsel, hoe vaak iemand blootstaat en of die kan ontsnappen',
           why: 'Ernst, blootstelling en de mogelijkheid om te ontsnappen bepalen samen het vereiste niveau.',
         },
         {
@@ -3196,8 +3196,8 @@ export default {
       pre: [
         {
           q: 'Welk verlies aan productietijd wordt op geautomatiseerde lijnen het vaakst onderschat?',
-          options: ['Microstops van een paar seconden tot een paar minuten', 'Gepland onderhoud', 'Lange storingen', 'Omstellen naar een ander product'],
-          answer: 'Microstops van een paar seconden tot een paar minuten',
+          options: ['Microstops van seconden tot een paar minuten', 'Gepland onderhoud', 'Lange storingen', 'Omstellen naar een ander product op dezelfde lijn'],
+          answer: 'Microstops van seconden tot een paar minuten',
           why: 'Korte vastlopers worden snel gereset en zelden opgeschreven, maar samen zijn ze een groot deel van de verloren tijd.',
         },
       ],
@@ -3291,20 +3291,20 @@ export default {
         },
         {
           q: 'Een station op een geautomatiseerde lijn is het grootste deel van de tijd “blocked”. Wat betekent dat?',
-          options: ['Het is kapot gegaan en wacht op de monteur', 'Het kan zijn onderdelen niet kwijt stroomafwaarts', 'Het wacht op onderdelen van stroomopwaarts', 'Het wordt omgesteld naar een ander product'],
+          options: ['Het is kapot gegaan en wacht op de monteur van de dienst', 'Het kan zijn onderdelen niet kwijt stroomafwaarts', 'Het wacht op onderdelen van stroomopwaarts', 'Het wordt omgesteld naar een ander product'],
           answer: 'Het kan zijn onderdelen niet kwijt stroomafwaarts',
           why: 'Blocked betekent dat het volgende station of de buffer vol is, dus het moet zijn onderdeel vasthouden.',
         },
         {
           q: 'Een lijn haalt zijn output niet en niemand weet waarom. Welk patroon in de machinestatussen wijst naar de verborgen bottleneck?',
-          options: ['De hoogste draaitijd, zelden starved of blocked', 'Veel starved-tijd bij de machine', 'De laagste snelheid volgens de datasheet', 'Veel gepland onderhoud aan de machine'],
+          options: ['De hoogste draaitijd, zelden starved of blocked', 'Veel starved-tijd bij de machine', 'De laagste snelheid volgens de datasheet van de leverancier', 'Veel gepland onderhoud aan de machine'],
           answer: 'De hoogste draaitijd, zelden starved of blocked',
           why: 'De bottleneck is altijd aan het werk; de rest wacht op hem.',
         },
         {
           q: 'Een geautomatiseerde lijn laat weinig stops zien, maar de output blijft laag. Waarom worden microstops vaak gemist?',
           options: [
-            'Operators noteren ze als lange storingen',
+            'Operators noteren ze als lange storingen in het storingsboek',
             'Ze worden als omstellen geteld',
             'Ze zijn kort, worden snel gereset en zelden geregistreerd',
             'Ze hebben geen invloed op de output',
@@ -3314,7 +3314,7 @@ export default {
         },
         {
           q: 'Een robotstation haalt op papier 100 per uur. Welke vraag laat zien wat het echt maakt?',
-          options: ['Hoeveel assen heeft de robot op het station?', 'Hoeveel stops per uur zijn er en hoe lang duurt elke stop?', 'Wat is de merknaam van de robot in de cel?', 'Hoe snel is de cyclus volgens de datasheet?'],
+          options: ['Hoeveel assen heeft de robot op het station?', 'Hoeveel stops per uur zijn er en hoe lang duurt elke stop?', 'Wat is de merknaam van de robot in de cel?', 'Hoe snel is de cyclus volgens de datasheet van de leverancier?'],
           answer: 'Hoeveel stops per uur zijn er en hoe lang duurt elke stop?',
           why: 'Een korte cyclus op papier zegt weinig zonder het aantal stops per uur en hun duur.',
         },
@@ -3377,8 +3377,8 @@ export default {
       pre: [
         {
           q: 'Een machine logt 2.000 alarmen in een week. Waar begin je?',
-          options: ['Bij het nieuwste alarm', 'Bij het alarm dat het vaakst komt', 'Bij de alarmen gesorteerd op verloren tijd, en op aantal', 'Bij de alarmen uit de log in één keer'],
-          answer: 'Bij de alarmen gesorteerd op verloren tijd, en op aantal',
+          options: ['Bij het nieuwste alarm', 'Bij het alarm dat het vaakst komt', 'Bij de alarmen op verloren tijd, en op aantal', 'Bij de alarmen uit de log, in één keer doorgelezen'],
+          answer: 'Bij de alarmen op verloren tijd, en op aantal',
           why: 'Verloren tijd laat zien waar de meeste output heen gaat; het aantal laat de vele korte stops zien.',
         },
       ],
@@ -3462,26 +3462,26 @@ export default {
       recall: [
         {
           q: 'Een alarm komt in een week veel keer voor en elke stop duurt maar 15 seconden. Waarom kan het toch meer kosten dan een zeldzame storing van 40 minuten?',
-          options: ['Een korte stop kost per keer meer tijd dan een lange storing', 'Een zeldzame storing telt niet mee in de verloren tijd van de OEE', 'Alarmen van korte stops zijn meestal first-out alarmen', 'Korte stops tellen op tot meer verloren tijd dan een zeldzame storing'],
+          options: ['Een korte stop kost per keer meer tijd dan een lange storing', 'Een zeldzame storing telt niet mee in de verloren tijd van de OEE zelf', 'Alarmen van korte stops zijn meestal first-out alarmen', 'Korte stops tellen op tot meer verloren tijd dan een zeldzame storing'],
           answer: 'Korte stops tellen op tot meer verloren tijd dan een zeldzame storing',
           why: 'Vaak herhaalde microstops tellen op tot meer verloren tijd dan een zeldzame, lange storing.',
         },
         {
           q: 'Na één storing meldt de besturing tientallen alarmen vlak na elkaar. Wat is een first-out alarm?',
-          options: ['Het eerste alarm in een keten, meestal de oorzaak', 'Het alarm dat het vaakst voorkomt', 'Het oudste alarm in de log', 'Het alarm dat een operator als eerste bevestigt'],
+          options: ['Het eerste alarm in een keten, meestal de oorzaak', 'Het alarm dat het vaakst voorkomt', 'Het oudste alarm in de log', 'Het alarm dat een operator als eerste bevestigt in de HMI'],
           answer: 'Het eerste alarm in een keten, meestal de oorzaak',
           why: 'De alarmen erna volgen eruit.',
         },
         {
           q: 'Waarom maak je een pareto-diagram van stops zowel op aantal als op verloren minuten?',
-          options: ['Aantal is misleidend zonder minuten', 'Aantal toont de vele korte stops, minuten waar de tijd heen gaat', 'Minuten bevatten ook het kwaliteitsverlies', 'Het MES-systeem vraagt om deze weergaven'],
-          answer: 'Aantal toont de vele korte stops, minuten waar de tijd heen gaat',
+          options: ['Aantal is misleidend zonder minuten', 'Aantal toont de korte stops, minuten het tijdverlies', 'Minuten bevatten ook het kwaliteitsverlies van de lijn', 'Het MES-systeem vraagt om deze weergaven'],
+          answer: 'Aantal toont de korte stops, minuten het tijdverlies',
           why: 'Microstops en storingen vragen een andere aanpak, en elk komt in een ander diagram naar voren.',
         },
         {
           q: 'Wat gebeurt er als operators bij elke korte stop een reden moeten invoeren?',
-          options: ['De OEE stijgt doordat stops worden vastgelegd', 'De PLC wordt trager door de extra invoer', 'Ze kiezen maar een reden om door te kunnen, dus de data wordt onbetrouwbaar', 'De stops verdwijnen zodra ze worden vastgelegd'],
-          answer: 'Ze kiezen maar een reden om door te kunnen, dus de data wordt onbetrouwbaar',
+          options: ['De OEE stijgt doordat stops worden vastgelegd', 'De PLC wordt trager door de extra invoer', 'Ze kiezen maar een reden om door te kunnen, dus de data klopt niet', 'De stops verdwijnen vanzelf zodra ze worden vastgelegd in het systeem'],
+          answer: 'Ze kiezen maar een reden om door te kunnen, dus de data klopt niet',
           why: 'Korte stops kun je beter automatisch indelen op de alarmcode.',
         },
         {
@@ -3492,8 +3492,8 @@ export default {
         },
         {
           q: 'Wat zorgt ervoor dat data uit een alarmlog of pareto echt tot een verbetering van de lijn leidt?',
-          options: ['Een eigenaar per topstop en dagelijks opnieuw naar het pareto kijken', 'Een groter scherm voor de alarmen van de lijn', 'Operators bij een stop een reden laten typen in het MES', 'Een maandelijks rapport over de stops voor de directie'],
-          answer: 'Een eigenaar per topstop en dagelijks opnieuw naar het pareto kijken',
+          options: ['Een eigenaar per topstop en dagelijks het pareto bekijken', 'Een groter scherm voor de alarmen van de lijn', 'Operators bij een stop een reden laten typen in het MES van de fabriek', 'Een maandelijks rapport over de stops voor de directie'],
+          answer: 'Een eigenaar per topstop en dagelijks het pareto bekijken',
           why: 'Data helpt alleen als iemand erop handelt: een naam per topstop en een controle na elke verbetering.',
         },
       ],
@@ -3554,8 +3554,8 @@ export default {
       pre: [
         {
           q: 'Welke taak is de beste eerste kandidaat voor een robot?',
-          options: ['Losse prototypes in elkaar zetten', 'Steeds hetzelfde metalen plaatje in een pers leggen, de hele dag, elke dienst', 'Kabelbomen op gevoel controleren voor 40 varianten', 'Retourproducten repareren'],
-          answer: 'Steeds hetzelfde metalen plaatje in een pers leggen, de hele dag, elke dienst',
+          options: ['Losse prototypes in elkaar zetten', 'Steeds hetzelfde metalen plaatje in een pers leggen, de hele dag', 'Kabelbomen op gevoel controleren, bij 40 varianten in één dienst', 'Retourproducten repareren'],
+          answer: 'Steeds hetzelfde metalen plaatje in een pers leggen, de hele dag',
           why: 'Het is repeterend, hoog in volume en altijd hetzelfde product.',
         },
       ],
@@ -3625,8 +3625,8 @@ export default {
       recall: [
         {
           q: 'Een cel vervangt één operator per dienst. Waarom bespaart dezelfde cel bij drie diensten drie keer zoveel loonkosten als bij één dienst?',
-          options: ['De robot werkt in latere diensten sneller dan in de eerste dienst', 'Het loon van de operator stijgt als er diensten bij de cel komen', 'Elke dienst zou anders een eigen operator nodig hebben, dus de besparing groeit met de diensten', 'De integrator rekent minder per dienst als de cel langer draait'],
-          answer: 'Elke dienst zou anders een eigen operator nodig hebben, dus de besparing groeit met de diensten',
+          options: ['De robot werkt in latere diensten sneller dan in de eerste dienst', 'Het loon van de operator stijgt als er diensten bij de cel komen', 'Elke dienst zou anders een eigen operator nodig hebben', 'De integrator rekent minder per dienst als de cel langer draait'],
+          answer: 'Elke dienst zou anders een eigen operator nodig hebben',
           why: 'Elke dienst zou anders een eigen operator nodig hebben, dus de arbeidsbesparing van de cel groeit met het aantal diensten.',
         },
         {
@@ -3637,19 +3637,19 @@ export default {
         },
         {
           q: 'Wat maakt een taak het lastigst om te automatiseren?',
-          options: ['Veel varianten en slappe, buigzame onderdelen', 'Een hoog productievolume', 'Een zware maar repeterende taak', 'Draaien in twee diensten'],
+          options: ['Veel varianten en slappe, buigzame onderdelen', 'Een hoog productievolume', 'Een zware maar repeterende taak in één vaste stand', 'Draaien in twee diensten'],
           answer: 'Veel varianten en slappe, buigzame onderdelen',
           why: 'Variatie en slappe onderdelen maken pakken en positioneren lastig voor een machine.',
         },
         {
           q: 'Wat doet een integrator?',
-          options: ['Hij maakt de robotarm', 'Hij ontwerpt, bouwt en programmeert de complete cel', 'Hij draait de cel in de nachtdienst', 'Hij financiert de investering'],
-          answer: 'Hij ontwerpt, bouwt en programmeert de complete cel',
+          options: ['Hij maakt de robotarm en levert die aan de cel', 'Hij ontwerpt, bouwt en programmeert de hele cel', 'Hij draait de cel in de nachtdienst', 'Hij financiert de investering van de cel'],
+          answer: 'Hij ontwerpt, bouwt en programmeert de hele cel',
           why: 'De robotfabrikant levert de arm; de integrator maakt er een werkende cel van.',
         },
         {
           q: 'Een fabriek vervangt het handmatig beladen van een pers door een automatische aanvoer. Is dat automatisering?',
-          options: ['Nee, automatisering vraagt een robotarm', 'Nee, een pers is al een machine', 'Ja, een machine doet nu werk dat een persoon deed', 'Dat hangt af van het merk van de pers'],
+          options: ['Nee, automatisering vraagt echt een robotarm in de cel', 'Nee, een pers is al een machine', 'Ja, een machine doet nu werk dat een persoon deed', 'Dat hangt af van het merk van de pers'],
           answer: 'Ja, een machine doet nu werk dat een persoon deed',
           why: 'Automatisering betekent dat een machine werk doet dat een persoon deed, van een pers met automatische aanvoer tot een complete robotcel.',
         },
@@ -3707,7 +3707,7 @@ export default {
       pre: [
         {
           q: 'Wat zegt de terugverdientijd van een cel?',
-          options: ['Hoeveel de investering voor de cel bedraagt', 'Hoeveel de cel per jaar kost om te draaien', 'Hoeveel operators de cel vervangt', 'Na hoeveel jaar de cel zijn kosten heeft terugverdiend'],
+          options: ['Hoeveel de investering voor de cel bedraagt, inclusief het hek', 'Hoeveel de cel per jaar kost om te draaien', 'Hoeveel operators de cel vervangt', 'Na hoeveel jaar de cel zijn kosten heeft terugverdiend'],
           answer: 'Na hoeveel jaar de cel zijn kosten heeft terugverdiend',
           why: 'De terugverdientijd is de tijd tot de besparingen de investering hebben terugbetaald.',
         },
@@ -3764,25 +3764,25 @@ export default {
       recall: [
         {
           q: 'Een cel vervangt één operator per dienst bij twee diensten, en heeft lopende kosten. Welke berekening geeft de netto besparing per jaar?',
-          options: ['Operatorkosten maal twee diensten, min de lopende kosten', 'Operatorkosten min twee keer de lopende kosten', 'De investering gedeeld door de operatorkosten', 'Operatorkosten plus de lopende kosten'],
+          options: ['Operatorkosten maal twee diensten, min de lopende kosten', 'Operatorkosten min twee keer de lopende kosten van de cel', 'De investering gedeeld door de operatorkosten', 'Operatorkosten plus de lopende kosten'],
           answer: 'Operatorkosten maal twee diensten, min de lopende kosten',
           why: 'De bruto arbeidsbesparing is operators per dienst maal diensten maal kosten per operator; daar gaan de lopende kosten af.',
         },
         {
           q: 'Dezelfde cel draait in drie diensten in plaats van twee, met dezelfde lopende kosten. Waarom wordt de terugverdientijd korter?',
-          options: ['De robot werkt sneller in de latere diensten', 'De besparing groeit met de diensten, terwijl de investering ongeveer gelijk blijft', 'De lopende kosten dalen naarmate er diensten bijkomen', 'De integrator betaalt een deel van de investering terug'],
-          answer: 'De besparing groeit met de diensten, terwijl de investering ongeveer gelijk blijft',
+          options: ['De robot werkt sneller in de latere diensten', 'De besparing groeit met de diensten, de investering blijft gelijk', 'De lopende kosten dalen naarmate er diensten bijkomen', 'De integrator betaalt een deel van de investering terug na een jaar'],
+          answer: 'De besparing groeit met de diensten, de investering blijft gelijk',
           why: 'Meer diensten vervangen meer operators voor bijna dezelfde investering, dus de terugverdientijd wordt korter.',
         },
         {
           q: 'Welke hoort bij de capex van een robotcel?',
-          options: ['Het jaarlijkse onderhoud', 'De energie die hij gebruikt', 'De grijper en de afscherming', 'Het loon van de operator'],
+          options: ['Het jaarlijkse onderhoud', 'De energie die hij per jaar gebruikt', 'De grijper en de afscherming', 'Het loon van de operator'],
           answer: 'De grijper en de afscherming',
           why: 'Capex is de eenmalige investering; de rest zijn jaarlijkse kosten.',
         },
         {
           q: 'Wanneer wordt “het maakt een halve operator vrij” een echte besparing?',
-          options: ['Zodra de investering is gedaan', 'Als de robot gloednieuw is', 'Als de terugverdientijd onder 2 jaar ligt', 'Als een vacature open blijft of overuren stoppen'],
+          options: ['Zodra de investering is gedaan', 'Als de robot gloednieuw is', 'Als de terugverdientijd onder 2 jaar ligt voor de cel', 'Als een vacature open blijft of overuren stoppen'],
           answer: 'Als een vacature open blijft of overuren stoppen',
           why: 'Pas dan gaat er echt geld niet meer uit.',
         },
@@ -3941,7 +3941,7 @@ export default {
         },
         {
           q: 'Een fabriek overweegt een nieuwe robotcel. Welke situatie pleit het sterkst tegen nu automatiseren?',
-          options: ['Hoog volume en weinig varianten', 'Een krappe arbeidsmarkt', 'Een zware, repeterende taak', 'Een instabiel proces met veel afkeur'],
+          options: ['Hoog volume en weinig varianten bij een stabiel product', 'Een krappe arbeidsmarkt', 'Een zware, repeterende taak', 'Een instabiel proces met veel afkeur'],
           answer: 'Een instabiel proces met veel afkeur',
           why: 'Automatisering vermenigvuldigt de problemen van een instabiel proces, en er is niemand die reageert.',
         },
@@ -3955,7 +3955,7 @@ export default {
           q: 'Het product heeft nog minder jaren te gaan dan de terugverdientijd van de cel. Welke vraag doet er dan het meest toe?',
           options: [
             'Kan de cel straks voor iets anders worden ingezet?',
-            'Is de robot het nieuwste model op de markt?',
+            'Is de robot het nieuwste model dat er op de markt is?',
             'Kan de lijn op een hoger tempo draaien?',
             'Kunnen we de robot leasen in plaats van kopen?',
           ],
@@ -4019,7 +4019,7 @@ export default {
       pre: [
         {
           q: 'Waarom kan een cel met een terugverdientijd van 3 jaar toch een slechte investering zijn?',
-          options: ['Omdat de cel in drie diensten draait', 'Omdat de NPV positief uitkomt', 'Omdat het product stopt voordat de cel is terugverdiend', 'Omdat de robot in de cel een cobot is'],
+          options: ['Omdat de cel in drie diensten draait', 'Omdat de NPV positief uitkomt', 'Omdat het product stopt voordat de cel is terugverdiend', 'Omdat de robot in de cel een cobot is die zonder hek werkt'],
           answer: 'Omdat het product stopt voordat de cel is terugverdiend',
           why: 'De terugverdientijd zegt niks over of de besparing lang genoeg doorloopt.',
         },
@@ -4092,13 +4092,13 @@ export default {
       recall: [
         {
           q: 'Over een jaar komt een besparing binnen. Waarom is die vandaag minder waard dan hetzelfde bedrag nu?',
-          options: ['Omdat de besparing van de cel in het tweede jaar meestal lager uitvalt', 'Omdat de integrator een deel van de besparing later terugvraagt', 'Omdat de restwaarde van de cel dan al is afgeschreven', 'Geld van nu kan rendement opleveren, dus later geld wordt teruggerekend met het eisenrendement'],
-          answer: 'Geld van nu kan rendement opleveren, dus later geld wordt teruggerekend met het eisenrendement',
+          options: ['Omdat de besparing van de cel in het tweede jaar meestal lager uitvalt', 'Omdat de integrator een deel van de besparing later terugvraagt', 'Omdat de restwaarde van de cel dan al is afgeschreven', 'Geld van nu kan rendement opleveren, dus later geld telt minder'],
+          answer: 'Geld van nu kan rendement opleveren, dus later geld telt minder',
           why: 'Geld van vandaag kan werken; daarom rekent de NPV later geld terug met de disconteringsvoet.',
         },
         {
           q: 'Een project heeft bij de gekozen disconteringsvoet een positieve NPV. Wat zegt dat?',
-          options: ['Het levert meer op dan het rendement dat het bedrijf eist', 'Het verdient zich binnen twee jaar terug', 'De cel heeft geen opstartverlies', 'De restwaarde van de cel is nul'],
+          options: ['Het levert meer op dan het rendement dat het bedrijf eist', 'Het verdient zich binnen twee jaar terug, ook zonder restwaarde', 'De cel heeft geen opstartverlies', 'De restwaarde van de cel is nul'],
           answer: 'Het levert meer op dan het rendement dat het bedrijf eist',
           why: 'Een positieve NPV betekent dat het project meer oplevert dan het geëiste rendement.',
         },
@@ -4110,7 +4110,7 @@ export default {
         },
         {
           q: 'Een analist voert een gevoeligheidsanalyse uit op een automatiseringscase. Wat laat die analyse zien?',
-          options: ['De exacte NPV van de cel', 'Hoe zeker de leverancier is van zijn offerte', 'Hoe de NPV verandert als één aanname verandert', 'Welke integrator de laagste prijs biedt'],
+          options: ['De exacte NPV van de cel', 'Hoe zeker de leverancier is van zijn offerte', 'Hoe de NPV verandert als één aanname verandert', 'Welke integrator de laagste prijs biedt voor de cel'],
           answer: 'Hoe de NPV verandert als één aanname verandert',
           why: 'Zo zie je op welke aanname de case echt rust.',
         },
@@ -4122,7 +4122,7 @@ export default {
         },
         {
           q: 'De cyclustijd in een offerte komt uit een datasheet, niet uit een test. Wat is het risico?',
-          options: ['De cel haalt in de praktijk minder dan de case aanneemt', 'De restwaarde van de cel wordt te hoog geschat', 'De disconteringsvoet moet omhoog', 'De gevoeligheidsanalyse is dan verboden'],
+          options: ['De cel haalt in de praktijk minder dan de case aanneemt', 'De restwaarde van de cel wordt te hoog geschat bij verkoop', 'De disconteringsvoet moet omhoog', 'De gevoeligheidsanalyse is dan verboden'],
           answer: 'De cel haalt in de praktijk minder dan de case aanneemt',
           why: 'Een datasheet zegt weinig over stops en onderdelen in de praktijk, dus de besparing kan tegenvallen.',
         },
