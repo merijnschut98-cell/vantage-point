@@ -866,7 +866,7 @@ export default {
             "A knitting pattern has a wool list: how much wool goes into a jumper. It also has the steps: which stitches in what order, and how long each part takes. Wool list and steps together tell you what to buy and how much time to plan for any number of jumpers."
           ],
           "ask": [
-            "r2",
+            "r1",
             "c0"
           ]
         },
@@ -914,7 +914,7 @@ export default {
             "text": "Follow one order: 2,000 caps, 25 grams of granulate per cap, on moulding machine 4.\n\nStep 1: the ERP creates the production order and calculates the material: 2,000 × 25 g = 50 kg of granulate. Step 2: the MES schedules the order on Tuesday early shift on machine 4. Step 3: the operator starts the order on the HMI; the PLC loads the settings for type A. Step 4: the PLC counts every cycle, SCADA shows progress, the historian stores the temperatures. Step 5: at the end the MES reports 1,960 good and 40 scrap back to the ERP."
           },
           "ask": [
-            "r1"
+            "r2"
           ]
         }
       ],
@@ -1075,8 +1075,8 @@ export default {
             "A gardener gets a list for today: which gardens, in which order. For each lawn the mower has a setting that says how short to cut. The list is the job for the day and the setting saves guessing."
           ],
           "ask": [
-            "r1",
-            "r0"
+            "r0",
+            "r2"
           ]
         },
         {
@@ -1092,7 +1092,7 @@ export default {
             "A farmer tells the dairy how many crates of eggs were collected this morning, and the dairy writes that into its stock list. If the farmer forgets the cracked eggs, the list and the crates no longer agree."
           ],
           "ask": [
-            "r4",
+            "r1",
             "c0"
           ]
         },
@@ -1124,7 +1124,7 @@ export default {
             "text": "Order: 1,000 caps, bill of materials 25 grams of granulate per cap. Made: 960 good, 40 scrap.\n\nStep 1: the MES confirms 960 good, but the 40 scrap is left out. Step 2: the ERP books a goods receipt of 960 caps. Step 3: backflush on the confirmed quantity books out 960 × 25 g = 24 kg of granulate. Step 4: really used is 1,000 × 25 g = 25 kg, because the scrap also took material. Step 5: after this order the ERP shows 1 kg of granulate too much. Fix: confirm the scrap too, so backflush calculates with the total quantity, or book the scrap separately as consumption."
           },
           "ask": [
-            "r2"
+            "r4"
           ]
         }
       ],
@@ -1496,7 +1496,8 @@ export default {
             "A marathon gives the newspaper a finishing time and nothing more. The runner’s watch records every step. The newspaper would drown in steps, and the runner would learn nothing from a finishing time alone."
           ],
           "ask": [
-            "r1"
+            "r1",
+            "r2"
           ]
         },
         {
@@ -1515,8 +1516,7 @@ export default {
             "At the end of the evening a cinema compares the tickets sold with the people in the seats. A small gap for a late arrival is fine. A gap that grows week after week means something is wrong at the entrance."
           ],
           "ask": [
-            "r0",
-            "r4"
+            "r0"
           ]
         },
         {
@@ -1546,7 +1546,7 @@ export default {
             "reveal": "PLC against MES: 10,240 − 10,160 = 80 cycles. That fits test cycles at the shift changes, which the PLC counts and the MES does not see as product. Check the number of changes times the test cycles per change.\n\nMES against ERP: 9,980 − 9,700 = 280 good parts. That fits Sunday’s night shift not yet confirmed. If it is in the ERP by Monday afternoon, everything is explained. If the difference is still there then, the interface is failing silently and the interface owner must find out why."
           },
           "ask": [
-            "r2"
+            "r4"
           ]
         }
       ],
@@ -1699,7 +1699,8 @@ export default {
             "A seismograph draws a line on a paper roll that keeps turning for years. You can pull out any day and see its shape at a glance. A box of loose notes would hold the same facts but be slow to search."
           ],
           "ask": [
-            "r2"
+            "r2",
+            "c0"
           ]
         },
         {
@@ -1719,7 +1720,7 @@ export default {
           ],
           "ask": [
             "r1",
-            "r0"
+            "r4"
           ]
         },
         {
@@ -1735,8 +1736,7 @@ export default {
             "A museum camera that records only big movements saves a lot of space. If the setting is so high that a quick hand at a display case is ignored, the very moment you needed is missing."
           ],
           "ask": [
-            "r3",
-            "c0"
+            "r3"
           ]
         },
         {
@@ -1747,7 +1747,7 @@ export default {
             "text": "A brewery wants 400 tags from the brewhouse in the historian, read every second.\n\nStep 1: values per day without a filter: about 35 million. Step 2: most tags are temperatures and levels that change slowly. With a deadband, the supplier’s trial leaves about 10%: some 3.5 million a day. Step 3: the three pressure tags of the filtration get no deadband, because a short spike there is exactly what quality wants to see. Step 4: record the interval and deadband per group of tags, with the reason."
           },
           "ask": [
-            "r4"
+            "r0"
           ]
         }
       ],
@@ -1925,7 +1925,8 @@ export default {
           ],
           "ask": [
             "r2",
-            "r3"
+            "r3",
+            "c0"
           ]
         },
         {
@@ -1944,9 +1945,7 @@ export default {
             "A watch labelled waterproof can mean a splash or a deep dive. A garden shed “has a lock”, but nobody says whether the lock is shut. Ask what the label really covers."
           ],
           "ask": [
-            "r1",
-            "c0",
-            "c1"
+            "r1"
           ]
         },
         {
@@ -1957,7 +1956,8 @@ export default {
             "text": "A plastics processor buys three injection moulding machines from two brands and wants to connect them to the MES.\n\nStep 1: require OPC UA to EUROMAP 77 in the quotation. Step 2: at handover the integrator browses the information model with an OPC UA client and checks that cycle counter, status, order and mould are in it. Step 3: the MES takes a subscription on those values instead of asking every second. Step 4: the connection runs signed and encrypted; the certificates get an expiry date in the maintenance plan. Step 5: the machines of both brands look the same in the MES."
           },
           "ask": [
-            "r4"
+            "r4",
+            "c1"
           ]
         }
       ],
@@ -2151,7 +2151,7 @@ export default {
             "A text message can be sent without any check, with a read receipt, or followed by a call to confirm it was understood. More checking costs more effort, so you use it only for what matters."
           ],
           "ask": [
-            "r3"
+            "r0"
           ]
         },
         {
@@ -2185,7 +2185,7 @@ export default {
             "reveal": "Dashboard: company/tilburg/pressshop/+/status. The + catches press1 to press4, and also a fifth press added later. Maintenance tool: company/tilburg/welding/#, everything under the welding department.\n\nFor a status that comes again every few seconds, QoS 0 or 1 is enough: a missed message is soon made up. Set it as a retained message, so the dashboard sees the current state as soon as it starts. QoS 2 delivers exactly once per hop, sender to broker and broker to reader, but does not tell the sender that the MES really processed the message. For a completion report, add an acknowledgement in the application."
           },
           "ask": [
-            "r0"
+            "r3"
           ]
         }
       ],
@@ -2378,7 +2378,7 @@ export default {
           ],
           "ask": [
             "r2",
-            "c0"
+            "c1"
           ]
         },
         {
@@ -2398,8 +2398,7 @@ export default {
           ],
           "ask": [
             "r3",
-            "r4",
-            "c1"
+            "r0"
           ]
         },
         {
@@ -2412,7 +2411,8 @@ export default {
             "reveal": "Reading machine statuses fits well: it is current state, many readers want it, and a missed message is made up at the next status update.\n\nOrders from ERP to MES fit poorly: that is a transaction. An order must arrive exactly once, the MES must acknowledge it, and someone must see a failure. That works through an interface with acknowledgement and an error queue; the UNS may then publish which order is running. So the 11 interfaces become fewer, not zero."
           },
           "ask": [
-            "r0"
+            "r4",
+            "c0"
           ]
         }
       ],
@@ -2604,7 +2604,6 @@ export default {
             "A hedge grows right on the border between plots. Each owner thinks the other trims it, so it grows wild. Writing down who trims which stretch settles it."
           ],
           "ask": [
-            "r0",
             "r3",
             "c1"
           ]
@@ -2625,7 +2624,8 @@ export default {
             "In a group chat each member assumes another member will book the restaurant, so nobody does. Naming a person to book, and a person to call when it fails, solves it."
           ],
           "ask": [
-            "r2"
+            "r2",
+            "r4"
           ]
         },
         {
@@ -2636,7 +2636,7 @@ export default {
             "text": "A line PC runs a labelling machine’s operating software on Windows. Make a RACI for three tasks.\n\nStep 1, Windows updates: R = IT, A = head of automation, C = machine builder (approves the update), I = production manager. Step 2, backup of the PC and the machine software: R = automation, A = head of automation, I = IT. Step 3, failure outside office hours: R = maintenance on-call, A = head of maintenance, C = machine builder for software. Step 4: check that every task has exactly one A. Step 5: hang the table in the cabinet and put it in the maintenance system."
           },
           "ask": [
-            "r4"
+            "r0"
           ]
         }
       ],
@@ -2678,7 +2678,7 @@ export default {
         {
           "q": "Which device is a typical grey area between IT and OT?",
           "options": [
-            "The controller’s laptop in the finance department",
+            "A laptop in the finance department",
             "The printer of the planning office on the office network",
             "The telephone exchange at reception",
             "The line’s Windows PC with machine software"
@@ -2832,7 +2832,7 @@ export default {
           "title": "Lifecycles and phase-out",
           "teach": [
             "Everything in the plant has a lifecycle status: active, phase-out or no longer available. Phase-out means the supplier stops selling and only supplies spare parts and support for a while.\n\nExample: Siemens announced the phase-out of its widely used S7-300 PLCs as of October 2023; since October 2025 they can no longer be ordered new, and spare parts are planned until 2033 (check the supplier’s current notice).",
-            "What experts debate: how long to keep an old system running. A PLC can last twenty years; a Windows version gets patches for about ten. For Windows 10 there are paid Extended Security Updates for a limited time, and the long-term (LTSC) editions on many machine PCs run longer.\n\nTypical mistake: only starting replacement when the last spare part is gone. Sharp question: “Which systems are in phase-out, and what is our plan and budget per system?”"
+            "What experts debate: how long to keep an old system running. A PLC can last twenty years; a Windows version gets patches for about ten. Regular Windows 10 support ended on 14 October 2025; organisations can pay for Extended Security Updates for up to three years, to 10 October 2028; and the long-term (LTSC) editions on many machine PCs run longer.\n\nTypical mistake: only starting replacement when the last spare part is gone. Sharp question: “Which systems are in phase-out, and what is our plan and budget per system?”"
           ],
           "why": [
             "A supplier makes parts for a limited time. Knowing the status of each system shows how many years remain to plan and pay for the replacement.",
@@ -3027,7 +3027,6 @@ export default {
           ],
           "ask": [
             "r1",
-            "r0",
             "c0"
           ]
         },
@@ -3047,7 +3046,7 @@ export default {
             "A fire extinguisher cabinet is opened by breaking the glass, because a fire cannot wait for a form. Afterwards a report is written within a set time, saying who broke it and why."
           ],
           "ask": [
-            "r3"
+            "r2"
           ]
         },
         {
@@ -3064,7 +3063,7 @@ export default {
           ],
           "ask": [
             "r4",
-            "c1"
+            "r0"
           ]
         },
         {
@@ -3077,7 +3076,8 @@ export default {
             "reveal": "It should have been an emergency change: the technician calls the authorised person for approval, records the change in the log, and the next working day the effect on quality is assessed.\n\nNow: compare the PLC with the baseline and you see the timer at once. Assess with quality whether 400 milliseconds explains the crooked labels, find the real cause of the jamming, and record the final setting as the new baseline. Then discuss it without blame: the process must be workable at night."
           },
           "ask": [
-            "r2"
+            "r3",
+            "c1"
           ]
         }
       ],
@@ -3278,8 +3278,7 @@ export default {
           ],
           "ask": [
             "r3",
-            "r0",
-            "c1"
+            "r4"
           ]
         },
         {
@@ -3292,7 +3291,8 @@ export default {
             "reveal": "A joint model fits well: a small central OT team with people from plant A and IT, which sets standards and supports B and C. The plants stay responsible for their own lines.\n\nFirst agreements: an OT steering group with the plant managers; three standards, namely network zones, PLC backups and remote access; and a lifecycle budget. The 90 PCs wear out over their life, so reserve budget every year and plan the replacements in the existing stops, with the builders."
           },
           "ask": [
-            "r4"
+            "r0",
+            "c1"
           ]
         }
       ],

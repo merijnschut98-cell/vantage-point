@@ -866,7 +866,7 @@ export default {
             "Een breipatroon heeft een wollijst: hoeveel wol er in een trui gaat. Het heeft ook de stappen: welke steken in welke volgorde, en hoe lang elk deel duurt. Wollijst en stappen samen vertellen wat je moet kopen en hoeveel tijd je moet uittrekken voor elk aantal truien."
           ],
           "ask": [
-            "r2",
+            "r1",
             "c0"
           ]
         },
@@ -914,7 +914,7 @@ export default {
             "text": "Volg één order: 2.000 doppen, 25 gram granulaat per dop, op spuitgietmachine 4.\n\nStap 1: het ERP maakt de productieorder en rekent het materiaal uit: 2.000 × 25 g = 50 kg granulaat. Stap 2: het MES plant de order op dinsdag in de vroege dienst op machine 4. Stap 3: de operator start de order op de HMI; de PLC laadt de instellingen voor type A. Stap 4: de PLC telt elke cyclus, SCADA toont de voortgang, de historian bewaart de temperaturen. Stap 5: het MES meldt aan het eind 1.960 goed en 40 afkeur terug aan het ERP."
           },
           "ask": [
-            "r1"
+            "r2"
           ]
         }
       ],
@@ -1075,8 +1075,8 @@ export default {
             "Een tuinman krijgt een lijst voor vandaag: welke tuinen, in welke volgorde. Voor elk grasveld heeft de maaier een stand die zegt hoe kort er gemaaid wordt. De lijst is de klus voor de dag en de stand scheelt gokken."
           ],
           "ask": [
-            "r1",
-            "r0"
+            "r0",
+            "r2"
           ]
         },
         {
@@ -1092,7 +1092,7 @@ export default {
             "Een boer meldt aan de zuivelfabriek hoeveel kratten eieren vanmorgen zijn opgehaald, en de fabriek schrijft dat in de voorraadlijst. Vergeet de boer de gebarsten eieren, dan kloppen lijst en kratten niet meer met elkaar."
           ],
           "ask": [
-            "r4",
+            "r1",
             "c0"
           ]
         },
@@ -1124,7 +1124,7 @@ export default {
             "text": "Order: 1.000 doppen, stuklijst 25 gram granulaat per dop. Gemaakt: 960 goed, 40 afkeur.\n\nStap 1: het MES meldt 960 goed terug, maar de 40 afkeur gaat niet mee. Stap 2: het ERP boekt een goederenontvangst van 960 doppen. Stap 3: backflush op de teruggemelde hoeveelheid boekt 960 × 25 g = 24 kg granulaat af. Stap 4: echt verbruikt is 1.000 × 25 g = 25 kg, want ook de afkeur kostte materiaal. Stap 5: na deze order staat er 1 kg te veel granulaat in het ERP. Oplossing: meld de afkeur ook terug, zodat backflush op de totale hoeveelheid rekent, of boek de afkeur apart als verbruik."
           },
           "ask": [
-            "r2"
+            "r4"
           ]
         }
       ],
@@ -1330,8 +1330,8 @@ export default {
           "example": {
             "kind": "faded",
             "text": "Een 16-bitsteller (0 tot 65.535) op een pers. Uitlezing om 08:00: 65.200. Om 09:00: 450. Om 10:00: 1.650.\n\nVan 09:00 naar 10:00 is eenvoudig: 1.650 − 450 = 1.200 slagen. Van 08:00 naar 09:00 is de nieuwe stand lager dan de oude: overloop of reset.",
-            "ask": "Was de sprong tussen 08:00 en 09:00 een overloop of een herstart, en hoe check je welke van de twee het was?",
-            "reveal": "Een overloop is aannemelijk: om 08:00 stond de teller vlak bij het maximum, dus een paar honderd slagen brengen de teller op 0 en daarna telt de teller verder. Maar een lage stand past ook bij een herstart, dus de volgende stap is nagaan welke van de twee het was.\n\nCheck: kijk in het alarmlog of de historian of de PLC rond die tijd herstart is. Bij een herstart zou de teller vanaf 0 tellen en zijn de slagen vóór de herstart onbekend. Een goede koppeling legt beide gevallen vast in plaats van te gokken."
+            "ask": "Hoeveel slagen maakte de pers tussen 08:00 en 09:00 als het een overloop was, en hoe check je of het niet toch een herstart was?",
+            "reveal": "Bij een overloop: van 65.200 tot 65.535 en dan naar 0 zijn 65.536 − 65.200 = 336 stappen, plus 450 daarna: 786 slagen. Dat kan, maar het is minder dan de 1.200 van het uur erna, dus zoek ook naar een stilstand in dat uur.\n\nCheck: kijk in het alarmlog of de historian of de PLC rond die tijd herstart is. Bij een herstart zou de teller vanaf 0 tellen en zijn de slagen vóór de herstart onbekend. Een goede koppeling legt beide gevallen vast in plaats van te gokken."
           },
           "ask": [
             "r0"
@@ -1496,7 +1496,8 @@ export default {
             "Een marathon geeft de krant een eindtijd en verder niets. Het horloge van de loper legt elke stap vast. De krant zou verdrinken in stappen, en de loper leert niets van alleen een eindtijd."
           ],
           "ask": [
-            "r1"
+            "r1",
+            "r2"
           ]
         },
         {
@@ -1515,8 +1516,7 @@ export default {
             "Aan het eind van de avond vergelijkt een bioscoop de verkochte kaartjes met de mensen in de stoelen. Een klein verschil door een laatkomer is prima. Een verschil dat week na week groeit, wijst op iets mis bij de ingang."
           ],
           "ask": [
-            "r0",
-            "r4"
+            "r0"
           ]
         },
         {
@@ -1546,7 +1546,7 @@ export default {
             "reveal": "PLC tegenover MES: 10.240 − 10.160 = 80 cycli. Dat past bij testcycli bij de ploegwissels, die de PLC telt en het MES niet als product ziet. Check het aantal wissels keer de testcycli per wissel.\n\nMES tegenover ERP: 9.980 − 9.700 = 280 goede stuks. Dat past bij de nachtdienst van zondag die nog niet is teruggemeld. Staat die maandagmiddag wel in het ERP, dan is alles verklaard. Is het verschil er dan nog, dan faalt de koppeling stil en moet de interface-eigenaar het uitzoeken."
           },
           "ask": [
-            "r2"
+            "r4"
           ]
         }
       ],
@@ -1699,7 +1699,8 @@ export default {
             "Een seismograaf tekent een lijn op een papierrol die jarenlang doordraait. Je trekt er elke dag uit en ziet de vorm meteen. Een doos met losse briefjes bevat dezelfde feiten, maar is traag om te doorzoeken."
           ],
           "ask": [
-            "r2"
+            "r2",
+            "c0"
           ]
         },
         {
@@ -1719,7 +1720,7 @@ export default {
           ],
           "ask": [
             "r1",
-            "r0"
+            "r4"
           ]
         },
         {
@@ -1735,8 +1736,7 @@ export default {
             "Een museumcamera die alleen grote bewegingen opneemt, bespaart veel ruimte. Staat de gevoeligheid zo hoog dat een snelle hand bij een vitrine wordt genegeerd, dan ontbreekt precies het moment dat je nodig had."
           ],
           "ask": [
-            "r3",
-            "c0"
+            "r3"
           ]
         },
         {
@@ -1747,7 +1747,7 @@ export default {
             "text": "Een brouwerij wil 400 tags van de brouwzaal in de historian, elke seconde uitgelezen.\n\nStap 1: waarden per dag zonder filter: ongeveer 35 miljoen. Stap 2: de meeste tags zijn temperaturen en niveaus die langzaam veranderen. Met een deadband blijft volgens de proef van de leverancier ongeveer 10% over: zo’n 3,5 miljoen per dag. Stap 3: de drie druktags van de filtratie krijgen geen deadband, want een korte piek daar is precies wat kwaliteit wil zien. Stap 4: leg per groep tags het interval en de deadband vast, met de reden erbij."
           },
           "ask": [
-            "r4"
+            "r0"
           ]
         }
       ],
@@ -1925,7 +1925,8 @@ export default {
           ],
           "ask": [
             "r2",
-            "r3"
+            "r3",
+            "c0"
           ]
         },
         {
@@ -1944,9 +1945,7 @@ export default {
             "Een horloge met het opschrift waterdicht kan een spatje betekenen of een diepe duik. Een tuinschuur “heeft een slot”, maar niemand zegt of het slot dicht zit. Vraag waar het opschrift echt voor staat."
           ],
           "ask": [
-            "r1",
-            "c0",
-            "c1"
+            "r1"
           ]
         },
         {
@@ -1957,7 +1956,8 @@ export default {
             "text": "Een kunststofverwerker koopt drie spuitgietmachines van twee merken en wil ze aan het MES koppelen.\n\nStap 1: eis in de offerte OPC UA volgens EUROMAP 77. Stap 2: bij de oplevering bladert de integrator met een OPC UA-client door het informatiemodel en checkt of cyclusteller, status, order en matrijs erin zitten. Stap 3: het MES neemt een abonnement op die waarden in plaats van elke seconde te vragen. Stap 4: de verbinding draait met ondertekening en versleuteling; de certificaten krijgen een einddatum in de onderhoudsplanning. Stap 5: de machines van beide merken zien er in het MES hetzelfde uit."
           },
           "ask": [
-            "r4"
+            "r4",
+            "c1"
           ]
         }
       ],
@@ -2151,7 +2151,7 @@ export default {
             "Een sms kun je zonder enige controle versturen, met een leesbevestiging, of gevolgd door een telefoontje om te checken dat het begrepen is. Meer controle kost meer moeite, dus gebruik je het voor wat telt."
           ],
           "ask": [
-            "r3"
+            "r0"
           ]
         },
         {
@@ -2185,7 +2185,7 @@ export default {
             "reveal": "Dashboard: bedrijf/tilburg/perserij/+/status. De + vangt pers1 tot pers4, en ook een vijfde pers die later bijkomt. Onderhoudstool: bedrijf/tilburg/lassen/#, alles onder de lasafdeling.\n\nVoor een status die elke paar seconden opnieuw komt, is QoS 0 of 1 genoeg: een gemist bericht wordt snel ingehaald. Zet de status als retained message, zodat het dashboard bij opstarten meteen de huidige stand ziet. QoS 2 levert precies één keer per traject, van zender naar broker en van broker naar lezer, maar vertelt de zender niet dat het MES het bericht echt verwerkt heeft. Voor een gereedmelding hoort er dus een bevestiging in de toepassing bij."
           },
           "ask": [
-            "r0"
+            "r3"
           ]
         }
       ],
@@ -2378,7 +2378,7 @@ export default {
           ],
           "ask": [
             "r2",
-            "c0"
+            "c1"
           ]
         },
         {
@@ -2398,8 +2398,7 @@ export default {
           ],
           "ask": [
             "r3",
-            "r4",
-            "c1"
+            "r0"
           ]
         },
         {
@@ -2412,7 +2411,8 @@ export default {
             "reveal": "Machinestatussen lezen past goed: het is huidige toestand, veel lezers willen het, en een gemist bericht wordt bij de volgende statusmelding ingehaald.\n\nOrders van ERP naar MES passen slecht: dat is een transactie. Een order moet precies één keer aankomen, het MES moet de order bevestigen, en bij een fout moet iemand het zien. Dat kan via een koppeling met bevestiging en foutwachtrij; de UNS mag daarna wel publiceren welke order er loopt. De 11 koppelingen worden dus minder, niet nul."
           },
           "ask": [
-            "r0"
+            "r4",
+            "c0"
           ]
         }
       ],
@@ -2604,7 +2604,6 @@ export default {
             "Een haag groeit precies op de grens tussen percelen. Elke eigenaar denkt dat de ander moet snoeien, dus de haag groeit wild. Opschrijven wie welk stuk snoeit, lost het op."
           ],
           "ask": [
-            "r0",
             "r3",
             "c1"
           ]
@@ -2625,7 +2624,8 @@ export default {
             "In een groepsapp denkt elk lid dat een ander lid het restaurant reserveert, dus doet niemand het. Een persoon aanwijzen die reserveert en een persoon die gebeld wordt als het misgaat, lost het op."
           ],
           "ask": [
-            "r2"
+            "r2",
+            "r4"
           ]
         },
         {
@@ -2636,7 +2636,7 @@ export default {
             "text": "Een lijn-pc draait de bedieningssoftware van een etiketteermachine op Windows. Maak een RACI voor drie taken.\n\nStap 1, Windows-updates: R = IT, A = hoofd automatisering, C = machinebouwer (keurt de update goed), I = productieleider. Stap 2, back-up van de pc en de machinesoftware: R = automatisering, A = hoofd automatisering, I = IT. Stap 3, storing buiten kantoortijd: R = storingsdienst onderhoud, A = hoofd onderhoud, C = machinebouwer voor software. Stap 4: check dat elke taak precies één A heeft. Stap 5: hang de tabel in de kast en zet de tabel in het onderhoudssysteem."
           },
           "ask": [
-            "r4"
+            "r0"
           ]
         }
       ],
@@ -2678,7 +2678,7 @@ export default {
         {
           "q": "Welk apparaat is een typisch grijs gebied tussen IT en OT?",
           "options": [
-            "De laptop van de controller op de financiële afdeling",
+            "Een laptop op de financiële afdeling",
             "De printer van het planningskantoor op het kantoornetwerk",
             "De telefooncentrale bij de receptie",
             "De Windows-pc met bedieningssoftware op de lijn"
@@ -2832,7 +2832,7 @@ export default {
           "title": "Levenscycli en fase-uit",
           "teach": [
             "Alles in de fabriek heeft een levenscyclusstatus (lifecycle status): actief, fase-uit of niet meer leverbaar. Fase-uit (phase-out) betekent dat de leverancier stopt met verkopen en alleen nog een tijd reserveonderdelen en ondersteuning levert.\n\nVoorbeeld: Siemens kondigde de fase-uit van de veelgebruikte S7-300-PLC’s aan per oktober 2023; sinds oktober 2025 zijn ze niet meer nieuw te bestellen, en reserveonderdelen zijn gepland tot 2033 (check de actuele mededeling van de leverancier).",
-            "Wat experts bespreken: hoe lang je een oud systeem laat draaien. Een PLC kan twintig jaar meegaan, een Windows-versie krijgt ongeveer tien jaar patches. Voor Windows 10 zijn er betaalde beveiligingsupdates (Extended Security Updates) voor beperkte tijd, en de langlopende LTSC-versies op veel machine-pc’s gaan langer mee.\n\nTypische fout: pas gaan vervangen als het laatste reserveonderdeel op is. Scherpe vraag: “Welke systemen zijn in fase-uit, en wat is ons plan en budget per systeem?”"
+            "Wat experts bespreken: hoe lang je een oud systeem laat draaien. Een PLC kan twintig jaar meegaan, een Windows-versie krijgt ongeveer tien jaar patches. De gewone ondersteuning van Windows 10 stopte op 14 oktober 2025; organisaties kunnen tot drie jaar betaalde beveiligingsupdates (Extended Security Updates) nemen, tot 10 oktober 2028; en de langlopende LTSC-versies op veel machine-pc’s gaan langer mee.\n\nTypische fout: pas gaan vervangen als het laatste reserveonderdeel op is. Scherpe vraag: “Welke systemen zijn in fase-uit, en wat is ons plan en budget per systeem?”"
           ],
           "why": [
             "Een leverancier maakt onderdelen voor beperkte tijd. Als je de status van elk systeem kent, zie je hoeveel jaar er overblijven om de vervanging te plannen en te betalen.",
@@ -3027,7 +3027,6 @@ export default {
           ],
           "ask": [
             "r1",
-            "r0",
             "c0"
           ]
         },
@@ -3047,7 +3046,7 @@ export default {
             "Een brandblusserkast wordt geopend door het glas te breken, want een brand wacht niet op een formulier. Daarna wordt binnen een vaste tijd een rapport geschreven over wie het glas brak en waarom."
           ],
           "ask": [
-            "r3"
+            "r2"
           ]
         },
         {
@@ -3064,7 +3063,7 @@ export default {
           ],
           "ask": [
             "r4",
-            "c1"
+            "r0"
           ]
         },
         {
@@ -3077,7 +3076,8 @@ export default {
             "reveal": "Het had een spoedwijziging moeten zijn: de monteur belt de bevoegde persoon voor akkoord, legt de wijziging vast in het logboek, en de volgende werkdag worden de gevolgen voor kwaliteit beoordeld.\n\nNu: vergelijk de PLC met de referentieversie, dan zie je de timer meteen. Beoordeel met kwaliteit of 400 milliseconden de scheve etiketten verklaart, zoek de echte oorzaak van het vastlopen, en leg de uiteindelijke instelling vast als nieuwe referentieversie. Bespreek het daarna zonder schuldvraag: het proces moet ’s nachts werkbaar zijn."
           },
           "ask": [
-            "r2"
+            "r3",
+            "c1"
           ]
         }
       ],
@@ -3278,8 +3278,7 @@ export default {
           ],
           "ask": [
             "r3",
-            "r0",
-            "c1"
+            "r4"
           ]
         },
         {
@@ -3292,7 +3291,8 @@ export default {
             "reveal": "Een gezamenlijk model past goed: een klein centraal OT-team met mensen uit fabriek A en IT, dat standaarden maakt en B en C ondersteunt. De fabrieken blijven verantwoordelijk voor hun eigen lijnen.\n\nEerste afspraken: een OT-stuurgroep met de plantmanagers; drie standaarden, namelijk netwerkzones, back-up van PLC’s en remote-toegang; en een levenscyclusbudget. De 90 pc’s slijten over hun levensduur, dus reserveer elk jaar budget en plan de vervangingen in de bestaande stilstanden, met de bouwers."
           },
           "ask": [
-            "r4"
+            "r0",
+            "c1"
           ]
         }
       ],
