@@ -257,8 +257,8 @@ export default {
       recall: [
         {
           q: 'Wat bepaalt hoeveel stations een lijn minimaal nodig heeft?',
-          options: ['De langste taak gedeeld door de takt', 'De totale werkinhoud gedeeld door de takt, naar boven afgerond', 'Het aantal taken gedeeld door het aantal operators', 'De takt gedeeld door de totale werkinhoud'],
-          answer: 'De totale werkinhoud gedeeld door de takt, naar boven afgerond',
+          options: ['De langste taak gedeeld door de takt, naar boven afgerond', 'De werkinhoud gedeeld door de takt, naar boven afgerond', 'Het aantal taken gedeeld door het aantal operators', 'De takt gedeeld door de totale werkinhoud'],
+          answer: 'De werkinhoud gedeeld door de takt, naar boven afgerond',
           why: 'De werkinhoud per product moet over de stations verdeeld worden, en elk station mag maximaal de takt gebruiken. Delen door de takt en naar boven afronden geeft het minimum.',
         },
         {
@@ -601,8 +601,8 @@ export default {
       recall: [
         {
           q: 'De werkinhoud is 330 seconden per product en de takt is 60 seconden. Je vult elk station tot 90% van de takt. Waarom heb je meer operators nodig dan 330 gedeeld door 60 aangeeft?',
-          options: ['Operators werken trager naarmate de dienst vordert', 'De werkinhoud groeit zodra je marge inbouwt', 'Elk station krijgt minder werk, dus er zijn meer stations nodig', 'De takt wordt korter zodra je de stations gaat vullen'],
-          answer: 'Elk station krijgt minder werk, dus er zijn meer stations nodig',
+          options: ['Operators werken trager naarmate de dienst vordert', 'De werkinhoud van het product groeit zodra je marge inbouwt', 'Elk station krijgt minder werk, dus er komen stations bij', 'De takt wordt korter zodra je de stations tot 90% gaat vullen'],
+          answer: 'Elk station krijgt minder werk, dus er komen stations bij',
           why: 'Bij 90% van de takt past op elk station minder werk. Hetzelfde werk verdeelt zich dus over meer stations, en elk station heeft een operator nodig.',
         },
         {
@@ -631,8 +631,8 @@ export default {
         },
         {
           q: 'De verkoop piekt elke maand en de lijn moet steeds van bezetting wisselen. Wat doet heijunka daaraan?',
-          options: ['Het verlaagt de takt zodat de lijn de piek net aankan', 'Het laat uitzendkrachten klaarstaan voor elke piek in de vraag', 'Het zet de pieken in de planning voor de beste operators', 'Het egaliseert de vraag: elke dag ongeveer dezelfde mix en hoeveelheid'],
-          answer: 'Het egaliseert de vraag: elke dag ongeveer dezelfde mix en hoeveelheid',
+          options: ['Het verlaagt de takt zodat de lijn de piek net aankan', 'Het laat uitzendkrachten klaarstaan voor elke piek in de vraag', 'Het zet de pieken in de planning voor de beste operators', 'Het egaliseert de vraag, met elke dag dezelfde mix en hoeveelheid'],
+          answer: 'Het egaliseert de vraag, met elke dag dezelfde mix en hoeveelheid',
           why: 'Heijunka plant de vraag gelijkmatig over de dagen. Dan blijft dezelfde bezetting en balans langer passen en hoeft de lijn niet elke week om.',
         },
       ],
@@ -956,8 +956,8 @@ export default {
         },
         {
           q: 'Een fabriek gaat met haar lijnen van vijf naar zeven dagen per week om uren te winnen. Een jaar later zijn er meer storingen. Wat is het meest waarschijnlijke verband?',
-          options: ['Weekendoperators maken meer fouten dan operators doordeweeks', 'Er is geen rustig moment meer om de machines te onderhouden en verbeteren', 'De extra uren verlagen de ideale cyclustijd van de machines', 'Meer ploegen maken de OEE-definitie strenger voor storingen'],
-          answer: 'Er is geen rustig moment meer om de machines te onderhouden en verbeteren',
+          options: ['Weekendoperators maken meer fouten dan operators doordeweeks', 'Er is geen rustig moment meer om de machines te onderhouden', 'De extra uren verlagen de ideale cyclustijd van de machines', 'Meer ploegen maken de OEE-definitie strenger voor storingen'],
+          answer: 'Er is geen rustig moment meer om de machines te onderhouden',
           why: 'Meer draaiuren laten minder rustige momenten over voor onderhoud. Een fabriek die dag en nacht draait, heeft geen tijd meer om te repareren of te verbeteren, dus slijtage haalt haar in.',
         },
       ],
@@ -1255,8 +1255,8 @@ export default {
         },
         {
           q: 'Een order lijkt verliesgevend omdat de kostprijs boven de prijs ligt. Hij draait op machines met ruime reserve. Wat doe je?',
-          options: ['Weigeren, want de prijs dekt de volledige kostprijs niet', 'Aannemen, mits de prijs de volledige kostprijs dekt', 'Aannemen als hij throughput oplevert zonder de bottleneck te belasten', 'Laten liggen tot de kostprijs van het product omlaag is gegaan'],
-          answer: 'Aannemen als hij throughput oplevert zonder de bottleneck te belasten',
+          options: ['Weigeren, want de prijs dekt de volledige kostprijs niet', 'Aannemen, mits de prijs de volledige kostprijs dekt', 'Aannemen als hij throughput levert en de bottleneck niet belast', 'Laten liggen tot de kostprijs van het product omlaag is gegaan'],
+          answer: 'Aannemen als hij throughput levert en de bottleneck niet belast',
           why: 'Op machines met reserve kost de order geen extra bottlenecktijd. De throughput die hij oplevert is winst die je anders misloopt.',
         },
         {
@@ -1753,8 +1753,8 @@ export default {
         },
         {
           q: 'Het standaardblad zegt 12 seconden per stuk. De lijn maakte 1.650 stuks in 300 minuten looptijd, waardoor de performance boven 100% uitkomt. Wat zegt dat?',
-          options: ['De lijn is uitstekend, dus het cijfer klopt en andere lijnen moeten hem kopiëren', 'De stuks liepen op de echte grens van de lijn, dus de takt kan korter', 'De operators lopen boven de veilige snelheid van de machine, wat een risico is', 'De ideale tijd op het blad is te traag, dus de standaard moet eerst worden gecontroleerd'],
-          answer: 'De ideale tijd op het blad is te traag, dus de standaard moet eerst worden gecontroleerd',
+          options: ['De lijn is uitstekend, dus het cijfer klopt en andere lijnen moeten hem kopiëren', 'De stuks liepen op de echte grens van de lijn, dus de takt kan korter', 'De operators lopen boven de veilige snelheid van de machine, wat een risico is', 'De ideale tijd op het blad is te traag, dus controleer eerst de standaard'],
+          answer: 'De ideale tijd op het blad is te traag, dus controleer eerst de standaard',
           why: 'Performance boven 100% betekent dat de lijn sneller is dan zijn ideale cyclustijd, en dat kan niet: de ideale tijd op het blad is fout of verouderd. Herstel de standaard voordat je een OEE vertrouwt.',
         },
         {
@@ -2212,8 +2212,8 @@ export default {
       recall: [
         {
           q: 'Intern omstelwerk kost één persoon 30 minuten. Nu doen twee mensen het samen, met een paar minuten extra afstemming per persoon. Wat verwacht je voor de tijd dat de machine stilstaat?',
-          options: ['Die daalt, maar met minder dan de helft: de afstemming eet een deel van de winst op', 'Die halveert, omdat twee mensen hetzelfde werk in de helft van de tijd doen', 'Die blijft gelijk, omdat de werkinhoud van de omstelling niet is veranderd', 'Die stijgt, omdat twee mensen die afstemmen meer tijd nodig hebben dan één'],
-          answer: 'Die daalt, maar met minder dan de helft: de afstemming eet een deel van de winst op',
+          options: ['Die daalt, maar minder dan half, omdat afstemming een deel van de winst opeet', 'Die halveert, omdat twee mensen hetzelfde werk in de helft van de tijd doen', 'Die blijft gelijk, omdat de werkinhoud van de omstelling niet is veranderd', 'Die stijgt, omdat twee mensen die afstemmen meer tijd nodig hebben dan één'],
+          answer: 'Die daalt, maar minder dan half, omdat afstemming een deel van de winst opeet',
           why: 'Twee mensen verdelen het werk, maar afstemming is een nieuwe taak voor beiden. Met bijvoorbeeld 4 minuten elk gaat 30 minuten naar 15 + 4 = 19, niet naar 15. Werk splitsen geeft zelden een nette halvering.',
         },
         {
@@ -2245,8 +2245,8 @@ export default {
       practice: [
         {
           q: 'Een eerste SMED-ronde, zonder investering, maakte een omstelling 40% korter. Wat komt er meestal daarna om haar verder te verkorten?',
-          options: ['Een tweede film van dezelfde omstelling door een nieuw team', 'Technische stappen zoals snelspanners, vaste aanslagen en voorinstellen', 'Een bonus voor de omsteller per omstelling onder de doeltijd', 'Langere series, zodat de omstelling minder vaak langskomt'],
-          answer: 'Technische stappen zoals snelspanners, vaste aanslagen en voorinstellen',
+          options: ['Een tweede film van dezelfde omstelling door een nieuw team', 'Technische stappen zoals snelspanners, aanslagen en voorinstellen', 'Een bonus voor de omsteller per omstelling die onder de doeltijd blijft', 'Langere series, zodat de omstelling minder vaak langskomt'],
+          answer: 'Technische stappen zoals snelspanners, aanslagen en voorinstellen',
           why: 'Na de organisatorische winst van de eerste ronde wordt het technischer: snelspanners, vaste aanslagen en voorinstellen naast de machine. Langere series ontlopen omstellingen in plaats van ze te verkorten.',
         },
         {

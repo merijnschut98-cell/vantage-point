@@ -774,8 +774,8 @@ export default {
         },
         {
           q: 'Waarom krijgt de LS-kabel in een ontwerprichtlijn maar enkele procenten van de spanningsband als budget?',
-          options: ['Omdat de band ook door het onderstation en de MS-kabels gedeeld moet worden', 'Omdat een LS-kabel nu eenmaal weinig stroom voert', 'Omdat de trafo in het netstation de rest van de daling opvangt', 'Omdat de klant de spanning aan het begin van de kabel meet'],
-          answer: 'Omdat de band ook door het onderstation en de MS-kabels gedeeld moet worden',
+          options: ['Omdat de band ook met het onderstation en de MS-kabels gedeeld moet worden', 'Omdat een LS-kabel nu eenmaal weinig stroom voert', 'Omdat de trafo in het netstation de rest van de daling opvangt', 'Omdat de klant de spanning aan het begin van de kabel meet, vlak bij het station'],
+          answer: 'Omdat de band ook met het onderstation en de MS-kabels gedeeld moet worden',
           why: 'De band van 207 tot 253 V moet over het hele net verdeeld worden: onderstation, MS-kabels, trafo en LS-kabels delen het spanningsbudget.',
         },
         {
@@ -1260,7 +1260,7 @@ export default {
       recall: [
         {
           q: 'Een planner wil het risico van een zeldzame, lange storing in euro’s per jaar uitdrukken. Welke combinatie levert dat op?',
-          options: ['De niet-geleverde energie maal de duur van de storing in uren', 'De herstelkosten gedeeld door het aantal getroffen klanten', 'De kans per jaar maal de niet-geleverde energie maal de waarde per MWh', 'De jaarkosten van de maatregel maal zijn levensduur'],
+          options: ['De niet-geleverde energie maal de duur van de storing in uren, per klant', 'De herstelkosten gedeeld door het aantal getroffen klanten', 'De kans per jaar maal de niet-geleverde energie maal de waarde per MWh', 'De jaarkosten van de maatregel maal zijn levensduur'],
           answer: 'De kans per jaar maal de niet-geleverde energie maal de waarde per MWh',
           why: 'Risico in euro’s is de kans op falen per jaar maal het gevolg, en het gevolg is vooral niet-geleverde energie maal wat een MWh waard is.',
         },
@@ -1778,8 +1778,8 @@ export default {
         {
           q: 'Een kabelverzwaring staat op rang 9, het vervangen van oude kabels in dezelfde straat op rang 14. Wat is de beste afweging?',
           kind: 'best',
-          options: ['De ranglijst strikt volgen, want de volgorde is al onderbouwd', 'De verzwaring doen en de vervanging laten wachten tot later', 'Beide combineren en de verzwaring iets later doen, als dat graven scheelt', 'Beide combineren, ook als de verzwaring daardoor jaren later komt'],
-          answer: 'Beide combineren en de verzwaring iets later doen, als dat graven scheelt',
+          options: ['De ranglijst strikt volgen, want de volgorde is al onderbouwd', 'De verzwaring doen en de vervanging laten wachten tot later', 'Beide combineren en iets later verzwaren, als dat graven scheelt', 'Beide combineren, ook als de verzwaring daardoor jaren later komt'],
+          answer: 'Beide combineren en iets later verzwaren, als dat graven scheelt',
           close: 'Beide combineren, ook als de verzwaring daardoor jaren later komt',
           why: 'Bundelen bespaart vaak meer dan slim rangschikken. Een project mag iets eerder of later gaan dan de ranglijst zegt als het bundelen de doorslag geeft, maar niet jaren.',
         },
@@ -1925,8 +1925,8 @@ export default {
       recall: [
         {
           q: 'Wat bepaalt hoeveel klussen een team werkvoorbereiders per jaar klaar krijgt voor de ploegen in het veld?',
-          options: ['Het aantal ploegen in het veld en hun tarieven per uur van de aannemer', 'Het budget dat de netbeheerder voor het volgende jaar heeft vastgesteld', 'Mensen, klussen per week en werkweken, waarbij herstelwerk er capaciteit van afhaalt', 'Het aantal aanvragen in de wachtrij van de netbeheerder voor het komende jaar'],
-          answer: 'Mensen, klussen per week en werkweken, waarbij herstelwerk er capaciteit van afhaalt',
+          options: ['Het aantal ploegen in het veld en hun tarieven per uur van de aannemer', 'Het budget dat de netbeheerder voor het volgende jaar heeft vastgesteld', 'Mensen, klussen per week en werkweken, waarbij herstelwerk capaciteit kost', 'Het aantal aanvragen in de wachtrij van de netbeheerder voor het komende jaar'],
+          answer: 'Mensen, klussen per week en werkweken, waarbij herstelwerk capaciteit kost',
           why: 'De voorbereiding is een capaciteit: mensen maal klussen per week maal werkweken. Herstelwerk kost elke keer opnieuw voorbereidingstijd en verlaagt wat er netto uitkomt.',
         },
         {
@@ -1949,8 +1949,8 @@ export default {
         },
         {
           q: 'Waarom kunnen vroege afspraken met gemeenten, zoals plekken voor stations reserveren in nieuwe wijken, de bouw van het net jaren versnellen?',
-          options: ['Omdat een plek vinden en vergunningen krijgen vaak langer duurt dan bouwen', 'Omdat gemeenten het bouwen van het station zelf betalen', 'Omdat de KLIC-melding daardoor niet meer nodig is', 'Omdat standaardontwerpen dan niet meer hoeven te worden toegepast'],
-          answer: 'Omdat een plek vinden en vergunningen krijgen vaak langer duurt dan bouwen',
+          options: ['Omdat locatie en vergunningen vaak langer duren dan bouwen', 'Omdat gemeenten het bouwen van het station zelf betalen', 'Omdat de KLIC-melding daardoor niet meer nodig is', 'Omdat standaardontwerpen dan niet meer hoeven te worden toegepast'],
+          answer: 'Omdat locatie en vergunningen vaak langer duren dan bouwen',
           why: 'Een plek voor een MS-station of onderstation vinden kan langer duren dan het bouwen, en gemeenten beslissen over de ruimte. Daarom schelen vroege afspraken jaren.',
         },
         {
@@ -2094,7 +2094,7 @@ export default {
       recall: [
         {
           q: 'Drie bedrijven op een terrein pieken los op verschillende momenten. Waar komt de ruimte die een groepscontract oplevert vandaan?',
-          options: ['Uit het verschil tussen de som van de losse pieken en de gezamenlijke piek', 'Uit een hogere spanning op de gedeelde aansluiting', 'Uit het feit dat de bedrijven samen minder verbruiken dan los', 'Uit een lager tarief dat de netbeheerder voor groepen vraagt'],
+          options: ['Uit het verschil tussen de som van de losse pieken en de gezamenlijke piek', 'Uit een hogere spanning op de gedeelde aansluiting', 'Uit het feit dat de bedrijven samen minder energie verbruiken dan los', 'Uit een lager tarief dat de netbeheerder voor groepen vraagt'],
           answer: 'Uit het verschil tussen de som van de losse pieken en de gezamenlijke piek',
           why: 'Een groepscontract verdeelt het vermogen onderling: de gezamenlijke piek is lager dan de som van de losse pieken, en dat verschil is de ruimte.',
         },
@@ -2467,8 +2467,8 @@ export default {
         },
         {
           q: 'Waarom kan een netbeheerder niet zelf batterijen bezitten en bedrijven om congestie op te lossen?',
-          options: ['De richtlijn verbiedt dat op smalle uitzonderingen na; de beheerder stuurt via contracten', 'Volgens de Europese richtlijn is batterijbezit voorbehouden aan overheden', 'Batterijen zijn voor een netbeheerder te duur om ooit rendabel te zijn', 'Een batterij kan technisch geen invoedingscongestie verlichten, wel afname'],
-          answer: 'De richtlijn verbiedt dat op smalle uitzonderingen na; de beheerder stuurt via contracten',
+          options: ['De richtlijn verbiedt dat op smalle uitzonderingen na; sturing gaat via contracten', 'Volgens de Europese richtlijn is batterijbezit voorbehouden aan overheden', 'Batterijen zijn voor een netbeheerder te duur om ooit rendabel te zijn', 'Een batterij kan technisch geen invoedingscongestie verlichten, wel afname'],
+          answer: 'De richtlijn verbiedt dat op smalle uitzonderingen na; sturing gaat via contracten',
           why: 'Netbeheerders mogen batterijen volgens de Europese richtlijn (2019/944) op smalle uitzonderingen na niet zelf bezitten of bedrijven. Ze sturen dus via contracten en prijzen, en dan is de vraag wie in het piekuur beslist.',
         },
       ],
@@ -2635,8 +2635,8 @@ export default {
         },
         {
           q: 'Hoe behandelt de kostengebaseerde regulering van 2027 tot 2031 flexcontracten ten opzichte van investeringen?',
-          options: ['Flexcontracten krijgen een lager rendement dan verzwaringen van de kabel', 'Investeringen in kabels komen in aanmerking voor vergoeding, flexcontracten niet', 'Efficiënte kosten krijgt de netbeheerder terug, voor investeringen en flexcontracten', 'Flexcontracten moeten uit de winst van de netbeheerder betaald worden'],
-          answer: 'Efficiënte kosten krijgt de netbeheerder terug, voor investeringen en flexcontracten',
+          options: ['Flexcontracten krijgen een lager rendement dan verzwaringen van de kabel', 'Investeringen in kabels komen in aanmerking voor vergoeding, flexcontracten niet', 'De netbeheerder krijgt efficiënte kosten terug, ook die van flexcontracten', 'Flexcontracten moeten uit de winst van de netbeheerder betaald worden'],
+          answer: 'De netbeheerder krijgt efficiënte kosten terug, ook die van flexcontracten',
           why: 'Onder kostengebaseerde regulering krijgen netbeheerders efficiënte kosten terug, of het nu investeringen of flexcontracten zijn.',
         },
       ],
