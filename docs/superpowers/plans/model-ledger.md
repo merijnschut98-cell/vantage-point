@@ -673,3 +673,7 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-18 | Balance voice topics 1-2 keys | sonnet | 32 | 7 min | 195k | 41 unique-longest keys to 0, neutral pronouns; review running |
 | 2026-12-18 | Write speak.voice bank | sonnet | 34 | 17 min | 268k | 42 items per language, review running |
 | 2026-12-18 | Review voice topics 1-2 balance | sonnet | - | - | - | mostly sound, 12 wording fixes, merged v735 |
+| 2026-12-18 | Lint pass pm.agile, stuck, outside, portfolio, lead | sonnet | 29 | 7 min | 173k | 189 to 136 findings (rest false positives), review running |
+| 2026-12-18 | Review speak.voice bank | sonnet | 44 | 14 min | 233k | about 12 disguised lesson questions replaced, b25 gap to tap, merged v736 |
+| 2026-12-18 | Lint pass eng.machining, switchgear, lines, moulding | sonnet | 40 | 13 min | 191k | 261 to 122 findings (rest false positives), review running |
+| 2026-12-18 | Review lint pass Projects | sonnet | 20 | 7 min | 132k | 1 partly-true distractor and 1 stem fixed, merged v736 |
