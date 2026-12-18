@@ -670,3 +670,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-18 | Review film round step 1 | sonnet | 24 | 5 min | 148k | approve, 1 fix (quality gist), merged v733 |
 | 2026-12-18 | Bank overlap pass 2 (21 suspects) | sonnet | 48 | 10 min | 242k | 10 rewritten, 11 left (different action); review running |
 | 2026-12-18 | Review bank overlap pass 2 | sonnet | - | - | - | sound, 1 distractor fix (pm.run b18), merged v734 |
+| 2026-12-18 | Balance voice topics 1-2 keys | sonnet | 32 | 7 min | 195k | 41 unique-longest keys to 0, neutral pronouns; review running |
+| 2026-12-18 | Write speak.voice bank | sonnet | 34 | 17 min | 268k | 42 items per language, review running |
+| 2026-12-18 | Review voice topics 1-2 balance | sonnet | - | - | - | mostly sound, 12 wording fixes, merged v735 |
