@@ -127,13 +127,13 @@ export default {
       options: [
         'Ontwikkelaars halen dagelijks de trunk in hun eigen branch, maar hun eigen werk gaat pas na weken naar de trunk',
         'Een build van de trunk duurt zes minuten en draait de unit- en integratietests',
-        'Functies worden pas samengevoegd nadat de testers ze op de feature branch hebben goedgekeurd',
+        'Functies wachten op hun branch op de goedkeuring van de testers voordat ze worden samengevoegd',
         'Bij een samenvoeging starten de tests, en een rode trunk wordt binnen het uur hersteld of teruggedraaid',
         'Een week code freeze voor een release stopt het samenvoegen in de trunk',
       ],
       answers: [
         'Ontwikkelaars halen dagelijks de trunk in hun eigen branch, maar hun eigen werk gaat pas na weken naar de trunk',
-        'Functies worden pas samengevoegd nadat de testers ze op de feature branch hebben goedgekeurd',
+        'Functies wachten op hun branch op de goedkeuring van de testers voordat ze worden samengevoegd',
         'Een week code freeze voor een release stopt het samenvoegen in de trunk',
       ],
       why: 'Continuous integration is een gewoonte, geen tool: werk gaat minstens dagelijks de trunk in en wordt bij elke samenvoeging getest. De trunk in je eigen branch halen is nog geen integreren van je eigen werk. Functies die op een branch op goedkeuring wachten en een code freeze betekenen ook dat er laat wordt geïntegreerd. Een snelle trunk-build en snel herstel van een rode trunk zijn hoe de gewoonte eruitziet.',

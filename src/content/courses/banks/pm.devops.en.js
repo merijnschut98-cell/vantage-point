@@ -127,13 +127,13 @@ export default {
       options: [
         'Developers pull the trunk into their own branch daily, but their own work takes weeks to reach the trunk',
         'A build of the trunk takes six minutes and runs the unit and integration tests',
-        'Features are merged after the testers have signed them off on the feature branch',
+        'Features wait on their branch for the testers’ sign-off before they are merged',
         'A merge starts the tests, and a red trunk is repaired or reverted within the hour',
         'A week of code freeze before a release stops merging into the trunk',
       ],
       answers: [
         'Developers pull the trunk into their own branch daily, but their own work takes weeks to reach the trunk',
-        'Features are merged after the testers have signed them off on the feature branch',
+        'Features wait on their branch for the testers’ sign-off before they are merged',
         'A week of code freeze before a release stops merging into the trunk',
       ],
       why: 'Continuous integration is a habit, not a tool: work is merged into the trunk at least daily and tested on every merge. Pulling the trunk into your own branch is not integrating your own work. Features that wait for sign-off on a branch and a code freeze also mean the work is integrated late. A fast trunk build and quick repair of a red trunk are what the habit looks like.',
