@@ -30,7 +30,7 @@ export default {
       source: { lesson: 'pm.agile.whyagile', quote: 'Elke iteratie levert een klein stuk dat echt werkt.' },
       kind: 'all',
       q: 'Een IT-afdeling beschrijft hoe ze zes softwareprojecten voor een fabriek aanpakt. Welke daarvan werken op een agile manier? Vink alle juiste aan.',
-      options: ['Om de twee weken krijgen de planners een werkende versie van het roosterscherm, en hun reacties bepalen wat er daarna gebouwd wordt', 'Scope en ontwerp voor het hele jaar liggen vooraf vast; gebruikers zien het scherm voor het eerst in december', 'Het team werkt in rondes van twee weken, maar gebruikers zien het resultaat pas na de laatste ronde', 'Een nachtoperator probeert in week twee een ruwe versie op lijn 3 uit; in week drie wordt de indeling van het scherm aangepast', 'Het team laat zijn werk maar twee keer per jaar zien, zodat er weinig tijd gaat zitten in reacties', 'Een ronde eindigt met een klein stuk dat werkt, ook al moet er nog veel komen'],
+      options: ['Om de twee weken krijgen de planners een werkende versie van het roosterscherm, en hun reacties bepalen wat er daarna gebouwd wordt', 'Scope en ontwerp voor het hele jaar liggen vooraf vast; gebruikers zien het scherm voor het eerst in december', 'Het team werkt in rondes van twee weken, maar gebruikers zien het resultaat pas na de laatste ronde', 'Een nachtoperator probeert in week twee een ruwe versie op lijn 3 uit; in week drie wordt de indeling van het scherm aangepast', 'Het team laat zijn werk twee keer per jaar zien, zodat er weinig tijd gaat zitten in reacties', 'Een ronde eindigt met een klein stuk dat werkt, ook al moet er nog veel komen'],
       answers: ['Om de twee weken krijgen de planners een werkende versie van het roosterscherm, en hun reacties bepalen wat er daarna gebouwd wordt', 'Een nachtoperator probeert in week twee een ruwe versie op lijn 3 uit; in week drie wordt de indeling van het scherm aangepast', 'Een ronde eindigt met een klein stuk dat werkt, ook al moet er nog veel komen'],
       why: 'Agile betekent korte rondes waarin gebruikers reageren op iets dat werkt, en een plan dat meebeweegt met wat het team leert. Een vaste scope tot een oplevering in december, rondes zonder contact met gebruikers en twee keer per jaar iets laten zien laten de feedbacklus lang of weg: dat is de waterval in een ander jasje.',
     },
@@ -207,7 +207,7 @@ export default {
       q: 'Het e-commerceteam van een retailer zegt: “wij doen Scrum”. Welke van deze praktijken ziet de les als een Scrum-probleem? Vink alle juiste aan.',
       options: ['Sprints van zes weken', 'Het team schrijft zijn backlog-items als user stories', 'De retrospective vervalt als de sprint druk was', 'Het team schat in story points en houdt een burndown chart bij', 'De Scrum Master deelt de tickets uit aan de Developers', 'De Product Owner laat keuzes goedkeuren door de directeur'],
       answers: ['Sprints van zes weken', 'De retrospective vervalt als de sprint druk was', 'De Scrum Master deelt de tickets uit aan de Developers', 'De Product Owner laat keuzes goedkeuren door de directeur'],
-      why: 'Een sprint duurt hooguit een maand, een team zonder retrospective is een ScrumBut, de Scrum Master is geen baas die taken uitdeelt, en een Product Owner die elke keuze voorlegt aan de directeur is een proxy. User stories, story points en burndown charts staan niet in de Guide, maar zijn ook geen probleem.',
+      why: 'Een sprint duurt hooguit een maand, een team zonder retrospective is een ScrumBut, de Scrum Master is geen baas die taken uitdeelt, en een Product Owner die keuzes door de directeur laat goedkeuren is een proxy. User stories, story points en burndown charts staan niet in de Guide, maar zijn ook geen probleem.',
     },
     {
       id: 'b20',
@@ -240,7 +240,7 @@ export default {
       q: 'De story luidt: “Als onderhoudsplanner wil ik reserveonderdelen zoeken, zodat ik het juiste onderdeel vind voordat de machine open gaat.” Welke van deze zijn toetsbare acceptatiecriteria? Vink alle juiste aan.',
       options: ['Een zoekopdracht op onderdeelnummer toont het resultaat binnen 2 seconden', 'Het zoeken voelt snel', 'Onderdelen met voorraad nul staan rood', 'Het scherm ziet er modern uit', 'Het zoeken werkt goed voor iedereen', 'Drie letters van een omschrijving typen toont de onderdelen die ze bevatten'],
       answers: ['Een zoekopdracht op onderdeelnummer toont het resultaat binnen 2 seconden', 'Onderdelen met voorraad nul staan rood', 'Drie letters van een omschrijving typen toont de onderdelen die ze bevatten'],
-      why: 'Een criterium is toetsbaar als iedereen het met ja of nee kan nagaan: binnen 2 seconden, rood bij voorraad nul, alle onderdelen die drie letters bevatten. “Voelt snel”, “modern uiterlijk” en “werkt goed voor iedereen” zijn niet te controleren, dus de discussie begint pas bij de oplevering.',
+      why: 'Een criterium is toetsbaar als iedereen het met ja of nee kan nagaan: binnen 2 seconden, rood bij voorraad nul, de onderdelen die drie letters bevatten. “Voelt snel”, “modern uiterlijk” en “werkt goed voor iedereen” zijn niet te controleren, dus de discussie begint pas bij de oplevering.',
     },
     {
       id: 'b23',
@@ -272,7 +272,7 @@ export default {
       options: ['Meerdere meetsoorten voor één product vastleggen, de volgende sprint zichtbaar voor de leidinggevende', 'Het tabletscherm met de volledige set meetvelden bouwen, nog niet gekoppeld aan iets', 'Eén meetsoort, de dikte, voor één product op één tablet vastleggen, zichtbaar voor de leidinggevende', 'De database ontwerpen voor het complete aanbod aan meetsoorten en producten'],
       answer: 'Eén meetsoort, de dikte, voor één product op één tablet vastleggen, zichtbaar voor de leidinggevende',
       close: 'Meerdere meetsoorten voor één product vastleggen, de volgende sprint zichtbaar voor de leidinggevende',
-      why: 'Een goed plakje is verticaal: het gaat door alle lagen voor één stap, regel of product, zodat de gebruiker na één sprint iets heeft dat werkt. Alle meetsoorten voor één product vastleggen is ook verticaal, maar groter. Een scherm dat nergens aan gekoppeld is, of een databaseontwerp, zijn horizontale lagen die de inspecteur nog niets opleveren.',
+      why: 'Een goed plakje is verticaal: het gaat door alle lagen voor één stap, regel of product, zodat de gebruiker na één sprint iets heeft dat werkt. Meerdere meetsoorten voor één product vastleggen is ook verticaal, maar groter. Een scherm dat nergens aan gekoppeld is, of een databaseontwerp, zijn horizontale lagen die de inspecteur nog niets opleveren.',
     },
     {
       id: 'b26',
@@ -356,9 +356,9 @@ export default {
       source: { lesson: 'pm.agile.wip', quote: 'Een gangbare start is ongeveer het aantal mensen in de stap, of iets minder, en dan bijstellen.' },
       kind: 'best',
       q: 'Een IT-team van 4 mensen heeft 14 items onderhanden en geen limiet. Ze willen met WIP-limieten beginnen. Wat is de beste manier om te starten?',
-      options: ['Per persoon een eigen limiet van drie items geven', 'Eén limiet van ongeveer 8 voor het hele systeem instellen en nog geen limiet per kolom', 'Per stap een limiet instellen van ongeveer het aantal mensen erin of iets minder, afspreken wat je doet als hij vol zit, en later bijstellen', 'De limiet op 14 zetten, zodat niets geblokkeerd raakt, en hem later aanscherpen'],
+      options: ['Per persoon een eigen limiet van drie items geven', 'Eén limiet van ongeveer 8 voor het hele systeem instellen en nog geen limiet per kolom, zodat het team eerst ziet waar het werk zich ophoopt', 'Per stap een limiet instellen van ongeveer het aantal mensen erin of iets minder, afspreken wat je doet als hij vol zit, en later bijstellen', 'De limiet op 14 zetten, zodat niets geblokkeerd raakt, en hem later aanscherpen'],
       answer: 'Per stap een limiet instellen van ongeveer het aantal mensen erin of iets minder, afspreken wat je doet als hij vol zit, en later bijstellen',
-      close: 'Eén limiet van ongeveer 8 voor het hele systeem instellen en nog geen limiet per kolom',
+      close: 'Eén limiet van ongeveer 8 voor het hele systeem instellen en nog geen limiet per kolom, zodat het team eerst ziet waar het werk zich ophoopt',
       why: 'Een gangbare start is ongeveer het aantal mensen in de stap, of iets minder, met een afspraak wat je doet als de kolom vol zit, en dan bijstellen. Eén limiet voor het hele systeem is ook een manier om te beginnen, maar 8 is nog ruim voor 4 mensen. Limieten per persoon missen het punt en een limiet op het huidige aantal verandert niets.',
     },
     {

@@ -169,7 +169,7 @@ export default {
         'Een vaste prijs voor een eerste fase van 10 dagen, daarna nacalculatie met een maximum dat je baseert op wat je vond',
         'Een vaste prijs voor de volle 55 dagen van de bovengrens, zodat de klant een zekere rekening heeft en jij het onbekende draagt',
         'Een vaste prijs voor 20 dagen, waarbij jij de uitloop zelf draagt als de schatting te laag blijkt',
-        'Een dagtarief zonder plafond, zodat de dagen die je werkt zeker betaald worden'
+        'Een dagtarief zonder plafond, zodat de dagen die je werkt betaald worden'
       ],
       answer: 'Een vaste prijs voor een eerste fase van 10 dagen, daarna nacalculatie met een maximum dat je baseert op wat je vond',
       close: 'Een vaste prijs voor de volle 55 dagen van de bovengrens, zodat de klant een zekere rekening heeft en jij het onbekende draagt',
@@ -708,13 +708,13 @@ export default {
       q: 'Je jaaromzet is €210.000. Je grootste klant betaalt €84.000 en je tweede €60.000. Welke conclusie is de beste?',
       options: [
         'Het is prima: het gebruikelijke waarschuwingsniveau is de helft van je omzet, en met 40% zit je daar ruim onder en hoef je niets te doen',
-        'De norm is twee klanten samen boven de helft van je omzet, en hier doen ze dat, met 69%, dus je moet meteen bijsturen',
+        'De norm is dat twee klanten samen boven de helft van je omzet uitkomen, en hier doen ze dat, met 69%, dus je moet meteen bijsturen',
         'Het is een juridisch probleem: boven 25% behandelt de Belastingdienst je als werknemer',
         'Bij 40% zit je boven de vuistregel van een derde, dus begin het terug te brengen, want het maakt nee zeggen moeilijker'
       ],
       answer: 'Bij 40% zit je boven de vuistregel van een derde, dus begin het terug te brengen, want het maakt nee zeggen moeilijker',
       close: 'Het is prima: het gebruikelijke waarschuwingsniveau is de helft van je omzet, en met 40% zit je daar ruim onder en hoef je niets te doen',
-      why: '€84.000 is 40% van €210.000. De gangbare vuistregel zegt dat één klant boven ongeveer een derde een risico is, en zeker boven de helft, omdat verlies hard aankomt en nee zeggen tegen die klant moeilijk wordt, wat je onafhankelijkheid kost. Het is een vuistregel, geen wet, en schijnzelfstandigheid hangt af van hoe je werkt, niet van een percentage.'
+      why: '€84.000 is 40% van €210.000. De gangbare vuistregel zegt dat één klant boven ongeveer een derde een risico is, en zeker boven de helft, omdat verlies hard aankomt en nee zeggen tegen die klant moeilijk wordt, wat je onafhankelijkheid kost. De vuistregel kijkt naar je grootste klant, niet naar twee klanten samen. De vuistregel kijkt naar je grootste klant, niet naar twee klanten samen. Het is een vuistregel, geen wet, en schijnzelfstandigheid hangt af van hoe je werkt, niet van een percentage.'
     },
     {
       id: 'b41',

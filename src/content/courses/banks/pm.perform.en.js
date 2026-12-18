@@ -735,7 +735,7 @@ export default {
       q: 'A plant’s plan for new quote requests is at least 100 a month. Actual: January 112, February 108, March 99, April 96. Which statement is true through April?',
       options: [
         'The year is behind: March and April are red, and the latest months show where it is really heading',
-        'The year is on track, because the two green months and the two red months cancel out',
+        'The year is level with the plan, 400 requests against 400, because the two green months and the two red months cancel out',
         'The year is ahead of plan: 415 requests against 400, even though the last two months are red',
         'The year is red as soon as the latest month is red, whatever the months before looked like',
       ],

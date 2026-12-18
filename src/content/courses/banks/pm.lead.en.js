@@ -48,7 +48,7 @@ export default {
       level: 2,
       source: { lesson: 'pm.lead.persuade', quote: 'The line between persuasion and manipulation: is it true, and would they still agree if they knew what you were doing?' },
       q: 'Two of the four lines trialled the new handover checklist; the other two have done nothing yet. There is no limit on the number of trial lines and no deadline. Which sentence is still honest persuasion?',
-      options: ['“Whoever commits today gets one of the last trial slots; after that it is over.”', '“The rest already use it, yours is the one line still behind.”', '“Management expects everyone to take part, so you will soon stand alone with your objection.”', '“Lines 1 and 3 have used it for two weeks; here are their before and after figures.”'],
+      options: ['“Whoever commits today gets one of the last trial slots; after that it is over.”', '“The other three lines already use it, yours is still behind.”', '“Management expects everyone to take part, so you will soon stand alone with your objection.”', '“Lines 1 and 3 have used it for two weeks; here are their before and after figures.”'],
       answer: '“Lines 1 and 3 have used it for two weeks; here are their before and after figures.”',
       why: 'Only the first sentence is true, and the other person would still agree if he knew what you were doing. The second invents evidence, the third a scarcity that is not there and the fourth hides behind a decision that has not been taken.',
     },

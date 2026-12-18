@@ -30,7 +30,7 @@ export default {
       source: { lesson: 'pm.agile.whyagile', quote: 'Each iteration delivers a small piece that really works.' },
       kind: 'all',
       q: 'An IT department describes how it runs six software projects for a plant. Which of them work in an agile way? Select all that apply.',
-      options: ['At two-week intervals the planners get a working version of the schedule screen, and their reactions decide what is built next', 'Scope and design for the whole year are fixed first; users see the screen for the first time in December', 'The team works in rounds of two weeks, but users see the result just after the last round', 'A night-shift operator tries a rough version on line 3 in week two; the layout is changed in week three', 'The team shows its work twice a year, so that little time goes into reactions', 'A round ends with a small piece that works, even though much still has to come'],
+      options: ['At two-week intervals the planners get a working version of the schedule screen, and their reactions decide what is built next', 'Scope and design for the whole year are fixed first; users see the screen for the first time in December', 'The team works in rounds of two weeks, but users do not see the result until the last round is over', 'A night-shift operator tries a rough version on line 3 in week two; the layout is changed in week three', 'The team shows its work twice a year, so that little time goes into reactions', 'A round ends with a small piece that works, even though much still has to come'],
       answers: ['At two-week intervals the planners get a working version of the schedule screen, and their reactions decide what is built next', 'A night-shift operator tries a rough version on line 3 in week two; the layout is changed in week three', 'A round ends with a small piece that works, even though much still has to come'],
       why: 'Agile means short rounds in which users react to something that works, and the plan changes with what the team learns. A fixed scope up to a December delivery, rounds without user contact and showing work twice a year all leave the feedback loop long or missing: that is the waterfall in another outfit.',
     },
@@ -207,7 +207,7 @@ export default {
       q: 'The e-commerce team of a retailer says: “we do Scrum”. Which of these practices does the lesson recognise as a Scrum problem? Select all that apply.',
       options: ['Sprints of six weeks', 'The team writes its backlog items as user stories', 'The retrospective is skipped when the sprint was busy', 'The team estimates in story points and keeps a burndown chart', 'The Scrum Master assigns the tickets to the Developers', 'The Product Owner has choices approved by the director'],
       answers: ['Sprints of six weeks', 'The retrospective is skipped when the sprint was busy', 'The Scrum Master assigns the tickets to the Developers', 'The Product Owner has choices approved by the director'],
-      why: 'A sprint is at most one month, a team without a retrospective is a ScrumBut, the Scrum Master is not the boss who hands out tasks, and a Product Owner who checks every choice with the director is a proxy. User stories, story points and burndown charts are not in the Guide, but they are not a problem either.',
+      why: 'A sprint is at most one month, a team without a retrospective is a ScrumBut, the Scrum Master is not the boss who hands out tasks, and a Product Owner who has choices approved by the director is a proxy. User stories, story points and burndown charts are not in the Guide, but they are not a problem either.',
     },
     {
       id: 'b20',
@@ -240,7 +240,7 @@ export default {
       q: 'The story reads: “As a maintenance planner I want to search spare parts, so that I find the right part before the machine is opened.” Which of these are testable acceptance criteria? Select all that apply.',
       options: ['A search on a part number shows the result in under 2 seconds', 'The search feels fast', 'Parts with zero stock are shown in red', 'The screen has a modern look', 'The search works well for everyone', 'Typing three letters of a description lists the parts that contain them'],
       answers: ['A search on a part number shows the result in under 2 seconds', 'Parts with zero stock are shown in red', 'Typing three letters of a description lists the parts that contain them'],
-      why: 'A criterion is testable when anyone can check it with a yes or a no: under 2 seconds, red at zero stock, all parts that contain three letters. “Feels fast”, “modern look” and “works well for everyone” cannot be checked, so the argument only starts at delivery.',
+      why: 'A criterion is testable when anyone can check it with a yes or a no: under 2 seconds, red at zero stock, the parts that contain three letters. “Feels fast”, “modern look” and “works well for everyone” cannot be checked, so the argument only starts at delivery.',
     },
     {
       id: 'b23',
@@ -272,7 +272,7 @@ export default {
       options: ['Record several measurement types for one product, visible to the supervisor next sprint', 'Build the tablet screen with the full set of measurement fields, not yet connected to anything', 'Record one measurement type, the thickness, for one product on one tablet, visible to the supervisor', 'Design the database for the complete range of measurement types and products'],
       answer: 'Record one measurement type, the thickness, for one product on one tablet, visible to the supervisor',
       close: 'Record several measurement types for one product, visible to the supervisor next sprint',
-      why: 'A good slice is vertical: it goes through all layers for one step, rule or product, so the user gets something that works after one sprint. Recording all measurement types for one product is also vertical, but it is bigger. A screen that is connected to nothing, or a database design, are horizontal layers that give the inspector nothing yet.',
+      why: 'A good slice is vertical: it goes through all layers for one step, rule or product, so the user gets something that works after one sprint. Recording several measurement types for one product is also vertical, but it is bigger. A screen that is connected to nothing, or a database design, are horizontal layers that give the inspector nothing yet.',
     },
     {
       id: 'b26',
@@ -356,9 +356,9 @@ export default {
       source: { lesson: 'pm.agile.wip', quote: 'A common start is about the number of people in the step, or slightly fewer, and then adjust.' },
       kind: 'best',
       q: 'An IT team of 4 people has 14 items in progress and no limit. They want to start with WIP limits. What is the best way to start?',
-      options: ['Give a personal limit of three items per person', 'Set one limit of about 8 for the whole system and no limit per column yet', 'Set a limit per step at about the number of people in it or slightly fewer, agree what to do when it is full, and adjust later', 'Set the limit at 14, so nothing is blocked, and tighten it later'],
+      options: ['Give a personal limit of three items per person', 'Set one limit of about 8 for the whole system and no limit per column yet, so that the team first sees where the work piles up', 'Set a limit per step at about the number of people in it or slightly fewer, agree what to do when it is full, and adjust later', 'Set the limit at 14, so nothing is blocked, and tighten it later'],
       answer: 'Set a limit per step at about the number of people in it or slightly fewer, agree what to do when it is full, and adjust later',
-      close: 'Set one limit of about 8 for the whole system and no limit per column yet',
+      close: 'Set one limit of about 8 for the whole system and no limit per column yet, so that the team first sees where the work piles up',
       why: 'A common start is about the number of people in the step, or slightly fewer, with an agreement on what to do when the column is full, and then you adjust. One limit for the whole system is also a way to start, but 8 is still loose for 4 people. Limits per person miss the point, and a limit at the current number changes nothing.',
     },
     {

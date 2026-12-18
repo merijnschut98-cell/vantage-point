@@ -175,7 +175,7 @@ export default {
         'A fixed price for a first phase of 10 days, then time and materials with a not-to-exceed amount set from what you found',
         'A fixed price for the full 55 days of the upper estimate, so that the client has a certain bill and you carry the unknown',
         'A fixed price for 20 days, with any overrun absorbed by you if the estimate proves too low',
-        'A day rate without a ceiling, so that the days you work are certain to be paid'
+        'A day rate without a ceiling, so that the days you work get paid'
       ],
       answer: 'A fixed price for a first phase of 10 days, then time and materials with a not-to-exceed amount set from what you found',
       close: 'A fixed price for the full 55 days of the upper estimate, so that the client has a certain bill and you carry the unknown',
@@ -661,14 +661,14 @@ export default {
       kind: 'all',
       q: 'You want to write an article about a project at a regional bus operator, the only one in its province with an electric depot. Which details in your draft would still make the client recognisable, even with its name left out? Select all that apply.',
       options: [
-        'That it is the one operator in its province with an electric depot',
+        'That it is the sole operator in its province with an electric depot',
         'That late departures fell by about a third in five months',
         'The name of the town where the depot stands',
         'That the main cause was the way break rosters were built',
         'The exact fleet size, 143 buses, and the date the depot opened'
       ],
       answers: [
-        'That it is the one operator in its province with an electric depot',
+        'That it is the sole operator in its province with an electric depot',
         'The name of the town where the depot stands',
         'The exact fleet size, 143 buses, and the date the depot opened'
       ],
@@ -717,13 +717,13 @@ export default {
       q: 'Your yearly revenue is €210,000. Your biggest client pays €84,000 and your second €60,000. Which conclusion is best?',
       options: [
         'It is fine: the usual warning level is half of your revenue, and at 40% you are comfortably below that level of concern',
-        'The threshold is two clients together passing half of your revenue, and here they do, at 69%, so you must cut back at once',
+        'The threshold is that two clients together pass half of your revenue, and here they do, at 69%, so you must cut back at once',
         'It is a legal problem: above 25% the tax authority treats you as an employee',
         'At 40% you are above the one-third rule of thumb, so start bringing it down, because it makes saying no harder'
       ],
       answer: 'At 40% you are above the one-third rule of thumb, so start bringing it down, because it makes saying no harder',
       close: 'It is fine: the usual warning level is half of your revenue, and at 40% you are comfortably below that level of concern',
-      why: '€84,000 is 40% of €210,000. The common rule of thumb says one client above about a third is a risk, and certainly above half, because losing it hurts and saying no to it gets hard, which costs independence. It is a rule of thumb, not a law, and false self-employment depends on how you work, not on a percentage.'
+      why: '€84,000 is 40% of €210,000. The common rule of thumb says one client above about a third is a risk, and certainly above half, because losing it hurts and saying no to it gets hard, which costs independence. The rule looks at your biggest client, not at two clients added together. The rule looks at your biggest client, not at two clients added together. It is a rule of thumb, not a law, and false self-employment depends on how you work, not on a percentage.'
     },
     {
       id: 'b41',

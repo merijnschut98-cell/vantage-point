@@ -735,7 +735,7 @@ export default {
       q: 'Het plan van een fabriek voor nieuwe offerteaanvragen is minimaal 100 per maand. Werkelijk: januari 112, februari 108, maart 99, april 96. Welke uitspraak klopt tot en met april?',
       options: [
         'Het jaar ligt achter: maart en april zijn rood, en de laatste maanden laten zien waar het echt heen gaat',
-        'Het jaar ligt op koers, want de twee groene en de twee rode maanden heffen elkaar op',
+        'Het jaar ligt gelijk met het plan, 400 aanvragen tegenover 400, want de twee groene en de twee rode maanden heffen elkaar op',
         'Het jaar ligt voor op het plan: 415 aanvragen tegenover 400, ook al zijn de laatste twee maanden rood',
         'Het jaar is rood zodra de laatste maand rood is, ongeacht hoe de maanden daarvoor waren',
       ],
