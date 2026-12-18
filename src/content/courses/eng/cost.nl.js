@@ -132,12 +132,12 @@ export default {
         {
           q: "Waarom kan een overheadopslag op machine-uren misleiden?",
           options: [
-            "Die verdeelt overhead naar machine-uren, niet naar de oorzaak",
+            "Die rekent overhead toe op machine-uren, niet op oorzaak",
             "Die laat de materiaalkosten buiten de kostprijs",
             "Die is voor overhead niet toegestaan in de jaarrekening",
             "Die laat producten met veel handwerk verlieslatend lijken",
           ],
-          answer: "Die verdeelt overhead naar machine-uren, niet naar de oorzaak",
+          answer: "Die rekent overhead toe op machine-uren, niet op oorzaak",
           why: "Een product met veel machine-uren veroorzaakt misschien weinig overhead, maar de sleutel belast het zwaar.",
         },
         {
@@ -338,11 +338,11 @@ export default {
           q: "Twee machines kosten evenveel in aanschaf en gaan even lang mee. Machine B is aan het eind van de levensduur naar verwachting veel meer waard dan machine A. Hoe verhouden hun afschrijvingen per jaar zich?",
           options: [
             "B schrijft per jaar meer af, want het is de waardevollere machine",
-            "B schrijft per jaar minder af, want er hoeft minder waarde afgeschreven te worden",
+            "B schrijft per jaar minder af, want de restwaarde is hoger",
             "Ze zijn gelijk, want prijs en levensduur zijn gelijk",
             "B schrijft in de eerste jaren minder af en later meer",
           ],
-          answer: "B schrijft per jaar minder af, want er hoeft minder waarde afgeschreven te worden",
+          answer: "B schrijft per jaar minder af, want de restwaarde is hoger",
           why: "Afschrijving verdeelt de aanschafprijs min de restwaarde over de levensduur, dus een hogere restwaarde laat per jaar minder af te schrijven over.",
         },
         {
@@ -557,12 +557,12 @@ export default {
         {
           q: "Een omstelpool kost volgend jaar evenveel, maar de fabriek heeft twee keer zoveel omstellingen nodig. Wat gebeurt er met het ABC-tarief per omstelling?",
           options: [
-            "Het halveert, want dezelfde pool wordt over meer omstellingen verdeeld",
+            "Het halveert, want de pool wordt over meer omstellingen gedeeld",
             "Het verdubbelt, want twee keer zoveel werk kost twee keer zoveel",
             "Het blijft gelijk, want de omstelpool zelf is niet veranderd",
             "Het stijgt een beetje, want de instellers moeten sneller werken",
           ],
-          answer: "Het halveert, want dezelfde pool wordt over meer omstellingen verdeeld",
+          answer: "Het halveert, want de pool wordt over meer omstellingen gedeeld",
           why: "Het tarief is de poolkosten per gebeurtenis van de drijver. Dezelfde pool over twee keer zoveel gebeurtenissen geeft de helft per gebeurtenis.",
         },
         {
@@ -674,7 +674,7 @@ export default {
           options: [
             "Hoe lang de leverancier dit onderdeel al maakt",
             "Welk deel van de onderdeelprijs staal is, en op welk gewicht",
-            "Of de leverancier vorig jaar winst heeft gemaakt",
+            "Of de leverancier vorig jaar winst heeft gemaakt op dit onderdeel",
             "Of andere klanten dezelfde prijs betalen",
           ],
           answer: "Welk deel van de onderdeelprijs staal is, en op welk gewicht",
@@ -789,9 +789,9 @@ export default {
             "Het kost dezelfde 34 minuten, want de curve vlakt af",
             "Het daalt met dezelfde 6 minuten, naar 28 minuten",
             "Het daalt tot 85% van de tijd van stuk 100, want de curve begint opnieuw",
-            "Het daalt tot 85% van de tijd van stuk 200, want het is weer een verdubbeling",
+            "Het daalt tot 85% van stuk 200, want het is weer een verdubbeling",
           ],
-          answer: "Het daalt tot 85% van de tijd van stuk 200, want het is weer een verdubbeling",
+          answer: "Het daalt tot 85% van stuk 200, want het is weer een verdubbeling",
           why: "Stuk 400 is nog een verdubbeling na stuk 200, dus het percentage wordt opnieuw op de tijd van stuk 200 toegepast, en de daling is in minuten kleiner dan eerst.",
         },
         {
@@ -1014,10 +1014,10 @@ export default {
           options: [
             "Het stijgt, want een hogere prijs betekent hogere vaste kosten",
             "Het blijft gelijk, want de vaste kosten zijn niet veranderd",
-            "Het daalt, want er zijn minder stuks nodig om dezelfde vaste kosten te dekken",
+            "Het daalt, want minder stuks dekken dezelfde vaste kosten",
             "Het daalt, want ook de variabele kosten per stuk dalen",
           ],
-          answer: "Het daalt, want er zijn minder stuks nodig om dezelfde vaste kosten te dekken",
+          answer: "Het daalt, want minder stuks dekken dezelfde vaste kosten",
           why: "Een hogere prijs geeft elk stuk een grotere dekkingsbijdrage, dus er zijn minder stuks nodig om dezelfde vaste kosten te dekken.",
         },
         {
@@ -1259,12 +1259,12 @@ export default {
         {
           q: "Een bedrijf blijft een onderdeel zelf maken, ook al is kopen iets goedkoper. Welke reden is strategisch gezien goed?",
           options: [
-            "Het onderdeel is kerntechnologie waarmee het bedrijf zich onderscheidt",
+            "Het onderdeel is kerntechnologie die het bedrijf onderscheidt",
             "De machinist vindt het leuk werk en vroeg om het te houden",
             "De leverancier zit in het buitenland, dus die is vast riskanter",
             "Het kostprijssysteem rekent zelf maken duurder dan kopen",
           ],
-          answer: "Het onderdeel is kerntechnologie waarmee het bedrijf zich onderscheidt",
+          answer: "Het onderdeel is kerntechnologie die het bedrijf onderscheidt",
           why: "Kernkennis en onderscheidend vermogen kunnen een klein kostenverschil ruim waard zijn.",
         },
         {
@@ -1481,12 +1481,12 @@ export default {
         {
           q: "De bottleneck zit vol met orders die goede throughput per bottleneckminuut opleveren. Een nieuwe order vraagt 4 bottleneckminuten per stuk en heeft eigen variabele kosten. Wat moet de prijsondergrens dekken?",
           options: [
-            "De variabele kosten plus de throughput die de minuten elders opleveren",
+            "Variabele kosten plus de elders gemiste throughput",
             "De variabele kosten, want de vaste kosten zijn er toch",
             "De marktprijs van het onderdeel, wat het onderdeel ook kost",
             "De integrale kostprijs plus de standaardopslag van het bedrijf",
           ],
-          answer: "De variabele kosten plus de throughput die de minuten elders opleveren",
+          answer: "Variabele kosten plus de elders gemiste throughput",
           why: "Op een volle bottleneck gaat elke minuut die deze order gebruikt af van werk dat throughput had opgeleverd, dus die gemiste throughput hoort bij de ondergrens.",
         },
         {
@@ -1918,12 +1918,12 @@ export default {
         {
           q: "Een fabriek koopt in maart materiaal voor een product dat ze in juni verkoopt. Wat gebeurt er in maart?",
           options: [
-            "Er gaat in maart geld uit, maar de kosten verschijnen pas in de P&L als het product verkocht is",
+            "Het geld gaat in maart uit, maar de kosten komen pas in de P&L bij verkoop",
             "De materiaalkosten worden in de P&L geboekt en het geld gaat in dezelfde maand uit",
             "De kosten worden in maart geboekt, en het geld gaat uit als het product verkocht is",
             "Noch de kosten noch het geld verschijnt voordat het product is geleverd",
           ],
-          answer: "Er gaat in maart geld uit, maar de kosten verschijnen pas in de P&L als het product verkocht is",
+          answer: "Het geld gaat in maart uit, maar de kosten komen pas in de P&L bij verkoop",
           why: "Materiaal betaal je bij inkoop maar boek je als kosten als het product verkocht is, dus kasgeld en P&L bewegen in verschillende maanden.",
         },
         {
@@ -2664,10 +2664,10 @@ export default {
           options: [
             "Of de case het drempelrendement van het bedrijf haalt",
             "Of de commissie de case zonder vragen mag goedkeuren",
-            "Wat er gebeurt als de case ernaast zit, en of het team te geloven is",
+            "Wat als de case ernaast zit, en of het team te geloven is",
             "Of het drempelrendement van het bedrijf volgend jaar gaat dalen",
           ],
-          answer: "Wat er gebeurt als de case ernaast zit, en of het team te geloven is",
+          answer: "Wat als de case ernaast zit, en of het team te geloven is",
           why: "De commissie vraagt drie dingen: haalt de case de drempel, wat gebeurt er als we ernaast zitten, en geloven we het team? Een slide met alleen de eerste laat de andere twee open.",
         },
       ],
@@ -2841,11 +2841,11 @@ export default {
           q: "Welke hiervan hoort bij de voorraadkosten van een stuk op voorraad?",
           options: [
             "De inkoopprijs die aan de leverancier voor het stuk is betaald",
-            "Incourantheid, als een modelwijziging het stuk onverkoopbaar maakt",
+            "Incourantheid, als het stuk onverkoopbaar wordt",
             "De lonen van de operators die het stuk maken",
             "De winstmarge op de verkoop van het stuk",
           ],
-          answer: "Incourantheid, als een modelwijziging het stuk onverkoopbaar maakt",
+          answer: "Incourantheid, als het stuk onverkoopbaar wordt",
           why: "Voorraadkosten zijn wat het aanhouden van het stuk per jaar kost: vastgezet geld, ruimte, handling, schade en incourantheid. Inkoopprijs, lonen en marge zijn geen kosten van aanhouden.",
         },
         {
@@ -2944,11 +2944,11 @@ export default {
           q: "Een pareto van uitval in stuks laat goedkope bouten bovenaan zien. Wat kan een pareto van dezelfde uitval in euro’s laten zien?",
           options: [
             "Dezelfde rangorde, want euro’s en stuks komen overeen",
-            "Een heel andere top: enkele dure onderdelen kunnen het zwaarst wegen",
+            "Een andere top: enkele dure onderdelen kunnen zwaarder wegen",
             "Niets nieuws, want een pareto werkt op aantallen",
             "Dat de bouten het zwaarst wegen, omdat ze het vaakst uitvallen",
           ],
-          answer: "Een heel andere top: enkele dure onderdelen kunnen het zwaarst wegen",
+          answer: "Een andere top: enkele dure onderdelen kunnen zwaarder wegen",
           why: "Euro’s wegen elk stuk naar wat het kost, dus enkele dure onderdelen kunnen boven veel goedkope uitkomen.",
         },
       ],
@@ -3128,10 +3128,10 @@ export default {
           options: [
             "De integrale kostprijs van het stuk, inclusief vaste kosten",
             "Niets meer, want de bottleneck heeft capaciteit over",
-            "De throughput van het stuk dat anders gemaakt had kunnen worden",
+            "De throughput van het stuk dat anders gemaakt kon worden",
             "Het loon van de operators, want dat wordt opnieuw betaald",
           ],
-          answer: "De throughput van het stuk dat anders gemaakt had kunnen worden",
+          answer: "De throughput van het stuk dat anders gemaakt kon worden",
           why: "De bottleneck bepaalt de output, dus elke minuut aan een afgekeurd stuk is een minuut niet voor een goed stuk. Die gemiste throughput komt bovenop de variabele kosten.",
         },
       ],
@@ -3284,12 +3284,12 @@ export default {
         {
           q: "De vaste productieoverhead is €1,5 miljoen per jaar bij een normaal volume van 50.000 stuks. Dit jaar maakt de fabriek 4.000 stuks meer dan ze verkoopt. Wat gebeurt er bij integrale kostprijsberekening met de winst van dit jaar?",
           options: [
-            "Die stijgt, omdat een deel van de overhead van dit jaar in de extra voorraad wordt geparkeerd",
+            "Die stijgt, omdat een deel van de overhead in de extra voorraad wordt geparkeerd",
             "Die daalt, omdat de extra voorraad meer opslag en handling vraagt",
             "Die blijft gelijk, omdat de vaste overhead gelijk is wat er ook wordt geproduceerd",
             "Die daalt, omdat de extra stuks aan het jaareinde worden afgeboekt",
           ],
-          answer: "Die stijgt, omdat een deel van de overhead van dit jaar in de extra voorraad wordt geparkeerd",
+          answer: "Die stijgt, omdat een deel van de overhead in de extra voorraad wordt geparkeerd",
           why: "Elk stuk draagt zo’n €30 overhead mee in de voorraad, dus de 4.000 extra stuks parkeren zo’n €120.000 overhead van dit jaar op de balans. De winst ziet er beter uit, terwijl het kasgeld slechter wordt.",
         },
         {

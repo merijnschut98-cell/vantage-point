@@ -10,11 +10,11 @@ export default {
           q: "A shaft is drawn as Ø20 ±0.05 mm: a diameter of 20 mm, allowed to be 0.05 mm bigger or smaller. It measures 20.06 mm. What is it?",
           options: [
             "Good: it’s just 0.06 off nominal",
-            "Out of spec: scrap, rework or ask for a deviation",
+            "Out of spec: scrap or ask for a deviation",
             "Good, because the total tolerance is 0.1 mm",
             "Good, as long as the next part is in",
           ],
-          answer: "Out of spec: scrap, rework or ask for a deviation",
+          answer: "Out of spec: scrap or ask for a deviation",
           why: "The upper limit is 20.05. Anything above it is nonconforming, however small the miss.",
         },
       ],
@@ -144,9 +144,9 @@ export default {
             "The drawing software does not allow such limits",
             "Customers do not look at tolerances on drawings",
             "The quality of the part does not change",
-            "Tighter dimensions need more machining, time and measuring",
+            "Tighter sizes cost more machining and measuring",
           ],
-          answer: "Tighter dimensions need more machining, time and measuring",
+          answer: "Tighter sizes cost more machining and measuring",
           why: "Tolerance should follow function; every extra decimal costs money.",
         },
         {
@@ -356,11 +356,11 @@ export default {
           q: "At the yearly calibration a bore gauge turns out to read 0.008 mm wrong. What does ISO 9001 then require, besides adjusting it?",
           options: [
             "A new sticker with the next calibration date is enough",
-            "Checking whether parts approved earlier can still be trusted",
+            "Checking if parts approved earlier are still good",
             "Writing the gauge off and buying a new one",
             "Nothing, since calibration is optional in ISO 9001",
           ],
-          answer: "Checking whether parts approved earlier can still be trusted",
+          answer: "Checking if parts approved earlier are still good",
           why: "Clause 7.1.5.2 asks you to judge whether earlier measurement results are still valid, and to act on those parts if needed.",
         },
         {
@@ -581,10 +581,10 @@ export default {
           options: [
             "Ø0.1, because the bonus does not apply here",
             "Ø0.2, because the bonus is half the hole difference",
-            "Ø0.3, because the bonus is the difference from the MMC size",
+            "Ø0.3, because the bonus is the gap to the MMC size",
             "Ø0.4, because the bonus comes on top of the hole size",
           ],
-          answer: "Ø0.3, because the bonus is the difference from the MMC size",
+          answer: "Ø0.3, because the bonus is the gap to the MMC size",
           why: "MMC is the smallest hole, 12.0 mm. The hole is 0.2 mm larger, so 0.2 mm of bonus on top of 0.1: Ø0.3.",
         },
         {
@@ -601,12 +601,12 @@ export default {
         {
           q: "A hole of Ø8.0 to 8.2 mm has position Ø0.2 at MMC. It measures 8.05 mm with a position deviation of Ø0.22. What is the verdict?",
           options: [
-            "Good: the bonus of 0.05 gives Ø0.25, and 0.22 fits inside it",
-            "Reject: 0.22 is more than 0.2",
+            "Good: with a 0.05 bonus, Ø0.25 is allowed",
+            "Reject: 0.22 is more than the drawn 0.2",
             "Reject: the hole is larger than the smallest hole",
             "Good: a position tolerance applies above Ø0.5",
           ],
-          answer: "Good: the bonus of 0.05 gives Ø0.25, and 0.22 fits inside it",
+          answer: "Good: with a 0.05 bonus, Ø0.25 is allowed",
           why: "MMC is 8.0 mm, the hole measures 8.05, so 0.05 bonus: allowed Ø0.25. The measured 0.22 falls inside.",
         },
       ],
@@ -783,11 +783,11 @@ export default {
           q: "A designer chooses worst case for a stack-up with many parts. What is the result for the tolerances of the single parts?",
           options: [
             "They may be wider, since worst case is statistically favourable",
-            "They become tight and expensive per part, because a rare situation is covered",
+            "They become tight and expensive to cover a rare case",
             "They do not change, since the method looks at the closing dimension",
             "They lapse, since the closing dimension is inspected separately",
           ],
-          answer: "They become tight and expensive per part, because a rare situation is covered",
+          answer: "They become tight and expensive to cover a rare case",
           why: "Worst case adds all tolerances, so with many parts each part has to be tight. That covers a chance that is almost zero for centred processes.",
         },
         {
@@ -1025,10 +1025,10 @@ export default {
           options: [
             "Small temperature swings over the day",
             "Normal play in the spindle bearings",
-            "A new coil from another steel supplier that gives a jump",
+            "A new coil from another steel supplier",
             "The usual difference between parts in one batch",
           ],
-          answer: "A new coil from another steel supplier that gives a jump",
+          answer: "A new coil from another steel supplier",
           why: "It is a concrete, identifiable event that shifts the process.",
         },
         {
@@ -1246,12 +1246,12 @@ export default {
         {
           q: "A supplier reports a Cpk of 1.6 but a Ppk of 1.0. What does that point to?",
           options: [
-            "The mean sits off the nominal size",
-            "The process wanders over time, between hours and days",
+            "The mean sits off the nominal size on the drawing",
+            "The process wanders over hours and days",
             "The tolerance is drawn too tight",
             "Cp must then be low as well",
           ],
-          answer: "The process wanders over time, between hours and days",
+          answer: "The process wanders over hours and days",
           why: "Cpk uses the short-term spread, Ppk the total. If Ppk is far lower, the extra spread comes from drift over time.",
         },
         {
@@ -1322,7 +1322,7 @@ export default {
         {
           q: "A supplier shows a Cpk of 1.40 from 25 parts, measured in one morning. How strong is that evidence that the process meets the 1.33 requirement?",
           options: [
-            "Strong: 1.40 is above the 1.33 requirement",
+            "Strong: 1.40 is clearly above the 1.33 requirement",
             "Weak: the margin of error with 25 parts is large",
             "Strong, because the 25 parts were in spec",
             "That depends on the supplier of the parts",
@@ -1421,10 +1421,10 @@ export default {
           options: [
             "Whether the gauge is good enough for the tolerance",
             "How the process runs over weeks, with the shifts",
-            "What the machine itself can do, with as few changes as possible",
+            "What the machine itself can do with few changes",
             "How well the operator is trained for the machine",
           ],
-          answer: "What the machine itself can do, with as few changes as possible",
+          answer: "What the machine itself can do with few changes",
           why: "A machine study keeps everything except the machine constant and gives the Cmk.",
         },
         {
@@ -1464,7 +1464,7 @@ export default {
           q: "The machine study and the process study both give a low result for the same machine. Where do you look for the cause?",
           options: [
             "In the machine or the fixture itself",
-            "In changing shifts and batches",
+            "In changing shifts and batches over the weeks",
             "In the lease of the machine",
             "In the training of the operator",
           ],
@@ -1475,11 +1475,11 @@ export default {
           q: "A supplier proves a new press is capable with a machine study: a Cmk of 1.9 from 50 consecutive parts. What does that evidence not show yet?",
           options: [
             "What the press itself can do when conditions stay the same",
-            "How the process behaves over weeks, with shifts, lots and tool changes",
+            "How the process behaves over weeks, with shifts and lots",
             "How close the mean sits to the nearest spec limit",
             "How many standard deviations fit between mean and limit",
           ],
-          answer: "How the process behaves over weeks, with shifts, lots and tool changes",
+          answer: "How the process behaves over weeks, with shifts and lots",
           why: "A machine study keeps conditions constant on purpose, so it shows the machine at its best. What changes between shifts, lots and tool changes only shows in a process study over days or weeks.",
         },
       ],
@@ -1633,10 +1633,10 @@ export default {
           options: [
             "The number of steps into which the process is divided",
             "The number of defects the process makes per million parts",
-            "The number of standard deviations between the mean and the nearest spec limit",
+            "The number of standard deviations to the nearest spec limit",
             "The number of readings used to determine the standard deviation",
           ],
-          answer: "The number of standard deviations between the mean and the nearest spec limit",
+          answer: "The number of standard deviations to the nearest spec limit",
           why: "The sigma level counts how many standard deviations fit between the mean and the nearest limit.",
         },
         {
@@ -1644,10 +1644,10 @@ export default {
           options: [
             "DPMO shows which machine makes the defects",
             "DPMO counts the defects the customer sees",
-            "DPMO divides the defects by the number of employees",
-            "Defects are counted per opportunity, so the products can be compared more fairly",
+            "DPMO divides the defects by the number of employees on the line",
+            "Defects are counted per opportunity, so they compare fairly",
           ],
-          answer: "Defects are counted per opportunity, so the products can be compared more fairly",
+          answer: "Defects are counted per opportunity, so they compare fairly",
           why: "Counting per opportunity makes unequal products comparable. It says nothing about who or what causes the defects.",
         },
         {
@@ -1665,11 +1665,11 @@ export default {
           q: "A trainer says the 1.5σ shift is a law of nature. What is the best thing to say against that?",
           options: [
             "It is right, since Motorola measured it in the factories’ processes",
-            "It is an empirical figure: stable processes drift less, uncontrolled ones more",
+            "It is an empirical figure: stable processes drift less",
             "It is right for a process with many steps, but not with few steps",
             "The number is too small, it should be 3σ",
           ],
-          answer: "It is an empirical figure: stable processes drift less, uncontrolled ones more",
+          answer: "It is an empirical figure: stable processes drift less",
           why: "The number is an assumption from experience. How well a process is controlled decides how much it drifts.",
         },
         {
@@ -1695,10 +1695,10 @@ export default {
           options: [
             "How often the final inspection is done per day",
             "Whether the customer accepts 98% good",
-            "What the first pass yield per step is, including the repair",
-            "How many inspectors work at the final inspection",
+            "What the first pass yield per step is, with repair",
+            "How many inspectors work at the final inspection station",
           ],
-          answer: "What the first pass yield per step is, including the repair",
+          answer: "What the first pass yield per step is, with repair",
           close: "Whether the customer accepts 98% good",
           why: "The repair is in no final figure. Looking per step shows where products drop out.",
         },
@@ -1868,12 +1868,12 @@ export default {
         {
           q: "What does a histogram show that an average does not?",
           options: [
-            "The order of the readings in time",
-            "The shape of the spread, such as two humps",
+            "The order in which the readings were taken",
+            "The shape of the spread, like humps",
             "Which operator made the part",
             "The cause of the rejects",
           ],
-          answer: "The shape of the spread, such as two humps",
+          answer: "The shape of the spread, like humps",
           why: "A histogram shows the distribution. You do not see the order in time: for that you need a run chart.",
         },
         {
@@ -2148,12 +2148,12 @@ export default {
         {
           q: "Seven averages rise in a row, all inside the control limits and far inside spec. What is a good reaction?",
           options: [
-            "Wait until a point falls outside the control limit",
+            "Wait until a point falls outside the control limit, then act",
             "Widen the control limits",
-            "Look for the cause of the trend, such as wear, before there is scrap",
+            "Look for the cause of the trend before there is scrap",
             "Make the subgroup smaller",
           ],
-          answer: "Look for the cause of the trend, such as wear, before there is scrap",
+          answer: "Look for the cause of the trend before there is scrap",
           why: "A trend points to a cause that continues, such as wear. Stepping in before there is scrap is the point of the chart.",
         },
         {
@@ -2375,11 +2375,11 @@ export default {
           q: "On one day only 100 panels are inspected instead of the usual 400. What happens to the limits of the p chart?",
           options: [
             "They stay the same, since the average is the same",
-            "They lie further apart, because a smaller sample fluctuates more",
+            "They lie further apart, due to the smaller sample",
             "They lie closer together, because there are fewer defects",
             "The chart may not be filled in that day",
           ],
-          answer: "They lie further apart, because a smaller sample fluctuates more",
+          answer: "They lie further apart, due to the smaller sample",
           why: "The limits move with the number of pieces: with fewer pieces the percentage fluctuates more, so they lie further apart.",
         },
       ],
@@ -2546,12 +2546,12 @@ export default {
         {
           q: "A plant switches on all rules for every chart instead of only the 3σ rule. Why do false alarms then appear more often?",
           options: [
-            "Each rule has its own chance of a false alarm, and those add up",
+            "Each rule adds its own chance of a false alarm",
             "The rules re-measure the spread of the process",
             "The limits become narrower because of the extra rules",
             "Operators pay better attention because of the rules",
           ],
-          answer: "Each rule has its own chance of a false alarm, and those add up",
+          answer: "Each rule adds its own chance of a false alarm",
           why: "Each extra rule adds its own chance of a false alarm, so the total rises.",
         },
         {
@@ -2887,12 +2887,12 @@ export default {
         {
           q: "In a risk analysis each failure gets three scores from 1 to 10. Failure mode 1 scores Severity 10 (how bad the effect is), Occurrence 4 (how likely the cause is), Detection 3 (a high score means it easily slips through); multiplied, its RPN (risk priority number) is 120. Failure mode 2 scores 4, 6, 6: RPN 144. Which do you work on first?",
           options: [
-            "Failure mode 1, because severity 10 comes first",
+            "Failure mode 1: severity 10 comes first",
             "Failure mode 2, because its RPN is higher",
             "Both equally",
             "Neither, both are below 200",
           ],
-          answer: "Failure mode 1, because severity 10 comes first",
+          answer: "Failure mode 1: severity 10 comes first",
           why: "A severity of 9 or 10 means a safety or legal risk; it gets action whatever the RPN.",
         },
       ],
@@ -3247,12 +3247,12 @@ export default {
         {
           q: "A supplier submits a PPAP with drawing, FMEA, control plan and capability studies. What must that package mainly show?",
           options: [
-            "That the supplier has an ISO certificate",
+            "That the supplier has a valid ISO certificate",
             "That the drawing is right",
-            "That the process can make good parts at the requested rate",
+            "That the process can make good parts at rate",
             "That the price of the package has been agreed",
           ],
-          answer: "That the process can make good parts at the requested rate",
+          answer: "That the process can make good parts at rate",
           why: "All the parts together show capability, control and measuring before series delivery.",
         },
         {
@@ -3277,7 +3277,7 @@ export default {
             "Choose a finer gauge, since the resolution is too coarse",
             "Repeat the readings and average them",
             "Widen the tolerance",
-            "Accept the gauge, since it reads fine enough",
+            "Accept the gauge, since it reads fine enough for this part",
           ],
           answer: "Choose a finer gauge, since the resolution is too coarse",
           close: "Repeat the readings and average them",
@@ -3477,9 +3477,9 @@ export default {
             "When everyone in the team agrees",
             "When the supplier of the tap admits the cause",
             "When 5 whys end at the operator",
-            "When you can switch the defect on and off with the tap",
+            "When the tap switches the defect on and off",
           ],
-          answer: "When you can switch the defect on and off with the tap",
+          answer: "When the tap switches the defect on and off",
           why: "Cause back, defect back; cause gone, defect gone. Without that test it is a hunch.",
         },
         {

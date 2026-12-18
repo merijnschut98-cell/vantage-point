@@ -132,23 +132,23 @@ export default {
         {
           q: "Why can an overhead surcharge on machine hours mislead?",
           options: [
-            "It loads overhead by machine hours, not by what causes it",
+            "It loads overhead by machine hours, not by cause",
             "It leaves material costs out of the cost price",
             "It is not allowed for overhead in the annual accounts",
             "It makes products with much handwork look loss-making",
           ],
-          answer: "It loads overhead by machine hours, not by what causes it",
+          answer: "It loads overhead by machine hours, not by cause",
           why: "A product with many machine hours may cause little overhead, but the key loads it heavily.",
         },
         {
           q: "A changeover gets much shorter thanks to a smarter clamping system. The batch size stays the same. What happens to the setup cost per part?",
           options: [
             "They fall once the batch size grows as well",
-            "They fall along with the changeover time, as rate and batch size stay the same",
+            "They fall with the changeover, as the batch stays the same",
             "They stay the same per part, as the machine stands still anyway",
             "They rise, as a faster changeover invites more setups",
           ],
-          answer: "They fall along with the changeover time, as rate and batch size stay the same",
+          answer: "They fall with the changeover, as the batch stays the same",
           why: "A shorter changeover means less changeover time at the same rate, shared over the same batch, so less cost per part.",
         },
         {
@@ -350,10 +350,10 @@ export default {
           options: [
             "Banks finance about half of the price of a machine",
             "Half of the purchase price counts as residual value",
-            "The tied-up capital shrinks, so on average half is tied up",
+            "Capital shrinks, so on average half is tied up",
             "The tax authority allows interest on half of the price",
           ],
-          answer: "The tied-up capital shrinks, so on average half is tied up",
+          answer: "Capital shrinks, so on average half is tied up",
           why: "With straight-line depreciation the capital tied up falls from the full price to nothing, so the average over the life is about half.",
         },
         {
@@ -557,12 +557,12 @@ export default {
         {
           q: "A setup pool costs the same next year, but the plant needs twice as many setups. What happens to the ABC rate per setup?",
           options: [
-            "It halves, as the same pool is shared over twice the setups",
+            "It halves, as the pool is shared over more setups",
             "It doubles, as twice the work costs twice as much",
             "It stays the same, as the pool itself did not change",
             "It rises a little, as the setters have to work faster",
           ],
-          answer: "It halves, as the same pool is shared over twice the setups",
+          answer: "It halves, as the pool is shared over more setups",
           why: "The rate is the pool cost per driver event. The same pool over twice the events gives half the rate per event.",
         },
         {
@@ -777,10 +777,10 @@ export default {
           options: [
             "That 85% of the units come out without defects",
             "That the time per unit falls by 85% in the first year",
-            "That each doubling of volume cuts the time per unit to 85%",
+            "That each doubling cuts the time per unit to 85%",
             "That the price falls to 85% when the volume doubles",
           ],
-          answer: "That each doubling of volume cuts the time per unit to 85%",
+          answer: "That each doubling cuts the time per unit to 85%",
           why: "The percentage is applied to the time per unit at each doubling of the total volume made so far.",
         },
         {
@@ -789,9 +789,9 @@ export default {
             "It takes the same 34 minutes, as the curve levels off",
             "It falls by the same 6 minutes, to 28 minutes",
             "It falls to 85% of the time of unit 100, as the curve restarts",
-            "It falls to 85% of the time of unit 200, as it is another doubling",
+            "It falls to 85% of unit 200, as it is another doubling",
           ],
-          answer: "It falls to 85% of the time of unit 200, as it is another doubling",
+          answer: "It falls to 85% of unit 200, as it is another doubling",
           why: "Unit 400 is one more doubling after unit 200, so the percentage is applied again to the time of unit 200, and the fall is smaller in minutes than before.",
         },
         {
@@ -1014,10 +1014,10 @@ export default {
           options: [
             "It rises, as a higher price means higher fixed costs",
             "It stays the same, as the fixed costs have not changed",
-            "It falls, as fewer units are needed to cover the same fixed costs",
+            "It falls, as fewer units cover the same fixed costs",
             "It falls, as the variable cost per unit drops too",
           ],
-          answer: "It falls, as fewer units are needed to cover the same fixed costs",
+          answer: "It falls, as fewer units cover the same fixed costs",
           why: "A higher price gives each unit a bigger contribution, so fewer units are needed to cover the same fixed costs.",
         },
         {
@@ -1130,10 +1130,10 @@ export default {
           options: [
             "The full own cost price, as that shows what the part costs",
             "The material cost of the part, as the rest is paid anyway",
-            "The own cost price without the allocated overhead that stays anyway",
+            "The own cost price minus the overhead that stays anyway",
             "The price the part is sold at to the customer, minus the margin",
           ],
-          answer: "The own cost price without the allocated overhead that stays anyway",
+          answer: "The own cost price minus the overhead that stays anyway",
           why: "Only the costs that disappear if you buy are relevant: the own cost price without the overhead that stays, against the supplier’s price.",
         },
       ],
@@ -1481,12 +1481,12 @@ export default {
         {
           q: "The bottleneck is full with orders that earn good throughput per bottleneck minute. A new order needs 4 bottleneck minutes per part and has its own variable cost. What does its price floor have to cover?",
           options: [
-            "Its variable cost plus the throughput those minutes earn elsewhere",
+            "Variable cost plus the throughput lost elsewhere",
             "Its variable cost, as the fixed costs are there anyway",
             "The market price of the part, whatever the part costs",
             "The full cost price plus the standard mark-up of the company",
           ],
-          answer: "Its variable cost plus the throughput those minutes earn elsewhere",
+          answer: "Variable cost plus the throughput lost elsewhere",
           why: "On a full bottleneck every minute used by this order is taken from work that would have earned throughput, so that lost throughput is part of the floor.",
         },
         {
@@ -1685,9 +1685,9 @@ export default {
             "Against nothing: cost-to-serve is allocated overhead and stays anyway",
             "Against the revenue: then the customer seems to earn almost nothing",
             "On top of the contribution: extra work for a customer is extra income",
-            "Against the contribution: profit is left, so serving the customer still pays",
+            "Against the contribution: profit is left, so it still pays",
           ],
-          answer: "Against the contribution: profit is left, so serving the customer still pays",
+          answer: "Against the contribution: profit is left, so it still pays",
           why: "Cost-to-serve comes off the contribution. The contribution is larger here, so the customer still earns and serving pays.",
         },
         {
@@ -2155,10 +2155,10 @@ export default {
           options: [
             "More than €10,000, as it grows 10% a year while you wait",
             "About 80% of the amount, as 10% a year is simply taken off twice",
-            "About 83% of the amount, as it is divided by 1.10 for each year of waiting",
+            "About 83% of the amount, divided by 1.10 per year of waiting",
             "The full amount, as you know it will arrive",
           ],
-          answer: "About 83% of the amount, as it is divided by 1.10 for each year of waiting",
+          answer: "About 83% of the amount, divided by 1.10 per year of waiting",
           why: "Discounting divides by 1.10 for each year of waiting: two years out is about 83% of the amount today. The rate shrinks money received later; it does not grow it.",
         },
         {
@@ -2664,10 +2664,10 @@ export default {
           options: [
             "Whether the case clears the company’s hurdle rate",
             "Whether the board may approve the case without questions",
-            "What happens if the case is wrong, and whether the team is credible",
+            "What if the case is wrong, and whether the team is credible",
             "Whether the company’s hurdle rate will fall next year",
           ],
-          answer: "What happens if the case is wrong, and whether the team is credible",
+          answer: "What if the case is wrong, and whether the team is credible",
           why: "The board asks three things: does the case clear the hurdle, what happens if we are wrong, and do we believe the team? A slide with only the first leaves the other two open.",
         },
       ],
@@ -2829,23 +2829,23 @@ export default {
         {
           q: "Cost of goods sold doubles to €14.6 million a year, while stock stays at €1.0 million. What happens to the days of inventory?",
           options: [
-            "They halve, as the same stock is used up twice as fast",
+            "They halve, as the stock is used up twice as fast",
             "They double, as sales grow along with the stock",
-            "They stay the same, as the stock has not changed",
+            "They stay the same, as the stock itself has not changed",
             "They fall to zero, since everything is sold",
           ],
-          answer: "They halve, as the same stock is used up twice as fast",
+          answer: "They halve, as the stock is used up twice as fast",
           why: "Days of inventory = stock divided by cost of goods sold per day. Twice the daily cost of sales on the same stock halves the days, from about 50 to about 25.",
         },
         {
           q: "Which of these is part of the holding cost of a part in stock?",
           options: [
             "The purchase price paid to the supplier for the part",
-            "Obsolescence, when a model change makes the part unsellable",
+            "Obsolescence, when the part becomes unsellable",
             "The wages of the operators who make the part",
             "The profit margin on selling the part",
           ],
-          answer: "Obsolescence, when a model change makes the part unsellable",
+          answer: "Obsolescence, when the part becomes unsellable",
           why: "Holding cost is what keeping the part costs per year: tied-up money, space, handling, damage and obsolescence. The purchase price, wages and margin are not costs of keeping it.",
         },
         {
@@ -3067,12 +3067,12 @@ export default {
         {
           q: "Which of these is an external failure cost?",
           options: [
-            "A warranty claim from a customer for leaking pumps",
+            "A customer’s warranty claim for leaking pumps",
             "Sorting a suspect batch before shipment",
             "Rework on welds that failed the in-house test",
             "Training operators to spot a defect earlier",
           ],
-          answer: "A warranty claim from a customer for leaking pumps",
+          answer: "A customer’s warranty claim for leaking pumps",
           why: "External failure is found after delivery: claims, returns, warranty. Sorting and rework are internal failure; training is prevention.",
         },
         {
@@ -3128,10 +3128,10 @@ export default {
           options: [
             "The full cost price of the part, fixed costs included",
             "Nothing more, since the bottleneck has spare capacity",
-            "The throughput of the part that could have been made instead",
+            "Throughput of the part that could be made instead",
             "The wage of the operators, as it is paid again",
           ],
-          answer: "The throughput of the part that could have been made instead",
+          answer: "Throughput of the part that could be made instead",
           why: "The bottleneck sets the output, so each minute spent on a scrapped part is a minute not used for a good one. That lost throughput comes on top of the variable cost.",
         },
       ],
@@ -3507,12 +3507,12 @@ export default {
         {
           q: "Project A claims €40,000 a year, including €15,000 of Saturday overtime that stopped. Project B claims €25,000, including the same €15,000. How do you handle the claims when you add them up?",
           options: [
-            "Count the shared €15,000 once, so the total is below the claims added up",
+            "Count the shared €15,000 once, so the total stays lower",
             "Add both claims in full, as the projects did their own work",
             "Drop project B, as project A claimed the overtime first",
             "Average the two claims, as nobody can tell which project saved it",
           ],
-          answer: "Count the shared €15,000 once, so the total is below the claims added up",
+          answer: "Count the shared €15,000 once, so the total stays lower",
           why: "A euro of overtime can only be saved once. The shared €15,000 counts once, so claims of €40,000 and €25,000 give €50,000 combined.",
         },
         {
