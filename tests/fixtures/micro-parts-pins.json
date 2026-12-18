@@ -4989,6 +4989,118 @@
       "valid",
       "reps",
       "toy"
+    ],
+    "eng.cyber.cia": [
+      "triad",
+      "priority",
+      "words",
+      "expected",
+      "plan"
+    ],
+    "eng.cyber.phishing": [
+      "signs",
+      "spear",
+      "ceo",
+      "report",
+      "test"
+    ],
+    "eng.cyber.mfa": [
+      "stuffing",
+      "length",
+      "mfa",
+      "strong",
+      "plant"
+    ],
+    "eng.cyber.leastpriv": [
+      "principle",
+      "roles",
+      "creep",
+      "admin",
+      "ot"
+    ],
+    "eng.cyber.iec62443": [
+      "differs",
+      "standard",
+      "roles",
+      "depth",
+      "purchase"
+    ],
+    "eng.cyber.zones": [
+      "method",
+      "zone",
+      "conduit",
+      "layout",
+      "finer"
+    ],
+    "eng.cyber.seclevels": [
+      "levels",
+      "kinds",
+      "vector",
+      "choose",
+      "marketing"
+    ],
+    "eng.cyber.otpatch": [
+      "remote",
+      "cvss",
+      "process",
+      "compensate",
+      "balance"
+    ],
+    "eng.cyber.nis2": [
+      "directive",
+      "dutch",
+      "four",
+      "reach",
+      "board"
+    ],
+    "eng.cyber.scope": [
+      "tests",
+      "manuf",
+      "size",
+      "entity",
+      "supply"
+    ],
+    "eng.cyber.dutyofcare": [
+      "appropriate",
+      "ten",
+      "board",
+      "supervision",
+      "practice"
+    ],
+    "eng.cyber.reporting": [
+      "significant",
+      "three",
+      "progress",
+      "others",
+      "prepare"
+    ],
+    "eng.cyber.ircycle": [
+      "cycle",
+      "detect",
+      "contain",
+      "learn",
+      "floor"
+    ],
+    "eng.cyber.prepare": [
+      "hydro",
+      "plan",
+      "playbook",
+      "fallback",
+      "tabletop"
+    ],
+    "eng.cyber.contain": [
+      "notpetya",
+      "tools",
+      "contain",
+      "eradicate",
+      "floor"
+    ],
+    "eng.cyber.recover": [
+      "order",
+      "clean",
+      "review",
+      "cost",
+      "ransom"
     ]
   }
 }
