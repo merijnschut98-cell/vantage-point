@@ -74,8 +74,6 @@
     "pm.run:bank:b33",
     "pm.close:bank:b10",
     "pm.close:bank:b20",
-    "pm.close:bank:b35",
-    "pm.close:bank:b40",
     "pm.perform:bank:b7",
     "pm.agile:bank:b17",
     "pm.agile:bank:b37",
