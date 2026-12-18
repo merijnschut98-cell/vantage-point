@@ -669,3 +669,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-18 | Review voice topics 3 and 4 | opus | 51 | 11 min | 254k | 8 fixes (hoarseness, dB(A), measure claims), merged v733 |
 | 2026-12-18 | Review film round step 1 | sonnet | 24 | 5 min | 148k | approve, 1 fix (quality gist), merged v733 |
 | 2026-12-18 | Bank overlap pass 2 (21 suspects) | sonnet | 48 | 10 min | 242k | 10 rewritten, 11 left (different action); review running |
+| 2026-12-18 | Review bank overlap pass 2 | sonnet | - | - | - | sound, 1 distractor fix (pm.run b18), merged v734 |
