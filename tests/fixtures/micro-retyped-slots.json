@@ -102,6 +102,7 @@
     "eng.cost.contribution#r1": "240,000 / 8 = 30,000 break-even volume sum, now: what a higher price does to the break-even volume (each unit contributes more, so fewer units are needed to cover the same fixed costs)",
     "eng.cost.capex#r1": "10,000 / 1.10 squared = 8,264 discounting sum, now: what money received in two years is worth today at 10% (divide by 1.10 for each year of waiting, about 8,300)",
     "eng.lines.robots#r0": "(7 + 5) / 0.8 = 15 kg two-step sum (part plus gripper on the flange, then the 80% margin), now: which rating fits a 7 kg part with a 5 kg gripper (clearly above the 12 kg on the flange, so margin remains)",
-    "eng.lines.mixed#r0": "0.7 x 48 + 0.3 x 75 = 56.1 s weighted-average sum, now: where the weighted average work content lies for a mix that is mostly the light model (between the two, closer to the larger share)"
+    "eng.lines.mixed#r0": "0.7 x 48 + 0.3 x 75 = 56.1 s weighted-average sum, now: where the weighted average work content lies for a mix that is mostly the light model (between the two, closer to the larger share)",
+    "eng.industry40.mes#r0": "79.4% performance sum (10,000 packs in 7 hours at an ideal 2.0 s), now: what the performance rate compares (real output against the output the ideal cycle time allows)"
   }
 }

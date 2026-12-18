@@ -4781,6 +4781,34 @@
       "numbers",
       "fail",
       "sens"
+    ],
+    "eng.industry40.dimensions": [
+      "fit",
+      "complete",
+      "timely",
+      "accuracy",
+      "measure"
+    ],
+    "eng.industry40.machinedata": [
+      "auto",
+      "signal",
+      "retrofit",
+      "sampling",
+      "clean"
+    ],
+    "eng.industry40.mes": [
+      "job",
+      "master",
+      "oee",
+      "reason",
+      "trace"
+    ],
+    "eng.industry40.dqrules": [
+      "rules",
+      "source",
+      "iso",
+      "multiply",
+      "owner"
     ]
   }
 }
