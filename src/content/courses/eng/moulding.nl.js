@@ -923,7 +923,7 @@ export default {
         },
         {
           q: 'Het water komt veel warmer uit de matrijs dan het erin ging. Waar wijst dat op?',
-          options: ['Te weinig doorstroming, door kalk of een knik', 'De matrijstemperatuur staat te laag ingesteld', 'De koeltijd staat te kort ingesteld', 'De sluitkracht staat te hoog ingesteld'],
+          options: ['Te weinig doorstroming, door kalk of een knik', 'De matrijstemperatuur staat te laag ingesteld', 'De nadruktijd staat te kort ingesteld', 'De sluitkracht staat te hoog ingesteld'],
           answer: 'Te weinig doorstroming, door kalk of een knik',
           why: 'Bij genoeg doorstroming warmt het water maar een paar graden op; een grote stijging betekent dat het te langzaam stroomt om de warmte mee te nemen.',
         },
@@ -2563,7 +2563,7 @@ export default {
       recall: [
         {
           q: 'Waarom geeft een DOE meer inzicht dan één instelling tegelijk veranderen?',
-          options: ['Je ziet of instellingen elkaars effect veranderen', 'Je hebt minder runs nodig dan met één instelling', 'Je hoeft de instelling niet apart te veranderen', 'Je hebt geen statistiek meer nodig om het resultaat te lezen'],
+          options: ['Je ziet of instellingen elkaars effect veranderen', 'Je hebt minder runs nodig dan met één instelling', 'Je hoeft de instelling niet apart te veranderen', 'Je hoeft de instellingen per run niet meer vast te leggen'],
           answer: 'Je ziet of instellingen elkaars effect veranderen',
           why: 'Veranderen volgens een plan vergelijkt alle combinaties. Een interactie zie je alleen als je instellingen samen verandert.',
         },

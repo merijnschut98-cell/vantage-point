@@ -3105,7 +3105,7 @@ export default {
       recall: [
         {
           q: 'Which range describes the performance levels of ISO 13849-1?',
-          options: ['PL 1 to PL 5, with 1 the highest', 'Class A to class C', 'SIL 1 to SIL 4, with 4 the highest', 'PL a to PL e, with e the highest'],
+          options: ['PL 1 to PL 5, with 1 the highest', 'Class A to class C', 'Level 0 to level 10, with 10 the highest', 'PL a to PL e, with e the highest'],
           answer: 'PL a to PL e, with e the highest',
           why: 'PL a asks the least of a safety function, PL e the most.',
         },
@@ -3945,7 +3945,7 @@ export default {
         },
         {
           q: 'Why do new automated cells usually not deliver their full savings in the first months?',
-          options: ['Robots have to be run in slowly by law', 'Ramp-up takes months and operators are still needed', 'The supplier charges extra for service in the first year', 'The payback is calculated with the wrong formula'],
+          options: ['Robots have to be run in slowly by law', 'Ramp-up takes months and operators are still needed', 'The robots use so much extra power in the first months that the saving disappears', 'The payback is calculated with the wrong formula'],
           answer: 'Ramp-up takes months and operators are still needed',
           why: 'A new cell often needs a few months to reach its target output.',
         },

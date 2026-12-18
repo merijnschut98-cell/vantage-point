@@ -923,7 +923,7 @@ export default {
         },
         {
           q: 'Water leaves the mould much warmer than it went in. What does that suggest?',
-          options: ['Too little flow, through scale or a kink', 'The mould temperature is set too low', 'The cooling time is set too short', 'The clamp force is set too high'],
+          options: ['Too little flow, through scale or a kink', 'The mould temperature is set too low', 'The holding time is set too short', 'The clamp force is set too high'],
           answer: 'Too little flow, through scale or a kink',
           why: 'With enough flow the water warms only a few degrees; a big rise means it moves too slowly to carry the heat away.',
         },
@@ -2563,7 +2563,7 @@ export default {
       recall: [
         {
           q: 'Why does a DOE give more insight than changing one setting at a time?',
-          options: ['You see whether settings change each other’s effect', 'You need fewer runs than with one setting', 'You do not have to measure the results separately', 'You no longer need statistics to read the result'],
+          options: ['You see whether settings change each other’s effect', 'You need fewer runs than with one setting', 'You do not have to measure the results separately', 'You no longer have to record the settings of each run'],
           answer: 'You see whether settings change each other’s effect',
           why: 'Changing to a plan compares all combinations. You only see an interaction if you change settings together.',
         },

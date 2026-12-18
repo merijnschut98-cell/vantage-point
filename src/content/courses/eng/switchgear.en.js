@@ -176,7 +176,7 @@ export default {
       pre: [
         {
           q: 'A grid operator runs its MV network at 10 kV. Which rated voltage do you usually find on the nameplate of its switchgear?',
-          options: ['10 kV, equal to the network voltage', '17.5 kV, two standard steps up', '24 kV, a rated voltage with a wide margin', '12 kV, one standard step up'],
+          options: ['10 kV, equal to the network voltage', '8 kV, below the network voltage to spare the equipment', '20 kV, double the network voltage', '12 kV, one standard step up'],
           answer: '12 kV, one standard step up',
           why: 'Equipment is rated for the highest voltage the network may reach. For 10 kV networks that is the standard value 12 kV; for 20 kV networks, 24 kV.',
         },
@@ -917,7 +917,7 @@ export default {
         },
         {
           q: 'Why do operators not automate every secondary substation?',
-          options: ['Most secondary substations have no room for a remote-controlled switch', 'Remote control works best in stations far from the substation', 'More remote-controlled switches make the ring slower to switch', 'It costs too much; key stations in the right places already give most of the benefit'],
+          options: ['The law bans remote control of switches in secondary substations', 'Remote control works best in stations far from the substation', 'More remote-controlled switches make the ring slower to switch', 'It costs too much; key stations in the right places already give most of the benefit'],
           answer: 'It costs too much; key stations in the right places already give most of the benefit',
           why: 'Two or three switch points split the ring into sections that can be restored separately.',
         },
@@ -1729,7 +1729,7 @@ export default {
           why: 'The transformer limits the fault level to about its rating divided by uk. At half the uk that is roughly twice as much; a higher uk limits more, but drops more voltage.',
         },
         {
-          q: 'A designer calculates the maximum fault current for a new network. What is the maximum fault current mainly used for?',
+          q: 'A designer determines the maximum fault current for a new network. What is the maximum fault current mainly used for?',
           options: ['Checking that the relay sees a fault at the far end', 'Setting the grading margin between relays', 'Calculating the customer minutes of an outage', 'Sizing switchgear and cables'],
           answer: 'Sizing switchgear and cables',
           why: 'Equipment must survive the worst case; the minimum is for protection sensitivity.',

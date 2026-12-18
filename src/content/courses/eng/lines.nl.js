@@ -3105,7 +3105,7 @@ export default {
       recall: [
         {
           q: 'Welke reeks beschrijft de performance levels van ISO 13849-1?',
-          options: ['PL 1 tot PL 5, met 1 als hoogste', 'Klasse A tot klasse C', 'SIL 1 tot SIL 4, met 4 als hoogste', 'PL a tot PL e, met e als hoogste'],
+          options: ['PL 1 tot PL 5, met 1 als hoogste', 'Klasse A tot klasse C', 'Niveau 0 tot niveau 10, met 10 als hoogste', 'PL a tot PL e, met e als hoogste'],
           answer: 'PL a tot PL e, met e als hoogste',
           why: 'PL a vraagt het minst van een veiligheidsfunctie, PL e het meest.',
         },
@@ -3947,7 +3947,7 @@ export default {
         },
         {
           q: 'Waarom leveren nieuwe geautomatiseerde cellen in de eerste maanden meestal niet de volle besparing?',
-          options: ['Robots moeten volgens de wet langzaam worden ingereden', 'De opstartfase duurt maanden en operators zijn nog nodig', 'De leverancier rekent in het eerste jaar extra voor service', 'De terugverdientijd wordt met de verkeerde formule berekend'],
+          options: ['Robots moeten volgens de wet langzaam worden ingereden', 'De opstartfase duurt maanden en operators zijn nog nodig', 'De robots verbruiken in de eerste maanden zoveel extra stroom dat de besparing wegvalt', 'De terugverdientijd wordt met de verkeerde formule berekend'],
           answer: 'De opstartfase duurt maanden en operators zijn nog nodig',
           why: 'Een nieuwe cel heeft vaak een paar maanden nodig om zijn doeloutput te halen.',
         },

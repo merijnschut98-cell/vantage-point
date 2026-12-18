@@ -176,7 +176,7 @@ export default {
       pre: [
         {
           q: 'Een netbeheerder bedrijft zijn MS-net op 10 kV. Welke toegekende spanning staat er meestal op de typeplaat van de schakelinstallatie?',
-          options: ['10 kV, gelijk aan de netspanning', '17,5 kV, twee normstappen hoger', '24 kV, een toegekende spanning met ruime marge', '12 kV, één normstap hoger'],
+          options: ['10 kV, gelijk aan de netspanning', '8 kV, lager dan de netspanning om de installatie te sparen', '20 kV, het dubbele van de netspanning', '12 kV, één normstap hoger'],
           answer: '12 kV, één normstap hoger',
           why: 'Apparatuur krijgt een waarde voor de hoogste spanning die het net kan bereiken. Voor 10 kV-netten is dat de standaardwaarde 12 kV; voor 20 kV-netten 24 kV.',
         },
@@ -917,7 +917,7 @@ export default {
         },
         {
           q: 'Waarom automatiseren netbeheerders niet elk netstation?',
-          options: ['De meeste netstations hebben geen ruimte voor een afstandsbediende schakelaar', 'Afstandsbediening werkt het best in stations die ver van het onderstation liggen', 'Meer afstandsbediende schakelaars maken de ring trager te schakelen', 'Het kost te veel; sleutelstations op de goede plekken geven al het meeste voordeel'],
+          options: ['De wet verbiedt afstandsbediening van schakelaars in netstations', 'Afstandsbediening werkt het best in stations die ver van het onderstation liggen', 'Meer afstandsbediende schakelaars maken de ring trager te schakelen', 'Het kost te veel; sleutelstations op de goede plekken geven al het meeste voordeel'],
           answer: 'Het kost te veel; sleutelstations op de goede plekken geven al het meeste voordeel',
           why: 'Twee of drie schakelpunten verdelen de ring in stukken die je los kunt terugschakelen.',
         },
@@ -1729,7 +1729,7 @@ export default {
           why: 'De transformator beperkt het kortsluitvermogen tot ongeveer zijn vermogen gedeeld door uk. Bij de helft van de uk is dat dus ruwweg twee keer zoveel; een hogere uk beperkt meer, maar geeft meer spanningsval.',
         },
         {
-          q: 'Een ontwerper rekent de maximale foutstroom uit voor een nieuw net. Waar dient de maximale foutstroom vooral voor?',
+          q: 'Een ontwerper bepaalt de maximale foutstroom voor een nieuw net. Waar dient de maximale foutstroom vooral voor?',
           options: ['Checken dat het relais een fout aan het eind ziet', 'De tijdtrap tussen relais instellen', 'De klantminuten van een storing berekenen', 'Installaties en kabels kiezen'],
           answer: 'Installaties en kabels kiezen',
           why: 'Apparatuur moet het ergste geval overleven; de minimale is voor de gevoeligheid van de beveiliging.',
