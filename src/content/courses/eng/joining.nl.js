@@ -2681,7 +2681,7 @@ export default {
       pre: [
         {
           q: 'Als je een bout aandraait met een momentsleutel, hoeveel van die draaikracht gaat er naar het uitrekken van de bout, dus naar klemkracht?',
-          options: ['Zo’n 90%', 'Zo’n 50%', 'Zo’n 75%', 'Zo’n 10–15%'],
+          options: ['Zo’n 85–90%', 'Zo’n 45–55%', 'Zo’n 70–80%', 'Zo’n 10–15%'],
           answer: 'Zo’n 10–15%',
           why: 'Grofweg de helft gaat verloren aan wrijving onder de kop en zo’n 40% aan wrijving in de schroefdraad.',
         },
@@ -4978,16 +4978,16 @@ export default {
           q: 'Welke uitspraken over de lascoördinator in een staalbouwbedrijf kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Hij moet de lasser met het mooiste werk zijn',
-            'Hij is verantwoordelijk voor de lasprocessen in het bedrijf',
-            'Zijn niveau is dat van een basislasser',
-            'Zijn niveau hangt af van klasse, staalsoort en plaatdikte',
+            'De lascoördinator moet de lasser met het mooiste werk zijn',
+            'De lascoördinator is verantwoordelijk voor de lasprocessen in het bedrijf',
+            'Het niveau is dat van een basislasser',
+            'Het niveau hangt af van klasse, staalsoort en plaatdikte',
           ],
           answers: [
-            'Hij is verantwoordelijk voor de lasprocessen in het bedrijf',
-            'Zijn niveau hangt af van klasse, staalsoort en plaatdikte',
+            'De lascoördinator is verantwoordelijk voor de lasprocessen in het bedrijf',
+            'Het niveau hangt af van klasse, staalsoort en plaatdikte',
           ],
-          why: 'De coördinator is verantwoordelijk voor alles wat met lassen te maken heeft, en zijn niveau volgt uit klasse, staalsoort en plaatdikte. Hij hoeft niet de beste lasser te zijn.',
+          why: 'De coördinator is verantwoordelijk voor alles wat met lassen te maken heeft, en het niveau volgt uit klasse, staalsoort en plaatdikte. De coördinator hoeft niet de beste lasser te zijn.',
         },
         {
           q: 'Een staalbouwer wil offreren voor een stadion in een hoge uitvoeringsklasse. Wat is het beste eerste voorstel?',

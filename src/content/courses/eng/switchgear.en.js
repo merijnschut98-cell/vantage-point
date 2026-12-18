@@ -748,7 +748,7 @@ export default {
         },
         {
           q: 'What does a typical ring main unit contain?',
-          options: ['A row of panels with their own circuit breaker and relay per panel, as in a primary substation', 'A transformer with a load-break switch and LV fuses, with no panels for the ring', 'Two cable panels for the ring and one transformer panel', 'A transformer panel; the ring cables are switched separately'],
+          options: ['A row of panels with a circuit breaker and relay per panel, as in a primary substation', 'A transformer with a load-break switch and LV fuses, with no panels for the ring', 'Two cable panels for the ring and one transformer panel', 'A transformer panel; the ring cables are switched separately'],
           answer: 'Two cable panels for the ring and one transformer panel',
           why: 'The RMU connects the secondary substation into the ring and feeds the transformer.',
         },
@@ -2538,7 +2538,7 @@ export default {
         },
         {
           q: 'How often does NEN 3840 ask at least for a visual check of an MV installation?',
-          options: ['After a fault has occurred', 'Once a year', 'Once in five years', 'On an extension'],
+          options: ['After a fault has occurred', 'Once a year', 'Once in five years', 'When the installation is extended'],
           answer: 'Once a year',
           why: 'At least a yearly visual check; the IV decides whether measurements such as thermography or partial discharge are needed too.',
         },

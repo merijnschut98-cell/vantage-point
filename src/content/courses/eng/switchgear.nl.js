@@ -748,7 +748,7 @@ export default {
         },
         {
           q: 'Wat zit er in een typische RMU?',
-          options: ['Een rij velden met een eigen vermogensschakelaar en relais per veld, zoals in een onderstation', 'Een transformator met een lastscheider en LS-zekeringen, zonder velden voor de ring', 'Twee kabelvelden voor de ring en één transformatorveld', 'Een transformatorveld; de ringkabels worden apart geschakeld'],
+          options: ['Een rij velden met een vermogensschakelaar en relais per veld, zoals in een onderstation', 'Een transformator met een lastscheider en LS-zekeringen, zonder velden voor de ring', 'Twee kabelvelden voor de ring en één transformatorveld', 'Een transformatorveld; de ringkabels worden apart geschakeld'],
           answer: 'Twee kabelvelden voor de ring en één transformatorveld',
           why: 'De RMU koppelt het netstation in de ring en voedt de transformator.',
         },
@@ -917,7 +917,7 @@ export default {
         },
         {
           q: 'Waarom automatiseren netbeheerders niet elk netstation?',
-          options: ['De kosten per station wegen nergens op de ring op tegen de winst', 'Afstandsbediening werkt pas in stations die ver van het onderstation liggen', 'Meer afstandsbediende schakelaars maken de ring trager te schakelen', 'Het kost te veel; sleutelstations op de goede plekken geven al het meeste voordeel'],
+          options: ['De kosten per station wegen nergens op de ring op tegen de winst', 'Afstandsbediening werkt het best in stations die ver van het onderstation liggen', 'Meer afstandsbediende schakelaars maken de ring trager te schakelen', 'Het kost te veel; sleutelstations op de goede plekken geven al het meeste voordeel'],
           answer: 'Het kost te veel; sleutelstations op de goede plekken geven al het meeste voordeel',
           why: 'Twee of drie schakelpunten verdelen de ring in stukken die je los kunt terugschakelen.',
         },
@@ -1249,7 +1249,7 @@ export default {
         },
         {
           q: 'Wat verandert er vanaf 1 januari 2035 voor het geplaatste SF6-bestand?',
-          options: ['Onderhoud moet in principe met gerecycled SF6', 'De geplaatste SF6-installaties moeten eruit', 'SF6-installaties mogen helemaal niet meer bediend worden', 'Niets; de regels zijn voor nieuwe apparatuur bedoeld'],
+          options: ['Onderhoud moet in principe met gerecycled SF6', 'De geplaatste SF6-installaties moeten eruit', 'SF6-installaties mogen niet meer bediend worden', 'Niets; de regels zijn voor nieuwe apparatuur bedoeld'],
           answer: 'Onderhoud moet in principe met gerecycled SF6',
           why: 'Geplaatste installaties mogen blijven; bijvullen en onderhoud gebeuren dan met teruggewonnen en gereinigd gas, met smalle uitzonderingen.',
         },
@@ -2526,8 +2526,8 @@ export default {
         },
         {
           q: 'Wat scheidt bij een MS-aansluiting de apparatuur van de netbeheerder van die van de klant?',
-          options: ['De hoofdzekering in de eigen LS-verdeelkast van het gebouw', 'De meter van de energieleverancier in de MS-ruimte', 'De eigendomsgrens in de aansluitovereenkomst', 'Het hek rond het fabrieksterrein'],
-          answer: 'De eigendomsgrens in de aansluitovereenkomst',
+          options: ['De hoofdzekering in de eigen LS-verdeelkast van het gebouw', 'De meter van de energieleverancier in de MS-ruimte', 'De eigendomsgrens die in het contract is vastgelegd', 'Het hek rond het fabrieksterrein'],
+          answer: 'De eigendomsgrens die in het contract is vastgelegd',
           why: 'De aansluitovereenkomst legt de grens vast; daarachter is de klant eigenaar van de installatie en ervoor verantwoordelijk.',
         },
         {

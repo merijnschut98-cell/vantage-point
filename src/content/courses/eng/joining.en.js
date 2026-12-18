@@ -2676,7 +2676,7 @@ export default {
       pre: [
         {
           q: 'When you tighten a bolt with a torque wrench, how much of the turning force ends up stretching the bolt into clamping force?',
-          options: ['About 90%', 'About 50%', 'About 75%', 'About 10–15%'],
+          options: ['About 85–90%', 'About 45–55%', 'About 70–80%', 'About 10–15%'],
           answer: 'About 10–15%',
           why: 'Roughly half is lost to friction under the head and about 40% to friction in the thread.',
         },
@@ -4973,16 +4973,16 @@ export default {
           q: 'Which statements about the welding coordinator are true? Pick all correct answers.',
           kind: 'all',
           options: [
-            'He must be the welder with the neatest work',
-            'He is responsible for everything around welding',
-            'His level is that of a basic welder',
-            'His level depends on class, steel grade and plate thickness',
+            'The coordinator must be the welder with the neatest work',
+            'The coordinator is responsible for the welding processes in the company',
+            'The level is that of a basic welder',
+            'The level depends on class, steel grade and plate thickness',
           ],
           answers: [
-            'He is responsible for everything around welding',
-            'His level depends on class, steel grade and plate thickness',
+            'The coordinator is responsible for the welding processes in the company',
+            'The level depends on class, steel grade and plate thickness',
           ],
-          why: 'The coordinator is responsible for everything to do with welding, and his level follows from class, steel grade and plate thickness. He does not have to be the best welder.',
+          why: 'The coordinator is responsible for everything to do with welding, and the level follows from class, steel grade and plate thickness. The coordinator does not have to be the best welder.',
         },
         {
           q: 'A steel fabricator wants to quote for a stadium in a high execution class. What is the best first proposal?',

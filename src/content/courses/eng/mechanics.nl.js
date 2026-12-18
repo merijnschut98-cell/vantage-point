@@ -2430,7 +2430,7 @@ export default {
         {
           q: 'Waarom begint op een trillend frame een vermoeiingsscheur bijna altijd bij een las en niet in de plaat ernaast?',
           options: [
-            'Lasmetaal is zachter dan de plaat',
+            'Lasmetaal is veel zachter dan de plaat',
             'Lassen zijn slechter geverfd en roesten',
             'De las is het dunste deel van het frame',
             'De lasteen is een kerf, met restspanning',

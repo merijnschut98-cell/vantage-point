@@ -102,7 +102,7 @@ export default {
         },
         {
           q: 'Een geharde lagerzitting moet binnen ±0,005 mm van de tekeningmaat blijven. Met welk proces werk je hem af?',
-          options: ['Boren', 'Snel, grof draaien', 'Zagen', 'Slijpen'],
+          options: ['Boren', 'Voordraaien', 'Zagen', 'Slijpen'],
           answer: 'Slijpen',
           why: 'Slijpen haalt een paar micron (duizendsten van een millimeter) en werkt op gehard staal.',
         },
@@ -330,8 +330,8 @@ export default {
       pre: [
         {
           q: 'Je draait een as na: de laatste, fijne snede. Wat bepaalt vooral hoe ruw het oppervlak wordt?',
-          options: ['De snijsnelheid', 'De voeding en de punt-ronding van de wisselplaat', 'De snedediepte', 'De kleur van de koelvloeistof'],
-          answer: 'De voeding en de punt-ronding van de wisselplaat',
+          options: ['De snijsnelheid', 'De voeding en de hoekradius van de wisselplaat', 'De snedediepte', 'De kleur van de koelvloeistof'],
+          answer: 'De voeding en de hoekradius van de wisselplaat',
           why: 'Bij nadraaien laat de punt van de wisselplaat een fijn schroefspoor achter. De afstand tussen de sporen is de voeding; de ronding van de punt bepaalt hoe diep de groefjes zijn.',
         },
       ],
