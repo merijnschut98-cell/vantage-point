@@ -700,3 +700,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-18 | Overlap leftovers (spc, flow already fixed; improve b12 replaced) and neutral pronouns in 37 en banks | sonnet | 58 | 9 min | 190k | b80c78d; nl banks left (hij mostly for things) |
 | 2026-12-18 | Review key-length pm.stuck, eng.power | sonnet | - | - | - | 37 sets; 12 fixes (parity, one partly-true option, intensifiers), 6a1c31a |
 | 2026-12-18 | Review overlap leftovers and pronouns | sonnet | 43 | 11 min | 194k | 13 agreement errors fixed, ambiguous they replaced by role nouns, 3 more eng.improve bank items replaced (b18, b19, b22), 087b473 |
+| 2026-12-18 | perf.kpis level proposal (doc) | opus | - | - | - | 4 topics x 4 levels, 4 old lessons placed, 3 open points; c722028 |
+| 2026-12-18 | Lesson key-length eng.gridplanning, eng.flow | sonnet | 15 | 4 min | 128k | 25/24% to 17/18%, 7c9e4a4 |
+| 2026-12-18 | Review key-length gridplanning, flow | sonnet | - | - | - | 8 key fixes (levelling volume restored, vague keys), 5d8d203 |
