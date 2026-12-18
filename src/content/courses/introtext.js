@@ -274,8 +274,8 @@ export default {
   },
   'speak.voice': {
     nl: ['Hoe je iets zegt bepaalt mee of mensen je volgen en geloven. Je stem kun je trainen als een instrument: in deze module neem je jezelf op, kijkt en luistert terug en probeert het opnieuw. Je opnames blijven op je telefoon.',
-      'Je begint met Tempo en de pauze: rustiger praten, pauzes op de goede plek en stilte durven laten vallen. Daarna volgen Toonhoogte en melodie en Adem, steun en warming-up. Volume, klank en articulatie komen later in deze module.'],
+      'Je begint met Tempo en de pauze: rustiger praten, pauzes op de goede plek en stilte durven laten vallen. Daarna volgen Toonhoogte en melodie, Adem, steun en warming-up, en Volume, klank en articulatie.'],
     en: ['How you say something helps decide whether people follow and believe you. You can train your voice like an instrument: in this module you record yourself, look and listen back and try again. Your recordings stay on your phone.',
-      'You begin with Pace and the pause: speaking more calmly, pausing in the right place and daring to let a silence fall. Then come Pitch and melody and Breath, support and warming up. Volume, resonance and articulation come later in this module.'],
+      'You begin with Pace and the pause: speaking more calmly, pausing in the right place and daring to let a silence fall. Then come Pitch and melody, Breath, support and warming up, and Volume, resonance and articulation.'],
   },
 };

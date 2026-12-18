@@ -2097,5 +2097,784 @@ export default {
         },
       ],
     },
+    {
+      id: 'speak.voice.volume',
+      gist: 'A voice that carries is not louder but better aimed: calm breath, a forward sound and clear consonants.',
+      title: 'Volume and projection',
+      pre: [
+        {
+          q: 'You have to reach a small hall with your voice. What helps most?',
+          options: [
+            'Shouting until the back row hears you',
+            'Aiming your voice at the back row, calmly and with clear consonants',
+            'Speaking very softly, so the hall has to listen',
+            'Speaking faster, so your consonants get lost',
+          ],
+          answer: 'Aiming your voice at the back row, calmly and with clear consonants',
+          why: 'A voice that carries comes more from clarity than from force. Shouting costs your voice a lot and often makes words less clear.',
+        },
+      ],
+      parts: [
+        {
+          id: 'loud',
+          title: 'Volume is not shouting',
+          teach: [
+            'Volume is how loud you sound. Projection is your voice reaching the listener without hurting yourself or him. With projection you aim your voice at the place where your listener sits, you breathe out calmly and evenly and you speak clearly.\n\nSo you do not need to get louder than your body finds comfortable. A voice aimed at the back row also carries without shouting.',
+          ],
+          why: [
+            'Sound gets weaker as the distance grows, and a strained voice tires you quickly. By aiming your voice and breathing on evenly, it keeps carrying without your throat doing the heavy work.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'hum',
+          title: 'Resonance: a forward hum',
+          teach: [
+            'Resonance is what gives your voice colour and carrying power. It arises in your throat, mouth and nose. Hum a soft, long “mmm” and feel where it vibrates. Look for the place where it tickles, at your lips and nose: that is what we call a forward voice.\n\nThen say “mmm-yes, good morning” with the same tickle. The app cannot measure resonance. It only counts how long the sound lasted. You judge the feeling yourself.',
+          ],
+          why: [
+            'The sound of your vocal folds is amplified in your throat, mouth and nose, the way a guitar body amplifies a string. A tickle at your lips is a useful feeling to steer by, not proof.',
+          ],
+          voice: {
+            kind: 'hold',
+            seconds: 15,
+            measure: ['phonation'],
+            check: ['frontHum', 'easyBreath'],
+            compare: 'none',
+          },
+          ask: ['r1'],
+        },
+        {
+          id: 'jaw',
+          title: 'Jaw, lips and consonants',
+          teach: [
+            'Many people speak with an almost closed mouth and a stiff jaw. That dampens your resonance and makes words unclear. Let your jaw drop loose so the vowels get room, and use your lips and tongue actively for the consonants, such as p, t, k, s and f.\n\nConsonants carry much of what the listener needs to recognise words. A loud voice with slack consonants stays unclear, a calm voice with sharp consonants is understood.',
+          ],
+          why: [
+            'Consonants carry little sound energy, so they disappear first in noise or at a distance. Yet the listener needs them to tell words apart.',
+          ],
+          ask: ['r2', 'r3', 'c0'],
+        },
+        {
+          id: 'distance',
+          title: 'The same sentence at three distances',
+          teach: [
+            'Read the text three times. First as if you are talking to someone next to you, then to someone across a table, then to someone at the far end of the hall. You do not shout. You aim your voice further away, with calm breath and clearer consonants.\n\nThe app shows the volume of each take, relative to your own recording. Those are relative numbers, because phones differ. Keep your phone in the same place each time.',
+          ],
+          why: [
+            'Your voice has to carry further when the listener sits further away, so you adjust your effort to the distance. Doing it three times teaches your body what goes with which distance.',
+          ],
+          voice: {
+            kind: 'read',
+            text: 'Good morning, welcome to the start of the day. | We start in five minutes. | Are you ready?',
+            seconds: 60,
+            measure: ['volume'],
+            check: ['carries', 'clearWords'],
+            compare: 'none',
+          },
+          ask: ['r4'],
+        },
+        {
+          id: 'listen',
+          title: 'Listen back',
+          example: {
+            kind: 'worked',
+            text: 'Emre reads the sentence at three distances and sees that the second and third takes were louder, but that his voice dropped at the end of each sentence. He listens back and hears that on the third take he shouts rather than aims. He tries again with calm breath and a jaw that is more open. Now the third take is not much louder, but clearer. He writes: “Further away means clearer, not louder.”',
+          },
+          ask: ['r5'],
+        },
+      ],
+      said: 'What speakers say: “I thought I had to be louder, but I had to be clearer.”',
+      recall: [
+        {
+          q: 'Match each term to what it means.',
+          kind: 'match',
+          pairs: [
+            ['Volume', 'How loud you sound'],
+            ['Projection', 'Getting your voice to the listener without shouting'],
+            ['Resonance', 'The colour and carrying power of your voice'],
+          ],
+          why: 'Volume is only how loud you sound. Projection and resonance are about how well your voice reaches the listener.',
+        },
+        {
+          q: 'How do you recognise a forward voice?',
+          options: [
+            'Your throat feels tight and your voice sounds hard',
+            'You hum as loudly as you can and feel it in your chest',
+            'A soft mmm tickles at your lips and nose',
+            'You no longer need any breath while speaking',
+          ],
+          answer: 'A soft mmm tickles at your lips and nose',
+          why: 'The tickle at your lips and nose is the feeling you steer by. A tight throat or a hum as loud as possible does not belong.',
+        },
+        {
+          q: 'A colleague speaks loudly but is hard to understand. What is the best tip?',
+          kind: 'best',
+          options: [
+            'Ask him to let his jaw go loose and to use his consonants',
+            'Ask him to speak even louder',
+            'Ask him to speak more softly',
+            'Ask him to pronounce the words faster',
+          ],
+          answer: 'Ask him to let his jaw go loose and to use his consonants',
+          close: 'Ask him to speak even louder',
+          why: 'Someone who speaks loudly but unclearly usually lacks a loose jaw and sharp consonants. Speaking even louder does not change that.',
+        },
+        {
+          q: 'What helps you make consonants clear? Choose all that apply.',
+          kind: 'all',
+          options: [
+            'Keeping your mouth almost closed',
+            'Letting your jaw drop loose',
+            'Using your lips and tongue actively',
+            'Speaking louder and faster',
+            'Making your p, t and k sharp',
+          ],
+          answers: [
+            'Letting your jaw drop loose',
+            'Using your lips and tongue actively',
+            'Making your p, t and k sharp',
+          ],
+          why: 'A loose jaw and active lips and tongue make the consonants sharp. An almost closed mouth or haste makes them slack.',
+        },
+        {
+          q: 'Put the steps of the distance exercise in the right order.',
+          kind: 'order',
+          items: [
+            'Read the sentence as if talking to someone next to you',
+            'Read it as if talking to someone across the table',
+            'Read it as if talking to someone at the far end of the hall',
+            'Listen back for whether the sentence sounds clearer further away',
+          ],
+          why: 'You go from near to far, so you feel what changes, and only listen back at the end.',
+        },
+        {
+          q: 'What does Emre learn from his recording?',
+          options: [
+            'Further away means speaking more clearly, not shouting louder',
+            'He has to speak more softly from now on',
+            'His phone measures the decibels wrongly',
+            'He should skip the third take from now on',
+          ],
+          answer: 'Further away means speaking more clearly, not shouting louder',
+          why: 'Emre notices that shouting does not make him clearer. Calm breath, an open jaw and sharp consonants do.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Fill in the missing word.',
+          kind: 'gap',
+          text: 'You make consonants with your lips and your ___.',
+          accept: ['tongue'],
+          choices: ['tongue', 'throat', 'nose', 'ears'],
+          why: 'Lips and tongue form the consonants. Your throat and nose give resonance, but do not make them.',
+        },
+      ],
+      situation: {
+        scene: 'A colleague from the back row tells you after your update that he sometimes had trouble understanding you.',
+        ask: 'What do you say, and what will you do next time?',
+        model: 'Thanks for telling me. Next time I will aim my voice towards the back and make my consonants clearer. If it still does not work, will you tell me straight away?',
+        rubric: [
+          'You thank them without defending yourself',
+          'You name aiming and consonants, not just louder',
+          'You invite him to correct you straight away',
+        ],
+      },
+      sayIt: 'Say in half a minute what projection is and why shouting does not help, as if you were explaining it to a colleague.',
+      terms: [
+        {
+          term: 'projection',
+          def: 'Getting your voice to the listener without shouting.',
+        },
+        {
+          term: 'resonance',
+          def: 'The colour and carrying power of your voice, formed in throat, mouth and nose.',
+        },
+        {
+          term: 'consonant',
+          def: 'A sound you make with your lips, tongue or teeth, such as p, t, k, s and f.',
+        },
+      ],
+    },
+    {
+      id: 'speak.voice.finish',
+      gist: 'Keep the end of your sentence as clear as the start: breathe on, finish the consonants and say the last word.',
+      title: 'Clear to the end',
+      pre: [
+        {
+          q: 'The last word of your sentences often fades. What is the most likely cause?',
+          options: [
+            'You speak too slowly for your sentence',
+            'Your air runs out and you stop driving it on',
+            'Your jaw is open too far',
+            'Your pitch is too high at the end',
+          ],
+          answer: 'Your air runs out and you stop driving it on',
+          why: 'During a sentence you blow air out, so towards the end there is less left. If you do nothing about it, the volume of your last words drops.',
+        },
+      ],
+      parts: [
+        {
+          id: 'fade',
+          title: 'Fading sentence endings',
+          teach: [
+            'Many speakers get softer at the sentence ending. The last word is often the most important one, and it is not understood. That happens because you lose air during the sentence and your attention is already on the next one.\n\nThe fix is small: breathe on until the last word, say that word still clearly and then hold still for a moment. A shorter sentence helps too, because then your breath is not used up.',
+          ],
+          why: [
+            'While you speak your lung volume decreases, and usually the pressure behind the outgoing air too. That is why your volume drops towards the end of a sentence by itself, unless you counter it.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'over',
+          title: 'Over-articulating as an exercise',
+          teach: [
+            'Over-articulating is an exercise: you deliberately speak too precisely, with a big jaw, active lips and a clear t and k. In your own ears it sounds exaggerated. Do it in two or three sentences and then say the same sentences normally.\n\nThe aim is not to speak like that. The aim is that your normal speech becomes sharper for it, because your muscles know again how far they can go. To a listener it usually sounds less exaggerated than to you.',
+          ],
+          why: [
+            'You hear your own voice partly through your bones, so you judge your clarity differently from the listener. A deliberately too big movement corrects your sense of what is already clear enough.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'twisters',
+          title: 'Tongue twisters',
+          teach: [
+            'Read the tongue twisters slowly, with a loose jaw and sharp consonants. First get each sentence right slowly and only go faster while the words stay clear. Do you stumble? That is part of it, just start again.\n\nThe app cannot hear whether words are clear. It only shows your pace. You listen for whether every consonant was there.',
+          ],
+          why: [
+            'A tongue twister makes your tongue and lips switch quickly between the same places. Starting slowly teaches the movements correctly, and afterwards they can go faster without smearing.',
+          ],
+          voice: {
+            kind: 'read',
+            text: 'Six singing sisters seek seven soft sails. | The cat scratches the curls off the stairs. | Little children buy colourful chewing-gum cookies.',
+            seconds: 45,
+            measure: ['pace'],
+            check: ['clearWords', 'heardBack'],
+            compare: 'none',
+          },
+          ask: ['r2'],
+        },
+        {
+          id: 'strong',
+          title: 'Reading with strong endings',
+          teach: [
+            'Read the text. Hold still for a count at each bar. Say the last word of each sentence as clearly as the first: breathe on, finish the last consonant and do not let your volume fade. Your pitch may fall, which sounds finished.\n\nThe app compares the volume of the last 0.3 seconds of each stretch with the rest of the stretch. That is an estimate of how strong your endings are, not a verdict.',
+          ],
+          why: [
+            'Pitch and volume can be controlled separately. Your pitch may fall at the end for a finished feel, while volume and consonants stay, so that the word is understandable.',
+          ],
+          voice: {
+            kind: 'read',
+            text: 'The process is running stably. | The cause was a dirty sensor. | We have replaced it. | From tomorrow we check every day. | That is the agreement.',
+            seconds: 45,
+            measure: ['volume', 'phrases'],
+            check: ['strongEnd', 'clearWords'],
+            compare: 'previous',
+          },
+          ask: ['r3', 'r4', 'c0'],
+        },
+        {
+          id: 'listen',
+          title: 'Listen back',
+          example: {
+            kind: 'worked',
+            text: 'Lotte reads the text and sees that the last words “sensor”, “replaced” and “agreement” are softer than the rest. She listens back and hears that she hardly pronounces the last consonant. She practises the sentences with over-articulation and then reads again. The endings are now almost as strong as the rest, and she sees the biggest difference at “agreement”. She writes: “The last word is the word they remember.”',
+          },
+          ask: ['r5'],
+        },
+      ],
+      said: 'What colleagues say: “I often did not catch the last word, until you paid attention to it.”',
+      recall: [
+        {
+          q: 'Why does a sentence ending often fade?',
+          options: [
+            'Because your jaw is too loose to end a sentence sharply',
+            'Because you speak too clearly for the room',
+            'Because your air runs low and your attention is already on the next sentence',
+            'Because you start too loudly and then tire',
+          ],
+          answer: 'Because your air runs low and your attention is already on the next sentence',
+          why: 'There is less air left at the end of the sentence, and you are already thinking of what comes next. So the last word fades.',
+        },
+        {
+          q: 'You want to speak more sharply, but it feels exaggerated. What is the best exercise?',
+          kind: 'best',
+          options: [
+            'Mainly speaking more softly and more slowly',
+            'Speaking faster, so it sounds tighter',
+            'Reading the whole text in one breath',
+            'Over-articulating a few sentences, then repeating them normally',
+          ],
+          answer: 'Over-articulating a few sentences, then repeating them normally',
+          close: 'Speaking faster, so it sounds tighter',
+          why: 'Exaggerating in the exercise enlarges what your muscles dare. Afterwards you say the same sentences normally and they sound sharper.',
+        },
+        {
+          q: 'Put the steps of the tongue-twister exercise in the right order.',
+          kind: 'order',
+          items: [
+            'Read the sentence slowly with sharp consonants',
+            'Repeat until every word is clear',
+            'Only then make the pace a little faster',
+            'Listen back for whether every consonant was there',
+          ],
+          why: 'First slow and right, then raise the pace, and only then listen back for whether the consonants were still there.',
+        },
+        {
+          q: 'What helps you keep your endings strong? Choose all that apply.',
+          kind: 'all',
+          options: [
+            'Breathing on until the last word',
+            'Finishing the last consonant',
+            'Swallowing the last word',
+            'Being still for a moment after the sentence',
+            'Making your sentences longer',
+          ],
+          answers: [
+            'Breathing on until the last word',
+            'Finishing the last consonant',
+            'Being still for a moment after the sentence',
+          ],
+          why: 'Breathing on and finishing the last consonant keep the word clear, and the silence after lets it land. Swallowing it or getting longer works against you.',
+        },
+        {
+          q: 'What does the app show when you read with strong endings?',
+          options: [
+            'Whether your words were understandable to the listener',
+            'How much decibel volume you reached in total',
+            'The volume of your last bit compared with the rest of the stretch',
+            'Whether your sentences were grammatically correct',
+          ],
+          answer: 'The volume of your last bit compared with the rest of the stretch',
+          why: 'The app compares your own endings with your own middle. Whether words are understandable and how many decibels you reach, it cannot hear.',
+        },
+        {
+          q: 'Match each problem to what Lotte does about it.',
+          kind: 'match',
+          pairs: [
+            ['Endings too soft', 'Breathe on and finish the last consonant'],
+            ['Stumbling in a tongue twister', 'Slower, and start again'],
+            ['Over-articulating', 'An exercise and not a way of speaking'],
+          ],
+          why: 'Each problem has its own small fix. Over-articulating stays an exercise that sharpens your normal speech.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Fill in the missing word.',
+          kind: 'gap',
+          text: 'Your pitch may fall at the end of a sentence, but your ___ stays.',
+          accept: ['volume'],
+          choices: ['volume', 'pause', 'rhythm', 'question'],
+          why: 'You control pitch and volume separately. A falling pitch sounds finished, a steady volume keeps the word understandable.',
+        },
+      ],
+      situation: {
+        scene: 'After your update your team leader asks: “What was your decision again? I did not catch that last part.”',
+        ask: 'What do you say, and what do you change?',
+        model: 'My decision was: we replace the sensor on Friday. Sorry that it faded, from now on I will breathe on until the last word.',
+        rubric: [
+          'You repeat the decision clearly',
+          'You do not make a drama of it',
+          'You mention breathing on or finishing the last word',
+        ],
+      },
+      sayIt: 'Say in half a minute three decisions for your team, each with a clear last word, and leave a small silence after each decision.',
+      terms: [
+        {
+          term: 'sentence ending',
+          def: 'The last words of a sentence, where volume and consonants often fade.',
+        },
+        {
+          term: 'over-articulating',
+          def: 'Deliberately speaking too precisely as an exercise, with a big jaw and sharp consonants.',
+        },
+        {
+          term: 'tongue twister',
+          def: 'A sentence in which the same sounds follow each other quickly, to train your tongue and lips.',
+        },
+      ],
+    },
+    {
+      id: 'speak.voice.room',
+      gist: 'Fit your voice to the place: noise asks for closeness and short sentences, a hall asks for aim, and a phone asks for clear consonants.',
+      title: 'Fitting the room',
+      pre: [
+        {
+          q: 'You have to give a short instruction next to a loud machine. What works best?',
+          options: [
+            'Standing at a distance and shouting louder',
+            'Standing close, speaking briefly and asking for a repeat',
+            'Giving the instruction in one long explanation',
+            'Speaking more softly, then he listens better',
+          ],
+          answer: 'Standing close, speaking briefly and asking for a repeat',
+          why: 'Noise drowns out soft sounds in particular, and distance makes that worse. Standing close, speaking briefly and asking for a repeat reduces the chance of a misunderstanding.',
+        },
+      ],
+      parts: [
+        {
+          id: 'noise',
+          title: 'Noise on the shop floor',
+          teach: [
+            'In noise you automatically speak louder, but not necessarily more clearly. The listener mainly misses the soft sounds, such as s, f and the consonants at the end of words. Use short sentences, speak sharper instead of just louder, stand close and have the other person repeat what he understood.\n\nMany people read your mouth. So stand in front of him and do not talk from the side.',
+            'Hearing protection dampens the surroundings, and your own voice often sounds louder inside your head. That makes it easy to speak more softly, so check that you can still be heard. Under European rules, and so in the Netherlands too, an employer must offer hearing protection from about 80 decibels and you must wear it from about 85 decibels. Check the rules of your own workplace.',
+          ],
+          why: [
+            'Noise drowns out soft sounds like s and f, and final consonants carry little sound. Short sentences and a repeat by the listener show whether your message has arrived.',
+            'With a plug in, you hear your own voice through your bones louder than normal. So you judge your volume lower than the other person hears it.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'hall',
+          title: 'The meeting room',
+          teach: [
+            'In a hall you speak to people at different distances, often with echo and a fan or projector making noise. Aim your voice at the back row, speak a little slower and leave longer pauses so the echo can die away. Look at the people, not at your screen.\n\nAsk briefly at the start: “Can you hear me well at the back?” That costs five seconds and saves an hour of people sitting silent.',
+          ],
+          why: [
+            'In a room with echo a word keeps sounding for a moment while the next one is already coming. Speaking slower with pauses gives each word time to die away, and the listeners see your mouth too.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'call',
+          title: 'Teams and phone',
+          teach: [
+            'On a phone or video call your voice is compressed. High sounds in particular, such as s and f, are often lost, and you cannot always see the other person. Speak a little slower, with clear consonants and short sentences, and keep a fixed distance from your microphone, about a hand’s width.\n\nWait a moment after a question, because there is often a short delay on the line. If you talk over each other, let one person start again. Use a headset or quiet room if you can.',
+          ],
+          why: [
+            'A phone connection mainly lets low and middle tones through, and s and f are high sounds. So words like “six” and “five” often sound alike.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'twice',
+          title: 'The same message, two rooms',
+          teach: [
+            'Read the same message twice. The first time for a meeting room: aimed at the back row, a little slower, with pauses. The second time on the shop floor next to a loud machine: shorter, close by, with sharp consonants and a voice that does not rise. You shout in neither.\n\nThe app shows the volume and pace of both takes side by side. The difference is a clue: did the floor version sound clearer, or just louder?',
+          ],
+          why: [
+            'The same words carry differently depending on the place. If you say the same message for two places, you hear for yourself which adjustments you already make and which you do not yet.',
+          ],
+          voice: {
+            kind: 'read',
+            text: 'Attention, from tomorrow the new line starts at six. | The operators report to the team leader today. | Thank you.',
+            seconds: 60,
+            measure: ['volume', 'pace'],
+            check: ['fitsRoom', 'clearWords'],
+            compare: 'previous',
+          },
+          ask: ['r4'],
+        },
+        {
+          id: 'toolbox',
+          title: 'Example: the toolbox meeting',
+          example: {
+            kind: 'faded',
+            text: 'You start the day on the floor with a short toolbox meeting for ten operators next to a running machine. Many of them wear hearing protection and the machine stays on.',
+            ask: 'How do you adjust your voice and your message so everyone understands?',
+            reveal: 'You stand in a half circle, close and visible to everyone. You say three short points with a pause between them, with sharp consonants but without shouting. You have one operator repeat what he heard. You also write the most important point on a board. That way the message does not depend on your voice alone.',
+          },
+          ask: ['r5', 'c0'],
+        },
+      ],
+      said: 'What speakers say: “On the floor I did not win by speaking louder, but by standing closer.”',
+      recall: [
+        {
+          q: 'You have to give a short instruction on the shop floor next to a loud machine. What helps most to be understood?',
+          options: [
+            'Staying at a distance and simply speaking louder',
+            'Rattling off the instruction quickly, so it is over quickly',
+            'Short sentences, clear consonants, standing close and asking for a repeat',
+            'Holding your hand in front of your mouth and speaking more softly',
+          ],
+          answer: 'Short sentences, clear consonants, standing close and asking for a repeat',
+          why: 'Close and short, with sharp consonants and a repeat, catches what the noise drowns out. Simply speaking louder does not.',
+        },
+        {
+          q: 'You are wearing hearing protection and talking with a colleague. What is true about that? Choose all that apply.',
+          kind: 'all',
+          options: [
+            'Your own voice often sounds louder inside your head',
+            'You have to make yourself sound higher',
+            'You may judge yourself softer because of it',
+            'You do not have to check that the other person understands you',
+            'The other person hears you muffled',
+          ],
+          answers: [
+            'Your own voice often sounds louder inside your head',
+            'You may judge yourself softer because of it',
+            'The other person hears you muffled',
+          ],
+          why: 'With a plug your own voice often sounds louder, so you easily speak too softly. The other person also hears you muffled, so check that you are understood.',
+        },
+        {
+          q: 'You give a presentation in a hall with a lot of echo. What is the best approach for your voice?',
+          kind: 'best',
+          options: [
+            'Going through your text as fast as you can',
+            'Speaking more softly so the echo gets smaller',
+            'Speaking a little slower with pauses, aimed at the back row',
+            'Looking at your screen and speaking louder',
+          ],
+          answer: 'Speaking a little slower with pauses, aimed at the back row',
+          close: 'Speaking more softly so the echo gets smaller',
+          why: 'Pauses let the echo die away and an aimed voice reaches the back row. Speaking more softly mostly makes your voice weaker.',
+        },
+        {
+          q: 'Match each situation to the adjustment.',
+          kind: 'match',
+          pairs: [
+            ['Loud machine', 'Close by, short sentences and asking for a repeat'],
+            ['Echoing hall', 'Slower with pauses, aimed at the back row'],
+            ['Phone or Teams', 'Clear consonants and a fixed distance from the microphone'],
+          ],
+          why: 'Each place takes something different away: noise the soft sounds, echo the sharpness, a line the high sounds. A different adjustment fits each.',
+        },
+        {
+          q: 'Put the steps of the double exercise in the right order.',
+          kind: 'order',
+          items: [
+            'Read the message for the hall: aimed, slower, with pauses',
+            'Read the same message for the floor: close, short, sharp',
+            'Look at the volume and pace of both side by side',
+            'Listen for whether the floor version sounded clearer or just louder',
+          ],
+          why: 'First two recordings for two places, then look side by side and listen for whether the difference was clarity and not just volume.',
+        },
+        {
+          q: 'Why does the captain in the example also write the most important point on a board?',
+          options: [
+            'Because a voice in noise does not always get the message across',
+            'Because hearing protection requires it',
+            'Because short sentences do not work',
+            'Because his voice does not carry anyway',
+          ],
+          answer: 'Because a voice in noise does not always get the message across',
+          why: 'In noise a message can get lost however well you speak. A board gives the most important point a second channel.',
+        },
+      ],
+      practice: [
+        {
+          q: 'You phone a supplier and he cannot tell your “six” and “five” apart. What is the smartest thing to do?',
+          options: [
+            'Speak slower with clear consonants and have him repeat it back',
+            'Speak louder until he understands you',
+            'Speak faster so the call is over quickly',
+            'Stop the call and email the supplier',
+          ],
+          answer: 'Speak slower with clear consonants and have him repeat it back',
+          why: 'On a line high sounds disappear, so sharp consonants and a repeat-back solve it. Speaking louder helps little there.',
+        },
+      ],
+      situation: {
+        scene: 'On the shop floor you have to pass a change to a colleague wearing ear protection while the machine runs.',
+        ask: 'What do you say, and how do you say it?',
+        model: 'I walk up to him, stand close and say briefly: “From now on line two, not line three.” Then I ask him to repeat it.',
+        rubric: ['You stand close', 'You say it briefly and clearly, without shouting', 'You have him repeat it'],
+      },
+      sayIt: 'Say in half a minute how you adjust your voice for a loud shop floor, an echoing hall and a phone call.',
+      terms: [
+        {
+          term: 'echo',
+          def: 'The after-sound in a room, which makes a word keep sounding for a moment.',
+        },
+        {
+          term: 'hearing protection',
+          def: 'Earplugs or ear defenders that protect your hearing against noise.',
+        },
+      ],
+    },
+    {
+      id: 'speak.voice.presence',
+      gist: 'Presence is pace, pitch and volume together, fitted to the situation, and a voice profile from your recordings shows what to adjust.',
+      title: 'One voice, many situations',
+      pre: [
+        {
+          q: 'You feel less present in an online meeting than in a hall. What helps most?',
+          options: [
+            'Simply speaking louder so everyone hears you',
+            'Fitting pace, pitch and volume together to the situation',
+            'Speaking faster so you keep up with the group',
+            'Raising your pitch and leaving the rest as it is',
+          ],
+          answer: 'Fitting pace, pitch and volume together to the situation',
+          why: 'Listeners hear one voice, not three separate dials. Whoever fits them together to the situation sounds present, online too.',
+        },
+      ],
+      parts: [
+        {
+          id: 'together',
+          title: 'Pace, pitch and volume together',
+          teach: [
+            'Listeners do not hear separate parts, they hear one voice. Pace, pitch and volume influence each other: speaking faster often makes you higher and flatter too, and speaking loudly often makes your pace rushed. Presence arises when they fit together with what you want to say.\n\nFor an important point: a little slower, a little lower, a bit more volume and a pause. For energy: a bit faster, more movement and a little variation in volume. It is a choice per moment, not a fixed pattern.',
+          ],
+          why: [
+            'Your body links these three: tension raises pace, pitch and volume at once. Whoever steers them together consciously keeps hold of the voice sooner than whoever tries to correct them one by one.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'third',
+          title: 'Energy in the third hour',
+          teach: [
+            'After two or three hours of speaking your voice tires and you yourself get flatter. Your pace drops or you speed up to get finished, your pitch flattens and your endings get softer. So plan your energy: do not start at full power, build up to your most important moments, and take rest, water and a short reset in between.\n\nLet the group do something too. With a question or a task your voice rests and the energy stays in the room.',
+          ],
+          why: [
+            'When you speak for a long time your voice use gets tired, and when tired your body uses smaller movements and less variation. Planning rest and letting the group work gives your voice recovery.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'profile',
+          title: 'Your voice profile from your recordings',
+          teach: [
+            'Your recordings over the weeks make up your voice profile: your average pitch, your range, your pace, your pauses per minute and your phrase length. The app compares you with yourself, not with a norm, and shows the course if you read the baseline text again every four weeks.\n\nLook at the direction: is your range getting larger, your pauses clearer, your endings stronger? One recording says little, because some days you sound tired. A trend over weeks says more.',
+          ],
+          why: [
+            'One recording depends on your day, your room and your phone. Over several recordings those accidents average out, so the course shows better whether you really change.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'kickoff',
+          title: 'A 60-second kick-off',
+          teach: [
+            'Give a one-minute kick-off as captain, without a text: why we are working together today, what the goal is and who does what. Use what you have learned: a calm breath beforehand, a pause before your key point, clear consonants and strong endings.\n\nThe app shows pace, pauses, pitch and volume. Listen back as someone else: would you follow this captain?',
+          ],
+          why: [
+            'Presence is the interplay of everything at once, and you practise that best freely, without separate points. A free kick-off shows what sticks when you no longer think of each point.',
+          ],
+          voice: {
+            kind: 'free',
+            seconds: 60,
+            measure: ['pauses', 'pace', 'pitch', 'volume'],
+            check: ['together', 'strongEnd', 'calmPace'],
+            compare: 'previous',
+          },
+          ask: ['r3', 'r4'],
+        },
+        {
+          id: 'plan',
+          title: 'Choose two points of attention',
+          example: {
+            kind: 'faded',
+            text: 'Marcel looks at his voice profile after six weeks. His range is slightly larger and his pauses are clearer, but his endings are still soft and his pace rises in the third hour. He does not want to tackle everything at once.',
+            ask: 'Which two points does he choose, and how does he practise them?',
+            reveal: 'He chooses strong endings and a calm pace in the third hour. For the endings he reads the text with strong endings for two minutes every day. For the pace he plans a short reset and a question to the group in the afternoon. In four weeks he compares his new recording with this one. Two points are enough, because more dilutes.',
+          },
+          ask: ['r5', 'c0'],
+        },
+      ],
+      said: 'What speakers say: “Only when I chose just two things did something really change.”',
+      recall: [
+        {
+          q: 'You notice you start speaking faster and so sound higher and flatter. How do pace, pitch and volume relate?',
+          options: [
+            'They influence each other, so you adjust them together',
+            'Pace, pitch and volume work independently, so you practise them separately',
+            'Mostly the volume matters to a listener',
+            'Mostly the pace matters to a listener',
+          ],
+          answer: 'They influence each other, so you adjust them together',
+          why: 'What you change in one pulls the others along. That is why you adjust them together, fitting what you want to say.',
+        },
+        {
+          q: 'You are in the third hour of a workshop and your voice is flattening. What helps your energy? Choose all that apply.',
+          kind: 'all',
+          options: [
+            'Not starting at full power',
+            'A short reset or warm-up in between',
+            'Talking on without a break',
+            'Letting the group do something themselves',
+            'Keeping your voice as loud as possible',
+          ],
+          answers: [
+            'Not starting at full power',
+            'A short reset or warm-up in between',
+            'Letting the group do something themselves',
+          ],
+          why: 'You build and spread your energy: rest, a reset and work for the group. Carrying on without a break or getting louder wears your voice out instead.',
+        },
+        {
+          q: 'You see a striking number in one recording and are alarmed. What is the best reaction?',
+          kind: 'best',
+          options: [
+            'Stop recording, it is not useful anyway',
+            'Compare the number with a colleague’s',
+            'Look at the course over several recordings',
+            'Replace your phone with a better one',
+          ],
+          answer: 'Look at the course over several recordings',
+          close: 'Compare the number with a colleague’s',
+          why: 'One recording depends on your day and your room. The course over weeks shows whether something really changes, and you compare with yourself.',
+        },
+        {
+          q: 'Match each goal to what you do with pace, pitch and volume.',
+          kind: 'match',
+          pairs: [
+            ['An important point', 'A little slower, a little lower, with a pause'],
+            ['Building energy', 'A bit faster, more movement, slight variation in volume'],
+            ['The third hour', 'Rest, water, a short reset and letting the group work'],
+          ],
+          why: 'Each goal asks for its own mix. There is no fixed pattern, you choose per moment.',
+        },
+        {
+          q: 'Put the steps of your kick-off in the right order.',
+          kind: 'order',
+          items: [
+            'Breathe out and in calmly before you start',
+            'Say why, then the goal, then who does what',
+            'Leave a pause before your key point',
+            'Listen back as someone else',
+          ],
+          why: 'First calm, then the content with a pause at the key point, and only then listening with someone else’s ears.',
+        },
+        {
+          q: 'Marcel picks only two points of attention from his voice profile. Why is that sensible?',
+          options: [
+            'Because the app shows just two',
+            'Because that is the norm',
+            'Because two points are easy to remember and practise',
+            'Because he cannot cope with more of his voice profile',
+          ],
+          answer: 'Because two points are easy to remember and practise',
+          why: 'Whoever tries to improve everything at once dilutes their attention. Two points you keep practising daily.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Fill in the missing word.',
+          kind: 'gap',
+          text: 'A trend over ___ says more than one recording.',
+          accept: ['weeks'],
+          choices: ['weeks', 'minutes', 'seconds', 'rooms'],
+          why: 'Over weeks the accidents of a single day average out, so the course is more reliable.',
+        },
+      ],
+      situation: {
+        scene: 'Your team leader asks you to do the kick-off for a new line: sixty people, a hall with echo and part of the team online.',
+        ask: 'How do you fit your voice, and what do you choose as two points of attention?',
+        model: 'For the hall I aim my voice to the back, a little slower and with pauses. For the online part I speak clearly, with a fixed distance from my microphone. My two points: strong endings and a calm pace.',
+        rubric: [
+          'You adjust your voice for the hall and for online',
+          'You name pace, pitch and volume together',
+          'You choose two concrete points of attention',
+        ],
+      },
+      sayIt: 'Say in half a minute how pace, pitch and volume together shape your presence and which two points you will practise.',
+      terms: [
+        {
+          term: 'presence',
+          def: 'The effect of pace, pitch and volume together, fitting what you want to say.',
+        },
+        {
+          term: 'voice profile',
+          def: 'Your own figures over weeks: pitch, range, pace, pauses and phrase length.',
+        },
+      ],
+    },
   ],
 };

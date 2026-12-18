@@ -19,8 +19,8 @@ test('speak is a course subject with five modules in three tracks, one open', ()
   assert.deepEqual(own.map((m) => m.id), SPEAK);
   assert.deepEqual(own.filter((m) => !isComing(m)).map((m) => m.id), ['speak.voice']);
   assert.deepEqual(own.map((m) => [m.id, m.track, m.level]), [['speak.words', 'core', 1], ['speak.voice', 'core', 1], ['speak.structure', 'use', 2], ['speak.talk', 'use', 2], ['speak.pressure', 'pressure', 3]]);
-  assert.deepEqual(metaOf('speak.voice').topics.map((t) => t.id), ['pace', 'pitch', 'breath']);
-  assert.equal(metaOf('speak.voice').comingTopics.length, 1, 'the last voice topic is listed as coming');
+  assert.deepEqual(metaOf('speak.voice').topics.map((t) => t.id), ['pace', 'pitch', 'breath', 'clarity']);
+  assert.equal((metaOf('speak.voice').comingTopics || []).length, 0, 'all four voice topics are written, so none is listed as coming');
   assert.equal(lessonTotal(metaOf('speak.voice')), 16);
   assert.equal(lessonTotal(metaOf('speak.words')), 16);
 });
@@ -108,8 +108,9 @@ installFakeDom();
 const { renderModule } = await import('../src/ui/modulescreen.js');
 
 test('comingTopicsOf: the topics still to be written, in the language, none for a module without any', () => {
-  assert.deepEqual(comingTopicsOf(metaOf('speak.voice'), 'nl').map((x) => x.title), ['Volume, klank en articulatie']);
-  assert.equal(comingTopicsOf(metaOf('speak.voice'), 'en')[0].title, 'Volume, resonance and articulation');
+  assert.deepEqual(comingTopicsOf(metaOf('speak.words'), 'nl').map((x) => x.title).slice(0, 2), ['Kort en helder', 'Assertief zonder hard']);
+  assert.equal(comingTopicsOf(metaOf('speak.words'), 'en')[0].title, 'Short and clear');
+  assert.deepEqual(comingTopicsOf(metaOf('speak.voice'), 'nl'), [], 'all voice topics are written');
   assert.deepEqual(comingTopicsOf(metaOf('pm.intake'), 'nl'), []);
 });
 
@@ -118,16 +119,13 @@ function speakApp(state = defaultState(), lang = 'nl') {
   return { calls, app: { t: translator(lang), lang, state, today: () => '2026-12-12', go: (...a) => calls.push(['go', ...a]), startDrill: (d) => calls.push(['drill', d]), setSubject() {}, setState(s) { this.state = s; } } };
 }
 
-test('the speak.voice module screen: topics, then the coming topics, then "Oefeningen" with its two drills; a tap starts the drill', () => {
+test('the speak.voice module screen: the four topics, then "Oefeningen" with its two drills; a tap starts the drill', () => {
   const { app, calls } = speakApp();
   const root = document.createElement('div');
   renderModule(app, { subject: 'speak', moduleId: 'speak.voice' }, root);
-  const coming = root.querySelector('.topics-coming');
-  assert.ok(coming, 'a coming-topics list');
-  assert.equal(coming.querySelectorAll('li').length, 1);
-  assert.match(coming.textContent, /Volume, klank en articulatie/);
-  assert.doesNotMatch(coming.textContent, /Adem, steun/, 'breath is written, so it is no longer coming');
-  assert.equal(coming.querySelectorAll('button').length, 0, 'coming topics are not buttons');
+  assert.equal(root.querySelector('.topics-coming'), null, 'every voice topic is written, so no coming list');
+  const titles = [...root.querySelectorAll('.topic-title')].map((e) => e.textContent.trim());
+  for (const name of ['Tempo en de pauze', 'Toonhoogte en melodie', 'Adem, steun en warming-up', 'Volume, klank en articulatie']) assert.ok(titles.some((x) => x.includes(name)), `topic ${name} is listed`);
   const sec = root.querySelector('.module-drills');
   assert.ok(sec, 'the drills section');
   assert.match(sec.querySelector('h3').textContent, /^Oefeningen$/);
@@ -138,8 +136,7 @@ test('the speak.voice module screen: topics, then the coming topics, then "Oefen
   const kids = [...root.querySelector('main').children].map((c) => c.className);
   const at = (cls) => kids.findIndex((c) => c.includes(cls));
   assert.ok(at('topics ') >= 0 || at('topics') >= 0);
-  assert.ok(at('topics-coming') < at('module-drills'), 'drills sit below the coming topics');
-  assert.ok(at('module-drills') > at('topics'), 'and below the topics');
+  assert.ok(at('module-drills') > at('topics'), 'the drills sit below the topics');
 });
 
 test('the drills section shows each drill\'s mastery badge', () => {

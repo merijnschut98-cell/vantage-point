@@ -4904,6 +4904,34 @@
       "floor",
       "compare",
       "kaizen"
+    ],
+    "speak.voice.volume": [
+      "loud",
+      "hum",
+      "jaw",
+      "distance",
+      "listen"
+    ],
+    "speak.voice.finish": [
+      "fade",
+      "over",
+      "twisters",
+      "strong",
+      "listen"
+    ],
+    "speak.voice.room": [
+      "noise",
+      "hall",
+      "call",
+      "twice",
+      "toolbox"
+    ],
+    "speak.voice.presence": [
+      "together",
+      "third",
+      "profile",
+      "kickoff",
+      "plan"
     ]
   }
 }
