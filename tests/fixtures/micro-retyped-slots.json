@@ -104,6 +104,7 @@
     "eng.lines.robots#r0": "(7 + 5) / 0.8 = 15 kg two-step sum (part plus gripper on the flange, then the 80% margin), now: which rating fits a 7 kg part with a 5 kg gripper (clearly above the 12 kg on the flange, so margin remains)",
     "eng.lines.mixed#r0": "0.7 x 48 + 0.3 x 75 = 56.1 s weighted-average sum, now: where the weighted average work content lies for a mix that is mostly the light model (between the two, closer to the larger share)",
     "eng.industry40.mes#r0": "79.4% performance sum (10,000 packs in 7 hours at an ideal 2.0 s), now: what the performance rate compares (real output against the output the ideal cycle time allows)",
-    "eng.industry40.case#r0": "€120 x 25 machines x 12 months = €36,000 sum, now: why a licence paid per machine per month belongs in the business case (it returns yearly and over three to five years can exceed the hardware)"
+    "eng.industry40.case#r0": "€120 x 25 machines x 12 months = €36,000 sum, now: why a licence paid per machine per month belongs in the business case (it returns yearly and over three to five years can exceed the hardware)",
+    "eng.industry40.vision#r0": "199 false rejects sum (20,000 parts, 0.5% defects, 98% caught, 1% false rejects), now: what the rejected parts are when defects are rare (mostly good parts)"
   }
 }

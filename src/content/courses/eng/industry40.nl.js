@@ -2812,26 +2812,105 @@ export default {
           "why": "Een model leert van voorbeelden. Met twee gevallen van het defect valt er niets betrouwbaars te leren."
         }
       ],
-      "teach": [
-        "Kunstmatige intelligentie (artificial intelligence, AI) is een brede naam voor computers die taken doen waar intelligentie voor nodig lijkt. Machine learning (ML) is het deel waarin de computer een patroon leert uit voorbeelden, in plaats van regels te volgen die een mens schreef.\n\nEen regel: “afkeuren als de diameter boven 10,05 mm komt.” Machine learning: laat de computer duizenden oude batches zien met hun instellingen en uitkomst, en laat hem zoeken welke instellingen samengaan met afkeur.",
-        "Gesuperviseerd leren leert van voorbeelden waar het antwoord bij staat, het label: deze batch was goed, die afkeur; dit lager faalde na 400 uur. Daarna voorspelt het het label voor nieuwe gevallen.\n\nOngesuperviseerd leren krijgt geen labels. Het vindt zelf structuur: groepen vergelijkbare producten, of datapunten die niet in het gewone patroon passen. Dat helpt als je weinig of geen voorbeelden hebt van het probleem dat je zoekt.",
-        "Een model is zo goed als zijn data. Je hebt genoeg voorbeelden nodig van wat je wilt voorspellen, labels die je kunt vertrouwen, en data die de normale variatie dekken: diensten, materialen, seizoenen.\n\nOm een model eerlijk te toetsen, houd je een deel van de data apart als testset, vaak 20 tot 30%, en laat je het model die tijdens het trainen nooit zien. De score op de testset is wat je op nieuwe data mag verwachten.",
-        "Overfitting is als een model de trainingsdata uit het hoofd leert, ruis inbegrepen, in plaats van het echte patroon. Het scoort briljant op data die het gezien heeft en slecht op nieuwe data. Waarschuwingstekens: een groot gat tussen de trainings- en testscore, en veel invoer bij weinig voorbeelden.\n\nDe remedie: meer data, een eenvoudiger model, en testen op data uit een latere periode, zoals het model ze in het echt tegenkomt.",
-        "De Europese AI-verordening (AI Act, Verordening (EU) 2024/1689) deelt AI in naar risico. De meeste toepassingen in de fabriek, zoals afkeur voorspellen of onderhoud, hebben weinig specifieke plichten; AI die werknemers beoordeelt of volgt, telt als hoog risico. De Digital Omnibus (Verordening (EU) 2026/1744) schoof de plichten voor hoog risico op naar december 2027, en naar augustus 2028 voor AI in gereguleerde producten zoals machines. Check de actuele tekst voor je erop bouwt.\n\nDe scherpe vraag bij elk model: “Hoe scoorde het op data die het nooit zag?”"
+      "parts": [
+        {
+          "id": "what",
+          "title": "Leren in plaats van regels",
+          "teach": [
+            "Kunstmatige intelligentie (artificial intelligence, AI) is een brede naam voor computers die taken doen waar intelligentie voor nodig lijkt. Machine learning (ML) is het deel waarin de computer een patroon leert uit voorbeelden, in plaats van regels te volgen die een mens schreef.\n\nEen regel: “afkeuren als de diameter boven 10,05 mm komt.” Machine learning: laat de computer duizenden oude batches zien met hun instellingen en uitkomst, en laat hem zoeken welke instellingen samengaan met afkeur."
+          ],
+          "why": [
+            "Een vaste regel vangt alleen wat zijn schrijver bedacht. Als veel instellingen op manieren samenwerken die niemand opsomde, kan een computer duizenden eerdere gevallen vergelijken en de combinaties vinden die bij afkeur hoorden."
+          ],
+          "simpler": [
+            "Een beginnende kok volgt een recept stap voor stap: dat is een regel. Een ervaren kok heeft duizenden gerechten geproefd en voelt dat er iets mis is zonder opgeschreven regel. Machine learning is de tweede soort: de computer bouwt zijn gevoel op uit veel voorbeelden."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "labels",
+          "title": "Met labels en zonder",
+          "teach": [
+            "Gesuperviseerd leren leert van voorbeelden waar het antwoord bij staat, het label: deze batch was goed, die afkeur; dit lager faalde na 400 uur. Daarna voorspelt het het label voor nieuwe gevallen.\n\nOngesuperviseerd leren krijgt geen labels. Het vindt zelf structuur: groepen vergelijkbare producten, of datapunten die niet in het gewone patroon passen. Dat helpt als je weinig of geen voorbeelden hebt van het probleem dat je zoekt."
+          ],
+          "why": [
+            "Leren heeft terugkoppeling nodig. Met het antwoord bij elk voorbeeld kan de computer zijn gokken controleren en verbeteren; zonder antwoorden kan hij alleen patronen zoeken, zoals groepen of vreemde punten."
+          ],
+          "simpler": [
+            "Een kind leert het woord hond doordat het hoort welke dieren honden zijn: dat is leren met labels. Een ander kind krijgt een stapel dierenfoto’s en sorteert ze op elkaar lijkende stapels, zonder namen te kennen. Dat is leren zonder labels."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "data",
+          "title": "Goede data en een testset",
+          "teach": [
+            "Een model is zo goed als zijn data. Je hebt genoeg voorbeelden nodig van wat je wilt voorspellen, labels die je kunt vertrouwen, en data die de normale variatie dekken: diensten, materialen, seizoenen.\n\nOm een model eerlijk te toetsen, houd je een deel van de data apart als testset, vaak 20 tot 30%, en laat je het model die tijdens het trainen nooit zien. De score op de testset is wat je op nieuwe data mag verwachten."
+          ],
+          "why": [
+            "Een model leert alleen wat in zijn voorbeelden zit, dus gaten in de data worden gaten in het model. Een score op data waarvan het leerde toont alleen geheugen, dus houd je een testset apart."
+          ],
+          "simpler": [
+            "Een docent die voor het tentamen dezelfde vragen als het huiswerk gebruikt, kan niet zien wie het begreep en wie de antwoorden uit het hoofd leerde. Een testset is het nieuwe tentamen: vragen die de leerling niet zag. De score laat zien wat je in het echt mag verwachten."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "overfit",
+          "title": "Overfitting",
+          "teach": [
+            "Overfitting is als een model de trainingsdata uit het hoofd leert, ruis inbegrepen, in plaats van het echte patroon. Het scoort briljant op data die het gezien heeft en slecht op nieuwe data. Waarschuwingstekens: een groot gat tussen de trainings- en testscore, en veel invoer bij weinig voorbeelden.\n\nDe remedie: meer data, een eenvoudiger model, en testen op data uit een latere periode, zoals het model ze in het echt tegenkomt."
+          ],
+          "why": [
+            "Een flexibel model met weinig voorbeelden kan elke kronkel volgen, ook de toevallige. Die kronkels komen niet terug in nieuwe data, dus de score zakt als het model de echte wereld ontmoet."
+          ],
+          "simpler": [
+            "Een leerling die de antwoorden van het tentamen van vorig jaar uit het hoofd leert, scoort perfect op dat tentamen en slecht op een nieuw. Hij leerde de antwoorden, niet de stof. Overfitting is hetzelfde: het model leert de trainingsdata uit het hoofd, ruis inbegrepen, in plaats van het patroon."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Een analist bij een spuitgieterij bouwt een model dat afkeur voorspelt uit 40 machine-instellingen, met 600 batches. Op die 600 batches zit het 97% van de tijd goed. De plantmanager wil het vanaf morgen gebruiken.\n\nStap 1: vraag hoe het scoort op batches die het niet gezien heeft. De analist test het op de 150 batches van vorige maand: 71%. Stap 2: de daling van 97% naar 71% wijst op overfitting: 40 invoervariabelen, maar 600 voorbeelden. Stap 3: vergelijk met het simpelste model dat er is: altijd “goed” voorspellen klopt 92% van de tijd, dus het model doet het slechter dan niets doen. Stap 4: vereenvoudig naar de 5 instellingen die procesengineers belangrijk vinden, en test opnieuw op vorige maand."
+          },
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "law",
+          "title": "De EU AI-verordening",
+          "teach": [
+            "De Europese AI-verordening (AI Act, Verordening (EU) 2024/1689) deelt AI in naar risico. De meeste toepassingen in de fabriek, zoals afkeur voorspellen of onderhoud, hebben weinig specifieke plichten; AI die werknemers beoordeelt of volgt, telt als hoog risico. De Digital Omnibus (Verordening (EU) 2026/1744) schoof de plichten voor hoog risico op naar december 2027, en naar augustus 2028 voor AI in gereguleerde producten zoals machines. Check de actuele tekst voor je erop bouwt.\n\nDe scherpe vraag bij elk model: “Hoe scoorde het op data die het nooit zag?”"
+          ],
+          "why": [
+            "De wet sorteert AI naar hoeveel schade hij mensen kan doen. Werknemers beoordelen of volgen kan hun loon en baan raken, dus daarvoor gelden strengere plichten dan voor afkeur voorspellen, wat een proces raakt."
+          ],
+          "simpler": [
+            "Verkeersregels zijn strenger voor een vrachtwagen dan voor een fiets, omdat een vrachtwagen meer schade kan doen. De EU AI-verordening werkt zo: AI die mensen op hun werk beoordeelt krijgt strengere regels dan AI die afkeur voorspelt. Data kunnen verschuiven, dus check de actuele tekst."
+          ],
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Een analist bij een spuitgieterij bouwt een model dat afkeur voorspelt uit 40 machine-instellingen, met 600 batches. Op die 600 batches zit het 97% van de tijd goed. De plantmanager wil het vanaf morgen gebruiken.\n\nStap 1: vraag hoe het scoort op batches die het niet gezien heeft. De analist test het op de 150 batches van vorige maand: 71%. Stap 2: de daling van 97% naar 71% wijst op overfitting: 40 invoervariabelen, maar 600 voorbeelden. Stap 3: vergelijk met het simpelste model dat er is: altijd “goed” voorspellen klopt 92% van de tijd, dus het model doet het slechter dan niets doen. Stap 4: vereenvoudig naar de 5 instellingen die procesengineers belangrijk vinden, en test opnieuw op vorige maand."
-      },
       "said": "Wat de data scientist zegt: “Zevenennegentig procent op de trainingsdata zegt niks. Laat me vorige maand zien.”",
       "recall": [
         {
-          "q": "Je hebt 2.400 batchrecords en houdt 20% apart als testset. Op hoeveel records traint het model?",
-          "number": 1920,
-          "tolerance": 0.5,
-          "unit": "records",
-          "hint": "Het testdeel gaat opzij; het model traint op al het andere.",
-          "why": "20% van 2.400 = 480 om te testen, dus 2.400 − 480 = 1.920 om te trainen."
+          "q": "Een analist houdt een vijfde van 2.400 batchrecords apart als testset en traint het model op de rest. Waar is de testset voor?",
+          "why": "Records die het model nooit zag laten zien wat je op nieuwe data mag verwachten. Had het erop getraind, dan zou de score alleen laten zien hoe goed het ze onthield.",
+          "options": [
+            "Om het model extra voorbeelden te geven om tijdens het trainen van te leren",
+            "Om een eerlijke score te geven op data die het model nooit zag",
+            "Om de labels op een aparte plek van de data op te slaan",
+            "Om het trainen van het model sneller te laten lopen"
+          ],
+          "answer": "Om een eerlijke score te geven op data die het model nooit zag"
         },
         {
           "q": "Wat is het verschil tussen gesuperviseerd en ongesuperviseerd leren?",
@@ -2865,6 +2944,48 @@ export default {
           ],
           "answer": "AI die operators rangschikt op hun prestaties",
           "why": "AI die werknemers beoordeelt of volgt, staat op de lijst van hoog risico; proces- en machinetoepassingen meestal niet."
+        },
+        {
+          "q": "Welke van deze dingen zijn machine learning in plaats van een vaste regel? Kies alle juiste.",
+          "kind": "all",
+          "options": [
+            "Een model vindt uit duizenden eerdere batches welke instellingen bij afkeur horen",
+            "Een persoon schrijft de regel: stop de lijn als de temperatuur boven een grens komt",
+            "Een model leert uit gelabelde beelden welke stukken gekrast zijn",
+            "Een regel keurt een stuk af als de diameter boven 10,05 mm komt",
+            "Een model groepeert op elkaar lijkende producten zelf, zonder labels"
+          ],
+          "answers": [
+            "Een model vindt uit duizenden eerdere batches welke instellingen bij afkeur horen",
+            "Een model leert uit gelabelde beelden welke stukken gekrast zijn",
+            "Een model groepeert op elkaar lijkende producten zelf, zonder labels"
+          ],
+          "why": "Machine learning vindt een patroon uit voorbeelden, met of zonder labels. Een regel die een mens schreef, zoals een grens, is niet geleerd."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke term aan zijn betekenis.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Machine learning",
+              "De computer leert een patroon uit voorbeelden"
+            ],
+            [
+              "Label",
+              "Het antwoord dat bij een voorbeeld hoort"
+            ],
+            [
+              "Testset",
+              "Apart gehouden data die het model tijdens het trainen nooit ziet"
+            ],
+            [
+              "Overfitting",
+              "De trainingsdata uit het hoofd leren, ruis inbegrepen"
+            ]
+          ],
+          "why": "Machine learning vindt patronen uit voorbeelden, een label is het antwoord bij een voorbeeld, een testset houd je apart voor een eerlijke score, en overfitting is de ruis leren."
         }
       ],
       "situation": {
@@ -2922,17 +3043,94 @@ export default {
           "why": "Resterende levensduur voorspellen is gesuperviseerd: het vraagt veel storingen met de data die eraan voorafgingen."
         }
       ],
-      "teach": [
-        "Onderhoudsstrategieën lopen van correctief, repareren als het kapot is (reactive), en preventief, onderhoud op vaste intervallen, tot toestandsafhankelijk onderhoud: onderhoud als een gemeten toestand, zoals trilling of temperatuur, een grens passeert. Voorspellend onderhoud gaat een stap verder: data en modellen voorspellen wanneer een storing zich ontwikkelt, zodat je de reparatie kunt plannen.\n\nDe P-F-curve en het kiezen van een strategie per installatie staan in Onderhoud (eng.maintenance).",
-        "Anomaliedetectie is een ongesuperviseerde methode: het model leert hoe normaal eruitziet, zoals het trillingspatroon van een gezonde compressor, en markeert data die afwijken. Omdat het alleen normale data nodig heeft, werkt het als storingen zeldzaam zijn, en dat zijn ze bijna altijd.\n\nDe keerzijde: een anomalie betekent “anders”, niet “kapot”. Een nieuw product, een verplaatste sensor of een koude ochtend kan er allemaal afwijkend uitzien.",
-        "De resterende levensduur (remaining useful life) voorspellen, de tijd tot falen, is gesuperviseerd en vraagt veel voorbeelden van storingen met de data die eraan voorafgingen. Weinig fabrieken hebben dat voor één type installatie, omdat ze repareren voordat iets faalt.\n\nDaarom begint het meeste voorspellend onderhoud als toestandsbewaking met slimme grenzen of anomaliedetectie, en groeit het uit tot voorspellen waar een vloot van gelijke installaties genoeg storingsdata geeft.",
-        "Beoordeel een model op twee getallen. De detectiegraad: van de echte zich ontwikkelende storingen, hoeveel markeerde het op tijd? De precisie: van zijn meldingen, hoeveel waren echt? Een model dat alles markeert, heeft een perfecte detectiegraad en een belabberde precisie.\n\nDe waarschuwing moet ook vroeg genoeg komen: als reserveonderdelen twee weken onderweg zijn, levert een waarschuwing drie dagen vooraf weinig op.",
-        "Waar experts over discussiëren: een kant-en-klaar model van een leverancier kopen, of bouwen op je eigen data. Modellen van leveranciers kennen het type installatie; jouw data kennen jouw omstandigheden. Veel locaties beginnen met simpele trillings- en temperatuurgrenzen op de bottleneck, nog vóór enige AI.\n\nTypische fout: sensoren geplaatst, meldingen stromen, maar niemand heeft geregeld wie erop handelt. De scherpe vraag: “Als het markeert, wie kijkt dan, hoe snel, en hoeveel weken waarschuwing hebben we nodig?”"
+      "parts": [
+        {
+          "id": "strategies",
+          "title": "Vier onderhoudsstrategieën",
+          "teach": [
+            "Onderhoudsstrategieën lopen van correctief, repareren als het kapot is (reactive), en preventief, onderhoud op vaste intervallen, tot toestandsafhankelijk onderhoud: onderhoud als een gemeten toestand, zoals trilling of temperatuur, een grens passeert. Voorspellend onderhoud gaat een stap verder: data en modellen voorspellen wanneer een storing zich ontwikkelt, zodat je de reparatie kunt plannen.\n\nDe P-F-curve en het kiezen van een strategie per installatie staan in Onderhoud (eng.maintenance)."
+          ],
+          "why": [
+            "Elke stap gebruikt meer informatie over de machine voor je handelt: niets, de kalender, een meting, een voorspelling. Meer informatie laat je later handelen zonder een storing te riskeren, maar kost meer om te verzamelen."
+          ],
+          "simpler": [
+            "Denk aan een auto. Je kunt rijden tot hij kapotgaat, hem elk jaar volgens de kalender laten nakijken, naar de garage gaan als een lampje brandt, of de garage uit je rijgedrag laten voorspellen wanneer de remmen slijten. Elke stap gebruikt meer informatie."
+          ],
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "anomaly",
+          "title": "Anomaliedetectie",
+          "teach": [
+            "Anomaliedetectie is een ongesuperviseerde methode: het model leert hoe normaal eruitziet, zoals het trillingspatroon van een gezonde compressor, en markeert data die afwijken. Omdat het alleen normale data nodig heeft, werkt het als storingen zeldzaam zijn, en dat zijn ze bijna altijd.\n\nDe keerzijde: een anomalie betekent “anders”, niet “kapot”. Een nieuw product, een verplaatste sensor of een koude ochtend kan er allemaal afwijkend uitzien."
+          ],
+          "why": [
+            "Storingen zijn zeldzaam, maar normaal draaien is er in overvloed, dus een model kan leren hoe normaal eruitziet. Alles ver van dat patroon wordt gemarkeerd, maar “ver van normaal” omvat onschuldige veranderingen en fouten."
+          ],
+          "simpler": [
+            "Een nachtwaker die weet hoe het gebouw elke nacht klinkt, hoort een vreemd geluid zonder ooit een inbreker te hebben gehoord. Hij weet niet of het een inbreker of een kat is. Hij weet alleen dat het anders is, dus iemand moet gaan kijken."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "rul",
+          "title": "Resterende levensduur",
+          "teach": [
+            "De resterende levensduur (remaining useful life) voorspellen, de tijd tot falen, is gesuperviseerd en vraagt veel voorbeelden van storingen met de data die eraan voorafgingen. Weinig fabrieken hebben dat voor één type installatie, omdat ze repareren voordat iets faalt.\n\nDaarom begint het meeste voorspellend onderhoud als toestandsbewaking met slimme grenzen of anomaliedetectie, en groeit het uit tot voorspellen waar een vloot van gelijke installaties genoeg storingsdata geeft."
+          ],
+          "why": [
+            "Om een datum van uitval te voorspellen moet een model veel storingen hebben gezien met de data die eraan voorafgingen. De meeste fabrieken repareren vroeg, dus ze hebben weinig van zulke voorbeelden voor één type installatie."
+          ],
+          "simpler": [
+            "Een arts kan alleen schatten hoe lang een patiënt nog heeft als ze veel vergelijkbare patiënten tot het einde heeft gezien. Een machine die niemand laat uitvallen geeft te weinig gevallen. Dus beginnen de meeste fabrieken met simpelere grenzen en groeien ze naar voorspellen als er voorbeelden komen."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "judge",
+          "title": "Detectiegraad en precisie",
+          "teach": [
+            "Beoordeel een model op twee getallen. De detectiegraad: van de echte zich ontwikkelende storingen, hoeveel markeerde het op tijd? De precisie: van zijn meldingen, hoeveel waren echt? Een model dat alles markeert, heeft een perfecte detectiegraad en een belabberde precisie.\n\nDe waarschuwing moet ook vroeg genoeg komen: als reserveonderdelen twee weken onderweg zijn, levert een waarschuwing drie dagen vooraf weinig op."
+          ],
+          "why": [
+            "Een model kan op één getal winnen door op het andere te sjoemelen: alles markeren vindt elke fout maar begraaft de monteurs. Dus beide getallen zijn nodig, plus genoeg tijd om onderdelen te halen voor de storing."
+          ],
+          "simpler": [
+            "Een rookmelder die constant gaat, mist nooit een brand, maar niemand gelooft hem. Eentje die zelden gaat, kan een brand missen. Je moet weten hoeveel branden hij vangt én hoeveel van zijn alarmen echt waren. Een waarschuwing helpt alleen als er tijd is om te handelen."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Een voedingsfabriek zet trillingssensoren op 20 compressoren en draait een jaar lang anomaliedetectie. Resultaat: 40 meldingen, waarvan 10 echte zich ontwikkelende storingen. Er waren in totaal 12 echte storingen, dus 2 werden gemist.\n\nStap 1, precisie: 10 van de 40 meldingen waren echt, dus 25%. Stap 2, detectiegraad: 10 van de 12 storingen werden gemarkeerd, dus 83%. Stap 3, waarde: elke gevangen storing voorkwam een ongeplande stop van zo’n 6 uur; elke valse melding kostte een monteur een uur controleren. Stap 4: 25% precisie is hier acceptabel, want controleren is goedkoop en een stop niet. Stap 5: stel pas bij om valse meldingen te verminderen als monteurs ze gaan negeren."
+          },
+          "ask": [
+            "r0",
+            "r2"
+          ]
+        },
+        {
+          "id": "start",
+          "title": "Begin eenvoudig, plan de actie",
+          "teach": [
+            "Waar experts over discussiëren: een kant-en-klaar model van een leverancier kopen, of bouwen op je eigen data. Modellen van leveranciers kennen het type installatie; jouw data kennen jouw omstandigheden. Veel locaties beginnen met simpele trillings- en temperatuurgrenzen op de bottleneck, nog vóór enige AI.\n\nTypische fout: sensoren geplaatst, meldingen stromen, maar niemand heeft geregeld wie erop handelt. De scherpe vraag: “Als het markeert, wie kijkt dan, hoe snel, en hoeveel weken waarschuwing hebben we nodig?”"
+          ],
+          "why": [
+            "Een waarschuwing heeft alleen waarde als iemand er op tijd iets mee doet. Simpele grenzen op de belangrijkste machine laten snel zien of alerts tot actie leiden, voordat een duur model wordt gekocht."
+          ],
+          "simpler": [
+            "Een brandalarm in een gebouw zonder brandplan maakt alleen lawaai. Voor je een slim systeem plaatst, bepaal je wie gaat kijken, hoe snel, en hoeveel waarschuwingstijd je nodig hebt. Begin eenvoudig bij de belangrijkste machine en leer wat werkt."
+          ],
+          "ask": [
+            "r5"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Een voedingsfabriek zet trillingssensoren op 20 compressoren en draait een jaar lang anomaliedetectie. Resultaat: 40 meldingen, waarvan 10 echte zich ontwikkelende storingen. Er waren in totaal 12 echte storingen, dus 2 werden gemist.\n\nStap 1, precisie: 10 van de 40 meldingen waren echt, dus 25%. Stap 2, detectiegraad: 10 van de 12 storingen werden gemarkeerd, dus 83%. Stap 3, waarde: elke gevangen storing voorkwam een ongeplande stop van zo’n 6 uur; elke valse melding kostte een monteur een uur controleren. Stap 4: 25% precisie is hier acceptabel, want controleren is goedkoop en een stop niet. Stap 5: stel pas bij om valse meldingen te verminderen als monteurs ze gaan negeren."
-      },
       "said": "Wat de onderhoudsengineer zegt: “Een anomalie vertelt me dat het anders is. Niet dat het kapot is. Iemand moet nog steeds gaan kijken.”",
       "recall": [
         {
@@ -2975,6 +3173,59 @@ export default {
           ],
           "answer": "Toestandsafhankelijk onderhoud",
           "why": "Toestandsafhankelijk onderhoud handelt op een gemeten toestand, zoals trilling boven een grens."
+        },
+        {
+          "q": "Welke beweringen over het voorspellen van de resterende levensduur kloppen? Kies alle juiste.",
+          "kind": "all",
+          "options": [
+            "Het is gesuperviseerd: het heeft veel storingen nodig met de data die eraan voorafgingen",
+            "Het werkt op data van normaal draaien, zoals anomaliedetectie",
+            "Weinig fabrieken hebben genoeg storingsdata voor één type installatie",
+            "Het werkt goed op installaties die lang voor uitval worden gerepareerd",
+            "Series van gelijke installaties kunnen genoeg storingsdata geven"
+          ],
+          "answers": [
+            "Het is gesuperviseerd: het heeft veel storingen nodig met de data die eraan voorafgingen",
+            "Weinig fabrieken hebben genoeg storingsdata voor één type installatie",
+            "Series van gelijke installaties kunnen genoeg storingsdata geven"
+          ],
+          "why": "De tijd tot uitval voorspellen is een gesuperviseerde taak die storingen met hun aanloop nodig heeft. Vroeg repareren haalt precies die voorbeelden weg, daarom helpen series van gelijke installaties."
+        },
+        {
+          "q": "Een fabriek zet trillingssensoren en een anomalie-alert op twaalf reductoren, maar niemand bepaalt wie een alert checkt of hoe snel. Wat is het waarschijnlijke resultaat?",
+          "options": [
+            "De reductoren hebben minder reparaties nodig omdat ze worden gemeten",
+            "Alerts komen binnen en niemand handelt er op tijd op",
+            "Het model leert zelf wie een alert moet checken",
+            "De sensoren vervangen de rondes van de monteurs"
+          ],
+          "answer": "Alerts komen binnen en niemand handelt er op tijd op",
+          "why": "Een waarschuwing loont alleen als iemand checkt en genoeg tijd heeft om de reparatie te plannen. Sensoren alleen veranderen niets, daarom komt het plan om te handelen eerst."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke onderhoudsstrategie aan het moment waarop hij ingrijpt.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Reactief",
+              "Als de machine kapotgaat"
+            ],
+            [
+              "Preventief",
+              "Op vaste intervallen"
+            ],
+            [
+              "Toestandsafhankelijk",
+              "Als een gemeten toestand een grens passeert"
+            ],
+            [
+              "Voorspellend",
+              "Als data en modellen een storing voorspellen"
+            ]
+          ],
+          "why": "De strategieën verschillen in wat het werk in gang zet: een storing, de kalender, een gemeten grens of een voorspelling."
         }
       ],
       "situation": {
@@ -3033,28 +3284,108 @@ export default {
           "why": "Hoogstens 0,3 van de 2 procentpunt kunnen echte fouten zijn; de rest is onterechte afkeur."
         }
       ],
-      "teach": [
-        "Regelgebaseerde vision gebruikt verlichting, optiek, een camera en vaste algoritmes die een engineer instelt: een diameter meten, checken of een onderdeel aanwezig is, een code lezen. Dat is nauwkeurig en uitlegbaar, en vraagt een stabiel product.\n\nAI-vision gebruikt deep learning, een vorm van gesuperviseerd leren: een neuraal netwerk leert van gelabelde voorbeeldbeelden en kan wisselende cosmetische fouten aan, zoals krassen op een gestructureerd oppervlak, waar vaste regels falen. Gebruik regels voor alles wat je kunt meten, en AI voor uiterlijk.",
-        "Vision ziet niet wat de camera niet ziet: verborgen vlakken, inwendige fouten, of gebreken kleiner dan de resolutie. Een gangbare vuistregel is dat een fout minstens zo’n drie pixels moet beslaan om hem betrouwbaar te vinden.\n\nVerlichting beslist meer dan software; mensen uit het vak zeggen dat de meeste visionprojecten op de verlichting stranden, niet op het algoritme.",
-        "Er zijn twee soorten fouten. Onterechte afkeur gooit een goed deel weg en kost geld. Een escape laat een fout deel door en kost de klant. Schuif je de drempel (threshold), de score waarboven een deel wordt afgekeurd, dan ruil je de ene fout tegen de andere.\n\nZijn fouten zeldzaam, dan is zelfs bij een goed systeem het meeste afgekeurde goed: bij 0,5% fouten, 99% detectie en 1% onterechte afkeur is ongeveer tweederde van de afgekeurde delen goed.",
-        "AI heeft trainingsdata nodig: beelden van elk fouttype, met de normale variatie in materiaal en licht. Labelen, elk beeld markeren als goed of als een bepaald fouttype, is traag werk. Keurders zijn het bij twijfelgevallen vaak oneens, en het model leert die onenigheid mee.\n\nZeldzame fouten leveren weinig beelden op, en na nieuw materiaal of een nieuwe leverancier kan de prestatie wegdrijven: het model krijgt beelden die anders zijn dan zijn trainingsset.",
-        "Voordat je een systeem vertrouwt, laat je het in shadow mode draaien: het beoordeelt echte productie naast de huidige inspectie, maar niemand handelt op zijn oordeel. Vergelijk die twee wekenlang, over partijen en diensten heen.\n\nDe vraag die een zwakke claim blootlegt: “Wat zijn het escape-percentage en het percentage onterechte afkeur, gemeten op een blinde set van onze eigen bekende goede en foute delen?”"
+      "parts": [
+        {
+          "id": "kinds",
+          "title": "Regels of deep learning",
+          "teach": [
+            "Regelgebaseerde vision gebruikt verlichting, optiek, een camera en vaste algoritmes die een engineer instelt: een diameter meten, checken of een onderdeel aanwezig is, een code lezen. Dat is nauwkeurig en uitlegbaar, en vraagt een stabiel product.\n\nAI-vision gebruikt deep learning, een vorm van gesuperviseerd leren: een neuraal netwerk leert van gelabelde voorbeeldbeelden en kan wisselende cosmetische fouten aan, zoals krassen op een gestructureerd oppervlak, waar vaste regels falen. Gebruik regels voor alles wat je kunt meten, en AI voor uiterlijk."
+          ],
+          "why": [
+            "Een meting zoals een diameter heeft een duidelijk juist antwoord, dus een vaste regel doet het nauwkeurig en kan zichzelf verklaren. Cosmetische fouten variëren zonder nette regel, dus een model moet ze uit voorbeelden leren."
+          ],
+          "simpler": [
+            "Een gat meten met een kaliber is als een liniaal gebruiken: het antwoord is duidelijk en je kunt het uitleggen. Beoordelen of een houtoppervlak er mooi uitziet is meer een kwestie van smaak: je kunt de regel niet opschrijven, je leert hem door veel voorbeelden te zien. Regels om te meten, leren voor het uiterlijk."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "limits",
+          "title": "Wat een camera niet ziet",
+          "teach": [
+            "Vision ziet niet wat de camera niet ziet: verborgen vlakken, inwendige fouten, of gebreken kleiner dan de resolutie. Een gangbare vuistregel is dat een fout minstens zo’n drie pixels moet beslaan om hem betrouwbaar te vinden.\n\nVerlichting beslist meer dan software; mensen uit het vak zeggen dat de meeste visionprojecten op de verlichting stranden, niet op het algoritme."
+          ],
+          "why": [
+            "Een camera legt alleen vast welk licht hem bereikt. Is de zijde verborgen, is de fout kleiner dan een pixel, of verbergt het licht hem, dan komt de informatie nooit in het beeld, en geen software haalt haar terug."
+          ],
+          "simpler": [
+            "Denk aan een foto van een munt in een donkere kamer. Hoe slim de foto-app ook is, hij kan niet laten zien wat de camera nooit ontving. Goed licht, een vrij zicht en een groot genoeg gebrek komen eerst; de software komt daarna."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "errors",
+          "title": "Twee fouten, één drempel",
+          "teach": [
+            "Er zijn twee soorten fouten. Onterechte afkeur gooit een goed deel weg en kost geld. Een escape laat een fout deel door en kost de klant. Schuif je de drempel (threshold), de score waarboven een deel wordt afgekeurd, dan ruil je de ene fout tegen de andere.\n\nZijn fouten zeldzaam, dan is zelfs bij een goed systeem het meeste afgekeurde goed: bij 0,5% fouten, 99% detectie en 1% onterechte afkeur is ongeveer tweederde van de afgekeurde delen goed."
+          ],
+          "why": [
+            "Goede stuks zijn veel talrijker dan slechte, dus zelfs een klein aandeel onterechte afkeur daaronder is een groot getal naast de weinige echte fouten die je vangt. De drempel schuift tussen onterecht afkeuren en onterecht doorlaten."
+          ],
+          "simpler": [
+            "Een metaaldetector op een luchthaven piept bij veel onschuldige dingen, omdat bijna elke reiziger geen wapen draagt. Dus de meeste alarmen zijn vals alarm, ook al is het apparaat goed. Maak je hem minder gevoelig, dan zijn er minder valse alarmen, maar een echt wapen kan erdoor glippen."
+          ],
+          "ask": [
+            "r0",
+            "r2"
+          ]
+        },
+        {
+          "id": "training",
+          "title": "Trainingsdata en labels",
+          "teach": [
+            "AI heeft trainingsdata nodig: beelden van elk fouttype, met de normale variatie in materiaal en licht. Labelen, elk beeld markeren als goed of als een bepaald fouttype, is traag werk. Keurders zijn het bij twijfelgevallen vaak oneens, en het model leert die onenigheid mee.\n\nZeldzame fouten leveren weinig beelden op, en na nieuw materiaal of een nieuwe leverancier kan de prestatie wegdrijven: het model krijgt beelden die anders zijn dan zijn trainingsset."
+          ],
+          "why": [
+            "Het model kopieert de labels die het te zien krijgt, inclusief de onenigheid van de inspecteurs. Het herkent alleen wat de trainingsbeelden bevatten, dus zeldzame fouten en nieuwe materialen vallen buiten wat het leerde."
+          ],
+          "simpler": [
+            "Een nieuwe collega leert van de voorbeelden die je hem laat zien. Wijzen twee ervaren collega’s hetzelfde stuk aan en zeggen ze iets anders, dan leert hij de verwarring. Ziet hij een bepaalde fout nooit, dan herkent hij hem niet als hij komt."
+          ],
+          "ask": [
+            "r5"
+          ]
+        },
+        {
+          "id": "shadow",
+          "title": "Shadow mode",
+          "teach": [
+            "Voordat je een systeem vertrouwt, laat je het in shadow mode draaien: het beoordeelt echte productie naast de huidige inspectie, maar niemand handelt op zijn oordeel. Vergelijk die twee wekenlang, over partijen en diensten heen.\n\nDe vraag die een zwakke claim blootlegt: “Wat zijn het escape-percentage en het percentage onterechte afkeur, gemeten op een blinde set van onze eigen bekende goede en foute delen?”"
+          ],
+          "why": [
+            "Het systeem wordt vergeleken met de huidige inspectie op echte productie voor iemand ervan afhangt. Fouten kosten dan niets, en weken data over batches laten de echte escape- en onterechte-afkeurpercentages zien."
+          ],
+          "simpler": [
+            "Een nieuwe piloot vliegt met een instructeur naast zich voor hij alleen vliegt. De leerling neemt zelf beslissingen, maar de instructeur houdt de knuppel vast. Shadow mode laat de camera echte stukken beoordelen terwijl de inspecteurs de leiding houden, tot je zijn staat van dienst vertrouwt."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Een leverancier demonstreert bij je klant een AI-inspectiesysteem voor gelakte panelen. Op de slide staat “99,5% nauwkeurigheid”. Het foutpercentage van de klant is ongeveer 1%. De demo gebruikte 400 beelden die de leverancier vorige maand bij een bezoek zelf uitkoos.\n\nDe plantmanager wil de order tekenen en twee van de drie keurders op de lakstraat weghalen.",
+            "ask": "Wat zou jij nu doen?",
+            "reveal": "Laat zien dat nauwkeurigheid weinig zegt bij 1% fouten: een systeem dat elk paneel goedkeurt, is al 99% nauwkeurig. Vraag om twee aparte getallen: welk deel van de echte fouten hij vangt, en welk deel van de goede panelen hij afkeurt.\n\nLaat die meten op een blinde set van je eigen panelen, met elk fouttype uit je foutencatalogus, gelabeld door keurders die het eerst eens zijn geworden over de twijfelgevallen. Laat het systeem daarna een aantal weken in shadow mode naast de keurders draaien, over verschillende materiaalpartijen en diensten. Beslis pas daarna over de bezetting, met het escape-percentage op tafel."
+          },
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Een leverancier demonstreert bij je klant een AI-inspectiesysteem voor gelakte panelen. Op de slide staat “99,5% nauwkeurigheid”. Het foutpercentage van de klant is ongeveer 1%. De demo gebruikte 400 beelden die de leverancier vorige maand bij een bezoek zelf uitkoos.\n\nDe plantmanager wil de order tekenen en twee van de drie keurders op de lakstraat weghalen.",
-        "ask": "Wat zou jij nu doen?",
-        "reveal": "Laat zien dat nauwkeurigheid weinig zegt bij 1% fouten: een systeem dat elk paneel goedkeurt, is al 99% nauwkeurig. Vraag om twee aparte getallen: welk deel van de echte fouten hij vangt, en welk deel van de goede panelen hij afkeurt.\n\nLaat die meten op een blinde set van je eigen panelen, met elk fouttype uit je foutencatalogus, gelabeld door keurders die het eerst eens zijn geworden over de twijfelgevallen. Laat het systeem daarna een aantal weken in shadow mode naast de keurders draaien, over verschillende materiaalpartijen en diensten. Beslis pas daarna over de bezetting, met het escape-percentage op tafel."
-      },
       "said": "Wat engineers zeggen: “Negenennegentig procent nauwkeurigheid zegt niks als één procent van de delen fout is. Geef me het escape-percentage.”",
       "recall": [
         {
-          "q": "Een lijn maakt 20.000 delen met 0,5% fouten. De camera vangt 98% van de fouten en keurt 1% van de goede delen onterecht af. Hoeveel goede delen keurt hij af?",
-          "number": 199,
-          "tolerance": 2,
-          "unit": "delen",
-          "hint": "Reken eerst uit hoeveel van de 20.000 delen goed zijn, en pas dan het percentage onterechte afkeur toe.",
-          "why": "20.000 × 99,5% = 19.900 goede delen × 1% = 199, tegen 98 gevangen echte fouten."
+          "q": "Een lijn heeft 0,5% fouten. De camera vangt bijna elke fout en keurt 1% van de goede stuks onterecht af. Wat geldt voor de stuks die hij afkeurt?",
+          "why": "Bij 0,5% fouten is 1% van de vele goede stuks meer dan de weinige gevangen fouten: zo’n twee derde van de afgekeurde stuks is goed. Daarom vraag je om beide foutpercentages.",
+          "options": [
+            "De meeste zijn echte fouten, want de camera is goed in het vinden van fouten",
+            "De meeste zijn goede stuks, want goede stuks zijn veel talrijker dan slechte",
+            "Ongeveer de helft is goed en de helft is een echte fout",
+            "Het zijn echte fouten zodra de drempel goed is ingesteld"
+          ],
+          "answer": "De meeste zijn goede stuks, want goede stuks zijn veel talrijker dan slechte"
         },
         {
           "q": "Een fabriek wil een inspectietaak automatiseren. Welke taak past beter bij regelgebaseerde vision dan bij AI?",
@@ -3088,6 +3419,65 @@ export default {
           ],
           "answer": "Hij beoordeelt echte delen, maar niemand handelt erop",
           "why": "In shadow mode vergelijk je het systeem met de bestaande inspectie op echte productie, zonder risico op escapes."
+        },
+        {
+          "q": "Welke van deze dingen zijn beperkingen van een visionsysteem? Kies alle juiste.",
+          "kind": "all",
+          "options": [
+            "Het kan de verborgen zijde van een stuk niet zien",
+            "Een beter algoritme maakt onstabiel licht goed",
+            "Een gebrek kleiner dan de resolutie kan gemist worden",
+            "Inwendige fouten verschijnen als het algoritme goed genoeg is",
+            "Slecht licht kan een project meer breken dan de software"
+          ],
+          "answers": [
+            "Het kan de verborgen zijde van een stuk niet zien",
+            "Een gebrek kleiner dan de resolutie kan gemist worden",
+            "Slecht licht kan een project meer breken dan de software"
+          ],
+          "why": "De camera legt alleen vast wat hem bereikt: verborgen zijden, gebreken onder ongeveer drie pixels en slecht licht verliezen informatie voordat software begint."
+        },
+        {
+          "q": "Welke van deze dingen laten een AI-inspectiesysteem slechter presteren dan verwacht? Kies alle juiste.",
+          "kind": "all",
+          "options": [
+            "Weinig voorbeeldbeelden van een zeldzame fout",
+            "Trainingsbeelden die de normale variatie in materiaal en licht dekken",
+            "Inspecteurs die het oneens zijn over grensgevallen",
+            "Labels waarover afspraken zijn gemaakt voordat de beelden werden gemarkeerd",
+            "Een nieuwe leverancier wiens materiaal er anders uitziet dan de trainingsbeelden"
+          ],
+          "answers": [
+            "Weinig voorbeeldbeelden van een zeldzame fout",
+            "Inspecteurs die het oneens zijn over grensgevallen",
+            "Een nieuwe leverancier wiens materiaal er anders uitziet dan de trainingsbeelden"
+          ],
+          "why": "Het model kan alleen kopiëren wat het te zien kreeg: te weinig beelden, inconsistente labels en onbekend materiaal verzwakken het. Gevarieerde trainingsbeelden en afgesproken labels helpen."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke term aan zijn betekenis.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Onterechte afkeur",
+              "Een goed stuk weggooien"
+            ],
+            [
+              "Escape",
+              "Een slecht stuk doorlaten"
+            ],
+            [
+              "Labelen",
+              "Elk beeld markeren als goed of als een specifieke fout"
+            ],
+            [
+              "Shadow mode",
+              "Echte productie beoordelen zonder dat iemand op de uitkomst handelt"
+            ]
+          ],
+          "why": "Onterechte afkeur kost geld, een escape kost de klant, labelen leert het model, en shadow mode test het veilig op echte stuks."
         }
       ],
       "situation": {
@@ -3145,19 +3535,96 @@ export default {
           "why": "Gemiddelden verbergen de interactie: zonder buffer lopen machines leeg en blokkeren ze elkaar."
         }
       ],
-      "teach": [
-        "“Digital twin” dekt heel verschillende dingen: een 3D-CAD-model, het technische ontwerp op het scherm; virtuele inbedrijfstelling, PLC-code testen op een gesimuleerde machine voordat de echte er staat; een discrete-event-simulatie (DES) van de materiaalstroom, in tools als Plant Simulation, FlexSim of AnyLogic; een fysisch model van een proces; of een live model dat met realtime data gevoed wordt.\n\nVraag altijd welke er bedoeld wordt. Anders dan een machine-learningmodel zijn de meeste twins gebouwd uit natuurkunde of stroomlogica, niet geleerd uit data.",
-        "DES helpt als variatie en interactie ertoe doen: storingen, omstellingen, buffers, gedeelde operators of AGV’s (automatisch geleide voertuigen), productmix. Een spreadsheet rekent met gemiddelden en mist blokkeren (een machine kan zijn deel niet kwijt) en leeglopen (hij wacht op delen).\n\nTwee machines achter elkaar zonder buffer, met 90% en 85% beschikbaarheid, geven ongeveer 0,90 × 0,85 = 76,5% (een gangbare benadering). Een buffer wint een deel terug; het model vertelt hoe groot die moet zijn.",
-        "Validatie betekent nagaan of het model de huidige werkelijkheid nabootst, voordat je zijn antwoorden over morgen vertrouwt.\n\nBouw eerst de huidige lijn en check dat die de output van vandaag binnen een paar procent geeft. Voed het met echte verdelingen van cyclustijden en storingen, niet met gemiddelden: een machine die gemiddeld 30 seconden doet maar soms 90, gedraagt zich heel anders dan een die altijd 30 doet.",
-        "Een simulatie met willekeurige storingen geeft elke run een ander antwoord. Eén replicatie is zo’n run; draai er veel, vaak 10 tot 30 of meer, want één run bewijst niets, en rapporteer de spreiding.\n\n“Tussen 940 en 1.080 stuks per dienst” is eerlijker dan “1.010”. Een directie die één getal hoort, behandelt het als een belofte.",
-        "Een model is speelgoed als er geen beslissing van afhangt, als een spreadsheet het antwoord al geeft, als de data om het te voeden niet bestaan, of als het een mooie 3D-animatie is die niemand bijwerkt. Een stroommodel kost vaak weken; een live twin maanden plus doorlopend onderhoud.\n\nDe vraag die speelgoed blootlegt: “Welke beslissing gaat dit model veranderen, en hoe heb je het tegen de huidige lijn gevalideerd?”"
+      "parts": [
+        {
+          "id": "kinds",
+          "title": "Veel soorten digital twin",
+          "teach": [
+            "“Digital twin” dekt heel verschillende dingen: een 3D-CAD-model, het technische ontwerp op het scherm; virtuele inbedrijfstelling, PLC-code testen op een gesimuleerde machine voordat de echte er staat; een discrete-event-simulatie (DES) van de materiaalstroom, in tools als Plant Simulation, FlexSim of AnyLogic; een fysisch model van een proces; of een live model dat met realtime data gevoed wordt.\n\nVraag altijd welke er bedoeld wordt. Anders dan een machine-learningmodel zijn de meeste twins gebouwd uit natuurkunde of stroomlogica, niet geleerd uit data."
+          ],
+          "why": [
+            "Het woord twin wordt gebruikt voor elk computermodel van een machine of lijn. Modellen verschillen in wat ze nabootsen en welke vraag ze kunnen beantwoorden, dus je kunt er geen beoordelen tot je weet welke soort het is."
+          ],
+          "simpler": [
+            "Het woord voertuig kan een fiets, een auto of een vliegtuig betekenen. Je moet weten welke, voor je kunt zeggen of het bij je reis past. Digital twin is zo’n woord: een tekening, een test van de besturingssoftware, een stroommodel of een live model, elk goed voor iets anders."
+          ],
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "des",
+          "title": "Wanneer simulatie wint van een spreadsheet",
+          "teach": [
+            "DES helpt als variatie en interactie ertoe doen: storingen, omstellingen, buffers, gedeelde operators of AGV’s (automatisch geleide voertuigen), productmix. Een spreadsheet rekent met gemiddelden en mist blokkeren (een machine kan zijn deel niet kwijt) en leeglopen (hij wacht op delen).\n\nTwee machines achter elkaar zonder buffer, met 90% en 85% beschikbaarheid, geven ongeveer 0,90 × 0,85 = 76,5% (een gangbare benadering). Een buffer wint een deel terug; het model vertelt hoe groot die moet zijn."
+          ],
+          "why": [
+            "Gemiddelden verbergen hoe machines elkaar beïnvloeden. Stopt de ene machine, dan verhongert de volgende of wordt de vorige geblokkeerd, en die kettingeffecten zie je niet in een spreadsheet van gemiddelden."
+          ],
+          "simpler": [
+            "Denk aan twee kassières achter elkaar in een supermarkt. Is de eerste traag, dan wacht de tweede zonder iets te scannen; stopt de tweede, dan loopt de rij terug tot bij de eerste. De gemiddelde snelheid van elke kassière verbergt dat. Een simulatie speelt de rij uit, met pauzes en drukte."
+          ],
+          "ask": [
+            "r0",
+            "r1"
+          ]
+        },
+        {
+          "id": "valid",
+          "title": "Validatie",
+          "teach": [
+            "Validatie betekent nagaan of het model de huidige werkelijkheid nabootst, voordat je zijn antwoorden over morgen vertrouwt.\n\nBouw eerst de huidige lijn en check dat die de output van vandaag binnen een paar procent geeft. Voed het met echte verdelingen van cyclustijden en storingen, niet met gemiddelden: een machine die gemiddeld 30 seconden doet maar soms 90, gedraagt zich heel anders dan een die altijd 30 doet."
+          ],
+          "why": [
+            "Een model dat de lijn van vandaag niet kan nabootsen heeft geen recht te voorspellen wat morgen gebeurt. Echte spreiding in cyclustijd telt, want een machine die soms erg traag is gedraagt zich anders dan een gestage met hetzelfde gemiddelde."
+          ],
+          "simpler": [
+            "Voor je een weermodel voor volgende week vertrouwt, controleer je of het vorige week had voorspeld. Een model dat die controle niet haalt, kun je niet vertrouwen met een wat-als. Bouw voor de lijn eerst de situatie van vandaag en kijk of die de output van vandaag maakt."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "reps",
+          "title": "Replicaties en bandbreedtes",
+          "teach": [
+            "Een simulatie met willekeurige storingen geeft elke run een ander antwoord. Eén replicatie is zo’n run; draai er veel, vaak 10 tot 30 of meer, want één run bewijst niets, en rapporteer de spreiding.\n\n“Tussen 940 en 1.080 stuks per dienst” is eerlijker dan “1.010”. Een directie die één getal hoort, behandelt het als een belofte."
+          ],
+          "why": [
+            "Toevallige storingen maken elke run anders, zoals bij dobbelstenen gooien. Eén worp zegt weinig over de kansen; veel worpen tonen het bereik. Eén getal uit één run verbergt die spreiding."
+          ],
+          "simpler": [
+            "Gooi je een dobbelsteen één keer en krijg je een zes, dan kun je niet zeggen wat de gemiddelde worp is. Je gooit vaak en kijkt naar het bereik. Een simulatierun is één worp. Meld het bereik, tussen een laag en een hoog getal, niet één gelukkige waarde."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "toy",
+          "title": "Wanneer een model speelgoed is",
+          "teach": [
+            "Een model is speelgoed als er geen beslissing van afhangt, als een spreadsheet het antwoord al geeft, als de data om het te voeden niet bestaan, of als het een mooie 3D-animatie is die niemand bijwerkt. Een stroommodel kost vaak weken; een live twin maanden plus doorlopend onderhoud.\n\nDe vraag die speelgoed blootlegt: “Welke beslissing gaat dit model veranderen, en hoe heb je het tegen de huidige lijn gevalideerd?”"
+          ],
+          "why": [
+            "Een model kost tijd om te bouwen en bij te houden. Het verdient zich alleen terug als zijn antwoord een beslissing verandert, als een spreadsheet dat antwoord niet kan geven, en als de data om het te voeden bestaan."
+          ],
+          "simpler": [
+            "Een prachtige maquette van een huis is leuk om te zien. Hij is alleen nuttig als hij je helpt iets te beslissen, zoals waar de trap komt. Een digitaal model werkt zo: vraag eerst welke beslissing het gaat veranderen."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Een klant plant een robotcel van €2 miljoen. De integrator laat een simulatie zien met een vloeiende 3D-animatie: 1.200 stuks per dienst, ruim boven de 1.000 die nodig zijn.\n\nJe vraagt naar de aannames. Het model heeft geen storingen, een vaste cyclustijd, geen omstellingen, en AGV’s die het materiaal altijd op tijd brengen. De integrator noemt dat “standaard voor een conceptstudie”.",
+            "ask": "Wat zou jij nu doen?",
+            "reveal": "Vraag om een tweede run met de werkelijkheid erin: storingsdata (MTBF en MTTR, de gemiddelde tijd tussen storingen en de gemiddelde hersteltijd) van robots en opspanningen, spreiding in cyclustijd, de echte productmix en omstellingen, en vertraging van de AGV’s. Vraag om veel replicaties en een bandbreedte van de output, niet één getal. Laat de modelleur de aanpak waar mogelijk eerst valideren op een bestaande cel.\n\nReken erop dat de output zakt, misschien onder de 1.000. Gebruik het model daarna waar het goed in is: de buffergrootte, het aantal AGV’s of een tweede grijper bepalen, voordat het geld is uitgegeven."
+          },
+          "ask": [
+            "r5"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Een klant plant een robotcel van €2 miljoen. De integrator laat een simulatie zien met een vloeiende 3D-animatie: 1.200 stuks per dienst, ruim boven de 1.000 die nodig zijn.\n\nJe vraagt naar de aannames. Het model heeft geen storingen, een vaste cyclustijd, geen omstellingen, en AGV’s die het materiaal altijd op tijd brengen. De integrator noemt dat “standaard voor een conceptstudie”.",
-        "ask": "Wat zou jij nu doen?",
-        "reveal": "Vraag om een tweede run met de werkelijkheid erin: storingsdata (MTBF en MTTR, de gemiddelde tijd tussen storingen en de gemiddelde hersteltijd) van robots en opspanningen, spreiding in cyclustijd, de echte productmix en omstellingen, en vertraging van de AGV’s. Vraag om veel replicaties en een bandbreedte van de output, niet één getal. Laat de modelleur de aanpak waar mogelijk eerst valideren op een bestaande cel.\n\nReken erop dat de output zakt, misschien onder de 1.000. Gebruik het model daarna waar het goed in is: de buffergrootte, het aantal AGV’s of een tweede grijper bepalen, voordat het geld is uitgegeven."
-      },
       "said": "Wat engineers zeggen: “Mooie animatie. Heeft iemand hem al gedraaid met de echte storingsdata?”",
       "recall": [
         {
@@ -3200,6 +3667,59 @@ export default {
           ],
           "answer": "De PLC-code testen op een gesimuleerde machine",
           "why": "Je vindt logicafouten voordat de echte machine klaar is, en de opstart op locatie gaat sneller."
+        },
+        {
+          "q": "Welke beweringen over replicaties en het melden van een simulatieresultaat kloppen? Kies alle juiste.",
+          "kind": "all",
+          "options": [
+            "Eén run met toevallige storingen geeft één mogelijke uitkomst",
+            "Eén run is genoeg als de animatie er gladjes uitziet",
+            "Veel replicaties, vaak tien tot dertig of meer, tonen de spreiding",
+            "Een bestuur dat één getal hoort, ziet het als een ruwe schatting",
+            "Een bandbreedte is eerlijker dan één getal"
+          ],
+          "answers": [
+            "Eén run met toevallige storingen geeft één mogelijke uitkomst",
+            "Veel replicaties, vaak tien tot dertig of meer, tonen de spreiding",
+            "Een bandbreedte is eerlijker dan één getal"
+          ],
+          "why": "Elke run is één mogelijke uitkomst, dus je hebt veel replicaties nodig en meld je het bereik. Een bestuur dat één getal hoort ziet het als een belofte, niet als een schatting."
+        },
+        {
+          "q": "Een klant wil een 3D-model van de hele fabriek, live bijgewerkt, maar niemand kan een beslissing noemen die het zou veranderen. Wat zeg je?",
+          "options": [
+            "Bouw het meteen, want een live model verdient zich vanzelf terug",
+            "Noem de beslissing die het verandert; zonder is het speelgoed",
+            "Bouw eerst de 3D-animatie en zoek later beslissingen",
+            "Wacht tot de sensoren voor een live feed beschikbaar zijn"
+          ],
+          "answer": "Noem de beslissing die het verandert; zonder is het speelgoed",
+          "why": "Een model dat geen beslissing verandert kost tijd en geeft niets terug. Een live twin kost bovendien maanden en onderhoud, dus de beslissing komt eerst."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke soort digital twin aan wat het is.",
+          "kind": "match",
+          "pairs": [
+            [
+              "3D CAD-model",
+              "Het technische ontwerp op het scherm"
+            ],
+            [
+              "Virtuele inbedrijfstelling",
+              "PLC-code testen op een gesimuleerde machine voor de echte bestaat"
+            ],
+            [
+              "Discrete-event-simulatie",
+              "Een model van materiaalstroom met storingen en buffers"
+            ],
+            [
+              "Live twin",
+              "Een model gevoed met realtime data uit de fabriek"
+            ]
+          ],
+          "why": "De naam dekt verschillende dingen: een ontwerp, een test van besturingscode, een stroommodel met variatie en een live gevoed model. Vraag altijd welk bedoeld wordt."
         }
       ],
       "situation": {

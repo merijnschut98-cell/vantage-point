@@ -2812,26 +2812,105 @@ export default {
           "why": "A model learns from examples. With two cases of the defect there is nothing reliable to learn from."
         }
       ],
-      "teach": [
-        "Artificial intelligence (AI) is a broad name for computers doing tasks that seem to need intelligence. Machine learning (ML) is the part where the computer learns a pattern from examples instead of following rules a person wrote.\n\nA rule: “reject if the diameter is over 10.05 mm.” Machine learning: show the computer thousands of past batches with their settings and outcome, and let it find which settings go with scrap.",
-        "Supervised learning learns from examples with the answer attached, the label: this batch was good, that one scrap; this bearing failed after 400 hours. It then predicts the label for new cases.\n\nUnsupervised learning gets no labels. It finds structure on its own: groups of similar products, or data points that do not fit the usual pattern. That helps when you have few or no examples of the problem you are looking for.",
-        "A model is only as good as its data. You need enough examples of what you want to predict, labels you can trust, and data that cover normal variation: shifts, materials, seasons.\n\nTo check a model honestly, keep part of the data apart as a test set, often 20 to 30%, and never let the model see it during training. Its score on the test set is what to expect on new data.",
-        "Overfitting is when a model learns the training data by heart, noise included, instead of the real pattern. It scores brilliantly on data it has seen and poorly on new data. Warning signs: a big gap between training and test scores, and many inputs with few examples.\n\nThe cure: more data, a simpler model, and testing on data from a later period, as the model will meet it in real use.",
-        "The EU AI Act (Regulation (EU) 2024/1689) sorts AI by risk. Most plant uses, such as scrap prediction or maintenance, carry few specific duties; AI that judges or monitors workers counts as high-risk. The Digital Omnibus on AI (Regulation (EU) 2026/1744) moved high-risk duties to December 2027, and to August 2028 for AI built into regulated products such as machinery. Check the current text before relying on dates.\n\nThe sharp question for any model: “How did it score on data it never saw?”"
+      "parts": [
+        {
+          "id": "what",
+          "title": "Learning instead of rules",
+          "teach": [
+            "Artificial intelligence (AI) is a broad name for computers doing tasks that seem to need intelligence. Machine learning (ML) is the part where the computer learns a pattern from examples instead of following rules a person wrote.\n\nA rule: “reject if the diameter is over 10.05 mm.” Machine learning: show the computer thousands of past batches with their settings and outcome, and let it find which settings go with scrap."
+          ],
+          "why": [
+            "A fixed rule can only catch what its author thought of. When many settings interact in ways nobody listed, a computer can compare thousands of past cases and find the combinations that went with scrap."
+          ],
+          "simpler": [
+            "A new cook follows a recipe step by step: that is a rule. An experienced cook has tasted thousands of dishes and feels when something is off without a written rule. Machine learning is the second kind: the computer builds its feel from many examples."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "labels",
+          "title": "With labels and without",
+          "teach": [
+            "Supervised learning learns from examples with the answer attached, the label: this batch was good, that one scrap; this bearing failed after 400 hours. It then predicts the label for new cases.\n\nUnsupervised learning gets no labels. It finds structure on its own: groups of similar products, or data points that do not fit the usual pattern. That helps when you have few or no examples of the problem you are looking for."
+          ],
+          "why": [
+            "Learning needs feedback. With the answer attached to each example the computer can check its guesses and improve; without answers it can only look for patterns, such as groups or odd points."
+          ],
+          "simpler": [
+            "A child learns the word dog from being told which animals are dogs: that is learning with labels. Another child is given a pile of animal photos and sorts them into piles of similar ones, without knowing any names. That is learning without labels."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "data",
+          "title": "Good data and a test set",
+          "teach": [
+            "A model is only as good as its data. You need enough examples of what you want to predict, labels you can trust, and data that cover normal variation: shifts, materials, seasons.\n\nTo check a model honestly, keep part of the data apart as a test set, often 20 to 30%, and never let the model see it during training. Its score on the test set is what to expect on new data."
+          ],
+          "why": [
+            "A model learns only what is in its examples, so gaps in the data become gaps in the model. A score on data it learned from shows only memory, so a test set is kept apart."
+          ],
+          "simpler": [
+            "A teacher who gives the exam the same questions as the homework cannot tell who understood and who learned the answers by heart. A test set is the new exam: questions the pupil has not seen. Its score shows what to expect in real use."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "overfit",
+          "title": "Overfitting",
+          "teach": [
+            "Overfitting is when a model learns the training data by heart, noise included, instead of the real pattern. It scores brilliantly on data it has seen and poorly on new data. Warning signs: a big gap between training and test scores, and many inputs with few examples.\n\nThe cure: more data, a simpler model, and testing on data from a later period, as the model will meet it in real use."
+          ],
+          "why": [
+            "A flexible model with few examples can fit every wiggle, including random ones. Those wiggles do not come back in new data, so the score falls when the model meets the real world."
+          ],
+          "simpler": [
+            "A pupil who memorises last year’s exam answers scores perfectly on that exam and badly on a new one. He learned the answers, not the subject. Overfitting is the same: the model memorises the training data, noise included, instead of the pattern."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "An analyst at a moulding plant builds a model that predicts scrap from 40 machine settings, using 600 batches. On those 600 batches it is right 97% of the time. The plant manager wants to use it from tomorrow.\n\nStep 1: ask how it scores on batches it has not seen. The analyst tests it on last month’s 150 batches: 71%. Step 2: the drop from 97% to 71% points to overfitting: 40 inputs, only 600 examples. Step 3: compare with the simplest possible model: always predicting “good” is right 92% of the time, so the model is worse than doing nothing. Step 4: simplify to the 5 settings process engineers think matter, and test again on last month."
+          },
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "law",
+          "title": "The EU AI Act",
+          "teach": [
+            "The EU AI Act (Regulation (EU) 2024/1689) sorts AI by risk. Most plant uses, such as scrap prediction or maintenance, carry few specific duties; AI that judges or monitors workers counts as high-risk. The Digital Omnibus on AI (Regulation (EU) 2026/1744) moved high-risk duties to December 2027, and to August 2028 for AI built into regulated products such as machinery. Check the current text before relying on dates.\n\nThe sharp question for any model: “How did it score on data it never saw?”"
+          ],
+          "why": [
+            "The law sorts AI by how much harm it can do to people. Judging or monitoring workers can affect their pay and jobs, so it gets stricter duties than predicting scrap, which affects a process."
+          ],
+          "simpler": [
+            "Traffic rules are stricter for a lorry than for a bicycle, because a lorry can do more harm. The EU AI Act works the same way: AI that judges people at work gets stricter rules than AI that predicts scrap. Dates may move, so check the current text."
+          ],
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "An analyst at a moulding plant builds a model that predicts scrap from 40 machine settings, using 600 batches. On those 600 batches it is right 97% of the time. The plant manager wants to use it from tomorrow.\n\nStep 1: ask how it scores on batches it has not seen. The analyst tests it on last month’s 150 batches: 71%. Step 2: the drop from 97% to 71% points to overfitting: 40 inputs, only 600 examples. Step 3: compare with the simplest possible model: always predicting “good” is right 92% of the time, so the model is worse than doing nothing. Step 4: simplify to the 5 settings process engineers think matter, and test again on last month."
-      },
       "said": "What the data scientist says: “Ninety-seven percent on the training data means nothing. Show me last month.”",
       "recall": [
         {
-          "q": "You have 2,400 batch records and keep 20% apart as a test set. How many records does the model train on?",
-          "number": 1920,
-          "tolerance": 0.5,
-          "unit": "records",
-          "hint": "The test share is held back; the model trains on everything else.",
-          "why": "20% of 2,400 = 480 for testing, so 2,400 − 480 = 1,920 for training."
+          "q": "An analyst keeps a fifth of 2,400 batch records apart as a test set and trains the model on the rest. What is the test set for?",
+          "why": "Records the model never saw show what to expect on new data. If it were trained on them, the score would only show how well it remembered.",
+          "options": [
+            "To give the model extra examples to learn from during training",
+            "To give an honest score on data the model never saw",
+            "To store the labels in a separate place from the data",
+            "To make the training of the model run faster"
+          ],
+          "answer": "To give an honest score on data the model never saw"
         },
         {
           "q": "What is the difference between supervised and unsupervised learning?",
@@ -2865,6 +2944,48 @@ export default {
           ],
           "answer": "AI ranking operators on performance",
           "why": "AI used to evaluate or monitor workers is listed as high-risk; process and machine uses mostly are not."
+        },
+        {
+          "q": "Which of these are machine learning rather than a fixed rule? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "A model finds which settings go with scrap from thousands of past batches",
+            "A person writes the rule: stop the line when the temperature is over a limit",
+            "A model learns from labelled images which parts are scratched",
+            "A rule rejects a part when its diameter is over 10.05 mm",
+            "A model groups similar products by itself, without labels"
+          ],
+          "answers": [
+            "A model finds which settings go with scrap from thousands of past batches",
+            "A model learns from labelled images which parts are scratched",
+            "A model groups similar products by itself, without labels"
+          ],
+          "why": "Machine learning finds a pattern from examples, with or without labels. A rule that a person wrote, such as a limit, is not learned."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to its meaning.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Machine learning",
+              "The computer learns a pattern from examples"
+            ],
+            [
+              "Label",
+              "The answer attached to an example"
+            ],
+            [
+              "Test set",
+              "Data kept apart that the model never sees in training"
+            ],
+            [
+              "Overfitting",
+              "Learning the training data by heart, noise included"
+            ]
+          ],
+          "why": "Machine learning finds patterns from examples, a label is the answer attached to one, a test set is held apart for an honest score, and overfitting is learning the noise."
         }
       ],
       "situation": {
@@ -2922,17 +3043,94 @@ export default {
           "why": "Predicting remaining life is supervised: it needs many failures with the data leading up to them."
         }
       ],
-      "teach": [
-        "Maintenance strategies range from reactive, fixing it when it breaks, and preventive, servicing at fixed intervals, to condition-based maintenance: servicing when a measured condition, such as vibration or temperature, crosses a limit. Predictive maintenance goes one step further: data and models forecast when a failure will develop, so the repair can be planned.\n\nThe P-F curve and choosing a strategy per asset are covered in Maintenance (eng.maintenance).",
-        "Anomaly detection is an unsupervised method: the model learns what normal looks like, such as the vibration pattern of a healthy compressor, and flags data that deviate. Because it needs only normal data, it works when failures are rare, which is almost always.\n\nThe flip side: an anomaly means “different”, not “broken”. A new product, a sensor that was moved or a cold morning can all look anomalous.",
-        "Predicting remaining useful life, the time until failure, is supervised and needs many examples of failures with the data leading up to them. Few plants have that for one asset type, because they repair before failure.\n\nSo most predictive maintenance starts as condition monitoring with smart limits or anomaly detection, and grows into prediction where fleets of similar assets give enough failure data.",
-        "Judge a model on two numbers. The detection rate: of the real developing faults, how many did it flag in time? Precision: of its alerts, how many were real? A model that flags everything has a perfect detection rate and terrible precision.\n\nThe warning must also come early enough: if spare parts take two weeks, a warning three days ahead saves little.",
-        "What experts argue about: buy a vendor’s ready-made model, or build on your own data. Vendor models know the asset type; your data know your conditions. Many sites start with simple vibration and temperature limits on the bottleneck before any AI.\n\nTypical failure: sensors installed, alerts flowing, nobody planned to act. The sharp question: “When it flags, who checks, how fast, and how many weeks of warning do we need?”"
+      "parts": [
+        {
+          "id": "strategies",
+          "title": "Four maintenance strategies",
+          "teach": [
+            "Maintenance strategies range from reactive, fixing it when it breaks, and preventive, servicing at fixed intervals, to condition-based maintenance: servicing when a measured condition, such as vibration or temperature, crosses a limit. Predictive maintenance goes one step further: data and models forecast when a failure will develop, so the repair can be planned.\n\nThe P-F curve and choosing a strategy per asset are covered in Maintenance (eng.maintenance)."
+          ],
+          "why": [
+            "Each step uses more information about the machine before acting: nothing, the calendar, a measurement, a forecast. More information lets you act later without risking a breakdown, but costs more to collect."
+          ],
+          "simpler": [
+            "Think of a car. You can drive until it breaks down, service it every year by the calendar, go to the garage when a warning light comes on, or have the garage predict from your driving when the brakes will wear out. Each step uses more information."
+          ],
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "anomaly",
+          "title": "Anomaly detection",
+          "teach": [
+            "Anomaly detection is an unsupervised method: the model learns what normal looks like, such as the vibration pattern of a healthy compressor, and flags data that deviate. Because it needs only normal data, it works when failures are rare, which is almost always.\n\nThe flip side: an anomaly means “different”, not “broken”. A new product, a sensor that was moved or a cold morning can all look anomalous."
+          ],
+          "why": [
+            "Failures are rare, but normal running is plentiful, so a model can learn what normal looks like. Anything far from that pattern is flagged, but “far from normal” covers harmless changes as well as faults."
+          ],
+          "simpler": [
+            "A night watchman who knows how the building sounds every night notices a strange noise without ever having heard a burglar. He cannot tell whether it is a burglar or a cat. He only knows it is different, so someone must go and look."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "rul",
+          "title": "Remaining useful life",
+          "teach": [
+            "Predicting remaining useful life, the time until failure, is supervised and needs many examples of failures with the data leading up to them. Few plants have that for one asset type, because they repair before failure.\n\nSo most predictive maintenance starts as condition monitoring with smart limits or anomaly detection, and grows into prediction where fleets of similar assets give enough failure data."
+          ],
+          "why": [
+            "To forecast a failure date, a model must have seen many failures and the data that came before them. Most plants repair early, so they hold few such examples for any one type of asset."
+          ],
+          "simpler": [
+            "A doctor can estimate how long a patient has left only if she has seen many similar patients through to the end. A machine nobody lets fail gives too few cases. So most plants start with simpler limits and grow towards prediction as examples gather."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "judge",
+          "title": "Detection rate and precision",
+          "teach": [
+            "Judge a model on two numbers. The detection rate: of the real developing faults, how many did it flag in time? Precision: of its alerts, how many were real? A model that flags everything has a perfect detection rate and terrible precision.\n\nThe warning must also come early enough: if spare parts take two weeks, a warning three days ahead saves little."
+          ],
+          "why": [
+            "A model can win on one number by cheating on the other: flagging everything finds every fault but buries the technicians. So both numbers are needed, plus enough time to get parts before the failure."
+          ],
+          "simpler": [
+            "A smoke detector that rings all the time never misses a fire, but nobody believes it. One that rarely rings may miss a fire. You need to know both how many fires it catches and how many of its alarms were real. A warning helps only if there is time to act."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "A food plant fits vibration sensors on 20 compressors and runs anomaly detection for a year. Results: 40 alerts, of which 10 were real developing faults. There were 12 real faults in total, so 2 were missed.\n\nStep 1, precision: 10 of 40 alerts were real, so 25%. Step 2, detection rate: 10 of 12 faults were flagged, so 83%. Step 3, value: each caught fault avoided an unplanned stop of about 6 hours; each false alert cost a technician one hour to check. Step 4: 25% precision is acceptable here, because a check is cheap and a stop is not. Step 5: tune to cut false alerts only if technicians start ignoring them."
+          },
+          "ask": [
+            "r0",
+            "r2"
+          ]
+        },
+        {
+          "id": "start",
+          "title": "Start simple, plan the action",
+          "teach": [
+            "What experts argue about: buy a vendor’s ready-made model, or build on your own data. Vendor models know the asset type; your data know your conditions. Many sites start with simple vibration and temperature limits on the bottleneck before any AI.\n\nTypical failure: sensors installed, alerts flowing, nobody planned to act. The sharp question: “When it flags, who checks, how fast, and how many weeks of warning do we need?”"
+          ],
+          "why": [
+            "A warning has value only if a person acts on it in time. Simple limits on the machine that matters most show quickly whether alerts lead to action, before an expensive model is bought."
+          ],
+          "simpler": [
+            "A fire alarm in a building with no fire plan just makes noise. Before fitting a clever system, decide who goes to look, how fast, and how much warning you need. Start simple on the most important machine and learn what works."
+          ],
+          "ask": [
+            "r5"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "A food plant fits vibration sensors on 20 compressors and runs anomaly detection for a year. Results: 40 alerts, of which 10 were real developing faults. There were 12 real faults in total, so 2 were missed.\n\nStep 1, precision: 10 of 40 alerts were real, so 25%. Step 2, detection rate: 10 of 12 faults were flagged, so 83%. Step 3, value: each caught fault avoided an unplanned stop of about 6 hours; each false alert cost a technician one hour to check. Step 4: 25% precision is acceptable here, because a check is cheap and a stop is not. Step 5: tune to cut false alerts only if technicians start ignoring them."
-      },
       "said": "What the maintenance engineer says: “An anomaly tells me it’s different. It doesn’t tell me it’s broken. Someone still has to go and look.”",
       "recall": [
         {
@@ -2975,6 +3173,59 @@ export default {
           ],
           "answer": "Condition-based maintenance",
           "why": "Condition-based maintenance acts on a measured condition, such as vibration over a limit."
+        },
+        {
+          "q": "Which statements about predicting remaining useful life are true? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "It is supervised: it needs many failures with the data leading up to them",
+            "It works from data of normal running alone, like anomaly detection",
+            "Few plants have enough failure data for one type of asset",
+            "It works well on assets that are repaired long before they fail",
+            "Fleets of similar assets can give enough failure data"
+          ],
+          "answers": [
+            "It is supervised: it needs many failures with the data leading up to them",
+            "Few plants have enough failure data for one type of asset",
+            "Fleets of similar assets can give enough failure data"
+          ],
+          "why": "Predicting the time to failure is a supervised task that needs failures with their lead-up. Repairing early removes exactly those examples, which is why fleets of similar assets help."
+        },
+        {
+          "q": "A plant fits vibration sensors and an anomaly alert on twelve gearboxes, but nobody decides who checks an alert or how fast. What is the most likely result?",
+          "options": [
+            "The gearboxes need fewer repairs because they are measured",
+            "Alerts arrive and nobody acts on them in time",
+            "The model learns by itself who should check an alert",
+            "The sensors replace the rounds of the technicians"
+          ],
+          "answer": "Alerts arrive and nobody acts on them in time",
+          "why": "A warning only pays when someone checks and has enough time to plan the repair. Sensors alone change nothing, which is why the plan to act comes first."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each maintenance strategy to when it acts.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Reactive",
+              "When the machine breaks"
+            ],
+            [
+              "Preventive",
+              "At fixed intervals"
+            ],
+            [
+              "Condition-based",
+              "When a measured condition crosses a limit"
+            ],
+            [
+              "Predictive",
+              "When data and models forecast a failure"
+            ]
+          ],
+          "why": "The strategies differ in what triggers the work: a breakdown, the calendar, a measured limit or a forecast."
         }
       ],
       "situation": {
@@ -3033,28 +3284,108 @@ export default {
           "why": "At most 0.3 of the 2 percentage points can be real defects; the rest are false rejects."
         }
       ],
-      "teach": [
-        "Rule-based vision uses lighting, optics, a camera and fixed algorithms that an engineer sets up: measure a diameter, check that a part is present, read a code. It is precise and explainable, and needs a stable product.\n\nAI vision uses deep learning, a form of supervised learning: a neural network learns from labelled example images and handles variable cosmetic defects, such as scratches on a textured surface, where fixed rules fail. Use rules for anything you can measure, and AI for appearance.",
-        "Vision cannot catch what the camera cannot see: hidden faces, inner defects, or flaws smaller than the resolution. A common rule of thumb is that a defect must span at least about three pixels to be found reliably.\n\nLighting decides more than software; practitioners say most vision projects fail on lighting, not on the algorithm.",
-        "There are two errors. A false reject throws out a good part and costs money. An escape lets a bad part through and costs the customer. Moving the threshold, the score above which a part is rejected, trades one against the other.\n\nWhen defects are rare, even a good system’s rejects are mostly good parts: at 0.5% defects, 99% detection and 1% false rejects, about two-thirds of the rejected parts are good.",
-        "AI needs training data: images of every defect type, covering normal variation in material and lighting. Labelling, marking each image as good or as a specific defect, is slow work. Inspectors often disagree on borderline parts, and the model learns their disagreement.\n\nRare defects give few images, and after a new material or supplier, performance can drift: the model meets images unlike its training set.",
-        "Before you trust a system, run it in shadow mode: it judges real production next to the current inspection, but nobody acts on its decisions. Compare the two for weeks, across batches and shifts.\n\nThe question that exposes a weak claim: “What are the escape rate and the false-reject rate, measured on a blind set of our own known good and bad parts?”"
+      "parts": [
+        {
+          "id": "kinds",
+          "title": "Rules or deep learning",
+          "teach": [
+            "Rule-based vision uses lighting, optics, a camera and fixed algorithms that an engineer sets up: measure a diameter, check that a part is present, read a code. It is precise and explainable, and needs a stable product.\n\nAI vision uses deep learning, a form of supervised learning: a neural network learns from labelled example images and handles variable cosmetic defects, such as scratches on a textured surface, where fixed rules fail. Use rules for anything you can measure, and AI for appearance."
+          ],
+          "why": [
+            "A measurement such as a diameter has a clear right answer, so a fixed rule does it precisely and can explain itself. Cosmetic defects vary without a clean rule, so a model has to learn them from examples."
+          ],
+          "simpler": [
+            "Measuring a hole with a gauge is like using a ruler: the answer is clear and you can explain it. Judging whether a wood surface looks nice is more like a taste: you cannot write down the rule, you learn it by seeing many examples. Rules for measuring, learning for looks."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "limits",
+          "title": "What a camera cannot see",
+          "teach": [
+            "Vision cannot catch what the camera cannot see: hidden faces, inner defects, or flaws smaller than the resolution. A common rule of thumb is that a defect must span at least about three pixels to be found reliably.\n\nLighting decides more than software; practitioners say most vision projects fail on lighting, not on the algorithm."
+          ],
+          "why": [
+            "A camera only records the light that reaches it. If the face is hidden, the flaw is smaller than a pixel, or the light hides it, the information never gets into the image, and no software can recover it."
+          ],
+          "simpler": [
+            "Think of taking a photo of a coin in a dark room. However clever the photo app, it cannot show what the camera never received. Good light, a clear view and a flaw large enough come first; the software comes second."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "errors",
+          "title": "Two errors, one threshold",
+          "teach": [
+            "There are two errors. A false reject throws out a good part and costs money. An escape lets a bad part through and costs the customer. Moving the threshold, the score above which a part is rejected, trades one against the other.\n\nWhen defects are rare, even a good system’s rejects are mostly good parts: at 0.5% defects, 99% detection and 1% false rejects, about two-thirds of the rejected parts are good."
+          ],
+          "why": [
+            "Good parts vastly outnumber bad ones, so even a small share of false rejects among them is a big number next to the few real defects caught. The threshold slides between wrongly rejecting and wrongly passing."
+          ],
+          "simpler": [
+            "A metal detector at an airport rings for many harmless things, because nearly every traveller carries no weapon. So most alarms are false alarms, even though the machine is good. Make it less sensitive and there are fewer false alarms, but a real weapon may slip through."
+          ],
+          "ask": [
+            "r0",
+            "r2"
+          ]
+        },
+        {
+          "id": "training",
+          "title": "Training data and labels",
+          "teach": [
+            "AI needs training data: images of every defect type, covering normal variation in material and lighting. Labelling, marking each image as good or as a specific defect, is slow work. Inspectors often disagree on borderline parts, and the model learns their disagreement.\n\nRare defects give few images, and after a new material or supplier, performance can drift: the model meets images unlike its training set."
+          ],
+          "why": [
+            "The model copies the labels it is shown, including the inspectors’ disagreements. It can only recognise what the training images contained, so rare defects and new materials fall outside what it learned."
+          ],
+          "simpler": [
+            "A new trainee learns from the examples you show him. If two experienced colleagues point at the same part and say different things, he learns the confusion. If he never sees a certain defect, he will not know it when it appears."
+          ],
+          "ask": [
+            "r5"
+          ]
+        },
+        {
+          "id": "shadow",
+          "title": "Shadow mode",
+          "teach": [
+            "Before you trust a system, run it in shadow mode: it judges real production next to the current inspection, but nobody acts on its decisions. Compare the two for weeks, across batches and shifts.\n\nThe question that exposes a weak claim: “What are the escape rate and the false-reject rate, measured on a blind set of our own known good and bad parts?”"
+          ],
+          "why": [
+            "The system is compared with the current inspection on real production before anyone depends on it. Mistakes then cost nothing, and weeks of data across batches show the real escape and false-reject rates."
+          ],
+          "simpler": [
+            "A new pilot flies with an instructor beside him before flying alone. The trainee makes his own decisions, but the instructor still holds the controls. Shadow mode lets the camera judge real parts while the inspectors stay in charge, until you trust its record."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "A supplier demonstrates an AI inspection system for painted panels at your client. The slide says “99.5% accuracy”. The client’s defect rate is about 1%. The demo used 400 images the supplier selected from a visit last month.\n\nThe plant manager wants to sign the order and remove two of the three inspectors on the paint line.",
+            "ask": "What would you do next?",
+            "reveal": "Point out that accuracy means little at a 1% defect rate: a system that passes every panel is already 99% accurate. Ask for two separate numbers: the share of real defects it catches, and the share of good panels it rejects.\n\nHave them measured on a blind set of your own panels, with every defect type in your defect catalogue, labelled by inspectors who first agreed on the borderline cases. Then run the system in shadow mode next to the inspectors for several weeks, covering material batches and shifts. Decide on staffing only after that, with the escape rate in hand."
+          },
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "A supplier demonstrates an AI inspection system for painted panels at your client. The slide says “99.5% accuracy”. The client’s defect rate is about 1%. The demo used 400 images the supplier selected from a visit last month.\n\nThe plant manager wants to sign the order and remove two of the three inspectors on the paint line.",
-        "ask": "What would you do next?",
-        "reveal": "Point out that accuracy means little at a 1% defect rate: a system that passes every panel is already 99% accurate. Ask for two separate numbers: the share of real defects it catches, and the share of good panels it rejects.\n\nHave them measured on a blind set of your own panels, with every defect type in your defect catalogue, labelled by inspectors who first agreed on the borderline cases. Then run the system in shadow mode next to the inspectors for several weeks, covering material batches and shifts. Decide on staffing only after that, with the escape rate in hand."
-      },
       "said": "What engineers say: “Ninety-nine percent accuracy means nothing if one percent of the parts are bad. Give me the escape rate.”",
       "recall": [
         {
-          "q": "A line makes 20,000 parts with 0.5% defects. The camera catches 98% of defects and falsely rejects 1% of good parts. How many good parts does it reject?",
-          "number": 199,
-          "tolerance": 2,
-          "unit": "parts",
-          "hint": "First work out how many of the 20,000 parts are good, then apply the false-reject rate.",
-          "why": "20,000 × 99.5% = 19,900 good parts × 1% = 199, against 98 real defects caught."
+          "q": "A line has 0.5% defects. The camera catches nearly every defect and falsely rejects 1% of the good parts. What is true of the parts it rejects?",
+          "why": "At 0.5% defects, 1% of the many good parts is more than the few defects caught: about two-thirds of the rejects are good parts. That is why you ask for both error rates.",
+          "options": [
+            "Most are real defects, because the camera is good at finding defects",
+            "Most are good parts, because good parts far outnumber bad ones",
+            "About half are good parts and half are real defects",
+            "They are real defects once the threshold is set correctly"
+          ],
+          "answer": "Most are good parts, because good parts far outnumber bad ones"
         },
         {
           "q": "A plant wants to automate an inspection task. Which task suits rule-based vision better than AI?",
@@ -3088,6 +3419,65 @@ export default {
           ],
           "answer": "It judges real parts, but nobody acts on the result",
           "why": "Shadow mode compares the system with the existing inspection on real production without risking escapes."
+        },
+        {
+          "q": "Which of these are limits of a vision system? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "It cannot see the hidden face of a part",
+            "A better algorithm makes up for unstable lighting",
+            "A flaw smaller than the resolution may be missed",
+            "Inner defects show up if the algorithm is good enough",
+            "Poor lighting can ruin a project more than the software"
+          ],
+          "answers": [
+            "It cannot see the hidden face of a part",
+            "A flaw smaller than the resolution may be missed",
+            "Poor lighting can ruin a project more than the software"
+          ],
+          "why": "The camera only records what reaches it: hidden faces, flaws under about three pixels and bad lighting all lose information before any software starts."
+        },
+        {
+          "q": "Which of these make an AI inspection system perform worse than expected? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Few example images of a rare defect",
+            "Training images that cover the normal variation in material and light",
+            "Inspectors who disagree on borderline parts",
+            "Labels that were agreed on before the images were marked",
+            "A new supplier whose material looks unlike the training images"
+          ],
+          "answers": [
+            "Few example images of a rare defect",
+            "Inspectors who disagree on borderline parts",
+            "A new supplier whose material looks unlike the training images"
+          ],
+          "why": "The model can only copy what it was shown: too few images, inconsistent labels and unfamiliar material all weaken it. Varied training images and agreed labels help."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to its meaning.",
+          "kind": "match",
+          "pairs": [
+            [
+              "False reject",
+              "Throwing out a good part"
+            ],
+            [
+              "Escape",
+              "Letting a bad part through"
+            ],
+            [
+              "Labelling",
+              "Marking each image as good or as a specific defect"
+            ],
+            [
+              "Shadow mode",
+              "Judging real production without anyone acting on the result"
+            ]
+          ],
+          "why": "A false reject costs money, an escape costs the customer, labelling teaches the model, and shadow mode tests it safely on real parts."
         }
       ],
       "situation": {
@@ -3145,19 +3535,96 @@ export default {
           "why": "Averages hide interaction: without a buffer, machines starve and block each other."
         }
       ],
-      "teach": [
-        "“Digital twin” covers very different things: a 3D CAD model, the engineering design on screen; virtual commissioning, testing PLC code on a simulated machine before the real one is built; a discrete-event simulation (DES) of material flow, in tools like Plant Simulation, FlexSim or AnyLogic; a physics model of a process; or a live model fed with real-time data.\n\nAlways ask which one is meant. Unlike a machine-learning model, most twins are built from physics or flow logic rather than learned from data.",
-        "DES helps when variability and interaction matter: breakdowns, changeovers, buffers, shared operators or AGVs (automated guided vehicles), product mix. A spreadsheet works with averages and misses blocking (a machine cannot pass its part on) and starving (it waits for parts).\n\nTwo machines in series without a buffer, at 90% and 85% availability, give roughly 0.90 × 0.85 = 76.5% (a common approximation). A buffer wins part of that back; the model tells you how large it must be.",
-        "Validation means checking that the model reproduces today’s reality before you trust its answers about tomorrow.\n\nBuild the current line first and check that it gives today’s output within a few percent. Feed it real distributions of cycle times and breakdowns, not averages: a machine that averages 30 seconds but sometimes takes 90 behaves very differently from one that always takes 30.",
-        "A simulation with random breakdowns gives a different answer every run. One replication is one such run; run many, often 10 to 30 or more, because one run proves nothing, and report the spread.\n\n“Between 940 and 1,080 parts per shift” is more honest than “1,010”. A board that hears one number will treat it as a promise.",
-        "A model is a toy when no decision depends on it, when a spreadsheet already gives the answer, when the data to feed it do not exist, or when it is a fine 3D animation nobody updates. A flow model often takes weeks; a live twin takes months and ongoing upkeep.\n\nThe question that exposes a toy: “What decision will this model change, and how did you validate it against the current line?”"
+      "parts": [
+        {
+          "id": "kinds",
+          "title": "Many kinds of digital twin",
+          "teach": [
+            "“Digital twin” covers very different things: a 3D CAD model, the engineering design on screen; virtual commissioning, testing PLC code on a simulated machine before the real one is built; a discrete-event simulation (DES) of material flow, in tools like Plant Simulation, FlexSim or AnyLogic; a physics model of a process; or a live model fed with real-time data.\n\nAlways ask which one is meant. Unlike a machine-learning model, most twins are built from physics or flow logic rather than learned from data."
+          ],
+          "why": [
+            "The word twin is used for any computer model of a machine or line. Models differ in what they imitate and what question they can answer, so you cannot judge one until you know which kind it is."
+          ],
+          "simpler": [
+            "The word vehicle can mean a bicycle, a car or a plane. You need to know which one before you can say whether it suits your trip. Digital twin is the same kind of word: a drawing, a test of the control software, a flow model or a live model, each good for something else."
+          ],
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "des",
+          "title": "When simulation beats a spreadsheet",
+          "teach": [
+            "DES helps when variability and interaction matter: breakdowns, changeovers, buffers, shared operators or AGVs (automated guided vehicles), product mix. A spreadsheet works with averages and misses blocking (a machine cannot pass its part on) and starving (it waits for parts).\n\nTwo machines in series without a buffer, at 90% and 85% availability, give roughly 0.90 × 0.85 = 76.5% (a common approximation). A buffer wins part of that back; the model tells you how large it must be."
+          ],
+          "why": [
+            "Averages hide how machines interfere with each other. When one machine stops, the next one starves or the one before it is blocked, and these knock-on effects cannot be seen in a spreadsheet of averages."
+          ],
+          "simpler": [
+            "Think of two cashiers in a row at a supermarket. If the first one is slow, the second waits with nothing to scan; if the second one stops, the queue backs up to the first. The average speed of each cashier hides that. A simulation plays the queue out, with breaks and rushes."
+          ],
+          "ask": [
+            "r0",
+            "r1"
+          ]
+        },
+        {
+          "id": "valid",
+          "title": "Validation",
+          "teach": [
+            "Validation means checking that the model reproduces today’s reality before you trust its answers about tomorrow.\n\nBuild the current line first and check that it gives today’s output within a few percent. Feed it real distributions of cycle times and breakdowns, not averages: a machine that averages 30 seconds but sometimes takes 90 behaves very differently from one that always takes 30."
+          ],
+          "why": [
+            "A model that cannot reproduce today’s line has no claim to predict tomorrow’s. Real spreads in cycle time matter, because a machine that is sometimes very slow behaves differently from a steady one with the same average."
+          ],
+          "simpler": [
+            "Before trusting a weather model for next week, you check that it would have predicted last week. A model that fails this check cannot be trusted with a what-if. For the line, build today’s situation first and see whether it makes today’s output."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "reps",
+          "title": "Replications and ranges",
+          "teach": [
+            "A simulation with random breakdowns gives a different answer every run. One replication is one such run; run many, often 10 to 30 or more, because one run proves nothing, and report the spread.\n\n“Between 940 and 1,080 parts per shift” is more honest than “1,010”. A board that hears one number will treat it as a promise."
+          ],
+          "why": [
+            "Random breakdowns make each run different, as with throwing dice. One throw says little about the odds; many throws show the range. A single number from one run hides that spread."
+          ],
+          "simpler": [
+            "If you throw a die once and get a six, you cannot say what the average throw is. You throw it many times and look at the range. A simulation run is one throw. Report the range, between a low and a high number, not one lucky value."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "toy",
+          "title": "When a model is a toy",
+          "teach": [
+            "A model is a toy when no decision depends on it, when a spreadsheet already gives the answer, when the data to feed it do not exist, or when it is a fine 3D animation nobody updates. A flow model often takes weeks; a live twin takes months and ongoing upkeep.\n\nThe question that exposes a toy: “What decision will this model change, and how did you validate it against the current line?”"
+          ],
+          "why": [
+            "A model costs time to build and keep up. It pays back only when its answer changes a decision, when a spreadsheet cannot give that answer, and when the data to feed it exist."
+          ],
+          "simpler": [
+            "A beautiful scale model of a house is nice to look at. It is useful only if it helps you decide something, such as where to put the stairs. A digital model works the same way: ask first which decision it will change."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "A client plans a €2 million robot cell. The integrator shows a simulation with a smooth 3D animation: 1,200 parts per shift, comfortably above the 1,000 needed.\n\nYou ask for the assumptions. The model has no breakdowns, a fixed cycle time, no changeovers, and AGVs that always deliver material on time. The integrator says this is “standard for a concept study”.",
+            "ask": "What would you do next?",
+            "reveal": "Ask for a second run with reality in it: breakdown data (MTBF and MTTR, mean time between failures and mean time to repair) for robots and fixtures, cycle-time spread, the real product mix and changeovers, and AGV delays. Ask for many replications and an output range, not one number. Where possible, have the modeller validate the approach on an existing cell first.\n\nExpect the output to drop, possibly below 1,000. Then use the model for what it is good at: deciding the buffer size, the number of AGVs or a second gripper, before the money is spent."
+          },
+          "ask": [
+            "r5"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "A client plans a €2 million robot cell. The integrator shows a simulation with a smooth 3D animation: 1,200 parts per shift, comfortably above the 1,000 needed.\n\nYou ask for the assumptions. The model has no breakdowns, a fixed cycle time, no changeovers, and AGVs that always deliver material on time. The integrator says this is “standard for a concept study”.",
-        "ask": "What would you do next?",
-        "reveal": "Ask for a second run with reality in it: breakdown data (MTBF and MTTR, mean time between failures and mean time to repair) for robots and fixtures, cycle-time spread, the real product mix and changeovers, and AGV delays. Ask for many replications and an output range, not one number. Where possible, have the modeller validate the approach on an existing cell first.\n\nExpect the output to drop, possibly below 1,000. Then use the model for what it is good at: deciding the buffer size, the number of AGVs or a second gripper, before the money is spent."
-      },
       "said": "What engineers say: “Nice animation. Has anyone run it with the real breakdown data?”",
       "recall": [
         {
@@ -3200,6 +3667,59 @@ export default {
           ],
           "answer": "Test the PLC code on a simulated machine",
           "why": "It finds logic errors before the real machine is ready and shortens start-up on site."
+        },
+        {
+          "q": "Which statements about replications and reporting a simulation result are true? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "One run with random breakdowns gives one possible outcome",
+            "One run is enough when the animation looks smooth",
+            "Many replications, often ten to thirty or more, show the spread",
+            "A board that hears one number treats it as a rough estimate",
+            "A range is more honest than a single number"
+          ],
+          "answers": [
+            "One run with random breakdowns gives one possible outcome",
+            "Many replications, often ten to thirty or more, show the spread",
+            "A range is more honest than a single number"
+          ],
+          "why": "Each run is one possible outcome, so many replications are needed and the range is what you report. A board that hears one number treats it as a promise, not as an estimate."
+        },
+        {
+          "q": "A client wants a 3D model of the whole plant, updated live, but nobody can name a decision it would change. What do you say?",
+          "options": [
+            "Build it at once, since a live model pays back by itself",
+            "Name the decision it will change; without one it is a toy",
+            "Build the 3D animation first and look for decisions later",
+            "Wait until the sensors for a live feed are available"
+          ],
+          "answer": "Name the decision it will change; without one it is a toy",
+          "why": "A model that changes no decision costs time and gives nothing back. A live twin also takes months and upkeep, so the decision must come first."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each kind of digital twin to what it is.",
+          "kind": "match",
+          "pairs": [
+            [
+              "3D CAD model",
+              "The engineering design on screen"
+            ],
+            [
+              "Virtual commissioning",
+              "Testing PLC code on a simulated machine before the real one exists"
+            ],
+            [
+              "Discrete-event simulation",
+              "A model of material flow with breakdowns and buffers"
+            ],
+            [
+              "Live twin",
+              "A model fed with real-time data from the plant"
+            ]
+          ],
+          "why": "The name covers different things: a design, a test of control code, a flow model with variation, and a model fed live. Always ask which one is meant."
         }
       ],
       "situation": {

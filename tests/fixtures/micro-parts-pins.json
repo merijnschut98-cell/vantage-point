@@ -4865,6 +4865,34 @@
       "pilot",
       "security",
       "adoption"
+    ],
+    "eng.industry40.ml": [
+      "what",
+      "labels",
+      "data",
+      "overfit",
+      "law"
+    ],
+    "eng.industry40.predictive": [
+      "strategies",
+      "anomaly",
+      "rul",
+      "judge",
+      "start"
+    ],
+    "eng.industry40.vision": [
+      "kinds",
+      "limits",
+      "errors",
+      "training",
+      "shadow"
+    ],
+    "eng.industry40.twin": [
+      "kinds",
+      "des",
+      "valid",
+      "reps",
+      "toy"
     ]
   }
 }
