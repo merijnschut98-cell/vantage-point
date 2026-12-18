@@ -1081,7 +1081,7 @@ export default {
           why: 'The battery powers what has to work in a fault: relays, trip coils and remote control. The transformer and office equipment run on the ordinary supply.',
         },
         {
-          q: 'What does trip circuit supervision detect?',
+          q: 'A bay has a silent fault in its trip circuit. What does trip circuit supervision detect?',
           options: ['A protection setting that no longer fits the network', 'A breaker that has done too many operations', 'A fault on the feeder before the relay sees it', 'A break in the wiring from relay to trip coil'],
           answer: 'A break in the wiring from relay to trip coil',
           why: 'A broken trip circuit shows nothing in normal service; supervision makes it visible before a fault does.',
@@ -1242,7 +1242,7 @@ export default {
           why: 'Up to 24 kV: 2026; above 24 to 52 kV: 2030. The 2035 date is about servicing with recycled SF6.',
         },
         {
-          q: 'What does GWP compare?',
+          q: 'When choosing an insulating gas you quote its GWP. What does that value compare?',
           options: ['How fast a gas leaks through a seal, compared with air', 'How well a gas insulates compared with dry air', 'How strongly a gas warms the climate compared with CO2', 'How much a gas costs to recover compared with SF6'],
           answer: 'How strongly a gas warms the climate compared with CO2',
           why: 'Global warming potential over 100 years: CO2 is 1, SF6 about 23,500.',

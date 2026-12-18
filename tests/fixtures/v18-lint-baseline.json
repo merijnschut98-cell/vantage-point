@@ -26,7 +26,7 @@
     "shortstem": 24
   },
   "eng.joining": {
-    "offtopic": 20,
+    "offtopic": 18,
     "shortstem": 5,
     "definition": 4
   },
@@ -58,8 +58,8 @@
   },
   "eng.switchgear": {
     "offtopic": 26,
-    "definition": 16,
-    "shortstem": 25
+    "definition": 14,
+    "shortstem": 21
   },
   "eng.gridplanning": {
     "offtopic": 19,
@@ -84,7 +84,7 @@
     "offtopic": 1
   },
   "pm.agile": {
-    "offtopic": 44,
+    "offtopic": 43,
     "definition": 13,
     "shortstem": 28
   },

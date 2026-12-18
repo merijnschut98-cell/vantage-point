@@ -1081,7 +1081,7 @@ export default {
           why: 'De batterij voedt wat bij een fout moet werken: relais, uitschakelspoelen en afstandsbediening. De transformator en de kantoorapparatuur draaien op de gewone voeding.',
         },
         {
-          q: 'Wat ziet uitschakelcircuitbewaking?',
+          q: 'Een veld heeft een stille fout in zijn uitschakelcircuit. Wat meldt de uitschakelcircuitbewaking?',
           options: ['Een beveiligingsinstelling die niet meer bij het nieuwe net past', 'Een schakelaar die te veel schakelingen heeft gedaan', 'Een fout op het veld voordat het relais hem ziet', 'Een onderbreking in de bedrading van relais naar uitschakelspoel'],
           answer: 'Een onderbreking in de bedrading van relais naar uitschakelspoel',
           why: 'Een kapot uitschakelcircuit laat in normaal bedrijf niets zien; de bewaking maakt het zichtbaar voordat een fout dat doet.',
@@ -1242,7 +1242,7 @@ export default {
           why: 'Tot 24 kV: 2026; boven 24 tot 52 kV: 2030. De datum 2035 gaat over onderhoud met gerecycled SF6.',
         },
         {
-          q: 'Wat vergelijkt GWP?',
+          q: 'Bij het kiezen van een isolatiegas noem je het GWP. Wat vergelijkt die waarde?',
           options: ['Hoe snel een gas door een afdichting lekt, vergeleken met lucht', 'Hoe goed een gas isoleert, vergeleken met droge lucht', 'Hoe sterk een gas het klimaat opwarmt, vergeleken met CO2', 'Hoeveel terugwinnen kost, vergeleken met SF6'],
           answer: 'Hoe sterk een gas het klimaat opwarmt, vergeleken met CO2',
           why: 'Aardopwarmingsvermogen over 100 jaar: CO2 is 1, SF6 zo’n 23.500.',
