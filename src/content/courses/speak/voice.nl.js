@@ -27,7 +27,7 @@ export default {
           id: 'nerves',
           title: 'Waarom zenuwen versnellen',
           teach: [
-            'Onder spanning gaat je lichaam op scherp. Je ademt hoger en korter en je praat sneller, vaak zonder dat je het merkt. Je wilt het snel achter de rug hebben.\n\nVoor de luisteraar is dat vermoeiend. Hij kan je niet bijhouden en vat een gejaagd tempo gemakkelijk op als onzekerheid. Dat je het zelf niet hoort, is normaal: daarom nemen we op en kijken we terug.',
+            'Onder spanning gaat je lichaam op scherp. Je ademt hoger en korter en je praat sneller, vaak zonder dat je het merkt. Je wilt het snel achter de rug hebben.\n\nVoor de luisteraar is dat vermoeiend: je bent moeilijk bij te houden en een gejaagd tempo komt snel over als onzekerheid. Dat je het zelf niet hoort, is normaal: daarom nemen we op en kijken we terug.',
           ],
           ask: ['r1'],
         },
@@ -69,7 +69,7 @@ export default {
       said: 'Wat sprekers zeggen: “Ik dacht dat ik rustig praatte, tot ik mezelf terughoorde.”',
       recall: [
         {
-          q: 'Koppel elke term aan wat hij betekent.',
+          q: 'Koppel elke term aan de juiste betekenis.',
           kind: 'match',
           pairs: [
             [
@@ -106,15 +106,15 @@ export default {
           q: 'Wat doet een korte pauze voor de luisteraar? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Hij krijgt tijd om te verwerken wat je zei',
+            'De luisteraar krijgt tijd om te verwerken wat je zei',
             'Wat voor of na de pauze komt, valt meer op',
-            'Hij denkt meteen dat je na de pauze de draad kwijt bent',
-            'Hij kan je beter bijhouden',
+            'De luisteraar denkt meteen dat je na de pauze de draad kwijt bent',
+            'De luisteraar kan je beter bijhouden',
           ],
           answers: [
-            'Hij krijgt tijd om te verwerken wat je zei',
+            'De luisteraar krijgt tijd om te verwerken wat je zei',
             'Wat voor of na de pauze komt, valt meer op',
-            'Hij kan je beter bijhouden',
+            'De luisteraar kan je beter bijhouden',
           ],
           why: 'Een pauze geeft de luisteraar tijd en laat het belangrijke opvallen. Een korte stilte leest meestal als rust, niet als verlies van de draad.',
         },
@@ -133,13 +133,13 @@ export default {
           q: 'Je ziet je beeld en je getal ligt hoger dan dat van een collega. Wat is de beste volgende stap?',
           kind: 'best',
           options: [
-            'Je opname terugluisteren en kijken wat voor jou verandert',
-            'Zo traag praten als je collega',
-            'De opname laten staan en niets doen',
-            'Stoppen met opnemen tot je tempo lager is',
+            'Terugluisteren en kijken wat er voor jou verandert',
+            'Zo traag gaan praten als de collega met het lagere getal',
+            'De opname laten staan en er verder niets mee doen',
+            'Stoppen met opnemen tot je tempo flink lager ligt',
           ],
-          answer: 'Je opname terugluisteren en kijken wat voor jou verandert',
-          close: 'Zo traag praten als je collega',
+          answer: 'Terugluisteren en kijken wat er voor jou verandert',
+          close: 'Zo traag gaan praten als de collega met het lagere getal',
           why: 'Telefoons, kamers en stemmen verschillen: een getal van een ander is geen doel. Jij vergelijkt met je eigen vorige opname.',
         },
       ],
@@ -154,7 +154,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'Je bent net teamcaptain en geeft je eerste teamupdate. Na afloop zegt een collega vriendelijk dat hij je niet goed kon bijhouden.',
+        scene: 'Je bent net teamcaptain en geeft je eerste teamupdate. Na afloop zegt een collega vriendelijk dat je moeilijk bij te houden was.',
         ask: 'Wat zeg je, en wat ga je de volgende keer anders doen met je tempo?',
         model: 'Dank dat je dat zegt. Ik merk dat ik sneller ga als ik zenuwachtig ben. Volgende keer houd ik na elk punt even stil, en vraag ik na het derde punt of het te volgen is.',
         rubric: [
@@ -186,8 +186,8 @@ export default {
       pre: [
         {
           q: 'Je zegt vaak “eh” als je nadenkt. Wat hoort een luisteraar als jij op die plek gewoon even stil bent?',
-          options: ['Iemand die in de stilte rustig en zeker overkomt', 'Iemand die in de stilte de draad kwijt is', 'Iemand die zich in de stilte verveelt', 'Iemand die in de stilte niets te zeggen heeft'],
-          answer: 'Iemand die in de stilte rustig en zeker overkomt',
+          options: ['Iemand die rustig en zeker overkomt', 'Iemand die de draad kwijt is in de stilte', 'Iemand die zich staat te vervelen', 'Iemand die niets meer te zeggen heeft'],
+          answer: 'Iemand die rustig en zeker overkomt',
           why: 'Een korte stilte leest meestal als rust en controle. Een opvuller klinkt als zoeken.',
         },
       ],
@@ -261,13 +261,13 @@ export default {
           q: 'Je wilt dat je team onthoudt dat de levering vrijdag is. Wat is de beste manier om dat te zeggen?',
           kind: 'best',
           options: [
-            'Even stil zijn, dan “de levering is vrijdag” zeggen en weer even stil zijn',
-            'De zin harder zeggen en meteen doorpraten',
-            'Het tussen twee andere zinnen laten vallen',
+            'Even stil zijn, “de levering is vrijdag” zeggen, weer stil zijn',
+            'De zin duidelijk harder zeggen dan de rest en meteen doorpraten',
+            'Het terloops tussen twee andere zinnen laten vallen',
             '“Eh, de levering is eh vrijdag” zeggen, om voorzichtig te klinken',
           ],
-          answer: 'Even stil zijn, dan “de levering is vrijdag” zeggen en weer even stil zijn',
-          close: 'De zin harder zeggen en meteen doorpraten',
+          answer: 'Even stil zijn, “de levering is vrijdag” zeggen, weer stil zijn',
+          close: 'De zin duidelijk harder zeggen dan de rest en meteen doorpraten',
           why: 'Een stilte voor en na zet het kernpunt apart. Harder praten helpt een beetje, maar zonder ruimte erna blijft het niet hangen.',
         },
         {
@@ -288,24 +288,24 @@ export default {
           q: 'Wat is een goede vervanger voor “eh” op de plek waar je nadenkt?',
           options: [
             'Mond dicht en rustig door je neus ademen',
-            'Een ander opvulwoord, zoals “dus”',
-            'Sneller doorpraten tot je het weet',
-            'De vorige zin nog een keer zeggen',
+            'Een ander opvulwoord, zoals “dus” of “zeg maar”',
+            'Sneller doorpraten tot je weet wat je wilt zeggen',
+            'De vorige zin nog eens herhalen om tijd te winnen',
           ],
           answer: 'Mond dicht en rustig door je neus ademen',
           why: 'Een stilte houdt je beurt vast zonder geluid. Een ander opvulwoord blijft een opvuller.',
         },
         {
-          q: 'Daans tweede opname heeft niet meer pauzes dan de eerste, maar klinkt beter. Wat is hierbij de beste verklaring?',
+          q: 'Daans tweede opname heeft niet meer pauzes dan de eerste, maar klinkt beter. Wat is de beste verklaring?',
           kind: 'best',
           options: [
             'De pauzes staan nu op de plek van zijn kernpunt',
-            'Hij praat nu veel trager dan eerst',
-            'Zijn microfoon stond dichterbij',
-            'De opname is korter geworden',
+            'Daan praat nu veel trager dan bij de eerste opname',
+            'Zijn microfoon stond bij de tweede opname dichterbij',
+            'De tweede opname is korter dan de eerste geworden',
           ],
           answer: 'De pauzes staan nu op de plek van zijn kernpunt',
-          close: 'Hij praat nu veel trager dan eerst',
+          close: 'Daan praat nu veel trager dan bij de eerste opname',
           why: 'Het gaat om waar de pauzes staan, niet om hoeveel het er zijn. Ze staan nu voor en na wat hij wil dat ze onthouden.',
         },
       ],
@@ -315,7 +315,7 @@ export default {
           kind: 'all',
           options: ['Vlak voor je kernpunt', 'Midden in een woord van je kernpunt', 'Tussen losse woorden van een zin', 'Direct na je kernpunt'],
           answers: ['Vlak voor je kernpunt', 'Direct na je kernpunt'],
-          why: 'Een pauze zet het kernpunt apart, en je legt hem aan het einde van zinsstukken. Midden in een woord of tussen losse woorden breekt hij de zin.',
+          why: 'Een pauze zet het kernpunt apart, en je plaatst die aan het einde van een zinsstuk. Midden in een woord of tussen losse woorden breekt die de zin.',
         },
       ],
       situation: {
@@ -347,7 +347,7 @@ export default {
       pre: [
         {
           q: 'In je update zit context, een besluit dat je nodig hebt en een vraag aan het team. Welk deel zeg je het langzaamst?',
-          options: ['Het besluit dat je nodig hebt', 'De context', 'De vraag aan het team', 'Overal hetzelfde tempo'],
+          options: ['Het besluit dat je nodig hebt', 'De context van wat er gebeurd is', 'De vraag die je aan het team stelt', 'Overal in hetzelfde rustige tempo'],
           answer: 'Het besluit dat je nodig hebt',
           why: 'Het besluit is wat ze na afloop moeten weten. Wat telt, zeg je trager, de context mag vlotter.',
         },
@@ -373,7 +373,7 @@ export default {
           id: 'wait',
           title: 'Wachten na een vraag',
           teach: [
-            'Krijg je een vraag, tel dan in gedachten twee voor je antwoordt. Dat is wachttijd: je geeft jezelf ruimte om te kiezen wat je zegt. Het klinkt overwogen, niet traag.\n\nStel je zelf een vraag aan het team, wacht dan ruim twee tot drie seconden voordat je jezelf redt met een voorbeeld of de vraag omgooit. Mensen moeten nadenken. In het Nederlands is die stilte snel ongemakkelijk, dus je zult de neiging voelen hem te vullen. Hou vol.',
+            'Krijg je een vraag, tel dan in gedachten twee voor je antwoordt. Dat is wachttijd: je geeft jezelf ruimte om te kiezen wat je zegt. Het klinkt overwogen, niet traag.\n\nStel je zelf een vraag aan het team, wacht dan ruim twee tot drie seconden voordat je jezelf redt met een voorbeeld of de vraag omgooit. Mensen moeten nadenken. In het Nederlands is die stilte snel ongemakkelijk, dus je zult de neiging voelen haar te vullen. Hou vol.',
           ],
           ask: ['r2', 'c0'],
         },
@@ -412,19 +412,19 @@ export default {
           kind: 'all',
           options: ['Tussen “de” en “lijn”', 'Na “gisteren hebben we de lijn gestopt”', 'Na “omdat de sensor afweek”', 'Midden in het woord “sensor”'],
           answers: ['Na “gisteren hebben we de lijn gestopt”', 'Na “omdat de sensor afweek”'],
-          why: 'Een denkgroep eindigt waar een gedachte af is. Tussen een lidwoord en zijn woord of midden in een woord breek je de gedachte.',
+          why: 'Een denkgroep eindigt waar een gedachte af is. Tussen een lidwoord en het woord erna of midden in een woord breek je de gedachte.',
         },
         {
           q: 'Je geeft een update met een besluit dat je nodig hebt. Hoe verdeel je je tempo het beste over de update?',
           kind: 'best',
           options: [
-            'Vlotter door de context en trager met stilte op het besluit',
-            'Overal rustig en gelijk, zodat niets te snel gaat',
-            'Vlot op het besluit, zodat het niet blijft hangen',
-            'Trager door de context, zodat ze mee kunnen',
+            'Vlot door de context, trager met stilte op het besluit',
+            'Overal rustig en gelijk, zodat niets te snel voorbijgaat',
+            'Vlot door het besluit heen, zodat het niet blijft hangen',
+            'Trager door de context heen, zodat ze goed mee kunnen',
           ],
-          answer: 'Vlotter door de context en trager met stilte op het besluit',
-          close: 'Overal rustig en gelijk, zodat niets te snel gaat',
+          answer: 'Vlot door de context, trager met stilte op het besluit',
+          close: 'Overal rustig en gelijk, zodat niets te snel voorbijgaat',
           why: 'Verschil in tempo laat horen wat telt. Overal even rustig is beter dan gejaagd, maar dan valt het besluit niet op.',
         },
         {
@@ -457,12 +457,12 @@ export default {
           kind: 'best',
           options: [
             'Het verzoek trager zeggen, met stilte ervoor en erna',
-            'Ook de context trager zeggen',
-            'Het verzoek herhalen om het te benadrukken',
+            'Ook de context trager zeggen, zodat ze goed kunnen volgen',
+            'Het verzoek een tweede keer herhalen om het te benadrukken',
             'De context weglaten, zodat het verzoek korter wordt',
           ],
           answer: 'Het verzoek trager zeggen, met stilte ervoor en erna',
-          close: 'Ook de context trager zeggen',
+          close: 'Ook de context trager zeggen, zodat ze goed kunnen volgen',
           why: 'Het verschil in tempo laat het verzoek opvallen. Alles trager dempt dat verschil, en herhalen kost tijd zonder dat de stilte werkt.',
         },
       ],
@@ -480,7 +480,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'Je zit in het MT en moet een extra shift voor twee weken aanvragen. Je hebt vier minuten. Een collega kijkt op zijn telefoon.',
+        scene: 'Je zit in het MT en moet een extra shift voor twee weken aanvragen. Je hebt vier minuten. Een collega zit tijdens je verhaal op de telefoon te kijken.',
         ask: 'Zeg je verzoek, met je tempo en je stiltes bewust ingezet.',
         model: 'Vorige week stond de lijn drie dagen stil. | Dat is opgelost, en de achterstand lopen we in. | Daarom vraag ik één ding. | Een extra shift van vier uur, | voor twee weken. | Dat besluit heb ik vandaag nodig.',
         rubric: [
@@ -511,7 +511,7 @@ export default {
           options: [
             'Na een korte denkpauze, ook al voelt die lang',
             'Binnen een seconde, anders lijk je onzeker',
-            'Pas na een halve minuut',
+            'Pas na een halve minuut, zodat je zeker weet wat je zegt',
             'Zo snel mogelijk, om de sfeer goed te houden',
           ],
           answer: 'Na een korte denkpauze, ook al voelt die lang',
@@ -523,7 +523,7 @@ export default {
           id: 'silence',
           title: 'Stilte na vraag of voorstel',
           teach: [
-            'Een lastige vraag zet je onder druk om meteen te antwoorden. Wie twee tellen stil blijft, klinkt overwogen en bepaalt het tempo van het gesprek. Na een voorstel van jou geldt iets vergelijkbaars: zeg het en zwijg. Wie de stilte direct vult met herhalen of verzachten, maakt zijn eigen voorstel kleiner.\n\nWeeg het wel. Bij tijdsdruk, in een crisis, of bij mensen die stilte als afkeuring lezen, houd je haar kort of benoem je haar: “Ik denk even na.”',
+            'Een lastige vraag zet je onder druk om meteen te antwoorden. Wie twee tellen stil blijft, klinkt overwogen en bepaalt het tempo van het gesprek. Na een voorstel van jou geldt iets vergelijkbaars: zeg het en zwijg. Vul je de stilte direct met herhalen of verzachten, dan maak je je eigen voorstel kleiner.\n\nWeeg het wel. Bij tijdsdruk, in een crisis, of bij mensen die stilte als afkeuring lezen, houd je haar kort of benoem je haar: “Ik denk even na.”',
           ],
           ask: ['r0'],
         },
@@ -577,12 +577,12 @@ export default {
           kind: 'best',
           options: [
             'Twee tellen stil zijn en dan rustig antwoorden',
-            'Meteen antwoorden, zodat je zeker klinkt',
-            'Eerst vertellen wat er allemaal goed gaat',
+            'Meteen antwoorden, zodat je zeker en krachtig klinkt',
+            'Eerst vertellen wat er in het project goed gaat',
             'De vraag terugkaatsen naar de vragensteller',
           ],
           answer: 'Twee tellen stil zijn en dan rustig antwoorden',
-          close: 'Meteen antwoorden, zodat je zeker klinkt',
+          close: 'Meteen antwoorden, zodat je zeker en krachtig klinkt',
           why: 'Een korte stilte geeft je ruimte om te kiezen en klinkt overwogen. Meteen antwoorden lijkt zeker, maar vergroot de kans op een gejaagd antwoord.',
         },
         {
@@ -627,12 +627,12 @@ export default {
           q: 'In het voorbeeld vraagt iemand scherp wie het besluit neemt. Wat is de beste reactie van de captain?',
           kind: 'best',
           options: [
-            'Twee tellen stil zijn en dan rustig zeggen wie beslist en waarom',
+            'Twee tellen stil zijn en dan rustig zeggen wie beslist',
             'Meteen uitleggen waarom de planning geen andere keuze liet',
             'Zeggen dat je het nog niet weet en erop terugkomt',
             'De vraag zachtjes negeren en verdergaan met het rooster',
           ],
-          answer: 'Twee tellen stil zijn en dan rustig zeggen wie beslist en waarom',
+          answer: 'Twee tellen stil zijn en dan rustig zeggen wie beslist',
           close: 'Meteen uitleggen waarom de planning geen andere keuze liet',
           why: 'De stilte laat zien dat je de vraag serieus neemt en niet in de verdediging schiet. Een snel verweer klinkt als schuld, negeren kost vertrouwen.',
         },
@@ -644,7 +644,7 @@ export default {
           text: 'Na een voorstel van jou laat je de ___ het werk doen.',
           accept: ['stilte'],
           choices: ['stilte', 'planning', 'bijlage', 'deadline'],
-          why: 'Wie na zijn voorstel zwijgt, geeft de ander ruimte en het voorstel gewicht.',
+          why: 'Zwijg je na je voorstel, dan geef je de ander ruimte en het voorstel gewicht.',
         },
       ],
       situation: {
@@ -753,7 +753,7 @@ export default {
       said: 'Wat sprekers zeggen: “Ik dacht dat ik levendig praatte, tot ik zag hoe weinig mijn stem bewoog.”',
       recall: [
         {
-          q: 'Koppel elke term aan wat hij betekent.',
+          q: 'Koppel elke term aan de juiste betekenis.',
           kind: 'match',
           pairs: [
             ['Toonhoogte', 'Hoe hoog of laag je stem klinkt'],
@@ -765,12 +765,12 @@ export default {
         {
           q: 'Wat is je comfortabele toonhoogte?',
           options: [
-            'De toon waarop je stem zonder inspanning werkt',
-            'De hoogste toon die je kunt halen',
-            'De toon van de mensen om je heen',
-            'De laagste toon die je kunt halen',
+            'De toon waar je stem zonder moeite werkt',
+            'De hoogste toon die je met je stem kunt halen',
+            'De toon die past bij de mensen om je heen',
+            'De laagste toon die je nog net kunt halen',
           ],
-          answer: 'De toon waarop je stem zonder inspanning werkt',
+          answer: 'De toon waar je stem zonder moeite werkt',
           why: 'Het gaat om wat voor jou ontspannen werkt, niet om hoog of laag. Die toon is je uitgangspunt.',
         },
         {
@@ -825,7 +825,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'Je collega zegt na je presentatie vriendelijk dat het inhoudelijk klopte, maar dat hij halverwege zijn aandacht verloor.',
+        scene: 'Je collega zegt na je presentatie vriendelijk dat het inhoudelijk klopte, maar dat de aandacht halverwege wegzakte.',
         ask: 'Wat zeg je, en wat ga je de volgende keer met je stem doen?',
         model: 'Dank voor je eerlijkheid. Ik denk dat ik te vlak praatte. Volgende keer laat ik mijn stem bewegen op de twee dingen die ze moeten onthouden, en laat ik de rest rustig.',
         rubric: [
@@ -858,7 +858,7 @@ export default {
           id: 'meaning',
           title: 'Eén zin, vier betekenissen',
           teach: [
-            'Neem de zin: “Ik stuur het rapport morgen.” Leg je de nadruk op “ik”, dan klinkt het alsof een ander het niet doet. Op “stuur”: niet brengen. Op “rapport”: niet de offerte. Op “morgen”: niet vandaag.\n\nDezelfde woorden, een andere boodschap. De luisteraar hoort de klemtoon als antwoord op een vraag die hij zich stelt: wie, wat, wanneer.',
+            'Neem de zin: “Ik stuur het rapport morgen.” Leg je de nadruk op “ik”, dan klinkt het alsof een ander het niet doet. Op “stuur”: niet brengen. Op “rapport”: niet de offerte. Op “morgen”: niet vandaag.\n\nDezelfde woorden, een andere boodschap. De luisteraar hoort de klemtoon als antwoord op een stille vraag: wie, wat, wanneer.',
           ],
           why: [
             'De klemtoon wijst het woord aan dat nieuw is of tegenover iets anders staat. De luisteraar hoort dus vanzelf mee wat jij uitsluit: een ander woord met klemtoon laat een andere tegenstelling horen.',
@@ -973,16 +973,16 @@ export default {
           why: 'Klemtoon is een contrast. Zonder rustige woorden eromheen is er niets om uit te springen.',
         },
         {
-          q: 'Lotte leest opnieuw, nu met klemtoon, en haar getal wordt groter. Wat is hierbij de beste conclusie?',
+          q: 'Lotte leest opnieuw, nu met klemtoon, en haar getal wordt groter. Wat is de beste conclusie?',
           kind: 'best',
           options: [
-            'Haar stem bewoog meer; of het beter klinkt, hoort ze bij het terugluisteren',
-            'Een groter getal betekent een betere opname',
-            'Ze moet voortaan vier halve tonen halen',
+            'Haar stem bewoog meer; of het beter klinkt, hoort ze straks terug',
+            'Een groter getal betekent dat de opname duidelijk beter is geworden',
+            'Ze moet voortaan minstens vier halve tonen halen',
             'Het getal zegt niets, dus ze hoeft niet terug te luisteren',
           ],
-          answer: 'Haar stem bewoog meer; of het beter klinkt, hoort ze bij het terugluisteren',
-          close: 'Een groter getal betekent een betere opname',
+          answer: 'Haar stem bewoog meer; of het beter klinkt, hoort ze straks terug',
+          close: 'Een groter getal betekent dat de opname duidelijk beter is geworden',
           why: 'Het getal laat beweging zien, niet kwaliteit. Dat oordeel geef je zelf, met je oren.',
         },
       ],
@@ -1019,7 +1019,7 @@ export default {
       pre: [
         {
           q: 'Je zegt “Vrijdag is de levering” en je stem gaat aan het eind omhoog. Wat hoort de luisteraar vaak?',
-          options: ['Een vraag, of twijfel', 'Een besluit', 'Een afgeronde mededeling', 'Een verzoek waar hij op kan rekenen'],
+          options: ['Een vraag, of twijfel', 'Een besluit', 'Een afgeronde mededeling', 'Een stellig verzoek'],
           answer: 'Een vraag, of twijfel',
           why: 'Een stijgende toon aan het eind leest in het Nederlands snel als een vraag. Ook als je een mededeling doet.',
         },
@@ -1084,7 +1084,7 @@ export default {
             'Nu zonder tekst. Doe een verzoek aan een collega dat je deze week echt moet doen, in twee of drie korte zinnen. Maak elke zin af met een dalend einde en laat tussen de zinnen een kleine stilte.\n\nHoor je bij het terugluisteren een stijging op de zin die een mededeling is? Zeg die zin dan nog een keer, met een rustige landing.',
           ],
           why: [
-            'Een dalend einde sluit de zin af, dus er valt niets meer te onderhandelen. Een stijgend einde laat hem open, en de ander vult die opening in als: jij beslist.',
+            'Een dalend einde sluit de zin af, dus er valt niets meer te onderhandelen. Een stijgend einde laat de zin open, en de ander vult die opening in als: jij beslist.',
           ],
           voice: {
             kind: 'free',
@@ -1125,9 +1125,9 @@ export default {
           q: 'Je zegt een besluit met een dalend einde. Welke toevoeging maakt er toch weer een vraag van?',
           options: [
             'Een woordje als “denk ik” of “oké?” erachter',
-            'Een korte stilte na de zin',
-            'Een rustige landing op het laatste woord',
-            'Een tel stilte vóór het besluit',
+            'Een korte stilte direct na de laatste woorden',
+            'Een rustige landing van je stem op het laatste woord',
+            'Een tel stilte vóór je het besluit uitspreekt',
           ],
           answer: 'Een woordje als “denk ik” of “oké?” erachter',
           why: 'Een twijfelwoordje achteraan haalt het effect van een dalend einde weg. Stilte en een rustige landing versterken het juist.',
@@ -1136,13 +1136,13 @@ export default {
           q: 'Het verzoek “kunnen we morgen even de planning doornemen?” stijgt aan het eind. Wat is de beste manier om het sterker te maken?',
           kind: 'best',
           options: [
-            'Een mededeling met een dalend einde, en dan een korte echte vraag',
-            'Dezelfde vraag harder zeggen',
-            'De vraag twee keer stellen',
+            'Een mededeling met een dalend einde, dan een korte vraag',
+            'Dezelfde vraag harder en met meer nadruk zeggen',
+            'De vraag twee keer na elkaar stellen, voor de zekerheid',
             'Er “misschien” aan toevoegen, om het vriendelijk te houden',
           ],
-          answer: 'Een mededeling met een dalend einde, en dan een korte echte vraag',
-          close: 'Dezelfde vraag harder zeggen',
+          answer: 'Een mededeling met een dalend einde, dan een korte vraag',
+          close: 'Dezelfde vraag harder en met meer nadruk zeggen',
           why: 'De mededeling zegt wat je wilt, de vraag laat ruimte. Harder zeggen verandert het einde niet.',
         },
         {
@@ -1154,7 +1154,7 @@ export default {
             'Houd een tel stil',
             'Luister terug of het einde afgerond klonk',
           ],
-          why: 'Eerst de zin, dan de landing, dan de stilte waarin hij blijft hangen, en pas daarna terugluisteren.',
+          why: 'Eerst de zin, dan de landing, dan de stilte waarin de zin blijft hangen, en pas daarna terugluisteren.',
         },
       ],
       practice: [
@@ -1162,7 +1162,7 @@ export default {
           q: 'Je hoort een collega een zin zeggen waarvan de stem aan het eind stijgt. Hoe klinkt die zin?',
           options: [
             'Als een vraag of twijfel',
-            'Als een besluit',
+            'Als een afgerond besluit',
             'Als een bevel',
             'Als een grap',
           ],
@@ -1171,7 +1171,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'Je vraagt een collega bij de koffieautomaat of hij morgen je extra shift kan overnemen. Je hoort jezelf zeggen: “Zou jij morgen mijn shift kunnen overnemen?”, met een stijgende toon.',
+        scene: 'Je vraagt een collega bij de koffieautomaat of die morgen je extra shift kan overnemen. Je hoort jezelf zeggen: “Zou jij morgen mijn shift kunnen overnemen?”, met een stijgende toon.',
         ask: 'Zeg het opnieuw, zodat het klinkt als een verzoek en niet als een vraag om toestemming.',
         model: 'Ik heb morgen je hulp nodig. Kun jij mijn shift overnemen? Dat vraag ik omdat ik vrij moet zijn.',
         rubric: [
@@ -1274,13 +1274,13 @@ export default {
           q: 'Wat gebeurt er vaak met je stem onder spanning? Wat is de beste reactie?',
           kind: 'best',
           options: [
-            'Hij stijgt; adem uit en begin op je eigen toon',
-            'Hij zakt; ga hoger praten om de toon goed te maken',
-            'Hij blijft gelijk; je toon verandert niet',
-            'Hij wordt luider; praat zachter op je toon',
+            'Je stem stijgt; adem uit en begin op je eigen toon',
+            'Je stem zakt; ga hoger praten om de toon goed te maken',
+            'Je stem blijft gelijk; je toon verandert niet',
+            'Je stem wordt luider; praat zachter op je toon',
           ],
-          answer: 'Hij stijgt; adem uit en begin op je eigen toon',
-          close: 'Hij blijft gelijk; je toon verandert niet',
+          answer: 'Je stem stijgt; adem uit en begin op je eigen toon',
+          close: 'Je stem blijft gelijk; je toon verandert niet',
           why: 'Spanning tilt je toon op. Uitademen en op je eigen toon beginnen is de reset.',
         },
         {
@@ -1315,12 +1315,12 @@ export default {
           kind: 'best',
           options: [
             'Meer beweging in je stem en een tikje sneller',
-            'Harder praten dan de eerste keer',
-            'Nog trager en lager praten',
-            'Dezelfde toon, met een glimlach',
+            'Veel harder praten dan de eerste keer',
+            'Nog trager en lager praten dan de eerste keer',
+            'Op dezelfde toon blijven, maar met een glimlach',
           ],
           answer: 'Meer beweging in je stem en een tikje sneller',
-          close: 'Harder praten dan de eerste keer',
+          close: 'Veel harder praten dan de eerste keer',
           why: 'Energie zit in beweging en tempo, niet in luidheid. Trager en lager is de versie voor gewicht.',
         },
         {
