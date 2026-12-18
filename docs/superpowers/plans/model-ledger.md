@@ -661,3 +661,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-18 | eng.cyber micro lessons (16 lessons) | sonnet | 67 | 31 min | 320k | 16 lessons x 5 parts, 4 calcs kept; review running |
 | 2026-12-18 | Review eng.industry40 micro lessons | sonnet | 64 | 13 min | 263k | 1 calc to tap, 13 longest-answer fixes, positions rebalanced, he/hij removed; merged |
 | 2026-12-18 | Review eng.cyber micro lessons | sonnet | 71 | 17 min | 325k | 8 asks moved, 5 answerability fixes, 18 longest-answer fixes, Cbw dates verified; merged |
+| 2026-12-18 | Bank/lesson overlap cleanup (queue h) | sonnet | 122 | 48 min | 139k | ~45 bank items rewritten, copy list emptied, 2 spc pres; suspects listed; review running |
+| 2026-12-18 | Hard cases design | opus | — | — | — | design + 2 worked cases, 8 MC decisions for Merijn |
