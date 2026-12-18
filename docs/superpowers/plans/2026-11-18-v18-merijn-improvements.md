@@ -190,3 +190,6 @@ Design: `docs/superpowers/specs/2026-12-16-lesson-reel-design.md` (render `look-
 
 ### The World design (18 Dec)
 Design: `docs/superpowers/specs/2026-12-18-the-world-design.md` (subject `world`, five lasting modules plus "Wereld nu" packs; pilot `world.money`). Nine MC decisions (D1 to D9) wait for Merijn; nothing is built before he answers. A scheduled pack writer needs his explicit go. Note: World and the Performance management subject both touch the hard-coded subject list (about eight files); the design proposes one shared subject list first (opus review).
+
+### 18 Dec (integrator, Merijn: "continue the whole day, not the UI/UX")
+The micro rework of Engineering is complete: eng.ot (reviewed, Windows 10 ESU date back), eng.industry40 and eng.cyber (rebuilt and reviewed; Cyberbeveiligingswet dates checked against rijksoverheid.nl and eerstekamer.nl) are live (v728 to v731). Also live: a question-lint pass over nine modules (about 85 questions; v729). Running: bank/lesson overlap cleanup (queue item h), Speaking voice topics 3 and 4, film round step 1 (`2026-12-18-film-round.md`). Picture requests stack up in `2026-12-18-picture-requests.md` until the reel gets a painting slot. Left of the micro rework: pm.perform (Task 15) and the Speaking course modules.
