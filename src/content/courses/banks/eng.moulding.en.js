@@ -185,7 +185,7 @@ export default {
       options: ["A yearly price review linked to the price of the plastic","A minimum volume, with the customer paying the unrecovered rest of the mould if the product stops early","A guarantee from the toolmaker that the mould lasts a million shots","A longer amortisation over two million parts, which lowers the price per part and keeps the customer happy"],
       answer: "A minimum volume, with the customer paying the unrecovered rest of the mould if the product stops early",
       close: "A longer amortisation over two million parts, which lowers the price per part and keeps the customer happy",
-      why: "When the mould is in the part price, the moulder only gets it back through delivered parts, so the risk of early stop is his. A minimum volume, or a clause that makes the customer pay what is left, moves that risk back. A price review follows the material, not the mould, a mould guarantee covers wear, not volume, and a longer amortisation puts even more of the mould at risk.",
+      why: "When the mould is in the part price, the moulder only gets it back through delivered parts, so the risk of early stop is theirs. A minimum volume, or a clause that makes the customer pay what is left, moves that risk back. A price review follows the material, not the mould, a mould guarantee covers wear, not volume, and a longer amortisation puts even more of the mould at risk.",
     },
     // ---- materials: plastics ----
     {
@@ -238,7 +238,7 @@ export default {
       level: 3,
       source: {"lesson":"eng.moulding.drying","quote":"For limits as low as PET’s, labs use Karl Fischer titration, a chemical method that reacts only to water."},
       kind: "mc",
-      q: "A moulder dries PET for bottle preforms. His moisture analyser (weigh, heat, weigh again) works in steps of 0.01 percent and shows 0.00 percent today. The limit for PET is 0.005 percent. Can he take this as proof that the PET is dry enough?",
+      q: "A moulder dries PET for bottle preforms. Their moisture analyser (weigh, heat, weigh again) works in steps of 0.01 percent and shows 0.00 percent today. The limit for PET is 0.005 percent. Can they take this as proof that the PET is dry enough?",
       options: ["No: the steps of the analyser are twice the limit, so for PET a Karl Fischer test is needed","Yes: a reading of zero means there is no water left in the granules","Yes: PET holds less water than PC, so this analyser is accurate enough","No: the sample has to be heated longer, because PET gives up its water slowly, which fools the analyser"],
       answer: "No: the steps of the analyser are twice the limit, so for PET a Karl Fischer test is needed",
       why: "The analyser cannot resolve anything below 0.01 percent, and the PET limit is half of that, so 0.00 proves nothing. For limits as low as PET’s a lab uses Karl Fischer titration, which reacts to water alone. The analyser is good enough for PA and PC.",
@@ -319,8 +319,8 @@ export default {
       source: {"lesson":"eng.moulding.diagnose","quote":"After a change in speed or pressure that takes about ten shots."},
       kind: "mc",
       q: "After raising the holding pressure by 50 bar, a setter checks three shots, sees that all three are heavier and in spec, and logs “solved”. The next morning the parts are out of spec again. Which remark is fair?",
-      options: ["He should have changed the melt temperature too, so that the two changes help one another","Three shots are enough after a pressure change; the failure the next morning is bad luck with the material","He should have waited 20 to 30 minutes, as for a temperature change","He judged too early: a pressure change needs about ten shots to settle, and he has not found the cause"],
-      answer: "He judged too early: a pressure change needs about ten shots to settle, and he has not found the cause",
+      options: ["They should have changed the melt temperature too, so that the two changes help one another","Three shots are enough after a pressure change; the failure the next morning is bad luck with the material","They should have waited 20 to 30 minutes, as for a temperature change","They judged too early: a pressure change needs about ten shots to settle, and they have not found the cause"],
+      answer: "They judged too early: a pressure change needs about ten shots to settle, and they have not found the cause",
       why: "After a change in speed or pressure the process needs about ten shots to settle, so three shots prove little. A failure the next morning shows that the real cause, probably something that changes overnight, was not found. Changing two things at once would make that harder still, and the long wait is for temperature changes.",
     },
     {
@@ -422,7 +422,7 @@ export default {
       level: 3,
       source: {"lesson":"eng.moulding.scientific","quote":"The intensification ratio converts the hydraulic pressure on the screen to plastic pressure at the screw tip; often about 10, or 1 if the screen shows plastic pressure."},
       kind: "mc",
-      q: "A technician compares the viscosity curves of the same mould and plastic on two presses. Press A shows hydraulic pressure on its screen, press B shows plastic pressure. The curve of press A comes out ten times lower than that of press B. What should he do before concluding that press A fills more easily?",
+      q: "A technician compares the viscosity curves of the same mould and plastic on two presses. Press A shows hydraulic pressure on its screen, press B shows plastic pressure. The curve of press A comes out ten times lower than that of press B. What should they do before concluding that press A fills more easily?",
       options: ["Trust press B, because the curve of a press that shows plastic pressure is the true one and press A is wrong","Repeat the study on press A at ten times the speed, to make the curves match","Compare the fill times alone, because viscosity follows from time","Convert the hydraulic pressure with the intensification ratio first, as the screens show different pressures"],
       answer: "Convert the hydraulic pressure with the intensification ratio first, as the screens show different pressures",
       why: "The screens show different pressures. The intensification ratio, often about 10, turns the hydraulic pressure on the screen into the plastic pressure at the screw tip, and only then can the two curves be compared. A factor of ten between the curves is just what that ratio explains.",

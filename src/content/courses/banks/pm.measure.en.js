@@ -178,15 +178,15 @@ export default {
         "lesson": "pm.measure.exposes",
         "quote": "Ask each owner: “Who works this step and has seen this map?” and “Whose number is this waiting time?” Corrections you accept make the map stronger."
       },
-      "q": "The design manager says your map is unfair and that his lane is not slow, but he shows no data. Which response keeps the map strongest?",
+      "q": "The design manager says your map is unfair and that their lane is not slow, but they show no data. Which response keeps the map strongest?",
       "options": [
-        "Take the waiting out of his lane until Analyse has found the cause",
+        "Take the waiting out of their lane until Analyse has found the cause",
         "Show the map to the sponsor first, because the sponsor decides",
-        "Accept the corrections he can show with data, and keep the rest",
-        "Rename his lane to shared, so that nobody is singled out"
+        "Accept the corrections they can show with data, and keep the rest",
+        "Rename their lane to shared, so that nobody is singled out"
       ],
-      "answer": "Accept the corrections he can show with data, and keep the rest",
-      "why": "A correction that can be shown with data makes the map stronger and gives him a say. Taking the wait out hides it, going to the sponsor first removes his say and renaming only hides who waits."
+      "answer": "Accept the corrections they can show with data, and keep the rest",
+      "why": "A correction that can be shown with data makes the map stronger and gives them a say. Taking the wait out hides it, going to the sponsor first removes their say and renaming only hides who waits."
     },
     {
       "id": "b10",

@@ -245,7 +245,7 @@ export default {
         'Collaborative: set up a working group with store managers and the IT team and build the solution together over several weeks',
         'Process consultant: ask the IT team to describe what they see and help them find the cause themselves',
         'Expert: take the problem, find the cause and deliver the fix yourself, and explain it afterwards',
-        'Pair of hands: run the checks that the IT manager lists and leave the thinking to him'
+        'Pair of hands: run the checks that the IT manager lists and leave the thinking to them'
       ],
       answer: 'Expert: take the problem, find the cause and deliver the fix yourself, and explain it afterwards',
       close: 'Collaborative: set up a working group with store managers and the IT team and build the solution together over several weeks',
@@ -266,7 +266,7 @@ export default {
       ],
       answer: 'Ask the nurses and the doctors to each draw the discharge steps as they see them, and compare the drawings together',
       close: 'Study a week of discharge data on your own, and then present the director with your diagnosis of which group causes the delay',
-      why: 'A process consultant helps the client see and solve the problem himself. Letting both groups draw their own picture and compare them does that, and shows where the views split. Presenting a diagnosis is the doctor role, a benchmark is expert information, and taking over the planning is a pair of hands.'
+      why: 'A process consultant helps the client see and solve the problem themselves. Letting both groups draw their own picture and compare them does that, and shows where the views split. Presenting a diagnosis is the doctor role, a benchmark is expert information, and taking over the planning is a pair of hands.'
     },
     {
       id: 'b16',
@@ -293,7 +293,7 @@ export default {
       kind: 'all',
       q: 'You present an analysis of late deliveries to a logistics director. Which of these reactions are more likely resistance than a genuine objection? Select all that apply.',
       options: [
-        'A dispatcher points out that the proposed cut-off time clashes with the last ferry to the island depot, and he is right',
+        'A dispatcher points out that the proposed cut-off time clashes with the last ferry to the island depot, and they are right',
         'The director asks for the same figures by weekday, then by customer, then by driver, while the conclusion does not change',
         'The finance controller says the saving is overstated because you counted overtime at the full rate, and she is right',
         'A planner asks whether the new rule also applies to rush orders of the largest customer',
@@ -351,16 +351,16 @@ export default {
       level: 4,
       source: { lesson: 'pm.consult.humble', quote: 'build a personal level 2 relationship, ask humbly and take small adaptive moves' },
       kind: 'best',
-      q: 'You have built a warm, personal relationship with the CEO of a client. Now your analysis shows that his flagship project will miss its target by a wide margin. Which approach is best?',
+      q: 'You have built a warm, personal relationship with the CEO of a client. Now your analysis shows that their flagship project will miss its target by a wide margin. Which approach is best?',
       options: [
-        'Tell him privately and plainly, with the facts, using the trust you have built, and then discuss what to do',
+        'Tell them privately and plainly, with the facts, using the trust you have built, and then discuss what to do',
         'Put it in the next steering group report, with the full table of figures, and let the numbers speak for themselves in the meeting',
-        'Hint at it in a casual chat about his project first, so that he can reach the conclusion on his own and keep his face',
-        'Ask a colleague to bring the message, because you are too close to him to be objective'
+        'Hint at it in a casual chat about their project first, so that they can reach the conclusion on their own and keep their face',
+        'Ask a colleague to bring the message, because you are too close to them to be objective'
       ],
-      answer: 'Tell him privately and plainly, with the facts, using the trust you have built, and then discuss what to do',
+      answer: 'Tell them privately and plainly, with the facts, using the trust you have built, and then discuss what to do',
       close: 'Put it in the next steering group report, with the full table of figures, and let the numbers speak for themselves in the meeting',
-      why: 'Closeness makes bad news harder to bring, but a Level 2 relationship is exactly what lets you say it plainly and in private. The report would surprise him in public, a hint leaves it unsaid, and handing it to a colleague gives up the relationship you built for this moment.'
+      why: 'Closeness makes bad news harder to bring, but a Level 2 relationship is exactly what lets you say it plainly and in private. The report would surprise them in public, a hint leaves it unsaid, and handing it to a colleague gives up the relationship you built for this moment.'
     },
     {
       id: 'b21',
@@ -393,7 +393,7 @@ export default {
       options: [
         'Describe the project without the client’s name, but with the exact savings figures and the year it was carried out, since the name is what matters',
         'Talk about what typically works and what goes wrong, with no figures or details of that works, and ask the first client before saying more',
-        'Tell him openly, since the project is finished and he is not your client',
+        'Tell them openly, since the project is finished and they are not your client',
         'Decline to talk about any earlier project, even in general terms'
       ],
       answer: 'Talk about what typically works and what goes wrong, with no figures or details of that works, and ask the first client before saying more',
@@ -462,16 +462,16 @@ export default {
       level: 3,
       source: { lesson: 'pm.consult.dilemmas', quote: 'A choice where two legitimate values clash, so no option is clean.' },
       kind: 'best',
-      q: 'A utility’s operations director asks you to interview 30 planners about their workload, to feed a plan that, as he tells you in confidence, will cut ten posts. It is not public yet. He wants you to tell the planners the interviews are “to improve how we work”. Which response is best?',
+      q: 'A utility’s operations director asks you to interview 30 planners about their workload, to feed a plan that, as the director tells you in confidence, will cut ten posts. It is not public yet. The director wants you to tell the planners the interviews are “to improve how we work”. Which response is best?',
       options: [
-        'Run the interviews as asked and use his wording, so that you do not break his confidence or his trust in you',
+        'Run the interviews as asked and use the director’s wording, so that you do not break the director’s confidence or trust in you',
         'Refuse the assignment, because the planners are being kept in the dark about what the interviews are really for, and you cannot take part in that',
-        'Run them only if he either tells the planners beforehand what the plan may mean for jobs, or holds the interviews until he can',
-        'Run the interviews with his wording, but quietly tell a planner you trust what the plan will probably mean for the team'
+        'Run them only if the director either tells the planners beforehand what the plan may mean for jobs, or holds the interviews until the director can',
+        'Run the interviews with the director’s wording, but quietly tell a planner you trust what the plan will probably mean for the team'
       ],
-      answer: 'Run them only if he either tells the planners beforehand what the plan may mean for jobs, or holds the interviews until he can',
+      answer: 'Run them only if the director either tells the planners beforehand what the plan may mean for jobs, or holds the interviews until the director can',
       close: 'Refuse the assignment, because the planners are being kept in the dark about what the interviews are really for, and you cannot take part in that',
-      why: 'Two legitimate values clash: your confidence to the director and honesty to the planners. Going ahead with his wording makes you part of the misleading, and a quiet warning breaks his confidence. Refusing at once ends the conversation before he has had a choice. What serves both is a real choice for him: say beforehand what the plan may mean, or wait until he can.'
+      why: 'Two legitimate values clash: your confidence to the director and honesty to the planners. Going ahead with the director’s wording makes you part of the misleading, and a quiet warning breaks the director’s confidence. Refusing at once ends the conversation before the director has had a choice. What serves both is a real choice for the director: say beforehand what the plan may mean, or wait until the director can.'
     },
     {
       id: 'b27',
@@ -498,7 +498,7 @@ export default {
       level: 4,
       source: { lesson: 'pm.consult.walkaway', quote: 'Ending your part in an assignment because you can’t stand behind what is asked.' },
       kind: 'best',
-      q: 'You write the final report for a manufacturer’s board. The sponsor’s new shift plan missed its target at three of the four pilot sites. He accepts your report but asks you to change “three of the four sites” to “most sites” in the summary. The table with all four sites stays in the appendix. What is the best response?',
+      q: 'You write the final report for a manufacturer’s board. The sponsor’s new shift plan missed its target at three of the four pilot sites. The sponsor accepts your report but asks you to change “three of the four sites” to “most sites” in the summary. The table with all four sites stays in the appendix. What is the best response?',
       options: [
         'Withdraw: once the sponsor edits your wording, the report is no longer yours and you cannot stand behind it any more',
         'Accept “most sites”, because it is still true, and keep the full table with the four sites in the appendix',
@@ -520,7 +520,7 @@ export default {
         'A short version of what happened with the names left out, since a reader cannot tell which client it was about',
         'That you do not discuss a former client’s affairs, and that the assignment was not the right fit in the end',
         'The full story, because you have left the assignment and are no longer bound by it, and the facts are on your side',
-        'The story off the record, after he has promised that it will not be printed'
+        'The story off the record, after they have promised that it will not be printed'
       ],
       answer: 'That you do not discuss a former client’s affairs, and that the assignment was not the right fit in the end',
       close: 'A short version of what happened with the names left out, since a reader cannot tell which client it was about',
@@ -532,16 +532,16 @@ export default {
       level: 4,
       source: { lesson: 'pm.consult.walkaway', quote: 'Withdrawing is the last step: raise it in private first, put it on paper, and hand over the work done.' },
       kind: 'best',
-      q: 'A sponsor asks you to put your name to a growth forecast that he will show to a lender. Your own data says the forecast is about 30% too optimistic. He is not open to changing it today. What is the best next step?',
+      q: 'A sponsor asks you to put your name to a growth forecast that they will show to a lender. Your own data says the forecast is about 30% too optimistic. They are not open to changing it today. What is the best next step?',
       options: [
         'Withdraw today with a short letter, because you cannot stand behind the forecast and you do not want your name linked to it',
-        'Ask his CFO to overrule him, since a lender is involved',
-        'Meet him alone, show your data, offer a version of the forecast you can sign, and put your concern in a short note',
+        'Ask their CFO to overrule them, since a lender is involved',
+        'Meet them alone, show your data, offer a version of the forecast you can sign, and put your concern in a short note',
         'Sign with a footnote saying that your own estimate is lower, and leave it to the lender to read the footnote'
       ],
-      answer: 'Meet him alone, show your data, offer a version of the forecast you can sign, and put your concern in a short note',
+      answer: 'Meet them alone, show your data, offer a version of the forecast you can sign, and put your concern in a short note',
       close: 'Withdraw today with a short letter, because you cannot stand behind the forecast and you do not want your name linked to it',
-      why: 'Withdrawal is a last step. First raise it alone with the sponsor, factually, in writing and with an alternative you can stand behind; if that fails, talk to a peer and then withdraw. A footnote lets the lender be misled by your name, and going over his head ends the relationship before it has had its chance.'
+      why: 'Withdrawal is a last step. First raise it alone with the sponsor, factually, in writing and with an alternative you can stand behind; if that fails, talk to a peer and then withdraw. A footnote lets the lender be misled by your name, and going over their head ends the relationship before it has had its chance.'
     },
     {
       id: 'b31',

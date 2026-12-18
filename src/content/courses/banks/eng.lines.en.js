@@ -11,9 +11,9 @@ export default {
       source: { lesson: "eng.lines.linebasics", quote: "Every cycle time must stay at or below takt, or the line falls behind." },
       kind: "best",
       q: "A semi-automatic screwing station: the unit runs 18 seconds per product, and the operator needs another 9 seconds to load and unload while the unit stands still. Customer demand gives a takt of 24 seconds. A supervisor says the station is fine, because 18 is under 24. What is the best reply?",
-      options: ["He is right: the screwing unit sets the pace, so the 9 seconds of handling do not count","No: handling and screwing do not overlap, so the cycle is 27 seconds, which is over takt","He is right: takt is a target for the line as a total, so one station may run a little over it","The takt becomes 27 seconds, because the slowest station on the line sets the takt"],
+      options: ["They are right: the screwing unit sets the pace, so the 9 seconds of handling do not count","No: handling and screwing do not overlap, so the cycle is 27 seconds, which is over takt","They are right: takt is a target for the line as a total, so one station may run a little over it","The takt becomes 27 seconds, because the slowest station on the line sets the takt"],
       answer: "No: handling and screwing do not overlap, so the cycle is 27 seconds, which is over takt",
-      close: "He is right: the screwing unit sets the pace, so the 9 seconds of handling do not count",
+      close: "They are right: the screwing unit sets the pace, so the 9 seconds of handling do not count",
       why: "Cycle time runs from starting one product to being ready for the next, so everything the station does in between counts. Here the unit and the operator do not overlap: 18 + 9 = 27 seconds, over the takt of 24, so the station falls behind. Takt follows from customer demand and does not change because one station is slow.",
     },
     {

@@ -98,7 +98,7 @@ export default {
       level: 4,
       source: { lesson: 'pm.formats.governance', quote: 'Do it openly: say that you speak to key people separately and why.' },
       q: 'On Monday you spoke separately to two of the five members of Thursday’s steering group and told nobody else. A third member hears about it and feels bypassed. What do you do best?',
-      options: ['You do not deny it, but you discuss the proposal further only in the room itself', 'You also speak to the third member separately and ask him not to pass it on', 'You tell all members openly that you spoke to a few people separately, and why', 'You stop pre-wiring from now on, because it breeds distrust among those who did not get it'],
+      options: ['You do not deny it, but you discuss the proposal further only in the room itself', 'You also speak to the third member separately and ask them not to pass it on', 'You tell all members openly that you spoke to a few people separately, and why', 'You stop pre-wiring from now on, because it breeds distrust among those who did not get it'],
       answer: 'You tell all members openly that you spoke to a few people separately, and why',
       why: 'Pre-wiring takes time and can look like backroom politics, so do it openly: say that you speak to key people separately and why. Secrecy makes it worse, and a decision that surprises the room is often reopened later.',
     },

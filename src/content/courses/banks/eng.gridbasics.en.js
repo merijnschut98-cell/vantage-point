@@ -426,7 +426,7 @@ export default {
       level: 4,
       source: { lesson: 'eng.gridbasics.transition', quote: 'Netbeheer Nederland estimates that the average power per home at peak rose from about 1.5 to about 5 kW' },
       q: 'About 200 of the 500 homes in a neighbourhood will switch to a heat pump and an electric car; the other 300 stay as they are. A resident says: “Most homes do not change, so the grid does not need to change.” What is the best reply?',
-      options: ['A station follows its peak, and the electrified homes raise that peak several times', 'He is right, as long as the yearly energy of the neighbourhood grows by less than half', 'He is right, since the 300 unchanged homes can lend their spare capacity to the 200', 'He is wrong, since the whole area must get heavier connection cables'],
+      options: ['A station follows its peak, and the electrified homes raise that peak several times', 'They are right, as long as the yearly energy of the neighbourhood grows by less than half', 'They are right, since the 300 unchanged homes can lend their spare capacity to the 200', 'They are wrong, since the whole area must get heavier connection cables'],
       answer: 'A station follows its peak, and the electrified homes raise that peak several times',
       why: 'A station is sized on its peak at the busiest moment. A home with a heat pump and an electric car peaks at several times the 1.5 kVA of today, so 200 such homes can lift the peak of a station past its rating while 300 homes stay as they are. The yearly energy hides this, and not every home needs a heavier cable: the check is made per station.',
     },

@@ -206,7 +206,7 @@ export default {
       ],
       "answer": "Show the evidence in private to that manager and ask whose number it is",
       "close": "Ask the sponsor to instruct that manager, since she has the authority",
-      "why": "First the owner in private with the question of whose number it is gives him a chance to correct. The sponsor first is the close alternative and wins if the owner has refused before or the sponsor’s authority is needed."
+      "why": "First the owner in private with the question of whose number it is gives them a chance to correct. The sponsor first is the close alternative and wins if the owner has refused before or the sponsor’s authority is needed."
     },
     {
       "id": "b11",

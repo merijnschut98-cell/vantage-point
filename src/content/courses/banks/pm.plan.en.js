@@ -119,7 +119,7 @@ export default {
       level: 4,
       source: { lesson: 'pm.plan.control', quote: 'line 5 is a scope change, so the steering group decides, not you' },
       q: 'A request from the production manager moves the forecast end date by 1 week, equal to your tolerance. The request adds a production line to the scope. Who makes the decision?',
-      options: ['The steering group, because the request changes the scope', 'You, because the shift falls within your tolerance', 'The production manager, because he made the request', 'The sponsor, by email, after which you adjust the schedule'],
+      options: ['The steering group, because the request changes the scope', 'You, because the shift falls within your tolerance', 'The production manager, because they made the request', 'The sponsor, by email, after which you adjust the schedule'],
       answer: 'The steering group, because the request changes the scope',
       why: 'Within the tolerance you may steer the end date yourself, but a scope change is not a matter of time: the steering group decides, based on your impact analysis.',
     },
@@ -293,7 +293,7 @@ export default {
       q: 'A client engineer says: “We’ll do that in two weeks.” Which question helps most to reach an honest estimate?',
       options: ['“Can you commit that to one fixed number for the project schedule?”', '“What’s the best case, and what could make it take longer?”', '“Can you add a week to be on the safe side?”', '“Have you already hidden a buffer for setbacks in there?”'],
       answer: '“What’s the best case, and what could make it take longer?”',
-      why: 'By asking for the best case and what could make it longer, he gives you the range himself. Committing to one number hides the uncertainty, adding a week is hidden reserve that gets used up anyway, and arguing about a hidden buffer puts him on guard.',
+      why: 'By asking for the best case and what could make it longer, they give you the range themselves. Committing to one number hides the uncertainty, adding a week is hidden reserve that gets used up anyway, and arguing about a hidden buffer puts them on guard.',
     },
     {
       id: 'b26',
@@ -461,7 +461,7 @@ export default {
       options: ['Let the end date slip to after the shutdown', 'Have the engineer work overtime in the peak week', 'Cut the scope so the peak gets smaller', 'Bring in an extra analyst for the peak'],
       answer: 'Bring in an extra analyst for the peak',
       close: 'Cut the scope so the peak gets smaller',
-      why: 'Smoothing is out, and finishing later is out because of the fixed date: that leaves more people or less work. With budget and a peak on the critical path an extra analyst is the best choice. Cutting scope is also defensible and wins when no analyst can be found who gets up to speed in time; it costs the sponsor content. Overtime is not among the choices in the lesson: it eats hours the engineer doesn’t have next to his normal work.',
+      why: 'Smoothing is out, and finishing later is out because of the fixed date: that leaves more people or less work. With budget and a peak on the critical path an extra analyst is the best choice. Cutting scope is also defensible and wins when no analyst can be found who gets up to speed in time; it costs the sponsor content. Overtime is not among the choices in the lesson: it eats hours the engineer doesn’t have next to their normal work.',
     },
     {
       id: 'b40',

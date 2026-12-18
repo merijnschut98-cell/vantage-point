@@ -417,7 +417,7 @@ export default {
       level: 3,
       source: { lesson: "eng.spc.patterns", quote: "Without those notes nobody can link a point to its cause a week later." },
       kind: "best",
-      q: "The chart steps up by 0.02 mm. The process log shows an operator raised the offset by that amount twenty minutes before the first odd point; he says one part looked low, so he corrected it. What is the best reading?",
+      q: "The chart steps up by 0.02 mm. The process log shows an operator raised the offset by that amount twenty minutes before the first odd point; they say one part looked low, so they corrected it. What is the best reading?",
       options: ["Self-made: the operator chased one part, so agree an adjustment rule, not a hunt for a cause","A real process shift that the operator saw first, so recalculate the limits around the new level","A measurement problem: a step this size usually comes from the gauge, so check it on its master","A normal cycle: operators adjust from time to time, so the log does not need a note for it"],
       answer: "Self-made: the operator chased one part, so agree an adjustment rule, not a hunt for a cause",
       close: "A real process shift that the operator saw first, so recalculate the limits around the new level",
