@@ -28,8 +28,8 @@ export default {
       en: 'Advanced is about how your sentences end. A falling end sounds like a decision and a rising end like a question. Practise sentences that sound finished, without getting louder.',
     },
     4: {
-      nl: 'Expert draait om bewust kiezen, ook als je zenuwachtig bent. Je past je melodie aan de boodschap en aan de taal aan. Hier is niets vast, je kiest per situatie.',
-      en: 'Expert means choosing your melody on purpose, even when you are nervous. You fit it to the message and to the language. Nothing here is fixed, you choose per situation.',
+      nl: 'Expert draait om bewust kiezen, ook als je zenuwachtig bent. Je past je melodie aan de boodschap en aan de taal aan. Er is geen vaste regel, alleen een keuze per situatie.',
+      en: 'Expert means choosing your melody on purpose, even when you are nervous. You fit it to the message and to the language. There is no fixed rule, only a choice per situation.',
     },
   },
   'speak.voice/breath': {
@@ -39,17 +39,17 @@ export default {
     },
     3: {
       nl: 'Bij Gevorderd gaat het om je adem als het spannend wordt. Je leert een rustige uitademing en een herstart midden in een zin. Zo houd je je stem onder controle, ook als je hart klopt.',
-      en: 'When things get tense, Advanced is about your breath. You learn a calm exhale and a restart in the middle of a sentence. That keeps your voice under control, even when your heart is pounding.',
+      en: 'Your breath under tension is the subject at Advanced. You learn a calm exhale and a restart in the middle of a sentence. That keeps your voice under control, even when your heart is pounding.',
     },
     4: {
       nl: 'Bij Expert gaat het om je stem over een hele dag. Je plant rust, water en stille momenten in en je herkent signalen dat je stem overbelast is. Je weet ook wanneer je naar de huisarts gaat.',
-      en: 'Across a whole day, Expert is about your voice. You plan rest, water and quiet moments, and you recognise signs that your voice is overloaded. You also know when to see your GP.',
+      en: 'Your voice over a whole day is the subject at Expert. You plan rest, water and quiet moments, and you recognise signs that your voice is overloaded. You also know when to see your GP.',
     },
   },
   'speak.voice/clarity': {
     2: {
       nl: 'Werkkennis betekent hier dat het einde van je zin even helder blijft als het begin. Je oefent met overdrijven en met tongbrekers. Je kijkt ook hoe sterk je einden zijn.',
-      en: 'Here, at Working knowledge, the end of your sentence stays as clear as the start. You practise with exaggeration and with tongue twisters. You also check how strong your endings are.',
+      en: 'Finishing clearly is the aim at Working knowledge, with the end of your sentence as clear as the start. You practise with exaggeration and with tongue twisters. You also check how strong your endings are.',
     },
     3: {
       nl: 'Gevorderd vraagt dat je je stem afstemt op de plek. Op de werkvloer, in een zaal en aan de telefoon is dat telkens iets anders. Je oefent dezelfde boodschap voor twee ruimtes.',

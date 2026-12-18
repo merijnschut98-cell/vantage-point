@@ -1363,7 +1363,7 @@ export default {
             'Your tongue, which makes the sound',
             'Your mouth and lips by themselves',
             'Breath that sets your vocal folds vibrating',
-            'Your lungs, which vibrate themselves',
+            'Your lungs, which vibrate themselves and make the tone',
           ],
           answer: 'Breath that sets your vocal folds vibrating',
           why: 'Air from your lungs flows past your vocal folds and sets them vibrating. Throat, mouth and nose then give that sound its colour and shape.',
@@ -1398,7 +1398,7 @@ export default {
           id: 'hold',
           title: 'A long sss, then aaa',
           teach: [
-            'Breathe in calmly, as you always do, and let a soft “sss” run for as long as it stays easy. Breathe normally for a moment. Then say a soft “aaa” on your comfortable pitch, again only as long as it stays relaxed. Do not force anything and do not squeeze out the last air. If you feel light-headed, stop and just keep breathing.\n\nThe app shows how long your longest sound lasted. The number is only for comparing later, not a norm.',
+            'Breathe in calmly, as you always do, and let a soft “sss” run for as long as it stays easy. Breathe normally for a moment. Then say a soft “aaa” on your comfortable pitch, again only as long as it stays relaxed. Do not force anything and do not squeeze out the last air. If you feel light-headed, stop and just keep breathing.\n\nThe app shows how many stretches of sound you made and roughly how long they lasted. The number is only for comparing later, not a norm.',
           ],
           why: [
             'An even flow of air gives a sound that is long and steady. A voice that jolts or runs out quickly shows that the air is leaving unevenly or too fast.',
@@ -1406,7 +1406,7 @@ export default {
           voice: {
             kind: 'hold',
             seconds: 30,
-            measure: ['phonation'],
+            measure: ['phrases'],
             check: ['easyBreath', 'heardBack'],
             compare: 'none',
           },
@@ -1428,7 +1428,7 @@ export default {
           title: 'Listen back',
           example: {
             kind: 'worked',
-            text: 'Jorn does the long sss and the long aaa and sees that his aaa lasts shorter than his sss. He listens back and hears his voice tremble at the end and sees that he lifts his shoulders as he breathes in. The next day he breathes in low, lets his shoulders hang and takes his time. He writes: “My voice does not run out because of too little air, but because I try to do too much in one go.” For him the number is only a comparison with yesterday.',
+            text: 'Jorn does the long sss and the long aaa and sees that his aaa lasts shorter than his sss. He listens back and hears his voice tremble at the end, and he notices that he lifts his shoulders as he breathes in. The next day he breathes in low, lets his shoulders hang and takes his time. He writes: “My voice does not run out because of too little air, but because I try to do too much in one go.” For him the number is only a comparison with yesterday.',
           },
           ask: ['r5'],
         },
@@ -1450,11 +1450,11 @@ export default {
           q: 'What happens with low breathing?',
           options: [
             'Your shoulders rise and your chest fills',
-            'You hold your belly tight and breathe with your chest',
-            'Your diaphragm moves down and your belly and lower ribs move out a little',
-            'You breathe in as deeply as you can',
+            'You hold your belly tight and fill mainly your chest with air',
+            'Your diaphragm moves down and your belly moves out a little',
+            'You breathe in as deeply as you can, until your lungs are completely full',
           ],
-          answer: 'Your diaphragm moves down and your belly and lower ribs move out a little',
+          answer: 'Your diaphragm moves down and your belly moves out a little',
           why: 'With low breathing your diaphragm moves down so your lungs get room. You do not have to breathe in as deeply as possible.',
         },
         {
@@ -1474,12 +1474,12 @@ export default {
           kind: 'best',
           options: [
             'Keep pushing until your breath runs out',
-            'Breathe in even deeper and try for longer',
+            'Breathe in even deeper and then hold the sound a little longer',
             'Stop, keep breathing calmly and try again more softly',
             'Go louder, then it squeezes less',
           ],
           answer: 'Stop, keep breathing calmly and try again more softly',
-          close: 'Breathe in even deeper and try for longer',
+          close: 'Breathe in even deeper and then hold the sound a little longer',
           why: 'Squeezing, pain or a light-headed feeling are signals to stop. The exercise is about an easy flow of air, not about the last second.',
         },
         {
@@ -1498,12 +1498,12 @@ export default {
           q: 'Jorn sees that his aaa is shorter than his sss. What is the best conclusion for him?',
           kind: 'best',
           options: [
-            'He has to train his lungs until the numbers are equal',
-            'He looks at tension in his shoulders and throat and compares with yesterday',
+            'He has to train his lungs daily until the two numbers finally end up the same',
+            'He checks for tension in shoulders and throat and compares with yesterday',
             'His number is too low, so he is not suited to speaking',
             'He takes a much deeper breath so that he can go longer',
           ],
-          answer: 'He looks at tension in his shoulders and throat and compares with yesterday',
+          answer: 'He checks for tension in shoulders and throat and compares with yesterday',
           close: 'He takes a much deeper breath so that he can go longer',
           why: 'The number is not a norm. Jorn compares with himself and looks at where he tenses, because that is what he can change.',
         },
@@ -1595,7 +1595,7 @@ export default {
           ],
           voice: {
             kind: 'read',
-            text: 'Today we fix the plan for the coming weeks, | because the new machine is delivered on Thursday, | the operators get a training on Friday | and the first production starts on Monday at six. | If any of that does not work out, | I would like to hear about it today.',
+            text: 'Today we fix the plan for the coming weeks, | because the new machine is delivered on Thursday, | the operators get training on Friday | and the first production starts on Monday at six. | If any of that does not work out, | I would like to hear about it today.',
             seconds: 50,
             measure: ['phrases', 'pauses'],
             check: ['breathAtPauses', 'calmPace'],
@@ -1632,7 +1632,7 @@ export default {
             'The number of words you say per minute',
             'The stretch you say in one breath, usually one idea',
             'A pause of a quarter of a second',
-            'The breath you take just before you start',
+            'The breath you take just before your first sentence, as deep as you can',
           ],
           answer: 'The stretch you say in one breath, usually one idea',
           why: 'A breath group usually coincides with a thought group, so breath and meaning stay together.',
@@ -1666,12 +1666,12 @@ export default {
           kind: 'best',
           options: [
             'Speak louder and faster until the end',
-            'Put an extra breathing place at a sentence boundary in the long stretch',
-            'Breathe in extra deeply before you start',
+            'Add a breathing place at a sentence boundary in the long stretch',
+            'Breathe in extra deeply before you start, so that your air lasts to the very end',
             'Read the whole text more softly',
           ],
-          answer: 'Put an extra breathing place at a sentence boundary in the long stretch',
-          close: 'Breathe in extra deeply before you start',
+          answer: 'Add a breathing place at a sentence boundary in the long stretch',
+          close: 'Breathe in extra deeply before you start, so that your air lasts to the very end',
           why: 'An extra breathing place solves the real problem: the stretch is too long for one breath. Breathing in more deeply hardly lengthens it.',
         },
         {
@@ -1679,7 +1679,7 @@ export default {
           options: [
             'Keeping it short and tying it to a fixed place and time',
             'Making it as long as possible',
-            'Doing a ten-minute warm-up when it suits you',
+            'Doing a ten-minute warm-up whenever it happens to suit you',
             'Switching to a different warm-up now and then',
           ],
           answer: 'Keeping it short and tying it to a fixed place and time',
@@ -1739,7 +1739,7 @@ export default {
             'Breathing in very deeply and quickly a few times',
             'Breathing in calmly and breathing out for longer than you breathe in',
             'Holding your breath until you are calm',
-            'Just carry on, because your breathing adjusts by itself',
+            'Just carrying on, because your breathing will adjust by itself in time',
           ],
           answer: 'Breathing in calmly and breathing out for longer than you breathe in',
           why: 'A long, calm exhale fits a calm body, and many people feel calmer for it. Breathing fast and deep can make you restless or dizzy instead.',
@@ -1772,7 +1772,7 @@ export default {
           id: 'reset',
           title: 'A restart halfway',
           teach: [
-            'If you notice you sound rushed, you do not interrupt yourself with an apology. You finish your phrase, hold still for two counts, let the air out calmly and then take a calm breath. Then you carry on with a slightly lower, calmer voice.\n\nRead the text and do the restart at two bars: still, breathe out, breathe in, carry on. The app shows whether your pace was calmer after the silence.',
+            'If you notice you sound rushed, you do not interrupt yourself with an apology. You finish your phrase, hold still for two counts, let the air out calmly and then take a calm breath. Then you carry on with a slightly lower, calmer voice.\n\nRead the text and do the restart at two bars: still, breathe out, breathe in, carry on. The app shows your pace and your pauses. Whether you carried on more calmly after the silence, you hear for yourself when you listen back.',
           ],
           why: [
             'Two counts of silence give your body time to let the breath settle. The listener hears a pause and not panic, and you start the next stretch calmer.',
@@ -1789,7 +1789,7 @@ export default {
         },
         {
           id: 'before',
-          title: 'Five minutes before a board update',
+          title: 'Five minutes before a management update',
           example: {
             kind: 'faded',
             text: 'It is ten to nine. At nine you give the management team update. You feel your heart pounding and your breath sits high. You have five minutes left and are standing in the corridor by the coffee machine.',
@@ -1805,7 +1805,7 @@ export default {
           q: 'You notice shortly before a meeting that you are tense. What does that tension usually do to your breath and sentences?',
           options: [
             'You breathe slower and deeper',
-            'Your breath stays the same, but your voice gets louder',
+            'Your breath stays calm and even, but your voice gets louder and fuller by itself',
             'You breathe higher, faster and shorter, and your sentences get shorter',
             'You mainly breathe out for a long time through your mouth',
           ],
@@ -1845,12 +1845,12 @@ export default {
           kind: 'best',
           options: [
             'Speak faster to make up the lost time',
-            'Apologise for the slip and start the sentence over',
+            'Apologise briefly for the slip and then start the whole sentence over',
             'Finish the sentence, be still for two counts, breathe out and in',
             'Hold your breath until you feel calm again',
           ],
           answer: 'Finish the sentence, be still for two counts, breathe out and in',
-          close: 'Apologise for the slip and start the sentence over',
+          close: 'Apologise briefly for the slip and then start the whole sentence over',
           why: 'A silence with a calm breath sounds like a pause and costs you no credibility. An apology draws attention to your nerves instead.',
         },
         {
@@ -1866,7 +1866,7 @@ export default {
         {
           q: 'You take two counts of silence for a restart halfway through a sentence. Why does the listener usually not hear panic in that?',
           options: [
-            'Because you explain the restart aloud',
+            'Because you first explain aloud to the listener why you are stopping',
             'Because a silence of a few counts sounds like a pause',
             'Because you carry on with a softer voice',
             'Because you carry on faster',
@@ -1886,7 +1886,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'Five minutes before your update you walk to the room with a colleague. He says: “You look tense.”',
+        scene: 'Five minutes before your update you walk to the room with a colleague. Your colleague says: “You look tense.”',
         ask: 'What do you say, and what do you do with your breath?',
         model: 'True, a bit. I will breathe out calmly for a moment and take a minute to settle. Then I will be sharp again.',
         rubric: ['You acknowledge the tension without drama', 'You name a calm exhale', 'You stay brief and friendly'],
@@ -1911,7 +1911,7 @@ export default {
         {
           q: 'You are running three days of workshops. What is smartest for your voice?',
           options: [
-            'Speak so loudly that the back row hears you',
+            'Speak loudly the whole day so that even the back row can hear you well',
             'Plan rest and water and let the group do some of the work',
             'Clear your throat when it goes hoarse',
             'Drink water once your throat hurts',
@@ -1937,7 +1937,7 @@ export default {
           title: 'Warning signs and getting help',
           teach: [
             'Watch for signs that your voice is overloaded: a hoarse or rough voice, a dry or burning throat, pain when speaking, a voice that gets weaker towards the end of the day or that drops out. One hoarse day after a long day or a cold is usually no cause for concern. Rest and spare your voice.',
-            'If your voice stays hoarse for longer than about three weeks, see your GP. Go sooner with pain, trouble swallowing or breathing, coughing up blood, a lump in your neck or a voice that suddenly changes for no reason. The GP can refer you to an ear, nose and throat specialist or a speech therapist. This is general information, not medical advice.',
+            'If your voice stays hoarse for longer than about three weeks, contact your GP, especially if you smoke, drink a lot of alcohol or are over 50. Contact them sooner with a lot of pain, trouble swallowing, coughing up blood, a lump in your neck or a voice that suddenly drops out for no clear reason. If you have trouble breathing, get urgent help straight away. The GP can refer you to an ear, nose and throat specialist or a speech therapist. This is general information, not medical advice.',
           ],
           why: [
             'A voice that becomes hoarse, painful or weak shows that your vocal folds and the muscles around them are overloaded. The body gives this signal to make you spare it.',
@@ -1969,7 +1969,7 @@ export default {
             kind: 'glide',
             seconds: 20,
             measure: ['pitch'],
-            check: ['easyBreath', 'steadyTone'],
+            check: ['steadyTone', 'heardBack'],
             compare: 'previous',
           },
           ask: ['r4'],
@@ -1981,7 +1981,7 @@ export default {
             kind: 'faded',
             text: 'You guide a kaizen week of five days. Every day you stand for eight hours in a noisy hall with a group of twelve people. On Wednesday you notice that your voice sounds hoarse at the end of the afternoon.',
             ask: 'What do you change for Thursday and Friday, and when do you see your GP?',
-            reveal: 'You plan more silences: tasks in which you do not talk and a break without conversation. You walk up to the group, speak softly from close by and use a microphone for the big moments. You drink water and do not clear your throat. After a few days of rest your voice should recover. If it stays hoarse for longer than about three weeks, or you have pain, you see your GP.',
+            reveal: 'You plan more silences: tasks in which you do not talk and a break without conversation. You walk up to the group, speak softly from close by and use a microphone for the big moments. You drink water and do not clear your throat. Your voice usually recovers after a few days of rest. If it stays hoarse for longer than about three weeks, you see your GP, and sooner with a lot of pain or trouble swallowing.',
           },
           ask: ['r5', 'c0'],
         },
@@ -1994,7 +1994,7 @@ export default {
             'Speaking so loudly that everyone hears you',
             'Short rest moments without talking and regular water',
             'Clearing your throat against the dryness',
-            'Resting once your voice drops out',
+            'Talking on until your voice drops out completely, then resting',
           ],
           answer: 'Short rest moments without talking and regular water',
           why: 'Rest lets your voice muscles recover. Clearing your throat and pushing on until the voice drops out load them extra.',
@@ -2056,29 +2056,28 @@ export default {
           pairs: [
             ['Noise on the floor', 'Speak from close by or use a microphone'],
             ['A dry voice after a long day', 'Rest, water and no throat clearing'],
-            ['Hoarse for longer than about three weeks', 'See your GP'],
-            ['Pain when speaking', 'Rest, and see your GP if it persists'],
+            ['Hoarse for longer than about three weeks', 'Contact your GP'],
           ],
-          why: 'A different step fits each sign: adjusting on the floor, rest when tired and a doctor if it persists.',
+          why: 'A different step fits each sign: adjusting on the floor, rest when tired and the GP if it persists.',
         },
       ],
       practice: [
         {
-          q: 'A colleague says his voice is hoarse after the working day and hurts when he speaks. What is a safe first step?',
+          q: 'After a long working day a colleague says: “My voice is hoarse and talking hurts a bit.” What is a sensible first response?',
           options: [
-            'Let him keep speaking, because a hoarse voice comes with the job',
-            'Advise him to speak louder to get used to it',
-            'Give him a sour sweet and let him clear his throat',
-            'Advise him to rest and to see his GP if it persists',
+            'Just keep talking, because a hoarse voice comes with a long working day',
+            'Talk louder on purpose, so the voice gets used to the load',
+            'Suck a sour sweet and clear the throat hard to loosen it',
+            'Suggest rest, and the GP if it persists or gets worse',
           ],
-          answer: 'Advise him to rest and to see his GP if it persists',
-          why: 'Pain and hoarseness are a reason to spare the voice. If it persists, a GP should look at it.',
+          answer: 'Suggest rest, and the GP if it persists or gets worse',
+          why: 'Pain and hoarseness are a reason to spare the voice. If it persists or gets worse, a GP should look at it.',
         },
       ],
       situation: {
-        scene: 'A colleague who also runs workshops has been hoarse for two weeks and keeps talking every day. He asks whether that just comes with the job.',
+        scene: 'A colleague who also runs workshops has been hoarse for two weeks and keeps talking every day. They ask you: “Does that just come with the job?”',
         ask: 'What do you say, without giving medical advice?',
-        model: 'That does not simply come with the job. Spare your voice for a few days, and if you are still hoarse after a few weeks, see your GP. They can check whether something else is going on.',
+        model: 'That does not simply come with the job. Spare your voice for a few days, and if it has not cleared up after about three weeks, see your GP. They can check whether something else is going on.',
         rubric: [
           'You stay friendly and give no diagnosis',
           'You mention rest and sparing',
@@ -2107,7 +2106,7 @@ export default {
           options: [
             'Shouting until the back row hears you',
             'Aiming your voice at the back row, calmly and with clear consonants',
-            'Speaking very softly, so the hall has to listen',
+            'Speaking very softly, so the hall goes quiet by itself and listens better',
             'Speaking faster, so your consonants get lost',
           ],
           answer: 'Aiming your voice at the back row, calmly and with clear consonants',
@@ -2119,7 +2118,7 @@ export default {
           id: 'loud',
           title: 'Volume is not shouting',
           teach: [
-            'Volume is how loud you sound. Projection is your voice reaching the listener without hurting yourself or him. With projection you aim your voice at the place where your listener sits, you breathe out calmly and evenly and you speak clearly.\n\nSo you do not need to get louder than your body finds comfortable. A voice aimed at the back row also carries without shouting.',
+            'Volume is how loud you sound. Projection is your voice reaching the listener without you having to force it. With projection you aim your voice at the place where your listener sits, you breathe out calmly and evenly and you speak clearly.\n\nSo you do not need to get louder than your body finds comfortable. A voice aimed at the back row also carries without shouting.',
           ],
           why: [
             'Sound gets weaker as the distance grows, and a strained voice tires you quickly. By aiming your voice and breathing on evenly, it keeps carrying without your throat doing the heavy work.',
@@ -2130,7 +2129,7 @@ export default {
           id: 'hum',
           title: 'Resonance: a forward hum',
           teach: [
-            'Resonance is what gives your voice colour and carrying power. It arises in your throat, mouth and nose. Hum a soft, long “mmm” and feel where it vibrates. Look for the place where it tickles, at your lips and nose: that is what we call a forward voice.\n\nThen say “mmm-yes, good morning” with the same tickle. The app cannot measure resonance. It only counts how long the sound lasted. You judge the feeling yourself.',
+            'Resonance is what gives your voice colour and carrying power. It arises in your throat, mouth and nose. Hum a soft, long “mmm” and feel where it vibrates. Look for the place where it tickles, at your lips and nose: that is what we call a forward voice.\n\nThen say “mmm-yes, good morning” with the same tickle. The app cannot measure resonance. It only shows how much of the take you were making sound. You judge the feeling yourself.',
           ],
           why: [
             'The sound of your vocal folds is amplified in your throat, mouth and nose, the way a guitar body amplifies a string. A tickle at your lips is a useful feeling to steer by, not proof.',
@@ -2211,13 +2210,13 @@ export default {
           q: 'A colleague speaks loudly but is hard to understand. What is the best tip?',
           kind: 'best',
           options: [
-            'Ask him to let his jaw go loose and to use his consonants',
-            'Ask him to speak even louder',
-            'Ask him to speak more softly',
-            'Ask him to pronounce the words faster',
+            'Suggest letting the jaw go loose and making consonants sharp',
+            'Suggest speaking even louder, so it rises above the noise around you',
+            'Suggest speaking more softly',
+            'Suggest pronouncing the words faster',
           ],
-          answer: 'Ask him to let his jaw go loose and to use his consonants',
-          close: 'Ask him to speak even louder',
+          answer: 'Suggest letting the jaw go loose and making consonants sharp',
+          close: 'Suggest speaking even louder, so it rises above the noise around you',
           why: 'Someone who speaks loudly but unclearly usually lacks a loose jaw and sharp consonants. Speaking even louder does not change that.',
         },
         {
@@ -2251,12 +2250,12 @@ export default {
         {
           q: 'What does Emre learn from his recording?',
           options: [
-            'Further away means speaking more clearly, not shouting louder',
+            'Further away needs clearer, not louder',
             'He has to speak more softly from now on',
-            'His phone measures the decibels wrongly',
+            'His phone measures the volume at a distance wrongly',
             'He should skip the third take from now on',
           ],
-          answer: 'Further away means speaking more clearly, not shouting louder',
+          answer: 'Further away needs clearer, not louder',
           why: 'Emre notices that shouting does not make him clearer. Calm breath, an open jaw and sharp consonants do.',
         },
       ],
@@ -2271,13 +2270,13 @@ export default {
         },
       ],
       situation: {
-        scene: 'A colleague from the back row tells you after your update that he sometimes had trouble understanding you.',
+        scene: 'A colleague in the back row tells you after your update: “I sometimes had trouble understanding you.”',
         ask: 'What do you say, and what will you do next time?',
         model: 'Thanks for telling me. Next time I will aim my voice towards the back and make my consonants clearer. If it still does not work, will you tell me straight away?',
         rubric: [
           'You thank them without defending yourself',
           'You name aiming and consonants, not just louder',
-          'You invite him to correct you straight away',
+          'You invite your colleague to correct you straight away',
         ],
       },
       sayIt: 'Say in half a minute what projection is and why shouting does not help, as if you were explaining it to a colleague.',
@@ -2304,7 +2303,7 @@ export default {
         {
           q: 'The last word of your sentences often fades. What is the most likely cause?',
           options: [
-            'You speak too slowly for your sentence',
+            'You speak too slowly, so the sentence takes too long',
             'Your air runs out and you stop driving it on',
             'Your jaw is open too far',
             'Your pitch is too high at the end',
@@ -2347,7 +2346,7 @@ export default {
           ],
           voice: {
             kind: 'read',
-            text: 'Six singing sisters seek seven soft sails. | The cat scratches the curls off the stairs. | Little children buy colourful chewing-gum cookies.',
+            text: 'She sells seashells by the seashore. | Red lorry, yellow lorry, red lorry, yellow lorry. | Peter Piper picked a peck of pickled peppers.',
             seconds: 45,
             measure: ['pace'],
             check: ['clearWords', 'heardBack'],
@@ -2389,7 +2388,7 @@ export default {
         {
           q: 'Why does a sentence ending often fade?',
           options: [
-            'Because your jaw is too loose to end a sentence sharply',
+            'Because your jaw is too loose to pronounce the last word of a sentence sharply',
             'Because you speak too clearly for the room',
             'Because your air runs low and your attention is already on the next sentence',
             'Because you start too loudly and then tire',
@@ -2402,12 +2401,12 @@ export default {
           kind: 'best',
           options: [
             'Mainly speaking more softly and more slowly',
-            'Speaking faster, so it sounds tighter',
+            'Speaking faster, so that it automatically sounds tighter and sharper',
             'Reading the whole text in one breath',
             'Over-articulating a few sentences, then repeating them normally',
           ],
           answer: 'Over-articulating a few sentences, then repeating them normally',
-          close: 'Speaking faster, so it sounds tighter',
+          close: 'Speaking faster, so that it automatically sounds tighter and sharper',
           why: 'Exaggerating in the exercise enlarges what your muscles dare. Afterwards you say the same sentences normally and they sound sharper.',
         },
         {
@@ -2441,7 +2440,7 @@ export default {
         {
           q: 'What does the app show when you read with strong endings?',
           options: [
-            'Whether your words were understandable to the listener',
+            'Whether your last words were understandable to the listener at the back',
             'How much decibel volume you reached in total',
             'The volume of your last bit compared with the rest of the stretch',
             'Whether your sentences were grammatically correct',
@@ -2507,7 +2506,7 @@ export default {
             'Standing at a distance and shouting louder',
             'Standing close, speaking briefly and asking for a repeat',
             'Giving the instruction in one long explanation',
-            'Speaking more softly, then he listens better',
+            'Speaking more softly, so the other person automatically listens better',
           ],
           answer: 'Standing close, speaking briefly and asking for a repeat',
           why: 'Noise drowns out soft sounds in particular, and distance makes that worse. Standing close, speaking briefly and asking for a repeat reduces the chance of a misunderstanding.',
@@ -2518,8 +2517,8 @@ export default {
           id: 'noise',
           title: 'Noise on the shop floor',
           teach: [
-            'In noise you automatically speak louder, but not necessarily more clearly. The listener mainly misses the soft sounds, such as s, f and the consonants at the end of words. Use short sentences, speak sharper instead of just louder, stand close and have the other person repeat what he understood.\n\nMany people read your mouth. So stand in front of him and do not talk from the side.',
-            'Hearing protection dampens the surroundings, and your own voice often sounds louder inside your head. That makes it easy to speak more softly, so check that you can still be heard. Under European rules, and so in the Netherlands too, an employer must offer hearing protection from about 80 decibels and you must wear it from about 85 decibels. Check the rules of your own workplace.',
+            'In noise you automatically speak louder, but not necessarily more clearly. The listener mainly misses the soft sounds, such as s, f and the consonants at the end of words. Use short sentences, speak sharper instead of just louder, stand close and have the other person repeat what they understood.\n\nMany people read your mouth. So stand right in front of them and do not talk from the side.',
+            'Hearing protection dampens the surroundings, and your own voice often sounds louder inside your head. That makes it easy to speak more softly, so check that you can still be heard. Under the European rules, which the Netherlands has in its Arbobesluit, your employer must make hearing protection available when the noise averaged over a working day is above 80 dB(A), and from 85 dB(A) you must wear it. Check what applies at your own workplace.',
           ],
           why: [
             'Noise drowns out soft sounds like s and f, and final consonants carry little sound. Short sentences and a repeat by the listener show whether your message has arrived.',
@@ -2545,7 +2544,7 @@ export default {
             'On a phone or video call your voice is compressed. High sounds in particular, such as s and f, are often lost, and you cannot always see the other person. Speak a little slower, with clear consonants and short sentences, and keep a fixed distance from your microphone, about a hand’s width.\n\nWait a moment after a question, because there is often a short delay on the line. If you talk over each other, let one person start again. Use a headset or quiet room if you can.',
           ],
           why: [
-            'A phone connection mainly lets low and middle tones through, and s and f are high sounds. So words like “six” and “five” often sound alike.',
+            'A phone connection mainly lets low and middle tones through, and s and f are high sounds. So words with an s or f, such as six, five or seventeen, are easily misheard.',
           ],
           ask: ['r3'],
         },
@@ -2575,7 +2574,7 @@ export default {
             kind: 'faded',
             text: 'You start the day on the floor with a short toolbox meeting for ten operators next to a running machine. Many of them wear hearing protection and the machine stays on.',
             ask: 'How do you adjust your voice and your message so everyone understands?',
-            reveal: 'You stand in a half circle, close and visible to everyone. You say three short points with a pause between them, with sharp consonants but without shouting. You have one operator repeat what he heard. You also write the most important point on a board. That way the message does not depend on your voice alone.',
+            reveal: 'You stand in a half circle, close and visible to everyone. You say three short points with a pause between them, with sharp consonants but without shouting. You have one operator repeat what was said. You also write the most important point on a board. That way the message does not depend on your voice alone.',
           },
           ask: ['r5', 'c0'],
         },
@@ -2587,10 +2586,10 @@ export default {
           options: [
             'Staying at a distance and simply speaking louder',
             'Rattling off the instruction quickly, so it is over quickly',
-            'Short sentences, clear consonants, standing close and asking for a repeat',
+            'Short sentences, clear consonants, close by and a repeat',
             'Holding your hand in front of your mouth and speaking more softly',
           ],
-          answer: 'Short sentences, clear consonants, standing close and asking for a repeat',
+          answer: 'Short sentences, clear consonants, close by and a repeat',
           why: 'Close and short, with sharp consonants and a repeat, catches what the noise drowns out. Simply speaking louder does not.',
         },
         {
@@ -2615,12 +2614,12 @@ export default {
           kind: 'best',
           options: [
             'Going through your text as fast as you can',
-            'Speaking more softly so the echo gets smaller',
+            'Speaking more softly, so the echo bounces back less loudly in the hall',
             'Speaking a little slower with pauses, aimed at the back row',
             'Looking at your screen and speaking louder',
           ],
           answer: 'Speaking a little slower with pauses, aimed at the back row',
-          close: 'Speaking more softly so the echo gets smaller',
+          close: 'Speaking more softly, so the echo bounces back less loudly in the hall',
           why: 'Pauses let the echo die away and an aimed voice reaches the back row. Speaking more softly mostly makes your voice weaker.',
         },
         {
@@ -2645,12 +2644,12 @@ export default {
           why: 'First two recordings for two places, then look side by side and listen for whether the difference was clarity and not just volume.',
         },
         {
-          q: 'Why does the captain in the example also write the most important point on a board?',
+          q: 'Why do you also write the most important point on a board in the example?',
           options: [
             'Because a voice in noise does not always get the message across',
-            'Because hearing protection requires it',
+            'Because the rules on hearing protection require it for meetings on the floor',
             'Because short sentences do not work',
-            'Because his voice does not carry anyway',
+            'Because your voice does not carry anyway',
           ],
           answer: 'Because a voice in noise does not always get the message across',
           why: 'In noise a message can get lost however well you speak. A board gives the most important point a second channel.',
@@ -2658,22 +2657,22 @@ export default {
       ],
       practice: [
         {
-          q: 'You phone a supplier and he cannot tell your “six” and “five” apart. What is the smartest thing to do?',
+          q: 'On the phone a supplier keeps getting your numbers wrong. What is the smartest thing to do?',
           options: [
-            'Speak slower with clear consonants and have him repeat it back',
-            'Speak louder until he understands you',
+            'Speak slower, with clear consonants, and ask for a repeat-back',
+            'Speak louder and keep repeating the numbers at the same steady pace',
             'Speak faster so the call is over quickly',
-            'Stop the call and email the supplier',
+            'End the call without agreeing anything',
           ],
-          answer: 'Speak slower with clear consonants and have him repeat it back',
+          answer: 'Speak slower, with clear consonants, and ask for a repeat-back',
           why: 'On a line high sounds disappear, so sharp consonants and a repeat-back solve it. Speaking louder helps little there.',
         },
       ],
       situation: {
-        scene: 'On the shop floor you have to pass a change to a colleague wearing ear protection while the machine runs.',
+        scene: 'On the shop floor you have to pass a change to a colleague wearing hearing protection while the machine runs.',
         ask: 'What do you say, and how do you say it?',
-        model: 'I walk up to him, stand close and say briefly: “From now on line two, not line three.” Then I ask him to repeat it.',
-        rubric: ['You stand close', 'You say it briefly and clearly, without shouting', 'You have him repeat it'],
+        model: 'I walk over, stand close and right in front of my colleague and say briefly: “From now on line two, not line three.” Then I ask them to repeat it.',
+        rubric: ['You stand close', 'You say it briefly and clearly, without shouting', 'You have them repeat it'],
       },
       sayIt: 'Say in half a minute how you adjust your voice for a loud shop floor, an echoing hall and a phone call.',
       terms: [
@@ -2698,7 +2697,7 @@ export default {
             'Simply speaking louder so everyone hears you',
             'Fitting pace, pitch and volume together to the situation',
             'Speaking faster so you keep up with the group',
-            'Raising your pitch and leaving the rest as it is',
+            'Raising your pitch a bit and simply leaving the rest as it is',
           ],
           answer: 'Fitting pace, pitch and volume together to the situation',
           why: 'Listeners hear one voice, not three separate dials. Whoever fits them together to the situation sounds present, online too.',
@@ -2731,10 +2730,10 @@ export default {
           id: 'profile',
           title: 'Your voice profile from your recordings',
           teach: [
-            'Your recordings over the weeks make up your voice profile: your average pitch, your range, your pace, your pauses per minute and your phrase length. The app compares you with yourself, not with a norm, and shows the course if you read the baseline text again every four weeks.\n\nLook at the direction: is your range getting larger, your pauses clearer, your endings stronger? One recording says little, because some days you sound tired. A trend over weeks says more.',
+            'Your recordings over the weeks make up your voice profile: your usual pitch, your range, your pace, your pauses per minute and your phrase length. The app compares you with yourself, not with a norm, and shows the trend if you read the baseline text again every four weeks.\n\nLook at the direction: is your range getting larger, your pauses clearer, your pace calmer? One recording says little, because some days you sound tired. A trend over weeks says more.',
           ],
           why: [
-            'One recording depends on your day, your room and your phone. Over several recordings those accidents average out, so the course shows better whether you really change.',
+            'One recording depends on your day, your room and your phone. Over several recordings those accidents average out, so the trend shows better whether you really change.',
           ],
           ask: ['r2'],
         },
@@ -2761,7 +2760,7 @@ export default {
           title: 'Choose two points of attention',
           example: {
             kind: 'faded',
-            text: 'Marcel looks at his voice profile after six weeks. His range is slightly larger and his pauses are clearer, but his endings are still soft and his pace rises in the third hour. He does not want to tackle everything at once.',
+            text: 'Marcel looks at his voice profile after six weeks. His range is slightly larger and he pauses more often. Listening back to his recordings, he hears that his endings still fade, and colleagues say he speeds up in the third hour of a workshop. He does not want to tackle everything at once.',
             ask: 'Which two points does he choose, and how does he practise them?',
             reveal: 'He chooses strong endings and a calm pace in the third hour. For the endings he reads the text with strong endings for two minutes every day. For the pace he plans a short reset and a question to the group in the afternoon. In four weeks he compares his new recording with this one. Two points are enough, because more dilutes.',
           },
@@ -2803,13 +2802,13 @@ export default {
           kind: 'best',
           options: [
             'Stop recording, it is not useful anyway',
-            'Compare the number with a colleague’s',
-            'Look at the course over several recordings',
+            'Compare the number with a colleague’s number',
+            'Look at the trend over several recordings',
             'Replace your phone with a better one',
           ],
-          answer: 'Look at the course over several recordings',
-          close: 'Compare the number with a colleague’s',
-          why: 'One recording depends on your day and your room. The course over weeks shows whether something really changes, and you compare with yourself.',
+          answer: 'Look at the trend over several recordings',
+          close: 'Compare the number with a colleague’s number',
+          why: 'One recording depends on your day and your room. The trend over weeks shows whether something really changes, and you compare with yourself.',
         },
         {
           q: 'Match each goal to what you do with pace, pitch and volume.',
@@ -2833,12 +2832,12 @@ export default {
           why: 'First calm, then the content with a pause at the key point, and only then listening with someone else’s ears.',
         },
         {
-          q: 'Marcel picks only two points of attention from his voice profile. Why is that sensible?',
+          q: 'After six weeks Marcel picks just two points of attention to work on. Why is that sensible?',
           options: [
-            'Because the app shows just two',
+            'Because the app shows at most two points of attention at a time',
             'Because that is the norm',
             'Because two points are easy to remember and practise',
-            'Because he cannot cope with more of his voice profile',
+            'Because he cannot cope with more than two points',
           ],
           answer: 'Because two points are easy to remember and practise',
           why: 'Whoever tries to improve everything at once dilutes their attention. Two points you keep practising daily.',
@@ -2851,7 +2850,7 @@ export default {
           text: 'A trend over ___ says more than one recording.',
           accept: ['weeks'],
           choices: ['weeks', 'minutes', 'seconds', 'rooms'],
-          why: 'Over weeks the accidents of a single day average out, so the course is more reliable.',
+          why: 'Over weeks the accidents of a single day average out, so the trend is more reliable.',
         },
       ],
       situation: {
