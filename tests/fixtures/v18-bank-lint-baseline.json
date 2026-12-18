@@ -1,0 +1,36 @@
+{
+  "pm.agile": {
+    "offtopic": 4
+  },
+  "pm.consult": {
+    "offtopic": 6
+  },
+  "pm.devops": {
+    "offtopic": 1
+  },
+  "pm.itproject": {
+    "offtopic": 3
+  },
+  "pm.lead": {
+    "offtopic": 6
+  },
+  "pm.negotiate": {
+    "offtopic": 2
+  },
+  "pm.outside": {
+    "offtopic": 8,
+    "absolute": 1
+  },
+  "pm.perform": {
+    "offtopic": 8
+  },
+  "pm.portfolio": {
+    "offtopic": 2
+  },
+  "pm.run": {
+    "offtopic": 1
+  },
+  "pm.stuck": {
+    "offtopic": 4
+  }
+}

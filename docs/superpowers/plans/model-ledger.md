@@ -682,3 +682,9 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-18 | Lint pass eng.mechanics, safety, gridplanning, joining | sonnet | 20 | 6 min | 166k | about 30 questions, all definition/shortstem gone, review running |
 | 2026-12-18 | Review lint pass eng3 | sonnet | - | - | - | approve, 2 distractors fixed |
 | 2026-12-18 | Review lint pass eng2 | sonnet | - | - | - | 2 distractors and 1 nl stem fixed, merged v737 |
+| 2026-12-18 | Bank lint B: other pm banks and speak.voice | sonnet | 51 | 13 min | 199k | 118 of 139 fixed, 21 false positives; review running |
+| 2026-12-18 | Bank lint A: pm.consult, lead, agile, perform | sonnet | 27 | 14 min | 175k | 147 to 24 findings (false positives); review running |
+| 2026-12-18 | Bank lint C: 14 Engineering banks | sonnet | 63 | 17 min | 245k | 199 to 0 findings; review running |
+| 2026-12-18 | Review bank lint B | sonnet | - | - | - | approve, 2 select-all keys sharpened |
+| 2026-12-18 | Review bank lint A | sonnet | - | - | - | 7 fixes (a wrong option made true, loose wording) |
+| 2026-12-18 | Review bank lint C | sonnet | - | - | - | about 30 options fixed (wrong options turned true after absolute words were removed) |

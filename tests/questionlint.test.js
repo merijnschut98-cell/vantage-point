@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { lintQuestion, lintModule, lintAll, countsOf, hasAbsolute, RULES } from '../scripts/lintquestions.js';
+import { lintQuestion, lintModule, lintBank, lintAll, countsOf, hasAbsolute, RULES } from '../scripts/lintquestions.js';
 import { MODULES, loadModule } from '../src/content/courses/index.js';
 
 const mc = (q, options, answer, extra = {}) => ({ q, options, answer, why: 'x', ...extra });
@@ -114,4 +114,30 @@ test('ratchet: lint counts per module and rule equal the baseline', async () => 
   }
   assert.deepEqual(worse, [], 'new lint findings: fix the questions (or add lintOk: reason)');
   assert.deepEqual(better, [], 'fewer findings: lower tests/fixtures/v18-lint-baseline.json (node scripts/lintquestions.js --json > tests/fixtures/v18-lint-baseline.json)');
+});
+
+// The bank ratchet (18 Dec): the same rules over the practice-test banks, counted apart from the
+// lessons. It only shrinks; lower tests/fixtures/v18-bank-lint-baseline.json by hand when a count falls.
+test('ratchet: bank lint counts per module and rule equal the bank baseline', async () => {
+  const { loadBank } = await import('../src/content/courses/index.js');
+  const baseline = JSON.parse(fs.readFileSync(new URL('./fixtures/v18-bank-lint-baseline.json', import.meta.url), 'utf8'));
+  const findings = [];
+  for (const m of MODULES) {
+    for (const lang of ['nl', 'en']) {
+      const bank = await loadBank(m.id, lang);
+      if (bank) findings.push(...lintBank(bank, m, lang, (await loadModule(m.subject, m.id, lang)).lessons));
+    }
+  }
+  const now = countsOf(findings);
+  const worse = [];
+  const better = [];
+  for (const m of new Set([...Object.keys(baseline), ...Object.keys(now)])) {
+    for (const r of RULES) {
+      const [a, b] = [(now[m] || {})[r] || 0, (baseline[m] || {})[r] || 0];
+      if (a > b) worse.push(`${m} ${r}: ${b} -> ${a}`);
+      if (a < b) better.push(`${m} ${r}: ${b} -> ${a}`);
+    }
+  }
+  assert.deepEqual(worse, [], 'new bank lint findings: fix the bank items');
+  assert.deepEqual(better, [], 'fewer bank findings: lower tests/fixtures/v18-bank-lint-baseline.json');
 });
