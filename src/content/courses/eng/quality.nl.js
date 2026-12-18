@@ -950,7 +950,7 @@ export default {
           id: "special",
           title: "Speciale oorzaken",
           teach: [
-            "Speciale oorzaken (special cause) komen van een concrete gebeurtenis: een gebroken beitel, een nieuwe rol staal, een koude machine op maandagochtend, een nieuwe operator. Je ziet een sprong, een trend of een uitschieter (één punt ver van de rest). Die zoek je op, los je op en voorkom je.\n\nW. Edwards Deming, de Amerikaanse kwaliteitspionier, stelde dat de meeste problemen, meer dan 90%, in het systeem zitten, niet bij mensen.",
+            "Speciale oorzaken (special cause) komen van een concrete gebeurtenis: een gebroken beitel, een nieuwe rol staal, een koude machine op maandagochtend, een nieuwe operator. Je ziet een sprong, een trend of een uitschieter (één punt ver van de rest). Die zoek je op, los je op en voorkom je.\n\nW. Edwards Deming, de Amerikaanse kwaliteitspionier, stelde dat de meeste problemen in het systeem zitten, niet bij mensen; vaak wordt 85 tot 94% genoemd.",
           ],
           why: [
             "Een speciale oorzaak is een concrete gebeurtenis die het proces verplaatst. Omdat de oorzaak aanwijsbaar is, kun je die vinden en wegnemen, anders dan de achtergrondruis van gewone oorzaken.",
@@ -1152,7 +1152,7 @@ export default {
           id: "targets",
           title: "Doelen: 1,33 en 1,67",
           teach: [
-            "Doelen: 1,33 is het gangbare minimum voor lopende productie. Gecentreerd liggen de grenzen dan op ±4σ: zo’n 63 ppm (parts per million, delen per miljoen) erbuiten. 1,67 (±5σ, minder dan 1 ppm) vragen klanten voor nieuwe processen en veiligheidskenmerken.\n\nCpk 1,0 betekent zo’n 2.700 ppm. Onder de 1,0 maak je elke dag afkeur en heb je meestal 100% controle nodig.",
+            "Doelen: 1,33 is een gangbaar minimum voor lopende productie (je klant kan een andere eis stellen). Gecentreerd liggen de grenzen dan op ±4σ: zo’n 63 ppm (parts per million, delen per miljoen) erbuiten. 1,67 (±5σ, minder dan 1 ppm) vragen klanten vaak voor nieuwe processen en veiligheidskenmerken.\n\nCpk 1,0 betekent zo’n 2.700 ppm. Onder de 1,0 maak je elke dag afkeur en heb je meestal 100% controle nodig.",
           ],
           why: [
             "Hoe meer sigma’s tussen het midden en de grens passen, hoe kleiner het stukje van de klokvorm dat erbuiten valt. Daarom hoort bij elke Cpk een vast aantal afgekeurde delen per miljoen.",
@@ -2046,7 +2046,7 @@ export default {
           id: "reaction",
           title: "Het reactieplan",
           teach: [
-            "Het zwakke punt in de meeste fabrieken: de kaarten worden keurig ingevuld, maar niemand reageert. Elke kaart heeft een reactieplan nodig: wat doet de operator als een regel afgaat, wie belt hij, en wat gebeurt er met de delen sinds de laatste goede meting.\n\nEen kaart zonder reactie is behang. Scherpe vraag bij het bord: “Wanneer heeft deze kaart voor het laatst iemand de machine laten stilzetten?”",
+            "Het zwakke punt in de meeste fabrieken: de kaarten worden keurig ingevuld, maar niemand reageert. Elke kaart heeft een reactieplan nodig: wat doet de operator als een regel afgaat, wie wordt gebeld, en wat gebeurt er met de delen sinds de laatste goede meting.\n\nEen kaart zonder reactie is behang. Scherpe vraag bij het bord: “Wanneer heeft deze kaart voor het laatst iemand de machine laten stilzetten?”",
           ],
           why: [
             "Een signaal levert alleen iets op als iemand weet wat te doen. Zonder afspraak over actie en over de delen sinds de goede meting, blijft de kaart een invulritueel.",

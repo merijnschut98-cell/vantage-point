@@ -1046,7 +1046,7 @@ export default {
           id: 'levels',
           title: 'Regels per spanningsniveau',
           teach: [
-            'De regels verschillen per spanningsniveau. Sinds 1 januari 2026 eist de Energiewet zelf de enkelvoudige storingsreserve op het transmissienet: 110 kV en hoger, inclusief de trafo’s naar het regionale net. Eén storing mag hooguit een korte onderbreking geven; de oude Netcode noemde 10 minuten en 100 MW, met uitzonderingen tot 6 uur.\n\nMS-ringen hebben die eis niet: de reserve is omschakelen binnen enkele uren (zie de les over de MS-ring). In LS wachten klanten op de reparatie.',
+            'De regels verschillen per spanningsniveau. Sinds 1 januari 2026 eist de Energiewet zelf de enkelvoudige storingsreserve op het transmissienet: 110 kV en hoger, inclusief de trafo’s naar het regionale net. Eén storing mag hooguit een korte onderbreking geven; de precieze grenzen staan in de actuele codes, dus check die.\n\nMS-ringen hebben die eis niet: de reserve is omschakelen binnen enkele uren. In LS wachten klanten op de reparatie.',
           ],
           why: [
             'Hoe hoger het spanningsniveau, hoe meer klanten van een verbinding afhangen en hoe groter het gevolg van een uitval. Daarom is reserve op hoogspanning wettelijk geëist, bouwt men in MS ringen en accepteert men in LS het wachten op reparatie.',
@@ -1074,7 +1074,7 @@ export default {
           id: 'pitfalls',
           title: 'Strikt N-1 of niet',
           teach: [
-            'Experts discussiëren of strikte N-1 overal nog betaalbaar is, of dat sommige klanten liever een zeldzame onderbreking accepteren dan jaren wachten; de les over risicogestuurd ontwerpen rekent dat door. Valkuil: non-firm contracten verkocht, maar niemand heeft getest of het bedrijfsvoeringscentrum ze echt kan terugregelen.\n\nTwee scherpe vragen: “Is deze grens thermisch, of is het de N-1-reserve?” en “Wat gebeurt er als die andere trafo in onderhoud is?”',
+            'Experts discussiëren of strikte N-1 overal nog betaalbaar is, of dat sommige klanten liever een zeldzame onderbreking accepteren dan jaren wachten. Valkuil: non-firm contracten verkocht, maar niemand heeft getest of het bedrijfsvoeringscentrum ze echt kan terugregelen.\n\nTwee scherpe vragen: “Is deze grens thermisch, of is het de N-1-reserve?” en “Wat gebeurt er als die andere trafo in onderhoud is?”',
           ],
           why: [
             'Hoe strenger de eis, hoe meer capaciteit als reserve stilstaat terwijl klanten wachten. Daarom weegt men een zeldzame uitval af tegen het jaren wachten van klanten, en daarom moet een contract dat terugregelen belooft ook echt getest zijn.',
@@ -2230,7 +2230,7 @@ export default {
           id: 'contracts',
           title: 'Contractvormen',
           teach: [
-            'Contractvormen (namen en voorwaarden veranderen, check de actuele regels): een tijdsafhankelijk contract, met gegarandeerde capaciteit alleen buiten bepaalde uren, zoals de avondpiek; en contracten waarbij een klant betaald krijgt om op verzoek zijn gebruik aan te passen.\n\nDat laatste was het capaciteitsbeperkingscontract (CBC), dat alleen beperken kende. Sinds mei 2026 is het capaciteitssturingscontract (CSC) grotendeels in de plaats gekomen; bestaande groepscontracten lopen door.',
+            'Contractvormen (namen en voorwaarden veranderen, check de actuele regels): een tijdsafhankelijk contract, met gegarandeerde capaciteit alleen buiten bepaalde uren, zoals de avondpiek; en contracten waarbij een klant betaald krijgt om op verzoek zijn gebruik aan te passen.\n\nDat laatste was het capaciteitsbeperkingscontract (CBC), dat alleen beperken kende. Eind 2025 voegde de ACM het capaciteitssturingscontract (CSC) toe; dat verruimt wat het CBC kon. Bestaande groepscontracten lopen door.',
           ],
           why: [
             'Een contract regelt wanneer capaciteit gegarandeerd is. Is het net alleen in de avondpiek vol, dan kan een klant daarbuiten de volle aansluiting krijgen en daarin minder: weinig last voor de klant, veel minder bouwwerk voor de beheerder.',

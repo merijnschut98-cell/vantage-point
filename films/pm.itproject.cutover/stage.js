@@ -121,7 +121,7 @@ const STAGE = (() => {
     o.monday = op(A, box(54, tr('eerste ploeg, 06:00', 'first shift, 06:00'), [tr('✓ orders', '✓ orders'), tr('✓ etiketten', '✓ labels'), tr('✓ weegschalen', '✓ the scales')], true)
       + lines(212, [[tr('reken vanaf die tijd', 'work back from'), 'pm-on'], [tr('terug', 'that time'), 'pm-on']]));
     const B = page(b, p, 1, 3);
-    if (b >= 1) o.wrong = op(B, box(54, tr('wat vaak misgaat', 'often goes wrong'), [tr('geen generale', 'no dress rehearsal,'), tr('repetitie, dus laden:', 'so the load takes'), [tr('14 uur in plaats van 9', '14 hours, not 9'), 'pm-on']], b === 1));
+    if (b >= 1) o.wrong = op(B, box(54, tr('wat vaak misgaat', 'often goes wrong'), [tr('geen generale', 'no dress rehearsal,'), tr('repetitie, dus laden:', 'so the load takes'), [tr('veel langer dan gepland', 'far longer than planned'), 'pm-on']], b === 1));
     if (b >= 2) o.toofar = op(B * at(b, p, 2), lines(206, [[tr('de go/no-go wordt:', 'the go/no-go becomes:'), 'pm-mute'], [`“${tr('te ver om te stoppen', 'too far in to stop')}”`, 'pm-big']]));
     if (b >= 3) {
       o.askc = op(page(b, p, 3, -1), lines(80, [[tr('vraag:', 'ask:'), 'pm-mute'], [tr('als de go/no-go op', 'if the go/no-go on'), 'pm-big'], [tr('zaterdag nee zegt,', 'Saturday says no,'), 'pm-big'], ['', ''], [tr('wat doen de lijnen', 'what do the lines'), 'pm-on'], [tr('dan op maandag?', 'do on Monday?'), 'pm-on']]));

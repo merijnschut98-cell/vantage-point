@@ -387,11 +387,11 @@ const STAGE = (() => {
     out += txt(326, 348, tr('koude machine', 'cold machine', 300), 21, 'start', 'tl-mute') + txt(326, 370, tr('nieuwe operator', 'new operator', 300), 21, 'start', 'tl-mute');
     return out;
   }
-  // Deming: more than 90 percent of the problems sit in the system
+  // Deming: most problems sit in the system (often put at 85 to 94 percent)
   function cDem() {
     let out = PANEL2() + exTag(620, 44) + txt(326, 80, tr('W. E. Deming', 'W. E. Deming'), 22, 'start', 'tl-mute');
-    out += txt(326, 140, tr('het systeem', 'the system'), 22, 'start', 'tl-txt') + `<rect class="fp-meter" data-top="" x="326" y="152" width="${f1(276 * 0.9)}" height="26" rx="4"/>` + txt(326, 206, tr('meer dan 90%', 'over 90%', 200), 22, 'start', 'tl-big');
-    out += txt(326, 260, tr('de mensen', 'the people'), 22, 'start', 'tl-txt') + `<rect class="fp-meter" x="326" y="272" width="${f1(276 * 0.1)}" height="26" rx="4"/>` + txt(326, 326, tr('minder dan 10%', 'under 10%', 200), 22, 'start', 'tl-big');
+    out += txt(326, 140, tr('het systeem', 'the system'), 22, 'start', 'tl-txt') + `<rect class="fp-meter" data-top="" x="326" y="152" width="${f1(276 * 0.9)}" height="26" rx="4"/>` + txt(326, 206, tr('vaak 85 tot 94%', 'often 85 to 94%', 200), 22, 'start', 'tl-big');
+    out += txt(326, 260, tr('de mensen', 'the people'), 22, 'start', 'tl-txt') + `<rect class="fp-meter" x="326" y="272" width="${f1(276 * 0.1)}" height="26" rx="4"/>` + txt(326, 326, tr('de rest', 'the rest', 200), 22, 'start', 'tl-big');
     return out;
   }
   // tolerance 0,10 against 6 sigma 0,075: what share of the tolerance the spread uses; sh moves it 0,025 up (Cpk)

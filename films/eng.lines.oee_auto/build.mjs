@@ -43,9 +43,9 @@ const spec = {
       3: { points: ['ex.text.1', 'ex.ask'], nl: 'Het team wil de vuller vervangen. Wat zou jij nu doen?', en: 'The team wants to replace the filler. What would you do now?', say: {
         nl: 'Het team wil de vuller vervangen, de machine die de flessen vult en op papier de langzaamste is. Terecht? Wat zou jij nu doen?',
         en: 'The team wants to replace the filler, the machine that fills the bottles and is the slowest on paper. Rightly? What would you do now?' } },
-    }, [noteBeat(2, 'Microstops: vast, verkeerd gelezen, reset. 10 tot 20% van de output.', 'Micro-stops: stuck, misread, reset. 10 to 20% of the output.', {
-      nl: 'Een onderdeel dat vastzit in de toevoer, een sensor die verkeerd leest, een operator die op reset drukt. Ze worden zelden opgeschreven, maar kosten vaak {n:10} tot {n:20} procent van de output.',
-      en: 'A part stuck in the feeder, a sensor that misreads, an operator who presses reset. They are rarely written down, but often cost {n:10} to {n:20} percent of the output.' }, ['t1.2'], ['lab'])], [1, 2, 3], 's2'),
+    }, [noteBeat(2, 'Microstops: vast, verkeerd gelezen, reset. Vaak een flink deel van de output.', 'Micro-stops: stuck, misread, reset. Often a large share of the output.', {
+      nl: 'Een onderdeel dat vastzit in de toevoer, een sensor die verkeerd leest, een operator die op reset drukt. Ze worden zelden opgeschreven, maar volgens een grove vuistregel kosten ze vaak {n:10} tot {n:20} procent van de output.',
+      en: 'A part stuck in the feeder, a sensor that misreads, an operator who presses reset. They are rarely written down, but by a rough rule of thumb they often cost {n:10} to {n:20} percent of the output.' }, ['t1.2'], ['lab'])], [1, 2, 3], 's2'),
     order(scene(4, OEE, 3, {
       0: { points: ['t2.2'], say: {
         nl: 'Elke PLC kan de {t:Machinestatussen|machinestatussen} van elk station loggen. Draaien en storing. Starved, wachten op aanvoer. En blocked, het product niet kwijt kunnen.',

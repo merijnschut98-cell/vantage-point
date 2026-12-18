@@ -332,7 +332,7 @@ export default {
           id: 'pf',
           title: 'Het P-F-interval',
           teach: [
-            'Het P-F-interval is het kernidee van conditiemonitoring (condition monitoring). P is het punt waarop een beginnende storing meetbaar wordt; F is het functioneel falen, als de machine zijn werk niet meer doet.\n\nJe inspectie-interval moet korter zijn dan het P-F-interval, meestal de helft ervan, anders mis je het venster. Bij een P-F-interval van 8 weken meet je minstens elke 4 weken.',
+            'Het P-F-interval is het kernidee van conditiemonitoring (condition monitoring). P is het punt waarop een beginnende storing meetbaar wordt; F is het functioneel falen, als de machine zijn werk niet meer doet.\n\nJe inspectie-interval moet korter zijn dan het P-F-interval, meestal de helft ervan, anders mis je het venster. Bij een P-F-interval van 10 weken meet je minstens elke 5 weken.',
             'Elke methode ziet hetzelfde defect op een eigen moment. In de figuur is de typische volgorde voor een motorlager: ultrasoon 12 weken voor F, trilling 10, olie 6, thermografie 4, een hand op het lagerhuis 1.\n\nHet P-F-interval hangt dus af van de methode. Met trilling (10 weken) en een ronde elke 12 weken valt een inspectie zo’n 10 / 12 = 83% van de keren binnen het venster. Eén lager op de zes valt dan nog steeds uit.',
           ],
           why: [
@@ -343,7 +343,6 @@ export default {
             'Denk aan een rivier die stijgt na hevige regen. Vanaf het moment dat het water begint te stijgen tot het de weg overspoelt, zit er een venster van uren. Kijk je minder vaak naar de waterstand dan dat venster duurt, dan kun je het missen.',
             'Denk aan een slechte kies. Een röntgenfoto bij de tandarts ziet het probleem lang voordat het pijn doet, een koude drank waarschuwt later, en hevige pijn komt pas op het eind. Elke manier van controleren merkt hetzelfde probleem op een eigen moment.',
           ],
-          film: true,
           ask: ['r0', 'c1'],
         },
         {
@@ -361,6 +360,7 @@ export default {
             'Denk aan een orkest. Speelt een instrument vals, dan hoor je tussen alle andere de toon van dat instrument. Splits je trilling naar frequentie, dan hoor je de toon van het onderdeel dat het begeeft.',
             'Denk aan een stekker die slecht in het stopcontact zit. De stekker wordt warm waar het contact slecht is, en een warmtecamera laat dat zien. Olie werkt als het stof in een stofzuigerzak: wat je erin vindt, vertelt wat er is weggesleten.',
           ],
+          film: true,
           ask: ['r1'],
         },
         {

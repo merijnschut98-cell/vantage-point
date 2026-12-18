@@ -324,7 +324,7 @@ export default {
           id: 'pf',
           title: 'The P-F interval',
           teach: [
-            'The P-F interval is the key idea of condition monitoring. P is the point where a developing failure becomes detectable; F is the functional failure, when the machine no longer does its job.\n\nYour inspection interval must be shorter than the P-F interval, usually half of it, or you will miss the window. With a P-F interval of 8 weeks you measure at least every 4 weeks.',
+            'The P-F interval is the key idea of condition monitoring. P is the point where a developing failure becomes detectable; F is the functional failure, when the machine no longer does its job.\n\nYour inspection interval must be shorter than the P-F interval, usually half of it, or you will miss the window. With a P-F interval of 10 weeks you measure at least every 5 weeks.',
             'Each method sees the same defect at its own moment. In the figure, a motor bearing’s typical order is: ultrasound 12 weeks before F, vibration 10, oil analysis 6, thermography 4, a hand on the housing 1.\n\nSo the P-F interval depends on the method. With vibration (10 weeks) and a route every 12 weeks, an inspection falls inside the window about 10 / 12 = 83% of the time. One bearing in six still breaks down.',
           ],
           why: [
@@ -335,7 +335,6 @@ export default {
             'Think of a river rising after heavy rain. From the moment the water starts to climb until it floods the road there is a window of hours. If you look at the water level less often than that window lasts, you can miss it.',
             'Think of a bad tooth. An X-ray at the dentist sees the problem long before it hurts, a cold drink warns you later, and heavy pain comes at the end. Each way of checking notices the same problem at its own moment.',
           ],
-          film: true,
           ask: ['r0', 'c1'],
         },
         {
@@ -353,6 +352,7 @@ export default {
             'Think of an orchestra. When an instrument plays out of tune, you can pick out its note among all the others. Splitting vibration by frequency lets you pick out the note of the part that is failing.',
             'Think of a plug that fits badly in a socket. It gets warm where the contact is poor, and a heat camera shows that. Oil works like the dust in a vacuum cleaner bag: what you find in it tells you what has been wearing away.',
           ],
+          film: true,
           ask: ['r1'],
         },
         {

@@ -1370,8 +1370,8 @@ function ruBase() { return PANEL(); }
 function ruRows(a1, a2, a3) {
 return op(a1, rect(222, 26, 396, 176, 'mf-tile', 6) + txt(238, 56, tr('HS: 110 kV en hoger', 'HV: 110 kV and above'), 21, 'start', 'mf-on')
 + txt(238, 86, tr('N-1 in de Energiewet', 'N-1 in the Energy Act'), 20) + txt(238, 114, tr('sinds 1 januari 2026', 'since 1 January 2026'), 20, 'start', 'mf-mute'))
-+ op(a2, txt(238, 152, tr('hooguit kort uit; oude Netcode:', 'a short break at most; old code:'), 20)
-+ txt(238, 182, tr('10 min, 100 MW, tot 6 uur', '10 min, 100 MW, up to 6 h'), 20, 'start', 'mf-mono'))
++ op(a2, txt(238, 152, tr('hooguit kort uit', 'a short break at most'), 20)
++ txt(238, 182, tr('grenzen: check de actuele code', 'limits: check the current code'), 20, 'start', 'mf-mono'))
 + op(a3, rect(222, 214, 396, 74, 'mf-tile', 6) + txt(238, 244, tr('MS-ring', 'MV ring'), 21, 'start', 'mf-on') + txt(238, 272, tr('omschakelen: binnen uren', 'switch over: within hours'), 20)
 + rect(222, 300, 396, 74, 'mf-tile', 6) + txt(238, 330, tr('LS', 'LV'), 21, 'start', 'mf-on') + txt(238, 358, tr('wachten op de reparatie', 'wait for the repair'), 20));
 }

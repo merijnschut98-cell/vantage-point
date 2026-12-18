@@ -3022,7 +3022,7 @@ export default {
           id: 'switching',
           title: 'Waarom het werkt',
           teach: [
-            'Waarom het werkt: een mens die vijf dingen tegelijk doet, schakelt steeds tussen taken. Die contextwisseling kost tijd om weer in te komen. Gerald Weinberg gaf in 1992 als vuistregel dat iemand bij elk extra project zo’n 20% van zijn tijd verliest aan schakelen; dat is een schatting uit ervaring, geen meting.\n\nBelangrijker nog: elk item ligt langer stil, omdat iedereen aan iets anders werkt. Klanten wachten langer, ook al is iedereen druk.',
+            'Waarom het werkt: een mens die vijf dingen tegelijk doet, schakelt steeds tussen taken. Die contextwisseling kost tijd om weer in te komen. Gerald Weinberg gaf in 1992 als vuistregel in een tabel dat bij 2, 3, 4 en 5 projecten tegelijk ongeveer 20, 40, 60 en 75% van de tijd verloren gaat aan schakelen; dat is een schatting uit ervaring, geen meting.\n\nBelangrijker nog: elk item ligt langer stil, omdat iedereen aan iets anders werkt. Klanten wachten langer, ook al is iedereen druk.',
           ],
           why: [
             'Elke keer dat je terugkeert naar een taak, moet je opstarten: waar was ik, wat was het plan. Dat opstarten levert niets op, en elk item blijft ondertussen liggen.',

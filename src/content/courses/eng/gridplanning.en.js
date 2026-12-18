@@ -1046,7 +1046,7 @@ export default {
           id: 'levels',
           title: 'Rules per voltage level',
           teach: [
-            'The rules differ per voltage level. Since 1 January 2026 the Energy Act (our translation of the Dutch name) requires the single-contingency reserve on the transmission grid: 110 kV and above, including the transformers down to the regional grid. A single fault may cause only a short interruption; the old Grid Code named 10 minutes and 100 MW, with exceptions up to 6 hours.\n\nMV rings don’t have that requirement: the reserve is switching over within hours (see the MV ring lesson). In LV customers wait for the repair.',
+            'The rules differ per voltage level. Since 1 January 2026 the Energy Act (our translation of the Dutch name) requires the single-contingency reserve on the transmission grid: 110 kV and above, including the transformers down to the regional grid. A single fault may cause only a short interruption; the exact limits are in the current codes, so check them.\n\nMV rings don’t have that requirement: the reserve is switching over within hours. In LV customers wait for the repair.',
           ],
           why: [
             'The higher the voltage level, the more customers depend on one connection and the larger the consequence of a failure. So a reserve is required by law at high voltage, MV has rings, and LV accepts waiting for repair.',
@@ -1074,7 +1074,7 @@ export default {
           id: 'pitfalls',
           title: 'Strict N-1 or not',
           teach: [
-            'Experts argue whether strict N-1 is still affordable everywhere, or whether some customers would rather accept a rare interruption than wait years; the lesson on risk-based design works that out. Pitfall: non-firm contracts sold, but nobody tested whether the control room can really curtail them.\n\nTwo sharp questions: “Is this limit thermal, or is it the N-1 reserve?” and “What happens if that other transformer is in maintenance?”',
+            'Experts argue whether strict N-1 is still affordable everywhere, or whether some customers would rather accept a rare interruption than wait years. Pitfall: non-firm contracts sold, but nobody tested whether the control room can really curtail them.\n\nTwo sharp questions: “Is this limit thermal, or is it the N-1 reserve?” and “What happens if that other transformer is in maintenance?”',
           ],
           why: [
             'The stricter the requirement, the more capacity stands idle as reserve while customers wait. That is why a rare outage is weighed against customers waiting for years, and why a contract that promises curtailment must really be tested.',
@@ -2230,7 +2230,7 @@ export default {
           id: 'contracts',
           title: 'Contract types',
           teach: [
-            'Contract types (names and terms change, check the current rules): a time-dependent contract, with capacity guaranteed only outside certain hours, such as the evening peak; and contracts in which a customer is paid to adjust use on request.\n\nThe latter was the capacity-limiting contract (CBC), which only allowed limiting. Since May 2026 the capacity steering contract (CSC) has largely replaced it; existing group contracts continue.',
+            'Contract types (names and terms change, check the current rules): a time-dependent contract, with capacity guaranteed only outside certain hours, such as the evening peak; and contracts in which a customer is paid to adjust use on request.\n\nThe latter was the capacity-limiting contract (CBC), which only allowed limiting. At the end of 2025 the ACM added the capacity steering contract (CSC); it widens what the CBC could do. Existing group contracts continue.',
           ],
           why: [
             'A contract settles when capacity is guaranteed. If the grid is full only in the evening peak, a customer can have the full connection outside it and less within it: little burden for them, far less building for the operator.',

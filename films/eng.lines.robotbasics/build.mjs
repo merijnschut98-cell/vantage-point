@@ -47,8 +47,8 @@ const spec = {
       0: { points: ['t4.1'] },
       1: { points: ['t4.1'] },
       2: { points: ['t4.2', 'ex.text.1', 'ex.text.2'], read: undefined, say: {
-        nl: 'In handbediening beweegt het gereedschap hooguit {n:250} millimeter per seconde, de grens uit de veiligheidsnorm ISO 10218-1. Een punt {n:1500} millimeter verderop kost dus minstens {n:6} seconden, en in de praktijk langer. De insteller werkt in kleine stapjes en checkt de positie met het oog.',
-        en: 'In manual mode the tool moves at most {n:250} millimetres a second, the limit from the robot safety standard ISO 10218-1. A point {n:1500} millimetres away takes at least {n:6} seconds, and in practice longer. The setter works in small steps and checks the position by eye.' } },
+        nl: 'In handbediening beweegt het gereedschap hooguit {n:250} millimeter per seconde, de grens uit de veiligheidsnormen voor robots, ISO 10218. Een punt {n:1500} millimeter verderop kost dus minstens {n:6} seconden, en in de praktijk langer. De insteller werkt in kleine stapjes en checkt de positie met het oog.',
+        en: 'In manual mode the tool moves at most {n:250} millimetres a second, the limit from the robot safety standards, ISO 10218. A point {n:1500} millimetres away takes at least {n:6} seconds, and in practice longer. The setter works in small steps and checks the position by eye.' } },
       3: { points: ['t4.2', 'ex.text.2', 'ex.text.3'], say: {
         nl: 'Met de cel leeg draait hij in automatisch op volle snelheid, en dezelfde beweging duurt ruim onder een seconde. Inleren van een nieuw product kan uren kosten. Een cyclus daarna duurt seconden.',
         en: 'With the cell empty, it runs in automatic at full speed, and the same move takes well under a second. Teaching a new product can take hours. A cycle after that takes seconds.' } },

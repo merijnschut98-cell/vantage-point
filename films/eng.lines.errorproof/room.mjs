@@ -33,7 +33,7 @@ const BRACKETS = [6, 8];
 const ONE_IN = 5000;
 const PPM = 1e6 / ONE_IN;
 assert(PPM === 200, '1.000.000 / 5.000 = 200 ppm');
-// pokayoke: 8 screws; 1 in 2.000 missing with a hand driver; by eye 80–90 %,
+// pokayoke: 8 screws; 1 in 2.000 missing with a hand driver; by eye 80–90 % (a rule of thumb, said as one),
 // 400 ppm made with 85 % caught → 60 ppm out; a camera with 3 % false rejects
 const SCREWS = 8;
 const EYE = 0.85;

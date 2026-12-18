@@ -3022,7 +3022,7 @@ export default {
           id: 'switching',
           title: 'Why it works',
           teach: [
-            'Why it works: a person doing five things at once keeps switching between tasks. That context switching costs time to get back in. Gerald Weinberg gave in 1992 as a rule of thumb that someone loses about 20% of their time to switching for each extra project; that is an estimate from experience, not a measurement.\n\nMore important still: each item lies idle longer, because everyone is working on something else. Customers wait longer, even though everyone is busy.',
+            'Why it works: a person doing five things at once keeps switching between tasks. That context switching costs time to get back in. Gerald Weinberg gave in 1992 as a rule of thumb, in a table, that 2, 3, 4 and 5 projects lose about 20, 40, 60 and 75% of the time to switching; that is an estimate from experience, not a measurement.\n\nMore important still: each item lies idle longer, because everyone is working on something else. Customers wait longer, even though everyone is busy.',
           ],
           why: [
             'Every time you return to a task you have to restart: where was I, what was the plan. That restarting yields nothing, and meanwhile each item keeps lying still.',

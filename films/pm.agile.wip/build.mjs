@@ -15,7 +15,7 @@
 //   opening (s1): a board where much is begun and little is done; no term of the lesson yet
 //   t1 WIP, onderhanden werk, costs money, hides problems, slows everything (s2 b1); the WIP limit, full means nothing
 //     new, a pull system (s2 b2)
-//   t2 five things at once, context switching, Weinberg 1992, about 20 %, an estimate (s2 b3); each item lies idle
+//   t2 five things at once, context switching, Weinberg 1992, about 20 to 75 % with 2 to 5 projects, an estimate (s2 b3); each item lies idle
 //     longer (s2 b4)
 //   t3 a full column: help finish further right, swarming (s3 b1); a developer helps test, the team delivers more (s3 b2)
 //   t4 the starting number, about the people in the step or fewer, then adjust (s3 b3); the Lean view, a supermarket or
@@ -24,7 +24,7 @@
 //   example: the dairy plant, 5 people, 15 items, 6 weeks, limits 4 and 2 (s4 b1, b2); week 1, test full, the developer
 //     helps test (s4 b3); after 6 weeks 6 at once, about 2.5 weeks (s4 b4)
 //
-// Facts: Gerald Weinberg, Quality Software Management, vol. 1 (1992): about 20 % lost to switching per extra project, a
+// Facts: Gerald Weinberg, Quality Software Management, vol. 1 (1992): about 20, 40, 60 and 75 % lost to switching with 2 to 5 projects (his table), a
 // rule of thumb. The starting-number rule, the supermarket and andon comparisons and the example are the lesson's own.
 import { defineFilm, auditReport } from '../_kit/build-film.mjs';
 import { k, kitScript, HERE as FAM, W, H, lessons, assert, says, DAIRY, svgOf, css, BASE_C, BOARDS, LIM, WEEKS, HELP, BOARD_AT, CAL_AT, HELP_AT, WIDE, BV, OPENING } from '../pm.agile.board/room.mjs';
@@ -39,7 +39,7 @@ const WI = 'pm.agile.wip';
 // ---------------------------------------------------------------- the model
 says(WI, ['WIP staat voor work in progress: werk dat begonnen is maar nog niet af. In de fabriek heet dat onderhanden werk', 'Het kost geld, verbergt problemen en maakt alles trager',
   'een afgesproken maximum aan werkitems tegelijk in een kolom of in het hele systeem, bijvoorbeeld “testen: hooguit 2”', 'Staat de kolom vol, dan mag je niets nieuws beginnen. Dat maakt het bord pas een pullsysteem',
-  'Gerald Weinberg gaf in 1992 als vuistregel dat iemand bij elk extra project zo’n 20% van zijn tijd verliest aan schakelen; dat is een schatting uit ervaring, geen meting',
+  'Gerald Weinberg gaf in 1992 als vuistregel in een tabel dat bij 2, 3, 4 en 5 projecten tegelijk ongeveer 20, 40, 60 en 75% van de tijd verloren gaat aan schakelen; dat is een schatting uit ervaring, geen meting',
   'elk item ligt langer stil, omdat iedereen aan iets anders werkt. Klanten wachten langer, ook al is iedereen druk', 'Niet iets nieuws pakken, maar kijken wat je rechts op het bord kunt helpen afmaken. Dat heet swarming',
   'Een ontwikkelaar helpt testen; een engineer doet de controle voor een collega', 'Maar het team levert meer op',
   'ongeveer het aantal mensen in de stap, of iets minder, en dan bijstellen. Te ruim en er verandert niets; te krap en mensen wachten', 'een supermarktvoorraad of een vaste buffer tussen twee machines',
@@ -88,7 +88,7 @@ const spec = {
     sc('s2', { nl: 'WIP en de limiet', en: 'WIP and the limit' }, [
       { nl: '{t:WIP|WIP}: work in progress, begonnen maar niet af. In de fabriek: onderhanden werk.', en: '{t:WIP|WIP}: work in progress, started but not done. The same term in a factory.', cue: { WIP: 'wip' }, focus: ['wip', 'cards'], points: ['t1.1'] },
       { nl: '{t:WIP-limiet|WIP-limiet}: een maximum per kolom of voor het hele systeem. Testen: hooguit {n:2}.', en: '{t:WIP limit|WIP limit}: a maximum per column or for the whole system. Test: at most {n:2}.', cue: { 'WIP-limiet': 'lim' }, focus: ['lim', 'colTest'], points: ['t1.2'] },
-      { nl: '{t:Contextwisseling|Contextwisseling}: Weinberg, 1992: zo’n {n:20}% per extra project. Een schatting.', en: '{t:Context switching|Context switching}: Weinberg, 1992: about {n:20}% per extra project. An estimate.', cue: { Contextwisseling: 'switch' }, focus: ['switch', 'team'], points: ['t2.1'] },
+      { nl: '{t:Contextwisseling|Contextwisseling}: Weinberg, 1992: {n:20}% bij twee projecten, {n:75}% bij vijf. Een schatting.', en: '{t:Context switching|Context switching}: Weinberg, 1992: about {n:20}% with two projects, {n:75}% with five. An estimate.', cue: { Contextwisseling: 'switch' }, focus: ['switch', 'team'], points: ['t2.1'] },
       { nl: 'Belangrijker: elk item ligt langer stil. Iedereen druk, de klant wacht.', en: 'More important: each item sits idle longer. Everyone busy, the customer waits.', focus: ['idle', 'cards'], points: ['t2.2'] },
     ]),
     sc('s3', { nl: 'Kolom vol: help afmaken', en: 'Column full: help finish' }, [
@@ -126,8 +126,8 @@ const SAY = [
       en: '{t:WIP|WIP} is work in progress, started and not done, as in the factory. It costs money, hides problems and slows things.' },
     { nl: 'Een {t:WIP-limiet|WIP-limiet} is een maximum per kolom of voor het hele systeem, zoals testen hooguit twee. Is de kolom vol, dan begin je niets nieuws, en dat is pull.',
       en: 'A {t:WIP limit|WIP limit} is a maximum per column or for the whole system, such as test at most two. When the column is full you start nothing new, and that is pull.' },
-    { nl: 'Vijf dingen tegelijk is schakelen, en {t:Contextwisseling|contextwisseling} kost tijd. Gerald Weinberg schatte zo\'n twintig procent per extra project.',
-      en: 'Five things at once means switching, and {t:Context switching|context switching} costs time. Gerald Weinberg estimated about twenty percent per extra project.' },
+    { nl: 'Vijf dingen tegelijk is schakelen, en {t:Contextwisseling|contextwisseling} kost tijd. Gerald Weinberg schatte dat twee projecten zo\'n twintig procent kosten en vijf projecten zo\'n driekwart.',
+      en: 'Five things at once means switching, and {t:Context switching|context switching} costs time. Gerald Weinberg estimated that two projects cost about twenty percent and five projects about three quarters.' },
     { nl: 'Erger nog is dat elk item langer stil ligt. Iedereen is druk, en de klant wacht.',
       en: 'Worse still, each item sits idle longer. Everyone is busy, and the customer waits.' },
   ],
