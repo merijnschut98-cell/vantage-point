@@ -103,7 +103,7 @@ export default {
         },
         {
           q: 'Wanneer doseert (afmeten) de schroef het volgende shot?',
-          options: ['Nadat de matrijs opengaat', 'Voordat de matrijs sluit', 'Tijdens het inspuiten', 'Terwijl het product afkoelt'],
+          options: ['Nadat de matrijs weer opengaat', 'Voordat de matrijs sluit', 'Tijdens het inspuiten', 'Terwijl het product afkoelt'],
           answer: 'Terwijl het product afkoelt',
           why: 'Doseren loopt parallel aan het koelen, dus meestal kost het geen extra cyclustijd.',
         },
@@ -115,8 +115,8 @@ export default {
         },
         {
           q: 'De kunststofkorrels worden niet goed gesmolten en komen als stukjes in het product terecht. Bij welk deel van de machine zoek je de oorzaak?',
-          options: ['De sluitunit met de geleidekolommen', 'De spuitunit met de cilinder en de schroef', 'De uitwerppennen in de matrijs', 'De vaste plaat met de matrijshelft'],
-          answer: 'De spuitunit met de cilinder en de schroef',
+          options: ['De sluitunit met de geleidekolommen', 'De spuitunit: cilinder en schroef', 'De uitwerppennen in de matrijs', 'De vaste plaat met de matrijshelft'],
+          answer: 'De spuitunit: cilinder en schroef',
           why: 'De spuitunit smelt de kunststof, met de schroef en de verwarmingsbanden. De sluitunit houdt alleen de matrijs dicht.',
         },
         {
@@ -180,7 +180,7 @@ export default {
       pre: [
         {
           q: 'Terwijl het product in de matrijs afkoelt, draait de schroef en schuift hij langzaam naar achteren. Wat doet hij?',
-          options: ['De cilinder schoonmaken en spoelen', 'Het volgende shot smelten en afmeten', 'De druk van de matrijs afhalen', 'De kunststof snel afkoelen'],
+          options: ['De cilinder schoonmaken en daarna spoelen', 'Het volgende shot smelten en afmeten', 'De druk van de matrijs afhalen', 'De kunststof snel afkoelen'],
           answer: 'Het volgende shot smelten en afmeten',
           why: 'Dit is doseren: de draaiende schroef smelt kunststof en verzamelt die vóór zijn punt, en die smelt duwt de schroef terug.',
         },
@@ -257,7 +257,7 @@ export default {
       recall: [
         {
           q: 'In een cilinder passen vijf shots en de cyclus duurt 24 seconden. Hoe lang zit de kunststof ongeveer in de cilinder voordat hij wordt ingespoten?',
-          options: ['Ongeveer twee minuten', 'Ongeveer 24 seconden', 'Ongeveer 5 seconden', 'Ongeveer 20 minuten'],
+          options: ['Ongeveer twee minuten', 'Ongeveer 24 seconden lang', 'Ongeveer 5 seconden', 'Ongeveer 20 minuten'],
           answer: 'Ongeveer twee minuten',
           why: 'Vijf shots keer 24 seconden is 120 seconden: de kunststof wacht tot al die shots voor hem zijn ingespoten.',
         },
@@ -269,7 +269,7 @@ export default {
         },
         {
           q: 'Doseren duurt 14 seconden en koelen 10 seconden. Wat bepaalt de cyclus?',
-          options: ['De koeltijd van het product in de matrijs', 'Het openen en sluiten van de matrijs', 'Het doseren: de pers is doseer-gelimiteerd', 'De snelheid waarmee wordt ingespoten'],
+          options: ['De koeltijd van het product in de gesloten matrijs', 'Het openen en sluiten van de matrijs', 'Het doseren: de pers is doseer-gelimiteerd', 'De snelheid waarmee wordt ingespoten'],
           answer: 'Het doseren: de pers is doseer-gelimiteerd',
           why: 'De matrijs kan pas weer schieten als de schroef het shot heeft gedoseerd, dus die 4 seconden extra komen bij de cyclus.',
         },
@@ -281,8 +281,8 @@ export default {
         },
         {
           q: 'Een datablad noemt een maximale verblijftijd van 5 minuten. De berekende verblijftijd is 3 minuten, maar de pers staat elke middag een uur stil op temperatuur. Waar let je op?',
-          options: ['Op de stilstand: de kunststof zit dan veel langer heet', 'Op de berekening: 3 minuten blijft onder de grens', 'Op de cilinder: die moet groter worden voor de pers', 'Op de temperatuur van de pers bij het opstarten'],
-          answer: 'Op de stilstand: de kunststof zit dan veel langer heet',
+          options: ['Op de stilstand: de kunststof zit veel langer heet', 'Op de berekening: 3 minuten blijft onder de grens', 'Op de cilinder: die moet groter worden voor de pers', 'Op de temperatuur van de pers bij het opstarten'],
+          answer: 'Op de stilstand: de kunststof zit veel langer heet',
           why: 'De berekening gaat uit van een draaiende pers. Tijdens een stop zit de kunststof heet te wachten, dus de echte verblijftijd is veel langer.',
         },
       ],
@@ -417,8 +417,8 @@ export default {
       recall: [
         {
           q: 'Een matrijs gaat van makkelijk vloeiend PP naar glasgevuld PA, in precies dezelfde vorm. Wat gebeurt er met de benodigde sluitkracht?',
-          options: ['Die blijft gelijk: het oppervlak is hetzelfde', 'Die daalt, want glasvezel maakt de kunststof stijver', 'Die stijgt, want de smelt vraagt een hogere druk in de holte', 'Die verdwijnt zodra het product afkoelt'],
-          answer: 'Die stijgt, want de smelt vraagt een hogere druk in de holte',
+          options: ['Die blijft gelijk: het oppervlak is hetzelfde', 'Die daalt, want glasvezel maakt de kunststof stijver', 'Die stijgt, want de smelt vraagt meer druk', 'Die verdwijnt zodra het product afkoelt'],
+          answer: 'Die stijgt, want de smelt vraagt meer druk',
           why: 'Stroperige, glasgevulde smelt vraagt meer druk om de holte te vullen, en die druk werkt op hetzelfde oppervlak. Dus de sluitkracht stijgt.',
         },
         {
@@ -429,14 +429,14 @@ export default {
         },
         {
           q: 'Wat is het grootste risico van een shot dat maar 10% van de cilinder gebruikt?',
-          options: ['Braam op de deellijn van het product', 'De kunststof degradeert doordat die te lang heet blijft', 'De matrijs past niet tussen de kolommen', 'De pers haalt de sluitkracht van de matrijs niet'],
-          answer: 'De kunststof degradeert doordat die te lang heet blijft',
+          options: ['Braam op de deellijn van het product', 'De kunststof degradeert: die blijft te lang heet', 'De matrijs past niet tussen de kolommen', 'De pers haalt de sluitkracht van de matrijs niet'],
+          answer: 'De kunststof degradeert: die blijft te lang heet',
           why: 'Met tien shots in de cilinder wacht elke korrel tien cycli op smelttemperatuur.',
         },
         {
           q: 'Een matrijs heeft 150 ton nodig en past op een pers van 400 ton. Waarom is dat niet de veilige keus?',
-          options: ['Een 400-tonner kan niet onder de 300 ton draaien', 'De pers kost meer per uur en doseert een klein shot slecht', 'De matrijs gaat daardoor braam geven op de deellijn', 'Een grote pers houdt een kleine matrijs niet stevig vast'],
-          answer: 'De pers kost meer per uur en doseert een klein shot slecht',
+          options: ['Een 400-tonner kan niet onder de 300 ton draaien', 'De pers kost meer per uur en doseert kleine shots slecht', 'De matrijs gaat daardoor braam geven op de deellijn', 'Een grote pers houdt een kleine matrijs niet stevig vast'],
+          answer: 'De pers kost meer per uur en doseert kleine shots slecht',
           why: 'Een te grote pers kost meer per uur, doseert een klein shot slecht, en te veel sluitkracht drukt de ontluchting dicht en laat de deellijn slijten.',
         },
         {
@@ -447,8 +447,8 @@ export default {
         },
         {
           q: 'Een matrijs is gesloten 450 mm dik. Pers X accepteert matrijshoogtes van 250 tot 400 mm, en de tonnage en cilinder zijn prima. Wat doe je?',
-          options: ['Gebruik pers X: de tonnage is genoeg', 'Kies een andere pers: de matrijs is te dik', 'Verhoog de sluitkracht tot het past', 'Spuit een kleiner shot zodat het past'],
-          answer: 'Kies een andere pers: de matrijs is te dik',
+          options: ['Gebruik pers X: de tonnage is genoeg', 'Kies een andere pers: matrijs te dik', 'Verhoog de sluitkracht tot het past', 'Spuit een kleiner shot zodat het past'],
+          answer: 'Kies een andere pers: matrijs te dik',
           why: 'De matrijshoogte moet tussen het minimum en het maximum van de pers liggen. Een matrijs die dikker is dan het maximum sluit niet, welke tonnage de pers ook heeft.',
         },
       ],
@@ -589,20 +589,20 @@ export default {
         },
         {
           q: 'Een spuitgieter wil de business case voor een elektrische pers stevig maken. Welke vraag helpt het meest?',
-          options: ['Wat zou betere herhaalbaarheid ons aan afkeur besparen?', 'Welke energiebesparing belooft de folder?', 'Hoe snel kan de pers een droge cyclus draaien?', 'Hoeveel persen in onze regio zijn al elektrisch?'],
+          options: ['Wat zou betere herhaalbaarheid ons aan afkeur besparen?', 'Welke energiebesparing belooft de folder?', 'Hoe snel kan de pers een droge cyclus draaien?', 'Hoeveel persen in onze regio zijn al volledig elektrisch?'],
           answer: 'Wat zou betere herhaalbaarheid ons aan afkeur besparen?',
           why: 'Een case staat of valt met eigen cijfers. Betere herhaalbaarheid geeft minder afkeur, en die besparing kun je zelf meten.',
         },
         {
           q: 'Een fabriek wil twee materialen in één matrijs combineren. Welk product is typisch werk voor tweecomponenten-spuitgieten?',
-          options: ['Een eenkleurig PP-krat met deksel', 'Een tandenborstel met een zachte grip', 'Een heldere PC-lens voor een lamp', 'Een glasgevulde nylon motorbeugel'],
+          options: ['Een eenkleurig PP-krat met een deksel erop', 'Een tandenborstel met een zachte grip', 'Een heldere PC-lens voor een lamp', 'Een glasgevulde nylon motorbeugel'],
           answer: 'Een tandenborstel met een zachte grip',
           why: '2K spuit twee kunststoffen tot één product op één pers, hier hard en zacht.',
         },
         {
           q: 'Een nieuwe medische spuitgieterij kiest tussen hydraulische en volelektrische persen. Waarom kiezen veel medische spuitgieters voor volelektrisch?',
-          options: ['Ze zijn goedkoper in aanschaf', 'Geen olie, schoon en heel herhaalbaar', 'Ze hebben meer sluitkracht', 'Ze hebben geen koelwater nodig'],
-          answer: 'Geen olie, schoon en heel herhaalbaar',
+          options: ['Ze zijn goedkoper in aanschaf', 'Geen olie en heel herhaalbaar', 'Ze hebben meer sluitkracht', 'Ze hebben geen koelwater nodig'],
+          answer: 'Geen olie en heel herhaalbaar',
           why: 'Zonder hydraulische olie geen lekkage in een schone ruimte, en servomotoren herhalen elke beweging nauwkeurig.',
         },
         {
@@ -758,8 +758,8 @@ export default {
         },
         {
           q: 'Een ontwerper zet in een deksel met een dunne wand een massief nokje voor een schroef. Welk deel bepaalt de koeltijd van het hele product?',
-          options: ['Het gemiddelde van de wanden', 'Het massieve nokje: het dikste deel moet stijf zijn', 'De dunne wand: daar zit de meeste kunststof', 'De kolommen van de pers'],
-          answer: 'Het massieve nokje: het dikste deel moet stijf zijn',
+          options: ['Het gemiddelde van de wanden', 'Het massieve nokje, het dikste deel', 'De dunne wand: daar zit de meeste kunststof', 'De kolommen van de pers'],
+          answer: 'Het massieve nokje, het dikste deel',
           why: 'Het product mag er pas uit als het dikste deel stijf genoeg is. Een massief nokje koelt veel langzamer dan de dunne wand eromheen.',
         },
         {
@@ -770,14 +770,14 @@ export default {
         },
         {
           q: 'Waarom doet een echte cyclus die langzamer is dan de gecalculeerde cyclus pijn?',
-          options: ['De prijs is gebaseerd op een snellere, theoretische tijd', 'De kunststof wordt er duurder van', 'De machine verbruikt minder stroom', 'De matrijs slijt er sneller van'],
-          answer: 'De prijs is gebaseerd op een snellere, theoretische tijd',
+          options: ['De prijs rust op een snellere, theoretische tijd', 'De kunststof wordt er duurder van, door de langere cyclus', 'De machine verbruikt minder stroom per uur', 'De matrijs slijt er sneller van door de extra tijd'],
+          answer: 'De prijs rust op een snellere, theoretische tijd',
           why: 'Er gaan meer machine-uren in elk product, terwijl de prijs vastligt.',
         },
         {
           q: 'Een matrijs heeft een koeltijd die de insteller jaren geleden “voor de zekerheid” verlengde. Welke vraag levert het meeste op?',
-          options: ['Welke insteller heeft de koeltijd ingesteld?', 'Kan de matrijs op een grotere pers draaien?', 'Is er een goedkopere kunststof voor dit product?', 'Wat begrenst de cyclus, en is er al een seconde afgehaald?'],
-          answer: 'Wat begrenst de cyclus, en is er al een seconde afgehaald?',
+          options: ['Welke insteller heeft de koeltijd ingesteld?', 'Kan de matrijs op een grotere pers draaien?', 'Is er een goedkopere kunststof voor dit soort product?', 'Wat begrenst de cyclus, en is een seconde geprobeerd?'],
+          answer: 'Wat begrenst de cyclus, en is een seconde geprobeerd?',
           why: 'Een koeltijd die niemand heeft getest, is waarschijnlijk te lang. De vraag wat de cyclus begrenst, brengt de ruimte naar boven.',
         },
         {
@@ -834,7 +834,7 @@ export default {
       pre: [
         {
           q: 'Een insteller zet de matrijstemperatuur van 60 naar 30 °C om koeltijd te winnen. Wat kan er misgaan?',
-          options: ['Niets: een kouder staal is voordeliger', 'Een dof oppervlak en ingevroren spanning', 'De pers verliest daardoor sluitkracht', 'De kunststof verbrandt in de matrijs'],
+          options: ['Niets: een kouder staal is gewoon voordeliger', 'Een dof oppervlak en ingevroren spanning', 'De pers verliest daardoor sluitkracht', 'De kunststof verbrandt in de matrijs'],
           answer: 'Een dof oppervlak en ingevroren spanning',
           why: 'Kouder staal koelt sneller, maar de buitenlaag stolt meteen. Dat geeft een dof oppervlak, zichtbare vloeilijnen en spanning die in het product blijft zitten.',
         },
@@ -911,7 +911,7 @@ export default {
       recall: [
         {
           q: 'Een product mag de matrijs uit zodra het dikste deel stijf genoeg is. Welke twee dingen kan de insteller zelf veranderen om dat sneller te bereiken?',
-          options: ['De wanddikte en het gewicht van het shot', 'De matrijstemperatuur en de waterstroming', 'De sluitkracht en de holtedruk', 'De schroefsnelheid en de doseerslag'],
+          options: ['De wanddikte en het gewicht van het ingespoten shot', 'De matrijstemperatuur en de waterstroming', 'De sluitkracht en de holtedruk', 'De schroefsnelheid en de doseerslag'],
           answer: 'De matrijstemperatuur en de waterstroming',
           why: 'De wanddikte ligt vast in het ontwerp. De insteller regelt de matrijstemperatuur en de doorstroming van het koelwater.',
         },
@@ -1070,20 +1070,20 @@ export default {
         },
         {
           q: 'Een 8-voudige matrijs kost veel meer dan een 4-voudige. Waar vergelijk je ze op?',
-          options: ['Op de output per uur van de pers', 'Op de prijs van de matrijs zelf', 'Op kosten per stuk over het volume', 'Op de cyclustijd van de matrijs'],
-          answer: 'Op kosten per stuk over het volume',
+          options: ['Op de output per uur van de pers', 'Op de prijs van de matrijs zelf', 'Op kosten per stuk, over volume', 'Op de cyclustijd van de matrijs'],
+          answer: 'Op kosten per stuk, over volume',
           why: 'Meer holtes geven meer output maar ook een duurdere matrijs en grotere pers. Alleen kosten per stuk over het volume wegen dat samen.',
         },
         {
           q: 'In een meervoudige matrijs geeft één holte braam en is een andere onvolledig. Wat is de waarschijnlijke oorzaak?',
-          options: ['Nat materiaal', 'Een te lange koeltijd', 'Slechte vulbalans tussen de holtes', 'Een versleten terugslagring'],
-          answer: 'Slechte vulbalans tussen de holtes',
+          options: ['Nat materiaal', 'Een te lange koeltijd', 'Slechte vulbalans in de matrijs', 'Een versleten terugslagring op de schroef'],
+          answer: 'Slechte vulbalans in de matrijs',
           why: 'De holte die het eerst vol is, wordt te hard nagedrukt en de laatste krijgt te weinig: een balansprobleem, geen materiaalprobleem.',
         },
         {
           q: 'Een matrijs met een heetkanaal krijgt een naaldsluiting. Wat voegt een naaldsluiting toe aan dat heetkanaal?',
-          options: ['Een koudkanaal als extra verdeelblok', 'Een naald die het aanspuitpunt op commando sluit', 'Extra sluitkracht voor de matrijs', 'Een tweede spuitunit naast de eerste'],
-          answer: 'Een naald die het aanspuitpunt op commando sluit',
+          options: ['Een koudkanaal als extra verdeelblok erbij', 'Een naald die het aanspuitpunt sluit', 'Extra sluitkracht voor de matrijs', 'Een tweede spuitunit naast de eerste'],
+          answer: 'Een naald die het aanspuitpunt sluit',
           why: 'De naald geeft een strak aanspuitpunt en laat de insteller bepalen wanneer elke holte vult.',
         },
         {
@@ -1221,8 +1221,8 @@ export default {
         },
         {
           q: 'De matrijs zit in de stuksprijs, maar de volumes vallen tegen. Wat gebeurt er met de spuitgieter?',
-          options: ['De matrijskosten per stuk dalen doordat de matrijs minder slijt', 'De spuitgieter verdient de matrijs niet terug zolang het volume tegenvalt', 'De klant betaalt automatisch het verschil bij', 'De machinekosten per stuk dalen mee met het volume'],
-          answer: 'De spuitgieter verdient de matrijs niet terug zolang het volume tegenvalt',
+          options: ['De matrijskosten per stuk dalen doordat de matrijs minder slijt', 'De spuitgieter verdient de matrijs niet terug bij laag volume', 'De klant betaalt automatisch het verschil bij', 'De machinekosten per stuk dalen mee met het volume'],
+          answer: 'De spuitgieter verdient de matrijs niet terug bij laag volume',
           why: 'De matrijs wordt over een afgesproken aantal stuks verdeeld. Worden het er minder, dan blijft er een deel van de matrijs onbetaald.',
         },
         {
@@ -1233,20 +1233,20 @@ export default {
         },
         {
           q: 'Een fabriek rekent de kosten van afkeur uit voor een productielijn. Waarom kost afkeur meer dan alleen het verloren materiaal?',
-          options: ['Het kost ook de perstijd waarin het gemaakt is', 'Afkeur moet aan de klant terugbetaald worden', 'Maalgoed is duurder dan nieuw materiaal', 'Het verhoogt de materiaalprijs per kilo'],
-          answer: 'Het kost ook de perstijd waarin het gemaakt is',
+          options: ['Het kost ook de perstijd om het te maken', 'Afkeur moet aan de klant terugbetaald worden', 'Maalgoed is duurder dan nieuw materiaal', 'Het verhoogt de materiaalprijs per kilo'],
+          answer: 'Het kost ook de perstijd om het te maken',
           why: 'Een afgekeurd product kostte evenveel perstijd als een goed product, dus afkeur drukt ook op de machinepost.',
         },
         {
           q: 'Welke vraag over een offerte is geloofwaardig voor een engineer die de prijs wil begrijpen?',
-          options: ['Op welke cyclus en welk rendement is dit berekend?', 'Kan de pers sneller sluiten met meer olie erbij?', 'Waarom is PP goedkoper dan ABS per kilo?', 'Hoeveel operators werken er op deze pers vandaag?'],
-          answer: 'Op welke cyclus en welk rendement is dit berekend?',
+          options: ['Op welke cyclus en rendement is dit berekend?', 'Kan de pers sneller sluiten met meer olie erbij?', 'Waarom is PP goedkoper dan ABS per kilo?', 'Hoeveel operators werken er op deze pers vandaag?'],
+          answer: 'Op welke cyclus en rendement is dit berekend?',
           why: 'Een prijs hangt af van zijn aannames. De cyclus en het rendement bepalen de machinepost, vaak de grootste.',
         },
         {
           q: 'De klant wil de matrijs in het voorbeeld apart betalen en zelf bezitten. Wat verandert er in de kostprijs per stuk?',
-          options: ['De matrijspost verdwijnt uit de stuksprijs, de rest blijft', 'De machinepost verdwijnt, want de matrijs is betaald', 'Het materiaal wordt goedkoper, want er is minder afkeur', 'Niets: een matrijs hoort in de stuksprijs'],
-          answer: 'De matrijspost verdwijnt uit de stuksprijs, de rest blijft',
+          options: ['De matrijspost verdwijnt uit de stuksprijs', 'De machinepost verdwijnt, want de matrijs is betaald', 'Het materiaal wordt goedkoper, want er is minder afkeur', 'Niets: een matrijs hoort in de stuksprijs'],
+          answer: 'De matrijspost verdwijnt uit de stuksprijs',
           why: 'Wordt de matrijs apart betaald, dan hoeft de spuitgieter hem niet over de stuks te verdelen. Materiaal en machine blijven.',
         },
       ],
@@ -1294,8 +1294,8 @@ export default {
       pre: [
         {
           q: 'Nylon (PA) komt rechtstreeks uit een geopende zak. Wat is het grootste risico als je het zonder drogen verwerkt?',
-          options: ['De kleur klopt niet', 'De matrijs wordt te heet', 'Niks, nylon komt droog van de leverancier', 'Brosse producten en zilverstrepen door vocht'],
-          answer: 'Brosse producten en zilverstrepen door vocht',
+          options: ['De kleur klopt niet', 'De matrijs wordt te heet', 'Niks, nylon komt droog van de leverancier', 'Brosse producten en zilverstrepen'],
+          answer: 'Brosse producten en zilverstrepen',
           why: 'Nylon neemt vocht op uit de lucht; in de hete cilinder tast dat water de kunststof aan en geeft het stoomstrepen.',
         },
       ],
@@ -1403,8 +1403,8 @@ export default {
         },
         {
           q: 'Waarom beperken klanten het percentage maalgoed?',
-          options: ['Maalgoed is duurder dan nieuwe korrels', 'Maalgoed geeft het product een andere kleur', 'Elke ronde door de cilinder maakt de kunststof zwakker', 'Maalgoed blijft in de trechter hangen'],
-          answer: 'Elke ronde door de cilinder maakt de kunststof zwakker',
+          options: ['Maalgoed is duurder dan nieuwe korrels', 'Maalgoed geeft het product een andere kleur', 'Elke ronde door de cilinder verzwakt het', 'Maalgoed blijft in de trechter hangen'],
+          answer: 'Elke ronde door de cilinder verzwakt het',
           why: 'Warmte en het wrijven in de schroef maken de lange moleculen korter, en dan daalt de sterkte.',
         },
         {
@@ -1421,7 +1421,7 @@ export default {
         },
         {
           q: 'Welke kunststoffen krimpen meer en trekken makkelijker krom?',
-          options: ['Amorfe, zoals ABS en PC', 'Semi-kristallijne, zoals PP en PA', 'Beide families krimpen even veel', 'Dat hangt van de kleur af'],
+          options: ['Amorfe, zoals ABS en PC', 'Semi-kristallijne, zoals PP en PA', 'Beide families krimpen ongeveer even veel', 'Dat hangt van de kleur af'],
           answer: 'Semi-kristallijne, zoals PP en PA',
           why: 'Alleen in semi-kristallijne kunststof vormen zich kristallen, en die pakken de ketens dichter. Dat is extra krimp, en ze vormen zich niet overal even snel.',
         },
@@ -1564,8 +1564,8 @@ export default {
         },
         {
           q: 'Wat is nakrimp?',
-          options: ['Krimp die in de matrijs plaatsvindt tijdens de nadruk', 'Krimp die dagen doorgaat doordat er nog kristallen bijkomen', 'Krimp van het matrijsstaal na het afkoelen van de matrijs', 'Krimp van de korrels tijdens het drogen in de droger'],
-          answer: 'Krimp die dagen doorgaat doordat er nog kristallen bijkomen',
+          options: ['Krimp die in de matrijs plaatsvindt tijdens de nadruk', 'Krimp die dagen doorgaat doordat er kristallen bijkomen', 'Krimp van het matrijsstaal na het afkoelen van de matrijs', 'Krimp van de korrels tijdens het drogen in de droger'],
+          answer: 'Krimp die dagen doorgaat doordat er kristallen bijkomen',
           why: 'Kristallen die zich in een koude matrijs niet vormden, vormen zich later, en dan krimpt het product verder.',
         },
         {
@@ -1576,8 +1576,8 @@ export default {
         },
         {
           q: 'Wat gebeurt er met de kristallen als de matrijs warmer is?',
-          options: ['Er vormen zich meer kristallen in het product', 'Het aantal kristallen blijft gelijk', 'De kristallen smelten in het product', 'Het product wordt amorf'],
-          answer: 'Er vormen zich meer kristallen in het product',
+          options: ['Er vormen zich meer kristallen', 'Het aantal kristallen blijft gelijk', 'De kristallen smelten in het product', 'Het product wordt amorf'],
+          answer: 'Er vormen zich meer kristallen',
           why: 'In een warmere matrijs koelt het product langzamer af, en dan hebben de ketens meer tijd om zich te ordenen.',
         },
         {
@@ -1717,8 +1717,8 @@ export default {
       recall: [
         {
           q: 'Waarom meet je het vocht in korrels in plaats van te kijken?',
-          options: ['Droge en natte korrels zien er verschillend uit', 'De hoeveelheid water is te klein om te zien of te voelen', 'Je vertrouwt op het vocht dat de leverancier opgeeft', 'Water zit zichtbaar aan de buitenkant van de korrel'],
-          answer: 'De hoeveelheid water is te klein om te zien of te voelen',
+          options: ['Droge en natte korrels zien er verschillend uit', 'De hoeveelheid water is te klein om te zien', 'Je vertrouwt op het vocht dat de leverancier opgeeft', 'Water zit zichtbaar aan de buitenkant van de korrel'],
+          answer: 'De hoeveelheid water is te klein om te zien',
           why: 'Een grens als 0,02% is maar een paar gram water per honderd kilo. Dat zie of voel je niet, dus alleen een meting laat zien of de korrels droog genoeg zijn.',
         },
         {
@@ -1729,8 +1729,8 @@ export default {
         },
         {
           q: 'Waarom kan geen instelling een door hydrolyse beschadigd PC-product redden?',
-          options: ['De kleur van het product is veranderd door het water', 'Het product blijft bros: de ketens zijn al kort geknipt', 'De matrijs is beschadigd door het hete water', 'Hydrolyse raakt het oppervlak, niet de kern'],
-          answer: 'Het product blijft bros: de ketens zijn al kort geknipt',
+          options: ['De kleur van het product is veranderd door het water', 'Het product blijft bros: de ketens zijn kort geknipt', 'De matrijs is beschadigd door het hete water', 'Hydrolyse raakt het oppervlak, niet de kern'],
+          answer: 'Het product blijft bros: de ketens zijn kort geknipt',
           why: 'Hydrolyse breekt de moleculen in de smelt; dat sterkteverlies maak je niet meer ongedaan.',
         },
         {
@@ -1800,7 +1800,7 @@ export default {
       pre: [
         {
           q: 'Hoe krimpt een PA6-product met 30% glasvezel vergeleken met ongevuld PA6?',
-          options: ['Minder, en verschillend per richting', 'Meer, en gelijk in de richtingen', 'Net zoveel als ongevuld PA6', 'Het krimpt bijna niet meer'],
+          options: ['Minder, en verschillend per richting', 'Meer, en even groot in de richtingen', 'Net zoveel als ongevuld PA6', 'Het krimpt bijna niet meer'],
           answer: 'Minder, en verschillend per richting',
           why: 'De vezels richten zich naar de stroming en houden het product in die richting vast, dus het krimpt in de lengte veel minder dan dwars.',
         },
@@ -1879,7 +1879,7 @@ export default {
       recall: [
         {
           q: 'Wat zorgt ervoor dat de korte glasvezels in een product dezelfde kant op liggen?',
-          options: ['De stroming van de smelt', 'De dikte van de vezels', 'De matrijstemperatuur', 'De schroefsnelheid'],
+          options: ['De stroming van de smelt', 'De dikte van de glasvezels', 'De matrijstemperatuur', 'De schroefsnelheid'],
           answer: 'De stroming van de smelt',
           why: 'De smelt stroomt door de holte en sleept de korte vezels mee, zodat ze met de stroming meewijzen. Door die oriëntatie verschilt de krimp per richting.',
         },
@@ -1891,7 +1891,7 @@ export default {
         },
         {
           q: 'Een glasgevuld product kromt na het ontvormen. Wat is de hoofdoorzaak van kromtrekken bij glasgevulde producten?',
-          options: ['Nat materiaal dat vocht in de smelt brengt', 'Te veel sluitkracht op de matrijshelften', 'Verschillende krimp langs en dwars op de vezels', 'Een te korte cyclus met te weinig koeltijd'],
+          options: ['Nat materiaal dat extra vocht in de smelt brengt', 'Te veel sluitkracht op de matrijshelften', 'Verschillende krimp langs en dwars op de vezels', 'Een te korte cyclus met te weinig koeltijd'],
           answer: 'Verschillende krimp langs en dwars op de vezels',
           why: 'Anisotrope krimp trekt in de ene richting harder aan het product dan in de andere.',
         },
@@ -2053,20 +2053,20 @@ export default {
       recall: [
         {
           q: 'Een product met een groot oppervlak draait op een pers met te weinig sluitkracht. Wat is het gevolg?',
-          options: ['Braam op de deellijn, doordat de smelt de helften openduwt', 'Short shots, doordat de smelt te koud wordt', 'Brandplekken, doordat er te veel lucht in zit', 'Inzakplekken, doordat de nadruk te lang duurt'],
-          answer: 'Braam op de deellijn, doordat de smelt de helften openduwt',
+          options: ['Braam op de deellijn: de smelt duwt de helften open', 'Short shots, doordat de smelt onderweg te koud wordt', 'Brandplekken, doordat er te veel lucht in zit', 'Inzakplekken, doordat de nadruk te lang duurt'],
+          answer: 'Braam op de deellijn: de smelt duwt de helften open',
           why: 'De druk van de smelt maal het oppervlak duwt de helften open. Is de sluitkracht lager, dan perst kunststof in de spleet.',
         },
         {
           q: 'Er zitten brandplekken aan het eind van de vloeiweg. Wat is de meest waarschijnlijke oorzaak?',
-          options: ['Nat materiaal in de kunststof', 'Een nadruktijd die te lang is ingesteld', 'Een sluitkracht die te hoog is ingesteld', 'Lucht die niet via de ontluchting weg kan'],
-          answer: 'Lucht die niet via de ontluchting weg kan',
+          options: ['Nat materiaal in de kunststof', 'Een nadruktijd die te lang is ingesteld', 'Een sluitkracht die te hoog is ingesteld', 'Lucht die niet door de ontluchting kan'],
+          answer: 'Lucht die niet door de ontluchting kan',
           why: 'Opgesloten lucht wordt samengeperst en zo heet dat de kunststof verschroeit.',
         },
         {
           q: 'Waarom kan kromtrekken bij de machine door de controle komen en toch bij de klant fout zijn?',
-          options: ['Controleurs zijn niet goed genoeg getraind', 'Producten blijven uren na het spuitgieten krimpen en buigen', 'De klant gebruikt een andere meetmal dan de fabriek', 'Kromtrekken komt bij koud weer meer voor'],
-          answer: 'Producten blijven uren na het spuitgieten krimpen en buigen',
+          options: ['Controleurs zijn niet goed genoeg getraind', 'Producten blijven uren krimpen en buigen', 'De klant gebruikt een andere meetmal dan de fabriek', 'Kromtrekken komt bij koud weer meer voor'],
+          answer: 'Producten blijven uren krimpen en buigen',
           why: 'Krimp gaat door na het uitwerpen, dus een warm product kan nog bewegen.',
         },
         {
@@ -2077,13 +2077,13 @@ export default {
         },
         {
           q: 'Een matrijs die vorige maand vol liep, geeft nu short shots. Wat is een waarschijnlijke oorzaak?',
-          options: ['De ontluchting is dichtgeslibd', 'De sluitkracht staat te hoog', 'De kunststof is te heet', 'De nadruk duurt te lang'],
+          options: ['De ontluchting is dichtgeslibd', 'De sluitkracht staat veel te hoog', 'De kunststof is te heet', 'De nadruk duurt te lang'],
           answer: 'De ontluchting is dichtgeslibd',
           why: 'Lucht ontsnapt via sleufjes op de deellijn. Slibben die dicht, dan blijft de lucht in de holte en stopt de vulling eerder.',
         },
         {
           q: 'Achter een gat in een product stroomt de kunststof aan twee kanten omheen en komt weer samen. Wat laat dat achter?',
-          options: ['Een bindnaad, een zwakke plek', 'Een holte in het product', 'Jetting bij het aanspuitpunt', 'Braam rond het gat'],
+          options: ['Een bindnaad, een zwakke plek', 'Een holte in het product', 'Jetting vlak bij het aanspuitpunt', 'Braam rond het gat'],
           answer: 'Een bindnaad, een zwakke plek',
           why: 'Waar twee stroomfronten samenkomen, zijn ze onderweg afgekoeld, dus ze hechten zwak. Het resultaat is een bindnaad achter het gat.',
         },
@@ -2231,14 +2231,14 @@ export default {
       recall: [
         {
           q: 'Een 8-voudige matrijs geeft in één holte ongeveer eens per 10 shots een short shot. Hoe verhoudt het afkeurpercentage van alle producten zich tot de 10% van de shots?',
-          options: ['Veel lager: per shot is maar één van de acht producten slecht', 'Even hoog als het percentage shots, want shots tellen', 'Hoger, omdat de holtes elkaar onderling beïnvloeden', 'Niet te bepalen zonder te weten welke holte'],
-          answer: 'Veel lager: per shot is maar één van de acht producten slecht',
+          options: ['Veel lager: per shot is één van de acht producten slecht', 'Even hoog als het percentage shots, want de shots tellen mee', 'Hoger, omdat de holtes elkaar onderling beïnvloeden', 'Niet te bepalen zonder te weten welke holte'],
+          answer: 'Veel lager: per shot is één van de acht producten slecht',
           why: 'Een slecht shot bevat maar één slecht product. Het deel van alle producten is dus een fractie van het deel van de shots.',
         },
         {
           q: 'Alle holtes geven short shots sinds vanochtend een nieuwe materiaalpartij in de droger ging. Waar kijk je eerst?',
-          options: ['Naar de ontluchting van een holte', 'Naar het materiaal: het vocht en de partij', 'Naar de sluitkracht bij de holtes', 'Naar de uitwerppennen van de matrijs'],
-          answer: 'Naar het materiaal: het vocht en de partij',
+          options: ['Naar de ontluchting van een holte', 'Naar het materiaal: vocht en partij', 'Naar de sluitkracht bij de holtes', 'Naar de uitwerppennen van de matrijs'],
+          answer: 'Naar het materiaal: vocht en partij',
           why: 'Alle holtes en een duidelijk “sinds wanneer” wijzen naar wat voor allemaal veranderde: het materiaal.',
         },
         {
@@ -2249,13 +2249,13 @@ export default {
         },
         {
           q: 'Wat is een grensmonster?',
-          options: ['Het eerste product van een nieuwe order', 'Een product op de grens van goed, bewaard bij de machine', 'Een product van het laatste shot voor onderhoud', 'Een product uit een vulstudie van de matrijs'],
-          answer: 'Een product op de grens van goed, bewaard bij de machine',
+          options: ['Het eerste product van een nieuwe order op de pers', 'Een product op de grens van goed, bij de machine', 'Een product van het laatste shot voor het onderhoud', 'Een product uit een vulstudie van de matrijs'],
+          answer: 'Een product op de grens van goed, bij de machine',
           why: 'Het maakt de grens zichtbaar, zodat elke dienst producten op dezelfde manier beoordeelt.',
         },
         {
           q: 'Wat laten de bewaarde producten van een vulstudie op een rij zien?',
-          options: ['Hoe het vloeifront door de holte loopt', 'Hoeveel de kunststof kost per stuk', 'Hoe snel de koeling werkt', 'Hoe vochtig het materiaal was'],
+          options: ['Hoe het vloeifront door de holte loopt', 'Hoeveel de kunststof kost per gemaakt stuk', 'Hoe snel de koeling werkt', 'Hoe vochtig het materiaal was'],
           answer: 'Hoe het vloeifront door de holte loopt',
           why: 'Elk product stopt op een ander moment van de vulling. Samen laten ze zien waar de kunststof aarzelt en waar lucht blijft zitten.',
         },
@@ -2312,8 +2312,8 @@ export default {
       pre: [
         {
           q: 'Een vlak deksel komt krom uit de matrijs. De vaste matrijshelft draait op 60 °C, de bewegende op 40 °C. Welke kant buigt het deksel op?',
-          options: ['Naar de koudere matrijshelft toe', 'Naar de warmere helft, want die krimpt meer', 'Het deksel blijft vlak bij een verschil', 'Het draait om zijn lange as heen'],
-          answer: 'Naar de warmere helft, want die krimpt meer',
+          options: ['Naar de koudere matrijshelft toe', 'Naar de warmere helft: die krimpt meer', 'Het deksel blijft vlak bij een verschil', 'Het draait om zijn lange as heen'],
+          answer: 'Naar de warmere helft: die krimpt meer',
           why: 'De warmere kant koelt langzamer af en krimpt meer, dus trekt hij het deksel naar zich toe.',
         },
       ],
@@ -2397,14 +2397,14 @@ export default {
         },
         {
           q: 'De wanden van een gespoten bak hellen in de hoeken naar binnen. Wat is de waarschijnlijkste oorzaak?',
-          options: ['Te veel sluitkracht op de matrijs', 'Warmte die zich ophoopt in de binnenhoek', 'Nat materiaal in de wanden van de bak', 'Een te korte doseerslag van de schroef'],
-          answer: 'Warmte die zich ophoopt in de binnenhoek',
+          options: ['Te veel sluitkracht op de matrijs', 'Warmte die ophoopt in de binnenhoek', 'Nat materiaal in de wanden van de bak', 'Een te korte doseerslag van de schroef'],
+          answer: 'Warmte die ophoopt in de binnenhoek',
           why: 'De hete binnenhoek krimpt meer en trekt de wanden naar binnen: het hoekeffect.',
         },
         {
           q: 'Waarom worden polyamide producten geconditioneerd voordat ze op de meetmal gemeten worden?',
-          options: ['Om de producten schoon te maken voor het meten', 'Ze nemen water op en zwellen, dus meet je in één toestand', 'Om de producten harder te maken voor het meten', 'Conditioneren haalt de nakrimp helemaal weg'],
-          answer: 'Ze nemen water op en zwellen, dus meet je in één toestand',
+          options: ['Om de producten van olie schoon te maken voor het meten', 'Ze nemen water op en zwellen, dus meet in één toestand', 'Om de producten harder te maken voor het opnieuw meten', 'Conditioneren haalt de nakrimp helemaal weg'],
+          answer: 'Ze nemen water op en zwellen, dus meet in één toestand',
           why: 'Zonder vast klimaat en vaste tijd meet hetzelfde product op verschillende dagen anders.',
         },
         {
@@ -2415,8 +2415,8 @@ export default {
         },
         {
           q: 'Een glasgevulde kap trekt krom door de vezeloriëntatie. Welke staalwijziging pakt die oorzaak aan?',
-          options: ['Een andere plek voor het aanspuitpunt, zodat de vezels anders liggen', 'Een hogere nadrukdruk op het product', 'Een lagere temperatuur voor de matrijshelften', 'Een langere droogtijd voor de korrels'],
-          answer: 'Een andere plek voor het aanspuitpunt, zodat de vezels anders liggen',
+          options: ['Een ander aanspuitpunt: andere vezelrichting', 'Een hogere nadrukdruk op het product', 'Een lagere temperatuur voor beide matrijshelften samen', 'Een langere droogtijd voor de korrels'],
+          answer: 'Een ander aanspuitpunt: andere vezelrichting',
           why: 'De vezels volgen de stroming, en het aanspuitpunt bepaalt hoe die loopt. Een andere plek verandert de oriëntatie zelf, terwijl procesinstellingen alleen tegen de krimp in werken.',
         },
       ],
@@ -2581,20 +2581,20 @@ export default {
         },
         {
           q: 'Operators hebben de procesbewaking uitgezet vanwege valse alarmen. Wat is de betere oplossing?',
-          options: ['De bewaking uit laten staan', 'De grenzen op een goede run zetten en ze nakijken', 'De grenzen verruimen tot er geen alarm meer is', 'Het product met de hand controleren'],
-          answer: 'De grenzen op een goede run zetten en ze nakijken',
+          options: ['De bewaking uit laten staan', 'De grenzen op een goede run zetten en nakijken', 'De grenzen verruimen tot er geen alarm meer is', 'Het product met de hand controleren'],
+          answer: 'De grenzen op een goede run zetten en nakijken',
           why: 'Grenzen op echte data van een goede run vangen slechte shots zonder loos alarm.',
         },
         {
           q: 'Welk deel hoort bij een fout die blijvend is opgelost met de juiste aanpak?',
-          options: ['Een grondoorzaak die met data is bewezen', 'Een instelling die toevallig werkte', 'Een extra controle door de operator', 'Een grotere pers'],
-          answer: 'Een grondoorzaak die met data is bewezen',
+          options: ['Een grondoorzaak bewezen met data', 'Een instelling die toevallig werkte', 'Een extra controle door de operator', 'Een grotere pers'],
+          answer: 'Een grondoorzaak bewezen met data',
           why: 'Een grondoorzaak met data laat zien waarom de fout ontstond. Alleen dan weet je wat je moet bewaken en wat je niet hoeft aan te passen.',
         },
         {
           q: 'Een DOE geeft een hoofdeffect voor de nadruktijd. Wat zegt dat getal?',
-          options: ['Hoeveel het resultaat opschuift tussen de lage en de hoge waarde', 'Of de instelling samenwerkt met een andere instelling', 'Welke instelling als eerste is veranderd', 'Hoeveel runs de instelling nodig heeft'],
-          answer: 'Hoeveel het resultaat opschuift tussen de lage en de hoge waarde',
+          options: ['Hoeveel het resultaat opschuift tussen laag en hoog', 'Of de instelling samenwerkt met een andere instelling', 'Welke instelling als eerste is veranderd', 'Hoeveel runs de instelling nodig heeft'],
+          answer: 'Hoeveel het resultaat opschuift tussen laag en hoog',
           why: 'Het hoofdeffect is het gemiddelde resultaat bij hoog min het gemiddelde bij laag. Of een instelling van een andere afhangt, is iets anders: een interactie.',
         },
       ],
@@ -2748,25 +2748,25 @@ export default {
         },
         {
           q: 'De nadruk blijft staan tot het aanspuitpunt bevriest. Waarom houdt de insteller niet langer aan?',
-          options: ['Het product zou te veel krimpen', 'De matrijs zou vanzelf opengaan', 'De kunststof zou in de cilinder verbranden', 'Er kan niets meer bij: het kost alleen tijd'],
-          answer: 'Er kan niets meer bij: het kost alleen tijd',
+          options: ['Het product zou te veel krimpen', 'De matrijs zou vanzelf opengaan', 'De kunststof zou in de cilinder verbranden', 'Er kan niets meer bij: het kost tijd'],
+          answer: 'Er kan niets meer bij: het kost tijd',
           why: 'Zodra het aanspuitpunt dicht is, kan er geen kunststof meer in. Langer nadrukken houdt de matrijs voor niets dicht en maakt de cyclus langer.',
         },
         {
           q: 'Wat is een instelkaart?',
-          options: ['De goedgekeurde lijst voor één matrijs en pers', 'De handleiding van de spuitgietmachine', 'Een lijst met fouten van de matrijs', 'De orderplanning van de pers'],
-          answer: 'De goedgekeurde lijst voor één matrijs en pers',
+          options: ['De goedgekeurde lijst voor matrijs en pers', 'De handleiding van de spuitgietmachine zelf', 'Een lijst met fouten van de matrijs', 'De orderplanning van de pers'],
+          answer: 'De goedgekeurde lijst voor matrijs en pers',
           why: 'Het is het afgesproken startpunt voor elke run van die matrijs.',
         },
         {
           q: 'Wat gebeurt er met de kunststof als de matrijs te koud is?',
-          options: ['De kunststof stolt voordat de holte vol is', 'De kunststof breekt af in de cilinder', 'Het product krijgt meer braam', 'De koeltijd wordt langer'],
+          options: ['De kunststof stolt voordat de holte vol is', 'De kunststof breekt af in de warme cilinder', 'Het product krijgt meer braam', 'De koeltijd wordt langer'],
           answer: 'De kunststof stolt voordat de holte vol is',
           why: 'Een koud staal haalt de warmte snel weg. De kunststof stolt tegen de wand voordat de vulling bij het uiteinde is.',
         },
         {
           q: 'Op de kaart van het deksel staat nadruk 400 bar gedurende 4 s, maar dikke delen van het deksel zakken in. Welke instelling bekijk je eerst?',
-          options: ['De nadrukdruk en nadruktijd', 'De inspuitsnelheid', 'De koeltijd', 'Het omschakelpunt'],
+          options: ['De nadrukdruk en nadruktijd', 'De inspuitsnelheid van de schroef', 'De koeltijd', 'Het omschakelpunt naar nadruk'],
           answer: 'De nadrukdruk en nadruktijd',
           why: 'Inzakken komt door te weinig nadruk of een te korte nadruktijd: de druk stopt voordat het dikke deel is bijgevuld.',
         },
@@ -2925,8 +2925,8 @@ export default {
         },
         {
           q: 'Waarom is “even bijdraaien” riskant?',
-          options: ['Instellingen beïnvloeden elkaar, en bijdraaien verstopt de oorzaak', 'Operators mogen niet aan de machine komen', 'De garantie op de machine vervalt door bijdraaien', 'Kleine bijstellingen maken niets uit voor het product'],
-          answer: 'Instellingen beïnvloeden elkaar, en bijdraaien verstopt de oorzaak',
+          options: ['Instellingen hangen samen; bijdraaien verbergt de oorzaak', 'Operators mogen niet aan de machine komen', 'De garantie op de machine vervalt door bijdraaien', 'Kleine bijstellingen maken niets uit voor het product zelf'],
+          answer: 'Instellingen hangen samen; bijdraaien verbergt de oorzaak',
           why: 'Elke wijziging verschuift andere variabelen, en de oorzaak blijft zitten.',
         },
         {
@@ -2995,8 +2995,8 @@ export default {
       pre: [
         {
           q: 'In een test stijgt het productgewicht niet meer zodra de nadruktijd 5 seconden is. Wat vertelt dat je?',
-          options: ['De matrijs is te koud voor de kunststof', 'Het aanspuitpunt is bevroren: meer tijd helpt niet', 'De schroef is versleten door de nadruk', 'Het product is te zwaar voor de holte'],
-          answer: 'Het aanspuitpunt is bevroren: meer tijd helpt niet',
+          options: ['De matrijs is te koud voor de kunststof om te vloeien', 'Het aanspuitpunt is bevroren: tijd helpt niet', 'De schroef is versleten door de nadruk', 'Het product is te zwaar voor de holte'],
+          answer: 'Het aanspuitpunt is bevroren: tijd helpt niet',
           why: 'Als het aanspuitpunt vast is, kan er geen kunststof meer bij, dus blijft het gewicht gelijk.',
         },
       ],
@@ -3097,8 +3097,8 @@ export default {
         },
         {
           q: 'Waarom kies je een inspuitsnelheid op het vlakke deel van de viscositeitscurve?',
-          options: ['Dat is de hoogste snelheid die de pers aankan', 'Daar maken kleine materiaalschommelingen weinig uit', 'Het bespaart energie in de hydrauliek van de pers', 'Dan is er geen nadruk meer nodig voor het product'],
-          answer: 'Daar maken kleine materiaalschommelingen weinig uit',
+          options: ['Dat is de hoogste snelheid die de pers aankan', 'Daar doen kleine materiaalschommelingen weinig', 'Het bespaart energie in de hydrauliek van de pers', 'Dan is er geen nadruk meer nodig voor het product'],
+          answer: 'Daar doen kleine materiaalschommelingen weinig',
           why: 'Op het vlakke deel hangt de viscositeit nauwelijks van de snelheid af, dus het proces is robuust.',
         },
         {
@@ -3109,8 +3109,8 @@ export default {
         },
         {
           q: 'Bij de gekozen snelheid heeft het proces 95% nodig van de druk die de pers kan leveren. Wat is de verstandige stap?',
-          options: ['Zoek op welk deel de meeste druk kost en maak dat makkelijker', 'Laat het zo: het product vult vandaag goed', 'Verhoog de snelheid om de druk te verlagen', 'Zet de matrijs koeler om de vloei te helpen'],
-          answer: 'Zoek op welk deel de meeste druk kost en maak dat makkelijker',
+          options: ['Zoek welk deel de meeste druk kost en verlicht dat', 'Laat het zo: het product vult vandaag nog goed genoeg', 'Verhoog de snelheid om de druk te verlagen', 'Zet de matrijs een tikje koeler om de vloei te helpen'],
+          answer: 'Zoek welk deel de meeste druk kost en verlicht dat',
           why: 'De drukverliesstudie laat zien wat elk deel kost. Zonder reserve geeft een iets stroperiger partij onvolle producten, dus maak het deel met de grootste druk makkelijker.',
         },
       ],
@@ -3268,14 +3268,14 @@ export default {
         },
         {
           q: 'Voor welke producten is validatie van het spuitgietproces verplicht volgens de standaardreferentie?',
-          options: ['Producten die achteraf niet te keuren zijn', 'Producten in grote series', 'Producten uit matrijzen met veel holtes', 'Producten van hygroscopische kunststof'],
+          options: ['Producten die achteraf niet te keuren zijn', 'Producten in grote series', 'Producten uit matrijzen met meerdere holtes', 'Producten van hygroscopische kunststof'],
           answer: 'Producten die achteraf niet te keuren zijn',
           why: 'Kun je een product achteraf niet volledig keuren, dan moet het proces vooraf zijn bewezen. Bij medische hulpmiddelen is dat het geval.',
         },
         {
           q: 'Waarom gebruikt de PQ runs met verschillende materiaalpartijen en verschillende diensten?',
-          options: ['Om te laten zien dat het proces goed blijft bij normale variatie', 'Om de grenzen van het procesvenster vast te leggen', 'Om te controleren of de pers goed is geïnstalleerd', 'Om de goedkoopste materiaalpartij te vinden'],
-          answer: 'Om te laten zien dat het proces goed blijft bij normale variatie',
+          options: ['Om aan te tonen dat het proces goed blijft bij normale variatie', 'Om de grenzen van het procesvenster voor de pers vast te leggen', 'Om te controleren of de pers goed ter plaatse is geïnstalleerd', 'Om de goedkoopste materiaalpartij te vinden'],
+          answer: 'Om aan te tonen dat het proces goed blijft bij normale variatie',
           why: 'De PQ toont de prestatie in echte productie, waar partijen en diensten wisselen. De randen van het venster zijn in de OQ getest en de installatie in de IQ.',
         },
       ],
@@ -3326,7 +3326,7 @@ export default {
       pre: [
         {
           q: 'Een klant bestelt een nieuwe matrijs voor een middelgroot technisch product. Wat is een realistische levertijd tot de eerste proefproducten?',
-          options: ['Een week', '10 tot 16 weken', 'Twee jaar', 'Twee dagen'],
+          options: ['Ongeveer een week', '10 tot 16 weken', 'Ongeveer twee jaar', 'Ongeveer twee dagen'],
           answer: '10 tot 16 weken',
           why: 'Ontwerp, staal, bewerken, assembleren en de eerste proeven kosten meestal zo’n drie maanden of meer.',
         },
@@ -3424,8 +3424,8 @@ export default {
         },
         {
           q: 'Wat is het grootste voordeel van een heetkanaal?',
-          options: ['Een goedkopere matrijs dan een koudkanaal', 'Minder verwarmingszones in de matrijs', 'Geen aanspuitafval en vaak een kortere cyclus', 'Geen koelkanalen nodig in de matrijs'],
-          answer: 'Geen aanspuitafval en vaak een kortere cyclus',
+          options: ['Een goedkopere matrijs dan een koudkanaal', 'Minder verwarmingszones in de matrijs', 'Geen aanspuitafval en vaak kortere cyclus', 'Geen koelkanalen nodig in de matrijs'],
+          answer: 'Geen aanspuitafval en vaak kortere cyclus',
           why: 'De kunststof in het verdeelblok blijft vloeibaar, dus er hoeft geen aanspuiting af te koelen of uitgeworpen te worden.',
         },
         {
@@ -3448,7 +3448,7 @@ export default {
         },
         {
           q: 'De klant is eigenaar van de matrijs. Wat hoort daarom in het contract?',
-          options: ['Wie een versleten deellijn of kapotte schuif betaalt', 'Welke kleur de matrijs krijgt van de klant', 'Hoeveel holtes de pers van de klant heeft', 'Welke operator de matrijs mag bedienen'],
+          options: ['Wie een versleten deellijn of kapotte schuif betaalt', 'Welke kleur de matrijs krijgt als de klant hem meeneemt', 'Hoeveel holtes de pers van de klant heeft', 'Welke operator de matrijs mag bedienen'],
           answer: 'Wie een versleten deellijn of kapotte schuif betaalt',
           why: 'Onderhoud en slijtage zijn wat er het meest discussie geeft. Een afspraak vooraf voorkomt ruzie als een onderdeel stukgaat.',
         },
@@ -3501,8 +3501,8 @@ export default {
       pre: [
         {
           q: 'Waar komt de kunststof uit de machine als eerste de matrijs in?',
-          options: ['Direct via het aanspuitpunt in de holtes', 'Via de aanspuitkegel, een kegelvormig kanaal', 'Via de ontluchting op de deellijn', 'Via de uitwerppennen van de matrijs'],
-          answer: 'Via de aanspuitkegel, een kegelvormig kanaal',
+          options: ['Direct via het aanspuitpunt in de holtes', 'Via de aanspuitkegel, een kegelkanaal', 'Via de ontluchting op de deellijn', 'Via de uitwerppennen van de matrijs'],
+          answer: 'Via de aanspuitkegel, een kegelkanaal',
           why: 'De spuitmond zit tegen de aanspuitkegel. Van daar verdelen de kanalen de kunststof en laat elk aanspuitpunt de kunststof een holte in.',
         },
       ],
@@ -3578,32 +3578,32 @@ export default {
       recall: [
         {
           q: 'Waarom is het aanspuitpunt expres smal?',
-          options: ['Het bevriest als eerste en beëindigt de nadruk', 'Het laat meer kunststof door in de holte', 'Het koelt de kern van de holte', 'Het maakt de matrijs goedkoper in bouw'],
+          options: ['Het bevriest als eerste en beëindigt de nadruk', 'Het laat meer kunststof door naar de holte toe', 'Het koelt de kern van de holte', 'Het maakt de matrijs goedkoper in bouw'],
           answer: 'Het bevriest als eerste en beëindigt de nadruk',
           why: 'Een smalle ingang bevriest eerder dan de rest van het product. Daarmee sluit hij de holte af en stopt de nadruk.',
         },
         {
           q: 'Wat is het voordeel van een tunnelaanspuiting?',
-          options: ['Er is geen koeling nodig', 'Het aanspuitmateriaal schuift bij het uitwerpen vanzelf af', 'Het laat helemaal geen merkje achter', 'Het maakt de matrijs goedkoper dan een andere aanspuiting'],
-          answer: 'Het aanspuitmateriaal schuift bij het uitwerpen vanzelf af',
+          options: ['Er is geen koeling nodig', 'Het aanspuitmateriaal schuift bij uitwerpen vanzelf af', 'Het laat helemaal geen merkje achter', 'Het maakt de matrijs goedkoper dan een andere aanspuiting'],
+          answer: 'Het aanspuitmateriaal schuift bij uitwerpen vanzelf af',
           why: 'De schuine aanspuiting onder de deellijn wordt door de uitwerpbeweging afgeknipt, dus nabewerken is niet nodig.',
         },
         {
           q: 'Waar is een lossingshoek voor?',
-          options: ['Om het product sneller te laten koelen', 'Om het product zonder schrapen los te laten komen', 'Om het product sterker te maken na het uitwerpen', 'Om lucht uit de holte te laten ontsnappen'],
-          answer: 'Om het product zonder schrapen los te laten komen',
+          options: ['Om het product sneller te laten koelen', 'Om het product schraapvrij los te laten komen', 'Om het product sterker te maken na het uitwerpen', 'Om lucht uit de holte te laten ontsnappen'],
+          answer: 'Om het product schraapvrij los te laten komen',
           why: 'Een kleine helling op wanden in de openingsrichting laat het product loskomen.',
         },
         {
           q: 'Door welk kenmerk is een schuif nodig?',
-          options: ['Een dikke wand in het product', 'Een lange vloeiweg van de kunststof', 'Een ondersnijding, zoals een zijgat of snaphaak', 'Een groot vlak oppervlak van het product'],
-          answer: 'Een ondersnijding, zoals een zijgat of snaphaak',
+          options: ['Een dikke wand in het product', 'Een lange vloeiweg van de kunststof', 'Een ondersnijding, zoals een zijgat', 'Een groot vlak oppervlak van het product'],
+          answer: 'Een ondersnijding, zoals een zijgat',
           why: 'Een ondersnijding blokkeert het rechte lossen, dus moet er eerst een blok opzij.',
         },
         {
           q: 'De matrijs van de behuizing heeft in elke holte een schuif. Wat voegen twee schuiven toe, behalve gereedschapskosten?',
-          options: ['Meer bewegende delen die slijten en onderhoud vragen', 'Meer koelkanalen in de matrijs', 'Een lagere sluitkracht voor de matrijs', 'Minder braam op de deellijn'],
-          answer: 'Meer bewegende delen die slijten en onderhoud vragen',
+          options: ['Meer bewegende delen die onderhoud vragen', 'Meer koelkanalen in de matrijs', 'Een lagere sluitkracht voor de matrijs in de pers', 'Minder braam op de deellijn'],
+          answer: 'Meer bewegende delen die onderhoud vragen',
           why: 'Elke schuif is extra staal dat beweegt en slijt. Schuiven maken een vorm mogelijk, maar kosten geld en onderhoud.',
         },
       ],
@@ -3739,20 +3739,20 @@ export default {
       recall: [
         {
           q: 'De shotteller van een matrijs staat bijna op het onderhoudsinterval. Wanneer plan je het onderhoud?',
-          options: ['Aan het eind van de order, als de matrijs toch eruit gaat', 'Midden in een lange run, terwijl de pers draait', 'Pas na het eerstvolgende defect van de matrijs', 'Bij de volgende wissel van operator in de dienst'],
-          answer: 'Aan het eind van de order, als de matrijs toch eruit gaat',
+          options: ['Aan het eind van de order, als de matrijs eraf gaat', 'Midden in een lange run, terwijl de pers draait', 'Pas na het eerstvolgende defect van de matrijs', 'Bij de volgende wissel van operator in de ploegendienst'],
+          answer: 'Aan het eind van de order, als de matrijs eraf gaat',
           why: 'Plan je het onderhoud als de matrijs toch van de pers gaat, dan kost het geen extra stilstand.',
         },
         {
           q: 'Het matrijslogboek laat zien dat dezelfde schuif elke 30.000 shots gerepareerd wordt. Wat zegt dat?',
-          options: ['Er wordt te vaak onderhoud gedaan', 'Een ontwerp- of materiaalprobleem met die schuif', 'De shotteller is kapot', 'De operators zijn slordig bij het onderhoud'],
-          answer: 'Een ontwerp- of materiaalprobleem met die schuif',
+          options: ['Er wordt te vaak onderhoud gedaan', 'Een ontwerp- of materiaalprobleem bij de schuif', 'De shotteller is kapot', 'De operators zijn slordig bij het onderhoud aan de schuif'],
+          answer: 'Een ontwerp- of materiaalprobleem bij de schuif',
           why: 'Een reparatie die op een vast interval terugkomt, wijst naar het ontwerp, niet naar het onderhoud.',
         },
         {
           q: 'Waarom gaat het laatste shot van een order mee met de matrijs naar de gereedschapmakerij?',
-          options: ['Voor het archief van de klant bij de order', 'Zodat problemen vóór de volgende run te repareren zijn', 'Om de shots te tellen voor de factuur', 'Om de kleur van het materiaal te controleren'],
-          answer: 'Zodat problemen vóór de volgende run te repareren zijn',
+          options: ['Voor het archief van de klant bij de orderdossiers', 'Om problemen voor de volgende run te herstellen', 'Om de shots te tellen voor de factuur', 'Om de kleur van het materiaal bij de pers te controleren'],
+          answer: 'Om problemen voor de volgende run te herstellen',
           why: 'De laatste producten laten braam, merkjes en slijtage zien terwijl er nog tijd is om op de bank te repareren.',
         },
         {
@@ -3914,25 +3914,25 @@ export default {
         },
         {
           q: 'Een klant vraagt een PPAP-run voor een nieuwe matrijs. Wat vraagt een representatieve productierun, tenzij de klant anders afspreekt?',
-          options: ['Minstens 30 producten uit de gereedschapmakerij', 'Minstens 300 opeenvolgende producten op productietempo', 'Eén perfect product per holte', 'Een volle week productie'],
-          answer: 'Minstens 300 opeenvolgende producten op productietempo',
+          options: ['Minstens 30 producten uit de gereedschapmakerij', 'Minstens 300 opeenvolgende producten op tempo', 'Eén perfect product per holte', 'Een volle week productie'],
+          answer: 'Minstens 300 opeenvolgende producten op tempo',
           why: 'Het AIAG PPAP-handboek stelt 300 opeenvolgende producten als standaard.',
         },
         {
           q: 'De klant stuurt zijn productontwerp en het staal wordt nog niet bewerkt. Wat is het doel van een DFM-review met de klant?',
-          options: ['De pers kiezen die bij het product past', 'Het ontwerp aanpassen zodat het goed te spuiten is', 'De nadruk instellen voor de eerste proef', 'De eerste producten vrijgeven aan de klant'],
-          answer: 'Het ontwerp aanpassen zodat het goed te spuiten is',
+          options: ['De pers kiezen die bij het product past', 'Het ontwerp aanpassen zodat het te spuiten is', 'De nadruk instellen voor de eerste proef', 'De eerste producten vrijgeven aan de eindklant'],
+          answer: 'Het ontwerp aanpassen zodat het te spuiten is',
           why: 'Wijzigingen zijn goedkoop op papier en duur in staal.',
         },
         {
           q: 'Een matrijsmaker draait een vulsimulatie voordat er staal wordt bewerkt. Wat voorspelt die simulatie van het product en de matrijs?',
-          options: ['De matrijsprijs en de levertijd', 'Stroming, bindnaden en kromtrekken vooraf', 'De uitkomst van de PPAP-run bij de klant', 'De cyclustijd van de operator in de pers'],
-          answer: 'Stroming, bindnaden en kromtrekken vooraf',
+          options: ['De matrijsprijs en de levertijd', 'Stroming, bindnaden en kromtrek vooraf', 'De uitkomst van de PPAP-run bij de klant', 'De cyclustijd van de operator in de pers'],
+          answer: 'Stroming, bindnaden en kromtrek vooraf',
           why: 'Ze modelleert het vullen, zodat problemen in het ontwerp worden opgelost.',
         },
         {
           q: 'Waar worden de dure fouten bij een nieuwe matrijs vooral gemaakt?',
-          options: ['In de eerste weken, voordat het staal wordt bewerkt', 'Bij de PPAP-run op productietempo bij de klant', 'Op de eerste productiedag na vrijgave', 'Bij het onderhoud na een jaar productie'],
+          options: ['In de eerste weken, voordat het staal wordt bewerkt', 'Bij de PPAP-run op productietempo bij de klant zelf', 'Op de eerste productiedag na vrijgave', 'Bij het onderhoud na een jaar productie'],
           answer: 'In de eerste weken, voordat het staal wordt bewerkt',
           why: 'Een wijziging is op papier goedkoop. Na het bewerken van het staal kost dezelfde wijziging tijd en geld.',
         },
@@ -3944,8 +3944,8 @@ export default {
         },
         {
           q: 'Het totale volume van het product blijkt maar 200.000 stuks te zijn. Offerte A is een matrijs in klasse 103 voor € 45.000, offerte B een matrijs in klasse 101 voor € 75.000. Welke heeft je voorkeur?',
-          options: ['Offerte A: de klasse gaat lang genoeg mee en is goedkoper', 'Offerte B: de hoogste klasse is de veilige keuze', 'Geen van beide: de matrijs moet halverwege opnieuw', 'Allebei: ze kosten per stuk evenveel'],
-          answer: 'Offerte A: de klasse gaat lang genoeg mee en is goedkoper',
+          options: ['Offerte A: de klasse gaat lang genoeg mee, goedkoper', 'Offerte B: de hoogste klasse is de veilige keuze hier', 'Geen van beide: de matrijs moet halverwege opnieuw', 'Allebei: ze kosten per stuk evenveel'],
+          answer: 'Offerte A: de klasse gaat lang genoeg mee, goedkoper',
           why: 'Een matrijs in klasse 103 is gemaakt voor minder dan 500.000 cycli, ruim genoeg voor dit volume. Het staal van klasse 101 zou worden betaald maar niet gebruikt.',
         },
       ],
