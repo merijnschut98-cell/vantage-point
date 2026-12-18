@@ -1,189 +1,193 @@
 WEBVTT
 
 1
-00:00:00.834 --> 00:00:02.912
+00:00:00.832 --> 00:00:02.980
 This feeder may carry 6 megawatts.
 
 2
-00:00:03.676 --> 00:00:08.227
+00:00:03.737 --> 00:00:08.439
 On winter weekdays it peaks at 5.8 from five to eight in the evening.
 
 3
-00:00:08.956 --> 00:00:10.907
+00:00:09.164 --> 00:00:11.103
 Otherwise never above 4.2.
 
 4
-00:00:11.873 --> 00:00:14.416
+00:00:12.055 --> 00:00:14.586
 Congestion means that at times more transport
 
 5
-00:00:14.509 --> 00:00:16.866
+00:00:14.667 --> 00:00:17.035
 is requested than the grid can safely handle.
 
 6
-00:00:17.505 --> 00:00:22.869
+00:00:17.707 --> 00:00:23.082
 That is often only a few hundred of the 8,760 hours a year.
 
 7
-00:00:23.852 --> 00:00:27.033
+00:00:24.064 --> 00:00:27.210
 If a few customers use or feed in less in those hours,
 
 8
-00:00:27.161 --> 00:00:28.879
+00:00:27.326 --> 00:00:29.033
 many more fit on the same grid.
 
 9
-00:00:30.199 --> 00:00:33.926
+00:00:30.347 --> 00:00:34.094
 Congestion management is steering offtake or feed-in at peak moments,
 
 10
-00:00:34.089 --> 00:00:36.225
+00:00:34.256 --> 00:00:36.392
 with contracts or paid flexibility.
 
 11
-00:00:37.247 --> 00:00:38.814
+00:00:37.444 --> 00:00:39.000
 Before an operator says no,
 
 12
-00:00:38.943 --> 00:00:42.240
+00:00:39.116 --> 00:00:42.495
 the System Code requires him to study whether that makes room.
 
 13
-00:00:43.206 --> 00:00:45.540
+00:00:43.450 --> 00:00:45.842
 If so, he forecasts the peak a day ahead,
 
 14
-00:00:45.656 --> 00:00:49.731
+00:00:45.946 --> 00:00:50.079
 calls the flexible customers and checks with metering data that they delivered.
 
 15
-00:00:51.051 --> 00:00:55.881
+00:00:51.403 --> 00:00:56.234
 Through GOPACS, the grid operators’ joint platform, it mainly buys redispatch.
 
 16
-00:00:56.592 --> 00:01:00.017
+00:00:56.933 --> 00:01:00.335
 That is one party inside the area down and one outside up,
 
 17
-00:01:00.109 --> 00:01:01.920
+00:01:00.428 --> 00:01:02.228
 so the national balance holds.
 
 18
-00:01:02.947 --> 00:01:06.549
+00:01:03.265 --> 00:01:06.806
 Curtailment is limiting feed-in or offtake when the grid is full.
 
 19
-00:01:07.170 --> 00:01:09.515
+00:01:07.458 --> 00:01:09.768
 Clipping solar farms is a fixed form.
 
 20
-00:01:10.186 --> 00:01:13.982
+00:01:10.431 --> 00:01:14.147
 You can also ask wind and solar farms to curtail, for a fee.
 
 21
-00:01:14.926 --> 00:01:17.945
+00:01:15.099 --> 00:01:18.234
 Redispatch requires a congestion service provider.
 
 22
-00:01:18.649 --> 00:01:22.922
+00:01:18.948 --> 00:01:23.221
 It puts customers’ bids on GOPACS, because the response must come within hours.
 
 23
-00:01:24.256 --> 00:01:27.982
+00:01:24.557 --> 00:01:28.246
 Contract names and terms change, so check the current rules.
 
 24
-00:01:28.766 --> 00:01:33.062
+00:01:29.023 --> 00:01:33.226
 A time-dependent contract guarantees capacity only outside certain hours,
 
 25
-00:01:33.201 --> 00:01:34.687
+00:01:33.341 --> 00:01:34.839
 such as the evening peak.
 
 26
-00:01:35.694 --> 00:01:40.732
+00:01:35.835 --> 00:01:40.850
 Under the capacity-limiting contract, CBC, a customer was paid to limit on request.
 
 27
-00:01:41.499 --> 00:01:47.850
-Since May 2026 the capacity steering contract, CSC, has largely replaced it.
+00:01:41.606 --> 00:01:47.644
+At the end of 2025 the ACM added the capacity steering contract, CSC.
 
 28
-00:01:48.560 --> 00:01:50.836
-Existing group contracts continue.
+00:01:48.308 --> 00:01:50.328
+It widens what the CBC could do.
 
 29
-00:01:52.232 --> 00:01:53.126
-An example.
+00:01:51.039 --> 00:01:53.291
+Existing group contracts continue.
 
 30
-00:01:53.807 --> 00:01:56.767
-A cold store asks for 1.5 megawatts.
+00:01:54.571 --> 00:01:55.465
+An example.
 
 31
-00:01:57.509 --> 00:02:01.445
-It can pre-cool at midday and stop its compressors for three hours.
+00:01:56.163 --> 00:01:59.158
+A cold store asks for 1.5 megawatts.
 
 32
-00:02:02.503 --> 00:02:04.558
-With firm capacity it does not fit.
+00:01:59.896 --> 00:02:03.797
+It can pre-cool at midday and stop its compressors for three hours.
 
 33
-00:02:05.315 --> 00:02:08.902
-Together the feeder reaches 7.3, well above 6.
+00:02:04.856 --> 00:02:06.958
+With firm capacity it does not fit.
 
 34
-00:02:09.935 --> 00:02:12.454
-With a time-dependent contract that excludes
+00:02:07.720 --> 00:02:11.261
+Together the feeder reaches 7.3, well above 6.
 
 35
-00:02:12.512 --> 00:02:14.834
-the hours from five to eight it does fit.
+00:02:12.297 --> 00:02:14.805
+With a time-dependent contract that excludes
 
 36
-00:02:15.597 --> 00:02:19.254
-Outside that window the feeder reaches 5.7 at most.
+00:02:14.852 --> 00:02:17.162
+the hours from five to eight it does fit.
 
 37
-00:02:20.318 --> 00:02:21.816
-Then you check three things.
+00:02:17.929 --> 00:02:21.609
+Outside that window the feeder reaches 5.7 at most.
 
 38
-00:02:22.587 --> 00:02:24.561
-Does it really stay cold for three hours?
+00:02:22.665 --> 00:02:24.139
+Then you check three things.
 
 39
-00:02:25.315 --> 00:02:26.279
-How do you meter that?
+00:02:24.919 --> 00:02:26.858
+Does it really stay cold for three hours?
 
 40
-00:02:27.062 --> 00:02:29.965
-And will heat pumps stretch the window to four until nine?
+00:02:27.627 --> 00:02:28.556
+How do you meter that?
 
 41
-00:02:31.242 --> 00:02:35.956
-Flex only works if the customer really responds, with forecasting and metering.
+00:02:29.324 --> 00:02:32.145
+And will heat pumps stretch the window to four until nine?
 
 42
-00:02:37.005 --> 00:02:41.266
-It gets harder as heat pumps turn short peaks into long winter evenings.
+00:02:33.428 --> 00:02:38.072
+Flex only works if the customer really responds, with forecasting and metering.
 
 43
-00:02:42.317 --> 00:02:45.580
-Flex buys time, but rarely replaces reinforcement.
+00:02:39.104 --> 00:02:43.423
+It gets harder as heat pumps turn short peaks into long winter evenings.
 
 44
-00:02:46.348 --> 00:02:49.494
-Experts argue whether payments reward the right customers,
+00:02:44.458 --> 00:02:47.744
+Flex buys time, but rarely replaces reinforcement.
 
 45
-00:02:49.715 --> 00:02:52.316
-or whoever happens to be in a congestion area.
+00:02:48.499 --> 00:02:51.680
+Experts argue whether payments reward the right customers,
 
 46
-00:02:53.321 --> 00:02:57.512
-In every meeting ask how many hours a year this feeder is over its limit,
+00:02:51.890 --> 00:02:54.491
+or whoever happens to be in a congestion area.
 
 47
-00:02:57.768 --> 00:02:58.941
+00:02:55.482 --> 00:02:59.708
+In every meeting ask how many hours a year this feeder is over its limit,
+
+48
+00:02:59.952 --> 00:03:01.148
 and whether that is growing.

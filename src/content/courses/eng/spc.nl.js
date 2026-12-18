@@ -2903,7 +2903,7 @@ export default {
           "id": "funnel",
           "title": "Het trechterexperiment",
           "teach": [
-            "Het trechterexperiment, bedacht door statisticus Lloyd Nelson en bekend gemaakt door W. Edwards Deming in Out of the Crisis (1986), laat het zien. Laat knikkers door een trechter op een doel vallen. Verzet je de trechter na elke worp om de laatste misser te corrigeren, dan stijgt de standaardafwijking met zo’n 41%: de variantie (sigma in het kwadraat) verdubbelt.\n\nAndere regels in het experiment, zoals de trechter boven de laatste landingsplek hangen, zijn nog erger: het patroon dwaalt weg."
+            "Het trechterexperiment, bekend gemaakt door W. Edwards Deming in Out of the Crisis (1986), laat het zien. Laat knikkers door een trechter op een doel vallen. Verzet je de trechter na elke worp om de laatste misser te corrigeren, dan stijgt de standaardafwijking met zo’n 41%: de variantie (sigma in het kwadraat) verdubbelt.\n\nAndere regels in het experiment, zoals de trechter boven de laatste landingsplek hangen, zijn nog erger: het patroon dwaalt weg."
           ],
           "why": [
             "Elke nieuwe correctie vertrekt vanaf de vorige misser, die deels toeval was. De nieuwe plek draagt dus het oude toeval plus nieuw toeval, en de wolk van resultaten wordt breder."

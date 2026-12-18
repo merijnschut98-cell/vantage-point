@@ -90,7 +90,7 @@
 //
 // Facts checked (2026-11-13): every time, duration and percentage is the
 // lesson's own and asserted below (7.5 x 1.2 = 9; 08:00 + 10 h = 18:00; 0.2%
-// under 0.5%; the load running 14 h instead of 9). Nothing is credited to a
+// under 0.5%; the load running far longer than planned; r0's 9 hours is not given away). Nothing is credited to a
 // source: the lesson names none. The terms (cutover, cutover plan, freeze,
 // go/no-go, point of no return or rollback point, dress rehearsal) are used as
 // in common ERP practice (e.g. SAP's cutover planning; "go/no-go" and "rollback"
@@ -161,7 +161,7 @@ says(CO, ['De cutover is de geplande omschakeling van het oude naar het nieuwe s
   'Daarvoor ligt er een terugdraaiplan klaar. Daarna los je problemen op in het nieuwe systeem, omdat teruggaan meer zou kosten',
   'Leg het zo dat terugzetten ruim voor de eerste ploeg klaar zou zijn', 'Oefen het hele weekend één keer in een generale repetitie: een volledige proef van de cutover, met een stopwatch',
   'In een fabriek bepaalt maandagochtend de klok: de eerste ploeg heeft om 06:00 orders, etiketten en de weegschalen nodig. Reken vanaf die tijd terug',
-  'geen generale repetitie, dus het laden van de data duurt 14 uur in plaats van 9', '“we zijn te ver om nog te stoppen”',
+  'geen generale repetitie, dus het laden van de data duurt veel langer dan gepland', '“we zijn te ver om nog te stoppen”',
   '“Als de go/no-go op zaterdag nee zegt, wat doen de lijnen dan op maandag?”',
   'Een snackfabrikant schakelt in één weekend over op een nieuw ERP en MES', 'getimed in de generale repetitie',
   'Vrijdag 18:00 freeze in het oude systeem. 18:00–21:00 laatste voorraadtelling. 21:00–06:00 migratie van open orders en voorraad (7,5 uur in de generale repetitie, plus 20% marge: 9 uur)',
@@ -175,7 +175,7 @@ says(CO, ['De cutover is de geplande omschakeling van het oude naar het nieuwe s
   'Klopt geen van beide om 08:00, dan is het no-go: het oude systeem staat zondag rond 18:00 weer, ruim voor de eerste ploeg op maandag',
   'Het besluit gaat met de reden in het cutoverlogboek']);
 says(CO, ['The rollback point, also called the point of no return, is the last moment you can go back to the old system without losing work',
-  'the data load takes 14 hours instead of 9', 'the interface with the checkweighers fails', 'which is also the rollback point: restoring the old system takes 10 hours',
+  'the data load takes far longer than planned', 'the interface with the checkweighers fails', 'which is also the rollback point: restoring the old system takes 10 hours',
   'the old system is restored by about 18:00 on Sunday, well before Monday’s first shift', 'The decision, with the reason, goes in the cutover log'], 'en');
 assert(lessons.nl.get(CO).terms.map((t) => t.term).join() === 'Cutover,Cutoverdraaiboek,Freeze,Go/no-go,Point of no return,Generale repetitie', 'the six terms of cutover (nl)');
 assert(lessons.en.get(CO).terms.map((t) => t.term).join() === 'Cutover,Cutover plan,Freeze,Go/no-go,Rollback point,Dress rehearsal', 'the six terms of cutover (en)');
@@ -378,7 +378,7 @@ const spec = {
     ]),
     sc('s5', 3, { nl: 'Terugrekenen vanaf maandag', en: 'Working back from Monday' }, [
       { nl: 'Maandag 06:00 heeft de eerste ploeg orders, etiketten en weegschalen nodig. Reken terug.', en: 'At 06:00 on Monday the first shift needs orders, labels and the scales. Work back.', focus: ['monday', 'sShift', 'teamlead'] },
-      { nl: 'Vaak mis: geen generale repetitie, dus het laden duurt {n:14} uur in plaats van {n:9}.', en: 'Often wrong: no dress rehearsal, so the data load takes {n:14} hours instead of {n:9}.', focus: ['wrong', 'sLoad'] },
+      { nl: 'Vaak mis: geen generale repetitie, dus het laden duurt veel langer dan gepland.', en: 'Often wrong: no dress rehearsal, so the data load takes far longer than planned.', focus: ['wrong', 'sLoad'] },
       { nl: 'En de go/no-go wordt: “we zijn te ver om nog te stoppen”.', en: 'And the go/no-go turns into “we’re too far in to stop now”.', focus: ['toofar', 'sGng1'] },
       { nl: 'Vraag: als de go/no-go op zaterdag nee zegt, wat doen de lijnen dan op maandag?', en: 'Ask: if the go/no-go on Saturday says no, what do the lines do on Monday?', focus: ['askc', 'jij'] },
     ]),

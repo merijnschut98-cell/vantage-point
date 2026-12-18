@@ -69,8 +69,8 @@
 //     weather, planners sometimes count a bit above 40 (s7)
 //   teach 3, per voltage level: since 1 January 2026 the Energiewet requires
 //     the reserve on 110 kV and up, with the transformers to the regional grid;
-//     only a short interruption, the old Netcode 10 minutes and 100 MW, up to 6
-//     hours; MV rings: switching over within hours; LV: wait for the repair (s6)
+//     only a short interruption, exact limits left to the current codes (the
+//     10 minutes / 100 MW Netcode figures are unconfirmed and not said); MV rings: switching over within hours; LV: wait for the repair (s6)
 //   teach 4, non-firm: use the reserve in normal operation, curtailed or
 //     disconnected at a fault or maintenance; TenneT's emergency lane; security
 //     traded for capacity now; the contract says who carries the risk; the
@@ -172,7 +172,7 @@ const near = (a, b, tol) => Math.abs(a - b) <= tol;
   const r = lessons.nl.get(RED);
   const u = r.teach.join('\n');
   assert(u.includes('vaste capaciteit van zo’n 40 MVA, geen 80'), 'firm 40');
-  assert(u.includes('1 januari 2026') && u.includes('110 kV en hoger') && u.includes('10 minuten en 100 MW') && u.includes('tot 6 uur'), 'rules');
+  assert(u.includes('1 januari 2026') && u.includes('110 kV en hoger') && u.includes('actuele codes'), 'rules');
   assert(u.includes('vluchtstrook') && u.includes('binnen minuten'), 'emergency lane');
   const e = `${r.example.text}\n${r.example.reveal}`;
   assert(e.includes('twee trafo’s van 40 MVA') && e.includes('46 MVA') && e.includes('2 MVA per jaar') && e.includes('6 jaar'), 'redundancy example');

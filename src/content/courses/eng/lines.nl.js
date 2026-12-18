@@ -371,7 +371,7 @@ export default {
         id: 'size',
         title: 'Hoe groot een buffer',
         teach: [
-          'De grootte volgt uit de stop die je wilt overbruggen: stopduur gedeeld door de cyclustijd van het station dat doorwerkt. Een stop van 4 minuten bij een cyclus van 30 seconden vraagt 240 / 30 = 8 plekken.\n\nReken niet op de langste storing. Gebruikelijk is een stopduur waar de meeste stops onder blijven, zeg 80 tot 90% ervan, uit de machinedata. Een storing van twee uur vraagt om een reparatie, niet om een buffer van 240 stuks.',
+          'De grootte volgt uit de stop die je wilt overbruggen: stopduur gedeeld door de cyclustijd van het station dat doorwerkt. Een stop van 4 minuten bij een cyclus van 30 seconden vraagt 240 / 30 = 8 plekken.\n\nReken niet op de langste storing. Gebruikelijk is een stopduur waar de meeste stops onder blijven, als vuistregel zo’n 80 tot 90% ervan, uit de machinedata. Een storing van twee uur vraagt om een reparatie, niet om een buffer van 240 stuks.',
         ],
         why: [
           'Het volgende station werkt alleen door zolang de buffer producten bevat, per cyclus één. De benodigde plekken volgen dus uit de stopduur gedeeld door de cyclustijd van het station dat doorwerkt.',
@@ -774,7 +774,7 @@ export default {
         title: 'Een nieuwe plek inleren',
         example: {
           kind: 'worked',
-          text: 'Een insteller moet een nieuwe afzetpositie inleren, 1,5 meter van waar de robot nu staat. In handbediening beweegt het gereedschap hooguit 250 mm per seconde, de grens uit de veiligheidsnorm voor robots, ISO 10218-1.\n\nDe beweging duurt minstens 1.500 / 250 = 6 seconden, en in de praktijk langer, want de insteller verplaatst in kleine stapjes en checkt de positie met het oog. In automatisch bedrijf duurt dezelfde beweging ruim onder een seconde.\n\nDaarom kan het inleren van een nieuw product uren kosten, terwijl het programma daarna een cyclus in seconden draait.',
+          text: 'Een insteller moet een nieuwe afzetpositie inleren, 1,5 meter van waar de robot nu staat. In handbediening beweegt het gereedschap hooguit 250 mm per seconde, de grens uit de veiligheidsnormen voor robots (ISO 10218).\n\nDe beweging duurt minstens 1.500 / 250 = 6 seconden, en in de praktijk langer, want de insteller verplaatst in kleine stapjes en checkt de positie met het oog. In automatisch bedrijf duurt dezelfde beweging ruim onder een seconde.\n\nDaarom kan het inleren van een nieuw product uren kosten, terwijl het programma daarna een cyclus in seconden draait.',
         },
         ask: ['r5', 'c0'],
       },
@@ -1560,7 +1560,7 @@ export default {
       title: 'Foutvrij maken met sensoren en mallen',
       pre: [
         {
-          q: 'Ervaren controleurs kijken met het blote oog of er een clip ontbreekt. Welk deel van de foute producten vangen ze meestal?',
+          q: 'Ervaren controleurs kijken met het blote oog of er een clip ontbreekt. Welk deel van de foute producten vangen ze volgens de gangbare vuistregel?',
           options: ['Zo’n 80 tot 90%', 'Vrijwel 100%', 'Minder dan 10%', 'Ongeveer 50%'],
           answer: 'Zo’n 80 tot 90%',
           why: 'Visuele inspectie mist een flink deel van de fouten, vooral zeldzame fouten in eentonig werk.',
@@ -1614,7 +1614,7 @@ export default {
         id: 'inspect',
         title: 'Waarom niet gewoon inspecteren',
         teach: [
-          'Waarom niet gewoon controleren? Mensen die met het oog keuren, vangen meestal 80 tot 90% van de fouten, minder bij zeldzame fouten in saai werk. Een proces dat 400 ppm fout maakt (400 per miljoen stuks), waarvan je 85% vangt, stuurt nog steeds 60 ppm naar de klant.\n\nKijk op de vloer naar een weggebogen sensorhouder, tape over een sensor of een overbruggingssleutel (een sleutelschakelaar die de check uitzet) op het paneel: tekenen dat een check wordt ontweken.',
+          'Waarom niet gewoon controleren? Mensen die met het oog keuren, vangen volgens een gangbare vuistregel zo’n 80 tot 90% van de fouten, minder bij zeldzame fouten in saai werk. Een proces dat 400 ppm fout maakt (400 per miljoen stuks), waarvan je 85% vangt, stuurt nog steeds 60 ppm naar de klant.\n\nKijk op de vloer naar een weggebogen sensorhouder, tape over een sensor of een overbruggingssleutel (een sleutelschakelaar die de check uitzet) op het paneel: tekenen dat een check wordt ontweken.',
         ],
         why: [
           'Mensen die naar repetitief werk kijken verliezen aandacht, dus zeldzame defecten glippen in een echt deel van de gevallen langs. Wat de controle mist, groeit mee met hoeveel defecten er gemaakt werden.',
@@ -3206,7 +3206,7 @@ export default {
         id: 'oee',
         title: 'OEE en microstops',
         teach: [
-          'OEE, overall equipment effectiveness, is het deel van de ideale output dat een lijn echt haalt: beschikbaarheid (draait hij?) × prestatie (op volle snelheid?) × kwaliteit (goede producten?).\n\nOp geautomatiseerde lijnen is het grote verborgen verlies de microstop: een stop van een paar seconden tot een paar minuten, zoals een onderdeel dat vastzit in een toevoer (het apparaat dat onderdelen aanlevert), een sensor die verkeerd leest, een operator die op reset drukt. Ze worden zelden opgeschreven, maar kosten vaak 10 tot 20% van de output.',
+          'OEE, overall equipment effectiveness, is het deel van de ideale output dat een lijn echt haalt: beschikbaarheid (draait hij?) × prestatie (op volle snelheid?) × kwaliteit (goede producten?).\n\nOp geautomatiseerde lijnen is het grote verborgen verlies de microstop: een stop van een paar seconden tot een paar minuten, zoals een onderdeel dat vastzit in een toevoer (het apparaat dat onderdelen aanlevert), een sensor die verkeerd leest, een operator die op reset drukt. Ze worden zelden opgeschreven, maar kosten vaak, als grove vuistregel, 10 tot 20% van de output.',
         ],
         why: [
           'Korte stops worden snel gereset en zelden opgeschreven, dus ze ontsnappen aan handmatige registratie maar tellen op over een dienst. OEE vermenigvuldigt beschikbaarheid, prestatie en kwaliteit, dus elk verlies verlaagt het geheel.',

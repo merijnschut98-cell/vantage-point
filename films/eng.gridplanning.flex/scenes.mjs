@@ -33,7 +33,7 @@ const OLD_SCENES = [
       id: 's4', lesson: FLEX, level: 2, still: 0.9, title: { nl: 'Contracten', en: 'Contracts' },
       beats: [
         B('Een {t:Tijdsafhankelijk contract|tijdsafhankelijk contract}: capaciteit, behalve in de avondpiek.', 'A {t:Time-dependent contract|time-dependent contract}: capacity, except in the evening peak.', { cue: { 'Tijdsafhankelijk contract': 'tw' }, cues: ['factory'] }),
-        B('Het {t:Capaciteitsbeperkingscontract|capaciteitsbeperkingscontract}, CBC, maakte grotendeels plaats voor het CSC.', 'The {t:Capacity-limiting contract|capacity-limiting contract}, CBC, largely gave way to the CSC.', { cue: { Capaciteitsbeperkingscontract: 'cbc' } }),
+        B('Het {t:Capaciteitsbeperkingscontract|capaciteitsbeperkingscontract}, CBC, kon alleen beperken. CSC verruimt dat.', 'The {t:Capacity-limiting contract|capacity-limiting contract}, CBC, could only limit. The CSC widens that.', { cue: { Capaciteitsbeperkingscontract: 'cbc' } }),
       ],
     },
     {
@@ -115,8 +115,8 @@ const OLD_SAY = [
   [ // s4 contracts
     B('Contractnamen en voorwaarden veranderen, dus check de actuele regels. Een {t:Tijdsafhankelijk contract|tijdsafhankelijk contract} garandeert capaciteit alleen buiten bepaalde uren, zoals de avondpiek.',
       'Contract names and terms change, so check the current rules. A {t:Time-dependent contract|time-dependent contract} guarantees capacity only outside certain hours, such as the evening peak.'),
-    B('Bij het {t:Capaciteitsbeperkingscontract|capaciteitsbeperkingscontract}, CBC, kreeg een klant betaald om op verzoek te beperken. Sinds mei 2026 vervangt het capaciteitssturingscontract, CSC, het grotendeels. Bestaande groepscontracten lopen door.',
-      'Under the {t:Capacity-limiting contract|capacity-limiting contract}, CBC, a customer was paid to limit on request. Since May 2026 the capacity steering contract, CSC, has largely replaced it. Existing group contracts continue.'),
+    B('Bij het {t:Capaciteitsbeperkingscontract|capaciteitsbeperkingscontract}, CBC, kreeg een klant betaald om op verzoek te beperken. Eind 2025 voegde de ACM het capaciteitssturingscontract, CSC, toe. Dat verruimt wat het CBC kon. Bestaande groepscontracten lopen door.',
+      'Under the {t:Capacity-limiting contract|capacity-limiting contract}, CBC, a customer was paid to limit on request. At the end of 2025 the ACM added the capacity steering contract, CSC. It widens what the CBC could do. Existing group contracts continue.'),
   ],
   [ // s5 example: the cold store
     B('Een voorbeeld. Een koelhuis vraagt {n:1.5} megawatt aan. Het kan ’s middags voorkoelen en de compressoren drie uur uitzetten.',

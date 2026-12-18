@@ -184,7 +184,7 @@ const STAGE = (() => {
   function coCbc(a, csc) {
     return op(a, rect(222, 184, 396, 86, 'mf-tile', 6) + txt(238, 216, tr('CBC: betaald beperken', 'CBC: paid to limit'), 21, 'start', 'mf-on')
       + txt(238, 252, tr('op verzoek', 'on request'), 20, 'start', 'mf-mute') + arrow(590, 202, 52, 1))
-      + op(csc, rect(222, 284, 396, 96, 'mf-tile', 6) + txt(238, 318, tr('CSC · sinds mei 2026', 'CSC · since May 2026'), 21, 'start', 'mf-on')
+      + op(csc, rect(222, 284, 396, 96, 'mf-tile', 6) + txt(238, 318, tr('CSC · eind 2025', 'CSC · end of 2025'), 21, 'start', 'mf-on')
         + txt(238, 354, tr('groepscontracten lopen door', 'group contracts continue'), 20, 'start', 'mf-txt'));
   }
 

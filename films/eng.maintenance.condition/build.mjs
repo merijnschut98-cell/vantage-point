@@ -41,7 +41,7 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 // 4,5 mm/s RMS (group 2, rigid base); the P-F interval and the half-interval rule of thumb as in Moubray, RCM II.
 const assert = (ok, what) => { if (!ok) throw new Error(`model: ${what}`); };
 const near = (a, b, tol) => Math.abs(a - b) <= tol;
-// P-F 8 weeks → inspect every 4; vibration sees 10 weeks, a route every 12 → 83 %
+// P-F 10 weeks → inspect every 5 (not the recall's 8 → 4); vibration sees 10 weeks, a route every 12 → 83 %
 const PF_RULE = 8;
 assert(PF_RULE / 2 === 4, 'half the P-F interval');
 const TECH = [['us', 12], ['vib', 10], ['oil', 6], ['ir', 4], ['hand', 1]];
@@ -471,8 +471,8 @@ const spec = {
           say: { nl: 'Bij punt P wordt het defect meetbaar. Bij punt F doet de pomp zijn werk niet meer. Dat heet functioneel falen.', en: 'At point P the defect becomes measurable. At point F the pump no longer does its job. That is called functional failure.' } },
         { nl: 'Het {t:P-F-interval|P-F-interval}: de tijd tussen P en F, je venster om in te grijpen.', en: 'The {t:P-F interval|P-F interval}: the time between P and F, your window to act.', cue: { 'P-F-interval': 'pfBr' }, focus: ['pfBr'], points: ['t1.1'],
           say: { nl: 'De tijd tussen P en F is het {t:P-F-interval|P-F-interval}. Dat is je venster om het defect te zien en de reparatie te plannen.', en: 'The time between P and F is the {t:P-F interval|P-F interval}. That is your window to see the defect and plan the repair.' } },
-        { nl: 'Meet op de helft van het venster: bij {n:8} weken elke {n:4}. Ronde {n:12} bij venster {n:10}: {n:83}% op tijd.', en: 'Measure at half the window: at {n:8} weeks every {n:4}. Route {n:12} with window {n:10}: {n:83}% in time.', focus: ['pfBr'], points: ['t1.2', 't2.2'],
-          say: { nl: 'Je inspectie-interval moet korter zijn dan het venster, als vuistregel de helft. Bij {n:8} weken meet je minstens elke {n:4} weken. Een ronde om de {n:12} weken bij een venster van {n:10} mist het regelmatig. Eén lager op de zes valt toch uit.', en: 'Your inspection interval must be shorter than the window, as a rule of thumb half of it. With {n:8} weeks you measure at least every {n:4} weeks. A route every {n:12} weeks with a window of {n:10} regularly misses it. One bearing in six still fails.' } },
+        { nl: 'Meet op de helft van het venster: bij {n:10} weken elke {n:5}. Ronde {n:12} bij venster {n:10}: {n:83}% op tijd.', en: 'Measure at half the window: at {n:10} weeks every {n:5}. Route {n:12} with window {n:10}: {n:83}% in time.', focus: ['pfBr'], points: ['t1.2', 't2.2'],
+          say: { nl: 'Je inspectie-interval moet korter zijn dan het venster, als vuistregel de helft. Bij {n:10} weken meet je minstens elke {n:5} weken. Een ronde om de {n:12} weken bij een venster van {n:10} mist het regelmatig. Eén lager op de zes valt toch uit.', en: 'Your inspection interval must be shorter than the window, as a rule of thumb half of it. With {n:10} weeks you measure at least every {n:5} weeks. A route every {n:12} weeks with a window of {n:10} regularly misses it. One bearing in six still fails.' } },
       ],
     },
     {

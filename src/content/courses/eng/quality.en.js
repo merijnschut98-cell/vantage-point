@@ -955,7 +955,7 @@ export default {
           id: "special",
           title: "Special causes",
           teach: [
-            "Special cause variation comes from a specific event: a broken tool, a new coil of steel, a cold machine on Monday morning, a new operator. It shows as a jump, a trend or an outlier (one point far from the rest). You find it, fix it and stop it coming back.\n\nW. Edwards Deming, the American quality pioneer, argued that most problems, over 90%, belong to the system, not to people.",
+            "Special cause variation comes from a specific event: a broken tool, a new coil of steel, a cold machine on Monday morning, a new operator. It shows as a jump, a trend or an outlier (one point far from the rest). You find it, fix it and stop it coming back.\n\nW. Edwards Deming, the American quality pioneer, argued that most problems belong to the system, not to people; the share is often put at 85 to 94%.",
           ],
           why: [
             "A special cause is a concrete event that moves the process. Because it can be pointed at, you can find and remove it, unlike the background noise of common causes.",
@@ -1111,7 +1111,7 @@ export default {
     },
     {
       id: "eng.quality.capability",
-      gist: "Cp compares spread with tolerance, Cpk also counts centring; 1.33 is the usual minimum for running production.",
+      gist: "Cp compares spread with tolerance, Cpk also counts centring; 1.33 is a common minimum for running production.",
       film: "eng.quality.capability",
       figure: "eng.quality.capability",
       title: "Capability: Cp and Cpk",
@@ -1157,7 +1157,7 @@ export default {
           id: "targets",
           title: "Targets: 1.33 and 1.67",
           teach: [
-            "Targets: 1.33 is the common minimum for running production. Centred, that puts the limits at ±4σ: about 63 ppm (parts per million) outside. 1.67 (±5σ, under 1 ppm) is asked for new processes and safety characteristics.\n\nCpk 1.0 means about 2,700 ppm. Below 1.0 you make scrap every day and usually need 100% inspection.",
+            "Targets: 1.33 is a common minimum for running production (your customer may set a different requirement). Centred, that puts the limits at ±4σ: about 63 ppm (parts per million) outside. 1.67 (±5σ, under 1 ppm) is often asked for new processes and safety characteristics.\n\nCpk 1.0 means about 2,700 ppm. Below 1.0 you make scrap every day and usually need 100% inspection.",
           ],
           why: [
             "The more sigmas fit between the centre and the limit, the smaller the piece of the bell that falls outside. That is why every Cpk comes with a fixed number of rejects per million.",
@@ -1241,7 +1241,7 @@ export default {
           q: "A customer asks for a minimum Cpk for running production. Which value is usual for that?",
           options: ["0.67", "1.00", "1.33", "3.00"],
           answer: "1.33",
-          why: "1.33 is the usual minimum; 1.67 for new processes and safety characteristics.",
+          why: "1.33 is a common minimum; 1.67 is often asked for new processes and safety characteristics.",
         },
         {
           q: "A supplier reports a Cpk of 1.6 but a Ppk of 1.0. What does that point to?",

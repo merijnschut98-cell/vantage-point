@@ -2422,7 +2422,7 @@ export default {
           id: 'clock',
           title: 'The Monday morning clock',
           teach: [
-            'In a factory the clock is set by Monday morning: the first shift needs orders, labels and the scales at 06:00. Work back from that time.\n\nWhat often goes wrong: no dress rehearsal, so the data load takes 14 hours instead of 9, and the go/no-go turns into “we’re too far in to stop now”. A sharp question: “If the go/no-go on Saturday says no, what do the lines do on Monday?”',
+            'In a factory the clock is set by Monday morning: the first shift needs orders, labels and the scales at 06:00. Work back from that time.\n\nWhat often goes wrong: no dress rehearsal, so the data load takes far longer than planned, and the go/no-go turns into “we’re too far in to stop now”. A sharp question: “If the go/no-go on Saturday says no, what do the lines do on Monday?”',
           ],
           why: [
             'In the factory the clock of the first shift decides what is possible. Counting back from Monday 06:00 shows how much time restoring may take.',

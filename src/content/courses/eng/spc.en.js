@@ -2903,7 +2903,7 @@ export default {
           "id": "funnel",
           "title": "The funnel experiment",
           "teach": [
-            "The funnel experiment, devised by statistician Lloyd Nelson and popularised by W. Edwards Deming in Out of the Crisis (1986), shows it. Drop marbles through a funnel onto a target; moving the funnel after each drop to correct the last miss raises the standard deviation by about 41%: the variance (sigma squared) doubles.\n\nOther rules in the experiment, such as aiming the funnel over the last drop, are worse still: the pattern wanders off."
+            "The funnel experiment, popularised by W. Edwards Deming in Out of the Crisis (1986), shows it. Drop marbles through a funnel onto a target; moving the funnel after each drop to correct the last miss raises the standard deviation by about 41%: the variance (sigma squared) doubles.\n\nOther rules in the experiment, such as aiming the funnel over the last drop, are worse still: the pattern wanders off."
           ],
           "why": [
             "Each fresh correction starts from the previous miss, which was partly luck. The new spot carries the old luck plus new luck, so the cloud of results widens."

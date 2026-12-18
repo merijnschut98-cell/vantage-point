@@ -49,7 +49,7 @@
 //     current rules"; the time-dependent contract (capacity only outside
 //     certain hours, such as the evening peak; said as a kind of the
 //     congestion film's "flexibel contract"); paid to adjust on request: the
-//     CBC, only limiting; since May 2026 largely replaced by the CSC; existing
+//     CBC, only limiting; end of 2025 the ACM added the CSC, which widens the CBC; existing
 //     group contracts continue (s4)
 //   teach 5, limits: only if the party really responds; forecasting and
 //     metering; harder as peaks lengthen, heat pumps; buys time, rarely
@@ -169,12 +169,12 @@ const assert = (ok, what) => { if (!ok) throw new Error(`model: ${what}`); };
   assert(t.includes('GOPACS') && t.includes('één partij binnen het gebied omlaag, één erbuiten omhoog'), 'redispatch');
   assert(t.includes('Aftoppen van zonneparken') && t.includes('congestiedienstverlener') && t.includes('binnen uren'), 'curtailment, CSP');
   assert(t.includes('namen en voorwaarden veranderen') && t.includes('zoals de avondpiek'), 'contract hedge');
-  assert(t.includes('capaciteitsbeperkingscontract (CBC)') && t.includes('Sinds mei 2026') && t.includes('capaciteitssturingscontract (CSC)') && t.includes('groepscontracten lopen door'), 'CBC, CSC');
+  assert(t.includes('capaciteitsbeperkingscontract (CBC)') && t.includes('Eind 2025 voegde de ACM') && t.includes('capaciteitssturingscontract (CSC)') && t.includes('groepscontracten lopen door'), 'CBC, CSC');
   assert(t.includes('warmtepompen maken van korte pieken lange winteravonden') && t.includes('Het koopt tijd'), 'limits');
   const x = l.example.text;
   assert(x.includes('6 MW') && x.includes('5,8 MW') && x.includes('van 17:00 tot 20:00') && x.includes('4,2 MW') && x.includes('1,5 MW'), 'cold store data');
   assert(x.includes('drie uur uitzetten') && x.includes('7,3 MW') && x.includes('5,7 MW') && x.includes('16:00 tot 21:00'), 'cold store answer');
-  assert(l.recall.some((r) => r.q.includes('70%')), 'clipping at 70 %');
+  assert(l.recall.some((r) => r.q.includes('piekvermogen')), 'clipping recall');
   const s = lessons.nl.get(STO);
   const u = s.teach.join('\n');
   assert(u.includes('10 MW / 20 MWh levert 2 uur lang 10 MW') && u.includes('1 tot 4 uur') && u.includes('avondpiek van 4 uur'), 'tap and tank');

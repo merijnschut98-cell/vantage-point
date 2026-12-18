@@ -371,7 +371,7 @@ export default {
         id: 'size',
         title: 'How big a buffer',
         teach: [
-          'The size follows from the stop you want to ride through: stop length divided by the cycle time of the station that keeps working. A 4-minute stop at a 30-second cycle needs 240 / 30 = 8 places.\n\nDo not size on the longest breakdown. A common choice is a stop length that most stops stay under, say 80 to 90% of them, taken from the machine data. A two-hour breakdown needs a repair, not a buffer of 240 products.',
+          'The size follows from the stop you want to ride through: stop length divided by the cycle time of the station that keeps working. A 4-minute stop at a 30-second cycle needs 240 / 30 = 8 places.\n\nDo not size on the longest breakdown. A common choice is a stop length that most stops stay under, as a rule of thumb about 80 to 90% of them, taken from the machine data. A two-hour breakdown needs a repair, not a buffer of 240 products.',
         ],
         why: [
           'The next station keeps running only as long as the buffer holds products, one per cycle. So the places needed are the length of the stop divided by the cycle time of the station that keeps working.',
@@ -774,7 +774,7 @@ export default {
         title: 'Teaching a new place',
         example: {
           kind: 'worked',
-          text: 'A setter must teach a new place position, 1.5 metres from where the robot now stands. In manual mode the tool moves at most 250 mm per second, the limit set by the robot safety standard ISO 10218-1.\n\nThe move takes at least 1,500 / 250 = 6 seconds, and in practice longer, because the setter jogs in small steps and checks the position by eye. In automatic mode the same move takes well under a second.\n\nThat is why teaching a new product can take hours, while the program then runs a cycle in seconds.',
+          text: 'A setter must teach a new place position, 1.5 metres from where the robot now stands. In manual mode the tool moves at most 250 mm per second, the limit set by the robot safety standards (ISO 10218).\n\nThe move takes at least 1,500 / 250 = 6 seconds, and in practice longer, because the setter jogs in small steps and checks the position by eye. In automatic mode the same move takes well under a second.\n\nThat is why teaching a new product can take hours, while the program then runs a cycle in seconds.',
         },
         ask: ['r5', 'c0'],
       },
@@ -1560,7 +1560,7 @@ export default {
       title: 'Error-proofing with sensors and fixtures',
       pre: [
         {
-          q: 'Trained inspectors look at parts by eye to spot a missing clip. Roughly what share of the faulty parts do they typically catch?',
+          q: 'Trained inspectors look at parts by eye to spot a missing clip. Roughly what share of the faulty parts do they catch by the common rule of thumb?',
           options: ['Around 80 to 90%', 'Close to 100%', 'Below 10%', 'About 50%'],
           answer: 'Around 80 to 90%',
           why: 'Visual inspection misses a real share of defects, especially rare ones in repetitive work.',
@@ -1614,7 +1614,7 @@ export default {
         id: 'inspect',
         title: 'Why not just inspect',
         teach: [
-          'Why not just inspect? People checking by eye typically catch 80 to 90% of defects, fewer for rare ones in boring work. A process making 400 ppm (parts per million) defective, with 85% caught, still sends 60 ppm to the customer.\n\nOn the floor, look for a sensor holder that is bent away, tape over a sensor or a bypass key (a key switch that turns the check off) on the panel: signs that a check is being dodged.',
+          'Why not just inspect? People checking by eye catch, by a common rule of thumb, about 80 to 90% of defects, fewer for rare ones in boring work. A process making 400 ppm (parts per million) defective, with 85% caught, still sends 60 ppm to the customer.\n\nOn the floor, look for a sensor holder that is bent away, tape over a sensor or a bypass key (a key switch that turns the check off) on the panel: signs that a check is being dodged.',
         ],
         why: [
           'People looking at repetitive work lose attention, so rare defects slip past in a real share of cases. What a check misses grows with how many defects were made in the first place.',
@@ -3206,7 +3206,7 @@ export default {
         id: 'oee',
         title: 'OEE and micro-stops',
         teach: [
-          'OEE, overall equipment effectiveness, is the share of the ideal output a line really makes: availability (is it running?) × performance (at full speed?) × quality (good parts?).\n\nOn automated lines the big hidden loss is micro-stops: stops of a few seconds to a few minutes, such as a part stuck in a feeder (the device that supplies parts), a sensor misreading, an operator pressing reset. They are rarely written down, yet often cost 10 to 20% of output.',
+          'OEE, overall equipment effectiveness, is the share of the ideal output a line really makes: availability (is it running?) × performance (at full speed?) × quality (good parts?).\n\nOn automated lines the big hidden loss is micro-stops: stops of a few seconds to a few minutes, such as a part stuck in a feeder (the device that supplies parts), a sensor misreading, an operator pressing reset. They are rarely written down, yet often cost, as a rough rule of thumb, 10 to 20% of output.',
         ],
         why: [
           'Short stops are reset quickly and rarely written down, so they hide from hand records but add up over a shift. OEE multiplies availability, performance and quality, so each loss lowers the whole.',

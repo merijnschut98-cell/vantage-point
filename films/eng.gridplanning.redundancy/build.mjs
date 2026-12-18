@@ -42,8 +42,8 @@ const spec = {
         nl: 'Het dekt geen twee storingen tegelijk en geen storing tijdens onderhoud. Dan is er vaak geen reserve, dus plan je onderhoud bij lage belasting.',
         en: 'It does not cover two faults at once, or a fault during maintenance. Then there is often no reserve, so you plan maintenance at low load.' } },
       3: { points: ['t3.1'], say: {
-        nl: 'Sinds {n:1} januari 2026 eist de Energiewet die reserve vanaf {n:110} kilovolt, met de trafo’s naar het regionale net. Eén storing mag hooguit een korte onderbreking geven. De oude Netcode stond tot {n:10} minuten en {n:100} megawatt toe, soms tot {n:6} uur.',
-        en: 'Since {n:1} January 2026 the Energy Act requires that reserve from {n:110} kilovolts up, with the transformers to the regional grid. One fault may cause a short break at most. The old Grid Code allowed up to {n:10} minutes and {n:100} megawatts, sometimes {n:6} hours.' } },
+        nl: 'Sinds {n:1} januari 2026 eist de Energiewet die reserve vanaf {n:110} kilovolt, met de trafo’s naar het regionale net. Eén storing mag hooguit een korte onderbreking geven. De precieze grenzen staan in de actuele codes.',
+        en: 'Since {n:1} January 2026 the Energy Act requires that reserve from {n:110} kilovolts up, with the transformers to the regional grid. One fault may cause a short break at most. The exact limits are in the current codes.' } },
       4: { points: ['t3.2'] },
     }, [], null, 's2'),
     scene(6, RED, 3, {

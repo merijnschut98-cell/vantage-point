@@ -2422,7 +2422,7 @@ export default {
           id: 'clock',
           title: 'De klok van maandagochtend',
           teach: [
-            'In een fabriek bepaalt maandagochtend de klok: de eerste ploeg heeft om 06:00 orders, etiketten en de weegschalen nodig. Reken vanaf die tijd terug.\n\nWat vaak misgaat: geen generale repetitie, dus het laden van de data duurt 14 uur in plaats van 9, en de go/no-go wordt “we zijn te ver om nog te stoppen”. Een scherpe vraag: “Als de go/no-go op zaterdag nee zegt, wat doen de lijnen dan op maandag?”',
+            'In een fabriek bepaalt maandagochtend de klok: de eerste ploeg heeft om 06:00 orders, etiketten en de weegschalen nodig. Reken vanaf die tijd terug.\n\nWat vaak misgaat: geen generale repetitie, dus het laden van de data duurt veel langer dan gepland, en de go/no-go wordt “we zijn te ver om nog te stoppen”. Een scherpe vraag: “Als de go/no-go op zaterdag nee zegt, wat doen de lijnen dan op maandag?”',
           ],
           why: [
             'In de fabriek bepaalt de klok van de eerste ploeg wat kan. Rekenen vanaf maandag 06:00 laat zien hoeveel tijd het terugzetten mag kosten.',

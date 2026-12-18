@@ -14,7 +14,7 @@
     o.wip = op(A, box(54, 'WIP: work in progress', [tr('begonnen, niet af', 'started, not done'), [tr('= onderhanden werk', 'same term in a factory'), 'pm-mute'], tr('kost geld, verbergt', 'costs money, hides'), tr('problemen, vertraagt', 'problems, slows down')], b === 0));
     if (b >= 1) o.lim = op(A * at(b, p, 1), box(216, tr('WIP-limiet', 'WIP limit'), [tr('maximum per kolom', 'a maximum per column'), tr('of hele systeem', 'or the whole system'), [tr('testen: hooguit 2', 'test: at most 2'), 'pm-on'], [tr('vol? niets nieuws', 'full? nothing new'), 'pm-mute']], b === 1));
     const B = page(b, p, 2, -1);
-    if (b >= 2) o.switch = op(B, box(54, tr('contextwisseling', 'context switching'), [tr('5 dingen tegelijk:', '5 things at once:'), tr('steeds schakelen', 'switching all day'), [tr('Weinberg 1992: ±20%', 'Weinberg 1992: ~20%'), 'pm-on'], [tr('per extra project', 'per extra project'), 'pm-on'], [tr('schatting, geen meting', 'an estimate, not data'), 'pm-mute']], b === 2));
+    if (b >= 2) o.switch = op(B, box(54, tr('contextwisseling', 'context switching'), [tr('5 dingen tegelijk:', '5 things at once:'), tr('steeds schakelen', 'switching all day'), [tr('Weinberg 1992: 2 tot 5', 'Weinberg 1992: 2 to 5'), 'pm-on'], [tr('projecten: ±20 tot ±75%', 'projects: ~20 to ~75%'), 'pm-on'], [tr('schatting, geen meting', 'an estimate, not data'), 'pm-mute']], b === 2));
     if (b >= 3) o.idle = op(B * at(b, p, 3), box(244, tr('belangrijker', 'more important'), [tr('elk item ligt langer', 'each item sits idle'), tr('stil; iedereen druk,', 'longer; all are busy,'), [tr('de klant wacht', 'the customer waits'), 'pm-on']], b === 3));
     return o;
   }
