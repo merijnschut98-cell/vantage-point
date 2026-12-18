@@ -187,3 +187,6 @@ Also for Merijn: the pm.lead reviewer doubts the module's MORE PIES expansion (M
 ### Lesson reel (Merijn, 16 Dec): next, before anything else in the queue
 
 Design: `docs/superpowers/specs/2026-12-16-lesson-reel-design.md` (render `look-and-feel/reel-flow.png`). Order: (1) the reel: design, plan, app mechanism, pilot on eng.gridbasics, Merijn tries it on his phone; (2) after his yes the reel is on for every module with parts; (3) then the last three Engineering micro splits (eng.ot review, eng.cyber, eng.industry40 rebuild), checked in the reel; (4) pictures and anatomy figures per micro lesson ride along with content passes. Standing rules for every micro lesson from now on (Merijn, 16 Dec): where a picture adds to the lesson, ask Merijn for it with the Gemini prompt ready; where an `anatomy:anatomy` figure adds to it, it may sit on a read card.
+
+### The World design (18 Dec)
+Design: `docs/superpowers/specs/2026-12-18-the-world-design.md` (subject `world`, five lasting modules plus "Wereld nu" packs; pilot `world.money`). Nine MC decisions (D1 to D9) wait for Merijn; nothing is built before he answers. A scheduled pack writer needs his explicit go. Note: World and the Performance management subject both touch the hard-coded subject list (about eight files); the design proposes one shared subject list first (opus review).
