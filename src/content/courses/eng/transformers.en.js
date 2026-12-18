@@ -455,7 +455,7 @@ export default {
         },
         {
           q: 'A buyer compares two tenders using loss capitalisation and sees an A value in the formula. What does that A value stand for?',
-          options: ['The price of one kW of transformer capacity', 'The lifetime value, today, of one kW of no-load loss', 'The yearly energy bill of one whole secondary substation', 'The penalty a supplier pays per kW above the Ecodesign limit'],
+          options: ['The price of one kW of transformer capacity', 'The lifetime value, today, of one kW of no-load loss', 'The yearly maintenance cost of one kW of transformer capacity', 'The penalty a supplier pays per kW above the Ecodesign limit'],
           answer: 'The lifetime value, today, of one kW of no-load loss',
           why: 'A prices a kilowatt lost all year for the whole life, brought back to today; B does the same for load losses, at the average load.',
         },
@@ -1631,13 +1631,13 @@ export default {
         },
         {
           q: 'What does a surge generator do in fault location?',
-          options: ['It switches customers over to the other half of the ring', 'It measures the length of the cable from end to end', 'It makes the fault flash over, so you can hear it', 'It dries out moist insulation before the repair'],
+          options: ['It switches customers over to the other half of the ring', 'It measures the length of the cable from end to end', 'It makes the fault flash over, so you can hear it', 'It lowers the voltage on the cable until the fault disappears'],
           answer: 'It makes the fault flash over, so you can hear it',
           why: 'High-voltage pulses create a bang at the fault that can be pinpointed with a ground microphone.',
         },
         {
           q: 'Why is the period after switching but before repair a risk?',
-          options: ['With no backup left, a second fault lasts longer', 'Customers on the closed ring get a higher voltage', 'The repaired section heats up while it is still open', 'Smart meters stop sending readings until repaired'],
+          options: ['With no backup left, a second fault lasts longer', 'Customers on the closed ring get a higher voltage', 'The repaired section heats up while it is still open', 'The faulty section stays live until the crew arrives'],
           answer: 'With no backup left, a second fault lasts longer',
           why: 'With the open point closed, there is no second feed left for that ring.',
         },
@@ -2319,7 +2319,7 @@ export default {
         },
         {
           q: 'What is the main downside of standard stations?',
-          options: ['They cost more to maintain than custom stations', 'Here and there they are bigger than needed', 'They need more design hours per station', 'The regulator ACM does not allow them'],
+          options: ['They cost more to maintain than custom stations', 'Here and there they are bigger than needed', 'They need more design hours per station', 'They serve fewer customers than a custom station'],
           answer: 'Here and there they are bigger than needed',
           why: 'A standard fits most cases well, but not every case perfectly; some places get more capacity than they need today.',
         },
@@ -2667,7 +2667,7 @@ export default {
         },
         {
           q: 'A grid operator wants to make its replacement programme for old stations cheaper by bundling. What is bundling in such a programme?',
-          options: ['Ordering transformers in bundles of ten', 'Replacing and reinforcing in one single job', 'Replacing the stations of one age group in a single year', 'Grouping outages so customers get one letter'],
+          options: ['Ordering transformers in bundles of ten', 'Replacing and reinforcing in one single job', 'Replacing the stations of one age group in a single year', 'Spreading an old station’s customers over neighbouring stations'],
           answer: 'Replacing and reinforcing in one single job',
           why: 'Where a street needs reinforcement, the old station is replaced by a bigger one in the same job: one dig, one outage.',
         },

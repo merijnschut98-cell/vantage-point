@@ -455,7 +455,7 @@ export default {
         },
         {
           q: 'Een inkoper vergelijkt twee offertes met verlieskapitalisatie en ziet in de formule een A-waarde staan. Waar staat die A-waarde voor?',
-          options: ['De prijs van één kW transformatorvermogen', 'De waarde vandaag van één kW nullastverlies over de levensduur', 'De jaarlijkse energierekening van één heel netstation', 'De boete per kW die een leverancier boven de Ecodesigngrens betaalt'],
+          options: ['De prijs van één kW transformatorvermogen', 'De waarde vandaag van één kW nullastverlies over de levensduur', 'De jaarlijkse onderhoudskosten van één kW transformatorvermogen', 'De boete per kW die een leverancier boven de Ecodesigngrens betaalt'],
           answer: 'De waarde vandaag van één kW nullastverlies over de levensduur',
           why: 'A prijst een kilowatt die het hele jaar en de hele levensduur verloren gaat, teruggerekend naar vandaag; B doet hetzelfde voor belastingverliezen, bij de gemiddelde belasting.',
         },
@@ -1631,13 +1631,13 @@ export default {
         },
         {
           q: 'Wat doet een stootgenerator bij het zoeken naar een kabelfout?',
-          options: ['Hij schakelt de klanten om naar de andere helft van de ring', 'Hij meet de lengte van de kabel van begin tot eind', 'Hij laat de fout doorslaan, zodat je hem hoort', 'Hij droogt vochtige isolatie vóór de reparatie'],
+          options: ['Hij schakelt de klanten om naar de andere helft van de ring', 'Hij meet de lengte van de kabel van begin tot eind', 'Hij laat de fout doorslaan, zodat je hem hoort', 'Hij verlaagt de spanning op de kabel tot de fout verdwijnt'],
           answer: 'Hij laat de fout doorslaan, zodat je hem hoort',
           why: 'Hoogspanningspulsen geven een klap op de foutplek die je met een bodemmicrofoon precies kunt vinden.',
         },
         {
           q: 'Waarom is de periode na het omschakelen maar vóór de reparatie een risico?',
-          options: ['Zonder reserve duurt een tweede storing langer', 'Klanten op de gesloten ring krijgen een hogere spanning', 'Het gerepareerde stuk wordt warm terwijl het nog open ligt', 'Slimme meters sturen geen standen tot de reparatie klaar is'],
+          options: ['Zonder reserve duurt een tweede storing langer', 'Klanten op de gesloten ring krijgen een hogere spanning', 'Het gerepareerde stuk wordt warm terwijl het nog open ligt', 'Het defecte stuk blijft onder spanning tot de ploeg er is'],
           answer: 'Zonder reserve duurt een tweede storing langer',
           why: 'Met het openpunt gesloten is er voor die ring geen tweede voeding meer.',
         },
@@ -2319,7 +2319,7 @@ export default {
         },
         {
           q: 'Wat is het grootste nadeel van standaardstations?',
-          options: ['Ze zijn duurder in onderhoud dan stations op maat', 'Hier en daar zijn ze groter dan nodig', 'Ze vragen meer ontwerpuren per station', 'De ACM, de toezichthouder, staat ze niet toe'],
+          options: ['Ze zijn duurder in onderhoud dan stations op maat', 'Hier en daar zijn ze groter dan nodig', 'Ze vragen meer ontwerpuren per station', 'Ze kunnen minder klanten voeden dan een station op maat'],
           answer: 'Hier en daar zijn ze groter dan nodig',
           why: 'Een standaard past de meeste gevallen goed, maar niet elk geval perfect; sommige plekken krijgen meer capaciteit dan ze vandaag nodig hebben.',
         },
@@ -2667,7 +2667,7 @@ export default {
         },
         {
           q: 'Een netbeheerder wil zijn vervangingsprogramma voor oude stations goedkoper maken door te bundelen. Wat is bundelen in zo’n programma?',
-          options: ['Transformatoren per tien tegelijk bestellen', 'Vervangen en verzwaren in één en dezelfde klus', 'Stations van één leeftijdsgroep in één jaar vervangen', 'Onderbrekingen groeperen zodat klanten één brief krijgen'],
+          options: ['Transformatoren per tien tegelijk bestellen', 'Vervangen en verzwaren in één en dezelfde klus', 'Stations van één leeftijdsgroep in één jaar vervangen', 'De klanten van een oud station over naburige stations verdelen'],
           answer: 'Vervangen en verzwaren in één en dezelfde klus',
           why: 'Waar een straat verzwaard moet worden, gaat het oude station er in dezelfde klus uit voor een groter: één keer graven, één onderbreking.',
         },

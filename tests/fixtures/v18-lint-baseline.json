@@ -14,9 +14,7 @@
     "offtopic": 29
   },
   "eng.power": {
-    "offtopic": 15,
-    "definition": 1,
-    "shortstem": 1
+    "offtopic": 13
   },
   "eng.spc": {},
   "eng.reliability": {},
@@ -38,17 +36,15 @@
   "eng.cost": {},
   "eng.itbasics": {},
   "eng.ot": {
-    "offtopic": 26
+    "offtopic": 20
   },
   "eng.cyber": {},
   "eng.industry40": {},
   "eng.process": {},
   "eng.fluids": {},
-  "eng.gridbasics": {
-    "offtopic": 1
-  },
+  "eng.gridbasics": {},
   "eng.transformers": {
-    "offtopic": 20
+    "offtopic": 15
   },
   "eng.switchgear": {
     "offtopic": 23

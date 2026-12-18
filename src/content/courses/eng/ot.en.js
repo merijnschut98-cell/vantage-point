@@ -126,7 +126,7 @@ export default {
           "q": "The ERP is down for an hour. What usually happens on the line?",
           "options": [
             "The machines stop at once, because they get no more instructions",
-            "The PLCs freeze and have to be restarted",
+            "The PLCs switch to half speed until the ERP is back",
             "The line keeps running; bookings are caught up later",
             "The operators wait until the ERP is back, because they do not start without an order"
           ],
@@ -425,7 +425,7 @@ export default {
             "Maintenance orders the wrong spare parts for the machine",
             "The PLCs cannot handle names that contain digits",
             "Data from the two sites is hard to compare",
-            "The supplier charges a higher licence price"
+            "The two plants can no longer run on one ERP"
           ],
           "answer": "Data from the two sites is hard to compare",
           "why": "Without fixed naming, someone has to work out by hand each time which machine is which. That costs time and causes errors in reports."
@@ -1366,7 +1366,7 @@ export default {
           "q": "A MES receives a value from a PLC. Which moment is called the source timestamp of that value?",
           "options": [
             "The moment the MES writes the value into its database",
-            "The date on which the PLC was last programmed",
+            "The moment the operator confirms the value on the HMI",
             "The moment the PLC or sensor captured the value",
             "The time shown on the clock in the control room"
           ],
@@ -3333,7 +3333,7 @@ export default {
           "options": [
             "Because OT systems have to be replaced after ten years",
             "Because costs otherwise come in peaks, after failures",
-            "Because the insurer demands a fixed amount per machine",
+            "Because it lets the plant swap its OT systems in one big batch",
             "Because it pays the licences of the MES and the historian"
           ],
           "answer": "Because costs otherwise come in peaks, after failures",
