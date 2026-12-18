@@ -1632,8 +1632,8 @@ export default {
         {
           q: 'Een elektrische boiler van 200 MW wil aansluiten in een gebied waar het dichtstbijzijnde 380 kV-station acht jaar vol zit. Wat is nog de moeite van onderzoeken waard? Kies alles wat past.',
           kind: 'all',
-          options: ['In fasen aansluiten, met een contract dat in drukke uren mag worden teruggeregeld', 'Een langere MS-kabel vanuit het regionale net', 'Een hybride opzet: boilers bij veel wind, gas als reserve', 'Acht jaar wachten en tot dan niets doen', 'Afspreken wie het gesprek met TenneT voert'],
-          answers: ['In fasen aansluiten, met een contract dat in drukke uren mag worden teruggeregeld', 'Een hybride opzet: boilers bij veel wind, gas als reserve', 'Afspreken wie het gesprek met TenneT voert'],
+          options: ['De boiler in fasen aansluiten, met een contract dat in drukke uren mag worden teruggeregeld', 'Een langere MS-kabel vanuit het regionale net', 'Een hybride opzet: boilers bij veel wind, gas als reserve', 'Acht jaar wachten en tot dan niets doen', 'Afspreken wie het gesprek met TenneT voert'],
+          answers: ['De boiler in fasen aansluiten, met een contract dat in drukke uren mag worden teruggeregeld', 'Een hybride opzet: boilers bij veel wind, gas als reserve', 'Afspreken wie het gesprek met TenneT voert'],
           why: 'De grens zit bij TenneT, dus een MS-kabel helpt niet, en niets doen verspilt de jaren. Fasering, een hybride opzet en een duidelijke trekker maken van de acht jaar een plan in stappen.',
         },
       ],

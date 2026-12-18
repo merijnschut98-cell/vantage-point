@@ -1632,8 +1632,8 @@ export default {
         {
           q: 'A 200 MW electric boiler wants to connect in an area where the nearest 380 kV station is full for eight years. What is still worth investigating? Tick all that apply.',
           kind: 'all',
-          options: ['Connecting in phases, with a contract that can be curtailed in busy hours', 'A longer MV cable from the regional grid', 'A hybrid set-up: boilers when it is windy, gas as backup', 'Waiting eight years and doing nothing until then', 'Agreeing who has the conversation with TenneT'],
-          answers: ['Connecting in phases, with a contract that can be curtailed in busy hours', 'A hybrid set-up: boilers when it is windy, gas as backup', 'Agreeing who has the conversation with TenneT'],
+          options: ['Connecting the boiler in phases, with a contract that can be curtailed in busy hours', 'A longer MV cable from the regional grid', 'A hybrid set-up: boilers when it is windy, gas as backup', 'Waiting eight years and doing nothing until then', 'Agreeing who has the conversation with TenneT'],
+          answers: ['Connecting the boiler in phases, with a contract that can be curtailed in busy hours', 'A hybrid set-up: boilers when it is windy, gas as backup', 'Agreeing who has the conversation with TenneT'],
           why: 'The limit is at TenneT, so an MV cable does not help, and doing nothing wastes the years. Phasing, a hybrid set-up and a clear owner turn the eight years into a plan in steps.',
         },
       ],

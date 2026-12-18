@@ -2295,8 +2295,8 @@ export default {
           why: 'A whole room is often well above the value of the compressor itself. The difference sits in unloaded running, leaks, pressure and control; the electricity price plays no part in kW per m³/min.',
         },
         {
-          q: 'What does a fixed-speed compressor draw while it runs unloaded?',
-          options: ['Almost nothing, since it compresses no air', 'About its full-load power', 'About a quarter to a third of full load', 'About 5% of its full-load power'],
+          q: 'A plant lets a fixed-speed compressor run unloaded overnight on a quiet site. What does it draw in that time?',
+          options: ['Almost nothing, since the compressor pumps no air', 'About its full-load power', 'About a quarter to a third of full load', 'About 5% of its full-load power'],
           answer: 'About a quarter to a third of full load',
           why: 'Unloaded, it still drives the motor and the air end: roughly 25 to 35% of full-load power.',
         },
@@ -2459,7 +2459,7 @@ export default {
         },
         {
           q: 'On a cylinder that holds a load overhead, which component stops the load from dropping if a hose bursts?',
-          options: ['A flow control valve', 'A larger oil filter', 'A pressure gauge', 'A load-holding valve'],
+          options: ['A flow control valve', 'A thicker hose to the cylinder', 'A pressure gauge', 'A load-holding valve'],
           answer: 'A load-holding valve',
           why: 'A load-holding valve sits on the cylinder and only opens on a pilot signal, so a burst hose cannot drain it.',
         },

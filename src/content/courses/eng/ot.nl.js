@@ -126,7 +126,7 @@ export default {
           "q": "Het ERP valt een uur uit. Wat gebeurt er meestal op de lijn?",
           "options": [
             "De machines stoppen meteen, want ze krijgen geen opdrachten meer",
-            "De PLC’s lopen vast en moeten opnieuw worden gestart",
+            "De PLC’s schakelen over op halve snelheid tot het ERP terug is",
             "De lijn draait door; boekingen worden later ingehaald",
             "De operators wachten tot het ERP terug is, want zonder order starten ze niet"
           ],
@@ -425,7 +425,7 @@ export default {
             "Het onderhoud bestelt de verkeerde onderdelen voor de machine",
             "De PLC’s kunnen geen namen met cijfers verwerken",
             "Data van beide sites is moeilijk te vergelijken",
-            "De leverancier rekent een hogere licentieprijs"
+            "De twee fabrieken kunnen niet meer op één ERP draaien"
           ],
           "answer": "Data van beide sites is moeilijk te vergelijken",
           "why": "Zonder vaste naamgeving moet iemand elke keer met de hand uitzoeken welke machine wat is. Dat kost tijd en geeft fouten in rapporten."
@@ -1366,7 +1366,7 @@ export default {
           "q": "Een MES ontvangt een waarde van een PLC. Welk tijdstip heet de brontijdstempel van die waarde?",
           "options": [
             "Het moment waarop het MES de waarde in de database zet",
-            "De datum waarop de PLC voor het laatst is geprogrammeerd",
+            "Het moment waarop de operator de waarde op de HMI bevestigt",
             "Het moment waarop PLC of sensor de waarde vastlegde",
             "De tijd die op de klok in de controlekamer staat"
           ],
@@ -3333,7 +3333,7 @@ export default {
           "options": [
             "Omdat OT-systemen na tien jaar vervangen moeten worden",
             "Omdat de kosten anders in pieken komen, na storingen",
-            "Omdat de verzekeraar een vast bedrag per machine eist",
+            "Omdat het ERP OT-kosten niet op losse projecten kan boeken",
             "Omdat het de licenties van het MES en de historian betaalt"
           ],
           "answer": "Omdat de kosten anders in pieken komen, na storingen",

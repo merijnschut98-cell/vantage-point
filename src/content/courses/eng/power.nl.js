@@ -2295,8 +2295,8 @@ export default {
           why: 'Een hele ruimte zit vaak flink boven de waarde van de compressor zelf. Het verschil zit in nullast, lekken, druk en regeling; de stroomprijs speelt geen rol in kW per m³/min.',
         },
         {
-          q: 'Wat trekt een vasttoerige compressor terwijl hij in nullast draait?',
-          options: ['Vrijwel niets, want de lucht wordt niet samengeperst', 'Ongeveer zijn volle vollastvermogen', 'Zo’n kwart tot een derde van vollast', 'Zo’n 5% van zijn vollastvermogen'],
+          q: 'Een fabriek laat ’s nachts een vasttoerige compressor in nullast draaien op een rustig terrein. Wat trekt hij in die tijd?',
+          options: ['Vrijwel niets, want de compressor perst geen lucht samen', 'Ongeveer zijn volle vollastvermogen', 'Zo’n kwart tot een derde van vollast', 'Zo’n 5% van zijn vollastvermogen'],
           answer: 'Zo’n kwart tot een derde van vollast',
           why: 'In nullast drijft hij nog steeds motor en compressorelement aan: ruwweg 25 tot 35% van het vollastvermogen.',
         },
@@ -2459,7 +2459,7 @@ export default {
         },
         {
           q: 'Welk onderdeel voorkomt bij een cilinder die een last omhoog houdt, dat de last valt als een slang knapt?',
-          options: ['Een smoorventiel', 'Een oliefilter op de cilinder', 'Een manometer', 'Een lasthoudventiel'],
+          options: ['Een smoorventiel', 'Een dikkere slang naar de cilinder', 'Een manometer', 'Een lasthoudventiel'],
           answer: 'Een lasthoudventiel',
           why: 'Een lasthoudventiel zit op de cilinder en opent alleen op een stuursignaal, dus een geknapte slang kan hem niet leeg laten lopen.',
         },
