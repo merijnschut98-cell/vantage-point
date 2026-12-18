@@ -694,4 +694,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-18 | Lesson key-length eng.lines | sonnet | - | - | - | 74% to 14% unique-longest; stopped after one module, ac4f592 |
 | 2026-12-18 | Lesson key-length eng.quality, cost, reliability | sonnet | 21 | 6 min | 174k | 41/35/33% to 13/16/12%, fa56eba |
 | 2026-12-18 | Review key-length pass (lines, quality, cost, reliability) | sonnet | - | - | - | 389 entries; 8 fixes (overclaiming keys, a true distractor, a new tell, parity), a6d52b6 |
-| 2026-12-18 | Lesson key-length machining, moulding, joining, gridbasics | sonnet | - | - | - | running |
+| 2026-12-18 | Lesson key-length machining, moulding, joining, gridbasics | sonnet | 65 | 22 min | 307k | 56/45/44/34% to 0% unique-longest (overcorrected: review restores to about 15-20%) |
+| 2026-12-18 | Review key-length pass (machining, moulding, joining, gridbasics) | sonnet | - | 6+ min | - | meaning restored in shortened keys, colon/hedge tells removed, unique-longest back to 16% per module, 9ea48d6 |
