@@ -8,8 +8,8 @@ export default {
       pre: [
         {
           q: 'A grid operator reports: “40 jobs were done this month.” Where in the chain from input to outcome does that number sit?',
-          options: ['Input, because it is work the crews put in', 'Output, because it is something you can count afterwards', 'Activity, because it counts what the crews do', 'Outcome, because jobs are what the customer asked for'],
-          answer: 'Activity, because it counts what the crews do',
+          options: ['Input, because it is work the crews put in', 'Output, because it is something you can count afterwards', 'Activity, because it counts what the crews do in the field', 'Outcome, because jobs are what the customer asked for'],
+          answer: 'Activity, because it counts what the crews do in the field',
           why: 'Jobs done are what people do. Output is what comes out, such as a connection that is live, and outcome is the effect for the customer.',
         },
       ],
@@ -68,7 +68,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'You are a junior Lean consultant at a grid operator. The regional manager wants “satisfied customers”. With the planner you lay the chain side by side.\n\nInput: the crews are scheduled, 100% of the week. Activity: the jobs are carried out, 38 of the 40 planned. Output: connections live, but only 22. Outcome: customer satisfaction drops.\n\nThe first kink is between job done and connection live: the grid measurement is finished too late. Scheduling more crews would have solved nothing.',
+            text: 'You are a junior Lean consultant at a grid operator. The regional manager wants “satisfied customers”. With the planner you lay the chain side by side.\n\nInput: the crews are scheduled, 100% of the week. Activity: the jobs are carried out, 38 of the 40 planned. Output: connections live, but only 22 of the 38. Outcome: customer satisfaction drops.\n\nThe first kink is between job done and connection live: the meter is fitted only weeks after the job. Scheduling more crews would have solved nothing.',
           },
           ask: ['r2', 'r3', 'c2'],
         },
@@ -87,24 +87,24 @@ export default {
           options: [
             'The manager is right: a job that is done has happened and so lags',
             'The team leader is right: the job is not yet finished for the customer and so leads',
-            'In practice it does not matter which word you use, as long as the number is looked at',
-            'Ask for which result: for connections live it leads',
+            'The word does not matter, as long as the team looks at the number',
+            'Ask which result they mean: measured against connections live, it leads',
           ],
-          answer: 'Ask for which result: for connections live it leads',
+          answer: 'Ask which result they mean: measured against connections live, it leads',
           close: 'The manager is right: a job that is done has happened and so lags',
-          why: 'Both are right for a different result. Whoever asks the question takes the quarrel away; the manager wins only if the result is the crews scheduled.',
+          why: 'Both are right for a different result. Asking which result is meant takes the quarrel away. The manager is right only against crews scheduled, and nobody steers on that. That something has already happened does not make it lagging.',
         },
         {
           q: 'All crews are scheduled and the jobs are being carried out, but few connections go live. Where do you look first?',
-          options: ['At the scheduling, because that is where the chain starts and so the problem too', 'At the step between jobs done and connections live', 'At customer satisfaction, because that is the end result that matters', 'At the number of crews, because more crews give more connections per week'],
-          answer: 'At the step between jobs done and connections live',
+          options: ['At the scheduling, because the chain and so the problem start there', 'At the step between jobs done and connections that go live', 'At customer satisfaction, because that is the end result that matters', 'At the number of crews, because capacity depends on that'],
+          answer: 'At the step between jobs done and connections that go live',
           why: 'The number before the kink is in order and the number after it is not, so the problem sits between them. More crews do not help if the job itself does not lead to a connection.',
         },
         {
           q: 'A factory has a full warehouse of good parts, but the customer complains. Which explanation fits best?',
           options: ['Output is good, but delivery time and quality on arrival matter to the buyer too', 'The activity is too low, because too little was produced for the demand', 'The input is wrong, because the raw material was too cheap to be good', 'The outcome has already been measured and so can no longer be changed by the work'],
           answer: 'Output is good, but delivery time and quality on arrival matter to the buyer too',
-          why: 'Good parts in the warehouse are output. The outcome arises at the customer and can disappoint because of delivery time or delivery to the wrong address.',
+          why: 'Good parts in the warehouse are output. The outcome arises at the customer: if the order arrives late or damaged, it disappoints. Too little activity does not fit a full warehouse.',
         },
       ],
       practice: [
@@ -179,7 +179,7 @@ export default {
       pre: [
         {
           q: 'A grid operator wants fewer complaints about postponed jobs. Which number can a crew best follow every week as a leading number?',
-          options: ['Number of complaints about postponed jobs, counted per month by customer service', 'Share of jobs with materials ready two days before the start', 'Customer satisfaction with the connection, measured per quarter', 'Number of jobs postponed last month, from the monthly report'],
+          options: ['Number of complaints about postponed jobs, counted per month by customer service', 'Share of jobs with materials ready two days before the start', 'Customer satisfaction with the connection, measured per quarter', 'Jobs postponed last month, from the monthly report'],
           answer: 'Share of jobs with materials ready two days before the start',
           why: 'Missing material leads to postponed jobs later, and the crew can influence it this week. The other three are results after the fact.',
         },
@@ -189,7 +189,7 @@ export default {
           id: 'sort',
           title: 'Sorting a list',
           teach: [
-            'A factory has a list of ten numbers. First put them in the chain: input, activity, output, outcome. That is sorting, not judging. You see that many numbers sit around the activity and the output, and that nothing stands before the place where the problem arises.',
+            'A factory has a list of ten numbers. First put them in the chain: input, activity, output, outcome. That is sorting, not judging. You often see that most numbers sit around the activity and the output, and that little stands before the place where the problem arises.',
             'Example for a press line: raw material ordered in time is input, presses run is activity, good parts ready is output, order delivered on time is outcome. A leading number for delivery you look for to the left of delivery.',
           ],
           why: [
@@ -207,7 +207,7 @@ export default {
           title: 'Working back from the result',
           teach: [
             'Start with the result that lags, such as late deliveries. Ask: what has to go right earlier in the work before this happens? Name a few. For deliveries: material ready, presses that do not stand still, a schedule that is right. Each answer is a candidate for a leading number.',
-            'Three that often work. Material ready two days before the start. Preventive maintenance done on time: planned maintenance before something breaks. The age of the open backlog: how long requests have been waiting. Whether they work for you, you test later; first you collect candidates.',
+            'Three candidates you often meet. Material ready two days before the start. Preventive maintenance done on time: planned maintenance before something breaks. The age of the open backlog: how long requests have been waiting. Whether they work for you, you test later; first you collect candidates.',
           ],
           why: [
             'The question “what must go right earlier” forces you to look at the cause instead of at one more end number.',
@@ -261,10 +261,10 @@ export default {
       said: 'What you hear in projects: “We already measure the outcome every month. What can we see earlier?”',
       recall: [
         {
-          q: 'A maintenance manager calls “breakdown hours per month” leading for delivery reliability. Is that right?',
-          options: ['No, breakdown hours are a result of the press and so not leading', 'Yes, because breakdown hours are an input of the press and so leading', 'That depends on the result you mean', 'Yes, but once it is measured per day instead of per month'],
-          answer: 'That depends on the result you mean',
-          why: 'Leading is a place in the chain. For delivery it leads, because breakdowns come before the late delivery; for maintenance it lags, because they follow maintenance that was missing.',
+          q: 'A maintenance manager calls “breakdown hours per month” leading for delivery reliability and wants the crew to steer on it. What do you say?',
+          options: ['No, breakdown hours are a result of the press and so not leading', 'Yes, and because it leads, it is straight away a good steering number', 'It leads delivery, but itself follows maintenance; look one step earlier', 'No, because a leading number must be an input, and this is not one'],
+          answer: 'It leads delivery, but itself follows maintenance; look one step earlier',
+          why: 'Breakdowns come before the late delivery, so for delivery they lead. But they themselves follow maintenance that was missed, and the crew cannot push them down this week. Preventive maintenance on time sits one step earlier and can be steered. A leading number need not be an input.',
         },
         {
           q: 'Late deliveries are your result. Which question helps first to find a leading number?',
@@ -282,21 +282,21 @@ export default {
         },
         {
           kind: 'best',
-          q: 'A crew wants a leading number they can move this week. Which fits best?',
+          q: 'A crew wants a leading number for the lead time of its jobs, one it can move this week. Which fits best?',
           options: [
-            'Preventive maintenance done on time, looked at in a monthly report',
+            'Jobs that start on the planned day, looked at in a monthly report',
             'Customer complaints about postponed jobs, counted per quarter',
-            'The age of open jobs, looked at weekly',
+            'The age of open jobs, looked at on the board every Monday',
             'Revenue per month from the jobs that were completed',
           ],
-          answer: 'The age of open jobs, looked at weekly',
-          close: 'Preventive maintenance done on time, looked at in a monthly report',
-          why: 'The crew can lower the age of open jobs this week. Preventive maintenance is good too, but a monthly report comes too late to adjust this week.',
+          answer: 'The age of open jobs, looked at on the board every Monday',
+          close: 'Jobs that start on the planned day, looked at in a monthly report',
+          why: 'Both sit before the lead time. The crew sees the age of open jobs every week and can lower it this week. Starting on the planned day is a good number too, but in a monthly report it comes too late to adjust this week; looked at weekly it would do just as well.',
         },
         {
           q: 'You write down a leading number. Which description is usable for the team?',
-          options: ['Share of jobs with material ready before the start, per week, owner the planner', 'A score for how well jobs are prepared, given by the planner at their own discretion', 'How well the material is available, as the team experiences it at the end of the week', 'The crew’s satisfaction with the planning, measured with a short question on Friday'],
-          answer: 'Share of jobs with material ready before the start, per week, owner the planner',
+          options: ['Share of jobs with all material ready before the start, per week, owner the planner', 'A score for how well jobs are prepared, given by the planner at their own discretion', 'How well the material is available, as the team experiences it at the end of the week', 'The crew’s satisfaction with the planning, asked briefly on Friday'],
+          answer: 'Share of jobs with all material ready before the start, per week, owner the planner',
           why: 'It says what counts, over which period and who owns it. The other descriptions leave room for a personal judgement, so two people measure differently.',
         },
       ],
@@ -322,7 +322,7 @@ export default {
           q: 'What must a leading number for a team satisfy? Select the correct answers.',
           kind: 'all',
           options: [
-            'It has been on the team board for years',
+            'The team has reported it in the annual report for years',
             'The team can move it this week',
             'It comes from a quarterly report of the directors',
             'It sits earlier in the chain than the result',
@@ -356,7 +356,7 @@ export default {
             '“We already have enough numbers. Why one more?”',
             '“How do we know this number really has something to do with the lead time?”',
           ],
-          model: '“It is a candidate, not a certainty. That is why we start with one number and a test over a few weeks. A number goes off that nobody acts on, so the count stays the same.”',
+          model: '“It is a candidate, not a certainty. That is why we start with one number and a test over a few weeks. And we take off a number nobody acts on, so the total stays the same.”',
           rubric: [
             'Acknowledges that it is still a candidate',
             'Proposes a test over a number of weeks',
@@ -378,9 +378,9 @@ export default {
       pre: [
         {
           q: 'A planner proposes the number of planning meetings held as a leading number for delivery reliability. The crew fully controls that number. What is the biggest risk?',
-          options: ['The count can go up while delivery reliability stays the same', 'The number is too hard for the crew to move in a week by themselves', 'The number is measured too often to do anything with in a weekly meeting', 'The number measures the result too late to still adjust anything in practice'],
-          answer: 'The count can go up while delivery reliability stays the same',
-          why: 'What a team can easily move often predicts little. Holding meetings is an activity that can rise without effect.',
+          options: ['The count can go up while delivery reliability does not move at all', 'The meetings cost the crew more time than the number gives back', 'The number is hard to count, because meetings are often not recorded', 'The number measures the result too late to still adjust on it'],
+          answer: 'The count can go up while delivery reliability does not move at all',
+          why: 'What a team can easily move often predicts little. Holding meetings is an activity that can rise without any effect on delivery. Time and recording can be fixed; a number that predicts nothing cannot.',
         },
       ],
       parts: [
@@ -389,7 +389,7 @@ export default {
           title: 'Two requirements for a leading number',
           teach: [
             'A leading number must meet two requirements. It is in the team’s hands: they can move it this week. And it really moves the result: if it rises, the result follows later. Miss one, and you are left with a board number.',
-            'The two requirements pull against each other. What a team can easily move, such as the number of meetings held, often predicts little. What predicts a lot, such as a supplier’s delivery reliability, is not in the team’s hands. Per number you weigh which requirement counts most.',
+            'The two requirements pull against each other. What a team can easily move, such as the number of meetings held, often predicts little. What predicts a lot, such as a supplier’s delivery reliability, is not in the team’s hands. So choose the number that sits as close to the result as possible while the team can still move it itself.',
           ],
           why: [
             'A number the team cannot move gives no action. A number that does not move the result gives actions that do nothing.',
@@ -406,7 +406,7 @@ export default {
           title: 'Two lines side by side',
           teach: [
             'Whether a number really predicts, you test with data that already exists. Put the leading number and the result per week in one chart, one under the other, over at least a quarter. Look: when one line goes up, does the other follow? You calculate nothing, you read.',
-            'Read carefully. If two lines move together, that is a pointer and not proof: a third cause can drive both. Ask the crew why it would work. If there is no story behind it, you stay sceptical.',
+            'Read carefully and look at all the weeks, also those in which it went badly. If two lines move together, that is a pointer and not proof: a third cause can drive both. Ask the crew why it would work. If there is no story behind it, you stay sceptical.',
           ],
           why: [
             'The team already has the data, so the test costs no new study. Two lines one under the other can be read in a minute.',
@@ -428,7 +428,7 @@ export default {
           id: 'delay',
           title: 'The delay',
           teach: [
-            'A leading number does not work through at once. Material that is ready on time this week gives better deliveries only after two to three weeks, because the orders still have to go through the factory. In your mind, shift the line by those weeks: does it then match the result? That is how you find the expected delay.',
+            'A leading number does not work through at once. Material that is ready on time this week gives better deliveries only after two to three weeks, because the orders still have to go through the factory. In your mind, shift the line by those weeks: does it then match the result? That is how you test the delay you expect.',
             'Estimate the delay first from the process, not from the chart. If you look only in the chart, you will always find a shift that fits, also by chance. Say beforehand: I expect three weeks, and test that.',
           ],
           why: [
@@ -460,7 +460,7 @@ export default {
             kind: 'faded',
             text: 'You are a junior Lean consultant at a grid operator. For twelve weeks the crews have followed the share of jobs with material ready two days before the start. It rose from 60% to 85%. The lead time of connections, on average ten weeks, stayed the same. The team leader wants to drop the number.',
             ask: 'What do you investigate first, and what do you advise?',
-            reveal: 'First the delay: a connection takes ten weeks on average, so twelve weeks is too short to see an effect. Then a second cause: if a connection mainly waits for a permit or grid capacity, material helps little.\n\nAdvice: keep the number, fix a test after twenty weeks, and find out which step really determines the lead time. Dropping it is still possible afterwards.',
+            reveal: 'First the delay: a connection takes ten weeks on average, so after twelve weeks only the first weeks of the improvement can have worked through. That is too short for a verdict. Then a second cause: if a connection mainly waits for a permit or grid capacity, material helps little.\n\nAdvice: keep the number, fix a test after twenty weeks, and find out which step really determines the lead time. Dropping it is still possible afterwards.',
           },
           ask: ['r3', 'r4'],
         },
@@ -482,34 +482,34 @@ export default {
         },
         {
           q: 'A weekly chart over twelve weeks shows the leading number and delivery reliability rising together. The team leader says: “So it works.” What do you say?',
-          options: ['It is proven, because both lines have been rising together for twelve weeks', 'It is a pointer; I ask why it would work and wait for more weeks', 'It is coincidence, because twelve weeks is too few to read anything from a chart', 'It says nothing, because with a chart of two lines you cannot show a cause'],
-          answer: 'It is a pointer; I ask why it would work and wait for more weeks',
+          options: ['It is proven, because both lines have been rising together for twelve weeks', 'It is a pointer, not proof; I ask why it would work and wait for more weeks', 'It is coincidence, because twelve weeks is too few to read anything from a chart', 'It says nothing, because with a chart of two lines you cannot show a cause'],
+          answer: 'It is a pointer, not proof; I ask why it would work and wait for more weeks',
           why: 'Moving together is a pointer, not proof, and an explanation makes it testable. Calling it coincidence or rejecting everything goes too far.',
         },
         {
           q: 'The lead time of a connection is ten weeks on average. For six weeks you have followed a leading number that improves, but the lead time stayed the same. What do you conclude?',
-          options: ['The number does not predict and can come off the board, because the result has not changed', 'The result is measured wrongly, because after six weeks something should already show', 'The number measures an input and not an activity, so it cannot predict within a week', 'It is too early: the delay is longer than the period you have followed'],
-          answer: 'It is too early: the delay is longer than the period you have followed',
-          why: 'With an expected delay of ten weeks, six weeks can show nothing. Dropping the number now removes a number that may work.',
+          options: ['The number does not predict and can come off the board, because the result has not changed', 'The result is measured wrongly, because after six weeks something should already show', 'The number is too slow; choose one that moves along in the same week', 'It is too early: the delay is longer than the six weeks you have followed'],
+          answer: 'It is too early: the delay is longer than the six weeks you have followed',
+          why: 'With an expected delay of ten weeks, six weeks can show nothing. Dropping the number now removes a number that may work. A number that moves in the same week usually sits too close to the result to still adjust.',
         },
         {
           kind: 'best',
           q: 'The leading number has been rising for twenty weeks, delivery reliability stays at 95%, the target. The director asks whether the number can go. What is the best answer?',
           options: [
-            'Drop it, because it adds nothing to a result that is already on target and it costs attention',
-            'First check whether a buffer such as stock keeps the result green',
-            'Raise the target, so that the number says something about the crew’s work again',
-            'Leave the number as it is without looking into anything, because a green number need not be looked at',
+            'Drop it, because the result is already on target and the number costs attention',
+            'First check whether a buffer, such as stock, keeps the result green',
+            'Raise the target, so the number says something again',
+            'Leave it without looking into it, because a green number needs no attention',
           ],
-          answer: 'First check whether a buffer such as stock keeps the result green',
-          close: 'Drop it, because it adds nothing to a result that is already on target and it costs attention',
+          answer: 'First check whether a buffer, such as stock, keeps the result green',
+          close: 'Drop it, because the result is already on target and the number costs attention',
           why: 'A buffer can hide the result until the stock is gone; then the leading number warns. Dropping is fine if there is no buffer and the number never showed anything.',
         },
         {
           q: 'Your team improves the leading number, but at the same time a supplier gets worse. The result line stays flat. Which explanation fits best?',
-          options: ['Two causes work at once and cancel each other out', 'The number does not work and is a board number that should go', 'The result has become an activity and no longer measures the work', 'The delay is zero, so the effect disappeared within the same week'],
+          options: ['Two causes work at once and cancel each other out', 'The number does not work and should come off', 'The team now counts the number differently, so it looks better', 'The result is measured too coarsely to show anything'],
           answer: 'Two causes work at once and cancel each other out',
-          why: 'The team improves, the supplier gets worse and the net effect is flat. So the number need not be failing; first take the second cause into account.',
+          why: 'The team improves, the supplier gets worse and the net effect is flat. So the number need not be failing. First take the second cause into account, before you doubt the number or the measurement.',
         },
       ],
       practice: [
@@ -595,7 +595,7 @@ export default {
           title: 'Counting what was done',
           teach: [
             'Many “leading” numbers are really activity counters: toolbox meetings held, audits done, training courses completed. They are easy to reach, so people learn to fill them. The number turns green while the work stays the same. An activity predicts only when it changes behaviour or the situation.',
-            'Test it with the question: if this number is on target, what is different in the work? If nobody can say, it is an activity counter. The effect is called Goodhart’s law: a measure that becomes a target stops being a good measure. You return to that under behaviour.',
+            'Test it with the question: if this number is on target, what is different in the work? If nobody can say, it is an activity counter. This is known as Goodhart’s law. The familiar line “when a measure becomes a target, it ceases to be a good measure” is the anthropologist Marilyn Strathern’s (1997). The economist Charles Goodhart wrote in 1975 that a statistical regularity tends to collapse once you put pressure on it for control. You return to this under behaviour.',
           ],
           why: [
             'What is easy to reach gets reached. So the number mostly measures the effort of filling it and not whether the work is better.',
@@ -612,11 +612,11 @@ export default {
           title: 'Outcomes that are too slow',
           teach: [
             'Some outcomes come too late to steer on. Safety: a serious accident is rare and comes afterwards. Customer loyalty: you see that only years later. A grid that still holds in ten years: you cannot wait for that. Waiting for the result is then not an option.',
-            'Then use two kinds of numbers side by side. The British safety regulator HSE advises in its guide to process safety (HSG254, 2006) a leading and a lagging number for each critical control system: dual assurance. The leading number checks whether the measure still works, such as inspections done on time.',
+            'Then use two kinds of numbers side by side. The British regulator HSE advises in its guide to process safety (HSG254, 2006) a leading and a lagging number for each key risk control system: dual assurance. The leading one shows whether the control is carried out as intended, such as inspections on time. The lagging one counts where the control failed, near misses included. So you do not wait for the serious accident.',
           ],
           why: [
             'If the result comes too slowly, nothing is left to steer. Then a leading number is the only thing you can see in time.',
-            'One number can mislead. Two numbers that check each other give more certainty than one, even if neither is perfect.',
+            'The number “inspections on time” is itself a count of activity. The lagging number next to it shows whether that activity really catches the failures; together they say more than each alone.',
           ],
           simpler: [
             'Think of the maintenance of a car. You do not wait until the engine breaks down, you check the oil and the tyres in time. That is the leading number. The breakdown itself is the lagging number.',
@@ -628,8 +628,8 @@ export default {
           id: 'honest',
           title: 'Honest about uncertainty',
           teach: [
-            'Be honest about what you do not know. With a leading number, say what you know, what you suspect and what you are testing. For example: “We know that material on time and late deliveries move together. We suspect it is a cause. We are testing that this quarter.” That makes you more credible than a certain story that later proves wrong.',
-            'The 4DX method (McChesney, Covey and Huling, 2012) asks the same of a lead measure: predictive and influenceable. See it as practitioner advice; when this lesson was written, no independent evaluation of the method was found.',
+            'Be honest about what you do not know. With a leading number, say what you know, what you suspect and what you are testing. For example: “We know that material on time and delivery on time move together. We suspect it is a cause. We are testing that this quarter.” That makes you more credible than a certain story that later proves wrong.',
+            'The 4DX method (McChesney, Covey and Huling, 2012) asks the same of a lead measure: predictive and influenceable. See it as practitioner advice. The examples in the book come from the authors’ own client work; when this lesson was written, no independent evaluation was found.',
           ],
           why: [
             'Whoever acts certain and is later proven wrong loses the team’s trust. Whoever names the uncertainty can keep adjusting.',
@@ -669,33 +669,33 @@ export default {
       recall: [
         {
           q: 'A department reports that it has carried out the planned audits for a year, but the errors at customers are not falling. Which question do you ask first?',
-          options: ['Why do you not do even more audits per month, so that the number goes up?', 'Who carried out the audits last and how long ago was that?', 'Can the audits be finished faster, so that more time is left over?', 'What is different in the work now that the audits are being done?'],
+          options: ['Why do you not do even more audits per month, so that the number goes up?', 'Who did the last audits, and when?', 'Can the audits be finished faster, so that more time is left over?', 'What is different in the work now that the audits are being done?'],
           answer: 'What is different in the work now that the audits are being done?',
           why: 'Without a change in the work the number counts only the activity. More or faster audits does not solve that.',
         },
         {
           q: 'A director wants to hold off on a safety decision until there has been a serious accident, to see whether the measures work. What do you say?',
-          options: ['That is right: an accident is the sole thing that shows whether a measure works', 'An accident comes too rarely and too late; put a leading number next to it', 'Use a leading number, because outcomes in safety cannot be measured', 'Wait until there have been three accidents for a reliable picture of the measure'],
+          options: ['That is right: an accident is what shows whether a measure works', 'An accident comes too rarely and too late; put a leading number next to it', 'Look at inspections, because safety itself cannot be measured', 'Wait for three accidents, then the picture is reliable'],
           answer: 'An accident comes too rarely and too late; put a leading number next to it',
-          why: 'Dual assurance: a leading number, such as inspections done on time, next to the accident. Waiting for the accident comes too late, and counting inspections alone does not check whether they do anything.',
+          why: 'Dual assurance: a leading number, such as inspections on time, next to a lagging number that also counts near misses. Waiting for accidents comes too late, and counting inspections alone does not check whether they do anything.',
         },
         {
           q: 'The director wants to know whether the leading number “inspections” keeps the grid in good shape for ten years. What is the honest answer?',
-          options: ['We do not know yet; we test the link with a lagging number', 'Yes, because the inspections have hit the target for three years and that is a good sign', 'No, because inspections are an activity and an activity predicts nothing about the future', 'That cannot be said, so we measure nothing and wait until something goes wrong'],
-          answer: 'We do not know yet; we test the link with a lagging number',
-          why: 'Being honest about what you do not know, with a plan to test it, is more credible than a certain yes or no. Measuring nothing removes the test.',
+          options: ['We do not know that yet; we test the link against a lagging number', 'Yes, the inspections have hit the target for three years, a good sign', 'No, inspections are an activity, and an activity predicts nothing', 'That can be said once a cable fails; until then we follow the count'],
+          answer: 'We do not know that yet; we test the link against a lagging number',
+          why: 'Being honest about what you do not know, with a plan to test it, is more credible than a certain yes or no. Waiting for a failure removes the test, and an activity can predict something if it changes the work.',
         },
         {
           kind: 'best',
           q: 'A manager wants to raise the number of toolbox meetings as a leading number for safety. What is the best first reaction?',
           options: [
-            'Agree, because more meetings automatically lead to safer behaviour in the team',
-            'Reject it, because a meeting is an activity and not a predictor of accidents',
+            'Agree: more meetings make the team safer by themselves',
+            'Reject it, because a meeting is an activity and not a predictor',
             'Ask what is different in the work when the number is on target',
-            'Set a higher target for the number of meetings, so the team has more motivation',
+            'Set a higher target for the number of meetings, for motivation',
           ],
           answer: 'Ask what is different in the work when the number is on target',
-          close: 'Reject it, because a meeting is an activity and not a predictor of accidents',
+          close: 'Reject it, because a meeting is an activity and not a predictor',
           why: 'The question tests the link without shooting down the idea. Rejecting is right that it is an activity, but rules out that a meeting changes behaviour; it would win if that were proven.',
         },
         {
@@ -726,8 +726,8 @@ export default {
         {
           q: 'Put the steps for presenting a leading number for a slow result honestly in the right order.',
           kind: 'order',
-          items: ['Say what you know', 'Say what you suspect', 'Say what you are testing and when', 'Put a lagging number next to it'],
-          why: 'First what is certain, then the assumption, then the plan to test it and finally the check next to it.',
+          items: ['Say what you know', 'Say what you suspect', 'Say what you are testing and when', 'After the test period, report what you found'],
+          why: 'First what is certain, then the assumption, then the plan to test it and finally what the test showed.',
         },
         {
           q: 'Match each question to the weakness it tests.',
@@ -766,7 +766,7 @@ export default {
       sayIt: 'Explain to a director in 60 seconds why a count of activities carried out is not yet a leading number, and which question you ask about it.',
       terms: [
         { term: 'Activity counter', def: 'A number that counts what was done, such as meetings held, without showing that the work changes.' },
-        { term: 'Dual assurance', def: 'Using a leading and a lagging number for a critical control system, so that they check each other.' },
+        { term: 'Dual assurance', def: 'Using a leading and a lagging number for a key risk control system, so that they check each other (HSE, HSG254).' },
         { term: 'Lead measure', def: 'In the 4DX method a number that must be predictive and influenceable; practitioner advice with no known independent evaluation.' },
       ],
     },

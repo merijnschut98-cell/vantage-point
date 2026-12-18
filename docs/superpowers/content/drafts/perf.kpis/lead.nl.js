@@ -8,8 +8,8 @@ export default {
       pre: [
         {
           q: 'Een netbeheerder meldt: “Deze maand zijn 40 klussen uitgevoerd.” Waar in de keten van inzet naar effect zit dat cijfer?',
-          options: ['Input, want het is werk dat de ploegen erin steken', 'Output, want het is iets dat je achteraf kunt tellen', 'Activiteit, want het telt wat de ploegen doen', 'Outcome, want klussen zijn waar de klant om vroeg'],
-          answer: 'Activiteit, want het telt wat de ploegen doen',
+          options: ['Input, want het is werk dat de ploegen erin steken', 'Output, want het is iets dat je achteraf kunt tellen', 'Activiteit, want het telt wat de ploegen in het veld doen', 'Outcome, want klussen zijn waar de klant om vroeg'],
+          answer: 'Activiteit, want het telt wat de ploegen in het veld doen',
           why: 'Uitgevoerde klussen zijn wat mensen doen. Output is wat eruit komt, zoals een aansluiting die in bedrijf is, en outcome is het effect voor de klant.',
         },
       ],
@@ -68,7 +68,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Je bent junior Lean-consultant bij een netbeheerder. De regiomanager wil “tevreden klanten”. Je legt met de planner de keten naast elkaar.\n\nInput: de ploegen zijn ingepland, 100% van de week. Activiteit: de klussen worden uitgevoerd, 38 van de 40 gepland. Output: aansluitingen in bedrijf, maar slechts 22. Outcome: klanttevredenheid zakt.\n\nDe eerste knik zit tussen klus uitgevoerd en aansluiting in bedrijf: de netmeting is te laat klaar. Meer ploegen inplannen had niets opgelost.',
+            text: 'Je bent junior Lean-consultant bij een netbeheerder. De regiomanager wil “tevreden klanten”. Je legt met de planner de keten naast elkaar.\n\nInput: de ploegen zijn ingepland, 100% van de week. Activiteit: de klussen worden uitgevoerd, 38 van de 40 gepland. Output: aansluitingen in bedrijf, maar slechts 22 van de 38. Outcome: klanttevredenheid zakt.\n\nDe eerste knik zit tussen klus uitgevoerd en aansluiting in bedrijf: de meter wordt pas weken na de klus geplaatst. Meer ploegen inplannen had niets opgelost.',
           },
           ask: ['r2', 'r3', 'c2'],
         },
@@ -87,16 +87,16 @@ export default {
           options: [
             'De manager heeft gelijk: een uitgevoerde klus is al gebeurd en dus achterlopend',
             'De teamleider heeft gelijk: de klus is nog niet af voor de klant en dus voorlopend',
-            'Het maakt in de praktijk niet uit welk woord je gebruikt, zolang het cijfer bekeken wordt',
+            'Het woord maakt niet uit, zolang het team naar het cijfer kijkt',
             'Vragen voor welk resultaat: voor aansluitingen in bedrijf loopt het voor',
           ],
           answer: 'Vragen voor welk resultaat: voor aansluitingen in bedrijf loopt het voor',
           close: 'De manager heeft gelijk: een uitgevoerde klus is al gebeurd en dus achterlopend',
-          why: 'Beiden hebben gelijk voor een ander resultaat. Wie de vraag stelt, haalt de ruzie weg; de manager wint alleen als het resultaat de ingeplande ploegen zijn.',
+          why: 'Beiden hebben gelijk voor een ander resultaat. Wie vraagt welk resultaat bedoeld is, haalt de ruzie weg. De manager heeft alleen gelijk ten opzichte van de ingeplande ploegen, en daar stuurt niemand op. Dat iets al gebeurd is, maakt het nog niet achterlopend.',
         },
         {
           q: 'Alle ploegen zijn ingepland en de klussen worden uitgevoerd, maar er komen weinig aansluitingen in bedrijf. Waar kijk je als eerste?',
-          options: ['Naar de inplanning, want daar begint de keten en dus ook het probleem', 'Naar de stap tussen uitgevoerde klussen en aansluitingen in bedrijf', 'Naar de klanttevredenheid, want dat is het eindresultaat waar het om gaat', 'Naar het aantal ploegen, want meer ploegen geven meer aansluitingen per week'],
+          options: ['Naar de inplanning, want daar begint de keten en dus ook het probleem', 'Naar de stap tussen uitgevoerde klussen en aansluitingen in bedrijf', 'Naar de klanttevredenheid, want dat is het eindresultaat waar het om gaat', 'Naar het aantal ploegen, want daar hangt de capaciteit van af'],
           answer: 'Naar de stap tussen uitgevoerde klussen en aansluitingen in bedrijf',
           why: 'Het cijfer voor de knik is op orde en het cijfer erna niet, dus het probleem zit ertussen. Meer ploegen helpen niet als de klus zelf niet leidt tot een aansluiting.',
         },
@@ -104,7 +104,7 @@ export default {
           q: 'Een fabriek heeft een vol magazijn goede onderdelen, maar de klant klaagt. Welke uitleg past het best?',
           options: ['Output is goed, maar de klant ervaart ook levertijd en kwaliteit bij aankomst', 'De activiteit is onvoldoende, want er is te weinig geproduceerd voor de vraag', 'De input is verkeerd, want de grondstof was te goedkoop om goed te zijn', 'De outcome is al gemeten en kan daarom niet meer veranderd worden door het werk'],
           answer: 'Output is goed, maar de klant ervaart ook levertijd en kwaliteit bij aankomst',
-          why: 'Goede onderdelen in het magazijn zijn output. De outcome ontstaat bij de klant en kan tegenvallen door levertijd of leveren aan het verkeerde adres.',
+          why: 'Goede onderdelen in het magazijn zijn output. De outcome ontstaat bij de klant: komt de order te laat of beschadigd aan, dan valt die tegen. Te weinig activiteit past niet bij een vol magazijn.',
         },
       ],
       practice: [
@@ -189,7 +189,7 @@ export default {
           id: 'sort',
           title: 'Een lijst sorteren',
           teach: [
-            'Een fabriek heeft een lijst van tien cijfers. Zet ze eerst in de keten: input, activiteit, output, outcome. Dat is sorteren, geen oordeel. Zo zie je dat veel cijfers rond de activiteit en de output liggen, en dat er niets staat vóór de plek waar het probleem ontstaat.',
+            'Een fabriek heeft een lijst van tien cijfers. Zet ze eerst in de keten: input, activiteit, output, outcome. Dat is sorteren, geen oordeel. Vaak zie je dan dat de meeste cijfers rond de activiteit en de output liggen, en dat er weinig staat vóór de plek waar het probleem ontstaat.',
             'Voorbeeld voor een persenlijn: grondstof tijdig besteld is input, persen gedraaid is activiteit, goede onderdelen klaar is output, order op tijd afgeleverd is outcome. Een voorlopend cijfer voor de levering zoek je links van de levering.',
           ],
           why: [
@@ -207,7 +207,7 @@ export default {
           title: 'Terugwerken vanaf het resultaat',
           teach: [
             'Begin bij het resultaat dat achterloopt, zoals te late leveringen. Vraag: wat moet er eerder in het werk goed gaan voordat dit gebeurt? Noem er een paar. Voor leveringen: materiaal klaar, persen die niet stilstaan, een planning die klopt. Elk antwoord is een kandidaat voor een voorlopend cijfer.',
-            'Drie die vaak werken. Materiaal klaar twee dagen voor de start. Preventief onderhoud op tijd gedaan: gepland onderhoud voordat iets kapotgaat. De leeftijd van de open werkvoorraad: hoe lang aanvragen al wachten. Of ze bij jou werken, toets je later; eerst verzamel je kandidaten.',
+            'Drie kandidaten die je vaak tegenkomt. Materiaal klaar twee dagen voor de start. Preventief onderhoud op tijd gedaan: gepland onderhoud voordat iets kapotgaat. De leeftijd van de open werkvoorraad: hoe lang aanvragen al wachten. Of ze bij jou werken, toets je later; eerst verzamel je kandidaten.',
           ],
           why: [
             'De vraag “wat moet eerder goed gaan” dwingt je naar de oorzaak te kijken in plaats van naar nog een eindcijfer.',
@@ -261,10 +261,10 @@ export default {
       said: 'Wat je hoort in projecten: “We meten de uitkomst al maandelijks. Wat kunnen we eerder zien?”',
       recall: [
         {
-          q: 'Een onderhoudsmanager noemt “storingsuren per maand” voorlopend voor leverbetrouwbaarheid. Klopt dat?',
-          options: ['Nee, storingsuren zijn een resultaat van de pers en dus niet voorlopend', 'Ja, want storingsuren zijn een input van de pers en dus voorlopend', 'Dat hangt af van het resultaat dat je bedoelt', 'Ja, maar pas als het per dag wordt gemeten in plaats van per maand'],
-          answer: 'Dat hangt af van het resultaat dat je bedoelt',
-          why: 'Voorlopend is een plek in de keten. Voor leveren loopt het voor, want storingen komen vóór de late levering; voor onderhoud loopt het achter, want ze volgen op onderhoud dat ontbrak.',
+          q: 'Een onderhoudsmanager noemt “storingsuren per maand” voorlopend voor leverbetrouwbaarheid en wil de ploeg erop laten sturen. Wat zeg je?',
+          options: ['Nee, storingsuren zijn een resultaat van de pers en dus niet voorlopend', 'Ja, en omdat het voorloopt, is het meteen een goed stuurcijfer', 'Het loopt voor op leveren, maar volgt zelf op onderhoud; kijk een stap eerder', 'Nee, want een voorlopend cijfer moet een input zijn, en dat is het niet'],
+          answer: 'Het loopt voor op leveren, maar volgt zelf op onderhoud; kijk een stap eerder',
+          why: 'Storingen komen vóór de late levering, dus voor leveren lopen ze voor. Maar ze volgen zelf op onderhoud dat ontbrak, en de ploeg kan ze niet deze week omlaag zetten. Preventief onderhoud op tijd ligt een stap eerder en is wel te sturen. Een voorlopend cijfer hoeft geen input te zijn.',
         },
         {
           q: 'Te late leveringen zijn je resultaat. Welke vraag helpt het eerst om een voorlopend cijfer te vinden?',
@@ -282,21 +282,21 @@ export default {
         },
         {
           kind: 'best',
-          q: 'Een ploeg wil een voorlopend cijfer dat ze deze week kunnen bewegen. Welk past het beste?',
+          q: 'Een ploeg wil een voorlopend cijfer voor de doorlooptijd van haar klussen, dat ze deze week kan bewegen. Welk past het beste?',
           options: [
-            'Preventief onderhoud op tijd gedaan, in een maandrapport bekeken',
+            'Klussen die op de geplande dag starten, in een maandrapport bekeken',
             'Klachten van klanten over uitgestelde klussen, per kwartaal geteld',
-            'De leeftijd van de open klussen, wekelijks bekeken',
+            'De leeftijd van de open klussen, elke maandag op het bord bekeken',
             'Omzet per maand uit de klussen die zijn afgerond',
           ],
-          answer: 'De leeftijd van de open klussen, wekelijks bekeken',
-          close: 'Preventief onderhoud op tijd gedaan, in een maandrapport bekeken',
-          why: 'De leeftijd van open klussen kan de ploeg deze week verlagen. Preventief onderhoud is ook goed, maar een maandrapport komt te laat om deze week bij te sturen.',
+          answer: 'De leeftijd van de open klussen, elke maandag op het bord bekeken',
+          close: 'Klussen die op de geplande dag starten, in een maandrapport bekeken',
+          why: 'Beide liggen vóór de doorlooptijd. De leeftijd van open klussen ziet de ploeg elke week en kan ze deze week verlagen. Starten op de geplande dag is ook een goed cijfer, maar in een maandrapport komt het te laat om deze week bij te sturen; wekelijks bekeken zou het even goed zijn.',
         },
         {
           q: 'Je schrijft een voorlopend cijfer op. Welke omschrijving is bruikbaar voor het team?',
-          options: ['Aandeel klussen met materiaal klaar vóór de start, per week, eigenaar de planner', 'Een score voor hoe goed klussen zijn voorbereid, door de planner naar eigen inzicht gegeven', 'Hoe goed het materiaal beschikbaar is, zoals het team dat aan het eind van de week ervaart', 'De tevredenheid van de ploeg over de planning, gemeten met een korte vraag op vrijdag'],
-          answer: 'Aandeel klussen met materiaal klaar vóór de start, per week, eigenaar de planner',
+          options: ['Aandeel klussen met al het materiaal klaar vóór de start, per week, eigenaar de planner', 'Een score voor hoe goed klussen zijn voorbereid, door de planner naar eigen inzicht gegeven', 'Hoe goed het materiaal beschikbaar is, zoals het team dat aan het eind van de week ervaart', 'De tevredenheid van de ploeg over de planning, op vrijdag kort gevraagd'],
+          answer: 'Aandeel klussen met al het materiaal klaar vóór de start, per week, eigenaar de planner',
           why: 'Het zegt wat meetelt, per welke periode en wie eigenaar is. De andere omschrijvingen laten ruimte voor een eigen oordeel, waardoor twee mensen verschillend meten.',
         },
       ],
@@ -356,7 +356,7 @@ export default {
             '“We hebben al genoeg cijfers. Waarom nog een?”',
             '“Hoe weten we dat dit cijfer echt iets met de doorlooptijd te maken heeft?”',
           ],
-          model: '“Het is een kandidaat, geen zekerheid. Daarom beginnen we met één cijfer en een toets over een paar weken. Er gaat een cijfer af waar niemand op handelt, dus het aantal blijft gelijk.”',
+          model: '“Het is een kandidaat, geen zekerheid. Daarom beginnen we met één cijfer en een toets over een paar weken. En we halen er een cijfer af waar niemand op handelt, zodat het totaal gelijk blijft.”',
           rubric: [
             'Erkent dat het nog een kandidaat is',
             'Stelt een toets over een aantal weken voor',
@@ -378,9 +378,9 @@ export default {
       pre: [
         {
           q: 'Een planner stelt het aantal gehouden planningsoverleggen voor als voorlopend cijfer voor leverbetrouwbaarheid. De ploeg bepaalt dat cijfer volledig zelf. Wat is het grootste risico?',
-          options: ['Het aantal kan omhoog gaan terwijl de leverbetrouwbaarheid gelijk blijft', 'Het cijfer is voor de ploeg te moeilijk om zelf in een week te kunnen bewegen', 'Het cijfer wordt te vaak gemeten om er in een wekelijks overleg iets mee te doen', 'Het cijfer meet het resultaat te laat om daar in de praktijk nog op bij te sturen'],
+          options: ['Het aantal kan omhoog gaan terwijl de leverbetrouwbaarheid gelijk blijft', 'Het overleg kost de ploeg meer tijd dan het cijfer oplevert', 'Het cijfer is lastig te tellen, omdat overleggen vaak niet worden vastgelegd', 'Het cijfer meet het resultaat te laat om er nog op bij te sturen'],
           answer: 'Het aantal kan omhoog gaan terwijl de leverbetrouwbaarheid gelijk blijft',
-          why: 'Wat een team makkelijk kan bewegen, voorspelt vaak weinig. Overleggen houden is een activiteit die zonder effect kan stijgen.',
+          why: 'Wat een team makkelijk kan bewegen, voorspelt vaak weinig. Overleggen houden is een activiteit die kan stijgen zonder effect op de levering. Tijd en registratie zijn op te lossen; een cijfer dat niets voorspelt niet.',
         },
       ],
       parts: [
@@ -389,7 +389,7 @@ export default {
           title: 'Twee eisen aan een voorlopend cijfer',
           teach: [
             'Een voorlopend cijfer moet aan twee eisen voldoen. Het ligt in de handen van het team: zij kunnen het deze week bewegen. En het beweegt het resultaat echt: stijgt het, dan volgt het resultaat later. Mist één eis, dan houd je een bordcijfer over.',
-            'De twee eisen trekken aan elkaar. Wat een team makkelijk kan bewegen, zoals het aantal gehouden overleggen, voorspelt vaak weinig. Wat veel voorspelt, zoals de leverbetrouwbaarheid van een leverancier, ligt niet in de handen van het team. Per cijfer weeg jij welke eis het zwaarst telt.',
+            'De twee eisen trekken aan elkaar. Wat een team makkelijk kan bewegen, zoals het aantal gehouden overleggen, voorspelt vaak weinig. Wat veel voorspelt, zoals de leverbetrouwbaarheid van een leverancier, ligt niet in de handen van het team. Kies daarom het cijfer dat zo dicht mogelijk bij het resultaat ligt en dat het team nog zelf kan bewegen.',
           ],
           why: [
             'Een cijfer dat het team niet kan bewegen levert geen actie op. Een cijfer dat het resultaat niet beweegt, levert acties op die niets doen.',
@@ -406,7 +406,7 @@ export default {
           title: 'Twee lijnen naast elkaar',
           teach: [
             'Of een cijfer echt voorspelt, toets je met data die er al is. Zet het voorlopende cijfer en het resultaat per week in één grafiek onder elkaar, over minstens een kwartaal. Kijk: gaat de ene lijn omhoog, volgt dan de andere? Je rekent niets uit, je leest.',
-            'Lees voorzichtig. Bewegen twee lijnen samen, dan is dat een aanwijzing en geen bewijs: een derde oorzaak kan beide sturen. Vraag aan de ploeg waarom het zou werken. Is er geen verhaal bij, dan blijf je sceptisch.',
+            'Lees voorzichtig en kijk naar alle weken, ook die waarin het tegenviel. Bewegen twee lijnen samen, dan is dat een aanwijzing en geen bewijs: een derde oorzaak kan beide sturen. Vraag aan de ploeg waarom het zou werken. Is er geen verhaal bij, dan blijf je sceptisch.',
           ],
           why: [
             'Het team heeft de data al, dus de toets kost geen nieuw onderzoek. Twee lijnen onder elkaar zijn in een minuut te lezen.',
@@ -428,7 +428,7 @@ export default {
           id: 'delay',
           title: 'De vertraging',
           teach: [
-            'Een voorlopend cijfer werkt niet meteen door. Materiaal dat deze week op tijd klaarligt, geeft pas na twee tot drie weken betere leveringen, omdat de orders nog door de fabriek moeten. Schuif de lijn in gedachten die weken op: valt hij dan samen met het resultaat? Zo vind je de verwachte vertraging.',
+            'Een voorlopend cijfer werkt niet meteen door. Materiaal dat deze week op tijd klaarligt, geeft pas na twee tot drie weken betere leveringen, omdat de orders nog door de fabriek moeten. Schuif de lijn in gedachten die weken op: valt hij dan samen met het resultaat? Zo toets je de vertraging die je verwacht.',
             'Schat de vertraging eerst uit het proces, niet uit de grafiek. Zoek je alleen in de grafiek, dan vind je altijd wel een verschuiving die past, ook door toeval. Zeg vooraf: ik verwacht drie weken, en toets dat.',
           ],
           why: [
@@ -460,7 +460,7 @@ export default {
             kind: 'faded',
             text: 'Je bent junior Lean-consultant bij een netbeheerder. Sinds twaalf weken volgen de ploegen het aandeel klussen met materiaal twee dagen voor de start klaar. Dat steeg van 60% naar 85%. De doorlooptijd van aansluitingen, gemiddeld tien weken, bleef gelijk. De teamleider wil het cijfer schrappen.',
             ask: 'Wat onderzoek je eerst, en wat adviseer je?',
-            reveal: 'Eerst de vertraging: een aansluiting duurt gemiddeld tien weken, dus twaalf weken is te kort om effect te zien. Dan een tweede oorzaak: wacht een aansluiting vooral op een vergunning of netcapaciteit, dan helpt materiaal weinig.\n\nAdvies: houd het cijfer, leg een toets vast na twintig weken, en zoek uit welke stap de doorlooptijd echt bepaalt. Schrappen kan daarna nog.',
+            reveal: 'Eerst de vertraging: een aansluiting duurt gemiddeld tien weken, dus na twaalf weken kunnen alleen de eerste weken van de verbetering al doorwerken. Dat is te kort voor een oordeel. Dan een tweede oorzaak: wacht een aansluiting vooral op een vergunning of netcapaciteit, dan helpt materiaal weinig.\n\nAdvies: houd het cijfer, leg een toets vast na twintig weken, en zoek uit welke stap de doorlooptijd echt bepaalt. Schrappen kan daarna nog.',
           },
           ask: ['r3', 'r4'],
         },
@@ -474,7 +474,7 @@ export default {
             'Het aantal gehouden overleggen, want de ploeg heeft het helemaal zelf in handen',
             'Beide in één samengesteld cijfer, zodat de ploeg geen invalshoek hoeft te missen',
             'Het aandeel orders met materiaal erbij, ook al sturen planner en inkoop het samen',
-            'Geen van beide, want voorlopende cijfers zijn te onzeker om een ploeg op te sturen',
+            'Geen van beide, want voorlopende cijfers zijn te onzeker om op te sturen',
           ],
           answer: 'Het aandeel orders met materiaal erbij, ook al sturen planner en inkoop het samen',
           close: 'Het aantal gehouden overleggen, want de ploeg heeft het helemaal zelf in handen',
@@ -488,28 +488,28 @@ export default {
         },
         {
           q: 'De doorlooptijd van een aansluiting is gemiddeld tien weken. Je volgt sinds zes weken een voorlopend cijfer dat verbetert, maar de doorlooptijd bleef gelijk. Wat concludeer je?',
-          options: ['Het cijfer voorspelt niet en kan van het bord, want het resultaat is niet veranderd', 'Het resultaat is verkeerd gemeten, want na zes weken moet er al iets te zien zijn', 'Het cijfer meet een input en geen activiteit, dus het kan niet voorspellen in een week', 'Het is te vroeg: de vertraging is langer dan de periode die je hebt gevolgd'],
-          answer: 'Het is te vroeg: de vertraging is langer dan de periode die je hebt gevolgd',
-          why: 'Bij een verwachte vertraging van tien weken kan zes weken niets laten zien. Schrappen op dit moment haalt een cijfer weg dat misschien werkt.',
+          options: ['Het cijfer voorspelt niet en kan van het bord, want het resultaat is niet veranderd', 'Het resultaat is verkeerd gemeten, want na zes weken moet er al iets te zien zijn', 'Het cijfer is te traag; kies er een dat in dezelfde week meebeweegt', 'Het is te vroeg: de vertraging is langer dan de zes weken die je hebt gevolgd'],
+          answer: 'Het is te vroeg: de vertraging is langer dan de zes weken die je hebt gevolgd',
+          why: 'Bij een verwachte vertraging van tien weken kan zes weken niets laten zien. Schrappen op dit moment haalt een cijfer weg dat misschien werkt. Een cijfer dat in dezelfde week meebeweegt, ligt meestal te dicht bij het resultaat om nog bij te sturen.',
         },
         {
           kind: 'best',
           q: 'Het voorlopende cijfer stijgt al twintig weken, de leverbetrouwbaarheid blijft op 95%, de doelwaarde. De directeur vraagt of het cijfer weg kan. Wat is het beste antwoord?',
           options: [
-            'Schrappen, want het voegt niets toe aan een resultaat dat al op doel zit en het kost aandacht',
-            'Eerst nagaan of een buffer zoals voorraad het resultaat groen houdt',
-            'Het doel verhogen, zodat het cijfer weer iets zegt over het werk van de ploeg',
-            'Het cijfer laten staan zonder iets uit te zoeken, want een groen cijfer hoeft niet bekeken',
+            'Schrappen, want het resultaat zit al op doel en het cijfer kost aandacht',
+            'Eerst nagaan of een buffer, zoals voorraad, het resultaat groen houdt',
+            'Het doel verhogen, zodat het cijfer weer iets zegt',
+            'Laten staan zonder uitzoeken, want een groen cijfer hoeft geen aandacht',
           ],
-          answer: 'Eerst nagaan of een buffer zoals voorraad het resultaat groen houdt',
-          close: 'Schrappen, want het voegt niets toe aan een resultaat dat al op doel zit en het kost aandacht',
+          answer: 'Eerst nagaan of een buffer, zoals voorraad, het resultaat groen houdt',
+          close: 'Schrappen, want het resultaat zit al op doel en het cijfer kost aandacht',
           why: 'Een buffer kan het resultaat verbergen tot de voorraad op is; dan waarschuwt het voorlopende cijfer. Schrappen kan wel als er geen buffer is en het cijfer nooit iets liet zien.',
         },
         {
           q: 'Je team verbetert het voorlopende cijfer, maar tegelijk verslechtert een leverancier. De resultaatlijn blijft vlak. Welke verklaring past het best?',
-          options: ['Twee oorzaken werken tegelijk en heffen elkaar op', 'Het cijfer werkt niet en is een bordcijfer dat weg moet', 'Het resultaat is een activiteit geworden en meet het werk niet meer', 'De vertraging is nul, dus het effect is al in dezelfde week verdwenen'],
+          options: ['Twee oorzaken werken tegelijk en heffen elkaar op', 'Het cijfer werkt niet en moet van het bord', 'Het team is het cijfer anders gaan tellen, zodat het beter lijkt', 'Het resultaat wordt te grof gemeten om iets te zien'],
           answer: 'Twee oorzaken werken tegelijk en heffen elkaar op',
-          why: 'Het team verbetert, de leverancier verslechtert en het netto effect is vlak. Het cijfer hoeft dus niet te falen; eerst de tweede oorzaak meenemen.',
+          why: 'Het team verbetert, de leverancier verslechtert en het netto effect is vlak. Het cijfer hoeft dus niet te falen. Neem eerst de tweede oorzaak mee, voordat je aan het cijfer of de meting twijfelt.',
         },
       ],
       practice: [
@@ -595,7 +595,7 @@ export default {
           title: 'Tellen wat er gedaan is',
           teach: [
             'Veel “voorlopende” cijfers zijn activiteitentellers: gehouden toolboxen, uitgevoerde audits, afgeronde trainingen. Ze zijn makkelijk te halen, dus mensen leren ze vullen. Het cijfer wordt groen terwijl het werk gelijk blijft. Een activiteit voorspelt pas als ze het gedrag of de situatie verandert.',
-            'Test het met de vraag: als dit cijfer op doel zit, wat is er dan anders in het werk? Kan niemand dat zeggen, dan is het een activiteitenteller. Het verschijnsel heet de wet van Goodhart: een maat die een doel wordt, is niet langer een goede maat. Daarop kom je bij gedrag terug.',
+            'Test het met de vraag: als dit cijfer op doel zit, wat is er dan anders in het werk? Kan niemand dat zeggen, dan is het een activiteitenteller. Dit staat bekend als de wet van Goodhart. De bekende zin “als een maat een doel wordt, is het geen goede maat meer” is van antropoloog Marilyn Strathern (1997). Econoom Charles Goodhart schreef in 1975 dat een statistisch verband instort zodra je erop gaat sturen. Bij gedrag kom je hierop terug.',
           ],
           why: [
             'Wat makkelijk te halen is, wordt gehaald. Zo meet het cijfer vooral de moeite om het te vullen en niet of het werk beter is.',
@@ -612,11 +612,11 @@ export default {
           title: 'Uitkomsten die te traag zijn',
           teach: [
             'Sommige uitkomsten komen te laat om mee te sturen. Veiligheid: een zwaar ongeval is zeldzaam en komt achteraf. Klantloyaliteit: die zie je pas jaren later. Een net dat over tien jaar nog houdt: daar kun je niet op wachten. Wachten op het resultaat is dan geen optie.',
-            'Gebruik dan twee soorten cijfers naast elkaar. De Britse veiligheidsdienst HSE adviseert in zijn gids voor procesveiligheid (HSG254, 2006) bij elk kritiek beheersysteem een voorlopend én een achterlopend cijfer: dubbele zekerheid. Het voorlopende cijfer controleert of de maatregel nog werkt, zoals inspecties die op tijd zijn gedaan.',
+            'Gebruik dan twee soorten cijfers naast elkaar. De Britse toezichthouder HSE adviseert in zijn gids voor procesveiligheid (HSG254, 2006) bij elk belangrijk risicobeheersingssysteem een voorlopend én een achterlopend cijfer: dubbele zekerheid. Het voorlopende cijfer laat zien of de maatregel wordt uitgevoerd zoals bedoeld, zoals inspecties op tijd. Het achterlopende telt waar de maatregel faalde, ook bij bijna-ongevallen. Je wacht dus niet op het zware ongeval.',
           ],
           why: [
             'Als het resultaat te traag komt, blijft er niets over om bij te sturen. Dan is een voorlopend cijfer het enige dat je op tijd kunt zien.',
-            'Eén cijfer kan misleiden. Twee cijfers die elkaar controleren geven meer zekerheid dan één, ook als geen van beide perfect is.',
+            'Het cijfer “inspecties op tijd” is zelf ook een telling van activiteit. Het achterlopende cijfer ernaast laat zien of die activiteit de fouten echt vangt; samen zeggen ze meer dan elk apart.',
           ],
           simpler: [
             'Denk aan het onderhoud van een auto. Je wacht niet tot de motor stukgaat, je controleert olie en banden op tijd. Dat is het voorlopende cijfer. De pech zelf is het achterlopende cijfer.',
@@ -628,8 +628,8 @@ export default {
           id: 'honest',
           title: 'Eerlijk over onzekerheid',
           teach: [
-            'Wees eerlijk over wat je niet weet. Zeg bij een voorlopend cijfer wat je weet, wat je vermoedt en wat je toetst. Bijvoorbeeld: “We weten dat materiaal op tijd en late leveringen samen bewegen. We vermoeden dat het een oorzaak is. We toetsen dat dit kwartaal.” Dat maakt je geloofwaardiger dan een zeker verhaal dat later niet klopt.',
-            'De methode 4DX (McChesney, Covey en Huling, 2012) vraagt hetzelfde van een lead measure: voorspellend en beïnvloedbaar. Zie het als advies uit de praktijk; bij het schrijven van deze les is geen onafhankelijke evaluatie van de methode gevonden.',
+            'Wees eerlijk over wat je niet weet. Zeg bij een voorlopend cijfer wat je weet, wat je vermoedt en wat je toetst. Bijvoorbeeld: “We weten dat materiaal op tijd en leveren op tijd samen bewegen. We vermoeden dat het een oorzaak is. We toetsen dat dit kwartaal.” Dat maakt je geloofwaardiger dan een zeker verhaal dat later niet klopt.',
+            'De methode 4DX (McChesney, Covey en Huling, 2012) vraagt hetzelfde van een lead measure: voorspellend en beïnvloedbaar. Zie het als advies uit de praktijk. De voorbeelden in het boek komen uit het eigen klantwerk van de schrijvers; bij het schrijven van deze les is geen onafhankelijke evaluatie gevonden.',
           ],
           why: [
             'Wie zeker doet en later ongelijk krijgt, verliest het vertrouwen van het team. Wie onzekerheid benoemt, kan blijven bijsturen.',
@@ -669,33 +669,33 @@ export default {
       recall: [
         {
           q: 'Een afdeling meldt dat ze al een jaar de geplande audits uitvoert, maar de fouten bij klanten dalen niet. Welke vraag stel je als eerste?',
-          options: ['Waarom doen jullie niet nog meer audits per maand, zodat het cijfer hoger wordt?', 'Wie heeft de audits het laatst uitgevoerd en hoe lang geleden was dat?', 'Kunnen de audits sneller worden afgerond, zodat er meer tijd overblijft?', 'Wat is er in het werk anders nu de audits worden uitgevoerd?'],
+          options: ['Waarom doen jullie niet nog meer audits per maand, zodat het cijfer hoger wordt?', 'Wie heeft de laatste audits gedaan, en wanneer?', 'Kunnen de audits sneller worden afgerond, zodat er meer tijd overblijft?', 'Wat is er in het werk anders nu de audits worden uitgevoerd?'],
           answer: 'Wat is er in het werk anders nu de audits worden uitgevoerd?',
           why: 'Zonder verandering in het werk telt het cijfer alleen de activiteit. Meer of snellere audits lost dat niet op.',
         },
         {
           q: 'Een directeur wil wachten met een beslissing over veiligheid tot er een zwaar ongeval is geweest om te zien of de maatregelen werken. Wat zeg je?',
-          options: ['Dat klopt: een ongeval laat als enige zien of een maatregel werkt', 'Een ongeval komt te zeldzaam en te laat; zet er een voorlopend cijfer naast', 'Gebruik een voorlopend cijfer, want uitkomsten zijn bij veiligheid niet te meten', 'Wacht tot er drie ongevallen zijn geweest voor een betrouwbaar beeld van de maatregel'],
+          options: ['Dat klopt: een ongeval laat als enige zien of een maatregel werkt', 'Een ongeval komt te zeldzaam en te laat; zet er een voorlopend cijfer naast', 'Kijk naar inspecties, want veiligheid zelf is niet te meten', 'Wacht op drie ongevallen, dan is het beeld betrouwbaar'],
           answer: 'Een ongeval komt te zeldzaam en te laat; zet er een voorlopend cijfer naast',
-          why: 'Dubbele zekerheid: een voorlopend cijfer, zoals inspecties die op tijd zijn gedaan, naast het ongeval. Wachten op het ongeval komt te laat, en alleen inspecties tellen controleert niet of ze iets doen.',
+          why: 'Dubbele zekerheid: een voorlopend cijfer, zoals inspecties op tijd, naast een achterlopend cijfer dat ook bijna-ongevallen telt. Wachten op ongevallen komt te laat, en alleen inspecties tellen controleert niet of ze iets doen.',
         },
         {
           q: 'De directeur wil weten of het voorlopende cijfer “aantal inspecties” het net over tien jaar goed houdt. Wat is het eerlijke antwoord?',
-          options: ['Dat weten we nog niet; we toetsen het verband met een achterlopend cijfer', 'Ja, want de inspecties worden al drie jaar gehaald en dat is een goed teken', 'Nee, want inspecties zijn een activiteit en een activiteit voorspelt niets over de toekomst', 'Dat is niet te zeggen, dus we meten niets en wachten tot er iets misgaat'],
+          options: ['Dat weten we nog niet; we toetsen het verband met een achterlopend cijfer', 'Ja, want de inspecties worden al drie jaar gehaald en dat is een goed teken', 'Nee, inspecties zijn een activiteit, en een activiteit voorspelt niets', 'Dat is pas te zeggen als er een kabel uitvalt; tot dan volgen we het aantal'],
           answer: 'Dat weten we nog niet; we toetsen het verband met een achterlopend cijfer',
-          why: 'Eerlijk zijn over wat je niet weet, met een plan om het te toetsen, is geloofwaardiger dan een zeker ja of nee. Niets meten haalt de toets weg.',
+          why: 'Eerlijk zijn over wat je niet weet, met een plan om het te toetsen, is geloofwaardiger dan een zeker ja of nee. Wachten op uitval haalt de toets weg, en een activiteit kan wel iets voorspellen als ze het werk verandert.',
         },
         {
           kind: 'best',
           q: 'Een manager wil het aantal toolboxbijeenkomsten verhogen als voorlopend cijfer voor veiligheid. Wat is de beste eerste reactie?',
           options: [
-            'Akkoord, want meer bijeenkomsten zorgen vanzelf voor veiliger gedrag in het team',
-            'Afwijzen, want een bijeenkomst is een activiteit en geen voorspeller van ongevallen',
+            'Akkoord, meer bijeenkomsten maken het team vanzelf veiliger',
+            'Afwijzen, want een bijeenkomst is een activiteit en geen voorspeller',
             'Vragen wat er in het werk anders is als het aantal op doel zit',
-            'Een hoger doel voor het aantal bijeenkomsten stellen, zodat het team meer motivatie heeft',
+            'Een hoger doel voor het aantal bijeenkomsten stellen, voor de motivatie',
           ],
           answer: 'Vragen wat er in het werk anders is als het aantal op doel zit',
-          close: 'Afwijzen, want een bijeenkomst is een activiteit en geen voorspeller van ongevallen',
+          close: 'Afwijzen, want een bijeenkomst is een activiteit en geen voorspeller',
           why: 'De vraag toetst het verband zonder het idee af te schieten. Afwijzen heeft gelijk dat het een activiteit is, maar sluit uit dat een bijeenkomst gedrag verandert; het zou winnen als dat is bewezen.',
         },
         {
@@ -726,8 +726,8 @@ export default {
         {
           q: 'Zet de stappen om een voorlopend cijfer voor een traag resultaat eerlijk te presenteren in de goede volgorde.',
           kind: 'order',
-          items: ['Zeggen wat je weet', 'Zeggen wat je vermoedt', 'Zeggen wat je toetst en wanneer', 'Een achterlopend cijfer ernaast zetten'],
-          why: 'Eerst het gezekerde, dan de aanname, dan het plan om het te toetsen en tot slot de controle ernaast.',
+          items: ['Zeggen wat je weet', 'Zeggen wat je vermoedt', 'Zeggen wat je toetst en wanneer', 'Na de toetsperiode vertellen wat je vond'],
+          why: 'Eerst wat zeker is, dan de aanname, dan het plan om het te toetsen en tot slot wat de toets liet zien.',
         },
         {
           q: 'Koppel elke vraag aan de zwakte die ze toetst.',
@@ -766,7 +766,7 @@ export default {
       sayIt: 'Leg een directeur in 60 seconden uit waarom een telling van uitgevoerde activiteiten nog geen voorlopend cijfer is, en welke vraag je daarbij stelt.',
       terms: [
         { term: 'Activiteitenteller', def: 'Een cijfer dat telt wat er gedaan is, zoals gehouden bijeenkomsten, zonder te laten zien dat het werk verandert.' },
-        { term: 'Dubbele zekerheid', def: 'Bij een kritiek beheersysteem een voorlopend en een achterlopend cijfer gebruiken die elkaar controleren.' },
+        { term: 'Dubbele zekerheid', def: 'Bij een belangrijk risicobeheersingssysteem een voorlopend en een achterlopend cijfer gebruiken die elkaar controleren (HSE, HSG254).' },
         { term: 'Lead measure', def: 'In de methode 4DX een cijfer dat voorspellend en beïnvloedbaar moet zijn; praktijkadvies zonder bekende onafhankelijke evaluatie.' },
       ],
     },
