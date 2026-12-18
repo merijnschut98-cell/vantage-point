@@ -1879,17 +1879,94 @@ export default {
           "why": "MES zit tussen de ERP-planning en de machines: het zet orders uit op lijnen en legt vast wat er echt gemaakt is."
         }
       ],
-      "teach": [
-        "Voordat je een rapport bouwt, moet je weten waar elk getal geboren wordt. Fabrieken beschrijven hun systemen in lagen, het ISA-95-model; IT/OT op de fabrieksvloer (eng.ot) behandelt de lagen en protocollen grondig. Voor datawerk tellen vijf systemen het meest.\n\nEen PLC (programmable logic controller), de industriële computer in de besturingskast, voert de machinelogica uit en telt cycli. SCADA (supervisory control and data acquisition) toont en bedient meerdere machines, verwerkt alarmen en voedt meestal een historian: een database met proceswaarden en tijdstempels.",
-        "MES (manufacturing execution system) regelt orders per lijn, materiaal, kwaliteitscontroles, stilstand en OEE: overall equipment effectiveness, beschikbaarheid × performance × kwaliteit. ERP (enterprise resource planning), zoals SAP, bepaalt wat er wanneer gemaakt wordt, en houdt voorraad, inkoop en kosten bij.\n\nHoe hoger, hoe langer de tijdschaal: milliseconden in de PLC, minuten tot diensten in MES, dagen tot weken in ERP. Een scherm dat dit uur moet tonen, kan niet uit een systeem komen dat dagelijks bijgewerkt wordt.",
-        "Dezelfde productie is vaak drie verschillende getallen. De PLC telt cycli, MES telt goede en foute stuks, ERP telt wat er geboekt is. Elk klopt voor zijn eigen doel.\n\nSpreek dus per KPI de bron van waarheid (source of truth) af: het ene systeem waarvan de waarde telt voor dat getal, en wie er eigenaar van is. Zonder die afspraak begint elk overleg met een discussie over wiens cijfer klopt.",
-        "De besturingslaag hoort bij OT, operational technology: de hardware en software die de processen van de fabriek aansturen. OT zet beschikbaarheid en veiligheid voorop en patcht (installeert beveiligingsupdates) zelden en pas na testen, want een herstart kan een lijn stilleggen. Kantoor-IT patcht vaak.\n\nVoor een dataproject betekent dat: voor data uit een PLC heb je eerst de besturingsengineer of machinebouwer (OEM, original equipment manufacturer) en OT-security nodig, want een onzorgvuldige koppeling kan de PLC belasten of een beveiligingsgat openen.",
-        "Waar experts over discussiëren: data lezen bij de PLC, of uit systemen die ze al verzamelen, zoals SCADA, de historian of MES. De PLC zit het dichtst bij de werkelijkheid; bestaande systemen zijn sneller en veiliger aan te tappen.\n\nTypische fout: een live dashboard op ERP-data die dagen later geboekt worden. De scherpe vraag: “Waar wordt dit getal geboren, hoe laat komt het bij ons aan, en wie is eigenaar van dat systeem?”"
+      "parts": [
+        {
+          "id": "five",
+          "title": "Vijf systemen",
+          "teach": [
+            "Voordat je een rapport bouwt, moet je weten waar elk getal geboren wordt. Fabrieken beschrijven hun systemen in lagen, het ISA-95-model; IT/OT op de fabrieksvloer (eng.ot) behandelt de lagen en protocollen grondig. Voor datawerk tellen vijf systemen het meest.\n\nEen PLC (programmable logic controller), de industriële computer in de besturingskast, voert de machinelogica uit en telt cycli. SCADA (supervisory control and data acquisition) toont en bedient meerdere machines, verwerkt alarmen en voedt meestal een historian: een database met proceswaarden en tijdstempels."
+          ],
+          "why": [
+            "Elk systeem zit het dichtst bij een ander deel van het werk, dus elk kan alleen weten wat daar gebeurt. De PLC ziet de machine cyclus voor cyclus, SCADA de lijn, het MES de orders en het ERP het bedrijf."
+          ],
+          "simpler": [
+            "Denk aan een voetbalclub. De speler op het veld voelt elke beweging, de trainer langs de lijn ziet het hele spel, de clubsecretaris houdt het wedstrijdschema bij, en de eigenaar kijkt naar de financiën. Elk ziet dezelfde club vanaf een andere plek. PLC, SCADA, MES en ERP zijn die vier gezichtspunten op de fabriek."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "scales",
+          "title": "Snelle en trage systemen",
+          "teach": [
+            "MES (manufacturing execution system) regelt orders per lijn, materiaal, kwaliteitscontroles, stilstand en OEE: overall equipment effectiveness, beschikbaarheid × performance × kwaliteit. ERP (enterprise resource planning), zoals SAP, bepaalt wat er wanneer gemaakt wordt, en houdt voorraad, inkoop en kosten bij.\n\nHoe hoger, hoe langer de tijdschaal: milliseconden in de PLC, minuten tot diensten in MES, dagen tot weken in ERP. Een scherm dat dit uur moet tonen, kan niet uit een systeem komen dat dagelijks bijgewerkt wordt."
+          ],
+          "why": [
+            "Hoe dichter een systeem bij de machine zit, hoe sneller het moet reageren en hoe vaker het bijwerkt. Planningssystemen werken met orders en weken, dus ze hebben geen reden een verse seconde-voor-seconde-registratie te bewaren."
+          ],
+          "simpler": [
+            "Denk aan een restaurant. De kok reageert in seconden als een pan aanbrandt, de hoofdkelner houdt de tafels bij tijdens de avond, en de eigenaar bekijkt maandag de weekopbrengst. Elk werkt in zijn eigen tempo. Een scherm dat dit uur moet tonen kan niet gevoed worden met het weekoverzicht van de eigenaar."
+          ],
+          "ask": [
+            "r4",
+            "c0",
+            "c1"
+          ]
+        },
+        {
+          "id": "truth",
+          "title": "Eén bron van waarheid",
+          "teach": [
+            "Dezelfde productie is vaak drie verschillende getallen. De PLC telt cycli, MES telt goede en foute stuks, ERP telt wat er geboekt is. Elk klopt voor zijn eigen doel.\n\nSpreek dus per KPI de bron van waarheid (source of truth) af: het ene systeem waarvan de waarde telt voor dat getal, en wie er eigenaar van is. Zonder die afspraak begint elk overleg met een discussie over wiens cijfer klopt."
+          ],
+          "why": [
+            "De drie systemen tellen verschillende dingen: cycli, goede stuks en geboekte aantallen. Alle drie zijn juist voor hun eigen doel, dus de discussie eindigt pas als iemand beslist welke telt voor welke KPI."
+          ],
+          "simpler": [
+            "Drie mensen tellen de auto’s op een parkeerterrein: een telt alles wat binnenreed, een telt de auto’s die bleven staan, een telt de betaalde kaartjes. De getallen verschillen en elk klopt voor wat het telt. Voor een rapport moet je afspreken welke telling ertoe doet."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "ot",
+          "title": "Waarom OT zelden patcht",
+          "teach": [
+            "De besturingslaag hoort bij OT, operational technology: de hardware en software die de processen van de fabriek aansturen. OT zet beschikbaarheid en veiligheid voorop en patcht (installeert beveiligingsupdates) zelden en pas na testen, want een herstart kan een lijn stilleggen. Kantoor-IT patcht vaak.\n\nVoor een dataproject betekent dat: voor data uit een PLC heb je eerst de besturingsengineer of machinebouwer (OEM, original equipment manufacturer) en OT-security nodig, want een onzorgvuldige koppeling kan de PLC belasten of een beveiligingsgat openen."
+          ],
+          "why": [
+            "In de fabriek kan een herstart een lijn stoppen of mensen in gevaar brengen, dus wijzigingen worden eerst gepland en getest. Kantoorcomputers kunnen herstarten zonder zulke gevolgen, dus IT patcht vaker."
+          ],
+          "simpler": [
+            "Denk aan de motor van een vliegtuig in de lucht en de laptop van een passagier. Je kunt de laptop herstarten als hij vastloopt. De motor kun je niet herstarten tijdens de vlucht. OT is de motor: je verandert hem voorzichtig, volgens schema, na testen."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "tap",
+          "title": "Waar je de data aftapt",
+          "teach": [
+            "Waar experts over discussiëren: data lezen bij de PLC, of uit systemen die ze al verzamelen, zoals SCADA, de historian of MES. De PLC zit het dichtst bij de werkelijkheid; bestaande systemen zijn sneller en veiliger aan te tappen.\n\nTypische fout: een live dashboard op ERP-data die dagen later geboekt worden. De scherpe vraag: “Waar wordt dit getal geboren, hoe laat komt het bij ons aan, en wie is eigenaar van dat systeem?”"
+          ],
+          "why": [
+            "Een directe verbinding met een PLC belast een machine die zijn eigen cyclus op tijd moet houden, en kan een ingang voor een aanvaller openen. Wie de machine en het netwerk kent, kan dat risico beoordelen."
+          ],
+          "simpler": [
+            "Denk aan iemand die de buschauffeur vragen stelt terwijl hij rijdt. Dat kan hem van de weg afleiden. Veiliger is het de meldkamer te vragen, die zijn meldingen al ontvangt. Lezen uit systemen die de data al verzamelen is als de meldkamer vragen."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Een klant in metaalproducten wil een live OEE-dashboard voor zijn zes perslijnen. IT stelt voor om elke nacht de productieaantallen uit SAP te halen, want “SAP is onze single source of truth”.\n\nStap 1, waar wordt het getal geboren? Slagtellingen en machinestatussen zitten in de PLC’s; SAP krijgt een aantal als een order sluit, vaak twee of drie dagen later, en helemaal geen stops. Stap 2: SAP kan dus geen beschikbaarheid binnen een dienst laten zien. Stap 3: lees statussen en tellingen uit de PLC’s via SCADA of de historian als die er is, of via een edge gateway. Stap 4: voeg order en product uit MES of ERP toe als context. Stap 5: betrek de besturingsengineer en OT-security voordat er iets wordt aangesloten."
+          },
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Een klant in metaalproducten wil een live OEE-dashboard voor zijn zes perslijnen. IT stelt voor om elke nacht de productieaantallen uit SAP te halen, want “SAP is onze single source of truth”.\n\nStap 1, waar wordt het getal geboren? Slagtellingen en machinestatussen zitten in de PLC’s; SAP krijgt een aantal als een order sluit, vaak twee of drie dagen later, en helemaal geen stops. Stap 2: SAP kan dus geen beschikbaarheid binnen een dienst laten zien. Stap 3: lees statussen en tellingen uit de PLC’s via SCADA of de historian als die er is, of via een edge gateway. Stap 4: voeg order en product uit MES of ERP toe als context. Stap 5: betrek de besturingsengineer en OT-security voordat er iets wordt aangesloten."
-      },
       "said": "Wat engineers zeggen: “De PLC weet de telling. SAP weet wat we geboekt hebben. Dat is niet hetzelfde getal.”",
       "recall": [
         {
@@ -1932,6 +2009,52 @@ export default {
           ],
           "answer": "De besturingsengineer of OEM, en OT-security",
           "why": "Zij zijn eigenaar van de PLC en het netwerk; een onzorgvuldige koppeling kan de PLC belasten of een beveiligingsgat openen."
+        },
+        {
+          "q": "Een manager wil een scherm dat de output van lijn 2 van dit uur toont. Welke bron kan dat op tijd leveren?",
+          "options": [
+            "Het ERP, want dat bevat de officiële productiecijfers",
+            "Het MES of de PLC, die tijdens de dienst bijwerken",
+            "Het ERP, dat de aantallen boekt als de order sluit",
+            "Het maandrapport, want controlling heeft het nagekeken"
+          ],
+          "answer": "Het MES of de PLC, die tijdens de dienst bijwerken",
+          "why": "Tijdschalen groeien naar boven: de PLC en het MES werken in seconden tot diensten, het ERP in dagen. Een live scherm kan niet uit een systeem komen dat achteraf bijwerkt."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elk systeem aan zijn hoofdtaak.",
+          "kind": "match",
+          "pairs": [
+            [
+              "PLC",
+              "Draait de machinelogica en telt cycli"
+            ],
+            [
+              "SCADA",
+              "Toont en bedient meerdere machines en handelt alarmen af"
+            ],
+            [
+              "MES",
+              "Regelt orders per lijn, kwaliteit, stilstand en OEE"
+            ],
+            [
+              "ERP",
+              "Bepaalt wat en wanneer er gemaakt wordt, en houdt voorraad en kosten bij"
+            ]
+          ],
+          "why": "De PLC zit bij de machine, SCADA overziet meerdere machines, het MES draait de orders op de vloer, en het ERP plant het bedrijf."
+        },
+        {
+          "q": "Zet deze getallen op volgorde, van het getal dat het eerst beschikbaar is tot dat het laatst komt.",
+          "kind": "order",
+          "items": [
+            "De PLC telt een cyclus",
+            "Het MES toont de output van de dienst",
+            "Het ERP toont het aantal dat op de gesloten order is geboekt"
+          ],
+          "why": "Tijdschalen groeien naar boven: milliseconden in de PLC, minuten tot diensten in het MES, dagen tot weken in het ERP."
         }
       ],
       "situation": {
@@ -1989,26 +2112,105 @@ export default {
           "why": "Data zijn maar zo vers als de export aan het begin van de keten: een nachtelijke export betekent de stand van vannacht, hoe laat het rapport ook vernieuwt."
         }
       ],
-      "teach": [
-        "Een dataplatform is het geheel van tools dat data uit veel bronnen samenbrengt voor analyse: opslag, laadprocessen en de modellen die rapporten lezen. Typische lagen: bronnen (PLC, historian, MES, ERP); inname (ingestion), die de data binnenhaalt; opslag; transformatie, die opschoont en combineert; en een semantisch model dat Power BI leest.\n\nVoor de bouwstenen, zoals databases, SQL en API’s, zie IT-fundamenten (eng.itbasics).",
-        "ETL, extract, transform, load, schoont de data op voordat ze opgeslagen worden. ELT, extract, load, transform, laadt eerst de ruwe data en transformeert ze binnen het platform. Goedkope cloudopslag maakte ELT gangbaar: de ruwe kopie blijft, dus je kunt een transformatie overdoen als een definitie verandert.\n\nIncrementeel laden (incremental load) haalt alleen op wat nieuw of gewijzigd is sinds de vorige run; dat is sneller, maar mist correcties op oude records als het daar niet voor ontworpen is.",
-        "Waar sla je het op? Een datawarehouse bevat gestructureerde, opgeschoonde tabellen met een vast ontwerp, gebouwd voor rapportage. Een data lake bewaart ruwe bestanden van elke soort, zoals exports, sensordata en beelden, goedkoop, en geeft ze pas structuur bij het lezen. Een lakehouse combineert beide: lake-opslag met tabelformaten, zoals Delta Lake of Apache Iceberg, die warehousefuncties toevoegen.\n\nMicrosoft Fabric en Databricks zijn voorbeelden van zulke platforms; namen zijn voorbeelden, geen advies.",
-        "Latentie (latency) is de vertraging tussen een gebeurtenis op de vloer en het moment dat die in een rapport staat. Die stapelt zich op langs de keten: export, laden, transformeren, vernieuwen. Nachtelijke batches geven een rapport dat altijd een halve dag oud is: prima voor een weekreview, nutteloos binnen een dienst.\n\nVeel platforms noemen hun lagen brons (ruw), zilver (opgeschoond) en goud (klaar voor rapporten), de zogeheten medallion-architectuur; de namen verschillen.",
-        "Waar experts over discussiëren: één platform voor alle data, of secondedata in de historian laten en alleen aggregaten kopiëren, zoals minuten per machinestatus per uur. Elke seconde van elke tag kopiëren is duur en wordt zelden gebruikt.\n\nTypische fout: niemand kan een getal terugvolgen dat raar lijkt. Data lineage, de vastlegging van waar elk getal vandaan komt en wat ermee gedaan is, is de oplossing. De scherpe vraag: “Kun je me het pad van dit getal laten zien, van de machine tot het scherm?”"
+      "parts": [
+        {
+          "id": "layers",
+          "title": "De lagen van een platform",
+          "teach": [
+            "Een dataplatform is het geheel van tools dat data uit veel bronnen samenbrengt voor analyse: opslag, laadprocessen en de modellen die rapporten lezen. Typische lagen: bronnen (PLC, historian, MES, ERP); inname (ingestion), die de data binnenhaalt; opslag; transformatie, die opschoont en combineert; en een semantisch model dat Power BI leest.\n\nVoor de bouwstenen, zoals databases, SQL en API’s, zie IT-fundamenten (eng.itbasics)."
+          ],
+          "why": [
+            "Data kunnen niet rechtstreeks van een machine naar een grafiek. Elke stap doet één taak, zoals kopiëren, opschonen of combineren, dus een probleem is te vinden in de stap waar het begon."
+          ],
+          "simpler": [
+            "Denk aan de watervoorziening. Water komt uit een bron, wordt ingepompt, opgeslagen in een toren, gezuiverd en stroomt dan uit de kraan. Smaakt het water raar, dan controleer je stap voor stap waar het misging. Een dataplatform is een leiding met dezelfde stappen voor data."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "elt",
+          "title": "ETL, ELT en increments",
+          "teach": [
+            "ETL, extract, transform, load, schoont de data op voordat ze opgeslagen worden. ELT, extract, load, transform, laadt eerst de ruwe data en transformeert ze binnen het platform. Goedkope cloudopslag maakte ELT gangbaar: de ruwe kopie blijft, dus je kunt een transformatie overdoen als een definitie verandert.\n\nIncrementeel laden (incremental load) haalt alleen op wat nieuw of gewijzigd is sinds de vorige run; dat is sneller, maar mist correcties op oude records als het daar niet voor ontworpen is."
+          ],
+          "why": [
+            "Opslag werd goedkoop genoeg om de ruwe kopie te bewaren, dus een veranderde definitie kun je op de hele historie toepassen. Alleen laden wat veranderde bespaart tijd, maar mist latere correcties op oude records."
+          ],
+          "simpler": [
+            "Denk aan een fotograaf. Ze bewaart de ruwe fotobestanden en bewerkt kopieën. Verandert haar smaak, dan kan ze opnieuw bewerken vanuit de originelen. Het origineel bewerken en weggooien maakt dat onmogelijk. ELT bewaart de ruwe bestanden; ETL bewerkt voor het bewaren."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "store",
+          "title": "Warehouse, lake, lakehouse",
+          "teach": [
+            "Waar sla je het op? Een datawarehouse bevat gestructureerde, opgeschoonde tabellen met een vast ontwerp, gebouwd voor rapportage. Een data lake bewaart ruwe bestanden van elke soort, zoals exports, sensordata en beelden, goedkoop, en geeft ze pas structuur bij het lezen. Een lakehouse combineert beide: lake-opslag met tabelformaten, zoals Delta Lake of Apache Iceberg, die warehousefuncties toevoegen.\n\nMicrosoft Fabric en Databricks zijn voorbeelden van zulke platforms; namen zijn voorbeelden, geen advies."
+          ],
+          "why": [
+            "Een warehouse heeft een vast ontwerp, dus query’s zijn snel en voorspelbaar. Een lake neemt alles aan zonder ontwerp, dus het is goedkoop en flexibel maar vraagt structuur bij het lezen. Een lakehouse voegt warehouse-orde toe aan lake-opslag."
+          ],
+          "simpler": [
+            "Een bibliotheek heeft boeken in een vaste volgorde op planken, dus je vindt elk boek snel: dat is het warehouse. Een opslagruimte met dozen van allerlei soort is goedkoop en flexibel maar traag te doorzoeken: de lake. Een lakehouse is de opslagruimte met een catalogus erbij."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "latency",
+          "title": "Vertraging tikt aan",
+          "teach": [
+            "Latentie (latency) is de vertraging tussen een gebeurtenis op de vloer en het moment dat die in een rapport staat. Die stapelt zich op langs de keten: export, laden, transformeren, vernieuwen. Nachtelijke batches geven een rapport dat altijd een halve dag oud is: prima voor een weekreview, nutteloos binnen een dienst.\n\nVeel platforms noemen hun lagen brons (ruw), zilver (opgeschoond) en goud (klaar voor rapporten), de zogeheten medallion-architectuur; de namen verschillen."
+          ],
+          "why": [
+            "Elke stap wacht op de vorige en start op zijn eigen tijd. Hun vertragingen tellen op, en de nieuwste data in een rapport kunnen niet verser zijn dan de laatste export in de keten."
+          ],
+          "simpler": [
+            "Denk aan een brief die van hand tot hand gaat, waarbij elke persoon alleen op een vast tijdstip van de dag loopt. Hoe snel de laatste ook loopt, het nieuws in de brief is zo oud als de eerste overdracht. Een rapport is de laatste brief van zo’n estafette."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "Een plantmanager klaagt dat het afkeurrapport “altijd achterloopt”. Je volgt de keten.\n\nStap 1: het MES exporteert de afkeur om 01:00. Stap 2: het platform laadt die om 02:30 en transformeert om 04:00. Stap 3: Power BI vernieuwt om 07:00. Stap 4: in het overleg van 08:30 zijn de nieuwste afkeurdata van 01:00, dus 7,5 uur oud, en de afkeur van de nachtdienst na 01:00 ontbreekt. Stap 5: bepaal wat het overleg nodig heeft. Is dat de hele nachtdienst, verplaats dan de export naar net na het einde van de dienst om 06:00 en koppel de volgende stappen eraan, zodat het rapport om 07:30 klaar staat."
+          },
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "lineage",
+          "title": "Een getal herleiden",
+          "teach": [
+            "Waar experts over discussiëren: één platform voor alle data, of secondedata in de historian laten en alleen aggregaten kopiëren, zoals minuten per machinestatus per uur. Elke seconde van elke tag kopiëren is duur en wordt zelden gebruikt.\n\nTypische fout: niemand kan een getal terugvolgen dat raar lijkt. Data lineage, de vastlegging van waar elk getal vandaan komt en wat ermee gedaan is, is de oplossing. De scherpe vraag: “Kun je me het pad van dit getal laten zien, van de machine tot het scherm?”"
+          ],
+          "why": [
+            "Een getal doorloopt veel stappen, en elke stap kan het veranderen. Zonder vastlegging van die stappen is de foute stap vinden gokken; met vastlegging volg je het pad terug."
+          ],
+          "simpler": [
+            "Denk aan een pakket met een trackingnummer. Je ziet elke stop die het maakte en waar het werd opgehouden of beschadigd. Data lineage is de tracking voor een getal: je volgt het pad van machine naar scherm en ziet waar het veranderde."
+          ],
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "Een plantmanager klaagt dat het afkeurrapport “altijd achterloopt”. Je volgt de keten.\n\nStap 1: het MES exporteert de afkeur om 01:00. Stap 2: het platform laadt die om 02:30 en transformeert om 04:00. Stap 3: Power BI vernieuwt om 07:00. Stap 4: in het overleg van 08:30 zijn de nieuwste afkeurdata van 01:00, dus 7,5 uur oud, en de afkeur van de nachtdienst na 01:00 ontbreekt. Stap 5: bepaal wat het overleg nodig heeft. Is dat de hele nachtdienst, verplaats dan de export naar net na het einde van de dienst om 06:00 en koppel de volgende stappen eraan, zodat het rapport om 07:30 klaar staat."
-      },
       "said": "Wat de data-engineer zegt: “Eerst ruw, dan transformeren. Verandert de definitie van afkeur, dan bouw ik de historie opnieuw op uit de ruwe laag.”",
       "recall": [
         {
-          "q": "Het MES exporteert om 23:00, het platform laadt om 01:00 en Power BI vernieuwt om 05:00. Hoeveel uur oud zijn de nieuwste data in het rapport bij een overleg om 10:00?",
-          "number": 11,
-          "tolerance": 0.1,
-          "unit": "uur",
-          "hint": "De data zijn zo vers als de export; tel vanaf de export tot het overleg.",
-          "why": "De data houden op bij de export van 23:00: van 23:00 tot 10:00 is 11 uur. Latere stappen voegen vertraging toe, geen nieuwere data."
+          "q": "Het MES exporteert om 23:00, het platform laadt om 01:00 en Power BI vernieuwt om 05:00. Welke bewering over het rapport klopt tijdens een overleg om 10:00?",
+          "why": "De data stoppen bij de export. Latere stappen kopiëren en vernieuwen ze maar voegen geen nieuwere data toe, dus het rapport is zo oud als de export van 23:00.",
+          "options": [
+            "De nieuwste data komen van de vernieuwing van 05:00, 5 uur oud",
+            "De nieuwste data komen van de export van 23:00, 11 uur oud",
+            "De nieuwste data komen van de lading van 01:00, 9 uur oud",
+            "De data zijn live, want de vernieuwing liep vanochtend"
+          ],
+          "answer": "De nieuwste data komen van de export van 23:00, 11 uur oud"
         },
         {
           "q": "Wat is het grootste voordeel van ELT boven ETL?",
@@ -2042,6 +2244,39 @@ export default {
           ],
           "answer": "Waar een getal vandaan komt en wat ermee gedaan is",
           "why": "Lineage volgt een getal van bron tot scherm, zodat je vindt waar het misging."
+        },
+        {
+          "q": "Zet de lagen van een dataplatform op volgorde waarin de data erdoorheen gaan.",
+          "kind": "order",
+          "items": [
+            "Bronnen zoals de PLC, historian, MES en ERP",
+            "Ingestie die de data binnenkopieert",
+            "Opslag",
+            "Transformatie die opschoont en combineert",
+            "Het semantische model dat Power BI leest"
+          ],
+          "why": "Data beginnen bij de bronnen, worden binnengekopieerd, opgeslagen, opgeschoond en gecombineerd, en pas dan gelezen door het semantische model dat het rapport voedt."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke opslag aan wat erin zit.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Datawarehouse",
+              "Gestructureerde, opgeschoonde tabellen voor rapportage"
+            ],
+            [
+              "Data lake",
+              "Ruwe bestanden van allerlei soort, goedkoop bewaard"
+            ],
+            [
+              "Lakehouse",
+              "Lake-opslag met tabelformaten die warehouse-functies toevoegen"
+            ]
+          ],
+          "why": "Een warehouse bevat gestructureerde tabellen, een lake ruwe bestanden, en een lakehouse combineert beide met tabelformaten zoals Delta Lake of Apache Iceberg."
         }
       ],
       "situation": {
@@ -2099,28 +2334,108 @@ export default {
           "why": "Zonder eigenaar en afgesproken regels voor wijzigingen kan elke update de rapporten die ervan afhangen ongemerkt breken."
         }
       ],
-      "teach": [
-        "Data-eigenaarschap beantwoordt: wie beslist wat een gegeven betekent, en wie zorgt dat het klopt? Drie rollen zijn gangbaar. De data-eigenaar (data owner), meestal een manager in de business, is verantwoordelijk voor een datadomein, zoals productie voor stopredenen. Een data steward doet het dagelijkse werk: definities, regels, fouten herstellen. Een technisch databeheerder (data custodian), vaak IT, draait de systemen die de data opslaan en verplaatsen.\n\nIT houdt de database draaiend; het kan niet bepalen wat “geplande tijd” betekent.",
-        "Een datacontract is een afspraak tussen het team dat data maakt en de teams die ze gebruiken: welke velden, hun betekenis en eenheden, hoe vers, hoe volledig, en wat er gebeurt voordat er iets verandert. Zie het als de opgeschreven specificatie van een koppeling, met een eigenaar.\n\nZonder zo’n afspraak kan elke MES-update, hernoemde tag of nieuwe redencode de rapporten verderop ongemerkt breken.",
-        "Data mesh, een idee van Zhamak Dehghani (2019), trekt het eigenaarschap verder door: elk domein, zoals productie, onderhoud of kwaliteit, publiceert zijn data als product, met een eigenaar, documentatie en kwaliteitsbeloften, op een gedeeld platform.\n\nVoor één fabriek kan dat te zwaar zijn. Het bruikbare deel is het principe dat wie data maakt, ook eigenaar is van de kwaliteit voor anderen.",
-        "Toegang hoort bij eigenaarschap. Rolgebaseerde toegang (role-based access) geeft rechten per rol, niet per persoon: teamleiders zien hun lijn, controllers de kosten. Persoonsgegevens, zoals welke operator welke stop registreerde, vallen onder de AVG (GDPR); in Nederland heeft de ondernemingsraad instemmingsrecht als data gebruikt kunnen worden om personeel te volgen (WOR, artikel 27 lid 1 sub l).\n\nSpreek vooraf af waar de data wel en niet voor gebruikt worden.",
-        "Waar experts over discussiëren: hoort eigenaarschap bij IT, dat de systemen kent, of bij de business, die de betekenis kent? De meeste kaders, waaronder dat van DAMA, leggen de verantwoordelijkheid bij de business en de technische zorg bij IT.\n\nTypische fout: een data-eigenaar die op papier staat maar nooit iets beslist. De scherpe vraag: “Als deze definitie moet veranderen, wie beslist dat, en wie hoort het voordat het live gaat?”"
+      "parts": [
+        {
+          "id": "roles",
+          "title": "Eigenaar, steward, beheerder",
+          "teach": [
+            "Data-eigenaarschap beantwoordt: wie beslist wat een gegeven betekent, en wie zorgt dat het klopt? Drie rollen zijn gangbaar. De data-eigenaar (data owner), meestal een manager in de business, is verantwoordelijk voor een datadomein, zoals productie voor stopredenen. Een data steward doet het dagelijkse werk: definities, regels, fouten herstellen. Een technisch databeheerder (data custodian), vaak IT, draait de systemen die de data opslaan en verplaatsen.\n\nIT houdt de database draaiend; het kan niet bepalen wat “geplande tijd” betekent."
+          ],
+          "why": [
+            "Betekenis en machinerie zijn verschillende taken. Alleen het bedrijf weet wat een stopreden moet betekenen, en alleen IT weet hoe de database blijft draaien, dus elke rol gaat naar wie het weet."
+          ],
+          "simpler": [
+            "Denk aan een bibliotheek. De hoofdbibliothecaris bepaalt welke boeken erbij horen en hoe ze gesorteerd zijn, een assistent zet ze elke dag terug op de juiste plank, en de gebouwbeheerder houdt verwarming en licht aan de praat. Eigenaar, steward en beheerder zijn die drie taken voor data."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "contract",
+          "title": "Het datacontract",
+          "teach": [
+            "Een datacontract is een afspraak tussen het team dat data maakt en de teams die ze gebruiken: welke velden, hun betekenis en eenheden, hoe vers, hoe volledig, en wat er gebeurt voordat er iets verandert. Zie het als de opgeschreven specificatie van een koppeling, met een eigenaar.\n\nZonder zo’n afspraak kan elke MES-update, hernoemde tag of nieuwe redencode de rapporten verderop ongemerkt breken."
+          ],
+          "why": [
+            "Een team dat data produceert ziet niet wie ze verderop gebruikt, dus een wijziging die voor hem onschuldig lijkt kan elders een rapport breken. Een schriftelijke afspraak maakt wijzigingen vooraf zichtbaar."
+          ],
+          "simpler": [
+            "Denk aan het menu van een restaurant dat een bezorgapp gebruikt. Hernoemt het restaurant een gerecht zonder het de app te vertellen, dan mislukken bestellingen. Een datacontract is de afspraak die zegt wat er op het menu staat en dat wijzigingen vooraf worden aangekondigd."
+          ],
+          "ask": [
+            "r0",
+            "r2"
+          ]
+        },
+        {
+          "id": "mesh",
+          "title": "Data mesh",
+          "teach": [
+            "Data mesh, een idee van Zhamak Dehghani (2019), trekt het eigenaarschap verder door: elk domein, zoals productie, onderhoud of kwaliteit, publiceert zijn data als product, met een eigenaar, documentatie en kwaliteitsbeloften, op een gedeeld platform.\n\nVoor één fabriek kan dat te zwaar zijn. Het bruikbare deel is het principe dat wie data maakt, ook eigenaar is van de kwaliteit voor anderen."
+          ],
+          "why": [
+            "De mensen die het dichtst bij een proces staan begrijpen de data het best, maar een centraal team heeft nooit tijd elk domein te leren. Elk domein verantwoordelijk maken legt het werk waar de kennis zit."
+          ],
+          "simpler": [
+            "Denk aan een markt met aparte kramen. Elke kraameigenaar kent de waar en houdt hem vers, in plaats van één centrale magazijnmanager die voor iedereen gist. Data mesh geeft elk deel van de fabriek zijn eigen kraam: zijn eigen data, met een eigenaar."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "access",
+          "title": "Toegang en persoonsgegevens",
+          "teach": [
+            "Toegang hoort bij eigenaarschap. Rolgebaseerde toegang (role-based access) geeft rechten per rol, niet per persoon: teamleiders zien hun lijn, controllers de kosten. Persoonsgegevens, zoals welke operator welke stop registreerde, vallen onder de AVG (GDPR); in Nederland heeft de ondernemingsraad instemmingsrecht als data gebruikt kunnen worden om personeel te volgen (WOR, artikel 27 lid 1 sub l).\n\nSpreek vooraf af waar de data wel en niet voor gebruikt worden."
+          ],
+          "why": [
+            "Rechten aan een persoon moet je bijwerken als hij van baan wisselt; rechten aan een rol volgen de baan vanzelf. Persoonsgegevens brengen wettelijke plichten mee, omdat ze kunnen worden gebruikt om mensen te beoordelen."
+          ],
+          "simpler": [
+            "Denk aan sleutels op kantoor. Je kunt elke persoon een sleutel geven en hem innemen als hij weggaat, of je geeft een sleutel aan de functie van receptionist en geeft hem door. Rolgebaseerde toegang is de tweede manier, dus niemand houdt een sleutel die hij niet meer nodig heeft."
+          ],
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "decide",
+          "title": "Wie beslist een definitie",
+          "teach": [
+            "Waar experts over discussiëren: hoort eigenaarschap bij IT, dat de systemen kent, of bij de business, die de betekenis kent? De meeste kaders, waaronder dat van DAMA, leggen de verantwoordelijkheid bij de business en de technische zorg bij IT.\n\nTypische fout: een data-eigenaar die op papier staat maar nooit iets beslist. De scherpe vraag: “Als deze definitie moet veranderen, wie beslist dat, en wie hoort het voordat het live gaat?”"
+          ],
+          "why": [
+            "Een definitie die één partij wijzigt breekt het rapport van een ander, tenzij één persoon beslist en iedereen die geraakt wordt vooraf het hoort. Zonder dat geven ze elkaar de schuld."
+          ],
+          "simpler": [
+            "Delen twee buren een hek, dan moet iemand beslissen wie het verft en de ander dat eerst vertellen. Anders verft de een het groen en is de ander verrast. Een genoemde eigenaar voor elke datadefinitie voorkomt zulke verrassingen."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Bij een verpakkingsfabriek tonen drie rapporten stilstand: één van onderhoud, één van productie, één van financiën. Vorige maand voegde de MES-leverancier in een update een stopcategorie toe; het financiële rapport boekt die stops nu als geplande tijd. Productie en financiën wijzen naar elkaar, en IT zegt dat het alleen “de servers draait”.\n\nDe plantmanager vraagt je het voorgoed op te lossen.",
+            "ask": "Wat zou jij nu doen?",
+            "reveal": "Wijs een data-eigenaar aan voor stilstanddata, waarschijnlijk de productiemanager, en een steward die de redenlijst en de definities bijhoudt. IT blijft technisch databeheerder.\n\nSchrijf een kort datacontract voor de stilstandfeed uit het MES: de velden, de betekenis van elke categorie, versheid en volledigheid, en de regel dat wijzigingen twee weken vooraf aan elke rapporteigenaar gemeld worden. Koppel daarna de nieuwe categorie één keer, in een gedeeld model, zodat alle drie de rapporten hem gebruiken. Controleer het contract na elke MES-update."
+          },
+          "ask": [
+            "r5"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Bij een verpakkingsfabriek tonen drie rapporten stilstand: één van onderhoud, één van productie, één van financiën. Vorige maand voegde de MES-leverancier in een update een stopcategorie toe; het financiële rapport boekt die stops nu als geplande tijd. Productie en financiën wijzen naar elkaar, en IT zegt dat het alleen “de servers draait”.\n\nDe plantmanager vraagt je het voorgoed op te lossen.",
-        "ask": "Wat zou jij nu doen?",
-        "reveal": "Wijs een data-eigenaar aan voor stilstanddata, waarschijnlijk de productiemanager, en een steward die de redenlijst en de definities bijhoudt. IT blijft technisch databeheerder.\n\nSchrijf een kort datacontract voor de stilstandfeed uit het MES: de velden, de betekenis van elke categorie, versheid en volledigheid, en de regel dat wijzigingen twee weken vooraf aan elke rapporteigenaar gemeld worden. Koppel daarna de nieuwe categorie één keer, in een gedeeld model, zodat alle drie de rapporten hem gebruiken. Controleer het contract na elke MES-update."
-      },
       "said": "Wat de IT-manager zegt: “Wij draaien de database. Wat een stopreden betekent, beslist productie.”",
       "recall": [
         {
-          "q": "Een datacontract belooft dat de nachtelijke MES-feed op minstens 98% van de nachten om 05:00 binnen is. In de laatste 90 nachten was hij 4 keer te laat. Op welk aandeel van de nachten was hij op tijd, in %?",
-          "number": 95.6,
-          "tolerance": 0.2,
-          "unit": "%",
-          "hint": "Haal de te late nachten van het totaal af en deel door alle nachten.",
-          "why": "(90 − 4) ÷ 90 = 86 ÷ 90 ≈ 95,6%, onder de 98% die het contract belooft."
+          "q": "Een datacontract belooft dat de nachtelijke MES-feed op minstens 98% van de nachten om 05:00 binnen is. In 90 nachten was hij 4 keer te laat. Wat zegt dat de rapporteigenaren?",
+          "why": "86 van de 90 nachten op tijd is zo’n 95,6%, onder de beloofde 98%. Het contract bestaat zodat een misser als deze tot actie leidt en zichtbaar is voor de gebruikers.",
+          "options": [
+            "De belofte houdt, want de meeste nachten waren op tijd",
+            "De belofte is gemist, dus de producent moet handelen en de gebruikers informeren",
+            "De gebruikers moeten hun verwachting verlagen naar het gemiddelde",
+            "Het contract is pas gebroken als een maand achter elkaar te laat is"
+          ],
+          "answer": "De belofte is gemist, dus de producent moet handelen en de gebruikers informeren"
         },
         {
           "q": "Welke rol doet het dagelijkse werk aan definities, regels en het herstellen van fouten?",
@@ -2154,6 +2469,59 @@ export default {
           ],
           "answer": "De AVG checken en de OR erbij halen",
           "why": "Personeel volgen met persoonsgegevens vraagt een rechtsgrond, en in Nederland de instemming van de ondernemingsraad."
+        },
+        {
+          "q": "Een adviseur wil data mesh in de fabriek invoeren. Welke beweringen over data mesh kloppen? Kies alle juiste.",
+          "kind": "all",
+          "options": [
+            "Domeinen publiceren hun data als product met een eigenaar",
+            "Het brengt de data van de fabriek onder één centraal team",
+            "Het nuttige principe is dat wie data maakt ook de kwaliteit voor anderen bezit",
+            "Het past zonder aanpassing bij een fabriek met één vestiging",
+            "Het kan te zwaar zijn voor één fabriek"
+          ],
+          "answers": [
+            "Domeinen publiceren hun data als product met een eigenaar",
+            "Het nuttige principe is dat wie data maakt ook de kwaliteit voor anderen bezit",
+            "Het kan te zwaar zijn voor één fabriek"
+          ],
+          "why": "Data mesh spreidt eigenaarschap over de domeinen die de data maken. Het is het tegenovergestelde van één centraal team, en het volledige idee kan te zwaar zijn voor één fabriek; het principe is wat meeneemt."
+        },
+        {
+          "q": "Na een MES-update is er een stopcategorie bijgekomen, en het financiële rapport boekt die stops nu als geplande tijd. Productie en financiën wijzen naar elkaar. Wie beslist wat de categorie betekent?",
+          "options": [
+            "IT, want die draait de servers",
+            "De MES-leverancier, die de categorie toevoegde",
+            "De data-eigenaar voor stilstand, in productie, met de steward",
+            "De afdeling financiën, want die ziet het geld"
+          ],
+          "answer": "De data-eigenaar voor stilstand, in productie, met de steward",
+          "why": "Het bedrijf beslist wat een data-item betekent en IT draait de systemen. Een genoemde eigenaar, met wijzigingen vooraf aangekondigd, houdt de twee rapporten bij elkaar."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke rol of term aan wat hij doet.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Data-eigenaar",
+              "Verantwoordelijk voor een datadomein, meestal een bedrijfsmanager"
+            ],
+            [
+              "Data steward",
+              "Doet het dagelijkse werk aan definities, regels en fouten"
+            ],
+            [
+              "Technisch databeheerder",
+              "Draait de systemen die de data opslaan en verplaatsen"
+            ],
+            [
+              "Rolgebaseerde toegang",
+              "Geeft rechten per rol, niet per persoon"
+            ]
+          ],
+          "why": "De eigenaar is verantwoordelijk, de steward doet de dagelijkse zorg, de beheerder draait de systemen, en rolgebaseerde toegang koppelt rechten aan de functie."
         }
       ],
       "situation": {
@@ -2211,28 +2579,107 @@ export default {
           "why": "Hardware is zichtbaar en goedkoop; de terugkerende kosten en de moeite om data en mensen erbij te houden niet."
         }
       ],
-      "teach": [
-        "Begin een business case bij een verlies in euro’s, niet bij een technologie.\n\nBijvoorbeeld: de bottleneck, de machine die de output van de hele lijn begrenst, verliest 400 uur per jaar aan ongeplande stops, à €2.000 marge per uur, dus €800.000. Een project dat dat met 20% verlaagt, is €160.000 per jaar waard. Baten tellen alleen als ze geld worden: vrijgespeelde uren tellen als je meer verkoopt, of diensten of overuren schrapt.",
-        "Tel alle kosten over drie tot vijf jaar.\n\nSensoren en gateways zijn vaak het kleine deel. Integratie met MES en ERP, netwerk- en beveiligingswerk, licenties per machine of gebruiker per jaar, tijd van eigen mensen, training en doorlopende support zijn het grote deel. Vergelijk de total cost of ownership (TCO), niet de aanschafprijs.",
-        "Een goede pilot beslaat één lijn of een paar machines, met de bottleneck erbij, doet vooraf een nulmeting (baseline: de prestatie van vandaag, vóór elke verandering), heeft vooraf afgesproken succescriteria en een vaste einddatum, vaak na 8 tot 12 weken.\n\nBouw hem op de architectuur waarmee je zou opschalen, met goedgekeurde beveiliging. Anders beland je in pilot purgatory: pilots die werken maar nooit opschalen.",
-        "OT-security is niet optioneel. Netwerksegmentatie deelt het netwerk op in zones met gecontroleerde verbindingen (de aanpak van IEC 62443); laat PLC’s nooit direct met internet praten; stuur data naar buiten via een DMZ, een bufferzone tussen fabrieks- en kantoornetwerk; en houd toegang op afstand onder controle.\n\nDe Europese NIS2-richtlijn, sinds 15 augustus 2026 Nederlandse wet via de Cyberbeveiligingswet, verbreedt die plichten voor veel maakbedrijven (zie Cybersecurity, eng.cyber). Betrek OT-security vroeg: zien ze het project pas laat, dan stoppen ze het laat.",
-        "Een dashboard dat niemand gebruikt, levert niets op. Operators moeten de waarde zien, zoals minder papierwerk en minder discussie over de cijfers; een dagstart moet de data gebruiken; en de data mogen niet gebruikt worden om mensen af te rekenen.\n\nDe vraag die een zwakke uitrol blootlegt: “Wie doet maandag iets anders door deze data, en in welk overleg?”"
+      "parts": [
+        {
+          "id": "loss",
+          "title": "Begin bij een verlies in euro’s",
+          "teach": [
+            "Begin een business case bij een verlies in euro’s, niet bij een technologie.\n\nBijvoorbeeld: de bottleneck, de machine die de output van de hele lijn begrenst, verliest 400 uur per jaar aan ongeplande stops, à €2.000 marge per uur, dus €800.000. Een project dat dat met 20% verlaagt, is €160.000 per jaar waard. Baten tellen alleen als ze geld worden: vrijgespeelde uren tellen als je meer verkoopt, of diensten of overuren schrapt."
+          ],
+          "why": [
+            "Een technologie heeft geen waarde tot hij een verlies wegneemt waar iemand al voor betaalt. Beginnen bij het verlies in euro’s legt vast wat het project waard is en waar het moet werken, namelijk bij de bottleneck."
+          ],
+          "simpler": [
+            "Voor je een grotere pomp koopt, vraag je hoeveel water je met de oude verliest en wat dat kost. Kost het lek weinig, dan is de pomp het niet waard. Een businesscase begint bij het lek in euro’s, niet bij de pomp."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "tco",
+          "title": "Tel alle kosten mee",
+          "teach": [
+            "Tel alle kosten over drie tot vijf jaar.\n\nSensoren en gateways zijn vaak het kleine deel. Integratie met MES en ERP, netwerk- en beveiligingswerk, licenties per machine of gebruiker per jaar, tijd van eigen mensen, training en doorlopende support zijn het grote deel. Vergelijk de total cost of ownership (TCO), niet de aanschafprijs."
+          ],
+          "why": [
+            "Een sensor betaal je één keer, maar aansluiten, beveiligen, licenseren en ondersteunen, en mensen trainen, gaan elk jaar door. Het prijskaartje toont de eerste kosten; het totaal over de jaren toont wat je echt draagt."
+          ],
+          "simpler": [
+            "De aanschafprijs van een auto is pas het begin. Brandstof, verzekering, banden en reparaties komen elk jaar terug en tellen vaak op tot meer. De total cost of ownership vergelijken is auto’s vergelijken naar wat ze over meerdere jaren kosten, niet naar het prijskaartje."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "pilot",
+          "title": "Een pilot die kan opschalen",
+          "teach": [
+            "Een goede pilot beslaat één lijn of een paar machines, met de bottleneck erbij, doet vooraf een nulmeting (baseline: de prestatie van vandaag, vóór elke verandering), heeft vooraf afgesproken succescriteria en een vaste einddatum, vaak na 8 tot 12 weken.\n\nBouw hem op de architectuur waarmee je zou opschalen, met goedgekeurde beveiliging. Anders beland je in pilot purgatory: pilots die werken maar nooit opschalen."
+          ],
+          "why": [
+            "Een pilot is een goedkope test of het voordeel echt is. Met een nulmeting zie je wat er veranderde, en vooraf afgesproken succescriteria voorkomen dat iemand achteraf succes anders definieert."
+          ],
+          "simpler": [
+            "Een pilot is een proefhapje voor je voor het hele feest kookt. Weeg jezelf voor het dieet, niet erna, anders weet je niet of het werkte. Spreek af wat succes is voor je begint. Kook het proefgerecht in de keuken die je later gebruikt, anders bewijst het niets."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "Een projectteam presenteert een business case: 25 machines ontsluiten voor €250.000 aan hardware en inrichting. Baat: “een industriebenchmark van 10% OEE-verbetering”, goed voor €1,2 miljoen per jaar, dus tweeënhalve maand terugverdientijd. Licenties, interne uren en beveiligingswerk staan er niet in.\n\nHet uitrolplan ontsluit alle 25 machines in één keer. De sponsor vraagt of hij moet tekenen.",
+            "ask": "Wat zou jij nu doen?",
+            "reveal": "Raad af om het zo goed te keuren.\n\nVervang de benchmark door de eigen nulmeting van de klant: welke verliezen, op welke machines, en wie gaat erop acteren. Tel baten alleen waar ze geld worden: op de bottleneck, of als bespaarde overuren of diensten. Voeg de ontbrekende kosten toe: licenties (bijvoorbeeld €100 per machine per maand is €30.000 per jaar voor 25 machines), integratie, interne uren en beveiliging.\n\nStel dan een pilot voor op drie machines met de bottleneck erbij, met een nulmeting, afgesproken succescriteria, een einddatum na 10 weken en een security-akkoord voordat er iets aangesloten wordt. Schaal alleen op als de pilot zich terugbetaalt."
+          },
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "security",
+          "title": "OT-beveiliging",
+          "teach": [
+            "OT-security is niet optioneel. Netwerksegmentatie deelt het netwerk op in zones met gecontroleerde verbindingen (de aanpak van IEC 62443); laat PLC’s nooit direct met internet praten; stuur data naar buiten via een DMZ, een bufferzone tussen fabrieks- en kantoornetwerk; en houd toegang op afstand onder controle.\n\nDe Europese NIS2-richtlijn, sinds 15 augustus 2026 Nederlandse wet via de Cyberbeveiligingswet, verbreedt die plichten voor veel maakbedrijven (zie Cybersecurity, eng.cyber). Betrek OT-security vroeg: zien ze het project pas laat, dan stoppen ze het laat."
+          ],
+          "why": [
+            "Besturingssystemen zijn gebouwd om veilig te draaien, niet om aanvallers te weren, dus je moet ze weghouden van het internet en van het kantoornetwerk. Zones met weinig gecontroleerde poorten beperken wat een inbraak kan bereiken."
+          ],
+          "simpler": [
+            "Denk aan een kasteel met een binnenplaats. De waardevolle kamers zitten achter hun eigen deur, en bezoekers uit de stad wachten in een poortgebouw ertussen. Segmentatie zet de besturingssystemen achter zulke deuren, en de DMZ is het poortgebouw waar data worden overgedragen."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "adoption",
+          "title": "Adoptie op de vloer",
+          "teach": [
+            "Een dashboard dat niemand gebruikt, levert niets op. Operators moeten de waarde zien, zoals minder papierwerk en minder discussie over de cijfers; een dagstart moet de data gebruiken; en de data mogen niet gebruikt worden om mensen af te rekenen.\n\nDe vraag die een zwakke uitrol blootlegt: “Wie doet maandag iets anders door deze data, en in welk overleg?”"
+          ],
+          "why": [
+            "Mensen gebruiken een systeem als het hen helpt in hun eigen werk en stoppen als het tegen hen wordt gebruikt. Een dashboard dat niemand opent verandert niets, hoe nauwkeurig ook."
+          ],
+          "simpler": [
+            "Een nieuw hulpmiddel is als een nieuwe route naar je werk. Mensen nemen hem alleen als hij duidelijk makkelijker voor hen is. Lijkt het ook een manier voor de baas om hen te controleren, dan mijden ze hem. Laat zien wat erin zit voor hen, en gebruik de data in het dagelijkse overleg."
+          ],
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "Een projectteam presenteert een business case: 25 machines ontsluiten voor €250.000 aan hardware en inrichting. Baat: “een industriebenchmark van 10% OEE-verbetering”, goed voor €1,2 miljoen per jaar, dus tweeënhalve maand terugverdientijd. Licenties, interne uren en beveiligingswerk staan er niet in.\n\nHet uitrolplan ontsluit alle 25 machines in één keer. De sponsor vraagt of hij moet tekenen.",
-        "ask": "Wat zou jij nu doen?",
-        "reveal": "Raad af om het zo goed te keuren.\n\nVervang de benchmark door de eigen nulmeting van de klant: welke verliezen, op welke machines, en wie gaat erop acteren. Tel baten alleen waar ze geld worden: op de bottleneck, of als bespaarde overuren of diensten. Voeg de ontbrekende kosten toe: licenties (bijvoorbeeld €100 per machine per maand is €30.000 per jaar voor 25 machines), integratie, interne uren en beveiliging.\n\nStel dan een pilot voor op drie machines met de bottleneck erbij, met een nulmeting, afgesproken succescriteria, een einddatum na 10 weken en een security-akkoord voordat er iets aangesloten wordt. Schaal alleen op als de pilot zich terugbetaalt."
-      },
       "said": "Wat engineers zeggen: “De sensoren zijn het goedkope deel. Het dure deel is zorgen dat mensen elke dag iets met de data doen.”",
       "recall": [
         {
-          "q": "Een platformlicentie kost €120 per machine per maand. Wat kost dat per jaar voor 25 machines?",
-          "number": 36000,
-          "tolerance": 100,
-          "unit": "€",
-          "hint": "Vermenigvuldig de maandprijs met het aantal machines en met de maanden in een jaar.",
-          "why": "€120 × 25 machines × 12 maanden = €36.000 per jaar, elk jaar opnieuw."
+          "q": "Een platformlicentie betaal je per machine per maand, terwijl de sensoren je één keer koopt. Waarom hoort de licentie vanaf het begin in de businesscase?",
+          "why": "Een licentie van €120 per machine per maand is €36.000 per jaar voor 25 machines, elk jaar opnieuw. Over drie tot vijf jaar kan dat meer worden dan de sensoren.",
+          "options": [
+            "Het is eenmalig zoals de sensoren, dus een jaarlijkse regel is niet nodig",
+            "Ze komt jaarlijks terug, dus over meerdere jaren kan ze de hardware overtreffen",
+            "Ze wordt uit het IT-budget betaald, dus valt buiten het project",
+            "Ze wordt in de loop der jaren goedkoper, dus kan ze aan het begin wegblijven"
+          ],
+          "answer": "Ze komt jaarlijks terug, dus over meerdere jaren kan ze de hardware overtreffen"
         },
         {
           "q": "Een project speelt 300 uur per jaar vrij op een machine die geen bottleneck is en overcapaciteit heeft. Wat is de baat in geld?",
@@ -2266,6 +2713,48 @@ export default {
           ],
           "answer": "Het netwerk in zones delen en data via een DMZ naar buiten",
           "why": "Zones en een DMZ houden besturingssystemen gescheiden van het kantoornetwerk en internet."
+        },
+        {
+          "q": "Welke van deze dingen helpen een uitrol van machinedata op de vloer te slagen? Kies alle juiste.",
+          "kind": "all",
+          "options": [
+            "Operators zien minder papierwerk of minder discussie over de cijfers",
+            "De data worden gebruikt om te zien wie de meeste fouten maakte",
+            "Een dagelijks overleg dat de data gebruikt",
+            "De hele fabriek wordt aangesloten voordat de eerste resultaten er zijn",
+            "Iemand kan zeggen wie er maandag anders gaat handelen, en in welk overleg"
+          ],
+          "answers": [
+            "Operators zien minder papierwerk of minder discussie over de cijfers",
+            "Een dagelijks overleg dat de data gebruikt",
+            "Iemand kan zeggen wie er maandag anders gaat handelen, en in welk overleg"
+          ],
+          "why": "Mensen nemen data aan die hen helpen, in een overleg dat ze gebruikt. Mensen beschuldigen en alles aansluiten voor er een resultaat is duwen de vloer allebei weg."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Koppel elke term aan zijn betekenis.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Nulmeting",
+              "De prestatie van vandaag, gemeten vóór enige verandering"
+            ],
+            [
+              "Pilot purgatory",
+              "Pilots die werken maar nooit opschalen"
+            ],
+            [
+              "Netwerksegmentatie",
+              "Het netwerk splitsen in zones met gecontroleerde verbindingen"
+            ],
+            [
+              "DMZ",
+              "Een bufferzone tussen het fabrieks- en het kantoornetwerk"
+            ]
+          ],
+          "why": "Met een nulmeting zie je wat er veranderde, pilot purgatory is waar een pilot voor de show eindigt, en segmentatie en de DMZ houden het fabrieksnetwerk apart."
         }
       ],
       "situation": {

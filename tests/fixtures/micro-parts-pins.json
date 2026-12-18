@@ -4837,6 +4837,34 @@
       "threshold",
       "route",
       "review"
+    ],
+    "eng.industry40.stack": [
+      "five",
+      "scales",
+      "truth",
+      "ot",
+      "tap"
+    ],
+    "eng.industry40.pipeline": [
+      "layers",
+      "elt",
+      "store",
+      "latency",
+      "lineage"
+    ],
+    "eng.industry40.ownership": [
+      "roles",
+      "contract",
+      "mesh",
+      "access",
+      "decide"
+    ],
+    "eng.industry40.case": [
+      "loss",
+      "tco",
+      "pilot",
+      "security",
+      "adoption"
     ]
   }
 }

@@ -1879,17 +1879,94 @@ export default {
           "why": "MES sits between ERP planning and the machines: it dispatches orders to lines and records what was actually made."
         }
       ],
-      "teach": [
-        "Before you build a report, know where each number is born. Plants describe their systems in layers, the ISA-95 model; IT/OT on the shop floor (eng.ot) covers the layers and protocols in depth. For data work, five systems matter most.\n\nA PLC (programmable logic controller), the industrial computer in the control cabinet, runs the machine logic and counts cycles. SCADA (supervisory control and data acquisition) shows and controls several machines, handles alarms and usually feeds a historian: a database of time-stamped process values.",
-        "MES (manufacturing execution system) handles orders per line, material, quality checks, downtime and OEE: overall equipment effectiveness, availability × performance × quality. ERP (enterprise resource planning), such as SAP, decides what to make and when, and holds stock, purchasing and costs.\n\nTime scales grow upwards: milliseconds in the PLC, minutes to shifts in MES, days to weeks in ERP. A screen that must show this hour cannot come from a system updated daily.",
-        "The same output is often three different numbers. The PLC counts cycles, MES counts good and bad parts, ERP counts what was booked. Each one is right for its own purpose.\n\nSo for each KPI, agree the source of truth: the one system whose value counts for that number, and who owns it. Without that, every meeting starts with an argument about whose figure is right.",
-        "The control layer belongs to OT, operational technology: the hardware and software that run the plant’s processes. OT puts availability and safety first and patches, installs security updates, rarely and only after testing, because a reboot can stop a line. Office IT patches often.\n\nFor a data project this means: reading data from a PLC needs the controls engineer or machine builder (OEM, original equipment manufacturer) and OT security on board first, because a careless connection can load the PLC or open a security hole.",
-        "What experts argue about: read data at the PLC, or from systems that already collect it, such as SCADA, the historian or MES. The PLC is closest to reality; existing systems are quicker and safer to tap.\n\nTypical failure: a live dashboard built on ERP data booked days later. The sharp question: “Where is this number born, how late does it reach us, and who owns that system?”"
+      "parts": [
+        {
+          "id": "five",
+          "title": "Five systems",
+          "teach": [
+            "Before you build a report, know where each number is born. Plants describe their systems in layers, the ISA-95 model; IT/OT on the shop floor (eng.ot) covers the layers and protocols in depth. For data work, five systems matter most.\n\nA PLC (programmable logic controller), the industrial computer in the control cabinet, runs the machine logic and counts cycles. SCADA (supervisory control and data acquisition) shows and controls several machines, handles alarms and usually feeds a historian: a database of time-stamped process values."
+          ],
+          "why": [
+            "Each system sits closest to a different part of the work, so each can only know what happens there. The PLC sees the machine cycle by cycle, SCADA the line, the MES the orders and the ERP the business."
+          ],
+          "simpler": [
+            "Think of a football club. The player on the pitch feels every move, the coach on the sideline sees the whole game, the club secretary keeps the match schedule, and the owner looks at the finances. Each sees the same club from a different place. PLC, SCADA, MES and ERP are those four views of the plant."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "scales",
+          "title": "Fast and slow systems",
+          "teach": [
+            "MES (manufacturing execution system) handles orders per line, material, quality checks, downtime and OEE: overall equipment effectiveness, availability × performance × quality. ERP (enterprise resource planning), such as SAP, decides what to make and when, and holds stock, purchasing and costs.\n\nTime scales grow upwards: milliseconds in the PLC, minutes to shifts in MES, days to weeks in ERP. A screen that must show this hour cannot come from a system updated daily."
+          ],
+          "why": [
+            "The closer a system sits to the machine, the faster it must react and the more often it updates. Planning systems work with orders and weeks, so they have no reason to keep a fresh second-by-second record."
+          ],
+          "simpler": [
+            "Think of a restaurant. The cook reacts in seconds when a pan burns, the head waiter keeps up with the tables during the evening, and the owner reviews the week’s takings on Monday. Each works at its own pace. A screen that must show this hour cannot be fed by the owner’s weekly overview."
+          ],
+          "ask": [
+            "r4",
+            "c0",
+            "c1"
+          ]
+        },
+        {
+          "id": "truth",
+          "title": "One source of truth",
+          "teach": [
+            "The same output is often three different numbers. The PLC counts cycles, MES counts good and bad parts, ERP counts what was booked. Each one is right for its own purpose.\n\nSo for each KPI, agree the source of truth: the one system whose value counts for that number, and who owns it. Without that, every meeting starts with an argument about whose figure is right."
+          ],
+          "why": [
+            "The three systems count different things: cycles, good parts and booked quantities. All three are right for their own purpose, so the argument ends only when someone decides which one counts for which KPI."
+          ],
+          "simpler": [
+            "Three people count the cars in a car park: one counts everything that drove in, one counts the cars that stayed, one counts the tickets paid. The numbers differ and each is correct for what it counts. For a report you must agree which count is the one that matters."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "ot",
+          "title": "Why OT patches rarely",
+          "teach": [
+            "The control layer belongs to OT, operational technology: the hardware and software that run the plant’s processes. OT puts availability and safety first and patches, installs security updates, rarely and only after testing, because a reboot can stop a line. Office IT patches often.\n\nFor a data project this means: reading data from a PLC needs the controls engineer or machine builder (OEM, original equipment manufacturer) and OT security on board first, because a careless connection can load the PLC or open a security hole."
+          ],
+          "why": [
+            "In the plant a reboot can stop a line or put people at risk, so changes are planned and tested first. Office computers can restart without such consequences, so IT patches more often."
+          ],
+          "simpler": [
+            "Think of the engine of an aeroplane in flight and the laptop of a passenger. You can restart the laptop when it freezes. You cannot restart the engine while flying. OT is the engine: you change it carefully, on a schedule, after testing."
+          ],
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "tap",
+          "title": "Where to tap the data",
+          "teach": [
+            "What experts argue about: read data at the PLC, or from systems that already collect it, such as SCADA, the historian or MES. The PLC is closest to reality; existing systems are quicker and safer to tap.\n\nTypical failure: a live dashboard built on ERP data booked days later. The sharp question: “Where is this number born, how late does it reach us, and who owns that system?”"
+          ],
+          "why": [
+            "A direct connection to a PLC adds load to a machine that must keep its own cycle on time, and can open a way in for an attacker. Only people who know the machine and network can judge that."
+          ],
+          "simpler": [
+            "Think of someone who asks the driver of a bus questions while he is driving. It might distract him from the road. It is safer to ask the dispatch office, which already receives his reports. Reading from systems that already collect the data is like asking the dispatcher."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "A metal-products client wants a live OEE dashboard for its six press lines. IT proposes pulling production quantities from SAP every night, because “SAP is our single source of truth”.\n\nStep 1, where is the number born? Stroke counts and machine states live in the PLCs; SAP gets a quantity when an order closes, often two or three days later, and no stops at all. Step 2: so SAP cannot show availability within a shift. Step 3: read states and counts from the PLCs through SCADA or the historian if one exists, or through an edge gateway. Step 4: add order and product from MES or ERP as context. Step 5: involve the controls engineer and OT security before anything connects."
+          },
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "A metal-products client wants a live OEE dashboard for its six press lines. IT proposes pulling production quantities from SAP every night, because “SAP is our single source of truth”.\n\nStep 1, where is the number born? Stroke counts and machine states live in the PLCs; SAP gets a quantity when an order closes, often two or three days later, and no stops at all. Step 2: so SAP cannot show availability within a shift. Step 3: read states and counts from the PLCs through SCADA or the historian if one exists, or through an edge gateway. Step 4: add order and product from MES or ERP as context. Step 5: involve the controls engineer and OT security before anything connects."
-      },
       "said": "What engineers say: “The PLC knows the count. SAP knows what we booked. Those aren’t the same number.”",
       "recall": [
         {
@@ -1932,6 +2009,52 @@ export default {
           ],
           "answer": "The controls engineer or OEM, and OT security",
           "why": "They own the PLC and the network; a careless connection can load the PLC or open a security hole."
+        },
+        {
+          "q": "A manager wants a screen that shows this hour’s output of line 2. Which source can deliver that in time?",
+          "options": [
+            "The ERP, because it holds the official production numbers",
+            "The MES or the PLC, which update during the shift",
+            "The ERP, which books the quantities when the order closes",
+            "The monthly report, because controlling has checked it"
+          ],
+          "answer": "The MES or the PLC, which update during the shift",
+          "why": "Time scales grow upwards: the PLC and MES work in seconds to shifts, the ERP in days. A live screen cannot come from a system that is updated afterwards."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each system to its main job.",
+          "kind": "match",
+          "pairs": [
+            [
+              "PLC",
+              "Runs the machine logic and counts cycles"
+            ],
+            [
+              "SCADA",
+              "Shows and controls several machines and handles alarms"
+            ],
+            [
+              "MES",
+              "Handles orders per line, quality, downtime and OEE"
+            ],
+            [
+              "ERP",
+              "Decides what to make and when, and holds stock and costs"
+            ]
+          ],
+          "why": "The PLC sits at the machine, SCADA oversees several machines, the MES runs the orders on the floor, and the ERP plans the business."
+        },
+        {
+          "q": "Put these numbers in order, from the one that is available first to the one that arrives last.",
+          "kind": "order",
+          "items": [
+            "The PLC counts a cycle",
+            "The MES shows the output of the shift",
+            "The ERP shows the quantity booked on the closed order"
+          ],
+          "why": "Time scales grow upwards: milliseconds in the PLC, minutes to shifts in the MES, days to weeks in the ERP."
         }
       ],
       "situation": {
@@ -1989,26 +2112,105 @@ export default {
           "why": "Data are only as fresh as the export at the start of the chain: a nightly export means last night’s state, whatever time the report refreshes."
         }
       ],
-      "teach": [
-        "A data platform is the set of tools that brings data from many sources together for analysis: storage, loading jobs and the models that reports read. Typical layers: sources (PLC, historian, MES, ERP); ingestion, which copies the data in; storage; transformation, which cleans and combines; and a semantic model that Power BI reads.\n\nFor the building blocks, such as databases, SQL and APIs, see IT fundamentals (eng.itbasics).",
-        "ETL, extract, transform, load, cleans the data before storing them. ELT, extract, load, transform, first loads the raw data and transforms them inside the platform. Cheap cloud storage made ELT common: the raw copy stays, so you can redo a transformation when a definition changes.\n\nAn incremental load fetches only what is new or changed since the last run; it is faster, but misses corrections to old records unless it is designed for them.",
-        "Where to store? A data warehouse holds structured, cleaned tables with a fixed design, built for reporting. A data lake holds raw files of any kind, such as exports, sensor data and images, cheaply, and gives them structure only when read. A lakehouse combines both: lake storage with table formats, such as Delta Lake or Apache Iceberg, that add warehouse features.\n\nMicrosoft Fabric and Databricks are examples of such platforms; names are examples, not advice.",
-        "Latency is the delay between an event on the floor and its appearance in a report. It adds up along the chain: export, load, transform, refresh. Nightly batches give a report that is always half a day old: fine for a weekly review, useless within a shift.\n\nMany platforms name their layers bronze (raw), silver (cleaned) and gold (ready for reports), the so-called medallion architecture; the names vary.",
-        "What experts argue about: one platform for all data, or keeping second-by-second data in the historian and copying only aggregates, such as minutes per machine state per hour. Copying every second of every tag is expensive and rarely used.\n\nTypical failure: nobody can trace a number that looks wrong. Data lineage, the record of where each number came from and what was done to it, is the fix. The sharp question: “Can you show me the path of this number from the machine to the screen?”"
+      "parts": [
+        {
+          "id": "layers",
+          "title": "The layers of a platform",
+          "teach": [
+            "A data platform is the set of tools that brings data from many sources together for analysis: storage, loading jobs and the models that reports read. Typical layers: sources (PLC, historian, MES, ERP); ingestion, which copies the data in; storage; transformation, which cleans and combines; and a semantic model that Power BI reads.\n\nFor the building blocks, such as databases, SQL and APIs, see IT fundamentals (eng.itbasics)."
+          ],
+          "why": [
+            "Data cannot go straight from a machine to a chart. Each step does one job, such as copying, cleaning or combining, so a problem can be found in the step where it began."
+          ],
+          "simpler": [
+            "Think of a water supply. Water comes from a source, is pumped in, stored in a tower, purified, and then flows through the tap. If the water tastes wrong, you check step by step to find where it went wrong. A data platform is a pipe with the same steps for data."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "elt",
+          "title": "ETL, ELT and increments",
+          "teach": [
+            "ETL, extract, transform, load, cleans the data before storing them. ELT, extract, load, transform, first loads the raw data and transforms them inside the platform. Cheap cloud storage made ELT common: the raw copy stays, so you can redo a transformation when a definition changes.\n\nAn incremental load fetches only what is new or changed since the last run; it is faster, but misses corrections to old records unless it is designed for them."
+          ],
+          "why": [
+            "Storage became cheap enough to keep the raw copy, so a changed definition can be applied to the whole history. Loading only what changed saves time, but misses later corrections to old records."
+          ],
+          "simpler": [
+            "Think of a photographer. She keeps the raw photo files and edits copies. If her taste changes, she can re-edit from the originals. Editing the original and throwing it away would make that impossible. ELT keeps the raw files; ETL edits before keeping."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "store",
+          "title": "Warehouse, lake, lakehouse",
+          "teach": [
+            "Where to store? A data warehouse holds structured, cleaned tables with a fixed design, built for reporting. A data lake holds raw files of any kind, such as exports, sensor data and images, cheaply, and gives them structure only when read. A lakehouse combines both: lake storage with table formats, such as Delta Lake or Apache Iceberg, that add warehouse features.\n\nMicrosoft Fabric and Databricks are examples of such platforms; names are examples, not advice."
+          ],
+          "why": [
+            "A warehouse has a fixed design, so queries are fast and predictable. A lake accepts anything without a design, so it is cheap and flexible but needs structure when read. A lakehouse adds warehouse order to lake storage."
+          ],
+          "simpler": [
+            "A library has books on shelves in a fixed order, so you find any book fast: that is the warehouse. A storage room with boxes of every kind is cheap and flexible but slow to search: the lake. A lakehouse is the storage room with a catalogue added."
+          ],
+          "ask": [
+            "r2",
+            "c0"
+          ]
+        },
+        {
+          "id": "latency",
+          "title": "Latency adds up",
+          "teach": [
+            "Latency is the delay between an event on the floor and its appearance in a report. It adds up along the chain: export, load, transform, refresh. Nightly batches give a report that is always half a day old: fine for a weekly review, useless within a shift.\n\nMany platforms name their layers bronze (raw), silver (cleaned) and gold (ready for reports), the so-called medallion architecture; the names vary."
+          ],
+          "why": [
+            "Each step waits for the one before it and starts at its own time. Their delays add up, and the newest data in a report can be no fresher than the last export in the chain."
+          ],
+          "simpler": [
+            "Think of a letter passed from hand to hand, where each person walks only at a set time of day. However fast the last person walks, the news in the letter is as old as the first hand-over. A report is the last letter of such a relay."
+          ],
+          "example": {
+            "kind": "worked",
+            "text": "A plant manager complains that the scrap report “is always behind”. You trace the chain.\n\nStep 1: the MES exports scrap at 01:00. Step 2: the platform loads it at 02:30 and transforms it at 04:00. Step 3: Power BI refreshes at 07:00. Step 4: at the 08:30 meeting the newest scrap data are from 01:00, so 7.5 hours old, and the night shift’s scrap after 01:00 is missing. Step 5: decide what the meeting needs. If it is the whole night shift, move the export to just after the shift ends at 06:00 and chain the next steps to it, so the report is ready by 07:30."
+          },
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "lineage",
+          "title": "Tracing a number",
+          "teach": [
+            "What experts argue about: one platform for all data, or keeping second-by-second data in the historian and copying only aggregates, such as minutes per machine state per hour. Copying every second of every tag is expensive and rarely used.\n\nTypical failure: nobody can trace a number that looks wrong. Data lineage, the record of where each number came from and what was done to it, is the fix. The sharp question: “Can you show me the path of this number from the machine to the screen?”"
+          ],
+          "why": [
+            "A number goes through many steps, and each step can change it. Without a record of those steps, finding the one that went wrong means guessing; with a record, you follow the path back."
+          ],
+          "simpler": [
+            "Think of a parcel with a tracking number. You can see every stop it made and where it was delayed or damaged. Data lineage is the tracking for a number: you can follow its path from machine to screen and see where it changed."
+          ],
+          "ask": [
+            "r3"
+          ]
+        }
       ],
-      "example": {
-        "kind": "worked",
-        "text": "A plant manager complains that the scrap report “is always behind”. You trace the chain.\n\nStep 1: the MES exports scrap at 01:00. Step 2: the platform loads it at 02:30 and transforms it at 04:00. Step 3: Power BI refreshes at 07:00. Step 4: at the 08:30 meeting the newest scrap data are from 01:00, so 7.5 hours old, and the night shift’s scrap after 01:00 is missing. Step 5: decide what the meeting needs. If it is the whole night shift, move the export to just after the shift ends at 06:00 and chain the next steps to it, so the report is ready by 07:30."
-      },
       "said": "What the data engineer says: “Raw first, then transform. If the definition of scrap changes, I can rebuild the history from the raw layer.”",
       "recall": [
         {
-          "q": "The MES exports at 23:00, the platform loads at 01:00, and Power BI refreshes at 05:00. At a 10:00 meeting, how many hours old is the newest data in the report?",
-          "number": 11,
-          "tolerance": 0.1,
-          "unit": "hours",
-          "hint": "The data are only as fresh as the export; count from the export to the meeting.",
-          "why": "The data stop at the 23:00 export: from 23:00 to 10:00 is 11 hours. Later steps add delay but no newer data."
+          "q": "The MES exports at 23:00, the platform loads at 01:00 and Power BI refreshes at 05:00. At a 10:00 meeting, which statement about the report is right?",
+          "why": "The data stop at the export. Later steps copy and refresh them but add no newer data, so the report is as old as the 23:00 export.",
+          "options": [
+            "The newest data come from the 05:00 refresh, 5 hours old",
+            "The newest data come from the 23:00 export, 11 hours old",
+            "The newest data come from the 01:00 load, 9 hours old",
+            "The data are live, because the refresh ran this morning"
+          ],
+          "answer": "The newest data come from the 23:00 export, 11 hours old"
         },
         {
           "q": "What is the main advantage of ELT over ETL?",
@@ -2042,6 +2244,39 @@ export default {
           ],
           "answer": "Where a number came from and what was done to it",
           "why": "Lineage traces a number from source to screen, so you can find where it went wrong."
+        },
+        {
+          "q": "Put the layers of a data platform in the order the data pass through them.",
+          "kind": "order",
+          "items": [
+            "Sources such as the PLC, historian, MES and ERP",
+            "Ingestion that copies the data in",
+            "Storage",
+            "Transformation that cleans and combines",
+            "The semantic model that Power BI reads"
+          ],
+          "why": "Data start at the sources, are copied in, stored, cleaned and combined, and only then read by the semantic model that feeds the report."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each store to what it holds.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Data warehouse",
+              "Structured, cleaned tables built for reporting"
+            ],
+            [
+              "Data lake",
+              "Raw files of any kind, kept cheaply"
+            ],
+            [
+              "Lakehouse",
+              "Lake storage with table formats that add warehouse features"
+            ]
+          ],
+          "why": "A warehouse holds structured tables, a lake raw files, and a lakehouse combines the two with table formats such as Delta Lake or Apache Iceberg."
         }
       ],
       "situation": {
@@ -2099,28 +2334,108 @@ export default {
           "why": "Without an owner and agreed rules for changes, any update can silently break the reports that depend on it."
         }
       ],
-      "teach": [
-        "Data ownership answers: who decides what a piece of data means, and who makes sure it is right? Three roles are common. The data owner, usually a business manager, is accountable for a data domain, such as production for stop reasons. A data steward does the daily work: definitions, rules, fixing errors. A data custodian, often IT, runs the systems that store and move the data.\n\nIT keeps the database running; it cannot decide what “planned time” means.",
-        "A data contract is an agreement between the team that produces data and the teams that use them: which fields, their meaning and units, how fresh, how complete, and what happens before something changes. Think of it as the written specification of an interface, with an owner.\n\nWithout one, every MES update, renamed tag or new reason code can silently break the reports downstream.",
-        "Data mesh, an idea from Zhamak Dehghani (2019), pushes ownership further: each domain, such as production, maintenance or quality, publishes its data as a product with an owner, documentation and quality promises, on a shared platform.\n\nFor a single plant that can be too heavy. The useful part is the principle that the people who create data also own its quality for others.",
-        "Access is part of ownership. Role-based access gives rights by role, not by person: team leaders see their line, controllers see costs. Personal data, such as which operator logged which stop, fall under the GDPR; in the Netherlands the works council has a right of consent when data can be used to monitor staff (Works Councils Act, article 27(1)(l)).\n\nAgree up front what the data will and will not be used for.",
-        "What experts argue about: should ownership sit with IT, which knows the systems, or with the business, which knows the meaning? Most frameworks, DAMA’s among them, put accountability in the business and technical care in IT.\n\nTypical failure: a data owner named on paper who never decides anything. The sharp question: “When this definition must change, who decides, and who is told before it goes live?”"
+      "parts": [
+        {
+          "id": "roles",
+          "title": "Owner, steward, custodian",
+          "teach": [
+            "Data ownership answers: who decides what a piece of data means, and who makes sure it is right? Three roles are common. The data owner, usually a business manager, is accountable for a data domain, such as production for stop reasons. A data steward does the daily work: definitions, rules, fixing errors. A data custodian, often IT, runs the systems that store and move the data.\n\nIT keeps the database running; it cannot decide what “planned time” means."
+          ],
+          "why": [
+            "Meaning and machinery are different jobs. Only the business knows what a stop reason is supposed to mean, and only IT knows how to keep the database running, so each role goes to the one who knows."
+          ],
+          "simpler": [
+            "Think of a library. The head librarian decides which books belong and how they are sorted, an assistant puts them back on the right shelf each day, and the building manager keeps the heating and lights working. Owner, steward and custodian are those three jobs for data."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "contract",
+          "title": "The data contract",
+          "teach": [
+            "A data contract is an agreement between the team that produces data and the teams that use them: which fields, their meaning and units, how fresh, how complete, and what happens before something changes. Think of it as the written specification of an interface, with an owner.\n\nWithout one, every MES update, renamed tag or new reason code can silently break the reports downstream."
+          ],
+          "why": [
+            "A team that produces data cannot see who uses them downstream, so a change that looks harmless to it can break a report elsewhere. A written agreement makes changes visible beforehand."
+          ],
+          "simpler": [
+            "Think of the menu of a restaurant that a delivery app uses. If the restaurant renames a dish without telling the app, orders start to fail. A data contract is the agreement that says what is on the menu and that changes are announced first."
+          ],
+          "ask": [
+            "r0",
+            "r2"
+          ]
+        },
+        {
+          "id": "mesh",
+          "title": "Data mesh",
+          "teach": [
+            "Data mesh, an idea from Zhamak Dehghani (2019), pushes ownership further: each domain, such as production, maintenance or quality, publishes its data as a product with an owner, documentation and quality promises, on a shared platform.\n\nFor a single plant that can be too heavy. The useful part is the principle that the people who create data also own its quality for others."
+          ],
+          "why": [
+            "The people closest to a process understand its data best, but a central team never has the time to learn every domain. Making each domain responsible puts the work where the knowledge is."
+          ],
+          "simpler": [
+            "Think of a market with separate stalls. Each stall owner knows the goods and keeps them fresh, instead of one central warehouse manager guessing for everyone. Data mesh gives each part of the plant its own stall: its own data, with an owner."
+          ],
+          "ask": [
+            "r4"
+          ]
+        },
+        {
+          "id": "access",
+          "title": "Access and personal data",
+          "teach": [
+            "Access is part of ownership. Role-based access gives rights by role, not by person: team leaders see their line, controllers see costs. Personal data, such as which operator logged which stop, fall under the GDPR; in the Netherlands the works council has a right of consent when data can be used to monitor staff (Works Councils Act, article 27(1)(l)).\n\nAgree up front what the data will and will not be used for."
+          ],
+          "why": [
+            "Rights tied to a person must be updated whenever the person changes job; rights tied to a role follow the job automatically. Personal data add legal duties, because they can be used to judge people."
+          ],
+          "simpler": [
+            "Think of keys in an office. You can hand a key to each person and collect it when they leave, or you can give a key to the job of receptionist and pass it on. Role-based access is the second way, so nobody keeps a key they no longer need."
+          ],
+          "ask": [
+            "r3",
+            "c0"
+          ]
+        },
+        {
+          "id": "decide",
+          "title": "Who decides a definition",
+          "teach": [
+            "What experts argue about: should ownership sit with IT, which knows the systems, or with the business, which knows the meaning? Most frameworks, DAMA’s among them, put accountability in the business and technical care in IT.\n\nTypical failure: a data owner named on paper who never decides anything. The sharp question: “When this definition must change, who decides, and who is told before it goes live?”"
+          ],
+          "why": [
+            "A definition changed by one party breaks another party’s report, unless one person decides and everyone affected is told first. Without that, each blames the other."
+          ],
+          "simpler": [
+            "If two neighbours share a fence, someone must decide who paints it and tell the other first. Otherwise one paints it green and the other is surprised. A named owner for each data definition prevents that kind of surprise."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "At a packaging plant, three reports show downtime: one from maintenance, one from production, one from finance. Last month the MES supplier added a stop category in an update; the finance report now books those stops as planned time. Production and finance blame each other, and IT says it only “runs the servers”.\n\nThe plant manager asks you to sort it out for good.",
+            "ask": "What would you do next?",
+            "reveal": "Name a data owner for downtime data, most likely the production manager, and a steward who maintains the reason list and its definitions. IT stays the custodian.\n\nWrite a short data contract for the MES downtime feed: the fields, the meaning of each category, freshness and completeness, and the rule that changes are announced two weeks ahead to every report owner. Then map the new category once, in a shared model, so all three reports use it. Check the contract after each MES update."
+          },
+          "ask": [
+            "r5"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "At a packaging plant, three reports show downtime: one from maintenance, one from production, one from finance. Last month the MES supplier added a stop category in an update; the finance report now books those stops as planned time. Production and finance blame each other, and IT says it only “runs the servers”.\n\nThe plant manager asks you to sort it out for good.",
-        "ask": "What would you do next?",
-        "reveal": "Name a data owner for downtime data, most likely the production manager, and a steward who maintains the reason list and its definitions. IT stays the custodian.\n\nWrite a short data contract for the MES downtime feed: the fields, the meaning of each category, freshness and completeness, and the rule that changes are announced two weeks ahead to every report owner. Then map the new category once, in a shared model, so all three reports use it. Check the contract after each MES update."
-      },
       "said": "What the IT manager says: “We run the database. What a stop reason means is for production to decide.”",
       "recall": [
         {
-          "q": "A data contract promises that the nightly MES feed arrives by 05:00 on at least 98% of nights. In the last 90 nights it was late 4 times. On what share of nights was it on time, in %?",
-          "number": 95.6,
-          "tolerance": 0.2,
-          "unit": "%",
-          "hint": "Take the late nights off the total, then divide by all the nights.",
-          "why": "(90 − 4) ÷ 90 = 86 ÷ 90 ≈ 95.6%, below the 98% the contract promises."
+          "q": "A data contract promises that the nightly MES feed arrives by 05:00 on at least 98% of nights. It was late 4 times in 90 nights. What does that tell the report owners?",
+          "why": "On time on 86 of 90 nights is about 95.6%, below the promised 98%. The contract exists so that a miss like this leads to action and is visible to the users.",
+          "options": [
+            "The promise holds, because most nights were on time",
+            "The promise was missed, so the producer must act and tell the users",
+            "The users must lower their expectations to the average",
+            "The contract is broken once a month in a row is late"
+          ],
+          "answer": "The promise was missed, so the producer must act and tell the users"
         },
         {
           "q": "Which role does the daily work on definitions, rules and fixing errors?",
@@ -2154,6 +2469,59 @@ export default {
           ],
           "answer": "Check the GDPR, ask the works council",
           "why": "Monitoring staff with personal data needs a lawful basis, and in the Netherlands the consent of the works council."
+        },
+        {
+          "q": "A consultant wants to introduce data mesh in the plant. Which statements about data mesh are true? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Domains publish their data as products with an owner",
+            "It puts the data of the plant under one central team",
+            "The useful principle is that the people who create data also own its quality for others",
+            "It suits a one-site plant without any adaptation",
+            "It can be too heavy for a single plant"
+          ],
+          "answers": [
+            "Domains publish their data as products with an owner",
+            "The useful principle is that the people who create data also own its quality for others",
+            "It can be too heavy for a single plant"
+          ],
+          "why": "Data mesh spreads ownership over the domains that create the data. It is the opposite of one central team, and the full idea can be too heavy for one plant; the principle is what travels."
+        },
+        {
+          "q": "After an MES update a stop category was added, and the finance report now books those stops as planned time. Production and finance blame each other. Who should decide what the category means?",
+          "options": [
+            "IT, because it runs the servers",
+            "The MES supplier, who added the category",
+            "The data owner for downtime, in production, with the steward",
+            "The finance department, because it sees the money"
+          ],
+          "answer": "The data owner for downtime, in production, with the steward",
+          "why": "The business decides what a data item means and IT runs the systems. A named owner, with changes announced first, stops the two reports from drifting apart."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each role or term to what it does.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Data owner",
+              "Accountable for a data domain, usually a business manager"
+            ],
+            [
+              "Data steward",
+              "Does the daily work on definitions, rules and errors"
+            ],
+            [
+              "Data custodian",
+              "Runs the systems that store and move the data"
+            ],
+            [
+              "Role-based access",
+              "Gives rights by role, not by person"
+            ]
+          ],
+          "why": "The owner is accountable, the steward does the daily care, the custodian runs the systems, and role-based access ties rights to the job."
         }
       ],
       "situation": {
@@ -2211,28 +2579,107 @@ export default {
           "why": "Hardware is visible and cheap; the recurring costs and the effort to keep data and people engaged are not."
         }
       ],
-      "teach": [
-        "Start a business case from a loss in euros, not from a technology.\n\nFor example: the bottleneck, the machine that limits the output of the whole line, loses 400 hours a year to unplanned stops, at €2,000 margin per hour, so €800,000. A project that cuts that by 20% is worth €160,000 a year. Benefits only count when they become money: freed hours count if you sell more, or cut shifts or overtime.",
-        "Count all the costs over three to five years.\n\nSensors and gateways are often the small part. Integration with MES and ERP, network and security work, licences per machine or user per year, internal people’s time, training and ongoing support are the big part. Compare the total cost of ownership (TCO), not the purchase price.",
-        "A good pilot covers one line or a few machines, includes the bottleneck, measures a baseline (today’s performance, before any change) before it starts, has success criteria agreed in advance, and runs to a fixed end, often 8 to 12 weeks.\n\nBuild it on the architecture you would scale, with security approved. Otherwise you end up in pilot purgatory: pilots that work but never scale.",
-        "OT security is not optional. Network segmentation splits the network into zones with controlled connections (the IEC 62443 approach); keep PLCs off the internet; send data out through a DMZ, a buffer zone between plant and office networks; and control remote access.\n\nThe EU NIS2 directive, Dutch law since 15 August 2026 through the Cybersecurity Act, widens these duties for many manufacturers (see Cybersecurity, eng.cyber). Involve OT security early: if they see the project late, they stop it late.",
-        "A dashboard nobody uses produces nothing. Operators need to see value, such as less paperwork and fewer arguments about the numbers; a daily meeting must use the data; and the data must not be used to blame people.\n\nThe question that exposes a weak rollout: “Who will do something different on Monday because of this data, and in which meeting?”"
+      "parts": [
+        {
+          "id": "loss",
+          "title": "Start from a loss in euros",
+          "teach": [
+            "Start a business case from a loss in euros, not from a technology.\n\nFor example: the bottleneck, the machine that limits the output of the whole line, loses 400 hours a year to unplanned stops, at €2,000 margin per hour, so €800,000. A project that cuts that by 20% is worth €160,000 a year. Benefits only count when they become money: freed hours count if you sell more, or cut shifts or overtime."
+          ],
+          "why": [
+            "A technology has no value until it removes a loss someone already pays for. Starting from the loss in euros fixes what the project is worth and where it must work, which is at the bottleneck."
+          ],
+          "simpler": [
+            "Before buying a bigger pump, ask how much water you lose with the old one and what that costs. If the leak costs little, the pump is not worth it. A business case starts from the leak in euros, not from the pump."
+          ],
+          "ask": [
+            "r1"
+          ]
+        },
+        {
+          "id": "tco",
+          "title": "Count all the costs",
+          "teach": [
+            "Count all the costs over three to five years.\n\nSensors and gateways are often the small part. Integration with MES and ERP, network and security work, licences per machine or user per year, internal people’s time, training and ongoing support are the big part. Compare the total cost of ownership (TCO), not the purchase price."
+          ],
+          "why": [
+            "A sensor is paid for once, but connecting, securing, licensing and supporting it, and training people, continue every year. The price tag shows the first cost; the total over the years shows what you really carry."
+          ],
+          "simpler": [
+            "The purchase price of a car is only the start. Fuel, insurance, tyres and repairs come every year and often add up to more. Comparing the total cost of ownership is like comparing cars by what they cost over several years, not by the sticker."
+          ],
+          "ask": [
+            "r0"
+          ]
+        },
+        {
+          "id": "pilot",
+          "title": "A pilot that can scale",
+          "teach": [
+            "A good pilot covers one line or a few machines, includes the bottleneck, measures a baseline (today’s performance, before any change) before it starts, has success criteria agreed in advance, and runs to a fixed end, often 8 to 12 weeks.\n\nBuild it on the architecture you would scale, with security approved. Otherwise you end up in pilot purgatory: pilots that work but never scale."
+          ],
+          "why": [
+            "A pilot is a cheap test of whether the benefit is real. A baseline lets you see what changed, and success criteria agreed in advance stop anyone redefining success afterwards."
+          ],
+          "simpler": [
+            "A pilot is a taste test before cooking for the whole party. Weigh yourself before the diet, not after, or you cannot tell whether it worked. Agree what counts as success before you start. Cook the test dish in the kitchen you will use later, or it proves nothing."
+          ],
+          "example": {
+            "kind": "faded",
+            "text": "A project team presents a business case: connect 25 machines for €250,000 in hardware and set-up. Benefit: “an industry benchmark of 10% OEE improvement”, worth €1.2 million a year, so a payback of two and a half months. Licences, internal hours and security work are not in the case.\n\nThe rollout plan connects all 25 machines in one go. The sponsor asks you whether to approve it.",
+            "ask": "What would you do next?",
+            "reveal": "Advise against approving it as written.\n\nReplace the benchmark with the client’s own baseline: which losses, on which machines, and who will act on them. Count benefits only where they become money: on the bottleneck, or as overtime or shifts saved. Add the missing costs: licences (for example €100 per machine per month is €30,000 a year for 25 machines), integration, internal hours and security.\n\nThen propose a pilot on three machines including the bottleneck, with a measured baseline, agreed success criteria, a 10-week end date and security sign-off before anything connects. Scale only if the pilot pays."
+          },
+          "ask": [
+            "r2"
+          ]
+        },
+        {
+          "id": "security",
+          "title": "OT security",
+          "teach": [
+            "OT security is not optional. Network segmentation splits the network into zones with controlled connections (the IEC 62443 approach); keep PLCs off the internet; send data out through a DMZ, a buffer zone between plant and office networks; and control remote access.\n\nThe EU NIS2 directive, Dutch law since 15 August 2026 through the Cybersecurity Act, widens these duties for many manufacturers (see Cybersecurity, eng.cyber). Involve OT security early: if they see the project late, they stop it late."
+          ],
+          "why": [
+            "Control systems were built to run safely, not to defend against attackers, so they must be kept away from the internet and from the office network. Zones with few controlled gates limit what a break-in can reach."
+          ],
+          "simpler": [
+            "Think of a castle with an inner courtyard. The valuable rooms sit behind their own door, and visitors from town wait in a gatehouse in between. Segmentation puts the control systems behind such doors, and the DMZ is the gatehouse where data are handed over."
+          ],
+          "ask": [
+            "r3"
+          ]
+        },
+        {
+          "id": "adoption",
+          "title": "Adoption on the floor",
+          "teach": [
+            "A dashboard nobody uses produces nothing. Operators need to see value, such as less paperwork and fewer arguments about the numbers; a daily meeting must use the data; and the data must not be used to blame people.\n\nThe question that exposes a weak rollout: “Who will do something different on Monday because of this data, and in which meeting?”"
+          ],
+          "why": [
+            "People use a system when it helps them in their own work and stop when it is used against them. A dashboard that nobody opens changes nothing, however accurate it is."
+          ],
+          "simpler": [
+            "A new tool is like a new route to work. People take it only if it is clearly easier for them. If it also seems to be a way for the boss to check on them, they will avoid it. Show what is in it for them, and use the data in the daily meeting."
+          ],
+          "ask": [
+            "r4",
+            "c0"
+          ]
+        }
       ],
-      "example": {
-        "kind": "faded",
-        "text": "A project team presents a business case: connect 25 machines for €250,000 in hardware and set-up. Benefit: “an industry benchmark of 10% OEE improvement”, worth €1.2 million a year, so a payback of two and a half months. Licences, internal hours and security work are not in the case.\n\nThe rollout plan connects all 25 machines in one go. The sponsor asks you whether to approve it.",
-        "ask": "What would you do next?",
-        "reveal": "Advise against approving it as written.\n\nReplace the benchmark with the client’s own baseline: which losses, on which machines, and who will act on them. Count benefits only where they become money: on the bottleneck, or as overtime or shifts saved. Add the missing costs: licences (for example €100 per machine per month is €30,000 a year for 25 machines), integration, internal hours and security.\n\nThen propose a pilot on three machines including the bottleneck, with a measured baseline, agreed success criteria, a 10-week end date and security sign-off before anything connects. Scale only if the pilot pays."
-      },
       "said": "What engineers say: “The sensors are the cheap part. The expensive part is getting people to act on the data every day.”",
       "recall": [
         {
-          "q": "A platform licence costs €120 per machine per month. What does it cost per year for 25 machines?",
-          "number": 36000,
-          "tolerance": 100,
-          "unit": "€",
-          "hint": "Multiply the monthly price by the number of machines and by the months in a year.",
-          "why": "€120 × 25 machines × 12 months = €36,000 a year, every year."
+          "q": "A platform licence is paid per machine per month, while the sensors are bought once. Why must the licence be in the business case from the start?",
+          "why": "A licence of €120 per machine per month is €36,000 a year for 25 machines, every year. Over three to five years it can add up to more than the sensors.",
+          "options": [
+            "It is a one-off cost like the sensors, so a yearly line is not needed",
+            "It returns yearly, so over several years it can exceed the hardware",
+            "It is paid from the IT budget, so it falls outside the project",
+            "It drops in price as years pass, so it can be left out at the start"
+          ],
+          "answer": "It returns yearly, so over several years it can exceed the hardware"
         },
         {
           "q": "A project frees 300 hours a year on a machine that is not the bottleneck and has spare capacity. What is the money benefit?",
@@ -2266,6 +2713,48 @@ export default {
           ],
           "answer": "Segment the network and send data out through a DMZ",
           "why": "Zones and a DMZ keep control systems apart from the office network and the internet."
+        },
+        {
+          "q": "Which of these help a rollout of machine data succeed on the floor? Select all that apply.",
+          "kind": "all",
+          "options": [
+            "Operators see less paperwork or fewer arguments about the numbers",
+            "The data are used to find out who made the most mistakes",
+            "A daily meeting that uses the data",
+            "The whole plant is connected before the first results are in",
+            "Someone can say who will act differently on Monday, and in which meeting"
+          ],
+          "answers": [
+            "Operators see less paperwork or fewer arguments about the numbers",
+            "A daily meeting that uses the data",
+            "Someone can say who will act differently on Monday, and in which meeting"
+          ],
+          "why": "People adopt data that help them, in a meeting that uses them. Blaming people and connecting everything before there is a result both push the floor away."
+        }
+      ],
+      "practice": [
+        {
+          "q": "Match each term to its meaning.",
+          "kind": "match",
+          "pairs": [
+            [
+              "Baseline",
+              "Today’s performance, measured before any change"
+            ],
+            [
+              "Pilot purgatory",
+              "Pilots that work but never scale"
+            ],
+            [
+              "Network segmentation",
+              "Splitting the network into zones with controlled connections"
+            ],
+            [
+              "DMZ",
+              "A buffer zone between the plant and office networks"
+            ]
+          ],
+          "why": "A baseline lets you see what changed, pilot purgatory is what a pilot built for show ends up in, and segmentation and the DMZ keep the plant network apart."
         }
       ],
       "situation": {
