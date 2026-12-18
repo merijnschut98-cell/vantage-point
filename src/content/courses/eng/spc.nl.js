@@ -9,12 +9,12 @@ export default {
         {
           "q": "Twee operators meten hetzelfde onderdeel met hetzelfde meetmiddel en lezen 0,01 mm uit elkaar af. Wat zegt dat waarschijnlijk?",
           "options": [
-            "Elke meting heeft een eigen variatie, dus een meting is het onderdeel plus een fout",
-            "Eén van de twee operators meet verkeerd en moet bijgeschoold worden",
-            "Het onderdeel valt buiten de tolerantie, want twee metingen horen gelijk te zijn",
-            "Het meetmiddel is kapot en moet meteen vervangen worden"
+            "Meten heeft een eigen variatie: een meting is het onderdeel plus een meetfout",
+            "Eén van de twee operators meet verkeerd, dus die operator moet bijgeschoold worden op het meetmiddel",
+            "Het onderdeel valt waarschijnlijk buiten de tolerantie, want beide operators horen hetzelfde te lezen",
+            "Het meetmiddel is waarschijnlijk versleten en moet tegen een master gecontroleerd of vervangen worden"
           ],
-          "answer": "Elke meting heeft een eigen variatie, dus een meting is het onderdeel plus een fout",
+          "answer": "Meten heeft een eigen variatie: een meting is het onderdeel plus een meetfout",
           "why": "Meten is een proces met een eigen variatie: de persoon, het meetmiddel en de methode voegen elk een beetje toe. Twee eerlijke metingen die iets verschillen zijn normaal, en een meetmiddelstudie vertelt hoe groot de spreiding is."
         }
       ],
@@ -2664,12 +2664,12 @@ export default {
         {
           "q": "Een meetmiddel heeft tijd voor 10 metingen per uur. Plan A is één subgroep van 10 stuks, één keer per uur. Plan B zijn subgroepen van 2 stuks, vijf keer per uur. Welk plan ziet een proces dat gaat driften meestal eerder?",
           "options": [
-            "Plan A, want 10 stuks geven een nauwkeuriger beeld van het proces",
-            "Plan B, want vaker kijken vindt een verandering eerder, ook met minder stuks per keer",
-            "Geen van beide: ze meten evenveel stuks, dus ze vinden een drift even snel",
-            "Geen van beide: een drift is niet te zien zonder de hele productie uit te zetten"
+            "Plan A, want 10 stuks tegelijk geven een nauwkeuriger beeld van het proces",
+            "Plan B, want vaker kijken vindt een verandering eerder, ook met minder stuks",
+            "Beide vinden het ongeveer even snel, want beide plannen meten 10 stuks per uur",
+            "Geen van beide laat een drift betrouwbaar zien, tenzij er veel meer dan 10 stuks per uur worden gemeten"
           ],
-          "answer": "Plan B, want vaker kijken vindt een verandering eerder, ook met minder stuks per keer",
+          "answer": "Plan B, want vaker kijken vindt een verandering eerder, ook met minder stuks",
           "why": "Een drift wordt bij de eerstvolgende controle na het begin gevonden, dus vaker controleren vangt hem eerder. Kleine subgroepen die vaak worden genomen verslaan meestal grote die zelden worden genomen, omdat er minder stuks op het spel staan tussen controles."
         }
       ],

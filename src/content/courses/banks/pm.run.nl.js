@@ -201,7 +201,7 @@ export default {
       level: 4,
       source: { lesson: 'pm.run.rescope', quote: 'Er zijn meestal meer opties dan doorgaan of stoppen.' },
       kind: 'all',
-      q: 'Een magazijnproject heeft veel van zijn verwachte waarde verloren. Welke opties heeft de opdrachtgever naast ongewijzigd doorgaan of stoppen? Kies alles wat past.',
+      q: 'Een magazijnproject heeft veel van zijn verwachte waarde verloren. Welke van deze zijn echte opties voor de opdrachtgever? Kies alles wat past.',
       options: ['Ongewijzigd doorgaan, omdat het plan was goedgekeurd', 'De scope verkleinen tot het deel met de meeste waarde', 'Het budget verhogen tot het oorspronkelijke rendement terug is', 'Pauzeren tot een voorwaarde vervuld is', 'Bijsturen naar een ander doel dat wel waarde heeft'],
       answers: ['De scope verkleinen tot het deel met de meeste waarde', 'Pauzeren tot een voorwaarde vervuld is', 'Bijsturen naar een ander doel dat wel waarde heeft'],
       why: 'Er zijn meestal meer opties dan doorgaan of stoppen: de scope verkleinen tot het deel met de meeste waarde, pauzeren tot een voorwaarde vervuld is, of bijsturen naar een ander doel dat wel waarde heeft. Ongewijzigd doorgaan alleen omdat het plan was goedgekeurd is vasthouden aan een gekozen koers, en een groter budget brengt het verloren rendement niet terug.',

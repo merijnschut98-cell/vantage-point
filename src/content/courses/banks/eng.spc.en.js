@@ -124,8 +124,8 @@ export default {
       level: 1,
       source: { lesson: "eng.spc.limits", quote: "With fewer than about 20 values, treat limits as provisional." },
       q: "You start a control chart on a new line and have the first 8 readings. A colleague wants to freeze the control limits today. What do you say?",
-      options: ["Fine: three-sigma limits are exact after any number of readings", "Use them, but treat them as provisional and recalculate when about 20 or more readings are in", "Use the spec limits instead until the line has run for a year", "Wait until there are 100 readings before even plotting a point"],
-      answer: "Use them, but treat them as provisional and recalculate when about 20 or more readings are in",
+      options: ["Fine: limits from 8 readings are as reliable as limits from 80, so freeze them", "Not yet: treat them as provisional and recalculate once about 20 readings are in", "Use the spec limits as control limits, which do not depend on the number of readings", "Plot nothing yet: wait until about 100 readings are in, so that the limits are solid"],
+      answer: "Not yet: treat them as provisional and recalculate once about 20 readings are in",
       why: "Limits from few readings are shaky. With fewer than about 20 values, treat the limits as provisional and recalculate when more data come in. The spec limits are the voice of the customer, not of the process, and waiting for 100 readings before plotting loses the early information.",
     },
     {

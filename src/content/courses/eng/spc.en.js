@@ -9,12 +9,12 @@ export default {
         {
           "q": "Two operators measure the same part with the same gauge and read it 0.01 mm apart. What does that tell you most likely?",
           "options": [
-            "Every measurement has some variation of its own, so a reading is the part plus an error",
-            "One of the two operators measures wrongly and has to be retrained",
-            "The part is out of tolerance, because two readings should be identical",
-            "The gauge is broken and has to be replaced straight away"
+            "Measuring has variation of its own: a reading is the part plus a measurement error",
+            "One of the two operators measures wrongly, so that operator needs retraining on the gauge",
+            "The part is probably out of tolerance, since both operators should read the same value",
+            "The gauge is probably worn out and should be checked against a master or replaced"
           ],
-          "answer": "Every measurement has some variation of its own, so a reading is the part plus an error",
+          "answer": "Measuring has variation of its own: a reading is the part plus a measurement error",
           "why": "Measuring is a process with its own variation: the person, the gauge and the method all add a little. Two honest readings that differ a bit are normal, and a gauge study tells you how big the scatter is."
         }
       ],
@@ -2664,12 +2664,12 @@ export default {
         {
           "q": "A gauge has time for 10 measurements an hour. Plan A is one subgroup of 10 parts, once an hour. Plan B is subgroups of 2 parts, five times an hour. Which plan usually spots a process that starts to drift sooner?",
           "options": [
-            "Plan A, since 10 parts give a more exact picture of the process",
-            "Plan B, since looking more often finds a change sooner, even with fewer parts each time",
-            "Neither: they measure the same number of parts, so they find a drift equally fast",
-            "Neither: a drift cannot be seen without plotting the whole production"
+            "Plan A, since 10 parts at a time give a more exact picture of the process",
+            "Plan B, since looking more often finds a change sooner, even with fewer parts",
+            "Both find it at about the same time, because both plans measure 10 parts an hour",
+            "Neither plan shows a drift reliably unless far more than 10 parts an hour are measured"
           ],
-          "answer": "Plan B, since looking more often finds a change sooner, even with fewer parts each time",
+          "answer": "Plan B, since looking more often finds a change sooner, even with fewer parts",
           "why": "A drift is found at the next check after it starts, so more frequent checks catch it sooner. Small subgroups taken often usually beat big ones taken rarely, because fewer parts are at risk between checks."
         }
       ],

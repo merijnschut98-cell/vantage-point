@@ -124,8 +124,8 @@ export default {
       level: 1,
       source: { lesson: "eng.spc.limits", quote: "Met minder dan zo’n 20 waarden zijn de grenzen voorlopig." },
       q: "Je start een regelkaart op een nieuwe lijn en hebt de eerste 8 metingen. Een collega wil de regelgrenzen vandaag vastzetten. Wat zeg je?",
-      options: ["Prima: driesigmagrenzen zijn exact na elk aantal metingen", "Gebruik ze, maar behandel ze als voorlopig en reken opnieuw als er zo’n 20 of meer metingen zijn", "Gebruik in plaats daarvan de specgrenzen tot de lijn een jaar heeft gedraaid", "Wacht tot er 100 metingen zijn voordat je zelfs maar een punt uitzet"],
-      answer: "Gebruik ze, maar behandel ze als voorlopig en reken opnieuw als er zo’n 20 of meer metingen zijn",
+      options: ["Prima: grenzen uit 8 metingen zijn net zo betrouwbaar als uit 80, dus zet ze vast", "Nog niet: behandel ze als voorlopig en reken opnieuw zodra er zo’n 20 metingen zijn", "Gebruik de specgrenzen als regelgrenzen, want die hangen niet af van het aantal metingen", "Zet nog niets uit: wacht tot er zo’n 100 metingen zijn, zodat de grenzen stevig zijn"],
+      answer: "Nog niet: behandel ze als voorlopig en reken opnieuw zodra er zo’n 20 metingen zijn",
       why: "Grenzen uit weinig metingen zijn wankel. Met minder dan zo’n 20 waarden zijn de grenzen voorlopig: reken opnieuw als er meer data zijn. De specgrenzen zijn de stem van de klant, niet van het proces, en wachten op 100 metingen voor je iets uitzet verliest de vroege informatie.",
     },
     {
