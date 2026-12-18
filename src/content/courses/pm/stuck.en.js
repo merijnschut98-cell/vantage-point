@@ -385,12 +385,12 @@ export default {
         {
           "q": "You are looking for the pattern behind slipping actions. Which question helps most?",
           "options": [
-            "Who slips, on what kind of work, and since when?",
-            "Who drew up the action list and when?",
+            "Who slips, on what kind of work, since when?",
+            "Who drew up the action list, and on which date?",
             "How many actions are on the list in total?",
-            "Which actions were committed longest ago?"
+            "Which actions were committed to the longest time ago?"
           ],
-          "answer": "Who slips, on what kind of work, and since when?",
+          "answer": "Who slips, on what kind of work, since when?",
           "why": "Who, what kind of work and since when show whether it sits with a person, a kind of work or the whole system."
         }
       ],
@@ -638,7 +638,7 @@ export default {
         {
           "q": "Orders for the project keep waiting. Which cause you found can someone still change this week?",
           "options": [
-            "The culture here is not geared to speed",
+            "The culture here is not geared to fast turnaround",
             "People have no time for project work",
             "Only the manager may sign and is often away",
             "Purchasing is simply not motivated"
@@ -1079,7 +1079,7 @@ export default {
         {
           "q": "A supplier reports that tomorrow’s delivery will not arrive and you do not yet know why. What do you put in your first message to the client?",
           "options": [
-            "A full analysis of the cause, with the evidence",
+            "A full analysis of the cause, with the evidence attached",
             "An apology and a promise it won’t happen again",
             "What you know, what you do now, when you say more",
             "Reassurance that it is under control"
@@ -1091,7 +1091,7 @@ export default {
           "q": "A client asks how long a job will take, and you only have an estimate with a low and a high value. What do you say?",
           "options": [
             "Give the average, as if it were already fixed",
-            "Say nothing, until you are sure what it will be",
+            "Say nothing for now, until you are sure what it will be",
             "Give the highest value, so the client is happy",
             "The range, with what it depends on and when it narrows"
           ],
@@ -1321,11 +1321,11 @@ export default {
           "q": "Which request to a busy senior is easiest to answer?",
           "options": [
             "A question whether there is ever time to look together",
-            "Context, what you tried, your question and when you need it",
+            "Context, what you tried, your question, your deadline",
             "A long e-mail with the whole history of the project",
             "A request to take the problem over for a while"
           ],
-          "answer": "Context, what you tried, your question and when you need it",
+          "answer": "Context, what you tried, your question, your deadline",
           "why": "Then the senior has nothing to work out and can see right away whether a short reply is enough."
         },
         {
@@ -1858,7 +1858,7 @@ export default {
           "options": [
             "Cut it up: analyse the technology, try out the adoption",
             "Treat the whole project as a complex problem",
-            "First analyse the adoption until it is fully clear",
+            "First analyse the adoption until it is fully worked out",
             "Hand the whole project to the technical expert"
           ],
           "answer": "Cut it up: analyse the technology, try out the adoption",
@@ -1973,7 +1973,7 @@ export default {
           "q": "A department head whose support you need says “yes” in every meeting, but does nothing. What is the best first step?",
           "options": [
             "Call them out on it in the next meeting",
-            "Go straight to the sponsor with the problem",
+            "Go straight to the sponsor and hand over the problem",
             "Ask them for a one-on-one conversation and listen",
             "Work around them through their own people"
           ],
@@ -2086,7 +2086,7 @@ export default {
           "q": "A manager fears the project will make their department look bad. What helps least?",
           "options": [
             "Listening to what they really fear",
-            "Agreeing how the numbers will be presented",
+            "Agreeing how and by whom the numbers will be presented",
             "Giving yet another presentation on the benefits",
             "Letting them see the numbers first"
           ],
@@ -2319,7 +2319,7 @@ export default {
             "Explain calmly why the delay isn’t your fault",
             "Promise to do your very best to make it work",
             "Slow down, acknowledge it, say when you’ll call back",
-            "Escalate immediately to their boss for support"
+            "Escalate immediately to their own boss to get support"
           ],
           "answer": "Slow down, acknowledge it, say when you’ll call back",
           "why": "Calm and a clear moment to return beats defending or promising in the heat of it."
@@ -2591,11 +2591,11 @@ export default {
           "q": "A commitment stays untouched, even after a one-on-one conversation. How do you bring it to the steering group?",
           "options": [
             "As an accusation, so the room sees who is stopping it",
-            "Don’t bring it up, solve it outside the steering group",
-            "As a fact with its consequence, and whether the decision stands",
+            "Don’t bring it up, solve it outside the steering group itself",
+            "As a fact with its effect, and whether the decision stands",
             "Through a colleague of that person, so you spare them"
           ],
-          "answer": "As a fact with its consequence, and whether the decision stands",
+          "answer": "As a fact with its effect, and whether the decision stands",
           "why": "That keeps it about the decision, not the person, and lets the steering group choose."
         },
         {
@@ -2624,7 +2624,7 @@ export default {
           "q": "After a steering group you notice something in a manager’s behaviour. Which signal fits a pocket veto best?",
           "options": [
             "A commitment without name and date, with new questions after it",
-            "An open objection with arguments during the steering group",
+            "An open objection with arguments, made during the steering group",
             "Minutes that reflect what was decided in the room",
             "A manager who names a date and a person at the decision"
           ],
@@ -2722,7 +2722,7 @@ export default {
           "q": "Two department heads have disagreed about your project for weeks, and each is right from the point of view of their own goals. What usually works best?",
           "options": [
             "Work out a compromise you believe in yourself",
-            "Side with the department that has the most influence",
+            "Side with the department that has the most influence here",
             "Keep mediating until they work it out together",
             "Put the choice to their common boss, together with both"
           ],
@@ -2860,7 +2860,7 @@ export default {
           "q": "Two departments keep clashing over the same project. What is often the structural solution?",
           "options": [
             "Changing a KPI or introducing a shared goal",
-            "Having one of the two heads replaced",
+            "Having one of the two heads replaced by someone else",
             "Making the project smaller and simpler",
             "An extra weekly meeting with both heads"
           ],
@@ -2873,7 +2873,7 @@ export default {
             "Each hears a coloured version; you become the problem",
             "The two heads get too much contact with each other",
             "The common boss hears about it too late",
-            "The project gets too much attention from management"
+            "The project gets too much attention from senior management"
           ],
           "answer": "Each hears a coloured version; you become the problem",
           "why": "Every message passes through your filter, so nobody hears the other directly and each picture is coloured."
@@ -3087,7 +3087,7 @@ export default {
         {
           "q": "Which request to the sponsor is the most concrete?",
           "options": [
-            "“Could you support the project a bit more in the coming weeks?”",
+            "“Could you support the project a little more strongly in the coming weeks?”",
             "“Will you say on Monday that the planners are free one day a week?”",
             "“Do you have time sometime this month to catch up?”",
             "“Would you keep a close eye on the team’s progress?”"
@@ -3132,7 +3132,7 @@ export default {
           "q": "What is a typical mistake in dealing with your sponsor?",
           "options": [
             "Informing the sponsor only when the project can no longer be saved",
-            "Sending a paragraph the day before with the decision you want",
+            "Sending a paragraph the day before with the decision you want to ask for",
             "Asking for a decision with a name and date attached",
             "Recording what the sponsor commits to and coming back to it"
           ],
@@ -3379,7 +3379,7 @@ export default {
           "options": [
             "Making it bigger than it is, so people see through it",
             "Showing it on the board for the whole team",
-            "Choosing it together with the people who do the work",
+            "Choosing it together with the people who actually do the work",
             "Celebrating it and then setting the next step"
           ],
           "answer": "Making it bigger than it is, so people see through it",
@@ -3597,7 +3597,7 @@ export default {
           "options": [
             "New goal, scope, date, roles, sponsor commitments, checkpoint",
             "A new end date, with the rest of the plan unchanged",
-            "An apology letter to the sponsor, signed by your partner",
+            "An apology letter to the sponsor, signed by you and your partner",
             "A promise from the team to work harder in the last weeks"
           ],
           "answer": "New goal, scope, date, roles, sponsor commitments, checkpoint",
@@ -3839,7 +3839,7 @@ export default {
             "A new vision for the next two years",
             "A list of what went wrong",
             "A few weeks of work with weekly milestones",
-            "A new end date with the same approach"
+            "A new end date with the same approach as before"
           ],
           "answer": "A few weeks of work with weekly milestones",
           "why": "Short and concrete: what must be done in four to six weeks, who does it and how you see it every week."
