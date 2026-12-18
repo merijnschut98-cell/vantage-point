@@ -178,7 +178,7 @@ export default {
       id: "b16",
       topic: "pitch",
       level: 2,
-      source: {"lesson":"speak.voice.stress","quote":"De luisteraar hoort de klemtoon als antwoord op een vraag die hij zich stelt"},
+      source: {"lesson":"speak.voice.stress","quote":"De luisteraar hoort de klemtoon als antwoord op een stille vraag: wie, wat, wanneer"},
       kind: "mc",
       q: "In een overleg vraagt iemand: “Wie belt de leverancier?” Jij antwoordt: “Ik bel de leverancier vandaag.” Welk woord laat je opvallen, zodat je antwoord bij de vraag past?",
       options: ["“bel”","“leverancier”","“ik”","“vandaag”"],

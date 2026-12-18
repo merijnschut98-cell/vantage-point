@@ -178,7 +178,7 @@ export default {
       id: "b16",
       topic: "pitch",
       level: 2,
-      source: {"lesson":"speak.voice.stress","quote":"The listener hears the stress as the answer to a question he is asking himself"},
+      source: {"lesson":"speak.voice.stress","quote":"The listener hears the stress as the answer to a silent question: who, what, when"},
       kind: "mc",
       q: "In a meeting someone asks: “Who is calling the supplier?” You answer: “I am calling the supplier today.” Which word do you stress so that your answer fits the question?",
       options: ["“calling”","“supplier”","“I”","“today”"],
