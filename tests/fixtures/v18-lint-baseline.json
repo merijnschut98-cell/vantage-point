@@ -67,7 +67,7 @@
     "definition": 3
   },
   "pm.stuck": {
-    "offtopic": 36
+    "offtopic": 35
   },
   "pm.lead": {
     "offtopic": 14
@@ -78,15 +78,13 @@
     "offtopic": 31
   },
   "pm.portfolio": {
-    "offtopic": 24
+    "offtopic": 23
   },
   "pm.consult": {
     "offtopic": 1
   },
   "pm.agile": {
-    "offtopic": 43,
-    "definition": 13,
-    "shortstem": 28
+    "offtopic": 33
   },
   "pm.devops": {
     "offtopic": 1
