@@ -703,3 +703,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-18 | perf.kpis level proposal (doc) | opus | - | - | - | 4 topics x 4 levels, 4 old lessons placed, 3 open points; c722028 |
 | 2026-12-18 | Lesson key-length eng.gridplanning, eng.flow | sonnet | 15 | 4 min | 128k | 25/24% to 17/18%, 7c9e4a4 |
 | 2026-12-18 | Review key-length gridplanning, flow | sonnet | - | - | - | 8 key fixes (levelling volume restored, vague keys), 5d8d203 |
+| 2026-12-18 | Lesson key-length pm.formats, pm.devops | sonnet | 28 | 11 min | 141k | 26/25% to 20/16%, d2f07d9 |
+| 2026-12-18 | Review key-length formats, devops | sonnet | - | - | - | 6 fixes in formats (3 distractors made defensible by reason clauses, a lone semicolon, a lost "echt"), d0b28fd |
