@@ -463,7 +463,7 @@ export default {
           options: [
             'American software companies, such as the ones in Silicon Valley',
             'Rugby teams and how they train for matches',
-            'Command structures in the American army after the Second World War',
+            'Software development in government projects in the 1980s',
             'Product development at Honda, Canon, Fuji-Xerox and others',
           ],
           answer: 'Product development at Honda, Canon, Fuji-Xerox and others',
@@ -566,7 +566,7 @@ export default {
           options: [
             'Project management according to PRINCE2',
             'Empiricism and lean thinking',
-            'The waterfall approach',
+            'The Agile Manifesto',
             'Six Sigma',
           ],
           answer: 'Empiricism and lean thinking',
@@ -802,7 +802,7 @@ export default {
       said: 'What you hear from directors: “From now on we do everything agile, the new hall included.”',
       recall: [
         {
-          q: 'When does agile deliver the most?',
+          q: 'A company doubts whether agile suits its projects. In which situation does agile deliver the most?',
           options: [
             'When everything is known up front and nothing changes',
             'When a lot is uncertain about what you make or how',
@@ -824,7 +824,7 @@ export default {
           why: 'The form is there, the substance isn’t: no early feedback and no plan that changes with what you learn.',
         },
         {
-          q: 'What is a stage-gate process?',
+          q: 'A manufacturer develops products with a stage-gate process and wants to fit software iterations into it. Which description fits that process?',
           options: [
             'A four-week sprint with a fixed scope',
             'A test approach that checks software in stages',
@@ -1489,7 +1489,7 @@ export default {
       said: 'What you hear at reviews: “This one is basically done too, just needs a quick test. Shall we show it anyway?”',
       recall: [
         {
-          q: 'Which commitment belongs to the Product Backlog?',
+          q: 'Each artefact in Scrum has a commitment that keeps it focused. Which commitment belongs to the Product Backlog?',
           options: [
             'The Sprint Goal',
             'The Definition of Done',
@@ -1500,7 +1500,7 @@ export default {
           why: 'Product Backlog and Product Goal; Sprint Backlog and Sprint Goal; Increment and Definition of Done.',
         },
         {
-          q: 'Who owns the Sprint Backlog?',
+          q: 'The plan for the coming sprint sits in the Sprint Backlog. Who owns that Sprint Backlog?',
           options: [
             'The Developers',
             'The Product Owner',
@@ -1522,7 +1522,7 @@ export default {
           why: 'It may not be released or shown at the review. That keeps half-done work visible as half-done, like a quality gate at the end of a line. The Product Owner decides where it comes in the order.',
         },
         {
-          q: 'Who may cancel a sprint?',
+          q: 'Halfway through a sprint the Sprint Goal has become pointless and carrying on no longer helps. Who may cancel a sprint?',
           options: [
             'The Scrum Master',
             'Only the Product Owner',
@@ -1709,23 +1709,23 @@ export default {
       said: 'What you hear in teams: “We do Scrum, but without the retrospective. We don’t have time for that.”',
       recall: [
         {
-          q: 'What did the 2020 Scrum Guide replace with “self-managing”?',
+          q: 'How does the team work, according to the 2020 Scrum Guide? What did it replace with “self-managing”?',
           options: [
             'Self-organising',
             'Hierarchical',
             'Directed by the Product Owner',
-            'Project-based',
+            'Directed by the Scrum Master',
           ],
           answer: 'Self-organising',
           why: 'Self-managing goes further: the team decides who does what, when and how.',
         },
         {
-          q: 'What is a proxy Product Owner?',
+          q: 'A team talks about its “proxy Product Owner”. Which description fits that best?',
           options: [
             'A second Product Owner who stands in during holidays',
             'Someone without a mandate who must check every decision',
             'A Product Owner employed by the supplier instead of the client',
-            'A tool that orders the backlog automatically',
+            'A Product Owner who keeps the backlog but never talks to users',
           ],
           answer: 'Someone without a mandate who must check every decision',
           why: 'Every decision then waits on someone else, and the team stands still or guesses.',
@@ -1940,7 +1940,7 @@ export default {
           options: [
             'The role: who wants it',
             'The “I want”: what gets built',
-            'The length: it must fit on one line',
+            'The estimate: how many points the story is worth',
             'The “so that”: why it is needed',
           ],
           answer: 'The “so that”: why it is needed',
@@ -1950,9 +1950,9 @@ export default {
           q: 'What do Ron Jeffries’s three Cs stand for?',
           options: [
             'Card, Conversation, Confirmation',
-            'Cost, Change, Control',
+            'Card, Conversation, Contract',
             'Customer, Contract, Commitment',
-            'Code, Check, Close',
+            'Card, Code, Check',
           ],
           answer: 'Card, Conversation, Confirmation',
           why: 'A card as a reminder, the details from a conversation, and agreements on how you check it works.',
@@ -1974,7 +1974,7 @@ export default {
             'A story that is done and has been shown in the review',
             'A story too big for one sprint, cut up later',
             'A bug with the highest priority on the backlog',
-            'The name of the sprint goal for a release',
+            'The stories that get finished in one sprint',
           ],
           answer: 'A story too big for one sprint, cut up later',
           why: 'Epics keep the overview at headline level; the smaller stories are what the team actually picks up.',
@@ -2623,7 +2623,7 @@ export default {
           why: '4 × 5 = 20 months. The lower end is 0.25 × 5 = 1.25 months: a factor of 16 between low and high.',
         },
         {
-          q: 'What is a probabilistic forecast?',
+          q: 'A steering committee asks for a probabilistic forecast of the delivery date. Which answer is that?',
           options: [
             'A date with a chance attached, such as 85% by 1 March',
             'A date the team will certainly hit, because it is based on data',
@@ -2634,7 +2634,7 @@ export default {
           why: 'The sponsor sees the uncertainty and chooses how much certainty is needed.',
         },
         {
-          q: 'What does Goodhart’s law say?',
+          q: 'A manager rewards teams on their velocity, the numbers rise, but the work does not get better. What does Goodhart’s law say about that?',
           options: [
             'Work expands to fill the time available',
             'Adding people to a late software project makes it later',
@@ -2645,7 +2645,7 @@ export default {
           why: 'People serve the measure, such as estimating more generously to push up velocity. The first option is Parkinson’s law, the second Brooks’s law, the third Murphy’s law.',
         },
         {
-          q: 'Where do the numbers in a Monte Carlo simulation come from?',
+          q: 'You use Monte Carlo to simulate when the backlog will be done. Where do the numbers in that simulation come from?',
           options: [
             'The budget divided by weekly cost',
             'Random weeks drawn from the team’s own history',
@@ -3334,7 +3334,7 @@ export default {
           why: 'Little’s law: 30 / 6 = 5 weeks.',
         },
         {
-          q: 'What does cycle time mean in Kanban?',
+          q: 'A Kanban team reports its cycle time per item. What exactly is being measured?',
           options: [
             'The time per unit at one station on the line',
             'The number of items finished per week',
@@ -3345,7 +3345,7 @@ export default {
           why: 'The first option is Lean cycle time at a station, the third is lead time, which includes waiting before work starts. Agree the definition in every conversation.',
         },
         {
-          q: 'What is work item age?',
+          q: 'An item on the board has been in progress for twelve days and is not done yet. Which description fits the work item age of that item?',
           options: [
             'How long a finished item took',
             'How long an item stays in use after delivery',
@@ -3356,7 +3356,7 @@ export default {
           why: 'The first option is cycle time, which you only know when something is done; age already shows which item is taking too long.',
         },
         {
-          q: 'When does Little’s law not hold well?',
+          q: 'You use Little’s law to predict the lead time. When does it not hold well?',
           options: [
             'When WIP grows substantially over the period',
             'When the team has fewer than five people',
@@ -3574,7 +3574,7 @@ export default {
           why: '0.75 / (1 − 0.75) = 0.75 / 0.25 = 3. At 50% it is 1.',
         },
         {
-          q: 'What is a service level expectation?',
+          q: 'Your team draws up a service level expectation for the steering committee from its own data. Which description fits it?',
           options: [
             'A contract with penalty clauses for a late item',
             'The average cycle time over the last quarter',
@@ -3596,7 +3596,7 @@ export default {
           why: 'A thicker band means more items at once in that step: more goes in than comes out.',
         },
         {
-          q: 'Why do you steer daily on work item age?',
+          q: 'You coach a Kanban team that looks at the board every day. Why do you steer daily on work item age?',
           options: [
             'It reassures the manager that everyone is busy',
             'Cycle time comes only at the end; age warns earlier',

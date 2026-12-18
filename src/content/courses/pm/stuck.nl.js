@@ -3112,7 +3112,7 @@ export default {
             "Bewezen in gecontroleerde experimenten",
             "Consistent in enquêtes van een adviesbureau",
             "Een ervaring van een paar sponsors, zonder onderzoek",
-            "Een eis uit een branchenorm"
+            "Bevestigd door een onafhankelijke meta-analyse van studies naar sponsors"
           ],
           "answer": "Consistent in enquêtes van een adviesbureau",
           "why": "Het beeld is steeds hetzelfde, maar het zijn enquêtes van een commercieel bureau, geen experimenten."

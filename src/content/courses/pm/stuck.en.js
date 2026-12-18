@@ -3112,7 +3112,7 @@ export default {
             "Proven in controlled experiments",
             "Consistent in surveys by a consulting firm",
             "An experience of a few sponsors, without research",
-            "A requirement from an industry standard"
+            "Confirmed by an independent meta-analysis of sponsorship research"
           ],
           "answer": "Consistent in surveys by a consulting firm",
           "why": "The picture is always the same, but these are surveys by a commercial firm, not experiments."

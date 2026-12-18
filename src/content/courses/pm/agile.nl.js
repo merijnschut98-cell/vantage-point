@@ -463,7 +463,7 @@ export default {
           options: [
             'Amerikaanse softwarebedrijven, zoals de bedrijven in Silicon Valley',
             'Rugbyteams en hoe ze trainen voor wedstrijden',
-            'Commandostructuren in het Amerikaanse leger na de Tweede Wereldoorlog',
+            'Softwareontwikkeling bij overheidsprojecten in de jaren tachtig',
             'Productontwikkeling bij onder meer Honda, Canon en Fuji-Xerox',
           ],
           answer: 'Productontwikkeling bij onder meer Honda, Canon en Fuji-Xerox',
@@ -566,7 +566,7 @@ export default {
           options: [
             'Op projectmanagement volgens PRINCE2',
             'Op empirisme en Lean-denken',
-            'Op de watervalaanpak',
+            'Op het Agile Manifesto',
             'Op Six Sigma',
           ],
           answer: 'Op empirisme en Lean-denken',
@@ -802,7 +802,7 @@ export default {
       said: 'Wat je hoort van directeuren: “Vanaf nu doen we alles agile, ook de nieuwe hal.”',
       recall: [
         {
-          q: 'Wanneer levert agile het meest op?',
+          q: 'Een bedrijf twijfelt of agile past bij zijn projecten. In welke situatie levert agile het meest op?',
           options: [
             'Als de eisen vooraf bekend zijn en stabiel blijven',
             'Als er veel onzeker is over wat je maakt of hoe',
@@ -824,7 +824,7 @@ export default {
           why: 'De vorm is er, de inhoud niet: geen vroege feedback en geen plan dat verandert door wat je leert.',
         },
         {
-          q: 'Wat is een stage-gate-proces?',
+          q: 'Een maakbedrijf ontwikkelt producten volgens een stage-gate-proces en wil er software-iteraties in passen. Welke beschrijving past bij dat proces?',
           options: [
             'Een sprint van vier weken met een vaste scope',
             'Een testaanpak die software in fases controleert',
@@ -1489,7 +1489,7 @@ export default {
       said: 'Wat je hoort in reviews: “Deze is eigenlijk ook klaar, alleen nog even testen. Zullen we hem toch laten zien?”',
       recall: [
         {
-          q: 'Welke toezegging hoort bij de Product Backlog?',
+          q: 'Elk artefact in Scrum heeft een toezegging die het scherp houdt. Welke toezegging hoort bij de Product Backlog?',
           options: [
             'Het Sprint Goal',
             'De Definition of Done',
@@ -1500,7 +1500,7 @@ export default {
           why: 'Product Backlog en Product Goal; Sprint Backlog en Sprint Goal; Increment en Definition of Done.',
         },
         {
-          q: 'Van wie is de Sprint Backlog?',
+          q: 'Het plan voor de komende sprint staat in de Sprint Backlog. Van wie is die Sprint Backlog?',
           options: [
             'Van de Developers',
             'Van de Product Owner',
@@ -1522,7 +1522,7 @@ export default {
           why: 'Het mag niet worden opgeleverd of in de review getoond. Zo blijft half werk zichtbaar als half werk, net als bij een kwaliteitspoort aan het eind van een lijn. De Product Owner bepaalt waar het in de volgorde komt.',
         },
         {
-          q: 'Wie mag een sprint afbreken?',
+          q: 'Halverwege een sprint is het Sprint Goal zinloos geworden en doorgaan heeft geen nut meer. Wie mag een sprint afbreken?',
           options: [
             'De Scrum Master',
             'Alleen de Product Owner',
@@ -1709,23 +1709,23 @@ export default {
       said: 'Wat je hoort in teams: “We doen Scrum, maar dan zonder retrospective. Daar hebben we geen tijd voor.”',
       recall: [
         {
-          q: 'Wat werd in de Scrum Guide van 2020 vervangen door “zelfsturend”?',
+          q: 'Hoe werkt het team volgens de Scrum Guide van 2020? Wat werd daarin vervangen door “zelfsturend”?',
           options: [
             'Zelforganiserend, door het team',
             'Hiërarchisch',
             'Gestuurd door de Product Owner',
-            'Projectmatig',
+            'Aangestuurd door de Scrum Master',
           ],
           answer: 'Zelforganiserend, door het team',
           why: 'Zelfsturend gaat verder: het team bepaalt wie wat doet, wanneer en hoe.',
         },
         {
-          q: 'Wat is een proxy Product Owner?',
+          q: 'Een team spreekt over zijn “proxy Product Owner”. Welke omschrijving past daar het best bij?',
           options: [
             'Een tweede Product Owner die invalt in de vakanties',
             'Iemand zonder mandaat die elke beslissing moet navragen',
             'Een Product Owner die bij de leverancier in dienst is in plaats van bij de klant',
-            'Een tool die de backlog automatisch ordent',
+            'Een Product Owner die de backlog beheert maar nooit met gebruikers praat',
           ],
           answer: 'Iemand zonder mandaat die elke beslissing moet navragen',
           why: 'Elk besluit wacht dan op iemand anders, en het team staat stil of gokt.',
@@ -1940,7 +1940,7 @@ export default {
           options: [
             'De rol: wie het wil',
             'Het “wil ik”: wat er gebouwd wordt',
-            'De lengte: het moet op één regel passen',
+            'De schatting: hoeveel punten de story waard is',
             'Het “zodat”: waarom het nodig is',
           ],
           answer: 'Het “zodat”: waarom het nodig is',
@@ -1950,9 +1950,9 @@ export default {
           q: 'Waar staan de drie C’s van Ron Jeffries voor?',
           options: [
             'Card, Conversation, Confirmation',
-            'Cost, Change, Control',
+            'Card, Conversation, Contract',
             'Customer, Contract, Commitment',
-            'Code, Check, Close',
+            'Card, Code, Check',
           ],
           answer: 'Card, Conversation, Confirmation',
           why: 'Een kaartje als geheugensteun, de details uit een gesprek, en afspraken hoe je controleert dat het werkt.',
@@ -1974,7 +1974,7 @@ export default {
             'Een story die af is en in de review is getoond',
             'Een story te groot voor één sprint, die je later knipt',
             'Een bug met de hoogste prioriteit op de backlog',
-            'De naam van het sprintdoel voor een release',
+            'De stories die in één sprint worden afgerond',
           ],
           answer: 'Een story te groot voor één sprint, die je later knipt',
           why: 'Epics houden het overzicht op hoofdlijnen; de kleinere stories zijn wat het team echt oppakt.',
@@ -2623,7 +2623,7 @@ export default {
           why: '4 × 5 = 20 maanden. De ondergrens is 0,25 × 5 = 1,25 maand: een factor 16 tussen laag en hoog.',
         },
         {
-          q: 'Wat is een probabilistische voorspelling?',
+          q: 'Een stuurgroep vraagt om een probabilistische voorspelling van de opleverdatum. Welk antwoord is dat?',
           options: [
             'Een datum met een kans erbij, zoals 85% vóór 1 maart',
             'Een datum die het team zeker haalt, omdat hij op data rust',
@@ -2634,7 +2634,7 @@ export default {
           why: 'De opdrachtgever ziet de onzekerheid en kiest zelf hoeveel zekerheid nodig is.',
         },
         {
-          q: 'Wat zegt de wet van Goodhart?',
+          q: 'Een manager beloont teams op hun velocity, de cijfers stijgen, maar het werk wordt er niet beter van. Wat zegt de wet van Goodhart daarover?',
           options: [
             'Werk dijt uit tot de beschikbare tijd',
             'Mensen toevoegen aan een softwareproject dat uitloopt, vertraagt het verder',
@@ -2645,7 +2645,7 @@ export default {
           why: 'Mensen gaan de maat bedienen, zoals ruimer schatten om de velocity op te krikken. Het eerste antwoord is de wet van Parkinson, het tweede de wet van Brooks, het derde de wet van Murphy.',
         },
         {
-          q: 'Waar komen de getallen in een Monte Carlo-simulatie vandaan?',
+          q: 'Je simuleert met Monte Carlo wanneer de backlog af is. Waar komen de getallen in die simulatie vandaan?',
           options: [
             'Het budget gedeeld door de weekkosten',
             'Willekeurig getrokken weken uit de eigen historie van het team',
@@ -3334,7 +3334,7 @@ export default {
           why: 'Wet van Little: 30 / 6 = 5 weken.',
         },
         {
-          q: 'Wat betekent cycle time in Kanban?',
+          q: 'Een Kanban-team rapporteert zijn cycle time per item. Wat wordt daarmee precies gemeten?',
           options: [
             'De tijd per stuk op één station van de lijn',
             'Het aantal items dat per week afkomt',
@@ -3345,7 +3345,7 @@ export default {
           why: 'De eerste optie is Lean-cyclustijd op een station, de derde is lead time, inclusief wachten voordat het werk begint. Spreek in elk gesprek de definitie af.',
         },
         {
-          q: 'Wat is work item age?',
+          q: 'Een item op het bord is al twaalf dagen in behandeling en nog niet af. Welke omschrijving past bij de work item age van dat item?',
           options: [
             'Hoe lang een afgerond item duurde',
             'Hoe lang een item na levering in gebruik blijft',
@@ -3356,7 +3356,7 @@ export default {
           why: 'De eerste optie is cycle time, die ken je pas als iets af is; leeftijd laat nu al zien welk item te lang duurt.',
         },
         {
-          q: 'Wanneer klopt de wet van Little niet goed?',
+          q: 'Je gebruikt de wet van Little om de doorlooptijd te voorspellen. Wanneer klopt die niet goed?',
           options: [
             'Als de WIP flink groeit in de periode',
             'Als het team minder dan vijf mensen telt',
@@ -3574,7 +3574,7 @@ export default {
           why: '0,75 / (1 − 0,75) = 0,75 / 0,25 = 3. Bij 50% is het 1.',
         },
         {
-          q: 'Wat is een service level expectation?',
+          q: 'Je team stelt uit zijn eigen data een service level expectation op voor de stuurgroep. Welke omschrijving past daarbij?',
           options: [
             'Een contract met boeteclausules voor een te laat item',
             'De gemiddelde cycle time over het afgelopen kwartaal',
@@ -3596,7 +3596,7 @@ export default {
           why: 'Een dikkere band betekent meer items tegelijk in die stap: er gaat meer in dan uit.',
         },
         {
-          q: 'Waarom stuur je dagelijks op work item age?',
+          q: 'Je begeleidt een Kanban-team dat dagelijks naar het bord kijkt. Waarom stuur je dagelijks op work item age?',
           options: [
             'Het stelt de manager gerust dat iedereen bezig is',
             'Cycle time ken je pas aan het eind; leeftijd waarschuwt eerder',
