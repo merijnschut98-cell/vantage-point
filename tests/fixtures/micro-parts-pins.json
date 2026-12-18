@@ -4781,6 +4781,34 @@
       "numbers",
       "fail",
       "sens"
+    ],
+    "eng.cyber.cia": [
+      "triad",
+      "priority",
+      "words",
+      "expected",
+      "plan"
+    ],
+    "eng.cyber.phishing": [
+      "signs",
+      "spear",
+      "ceo",
+      "report",
+      "test"
+    ],
+    "eng.cyber.mfa": [
+      "stuffing",
+      "length",
+      "mfa",
+      "strong",
+      "plant"
+    ],
+    "eng.cyber.leastpriv": [
+      "principle",
+      "roles",
+      "creep",
+      "admin",
+      "ot"
     ]
   }
 }
