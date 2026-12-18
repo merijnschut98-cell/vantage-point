@@ -275,7 +275,7 @@ export default {
         },
         {
           q: 'Waar komt de meeste warmte vandaan die de kunststof smelt?',
-          options: ['Wrijving door de draaiende schroef', 'De verwarmingsbanden om de cilinder', 'De hete matrijs bij het mondstuk', 'De warme lucht uit de droger'],
+          options: ['Wrijving door de draaiende schroef', 'De verwarmingsbanden om de cilinder', 'De hete matrijs bij het mondstuk', 'De hete olie van de hydrauliek'],
           answer: 'Wrijving door de draaiende schroef',
           why: 'De schroef kneedt de kunststof terwijl hij draait; de verwarmingsbanden houden de cilinder vooral op temperatuur.',
         },
@@ -594,13 +594,13 @@ export default {
           why: 'Een case staat of valt met eigen cijfers. Betere herhaalbaarheid geeft minder afkeur, en die besparing kun je zelf meten.',
         },
         {
-          q: 'Welk product is typisch werk voor tweecomponenten-spuitgieten?',
+          q: 'Een fabriek wil twee materialen in één matrijs combineren. Welk product is typisch werk voor tweecomponenten-spuitgieten?',
           options: ['Een eenkleurig PP-krat met deksel', 'Een tandenborstel met een zachte grip', 'Een heldere PC-lens voor een lamp', 'Een glasgevulde nylon motorbeugel'],
           answer: 'Een tandenborstel met een zachte grip',
           why: '2K spuit twee kunststoffen tot één product op één pers, hier hard en zacht.',
         },
         {
-          q: 'Waarom kiezen veel medische spuitgieters voor volelektrische persen?',
+          q: 'Een nieuwe medische spuitgieterij kiest tussen hydraulische en volelektrische persen. Waarom kiezen veel medische spuitgieters voor volelektrisch?',
           options: ['Ze zijn goedkoper in aanschaf', 'Geen olie, schoon en heel herhaalbaar', 'Ze hebben meer sluitkracht', 'Ze hebben geen koelwater nodig'],
           answer: 'Geen olie, schoon en heel herhaalbaar',
           why: 'Zonder hydraulische olie geen lekkage in een schone ruimte, en servomotoren herhalen elke beweging nauwkeurig.',
@@ -923,7 +923,7 @@ export default {
         },
         {
           q: 'Het water komt veel warmer uit de matrijs dan het erin ging. Waar wijst dat op?',
-          options: ['Te weinig doorstroming, door kalk of een knik', 'De matrijstemperatuur staat te laag ingesteld', 'De kunststof is te nat verwerkt', 'De sluitkracht staat te hoog ingesteld'],
+          options: ['Te weinig doorstroming, door kalk of een knik', 'De matrijstemperatuur staat te laag ingesteld', 'De nadruktijd staat te kort ingesteld', 'De sluitkracht staat te hoog ingesteld'],
           answer: 'Te weinig doorstroming, door kalk of een knik',
           why: 'Bij genoeg doorstroming warmt het water maar een paar graden op; een grote stijging betekent dat het te langzaam stroomt om de warmte mee te nemen.',
         },
@@ -1081,7 +1081,7 @@ export default {
           why: 'De holte die het eerst vol is, wordt te hard nagedrukt en de laatste krijgt te weinig: een balansprobleem, geen materiaalprobleem.',
         },
         {
-          q: 'Wat voegt een naaldsluiting toe aan een heetkanaal?',
+          q: 'Een matrijs met een heetkanaal krijgt een naaldsluiting. Wat voegt een naaldsluiting toe aan dat heetkanaal?',
           options: ['Een koudkanaal als extra verdeelblok', 'Een naald die het aanspuitpunt op commando sluit', 'Extra sluitkracht voor de matrijs', 'Een tweede spuitunit naast de eerste'],
           answer: 'Een naald die het aanspuitpunt op commando sluit',
           why: 'De naald geeft een strak aanspuitpunt en laat de insteller bepalen wanneer elke holte vult.',
@@ -1232,8 +1232,8 @@ export default {
           why: 'Een zwaar product bevat veel kunststof per seconde perstijd, dus het materiaal neemt het over van de machinetijd.',
         },
         {
-          q: 'Waarom kost afkeur meer dan alleen het verloren materiaal?',
-          options: ['Het kost ook de perstijd waarin het gemaakt is', 'Afkeur moet aan de klant terugbetaald worden', 'Maalgoed is duurder dan nieuw materiaal', 'Het verhoogt de sluitkracht'],
+          q: 'Een fabriek rekent de kosten van afkeur uit voor een productielijn. Waarom kost afkeur meer dan alleen het verloren materiaal?',
+          options: ['Het kost ook de perstijd waarin het gemaakt is', 'Afkeur moet aan de klant terugbetaald worden', 'Maalgoed is duurder dan nieuw materiaal', 'Het verhoogt de materiaalprijs per kilo'],
           answer: 'Het kost ook de perstijd waarin het gemaakt is',
           why: 'Een afgekeurd product kostte evenveel perstijd als een goed product, dus afkeur drukt ook op de machinepost.',
         },
@@ -1890,7 +1890,7 @@ export default {
           why: 'Een zwaarder type heeft meer kilo’s nodig voor hetzelfde volume. Prijs per stuk is volume maal dichtheid maal prijs per kilo.',
         },
         {
-          q: 'Wat is de hoofdoorzaak van kromtrekken bij glasgevulde producten?',
+          q: 'Een glasgevuld product kromt na het ontvormen. Wat is de hoofdoorzaak van kromtrekken bij glasgevulde producten?',
           options: ['Nat materiaal dat vocht in de smelt brengt', 'Te veel sluitkracht op de matrijshelften', 'Verschillende krimp langs en dwars op de vezels', 'Een te korte cyclus met te weinig koeltijd'],
           answer: 'Verschillende krimp langs en dwars op de vezels',
           why: 'Anisotrope krimp trekt in de ene richting harder aan het product dan in de andere.',
@@ -2563,7 +2563,7 @@ export default {
       recall: [
         {
           q: 'Waarom geeft een DOE meer inzicht dan één instelling tegelijk veranderen?',
-          options: ['Je ziet of instellingen elkaars effect veranderen', 'Je hebt minder runs nodig dan met één instelling', 'Je hoeft de instelling niet apart te veranderen', 'Je kunt de matrijstemperatuur weglaten'],
+          options: ['Je ziet of instellingen elkaars effect veranderen', 'Je hebt minder runs nodig dan met één instelling', 'Je hoeft de instelling niet apart te veranderen', 'Je hoeft de instellingen per run niet meer vast te leggen'],
           answer: 'Je ziet of instellingen elkaars effect veranderen',
           why: 'Veranderen volgens een plan vergelijkt alle combinaties. Een interactie zie je alleen als je instellingen samen verandert.',
         },
@@ -3913,19 +3913,19 @@ export default {
           why: 'De matrijs wordt over alle producten verdeeld die hij maakt. Meer producten betekent minder matrijskosten per stuk.',
         },
         {
-          q: 'Wat vraagt een representatieve PPAP-productierun, tenzij de klant anders afspreekt?',
+          q: 'Een klant vraagt een PPAP-run voor een nieuwe matrijs. Wat vraagt een representatieve productierun, tenzij de klant anders afspreekt?',
           options: ['Minstens 30 producten uit de gereedschapmakerij', 'Minstens 300 opeenvolgende producten op productietempo', 'Eén perfect product per holte', 'Een volle week productie'],
           answer: 'Minstens 300 opeenvolgende producten op productietempo',
           why: 'Het AIAG PPAP-handboek stelt 300 opeenvolgende producten als standaard.',
         },
         {
-          q: 'Wat is het doel van een DFM-review met de klant, vóórdat het staal wordt bewerkt?',
+          q: 'De klant stuurt zijn productontwerp en het staal wordt nog niet bewerkt. Wat is het doel van een DFM-review met de klant?',
           options: ['De pers kiezen die bij het product past', 'Het ontwerp aanpassen zodat het goed te spuiten is', 'De nadruk instellen voor de eerste proef', 'De eerste producten vrijgeven aan de klant'],
           answer: 'Het ontwerp aanpassen zodat het goed te spuiten is',
           why: 'Wijzigingen zijn goedkoop op papier en duur in staal.',
         },
         {
-          q: 'Wat voorspelt een vulsimulatie van het product en de matrijs voordat er staal is?',
+          q: 'Een matrijsmaker draait een vulsimulatie voordat er staal wordt bewerkt. Wat voorspelt die simulatie van het product en de matrijs?',
           options: ['De matrijsprijs en de levertijd', 'Stroming, bindnaden en kromtrekken vooraf', 'De uitkomst van de PPAP-run bij de klant', 'De cyclustijd van de operator in de pers'],
           answer: 'Stroming, bindnaden en kromtrekken vooraf',
           why: 'Ze modelleert het vullen, zodat problemen in het ontwerp worden opgelost.',
@@ -3938,7 +3938,7 @@ export default {
         },
         {
           q: 'Een goedkopere matrijs van ver weg lokt. Welke vraag hoort een manager te stellen?',
-          options: ['Wie betaalt de correcties na T1?', 'Welke kleur krijgt de matrijs?', 'Hoeveel operators staan er bij de pers?', 'Welke pers van de fabriek is het goedkoopst?'],
+          options: ['Wie betaalt de correcties na T1?', 'Welk staalmerk gebruikt de matrijsmaker?', 'Hoeveel operators staan er bij de pers?', 'Welke pers van de fabriek is het goedkoopst?'],
           answer: 'Wie betaalt de correcties na T1?',
           why: 'Een lage prijs kan meer correctierondes en reparaties op afstand betekenen. Die kosten tellen mee in wat de matrijs echt kost.',
         },

@@ -275,7 +275,7 @@ export default {
         },
         {
           q: 'Where does most of the heat that melts the plastic come from?',
-          options: ['Friction from the turning screw', 'The heater bands around the barrel', 'The hot mould at the nozzle', 'The warm air from the dryer'],
+          options: ['Friction from the turning screw', 'The heater bands around the barrel', 'The hot mould at the nozzle', 'The hot oil of the hydraulics'],
           answer: 'Friction from the turning screw',
           why: 'The screw shears the plastic as it turns; the heater bands mainly hold the barrel at temperature.',
         },
@@ -594,13 +594,13 @@ export default {
           why: 'A case stands or falls with your own numbers. Better repeatability means less scrap, and that saving is yours to measure.',
         },
         {
-          q: 'Which part is a typical job for two-component moulding?',
+          q: 'A factory wants to combine two materials in one mould. Which part is a typical job for two-component moulding?',
           options: ['A single-colour PP crate with a lid', 'A toothbrush with a soft grip', 'A clear PC lens for a lamp', 'A glass-filled nylon motor bracket'],
           answer: 'A toothbrush with a soft grip',
           why: '2K moulds two plastics into one part in one press, here hard and soft.',
         },
         {
-          q: 'Why do many medical moulders choose all-electric presses?',
+          q: 'A new medical moulder chooses between hydraulic and all-electric presses. Why do many medical moulders choose all-electric?',
           options: ['They are cheaper to buy', 'No oil, clean and very repeatable', 'They have more clamp force', 'They need no cooling water'],
           answer: 'No oil, clean and very repeatable',
           why: 'No hydraulic oil means no leaks in a clean area, and servo drives repeat every movement precisely.',
@@ -923,7 +923,7 @@ export default {
         },
         {
           q: 'Water leaves the mould much warmer than it went in. What does that suggest?',
-          options: ['Too little flow, through scale or a kink', 'The mould temperature is set too low', 'The plastic was processed too wet', 'The clamp force is set too high'],
+          options: ['Too little flow, through scale or a kink', 'The mould temperature is set too low', 'The holding time is set too short', 'The clamp force is set too high'],
           answer: 'Too little flow, through scale or a kink',
           why: 'With enough flow the water warms only a few degrees; a big rise means it moves too slowly to carry the heat away.',
         },
@@ -1081,7 +1081,7 @@ export default {
           why: 'The cavity that fills first is over-packed and the last one gets too little: a balance problem, not a material problem.',
         },
         {
-          q: 'What does a valve gate add to a hot runner?',
+          q: 'A mould with a hot runner gets a valve gate. What does a valve gate add to that hot runner?',
           options: ['A cold runner as an extra manifold', 'A needle that closes the gate on command', 'Extra clamp force for the mould', 'A second injection unit next to the first'],
           answer: 'A needle that closes the gate on command',
           why: 'The needle gives a clean gate mark and lets the setter control when each cavity fills.',
@@ -1232,8 +1232,8 @@ export default {
           why: 'A heavy part holds a lot of plastic per second of press time, so material takes over from machine time.',
         },
         {
-          q: 'Why does scrap cost more than just the lost material?',
-          options: ['It also costs the press time spent making it', 'Scrap must be paid back to the customer', 'Regrind is more expensive than new material', 'It raises the clamp force'],
+          q: 'A plant works out the cost of scrap for a production line. Why does scrap cost more than just the lost material?',
+          options: ['It also costs the press time spent making it', 'Scrap must be paid back to the customer', 'Regrind is more expensive than new material', 'It raises the material price per kilo'],
           answer: 'It also costs the press time spent making it',
           why: 'A scrapped part took the same press time as a good one, so scrap raises the machine line too.',
         },
@@ -1890,7 +1890,7 @@ export default {
           why: 'A denser grade needs more kilos for the same volume. Price per part is volume times density times price per kilo.',
         },
         {
-          q: 'What is the main cause of warpage in glass-filled parts?',
+          q: 'A glass-filled part warps after ejection. What is the main cause of warpage in glass-filled parts?',
           options: ['Wet material that brings moisture into the melt', 'Too much clamp force on the mould halves', 'Different shrinkage along and across the fibres', 'Too short a cycle with too little cooling'],
           answer: 'Different shrinkage along and across the fibres',
           why: 'Anisotropic shrinkage pulls the part harder in one direction than the other.',
@@ -2563,7 +2563,7 @@ export default {
       recall: [
         {
           q: 'Why does a DOE give more insight than changing one setting at a time?',
-          options: ['You see whether settings change each other’s effect', 'You need fewer runs than with one setting', 'You do not have to measure the results separately', 'You can leave out the mould temperature'],
+          options: ['You see whether settings change each other’s effect', 'You need fewer runs than with one setting', 'You do not have to measure the results separately', 'You no longer have to record the settings of each run'],
           answer: 'You see whether settings change each other’s effect',
           why: 'Changing to a plan compares all combinations. You only see an interaction if you change settings together.',
         },
@@ -3913,19 +3913,19 @@ export default {
           why: 'The mould is spread over all the parts it makes. More parts means less mould cost per part.',
         },
         {
-          q: 'What does a PPAP significant production run require, unless the customer agrees otherwise?',
+          q: 'A customer asks for a PPAP run on a new mould. What does a significant production run require, unless the customer agrees otherwise?',
           options: ['At least 30 parts from the toolroom bench', 'At least 300 consecutive parts at production rate', 'One perfect part from the first cavity', 'A full week of production at the press'],
           answer: 'At least 300 consecutive parts at production rate',
           why: 'The AIAG PPAP manual sets 300 consecutive parts as the default.',
         },
         {
-          q: 'What is the aim of a DFM review with the customer, before any steel is machined?',
+          q: 'The customer sends the part design and no steel has been machined yet. What is the aim of a DFM review with the customer?',
           options: ['Choose the press that suits the part', 'Adjust the design so it moulds well', 'Set the holding pressure for the first trial', 'Approve the first parts for the customer'],
           answer: 'Adjust the design so it moulds well',
           why: 'Changes are cheap on paper and expensive in steel.',
         },
         {
-          q: 'What does a fill simulation predict about the part and the mould before there is steel?',
+          q: 'A mould maker runs a fill simulation before any steel is cut. What does that simulation predict about the part and the mould?',
           options: ['The mould price and the lead time', 'Flow, weld lines and warpage in advance', 'The outcome of the PPAP run at the customer', 'The cycle time of the operator at the press'],
           answer: 'Flow, weld lines and warpage in advance',
           why: 'It models the filling so problems are fixed in the design.',
@@ -3938,7 +3938,7 @@ export default {
         },
         {
           q: 'A cheaper mould from far away is tempting. Which question should a manager ask?',
-          options: ['Who pays for the corrections after T1?', 'What colour does the mould get?', 'How many operators stand at the press?', 'Which press in the plant is cheapest?'],
+          options: ['Who pays for the corrections after T1?', 'Which steel grade does the mould maker use?', 'How many operators stand at the press?', 'Which press in the plant is cheapest?'],
           answer: 'Who pays for the corrections after T1?',
           why: 'A low price can mean more rounds of corrections and repairs at a distance. Those costs count in what the mould really costs.',
         },

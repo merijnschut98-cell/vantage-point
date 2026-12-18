@@ -265,7 +265,7 @@ export default {
         },
         {
           q: 'What happens to the surface finish when you raise the feed?',
-          options: ['It gets smoother', 'Nothing changes', 'It gets rougher', 'It depends on the speed'],
+          options: ['It gets smoother', 'The chip shape changes, the finish stays', 'It gets rougher', 'It depends on the speed'],
           answer: 'It gets rougher',
           why: 'A bigger feed leaves wider, deeper tool marks.',
         },
@@ -330,7 +330,7 @@ export default {
       pre: [
         {
           q: 'You are finish turning a shaft: the last, fine cut. What mainly decides how rough the surface gets?',
-          options: ['The cutting speed', 'The feed and the rounding of the insert’s tip', 'The depth of cut', 'The colour of the coolant'],
+          options: ['The cutting speed', 'The feed and the rounding of the insert’s tip', 'The depth of cut', 'The hardness of the workpiece'],
           answer: 'The feed and the rounding of the insert’s tip',
           why: 'In finish turning the tip of the insert leaves a fine spiral track. The distance between the tracks is the feed; the rounding of the tip decides how deep the grooves are.',
         },
@@ -422,7 +422,7 @@ export default {
         },
         {
           q: 'A shop calculates a theoretical Ra of 1.0 µm for a finishing cut, then measures 1.8 µm on the part. What is the most sensible reaction?',
-          options: ['The formula is wrong, so nobody should use it', 'Normal: the formula assumes a sharp insert and a rigid setup', 'The measuring device must be wrong, because real Ra cannot be above the theory', 'The feed must have been set at double the programmed value'],
+          options: ['The formula does not suit this cut and should be replaced', 'Normal: the formula assumes a sharp insert and a rigid setup', 'The measuring device must be wrong, because real Ra cannot be above the theory', 'The feed must have been set at double the programmed value'],
           answer: 'Normal: the formula assumes a sharp insert and a rigid setup',
           why: 'The formula gives the best case: a sharp insert in a rigid setup. Wear and vibration push the real value up, in practice to about twice the theory.',
         },
@@ -558,14 +558,14 @@ export default {
           why: 'The turret carries tools with their own motor. That lets the machine mill and drill while the part stays in the spindle.',
         },
         {
-          q: 'What does the C-axis do on a turn-mill centre?',
+          q: 'A turn-mill centre has to drill a hole in the side of a turned part. What does the C-axis do for that?',
           options: ['It moves the tool sideways above the centre line', 'It stops the spindle at a set angle for driven tools', 'It pushes the bar forward into the spindle', 'It clamps the part in the spindle'],
           answer: 'It stops the spindle at a set angle for driven tools',
           why: 'Without a C-axis the spindle only spins freely. With one you can stop it at an angle and put holes or flats at fixed places around the part.',
         },
         {
-          q: 'What do you need to run a lathe unmanned at night?',
-          options: ['Just a faster program', 'A higher cutting speed', 'An extra operator on the night shift', 'A bar feeder, short chips and monitored tool life'],
+          q: 'A shop wants to run a lathe unmanned at night. What does it need?',
+          options: ['A shorter cycle time, so the batch finishes sooner', 'A higher cutting speed', 'An extra operator on the night shift', 'A bar feeder, short chips and monitored tool life'],
           answer: 'A bar feeder, short chips and monitored tool life',
           why: 'The bar feeder supplies the material; short chips prevent jams; monitored tool life with sister tools prevents a broken edge in the middle of the night.',
         },
@@ -988,19 +988,19 @@ export default {
           why: 'With a small width of cut the real chip is thinner than the feed per tooth. Raise the feed per tooth and the real chip is as intended again, so the cutter does not scrape.',
         },
         {
-          q: 'What marks climb milling?',
-          options: ['The tooth starts at zero chip thickness and ends thick', 'The tooth starts thick and ends thin', 'The cutter does not spin', 'It works on a lathe, not on a mill'],
+          q: 'You mill a slot and choose between climb and conventional milling. What marks climb milling?',
+          options: ['The tooth starts at zero chip thickness and ends thick', 'The tooth starts thick and ends thin', 'It causes more rubbing and heat at the start of the cut', 'The cutter turns against the feed direction'],
           answer: 'The tooth starts thick and ends thin',
           why: 'Climb: thick in, thin out. That means less rubbing on entry, less heat and a better surface.',
         },
         {
-          q: 'Why does trochoidal milling use a small width of cut?',
+          q: 'You mill a deep slot in steel with a trochoidal path. Why does that path use a small width of cut?',
           options: ['To keep the program shorter and the machine simpler', 'Because the machine cannot handle a larger width of cut', 'To save coolant and make the chips easier to collect', 'Heat and force stay low, so the whole edge can cut at high feed'],
           answer: 'Heat and force stay low, so the whole edge can cut at high feed',
           why: 'Each tooth cuts only briefly, so it cools between bites. That lets you cut deep and fast.',
         },
         {
-          q: 'When do you still choose conventional milling on purpose?',
+          q: 'Modern machines mostly climb mill. When do you still choose conventional milling on purpose?',
           options: ['On an older machine with play in the table drive', 'In aluminium, because the chips are soft', 'On a finishing pass, because it gives a finer surface', 'On a modern CNC machine, because it is stiffer'],
           answer: 'On an older machine with play in the table drive',
           why: 'Climb milling pulls the table forward; with play in the drive it can jerk. Modern CNC machines have almost no such play.',
@@ -1132,13 +1132,13 @@ export default {
           why: 'Each clamping that goes saves set-up time and handling per piece, and removes a chance of a position error between features on different sides.',
         },
         {
-          q: 'What does 3+2 machining mean?',
+          q: 'A supplier offers 3+2 machining on a five-axis machine. What does that mean for the way the part is cut?',
           options: ['Three tools that cut in two passes', 'The five axes move at the same time while cutting', 'The part tilts to a fixed angle, then you mill with X, Y and Z', 'Three setups on a machine with two spindles'],
           answer: 'The part tilts to a fixed angle, then you mill with X, Y and Z',
           why: 'Two rotary axes set the angle, three linear axes mill. The rotary axes stay locked while milling.',
         },
         {
-          q: 'Which part really needs simultaneous five-axis milling?',
+          q: 'A shop with a five-axis machine looks at four parts. Which part really needs simultaneous five-axis milling?',
           options: ['The blades of a pump impeller', 'A rectangular block with four holes', 'A flat plate', 'A shaft with a keyway'],
           answer: 'The blades of a pump impeller',
           why: 'Curved free-form shapes need a cutter that keeps changing its angle; a block is fine with 3+2.',
@@ -1285,7 +1285,7 @@ export default {
         },
         {
           q: 'Why do you use a centre drill or spot drill before drilling?',
-          options: ['To make the hole a little deeper', 'So the twist drill does not wander at the start', 'To use less coolant on the first pass', 'Because the drill would otherwise get too hot'],
+          options: ['To protect the twist drill when it breaks through', 'So the twist drill does not wander at the start', 'To use less coolant on the first pass', 'Because the drill would otherwise get too hot'],
           answer: 'So the twist drill does not wander at the start',
           why: 'The dimple gives the drill’s tip a place straight away, so it does not slide sideways.',
         },
@@ -1743,7 +1743,7 @@ export default {
           why: 'The measured distance runs from the centre to the axis of the hole, a radius. Position is given as a diameter, so 2 × the distance.',
         },
         {
-          q: 'What does a position tolerance of Ø0.1 mean?',
+          q: 'A drawing gives a hole a position tolerance of Ø0.1. What does that mean for where the hole sits?',
           options: ['The hole may be 0.1 mm larger than its nominal size', 'The hole may be 0.1 mm deeper than the drawing says', 'The hole axis must lie within a Ø0.1 cylinder around the exact place', 'The hole may shift 0.1 mm in any direction'],
           answer: 'The hole axis must lie within a Ø0.1 cylinder around the exact place',
           why: 'The tolerance is a diameter: the centre may lie at most 0.05 mm from the exact place, in any direction.',
@@ -1815,7 +1815,7 @@ export default {
       pre: [
         {
           q: 'After a setup (changing a machine over to a new job), why does the setter, the person who prepares the machine, measure the first part before the batch runs?',
-          options: ['It is mostly a customer requirement and not a real need', 'To check that the machine has enough coolant for the batch', 'To let the operator learn the program on the first part', 'One wrong setting, tool or program line can scrap the whole batch'],
+          options: ['Because the customer wants the first part delivered separately', 'To check that the machine has enough coolant for the batch', 'To let the operator learn the program on the first part', 'One wrong setting, tool or program line can scrap the whole batch'],
           answer: 'One wrong setting, tool or program line can scrap the whole batch',
           why: 'A machine repeats exactly what it was told. One wrong number in a setup repeats on every part until someone checks.',
         },
@@ -2221,14 +2221,14 @@ export default {
           why: 'The diameter is two radii, so the error in the diameter is twice the error in the radius. Half of it in the radius offset restores the size.',
         },
         {
-          q: 'What does G43 H5 do?',
+          q: 'A setter reads G43 H5 in the program before the tool makes its first cut. What does that line do?',
           options: ['It selects tool 5', 'It adds the length stored in register 5 to the Z moves', 'It shifts the path by the radius of tool 5', 'It sets the work offset to number 5'],
           answer: 'It adds the length stored in register 5 to the Z moves',
           why: 'G43 switches on tool length compensation; H says which stored length to use.',
         },
         {
           q: 'Tool 5 is in the spindle, but the program calls G43 H3: the length of a tool 40 mm shorter. What happens?',
-          options: ['Nothing, the control checks it', 'The tool stops 40 mm above the part and cuts air', 'The tool goes 40 mm deeper than programmed: a crash', 'Just the spindle speed changes'],
+          options: ['Nothing, the control checks it', 'The tool stops 40 mm above the part and cuts air', 'The tool goes 40 mm deeper than programmed: a crash', 'The control raises an alarm before the tool moves'],
           answer: 'The tool goes 40 mm deeper than programmed: a crash',
           why: 'The control thinks the tool is 40 mm shorter, so it moves the spindle 40 mm further down.',
         },
@@ -2382,14 +2382,14 @@ export default {
           why: 'A new program has never really run before. With slow steps the setter has time to press stop if a movement is wrong.',
         },
         {
-          q: 'What does a post-processor do?',
+          q: 'A programmer switches to another machine and has to pick a different post-processor in CAM. What does a post-processor do?',
           options: ['It measures the first part on the machine', 'It translates the CAM toolpath into the G-code of one machine', 'It checks the program for collisions with the fixture', 'It stores the tool lengths of the machine'],
           answer: 'It translates the CAM toolpath into the G-code of one machine',
           why: 'Each control speaks its own dialect; the post turns one toolpath into that machine’s code.',
         },
         {
           q: 'The simulation showed no collision, but the machine hit a clamp. What is the most likely cause?',
-          options: ['The control made a mistake while reading the program', 'The fixture in the model does not match the real set-up', 'The feed in the program was set too high', 'The coolant was switched off during the move'],
+          options: ['The control made a mistake while reading the program', 'The fixture in the model does not match the real set-up', 'The feed in the program was set too high', 'The simulation ran at a different speed from the machine'],
           answer: 'The fixture in the model does not match the real set-up',
           why: 'A simulation checks against its models; a wrong model gives a false all-clear.',
         },
@@ -2707,7 +2707,7 @@ export default {
         },
         {
           q: 'Which signs point to a worn tool?',
-          options: ['Spindle load rising and sizes drifting', 'The coolant getting colder', 'Faster cycle times', 'Shinier chips'],
+          options: ['Spindle load rising and sizes drifting', 'Spindle load dropping at the same cut', 'Faster cycle times', 'Shinier chips'],
           answer: 'Spindle load rising and sizes drifting',
           why: 'A dull edge needs more force and cuts slightly differently as it wears.',
         },
@@ -2725,7 +2725,7 @@ export default {
         },
         {
           q: 'An operator says the tool-life limit is too low, because the inserts still look fine at the limit. Which question helps most?',
-          options: ['How was the limit set, and how often does an edge break before it?', 'Which insert supplier has the longest list of grades?', 'Can the operator skip the counter on busy days?', 'Is the coolant tank big enough for a longer tool life?'],
+          options: ['How was the limit set, and how often does an edge break before it?', 'Which insert brand do other shops use?', 'Can the operator skip the counter on busy days?', 'Is the coolant tank big enough for a longer tool life?'],
           answer: 'How was the limit set, and how often does an edge break before it?',
           why: 'A limit balances wasted edge life against the risk of a breakage. Knowing how it was set, and how often an edge breaks first, shows whether it can move.',
         },
@@ -2866,20 +2866,20 @@ export default {
           why: 'Tool life reacts strongly to speed, the time per part only in proportion. A little slower therefore gains a lot of tool life for a bit of cycle time.',
         },
         {
-          q: 'What does a small Taylor exponent n mean?',
-          options: ['Tool life hardly depends on speed', 'Tool life reacts strongly to cutting speed', 'The tool is made of ceramic', 'The coolant is too lean'],
+          q: 'A supplier quotes a small Taylor exponent n for an insert. What does that mean on the shop floor?',
+          options: ['Tool life hardly depends on speed', 'Tool life reacts strongly to cutting speed', 'The tool is made of ceramic', 'The tool is too hard for the material'],
           answer: 'Tool life reacts strongly to cutting speed',
           why: 'Tool life changes with the speed ratio to the power 1/n; a small n makes that power large.',
         },
         {
-          q: 'In a standard tool-life test, what is a common end-of-life criterion?',
-          options: ['The insert breaks', 'A flank wear band of 0.3 mm on average', 'The coolant reaches 40 °C', 'The spindle load reaches 100 %'],
+          q: 'A lab runs a tool-life test on a turning insert. What is a common end-of-life criterion?',
+          options: ['The insert breaks', 'A flank wear band of 0.3 mm on average', 'The cutting force doubles compared with a new insert', 'The spindle load reaches 100 %'],
           answer: 'A flank wear band of 0.3 mm on average',
           why: 'ISO 3685 tests commonly use VB 0.3 mm on average, or 0.6 mm at the worst spot.',
         },
         {
           q: 'A machine runs unmanned at night. What prevents a stop when an edge reaches its limit at 2 a.m.?',
-          options: ['A bigger coolant tank for the night shift', 'A sister tool in the magazine that takes over when the counter runs out', 'A lower spindle speed for the tools in the program', 'A longer program that cuts the same part twice'],
+          options: ['A higher feed so the batch is finished before 2 a.m.', 'A sister tool in the magazine that takes over when the counter runs out', 'A lower spindle speed for the tools in the program', 'A longer program that cuts the same part twice'],
           answer: 'A sister tool in the magazine that takes over when the counter runs out',
           why: 'The control switches to the spare by itself; nobody has to be there.',
         },
@@ -3014,7 +3014,7 @@ export default {
           why: 'One part falls with speed, the other two rise. The sum therefore has a lowest point, the economic cutting speed.',
         },
         {
-          q: 'Why does a shorter change time allow a higher economic cutting speed?',
+          q: 'A shop shortens the change time of an insert. Why does a shorter change time allow a higher economic cutting speed?',
           options: ['Because the coolant works better when changes are quick', 'Because each change costs less, so using edges up faster gets cheaper', 'Because the spindle gets more power after a quick change', 'Because the inserts get harder when changes are quick'],
           answer: 'Because each change costs less, so using edges up faster gets cheaper',
           why: 'The change time is part of the cost of every edge; make it smaller and a shorter tool life pays.',
@@ -3026,7 +3026,7 @@ export default {
           why: 'A costly edge is only worth its price if it cuts for longer, so the cheapest tool life gets longer.',
         },
         {
-          q: 'What does tool standardisation mainly bring?',
+          q: 'A shop introduces tool standardisation across all its machines. What does that mainly bring?',
           options: ['Higher cutting speeds for the whole shop', 'Fewer items, fewer changes between jobs and proven cutting data', 'Longer tool life for an edge in the cut', 'No more need for presetting the tools'],
           answer: 'Fewer items, fewer changes between jobs and proven cutting data',
           why: 'The gain is in stock, purchasing, setups and knowledge, not in the cut itself.',
@@ -3205,7 +3205,7 @@ export default {
         },
         {
           q: 'A cast housing sits on four fixed pads and rocks a little. What happens if you simply tighten the clamps?',
-          options: ['The housing sits flat and the part gets better', 'The clamps bend the housing, and it springs back after release', 'The pads wear down and the problem fixes itself', 'The cutting speed has to be raised to make up for it'],
+          options: ['The housing sits flat and the part gets better', 'The clamps bend the housing, and it springs back after release', 'The pads wear down and the problem fixes itself', 'The housing cracks as soon as the clamps are tightened'],
           answer: 'The clamps bend the housing, and it springs back after release',
           why: 'The clamps pull the rocking housing down onto the pads and bend it. Once released it springs back, so the machined size is off.',
         },
@@ -3679,8 +3679,8 @@ export default {
           why: 'Same spread, lower Cpk: the average has moved towards a limit.',
         },
         {
-          q: 'What does in-machine probing do in a closed loop?',
-          options: ['It replaces the first-off check for good', 'It measures a feature in the machine and adjusts the wear offset', 'It cools the spindle during the cut', 'It sets the cutting speed for the tool'],
+          q: 'A machining centre has a probe and runs a closed loop. What does in-machine probing do there?',
+          options: ['It replaces the first-off check for good', 'It measures a feature in the machine and adjusts the wear offset', 'It measures the tool on a presetter outside the machine', 'It flags an off-size feature with an alarm, without correcting'],
           answer: 'It measures a feature in the machine and adjusts the wear offset',
           why: 'Measure, correct, cut: the average is pulled back before parts go out of tolerance.',
         },
@@ -3692,7 +3692,7 @@ export default {
         },
         {
           q: 'A shop keeps its temperature stable all day. Why does that help the accuracy of the parts?',
-          options: ['It keeps the coolant from foaming in the tank', 'Machine and part do not grow and shrink with the air', 'It makes the cutting edges wear more slowly', 'It lets the cutting tools run at a higher speed'],
+          options: ['It keeps the operators more alert, so fewer mistakes are made', 'Machine and part do not grow and shrink with the air', 'It makes the cutting edges wear more slowly', 'It lowers the risk of rust on the part'],
           answer: 'Machine and part do not grow and shrink with the air',
           why: 'Machine and part change size with every degree of room temperature. A steady room keeps both in place.',
         },

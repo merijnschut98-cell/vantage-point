@@ -21,9 +21,7 @@
   "eng.spc": {},
   "eng.reliability": {},
   "eng.machining": {
-    "offtopic": 61,
-    "definition": 18,
-    "shortstem": 24
+    "offtopic": 41
   },
   "eng.joining": {
     "offtopic": 17,
@@ -31,15 +29,11 @@
     "definition": 4
   },
   "eng.moulding": {
-    "offtopic": 32,
-    "shortstem": 9,
-    "definition": 6,
+    "offtopic": 28,
     "duplicate": 0
   },
   "eng.lines": {
-    "offtopic": 33,
-    "shortstem": 11,
-    "definition": 6
+    "offtopic": 30
   },
   "eng.cost": {},
   "eng.itbasics": {},
@@ -57,9 +51,7 @@
     "offtopic": 20
   },
   "eng.switchgear": {
-    "offtopic": 26,
-    "definition": 14,
-    "shortstem": 21
+    "offtopic": 23
   },
   "eng.gridplanning": {
     "offtopic": 19,
