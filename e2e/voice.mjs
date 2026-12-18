@@ -206,7 +206,7 @@ for (const width of [320, 360, 390]) {
   await page.locator('.screen').first().waitFor();
   const topicTitles = await page.evaluate(() => [...document.querySelectorAll('.topic-title')].map((e) => e.textContent.trim()));
   check(topicTitles.some((t) => /Toonhoogte en melodie/.test(t)), `module screen lists the pitch topic: ${JSON.stringify(topicTitles)}`);
-  check(await page.locator('.topics-coming li').count() === 2, 'two topics are still coming');
+  check(await page.locator('.topics-coming li').count() === 0, 'no topic is still coming');
   await page.evaluate((id) => window.__app.go('lesson', { subject: 'speak', moduleId: 'speak.voice', lessonId: id }), PITCH);
   await page.locator('.screen.lesson').waitFor();
   await toVoiceStep(page);

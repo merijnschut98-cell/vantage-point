@@ -1364,5 +1364,1528 @@ export default {
         { term: 'gewicht', def: 'Een rustige, lagere melodie met weinig beweging, voor een besluit of slecht nieuws.' },
       ],
     },
+    {
+      id: 'speak.voice.breath',
+      gist: 'Je stem is uitgeademde lucht die je stembanden laat trillen, dus een rustige, lage ademhaling geeft je stem een goede basis.',
+      title: 'Adem maakt stem',
+      pre: [
+        {
+          q: 'Waar komt het geluid van je stem vandaan?',
+          options: [
+            'Je tong, die het geluid maakt',
+            'Je mond en lippen op zichzelf',
+            'Uitgeademde lucht die je stembanden laat trillen',
+            'Je longen, die zelf gaan trillen en zo de toon maken',
+          ],
+          answer: 'Uitgeademde lucht die je stembanden laat trillen',
+          why: 'Lucht uit je longen stroomt langs je stembanden en zet ze in trilling. Keel, mond en neus geven dat geluid daarna kleur en vorm.',
+        },
+      ],
+      parts: [
+        {
+          id: 'machine',
+          title: 'Longen, stembanden, mond',
+          teach: [
+            'Je stem heeft drie onderdelen. Je longen leveren de lucht. Je stembanden, twee plooien in je strottenhoofd, trillen als die lucht er langs stroomt en maken het geluid. Je keel, mond en neus geven dat geluid kleur en vorm, en je tong en lippen maken er woorden van.\n\nMeer lucht erdoorheen jagen maakt je stem dus niet vanzelf sterker. Een rustige, gelijkmatige luchtstroom werkt beter.',
+          ],
+          why: [
+            'Zonder luchtstroom trillen je stembanden niet, en zonder trilling is er geen toon. Bij een gelijkmatige stroom blijft de trilling gelijkmatig, dus de stem ook.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'lowhigh',
+          title: 'Laag en hoog ademen',
+          teach: [
+            'Bij laag ademen zakt je middenrif naar beneden als je inademt. Je buik en onderste ribben komen een beetje naar buiten en je schouders blijven rustig. Bij hoog ademen til je schouders en borst op, en neem je minder lucht in een kortere adem.\n\nLeg een hand op je buik en een op je borst en adem rustig in. Welke hand beweegt het meest? Voor praten werkt laag ademen meestal beter: het is rustiger en zuiniger.',
+            'Zit of sta met je voeten plat op de grond, je knieën los en je rug lang, zonder stijf te zijn. Je kin staat recht, niet omhoog en niet op je borst, en je schouders hangen. Zo hebben je ribben en middenrif ruimte en staat je keel niet in een knik.\n\nControleer het kort: kun je rustig in- en uitademen en slikken zonder dat iets knelt? Dan zit je goed.',
+          ],
+          why: [
+            'Je middenrif is de grote spier onder je longen. Als hij naar beneden gaat, krijgen je longen ruimte en komt er lucht binnen zonder dat je schouders hoeven te tillen.',
+            'Een ingezakte of strakke houding drukt op je ribben en buik, waardoor je ademruimte kleiner wordt. Een rechte, losse houding laat je middenrif vrij bewegen.',
+          ],
+          ask: ['r1', 'r2', 'c0'],
+        },
+        {
+          id: 'hold',
+          title: 'Een lange sss, dan aaa',
+          teach: [
+            'Adem rustig in, zoals je altijd doet, en laat dan een zachte “sss” lopen zolang dat gemakkelijk gaat. Adem even normaal. Zeg daarna een zachte “aaa” op je comfortabele toon, ook zolang het ontspannen kan. Forceer niets en pers de laatste lucht er niet uit. Word je licht in het hoofd, stop dan en adem gewoon door.\n\nDe app laat zien hoeveel stukken geluid je maakte en hoe lang die ongeveer duurden. Het getal is alleen om later mee te vergelijken, geen norm.',
+          ],
+          why: [
+            'Een gelijkmatige luchtstroom geeft een geluid dat lang en egaal klinkt. Een stem die schokt of snel opraakt, verraadt dat de lucht ongelijkmatig of te snel naar buiten gaat.',
+          ],
+          voice: {
+            kind: 'hold',
+            seconds: 30,
+            measure: ['phrases'],
+            check: ['easyBreath', 'heardBack'],
+            compare: 'none',
+          },
+          ask: ['r3'],
+        },
+        {
+          id: 'warmup',
+          title: 'Warming-up van twee minuten',
+          teach: [
+            'Een korte warming-up maakt je stem soepel voor je gaat spreken. Doe de stappen in deze volgorde, zacht en zonder inspanning. Rek je schouders en nek rustig los. Adem een paar keer laag en rustig. Neurie een zacht “mm” op je comfortabele toon. Laat je lippen bibberen als een motortje en glijd van laag naar hoog. Zeg tot slot een zin hardop met een ruime mond.\n\nVoel je druk of pijn in je keel, ga dan zachter of stop.',
+          ],
+          why: [
+            'Je stem werkt met kleine spieren, en veel stemcoaches en logopedisten laten ze rustig opwarmen voordat ze veel moeten doen. Neuriën en een lipbibber zijn zacht, dus ze belasten je stembanden weinig.',
+          ],
+          ask: ['r4'],
+        },
+        {
+          id: 'listen',
+          title: 'Luister terug',
+          example: {
+            kind: 'worked',
+            text: 'Jorn doet de lange sss en de lange aaa en ziet dat zijn aaa korter duurt dan zijn sss. Hij luistert terug en hoort dat zijn stem aan het eind trilt, en hij merkt dat hij zijn schouders optrekt bij het inademen. De volgende dag ademt hij laag in, laat zijn schouders hangen en neemt zijn tijd. Hij schrijft op: “Mijn stem raakt niet op door te weinig lucht, maar doordat ik te veel in één keer wil.” Het getal is voor hem alleen een vergelijking met gisteren.',
+          },
+          ask: ['r5'],
+        },
+      ],
+      said: 'Wat sprekers zeggen: “Ik merkte pas hoe hoog ik ademde toen ik mijn hand op mijn buik legde.”',
+      recall: [
+        {
+          q: 'Koppel elk onderdeel aan wat het doet.',
+          kind: 'match',
+          pairs: [
+            ['Longen', 'Leveren de lucht'],
+            ['Stembanden', 'Trillen en maken het geluid'],
+            ['Keel, mond en neus', 'Geven het geluid kleur en vorm'],
+            ['Tong en lippen', 'Maken er woorden van'],
+          ],
+          why: 'De lucht komt uit je longen, het geluid ontstaat in je stembanden en de ruimte erboven geeft het vorm. Tong en lippen maken er woorden van.',
+        },
+        {
+          q: 'Wat gebeurt er bij laag ademen?',
+          options: [
+            'Je schouders gaan omhoog en je borst vult zich',
+            'Je houdt je buik strak en vult vooral je borst met lucht',
+            'Je middenrif zakt en je buik komt iets naar buiten',
+            'Je ademt zo diep mogelijk in, tot je longen helemaal vol zitten',
+          ],
+          answer: 'Je middenrif zakt en je buik komt iets naar buiten',
+          why: 'Bij laag ademen zakt je middenrif, zodat je longen ruimte krijgen. Je hoeft niet zo diep mogelijk in te ademen.',
+        },
+        {
+          q: 'Wat hoort bij een houding die helpt? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Schouders opgetrokken, voor houvast',
+            'Voeten plat op de grond',
+            'Een lange rug, zonder stijf te zijn',
+            'Kin omhoog, zodat je keel vrij is',
+          ],
+          answers: ['Voeten plat op de grond', 'Een lange rug, zonder stijf te zijn'],
+          why: 'Voeten op de grond en een lange, losse rug geven je ribben en middenrif ruimte. Opgetrokken schouders en een opgeheven kin spannen je juist aan.',
+        },
+        {
+          q: 'Tijdens de lange “aaa” voel je dat het knijpt in je keel. Wat is de beste reactie?',
+          kind: 'best',
+          options: [
+            'Doorduwen tot de lucht op is',
+            'Nog dieper inademen en het daarna net iets langer volhouden',
+            'Stoppen, rustig doorademen en zachter opnieuw proberen',
+            'Harder gaan, dan knijpt het minder',
+          ],
+          answer: 'Stoppen, rustig doorademen en zachter opnieuw proberen',
+          close: 'Nog dieper inademen en het daarna net iets langer volhouden',
+          why: 'Knijpen, pijn of een licht gevoel in je hoofd zijn signalen om te stoppen. De oefening gaat om een gemakkelijke luchtstroom, niet om de laatste seconde.',
+        },
+        {
+          q: 'Zet de stappen van de warming-up in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Rek je schouders en nek rustig los',
+            'Adem een paar keer laag en rustig',
+            'Neurie zacht een “mm” op je comfortabele toon',
+            'Laat je lippen bibberen en glijd van laag naar hoog',
+            'Zeg een zin hardop met een ruime mond',
+          ],
+          why: 'Eerst het lichaam losmaken en rustig ademen, dan zacht geluid maken, en pas daarna een zin met een ruime mond.',
+        },
+        {
+          q: 'Jorn ziet dat zijn aaa korter duurt dan zijn sss. Wat is voor hem de beste conclusie?',
+          kind: 'best',
+          options: [
+            'Hij moet zijn longen dagelijks trainen tot de twee getallen gelijk zijn',
+            'Hij let op spanning in schouders en keel en vergelijkt met gisteren',
+            'Zijn getal is te laag, dus hij is niet geschikt om te spreken',
+            'Hij neemt een veel diepere adem, zodat hij langer kan',
+          ],
+          answer: 'Hij let op spanning in schouders en keel en vergelijkt met gisteren',
+          close: 'Hij neemt een veel diepere adem, zodat hij langer kan',
+          why: 'Het getal is geen norm. Jorn vergelijkt met zichzelf en kijkt waar hij spant, want dat is wat hij kan veranderen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Vul het ontbrekende woord in.',
+          kind: 'gap',
+          text: 'Bij laag ademen zakt je ___ naar beneden.',
+          accept: ['middenrif'],
+          choices: ['middenrif', 'strottenhoofd', 'schouder', 'tong'],
+          why: 'Het middenrif is de spier onder je longen die bij het inademen naar beneden gaat.',
+        },
+      ],
+      situation: {
+        scene: 'Een collega hoort je voor het eerst in een overleg en zegt: “Je stem klinkt aan het eind van je zinnen alsof je buiten adem bent.”',
+        ask: 'Wat zeg je, en wat ga je doen?',
+        model: 'Dank je, dat is goed om te horen. Ik adem vaak hoog en kort. Ik ga oefenen met laag en rustig ademen voor ik begin.',
+        rubric: [
+          'Je bedankt zonder je te verdedigen',
+          'Je noemt je adem als oorzaak zonder drama',
+          'Je noemt één concrete aanpassing, zoals laag en rustig ademen',
+        ],
+      },
+      sayIt: 'Zeg in een halve minuut hoe je stem ontstaat en wat laag ademen is, alsof je het uitlegt aan een collega.',
+      terms: [
+        {
+          term: 'stembanden',
+          def: 'Twee plooien in je strottenhoofd die trillen als er lucht langs stroomt en zo het geluid maken.',
+        },
+        {
+          term: 'middenrif',
+          def: 'De grote spier onder je longen die bij het inademen naar beneden gaat.',
+        },
+        {
+          term: 'warming-up',
+          def: 'Een korte, zachte reeks oefeningen die je stem soepel maakt voor je gaat spreken.',
+        },
+      ],
+    },
+    {
+      id: 'speak.voice.breathpoints',
+      gist: 'Adem op de plek waar je zin een pauze heeft, niet midden in een zin, en kies die plekken van tevoren.',
+      title: 'Ademen op de pauze',
+      pre: [
+        {
+          q: 'Je leest een lange zin voor en moet halverwege naar adem happen. Wat had je vooraf het best kunnen doen?',
+          options: [
+            'Sneller praten, zodat je er voor het einde bent',
+            'Heel diep inademen en dan zonder ademplek doorpraten',
+            'Ademplekken kiezen bij de komma’s en zinsgrenzen',
+            'De zin zachter lezen, zodat je minder lucht gebruikt',
+          ],
+          answer: 'Ademplekken kiezen bij de komma’s en zinsgrenzen',
+          why: 'Je adem raakt in een vaste tijd op. Kies je vooraf waar je ademt, dan valt die adem samen met een pauze die je luisteraar toch al kan gebruiken.',
+        },
+      ],
+      parts: [
+        {
+          id: 'groups',
+          title: 'Ademgroepen',
+          teach: [
+            'Een ademgroep is het stuk dat je in één adem zegt. Het valt meestal samen met een denkgroep: een stuk met één idee, zoals “de lijn staat stil” of “vanaf morgen om zes uur”. Je adem en je zin horen daar bij elkaar.\n\nEen ademgroep van een paar seconden is voor de meeste luisteraars goed te volgen. Wie alles in één groep perst, gaat sneller praten en raakt buiten adem.',
+          ],
+          why: [
+            'Bij praten adem je langzaam en gelijkmatig uit. Een zin die langer duurt dan je lucht, dwingt je tot haasten, persen of midden in een woord ademen.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'places',
+          title: 'Ademplekken in een tekst',
+          teach: [
+            'Markeer in je tekst waar je ademt. Goede plekken zijn na een punt, na een komma die een stukje afsluit en voor een nieuw idee. Slechte plekken zijn midden in een groep, zoals tussen een lidwoord en zijn zelfstandig naamwoord, of vlak voor het laatste woord van een zin.\n\nZet er een streep bij en lees hardop. Past een stuk niet in één adem? Maak het stuk korter of kies een extra ademplek.',
+          ],
+          why: [
+            'Een adempauze op een zinsgrens klinkt als een bewuste pauze. Een adem midden in een groep breekt de betekenis en klinkt als zoeken of buiten adem zijn.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'long',
+          title: 'Een lange zin in ademgroepen',
+          teach: [
+            'Lees de tekst. Bij elke streep adem je rustig in, met je schouders laag. Praat tussen de strepen in een rustig tempo, zodat elk stuk in één adem past.\n\nDe app laat de lengte van je stukken en de plek van je pauzes zien. Het gaat niet om een mooi getal: luister of je midden in een stuk adem tekortkwam.',
+          ],
+          why: [
+            'Je stem laat je merken waar je adem wringt. Een stuk dat net te lang is, hoor je terug als een stem die naar het eind zakt, trilt of versnelt.',
+          ],
+          voice: {
+            kind: 'read',
+            text: 'Vandaag leggen we de planning voor de komende weken vast, | omdat de nieuwe machine donderdag wordt geleverd, | de operators vrijdag een training krijgen | en de eerste productie maandag om zes uur start. | Als iets daarvan niet lukt, | hoor ik dat graag vandaag nog.',
+            seconds: 50,
+            measure: ['phrases', 'pauses'],
+            check: ['breathAtPauses', 'calmPace'],
+            compare: 'none',
+          },
+          ask: ['r3'],
+        },
+        {
+          id: 'daily',
+          title: 'Je dagelijkse warming-up',
+          teach: [
+            'Een warming-up werkt als je hem vaak doet, niet als hij lang is. Kies vier of vijf onderdelen uit de warming-up van de eerste les en doe ze elke dag op dezelfde plek, bijvoorbeeld in de auto of bij de koffieautomaat voor je eerste overleg.\n\nSchrijf je routine in één zin op. Een routine van twee minuten die je doet, is meer waard dan een van tien minuten die je overslaat.',
+          ],
+          why: [
+            'Een vaste plek en tijd koppelen de oefening aan iets wat je toch al doet. Daardoor hoef je er niet telkens voor te kiezen, en blijft het langer bestaan dan een goed voornemen.',
+          ],
+          ask: ['r4', 'c0'],
+        },
+        {
+          id: 'listen',
+          title: 'Luister terug',
+          example: {
+            kind: 'worked',
+            text: 'Fatma markeert haar weekupdate met streepjes en leest hem voor. Ze ziet dat haar tweede stuk bijna vier seconden langer duurt dan de rest en dat ze daar versnelt. Ze luistert terug en hoort dat ze bij “de nieuwe machine” geen adem neemt. Ze zet een extra streep na “donderdag wordt geleverd” en leest opnieuw. Het stuk is korter en haar tempo is gelijkmatiger. Ze noteert: “Als het te lang is voor één adem, kies ik een plek.”',
+          },
+          ask: ['r5'],
+        },
+      ],
+      said: 'Wat sprekers zeggen: “Ik hoefde alleen maar te weten waar ik mocht ademen.”',
+      recall: [
+        {
+          q: 'Wat is een ademgroep?',
+          options: [
+            'Het aantal woorden dat je per minuut zegt',
+            'Het stuk dat je in één adem zegt, meestal één idee',
+            'Een pauze van een kwart seconde',
+            'De adem die je vlak voor je eerste zin neemt, zo diep als het kan',
+          ],
+          answer: 'Het stuk dat je in één adem zegt, meestal één idee',
+          why: 'Een ademgroep valt meestal samen met een denkgroep, zodat adem en betekenis bij elkaar blijven.',
+        },
+        {
+          q: 'Waar adem je het best? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Midden tussen een lidwoord en zijn zelfstandig naamwoord',
+            'Na een punt',
+            'Op een komma die een stukje afsluit',
+            'Vlak voor het laatste woord van een zin',
+            'Voor een nieuw idee',
+          ],
+          answers: ['Na een punt', 'Op een komma die een stukje afsluit', 'Voor een nieuw idee'],
+          why: 'Goede ademplekken liggen op zinsgrenzen en voor een nieuw idee. Midden in een groep breekt de adem de betekenis.',
+        },
+        {
+          q: 'Zet de stappen om ademplekken te kiezen in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Lees je tekst door en zoek de ideeën',
+            'Zet een streep waar een stuk eindigt',
+            'Lees hardop en kijk of elk stuk in één adem past',
+            'Kort het stuk in of kies een extra ademplek waar het niet past',
+          ],
+          why: 'Eerst de ideeën vinden, dan markeren, dan hardop testen en pas daarna bijstellen waar het niet past.',
+        },
+        {
+          q: 'Midden in je update raak je buiten adem. Wat is de beste aanpak voor de volgende keer?',
+          kind: 'best',
+          options: [
+            'Harder en sneller praten tot het einde',
+            'Een extra ademplek op een zinsgrens in het lange stuk zetten',
+            'Voor je begint extra diep inademen, zodat je lucht tot het eind reikt',
+            'De hele tekst zachter lezen',
+          ],
+          answer: 'Een extra ademplek op een zinsgrens in het lange stuk zetten',
+          close: 'Voor je begint extra diep inademen, zodat je lucht tot het eind reikt',
+          why: 'Een extra ademplek lost het echte probleem op: het stuk is te lang voor één adem. Dieper inademen verlengt het stuk nauwelijks.',
+        },
+        {
+          q: 'Wat maakt een dagelijkse warming-up vol te houden?',
+          options: [
+            'Kort houden en koppelen aan een vaste plek en tijd',
+            'Zo lang mogelijk maken',
+            'Een warming-up van tien minuten doen als het uitkomt',
+            'Af en toe een andere warming-up proberen',
+          ],
+          answer: 'Kort houden en koppelen aan een vaste plek en tijd',
+          why: 'Wat kort is en aan een vast moment hangt, doe je vaker dan een lange oefening die je moet inplannen.',
+        },
+        {
+          q: 'Koppel elk signaal aan wat het betekent in Fatma’s tekst.',
+          kind: 'match',
+          pairs: [
+            ['Je tempo versnelt in een stuk', 'Het stuk is waarschijnlijk te lang voor één adem'],
+            ['Een streep na een afgesloten stukje', 'Een goede ademplek'],
+            ['Een streep midden in een groep', 'Een slechte ademplek'],
+          ],
+          why: 'Een versnelling verraadt een stuk dat te lang is. Strepen horen op de grenzen van ideeën, niet in het midden.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Vul het ontbrekende woord in.',
+          kind: 'gap',
+          text: 'Kies je ademplekken van tevoren, dan valt je adem samen met een ___.',
+          accept: ['pauze'],
+          choices: ['pauze', 'zin', 'toon', 'vraag'],
+          why: 'De adem valt op een pauze, zodat de luisteraar het niet als hijgen hoort.',
+        },
+      ],
+      situation: {
+        scene: 'Je geeft de teamupdate en merkt dat je halverwege een zin buiten adem raakt. Een collega vraagt na afloop of alles goed ging.',
+        ask: 'Wat zeg je, en wat doe je de volgende keer anders?',
+        model: 'Het ging, maar ik raakte buiten adem in de lange zin. Volgende keer markeer ik waar ik adem haal en maak ik die zin in twee stukken.',
+        rubric: [
+          'Je blijft eerlijk en luchtig',
+          'Je noemt de oorzaak: een stuk te lang voor één adem',
+          'Je noemt één concrete aanpassing, zoals een extra ademplek',
+        ],
+      },
+      sayIt: 'Zeg in een halve minuut waar je ademt in een lange zin en waarom dat op een pauze moet vallen, alsof je het uitlegt aan een collega.',
+      terms: [
+        {
+          term: 'ademgroep',
+          def: 'Het stuk dat je in één adem zegt, meestal één idee.',
+        },
+        {
+          term: 'ademplek',
+          def: 'De plek in je tekst waar je kort inademt, het liefst op een pauze.',
+        },
+      ],
+    },
+    {
+      id: 'speak.voice.calm',
+      gist: 'Spanning maakt je adem hoog en kort, een lange uitademing helpt je kalmeren en een herstart midden in een zin geeft je rust terug.',
+      title: 'Adem onder spanning',
+      pre: [
+        {
+          q: 'Vijf minuten voor een belangrijk overleg voel je je hart kloppen. Wat helpt je adem het meest?',
+          options: [
+            'Een paar keer heel diep en snel inademen',
+            'Rustig inademen en langer uitademen dan je inademt',
+            'Je adem even inhouden tot je kalm bent',
+            'Gewoon doorgaan, want je adem past zich vanzelf aan',
+          ],
+          answer: 'Rustig inademen en langer uitademen dan je inademt',
+          why: 'Een lange, rustige uitademing past bij een rustig lichaam, en veel mensen voelen zich er kalmer door. Snel en diep ademen kan je juist onrustig of duizelig maken.',
+        },
+      ],
+      parts: [
+        {
+          id: 'stress',
+          title: 'Wat spanning met je adem doet',
+          teach: [
+            'Onder spanning gaat je lichaam op scherp. Je ademt sneller, hoger in je borst, en je schouders gaan mee omhoog. Je adem wordt korter, dus je zinnen worden korter of je gaat haasten, en je stem klinkt vaak hoger en dunner.\n\nDat is geen zwakte maar een lichaamsreactie. Je kunt haar niet uitzetten, maar je kunt haar wel bijsturen met je adem.',
+          ],
+          why: [
+            'Spanning activeert het deel van je zenuwstelsel dat je klaarmaakt voor actie, en dat verhoogt je ademfrequentie. Een korte, hoge adem geeft je stembanden minder rustige lucht.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'exhale',
+          title: 'Lang uitademen voor een overleg',
+          teach: [
+            'Zit of sta rechtop. Adem rustig in door je neus, zoals je altijd doet, en adem daarna langzaam uit door licht getuite lippen, langer dan je inademde. Doe dat ongeveer een minuut en neem de tijd.\n\nAdem niet dieper of sneller dan normaal: het gaat om de rustige uitademing. Word je licht in het hoofd of tintelen je handen, ga dan gewoon weer normaal ademen.',
+          ],
+          why: [
+            'Bij een lange uitademing vertraagt je hartslag meestal een beetje, en veel mensen voelen zich daarna rustiger. Onderzoek naar langzaam ademen is bemoedigend, maar de effecten zijn bescheiden en verschillen per persoon.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'reset',
+          title: 'Herstart halverwege',
+          teach: [
+            'Merk je dat je gejaagd klinkt, dan onderbreek je jezelf niet met een excuus. Je maakt je zinsstuk af, houdt twee tellen stil, laat de lucht rustig uit en neemt dan een rustige adem. Daarna ga je verder met een iets lagere, rustigere stem.\n\nLees de tekst en doe de herstart bij twee strepen: stil, uitademen, inademen, verder. De app laat je tempo en je pauzes zien. Of je na de stilte rustiger verderging, hoor je zelf bij het terugluisteren.',
+          ],
+          why: [
+            'Twee tellen stilte geven je lichaam tijd om de adem te laten zakken. De luisteraar hoort daar een pauze en geen paniek, en jij begint het volgende stuk rustiger.',
+          ],
+          voice: {
+            kind: 'read',
+            text: 'We hebben drie dingen nodig voor de overdracht. | Eén: de werkinstructie moet vrijdag klaar zijn. | Twee: de operators krijgen maandag een korte uitleg. | Drie: ik wil woensdag een korte terugkoppeling van jullie. | Als er iets onduidelijk is, | hoor ik dat nu.',
+            seconds: 60,
+            measure: ['pace', 'pauses'],
+            check: ['calmStart', 'breathAtPauses'],
+            compare: 'previous',
+          },
+          ask: ['r3'],
+        },
+        {
+          id: 'before',
+          title: 'Vijf minuten voor een MT-update',
+          example: {
+            kind: 'faded',
+            text: 'Het is tien voor negen. Om negen uur geef je de MT-update. Je voelt je hart kloppen en je adem zit hoog. Je hebt nog vijf minuten en staat in de gang bij de koffieautomaat.',
+            ask: 'Wat doe je in die vijf minuten met je adem, en wat doe je als je halverwege je update gejaagd gaat klinken?',
+            reveal: 'Je loopt rustig naar de zaal, laat je schouders zakken en doet ongeveer een minuut de lange uitademing, zonder dieper of sneller te ademen. Loop je eerste zin nog eens na. In de update maak je een zinsstuk af, houd je twee tellen stil en adem je rustig uit en in voor je verdergaat. Zo blijft je stem rustiger en hoort niemand een gat, alleen een pauze.',
+          },
+          ask: ['r4', 'r5', 'c0'],
+        },
+      ],
+      said: 'Wat sprekers zeggen: “Zodra ik wist dat ik even stil mocht zijn, werd ik rustiger.”',
+      recall: [
+        {
+          q: 'Je merkt vlak voor een overleg dat je gespannen bent. Wat doet die spanning meestal met je adem en je zinnen?',
+          options: [
+            'Je ademt trager en dieper',
+            'Je adem blijft rustig en gelijk, maar je stem wordt vanzelf harder en voller',
+            'Je ademt hoger, sneller en korter, en je zinnen worden korter',
+            'Je ademt vooral lang uit door je mond',
+          ],
+          answer: 'Je ademt hoger, sneller en korter, en je zinnen worden korter',
+          why: 'Spanning zet je lichaam op scherp, en dat laat je hoger en korter ademen. Je stem krijgt daardoor minder rustige lucht.',
+        },
+        {
+          q: 'Zet de stappen van de lange uitademing in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Zit of sta rechtop',
+            'Adem rustig in door je neus',
+            'Adem langzaam uit door licht getuite lippen, langer dan je inademde',
+            'Herhaal dit ongeveer een minuut in je eigen tempo',
+          ],
+          why: 'Eerst een rustige houding, dan een gewone inademing, dan de lange uitademing, en dat een minuut lang herhalen.',
+        },
+        {
+          q: 'Je doet de lange uitademing voor een overleg. Wat klopt daarover? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Je ademt dieper dan normaal in',
+            'Je ademt langer uit dan in',
+            'Je gaat gewoon door als je licht in het hoofd wordt',
+            'Je ademt weer normaal als het tintelt of duizelt',
+            'Veel mensen voelen zich er rustiger door',
+          ],
+          answers: [
+            'Je ademt langer uit dan in',
+            'Je ademt weer normaal als het tintelt of duizelt',
+            'Veel mensen voelen zich er rustiger door',
+          ],
+          why: 'De oefening draait om een rustige, lange uitademing, niet om diep of snel ademen. Bij duizeligheid of tintelen ga je terug naar gewoon ademen.',
+        },
+        {
+          q: 'Midden in je update merk je dat je gejaagd klinkt. Wat is de beste herstart?',
+          kind: 'best',
+          options: [
+            'Sneller praten om de tijd in te halen',
+            'Jezelf kort excuseren en de zin helemaal opnieuw beginnen',
+            'Zin afmaken, twee tellen stil, rustig uit- en inademen',
+            'Je adem inhouden tot je rustig bent',
+          ],
+          answer: 'Zin afmaken, twee tellen stil, rustig uit- en inademen',
+          close: 'Jezelf kort excuseren en de zin helemaal opnieuw beginnen',
+          why: 'Een stilte met een rustige adem klinkt als een pauze en kost je geen geloofwaardigheid. Een excuus trekt juist de aandacht naar je zenuwen.',
+        },
+        {
+          q: 'Koppel elk moment aan wat je met je adem doet.',
+          kind: 'match',
+          pairs: [
+            ['Vijf minuten voor het overleg', 'Ongeveer een minuut lang uitademen'],
+            ['Midden in een gejaagde zin', 'Afmaken, stil zijn, rustig uit en in'],
+            ['Tussen twee punten', 'Een rustige adem op de pauze'],
+          ],
+          why: 'Voor het overleg stuur je je adem bij met de lange uitademing. Tijdens het spreken doe je dat met een korte stilte op een pauze.',
+        },
+        {
+          q: 'Je neemt halverwege een zin twee tellen stilte voor een herstart. Waarom hoort de luisteraar daar meestal geen paniek in?',
+          options: [
+            'Omdat je de luisteraar eerst hardop uitlegt waarom je even stopt',
+            'Omdat een stilte van een paar tellen als een pauze klinkt',
+            'Omdat je verdergaat met een zachtere stem',
+            'Omdat je sneller verdergaat',
+          ],
+          answer: 'Omdat een stilte van een paar tellen als een pauze klinkt',
+          why: 'Luisteraars horen een korte stilte meestal als rust. Pas een excuus of haast laat horen dat er iets misgaat.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Vul het ontbrekende woord in.',
+          kind: 'gap',
+          text: 'Bij de lange uitademing adem je ___ uit dan in.',
+          accept: ['langer'],
+          choices: ['langer', 'korter', 'harder', 'dieper'],
+          why: 'Het gaat om de rustige, lange uitademing, niet om een diepere of snellere adem.',
+        },
+      ],
+      situation: {
+        scene: 'Vijf minuten voor je update loop je met een collega mee naar de zaal. Je collega zegt: “Je ziet er gespannen uit.”',
+        ask: 'Wat zeg je, en wat doe je met je adem?',
+        model: 'Klopt, een beetje. Ik adem even rustig uit en neem een minuut om te komen. Daarna ben ik weer scherp.',
+        rubric: [
+          'Je erkent de spanning zonder drama',
+          'Je noemt een rustige uitademing',
+          'Je blijft kort en vriendelijk',
+        ],
+      },
+      sayIt: 'Zeg in een halve minuut wat spanning met je adem doet en hoe je je adem rustig maakt voor een overleg, alsof je het uitlegt aan een collega.',
+      terms: [
+        {
+          term: 'uitademing',
+          def: 'Het deel van je ademhaling waarin de lucht naar buiten gaat, en waarin je stem klinkt.',
+        },
+        {
+          term: 'herstart',
+          def: 'Een korte stilte midden in een zin waarin je rustig uit- en inademt voor je verdergaat.',
+        },
+      ],
+    },
+    {
+      id: 'speak.voice.voiceday',
+      gist: 'Een hele dag spreken belast je stem, dus plan rust, water en zacht stemgebruik in en let op waarschuwingssignalen.',
+      title: 'Je stem een hele dag',
+      pre: [
+        {
+          q: 'Je begeleidt drie dagen workshops. Wat is voor je stem het slimst?',
+          options: [
+            'De hele dag zo hard praten dat ook de achterste rij je goed kan horen',
+            'Rustmomenten en water inplannen en de groep zelf laten werken',
+            'Je keel schrapen als hij schor wordt',
+            'Pas water drinken als je keel pijn doet',
+          ],
+          answer: 'Rustmomenten en water inplannen en de groep zelf laten werken',
+          why: 'Net als andere spieren raken je stemspieren moe van langdurig gebruik. Rust en een gemakkelijke manier van spreken houden ze langer fit.',
+        },
+      ],
+      parts: [
+        {
+          id: 'load',
+          title: 'Een dag workshops: belasting en rust',
+          teach: [
+            'Een hele dag praten is zware belasting voor je stem, zeker in een lawaaierige of droge ruimte. Plan rust in: korte stiltes tussendoor, groepsopdrachten waarin jij niet praat, en na een zware dag een avond zonder lange telefoongesprekken als dat kan.\n\nDrink regelmatig water. Water dat je drinkt komt niet langs je stembanden, maar stemdeskundigen raden breed aan om goed gehydrateerd te blijven, ook al is het bewijs bescheiden.',
+          ],
+          why: [
+            'Je stembanden trillen honderd keer per seconde of vaker, en bij lang spreken doen ze dat uren achter elkaar. Rustmomenten laten ze herstellen, zoals bij andere spieren.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'signs',
+          title: 'Waarschuwingssignalen en wanneer hulp',
+          teach: [
+            'Let op signalen dat je stem overbelast is: een schorre of ruwe stem, een droge of branderige keel, pijn bij het praten, een stem die zwakker wordt tegen het eind van de dag of die wegvalt. Eén schorre dag na een lange dag of een verkoudheid is meestal geen reden tot zorg. Rust uit en spaar je stem.',
+            'Blijft je stem langer dan ongeveer drie weken schor, neem dan contact op met je huisarts, zeker als je rookt, veel alcohol drinkt of ouder bent dan 50. Neem eerder contact op bij veel pijn, moeite met slikken, bloed ophoesten, een knobbel in je hals of een stem die zonder duidelijke reden plotseling wegvalt. Bij moeite met ademen bel je meteen de huisarts, of 112 als het ernstig is. De huisarts kan je doorverwijzen naar een KNO-arts of een logopedist. Dit is algemene informatie, geen medisch advies.',
+          ],
+          why: [
+            'Een stem die schor, pijnlijk of zwak wordt, laat zien dat je stembanden en de spieren eromheen overbelast zijn. Het lichaam geeft dit signaal om je te laten sparen.',
+            'Een stem die weken schor blijft, kan een oorzaak hebben die rust alleen niet oplost, en een arts kan dat controleren. Een logopedist kan helpen als je stemgebruik zelf het probleem is.',
+          ],
+          ask: ['r1', 'r2'],
+        },
+        {
+          id: 'floor',
+          title: 'Niet schreeuwen op de vloer',
+          teach: [
+            'Op een lawaaierige vloer ga je vanzelf harder en vaak hoger praten. Dat is de natuurlijke reactie op lawaai, het Lombard-effect, maar het slijt je stem. Schreeuwen helpt bovendien weinig: je woorden worden er vaak niet duidelijker van.\n\nLoop liever naar de ander toe en praat van dichtbij. Vraag aandacht met een gebaar of een signaal, gebruik een microfoon voor een grotere groep, of zoek een rustiger hoek.',
+          ],
+          why: [
+            'Lawaai overstemt je geluid, dus je lichaam duwt automatisch meer lucht en spanning in je stem. Van dichtbij praten maakt de afstand kleiner, zodat je minder kracht nodig hebt.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'compare',
+          title: 'Ochtend en eind van de dag',
+          teach: [
+            'Doe de sirene op “oe” aan het begin van je werkdag en nog eens aan het eind, zacht en zonder te knijpen. Neem beide op dezelfde plek en op dezelfde afstand van je telefoon op.\n\nDe app laat de twee beelden naast elkaar zien. Het is geen medische meting: telefoonopnames zijn daarvoor niet nauwkeurig genoeg. Jij luistert: klinkt het eind van de dag zwakker, ruwer of lager? Dan was het een zware dag.',
+          ],
+          why: [
+            'Een vermoeide stem klinkt vaak ruwer en bereikt minder gemakkelijk de hoge of zachte tonen. Twee opnames op dezelfde manier naast elkaar laten dat het best horen.',
+          ],
+          voice: {
+            kind: 'glide',
+            seconds: 20,
+            measure: ['pitch'],
+            check: ['steadyTone', 'heardBack'],
+            compare: 'previous',
+          },
+          ask: ['r4'],
+        },
+        {
+          id: 'kaizen',
+          title: 'Voorbeeld: een kaizenweek begeleiden',
+          example: {
+            kind: 'faded',
+            text: 'Je begeleidt een kaizenweek van vijf dagen. Elke dag sta je acht uur in een lawaaierige hal met een groep van twaalf mensen. Op woensdag merk je dat je stem aan het eind van de middag schor klinkt.',
+            ask: 'Wat pas je aan voor donderdag en vrijdag, en wanneer ga je naar de huisarts?',
+            reveal: 'Je plant meer stiltes in: opdrachten waarin jij niet praat en een pauze zonder gesprek. Je loopt naar de groep toe, praat zacht van dichtbij en gebruikt een microfoon voor de grote momenten. Je drinkt water en schraapt je keel niet. Meestal herstelt je stem na een paar dagen rust. Blijft hij langer dan ongeveer drie weken schor, dan ga je naar je huisarts, en eerder bij veel pijn of moeite met slikken.',
+          },
+          ask: ['r5', 'c0'],
+        },
+      ],
+      said: 'Wat sprekers zeggen: “Pas toen ik rust inplande, hield mijn stem de hele week.”',
+      recall: [
+        {
+          q: 'Je begeleidt een dag vol workshops en wilt je stem sparen. Welke aanpak past daar het beste bij?',
+          options: [
+            'Zo hard praten dat iedereen je hoort',
+            'Korte rustmomenten zonder praten en regelmatig water',
+            'Je keel schrapen tegen de droogte',
+            'Doorpraten en pas rusten als je stem echt helemaal wegvalt',
+          ],
+          answer: 'Korte rustmomenten zonder praten en regelmatig water',
+          why: 'Rust laat je stemspieren herstellen. Schrapen en doorzetten tot de stem wegvalt belasten ze juist extra.',
+        },
+        {
+          q: 'Welke signalen laten zien dat je stem overbelast kan zijn? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Een stem die na de koffie weer normaal klinkt',
+            'Pijn bij het praten',
+            'Een stem die zwakker wordt tegen het eind van de dag',
+            'Een schorre of ruwe stem',
+          ],
+          answers: [
+            'Pijn bij het praten',
+            'Een stem die zwakker wordt tegen het eind van de dag',
+            'Een schorre of ruwe stem',
+          ],
+          why: 'Pijn, zwakte en een ruwe stem zijn signalen van overbelasting. Een stem die gewoon normaal klinkt, geeft geen signaal.',
+        },
+        {
+          q: 'Je bent al meer dan drie weken schor. Wat is de beste volgende stap?',
+          kind: 'best',
+          options: [
+            'Meer water drinken en doorgaan zoals je deed',
+            'Naar de huisarts gaan, die zo nodig doorverwijst',
+            'Harder praten om je stem te trainen',
+            'Een paar dagen helemaal niet praten en dan weer zien',
+          ],
+          answer: 'Naar de huisarts gaan, die zo nodig doorverwijst',
+          close: 'Een paar dagen helemaal niet praten en dan weer zien',
+          why: 'Schor blijven langer dan ongeveer drie weken is een reden voor een arts, ook als je je verder goed voelt. Wachten of doorzetten lost het niet op.',
+        },
+        {
+          q: 'Op een lawaaierige vloer kun je dichterbij gaan staan of harder gaan praten. Waarom helpt dichterbij meer?',
+          options: [
+            'Je hebt minder kracht nodig om gehoord te worden',
+            'Je stem klinkt dan hoger en helderder',
+            'De ander luistert dan beter naar je',
+            'Het lawaai om je heen wordt zachter als je dichterbij staat',
+          ],
+          answer: 'Je hebt minder kracht nodig om gehoord te worden',
+          why: 'Dichtbij is de afstand kleiner, dus je stem hoeft minder te overbruggen. Het lawaai zelf blijft hetzelfde.',
+        },
+        {
+          q: 'Zet de stappen van je ochtend-en-avondvergelijking in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Neem ’s ochtends de sirene op',
+            'Doe aan het eind van de dag dezelfde sirene op dezelfde plek',
+            'Bekijk de twee beelden naast elkaar',
+            'Luister of het eind van de dag zwakker of ruwer klinkt',
+          ],
+          why: 'Eerst twee opnames op dezelfde manier, dan naast elkaar kijken en tot slot zelf luisteren, want de app meet niet medisch.',
+        },
+        {
+          q: 'Koppel elke situatie aan wat je ermee doet.',
+          kind: 'match',
+          pairs: [
+            ['Lawaai op de vloer', 'Van dichtbij praten of een microfoon gebruiken'],
+            ['Een droge stem na een lange dag', 'Rust, water en niet schrapen'],
+            ['Schor langer dan ongeveer drie weken', 'Contact met de huisarts'],
+          ],
+          why: 'Voor elk signaal past een andere stap: aanpassen op de vloer, rust bij moeheid en de huisarts als het aanhoudt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een collega zegt na een lange werkdag: “Mijn stem is schor en praten doet een beetje pijn.” Wat is een verstandige eerste reactie?',
+          options: [
+            'Gewoon doorpraten, want een schorre stem hoort bij een lange werkdag',
+            'Juist harder praten, zodat de stem went aan de belasting',
+            'Een zuurtje nemen en flink de keel schrapen om het los te maken',
+            'Rust aanraden, en de huisarts als het aanhoudt of erger wordt',
+          ],
+          answer: 'Rust aanraden, en de huisarts als het aanhoudt of erger wordt',
+          why: 'Pijn en schorheid zijn een reden om te sparen. Houdt het aan of wordt het erger, dan hoort een huisarts ernaar te kijken.',
+        },
+      ],
+      situation: {
+        scene: 'Een collega die ook workshops geeft, is al twee weken schor en praat elke dag door. Je krijgt de vraag: “Hoort dat er gewoon bij?”',
+        ask: 'Wat zeg je, zonder medisch advies te geven?',
+        model: 'Dat hoort er niet vanzelf bij. Spaar je stem een paar dagen, en als het na een week of drie nog niet over is, ga dan naar je huisarts. Die kan kijken of er iets anders speelt.',
+        rubric: [
+          'Je blijft vriendelijk en geeft geen diagnose',
+          'Je noemt rust en sparen',
+          'Je noemt de huisarts als het aanhoudt',
+        ],
+      },
+      sayIt: 'Zeg in een halve minuut hoe je je stem spaart op een lange dag en wanneer je naar de huisarts gaat, alsof je het uitlegt aan een collega.',
+      terms: [
+        {
+          term: 'logopedist',
+          def: 'Een deskundige in stem en spraak die je kan leren je stem anders te gebruiken.',
+        },
+        {
+          term: 'Lombard-effect',
+          def: 'De automatische neiging om in lawaai harder, en vaak hoger, te gaan praten.',
+        },
+      ],
+    },
+    {
+      id: 'speak.voice.volume',
+      gist: 'Een stem die draagt is niet luider maar gerichter: rustige adem, een klank naar voren en duidelijke medeklinkers.',
+      title: 'Volume en projectie',
+      pre: [
+        {
+          q: 'Je moet een kleine zaal met je stem bereiken. Wat helpt het meest?',
+          options: [
+            'Schreeuwen tot de achterste rij je hoort',
+            'Je stem op de achterste rij richten, rustig en met duidelijke medeklinkers',
+            'Heel zacht praten, zodat de zaal vanzelf stil wordt en beter gaat luisteren',
+            'Sneller praten, zodat je medeklinkers verloren gaan',
+          ],
+          answer: 'Je stem op de achterste rij richten, rustig en met duidelijke medeklinkers',
+          why: 'Een stem die draagt, komt meer van helderheid dan van kracht. Schreeuwen kost je stem veel en maakt woorden vaak juist minder duidelijk.',
+        },
+      ],
+      parts: [
+        {
+          id: 'loud',
+          title: 'Volume is niet schreeuwen',
+          teach: [
+            'Volume is hoe hard je klinkt. Projectie is dat je stem de luisteraar bereikt zonder dat je hoeft te forceren. Bij projectie richt je je stem op de plek waar je luisteraar zit, adem je rustig en gelijkmatig uit en spreek je duidelijk.\n\nJe hoeft dus niet harder te worden dan je lichaam prettig vindt. Een stem die op de achterste rij is gericht, draagt ook zonder dat je schreeuwt.',
+          ],
+          why: [
+            'Geluid wordt zwakker naarmate de afstand groter wordt, en een gespannen stem vermoeit je snel. Door je stem te richten en gelijkmatig door te ademen, blijft hij dragen zonder dat je keel het zware werk doet.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'hum',
+          title: 'Klank: neuriën naar voren',
+          teach: [
+            'Klank is wat je stem kleur en draagkracht geeft. Hij ontstaat in je keel, mond en neus. Neurie zacht een lange “mmm” en voel waar het trilt. Zoek de plek waar het kriebelt, bij je lippen en je neus: dat noemen we een stem naar voren.\n\nZeg daarna met dezelfde kriebel “mmm-ja, goedemorgen”. De app kan klank niet meten. Hij laat alleen zien welk deel van de opname je geluid maakte. Het gevoel beoordeel je zelf.',
+          ],
+          why: [
+            'Het geluid van je stembanden wordt in keel, mond en neus versterkt, zoals een gitaarkast een snaar versterkt. Een kriebel bij je lippen is een bruikbaar gevoel om op te sturen, geen bewijs.',
+          ],
+          voice: {
+            kind: 'hold',
+            seconds: 15,
+            measure: ['phonation'],
+            check: ['frontHum', 'easyBreath'],
+            compare: 'none',
+          },
+          ask: ['r1'],
+        },
+        {
+          id: 'jaw',
+          title: 'Kaak, lippen en medeklinkers',
+          teach: [
+            'Veel mensen praten met een bijna gesloten mond en een stijve kaak. Dat dempt je klank en maakt woorden onduidelijk. Laat je kaak los zakken, zodat de klinkers ruimte krijgen, en gebruik je lippen en tong actief voor de medeklinkers, zoals p, t, k, s en f.\n\nMedeklinkers dragen veel van wat de luisteraar nodig heeft om woorden te herkennen. Een luide stem met slappe medeklinkers blijft onduidelijk, een rustige stem met scherpe medeklinkers wordt verstaan.',
+          ],
+          why: [
+            'Medeklinkers hebben weinig geluidsenergie, dus ze verdwijnen als eerste in lawaai of op afstand. Toch heeft de luisteraar ze nodig om woorden van elkaar te onderscheiden.',
+          ],
+          ask: ['r2', 'r3', 'c0'],
+        },
+        {
+          id: 'distance',
+          title: 'Dezelfde zin op drie afstanden',
+          teach: [
+            'Lees de tekst drie keer. Eerst alsof je tegen iemand naast je praat, dan tegen iemand aan de overkant van een tafel, dan tegen iemand aan het eind van de zaal. Je schreeuwt niet. Je richt je stem verder weg, met rustige adem en duidelijkere medeklinkers.\n\nDe app laat per keer het volume zien, in verhouding tot je eigen opname. Dat zijn relatieve getallen, want telefoons verschillen. Houd je telefoon steeds op dezelfde plek.',
+          ],
+          why: [
+            'Je stem moet verder dragen als de luisteraar verder weg zit, dus je past je inzet aan de afstand aan. Door het drie keer te doen leert je lichaam wat bij welke afstand hoort.',
+          ],
+          voice: {
+            kind: 'read',
+            text: 'Goedemorgen, welkom bij de start van de dag. | We beginnen over vijf minuten. | Zijn jullie er klaar voor?',
+            seconds: 60,
+            measure: ['volume'],
+            check: ['carries', 'clearWords'],
+            compare: 'none',
+          },
+          ask: ['r4'],
+        },
+        {
+          id: 'listen',
+          title: 'Luister terug',
+          example: {
+            kind: 'worked',
+            text: 'Emre leest de zin op drie afstanden en ziet dat de tweede en derde keer luider waren, maar dat zijn stem aan het eind van elke zin zakte. Hij luistert terug en hoort dat hij bij de derde keer eerder schreeuwt dan richt. Hij probeert opnieuw met een rustige adem en een kaak die meer open staat. Nu is de derde keer niet veel luider, maar wel duidelijker. Hij schrijft op: “Verder weg betekent duidelijker, niet harder.”',
+          },
+          ask: ['r5'],
+        },
+      ],
+      said: 'Wat sprekers zeggen: “Ik dacht dat ik harder moest, maar ik moest duidelijker.”',
+      recall: [
+        {
+          q: 'Koppel elke term aan wat hij betekent.',
+          kind: 'match',
+          pairs: [
+            ['Volume', 'Hoe hard je klinkt'],
+            ['Projectie', 'Je stem de luisteraar laten bereiken zonder te schreeuwen'],
+            ['Klank', 'De kleur en draagkracht van je stem'],
+          ],
+          why: 'Volume is alleen hoe hard je klinkt. Projectie en klank gaan over hoe goed je stem de luisteraar bereikt.',
+        },
+        {
+          q: 'Hoe herken je een stem naar voren?',
+          options: [
+            'Je keel voelt strak en je stem klinkt hard',
+            'Je neuriet zo hard mogelijk en voelt het in je borst',
+            'Een zachte mmm kriebelt bij je lippen en neus',
+            'Je hebt tijdens het praten geen adem meer nodig',
+          ],
+          answer: 'Een zachte mmm kriebelt bij je lippen en neus',
+          why: 'De kriebel bij je lippen en neus is het gevoel waar je op stuurt. Een strakke keel of zo hard mogelijk neuriën hoort er niet bij.',
+        },
+        {
+          q: 'Een collega praat hard maar is slecht te verstaan. Wat is de beste tip?',
+          kind: 'best',
+          options: [
+            'Voorstellen de kaak los te laten en medeklinkers scherp te zetten',
+            'Voorstellen nog wat harder te praten, zodat het boven het lawaai uitkomt',
+            'Voorstellen zachter te gaan praten',
+            'Voorstellen de woorden sneller uit te spreken',
+          ],
+          answer: 'Voorstellen de kaak los te laten en medeklinkers scherp te zetten',
+          close: 'Voorstellen nog wat harder te praten, zodat het boven het lawaai uitkomt',
+          why: 'Wie hard maar onduidelijk praat, mist meestal losse kaak en scherpe medeklinkers. Nog harder praten verandert dat niet.',
+        },
+        {
+          q: 'Wat helpt je medeklinkers duidelijk te maken? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Je mond bijna gesloten houden',
+            'Je kaak los laten zakken',
+            'Je lippen en tong actief gebruiken',
+            'Harder en sneller praten',
+            'De p, t en k scherp zetten',
+          ],
+          answers: ['Je kaak los laten zakken', 'Je lippen en tong actief gebruiken', 'De p, t en k scherp zetten'],
+          why: 'Een losse kaak en actieve lippen en tong maken de medeklinkers scherp. Een bijna gesloten mond of haast maakt ze juist slap.',
+        },
+        {
+          q: 'Zet de stappen van de afstandsoefening in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Lees de zin alsof je tegen iemand naast je praat',
+            'Lees hem alsof je tegen iemand aan de overkant van de tafel praat',
+            'Lees hem alsof je tegen iemand aan het eind van de zaal praat',
+            'Luister terug of de zin verder weg duidelijker klinkt',
+          ],
+          why: 'Je gaat van dichtbij naar ver weg, zodat je voelt wat er verandert, en luistert pas aan het eind terug.',
+        },
+        {
+          q: 'Wat leert Emre van zijn opname?',
+          options: [
+            'Verder weg vraagt duidelijker, niet harder',
+            'Hij moet voortaan zachter praten',
+            'Zijn telefoon meet het volume op afstand verkeerd',
+            'Hij moet de derde keer voortaan overslaan',
+          ],
+          answer: 'Verder weg vraagt duidelijker, niet harder',
+          why: 'Emre merkt dat schreeuwen niet duidelijker maakt. Rustige adem, een open kaak en scherpe medeklinkers doen dat wel.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Vul het ontbrekende woord in.',
+          kind: 'gap',
+          text: 'Medeklinkers maak je met je lippen en je ___.',
+          accept: ['tong'],
+          choices: ['tong', 'keel', 'neus', 'oren'],
+          why: 'Lippen en tong vormen de medeklinkers. Je keel en neus geven klank, maar maken ze niet.',
+        },
+      ],
+      situation: {
+        scene: 'Een collega op de achterste rij zegt na je update: “Ik kon je soms moeilijk verstaan.”',
+        ask: 'Wat zeg je, en wat ga je de volgende keer doen?',
+        model: 'Dank dat je het zegt. Ik richt mijn stem de volgende keer naar achteren en maak mijn medeklinkers duidelijker. Als het nog niet lukt, zeg je het dan meteen?',
+        rubric: [
+          'Je bedankt zonder je te verdedigen',
+          'Je noemt richten en medeklinkers, niet alleen harder',
+          'Je nodigt je collega uit je direct te corrigeren',
+        ],
+      },
+      sayIt: 'Zeg in een halve minuut wat projectie is en waarom schreeuwen niet helpt, alsof je het uitlegt aan een collega.',
+      terms: [
+        {
+          term: 'projectie',
+          def: 'Je stem de luisteraar laten bereiken zonder te schreeuwen.',
+        },
+        {
+          term: 'klank',
+          def: 'De kleur en draagkracht van je stem, gevormd in keel, mond en neus.',
+        },
+        {
+          term: 'medeklinker',
+          def: 'Een klank die je maakt met je lippen, tong of tanden, zoals p, t, k, s en f.',
+        },
+      ],
+    },
+    {
+      id: 'speak.voice.finish',
+      gist: 'Houd het einde van je zin even helder als het begin: adem door, maak de medeklinkers af en zeg het laatste woord.',
+      title: 'Helder tot het eind',
+      pre: [
+        {
+          q: 'Het laatste woord van je zinnen zakt vaak weg. Wat is de meest waarschijnlijke oorzaak?',
+          options: [
+            'Je praat te langzaam, waardoor de zin te lang duurt',
+            'Je lucht raakt op en je stuurt niet meer door',
+            'Je kaak staat te ver open',
+            'Je toon staat te hoog aan het eind',
+          ],
+          answer: 'Je lucht raakt op en je stuurt niet meer door',
+          why: 'Tijdens een zin blaas je lucht uit, dus tegen het eind is er minder over. Doe je daar niets tegen, dan zakt het volume van je laatste woorden.',
+        },
+      ],
+      parts: [
+        {
+          id: 'fade',
+          title: 'Wegzakkende zinseinden',
+          teach: [
+            'Veel sprekers worden bij het zinseinde zachter. Het laatste woord is vaak juist het belangrijkste, en het wordt niet verstaan. Dat komt doordat je tijdens de zin lucht verliest en je aandacht al bij de volgende zin ligt.\n\nDe oplossing is klein: adem door tot het laatste woord, zeg dat woord nog helder en houd daarna even stil. Een kortere zin helpt ook, want dan is je adem niet op.',
+          ],
+          why: [
+            'Tijdens het praten neemt je longvolume af, en meestal ook de druk waarmee de lucht naar buiten gaat. Daarom neemt je volume aan het eind van een zin vanzelf af, tenzij je er iets tegenover zet.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'over',
+          title: 'Overarticuleren als oefening',
+          teach: [
+            'Overarticuleren is een oefening: je spreekt bewust te precies, met een grote kaak, actieve lippen en een duidelijke t en k. In je eigen oren klinkt het overdreven. Doe het in twee of drie zinnen en zeg dezelfde zinnen daarna normaal.\n\nHet doel is niet dat je zo gaat praten. Het doel is dat je gewone spreken er een stuk scherper van wordt, omdat je spieren weer weten hoe ver ze kunnen gaan. Voor een luisteraar klinkt het meestal minder overdreven dan voor jou.',
+          ],
+          why: [
+            'Je hoort je eigen stem deels door je botten, dus je schat zelf anders in hoe duidelijk je bent dan de luisteraar. Een bewust te grote beweging corrigeert je gevoel voor wat al duidelijk genoeg is.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'twisters',
+          title: 'Tongbrekers',
+          teach: [
+            'Lees de tongbrekers langzaam, met een losse kaak en scherpe medeklinkers. Maak elke zin eerst langzaam goed en ga pas sneller als de woorden helder blijven. Struikel je? Dat hoort erbij, begin gewoon opnieuw.\n\nDe app kan niet horen of woorden helder zijn. Hij laat alleen je tempo zien. Jij luistert of elke medeklinker er was.',
+          ],
+          why: [
+            'Een tongbreker laat je tong en lippen snel wisselen tussen dezelfde plekken. Langzaam beginnen leert de bewegingen goed aan, en daarna kunnen ze sneller zonder dat ze uitsmeren.',
+          ],
+          voice: {
+            kind: 'read',
+            text: 'Zes zingende zusters zoeken zeven zachte zeilen. | De kat krabt de krullen van de trap. | Kleine kinderen kopen kleurige kauwgomkoekjes.',
+            seconds: 45,
+            measure: ['pace'],
+            check: ['clearWords', 'heardBack'],
+            compare: 'none',
+          },
+          ask: ['r2'],
+        },
+        {
+          id: 'strong',
+          title: 'Lezen met sterke einden',
+          teach: [
+            'Lees de tekst. Houd na elke streep een tel stil. Zeg het laatste woord van elke zin even helder als het eerste: adem door, maak de laatste medeklinker af en laat je volume niet wegzakken. Je toon mag wel dalen, dat klinkt afgerond.\n\nDe app vergelijkt het volume van de laatste 0,3 seconde van elk stuk met de rest van het stuk. Dat is een schatting van hoe sterk je einden zijn, geen oordeel.',
+          ],
+          why: [
+            'Toon en volume zijn los van elkaar te regelen. Je toon mag aan het eind dalen voor een afgerond gevoel, terwijl volume en medeklinkers blijven, zodat het woord verstaanbaar is.',
+          ],
+          voice: {
+            kind: 'read',
+            text: 'Het proces draait stabiel. | De oorzaak was een vervuilde sensor. | Wij hebben hem vervangen. | Vanaf morgen controleren we elke dag. | Dat is de afspraak.',
+            seconds: 45,
+            measure: ['volume', 'phrases'],
+            check: ['strongEnd', 'clearWords'],
+            compare: 'previous',
+          },
+          ask: ['r3', 'r4', 'c0'],
+        },
+        {
+          id: 'listen',
+          title: 'Luister terug',
+          example: {
+            kind: 'worked',
+            text: 'Lotte leest de tekst en ziet dat de laatste woorden “sensor”, “vervangen” en “afspraak” zachter zijn dan de rest. Ze luistert terug en hoort dat ze de laatste medeklinker nauwelijks uitspreekt. Ze oefent de zinnen met overarticuleren en leest dan opnieuw. De einden zijn nu bijna even sterk als de rest, en ze ziet bij “afspraak” het grootste verschil. Ze schrijft op: “Het laatste woord is het woord dat ze onthouden.”',
+          },
+          ask: ['r5'],
+        },
+      ],
+      said: 'Wat collega’s zeggen: “Ik hoorde het laatste woord vaak niet, tot je er aandacht aan gaf.”',
+      recall: [
+        {
+          q: 'Waarom zakt een zinseinde vaak weg?',
+          options: [
+            'Omdat je kaak te los staat om het laatste woord nog scherp uit te spreken',
+            'Omdat je te duidelijk praat voor de ruimte',
+            'Omdat je lucht afneemt en je aandacht al bij de volgende zin ligt',
+            'Omdat je te hard begint en dan moe wordt',
+          ],
+          answer: 'Omdat je lucht afneemt en je aandacht al bij de volgende zin ligt',
+          why: 'Er is aan het eind van de zin minder lucht over, en je denkt al aan wat komt. Daardoor zakt het laatste woord weg.',
+        },
+        {
+          q: 'Je wilt scherper spreken, maar het voelt overdreven. Wat is de beste oefening?',
+          kind: 'best',
+          options: [
+            'Vooral zachter en langzamer praten',
+            'Sneller praten, zodat het vanzelf strakker en scherper gaat klinken',
+            'De hele tekst in één adem lezen',
+            'Een paar zinnen overarticuleren en ze dan normaal herhalen',
+          ],
+          answer: 'Een paar zinnen overarticuleren en ze dan normaal herhalen',
+          close: 'Sneller praten, zodat het vanzelf strakker en scherper gaat klinken',
+          why: 'Overdrijven in de oefening vergroot wat je spieren durven. Daarna zeg je dezelfde zinnen normaal en klinken ze scherper.',
+        },
+        {
+          q: 'Zet de stappen van de tongbreker-oefening in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Lees de zin langzaam met scherpe medeklinkers',
+            'Herhaal tot elk woord helder is',
+            'Maak het tempo pas dan wat sneller',
+            'Luister terug of elke medeklinker er was',
+          ],
+          why: 'Eerst langzaam en goed, dan het tempo opvoeren en pas daarna terugluisteren of de medeklinkers er nog waren.',
+        },
+        {
+          q: 'Wat helpt je einden sterk te houden? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Doorademen tot het laatste woord',
+            'De laatste medeklinker afmaken',
+            'Het laatste woord inslikken',
+            'Na de zin even stil zijn',
+            'Je zinnen langer maken',
+          ],
+          answers: ['Doorademen tot het laatste woord', 'De laatste medeklinker afmaken', 'Na de zin even stil zijn'],
+          why: 'Doorademen en de laatste medeklinker afmaken houden het woord helder, en de stilte erna laat het landen. Inslikken of langer worden werkt tegen je.',
+        },
+        {
+          q: 'Wat laat de app zien bij het lezen met sterke einden?',
+          options: [
+            'Of je woorden aan het eind verstaanbaar waren voor de luisteraar',
+            'Hoeveel decibel je volume in totaal haalde',
+            'Het volume van je laatste stukje tegenover de rest van het stuk',
+            'Of je zinnen grammaticaal correct waren',
+          ],
+          answer: 'Het volume van je laatste stukje tegenover de rest van het stuk',
+          why: 'De app vergelijkt je eigen einden met je eigen midden. Of woorden verstaanbaar zijn en hoeveel decibel je haalt, kan hij niet horen.',
+        },
+        {
+          q: 'Koppel elk probleem aan wat Lotte ermee doet.',
+          kind: 'match',
+          pairs: [
+            ['Einden te zacht', 'Doorademen en de laatste medeklinker afmaken'],
+            ['Struikelen in een tongbreker', 'Langzamer en opnieuw beginnen'],
+            ['Overarticuleren', 'Een oefening en geen manier van praten'],
+          ],
+          why: 'Elk probleem heeft een eigen kleine aanpak. Overarticuleren blijft een oefening die je gewone spreken scherper maakt.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Vul het ontbrekende woord in.',
+          kind: 'gap',
+          text: 'Je toon mag aan het eind van een zin dalen, maar je ___ blijft.',
+          accept: ['volume'],
+          choices: ['volume', 'pauze', 'ritme', 'vraag'],
+          why: 'Toon en volume regel je los van elkaar. Een dalende toon klinkt af, een vast volume houdt het woord verstaanbaar.',
+        },
+      ],
+      situation: {
+        scene: 'Na je update vraagt je teamleider: “Wat was je besluit ook alweer? Dat laatste stuk verstond ik niet.”',
+        ask: 'Wat zeg je, en wat pas je aan?',
+        model: 'Mijn besluit was: we vervangen de sensor vrijdag. Excuses dat het wegviel, ik adem voortaan door tot het laatste woord.',
+        rubric: [
+          'Je herhaalt het besluit helder',
+          'Je maakt er geen drama van',
+          'Je noemt doorademen of het laatste woord afmaken',
+        ],
+      },
+      sayIt: 'Zeg in een halve minuut drie besluiten voor je team, elk met een helder laatste woord, en laat na elk besluit een kleine stilte.',
+      terms: [
+        {
+          term: 'zinseinde',
+          def: 'De laatste woorden van een zin, waar volume en medeklinkers vaak wegzakken.',
+        },
+        {
+          term: 'overarticuleren',
+          def: 'Bewust te precies spreken als oefening, met een grote kaak en scherpe medeklinkers.',
+        },
+        {
+          term: 'tongbreker',
+          def: 'Een zin waarin dezelfde klanken snel op elkaar volgen, om je tong en lippen te trainen.',
+        },
+      ],
+    },
+    {
+      id: 'speak.voice.room',
+      gist: 'Stem je stem af op de plek: lawaai vraagt dichtbij en korte zinnen, een zaal vraagt richting, en een telefoon vraagt duidelijke medeklinkers.',
+      title: 'Afstemmen op de ruimte',
+      pre: [
+        {
+          q: 'Je moet een korte instructie geven naast een luide machine. Wat werkt het best?',
+          options: [
+            'Op afstand staan en harder schreeuwen',
+            'Dichtbij gaan staan, kort spreken en laten herhalen',
+            'De instructie in één lange uitleg geven',
+            'Zachter praten, zodat de ander vanzelf beter gaat luisteren',
+          ],
+          answer: 'Dichtbij gaan staan, kort spreken en laten herhalen',
+          why: 'Lawaai overstemt vooral zachte klanken, en afstand maakt dat erger. Dichtbij gaan staan, kort spreken en laten herhalen verkleint de kans op een misverstand.',
+        },
+      ],
+      parts: [
+        {
+          id: 'noise',
+          title: 'Lawaai op de werkvloer',
+          teach: [
+            'In lawaai ga je vanzelf harder praten, maar niet per se duidelijker. De luisteraar mist vooral de zachte klanken, zoals s, f en de medeklinkers aan het eind van woorden. Gebruik korte zinnen, spreek scherper in plaats van alleen harder, ga dichtbij staan en laat de ander herhalen wat er is aangekomen.\n\nVeel mensen lezen mee van je mond. Sta dus recht voor de ander en praat niet vanaf de zijkant.',
+            'Gehoorbescherming dempt de omgeving, en je eigen stem klinkt in je hoofd vaak luider. Daardoor ga je gemakkelijk zachter praten, dus controleer of je nog gehoord wordt. Volgens de Europese regels, die in Nederland in het Arbobesluit staan, moet je werkgever gehoorbescherming geven als het geluid gemiddeld over een werkdag boven 80 dB(A) komt, en vanaf 85 dB(A) moet je die ook dragen. Check wat op je eigen werkplek geldt.',
+          ],
+          why: [
+            'Lawaai overstemt zachte klanken als s en f, en eindmedeklinkers dragen weinig geluid. Korte zinnen en een herhaling door de luisteraar laten zien of je boodschap is aangekomen.',
+            'Met een dop in hoor je je eigen stem door je botten luider dan normaal. Daardoor schat je je volume lager in dan de ander het hoort.',
+          ],
+          ask: ['r0', 'r1'],
+        },
+        {
+          id: 'hall',
+          title: 'De vergaderzaal',
+          teach: [
+            'In een zaal praat je tegen mensen op verschillende afstanden, vaak met galm en een ventilator of beamer die ruis maakt. Richt je stem op de achterste rij, praat iets langzamer en laat langere pauzes vallen, zodat de galm kan uitsterven. Kijk naar de mensen, niet naar je scherm.\n\nVraag aan het begin kort: “Kunnen jullie achterin me goed horen?” Dat kost vijf seconden en voorkomt een uur zwijgend zitten.',
+          ],
+          why: [
+            'In een ruimte met galm blijft een woord even doorklinken terwijl het volgende al komt. Langzamer praten met pauzes geeft elk woord de tijd om weg te sterven, en de luisteraars zien je mond mee.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'call',
+          title: 'Teams en telefoon',
+          teach: [
+            'Op een telefoon of in een videogesprek wordt je stem samengeperst. Vooral hoge klanken, zoals s en f, gaan vaak verloren, en je ziet de ander niet altijd. Praat iets langzamer, met duidelijke medeklinkers en korte zinnen, en houd een vaste afstand tot je microfoon, ongeveer een handbreedte.\n\nWacht even na een vraag, want er zit vaak een korte vertraging in de lijn. Praat je door elkaar, laat dan één persoon opnieuw beginnen. Gebruik een headset of een rustige ruimte als dat kan.',
+          ],
+          why: [
+            'Een telefoonverbinding laat vooral lage en middentonen door, en s en f zijn hoge klanken. Daardoor gaan vooral woorden met een s of f, zoals zes, vijf of zeventien, gemakkelijk mis.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'twice',
+          title: 'Dezelfde boodschap, twee ruimtes',
+          teach: [
+            'Lees dezelfde boodschap twee keer. De eerste keer voor een vergaderzaal: gericht op de achterste rij, iets langzamer, met pauzes. De tweede keer op de werkvloer naast een luide machine: korter, dichtbij, met scherpe medeklinkers en een stem die niet hoger wordt. Je schreeuwt in geen van beide.\n\nDe app laat volume en tempo van beide keren naast elkaar zien. Het verschil is een aanwijzing: klonk de vloerversie duidelijker, of alleen harder?',
+          ],
+          why: [
+            'Dezelfde woorden dragen anders afhankelijk van de plek. Als je dezelfde boodschap voor twee plekken zegt, hoor je zelf welke aanpassingen je al doet en welke nog niet.',
+          ],
+          voice: {
+            kind: 'read',
+            text: 'Let op, vanaf morgen start de nieuwe lijn om zes uur. | De operators melden zich vandaag nog bij de teamleider. | Dank jullie wel.',
+            seconds: 60,
+            measure: ['volume', 'pace'],
+            check: ['fitsRoom', 'clearWords'],
+            compare: 'previous',
+          },
+          ask: ['r4'],
+        },
+        {
+          id: 'toolbox',
+          title: 'Voorbeeld: de toolbox-meeting',
+          example: {
+            kind: 'faded',
+            text: 'Je start de dag op de vloer met een korte toolbox-meeting voor tien operators naast een lopende machine. Veel van hen dragen gehoorbescherming en de machine blijft aan.',
+            ask: 'Hoe pas je je stem en je boodschap aan zodat iedereen het verstaat?',
+            reveal: 'Je staat in een halve kring, dichtbij en zichtbaar voor iedereen. Je zegt drie korte punten met een pauze ertussen, met scherpe medeklinkers maar zonder te schreeuwen. Je laat één operator herhalen wat er gezegd is. Het belangrijkste punt schrijf je ook op een bord. Zo hangt de boodschap niet van je stem alleen af.',
+          },
+          ask: ['r5', 'c0'],
+        },
+      ],
+      said: 'Wat sprekers zeggen: “Op de vloer won ik niet door harder te praten, maar door dichterbij te gaan staan.”',
+      recall: [
+        {
+          q: 'Je moet op de werkvloer naast een luide machine een korte instructie geven. Wat helpt het meest om verstaan te worden?',
+          options: [
+            'Op afstand blijven en gewoon harder praten',
+            'De instructie snel afraffelen, zodat het lawaai minder kan storen',
+            'Korte zinnen, scherpe medeklinkers, dichtbij en laten herhalen',
+            'Je hand voor je mond houden en zachter praten',
+          ],
+          answer: 'Korte zinnen, scherpe medeklinkers, dichtbij en laten herhalen',
+          why: 'Dichtbij en kort, met scherpe medeklinkers en een herhaling, vangt wat het lawaai overstemt. Alleen harder praten doet dat niet.',
+        },
+        {
+          q: 'Je draagt gehoorbescherming en praat met een collega. Wat klopt daarover? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Je eigen stem klinkt in je hoofd vaak luider',
+            'Je moet jezelf juist hoger laten klinken',
+            'Je kunt jezelf daardoor zachter inschatten',
+            'Je hoeft niet te controleren of de ander je verstaat',
+            'De ander hoort je gedempt',
+          ],
+          answers: [
+            'Je eigen stem klinkt in je hoofd vaak luider',
+            'Je kunt jezelf daardoor zachter inschatten',
+            'De ander hoort je gedempt',
+          ],
+          why: 'Je eigen stem klinkt met een dop vaak luider, dus je praat gemakkelijk te zacht. De ander hoort je ook gedempt, dus controleer of je verstaan wordt.',
+        },
+        {
+          q: 'Je geeft een presentatie in een zaal met veel galm. Wat is de beste aanpak voor je stem?',
+          kind: 'best',
+          options: [
+            'Zo snel mogelijk door je tekst gaan',
+            'Zachter praten, zodat de galm in de zaal minder hard terugkaatst',
+            'Iets langzamer praten met pauzes, gericht op de achterste rij',
+            'Naar je scherm kijken en harder praten',
+          ],
+          answer: 'Iets langzamer praten met pauzes, gericht op de achterste rij',
+          close: 'Zachter praten, zodat de galm in de zaal minder hard terugkaatst',
+          why: 'Pauzes laten de galm uitsterven en een gerichte stem bereikt de achterste rij. Zachter praten maakt je stem vooral zwakker.',
+        },
+        {
+          q: 'Koppel elke situatie aan de aanpassing.',
+          kind: 'match',
+          pairs: [
+            ['Luide machine', 'Dichtbij, korte zinnen en laten herhalen'],
+            ['Galmende zaal', 'Langzamer met pauzes, gericht op de achterste rij'],
+            ['Telefoon of Teams', 'Duidelijke medeklinkers en een vaste afstand tot de microfoon'],
+          ],
+          why: 'Elke plek haalt iets anders weg: lawaai de zachte klanken, galm de scherpte, een lijn de hoge klanken. Daar past een andere aanpassing bij.',
+        },
+        {
+          q: 'Zet de stappen van de dubbele oefening in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Lees de boodschap voor de zaal: gericht, langzamer, met pauzes',
+            'Lees dezelfde boodschap voor de vloer: dichtbij, kort, scherp',
+            'Bekijk volume en tempo van beide naast elkaar',
+            'Luister of de vloerversie duidelijker klonk of alleen harder',
+          ],
+          why: 'Eerst twee opnames voor twee plekken, dan naast elkaar kijken en luisteren of het verschil duidelijkheid was en niet alleen volume.',
+        },
+        {
+          q: 'Waarom schrijf je in het voorbeeld het belangrijkste punt ook op een bord?',
+          options: [
+            'Omdat een stem in lawaai de boodschap niet altijd haalt',
+            'Omdat de regels voor gehoorbescherming dat verplicht stellen',
+            'Omdat korte zinnen niet werken',
+            'Omdat je stem toch niet draagt',
+          ],
+          answer: 'Omdat een stem in lawaai de boodschap niet altijd haalt',
+          why: 'In lawaai kan een boodschap verloren gaan, hoe goed je ook spreekt. Een bord geeft het belangrijkste punt een tweede kanaal.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Aan de telefoon verstaat een leverancier je getallen steeds verkeerd. Wat is het slimst om te doen?',
+          options: [
+            'Langzamer spreken, met scherpe medeklinkers, en laten terugzeggen',
+            'Harder praten en de getallen in hetzelfde tempo telkens weer herhalen',
+            'Sneller praten zodat het gesprek snel klaar is',
+            'Het gesprek afbreken zonder iets af te spreken',
+          ],
+          answer: 'Langzamer spreken, met scherpe medeklinkers, en laten terugzeggen',
+          why: 'Op een lijn verdwijnen hoge klanken, dus scherpe medeklinkers en een terugzegging lossen het op. Harder praten helpt daar weinig.',
+        },
+      ],
+      situation: {
+        scene: 'Op de werkvloer moet je een collega met gehoorbescherming een wijziging doorgeven terwijl de machine draait.',
+        ask: 'Wat zeg je, en hoe zeg je het?',
+        model: 'Ik loop ernaartoe, ga dichtbij en recht voor mijn collega staan en zeg kort: “Vanaf nu lijn twee, niet lijn drie.” Dan vraag ik het te herhalen.',
+        rubric: [
+          'Je gaat dichtbij staan',
+          'Je zegt het kort en duidelijk, zonder te schreeuwen',
+          'Je laat het herhalen',
+        ],
+      },
+      sayIt: 'Zeg in een halve minuut hoe je je stem aanpast voor een luide werkvloer, een galmende zaal en een telefoongesprek.',
+      terms: [
+        {
+          term: 'galm',
+          def: 'Het nageluid in een ruimte, waardoor een woord nog even doorklinkt.',
+        },
+        {
+          term: 'gehoorbescherming',
+          def: 'Oordoppen of oorkappen die je gehoor beschermen tegen lawaai.',
+        },
+      ],
+    },
+    {
+      id: 'speak.voice.presence',
+      gist: 'Uitstraling is tempo, toonhoogte en volume samen, passend bij de situatie, en een stemprofiel van je opnames laat zien wat je moet bijsturen.',
+      title: 'Eén stem, veel situaties',
+      pre: [
+        {
+          q: 'Je voelt je in een online overleg minder aanwezig dan in een zaal. Wat helpt het meest?',
+          options: [
+            'Gewoon harder praten, zodat de zaal je hoort',
+            'Tempo, hoogte en volume samen afstemmen op de situatie',
+            'Sneller praten, zodat je de groep bijhoudt',
+            'Je toon wat omhoog doen en de rest gewoon laten zoals het is',
+          ],
+          answer: 'Tempo, hoogte en volume samen afstemmen op de situatie',
+          why: 'Luisteraars horen één stem, niet drie losse knoppen. Wie ze samen op de situatie afstemt, klinkt aanwezig, ook online.',
+        },
+      ],
+      parts: [
+        {
+          id: 'together',
+          title: 'Tempo, hoogte en volume samen',
+          teach: [
+            'Luisteraars horen geen losse onderdelen, ze horen één stem. Tempo, toonhoogte en volume beïnvloeden elkaar: sneller praten maakt je vaak ook hoger en vlakker, en hard praten maakt je tempo vaak gejaagd. Uitstraling ontstaat als ze samen kloppen met wat je wilt zeggen.\n\nVoor een belangrijk punt: iets langzamer, iets lager, wat meer volume en een pauze. Voor energie: wat sneller, meer beweging en lichte afwisseling in volume. Het is een keuze per moment, geen vast patroon.',
+          ],
+          why: [
+            'Je lichaam koppelt deze drie aan elkaar: spanning verhoogt tempo, toon en volume tegelijk. Wie ze samen bewust stuurt, houdt de stem eerder in de hand dan wie ze een voor een probeert te corrigeren.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'third',
+          title: 'Energie in het derde uur',
+          teach: [
+            'Na twee of drie uur spreken raakt je stem moe en word je zelf vlakker. Je tempo zakt of je gaat sneller om klaar te komen, je toon vlakt af en je einden worden zachter. Plan dus energie: begin niet op volle kracht, bouw op naar je belangrijkste momenten, en neem rust, water en een korte reset tussendoor.\n\nLaat ook de groep iets doen. Met een vraag of een opdracht rust je stem en blijft de energie in de ruimte.',
+          ],
+          why: [
+            'Bij langdurig spreken raakt je stemgebruik vermoeid, en bij vermoeidheid gebruikt je lichaam kleinere bewegingen en minder variatie. Rust inplannen en de groep laten werken geeft je stem herstel.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'profile',
+          title: 'Je stemprofiel uit je opnames',
+          teach: [
+            'Je opnames over de weken vormen je stemprofiel: je gebruikelijke toonhoogte, je bereik, je tempo, je pauzes per minuut en je zinslengte. De app vergelijkt je met jezelf, niet met een norm, en laat het verloop zien als je de basistekst om de vier weken opnieuw leest.\n\nKijk naar de richting: wordt je bereik groter, je pauzes duidelijker, je tempo rustiger? Eén opname zegt weinig, want sommige dagen klink je moe. Een trend over weken zegt meer.',
+          ],
+          why: [
+            'Eén opname hangt af van je dag, je kamer en je telefoon. Over meerdere opnames middelen die toevalligheden weg, dus het verloop laat beter zien of je echt verandert.',
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'kickoff',
+          title: 'Een kick-off van 60 seconden',
+          teach: [
+            'Geef een kick-off van een minuut als captain, zonder tekst: waarom we vandaag samenwerken, wat het doel is en wie wat doet. Gebruik wat je geleerd hebt: een rustige adem vooraf, een pauze voor je kernpunt, duidelijke medeklinkers en sterke einden.\n\nDe app laat tempo, pauzes, toonhoogte en volume zien. Luister terug als iemand anders: zou je deze captain volgen?',
+          ],
+          why: [
+            'Uitstraling is het samenspel van alles tegelijk, en dat oefen je het best vrij, zonder losse punten. Een vrije kick-off laat zien wat blijft hangen als je niet meer aan elk punt denkt.',
+          ],
+          voice: {
+            kind: 'free',
+            seconds: 60,
+            measure: ['pauses', 'pace', 'pitch', 'volume'],
+            check: ['together', 'strongEnd', 'calmPace'],
+            compare: 'previous',
+          },
+          ask: ['r3', 'r4'],
+        },
+        {
+          id: 'plan',
+          title: 'Kies twee aandachtspunten',
+          example: {
+            kind: 'faded',
+            text: 'Marcel kijkt naar zijn stemprofiel na zes weken. Zijn bereik is iets groter en hij pauzeert vaker. Bij het terugluisteren van zijn opnames hoort hij dat zijn einden nog wegzakken, en collega’s zeggen dat hij in het derde uur van een workshop steeds sneller gaat. Hij wil niet alles tegelijk aanpakken.',
+            ask: 'Welke twee punten kiest hij, en hoe oefent hij ze?',
+            reveal: 'Hij kiest sterke einden en een rustig tempo in het derde uur. Voor de einden leest hij elke dag twee minuten de tekst met sterke einden. Voor het tempo plant hij in de middag een korte reset en een vraag aan de groep. Over vier weken vergelijkt hij zijn nieuwe opname met deze. Twee punten zijn genoeg, want meer verwatert.',
+          },
+          ask: ['r5', 'c0'],
+        },
+      ],
+      said: 'Wat sprekers zeggen: “Pas toen ik maar twee dingen koos, veranderde er echt iets.”',
+      recall: [
+        {
+          q: 'Je merkt dat je sneller gaat praten en daardoor hoger en vlakker klinkt. Hoe hangen tempo, toonhoogte en volume samen?',
+          options: [
+            'Ze beïnvloeden elkaar, dus je stuurt ze samen bij',
+            'Tempo, toon en volume werken los van elkaar, dus je oefent ze apart',
+            'Voor een luisteraar telt vooral het volume',
+            'Voor een luisteraar telt vooral het tempo',
+          ],
+          answer: 'Ze beïnvloeden elkaar, dus je stuurt ze samen bij',
+          why: 'Wat je aan één ervan verandert, trekt de andere mee. Daarom stuur je ze samen bij, passend bij wat je wilt zeggen.',
+        },
+        {
+          q: 'Je staat in het derde uur van een workshop en je stem vlakt af. Wat helpt je energie? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: [
+            'Niet op volle kracht beginnen',
+            'Een korte reset of warming-up tussendoor',
+            'Zonder pauze doorpraten',
+            'De groep zelf iets laten doen',
+            'Je stem zo luid mogelijk houden',
+          ],
+          answers: [
+            'Niet op volle kracht beginnen',
+            'Een korte reset of warming-up tussendoor',
+            'De groep zelf iets laten doen',
+          ],
+          why: 'Energie bouw je op en verdeel je: rust, een reset en werk voor de groep. Zonder pauze doorgaan of luider worden put je stem juist uit.',
+        },
+        {
+          q: 'Je ziet bij één opname een opvallend getal en schrikt ervan. Wat is de beste reactie?',
+          kind: 'best',
+          options: [
+            'Stoppen met je opnames, het is toch niet nuttig',
+            'Het getal vergelijken met dat van een collega',
+            'Kijken naar het verloop over meerdere opnames',
+            'Je telefoon vervangen voor betere opnames',
+          ],
+          answer: 'Kijken naar het verloop over meerdere opnames',
+          close: 'Het getal vergelijken met dat van een collega',
+          why: 'Eén opname hangt van je dag en je kamer af. Het verloop over weken laat zien of er echt iets verandert, en je vergelijkt met jezelf.',
+        },
+        {
+          q: 'Koppel elk doel aan wat je met tempo, toon en volume doet.',
+          kind: 'match',
+          pairs: [
+            ['Een belangrijk punt', 'Iets langzamer, iets lager, met een pauze'],
+            ['Energie opbouwen', 'Wat sneller, meer beweging, lichte variatie in volume'],
+            ['Het derde uur', 'Rust, water, een korte reset en de groep laten werken'],
+          ],
+          why: 'Elk doel vraagt een eigen mix. Er is geen vast patroon, je kiest per moment.',
+        },
+        {
+          q: 'Zet de stappen van je kick-off in de goede volgorde.',
+          kind: 'order',
+          items: [
+            'Adem rustig uit en in voor je begint',
+            'Zeg waarom, dan het doel, dan wie wat doet',
+            'Laat een pauze vallen voor je kernpunt',
+            'Luister terug als iemand anders',
+          ],
+          why: 'Eerst rust, dan de inhoud met een pauze op het kernpunt, en pas daarna luisteren met de oren van een ander.',
+        },
+        {
+          q: 'Marcel kiest na zes weken maar twee aandachtspunten om aan te werken. Waarom is dat verstandig?',
+          options: [
+            'Omdat de app maximaal twee punten tegelijk laat zien',
+            'Omdat dat de norm is',
+            'Omdat twee punten te onthouden en te oefenen zijn',
+            'Omdat hij niet meer dan twee punten aankan',
+          ],
+          answer: 'Omdat twee punten te onthouden en te oefenen zijn',
+          why: 'Wie alles tegelijk wil verbeteren, verdeelt de aandacht te dun. Twee punten blijf je dagelijks oefenen.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Vul het ontbrekende woord in.',
+          kind: 'gap',
+          text: 'Een trend over ___ zegt meer dan één opname.',
+          accept: ['weken'],
+          choices: ['weken', 'minuten', 'seconden', 'kamers'],
+          why: 'Over weken middelen de toevalligheden van één dag weg, dus het verloop is betrouwbaarder.',
+        },
+      ],
+      situation: {
+        scene: 'Je teamleider vraagt je de kick-off te doen voor een nieuwe lijn: zestig mensen, een zaal met galm en een deel van het team online.',
+        ask: 'Hoe stem je je stem af, en wat kies je als twee aandachtspunten?',
+        model: 'Voor de zaal richt ik mijn stem naar achteren, iets langzamer en met pauzes. Voor het online deel praat ik duidelijk, met een vaste afstand tot mijn microfoon. Mijn twee punten: sterke einden en een rustig tempo.',
+        rubric: [
+          'Je past je stem aan op de zaal en op online',
+          'Je noemt tempo, toon en volume samen',
+          'Je kiest twee concrete aandachtspunten',
+        ],
+      },
+      sayIt: 'Zeg in een halve minuut hoe tempo, toonhoogte en volume samen je uitstraling bepalen en welke twee punten je gaat oefenen.',
+      terms: [
+        {
+          term: 'uitstraling',
+          def: 'Het effect van tempo, toonhoogte en volume samen, passend bij wat je wilt zeggen.',
+        },
+        {
+          term: 'stemprofiel',
+          def: 'Je eigen cijfers over weken: toonhoogte, bereik, tempo, pauzes en zinslengte.',
+        },
+      ],
+    },
   ],
 };

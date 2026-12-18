@@ -20,16 +20,44 @@ export default {
   },
   'speak.voice/pitch': {
     2: {
-      nl: 'Op Werkkennis laat je je stem bewegen op het woord dat telt. Je hoort hoe dezelfde zin met een andere klemtoon iets anders zegt. Daarna oefen je het met je eigen opname erbij.',
-      en: 'At Working knowledge you let your voice move on the word that matters. You hear how the same sentence says something else with a different stress. Then you practise it with your own recording beside you.',
+      nl: 'Werkkennis draait om het woord dat telt. Je laat je stem erop bewegen en hoort hoe dezelfde zin met een andere klemtoon iets anders zegt. Oefen het daarna met je eigen opname erbij.',
+      en: 'Working knowledge is about the word that matters. You let your voice move on it and hear how the same sentence says something else with a different stress. Then practise it with your own recording beside you.',
     },
     3: {
-      nl: 'Op Gevorderd kijk je naar hoe je zinnen eindigen. Een dalend einde klinkt als een besluit en een stijgend einde als een vraag. Je oefent zinnen die af klinken, zonder harder te worden.',
-      en: 'At Advanced you look at how your sentences end. A falling end sounds like a decision and a rising end like a question. You practise sentences that sound finished, without getting louder.',
+      nl: 'Gevorderd gaat over hoe je zinnen eindigen. Een dalend einde klinkt als een besluit en een stijgend einde als een vraag. Oefen zinnen die af klinken, zonder harder te worden.',
+      en: 'Advanced is about how your sentences end. A falling end sounds like a decision and a rising end like a question. Practise sentences that sound finished, without getting louder.',
     },
     4: {
-      nl: 'Op Expert kies je je melodie bewust, ook als je zenuwachtig bent. Je past haar aan de boodschap en aan de taal aan. Het antwoord is een keuze, geen regel.',
-      en: 'At Expert you choose your melody on purpose, even when you are nervous. You fit it to the message and to the language. The answer is a choice, not a rule.',
+      nl: 'Expert draait om bewust kiezen, ook als je zenuwachtig bent. Je past je melodie aan de boodschap en aan de taal aan. Er is geen vaste regel, alleen een keuze per situatie.',
+      en: 'Expert means choosing your melody on purpose, even when you are nervous. You fit it to the message and to the language. There is no fixed rule, only a choice per situation.',
+    },
+  },
+  'speak.voice/breath': {
+    2: {
+      nl: 'Bij Werkkennis kies je vooraf waar je ademt en oefen je dat met een tekst. Zo wordt je warming-up een vaste gewoonte.',
+      en: 'Once you reach Working knowledge, you choose beforehand where you breathe and practise it with a text. That turns your warm-up into a daily habit.',
+    },
+    3: {
+      nl: 'Bij Gevorderd gaat het om je adem als het spannend wordt. Je leert een rustige uitademing en een herstart midden in een zin. Zo houd je je stem onder controle, ook als je hart klopt.',
+      en: 'Your breath under tension is the subject at Advanced. You learn a calm exhale and a restart in the middle of a sentence. That keeps your voice under control, even when your heart is pounding.',
+    },
+    4: {
+      nl: 'Bij Expert gaat het om je stem over een hele dag. Je plant rust, water en stille momenten in en je herkent signalen dat je stem overbelast is. Je weet ook wanneer je naar de huisarts gaat.',
+      en: 'Your voice over a whole day is the subject at Expert. You plan rest, water and quiet moments, and you recognise signs that your voice is overloaded. You also know when to see your GP.',
+    },
+  },
+  'speak.voice/clarity': {
+    2: {
+      nl: 'Werkkennis betekent hier dat het einde van je zin even helder blijft als het begin. Je oefent met overdrijven en met tongbrekers. Je kijkt ook hoe sterk je einden zijn.',
+      en: 'Finishing clearly is the aim at Working knowledge, with the end of your sentence as clear as the start. You practise with exaggeration and with tongue twisters. You also check how strong your endings are.',
+    },
+    3: {
+      nl: 'Gevorderd vraagt dat je je stem afstemt op de plek. Op de werkvloer, in een zaal en aan de telefoon is dat telkens iets anders. Je oefent dezelfde boodschap voor twee ruimtes.',
+      en: 'Advanced asks you to fit your voice to the place. On the shop floor, in a hall and on the phone it is something different each time. You practise the same message for two rooms.',
+    },
+    4: {
+      nl: 'Expert brengt alles samen tot één stem. Tempo, toonhoogte en volume werken samen, en je stemprofiel over weken laat zien wat je kunt bijsturen. Je kiest zelf twee punten om aan te werken.',
+      en: 'Expert brings everything together into one voice. Pace, pitch and volume work together, and your voice profile over weeks shows what you can adjust. You choose two points to work on yourself.',
     },
   },
 };

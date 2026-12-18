@@ -5101,6 +5101,61 @@
       "review",
       "cost",
       "ransom"
+    ],
+    "speak.voice.breath": [
+      "machine",
+      "lowhigh",
+      "hold",
+      "warmup",
+      "listen"
+    ],
+    "speak.voice.breathpoints": [
+      "groups",
+      "places",
+      "long",
+      "daily",
+      "listen"
+    ],
+    "speak.voice.calm": [
+      "stress",
+      "exhale",
+      "reset",
+      "before"
+    ],
+    "speak.voice.voiceday": [
+      "load",
+      "signs",
+      "floor",
+      "compare",
+      "kaizen"
+    ],
+    "speak.voice.volume": [
+      "loud",
+      "hum",
+      "jaw",
+      "distance",
+      "listen"
+    ],
+    "speak.voice.finish": [
+      "fade",
+      "over",
+      "twisters",
+      "strong",
+      "listen"
+    ],
+    "speak.voice.room": [
+      "noise",
+      "hall",
+      "call",
+      "twice",
+      "toolbox"
+    ],
+    "speak.voice.presence": [
+      "together",
+      "third",
+      "profile",
+      "kickoff",
+      "plan"
     ]
   }
 }
