@@ -120,11 +120,11 @@ export default {
           q: 'A house has a 3 × 25 A connection. The resident asks what sets how much it can draw at one moment. What do you say?',
           options: [
             'The kWh the house used last year',
-            'The main fuse: 25 A on each of the three phases',
+            'The main fuse: 25 A on each phase',
             'The length of the street cable to the house',
             'The number of appliances in the house',
           ],
-          answer: 'The main fuse: 25 A on each of the three phases',
+          answer: 'The main fuse: 25 A on each phase',
           why: 'The main fuse limits the current per phase, and so the power at one moment. The yearly use says how much energy went through in total, not how much can flow at once.',
         },
         {
@@ -163,7 +163,7 @@ export default {
           q: 'A water pipe at high pressure has just a trickle flowing. Which electrical picture matches?',
           options: [
             'High current with no voltage',
-            'Low voltage with a lot of power',
+            'Low voltage with a great deal of power',
             'High voltage with very little current',
             'High energy with no power',
           ],
@@ -175,11 +175,11 @@ export default {
           kind: 'best',
           options: [
             'Say it in amperes instead, because that is what the fuse sees',
-            'Name the mix-up: kW is power at a moment, a year’s use is energy in kWh',
+            'Name the mix-up: kW is power at a moment, a year’s use is kWh',
             'Leave it, because kW and kWh mean the same thing in practice',
             'Ask how many hours it runs, so the figure can be turned into kWh',
           ],
-          answer: 'Name the mix-up: kW is power at a moment, a year’s use is energy in kWh',
+          answer: 'Name the mix-up: kW is power at a moment, a year’s use is kWh',
           close: 'Ask how many hours it runs, so the figure can be turned into kWh',
           why: 'kW is the power at one moment and kWh the energy over time, so a yearly figure must be energy. Asking about the hours helps, but first name the mix-up.',
         },
@@ -811,11 +811,11 @@ export default {
           q: 'A planner names only the peak of a station. You also ask how many quarter-hours it was above its limit. What does that number add?',
           options: [
             'It says how old the transformers of the station are',
-            'It says for how long the station is over its limit in a year',
+            'It says how long the station exceeds its limit a year',
             'It says which customers cause the peak of the station',
             'It says what the station cost to build',
           ],
-          answer: 'It says for how long the station is over its limit in a year',
+          answer: 'It says how long the station exceeds its limit a year',
           why: 'The peak says how high; the count of quarter-hours says how long. Together they show whether the station is full for a few hours or on every winter evening.',
         },
         {
@@ -832,12 +832,12 @@ export default {
         {
           q: 'A planner puts all of last year’s quarter-hour values in order from high to low, draws them as one line and adds the limit. What can you read from it at a glance?',
           options: [
-            'How many hours the station was too full, and how far',
+            'How many hours it was too full, and how far',
             'On which day of the week the peak usually falls',
             'How old the cables of the station are',
             'How the station’s peak grew over ten years',
           ],
-          answer: 'How many hours the station was too full, and how far',
+          answer: 'How many hours it was too full, and how far',
           why: 'Sorting shows how many hours the load was above the limit, and by how much. When it happened is exactly what the sorting removes.',
         },
         {
@@ -1005,10 +1005,10 @@ export default {
         {
           q: 'An operator converts an MV grid from 10 kV to 20 kV. The same power goes over the same cables. What happens to the cable losses?',
           options: [
-            'They halve, because the current halves',
+            'They halve, because the current halves and the voltage doubles',
             'They stay the same, because the power stays the same',
             'They fall to about a quarter: the current halves and losses follow the current squared',
-            'They double, because the voltage doubles',
+            'They double, because the voltage doubles and so does the power',
           ],
           answer: 'They fall to about a quarter: the current halves and losses follow the current squared',
           hint: 'Double the voltage halves the current, and losses go with the square of the current.',
@@ -1033,8 +1033,8 @@ export default {
         },
         {
           q: 'A colleague asks why we do not simply send 230 V across the whole country, since high voltage looks a lot more dangerous. What do you answer?',
-          options: ['High voltage is safer for people living under the lines', 'At high voltage there is less current, so much less heat is lost in the cables', 'Cables for high voltage are cheaper than cables for low voltage', 'Homes need high voltage for their appliances'],
-          answer: 'At high voltage there is less current, so much less heat is lost in the cables',
+          options: ['High voltage is safer for people living under the lines', 'At high voltage there is less current, so less heat is lost', 'Cables for high voltage are cheaper than cables for low voltage', 'Homes need high voltage for their appliances'],
+          answer: 'At high voltage there is less current, so less heat is lost',
           why: 'The same power needs less current at a higher voltage, and the loss follows the current squared. That is why power travels at high voltage.',
         },
         {
@@ -1063,12 +1063,12 @@ export default {
           q: 'A greenhouse area wants 20 MW more. The regional operator says: “The 150/20 kV transformer at the substation is full.” What is the best first question?',
           kind: 'best',
           options: [
-            'Who is the owner, and does the limit sit on TenneT’s side or on ours?',
+            'Who is the owner, and is the limit on TenneT’s side or ours?',
             'Can the greenhouses simply lay thicker cables in their own street?',
             'Can TenneT build a new 380 kV station next to the greenhouses?',
             'Can the supplier buy more kWh for the area?',
           ],
-          answer: 'Who is the owner, and does the limit sit on TenneT’s side or on ours?',
+          answer: 'Who is the owner, and is the limit on TenneT’s side or ours?',
           close: 'Can TenneT build a new 380 kV station next to the greenhouses?',
           why: 'First find out on whose side the limit sits and who has to act. A new 380 kV station may be needed in the end, but it is a long way from the first question. Thicker cables do not help when the transformer is full, and kWh from a supplier are not the issue.',
         },
@@ -1380,7 +1380,7 @@ export default {
       recall: [
         {
           q: 'The screen in TenneT’s control room shows 49.95 Hz. What does that tell you?',
-          options: ['There is slightly too much production for the consumption', 'The voltage in the LV grid is 5% too low everywhere', 'There is slightly too little production for the consumption', 'A cable somewhere in the MV grid is overloaded'],
+          options: ['There is slightly too much production for the consumption now', 'The voltage in the LV grid is 5% too low everywhere', 'There is slightly too little production for the consumption', 'A cable somewhere in the MV grid is overloaded'],
           answer: 'There is slightly too little production for the consumption',
           why: 'Below 50 Hz the generators slow down: demand is slightly larger than supply, and the reserves step in. You do not see an overloaded cable in the frequency, because it is the same across the whole grid.',
         },
@@ -1473,8 +1473,8 @@ export default {
       pre: [
         {
           q: 'A wind farm lies 100 km off the coast. Why does TenneT bring the power ashore with direct current?',
-          options: ['Over long sea cables, AC loses too much to charging current', 'Offshore turbines cannot generate AC', 'You can sell direct current on the market for more than AC', 'The stations on land work internally with direct current'],
-          answer: 'Over long sea cables, AC loses too much to charging current',
+          options: ['Over long sea cables, AC loses too much to charge current', 'Offshore turbines cannot generate AC', 'You can sell direct current on the market for more than AC', 'The stations on land work internally with direct current'],
+          answer: 'Over long sea cables, AC loses too much to charge current',
           why: 'With AC a long cable has to be charged again and again; over a long distance that charging current fills the cable. Direct current does not have that problem.',
         },
       ],
@@ -1579,19 +1579,19 @@ export default {
       recall: [
         {
           q: 'TenneT builds a new 2 GW platform for a wind farm far out at sea. Which connection to land does it use?',
-          options: ['220 kV AC', '150 kV AC', '525 kV direct current', '66 kV direct current'],
+          options: ['220 kV alternating current', '150 kV alternating current', '525 kV direct current', '66 kV direct current'],
           answer: '525 kV direct current',
           why: 'For long distances and 2 GW per platform TenneT uses a standard 525 kV direct-current connection; the older 700 MW platforms closer to the coast use 220 kV AC.',
         },
         {
           q: 'The older 700 MW platforms come ashore on 220 kV AC, the new 2 GW ones on 525 kV direct current. Why was a much higher voltage chosen for the bigger platform?',
           options: [
-            'The current in the cable stays manageable, even with almost three times the power',
+            'The current stays manageable, even at almost three times the power',
             'Direct current needs a very high voltage to carry power',
-            'Seawater requires a higher voltage to keep the cable insulated',
+            'Seawater requires a higher voltage to keep the cable properly insulated',
             'The regulator prescribes 525 kV for cables above 1 GW',
           ],
-          answer: 'The current in the cable stays manageable, even with almost three times the power',
+          answer: 'The current stays manageable, even at almost three times the power',
           hint: 'For the same cable, more power at the same voltage means more current.',
           why: 'For the same power, a higher voltage means less current. Almost three times as much power at the old voltage would need far too much current in one cable.',
         },
@@ -1610,12 +1610,12 @@ export default {
         {
           q: 'An official asks why a new connection in the high-voltage grid takes six to ten years. What do you say?',
           options: [
-            'Planning, permits and objection procedures take most of the time',
+            'Planning, permits and objections take most of the time',
             'The lines themselves need ten years to build',
             'You have to wait for new power plants to be finished',
             'Transformers are delivered slowly to the regional operators',
           ],
-          answer: 'Planning, permits and objection procedures take most of the time',
+          answer: 'Planning, permits and objections take most of the time',
           why: 'Building the lines is the shortest part. Most of the time goes into planning, permits and objection procedures.',
         },
         {
@@ -2165,7 +2165,7 @@ export default {
         {
           q: 'A bakery on a 3 × 25 A connection and a factory both have one very busy morning. Who pays extra for that single peak?',
           options: [
-            'The bakery: small consumption pays per month for its peak',
+            'The bakery: small consumption pays per month for its highest peak',
             'The factory: large consumption pays for its highest quarter-hour value of the month',
             'Both the same, since the transport tariff is per kWh',
             'Neither: peaks are paid by the energy supplier',
@@ -2208,12 +2208,12 @@ export default {
           q: 'A factory’s kWmax last month is far above its normal peak, because on one morning all machines started at once. What is the best step?',
           kind: 'best',
           options: [
-            'Stagger the start-up of the machines, so they do not all switch on together',
+            'Stagger the start-up so the machines do not all switch on together',
             'Ask for a higher CTC so such a morning fits',
             'Ask the operator to take that quarter-hour off the bill',
             'Move to a supplier that charges less for peaks',
           ],
-          answer: 'Stagger the start-up of the machines, so they do not all switch on together',
+          answer: 'Stagger the start-up so the machines do not all switch on together',
           close: 'Ask for a higher CTC so such a morning fits',
           why: 'A one-off peak from simultaneous start-up is a habit you can change for free. A higher CTC costs money every year and lengthens the waiting list, and you pay the transport tariff to the operator, not to your supplier.',
         },
@@ -2394,12 +2394,12 @@ export default {
         {
           q: 'A grid operator’s costs are well above the sector. What can the ACM do?',
           options: [
-            'Review its business processes, demand an improvement plan and not pay back evidently inefficient costs',
+            'Review its processes, demand an improvement plan and withhold inefficient costs',
             'Set its tariff at the sector average, as under the old yardstick method',
             'Cut the allowed revenue of the whole sector by a fixed percentage',
             'Leave it alone: under cost-based regulation actual costs are paid back anyway',
           ],
-          answer: 'Review its business processes, demand an improvement plan and not pay back evidently inefficient costs',
+          answer: 'Review its processes, demand an improvement plan and withhold inefficient costs',
           why: 'Under cost-based regulation efficiency is guarded differently: the ACM reviews processes and costs, can demand an improvement plan and does not pay back what it judges evidently inefficient.',
         },
         {
@@ -2804,10 +2804,10 @@ export default {
           options: [
             'Approval from the ACM, the regulator, for this one application',
             'A new capacity map of the area before the application is handled',
-            'A published study of whether congestion management can create room',
+            'A published study of whether congestion management makes room',
             'A check that the bakery has first asked TenneT for capacity',
           ],
-          answer: 'A published study of whether congestion management can create room',
+          answer: 'A published study of whether congestion management makes room',
           why: 'Before an operator says no, it must study whether customers willing to limit their peak can create room. Only if that does not yield enough does the application go on the queue.',
         },
         {
@@ -2845,7 +2845,7 @@ export default {
             'Stop counting promises, so the map shows today’s peak',
             'Raise the station’s limit on paper, so the promises fit',
             'Take back promised capacity that stays unused (use it or lose it), so it can go to others',
-            'Colour the area green until the developers start taking power',
+            'Colour the area green until the developers actually start taking power',
           ],
           answer: 'Take back promised capacity that stays unused (use it or lose it), so it can go to others',
           why: 'Promised capacity counts in the future peak even if nobody uses it. Taking back what stays unused creates real room. Ignoring promises breaks agreements, and recolouring the map or raising a limit on paper creates no real room.',
@@ -2998,11 +2998,11 @@ export default {
           q: 'A food company on the queue sees that its 1,000 kW peak comes from a few mornings when all machines start at once. Which measure fits that peak best?',
           options: [
             'Asking the operator for a larger connection and waiting in the queue',
-            'Peak shaving behind the meter, with control that staggers the start of the machines',
+            'Peak shaving behind the meter, staggering the machine start-up',
             'Replacing the main fuse of the connection by a higher one',
             'Switching to a supplier with a cheaper tariff for peak hours',
           ],
-          answer: 'Peak shaving behind the meter, with control that staggers the start of the machines',
+          answer: 'Peak shaving behind the meter, staggering the machine start-up',
           why: 'A peak from everything starting at once is lowered by control behind the meter, without changing anything on the grid. A larger connection means waiting, a fuse is not grid capacity, and a supplier’s tariff does not change the load on the grid.',
         },
         {
@@ -3015,34 +3015,34 @@ export default {
         {
           q: 'A developer plans a new solar park and wants to share one connection through cable pooling. Which partner loads the cable least at its busiest moment?',
           options: [
-            'A second solar park a few kilometres away',
+            'A second solar park a few kilometres down the road',
             'A biomass plant that runs day and night',
-            'A wind farm, whose output often peaks in winter and at night',
+            'A wind farm, with peaks in winter and at night',
             'A rooftop solar array on a nearby warehouse',
           ],
-          answer: 'A wind farm, whose output often peaks in winter and at night',
+          answer: 'A wind farm, with peaks in winter and at night',
           why: 'Sun and wind usually deliver at different times, so their peaks rarely coincide and the shared cable is used better. Another solar park or a rooftop array peaks at midday too, and a plant that runs day and night uses the cable at every moment.',
         },
         {
           q: 'A cold store promises to shift its cooling out of the evening peak so a neighbour can connect. What must the operator be sure of before relying on that promise?',
           options: [
-            'That the shift costs less than reinforcing the cable would',
-            'That the cold store can really keep the shift up in its most demanding weeks',
+            'That the shift costs less than reinforcing the cable would cost',
+            'That the cold store can keep the shift up in its toughest weeks',
             'That the neighbour also signs a flexible contract',
             'That the cold store counts as a large consumer',
           ],
-          answer: 'That the cold store can really keep the shift up in its most demanding weeks',
+          answer: 'That the cold store can keep the shift up in its toughest weeks',
           why: 'The room only exists if the customer keeps the promise when it is hardest, also in a cold week. The cost against reinforcement, the neighbour’s contract and the size of the connection do not tell whether that room is really there.',
         },
         {
           q: 'A company with a battery wants to earn from market prices and also keep its grid peak low. When do those two goals clash most?',
           options: [
-            'When prices are low at the busiest grid moment, so the battery charges then',
+            'When prices are low at the busiest grid moment, so it charges',
             'When prices are high at a quiet hour, so the battery discharges then',
             'When the battery is full while the rooftop panels deliver at midday',
             'When a hybrid boiler runs on gas because electricity is scarce',
           ],
-          answer: 'When prices are low at the busiest grid moment, so the battery charges then',
+          answer: 'When prices are low at the busiest grid moment, so it charges',
           why: 'A battery that charges at the busiest moment adds on top of the peak the grid has to carry, and that is what you wanted to lower. Discharging at a quiet hour, a full battery and a hybrid boiler on gas do not add to the peak.',
         },
       ],
@@ -3239,13 +3239,13 @@ export default {
           q: 'A programme manager says: “Electrifying industry and homes, offshore wind, hydrogen and new housing all need grid now, so we do everything at once.” Which reply is best for a consultant at the operator?',
           kind: 'best',
           options: [
-            'Ask which projects have to come first, because technicians and materials are scarce',
-            'Ask for more technicians from other operators in the region',
+            'Ask which projects come first, as people and materials are scarce',
+            'Ask for more technicians from other operators in the region to help',
             'Agree, since the grid will follow the demand anyway',
             'Ask the ACM to decide which sector goes first',
           ],
-          answer: 'Ask which projects have to come first, because technicians and materials are scarce',
-          close: 'Ask for more technicians from other operators in the region',
+          answer: 'Ask which projects come first, as people and materials are scarce',
+          close: 'Ask for more technicians from other operators in the region to help',
           why: 'Technicians and materials are scarce, so prioritising and picking up speed go together. More technicians can help, but they are hard to find, and it does not answer which work should come first. Doing everything at once and leaving the choice to the ACM do not prioritise at all.',
         },
       ],
