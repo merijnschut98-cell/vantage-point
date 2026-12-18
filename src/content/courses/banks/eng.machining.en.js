@@ -429,7 +429,7 @@ export default {
       source: { lesson: "eng.machining.toolcost", quote: "The bigger money is often in tool standardisation: fewer different inserts and holders, the same tool for the same feature on every machine." },
       kind: "best",
       q: "A plant stocks 140 insert types for 12 lathes. The buyer proposes to save on tool cost by negotiating 5% off each insert. What is the best first step?",
-      options: ["Ask how many insert types are needed and standardise: fewer items, bigger volumes", "Take the discount and buy each insert type from the cheapest supplier on the list", "Negotiate the 5% first and standardise later, once the volumes are known", "Let the setters pick the inserts they like best for their own machines"],
+      options: ["Ask how many insert types are needed and standardise: fewer items, bigger volumes", "Take the discount and buy the insert types from the cheapest supplier on the list", "Negotiate the 5% first and standardise later, once the volumes are known", "Let the setters pick the inserts they like best for their own machines"],
       answer: "Ask how many insert types are needed and standardise: fewer items, bigger volumes",
       close: "Negotiate the 5% first and standardise later, once the volumes are known",
       why: "The bigger money is often in tool standardisation: fewer different inserts and holders mean fewer items in stock, bigger purchase volumes, fewer tool changes between jobs and proven cutting data. A discount on 140 types leaves that complexity in place. Negotiating first and standardising later gives away the volume that would buy a better price, and letting setters choose multiplies the types.",

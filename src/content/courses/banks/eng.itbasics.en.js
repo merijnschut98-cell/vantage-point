@@ -136,8 +136,8 @@ export default {
       source: { lesson: "eng.itbasics.server", quote: "Systems that drive the line directly therefore usually still sit on-prem." },
       kind: "all",
       q: "A plant moves systems to a cloud provider and keeps its internet line as it is. For which of these would the line stall within minutes if the connection dropped, so that a local fallback must exist? Select all that apply.",
-      options: ["The login check for the line terminals, which asks a cloud directory about every operator who signs in","The service that releases the next work order to the packaging line when the current one ends","The what-if scheduling tool the planner uses to prepare next week’s production plan","The cloud storage that keeps photos of the line for audits","The spare-parts catalogue that maintenance uses when ordering parts"],
-      answers: ["The login check for the line terminals, which asks a cloud directory about every operator who signs in","The service that releases the next work order to the packaging line when the current one ends"],
+      options: ["The login check for the line terminals, which asks a cloud directory whenever an operator signs in","The service that releases the next work order to the packaging line when the current one ends","The what-if scheduling tool the planner uses to prepare next week’s production plan for the line","The cloud storage that keeps photos of the line for audits","The spare-parts catalogue that maintenance uses when ordering parts"],
+      answers: ["The login check for the line terminals, which asks a cloud directory whenever an operator signs in","The service that releases the next work order to the packaging line when the current one ends"],
       why: "What the line needs for its next step has to be there when the connection is not: nobody can start work without a login, and the line stops when the next work order does not arrive. A planning tool, audit photos and a parts catalogue can wait for an hour without stopping anything.",
     },
     {
@@ -383,9 +383,9 @@ export default {
       source: { lesson: "eng.itbasics.api", quote: "Real-time gives current stock, but every outage is felt at once; batch is simpler, but the ERP is always behind." },
       kind: "best",
       q: "The ERP needs the number of good parts per line for a daily cost report, and nobody looks at it during the day. An engineer proposes a real-time call to the ERP for every pallet. What is the best view?",
-      options: ["Agree: real-time keeps the ERP in step with the line around the clock, which is worth the extra effort","Agree: real-time is simpler to run than a batch, because no file has to be prepared and scheduled","A batch every hour or night is enough and simpler; keep real-time for figures someone needs right now","Choose real-time, but through a queue, so that the ERP can be down without anyone noticing"],
+      options: ["Agree: real-time keeps the ERP in step with the line around the clock, which is worth the extra effort","Agree: real-time is simpler to run than a batch, because no file has to be prepared and scheduled","A batch every hour or night is enough and simpler; keep real-time for figures someone needs right now","Choose real-time calls per pallet, but through a queue, so that the ERP can be down without anyone noticing"],
       answer: "A batch every hour or night is enough and simpler; keep real-time for figures someone needs right now",
-      close: "Choose real-time, but through a queue, so that the ERP can be down without anyone noticing",
+      close: "Choose real-time calls per pallet, but through a queue, so that the ERP can be down without anyone noticing",
       why: "Real-time gives current numbers, but every interruption is felt at once and it takes more to build and keep running. For a report that is read once a day a batch is simpler and sufficient. Real-time earns its cost where someone acts on the figure within the hour.",
     },
     {
