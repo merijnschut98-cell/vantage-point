@@ -566,7 +566,7 @@ export default {
           options: [
             'Op projectmanagement volgens PRINCE2',
             'Op empirisme en Lean-denken',
-            'Op het Agile Manifesto',
+            'Op een estafette van overdrachten tussen afdelingen',
             'Op Six Sigma',
           ],
           answer: 'Op empirisme en Lean-denken',
@@ -1709,12 +1709,12 @@ export default {
       said: 'Wat je hoort in teams: “We doen Scrum, maar dan zonder retrospective. Daar hebben we geen tijd voor.”',
       recall: [
         {
-          q: 'Hoe werkt het team volgens de Scrum Guide van 2020? Wat werd daarin vervangen door “zelfsturend”?',
+          q: 'De Scrum Guide van 2020 noemt het Scrum Team “zelfsturend”. Welke term gebruikten eerdere edities?',
           options: [
             'Zelforganiserend, door het team',
             'Hiërarchisch',
             'Gestuurd door de Product Owner',
-            'Aangestuurd door de Scrum Master',
+            'Gestuurd door de Scrum Master',
           ],
           answer: 'Zelforganiserend, door het team',
           why: 'Zelfsturend gaat verder: het team bepaalt wie wat doet, wanneer en hoe.',
@@ -1951,7 +1951,7 @@ export default {
           options: [
             'Card, Conversation, Confirmation',
             'Card, Conversation, Contract',
-            'Customer, Contract, Commitment',
+            'Customer, Conversation, Commitment',
             'Card, Code, Check',
           ],
           answer: 'Card, Conversation, Confirmation',
@@ -3349,10 +3349,10 @@ export default {
           options: [
             'Hoe lang een afgerond item duurde',
             'Hoe lang een item na levering in gebruik blijft',
-            'Hoe lang een item dat nog niet af is al onderweg is',
+            'Hoe lang een open item al onderweg is',
             'Hoe oud de aanvraag was toen het werk begon',
           ],
-          answer: 'Hoe lang een item dat nog niet af is al onderweg is',
+          answer: 'Hoe lang een open item al onderweg is',
           why: 'De eerste optie is cycle time, die ken je pas als iets af is; leeftijd laat nu al zien welk item te lang duurt.',
         },
         {

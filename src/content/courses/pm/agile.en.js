@@ -566,7 +566,7 @@ export default {
           options: [
             'Project management according to PRINCE2',
             'Empiricism and lean thinking',
-            'The Agile Manifesto',
+            'Relay-style hand-offs',
             'Six Sigma',
           ],
           answer: 'Empiricism and lean thinking',
@@ -1709,7 +1709,7 @@ export default {
       said: 'What you hear in teams: “We do Scrum, but without the retrospective. We don’t have time for that.”',
       recall: [
         {
-          q: 'How does the team work, according to the 2020 Scrum Guide? What did it replace with “self-managing”?',
+          q: 'The 2020 Scrum Guide calls the Scrum Team “self-managing”. Which term did earlier editions use?',
           options: [
             'Self-organising',
             'Hierarchical',
@@ -1951,7 +1951,7 @@ export default {
           options: [
             'Card, Conversation, Confirmation',
             'Card, Conversation, Contract',
-            'Customer, Contract, Commitment',
+            'Customer, Conversation, Commitment',
             'Card, Code, Check',
           ],
           answer: 'Card, Conversation, Confirmation',
@@ -3349,10 +3349,10 @@ export default {
           options: [
             'How long a finished item took',
             'How long an item stays in use after delivery',
-            'How long an unfinished item has been under way',
+            'How long an open item has been under way',
             'How old the request was when work started',
           ],
-          answer: 'How long an unfinished item has been under way',
+          answer: 'How long an open item has been under way',
           why: 'The first option is cycle time, which you only know when something is done; age already shows which item is taking too long.',
         },
         {
