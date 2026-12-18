@@ -8,8 +8,8 @@ export default {
       pre: [
         {
           q: 'A grid operator wants to shorten the lead time of a new connection: the time from the customer’s request to a working connection. Where do you start to see where the time goes?',
-          options: ['With a target per crew, so everyone in the field starts working faster', 'With the number of the fastest project, as a norm for the other projects', 'With the question what the lead time depends on', 'With a list of customer complaints about the waiting time'],
-          answer: 'With the question what the lead time depends on',
+          options: ['With a target per crew, so everyone works faster', 'With the fastest project as the norm for the rest', 'With the question of what the lead time depends on', 'With a list of customer complaints about the waiting time'],
+          answer: 'With the question of what the lead time depends on',
           why: 'First you need to see what the lead time consists of. A target per crew or the fastest project as a norm does not say where the time goes, and complaints only show that it takes long.',
         },
       ],
@@ -74,8 +74,8 @@ export default {
       recall: [
         {
           q: 'You make a driver tree for customers waiting for a connection. What do you put at the top?',
-          options: ['The crew that can do the most about the waiting', 'The result you want to move, like lead time', 'The cause you want to tackle first in the field', 'The target for next year, written as one number'],
-          answer: 'The result you want to move, like lead time',
+          options: ['The crew that can do the most about the waiting', 'The result you want to move, such as lead time', 'The cause you want to tackle first in the field', 'The target for next year, as one number'],
+          answer: 'The result you want to move, such as lead time',
           why: 'The tree starts with what you ultimately want to see move. A crew and a cause belong lower down, and the target is a number for the result, not the result itself.',
         },
         {
@@ -92,11 +92,11 @@ export default {
         },
         {
           kind: 'best',
-          q: 'A team leader asks why you draw a tree when he “just wants to work faster”. What is your best answer?',
-          options: ['It shows which branch sets the time and where speed pays off', 'It shows that the teams together carry a part of the result', 'It lets me set a target per crew that fits their own kind of work', 'It saves calculating, because the picture already tells the story'],
-          answer: 'It shows which branch sets the time and where speed pays off',
-          close: 'It lets me set a target per crew that fits their own kind of work',
-          why: 'The tree shows where working faster has an effect, and that speaks to the team leader. Targets per crew are a good follow-up, but come after the tree, and a picture does not replace calculating.',
+          q: 'A team leader asks why you draw a tree: “We just want to work faster.” What is your best answer?',
+          options: ['It shows which branch takes the most time and where speed pays off', 'It shows that the teams together carry a part of the result', 'It lets me set a target per crew that fits their work', 'It saves calculating, because the picture says enough'],
+          answer: 'It shows which branch takes the most time and where speed pays off',
+          close: 'It lets me set a target per crew that fits their work',
+          why: 'The tree shows where working faster has an effect, and that speaks to the team leader. Targets per crew are a good follow-up, but come after the tree. That teams carry the result together is true but does not say where to start, and a picture does not replace calculating.',
         },
       ],
       practice: [
@@ -104,12 +104,12 @@ export default {
           q: 'Match each result to a driver that hangs below it.',
           kind: 'match',
           pairs: [
-            ['Lead time of a connection', 'Waiting for a crew'],
-            ['Cost per good part', 'Scrap on the line'],
-            ['Duration of a power outage', 'Time until the engineer is on site'],
+            ['Lead time of a connection', 'Time for design and permits'],
+            ['Cost per good part', 'Material cost per part'],
+            ['Duration of a power outage', 'Travel time of the outage engineer'],
             ['Delivery reliability', 'Material in stock when the order starts'],
           ],
-          why: 'Each driver is a part the result above it depends on: waiting time sets lead time, scrap sets cost per good part, travel time sets outage duration and stock sets delivery.',
+          why: 'Each driver is a part the result above it depends on: design and permits help set the lead time, material cost the cost per good part, travel time the outage duration and stock the delivery.',
         },
         {
           q: 'You build a driver tree. Put the steps in the right order.',
@@ -126,16 +126,16 @@ export default {
           q: 'Which of these are requirements for the branches under one point in the tree? Choose all correct answers.',
           kind: 'all',
           options: [
-            'The branches already have a target with a date',
+            'The branches are about the same size',
             'They do not overlap',
-            'The branches have an owner with a weekly number',
+            'There are at most three branches under a point',
             'Together they tell the whole story',
           ],
           answers: [
             'They do not overlap',
             'Together they tell the whole story',
           ],
-          why: 'Without overlap nobody counts the same time twice, and without a gap no cause is missing. A target per branch and a sorting come later or are not needed.',
+          why: 'Without overlap nobody counts the same time twice, and without a gap no cause is missing. Branches may differ a lot in size, and how many sit under a point depends on what the result depends on.',
         },
       ],
       situation: {

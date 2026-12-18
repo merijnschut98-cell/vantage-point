@@ -8,7 +8,7 @@ export default {
       pre: [
         {
           q: 'Een netbeheerder wil de doorlooptijd van een nieuwe aansluiting verkorten: de tijd van de aanvraag van de klant tot een werkende aansluiting. Waar begin je om te zien waar de tijd zit?',
-          options: ['Met een doel per ploeg, zodat iedereen in het veld sneller gaat werken', 'Met het cijfer van het snelste project, als norm voor de andere projecten', 'Met de vraag waar de doorlooptijd van afhangt', 'Met een lijst van de klachten van klanten over de wachttijd'],
+          options: ['Met een doel per ploeg, zodat iedereen sneller werkt', 'Met het snelste project als norm voor de rest', 'Met de vraag waar de doorlooptijd van afhangt', 'Met een lijst van klachten van klanten over de wachttijd'],
           answer: 'Met de vraag waar de doorlooptijd van afhangt',
           why: 'Eerst moet je zien waaruit de doorlooptijd bestaat. Een doel per ploeg of een norm van het snelste project zegt nog niet waar de tijd blijft, en klachten laten alleen zien dát het lang duurt.',
         },
@@ -74,7 +74,7 @@ export default {
       recall: [
         {
           q: 'Je maakt een driverboom voor het wachten van klanten op een aansluiting. Wat zet je bovenaan?',
-          options: ['De ploeg die er in het veld het meeste aan kan doen of verbeteren', 'Het resultaat dat je wilt laten bewegen, zoals doorlooptijd', 'De oorzaak die je als eerste in het veld wilt aanpakken', 'Het doel voor volgend jaar, uitgedrukt in één getal'],
+          options: ['De ploeg die in het veld het meeste aan het wachten kan doen', 'Het resultaat dat je wilt laten bewegen, zoals doorlooptijd', 'De oorzaak die je als eerste in het veld wilt aanpakken', 'Het doel voor volgend jaar, als één getal'],
           answer: 'Het resultaat dat je wilt laten bewegen, zoals doorlooptijd',
           why: 'De boom begint bij wat je uiteindelijk wilt zien bewegen. Een ploeg en een oorzaak horen onderin, en het doel is een getal bij het resultaat, niet het resultaat zelf.',
         },
@@ -92,11 +92,11 @@ export default {
         },
         {
           kind: 'best',
-          q: 'Een teamleider vraagt waarom je een boom tekent terwijl hij “gewoon sneller wil werken”. Wat is je beste antwoord?',
-          options: ['Zo zie je welke tak de tijd bepaalt en waar versnellen loont', 'Zo zie je dat de teams samen een deel van het resultaat dragen', 'Zo kan ik per ploeg een doel zetten dat bij hun eigen werk past', 'Zo hoeft er niets meer berekend, want het plaatje vertelt het verhaal'],
-          answer: 'Zo zie je welke tak de tijd bepaalt en waar versnellen loont',
-          close: 'Zo kan ik per ploeg een doel zetten dat bij hun eigen werk past',
-          why: 'De boom laat zien waar sneller werken effect heeft, en dat spreekt de teamleider aan. Doelen per ploeg zijn een goed vervolg, maar komen na de boom, en een plaatje vervangt het rekenen niet.',
+          q: 'Een teamleider vraagt waarom je een boom tekent: “We willen gewoon sneller werken.” Wat is je beste antwoord?',
+          options: ['Zo zie je welke tak de meeste tijd kost en waar extra inzet loont', 'Zo zie je dat de teams samen een deel van het resultaat dragen', 'Zo kan ik per ploeg een doel zetten dat bij hun werk past', 'Zo hoef je niet te rekenen, want het plaatje zegt genoeg'],
+          answer: 'Zo zie je welke tak de meeste tijd kost en waar extra inzet loont',
+          close: 'Zo kan ik per ploeg een doel zetten dat bij hun werk past',
+          why: 'De boom laat zien waar sneller werken effect heeft, en dat spreekt de teamleider aan. Doelen per ploeg zijn een goed vervolg, maar komen na de boom. Dat teams samen het resultaat dragen klopt, maar zegt niet waar je begint, en een plaatje vervangt het rekenen niet.',
         },
       ],
       practice: [
@@ -104,12 +104,12 @@ export default {
           q: 'Koppel elk resultaat aan een driver die eronder hangt.',
           kind: 'match',
           pairs: [
-            ['Doorlooptijd van een aansluiting', 'Wachten op een ploeg'],
-            ['Kosten per goed stuk', 'Uitval van de lijn'],
-            ['Duur van een stroomstoring', 'Tijd tot de monteur ter plaatse is'],
+            ['Doorlooptijd van een aansluiting', 'Tijd voor ontwerp en vergunningen'],
+            ['Kosten per goed stuk', 'Materiaalkosten per stuk'],
+            ['Duur van een stroomstoring', 'Aanrijtijd van de storingsmonteur'],
             ['Leverbetrouwbaarheid', 'Materiaal op voorraad bij de start van de order'],
           ],
-          why: 'Elke driver is een onderdeel waar het resultaat erboven van afhangt: wachttijd bepaalt de doorlooptijd, uitval de kosten per goed stuk, aanrijtijd de duur van de storing en voorraad de levering.',
+          why: 'Elke driver is een onderdeel waar het resultaat erboven van afhangt: ontwerp en vergunningen bepalen mee de doorlooptijd, materiaalkosten de kosten per goed stuk, de aanrijtijd de duur van de storing en de voorraad de levering.',
         },
         {
           q: 'Je bouwt een driverboom. Zet de stappen in de goede volgorde.',
@@ -126,16 +126,16 @@ export default {
           q: 'Welke van deze zijn eisen aan de takken onder één punt in de boom? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'De takken hebben al een doel met een datum',
+            'De takken zijn ongeveer even groot',
             'Ze overlappen niet',
-            'De takken hebben een eigenaar met een weekcijfer',
+            'Er staan hooguit drie takken onder een punt',
             'Samen vertellen ze het hele verhaal',
           ],
           answers: [
             'Ze overlappen niet',
             'Samen vertellen ze het hele verhaal',
           ],
-          why: 'Zonder overlap telt niemand dezelfde tijd twee keer, en zonder gat mist er geen oorzaak. Een doel per tak en een sortering komen later of zijn niet nodig.',
+          why: 'Zonder overlap telt niemand dezelfde tijd twee keer, en zonder gat mist er geen oorzaak. Takken mogen flink verschillen in grootte, en hoeveel takken er onder een punt staan, hangt af van waar het resultaat van afhangt.',
         },
       ],
       situation: {

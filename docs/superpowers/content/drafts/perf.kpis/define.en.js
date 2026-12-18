@@ -7,9 +7,9 @@ export default {
       title: 'A number without a definition is an opinion',
       pre: [
         {
-          q: 'Two planners at a grid operator report the share of outages restored within four hours for the same week: one says 92%, the other 81%. Both work from the same system and calculate correctly. What is the most likely reason?',
-          options: ['They stop the clock at a different moment', 'One of them used data that had not been updated after the latest calls', 'The difference is chance, because such a percentage varies by nature from week to week', 'The week was unusual, so both numbers are uncertain, even when calculated correctly'],
-          answer: 'They stop the clock at a different moment',
+          q: 'Two planners at a grid operator report the share of outages restored within four hours for the same week: one says 92%, the other 81%. Both pull the data from the same system at the same moment and calculate correctly. What is the most likely reason?',
+          options: ['Each has a different rule for when the clock stops', 'One of them worked with data that had not been updated', 'Chance: such a percentage varies from week to week', 'The week was unusual, so both numbers are uncertain'],
+          answer: 'Each has a different rule for when the clock stops',
           why: 'With the same data and correct sums, the difference lies in the rule: what counts, and when the clock starts and stops. Chance or an unusual week does not explain a steady gap between two people with the same data.',
         },
       ],
@@ -26,7 +26,7 @@ export default {
             'An argument about who is right costs time and settles nothing, because both numbers are correct. Only with the same rule does a difference point at the work instead of the sums.',
           ],
           simpler: [
-            'Think of two people measuring a walk together. One measures the distance to the summit, the other to the car park across the valley. They walk the same route and get different distances, because they did not take the same end point.',
+            'Think of two people on a walk together. One measures the distance to the summit, the other until they are back at the car. They walked together, and still they name a different distance, because they took a different end point.',
             'Think of two referees who each use their own offside rule. Both whistle honestly, and still the players argue. Only with one rule does the talk turn to the game itself.',
           ],
           ask: ['r0'],
@@ -36,7 +36,7 @@ export default {
           title: 'Four questions',
           teach: [
             'A definition that lets two people arrive at the same number is called an operational definition. It answers four questions. What counts and what does not? How do you count: numbers, hours, a percentage of what? When: which week, and when does the clock start and stop? From which source does the data come?\n\nAnna and Bas were missing the answer to “when”: where does the clock stop?',
-            'The test you can use anywhere: give the definition to two people who do not talk to each other and have them calculate the same week. If they get the same number, the definition is done. If not, one of the four answers is still missing.\n\nThe American quality thinker W. Edwards Deming gave this idea a chapter in his book Out of the Crisis.',
+            'The test you can use anywhere: give the definition to two people who do not talk to each other and have them calculate the same week. If they get the same number, the definition is done. If not, one of the four answers is still missing.\n\nThe American quality thinker W. Edwards Deming gave this idea a chapter in his book Out of the Crisis (1986).',
           ],
           why: [
             'Each question closes a place where two people could choose differently. Together they leave little room, so everyone arrives at the same number.',
@@ -61,7 +61,7 @@ export default {
           ],
           simpler: [
             'Think of a parcel you order. “Late” can mean later than you wanted, later than the web shop first said, or later than the courier’s last message. One delivery, three different answers.',
-            'Think of two questions: did I eat healthily, and do my clothes fit? For the first you look in your diary, for the second in the mirror. Which measurement you pick depends on what you want to decide.',
+            'Think of your trip to work. If you want to know whether you were on time for the meeting, you look at when you sat down at the table. If you want to know whether the train ran on time, you look at when it arrived. Which time you take depends on what you want to know.',
           ],
           example: {
             kind: 'worked',
@@ -74,14 +74,14 @@ export default {
       recall: [
         {
           q: 'Two departments report the lead time of a new connection for the same month: 21 and 26 days. Both calculated correctly. What do you ask first?',
-          options: ['Which of the two numbers fits this year’s target best?', 'Which of you last updated the data in the system?', 'At which moments do you start and stop the clock?', 'Can you report the average of the two numbers together?'],
+          options: ['Which of the two numbers fits this year’s target best?', 'Which of you last updated the data?', 'At which moments do you start and stop the clock?', 'Can you both report the average of the two?'],
           answer: 'At which moments do you start and stop the clock?',
           why: 'With two correct calculations the difference lies in the rule. An average of the two hides that, and who updated the data last does not explain a steady gap.',
         },
         {
           q: 'Which four questions does an operational definition of a number answer?',
-          options: ['Who calculates it, who checks it, who reports it, who decides on it?', 'What counts, how do you count, when, from which source does the data come?', 'What is the target of the number, who owns it, what is the limit, which action follows?', 'What does measuring cost, how long does it take, who pays, what does it yield?'],
-          answer: 'What counts, how do you count, when, from which source does the data come?',
+          options: ['Who calculates it, who checks it, who reports it, who decides on it?', 'What counts and what not, how do you count, when, and from which source does the data come?', 'What is the number’s target, who owns it, what is the limit, which action follows?', 'What does measuring cost, how long does it take, who pays, what does it yield?'],
+          answer: 'What counts and what not, how do you count, when, and from which source does the data come?',
           why: 'The definition fixes how the number comes about. Target, owner and limit belong on the KPI card, but they do not make two people arrive at the same number.',
         },
         {
@@ -93,8 +93,8 @@ export default {
         {
           kind: 'best',
           q: 'The director wants to know whether customers get their parts when they asked for them. Which date is the best to measure against?',
-          options: ['The date the order entered the planning', 'The last date we promised the customer', 'The date the customer asked for', 'The date we first confirmed to the customer'],
-          answer: 'The date the customer asked for',
+          options: ['The date the order entered the planning schedule', 'The latest new date we promised the customer', 'The date the customer asked for when ordering', 'The date we first confirmed to the customer'],
+          answer: 'The date the customer asked for when ordering',
           close: 'The date we first confirmed to the customer',
           why: 'The question is about what the customer wanted, so the asked date counts. The first confirmed date would win if the director wanted to know whether the company keeps its own promise.',
         },
@@ -239,7 +239,7 @@ export default {
           title: 'Comparing plants',
           teach: [
             'A group compares three plants on delivery reliability. Plant A measures against the asked date, plant B against the latest promise. Whoever puts the numbers side by side compares two rules, not two plants.\n\nSo first ask each plant the four questions. If the answers are the same, you can compare. If they differ, comparing is a choice with a price.',
-            'You have three ways. One rule for everyone: comparable, but the series breaks at at least one plant. Each plant keeps its rule and compares only its own trend: close to the work, but no league table. Or you convert every plant to one rule for the group report, provided the raw data exists, and the plant’s own rule stays for the team.',
+            'You have three ways. One rule for everyone: comparable, but the series breaks in at least one plant. Each plant keeps its rule and compares only its own trend: close to the work, but no league table. Or you convert every plant to one rule for the group report, provided the raw data exists, and the plant’s own rule stays for the team.',
           ],
           why: [
             'A comparison is only fair if the plants measure the same thing. Otherwise the difference points at the rule instead of the work.',
@@ -255,7 +255,7 @@ export default {
           id: 'system',
           title: 'The new system',
           teach: [
-            'Most definitions change not through a decision but through a new system: a new ERP, a different planning package or a new dashboard. The system calculates with its own default, and that quietly replaces the rule on your KPI card. The jump then looks like a change in the work.\n\nBefore go-live, go through every KPI: compare the card with what the system calculates, over the same weeks, and have the owner sign for the difference.',
+            'Often a definition changes not through a decision but, unnoticed, through a new system: a new ERP, a different planning package or a new dashboard. The system calculates with its own default, and that quietly replaces the rule on your KPI card. The jump then looks like a change in the work.\n\nBefore go-live, go through every KPI: compare the card with what the system calculates, over the same weeks, and have the owner sign for the difference.',
           ],
           why: [
             'A system chooses default rules that nobody designed for your number. Without a comparison beforehand you only notice when the number jumps.',
@@ -267,7 +267,7 @@ export default {
             kind: 'faded',
             text: 'A grid operator switches to a new outage system. The KPI “outages restored within four hours” has stood between 93 and 95% for years. In the first month with the new system it stands at 86%. The crews have not worked differently. In the old system the clock stopped at partial restoration, in the new one only at full restoration. The director asks whether something is wrong with the crews.',
             ask: 'What do you say, and what do you propose?',
-            reveal: 'First say that the difference lies in the rule, and show it: calculate the past months with both rules, as far as the raw times were kept. Then you see how many points the rule costs and whether that difference is stable.\n\nThen decide which rule serves the decision best. Full restoration is fairer to the customer. Propose a new series with a date, restate the history if the times are there and set the target again. Keep both numbers in view for a few months, with a note, so the crews are not blamed.',
+            reveal: 'First say that the difference lies in the rule, and show it: calculate the past months with both rules, as far as the raw times were kept. Then you see how many points the rule costs and whether that difference is stable.\n\nThen decide which rule serves the decision best. Full restoration is fairer to the customer, so you keep that rule. Restate the history if the times are there; if they are not, start a new series with a date. Either way, set the target again. Keep both numbers in view for a few months, with a note, so the crews are not blamed.',
           },
           ask: ['r4', 'c2'],
         },
@@ -275,36 +275,36 @@ export default {
       said: 'What you hear in projects: “Since the new system we are suddenly red, but we really are not working differently.”',
       recall: [
         {
-          q: 'A new plant manager wants to change the definition of scrap, because he is used to another rule. The current number supports all decisions well. What is your advice?',
+          q: 'A new plant manager is used to another rule for scrap from a previous job and wants to change the definition. The current number supports all decisions well. What is your advice?',
           options: ['Introduce the rule, because a new leader has a right to their own numbers', 'Introduce both rules and let the plants choose themselves', 'Keep the old rule, because no decision goes wrong because of it', 'Change the rule once the history is long enough'],
           answer: 'Keep the old rule, because no decision goes wrong because of it',
           why: 'A change costs the series, targets and trust, and is only justified if a decision gets better from it. Taste or habit is not that.',
         },
         {
-          q: 'You run the old and the new rule side by side for two months. The new number is about four points lower every week. What do you conclude?',
-          options: ['The work is four points worse, because the difference does not go away', 'The new rule is unreliable, because it deviates from the old one', 'A fixed shift caused by the rule, so old and new can be translated', 'Two months is too little to say anything about the rule'],
+          q: 'You run the old and the new rule side by side for three months. The new number is about four points lower every week. What do you conclude?',
+          options: ['The work is four points worse, because the difference does not go away', 'The new rule is unreliable, because it deviates from the old one', 'A fixed shift caused by the rule, so old and new can be translated', 'Three months is too little to say anything about the rule'],
           answer: 'A fixed shift caused by the rule, so old and new can be translated',
           why: 'A difference that is the same every week comes from the rule and not from the work. That lets you convert the target and the old series.',
         },
         {
           kind: 'best',
           q: 'The raw times of the call and the restoration have been kept for three years. The director wants one long, comparable series for the annual report. What is the best approach?',
-          options: ['Restate the three years and say so next to the numbers', 'Start a new series and close the old one with a note', 'Convert the old numbers with a fixed correction of four points', 'Show the new numbers and leave the difference unexplained'],
-          answer: 'Restate the three years and say so next to the numbers',
-          close: 'Start a new series and close the old one with a note',
-          why: 'With the raw times you can restate the history honestly and keep the trend readable. A new series is right if that data is missing, but here it costs the trend.',
+          options: ['Restate the three years with the new rule and say so', 'Start a new series and close the old one with a dated note', 'Show old and new numbers as one continuous line', 'Show the new numbers and leave the gap unexplained'],
+          answer: 'Restate the three years with the new rule and say so',
+          close: 'Start a new series and close the old one with a dated note',
+          why: 'With the raw times you can restate the history honestly and keep the trend readable. A new series is right if that data is missing, but here it costs the trend. One continuous line mixes two rules and makes the jump read as different work.',
         },
         {
           q: 'Plant A measures delivery reliability against the asked date and plant B against the latest promise. The group wants a league table. What is the first step?',
-          options: ['Make the league table and mention the difference in rules in a footnote', 'Convert both to one rule from the raw order data', 'Take the average of the two rules as the group rule', 'Ask the plant with the lowest number to adjust its rule'],
-          answer: 'Convert both to one rule from the raw order data',
+          options: ['Make the league table and footnote the difference in rules', 'Recalculate both plants under one rule from the raw order data', 'Take the average of the two rules as the group rule', 'Have the plant with the lowest number adjust its rule'],
+          answer: 'Recalculate both plants under one rule from the raw order data',
           why: 'A league table on two rules ranks the rules. First one rule on the same raw data, and only then compare.',
         },
         {
           q: 'Two weeks before a new planning system goes live, the project lead asks what you, as adviser, still need to do for the KPIs. What do you say?',
-          options: ['Check the charts for jumps after go-live and then adjust', 'Update the KPI cards to the new system’s default rules', 'Rebuild the dashboards with the same colours and layout as now', 'Calculate the KPIs over the same weeks in both systems'],
-          answer: 'Calculate the KPIs over the same weeks in both systems',
-          why: 'Comparing beforehand shows which rules the system quietly changes. Adjusting after the start is too late, and changing the card to fit the system lets the default decide instead of the decision.',
+          options: ['Check the charts for jumps after go-live and then adjust', 'Update the KPI cards to the default rules of the new system', 'Adjust the targets now to fit the new system', 'First calculate the KPIs for the same weeks in both systems'],
+          answer: 'First calculate the KPIs for the same weeks in both systems',
+          why: 'Comparing beforehand shows which rules the system quietly changes. Checking after the start is too late, changing the card to fit the system lets the default decide instead of the decision, and a target can only be adjusted once you know the difference.',
         },
       ],
       practice: [
@@ -348,9 +348,9 @@ export default {
         },
       ],
       situation: {
-        scene: 'You are at a parts manufacturer with three plants. The director of plant 2 wants to define delivery reliability differently: no longer against the asked date, but against the first confirmed one. The number then goes from 78% to 90%. He wants that in the quarterly report.',
+        scene: 'You are at a parts manufacturer with three plants. The director of plant 2 wants to define delivery reliability differently: no longer against the asked date, but against the first confirmed one. The number then goes from 78% to 90%. The director wants that in the quarterly report.',
         ask: 'What do you say?',
-        model: 'I first ask which decision goes wrong now because of the current rule. If there is none, I keep it. If there is, I propose showing both numbers for two quarters, restating the history from the order data and setting the target again. The 90% is then no gain, but a different measure.',
+        model: 'I first ask which decision goes wrong now because of the current rule. If there is none, I keep the current rule. If there is, I propose showing both numbers for two quarters, restating the history from the order data and setting the target again. The 90% is then no gain, but a different measure.',
         rubric: [
           'Asks which decision goes wrong because of the old rule',
           'Proposes old and new side by side and restating from the order data',

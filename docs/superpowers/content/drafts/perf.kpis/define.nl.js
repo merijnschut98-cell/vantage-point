@@ -7,9 +7,9 @@ export default {
       title: 'Een cijfer zonder definitie is een mening',
       pre: [
         {
-          q: 'Twee planners van een netbeheerder melden voor dezelfde week het aandeel storingen dat binnen vier uur is hersteld: de een 92%, de ander 81%. Beiden werken uit hetzelfde systeem en rekenen netjes. Wat is de meest waarschijnlijke reden?',
-          options: ['Ze laten de klok op een ander moment stoppen', 'Een van beiden gebruikte gegevens die nog niet waren bijgewerkt na de laatste meldingen', 'Het verschil is toeval, want zo’n percentage schommelt van nature van week tot week', 'De week was ongewoon, dus beide cijfers zijn onzeker, ook als ze juist zijn berekend'],
-          answer: 'Ze laten de klok op een ander moment stoppen',
+          q: 'Twee planners van een netbeheerder melden voor dezelfde week het aandeel storingen dat binnen vier uur is hersteld: de een 92%, de ander 81%. Beiden halen de gegevens op hetzelfde moment uit hetzelfde systeem en rekenen netjes. Wat is de meest waarschijnlijke reden?',
+          options: ['Ze hebben elk een andere regel voor wanneer de klok stopt', 'Een van beiden werkte met gegevens die nog niet waren bijgewerkt', 'Toeval: zo’n percentage schommelt van week tot week', 'De week was ongewoon, dus beide cijfers zijn onzeker'],
+          answer: 'Ze hebben elk een andere regel voor wanneer de klok stopt',
           why: 'Bij gelijke gegevens en juist rekenen ligt het verschil in de regel: wat telt, en wanneer de klok start en stopt. Toeval of een ongewone week verklaart geen vaste kloof tussen twee mensen met dezelfde gegevens.',
         },
       ],
@@ -26,7 +26,7 @@ export default {
             'Een discussie over wie gelijk heeft kost tijd en lost niets op, want beide cijfers kloppen. Pas met dezelfde regel wijst een verschil naar het werk in plaats van naar het rekenen.',
           ],
           simpler: [
-            'Denk aan twee mensen die samen een wandeling meten. De een meet de afstand tot de top, de ander tot de parkeerplaats aan de overkant. Ze lopen dezelfde route en komen op een andere afstand uit, omdat ze niet hetzelfde eindpunt namen.',
+            'Denk aan twee mensen die samen een wandeling maken. De een meet de afstand tot de top, de ander tot ze terug zijn bij de auto. Ze liepen samen, en toch noemen ze een andere afstand, omdat ze een ander eindpunt namen.',
             'Denk aan twee scheidsrechters die elk hun eigen regel voor buitenspel hanteren. Beiden fluiten eerlijk, en toch ruziën de spelers. Pas met één regel gaat het gesprek over het spel zelf.',
           ],
           ask: ['r0'],
@@ -36,7 +36,7 @@ export default {
           title: 'Vier vragen',
           teach: [
             'Een definitie die twee mensen op hetzelfde cijfer laat uitkomen heet een operationele definitie. Ze beantwoordt vier vragen. Wat telt er mee en wat niet? Hoe tel je: aantallen, uren, een percentage van wat? Wanneer: welke week, en wanneer start en stopt de klok? Uit welke bron komen de gegevens?\n\nBij Anna en Bas ontbrak het antwoord op “wanneer”: waar stopt de klok?',
-            'De toets die je overal kunt gebruiken: geef de definitie aan twee mensen die elkaar niet spreken en laat ze dezelfde week uitrekenen. Komen ze op hetzelfde cijfer uit, dan is de definitie klaar. Zo niet, dan ontbreekt er nog een antwoord op een van de vier vragen.\n\nDe Amerikaanse kwaliteitsdenker W. Edwards Deming gaf dit idee een hoofdstuk in zijn boek Out of the Crisis.',
+            'De toets die je overal kunt gebruiken: geef de definitie aan twee mensen die elkaar niet spreken en laat ze dezelfde week uitrekenen. Komen ze op hetzelfde cijfer uit, dan is de definitie klaar. Zo niet, dan ontbreekt er nog een antwoord op een van de vier vragen.\n\nDe Amerikaanse kwaliteitsdenker W. Edwards Deming gaf dit idee een hoofdstuk in zijn boek Out of the Crisis (1986).',
           ],
           why: [
             'Elke vraag sluit een plek af waar twee mensen anders kunnen kiezen. Samen laten ze weinig ruimte over, dus komt iedereen op hetzelfde cijfer uit.',
@@ -44,7 +44,7 @@ export default {
           ],
           simpler: [
             'Denk aan een recept. Wat, hoeveel, hoe lang en waarmee staan erin, anders kookt iedereen iets anders. De vier vragen zijn het recept van een cijfer.',
-            'Denk aan een routebeschrijving die je een vriend geeft. Pas als hij zonder te bellen aankomt, was de beschrijving goed. Een definitie is goed als de ander zonder navragen op hetzelfde cijfer uitkomt.',
+            'Denk aan een routebeschrijving die je een vriend geeft. Pas als die zonder te bellen aankomt, was de beschrijving goed. Een definitie is goed als de ander zonder navragen op hetzelfde cijfer uitkomt.',
           ],
           ask: ['r1', 'c0', 'c2'],
         },
@@ -61,7 +61,7 @@ export default {
           ],
           simpler: [
             'Denk aan een pakket dat je bestelt. “Te laat” kan zijn: later dan jij wilde, later dan de webwinkel eerst zei, of later dan het laatste bericht van de bezorger. Eén levering, drie verschillende antwoorden.',
-            'Denk aan twee vragen: heb ik gezond gegeten, en passen mijn kleren? Voor de eerste kijk je in je dagboek, voor de tweede in de spiegel. Welke meting je kiest, hangt af van wat je wilt beslissen.',
+            'Denk aan je reis naar je werk. Wil je weten of je op tijd was voor de vergadering, dan kijk je hoe laat je aan tafel zat. Wil je weten of de trein op tijd reed, dan kijk je hoe laat hij aankwam. Welke tijd je neemt, hangt af van wat je wilt weten.',
           ],
           example: {
             kind: 'worked',
@@ -74,14 +74,14 @@ export default {
       recall: [
         {
           q: 'Twee afdelingen melden voor dezelfde maand de doorlooptijd van een nieuwe aansluiting: 21 en 26 dagen. Beiden hebben juist gerekend. Wat vraag je als eerste?',
-          options: ['Welk van de twee cijfers past het beste bij het doel van dit jaar?', 'Wie van jullie heeft de gegevens het laatst bijgewerkt in het systeem?', 'Op welke momenten laten jullie de klok starten en stoppen?', 'Kunnen jullie samen het gemiddelde van beide cijfers melden?'],
+          options: ['Welk van de twee cijfers past het best bij het doel van dit jaar?', 'Wie van jullie heeft de gegevens het laatst bijgewerkt?', 'Op welke momenten laten jullie de klok starten en stoppen?', 'Kunnen jullie samen het gemiddelde van beide melden?'],
           answer: 'Op welke momenten laten jullie de klok starten en stoppen?',
           why: 'Bij twee juiste berekeningen ligt het verschil in de regel. Een gemiddelde van beide cijfers verbergt dat, en wie de gegevens het laatst bijwerkte verklaart geen vaste kloof.',
         },
         {
           q: 'Welke vier vragen beantwoordt een operationele definitie van een cijfer?',
-          options: ['Wie rekent het cijfer uit, wie controleert het, wie rapporteert het, wie beslist erover?', 'Wat telt mee, hoe tel je, wanneer, uit welke bron komen de gegevens?', 'Wat is het doel van het cijfer, wie is de eigenaar, wat is de grens, welke actie volgt?', 'Wat kost het meten van het cijfer, hoe lang duurt het, wie betaalt, wat levert het op?'],
-          answer: 'Wat telt mee, hoe tel je, wanneer, uit welke bron komen de gegevens?',
+          options: ['Wie rekent het uit, wie controleert het, wie meldt het, wie beslist erover?', 'Wat telt mee en wat niet, hoe tel je, wanneer, en uit welke bron komen de gegevens?', 'Welk doel heeft het cijfer, wie is eigenaar, wat is de grens, welke actie volgt?', 'Wat kost het meten, hoe lang duurt het, wie betaalt, wat levert het op?'],
+          answer: 'Wat telt mee en wat niet, hoe tel je, wanneer, en uit welke bron komen de gegevens?',
           why: 'De definitie legt vast hoe het cijfer ontstaat. Doel, eigenaar en grens horen op de KPI-kaart, maar ze maken niet dat twee mensen op hetzelfde cijfer uitkomen.',
         },
         {
@@ -93,8 +93,8 @@ export default {
         {
           kind: 'best',
           q: 'De directeur wil weten of klanten hun onderdelen krijgen wanneer ze erom vroegen. Welke datum is de beste om tegen te meten?',
-          options: ['De datum waarop de order de planning in ging', 'De laatste datum die we de klant beloofden', 'De datum die de klant vroeg', 'De datum die we de klant eerst bevestigden'],
-          answer: 'De datum die de klant vroeg',
+          options: ['De datum waarop de order in de planning kwam', 'De laatste nieuwe datum die we de klant beloofden', 'De datum die de klant bij het bestellen vroeg', 'De datum die we de klant eerst bevestigden'],
+          answer: 'De datum die de klant bij het bestellen vroeg',
           close: 'De datum die we de klant eerst bevestigden',
           why: 'De vraag gaat over wat de klant wilde, dus telt de gevraagde datum. De eerst bevestigde datum zou winnen als de directeur wil weten of de eigen belofte wordt gehouden.',
         },
@@ -255,7 +255,7 @@ export default {
           id: 'system',
           title: 'Het nieuwe systeem',
           teach: [
-            'De meeste definities veranderen niet door een besluit, maar door een nieuw systeem: een nieuw ERP, een ander planningspakket of een nieuw dashboard. Het systeem rekent met zijn eigen standaard, en die vervangt ongemerkt de regel op je KPI-kaart. De sprong lijkt dan een verandering in het werk.\n\nLoop vóór de ingebruikname elke KPI langs: vergelijk de kaart met wat het systeem uitrekent, over dezelfde weken, en laat de eigenaar tekenen voor het verschil.',
+            'Vaak verandert een definitie niet door een besluit, maar ongemerkt door een nieuw systeem: een nieuw ERP, een ander planningspakket of een nieuw dashboard. Het systeem rekent met zijn eigen standaard, en die vervangt stilletjes de regel op je KPI-kaart. De sprong lijkt dan een verandering in het werk.\n\nLoop vóór de ingebruikname elke KPI langs: vergelijk de kaart met wat het systeem uitrekent, over dezelfde weken, en laat de eigenaar tekenen voor het verschil.',
           ],
           why: [
             'Een systeem kiest standaardregels die niemand voor jouw cijfer heeft bedacht. Zonder vergelijking vooraf merk je het pas als het cijfer springt.',
@@ -267,7 +267,7 @@ export default {
             kind: 'faded',
             text: 'Een netbeheerder stapt over op een nieuw storingssysteem. De KPI “storingen binnen vier uur hersteld” stond jaren tussen 93 en 95%. In de eerste maand met het nieuwe systeem staat hij op 86%. De ploegen hebben niet anders gewerkt. In het oude systeem stopte de klok bij gedeeltelijk herstel, in het nieuwe pas bij volledig herstel. De directeur vraagt of er iets mis is met de ploegen.',
             ask: 'Wat zeg je, en wat stel je voor?',
-            reveal: 'Zeg eerst dat het verschil in de regel zit, en laat dat zien: reken de afgelopen maanden met beide regels uit, voor zover de ruwe tijdstippen bewaard zijn. Dan zie je hoeveel punten de regel kost en of dat verschil stabiel is.\n\nBeslis dan welke regel het besluit het best dient. Volledig herstel is voor de klant eerlijker. Stel een nieuwe reeks voor met een datum, herbereken de historie als de tijdstippen er zijn en zet het doel opnieuw. Houd beide cijfers een paar maanden in beeld, met een notitie, zodat de ploegen niet de schuld krijgen.',
+            reveal: 'Zeg eerst dat het verschil in de regel zit, en laat dat zien: reken de afgelopen maanden met beide regels uit, voor zover de ruwe tijdstippen bewaard zijn. Dan zie je hoeveel punten de regel kost en of dat verschil stabiel is.\n\nBeslis dan welke regel het besluit het best dient. Volledig herstel is voor de klant eerlijker, dus die regel houd je. Herbereken de historie als de tijdstippen er zijn; zijn ze er niet, begin dan een nieuwe reeks met een datum. Zet in beide gevallen het doel opnieuw. Houd beide cijfers een paar maanden in beeld, met een notitie, zodat de ploegen niet de schuld krijgen.',
           },
           ask: ['r4', 'c2'],
         },
@@ -275,36 +275,36 @@ export default {
       said: 'Wat je hoort in projecten: “Sinds het nieuwe systeem staan we ineens rood, maar we werken echt niet anders.”',
       recall: [
         {
-          q: 'Een nieuwe plantmanager wil de definitie van uitval veranderen, omdat hij een andere regel gewend is. Het huidige cijfer ondersteunt alle besluiten goed. Wat is je advies?',
+          q: 'Een nieuwe plantmanager is uit een vorige baan een andere regel voor uitval gewend en wil de definitie veranderen. Het huidige cijfer ondersteunt alle besluiten goed. Wat is je advies?',
           options: ['De regel invoeren, want een nieuwe leider heeft recht op eigen cijfers', 'Beide regels invoeren en de keuze aan de fabrieken zelf laten', 'De oude regel houden, want er gaat geen besluit fout door', 'De regel pas veranderen als de historie lang genoeg is'],
           answer: 'De oude regel houden, want er gaat geen besluit fout door',
           why: 'Een wijziging kost reeks, doelen en vertrouwen en is alleen te verantwoorden als een besluit er beter van wordt. Smaak of gewenning is dat niet.',
         },
         {
-          q: 'Je draait twee maanden de oude en de nieuwe regel naast elkaar. Het nieuwe cijfer ligt elke week ongeveer vier punten lager. Wat concludeer je?',
-          options: ['Het werk is vier punten slechter geworden, want het verschil blijft bestaan', 'De nieuwe regel is onbetrouwbaar, want hij wijkt af van de oude', 'Een vaste verschuiving door de regel, dus oud en nieuw zijn te vertalen', 'Twee maanden zijn te weinig om iets te kunnen zeggen over de regel'],
+          q: 'Je draait drie maanden de oude en de nieuwe regel naast elkaar. Het nieuwe cijfer ligt elke week ongeveer vier punten lager. Wat concludeer je?',
+          options: ['Het werk is vier punten slechter geworden, want het verschil blijft bestaan', 'De nieuwe regel is onbetrouwbaar, want hij wijkt af van de oude', 'Een vaste verschuiving door de regel, dus oud en nieuw zijn te vertalen', 'Drie maanden zijn te weinig om iets te kunnen zeggen over de regel'],
           answer: 'Een vaste verschuiving door de regel, dus oud en nieuw zijn te vertalen',
           why: 'Een verschil dat elke week even groot is, komt door de regel en niet door het werk. Daardoor kun je het doel en de oude reeks omrekenen.',
         },
         {
           kind: 'best',
           q: 'De ruwe tijdstippen van melding en herstel zijn drie jaar bewaard. De directeur wil één lange, vergelijkbare reeks voor het jaarverslag. Wat is de beste aanpak?',
-          options: ['De drie jaar herberekenen en dat bij de cijfers vermelden', 'Een nieuwe reeks beginnen en de oude reeks afsluiten met een notitie', 'De oude cijfers met een vaste correctie van vier punten omrekenen', 'De nieuwe cijfers tonen en het verschil in het verslag laten rusten'],
-          answer: 'De drie jaar herberekenen en dat bij de cijfers vermelden',
-          close: 'Een nieuwe reeks beginnen en de oude reeks afsluiten met een notitie',
-          why: 'Met de ruwe tijdstippen kun je de historie eerlijk herberekenen en blijft de trend leesbaar. Een nieuwe reeks is goed als die gegevens ontbreken, maar kost hier de trend.',
+          options: ['De drie jaar herberekenen met de nieuwe regel en dat vermelden', 'Een nieuwe reeks beginnen en de oude afsluiten met een notitie', 'Oude en nieuwe cijfers als één doorlopende lijn tonen', 'De nieuwe cijfers tonen en het verschil niet noemen'],
+          answer: 'De drie jaar herberekenen met de nieuwe regel en dat vermelden',
+          close: 'Een nieuwe reeks beginnen en de oude afsluiten met een notitie',
+          why: 'Met de ruwe tijdstippen kun je de historie eerlijk herberekenen en blijft de trend leesbaar. Een nieuwe reeks is goed als die gegevens ontbreken, maar kost hier de trend. Eén doorlopende lijn mengt twee regels en laat de sprong lezen als ander werk.',
         },
         {
           q: 'Fabriek A meet leverbetrouwbaarheid tegen de gevraagde datum en fabriek B tegen de laatste toezegging. Het concern wil een ranglijst. Wat is de eerste stap?',
-          options: ['De ranglijst maken en het verschil in regels in een voetnoot melden', 'Beide omrekenen naar één regel uit de ruwe orderdata', 'Het gemiddelde van de twee regels nemen als regel voor het concern', 'De fabriek met het laagste cijfer vragen haar regel aan te passen'],
-          answer: 'Beide omrekenen naar één regel uit de ruwe orderdata',
+          options: ['De ranglijst maken en het verschil in een voetnoot melden', 'Beide fabrieken omrekenen naar één regel, uit de ruwe orderdata', 'Het gemiddelde van de twee regels als concernregel nemen', 'De fabriek met het laagste cijfer haar regel laten aanpassen'],
+          answer: 'Beide fabrieken omrekenen naar één regel, uit de ruwe orderdata',
           why: 'Een ranglijst op twee regels rangschikt de regels. Eerst één regel op dezelfde ruwe gegevens, dan pas vergelijken.',
         },
         {
           q: 'Twee weken voor de ingebruikname van een nieuw planningssysteem vraagt de projectleider wat jij als adviseur nog moet doen voor de KPI’s. Wat zeg je?',
-          options: ['Na de ingebruikname de grafieken op sprongen controleren en dan bijsturen', 'De KPI-kaarten bijwerken naar de standaardregels van het nieuwe systeem', 'De dashboards herbouwen met dezelfde kleuren en indeling als nu', 'De KPI’s over dezelfde weken in beide systemen uitrekenen'],
-          answer: 'De KPI’s over dezelfde weken in beide systemen uitrekenen',
-          why: 'Vooraf vergelijken laat zien welke regels het systeem stilletjes verandert. Na de start bijsturen is te laat, en de kaart aanpassen aan het systeem laat de standaard beslissen in plaats van het besluit.',
+          options: ['Na de start de grafieken op sprongen controleren en bijsturen', 'De KPI-kaarten bijwerken naar de standaardregels van het nieuwe systeem', 'De doelen nu al bijstellen voor het nieuwe systeem', 'De KPI’s vooraf over dezelfde weken in beide systemen uitrekenen'],
+          answer: 'De KPI’s vooraf over dezelfde weken in beide systemen uitrekenen',
+          why: 'Vooraf vergelijken laat zien welke regels het systeem stilletjes verandert. Na de start controleren is te laat, de kaart aanpassen aan het systeem laat de standaard beslissen in plaats van het besluit, en een doel bijstellen kan pas als je het verschil kent.',
         },
       ],
       practice: [
@@ -348,9 +348,9 @@ export default {
         },
       ],
       situation: {
-        scene: 'Je zit bij een onderdelenfabrikant met drie fabrieken. De directeur van fabriek 2 wil de leverbetrouwbaarheid anders definiëren: niet meer tegen de gevraagde datum, maar tegen de eerst bevestigde. Het cijfer gaat dan van 78% naar 90%. Hij wil dat in het kwartaalverslag.',
+        scene: 'Je zit bij een onderdelenfabrikant met drie fabrieken. De directeur van fabriek 2 wil de leverbetrouwbaarheid anders definiëren: niet meer tegen de gevraagde datum, maar tegen de eerst bevestigde. Het cijfer gaat dan van 78% naar 90%. Dat wil de directeur in het kwartaalverslag.',
         ask: 'Wat zeg je?',
-        model: 'Ik vraag eerst welk besluit nu fout gaat door de huidige regel. Is er geen, dan houd ik haar. Is er wel een, dan stel ik voor twee kwartalen beide cijfers te tonen, de historie uit de orderdata te herberekenen en het doel opnieuw te zetten. De 90% is dan geen winst, maar een andere maat.',
+        model: 'Ik vraag eerst welk besluit nu fout gaat door de huidige regel. Is er geen, dan houd ik de huidige regel. Is er wel een, dan stel ik voor twee kwartalen beide cijfers te tonen, de historie uit de orderdata te herberekenen en het doel opnieuw te zetten. De 90% is dan geen winst, maar een andere maat.',
         rubric: [
           'Vraagt welk besluit nu fout gaat door de oude regel',
           'Stelt oud en nieuw naast elkaar voor en herberekening uit de orderdata',
