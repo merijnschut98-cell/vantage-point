@@ -705,7 +705,8 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-18 | Review key-length gridplanning, flow | sonnet | - | - | - | 8 key fixes (levelling volume restored, vague keys), 5d8d203 |
 | 2026-12-18 | Lesson key-length pm.formats, pm.devops | sonnet | 28 | 11 min | 141k | 26/25% to 20/16%, d2f07d9 |
 | 2026-12-18 | Review key-length formats, devops | sonnet | - | - | - | 6 fixes in formats (3 distractors made defensible by reason clauses, a lone semicolon, a lost "echt"), d0b28fd |
-| 2026-12-18 | Draft perf.kpis meaning, change, drivers (unregistered) | sonnet | 32 | 11 min | 270k | bdc9be1; opus review running |
+| 2026-12-18 | Draft perf.kpis meaning, change, drivers (unregistered) | sonnet | 32 | 11 min | 270k | bdc9be1 |
 | 2026-12-18 | Draft perf.kpis K2 lead (chain, findlead, predict, activity; unregistered) | sonnet | 38 | 12 min | 287k | fdb51db; opus review running |
 | 2026-12-18 | Draft perf.kpis K1 choose, basket, prune (unregistered) | sonnet | 34 | 13 min | 263k | d9312cc |
 | 2026-12-18 | Opus review perf.kpis K1 drafts | opus | - | - | - | 12 fixes (Neely wording, hedged own advice, contradicting line, pre/recall overlap, Dutch terms), 24471b5 |
+| 2026-12-18 | Opus review perf.kpis define/tree drafts | opus | - | - | - | 13 fixes (answer-length reverse tell, 4 partly-true options, Deming 1986, pronouns, simpler texts), 57fa20b |

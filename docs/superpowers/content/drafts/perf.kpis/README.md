@@ -19,3 +19,5 @@ Not written yet: K3 Gevorderd (balanced scorecard, open point 2), K4 Expert (KPI
 - `pm.perform.tree` (K3 Werkkennis): drop the term "Driver" and the definition and driver blocks that drivers now teaches; two calculation recall items wait on open point 1.
 - Terms must be unique per module: check the old lessons' terms against those in these drafts before wiring.
 - The draft lessons carry plain-text cross-links ("Projecten, Meten", "Doelen en targets", "Gedrag en prikkels"); adjust to the final module titles.
+- The K4 Expert lesson (dictionary) must only refer back to the "Fabrieken vergelijken" part of `change` for one rule versus a local rule, not teach it again.
+- "Operationele definitie" and "Driver" are defined in the drafts and in the old lessons; keep one definition each when the old lessons move.
