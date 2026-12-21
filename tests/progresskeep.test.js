@@ -9,6 +9,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { MODULES, loadModule, moduleOf } from '../src/content/courses/index.js';
 import { kindOf } from '../src/core/questionkinds.js';
+import { slotProblems, aliasPinProblems } from './fixtures/perf-pins.js';
+import { ALIAS_WAVES, canonical, slotTargets, lessonAlias } from '../src/content/courses/aliases.js';
 
 const fixture = (name) => JSON.parse(fs.readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8'));
 const pinned = fixture('v9-recall-keys.json');
@@ -20,46 +22,31 @@ const pinned = fixture('v9-recall-keys.json');
 const retyped = fixture('micro-retyped-slots.json').slots;
 const partPins = fixture('micro-parts-pins.json').lessons;
 
-// The problems of one pinned lesson's recall in one language; [] when the pins are kept.
-export function slotProblems(id, lang, want, recall, retypedSlots = retyped) {
-  const out = [];
-  if (recall.length < want.length) out.push(`${lang} ${id}: recall has ${recall.length} questions, ${want.length} are pinned (the list is append-only)`);
-  want.forEach((w, n) => {
-    const q = recall[n];
-    if (!q) return;
-    const at = `${lang} ${id}#r${n}`;
-    const listed = !!retypedSlots[`${id}#r${n}`];
-    if (w.kind === 'num') {
-      if (listed && !('number' in q)) {
-        // retyped on purpose: it must still be a tap question
-        if (!['mc', 'best'].includes(kindOf(q))) out.push(`${at}: a retyped slot becomes mc or best, not ${kindOf(q)}`);
-      } else if (!('number' in q)) out.push(`${at}: was numeric (list it in micro-retyped-slots.json with a reason to retype it)`);
-      else if (q.number !== w.number) out.push(`${at}: number changed`);
-    } else {
-      // v18: best is MC-shaped, so a rewritten slot may become best and keeps its key position;
-      // all, gap, order and match belong in the test banks and in appended slots, not in a pinned recall slot.
-      if (!['mc', 'best'].includes(kindOf(q))) out.push(`${at}: was multiple choice, is now ${kindOf(q)}`);
-      else if ('number' in q) out.push(`${at}: was multiple choice`);
-      else if (q.options.indexOf(q.answer) !== w.answerIndex) out.push(`${at}: answer position changed`);
-    }
-  });
-  return out;
-}
-
-async function assertKept(pins) {
+// A pinned id is found through the alias table: its slots are checked on the new id, at the carried index.
+// With the empty table every id is its own canonical id and the checks are the ones from before the table.
+async function assertKept(pins, waves = ALIAS_WAVES) {
   const cache = {};
-  for (const id of Object.keys(pins)) {
+  const loaded = async (id) => {
     const meta = MODULES.find((m) => m.id === moduleOf(id));
     assert.ok(meta && meta.lessons.includes(id), `${id} is no longer in the index`);
-    assert.ok(meta.questions[id] >= pins[id].questions, `${id}: index question count dropped below the pinned ${pins[id].questions}`);
     for (const lang of ['en', 'nl']) {
       const k = `${meta.id}|${lang}`;
       cache[k] = cache[k] || await loadModule(meta.subject, meta.id, lang);
-      const lesson = cache[k].lessons.find((l) => l.id === id);
-      assert.ok(lesson, `${lang} ${id} missing from its module file`);
-      assert.deepEqual(slotProblems(id, lang, pins[id][lang].recall, lesson.recall), []);
     }
+    return meta;
+  };
+  for (const id of Object.keys(pins)) {
+    const meta = await loaded(canonical(waves, id));
+    if (canonical(waves, id) === id) assert.ok(meta.questions[id] >= pins[id].questions, `${id}: index question count dropped below the pinned ${pins[id].questions}`);
+    // every carry target of every slot, so the modules they sit in are loaded before the sync lookup
+    for (let n = 0; n < pins[id].questions; n++) for (const t of slotTargets(waves, `${id}#r${n}`)) await loaded(t.id.replace(/#r\d+$/, ''));
   }
+  const recallOf = (lang, lessonId) => {
+    const mod = cache[`${moduleOf(lessonId)}|${lang}`];
+    const lesson = mod && mod.lessons.find((l) => l.id === lessonId);
+    return lesson ? lesson.recall : null;
+  };
+  assert.deepEqual(aliasPinProblems(pins, waves, recallOf), []);
 }
 
 test('existing lessons keep their recall keys', async () => {
@@ -74,8 +61,10 @@ test('v13: modules rebuilt as topics × levels keep their old lessons’ recall 
     const pins = fixture(f);
     const mod = f.replace(/^v13-(.+)-recall-keys\.json$/, '$1');
     assert.ok(Object.keys(pins).length > 0, `${f} is empty`);
-    for (const id of Object.keys(pins)) assert.equal(moduleOf(id), mod, `${f}: ${id} is from another module`);
-    assert.ok(Array.isArray(MODULES.find((m) => m.id === mod).topics), `${mod} has no topics yet`);
+    // an id that is an alias source may have left its module (a retiring one); the others stay in it and the module has topics
+    const moves = lessonAlias();
+    for (const id of Object.keys(pins)) if (!(id in moves)) assert.equal(moduleOf(id), mod, `${f}: ${id} is from another module`);
+    if (Object.keys(pins).some((id) => !(id in moves))) assert.ok(Array.isArray(MODULES.find((m) => m.id === mod).topics), `${mod} has no topics yet`);
     await assertKept(pins);
   }
 });
