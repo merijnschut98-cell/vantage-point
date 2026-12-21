@@ -234,8 +234,8 @@ export default {
       recall: [
         {
           q: 'At a food plant, a manager says the 1970s aircraft findings on failure patterns mean nothing for a factory, so the plant keeps its fixed replacement intervals. What is the best reply?',
-          options: ['The percentages carry over as they are, so drop the fixed intervals right away', 'Agreed: aviation says nothing about plants, so the intervals stay as they are', 'Later research in industry found a similar picture, so test it on your own data', 'Research in food plants is needed first, so no interval changes until it exists'],
-          answer: 'Later research in industry found a similar picture, so test it on your own data',
+          options: ['The percentages carry over as they are, so drop the fixed intervals right away', 'Agreed: aviation says little about plants, so the intervals stay as they are', 'Later research in industry found a similar picture, so test that on your data', 'Research in food plants is needed first, so no interval changes until it exists'],
+          answer: 'Later research in industry found a similar picture, so test that on your data',
           hint: 'Think about what could settle it for this plant.',
           why: 'Studies in navies and industry later found a similar picture, so the aircraft result cannot simply be dismissed or copied. The plant’s own failure ages are what settle it.',
         },
@@ -1296,11 +1296,11 @@ export default {
           why: 'A very small backlog can mean the crew runs out of known work, not that nothing needs doing. Work that is never found is never written down.',
         },
         {
-          q: 'A plant reports a backlog of three weeks of crew time, yet its PM compliance sits far under the usual target. How should the two figures be read together?',
-          options: ['The backlog decides: a crew that keeps up has no real problem with compliance', 'The score decides: a figure that low means the backlog count is wrong', 'Compliance matters just for plants whose backlog is above six weeks of work', 'Both matter: a short backlog does not show if preventive jobs are on time'],
-          answer: 'Both matter: a short backlog does not show if preventive jobs are on time',
-          hint: 'Ask what each figure counts and what it leaves out.',
-          why: 'The backlog counts approved work waiting, and PM compliance counts preventive jobs done on time. One figure can look fine while the other is poor, so they are read as a pair.',
+          q: 'To report the maintenance backlog, a planner adds up the hours of the open items in the CMMS. Which of these items should he leave out of that sum?',
+          options: ['A pump overhaul that is held up until its spare parts arrive', 'A leak an operator reported this morning, not yet reviewed', 'A bearing swap that is booked into the shutdown next week', 'A preventive job that has now run past the date it was due'],
+          answer: 'A leak an operator reported this morning, not yet reviewed',
+          hint: 'Think about where each item stands in the work order flow.',
+          why: 'The backlog is approved work not yet done. A report nobody has reviewed is not approved work yet, so it stays out of the sum until it is approved. A job waiting for parts, one booked into a shutdown and an overdue preventive job are approved and still to do, so they count.',
         },
         {
           q: 'A plant ranks its assets on criticality. Which of these assets most likely gets class A?',
@@ -1914,11 +1914,11 @@ export default {
       said: 'What engineers say: “The MTTR looks bad, but the repair itself is twenty minutes. The rest is waiting for the part from the stores on the other site.”',
       recall: [
         {
-          q: 'A new packaging line ran a whole quarter without a single stop. The plant manager asks for its MTBF in the monthly report. What is the best answer?',
-          options: ['Say it ran the quarter without a failure: the formula has nothing to divide by', 'Report an MTBF of zero, since no failure has been measured on the new line', 'Report an infinite MTBF, because the line had no failure in that period', 'Count the quarter as one failure, so that the report still shows a number'],
-          answer: 'Say it ran the quarter without a failure: the formula has nothing to divide by',
-          hint: 'Which number does the formula divide by here?',
-          why: 'MTBF is running time divided by the number of failures. With no failures there is nothing to divide by, so the honest report is the failure-free running time, not a made-up figure.',
+          q: 'After a long breakdown on a filler, the shift leader books it in the stop list as two separate stops. Which figure looks better because of that booking?',
+          options: ['The MTTR: the same downtime now counts as two shorter stops', 'The MTBF: the filler now seems to run longer between its stops', 'The availability: two short stops cost less than one long one', 'No figure: the line lost the same hours of output either way'],
+          answer: 'The MTTR: the same downtime now counts as two shorter stops',
+          hint: 'Picture the report for this filler before and after the booking.',
+          why: 'MTTR is repair time divided by the number of failures. Booking one breakdown as two keeps the hours the same but raises the count, so the MTTR drops and looks better. The MTBF drops as well and availability stays the same, which is why the longest stops are worth checking.',
         },
         {
           q: 'Why is the availability inside OEE usually lower than the availability from MTBF / (MTBF + MTTR)?',

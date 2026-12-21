@@ -238,11 +238,11 @@ export default {
       said: 'Wat engineers zeggen: “De helft van onze storingen komt in de week na het preventief onderhoud. We voorkomen geen storingen, we veroorzaken ze.”',
       recall: [
         {
-          q: 'Bij een voedselfabriek zegt een manager dat de vliegtuigbevindingen uit de jaren zeventig over uitvalpatronen niets zeggen over een fabriek, dus de fabriek houdt haar vaste vervangintervallen. Wat is het beste antwoord?',
-          options: ['De percentages gelden hier net zo, dus schrap de vaste intervallen direct', 'Akkoord: luchtvaart zegt weinig over fabrieken, dus de intervallen blijven zoals ze zijn', 'Later onderzoek in de industrie vond een vergelijkbaar beeld, dus toets het aan eigen data', 'Eerst is onderzoek in voedselfabrieken nodig, dus tot die tijd blijven de intervallen gelijk'],
-          answer: 'Later onderzoek in de industrie vond een vergelijkbaar beeld, dus toets het aan eigen data',
+          q: 'Bij een voedselfabriek zegt een manager dat de bevindingen uit de luchtvaart van de jaren zeventig over uitvalpatronen niet gelden voor een fabriek, dus houdt de fabriek haar vaste vervangintervallen. Wat is het beste antwoord?',
+          options: ['De percentages uit de luchtvaart gelden hier ook, dus schrap de vaste intervallen', 'Akkoord: luchtvaart zegt weinig over fabrieken, dus de intervallen blijven zoals ze zijn', 'Later industrieonderzoek vond een vergelijkbaar beeld, dus toets het aan eigen data', 'Eerst is onderzoek in voedselfabrieken nodig; tot die tijd blijven de intervallen gelijk'],
+          answer: 'Later industrieonderzoek vond een vergelijkbaar beeld, dus toets het aan eigen data',
           hint: 'Denk aan wat het voor deze fabriek kan beslissen.',
-          why: 'Latere onderzoeken bij marine en industrie vonden een vergelijkbaar beeld, dus het vliegtuigresultaat kun je niet zomaar afdoen of overnemen. De eigen uitvalleeftijden van de fabriek beslissen het.',
+          why: 'Latere onderzoeken bij marine en industrie vonden een vergelijkbaar beeld, dus het resultaat uit de luchtvaart kun je niet zomaar afdoen of overnemen. De eigen uitvalleeftijden van de fabriek beslissen het.',
         },
         {
           q: 'Een Weibull-analyse van de storingen van een onderdeel geeft een vormfactor β = 3,5. Wat zegt dat?',
@@ -388,7 +388,7 @@ export default {
       recall: [
         {
           q: 'Een koelwaterpomp draait nog en klinkt normaal, maar levert niet meer de flow die het proces nodig heeft, waardoor het product warm wordt. Waar staat de pomp op de P-F-lijn?',
-          options: ['Tussen P en F: de pomp is niet defect zolang ze blijft draaien', 'Bij P: het eerste signaal is nu zichtbaar, dus de pomp begint net te falen', 'Vóór P: een eventuele fout is nog te klein voor een methode om te tonen', 'Bij F: haar taak wordt niet meer vervuld, ook al blijft ze draaien'],
+          options: ['Tussen P en F: de pomp is niet defect zolang ze blijft draaien', 'Bij P: het eerste signaal is nu zichtbaar, dus de pomp begint net te falen', 'Vóór P: een eventuele fout is nog te klein om met een methode aan te tonen', 'Bij F: haar taak wordt niet meer vervuld, ook al blijft ze draaien'],
           answer: 'Bij F: haar taak wordt niet meer vervuld, ook al blijft ze draaien',
           hint: 'Kijk naar wat het proces van de pomp nodig heeft.',
           why: 'F is het functionele falen: het punt waarop de machine haar werk niet meer doet, ook al draait ze nog. De pomp is daar al, dus het venster om te handelen is dicht.',
@@ -1310,11 +1310,11 @@ export default {
           why: 'Een erg kleine backlog kan betekenen dat de ploeg geen bekend werk meer heeft, niet dat er niets hoeft. Werk dat niet gevonden wordt, wordt ook niet opgeschreven.',
         },
         {
-          q: 'Een fabriek meldt een backlog van drie weken ploegtijd, maar de PM-compliance ligt ver onder het gebruikelijke streven. Hoe lees je die twee cijfers samen?',
-          options: ['De backlog beslist: een ploeg die bijblijft heeft geen echt probleem met compliance', 'De score beslist: een cijfer zo laag betekent dat de backlog verkeerd is geteld', 'Compliance telt pas mee bij fabrieken met een backlog boven de zes weken werk', 'Beide tellen: een korte backlog zegt niet of preventieve taken op tijd gebeuren'],
-          answer: 'Beide tellen: een korte backlog zegt niet of preventieve taken op tijd gebeuren',
-          hint: 'Vraag wat elk cijfer telt en wat het weglaat.',
-          why: 'De backlog telt goedgekeurd werk dat wacht, de PM-compliance telt preventieve taken die op tijd zijn gedaan. Het ene cijfer kan er goed uitzien terwijl het andere slecht is, dus lees je ze als paar.',
+          q: 'Om de onderhoudsbacklog te melden telt een planner de uren op van alles wat in het CMMS openstaat. Welke van deze posten laat hij buiten die som?',
+          options: ['Een pomprevisie die stilligt totdat haar reserveonderdelen binnen zijn', 'Een lek dat een operator vanochtend heeft gemeld, nog niet beoordeeld', 'Een lagerwissel die voor de stilstand van volgende week is ingepland', 'Een preventieve taak waarvan de vervaldatum inmiddels is verstreken'],
+          answer: 'Een lek dat een operator vanochtend heeft gemeld, nog niet beoordeeld',
+          hint: 'Kijk waar iedere post in de loop van een werkorder staat.',
+          why: 'De backlog is goedgekeurd werk dat nog niet gedaan is. Een melding die niemand heeft beoordeeld is nog geen goedgekeurd werk, dus die blijft buiten de som tot ze is goedgekeurd. Een taak die op onderdelen wacht, een klus die in een stilstand is ingepland en een te late preventieve taak zijn goedgekeurd en nog te doen, dus die tellen mee.',
         },
         {
           q: 'Een fabriek rangschikt haar assets op kritikaliteit. Welke van deze assets krijgt waarschijnlijk klasse A?',
@@ -1933,11 +1933,11 @@ export default {
       said: 'Wat engineers zeggen: “De MTTR ziet er slecht uit, maar de reparatie zelf is twintig minuten. De rest is wachten op het onderdeel uit het magazijn op de andere locatie.”',
       recall: [
         {
-          q: 'Een nieuwe verpakkingslijn draaide een heel kwartaal zonder één stop. De fabrieksmanager vraagt om de MTBF in het maandrapport. Wat is het beste antwoord?',
-          options: ['Zeg dat ze het kwartaal storingsvrij draaide: de formule heeft niets om door te delen', 'Meld een MTBF van nul, want er is op de nieuwe lijn tot nu toe geen storing gemeten', 'Meld een oneindige MTBF, omdat er in die periode helemaal geen storing is voorgekomen', 'Tel het kwartaal als één storing, zodat het rapport toch een getal kan tonen'],
-          answer: 'Zeg dat ze het kwartaal storingsvrij draaide: de formule heeft niets om door te delen',
-          hint: 'Waardoor deelt de formule hier?',
-          why: 'MTBF is draaitijd gedeeld door het aantal storingen. Zonder storingen valt er niets te delen, dus rapporteer je de storingsvrije draaitijd en geen verzonnen getal.',
+          q: 'Na een lange storing op een vulmachine boekt de ploegleider die in de storingslijst als twee aparte stops. Welk cijfer ziet er door die boeking beter uit?',
+          options: ['De MTTR: dezelfde stilstand telt nu mee als twee kortere stops', 'De MTBF: de vulmachine lijkt nu langer te draaien tussen stops', 'De beschikbaarheid: twee korte stops kosten minder dan één lange', 'Geen cijfer: de lijn verloor hoe dan ook evenveel productie-uren'],
+          answer: 'De MTTR: dezelfde stilstand telt nu mee als twee kortere stops',
+          hint: 'Stel je het rapport van deze vulmachine voor, vóór en na de boeking.',
+          why: 'MTTR is reparatietijd gedeeld door het aantal storingen. Eén storing als twee boeken laat de uren gelijk maar verhoogt het aantal, dus de MTTR daalt en ziet er beter uit. De MTBF daalt ook en de beschikbaarheid blijft gelijk; daarom loont het om de langste stops na te lopen.',
         },
         {
           q: 'Waarom is de beschikbaarheid in de OEE meestal lager dan de beschikbaarheid uit MTBF / (MTBF + MTTR)?',
