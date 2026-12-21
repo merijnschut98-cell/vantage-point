@@ -45,8 +45,9 @@ Values are copied from the design. Do not vary them.
 - **Supabase:** no server change. Additive only, never delete, no service role key. No task calls a Supabase tool.
 - **Soak and floor (for the integrator notes, Task 15):** wave 1 ships no sooner than 14 days after release 0, and only after Merijn has opened the app on each of his devices on release 0. Once wave 1 has shipped, never roll back past release 0.
 - **Tests:** `node --test tests/<file>` for your file, then `npm test` (50 to 80 s; expected `# fail 0`; 1989 tests before this plan, 2 of them skipped). fakedom NodeLists have no array methods: use `Array.from(...)` or `forEach`.
-- **Every new file under `src/` goes in the `SHELL` list of `sw.js`** in the task that creates it (`tests/sw.test.js` fails otherwise). `CACHE` is bumped once, by the integrator, in Task 15.
+- **Every new file under `src/` goes in the `SHELL` list of `sw.js`** in the task that creates it (`tests/sw.test.js` fails otherwise). `CACHE` is bumped once, by the integrator, in Task 15: that is the only push of release 0 (see the next rule).
 - **Before the push (integrator):** `npm test`, `node src/content/courses/validate.js`, commit, `bash scripts/shellcheck.sh`.
+- **Release 0 reaches the deploy branch in one push.** Every push to `claude/improvisation-practice-game-voon91` deploys to production, with `npm test` as the only gate (`.github/workflows/pages.yml`). So Tasks 1 to 14 are built, reviewed and merged locally on an integration branch `perf-release0` (branched from the deploy branch, in its own worktree, never pushed to the deploy branch), and are merged into the deploy branch and pushed only in Task 15, once the whole-branch review and the three checks are green. No part of release 0 is cherry-picked or pushed earlier, also not "the harmless tasks": there is no safety copy (M3 b), storage and sync code must not be live before Task 12 has played the old client against it, and the 14-day soak needs one start date. Other work keeps going to the deploy branch as usual; the integrator merges the deploy branch into `perf-release0` before Task 12 and again before Task 15.
 - Builders do not push. No model names in commit bodies. Design test numbers ("test 6") go in test titles. The integrator, not the builder, writes the line per agent in `docs/superpowers/plans/model-ledger.md` (parallel agents would collide there).
 - **Test helpers.** The sketches use these names; define the ones you use at the top of your test file:
   - `mem()` from `tests/fixtures/perf-gen.js` (before Task 5: copy `tests/micro-oldclient.test.js:17`);
@@ -450,9 +451,11 @@ assert.equal(F(odd, W(1)).courseReviews['nl|perf.kpis.steer#r0'], undefined); as
 // purity: a deep-frozen input does not throw
 F(deepFreeze(structuredClone(BEFORE.state)), W(8));
 // Focus 6: hostile entries. Markup in a stored string is carried as data, but lesson and subject are overwritten; odd keys are ignored; nothing throws
+// a '__proto__' key in an object literal sets the prototype instead of making a key: build the hostile key with JSON.parse
 const evil = { ...BEFORE.state, courseReviews: { ...BEFORE.state.courseReviews,
   'nl|pm.perform.kpis#r0': { box: 3, due: '2027-01-20', lesson: '<img src=x onerror=alert(1)>', subject: '__proto__' },
-  'nl|pm.perform.kpis#r999': { box: 3, due: '2027-01-20' }, 'xx|pm.perform.kpis#r1': { box: 3, due: '2027-01-20' }, '__proto__': { box: 3, due: '2027-01-20' } } };
+  'nl|pm.perform.kpis#r999': { box: 3, due: '2027-01-20' }, 'xx|pm.perform.kpis#r1': { box: 3, due: '2027-01-20' }, ...JSON.parse('{"__proto__":{"box":3,"due":"2027-01-20"}}') } };
+assert.ok(Object.hasOwn(evil.courseReviews, '__proto__'));
 const fe = F(evil, W(1));
 assert.deepEqual([fe.courseReviews['nl|perf.kpis.steer#r0'].lesson, fe.courseReviews['nl|perf.kpis.steer#r0'].subject], ['perf.kpis.steer', 'perf']);
 assert.equal(fe.courseReviews['nl|perf.kpis.steer#r999'], undefined); assert.equal(fe.courseReviews['xx|perf.kpis.steer#r1'], undefined);
@@ -552,7 +555,7 @@ Focus 6, a hostile cloud row and a hostile import, and nothing new leaves the de
 ```js
 const junkLedger = JSON.parse('{"__proto__":"2027-01-20|3","nl|a.b.c#r0>nl|d.e.f#r0":"<svg onload=alert(1)>","nl|pm.perform.tree#r2>nl|perf.kpis.tree#r2":"2027-01-20|3"}');
 const rows = [{ courses: { perf: { folded: junkLedger, title: { rank: '<script>', ts: 1 }, lessons: 'x', plans: { a: 1 } } } },
-  { courses: { perf: 'x' } }, { courses: { perf: { folded: 'x', title: 7 } }, courseReviews: { 'nl|pm.perform.tree#r0': '<b>', '__proto__': { box: 9 } } }, { courses: null }];
+  { courses: { perf: 'x' } }, { courses: { perf: { folded: 'x', title: 7 } }, courseReviews: JSON.parse('{"nl|pm.perform.tree#r0":"<b>","__proto__":{"box":9}}') }, { courses: null }];   // JSON.parse: a literal '__proto__' would set the prototype, not a key
 for (const row of rows) {
   const out = mergeStates(a0, { ...syncable(a0), ...row }, wavesAt(8));
   for (const [P, sig] of Object.entries(out.courses.perf.folded)) { assert.match(P, FOLDED_KEY); assert.match(sig, FOLDED_VALUE); }
@@ -651,16 +654,19 @@ for (const name of ['v18-state-before-micro.json']) { const st = load({ getItem:
 assert.match(src('src/ui/apply.js'), /livePlansOf\(/); assert.doesNotMatch(src('src/core/coursereview.js'), /\.filter\(\(\[key, r\]\) => key\.startsWith\(`\$\{lang\}\|`\) && r && r\.subject === subject && r\.due <= today\)\s*\.map/);
 ```
 
-The order of the two situations follows the fixture's session order; fix the expected list to it when writing the fixture-facing line. Run against today's code: the three boxes are all due (`dueNow` is 3), the plan is open and the situation is listed, so each default-path line fails before the filter and for the right reason.
+The order of the two situations follows the fixture's session order; fix the expected list to it when writing the fixture-facing line. Run against today's code: the three boxes are all due (`dueNow` is 3), the plan is open and the situation is listed, so the default-path lines fail before the filter and for the right reason; the one exception is the first `maintenanceQuestion` line, which already returns `eng.flow.takt#r4` today (the `ghosts` line is the one that bites).
 
 - [ ] **Step 2: Run** `node --test tests/perf-readers.test.js`. Expected: FAIL, `livePlansOf` is not exported.
 - [ ] **Step 3: Implement.** When a reader differs on `s` and `strip(s)`, the fix is a filter in that reader. Never change state, a cleaner or a merge to make this test pass.
-- [ ] **Step 3b: Repair the existing reader tests.** Six test files call the changed readers with made-up lesson ids and no module list, and will fail once the default filters: `tests/coursereview.test.js` (`eng.flow.a`, `eng.quality.a`, `pm.intake.ask`, `pm.lead.a` and others), `tests/course.test.js` (`eng.flow.a`, `eng.machining.a`, `eng.flow.other` and others), `tests/apply.test.js` (`eng.flow.a` to `d`, `pm.x.a`), `tests/reviewskip.test.js` (`eng.flow.a`, `eng.flow.b`), `tests/topics.test.js` (`eng.fx.*`), `tests/micro.test.js` (`eng.sample.*`, `eng.plain.a`). `tests/breadth.test.js`, `tests/micro-home.test.js` and `tests/practicetest.test.js` use real ids and need no change. The repair, per file, in this order of preference:
+- [ ] **Step 3b: Repair the existing reader tests.** Old tests hold review boxes that are not `#r<n>` ids of a live lesson, call the changed readers with no module list, and fail once the default filters. A trial build of the filter failed in nine files:
+  - made-up lesson ids: `tests/coursereview.test.js` (`eng.flow.a`, `eng.quality.a`, `pm.intake.ask`, `pm.lead.a`), `tests/reviewskip.test.js` (`eng.flow.a`, `eng.flow.b`), `tests/course.test.js` (`eng.flow.a`, `eng.machining.a`, `eng.flow.other`), `tests/apply.test.js` (`eng.flow.a` to `d`, `pm.x.a`);
+  - screen tests with box ids that are no lesson slot: `tests/coursehome.test.js` and `tests/deckhome.test.js` (`eng.gridbasics.basics#b<i>`, up to 12 on one lesson), `tests/flairui.test.js` (`:209`, `speak.voice.pace.r1`), `tests/guide.test.js` (`:355`, `q1` with lesson `l`), `tests/practicetest.test.js` (`:396`, `:589`, six boxes on a lesson with four questions).
+  `tests/topics.test.js` and `tests/micro.test.js` did not fail (real ids, or their own module list). The list is what a trial run showed and is a lower bound (the trial did not filter `dueSession`, `prepQuestions`, `mapNextModule` or the summary); `npm test` decides. Any other file that fails for the same reason gets the same repair. `#b` ids are bank ids and never reach the review table in the app, so this is test data only. The repair, per file, in this order of preference (the five screen tests take option 3: real `#r<n>` ids, spread over the lessons of the module where one lesson has too few questions):
   1. the file already builds a module list for other calls: pass that list as `modules` to the reader calls too, and add the made-up lessons to it where missing;
   2. otherwise add one `MODS` constant at the top of the file with a module per made-up prefix (`{ id, subject, track, level: 1, title, blurb, lessons, questions }`, question counts high enough for every slot the file uses) and pass it as `modules`;
   3. only where a call cannot take `modules` (it goes through a screen), switch the ids to real lessons of the live index.
   Forbidden: "filter only when `modules` is passed", "an unknown lesson counts as live", or any other change to the default. The default-path assertions above fail if you do. Change no expected value in an old test: only the ids or the added argument. List the changed files in the commit body.
-- [ ] **Step 4: Run** `npm test`. Expected: `# fail 0`, with the default-path assertions in and the six old files repaired as in Step 3b.
+- [ ] **Step 4: Run** `npm test`. Expected: `# fail 0`, with the default-path assertions in and the old files repaired as in Step 3b.
 - [ ] **Step 5: Commit** "Perf move: due piles, plans and the summary show only what this version can open".
 
 ### Task 9: Event topics through a view (model: sonnet)
@@ -821,7 +827,7 @@ Tests only. A failure that shows a bug in Tasks 2 to 10 is fixed in that code, w
 
 - [ ] **Step 1: Write the tests.**
 
-Test 11, the loop. Three devices start from `BEFORE.state`, each loaded by its own client: W (w0), K (wave k, for k in 1, 3, 5) and C (k = 8). The cloud starts as `syncable(BEFORE.state)`. For each of the six orders of the three, for each k, for `SEEDS.slice(0, 4)`: in that order each device does one seeded action and then syncs; W reloads through its own `save` and `load` before the sync on odd seeds only (so both the dropped and the stale `courses.perf` occur). Then a final round: W, K, C, W, K, C. Actions: W passes an old lesson not yet passed, or answers an old box right or wrong (`scheduleCourseReview`), or answers plan `p1`; K and C pass a live perf lesson, or answer a live new-id box right or wrong, or add a plan for a live perf lesson. Every write to a review key is logged: `log[key].push(entry)`. The action at step `n` of a run (0 to 8) happens on day `addDays(BEFORE.today, n)`, so two writes to one box never share a day.
+Test 11, the loop. Three devices start from `BEFORE.state`, each loaded by its own client: W (w0), K (wave k, for k in 1, 3, 5) and C (k = 8). The cloud starts as `syncable(BEFORE.state)`. For each of the six orders of the three, for each k, for `SEEDS.slice(0, 4)`: in that order each device does one seeded action and then syncs; W reloads through its own `save` and `load` before the sync on odd seeds only (so both the dropped and the stale `courses.perf` occur). Then a final round: W, K, C, W, K, C. Actions: W passes an old lesson not yet passed, or answers an old box right or wrong (`scheduleCourseReview`), or answers plan `p1`; K and C pass a live perf lesson, or answer a live new-id box right or wrong, or add a plan for a live perf lesson. Every write to a review key is logged: `log[key].push(entry)`. A run has three actions and then six closing syncs; the three actions happen on `addDays(BEFORE.today, 0)`, `1` and `2`, so two writes to one box never share a day.
 
 ```js
 // after every sync
@@ -851,6 +857,8 @@ Scripted cases:
 
 ```js
 // test 11: titles.perf comes back from the copy with its first ts; no second title moment
+// newDevice(kind, state = BEFORE.state) = { kind, state } with the state loaded by that client; sync(dev) = one sync as in the device model, on the shared cloud;
+// withPerfTitle(dev, t) sets titles.perf and courses.perf.title to t on the device.
 // rank 4 is the top: afterSync awards only a rank above the stored one, so the rules cannot replace it and only the ts is in question
 let c = withPerfTitle(newDevice(8), { rank: 4, ts: 111 }); sync(c); const w = newDevice('w0'); sync(w);
 assert.equal(cloud.titles.perf, undefined);                                   // the w0 phone stripped it
@@ -876,7 +884,7 @@ assert.deepEqual(d.state.titles.perf, { rank: 4, ts: 111 }); assert.deepEqual(ne
 //   It answers an old signals box (a new signature). Then the wave-3 client again: that answer is folded once, the earlier perf.variation work is there, nothing passed is lost.
 ```
 
-- [ ] **Step 2: Run** `node --test tests/perf-oldclient.test.js`. Expected: PASS if Tasks 1 to 10 are right. To prove the tests bite, break the code three times, see the named test fail, and restore: (a) make `cleanFolded` drop keys whose source is not in `ALIAS_WAVES` (test 12 step 4 or the loop's ledger line fails); (b) make `mergeCourses` take the remote ledger whole instead of `mergeFolded` (test 12 steps 5 and 6 fail); (c) remove the title copy in the fold (the title case fails). Write the three results in the commit body. "The fold ignores the ledger" cannot be caught here: in a synced case the cloud's own copy of the new box restores it. It is caught by Task 7, test 5 (`perf-wiring.test.js`, the miss through load and merge) and by Task 6, test 6; name both in the commit body.
+- [ ] **Step 2: Run** `node --test tests/perf-oldclient.test.js`. Expected: PASS if Tasks 1 to 10 are right. To prove the tests bite, break the code three times, see the named test fail, and restore: (a) make `cleanFolded` drop keys whose source is not in `ALIAS_WAVES` (test 12 step 4 or the loop's ledger line fails); (b) remove the fold from the end of `mergeStates` (test 12 step 2 fails: after C's sync the cloud ledger for the pair is not `s2`; step 4 fails too); (c) remove the title copy in the fold (the title case fails). Write the three results in the commit body. "The fold ignores the ledger" cannot be caught here: in a synced case the cloud's own copy of the new box restores it. It is caught by Task 7, test 5 (`perf-wiring.test.js`, the miss through load and merge) and by Task 6, test 6; name both in the commit body. A fourth break, "`mergeCourses` takes the remote ledger whole instead of `mergeFolded`", is also invisible in this file (the fold after the merge writes the signature straight back): run `node --test tests/perf-wiring.test.js` with it and see test 5's merge line `M(8)(missed, syncable(BEFORE.state))` fail, then restore.
 - **Security check:** after every sync in the loop, `Object.keys(cloud)` has no key that `oldSyncable` of the same state would not have (nothing new leaves the device).
 - [ ] **Step 3: Run** `npm test`. Expected: `# fail 0`.
 - [ ] **Step 4: Commit** "Perf move: a phone from before release 0, a phone one wave behind and a current phone, in every sync order".
@@ -890,14 +898,14 @@ assert.deepEqual(d.state.titles.perf, { rank: 4, ts: 111 }); assert.deepEqual(ne
 
 **Interfaces:**
 - Consumes: `ALIAS_WAVES`, `canonical`, `slotTargets`, `lessonAlias` (Task 4); `perf-alias-plan.json`; `slotProblems(id, lang, want, recall, retypedSlots)` (`tests/progresskeep.test.js:24`); `filmDataOf` (`src/ui/film.js:205`).
-- Produces, in `tests/fixtures/perf-pins.js` (not in a `.test.js`: importing one from another test file runs all its tests twice): `slotProblems`, moved there with its text unchanged and imported back by `progresskeep.test.js`, and `aliasPinProblems(pins, waves, recallOf, retypedSlots) -> string[]`, where `recallOf(lang, lessonId)` gives the recall list of a lesson under its current id. For each pinned lesson and slot `n`: take `slotTargets(waves, '<id>#r<n>')` (for a lesson no block moves: the slot itself); a seed target is free; a carry target at index `j` must satisfy `slotProblems` for that pin against `recall[j]`, with the retype list still keyed by the old slot (`<oldId>#r<n>`).
+- Produces, in `tests/fixtures/perf-pins.js` (not in a `.test.js`: importing one from another test file runs all its tests twice): `slotProblems`, moved there with its text unchanged and imported back by `progresskeep.test.js` (its default argument `retyped`, the fixture read at the top of that file, and its `kindOf` import move with it), and `aliasPinProblems(pins, waves, recallOf, retypedSlots) -> string[]`, where `recallOf(lang, lessonId)` gives the recall list of a lesson under its current id. For each pinned lesson and slot `n`: take `slotTargets(waves, '<id>#r<n>')` (for a lesson no block moves: the slot itself); a seed target is free; a carry target at index `j` must satisfy `slotProblems` for that pin against `recall[j]`, with the retype list still keyed by the old slot (`<oldId>#r<n>`).
 
 - [ ] **Step 1: Write the failing tests.**
 
 ```js
 // all 16 are pinned, and the six existing pins are unchanged
 assert.deepEqual(new Set(Object.keys(pins)), new Set(plan.rows.map((r) => r.old)));
-assert.equal(sha256(JSON.stringify(pick(pins, SIX))), SIX_SHA);     // SIX_SHA: computed from the file BEFORE you edit it, pinned as a constant (a `git show HEAD:` compare would test the file against itself after the commit)
+assert.equal(sha256(JSON.stringify(pick(pins, SIX))), SIX_SHA);     // `SIX` = the six lesson ids pinned today, `pick(o, keys)` = an object with those keys in that order, `sha256(text)` = `createHash('sha256').update(text).digest('hex')` from `node:crypto`. SIX_SHA: computed from the file BEFORE you edit it, pinned as a constant (a `git show HEAD:` compare would test the file against itself after the commit)
 // test 21 on a made-up table: a pin is found through the alias, at the carried index
 const mc = (i) => ({ q: 'q', options: ['a', 'b', 'c', 'd'], answer: 'abcd'[i], why: 'w' }); const num = (n) => ({ q: 'q', number: n, tolerance: 1, why: 'w' });
 const P = { 'pm.x.a': { questions: 3, en: { recall: [{ kind: 'mc', answerIndex: 2 }, { kind: 'num', number: 24 }, { kind: 'mc', answerIndex: 0 }] }, nl: { recall: [{ kind: 'mc', answerIndex: 2 }, { kind: 'num', number: 24 }, { kind: 'mc', answerIndex: 0 }] } } };
@@ -983,10 +991,10 @@ assert.match(st, /version-line/); assert.match(st, /textContent = versionName\(/
 
 ### Task 15: Review, checks and the push (integrator; review model: opus)
 
-- [ ] **Step 1:** Opus review of the whole branch diff against the design and the five Review Focus items. It checks by name: no filter in a writer, cleaner, merge or the fold; the ledger is cleaned by shape only; no stored key beyond `courses.perf.folded` and `courses.perf.title`; `ALIAS_WAVES` is `[]`; no perf module in `MODULES`; `tests/fixtures/perf-w0-client/` is unchanged since Task 1. It runs the Security section as a checklist over the whole diff: `git diff <base> -- src | grep -n "innerHTML\|html:"` shows no new line fed from state; no new top-level key in `syncable`; no change to `syncer.js`, to the Supabase folder or to RLS; `sw.js` differs only in `CACHE` and `SHELL`; no secret anywhere in the diff.
+- [ ] **Step 1:** Opus review of the whole branch diff against the design and the six Review Focus items. It checks by name: no filter in a writer, cleaner, merge or the fold; the ledger is cleaned by shape only; no stored key beyond `courses.perf.folded` and `courses.perf.title`; `ALIAS_WAVES` is `[]`; no perf module in `MODULES`; `tests/fixtures/perf-w0-client/` is unchanged since Task 1. It runs the Security section as a checklist over the whole diff: `git diff <base> -- src | grep -n "innerHTML\|html:"` shows no new line fed from state; no new top-level key in `syncable`; no change to `syncer.js`, to the Supabase folder or to RLS; `sw.js` differs only in `CACHE` and `SHELL`; no secret anywhere in the diff.
 - [ ] **Step 2:** Confirm every design test has a home (table below) and runs: `npm test` (`# fail 0`), `node src/content/courses/validate.js`, `node e2e/smoke.mjs` (the learner sees no change).
 - [ ] **Step 3:** Write the soak rule and the rollback floor (Global Constraints, the exact words) into `docs/superpowers/plans/2026-11-11-v16-notes.md`, with the push date of release 0 and the earliest date for wave 1 (push date + 14 days).
-- [ ] **Step 4:** Check `SHELL` holds `src/core/joins.js`, `src/core/idalias.js`, `src/core/version.js`, `src/content/courses/aliases.js`, `src/content/courses/openers.perf.js`. Bump `CACHE` once. Commit, `bash scripts/shellcheck.sh`, push.
+- [ ] **Step 4:** Merge the deploy branch into `perf-release0` once more and re-run the checks, then merge `perf-release0` into `claude/improvisation-practice-game-voon91`. Check `SHELL` holds `src/core/joins.js`, `src/core/idalias.js`, `src/core/version.js`, `src/content/courses/aliases.js`, `src/content/courses/openers.perf.js`. Bump `CACHE` once. Commit, `bash scripts/shellcheck.sh`, push.
 - [ ] **Step 5:** Update the live plan and the model ledger. Ask Merijn, as one multiple-choice question per device, to open the app online on that device, close it and open it again, go to Settings and read the version line at the bottom: it must show the new `CACHE` name (Task 14 adds the line). The 14 days count from the push; the device check is recorded per device in the integrator notes.
 
 ## Where each design test lives
@@ -1000,7 +1008,7 @@ assert.match(st, /version-line/); assert.match(st, /textContent = versionName\(/
 
 ## Order and agents
 
-Task 1 first, alone. Then 2, then 4 (both add a `SHELL` entry, so not together). Then 3 and 5 together. Then 6, then 7. Then 8, 9, 10, 11 in that order (they share `course.js`), with 13 beside them. Then 12 and 14 together; merge 14 first (12 may fix code of Tasks 2 to 10 while 14 edits `index.js`, `validate.js` and `flairui.js`). Then 15. Builder models: sonnet for 1, 2, 3, 4, 5, 8, 9, 10, 11, 13, 14; opus for 6, 7, 12. No task is small and fixed enough for haiku.
+All merges below are local merges into the integration branch `perf-release0`; the only push is in Task 15. Task 1 first, alone. Then 2, then 4 (both add a `SHELL` entry, so not together). Then 3 and 5 together. Then 6, then 7. Then 8, 9, 10, 11 in that order (they share `course.js`), with 13 beside them. Then 12 and 14 together; merge 14 first (12 may fix code of Tasks 2 to 10 while 14 edits `index.js`, `validate.js` and `flairui.js`). Then 15. Builder models: sonnet for 1, 2, 3, 4, 5, 8, 9, 10, 11, 13, 14; opus for 6, 7, 12. No task is small and fixed enough for haiku.
 
 **A review per task, before its merge.** There is no safety copy (M3 b), so the review is part of the safety case (design 8.2, item 1). The reviewer gets the task text, the header of this plan and the diff, and checks the task's Security check line where it has one.
 
