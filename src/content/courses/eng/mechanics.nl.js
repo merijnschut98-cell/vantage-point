@@ -117,12 +117,12 @@ export default {
         {
           q: 'Een datasheet geeft in kilonewton de maximale trekkracht die een bout van een beugel mag dragen. De takel die eraan moet hangen is gelabeld in kilogram, en een collega vergelijkt de twee getallen rechtstreeks. Wat klopt daar niet aan?',
           options: [
-            'Een kilogramgetal is geen kracht: reken het eerst om naar een kracht',
-            'Niets: kilogram en kilonewton zijn twee maten van dezelfde belastingseenheid',
+            'Een kilogramgetal is geen kracht: reken het eerst om naar newton',
+            'Niets: kilogram en kilonewton zijn dezelfde eenheid, in twee maten',
             'Het label is al een gewicht, dus je moet het eerst door 9,81 delen',
             'Niets bij een takel in rust: krachten tellen pas mee zodra de last beweegt',
           ],
-          answer: 'Een kilogramgetal is geen kracht: reken het eerst om naar een kracht',
+          answer: 'Een kilogramgetal is geen kracht: reken het eerst om naar newton',
           hint: 'Wat geeft de datasheet, en wat geeft het label?',
           why: 'Belastingen zijn krachten in N of kN; een label in kg geeft een massa, de hoeveelheid materiaal. Die wordt via de zwaartekracht een kracht (ongeveer 1 kN per 100 kg) voordat je hem naast een krachtwaarde kunt leggen.',
         },
@@ -984,16 +984,16 @@ export default {
       said: 'Wat engineers zeggen: “Het gaat er niet om of hij breekt. Bij die belasting gaat hij vloeien, en dan is hij hoe dan ook afgekeurd.”',
       recall: [
         {
-          q: 'Voor een zeldzame zware hijsklus zegt de ploegleider: “Deze haak heeft een flinke veiligheidsfactor, dus voor deze ene keer mogen we boven de rating uitkomen.” Wat antwoord je?',
+          q: 'Een leverancier schrijft dat een hijsframe een veiligheidsfactor van 2 heeft en noemt het daarom veilig. Welke vraag stel je als eerste?',
           options: [
-            'De marge is reservecapaciteit, dus één hijs boven de rating kan als het zeldzaam blijft',
-            'De marge dekt het onbekende, zoals een zwakke plek in het staal, en is niet voor gebruik',
-            'De marge slijt een beetje naarmate de haak gebruikt wordt, dus hij kan een paar overbelastingen hebben',
-            'De marge mag gebruikt worden zodra een proefhijs met de zwaardere last goed is gegaan',
+            'Of de staalsoort wel genoemd is, want de veiligheidsfactor volgt uit de staalsoort',
+            'Of hij telt vanaf het blijvend buigen of vanaf het breken, en voor welke last',
+            'Of de plaat wel dik genoeg is gekozen, want de dikte bepaalt hoe hoog de factor is',
+            'Of hij hoog genoeg is vergeleken met gangbare waarden, en dat beslist de zaak',
           ],
-          answer: 'De marge dekt het onbekende, zoals een zwakke plek in het staal, en is niet voor gebruik',
-          hint: 'Waarvoor is die marge ingebouwd?',
-          why: 'Een veiligheidsfactor vangt op wat niemand weet: spreiding in het materiaal, een last die niemand voorzag, een slordige las. Het is geen reservecapaciteit voor extra last, dus de rating blijft de grens.',
+          answer: 'Of hij telt vanaf het blijvend buigen of vanaf het breken, en voor welke last',
+          hint: 'Een getal zegt weinig: wat moet erbij?',
+          why: 'Een factor zegt weinig zolang je niet weet waartegen hij gemeten is (het begin van blijvend buigen of het breken) en bij welke last (het statische gewicht of de dynamische last).',
         },
         {
           q: 'Een monteur vervangt een bout van klasse 10.9 door een bout van klasse 8.8, “want die lag in de la”. Wat gaat daarmee omlaag?',
@@ -1645,16 +1645,16 @@ export default {
       said: 'Wat engineers zeggen: “Het certificaat is goed, maar drie staven hebben geen chroom. Iemand heeft de stellingen door elkaar gehaald.”',
       recall: [
         {
-          q: 'Bij goederenontvangst legt een inspecteur staven met het label C45 naast staven met het label 42CrMo4: zelfde diameter, zelfde oppervlak. Hij zegt: “Ze zien er hetzelfde uit, dus het is wat het label zegt.” Hoe lees je die controle?',
+          q: 'Drie certificaten voor drie verschillende smelten 42CrMo4 tonen dezelfde vloeigrens en treksterkte, tot op het laatste cijfer. Wat wijst dat aan?',
           options: [
-            'Staven van dezelfde maat en hetzelfde oppervlak uit één rek zijn doorgaans één kwaliteit, dus de controle klopt',
-            'Een 3.1-certificaat in de map dat de juiste kwaliteit noemt, bepaalt welke kwaliteit er in het rek ligt',
-            'Zulke kwaliteiten kunnen in legering verschillen en toch hetzelfde ogen, dus aan het uiterlijk zie je niets',
-            'Een andere kwaliteit valt op aan het gezaagde uiteinde, dus een schone zaagkant betekent de juiste kwaliteit',
+            'De drie smelten komen waarschijnlijk uit één oven, dus gelijke uitkomsten zijn te verwachten',
+            'De waarden zijn waarschijnlijk gekopieerd, niet gemeten: vraag het labrapport erbij',
+            'Het proces van de maker is waarschijnlijk zo constant dat gelijke uitkomsten beheersing tonen',
+            'Certificaten van dit type zijn doorgaans afgerond, dus gelijke waarden geven geen reden tot vragen',
           ],
-          answer: 'Zulke kwaliteiten kunnen in legering verschillen en toch hetzelfde ogen, dus aan het uiterlijk zie je niets',
-          hint: 'Kun je een legering van buiten zien?',
-          why: 'Een verwisseling komt vaak voor en is onzichtbaar: zulke kwaliteiten zien er hetzelfde uit, en een certificaat zegt niet welke staaf in het rek ligt. De legering moet gemeten worden, bijvoorbeeld met PMI.',
+          answer: 'De waarden zijn waarschijnlijk gekopieerd, niet gemeten: vraag het labrapport erbij',
+          hint: 'Verwacht je dat gemeten waarden tot op het laatste cijfer gelijk zijn?',
+          why: 'Gemeten waarden van verschillende smelten verschillen een beetje. Identieke cijfers wijzen op een kopie of een fout, dus vraag het labrapport erbij.',
         },
         {
           q: 'Welk EN 10204-document geeft uitslagen van de geleverde partij zelf, getekend door de keurder van de maker die onafhankelijk is van de productie?',

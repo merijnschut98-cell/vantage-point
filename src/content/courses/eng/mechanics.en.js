@@ -113,7 +113,7 @@ export default {
           q: 'A data sheet gives the most pull a bracket bolt may carry in kilonewtons. The hoist that has to hang from it is labelled in kilograms, and a colleague compares the two figures directly. What is wrong with that?',
           options: [
             'A kilogram figure is no force: it has to be converted into one first',
-            'Nothing: kilograms and kilonewtons are two sizes of one unit of load',
+            'Nothing: kilograms and kilonewtons are the same unit in two sizes',
             'The label is a weight already, so it must be divided by 9.81 first',
             'Nothing for a hoist at rest: forces matter once the load starts moving',
           ],
@@ -979,16 +979,16 @@ export default {
       said: 'What engineers say: “It’s not about whether it breaks. At that load it yields, and then it’s scrap anyway.”',
       recall: [
         {
-          q: 'Before a rare heavy lift, a crew lead says: “This hook has a big safety factor, so for this one lift we can go over its rating.” How do you answer?',
+          q: 'A supplier writes that a hoist frame has a safety factor of 2 and calls it safe on that basis. Which question do you ask first?',
           options: [
-            'The margin is spare capacity, so one lift over the rating is fine if it stays rare',
-            'The margin covers unknowns like a weak spot in the steel, so it is not to be used',
-            'The margin wears away a little as the hook is used, so it can take a few overloads',
-            'The margin may be used once a test lift at the heavier load has gone well',
+            'Whether the steel grade is named, since the factor follows from the grade used',
+            'Whether it counts from the point of bending or of breaking, and for which load',
+            'Whether the plate is thick enough, since its thickness decides the factor chosen',
+            'Whether it is high enough compared with usual values, which would settle the matter',
           ],
-          answer: 'The margin covers unknowns like a weak spot in the steel, so it is not to be used',
-          hint: 'What was that margin put there to cover?',
-          why: 'A safety factor absorbs what nobody knows: scatter in the material, a load nobody foresaw, a sloppy weld. It is not spare capacity for extra load, so the rating stays the limit.',
+          answer: 'Whether it counts from the point of bending or of breaking, and for which load',
+          hint: 'A number alone says little: what has to go with it?',
+          why: 'A factor means little until you know what it is measured against (the start of permanent bending or the break) and on which load (the static weight or the dynamic load).',
         },
         {
           q: 'A fitter replaces a class 10.9 bolt with a class 8.8 bolt, “because it was in the drawer”. What goes down?',
@@ -1640,16 +1640,16 @@ export default {
       said: 'What engineers say: “The cert is fine, but three bars don’t have any chrome in them. Somebody mixed the racks.”',
       recall: [
         {
-          q: 'At goods-in an inspector lays bars labelled C45 next to bars labelled 42CrMo4: same diameter, same surface. He says: “They look alike, so they are what the labels say.” What is the right reading of that check?',
+          q: 'Three certificates for three different heats of 42CrMo4 show the same yield and tensile values, to the last digit. What does that suggest?',
           options: [
-            'Bars of the same size and surface from one rack are normally one grade, so the check is fine',
-            'A 3.1 certificate in the folder that names the right grade settles which grade is in the rack',
-            'Grades like these can differ in alloy and still look alike, so appearance proves nothing',
-            'A different grade shows at the sawn end, so a clean cut end means the right grade',
+            'The three heats probably came from one furnace, so equal results are expected',
+            'The values were probably copied, not measured, so ask for the lab report behind them',
+            'The maker’s process is probably so consistent that equal results show good control',
+            'Certificates of this type are normally rounded, so equal values are no reason to ask',
           ],
-          answer: 'Grades like these can differ in alloy and still look alike, so appearance proves nothing',
-          hint: 'Can you see an alloy from outside?',
-          why: 'A mix-up is common and invisible: grades such as these look the same, and a certificate says nothing about which bar lies in the rack. The alloy has to be measured, for example with PMI.',
+          answer: 'The values were probably copied, not measured, so ask for the lab report behind them',
+          hint: 'Would you expect measured values to match to the last digit?',
+          why: 'Measured values of different heats scatter a little. Identical figures suggest a copy or an error, so ask for the lab report behind them.',
         },
         {
           q: 'Which EN 10204 document gives test results of the delivered batch itself, signed by the maker’s inspector who is independent of production?',
