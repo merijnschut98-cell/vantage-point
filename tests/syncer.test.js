@@ -1,14 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createSyncer } from '../src/core/syncer.js';
+import { createSyncer, resendWait, pendingCode } from '../src/core/syncer.js';
 import { defaultState } from '../src/core/storage.js';
 
-function rig({ remote = null, pullOk = true, pushOk = true } = {}) {
+function rig({ remote = null, pullOk = true, pushOk = true, pull, onAccount, onAuthLost } = {}) {
   let state = { ...defaultState(), xp: 10, history: [{ ts: 1, drill: 'minute', metrics: { words: 9, fillerRate: 1 } }] };
   const pushed = [];
   const timers = [];
   const cloud = {
-    pull: async () => (pullOk ? { ok: true, state: remote } : { ok: false, error: 'network' }),
+    pull: async () => (pull || (pullOk ? { ok: true, state: remote } : { ok: false, error: 'network' })),
     push: async (s) => { if (!pushOk) return { ok: false, error: 'network' }; pushed.push(s); return { ok: true }; },
   };
   const syncer = createSyncer({
@@ -18,6 +18,8 @@ function rig({ remote = null, pullOk = true, pushOk = true } = {}) {
     now: () => 1000,
     schedule: (fn, ms) => { timers.push({ fn, ms }); return timers.length; },
     cancel: (id) => { if (timers[id - 1]) timers[id - 1].fn = null; },
+    ...(onAccount ? { onAccount } : {}),
+    ...(onAuthLost ? { onAuthLost } : {}),
   });
   return { syncer, get state() { return state; }, pushed, timers };
 }
@@ -90,4 +92,36 @@ test('syncNow reports whether the merge changed anything here, so home redraws o
   assert.equal((await changed.syncer.syncNow()).changed, true);
   const same = rig({ remote: null });
   assert.equal((await same.syncer.syncNow()).changed, false);
+});
+
+test('a new code can be asked for after a minute', () => {
+  assert.equal(resendWait(1000, 1000), 60);
+  assert.equal(resendWait(1000, 1000 + 59001), 1);
+  assert.equal(resendWait(1000, 1000 + 60000), 0);
+  assert.equal(resendWait(1000, 999999999), 0);
+  assert.equal(resendWait(undefined, 1000), 0);
+});
+
+test('a code that was asked for is remembered for an hour, on this device only', () => {
+  const p = { email: 'me@example.com', sentAt: 1000 };
+  assert.deepEqual(pendingCode({ syncPending: p }, 1000 + 3600000), p);
+  assert.equal(pendingCode({ syncPending: p }, 1000 + 3600001), null);
+  assert.equal(pendingCode({ syncPending: p }, 999), null);                    // a clock set back
+  assert.equal(pendingCode({ syncPending: { email: 5, sentAt: 1000 } }, 2000), null);
+  assert.equal(pendingCode({ syncPending: { email: 'x'.repeat(255), sentAt: 1000 } }, 2000), null);
+  assert.equal(pendingCode({}, 2000), null);
+  assert.equal(pendingCode(undefined, 2000), null);
+});
+
+test('a pull refused for the wrong account tells the app once and changes nothing', async () => {
+  const seen = { account: [], authLost: 0 };
+  const r = rig({ pull: { ok: false, error: 'account', email: 'other@example.com' }, onAccount: (e) => seen.account.push(e), onAuthLost: () => { seen.authLost += 1; } });
+  const before = JSON.stringify(r.state);
+  const res = await r.syncer.syncNow();
+  assert.equal(res.error, 'account');
+  assert.deepEqual(seen.account, ['other@example.com']);
+  assert.equal(seen.authLost, 0);
+  assert.equal(JSON.stringify(r.state), before);
+  assert.equal(r.pushed.length, 0);
+  assert.equal(r.syncer.status().error, 'account');
 });

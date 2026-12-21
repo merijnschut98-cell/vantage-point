@@ -9,7 +9,26 @@ export const SUPABASE_KEY = 'sb_publishable_lODBviZTqHwCMv1SMTVwXQ_kOJ3koNj';
 const SDK_URL = 'https://esm.sh/@supabase/supabase-js@2.45.4';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? `?retry=${attempt}` : ''}`), url = SUPABASE_URL, key = SUPABASE_KEY, redirect } = {}) {
+// Two addresses name the same account: both set, equal apart from case and
+// surrounding spaces. An empty address never matches.
+export function sameAccount(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string') return false;
+  const x = a.trim().toLowerCase();
+  return x !== '' && x === b.trim().toLowerCase();
+}
+
+// The six digits of a typed sign-in code (spaces allowed), or null.
+export function cleanCode(v) {
+  if (typeof v !== 'string') return null;
+  const d = v.replace(/\s+/g, '');
+  return /^\d{6}$/.test(d) ? d : null;
+}
+
+const rateLimited = (error) => error.status === 429 || /rate limit/i.test(error.message || '') || /rate_limit/.test(error.code || '');
+
+// expect: optional () => the address this device confirmed for sync. When it
+// is given, pull and push refuse a session for any other account.
+export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? `?retry=${attempt}` : ''}`), url = SUPABASE_URL, key = SUPABASE_KEY, expect } = {}) {
   let client = null;
   let attempt = 0;
   const get = async () => {
@@ -17,7 +36,7 @@ export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? 
     if (!client) {
       let mod;
       try { mod = await load(attempt); } catch (e) { attempt += 1; throw e; }
-      client = mod.createClient(url, key, { auth: { persistSession: true, detectSessionInUrl: true, flowType: 'implicit' } });
+      client = mod.createClient(url, key, { auth: { persistSession: true, detectSessionInUrl: false, flowType: 'implicit' } });
     }
     return client;
   };
@@ -25,17 +44,39 @@ export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? 
   const safely = async (fn) => {
     try { return await fn(); } catch (e) { return { ok: false, error: 'network', detail: String(e && e.message) }; }
   };
+  // The session's user, or a refusal before any table call: no session, or a
+  // session for another account than the confirmed one.
+  const account = async (c) => {
+    const u = await user(c);
+    if (!u) return { refused: { ok: false, error: 'auth' } };
+    if (expect && !sameAccount(u.email, expect())) return { refused: { ok: false, error: 'account', email: u.email } };
+    return { u };
+  };
 
   return {
     signIn: (email) => safely(async () => {
       const addr = String(email || '').trim().toLowerCase();
       if (!EMAIL_RE.test(addr)) return { ok: false, error: 'email' };
       const c = await get();
-      const { error } = await c.auth.signInWithOtp({ email: addr, options: { emailRedirectTo: redirect } });
+      // The mail carries a 6-digit code; no link target is named.
+      const { error } = await c.auth.signInWithOtp({ email: addr, options: { shouldCreateUser: true } });
       if (!error) return { ok: true };
       // The mail service allows only a few login emails per hour.
-      const rate = error.status === 429 || /rate limit/i.test(error.message || '') || error.code === 'over_email_send_rate_limit';
-      return { ok: false, error: rate ? 'rate' : 'send', detail: error.message };
+      return { ok: false, error: rateLimited(error) ? 'rate' : 'send', detail: error.message };
+    }),
+    // Turn a typed code into a session. A wrong and an expired code get the
+    // same answer from Supabase, so both are 'code'.
+    verify: (email, code) => safely(async () => {
+      const addr = String(email || '').trim().toLowerCase();
+      if (!EMAIL_RE.test(addr)) return { ok: false, error: 'email' };
+      const token = cleanCode(code);
+      if (!token) return { ok: false, error: 'code' };
+      const c = await get();
+      const { data, error } = await c.auth.verifyOtp({ email: addr, token, type: 'email' });
+      if (error) return { ok: false, error: rateLimited(error) ? 'rate' : 'code', detail: error.message };
+      const s = data && data.session;
+      if (!s || !s.user) return { ok: false, error: 'code' };
+      return { ok: true, email: s.user.email };
     }),
     // The signed-in email, or null.
     who: () => safely(async () => {
@@ -44,16 +85,16 @@ export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? 
     }),
     pull: () => safely(async () => {
       const c = await get();
-      const u = await user(c);
-      if (!u) return { ok: false, error: 'auth' };
+      const { u, refused } = await account(c);
+      if (refused) return refused;
       const { data, error } = await c.from('progress').select('state, updated_at').eq('user_id', u.id).maybeSingle();
       if (error) return { ok: false, error: 'pull', detail: error.message };
       return { ok: true, state: data ? data.state : null };
     }),
     push: (state) => safely(async () => {
       const c = await get();
-      const u = await user(c);
-      if (!u) return { ok: false, error: 'auth' };
+      const { u, refused } = await account(c);
+      if (refused) return refused;
       const { error } = await c.from('progress').upsert({ user_id: u.id, state: syncable(state) });
       return error ? { ok: false, error: 'push', detail: error.message } : { ok: true };
     }),

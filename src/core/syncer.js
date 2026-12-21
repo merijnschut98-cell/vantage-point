@@ -3,20 +3,33 @@
 import { mergeStates } from './sync.js';
 
 const PUSH_DELAY = 3000;
+export const RESEND_SECONDS = 60;
+export const CODE_WINDOW_MS = 3600000;
 
-export function createSyncer({ cloud, getState, setState, now = Date.now, schedule = setTimeout, cancel = clearTimeout, onAuthLost = () => {} }) {
+// onAccount(email): the cloud refused a session for another account than the
+// confirmed one; nothing was read or written.
+export function createSyncer({ cloud, getState, setState, now = Date.now, schedule = setTimeout, cancel = clearTimeout, onAuthLost = () => {}, onAccount = () => {} }) {
   let running = null;
   let timer = null;
   const st = { lastSync: null, error: null };
 
   async function run() {
     const pulled = await cloud.pull();
-    if (!pulled.ok) { st.error = pulled.error; if (pulled.error === 'auth') onAuthLost(); return pulled; }
+    if (!pulled.ok) {
+      st.error = pulled.error;
+      if (pulled.error === 'auth') onAuthLost();
+      else if (pulled.error === 'account') onAccount(pulled.email);
+      return pulled;
+    }
     const merged = mergeStates(getState(), pulled.state);
     const changed = JSON.stringify(merged) !== JSON.stringify(getState());
     if (changed) setState(merged);
     const pushed = await cloud.push(merged);
-    if (!pushed.ok) { st.error = pushed.error; return pushed; }
+    if (!pushed.ok) {
+      st.error = pushed.error;
+      if (pushed.error === 'account') onAccount(pushed.email);
+      return pushed;
+    }
     st.lastSync = now();
     st.error = null;
     return { ok: true, changed };
@@ -48,4 +61,23 @@ export function authReturn(hash) {
   if (/(^|[#&])access_token=/.test(h)) return 'token';
   if (/(^|[#&])error(_code)?=/.test(h)) return 'error';
   return null;
+}
+
+// Whole seconds until a new code may be asked for: 60 down to 0.
+export function resendWait(sentAt, now) {
+  if (!Number.isFinite(sentAt) || !Number.isFinite(now)) return 0;
+  return Math.max(0, Math.min(RESEND_SECONDS, Math.ceil((sentAt + RESEND_SECONDS * 1000 - now) / 1000)));
+}
+
+// The code this device asked for in the last hour, so the field survives a
+// page that was thrown away while the mail app was open. Stored data is
+// untrusted: anything off-shape is null.
+export function pendingCode(ui, now) {
+  const p = ui && typeof ui === 'object' ? ui.syncPending : null;
+  if (!p || typeof p !== 'object') return null;
+  if (typeof p.email !== 'string' || p.email.length > 254) return null;
+  if (!Number.isFinite(p.sentAt) || !Number.isFinite(now)) return null;
+  const age = now - p.sentAt;
+  if (age < 0 || age > CODE_WINDOW_MS) return null;
+  return { email: p.email, sentAt: p.sentAt };
 }
