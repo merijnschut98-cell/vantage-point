@@ -38,7 +38,7 @@ test('shelf shows at most three stacks and a more line; none gives null', () => 
 });
 
 test('shelfItems: one per reel module with reviews due', () => {
-  const st = { ...defaultState(), courseReviews: { 'nl|eng.gridbasics.basics#b1': { box: 1, due: '2026-12-20', lesson: 'eng.gridbasics.basics', subject: 'eng', lastSure: true } } };
+  const st = { ...defaultState(), courseReviews: { 'nl|eng.gridbasics.basics#r1': { box: 1, due: '2026-12-20', lesson: 'eng.gridbasics.basics', subject: 'eng', lastSure: true } } };
   const items = shelfItems({ ...app, state: st, go() {} }, 'eng');
   assert.equal(items.length, 1);
   assert.equal(items[0].moduleId, 'eng.gridbasics');

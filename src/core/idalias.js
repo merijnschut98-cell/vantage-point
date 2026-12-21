@@ -6,7 +6,7 @@
 // Imports joins.js, aliases.js and the content index only, never storage.js or sync.js.
 import { isObject, obj, mergeLesson, mergePlans, pickReview, higherTitle, sigOf } from './joins.js';
 import { ALIAS_WAVES, lessonAlias, slotTargets } from '../content/courses/aliases.js';
-import { subjectOf, moduleOf } from '../content/courses/index.js';
+import { subjectOf, moduleOf, MODULES } from '../content/courses/index.js';
 
 const get = (o, k) => (isObject(o) && Object.hasOwn(o, k) ? o[k] : undefined);
 const strings = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []);
@@ -165,4 +165,26 @@ export function foldPlanDraft(state, waves = ALIAS_WAVES) {
   if (!Object.hasOwn(alias, draft.lessonId)) return state;
   const n = alias[draft.lessonId];
   return { ...state, ui: { ...state.ui, planDraft: { ...draft, subject: subjectOf(n), lessonId: n } } };
+}
+
+// Readers (design 5.4): what this version can open. The lessons of every module of the subject that is not
+// `coming`, with their question counts. A lesson with no count has none (nothing of it can be asked).
+export function liveLessons(subject, modules = MODULES) {
+  const out = new Map();
+  for (const m of Array.isArray(modules) ? modules : []) {
+    if (!m || m.subject !== subject || m.coming === true || !Array.isArray(m.lessons)) continue;
+    for (const id of m.lessons) {
+      const n = m.questions && Object.hasOwn(m.questions, id) ? m.questions[id] : 0;
+      out.set(id, Number.isInteger(n) && n > 0 ? n : 0);
+    }
+  }
+  return out;
+}
+
+// The lesson (and, with questionId, the slot) is one this version can open. An unknown lesson is not live.
+export function isLive({ lessonId, questionId = null }, subject, modules = MODULES, lessons = liveLessons(subject, modules)) {
+  if (typeof lessonId !== 'string' || !lessons.has(lessonId)) return false;
+  if (questionId === null || questionId === undefined) return true;
+  const m = /^(.+)#r(0|[1-9]\d?)$/.exec(String(questionId));
+  return !!m && m[1] === lessonId && Number(m[2]) < lessons.get(lessonId);
 }

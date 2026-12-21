@@ -8,7 +8,7 @@ const MON = '2026-11-02';
 const THU = '2026-11-05';
 const NOW = new Date(2026, 10, 2, 9).getTime();
 const MODS = [
-  { id: 'eng.flow', subject: 'eng', track: 'basics', level: 1, lessons: ['eng.flow.a', 'eng.flow.b'], questions: { 'eng.flow.a': 2, 'eng.flow.b': 1 } },
+  { id: 'eng.flow', subject: 'eng', track: 'basics', level: 1, lessons: ['eng.flow.a', 'eng.flow.b', 'eng.flow.c', 'eng.flow.d'], questions: { 'eng.flow.a': 5, 'eng.flow.b': 1, 'eng.flow.c': 1, 'eng.flow.d': 1 } },
 ];
 const plans = (s, subject = 'eng') => s.courses[subject].plans;
 const add = (s, lessonId, text, today, id) => addPlan(s, { subject: 'eng', lessonId, text }, today, id);
@@ -49,20 +49,20 @@ test('skipPlan asks again two days later, and the second skip expires it', () =>
   s = skipPlan(s, { subject: 'eng', id: 'p1' }, '2026-11-06', NOW);
   assert.equal(plans(s)[0].asked, 2);
   assert.deepEqual(plans(s)[0].outcome, { used: 'no', note: '', ts: NOW, expired: true });
-  assert.deepEqual(openPlans(s, 'eng', '2026-11-30'), []);
+  assert.deepEqual(openPlans(s, 'eng', '2026-11-30', MODS), []);
 });
 
 test('openPlans: due, unanswered, not expired, oldest due first', () => {
   let s = add(defaultState(), 'eng.flow.a', 'a', MON, 'p1'); // due 11-04
   s = add(s, 'eng.flow.b', 'b', '2026-11-03', 'p2'); // due 11-05
   s = add(s, 'eng.flow.c', 'c', '2026-11-04', 'p3'); // due 11-06
-  assert.deepEqual(openPlans(s, 'eng', '2026-11-03'), []);
-  assert.deepEqual(openPlans(s, 'eng', '2026-11-05').map((p) => p.id), ['p1', 'p2']);
+  assert.deepEqual(openPlans(s, 'eng', '2026-11-03', MODS), []);
+  assert.deepEqual(openPlans(s, 'eng', '2026-11-05', MODS).map((p) => p.id), ['p1', 'p2']);
   s = answerPlan(s, { subject: 'eng', id: 'p1', used: 'partly', note: '  went  ok ' }, NOW);
   assert.deepEqual(plans(s).find((p) => p.id === 'p1').outcome, { used: 'partly', note: 'went ok', ts: NOW });
-  assert.deepEqual(openPlans(s, 'eng', '2026-11-06').map((p) => p.id), ['p2', 'p3']);
+  assert.deepEqual(openPlans(s, 'eng', '2026-11-06', MODS).map((p) => p.id), ['p2', 'p3']);
   // Not followed up within two weeks of its due day: it stops asking.
-  assert.deepEqual(openPlans(s, 'eng', '2026-11-30'), []);
+  assert.deepEqual(openPlans(s, 'eng', '2026-11-30', MODS), []);
 });
 
 test('answerPlan ignores unknown ids and invalid answers', () => {
@@ -116,8 +116,8 @@ test('planStats: plans made and used (yes or partly) since a day', () => {
   s = answerPlan(s, { subject: 'eng', id: 'p1', used: 'yes', note: '' }, NOW);
   s = answerPlan(s, { subject: 'eng', id: 'p2', used: 'partly', note: '' }, NOW);
   s = answerPlan(s, { subject: 'eng', id: 'p3', used: 'no', note: '' }, NOW);
-  assert.deepEqual(planStats(s, 'eng', '2026-10-15'), { made: 3, used: 2 });
-  assert.deepEqual(planStats(defaultState(), 'pm', '2026-10-15'), { made: 0, used: 0 });
+  assert.deepEqual(planStats(s, 'eng', '2026-10-15', MODS), { made: 3, used: 2 });
+  assert.deepEqual(planStats(defaultState(), 'pm', '2026-10-15', MODS), { made: 0, used: 0 });
 });
 
 const backend = (v) => ({ getItem: (k) => (k === KEY ? v : null), setItem() {} });

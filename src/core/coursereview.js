@@ -7,7 +7,8 @@
 // Keys are 'lang|questionId', separate from the speaking reviews. Pure.
 import { dayKey } from './progress.js';
 import { isoWeekKey } from './boss.js';
-import { trackOf as indexTrackOf, moduleOf } from '../content/courses/index.js';
+import { trackOf as indexTrackOf, moduleOf, lessonOf, MODULES } from '../content/courses/index.js';
+import { liveLessons, isLive } from './idalias.js';
 
 const LAPSE_DAYS = 60;
 export const COURSE_INTERVALS = [1, 3, 7, 21, 60, 120];
@@ -23,6 +24,12 @@ const toDate = (day) => { const [y, m, d] = day.split('-').map(Number); return n
 
 export const questionKey = (lang, questionId) => `${lang}|${questionId}`;
 const idOf = (key) => key.slice(key.indexOf('|') + 1);
+// Readers show only what this version can open: a question of a lesson that is in no module, or a slot beyond
+// the lesson's question count, is a ghost (design 5.4). Built once per call.
+const liveOf = (subject, modules) => {
+  const lessons = liveLessons(subject, modules);
+  return (questionId) => isLive({ lessonId: lessonOf(questionId), questionId }, subject, modules, lessons);
+};
 
 // sure = !hinted (it used to be "I know it" versus "I'm guessing"; stored
 // lastSure keeps its name). Correct after a hint is not full retrieval, so it
@@ -39,10 +46,11 @@ export function scheduleCourseReview(reviews, { questionId, lessonId, subject, l
 export const isOwned = (reviews, lang, questionId) => ((reviews || {})[questionKey(lang, questionId)] || {}).box >= OWNED_BOX;
 
 // Everything due, oldest first; due more than 60 days ago is marked lapsed.
-export function dueCourseQuestions(reviews, today, subject, lang) {
+export function dueCourseQuestions(reviews, today, subject, lang, modules = MODULES) {
   const oldest = addDays(today, -LAPSE_DAYS);
+  const live = liveOf(subject, modules);
   return Object.entries(reviews || {})
-    .filter(([key, r]) => key.startsWith(`${lang}|`) && r && r.subject === subject && r.due <= today)
+    .filter(([key, r]) => key.startsWith(`${lang}|`) && r && r.subject === subject && r.due <= today && live(idOf(key)))
     .map(([key, r]) => ({ questionId: idOf(key), lessonId: r.lesson, box: r.box, due: r.due, lapsed: r.due < oldest }))
     .sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : a.questionId < b.questionId ? -1 : 1));
 }
@@ -50,8 +58,8 @@ export function dueCourseQuestions(reviews, today, subject, lang) {
 // What a session can hold: the regular due ones plus at most three lapsed,
 // so a return after a long break shows a normal-size session.
 // left (v18, daily limit): how many more reviews today's limit allows; Infinity = no limit.
-export function dueCount(reviews, today, subject, lang, left = Infinity) {
-  const due = dueCourseQuestions(reviews, today, subject, lang);
+export function dueCount(reviews, today, subject, lang, left = Infinity, modules = MODULES) {
+  const due = dueCourseQuestions(reviews, today, subject, lang, modules);
   const lapsed = due.filter((q) => q.lapsed).length;
   return Math.min(left, due.length - lapsed + Math.min(LAPSED_PER_SESSION, lapsed));
 }
@@ -74,10 +82,10 @@ function shuffle(arr, rng) {
 
 // One session: the track with the most due questions (similar material
 // interleaves well), its modules taken in turn, shuffled within a module.
-export function dueSession(reviews, today, subject, lang, rng, { max = 10, trackOf = indexTrackOf, left = Infinity } = {}) {
+export function dueSession(reviews, today, subject, lang, rng, { max = 10, trackOf = indexTrackOf, left = Infinity, modules = MODULES } = {}) {
   max = Math.min(max, left);
   if (max <= 0) return [];
-  const all = dueCourseQuestions(reviews, today, subject, lang);
+  const all = dueCourseQuestions(reviews, today, subject, lang, modules);
   // Up to three lapsed questions (oldest first) go after the regular ones.
   const lapsed = all.filter((q) => q.lapsed).slice(0, Math.min(LAPSED_PER_SESSION, max)).map((q) => q.questionId);
   const due = all.filter((q) => !q.lapsed);
@@ -105,10 +113,11 @@ export function dueSession(reviews, today, subject, lang, rng, { max = 10, track
 
 // Owned questions come back once a week: the one waiting longest. lastWeek is
 // the ISO week of the last maintenance question for this subject.
-export function maintenanceQuestion(reviews, today, subject, lang, lastWeek) {
+export function maintenanceQuestion(reviews, today, subject, lang, lastWeek, modules = MODULES) {
   if (lastWeek === isoWeekKey(toDate(today))) return null;
+  const live = liveOf(subject, modules);
   const owned = Object.entries(reviews || {})
-    .filter(([key, r]) => key.startsWith(`${lang}|`) && r && r.subject === subject && r.box >= OWNED_BOX)
+    .filter(([key, r]) => key.startsWith(`${lang}|`) && r && r.subject === subject && r.box >= OWNED_BOX && live(idOf(key)))
     .sort(([ka, a], [kb, b]) => (a.due < b.due ? -1 : a.due > b.due ? 1 : ka < kb ? -1 : 1));
   return owned.length ? idOf(owned[0][0]) : null;
 }
@@ -117,11 +126,11 @@ export function maintenanceQuestion(reviews, today, subject, lang, lastWeek) {
 // a review ("vragen ophalen") lights the module with the most questions due
 // (ties: the first in index order); a single kept question lights its own
 // module; everything done lights nothing. Pure.
-export function mapNextModule(pick, reviews, today, subject, lang, moduleOf) {
+export function mapNextModule(pick, reviews, today, subject, lang, moduleOf, modules = MODULES) {
   if (!pick || pick.reason === 'done') return null;
   if (pick.reason === 'due') {
     const count = {};
-    for (const q of dueCourseQuestions(reviews, today, subject, lang)) {
+    for (const q of dueCourseQuestions(reviews, today, subject, lang, modules)) {
       const m = moduleOf(q.lessonId);
       if (m) count[m] = (count[m] || 0) + 1;
     }

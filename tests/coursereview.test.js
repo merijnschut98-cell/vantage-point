@@ -3,6 +3,11 @@ import assert from 'node:assert/strict';
 import { questionKey, scheduleCourseReview, isOwned, dueCourseQuestions, dueSession, maintenanceQuestion, dueCount, COURSE_INTERVALS, OWNED_BOX } from '../src/core/coursereview.js';
 import { seededRng } from '../src/core/lesson.js';
 
+// Readers show only lessons that are in a module (design 5.4): the made-up lessons of these tests get modules.
+const mod = (id, names) => { const lessons = names.map((n) => `${id}.${n}`); return { id, subject: id.split('.')[0], track: 'x', level: 1, lessons, questions: Object.fromEntries(lessons.map((l) => [l, 10])) }; };
+const MODS = [mod('eng.flow', ['a', 'b', 'takt', ...Array.from({ length: 14 }, (_, i) => `l${i}`), ...Array.from({ length: 6 }, (_, i) => `old${i}`)]), mod('eng.quality', ['a']), mod('eng.machining', ['a']),
+  mod('pm.intake', ['ask']), mod('pm.plan', ['a']), mod('pm.run', ['a']), mod('pm.lead', ['a'])];
+
 const sched = (r, qid, day, ok, lang = 'nl', sure = true) => scheduleCourseReview(r, { questionId: qid, lessonId: qid.split('#')[0], subject: qid.split('.')[0], lang }, day, ok, sure);
 
 test('owned after three correct recalls in three spaced sessions', () => {
@@ -29,8 +34,8 @@ test('languages keep separate queues', () => {
   const r = sched(sched({}, 'eng.flow.takt#r0', '2026-11-02', true, 'nl'), 'eng.flow.takt#r0', '2026-11-02', false, 'en');
   assert.equal(r['nl|eng.flow.takt#r0'].box, 2);
   assert.equal(r['en|eng.flow.takt#r0'].box, 1);
-  assert.equal(dueCourseQuestions(r, '2026-11-03', 'eng', 'en').length, 1);
-  assert.equal(dueCourseQuestions(r, '2026-11-03', 'eng', 'nl').length, 0);
+  assert.equal(dueCourseQuestions(r, '2026-11-03', 'eng', 'en', MODS).length, 1);
+  assert.equal(dueCourseQuestions(r, '2026-11-03', 'eng', 'nl', MODS).length, 0);
 });
 
 const TRACK = { 'eng.flow': 'basics', 'eng.quality': 'basics', 'eng.machining': 'discrete', 'eng.gridbasics': 'grid' };
@@ -39,45 +44,45 @@ const seed = (ids, day = '2026-11-01') => ids.reduce((r, id) => sched(r, id, day
 
 test('due session: the busiest track, modules alternated, never another subject', () => {
   const r = seed(['eng.flow.a#r0', 'eng.flow.a#r1', 'eng.flow.b#r0', 'eng.quality.a#r0', 'eng.quality.a#r1', 'eng.machining.a#r0', 'pm.intake.ask#r0']);
-  const s = dueSession(r, '2026-11-02', 'eng', 'nl', seededRng(1), { trackOf });
+  const s = dueSession(r, '2026-11-02', 'eng', 'nl', seededRng(1), { trackOf, modules: MODS });
   assert.equal(s.length, 5);
   assert.ok(s.every((id) => id.startsWith('eng.flow') || id.startsWith('eng.quality')));
   const mods = s.map((id) => id.split('.').slice(0, 2).join('.'));
   for (let i = 1; i < 4; i++) assert.notEqual(mods[i], mods[i - 1], `alternates: ${mods}`);
-  assert.deepEqual(dueSession(r, '2026-11-02', 'pm', 'nl', seededRng(1), { trackOf }), ['pm.intake.ask#r0']);
+  assert.deepEqual(dueSession(r, '2026-11-02', 'pm', 'nl', seededRng(1), { trackOf, modules: MODS }), ['pm.intake.ask#r0']);
 });
 
 test('due session: one question runs; nothing due gives none; capped at max', () => {
-  assert.equal(dueSession(seed(['eng.flow.a#r0']), '2026-11-02', 'eng', 'nl', seededRng(2), { trackOf }).length, 1);
-  assert.deepEqual(dueSession({}, '2026-11-02', 'eng', 'nl', seededRng(2), { trackOf }), []);
+  assert.equal(dueSession(seed(['eng.flow.a#r0']), '2026-11-02', 'eng', 'nl', seededRng(2), { trackOf, modules: MODS }).length, 1);
+  assert.deepEqual(dueSession({}, '2026-11-02', 'eng', 'nl', seededRng(2), { trackOf, modules: MODS }), []);
   const many = seed(Array.from({ length: 14 }, (_, i) => `eng.flow.l${i}#r0`));
-  assert.equal(dueSession(many, '2026-11-02', 'eng', 'nl', seededRng(2), { trackOf }).length, 10);
+  assert.equal(dueSession(many, '2026-11-02', 'eng', 'nl', seededRng(2), { trackOf, modules: MODS }).length, 10);
 });
 
 test('due session is deterministic for the same day and seed', () => {
   const r = seed(['eng.flow.a#r0', 'eng.flow.a#r1', 'eng.flow.b#r0', 'eng.quality.a#r0']);
-  assert.deepEqual(dueSession(r, '2026-11-02', 'eng', 'nl', seededRng(5), { trackOf }), dueSession(r, '2026-11-02', 'eng', 'nl', seededRng(5), { trackOf }));
+  assert.deepEqual(dueSession(r, '2026-11-02', 'eng', 'nl', seededRng(5), { trackOf, modules: MODS }), dueSession(r, '2026-11-02', 'eng', 'nl', seededRng(5), { trackOf, modules: MODS }));
 });
 
 test('questions overdue by more than 60 days come back marked lapsed, never dropped', () => {
   const r = seed(['eng.flow.a#r0'], '2026-08-01');
-  const due = dueCourseQuestions(r, '2026-11-02', 'eng', 'nl');
+  const due = dueCourseQuestions(r, '2026-11-02', 'eng', 'nl', MODS);
   assert.equal(due.length, 1);
   assert.equal(due[0].lapsed, true);
-  assert.equal(dueCourseQuestions(seed(['eng.flow.a#r0'], '2026-10-30'), '2026-11-02', 'eng', 'nl')[0].lapsed, false);
+  assert.equal(dueCourseQuestions(seed(['eng.flow.a#r0'], '2026-10-30'), '2026-11-02', 'eng', 'nl', MODS)[0].lapsed, false);
 });
 
 test('a session takes at most three lapsed questions, after the regular due ones', () => {
   let r = seed(Array.from({ length: 6 }, (_, i) => `eng.flow.old${i}#r0`), '2026-07-01');
   r = { ...r, ...seed(['eng.flow.a#r0', 'eng.quality.a#r0'], '2026-11-01') };
-  const s = dueSession(r, '2026-11-02', 'eng', 'nl', seededRng(3), { trackOf });
+  const s = dueSession(r, '2026-11-02', 'eng', 'nl', seededRng(3), { trackOf, modules: MODS });
   assert.equal(s.length, 5);
   assert.deepEqual(s.slice(0, 2).sort(), ['eng.flow.a#r0', 'eng.quality.a#r0']);
   assert.ok(s.slice(2).every((id) => id.includes('.old')));
-  assert.equal(dueCount(r, '2026-11-02', 'eng', 'nl'), 5, 'the count a returning user sees');
+  assert.equal(dueCount(r, '2026-11-02', 'eng', 'nl', Infinity, MODS), 5, 'the count a returning user sees');
   // Only lapsed ones: still three, oldest first.
   const only = seed(Array.from({ length: 6 }, (_, i) => `eng.flow.old${i}#r0`), '2026-07-01');
-  assert.equal(dueSession(only, '2026-11-02', 'eng', 'nl', seededRng(3), { trackOf }).length, 3);
+  assert.equal(dueSession(only, '2026-11-02', 'eng', 'nl', seededRng(3), { trackOf, modules: MODS }).length, 3);
   // A lapsed miss goes to box 1 as usual.
   assert.equal(sched(only, 'eng.flow.old0#r0', '2026-11-02', false)['nl|eng.flow.old0#r0'].box, 1);
 });
@@ -108,9 +113,9 @@ test('maintenance: oldest owned question, at most once per ISO week', () => {
   for (const [id, start] of [['eng.flow.a#r0', '2026-10-01'], ['eng.flow.b#r0', '2026-10-05']]) {
     r = sched(sched(sched(r, id, start, true), id, start, true), id, start, true);
   }
-  assert.equal(maintenanceQuestion(r, '2026-11-02', 'eng', 'nl', null), 'eng.flow.a#r0');
-  assert.equal(maintenanceQuestion(r, '2026-11-04', 'eng', 'nl', '2026-W45'), null);
-  assert.equal(maintenanceQuestion({}, '2026-11-02', 'eng', 'nl', null), null);
+  assert.equal(maintenanceQuestion(r, '2026-11-02', 'eng', 'nl', null, MODS), 'eng.flow.a#r0');
+  assert.equal(maintenanceQuestion(r, '2026-11-04', 'eng', 'nl', '2026-W45', MODS), null);
+  assert.equal(maintenanceQuestion({}, '2026-11-02', 'eng', 'nl', null, MODS), null);
 });
 
 // The hint replaced "I'm guessing": the sure argument is now !hinted.
@@ -132,12 +137,12 @@ import { moduleOf } from '../src/content/courses/index.js';
 test('mapNextModule: a review lights the module with the most questions due, a lesson its module, done nothing', () => {
   const rev = (lesson, n) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`nl|${lesson}#r${i}`, { subject: 'pm', lesson, box: 1, due: '2026-11-01' }]));
   const reviews = { ...rev('pm.plan.a', 1), ...rev('pm.run.a', 3), ...rev('pm.lead.a', 2) };
-  const at = (pick) => mapNextModule(pick, reviews, '2026-11-02', 'pm', 'nl', moduleOf);
+  const at = (pick) => mapNextModule(pick, reviews, '2026-11-02', 'pm', 'nl', moduleOf, MODS);
   assert.equal(at({ reason: 'due', count: 6 }), 'pm.run');
   assert.equal(at({ reason: 'lesson', moduleId: 'pm.plan' }), 'pm.plan');
   assert.equal(at({ reason: 'maintain', questionId: 'pm.lead.a#r0' }), 'pm.lead');
   assert.equal(at({ reason: 'done' }), null);
-  assert.equal(mapNextModule({ reason: 'due', count: 0 }, {}, '2026-11-02', 'pm', 'nl', moduleOf), null, 'nothing due: nothing lit');
+  assert.equal(mapNextModule({ reason: 'due', count: 0 }, {}, '2026-11-02', 'pm', 'nl', moduleOf, MODS), null, 'nothing due: nothing lit');
   const tie = { ...rev('pm.plan.a', 2), ...rev('pm.run.a', 2) };
-  assert.equal(mapNextModule({ reason: 'due' }, tie, '2026-11-02', 'pm', 'nl', moduleOf), 'pm.plan', 'ties: the first listed');
+  assert.equal(mapNextModule({ reason: 'due' }, tie, '2026-11-02', 'pm', 'nl', moduleOf, MODS), 'pm.plan', 'ties: the first listed');
 });
