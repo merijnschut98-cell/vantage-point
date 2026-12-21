@@ -49,7 +49,7 @@ export default {
           id: 'read',
           title: 'Een boom lezen',
           teach: [
-            'Lees een boom van boven naar beneden met de vraag “waar hangt dit van af?”, en van onder naar boven met “wat verandert er bovenaan als dit beter wordt?”. De onderste takken zijn de plekken waar een team iets kan doen. In het volgende niveau, Werkkennis, geef je zo’n tak een eigenaar en een cijfer per week. Hier gaat het om de vorm.',
+            'Lees een boom van boven naar beneden met de vraag “waar hangt dit van af?”, en van onder naar boven met “wat verandert er bovenaan als dit beter wordt?”. De onderste takken zijn de plekken waar een team iets kan doen. Daarna geef je zo’n tak een eigenaar en een cijfer per week. Hier gaat het om de vorm.',
           ],
           why: [
             'Boven naar beneden zoekt de oorzaak, onder naar boven laat zien wat een verbetering oplevert. Samen wijzen ze waar je kunt beginnen.',
@@ -174,8 +174,8 @@ export default {
       pre: [
         {
           q: 'Een onderdelenfabrikant wil een boom voor “klanttevredenheid over leveringen”. Een collega stelt een formule voor: tevredenheid = aandeel op tijd × aandeel kwaliteit × prijscijfer. Wat is de beste reactie?',
-          options: ['Prima, met een formule is de boom exact en makkelijk te controleren', 'Eerst nagaan of tevredenheid echt zo vermenigvuldigt; zo niet, teken een logische boom', 'Meer factoren toevoegen tot de formule bij de enquête past', 'De boom laten vallen, want tevredenheid laat zich niet opdelen'],
-          answer: 'Eerst nagaan of tevredenheid echt zo vermenigvuldigt; zo niet, teken een logische boom',
+          options: ['Prima: met een formule is de boom exact en kan het bord elk vakje controleren', 'Meer factoren toevoegen tot de formule elke maand bij de enquêtescores past', 'Nagaan of tevredenheid zo vermenigvuldigt; zo niet, een logische boom tekenen', 'De boom laten vallen: tevredenheid is een gevoel en laat zich niet opdelen'],
+          answer: 'Nagaan of tevredenheid zo vermenigvuldigt; zo niet, een logische boom tekenen',
           why: 'Een formule is alleen eerlijk als het resultaat echt zo ontstaat. Niemand weet dat tevredenheid vermenigvuldigt, dus een logische boom met de belangrijkste drivers zegt wat je weet en niet meer.',
         },
       ],
@@ -184,7 +184,7 @@ export default {
           id: 'fit',
           title: 'Wanneer een formule past',
           teach: [
-            'Het niveau eronder liet twee soorten boom zien: een rekenboom, waarvan de takken exact optellen of vermenigvuldigen tot het cijfer bovenaan, en een logische boom, die de belangrijkste drivers noemt zonder formule. Hier beslis je welke je tekent. Een rekenboom is alleen eerlijk als drie dingen kloppen: de takken staan in dezelfde eenheid of hetzelfde aandeel, ze overlappen niet, en de formule is echt hoe het resultaat ontstaat. De doorlooptijd van een aansluiting is de som van stappen die na elkaar lopen. De goede output van een lijn is uren maal draaiaandeel maal snelheid maal aandeel goed.',
+            'Er zijn twee soorten boom: een rekenboom, waarvan de takken exact optellen of vermenigvuldigen tot het cijfer bovenaan, en een logische boom, die de belangrijkste drivers noemt zonder formule. Hier beslis je welke je tekent. Een rekenboom is alleen eerlijk als drie dingen kloppen: de eenheden passen bij de formule (gelijke wordt bij gelijke opgeteld en de factoren vermenigvuldigen tot de eenheid bovenaan), de takken overlappen niet, en de formule is echt hoe het resultaat ontstaat. De doorlooptijd van een aansluiting is de som van stappen die na elkaar lopen. De goede output van een lijn is uren maal draaiaandeel maal snelheid maal aandeel goed.',
             'Als een van de drie niet klopt, geeft een formule schijnnauwkeurigheid. “Klanttevredenheid = aandeel op tijd × aandeel kwaliteit × prijscijfer” ziet er exact uit, maar niemand weet dat tevredenheid als een product werkt. Stappen die naast elkaar lopen tellen ook niet op tot de doorlooptijd: alleen de langste telt. Een logische boom zegt “tevredenheid hangt af van snelheid, kwaliteit en contact” en blijft eerlijk. Mengen mag: een formule voor het deel dat een proces maakt, labels voor het deel dat van mensen afhangt.',
           ],
           why: [
@@ -200,8 +200,8 @@ export default {
           id: 'push',
           title: 'Takken die elkaar duwen',
           teach: [
-            'In een rekenboom lijken de takken los van elkaar te staan: verhoog elk van vier factoren met 10 procent en het cijfer bovenaan stijgt met zo’n 46 procent, zoals het niveau eronder liet zien. In de praktijk duwen takken elkaar vaak. Een pers sneller laten draaien verhoogt de snelheid per draaiuur, maar kan het aandeel goede stuks verlagen. Meer klussen per ploeg plannen verhoogt de bezetting, maar ook het aandeel klussen dat niet klaar is voor de start.',
-            'Zie je dat, doe dan drie dingen. Markeer het paar in de boom. Zet een bewaker naast het duwcijfer, zoals bij de gekoppelde indicatoren van het eerste onderwerp. En toets met data: vergelijk de weken met een hogere snelheid met hun aandeel goed. Beloof het bord niet de vermenigvuldigde winst. Zeg “hooguit dit, en waarschijnlijk minder”.',
+            'In een rekenboom lijken de takken los van elkaar te staan: verhoog elk van vier factoren met 10 procent en het cijfer bovenaan stijgt met zo’n 46 procent, (1,1 × 1,1 × 1,1 × 1,1 is ongeveer 1,46). In de praktijk duwen takken elkaar vaak. Een pers sneller laten draaien verhoogt de snelheid per draaiuur, maar kan het aandeel goede stuks verlagen. Meer klussen per ploeg plannen verhoogt de bezetting, maar ook het aandeel klussen dat niet klaar is voor de start.',
+            'Zie je dat, doe dan drie dingen. Markeer het paar in de boom. Zet een bewaker naast het duwcijfer, zoals bij gekoppelde indicatoren, twee cijfers die elkaar bewaken, zoals output met kwaliteit. En toets met data: vergelijk de weken met een hogere snelheid met hun aandeel goed. Beloof het bord niet de vermenigvuldigde winst. Zeg “hooguit dit, en waarschijnlijk minder”.',
           ],
           why: [
             'De vermenigvuldiging klopt alleen als de andere factoren blijven waar ze zijn. Bewegen ze mee, dan is de winst bovenaan kleiner of weg.',
@@ -216,7 +216,7 @@ export default {
           id: 'depth',
           title: 'Hoe diep, per tak',
           teach: [
-            'De regel van het niveau eronder is: stop waar een team wekelijks kan handelen. Wat je nu beslist is dat dit zelden overal dezelfde diepte is. Ga dieper waar een tak groot is en de oorzaak onduidelijk. Blijf ondiep waar hij klein is, of waar je al weet wat te doen. Neem de duur van een stroomstoring: de storing ontdekken, reistijd, de oorzaak vinden, herstel en terugschakelen. Laten de data zien dat de oorzaak vinden de grootste stap is, dan krijgt die tak twee niveaus erbij: informatie uit de verkeersleiding, diagnose op afstand en de ploeg ter plaatse. De andere takken blijven zoals ze zijn.',
+            'Een gangbare regel is: stop waar een team wekelijks kan handelen. Wat je nu beslist is dat dit zelden overal dezelfde diepte is. Ga dieper waar een tak groot is en de oorzaak onduidelijk. Blijf ondiep waar hij klein is, of waar je al weet wat te doen. Neem de duur van een stroomstoring: de storing ontdekken, reistijd, de oorzaak vinden, herstel en terugschakelen. Laten de data zien dat de oorzaak vinden de grootste stap is, dan krijgt die tak twee niveaus erbij: informatie uit de verkeersleiding, diagnose op afstand en de ploeg ter plaatse. De andere takken blijven zoals ze zijn.',
             'Elk niveau kost iets: een cijfer dat iemand wekelijks moet meten, en een eigenaar. Een niveau zonder data en zonder eigenaar is een gok die als vakje is getekend. Te ondiep geeft een slogan waar niemand iets mee kan, te diep geeft veertig cijfers die niemand leest. Een toets per tak: als ik dit opdeel, doet dan iemand iets anders? Zo niet, stop.',
           ],
           why: [
@@ -238,8 +238,8 @@ export default {
           id: 'audience',
           title: 'Eén boom, meerdere diepten',
           teach: [
-            'Dezelfde boom wordt op verschillende diepte gelezen. De directeur ziet de bovenste twee niveaus en de een of twee rode takken. De plantmanager ziet drie niveaus. Een ploeg ziet alleen zijn eigen takken, met drie tot zeven cijfers, zoals het eerste onderwerp liet zien. Je tekent dus niet drie bomen maar één, en laat elke lezer het deel zien dat past bij zijn besluit. Delen twee teams een tak, zoals wachten op een ploeg, dat van zowel planning als de ploegen in het veld afhangt, dan krijgt een van hen de rol van eigenaar en het andere een ondersteunend cijfer. Anders is de tak van niemand.',
-            'De balanced scorecard uit het eerste onderwerp doet een ander werk: die kijkt of het bord als geheel in balans is. De scorecard zegt dát er iets niet klopt, de boom zegt waar je moet kijken. Gebruik de scorecard dus voor het overzicht en teken een boom onder een cijfer dat rood wordt. De valkuil is een scorecard met de cijfers van alle bomen erin: dat is dan geen overzicht meer.',
+            'Dezelfde boom wordt op verschillende diepte gelezen. De directeur ziet de bovenste twee niveaus en de een of twee rode takken. De plantmanager ziet drie niveaus. Een ploeg ziet alleen zijn eigen takken, met drie tot zeven cijfers, omdat een team op maar een paar tegelijk stuurt. Je tekent dus niet drie bomen maar één, en laat elke lezer het deel zien dat past bij zijn besluit. Delen twee teams een tak, zoals wachten op een ploeg, dat van zowel planning als de ploegen in het veld afhangt, dan krijgt een van hen de rol van eigenaar en het andere een ondersteunend cijfer. Anders is de tak van niemand.',
+            'De balanced scorecard bekijkt een bedrijfsonderdeel vanuit vier invalshoeken (financieel, klant, interne processen, leren en groeien) en doet een ander werk: die kijkt of het bord als geheel in balans is. De scorecard zegt dát er iets niet klopt, de boom zegt waar je moet kijken. Gebruik de scorecard dus voor het overzicht en teken een boom onder een cijfer dat rood wordt. De valkuil is een scorecard met de cijfers van alle bomen erin: dat is dan geen overzicht meer.',
           ],
           why: [
             'Een lezer die meer diepte krijgt dan zijn besluit nodig heeft, stopt met lezen. Een lezer die minder krijgt, kan niet handelen.',
@@ -261,34 +261,34 @@ export default {
       recall: [
         {
           q: 'Welke van deze is een goede reden om een logische boom te tekenen in plaats van een rekenboom?',
-          options: ['De takken zijn ongeveer even groot', 'De boom heeft meer dan drie niveaus', 'Het resultaat hangt van meerdere dingen af, maar niemand weet hoe ze in een formule samenkomen', 'Het cijfer bovenaan is een percentage'],
-          answer: 'Het resultaat hangt van meerdere dingen af, maar niemand weet hoe ze in een formule samenkomen',
+          options: ['Het resultaat hangt van meerdere dingen af en niemand weet hoe ze samenkomen', 'De takken zijn ongeveer even groot, dus een formule zou te simpel zijn', 'De boom heeft meer dan drie niveaus en zou op één pagina te druk worden voor lezers', 'Het cijfer bovenaan is een percentage, en op percentages werken formules niet'],
+          answer: 'Het resultaat hangt van meerdere dingen af en niemand weet hoe ze samenkomen',
           why: 'Een rekenboom heeft een formule nodig die echt is hoe het resultaat ontstaat. Zonder die formule is een logische boom eerlijker. Grootte, diepte en het soort cijfer bovenaan beslissen het niet.',
         },
         {
           q: 'Een perslijn verhoogt zijn snelheid per draaiuur met 10 procent, en het aandeel goede stuks daalt. Een collega zegt: “Dus de goede output gaat 10 procent omhoog.” Wat zeg je?',
-          options: ['Klopt, in een rekenboom werkt elke winst volledig door', 'Niet per se: de takken duwen elkaar, dus kijk met data naar het aandeel goed', 'De snelheid hoort niet in de boom en moet eruit', 'Het is exact, zolang de snelheid wekelijks wordt gemeten'],
-          answer: 'Niet per se: de takken duwen elkaar, dus kijk met data naar het aandeel goed',
+          options: ['Ja: in een rekenboom werkt elke winst in een tak volledig door tot bovenaan', 'Het is exact, zolang de snelheid elke week op de lijn wordt gemeten', 'De snelheid hoort niet in de boom, want hij schaadt het aandeel goed', 'Nee: de takken duwen elkaar, dus kijk met data naar het aandeel goed'],
+          answer: 'Nee: de takken duwen elkaar, dus kijk met data naar het aandeel goed',
           why: 'De vermenigvuldiging klopt alleen als de andere factoren blijven waar ze zijn. Daalt er een mee met de snelheid, dan is de winst kleiner. Data laten zien hoeveel.',
         },
         {
           q: 'Een tak in de boom is klein en heeft geen data en geen eigenaar. Wat doe je ermee?',
-          options: ['Verder opdelen, zodat de boom compleet is', 'Aan de directeur geven, want die overziet het geheel', 'Laten op dit niveau: een opdeling is een vakje dat niemand kan meten of beheren', 'De tak weghalen, want een kleine tak doet er niet toe'],
+          options: ['Verder opdelen, zodat de boom compleet is en er geen enkele tak onverklaard overblijft', 'Laten op dit niveau: een opdeling is een vakje dat niemand kan meten of beheren', 'Aan de directeur geven, want die overziet het geheel en kan erover beslissen', 'De tak weghalen, want een kleine tak doet er voor het resultaat niet toe'],
           answer: 'Laten op dit niveau: een opdeling is een vakje dat niemand kan meten of beheren',
           why: 'Elk niveau kost een cijfer en een eigenaar. Een niveau zonder die twee is een gok. De tak weghalen maakt de boom onvolledig, want hij hoort nog steeds bij het resultaat.',
         },
         {
           kind: 'best',
           q: 'De directeur wil elke tak van de storingsboom wekelijks meten, tot vijf niveaus diep. Wat is je beste advies?',
-          options: ['Alleen dieper gaan onder de grootste tak, en hem de bovenste niveaus laten zien', 'Doen wat hij zegt: een volle boom geeft het beste beeld', 'Overal bij drie niveaus stoppen, zodat de boom leesbaar blijft', 'Elk team zelf laten bepalen hoe diep het gaat'],
+          options: ['Doen wat hij zegt: een volle boom geeft het beste beeld van waar de tijd zit', 'Overal bij drie niveaus stoppen, zodat de boom voor iedereen goed leesbaar blijft', 'Alleen dieper gaan onder de grootste tak, en hem de bovenste niveaus laten zien', 'Elk team zelf laten bepalen hoe diep het gaat, want zij kennen hun werk'],
           answer: 'Alleen dieper gaan onder de grootste tak, en hem de bovenste niveaus laten zien',
-          close: 'Overal bij drie niveaus stoppen, zodat de boom leesbaar blijft',
+          close: 'Overal bij drie niveaus stoppen, zodat de boom voor iedereen goed leesbaar blijft',
           why: 'Diepte hoort waar het gat groot is en de oorzaak onduidelijk, en elke lezer heeft de diepte nodig die bij zijn besluit past. Overal dezelfde diepte is voor sommige takken te diep en voor andere te ondiep. Een volle boom geeft veertig cijfers en teams die alleen kiezen geven geen gedeeld beeld.',
         },
         {
           q: 'Twee teams delen de tak “wachten op een ploeg”: planning en de ploegen in het veld. Wie is eigenaar van het cijfer?',
-          options: ['Beide teams evenveel, zodat beide zich verantwoordelijk voelen', 'Eén team als eigenaar, het andere volgt een ondersteunend cijfer', 'De directeur, want de tak loopt over twee teams', 'Niemand, want een gedeelde tak krijgt geen cijfer'],
-          answer: 'Eén team als eigenaar, het andere volgt een ondersteunend cijfer',
+          options: ['Eén team als eigenaar, met een ondersteunend cijfer voor het andere team', 'Beide teams evenveel, zodat beide zich verantwoordelijk voelen', 'De directeur, want de tak loopt over twee teams', 'Niemand, want een gedeelde tak kan geen cijfer krijgen dat één team beheert'],
+          answer: 'Eén team als eigenaar, met een ondersteunend cijfer voor het andere team',
           why: 'Een tak met twee halve eigenaren heeft geen eigenaar. Eén eigenaar en één ondersteunend cijfer houdt duidelijk wie handelt. De directeur kan niet wekelijks handelen, en zonder cijfer kan niemand sturen.',
         },
       ],
@@ -308,15 +308,15 @@ export default {
           q: 'Welke van deze zijn tekenen dat een formule in een boom schijnnauwkeurigheid geeft? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'De takken staan in eenheden die je niet kunt optellen',
-            'Stappen die naast elkaar lopen worden opgeteld',
-            'Het cijfer bovenaan is een percentage',
-            'Twee takken tellen dezelfde tijd',
+            'De eenheden van de takken passen niet bij de formule',
+            'Stappen die naast elkaar lopen worden opgeteld alsof ze achter elkaar lopen',
+            'Het cijfer bovenaan is een percentage, zoals een aandeel op tijd',
+            'Twee takken tellen dezelfde uren mee',
           ],
           answers: [
-            'De takken staan in eenheden die je niet kunt optellen',
-            'Stappen die naast elkaar lopen worden opgeteld',
-            'Twee takken tellen dezelfde tijd',
+            'De eenheden van de takken passen niet bij de formule',
+            'Stappen die naast elkaar lopen worden opgeteld alsof ze achter elkaar lopen',
+            'Twee takken tellen dezelfde uren mee',
           ],
           why: 'Eenheden die niet passen, parallelle stappen die worden opgeteld en dubbel tellen laten de formule iets zeggen wat het proces niet doet. Een percentage bovenaan is geen probleem.',
         },

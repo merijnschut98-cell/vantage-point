@@ -11,27 +11,27 @@ New recall slot: `pm.perform.kpis#r4`, appended (the list is append-only; r0 to 
 
 ## EN: part "Four views" (appended after the pairing block)
 
-teach 1: A company can score well on one point and fall behind on another. So in 1992 Robert Kaplan and David Norton published the balanced scorecard: a small set of numbers that views a business unit from four perspectives, as a pilot needs several dials.
+teach 1: A company can score well on one point and fall behind on another. So in 1992 Robert Kaplan and David Norton published the balanced scorecard: a small set of numbers that views a business unit from four views, as a pilot needs several dials.
 
-Each perspective is a question. Customer: how do customers see us? Internal processes: what must we excel at? Learning and growth: can we keep improving and create value? Financial: how do shareholders see us? In 1992 learning and growth was still called innovation and learning.
+Each view is a question. Customer: how do customers see us? Internal processes: what must we excel at? Learning and growth: can we keep improving and create value? Financial: how do shareholders see us? In 1992 learning and growth was still called innovation and learning.
 
 teach 2: An example for a parts manufacturer with the goal of delivering reliably. Financial: margin per order. Customer: delivery reliability against the requested date. Internal processes: scrap on the press line. Learning and growth: the share of operators who can change over on their own.
 
-The numbers are not new. The new thing is the question: is there something under every perspective? A perspective is a way of looking, not a department: internal processes is not "production".
+The numbers are not new. The new thing is the question: is there something under every view? A view is a way of looking, not a department: internal processes is not "production".
 
 why 1: One kind of number shows one side. Four questions force you to look at the side that moves slowly, such as skills.
 why 2: Kaplan and Norton wrote that the scorecard helps you see whether an improvement in one place was bought at the cost of another. You only see that when the places sit side by side.
 
 simpler 1: Think of a visit to the family doctor. Measuring only your weight says little. With blood pressure, blood values and fitness added, you see how you are doing.
-simpler 2: Think of a school report with a grade for maths only. You would not know how language, sport or teamwork are going. The four perspectives are the subjects on the report.
+simpler 2: Think of a school report with a grade for maths only. You would not know how language, sport or teamwork are going. The four views are the subjects on the report.
 
-picture: `pm.perform.kpis.four`, alt: A goal, delivering reliably, with under it the four perspectives of the scorecard, each with one example number.
+picture: `pm.perform.kpis.four`, alt: A goal, delivering reliably, with under it the four views of the scorecard, each with one example number.
 
-recall r4 (mc): Which perspective of the balanced scorecard goes with the question: can we continue to improve and create value?
-options: The customer perspective / The financial perspective / The perspective of internal processes / The learning and growth perspective. Answer: the learning and growth perspective.
+recall r4 (mc): Which view of the balanced scorecard goes with the question: can we continue to improve and create value?
+options: The customer view / The financial view / The view of internal processes / The learning and growth view. Answer: the learning and growth view.
 why: It is about the ability to keep improving, for example through skills and systems. Customer, financial and internal processes each have a question of their own.
 
-practice (match): Match each number of a parts manufacturer to the perspective of the scorecard.
+practice (match): Match each number of a parts manufacturer to the view of the scorecard.
 Margin per order = Financial; Delivery reliability against the requested date = Customer; Scrap on the press line = Internal processes; Share of operators who can change over on their own = Learning and growth.
 why: Margin is what the shareholders see, delivery reliability what the customer notices, scrap belongs to how the work runs, and changing over alone to the ability to keep improving.
 
@@ -54,7 +54,7 @@ simpler 2: Denk aan een schoolrapport met alleen een cijfer voor rekenen. Je wee
 
 picture: `pm.perform.kpis.four`, alt: Een doel, betrouwbaar leveren, met eronder de vier invalshoeken van de scorecard, elk met een voorbeeldcijfer.
 
-recall r4 (mc): Bij welke invalshoek van de balanced scorecard hoort de vraag: kunnen we blijven verbeteren en waarde blijven maken?
+recall r4 (mc): Bij welke invalshoek van de balanced scorecard hoort de vraag: kunnen we blijven verbeteren en waarde maken?
 options: De invalshoek klant / De invalshoek financieel / De invalshoek interne processen / De invalshoek leren en groeien. Antwoord: de invalshoek leren en groeien.
 why: Het gaat om het vermogen om te blijven verbeteren, bijvoorbeeld met vaardigheden en systemen. Klant, financieel en interne processen hebben elk een eigen vraag.
 
