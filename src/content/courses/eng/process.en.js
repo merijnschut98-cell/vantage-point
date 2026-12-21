@@ -87,8 +87,8 @@ export default {
       recall: [
         {
           q: 'A continuous tank must keep its contents for a minimum time. Operations raises the flow through it; the tank stays the same size. What happens to the average residence time?',
-          options: ['It stays the same, because the tank volume has not changed', 'It gets longer, because more liquid has to pass through the tank', 'It gets shorter, so the minimum time needs checking again', 'It gets shorter for the average, but the fastest liquid is unchanged'],
-          answer: 'It gets shorter, so the minimum time needs checking again',
+          options: ['It stays the same, because the tank volume has not changed', 'It gets longer, because more liquid has to pass through the tank', 'It gets shorter, and the minimum time may no longer be met', 'It gets shorter for the average, but the fastest liquid is unchanged'],
+          answer: 'It gets shorter, and the minimum time may no longer be met',
           hint: 'Residence time is volume divided by flow. Which of the two changed?',
           why: 'Residence time is the tank volume divided by the flow through it. With the volume fixed, more flow means less time for every litre, so a minimum hold time has to be checked again at the new flow.',
         },
@@ -716,10 +716,10 @@ export default {
           q: 'Match each event on a continuous line to what it costs.',
           kind: 'match',
           pairs: [
-            ['Starting a dryer after a stop', 'Hours of off-spec product until steady state'],
-            ['Changing from orange to apple juice', 'A mixed zone that goes to a lower grade'],
-            ['Many short campaigns', 'Many changes, so product lost at every one'],
-            ['Rinsing the line at a change', 'Rinse water and some product to the drain'],
+            ['Starting a dryer after a stop', 'Hours of off-spec product while it warms up'],
+            ['Changing from orange to apple juice', 'About 1.5 hold-ups of product go to a lower grade'],
+            ['Longer campaigns', 'Fewer changes, but more stock of each product'],
+            ['Rinsing the line at a change', 'Rinse water that goes to the drain'],
           ],
           why: 'Every start and every change costs a run-up, a mixed zone or a rinse. Fewer starts and changes, as in a campaign of the same product, means less loss.',
         },
@@ -840,8 +840,8 @@ export default {
       recall: [
         {
           q: 'The gauge on a vessel reads 0 bar. Which statement is right?',
-          options: ['The vessel is under vacuum, because the gauge shows nothing', 'There is no pressure inside, so the vessel must be empty', 'The pressure inside is zero absolute, as in a perfect vacuum', 'Inside is at the pressure of the air outside, about 1 bar(a)'],
-          answer: 'Inside is at the pressure of the air outside, about 1 bar(a)',
+          options: ['The vessel is under vacuum, because the gauge shows nothing', 'There is no pressure inside, so the vessel must be empty', 'The pressure inside is zero absolute, as in a perfect vacuum', 'Inside is at the pressure of the surrounding air'],
+          answer: 'Inside is at the pressure of the surrounding air',
           hint: 'A gauge shows the difference from the air around it. What is a difference of zero?',
           why: 'A gauge compares the vessel with the outside air. Zero gauge means no difference: the pressure inside is the air pressure, about 1 bar absolute. A perfect vacuum would read about −1 bar on the gauge.',
         },

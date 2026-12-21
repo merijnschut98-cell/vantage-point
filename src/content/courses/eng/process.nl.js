@@ -87,8 +87,8 @@ export default {
       recall: [
         {
           q: 'Een continue tank moet zijn inhoud een minimale tijd vasthouden. De bedrijfsvoering verhoogt het debiet erdoor; de tank blijft even groot. Wat gebeurt er met de gemiddelde verblijftijd?',
-          options: ['Hij blijft gelijk, want het volume van de tank is niet veranderd', 'Hij wordt langer, want er moet meer vloeistof door de tank heen', 'Hij wordt korter, dus de minimale tijd moet opnieuw gecontroleerd worden', 'Hij wordt korter voor het gemiddelde, maar de snelste vloeistof blijft gelijk'],
-          answer: 'Hij wordt korter, dus de minimale tijd moet opnieuw gecontroleerd worden',
+          options: ['Hij blijft gelijk, want het volume van de tank is niet veranderd', 'Hij wordt langer, want er moet meer vloeistof door de tank heen', 'Hij wordt korter, en de minimale tijd wordt misschien niet meer gehaald', 'Hij wordt korter voor het gemiddelde, maar de snelste vloeistof blijft gelijk'],
+          answer: 'Hij wordt korter, en de minimale tijd wordt misschien niet meer gehaald',
           hint: 'Verblijftijd is volume gedeeld door debiet. Welke van de twee is veranderd?',
           why: 'Verblijftijd is het volume van de tank gedeeld door het debiet erdoor. Bij een vast volume betekent meer debiet minder tijd voor elke liter, dus een minimale heethoudtijd moet bij het nieuwe debiet opnieuw worden gecontroleerd.',
         },
@@ -716,10 +716,10 @@ export default {
           q: 'Koppel elke gebeurtenis op een continue lijn aan wat het kost.',
           kind: 'match',
           pairs: [
-            ['Een droger starten na een stop', 'Uren product buiten specificatie tot hij stabiel draait'],
-            ['Wisselen van sinaasappel- naar appelsap', 'Een mengzone die naar een lagere kwaliteit gaat'],
-            ['Veel korte campagnes', 'Veel wissels, dus bij elke wissel product kwijt'],
-            ['De lijn spoelen bij een wissel', 'Spoelwater en wat product naar het riool'],
+            ['Een droger starten na een stop', 'Uren product buiten specificatie terwijl hij opwarmt'],
+            ['Wisselen van sinaasappel- naar appelsap', 'Ongeveer 1,5 keer de inhoud van de lijn gaat naar een lagere kwaliteit'],
+            ['Langere campagnes', 'Minder wissels, maar meer voorraad van elk product'],
+            ['De lijn spoelen bij een wissel', 'Spoelwater dat naar het riool gaat'],
           ],
           why: 'Elke start en elke wissel kost een aanloop, een mengzone of een spoeling. Minder starten en wisselen, zoals in een campagne van hetzelfde product, geeft minder verlies.',
         },
@@ -840,8 +840,8 @@ export default {
       recall: [
         {
           q: 'De manometer op een vat wijst 0 bar aan. Welke uitspraak klopt?',
-          options: ['Het vat staat onder vacuüm, want de manometer toont niets', 'Er is geen druk in het vat, dus het vat moet leeg zijn', 'De druk in het vat is nul absoluut, zoals in een perfect vacuüm', 'Binnen is de druk van de lucht buiten, ongeveer 1 bar(a)'],
-          answer: 'Binnen is de druk van de lucht buiten, ongeveer 1 bar(a)',
+          options: ['Het vat staat onder vacuüm, want de manometer toont niets', 'Er is geen druk in het vat, dus het vat moet leeg zijn', 'De druk in het vat is nul absoluut, zoals in een perfect vacuüm', 'Binnen heerst de druk van de omringende lucht'],
+          answer: 'Binnen heerst de druk van de omringende lucht',
           hint: 'Een manometer toont het verschil met de lucht eromheen. Wat is een verschil van nul?',
           why: 'Een manometer vergelijkt het vat met de buitenlucht. Nul overdruk betekent geen verschil: de druk binnen is de luchtdruk, ongeveer 1 bar absoluut. Een perfect vacuüm zou ongeveer −1 bar aanwijzen.',
         },
@@ -2538,7 +2538,7 @@ export default {
           options: ['De hoogte, recht evenredig met de schaal', 'Het volume, met de schaal tot de derde macht', 'Het wandoppervlak, met de schaal tot de tweede macht', 'De drie groeien even snel, want de vorm blijft gelijk'],
           answer: 'Het volume, met de schaal tot de derde macht',
           hint: 'Een lengte telt één keer, een oppervlak twee keer en een volume drie keer.',
-          why: 'De hoogte groeit met de schaal, het wandoppervlak met het kwadraat en het volume met de derde macht. Dezelfde vorm maakt ze niet even snel groeiend, en daarom daalt het koeloppervlak per kg product bij opschaling.',
+          why: 'De hoogte groeit met de schaal, het wandoppervlak met het kwadraat en het volume met de derde macht. Dezelfde vorm zorgt er niet voor dat ze even snel groeien, en daarom daalt het koeloppervlak per kg product bij opschaling.',
         },
         {
           q: 'Hetzelfde vat, in elke maat 3 keer zo groot: wat gebeurt er met het wandoppervlak per m³ volume?',
