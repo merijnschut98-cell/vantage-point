@@ -312,27 +312,31 @@ async function touchSwipe(page, cdp, { back = false } = {}) {
   await page.waitForTimeout(500);
 }
 
-// Deck (Task 6): the real eng.gridbasics.basics lesson, swiped left from the guess through its first micro lesson
-// into the second, with the painting and Ken on the first read card, the sheet taking a swipe, and a swipe back.
+// Deck (Task 6): the real eng.gridbasics.basics lesson with its first micro lesson done, so it opens on the second.
+// Swiped right back to the first read card (the painting, Ken), then left through the second micro lesson into the
+// third: a finger swipe, the question card snapping back, a swipe while the sheet is up acting as its button.
 const deckSection = (width) => async ({ browser, server, out }) => {
   const errors = [];
   const tag = `[deck ${width}]`;
   const check = (ok, msg) => { if (!ok) errors.push(`${tag} ${msg}`); };
+  const LESSON = 'eng.gridbasics.basics';
   const ctx = await browser.newContext({ viewport: { width, height: width === 320 ? 640 : 844 }, deviceScaleFactor: 2, hasTouch: true, serviceWorkers: 'block' });
-  await ctx.addInitScript(SKIP_WELCOME);
+  await ctx.addInitScript(`try { localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'eng' }, settings: { lang: 'nl' }, courses: { eng: { lessons: { '${LESSON}': { opened: 1, pre: 1, parts: { push: { ts: 100, ok: true } } } } } } })); } catch {}`);
   const page = await ctx.newPage();
   const cdp = await ctx.newCDPSession(page);
   page.on('pageerror', (e) => errors.push(`${tag} ${e.message}`));
   await page.goto(server.base);
   await page.waitForFunction(() => window.__app);
-  await page.evaluate(() => window.__app.go('lesson', { subject: 'eng', moduleId: 'eng.gridbasics', lessonId: 'eng.gridbasics.basics' }));
+  await page.evaluate((id) => window.__app.go('lesson', { subject: 'eng', moduleId: 'eng.gridbasics', lessonId: id }), LESSON);
   await page.locator('.trail-go').click();
   await page.locator('.reel.reel-x').waitFor();
   check(await page.locator('.deck-sheet').count() === 1, 'one back sheet under the stack');
-  // the guess: any option, then a finger swipe left
-  await page.locator(`${CUR} .opt`).first().click();
-  await touchSwipe(page, cdp);
-  check(await reelIndex(page) === 1, 'a left finger swipe goes from the guess to the first read card');
+  check(await reelIndex(page) === 3 && await page.locator(`${CUR}.teach-card`).count() === 1, 'it opens on the second micro lesson');
+  check(await page.locator(`${CUR} .deck-scene`).count() === 0 && await page.locator(`${CUR} .deck-peek`).count() === 0, 'no painting or Ken on a later read card');
+  await touchSwipe(page, cdp, { back: true });
+  check(await reelIndex(page) === 2, 'a right finger swipe goes back');
+  await swipeLeft(page, { back: true });
+  check(await reelIndex(page) === 1, 'a right mouse drag goes back to the first read card');
   check(await page.locator(`${CUR} img.deck-scene`).count() === 1, 'the painting on the first read card');
   const loaded = await page.evaluate(() => { const i = document.querySelector('.reel-card:not([aria-hidden]) img.deck-scene'); return new Promise((r) => (i.complete ? r(i.naturalWidth > 0) : i.addEventListener('load', () => r(true), { once: true }))); });
   check(loaded, 'the painting loads');
@@ -340,45 +344,47 @@ const deckSection = (width) => async ({ browser, server, out }) => {
   check(await page.locator(`${CUR} .reel-next.btn-chunky`).isVisible(), 'the chunky Verder on a read card');
   await noOverflow(page, `${tag} first read card`, check);
   await page.screenshot({ path: `${out}/deck-${width}-read.png` });
+  await touchSwipe(page, cdp);
+  check(await reelIndex(page) === 2, 'a left finger swipe goes on');
   await swipeLeft(page);
-  check(await reelIndex(page) === 2 && await page.locator(`${CUR} .quiz-q`).count() === 1, 'a left swipe to the question card');
-  check(await page.locator(`${CUR} .deck-peek`).count() === 0, 'no Ken on the question card');
+  check(await reelIndex(page) === 3, 'a left mouse drag goes on');
   await swipeLeft(page);
-  check(await reelIndex(page) === 2 && (await page.locator('.reel-hint').textContent()) === 'Beantwoord eerst de vraag', 'a left swipe on the unanswered question snaps back with the hint');
+  check(await reelIndex(page) === 4 && await page.locator(`${CUR} .quiz-q`).count() === 1, 'a left swipe to the question card');
+  await swipeLeft(page);
+  check(await reelIndex(page) === 4 && (await page.locator('.reel-hint').textContent()) === 'Beantwoord eerst de vraag', 'a left swipe on the unanswered question snaps back with the hint');
   check(await page.evaluate(() => document.querySelector('.reel-card:not([aria-hidden])').style.transform === ''), 'the card is back in place');
-  // answer every question right from the module's own data; a swipe while the sheet is up acts as its button
-  for (let k = 0; k < 8; k++) {
-    const done = await page.evaluate(async () => {
+  check(await page.locator(`${CUR} .answer-sheet`).count() === 0, 'the drag answered nothing');
+  // r0 (a number) and c1 (best): answered right from the module's own data
+  for (let k = 0; k < 4; k++) {
+    const left = await page.evaluate(async (id) => {
       const card = document.querySelector('.reel-card:not([aria-hidden])');
       const qEl = card.querySelector('.quiz-card .quiz-q');
-      if (!qEl) return true;
+      if (!qEl) return false;
       const mod = await window.__app.openModuleTerms('eng', 'eng.gridbasics');
-      const l = mod.lessons.find((x) => x.id === 'eng.gridbasics.basics');
-      const q = [...l.recall, ...l.practice].find((x) => x.q === qEl.textContent);
+      const q = [...[...mod.lessons].find((x) => x.id === id).recall, ...mod.lessons.find((x) => x.id === id).practice].find((x) => x.q === qEl.textContent);
+      const num = card.querySelector('.quiz-num');
+      if (num) { num.value = String(q.number); card.querySelector('.quiz-actions .btn-primary').click(); return true; }
       const opts = [...card.querySelectorAll('.opt')];
-      (opts.find((o) => q && o.textContent === String(q.answer)) || opts[0]).click();
-      return false;
-    });
-    if (done) break;
+      (opts.find((o) => o.textContent === String(q.answer)) || opts[0]).click();
+      return true;
+    }, LESSON);
+    if (!left) break;
     check(await page.locator(`${CUR} .answer-sheet`).count() === 1, 'the sheet is up after an answer');
     await swipeLeft(page);
-    check(await reelIndex(page) === 2, 'a swipe while the sheet is up keeps the card');
+    check(await reelIndex(page) === 4, 'a swipe while the sheet is up keeps the card');
     check(await page.locator(`${CUR} .answer-sheet`).count() === 0, 'and closes the sheet, as its button does');
   }
-  check(await page.locator('.part-bar .part-done').count() === 1, 'the first micro lesson is done');
+  check(await page.locator('.part-bar .part-done').count() === 2, 'the second micro lesson is done');
   check(await page.locator(`${CUR} .reel-next.btn-chunky`).isVisible(), 'Verder shows after the last answer');
   await page.screenshot({ path: `${out}/deck-${width}-answered.png` });
   await swipeLeft(page);
-  check(await reelIndex(page) === 3 && await page.locator(`${CUR}.teach-card`).count() === 1, 'a left swipe into the second micro lesson');
-  check(await page.locator(`${CUR} .deck-scene`).count() === 0, 'no painting on a later read card');
-  await swipeLeft(page, { back: true });
-  check(await reelIndex(page) === 2, 'a right swipe goes back');
-  await page.keyboard.press('ArrowRight');
-  await page.waitForTimeout(500);
-  check(await reelIndex(page) === 3, 'ArrowRight goes on');
+  check(await reelIndex(page) === 5 && await page.locator(`${CUR}.teach-card`).count() === 1, 'a left swipe into the third micro lesson');
   await page.keyboard.press('ArrowLeft');
   await page.waitForTimeout(500);
-  check(await reelIndex(page) === 2, 'ArrowLeft goes back');
+  check(await reelIndex(page) === 4, 'ArrowLeft goes back');
+  await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(500);
+  check(await reelIndex(page) === 5, 'ArrowRight goes on');
   await noOverflow(page, `${tag} after the swipes`, check);
   await ctx.close();
   return errors;

@@ -406,3 +406,44 @@ test('the Deck pager CSS block: before the flair marker, deck-pg-* keyframes, on
   assert.doesNotMatch(block, /infinite|\b(forwards|both)\b|#[0-9a-f]{3,6}\b/i);
   for (const m of block.matchAll(/border-radius: ([^;]+);/g)) assert.match(m[1], /var\(--radius|50%/);
 });
+
+test('axis x: the click that ends a sideways mouse drag is not a tap; the next one is', () => {
+  const { pager } = makeX();
+  let real = 0;
+  const ev = () => ({ stopped: false, stopPropagation() { this.stopped = true; }, preventDefault() {} });
+  drag(pager, 300, 280, { steps: [290, 280], ms: 0 });
+  const e1 = ev();
+  for (const fn of pager.el.listeners.click || []) fn(e1);
+  if (!e1.stopped) real++;
+  assert.equal(real, 0, 'the drag\'s click is eaten');
+  pager.el.dispatch('touchstart', { touches: [{ clientX: 300, clientY: 300 }] });
+  const e2 = ev();
+  for (const fn of pager.el.listeners.click || []) fn(e2);
+  assert.equal(e2.stopped, false, 'a new touch starts clean');
+  pager.destroy();
+});
+
+test('axis x: a click that beforeNext makes during the swipe (the sheet button) is not eaten', () => {
+  let passed = null;
+  const { pager } = makeX({ beforeNext: () => {
+    const e = { stopped: false, stopPropagation() { this.stopped = true; }, preventDefault() {} };
+    for (const fn of pager.el.listeners.click || []) fn(e);
+    passed = !e.stopped;
+    return true;
+  } });
+  drag(pager, 300, 200, { steps: [260, 200] });
+  assert.equal(passed, true);
+  pager.destroy();
+});
+
+test('axis x: a click long after the drag is a tap again', () => {
+  const { pager } = makeX();
+  drag(pager, 300, 280, { steps: [290, 280] });
+  const real = Date.now;
+  const t0 = real();
+  Date.now = () => t0 + 5000;
+  const e = { stopped: false, stopPropagation() { this.stopped = true; }, preventDefault() {} };
+  try { for (const fn of pager.el.listeners.click || []) fn(e); } finally { Date.now = real; }
+  assert.equal(e.stopped, false);
+  pager.destroy();
+});

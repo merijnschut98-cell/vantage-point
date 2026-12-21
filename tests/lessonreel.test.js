@@ -411,7 +411,7 @@ test('deck: a forward swipe or key while the answer sheet is up does what the sh
   const card = cur(root);
   const q1 = card.querySelector('.quiz-q').textContent;
   const q = all.find((x) => x.q === q1);
-  card.querySelectorAll('.opt').find((o) => o.textContent === q.answer).click();
+  [...card.querySelectorAll('.opt')].find((o) => o.textContent === q.answer).click();
   assert.ok(card.querySelector('.answer-sheet'), 'the sheet is up');
   swipeLeft(root);
   assert.equal(at(root), 2, 'the card stays');
@@ -419,7 +419,7 @@ test('deck: a forward swipe or key while the answer sheet is up does what the sh
   assert.notEqual(card.querySelector('.quiz-q').textContent, q1, 'the next question');
   assert.equal(hint(root), '', 'no "answer first" hint: the gesture was taken');
   const q2 = all.find((x) => x.q === card.querySelector('.quiz-q').textContent);
-  card.querySelectorAll('.opt').find((o) => o.textContent === q2.answer).click();
+  [...card.querySelectorAll('.opt')].find((o) => o.textContent === q2.answer).click();
   assert.ok(card.querySelector('.answer-sheet'));
   key('ArrowRight');
   assert.equal(card.querySelector('.answer-sheet'), null, 'the last sheet closes on the key');

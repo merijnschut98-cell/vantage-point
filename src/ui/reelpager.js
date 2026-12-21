@@ -38,6 +38,7 @@ function typing(doc, e) {
   return false;
 }
 
+export const EAT_MS = 400; // how long after a sideways mouse drag its own click may still come
 export const FOLLOW_PX = 8; // a drag decides between sideways (the card follows) and up-down (the card scrolls)
 
 // Restart a CSS animation class: off, a reflow, on again.
@@ -54,6 +55,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y' } = {}
   let blockTimer = null;
   let lastWheel = 0;
   let start = null; // { x, y, time, edgeUp, edgeDown, lock: null | 'x' | 'y' }
+  let eatUntil = 0; // a sideways mouse drag ends in a click on what is under it: that click (right after) is not a tap
 
   const track = h('div', { class: `reel-track${sideways ? ' deck-stack' : ''}` },
     sideways ? h('div', { class: 'deck-sheet', 'aria-hidden': 'true' }) : null);
@@ -155,6 +157,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y' } = {}
     if (c.style.transform) c.style.transform = '';
   };
   const begin = (x, y) => {
+    eatUntil = 0;
     const card = topCard();
     start = card ? { x, y, time: now(), edgeUp: atEdge(card, -1), edgeDown: atEdge(card, 1), lock: null } : null;
   };
@@ -165,7 +168,10 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y' } = {}
     const dx = x - s.x;
     const dy = y - s.y;
     if (!s.lock && Math.max(Math.abs(dx), Math.abs(dy)) >= FOLLOW_PX) s.lock = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
-    if (s.lock !== 'x' || reduced) return;
+    if (s.lock !== 'x') return;
+    // a sideways mouse drag selects no text (a selection would turn the next drag into a native text drag)
+    if (typeof window !== 'undefined' && typeof window.getSelection === 'function') { const sel = window.getSelection(); if (sel && !sel.isCollapsed && sel.removeAllRanges) sel.removeAllRanges(); }
+    if (reduced) return;
     const c = topCard();
     if (!c) return;
     const stuck = dx < 0 ? (locked.has(cur) || cur >= cards.length - 1) : cur <= 0;
@@ -184,9 +190,11 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y' } = {}
       const dy = y - s.y;
       const lock = s.lock || (Math.abs(dx) > Math.abs(dy) ? 'x' : 'y');
       const moved = !!(topCard() && topCard().classList.contains('deck-drag'));
+      const eat = lock === 'x' && Math.abs(dx) >= FOLLOW_PX;
       settle();
-      if (lock !== 'x' || !swipe(dx)) return;
-      page(dx < 0 ? 1 : -1, moved); // a left swipe goes forward
+      // a left swipe goes forward; the drag's own click is eaten after, so a click the page makes (the sheet) passes
+      if (lock === 'x' && swipe(dx)) page(dx < 0 ? 1 : -1, moved);
+      if (eat) eatUntil = now() + EAT_MS;
       return;
     }
     const dy = s.y - y; // positive: the finger moved up, so forward
@@ -202,6 +210,16 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y' } = {}
   const onPointerDown = (e) => { if (byPointer(e)) begin(...pt(e)); };
   const onPointerMove = (e) => { if (byPointer(e) && start) follow(...pt(e)); };
   const onPointerUp = (e) => { if (byPointer(e)) finish(...pt(e)); };
+  // a native drag of selected text would swallow the pointerup: on the deck a drag is a swipe
+  const onDragStart = (e) => { if (e.preventDefault) e.preventDefault(); };
+  const onClick = (e) => {
+    if (!eatUntil) return;
+    const fresh = now() <= eatUntil;
+    eatUntil = 0;
+    if (!fresh) return;
+    if (e.stopPropagation) e.stopPropagation();
+    if (e.preventDefault) e.preventDefault();
+  };
   const onWheel = (e) => {
     if (dead) return;
     const dX = e.deltaX || 0;
@@ -244,6 +262,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y' } = {}
   el.addEventListener('pointerup', onPointerUp);
   el.addEventListener('pointercancel', onTouchCancel);
   el.addEventListener('wheel', onWheel, { passive: false });
+  if (sideways) { el.addEventListener('click', onClick, true); el.addEventListener('dragstart', onDragStart); }
   document.addEventListener('keydown', onKey);
 
   return {
@@ -266,6 +285,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y' } = {}
       if (blockTimer) { clearTimeout(blockTimer); blockTimer = null; }
       document.removeEventListener('keydown', onKey);
       for (const [type, fn] of [['touchstart', onTouchStart], ['touchmove', onTouchMove], ['touchend', onTouchEnd], ['touchcancel', onTouchCancel], ['pointerdown', onPointerDown], ['pointermove', onPointerMove], ['pointerup', onPointerUp], ['pointercancel', onTouchCancel], ['wheel', onWheel]]) el.removeEventListener(type, fn);
+      if (sideways) { el.removeEventListener('click', onClick, true); el.removeEventListener('dragstart', onDragStart); }
     },
   };
 }
