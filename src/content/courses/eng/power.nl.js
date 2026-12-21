@@ -838,7 +838,7 @@ export default {
           id: 'payback',
           title: 'Terugverdientijd',
           teach: [
-            'De terugverdientijd is de extra investering gedeeld door de jaarlijkse kasbesparing. Bespaarde kW = asvermogen × (1 / oud rendement − 1 / nieuw rendement).\n\nBij een storing telt alleen het prijsverschil tussen de klassen, en dan is de betere motor makkelijk te verantwoorden. Eén addertje: een premium motor slipt minder en draait dus iets sneller. Bij een ventilator of centrifugaalpomp verhoogt dat extra toerental het opgenomen vermogen, en dat kan de besparing opeten als de regelaar het toerental niet iets verlaagt of de pomp geen kleinere waaier krijgt.',
+            'De terugverdientijd is de extra investering gedeeld door de jaarlijkse kasbesparing. Bespaarde kW = asvermogen × (1 / oud rendement − 1 / nieuw rendement).\n\nBij een storing telt alleen het prijsverschil tussen de klassen, en dan is de betere motor makkelijk te verantwoorden. Eén addertje: een premium motor slipt minder en draait dus iets sneller. Bij een ventilator of centrifugaalpomp verhoogt dat extra toerental het opgenomen vermogen, en dat kan de besparing opeten, tenzij de regelaar het toerental iets verlaagt of de pomp een kleinere waaier krijgt.',
           ],
           why: [
             'Een duurdere motor verdient zijn meerprijs terug uit de energie die hij elk uur minder opneemt. Hoe groter de bespaarde kW en hoe meer uren, hoe sneller dat gaat. Bij een kapotte motor telt alleen het verschil tussen twee klassen.',
@@ -911,7 +911,7 @@ export default {
           kind: 'all',
           options: ['Met regelaar: laat hem de pomp geleidelijker starten', 'Met regelaar: laat hem de pomp iets trager draaien', 'Met regelaar: vervang hem door een maat groter', 'Zonder regelaar: laat de waaier iets afdraaien', 'Zonder regelaar: laat een iets grotere waaier monteren'],
           answers: ['Met regelaar: laat hem de pomp iets trager draaien', 'Zonder regelaar: laat de waaier iets afdraaien'],
-          why: 'Een motor van een hogere klasse slipt minder, dus de pomp draait iets sneller en verplaatst meer water dan de lus nodig heeft, en dat extra debiet kost duidelijk meer vermogen. De pomp via de regelaar afremmen, of zonder regelaar een stukje van de waaier afhalen, brengt het debiet terug. Een geleidelijker start verandert de eerste seconden en niet de draaiuren, een grotere regelaar laat de pomp even snel draaien, en een grotere waaier verplaatst nog meer water.',
+          why: 'Een motor van een hogere klasse slipt minder, dus de pomp draait iets sneller en verplaatst meer water dan de lus nodig heeft, en dat extra debiet kost duidelijk meer vermogen. De pomp via de regelaar iets trager laten draaien, of zonder regelaar een stukje van de waaier afhalen, brengt het debiet terug. Een geleidelijker start verandert de eerste seconden en niet de draaiuren, een grotere regelaar laat de pomp even snel draaien, en een grotere waaier verplaatst nog meer water.',
         },
       ],
       situation: {
