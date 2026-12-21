@@ -336,15 +336,15 @@ export default {
           "why": "Study variation is the spread of the chosen parts; if they are nearly identical, any gauge noise looks large."
         },
         {
-          "q": "A gauge study gives an R&R of 3% of tolerance, but the readout moves in steps of about a quarter of the tolerance band. What is the fair reading?",
+          "q": "In an R&R study, repeat readings of a part come out nearly identical and the gauge scores 3% of tolerance. The readout moves in steps of about a quarter of the tolerance band. What do you do with the result?",
           "options": [
-            "Not proven good: coarse steps hide scatter, so the low score tells you little yet",
-            "Good: a score under 10% of tolerance settles it, whatever the readout looks like",
-            "Poor: coarse steps inflate the repeatability part of the R&R figure",
-            "Fine for control charts, but not for judging parts against the tolerance"
+            "Distrust the 3% and repeat the study with a gauge that reads in finer steps",
+            "Accept it: identical repeat readings are what you expect from a repeatable gauge",
+            "Average the repeat readings, which gives finer steps than the readout shows",
+            "Ask the customer to widen the tolerance so the steps look small next to it"
           ],
-          "answer": "Not proven good: coarse steps hide scatter, so the low score tells you little yet",
-          "why": "R&R only shows scatter that the readout is fine enough to see. With steps a quarter of the band, many readings round to the same value, so scatter disappears. That is why the rule of ten asks for steps of at most a tenth of the tolerance."
+          "answer": "Distrust the 3% and repeat the study with a gauge that reads in finer steps",
+          "why": "Identical repeat readings can come from steps too coarse to show any scatter, so the 3% is flattered. Steps of a quarter of the band are far above the rule of ten, a tenth. Averaging adds no resolution the readout lacks, and a wider tolerance changes the spec, not the gauge."
         },
         {
           "q": "A gauge passes its R&R at 6% of tolerance. What can still be wrong with it?",
@@ -557,12 +557,12 @@ export default {
         {
           "q": "A plant adds a 100% visual inspection after a recurring cosmetic defect, and a month later the customer still finds a few bad parts. What is the right reading?",
           "options": [
-            "Careless inspectors: with proper training a 100% inspection finds every defect, so retrain them and carry on",
-            "Expected: people miss some defects, so the inspection only contains the problem until the cause is fixed",
-            "A second inspector on every part would bring the escapes to zero, so add one",
-            "The defect limit is too tight: if the customer finds few, the cosmetic standard can be relaxed"
+            "Careless inspectors: with proper training a 100% inspection finds the defects, so retrain them",
+            "Plausible: inspectors miss part of what passes, so added inspection leaves escapes while the cause stays",
+            "A second inspector rechecking the first would bring the escapes to zero, so add one",
+            "Good enough: a few escapes a month is normal, so the cause can stay as it is"
           ],
-          "answer": "Expected: people miss some defects, so the inspection only contains the problem until the cause is fixed",
+          "answer": "Plausible: inspectors miss part of what passes, so added inspection leaves escapes while the cause stays",
           "why": "Even good inspectors miss part of what passes, around 20% in many studies and more with fatigue and rare defects. A second inspector helps but does not make it perfect. So a 100% inspection is containment: it protects the customer while you find and remove the cause."
         },
         {
@@ -1843,15 +1843,15 @@ export default {
       "said": "What engineers say: “Zero rejects in 125 parts, fine. But expected overall says about 1,700 ppm, and that’s what the customer will see.”",
       "recall": [
         {
-          "q": "Two capability reports both show 0 parts out of spec: one on 60 parts, one on 600. What is the right reading?",
+          "q": "Two capability reports on the same process both show 0 parts out of spec: one on 60 parts, one on 600. What can you claim?",
           "options": [
-            "Both prove the process makes no bad parts, so the number of parts measured does not matter",
-            "Neither proves a zero rate; the 600 only rules out a higher true rate than the 60 does",
-            "The 60 is the safer evidence, since fewer parts leave less room for a hidden bad one",
-            "The 600 is the weaker evidence, since more parts give more chances to overlook a bad one"
+            "Zero in the sample means zero in production, so both reports show a perfect process",
+            "Neither shows zero; the 600 gives a lower ceiling on the true rate than the 60 does",
+            "The 600 proves the process is capable, and the 60 adds nothing to it",
+            "Both say the same: the defect rate belongs to the process, so 60 or 600 parts changes nothing"
           ],
-          "answer": "Neither proves a zero rate; the 600 only rules out a higher true rate than the 60 does",
-          "why": "Zero found is not zero true. By the rule of three the true rate stays below about 3 divided by the number of parts: about 5% for 60 parts but 0.5% for 600. A larger sample narrows the bound; it never proves zero."
+          "answer": "Neither shows zero; the 600 gives a lower ceiling on the true rate than the 60 does",
+          "why": "Zero found is not zero true. By the rule of three the true rate stays, with 95% confidence, below about 3 divided by the number of parts: about 5% for 60 parts but 0.5% for 600. A larger sample lowers that ceiling; it never proves zero."
         },
         {
           "q": "The histogram has a sharp cliff right at the upper spec limit, with no parts beyond it. What is the most likely reason?",
@@ -2760,15 +2760,15 @@ export default {
       "said": "What engineers say: “Every four hours is 3,840 parts in quarantine when it goes wrong. Measure hourly and let the machine watch the cushion.”",
       "recall": [
         {
-          "q": "A team halves the time between checks on a line and changes nothing else. What happens to the parts at risk when a signal comes?",
+          "q": "A line makes 500 parts an hour and is checked every three hours; a check costs 15 minutes of an operator. A quarantine of 1,500 parts hurts, so someone proposes checking every hour. How do you judge the proposal?",
           "options": [
-            "The worst case halves, since it grows with the time since the last good check",
-            "It stays the same, since the shift itself starts at the same moment either way",
-            "It doubles, since twice as many checks means twice as many signals to deal with",
-            "It drops to zero, since a check is now close enough to catch a shift at once"
+            "Set the cost of the added checks against the parts they spare from quarantine, and check more while that pays",
+            "Check as often as the operator can manage, since measuring costs little next to scrap",
+            "Leave it as it is: drifts are rare, so more checks mostly add paperwork",
+            "Rely on final inspection to sort out bad parts, so added checks on the line buy little"
           ],
-          "answer": "The worst case halves, since it grows with the time since the last good check",
-          "why": "Everything made since the last good check is suspect, so the parts at risk grow with the time between checks. Halving the interval halves the worst case, though it also doubles the measuring effort."
+          "answer": "Set the cost of the added checks against the parts they spare from quarantine, and check more while that pays",
+          "why": "More checks cost operator time, fewer checks leave more parts at risk, so the interval is a trade-off. Set the two side by side in money or parts: a cheap check and a costly quarantine point to checking more, a costly check and a cheap quarantine to checking less. Final inspection comes too late for the batch already made."
         },
         {
           "q": "Which of these is a process parameter rather than a product characteristic?",

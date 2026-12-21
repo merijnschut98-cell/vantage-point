@@ -336,15 +336,15 @@ export default {
           "why": "Studievariatie is de spreiding van de gekozen onderdelen; zijn die bijna gelijk, dan lijkt elke meetruis groot."
         },
         {
-          "q": "Een meetstudie geeft een R&R van 3% van de tolerantie, maar het display springt in stappen van ongeveer een kwart van de tolerantieband. Wat is de juiste lezing?",
+          "q": "In een R&R-studie komen herhaalmetingen van een onderdeel bijna identiek uit en het meetmiddel scoort 3% van de tolerantie. Het display springt in stappen van ongeveer een kwart van de tolerantieband. Wat doe je met dit resultaat?",
           "options": [
-            "Niet bewezen goed: grove stappen verbergen spreiding, dus de lage score zegt nog weinig",
-            "Goed: een score onder 10% van de tolerantie beslist het, hoe het display er ook uitziet",
-            "Slecht: grove stappen vergroten het herhaalbaarheidsdeel van het R&R-getal",
-            "Prima voor regelkaarten, maar niet om onderdelen tegen de tolerantie te keuren"
+            "Je wantrouwt die 3% en herhaalt de studie met een meetmiddel met fijnere stappen",
+            "Je accepteert het: identieke herhaalmetingen verwacht je van een herhaalbaar meetmiddel",
+            "Je middelt de herhaalmetingen, dan krijg je fijnere stappen dan het display geeft",
+            "Je vraagt de klant de tolerantie te verruimen, zodat de stappen er klein bij lijken"
           ],
-          "answer": "Niet bewezen goed: grove stappen verbergen spreiding, dus de lage score zegt nog weinig",
-          "why": "R&R toont alleen spreiding die het display fijn genoeg kan zien. Bij stappen van een kwart van de band ronden veel metingen af op dezelfde waarde, dus de spreiding verdwijnt. Daarom vraagt de regel van tien om stappen van hooguit een tiende van de tolerantie."
+          "answer": "Je wantrouwt die 3% en herhaalt de studie met een meetmiddel met fijnere stappen",
+          "why": "Identieke herhaalmetingen kunnen komen doordat de stappen te grof zijn om spreiding te tonen, dus die 3% is te mooi. Stappen van een kwart van de band zitten ver boven de regel van tien, een tiende. Middelen voegt geen resolutie toe die het display mist, en een ruimere tolerantie verandert de spec, niet het meetmiddel."
         },
         {
           "q": "Een meetmiddel komt door de R&R met 6% van de tolerantie. Wat kan er dan nog mis zijn?",
@@ -557,12 +557,12 @@ export default {
         {
           "q": "Een fabriek voegt een 100% visuele inspectie toe na een terugkerend cosmetisch defect, en een maand later vindt de klant nog steeds enkele foute onderdelen. Wat is de juiste lezing?",
           "options": [
-            "Slordige inspecteurs: met goede training vindt een 100% inspectie elk defect, dus train ze en ga door",
-            "Verwacht: mensen missen sommige defecten, dus de inspectie vangt het probleem alleen op tot de oorzaak is opgelost",
-            "Een tweede inspecteur op elk onderdeel brengt de ontsnappers naar nul, dus voeg er een toe",
-            "De defectgrens is te strak: als de klant er weinig vindt, kan de cosmetische norm worden versoepeld"
+            "Slordige inspecteurs: met goede training vindt een 100% inspectie de defecten, dus train ze en ga door",
+            "Aannemelijk: inspecteurs missen een deel van wat erlangs komt, dus extra inspectie laat ontsnappers over zolang de oorzaak blijft",
+            "Een tweede inspecteur die de eerste controleert brengt de ontsnappers naar nul, dus voeg er een toe",
+            "Goed genoeg: een paar ontsnappers per maand is normaal, dus de oorzaak kan blijven"
           ],
-          "answer": "Verwacht: mensen missen sommige defecten, dus de inspectie vangt het probleem alleen op tot de oorzaak is opgelost",
+          "answer": "Aannemelijk: inspecteurs missen een deel van wat erlangs komt, dus extra inspectie laat ontsnappers over zolang de oorzaak blijft",
           "why": "Ook goede inspecteurs missen een deel van wat erlangs komt, in veel studies zo’n 20%, en meer bij vermoeidheid en zeldzame defecten. Een tweede inspecteur helpt, maar maakt het niet perfect. Een 100% inspectie is dus een tijdelijke maatregel: de klant is beschermd terwijl je de oorzaak zoekt en wegneemt."
         },
         {
@@ -1843,15 +1843,15 @@ export default {
       "said": "Wat engineers zeggen: “Nul afkeur op 125 stuks, prima. Maar verwacht totaal zegt zo’n 1.700 ppm, en dat gaat de klant zien.”",
       "recall": [
         {
-          "q": "Twee capabilityrapporten laten allebei 0 onderdelen buiten spec zien: een op 60 onderdelen, een op 600. Wat is de juiste lezing?",
+          "q": "Twee capabilityrapporten van hetzelfde proces laten allebei 0 onderdelen buiten spec zien: een op 60 onderdelen, een op 600. Wat kun je beweren?",
           "options": [
-            "Beide bewijzen dat het proces geen foute onderdelen maakt, dus het aantal gemeten onderdelen doet er niet toe",
-            "Geen van beide bewijst nul afkeur; de 600 sluit alleen een hoger echt percentage uit dan de 60",
-            "De 60 is het sterkere bewijs, want minder onderdelen laten minder ruimte voor een verborgen fout",
-            "De 600 is het zwakkere bewijs, want meer onderdelen geven meer kans een fout te missen"
+            "Nul in de steekproef is nul in productie, dus beide rapporten tonen een perfect proces",
+            "Geen van beide toont nul; de 600 geeft een lager plafond voor het echte percentage dan de 60",
+            "De 600 bewijst dat het proces capabel is en de 60 voegt daar niets aan toe",
+            "Beide zeggen hetzelfde: het foutpercentage hoort bij het proces, dus 60 of 600 onderdelen maakt niets uit"
           ],
-          "answer": "Geen van beide bewijst nul afkeur; de 600 sluit alleen een hoger echt percentage uit dan de 60",
-          "why": "Nul gevonden is niet nul in werkelijkheid. Volgens de regel van drie blijft het echte percentage onder ongeveer 3 gedeeld door het aantal onderdelen: zo’n 5% bij 60 onderdelen, maar 0,5% bij 600. Een grotere steekproef verkleint de grens; nul bewijst ze nooit."
+          "answer": "Geen van beide toont nul; de 600 geeft een lager plafond voor het echte percentage dan de 60",
+          "why": "Nul gevonden is niet nul in werkelijkheid. Volgens de regel van drie ligt het echte percentage met 95% zekerheid onder ongeveer 3 gedeeld door het aantal onderdelen: zo’n 5% bij 60 onderdelen, maar 0,5% bij 600. Een grotere steekproef verlaagt dat plafond, maar nul bewijst een steekproef nooit."
         },
         {
           "q": "Het histogram heeft een scherpe klif precies bij de bovenste specgrens, zonder onderdelen erachter. Wat is de meest waarschijnlijke reden?",
@@ -2760,15 +2760,15 @@ export default {
       "said": "Wat engineers zeggen: “Elke vier uur is 3.840 stuks in quarantaine als het misgaat. Meet elk uur en laat de machine het kussen bewaken.”",
       "recall": [
         {
-          "q": "Een team halveert de tijd tussen twee metingen aan een lijn en verandert verder niets. Wat gebeurt er met het aantal onderdelen in gevaar als er een signaal komt?",
+          "q": "Een lijn maakt 500 stuks per uur en wordt elke drie uur gecontroleerd; een meting kost 15 minuten van de operator. Een quarantaine van 1.500 stuks doet pijn, dus iemand stelt voor elk uur te meten. Hoe beoordeel je dat voorstel?",
           "options": [
-            "Het slechtste geval halveert, want het groeit met de tijd sinds de laatste goede meting",
-            "Het blijft gelijk, want de verschuiving begint toch op hetzelfde moment",
-            "Het verdubbelt, want twee keer zoveel metingen geeft twee keer zoveel signalen",
-            "Het wordt nul, want een meting zit nu dicht genoeg erbij om een verschuiving meteen te vangen"
+            "Zet de kosten van extra metingen af tegen de stuks die ze uit quarantaine houden, en meet vaker zolang dat loont",
+            "Meet zo vaak als de operator aankan, want meten kost weinig naast afkeur",
+            "Laat het zoals het is: afwijkingen zijn zeldzaam, dus meer metingen geven vooral papierwerk",
+            "Reken op de eindcontrole om foute stuks eruit te halen, dus extra metingen op de lijn leveren weinig op"
           ],
-          "answer": "Het slechtste geval halveert, want het groeit met de tijd sinds de laatste goede meting",
-          "why": "Alles wat sinds de laatste goede meting is gemaakt is verdacht, dus het aantal onderdelen in gevaar groeit met de tijd tussen metingen. Het interval halveren halveert het slechtste geval, al verdubbelt ook de meetinspanning."
+          "answer": "Zet de kosten van extra metingen af tegen de stuks die ze uit quarantaine houden, en meet vaker zolang dat loont",
+          "why": "Meer metingen kosten operatortijd, minder metingen laten meer stuks in gevaar, dus het interval is een afweging. Zet beide naast elkaar in geld of stuks: een goedkope meting en een dure quarantaine pleiten voor vaker meten, een dure meting en een goedkope quarantaine voor minder vaak. De eindcontrole komt te laat voor de partij die al gemaakt is."
         },
         {
           "q": "Welke hiervan is een procesparameter en geen productkenmerk?",
