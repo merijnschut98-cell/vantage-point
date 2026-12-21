@@ -4,15 +4,15 @@ One primer per Gemini chat, then one short request per picture. The primer fixes
 
 ## Where you are (update after every batch)
 
-**Next time, start here:** open a new Gemini chat, paste the Primer below (with `wolf-sit.png` attached), wait for "Ready", paste the scene line from "Lesson paintings", then send **Scene – eng.flow.batch**, then **Scene – eng.flow.wheel**. After that, continue with eng.quality, then eng.process.
+**Next time, start here:** open a new Gemini chat, paste the Primer below (with `wolf-sit.png` attached), wait for "Ready", paste the scene line from "Lesson paintings", then send **Scene – eng.quality.controlplan**, then **Scene – eng.quality.eightd**. After that, continue with eng.process.
 
 | Batch | Status |
 |---|---|
 | Ken poses: cheer, think, howl, peek, rest | done 21 Dec, in `brand/ken/` |
 | Scenes eng.gridbasics: 16 of 16 | done 21 Dec, in `brand/scenes/` (sources in `docs/superpowers/specs/look-and-feel/scenes/`) |
-| Scenes eng.flow: 14 of 16 (takt to smed) | done 21 Dec |
-| Scenes eng.flow.batch, eng.flow.wheel | **next** (Gemini limit reached 21 Dec) |
-| Scenes eng.quality (16) | prompts ready, not started |
+| Scenes eng.flow: 16 of 16 | done 21 Dec |
+| Scenes eng.quality: 14 of 16 (tolerance to fmea) | done 21 Dec |
+| Scenes eng.quality.controlplan, eng.quality.eightd | **next** (Gemini limit reached 21 Dec) |
 | Scenes eng.process (16) | prompts ready, not started |
 | Scenes eng.spc (16) | prompts ready, not started |
 | Scenes eng.reliability (16) | prompts ready, not started |
@@ -98,8 +98,8 @@ Check: no people, no legible text, the top third calm, the same paper and palett
 | oeecase (done) | Neat shrink-wrapped pallets of boxes stacked beside a packaging machine, a parked forklift, a wide quiet hall. |
 | changeover (done) | A heavy press die hanging from an overhead crane beside an open press, a die cart waiting next to it. |
 | smed (done) | A tool shadow board on a workshop wall with spanners hung in their outlines, a wheeled trolley with the next set of tools beside a machine. |
-| **batch (next)** | A warehouse aisle between tall racks full of pallets, receding into the distance, a single small pallet in the foreground. |
-| wheel | A row of paint buckets on a workshop shelf arranged from the lightest colour to the darkest, a brush laid across the top one. |
+| batch (done) | A warehouse aisle between tall racks full of pallets, receding into the distance, a single small pallet in the foreground. |
+| wheel (done) | A row of paint buckets on a workshop shelf arranged from the lightest colour to the darkest, a brush laid across the top one. |
 
 Check: as above.
 
@@ -107,21 +107,21 @@ Check: as above.
 
 | Lesson | Request |
 |---|---|
-| tolerance | A turned steel pin lying beside a drilled hole in a steel block, the pin slightly smaller than the hole, a thin gap visible. |
-| gauges | A vernier caliper and a micrometer lying on a granite surface plate next to a small steel part, no readable markings. |
-| gdt | A machined steel flange with four bolt holes, a straight edge laid across it and a pin gauge standing in one hole. |
-| stackup | Three machined steel blocks stacked in a column inside a clamp frame on a bench, a small gap left at the top. |
-| variation | A tray of nearly identical turned brass pins in neat rows, one a little longer than the others. |
-| capability | A bullseye target on a hay bale in a meadow, arrows clustered tightly together just beside the centre. |
-| capstudy | A long workbench with fifty small turned parts laid out in a single row in the order they were made, a lathe behind them. |
-| sigma | Rows of identical glass bottles on a packing line, one of them cracked, even light from a high window. |
-| datatools | Five scrap bins in a row on a factory floor, filled to decreasing heights, from nearly full to almost empty. |
-| spc | A bowling lane with gutters on both sides and a ball rolling down the middle, seen from behind. |
-| chartchoice | A shelf with a digital scale on one side and a hand tally counter and a sorting tray on the other. |
-| spcpractice | Rows of freshly cast aluminium parts cooling on a rack, a sample tray with a few parts pulled out. |
-| nonconform | A corner of a factory hall fenced off with wire mesh and red tape, a pallet of rejected parts behind it. |
-| fmea | A half-assembled wheel hub on a test bench with a cutaway section showing the bearing, a red felt marker beside it. |
-| controlplan | A measuring fixture beside a machine with a steel shaft clamped in it, a stack of empty sample bags on the table. |
+| tolerance (done) | A turned steel pin lying beside a drilled hole in a steel block, the pin slightly smaller than the hole, a thin gap visible. |
+| gauges (done) | A vernier caliper and a micrometer lying on a granite surface plate next to a small steel part, no readable markings. |
+| gdt (done) | A machined steel flange with four bolt holes, a straight edge laid across it and a pin gauge standing in one hole. |
+| stackup (done) | Three machined steel blocks stacked in a column inside a clamp frame on a bench, a small gap left at the top. |
+| variation (done) | A tray of nearly identical turned brass pins in neat rows, one a little longer than the others. |
+| capability (done) | A bullseye target on a hay bale in a meadow, arrows clustered tightly together just beside the centre. |
+| capstudy (done) | A long workbench with fifty small turned parts laid out in a single row in the order they were made, a lathe behind them. |
+| sigma (done) | Rows of identical glass bottles on a packing line, one of them cracked, even light from a high window. |
+| datatools (done) | Five scrap bins in a row on a factory floor, filled to decreasing heights, from nearly full to almost empty. |
+| spc (done) | A bowling lane with gutters on both sides and a ball rolling down the middle, seen from behind. |
+| chartchoice (done) | A shelf with a digital scale on one side and a hand tally counter and a sorting tray on the other. |
+| spcpractice (done) | Rows of freshly cast aluminium parts cooling on a rack, a sample tray with a few parts pulled out. |
+| nonconform (done) | A corner of a factory hall fenced off with wire mesh and red tape, a pallet of rejected parts behind it. |
+| fmea (done) | A half-assembled wheel hub on a test bench with a cutaway section showing the bearing, a red felt marker beside it. |
+| **controlplan (next)** | A measuring fixture beside a machine with a steel shaft clamped in it, a stack of empty sample bags on the table. |
 | eightd | A cracked steel bracket broken in two on a workbench, a magnifying glass lying next to it, raking light. |
 
 Check: as above.

@@ -1,5 +1,5 @@
 // Lesson paintings (gouache, 960x640 WebP). sceneFor falls back lesson -> module -> mountain.
-// Add a scene here and to SHELL in sw.js. eng.flow batch and wheel follow.
+// Add a scene here and to SHELL in sw.js. eng.quality controlplan and eightd follow.
 export const SCENES = Object.freeze({
   'eng.gridbasics.backbone': 'brand/scenes/eng.gridbasics.backbone.webp',
   'eng.gridbasics.balance': 'brand/scenes/eng.gridbasics.balance.webp',
@@ -31,6 +31,22 @@ export const SCENES = Object.freeze({
   'eng.flow.balance': 'brand/scenes/eng.flow.balance.webp',
   'eng.flow.takt': 'brand/scenes/eng.flow.takt.webp',
   'eng.gridbasics.transition': 'brand/scenes/eng.gridbasics.transition.webp',
+  'eng.flow.batch': 'brand/scenes/eng.flow.batch.webp',
+  'eng.flow.wheel': 'brand/scenes/eng.flow.wheel.webp',
+  'eng.quality.tolerance': 'brand/scenes/eng.quality.tolerance.webp',
+  'eng.quality.gauges': 'brand/scenes/eng.quality.gauges.webp',
+  'eng.quality.gdt': 'brand/scenes/eng.quality.gdt.webp',
+  'eng.quality.stackup': 'brand/scenes/eng.quality.stackup.webp',
+  'eng.quality.variation': 'brand/scenes/eng.quality.variation.webp',
+  'eng.quality.capability': 'brand/scenes/eng.quality.capability.webp',
+  'eng.quality.capstudy': 'brand/scenes/eng.quality.capstudy.webp',
+  'eng.quality.sigma': 'brand/scenes/eng.quality.sigma.webp',
+  'eng.quality.datatools': 'brand/scenes/eng.quality.datatools.webp',
+  'eng.quality.spc': 'brand/scenes/eng.quality.spc.webp',
+  'eng.quality.chartchoice': 'brand/scenes/eng.quality.chartchoice.webp',
+  'eng.quality.spcpractice': 'brand/scenes/eng.quality.spcpractice.webp',
+  'eng.quality.nonconform': 'brand/scenes/eng.quality.nonconform.webp',
+  'eng.quality.fmea': 'brand/scenes/eng.quality.fmea.webp',
 });
 
 export const FALLBACK_SCENE = 'brand/mountain.webp';
