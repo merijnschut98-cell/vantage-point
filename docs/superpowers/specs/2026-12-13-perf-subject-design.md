@@ -153,6 +153,8 @@ Risks, in order:
 
 **Answers (Merijn, 18 Dec):** D1 a (Prestatiemanagement, tab "Prestaties"); D2 a (all eight); D3 a (perf.kpis first); D4 a (nothing moves, cross-links only); D8 b (old medal and scores kept in the data only); D9 a (calculations as Engineering). D5 c, D6 b and D7 b were chosen from short summaries that left out their cost (D5 c: two id worlds that never converge, an opus design of its own; D7 b: up to seven state-moving releases; D6 b: about 12 more lessons). They are asked again with the full trade-off before anything is built.
 
+**Confirmed (Merijn, 21 Dec), asked again with the full cost:** D5 c (new ids plus migration), D6 b (a topic each for OGSM, OKR and 4DX) and D7 b (module by module). So the next perf step is the opus design of the D5 alias table and migration (section 2.3, "If D5 = c"), before any perf code is built.
+
 Answer by letter. The recommended option is first and marked.
 
 1. **Subject name**
