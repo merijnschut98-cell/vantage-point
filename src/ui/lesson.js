@@ -591,7 +591,7 @@ export function renderLesson(app, params, root) {
         const a = typeof document !== 'undefined' ? document.activeElement : null;
         if (nextBtns[i] && (!a || a === document.body || !a.isConnected) && typeof nextBtns[i].focus === 'function') nextBtns[i].focus({ preventScroll: true });
         const badges = res.badges || [];
-        if (cards[i + 1] && cards[i + 1].kind !== 'done' && (res.xp > 0 || badges.length || res.goalReached)) {
+        if (cards[i + 1] && cards[i + 1].kind !== 'done' && cards[i + 1].kind !== 'again' && (res.xp > 0 || badges.length || res.goalReached)) {
           strips[i + 1] = { index: pidx, xp: res.xp, badges, goalReached: res.goalReached, cued: false };
           if (built.has(i + 1)) attachStrip(i + 1);
         }
@@ -661,6 +661,8 @@ export function renderLesson(app, params, root) {
               onDone: (firstTry, sure) => { partAnswered(i, c.part, firstTry, sure); Promise.resolve().then(() => showLatest(el)); },
             }, box);
           }
+        } else if (c.kind === 'again') {
+          el.classList.add('again-card');
         } else {
           el.classList.add('reel-done');
           body.push(doneView(lastRes || { xp: 0, partXp: 0, bonusXp: 0, badges: [], medals: [], speakMedals: [], titles: [], goalReached: false }));
@@ -687,6 +689,7 @@ export function renderLesson(app, params, root) {
       };
       pager = reelPager(app, {
         axis: 'x',
+        skip: (i) => cards[i].kind === 'again', // Task 17 replaces this predicate
         beforeNext(i) {
           const b = sheetBtn(i);
           if (!b) return false;

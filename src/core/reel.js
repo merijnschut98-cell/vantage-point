@@ -53,6 +53,7 @@ export function reelCards(lesson, { filmMain = false } = {}) {
     }
     cards.push({ kind: 'quiz', part: i });
   });
+  if ((lesson.parts || []).length) cards.push({ kind: 'again', part: null }); // the repeat series (flashcards), right before done
   cards.push({ kind: 'done', part: null });
   return cards;
 }
@@ -63,4 +64,4 @@ export function firstCardOf(cards, part) {
 }
 
 // A gated card keeps the forward swipe locked until the learner has done what it asks.
-export const gated = (card) => card.kind === 'pre' || card.kind === 'quiz' || card.kind === 'voice' || (card.kind === 'example' && !!card.faded);
+export const gated = (card) => card.kind === 'pre' || card.kind === 'quiz' || card.kind === 'voice' || card.kind === 'again' || (card.kind === 'example' && !!card.faded);

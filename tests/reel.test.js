@@ -49,7 +49,7 @@ test('reelCards follows the lesson: pre, read cards, one quiz per part, done', (
   const cards = reelCards(lesson, { filmMain: false });
   assert.equal(cards[0].kind, 'pre');
   assert.equal(cards[0].part, 0);
-  assert.equal(cards.at(-1).kind, 'done');
+  assert.deepEqual(cards.slice(-2).map((c) => c.kind), ['again', 'done']);
   assert.equal(cards.at(-1).part, null);
   assert.equal(cards.filter((c) => c.kind === 'quiz').length, lesson.parts.length);
   let g = 0;
@@ -106,7 +106,7 @@ test('firstCardOf points at the first read card of a part', () => {
   assert.equal(cards[firstCardOf(cards, 0)].kind, 'teach');
 });
 
-test('gated: pre, quiz, voice and faded example only', () => {
+test('gated: pre, quiz, voice, again and faded example only', () => {
   assert.equal(gated({ kind: 'pre' }), true);
   assert.equal(gated({ kind: 'quiz' }), true);
   assert.equal(gated({ kind: 'voice' }), true);
@@ -114,5 +114,14 @@ test('gated: pre, quiz, voice and faded example only', () => {
   assert.equal(gated({ kind: 'example', faded: false }), false);
   assert.equal(gated({ kind: 'teach' }), false);
   assert.equal(gated({ kind: 'film' }), false);
+  assert.equal(gated({ kind: 'again' }), true);
   assert.equal(gated({ kind: 'done' }), false);
+});
+
+test('the again card sits right before done; a lesson without parts has none', () => {
+  const kinds = reelCards(sampleLesson('nl')).map((c) => c.kind);
+  assert.deepEqual(kinds.slice(-2), ['again', 'done']);
+  assert.equal(kinds.filter((k) => k === 'again').length, 1);
+  assert.ok(!reelCards({ id: 'x', teach: ['a'] }).some((c) => c.kind === 'again'));
+  assert.equal(gated({ kind: 'again', part: null }), true);
 });

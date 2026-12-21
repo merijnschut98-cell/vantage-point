@@ -45,7 +45,7 @@ function typing(doc, e) {
 // Restart a CSS animation class: off, a reflow, on again.
 const restart = (c, cls) => { c.classList.remove(cls); void c.offsetWidth; c.classList.add(cls); };
 
-export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y' } = {}) {
+export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip } = {}) {
   const t = app.t;
   const reduced = reducedMotion();
   const sideways = axis === 'x';
@@ -129,22 +129,33 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y' } = {}
   }
 
   // The button's way on (the caller's Verder): the lock holds, nothing else is asked.
+  // The next card in a direction that skip() does not pass over; -1 when none is left.
+  const target = (dir) => {
+    let i = cur + dir;
+    while (i >= 0 && i < cards.length && skip && skip(i)) i += dir;
+    return i >= 0 && i < cards.length ? i : -1;
+  };
   function next() {
-    if (dead || cur >= cards.length - 1) return;
+    if (dead) return;
+    const to = target(1);
+    if (to < 0) return;
     if (locked.has(cur)) { block(); return; }
-    go(cur + 1);
+    go(to);
   }
   function prev() {
-    if (dead || cur <= 0) return;
-    go(cur - 1);
+    if (dead) return;
+    const to = target(-1);
+    if (to < 0) return;
+    go(to);
   }
   // A gesture, key or wheel forward: the caller may take it first (the answer sheet's button).
   function forward(flung = false) {
     if (dead) return;
     if (beforeNext && beforeNext(cur)) return;
-    if (cur >= cards.length - 1) return;
+    const to = target(1);
+    if (to < 0) return;
     if (locked.has(cur)) { block(); return; }
-    go(cur + 1, { flung });
+    go(to, { flung });
   }
   const page = (dir, flung = false) => (dir > 0 ? forward(flung) : prev());
 

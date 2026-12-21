@@ -22,6 +22,7 @@ export function trailModel(state, meta, lesson, { filmMain = false } = {}) {
   const lessons = (((state.courses || {})[subjectOf(lesson.id)]) || {}).lessons || {};
   const rec = lessons[lesson.id] || {};
   const cards = reelCards(lesson, { filmMain });
+  const counted = cards.filter((c) => c.kind !== 'again').length; // the repeat card is not a card a learner counts
   const doneN = partsDone(lessons, lesson.id, ids);
   const finished = !!rec.passed || (ids.length > 0 && doneN >= ids.length);
   const now = finished ? -1 : nextPart(lessons, lesson.id, ids);
@@ -30,9 +31,9 @@ export function trailModel(state, meta, lesson, { filmMain = false } = {}) {
     state: finished ? 'done' : partDone(lessons, lesson.id, ids[i]) ? 'done' : i === now ? 'now' : 'todo',
     xp: partXp(parts.length, i),
     card: firstCardOf(cards, i),
-    cards: cards.length,
+    cards: counted,
   }));
-  if (meta && hasBank(meta.id)) stops.push({ title: '', state: 'test', xp: 0, card: -1, cards: cards.length });
+  if (meta && hasBank(meta.id)) stops.push({ title: '', state: 'test', xp: 0, card: -1, cards: counted });
   const start = now > 0 ? stops[now].card : 0;
   return { stops, nowIndex: now, start };
 }

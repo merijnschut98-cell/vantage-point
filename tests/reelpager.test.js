@@ -619,3 +619,64 @@ test('axis x: a touch or mouse drag that starts inside a video or a data-no-swip
   } finally { Date.now = real; }
   pager.destroy();
 });
+
+// ---- skip(i): a card the pager passes over ----
+const makeSkip = (skip, opts = {}) => {
+  const x = makeX({ skip, ...opts });
+  x.pager.add(h('section', { class: 'card' }, 'card 3'));
+  return x;
+};
+
+test('skip: next, a key and a swipe pass over a skipped card in both directions; go() does not', () => {
+  const { pager } = makeSkip((i) => i === 2);
+  pager.go(1);
+  pager.next();
+  assert.equal(pager.index(), 3);
+  key('ArrowLeft');
+  assert.equal(pager.index(), 1);
+  drag(pager, 300, 240);
+  assert.equal(pager.index(), 3);
+  drag(pager, 240, 300);
+  assert.equal(pager.index(), 1);
+  pager.go(2);
+  assert.equal(pager.index(), 2);
+  pager.destroy();
+});
+
+test('skip: with the last card skipped, forward from the one before it stays put and calls no onLeave', () => {
+  const { pager, log } = makeSkip((i) => i === 3);
+  pager.go(2);
+  log.length = 0;
+  pager.next();
+  key('ArrowRight');
+  drag(pager, 300, 240);
+  assert.equal(pager.index(), 2);
+  assert.deepEqual(log, []);
+  pager.destroy();
+});
+
+test('skip: a locked card still blocks before skip is looked at', () => {
+  const { pager } = makeSkip((i) => i === 1);
+  pager.lock(0);
+  pager.next();
+  key('ArrowRight');
+  drag(pager, 300, 240);
+  assert.equal(pager.index(), 0);
+  pager.lock(0, false);
+  pager.next();
+  assert.equal(pager.index(), 2);
+  pager.destroy();
+});
+
+test('skip turned off again: the card is reachable', () => {
+  let on = true;
+  const { pager } = makeSkip((i) => on && i === 2);
+  pager.go(1);
+  pager.next();
+  assert.equal(pager.index(), 3);
+  on = false;
+  pager.go(1);
+  pager.next();
+  assert.equal(pager.index(), 2);
+  pager.destroy();
+});

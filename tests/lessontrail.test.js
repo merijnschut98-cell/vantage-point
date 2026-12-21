@@ -29,7 +29,8 @@ test('trailModel: parts 1 and 2 done gives done, done, now, todo and the test st
   assert.equal(m.start, firstCardOf(cards, 2));
   assert.equal(m.stops[0].title, lesson.parts[0].title);
   assert.ok(m.stops[0].xp > 0);
-  assert.equal(m.stops[2].cards, cards.length);
+  assert.equal(m.stops[2].cards, cards.filter((c) => c.kind !== 'again').length);
+  assert.equal(m.stops[2].cards, cards.length - 1, 'the again card is not counted in "kaart k van n"');
 });
 
 test('trailModel: no test stop for a module without a bank; a fresh lesson starts at card 0; a passed one is all done', () => {
