@@ -457,3 +457,36 @@ test('a flip after a check kind: taps during the flip change nothing', () => {
   tick(box, 'Watt').click();
   assert.equal(seen.cards.length, 1);
 });
+
+test('a repeated wrong check re-announces: the live text differs from the previous one', () => {
+  const { box } = one(R1);
+  tick(box, 'Watt').click();
+  checkBtn(box).click();
+  const first = text(box, '.fc-live');
+  checkBtn(box).click();
+  const second = text(box, '.fc-live');
+  assert.notEqual(second, first);
+  assert.equal(second.trim(), tNl('fcWrongCheck'));
+  // a repeated wrong tap on a choice question says it again too
+  const c = run({ questions: [{ ...qs()[0] }] });
+  opt(c.box, 'fout').click();
+  const a = text(c.box, '.fc-live');
+  opt(c.box, 'x').click();
+  assert.notEqual(text(c.box, '.fc-live'), a);
+});
+
+test('select all is graded in full: a wrong tick never grades right (partial would pay full XP for it)', async () => {
+  const { SELECT_ALL_PROGRESS } = await import('../src/core/questionkinds.js');
+  assert.equal(SELECT_ALL_PROGRESS, 'full');
+});
+
+test('a wrong option that was the preselected guess loses its pick', () => {
+  const q = { ...qs()[0], guess: 'fout' };
+  const { box } = one(q);
+  opt(box, 'fout').click();
+  const w = opt(box, 'fout');
+  assert.ok(w.classList.contains('fc-wrong'));
+  assert.equal(w.getAttribute('aria-disabled'), 'true');
+  assert.equal(w.classList.contains('chosen'), false);
+  assert.equal(w.getAttribute('aria-pressed'), null);
+});

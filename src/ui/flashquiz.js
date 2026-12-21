@@ -31,7 +31,11 @@ export function renderFlashQuiz(app, {
   let live = null;
   let host = null;
 
-  const say = (s) => { if (live) live.textContent = s; };
+  // Saying the same text twice must still be announced: alternate a trailing no-break space.
+  const say = (s) => {
+    if (!live) return;
+    live.textContent = s && live.textContent === s ? `${s}\u00a0` : s;
+  };
   const fire = (fn, arg) => { if (typeof fn === 'function') fn(arg); };
   // A flip timer can fire after the quiz was torn down: act only while our host is still in the box.
   const attached = () => !!host && !!live && [...box.children].includes(host);
@@ -176,6 +180,8 @@ export function renderFlashQuiz(app, {
           if (!r.grade) return;
           card = r.card;
           if (!r.ok) {
+            b.classList.remove('chosen');
+            b.removeAttribute('aria-pressed');
             markWrongOption(t, b);
             buzz(host);
             say(t('fcWrongLive'));
