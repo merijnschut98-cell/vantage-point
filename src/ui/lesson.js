@@ -553,7 +553,7 @@ export function renderLesson(app, params, root) {
         const c = cards[i];
         if (unlocked.has(i)) return false;
         if (c.kind === 'again') return true;
-        if (c.kind === 'pre') return startPart === 0;
+        if (c.kind === 'pre') return !fromAgain && startPart === 0;
         if (c.kind === 'quiz') return answerable(c.part);
         if (gated(c)) return !doneAtOpen.has(partIds[c.part]);
         return false;
@@ -741,7 +741,7 @@ export function renderLesson(app, params, root) {
         } else if (c.kind === 'quiz') {
           el.classList.add('quiz-pane');
           const questions = partQuizFor(lesson, c.part, mod, guesses);
-          const first = !passedAtOpen && !doneAtOpen.has(partIds[c.part]);
+          const first = !fromAgain && !passedAtOpen && !doneAtOpen.has(partIds[c.part]);
           const gatedCard = answerable(c.part);
           const box = h('div', { class: 'quiz-box' });
           const live = h('p', { class: 'sr part-live', 'aria-live': 'polite' });

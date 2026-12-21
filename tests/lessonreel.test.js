@@ -870,6 +870,37 @@ test('T17 4: resume: a passed lesson with one card pending opens at the again ca
   assert.ok(!root2.textContent.includes(t('trailAgain')), 'no Herhaling stop any more');
 });
 
+test('T17 M2: opened at the repeat card, paging back to the guess card never locks it', async () => {
+  const { app } = passedApp({ again: { q: [A, B], got: [A], lost: [] } });
+  const root = await openTrail(app);
+  root.querySelector('.trail-go').click();
+  assert.ok(cur(root).classList.contains('again-card'));
+  for (let i = 0; i < 12 && !cur(root).classList.contains('pre-card'); i++) key('ArrowLeft');
+  const pre = cur(root);
+  assert.ok(pre.classList.contains('pre-card'), 'back at the guess card');
+  key('PageDown');
+  assert.ok(cur(root) !== pre, 'PageDown moves on without a guess');
+  key('PageUp');
+  assert.ok(cur(root) === pre, 'and back again');
+  key('PageDown');
+  assert.ok(cur(root) !== pre, 'still not locked');
+});
+
+test('T17 M4: opened at the repeat card, a lesson question card earns nothing and shows no chip', async () => {
+  const { app } = passedApp({ again: { q: [A, B], got: [A], lost: [] } });
+  const root = await openTrail(app);
+  root.querySelector('.trail-go').click();
+  key('ArrowLeft');
+  const card = cur(root);
+  assert.ok(card.querySelector('.fc-front .quiz-q'), 'a lesson question card');
+  assert.ok(!card.querySelector('.fc-xp'), 'no .fc-xp');
+  assert.ok(!card.textContent.includes('+'), 'no earn chip');
+  const xp0 = app.state.xp;
+  rightQ(card);
+  assert.equal(app.state.xp, xp0, 'no XP');
+  assert.ok(!card.querySelector('.fc-xp'), 'no .fc-xp after the answer');
+});
+
 test('T17 5: replay of a passed lesson: a miss comes back as practice, no chip, no XP, nothing stored', async () => {
   const { app } = passedApp();
   const root = await openPart4(app);
