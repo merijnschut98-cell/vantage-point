@@ -114,12 +114,16 @@ export default {
       said: "What engineers say: “It’s 20.06 on a twenty plus-minus fifty microns, so it’s out. Either we scrap it or quality asks the customer for a deviation.”",
       recall: [
         {
-          q: "A dimension is Ø40 ±0.1 mm. How wide is the tolerance band (from lower to upper limit), in mm?",
-          number: 0.2,
-          tolerance: 0.001,
-          unit: "mm",
-          hint: "Find the lower limit and the upper limit, then subtract the lower from the upper.",
-          why: "From 39.9 to 40.1 is a band of 0.2 mm.",
+          q: "A drawing says Ø40 ±0.1 mm. A colleague says: “So good parts run from 39.95 to 40.05 mm, a band of 0.1 mm.” What is the right reading?",
+          options: [
+            "Good parts are 40.0 mm on the dot; the 0.1 is measuring error",
+            "Good parts are 40.0 to 40.1 mm; the plus side counts, not the minus",
+            "Good parts run from 39.9 to 40.1 mm, a band of 0.2 mm",
+            "Good parts run from 39.95 to 40.05 mm, a band of 0.1 mm",
+          ],
+          answer: "Good parts run from 39.9 to 40.1 mm, a band of 0.2 mm",
+          hint: "The ± works both ways from nominal. How far below and how far above 40 may a part be?",
+          why: "The ±0.1 applies on each side: 40 − 0.1 = 39.9 is the lower spec limit and 40 + 0.1 = 40.1 the upper. The band is twice the ± value, not the value itself.",
         },
         {
           q: "A dimension is 25 +0.05/−0.02 mm. What is the lower spec limit of that dimension?",
@@ -1208,12 +1212,16 @@ export default {
       said: "What engineers say: “Cp is 1.67 but Cpk is 1.17, so it’s not the spread, it’s off-centre. Shift the offset and we’re there.”",
       recall: [
         {
-          q: "The tolerance width is 0.06 mm and 6σ of the process is also 0.06 mm. What is the Cp?",
-          number: 1,
-          tolerance: 0.01,
-          unit: "",
-          hint: "Cp is the tolerance width divided by six sigma.",
-          why: "Cp = 0.06 / 0.06 = 1.0: the spread just fills the tolerance.",
+          q: "A process has a Cp of 0.8. Which statement is right?",
+          options: [
+            "It is capable, because a Cp above zero means the spread fits",
+            "Its spread is wider than the tolerance, even if perfectly centred",
+            "The spread fits the tolerance, but the mean sits too far off-centre",
+            "It is fine as long as the mean sits right on the nominal value",
+          ],
+          answer: "Its spread is wider than the tolerance, even if perfectly centred",
+          hint: "Cp compares the spread of the process with the width of the tolerance. What does a value below 1 say about which is wider?",
+          why: "Cp is the tolerance width divided by 6σ. Below 1.0 the 6σ spread is wider than the tolerance, so parts fall outside the limits even when the process is perfectly centred. Being off-centre is what Cpk adds.",
         },
         {
           q: "A process sits close to the upper limit of the tolerance. Which distance does Cpk use to judge that?",
@@ -2980,11 +2988,16 @@ export default {
       said: "What engineers say: “Severity nine and we’re relying on a visual check? That’s a detection of seven at best. We need a poka-yoke there before start of production.”",
       recall: [
         {
-          q: "A failure mode scores severity 7, occurrence 4, detection 5. What is the RPN?",
-          number: 140,
-          tolerance: 0.5,
-          unit: "",
-          why: "RPN = S × O × D = 7 × 4 × 5 = 140.",
+          q: "A team raises the occurrence score of one failure mode from 4 to 8. Severity and detection stay the same. What happens to its RPN?",
+          options: [
+            "It doubles, because the three scores are multiplied",
+            "It rises by 4, because the scores are added together",
+            "It stays the same, because severity sets the RPN by itself",
+            "It falls, because a higher score means a better situation",
+          ],
+          answer: "It doubles, because the three scores are multiplied",
+          hint: "How are the three scores combined into the RPN: added, multiplied or averaged?",
+          why: "The classic RPN is severity × occurrence × detection, so doubling one score doubles the product. A higher occurrence score is worse, not better, and so is a higher detection score, because that scale is inverted.",
         },
         {
           q: "What does a detection score of 1 mean?",
@@ -3214,11 +3227,16 @@ export default {
       said: "What engineers say: “Before we argue about the Cpk, has anyone done an R&R on that gauge? If it eats 40% of the tolerance, we’re measuring noise.”",
       recall: [
         {
-          q: "The tolerance is 0.05 mm. According to the rule of ten, what is the coarsest resolution your gauge may have, in mm?",
-          number: 0.005,
-          tolerance: 0.0001,
-          unit: "mm",
-          why: "A tenth of the tolerance: 0.05 / 10 = 0.005 mm.",
+          q: "A characteristic has a tolerance of 0.04 mm. The gauge shows steps of 0.02 mm, and three parts all read 25.02. What can you say about them?",
+          options: [
+            "They are identical, because the gauge shows the same reading",
+            "They are in spec, because equal readings mean good parts",
+            "Nothing: a gauge reading is the true size of the part",
+            "They may differ by nearly a whole step, half the tolerance",
+          ],
+          answer: "They may differ by nearly a whole step, half the tolerance",
+          hint: "How much real size can hide behind one reading when the step is 0.02 mm?",
+          why: "Every size inside one 0.02 step shows the same number. That is half of the 0.04 tolerance, so a good part and one outside the limits can read alike. The rule of ten asks for a step of at most 0.004 mm so the reading can tell them apart.",
         },
         {
           q: "A gauge R&R shows that the gauge uses 20% of the tolerance, and a better gauge costs a lot of money. What is the best conclusion?",
