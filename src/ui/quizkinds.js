@@ -12,6 +12,9 @@ import {
 
 const checkBtn = (t, onclick) => h('button', { type: 'button', class: 'btn btn-primary quiz-check', onclick }, t('quizCheck'));
 const setDisabled = (b, off) => { b.disabled = off; b.setAttribute('aria-disabled', off ? 'true' : 'false'); };
+const WRONG = 'fc-wrong-part';
+// select() only where the element has it (the fake DOM has none).
+const selectText = (input) => { if (input && typeof input.select === 'function') input.select(); };
 const focusKey = (root, key) => {
   const el = root.querySelector(`[data-key="${CSS.escape(key)}"]`);
   if (el && !el.disabled) el.focus();
@@ -28,6 +31,7 @@ function allBody(q, { t, prev, submit }) {
     const b = h('button', { type: 'button', class: `opt opt-tick${on() ? ' chosen' : ''}`, 'aria-pressed': String(on()) },
       h('span', { class: 'tick', 'aria-hidden': 'true' }, ico('check')), h('span', { class: 'opt-text' }, o));
     b.addEventListener('click', () => {
+      for (const x of btns) x.classList.remove(WRONG);
       picked = toggleOption(q.options, picked, o);
       b.classList.toggle('chosen', on());
       b.setAttribute('aria-pressed', String(on()));
@@ -37,7 +41,13 @@ function allBody(q, { t, prev, submit }) {
   });
   sync();
   const group = h('div', { class: 'quiz-opts', role: 'group', 'aria-label': t('kindAll') }, btns);
-  return { el: h('div', { class: 'kind-all' }, group, h('div', { class: 'quiz-actions' }, check)), applyHint() {} };
+  return {
+    el: h('div', { class: 'kind-all' }, group, h('div', { class: 'quiz-actions' }, check)),
+    applyHint() {},
+    markWrong() {
+      btns.forEach((b, i) => b.classList.toggle(WRONG, picked.includes(q.options[i]) && !(q.answers || []).includes(q.options[i])));
+    },
+  };
 }
 
 // Fill in the word: an inline input, or chips from a word bank.
@@ -55,6 +65,7 @@ function gapBody(q, { t, prev, submit }) {
       const b = h('button', { type: 'button', class: `opt gap-chip${w === chosen ? ' chosen' : ''}`, 'aria-pressed': String(w === chosen) }, w);
       b.addEventListener('click', () => {
         chosen = w;
+        slot.classList.remove(WRONG);
         slot.textContent = w;
         for (const x of bank.children) { const on = x === b; x.classList.toggle('chosen', on); x.setAttribute('aria-pressed', String(on)); }
         sync();
@@ -64,7 +75,7 @@ function gapBody(q, { t, prev, submit }) {
   } else {
     input = h('input', { type: 'text', class: 'text-input gap-input', autocomplete: 'off', autocapitalize: 'none', spellcheck: 'false', 'aria-label': t('gapPh') });
     if (typeof prev === 'string') input.value = prev;
-    input.addEventListener('input', sync);
+    input.addEventListener('input', () => { input.classList.remove(WRONG); sync(); });
     input.addEventListener('keydown', (e) => { if (e.key === 'Enter' && input.value.trim()) submit(input.value.trim()); });
     setTimeout(() => input.focus(), 0);
   }
@@ -75,15 +86,21 @@ function gapBody(q, { t, prev, submit }) {
       bank,
       h('div', { class: 'quiz-actions' }, check)),
     applyHint(hint) { if (hint && hint.kind === 'letter' && input) input.placeholder = `${hint.letter}…`; },
+    markWrong() {
+      const node = input || slot;
+      node.classList.add(WRONG);
+      if (input) selectText(input);
+    },
   };
 }
 
 // Put in order: tap an item to place it in the next slot, tap a slot to take it back.
-function orderBody(q, { t, prev, submit }) {
+function orderBody(q, { t, prev, submit, shuffle }) {
   const total = q.items.length;
-  const pool0 = shuffled(q.items, q.id || q.q);
+  const pool0 = (shuffle || shuffled)(q.items, q.id || q.q);
   let placed = Array.isArray(prev) ? prev.filter((x) => q.items.includes(x)) : [];
   let locked = 0;
+  let wrong = [];
   const slots = h('ol', { class: 'order-slots' });
   const pool = h('div', { class: 'order-pool', role: 'group', 'aria-label': t('orderPool') });
   const status = h('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
@@ -96,14 +113,15 @@ function orderBody(q, { t, prev, submit }) {
       if (item == null) return h('li', { class: 'order-slot empty', 'aria-label': t('orderSlot', i + 1, null) }, h('span', { class: 'n', 'aria-hidden': 'true' }, `${i + 1}`));
       const lock = i < locked;
       return h('li', {}, h('button', {
-        type: 'button', class: `order-slot filled${lock ? ' locked' : ''}`, 'data-key': `s:${item}`, disabled: lock,
+        type: 'button', class: `order-slot filled${lock ? ' locked' : ''}${wrong.includes(i) ? ` ${WRONG}` : ''}`, 'data-key': `s:${item}`, disabled: lock,
         'aria-label': lock ? `${t('orderSlot', i + 1, item)} (${t('orderLocked')})` : t('orderSlot', i + 1, item),
-        onclick: () => { placed = orderTake(placed, i, locked); status.textContent = ''; draw(`p:${item}`); },
+        onclick: () => { wrong = []; placed = orderTake(placed, i, locked); status.textContent = ''; draw(`p:${item}`); },
       }, h('span', { class: 'n', 'aria-hidden': 'true' }, `${i + 1}`), h('span', { class: 'item' }, item)));
     }));
     pool.replaceChildren(...pool0.filter((x) => !placed.includes(x)).map((x) => h('button', {
       type: 'button', class: 'opt order-item', 'data-key': `p:${x}`,
       onclick: () => {
+        wrong = [];
         const at = placed.length;
         placed = orderPlace(placed, x, total);
         status.textContent = t('orderSlot', at + 1, x);
@@ -123,15 +141,20 @@ function orderBody(q, { t, prev, submit }) {
       locked = 1;
       draw(undefined);
     },
+    markWrong(g) {
+      wrong = Array.isArray(g && g.wrongAt) ? g.wrongAt.filter((i) => i < placed.length) : [];
+      draw(undefined);
+    },
   };
 }
 
 // Match pairs: tap an item on the left, then its partner on the right.
-function matchBody(q, { t, prev, submit }) {
+function matchBody(q, { t, prev, submit, shuffle }) {
   const total = q.pairs.length;
   const lefts = q.pairs.map((p) => p[0]);
-  const rights = shuffled(q.pairs.map((p) => p[1]), q.id || q.q);
+  const rights = (shuffle || shuffled)(q.pairs.map((p) => p[1]), q.id || q.q);
   let s = matchStart();
+  let wrong = [];
   if (prev != null) for (const [l, r] of asPairs(prev)) s = matchTap(matchTap(s, 'left', l), 'right', r);
   const cols = h('div', { class: 'match-cols' });
   const status = h('p', { class: 'sr-only', role: 'status', 'aria-live': 'polite' });
@@ -148,10 +171,11 @@ function matchBody(q, { t, prev, submit }) {
       const [l, r] = side === 'left' ? [v, partner] : [partner, v];
       return h('button', {
         type: 'button', 'data-key': `${side[0]}:${v}`, disabled: lock,
-        class: `opt match-item${paired ? ` paired pair-${i % 5}` : ''}${side === 'left' && s.left === v ? ' chosen' : ''}${lock ? ' locked' : ''}`,
+        class: `opt match-item${paired ? ` paired pair-${i % 5}` : ''}${side === 'left' && s.left === v ? ' chosen' : ''}${lock ? ' locked' : ''}${side === 'left' && wrong.includes(v) ? ` ${WRONG}` : ''}`,
         'aria-pressed': side === 'left' && !paired ? String(s.left === v) : null,
         'aria-label': paired ? `${t('matchPaired', i + 1, l, r)}${lock ? ` (${t('matchLocked')})` : ''}` : null,
         onclick: () => {
+          wrong = [];
           const before = s;
           s = matchTap(s, side, v);
           status.textContent = s.left != null && s.left !== before.left ? t('matchPickRight', s.left) : (s.pairs.length > before.pairs.length ? t('matchPaired', s.pairs.length, ...s.pairs[s.pairs.length - 1]) : '');
@@ -171,6 +195,10 @@ function matchBody(q, { t, prev, submit }) {
     applyHint(hint) {
       if (!hint || hint.kind !== 'pair') return;
       s = matchLockPair(s, hint.left, hint.right);
+      draw(undefined);
+    },
+    markWrong(g) {
+      wrong = Array.isArray(g && g.wrongLeft) ? g.wrongLeft : [];
       draw(undefined);
     },
   };
