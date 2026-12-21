@@ -11,7 +11,13 @@ export function tableProblems(waves, { shipped = null, plan = null, modulesAt = 
   const out = [];
   const bad = (rule, msg) => out.push(`rule ${rule}: ${msg}`);
   const isFix = (b) => typeof b.wave === 'string';
+  waves = waves.map((b, i) => (isFix(b) || (b.lessons && typeof b.lessons === 'object') ? b : (bad(2, `block ${i} (${b.wave}) has no lessons`), { ...b, lessons: {} })));
   const wavesOnly = waves.filter((b) => !isFix(b));
+  const unknown = new Set();
+  const countOf = (o, listed) => {
+    if (!has(oldQuestions, o) && !unknown.has(o)) { unknown.add(o); bad(3, `cannot check the slots of ${o}: it is missing from oldQuestions`); }
+    return Math.max(oldQuestions[o] || 0, ...Object.keys(listed).map((r) => idx(r) + 1));
+  };
 
   // 1. append-only, withdrawn blocks kept
   if (shipped) {
@@ -36,7 +42,7 @@ export function tableProblems(waves, { shipped = null, plan = null, modulesAt = 
   }
   for (const b of wavesOnly) for (const o of Object.keys(b.lessons)) {
     const listed = has(b.slots, o) ? b.slots[o] : {};
-    const count = Math.max(oldQuestions[o] || 0, ...Object.keys(listed).map((r) => idx(r) + 1));
+    const count = countOf(o, listed);
     const used = new Map();
     for (let i = 0; i < count; i++) {
       const spec = has(listed, `r${i}`) ? listed[`r${i}`] : `r${i}`;
@@ -83,7 +89,7 @@ export function tableProblems(waves, { shipped = null, plan = null, modulesAt = 
       for (const [o, n] of Object.entries(b.lessons)) {
         lessonMap.set(o, n);
         const listed = has(b.slots, o) ? b.slots[o] : {};
-        const count = Math.max(oldQuestions[o] || 0, ...Object.keys(listed).map((r) => idx(r) + 1));
+        const count = countOf(o, listed);
         const set = taken.get(n) || new Set();
         for (let q = 0; q < count; q++) set.add(target(has(listed, `r${q}`) ? listed[`r${q}`] : `r${q}`));
         taken.set(n, set);
@@ -102,7 +108,8 @@ export function tableProblems(waves, { shipped = null, plan = null, modulesAt = 
         if (set.has(t)) bad(9, `fix block ${b.wave}: ${n}#${t} is already a target`);
         const mod = modulesAt && moduleOf(modulesAt(i), n);
         const have = mod && mod.questions ? mod.questions[n] : null;
-        if (have != null && idx(t) < have) bad(9, `fix block ${b.wave}: ${n}#${t} already exists as content`);
+        if (modulesAt && have == null) bad(9, `cannot check fix block ${b.wave}: no question count for ${n} in the release before it`);
+        else if (have != null && idx(t) < have) bad(9, `fix block ${b.wave}: ${n}#${t} already exists as content`);
         set.add(t);
       }
       taken.set(n, set);

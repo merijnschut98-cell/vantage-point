@@ -78,3 +78,29 @@ test('design tests 18 and 19: the real table is the shipped blocks and the plan'
 test('the table file is in the service worker shell', () => {
   assert.ok(src('sw.js').includes("'src/content/courses/aliases.js'"));
 });
+
+test('the checker reports what it cannot check instead of throwing or skipping', () => {
+  const run = (t, o = {}) => tableProblems(t, { oldQuestions: Q, ...o }).join('\n');
+  const c = () => structuredClone(T);
+  // M1: a numeric-wave block without lessons
+  const m1 = c(); delete m1[1].lessons;
+  assert.doesNotThrow(() => tableProblems(m1, { oldQuestions: Q }));
+  assert.match(run(m1), /rule 2.*no lessons/);
+  // M2: a source missing from oldQuestions
+  assert.match(tableProblems(T, { oldQuestions: { 'pm.perform.kpis': 4, 'pm.perform.tree': 4 } }).join('\n'), /cannot check.*pm\.perform\.smart/);
+  // M3: modulesAt given, question count of a fix target absent
+  const full = { id: 'perf.kpis', lessons: ['perf.kpis.steer', 'perf.kpis.tree'], questions: { 'perf.kpis.tree': 4 } };
+  const mods = (q) => (i) => (i >= 1 ? [{ ...full, questions: q }] : []);
+  assert.doesNotMatch(run(c().slice(0, 1).concat(c()[2]), { modulesAt: mods({ 'perf.kpis.tree': 4 }) }), /cannot check/);
+  assert.match(run(c().slice(0, 1).concat(c()[2]), { modulesAt: mods({}) }), /cannot check.*perf\.kpis\.tree/);
+  assert.match(run(c().slice(0, 1).concat(c()[2]), { modulesAt: mods(undefined) }), /cannot check.*perf\.kpis\.tree/);
+  assert.match(run(c().slice(0, 1).concat(c()[2]), { modulesAt: () => [] }), /cannot check.*perf\.kpis\.tree/);
+  // M4: two wave blocks for one module
+  const m4 = c(); m4[1].module = 'perf.kpis'; m4[1].lessons = { 'pm.perform.smart': 'perf.kpis.smart' };
+  assert.match(run(m4), /rule 5.*two wave blocks/);
+  // M5: a fix names a source no earlier wave moved, and a bad wave name
+  const m5 = c(); m5[2].slots = { 'pm.perform.board': { r0: { seed: 'r4' } } };
+  assert.match(run(m5), /rule 9.*no earlier wave moved/);
+  const m5b = c(); m5b[2].wave = 'fix-1';
+  assert.match(run(m5b), /rule 9.*neither a wave nor a fix/);
+});
