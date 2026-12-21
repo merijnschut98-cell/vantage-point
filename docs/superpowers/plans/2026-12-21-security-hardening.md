@@ -31,19 +31,20 @@ Not in this plan: F6 (unmerged backend, no change needed before launch), and Clo
 ## Global Constraints
 
 - Branch `claude/improvisation-practice-game-voon91`. **A push of this branch deploys to production** (F4). Implementers never push; the integrator pushes, after the checks.
+- After Task 0, every push by any plan waits about four minutes more and depends on the browser runs passing in CI. A flaky run is re-run, never skipped.
 - **Until Task 0 lands, a push is gated only by the local checks below** (CI runs `npm test` and nothing else before a deploy). After Task 0 the deploy also waits for the unit tests, the content check and the two browser runs in CI. There is no human approval step: Merijn chose a stronger automatic gate.
 - Test first: every task writes its failing test before the code.
 - Before every push: `npm test`, `node src/content/courses/validate.js`, `node e2e/micro.mjs`, `node e2e/look.mjs`, `bash scripts/shellcheck.sh` (it checks HEAD, so commit first). All must pass.
 - Every new file under `src/` goes in the `SHELL` list of `sw.js` in the task that creates it (`tests/sw.test.js` fails otherwise). `CACHE` in `sw.js` is bumped once per push, by the integrator, never by an implementer.
 - Tests use `tests/fixtures/fakedom.js`. Its NodeLists have no array methods: use `.item(i)`, `.length` or `Array.from(list)`.
-- Supabase: never delete anything; additive migrations only; no service role key anywhere; RLS unchanged or tighter. Implementers do not call Supabase or any other remote service, with two exceptions: the build in Tasks 4 and 10 fetches packages from the npm registry, and Task 0 reads tag commits from github.com with `git ls-remote`. Only the integrator talks to the live database, and only after the read-only checks in Task 3.
+- Supabase: never delete anything; additive migrations only; no service role key anywhere; RLS unchanged or tighter. Implementers do not call Supabase or any other remote service, with two exceptions: the build in Tasks 4 and 10 fetches packages from the npm registry, Task 0 reads tag commits from github.com with `git ls-remote`, and Task 0 installs `playwright@1.63.0` from the npm registry. Only the integrator talks to the live database, and only after the read-only checks in Task 3.
 - Never ask for or show secrets. No test, fixture or e2e holds a real key or token; use `sk-ant-test` and `x.y.z`.
 - Stored and synced data is untrusted: it reaches the DOM as text nodes only. No new `innerHTML`, `srcdoc` or `trustedSvg` use without a line in the allowlist of Task 6 and a named, constant or escaped source.
 - The service worker caches no user data; nothing in this plan changes the `fetch` handler of `sw.js`.
 - Copy is in English and Dutch (`src/i18n.js`, both tables, same keys). Most learners use a phone: every new control is a tap, at least 44 px high, and fits 320 px wide without horizontal scroll.
 - No model names in commit message bodies.
 - `src/core/sync.js` and `src/core/storage.js` are also changed by `docs/superpowers/plans/2026-12-21-perf-migration-release0.md`. Task 7 never runs at the same time as a task of that plan; the integrator runs them one after the other. That plan may have moved `perKey` to `src/core/joins.js`: find it with `grep -rn "function perKey" src/core`. Never edit `tests/fixtures/perf-w0-client/`.
-- Order of work: Task 0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 9, 10 (Task 0 and Task 11 were added after the decisions and keep the other numbers stable). Pushes, in this order: **Push 0** after Task 0 (workflow only, no `CACHE` bump: no app file changes); then, each with its own `CACHE` bump, **Push A** after Tasks 1-2, and only after step 1 of "Steps for Merijn" is done; **Push B** after Tasks 3-8 and 11; **Push C** after Task 9; **Push D** after Task 10. The CSP never ships in the same push as the vendoring. What protects a device is not the wait between pushes: the service worker refreshes each file it serves, one at a time (`sw.js:117-125`), so a device that skipped Push B gets the new `cloud.js` in the same visit as the new `index.html`, and `frameAllowed` (Task 9) keeps a film or figure page that is out of step with the hash list from being shown blank. A day between Push B and Push C is kept as a soak period only. Known and accepted: a device whose first visit after Push C is cut short can hold the new `index.html` with an old `claude.js` for one visit; the coach fails once and heals on the next visit.
+- Order of work: Task 0, 1, 2, 3, 4, 5, 6, 7, 8, 11, 9, 10 (Task 0 and Task 11 were added after the decisions and keep the other numbers stable). Pushes, in this order: **Push 0** after Task 0 (workflow only, no `CACHE` bump: no app file changes; this is the one exception to the standing rule of a bump per push); then, each with its own `CACHE` bump, **Push A** after Tasks 1-2, and only after steps 1 to 3 of "Steps for Merijn" are done; **Push B** after Tasks 3-8 and 11; **Push C** after Task 9; **Push D** after Task 10. The CSP never ships in the same push as the vendoring. What protects a device is not the wait between pushes: the service worker refreshes each file it serves, one at a time (`sw.js:117-125`), so a device that skipped Push B gets the new `cloud.js` in the same visit as the new `index.html`, and `frameAllowed` (Task 9) keeps a film or figure page that is out of step with the hash list from being shown blank. A day between Push B and Push C is kept as a soak period only. Known and accepted: a device whose first visit after Push C is cut short can hold the new `index.html` with an old `claude.js` for one visit; the coach fails once and heals on the next visit.
 - The two migrations are applied by the integrator, apart from the pushes (the app does not depend on them): Task 3's after Push B; Task 5's after that, once `tests/statesize.test.js` is green and the size check of Task 5 passes (decided: apply after the check).
 - Reviews: Tasks 0, 1, 2, 3, 4, 5, 6, 7, 9, 10 and 11 touch the deploy path, auth, sync, storage, shared code or the CSP and get an **opus** review. Task 8 gets a sonnet review. Implementers are sonnet.
 
@@ -69,11 +70,12 @@ Each line names the task whose tests pin it.
 **Interfaces:**
 - Produces, in `pages.yml`: three jobs before `deploy`.
   - `unit`: checkout, setup-node (22), `npm test`, `node src/content/courses/validate.js`. `timeout-minutes: 10`.
+  - Both `unit` and `e2e` carry their own `permissions:` block with only `contents: read`. The workflow-level block (`pages: write`, `id-token: write`) stays for `build` and `deploy`. Reason: the `e2e` job runs a package fetched from npm with no lockfile, and a bad package there must not be able to publish a site.
   - `e2e`: checkout, setup-node (22), `npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.63.0` (the version the e2e scripts run with locally; they `require('playwright')` from the repo), a cache of `~/.cache/ms-playwright` keyed `playwright-1.63.0-chromium`, `npx playwright install --with-deps chromium`, then `node e2e/micro.mjs` and `node e2e/look.mjs` as two steps. `timeout-minutes: 20`. Chromium only; WebKit stays a local run (Task 9).
   - `build`: `needs: [unit, e2e]`; as today without its own `npm test`. `deploy`: `needs: build`, unchanged.
-  - `unit` and `e2e` run side by side, so the gate costs the longer of the two (the micro run takes about a minute locally). Triggers, `permissions` and `concurrency` stay as they are. No approval step and no `environment` reviewer.
-- Every `uses:` in both workflow files is pinned to a full commit SHA with the tag in a comment, for example `uses: actions/checkout@<40 hex> # v4.2.2`. Resolve each with `git ls-remote https://github.com/<owner>/<repo> 'refs/tags/v<major>*'` and take the newest tag of the major version in use today (`^{}` line when the tag is annotated). The actions: `actions/checkout`, `actions/setup-node`, `actions/cache`, `actions/configure-pages`, `actions/upload-pages-artifact`, `actions/deploy-pages`. Never write a SHA from memory.
-- Later tasks add one step each to the `e2e` job and one name to the list in the test: Task 2 `node e2e/account.mjs`, Task 9 `node e2e/csp.mjs`.
+  - `unit` and `e2e` run side by side, so the gate costs the longer of the two (the micro run takes about a minute locally). Triggers, the workflow-level `permissions`, `concurrency` and the `cp -r ... _site/` line of `build` stay as they are. No step in `pages.yml` has an `if:`. No approval step and no `environment` reviewer.
+- Every `uses:` in both workflow files is pinned to a full commit SHA with the tag in a comment, for example `uses: actions/checkout@<40 hex> # v4.2.2`. Resolve each with `git ls-remote --tags --sort=-v:refname https://github.com/<owner>/<repo> 'v<major>.*'` (a plain `ls-remote` sorts by text and puts `v4.1.10` before `v4.1.2`); take the first line, and its `^{}` line when there is one. The major version is the one in use today; for `actions/cache`, which is new here, `v4`. The actions: `actions/checkout`, `actions/setup-node`, `actions/cache`, `actions/configure-pages`, `actions/upload-pages-artifact`, `actions/deploy-pages`. Never write a SHA from memory: if `git ls-remote` to github.com is refused in the session, stop and report.
+- Later tasks add one step each to the `e2e` job and one name to the list in the test: Task 2 `node e2e/account.mjs`, Task 11 `node e2e/framed.mjs`, Task 9 `node e2e/csp.mjs`.
 
 - [ ] **Step 1: Write the failing test** `tests/workflow.test.js` (reads the two YAML files as text; no YAML library):
 
@@ -82,15 +84,27 @@ const GATE = ['npm test', 'node src/content/courses/validate.js', 'node e2e/micr
 
 test('every action is pinned to a commit', () => {
   // each line matching /^\s*-?\s*uses:\s*(\S+)/ in pages.yml and ci.yml: the value matches /^[\w.-]+\/[\w.-]+@[0-9a-f]{40}$/
-  // and the line ends with a comment like "# v4.2.2"
+  // and the line ends with a comment like "# v4.2.2";
+  // in each file the count of the string 'uses:' equals the count of lines that matched (catches "- { uses: actions/checkout@v4 }")
 });
 test('the deploy cannot run unless every gate command ran', () => {
-  // pages.yml: each GATE command appears once as a `run:` in the text of the `unit` or `e2e` job;
+  // pages.yml: each GATE command is the whole value of one step in the text of the `unit` or `e2e` job:
+  // a line matching new RegExp('^\\s*-?\\s*run: ' + escaped(command) + '\\s*$', 'm')   (catches "node e2e/micro.mjs || echo ok");
   // the `build` job has `needs: [unit, e2e]`; the `deploy` job has `needs: build`;
   // `actions/upload-pages-artifact` and `actions/deploy-pages` appear only in `build` and `deploy`
 });
 test('a failing gate cannot be waved through', () => {
-  // pages.yml has no 'continue-on-error', no '|| true', no 'if: always()', no 'if: failure()' and no '--passWithNoTests'
+  // pages.yml has no 'continue-on-error', no '|| true' and no '--passWithNoTests';
+  // no line of pages.yml matches /^\s*-?\s*if:/   (also catches "if: ${{ always() }}" and "!cancelled()")
+});
+test('the test jobs cannot publish', () => {
+  // the text of the `unit` job and of the `e2e` job each holds 'permissions:' followed by 'contents: read',
+  // and neither holds 'pages:' or 'id-token:'
+});
+test('there is no second way to deploy, and the site still gets every folder', () => {
+  // .github/workflows holds exactly ci.yml and pages.yml; ci.yml names neither 'deploy-pages' nor 'upload-pages-artifact';
+  // neither file holds 'pull_request_target';
+  // pages.yml holds the exact line: cp -r index.html styles.css manifest.webmanifest sw.js src icons brand fonts LICENSES.md _site/
 });
 test('the deploy still starts from the same branches and nothing else', () => {
   // the `on:` block is exactly: push to [main, claude/improvisation-practice-game-voon91], and workflow_dispatch
@@ -99,10 +113,12 @@ test('the deploy still starts from the same branches and nothing else', () => {
 
 - [ ] **Step 2: Run** `node --test tests/workflow.test.js`. Expected: FAIL, `actions/checkout@v4` is not pinned to a commit.
 - [ ] **Step 3: Implement** the Interfaces block. In `ci.yml` only the pinning changes.
-- [ ] **Step 4: Run** `npm test`. Expected: `# fail 0`. Then run the exact commands of the `e2e` job locally in a clean copy of the repo (`git worktree add`), to prove the install line gives a Playwright the scripts can load: `node e2e/micro.mjs` and `node e2e/look.mjs` exit 0.
+- [ ] **Step 4: Run** `npm test`. Expected: `# fail 0`. Then, in a clean worktree (`git worktree add`), run the install line of the `e2e` job, skip `npx playwright install` (the browsers for 1.63.0 are already at `$PLAYWRIGHT_BROWSERS_PATH`), then `node e2e/micro.mjs` and `node e2e/look.mjs`; each exits 0 in about a minute. Remove the worktree. This proves the install line only; Push 0 is the proof for CI.
 - [ ] **Step 5: Commit** `git add .github/workflows tests/workflow.test.js && git commit -m "A deploy waits for the tests, the content check and two browser runs"`.
 
-**Push 0** (integrator): this commit alone. The site that deploys is the one already live, so a problem in the workflow shows without any app change. Watch the run (`gh api repos/{owner}/{repo}/commits/{sha}/check-runs`): `unit`, `e2e`, `build` and `deploy` must all end in success, and the e2e job in under ten minutes. If the e2e job fails in CI while it passes locally, nothing deploys (the gate fails closed); fix the workflow, never loosen the test.
+**Review of Task 0 (opus):** the pin test cannot prove that a SHA belongs to the tag in its comment, or even to that repository. The reviewer resolves each of the six SHAs again with `git ls-remote` and compares.
+
+**Push 0** (integrator): this commit alone. Before pushing, `git diff --stat origin/claude/improvisation-practice-game-voon91..HEAD` shows only the two workflow files and the test. No `CACHE` bump (the one exception to the standing rule). The site that deploys is the one already live, so a problem in the workflow shows without any app change. Watch the run (`gh api repos/{owner}/{repo}/commits/{sha}/check-runs`): `unit`, `e2e`, `build` and `deploy` must all end in success, and the e2e job in under ten minutes. If the e2e job fails in CI while it passes locally, nothing deploys (the gate fails closed); fix the workflow, never loosen the test.
 
 ---
 
@@ -118,7 +134,7 @@ test('the deploy still starts from the same branches and nothing else', () => {
   - `cleanCode(v): string | null`: the six digits of `v` with every space removed, or `null` when what is left is not exactly `/^\d{6}$/`.
   - `createCloud({ load, url, key, expect })`. The `redirect` option is gone. The client is created with `{ auth: { persistSession: true, detectSessionInUrl: false, flowType: 'implicit' } }`: a `#access_token` in the URL is never read. The storage key does not change, so a stored session is still found.
   - `signIn(email)`: as today, but it calls `signInWithOtp({ email: addr, options: { shouldCreateUser: true } })`, with no `emailRedirectTo`. Results as today: `{ ok: true }`, or `error: 'email' | 'rate' | 'send'`.
-  - `verify(email, code)`: `{ ok: false, error: 'email' }` for a bad address and `{ ok: false, error: 'code' }` when `cleanCode(code)` is `null`, both without loading the SDK. Else `verifyOtp({ email: addr, token, type: 'email' })`. A session back: `{ ok: true, email: <session user's email> }`. An error with status 429 or a code or message that names a rate limit: `error: 'rate'`. Any other error from the server: `error: 'code'` with `detail`. Supabase answers a wrong code and an expired code with the same error (`otp_expired`, "Token has expired or is invalid"), so the app cannot tell them apart and says so in one message. A network failure is `error: 'network'` through `safely`, as everywhere.
+  - `verify(email, code)`: `{ ok: false, error: 'email' }` for a bad address and `{ ok: false, error: 'code' }` when `cleanCode(code)` is `null`, both without loading the SDK. Else `verifyOtp({ email: addr, token, type: 'email' })`. A session back: `{ ok: true, email: <session user's email> }`. No error and no session: `{ ok: false, error: 'code' }`. An error with status 429 or a code or message that names a rate limit: `error: 'rate'`. Any other error from the server: `error: 'code'` with `detail`. Supabase answers a wrong code and an expired code with the same error (`otp_expired`, "Token has expired or is invalid"), so the app cannot tell them apart and says so in one message. A network failure is `error: 'network'` through `safely`, as everywhere.
   - `expect` is optional, `() => string | null | undefined`. When it is given, `pull` and `push` compare the session user's email with `expect()` before any table call. Not the same account: return `{ ok: false, error: 'account', email: <session email> }` and call neither `from('progress').select` nor `upsert`. No session is `{ ok: false, error: 'auth' }` as today. Without `expect` nothing changes.
 - Produces, from `syncer.js`:
   - `createSyncer({ ..., onAccount = () => {} })`: when `cloud.pull()` or `cloud.push()` returns `error: 'account'`, call `onAccount(res.email)` once for that run, set `status().error` to `'account'`, return the result. `onAuthLost` is not called for `'account'`.
@@ -257,11 +273,11 @@ test('a pull refused for the wrong account tells the app once and changes nothin
 - Produces, in `syncSection(app, now = Date.now, tick = setInterval)`, three states:
   - **Signed in** (`settings.syncOn`): as today.
   - **Code** (`pendingCode(app.state.ui, now())` is not null): the line `syncCodeSent(email)`; an input `data-role="code"` with `type="text"`, `inputmode="numeric"`, `autocomplete="one-time-code"`, `pattern="[0-9 ]*"`, `maxlength="7"`, `aria-label` `syncCodeLabel`, class `text-input`; a button `data-role="verify"` (`syncCodeGo`), disabled while `cleanCode(input.value)` is `null` and while a call runs, Enter in the field does the same; a button `data-role="resend"`, disabled with the label `syncCodeResendIn(seconds)` while `resendWait(sentAt, now()) > 0` and then enabled with `syncCodeResend` (the label is refreshed once a second by `tick`; the interval is cleared when the card leaves the document); a button `data-role="other"` (`syncCodeOther`); the note `role="status"`.
-    - Verify ok: `app.updateSettings({ syncEmail: res.email.trim().toLowerCase() })`, clear `ui.syncPending`, `await app.startSync()`, `app.go('settings')`.
+    - Verify ok: `app.updateSettings({ syncEmail: res.email.trim().toLowerCase() })`, clear `ui.syncPending`, `const r = await app.startSync()`; when `r.ok` is not true (a network blip right after the code was used up), `app.updateSettings({ syncOn: true })`, so the learner does not land on the email form with a valid session and no message: the signed-in card then shows `syncFailed` and the Sync now button. Then `app.go('settings')`.
     - Verify `'code'`: note `syncCodeWrong`, the field emptied and focused, still on this state. `'rate'`: note `syncRateLimit`. Anything else: note `syncFailed`.
     - Resend: `signIn(email)` again; ok sets `ui.syncPending.sentAt = now()` and the note `syncCodeSentAgain`; `'rate'` the note `syncRateLimit`.
-    - Other: clear `ui.syncPending`, `app.go('settings')` (the email field, with the old address filled in).
-  - **Email** (else): as today, but on a sent code it stores `ui.syncPending = { email: <trimmed, lower case>, sentAt: now() }` and re-renders into the code state; it no longer sets `settings.syncEmail` (only a verified code or the confirm sheet may).
+    - Other: clear `ui.syncPending`, `app.go('settings')` (the email field).
+  - **Email** (else): as today, but on a sent code it stores `ui.syncPending = { email: <trimmed, lower case>, sentAt: now() }` and calls `app.go('settings')`, which draws the code state; it no longer sets `settings.syncEmail` (only a verified code or the confirm sheet may).
   - `ui.syncPending` is written with `app.setState({ ...app.state, ui: { ...app.state.ui, syncPending } }, true)` (device-only: `ui` never syncs, and `fromSync` true so it queues no push).
 - Produces, in `src/app.js`:
   - `ensureCloud()` passes `expect: () => this.state.settings.syncEmail` to `createCloud` (and no `redirect`), and `onAccount: (email) => this.askAccount(email)` to `createSyncer`.
@@ -283,19 +299,19 @@ test('a pull refused for the wrong account tells the app once and changes nothin
 | `syncCodeResendIn` | `(s) => \`Send a new code (in ${s} s)\`` | `(s) => \`Stuur een nieuwe code (over ${s} s)\`` |
 | `syncCodeSentAgain` | `A new code is on its way. The old one no longer works.` | `Er is een nieuwe code onderweg. De oude werkt niet meer.` |
 | `syncCodeOther` | `Use another email address` | `Ander e-mailadres gebruiken` |
-| `syncUseCode` | `Login links no longer work. Ask for a code under Settings, Sync.` | `Inloglinks werken niet meer. Vraag een code aan bij Instellingen, Synchroniseren.` |
+| `syncUseCode` | `Login links no longer work. Ask for a code in Settings.` | `Inloglinks werken niet meer. Vraag een code aan in Instellingen.` |
 | `accountTitle` | `Sync with this account?` | `Synchroniseren met dit account?` |
 | `accountBody` | `(e) => \`This device is signed in as ${e}. Your progress on this device will be merged into that account. Only go on if this is your own email address.\`` | `(e) => \`Dit apparaat is aangemeld als ${e}. Je voortgang op dit apparaat wordt samengevoegd met dat account. Ga alleen door als dit je eigen e-mailadres is.\`` |
 | `accountYes` | `Yes, this is me` | `Ja, dat ben ik` |
 | `accountNo` | `No, sign out` | `Nee, uitloggen` |
 
-  Changed keys (every place that says "login link" now says "code"): `syncSend` becomes `Send me a code` / `Stuur me een code`; `syncRateLimit` becomes `Too many login emails in a short time. Try again in an hour and use the newest code.` / `Te veel inlogmails kort na elkaar. Probeer het over een uur opnieuw en gebruik de nieuwste code.`; in `syncHelp` and `syncSignedOut` replace "login link" / "inloglink" by "code" and keep the rest of each sentence. `syncLinkSent` and `syncLinkExpired` are removed, with every use.
+  Changed keys (every place that says "login link" now says "code"): `syncSend` becomes `Send me a code` / `Stuur me een code`; `syncRateLimit` becomes `Too many login emails in a short time. Try again in an hour and use the newest code.` / `Te veel inlogmails kort na elkaar. Probeer het over een uur opnieuw en gebruik de nieuwste code.`; `syncHelp` becomes `Use the same progress on your phone and laptop. Enter your email; you get a 6-digit code by email. Type it here. Your API key and settings stay on each device.` / `Gebruik dezelfde voortgang op je telefoon en laptop. Vul je e-mail in; je krijgt per mail een code van 6 cijfers. Typ hem hier. Je API-sleutel en instellingen blijven op elk apparaat apart.`; in `syncSignedOut` replace "login link" / "inloglink" by "code" and keep the rest of the sentence. `syncLinkSent` and `syncLinkExpired` are removed, with every use.
 
 - [ ] **Step 1: Write the failing unit tests.** `tests/accountconfirm.test.js` (fakedom):
 
 ```js
 // fakedom has no document.body and no tag[attr] selector: make the body, select by attribute alone.
-installFakeDom();
+const { FakeElement } = installFakeDom();
 document.body = new FakeElement('body');
 const app = { t: (k, ...a) => (typeof en[k] === 'function' ? en[k](...a) : en[k]) };   // en: the English table of src/i18n.js
 const sheetNow = () => document.body.querySelectorAll('[role="dialog"]');
@@ -319,13 +335,11 @@ test('yes resolves true and removes the sheet', async () => {
 });
 test('Escape resolves false and removes the sheet', async () => {
   const p = confirmAccount(app, 'me@example.com');
-  sheetNow().item(0).dispatchEvent({ type: 'keydown', key: 'Escape', preventDefault() {} });
+  sheetNow().item(0).dispatch('keydown', { key: 'Escape', preventDefault() {} });   // the fixture's dispatch(type, extra), as tests/badgesui.test.js:126
   assert.equal(await p, false);
   assert.equal(sheetNow().length, 0);
 });
 ```
-
-If the fixture dispatches events another way, use the way `tests/badgesui.test.js` closes the badge sheet with Escape; the three assertions stay.
 
 `tests/syncsection.test.js` (fakedom). The stub app: `state` with `settings` and `ui`, `t` as above, `lang: 'en'`, `setState(s) { this.state = s; }`, `updateSettings(p)`, `go(screen)` recording its calls, `startSync` recording and resolving `{ ok: true }`, `ensureCloud()` returning a cloud whose `signIn` and `verify` record their arguments and resolve what the test sets. `one = (card, role) => card.querySelectorAll(\`[data-role="${role}"]\`).item(0)`; `NOW = 1700000000000`; `tick = () => 0`.
 
@@ -361,6 +375,14 @@ test('the sign-in button waits for six digits, then verifies and starts sync', a
   assert.equal(startSyncCalls, 1);
 });
 
+test('a first sync that fails after a good code leaves the learner signed in, with a message', async () => {
+  // verify resolves { ok: true, email: 'me@example.com' }; startSync resolves { ok: false, error: 'network' }
+  assert.equal(app.state.settings.syncOn, true);
+  assert.equal(app.state.settings.syncEmail, 'me@example.com');
+  assert.equal('syncPending' in app.state.ui, false);
+  assert.deepEqual(goCalls, ['settings']);
+});
+
 test('a wrong code says so, empties the field and changes nothing else', async () => {
   // verify resolves { ok: false, error: 'code' }
   assert.equal(note.textContent, en.syncCodeWrong);
@@ -389,11 +411,11 @@ test('another address goes back to the email field', () => { /* click data-role=
 
 - [ ] **Step 2: Run** `node --test tests/accountconfirm.test.js tests/syncsection.test.js`. Expected: FAIL, cannot find module `../src/ui/accountconfirm.js`.
 - [ ] **Step 3: Implement** `confirmAccount`, the three states of `syncSection`, the i18n keys, and add `'src/ui/accountconfirm.js'` to `SHELL`. Run `npm test`. Expected: `# fail 0` (the i18n parity test and `tests/sw.test.js` included).
-- [ ] **Step 4: Write the failing e2e** `e2e/account.mjs`, in the style of `e2e/micro.mjs` (`startServer`, `serviceWorkers: 'block'`, viewport 320 x 640). No real sign-in and no real email: route both SDK addresses (`https://esm.sh/@supabase/**` and `**/src/vendor/supabase.js*`) to a fake module. Its `createClient(url, key, options)` puts `options` on `window.__opts`, counts loads on `window.__loads`, and returns a client with a session email the section sets, `signInWithOtp` and `verifyOtp` that push their arguments onto `window.__auth` and answer what the section sets, `signOut`, and a `from('progress')` that pushes every `select` and `upsert` onto `window.__calls`. Seed `localStorage['spraakwater:v1']` with an init script. Sections and checks:
-  - `link ignored`: state `syncOn: false`, no session. Open `/#access_token=x.y.z&refresh_token=r&type=magiclink`. Check: `location.hash === ''` and `location.href` holds no `access_token`; the toast reads `syncUseCode`; `window.__loads` is undefined (the SDK was never loaded); no `localStorage` key starts with `sb-`; `__calls` is undefined. The same for `/#error=access_denied&error_code=otp_expired`.
+- [ ] **Step 4: Write the failing e2e** `e2e/account.mjs`, in the style of `e2e/micro.mjs` (`startServer`, `serviceWorkers: 'block'`, viewport 320 x 640). No real sign-in and no real email: route both SDK addresses (`https://esm.sh/@supabase/**` and `**/src/vendor/supabase.js*`) to a fake module (answered with `access-control-allow-origin: *` and a JavaScript content type; `e2e/smoke.mjs:133` has the pattern). Its `createClient(url, key, options)` puts `options` on `window.__opts`, counts loads on `window.__loads`, and returns a client with a session email the section sets, `signInWithOtp` and `verifyOtp` that push their arguments onto `window.__auth` and answer what the section sets, `signOut`, and a `from('progress')` that pushes every `select` and `upsert` onto `window.__calls`. Seed `localStorage['spraakwater:v1']` with an init script. Sections and checks:
+  - `link ignored`: state `syncOn: false`, no session. Open `/#access_token=x.y.z&refresh_token=r&type=magiclink`. Check: `location.hash === ''` and `location.href` holds no `access_token`; the toast reads `syncUseCode` (a toast shows for 2.2 s, `src/app.js:280`, so the copy is short); `window.__loads` is undefined (the SDK was never loaded); no `localStorage` key starts with `sb-`; `__calls` is undefined. The same for `/#error=access_denied&error_code=otp_expired`.
   - `link ignored while signed in`: state `syncOn: true, syncEmail: 'me@example.com'`, session `me@example.com`. Open with the same hash. Check: the hash is gone; `__opts.auth.detectSessionInUrl === false`; the first two `__calls` are a `select` then an `upsert`; `settings.syncEmail` is still `me@example.com`; no sheet.
   - `code`: state signed out. In Settings type `Me@Example.com`, tap send. Check: `__auth[0]` is `['otp', { email: 'me@example.com', options: { shouldCreateUser: true } }]`; the code field is visible with `inputmode="numeric"` and `autocomplete="one-time-code"`; the resend button is disabled; no horizontal scroll; every control is at least 44 px high. Then `page.goto('/')` and open Settings again (the learner went to the mail app and the page was thrown away): the code field is there, the line names `me@example.com`, resend is still disabled. Type `123 456`, tap sign in. Check: `__auth[1]` is `['verify', { email: 'me@example.com', token: '123456', type: 'email' }]`; the first two `__calls` are a `select` then an `upsert`; `settings.syncOn === true`; `settings.syncEmail === 'me@example.com'`; `ui.syncPending` is gone; the upserted state has no `settings`, `ui` or `plan` key.
-  - `wrong code`: `verifyOtp` answers `{ data: { session: null }, error: { status: 403, code: 'otp_expired', message: 'Token has expired or is invalid' } }`. Check: the note reads `syncCodeWrong`; the field is empty and has focus; `__calls` is empty; `syncOn === false`. Then let `verifyOtp` answer a session and type the code again: sync starts (an expired or mistyped code never locks the learner out).
+  - `wrong code`: `verifyOtp` answers `{ data: { session: null }, error: { status: 403, code: 'otp_expired', message: 'Token has expired or is invalid' } }`. Check: the note reads `syncCodeWrong`; the field is empty and has focus; `__calls` is empty; `syncOn === false`. Then let `verifyOtp` answer a session and type the code again: sync starts (an expired or mistyped code never locks the learner out). Last, `verifyOtp` answers a session while the first `select` fails: Settings shows the signed-in card with `syncFailed` and the Sync now button, not the email field; `settings.syncOn === true`.
   - `resend`: with `page.clock.install()`. Right after a send the resend button is disabled and its label counts down; `page.clock.fastForward(61000)`; it is enabled; tap; `__auth` holds a second `otp` call; the button is disabled again. With `signInWithOtp` answering `{ error: { status: 429, message: 'rate limit' } }`: the note reads `syncRateLimit`.
   - `another address`: tap it. Check: the email field shows; `ui.syncPending` is gone.
   - `existing`: state `syncOn: true, syncEmail: 'me@example.com'`, session `Me@Example.com`, no hash. Check: no sheet; no code field in Settings; the first two `__calls` are a `select` then an `upsert`. The learner who was signed in stays signed in.
@@ -403,7 +425,7 @@ test('another address goes back to the email field', () => { /* click data-role=
 - [ ] **Step 7: Run** `node e2e/account.mjs`, `node e2e/micro.mjs`, `node e2e/look.mjs`, `npm test`. Expected: each exits 0; `# fail 0`.
 - [ ] **Step 8: Commit** `git add src/ui/accountconfirm.js src/ui/sync.js src/app.js src/i18n.js sw.js styles.css tests e2e/account.mjs .github/workflows/pages.yml && git commit -m "Sign in with a code from the email; a login link in the address bar does nothing"`.
 
-**Push A** (integrator). **Not before step 1 of "Steps for Merijn" is done** (the email must carry the code, or nobody can sign in after this push); ask him and wait for his yes. Then bump `CACHE`, run the checks of Global Constraints plus `node e2e/account.mjs`, push. After the deploy, ask Merijn to sign in once on his phone with a code (this is the only proof that the real email and the real `verifyOtp` work; no test can send a real email), and tell him in one line that a device may ask once which account it syncs with. A week after Push A, remind him of step 2 of "Steps for Merijn". **Rollback:** `git revert` the commits of Tasks 1 and 2, bump `CACHE`, push; the email still carries the link until step 2, so the old sign-in works again.
+**Push A** (integrator). **Not before steps 1 to 3 of "Steps for Merijn" are done** (the email must carry the code, or nobody can sign in after this push); ask him and wait for his yes. Then bump `CACHE`, run the checks of Global Constraints plus `node e2e/account.mjs`, push. After the deploy, ask Merijn to sign in once with his own address and once with an address never used before (step 3 of "Steps for Merijn"; this is the only proof that the real email and the real `verifyOtp` work on both paths; no test can send a real email), and tell him in one line that a device may ask once which account it syncs with. A week after Push A, remind him of step 4 of "Steps for Merijn". **Rollback:** `git revert` the commits of Tasks 1 and 2, bump `CACHE`, push; the email still carries the link until step 4, so the old sign-in works again.
 
 ---
 
@@ -576,7 +598,8 @@ And `tests/statesize.test.js`, which shows that an honest device stays far under
 test('a device with every list at its cap syncs well under the limit', () => {
   // build a state with every cap filled: 200 history entries, 200 sessions per subject, 200 events with
   // full reflections, the voice log at its cap, friend asks and ratings, and every lesson of every module
-  // in the content index done, with checks, tests, medals and plans; strings at their maximum length
+  // in the content index done, with checks, tests, medals and plans; strings at their maximum length.
+  // The caps live in src/core/sync.js:10-14 and :87, and FILMS_SEEN_CAP in src/core/badges.js.
   assert.ok(JSON.stringify(syncable(state)).length < 524288);     // half the limit
 });
 ```
@@ -768,13 +791,13 @@ test('newNonce does not use Math.random', () => {
 
 **Files:**
 - Create: `src/core/framed.js`, `src/core/frameguard.js`, `tests/framed.test.js`, `tests/fixtures/framed.html`, `e2e/framed.mjs`
-- Modify: `src/app.js` (its first line), `src/i18n.js` is not touched (the guard runs before anything else loads, so its two lines of copy live in `framed.js`), `sw.js` (`SHELL`: both new files)
+- Modify: `src/app.js` (its first line), `sw.js` (`SHELL`: both new files), `.github/workflows/pages.yml` and `tests/workflow.test.js` (one more e2e step, see Task 0). `src/i18n.js` is not touched: the guard runs before any other module is evaluated, so its two lines of copy live in `framed.js`.
 
 **Interfaces:**
 - Produces, from `src/core/framed.js` (no import):
   - `isFramed(win = window): boolean`: `win.top !== win.self`; if reading `win.top` throws, `true`.
   - `refuseFrame(doc = document, href = location.origin + location.pathname): void`: empties `doc.body` and puts in one paragraph and one link, both as text nodes: `Vantage Point does not open inside another page.` / `Vantage Point opent niet binnen een andere pagina.` and a link `Open Vantage Point` with `href` and `target="_top"`, `rel="noopener"`. No markup from strings.
-- `src/core/frameguard.js`, three lines: import the two, and `if (isFramed()) { refuseFrame(); throw new Error('framed'); }`. `src/app.js` imports it as its **first** import (`import './core/frameguard.js';`). Modules are evaluated in import order, so when the guard throws, no other module of the app runs: no state is read, no screen is drawn, no sync starts. The app's own film and figure frames are children of the app, not the app in a frame, and are not affected.
+- `src/core/frameguard.js`, three lines: import the two, and `if (isFramed()) { refuseFrame(); throw new Error('framed'); }`. `src/app.js` imports it as its **first** import (`import './core/frameguard.js';`). Modules are evaluated in import order, so when the guard throws, no other module of the app is evaluated (they are still downloaded: a browser fetches the whole static import graph first): no state is read, no screen is drawn, no sync starts. The app's own film and figure frames are children of the app, not the app in a frame, and are not affected.
 - This is the guard in code that Merijn chose. It does not replace a `frame-ancestors` header (a meta tag cannot set one) and does nothing for a first visit over http; both would need a server in front of the site, which was not chosen.
 
 - [ ] **Step 1: Write the failing tests.** `tests/framed.test.js`:
@@ -802,10 +825,10 @@ test('the guard is the first thing the app loads', () => {
 
 - [ ] **Step 2: Run** `node --test tests/framed.test.js`. Expected: FAIL, cannot find module `../src/core/framed.js`.
 - [ ] **Step 3: Implement** the three files' worth of code and add both new files to `SHELL`. `tests/fixtures/framed.html` is a bare page with `<iframe src="/" title="app"></iframe>`.
-- [ ] **Step 4: Write and run the e2e** `e2e/framed.mjs`: open `tests/fixtures/framed.html`. In the inner frame: the refusal text is visible, the link has `target="_top"`, `window.__app` is undefined, `#app` is empty, and the frame made no request for `src/i18n.js` (nothing after the guard loaded). Then open `/` at the top level: `window.__app` exists and no refusal text shows. And inside the app, a film frame still says hello (the guard does not hit the app's own frames). Run `node e2e/framed.mjs`, `node e2e/micro.mjs`, `node e2e/look.mjs`, `npm test`. Expected: each exits 0; `# fail 0`.
-- [ ] **Step 5: Commit** `git add src/core/framed.js src/core/frameguard.js src/app.js sw.js tests/framed.test.js tests/fixtures/framed.html e2e/framed.mjs && git commit -m "The app refuses to run inside another site's page"`.
+- [ ] **Step 4: Write and run the e2e** `e2e/framed.mjs`: open `tests/fixtures/framed.html`. In a fresh context, in the inner frame: the refusal text is visible, the link has `target="_top"`, `window.__app` is undefined, `#app` has no child, `localStorage` has no key `spraakwater:v1` after the framed load, `navigator.serviceWorker.getRegistrations()` is empty in the frame, and the only page error is `framed`. Then open `/` at the top level: `window.__app` exists and no refusal text shows. And inside the app, a film frame still says hello (the guard does not hit the app's own frames). Add the step `node e2e/framed.mjs` to the `e2e` job of `pages.yml` and to `GATE` in `tests/workflow.test.js`. Run `node e2e/framed.mjs`, `node e2e/micro.mjs`, `node e2e/look.mjs`, `npm test`. Expected: each exits 0; `# fail 0`.
+- [ ] **Step 5: Commit** `git add src/core/framed.js src/core/frameguard.js src/app.js sw.js tests/framed.test.js tests/workflow.test.js tests/fixtures/framed.html e2e/framed.mjs .github/workflows/pages.yml && git commit -m "The app refuses to run inside another site's page"`.
 
-**Push B** (integrator): Tasks 3 to 8 and 11 merged, `CACHE` bumped once, all checks plus `node e2e/account.mjs`. After the deploy, open the app once on a phone and tap "Sync now"; it must say when it last synced. **Rollback:** `git revert` the commit of Task 4 (the only task of this push that changes how the app loads), bump `CACHE`, push. The Task 3 migration is applied after this push, by the integrator block of Task 3; the Task 5 migration follows it, by the integrator block of Task 5.
+**Push B** (integrator): Tasks 3 to 8 and 11 merged, `CACHE` bumped once, all checks plus `node e2e/account.mjs`. After the deploy, open the site in a browser tab and as the installed app: both show the home screen (a false alarm of the frame guard would show the refusal to everyone). Then tap "Sync now" on a phone; it must say when it last synced. **Rollback:** `git revert` the commits of Task 4 and Task 11 (the two tasks of this push that change how the app loads), bump `CACHE`, push. The Task 3 migration is applied after this push, by the integrator block of Task 3; the Task 5 migration follows it, by the integrator block of Task 5.
 
 **Before Push C:** the final opus review of the whole branch (Tasks 0 to 9 and 11), so it comes before the riskiest push and not after three of them.
 
@@ -951,7 +974,7 @@ test('the client still accepts the options the app passes', async () => {
   assert.equal(c.auth.flowType, 'implicit');
   assert.equal(c.auth.storageKey, 'sb-ysybqtdzcutmyabfwijl-auth-token');
   assert.equal((await c.auth.getSession()).data.session, null);
-  for (const m of ['signInWithOtp', 'signOut', 'getSession']) assert.equal(typeof c.auth[m], 'function');
+  for (const m of ['signInWithOtp', 'verifyOtp', 'signOut', 'getSession']) assert.equal(typeof c.auth[m], 'function');
 });
 test('a session stored by the old version is read by the new one', async () => {
   // memoryStorage() seeded under the storage key with { access_token: 'x.y.z', refresh_token: 'r', token_type: 'bearer',
@@ -978,7 +1001,7 @@ test('a session stored by the old version is read by the new one', async () => {
 ## Decided (21 Dec)
 
 - **Deploys (F4):** a stronger automatic gate, no human tap. Task 0. Until it lands, pushes are gated by the local checks only.
-- **Sign-in (F1):** a 6-digit code instead of the login link. Tasks 1 and 2, and the steps below. PKCE is not built: with no link there is nothing to bind.
+- **Sign-in (F1):** a 6-digit code instead of the login link. Tasks 1 and 2, and the steps below. The app keeps the code field for an hour; if the project's code lifetime is shorter, the learner gets the wrong-or-expired message and asks for a new one. PKCE is not built: with no link there is nothing to bind.
 - **Framing (F8):** a guard in the app's own code. Task 11. No Cloudflare in front of the site.
 - **Size limit (F5):** applied to the live database after the size check. Task 5; the integrator applies it with the Supabase migration tool once `tests/statesize.test.js` is green and the largest live row is under a quarter of the limit.
 
@@ -986,7 +1009,7 @@ test('a session stored by the old version is read by the new one', async () => {
 
 Code cannot do these, and no agent opens the Supabase dashboard. Both are in Supabase: Authentication, Emails, Templates.
 
-**Step 1, before Push A (the integrator waits for your yes).** Change two templates, "Magic Link" and "Confirm signup" (the second is what a new learner may get the first time), to the same text. It shows the code and, for now, still the link, so the version of the app that is live today keeps working until the new one is out.
+**Step 1, before Push A (the integrator waits for your yes on steps 1 to 3).** Change two templates, "Magic Link" and "Confirm signup" (the second is what a new learner may get the first time), to the same text. It shows the code and, for now, still the link, so the version of the app that is live today keeps working until the new one is out.
 
 Subject:
 
@@ -1008,6 +1031,12 @@ Message body:
 
 Then check one setting, under Authentication, Sign In / Providers, Email: "Email OTP Length" is 6. The app only accepts six digits.
 
-**Step 2, a week after Push A (the integrator reminds you).** Take the last line out of both templates, the one with `{{ .ConfirmationURL }}`. From then on the email holds no link at all, so nobody can be talked into tapping one.
+**Step 2, before Push A: which mail service sends the code, and how many an hour?** Look under Authentication, Emails, SMTP Settings: is "Enable Custom SMTP" on or off? And under Authentication, Rate Limits: what is the number for emails sent per hour? Tell the integrator both.
+- With Supabase's built-in mail service (custom SMTP off) the whole project may send only a few emails an hour, for all learners together. A code flow asks for more emails than the link did, because every "Send a new code" is one more. So with the built-in service "Send a new code" will often answer with the message "Too many login emails in a short time", and a second learner who signs in in the same hour may get nothing. The app handles this (it shows that message and the first code keeps working until it expires), but it is a real limit while only a few people sign in per hour.
+- Recommended as a later step, not needed for Push A: your own SMTP service (for example Resend, Postmark or Brevo; a free plan is enough at this size). That lifts the limit to what you set and sends the email from your own domain. It is a setting in the same screen plus a DNS record; no code changes.
+
+**Step 3, after step 1 and before Push A: try both kinds of email.** In the live app, ask for a login email for your own address and for an address that has never been used (for example yourname+test@ your own domain or mail service). Both emails must show six digits. A new address gets the "Confirm signup" template, a known one the "Magic Link" template, so this checks both. With the built-in mail service, leave some minutes between the two. After Push A, sign in once with each.
+
+**Step 4, a week after Push A (the integrator reminds you).** Take the last line out of both templates, the one with `{{ .ConfirmationURL }}`. From then on the email holds no link at all, so nobody can be talked into tapping one. It also ends a nuisance of the week in between: a mail scanner that opens the link uses up the token, and the code in the same email then fails.
 
 **After Push A and after Push D:** sign in once on your phone with a code, and tap "Sync now". That is the only proof that the real email arrives and the real code is accepted.
