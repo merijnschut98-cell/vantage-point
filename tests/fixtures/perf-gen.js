@@ -3,7 +3,8 @@ import fs from 'node:fs';
 import { lessonAlias } from '../../src/content/courses/aliases.js';
 import { wavesAt, modulesAt } from './perf-waves-synthetic.js';
 
-export const BEFORE = JSON.parse(fs.readFileSync(new URL('./perf-before.json', import.meta.url), 'utf8'));
+const deepFreeze = (o) => { if (o && typeof o === 'object' && !Object.isFrozen(o)) { Object.freeze(o); Object.values(o).forEach(deepFreeze); } return o; };
+export const BEFORE = deepFreeze(JSON.parse(fs.readFileSync(new URL('./perf-before.json', import.meta.url), 'utf8')));
 export const SEEDS = [1, 2, 3, 5, 8, 13, 21, 34];
 
 export const mem = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, v) }; };

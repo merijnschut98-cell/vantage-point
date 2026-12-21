@@ -75,7 +75,9 @@ test('perf-before.json: boxes, dues and the pins later tasks rest on', () => {
   assert.deepEqual([...boxes('nl')].sort(), [1, 2, 3, 4, 5, 6]);
   assert.deepEqual([...boxes('en')].sort(), [1, 2, 3, 4, 5, 6]);
   assert.equal(BEFORE.today, '2027-01-10');
-  assert.equal(BEFORE.now, new Date(2027, 0, 10, 12, 0, 0).getTime());
+  assert.equal(BEFORE.now, Date.UTC(2027, 0, 10, 12, 0, 0)); // a fixed instant, the same in every zone
+  const local = new Date(BEFORE.now); // and its day is `today` in every zone from Los Angeles to Amsterdam
+  assert.equal(`${local.getFullYear()}-${String(local.getMonth() + 1).padStart(2, '0')}-${String(local.getDate()).padStart(2, '0')}`, BEFORE.today);
   const old = Object.entries(rv).filter(([key]) => key.includes('|pm.perform.'));
   const dues = old.map(([, r]) => r.due).filter(Boolean).sort();
   assert.ok(dues[0] >= addDays(BEFORE.today, -10) && dues[dues.length - 1] <= addDays(BEFORE.today, 40));
