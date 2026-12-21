@@ -1,4 +1,4 @@
-// perf.kpis (Nederlands), onderwerp define (K4), DRAFT: Basis, Gevorderd en Expert; Werkkennis is de oude pm.perform.kpicard. Expert (perf.kpis.dictionary) is geschreven onder het aanbevolen antwoord op open punt 3 (optie a: toolneutraal met één Power BI-voorbeeld); Merijn heeft nog niet geantwoord.
+// perf.kpis (Nederlands), onderwerp define (K4), DRAFT: Basis, Gevorderd en Expert; Werkkennis is de oude pm.perform.kpicard. Expert (perf.kpis.dictionary) is geschreven onder antwoord 3a op open punt 3 (Merijn, 21 dec): toolneutrale lessen met één Power BI-voorbeeld, alleen in deze Expert-les.
 export default {
   lessons: [
     {
