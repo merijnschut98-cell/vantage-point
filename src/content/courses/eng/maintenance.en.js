@@ -233,12 +233,11 @@ export default {
       said: 'What engineers say: “Half of our breakdowns come in the week after the preventive service. We’re not preventing failures, we’re causing them.”',
       recall: [
         {
-          q: 'Of 40 pump failures last year, 26 happened within three weeks after a maintenance intervention. What share is that, in %?',
-          number: 65,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Failures soon after an intervention, divided by all failures, as a percentage.',
-          why: '26 / 40 = 65%: a strong hint of maintenance-induced failure.',
+          q: 'A plant wants to test whether the sleeve bearings on its conveyor rollers wear out with age. The CMMS lists every roller failure with its calendar date and nothing else. Which extra fact per failure makes the data usable for a Weibull fit?',
+          options: ['The date on which the first roller at that position was installed in the plant', 'The repair cost of that failure, so that expensive ones carry more weight', 'The hours that roller ran between its latest swap and the moment it failed', 'The month of the failure, so that seasonal peaks stand out in the data'],
+          answer: 'The hours that roller ran between its latest swap and the moment it failed',
+          hint: 'Think of a roller swapped half a year ago: where does its clock start?',
+          why: 'A fit needs an age at failure for each failure, and a swapped part starts again from zero. A calendar date alone gives no age.',
         },
         {
           q: 'A Weibull analysis of a part’s failures gives a shape factor β = 3.5. What does that suggest?',
@@ -380,12 +379,11 @@ export default {
       said: 'What engineers say: “It went from 1.9 to 3.4 in two months and you can see the outer race frequency. Order the bearing, we swap it in the May stop.”',
       recall: [
         {
-          q: 'The P-F interval for a gearbox failure is 8 weeks. Using the usual rule (inspect at half the P-F interval), what is the longest time you may leave between two inspections, in weeks?',
-          number: 4,
-          tolerance: 0.5,
-          unit: 'weeks',
-          hint: 'Apply the rule from the question: halve the P-F interval.',
-          why: '8 / 2 = 4 weeks. Checking at half the P-F interval gives you at least one chance to see it, and time left to act.',
+          q: 'A cooling-water pump still runs and sounds normal, but it can no longer deliver the flow the process needs, so the product runs warm. Where is the pump on the P-F line?',
+          options: ['Between P and F: the pump has not failed as long as it keeps turning', 'At P: the first sign is now visible, so the pump has just started to fail', 'Before P: no method could pick up anything wrong with this pump yet', 'At F: its duty is no longer met, though the shaft keeps turning'],
+          answer: 'At F: its duty is no longer met, though the shaft keeps turning',
+          hint: 'Ask what the process gets from this pump, not whether it still turns.',
+          why: 'F is the functional failure: the point where the machine no longer does its job, even if it still runs. The pump is already there, so the window to act has closed.',
         },
         {
           q: 'Which method finds a loose connection on one phase of a circuit breaker in an electrical cabinet?',
@@ -1298,12 +1296,11 @@ export default {
           why: 'A very small backlog can mean the crew runs out of known work, not that nothing needs doing. Work that is never found is never written down.',
         },
         {
-          q: '120 preventive jobs were planned this month, and 84 were done on time. What is the PM compliance, in %?',
-          number: 70,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Jobs done on time divided by jobs planned, as a percentage.',
-          why: '84 / 120 = 70%, well under a target of 90%.',
+          q: 'A plant’s maintenance backlog has kept growing for months and now stands well above six weeks of crew time. What do you expect to see in its PM compliance?',
+          options: ['A fall: urgent repairs push preventive jobs back past their due dates', 'No change: preventive jobs are planned apart from it, so they stay on time', 'A rise: a long backlog shows the crew is busy, so more jobs are done on time', 'No link: the score reflects how well the jobs are done, not when'],
+          answer: 'A fall: urgent repairs push preventive jobs back past their due dates',
+          hint: 'Where do the crew’s hours go when urgent work keeps arriving?',
+          why: 'A crew that is behind answers breakdowns first, so planned preventive jobs are postponed and fewer are done on time.',
         },
         {
           q: 'A plant ranks its assets on criticality. Which of these assets most likely gets class A?',
@@ -1917,12 +1914,11 @@ export default {
       said: 'What engineers say: “The MTTR looks bad, but the repair itself is twenty minutes. The rest is waiting for the part from the stores on the other site.”',
       recall: [
         {
-          q: 'A press runs 750 hours and has 15 breakdowns in that time. What is the MTBF, in hours?',
-          number: 50,
-          tolerance: 0.5,
-          unit: 'hours',
-          hint: 'MTBF is running hours divided by the number of breakdowns.',
-          why: 'MTBF = running time / failures = 750 / 15 = 50 hours.',
+          q: 'Line A stops often but is running again within minutes. Line B rarely stops, but each stop takes days to repair. Where does each line most need work?',
+          options: ['A needs faster repairs when they occur, B needs fewer failures in the first place', 'A needs fewer failures in the first place, B needs faster repairs when they occur', 'A and B both need faster repairs, because repairing is what maintenance does', 'A and B need nothing, as the short stops make up for the long ones'],
+          answer: 'A needs fewer failures in the first place, B needs faster repairs when they occur',
+          hint: 'Compare how often each line stops with how long a stop takes.',
+          why: 'Line A has a low MTBF and a short MTTR, so reliability is its problem. Line B has a high MTBF and a long MTTR, so maintainability is its problem.',
         },
         {
           q: 'Why is the availability inside OEE usually lower than the availability from MTBF / (MTBF + MTTR)?',

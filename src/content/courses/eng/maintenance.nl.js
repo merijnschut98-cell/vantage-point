@@ -238,12 +238,11 @@ export default {
       said: 'Wat engineers zeggen: “De helft van onze storingen komt in de week na het preventief onderhoud. We voorkomen geen storingen, we veroorzaken ze.”',
       recall: [
         {
-          q: 'Van de 40 pompstoringen vorig jaar gebeurden er 26 binnen drie weken na een onderhoudsingreep. Welk deel is dat, in %?',
-          number: 65,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Storingen kort na een ingreep gedeeld door alle storingen, als percentage.',
-          why: '26 / 40 = 65%: een sterke aanwijzing voor storingen door onderhoud.',
+          q: 'Een fabriek wil nagaan of de glijlagers van haar rollenbanen slijten met de leeftijd. Het CMMS toont per rolstoring alleen de kalenderdatum. Welk extra gegeven per storing maakt de data bruikbaar voor een Weibull-analyse?',
+          options: ['De datum waarop de eerste rol op die plek in de fabriek is geplaatst', 'De reparatiekosten van die storing, zodat dure storingen zwaarder wegen', 'De draaiuren van die rol tussen de laatste wissel en het uitvallen', 'De maand van de storing, zodat seizoenspieken in de data opvallen'],
+          answer: 'De draaiuren van die rol tussen de laatste wissel en het uitvallen',
+          hint: 'Denk aan een rol die een half jaar geleden is gewisseld: waar begint zijn klok?',
+          why: 'De analyse heeft per storing een leeftijd nodig, en een gewisseld onderdeel begint weer bij nul. Een kalenderdatum alleen geeft geen leeftijd.',
         },
         {
           q: 'Een Weibull-analyse van de storingen van een onderdeel geeft een vormfactor β = 3,5. Wat zegt dat?',
@@ -388,12 +387,11 @@ export default {
       said: 'Wat engineers zeggen: “Van 1,9 naar 3,4 in twee maanden en je ziet de buitenringfrequentie. Bestel het lager, we wisselen hem in de stop van mei.”',
       recall: [
         {
-          q: 'Het P-F-interval voor een storing in een tandwielkast is 8 weken. Hoeveel weken mag er volgens de vuistregel (inspecteer op de helft van het P-F-interval) hoogstens tussen twee inspecties zitten?',
-          number: 4,
-          tolerance: 0.5,
-          unit: 'weken',
-          hint: 'Pas de regel uit de vraag toe: halveer het P-F-interval.',
-          why: '8 / 2 = 4 weken. Meten op de helft van het P-F-interval geeft je minstens één kans om het te zien, en tijd om te handelen.',
+          q: 'Een koelwaterpomp draait nog en klinkt normaal, maar levert niet meer de flow die het proces nodig heeft, waardoor het product warm wordt. Waar staat de pomp op de P-F-lijn?',
+          options: ['Tussen P en F: de pomp is niet defect zolang ze blijft draaien', 'Bij P: het eerste signaal is nu zichtbaar, dus de pomp begint net te falen', 'Vóór P: een methode kan aan deze pomp nu nog niets vaststellen', 'Bij F: haar taak wordt niet meer vervuld, ook al is ze in beweging'],
+          answer: 'Bij F: haar taak wordt niet meer vervuld, ook al is ze in beweging',
+          hint: 'Kijk naar wat het proces van de pomp krijgt, niet of ze nog draait.',
+          why: 'F is het functionele falen: het punt waarop de machine haar werk niet meer doet, ook al draait ze nog. De pomp is daar al, dus het venster om te handelen is dicht.',
         },
         {
           q: 'Welke methode vindt een losse verbinding op één fase van een vermogensschakelaar in een elektrische kast?',
@@ -1312,12 +1310,11 @@ export default {
           why: 'Een erg kleine backlog kan betekenen dat de ploeg geen bekend werk meer heeft, niet dat er niets hoeft. Werk dat niet gevonden wordt, wordt ook niet opgeschreven.',
         },
         {
-          q: 'Deze maand waren 120 preventieve taken gepland, en 84 zijn op tijd gedaan. Wat is de PM-compliance, in %?',
-          number: 70,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Op tijd gedane taken gedeeld door geplande taken, als percentage.',
-          why: '84 / 120 = 70%, ruim onder een doel van 90%.',
+          q: 'Het onderhoudsbacklog van een fabriek groeit al maanden en staat nu ruim boven de zes weken crewtijd. Wat verwacht je van de PM-compliance?',
+          options: ['Een daling: spoedreparaties schuiven preventieve klussen voorbij hun streefdatum', 'Geen verandering: preventieve klussen worden los ervan gepland, dus ze blijven op tijd', 'Een stijging: een lang backlog toont dat de ploeg druk is, dus meer klussen zijn op tijd klaar', 'Geen verband: de score zegt hoe goed klussen zijn gedaan, niet wanneer'],
+          answer: 'Een daling: spoedreparaties schuiven preventieve klussen voorbij hun streefdatum',
+          hint: 'Waar gaan de uren van de ploeg heen als er steeds spoedwerk binnenkomt?',
+          why: 'Een ploeg die achterloopt pakt eerst de storingen aan, dus geplande preventieve klussen schuiven op en minder ervan zijn op tijd klaar.',
         },
         {
           q: 'Een fabriek rangschikt haar assets op kritikaliteit. Welke van deze assets krijgt waarschijnlijk klasse A?',
@@ -1936,12 +1933,11 @@ export default {
       said: 'Wat engineers zeggen: “De MTTR ziet er slecht uit, maar de reparatie zelf is twintig minuten. De rest is wachten op het onderdeel uit het magazijn op de andere locatie.”',
       recall: [
         {
-          q: 'Een pers draait 750 uur en heeft in die tijd 15 storingen. Wat is de MTBF, in uren?',
-          number: 50,
-          tolerance: 0.5,
-          unit: 'uur',
-          hint: 'MTBF is draaiuren gedeeld door het aantal storingen.',
-          why: 'MTBF = draaitijd / storingen = 750 / 15 = 50 uur.',
+          q: 'Lijn A staat vaak stil maar loopt binnen enkele minuten weer. Lijn B staat zelden stil, maar elke storing duurt dagen om te herstellen. Waar heeft elke lijn het meest aan?',
+          options: ['A moet sneller worden hersteld als het mis gaat, B moet minder storingen krijgen', 'A moet minder storingen krijgen, B moet sneller worden hersteld als het mis gaat', 'A en B moeten allebei sneller worden hersteld, want repareren is het werk van onderhoud', 'A en B hebben niets nodig, want de korte stops wegen op tegen de lange'],
+          answer: 'A moet minder storingen krijgen, B moet sneller worden hersteld als het mis gaat',
+          hint: 'Vergelijk hoe vaak elke lijn stilstaat met hoe lang een stop duurt.',
+          why: 'Lijn A heeft een lage MTBF en een korte MTTR: betrouwbaarheid is het probleem. Lijn B heeft een hoge MTBF en een lange MTTR: onderhoudbaarheid is het probleem.',
         },
         {
           q: 'Waarom is de beschikbaarheid in de OEE meestal lager dan de beschikbaarheid uit MTBF / (MTBF + MTTR)?',
