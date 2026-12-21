@@ -1,4 +1,4 @@
-// perf.kpis (English), topic define (K4), DRAFT: Basis, Gevorderd and Expert; Werkkennis is the old pm.perform.kpicard. Expert (perf.kpis.dictionary) is written under the recommended answer to open point 3 (option a: tool-neutral with one Power BI example); Merijn has not answered yet.
+// perf.kpis (English), topic define (K4), DRAFT: Basis, Gevorderd and Expert; Werkkennis is the old pm.perform.kpicard. Expert (perf.kpis.dictionary) is written under answer 3a to open point 3 (Merijn, 21 Dec): tool-neutral lessons with one Power BI example, in this Expert lesson only.
 export default {
   lessons: [
     {
