@@ -336,12 +336,15 @@ export default {
           "why": "Study variation is the spread of the chosen parts; if they are nearly identical, any gauge noise looks large."
         },
         {
-          "q": "A diameter has a tolerance of ±0.05 mm, so a total band of 0.10 mm. Using the rule of ten (resolution at most a tenth of the tolerance band), what is the coarsest gauge resolution you accept, in mm?",
-          "number": 0.01,
-          "tolerance": 0.001,
-          "unit": "mm",
-          "hint": "Take the full width of the tolerance band, not the plus-or-minus value, and divide by ten.",
-          "why": "0.10 mm / 10 = 0.01 mm."
+          "q": "A gauge study gives an R&R of 3% of tolerance, but the readout moves in steps of about a quarter of the tolerance band. What is the fair reading?",
+          "options": [
+            "Not proven good: coarse steps hide scatter, so the low score tells you little yet",
+            "Good: a score under 10% of tolerance settles it, whatever the readout looks like",
+            "Poor: coarse steps inflate the repeatability part of the R&R figure",
+            "Fine for control charts, but not for judging parts against the tolerance"
+          ],
+          "answer": "Not proven good: coarse steps hide scatter, so the low score tells you little yet",
+          "why": "R&R only shows scatter that the readout is fine enough to see. With steps a quarter of the band, many readings round to the same value, so scatter disappears. That is why the rule of ten asks for steps of at most a tenth of the tolerance."
         },
         {
           "q": "A gauge passes its R&R at 6% of tolerance. What can still be wrong with it?",
@@ -552,12 +555,15 @@ export default {
           "why": "Kappa corrects for chance; below about 0.4 agreement is poor."
         },
         {
-          "q": "A 100% visual inspection catches 80% of the bad parts that pass through it, so it misses 20%. 2,000 bad parts reach the inspection each month. Assume that rate holds. How many bad parts per month slip through?",
-          "number": 400,
-          "tolerance": 1,
-          "unit": "parts/month",
-          "hint": "Apply the share it misses to the monthly number.",
-          "why": "20% slip through: 0.20 × 2,000 = 400 parts per month."
+          "q": "A plant adds a 100% visual inspection after a recurring cosmetic defect, and a month later the customer still finds a few bad parts. What is the right reading?",
+          "options": [
+            "Careless inspectors: with proper training a 100% inspection finds every defect, so retrain them and carry on",
+            "Expected: people miss some defects, so the inspection only contains the problem until the cause is fixed",
+            "A second inspector on every part would bring the escapes to zero, so add one",
+            "The defect limit is too tight: if the customer finds few, the cosmetic standard can be relaxed"
+          ],
+          "answer": "Expected: people miss some defects, so the inspection only contains the problem until the cause is fixed",
+          "why": "Even good inspectors miss part of what passes, around 20% in many studies and more with fatigue and rare defects. A second inspector helps but does not make it perfect. So a 100% inspection is containment: it protects the customer while you find and remove the cause."
         },
         {
           "q": "Inspectors agree poorly on a cosmetic defect. What is the best first step?",
@@ -1837,12 +1843,15 @@ export default {
       "said": "What engineers say: “Zero rejects in 125 parts, fine. But expected overall says about 1,700 ppm, and that’s what the customer will see.”",
       "recall": [
         {
-          "q": "A sample of 300 parts has no parts out of spec. Using the rule of three, what is the approximate 95% upper bound on the defect rate, in ppm?",
-          "number": 10000,
-          "tolerance": 50,
-          "unit": "ppm",
-          "hint": "Divide three by the number of parts, then turn that fraction into parts per million.",
-          "why": "3 / 300 = 0.01; 0.01 × 1,000,000 = 10,000 ppm."
+          "q": "Two capability reports both show 0 parts out of spec: one on 60 parts, one on 600. What is the right reading?",
+          "options": [
+            "Both prove the process makes no bad parts, so the number of parts measured does not matter",
+            "Neither proves a zero rate; the 600 only rules out a higher true rate than the 60 does",
+            "The 60 is the safer evidence, since fewer parts leave less room for a hidden bad one",
+            "The 600 is the weaker evidence, since more parts give more chances to overlook a bad one"
+          ],
+          "answer": "Neither proves a zero rate; the 600 only rules out a higher true rate than the 60 does",
+          "why": "Zero found is not zero true. By the rule of three the true rate stays below about 3 divided by the number of parts: about 5% for 60 parts but 0.5% for 600. A larger sample narrows the bound; it never proves zero."
         },
         {
           "q": "The histogram has a sharp cliff right at the upper spec limit, with no parts beyond it. What is the most likely reason?",
@@ -2751,12 +2760,15 @@ export default {
       "said": "What engineers say: “Every four hours is 3,840 parts in quarantine when it goes wrong. Measure hourly and let the machine watch the cushion.”",
       "recall": [
         {
-          "q": "A line makes 450 parts an hour and the operator checks a subgroup every 1.5 hours (90 minutes). A shift starts right after a check. Up to how many parts are suspect when the next check catches it?",
-          "number": 675,
-          "tolerance": 1,
-          "unit": "parts",
-          "hint": "Multiply the hourly output by the hours between checks.",
-          "why": "450 × 1.5 = 675 parts."
+          "q": "A team halves the time between checks on a line and changes nothing else. What happens to the parts at risk when a signal comes?",
+          "options": [
+            "The worst case halves, since it grows with the time since the last good check",
+            "It stays the same, since the shift itself starts at the same moment either way",
+            "It doubles, since twice as many checks means twice as many signals to deal with",
+            "It drops to zero, since a check is now close enough to catch a shift at once"
+          ],
+          "answer": "The worst case halves, since it grows with the time since the last good check",
+          "why": "Everything made since the last good check is suspect, so the parts at risk grow with the time between checks. Halving the interval halves the worst case, though it also doubles the measuring effort."
         },
         {
           "q": "Which of these is a process parameter rather than a product characteristic?",
