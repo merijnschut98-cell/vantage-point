@@ -14,16 +14,24 @@ export default {
       ],
     },
   },
-  // perf.kpis.scorecard, part four: one goal with the four perspectives, one example number each
-  'perf.kpis.scorecard.four': {
+  // perf.kpis.shape, part depth: unequal depth, only the biggest branch (finding the cause) is split further
+  'perf.kpis.shape.depth': {
     kind: 'tree',
     root: {
-      label: L('delivering reliably', 'betrouwbaar leveren'),
+      label: L('duration of a power outage', 'duur van een stroomstoring'),
       children: [
-        { label: L('financial', 'financieel'), children: [{ label: L('margin per order', 'marge per order') }] },
-        { label: L('customer', 'klant'), children: [{ label: L('delivery reliability against the requested date', 'leverbetrouwbaarheid tegen de gevraagde datum') }] },
-        { label: L('internal processes', 'interne processen'), children: [{ label: L('scrap on the press line', 'uitval in de perslijn') }] },
-        { label: L('learning and growth', 'leren en groeien'), children: [{ label: L('the share of operators who can change over on their own', 'het aandeel operators dat zelfstandig kan omstellen') }] },
+        { label: L('detecting the fault', 'de storing ontdekken') },
+        { label: L('travel', 'reistijd') },
+        {
+          label: L('finding the cause', 'de oorzaak vinden'),
+          children: [
+            { label: L('information from the control room', 'informatie uit de verkeersleiding') },
+            { label: L('remote diagnosis', 'diagnose op afstand') },
+            { label: L('the crew on site', 'de ploeg ter plaatse') },
+          ],
+        },
+        { label: L('repair', 'herstel') },
+        { label: L('switching back', 'terugschakelen') },
       ],
     },
   },

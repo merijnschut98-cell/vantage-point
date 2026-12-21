@@ -720,3 +720,13 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-21 | Deck Task 3: motion kit (build + 1 fix round) | sonnet | 18 | 5m 4s | 122k | 8e4fe0d |
 | 2026-12-21 | Deck Task 3 review | opus | 6 | 58s | 119k | 1 Important (card-off under reduced motion), 8 minor |
 | 2026-12-18 | Render: 12 films (gridplanning flex, redundancy; pm.agile.wip; quality variation, spc, capability; maintenance.condition; spc.tampering; lines buffers, oee_auto, pokayoke, robotbasics) | sonnet | ~60 | ~4 h | n/a | all 24 guards pass, no sentence changed; two nl beats (flex s9, wip s31) re-synthesised once for a 0.42 s comma pause; mp4 not uploaded (R2 by Merijn) |
+| 2026-12-21 | Deck Task 2 Ken moods (build + review) | sonnet | 12 | 2m 16s | 194k | 746db48, clean |
+| 2026-12-21 | Deck Task 4 home stacks (build + 1 fix round + review + re-review) | sonnet | 52 | 54m | 538k | 07b5285, 1 Important fixed |
+| 2026-12-21 | Deck Task 5 lesson trail (build + 2 fix rounds + reviews) | sonnet | 50 | 25m | 580k | a10124b, 2 Important + layout fixed |
+| 2026-12-21 | Deck Task 7 answer sheet (build + fix + opus review + re-review) | sonnet/opus | 49 | 17m | 514k | f1b17fa, 2 Critical fixed (NodeList.find, double answer) |
+| 2026-12-21 | Deck Task 9 level-up (build + polish + review) | sonnet | 31 | 8m | 406k | 87f2513, clean |
+| 2026-12-21 | Deck Task 6 pager (build) + review | opus | 78 | 25m | 374k | 0ad8ac2; 1 Important (pointer capture) in fix |
+| 2026-12-21 | Strict fakedom NodeList | sonnet | 14 | 7m 30s | 107k | 29b5967, no src bugs |
+| 2026-12-21 | perf.kpis drafts to 21 Dec answers (build + fix) + opus review + re-review | sonnet/opus | 57 | 13m | 640k | 8c11215, 4 Important fixed |
+| 2026-12-21 | eng.flow deck readiness (build + fix) + review + re-review | sonnet | 44 | 12m | 500k | 5c2e0a5, read-and-judge rewrite |
+| 2026-12-21 | perf id migration design + opus review | opus | 61 | 15m | 404k | 3d66b13; sound with fixes, revising |

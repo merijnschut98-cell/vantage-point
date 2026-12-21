@@ -213,8 +213,360 @@ test('reduced motion: no slide class and no timers on a card change', () => {
 test('the stylesheet has the reel section on the look tokens only', () => {
   const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
   const from = css.indexOf('/* Lesson reel');
-  const sec = css.slice(from, Math.min(...['/* Deck ', '/* ---- v16 flair ----'].map((m) => css.indexOf(m, from)).filter((i) => i > 0)));
+  // the reel section only: it ends at the first Deck block (those have their own guards)
+  const sec = css.slice(from, css.indexOf('/* Deck ', from));
   assert.ok(sec.includes('.reel-card'));
   assert.match(sec, /touch-action/);
   assert.doesNotMatch(sec, /gradient|box-shadow: 0|#[0-9a-f]{3,6}\b/i);
+});
+
+// ---- Deck (plan 2026-12-21, Task 6): axis 'x', a stack whose top card follows the finger sideways ----
+const makeX = (opts = {}) => {
+  const log = [];
+  const pager = reelPager(app, { axis: 'x', onLeave: (i) => log.push(`leave${i}`), onEnter: (i) => log.push(`enter${i}`), ...opts });
+  for (let i = 0; i < 3; i++) pager.add(h('section', { class: 'card' }, `card ${i}`));
+  return { pager, log, cards: pager.el.querySelectorAll('.reel-card') };
+};
+// A horizontal touch: start, a move per step, end. ms: the time it takes (a slow drag is no flick).
+function drag(pager, x0, x1, { ms = 300, steps = [], y = 300 } = {}) {
+  const real = Date.now;
+  let t = real();
+  Date.now = () => t;
+  try {
+    pager.el.dispatch('touchstart', { touches: [{ clientX: x0, clientY: y }] });
+    for (const x of steps) pager.el.dispatch('touchmove', { touches: [{ clientX: x, clientY: y }] });
+    t += ms;
+    pager.el.dispatch('touchend', { changedTouches: [{ clientX: x1, clientY: y }] });
+  } finally { Date.now = real; }
+}
+
+test('axis x: the pager is a deck stack with one back sheet', () => {
+  const { pager, cards } = makeX();
+  assert.ok(pager.el.classList.contains('reel-x'));
+  assert.ok(pager.el.querySelector('.deck-sheet'), 'one back sheet');
+  assert.equal(pager.el.querySelectorAll('.deck-sheet').length, 1);
+  assert.equal(pager.el.querySelector('.deck-sheet').getAttribute('aria-hidden'), 'true');
+  assert.ok(cards[0].classList.contains('deck-top'));
+  assert.ok(cards[1].classList.contains('deck-under'), 'the next card waits under the top one');
+  assert.ok(!cards[2].classList.contains('deck-under'));
+  pager.destroy();
+});
+
+test('axis x: 60 px left pages forward, 60 px right pages back, 30 px left snaps back', () => {
+  const { pager, cards, log } = makeX();
+  drag(pager, 300, 240);
+  assert.equal(pager.index(), 1);
+  assert.deepEqual(log, ['leave0', 'enter1']);
+  assert.ok(cards[0].classList.contains('card-off'), 'the old top card goes off');
+  assert.ok(cards[1].classList.contains('deck-top'));
+  assert.ok(cards[1].classList.contains('card-rise'), 'the next one rises');
+  assert.ok(cards[2].classList.contains('deck-under'));
+  drag(pager, 240, 300);
+  assert.equal(pager.index(), 0);
+  assert.ok(!cards[0].classList.contains('card-off'), 'it comes back');
+  assert.ok(cards[0].classList.contains('deck-top'));
+  assert.ok(cards[1].classList.contains('deck-under'));
+  drag(pager, 300, 270);
+  assert.equal(pager.index(), 0, 'a short slow drag snaps back');
+  pager.destroy();
+});
+
+test('axis x: a vertical drag (the card scrolling) never pages', () => {
+  const { pager } = makeX();
+  const real = Date.now;
+  let t = real();
+  Date.now = () => t;
+  pager.el.dispatch('touchstart', { touches: [{ clientX: 300, clientY: 400 }] });
+  pager.el.dispatch('touchmove', { touches: [{ clientX: 290, clientY: 300 }] });
+  t += 300;
+  pager.el.dispatch('touchend', { changedTouches: [{ clientX: 250, clientY: 200 }] });
+  Date.now = real;
+  assert.equal(pager.index(), 0);
+  pager.destroy();
+});
+
+test('axis x: the top card follows a 20 px drag and the transform is cleared on snap-back', () => {
+  const { pager, cards } = makeX();
+  const real = Date.now;
+  let t = real();
+  Date.now = () => t;
+  pager.el.dispatch('touchstart', { touches: [{ clientX: 300, clientY: 300 }] });
+  pager.el.dispatch('touchmove', { touches: [{ clientX: 280, clientY: 300 }] });
+  assert.match(cards[0].style.transform, /translateX\(-20px\)/);
+  assert.ok(cards[0].classList.contains('deck-drag'), 'no transition while it follows the finger');
+  t += 300;
+  pager.el.dispatch('touchend', { changedTouches: [{ clientX: 280, clientY: 300 }] });
+  Date.now = real;
+  assert.equal(pager.index(), 0);
+  assert.equal(cards[0].style.transform, '');
+  assert.ok(!cards[0].classList.contains('deck-drag'), 'the spring back runs on the standard transition');
+  pager.destroy();
+});
+
+test('axis x: a drag that pages flings the card from where the finger left it', () => {
+  const { pager, cards } = makeX();
+  drag(pager, 300, 200, { steps: [260, 200] });
+  assert.equal(pager.index(), 1);
+  assert.equal(cards[0].style.transform, '');
+  assert.ok(cards[0].classList.contains('card-off'));
+  assert.ok(cards[0].classList.contains('deck-flung'));
+  pager.next();
+  assert.ok(!cards[1].classList.contains('deck-flung'), 'a button press sends the card off with its own animation');
+  pager.destroy();
+});
+
+test('axis x: ArrowRight and PageDown go forward, ArrowLeft and PageUp go back, ArrowDown and ArrowUp are left to the card', () => {
+  const { pager } = makeX();
+  key('ArrowRight');
+  assert.equal(pager.index(), 1);
+  key('PageDown');
+  assert.equal(pager.index(), 2);
+  key('ArrowLeft');
+  assert.equal(pager.index(), 1);
+  key('PageUp');
+  assert.equal(pager.index(), 0);
+  key('ArrowDown');
+  assert.equal(pager.index(), 0, 'ArrowDown scrolls the card, it does not page');
+  pager.destroy();
+});
+
+test('axis x: on a locked card a left swipe snaps back and shows the hint once', () => {
+  const { pager, cards } = makeX();
+  pager.lock(0, true);
+  let hints = 0;
+  const hint = pager.el.querySelector('.reel-hint');
+  let text = '';
+  Object.defineProperty(hint, 'textContent', { get: () => text, set: (v) => { if (v) hints++; text = v; }, configurable: true });
+  drag(pager, 300, 200, { steps: [280, 240, 200] });
+  assert.equal(pager.index(), 0);
+  assert.equal(cards[0].style.transform, '', 'it snaps back');
+  assert.ok(!cards[0].classList.contains('card-off'));
+  assert.equal(hints, 1);
+  assert.equal(text, 'Beantwoord eerst de vraag');
+  drag(pager, 200, 300);
+  assert.equal(pager.index(), 0, 'back from the first card stays');
+  pager.destroy();
+});
+
+test('axis x: beforeNext can take a forward gesture (the answer sheet), the card then stays', () => {
+  let taken = 0;
+  const { pager } = makeX({ beforeNext: (i) => { if (i === 0 && taken < 1) { taken += 1; return true; } return false; } });
+  pager.lock(0, true);
+  drag(pager, 300, 200);
+  assert.equal(taken, 1);
+  assert.equal(pager.index(), 0);
+  assert.equal(pager.el.querySelector('.reel-hint').textContent, '', 'no hint: the gesture did what the sheet button does');
+  pager.lock(0, false);
+  key('ArrowRight');
+  assert.equal(pager.index(), 1);
+  pager.destroy();
+});
+
+test('axis x: a horizontal wheel pages once, a vertical wheel is left to the card', () => {
+  const { pager } = makeX();
+  pager.el.dispatch('wheel', { deltaY: 120 });
+  assert.equal(pager.index(), 0);
+  pager.el.dispatch('wheel', { deltaX: 120 });
+  pager.el.dispatch('wheel', { deltaX: 120 });
+  assert.equal(pager.index(), 1);
+  pager.destroy();
+});
+
+test('axis x under reduced motion: no follow, no timers, the card still pages', () => {
+  const real = globalThis.window.matchMedia;
+  globalThis.window.matchMedia = () => ({ matches: true });
+  const set = globalThis.setTimeout;
+  let timers = 0;
+  globalThis.setTimeout = (...a) => { timers++; return set(...a); };
+  try {
+    const { pager, cards } = makeX();
+    pager.el.dispatch('touchstart', { touches: [{ clientX: 300, clientY: 300 }] });
+    pager.el.dispatch('touchmove', { touches: [{ clientX: 280, clientY: 300 }] });
+    assert.ok(!cards[0].style.transform, 'the card does not slide under the finger');
+    pager.el.dispatch('touchend', { changedTouches: [{ clientX: 200, clientY: 300 }] });
+    assert.equal(pager.index(), 1);
+    pager.prev();
+    assert.equal(timers, 0);
+    pager.destroy();
+  } finally { globalThis.setTimeout = set; globalThis.window.matchMedia = real; }
+});
+
+test('the Deck pager CSS block: before the flair marker, deck-pg-* keyframes, one easing, radius on a token', () => {
+  const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  const at = css.indexOf('/* Deck pager */');
+  const flair = css.indexOf('/* ---- v16 flair');
+  assert.ok(at > 0 && at < flair, 'the block sits before the flair marker');
+  assert.ok(css.indexOf('/* Deck ', at + 1) === -1 || css.indexOf('/* Deck ', at + 1) > flair, 'it is the last Deck block');
+  const block = css.slice(at, flair);
+  for (const c of ['.reel-x', '.deck-top', '.deck-under', '.deck-sheet', '.deck-drag', '.deck-flung', '.deck-back']) assert.ok(block.includes(c), c);
+  for (const m of block.matchAll(/@keyframes ([\w-]+)/g)) assert.match(m[1], /^deck-pg-/);
+  for (const m of block.matchAll(/cubic-bezier\([^)]*\)/g)) assert.equal(m[0], 'cubic-bezier(.2,.8,.2,1)');
+  assert.match(block, /rotate\(3deg\)/);
+  assert.match(block, /touch-action: pan-y/);
+  assert.doesNotMatch(block, /infinite|\b(forwards|both)\b|#[0-9a-f]{3,6}\b/i);
+  for (const m of block.matchAll(/border-radius: ([^;]+);/g)) assert.match(m[1], /var\(--radius|50%/);
+});
+
+test('axis x: the click that ends a sideways mouse drag is not a tap; the next one is', () => {
+  const { pager } = makeX();
+  let real = 0;
+  const ev = () => ({ detail: 1, stopped: false, stopPropagation() { this.stopped = true; }, preventDefault() {} });
+  pager.el.dispatch('pointerdown', { pointerType: 'mouse', pointerId: 1, clientX: 300, clientY: 300, buttons: 1 });
+  pager.el.dispatch('pointermove', { pointerType: 'mouse', pointerId: 1, clientX: 292, clientY: 300, buttons: 1 });
+  pager.el.dispatch('pointerup', { pointerType: 'mouse', pointerId: 1, clientX: 290, clientY: 300, buttons: 0 });
+  const e1 = ev();
+  for (const fn of pager.el.listeners.click || []) fn(e1);
+  if (!e1.stopped) real++;
+  assert.equal(real, 0, 'the drag\'s click is eaten');
+  pager.el.dispatch('touchstart', { touches: [{ clientX: 300, clientY: 300 }] });
+  const e2 = ev();
+  for (const fn of pager.el.listeners.click || []) fn(e2);
+  assert.equal(e2.stopped, false, 'a new touch starts clean');
+  pager.destroy();
+});
+
+test('axis x: a click that beforeNext makes during the swipe (the sheet button) is not eaten', () => {
+  let passed = null;
+  const { pager } = makeX({ beforeNext: () => {
+    const e = { stopped: false, stopPropagation() { this.stopped = true; }, preventDefault() {} };
+    for (const fn of pager.el.listeners.click || []) fn(e);
+    passed = !e.stopped;
+    return true;
+  } });
+  drag(pager, 300, 200, { steps: [260, 200] });
+  assert.equal(passed, true);
+  pager.destroy();
+});
+
+test('axis x: a click long after the drag is a tap again', () => {
+  const { pager } = makeX();
+  drag(pager, 300, 280, { steps: [290, 280] });
+  const real = Date.now;
+  const t0 = real();
+  Date.now = () => t0 + 5000;
+  const e = { detail: 1, stopped: false, stopPropagation() { this.stopped = true; }, preventDefault() {} };
+  try { for (const fn of pager.el.listeners.click || []) fn(e); } finally { Date.now = real; }
+  assert.equal(e.stopped, false);
+  pager.destroy();
+});
+
+// Fix round 1: a mouse drag let go outside the reel, keys after a drag, destroy.
+const mouse = (pager, type, x, extra = {}) => pager.el.dispatch(type, { pointerType: 'mouse', pointerId: 1, clientX: x, clientY: 300, buttons: 1, ...extra });
+const clickEv = (detail) => ({ detail, stopped: false, stopPropagation() { this.stopped = true; }, preventDefault() {} });
+const clickOn = (pager, e) => { for (const fn of pager.el.listeners.click || []) fn(e); return e; };
+
+test('axis x: a sideways mouse drag captures the pointer, so the up comes back to the reel; a click does not', () => {
+  const { pager } = makeX();
+  let captured = null;
+  pager.el.setPointerCapture = (id) => { captured = id; };
+  mouse(pager, 'pointerdown', 300);
+  assert.equal(captured, null, 'a press alone is not captured: its click must reach the button');
+  mouse(pager, 'pointermove', 302);
+  assert.equal(captured, null, 'nor a jitter');
+  mouse(pager, 'pointermove', 250);
+  assert.equal(captured, 1);
+  mouse(pager, 'pointerup', 200, { buttons: 0 });
+  assert.equal(pager.index(), 1);
+  pager.destroy();
+});
+
+test('axis x: a mouse drag whose up never arrives ends on the next move without a button; the card is back', () => {
+  const { pager, cards } = makeX();
+  mouse(pager, 'pointerdown', 300);
+  mouse(pager, 'pointermove', 260);
+  assert.match(cards[0].style.transform, /translateX/);
+  // let go outside the reel: no pointerup; the mouse hovers back over it
+  mouse(pager, 'pointermove', 250, { buttons: 0 });
+  assert.equal(cards[0].style.transform, '');
+  assert.ok(!cards[0].classList.contains('deck-drag'));
+  mouse(pager, 'pointermove', 150, { buttons: 0 });
+  assert.equal(cards[0].style.transform, '', 'hovering does not move the card');
+  mouse(pager, 'pointerup', 100, { buttons: 0 });
+  assert.equal(pager.index(), 0, 'nothing pages');
+  pager.destroy();
+});
+
+test('axis x: pointercancel and lostpointercapture snap the card back', () => {
+  const { pager, cards } = makeX();
+  for (const type of ['pointercancel', 'lostpointercapture']) {
+    mouse(pager, 'pointerdown', 300);
+    mouse(pager, 'pointermove', 260);
+    assert.match(cards[0].style.transform, /translateX/);
+    pager.el.dispatch(type, { pointerType: 'mouse', pointerId: 1 });
+    assert.equal(cards[0].style.transform, '', type);
+    mouse(pager, 'pointerup', 100, { buttons: 0 });
+    assert.equal(pager.index(), 0, `${type}: nothing pages`);
+  }
+  pager.destroy();
+});
+
+test('axis x: a touch swipe eats no click; after a mouse drag a keyboard click (detail 0) and a key are never eaten', () => {
+  const { pager } = makeX();
+  drag(pager, 300, 280, { steps: [290, 280], ms: 0 });
+  assert.equal(clickOn(pager, clickEv(1)).stopped, false, 'a touch swipe makes no click to eat');
+  mouse(pager, 'pointerdown', 300);
+  mouse(pager, 'pointermove', 292);
+  mouse(pager, 'pointerup', 290, { buttons: 0 });
+  assert.equal(clickOn(pager, clickEv(0)).stopped, false, 'Enter or Space on a button');
+  mouse(pager, 'pointerdown', 300);
+  mouse(pager, 'pointermove', 292);
+  mouse(pager, 'pointerup', 290, { buttons: 0 });
+  key('Shift');
+  assert.equal(clickOn(pager, clickEv(1)).stopped, false, 'a key in between clears it');
+  mouse(pager, 'pointerdown', 300);
+  mouse(pager, 'pointermove', 292);
+  mouse(pager, 'pointerup', 290, { buttons: 0 });
+  assert.equal(clickOn(pager, clickEv(1)).stopped, true, 'the drag\'s own click is eaten');
+  pager.destroy();
+});
+
+test('axis x: after a mouse drag, a key or wheel forward still presses the sheet button through beforeNext', () => {
+  let passed = [];
+  const { pager } = makeX({ beforeNext: () => { passed.push(!clickOn(pager, clickEv(1)).stopped); return true; } });
+  for (const go of [() => key('ArrowRight'), () => pager.el.dispatch('wheel', { deltaX: 120 })]) {
+    mouse(pager, 'pointerdown', 300);
+    mouse(pager, 'pointermove', 292);
+    mouse(pager, 'pointerup', 290, { buttons: 0 });
+    go();
+  }
+  assert.deepEqual(passed, [true, true]);
+  pager.destroy();
+});
+
+test('axis x: destroy() removes the click and dragstart listeners too', () => {
+  const { pager } = makeX();
+  const gone = [];
+  pager.el.removeEventListener = (type, fn) => gone.push([type, fn]);
+  pager.destroy();
+  for (const type of ['click', 'dragstart', 'pointercancel', 'lostpointercapture', 'touchmove', 'pointermove']) {
+    for (const fn of pager.el.listeners[type] || []) assert.ok(gone.some(([t, f]) => t === type && f === fn), type);
+    assert.ok((pager.el.listeners[type] || []).length > 0, `${type} was added`);
+  }
+});
+
+test('axis x: a late lostpointercapture of an old mouse drag does not end a new touch swipe', () => {
+  const { pager } = makeX();
+  mouse(pager, 'pointerdown', 300);
+  mouse(pager, 'pointermove', 295);
+  mouse(pager, 'pointerup', 295, { buttons: 0 });
+  const real = Date.now;
+  let t = real();
+  Date.now = () => t;
+  try {
+    pager.el.dispatch('touchstart', { touches: [{ clientX: 300, clientY: 300 }] });
+    pager.el.dispatch('lostpointercapture', { pointerType: 'mouse', pointerId: 1 });
+    pager.el.dispatch('pointercancel', { pointerType: 'touch', pointerId: 2 });
+    t += 300;
+    pager.el.dispatch('touchend', { changedTouches: [{ clientX: 200, clientY: 300 }] });
+  } finally { Date.now = real; }
+  assert.equal(pager.index(), 1);
+  pager.destroy();
+});
+
+test('the answer sheet is stacked above the sticky reel row, and the pager block adds no second chunky look', () => {
+  const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  assert.match(css.match(/\n\.answer-sheet \{([^}]*)\}/)[1], /z-index: [1-9]/);
+  const pager = css.slice(css.indexOf('/* Deck pager */'));
+  assert.doesNotMatch(pager.slice(0, pager.indexOf('/* ---- v16')), /btn-chunky/);
+  assert.equal((css.match(/\n\.btn-chunky \{/g) || []).length, 1);
 });

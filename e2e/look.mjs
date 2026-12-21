@@ -46,7 +46,7 @@ async function playToEnd(page) {
       if (sheetBtn) return click(sheetBtn);
       if (scope.querySelector('.quiz-review')) return click(scope.querySelector('.quiz-review .btn-primary'));
       const qEl = scope.querySelector('.quiz-card .quiz-q, .pre-card .quiz-q');
-      const primary = [...scope.querySelectorAll(scope === document ? '.screen.lesson .btn-primary' : '.btn-primary')].filter((b) => !b.hidden && !b.closest('[hidden]')).at(-1);
+      const primary = [...scope.querySelectorAll(scope === document ? '.screen.lesson .btn-primary, .screen.lesson .btn-chunky' : '.btn-primary, .btn-chunky')].filter((b) => !b.hidden && !b.closest('[hidden]')).at(-1);
       if (qEl) {
         const q = all.find((x) => x.q === qEl.textContent);
         const opts = [...scope.querySelectorAll('.opt')];
