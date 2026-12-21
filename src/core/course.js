@@ -4,7 +4,7 @@ import { updateStreak, reconcileStreak, dayKey } from './progress.js';
 import { isoWeekKey } from './boss.js';
 import { scheduleCourseReview, dueCount, maintenanceQuestion, reviewCapOf, reviewsLeft, OWNED_BOX } from './coursereview.js';
 import { lessonOf, moduleOf, MODULES, TRACKS, topicsOf, placeOf } from '../content/courses/index.js';
-import { liveLessons, isLive } from './idalias.js';
+import { liveLessons, isLive, topicsView } from './idalias.js';
 import { canonical, ALIAS_WAVES } from '../content/courses/aliases.js';
 import { mapFor } from '../content/courses/maps/index.js';
 import { TEXT_FIRST_FILMS } from '../content/courses/films/textfirst.js';
@@ -521,7 +521,7 @@ export function courseTodayPick(state, subject, lang, today, modules = MODULES, 
   const plan = openPlans(state, subject, today, modules)[0];
   if (plan) return { reason: 'apply', planId: plan.id, lessonId: plan.lessonId, moduleId: moduleOf(plan.lessonId) };
   // A real event within two days with a topic in this course: refresh it.
-  const prep = prepPick(state, subject, lang, today, modules);
+  const prep = prepPick(state, subject, lang, today, modules, waves);
   if (prep) return prep;
   // Skipped today (v18): the reviews wait, the lesson comes first. The daily limit also caps the count.
   const due = dueSignal(state, subject, lang, today, modules);
@@ -575,11 +575,11 @@ export function prepQuestions(state, event, lang, today, max = 5, modules = MODU
     .slice(0, max).map((x) => x.id);
 }
 
-function prepPick(state, subject, lang, today, modules) {
+function prepPick(state, subject, lang, today, modules, waves = ALIAS_WAVES) {
   const prepped = (((state.courses || {})[subject]) || {}).prepped || [];
   for (const ev of upcoming(state.events || [], today)) {
     if (shiftDay(today, PREP_DAYS) < ev.date) break;
-    const topics = (ev.topics || []).filter((id) => modules.some((m) => m.id === id && m.subject === subject));
+    const topics = topicsView(ev, waves, modules).filter((id) => modules.some((m) => m.id === id && m.subject === subject));
     if (!topics.length || prepped.includes(ev.id)) continue;
     const questionIds = prepQuestions(state, { ...ev, topics }, lang, today, 5, modules);
     if (questionIds.length) return { reason: 'prep', eventId: ev.id, moduleId: topics[0], questionIds, eventText: ev.text };

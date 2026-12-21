@@ -188,3 +188,24 @@ export function isLive({ lessonId, questionId = null }, subject, modules = MODUL
   const m = /^(.+)#r(0|[1-9]\d?)$/.exec(String(questionId));
   return !!m && m[1] === lessonId && Number(m[2]) < lessons.get(lessonId);
 }
+
+// Event topics through a view (design 5.4). A stored topic that names a module whose lessons moved is read as
+// the new modules (table order) that this version can open, then as the old module while it still exists.
+// Other ids pass through. Never written back: events[].topics stays as the learner stored it.
+export function topicsView(event, waves = ALIAS_WAVES, modules = MODULES) {
+  const stored = strings(get(event, 'topics'));
+  const table = (Array.isArray(waves) ? waves : []).filter((b) => isObject(b) && isObject(b.lessons) && typeof b.module === 'string');
+  if (!table.length) return stored;
+  const mods = Array.isArray(modules) ? modules : [];
+  const open = (id) => mods.some((m) => m && m.id === id && m.coming !== true);
+  const known = (id) => mods.some((m) => m && m.id === id);
+  const out = [];
+  const add = (id) => { if (!out.includes(id)) out.push(id); };
+  for (const id of stored) {
+    const moved = table.filter((b) => Object.keys(b.lessons).some((o) => moduleOf(o) === id));
+    if (!moved.length) { add(id); continue; }
+    for (const b of moved) if (open(b.module)) add(b.module);
+    if (known(id)) add(id);
+  }
+  return out;
+}
