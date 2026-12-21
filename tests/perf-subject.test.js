@@ -1,0 +1,73 @@
+// Perf id migration, release 0, Task 14: the fourth subject is wired in and stays hidden; the version line.
+import { test } from 'node:test';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import { installFakeDom } from './fixtures/fakedom.js';
+installFakeDom();
+const { defaultState, load, save } = await import('../src/core/storage.js');
+const { shownSubjects, loadModule, SUBJECTS, TRACKS } = await import('../src/content/courses/index.js');
+const { homeSubject, startCards } = await import('../src/core/today.js');
+const { subjectBar, shownTabs } = await import('../src/ui/subjectbar.js');
+const { tourModel } = await import('../src/core/tour.js');
+const { versionName } = await import('../src/core/version.js');
+const { translator, STRINGS } = await import('../src/i18n.js');
+const { checkLesson } = await import('../src/content/courses/validate.js');
+const { wavesAt, modulesAt } = await import('./fixtures/perf-waves-synthetic.js');
+const { BEFORE, mem } = await import('./fixtures/perf-gen.js');
+const nl = (await import('../src/content/prompts.nl.js')).default;
+const src = (path) => fs.readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+const load1 = (s) => { const b = mem(); save(b, s); return load(b, modulesAt(1), wavesAt(1)); };
+const TODAY = BEFORE.today, NOW = BEFORE.now;
+
+test('Task 14: shown subjects come from course modules only', () => {
+  assert.deepEqual(SUBJECTS, ['eng', 'pm', 'speak', 'perf']);
+  assert.deepEqual(TRACKS.perf, ['direction', 'data', 'people']);
+  assert.deepEqual(shownSubjects(), ['eng', 'pm', 'speak']);
+  assert.deepEqual(shownSubjects(modulesAt(1)), ['pm', 'perf']);
+  assert.equal(homeSubject({ subject: 'perf' }), 'start');
+  assert.equal(homeSubject({ subject: 'perf' }, modulesAt(1)), 'perf');
+  assert.equal(homeSubject({ subject: 'speak' }, modulesAt(1)), 'speak');
+});
+
+test('Task 14: start cards, tabs and tour show only what is shown', () => {
+  assert.deepEqual(startCards(defaultState(), TODAY, nl, 'nl', NOW).map((c) => c.subject), ['speak', 'eng', 'pm']);
+  const four = startCards(load1(BEFORE.state), BEFORE.today, nl, 'nl', BEFORE.now, modulesAt(1));
+  assert.deepEqual(four.map((c) => c.subject), ['speak', 'pm', 'perf']);
+  assert.deepEqual(shownTabs().map(([id]) => id), ['speak', 'eng', 'pm']);
+  assert.deepEqual(shownTabs(modulesAt(1)).map(([id]) => id), ['speak', 'pm', 'perf']);
+  const bar = subjectBar({ t: translator('nl'), subject: 'pm', setSubject() {} });
+  assert.equal(Array.from(bar.querySelectorAll('.subject-tab')).length, 3);
+  assert.deepEqual(tourModel(null).map((s) => s.id), ['speak', 'eng', 'pm']);
+  assert.deepEqual(tourModel(null, modulesAt(1)).map((s) => s.id), ['speak', 'eng', 'pm', 'perf']);
+});
+
+test('Task 14: strings, module folder and empty openers', async () => {
+  for (const lang of ['en', 'nl']) for (const key of ['subject_perf', 'welcomeSubject_perf', 'track_direction', 'track_data', 'track_people']) assert.equal(typeof STRINGS[lang][key], 'string');
+  assert.equal(STRINGS.en.subject_perf, 'Performance'); assert.equal(STRINGS.nl.subject_perf, 'Prestaties');
+  assert.ok((await loadModule('pm', 'eng.flow', 'nl')).lessons.length > 0);
+  assert.deepEqual((await import('../src/content/courses/openers.perf.js')).default, {});
+});
+
+test('Task 14: the version line shows the CACHE name and nothing else', () => {
+  const CACHE = /const CACHE = '([^']+)'/.exec(src('sw.js'))[1];
+  assert.equal(versionName([CACHE, 'spraakwater-meta', 'vantage-films']), CACHE);
+  assert.equal(versionName(['vantage-point-v748', 'vantage-point-v747']), 'vantage-point-v747');
+  for (const keys of [[], null, 'vantage-point-v747', ['<img src=x onerror=alert(1)>', 'vantage-point-v1<script>', 'user@example.com', 'vantage-point-v1234567']]) assert.equal(versionName(keys), '');
+  const st = src('src/ui/settings.js');
+  assert.match(st, /version-line/); assert.match(st, /textContent = versionName\(/); assert.doesNotMatch(st, /html:[^\n]*version/i);
+  const shell = src('sw.js');
+  assert.ok(shell.includes("'src/core/version.js'") && shell.includes("'src/content/courses/openers.perf.js'"));
+});
+
+test('Task 14: a perf lesson needs a pushback like a pm one', () => {
+  const lesson = { id: 'perf.x.y', title: 'T', situation: { scene: 'a', ask: 'b', model: 'c', rubric: ['1', '2', '3'] } };
+  const problems = (subject) => { const errs = []; checkLesson(lesson, { id: `${subject}.x`, subject, level: 1 }, 'nl', errs); return errs.filter((e) => e.includes('pushback')); };
+  assert.ok(problems('pm').length > 0);
+  assert.deepEqual(problems('perf'), problems('pm').map((e) => e));
+  assert.equal(problems('eng').length, 0);
+});
+
+test('Task 14: realweek and the guide treat perf as a course subject', () => {
+  assert.match(src('src/ui/realweek.js'), /shownSubjects/);
+  assert.match(src('src/ui/flairui.js'), /subject === 'pm' \|\| subject === 'perf'/);
+});

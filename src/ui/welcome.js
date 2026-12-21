@@ -2,7 +2,7 @@ import { h } from './dom.js';
 import { ico } from './icons.js';
 import { finishWelcome } from '../core/storage.js';
 import { brandLockup } from './home.js';
-import { SUBJECT_TABS } from './subjectbar.js';
+import { shownTabs } from './subjectbar.js';
 
 // First run: three short screens (the three subjects, how a day works, and a
 // choice: start, or look around first). Skippable from every screen.
@@ -18,7 +18,7 @@ export function renderWelcome(app, _params, root) {
 
   function show() {
     const t = app.t;
-    const subjects = () => h('ul', { class: 'welcome-list' }, SUBJECT_TABS.map(([id, icon]) => h('li', {},
+    const subjects = () => h('ul', { class: 'welcome-list' }, shownTabs().map(([id, icon]) => h('li', {},
       h('span', { class: 'welcome-list-icon' }, ico(icon)),
       h('span', {}, h('b', {}, t(`subject_${id}`)), h('span', { class: 'muted' }, ` ${t(`welcomeSubject_${id}`)}`)))));
     const slides = [

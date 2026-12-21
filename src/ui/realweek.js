@@ -1,7 +1,7 @@
 import { h } from './dom.js';
 import { ico } from './icons.js';
 import { EVENT_TYPES, SKILLS, pickableModules, addEvent, upcoming, needsReflection, reflect, rehearsalPrompts, setShare, runHardQuestion } from '../core/realweek.js';
-import { SUBJECTS as COURSE_SUBJECTS, metaOf } from '../content/courses/index.js';
+import { SUBJECTS as COURSE_SUBJECTS, shownSubjects, metaOf } from '../content/courses/index.js';
 import { prepQuestions } from '../core/course.js';
 import { topicsView } from '../core/idalias.js';
 
@@ -99,7 +99,7 @@ export function renderRealweek(app, _params, root) {
   let topicSel = null;
   const makeTopicSel = () => h('select', { class: 'rw-topic-select', 'aria-label': t('rwTopic') },
     h('option', { value: '' }, t('rwTopicNone')),
-    COURSE_SUBJECTS.map((sub) => h('optgroup', { label: t(`subject_${sub}`) },
+    COURSE_SUBJECTS.filter((sub) => shownSubjects().includes(sub) && pickableModules(sub).length > 0).map((sub) => h('optgroup', { label: t(`subject_${sub}`) },
       pickableModules(sub).map((m) => h('option', { value: m.id }, m.title[app.lang] || m.title.en)))));
   // Exactly one filled button: the first action on the screen gets it.
   let filled = false;

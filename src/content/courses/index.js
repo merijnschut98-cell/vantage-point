@@ -6,8 +6,8 @@
 import { BANKS } from './banklist.js';
 import { flatLesson, partIdsOf } from '../../core/micro.js';
 
-export const SUBJECTS = ['eng', 'pm', 'speak'];
-export const TRACKS = { eng: ['basics', 'discrete', 'grid', 'it'], pm: ['project', 'agile'], speak: ['core', 'use', 'pressure'] };
+export const SUBJECTS = ['eng', 'pm', 'speak', 'perf'];
+export const TRACKS = { eng: ['basics', 'discrete', 'grid', 'it'], pm: ['project', 'agile'], speak: ['core', 'use', 'pressure'], perf: ['direction', 'data', 'people'] };
 
 export const MODULES = [
   { id: 'eng.flow', subject: 'eng', track: 'basics', level: 1, title: { en: 'Capacity and flow', nl: 'Capaciteit en flow' }, blurb: { en: 'Takt, bottlenecks, OEE: how much a line can make and why it doesn’t.', nl: 'Takt, bottlenecks, OEE: hoeveel een lijn kan maken en waarom dat niet lukt.' },
@@ -602,13 +602,19 @@ export const FIELDS = [
 ];
 export const fieldOf = (moduleId, fields = FIELDS) => fields.find((f) => f.modules.includes(moduleId)) || null;
 
+// The subjects that have a course module, in SUBJECTS order. A subject without one (Performance, until its first
+// module ships) is not drawn anywhere. Course modules only: Speaking is shown by its own rule (always).
+export const shownSubjects = (modules = MODULES) => SUBJECTS.filter((s) => modules.some((m) => m.subject === s));
+
 // One module file per language; rejects when the file can't be loaded. A
 // browser remembers a failed import, so a retry asks for a fresh URL.
 export async function loadModule(subject, moduleId, lang, attempt = 0) {
   // A module that is only a place on the map (Speaking pilot) has no file: an empty one, so nothing breaks on it.
   if (isComing(metaOf(moduleId))) return { lessons: [] };
   const slug = String(moduleId).split('.')[1];
-  const mod = await import(`./${subject}/${slug}.${lang === 'en' ? 'en' : 'nl'}.js${attempt ? `?retry=${attempt}` : ''}`);
+  // The folder comes from the module itself (a moved lesson's module may sit in another subject's folder).
+  const folder = (metaOf(moduleId) || {}).subject || subject;
+  const mod = await import(`./${folder}/${slug}.${lang === 'en' ? 'en' : 'nl'}.js${attempt ? `?retry=${attempt}` : ''}`);
   return normaliseModule(mod.default);
 }
 

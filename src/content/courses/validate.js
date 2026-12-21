@@ -94,7 +94,7 @@ function checkPushback(p, at, errs) {
 }
 
 // tier: the lesson's level, from its place in a topic, else the module level.
-function checkLesson(l, meta, lang, errs, tier = meta.level) {
+export function checkLesson(l, meta, lang, errs, tier = meta.level) {
   const at = `${lang} ${l.id}`;
   if (!str(l.title)) errs.push(`${at}: title missing`);
   const pre = l.pre || [];
@@ -135,7 +135,7 @@ function checkLesson(l, meta, lang, errs, tier = meta.level) {
   const s = l.situation || {};
   if (!(str(s.scene) && str(s.ask) && str(s.model))) errs.push(`${at}: situation needs scene, ask and model`);
   if (!Array.isArray(s.rubric) || s.rubric.length !== 3 || !s.rubric.every(str)) errs.push(`${at}: situation rubric needs exactly 3 lines`);
-  if ('pushback' in s || meta.subject === 'pm') checkPushback(s.pushback, at, errs);
+  if ('pushback' in s || meta.subject === 'pm' || meta.subject === 'perf') checkPushback(s.pushback, at, errs);
   if (!str(l.sayIt)) errs.push(`${at}: sayIt missing`);
   const terms = l.terms || [];
   if (terms.length < 2 || terms.length > 6 || !terms.every((x) => x && str(x.term) && str(x.def))) errs.push(`${at}: needs 2–6 terms with term and def`);

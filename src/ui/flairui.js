@@ -372,9 +372,9 @@ export function dueFor(app, subject) {
   const course = (sub) => dueSignal(app.state, sub, app.lang, app.today());
   const prompts = () => (typeof app.dueReviews === 'function' ? app.dueReviews().length : 0);
   const speak = () => prompts() + course('speak');
-  if (subject === 'eng' || subject === 'pm') return course(subject);
+  if (subject === 'eng' || subject === 'pm' || subject === 'perf') return course(subject);
   if (subject === 'speak') return speak();
-  return course('eng') + course('pm') + speak();
+  return course('eng') + course('pm') + course('perf') + speak();
 }
 
 // What Ken shows with a module's intro, from the state alone (pure): idle
