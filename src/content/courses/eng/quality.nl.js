@@ -118,12 +118,12 @@ export default {
           options: [
             "Goedkeuren: delen moeten tussen de specgrenzen liggen; nominaal is het streven, niet de eis",
             "Afkeuren: delen moeten op nominaal gemaakt zijn en de ± is er voor meetfout",
-            "Afkeuren: een serie aan één kant van nominaal heeft die helft van de tolerantie opgebruikt",
+            "Afkeuren: een serie aan één kant van nominaal heeft die kant van het tolerantieveld opgebruikt",
             "Goedkeuren, maar met een schriftelijke afwijking van de klant, want nominaal is niet gehaald",
           ],
           answer: "Goedkeuren: delen moeten tussen de specgrenzen liggen; nominaal is het streven, niet de eis",
           hint: "Wat bepaalt of een deel conform is: nominaal halen, of binnen de grenzen liggen?",
-          why: "Het nominaal is het streefmaat op de tekening; de specgrenzen zijn de randen van wat de klant accepteert. Delen tussen 19,95 en 20,05 zijn conform, waar ze in het veld ook zitten. Een afwijking is er voor delen buiten de grenzen. Een serie aan één kant is een reden om naar centrering te kijken, niet om af te keuren.",
+          why: "De nominale maat is de streefmaat op de tekening; de specgrenzen zijn de randen van wat de klant accepteert. Delen tussen 19,95 en 20,05 zijn conform, waar in het tolerantieveld ze ook zitten. Een afwijking is er voor delen buiten de grenzen. Een serie aan één kant is een reden om naar centrering te kijken, niet om af te keuren.",
         },
         {
           q: "Een maat is 25 +0,05/−0,02 mm. Wat is de ondergrens van die maat?",
@@ -2987,12 +2987,12 @@ export default {
           options: [
             "Laag, rond 2: er staat een operator op het station, dus iemand merkt het wel",
             "Laag, rond 1: een ontbrekende sluitring heeft een klein effect, dus scoort het laag",
-            "Hoog, rond 8 of 9: niets betrouwbaars vangt het op voordat het ons verlaat",
-            "Leeg laten tot er een betere controle is; scores horen bij geplande acties",
+            "Hoog, rond 8 of 9: er is geen betrouwbare controle die het opvangt",
+            "Gemiddeld, rond 5: soms ziet iemand het wel en soms niet, dus de kans is fifty-fifty",
           ],
-          answer: "Hoog, rond 8 of 9: niets betrouwbaars vangt het op voordat het ons verlaat",
+          answer: "Hoog, rond 8 of 9: er is geen betrouwbare controle die het opvangt",
           hint: "Detectie scoort de controles die er nu zijn. Hoe betrouwbaar is een toevallige blik, en welke kant loopt de schaal op?",
-          why: "Detectie gaat over de kans dat de fout wordt gevangen voordat hij ons verlaat, met de controles die er nu zijn. Een blik van wie er langsloopt is een zwakke controle, dus de kans is klein en de score hoog, op een schaal waar 10 geen kans betekent. De grootte van het effect hoort bij de ernst, niet bij detectie.",
+          why: "Detectie gaat over de kans dat de fout wordt gevangen voordat hij ons verlaat, met de controles die er nu zijn. Een blik van wie er langsloopt is een zwakke controle, dus de kans is klein en de score hoog: hoe kleiner de kans op vinden, hoe hoger het getal. De grootte van het effect hoort bij de ernst, niet bij detectie.",
         },
         {
           q: "Wat betekent een detectiescore van 1?",
@@ -3222,16 +3222,16 @@ export default {
       said: "Wat engineers zeggen: “Voordat we over de Cpk gaan discussiëren: heeft iemand een R&R op dat meetmiddel gedaan? Als die 40% van de tolerantie opeet, meten we ruis.”",
       recall: [
         {
-          q: "Op een tekening staat ±0,03 mm op een pen. Een collega wil die meten met een schuifmaat die in stappen van 0,01 mm leest: “een derde van de tolerantie, ruim voldoende.” Wat is de juiste kijk?",
+          q: "Een leverancier meldt een Cpk van 1,7 voor een pen van Ø8 ±0,015 mm. De 125 metingen zijn gedaan met een digitale schuifmaat die in stappen van 0,01 mm afleest. Bijna alle metingen geven 8,00, een handvol 7,99 of 8,01. Wat vind je van die Cpk?",
           options: [
-            "Prima: de stap van 0,01 mm is kleiner dan de ±0,03 mm op de tekening, dus de tolerantie goed wordt opgelost",
-            "Prima: een gekalibreerde schuifmaat is nauwkeurig genoeg voor een maat van ±0,03 mm",
-            "Te grof: de vuistregel van tien rekent met het hele veld, van onder- tot bovengrens, dus de stap moet fijner",
-            "Prima: drie keer meten per deel middelt de stap weg, dus een grof meetmiddel levert hier echt geen probleem op",
+            "Betrouwbaar: de schuifmaat heeft een geldige kalibratie, dus je kunt op de metingen vertrouwen",
+            "Betrouwbaar: de meeste pennen zitten op de nominale maat, dus het proces is strak en mooi gecentreerd",
+            "Onbetrouwbaar: de metingen springen heen en weer tussen drie waarden, dus het proces is niet stabiel",
+            "Onbetrouwbaar: verschillen van een paar duizendsten vallen weg, dus de echte spreiding zie je niet",
           ],
-          answer: "Te grof: de vuistregel van tien rekent met het hele veld, van onder- tot bovengrens, dus de stap moet fijner",
-          hint: "Is de tolerantie de ±-waarde, of de breedte van de ondergrens tot de bovengrens?",
-          why: "De vuistregel van tien gebruikt het volledige tolerantieveld: ±0,03 is een veld van 0,06, dus de stap mag hooguit 0,006 mm zijn. Een stap van 0,01 mm verbergt echte verschillen tussen delen. Kalibratie laat zien of een meetmiddel goed leest, niet hoe fijn het leest, en herhalen maakt de stappen niet fijner.",
+          answer: "Onbetrouwbaar: verschillen van een paar duizendsten vallen weg, dus de echte spreiding zie je niet",
+          hint: "Wat laat deze schuifmaat zien bij twee pennen die drie duizendste millimeter verschillen?",
+          why: "Het tolerantieveld is 0,03 mm en de schuifmaat leest af in stappen van 0,01 mm, een derde van het veld; de vuistregel van tien vraagt 0,003 mm of fijner. Pennen die echt een paar duizendsten verschillen, lezen allemaal 8,00 af, dus de metingen verbergen juist de spreiding waar de Cpk op rust. Een geldige kalibratie zegt dat de schuifmaat goed afleest, niet dat hij fijn genoeg afleest. Metingen die één stap rond 8,00 heen en weer gaan, zijn de stappen van de schuifmaat, geen proces dat wegloopt.",
         },
         {
           q: "Een gauge R&R toont dat het meetmiddel 20% van de tolerantie gebruikt, en een beter meetmiddel kost veel geld. Wat is de beste conclusie?",

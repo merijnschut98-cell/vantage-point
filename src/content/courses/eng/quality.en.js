@@ -2992,12 +2992,12 @@ export default {
           options: [
             "Low, around 2: an operator stands at the station, so someone will notice",
             "Low, around 1: a missing washer has a small effect, so it scores low",
-            "High, around 8 or 9: nothing reliable catches it before it leaves us",
-            "Leave it blank until a better check exists; scores belong to planned actions",
+            "High, around 8 or 9: no reliable control is there to catch it",
+            "Medium, around 5: sometimes someone sees it and sometimes not, so the odds are even",
           ],
-          answer: "High, around 8 or 9: nothing reliable catches it before it leaves us",
+          answer: "High, around 8 or 9: no reliable control is there to catch it",
           hint: "Detection scores the controls that exist today. How reliable is a chance glance, and which way does the scale run?",
-          why: "Detection is about the chance of catching the fault before it leaves us, with the controls in place now. A glance by whoever passes is a weak control, so the chance is small and the score high, on a scale where 10 means no chance. The size of the effect belongs to severity, not detection.",
+          why: "Detection is about the chance of catching the fault before it leaves us, with the controls in place now. A glance by whoever passes is a weak control, so the chance is small and the score high: the smaller the chance of finding it, the higher the number. The size of the effect belongs to severity, not detection.",
         },
         {
           q: "What does a detection score of 1 mean?",
@@ -3227,16 +3227,16 @@ export default {
       said: "What engineers say: “Before we argue about the Cpk, has anyone done an R&R on that gauge? If it eats 40% of the tolerance, we’re measuring noise.”",
       recall: [
         {
-          q: "A drawing gives a pin ±0.03 mm. A colleague plans to check it with a caliper that reads in steps of 0.01 mm: “a third of the tolerance, that is plenty.” What is the right view?",
+          q: "A supplier reports a Cpk of 1.7 for a pin of Ø8 ±0.015 mm. The 125 readings were taken with a digital caliper that reads in steps of 0.01 mm. Nearly all read 8.00; a handful read 7.99 or 8.01. How do you judge that Cpk?",
           options: [
-            "Fine: the step of 0.01 mm is smaller than the ±0.03 mm on the drawing, so it resolves the tolerance well",
-            "Fine: a calibrated caliper is accurate enough for a dimension of ±0.03 mm",
-            "Too coarse: the rule of ten works on the whole band, lower to upper limit, so the step must be finer",
-            "Fine: reading three times per part averages the step away, so a coarse gauge is no problem",
+            "Reliable: the caliper has a valid calibration, so its readings can be trusted",
+            "Reliable: most pins land right on nominal, which shows a tight and well centred process",
+            "Unreliable: the readings keep jumping between three values, so the process is not stable",
+            "Unreliable: pins a few thousandths apart read the same, so the real spread is hidden",
           ],
-          answer: "Too coarse: the rule of ten works on the whole band, lower to upper limit, so the step must be finer",
-          hint: "Is the tolerance the ± value, or the width from the lower to the upper limit?",
-          why: "The rule of ten uses the full tolerance band: ±0.03 is a band of 0.06, so the step should be at most 0.006 mm. A step of 0.01 mm hides real differences between parts. Calibration shows whether a gauge reads right, not how finely it reads, and repeating a reading does not make the steps finer.",
+          answer: "Unreliable: pins a few thousandths apart read the same, so the real spread is hidden",
+          hint: "What would this caliper show for two pins that differ by three thousandths of a millimetre?",
+          why: "The band is 0.03 mm and the caliper steps in 0.01 mm, a third of the band; the rule of ten asks for 0.003 mm or finer. Pins that really differ by a few thousandths all read 8.00, so the readings hide the spread the Cpk is built on. A valid calibration says the caliper reads right, not that it reads finely enough. Readings that hop one step around 8.00 are the caliper’s steps, not a drifting process.",
         },
         {
           q: "A gauge R&R shows that the gauge uses 20% of the tolerance, and a better gauge costs a lot of money. What is the best conclusion?",
