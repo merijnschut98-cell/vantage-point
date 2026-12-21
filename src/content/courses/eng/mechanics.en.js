@@ -110,12 +110,16 @@ export default {
       said: 'What engineers say: “It’s only fifty kilos, but it hangs eight hundred mil out and it vibrates. Check the bolts.”',
       recall: [
         {
-          q: 'A load has a mass of 250 kg. Using g = 9.81 m/s², what is its weight, in newtons?',
-          number: 2452.5,
-          tolerance: 10,
-          unit: 'N',
-          hint: 'Multiply the mass in kg by the acceleration of gravity.',
-          why: '250 × 9.81 = 2,452.5 N.',
+          q: 'A data sheet gives the most pull a bracket bolt may carry in kilonewtons. The hoist that has to hang from it is labelled in kilograms, and a colleague compares the two figures directly. What is wrong with that?',
+          options: [
+            'A kilogram figure is no force: it has to be converted into one first',
+            'Nothing: kilograms and kilonewtons are two sizes of one unit of load',
+            'The label is a weight already, so it must be divided by 9.81 first',
+            'Nothing for a hoist at rest: forces matter once the load starts moving',
+          ],
+          answer: 'A kilogram figure is no force: it has to be converted into one first',
+          hint: 'What does the data sheet give, and what does the label give?',
+          why: 'Loads are forces in N or kN; a label in kg gives a mass, the amount of material. It becomes a force through the pull of gravity (about 1 kN per 100 kg) before it can be set against a force rating.',
         },
         {
           q: 'A bolt must be tightened to 60 Nm. The fitter picks a wrench that is twice as long. What is true?',
@@ -330,12 +334,16 @@ export default {
       said: 'What engineers say: “Strength isn’t the issue, it’s stiffness. High-tensile steel won’t help; we need a deeper section.”',
       recall: [
         {
-          q: 'A rod with a cross-section of 400 mm² carries a pull of 20 kN. What is the stress, in MPa (N/mm²)?',
-          number: 50,
-          tolerance: 0.5,
-          unit: 'MPa',
-          hint: 'Convert kN to N, then divide by the cross-section in mm².',
-          why: '20,000 N / 400 mm² = 50 N/mm² = 50 MPa.',
+          q: 'A round bar carries a pull. It is thick at both ends and has a thin turned neck in the middle. Where is the stress highest, and so where is the bar most likely to give way?',
+          options: [
+            'At the thick ends, because the bar has the most material there to be pulled',
+            'The same everywhere, because one force pulls through the whole bar',
+            'At the neck, because the pull is shared over the least material there',
+            'At the end nearest the load, because the pull enters the bar there',
+          ],
+          answer: 'At the neck, because the pull is shared over the least material there',
+          hint: 'Follow the pull along the bar: what changes from place to place?',
+          why: 'The force is the same along the bar, but stress is force per area. The neck has the smallest cross-section, so each bit of material there carries most.',
         },
         {
           q: 'A fitter pulls a steel bar a little and lets go: it springs all the way back to its old length. What does that tell you?',
@@ -971,12 +979,16 @@ export default {
       said: 'What engineers say: “It’s not about whether it breaks. At that load it yields, and then it’s scrap anyway.”',
       recall: [
         {
-          q: 'A part made of S355 (yield 355 MPa) carries a working stress of 142 MPa. What is its safety factor against yield?',
-          number: 2.5,
-          tolerance: 0.02,
-          unit: '',
-          hint: 'Divide the yield strength by the working stress.',
-          why: '355 / 142 = 2.5.',
+          q: 'Before a rare heavy lift, a crew lead says: “This hook has a big safety factor, so for this one lift we can go over its rating.” How do you answer?',
+          options: [
+            'The margin is spare capacity, so one lift over the rating is fine if it stays rare',
+            'The margin covers unknowns like a weak spot in the steel, so it is not to be used',
+            'The margin wears away a little as the hook is used, so it can take a few overloads',
+            'The margin may be used once a test lift at the heavier load has gone well',
+          ],
+          answer: 'The margin covers unknowns like a weak spot in the steel, so it is not to be used',
+          hint: 'What was that margin put there to cover?',
+          why: 'A safety factor absorbs what nobody knows: scatter in the material, a load nobody foresaw, a sloppy weld. It is not spare capacity for extra load, so the rating stays the limit.',
         },
         {
           q: 'A fitter replaces a class 10.9 bolt with a class 8.8 bolt, “because it was in the drawer”. What goes down?',
@@ -1628,12 +1640,16 @@ export default {
       said: 'What engineers say: “The cert is fine, but three bars don’t have any chrome in them. Somebody mixed the racks.”',
       recall: [
         {
-          q: 'A PMI check on 120 incoming stainless bars finds 8 that are 304 instead of 316. What share of the bars is wrong, in %?',
-          number: 6.67,
-          tolerance: 0.1,
-          unit: '%',
-          hint: 'Divide the wrong bars by all bars checked and make it a percentage.',
-          why: '8 / 120 = 0.0667 = 6.67%.',
+          q: 'At goods-in an inspector lays bars labelled C45 next to bars labelled 42CrMo4: same diameter, same surface. He says: “They look alike, so they are what the labels say.” What is the right reading of that check?',
+          options: [
+            'Bars of the same size and surface from one rack are normally one grade, so the check is fine',
+            'A 3.1 certificate in the folder that names the right grade settles which grade is in the rack',
+            'Grades like these can differ in alloy and still look alike, so appearance proves nothing',
+            'A different grade shows at the sawn end, so a clean cut end means the right grade',
+          ],
+          answer: 'Grades like these can differ in alloy and still look alike, so appearance proves nothing',
+          hint: 'Can you see an alloy from outside?',
+          why: 'A mix-up is common and invisible: grades such as these look the same, and a certificate says nothing about which bar lies in the rack. The alloy has to be measured, for example with PMI.',
         },
         {
           q: 'Which EN 10204 document gives test results of the delivered batch itself, signed by the maker’s inspector who is independent of production?',

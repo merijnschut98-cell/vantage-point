@@ -115,12 +115,16 @@ export default {
       said: 'Wat engineers zeggen: “Het is maar vijftig kilo, maar hij hangt tachtig centimeter uit de muur en hij trilt. Reken die bouten na.”',
       recall: [
         {
-          q: 'Een last heeft een massa van 250 kg. Met g = 9,81 m/s²: wat is het gewicht, in newton?',
-          number: 2452.5,
-          tolerance: 10,
-          unit: 'N',
-          hint: 'Vermenigvuldig de massa in kg met de valversnelling.',
-          why: '250 × 9,81 = 2.452,5 N.',
+          q: 'Een datasheet geeft in kilonewton de maximale trekkracht die een bout van een beugel mag dragen. De takel die eraan moet hangen is gelabeld in kilogram, en een collega vergelijkt de twee getallen rechtstreeks. Wat klopt daar niet aan?',
+          options: [
+            'Een kilogramgetal is geen kracht: reken het eerst om naar een kracht',
+            'Niets: kilogram en kilonewton zijn twee maten van dezelfde belastingseenheid',
+            'Het label is al een gewicht, dus je moet het eerst door 9,81 delen',
+            'Niets bij een takel in rust: krachten tellen pas mee zodra de last beweegt',
+          ],
+          answer: 'Een kilogramgetal is geen kracht: reken het eerst om naar een kracht',
+          hint: 'Wat geeft de datasheet, en wat geeft het label?',
+          why: 'Belastingen zijn krachten in N of kN; een label in kg geeft een massa, de hoeveelheid materiaal. Die wordt via de zwaartekracht een kracht (ongeveer 1 kN per 100 kg) voordat je hem naast een krachtwaarde kunt leggen.',
         },
         {
           q: 'Een bout moet met 60 Nm worden aangedraaid. De monteur pakt een sleutel die twee keer zo lang is. Wat klopt?',
@@ -335,12 +339,16 @@ export default {
       said: 'Wat engineers zeggen: “Sterkte is het probleem niet, stijfheid wel. Hogesterktestaal helpt niks; we hebben een hoger profiel nodig.”',
       recall: [
         {
-          q: 'Een staaf met een doorsnede van 400 mm² draagt een trekkracht van 20 kN. Wat is de spanning, in MPa (N/mm²)?',
-          number: 50,
-          tolerance: 0.5,
-          unit: 'MPa',
-          hint: 'Reken kN om naar N en deel door de doorsnede in mm².',
-          why: '20.000 N / 400 mm² = 50 N/mm² = 50 MPa.',
+          q: 'Een ronde staaf draagt een trekkracht. Hij is dik aan beide uiteinden en heeft in het midden een dunne gedraaide hals. Waar is de spanning het hoogst, en dus waar bezwijkt de staaf het eerst?',
+          options: [
+            'Bij de dikke uiteinden, want daar zit het meeste materiaal dat getrokken wordt',
+            'Overal gelijk, want één kracht trekt door de hele staaf heen',
+            'Bij de hals, want daar wordt de trek verdeeld over het minste materiaal',
+            'Bij het uiteinde het dichtst bij de last, want daar komt de trek de staaf in',
+          ],
+          answer: 'Bij de hals, want daar wordt de trek verdeeld over het minste materiaal',
+          hint: 'Volg de trek langs de staaf: wat verandert er van plek tot plek?',
+          why: 'De kracht is overal in de staaf gelijk, maar spanning is kracht per oppervlak. De hals heeft de kleinste doorsnede, dus daar draagt elk stukje materiaal het meest.',
         },
         {
           q: 'Een monteur trekt een stalen staaf een stukje uit en laat los: hij veert helemaal terug naar zijn oude lengte. Wat zegt dat?',
@@ -976,12 +984,16 @@ export default {
       said: 'Wat engineers zeggen: “Het gaat er niet om of hij breekt. Bij die belasting gaat hij vloeien, en dan is hij hoe dan ook afgekeurd.”',
       recall: [
         {
-          q: 'Een onderdeel van S355 (vloeigrens 355 MPa) heeft een werkspanning van 142 MPa. Wat is de veiligheidsfactor tegen vloeien?',
-          number: 2.5,
-          tolerance: 0.02,
-          unit: '',
-          hint: 'Deel de vloeigrens door de werkspanning.',
-          why: '355 / 142 = 2,5.',
+          q: 'Voor een zeldzame zware hijsklus zegt de ploegleider: “Deze haak heeft een flinke veiligheidsfactor, dus voor deze ene keer mogen we boven de rating uitkomen.” Wat antwoord je?',
+          options: [
+            'De marge is reservecapaciteit, dus één hijs boven de rating kan als het zeldzaam blijft',
+            'De marge dekt het onbekende, zoals een zwakke plek in het staal, en is niet voor gebruik',
+            'De marge slijt een beetje naarmate de haak gebruikt wordt, dus hij kan een paar overbelastingen hebben',
+            'De marge mag gebruikt worden zodra een proefhijs met de zwaardere last goed is gegaan',
+          ],
+          answer: 'De marge dekt het onbekende, zoals een zwakke plek in het staal, en is niet voor gebruik',
+          hint: 'Waarvoor is die marge ingebouwd?',
+          why: 'Een veiligheidsfactor vangt op wat niemand weet: spreiding in het materiaal, een last die niemand voorzag, een slordige las. Het is geen reservecapaciteit voor extra last, dus de rating blijft de grens.',
         },
         {
           q: 'Een monteur vervangt een bout van klasse 10.9 door een bout van klasse 8.8, “want die lag in de la”. Wat gaat daarmee omlaag?',
@@ -1633,12 +1645,16 @@ export default {
       said: 'Wat engineers zeggen: “Het certificaat is goed, maar drie staven hebben geen chroom. Iemand heeft de stellingen door elkaar gehaald.”',
       recall: [
         {
-          q: 'Een PMI-controle op 120 binnenkomende rvs-staven vindt er 8 die 304 zijn in plaats van 316. Welk deel van de staven is fout, in %?',
-          number: 6.67,
-          tolerance: 0.1,
-          unit: '%',
-          hint: 'Deel de foute staven door alle gecontroleerde staven en maak er een percentage van.',
-          why: '8 / 120 = 0,0667 = 6,67%.',
+          q: 'Bij goederenontvangst legt een inspecteur staven met het label C45 naast staven met het label 42CrMo4: zelfde diameter, zelfde oppervlak. Hij zegt: “Ze zien er hetzelfde uit, dus het is wat het label zegt.” Hoe lees je die controle?',
+          options: [
+            'Staven van dezelfde maat en hetzelfde oppervlak uit één rek zijn doorgaans één kwaliteit, dus de controle klopt',
+            'Een 3.1-certificaat in de map dat de juiste kwaliteit noemt, bepaalt welke kwaliteit er in het rek ligt',
+            'Zulke kwaliteiten kunnen in legering verschillen en toch hetzelfde ogen, dus aan het uiterlijk zie je niets',
+            'Een andere kwaliteit valt op aan het gezaagde uiteinde, dus een schone zaagkant betekent de juiste kwaliteit',
+          ],
+          answer: 'Zulke kwaliteiten kunnen in legering verschillen en toch hetzelfde ogen, dus aan het uiterlijk zie je niets',
+          hint: 'Kun je een legering van buiten zien?',
+          why: 'Een verwisseling komt vaak voor en is onzichtbaar: zulke kwaliteiten zien er hetzelfde uit, en een certificaat zegt niet welke staaf in het rek ligt. De legering moet gemeten worden, bijvoorbeeld met PMI.',
         },
         {
           q: 'Welk EN 10204-document geeft uitslagen van de geleverde partij zelf, getekend door de keurder van de maker die onafhankelijk is van de productie?',
