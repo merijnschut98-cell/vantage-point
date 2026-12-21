@@ -1189,6 +1189,18 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .deck-ring .ring-label { fill: var(--ink); font-size: var(--text-xs); }
 .burst-dot { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--accent); pointer-events: none; opacity: 0; transform: translate(var(--bx, 0), var(--by, 0)) scale(.4); animation: deck-burst 1200ms cubic-bezier(.2,.8,.2,1); }
 
+@keyframes deck-ken-walk-in { from { transform: translate(-56px, -84px) rotate(-6deg); } }
+@keyframes deck-ken-peek-up { from { transform: translateY(80px); } }
+@keyframes deck-ken-hop { 0%, 100% { transform: none; } 25% { transform: translateY(-12px); } 50% { transform: none; } 75% { transform: translateY(-6px); } }
+@keyframes deck-ken-tilt { from { transform: none; } to { transform: rotate(-8deg); } }
+@keyframes deck-ken-rise { from { transform: translateY(60px); opacity: 0; } 70% { transform: none; opacity: 1; } 85% { transform: rotate(-5deg); } 100% { transform: none; } }
+.ken-walk-in { animation: deck-ken-walk-in 1100ms cubic-bezier(.2,.8,.2,1); }
+.ken-peek-up { animation: deck-ken-peek-up 700ms cubic-bezier(.2,.8,.2,1); }
+.ken-hop { animation: deck-ken-hop 800ms cubic-bezier(.2,.8,.2,1); }
+.ken-tilt { transform: rotate(-8deg); transform-origin: 50% 90%; animation: deck-ken-tilt 500ms cubic-bezier(.2,.8,.2,1); }
+.ken-rise { animation: deck-ken-rise 1400ms cubic-bezier(.2,.8,.2,1); }
+.guide-128 { height: 128px; }
+
 /* ---- v16 flair ----
    Every colour is an existing variable; every duration a motion token. The
    rendered default is the end state, animations only run from the start

@@ -24,16 +24,17 @@ export function statusLine(t, model = {}) {
   return t(model.goalDone ? 'andonGoal' : 'andonClear');
 }
 
-const POSE = { go: 'walk', view: 'back', celebrate: 'back' };
+const POSE = { go: 'walk', view: 'back', celebrate: 'back', cheer: 'cheer', think: 'think', howl: 'howl', peek: 'peek', rest: 'rest' };
 export const poseFor = (mood) => POSE[mood] || 'sit';
 
 // The guide is on unless he turned it off in Settings (device-only).
 export const guideOn = (state) => !(state && state.settings && state.settings.guide === false);
 
-// Ken as a picture (48, 72 or 124 px high), or null when the guide is off.
-export function guide(state, { mood = 'idle', size = 48, flip = false } = {}) {
+// Ken as a picture (48, 72, 96, 124 or 128 px high), or null when the guide is off.
+// motion: '' | 'walk-in' | 'peek-up' | 'hop' | 'tilt' | 'rise' adds the class ken-<motion>.
+export function guide(state, { mood = 'idle', size = 48, flip = false, motion = '' } = {}) {
   if (!guideOn(state)) return null;
-  return h('img', { class: `guide guide-${size}${flip ? ' flip' : ''}`, src: `brand/ken/${poseFor(mood)}.webp`, alt: '', draggable: 'false' });
+  return h('img', { class: `guide guide-${size}${flip ? ' flip' : ''}${motion ? ` ken-${motion}` : ''}`, src: `brand/ken/${poseFor(mood)}.webp`, alt: '', draggable: 'false' });
 }
 
 // Ken with one bubble beside him. Null with the guide off or no line, so

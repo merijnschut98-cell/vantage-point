@@ -464,3 +464,26 @@ test('Ken is introduced as the guide and the name is not explained; Andon is not
     }
   }
 });
+
+test('poseFor: the deck moods map to their own poses', () => {
+  for (const [m, p] of [['cheer', 'cheer'], ['think', 'think'], ['howl', 'howl'], ['peek', 'peek'], ['rest', 'rest'], ['go', 'walk'], ['view', 'back'], ['celebrate', 'back'], ['zzz', 'sit']]) assert.equal(poseFor(m), p, m);
+});
+
+test('guide(): a deck mood gives its pose and the motion class; sizes 96 and 128 are classes', () => {
+  const st = { settings: { guide: true } };
+  const el = guide(st, { mood: 'cheer', motion: 'hop' });
+  assert.equal(el.getAttribute('src'), 'brand/ken/cheer.webp');
+  assert.ok(el.classList.contains('ken-hop'));
+  for (const motion of ['walk-in', 'peek-up', 'hop', 'tilt', 'rise']) assert.ok(guide(st, { motion }).classList.contains(`ken-${motion}`), motion);
+  assert.ok(!/\bken-/.test(guide(st, {}).getAttribute('class')), 'no motion by default');
+  assert.ok(guide(st, { size: 96 }).classList.contains('guide-96'));
+  assert.ok(guide(st, { size: 128 }).classList.contains('guide-128'));
+});
+
+test('guide off: every mood gives null, also for guideSays', () => {
+  const off = { settings: { guide: false } };
+  for (const mood of ['idle', 'go', 'view', 'celebrate', 'cheer', 'think', 'howl', 'peek', 'rest']) {
+    assert.equal(guide(off, { mood, motion: 'hop' }), null, mood);
+    assert.equal(guideSays(off, { mood, line: 'Hi' }), null, mood);
+  }
+});
