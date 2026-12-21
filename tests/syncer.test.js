@@ -3,13 +3,13 @@ import assert from 'node:assert/strict';
 import { createSyncer, resendWait, pendingCode } from '../src/core/syncer.js';
 import { defaultState } from '../src/core/storage.js';
 
-function rig({ remote = null, pullOk = true, pushOk = true, pull, onAccount, onAuthLost } = {}) {
+function rig({ remote = null, pullOk = true, pushOk = true, pull, push, onAccount, onAuthLost } = {}) {
   let state = { ...defaultState(), xp: 10, history: [{ ts: 1, drill: 'minute', metrics: { words: 9, fillerRate: 1 } }] };
   const pushed = [];
   const timers = [];
   const cloud = {
     pull: async () => (pull || (pullOk ? { ok: true, state: remote } : { ok: false, error: 'network' })),
-    push: async (s) => { if (!pushOk) return { ok: false, error: 'network' }; pushed.push(s); return { ok: true }; },
+    push: async (s) => { if (push) return push; if (!pushOk) return { ok: false, error: 'network' }; pushed.push(s); return { ok: true }; },
   };
   const syncer = createSyncer({
     cloud,
@@ -124,4 +124,16 @@ test('a pull refused for the wrong account tells the app once and changes nothin
   assert.equal(JSON.stringify(r.state), before);
   assert.equal(r.pushed.length, 0);
   assert.equal(r.syncer.status().error, 'account');
+});
+
+test('a push refused for the wrong account tells the app once too', async () => {
+  const seen = { account: [], authLost: 0 };
+  const r = rig({ push: { ok: false, error: 'account', email: 'other@example.com' }, onAccount: (e) => seen.account.push(e), onAuthLost: () => { seen.authLost += 1; } });
+  const res = await r.syncer.syncNow();
+  assert.equal(res.ok, false);
+  assert.equal(res.error, 'account');
+  assert.deepEqual(seen.account, ['other@example.com']);
+  assert.equal(seen.authLost, 0);
+  assert.equal(r.syncer.status().error, 'account');
+  assert.equal(r.syncer.status().lastSync, null);
 });
