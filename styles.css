@@ -1201,6 +1201,33 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .ken-rise { animation: deck-ken-rise 1400ms cubic-bezier(.2,.8,.2,1); }
 .guide-128 { height: 128px; }
 
+/* Deck trail */
+/* The lesson trail: stops on a gentle zigzag (x 64 and 120, 84px apart), labels to the right. Done stretch drawn once
+   (.draw), the current stop pulses twice (.pulse2). Every class rests at its end state. */
+@keyframes deck-trail-appear { from { transform: scale(.6); opacity: 0; } }
+.lesson-trail { display: flex; flex-direction: column; gap: 16px; padding: 8px 0 16px; }
+.trail-back { align-self: flex-start; }
+.trail { position: relative; }
+.trail-map { position: absolute; left: 0; top: 0; overflow: visible; }
+.trail-track { stroke: var(--hairline); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 2 12; }
+.trail-path { stroke: var(--accent); stroke-width: 6; stroke-linecap: round; --draw-from: 100; }
+.trail-stops { position: relative; list-style: none; margin: 0; padding: 0; }
+.trail-row { display: flex; align-items: center; gap: 12px; height: 84px; }
+.trail-x0 { padding-left: 36px; }
+.trail-x1 { padding-left: 92px; }
+.trail-stop { position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--hairline); background: var(--card); color: var(--muted); font: inherit; font-weight: 600; padding: 0; }
+.trail-stop svg { width: 24px; height: 24px; }
+button.trail-stop { cursor: pointer; }
+.trail-stop.done { background: var(--accent); border-color: var(--accent); color: var(--card); animation: deck-trail-appear 260ms cubic-bezier(.2,.8,.2,1); }
+.trail-stop.now { --lift: 0 4px 0 var(--accent); border-color: var(--accent); color: var(--accent); box-shadow: var(--lift); }
+.trail-stop.test { border-style: dashed; }
+.trail-halo { position: absolute; inset: -4px; border-radius: 50%; border: 3px solid var(--accent); pointer-events: none; }
+.trail-label { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.trail-title { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.trail-row .guide { flex: none; margin-left: auto; }
+.trail-go { --chunk-r: 16px; --chunk: 0 4px 0 color-mix(in srgb, var(--accent) 70%, var(--ink)); height: 56px; border-radius: var(--chunk-r); box-shadow: var(--chunk); }
+.trail-go:active { transform: translateY(4px); box-shadow: none; }
+
 /* ---- v16 flair ----
    Every colour is an existing variable; every duration a motion token. The
    rendered default is the end state, animations only run from the start
