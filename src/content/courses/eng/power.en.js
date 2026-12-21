@@ -96,8 +96,8 @@ export default {
       recall: [
         {
           q: 'A press draws a lot of power in short bursts and very little while it waits between them. How do you find the energy it used in one shift?',
-          options: ['Use the highest power for the whole shift, because the bursts are what the press is built for', 'Use the power read at a random moment for the whole shift, because that moment shows the typical load', 'Use the power of each period for its own duration, because the power differs a lot during the shift', 'Use the contracted connection power for the whole shift, because the plant is billed on that capacity'],
-          answer: 'Use the power of each period for its own duration, because the power differs a lot during the shift',
+          options: ['Use the highest power for the whole shift, because the bursts are what the press is built for', 'Use the power read at a random moment for the whole shift, because that reading shows the typical load', 'Use the power of each period for its own duration, because the load rises and falls during the shift', 'Use the contracted connection power for the whole shift, because the plant is billed on that capacity'],
+          answer: 'Use the power of each period for its own duration, because the load rises and falls during the shift',
           hint: 'Think about what the power does during the shift.',
           why: 'Energy is power over time, so a load that changes has to be counted part by part: the bursts use a lot for a short time, the waiting a little for a long time. The highest power overstates it, one reading may land on a burst or on a wait, and the contracted power is the size of the connection, not what flowed through it.',
         },
@@ -258,8 +258,8 @@ export default {
         },
         {
           q: 'A plant used clearly less electricity this month than last month, and a colleague calls it a saving. How do you respond?',
-          options: ['Agree, because a lower total means the plant has become more efficient', 'Ask how much was produced, because a plant making less uses less without saving anything', 'Agree, because less electricity used is by definition a saving for the plant', 'Ask for the peak power of the month, because the peak shows efficiency better than the total'],
-          answer: 'Ask how much was produced, because a plant making less uses less without saving anything',
+          options: ['Agree, because a lower total means the plant has become more efficient', 'Ask how much was produced, because a month of low output uses less without saving anything', 'Agree, because less electricity used is by definition a saving for the plant', 'Ask for the peak power of the month, because the peak shows efficiency better than the total'],
+          answer: 'Ask how much was produced, because a month of low output uses less without saving anything',
           hint: 'Think about what a total depends on besides efficiency.',
           why: 'A total follows the volume: with fewer products, less energy is used even when each product costs as much as before. Divide by what was made and compare that figure before you call it a saving. The peak answers another question.',
         },
@@ -715,8 +715,8 @@ export default {
       recall: [
         {
           q: 'Two induction motors run on the same 50 Hz grid, one with 2 poles and one with 8 poles. Which statement about their speeds is right?',
-          options: ['The 8-pole motor runs faster, because more poles pull the rotor along harder as it turns', 'They run at the same speed, because the grid frequency sets the speed of any induction motor', 'The speed depends on the supply voltage, because a higher voltage makes the field turn faster', 'The 2-pole motor runs faster, because at the grid’s pace its field covers fewer poles per turn'],
-          answer: 'The 2-pole motor runs faster, because at the grid’s pace its field covers fewer poles per turn',
+          options: ['The 8-pole motor runs faster, because the extra magnet pairs pull the rotor along harder', 'They run at the same speed, because the grid frequency sets the speed of any induction motor', 'The speed depends on the supply voltage, because a higher voltage makes the field turn faster', 'The 2-pole motor runs faster, because one grid cycle carries its field a bigger step round'],
+          answer: 'The 2-pole motor runs faster, because one grid cycle carries its field a bigger step round',
           hint: 'Think about what changes inside the motor when you add poles.',
           why: 'The field turns at 120 × frequency / poles, so on the same grid fewer poles give a faster field: 3,000 rpm for 2 poles against 750 for 8. The voltage and the strength of the pull do not set that speed.',
         },
@@ -907,11 +907,11 @@ export default {
       ],
       practice: [
         {
-          q: 'A plant checks whether a higher IE class pays for a pump motor. Which changes would shorten the payback time? Choose all that apply.',
+          q: 'A circulation pump in a heating loop runs on a VFD at a fixed speed setting. Its failed motor is replaced by a motor one IE class higher. The meter shows that the pump now saves less than the supplier calculated. Which steps can win the saving back? Choose all that apply.',
           kind: 'all',
-          options: ['The motor runs fewer hours a year, because the motor wears less over a year', 'The price of electricity rises, because a saved kWh is then worth more', 'The motor runs at a lower load, because the motor then loses less energy', 'The extra price of the higher class shrinks, because less has to be earned back', 'The motor is wired for a higher voltage, because the current drops'],
-          answers: ['The price of electricity rises, because a saved kWh is then worth more', 'The extra price of the higher class shrinks, because less has to be earned back'],
-          why: 'Payback is the extra investment divided by the yearly saving. A dearer kWh or a smaller extra price improves that ratio. Fewer hours or a lower load shrink the saving, and a different voltage does not change how much energy the motor uses.',
+          options: ['Let the drive bring the pump up to speed more slowly', 'Lower the speed setting on the drive a little', 'Replace the drive with one a size larger', 'Machine the pump impeller a little smaller', 'Grease the motor bearings a little more often'],
+          answers: ['Lower the speed setting on the drive a little', 'Machine the pump impeller a little smaller'],
+          why: 'The new motor slips less, so the pump turns a little faster and moves more water than the loop needs; on a pump that extra flow costs clearly more power. A lower speed setting or a slightly smaller impeller brings the flow back. A slower ramp changes the start and not the hours of running, a larger drive adds fixed losses of its own, and extra grease makes the bearings run harder, not easier.',
         },
       ],
       situation: {
@@ -1333,8 +1333,8 @@ export default {
       recall: [
         {
           q: 'A conveyor motor on a stiff supply is started direct on line. The lights do not flicker, but belts and couplings wear out early. Which explanation fits the way it starts?',
-          options: ['The motor delivers its whole starting torque at once, so the drivetrain gets a hard knock', 'The motor runs with slip, so the belt and the coupling slip against one another and wear', 'The torque is low at the start, so the belt scrubs on the drum before it grips', 'The start takes too long, so the belt runs hot while it rubs on the drum'],
-          answer: 'The motor delivers its whole starting torque at once, so the drivetrain gets a hard knock',
+          options: ['The motor puts its whole starting torque on at once, so the drivetrain gets a hard knock', 'The motor runs with slip, so the belt and the coupling slip against one another and wear', 'The torque is low at the start, so the belt scrubs on the drum before it grips', 'The large starting current heats the belts and couplings, so they age before their time'],
+          answer: 'The motor puts its whole starting torque on at once, so the drivetrain gets a hard knock',
           hint: 'Think about what the motor does to the machine in the first second.',
           why: 'A motor started direct on line puts its whole starting torque on the drivetrain at once, so each start is a blow. The current is large too, but it goes to the grid, not into the belt. Slip is a speed difference inside the motor, and the starting torque is high, not low.',
         },
