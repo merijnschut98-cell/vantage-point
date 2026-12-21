@@ -114,16 +114,16 @@ export default {
       said: "What engineers say: “It’s 20.06 on a twenty plus-minus fifty microns, so it’s out. Either we scrap it or quality asks the customer for a deviation.”",
       recall: [
         {
-          q: "A drawing says Ø40 ±0.1 mm. A colleague says: “So good parts run from 39.95 to 40.05 mm, a band of 0.1 mm.” What is the right reading?",
+          q: "A part drawn as Ø30 ±0.2 mm measures 30.18 mm. A colleague says: “That is almost at the limit, so scrap it to be safe.” What is the right call?",
           options: [
-            "Good parts are 40.0 mm on the dot; the 0.1 is measuring error",
-            "Good parts are 40.0 to 40.1 mm; the plus side counts, not the minus",
-            "Good parts run from 39.9 to 40.1 mm, a band of 0.2 mm",
-            "Good parts run from 39.95 to 40.05 mm, a band of 0.1 mm",
+            "Accept it: it is inside the spec limits, however close it sits to one",
+            "Scrap it: a part has to stay within half the tolerance of nominal",
+            "Measure it again until the reading sits on nominal, then accept",
+            "Ask the customer for a written deviation, because it is near the limit",
           ],
-          answer: "Good parts run from 39.9 to 40.1 mm, a band of 0.2 mm",
-          hint: "The ± works both ways from nominal. How far below and how far above 40 may a part be?",
-          why: "The ±0.1 applies on each side: 40 − 0.1 = 39.9 is the lower spec limit and 40 + 0.1 = 40.1 the upper. The band is twice the ± value, not the value itself.",
+          answer: "Accept it: it is inside the spec limits, however close it sits to one",
+          hint: "Does the drawing care how far a part is from nominal, or whether it is inside the limits?",
+          why: "The spec limits are the edges of what the customer accepts. A part inside them is conforming, however close it sits to a limit. Scrapping good parts costs money, and a deviation is only for parts that are outside the limits.",
         },
         {
           q: "A dimension is 25 +0.05/−0.02 mm. What is the lower spec limit of that dimension?",
@@ -1214,7 +1214,7 @@ export default {
         {
           q: "A process has a Cp of 0.8. Which statement is right?",
           options: [
-            "It is capable, because a Cp above zero means the spread fits",
+            "It is capable, because a Cp below 1 means the spread is narrower than the tolerance",
             "Its spread is wider than the tolerance, even if perfectly centred",
             "The spread fits the tolerance, but the mean sits too far off-centre",
             "It is fine as long as the mean sits right on the nominal value",
@@ -2988,16 +2988,16 @@ export default {
       said: "What engineers say: “Severity nine and we’re relying on a visual check? That’s a detection of seven at best. We need a poka-yoke there before start of production.”",
       recall: [
         {
-          q: "A team raises the occurrence score of one failure mode from 4 to 8. Severity and detection stay the same. What happens to its RPN?",
+          q: "A PFMEA lists two failure modes, both with an RPN of 120. Failure A has severity 10, occurrence 3 and detection 4. Failure B has severity 4, occurrence 5 and detection 6. Which do you tackle first?",
           options: [
-            "It doubles, because the three scores are multiplied",
-            "It rises by 4, because the scores are added together",
-            "It stays the same, because severity sets the RPN by itself",
-            "It falls, because a higher score means a better situation",
+            "A, because a severity of 10 means a safety or legal effect",
+            "B, because its occurrence and detection scores are both higher than A’s",
+            "Either one, because an equal RPN means an equal priority",
+            "Whichever is cheaper to fix, because the risk is equal",
           ],
-          answer: "It doubles, because the three scores are multiplied",
-          hint: "How are the three scores combined into the RPN: added, multiplied or averaged?",
-          why: "The classic RPN is severity × occurrence × detection, so doubling one score doubles the product. A higher occurrence score is worse, not better, and so is a higher detection score, because that scale is inverted.",
+          answer: "A, because a severity of 10 means a safety or legal effect",
+          hint: "Does the same number always hide the same kind of risk?",
+          why: "The RPN mixes three different sides of a risk into one number. A severity of 9 or 10 means people can get hurt or a rule is broken, and that outweighs a risk that is merely likely or hard to notice. This is why Action Priority looks at severity first.",
         },
         {
           q: "What does a detection score of 1 mean?",
@@ -3227,16 +3227,16 @@ export default {
       said: "What engineers say: “Before we argue about the Cpk, has anyone done an R&R on that gauge? If it eats 40% of the tolerance, we’re measuring noise.”",
       recall: [
         {
-          q: "A characteristic has a tolerance of 0.04 mm. The gauge shows steps of 0.02 mm, and three parts all read 25.02. What can you say about them?",
+          q: "A supplier sends a Cpk of 1.8 on a bore and nothing about the gauge behind it. Before you discuss the number, which question comes first?",
           options: [
-            "They are identical, because the gauge shows the same reading",
-            "They are in spec, because equal readings mean good parts",
-            "Nothing: a gauge reading is the true size of the part",
-            "They may differ by nearly a whole step, half the tolerance",
+            "Which spreadsheet or software worked out the tolerance and the Cpk",
+            "How the supplier plans to raise the Cpk above 2.0",
+            "Whether the supplier’s parts stayed inside the tolerance last year",
+            "Whether that gauge had an R&R with the people who use it",
           ],
-          answer: "They may differ by nearly a whole step, half the tolerance",
-          hint: "How much real size can hide behind one reading when the step is 0.02 mm?",
-          why: "Every size inside one 0.02 step shows the same number. That is half of the 0.04 tolerance, so a good part and one outside the limits can read alike. The rule of ten asks for a step of at most 0.004 mm so the reading can tell them apart.",
+          answer: "Whether that gauge had an R&R with the people who use it",
+          hint: "A Cpk is built from measurements. What do those numbers rest on?",
+          why: "A capability figure is only as good as the gauge behind it. A gauge that was never checked, or only checked by its best user, can make the spread look better or worse than it is. So ask for the R&R before you argue about the Cpk.",
         },
         {
           q: "A gauge R&R shows that the gauge uses 20% of the tolerance, and a better gauge costs a lot of money. What is the best conclusion?",

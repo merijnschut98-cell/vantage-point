@@ -111,9 +111,9 @@
     "eng.industry40.mes#r0": "79.4% performance sum (10,000 packs in 7 hours at an ideal 2.0 s), now: what the performance rate compares (real output against the output the ideal cycle time allows)",
     "eng.industry40.case#r0": "€120 x 25 machines x 12 months = €36,000 sum, now: why a licence paid per machine per month belongs in the business case (it returns yearly and over three to five years can exceed the hardware)",
     "eng.industry40.vision#r0": "199 false rejects sum (20,000 parts, 0.5% defects, 98% caught, 1% false rejects), now: what the rejected parts are when defects are rare (mostly good parts)",
-    "eng.quality.tolerance#r0": "num→mc, rewritten read-and-judge (calc rule, 21 Dec)",
-    "eng.quality.capability#r0": "num→mc, rewritten read-and-judge (calc rule, 21 Dec)",
-    "eng.quality.fmea#r0": "num→mc, rewritten read-and-judge (calc rule, 21 Dec)",
-    "eng.quality.controlplan#r0": "num→mc, rewritten read-and-judge (calc rule, 21 Dec)"
+    "eng.quality.tolerance#r0": "0.2 mm tolerance-band sum (Ø40 ±0.1, upper minus lower limit), now: what to do with a part of Ø30 ±0.2 that measures 30.18 (accept it: inside the limits, however close to one)",
+    "eng.quality.capability#r0": "Cp = 1.0 sum (0.06 / 0.06), now: what a Cp of 0.8 says (the spread is wider than the tolerance, even for a perfectly centred process)",
+    "eng.quality.fmea#r0": "140 RPN sum (7 x 4 x 5), now: which of two failure modes with the same RPN of 120 comes first (the one with severity 10, since the number hides the kind of risk)",
+    "eng.quality.controlplan#r0": "0.005 mm rule-of-ten sum (0.05 / 10), now: which question comes first on a supplier's Cpk of 1.8 (whether the gauge had an R&R with the people who use it)"
   }
 }

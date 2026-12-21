@@ -114,16 +114,16 @@ export default {
       said: "Wat engineers zeggen: “Hij is 20,06 op twintig plus-min vijf honderdste, dus hij zit erbuiten. Of we keuren hem af, of kwaliteit vraagt een deviatie aan bij de klant.”",
       recall: [
         {
-          q: "Op de tekening staat Ø40 ±0,1 mm. Een collega zegt: “Goede delen lopen dus van 39,95 tot 40,05 mm, een veld van 0,1 mm.” Wat is de juiste lezing?",
+          q: "Een deel met tekeningmaat Ø30 ±0,2 mm meet 30,18 mm. Een collega zegt: “Dat zit bijna op de grens, dus afkeuren voor de zekerheid.” Wat is de juiste beslissing?",
           options: [
-            "Goede delen zijn 40,0 mm op de punt; de 0,1 is meetfout",
-            "Goede delen zijn 40,0 tot 40,1 mm; de plus telt, de min niet",
-            "Goede delen lopen van 39,9 tot 40,1 mm, een veld van 0,2 mm",
-            "Goede delen lopen van 39,95 tot 40,05 mm, een veld van 0,1 mm",
+            "Goedkeuren: het zit binnen de specgrenzen, hoe dicht bij een grens ook",
+            "Afkeuren: een deel moet binnen de helft van de tolerantie van nominaal blijven",
+            "Opnieuw meten tot de waarde op de nominale maat zit en dan goedkeuren",
+            "De klant om een afwijking vragen, want het zit dicht bij de grens",
           ],
-          answer: "Goede delen lopen van 39,9 tot 40,1 mm, een veld van 0,2 mm",
-          hint: "De ± werkt naar beide kanten vanaf de nominale maat. Hoeveel onder en hoeveel boven 40 mag een deel zitten?",
-          why: "De ±0,1 geldt aan elke kant: 40 − 0,1 = 39,9 is de onderste specgrens en 40 + 0,1 = 40,1 de bovenste. Het veld is twee keer de ±-waarde, niet de waarde zelf.",
+          answer: "Goedkeuren: het zit binnen de specgrenzen, hoe dicht bij een grens ook",
+          hint: "Kijkt de tekening naar de afstand tot nominaal, of naar de vraag of het deel binnen de grenzen valt?",
+          why: "De specgrenzen zijn de randen van wat de klant accepteert. Een deel daarbinnen is conform, hoe dicht bij een grens ook. Goede delen afkeuren kost geld, en een afwijking is er voor delen buiten de grenzen.",
         },
         {
           q: "Een maat is 25 +0,05/−0,02 mm. Wat is de ondergrens van die maat?",
@@ -1209,12 +1209,12 @@ export default {
         {
           q: "Een proces heeft een Cp van 0,8. Welke uitspraak klopt?",
           options: [
-            "Het is capabel, want een Cp boven nul betekent dat de spreiding past",
-            "De spreiding is breder dan de tolerantie, ook als het proces gecentreerd is",
+            "Het proces is capabel, want een Cp onder 1 betekent dat de spreiding smaller is dan de tolerantie",
+            "De spreiding is breder dan de tolerantie, zelfs als het proces precies gecentreerd is",
             "De spreiding past in de tolerantie, maar het gemiddelde zit te ver naast het midden",
             "Het is prima zolang het gemiddelde op de nominale waarde zit",
           ],
-          answer: "De spreiding is breder dan de tolerantie, ook als het proces gecentreerd is",
+          answer: "De spreiding is breder dan de tolerantie, zelfs als het proces precies gecentreerd is",
           hint: "Cp zet de spreiding van het proces naast de breedte van de tolerantie. Wat zegt een waarde onder 1 over wat breder is?",
           why: "Cp is de tolerantiebreedte gedeeld door 6σ. Onder 1,0 is de 6σ-spreiding breder dan de tolerantie, dus vallen er delen buiten de grenzen, ook bij een perfect gecentreerd proces. Naast het midden zitten is wat Cpk toevoegt.",
         },
@@ -2983,16 +2983,16 @@ export default {
       said: "Wat engineers zeggen: “Ernst negen en we vertrouwen op een visuele check? Dat is op z’n best een detectie van zeven. Daar moet vóór de start van productie een poka-yoke op.”",
       recall: [
         {
-          q: "Een team verhoogt de score voor kans op optreden van één faalwijze van 4 naar 8. Ernst en detectie blijven gelijk. Wat gebeurt er met de RPN?",
+          q: "Een PFMEA bevat twee faalwijzen met allebei een RPN van 120. Faalwijze A heeft ernst 10, kans op optreden 3 en detectie 4. Faalwijze B heeft ernst 4, kans op optreden 5 en detectie 6. Welke pak je eerst aan?",
           options: [
-            "Hij verdubbelt, omdat de drie scores met elkaar worden vermenigvuldigd",
-            "Hij stijgt met 4, omdat de scores bij elkaar worden opgeteld",
-            "Hij blijft gelijk, omdat de ernst de RPN op zichzelf bepaalt",
-            "Hij daalt, omdat een hogere score een betere situatie voor het proces betekent",
+            "A, want een ernst van 10 betekent een veiligheids- of wettelijk effect",
+            "B, want de scores voor kans op optreden en detectie zijn beide hoger dan bij A",
+            "Een van de twee, want een gelijke RPN betekent een gelijke prioriteit",
+            "Degene die goedkoper op te lossen is, want het risico is gelijk",
           ],
-          answer: "Hij verdubbelt, omdat de drie scores met elkaar worden vermenigvuldigd",
-          hint: "Hoe worden de drie scores tot de RPN gecombineerd: opgeteld, vermenigvuldigd of gemiddeld?",
-          why: "De klassieke RPN is ernst × kans op optreden × detectie, dus een verdubbeling van één score verdubbelt het product. Een hogere score voor kans op optreden is slechter, niet beter, en dat geldt ook voor een hogere detectiescore, want die schaal is omgekeerd.",
+          answer: "A, want een ernst van 10 betekent een veiligheids- of wettelijk effect",
+          hint: "Verbergt hetzelfde getal ook hetzelfde soort risico?",
+          why: "De RPN stopt drie verschillende kanten van een risico in één getal. Een ernst van 9 of 10 betekent dat mensen gewond kunnen raken of een regel wordt gebroken, en dat weegt zwaarder dan een risico dat alleen waarschijnlijk of lastig te merken is. Daarom kijkt Action Priority eerst naar de ernst.",
         },
         {
           q: "Wat betekent een detectiescore van 1?",
@@ -3222,16 +3222,16 @@ export default {
       said: "Wat engineers zeggen: “Voordat we over de Cpk gaan discussiëren: heeft iemand een R&R op dat meetmiddel gedaan? Als die 40% van de tolerantie opeet, meten we ruis.”",
       recall: [
         {
-          q: "Een kenmerk heeft een tolerantie van 0,04 mm. Het meetmiddel toont stappen van 0,02 mm en drie delen lezen allemaal 25,02. Wat kun je over ze zeggen?",
+          q: "Een leverancier stuurt een Cpk van 1,8 op een boring en niets over het meetmiddel erachter. Welke vraag komt eerst, voordat je het getal bespreekt?",
           options: [
-            "Ze zijn identiek, want het meetmiddel toont dezelfde waarde",
-            "Ze zijn allemaal binnen spec, want gelijke waarden betekenen goede delen",
-            "Niets: een meetwaarde is de ware maat van het deel",
-            "Ze kunnen bijna een hele stap verschillen, de helft van de tolerantie",
+            "Welk programma de tolerantie en de Cpk heeft uitgerekend",
+            "Hoe de leverancier de Cpk boven 2,0 wil krijgen in het komende jaar",
+            "Of de delen van de leverancier vorig jaar binnen de tolerantie bleven",
+            "Of dat meetmiddel een R&R had met de mensen die het gebruiken",
           ],
-          answer: "Ze kunnen bijna een hele stap verschillen, de helft van de tolerantie",
-          hint: "Hoeveel echte maat kan zich achter één waarde verbergen bij een stap van 0,02 mm?",
-          why: "Elke maat binnen één stap van 0,02 toont hetzelfde getal. Dat is de helft van de tolerantie van 0,04, dus een goed deel en een deel buiten de grenzen kunnen er hetzelfde uitzien. De vuistregel van tien vraagt een stap van hooguit 0,004 mm, zodat de waarde onderscheid maakt.",
+          answer: "Of dat meetmiddel een R&R had met de mensen die het gebruiken",
+          hint: "Een Cpk is opgebouwd uit metingen. Waar rusten die getallen op?",
+          why: "Een capabiliteitsgetal is zo goed als het meetmiddel erachter. Een meetmiddel dat nooit is gecontroleerd, of alleen door de beste gebruiker, kan de spreiding mooier of slechter laten lijken dan ze is. Vraag dus eerst naar de R&R voordat je over de Cpk discussieert.",
         },
         {
           q: "Een gauge R&R toont dat het meetmiddel 20% van de tolerantie gebruikt, en een beter meetmiddel kost veel geld. Wat is de beste conclusie?",
