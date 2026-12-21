@@ -735,3 +735,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-21 | eng.mechanics deck readiness (resumed after limit) | sonnet | 5 (resume) | 4.9 min | 154k | done 48a5274, in review |
 | 2026-12-21 | Security audit of the live app (read-only) | opus | 28 | 5.2 min | 155k | 11 findings (0 C, 1 H, 3 M, 7 L) |
 | 2026-12-21 | Review eng.mechanics readiness | sonnet | - | - | - | FIX: 2 Important, 3 Minor |
+| 21 Dec | Flashcard plan revision (owner answers + review fixes) | fable | 36 | 9.7 min | 256k | done, 8 Important + 16 Minor fixed |
+| 21 Dec | eng.power re-review 2 | sonnet | 10 | 1 min | 117k | changes needed, 1 Important |
