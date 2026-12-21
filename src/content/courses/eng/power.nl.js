@@ -838,7 +838,7 @@ export default {
           id: 'payback',
           title: 'Terugverdientijd',
           teach: [
-            'De terugverdientijd is de extra investering gedeeld door de jaarlijkse kasbesparing. Bespaarde kW = asvermogen × (1 / oud rendement − 1 / nieuw rendement).\n\nBij een storing telt alleen het prijsverschil tussen de klassen, en dan is de betere motor makkelijk te verantwoorden. Eén addertje: een premium motor slipt minder en draait dus iets sneller. Bij een ventilator of centrifugaalpomp verhoogt dat extra toerental het opgenomen vermogen, en dat kan de besparing opeten als je het toerental niet bijstelt.',
+            'De terugverdientijd is de extra investering gedeeld door de jaarlijkse kasbesparing. Bespaarde kW = asvermogen × (1 / oud rendement − 1 / nieuw rendement).\n\nBij een storing telt alleen het prijsverschil tussen de klassen, en dan is de betere motor makkelijk te verantwoorden. Eén addertje: een premium motor slipt minder en draait dus iets sneller. Bij een ventilator of centrifugaalpomp verhoogt dat extra toerental het opgenomen vermogen, en dat kan de besparing opeten als de regelaar het toerental niet iets verlaagt of de pomp geen kleinere waaier krijgt.',
           ],
           why: [
             'Een duurdere motor verdient zijn meerprijs terug uit de energie die hij elk uur minder opneemt. Hoe groter de bespaarde kW en hoe meer uren, hoe sneller dat gaat. Bij een kapotte motor telt alleen het verschil tussen twee klassen.',
@@ -907,11 +907,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Een circulatiepomp in een verwarmingslus draait op een frequentieregelaar met een vaste toerentalinstelling. De kapotte motor wordt vervangen door een motor die één IE-klasse hoger is. De meter laat zien dat de pomp nu minder bespaart dan de leverancier had berekend. Welke stappen halen de besparing terug? Kies alle juiste antwoorden.',
+          q: 'Na storingen kregen meerdere circulatiepompen in een fabriek een nieuwe motor van één IE-klasse hoger. Sommige hangen aan een frequentieregelaar, andere zitten direct op het net. De lussen vragen hetzelfde debiet als eerst, maar de meter laat minder besparing zien dan de leverancier had berekend. Welke stappen halen de besparing terug? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Laat de regelaar de pomp trager op toeren brengen', 'Zet het toerental op de regelaar iets lager', 'Zet een regelaar van een maat groter in', 'Laat de pompwaaier iets kleiner afdraaien', 'Smeer de lagers van de motor wat vaker'],
-          answers: ['Zet het toerental op de regelaar iets lager', 'Laat de pompwaaier iets kleiner afdraaien'],
-          why: 'De nieuwe motor slipt minder, dus de pomp draait iets sneller en verplaatst meer water dan de lus nodig heeft; bij een pomp kost dat extra debiet duidelijk meer vermogen. Een lagere toerentalinstelling of een iets kleinere waaier brengt het debiet terug. Een tragere aanloop verandert de start en niet de draaiuren, een grotere regelaar voegt eigen vaste verliezen toe, en extra vet laat de lagers zwaarder lopen, niet lichter.',
+          options: ['Met regelaar: laat hem de pomp geleidelijker starten', 'Met regelaar: laat hem de pomp iets trager draaien', 'Met regelaar: vervang hem door een maat groter', 'Zonder regelaar: laat de waaier iets afdraaien', 'Zonder regelaar: laat een iets grotere waaier monteren'],
+          answers: ['Met regelaar: laat hem de pomp iets trager draaien', 'Zonder regelaar: laat de waaier iets afdraaien'],
+          why: 'Een motor van een hogere klasse slipt minder, dus de pomp draait iets sneller en verplaatst meer water dan de lus nodig heeft, en dat extra debiet kost duidelijk meer vermogen. De pomp via de regelaar afremmen, of zonder regelaar een stukje van de waaier afhalen, brengt het debiet terug. Een geleidelijker start verandert de eerste seconden en niet de draaiuren, een grotere regelaar laat de pomp even snel draaien, en een grotere waaier verplaatst nog meer water.',
         },
       ],
       situation: {
@@ -1333,10 +1333,10 @@ export default {
       recall: [
         {
           q: 'De motor van een transportband op een stevig net start direct op het net. De lampen knipperen niet, maar banden en koppelingen slijten snel. Welke verklaring past bij de manier van starten?',
-          options: ['De motor geeft zijn hele aanloopkoppel in een keer, dus de aandrijving krijgt een harde klap', 'De motor draait met slip, dus de band en de koppeling slippen over elkaar en slijten', 'Het koppel is bij de start laag, dus de band schuurt over de trommel voordat hij grip krijgt', 'De grote aanloopstroom verwarmt de banden en koppelingen, dus ze verouderen voor hun tijd'],
+          options: ['De motor geeft zijn hele aanloopkoppel in een keer, dus de aandrijving krijgt een harde klap', 'De motor draait met slip, dus de band en de koppeling slippen over elkaar en slijten', 'Het koppel is bij de start laag, dus de band schuurt over de trommel voordat hij grip krijgt', 'De motor schiet bij de start door zijn toerental heen, dus de banden worden te ver opgerekt'],
           answer: 'De motor geeft zijn hele aanloopkoppel in een keer, dus de aandrijving krijgt een harde klap',
           hint: 'Denk aan wat de motor in de eerste seconde met de machine doet.',
-          why: 'Een motor die direct op het net start, zet zijn hele aanloopkoppel in één keer op de aandrijving, dus iedere start is een klap. De stroom is ook groot, maar die gaat naar het net, niet de band in. Slip is een toerentalverschil in de motor, en het aanloopkoppel is hoog, niet laag.',
+          why: 'Een motor die direct op het net start, zet zijn hele aanloopkoppel in één keer op de aandrijving, dus iedere start is een klap. De motor schiet niet door: de rotor blijft net onder het toerental van het veld. Slip is een toerentalverschil in de motor, en het aanloopkoppel is hoog, niet laag.',
         },
         {
           q: 'Met welk apparaat kun je een motor continu op een ander toerental laten draaien?',

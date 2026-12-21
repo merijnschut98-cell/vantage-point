@@ -838,7 +838,7 @@ export default {
           id: 'payback',
           title: 'Payback time',
           teach: [
-            'Payback time is the extra investment divided by the yearly cash saving. The kW saved = shaft power × (1 / old efficiency − 1 / new efficiency).\n\nAt failure only the price difference between the classes counts, which makes the better motor easy to justify. One catch: a premium motor slips less and so turns slightly faster. On a fan or centrifugal pump that extra speed raises the power drawn, which can eat the saving unless the speed is trimmed.',
+            'Payback time is the extra investment divided by the yearly cash saving. The kW saved = shaft power × (1 / old efficiency − 1 / new efficiency).\n\nAt failure only the price difference between the classes counts, which makes the better motor easy to justify. One catch: a premium motor slips less and so turns slightly faster. On a fan or centrifugal pump that extra speed raises the power drawn, which can eat the saving unless the drive trims the speed or the pump gets a smaller impeller.',
           ],
           why: [
             'A more expensive motor earns back its extra price from the energy it takes in less every hour. The more kW saved and the more hours, the faster that goes. With a broken motor only the class difference counts.',
@@ -907,11 +907,11 @@ export default {
       ],
       practice: [
         {
-          q: 'A circulation pump in a heating loop runs on a VFD at a fixed speed setting. Its failed motor is replaced by a motor one IE class higher. The meter shows that the pump now saves less than the supplier calculated. Which steps can win the saving back? Choose all that apply.',
+          q: 'After failures, several circulation pumps in a plant got a new motor one IE class higher. Some are fed by a drive, others sit straight on the grid. The loops need the same flow as before, yet the meter shows less saving than the supplier calculated. Which steps can win the saving back? Choose all that apply.',
           kind: 'all',
-          options: ['Let the drive bring the pump up to speed more slowly', 'Lower the speed setting on the drive a little', 'Replace the drive with one a size larger', 'Machine the pump impeller a little smaller', 'Grease the motor bearings a little more often'],
-          answers: ['Lower the speed setting on the drive a little', 'Machine the pump impeller a little smaller'],
-          why: 'The new motor slips less, so the pump turns a little faster and moves more water than the loop needs; on a pump that extra flow costs clearly more power. A lower speed setting or a slightly smaller impeller brings the flow back. A slower ramp changes the start and not the hours of running, a larger drive adds fixed losses of its own, and extra grease makes the bearings run harder, not easier.',
+          options: ['With a drive: let it start the pump more gradually', 'With a drive: let it run the pump a little slower', 'With a drive: swap it for one a size larger', 'Without a drive: have the impeller machined down', 'Without a drive: have a slightly larger impeller fitted'],
+          answers: ['With a drive: let it run the pump a little slower', 'Without a drive: have the impeller machined down'],
+          why: 'A motor of a higher class slips less, so the pump turns a little faster and moves more water than the loop needs, and that extra flow costs clearly more power. Slowing the pump through its drive, or taking a little off the impeller where no drive is fitted, brings the flow back. A more gradual start changes the first seconds and not the hours of running, a larger drive turns the pump just as fast, and a larger impeller moves still more water.',
         },
       ],
       situation: {
@@ -1333,10 +1333,10 @@ export default {
       recall: [
         {
           q: 'A conveyor motor on a stiff supply is started direct on line. The lights do not flicker, but belts and couplings wear out early. Which explanation fits the way it starts?',
-          options: ['The motor puts its whole starting torque on at once, so the drivetrain gets a hard knock', 'The motor runs with slip, so the belt and the coupling slip against one another and wear', 'The torque is low at the start, so the belt scrubs on the drum before it grips', 'The large starting current heats the belts and couplings, so they age before their time'],
+          options: ['The motor puts its whole starting torque on at once, so the drivetrain gets a hard knock', 'The motor runs with slip, so the belt and the coupling slip against one another and wear', 'The torque is low at the start, so the belt scrubs on the drum before it grips', 'The motor overshoots its running speed at first, so the belts are pulled too far and stretch'],
           answer: 'The motor puts its whole starting torque on at once, so the drivetrain gets a hard knock',
           hint: 'Think about what the motor does to the machine in the first second.',
-          why: 'A motor started direct on line puts its whole starting torque on the drivetrain at once, so each start is a blow. The current is large too, but it goes to the grid, not into the belt. Slip is a speed difference inside the motor, and the starting torque is high, not low.',
+          why: 'A motor started direct on line puts its whole starting torque on the drivetrain at once, so each start is a blow. The motor does not overshoot: its rotor stays just below the speed of the field. Slip is a speed difference inside the motor, and the starting torque is high, not low.',
         },
         {
           q: 'Which device lets you run a motor at a different speed continuously?',
