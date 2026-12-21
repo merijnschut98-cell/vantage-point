@@ -2,6 +2,8 @@
 -- so an SQL editor or an execute_sql call shows all of it. Catalogue facts, plus one
 -- row count and size. No row content.
 --
+-- Run it inside a read-only transaction: begin read only; ... rollback;
+--
 -- hard_stops_pass  must be true, or nothing is applied. checks shows which part failed.
 -- must_be_identical  run before and after a migration: this part must not change.
 -- may_differ  live numbers that move whenever a learner syncs. Not part of the comparison.

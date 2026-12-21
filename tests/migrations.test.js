@@ -21,15 +21,20 @@ const forbidden = [
   /\bto\s+[^;()]*\b(anon|public)\b/, // also catches "to authenticated, anon"
   /\balter\s+table\b[^;]*\balter\s+column\b/,
   /\busing\s*\(\s*true\s*\)/, /\bwith\s+check\s*\(\s*true\s*\)/,
-  /\bupdate\b[^;]*\bset\b/, /\brename\b/, /\bgrant\b/,
+  /(?<!\bon\s+)\bupdate\b[^;]*\bset\b/, // "on update set null" is a foreign key rule, not a write
+  /\brename\b/, /\bgrant\b/, /\bor\s+true\b/, /\balter\s+(role|user)\b/, /bypassrls/,
 ];
+
+// The only clause a policy may have: the row is the signed-in user's own.
+const OWN_ROW = /\b(using|with\s+check)\s*\(\s*(\(\s*select\s+auth\.uid\(\)\s*\)|auth\.uid\(\))\s*=\s*user_id\s*\)/g;
 
 // What is wrong with a migration's SQL text; empty when nothing is.
 function problems(text) {
   const sql = code(text);
   const found = forbidden.filter((rule) => rule.test(sql)).map(String);
   for (const [policy] of sql.matchAll(/\bcreate\s+policy\b[^;]*/g)) {
-    if (!policy.includes('auth.uid()')) found.push(`policy without auth.uid(): ${policy}`);
+    const rest = policy.replace(OWN_ROW, ' own ');
+    if (rest === policy || /\busing\b|\bwith\s+check\b/.test(rest)) found.push(`policy not limited to the own row: ${policy}`);
   }
   return found;
 }
@@ -73,6 +78,43 @@ test('the lint catches what a migration must not do', () => {
   ]) assert.notDeepEqual(problems(sql), [], `not caught: ${sql}`);
 });
 
+test('a policy must be about the own row, in every clause', () => {
+  const policy = (clauses) => `create policy "x" on public.progress for update to authenticated ${clauses};`;
+  for (const clauses of [
+    'using (auth.uid() is not null)',
+    'using ((select auth.uid()) = user_id or true)',
+    'using ((select auth.uid()) = user_id or user_id is not null)',
+    'using ((select auth.uid()) = user_id) with check (auth.uid() is not null)',
+    'using (user_id = user_id and auth.uid() is not null)',
+    '',
+  ]) assert.notDeepEqual(problems(policy(clauses)), [], `not caught: ${clauses}`);
+  for (const clauses of [
+    'using (auth.uid() = user_id)',
+    'using ((select auth.uid()) = user_id)',
+    'with check (\n  ( SELECT auth.uid() )  =  user_id )',
+    'using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id)',
+  ]) assert.deepEqual(problems(policy(clauses)), [], `false alarm: ${clauses}`);
+  assert.notDeepEqual(problems('select 1 where false or  TRUE;'), []);
+});
+
+test('no role is changed and nothing bypasses row level security', () => {
+  for (const sql of [
+    'alter role authenticated set statement_timeout = 0;',
+    'alter user authenticated createdb;',
+    'alter role authenticated bypassrls;',
+    'create role helper bypassrls;',
+  ]) assert.notDeepEqual(problems(sql), [], `not caught: ${sql}`);
+});
+
+test('a foreign key that updates on its own is not a write', () => {
+  for (const sql of [
+    'alter table public.a add constraint f foreign key (u) references auth.users (id) on update set null;',
+    'alter table public.a add constraint f foreign key (u) references auth.users (id) on update set default;',
+    'create table public.a (u uuid references auth.users (id) on update cascade on delete set null);',
+  ]) assert.deepEqual(problems(sql), [], `false alarm: ${sql}`);
+  assert.notDeepEqual(problems("update public.progress set state = '{}'::jsonb;"), []);
+});
+
 test('the progress migration passes the lint', () => {
   assert.deepEqual(problems(read('migrations/20261221000000_progress.sql')), []);
 });
@@ -100,6 +142,10 @@ test('every check file is one select that only reads', () => {
   const files = readdirSync(new URL('checks/', root)).filter((f) => f.endsWith('.sql'));
   assert.ok(files.includes('progress.sql'), 'no progress check');
   for (const file of files) assert.deepEqual(checkProblems(read(`checks/${file}`)), [], file);
+});
+
+test('the progress check says it is run inside a read-only transaction', () => {
+  assert.match(read('checks/progress.sql'), /^--.*begin read only; \.\.\. rollback;/m);
 });
 
 test('the check lint catches a second statement, a write and select into', () => {
