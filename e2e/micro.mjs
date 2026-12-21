@@ -7,7 +7,9 @@
 // eng.gridbasics (reelSection): no horizontal scroll or page scroll, a forward swipe or key on an unanswered question card
 // stays on it, a reload after part 1 resumes on part 2's first card with one segment filled, reduced motion changes cards
 // without a transition.
-// Run: node e2e/micro.mjs [outDir]. e2e/smoke.mjs runs the same sections as steps (microSections).
+// The flashcards (flashSection and its reduced-motion and dark siblings) play the real eng.gridbasics.balance lesson from a fresh state at
+// 320, 360 and 390 px: buzz and lock, the flip, the repeat series, a reload mid-series, the end screen.
+// Run: node e2e/micro.mjs [outDir] (MICRO_ONLY=<regex> runs the matching sections only). e2e/smoke.mjs runs the same sections as steps (microSections).
 import { startServer } from './serve.mjs';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
@@ -271,22 +273,28 @@ async function openReel(page) {
   await page.locator('.reel').waitFor();
 }
 const reelIndex = (page) => page.evaluate(() => [...document.querySelectorAll('.reel-card')].findIndex((c) => !c.hasAttribute('aria-hidden')));
-// Answers the question on the card on screen with the right answer (the sample's mc and best questions); returns false when none is open.
-const answerOnCard = (page) => page.evaluate(async () => {
-  const { sampleLesson } = await import('/tests/fixtures/micro-sample.js');
-  const l = sampleLesson('nl');
-  const all = [...l.recall, ...l.practice, ...l.pre];
-  const card = document.querySelector('.reel-card:not([aria-hidden])');
-  const qEl = card.querySelector('.quiz-card .quiz-q, .pre-card .quiz-q');
-  const opts = [...card.querySelectorAll('.opt')];
-  if (!qEl || !opts.length) return false;
-  const q = all.find((x) => x.q === qEl.textContent);
-  (opts.find((o) => q && o.textContent === q.answer) || opts[0]).click();
-  return true;
-});
+// Answers the question on the card on screen with the right answer (the sample's mc and best questions) and waits for the
+// card to flip to its back; returns false when no question is open.
+const answerOnCard = async (page) => {
+  const ok = await page.evaluate(async () => {
+    const { sampleLesson } = await import('/tests/fixtures/micro-sample.js');
+    const l = sampleLesson('nl');
+    const all = [...l.recall, ...l.practice, ...l.pre];
+    const card = document.querySelector('.reel-card:not([aria-hidden])');
+    const front = card.querySelector('.fc-front');
+    const qEl = front && front.querySelector('.quiz-q');
+    const opts = front ? [...front.querySelectorAll('.opt')] : [];
+    if (!qEl || !opts.length) return false;
+    const q = all.find((x) => x.q === qEl.textContent);
+    (opts.find((o) => q && o.textContent === q.answer) || opts[0]).click();
+    return true;
+  });
+  if (ok) await page.locator(`${CUR} .fc-back`).waitFor();
+  return ok;
+};
 
-// The answer sheet's button goes on to the next question (no-op when no sheet is up).
-const pressSheet = (page) => page.evaluate(() => { const b = document.querySelector('.reel-card:not([aria-hidden]) .sheet .btn-chunky'); if (b) b.click(); return !!b; });
+// Verder on the card on screen: the next question of the card, or the next card (no-op when it is hidden).
+const pressNext = (page) => page.evaluate(() => { const b = document.querySelector('.reel-card:not([aria-hidden]) .reel-next'); const ok = !!b && !b.hidden; if (ok) b.click(); return ok; });
 
 // A sideways drag over the deck with the mouse: right to left goes forward, left to right goes back.
 async function swipeLeft(page, { back = false } = {}) {
@@ -453,7 +461,7 @@ const deckSection = (width) => async ({ browser, server, out }) => {
   const loaded = await page.evaluate(() => { const i = document.querySelector('.reel-card:not([aria-hidden]) img.deck-scene'); return !i ? false : new Promise((r) => (i.complete ? r(i.naturalWidth > 0) : i.addEventListener('load', () => r(true), { once: true }))); });
   check(loaded, 'the painting loads');
   check(await page.locator(`${CUR} .deck-peek img.guide`).count() === 1, 'Ken peeks on the first read card');
-  check(await page.locator(`${CUR} .reel-next.btn-chunky`).isVisible(), 'the chunky Verder on a read card');
+  check(await page.locator(`${CUR} .reel-next`).isVisible() && await page.locator(`${CUR} .reel-next.btn-chunky`).count() === 0, 'a quiet Verder on a read card');
   await noOverflow(page, `${tag} first read card`, check);
   await page.screenshot({ path: `${out}/deck-${width}-read.png` });
   await touchSwipe(page, cdp);
@@ -465,32 +473,39 @@ const deckSection = (width) => async ({ browser, server, out }) => {
   await swipeLeft(page);
   check(await reelIndex(page) === 4 && (await page.locator('.reel-hint').textContent()) === 'Beantwoord eerst de vraag', 'a left swipe on the unanswered question snaps back with the hint');
   check(await page.evaluate(() => document.querySelector('.reel-card:not([aria-hidden])').style.transform === ''), 'the card is back in place');
-  check(await page.locator(`${CUR} .answer-sheet`).count() === 0, 'the drag answered nothing');
-  // r0 (a number) and c1 (best): answered right from the module's own data
-  for (let k = 0; k < 4; k++) {
+  check(await page.locator(`${CUR} .fc-back`).count() === 0, 'the drag answered nothing');
+  // r0 (a number) and c1 (best): answered right from the module's own data. Each answer flips the card to its back; a left
+  // swipe on the flipped card brings the next question, or on the last one the next card.
+  for (let k = 0; k < 6; k++) {
     const left = await page.evaluate(async (id) => {
       const card = document.querySelector('.reel-card:not([aria-hidden])');
-      const qEl = card.querySelector('.quiz-card .quiz-q');
-      if (!qEl) return false;
+      const qEl = card.querySelector('.fc-front .quiz-q');
+      if (!qEl) return null;
       const mod = await window.__app.openModuleTerms('eng', 'eng.gridbasics');
       const q = [...[...mod.lessons].find((x) => x.id === id).recall, ...mod.lessons.find((x) => x.id === id).practice].find((x) => x.q === qEl.textContent);
-      const num = card.querySelector('.quiz-num');
-      if (num) { num.value = String(q.number); card.querySelector('.quiz-actions .btn-primary').click(); return true; }
-      const opts = [...card.querySelectorAll('.opt')];
+      const cnt = card.querySelector('.fc-front .fc-count');
+      const m = cnt ? /(\d+)\D+(\d+)\s*$/.exec(cnt.textContent) : null;
+      const last = !m || m[1] === m[2];
+      const num = card.querySelector('.fc-front .quiz-num');
+      if (num) { num.value = String(q.number); card.querySelector('.fc-front .quiz-check').click(); return { last, num: true }; }
+      const opts = [...card.querySelectorAll('.fc-front .opt')];
       (opts.find((o) => o.textContent === String(q.answer)) || opts[0]).click();
-      return true;
+      return { last, num: false };
     }, LESSON);
     if (!left) break;
-    check(await page.locator(`${CUR} .answer-sheet`).count() === 1, 'the sheet is up after an answer');
+    await page.locator(`${CUR} .fc-back`).waitFor();
+    check(await page.locator(`${CUR} .fc-back[data-result]`).count() === 1, 'the card is flipped to its back after an answer');
+    check(await page.locator(`${CUR} .reel-next:visible`).count() === 1 && await page.locator(`${CUR} .reel-next.btn-chunky`).count() === 0, 'one quiet Verder on the flipped card');
+    if (left.last) await page.screenshot({ path: `${out}/deck-${width}-answered.png` });
     await swipeLeft(page);
-    check(await reelIndex(page) === 4, 'a swipe while the sheet is up keeps the card');
-    check(await page.locator(`${CUR} .answer-sheet`).count() === 0, 'and closes the sheet, as its button does');
+    if (left.last) {
+      check(await reelIndex(page) === 5, 'a left swipe on the last flipped card brings the next card');
+      break;
+    }
+    check(await reelIndex(page) === 4 && await page.locator(`${CUR} .fc-front .quiz-q`).count() === 1, 'a left swipe on a flipped card brings the next question');
   }
   check(await page.locator('.part-bar .part-done').count() === 2, 'the second micro lesson is done');
-  check(await page.locator(`${CUR} .reel-next.btn-chunky`).isVisible(), 'Verder shows after the last answer');
-  await page.screenshot({ path: `${out}/deck-${width}-answered.png` });
-  await swipeLeft(page);
-  check(await reelIndex(page) === 5 && await page.locator(`${CUR}.teach-card`).count() === 1, 'a left swipe into the third micro lesson');
+  check(await reelIndex(page) === 5 && await page.locator(`${CUR}.teach-card`).count() === 1, 'the last swipe went into the third micro lesson');
   await page.keyboard.press('ArrowLeft');
   await page.waitForTimeout(500);
   check(await reelIndex(page) === 4, 'ArrowLeft goes back');
@@ -528,6 +543,7 @@ const reelSection = (width) => async ({ browser, server, out }) => {
   await page.keyboard.press('PageDown');
   check(await reelIndex(page) === 0 && (await page.locator('.reel-hint').textContent()) === 'Beantwoord eerst de vraag', 'PageDown on it stays and says to answer first');
   check(await answerOnCard(page), 'the guess card has options');
+  check((await page.locator(`${CUR} .fc-back`).textContent()).includes('Jouw gok'), 'the guess flips to "Jouw gok"');
   await page.keyboard.press('PageDown');
   await page.waitForTimeout(350);
   check(await reelIndex(page) === 1, 'the guess is given: PageDown moves to the first read card');
@@ -542,31 +558,29 @@ const reelSection = (width) => async ({ browser, server, out }) => {
   check(await reelIndex(page) === 2, 'ArrowRight stays too');
   check(await page.locator(`${CUR} .reel-next`).isHidden(), 'no Verder button on a locked card');
   await answerOnCard(page);
-  check(await page.locator(`${CUR} .sheet.up`).count() === 1, 'the answer sheet comes up after an answer');
-  await page.waitForTimeout(700);
+  check(await page.locator(`${CUR} .fc-back`).count() === 1, 'the card flips to its back after an answer');
+  check(await page.locator(`${CUR} .reel-next:visible`).count() === 1 && (await page.locator(`${CUR} .reel-next`).textContent()).trim() === 'Verder', 'exactly one visible Verder in the card');
+  await page.waitForTimeout(300);
   check(await page.evaluate(() => {
-    const b = document.querySelector('.reel-card:not([aria-hidden]) .sheet .btn-chunky');
+    const b = document.querySelector('.reel-card:not([aria-hidden]) .reel-next');
     if (!b) return false;
     b.scrollIntoView({ block: 'nearest' });
     const r = b.getBoundingClientRect();
     const e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
     return !!e && (e === b || b.contains(e));
-  }), 'the answer sheet button is not covered (the reel row sits under the sheet)');
-  await pressSheet(page);
-  await page.waitForTimeout(150);
-  check(await page.locator(`${CUR} .quiz-done-row`).count() === 1 && await page.locator(`${CUR} .quiz-q`).count() === 1, 'one answered row above the next question');
-  await fits('question card, one answered');
+  }), 'the Verder button is not covered');
+  await fits('question card, flipped');
+  await pressNext(page);
+  await page.locator(`${CUR} .fc-front .quiz-q`).waitFor();
+  check((await page.locator(`${CUR} .fc-count`).textContent()).trim() === 'Vraag 2 van 2' && await page.locator(`${CUR} .quiz-done-row`).count() === 0, 'Verder brings question 2 of 2, with no answered row above it');
+  await fits('question card, second question');
   await page.screenshot({ path: `${out}/reel-${width}-question.png` });
   await answerOnCard(page);
-  await page.waitForTimeout(150);
   check(await page.locator('.part-bar .part-done').count() === 1, 'the segment fills when the micro lesson is done');
-  await pressSheet(page);
-  await page.waitForTimeout(150);
-  check(await page.evaluate(() => document.activeElement && document.activeElement.classList.contains('reel-next')), 'after the last sheet focus lands on Verder');
   await page.locator(`${CUR} .reel-next`).click();
   await page.waitForTimeout(350);
-  check(await reelIndex(page) === 3 && await page.locator(`${CUR} .reel-strip`).count() === 1, 'the next card opens with the strip');
-  await fits('card with the strip');
+  check(await reelIndex(page) === 3 && await page.locator(`${CUR} .reel-strip`).count() === 0, 'the next card opens without a strip');
+  await fits('next card');
   await page.screenshot({ path: `${out}/reel-${width}-strip.png` });
   // a reload opens on part 2's first card with one segment filled
   await page.reload();
@@ -592,6 +606,408 @@ const reelReducedSection = async ({ browser, server }) => {
   await answerOnCard(page);
   await page.keyboard.press('PageDown');
   check(await reelIndex(page) === 1, 'the card changes at once');
+  await ctx.close();
+  return errors;
+};
+
+// ---- Flashcards (the lesson question flow) on the real eng.gridbasics.balance lesson, fresh state ----
+const BAL = 'eng.gridbasics.balance';
+
+// Opens the lesson (past the level opener once) on its trail; start = press the trail's button to open the reel.
+async function openBalance(page, { start = true } = {}) {
+  await page.waitForFunction(() => window.__app);
+  await page.evaluate((id) => window.__app.go('lesson', { subject: 'eng', moduleId: 'eng.gridbasics', lessonId: id }), BAL);
+  await page.locator('.trail-go, .opener-title').first().waitFor();
+  if (await page.locator('.opener-title').count()) await page.getByRole('button', { name: 'Begin' }).click();
+  await page.locator('.trail-go').waitFor();
+  if (start) {
+    await page.locator('.trail-go').click();
+    await page.locator('.reel').waitFor();
+  }
+}
+
+// What the card on screen is doing: pre (a guess to give), front (a question), open (the faded example's front),
+// back (any flipped face, the guess back included), read (a text card), done (the end screen).
+const cardState = (page) => page.evaluate(() => {
+  const c = document.querySelector('.reel-card:not([aria-hidden])');
+  if (!c) return 'none';
+  if (c.classList.contains('reel-done')) return 'done';
+  const has = (s) => !!c.querySelector(s);
+  if (has('.fc-back')) return 'back';
+  if (c.classList.contains('pre-card')) return has('.fc-front') ? 'pre' : 'read';
+  if (has('.fc-open')) return 'open';
+  if (has('.fc-front')) return 'front';
+  return 'read';
+});
+
+// The kind of the question on the front: mc, num, order, match, all, gap.
+const frontInfo = (page) => page.evaluate(() => {
+  const c = document.querySelector('.reel-card:not([aria-hidden])');
+  const f = c.querySelector('.fc-front');
+  const q = f.querySelector('.quiz-q');
+  const kind = f.querySelector('.quiz-num') ? 'num' : f.querySelector('.kind-order') ? 'order' : f.querySelector('.kind-match') ? 'match'
+    : f.querySelector('.kind-all') ? 'all' : f.querySelector('.kind-gap') ? 'gap' : 'mc';
+  const cnt = f.querySelector('.fc-count');
+  return {
+    kind, q: q ? q.textContent : '', again: c.classList.contains('again-card'), hint: !!f.querySelector('.quiz-hint-btn'),
+    count: cnt ? cnt.textContent.trim() : '', idx: [...document.querySelectorAll('.reel-card')].indexOf(c),
+  };
+});
+
+// Answers the question on the front from the module's own data. mode: 'right', 'miss' (one wrong try on a choice question,
+// then right) or 'wrong' (one wrong try only). Waits for the back unless mode is 'wrong'.
+async function answerQ(page, mode = 'right') {
+  const r = await page.evaluate(async (mode) => {
+    const mod = await window.__app.openModuleTerms('eng', 'eng.gridbasics');
+    const all = mod.lessons.flatMap((l) => [...(l.pre || []), ...(l.recall || []), ...(l.practice || [])]);
+    const card = document.querySelector('.reel-card:not([aria-hidden])');
+    const front = card.querySelector('.fc-front');
+    const qEl = front.querySelector('.quiz-q');
+    const q = all.find((x) => x.q === qEl.textContent);
+    if (!q) return { err: `no data for "${qEl.textContent}"` };
+    const check = () => front.querySelector('.quiz-check').click();
+    const item = (root, sel, text) => [...root.querySelectorAll(sel)].find((e) => ((e.querySelector('.opt-text, .item') || e).textContent) === text);
+    if (front.querySelector('.quiz-num')) {
+      const num = front.querySelector('.quiz-num');
+      num.value = String(q.number);
+      num.dispatchEvent(new Event('input', { bubbles: true }));
+      check();
+      return { kind: 'num' };
+    }
+    if (front.querySelector('.kind-order')) {
+      for (const it of q.items) item(front, '.order-pool .order-item', it).click();
+      check();
+      return { kind: 'order' };
+    }
+    if (front.querySelector('.kind-match')) {
+      for (const [l, r] of q.pairs) {
+        item(front.querySelector('.match-col:nth-child(1)'), '.match-item:not(.paired)', l).click();
+        item(front.querySelector('.match-col:nth-child(2)'), '.match-item:not(.paired)', r).click();
+      }
+      check();
+      return { kind: 'match' };
+    }
+    if (front.querySelector('.kind-all')) {
+      for (const o of q.answers) item(front, '.opt-tick', o).click();
+      check();
+      return { kind: 'all' };
+    }
+    if (front.querySelector('.kind-gap')) {
+      const input = front.querySelector('.gap-input');
+      const ans = Array.isArray(q.answer) ? q.answer[0] : q.answer;
+      if (input) { input.value = String(ans); input.dispatchEvent(new Event('input', { bubbles: true })); } else item(front, '.gap-chip', String(ans)).click();
+      check();
+      return { kind: 'gap' };
+    }
+    const opts = [...front.querySelectorAll('.opt')];
+    const right = opts.find((o) => o.textContent === String(q.answer));
+    const wrong = opts.find((o) => o !== right && o.getAttribute('aria-disabled') !== 'true' && !o.classList.contains('struck'));
+    if (mode === 'wrong-index') return { kind: 'mc', index: opts.indexOf(wrong), right: opts.indexOf(right) };
+    if (mode === 'wrong' || mode === 'miss') wrong.click();
+    if (mode !== 'wrong') right.click();
+    return { kind: 'mc' };
+  }, mode);
+  if (r.err) throw new Error(r.err);
+  if (mode === 'right' || mode === 'miss') await page.locator(`${CUR} .fc-back`).waitFor();
+  return r;
+}
+
+// Layout facts of the card on screen, for check 2: its bottom edge, sideways room, and every option scrolled into view
+// in turn against the card's top and the top of the row that sticks to its bottom.
+const layoutOf = (page) => page.evaluate(() => {
+  const card = document.querySelector('.reel-card:not([aria-hidden])');
+  const cr = card.getBoundingClientRect();
+  const row = card.querySelector('.reel-row');
+  const rowTop = () => (row ? row.getBoundingClientRect().top : cr.bottom);
+  const doc = document.documentElement;
+  const opts = [...card.querySelectorAll('.fc-front .opt')];
+  const out = {
+    bottom: cr.bottom, vh: window.innerHeight, cardSW: card.scrollWidth, cardCW: card.clientWidth, docSW: doc.scrollWidth, docCW: doc.clientWidth,
+    cardTop: cr.top, rowTop: rowTop(), n: opts.length, first: null, bad: [],
+  };
+  card.scrollTop = 0;
+  if (opts[0]) { const b = opts[0].getBoundingClientRect(); out.first = { top: b.top, bottom: b.bottom }; }
+  for (const o of opts) {
+    o.scrollIntoView({ block: 'nearest' });
+    const b = o.getBoundingClientRect();
+    if (b.top < cr.top - 0.5 || b.bottom > rowTop() + 0.5) out.bad.push({ text: o.textContent.slice(0, 40), top: Math.round(b.top), bottom: Math.round(b.bottom), cardTop: Math.round(cr.top), rowTop: Math.round(rowTop()), h: Math.round(b.height) });
+  }
+  card.scrollTop = 0;
+  return out;
+});
+
+async function checkLayout(page, w, label, check) {
+  const l = await layoutOf(page);
+  check(l.bottom <= l.vh + 0.5, `${label}: the card's bottom edge (${Math.round(l.bottom)}) is outside the viewport (${l.vh})`);
+  check(l.cardSW <= l.cardCW, `${label}: the card scrolls sideways (${l.cardSW} > ${l.cardCW})`);
+  check(l.docSW <= l.docCW, `${label}: the page scrolls sideways (${l.docSW} > ${l.docCW})`);
+  if (w === 390 && l.first) check(l.first.top >= l.cardTop - 0.5 && l.first.bottom <= l.rowTop + 0.5, `${label}: the first option is not fully in view without scrolling (${JSON.stringify({ ...l.first, cardTop: l.cardTop, rowTop: l.rowTop })})`);
+  check(l.bad.length === 0, `${label}: an option cannot be brought fully between the card top and the row: ${JSON.stringify(l.bad)}`);
+}
+
+// Plays the lesson from where it stands. hooks.front(info) runs on every question front and answers 'right' (default),
+// 'miss', or 'stop' (the caller takes over); hooks.open() runs on the faded example's front (default: turn it over).
+async function play(page, hooks = {}) {
+  for (let n = 0; n < 300; n++) {
+    const k = await cardState(page);
+    if (k === 'done') return k;
+    if (hooks.until && hooks.until(k)) return k;
+    if (k === 'pre') {
+      await answerQ(page, 'right'); // a guess: the first option
+    } else if (k === 'front') {
+      const info = await frontInfo(page);
+      const act = hooks.front ? await hooks.front(info) : 'right';
+      if (act === 'stop') return k;
+      await answerQ(page, act);
+    } else if (k === 'open') {
+      if (hooks.open) await hooks.open();
+      else await page.locator(`${CUR} .fc-turn`).click();
+      await page.locator(`${CUR} .fc-open-back`).waitFor();
+    } else {
+      if (!(await pressNext(page))) throw new Error(`stuck on a ${k} card without a visible Verder: ${(await page.evaluate(() => document.querySelector('.reel-card:not([aria-hidden])').outerHTML)).replace(/<p class="quiz-q">.*?<\/p>/, "").slice(-900)}`);
+      await page.waitForTimeout(420);
+    }
+  }
+  throw new Error('the lesson did not finish');
+}
+
+const accentOf = (page) => page.evaluate(() => {
+  const p = document.createElement('i');
+  p.style.color = 'var(--accent)';
+  document.body.append(p);
+  const c = getComputedStyle(p).color;
+  p.remove();
+  return c;
+});
+const xpNow = (page) => page.evaluate(() => window.__app.state.xp || 0);
+
+const flashSection = (width) => async ({ browser, server, out }) => {
+  const errors = [];
+  const tag = `[flash ${width}]`;
+  const check = (ok, msg) => { if (!ok) errors.push(`${tag} ${msg}`); };
+  const height = width === 320 ? 640 : width === 360 ? 700 : 844;
+  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, hasTouch: true, serviceWorkers: 'block' });
+  await ctx.addInitScript(SKIP_WELCOME);
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(`${tag} ${e.message}`));
+  try {
+    await page.goto(server.base);
+    await openBalance(page);
+    const shot = (name) => page.screenshot({ path: `${out}/flash-${width}-${name}.png` });
+    const seen = new Set();
+    const lay = async (info, label) => {
+      const key = `${info.idx}|${info.q}|${label}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      await checkLayout(page, width, `${label} "${info.q.slice(0, 30)}"`, check);
+    };
+
+    // 1. the guess card
+    check(await cardState(page) === 'pre', 'the lesson opens on the guess card');
+    await answerQ(page, 'right');
+    check((await page.locator(`${CUR} .fc-back`).textContent()).includes('Jouw gok'), 'the guess flips to "Jouw gok"');
+    check(await page.locator(`${CUR} .fc-xp`).count() === 0, 'a guess earns no XP chip');
+
+    // 2 and 3. read through to the first choice question; its layout is checked on the way
+    let missed2 = false;
+    let hinted = false;
+    const front = async (info) => {
+      await lay(info, 'front');
+      if (info.kind === 'mc') return 'stop';
+      return 'right';
+    };
+    await play(page, { front });
+    const info1 = await frontInfo(page);
+    check(info1.kind === 'mc', `the first stop is a choice question (${info1.kind})`);
+    const idx = await answerQ(page, 'wrong-index');
+    const opts = page.locator(`${CUR} .fc-front .opt`);
+    await opts.nth(idx.index).click();
+    check(await page.evaluate(() => document.querySelector('.reel-card:not([aria-hidden]) .fc').classList.contains('fc-buzz')), 'a wrong tap buzzes the card at once');
+    const wrongOpt = opts.nth(idx.index);
+    const wcls = await wrongOpt.getAttribute('class');
+    check(/fc-wrong/.test(wcls) && await wrongOpt.getAttribute('aria-disabled') === 'true', `the wrong option is locked (${wcls})`);
+    check((await wrongOpt.textContent()).includes('Niet goed'), 'the wrong option says "Niet goed"');
+    check(await wrongOpt.evaluate((e) => getComputedStyle(e).outlineStyle) === 'solid', 'the wrong option has a solid outline');
+    await shot('wrong');
+    await wrongOpt.click({ force: true });
+    check(await page.locator(`${CUR} .fc-wrong`).count() === 1 && await page.locator(`${CUR} .fc-back`).count() === 0, 'a second tap on the locked option changes nothing');
+
+    // 4. the right answer after a miss, then a first-try card
+    const xp0 = await xpNow(page);
+    await opts.nth(idx.right).click();
+    await page.locator(`${CUR} .fc-back[data-result="retry"]`).waitFor({ timeout: 1000 });
+    check((await page.locator(`${CUR} .fc-xp`).textContent()).trim() === '+1 XP', 'a right answer on try 2 shows +1 XP');
+    check((await page.locator(`${CUR} .fc-note`).textContent()).includes('komt aan het eind'), 'the comes-back line is on the back');
+    check(await page.locator(`${CUR} button:visible`).filter({ hasText: /^Verder$/ }).count() === 1, 'exactly one visible Verder in the card');
+    await shot('back-retry');
+    await play(page, { front: async (info) => { await lay(info, 'front'); return 'stop'; } });
+    await answerQ(page, 'right');
+    check(await page.locator(`${CUR} .fc-back[data-result="first"]`).count() === 1, 'the next card is right on the first try');
+    check((await page.locator(`${CUR} .fc-xp`).textContent()).trim() === '+2 XP', 'a first-try card shows +2 XP');
+    check(await page.evaluate(() => getComputedStyle(document.querySelector('.reel-card:not([aria-hidden])')).borderTopColor) === await accentOf(page), 'a first-try card has the accent border');
+    await shot('back-first');
+
+    // 5 to 7. the rest of the lesson: every front is checked; one more miss; at 320 the hint panel and two locked options
+    let againInfo = null;
+    await play(page, {
+      front: async (info) => {
+        await lay(info, 'front');
+        if (info.again) { againInfo = info; return 'stop'; }
+        if (width === 320 && info.kind === 'mc' && info.hint && !hinted) {
+          hinted = true;
+          // Review Focus 5: the hint panel and two "Niet goed" labels, then the layout once more
+          for (let k = 0; k < 2; k++) await answerQ(page, 'wrong');
+          await page.locator(`${CUR} .quiz-hint-btn`).click();
+          await page.waitForTimeout(200);
+          check(await page.locator(`${CUR} .fc-wrong-label`).count() === 2, 'two wrong options carry their label');
+          await checkLayout(page, width, 'front with hint and two wrong options', check);
+          await shot('hint');
+          return 'right';
+        }
+        if (info.kind === 'mc' && !missed2) { missed2 = true; return 'miss'; }
+        return 'right';
+      },
+      open: async () => {
+        const c = CUR;
+        const ta = page.locator(`${c} textarea.fc-grow`);
+        const info = await page.evaluate(() => {
+          const card = document.querySelector('.reel-card:not([aria-hidden])');
+          const r = card.getBoundingClientRect();
+          const cs = getComputedStyle(card);
+          const t = card.querySelector('textarea.fc-grow').getBoundingClientRect();
+          return { right: r.right - parseFloat(cs.paddingRight) - parseFloat(cs.borderRightWidth), taRight: t.right, taH: t.height };
+        });
+        check(info.taRight <= info.right + 0.5, `the open card's textarea fits the card (${info.taRight} > ${info.right})`);
+        await lay({ idx: -1, q: 'open card' }, 'open front');
+        await shot('open-front');
+        await ta.fill('een\ntwee\ndrie\nvier\nvijf\nzes');
+        const after = await page.evaluate(() => {
+          const card = document.querySelector('.reel-card:not([aria-hidden])');
+          const t = card.querySelector('textarea.fc-grow');
+          return { h: t.getBoundingClientRect().height, resize: getComputedStyle(t).resize, sw: card.scrollWidth, cw: card.clientWidth, dsw: document.documentElement.scrollWidth, dcw: document.documentElement.clientWidth };
+        });
+        check(after.h > info.taH, `the textarea grows with six lines (${info.taH} to ${after.h})`);
+        check(after.sw <= after.cw && after.dsw <= after.dcw, 'the open card does not scroll sideways with six lines');
+        check(after.resize === 'none', `the textarea has no resize handle (${after.resize})`);
+        await page.locator(`${c} .fc-turn`).click();
+        await page.locator(`${c} .fc-open-back`).waitFor();
+        await page.waitForTimeout(100);
+        check(await page.locator(`${c} .fc-open-back button:not(.term)`).count() === 0, 'the open back has no button of its own (glossary terms in the model answer aside)');
+        await shot('open-back');
+      },
+    });
+    check(hinted || width !== 320, 'a front with a hint was found for the 320 check');
+    check(!!againInfo, 'the lesson ends on the repeat card');
+
+    // 7. the repeat series
+    const n = againInfo ? Number((/van (\d+)/.exec(againInfo.count) || [])[1]) : 0;
+    check(/^Herhaling · kaart 1 van \d+$/.test(againInfo ? againInfo.count : ''), `the repeat card reads "Herhaling · kaart 1 van N" (${againInfo && againInfo.count})`);
+    check(n >= 2, `at least two cards are pending, to exercise the resume (${n})`);
+    await shot('series');
+    const before = await xpNow(page);
+    await answerQ(page, 'right');
+    check((await page.locator(`${CUR} .fc-xp`).textContent()).trim() === '+1 XP erbij', 'a right repeat card shows "+1 XP erbij"');
+    check(await xpNow(page) === before + 1, `a repeat card pays one XP (${before} to ${await xpNow(page)})`);
+
+    // 8. reload mid-series
+    const kept = await xpNow(page);
+    await page.reload();
+    await openBalance(page, { start: false });
+    check((await page.locator('.trail-label', { hasText: 'Herhaling' }).count()) >= 1, 'the trail shows the Herhaling stop after a reload');
+    check((await page.locator('.trail-go').textContent()).trim() === 'Verder met de herhaling', 'the trail button resumes the repeat');
+    check(await xpNow(page) === kept, 'a reload keeps the XP');
+    await page.locator('.trail-go').click();
+    await page.locator('.reel').waitFor();
+    const resumed = await frontInfo(page);
+    check(resumed.count === `Herhaling · kaart 1 van ${n - 1}`, `the series resumes with the cards still to do (${resumed.count})`);
+    await lay(resumed, 'resumed series');
+
+    // 9. finish the series; the end screen
+    await play(page, { front: async (info) => { await lay(info, 'series'); return 'right'; } });
+    await page.waitForTimeout(400);
+    check(await page.locator(`${CUR} .xp-line`).count() === 1, 'one XP line on the end screen');
+    check(await page.locator(`${CUR} .view-walked, ${CUR} .view-gist, ${CUR} .view-place`).count() === 0, 'no walked line, gist or place line on the end screen');
+    const end = await page.evaluate(() => {
+      const hero = document.querySelector('.reel-card:not([aria-hidden]) .view-hero');
+      const h = hero.getBoundingClientRect();
+      const img = hero.querySelector('img').getBoundingClientRect();
+      const dots = [...hero.querySelectorAll('.route-dot')].map((d) => { const r = d.getBoundingClientRect(); return { l: r.left - h.left, t: r.top - h.top, r: h.right - r.right, b: h.bottom - r.bottom }; });
+      return { hh: h.height, img: img.height, vh: window.innerHeight, n: dots.length, dots, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth };
+    });
+    check(end.hh <= end.vh * 0.4 + 1, `the hero is at most 40% of the screen (${end.hh} of ${end.vh})`);
+    check(end.img <= end.hh + 1, `the picture is not cut off by the hero cap, so the route dots stay on the route (${end.img} in ${end.hh})`);
+    check(end.n === 5 && end.dots.every((d) => d.l >= 0 && d.t >= 0 && d.r >= 0 && d.b >= 0), `five route dots, all inside the hero (${JSON.stringify(end.dots)})`);
+    check(end.sw <= end.cw, 'the end screen does not scroll sideways');
+    await shot('end');
+  } catch (e) {
+    errors.push(`${tag} ${e.message}`);
+    try { await page.screenshot({ path: `${out}/flash-${width}-FAIL.png` }); } catch { /* none */ }
+  }
+  await ctx.close();
+  return errors;
+};
+
+// Reduced motion: a wrong try carries the outline and label without the buzz; the back replaces the front at once, with a fade.
+const flashReducedSection = async ({ browser, server }) => {
+  const errors = [];
+  const check = (ok, msg) => { if (!ok) errors.push(`[flash reduced] ${msg}`); };
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, reducedMotion: 'reduce', serviceWorkers: 'block' });
+  await ctx.addInitScript(SKIP_WELCOME);
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(`[flash reduced] ${e.message}`));
+  try {
+    await page.goto(server.base);
+    await openBalance(page);
+    await play(page, { front: async (info) => (info.kind === 'mc' ? 'stop' : 'right') });
+    const idx = await answerQ(page, 'wrong-index');
+    const opts = page.locator(`${CUR} .fc-front .opt`);
+    await opts.nth(idx.index).click();
+    check(await page.evaluate(() => document.querySelector('.reel-card:not([aria-hidden]) .fc').classList.contains('fc-buzz')) === false, 'a wrong tap does not buzz under reduced motion');
+    check(await opts.nth(idx.index).evaluate((e) => e.classList.contains('fc-wrong') && getComputedStyle(e).outlineStyle === 'solid') && (await opts.nth(idx.index).textContent()).includes('Niet goed'), 'the outline and the label carry the wrong try');
+    await opts.nth(idx.right).click();
+    const at = await page.evaluate(() => {
+      const b = document.querySelector('.reel-card:not([aria-hidden]) .fc-back');
+      return b ? { fade: b.classList.contains('fc-fade'), anim: getComputedStyle(b).animationName } : null;
+    });
+    check(!!at && at.fade, 'a right tap shows the back with fc-fade at once, without the flip wait');
+    check(!!at && at.anim === 'deck-fc-fade', `the back fades with deck-fc-fade (${at && at.anim})`);
+  } catch (e) { errors.push(`[flash reduced] ${e.message}`); }
+  await ctx.close();
+  return errors;
+};
+
+// Dark mode: a wrong option, a first-try back and the repeat card, a screenshot each; the wrong label reads differently from
+// the option text; nothing scrolls sideways.
+const flashDarkSection = async ({ browser, server, out }) => {
+  const errors = [];
+  const check = (ok, msg) => { if (!ok) errors.push(`[flash dark] ${msg}`); };
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, colorScheme: 'dark', serviceWorkers: 'block' });
+  await ctx.addInitScript(SKIP_WELCOME);
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(`[flash dark] ${e.message}`));
+  try {
+    await page.goto(server.base);
+    await openBalance(page);
+    await play(page, { front: async (info) => (info.kind === 'mc' ? 'stop' : 'right') });
+    const idx = await answerQ(page, 'wrong-index');
+    const opts = page.locator(`${CUR} .fc-front .opt`);
+    await opts.nth(idx.index).click();
+    const colors = await opts.nth(idx.index).evaluate((e) => ({ label: getComputedStyle(e.querySelector('.fc-wrong-label')).color, text: getComputedStyle(e).color }));
+    check(colors.label !== colors.text, `the wrong label differs from the option text (${colors.label} / ${colors.text})`);
+    await noOverflow(page, 'dark wrong option', check);
+    await page.screenshot({ path: `${out}/flash-390-dark-wrong.png` });
+    await opts.nth(idx.right).click();
+    await page.locator(`${CUR} .fc-back`).waitFor();
+    await play(page, { front: async () => 'stop' });
+    await answerQ(page, 'right');
+    check(await page.locator(`${CUR} .fc-back[data-result="first"]`).count() === 1, 'a first-try back');
+    await noOverflow(page, 'dark first-try back', check);
+    await page.screenshot({ path: `${out}/flash-390-dark-first.png` });
+    await play(page, { front: async (info) => (info.again ? 'stop' : 'right') });
+    check((await page.locator(`${CUR} .fc-count`).textContent()).startsWith('Herhaling'), 'the repeat card is up');
+    await noOverflow(page, 'dark series card', check);
+    await page.screenshot({ path: `${out}/flash-390-dark-series.png` });
+  } catch (e) { errors.push(`[flash dark] ${e.message}`); }
   await ctx.close();
   return errors;
 };
@@ -632,12 +1048,15 @@ export const microSections = [
   { name: 'micro lessons: reduced motion shows the finish moment settled', run: reducedSection },
   ...[320, 360, 390].map((w) => ({ name: `lesson reel at ${w} px: no scroll, the question card locks forward, the strip, reload resumes`, run: reelSection(w) })),
   { name: 'lesson reel: reduced motion changes cards without a slide', run: reelReducedSection },
-  ...[320, 360, 390].map((w) => ({ name: `deck at ${w} px: swiped left through eng.gridbasics.basics, painting and Ken on the first read card, the sheet takes a swipe`, run: deckSection(w) })),
+  ...[320, 360, 390].map((w) => ({ name: `deck at ${w} px: swiped left through eng.gridbasics.basics, painting and Ken on the first read card, a flipped card takes a swipe`, run: deckSection(w) })),
   ...[320, 360, 390].flatMap((w) => ['nl', 'en'].map((lang) => ({ name: `trail at ${w} px (${lang}): the resume line shows whole`, run: trailLineSection(w, lang) }))),
   { name: 'deck at 390 px: a drag on the film card\'s video is the video\'s, not a swipe', run: filmScrubSection(390) },
   ...[320, 390].map((w) => ({ name: `speaking topic 2 (pitch) at ${w} px: five parts, two done, the why fold after the text, no horizontal scroll`, run: pitchSection(w) })),
   ...[320, 390].map((w) => ({ name: `the why at ${w} px: visible on the voltage band part, unfolds by tap and keyboard, no horizontal scroll`, run: whySection(w) })),
   { name: 'the why in dark mode with reduced motion: the depth opens without animating', run: whySection(390, { scheme: 'dark', reduced: true }) },
+  ...[320, 360, 390].map((w) => ({ name: `flashcards at ${w} px: buzz and lock, flip, repeat series, reload resumes, end screen`, run: flashSection(w) })),
+  { name: 'flashcards with reduced motion: outline without a buzz, the back fades in at once', run: flashReducedSection },
+  { name: 'flashcards in dark mode: wrong option, first-try back and repeat card', run: flashDarkSection },
   ...[320, 390].map((w) => ({ name: `Snap ik niet at ${w} px: a tap shows the simpler text or a plain "not yet" and records the flag, offline too`, run: helpSection(w, { shot: true }) })),
   { name: 'Snap ik niet in dark mode with reduced motion', run: helpSection(390, { scheme: 'dark', reduced: true, shot: true }) },
 ];
@@ -652,7 +1071,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const server = await startServer();
   const browser = await playwright.chromium.launch();
   const errors = [];
+  const only = process.env.MICRO_ONLY ? new RegExp(process.env.MICRO_ONLY) : null; // MICRO_ONLY=flashcards: run the matching sections only
   for (const s of microSections) {
+    if (only && !only.test(s.name)) continue;
     const e = await s.run({ browser, server, out });
     console.log(e.length ? 'FAIL' : 'ok  ', s.name);
     errors.push(...e);

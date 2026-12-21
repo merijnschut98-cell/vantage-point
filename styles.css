@@ -1143,8 +1143,8 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
   display: flex; flex-direction: column; gap: 12px;
   background: var(--card); border: 1px solid var(--hairline); border-radius: 14px; padding: 16px; box-shadow: var(--shadow-card);
 }
-/* the buttons stay on screen while a long card scrolls under them */
-.reel-card { padding-bottom: 0; }
+/* the buttons stay on screen while a long card scrolls under them; scroll-padding keeps a focused or scrolled-to option clear of the row */
+.reel-card { padding-bottom: 0; scroll-padding-bottom: 64px; }
 .reel-card > .reel-row { position: sticky; bottom: 0; margin-top: auto; display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 4px 0; border-top: 1px solid var(--hairline); background: var(--card); }
 .reel-card > .reel-row .btn { flex: 0 0 auto; min-height: 44px; min-width: 44px; font-size: var(--text-sm); }
 .reel-card > .reel-row .reel-next { margin-left: auto; }
