@@ -659,3 +659,90 @@ test('deck: the place and the count share one line above the bar; the bar label 
   assert.match(root.querySelector('.lesson-place').textContent, /1 van 4$/);
   assert.ok(root.querySelector('.part-bar-label').classList.contains('sr'));
 });
+
+// ---- Task 15: the guess card flips; the open question is a flashcard ----
+const fadedMod = (edit = null) => normaliseModule(sampleModule('nl', (l) => {
+  l.parts[3].example = { kind: 'faded', text: 'Een gezin kookt.', ask: 'Wat vraag je?', reveal: 'Vraag naar de piek.' };
+  if (edit) edit(l);
+}));
+const openFaded = () => open(fakeApp(withParts(done('push', 'kwh', 'phases')), fadedMod()).app);
+test('flash: the guess card flips to Jouw gok: no answer, no XP, no Ken, and Verder shows', async () => {
+  const { app } = fakeApp(); const root = await open(app);
+  const card = cur(root);
+  still(() => [...card.querySelectorAll('.opt')].find((o) => o.textContent === 'Joule').click());
+  assert.equal(card.querySelector('.fc-guess .fc-answer').textContent, 'Joule');
+  assert.ok(!card.textContent.includes('Vermogen meet je in watt.'));
+  assert.equal(card.querySelector('.fc-xp'), null);
+  assert.equal(card.querySelector('.fc-wrong'), null);
+  assert.equal(card.querySelector('img.guide'), null);
+  assert.ok(!card.querySelector('.reel-next').hidden, 'Verder shows');
+  assert.equal(app.state.xp, 0);
+  key('PageDown');
+  assert.equal(at(root), 1);
+});
+test('flash: the open card is a two-row field without cols; Draai om works empty', async () => {
+  const root = await openFaded();
+  const card = cur(root);
+  const ta = card.querySelector('textarea.fc-grow');
+  assert.equal(String(ta.getAttribute('rows')), '2');
+  assert.equal(ta.getAttribute('cols'), null);
+  assert.equal(ta.getAttribute('aria-label'), 'Wat vraag je?');
+  const here = at(root);
+  key('PageDown');
+  assert.equal(at(root), here, 'locked');
+  still(() => card.querySelector('.fc-turn').click());
+  assert.ok(card.querySelector('.fc-open-back').textContent.includes('Vraag naar de piek.'));
+  assert.equal(card.querySelector('.fc-wrote'), null);
+  assert.equal(card.querySelector('.fc-open-back button'), null);
+  assert.equal(card.querySelector('.fc-xp'), null);
+  key('PageDown');
+  assert.equal(at(root), here + 1, 'unlocked');
+});
+test('flash: the open card shows what he typed as text and stores none of it', async () => {
+  const { app } = fakeApp(withParts(done('push', 'kwh', 'phases')), fadedMod());
+  const root = await open(app);
+  const card = cur(root);
+  const xp = app.state.xp;
+  const ta = card.querySelector('textarea.fc-grow');
+  ta.value = '<img src=x onerror=1> mijn zet';
+  ta.dispatch('input');
+  still(() => card.querySelector('.fc-turn').click());
+  assert.equal(card.querySelector('.fc-wrote').textContent, '<img src=x onerror=1> mijn zet');
+  assert.equal(card.querySelector('.fc-wrote img'), null);
+  assert.ok(!JSON.stringify(app.state).includes('mijn zet'));
+  assert.equal(app.state.xp, xp);
+  assert.equal(app.state.courses.eng.lessons[LESSON_ID].again, undefined);
+});
+test('flash: outside the pilot the faded example keeps its reveal button', async () => {
+  const { app } = fakeApp(withParts(done('push', 'kwh', 'phases')), fadedMod());
+  const root = document.createElement('div');
+  stops.push(renderLesson(app, params('eng.sample'), root));
+  await tick();
+  for (let i = 0; i < 6 && !root.querySelector('.reveal-btn'); i++) { const b = [...root.querySelectorAll('.btn-primary')].at(-1); if (!b) break; b.click(); await tick(); }
+  assert.ok(root.querySelector('.reveal-btn'));
+  assert.equal(root.querySelector('.fc'), null);
+});
+test('flash: a number guess flips on the Gok button; an empty field is stored as a question mark', async () => {
+  const numMod = normaliseModule(sampleModule('nl', (l) => { l.pre = [{ q: 'Hoeveel volt?', number: 230, unit: 'V', why: 'w' }]; }));
+  for (const [val, want] of [['110', '110'], ['', '?']]) {
+    const { app } = fakeApp(defaultState(), numMod); const root = await open(app);
+    const card = cur(root);
+    assert.ok(card.querySelector('input.quiz-num'));
+    assert.equal(card.querySelector('.opt'), null);
+    assert.equal(card.querySelector('.pre-next').textContent, 'Gok');
+    key('PageDown');
+    assert.equal(at(root), 0, 'locked');
+    card.querySelector('input.quiz-num').value = val;
+    still(() => card.querySelector('.pre-next').click());
+    assert.ok(card.querySelector('.fc-guess .fc-answer').textContent.includes(want));
+    assert.ok(!card.textContent.includes('230'));
+    key('PageDown');
+    assert.equal(at(root), 1, 'unlocked');
+  }
+});
+test('flash: the guess is stored and the card unlocked at the pick, before the flip', async () => {
+  const { app } = fakeApp(); const root = await open(app);
+  cur(root).querySelector('.opt').click();
+  key('PageDown');
+  assert.equal(at(root), 1);
+});

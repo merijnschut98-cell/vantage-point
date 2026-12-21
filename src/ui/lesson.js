@@ -5,6 +5,7 @@ import { h } from './dom.js';
 import { ico } from './icons.js';
 import { renderQuiz } from './quiz.js';
 import { renderFlashQuiz } from './flashquiz.js';
+import { flipTo, autoGrow } from './flashcard.js';
 import { celebration, ledByResult, goalRing } from './flairui.js';
 import { applyLesson, applyPart, partQuiz, partDone, partsDone, nextPart, markOpened, openerDue, markLevelSeen, openerToShow, openerWithin, lessonEndNext, savePlanDraft, commitPlanDraft, newPlanId, lessonPhases, filmIsMain, filmAtEnd, picturesAfter, lessonSteps, lessonQuiz, guessFeedback, lessonBack, paragraphs, linkTerms, glossary } from '../core/course.js';
 import { metaOf, placeOf, loadOpeners, loadPictures } from '../content/courses/index.js';
@@ -626,13 +627,58 @@ export function renderLesson(app, params, root) {
           el.classList.add('pre-card');
           const box = h('div', { class: 'pre-box' });
           let n = 0;
-          const drawPre = () => {
-            const lastGuess = n === lesson.pre.length - 1;
-            const { nodes, button, answered } = preNodes(n, { onPick: drawPre, onNext: () => { n += 1; drawPre(); } });
-            if (answered && lastGuess) unlock(i);
-            box.replaceChildren(...nodes, ...(answered && lastGuess ? [] : [button].filter(Boolean)));
+          const total = lesson.pre.length;
+          let host = null;
+          // The guess flips to "Jouw gok". It is stored, and the card unlocked on the last guess, at the pick itself;
+          // each guess draws into its own host, so a flip left behind by a swipe lands on a node that is gone.
+          const frontOf = (k, give) => {
+            const q = lesson.pre[k];
+            const head = [total > 1 ? h('p', { class: 'fc-count' }, t('fcCount', k + 1, total)) : null,
+              h('p', { class: 'muted small' }, t('preHint')), h('p', { class: 'quiz-q' }, q.q)];
+            if ('number' in q) {
+              const input = h('input', { type: 'text', inputmode: 'decimal', class: 'text-input quiz-num', placeholder: t('numericPh'), 'aria-label': t('numericPh') });
+              const go = () => give(input.value.trim() || '?');
+              input.addEventListener('keydown', (e) => { if (e.key === 'Enter') { if (e.preventDefault) e.preventDefault(); go(); } });
+              return h('div', { class: 'fc-face fc-front' }, ...head,
+                h('div', { class: 'quiz-num-row' }, input, q.unit ? h('span', { class: 'quiz-unit' }, q.unit) : null),
+                h('button', { type: 'button', class: 'btn btn-primary pre-next', onclick: go }, t('fcGuessBtn')));
+            }
+            return h('div', { class: 'fc-face fc-front' }, ...head,
+              h('div', { class: 'quiz-opts' }, q.options.map((o) => h('button', { type: 'button', class: 'opt', onclick: () => give(o) }, o))));
           };
-          drawPre();
+          const drawGuess = () => {
+            const k = n;
+            const mine = h('div', { class: 'fc' });
+            host = mine;
+            const give = (o) => {
+              if (host !== mine || guesses[k] != null) return;
+              guesses[k] = o;
+              if (k === total - 1) unlock(i);
+              else if (nextBtns[i]) nextBtns[i].hidden = false;
+              flipTo(mine, h('div', { class: 'fc-face fc-back fc-guess' },
+                total > 1 ? h('p', { class: 'fc-count' }, t('fcCount', k + 1, total)) : null,
+                h('p', { class: 'fc-label' }, t('fcGuessLabel')),
+                h('p', { class: 'fc-answer' }, String(o)),
+                h('p', { class: 'muted' }, t('fcGuessLine'))), { confirm: false });
+            };
+            if (guesses[k] != null) {
+              if (k === total - 1) unlock(i);
+              mine.append(h('div', { class: 'fc-face fc-back fc-guess' },
+                total > 1 ? h('p', { class: 'fc-count' }, t('fcCount', k + 1, total)) : null,
+                h('p', { class: 'fc-label' }, t('fcGuessLabel')), h('p', { class: 'fc-answer' }, String(guesses[k])), h('p', { class: 'muted' }, t('fcGuessLine'))));
+            } else mine.append(frontOf(k, give));
+            box.replaceChildren(mine);
+          };
+          drawGuess();
+          ctl[i] = {
+            next() {
+              if (guesses[n] == null || n >= total - 1) return false;
+              n += 1;
+              if (nextBtns[i] && !unlocked.has(i)) nextBtns[i].hidden = true;
+              drawGuess();
+              return true;
+            },
+          };
           body.push(box);
         } else if (c.kind === 'teach') {
           el.classList.add('teach-card');
@@ -646,7 +692,33 @@ export function renderLesson(app, params, root) {
           body.push(voiceLive.el, ...(lastRead(i) && isLastPart(i) ? endExtras() : []));
         } else if (c.kind === 'example') {
           el.classList.add('example-card');
-          body.push(...exampleContent(() => unlock(i)), ...(lastRead(i) && isLastPart(i) ? endExtras() : []));
+          if (c.faded && lesson.example.kind === 'faded') {
+            const ex = lesson.example;
+            const host = h('div', { class: 'fc' });
+            const input = h('textarea', { class: 'text-input fc-grow', rows: 2, maxlength: 600, placeholder: t('lessonWhatNextPh'), 'aria-label': ex.ask });
+            autoGrow(input);
+            let turned = false;
+            const turn = () => {
+              if (turned) return;
+              turned = true;
+              const wrote = input.value.trim() ? input.value : '';
+              unlock(i); // before the flip timers
+              flipTo(host, h('div', { class: 'fc-face fc-back fc-open-back' },
+                wrote ? h('p', { class: 'fc-label' }, t('fcYouWrote')) : null,
+                wrote ? h('p', { class: 'fc-wrote small' }, wrote) : null,
+                wrote ? h('hr', { class: 'fc-rule' }) : null,
+                h('p', { class: 'fc-label' }, t('fcModel')),
+                prose('teach-text reveal', ex.reveal, terms),
+                ...(lastRead(i) && isLastPart(i) ? endExtras() : [])), { confirm: false });
+            };
+            host.append(h('div', { class: 'fc-face fc-front fc-open' },
+              prose('teach-text', ex.text, terms), picturesOf('example'),
+              h('p', { class: 'example-ask' }, h('b', {}, ex.ask)),
+              input,
+              h('button', { type: 'button', class: 'btn btn-ghost fc-turn', onclick: turn }, t('fcTurn')),
+              filmLink(level)));
+            body.push(host);
+          } else body.push(...exampleContent(() => unlock(i)), ...(lastRead(i) && isLastPart(i) ? endExtras() : []));
         } else if (c.kind === 'quiz') {
           el.classList.add('quiz-pane');
           const questions = partQuizFor(lesson, c.part, mod, guesses);
