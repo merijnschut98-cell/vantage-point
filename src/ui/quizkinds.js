@@ -1,8 +1,10 @@
 // The bodies of the v18 question kinds (select all, fill in the word, put in
-// order, match pairs) for the quiz. Each returns { el, applyHint(hint), value() }:
+// order, match pairs) for the quiz. Each returns { el, applyHint(hint), markWrong(grade) }:
 // el goes under the question, applyHint acts on a hint that was just taken (the
-// first item placed, one pair fixed, the first letter shown). The answer goes
-// out through submit(value). Tap-based, 44 px targets, aria-pressed and a live
+// first item placed, one pair fixed, the first letter shown); markWrong puts
+// fc-wrong-part on the wrong parts of a checked answer (cleared on the next
+// change or hint). order and match take ctx.shuffle(items, seed) for their pool.
+// The answer goes out through submit(value). Tap-based, 44 px targets, aria-pressed and a live
 // status line, so a keyboard and a screen reader can do all of it.
 import { h } from './dom.js';
 import { ico } from './icons.js';
@@ -44,7 +46,8 @@ function allBody(q, { t, prev, submit }) {
   return {
     el: h('div', { class: 'kind-all' }, group, h('div', { class: 'quiz-actions' }, check)),
     applyHint() {},
-    markWrong() {
+    markWrong(g) {
+      if (g && g.ok) return;
       btns.forEach((b, i) => b.classList.toggle(WRONG, picked.includes(q.options[i]) && !(q.answers || []).includes(q.options[i])));
     },
   };
@@ -86,7 +89,8 @@ function gapBody(q, { t, prev, submit }) {
       bank,
       h('div', { class: 'quiz-actions' }, check)),
     applyHint(hint) { if (hint && hint.kind === 'letter' && input) input.placeholder = `${hint.letter}…`; },
-    markWrong() {
+    markWrong(g) {
+      if (g && g.ok) return;
       const node = input || slot;
       node.classList.add(WRONG);
       if (input) selectText(input);
@@ -139,6 +143,7 @@ function orderBody(q, { t, prev, submit, shuffle }) {
       if (!hint || hint.kind !== 'first') return;
       placed = orderLockFirst(placed, hint.item);
       locked = 1;
+      wrong = [];
       draw(undefined);
     },
     markWrong(g) {
@@ -195,6 +200,7 @@ function matchBody(q, { t, prev, submit, shuffle }) {
     applyHint(hint) {
       if (!hint || hint.kind !== 'pair') return;
       s = matchLockPair(s, hint.left, hint.right);
+      wrong = [];
       draw(undefined);
     },
     markWrong(g) {

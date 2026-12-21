@@ -6,7 +6,7 @@ import { sampleLesson } from './fixtures/micro-sample.js';
 
 installFakeDom();
 const { kindBody } = await import('../src/ui/quizkinds.js');
-const { grade } = await import('../src/core/questionkinds.js');
+const { grade, shuffled } = await import('../src/core/questionkinds.js');
 const t = translator('nl');
 const L = sampleLesson('nl');
 const withId = (q, id) => ({ ...q, id });
@@ -133,14 +133,54 @@ test('shuffle decides the order pool and the match right column', () => {
   assert.deepEqual(rights, rev(qMatch.pairs.map((p) => p[1])));
 });
 
-test('without the new options a body is as before', () => {
+test('without the new options a body is as before: exact classes and default pool order', () => {
   const a = kindBody('all', qAll, { t, submit() {} });
-  const b = kindBody('all', qAll, { t, submit() {} });
   assert.equal(typeof a.applyHint, 'function');
-  assert.equal(a.el.textContent, b.el.textContent);
-  assert.equal(a.el.querySelectorAll('button').length, b.el.querySelectorAll('button').length);
+  assert.deepEqual([...a.el.querySelectorAll('button')].filter((b) => b.className.includes('opt')).map((b) => b.className), ['opt opt-tick', 'opt opt-tick', 'opt opt-tick', 'opt opt-tick']);
+  assert.equal(a.el.querySelectorAll('button').length, 5);
   assert.equal(wrongOf(a.el).length, 0);
-  for (const [k, q] of [['order', qOrder], ['match', qMatch], ['gap', qGapBank]]) {
-    assert.equal(typeof kindBody(k, q, { t, submit() {} }).markWrong, 'function');
-  }
+  const o = kindBody('order', qOrder, { t, submit() {} });
+  assert.deepEqual([...o.el.querySelectorAll('.order-item')].map((b) => b.textContent), shuffled(qOrder.items, 'k.order'));
+  assert.deepEqual([...o.el.querySelectorAll('.order-item')].map((b) => b.className), Array(4).fill('opt order-item'));
+  const m = kindBody('match', qMatch, { t, submit() {} });
+  assert.deepEqual([...m.el.querySelectorAll('.match-col')[1].querySelectorAll('.match-item')].map((b) => b.textContent), shuffled(qMatch.pairs.map((p) => p[1]), 'k.match'));
+  assert.deepEqual([...m.el.querySelectorAll('.match-item')].map((b) => b.className), Array(6).fill('opt match-item'));
+  const g = kindBody('gap', qGapBank, { t, submit() {} });
+  assert.deepEqual([...g.el.querySelectorAll('.gap-chip')].map((b) => b.className), Array(4).fill('opt gap-chip'));
+});
+
+test('order: a hint after a wrong check clears the marks', () => {
+  const { body, sent } = build('order', qOrder);
+  for (const item of ['Transport', 'Centrale', 'Distributie', 'Stopcontact']) byText([...body.el.querySelectorAll('.order-item')], item).click();
+  body.el.querySelector('.quiz-check').click();
+  body.markWrong(grade(qOrder, sent[0]));
+  assert.equal(wrongOf(body.el).length, 2);
+  body.applyHint({ kind: 'first', item: 'Centrale' });
+  assert.equal(wrongOf(body.el).length, 0);
+});
+
+test('match: a hint after a wrong check clears the marks', () => {
+  const { body, sent } = build('match', qMatch);
+  const col = (i) => [...body.el.querySelectorAll('.match-col')[i].querySelectorAll('.match-item')];
+  const pair = (l, r) => { byText(col(0), l).click(); byText(col(1), r).click(); };
+  pair('Watt', 'Energie'); pair('kWh', 'Vermogen'); pair('Volt', 'Duw');
+  body.el.querySelector('.quiz-check').click();
+  body.markWrong(grade(qMatch, sent[0]));
+  assert.equal(wrongOf(body.el).length, 2);
+  body.applyHint({ kind: 'pair', left: 'Watt', right: 'Vermogen' });
+  assert.equal(wrongOf(body.el).length, 0);
+});
+
+test('all and gap: markWrong with a right grade marks nothing', () => {
+  const a = build('all', qAll);
+  const opts = [...a.body.el.querySelectorAll('.opt')];
+  byText(opts, 'kWh').click(); byText(opts, 'Watt').click();
+  a.body.markWrong({ kind: 'all', ok: true });
+  assert.equal(wrongOf(a.body.el).length, 0);
+  const g = build('gap', qGapBank);
+  g.body.markWrong({ kind: 'gap', ok: true });
+  assert.equal(wrongOf(g.body.el).length, 0);
+  const gt = build('gap', qGapTyped);
+  gt.body.markWrong({ kind: 'gap', ok: true });
+  assert.equal(wrongOf(gt.body.el).length, 0);
 });
