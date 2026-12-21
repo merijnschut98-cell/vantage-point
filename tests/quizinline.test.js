@@ -199,7 +199,9 @@ test('sheet: a long why scrolls inside the sheet body (60vh)', () => {
 test('sheet: Deck question CSS block sits before the flair marker, keyframes are deck-q-*', () => {
   const at = css.indexOf('/* Deck question */');
   assert.ok(at > 0 && at < css.indexOf('/* ---- v16 flair'));
-  const block = css.slice(at, css.indexOf('/* ---- v16 flair'));
+  const next = css.indexOf('/* Deck ', at + 1);
+  const flair = css.indexOf('/* ---- v16 flair');
+  const block = css.slice(at, next > 0 && next < flair ? next : flair);
   for (const m of block.matchAll(/@keyframes\s+([\w-]+)/g)) assert.ok(m[1].startsWith('deck-q-'), m[1]);
   assert.ok(!/forwards/.test(block));
 });

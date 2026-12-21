@@ -1,0 +1,117 @@
+// The lesson trail (plan 2026-12-21, Task 5): a path of stops shown before a split lesson's first card.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { installFakeDom } from './fixtures/fakedom.js';
+import { defaultState } from '../src/core/storage.js';
+import { translator } from '../src/i18n.js';
+import { normaliseModule } from '../src/content/courses/index.js';
+import { LESSON_ID, SAMPLE_META, sampleModule } from './fixtures/micro-sample.js';
+
+installFakeDom();
+const { trailModel, lessonTrail } = await import('../src/ui/lessontrail.js');
+const { reelCards, firstCardOf } = await import('../src/core/reel.js');
+
+const t = translator('nl');
+const lesson = normaliseModule(sampleModule('nl')).lessons[0];
+const stateWith = (parts, extra = {}) => ({ ...defaultState(), courses: { ...defaultState().courses, eng: { ...defaultState().courses.eng, lessons: { [LESSON_ID]: { opened: 1, parts, ...extra } } } } });
+const done = (...ids) => Object.fromEntries(ids.map((id, i) => [id, { ts: 100 + i, ok: true }]));
+const noTest = { ...SAMPLE_META, id: 'eng.nobank' };
+const withTest = { ...SAMPLE_META, id: 'eng.gridbasics' };
+const app = (state, guideOn = true) => ({ t, lang: 'nl', state: { ...state, settings: { ...state.settings, guide: guideOn } } });
+
+test('trailModel: parts 1 and 2 done gives done, done, now, todo and the test stop, nowIndex 2', () => {
+  const st = stateWith(done('push', 'kwh'));
+  const m = trailModel(st, withTest, lesson);
+  assert.deepEqual(m.stops.map((s) => s.state), ['done', 'done', 'now', 'todo', 'test']);
+  assert.equal(m.nowIndex, 2);
+  const cards = reelCards(lesson);
+  assert.equal(m.stops[2].card, firstCardOf(cards, 2));
+  assert.equal(m.start, firstCardOf(cards, 2));
+  assert.equal(m.stops[0].title, lesson.parts[0].title);
+  assert.ok(m.stops[0].xp > 0);
+  assert.equal(m.stops[2].cards, cards.length);
+});
+
+test('trailModel: no test stop for a module without a bank; a fresh lesson starts at card 0; a passed one is all done', () => {
+  const fresh = trailModel(defaultState(), noTest, lesson);
+  assert.deepEqual(fresh.stops.map((s) => s.state), ['now', 'todo', 'todo', 'todo']);
+  assert.equal(fresh.nowIndex, 0);
+  assert.equal(fresh.start, 0);
+  const all = trailModel(stateWith({}, { passed: true }), noTest, lesson);
+  assert.deepEqual(all.stops.map((s) => s.state), ['done', 'done', 'done', 'done']);
+  assert.equal(all.nowIndex, -1);
+  assert.equal(all.start, 0, 'a retake starts at the top');
+});
+
+test('lessonTrail: five stops, a draw path over the done stretch only, pulse2 on now, Ken next to it, the resume button', () => {
+  const st = stateWith(done('push', 'kwh'));
+  const model = trailModel(st, withTest, lesson);
+  let started = null;
+  const el = lessonTrail(app(st), { lesson, model, onStart: (i) => { started = i; }, onBack: () => {} });
+  assert.equal(el.querySelectorAll('.trail-stop').length, 5);
+  const path = el.querySelectorAll('.trail-path.draw');
+  assert.equal(path.length, 1);
+  assert.match(path[0].getAttribute('d'), /^M/);
+  assert.equal(el.querySelectorAll('.pulse2').length, 1);
+  assert.ok(el.querySelector('.trail-stop.now .pulse2') || el.querySelector('.trail-now .pulse2'));
+  const ken = el.querySelectorAll('img.guide');
+  assert.equal(ken.length, 1);
+  assert.equal(ken[0].getAttribute('src'), 'brand/ken/walk.webp');
+  assert.ok(ken[0].classList.contains('ken-walk-in'));
+  assert.ok(!ken[0].classList.contains('flip'));
+  assert.match(el.textContent, /Hier was je/);
+  const go = el.querySelector('.trail-go');
+  assert.equal(go.textContent, t('trailGo', 3));
+  go.click();
+  assert.equal(started, firstCardOf(reelCards(lesson), 2));
+});
+
+test('lessonTrail: tapping a done stop opens its first card; todo and test stops are not buttons', () => {
+  const st = stateWith(done('push', 'kwh'));
+  const model = trailModel(st, withTest, lesson);
+  let started = null;
+  const el = lessonTrail(app(st), { lesson, model, onStart: (i) => { started = i; }, onBack: () => {} });
+  const stops = el.querySelectorAll('.trail-stop');
+  assert.equal(stops[0].tagName, 'BUTTON');
+  stops[1].click();
+  assert.equal(started, firstCardOf(reelCards(lesson), 1));
+  assert.notEqual(stops[3].tagName, 'BUTTON');
+  assert.notEqual(stops[4].tagName, 'BUTTON');
+});
+
+test('lessonTrail: fresh shows Begin; a finished lesson shows every stop done and Begin again; Ken off leaves nothing', () => {
+  const fresh = lessonTrail(app(defaultState()), { lesson, model: trailModel(defaultState(), noTest, lesson), onStart() {}, onBack() {} });
+  assert.equal(fresh.querySelector('.trail-go').textContent, t('trailStart'));
+  assert.doesNotMatch(fresh.textContent, /Hier was je/);
+  const st = stateWith({}, { passed: true });
+  let started = null;
+  const fin = lessonTrail(app(st), { lesson, model: trailModel(st, noTest, lesson), onStart: (i) => { started = i; }, onBack() {} });
+  assert.equal(fin.querySelectorAll('.trail-stop.done').length, 4);
+  assert.equal(fin.querySelectorAll('.pulse2').length, 0);
+  assert.equal(fin.querySelector('.trail-go').textContent, t('trailStart'));
+  fin.querySelector('.trail-go').click();
+  assert.equal(started, 0);
+  const off = lessonTrail(app(stateWith(done('push')), false), { lesson, model: trailModel(stateWith(done('push')), noTest, lesson), onStart() {}, onBack() {} });
+  assert.equal(off.querySelectorAll('img').length, 0);
+});
+
+test('trailModel: a malformed part record is not done and now points at it; the path ends at the last part when finished', () => {
+  const st = stateWith({ push: { ts: 'x', ok: true }, kwh: { ts: 5, ok: true } });
+  const m = trailModel(st, noTest, lesson);
+  assert.deepEqual(m.stops.map((s) => s.state), ['now', 'done', 'todo', 'todo']);
+  assert.equal(m.nowIndex, 0);
+  const fin = stateWith({}, { passed: true });
+  const el = lessonTrail(app(fin), { lesson, model: trailModel(fin, withTest, lesson), onStart() {} });
+  assert.equal(el.querySelector('.trail-back'), null, 'one back control only');
+  assert.match(el.querySelector('.trail-path').getAttribute('d'), /^M/);
+  assert.match(el.querySelectorAll('.trail-stop.done')[0].getAttribute('aria-label'), /klaar/);
+});
+
+test('copy exists in nl and en', () => {
+  for (const tr of [translator('nl'), translator('en')]) {
+    assert.match(tr('trailHere', 3, 12), /3/);
+    assert.match(tr('trailGo', 3), /3/);
+    assert.match(tr('trailDone', 5), /5/);
+    assert.ok(tr('trailStart'));
+  }
+});

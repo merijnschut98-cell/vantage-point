@@ -39,6 +39,15 @@ async function open(app, moduleId) {
   const root = document.createElement('div');
   stops.push(renderLesson(app, params(moduleId), root));
   await tick();
+  assert.ok(root.querySelector('.lesson-trail'), 'the trail comes first');
+  root.querySelector('.trail-go').click();
+  return root;
+}
+// The trail alone, without starting the reel.
+async function openTrail(app, moduleId) {
+  const root = document.createElement('div');
+  stops.push(renderLesson(app, params(moduleId), root));
+  await tick();
   return root;
 }
 const cardsOf = (root) => root.querySelectorAll('.reel-card');
@@ -186,7 +195,8 @@ test('the last part ends in the lesson card with the bonus', async () => {
 
 test('a module that is not in the pilot keeps the old flow with its finish moment', async () => {
   const { app } = fakeApp();
-  const root = await open(app, 'eng.sample');
+  const root = await openTrail(app, 'eng.sample');
+  assert.equal(root.querySelector('.lesson-trail'), null, 'no trail outside the pilot');
   assert.equal(root.querySelector('.reel'), null);
   assert.ok(root.querySelector('.pre-card'));
   for (let i = 0; i < 40 && !root.querySelector('.part-finish'); i++) {
@@ -278,5 +288,20 @@ test('a lesson that is not the last of its module shows no level-up', async () =
   const root = await finishLast(app);
   cur(root).querySelector('.lesson-done').querySelectorAll('.btn-primary').at(-1).click();
   assert.equal(root.querySelector('.levelup'), null);
+});
+
+test('the trail shows first; Verder opens the resume card; the header cross on a card returns to the trail, and on the trail it leaves', async () => {
+  const { app, calls } = fakeApp(withParts(done('push', 'kwh')));
+  const root = await openTrail(app);
+  assert.equal(root.querySelectorAll('.reel').length, 0);
+  assert.match(root.textContent, /Hier was je/);
+  root.querySelector('.trail-go').click();
+  assert.ok(root.querySelector('.reel'));
+  assert.equal(at(root), firstCardOf(reelCards(lessonNl), 2));
+  root.querySelector('.icon-btn').click();
+  assert.ok(root.querySelector('.lesson-trail'));
+  assert.equal(root.querySelectorAll('.reel').length, 0);
+  assert.equal(calls.length, 0);
+  root.querySelector('.icon-btn').click();
   assert.equal(calls.length, 1);
 });

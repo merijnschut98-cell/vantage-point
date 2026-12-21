@@ -18,6 +18,7 @@ import { partFinish } from './partfinish.js';
 import { reelOn, reelCards, firstCardOf, gated } from '../core/reel.js';
 import { reelPager } from './reelpager.js';
 import { levelUpStep } from './levelup.js';
+import { trailModel, lessonTrail } from './lessontrail.js';
 import { badgeName } from '../core/badges.js';
 import { goalProgress } from '../core/flair.js';
 import { cheerOn, play as playCue } from '../core/sound.js';
@@ -164,9 +165,10 @@ export function renderLesson(app, params, root) {
   let onLeave = null; // the plan from the done card is saved on the way out
   let voiceLive = null; // the voice part on screen: its microphone and recording go when the screen changes
   let reelStop = null; // the lesson reel's pager and listeners
+  let closeAct = null; // what the header cross does: on a reel card it returns to the trail, else it leaves
   root.append(
     h('header', { class: 'top round-top' },
-      h('button', { class: 'icon-btn', 'aria-label': t('close'), onclick: exit }, ico('x')),
+      h('button', { class: 'icon-btn', 'aria-label': t('close'), onclick: () => (closeAct ? closeAct() : exit()) }, ico('x')),
       title, h('div', {})),
     main);
 
@@ -462,7 +464,21 @@ export function renderLesson(app, params, root) {
     // Read cards, then one question card per micro lesson, then the next micro lesson. The progress line is
     // the part bar (a segment fills when its whole micro lesson is done). Cards are built when first entered
     // and kept, so an answered question card keeps its rows; a film or voice card is built fresh each time.
+    // The trail comes first (Task 5); Begin or Verder opens the reel at a card, the cross on a card comes back here.
     function drawReel() {
+      closeAct = null;
+      if (reelStop) { reelStop(); reelStop = null; }
+      closeFilms();
+      if (voiceLive) { voiceLive.cleanup(); voiceLive = null; }
+      main.classList.remove('reel-on');
+      window.scrollTo(0, 0);
+      const model = trailModel(app.state, meta, lesson, { filmMain: filmIsMain(lesson) });
+      main.replaceChildren(...[placeText ? h('p', { class: 'lesson-place muted small' }, placeText) : null,
+        lessonTrail(app, { lesson, model, onStart: (card) => openReel(card), onBack: exit })].filter(Boolean));
+    }
+
+    function openReel(startCard) {
+      closeAct = () => drawReel();
       const level = place && place.level;
       const cards = reelCards(lesson, { filmMain: filmIsMain(lesson) });
       const passedAtOpen = !!(lessonsNow()[lesson.id] || {}).passed;
@@ -470,7 +486,7 @@ export function renderLesson(app, params, root) {
       // A part he already did shows its questions read-only with the answers; a passed lesson can be redone.
       const answerable = (i) => passedAtOpen || !doneAtOpen.has(partIds[i]);
       const startPart = nextPart(lessonsNow(), lesson.id, partIds);
-      const start = startPart === 0 ? 0 : firstCardOf(cards, startPart);
+      const start = startCard;
       const els = cards.map(() => h('section', { class: 'card', tabindex: '-1' }));
       const built = new Set();
       const stale = new Set(); // film and voice cards left behind: built fresh when he comes back
