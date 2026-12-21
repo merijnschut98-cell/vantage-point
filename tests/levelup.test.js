@@ -66,12 +66,19 @@ test('levelUpStep: shown once per module, only when every lesson is passed and t
   assert.equal(shown.length, 1);
   assert.equal(after, 0);
   assert.equal(levelUpSeen(app.state, 'eng.gridbasics'), true);
-  assert.equal(text(find(shown[0], 'levelup-xp-n')[0]), String(meta.lessons.length * 20));
+  assert.equal(text(find(shown[0], 'levelup-xp-n')[0]), String(meta.lessons.length));
   shown[0].querySelectorAll('button')[0].click();
   assert.equal(after, 1);
   // second finish goes straight to today's view
   assert.equal(levelUpStep(app, ctx()), null);
   assert.equal(calls.length, 0);
+});
+
+test('storage: levelUpSeen is cleaned', async () => {
+  const { load: loadState } = await import('../src/core/storage.js');
+  const mem = (v) => ({ getItem: () => JSON.stringify({ ui: { levelUpSeen: v } }), setItem() {} });
+  assert.deepEqual(loadState(mem({ a: true, b: 'x', c: 1 })).ui.levelUpSeen, { a: true });
+  assert.equal('levelUpSeen' in loadState(mem('junk')).ui, false);
 });
 
 test('markLevelUpSeen keeps other modules', () => {

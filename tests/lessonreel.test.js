@@ -244,3 +244,38 @@ test('leaving the lesson screen removes the reel keys and the resize handler', a
     assert.ok(root);
   } finally { delete w.addEventListener; delete w.removeEventListener; }
 });
+
+// Deck Task 9: the level-up after the module's last lesson (wiring in lesson.js).
+async function finishLast(app) {
+  const swapped = normaliseModule(sampleModule('nl', (l) => { l.parts[3].ask = ['r0']; }));
+  app.openModule = app.openModuleTerms = () => Promise.resolve(swapped);
+  const root = await open(app);
+  key('PageDown');
+  answerAll(cur(root));
+  key('PageDown');
+  return root;
+}
+test('the last lesson of a reel module shows the level-up once, then Verder runs the original action', async () => {
+  const { metaOf } = await import('../src/content/courses/index.js');
+  const meta = metaOf('eng.gridbasics');
+  const base = withParts(done('push', 'kwh', 'phases'));
+  const lessons = { ...Object.fromEntries(meta.lessons.map((id) => [id, { passed: 1 }])), ...base.courses.eng.lessons };
+  const { app, calls } = fakeApp({ ...base, courses: { ...base.courses, eng: { ...base.courses.eng, lessons } } });
+  const root = await finishLast(app);
+  const card = cur(root).querySelector('.lesson-done');
+  card.querySelectorAll('.btn-primary').at(-1).click();
+  assert.equal(calls.length, 0, 'the level-up comes first');
+  const lu = root.querySelector('.levelup');
+  assert.ok(lu);
+  lu.querySelector('.btn-primary').click();
+  assert.equal(calls.length, 1, 'then the done view\'s own action');
+  assert.equal(app.state.ui.levelUpSeen['eng.gridbasics'], true);
+});
+
+test('a lesson that is not the last of its module shows no level-up', async () => {
+  const { app, calls } = fakeApp(withParts(done('push', 'kwh', 'phases')));
+  const root = await finishLast(app);
+  cur(root).querySelector('.lesson-done').querySelectorAll('.btn-primary').at(-1).click();
+  assert.equal(root.querySelector('.levelup'), null);
+  assert.equal(calls.length, 1);
+});

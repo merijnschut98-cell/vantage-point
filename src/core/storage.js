@@ -153,6 +153,11 @@ export function load(backend, modules = MODULES) {
   if ('andonIntro' in merged.ui && merged.ui.andonIntro !== true) delete merged.ui.andonIntro;
   // The look-back sheets already shown on this device: a list of "<moduleId>:<level>" (device only).
   if ('lookBack' in merged.ui) merged.ui.lookBack = Array.isArray(merged.ui.lookBack) ? merged.ui.lookBack.filter((x) => typeof x === 'string').slice(-400) : [];
+  // Modules whose level-up moment was shown on this device: { moduleId: true } (device only).
+  if ('levelUpSeen' in merged.ui) {
+    const seen = isObject(merged.ui.levelUpSeen) ? Object.fromEntries(Object.entries(merged.ui.levelUpSeen).filter(([k, v]) => v === true && typeof k === 'string').slice(-400)) : {};
+    if (Object.keys(seen).length) merged.ui.levelUpSeen = seen; else delete merged.ui.levelUpSeen;
+  }
   if ('kenPending' in merged.ui && merged.ui.kenPending !== true) delete merged.ui.kenPending;
   if ('moreOpen' in merged.ui && typeof merged.ui.moreOpen !== 'boolean') delete merged.ui.moreOpen;
   // Which drill groups on the speaking home are open (device only).
