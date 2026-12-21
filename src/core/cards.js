@@ -32,5 +32,5 @@ export function againOrder(items, lessonOrder, id) {
     out = shuffled(items, `again${k}|${id}`);
     if (!same(out)) return out;
   }
-  return out;
+  return [...lessonOrder.slice(1), lessonOrder[0]];
 }

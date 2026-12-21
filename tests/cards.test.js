@@ -31,10 +31,24 @@ test('reveal: only for check kinds after two wrong checks; a revealed card is wo
   assert.equal(revealCard(r), r);
 });
 test('againOrder differs from the lesson order and is stable', () => {
-  const items = ['eng.a.b#r0', 'eng.a.b#r1', 'eng.a.b#r2', 'eng.a.b#r3', 'eng.a.b#r4'];
+  const items = ['a', 'b', 'c', 'd'];
   const lesson = shuffled(items, 'eng.a.b#r2');
   const o = againOrder(items, lesson, 'eng.a.b#r2');
   assert.notDeepEqual(o, lesson); assert.deepEqual([...o].sort(), items);
   assert.deepEqual(againOrder(items, lesson, 'eng.a.b#r2'), o);
   assert.deepEqual(againOrder(['only'], ['only'], 'x'), ['only']);
+});
+test('againOrder with realistic ids', () => {
+  const items = ['eng.a.b#r0', 'eng.a.b#r1', 'eng.a.b#r2', 'eng.a.b#r3', 'eng.a.b#r4'];
+  const lesson = shuffled(items, 'eng.a.b#r2');
+  const o = againOrder(items, lesson, 'eng.a.b#r2');
+  assert.notDeepEqual(o, lesson); assert.deepEqual([...o].sort(), items);
+});
+test('againOrder rotates the lesson order when every shuffle matches it', () => {
+  const items = ['eng.a.b#r0', 'eng.a.b#r1', 'eng.a.b#r2', 'eng.a.b#r3', 'eng.a.b#r4'];
+  const lesson = shuffled(items, 'again1|q1');
+  for (const k of [1, 2, 3]) assert.deepEqual(shuffled(items, `again${k}|q1`), lesson, 'precondition: every k gives the lesson order');
+  const o = againOrder(items, lesson, 'q1');
+  assert.deepEqual(o, [...lesson.slice(1), lesson[0]]);
+  assert.deepEqual(againOrder(items, lesson, 'q1'), o);
 });
