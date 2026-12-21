@@ -179,7 +179,7 @@ export function applyPart(state, { subject, lessonId, partId, partIds, firstTry,
   const old = before.parts && validPart(before.parts[partId]) ? before.parts[partId] : null;
   const first = !before.passed && !old;
   const useCards = Array.isArray(cards);
-  const counted = useCards ? cards.filter((c) => c && typeof c === 'object').map((c) => ({ id: c.id, xp: Number.isFinite(c.xp) ? Math.max(0, Math.min(CARD_XP, Math.floor(c.xp))) : 0 })) : [];
+  const counted = useCards ? cards.filter((c, i) => c && typeof c === 'object' && cards.findIndex((d) => d && d.id === c.id) === i).map((c) => ({ id: c.id, xp: Number.isFinite(c.xp) ? Math.max(0, Math.min(CARD_XP, Math.floor(c.xp))) : 0 })) : [];
   const gained = useCards ? (first ? counted.reduce((n, c) => n + c.xp, 0) : 0) : (first ? partXp(partIds.length, index) : 0);
   let next = countPart(state, today, gained);
   next = { ...next, courseReviews: scheduleRecall(next.courseReviews || {}, { firstTry, sure, lessonId, subject, lang }, today) };
@@ -187,7 +187,8 @@ export function applyPart(state, { subject, lessonId, partId, partIds, firstTry,
   const rec = { ...before, parts };
   if (useCards && first) {
     const missed = counted.filter((c) => c.xp < CARD_XP && typeof c.id === 'string' && AGAIN_ID.test(c.id)).map((c) => c.id);
-    const again = cleanAgain({ q: [...((before.again && before.again.q) || []), ...missed], got: before.again && before.again.got, lost: before.again && before.again.lost });
+    const old0 = cleanAgain(before.again) || { q: [], got: [], lost: [] };
+    const again = cleanAgain({ q: [...old0.q, ...missed], got: old0.got, lost: old0.lost });
     if (again) rec.again = again;
   }
   next = withSubject(next, subject, (c) => ({ ...c, lessons: { ...c.lessons, [lessonId]: rec } }));

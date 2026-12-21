@@ -762,3 +762,15 @@ test('lessonCards and seriesOf: lesson order, unknown ids ignored, the guess bac
   assert.deepEqual(seriesOf({ again: { q: [`${L}#r9`], got: [], lost: [] } }, cards), [], 'content changed: nothing valid is pending');
   assert.deepEqual(seriesOf(null, cards), []);
 });
+
+test('applyPart with cards: a poisoned stored again does not throw; a duplicate card id counts once', () => {
+  for (const bad of [{ q: 5 }, { q: {} }, 'x', { q: [`${L}#r0`], got: 7, lost: {} }]) {
+    const s = defaultState();
+    s.courses = { eng: { lessons: { [L]: { again: bad } } } };
+    const r = part(s, 'push', [{ id: `${L}#c0`, xp: 1 }]);
+    assert.deepEqual(recOf(r.state).again.q.includes(`${L}#c0`), true);
+    assert.deepEqual(recOf(r.state).again.got, []);
+  }
+  const d = part(defaultState(), 'push', [{ id: `${L}#r0`, xp: 2 }, { id: `${L}#r0`, xp: 2 }, { id: `${L}#r0`, xp: 2 }]);
+  assert.equal(d.xp, 2);
+});
