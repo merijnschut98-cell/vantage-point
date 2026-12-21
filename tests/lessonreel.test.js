@@ -198,6 +198,15 @@ test('the last part ends in the lesson card with the bonus', async () => {
   const card = cur(root).querySelector('.lesson-done');
   assert.ok(card);
   assert.equal(app.state.xp, 7, '2 for the card, 5 bonus');
+  const lines = card.querySelectorAll('.xp-line');
+  assert.equal(lines.length, 1);
+  assert.equal(lines[0].textContent, '+7 XP', 'the run total, no bonus split');
+  await new Promise((r) => setTimeout(r, 80));
+  assert.ok(card.querySelector('.sr').textContent.includes('+7 XP'));
+  for (const sel of ['.view-walked', '.view-gist', '.view-place']) assert.equal(card.querySelector(sel), null, sel);
+  const quiet = card.querySelector('.view-quiet');
+  assert.ok([...quiet.childNodes].filter((n) => !/\bsr\b/.test(n.className || '') && !/\bxp-line\b/.test(n.className || '')).length <= 1);
+  assert.equal(card.querySelector('details.more').querySelector('.guess-review'), null);
   assert.ok(app.state.courses.eng.lessons[LESSON_ID].passed);
   assert.equal(app.state.courses.eng.lessons[LESSON_ID].again, undefined);
   assert.equal(root.querySelector('.part-finish'), null);
@@ -953,4 +962,38 @@ test('T17 9: the guess-back card in the series is a plain card', async () => {
   tap(card, 'Watt');
   assert.ok(card.textContent.includes(t('againMore')));
   assert.equal(app.state.xp, xp0 + 1);
+});
+
+test('T18 a replay ends with the refresher line and no XP line', async () => {
+  const { app } = passedApp();
+  const root = await openPart4(app);
+  toQuiz(root);
+  answerAll(cur(root));
+  key('PageDown');
+  const card = cur(root).querySelector('.lesson-done');
+  assert.ok(card);
+  assert.equal(card.querySelectorAll('.xp-line').length, 0);
+  assert.ok(card.textContent.includes(t('lessonRetake')));
+});
+
+test('T18 a run with a top-up counts it', async () => {
+  const { app } = seriesApp();
+  const root = await open(app);
+  const quiz = toQuiz(root);
+  miss(quiz); nextQ(quiz); right(quiz); nextQ(quiz); right(quiz);
+  key('PageDown');
+  rightQ(cur(root));
+  key('PageDown');
+  const card = cur(root).querySelector('.lesson-done');
+  assert.equal(card.querySelector('.xp-line').textContent, '+11 XP');
+});
+
+test('T18 a resumed series ends with the XP of that run', async () => {
+  const { app } = passedApp({ again: { q: [A, B], got: [A], lost: [] } });
+  const root = await openTrail(app);
+  root.querySelector('.trail-go').click();
+  rightQ(cur(root));
+  key('PageDown');
+  const card = cur(root).querySelector('.lesson-done');
+  assert.equal(card.querySelector('.xp-line').textContent, '+1 XP');
 });

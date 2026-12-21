@@ -780,7 +780,7 @@ export function renderLesson(app, params, root) {
           }, box);
         } else {
           el.classList.add('reel-done');
-          body.push(doneView(lastRes || { xp: 0, partXp: 0, bonusXp: 0, badges: [], medals: [], speakMedals: [], titles: [], goalReached: false }));
+          body.push(doneView(lastRes || { xp: 0, partXp: 0, bonusXp: 0, badges: [], medals: [], speakMedals: [], titles: [], goalReached: false }, runXp));
         }
         let peek = null;
         if (i === firstRead) {
@@ -974,10 +974,14 @@ export function renderLesson(app, params, root) {
     // The celebration's own Ken figure gives way to the wolf in the picture (one Ken, one bubble
     // at most); a medal's bubble stays. Plan, guess, explain back, situation and say-it sit behind More.
     function done(res) { main.replaceChildren(doneView(res)); }
-    function doneView(res) {
+    function doneView(res, run = null) {
       finished = true;
-      const c = celebration(app, res, { mark: h('p', { class: 'done-mark' }, ico('graduation-cap')), subject, say: false });
+      const minimal = reelMode && run !== null; // the deck's lighter end screen: the run's XP, one medal line at most
+      const c = celebration(app, minimal ? { ...res, xp: run } : res, { mark: h('p', { class: 'done-mark' }, ico('graduation-cap')), subject, say: false });
       const told = c.nodes.filter((n) => n && !/\b(celebrate-head|done-mark)\b/.test(n.className || ''));
+      const skip = /\b(celebrate-head|done-mark|quiet-line|sr)\b/;
+      const medal = minimal && c.big && c.big.kind !== 'lesson' ? c.nodes.find((n) => n && !skip.test(n.className || '') && n !== c.goal) : null;
+      const live = minimal ? c.nodes.find((n) => n && /\bsr\b/.test(n.className || '')) : null;
       const step = nextStep();
       const lu = levelUpStep(app, { meta, subject, moduleId, params, lesson, reached, show: (n) => main.replaceChildren(n) });
       const through = (fn) => (lu ? lu.wrap(fn) : fn);
@@ -986,7 +990,12 @@ export function renderLesson(app, params, root) {
         partsDone: parts ? doneSet().size : 1,
         partsTotal: parts ? parts.length : 1,
         place: placeText,
-        celebration: [
+        minimal,
+        celebration: minimal ? [
+          run > 0 ? h('p', { class: 'xp-line xp-rise' }, `+${run} XP`) : h('p', { class: 'muted' }, t('lessonRetake')),
+          medal,
+          live,
+        ] : [
           res.xp ? h('p', { class: 'xp-line xp-rise' }, res.bonusXp ? t('lessonBonusLine', res.partXp, res.bonusXp) : `+${res.xp} XP`) : h('p', { class: 'muted' }, t('lessonRetake')),
           ...told,
         ],
@@ -998,7 +1007,7 @@ export function renderLesson(app, params, root) {
           h('button', { class: 'btn btn-ghost', onclick: () => app.startSayIt(subject, moduleId, lesson.id) }, ico('mic'), ' ', t('openSayIt')),
           explainBack(),
           planCard(),
-          guessCard(),
+          minimal ? null : guessCard(),
           h('p', { class: 'muted small' }, t('lessonComesBack')),
         ],
       });

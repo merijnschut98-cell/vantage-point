@@ -41,7 +41,7 @@ function routeLine() {
   return h('div', { class: 'view-route', 'aria-hidden': 'true', html: `<svg viewBox="0 0 1 1" preserveAspectRatio="none" focusable="false"><polyline points="${pts}" fill="none" vector-effect="non-scaling-stroke"/></svg>` });
 }
 
-export function lessonView(app, { lesson, partsDone = 0, partsTotal = 1, place = '', celebration = [], next = null, onNext, onBack, more = [] } = {}) {
+export function lessonView(app, { lesson, partsDone = 0, partsTotal = 1, place = '', celebration = [], next = null, onNext, onBack, more = [], minimal = false } = {}) {
   const t = app.t;
   const total = Math.max(1, Math.min(MAX_DOTS, Math.floor(partsTotal) || 1));
   const doneN = Math.max(0, Math.min(total, Math.floor(partsDone) || 0));
@@ -56,14 +56,14 @@ export function lessonView(app, { lesson, partsDone = 0, partsTotal = 1, place =
     wolf ? h('div', { class: 'view-wolf' }, wolf) : null);
   const quiet = celebration.filter(Boolean);
   const extra = (more || []).filter(Boolean);
-  return h('section', { class: 'lesson-done lesson-view' },
+  return h('section', { class: `lesson-done lesson-view${minimal ? ' minimal' : ''}` },
     hero,
     h('div', { class: 'view-body' },
-      h('p', { class: 'view-walked muted' }, t('viewWalked', doneN)),
+      minimal ? null : h('p', { class: 'view-walked muted' }, t('viewWalked', doneN)),
       h('h2', { class: 'view-title' }, t('viewTitle')),
-      lesson.gist ? h('p', { class: 'view-gist' }, lesson.gist) : null,
+      !minimal && lesson.gist ? h('p', { class: 'view-gist' }, lesson.gist) : null,
       quiet.length ? h('div', { class: 'view-quiet' }, quiet) : null,
-      place ? h('p', { class: 'view-place muted' }, place) : null,
+      !minimal && place ? h('p', { class: 'view-place muted' }, place) : null,
       next
         ? h('button', { class: 'btn btn-primary btn-big', onclick: onNext }, t('nextLesson', next.label))
         : h('button', { class: 'btn btn-primary btn-big', onclick: onBack }, t('backToCourse')),

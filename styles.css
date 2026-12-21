@@ -1903,6 +1903,7 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 /* Look Task 5: the view */
 .lesson-view { text-align: left; margin: -16px -16px 0; }
 .view-hero { position: relative; overflow: hidden; line-height: 0; background: var(--card); border-bottom: 1px solid var(--hairline); }
+.lesson-view.minimal .view-hero { max-height: 40vh; }
 .view-mountain { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
 .view-route { position: absolute; inset: 0; pointer-events: none; }
 .view-route svg { display: block; width: 100%; height: 100%; }

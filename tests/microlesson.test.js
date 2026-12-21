@@ -147,6 +147,7 @@ test('the last part ends in the lesson card with the bonus, and the lesson is pa
   const card = root.querySelector('.lesson-done');
   assert.ok(card);
   assert.match(card.textContent, /\+3 XP · \+5 bonus/);
+  assert.ok(card.querySelector('.view-walked'), 'outside the pilot the full end screen stays');
   const rec = app.state.courses.eng.lessons[LESSON_ID];
   assert.ok(rec.passed && rec.read);
   assert.equal(app.state.xp, 8);

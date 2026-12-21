@@ -1,6 +1,7 @@
 // Look Task 5: the view at the end of a lesson (the mountain, the route, Ken in the corner).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { installFakeDom } from './fixtures/fakedom.js';
 import { defaultState } from '../src/core/storage.js';
 import { translator } from '../src/i18n.js';
@@ -102,4 +103,22 @@ test('guide on: Ken sits in the hero, mirrored', () => {
   const wolf = el.querySelectorAll('img.guide');
   assert.equal(wolf.length, 1);
   assert.ok(/flip/.test(wolf[0].className));
+});
+
+test('minimal: the hero, the heading, the lines given, one primary button, the quiet link and More; no walked line, gist or place', () => {
+  const v = lessonView(mk(defaultState()), { lesson: { gist: 'De kern.' }, partsDone: 5, partsTotal: 5, place: 'Het net · Gevorderd', minimal: true, celebration: [h('p', { class: 'xp-line' }, '+27 XP')], next: { label: 'X' }, onNext() {}, onBack() {}, more: [h('p', {}, 'm')] });
+  for (const sel of ['.view-walked', '.view-gist', '.view-place']) assert.equal(v.querySelector(sel), null, sel);
+  assert.ok(v.classList.contains('minimal'));
+  assert.ok(v.querySelector('.view-hero')); assert.equal(v.querySelectorAll('.route-dot').length, 5);
+  assert.equal(v.querySelector('.view-title').textContent, t('viewTitle'));
+  assert.equal(v.querySelectorAll('.btn-primary').length, 1); assert.ok(v.querySelector('.view-back')); assert.ok(v.querySelector('details.more'));
+});
+test('without minimal the view is as before', () => {
+  const v = view(defaultState());
+  for (const sel of ['.view-walked', '.view-gist', '.view-place']) assert.ok(v.querySelector(sel), sel);
+  assert.ok(!v.classList.contains('minimal'));
+});
+test('the minimal hero is capped at 40vh', () => {
+  const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  assert.match(css, /\n\.lesson-view\.minimal \.view-hero \{ max-height: 40vh; \}/);
 });
