@@ -1,5 +1,5 @@
 // Lesson paintings (gouache, 960x640 WebP). sceneFor falls back lesson -> module -> mountain.
-// Add a scene here and to SHELL in sw.js. 'eng.gridbasics.transition' follows.
+// Add a scene here and to SHELL in sw.js. eng.flow batch and wheel follow.
 export const SCENES = Object.freeze({
   'eng.gridbasics.backbone': 'brand/scenes/eng.gridbasics.backbone.webp',
   'eng.gridbasics.balance': 'brand/scenes/eng.gridbasics.balance.webp',
@@ -16,6 +16,21 @@ export const SCENES = Object.freeze({
   'eng.gridbasics.contract': 'brand/scenes/eng.gridbasics.contract.webp',
   'eng.gridbasics.law': 'brand/scenes/eng.gridbasics.law.webp',
   'eng.gridbasics.roles': 'brand/scenes/eng.gridbasics.roles.webp',
+  'eng.flow.smed': 'brand/scenes/eng.flow.smed.webp',
+  'eng.flow.changeover': 'brand/scenes/eng.flow.changeover.webp',
+  'eng.flow.oeecase': 'brand/scenes/eng.flow.oeecase.webp',
+  'eng.flow.teep': 'brand/scenes/eng.flow.teep.webp',
+  'eng.flow.downtime': 'brand/scenes/eng.flow.downtime.webp',
+  'eng.flow.oee': 'brand/scenes/eng.flow.oee.webp',
+  'eng.flow.throughput': 'brand/scenes/eng.flow.throughput.webp',
+  'eng.flow.toc': 'brand/scenes/eng.flow.toc.webp',
+  'eng.flow.capacity': 'brand/scenes/eng.flow.capacity.webp',
+  'eng.flow.bottleneck': 'brand/scenes/eng.flow.bottleneck.webp',
+  'eng.flow.staffing': 'brand/scenes/eng.flow.staffing.webp',
+  'eng.flow.precedence': 'brand/scenes/eng.flow.precedence.webp',
+  'eng.flow.balance': 'brand/scenes/eng.flow.balance.webp',
+  'eng.flow.takt': 'brand/scenes/eng.flow.takt.webp',
+  'eng.gridbasics.transition': 'brand/scenes/eng.gridbasics.transition.webp',
 });
 
 export const FALLBACK_SCENE = 'brand/mountain.webp';

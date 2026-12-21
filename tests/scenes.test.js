@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { SCENES, sceneFor } from '../src/core/scenes.js';
+import { MODULES } from '../src/content/courses/index.js';
 
 const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 
@@ -25,9 +26,11 @@ test('inherited keys do not count', () => {
   assert.equal(sceneFor('x', 'constructor'), 'brand/mountain.webp');
   assert.equal(sceneFor('toString', 'x.y'), 'brand/mountain.webp');
 });
-test('SCENES is frozen and every key is an eng.gridbasics id', () => {
+test('SCENES is frozen and every key is a real lesson id', () => {
   assert.ok(Object.isFrozen(SCENES));
-  for (const k of Object.keys(SCENES)) assert.ok(k.startsWith('eng.gridbasics'), k);
+  const ids = new Set(MODULES.flatMap((m) => (m.lessons || []).map((l) => (typeof l === 'string' ? l : l.id))));
+  assert.ok(ids.has('eng.gridbasics.basics'), 'lesson ids readable from MODULES');
+  for (const k of Object.keys(SCENES)) assert.ok(ids.has(k), k);
 });
 for (const [id, path] of Object.entries(SCENES)) {
   test(`${id}: file exists, under 120 kB, in SHELL`, () => {

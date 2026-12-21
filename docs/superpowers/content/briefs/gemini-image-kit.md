@@ -4,14 +4,14 @@ One primer per Gemini chat, then one short request per picture. The primer fixes
 
 ## Where you are (update after every batch)
 
-**Next time, start here:** open a new Gemini chat, paste the Primer below (with `wolf-sit.png` attached), wait for "Ready", paste the scene line from "Lesson paintings", then send **Scene – eng.gridbasics.transition**. After that, continue with the next module's table, which Claude adds here before your next session.
+**Next time, start here:** open a new Gemini chat, paste the Primer below (with `wolf-sit.png` attached), wait for "Ready", paste the scene line from "Lesson paintings", then send **Scene – eng.flow.batch**, then **Scene – eng.flow.wheel**. After that, continue with eng.quality, then eng.process.
 
 | Batch | Status |
 |---|---|
 | Ken poses: cheer, think, howl, peek, rest | done 21 Dec, in `brand/ken/` |
-| Scenes eng.gridbasics: 15 of 16 | done 21 Dec, in `brand/scenes/` (sources in `docs/superpowers/specs/look-and-feel/scenes/`) |
-| Scene eng.gridbasics.transition | **next** (Gemini limit reached 21 Dec) |
-| Scenes eng.flow (16) | prompts ready, not started |
+| Scenes eng.gridbasics: 16 of 16 | done 21 Dec, in `brand/scenes/` (sources in `docs/superpowers/specs/look-and-feel/scenes/`) |
+| Scenes eng.flow: 14 of 16 (takt to smed) | done 21 Dec |
+| Scenes eng.flow.batch, eng.flow.wheel | **next** (Gemini limit reached 21 Dec) |
 | Scenes eng.quality (16) | prompts ready, not started |
 | Scenes eng.process (16) | prompts ready, not started |
 | Read-card pictures (4 one-offs, below) | prompts ready, not started |
@@ -74,7 +74,7 @@ Then one request per lesson, named "Scene – <lesson id>". Pilot module eng.gri
 | congestion (done) | A motorway jammed with traffic at dusk, running beside a line of pylons. |
 | scarcity (done) | New empty industrial halls on a field, not yet connected, a large cable drum waiting beside them. |
 | options (done) | A factory roof covered with solar panels and a battery container standing next to the building. |
-| **transition (next)** | Wind turbines, a solar field and a line of pylons together in one landscape in early morning light. |
+| transition (done) | Wind turbines, a solar field and a line of pylons together in one landscape in early morning light. |
 
 Check: no people, no legible text, the top third calm, the same paper and palette as the Ken pictures.
 
@@ -82,21 +82,21 @@ Check: no people, no legible text, the top third calm, the same paper and palett
 
 | Lesson | Request |
 |---|---|
-| takt | A long assembly line seen from one end, identical finished units spaced evenly along the belt, one per station, calm hall light. |
-| balance | A row of five identical work benches side by side, each with a similar small tray of parts, even and tidy. |
-| precedence | A half-built bicycle on an assembly stand, with wheels, saddle and chain laid out in order on a rack beside it. |
-| staffing | A packing hall with several work tables, some set up with chairs and tools, the others covered with folded tarpaulins. |
-| bottleneck | A canal lock with a single narrow gate, several barges queued up in front of it, the water beyond it empty. |
-| capacity | A bakery tray rack beside a large industrial oven, the trays about three quarters full with a few empty slots. |
-| toc | A heavy steel chain hanging from a hoist hook in a workshop, one link visibly thinner and more worn than the rest. |
-| throughput | A delivery truck waiting with an empty trailer at an open loading dock, the dock floor bare, morning light. |
-| oee | An industrial machine stopped mid-cycle, a tall stack of good parts on one side and a small bin of rejects on the other. |
-| downtime | A production machine with its guard door open, a toolbox and a small stepladder on the floor in front of it. |
-| teep | A factory at night, the hall windows dark, machines standing idle, one lamp lit over an empty yard. |
-| oeecase | Neat shrink-wrapped pallets of boxes stacked beside a packaging machine, a parked forklift, a wide quiet hall. |
-| changeover | A heavy press die hanging from an overhead crane beside an open press, a die cart waiting next to it. |
-| smed | A tool shadow board on a workshop wall with spanners hung in their outlines, a wheeled trolley with the next set of tools beside a machine. |
-| batch | A warehouse aisle between tall racks full of pallets, receding into the distance, a single small pallet in the foreground. |
+| takt (done) | A long assembly line seen from one end, identical finished units spaced evenly along the belt, one per station, calm hall light. |
+| balance (done) | A row of five identical work benches side by side, each with a similar small tray of parts, even and tidy. |
+| precedence (done) | A half-built bicycle on an assembly stand, with wheels, saddle and chain laid out in order on a rack beside it. |
+| staffing (done) | A packing hall with several work tables, some set up with chairs and tools, the others covered with folded tarpaulins. |
+| bottleneck (done) | A canal lock with a single narrow gate, several barges queued up in front of it, the water beyond it empty. |
+| capacity (done) | A bakery tray rack beside a large industrial oven, the trays about three quarters full with a few empty slots. |
+| toc (done) | A heavy steel chain hanging from a hoist hook in a workshop, one link visibly thinner and more worn than the rest. |
+| throughput (done) | A delivery truck waiting with an empty trailer at an open loading dock, the dock floor bare, morning light. |
+| oee (done) | An industrial machine stopped mid-cycle, a tall stack of good parts on one side and a small bin of rejects on the other. |
+| downtime (done) | A production machine with its guard door open, a toolbox and a small stepladder on the floor in front of it. |
+| teep (done) | A factory at night, the hall windows dark, machines standing idle, one lamp lit over an empty yard. |
+| oeecase (done) | Neat shrink-wrapped pallets of boxes stacked beside a packaging machine, a parked forklift, a wide quiet hall. |
+| changeover (done) | A heavy press die hanging from an overhead crane beside an open press, a die cart waiting next to it. |
+| smed (done) | A tool shadow board on a workshop wall with spanners hung in their outlines, a wheeled trolley with the next set of tools beside a machine. |
+| **batch (next)** | A warehouse aisle between tall racks full of pallets, receding into the distance, a single small pallet in the foreground. |
 | wheel | A row of paint buckets on a workshop shelf arranged from the lightest colour to the darkest, a brush laid across the top one. |
 
 Check: as above.
