@@ -713,3 +713,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-18 | Opus review perf.kpis lead drafts | opus | - | - | - | 14 fixes (a wrong key, Goodhart/Strathern, HSG254 wording, nonsense distractors, self-contradiction, reverse length tell), 89f6d70 |
 | 2026-12-18 | Draft perf.kpis scorecard, dictionary (recommended options) | sonnet | 50 | 10 min | 233k | 18cb91e; Kaplan-Norton 1992 read in full |
 | 2026-12-18 | Opus review perf.kpis scorecard, dictionary | opus | - | - | - | 12 fixes (wrong back-reference, weak distractor, owner roles, plant pronoun, word limit), d3b16e8 |
+| 2026-12-21 | Map lesson and home UI for the deck plan (read-only) | haiku | 12 | 5m 21s | 120k | done; facts used in the deck plan |
