@@ -772,3 +772,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-21 | Flashcards Task 20 e2e look + screenshots | sonnet | 34 | 26.6 min | 148k | built |
 | 2026-12-21 | Review Flashcards Task 20 | sonnet | — | — | — | approved, 5 Minor |
 | 2026-12-21 | Flashcards final whole-branch review | opus | 47 | 6.3 min | 232k | ready to ship, 0 C/0 I, 3 Minor |
+| 2026-12-21 | Flashcards follow-up T17 M2+M4 | sonnet | 12 | 2 min | 95k | complete; integrator read the 2-line diff |
