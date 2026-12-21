@@ -95,3 +95,16 @@ test('streakGrewToday: peek reads without consuming, the plain call consumes onc
   assert.equal(streakGrewToday(a({ count: 3, lastDay: '2026-12-20' }), { peek: true }), false);
   assert.equal(streakGrewToday(a({ count: 0, lastDay: '2026-12-21' }), { peek: true }), false);
 });
+
+// Final review M4: a listed painting that fails to load falls back to the module's, then the mountain, then goes.
+test('stackCard: a painting that fails falls back to the mountain, then the image goes; never a broken icon', async () => {
+  const { FALLBACK_SCENE } = await import('../src/core/scenes.js');
+  const el = stackCard(app, { moduleId: 'eng.gridbasics', lessonId: 'eng.gridbasics.basics', title: 'x', done: 0, total: 6, minutes: 2 });
+  const img = el.querySelector('.stack-scene');
+  assert.equal(img.getAttribute('src'), sceneFor('eng.gridbasics', 'eng.gridbasics.basics'));
+  img.dispatch('error');
+  assert.equal(img.getAttribute('src'), FALLBACK_SCENE);
+  assert.ok(!img.hidden);
+  img.dispatch('error');
+  assert.equal(img.hidden, true);
+});

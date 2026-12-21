@@ -17,7 +17,7 @@ import { filmStep, filmButton, closeFilms } from './film.js';
 import { partFinish } from './partfinish.js';
 import { reelOn, reelCards, firstCardOf, gated } from '../core/reel.js';
 import { reelPager } from './reelpager.js';
-import { levelUpStep } from './levelup.js';
+import { levelUpStep, noteLevelUp } from './levelup.js';
 import { trailModel, lessonTrail } from './lessontrail.js';
 import { sceneFor, FALLBACK_SCENE } from '../core/scenes.js';
 import { guideSays } from './guide.js';
@@ -210,6 +210,14 @@ export function renderLesson(app, params, root) {
     const reelMode = !!parts && reelOn(moduleId); // a split lesson of a pilot module is a reel of cards
     const partIds = parts ? parts.map((x) => x.id) : [];
     const lessonsNow = () => ((app.state.courses || {})[subject] || {}).lessons || {};
+    // An answer's new state is saved with the level-up pending when it passed the module's last lesson; this
+    // visit then shows it on the done card's buttons, any other way out leaves it for the next home visit.
+    let reached = false;
+    const saveResult = (before, after) => {
+      const s = noteLevelUp(before, after, { meta, moduleId, lessonId: lesson.id });
+      if (s !== after) reached = true;
+      app.setState(s);
+    };
     let pi = 0; // the part he is in
     let stage = 'read'; // in a part: 'pre' (the guess, first part only), 'read' or 'check'
     let item = 0; // the read screen within the part
@@ -322,8 +330,9 @@ export function renderLesson(app, params, root) {
           termsOf: () => terms,
           onBack: goBack,
           onDone: (firstTry, sure) => {
-            const res = applyLesson(app.state, { subject, lessonId: lesson.id, firstTry, sure, lang: app.lang }, app.today(), Date.now());
-            app.setState(res.state);
+            const before = app.state;
+            const res = applyLesson(before, { subject, lessonId: lesson.id, firstTry, sure, lang: app.lang }, app.today(), Date.now());
+            saveResult(before, res.state);
             done(res);
           },
         }, box);
@@ -489,7 +498,7 @@ export function renderLesson(app, params, root) {
       window.scrollTo(0, 0);
       const model = trailModel(app.state, meta, lesson, { filmMain: filmIsMain(lesson) });
       main.replaceChildren(...[placeText ? h('p', { class: 'lesson-place muted small' }, placeText) : null,
-        lessonTrail(app, { lesson, model, onStart: (card) => openReel(card), onBack: exit })].filter(Boolean));
+        lessonTrail(app, { lesson, model, onStart: (card) => openReel(card) })].filter(Boolean));
     }
 
     function openReel(startCard) {
@@ -572,8 +581,9 @@ export function renderLesson(app, params, root) {
       // A micro lesson's questions are answered: record it, unlock the card, fill the segment; what it earned
       // opens the next card as a strip. The last card is the lesson's done card.
       function partAnswered(i, pidx, firstTry, sure) {
-        const res = applyPart(app.state, { subject, lessonId: lesson.id, partId: parts[pidx].id, partIds, firstTry, sure, lang: app.lang }, app.today(), Date.now());
-        app.setState(res.state);
+        const before = app.state;
+        const res = applyPart(before, { subject, lessonId: lesson.id, partId: parts[pidx].id, partIds, firstTry, sure, lang: app.lang }, app.today(), Date.now());
+        saveResult(before, res.state);
         lastRes = res;
         unlock(i);
         refreshBar();
@@ -715,6 +725,9 @@ export function renderLesson(app, params, root) {
       window.scrollTo(0, 0);
       main.replaceChildren(...[placeText ? h('p', { class: 'lesson-place muted small' }, placeText) : null, barEl, reelEl].filter(Boolean));
       measure();
+      // Begin or Verder came from the trail, which is gone: focus goes to the start card, card 0 too (going to the
+      // card the pager is on enters nothing), and only now that it is in the page.
+      if (typeof els[start].focus === 'function') els[start].focus({ preventScroll: true });
       const canListen = typeof window.addEventListener === 'function';
       if (canListen) window.addEventListener('resize', measure);
       reelStop = () => { pager.destroy(); if (canListen) window.removeEventListener('resize', measure); };
@@ -723,8 +736,9 @@ export function renderLesson(app, params, root) {
     // A part's questions are answered: record it, then the finish moment, or the lesson's done card after the last.
     function finishPart(firstTry, sure) {
       const before = partsDone(lessonsNow(), lesson.id, partIds);
-      const res = applyPart(app.state, { subject, lessonId: lesson.id, partId: parts[pi].id, partIds, firstTry, sure, lang: app.lang }, app.today(), Date.now());
-      app.setState(res.state);
+      const prev = app.state;
+      const res = applyPart(prev, { subject, lessonId: lesson.id, partId: parts[pi].id, partIds, firstTry, sure, lang: app.lang }, app.today(), Date.now());
+      saveResult(prev, res.state);
       const passed = !!(lessonsNow()[lesson.id] || {}).passed;
       const to = passed ? pi + 1 : nextPart(lessonsNow(), lesson.id, partIds);
       if (res.lessonDone || to >= parts.length || to === pi) { done(res); return; }
@@ -855,7 +869,7 @@ export function renderLesson(app, params, root) {
       const c = celebration(app, res, { mark: h('p', { class: 'done-mark' }, ico('graduation-cap')), subject, say: false });
       const told = c.nodes.filter((n) => n && !/\b(celebrate-head|done-mark)\b/.test(n.className || ''));
       const step = nextStep();
-      const lu = levelUpStep(app, { meta, subject, moduleId, params, lesson, show: (n) => main.replaceChildren(n) });
+      const lu = levelUpStep(app, { meta, subject, moduleId, params, lesson, reached, show: (n) => main.replaceChildren(n) });
       const through = (fn) => (lu ? lu.wrap(fn) : fn);
       return lessonView(app, {
         lesson,

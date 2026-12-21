@@ -257,6 +257,27 @@ test('leaving the lesson screen removes the reel keys and the resize handler', a
   } finally { delete w.addEventListener; delete w.removeEventListener; }
 });
 
+// Final review I4: Begin on the trail puts focus on the start card, also when it is card 0 (go(0) is a no-op).
+const trackFocus = () => {
+  const proto = Object.getPrototypeOf(document.createElement('div'));
+  const orig = proto.focus;
+  proto.focus = function focus() { document.activeElement = this; };
+  return () => { proto.focus = orig; document.activeElement = null; };
+};
+test('I4: Begin on a fresh lesson focuses the first card; Verder on a resumed one focuses its start card', async () => {
+  const restore = trackFocus();
+  try {
+    const { app } = fakeApp();
+    const root = await open(app);
+    assert.equal(at(root), 0);
+    assert.equal(document.activeElement, cur(root), 'card 0 has focus, not the page body');
+    document.activeElement = null;
+    const resumed = await open(fakeApp(withParts(done('push'))).app);
+    assert.ok(at(resumed) > 0);
+    assert.equal(document.activeElement, cur(resumed));
+  } finally { restore(); }
+});
+
 // Deck Task 9: the level-up after the module's last lesson (wiring in lesson.js).
 async function finishLast(app) {
   const swapped = normaliseModule(sampleModule('nl', (l) => { l.parts[3].ask = ['r0']; }));
@@ -282,6 +303,82 @@ test('the last lesson of a reel module shows the level-up once, then Verder runs
   lu.querySelector('.btn-chunky').click();
   assert.equal(calls.length, 1, 'then the done view\'s own action');
   assert.equal(app.state.ui.levelUpSeen['eng.gridbasics'], true);
+});
+
+// Final review I1: the level-up is pending once the level is reached. The done card's buttons show it; any
+// other way out (the cross, back, the app closed) leaves it for the next home visit, once. A retake never shows it.
+const lastLessonState = async (extraUi = {}) => {
+  const { metaOf } = await import('../src/content/courses/index.js');
+  const meta = metaOf('eng.gridbasics');
+  const base = withParts(done('push', 'kwh', 'phases'));
+  const lessons = { ...Object.fromEntries(meta.lessons.map((id) => [id, { passed: 1 }])), ...base.courses.eng.lessons };
+  return { ...base, ui: { ...base.ui, ...extraUi }, courses: { ...base.courses, eng: { ...base.courses.eng, lessons } } };
+};
+const homeOf = async (state) => {
+  const { renderHome } = await import('../src/ui/home.js');
+  const content = (await import('../src/content/prompts.nl.js')).default;
+  const calls = [];
+  const app = { t, lang: 'nl', today: () => '2026-12-16', state, subject: 'eng', content, session: null, setState(s) { this.state = s; }, go: (...a) => calls.push(a), setSubject() {}, openModule: () => new Promise(() => {}), dueReviews: () => [] };
+  const root = document.createElement('div');
+  renderHome(app, {}, root);
+  return { root, app, calls };
+};
+
+test('I1: leaving the done card by the header cross keeps the level-up pending; the next home shows it once', async () => {
+  const { app, calls } = fakeApp(await lastLessonState());
+  const root = await finishLast(app);
+  assert.ok(cur(root).querySelector('.lesson-done'), 'on the done card');
+  assert.equal(app.state.ui.levelUpPending['eng.gridbasics'], true, 'pending from the answer that reached the level');
+  root.querySelector('.icon-btn').click(); // the cross: back to the trail
+  assert.ok(root.querySelector('.lesson-trail'));
+  root.querySelector('.icon-btn').click(); // and out
+  assert.equal(calls.length, 1);
+  assert.equal(root.querySelector('.levelup'), null);
+  const home = await homeOf(app.state);
+  const lu = home.root.querySelector('.levelup');
+  assert.ok(lu, 'the next home visit shows it');
+  assert.equal(home.root.querySelector('.course-home'), null, 'in place of the home');
+  assert.equal(home.app.state.ui.levelUpSeen['eng.gridbasics'], true);
+  assert.equal((home.app.state.ui.levelUpPending || {})['eng.gridbasics'], undefined, 'no longer pending');
+  lu.querySelector('.btn-chunky').click();
+  assert.deepEqual(home.calls, [['home']], 'Verder draws the home');
+  const again = await homeOf(home.app.state);
+  assert.equal(again.root.querySelector('.levelup'), null, 'once');
+  assert.ok(again.root.querySelector('.course-home'));
+});
+
+test('I1: the app closed on the done card: the pending level-up survives a reload and shows on home', async () => {
+  const { load, save } = await import('../src/core/storage.js');
+  const { app } = fakeApp(await lastLessonState());
+  await finishLast(app);
+  const store = {};
+  const backend = { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } };
+  save(backend, app.state);
+  const back = load(backend);
+  assert.deepEqual(back.ui.levelUpPending, { 'eng.gridbasics': true });
+  const home = await homeOf(back);
+  assert.ok(home.root.querySelector('.levelup'));
+});
+
+test('I1: a retake of a lesson in a finished module never shows the level-up, also when it was never seen', async () => {
+  const st = await lastLessonState();
+  const lessons = { ...st.courses.eng.lessons, [LESSON_ID]: { ...st.courses.eng.lessons[LESSON_ID], passed: 1 } };
+  const { app, calls } = fakeApp({ ...st, courses: { ...st.courses, eng: { ...st.courses.eng, lessons } } });
+  const swapped = normaliseModule(sampleModule('nl', (l) => { l.parts[3].ask = ['r0']; }));
+  app.openModule = app.openModuleTerms = () => Promise.resolve(swapped);
+  const root = await open(app);
+  [...root.querySelectorAll('button.part-jump')].at(-1).click(); // the last micro lesson
+  key('PageDown');
+  answerAll(cur(root));
+  key('PageDown');
+  const card = cur(root).querySelector('.lesson-done');
+  assert.ok(card);
+  [...card.querySelectorAll('.btn-primary')].at(-1).click();
+  assert.equal(root.querySelector('.levelup'), null);
+  assert.equal(calls.length, 1, 'straight to the done view\'s own action');
+  assert.equal((app.state.ui.levelUpPending || {})['eng.gridbasics'], undefined);
+  const home = await homeOf(app.state);
+  assert.equal(home.root.querySelector('.levelup'), null);
 });
 
 test('a lesson that is not the last of its module shows no level-up', async () => {

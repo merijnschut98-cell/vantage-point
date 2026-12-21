@@ -158,6 +158,11 @@ export function load(backend, modules = MODULES) {
     const seen = isObject(merged.ui.levelUpSeen) ? Object.fromEntries(Object.entries(merged.ui.levelUpSeen).filter(([k, v]) => v === true && typeof k === 'string').slice(-400)) : {};
     if (Object.keys(seen).length) merged.ui.levelUpSeen = seen; else delete merged.ui.levelUpSeen;
   }
+  // Modules whose level was reached but whose level-up was not shown yet: { moduleId: true } (device only).
+  if ('levelUpPending' in merged.ui) {
+    const pend = isObject(merged.ui.levelUpPending) ? Object.fromEntries(Object.entries(merged.ui.levelUpPending).filter(([k, v]) => v === true && typeof k === 'string').slice(-400)) : {};
+    if (Object.keys(pend).length) merged.ui.levelUpPending = pend; else delete merged.ui.levelUpPending;
+  }
   if ('kenPending' in merged.ui && merged.ui.kenPending !== true) delete merged.ui.kenPending;
   if ('moreOpen' in merged.ui && typeof merged.ui.moreOpen !== 'boolean') delete merged.ui.moreOpen;
   // Which drill groups on the speaking home are open (device only).

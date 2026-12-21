@@ -16,6 +16,8 @@ const correct = (q) => answerText(q);
 const KIND_LABEL = { best: 'kindBest', all: 'kindAll', gap: 'kindGap', order: 'kindOrder', match: 'kindMatch' };
 
 // The right answer; an order or a set of pairs reads better as a list.
+let sheetN = 0; // ids for the answer sheets' title and body
+
 function answerNode(q) {
   const kind = kindOf(q);
   if (kind === 'order') return h('ol', { class: 'review-list small' }, q.items.map((x) => h('li', {}, h('b', {}, x))));
@@ -56,8 +58,10 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
   let doneFired = false; // inline: onDone fires on the last answer, not on the sheet's button
   let sheetEl = null;
 
-  const answer = (value) => {
+  let quietUntil = 0; // inline: a finger's second tap on the sheet button lands on the next question's options
+  const answer = (value, ev = null) => {
     if (inline && sheetEl) return; // the sheet is up: a second tap must not answer the next, unseen question
+    if (inline && ev && ev.detail > 0 && Date.now() < quietUntil) return; // a double tap: the question was never seen
     const q = questions[st.order[st.i]];
     lastPass.push({ q, value, ok: judge(q, value), hinted: !!(st.hints || {})[q.id] });
     st = answerQuiz(st, questions, value);
@@ -84,12 +88,16 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
   // the right answer and the why, Ken thinking. The sheet sits in the card's screen, below the answers.
   function answerSheet({ ok, why, answerEl = null, onNext, onAgain }) {
     const go = ok ? onNext : (onAgain || onNext);
-    const sheet = h('div', { class: `sheet up answer-sheet ${ok ? 'right' : 'wrong'}`, role: 'status', 'aria-live': 'polite' },
+    // Focus goes to the button: it carries the title and the why as its description, so a screen reader reads them
+    // with it (a live region around a focused button was cut off by the button's own name).
+    sheetN += 1;
+    const ids = { title: `sheet-title-${sheetN}`, body: `sheet-body-${sheetN}` };
+    const sheet = h('div', { class: `sheet up answer-sheet ${ok ? 'right' : 'wrong'}` },
       h('div', { class: 'answer-sheet-head' },
         guide(app.state, ok ? { mood: 'cheer', size: 48, motion: 'hop' } : { mood: 'think', size: 48, motion: 'tilt' }),
-        h('strong', { class: 'answer-sheet-title' }, ok ? t('sheetRight') : t('sheetWrong'))),
-      ok ? null : h('div', { class: 'answer-sheet-body' }, answerEl, why ? h('p', { class: 'small' }, why) : null),
-      h('button', { class: 'btn btn-chunky', onclick: go }, ok ? t('reelNext') : t('reelAgain')));
+        h('strong', { class: 'answer-sheet-title', id: ids.title }, ok ? t('sheetRight') : t('sheetWrong'))),
+      ok ? null : h('div', { class: 'answer-sheet-body', id: ids.body }, answerEl, why ? h('p', { class: 'small' }, why) : null),
+      h('button', { class: 'btn btn-chunky', 'aria-describedby': ok ? ids.title : `${ids.title} ${ids.body}`, onclick: go }, ok ? t('reelNext') : t('reelAgain')));
     if (ok) burst(sheet.querySelector('.answer-sheet-head'));
     return sheet;
   }
@@ -111,7 +119,9 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
     if (btn && btn.focus) btn.focus({ preventScroll: true });
   }
 
-  function proceed() {
+  function proceed(ev) {
+    // a tap (not a key, not the swipe's own click) keeps the new options dead for a moment
+    if (ev && ev.detail > 0) quietUntil = Date.now() + 300;
     sheetEl = null;
     draw();
     // the focused sheet button is gone: the caller puts focus on its next control
@@ -222,7 +232,7 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
     }
     const mark = prev != null ? prev : hasGuess ? String(q.guess) : null;
     const opts = h('div', { class: 'quiz-opts' }, q.options.map((o) => h('button', {
-      class: `opt${o === mark ? ' chosen' : ''}`, 'aria-pressed': o === mark ? 'true' : null, onclick: () => answer(o),
+      class: `opt${o === mark ? ' chosen' : ''}`, 'aria-pressed': o === mark ? 'true' : null, onclick: (e) => answer(o, e),
     }, o)));
     const hp = onePass ? { panel: null, btn: null } : hintParts(q, opts);
     return h('section', { class: 'card quiz-card' }, progress,

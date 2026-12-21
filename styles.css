@@ -1143,7 +1143,9 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .reel-card > .reel-row .btn { flex: 1; }
 .reel-card.reel-blocked { border-color: var(--accent); }
 .lesson .reel-card { margin: 0; }
-.reel-card:focus { outline: none; }
+/* a card focused by script after a tap shows no ring; focused from the keyboard it does (inside, the reel clips) */
+.reel-card:focus:not(:focus-visible) { outline: none; }
+.reel-card:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .screen.lesson.reel-on { padding-bottom: 16px; }
 .reel-card > .reel-row .reel-prev { flex: 0 0 auto; }
 .reel-card > .reel-row .reel-next[hidden] { display: none; }
@@ -1234,6 +1236,9 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .answer-sheet-title { flex: 1; min-width: 0; font-size: var(--text-lg); font-weight: 600; }
 .answer-sheet-body { max-height: 60vh; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; }
 .answer-sheet-body p, .answer-sheet-body li { margin: 0; color: var(--card); }
+/* The guess back on the brick sheet: its muted labels and its check and cross icons take the card colour too
+   (their own --muted, --good and --bad sit at 1.0 to 1.6:1 on brick). Shape tells the check from the cross. */
+.answer-sheet.wrong .answer-sheet-body .muted, .answer-sheet.wrong .answer-sheet-body .ico { color: var(--card); }
 .answer-sheet .burst-dot { background: var(--card); }
 .quiz-opts .opt:disabled { cursor: default; }
 /* Deck trail */
@@ -1241,7 +1246,6 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
    (.draw), the current stop pulses twice (.pulse2). Every class rests at its end state. */
 @keyframes deck-trail-appear { from { transform: scale(.6); opacity: 0; } }
 .lesson-trail { display: flex; flex-direction: column; gap: 16px; padding: 8px 0 16px; }
-.trail-back { align-self: flex-start; }
 .trail { position: relative; }
 .trail-map { position: absolute; left: 0; top: 0; overflow: visible; }
 .trail-track { stroke: var(--hairline); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 2 12; }
@@ -1257,12 +1261,17 @@ button.trail-stop { cursor: pointer; }
 .trail-stop.now { border-color: var(--accent); color: var(--accent); box-shadow: 0 4px 0 var(--accent); }
 .trail-stop.test { border-style: dashed; }
 .trail-halo { position: absolute; inset: -4px; border-radius: 50%; border: 3px solid var(--accent); pointer-events: none; }
-.trail-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The resume line wraps, never clips: "kaart k van n" is the part he needs (two short lines fit the 84px row). */
+.trail-sub { overflow-wrap: break-word; }
+.trail-sub-part { white-space: nowrap; }
 .trail-label { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
 .trail-title { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .trail-row .guide { position: absolute; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none; }
 @media (max-width: 359px) { .trail-row .guide { display: none; } }
 @media (min-width: 360px) { .trail-row.trail-now .trail-label { padding-right: 76px; } }
+/* The now row's label may run to four lines (a two-line title, the resume line wrapped): it may reach 8px into the
+   row's spare room above and below, so the row keeps its 84px step and the stop stays on the drawn path. */
+.trail-row.trail-now .trail-label { margin-block: -8px; }
 /* Deck home */
 /* The next lesson as a fanned stack, the shelf of small stacks. The back sheets rest at their fanned angle on the
    rule itself; the keyframes only start them flat, so reduced motion (animation: none) shows the fan at once. */

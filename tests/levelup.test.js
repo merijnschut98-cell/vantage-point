@@ -6,7 +6,7 @@ import { defaultState } from '../src/core/storage.js';
 import { translator } from '../src/i18n.js';
 
 installFakeDom();
-const { levelUp, levelUpStep, levelUpSeen, markLevelUpSeen } = await import('../src/ui/levelup.js');
+const { levelUp, levelUpStep, levelUpSeen, markLevelUpSeen, levelUpPending, markLevelUpPending, noteLevelUp, pendingLevelUp } = await import('../src/ui/levelup.js');
 const { metaOf } = await import('../src/content/courses/index.js');
 const setReduce = (on) => { globalThis.window.matchMedia = (q) => ({ matches: on && /reduce/.test(q) }); };
 const t = translator('nl');
@@ -46,19 +46,22 @@ test('levelUp: no test button without onTest, no flame at streak 0, no Ken with 
   assert.equal(find(el, 'guide').length, 0);
 });
 
-test('levelUpStep: shown once per module, only when every lesson is passed and the module is in the reel', () => {
+test('levelUpStep: shown once per module, only on the visit that reached the level, while pending, in the reel', () => {
   setReduce(true);
   const meta = metaOf('eng.gridbasics');
   const base = defaultState();
   const lessons = Object.fromEntries(meta.lessons.map((id) => [id, { passed: 1 }]));
   const full = { ...base, courses: { ...base.courses, eng: { ...base.courses.eng, lessons } } };
+  const pending = markLevelUpPending(full, 'eng.gridbasics');
   const shown = [];
-  const ctx = (app, m = meta, moduleId = 'eng.gridbasics') => ({ meta: m, subject: 'eng', moduleId, params: {}, lesson: { gist: 'g' }, show: (n) => shown.push(n) });
-  // lessons left: no level-up
-  assert.equal(levelUpStep(mk(base).app, ctx()), null);
-  // not in the reel: today's end
-  assert.equal(levelUpStep(mk(full).app, ctx(null, metaOf('eng.switchgear'), 'eng.switchgear')), null);
-  const { app, calls } = mk(full);
+  const ctx = (m = meta, moduleId = 'eng.gridbasics', reached = true) => ({ meta: m, subject: 'eng', moduleId, params: {}, lesson: { gist: 'g' }, reached, show: (n) => shown.push(n) });
+  // all passed but nothing pending (a retake, or finished before the deck): no level-up
+  assert.equal(levelUpStep(mk(full).app, ctx()), null);
+  // pending, but this visit did not reach it (a retake of another lesson): home shows it, not this done card
+  assert.equal(levelUpStep(mk(pending).app, ctx(meta, 'eng.gridbasics', false)), null);
+  // not in the reel
+  assert.equal(levelUpStep(mk(markLevelUpPending(full, 'eng.switchgear')).app, ctx(metaOf('eng.switchgear'), 'eng.switchgear')), null);
+  const { app, calls } = mk(pending);
   const step = levelUpStep(app, ctx());
   assert.ok(step);
   let after = 0;
@@ -66,12 +69,45 @@ test('levelUpStep: shown once per module, only when every lesson is passed and t
   assert.equal(shown.length, 1);
   assert.equal(after, 0);
   assert.equal(levelUpSeen(app.state, 'eng.gridbasics'), true);
+  assert.equal(levelUpPending(app.state, 'eng.gridbasics'), false, 'seen ends pending');
   assert.equal(text(find(shown[0], 'levelup-xp-n')[0]), String(meta.lessons.length));
   shown[0].querySelectorAll('button')[0].click();
   assert.equal(after, 1);
-  // second finish goes straight to today's view
+  // the other button on the same done card now goes straight on
+  step.wrap(() => after++)();
+  assert.equal(shown.length, 1);
+  assert.equal(after, 2);
   assert.equal(levelUpStep(app, ctx()), null);
   assert.equal(calls.length, 0);
+});
+
+test('noteLevelUp: pending only when this answer passed the last open lesson of a reel module', () => {
+  const meta = metaOf('eng.gridbasics');
+  const base = defaultState();
+  const [last, ...rest] = [...meta.lessons].reverse();
+  const withLessons = (ls) => ({ ...base, courses: { ...base.courses, eng: { ...base.courses.eng, lessons: ls } } });
+  const restPassed = Object.fromEntries(rest.map((id) => [id, { passed: 1 }]));
+  const before = withLessons(restPassed);
+  const after = withLessons({ ...restPassed, [last]: { passed: 1 } });
+  const ctx = { meta, moduleId: 'eng.gridbasics', lessonId: last };
+  assert.equal(levelUpPending(noteLevelUp(before, after, ctx), 'eng.gridbasics'), true);
+  assert.equal(noteLevelUp(after, after, ctx), after, 'a retake: passed before');
+  assert.equal(noteLevelUp(before, before, ctx), before, 'not passed yet');
+  const seen = markLevelUpSeen(after, 'eng.gridbasics');
+  assert.equal(noteLevelUp(before, seen, ctx), seen, 'seen before');
+  const early = withLessons({ [last]: { passed: 1 } });
+  assert.equal(noteLevelUp(base, early, ctx), early, 'lessons left');
+  assert.equal(pendingLevelUp(noteLevelUp(before, after, ctx)), 'eng.gridbasics');
+  assert.equal(pendingLevelUp(base), null);
+  assert.equal(pendingLevelUp(markLevelUpPending(base, 'eng.switchgear')), null, 'a module out of the reel never shows');
+});
+
+test('storage: levelUpPending is cleaned like levelUpSeen', async () => {
+  const { load: loadState } = await import('../src/core/storage.js');
+  const mem = (v) => ({ getItem: () => JSON.stringify({ ui: { levelUpPending: v } }), setItem() {} });
+  assert.deepEqual(loadState(mem({ a: true, b: 'x', c: 1 })).ui.levelUpPending, { a: true });
+  assert.equal('levelUpPending' in loadState(mem('junk')).ui, false);
+  assert.equal('levelUpPending' in loadState(mem({ a: false })).ui, false);
 });
 
 test('storage: levelUpSeen is cleaned', async () => {
@@ -97,10 +133,10 @@ test('flame: a rise shown by the level-up uses up the day, home then shows it gr
     const meta = metaOf('eng.gridbasics');
     const base = defaultState();
     const lessons = Object.fromEntries(meta.lessons.map((id) => [id, { passed: 1 }]));
-    const state = { ...base, streak: { count: 3, lastDay: '2026-12-21' }, courses: { ...base.courses, eng: { ...base.courses.eng, lessons } } };
+    const state = markLevelUpPending({ ...base, streak: { count: 3, lastDay: '2026-12-21' }, courses: { ...base.courses, eng: { ...base.courses.eng, lessons } } }, 'eng.gridbasics');
     const shown = [];
     const { app } = mk(state);
-    levelUpStep(app, { meta, subject: 'eng', moduleId: 'eng.gridbasics', params: {}, lesson: {}, show: (n) => shown.push(n) }).wrap(() => {})();
+    levelUpStep(app, { meta, subject: 'eng', moduleId: 'eng.gridbasics', params: {}, lesson: {}, reached: true, show: (n) => shown.push(n) }).wrap(() => {})();
     assert.equal(find(shown[0], 'flame-grow').length, 1, 'the level-up grows it');
     assert.equal(streakFlame(app).classList.contains('flame-grow'), false, 'home does not grow it a second time');
     assert.equal(text(streakFlame(app).querySelector('.flame-n')), '3');
@@ -120,4 +156,25 @@ test('flame: a rise without a level-up grows once on home; a key from yesterday 
     const next = { ...app, today: () => '2026-12-22', state: { ...app.state, streak: { count: 3, lastDay: '2026-12-22' } } };
     assert.equal(streakFlame(next).classList.contains('flame-grow'), true);
   } finally { globalThis.localStorage = realLS; }
+});
+
+// Final review M3: the level-up shows a painting of the module (its finishing lesson's, else its last one with a
+// painting), not the mountain: SCENES has no module keys.
+test('levelUp: the painting is the finishing lesson\'s, else the module\'s last lesson with one', async () => {
+  setReduce(true);
+  const { sceneFor, FALLBACK_SCENE, SCENES } = await import('../src/core/scenes.js');
+  const meta = metaOf('eng.gridbasics');
+  const base = markLevelUpPending(defaultState(), 'eng.gridbasics');
+  const shown = [];
+  const { app } = mk(base);
+  levelUpStep(app, { meta, subject: 'eng', moduleId: 'eng.gridbasics', lesson: { id: 'eng.gridbasics.load' }, reached: true, show: (n) => shown.push(n) }).wrap(() => {})();
+  assert.equal(shown[0].querySelector('.levelup-scene').getAttribute('src'), sceneFor('eng.gridbasics', 'eng.gridbasics.load'));
+  const home = document.createElement('div');
+  const { levelUpAtHome } = await import('../src/ui/levelup.js');
+  const h2 = mk(base).app;
+  h2.go = () => {};
+  assert.equal(levelUpAtHome(h2, home), true);
+  const src = home.querySelector('.levelup-scene').getAttribute('src');
+  assert.notEqual(src, FALLBACK_SCENE);
+  assert.equal(src, SCENES[[...meta.lessons].reverse().find((id) => Object.hasOwn(SCENES, id))]);
 });
