@@ -1,0 +1,89 @@
+// Flashcard DOM helpers: the flip, the buzz, the locked wrong option and the back face.
+// Everything here runs on the fake DOM too: no contains(), no comma selectors, guarded select/scrollIntoView.
+import { h } from './dom.js';
+import { ico } from './icons.js';
+import { guide } from './guide.js';
+import { reducedMotion } from './motion.js';
+
+export const CONFIRM_MS = 150;
+export const FLIP_MS = 225;
+
+let titleSeq = 0;
+
+const later = (fn, ms) => {
+  const id = setTimeout(fn, ms);
+  if (id && typeof id.unref === 'function') id.unref();
+  return id;
+};
+
+const inside = (host, node) => {
+  for (let n = node; n; n = n.parentNode) if (n === host) return true;
+  return false;
+};
+
+// Turn the card over: the front goes out, the back comes in. The host is the .fc element holding one .fc-face.
+export function flipTo(host, back, { confirm = true, onShown = null } = {}) {
+  const wasInside = inside(host, typeof document !== 'undefined' ? document.activeElement : null);
+  const finish = (cls) => {
+    host.replaceChildren(back);
+    back.classList.add(cls);
+    const card = typeof host.closest === 'function' ? host.closest('.reel-card') : null;
+    if (card) card.scrollTop = 0;
+    let focused = false;
+    if (wasInside) {
+      const title = back.querySelector('.fc-title');
+      if (title && typeof title.focus === 'function') { title.focus({ preventScroll: true }); focused = true; }
+    }
+    if (typeof onShown === 'function') onShown({ focused });
+  };
+  if (reducedMotion()) { finish('fc-fade'); return; }
+  const front = host.children[0];
+  later(() => {
+    if (front) front.classList.add('fc-out');
+    later(() => finish('fc-in'), FLIP_MS);
+  }, confirm ? CONFIRM_MS : 0);
+}
+
+// Restart the buzz; under reduced motion only clear it (the brick outline and label carry the wrong try).
+export function buzz(el) {
+  el.classList.remove('fc-buzz');
+  if (reducedMotion()) return;
+  void el.offsetWidth;
+  el.classList.add('fc-buzz');
+}
+
+export function selectAll(input) {
+  if (input && typeof input.select === 'function') input.select();
+}
+
+export function markWrongOption(t, btn) {
+  btn.classList.add('fc-wrong');
+  btn.setAttribute('aria-disabled', 'true');
+  if (!btn.querySelector('.fc-wrong-label')) btn.append(h('span', { class: 'fc-wrong-label' }, ico('x'), t('fcWrong')));
+}
+
+export function backFace(app, { result, count = '', chip = '', heading, question = '', answer = null, why = '', note = '', ken = true }) {
+  titleSeq += 1;
+  const id = `fc-title-${titleSeq}`;
+  const wolf = ken ? guide(app.state, { mood: result === 'first' ? 'cheer' : 'idle', size: 72 }) : null;
+  const t = app.t;
+  return h('div', { class: 'fc-face fc-back', role: 'group', 'data-result': result, 'aria-labelledby': id },
+    h('p', { class: 'fc-count' }, h('span', {}, count), chip ? h('span', { class: 'fc-xp' }, chip) : null),
+    h('div', { class: 'fc-head' }, wolf, h('h3', { class: 'fc-title', id, tabindex: '-1' }, heading)),
+    h('hr', { class: 'fc-rule' }),
+    question ? h('p', { class: 'fc-q muted small' }, question) : null,
+    answer ? h('div', { class: 'fc-answer' }, answer) : null,
+    why ? h('p', { class: 'fc-label' }, t('fcWhy')) : null,
+    why ? h('p', { class: 'fc-why' }, why) : null,
+    note ? h('p', { class: 'fc-note muted small' }, ico('repeat'), note) : null);
+}
+
+export function autoGrow(textarea) {
+  const native = typeof CSS !== 'undefined' && typeof CSS.supports === 'function' && CSS.supports('field-sizing', 'content');
+  const scroll = () => { if (typeof textarea.scrollIntoView === 'function') textarea.scrollIntoView({ block: 'nearest' }); };
+  textarea.addEventListener('input', () => {
+    if (!native) { textarea.style.height = 'auto'; textarea.style.height = `${textarea.scrollHeight + 2}px`; }
+    scroll();
+  });
+  textarea.addEventListener('focus', scroll);
+}

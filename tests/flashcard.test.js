@@ -1,0 +1,72 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { defaultState } from '../src/core/storage.js';
+import { installFakeDom } from './fixtures/fakedom.js';
+import { translator } from '../src/i18n.js';
+
+installFakeDom();
+const tNl = translator('nl');
+const fakeApp = () => ({ t: tNl, lang: 'nl', state: defaultState(), navSeq: 1, today: () => '2026-12-21', go() {}, setState(s) { this.state = s; } });
+const app = fakeApp;
+const { h } = await import('../src/ui/dom.js');
+const { flipTo, buzz, selectAll, markWrongOption, backFace, autoGrow, CONFIRM_MS, FLIP_MS } = await import('../src/ui/flashcard.js');
+const setReduce = (on) => { globalThis.window.matchMedia = (q) => ({ matches: on && /reduce/.test(q) }); };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+test('flipTo, normal motion: the front turns out, then the back replaces it and turns in', async () => {
+  setReduce(false);
+  const front = h('div', { class: 'fc-face' }); const back = h('div', { class: 'fc-face' }, h('h3', { class: 'fc-title', tabindex: '-1' }, 'Goed'));
+  const host = h('div', { class: 'fc' }, front); let shown = 0;
+  flipTo(host, back, { onShown: () => { shown += 1; } });
+  assert.equal(host.children[0], front); assert.equal(shown, 0);
+  await sleep(CONFIRM_MS + FLIP_MS + 40);
+  assert.equal(host.children.length, 1); assert.equal(host.children[0], back);
+  assert.ok(back.classList.contains('fc-in')); assert.equal(shown, 1);
+});
+test('flipTo, reduced motion: the back is there at once with the fade, and no timer was set', () => {
+  setReduce(true);
+  const real = globalThis.setTimeout; let timers = 0; globalThis.setTimeout = (...a) => { timers += 1; return real(...a); };
+  try {
+    const host = h('div', { class: 'fc' }, h('div', { class: 'fc-face' })); const back = h('div', { class: 'fc-face' });
+    let shown = 0; flipTo(host, back, { onShown: () => { shown += 1; } });
+    assert.equal(host.children[0], back); assert.ok(back.classList.contains('fc-fade')); assert.ok(!back.classList.contains('fc-in'));
+    assert.equal(shown, 1); assert.equal(timers, 0);
+  } finally { globalThis.setTimeout = real; setReduce(false); }
+});
+test('flipTo moves focus to the heading only when focus was inside the card', () => {
+  setReduce(true);
+  const mk = () => { const f = h('button', {}, 'a'); const host = h('div', { class: 'fc' }, h('div', { class: 'fc-face' }, f)); const title = h('h3', { class: 'fc-title', tabindex: '-1' }, 'Goed'); let n = 0; title.focus = () => { n += 1; }; return { f, host, back: h('div', { class: 'fc-face' }, title), n: () => n }; };
+  let got = null;
+  const a = mk(); document.activeElement = a.f; flipTo(a.host, a.back, { onShown: (x) => { got = x; } }); assert.equal(a.n(), 1); assert.deepEqual(got, { focused: true });
+  const b = mk(); document.activeElement = null; flipTo(b.host, b.back, { onShown: (x) => { got = x; } }); assert.equal(b.n(), 0, 'a touch: focus is not moved'); assert.deepEqual(got, { focused: false });
+  document.activeElement = null; setReduce(false);
+});
+test('autoGrow and selectAll do not throw where CSS.supports, scrollIntoView and select are missing', () => {
+  const ta = h('textarea', {}); autoGrow(ta); ta.dispatch('input'); ta.dispatch('focus');
+  selectAll(h('input', {})); selectAll(null);
+  let n = 0; selectAll({ select() { n += 1; } }); assert.equal(n, 1);
+});
+test('buzz adds the class under normal motion and never under reduced motion', () => {
+  const el = h('div', {});
+  setReduce(false); buzz(el); assert.ok(el.classList.contains('fc-buzz'));
+  setReduce(true); buzz(el); assert.ok(!el.classList.contains('fc-buzz')); setReduce(false);
+});
+test('markWrongOption: class, aria-disabled, one visible label', () => {
+  const b = h('button', { class: 'opt' }, 'fout');
+  markWrongOption(tNl, b); markWrongOption(tNl, b);
+  assert.ok(b.classList.contains('fc-wrong')); assert.equal(b.getAttribute('aria-disabled'), 'true'); assert.ok(!b.disabled);
+  assert.equal(b.querySelectorAll('.fc-wrong-label').length, 1); assert.match(b.textContent, /Niet goed/);
+});
+test('backFace: a labelled group; Ken cheers on a first try, sits on a retry, is gone with the guide off; strings are text', () => {
+  const first = backFace(app(), { result: 'first', count: 'Vraag 1 van 2', chip: '+2 XP', heading: 'Goed', question: 'Q?', answer: h('p', {}, 'A'), why: '<b>why</b>' });
+  assert.equal(first.getAttribute('role'), 'group');
+  assert.equal(first.getAttribute('aria-labelledby'), first.querySelector('.fc-title').getAttribute('id'));
+  assert.match(first.querySelector('img.guide').getAttribute('src'), /cheer/);
+  assert.equal(first.querySelector('.fc-xp').textContent, '+2 XP');
+  assert.equal(first.querySelector('.fc-why').textContent, '<b>why</b>'); assert.equal(first.querySelector('.fc-why b'), null);
+  const retry = backFace(app(), { result: 'retry', heading: 'Goed, in poging 2', note: 'komt terug' });
+  assert.match(retry.querySelector('img.guide').getAttribute('src'), /sit/);
+  assert.equal(retry.querySelector('.fc-xp'), null); assert.match(retry.querySelector('.fc-note').textContent, /komt terug/);
+  const off = app(); off.state.settings.guide = false;
+  assert.equal(backFace(off, { result: 'first', heading: 'Goed' }).querySelector('img.guide'), null);
+});
