@@ -676,3 +676,16 @@ test('skip turned off again: the card is reachable', () => {
   assert.equal(pager.index(), 2);
   pager.destroy();
 });
+
+test('skip: the stack shows the next card that is not skipped under the top one', () => {
+  let on = true;
+  const { pager, cards } = makeSkip((i) => on && i === 1);
+  assert.ok(cards[0].classList.contains('deck-top'));
+  assert.ok(!cards[1].classList.contains('deck-under'), 'the skipped card is not shown underneath');
+  assert.ok(cards[2].classList.contains('deck-under'), 'the card after it waits under the top one');
+  on = false;
+  pager.go(1);
+  pager.go(0);
+  assert.ok(cards[1].classList.contains('deck-under'), 'reachable again: it waits under the top one');
+  pager.destroy();
+});

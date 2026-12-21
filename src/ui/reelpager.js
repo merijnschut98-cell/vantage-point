@@ -66,6 +66,8 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip 
   // The stack: the top card, the one under it, the cards gone off to the left and the ones still to come.
   // move: { from, dir, flung } for an animated change, null for a jump or the first draw.
   const stack = (move) => {
+    let under = cur + 1; // the next card skip() does not pass over waits under the top one
+    while (under < cards.length && skip && skip(under)) under += 1;
     cards.forEach((c, i) => {
       for (const k of ['deck-top', 'deck-under', 'deck-later', 'deck-gone']) c.classList.remove(k);
       if (i !== cur) { c.classList.remove('card-rise'); c.classList.remove('deck-back'); }
@@ -75,7 +77,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip 
       } else {
         c.classList.remove('card-off');
         c.classList.remove('deck-flung');
-        c.classList.add(i === cur ? 'deck-top' : i === cur + 1 ? 'deck-under' : 'deck-later');
+        c.classList.add(i === cur ? 'deck-top' : i === under ? 'deck-under' : 'deck-later');
       }
     });
     if (!move) { const c = cards[cur]; if (c) { c.classList.remove('card-rise'); c.classList.remove('deck-back'); } return; }

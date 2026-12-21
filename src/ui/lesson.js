@@ -7,7 +7,7 @@ import { renderQuiz } from './quiz.js';
 import { renderFlashQuiz } from './flashquiz.js';
 import { flipTo, autoGrow } from './flashcard.js';
 import { celebration, ledByResult, goalRing } from './flairui.js';
-import { applyLesson, applyPart, lessonCards, seriesOf, partQuiz, partDone, partsDone, nextPart, markOpened, openerDue, markLevelSeen, openerToShow, openerWithin, lessonEndNext, savePlanDraft, commitPlanDraft, newPlanId, lessonPhases, filmIsMain, filmAtEnd, picturesAfter, lessonSteps, lessonQuiz, guessFeedback, lessonBack, paragraphs, linkTerms, glossary } from '../core/course.js';
+import { applyLesson, applyPart, applyTopUp, lessonCards, seriesOf, partQuiz, partDone, partsDone, nextPart, markOpened, openerDue, markLevelSeen, openerToShow, openerWithin, lessonEndNext, savePlanDraft, commitPlanDraft, newPlanId, lessonPhases, filmIsMain, filmAtEnd, picturesAfter, lessonSteps, lessonQuiz, guessFeedback, lessonBack, paragraphs, linkTerms, glossary } from '../core/course.js';
 import { metaOf, placeOf, loadOpeners, loadPictures } from '../content/courses/index.js';
 import { pictureSvg } from './picture.js';
 import { openerCard } from './opener.js';
@@ -25,7 +25,7 @@ import { sceneFor, FALLBACK_SCENE } from '../core/scenes.js';
 import { guideSays } from './guide.js';
 import { badgeName } from '../core/badges.js';
 import { goalProgress } from '../core/flair.js';
-import { CARD_XP } from '../core/micro.js';
+import { CARD_XP, pendingAgain } from '../core/micro.js';
 import { cheerOn, play as playCue } from '../core/sound.js';
 import { voicePart } from './voicepart.js';
 import { unclearKey, hasUnclear, markUnclear } from '../core/unclear.js';
@@ -518,7 +518,18 @@ export function renderLesson(app, params, root) {
       const passedAtOpen = !!(lessonsNow()[lesson.id] || {}).passed;
       const doneAtOpen = doneSet();
       // A part he already did plays again as flashcards without XP and without gating Verder; a passed lesson can be redone.
-      const answerable = (i) => passedAtOpen || !doneAtOpen.has(partIds[i]);
+      // Opened at the repeat card from the trail: every question card is practice, so swiping back never traps him.
+      const fromAgain = !!cards[startCard] && cards[startCard].kind === 'again';
+      const answerable = (i) => !fromAgain && (passedAtOpen || !doneAtOpen.has(partIds[i]));
+      const ai = cards.findIndex((c) => c.kind === 'again');
+      const pool = () => lessonCards(lesson, { earlier: earlierOf(lesson, mod) }); // no guesses: the guess-back question is a plain card
+      // The repeat series: what is pending in the record plus what was missed on a replay, in pool order, each once.
+      const seriesNow = () => {
+        const keep = new Set(seriesOf(lessonsNow()[lesson.id] || {}, pool()).map((q) => q.id));
+        for (const m of replayMisses) keep.add(m.id);
+        const seen = new Set();
+        return pool().filter((q) => q && keep.has(q.id) && !seen.has(q.id) && seen.add(q.id));
+      };
       const startPart = nextPart(lessonsNow(), lesson.id, partIds);
       const start = startCard;
       const els = cards.map(() => h('section', { class: 'card', tabindex: '-1' }));
@@ -541,6 +552,7 @@ export function renderLesson(app, params, root) {
       const gate = (i) => {
         const c = cards[i];
         if (unlocked.has(i)) return false;
+        if (c.kind === 'again') return true;
         if (c.kind === 'pre') return startPart === 0;
         if (c.kind === 'quiz') return answerable(c.part);
         if (gated(c)) return !doneAtOpen.has(partIds[c.part]);
@@ -747,6 +759,25 @@ export function renderLesson(app, params, root) {
           }, box);
         } else if (c.kind === 'again') {
           el.classList.add('again-card');
+          const owed = new Set(pendingAgain(lessonsNow()[lesson.id] || {})); // fixed when the card is built
+          const list = seriesNow().map(({ guess, ...q }) => q); // a guess key never rides along
+          const box = h('div', { class: 'quiz-box' });
+          const live = h('p', { class: 'sr part-live', 'aria-live': 'polite' });
+          const paid = new Set();
+          body.push(box, live);
+          ctl[i] = renderFlashQuiz(app, {
+            questions: list, termsOf: () => terms, series: true,
+            intro: list.some((q) => owed.has(q.id)) ? t('againIntro') : t('againIntroPractice'),
+            stakeOf: (q) => (owed.has(q.id) ? 'topup' : 'none'),
+            onCard: (r) => {
+              if (!owed.has(r.q.id) || paid.has(r.q.id)) return;
+              paid.add(r.q.id);
+              const res = applyTopUp(app.state, { subject, lessonId: lesson.id, qid: r.q.id, ok: !!r.firstTry }, app.today(), Date.now());
+              if (res.state !== app.state) { app.setState(res.state); runXp += res.xp; }
+            },
+            onFace: ({ face }) => { if (nextBtns[i]) nextBtns[i].hidden = gate(i) && face === 'front'; },
+            onDone: () => unlock(i),
+          }, box);
         } else {
           el.classList.add('reel-done');
           body.push(doneView(lastRes || { xp: 0, partXp: 0, bonusXp: 0, badges: [], medals: [], speakMedals: [], titles: [], goalReached: false }));
@@ -769,7 +800,7 @@ export function renderLesson(app, params, root) {
       // the card stays. After the last one it pages.
       pager = reelPager(app, {
         axis: 'x',
-        skip: (i) => cards[i].kind === 'again', // Task 17 replaces this predicate
+        skip: (i) => i === ai && !built.has(ai) && seriesNow().length === 0,
         beforeNext: (i) => !!(ctl[i] && ctl[i].next()),
         onLeave(i) {
           // a film never plays on under another card, a recording stops with its card

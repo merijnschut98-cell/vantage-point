@@ -772,3 +772,185 @@ test('partQuizFor and earlierOf: a lesson without a place has no earlier lessons
   const ids = partQuizFor(lessonNl, 0, { lessons: [lessonNl] }).map((q) => q.id);
   assert.ok(ids.includes(`${lessonNl.id}#r0`)); assert.ok(ids.includes(`${lessonNl.id}#c0`));
 });
+
+// ---- Task 17: the repeat series card ----
+const { pendingAgain } = await import('../src/core/micro.js');
+const A = `${LESSON_ID}#r0`; const B = `${LESSON_ID}#c0`;
+const seriesMod = (ask = ['r0', 'c0', 'r4']) => normaliseModule(sampleModule('nl', (l) => { l.parts[3].ask = ask; }));
+const seriesApp = (extra = {}, ask) => fakeApp(withParts(done('push', 'kwh', 'phases'), extra), seriesMod(ask));
+const toQuiz = (root) => { for (let i = 0; i < 6 && !cur(root).querySelector('.fc-front .quiz-q'); i++) key('PageDown'); return cur(root); };
+const passedApp = (extra = {}, ask) => fakeApp(withParts(done('push', 'kwh', 'phases', 'peak'), { passed: 9, read: 9, ...extra }), seriesMod(ask));
+const openPart4 = async (app) => { const root = await openTrail(app); root.querySelectorAll('.trail-stop')[3].click(); return root; };
+const recOf = (app) => app.state.courses.eng.lessons[LESSON_ID];
+const headOf = (card) => card.querySelector('.fc-count') && card.querySelector('.fc-count').textContent;
+const qAll = [...all, ...seriesMod().lessons[0].recall, ...seriesMod().lessons[0].practice];
+const frontOf = (card) => { const n = card.querySelector('.fc-front .quiz-q'); return n ? qAll.find((x) => x.q === n.textContent) : null; };
+const rightQ = (card) => tap(card, frontOf(card).answer);
+
+test('T17 1: no misses: the swipe from the last question card lands on done, and back lands on the question card', async () => {
+  const { app } = seriesApp();
+  const root = await open(app);
+  toQuiz(root);
+  answerAll(cur(root));
+  key('PageDown');
+  assert.ok(cur(root).querySelector('.lesson-done'));
+  key('ArrowLeft');
+  assert.ok(cur(root).querySelector('.fc-back'));
+  assert.ok(!cur(root).classList.contains('again-card'));
+});
+
+test('T17 2: two misses: Herhaling kaart 1 van 2, intro once, new option order, locked until done', async () => {
+  const { app } = seriesApp();
+  const root = await open(app);
+  const quiz = toQuiz(root);
+  miss(quiz); nextQ(quiz); miss(quiz); nextQ(quiz); right(quiz);
+  key('PageDown');
+  const card = cur(root);
+  assert.ok(card.classList.contains('again-card'));
+  assert.ok(card.textContent.includes('Herhaling · kaart 1 van 2'));
+  assert.equal(card.querySelectorAll('.fc-intro').length, 1);
+  assert.ok(card.textContent.includes(t('againIntro')));
+  const q = frontOf(card);
+  assert.deepEqual([...card.querySelectorAll('.opt')].map((o) => o.textContent).sort(), [...q.options].sort());
+  assert.notDeepEqual([...card.querySelectorAll('.opt')].map((o) => o.textContent), q.options, 'a new order');
+  key('PageDown');
+  assert.ok(cur(root).classList.contains('again-card'), 'locked on the unanswered front');
+  assert.equal(hint(root), 'Beantwoord eerst de vraag');
+});
+
+test('T17 3: right in one go gives +1 and saves at once; a retry gives nothing; both settled', async () => {
+  const { app } = seriesApp();
+  const root = await open(app);
+  const quiz = toQuiz(root);
+  miss(quiz); nextQ(quiz); miss(quiz); nextQ(quiz); right(quiz);
+  key('PageDown');
+  const card = cur(root);
+  const xp0 = app.state.xp;
+  rightQ(card);
+  assert.equal(app.state.xp, xp0 + 1);
+  assert.equal(recOf(app).again.got.length, 1, 'saved before Verder');
+  assert.ok(card.textContent.includes(t('againMore')));
+  nextQ(card);
+  assert.ok(card.querySelector('.fc-intro') == null, 'intro on card 1 only');
+  miss(card);
+  assert.equal(app.state.xp, xp0 + 1);
+  assert.equal(recOf(app).again.lost.length, 1);
+  assert.ok(card.textContent.includes(t('againNone')));
+  assert.deepEqual(pendingAgain(recOf(app)), []);
+  key('PageDown');
+  assert.ok(cur(root).querySelector('.lesson-done'), 'unlocked');
+});
+
+test('T17 4: resume: a passed lesson with one card pending opens at the again card, kaart 1 van 1; the rest is practice', async () => {
+  const { app } = passedApp({ again: { q: [A, B], got: [A], lost: [] } });
+  const root = await openTrail(app);
+  assert.ok(root.textContent.includes(t('trailAgain')), 'the Herhaling stop');
+  root.querySelector('.trail-go').click();
+  const card = cur(root);
+  assert.ok(card.classList.contains('again-card'));
+  assert.ok(card.textContent.includes('Herhaling · kaart 1 van 1'));
+  key('ArrowLeft');
+  assert.ok(cur(root).querySelector('.fc-front .quiz-q'), 'the last question card');
+  key('PageDown');
+  assert.ok(cur(root).classList.contains('again-card'), 'not locked: ArrowRight came back');
+  const xp0 = app.state.xp;
+  rightQ(cur(root));
+  assert.equal(app.state.xp, xp0 + 1);
+  assert.equal(pendingAgain(recOf(app)).length, 0);
+  const root2 = await openTrail(app);
+  assert.ok(!root2.textContent.includes(t('trailAgain')), 'no Herhaling stop any more');
+});
+
+test('T17 5: replay of a passed lesson: a miss comes back as practice, no chip, no XP, nothing stored', async () => {
+  const { app } = passedApp();
+  const root = await openPart4(app);
+  const quiz = toQuiz(root);
+  const xp0 = app.state.xp;
+  miss(quiz); nextQ(quiz); right(quiz); nextQ(quiz); right(quiz);
+  key('PageDown');
+  const card = cur(root);
+  assert.ok(card.classList.contains('again-card'));
+  assert.ok(card.textContent.includes(t('againIntroPractice')));
+  rightQ(card);
+  assert.equal(card.querySelectorAll('.fc-xp').length, 0);
+  assert.equal(card.querySelectorAll('.fc-note').length, 0);
+  assert.equal(app.state.xp, xp0);
+  assert.equal(recOf(app).again, undefined);
+});
+
+test('T17 6: replay with a card still pending: that one gives +1 once', async () => {
+  const { app } = passedApp({ again: { q: [B], got: [], lost: [] } });
+  const root = await openPart4(app);
+  const quiz = toQuiz(root);
+  const xp0 = app.state.xp;
+  miss(quiz); nextQ(quiz); right(quiz); nextQ(quiz); right(quiz);
+  key('PageDown');
+  const card = cur(root);
+  assert.ok(card.textContent.includes('kaart 1 van 2'));
+  assert.ok(card.textContent.includes(t('againIntro')));
+  rightQ(card); // r0: practice
+  assert.equal(card.querySelectorAll('.fc-xp').length, 0);
+  assert.equal(app.state.xp, xp0);
+  nextQ(card);
+  rightQ(card); // c0: pending
+  assert.ok(card.textContent.includes(t('againMore')));
+  assert.equal(app.state.xp, xp0 + 1);
+  assert.deepEqual(recOf(app).again, { q: [B], got: [B], lost: [] });
+});
+
+test('T17 7: a pending id whose question is gone is ignored: no Herhaling stop, the card is skipped', async () => {
+  const { app } = seriesApp({ again: { q: ['eng.sample.grid#r9'], got: [], lost: [] } });
+  const root = await open(app);
+  toQuiz(root);
+  answerAll(cur(root));
+  key('PageDown');
+  assert.ok(cur(root).querySelector('.lesson-done'));
+  const root2 = await openTrail(app);
+  assert.ok(!root2.textContent.includes(t('trailAgain')), 'no Herhaling stop');
+  assert.equal(root2.querySelectorAll('.again-card').length, 0);
+});
+
+test('T17 7b: a passed lesson with only dead ids: no stop, the again card is skipped, no crash', async () => {
+  const { app } = passedApp({ again: { q: ['eng.sample.grid#r9', 'nope'], got: [], lost: [] } });
+  const root = await openPart4(app);
+  toQuiz(root);
+  answerAll(cur(root));
+  key('PageDown');
+  assert.ok(cur(root).querySelector('.lesson-done'));
+  const trail = await openTrail(app);
+  assert.ok(!trail.textContent.includes(t('trailAgain')), 'no Herhaling stop');
+});
+
+test('T17 8: XP is never given twice: series played, then lesson replayed', async () => {
+  const { app } = seriesApp();
+  const root = await open(app);
+  const quiz = toQuiz(root);
+  miss(quiz); nextQ(quiz); right(quiz); nextQ(quiz); right(quiz);
+  key('PageDown');
+  rightQ(cur(root));
+  assert.equal(app.state.xp, 1 + 2 + 2 + 5 + 1, 'miss 1, two right 2 each, bonus 5, top-up 1');
+  const again = structuredClone(recOf(app).again);
+  const xp = app.state.xp;
+  const root2 = await openPart4(app);
+  toQuiz(root2);
+  answerAll(cur(root2));
+  key('PageDown');
+  assert.ok(cur(root2).querySelector('.lesson-done'), 'nothing pending, nothing missed: the series is skipped');
+  assert.equal(app.state.xp, xp);
+  assert.deepEqual(recOf(app).again, again);
+});
+
+test('T17 9: the guess-back card in the series is a plain card', async () => {
+  const { app } = passedApp({ again: { q: [`${LESSON_ID}#p0`], got: [], lost: [] } });
+  const root = await openTrail(app);
+  root.querySelector('.trail-go').click();
+  const card = cur(root);
+  assert.ok(card.classList.contains('again-card'));
+  assert.equal(card.querySelector('.fc-front .quiz-q').textContent, 'Welke eenheid meet vermogen?');
+  assert.equal(card.querySelectorAll('.quiz-guess').length, 0);
+  assert.equal(card.querySelectorAll('.chosen').length, 0);
+  const xp0 = app.state.xp;
+  tap(card, 'Watt');
+  assert.ok(card.textContent.includes(t('againMore')));
+  assert.equal(app.state.xp, xp0 + 1);
+});
