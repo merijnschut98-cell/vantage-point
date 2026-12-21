@@ -17,6 +17,7 @@ import { filmStep, filmButton, closeFilms } from './film.js';
 import { partFinish } from './partfinish.js';
 import { reelOn, reelCards, firstCardOf, gated } from '../core/reel.js';
 import { reelPager } from './reelpager.js';
+import { levelUpStep } from './levelup.js';
 import { badgeName } from '../core/badges.js';
 import { goalProgress } from '../core/flair.js';
 import { cheerOn, play as playCue } from '../core/sound.js';
@@ -789,6 +790,8 @@ export function renderLesson(app, params, root) {
       const c = celebration(app, res, { mark: h('p', { class: 'done-mark' }, ico('graduation-cap')), subject, say: false });
       const told = c.nodes.filter((n) => n && !/\b(celebrate-head|done-mark)\b/.test(n.className || ''));
       const step = nextStep();
+      const lu = levelUpStep(app, { meta, subject, moduleId, params, lesson, show: (n) => main.replaceChildren(n) });
+      const through = (fn) => (lu ? lu.wrap(fn) : fn);
       return lessonView(app, {
         lesson,
         partsDone: parts ? doneSet().size : 1,
@@ -799,8 +802,8 @@ export function renderLesson(app, params, root) {
           ...told,
         ],
         next: step,
-        onNext: step && step.go,
-        onBack: exit,
+        onNext: step && through(step.go),
+        onBack: through(exit),
         more: [
           h('button', { class: 'btn btn-ghost', onclick: () => app.go('situation', nextParams(params, { subject, moduleId, lessonId: lesson.id })) }, ico('drama'), ' ', t('openSituation')),
           h('button', { class: 'btn btn-ghost', onclick: () => app.startSayIt(subject, moduleId, lesson.id) }, ico('mic'), ' ', t('openSayIt')),

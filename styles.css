@@ -1201,6 +1201,18 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .ken-rise { animation: deck-ken-rise 1400ms cubic-bezier(.2,.8,.2,1); }
 .guide-128 { height: 128px; }
 
+/* Deck level-up */
+@keyframes deck-lu-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+.levelup { display: flex; flex-direction: column; }
+.levelup-hero { position: relative; overflow: hidden; border-radius: 12px; aspect-ratio: 3 / 2; background: var(--card); }
+.levelup-scene { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); animation: deck-lu-zoom 1200ms cubic-bezier(.2,.8,.2,1); }
+.levelup-wolf { position: absolute; right: 16px; bottom: 0; }
+.levelup-body { display: flex; flex-direction: column; gap: 12px; padding: 16px 0; }
+.levelup-title { margin: 0; }
+.levelup-stats { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.levelup-xp, .levelup-streak { margin: 0; display: inline-flex; align-items: center; gap: 4px; }
+.levelup-xp-n { font-size: var(--text-xl, 1.5rem); color: var(--accent); }
+
 /* ---- v16 flair ----
    Every colour is an existing variable; every duration a motion token. The
    rendered default is the end state, animations only run from the start
