@@ -233,11 +233,11 @@ export default {
       said: 'What engineers say: “Half of our breakdowns come in the week after the preventive service. We’re not preventing failures, we’re causing them.”',
       recall: [
         {
-          q: 'A plant wants to test whether the sleeve bearings on its conveyor rollers wear out with age. The CMMS lists every roller failure with its calendar date and nothing else. Which extra fact per failure makes the data usable for a Weibull fit?',
-          options: ['The date on which the first roller at that position was installed in the plant', 'The repair cost of that failure, so that expensive ones carry more weight', 'The hours that roller ran between its latest swap and the moment it failed', 'The month of the failure, so that seasonal peaks stand out in the data'],
-          answer: 'The hours that roller ran between its latest swap and the moment it failed',
-          hint: 'Think of a roller swapped half a year ago: where does its clock start?',
-          why: 'A fit needs an age at failure for each failure, and a swapped part starts again from zero. A calendar date alone gives no age.',
+          q: 'At a food plant, a manager says the 1970s aircraft findings on failure patterns mean nothing for a factory, so the plant keeps its fixed replacement intervals. What is the best reply?',
+          options: ['The percentages carry over as they are, so drop the fixed intervals right away', 'Agreed: aviation says nothing about plants, so the intervals stay as they are', 'Later research in industry found a similar picture, so test it on your own data', 'Research in food plants is needed first, so no interval changes until it exists'],
+          answer: 'Later research in industry found a similar picture, so test it on your own data',
+          hint: 'Think about what could settle it for this plant.',
+          why: 'Studies in navies and industry later found a similar picture, so the aircraft result cannot simply be dismissed or copied. The plant’s own failure ages are what settle it.',
         },
         {
           q: 'A Weibull analysis of a part’s failures gives a shape factor β = 3.5. What does that suggest?',
@@ -380,9 +380,9 @@ export default {
       recall: [
         {
           q: 'A cooling-water pump still runs and sounds normal, but it can no longer deliver the flow the process needs, so the product runs warm. Where is the pump on the P-F line?',
-          options: ['Between P and F: the pump has not failed as long as it keeps turning', 'At P: the first sign is now visible, so the pump has just started to fail', 'Before P: no method could pick up anything wrong with this pump yet', 'At F: its duty is no longer met, though the shaft keeps turning'],
-          answer: 'At F: its duty is no longer met, though the shaft keeps turning',
-          hint: 'Ask what the process gets from this pump, not whether it still turns.',
+          options: ['Between P and F: the pump has not failed as long as it keeps turning', 'At P: the first sign is now visible, so the pump has just started to fail', 'Before P: the fault is still too small for any method to show it yet', 'At F: it no longer does what it is there for, though it keeps turning'],
+          answer: 'At F: it no longer does what it is there for, though it keeps turning',
+          hint: 'Ask what the process needs from this pump.',
           why: 'F is the functional failure: the point where the machine no longer does its job, even if it still runs. The pump is already there, so the window to act has closed.',
         },
         {
@@ -1296,11 +1296,11 @@ export default {
           why: 'A very small backlog can mean the crew runs out of known work, not that nothing needs doing. Work that is never found is never written down.',
         },
         {
-          q: 'A plant’s maintenance backlog has kept growing for months and now stands well above six weeks of crew time. What do you expect to see in its PM compliance?',
-          options: ['A fall: urgent repairs push preventive jobs back past their due dates', 'No change: preventive jobs are planned apart from it, so they stay on time', 'A rise: a long backlog shows the crew is busy, so more jobs are done on time', 'No link: the score reflects how well the jobs are done, not when'],
-          answer: 'A fall: urgent repairs push preventive jobs back past their due dates',
-          hint: 'Where do the crew’s hours go when urgent work keeps arriving?',
-          why: 'A crew that is behind answers breakdowns first, so planned preventive jobs are postponed and fewer are done on time.',
+          q: 'A plant reports a backlog of three weeks of crew time, yet its PM compliance sits far under the usual target. How should the two figures be read together?',
+          options: ['The backlog decides: a crew that keeps up has no real problem with compliance', 'The score decides: a figure that low means the backlog count is wrong', 'Compliance matters just for plants whose backlog is above six weeks of work', 'Both matter: a short backlog does not show if preventive jobs are on time'],
+          answer: 'Both matter: a short backlog does not show if preventive jobs are on time',
+          hint: 'Ask what each figure counts and what it leaves out.',
+          why: 'The backlog counts approved work waiting, and PM compliance counts preventive jobs done on time. One figure can look fine while the other is poor, so they are read as a pair.',
         },
         {
           q: 'A plant ranks its assets on criticality. Which of these assets most likely gets class A?',
@@ -1914,11 +1914,11 @@ export default {
       said: 'What engineers say: “The MTTR looks bad, but the repair itself is twenty minutes. The rest is waiting for the part from the stores on the other site.”',
       recall: [
         {
-          q: 'Line A stops often but is running again within minutes. Line B rarely stops, but each stop takes days to repair. Where does each line most need work?',
-          options: ['A needs faster repairs when they occur, B needs fewer failures in the first place', 'A needs fewer failures in the first place, B needs faster repairs when they occur', 'A and B both need faster repairs, because repairing is what maintenance does', 'A and B need nothing, as the short stops make up for the long ones'],
-          answer: 'A needs fewer failures in the first place, B needs faster repairs when they occur',
-          hint: 'Compare how often each line stops with how long a stop takes.',
-          why: 'Line A has a low MTBF and a short MTTR, so reliability is its problem. Line B has a high MTBF and a long MTTR, so maintainability is its problem.',
+          q: 'A new packaging line ran a whole quarter without a single stop. The plant manager asks for its MTBF in the monthly report. What is the best answer?',
+          options: ['Say it ran the quarter without a failure: the formula has nothing to divide by', 'Report an MTBF of zero, since no failure has been measured on the new line', 'Report an infinite MTBF, because the line had no failure in that period', 'Count the quarter as one failure, so that the report still shows a number'],
+          answer: 'Say it ran the quarter without a failure: the formula has nothing to divide by',
+          hint: 'Which number does the formula divide by here?',
+          why: 'MTBF is running time divided by the number of failures. With no failures there is nothing to divide by, so the honest report is the failure-free running time, not a made-up figure.',
         },
         {
           q: 'Why is the availability inside OEE usually lower than the availability from MTBF / (MTBF + MTTR)?',
