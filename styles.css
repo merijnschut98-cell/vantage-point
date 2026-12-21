@@ -1222,6 +1222,7 @@ button.trail-stop { cursor: pointer; }
 .trail-stop.now { --lift: 0 4px 0 var(--accent); border-color: var(--accent); color: var(--accent); box-shadow: var(--lift); }
 .trail-stop.test { border-style: dashed; }
 .trail-halo { position: absolute; inset: -4px; border-radius: 50%; border: 3px solid var(--accent); pointer-events: none; }
+.trail-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .trail-label { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
 .trail-title { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .trail-row .guide { position: absolute; right: 0; top: 50%; transform: translateY(-50%); pointer-events: none; }
