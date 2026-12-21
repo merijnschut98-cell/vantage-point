@@ -131,6 +131,7 @@
     "eng.reliability.program#r0": "2.4 hours hands-on sum (8 h x 30% wrench time), now: what to do when wrench time is about 30% and the manager wants more technicians (find where the rest of the shift goes and fix it through planning first)",
     "eng.mechanics.forces#r0": "250 kg to 2,452.5 N weight sum, now: why a kg figure on a hoist cannot be compared straight with a kN rating on a data sheet (a mass must be turned into a force first)",
     "eng.mechanics.stress#r0": "20 kN on 400 mm2 = 50 MPa sum, now: where a bar with a thick body and a thin neck carries the highest stress (at the neck, the same pull over the least material)",
-    "eng.mechanics.strength#r0": "355 / 142 = 2.5 safety factor sum, now: which question comes first when a supplier calls a hoist frame safe on a factor of 2 (against what, yield or breaking, and on which load, static or dynamic)"
+    "eng.mechanics.strength#r0": "355 / 142 = 2.5 safety factor sum, now: which question comes first when a supplier calls a hoist frame safe on a factor of 2 (against what, yield or breaking, and on which load, static or dynamic)",
+    "eng.safety.risk#r3": "3 x 6 x 15 = 270 Fine and Kinney sum, now: which factor of the score a layout change lowers when people pass a conveyor once a shift instead of working beside it (the exposure, how often people are near the hazard)"
   }
 }

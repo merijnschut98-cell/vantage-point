@@ -103,12 +103,16 @@ export default {
           why: 'Under article 5 of the Arbowet, every employer with staff must have one, with a plan of who does what by when.',
         },
         {
-          q: 'In the Fine and Kinney method, risk score = probability × exposure × effect, each read from a fixed table. A task scores 3 for probability, 6 for exposure and 15 for effect. What is its risk score? (The score has no unit.)',
-          number: 270,
-          tolerance: 0.5,
-          unit: '',
-          why: '3 × 6 × 15 = 270. In many tables that is the band just below the top (about 200 to 400, “high risk, correct immediately”); many sites use their own bands. The score ranks risks against each other; it does not say the task is safe or unsafe on its own.',
-          hint: 'Multiply the three table values together; the score has no unit.',
+          q: 'A conveyor is as dangerous as before, but after a layout change people pass it once a shift instead of working beside it for hours. The chance of a mishap during one visit and the injury it would cause stay the same. Which part of the Fine and Kinney score has the change lowered?',
+          options: [
+            'The probability, since that factor counts how often people are near the conveyor',
+            'The exposure, since people now spend far less time at the conveyor',
+            'The effect, since a person passing once would be hurt less badly',
+            'No part of it, since the conveyor itself has not been changed',
+          ],
+          answer: 'The exposure, since people now spend far less time at the conveyor',
+          hint: 'Look at what stays the same in the story and at what changed.',
+          why: 'Exposure is how often people are near the hazard. The story fixes the chance per visit and the injury, so only the number of visits changed. The hazard is still there: the score drops, the risk does not vanish, and the score still only ranks.',
         },
         {
           q: 'In a woodworking shop a lot of sawdust hangs in the sawing area. The director wants to act quickly and considers dust masks for everyone. Which improvement is stronger than those masks?',
@@ -1519,12 +1523,16 @@ export default {
           why: 'No machine is free of risk. What is left must be described in the instructions for use.',
         },
         {
-          q: 'By the rule of thumb in the text, every extra 0.1 s of stopping time needs 200 mm more distance. Because of brake wear the stopping time of a press grows by 0.3 s. How many mm further must the light curtain go?',
-          number: 600,
-          tolerance: 1,
-          unit: 'mm',
-          hint: 'Count how many times 0.1 s fits in 0.3 s and multiply by 200 mm.',
-          why: '0.3 s is three times 0.1 s, so 3 × 200 = 600 mm further away by this rule of thumb, or repair the brake. Above 500 mm the standard allows a lower approach speed, so a real design is recalculated.',
+          q: 'A press gets a heavier die and a higher stroke speed. Its brake and the position of its light curtain are left as they were. What does this mean for the distance of the curtain?',
+          options: [
+            'The distance needs a new check, since the same brake now takes longer to stop the press fully',
+            'The distance stays valid, since a brake that was not touched stops the press in the same time',
+            'The distance needs a new check, since a heavier die makes the curtain respond more slowly',
+            'The distance needs a new check, since the hand now approaches faster than the standard assumes',
+          ],
+          answer: 'The distance needs a new check, since the same brake now takes longer to stop the press fully',
+          hint: 'What did the change do to the machine, and what did it leave alone?',
+          why: 'The safety distance follows from the total stopping time, and that time depends on mass and speed as well as on the brake. A heavier, faster press needs longer to stop with the same brake, so the old distance can be too short. The hand speed in the standard does not change with the press, and the response time of the curtain depends on the curtain, not on the die.',
         },
         {
           q: 'Why should a stopping time be measured rather than taken from the catalogue?',
@@ -2313,12 +2321,16 @@ export default {
       said: 'What safety managers say: “LTIF tells me how last year went. I want to know what’s about to go wrong.”',
       recall: [
         {
-          q: 'A plant worked 500,000 hours last year and had 2 lost-time injuries. What is its LTIF, in lost-time injuries per million hours worked?',
-          number: 4,
-          tolerance: 0.1,
-          unit: 'per million hours',
-          hint: 'Multiply the injuries by one million, then divide by the hours worked.',
-          why: '2 × 1,000,000 ÷ 500,000 = 4 lost-time injuries per million hours.',
+          q: 'A group report puts two plants in order of their number of lost-time injuries. The large plant scores worse than a small workshop. How should the two be compared fairly?',
+          options: [
+            'Per hour worked, since that shows for how long people were at risk there',
+            'Per opening hour, since a site that opens longer has more chances for harm',
+            'Per euro of turnover, since income is what both plants are there to earn',
+            'Per plant, since a count of real injuries is a fact and a rate is an estimate',
+          ],
+          answer: 'Per hour worked, since that shows for how long people were at risk there',
+          hint: 'Think about what differs between the two sites besides the injuries.',
+          why: 'A rate sets the injuries against the hours people worked, so a large crew and a small one can be compared. The raw count says more about the size of the crew than about how safe the work is. Opening hours and turnover do not measure how long people were exposed.',
         },
         {
           q: 'How does the TRIR differ from the LTIF in what is counted?',
