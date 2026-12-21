@@ -106,6 +106,8 @@ Claims marked `[check]` in this proposal or carried from the old lessons:
 
 ## 5. Open points for Merijn
 
+**Answered (Merijn, 21 Dec):** 1a (rewrite the three calculation items into read-and-judge mc in the same slots), 2b (the balanced scorecard stays in Basis; K3 Gevorderd teaches choosing tree type and depth), 3a (tool-neutral, one Power BI example in K4 Expert).
+
 Answer by letter. The recommended option is first.
 
 1. **Old recall questions that break the calculation rule.** `pm.perform.tree` has two calculation recall items (a four-factor multiplication and a sum after halving one step), and `pm.perform.strategymap` has a two-step count. Their slots are pinned, so learners have them in review.

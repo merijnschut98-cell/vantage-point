@@ -14,6 +14,7 @@ One primer per Gemini chat, then one short request per picture. The primer fixes
 | Scenes eng.flow (16) | prompts ready, not started |
 | Scenes eng.quality (16) | prompts ready, not started |
 | Scenes eng.process (16) | prompts ready, not started |
+| Read-card pictures (4 one-offs, below) | prompts ready, not started |
 | Scenes for the other 43 modules (720 lessons) | prompts still to write |
 | Badges | later, with their own primer |
 
@@ -145,3 +146,14 @@ Check: as above.
 | debottleneck | A pipe rack where one pipe narrows to a much smaller diameter between two wide sections, utility lines alongside. |
 
 Check: as above.
+
+## Read-card pictures (one-offs)
+
+Same chat and the same scene line as the lesson paintings (no Ken, 3:2). These sit inside a lesson on a read card, not on the home stack. Name each "Picture – <id>".
+
+| Picture | Request |
+|---|---|
+| eng.ot.levels.five | A tall factory building shown as a clean cross-section, five floors stacked on top of each other, each separated by a thick concrete slab. Bottom floor: pipes, valves, motors and small sensors along a production line. Second: grey control cabinets with rows of small controllers and cable trays. Third: a control room with a long desk and several screens showing simple process mimics. Fourth: a quiet office with a few desks and one screen showing a schedule. Top: a meeting room with a long table and a large wall planner. The lower floors are busy with small parts and many cables; the higher floors are calmer and emptier. One cable riser runs up through all five floors on one side. |
+| eng.ot.uns.hub | Two scenes side by side on one sheet, the same small industrial estate painted twice. Left: eight low factory buildings in a loose ring, every building joined to every other one by its own overhead cable, so the cables cross in a dense, sagging tangle above the roofs. Right: the same eight buildings, each joined by one single cable to a small central building with a round roof in the middle; the sky above is clear. Same light and viewpoint in both halves, a narrow strip of empty paper between them. |
+| eng.cyber.iec62443.depth | A small process plant seen from a low hill, ringed by several separate layers of defence, one inside the other: an outer earth bank with a hedge, then a tall fence with one gate, then a low wall around the plant buildings, and a locked steel door on the central control building. Each layer has its own single opening, and the openings do not line up, so a path to the centre has to turn at every ring. |
+| eng.cyber.zones.layout | A small harbour seen from above at an angle, divided into four fenced areas: a container yard, a fuel depot with round tanks, a warehouse block and an office building by the gate. Each area has its own fence and exactly one gate, and every gate opens onto a single shared road along the quay. A ship lies at the quay. |
