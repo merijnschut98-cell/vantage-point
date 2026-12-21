@@ -1247,6 +1247,47 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .answer-sheet.wrong .answer-sheet-body .muted, .answer-sheet.wrong .answer-sheet-body .ico { color: var(--card); }
 .answer-sheet .burst-dot { background: var(--card); }
 .quiz-opts .opt:disabled { cursor: default; }
+/* Deck flashcard */
+/* Classes rest at their end state; the keyframes only run from the start, so reduced motion leaves the end state. */
+@keyframes deck-buzz { 0% { transform: translateX(0); } 20% { transform: translateX(-6px); } 45% { transform: translateX(5px); } 65% { transform: translateX(-3px); } 85% { transform: translateX(2px); } 100% { transform: translateX(0); } }
+@keyframes deck-fc-out { from { transform: rotateY(0); } }
+@keyframes deck-fc-in { from { transform: rotateY(-90deg); } }
+@keyframes deck-fc-xp { from { transform: translateY(8px); opacity: 0; } }
+@keyframes deck-fc-fade { from { opacity: 0; } }
+.fc { perspective: 1200px; display: flex; flex-direction: column; }
+.fc-buzz { animation: deck-buzz 260ms cubic-bezier(.2,.8,.2,1); }
+.fc-face { display: flex; flex-direction: column; gap: 8px; transform-origin: 50% 50%; }
+.fc-face.fc-out { transform: rotateY(90deg); animation: deck-fc-out 225ms cubic-bezier(.2,.8,.2,1); }
+.fc-face.fc-in { animation: deck-fc-in 225ms cubic-bezier(.2,.8,.2,1); }
+.fc-xp { animation: deck-fc-xp 260ms cubic-bezier(.2,.8,.2,1); }
+.fc-count { margin: 0; font-size: var(--text-xs); color: var(--muted); display: flex; justify-content: space-between; align-items: center; }
+.fc-count .fc-xp { font-size: var(--text-sm); font-weight: 600; color: var(--accent-dark); }
+.fc-head { display: flex; align-items: center; gap: 12px; }
+.fc-head img { width: auto; height: 72px; flex: none; }
+.fc-title { margin: 0; font-size: var(--text-lg); font-weight: 600; color: var(--heading); }
+.fc-rule { border: 0; border-top: 1px solid var(--hairline); margin: 4px 0; width: 100%; }
+.fc-q { margin: 4px 0; font-size: var(--text-md); line-height: 1.3; font-weight: 500; color: var(--heading); }
+.fc-q.fc-clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.fc-answer { margin: 0; font-weight: 600; }
+.fc-label { margin: 8px 0 0; font-size: var(--text-xs); color: var(--muted); }
+.fc-why { margin: 0; }
+.fc-intro { margin: 0; }
+.fc-note { display: flex; gap: 8px; align-items: flex-start; margin: 8px 0 0; font-size: var(--text-sm); color: var(--muted); }
+.fc-note .ico { width: 16px; height: 16px; flex: none; }
+.opt.fc-wrong { outline: 2px solid var(--bad); outline-offset: -2px; color: var(--muted); cursor: default; }
+.fc-wrong-part { outline: 2px solid var(--bad); outline-offset: -2px; }
+.opt.fc-wrong:focus-visible, .fc-wrong-part:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; box-shadow: inset 0 0 0 2px var(--bad); }
+.fc-wrong-label { display: flex; align-items: center; gap: 4px; margin-top: 4px; font-size: var(--text-xs); font-weight: 600; color: var(--bad); }
+.fc-wrong-label .ico { width: 12px; height: 12px; flex: none; }
+.opt.fc-right { outline: 2px solid var(--good); outline-offset: -2px; background: color-mix(in srgb, var(--good) 12%, var(--card)); }
+.reel-card.fc-petrol { border-color: var(--accent); }
+.fc-reveal { align-self: center; font-size: var(--text-sm); color: var(--accent-dark); margin: 4px 0; background: none; border: 0; font-family: inherit; }
+textarea.fc-grow { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; resize: none; field-sizing: content; min-height: calc(2lh + 24px); padding: 12px; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); }
+.fc-turn { font: inherit; font-weight: 500; min-height: 48px; width: 100%; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--card); color: var(--ink); cursor: pointer; }
+.fc-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .fc .fc-face.fc-fade { animation: deck-fc-fade 150ms cubic-bezier(.2,.8,.2,1) !important; }
+}
 /* Deck trail */
 /* The lesson trail: stops on a gentle zigzag (x 64 and 120, 84px apart), labels to the right. Done stretch drawn once
    (.draw), the current stop pulses twice (.pulse2). Every class rests at its end state. */
