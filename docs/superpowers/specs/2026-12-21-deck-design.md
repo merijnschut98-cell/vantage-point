@@ -12,12 +12,12 @@ Merijn, 21 Dec: "I like the deck the best. This way we differ from Duolingo and 
 2. **Lesson trail.** Tapping a lesson opens its micro lessons as stops on a short path, with the current one marked "Hier was je · kaart 2 van 5". Ken walks to it. One chunky button: "Verder met microles 3".
 3. **Read card.** The top card of a fanned stack, with a thin progress bar at the top. Swiping left, or tapping the chunky Verder button, sends the card off and the next one rises. A read card may hold a picture. Ken peeks up from the bottom edge with one line, on the first card of a lesson only.
 4. **Question card.** The question and tap answers sit on a card. A wrong answer shakes and turns brick; a sheet comes up with the why, Ken thinks, and "Nog een keer". A right answer turns green; the sheet comes up dark with a dot burst, "+n XP" and Ken cheering.
-5. **Recall card.** A flash card: tap to flip, then rate yourself "Nog niet", "Bijna" or "Wist ik".
+5. ~~Recall card~~: dropped (Merijn, 21 Dec: rating comes from whether the answer was right).
 6. **Level-up.** When a module is done: its painting zooms slowly, Ken rises and howls, the XP counts up, the streak flame grows and its number turns over. "Verder" and a quiet "Proeftoets doen".
 
 ## Effects (Merijn's picks, numbered as offered)
 
-3 card flip · 4 deck swipe · 6 progress bar that grows · 7 path that draws itself · 8 shake on wrong, green on right · 9 dot burst and XP pop · 10 answer sheet from the bottom · 11 progress rings · 12 level-up moment · 13 streak flame that grows.
+4 deck swipe · 6 progress bar that grows · 7 path that draws itself · 8 shake on wrong, green on right · 9 dot burst and XP pop · 10 answer sheet from the bottom · 11 progress rings · 12 level-up moment · 13 streak flame that grows.
 
 Ken, all four: he reacts to an answer (cheer or think), peeks up with one line, walks along the lesson trail, and has a pose per mood: sit, walk, back, cheer, think, howl, peek and rest (the last five added 21 Dec).
 
@@ -36,6 +36,6 @@ Every lesson gets its own painting on its home stack card and its first read car
 
 No change to lesson content, question kinds, scoring, XP amounts, the spaced-review schedule, level tests or practice tests. Modules without parts keep today's flow until they are split.
 
-## Open, for Merijn
+## Decided 21 Dec
 
-See the questions in the plan's last section. The plan states the recommended answer for each and marks where an answer changes a task.
+Progress per micro lesson; sideways swipe only; no flip cards; a painting for every lesson; pilot first; the same deck in dark. Details in the plan's last section.
