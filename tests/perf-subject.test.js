@@ -71,3 +71,33 @@ test('Task 14: realweek and the guide treat perf as a course subject', () => {
   assert.match(src('src/ui/realweek.js'), /shownSubjects/);
   assert.match(src('src/ui/flairui.js'), /subject === 'pm' \|\| subject === 'perf'/);
 });
+
+// Smoke "changing a setting keeps the scroll position": a redraw of Settings keeps scrollY, so the line must hold
+// its height from the first frame; filling it later may not grow the page (it did by one line: a 49 px jump).
+test('Task 14: the version line holds its place before and after the async fill', async () => {
+  const { renderSettings } = await import('../src/ui/settings.js');
+  const t = translator('nl');
+  const app = { t, lang: 'nl', state: defaultState(), today: () => TODAY, go() {}, toast() {}, setState(s) { this.state = s; }, updateSettings() {} };
+  const had = Object.getOwnPropertyDescriptor(globalThis, 'caches');
+  const draw = async (keys) => {
+    globalThis.caches = { keys: async () => keys };
+    const root = document.createElement('div');
+    renderSettings(app, {}, root);
+    const line = root.querySelector('.version-line');
+    // Before the fill: in the layout, one line high (a no-break space), not shown.
+    assert.ok(line && !line.hidden, 'the line is in the layout from the first frame');
+    assert.equal(line.textContent, '\u00a0');
+    assert.ok(line.classList.contains('version-empty'));
+    for (let i = 0; i < 5; i++) await Promise.resolve();
+    return line;
+  };
+  try {
+    const shown = await draw(['vantage-point-v754', 'spraakwater-meta']);
+    assert.equal(shown.textContent, 'vantage-point-v754'); assert.ok(!shown.hidden && !shown.classList.contains('version-empty'));
+    const none = await draw(['spraakwater-meta']);
+    assert.equal(none.textContent, '\u00a0'); assert.ok(!none.hidden && none.classList.contains('version-empty'));
+  } finally {
+    if (had) Object.defineProperty(globalThis, 'caches', had); else delete globalThis.caches;
+  }
+  assert.match(src('styles.css'), /\.version-line\.version-empty\s*\{\s*visibility:\s*hidden;?\s*\}/);
+});

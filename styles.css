@@ -124,6 +124,8 @@ h1, h2, h3 { font-family: var(--font-display); color: var(--heading); font-weigh
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .muted { color: var(--muted); }
 .small { font-size: var(--text-sm); }
+/* The settings version line keeps its one line while empty, so its async fill never moves the page. */
+.version-line.version-empty { visibility: hidden; }
 .center { text-align: center; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; }
 .ico { width: 1.15em; height: 1.15em; vertical-align: -0.2em; flex: none; }
