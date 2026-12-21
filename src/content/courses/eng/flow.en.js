@@ -95,10 +95,11 @@ export default {
       said: 'What engineers say: “We’re running 52 seconds against a 55-second takt, so one bad hour and we’re behind for the day.”',
       recall: [
         {
-          q: 'Demand is 600 units per shift. Net available time (the shift minus planned breaks) is 450 minutes per shift. What is takt, in seconds per unit?',
-          options: ['0.75 seconds', '45 seconds', '1.3 seconds', '75 seconds'],
-          answer: '45 seconds',
-          why: '450 × 60 = 27,000 seconds; 27,000 / 600 = 45 seconds per unit.',
+          q: 'Takt is the available time divided by customer demand. Which time counts as available time?',
+          options: ['The whole shift, breaks and meetings included', 'The shift minus planned breaks and meetings', 'The shift minus planned breaks, meetings and expected breakdowns', 'The time the machines are actually running'],
+          answer: 'The shift minus planned breaks and meetings',
+          hint: 'Which stops are planned, and which are surprises?',
+          why: 'Breakdowns are losses the line has to absorb; they do not shorten the customer’s pace. Takt uses the shift minus what is planned.',
         },
         {
           q: 'Customer demand drops by 20%; the available time stays the same. What happens to takt?',
@@ -685,10 +686,11 @@ export default {
       title: 'The bottleneck sets the output',
       pre: [
         {
-          q: 'A product passes four stations in a row. Each station takes, per product: 40, 55, 45 and 50 seconds. You speed up the first station from 40 to 30 seconds. What happens to the output (good products per hour)?',
-          options: ['It rises by about 25%', 'Nothing', 'It rises by 10 seconds per product', 'It falls'],
-          answer: 'Nothing',
-          why: 'The 55-second station still limits the line to one product per 55 seconds.',
+          q: 'Four stations in a row take 35, 48, 60 and 42 seconds. The 35-second station is made 10 seconds faster. What happens to the output of the line?',
+          options: ['Output rises, because one station is faster', 'Output rises a little, because the average station time goes down', 'Output falls, because the faster station now waits longer', 'Nothing; the 60-second station still sets the pace'],
+          answer: 'Nothing; the 60-second station still sets the pace',
+          hint: 'Which station sets the pace of the whole line?',
+          why: 'The line makes one product per 60 seconds, the pace of its slowest station. A faster station just waits more; only speeding up the 60-second station raises output.',
         },
       ],
       parts: [
@@ -1402,11 +1404,11 @@ export default {
       said: 'What engineers say: “Availability looks fine, it’s the small stops killing our performance rate. Nobody logs a 30-second jam.”',
       recall: [
         {
-          q: 'Availability 80%, performance 90%, quality 95%. What is the OEE, in percent?',
-          options: ['85%', '72%', '68.4%', '76.8%'],
-          answer: '68.4%',
-          hint: 'Multiply the three parts as fractions, then turn the result back into a percentage.',
-          why: '0.80 × 0.90 × 0.95 = 0.684.',
+          q: 'Availability is 80%, performance 90% and quality 95%. Which statement about the OEE is right?',
+          options: ['It is lower than all three, below 80%', 'It is the average of the three, about 88%', 'It lies between the availability and the quality, near the middle', 'It equals the weakest of the three, the availability of 80%'],
+          answer: 'It is lower than all three, below 80%',
+          hint: 'Multiply, never average. What does a number do when you multiply it by a fraction below one?',
+          why: 'The three percentages multiply, so every loss compounds on top of the others: 0.80 × 0.90 × 0.95 is 0.684. It ends up below even the weakest factor.',
         },
         {
           q: 'Which quick check gives the OEE without working out the three parts separately?',
@@ -2052,10 +2054,11 @@ export default {
           why: 'It can be done while the machine is still producing the previous product.',
         },
         {
-          q: 'A machine has 4 changeovers a day of 50 minutes each. SMED brings each to 20 minutes. How many minutes per day are freed?',
-          options: ['80 minutes', '200 minutes', '120 minutes', '30 minutes'],
-          answer: '120 minutes',
-          why: '4 × (50 − 20) = 120 minutes.',
+          q: 'A team has filmed a 50-minute changeover and listed every step. What is the next SMED step?',
+          options: ['Fit quick clamps instead of bolts', 'Ask the setters to work faster during the stop', 'Mark each step as internal or external', 'Move the whole changeover to the next shift'],
+          answer: 'Mark each step as internal or external',
+          hint: 'Look at the order of the SMED steps: what comes right after the list?',
+          why: 'After filming and listing comes sorting: which steps need the machine stopped (internal) and which do not (external). Moving and converting steps only works once you know which is which; quick clamps come last.',
         },
         {
           q: 'What counts in the changeover time?',

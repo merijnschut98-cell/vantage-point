@@ -3,6 +3,7 @@
 // read cards that split badly (cut mid-sentence, list split from its lead-in, under 12 words) and typed question kinds.
 import { reelCards } from '../src/core/reel.js';
 import { kindOf } from '../src/core/questionkinds.js';
+import { pathToFileURL } from 'node:url';
 
 const args = process.argv.slice(2);
 const verbose = args.includes('--verbose');
@@ -11,10 +12,14 @@ const moduleId = args.find((a, i) => !a.startsWith('--') && args[i - 1] !== '--l
 const MIN_WORDS = 12;
 const TYPED = ['gap', 'num'];
 const wc = (s) => (String(s).match(/\S+/g) || []).length;
-const slug = moduleId.split('.')[1];
 
 export async function auditModule(id, lang) {
-  const mod = (await import(`../src/content/courses/${id.split('.')[0]}/${id.split('.')[1]}.${lang}.js`)).default;
+  let mod;
+  try {
+    mod = (await import(`../src/content/courses/${id.split('.')[0]}/${id.split('.')[1]}.${lang}.js`)).default;
+  } catch (e) {
+    throw new Error(`No ${lang} content file for module "${id}" (expected src/content/courses/<subject>/<slug>.${lang}.js, for example eng.flow)`);
+  }
   const rows = [];
   for (const lesson of mod.lessons) {
     const cards = reelCards(lesson);
@@ -45,6 +50,7 @@ export async function auditModule(id, lang) {
 
 export function summary(rows) {
   const n = rows.length;
+  if (!n) return { micro: 0, avgReadCards: 0, maxWords: 0, over90: 0, over70: 0, bad: 0, typed: 0 };
   return {
     micro: n,
     avgReadCards: +(rows.reduce((s, r) => s + r.cards - 1, 0) / n).toFixed(2),
@@ -56,9 +62,10 @@ export function summary(rows) {
   };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   for (const lang of langArg ? [langArg] : ['nl', 'en']) {
-    const rows = await auditModule(moduleId, lang);
+    let rows;
+    try { rows = await auditModule(moduleId, lang); } catch (e) { console.error(e.message); process.exit(1); }
     console.log(`\n== ${moduleId} ${lang} ==`);
     for (const r of rows) {
       if (!verbose && !r.bad.length && !r.typed.length && r.longest <= 90) continue;

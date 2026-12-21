@@ -95,10 +95,11 @@ export default {
       said: 'Wat engineers zeggen: “We draaien 52 seconden op een takt van 55, dus één slecht uur en we lopen de hele dag achter.”',
       recall: [
         {
-          q: 'De vraag is 600 stuks per dienst. De netto beschikbare tijd (de dienst min geplande pauzes) is 450 minuten per dienst. Wat is de takt, in seconden per stuk?',
-          options: ['0,75 seconden', '45 seconden', '1,3 seconden', '75 seconden'],
-          answer: '45 seconden',
-          why: '450 × 60 = 27.000 seconden; 27.000 / 600 = 45 seconden per stuk.',
+          q: 'Takt is de beschikbare tijd gedeeld door de klantvraag. Welke tijd telt als beschikbare tijd?',
+          options: ['De hele dienst, pauzes en overleg meegerekend', 'De dienst min geplande pauzes en overleg', 'De dienst min geplande pauzes, overleg en verwachte storingen', 'De tijd dat de machines echt draaien'],
+          answer: 'De dienst min geplande pauzes en overleg',
+          hint: 'Welke stops zijn gepland, en welke zijn verrassingen?',
+          why: 'Storingen zijn verliezen die de lijn moet opvangen; ze maken het tempo van de klant niet korter. Takt gebruikt de dienst min wat gepland is.',
         },
         {
           q: 'De klantvraag daalt met 20%; de beschikbare tijd blijft gelijk. Wat gebeurt er met de takt?',
@@ -685,10 +686,11 @@ export default {
       title: 'De bottleneck bepaalt de output',
       pre: [
         {
-          q: 'Een product gaat langs vier stations op een rij. Elk station doet per product: 40, 55, 45 en 50 seconden. Je versnelt het eerste station van 40 naar 30 seconden. Wat gebeurt er met de output (goede producten per uur)?',
-          options: ['Die stijgt met zo’n 25%', 'Niets', 'Die stijgt met 10 seconden per product', 'Die daalt'],
-          answer: 'Niets',
-          why: 'Het station van 55 seconden beperkt de lijn nog steeds tot één product per 55 seconden.',
+          q: 'Vier stations op een rij doen 35, 48, 60 en 42 seconden. Het station van 35 seconden wordt 10 seconden sneller. Wat gebeurt er met de output van de lijn?',
+          options: ['De output stijgt, want één station is sneller', 'De output stijgt een beetje, want de gemiddelde stationstijd daalt', 'De output daalt, want het snellere station gaat langer wachten', 'Niets; het station van 60 seconden bepaalt nog steeds het tempo'],
+          answer: 'Niets; het station van 60 seconden bepaalt nog steeds het tempo',
+          hint: 'Welk station bepaalt het tempo van de hele lijn?',
+          why: 'De lijn maakt één product per 60 seconden, het tempo van het langzaamste station. Een sneller station wacht alleen langer; pas als het station van 60 seconden sneller wordt, stijgt de output.',
         },
       ],
       parts: [
@@ -1402,11 +1404,11 @@ export default {
       said: 'Wat engineers zeggen: “Beschikbaarheid is prima, het zijn de microstops die onze performance slopen. Niemand registreert een vastloper van 30 seconden.”',
       recall: [
         {
-          q: 'Beschikbaarheid 80%, performance 90%, kwaliteit 95%. Wat is de OEE, in procent?',
-          options: ['85%', '72%', '68,4%', '76,8%'],
-          answer: '68,4%',
-          hint: 'Vermenigvuldig de drie delen als fracties, en maak er dan weer een percentage van.',
-          why: '0,80 × 0,90 × 0,95 = 0,684.',
+          q: 'Beschikbaarheid is 80%, performance 90% en kwaliteit 95%. Welke uitspraak over de OEE klopt?',
+          options: ['Hij is lager dan alle drie, onder de 80%', 'Hij is het gemiddelde van de drie, ongeveer 88%', 'Hij ligt tussen de beschikbaarheid en de kwaliteit, ergens in het midden', 'Hij is gelijk aan de zwakste van de drie, de beschikbaarheid van 80%'],
+          answer: 'Hij is lager dan alle drie, onder de 80%',
+          hint: 'Vermenigvuldig, nooit middelen. Wat doet een getal als je het met een fractie onder de één vermenigvuldigt?',
+          why: 'De drie percentages worden vermenigvuldigd, dus elk verlies komt bovenop de andere: 0,80 × 0,90 × 0,95 is 0,684. Hij komt zelfs onder de zwakste factor uit.',
         },
         {
           q: 'Welke snelle check geeft de OEE zonder de drie delen apart uit te rekenen?',
@@ -2052,10 +2054,11 @@ export default {
           why: 'Dat kan terwijl de machine nog het vorige product maakt.',
         },
         {
-          q: 'Een machine heeft 4 omstellingen per dag van elk 50 minuten. Met SMED gaan ze elk naar 20 minuten. Hoeveel minuten per dag komen er vrij?',
-          options: ['80 minuten', '200 minuten', '120 minuten', '30 minuten'],
-          answer: '120 minuten',
-          why: '4 × (50 − 20) = 120 minuten.',
+          q: 'Een team heeft een omstelling van 50 minuten gefilmd en elke stap op een rij gezet. Wat is de volgende SMED-stap?',
+          options: ['Snelspanners monteren in plaats van bouten', 'De instellers vragen om sneller te werken tijdens de stop', 'Elke stap markeren als intern of extern', 'De hele omstelling naar de volgende dienst verplaatsen'],
+          answer: 'Elke stap markeren als intern of extern',
+          hint: 'Kijk naar de volgorde van de SMED-stappen: wat komt direct na de lijst?',
+          why: 'Na filmen en lijsten komt sorteren: welke stappen vragen een stilstaande machine (intern) en welke niet (extern). Verplaatsen en omzetten werkt pas als je weet welke welke is; snelspanners komen als laatste.',
         },
         {
           q: 'Wat telt mee in de omsteltijd?',
