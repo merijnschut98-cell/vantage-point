@@ -95,12 +95,11 @@ export default {
       said: 'What engineers say: “It’s a fifteen kW motor, but it’s only drawing nine. That’s nine kW, not fifteen, and it’s running at a lousy power factor.”',
       recall: [
         {
-          q: 'A machine draws 22 kW of electrical power whenever it runs. It runs 4,000 hours a year at that load. How much energy does it use per year, in kWh?',
-          number: 88000,
-          tolerance: 100,
-          unit: 'kWh/year',
-          hint: 'Energy is power multiplied by time: multiply the kW by the running hours.',
-          why: '22 kW × 4,000 h = 88,000 kWh a year.',
+          q: 'A press draws a lot of power in short bursts and very little while it waits between them. How do you find the energy it used in one shift?',
+          options: ['Use the highest power for the whole shift, because the bursts are what the press is built for', 'Use the power read at a random moment for the whole shift, because that reading shows the typical load', 'Use the power of each period for its own duration, because the load rises and falls during the shift', 'Use the contracted connection power for the whole shift, because the plant is billed on that capacity'],
+          answer: 'Use the power of each period for its own duration, because the load rises and falls during the shift',
+          hint: 'Think about what the power does during the shift.',
+          why: 'Energy is power over time, so a load that changes has to be counted part by part: the bursts use a lot for a short time, the waiting a little for a long time. The highest power overstates it, one reading may land on a burst or on a wait, and the contracted power is the size of the connection, not what flowed through it.',
         },
         {
           q: 'A three-phase motor draws 50 A at 400 V. You want to know how many kW it takes. What else do you need, besides the voltage and the current?',
@@ -258,12 +257,11 @@ export default {
           why: 'Base load is often avoidable: compressors feeding leaks, extraction and machines on standby. A walk-round outside production hours shows it within an hour.',
         },
         {
-          q: 'A line uses 45,000 kWh in one week and produces 300 tonnes of product that week. What is its energy use per tonne, in kWh per tonne?',
-          number: 150,
-          tolerance: 1,
-          unit: 'kWh/t',
-          hint: 'Divide the week’s energy by the week’s tonnes.',
-          why: '45,000 / 300 = 150 kWh per tonne.',
+          q: 'A plant used clearly less electricity this month than last month, and a colleague calls it a saving. How do you respond?',
+          options: ['Agree, because a lower total means the plant has become more efficient', 'Ask how much was produced, because a month of low output uses less without saving anything', 'Agree, because less electricity used is by definition a saving for the plant', 'Ask for the peak power of the month, because the peak shows efficiency better than the total'],
+          answer: 'Ask how much was produced, because a month of low output uses less without saving anything',
+          hint: 'Think about what a total depends on besides efficiency.',
+          why: 'A total follows the volume: with fewer products, less energy is used even when each product costs as much as before. Divide by what was made and compare that figure before you call it a saving. The peak answers another question.',
         },
         {
           q: 'A Dutch plant in a congested grid area wants to install a large electric boiler. What is the first question?',
@@ -716,12 +714,11 @@ export default {
       said: 'What engineers say: “That’s a four-pole, so 1,500 synchronous, 1,470 on the plate. If it’s turning 1,420 it’s probably overloaded.”',
       recall: [
         {
-          q: 'An induction motor has 6 poles and runs on a 50 Hz supply. What is its synchronous speed, in rpm?',
-          number: 1000,
-          tolerance: 1,
-          unit: 'rpm',
-          hint: 'Synchronous speed is 120 × frequency, divided by the number of poles.',
-          why: '120 × 50 / 6 = 1,000 rpm.',
+          q: 'Two induction motors run on the same 50 Hz grid, one with 2 poles and one with 8 poles. Which statement about their speeds is right?',
+          options: ['The 8-pole motor runs faster, because the extra magnet pairs pull the rotor along harder', 'They run at the same speed, because the grid frequency sets the speed of any induction motor', 'The speed depends on the supply voltage, because a higher voltage makes the field turn faster', 'The 2-pole motor runs faster, because one grid cycle carries its field a bigger step round'],
+          answer: 'The 2-pole motor runs faster, because one grid cycle carries its field a bigger step round',
+          hint: 'Think about what changes inside the motor when you add poles.',
+          why: 'The field turns at 120 × frequency / poles, so on the same grid fewer poles give a faster field: 3,000 rpm for 2 poles against 750 for 8. The voltage and the strength of the pull do not set that speed.',
         },
         {
           q: 'A motor runs a little slower under a heavier load. What happens to its slip?',
@@ -841,7 +838,7 @@ export default {
           id: 'payback',
           title: 'Payback time',
           teach: [
-            'Payback time is the extra investment divided by the yearly cash saving. The kW saved = shaft power × (1 / old efficiency − 1 / new efficiency).\n\nAt failure only the price difference between the classes counts, which makes the better motor easy to justify. One catch: a premium motor slips less and so turns slightly faster. On a fan or centrifugal pump that extra speed raises the power drawn, which can eat the saving unless the speed is trimmed.',
+            'Payback time is the extra investment divided by the yearly cash saving. The kW saved = shaft power × (1 / old efficiency − 1 / new efficiency).\n\nAt failure only the price difference between the classes counts, which makes the better motor easy to justify. One catch: a premium motor slips less and so turns slightly faster. On a fan or centrifugal pump that extra speed raises the power drawn, which can eat the saving unless the drive trims the speed or the pump gets a smaller impeller.',
           ],
           why: [
             'A more expensive motor earns back its extra price from the energy it takes in less every hour. The more kW saved and the more hours, the faster that goes. With a broken motor only the class difference counts.',
@@ -910,19 +907,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Fill in the missing word.',
-          kind: 'gap',
-          text: 'Payback time is the extra investment divided by the yearly cash ___.',
-          accept: [
-            'saving',
-          ],
-          choices: [
-            'saving',
-            'life',
-            'load',
-            'voltage',
-          ],
-          why: 'Payback time says how many years the saving needs to earn back the extra price.',
+          q: 'After failures, several circulation pumps in a plant got a new motor one IE class higher. Some are fed by a drive, others sit straight on the grid. The loops need the same flow as before, yet the meter shows less saving than the supplier calculated. Which steps can win the saving back? Choose all that apply.',
+          kind: 'all',
+          options: ['With a drive: let it start the pump more gradually', 'With a drive: let it run the pump a little slower', 'With a drive: swap it for one a size larger', 'Without a drive: have the impeller machined down', 'Without a drive: have a slightly larger impeller fitted'],
+          answers: ['With a drive: let it run the pump a little slower', 'Without a drive: have the impeller machined down'],
+          why: 'A motor of a higher class slips less, so the pump turns a little faster and moves more water than the loop needs, and that extra flow costs clearly more power. Slowing the pump through its drive, or taking a little off the impeller where no drive is fitted, brings the flow back. A more gradual start changes the first seconds and not the hours of running, a larger drive turns the pump just as fast, and a larger impeller moves still more water.',
         },
       ],
       situation: {
@@ -1343,12 +1332,11 @@ export default {
       said: 'What engineers say: “Every time that crusher starts DOL the whole hall dips. Soft starter won’t pull it loaded; it needs a drive.”',
       recall: [
         {
-          q: 'A motor has a rated current of 50 A. Started direct on line, it draws 7 times its rated current at the start. What is the starting current, in A?',
-          number: 350,
-          tolerance: 1,
-          unit: 'A',
-          hint: 'Multiply the rated current by the starting multiple.',
-          why: '7 × 50 A = 350 A.',
+          q: 'A conveyor motor on a stiff supply is started direct on line. The lights do not flicker, but belts and couplings wear out early. Which explanation fits the way it starts?',
+          options: ['The motor puts its whole starting torque on at once, so the drivetrain gets a hard knock', 'The motor runs with slip, so the belt and the coupling slip against one another and wear', 'The torque is low at the start, so the belt scrubs on the drum before it grips', 'The motor overshoots its running speed at first, so the belts are pulled too far and stretch'],
+          answer: 'The motor puts its whole starting torque on at once, so the drivetrain gets a hard knock',
+          hint: 'Think about what the motor does to the machine in the first second.',
+          why: 'A motor started direct on line puts its whole starting torque on the drivetrain at once, so each start is a blow. The motor does not overshoot: its rotor stays just below the speed of the field. Slip is a speed difference inside the motor, and the starting torque is high, not low.',
         },
         {
           q: 'Which device lets you run a motor at a different speed continuously?',
