@@ -100,8 +100,8 @@ export default {
         },
         {
           q: 'Een pomp stuwt water door een lange leiding met een filter en een warmtewisselaar naar een open tank. Manometers zitten bij de pompingang, de pompuitgang, na het filter en bij de tankinlaat. Waar is de druk het hoogst?',
-          options: ['Bij de tankinlaat, want het water stapelt zich daar op waar de leiding ophoudt', 'Op de vier manometers even hoog, want water laat zich in leidingen amper samendrukken', 'Bij de uitgang van de pomp, want die bouwt de druk op en de leiding gebruikt hem op', 'Bij de ingang van de pomp, want het water heeft daar nog niets van zijn druk verloren'],
-          answer: 'Bij de uitgang van de pomp, want die bouwt de druk op en de leiding gebruikt hem op',
+          options: ['Bij de tankinlaat, want het water stapelt zich daar op waar de leiding ophoudt', 'Op de vier manometers even hoog, want water laat zich in leidingen amper samendrukken', 'Bij de uitgang van de pomp, want ieder onderdeel erna haalt wat van de druk weg', 'Bij de ingang van de pomp, want het water heeft daar nog niets van zijn druk verloren'],
+          answer: 'Bij de uitgang van de pomp, want ieder onderdeel erna haalt wat van de druk weg',
           hint: 'Volg het water van de pomp naar de tank en vraag je bij elk onderdeel af wat het met de druk doet.',
           why: 'De pomp bouwt de druk op bij zijn uitgang. Vanaf daar nemen de leiding, het filter en de warmtewisselaar hem stukje bij beetje af, tot het water de open tank instroomt.',
         },
@@ -1088,7 +1088,7 @@ export default {
           q: 'In de zuigtank van een pomp wordt het vloeistofniveau verhoogd met een nieuwe vulleiding. Debiet en toerental blijven gelijk. Wat gebeurt er met de NPSHa en de NPSHr?',
           options: ['NPSHa stijgt en NPSHr blijft, want de tank is veranderd en de pomp zelf niet', 'NPSHa stijgt en NPSHr daalt, want de pomp vraagt minder met meer vloeistof erboven', 'NPSHa blijft en NPSHr daalt, want de eis van de pomp volgt het niveau in de tank', 'NPSHa en NPSHr blijven allebei, want de pomp zuigt zijn vloeistof op welk niveau dan ook aan'],
           answer: 'NPSHa stijgt en NPSHr blijft, want de tank is veranderd en de pomp zelf niet',
-          hint: 'Bedenk wat er echt veranderd is: de tank of de pomp?',
+          hint: 'Vergelijk wat het niveau verandert met wat de pomp zelf bepaalt.',
           why: 'NPSHa komt uit de installatie, en een hoger niveau voegt vloeistofhoogte boven de ingang toe. NPSHr wordt bepaald door de pomp bij zijn debiet, dus die blijft gelijk zolang debiet of toerental niet veranderen.',
         },
         {
@@ -1558,10 +1558,10 @@ export default {
       recall: [
         {
           q: 'Bij een platenkoeler is een kwart van de platen voor reparatie afgesloten. Debieten en intredetemperaturen zijn gelijk gebleven. Welke van U, het oppervlak en het gemiddelde temperatuurverschil is direct kleiner geworden?',
-          options: ['U is lager geworden, want het product ziet onderweg door de koeler minder platen', 'Het temperatuurverschil is kleiner geworden, want met minder platen komen warm en koud minder vaak samen', 'Het oppervlak is kleiner geworden, want de afgesloten platen doen niet meer mee aan de warmteoverdracht', 'De drie zijn gelijk gebleven, want de debieten en temperaturen vragen nog dezelfde warmtestroom'],
+          options: ['U is lager geworden, want het product ziet onderweg door de koeler minder platen', 'Het temperatuurverschil is kleiner geworden, want met minder platen komen warm en koud minder vaak samen', 'Het oppervlak is kleiner geworden, want de afgesloten platen doen niet meer mee aan de warmteoverdracht', 'Het oppervlak is gelijk gebleven, want de afgesloten platen zitten nog in de koeler ingebouwd'],
           answer: 'Het oppervlak is kleiner geworden, want de afgesloten platen doen niet meer mee aan de warmteoverdracht',
-          hint: 'Vraag je af welke van de drie je kunt zien door naar de koeler zelf te kijken.',
-          why: 'Er is oppervlak weggehaald. U beschrijft de wand en de films per vierkante meter en hangt niet af van het aantal platen, en het temperatuurverschil wordt door de stromen bepaald. Met minder oppervlak geeft de koeler minder warmte over tot de uittredetemperaturen zijn bijgesteld.',
+          hint: 'Vraag je af welke van de drie de hardware beschrijft en welke de stromen.',
+          why: 'U wordt bepaald door de wand en de films en wordt door het afsluiten van platen niet kleiner. Het temperatuurverschil wordt door de stromen bepaald. Er is oppervlak weggehaald, dus met minder oppervlak geeft de koeler minder warmte over tot de uittredetemperaturen zijn bijgesteld.',
         },
         {
           q: 'Een koeler moet een vaste warmtelast afvoeren. Het koelwater mag nu 15 °C opwarmen in plaats van 5 °C. Wat gebeurt er met het benodigde waterdebiet?',

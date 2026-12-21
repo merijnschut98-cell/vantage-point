@@ -100,8 +100,8 @@ export default {
         },
         {
           q: 'A pump sends water through a long line with a filter and a heat exchanger into an open tank. Gauges sit at the pump inlet, at the pump outlet, after the filter and at the tank inlet. Where is the pressure highest?',
-          options: ['At the tank inlet, because the water piles up where the line comes to an end', 'At the same level on the four gauges, because water barely compresses along a line', 'At the outlet of the pump, because it builds the pressure and the line uses it up', 'At the inlet of the pump, because the water there has not lost any pressure yet'],
-          answer: 'At the outlet of the pump, because it builds the pressure and the line uses it up',
+          options: ['At the tank inlet, because the water piles up where the line comes to an end', 'At the same level on the four gauges, because water barely compresses along a line', 'At the outlet of the pump, because every part after it takes some of the push away', 'At the inlet of the pump, because the water there has not lost any pressure yet'],
+          answer: 'At the outlet of the pump, because every part after it takes some of the push away',
           hint: 'Follow the water from the pump to the tank and ask what each part does to the pressure.',
           why: 'The pump builds the pressure at its outlet. From there the pipe, the filter and the heat exchanger take it away bit by bit, so it falls along the line until the water runs into the open tank.',
         },
@@ -1088,7 +1088,7 @@ export default {
           q: 'The liquid level in the suction tank of a pump is raised with a new filling line. Flow and speed stay the same. What happens to the NPSHa and the NPSHr?',
           options: ['NPSHa rises and NPSHr stays, because the tank is what changed and not the pump itself', 'NPSHa rises and NPSHr falls, because the pump asks for less with more liquid above it', 'NPSHa stays and NPSHr falls, because the need of the pump follows the level in the tank', 'NPSHa and NPSHr both stay, because the pump pulls in its liquid at whatever level'],
           answer: 'NPSHa rises and NPSHr stays, because the tank is what changed and not the pump itself',
-          hint: 'Think about what actually changed: the tank or the pump?',
+          hint: 'Compare what the level changes with what the pump itself decides.',
           why: 'NPSHa is built from the installation, and a higher level adds liquid height above the inlet. NPSHr is set by the pump at its flow, so it stays the same until the flow or the speed changes.',
         },
         {
@@ -1558,10 +1558,10 @@ export default {
       recall: [
         {
           q: 'A plate cooler has a quarter of its plates blanked off for repair. Flows and inlet temperatures are unchanged. Which of U, the area and the mean temperature difference became smaller right away?',
-          options: ['U became smaller, because the product meets fewer plates on its way through the cooler', 'The temperature difference became smaller, because fewer plates mean fewer places where hot meets cold', 'The area became smaller, because the blanked plates no longer take part in the heat transfer', 'The three stayed the same, because the flows and temperatures still ask for the same duty'],
+          options: ['U became smaller, because the product meets fewer plates on its way through the cooler', 'The temperature difference became smaller, because fewer plates mean fewer places where hot meets cold', 'The area became smaller, because the blanked plates no longer take part in the heat transfer', 'The area stayed the same, because the blanked plates are still fitted in the cooler'],
           answer: 'The area became smaller, because the blanked plates no longer take part in the heat transfer',
-          hint: 'Ask which of the three you could see by looking at the cooler itself.',
-          why: 'You took area away. U describes the wall and its films per square metre and does not depend on how many plates there are, and the temperature difference is set by the streams. With less area the cooler passes less heat until the outlet temperatures settle.',
+          hint: 'Ask which of the three describes the hardware and which describes the streams.',
+          why: 'U is set by the wall and the liquid films, and blanking plates does not make it smaller. The temperature difference is set by the streams. You took area away, so with less area the cooler passes less heat until the outlet temperatures settle.',
         },
         {
           q: 'A cooler must remove a fixed heat duty. The cooling water may now warm up by 15 °C instead of 5 °C. What happens to the cooling water flow needed?',
