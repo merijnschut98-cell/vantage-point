@@ -154,6 +154,24 @@ test('the last part ends in the lesson card with the bonus, and the lesson is pa
   assert.equal(calls.length, 0);
 });
 
+test('outside the pilot the end screen keeps the guess review after a pre guess', async () => {
+  const swapped = normaliseModule(sampleModule('nl', (l) => { for (const p of l.parts) p.ask = ['r0']; }));
+  const { app } = fakeApp();
+  app.openModule = () => Promise.resolve(swapped);
+  app.openModuleTerms = () => Promise.resolve(swapped);
+  const root = document.createElement('div');
+  renderLesson(app, params, root);
+  await tick();
+  for (let i = 0; i < 6 && !root.querySelector('.lesson-done'); i++) {
+    await playPart(root);
+    if (root.querySelector('.part-finish')) primary(root).click();
+    await tick();
+  }
+  const card = root.querySelector('.lesson-done');
+  assert.ok(card, 'the end screen');
+  assert.ok(card.querySelector('.guess-review'), 'the full view keeps the guess review');
+});
+
 test('partBar: states, labels and the jump callback', () => {
   const parts = sampleLesson('nl').parts;
   const jumped = [];

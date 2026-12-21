@@ -997,3 +997,18 @@ test('T18 a resumed series ends with the XP of that run', async () => {
   const card = cur(root).querySelector('.lesson-done');
   assert.equal(card.querySelector('.xp-line').textContent, '+1 XP');
 });
+
+test('T18 D6: a pilot lesson with a guess ends without the guess review', async () => {
+  const mod = normaliseModule(sampleModule('nl', (l) => { for (const p of l.parts) p.ask = ['r0']; }));
+  const { app } = fakeApp(undefined, mod);
+  const root = await open(app);
+  cur(root).querySelector('.opt').click();
+  for (let i = 0; i < 40 && !root.querySelector('.lesson-done'); i++) {
+    if (cur(root).querySelector('.fc-front .quiz-q') && !cur(root).querySelector('.fc-back')) answerAll(cur(root));
+    key('PageDown');
+  }
+  const card = root.querySelector('.lesson-done');
+  assert.ok(card, 'the end screen');
+  assert.equal(root.querySelector('.guess-review'), null);
+  assert.equal(card.querySelector('details.more').querySelector('.guess-review'), null);
+});

@@ -978,7 +978,6 @@ export function renderLesson(app, params, root) {
       finished = true;
       const minimal = reelMode && run !== null; // the deck's lighter end screen: the run's XP, one medal line at most
       const c = celebration(app, minimal ? { ...res, xp: run } : res, { mark: h('p', { class: 'done-mark' }, ico('graduation-cap')), subject, say: false });
-      const told = c.nodes.filter((n) => n && !/\b(celebrate-head|done-mark)\b/.test(n.className || ''));
       const skip = /\b(celebrate-head|done-mark|quiet-line|sr)\b/;
       const medal = minimal && c.big && c.big.kind !== 'lesson' ? c.nodes.find((n) => n && !skip.test(n.className || '') && n !== c.goal) : null;
       const live = minimal ? c.nodes.find((n) => n && /\bsr\b/.test(n.className || '')) : null;
@@ -997,7 +996,7 @@ export function renderLesson(app, params, root) {
           live,
         ] : [
           res.xp ? h('p', { class: 'xp-line xp-rise' }, res.bonusXp ? t('lessonBonusLine', res.partXp, res.bonusXp) : `+${res.xp} XP`) : h('p', { class: 'muted' }, t('lessonRetake')),
-          ...told,
+          ...c.nodes.filter((n) => n && !/\b(celebrate-head|done-mark)\b/.test(n.className || '')),
         ],
         next: step,
         onNext: step && through(step.go),
