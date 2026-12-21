@@ -717,7 +717,7 @@ export default {
           kind: 'match',
           pairs: [
             ['Een droger starten na een stop', 'Uren product buiten specificatie terwijl hij opwarmt'],
-            ['Wisselen van sinaasappel- naar appelsap', 'Ongeveer 1,5 keer de inhoud van de lijn gaat naar een lagere kwaliteit'],
+            ['Wisselen van sinaasappel- naar appelsap', 'Ongeveer anderhalve lijninhoud gaat naar een lagere kwaliteit'],
             ['Langere campagnes', 'Minder wissels, maar meer voorraad van elk product'],
             ['De lijn spoelen bij een wissel', 'Spoelwater dat naar het riool gaat'],
           ],
