@@ -1259,6 +1259,38 @@ button.trail-stop { cursor: pointer; }
 .trail-go { --chunk-r: 16px; --chunk: 0 4px 0 color-mix(in srgb, var(--accent) 70%, var(--ink)); height: 56px; border-radius: var(--chunk-r); box-shadow: var(--chunk); }
 .trail-go:active { transform: translateY(4px); box-shadow: none; }
 
+/* Deck pager */
+/* The lesson deck (src/ui/reelpager.js with axis 'x'): the cards lie on each other over one back sheet turned 3deg.
+   The top card is swiped sideways; while the finger drags it follows (inline transform, .deck-drag), on release it
+   springs back on the transition or flies off from where it was let go (.deck-flung). Every class rests at its end
+   state and the keyframes only run from the start, so reduced motion shows the end at once. */
+@keyframes deck-pg-back { from { transform: translateX(-440px) rotate(-14deg); opacity: 0; } }
+@keyframes deck-pg-grow { from { transform: scaleX(var(--grow-from, 0)); } }
+.reel-x { touch-action: pan-y; }
+.reel-x .deck-stack { position: relative; height: 100%; transform: none; transition: none; }
+.reel-x .deck-sheet { position: absolute; inset: 4px 8px 12px; border-radius: var(--radius-lg); border: 1px solid var(--hairline); background: var(--card); transform: rotate(3deg); z-index: 0; }
+.reel-x .reel-card { position: absolute; inset: 4px 8px 12px; height: auto; border-radius: var(--radius-lg); touch-action: pan-y; transition: transform 260ms cubic-bezier(.2,.8,.2,1); }
+.reel-x .reel-card.deck-later, .reel-x .reel-card.deck-gone { visibility: hidden; }
+.reel-x .reel-card.deck-under { z-index: 1; }
+.reel-x .reel-card.deck-top { z-index: 2; }
+.reel-x .reel-card.card-off { z-index: 3; pointer-events: none; }
+.reel-x .reel-card.deck-drag { transition: none; }
+.reel-x .reel-card.card-off.deck-flung { animation: none; transition: transform 450ms cubic-bezier(.2,.8,.2,1), opacity 450ms cubic-bezier(.2,.8,.2,1); }
+.reel-x .reel-card.deck-back { animation: deck-pg-back 450ms cubic-bezier(.2,.8,.2,1); }
+/* the done card is a card in the stack too: the sheet must not show through it */
+.reel-x .reel-card.reel-done { background: var(--card); border: 1px solid var(--hairline); padding: 16px 16px 0; }
+.reel-x .reel-hint { z-index: 4; }
+/* the chunky Verder: 56 high, a darker step under it, pressed it sinks onto it */
+.reel-x .reel-row .btn-chunky { min-height: 56px; border-radius: var(--radius-lg); box-shadow: 0 4px 0 color-mix(in srgb, var(--primary) 70%, var(--ink)); }
+.reel-x .reel-row .btn-chunky:active { transform: translateY(4px); box-shadow: none; }
+/* the lesson's painting on its first read card: the space is kept, so a late or missing picture never moves the text */
+.deck-scene { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-md); background: var(--bg); flex: none; }
+/* Ken peeks up from the card's bottom edge with one line, on the first read card of the lesson only */
+.deck-peek { align-self: stretch; }
+.deck-peek .guide { flex: none; }
+/* the progress line grows when a micro lesson is done (transform only) */
+.screen.lesson.reel-on .part-bar-wrap.grow .part-bar::after { transform-origin: left center; animation: deck-pg-grow 600ms cubic-bezier(.2,.8,.2,1); }
+
 /* ---- v16 flair ----
    Every colour is an existing variable; every duration a motion token. The
    rendered default is the end state, animations only run from the start

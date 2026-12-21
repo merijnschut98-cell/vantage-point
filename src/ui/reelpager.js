@@ -5,6 +5,11 @@
 // or its end (forward). The pager draws no buttons; each card keeps a bottom row for the caller.
 // Touch uses touch events (they keep coming while the browser scrolls a card, pointer events do not);
 // a mouse or pen uses pointer events. The CSS sets touch-action: pan-y and overscroll-behavior: contain.
+// Deck (plan 2026-12-21, Task 6): with axis 'x' the cards are a stack. A left swipe sends the top card off
+// (.card-off) and the next one rises (.card-rise); a right swipe brings the last one back (.deck-back). While
+// a finger drags sideways the top card follows it (transform only); on release it leaves or springs back.
+// Every class rests at its end state, so reduced motion needs no timer and nothing waits on an event.
+// beforeNext(i) may take a forward gesture or key (the answer sheet: it acts as the sheet's button).
 import { h } from './dom.js';
 
 export const SWIPE_PX = 48; // the distance of a swipe
@@ -33,41 +38,78 @@ function typing(doc, e) {
   return false;
 }
 
-export function reelPager(app, { onLeave, onEnter } = {}) {
+export const FOLLOW_PX = 8; // a drag decides between sideways (the card follows) and up-down (the card scrolls)
+
+// Restart a CSS animation class: off, a reflow, on again.
+const restart = (c, cls) => { c.classList.remove(cls); void c.offsetWidth; c.classList.add(cls); };
+
+export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y' } = {}) {
   const t = app.t;
   const reduced = reducedMotion();
+  const sideways = axis === 'x';
   const cards = [];
   const locked = new Set();
   let cur = 0;
   let dead = false;
   let blockTimer = null;
   let lastWheel = 0;
-  let start = null; // { y, time, edgeUp, edgeDown }
+  let start = null; // { x, y, time, edgeUp, edgeDown, lock: null | 'x' | 'y' }
 
-  const track = h('div', { class: 'reel-track' });
+  const track = h('div', { class: `reel-track${sideways ? ' deck-stack' : ''}` },
+    sideways ? h('div', { class: 'deck-sheet', 'aria-hidden': 'true' }) : null);
   const hint = h('p', { class: 'reel-hint small', 'aria-live': 'polite' });
-  const el = h('div', { class: `reel${reduced ? ' reel-still' : ''}` }, track, hint);
+  const el = h('div', { class: `reel${sideways ? ' reel-x' : ''}${reduced ? ' reel-still' : ''}` }, track, hint);
 
-  const apply = (instant) => {
-    if (instant && !reduced) el.classList.add('reel-instant');
-    track.style.transform = `translateY(${cur * -100}%)`;
+  // The stack: the top card, the one under it, the cards gone off to the left and the ones still to come.
+  // move: { from, dir, flung } for an animated change, null for a jump or the first draw.
+  const stack = (move) => {
+    cards.forEach((c, i) => {
+      for (const k of ['deck-top', 'deck-under', 'deck-later', 'deck-gone']) c.classList.remove(k);
+      if (i !== cur) { c.classList.remove('card-rise'); c.classList.remove('deck-back'); }
+      if (i < cur) {
+        c.classList.add('card-off');
+        if (!move || i !== move.from) c.classList.add('deck-gone'); // only the card that just left is seen leaving
+      } else {
+        c.classList.remove('card-off');
+        c.classList.remove('deck-flung');
+        c.classList.add(i === cur ? 'deck-top' : i === cur + 1 ? 'deck-under' : 'deck-later');
+      }
+    });
+    if (!move) { const c = cards[cur]; if (c) { c.classList.remove('card-rise'); c.classList.remove('deck-back'); } return; }
+    const top = cards[cur];
+    if (move.dir > 0) {
+      if (move.flung) cards[move.from].classList.add('deck-flung'); // it flies on from where the finger let go
+      top.classList.remove('deck-back');
+      restart(top, 'card-rise');
+    } else {
+      top.classList.remove('card-rise');
+      restart(top, 'deck-back');
+    }
+  };
+
+  const apply = (instant, move = null) => {
+    if (sideways) stack(instant ? null : move);
+    else {
+      if (instant && !reduced) el.classList.add('reel-instant');
+      track.style.transform = `translateY(${cur * -100}%)`;
+    }
     cards.forEach((c, i) => {
       if (i === cur) { c.removeAttribute('aria-hidden'); c.removeAttribute('inert'); } else { c.setAttribute('aria-hidden', 'true'); c.setAttribute('inert', ''); }
     });
-    if (instant && !reduced) {
+    if (!sideways && instant && !reduced) {
       // let the jump paint without a slide, then the slide is back for the next change
       (typeof requestAnimationFrame === 'function' ? requestAnimationFrame : (f) => f())(() => el.classList.remove('reel-instant'));
     }
   };
 
-  function go(i, { instant = false } = {}) {
+  function go(i, { instant = false, flung = false } = {}) {
     if (dead || !cards.length) return;
     const to = Math.max(0, Math.min(cards.length - 1, i));
     if (to === cur) return;
     const from = cur;
     if (onLeave) onLeave(from);
     cur = to;
-    apply(instant);
+    apply(instant, { from, dir: to > from ? 1 : -1, flung });
     if (onEnter) onEnter(to);
   }
 
@@ -83,6 +125,7 @@ export function reelPager(app, { onLeave, onEnter } = {}) {
     }, BLOCK_MS);
   }
 
+  // The button's way on (the caller's Verder): the lock holds, nothing else is asked.
   function next() {
     if (dead || cur >= cards.length - 1) return;
     if (locked.has(cur)) { block(); return; }
@@ -92,34 +135,83 @@ export function reelPager(app, { onLeave, onEnter } = {}) {
     if (dead || cur <= 0) return;
     go(cur - 1);
   }
-  const page = (dir) => (dir > 0 ? next() : prev());
+  // A gesture, key or wheel forward: the caller may take it first (the answer sheet's button).
+  function forward(flung = false) {
+    if (dead) return;
+    if (beforeNext && beforeNext(cur)) return;
+    if (cur >= cards.length - 1) return;
+    if (locked.has(cur)) { block(); return; }
+    go(cur + 1, { flung });
+  }
+  const page = (dir, flung = false) => (dir > 0 ? forward(flung) : prev());
 
   // ---- gestures
-  const begin = (y) => {
-    const card = cards[cur];
-    start = card ? { y, time: now(), edgeUp: atEdge(card, -1), edgeDown: atEdge(card, 1) } : null;
+  const topCard = () => cards[cur];
+  // The top card back in place: no inline transform, the standard transition springs it back.
+  const settle = () => {
+    const c = topCard();
+    if (!c) return;
+    c.classList.remove('deck-drag');
+    if (c.style.transform) c.style.transform = '';
   };
-  const finish = (y) => {
+  const begin = (x, y) => {
+    const card = topCard();
+    start = card ? { x, y, time: now(), edgeUp: atEdge(card, -1), edgeDown: atEdge(card, 1), lock: null } : null;
+  };
+  // Sideways: once the drag is clearly sideways the top card follows the finger (a little only where it cannot go).
+  const follow = (x, y) => {
+    const s = start;
+    if (!s || dead || !sideways) return;
+    const dx = x - s.x;
+    const dy = y - s.y;
+    if (!s.lock && Math.max(Math.abs(dx), Math.abs(dy)) >= FOLLOW_PX) s.lock = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    if (s.lock !== 'x' || reduced) return;
+    const c = topCard();
+    if (!c) return;
+    const stuck = dx < 0 ? (locked.has(cur) || cur >= cards.length - 1) : cur <= 0;
+    const d = Math.round(stuck ? dx / 3 : dx);
+    c.classList.add('deck-drag');
+    c.style.transform = d ? `translateX(${d}px) rotate(${Math.round(d / 2) / 10}deg)` : '';
+  };
+  const finish = (x, y) => {
     const s = start;
     start = null;
     if (!s || dead) return;
-    const dy = s.y - y; // positive: the finger moved up, so forward
     const dt = Math.max(1, now() - s.time);
-    const far = Math.abs(dy) >= SWIPE_PX;
-    const flick = Math.abs(dy) >= FLICK_PX && Math.abs(dy) / dt >= FLICK_SPEED;
-    if (!far && !flick) return;
+    const swipe = (d) => Math.abs(d) >= SWIPE_PX || (Math.abs(d) >= FLICK_PX && Math.abs(d) / dt >= FLICK_SPEED);
+    if (sideways) {
+      const dx = x - s.x;
+      const dy = y - s.y;
+      const lock = s.lock || (Math.abs(dx) > Math.abs(dy) ? 'x' : 'y');
+      const moved = !!(topCard() && topCard().classList.contains('deck-drag'));
+      settle();
+      if (lock !== 'x' || !swipe(dx)) return;
+      page(dx < 0 ? 1 : -1, moved); // a left swipe goes forward
+      return;
+    }
+    const dy = s.y - y; // positive: the finger moved up, so forward
+    if (!swipe(dy)) return;
     if (dy > 0 ? s.edgeDown : s.edgeUp) page(dy > 0 ? 1 : -1);
   };
-  const onTouchStart = (e) => { const p = e.touches && e.touches[0]; if (p) begin(p.clientY); };
-  const onTouchEnd = (e) => { const p = e.changedTouches && e.changedTouches[0]; if (p) finish(p.clientY); };
-  const onTouchCancel = () => { start = null; };
-  const onPointerDown = (e) => { if (e.pointerType === 'mouse' || e.pointerType === 'pen') begin(e.clientY); };
-  const onPointerUp = (e) => { if (e.pointerType === 'mouse' || e.pointerType === 'pen') finish(e.clientY); };
+  const pt = (p) => [p.clientX || 0, p.clientY || 0];
+  const onTouchStart = (e) => { const p = e.touches && e.touches[0]; if (p) begin(...pt(p)); };
+  const onTouchMove = (e) => { const p = e.touches && e.touches[0]; if (p) follow(...pt(p)); };
+  const onTouchEnd = (e) => { const p = e.changedTouches && e.changedTouches[0]; if (p) finish(...pt(p)); };
+  const onTouchCancel = () => { start = null; settle(); };
+  const byPointer = (e) => e.pointerType === 'mouse' || e.pointerType === 'pen';
+  const onPointerDown = (e) => { if (byPointer(e)) begin(...pt(e)); };
+  const onPointerMove = (e) => { if (byPointer(e) && start) follow(...pt(e)); };
+  const onPointerUp = (e) => { if (byPointer(e)) finish(...pt(e)); };
   const onWheel = (e) => {
-    if (dead || !e.deltaY || Math.abs(e.deltaY) < 4) return;
-    const dir = e.deltaY > 0 ? 1 : -1;
+    if (dead) return;
+    const dX = e.deltaX || 0;
+    const dY = e.deltaY || 0;
+    // sideways: only a sideways wheel pages, an up-down one scrolls the card
+    const delta = sideways ? (Math.abs(dX) > Math.abs(dY) ? dX : 0) : dY;
+    if (!delta || Math.abs(delta) < 4) return;
+    const dir = delta > 0 ? 1 : -1;
     const card = cards[cur];
-    if (card && !atEdge(card, dir)) return; // the card's own text scrolls first
+    if (!sideways && card && !atEdge(card, dir)) return; // the card's own text scrolls first
     if (e.preventDefault) e.preventDefault();
     const t0 = now();
     const quiet = t0 - lastWheel >= WHEEL_MS;
@@ -128,8 +220,11 @@ export function reelPager(app, { onLeave, onEnter } = {}) {
   };
   const onKey = (e) => {
     if (dead || !el.isConnected || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
-    const dir = e.key === 'ArrowDown' || e.key === 'PageDown' ? 1 : e.key === 'ArrowUp' || e.key === 'PageUp' ? -1 : 0;
+    const fwd = sideways ? ['ArrowRight', 'PageDown'] : ['ArrowDown', 'PageDown'];
+    const bwd = sideways ? ['ArrowLeft', 'PageUp'] : ['ArrowUp', 'PageUp'];
+    const dir = fwd.includes(e.key) ? 1 : bwd.includes(e.key) ? -1 : 0;
     if (!dir || typing(document, e)) return;
+    if (sideways) { if (e.preventDefault) e.preventDefault(); page(dir); return; }
     const card = cards[cur];
     if (card && !atEdge(card, dir)) { // long text: the key scrolls it first
       if (e.preventDefault) e.preventDefault();
@@ -141,9 +236,11 @@ export function reelPager(app, { onLeave, onEnter } = {}) {
   };
 
   el.addEventListener('touchstart', onTouchStart, { passive: true });
+  el.addEventListener('touchmove', onTouchMove, { passive: true });
   el.addEventListener('touchend', onTouchEnd, { passive: true });
   el.addEventListener('touchcancel', onTouchCancel, { passive: true });
   el.addEventListener('pointerdown', onPointerDown);
+  el.addEventListener('pointermove', onPointerMove);
   el.addEventListener('pointerup', onPointerUp);
   el.addEventListener('pointercancel', onTouchCancel);
   el.addEventListener('wheel', onWheel, { passive: false });
@@ -168,7 +265,7 @@ export function reelPager(app, { onLeave, onEnter } = {}) {
       dead = true;
       if (blockTimer) { clearTimeout(blockTimer); blockTimer = null; }
       document.removeEventListener('keydown', onKey);
-      for (const [type, fn] of [['touchstart', onTouchStart], ['touchend', onTouchEnd], ['touchcancel', onTouchCancel], ['pointerdown', onPointerDown], ['pointerup', onPointerUp], ['pointercancel', onTouchCancel], ['wheel', onWheel]]) el.removeEventListener(type, fn);
+      for (const [type, fn] of [['touchstart', onTouchStart], ['touchmove', onTouchMove], ['touchend', onTouchEnd], ['touchcancel', onTouchCancel], ['pointerdown', onPointerDown], ['pointermove', onPointerMove], ['pointerup', onPointerUp], ['pointercancel', onTouchCancel], ['wheel', onWheel]]) el.removeEventListener(type, fn);
     },
   };
 }

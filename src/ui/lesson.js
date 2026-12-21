@@ -19,6 +19,8 @@ import { reelOn, reelCards, firstCardOf, gated } from '../core/reel.js';
 import { reelPager } from './reelpager.js';
 import { levelUpStep } from './levelup.js';
 import { trailModel, lessonTrail } from './lessontrail.js';
+import { sceneFor, FALLBACK_SCENE } from '../core/scenes.js';
+import { guideSays } from './guide.js';
 import { badgeName } from '../core/badges.js';
 import { goalProgress } from '../core/flair.js';
 import { cheerOn, play as playCue } from '../core/sound.js';
@@ -137,11 +139,14 @@ export const partFilmText = (part) => [...(part.teach || []), ...(part.example ?
 // The bar of a split lesson: one short segment per micro lesson, done ones filled, the current one
 // marked. A done segment is a button back to that part (a review: no XP the second time).
 // current: the index, or null on the finish moment (the one just done shows as done).
-export function partBar(t, parts, doneSet, current, onJump = null) {
+// grewFrom (the deck): the number of parts done before; the line then grows from there (CSS, transform only).
+export function partBar(t, parts, doneSet, current, onJump = null, { grewFrom = null } = {}) {
   const aria = current != null ? t('partOfTitle', current + 1, parts.length, parts[current].title) : t('partsLabel');
   const done = parts.filter((p) => doneSet.has(p.id)).length;
   const share = parts.length ? Math.round((done / parts.length) * 1000) / 1000 : 0;
-  return h('div', { class: 'part-bar-wrap', style: `--done: ${share}` },
+  const grow = grewFrom != null && done > grewFrom;
+  const from = grow ? Math.round((grewFrom / done) * 1000) / 1000 : 0;
+  return h('div', { class: `part-bar-wrap${grow ? ' grow' : ''}`, style: `--done: ${share}${grow ? `; --grow-from: ${from}` : ''}` },
     h('ol', { class: 'part-bar', 'aria-label': aria }, parts.map((p, i) => {
       const state = i === current ? 'current' : doneSet.has(p.id) ? 'done' : 'todo';
       const inner = onJump && state === 'done'
@@ -460,6 +465,16 @@ export function renderLesson(app, params, root) {
     }
 
 
+    // The lesson's painting (deck): its own, else the module's, else the mountain; when all fail the image goes,
+    // its box was never in the way of the text (alt is empty: decoration).
+    function sceneImg() {
+      const chain = [...new Set([sceneFor(moduleId, lesson.id), sceneFor(moduleId), FALLBACK_SCENE])];
+      let n = 0;
+      const img = h('img', { class: 'deck-scene', src: chain[0], alt: '', draggable: 'false', decoding: 'async' });
+      img.addEventListener('error', () => { n += 1; if (n < chain.length) img.setAttribute('src', chain[n]); else img.hidden = true; });
+      return img;
+    }
+
     // ---- The lesson reel (design 2026-12-16): a split lesson of a pilot module as full-screen cards ----
     // Read cards, then one question card per micro lesson, then the next micro lesson. The progress line is
     // the part bar (a segment fills when its whole micro lesson is done). Cards are built when first entered
@@ -495,6 +510,7 @@ export function renderLesson(app, params, root) {
       const strips = {}; // card index -> what the micro lesson before it earned
       let lastRes = null;
       let barEl = null;
+      let barDone = doneAtOpen.size; // the parts done when the line was last drawn: it grows from there
       let entered = 0;
       let pager = null;
 
@@ -527,8 +543,17 @@ export function renderLesson(app, params, root) {
         const i = c.kind === 'pre' ? 0 : c.part;
         return i == null || doneSet().has(partIds[i]) ? null : i;
       };
-      const makeBar = () => partBar(t, parts, doneSet(), curPart(), (i) => pager.go(firstCardOf(cards, i)));
-      const refreshBar = () => { if (!barEl) return; const n = makeBar(); barEl.replaceWith(n); barEl = n; };
+      const makeBar = (grewFrom = null) => partBar(t, parts, doneSet(), curPart(), (i) => pager.go(firstCardOf(cards, i)), { grewFrom });
+      const refreshBar = () => {
+        if (!barEl) return;
+        const now = doneSet().size;
+        const n = makeBar(now > barDone ? barDone : null);
+        barDone = now;
+        barEl.replaceWith(n);
+        barEl = n;
+      };
+      // The deck's first read card: the lesson's painting on top, Ken peeking up at the bottom with one line.
+      const firstRead = cards.findIndex((c) => c.kind === 'teach' || c.kind === 'film');
 
       const stripNode = (s) => {
         const goal = s.goalReached ? goalProgress(app.state, app.today()) : null;
@@ -583,7 +608,7 @@ export function renderLesson(app, params, root) {
         let row = null;
         if (c.kind !== 'done') {
           const prevBtn = i > 0 ? h('button', { type: 'button', class: 'btn btn-quiet reel-prev', onclick: () => pager.prev() }, ico('chevron-left'), ' ', t('reelBack')) : null;
-          const nextBtn = h('button', { type: 'button', class: 'btn btn-primary reel-next', hidden: locked, onclick: () => pager.next() }, t('reelNext'));
+          const nextBtn = h('button', { type: 'button', class: 'btn btn-primary btn-chunky reel-next', hidden: locked, onclick: () => pager.next() }, t('reelNext'));
           nextBtns[i] = nextBtn;
           row = h('div', { class: 'reel-row' }, prevBtn, nextBtn);
         }
@@ -630,11 +655,34 @@ export function renderLesson(app, params, root) {
           el.classList.add('reel-done');
           body.push(doneView(lastRes || { xp: 0, partXp: 0, bonusXp: 0, badges: [], medals: [], speakMedals: [], titles: [], goalReached: false }));
         }
-        el.replaceChildren(...body.filter(Boolean), ...(row ? [row] : []));
+        let peek = null;
+        if (i === firstRead) {
+          body.unshift(sceneImg());
+          peek = guideSays(app.state, { mood: 'peek', size: 72, line: t('deckPeek') });
+          if (peek) {
+            peek.classList.add('deck-peek');
+            const wolf = peek.querySelector('.guide');
+            if (wolf) wolf.classList.add('ken-peek-up'); // never with flip (guide.js)
+          }
+        }
+        el.replaceChildren(...body.filter(Boolean), ...(peek ? [peek] : []), ...(row ? [row] : []));
         if (strips[i]) attachStrip(i);
       }
 
+      // The answer sheet is up: a forward swipe or key does what its button does (the next question, or on the
+      // last one the sheet goes and Verder shows); the card stays. Verder itself is never taken.
+      const sheetBtn = (i) => {
+        const b = els[i] && els[i].querySelector('.answer-sheet .btn-chunky');
+        return b && !b.disabled ? b : null;
+      };
       pager = reelPager(app, {
+        axis: 'x',
+        beforeNext(i) {
+          const b = sheetBtn(i);
+          if (!b) return false;
+          b.click();
+          return true;
+        },
         onLeave(i) {
           // a film never plays on under another card, a recording stops with its card
           closeFilms();
