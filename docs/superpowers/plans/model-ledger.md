@@ -745,3 +745,30 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 21 Dec | Flashcards Task 1 review | sonnet | - | - | - | approved, 2 Minor |
 | 21 Dec | Flashcards Task 2 build + opus review | sonnet / opus | 7 | 1.7 min | 100k | approved, 2 Minor |
 | 21 Dec | Release-0 final review | opus | 53 | 8.2 min | 250k | ready to push, I1 fix wave |
+| 21 Dec | Release-0 I1 fix (slotTargets) | sonnet | 6 | 2.7 min | 95k | done |
+| 21 Dec | Release-0 smoke regression debug + fix | opus | 19 | 8.3 min | 151k | fixed, pushed |
+| 21 Dec | Flashcards Tasks 2-9 builds and reviews | sonnet / opus | - | - | - | all approved, 3 fix rounds |
+| 2026-12-21 | Flashcards Task 11 check kinds + fix | sonnet | — | — | 149k (fix round) | complete, review clean |
+| 2026-12-21 | Flashcards Task 12 reel flash quiz | sonnet | 28 | 7.5 min | 162k | complete; opus review clean, 5 Minor |
+| 2026-12-21 | Review Flashcards Task 12 | opus | 12 | 2.1 min | 137k | approved, 5 Minor |
+| 2026-12-21 | Flashcards Task 13 remove sheet/recap/inline | sonnet | 14 | 2.2 min | 124k | built, review pending |
+| 2026-12-21 | Review Flashcards Task 13 | opus | — | — | — | approved, 3 Minor |
+| 2026-12-21 | Flashcards Task 14 quiet row + header | sonnet | 8 | 1.4 min | 106k | built, review pending |
+| 2026-12-21 | Review Flashcards Task 14 | sonnet | 7 | 0.6 min | 107k | approved, 3 Minor |
+| 2026-12-21 | Flashcards Task 14 fix round | sonnet | 21 | 2.5 min | 125k | complete |
+| 2026-12-21 | Flashcards Task 15 guess + open card | sonnet | 15 | 3 min | 126k | built |
+| 2026-12-21 | Review Flashcards Task 15 | sonnet | 9 | 1 min | 120k | changes needed, 1 Important |
+| 2026-12-21 | Flashcards Task 15 fix round | sonnet | 3 | 1.1 min | 130k | complete |
+| 2026-12-21 | Flashcards Task 16 trail stop | sonnet | 8 | 2.5 min | 112k | built |
+| 2026-12-21 | Review Flashcards Task 16 | sonnet | — | — | — | approved, 2 Minor |
+| 2026-12-21 | Flashcards Task 17 repeat series | sonnet | — | — | — | built |
+| 2026-12-21 | Review Flashcards Task 17 | opus | — | — | — | approved, 6 Minor |
+| 2026-12-21 | Flashcards Task 18 end screen | sonnet | — | — | — | built |
+| 2026-12-21 | Review Flashcards Task 18 | sonnet | 8 | 1 min | 116k | changes needed, 1 Important |
+| 2026-12-21 | Flashcards Task 18 fix round | sonnet | 6 | 1.2 min | 135k | complete |
+| 2026-12-21 | Flashcards Task 19 e2e micro | sonnet | — | — | — | built, e2e green |
+| 2026-12-21 | Review Flashcards Task 19 | sonnet | 16 | 1.5 min | 141k | approved, 6 Minor |
+| 2026-12-21 | Flashcards Task 19 e2e + fix round | sonnet | 52 | 25 min | 225k | complete, e2e micro green |
+| 2026-12-21 | Flashcards Task 20 e2e look + screenshots | sonnet | 34 | 26.6 min | 148k | built |
+| 2026-12-21 | Review Flashcards Task 20 | sonnet | — | — | — | approved, 5 Minor |
+| 2026-12-21 | Flashcards final whole-branch review | opus | 47 | 6.3 min | 232k | ready to ship, 0 C/0 I, 3 Minor |
