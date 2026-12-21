@@ -110,6 +110,10 @@
     "eng.industry40.stack#r0": "400 / 10,400 = 3.8% two-step sum (the gap between PLC cycles and booked parts, then its share), now: which of the PLC and ERP numbers is wrong (neither: they count different things, so agree which counts for which KPI)",
     "eng.industry40.mes#r0": "79.4% performance sum (10,000 packs in 7 hours at an ideal 2.0 s), now: what the performance rate compares (real output against the output the ideal cycle time allows)",
     "eng.industry40.case#r0": "€120 x 25 machines x 12 months = €36,000 sum, now: why a licence paid per machine per month belongs in the business case (it returns yearly and over three to five years can exceed the hardware)",
-    "eng.industry40.vision#r0": "199 false rejects sum (20,000 parts, 0.5% defects, 98% caught, 1% false rejects), now: what the rejected parts are when defects are rare (mostly good parts)"
+    "eng.industry40.vision#r0": "199 false rejects sum (20,000 parts, 0.5% defects, 98% caught, 1% false rejects), now: what the rejected parts are when defects are rare (mostly good parts)",
+    "eng.process.types#r0": "num→mc, rewritten read-and-judge (calc rule, 21 Dec)",
+    "eng.process.variables#r0": "num→mc, rewritten read-and-judge (calc rule, 21 Dec)",
+    "eng.process.mass#r1": "num→mc, rewritten read-and-judge (calc rule, 21 Dec)",
+    "eng.process.scaleup#r0": "num→mc, rewritten read-and-judge (calc rule, 21 Dec)"
   }
 }

@@ -86,11 +86,11 @@ export default {
       said: 'What engineers say: “We can push it to 18 cubes an hour (18 m³ per hour), but then we’re right on the minimum hold time. Not without a longer tube.”',
       recall: [
         {
-          q: 'A continuous buffer tank (a tank that evens out flow between two steps) holds on average 8 m³ of product. Product flows through it at a steady 2 m³ per hour. What is the average residence time in the tank, in hours?',
-          number: 4,
-          tolerance: 0.1,
-          unit: 'hours',
-          why: 'Residence time = volume / flow = 8 m³ / 2 m³ per hour = 4 hours.',
+          q: 'A continuous tank must keep its contents for a minimum time. Operations raises the flow through it; the tank stays the same size. What happens to the average residence time?',
+          options: ['It stays the same, because the tank volume has not changed', 'It gets longer, because more liquid has to pass through the tank', 'It gets shorter, and the minimum time may no longer be met', 'It gets shorter for the average, but the fastest liquid is unchanged'],
+          answer: 'It gets shorter, and the minimum time may no longer be met',
+          hint: 'Residence time is volume divided by flow. Which of the two changed?',
+          why: 'Residence time is the tank volume divided by the flow through it. With the volume fixed, more flow means less time for every litre, so a minimum hold time has to be checked again at the new flow.',
         },
         {
           q: 'Which of these is a unit operation?',
@@ -713,12 +713,15 @@ export default {
           why: 'Continuous pays at high volume and few changes. Many recipes and strict lot traceability favour batch, and starting and stopping often is exactly what a continuous plant pays most for.',
         },
         {
-          q: 'Complete the sentence.',
-          kind: 'gap',
-          text: 'A run of the same products before the next change is called a ___.',
-          accept: ['campaign'],
-          choices: ['campaign', 'batch', 'cycle', 'recipe'],
-          why: 'A campaign is a run of the same or similar products one after another, so the line changes or stops less often.',
+          q: 'Match each event on a continuous line to what it costs.',
+          kind: 'match',
+          pairs: [
+            ['Starting a dryer after a stop', 'Hours of off-spec product while it warms up'],
+            ['Changing from orange to apple juice', 'About 1.5 hold-ups of product go to a lower grade'],
+            ['Longer campaigns', 'Fewer changes, but more stock of each product'],
+            ['Rinsing the line at a change', 'Rinse water that goes to the drain'],
+          ],
+          why: 'Every start and every change costs a run-up, a mixed zone or a rinse. Fewer starts and changes, as in a campaign of the same product, means less loss.',
         },
       ],
       situation: {
@@ -836,11 +839,11 @@ export default {
       said: 'What engineers say: “That level transmitter (the level meter that sends its reading to the control room) is set up for water. With syrup it reads half a metre high, so don’t trust the alarm.”',
       recall: [
         {
-          q: 'A pressure gauge on a steam line reads 6 bar(g), gauge pressure. The plant is at sea level, where atmospheric pressure is about 1 bar. What is the absolute pressure, in bar(a)?',
-          number: 7,
-          tolerance: 0.1,
-          unit: 'bar(a)',
-          why: 'Absolute = gauge + atmospheric = 6 + 1 = about 7 bar(a).',
+          q: 'The gauge on a vessel reads 0 bar. Which statement is right?',
+          options: ['The vessel is under vacuum, because the gauge shows nothing', 'There is no pressure inside, so the vessel must be empty', 'The pressure inside is zero absolute, as in a perfect vacuum', 'Inside is at the pressure of the surrounding air'],
+          answer: 'Inside is at the pressure of the surrounding air',
+          hint: 'A gauge shows the difference from the air around it. What is a difference of zero?',
+          why: 'A gauge compares the vessel with the outside air. Zero gauge means no difference: the pressure inside is the air pressure, about 1 bar absolute. A perfect vacuum would read about −1 bar on the gauge.',
         },
         {
           q: 'A flow meter shows 12 m³ per hour of syrup. The recipe works in kilograms per hour. What else do you need to know the mass flow?',
@@ -1581,11 +1584,11 @@ export default {
           answer: 'The solids in the powder: they pass through the dryer unchanged',
         },
         {
-          q: 'One batch uses 2,000 kg of raw material and gives 1,700 kg of good product. What is the yield, in percent?',
-          number: 85,
-          tolerance: 0.5,
-          unit: '%',
-          why: 'Yield = good output / input = 1,700 / 2,000 = 85%.',
+          q: 'Which statement about yield is right?',
+          options: ['Yield counts all mass that leaves the batch, so a closed balance always gives 100%', 'Yield compares the output per hour with the capacity the line was designed for', 'Yield is the share of the input that cannot be found back in the balance', 'Yield counts only good product, so mass that ends in waste or drain lowers it'],
+          answer: 'Yield counts only good product, so mass that ends in waste or drain lowers it',
+          hint: 'Yield is about what you can sell. Does waste count as output?',
+          why: 'Yield is good product out divided by raw material in. Waste, drain and off-spec leave the batch too, but they are not good product, so they lower the yield. A balance that closes only says where everything went.',
         },
         {
           q: 'Over a week, the mass balance of a mixing tank does not close: 6% of the input is missing. What is the right first step?',
@@ -2528,12 +2531,11 @@ export default {
       said: 'What engineers say: “In the lab it’s mixing-limited at worst. In the plant it’s heat-limited, so the dosing rate is set by the jacket.”',
       recall: [
         {
-          q: 'A vessel is scaled up 3 times in every dimension, keeping the same shape. By what factor does its volume grow?',
-          number: 27,
-          tolerance: 0.1,
-          unit: 'times',
-          hint: 'Volume grows with the scale factor to the third power.',
-          why: 'Volume grows with size cubed: 3 × 3 × 3 = 27.',
+          q: 'A vessel is made larger in every dimension, with the same shape. Which of these grows fastest with size?',
+          options: ['Its height, in direct proportion to the size', 'Its volume, with the size to the third power', 'Its wall area, with the size to the second power', 'The three grow equally fast, because the shape stays the same'],
+          answer: 'Its volume, with the size to the third power',
+          hint: 'A length counts once, an area twice and a volume three times.',
+          why: 'Height grows with the size, wall area with its square and volume with its cube. The same shape does not make them grow equally, and that is why the cooling surface per kg of product falls at scale.',
         },
         {
           q: 'The same vessel, scaled up 3 times in every dimension: what happens to the wall area per m³ of volume?',
