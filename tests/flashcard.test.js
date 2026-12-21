@@ -70,3 +70,13 @@ test('backFace: a labelled group; Ken cheers on a first try, sits on a retry, is
   const off = app(); off.state.settings.guide = false;
   assert.equal(backFace(off, { result: 'first', heading: 'Goed' }).querySelector('img.guide'), null);
 });
+test('flipTo resets the scroll of the reel card and of the reel around it, so the back opens at its top', () => {
+  setReduce(true);
+  const host = h('div', { class: 'fc' }, h('div', { class: 'fc-face' }));
+  const card = h('section', { class: 'reel-card' }, host);
+  const reel = h('div', { class: 'reel' }, card);
+  card.scrollTop = 80; reel.scrollTop = 36;
+  flipTo(host, h('div', { class: 'fc-face' }));
+  assert.equal(card.scrollTop, 0); assert.equal(reel.scrollTop, 0);
+  setReduce(false);
+});

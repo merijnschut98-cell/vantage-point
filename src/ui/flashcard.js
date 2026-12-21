@@ -27,13 +27,15 @@ export function flipTo(host, back, { confirm = true, onShown = null } = {}) {
   const finish = (cls) => {
     host.replaceChildren(back);
     back.classList.add(cls);
-    const card = typeof host.closest === 'function' ? host.closest('.reel-card') : null;
-    if (card) card.scrollTop = 0;
     let focused = false;
     if (wasInside) {
       const title = back.querySelector('.fc-title');
       if (title && typeof title.focus === 'function') { title.focus({ preventScroll: true }); focused = true; }
     }
+    // The back opens at its top: the card, and the reel around it (overflow hidden, but a tap or focus on a low option can scroll it).
+    const up = (sel) => { const n = typeof host.closest === 'function' ? host.closest(sel) : null; if (n) n.scrollTop = 0; };
+    up('.reel-card');
+    up('.reel');
     if (typeof onShown === 'function') onShown({ focused });
   };
   if (reducedMotion()) { finish('fc-fade'); return; }

@@ -839,6 +839,9 @@ const flashSection = (width) => async ({ browser, server, out }) => {
     check((await page.locator(`${CUR} .fc-xp`).textContent()).trim() === '+1 XP', 'a right answer on try 2 shows +1 XP');
     check((await page.locator(`${CUR} .fc-note`).textContent()).includes('komt aan het eind'), 'the comes-back line is on the back');
     check(await page.locator(`${CUR} button:visible`).filter({ hasText: /^Verder$/ }).count() === 1, 'exactly one visible Verder in the card');
+    await page.waitForTimeout(500);
+    const top = await page.evaluate(() => { const c = document.querySelector('.reel-card:not([aria-hidden])'); const r = document.querySelector('.reel'); return { card: c.scrollTop, reel: r.scrollTop, top: c.getBoundingClientRect().top }; });
+    check(top.card === 0 && top.reel === 0 && top.top >= 0, `the back opens at its top (card scroll ${top.card}, reel scroll ${top.reel}, card top ${Math.round(top.top)})`);
     await shot('back-retry');
     await play(page, { front: async (info) => { await lay(info, 'front'); return 'stop'; } });
     await answerQ(page, 'right');
