@@ -124,6 +124,9 @@
     "eng.reliability.weibull#r0": "63.2% share sum (what share of units has failed at eta, 20,000 h), now: how to read a supplier claim that eta of 20,000 hours is a life to count on (a clear majority of the seals has failed by then, so it is no age to plan on)",
     "eng.reliability.criticality#r0": "72,000 euro expected downtime cost sum (18 hours x 4,000 euro margin per hour), now: how to set a production consequence score that a shift leader gives from memory when the downtime log is at hand (check the log for how long the line stood still at the machine's stops, not how often it stopped, a memory or a room average)",
     "eng.reliability.rcm#r1": "3 weeks measurement interval sum (half of a 6-week P-F interval), now: whether to take a yearly-fee contract for vibration visits every two weeks on a fan belt that gives four weeks of warning but costs only a cheap, harmless belt swap when it snaps (turn it down: possible but not worth doing, as a year of visits costs more than the failures it prevents)",
-    "eng.reliability.program#r0": "2.4 hours hands-on sum (8 h x 30% wrench time), now: what to do when wrench time is about 30% and the manager wants more technicians (find where the rest of the shift goes and fix it through planning first)"
+    "eng.reliability.program#r0": "2.4 hours hands-on sum (8 h x 30% wrench time), now: what to do when wrench time is about 30% and the manager wants more technicians (find where the rest of the shift goes and fix it through planning first)",
+    "eng.mechanics.forces#r0": "250 kg to 2,452.5 N weight sum, now: why a kg figure on a hoist cannot be compared straight with a kN rating on a data sheet (a mass must be turned into a force first)",
+    "eng.mechanics.stress#r0": "20 kN on 400 mm2 = 50 MPa sum, now: where a bar with a thick body and a thin neck carries the highest stress (at the neck, the same pull over the least material)",
+    "eng.mechanics.strength#r0": "355 / 142 = 2.5 safety factor sum, now: which question comes first when a supplier calls a hoist frame safe on a factor of 2 (against what, yield or breaking, and on which load, static or dynamic)"
   }
 }

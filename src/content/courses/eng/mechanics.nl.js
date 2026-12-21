@@ -115,12 +115,16 @@ export default {
       said: 'Wat engineers zeggen: “Het is maar vijftig kilo, maar hij hangt tachtig centimeter uit de muur en hij trilt. Reken die bouten na.”',
       recall: [
         {
-          q: 'Een last heeft een massa van 250 kg. Met g = 9,81 m/s²: wat is het gewicht, in newton?',
-          number: 2452.5,
-          tolerance: 10,
-          unit: 'N',
-          hint: 'Vermenigvuldig de massa in kg met de valversnelling.',
-          why: '250 × 9,81 = 2.452,5 N.',
+          q: 'Een datasheet geeft in kilonewton de maximale trekkracht die een bout van een beugel mag dragen. De takel die eraan moet hangen is gelabeld in kilogram, en een collega vergelijkt de twee getallen rechtstreeks. Wat klopt daar niet aan?',
+          options: [
+            'Een kilogramgetal is geen kracht: reken het eerst om naar newton',
+            'Niets: kilogram en kilonewton zijn dezelfde eenheid, in twee maten',
+            'Het label is al een gewicht, dus je moet het eerst door 9,81 delen',
+            'Niets bij een takel in rust: krachten tellen pas mee zodra de last beweegt',
+          ],
+          answer: 'Een kilogramgetal is geen kracht: reken het eerst om naar newton',
+          hint: 'Wat geeft de datasheet, en wat geeft het label?',
+          why: 'Belastingen zijn krachten in N of kN; een label in kg geeft een massa, de hoeveelheid materiaal. Die wordt via de zwaartekracht een kracht (ongeveer 1 kN per 100 kg) voordat je hem naast een krachtwaarde kunt leggen.',
         },
         {
           q: 'Een bout moet met 60 Nm worden aangedraaid. De monteur pakt een sleutel die twee keer zo lang is. Wat klopt?',
@@ -335,12 +339,16 @@ export default {
       said: 'Wat engineers zeggen: “Sterkte is het probleem niet, stijfheid wel. Hogesterktestaal helpt niks; we hebben een hoger profiel nodig.”',
       recall: [
         {
-          q: 'Een staaf met een doorsnede van 400 mm² draagt een trekkracht van 20 kN. Wat is de spanning, in MPa (N/mm²)?',
-          number: 50,
-          tolerance: 0.5,
-          unit: 'MPa',
-          hint: 'Reken kN om naar N en deel door de doorsnede in mm².',
-          why: '20.000 N / 400 mm² = 50 N/mm² = 50 MPa.',
+          q: 'Een ronde staaf draagt een trekkracht. Hij is dik aan beide uiteinden en heeft in het midden een dunne gedraaide hals. Waar is de spanning het hoogst, en dus waar bezwijkt de staaf het eerst?',
+          options: [
+            'Bij de dikke uiteinden, want daar zit het meeste materiaal dat getrokken wordt',
+            'Overal gelijk, want één kracht trekt door de hele staaf heen',
+            'Bij de hals, want daar wordt de trek verdeeld over het minste materiaal',
+            'Bij het uiteinde het dichtst bij de last, want daar komt de trek de staaf in',
+          ],
+          answer: 'Bij de hals, want daar wordt de trek verdeeld over het minste materiaal',
+          hint: 'Volg de trek langs de staaf: wat verandert er van plek tot plek?',
+          why: 'De kracht is overal in de staaf gelijk, maar spanning is kracht per oppervlak. De hals heeft de kleinste doorsnede, dus daar draagt elk stukje materiaal het meest.',
         },
         {
           q: 'Een monteur trekt een stalen staaf een stukje uit en laat los: hij veert helemaal terug naar zijn oude lengte. Wat zegt dat?',
@@ -976,12 +984,16 @@ export default {
       said: 'Wat engineers zeggen: “Het gaat er niet om of hij breekt. Bij die belasting gaat hij vloeien, en dan is hij hoe dan ook afgekeurd.”',
       recall: [
         {
-          q: 'Een onderdeel van S355 (vloeigrens 355 MPa) heeft een werkspanning van 142 MPa. Wat is de veiligheidsfactor tegen vloeien?',
-          number: 2.5,
-          tolerance: 0.02,
-          unit: '',
-          hint: 'Deel de vloeigrens door de werkspanning.',
-          why: '355 / 142 = 2,5.',
+          q: 'Een leverancier schrijft dat een hijsframe een veiligheidsfactor van 2 heeft en noemt het daarom veilig. Welke vraag stel je als eerste?',
+          options: [
+            'Of de staalsoort op de tekening vermeld staat, en bij welke leverancier het staal is ingekocht',
+            'Of hij gerekend is vanaf het begin van blijvend buigen of vanaf het breken, en bij welke last',
+            'Of de plaat wel dik genoeg is gekozen, en of de lasnaden na het lassen glad zijn geslepen',
+            'Of hij hoger ligt dan de waarden die in de branche gangbaar zijn, en met welke marge',
+          ],
+          answer: 'Of hij gerekend is vanaf het begin van blijvend buigen of vanaf het breken, en bij welke last',
+          hint: 'Een getal zegt weinig: wat moet erbij?',
+          why: 'Een factor zegt weinig zolang je niet weet waartegen hij gemeten is (het begin van blijvend buigen of het breken) en bij welke last (het statische gewicht of de dynamische last).',
         },
         {
           q: 'Een monteur vervangt een bout van klasse 10.9 door een bout van klasse 8.8, “want die lag in de la”. Wat gaat daarmee omlaag?',
@@ -1633,12 +1645,16 @@ export default {
       said: 'Wat engineers zeggen: “Het certificaat is goed, maar drie staven hebben geen chroom. Iemand heeft de stellingen door elkaar gehaald.”',
       recall: [
         {
-          q: 'Een PMI-controle op 120 binnenkomende rvs-staven vindt er 8 die 304 zijn in plaats van 316. Welk deel van de staven is fout, in %?',
-          number: 6.67,
-          tolerance: 0.1,
-          unit: '%',
-          hint: 'Deel de foute staven door alle gecontroleerde staven en maak er een percentage van.',
-          why: '8 / 120 = 0,0667 = 6,67%.',
+          q: 'Drie certificaten voor drie verschillende smelten 42CrMo4 tonen dezelfde vloeigrens en treksterkte, tot op het laatste cijfer. Wat wijst dat aan?',
+          options: [
+            'De drie smelten komen waarschijnlijk uit één oven, dus gelijke uitkomsten zijn te verwachten',
+            'De waarden zijn waarschijnlijk gekopieerd in plaats van gemeten, dus vraag het labrapport erbij',
+            'De testmachine was waarschijnlijk niet gekalibreerd, dus de drie smelten moeten opnieuw getest worden',
+            'Certificaten van dit type zijn doorgaans afgerond, dus gelijke waarden geven geen reden tot vragen',
+          ],
+          answer: 'De waarden zijn waarschijnlijk gekopieerd in plaats van gemeten, dus vraag het labrapport erbij',
+          hint: 'Verwacht je dat gemeten waarden tot op het laatste cijfer gelijk zijn?',
+          why: 'Gemeten waarden van verschillende smelten verschillen een beetje. Een slecht gekalibreerde machine verschuift ze, maar maakt ze niet gelijk. Identieke cijfers wijzen dus op een kopie: vraag het labrapport erbij.',
         },
         {
           q: 'Welk EN 10204-document geeft uitslagen van de geleverde partij zelf, getekend door de keurder van de maker die onafhankelijk is van de productie?',

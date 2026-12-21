@@ -110,12 +110,16 @@ export default {
       said: 'What engineers say: “It’s only fifty kilos, but it hangs eight hundred mil out and it vibrates. Check the bolts.”',
       recall: [
         {
-          q: 'A load has a mass of 250 kg. Using g = 9.81 m/s², what is its weight, in newtons?',
-          number: 2452.5,
-          tolerance: 10,
-          unit: 'N',
-          hint: 'Multiply the mass in kg by the acceleration of gravity.',
-          why: '250 × 9.81 = 2,452.5 N.',
+          q: 'A data sheet gives the most pull a bracket bolt may carry in kilonewtons. The hoist that has to hang from it is labelled in kilograms, and a colleague compares the two figures directly. What is wrong with that?',
+          options: [
+            'A kilogram figure is no force: it has to be converted into one first',
+            'Nothing: kilograms and kilonewtons are the same unit in two sizes',
+            'The label is a weight already, so it must be divided by 9.81 first',
+            'Nothing for a hoist at rest: forces matter once the load starts moving',
+          ],
+          answer: 'A kilogram figure is no force: it has to be converted into one first',
+          hint: 'What does the data sheet give, and what does the label give?',
+          why: 'Loads are forces in N or kN; a label in kg gives a mass, the amount of material. It becomes a force through the pull of gravity (about 1 kN per 100 kg) before it can be set against a force rating.',
         },
         {
           q: 'A bolt must be tightened to 60 Nm. The fitter picks a wrench that is twice as long. What is true?',
@@ -330,12 +334,16 @@ export default {
       said: 'What engineers say: “Strength isn’t the issue, it’s stiffness. High-tensile steel won’t help; we need a deeper section.”',
       recall: [
         {
-          q: 'A rod with a cross-section of 400 mm² carries a pull of 20 kN. What is the stress, in MPa (N/mm²)?',
-          number: 50,
-          tolerance: 0.5,
-          unit: 'MPa',
-          hint: 'Convert kN to N, then divide by the cross-section in mm².',
-          why: '20,000 N / 400 mm² = 50 N/mm² = 50 MPa.',
+          q: 'A round bar carries a pull. It is thick at both ends and has a thin turned neck in the middle. Where is the stress highest, and so where is the bar most likely to give way?',
+          options: [
+            'At the thick ends, because the bar has the most material there to be pulled',
+            'The same everywhere, because one force pulls through the whole bar',
+            'At the neck, because the pull is shared over the least material there',
+            'At the end nearest the load, because the pull enters the bar there',
+          ],
+          answer: 'At the neck, because the pull is shared over the least material there',
+          hint: 'Follow the pull along the bar: what changes from place to place?',
+          why: 'The force is the same along the bar, but stress is force per area. The neck has the smallest cross-section, so each bit of material there carries most.',
         },
         {
           q: 'A fitter pulls a steel bar a little and lets go: it springs all the way back to its old length. What does that tell you?',
@@ -971,12 +979,16 @@ export default {
       said: 'What engineers say: “It’s not about whether it breaks. At that load it yields, and then it’s scrap anyway.”',
       recall: [
         {
-          q: 'A part made of S355 (yield 355 MPa) carries a working stress of 142 MPa. What is its safety factor against yield?',
-          number: 2.5,
-          tolerance: 0.02,
-          unit: '',
-          hint: 'Divide the yield strength by the working stress.',
-          why: '355 / 142 = 2.5.',
+          q: 'A supplier writes that a hoist frame has a safety factor of 2 and calls it safe on that basis. Which question do you ask first?',
+          options: [
+            'Whether the steel grade is named on the drawing, and which mill supplied the steel',
+            'Whether it counts from the start of bending or from breaking, and on which load',
+            'Whether the plate is thick enough, and whether the welds have been ground smooth',
+            'Whether it lies above the values usual in the trade, and by what margin',
+          ],
+          answer: 'Whether it counts from the start of bending or from breaking, and on which load',
+          hint: 'A number alone says little: what has to go with it?',
+          why: 'A factor means little until you know what it is measured against (the start of permanent bending or the break) and on which load (the static weight or the dynamic load).',
         },
         {
           q: 'A fitter replaces a class 10.9 bolt with a class 8.8 bolt, “because it was in the drawer”. What goes down?',
@@ -1628,12 +1640,16 @@ export default {
       said: 'What engineers say: “The cert is fine, but three bars don’t have any chrome in them. Somebody mixed the racks.”',
       recall: [
         {
-          q: 'A PMI check on 120 incoming stainless bars finds 8 that are 304 instead of 316. What share of the bars is wrong, in %?',
-          number: 6.67,
-          tolerance: 0.1,
-          unit: '%',
-          hint: 'Divide the wrong bars by all bars checked and make it a percentage.',
-          why: '8 / 120 = 0.0667 = 6.67%.',
+          q: 'Three certificates for three different heats of 42CrMo4 show the same yield and tensile values, to the last digit. What does that suggest?',
+          options: [
+            'The three heats probably came from one furnace, so equal results are expected',
+            'The values were probably copied rather than measured, so ask for the lab report',
+            'The test machine was probably out of calibration, so the three heats must be retested',
+            'Certificates of this type are normally rounded, so equal values are no reason to ask',
+          ],
+          answer: 'The values were probably copied rather than measured, so ask for the lab report',
+          hint: 'Would you expect measured values to match to the last digit?',
+          why: 'Measured values of different heats scatter a little. A badly calibrated machine shifts them but does not make them identical, so identical figures suggest a copy: ask for the lab report behind them.',
         },
         {
           q: 'Which EN 10204 document gives test results of the delivered batch itself, signed by the maker’s inspector who is independent of production?',
