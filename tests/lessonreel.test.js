@@ -9,7 +9,7 @@ import { normaliseModule } from '../src/content/courses/index.js';
 import { LESSON_ID, sampleModule } from './fixtures/micro-sample.js';
 
 installFakeDom();
-const { renderLesson } = await import('../src/ui/lesson.js');
+const { renderLesson, earlierOf, partQuizFor } = await import('../src/ui/lesson.js');
 const { reelCards, firstCardOf } = await import('../src/core/reel.js');
 const { sceneFor } = await import('../src/core/scenes.js');
 
@@ -764,4 +764,11 @@ test('flash: the guess back and the open back take focus on their title', async 
     assert.ok(title, `${mode}: a title`);
     assert.equal(focused, title, `${mode}: focus lands on the title`);
   }
+});
+
+test('partQuizFor and earlierOf: a lesson without a place has no earlier lessons', () => {
+  const lessonNl = normaliseModule(sampleModule('nl')).lessons[0];
+  assert.deepEqual(earlierOf(lessonNl, { lessons: [lessonNl] }), []);
+  const ids = partQuizFor(lessonNl, 0, { lessons: [lessonNl] }).map((q) => q.id);
+  assert.ok(ids.includes(`${lessonNl.id}#r0`)); assert.ok(ids.includes(`${lessonNl.id}#c0`));
 });

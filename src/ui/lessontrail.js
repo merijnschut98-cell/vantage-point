@@ -3,7 +3,7 @@
 import { h } from './dom.js';
 import { ico } from './icons.js';
 import { guide } from './guide.js';
-import { partIdsOf, partsDone, partDone, nextPart, partXp } from '../core/micro.js';
+import { partIdsOf, partsDone, partDone, nextPart } from '../core/micro.js';
 import { reelCards, firstCardOf } from '../core/reel.js';
 import { hasBank } from '../content/courses/index.js';
 
@@ -16,7 +16,7 @@ const subjectOf = (lessonId) => String(lessonId).split('.')[0];
 // card = the stop's first card in the reel; cards = how many cards the whole lesson has.
 // nowIndex = the part he continues with, or -1 when the lesson is done. start = the card "Verder" opens
 // (0 for a fresh or finished lesson: a retake starts at the top, as today).
-export function trailModel(state, meta, lesson, { filmMain = false } = {}) {
+export function trailModel(state, meta, lesson, { filmMain = false, pending = 0 } = {}) {
   const parts = Array.isArray(lesson.parts) ? lesson.parts : [];
   const ids = partIdsOf(meta, lesson.id) || parts.map((p) => p.id);
   const lessons = (((state.courses || {})[subjectOf(lesson.id)]) || {}).lessons || {};
@@ -29,12 +29,19 @@ export function trailModel(state, meta, lesson, { filmMain = false } = {}) {
   const stops = parts.map((p, i) => ({
     title: p.title,
     state: finished ? 'done' : partDone(lessons, lesson.id, ids[i]) ? 'done' : i === now ? 'now' : 'todo',
-    xp: partXp(parts.length, i),
     card: firstCardOf(cards, i),
     cards: counted,
   }));
-  if (meta && hasBank(meta.id)) stops.push({ title: '', state: 'test', xp: 0, card: -1, cards: counted });
-  const start = now > 0 ? stops[now].card : 0;
+  if (meta && hasBank(meta.id)) stops.push({ title: '', state: 'test', card: -1, cards: counted });
+  let start = now > 0 ? stops[now].card : 0;
+  if (finished && pending > 0) {
+    const card = cards.findIndex((c) => c.kind === 'again');
+    if (card >= 0) {
+      const at = stops.length - (stops.length && stops[stops.length - 1].state === 'test' ? 1 : 0);
+      stops.splice(at, 0, { title: '', state: 'now', again: true, n: pending, card, cards: counted });
+      start = card;
+    }
+  }
   return { stops, nowIndex: now, start };
 }
 
@@ -73,10 +80,10 @@ export function lessonTrail(app, { lesson, model, onStart }) {
   const started = stops.some((x) => x.state === 'done');
   const total = stops[0] ? stops[0].cards : 0;
   const items = stops.map((s, i) => {
-    const title = s.state === 'test' ? t('testTitle') : s.title;
-    const sub = s.state === 'done' ? t('trailDone', s.xp)
+    const title = s.again ? t('trailAgain') : s.state === 'test' ? t('testTitle') : s.title;
+    const sub = s.again ? t('trailAgainSub', s.n) : s.state === 'done' ? t('trailDone')
       : s.state === 'now' && started ? t('trailHere', s.card + 1, total) : '';
-    const inner = s.state === 'done' ? ico('check') : s.state === 'test' ? ico('flag') : h('span', { class: 'trail-n' }, String(i + 1));
+    const inner = s.again ? ico('repeat') : s.state === 'done' ? ico('check') : s.state === 'test' ? ico('flag') : h('span', { class: 'trail-n' }, String(i + 1));
     const cls = `trail-stop ${s.state}`;
     const node = s.state === 'done' || s.state === 'now'
       ? h('button', { type: 'button', class: cls, 'aria-label': s.state === 'done' ? t('trailDoneLabel', title) : title, onclick: () => onStart(s.state === 'now' ? start : s.card) }, s.state === 'now' ? h('span', { class: 'trail-halo pulse2', 'aria-hidden': 'true' }) : null, inner)
@@ -86,7 +93,8 @@ export function lessonTrail(app, { lesson, model, onStart }) {
       node, h('span', { class: 'trail-label' }, h('span', { class: 'trail-title' }, title), sub ? h('span', { class: 'trail-sub small muted' }, subParts(sub)) : null), ken);
   });
 
-  const goLabel = nowIndex < 0 || !started ? t('trailStart') : t('trailGo', nowIndex + 1);
+  const againStop = stops.some((x) => x.again);
+  const goLabel = againStop ? t('trailAgainGo') : nowIndex < 0 || !started ? t('trailStart') : t('trailGo', nowIndex + 1);
   return h('section', { class: 'lesson-trail' },
     h('div', { class: 'trail' }, map, h('ol', { class: 'trail-stops' }, items)),
     h('button', { type: 'button', class: 'btn btn-chunky trail-go', onclick: () => onStart(start) }, goLabel));

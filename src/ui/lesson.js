@@ -7,7 +7,7 @@ import { renderQuiz } from './quiz.js';
 import { renderFlashQuiz } from './flashquiz.js';
 import { flipTo, autoGrow } from './flashcard.js';
 import { celebration, ledByResult, goalRing } from './flairui.js';
-import { applyLesson, applyPart, partQuiz, partDone, partsDone, nextPart, markOpened, openerDue, markLevelSeen, openerToShow, openerWithin, lessonEndNext, savePlanDraft, commitPlanDraft, newPlanId, lessonPhases, filmIsMain, filmAtEnd, picturesAfter, lessonSteps, lessonQuiz, guessFeedback, lessonBack, paragraphs, linkTerms, glossary } from '../core/course.js';
+import { applyLesson, applyPart, lessonCards, seriesOf, partQuiz, partDone, partsDone, nextPart, markOpened, openerDue, markLevelSeen, openerToShow, openerWithin, lessonEndNext, savePlanDraft, commitPlanDraft, newPlanId, lessonPhases, filmIsMain, filmAtEnd, picturesAfter, lessonSteps, lessonQuiz, guessFeedback, lessonBack, paragraphs, linkTerms, glossary } from '../core/course.js';
 import { metaOf, placeOf, loadOpeners, loadPictures } from '../content/courses/index.js';
 import { pictureSvg } from './picture.js';
 import { openerCard } from './opener.js';
@@ -108,12 +108,18 @@ export function helpBlock(app, lesson, part, k, { terms = [], extra = null } = {
   return h('div', { class: 'help' }, btn, panel, extra);
 }
 
+// The lower levels of the lesson's topic, in the module: the lessons a question may be drawn from for review.
+export const earlierOf = (lesson, mod) => {
+  const place = placeOf(lesson.id);
+  return place ? place.topic.levels.slice(0, place.level - 1).map((id) => ((mod && mod.lessons) || []).find((l) => l.id === id)).filter(Boolean) : [];
+};
+
 // The lesson quiz (v16): 5–8 questions by level from the lesson's recall,
 // its terms and the earlier levels of its topic, then his guess back as the
 // last question. terms: the module glossary (distractors for term questions).
 export function quizFor(t, lesson, mod, terms = [], guesses = []) {
+  const earlier = earlierOf(lesson, mod);
   const place = placeOf(lesson.id);
-  const earlier = place ? place.topic.levels.slice(0, place.level - 1).map((id) => (mod.lessons || []).find((l) => l.id === id)).filter(Boolean) : [];
   return lessonQuiz(lesson, { level: place ? place.level : null, ask: (d) => t('termQ', d), pool: terms, earlier, guesses });
 }
 
@@ -130,8 +136,7 @@ export function stepIndicator(t, phases, current, onJump = null) {
 // The questions of micro lesson i: its asks, and on the last part the guess back and one question
 // from the level below (partQuiz).
 export function partQuizFor(lesson, i, mod, guesses = []) {
-  const place = placeOf(lesson.id);
-  const earlier = place ? place.topic.levels.slice(0, place.level - 1).map((id) => (mod.lessons || []).find((l) => l.id === id)).filter(Boolean) : [];
+  const earlier = earlierOf(lesson, mod);
   return partQuiz(lesson, i, { earlier, guesses });
 }
 
@@ -499,7 +504,9 @@ export function renderLesson(app, params, root) {
       if (voiceLive) { voiceLive.cleanup(); voiceLive = null; }
       main.classList.remove('reel-on');
       window.scrollTo(0, 0);
-      const model = trailModel(app.state, meta, lesson, { filmMain: filmIsMain(lesson) });
+      const rec = lessonsNow()[lesson.id] || {};
+      const pending = rec.passed ? seriesOf(rec, lessonCards(lesson, { earlier: earlierOf(lesson, mod) })).length : 0;
+      const model = trailModel(app.state, meta, lesson, { filmMain: filmIsMain(lesson), pending });
       main.replaceChildren(...[placeText ? h('p', { class: 'lesson-place muted small' }, placeText) : null,
         lessonTrail(app, { lesson, model, onStart: (card) => openReel(card) })].filter(Boolean));
     }

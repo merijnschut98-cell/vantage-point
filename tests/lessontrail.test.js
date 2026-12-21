@@ -28,7 +28,7 @@ test('trailModel: parts 1 and 2 done gives done, done, now, todo and the test st
   assert.equal(m.stops[2].card, firstCardOf(cards, 2));
   assert.equal(m.start, firstCardOf(cards, 2));
   assert.equal(m.stops[0].title, lesson.parts[0].title);
-  assert.ok(m.stops[0].xp > 0);
+  assert.equal(m.stops[0].xp, undefined, 'stops carry no xp');
   assert.equal(m.stops[2].cards, cards.filter((c) => c.kind !== 'again').length);
   assert.equal(m.stops[2].cards, cards.length - 1, 'the again card is not counted in "kaart k van n"');
 });
@@ -112,9 +112,48 @@ test('copy exists in nl and en', () => {
   for (const tr of [translator('nl'), translator('en')]) {
     assert.match(tr('trailHere', 3, 12), /3/);
     assert.match(tr('trailGo', 3), /3/);
-    assert.match(tr('trailDone', 5), /5/);
+    assert.match(tr('trailDone'), /^(Klaar|Done)$/);
     assert.ok(tr('trailStart'));
   }
+});
+
+test('trailModel: a passed lesson with cards pending gets a Herhaling stop that is now, before the test stop; none pending, no stop', () => {
+  const st = stateWith(done('push', 'kwh', 'phases', 'peak'), { passed: 1 });
+  const m = trailModel(st, withTest, lesson, { pending: 2 });
+  const i = m.stops.findIndex((s) => s.again);
+  assert.ok(i >= 0);
+  assert.equal(m.stops[i].state, 'now'); assert.equal(m.stops[i].n, 2);
+  assert.equal(m.stops[i + 1].state, 'test');
+  assert.equal(m.stops[i].card, reelCards(lesson).findIndex((c) => c.kind === 'again'));
+  assert.equal(m.start, m.stops[i].card); assert.equal(m.nowIndex, -1);
+  assert.equal(m.stops[i].cards, reelCards(lesson).length - 1, 'the again card is not counted');
+  assert.ok(!trailModel(st, withTest, lesson, { pending: 0 }).stops.some((s) => s.again));
+  assert.ok(!trailModel(stateWith(done('push', 'kwh')), withTest, lesson, { pending: 2 }).stops.some((s) => s.again), 'not before the lesson is passed');
+});
+
+test('lessonTrail: the Herhaling stop has its title, "2 kaarten", Ken, and both buttons continue the repeat at the again card', () => {
+  const st = stateWith(done('push', 'kwh', 'phases', 'peak'), { passed: 1 });
+  const model = trailModel(st, withTest, lesson, { pending: 2 });
+  const got = [];
+  const el = lessonTrail(app(st), { lesson, model, onStart: (i) => got.push(i) });
+  const text = el.textContent;
+  assert.match(text, /Herhaling/); assert.match(text, /2 kaarten/);
+  assert.equal(el.querySelector('.trail-go').textContent, 'Verder met de herhaling');
+  assert.equal(el.querySelectorAll('img.guide').length, 1);
+  assert.equal(el.querySelectorAll('.trail-stop.now').length, 1);
+  el.querySelector('.trail-go').click();
+  el.querySelector('.trail-stop.now').click();
+  const again = reelCards(lesson).findIndex((c) => c.kind === 'again');
+  assert.deepEqual(got, [again, again]);
+});
+
+test('done stops read Klaar without a number', () => {
+  const st = stateWith(done('push', 'kwh'));
+  const el = lessonTrail(app(st), { lesson, model: trailModel(st, withTest, lesson), onStart() {} });
+  const rows = [...el.querySelectorAll('.trail-row')];
+  const subs = rows.map((r) => r.querySelector('.trail-sub')).filter(Boolean).map((n) => n.textContent.trim());
+  assert.ok(subs.includes('Klaar'));
+  assert.ok(!subs.some((s) => /\d.*XP|XP/.test(s)));
 });
 
 // Final review I5: the resume line "Hier was je · kaart k van n" wraps; it is never clipped with an ellipsis.
