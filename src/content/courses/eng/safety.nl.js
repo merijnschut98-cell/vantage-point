@@ -105,12 +105,12 @@ export default {
         {
           q: 'Een transportband is even gevaarlijk als eerst, maar na een nieuwe indeling komen mensen er één keer per dienst langs in plaats van uren ernaast te werken. De kans op een ongeval tijdens één bezoek en het letsel dat daarbij hoort, blijven gelijk. Welk onderdeel van de score van Fine en Kinney heeft de wijziging verlaagd?',
           options: [
-            'De waarschijnlijkheid, want wie minder vaak bij de band is, heeft minder kans op een ongeval',
-            'De blootstelling, want mensen brengen nu weinig tijd bij de band door',
-            'Het effect, want met minder blootstelling aan de band is er minder schade in totaal',
-            'Geen van de drie, want de band zelf is even gevaarlijk als eerst',
+            'De waarschijnlijkheid, want die factor telt hoe vaak mensen bij de band zijn',
+            'De blootstelling, want mensen brengen nu veel minder tijd bij de band door',
+            'Het effect, want wie er één keer langskomt raakt minder erg gewond',
+            'Geen van de drie, want de band zelf is niet veranderd',
           ],
-          answer: 'De blootstelling, want mensen brengen nu weinig tijd bij de band door',
+          answer: 'De blootstelling, want mensen brengen nu veel minder tijd bij de band door',
           hint: 'Kijk naar wat in het verhaal gelijk blijft en naar wat er verandert.',
           why: 'Blootstelling is hoe vaak mensen bij het gevaar zijn. Het verhaal houdt de kans per bezoek en het letsel gelijk, dus alleen het aantal bezoeken is veranderd. Het gevaar is er nog: de score daalt, het risico verdwijnt niet, en de score rangschikt nog steeds alleen.',
         },
@@ -1537,12 +1537,12 @@ export default {
         {
           q: 'Een pers krijgt een zwaardere matrijs en een hogere slagsnelheid. De rem en de plaats van het lichtscherm blijven zoals ze waren. Wat betekent dit voor de afstand van het lichtscherm?',
           options: [
-            'De afstand moet opnieuw worden gecontroleerd, want een zwaardere, snellere pers heeft langer nodig om te stoppen',
+            'De afstand moet opnieuw worden gecontroleerd, want dezelfde rem heeft nu langer nodig om de pers te stoppen',
             'De afstand blijft geldig, want een rem waar niets aan is gedaan stopt de pers in dezelfde tijd',
-            'De afstand moet opnieuw worden gecontroleerd, want een zwaardere matrijs brengt het gevaarpunt dichter bij het lichtscherm',
+            'De afstand moet opnieuw worden gecontroleerd, want een zwaardere matrijs maakt het lichtscherm trager in zijn reactie',
             'De afstand moet opnieuw worden gecontroleerd, want de hand nadert nu sneller dan de norm veronderstelt',
           ],
-          answer: 'De afstand moet opnieuw worden gecontroleerd, want een zwaardere, snellere pers heeft langer nodig om te stoppen',
+          answer: 'De afstand moet opnieuw worden gecontroleerd, want dezelfde rem heeft nu langer nodig om de pers te stoppen',
           hint: 'Wat heeft de wijziging met de machine gedaan, en waar is niets aan veranderd?',
           why: 'De veiligheidsafstand volgt uit de totale stoptijd, en die hangt af van massa en snelheid, niet alleen van de rem. Een zwaardere, snellere pers heeft met dezelfde rem langer nodig om te stoppen, dus de oude afstand kan te kort zijn. De handsnelheid uit de norm verandert niet met de pers en het gevaarpunt verschuift niet.',
         },
@@ -2341,14 +2341,14 @@ export default {
       said: 'Wat veiligheidsmanagers zeggen: “De LTIF vertelt me hoe vorig jaar ging. Ik wil weten wat er straks misgaat.”',
       recall: [
         {
-          q: 'In een groepsrapport staan twee fabrieken op volgorde van hun aantal verzuimongevallen. De grote fabriek, met een grote ploeg, scoort slechter dan een kleine werkplaats. Hoe vergelijk je de twee eerlijk?',
+          q: 'In een groepsrapport staan twee fabrieken op volgorde van hun aantal verzuimongevallen. De grote fabriek scoort slechter dan een kleine werkplaats. Hoe vergelijk je de twee eerlijk?',
           options: [
-            'Per gewerkt uur, want een grotere ploeg heeft meer tijd waarin iemand gewond kan raken',
+            'Per gewerkt uur, want de uren laten zien hoe lang mensen aan risico bloot stonden',
             'Per openingsuur, want een bedrijf dat langer open is heeft meer kans op letsel',
-            'Per ton product, want productie is waar beide fabrieken voor bestaan',
+            'Per euro omzet, want inkomsten zijn het doel waarvoor beide fabrieken werken',
             'Per fabriek, want een telling van echt letsel is een feit en een frequentie is een schatting',
           ],
-          answer: 'Per gewerkt uur, want een grotere ploeg heeft meer tijd waarin iemand gewond kan raken',
+          answer: 'Per gewerkt uur, want de uren laten zien hoe lang mensen aan risico bloot stonden',
           hint: 'Bedenk wat de twee bedrijven verschilt, behalve het letsel.',
           why: 'Een frequentie zet het letsel af tegen de uren die mensen werkten, zodat een grote en een kleine ploeg te vergelijken zijn. De ruwe telling zegt meer over de grootte van de ploeg dan over hoe veilig het werk is. Openingsuren en productie meten niet hoe lang mensen aan het gevaar bloot stonden.',
         },

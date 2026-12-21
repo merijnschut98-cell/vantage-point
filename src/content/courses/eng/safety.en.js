@@ -105,12 +105,12 @@ export default {
         {
           q: 'A conveyor is as dangerous as before, but after a layout change people pass it once a shift instead of working beside it for hours. The chance of a mishap during one visit and the injury it would cause stay the same. Which part of the Fine and Kinney score has the change lowered?',
           options: [
-            'The probability, since being near the conveyor less often makes a mishap less likely',
-            'The exposure, since people now spend little time at the conveyor',
-            'The effect, since less exposure to the conveyor means less harm in total',
-            'No part of it, since the conveyor itself is as dangerous as before',
+            'The probability, since that factor counts how often people are near the conveyor',
+            'The exposure, since people now spend far less time at the conveyor',
+            'The effect, since a person passing once would be hurt less badly',
+            'No part of it, since the conveyor itself has not been changed',
           ],
-          answer: 'The exposure, since people now spend little time at the conveyor',
+          answer: 'The exposure, since people now spend far less time at the conveyor',
           hint: 'Look at what stays the same in the story and at what changed.',
           why: 'Exposure is how often people are near the hazard. The story fixes the chance per visit and the injury, so only the number of visits changed. The hazard is still there: the score drops, the risk does not vanish, and the score still only ranks.',
         },
@@ -1525,12 +1525,12 @@ export default {
         {
           q: 'A press gets a heavier die and a higher stroke speed. Its brake and the position of its light curtain are left as they were. What does this mean for the distance of the curtain?',
           options: [
-            'The distance needs a new check, since a heavier, faster press takes longer to come to a stop',
+            'The distance needs a new check, since the same brake now takes longer to stop the press fully',
             'The distance stays valid, since a brake that was not touched stops the press in the same time',
-            'The distance needs a new check, since a heavier die puts the danger point nearer to the curtain',
+            'The distance needs a new check, since a heavier die makes the curtain respond more slowly',
             'The distance needs a new check, since the hand now approaches faster than the standard assumes',
           ],
-          answer: 'The distance needs a new check, since a heavier, faster press takes longer to come to a stop',
+          answer: 'The distance needs a new check, since the same brake now takes longer to stop the press fully',
           hint: 'What did the change do to the machine, and what did it leave alone?',
           why: 'The safety distance follows from the total stopping time, and that time depends on mass and speed as well as on the brake. A heavier, faster press needs longer to stop with the same brake, so the old distance can be too short. The hand speed in the standard does not change with the press, and the danger point does not move.',
         },
@@ -2321,14 +2321,14 @@ export default {
       said: 'What safety managers say: “LTIF tells me how last year went. I want to know what’s about to go wrong.”',
       recall: [
         {
-          q: 'A group report puts two plants in order of their number of lost-time injuries. The large plant, with a big crew, scores worse than a small workshop. How should the two be compared fairly?',
+          q: 'A group report puts two plants in order of their number of lost-time injuries. The large plant scores worse than a small workshop. How should the two be compared fairly?',
           options: [
-            'Per hour worked, since a bigger crew has more time in which someone can be hurt',
+            'Per hour worked, since the hours show for how long people were at risk there',
             'Per opening hour, since a site that opens longer has more chances for harm',
-            'Per tonne made, since output is what both plants are there to deliver',
+            'Per euro of turnover, since income is what both plants are there to earn',
             'Per plant, since a count of real injuries is a fact and a rate is an estimate',
           ],
-          answer: 'Per hour worked, since a bigger crew has more time in which someone can be hurt',
+          answer: 'Per hour worked, since the hours show for how long people were at risk there',
           hint: 'Think about what differs between the two sites besides the injuries.',
           why: 'A rate sets the injuries against the hours people worked, so a large crew and a small one can be compared. The raw count says more about the size of the crew than about how safe the work is. Opening hours and output do not measure how long people were exposed.',
         },
