@@ -217,6 +217,7 @@ test('a module that is not in the pilot keeps the old flow with its finish momen
     await tick();
   }
   assert.ok(root.querySelector('.part-finish'));
+  assert.ok(!root.querySelector('.part-bar-label').classList.contains('sr'));
 });
 
 test('XP comes once per part: swiping back and forth over an answered question card adds nothing', async () => {
@@ -443,18 +444,16 @@ test('deck: the reel is a sideways stack; a left swipe goes on, a right swipe go
   assert.equal(at(root), 1, 'up and down scroll the card, they do not page');
 });
 
-test('deck: a read card always shows the chunky Verder; a question card only after its last answer', async () => {
+test('deck: a read card always shows Verder; a question card only on a back', async () => {
   const { app } = fakeApp();
   const root = await open(app);
   cur(root).querySelector('.opt').click();
   key('ArrowRight');
   const read = cur(root).querySelector('.reel-next');
-  assert.ok(read.classList.contains('btn-chunky'));
   assert.equal(read.hidden, false);
   read.click();
   assert.equal(at(root), 2);
   const q = cur(root).querySelector('.reel-next');
-  assert.ok(q.classList.contains('btn-chunky'));
   assert.equal(q.hidden, true);
   answerAll(cur(root));
   assert.equal(q.hidden, false);
@@ -629,4 +628,19 @@ test('a module outside the pilot never gets cards', async () => {
   }
   assert.equal(app.state.xp, 4);
   assert.equal(app.state.courses.eng.lessons[LESSON_ID].again, undefined);
+});
+
+test('deck: Terug and Verder are quiet text buttons on every card', async () => {
+  const { app } = fakeApp(); const root = await open(app);
+  cur(root).querySelector('.opt').click(); key('PageDown');
+  const row = cur(root).querySelector('.reel-row');
+  for (const b of [...row.querySelectorAll('button')]) { assert.ok(b.classList.contains('btn-quiet')); assert.ok(!b.classList.contains('btn-chunky')); }
+  assert.equal(root.querySelectorAll('.reel-card .reel-row .btn-chunky').length, 0);
+  assert.match(row.querySelector('.reel-next').textContent, /Verder/);
+});
+test('deck: the place and the count share one line above the bar; the bar label is for screen readers only', async () => {
+  const { app } = fakeApp(withParts(done('push'))); const root = await open(app);
+  assert.equal(root.querySelectorAll('.lesson-place').length, 1);
+  assert.match(root.querySelector('.lesson-place').textContent, /1 van 4$/);
+  assert.ok(root.querySelector('.part-bar-label').classList.contains('sr'));
 });

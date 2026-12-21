@@ -1145,15 +1145,16 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 }
 /* the buttons stay on screen while a long card scrolls under them */
 .reel-card { padding-bottom: 0; }
-.reel-card > .reel-row { position: sticky; bottom: 0; margin-top: auto; display: flex; gap: 8px; padding: 12px 0 16px; background: var(--card); }
-.reel-card > .reel-row .btn { flex: 1; }
+.reel-card > .reel-row { position: sticky; bottom: 0; margin-top: auto; display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 4px 0; border-top: 1px solid var(--hairline); background: var(--card); }
+.reel-card > .reel-row .btn { flex: 0 0 auto; min-height: 44px; min-width: 44px; font-size: var(--text-sm); }
+.reel-card > .reel-row .reel-next { margin-left: auto; }
 .reel-card.reel-blocked { border-color: var(--accent); }
 .lesson .reel-card { margin: 0; }
 /* a card focused by script after a tap shows no ring; focused from the keyboard it does (inside, the reel clips) */
 .reel-card:focus:not(:focus-visible) { outline: none; }
 .reel-card:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .screen.lesson.reel-on { padding-bottom: 16px; }
-.reel-card > .reel-row .reel-prev { flex: 0 0 auto; }
+.screen.lesson.reel-on .part-bar-wrap { margin-bottom: 4px; }
 .reel-card > .reel-row .reel-next[hidden] { display: none; }
 /* the cards inside a reel card (the quiz, a card of the old builders) lose their own frame */
 .reel-card .card { margin: 0; padding: 0; border: 0; box-shadow: none; background: none; }
@@ -1161,7 +1162,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 /* what the micro lesson before earned, quiet, at the top of the next card */
 .reel-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; padding-bottom: 8px; border-bottom: 1px solid var(--hairline); }
 .reel-strip p { margin: 0; }
-.reel-hint { position: absolute; left: 16px; right: 16px; bottom: 80px; margin: 0; padding: 8px 12px; text-align: center; background: var(--primary); color: var(--on-primary); border-radius: 10px; opacity: 0; pointer-events: none; transition: opacity var(--motion-fast) var(--ease-standard); }
+.reel-hint { position: absolute; left: 16px; right: 16px; bottom: 64px; margin: 0; padding: 8px 12px; text-align: center; background: var(--primary); color: var(--on-primary); border-radius: 10px; opacity: 0; pointer-events: none; transition: opacity var(--motion-fast) var(--ease-standard); }
 .reel-hint:not(:empty) { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   .reel-track { transition: none; }

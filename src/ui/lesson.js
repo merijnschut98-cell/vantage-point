@@ -142,7 +142,7 @@ export const partFilmText = (part) => [...(part.teach || []), ...(part.example ?
 // marked. A done segment is a button back to that part (a review: no XP the second time).
 // current: the index, or null on the finish moment (the one just done shows as done).
 // grewFrom (the deck): the number of parts done before; the line then grows from there (CSS, transform only).
-export function partBar(t, parts, doneSet, current, onJump = null, { grewFrom = null } = {}) {
+export function partBar(t, parts, doneSet, current, onJump = null, { grewFrom = null, quietLabel = false } = {}) {
   const aria = current != null ? t('partOfTitle', current + 1, parts.length, parts[current].title) : t('partsLabel');
   const done = parts.filter((p) => doneSet.has(p.id)).length;
   const share = parts.length ? Math.round((done / parts.length) * 1000) / 1000 : 0;
@@ -156,7 +156,7 @@ export function partBar(t, parts, doneSet, current, onJump = null, { grewFrom = 
         : h('span', { class: 'part-seg', 'aria-hidden': 'true' });
       return h('li', { class: `part part-${state}`, 'aria-current': state === 'current' ? 'step' : null }, inner);
     })),
-    h('p', { class: 'part-bar-label small muted', 'aria-live': 'polite' }, t('partLine', done, parts.length)));
+    h('p', { class: `part-bar-label small muted${quietLabel ? ' sr' : ''}`, 'aria-live': 'polite' }, t('partLine', done, parts.length)));
 }
 
 // How long the lesson waits for the level openers to load before it starts without one.
@@ -558,7 +558,10 @@ export function renderLesson(app, params, root) {
         const i = c.kind === 'pre' ? 0 : c.part;
         return i == null || doneSet().has(partIds[i]) ? null : i;
       };
-      const makeBar = (grewFrom = null) => partBar(t, parts, doneSet(), curPart(), (i) => pager.go(firstCardOf(cards, i)), { grewFrom });
+      // One line above the bar: where the lesson sits and how many micro lessons are done.
+      const placeLine = () => { const c = t('partLine', doneSet().size, parts.length); return placeText ? `${placeText} · ${c}` : c; };
+      let placeEl = null;
+      const makeBar = (grewFrom = null) => partBar(t, parts, doneSet(), curPart(), (i) => pager.go(firstCardOf(cards, i)), { grewFrom, quietLabel: true });
       const refreshBar = () => {
         if (!barEl) return;
         const now = doneSet().size;
@@ -566,6 +569,7 @@ export function renderLesson(app, params, root) {
         barDone = now;
         barEl.replaceWith(n);
         barEl = n;
+        if (placeEl) placeEl.textContent = placeLine();
       };
       // The deck's first read card: the lesson's painting on top, Ken peeking up at the bottom with one line.
       const firstRead = cards.findIndex((c) => c.kind === 'teach' || c.kind === 'film');
@@ -614,7 +618,7 @@ export function renderLesson(app, params, root) {
         let row = null;
         if (c.kind !== 'done') {
           const prevBtn = i > 0 ? h('button', { type: 'button', class: 'btn btn-quiet reel-prev', onclick: () => pager.prev() }, ico('chevron-left'), ' ', t('reelBack')) : null;
-          const nextBtn = h('button', { type: 'button', class: 'btn btn-chunky reel-next', hidden: locked, onclick: () => { if (ctl[i] && ctl[i].next()) return; pager.next(); } }, t('reelNext'));
+          const nextBtn = h('button', { type: 'button', class: 'btn btn-quiet reel-next', hidden: locked, onclick: () => { if (ctl[i] && ctl[i].next()) return; pager.next(); } }, t('reelNext'));
           nextBtns[i] = nextBtn;
           row = h('div', { class: 'reel-row' }, prevBtn, nextBtn);
         }
@@ -718,7 +722,8 @@ export function renderLesson(app, params, root) {
       }
       main.classList.add('reel-on');
       window.scrollTo(0, 0);
-      main.replaceChildren(...[placeText ? h('p', { class: 'lesson-place muted small' }, placeText) : null, barEl, reelEl].filter(Boolean));
+      placeEl = h('p', { class: 'lesson-place reel-place muted small' }, placeLine());
+      main.replaceChildren(placeEl, barEl, reelEl);
       measure();
       // Begin or Verder came from the trail, which is gone: focus goes to the start card, card 0 too (going to the
       // card the pager is on enters nothing), and only now that it is in the page.
