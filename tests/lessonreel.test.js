@@ -746,3 +746,22 @@ test('flash: the guess is stored and the card unlocked at the pick, before the f
   key('PageDown');
   assert.equal(at(root), 1);
 });
+test('flash: the guess back and the open back take focus on their title', async () => {
+  for (const mode of ['guess', 'open']) {
+    const { app } = mode === 'guess' ? fakeApp() : fakeApp(withParts(done('push', 'kwh', 'phases')), fadedMod());
+    const root = await open(app);
+    const card = cur(root);
+    const trigger = mode === 'guess' ? card.querySelector('.opt') : card.querySelector('.fc-turn');
+    let focused = null;
+    const proto = Object.getPrototypeOf(trigger);
+    const orig = proto.focus;
+    proto.focus = function () { focused = this; document.activeElement = this; };
+    try {
+      document.activeElement = trigger;
+      still(() => trigger.click());
+    } finally { proto.focus = orig; document.activeElement = null; }
+    const title = card.querySelector('.fc-back .fc-title');
+    assert.ok(title, `${mode}: a title`);
+    assert.equal(focused, title, `${mode}: focus lands on the title`);
+  }
+});

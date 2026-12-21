@@ -657,7 +657,7 @@ export function renderLesson(app, params, root) {
               else if (nextBtns[i]) nextBtns[i].hidden = false;
               flipTo(mine, h('div', { class: 'fc-face fc-back fc-guess' },
                 total > 1 ? h('p', { class: 'fc-count' }, t('fcCount', k + 1, total)) : null,
-                h('p', { class: 'fc-label' }, t('fcGuessLabel')),
+                h('h3', { class: 'fc-title fc-label', tabindex: '-1' }, t('fcGuessLabel')),
                 h('p', { class: 'fc-answer' }, String(o)),
                 h('p', { class: 'muted' }, t('fcGuessLine'))), { confirm: false });
             };
@@ -665,7 +665,7 @@ export function renderLesson(app, params, root) {
               if (k === total - 1) unlock(i);
               mine.append(h('div', { class: 'fc-face fc-back fc-guess' },
                 total > 1 ? h('p', { class: 'fc-count' }, t('fcCount', k + 1, total)) : null,
-                h('p', { class: 'fc-label' }, t('fcGuessLabel')), h('p', { class: 'fc-answer' }, String(guesses[k])), h('p', { class: 'muted' }, t('fcGuessLine'))));
+                h('h3', { class: 'fc-title fc-label', tabindex: '-1' }, t('fcGuessLabel')), h('p', { class: 'fc-answer' }, String(guesses[k])), h('p', { class: 'muted' }, t('fcGuessLine'))));
             } else mine.append(frontOf(k, give));
             box.replaceChildren(mine);
           };
@@ -674,7 +674,7 @@ export function renderLesson(app, params, root) {
             next() {
               if (guesses[n] == null || n >= total - 1) return false;
               n += 1;
-              if (nextBtns[i] && !unlocked.has(i)) nextBtns[i].hidden = true;
+              if (nextBtns[i] && gate(i)) nextBtns[i].hidden = true;
               drawGuess();
               return true;
             },
@@ -701,13 +701,13 @@ export function renderLesson(app, params, root) {
             const turn = () => {
               if (turned) return;
               turned = true;
-              const wrote = input.value.trim() ? input.value : '';
+              const wrote = input.value.trim();
               unlock(i); // before the flip timers
               flipTo(host, h('div', { class: 'fc-face fc-back fc-open-back' },
-                wrote ? h('p', { class: 'fc-label' }, t('fcYouWrote')) : null,
+                wrote ? h('h3', { class: 'fc-title fc-label', tabindex: '-1' }, t('fcYouWrote')) : null,
                 wrote ? h('p', { class: 'fc-wrote small' }, wrote) : null,
                 wrote ? h('hr', { class: 'fc-rule' }) : null,
-                h('p', { class: 'fc-label' }, t('fcModel')),
+                h(wrote ? 'p' : 'h3', wrote ? { class: 'fc-label' } : { class: 'fc-title fc-label', tabindex: '-1' }, t('fcModel')),
                 prose('teach-text reveal', ex.reveal, terms),
                 ...(lastRead(i) && isLastPart(i) ? endExtras() : [])), { confirm: false });
             };
