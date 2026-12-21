@@ -730,3 +730,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-21 | perf.kpis drafts to 21 Dec answers (build + fix) + opus review + re-review | sonnet/opus | 57 | 13m | 640k | 8c11215, 4 Important fixed |
 | 2026-12-21 | eng.flow deck readiness (build + fix) + review + re-review | sonnet | 44 | 12m | 500k | 5c2e0a5, read-and-judge rewrite |
 | 2026-12-21 | perf id migration design + opus review | opus | 61 | 15m | 404k | 3d66b13; sound with fixes, revising |
+| 21 Dec | perf id migration design revision 2 (I1-I7) | opus | 11 | 4.5 min | 259k | aea500c, merged |
+| 21 Dec | perf id migration end-to-end review | fable | 34 | 12.4 min | 282k | ready after fixes, I1-I7 |
