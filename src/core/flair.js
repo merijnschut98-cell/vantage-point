@@ -2,7 +2,7 @@
 // one big moment of a done screen. Pure. Earned by real learning only;
 // nothing earned is ever taken away, and nothing here gates content.
 // Spec: docs/superpowers/specs/2026-11-11-v16-flair-design.md.
-import { MODULES, SUBJECTS as COURSE_SUBJECTS, lessonTotal, unfinished } from '../content/courses/index.js';
+import { MODULES, SUBJECTS as COURSE_SUBJECTS, lessonTotal, unfinished, isRetiring } from '../content/courses/index.js';
 import { masteryOf } from './mastery.js';
 import { DRILL_GROUPS } from './layout.js';
 import { finalTestId, GOLD_PCT } from './testrules.js';
@@ -27,6 +27,7 @@ const courseOf = (state, subject) => ((state && state.courses) || {})[subject] |
 // silver and the final test (the Expert level test) at 90 percent or more (v18),
 // or a perfect module check (one done earlier still counts: nobody loses a medal).
 export function medalFor(state, meta) {
+  if (isRetiring(meta)) return null;
   const c = courseOf(state, meta.subject);
   const lessons = c.lessons || {};
   if (!meta.lessons.length || unfinished(meta) || !meta.lessons.every((id) => lessons[id] && lessons[id].passed)) return null;
@@ -103,7 +104,7 @@ export const SUBJECTS_TITLED = ['eng', 'pm', 'speak', 'perf'];
 
 // Levels passed and medals (stored or by the rules, whichever is higher).
 function courseStanding(state, subject, modules) {
-  const mods = modules.filter((m) => m.subject === subject);
+  const mods = modules.filter((m) => m.subject === subject && !isRetiring(m));
   const lessons = courseOf(state, subject).lessons || {};
   const total = mods.reduce((a, m) => a + lessonTotal(m), 0); // lessons still to come count: a half-written module earns no rank early
   const passed = mods.reduce((a, m) => a + m.lessons.filter((id) => lessons[id] && lessons[id].passed).length, 0);

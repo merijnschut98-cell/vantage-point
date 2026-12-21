@@ -3,7 +3,7 @@
 // gates content and nothing earned is taken away. Imports nothing from flair.js (flair.js
 // imports this file), so Ken's medal check lives here and flair.js re-exports it.
 // Spec: docs/superpowers/specs/2026-12-14-badges-design.md.
-import { MODULES, hasBank } from '../content/courses/index.js';
+import { MODULES, banked as isBanked } from '../content/courses/index.js';
 import { MILESTONES } from './milestones.js';
 import { levelTests } from './testrules.js';
 import { dayKey } from './progress.js';
@@ -125,7 +125,7 @@ const summit = (state, modules) => modules.some((m) => levelTests(state, m).some
 
 function fullMoon(state, modules) {
   return ['eng', 'pm'].some((subject) => {
-    const banked = modules.filter((m) => m.subject === subject && hasBank(m.id));
+    const banked = modules.filter((m) => m.subject === subject && isBanked(m));
     const medals = (((state && state.courses) || {})[subject] || {}).medals || {};
     return banked.length > 0 && banked.every((m) => medals[m.id] && medals[m.id].tier === 'gold');
   });

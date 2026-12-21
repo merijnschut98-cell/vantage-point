@@ -655,6 +655,9 @@ export async function loadIntroTexts(attempt = 0) {
 // so a practice test never quietly runs without its bank; retry with attempt + 1.
 export { BANKS };
 export const hasBank = (moduleId) => BANKS.includes(moduleId);
+// A retiring module (perf id move, design 5.4) keeps its waiting lessons but earns, recommends and tests nothing.
+export const isRetiring = (meta) => !!(meta && meta.retiring === true);
+export const banked = (meta) => !!meta && hasBank(meta.id) && !isRetiring(meta);
 
 export async function loadBank(moduleId, lang, attempt = 0) {
   if (!hasBank(moduleId)) return null;

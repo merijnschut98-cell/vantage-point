@@ -3,7 +3,7 @@
 import { updateStreak, reconcileStreak, dayKey } from './progress.js';
 import { isoWeekKey } from './boss.js';
 import { scheduleCourseReview, dueCount, maintenanceQuestion, reviewCapOf, reviewsLeft, OWNED_BOX } from './coursereview.js';
-import { lessonOf, moduleOf, MODULES, TRACKS, topicsOf, placeOf } from '../content/courses/index.js';
+import { lessonOf, moduleOf, MODULES, TRACKS, topicsOf, placeOf, isRetiring } from '../content/courses/index.js';
 import { liveLessons, isLive, topicsView } from './idalias.js';
 import { canonical, ALIAS_WAVES } from '../content/courses/aliases.js';
 import { mapFor } from '../content/courses/maps/index.js';
@@ -359,7 +359,7 @@ export function resumeLesson(state, subject, modules = MODULES) {
 // alone would put Portfolio before Agile; without a map, an Instap module
 // late in the course list (another track) still comes before any Specialist.
 export function roadOrder(subject, modules = MODULES) {
-  const own = modules.filter((m) => m.subject === subject);
+  const own = modules.filter((m) => m.subject === subject && !isRetiring(m));
   const map = mapFor(subject);
   const road = [...new Set(map ? (map.routes || []).flat() : [])].map((id) => own.find((m) => m.id === id)).filter(Boolean);
   const onMap = (id) => { const i = map ? map.places.findIndex((p) => p.module === id) : -1; return i < 0 ? own.length : i; };
