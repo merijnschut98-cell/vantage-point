@@ -2,6 +2,18 @@
 
 One primer per Gemini chat, then one short request per picture. The primer fixes the style and the character so every picture stays one family. Badges get their own primer later.
 
+## Where you are (update after every batch)
+
+**Next time, start here:** open a new Gemini chat, paste the Primer below (with `wolf-sit.png` attached), wait for "Ready", paste the scene line from "Lesson paintings", then send **Scene – eng.gridbasics.transition**. After that, continue with the next module's table, which Claude adds here before your next session.
+
+| Batch | Status |
+|---|---|
+| Ken poses: cheer, think, howl, peek, rest | done 21 Dec, in `brand/ken/` |
+| Scenes eng.gridbasics: 15 of 16 | done 21 Dec, in `brand/scenes/` (sources in `docs/superpowers/specs/look-and-feel/scenes/`) |
+| Scene eng.gridbasics.transition | **next** (Gemini limit reached 21 Dec) |
+| Scenes for the other 46 modules (768 lessons) | prompts still to write, module by module |
+| Badges | later, with their own primer |
+
 ## Primer (paste first, with `look-and-feel/wolf-sit.png` attached)
 
 > You are the illustrator for Vantage Point Academy, a calm learning app. For the rest of this chat, every image you make follows these rules, unless I explicitly say otherwise.
@@ -43,21 +55,21 @@ Then one request per lesson, named "Scene – <lesson id>". Pilot module eng.gri
 
 | Lesson | Request |
 |---|---|
-| basics | An electric kettle on a kitchen counter, steam rising, its cable running to a wall socket, soft window light. |
-| load | A small Dutch town at dusk with many windows lit at the same time, a brick substation in the foreground. |
-| voltage | A long rural low-voltage line on wooden poles along a straight polder road, getting smaller towards the horizon. |
-| profile | An open meter cupboard in a hallway with a modern electricity meter and neat cables, soft daylight. |
-| levels | Three sizes of pylon standing one behind the other across flat land: a tall lattice pylon, a mid-size one, a small pole. |
-| path | A fenced substation with two transformers, a cable trench running from its gate to a row of terraced houses. |
-| balance | A large generator in a quiet turbine hall, high windows, light falling on the machine. |
-| backbone | Big 380 kV pylons crossing flat Dutch farmland, offshore wind turbines faint on the sea horizon. |
-| roles | A utility van parked beside an open green transformer kiosk in a residential street, tools laid out, no people. |
-| law | A wooden desk with thick bound books, a folder and a fountain pen, no legible text, soft lamp light. |
-| contract | A private transformer station at the gate of a large factory, cables entering the site. |
-| regulation | A tidy desk with ledgers, a stack of coins and a small model of a pylon, morning light. |
-| congestion | A motorway jammed with traffic at dusk, running beside a line of pylons. |
-| scarcity | New empty industrial halls on a field, not yet connected, a large cable drum waiting beside them. |
-| options | A factory roof covered with solar panels and a battery container standing next to the building. |
-| transition | Wind turbines, a solar field and a line of pylons together in one landscape in early morning light. |
+| basics (done) | An electric kettle on a kitchen counter, steam rising, its cable running to a wall socket, soft window light. |
+| load (done) | A small Dutch town at dusk with many windows lit at the same time, a brick substation in the foreground. |
+| voltage (done) | A long rural low-voltage line on wooden poles along a straight polder road, getting smaller towards the horizon. |
+| profile (done) | An open meter cupboard in a hallway with a modern electricity meter and neat cables, soft daylight. |
+| levels (done) | Three sizes of pylon standing one behind the other across flat land: a tall lattice pylon, a mid-size one, a small pole. |
+| path (done) | A fenced substation with two transformers, a cable trench running from its gate to a row of terraced houses. |
+| balance (done) | A large generator in a quiet turbine hall, high windows, light falling on the machine. |
+| backbone (done) | Big 380 kV pylons crossing flat Dutch farmland, offshore wind turbines faint on the sea horizon. |
+| roles (done) | A utility van parked beside an open green transformer kiosk in a residential street, tools laid out, no people. |
+| law (done) | A wooden desk with thick bound books, a folder and a fountain pen, no legible text, soft lamp light. |
+| contract (done) | A private transformer station at the gate of a large factory, cables entering the site. |
+| regulation (done) | A tidy desk with ledgers, a stack of coins and a small model of a pylon, morning light. |
+| congestion (done) | A motorway jammed with traffic at dusk, running beside a line of pylons. |
+| scarcity (done) | New empty industrial halls on a field, not yet connected, a large cable drum waiting beside them. |
+| options (done) | A factory roof covered with solar panels and a battery container standing next to the building. |
+| **transition (next)** | Wind turbines, a solar field and a line of pylons together in one landscape in early morning light. |
 
 Check: no people, no legible text, the top third calm, the same paper and palette as the Ken pictures.
