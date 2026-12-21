@@ -15,6 +15,9 @@ import { specOf, testStatus, topicTestId } from '../core/practicetest.js';
 import { mapNextModule } from '../core/coursereview.js';
 import { FROM_MODULE } from '../core/moduleexit.js';
 import { moduleTier, trackProgress, openTrack } from '../core/layout.js';
+import { reelOn } from '../core/reel.js';
+import { stackCard, shelf, shelfItems } from './deckhome.js';
+import { dueCourseQuestions } from '../core/coursereview.js';
 
 export const COURSE_ICON = { test: 'notebook-pen', apply: 'pen-line', prep: 'calendar', due: 'repeat', lesson: 'book-open', situation: 'drama', sayIt: 'mic', maintain: 'wrench', done: 'circle-check' };
 
@@ -74,6 +77,16 @@ export function continueLine(t, lang, pick, meta, due = 0) {
 function todayCard(app, subject, pick, due = 0) {
   const t = app.t;
   const meta = pick.moduleId ? MODULES.find((m) => m.id === pick.moduleId) : null;
+  // A split lesson in a reel module is a fanned stack with a ring (deck home); everything else keeps Ken's card.
+  if (pick.reason === 'lesson' && pick.part && reelOn(pick.moduleId)) {
+    const left = pick.part.total - pick.part.index;
+    return stackCard(app, {
+      moduleId: pick.moduleId, lessonId: pick.lessonId, title: stepName(app, pick) || '',
+      place: [meta && (meta.title[app.lang] || meta.title.en), pick.level ? t(`level_${pick.level}`) : ''].filter(Boolean).join(' · '),
+      done: pick.part.index, total: pick.part.total, minutes: left * 2,
+      onOpen: () => openPick(app, subject, pick),
+    });
+  }
   const line = continueLine(t, app.lang, pick, meta, due);
   const says = guideSays(app.state, { mood: 'go', size: 72, line });
   const name = pick.reason === 'lesson' ? stepName(app, pick) : null;
@@ -330,7 +343,14 @@ export function courseHome(app, subject) {
     quick: () => h('div', { class: 'quick-row' },
       h('button', { class: 'btn btn-ghost small glossary-entry', onclick: () => app.go('glossary', { subject }) }, ico('library'), ' ', t('glossary')),
       realWeekEntry(app, true)),
-    due: () => dueCard(app, subject, { due, waiting, skipped, offerSkip: pick.reason !== 'due' }),
+    due: () => {
+      // Reviews of reel modules sit on the shelf; the old due card stays for any other due question.
+      const all = dueCourseQuestions(app.state.courseReviews || {}, app.today(), subject, app.lang);
+      const items = skipped ? [] : shelfItems(app, subject, all);
+      const onShelf = items.reduce((n, i) => n + i.due, 0);
+      if (!items.length) return dueCard(app, subject, { due, waiting, skipped, offerSkip: pick.reason !== 'due' });
+      return [shelf(app, items), onShelf < all.length ? dueCard(app, subject, { due, waiting, skipped, offerSkip: pick.reason !== 'due' }) : null];
+    },
     tracks: () => [...tracks, tracks.some(Boolean) ? null : h('p', { class: 'note' }, t('courseEmpty'))],
   };
   return h('main', { class: `screen home course-home course-${subject}` },

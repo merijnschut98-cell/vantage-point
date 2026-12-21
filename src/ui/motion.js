@@ -78,5 +78,5 @@ export function countUp(el, to, ms = 1200) {
 
 // The streak flame with its count; it grows once when the streak just went up.
 export function flame(count, { grew = false } = {}) {
-  return h('span', { class: `flame${grew ? ' flame-grow' : ''}` }, ico('flame'), h('span', { class: 'flame-n' }, String(count)));
+  return h('span', { class: `flame${grew ? ' flame-grow' : ''}` }, ico('flame'), h('b', { class: 'flame-n' }, String(count)));
 }
