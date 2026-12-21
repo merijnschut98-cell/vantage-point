@@ -42,6 +42,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node e2e/micro.mjs
       - run: node e2e/look.mjs
+      - run: node e2e/account.mjs
   build:
     needs: [unit, e2e]
     runs-on: ubuntu-latest

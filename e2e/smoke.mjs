@@ -1020,7 +1020,7 @@ await step('films: a film lesson shows Raden · Film · Check, plays the video w
   if (bad.length) throw new Error(`console errors: ${bad.join(' | ')}`);
 });
 
-await step('sync: send a login link; a signed-in device merges the cloud state without losing local rounds', async () => {
+await step('sync: send a code; a signed-in device merges the cloud state without losing local rounds', async () => {
   const FAKE_SUPABASE = `
     const store = JSON.parse(localStorage.getItem('__fakeCloud') || 'null') || { row: null };
     const save = () => localStorage.setItem('__fakeCloud', JSON.stringify(store));
@@ -1042,8 +1042,8 @@ await step('sync: send a login link; a signed-in device merges the cloud state w
   await page.route('**/@supabase/supabase-js@*', (r) => r.fulfill({ contentType: 'application/javascript', body: FAKE_SUPABASE }));
   await page.evaluate(() => window.__app.go('settings'));
   await page.locator('.sync-card input[type=email]').fill('merijn@example.com');
-  await page.locator('.sync-card .btn', { hasText: 'Stuur inloglink' }).click();
-  await page.locator('.sync-note', { hasText: 'Inloglink gestuurd' }).waitFor();
+  await page.locator('.sync-card .btn', { hasText: 'Stuur me een code' }).click();
+  await page.locator('.sync-card [data-role="code"]').waitFor();
   if (await page.evaluate(() => localStorage.getItem('__otp')) !== 'merijn@example.com') throw new Error('no login request');
   await shot('68-sync-send');
   // The other device already uploaded a round this one never saw.
@@ -1051,7 +1051,8 @@ await step('sync: send a login link; a signed-in device merges the cloud state w
     const st = JSON.parse(localStorage.getItem('spraakwater:v1'));
     const remote = { ...st, settings: undefined, ui: undefined, xp: st.xp + 500, history: [{ ts: 42, drill: 'minute', promptId: 'topic:t01', lang: 'nl', mode: 'type', durationS: 40, transcript: 'x', metrics: { words: 60, wpm: 90, fillerCount: 1, fillerRate: 1.5, fillers: {} }, rating: 3, xp: 20 }] };
     localStorage.setItem('__fakeCloud', JSON.stringify({ row: { user_id: 'u1', state: remote } }));
-    localStorage.setItem('spraakwater:v1', JSON.stringify({ ...st, settings: { ...st.settings, syncOn: true } }));
+    // Signed in by a verified code: the confirmed address is the session's.
+    localStorage.setItem('spraakwater:v1', JSON.stringify({ ...st, settings: { ...st.settings, syncOn: true, syncEmail: 'merijn@example.com' } }));
     return st.history.map((e) => e.ts);
   });
   await page.reload();

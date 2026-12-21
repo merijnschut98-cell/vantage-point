@@ -1,27 +1,129 @@
-// Settings: sync this device's progress with the cloud (email login link).
+// Settings: sync this device's progress with the cloud. Sign-in is a 6-digit
+// code from the email, typed on this device; only a verified code confirms
+// the address (settings.syncEmail).
 import { h } from './dom.js';
+import { cleanCode } from '../core/cloud.js';
+import { pendingCode, resendWait } from '../core/syncer.js';
 
 const timeFmt = (lang, ts) => new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'nl-NL', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }).format(ts);
 
-export function syncSection(app) {
+// The code asked for on this device (device only: ui never syncs, and
+// fromSync true queues no push). null forgets it.
+function setPending(app, syncPending) {
+  const ui = { ...(app.state.ui || {}) };
+  if (syncPending) ui.syncPending = syncPending; else delete ui.syncPending;
+  app.setState({ ...app.state, ui }, true);
+}
+
+const sendError = (t, res) => (res.error === 'email' ? t('syncBadEmail') : res.error === 'rate' ? t('syncRateLimit') : t('syncFailed'));
+
+function codeState(app, card, note, pending, now, tick) {
+  const t = app.t;
+  const email = pending.email;
+  let sentAt = pending.sentAt;
+  let busy = false;
+  const code = h('input', {
+    type: 'text', class: 'text-input', inputmode: 'numeric', autocomplete: 'one-time-code', pattern: '[0-9 ]*', maxlength: '7',
+    'aria-label': t('syncCodeLabel'), 'data-role': 'code',
+  });
+  const go = h('button', { type: 'button', class: 'btn btn-ghost', 'data-role': 'verify', disabled: true }, t('syncCodeGo'));
+  const resend = h('button', { type: 'button', class: 'btn btn-quiet small', 'data-role': 'resend' });
+  const other = h('button', { type: 'button', class: 'btn btn-quiet small', 'data-role': 'other' }, t('syncCodeOther'));
+  const refresh = () => {
+    go.disabled = busy || cleanCode(code.value) === null;
+    const wait = resendWait(sentAt, now());
+    resend.disabled = busy || wait > 0;
+    resend.textContent = wait > 0 ? t('syncCodeResendIn', wait) : t('syncCodeResend');
+  };
+
+  const submit = async () => {
+    if (busy || cleanCode(code.value) === null) return;
+    busy = true;
+    refresh();
+    note.textContent = t('syncSending');
+    const res = await app.ensureCloud().verify(email, code.value);
+    busy = false;
+    if (res.ok) {
+      app.updateSettings({ syncEmail: String(res.email || '').trim().toLowerCase() });
+      setPending(app, null);
+      const r = await app.startSync();
+      // A blip right after the code was used up: stay signed in, and let the
+      // signed-in card say sync failed (with Sync now), not the email form.
+      if (!r || r.ok !== true) app.updateSettings({ syncOn: true });
+      app.go('settings');
+      return;
+    }
+    if (res.error === 'code') {
+      note.textContent = t('syncCodeWrong');
+      code.value = '';
+      code.focus();
+    } else note.textContent = res.error === 'rate' ? t('syncRateLimit') : t('syncFailed');
+    refresh();
+  };
+
+  code.addEventListener('input', refresh);
+  code.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+  go.addEventListener('click', submit);
+  resend.addEventListener('click', async () => {
+    if (busy || resendWait(sentAt, now()) > 0) return;
+    busy = true;
+    refresh();
+    note.textContent = t('syncSending');
+    const res = await app.ensureCloud().signIn(email);
+    busy = false;
+    if (res.ok) {
+      sentAt = now();
+      setPending(app, { email, sentAt });
+      note.textContent = t('syncCodeSentAgain');
+    } else note.textContent = sendError(t, res);
+    refresh();
+  });
+  other.addEventListener('click', () => {
+    setPending(app, null);
+    app.go('settings');
+  });
+
+  refresh();
+  // The wait on the resend button counts down; stop once the card is gone.
+  const timer = tick(() => {
+    if (!card.isConnected) { clearInterval(timer); return; }
+    refresh();
+  }, 1000);
+
+  card.append(
+    h('p', { class: 'small sync-code-sent' }, t('syncCodeSent', email)),
+    code,
+    go,
+    note,
+    h('div', { class: 'row sync-code-more' }, resend, other));
+  return card;
+}
+
+export function syncSection(app, now = Date.now, tick = setInterval) {
   const t = app.t;
   const s = app.state.settings;
   const note = h('p', { class: 'muted small sync-note', role: 'status' });
   const card = h('section', { class: 'card sync-card', 'data-section': 'sync' }, h('label', { class: 'field-label' }, t('syncTitle')));
 
   if (!s.syncOn) {
+    const pending = pendingCode(app.state.ui, now());
+    if (pending) return codeState(app, card, note, pending, now, tick);
+
     const email = h('input', { type: 'email', class: 'text-input', autocomplete: 'email', placeholder: t('syncEmailPh'), 'aria-label': t('syncEmailPh'), value: s.syncEmail || '' });
     const send = h('button', {
+      type: 'button',
       class: 'btn btn-ghost',
+      'data-role': 'send',
       onclick: async () => {
         send.disabled = true;
         note.textContent = t('syncSending');
         const res = await app.ensureCloud().signIn(email.value);
         send.disabled = false;
         if (res.ok) {
-          app.updateSettings({ syncEmail: email.value.trim().toLowerCase() });
-          note.textContent = t('syncLinkSent', email.value.trim());
-        } else note.textContent = res.error === 'email' ? t('syncBadEmail') : res.error === 'rate' ? t('syncRateLimit') : t('syncFailed');
+          // Remembered on this device only; the address is confirmed by the code.
+          setPending(app, { email: email.value.trim().toLowerCase(), sentAt: now() });
+          app.go('settings');
+        } else note.textContent = sendError(t, res);
       },
     }, t('syncSend'));
     card.append(h('p', { class: 'muted small' }, t('syncHelp')), email, send, note);
@@ -45,8 +147,11 @@ export function syncSection(app) {
       }, t('syncNow')),
       h('button', {
         class: 'btn btn-ghost small',
+        'data-role': 'off',
         onclick: async () => {
           await app.ensureCloud().signOut();
+          // Off means the email form, not an old code field.
+          setPending(app, null);
           app.updateSettings({ syncOn: false });
           app.go('settings');
         },

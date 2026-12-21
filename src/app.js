@@ -33,6 +33,7 @@ import { commitPlanDraft, newPlanId, withEnglish } from './core/course.js';
 import { backfillFlair, afterSync } from './core/flair.js';
 import { createCloud } from './core/cloud.js';
 import { createSyncer, authReturn } from './core/syncer.js';
+import { confirmAccount } from './ui/accountconfirm.js';
 import { homeSubject } from './core/today.js';
 import { renderLesson } from './ui/lesson.js';
 import { renderDue } from './ui/due.js';
@@ -156,7 +157,9 @@ export const app = {
   syncer: null,
   ensureCloud() {
     if (!this.cloud) {
-      this.cloud = createCloud({ redirect: `${location.origin}${location.pathname}` });
+      // expect is read on every call: pull and push refuse a session for any
+      // other address than the one this device confirmed.
+      this.cloud = createCloud({ expect: () => this.state.settings.syncEmail });
       this.syncer = createSyncer({
         cloud: this.cloud,
         getState: () => this.state,
@@ -168,11 +171,36 @@ export const app = {
           this.updateSettings({ syncOn: false });
           this.toast(this.t('syncSignedOut'));
         },
+        // A session for another address than the confirmed one: ask once.
+        onAccount: (email) => { this.askAccount(email); },
       });
     }
     return this.cloud;
   },
-  // Pull, merge and push; on the first success after a login link, sync is on.
+  // A device whose session is for another address than its syncEmail (an old
+  // login link, or the attack before sign-in by code): show the address once.
+  // Yes confirms it and syncs; no ends that session. One sheet at a time.
+  accountAsk: null,
+  askAccount(email) {
+    if (this.accountAsk) return this.accountAsk;
+    this.accountAsk = (async () => {
+      const yes = await confirmAccount(this, String(email == null ? '' : email));
+      if (yes) {
+        this.updateSettings({ syncEmail: String(email || '').trim().toLowerCase() });
+        this.accountAsk = null;
+        this.startSync().then((res) => { if (res.ok && root.dataset.screen === 'home') this.go('home'); });
+      } else {
+        await this.ensureCloud().signOut();
+        this.updateSettings({ syncOn: false });
+        this.toast(this.t('syncSignedOut'));
+        this.accountAsk = null;
+        if (root.dataset.screen === 'settings') this.go('settings');
+      }
+      return yes;
+    })();
+    return this.accountAsk;
+  },
+  // Pull, merge and push; on the first success after a verified code, sync is on.
   async startSync() {
     this.ensureCloud();
     const res = await this.syncer.syncNow();
@@ -395,19 +423,17 @@ function reconcileNow() {
   return r;
 }
 reconcileNow();
-// Sync: back from a login link, or a device that is already signed in.
-{
-  const back = authReturn(location.hash);
-  if (back === 'error') {
-    // An expired or already-used login link: nothing to sign in with.
-    history.replaceState(null, '', location.pathname + location.search);
-    app.toast(app.t('syncLinkExpired'));
-  } else if (back === 'token' || app.state.settings.syncOn) {
-    app.startSync().then((res) => {
-      if (res.ok && root.dataset.screen === 'home') app.go('home');
-      else if (!res.ok && back === 'token') app.toast(app.t('syncFailed'));
-    });
-  }
+// Sync: a device that is already signed in. A login link in the address bar
+// (an old email, or someone else's link) does nothing: the hash is dropped
+// before anything can load the SDK, and it never starts a sync.
+if (authReturn(location.hash)) {
+  history.replaceState(null, '', location.pathname + location.search);
+  app.toast(app.t('syncUseCode'));
+}
+if (app.state.settings.syncOn) {
+  app.startSync().then((res) => {
+    if (res.ok && root.dataset.screen === 'home') app.go('home');
+  });
 }
 document.addEventListener('visibilitychange', () => {
   if (app.state.settings.syncOn && app.cloud) {
