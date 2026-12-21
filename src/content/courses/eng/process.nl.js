@@ -86,11 +86,11 @@ export default {
       said: 'Wat engineers zeggen: “We kunnen naar 18 kuub per uur (18 m³ per uur), maar dan zitten we precies op de minimale heethoudtijd. Niet zonder langere buis.”',
       recall: [
         {
-          q: 'Een continue buffertank (een tank die de stroom tussen twee stappen gelijkmatig maakt) bevat gemiddeld 8 m³ product. Er stroomt constant 2 m³ per uur doorheen. Wat is de gemiddelde verblijftijd in de tank, in uren?',
-          number: 4,
-          tolerance: 0.1,
-          unit: 'uur',
-          why: 'Verblijftijd = volume / debiet = 8 m³ / 2 m³ per uur = 4 uur.',
+          q: 'Een continue tank moet zijn inhoud een minimale tijd vasthouden. De bedrijfsvoering verhoogt het debiet erdoor; de tank blijft even groot. Wat gebeurt er met de gemiddelde verblijftijd?',
+          options: ['Hij blijft gelijk, want het volume van de tank is niet veranderd', 'Hij wordt langer, want er moet meer vloeistof door de tank heen', 'Hij wordt korter, dus de minimale tijd moet opnieuw gecontroleerd worden', 'Hij wordt korter voor het gemiddelde, maar de snelste vloeistof blijft gelijk'],
+          answer: 'Hij wordt korter, dus de minimale tijd moet opnieuw gecontroleerd worden',
+          hint: 'Verblijftijd is volume gedeeld door debiet. Welke van de twee is veranderd?',
+          why: 'Verblijftijd is het volume van de tank gedeeld door het debiet erdoor. Bij een vast volume betekent meer debiet minder tijd voor elke liter, dus een minimale heethoudtijd moet bij het nieuwe debiet opnieuw worden gecontroleerd.',
         },
         {
           q: 'Welke hiervan is een unit operation?',
@@ -713,12 +713,15 @@ export default {
           why: 'Continu loont bij groot volume en weinig wissels. Veel recepten en strenge partijtraceerbaarheid passen bij batch, en vaak starten en stoppen is voor een continue fabriek juist het duurste.',
         },
         {
-          q: 'Maak de zin af.',
-          kind: 'gap',
-          text: 'Een reeks gelijke producten vóór de volgende wissel heet een ___.',
-          accept: ['campagne'],
-          choices: ['campagne', 'batch', 'cyclus', 'recept'],
-          why: 'Een campagne is een reeks gelijke of verwante producten achter elkaar, zodat de lijn minder vaak wisselt of stopt.',
+          q: 'Koppel elke gebeurtenis op een continue lijn aan wat het kost.',
+          kind: 'match',
+          pairs: [
+            ['Een droger starten na een stop', 'Uren product buiten specificatie tot hij stabiel draait'],
+            ['Wisselen van sinaasappel- naar appelsap', 'Een mengzone die naar een lagere kwaliteit gaat'],
+            ['Veel korte campagnes', 'Veel wissels, dus bij elke wissel product kwijt'],
+            ['De lijn spoelen bij een wissel', 'Spoelwater en wat product naar het riool'],
+          ],
+          why: 'Elke start en elke wissel kost een aanloop, een mengzone of een spoeling. Minder starten en wisselen, zoals in een campagne van hetzelfde product, geeft minder verlies.',
         },
       ],
       situation: {
@@ -836,11 +839,11 @@ export default {
       said: 'Wat engineers zeggen: “Die niveautransmitter (de niveaumeter die zijn waarde naar de controlekamer stuurt) staat op water. Met siroop leest hij een halve meter te hoog, dus vertrouw dat alarm niet.”',
       recall: [
         {
-          q: 'Een manometer op een stoomleiding wijst 6 bar(g) aan, dus overdruk. De fabriek ligt op zeeniveau, waar de atmosferische druk ongeveer 1 bar is. Wat is de absolute druk, in bar(a)?',
-          number: 7,
-          tolerance: 0.1,
-          unit: 'bar(a)',
-          why: 'Absoluut = overdruk + atmosferisch = 6 + 1 = ongeveer 7 bar(a).',
+          q: 'De manometer op een vat wijst 0 bar aan. Welke uitspraak klopt?',
+          options: ['Het vat staat onder vacuüm, want de manometer toont niets', 'Er is geen druk in het vat, dus het vat moet leeg zijn', 'De druk in het vat is nul absoluut, zoals in een perfect vacuüm', 'Binnen is de druk van de lucht buiten, ongeveer 1 bar(a)'],
+          answer: 'Binnen is de druk van de lucht buiten, ongeveer 1 bar(a)',
+          hint: 'Een manometer toont het verschil met de lucht eromheen. Wat is een verschil van nul?',
+          why: 'Een manometer vergelijkt het vat met de buitenlucht. Nul overdruk betekent geen verschil: de druk binnen is de luchtdruk, ongeveer 1 bar absoluut. Een perfect vacuüm zou ongeveer −1 bar aanwijzen.',
         },
         {
           q: 'Een debietmeter toont 12 m³ per uur siroop. Het recept rekent in kilo’s per uur. Wat heb je nog nodig om het massadebiet te weten?',
@@ -1581,11 +1584,11 @@ export default {
           answer: 'De vaste stof in het poeder: die gaat onveranderd door de droger',
         },
         {
-          q: 'Eén batch gebruikt 2.000 kg grondstof en levert 1.700 kg goed product. Wat is de opbrengst, in procent?',
-          number: 85,
-          tolerance: 0.5,
-          unit: '%',
-          why: 'Opbrengst = goede output / input = 1.700 / 2.000 = 85%.',
+          q: 'Welke uitspraak over opbrengst klopt?',
+          options: ['Opbrengst telt alle massa die de batch verlaat, dus een sluitende balans geeft altijd 100%', 'Opbrengst vergelijkt de output per uur met de capaciteit waarvoor de lijn ontworpen is', 'Opbrengst is het deel van de input dat je niet terugvindt in de balans', 'Opbrengst telt alleen goed product, dus massa die in afval of riool belandt verlaagt haar'],
+          answer: 'Opbrengst telt alleen goed product, dus massa die in afval of riool belandt verlaagt haar',
+          hint: 'Opbrengst gaat over wat je kunt verkopen. Telt afval mee als output?',
+          why: 'Opbrengst is goed product uit gedeeld door grondstof erin. Afval, riool en afkeur verlaten de batch ook, maar zijn geen goed product en verlagen dus de opbrengst. Een balans die sluit zegt alleen waar alles heen is gegaan.',
         },
         {
           q: 'Over een week sluit de massabalans van een mengtank niet: 6% van de input mist. Wat is de juiste eerste stap?',
@@ -2531,12 +2534,11 @@ export default {
       said: 'Wat engineers zeggen: “In het lab is menging hooguit de beperking. In de fabriek is het de warmte, dus de mantel bepaalt hoe snel we doseren.”',
       recall: [
         {
-          q: 'Een vat wordt in elke maat 3 keer zo groot gemaakt, met dezelfde vorm. Met welke factor groeit het volume?',
-          number: 27,
-          tolerance: 0.1,
-          unit: 'keer',
-          hint: 'Volume groeit met de schaalfactor tot de derde macht.',
-          why: 'Volume groeit met de maat tot de derde: 3 × 3 × 3 = 27.',
+          q: 'Een vat wordt in elke maat groter gemaakt, met dezelfde vorm. Wat groeit het snelst met de schaal?',
+          options: ['De hoogte, recht evenredig met de schaal', 'Het volume, met de schaal tot de derde macht', 'Het wandoppervlak, met de schaal tot de tweede macht', 'De drie groeien even snel, want de vorm blijft gelijk'],
+          answer: 'Het volume, met de schaal tot de derde macht',
+          hint: 'Een lengte telt één keer, een oppervlak twee keer en een volume drie keer.',
+          why: 'De hoogte groeit met de schaal, het wandoppervlak met het kwadraat en het volume met de derde macht. Dezelfde vorm maakt ze niet even snel groeiend, en daarom daalt het koeloppervlak per kg product bij opschaling.',
         },
         {
           q: 'Hetzelfde vat, in elke maat 3 keer zo groot: wat gebeurt er met het wandoppervlak per m³ volume?',
