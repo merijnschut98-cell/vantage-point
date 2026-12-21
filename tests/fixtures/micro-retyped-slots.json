@@ -116,8 +116,8 @@
     "eng.process.mass#r1": "num→mc, rewritten read-and-judge (calc rule, 21 Dec)",
     "eng.process.scaleup#r0": "num→mc, rewritten read-and-judge (calc rule, 21 Dec)",
     "eng.reliability.weibull#r0": "63.2% share sum (what share of units has failed at eta, 20,000 h), now: how to read a supplier claim that eta of 20,000 hours is a life to count on (a clear majority of the seals has failed by then, so it is no age to plan on)",
-    "eng.reliability.criticality#r0": "72,000 euro expected downtime cost sum (18 hours x 4,000 euro margin per hour), now: how a mixer behind which a large holding tank sits compares with the filler for production consequence (lower, because the buffer keeps the filler running through short stops)",
-    "eng.reliability.rcm#r1": "3 weeks measurement interval sum (half of a 6-week P-F interval), now: which choice fits a failure that cannot be seen coming, has no clear wear-out age and can hurt people (redesign, because no task works and safety is at stake)",
+    "eng.reliability.criticality#r0": "72,000 euro expected downtime cost sum (18 hours x 4,000 euro margin per hour), now: how to set a production consequence score that a shift leader gives from memory when the downtime log is at hand (check the log for how long the line stood still at the machine's stops, not how often it stopped, a memory or a room average)",
+    "eng.reliability.rcm#r1": "3 weeks measurement interval sum (half of a 6-week P-F interval), now: whether to take a monthly vibration contract on a fan belt that gives weeks of warning but costs only a cheap, harmless belt swap when it snaps (turn it down: possible but not worth doing, as the visits cost more than the failures they prevent)",
     "eng.reliability.program#r0": "2.4 hours hands-on sum (8 h x 30% wrench time), now: what to do when wrench time is about 30% and the manager wants more technicians (find where the rest of the shift goes and fix it through planning first)"
   }
 }
