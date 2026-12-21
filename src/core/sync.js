@@ -1,7 +1,7 @@
 // Merging progress from another device. Never an overwrite: anything done on
 // either device survives. Device settings (API key, theme, language) and ui
 // state never leave the device. Pure.
-import { cleanParts } from './micro.js';
+import { cleanParts, mergeAgain } from './micro.js';
 import { cleanVoiceLog } from './voicelog.js';
 import { mergeUnclear, cleanUnclear } from './unclear.js';
 import { BADGES, FILMS_SEEN_CAP } from './badges.js';
@@ -79,6 +79,9 @@ function mergeLesson(x, y) {
   const mb = isObj(b.parts) ? cleanParts(b.parts) : null;
   if (ma || mb) out.parts = perKey(ma, mb, (p, q) => ({ ts: Math.min(p.ts, q.ts), ok: !!(p.ok || q.ok) }));
   else delete out.parts;
+  // Flashcards: the repeat series merges as a union; a malformed side is dropped.
+  const ag = mergeAgain(a.again, b.again);
+  if (ag) out.again = ag; else delete out.again;
   return out;
 }
 

@@ -1,7 +1,7 @@
 // Versioned persistence on a localStorage-like backend ({getItem, setItem}).
 import { DRILLS } from './progress.js';
 import { cleanOpenGroups, cleanSpeakOpen } from './layout.js';
-import { cleanParts, settleParts } from './micro.js';
+import { cleanParts, cleanAgain, settleParts } from './micro.js';
 import { cleanUnclear } from './unclear.js';
 import { cleanVoiceLog } from './voicelog.js';
 import { MODULES } from '../content/courses/index.js';
@@ -79,12 +79,16 @@ const cleanByTopic = (v) => Object.fromEntries(Object.entries(isObject(v) ? v : 
 export const cleanTests = (v) => Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter(([, t]) => validTest(t))
   .map(([k, t]) => [k, { best: t.best, last: t.last, attempts: t.attempts, lastDay: t.lastDay, byTopic: cleanByTopic(t.byTopic), items: strings(t.items).slice(0, 20) }]));
 
-// A lesson record with its micro-lesson parts cleaned (design 2.3): malformed entries are dropped, a
-// non-object `parts` is removed. A record without `parts` comes back as the same object.
+// A lesson record with its micro-lesson parts and its `again` field cleaned: malformed entries are dropped, a
+// non-object `parts` or an empty/invalid `again` is removed. A record with neither comes back as the same object.
 export function cleanLessonParts(rec) {
-  if (!isObject(rec) || !('parts' in rec)) return rec;
-  const { parts, ...rest } = rec;
-  return isObject(parts) ? { ...rest, parts: cleanParts(parts) } : rest;
+  if (!isObject(rec) || !('parts' in rec || 'again' in rec)) return rec;
+  const { parts, again, ...rest } = rec;
+  const out = { ...rest };
+  if ('parts' in rec && isObject(parts)) out.parts = cleanParts(parts);
+  const ag = 'again' in rec ? cleanAgain(again) : null;
+  if (ag) out.again = ag;
+  return out;
 }
 export const cleanLessons = (v) => Object.fromEntries(Object.entries(isObject(v) ? v : {}).map(([id, rec]) => [id, cleanLessonParts(rec)]));
 

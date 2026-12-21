@@ -131,3 +131,21 @@ test('v18 state loads the same under the new storage as under the old one', () =
   const { voiceLog, unclear, ...others } = now;
   assert.deepEqual({ ...others, courses: rest }, oldLoad(b));
 });
+
+test('the old client keeps an again field it does not know through its own load and save', () => {
+  const A = 'eng.sample.grid#r1';
+  const s = withLesson({ opened: 3, again: { q: [A], got: [], lost: [] } });
+  assert.deepEqual(reloadOld(s).courses.eng.lessons[ID].again, { q: [A], got: [], lost: [] });
+});
+
+test("an old client's merge keeps one side's again whole; the next new merge cleans it", async () => {
+  const { cleanAgain } = await import('../src/core/micro.js');
+  const A = 'eng.sample.grid#r1'; const B = 'eng.sample.grid#c0';
+  const a = withLesson({ opened: 1, again: { q: [A], got: [A], lost: [] } });
+  let cloud = syncable(a);
+  const b = reloadOld(withLesson({ opened: 2, again: { q: [A, B], got: [], lost: [] } }));
+  ({ cloud } = syncOld(b, cloud));
+  const healed = mergeStates(a, cloud).courses.eng.lessons[ID].again;
+  assert.deepEqual(cleanAgain(healed), healed);
+  assert.ok(healed.q.includes(A));
+});

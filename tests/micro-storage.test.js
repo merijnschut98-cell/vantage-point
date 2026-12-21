@@ -49,3 +49,16 @@ test('a full Engineering parts record stays under 200 KB', () => {
   assert.ok(added < 200 * 1024, `parts add ${added} bytes`);
   assert.equal(Object.keys(loadRaw(rawWith(lessons)).courses.eng.lessons).length, 26 * 16);
 });
+
+test('load cleans a malformed again and keeps a valid one', () => {
+  const A = 'eng.sample.grid#r1';
+  const lessonsOf = (l) => loadRaw(rawWith(l)).courses.eng.lessons;
+  const bad = lessonsOf({ 'eng.sample.grid': { opened: 1, again: { q: [A, '<b>', 5], got: ['nope#r1'], lost: 'x', extra: true } } });
+  assert.deepEqual(bad['eng.sample.grid'].again, { q: [A], got: [], lost: [] });
+  const gone = lessonsOf({ 'eng.sample.grid': { opened: 1, again: 'junk' } });
+  assert.ok(!('again' in gone['eng.sample.grid']));
+  const same = lessonsOf({ 'eng.sample.grid': { opened: 1, parts: { push: { ts: 5, ok: true } }, again: { q: [A], got: [A], lost: [] } } });
+  assert.deepEqual(same['eng.sample.grid'].again, { q: [A], got: [A], lost: [] });
+  const rec = { opened: 1 };
+  assert.equal(cleanLessonParts(rec), rec, 'a record with neither parts nor again is the same object');
+});

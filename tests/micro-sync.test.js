@@ -63,3 +63,26 @@ test('a lesson record without parts merges exactly as before', () => {
   const m = mergeStates(withLesson({ read: 3, passed: 3 }), withLesson({ read: 2, sayIt: 7 }));
   assert.deepEqual(m.courses.eng.lessons['eng.sample.grid'], { read: 2, passed: 3, sayIt: 7 });
 });
+
+const againOf = (m, id = 'eng.sample.grid') => m.courses.eng.lessons[id].again;
+test('again merges as a union; a card settled on either device stays settled; got beats lost', () => {
+  const A = 'eng.sample.grid#r1'; const B = 'eng.sample.grid#c0'; const C = 'eng.sample.grid#r4';
+  const local = withLesson({ passed: 9, again: { q: [A, B], got: [A], lost: [] } });
+  const remote = withLesson({ passed: 9, again: { q: [A, C], got: [], lost: [A, C] } });
+  const m = mergeStates(local, remote);
+  assert.deepEqual(againOf(m), { q: [B, C, A].sort(), got: [A], lost: [C] });
+  assert.deepEqual(againOf(mergeStates(remote, local)), againOf(m));
+  assert.deepEqual(againOf(mergeStates(m, m)), againOf(m));
+});
+test('a malformed remote again is dropped, the local one kept; neither side having one leaves no key', () => {
+  const A = 'eng.sample.grid#r1';
+  const m = mergeStates(withLesson({ again: { q: [A], got: [], lost: [] } }), withLesson({ again: { q: ['<script>'], got: 7 } }));
+  assert.deepEqual(againOf(m), { q: [A], got: [], lost: [] });
+  assert.ok(!('again' in mergeStates(withLesson({ opened: 1 }), withLesson({ opened: 2 })).courses.eng.lessons['eng.sample.grid']));
+});
+test('two devices top up the same card offline: XP is the larger total, never the sum', () => {
+  const A = 'eng.sample.grid#r1';
+  const a = { ...withLesson({ passed: 9, again: { q: [A], got: [A], lost: [] } }), xp: 26 };
+  const b = { ...withLesson({ passed: 9, again: { q: [A], got: [A], lost: [] } }), xp: 26 };
+  assert.equal(mergeStates(a, b).xp, 26);
+});
