@@ -25,7 +25,10 @@ test('perf state: record, ledger and title survive a load by shape', () => {
   assert.equal(s.ui.planDraft.lessonId, 'perf.kpis.tree');
   assert.deepEqual(s.courses.perf.lessons, { 'perf.kpis.tree': { passed: 5 } });
   const junk = reload({ ...raw, courses: { ...raw.courses, perf: { ...raw.courses.perf, title: { rank: 9, ts: 1 }, folded: 'x' } } });
-  assert.equal('title' in junk.courses.perf, false);
+  // the junk course title is dropped; since Task 7 the fold in load copies the valid titles.perf back in
+  assert.deepEqual(junk.courses.perf.title, { rank: 2, ts: 9 });
+  const noTop = reload({ ...raw, titles: {}, courses: { ...raw.courses, perf: { ...raw.courses.perf, title: { rank: 9, ts: 1 } } } });
+  assert.equal('title' in noTop.courses.perf, false);
   assert.deepEqual(junk.courses.perf.folded, {});
   // the other subjects get the same cleaning
   const eng = reload({ ...raw, courses: { ...raw.courses, eng: { ...raw.courses.eng, folded: { [A]: '|1', bad: '|1' }, title: { rank: 3, ts: 4 } } } });

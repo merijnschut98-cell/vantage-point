@@ -4,8 +4,10 @@
 import { cleanVoiceLog } from './voicelog.js';
 import { mergeUnclear, cleanUnclear } from './unclear.js';
 import { BADGES, FILMS_SEEN_CAP } from './badges.js';
-import { cleanLessons, strings, cleanXpDays, cleanGoal, cleanMedals, cleanSpeakMedals, cleanTitles, cleanKenMedal, cleanChecks, cleanTests, MEDAL_TIERS } from './storage.js';
-import { isObject as isObj, obj, perKey, minDefined, maxDefined, mergeLesson, mergePlans, higher } from './joins.js';
+import { cleanLessons, strings, cleanXpDays, cleanGoal, cleanMedals, cleanSpeakMedals, cleanTitles, cleanKenMedal, cleanChecks, cleanTests, cleanFolded, cleanCourseTitle, MEDAL_TIERS } from './storage.js';
+import { isObject as isObj, obj, perKey, minDefined, maxDefined, mergeLesson, mergePlans, higher, pickReview, mergeFolded, higherTitle } from './joins.js';
+import { foldAliases } from './idalias.js';
+import { ALIAS_WAVES } from '../content/courses/aliases.js';
 
 const HISTORY_CAP = 200;
 const SESSIONS_CAP = 200;
@@ -39,13 +41,6 @@ function unionBy(a, b, key, cap) {
   for (const x of [...arr(a), ...arr(b)]) if (x && !seen.has(key(x))) seen.set(key(x), x);
   return [...seen.values()].sort((x, y) => (y.ts || 0) - (x.ts || 0)).slice(0, cap);
 }
-
-const laterDue = (x, y) => {
-  if (!isObj(x)) return y;
-  if (!isObj(y)) return x;
-  if (x.due !== y.due) return (x.due || '') > (y.due || '') ? x : y;
-  return (x.box || 0) >= (y.box || 0) ? x : y;
-};
 
 // v16 flair. Medals and titles: the higher one wins, on a tie the earlier
 // ts (when it was first earned). Checks: best max, perfect earliest, last
@@ -102,6 +97,12 @@ function mergeCourses(a, b) {
     if (ds) out.dueSkip = ds;
     const lm = [cx.lastMaintenance, cy.lastMaintenance].filter(Boolean).sort().pop();
     if (lm) out.lastMaintenance = lm;
+    // Perf move: the ledger of copied boxes merges per pair (the larger signature); the course title by rank.
+    delete out.folded;
+    if ('folded' in cx || 'folded' in cy) out.folded = mergeFolded(cleanFolded(cx.folded), cleanFolded(cy.folded));
+    delete out.title;
+    const title = higherTitle(cleanCourseTitle(cx.title), cleanCourseTitle(cy.title));
+    if (title) out.title = title;
     return out;
   });
 }
@@ -154,13 +155,20 @@ function clean(r) {
   out.badges = cleanBadges(r.badges);
   out.filmsSeen = cleanFilmsSeen(r.filmsSeen);
   if (isObj(r.courses)) {
-    out.courses = Object.fromEntries(Object.entries(r.courses).map(([k, c]) => [k, isObj(c) ? { ...c, ...(isObj(c.lessons) ? { lessons: cleanLessons(c.lessons) } : {}), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests) } : c]));
+    out.courses = Object.fromEntries(Object.entries(r.courses).map(([k, c]) => {
+      if (!isObj(c)) return [k, c];
+      const { folded, title, ...rest } = c;
+      const ct = 'title' in c ? cleanCourseTitle(title) : null;
+      return [k, { ...rest, ...(isObj(c.lessons) ? { lessons: cleanLessons(c.lessons) } : {}), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests),
+        ...('folded' in c ? { folded: cleanFolded(folded) } : {}), ...(ct ? { title: ct } : {}) }];
+    }));
   }
   return out;
 }
 
-export function mergeStates(local, remote) {
-  if (!isObj(remote)) return local;
+// Both returns go through the perf fold (design 4.1), so a merge never undoes a copy. No filter by table here.
+export function mergeStates(local, remote, waves = ALIAS_WAVES) {
+  if (!isObj(remote)) return foldAliases(local, waves);
   const l = local;
   const r = clean(remote);
   const m = { ...r, ...l };
@@ -173,8 +181,9 @@ export function mergeStates(local, remote) {
   // Each side is cleaned before the union and the cap, and a take is keyed by moment and part (voicelog.js).
   m.voiceLog = cleanVoiceLog([...cleanVoiceLog(l.voiceLog), ...cleanVoiceLog(r.voiceLog)]);
   m.unclear = mergeUnclear(l.unclear, r.unclear);
-  m.reviews = perKey(l.reviews, r.reviews, laterDue);
-  m.courseReviews = perKey(l.courseReviews, r.courseReviews, laterDue);
+  // Review entries: the true maximum (joins.js), so the merge gives the same entry in either order.
+  m.reviews = perKey(l.reviews, r.reviews, pickReview);
+  m.courseReviews = perKey(l.courseReviews, r.courseReviews, pickReview);
   m.courses = mergeCourses(l.courses, r.courses);
   m.events = (() => {
     const byId = new Map();
@@ -206,5 +215,5 @@ export function mergeStates(local, remote) {
   const dayOf = (q) => (isObj(q) && q.day) || '';
   m.quests = dayOf(r.quests) > dayOf(l.quests) ? r.quests : l.quests;
   for (const k of LOCAL_ONLY) { if (k in l) m[k] = l[k]; else delete m[k]; }
-  return m;
+  return foldAliases(m, waves);
 }

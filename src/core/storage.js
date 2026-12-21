@@ -6,6 +6,8 @@ import { cleanUnclear } from './unclear.js';
 import { cleanVoiceLog } from './voicelog.js';
 import { MODULES } from '../content/courses/index.js';
 import { isObject, isDay, validPlan, cleanPlans } from './joins.js';
+import { foldAliases, foldPlanDraft } from './idalias.js';
+import { ALIAS_WAVES } from '../content/courses/aliases.js';
 
 export { validPlan, cleanPlans };
 
@@ -90,7 +92,9 @@ export const cleanLessons = (v) => Object.fromEntries(Object.entries(isObject(v)
 
 export const strings = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []);
 
-export function load(backend, modules = MODULES) {
+// The perf id move: after every load the fold copies old-id state onto the new ids of `waves` (design 4.1).
+// No filter by table or by modules here: state this version cannot show is kept as it is.
+export function load(backend, modules = MODULES, waves = ALIAS_WAVES) {
   const base = defaultState();
   let raw = null;
   try {
@@ -181,7 +185,7 @@ export function load(backend, modules = MODULES) {
   const pr = merged.programme;
   if (!(isObject(pr) && typeof pr.start === 'string' && isObject(pr.baseline) && typeof pr.baseline.promptId === 'string')) merged.programme = null;
   // Micro lessons: a lesson whose parts are all done on this device (or came together from two) is passed.
-  return settleParts(merged, modules);
+  return settleParts(foldPlanDraft(foldAliases(merged, waves), waves), modules);
 }
 
 export function save(backend, state) {
@@ -193,8 +197,8 @@ export function save(backend, state) {
   }
 }
 
-// Checks an exported backup. Returns the state load() would make of it.
-export function parseBackup(text) {
+// Checks an exported backup. Returns the state load() would make of it, folded with the same table.
+export function parseBackup(text, modules = MODULES, waves = ALIAS_WAVES) {
   let parsed;
   try {
     parsed = JSON.parse(text);
@@ -204,9 +208,10 @@ export function parseBackup(text) {
   if (!isObject(parsed) || !Array.isArray(parsed.history) || typeof parsed.xp !== 'number' || !Number.isFinite(parsed.xp)) {
     return { ok: false, error: 'shape' };
   }
-  const state = load({ getItem: () => text, setItem() {} });
-  // Keep only rounds that look like rounds: an object with a timestamp and metrics.
-  state.history = state.history.filter((e) => isObject(e) && typeof e.ts === 'number' && isObject(e.metrics));
+  const loaded = load({ getItem: () => text, setItem() {} }, modules, waves);
+  // Keep only rounds that look like rounds: an object with a timestamp and metrics. A new object: the loaded
+  // state may be the fold's result, which is never changed in place.
+  const state = { ...loaded, history: loaded.history.filter((e) => isObject(e) && typeof e.ts === 'number' && isObject(e.metrics)) };
   const days = Object.values(state.days).filter((n) => n > 0).length;
   return { ok: true, state, summary: { rounds: state.history.length, days, xp: state.xp } };
 }
