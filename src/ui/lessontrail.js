@@ -3,7 +3,7 @@
 import { h } from './dom.js';
 import { ico } from './icons.js';
 import { guide } from './guide.js';
-import { partIdsOf, partsDone, nextPart, partXp } from '../core/micro.js';
+import { partIdsOf, partsDone, partDone, nextPart, partXp } from '../core/micro.js';
 import { reelCards, firstCardOf } from '../core/reel.js';
 import { hasBank } from '../content/courses/index.js';
 
@@ -27,7 +27,7 @@ export function trailModel(state, meta, lesson, { filmMain = false } = {}) {
   const now = finished ? -1 : nextPart(lessons, lesson.id, ids);
   const stops = parts.map((p, i) => ({
     title: p.title,
-    state: finished ? 'done' : (rec.parts && rec.parts[ids[i]]) ? 'done' : i === now ? 'now' : 'todo',
+    state: finished ? 'done' : partDone(lessons, lesson.id, ids[i]) ? 'done' : i === now ? 'now' : 'todo',
     xp: partXp(parts.length, i),
     card: firstCardOf(cards, i),
     cards: cards.length,
@@ -58,7 +58,7 @@ export function lessonTrail(app, { lesson, model, onStart, onBack }) {
   const t = app.t;
   const { stops, nowIndex, start } = model;
   const last = stops.length - 1;
-  const doneTo = nowIndex < 0 ? last : nowIndex; // the drawn stretch ends at the stop he is on
+  const doneTo = nowIndex < 0 ? stops.filter((x) => x.state !== 'test').length - 1 : nowIndex; // the drawn stretch ends at the stop he is on
   const w = XS[1] + 40;
   const lines = [];
   if (last >= 1) lines.push(svg('path', { class: 'trail-track', d: route(0, last), fill: 'none' }));
@@ -75,7 +75,7 @@ export function lessonTrail(app, { lesson, model, onStart, onBack }) {
     const inner = s.state === 'done' ? ico('check') : s.state === 'test' ? ico('flag') : h('span', { class: 'trail-n' }, String(i + 1));
     const cls = `trail-stop ${s.state}`;
     const node = s.state === 'done' || s.state === 'now'
-      ? h('button', { type: 'button', class: cls, 'aria-label': title, onclick: () => onStart(s.state === 'now' ? start : s.card) }, s.state === 'now' ? h('span', { class: 'trail-halo pulse2', 'aria-hidden': 'true' }) : null, inner)
+      ? h('button', { type: 'button', class: cls, 'aria-label': s.state === 'done' ? t('trailDoneLabel', title) : title, onclick: () => onStart(s.state === 'now' ? start : s.card) }, s.state === 'now' ? h('span', { class: 'trail-halo pulse2', 'aria-hidden': 'true' }) : null, inner)
       : h('span', { class: cls, 'aria-hidden': 'true' }, inner);
     const ken = s.state === 'now' ? guide(app.state, { mood: 'go', size: 72, motion: 'walk-in' }) : null;
     return h('li', { class: `trail-row trail-x${i % 2}${s.state === 'now' ? ' trail-now' : ''}`, 'aria-current': s.state === 'now' ? 'step' : null },
@@ -84,7 +84,6 @@ export function lessonTrail(app, { lesson, model, onStart, onBack }) {
 
   const goLabel = nowIndex < 0 || !started ? t('trailStart') : t('trailGo', nowIndex + 1);
   return h('section', { class: 'lesson-trail' },
-    h('button', { type: 'button', class: 'btn btn-quiet trail-back', onclick: onBack }, ico('chevron-left'), ' ', t('lessonBack')),
     h('div', { class: 'trail' }, map, h('ol', { class: 'trail-stops' }, items)),
     h('button', { type: 'button', class: 'btn btn-primary trail-go', onclick: () => onStart(start) }, goLabel));
 }

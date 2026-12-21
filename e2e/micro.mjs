@@ -131,6 +131,7 @@ const whySection = (width, { scheme = 'light', reduced = false } = {}) => async 
   await page.goto(server.base);
   await page.waitForFunction(() => window.__app);
   await page.evaluate((id) => window.__app.go('lesson', { subject: 'eng', moduleId: 'eng.gridbasics', lessonId: id }), LESSON);
+  await page.locator('.trail-go').click();
   await page.locator('.part-bar').waitFor();
   await page.locator('.teach-card').waitFor();
   const why = page.locator('.teach-card .why');
@@ -188,6 +189,7 @@ const helpSection = (width, { scheme = 'light', reduced = false, shot = false } 
   await page.goto(server.base);
   await page.waitForFunction(() => window.__app);
   await page.evaluate((id) => window.__app.go('lesson', { subject: 'eng', moduleId: 'eng.gridbasics', lessonId: id }), LESSON);
+  await page.locator('.trail-go').click();
   await page.locator('.teach-card').waitFor();
   const flags = () => page.evaluate(() => window.__app.state.unclear);
   check(Object.keys(await flags()).length === 0, 'no flag before a tap');
@@ -263,6 +265,7 @@ async function openReel(page) {
     window.__app.openModule = () => Promise.resolve(mod);
     window.__app.go('lesson', { subject: 'eng', moduleId: 'eng.gridbasics', lessonId: 'eng.sample.grid' });
   });
+  await page.locator('.trail-go').click();
   await page.locator('.reel').waitFor();
 }
 const reelIndex = (page) => page.evaluate(() => [...document.querySelectorAll('.reel-card')].findIndex((c) => !c.hasAttribute('aria-hidden')));

@@ -95,11 +95,19 @@ test('lessonTrail: fresh shows Begin; a finished lesson shows every stop done an
   assert.equal(off.querySelectorAll('img').length, 0);
 });
 
-test('lessonTrail: the back button calls onBack; the copy exists in nl and en', () => {
-  let back = 0;
-  const el = lessonTrail(app(defaultState()), { lesson, model: trailModel(defaultState(), noTest, lesson), onStart() {}, onBack: () => { back += 1; } });
-  el.querySelector('.trail-back').click();
-  assert.equal(back, 1);
+test('trailModel: a malformed part record is not done and now points at it; the path ends at the last part when finished', () => {
+  const st = stateWith({ push: { ts: 'x', ok: true }, kwh: { ts: 5, ok: true } });
+  const m = trailModel(st, noTest, lesson);
+  assert.deepEqual(m.stops.map((s) => s.state), ['now', 'done', 'todo', 'todo']);
+  assert.equal(m.nowIndex, 0);
+  const fin = stateWith({}, { passed: true });
+  const el = lessonTrail(app(fin), { lesson, model: trailModel(fin, withTest, lesson), onStart() {} });
+  assert.equal(el.querySelector('.trail-back'), null, 'one back control only');
+  assert.match(el.querySelector('.trail-path').getAttribute('d'), /^M/);
+  assert.match(el.querySelectorAll('.trail-stop.done')[0].getAttribute('aria-label'), /klaar/);
+});
+
+test('copy exists in nl and en', () => {
   for (const tr of [translator('nl'), translator('en')]) {
     assert.match(tr('trailHere', 3, 12), /3/);
     assert.match(tr('trailGo', 3), /3/);

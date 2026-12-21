@@ -76,13 +76,14 @@ async function playToEnd(page) {
 const SCREENS = [
   { name: 'start', setup: async (page) => { await seed(page, stateOf({ subject: 'start' })); await page.evaluate(() => window.__app.go('home')); await page.locator('.screen.start').waitFor(); } },
   { name: 'course', setup: async (page) => { await seed(page, stateOf({ basis: true })); await page.evaluate(() => window.__app.go('home')); await page.locator('.standing').waitFor(); } },
-  { name: 'lesson-part', setup: async (page) => { await seed(page, stateOf({ parts: ['drop'] })); await page.evaluate(([m, l]) => window.__app.go('lesson', { subject: 'eng', moduleId: m, lessonId: l }), [MODULE, LESSON]); await page.locator('.teach-card').waitFor(); } },
+  { name: 'lesson-part', setup: async (page) => { await seed(page, stateOf({ parts: ['drop'] })); await page.evaluate(([m, l]) => window.__app.go('lesson', { subject: 'eng', moduleId: m, lessonId: l }), [MODULE, LESSON]); await page.locator('.trail-go').click(); await page.locator('.teach-card').waitFor(); } },
   {
     name: 'lesson-end',
     setup: async (page) => {
       // every part but the first is done, so the first part (guess, teach, questions) is played and the guesses fill "More"
       await seed(page, stateOf({ parts: ['band', 'rise', 'levers', 'field'] }));
       await page.evaluate(([m, l]) => window.__app.go('lesson', { subject: 'eng', moduleId: m, lessonId: l }), [MODULE, LESSON]);
+      await page.locator('.trail-go').click();
       await page.locator('.part-bar').waitFor();
       await playToEnd(page);
       await page.waitForTimeout(1500);
