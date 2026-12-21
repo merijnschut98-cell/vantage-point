@@ -1266,8 +1266,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .fc-head img { width: auto; height: 72px; flex: none; }
 .fc-title { margin: 0; font-size: var(--text-lg); font-weight: 600; color: var(--heading); }
 .fc-rule { border: 0; border-top: 1px solid var(--hairline); margin: 4px 0; width: 100%; }
-.fc-q { margin: 4px 0; font-size: var(--text-md); line-height: 1.3; font-weight: 500; color: var(--heading); }
-.fc-q.fc-clamp { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.fc-q { margin: 0; font-size: var(--text-sm); color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .fc-answer { margin: 0; font-weight: 600; }
 .fc-label { margin: 8px 0 0; font-size: var(--text-xs); color: var(--muted); }
 .fc-why { margin: 0; }
@@ -1279,7 +1278,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .opt.fc-wrong:focus-visible, .fc-wrong-part:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; box-shadow: inset 0 0 0 2px var(--bad); }
 .fc-wrong-label { display: flex; align-items: center; gap: 4px; margin-top: 4px; font-size: var(--text-xs); font-weight: 600; color: var(--bad); }
 .fc-wrong-label .ico { width: 12px; height: 12px; flex: none; }
-.opt.fc-right { outline: 2px solid var(--good); outline-offset: -2px; background: color-mix(in srgb, var(--good) 12%, var(--card)); }
+.opt.fc-right { border-color: var(--good); background: color-mix(in srgb, var(--good) 12%, var(--card)); }
 .reel-card.fc-petrol { border-color: var(--accent); }
 .fc-reveal { align-self: center; font-size: var(--text-sm); color: var(--accent-dark); margin: 4px 0; background: none; border: 0; font-family: inherit; }
 textarea.fc-grow { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; resize: none; field-sizing: content; min-height: calc(2lh + 24px); padding: 12px; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); }

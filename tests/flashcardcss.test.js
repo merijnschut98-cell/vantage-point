@@ -45,3 +45,19 @@ test('a locked wrong option that has keyboard focus still shows the focus ring (
   assert.match(f, /box-shadow: inset 0 0 0 2px var\(--bad\)/);
   assert.ok(block.indexOf('.opt.fc-wrong:focus-visible') > block.indexOf('\n.opt.fc-wrong {'), 'after the plain rule, so it wins');
 });
+test('the back question is muted, small and clamped, and nothing overrides that', () => {
+  const q = rule('.fc-q');
+  for (const d of ['margin: 0', 'font-size: var(--text-sm)', 'color: var(--muted)', '-webkit-line-clamp: 2', 'overflow: hidden']) assert.ok(q.includes(d), d);
+  assert.doesNotMatch(block, /fc-clamp/);
+});
+test('a right option keeps the focus ring: border-color, no outline', () => {
+  const r = rule('.opt.fc-right');
+  assert.match(r, /border-color: var\(--good\)/);
+  assert.doesNotMatch(r, /outline/);
+});
+test('a wrong part is outlined in brick; the live region is visually hidden', () => {
+  assert.match(rule('.fc-wrong-part'), /outline: 2px solid var\(--bad\)/);
+  const l = rule('.fc-live');
+  assert.match(l, /position: absolute/);
+  assert.match(l, /clip-path: inset\(50%\)/);
+});
