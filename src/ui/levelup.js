@@ -55,7 +55,7 @@ export function levelUpStep(app, { meta, subject, moduleId, params = {}, lesson 
       const after = () => fn();
       const view = levelUp(app, {
         moduleId, title: meta.title[lang] || meta.title.en, line: lesson.gist || '',
-        lessons: n, streak: s.count || 0, streakGrew: streakGrewToday(app, { peek: true }),
+        lessons: n, streak: s.count || 0, streakGrew: streakGrewToday(app),
         onNext: after,
         onTest: testOpen ? () => app.go('test', { subject, moduleId, testId, from: params.from }) : null,
       });

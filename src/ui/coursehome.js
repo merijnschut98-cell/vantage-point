@@ -7,7 +7,7 @@ import { mapFor } from '../content/courses/maps/index.js';
 import { subjectMap } from './subjectmap.js';
 import { guideOn, guideSays, statusLine } from './guide.js';
 import { standingPanel } from './standing.js';
-import { courseTodayPick, moduleMastery, nextLesson, levelsDone, dueNow, dueWaiting, dueSkipped, skipDueToday, partsDone } from '../core/course.js';
+import { courseTodayPick, moduleMastery, nextLesson, levelsDone, dueNow, dueWaiting, reviewsLeftToday, dueSkipped, skipDueToday, partsDone } from '../core/course.js';
 import { pathModel, topicPath } from './pathmap.js';
 import { medalSeal, metaSeal, moduleEndModel, goalLine, goldNote, stepName } from './flairui.js';
 import { testRows, testLabel } from './practicetest.js';
@@ -17,7 +17,7 @@ import { FROM_MODULE } from '../core/moduleexit.js';
 import { moduleTier, trackProgress, openTrack } from '../core/layout.js';
 import { reelOn } from '../core/reel.js';
 import { stackCard, shelf, shelfItems } from './deckhome.js';
-import { dueCourseQuestions } from '../core/coursereview.js';
+import { dueCourseQuestions, dueCount } from '../core/coursereview.js';
 
 export const COURSE_ICON = { test: 'notebook-pen', apply: 'pen-line', prep: 'calendar', due: 'repeat', lesson: 'book-open', situation: 'drama', sayIt: 'mic', maintain: 'wrench', done: 'circle-check' };
 
@@ -347,10 +347,15 @@ export function courseHome(app, subject) {
       // Reviews of reel modules sit on the shelf; the old due card stays for any other due question.
       const all = dueCourseQuestions(app.state.courseReviews || {}, app.today(), subject, app.lang);
       const items = skipped ? [] : shelfItems(app, subject, all);
-      const onShelf = items.reduce((n, i) => n + i.due, 0);
       if (!items.length) return dueCard(app, subject, { due, waiting, skipped, offerSkip: pick.reason !== 'due' });
-      // The card counts what the shelf does not.
-      return [shelf(app, items), onShelf < all.length ? dueCard(app, subject, { due: Math.max(0, due - onShelf), waiting, skipped, offerSkip: pick.reason !== 'due' }) : null];
+      // The old card counts what the shelf does not: the same cap and lapsed rule, on the reviews outside the shelf's modules.
+      const onShelfIds = new Set(items.map((i) => i.moduleId));
+      const rest = Object.fromEntries(Object.entries(app.state.courseReviews || {}).filter(([, r]) => !(r && onShelfIds.has(String(r.lesson || '').split('.').slice(0, 2).join('.')))));
+      const left = reviewsLeftToday(app.state, subject, app.today());
+      const restDue = dueCount(rest, app.today(), subject, app.lang, left);
+      const restWaiting = dueCount(rest, app.today(), subject, app.lang);
+      const any = dueCourseQuestions(rest, app.today(), subject, app.lang).length;
+      return [shelf(app, items), any ? dueCard(app, subject, { due: restDue, waiting: restWaiting, skipped, offerSkip: pick.reason !== 'due' }) : null];
     },
     tracks: () => [...tracks, tracks.some(Boolean) ? null : h('p', { class: 'note' }, t('courseEmpty'))],
   };

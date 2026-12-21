@@ -1204,9 +1204,10 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 /* One chunky button for the deck screens: petrol fill, a darker step as its lip, pressed it sinks 4px and loses the lip.
    Petrol (not the near-black primary) so the lip shows in light theme; the step is petrol mixed with black, visible on
    the fill in light and in dark. Text is the card colour, as on the other petrol fills. */
-.btn-chunky { width: 100%; height: 56px; padding: 0 16px; border: 0; border-radius: var(--radius-lg); background: var(--accent); color: var(--card); font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 60%, black); transition: transform 150ms cubic-bezier(.2,.8,.2,1), box-shadow 150ms cubic-bezier(.2,.8,.2,1); }
+.btn-chunky { width: 100%; min-height: 56px; padding: 0 16px; border: 0; border-radius: var(--radius-lg); background: var(--accent); color: var(--card); font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 60%, black); transition: transform 150ms cubic-bezier(.2,.8,.2,1), box-shadow 150ms cubic-bezier(.2,.8,.2,1); }
 .btn-chunky:active:not(:disabled) { transform: translateY(4px); box-shadow: none; opacity: 1; }
 .btn-chunky.btn-ghost { background: var(--card); color: var(--ink); box-shadow: 0 4px 0 var(--hairline), inset 0 0 0 1px var(--hairline); }
+.answer-sheet .btn-chunky:focus-visible { outline-color: var(--card); }
 .answer-sheet .btn-chunky { background: var(--card); color: var(--ink); box-shadow: 0 4px 0 color-mix(in srgb, var(--card) 70%, black); }
 
 /* Deck level-up */
