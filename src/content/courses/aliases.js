@@ -45,8 +45,9 @@ export function slotTargets(waves, oldQuestionId) {
   const newLesson = list[at].lessons[old];
   const out = [];
   list.forEach((b, k) => {
-    if (k < at || !b || !b.slots || !has(b.slots, old) || !b.slots[old] || typeof b.slots[old] !== 'object') return;
-    const spec = has(b.slots[old], slot) ? b.slots[old][slot] : undefined;
+    if (k < at || !b) return;
+    const own = b.slots && has(b.slots, old) && b.slots[old] && typeof b.slots[old] === 'object' ? b.slots[old] : null;
+    const spec = own && has(own, slot) ? own[slot] : undefined;
     if (k === at && spec === undefined) { out.push({ id: `${newLesson}#${slot}`, carry: true }); return; }
     if (spec === undefined) return;
     const t = entryTarget(newLesson, b, spec);

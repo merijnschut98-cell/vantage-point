@@ -26,6 +26,15 @@ test('the helpers read a table given as an argument', () => {
   for (const id of ['pm.plan.x#r0', 'pm.perform.tree#b1', 'pm.perform.tree']) assert.deepEqual(slotTargets(T, id), []);
 });
 
+test('a fix block on a lesson its wave block does not list keeps the carry pair (rule 9)', () => {
+  const W = [{ wave: 1, module: 'perf.kpis', seedDue: '2027-01-15', lessons: { 'pm.perform.kpis': 'perf.kpis.steer', 'pm.perform.kpicard': 'perf.kpis.kpicard' },
+    slots: { 'pm.perform.kpis': { r0: { seed: 'r0' } } } }];
+  const before = slotTargets(W, 'pm.perform.kpicard#r2');
+  assert.deepEqual(before, [{ id: 'perf.kpis.kpicard#r2', carry: true }]);
+  const fixed = [...W, { wave: '1-fix1', seedDue: '2027-03-01', slots: { 'pm.perform.kpicard': { r2: { seed: 'r5' } } } }];
+  assert.deepEqual(slotTargets(fixed, 'pm.perform.kpicard#r2'), [...before, { id: 'perf.kpis.kpicard#r5', seed: '2027-03-01' }]);
+});
+
 test('hostile ids do not reach the prototype', () => {
   for (const id of ['__proto__#r0', 'constructor#r0', 'toString#r1']) assert.deepEqual(slotTargets(T, id), []);
   for (const id of ['__proto__', 'constructor', 'toString']) assert.equal(canonical(T, id), id);
