@@ -569,7 +569,7 @@ export function renderLesson(app, params, root) {
         barDone = now;
         barEl.replaceWith(n);
         barEl = n;
-        if (placeEl) placeEl.textContent = placeLine();
+        if (placeEl) { placeEl.textContent = placeLine(); measure(); }
       };
       // The deck's first read card: the lesson's painting on top, Ken peeking up at the bottom with one line.
       const firstRead = cards.findIndex((c) => c.kind === 'teach' || c.kind === 'film');

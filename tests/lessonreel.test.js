@@ -630,13 +630,28 @@ test('a module outside the pilot never gets cards', async () => {
   assert.equal(app.state.courses.eng.lessons[LESSON_ID].again, undefined);
 });
 
-test('deck: Terug and Verder are quiet text buttons on every card', async () => {
+test('deck: Terug and Verder are quiet text buttons on every card; the done card keeps its primary button', async () => {
   const { app } = fakeApp(); const root = await open(app);
   cur(root).querySelector('.opt').click(); key('PageDown');
   const row = cur(root).querySelector('.reel-row');
   for (const b of [...row.querySelectorAll('button')]) { assert.ok(b.classList.contains('btn-quiet')); assert.ok(!b.classList.contains('btn-chunky')); }
   assert.equal(root.querySelectorAll('.reel-card .reel-row .btn-chunky').length, 0);
   assert.match(row.querySelector('.reel-next').textContent, /Verder/);
+  const last = await finishLast(fakeApp(withParts(done('push', 'kwh', 'phases'))).app);
+  assert.ok(cur(last).classList.contains('reel-done'), 'reached the done card');
+  assert.equal(cur(last).querySelectorAll('.reel-row').length, 0);
+  assert.ok(cur(last).querySelector('.btn-primary'), 'the done card keeps its primary button');
+});
+test('deck: the reel offset is measured again when the place line changes', async () => {
+  const { app } = fakeApp(); const root = await open(app);
+  const main = root.querySelector('main');
+  const sets = [];
+  main.style.setProperty = (k, v) => sets.push([k, v]);
+  const proto = Object.getPrototypeOf(cur(root));
+  const orig = proto.getBoundingClientRect;
+  proto.getBoundingClientRect = () => ({ top: 40 });
+  try { cur(root).querySelector('.opt').click(); key('PageDown'); } finally { if (orig) proto.getBoundingClientRect = orig; else delete proto.getBoundingClientRect; }
+  assert.ok(sets.some(([k]) => k === '--reel-offset'), 'the offset is measured again when the count changes the place line');
 });
 test('deck: the place and the count share one line above the bar; the bar label is for screen readers only', async () => {
   const { app } = fakeApp(withParts(done('push'))); const root = await open(app);
