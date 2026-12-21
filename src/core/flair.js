@@ -99,7 +99,7 @@ export const TITLE_RULES = {
     { rank: 4, owned: 10, bosses: 3 },
   ],
 };
-export const SUBJECTS_TITLED = ['eng', 'pm', 'speak'];
+export const SUBJECTS_TITLED = ['eng', 'pm', 'speak', 'perf'];
 
 // Levels passed and medals (stored or by the rules, whichever is higher).
 function courseStanding(state, subject, modules) {
@@ -153,6 +153,13 @@ export const storedTitle = (state, subject) => {
   return t && Number.isInteger(t.rank) && t.rank >= 1 && t.rank <= 4 ? t.rank : 0;
 };
 
+// A perf title is also kept inside courses.perf (same { rank, ts }), so it travels with that record.
+function withPerfTitle(state, titles, now) {
+  const t = titles.find((x) => x.subject === 'perf');
+  const courses = state.courses || {};
+  return t ? { ...courses, perf: { ...(courses.perf || {}), title: { rank: t.rank, ts: now } } } : courses;
+}
+
 // Subjects whose rules now give a higher rank than the stored one.
 export function newTitles(state, now, modules = MODULES) {
   return SUBJECTS_TITLED.flatMap((subject) => {
@@ -180,7 +187,7 @@ export function awardFlair(state, now, modules = MODULES, { finished = false } =
   }
   const titles = newTitles(next, now, modules);
   if (titles.length) {
-    next = { ...next, titles: { ...(next.titles || {}), ...Object.fromEntries(titles.map((t) => [t.subject, { rank: t.rank, ts: now }])) } };
+    next = { ...next, titles: { ...(next.titles || {}), ...Object.fromEntries(titles.map((t) => [t.subject, { rank: t.rank, ts: now }])) }, courses: withPerfTitle(next, titles, now) };
   }
   // Ken's name medal: a one-off, earned with the first passed level test, told once.
   const ken = !hasKenMedal(next) && kenMedalEarned(next, modules);
@@ -228,7 +235,7 @@ export function backfillFlair(state, now, modules = MODULES) {
     next = { ...next, speakMedals: { ...(next.speakMedals || {}), ...speak } };
   }
   const titles = newTitles(next, now, modules);
-  if (titles.length) next = { ...next, titles: { ...(next.titles || {}), ...Object.fromEntries(titles.map((t) => [t.subject, { rank: t.rank, ts: now }])) } };
+  if (titles.length) next = { ...next, titles: { ...(next.titles || {}), ...Object.fromEntries(titles.map((t) => [t.subject, { rank: t.rank, ts: now }])) }, courses: withPerfTitle(next, titles, now) };
   const top = titles.reduce((best, t) => (!best || t.rank > best.rank ? t : best), null);
   const summary = count || top ? { medals: count, subject: top ? top.subject : null, rank: top ? top.rank : 0 } : null;
   return { state: { ...next, ui: { ...(next.ui || {}), flairBackfilled: true, ...(summary ? { flairNote: summary } : {}) } }, summary };

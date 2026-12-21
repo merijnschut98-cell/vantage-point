@@ -39,7 +39,7 @@ export function defaultState() {
     programme: null,
     friendAsks: {}, // nonce -> { promptId, drill, ts }: links sent to a friend
     friendRatings: {}, // nonce -> { clear, structured, confident, line, ts }
-    courses: { eng: { lessons: {}, sessions: [], plans: [], prepped: [], medals: {}, checks: {}, tests: {}, seenIntros: [], seenLevels: [] }, pm: { lessons: {}, sessions: [], plans: [], prepped: [], medals: {}, checks: {}, tests: {}, seenIntros: [], seenLevels: [] }, speak: { lessons: {}, sessions: [], plans: [], prepped: [], medals: {}, checks: {}, tests: {}, seenIntros: [], seenLevels: [] } }, // per subject: lessonId -> progress, session log, plans to use a lesson, events refreshed for
+    courses: { eng: { lessons: {}, sessions: [], plans: [], prepped: [], medals: {}, checks: {}, tests: {}, seenIntros: [], seenLevels: [] }, pm: { lessons: {}, sessions: [], plans: [], prepped: [], medals: {}, checks: {}, tests: {}, seenIntros: [], seenLevels: [] }, speak: { lessons: {}, sessions: [], plans: [], prepped: [], medals: {}, checks: {}, tests: {}, seenIntros: [], seenLevels: [] }, perf: { lessons: {}, sessions: [], plans: [], prepped: [], medals: {}, checks: {}, tests: {}, seenIntros: [], seenLevels: [] } }, // per subject: lessonId -> progress, session log, plans to use a lesson, events refreshed for
     xpDays: {}, // v16: 'YYYY-MM-DD' -> XP earned that day (last 60 days)
     dailyGoal: { xp: 30, ts: 0 }, // v16: daily goal in XP (20, 30 or 50), synced, later ts wins
     titles: {}, // v16: subject -> { rank 1..4, ts }, never lowered
@@ -60,7 +60,13 @@ export const cleanGoal = (v) => (isObject(v) && GOAL_XP.includes(v.xp) && isTs(v
 const validMedal = (m) => isObject(m) && MEDAL_TIERS.includes(m.tier) && isTs(m.ts);
 export const cleanMedals = (v, keys = null) => Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter(([k, m]) => (!keys || keys.includes(k)) && validMedal(m)).map(([k, m]) => [k, { tier: m.tier, ts: m.ts }]));
 export const cleanSpeakMedals = (v) => cleanMedals(v, SPEAK_GROUPS);
-export const cleanTitles = (v) => Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter(([k, t]) => ['eng', 'pm', 'speak'].includes(k) && isObject(t) && Number.isInteger(t.rank) && t.rank >= 1 && t.rank <= 4 && isTs(t.ts)).map(([k, t]) => [k, { rank: t.rank, ts: t.ts }]));
+export const cleanTitles = (v) => Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter(([k, t]) => ['eng', 'pm', 'speak', 'perf'].includes(k) && isObject(t) && Number.isInteger(t.rank) && t.rank >= 1 && t.rank <= 4 && isTs(t.ts)).map(([k, t]) => [k, { rank: t.rank, ts: t.ts }]));
+// Perf id move, release 0: the ledger of copied boxes (courses.<subject>.folded) and the course title copy.
+// Both are untrusted input; only the shape is checked, never a table, and nothing is capped.
+export const FOLDED_KEY = /^(nl|en)\|[a-z0-9._-]{1,80}#r\d{1,2}>(nl|en)\|[a-z0-9._-]{1,80}#r\d{1,2}$/;
+export const FOLDED_VALUE = /^(\d{4}-\d{2}-\d{2})?\|[1-6]$/;
+export const cleanFolded = (v) => Object.fromEntries((isObject(v) ? Object.entries(v) : []).filter(([k, x]) => FOLDED_KEY.test(k) && typeof x === 'string' && FOLDED_VALUE.test(x)));
+export const cleanCourseTitle = (v) => (isObject(v) && Number.isInteger(v.rank) && v.rank >= 1 && v.rank <= 4 && isTs(v.ts) ? { rank: v.rank, ts: v.ts } : null);
 // Ken's name medal (Look T8): { ts } once earned, else null. Never lowered; the earlier ts wins in a sync.
 export const cleanKenMedal = (v) => (isObject(v) && isTs(v.ts) ? { ts: v.ts } : null);
 const validCheck = (c) => isObject(c) && isDay(c.last) && Number.isInteger(c.best) && c.best >= 0 && Number.isInteger(c.total) && c.total >= c.best && (c.perfect === null || c.perfect === undefined || isTs(c.perfect));
@@ -121,8 +127,9 @@ export function load(backend, modules = MODULES) {
   const courses = isObject(parsed.courses) ? parsed.courses : {};
   merged.courses = Object.fromEntries(Object.keys(base.courses).map((k) => {
     const c = isObject(courses[k]) ? courses[k] : {};
-    const { dueSkip, ...rest } = c;
-    return [k, { ...rest, lessons: cleanLessons(c.lessons), sessions: Array.isArray(c.sessions) ? c.sessions : [], plans: cleanPlans(c.plans), prepped: strings(c.prepped), seenIntros: strings(c.seenIntros).slice(-200), seenLevels: strings(c.seenLevels).slice(-1200), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests), ...(isDay(dueSkip) ? { dueSkip } : {}) }];
+    const { dueSkip, folded, title, ...rest } = c;
+    const ct = cleanCourseTitle(title);
+    return [k, { ...rest, ...('folded' in c ? { folded: cleanFolded(folded) } : {}), ...(ct ? { title: ct } : {}), lessons: cleanLessons(c.lessons), sessions: Array.isArray(c.sessions) ? c.sessions : [], plans: cleanPlans(c.plans), prepped: strings(c.prepped), seenIntros: strings(c.seenIntros).slice(-200), seenLevels: strings(c.seenLevels).slice(-1200), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests), ...(isDay(dueSkip) ? { dueSkip } : {}) }];
   }));
   merged.unclear = cleanUnclear(parsed.unclear);
   merged.xpDays = cleanXpDays(parsed.xpDays);
@@ -141,7 +148,7 @@ export function load(backend, modules = MODULES) {
     const fixed = Number.isFinite(box) ? Math.min(6, Math.max(1, box)) : 1;
     if (fixed !== r.box) merged.courseReviews[k] = { ...r, box: fixed };
   }
-  if ('subject' in merged.ui && !['start', 'speak', 'eng', 'pm'].includes(merged.ui.subject)) delete merged.ui.subject;
+  if ('subject' in merged.ui && !['start', 'speak', 'eng', 'pm', 'perf'].includes(merged.ui.subject)) delete merged.ui.subject;
   // Andon has introduced himself on this device (device only: it is about this screen, not the learner).
   if ('andonIntro' in merged.ui && merged.ui.andonIntro !== true) delete merged.ui.andonIntro;
   // The look-back sheets already shown on this device: a list of "<moduleId>:<level>" (device only).
@@ -170,7 +177,7 @@ export function load(backend, modules = MODULES) {
   }
   // A plan typed on the lesson-done card, not yet turned into a plan (device only).
   const pd = merged.ui.planDraft;
-  if ('planDraft' in merged.ui && !(isObject(pd) && ['eng', 'pm', 'speak'].includes(pd.subject) && typeof pd.lessonId === 'string' && typeof pd.text === 'string' && pd.text.trim())) delete merged.ui.planDraft;
+  if ('planDraft' in merged.ui && !(isObject(pd) && ['eng', 'pm', 'speak', 'perf'].includes(pd.subject) && typeof pd.lessonId === 'string' && typeof pd.text === 'string' && pd.text.trim())) delete merged.ui.planDraft;
   const pr = merged.programme;
   if (!(isObject(pr) && typeof pr.start === 'string' && isObject(pr.baseline) && typeof pr.baseline.promptId === 'string')) merged.programme = null;
   // Micro lessons: a lesson whose parts are all done on this device (or came together from two) is passed.
