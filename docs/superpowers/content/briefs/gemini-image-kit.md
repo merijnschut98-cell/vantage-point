@@ -162,7 +162,7 @@ Check: as above.
 | smallshift | A rain barrel at the corner of a brick barn, filled to the brim, a thin trickle from the downpipe just starting to run over. |
 | shortrun | A lathe with a bar feeder, a trolley beside it holding several small bins, each with a different kind of turned part. |
 | capread | A small car parked in a narrow brick garage, both wing mirrors almost touching the walls, soft light from the open door. |
-| ppk | A row of wooden fence posts crossing a meadow, evenly spaced and straight near the camera, drifting out of line towards the far end. |
+| ppk | A stone harbour wall at low tide, dark waterline marks at many different heights on the stones, a few boats resting on the mud below. |
 | nonnormal | A conical gravel heap leaning against a concrete quarry wall, steep on one side with a long thin spill trailing away across the yard. |
 | capspec | A goods-in bay with sealed crates stacked on pallets, one sample crate opened on a bench and a pallet jack parked beside it. |
 | floor | A chute dropping finished parts into a nearly full steel crate beside a machine, a second empty crate waiting next to it. |
