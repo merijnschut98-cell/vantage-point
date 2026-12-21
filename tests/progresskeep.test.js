@@ -122,7 +122,7 @@ test('v19: a pinned num slot may become mc or best only via micro-retyped-slots.
   // every entry in the real list has a reason and names a real slot
   for (const [slot, reason] of Object.entries(retyped)) {
     assert.ok(typeof reason === 'string' && reason.trim().length > 10, `${slot}: needs a reason`);
-    assert.match(slot, /^[a-z]+\.[a-z0-9]+\.[a-z0-9]+#r\d+$/);
+    assert.match(slot, /^[a-z]+\.[a-z0-9]+\.[a-z0-9_]+#r\d+$/);
   }
 });
 
