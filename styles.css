@@ -1185,7 +1185,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .flame { display: inline-flex; align-items: center; gap: 4px; transform-origin: center; }
 .flame-grow { transform: scale(1.15); animation: deck-flame 600ms cubic-bezier(.2,.8,.2,1); }
 .deck-ring .ring-track { stroke: var(--hairline); }
-.deck-ring .ring-arc { stroke: var(--accent); transform-box: fill-box; transform-origin: center; animation: deck-ring-fill 600ms cubic-bezier(.2,.8,.2,1); }
+.deck-ring .ring-arc { stroke: var(--accent); animation: deck-ring-fill 600ms cubic-bezier(.2,.8,.2,1); }
 .deck-ring .ring-label { fill: var(--ink); font-size: var(--text-xs); }
 .burst-dot { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--accent); pointer-events: none; opacity: 0; transform: translate(var(--bx, 0), var(--by, 0)) scale(.4); animation: deck-burst 1200ms cubic-bezier(.2,.8,.2,1); }
 

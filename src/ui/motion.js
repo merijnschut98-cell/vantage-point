@@ -35,7 +35,7 @@ export function ring(fraction, { size = 40, label = '' } = {}) {
   return s;
 }
 
-// Seven dots that fly out from the host and remove themselves after 1s. None under reduced motion.
+// Seven dots that fly out from the host and remove themselves after 1.2s. None under reduced motion.
 export function burst(host) {
   if (!host || reducedMotion()) return;
   // The dots are absolutely placed, so the host must be a containing block.
@@ -51,7 +51,7 @@ export function burst(host) {
     host.append(d);
     dots.push(d);
   }
-  const timer = setTimeout(() => dots.forEach((d) => d.remove?.()), 1000);
+  const timer = setTimeout(() => dots.forEach((d) => d.remove?.()), 1200);
   timer?.unref?.();
 }
 

@@ -71,6 +71,12 @@ test('classes rest at their end state without any animation', () => {
   assert.doesNotMatch(css.slice(css.indexOf('/* Deck motion */'), css.indexOf('/* ---- v16 flair')), /\b(forwards|both)\b/);
 });
 
+test('ring arc sets no transform-origin or transform-box (its rotate is an attribute)', () => {
+  const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  const body = css.match(/\.deck-ring \.ring-arc \{([^}]*)\}/)[1];
+  assert.doesNotMatch(body, /transform-origin|transform-box|transform:/);
+});
+
 test('ring: arc offset is the unfilled part, label is shown', () => {
   setReduce(false);
   const r = ring(0.5, { label: '3/6' });
