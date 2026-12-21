@@ -2,6 +2,11 @@
 -- Additive only: creates what is missing. Nothing existing is altered, dropped or
 -- deleted, and nothing here deletes a row. Safe to run twice. On the live database it changes nothing.
 -- Compared with the live database on: NOT YET (integrator fills this in)
+--
+-- pg_policies prints the source expression ((select auth.uid()) = user_id) as
+-- (( SELECT auth.uid() AS uid) = user_id); supabase/checks/progress.sql expects that form.
+-- Supabase's default table grants to anon, authenticated and service_role are expected.
+-- Row level security gives anon zero rows: no policy here is for anon. Nothing is granted or revoked.
 
 create table if not exists public.progress (
   user_id uuid primary key references auth.users (id),

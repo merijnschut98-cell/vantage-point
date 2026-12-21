@@ -1,46 +1,148 @@
--- Read-only: what the live database says about public.progress. Catalogue queries
--- and one size summary, no row content. Run before and after a migration and compare.
+-- Read-only: what the live database says about public.progress. One statement, one row,
+-- so an SQL editor or an execute_sql call shows all of it. Catalogue facts, plus one
+-- row count and size. No row content.
+--
+-- hard_stops_pass  must be true, or nothing is applied. checks shows which part failed.
+-- must_be_identical  run before and after a migration: this part must not change.
+-- may_differ  live numbers that move whenever a learner syncs. Not part of the comparison.
+--
+-- Expected policy expressions are written the way pg_policies prints them: the source
+-- ((select auth.uid()) = user_id) comes back as (( SELECT auth.uid() AS uid) = user_id).
+--
+-- Grants: Supabase gives anon, authenticated and service_role table privileges by
+-- default. Those pass. A PUBLIC entry, another grantee, another grantor, or a grant
+-- option held by anon or authenticated does not.
 
--- Columns and defaults
-select column_name, data_type, is_nullable, column_default
-from information_schema.columns
-where table_schema = 'public' and table_name = 'progress'
-order by ordinal_position;
+select jsonb_build_object(
+  'hard_stops_pass',
+    k.three_policies and k.policies_as_expected and k.no_anon_or_public_policy
+    and k.no_delete_or_all_policy and k.rls_enabled and k.no_bypass_rls and k.grants_as_expected,
 
--- Row level security: enabled, and forced for the owner too
-select relrowsecurity, relforcerowsecurity
-from pg_class
-where oid = 'public.progress'::regclass;
+  'checks', jsonb_build_object(
+    'exactly_three_policies', k.three_policies,
+    'every_policy_as_expected', k.policies_as_expected,
+    'no_policy_names_anon_or_public', k.no_anon_or_public_policy,
+    'no_delete_or_all_policy', k.no_delete_or_all_policy,
+    'row_level_security_enabled', k.rls_enabled,
+    'anon_and_authenticated_cannot_bypass_rls', k.no_bypass_rls,
+    'grants_as_expected', k.grants_as_expected
+  ),
 
--- Every policy
-select policyname, permissive, cmd, roles, qual, with_check
-from pg_policies
-where schemaname = 'public' and tablename = 'progress'
-order by cmd, policyname;
+  'must_be_identical', jsonb_build_object(
+    'policy_items', k.policy_items,
 
--- Table grants per role
-select grantee, privilege_type, is_grantable
-from information_schema.role_table_grants
-where table_schema = 'public' and table_name = 'progress'
-order by grantee, privilege_type;
+    'policies', (
+      select jsonb_agg(jsonb_build_object('policyname', policyname, 'permissive', permissive,
+        'cmd', cmd, 'roles', roles, 'qual', qual, 'with_check', with_check) order by cmd, policyname)
+      from pg_policies
+      where schemaname = 'public' and tablename = 'progress'),
 
--- The same grants as stored (the view above leaves out grants to PUBLIC)
-select relacl
-from pg_class
-where oid = 'public.progress'::regclass;
+    'rls', (
+      select jsonb_build_object('relrowsecurity', relrowsecurity, 'relforcerowsecurity', relforcerowsecurity)
+      from pg_class
+      where oid = 'public.progress'::regclass),
 
--- Constraints, including the foreign key's delete rule
-select conname, contype, pg_get_constraintdef(oid) as definition
-from pg_constraint
-where conrelid = 'public.progress'::regclass
-order by conname;
+    'roles', (
+      select jsonb_agg(jsonb_build_object('rolname', rolname, 'rolbypassrls', rolbypassrls) order by rolname)
+      from pg_roles
+      where rolname in ('anon', 'authenticated')),
 
--- Triggers
-select tgname, tgenabled, pg_get_triggerdef(oid) as definition
-from pg_trigger
-where tgrelid = 'public.progress'::regclass and not tgisinternal
-order by tgname;
+    'grants', (
+      select jsonb_agg(jsonb_build_object(
+        'grantor', pg_get_userbyid(a.grantor),
+        'grantee', case when a.grantee = 0 then 'PUBLIC' else pg_get_userbyid(a.grantee)::text end,
+        'privilege', a.privilege_type,
+        'grant_option', a.is_grantable)
+        order by a.grantee, a.privilege_type, a.grantor)
+      from pg_class c, lateral aclexplode(coalesce(c.relacl, acldefault('r', c.relowner))) a
+      where c.oid = 'public.progress'::regclass),
 
--- Rows and the largest state in bytes
-select count(*), max(octet_length(state::text))
-from public.progress;
+    'relacl', (
+      select relacl::text
+      from pg_class
+      where oid = 'public.progress'::regclass),
+
+    'columns', (
+      select jsonb_agg(jsonb_build_object('column_name', column_name, 'data_type', data_type,
+        'is_nullable', is_nullable, 'column_default', column_default) order by ordinal_position)
+      from information_schema.columns
+      where table_schema = 'public' and table_name = 'progress'),
+
+    'constraints', (
+      select jsonb_agg(jsonb_build_object('conname', conname, 'contype', contype,
+        'definition', pg_get_constraintdef(oid)) order by conname)
+      from pg_constraint
+      where conrelid = 'public.progress'::regclass),
+
+    'triggers', (
+      select jsonb_agg(jsonb_build_object('tgname', tgname, 'tgenabled', tgenabled,
+        'definition', pg_get_triggerdef(oid)) order by tgname)
+      from pg_trigger
+      where tgrelid = 'public.progress'::regclass and not tgisinternal)
+  ),
+
+  'may_differ', (
+    select jsonb_build_object('rows', count(*), 'largest_state_bytes', max(octet_length(state::text)))
+    from public.progress)
+) as progress_check
+from (
+  select
+    (select count(*) = 3
+      from pg_policies
+      where schemaname = 'public' and tablename = 'progress') as three_policies,
+
+    i.items as policy_items,
+
+    (select bool_and((item ->> 'pass')::boolean)
+      from jsonb_array_elements(i.items) as item) as policies_as_expected,
+
+    not exists (
+      select 1 from pg_policies
+      where schemaname = 'public' and tablename = 'progress'
+        and roles && array['anon', 'public']::name[]) as no_anon_or_public_policy,
+
+    not exists (
+      select 1 from pg_policies
+      where schemaname = 'public' and tablename = 'progress'
+        and cmd in ('DELETE', 'ALL')) as no_delete_or_all_policy,
+
+    (select relrowsecurity
+      from pg_class
+      where oid = 'public.progress'::regclass) as rls_enabled,
+
+    (select count(*) = 2
+      from pg_roles
+      where rolname in ('anon', 'authenticated') and not rolbypassrls) as no_bypass_rls,
+
+    not exists (
+      select 1
+      from pg_class c, lateral aclexplode(coalesce(c.relacl, acldefault('r', c.relowner))) a
+      where c.oid = 'public.progress'::regclass
+        and (
+          a.grantee = 0
+          or pg_get_userbyid(a.grantee) not in ('postgres', 'supabase_admin', 'anon', 'authenticated', 'service_role')
+          or pg_get_userbyid(a.grantor) not in ('postgres', 'supabase_admin')
+          or a.privilege_type not in ('SELECT', 'INSERT', 'UPDATE', 'DELETE', 'TRUNCATE', 'REFERENCES', 'TRIGGER', 'MAINTAIN')
+          or (a.is_grantable and pg_get_userbyid(a.grantee) in ('anon', 'authenticated'))
+        )) as grants_as_expected
+  from (
+    select jsonb_agg(jsonb_build_object(
+      'policy', e.name,
+      'expected_qual', e.qual,
+      'expected_with_check', e.with_check,
+      'pass', coalesce(
+        p.cmd = e.cmd
+        and p.permissive = 'PERMISSIVE'
+        and p.roles = array['authenticated']::name[]
+        and p.qual is not distinct from e.qual
+        and p.with_check is not distinct from e.with_check, false))
+      order by e.name) as items
+    from (values
+      ('own progress: select', 'SELECT', '(( SELECT auth.uid() AS uid) = user_id)', null),
+      ('own progress: insert', 'INSERT', null, '(( SELECT auth.uid() AS uid) = user_id)'),
+      ('own progress: update', 'UPDATE', '(( SELECT auth.uid() AS uid) = user_id)', '(( SELECT auth.uid() AS uid) = user_id)')
+    ) as e(name, cmd, qual, with_check)
+    left join pg_policies p
+      on p.schemaname = 'public' and p.tablename = 'progress' and p.policyname = e.name
+  ) as i
+) as k;
