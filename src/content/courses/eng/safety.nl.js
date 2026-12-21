@@ -108,7 +108,7 @@ export default {
             'De waarschijnlijkheid, want die factor telt hoe vaak mensen bij de band zijn',
             'De blootstelling, want mensen brengen nu veel minder tijd bij de band door',
             'Het effect, want wie er één keer langskomt raakt minder erg gewond',
-            'Geen van de drie, want de band zelf is niet veranderd',
+            'Geen van de drie, want de band zelf is niet aangepast of vervangen',
           ],
           answer: 'De blootstelling, want mensen brengen nu veel minder tijd bij de band door',
           hint: 'Kijk naar wat in het verhaal gelijk blijft en naar wat er verandert.',
@@ -1539,12 +1539,12 @@ export default {
           options: [
             'De afstand moet opnieuw worden gecontroleerd, want dezelfde rem heeft nu langer nodig om de pers te stoppen',
             'De afstand blijft geldig, want een rem waar niets aan is gedaan stopt de pers in dezelfde tijd',
-            'De afstand moet opnieuw worden gecontroleerd, want een zwaardere matrijs maakt het lichtscherm trager in zijn reactie',
+            'De afstand moet opnieuw worden gecontroleerd, want een zwaardere matrijs laat het lichtscherm trager reageren',
             'De afstand moet opnieuw worden gecontroleerd, want de hand nadert nu sneller dan de norm veronderstelt',
           ],
           answer: 'De afstand moet opnieuw worden gecontroleerd, want dezelfde rem heeft nu langer nodig om de pers te stoppen',
           hint: 'Wat heeft de wijziging met de machine gedaan, en waar is niets aan veranderd?',
-          why: 'De veiligheidsafstand volgt uit de totale stoptijd, en die hangt af van massa en snelheid, niet alleen van de rem. Een zwaardere, snellere pers heeft met dezelfde rem langer nodig om te stoppen, dus de oude afstand kan te kort zijn. De handsnelheid uit de norm verandert niet met de pers en het gevaarpunt verschuift niet.',
+          why: 'De veiligheidsafstand volgt uit de totale stoptijd, en die hangt af van massa en snelheid, niet alleen van de rem. Een zwaardere, snellere pers heeft met dezelfde rem langer nodig om te stoppen, dus de oude afstand kan te kort zijn. De handsnelheid uit de norm verandert niet met de pers en de reactietijd van het lichtscherm hangt af van het scherm, niet van de matrijs.',
         },
         {
           q: 'Waarom meet je een stoptijd in plaats van hem uit de catalogus te halen?',
@@ -2343,14 +2343,14 @@ export default {
         {
           q: 'In een groepsrapport staan twee fabrieken op volgorde van hun aantal verzuimongevallen. De grote fabriek scoort slechter dan een kleine werkplaats. Hoe vergelijk je de twee eerlijk?',
           options: [
-            'Per gewerkt uur, want de uren laten zien hoe lang mensen aan risico bloot stonden',
+            'Per gewerkt uur, want dat laat zien hoe lang mensen aan risico bloot stonden',
             'Per openingsuur, want een bedrijf dat langer open is heeft meer kans op letsel',
             'Per euro omzet, want inkomsten zijn het doel waarvoor beide fabrieken werken',
             'Per fabriek, want een telling van echt letsel is een feit en een frequentie is een schatting',
           ],
-          answer: 'Per gewerkt uur, want de uren laten zien hoe lang mensen aan risico bloot stonden',
+          answer: 'Per gewerkt uur, want dat laat zien hoe lang mensen aan risico bloot stonden',
           hint: 'Bedenk wat de twee bedrijven verschilt, behalve het letsel.',
-          why: 'Een frequentie zet het letsel af tegen de uren die mensen werkten, zodat een grote en een kleine ploeg te vergelijken zijn. De ruwe telling zegt meer over de grootte van de ploeg dan over hoe veilig het werk is. Openingsuren en productie meten niet hoe lang mensen aan het gevaar bloot stonden.',
+          why: 'Een frequentie zet het letsel af tegen de uren die mensen werkten, zodat een grote en een kleine ploeg te vergelijken zijn. De ruwe telling zegt meer over de grootte van de ploeg dan over hoe veilig het werk is. Openingsuren en omzet meten niet hoe lang mensen aan het gevaar bloot stonden.',
         },
         {
           q: 'Waarin verschilt de TRIR van de LTIF in wat er wordt geteld?',

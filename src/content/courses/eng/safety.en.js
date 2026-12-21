@@ -1532,7 +1532,7 @@ export default {
           ],
           answer: 'The distance needs a new check, since the same brake now takes longer to stop the press fully',
           hint: 'What did the change do to the machine, and what did it leave alone?',
-          why: 'The safety distance follows from the total stopping time, and that time depends on mass and speed as well as on the brake. A heavier, faster press needs longer to stop with the same brake, so the old distance can be too short. The hand speed in the standard does not change with the press, and the danger point does not move.',
+          why: 'The safety distance follows from the total stopping time, and that time depends on mass and speed as well as on the brake. A heavier, faster press needs longer to stop with the same brake, so the old distance can be too short. The hand speed in the standard does not change with the press, and the response time of the curtain depends on the curtain, not on the die.',
         },
         {
           q: 'Why should a stopping time be measured rather than taken from the catalogue?',
@@ -2323,14 +2323,14 @@ export default {
         {
           q: 'A group report puts two plants in order of their number of lost-time injuries. The large plant scores worse than a small workshop. How should the two be compared fairly?',
           options: [
-            'Per hour worked, since the hours show for how long people were at risk there',
+            'Per hour worked, since that shows for how long people were at risk there',
             'Per opening hour, since a site that opens longer has more chances for harm',
             'Per euro of turnover, since income is what both plants are there to earn',
             'Per plant, since a count of real injuries is a fact and a rate is an estimate',
           ],
-          answer: 'Per hour worked, since the hours show for how long people were at risk there',
+          answer: 'Per hour worked, since that shows for how long people were at risk there',
           hint: 'Think about what differs between the two sites besides the injuries.',
-          why: 'A rate sets the injuries against the hours people worked, so a large crew and a small one can be compared. The raw count says more about the size of the crew than about how safe the work is. Opening hours and output do not measure how long people were exposed.',
+          why: 'A rate sets the injuries against the hours people worked, so a large crew and a small one can be compared. The raw count says more about the size of the crew than about how safe the work is. Opening hours and turnover do not measure how long people were exposed.',
         },
         {
           q: 'How does the TRIR differ from the LTIF in what is counted?',
