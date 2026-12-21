@@ -1,12 +1,17 @@
 // The flash quiz: the questions of one card as flashcards. A wrong tap buzzes and locks that option,
-// a right tap flips the card to the why. Choice kinds (mc, best) here; the other kinds come in Task 11.
+// a right tap flips the card to the why. Choice kinds (mc, best) tap; the check kinds (all, order, match, gap)
+// and numbers outline what is wrong on a check; after two wrong checks a reveal link shows the answer.
 // No innerHTML: every content string goes in as a text node. Runs on the fake DOM (one selector per call).
 import { h } from './dom.js';
-import { startCard, tryCard, cardXp, cardFirstTry, againOrder } from '../core/cards.js';
+import { ico } from './icons.js';
+import { startCard, tryCard, revealCard, cardXp, cardFirstTry, canReveal, againOrder } from '../core/cards.js';
 import { questionHint } from '../core/hint.js';
-import { kindOf } from '../core/questionkinds.js';
-import { flipTo, buzz, markWrongOption, backFace } from './flashcard.js';
-import { answerNode, hintLines, KIND_LABEL } from './quiz.js';
+import { kindOf, shuffled, valueText } from '../core/questionkinds.js';
+import { flipTo, buzz, markWrongOption, backFace, selectAll } from './flashcard.js';
+import { answerNode, guessSteps, hintLines, KIND_LABEL } from './quiz.js';
+import { hasBody, kindBody } from './quizkinds.js';
+
+const WRONG = 'fc-wrong-part';
 
 export function renderFlashQuiz(app, {
   questions, termsOf = () => [], stakeOf = () => 'earn', comesBack = false, series = false, intro = '',
@@ -36,29 +41,75 @@ export function renderFlashQuiz(app, {
     return total >= 2 ? t('fcCount', index + 1, total) : '';
   };
 
-  function backFor(q, c) {
+  function backFor(q, c, value) {
     const stake = stakeOf(q);
     const first = cardFirstTry(c);
-    const xp = cardXp(c);
+    const revealed = c.revealed;
     let chip = '';
     let note = '';
     if (stake === 'earn') {
-      chip = t('xpChip', xp);
-      if (!first && comesBack) note = t('fcComesBack');
+      if (!revealed) chip = t('xpChip', cardXp(c));
+      if ((revealed || !first) && comesBack) note = t('fcComesBack');
     } else if (stake === 'topup') {
       if (first) chip = t('againMore');
       else note = t('againNone');
     }
     return backFace(app, {
-      result: first ? 'first' : 'retry',
+      result: revealed ? 'revealed' : first ? 'first' : 'retry',
       count: countText(),
       chip,
-      heading: first ? t('fcRight') : t('fcRightTry', c.tries),
+      heading: revealed ? t('fcAnswer') : first ? t('fcRight') : t('fcRightTry', c.tries),
       question: q.q,
-      answer: answerNode(q),
+      answer: !revealed && 'guess' in q ? guessSteps(t, q, value) : answerNode(q),
       why: q.why || '',
       note,
     });
+  }
+
+  // The card is done (right, or revealed): report it before any timer, then flip.
+  function settle(q, value) {
+    flipping = true;
+    const xp = cardXp(card);
+    const first = cardFirstTry(card);
+    firstTry[q.id] = first;
+    sure[q.id] = !hinted && !card.revealed;
+    results.push({ id: q.id, xp });
+    const last = index === total - 1;
+    fire(onCard, { q, card, xp, firstTry: first });
+    if (last && !doneFired) {
+      doneFired = true;
+      fire(onDone, { firstTry: { ...firstTry }, sure: { ...sure }, cards: results.slice() });
+    }
+    const myIndex = index;
+    const back = backFor(q, card, value);
+    flipTo(host, back, {
+      onShown: ({ focused }) => {
+        if (!attached() || myIndex !== index) return;
+        showing = 'back';
+        flipping = false;
+        const title = back.querySelector('.fc-title');
+        const chip = back.querySelector('.fc-xp');
+        if (focused) say('');
+        else say([title ? title.textContent : '', chip ? chip.textContent : ''].filter(Boolean).join('. '));
+        fire(onFace, { face: 'back', first, index: myIndex, last });
+      },
+    });
+  }
+
+  // A check on a check kind or a number; mark(grade) outlines what is wrong.
+  function attempt(q, value, mark, offer) {
+    if (flipping || showing !== 'front' || card.done) return;
+    const r = tryCard(card, q, value);
+    if (!r.grade) return;
+    card = r.card;
+    if (!r.ok) {
+      if (mark) mark(r.grade);
+      buzz(host);
+      say(t('fcWrongCheck'));
+      if (offer) offer();
+      return;
+    }
+    settle(q, value);
   }
 
   function front() {
@@ -68,54 +119,76 @@ export function renderFlashQuiz(app, {
     flipping = false;
     showing = 'front';
     const kind = kindOf(q);
-    const list = series ? againOrder(q.options, q.options, q.id) : q.options;
-    const btns = new Map();
+    const hasGuess = 'guess' in q && q.guess != null && q.guess !== '?';
+    const guessLine = 'guess' in q
+      ? h('p', { class: 'quiz-guess muted small' }, ico('repeat'), ' ', hasGuess ? t('quizGuessWas', valueText(q, q.guess)) : t('quizGuessBack'))
+      : null;
     const panel = h('div', { class: 'quiz-hint', 'aria-live': 'polite' });
-    const opts = h('div', { class: 'quiz-opts' }, list.map((o) => {
-      const b = h('button', { type: 'button', class: 'opt' }, o);
-      btns.set(o, b);
-      b.addEventListener('click', () => {
-        if (flipping || card.done || showing !== 'front') return;
-        if (b.getAttribute('aria-disabled') === 'true' || b.classList.contains('struck')) return;
-        const r = tryCard(card, q, o);
-        card = r.card;
-        if (!(r.grade && r.ok)) {
-          markWrongOption(t, b);
-          buzz(host);
-          say(t('fcWrongLive'));
-          return;
-        }
-        flipping = true;
-        b.classList.add('fc-right');
-        const xp = cardXp(card);
-        const first = cardFirstTry(card);
-        firstTry[q.id] = first;
-        sure[q.id] = !hinted;
-        results.push({ id: q.id, xp });
-        const last = index === total - 1;
-        fire(onCard, { q, card, xp, firstTry: first });
-        if (last && !doneFired) {
-          doneFired = true;
-          fire(onDone, { firstTry: { ...firstTry }, sure: { ...sure }, cards: results.slice() });
-        }
-        const myIndex = index;
-        const back = backFor(q, card);
-        flipTo(host, back, {
-          onShown: ({ focused }) => {
-            if (!attached() || myIndex !== index) return;
-            showing = 'back';
-            flipping = false;
-            const title = back.querySelector('.fc-title');
-            const chip = back.querySelector('.fc-xp');
-            if (focused) say('');
-            else say([title ? title.textContent : '', chip ? chip.textContent : ''].filter(Boolean).join('. '));
-            fire(onFace, { face: 'back', first, index: myIndex, last });
-          },
-        });
-      });
-      return b;
-    }));
     const hint = questionHint(q, termsOf(q) || []);
+    let applyHint = null;
+    let strikeOpt = null;
+    let actions = null; // where the reveal link goes, under the check button
+    let revealBtn = null;
+    let main = null;
+
+    const offerReveal = () => {
+      if (revealBtn || !canReveal(card, q) || !actions) return;
+      revealBtn = h('button', { type: 'button', class: 'btn btn-quiet fc-reveal' }, t('reveal'));
+      revealBtn.addEventListener('click', () => {
+        if (flipping || showing !== 'front' || card.done) return;
+        card = revealCard(card);
+        settle(q, null);
+      });
+      actions.append(revealBtn);
+    };
+
+    if (kind === 'num') {
+      const input = h('input', { type: 'text', inputmode: 'decimal', class: 'text-input quiz-num', 'aria-label': t('numericPh') });
+      if (hasGuess) input.value = String(q.guess);
+      const submit = () => {
+        const v = input.value.trim();
+        if (!v) return;
+        attempt(q, v, () => { input.classList.add(WRONG); selectAll(input); }, offerReveal);
+      };
+      input.addEventListener('input', () => input.classList.remove(WRONG));
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
+      actions = h('div', { class: 'quiz-actions' }, h('button', { type: 'button', class: 'btn btn-primary quiz-check', onclick: submit }, t('quizCheck')));
+      main = [h('div', { class: 'quiz-num-row' }, input, q.unit ? h('span', { class: 'quiz-unit' }, q.unit) : null), actions];
+    } else if (hasBody(kind)) {
+      const bq = kind === 'all' && series ? { ...q, options: againOrder(q.options, q.options, q.id) } : q;
+      const shuffle = series ? (items, seed) => againOrder(items, shuffled(items, seed), q.id) : undefined;
+      let body = null;
+      const submit = (value) => attempt(q, value, (g) => body.markWrong(g), offerReveal);
+      body = kindBody(kind, bq, { t, prev: hasGuess ? q.guess : null, submit, shuffle });
+      applyHint = (hnt) => body.applyHint(hnt);
+      actions = body.el.querySelector('.quiz-actions');
+      main = [body.el];
+    } else {
+      const btns = new Map();
+      const list = series ? againOrder(q.options, q.options, q.id) : q.options;
+      main = [h('div', { class: 'quiz-opts' }, list.map((o) => {
+        const b = h('button', { type: 'button', class: `opt${hasGuess && o === q.guess ? ' chosen' : ''}`, 'aria-pressed': hasGuess && o === q.guess ? 'true' : null }, o);
+        btns.set(o, b);
+        b.addEventListener('click', () => {
+          if (flipping || card.done || showing !== 'front') return;
+          if (b.getAttribute('aria-disabled') === 'true' || b.classList.contains('struck')) return;
+          const r = tryCard(card, q, o);
+          if (!r.grade) return;
+          card = r.card;
+          if (!r.ok) {
+            markWrongOption(t, b);
+            buzz(host);
+            say(t('fcWrongLive'));
+            return;
+          }
+          b.classList.add('fc-right');
+          settle(q, o);
+        });
+        return b;
+      }))];
+      strikeOpt = (o) => { const s = btns.get(o); if (s) { s.classList.add('struck'); s.disabled = true; s.setAttribute('aria-disabled', 'true'); } };
+    }
+
     const hintBtn = hint ? h('button', { type: 'button', class: 'btn btn-quiet small quiz-hint-btn' }, t('hintBtn')) : null;
     if (hintBtn) {
       hintBtn.addEventListener('click', () => {
@@ -123,10 +196,8 @@ export function renderFlashQuiz(app, {
         hinted = true;
         panel.replaceChildren(h('p', { class: 'hint-title' }, t('hintTitle')), ...hintLines(t, hint).filter(Boolean));
         panel.classList.add('on');
-        if (hint.kind === 'choice') {
-          const s = btns.get(hint.strike);
-          if (s) { s.classList.add('struck'); s.disabled = true; s.setAttribute('aria-disabled', 'true'); }
-        }
+        if (hint.kind === 'choice' && strikeOpt) strikeOpt(hint.strike);
+        if (applyHint) applyHint(hint);
         hintBtn.remove();
       });
     }
@@ -134,10 +205,11 @@ export function renderFlashQuiz(app, {
     return h('div', { class: 'fc-face fc-front quiz-card' },
       count ? h('p', { class: 'fc-count' }, count) : null,
       series && index === 0 && intro ? h('p', { class: 'fc-intro muted small' }, intro) : null,
+      guessLine,
       h('p', { class: 'quiz-q' }, q.q),
       KIND_LABEL[kind] ? h('p', { class: 'quiz-kind muted small' }, t(KIND_LABEL[kind])) : null,
       panel,
-      opts,
+      ...main,
       hintBtn ? h('div', { class: 'quiet-row' }, hintBtn) : null);
   }
 
@@ -152,10 +224,6 @@ export function renderFlashQuiz(app, {
   if (!total) {
     fire(onDone, { firstTry: {}, sure: {}, cards: [] });
     return { next: () => false };
-  }
-  for (const q of questions) {
-    const kind = kindOf(q);
-    if (kind !== 'mc' && kind !== 'best') throw new Error('kind not built yet');
   }
 
   host = h('div', { class: 'fc' });
