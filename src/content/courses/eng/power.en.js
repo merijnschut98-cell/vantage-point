@@ -95,12 +95,11 @@ export default {
       said: 'What engineers say: “It’s a fifteen kW motor, but it’s only drawing nine. That’s nine kW, not fifteen, and it’s running at a lousy power factor.”',
       recall: [
         {
-          q: 'A machine draws 22 kW of electrical power whenever it runs. It runs 4,000 hours a year at that load. How much energy does it use per year, in kWh?',
-          number: 88000,
-          tolerance: 100,
-          unit: 'kWh/year',
-          hint: 'Energy is power multiplied by time: multiply the kW by the running hours.',
-          why: '22 kW × 4,000 h = 88,000 kWh a year.',
+          q: 'A press draws a lot of power in short bursts and very little while it waits between them. How do you find the energy it used in one shift?',
+          options: ['Multiply the highest power by the length of the shift, because the bursts are what the press is built for', 'Read the power at a random moment and multiply it by the shift, because one reading shows the typical load', 'Add up the energy of the bursts and of the waits separately, because the power differs a lot between them', 'Multiply the contracted connection power by the shift, because the plant is billed on that capacity'],
+          answer: 'Add up the energy of the bursts and of the waits separately, because the power differs a lot between them',
+          hint: 'Picture the tub filling while the tap goes wide open and then nearly closed.',
+          why: 'Energy is power over time, so a load that changes has to be counted part by part: the bursts use a lot for a short time, the waiting a little for a long time. The highest power overstates it, one reading may land on a burst or on a wait, and the contracted power is the size of the connection, not what flowed through it.',
         },
         {
           q: 'A three-phase motor draws 50 A at 400 V. You want to know how many kW it takes. What else do you need, besides the voltage and the current?',
@@ -258,12 +257,11 @@ export default {
           why: 'Base load is often avoidable: compressors feeding leaks, extraction and machines on standby. A walk-round outside production hours shows it within an hour.',
         },
         {
-          q: 'A line uses 45,000 kWh in one week and produces 300 tonnes of product that week. What is its energy use per tonne, in kWh per tonne?',
-          number: 150,
-          tolerance: 1,
-          unit: 'kWh/t',
-          hint: 'Divide the week’s energy by the week’s tonnes.',
-          why: '45,000 / 300 = 150 kWh per tonne.',
+          q: 'A plant used clearly less electricity this month than last month, and a colleague calls it a saving. How do you respond?',
+          options: ['Agree, because a lower total means the plant has become more efficient', 'Ask what was made, because less output would explain less use without any saving', 'Agree, because the bill for the month is lower, and the bill is what counts', 'Ask for the peak power of the month, because the peak shows efficiency better than the total'],
+          answer: 'Ask what was made, because less output would explain less use without any saving',
+          hint: 'Ask yourself what else changed between the two months.',
+          why: 'A total follows the volume: with fewer products, less energy is used even when each product costs as much as before. Divide by what was made and compare that figure before you call it a saving. The bill and the peak answer other questions.',
         },
         {
           q: 'A Dutch plant in a congested grid area wants to install a large electric boiler. What is the first question?',
@@ -716,12 +714,11 @@ export default {
       said: 'What engineers say: “That’s a four-pole, so 1,500 synchronous, 1,470 on the plate. If it’s turning 1,420 it’s probably overloaded.”',
       recall: [
         {
-          q: 'An induction motor has 6 poles and runs on a 50 Hz supply. What is its synchronous speed, in rpm?',
-          number: 1000,
-          tolerance: 1,
-          unit: 'rpm',
-          hint: 'Synchronous speed is 120 × frequency, divided by the number of poles.',
-          why: '120 × 50 / 6 = 1,000 rpm.',
+          q: 'Two induction motors run on the same 50 Hz grid, one with 2 poles and one with 8 poles. Which statement about their speeds is right?',
+          options: ['The 8-pole motor runs faster, because more poles pull the rotor along harder', 'They run at the same speed, because the grid frequency sets the speed', 'The speed depends on the voltage, because a higher voltage makes the field turn faster', 'The 2-pole motor runs faster, because its field passes fewer poles in one turn'],
+          answer: 'The 2-pole motor runs faster, because its field passes fewer poles in one turn',
+          hint: 'Think about what in the motor itself, apart from the grid, sets the speed of the field.',
+          why: 'The field turns at 120 × frequency / poles, so on the same grid fewer poles give a faster field: 3,000 rpm for 2 poles against 750 for 8. The voltage and the strength of the pull do not set that speed.',
         },
         {
           q: 'A motor runs a little slower under a heavier load. What happens to its slip?',
@@ -910,19 +907,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Fill in the missing word.',
-          kind: 'gap',
-          text: 'Payback time is the extra investment divided by the yearly cash ___.',
-          accept: [
-            'saving',
-          ],
-          choices: [
-            'saving',
-            'life',
-            'load',
-            'voltage',
-          ],
-          why: 'Payback time says how many years the saving needs to earn back the extra price.',
+          q: 'A plant weighs a higher IE class for two pump motors: motor A has just burnt out, motor B still runs fine. Which statements about the payback time are right? Choose all that apply.',
+          kind: 'all',
+          options: ['For motor A, the price gap between the classes must be earned back, because a motor has to be bought anyway', 'For motor A, the full price of the new motor must be earned back, because the saving comes from the new motor', 'For motor B, the full price of the new motor must be earned back, because no purchase was needed', 'For motor B, the price gap is what must be earned back, because the plant will buy a motor some day', 'Motor B pays back sooner than motor A, because the old motor is still in good shape'],
+          answers: ['For motor A, the price gap between the classes must be earned back, because a motor has to be bought anyway', 'For motor B, the full price of the new motor must be earned back, because no purchase was needed'],
+          why: 'When the old motor has failed, a motor has to be bought anyway, so just the extra price of the higher class needs earning back. For a healthy motor the plant chooses to spend money, so the whole new motor sits in the sum, which is why healthy motors rarely pay back on efficiency alone.',
         },
       ],
       situation: {
@@ -1343,12 +1332,11 @@ export default {
       said: 'What engineers say: “Every time that crusher starts DOL the whole hall dips. Soft starter won’t pull it loaded; it needs a drive.”',
       recall: [
         {
-          q: 'A motor has a rated current of 50 A. Started direct on line, it draws 7 times its rated current at the start. What is the starting current, in A?',
-          number: 350,
-          tolerance: 1,
-          unit: 'A',
-          hint: 'Multiply the rated current by the starting multiple.',
-          why: '7 × 50 A = 350 A.',
+          q: 'A conveyor motor of a few kW is started direct on line. The lights do not flicker, but belts and couplings wear out early. Which explanation fits the way it starts?',
+          options: ['The full torque arrives at once, so belts and couplings take a jolt at each start', 'The motor runs with slip, so the belt slips against the drum and wears', 'The torque is low at the start, so the belt scrubs on the drum before it grips', 'The starting current heats the windings, so the heat passes through the shaft into the belt'],
+          answer: 'The full torque arrives at once, so belts and couplings take a jolt at each start',
+          hint: 'Think about what reaches the machine when the motor is switched on, not what reaches the grid.',
+          why: 'Direct on line gives the full torque from the first moment, so the drivetrain takes a blow at each start. The current is large too, but it goes to the grid, not into the belt. Slip is a speed difference inside the motor, and the starting torque is high, not low.',
         },
         {
           q: 'Which device lets you run a motor at a different speed continuously?',

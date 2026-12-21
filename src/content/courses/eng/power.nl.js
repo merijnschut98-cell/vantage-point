@@ -95,12 +95,11 @@ export default {
       said: 'Wat engineers zeggen: “Het is een motor van vijftien kW, maar hij trekt er maar negen. Dat is negen kW, geen vijftien, en met een belabberde cos phi.”',
       recall: [
         {
-          q: 'Een machine trekt 22 kW elektrisch vermogen zolang hij draait. Hij draait 4.000 uur per jaar op die belasting. Hoeveel energie verbruikt hij per jaar, in kWh?',
-          number: 88000,
-          tolerance: 100,
-          unit: 'kWh/jaar',
-          hint: 'Energie is vermogen maal tijd: vermenigvuldig de kW met de draaiuren.',
-          why: '22 kW × 4.000 uur = 88.000 kWh per jaar.',
+          q: 'Een pers trekt veel vermogen in korte stoten en weinig terwijl hij wacht tussen de stoten door. Hoe vind je de energie die hij in één dienst heeft verbruikt?',
+          options: ['Het hoogste vermogen maal de duur van de dienst, want de stoten zijn waar de pers voor gebouwd is', 'Het vermogen op een willekeurig moment maal de dienst, want één meting laat de gewone belasting zien', 'De energie van de stoten en van het wachten apart optellen, want het vermogen verschilt er veel', 'Het gecontracteerde aansluitvermogen maal de dienst, want de fabriek betaalt op die capaciteit'],
+          answer: 'De energie van de stoten en van het wachten apart optellen, want het vermogen verschilt er veel',
+          hint: 'Zie het bad voor je dat vol loopt terwijl de kraan wijd open gaat en dan bijna dicht.',
+          why: 'Energie is vermogen over tijd, dus een belasting die wisselt moet je deel voor deel tellen: de stoten gebruiken veel voor korte tijd, het wachten weinig voor lange tijd. Het hoogste vermogen schat te hoog, één meting kan op een stoot of op een wachtstuk vallen, en het gecontracteerde vermogen is de maat van de aansluiting, niet wat er doorheen is gegaan.',
         },
         {
           q: 'Een driefasemotor trekt 50 A bij 400 V. Je wilt weten hoeveel kW hij opneemt. Wat heb je daarvoor nog nodig, naast de spanning en de stroom?',
@@ -258,12 +257,11 @@ export default {
           why: 'De basislast is vaak vermijdbaar: compressoren die lekken voeden, afzuiging en machines op stand-by. Een ronde buiten productietijd laat dat in een uur zien.',
         },
         {
-          q: 'Een lijn verbruikt in één week 45.000 kWh en maakt die week 300 ton product. Wat is het energieverbruik per ton, in kWh per ton?',
-          number: 150,
-          tolerance: 1,
-          unit: 'kWh/t',
-          hint: 'Deel de energie van de week door het aantal ton van die week.',
-          why: '45.000 / 300 = 150 kWh per ton.',
+          q: 'Een fabriek verbruikte deze maand duidelijk minder elektriciteit dan vorige maand en een collega noemt dat een besparing. Hoe reageer je?',
+          options: ['Instemmen, want een lager totaal betekent dat de fabriek zuiniger is gaan werken', 'Vragen wat er gemaakt is, want minder productie verklaart minder verbruik zonder besparing', 'Instemmen, want de rekening van de maand is lager en die rekening telt', 'Vragen naar het piekvermogen van de maand, want de piek laat het rendement beter zien dan het totaal'],
+          answer: 'Vragen wat er gemaakt is, want minder productie verklaart minder verbruik zonder besparing',
+          hint: 'Vraag je af wat er verder is veranderd tussen de twee maanden.',
+          why: 'Een totaal volgt het volume: bij minder producten gaat er minder energie doorheen, ook als ieder product net zoveel kost als eerst. Deel door wat er gemaakt is en vergelijk dat getal voordat je het een besparing noemt. De rekening en de piek beantwoorden andere vragen.',
         },
         {
           q: 'Een Nederlandse fabriek in een gebied met netcongestie wil een grote elektrische ketel plaatsen. Wat is de eerste vraag?',
@@ -716,12 +714,11 @@ export default {
       said: 'Wat engineers zeggen: “Dat is een vierpolige, dus 1.500 synchroon, 1.470 op het plaatje. Draait hij 1.420, dan is hij waarschijnlijk overbelast.”',
       recall: [
         {
-          q: 'Een asynchrone motor heeft 6 polen en draait op een net van 50 Hz. Wat is zijn synchrone toerental, in toeren per minuut?',
-          number: 1000,
-          tolerance: 1,
-          unit: 'tpm',
-          hint: 'Het synchrone toerental is 120 × frequentie, gedeeld door het aantal polen.',
-          why: '120 × 50 / 6 = 1.000 toeren per minuut.',
+          q: 'Twee asynchrone motoren draaien op hetzelfde net van 50 Hz, een met 2 polen en een met 8 polen. Welke uitspraak over hun toerental klopt?',
+          options: ['De motor met 8 polen draait sneller, want meer polen trekken de rotor harder mee', 'Ze draaien even snel, want de netfrequentie bepaalt het toerental', 'Het toerental hangt van de spanning af, want een hogere spanning laat het veld sneller draaien', 'De motor met 2 polen draait sneller, want zijn veld komt in één toer langs minder polen'],
+          answer: 'De motor met 2 polen draait sneller, want zijn veld komt in één toer langs minder polen',
+          hint: 'Bedenk wat er in de motor zelf, naast het net, het toerental van het veld bepaalt.',
+          why: 'Het veld draait met 120 × frequentie / polen, dus op hetzelfde net geven minder polen een sneller veld: 3.000 toeren per minuut bij 2 polen tegen 750 bij 8. De spanning en de kracht van de trek bepalen dat toerental niet.',
         },
         {
           q: 'Een motor draait bij zwaardere belasting iets langzamer. Wat gebeurt er met zijn slip?',
@@ -910,19 +907,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Vul het ontbrekende woord in.',
-          kind: 'gap',
-          text: 'De terugverdientijd is de extra investering gedeeld door de jaarlijkse ___.',
-          accept: [
-            'kasbesparing',
-          ],
-          choices: [
-            'kasbesparing',
-            'levensduur',
-            'belasting',
-            'spanning',
-          ],
-          why: 'De terugverdientijd zegt hoeveel jaar de besparing nodig heeft om de meerprijs terug te verdienen.',
+          q: 'Een fabriek overweegt een hogere IE-klasse voor twee pompmotoren: motor A is net doorgebrand, motor B draait nog prima. Welke uitspraken over de terugverdientijd kloppen? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Bij motor A moet het prijsverschil tussen de klassen worden terugverdiend, want er moet toch een motor gekocht worden', 'Bij motor A moet de volle prijs van de nieuwe motor worden terugverdiend, want de besparing komt van de nieuwe motor', 'Bij motor B moet de volle prijs van de nieuwe motor worden terugverdiend, want er hoefde niets gekocht te worden', 'Bij motor B telt het prijsverschil, want de fabriek koopt ooit toch een motor', 'Motor B verdient zich sneller terug dan motor A, want de oude motor is nog in goede staat'],
+          answers: ['Bij motor A moet het prijsverschil tussen de klassen worden terugverdiend, want er moet toch een motor gekocht worden', 'Bij motor B moet de volle prijs van de nieuwe motor worden terugverdiend, want er hoefde niets gekocht te worden'],
+          why: 'Als de oude motor kapot is, moet er toch een motor gekocht worden, dus de meerprijs van de hogere klasse is wat terugverdiend moet worden. Bij een gezonde motor kiest de fabriek zelf om geld uit te geven, dus de hele nieuwe motor zit in de som, en daarom verdient een gezonde motor zich zelden terug op het rendement.',
         },
       ],
       situation: {
@@ -1343,12 +1332,11 @@ export default {
       said: 'Wat engineers zeggen: “Elke keer dat die breker direct inschakelt, dipt de hele hal. Een softstarter trekt hem vol niet, daar moet een regelaar op.”',
       recall: [
         {
-          q: 'Een motor heeft een nominale stroom van 50 A. Bij direct inschakelen trekt hij bij de start 7 keer zijn nominale stroom. Wat is de aanloopstroom, in A?',
-          number: 350,
-          tolerance: 1,
-          unit: 'A',
-          hint: 'Vermenigvuldig de nominale stroom met de aanloopfactor.',
-          why: '7 × 50 A = 350 A.',
+          q: 'De motor van een transportband van enkele kW start direct op het net. De lampen knipperen niet, maar banden en koppelingen slijten snel. Welke verklaring past bij de manier van starten?',
+          options: ['Het volle koppel komt in één keer, dus banden en koppelingen krijgen bij de start een schok', 'De motor draait met slip, dus de band slipt over de trommel en slijt', 'Het koppel is bij de start laag, dus de band schuurt over de trommel voordat hij grip krijgt', 'De aanloopstroom verhit de wikkelingen, dus de warmte trekt via de as de band in'],
+          answer: 'Het volle koppel komt in één keer, dus banden en koppelingen krijgen bij de start een schok',
+          hint: 'Denk aan wat de machine bereikt als de motor wordt ingeschakeld, niet aan wat het net bereikt.',
+          why: 'Direct inschakelen geeft vanaf het eerste moment het volle koppel, dus de aandrijving krijgt bij iedere start een klap. De stroom is ook groot, maar die gaat naar het net, niet de band in. Slip is een toerentalverschil in de motor, en het aanloopkoppel is hoog, niet laag.',
         },
         {
           q: 'Met welk apparaat kun je een motor continu op een ander toerental laten draaien?',
