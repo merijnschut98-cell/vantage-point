@@ -296,12 +296,16 @@ export default {
       said: 'Wat engineers zeggen: “Bèta is 0,8 op die afdichtingen. Vaker wisselen betekent gewoon meer vroege uitval.”',
       recall: [
         {
-          q: 'Een Weibull-fit geeft een karakteristieke levensduur (èta) van 20.000 draaiuren. Welk percentage van de units is op 20.000 uur uitgevallen, ongeacht de vorm?',
-          number: 63.2,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Èta is de leeftijd waarop een vast deel van de units is uitgevallen, welke bèta ook. De tekst noemt dat deel.',
-          why: 'Per definitie is èta de leeftijd waarop 63,2% van de units is uitgevallen, bij elke bèta.',
+          q: 'Een leverancier geeft zijn afdichtingen een karakteristieke levensduur (èta) van 20.000 draaiuren en zegt: “je kunt dus rekenen op 20.000 uur.” Hoe lees je dat?',
+          options: [
+            'Ongeveer de helft van de afdichtingen is dan uitgevallen, zoals bij een gemiddelde levensduur',
+            'Een gegarandeerde minimale levensduur: er hoort geen afdichting eerder uit te vallen',
+            'Ongeveer twee op de drie is dan uitgevallen, dus het is geen leeftijd om op te plannen',
+            'Er is dan nog weinig uitgevallen, want èta markeert het begin van de slijtage',
+          ],
+          answer: 'Ongeveer twee op de drie is dan uitgevallen, dus het is geen leeftijd om op te plannen',
+          hint: 'Denk aan het deel van de units dat op èta is uitgevallen en wat dat betekent voor je planning.',
+          why: 'Op èta is ongeveer 63% van de units al uitgevallen, welke bèta ook. De helft hoort bij de mediaan, een andere leeftijd. Èta is een schaal in tijd, geen garantie.',
         },
         {
           q: 'Een faalwijze heeft bèta = 3,5. Wat zegt dat?',
@@ -893,12 +897,16 @@ export default {
       said: 'Wat engineers zeggen: “Als alles kritiek is, is niets kritiek. Welke drie machines leggen de site stil?”',
       recall: [
         {
-          q: 'De vuller kost €4.000 marge per uur als hij stilstaat. Door storingen staat hij gemiddeld 18 uur per jaar stil. Wat zijn de verwachte stilstandkosten per jaar?',
-          number: 72000,
-          tolerance: 1000,
-          unit: '€',
-          hint: 'Vermenigvuldig de stilstaande uren per jaar met de gemiste marge per uur.',
-          why: '18 uur × €4.000 = €72.000 per jaar.',
+          q: 'De ranking geeft de koelpomp in bedrijf een lage productiescore, omdat er een tweede pomp klaarstaat. Die reserve is twee jaar niet gestart en hangt aan dezelfde stroomvoeding. Wat doe je met de score?',
+          options: [
+            'De reserve pas meetellen als een test laat zien dat hij start en een eigen voeding heeft',
+            'Laag laten: een reserve verlaagt het gevolg en de fabriek heeft er een',
+            'Verhogen naar klasse A: een reserve die stilstaat is zelf een risico',
+            'Eerst de storingshistorie van de pomp in bedrijf afwachten: het gevolg volgt uit hoe vaak hij uitvalt',
+          ],
+          answer: 'De reserve pas meetellen als een test laat zien dat hij start en een eigen voeding heeft',
+          hint: 'Vraag je af wanneer een reserve het gevolg van een storing echt verlaagt.',
+          why: 'Een reserve verlaagt het gevolg alleen als hij onafhankelijk kan uitvallen en start als hij wordt gevraagd. Een gedeelde voeding kan beide tegelijk raken en een reserve die nooit wordt getest, start misschien niet. Hoe vaak de pomp uitvalt is de andere helft van het risico, niet het gevolg.',
         },
         {
           q: 'Waarom nemen veel sites de hoogste gevolgscore en niet de som over de categorieën?',
@@ -1948,12 +1956,16 @@ export default {
           why: 'Een faalwijze noemt wat faalt en waarom, zodat je een taak kunt kiezen die het aanpakt.',
         },
         {
-          q: 'Trillingsanalyse ziet lagerschade ongeveer 6 weken voordat het lager uitvalt, dus het P-F-interval is 6 weken. Hoeveel weken mag er volgens de vuistregel van de helft van het P-F-interval hoogstens tussen twee metingen zitten?',
-          number: 3,
-          tolerance: 0.5,
-          unit: 'weken',
-          hint: 'Neem het deel van het P-F-interval dat de vuistregel noemt.',
-          why: 'De helft van een P-F-interval van 6 weken is 3 weken, zodat je na ontdekking nog tijd hebt om de reparatie te plannen.',
+          q: 'Trillingsanalyse geeft bij een lager ongeveer 3 dagen voor de uitval een waarschuwing. Het team heeft ongeveer twee weken nodig om het onderdeel te halen en een reparatieslot te krijgen. Een collega wil toch met trillingsmetingen beginnen. Wat zeg je?',
+          options: [
+            'Doen: een waarschuwing vóór de uitval maakt een conditiegestuurde taak de moeite waard',
+            'Niet deze taak: de reparatie kan niet klaar zijn voordat het lager is uitgevallen',
+            'Doen, maar dan dagelijks meten, zodat je de waarschuwing niet mist',
+            'Niet doen: conditiegestuurde taken vragen een bèta boven 1 en die is hier niet bekend',
+          ],
+          answer: 'Niet deze taak: de reparatie kan niet klaar zijn voordat het lager is uitgevallen',
+          hint: 'Zet wat de taak ziet naast wat je daarna moet doen.',
+          why: 'Een conditiegestuurde taak vraagt een P-F-interval dat langer is dan de tijd om de reparatie te regelen. Vaker meten maakt de waarschuwing niet langer, en het P-F-interval hangt niet af van bèta.',
         },
         {
           q: 'Een overdrukventiel heeft nog nooit hoeven openen. Welk soort taak past erbij in RCM?',
@@ -2151,12 +2163,16 @@ export default {
       said: 'Wat engineers zeggen: “We hebben het te druk met repareren om te voorkomen dat het stukgaat. Juist daarom beginnen we met de bad-actorlijst.”',
       recall: [
         {
-          q: 'Een monteur werkt een dienst van 8 uur met 30% wrench time (het deel van de dienst dat echt aan handwerk opgaat). Hoeveel uur per dienst gaat er dan echt aan handwerk op?',
-          number: 2.4,
-          tolerance: 0.1,
-          unit: 'uur',
-          hint: 'Vermenigvuldig de lengte van de dienst met het aandeel wrench time als breuk.',
-          why: '8 × 0,30 = 2,4 uur; de rest gaat op aan wachten, lopen, onderdelen zoeken en vergunningen.',
+          q: 'Een reactieve fabriek ziet dat de monteurs ongeveer 30% van een dienst aan handwerk besteden. De manager wil twee monteurs extra aannemen, want het team heeft geen handen over. Wat antwoord je?',
+          options: [
+            'Aannemen: met zo weinig handwerk is het team gewoon te klein voor het werk',
+            'De monteurs trainen om sneller te werken, zodat het aandeel handwerk stijgt',
+            'Eerst uitzoeken waar de rest van de dienst blijft en dat met planning oplossen',
+            'Per monteur bijhouden hoeveel handwerk hij doet, om uit te zoeken wie traag is',
+          ],
+          answer: 'Eerst uitzoeken waar de rest van de dienst blijft en dat met planning oplossen',
+          hint: 'Vraag je af wat het cijfer zegt over de capaciteit van het team voordat je die uitbreidt.',
+          why: 'Een wrench time van 25 tot 35% is gangbaar in reactieve fabrieken en komt van wachten, lopen en zoeken naar onderdelen en vergunningen, niet van te weinig handen. Planning haalt dat verlies weg; meer mensen in dezelfde chaos geven meer wachten.',
         },
         {
           q: 'Monteurs kiezen de eerste code in een lijst van negentig storingscodes, dus de data zeggen weinig. Wat is de beste eerste oplossing?',

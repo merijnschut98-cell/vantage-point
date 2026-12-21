@@ -114,6 +114,10 @@
     "eng.process.types#r0": "num→mc, rewritten read-and-judge (calc rule, 21 Dec)",
     "eng.process.variables#r0": "num→mc, rewritten read-and-judge (calc rule, 21 Dec)",
     "eng.process.mass#r1": "num→mc, rewritten read-and-judge (calc rule, 21 Dec)",
-    "eng.process.scaleup#r0": "num→mc, rewritten read-and-judge (calc rule, 21 Dec)"
+    "eng.process.scaleup#r0": "num→mc, rewritten read-and-judge (calc rule, 21 Dec)",
+    "eng.reliability.weibull#r0": "63.2% share sum (what share of units has failed at eta, 20,000 h), now: how to read a supplier claim that eta of 20,000 hours is a life to count on (about two in three seals have failed by then, so it is no age to plan on)",
+    "eng.reliability.criticality#r0": "72,000 euro expected downtime cost sum (18 hours x 4,000 euro margin per hour), now: when a standby pump that is untested and shares the power feed may lower a production score (only once a test shows it starts and it has its own feed)",
+    "eng.reliability.rcm#r1": "3 weeks measurement interval sum (half of a 6-week P-F interval), now: whether a vibration task makes sense when the warning (3 days) is shorter than the time to arrange the repair (about two weeks): no, it prevents nothing",
+    "eng.reliability.program#r0": "2.4 hours hands-on sum (8 h x 30% wrench time), now: what to do when wrench time is about 30% and the manager wants more technicians (find where the rest of the shift goes and fix it through planning first)"
   }
 }

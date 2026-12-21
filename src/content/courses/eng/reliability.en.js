@@ -296,12 +296,16 @@ export default {
       said: 'What engineers say: “Beta’s 0.8 on those seals. Change them more often and you just buy more early failures.”',
       recall: [
         {
-          q: 'A Weibull fit gives a characteristic life (eta) of 20,000 running hours. What percentage of the units has failed at 20,000 hours, whatever the shape?',
-          number: 63.2,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Eta is the age at which a fixed share of the units has failed, whatever beta is. The text names that share.',
-          why: 'By definition eta is the age at which 63.2% of the units have failed, at any beta.',
+          q: 'A supplier’s data sheet gives its seals a characteristic life (eta) of 20,000 running hours and says: “so you can count on 20,000 hours.” How do you read that?',
+          options: [
+            'Roughly half of the seals have failed by then, as with any average life',
+            'A guaranteed minimum life: no seal should fail before that age',
+            'About two in three have failed by then, so it is no age to plan on',
+            'Few seals have failed by then, because eta marks the start of wear-out',
+          ],
+          answer: 'About two in three have failed by then, so it is no age to plan on',
+          hint: 'Think of the share of units that has failed at eta, and what that means for planning.',
+          why: 'At eta about 63% of the units have already failed, whatever beta is. Half would be the median, a different age. Eta is a scale in time, not a guarantee.',
         },
         {
           q: 'A failure mode has beta = 3.5. What does that tell you?',
@@ -888,12 +892,16 @@ export default {
       said: 'What engineers say: “If everything’s critical, nothing is. Which three machines stop the site?”',
       recall: [
         {
-          q: 'The filler costs €4,000 of margin per hour when it stands still. Because of failures it stands still 18 hours a year on average. What is the expected downtime cost per year?',
-          number: 72000,
-          tolerance: 1000,
-          unit: '€',
-          hint: 'Multiply the hours of downtime per year by the lost margin per hour.',
-          why: '18 hours × €4,000 = €72,000 per year.',
+          q: 'The ranking gives the duty cooling pump a low production score because a second pump stands ready. That standby has not been started for two years and runs from the same power feed. What do you do with the score?',
+          options: [
+            'Count the backup only once a test shows it starts and it has its own feed',
+            'Keep it low: a backup lowers the consequence, and the plant has one',
+            'Raise it to class A: a standby that stays idle is a risk in itself',
+            'Wait for the failure history of the duty pump: the consequence follows from how often it fails',
+          ],
+          answer: 'Count the backup only once a test shows it starts and it has its own feed',
+          hint: 'Ask when a backup really lowers the consequence of a failure.',
+          why: 'A backup only lowers the consequence if it can fail independently and starts when called. A shared feed can take out both at once, and a standby that is never tested may not start. How often it fails is the other half of the risk, not the consequence.',
         },
         {
           q: 'Why do many sites take the highest consequence score and not the sum over the categories?',
@@ -1943,12 +1951,16 @@ export default {
           why: 'A failure mode names what fails and why, so you can pick a task that addresses it.',
         },
         {
-          q: 'Vibration analysis shows bearing damage about 6 weeks before the bearing fails, so the P-F interval is 6 weeks. Using the half-the-P-F-interval rule of thumb, how many weeks may you leave between two measurements, at most?',
-          number: 3,
-          tolerance: 0.5,
-          unit: 'weeks',
-          hint: 'Take the rule of thumb’s fraction of the P-F interval.',
-          why: 'Half of a 6-week P-F interval is 3 weeks, which leaves time to plan the repair after detection.',
+          q: 'Vibration analysis on a bearing gives a warning about 3 days before it fails. Getting the spare and a repair slot takes the team about two weeks. A colleague wants to start vibration measurements anyway. What do you say?',
+          options: [
+            'Go ahead: any warning before the failure makes a condition-based task worthwhile',
+            'Not this task: the repair cannot be ready before the bearing has failed',
+            'Go ahead, but measure daily so that the warning is not missed',
+            'Skip it: condition-based tasks need a beta above 1, and that is not known here',
+          ],
+          answer: 'Not this task: the repair cannot be ready before the bearing has failed',
+          hint: 'Compare what the task detects with what you must do afterwards.',
+          why: 'A condition-based task needs a P-F interval longer than the time to organise the repair. Measuring more often does not lengthen the warning, and the P-F interval does not depend on beta.',
         },
         {
           q: 'A pressure relief valve has never been called on to open. What kind of task fits it in RCM?',
@@ -2142,12 +2154,16 @@ export default {
       said: 'What engineers say: “We’re too busy fixing things to stop them breaking. That’s exactly why we start with the bad-actor list.”',
       recall: [
         {
-          q: 'A technician works an 8-hour shift with 30% wrench time (the share of the shift spent on actual hands-on work). How many hours of the shift go to hands-on work?',
-          number: 2.4,
-          tolerance: 0.1,
-          unit: 'hours',
-          hint: 'Multiply the length of the shift by the wrench-time share as a fraction.',
-          why: '8 × 0.30 = 2.4 hours; the rest goes on waiting, walking, finding parts and permits.',
+          q: 'A reactive plant finds that its technicians spend about 30% of a shift on hands-on work. The manager wants to hire two more technicians, saying the team has no hands to spare. What do you answer?',
+          options: [
+            'Hire them: with that little hands-on time the team is simply too small for the work',
+            'Train the team to work faster, so that the hands-on share goes up',
+            'Find out where the rest of the shift goes and fix that through planning first',
+            'Track the hands-on time per technician, to find out who is slow',
+          ],
+          answer: 'Find out where the rest of the shift goes and fix that through planning first',
+          hint: 'Ask what the figure says about the team’s capacity before adding to it.',
+          why: 'A wrench time of 25 to 35% is common in reactive plants and comes from waiting, walking, hunting for parts and permits, not from too few hands. Planning removes that waste; more people in the same chaos add more waiting.',
         },
         {
           q: 'Technicians pick the first code in a failure-code list of ninety lines, so the data says little. What is the best first fix?',
