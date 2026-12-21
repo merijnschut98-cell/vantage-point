@@ -15,6 +15,7 @@ const SHELL = [
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
   'brand/tokens.css', 'brand/mark.svg', 'brand/mark-on-dark.svg',
   'brand/mountain.webp', 'brand/ken/sit.webp', 'brand/ken/walk.webp', 'brand/ken/back.webp',
+  'brand/ken/cheer.webp', 'brand/ken/think.webp', 'brand/ken/howl.webp', 'brand/ken/peek.webp', 'brand/ken/rest.webp',
   'brand/badges/ken.webp', 'brand/badges/earlyWolf.webp', 'brand/badges/nightHowl.webp', 'brand/badges/packRunner.webp', 'brand/badges/lookBack.webp', 'brand/badges/curious.webp',
   'brand/badges/filmBuff.webp', 'brand/badges/flawless.webp', 'brand/badges/comeback.webp', 'brand/badges/summit.webp', 'brand/badges/fullMoon.webp', 'brand/badges/bilingual.webp',
   'fonts/Fraunces-Variable.woff2', 'fonts/Fraunces-Italic-Variable.woff2', 'fonts/Inter-Variable.woff2', 'fonts/Inter-Italic-Variable.woff2',

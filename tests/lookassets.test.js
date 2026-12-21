@@ -5,6 +5,8 @@ import { readFileSync, existsSync, statSync } from 'node:fs';
 
 const FILES = [
   ['brand/ken/sit.webp', 120], ['brand/ken/walk.webp', 120], ['brand/ken/back.webp', 120],
+  ['brand/ken/cheer.webp', 120], ['brand/ken/think.webp', 120], ['brand/ken/howl.webp', 120],
+  ['brand/ken/peek.webp', 120], ['brand/ken/rest.webp', 120],
   ['brand/mountain.webp', 200],
 ];
 const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
