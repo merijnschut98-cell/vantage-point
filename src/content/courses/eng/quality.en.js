@@ -114,16 +114,16 @@ export default {
       said: "What engineers say: “It’s 20.06 on a twenty plus-minus fifty microns, so it’s out. Either we scrap it or quality asks the customer for a deviation.”",
       recall: [
         {
-          q: "A part drawn as Ø30 ±0.2 mm measures 30.18 mm. A colleague says: “That is almost at the limit, so scrap it to be safe.” What is the right call?",
+          q: "A batch of shafts is drawn as Ø20 ±0.05 mm. Every shaft measures between 20.02 and 20.04 mm, and none reads 20.00. A new colleague wants to reject the batch. What is the right call?",
           options: [
-            "Accept it: it is inside the spec limits, however close it sits to one",
-            "Scrap it: a part has to stay within half the tolerance of nominal",
-            "Measure it again until the reading sits on nominal, then accept",
-            "Ask the customer for a written deviation, because it is near the limit",
+            "Accept it: parts must lie between the spec limits; nominal is the aim, not the rule",
+            "Reject it: parts must be made on nominal, and the ± is there to cover measuring error",
+            "Reject it: a batch on one side of nominal has used up that side of the tolerance",
+            "Accept it, but with a written deviation from the customer, since nominal was not hit",
           ],
-          answer: "Accept it: it is inside the spec limits, however close it sits to one",
-          hint: "Does the drawing care how far a part is from nominal, or whether it is inside the limits?",
-          why: "The spec limits are the edges of what the customer accepts. A part inside them is conforming, however close it sits to a limit. Scrapping good parts costs money, and a deviation is only for parts that are outside the limits.",
+          answer: "Accept it: parts must lie between the spec limits; nominal is the aim, not the rule",
+          hint: "What decides whether a part conforms: reaching the nominal, or lying inside the limits?",
+          why: "The nominal is the target on the drawing; the spec limits are the edges of what the customer accepts. Parts between 19.95 and 20.05 conform, wherever they sit in the band. A deviation is for parts outside the limits. A batch that sits to one side is a reason to look at centring, not to reject.",
         },
         {
           q: "A dimension is 25 +0.05/−0.02 mm. What is the lower spec limit of that dimension?",
@@ -2988,16 +2988,16 @@ export default {
       said: "What engineers say: “Severity nine and we’re relying on a visual check? That’s a detection of seven at best. We need a poka-yoke there before start of production.”",
       recall: [
         {
-          q: "A PFMEA lists two failure modes, both with an RPN of 120. Failure A has severity 10, occurrence 3 and detection 4. Failure B has severity 4, occurrence 5 and detection 6. Which do you tackle first?",
+          q: "In a PFMEA session, a missing washer is only found when an operator happens to notice it at the station. No check is built in. Which detection score fits?",
           options: [
-            "A, because a severity of 10 means a safety or legal effect",
-            "B, because its occurrence and detection scores are both higher than A’s",
-            "Either one, because an equal RPN means an equal priority",
-            "Whichever is cheaper to fix, because the risk is equal",
+            "Low, around 2: an operator stands at the station, so someone will notice",
+            "Low, around 1: a missing washer has a small effect, so it scores low",
+            "High, around 8 or 9: nothing reliable catches it before it leaves us",
+            "Leave it blank until a better check exists; scores belong to planned actions",
           ],
-          answer: "A, because a severity of 10 means a safety or legal effect",
-          hint: "Does the same number always hide the same kind of risk?",
-          why: "The RPN mixes three different sides of a risk into one number. A severity of 9 or 10 means people can get hurt or a rule is broken, and that outweighs a risk that is merely likely or hard to notice. This is why Action Priority looks at severity first.",
+          answer: "High, around 8 or 9: nothing reliable catches it before it leaves us",
+          hint: "Detection scores the controls that exist today. How reliable is a chance glance, and which way does the scale run?",
+          why: "Detection is about the chance of catching the fault before it leaves us, with the controls in place now. A glance by whoever passes is a weak control, so the chance is small and the score high, on a scale where 10 means no chance. The size of the effect belongs to severity, not detection.",
         },
         {
           q: "What does a detection score of 1 mean?",
@@ -3227,16 +3227,16 @@ export default {
       said: "What engineers say: “Before we argue about the Cpk, has anyone done an R&R on that gauge? If it eats 40% of the tolerance, we’re measuring noise.”",
       recall: [
         {
-          q: "A supplier sends a Cpk of 1.8 on a bore and nothing about the gauge behind it. Before you discuss the number, which question comes first?",
+          q: "A drawing gives a pin ±0.03 mm. A colleague plans to check it with a caliper that reads in steps of 0.01 mm: “a third of the tolerance, that is plenty.” What is the right view?",
           options: [
-            "Which spreadsheet or software worked out the tolerance and the Cpk",
-            "How the supplier plans to raise the Cpk above 2.0",
-            "Whether the supplier’s parts stayed inside the tolerance last year",
-            "Whether that gauge had an R&R with the people who use it",
+            "Fine: the step of 0.01 mm is smaller than the ±0.03 mm on the drawing, so it resolves the tolerance well",
+            "Fine: a calibrated caliper is accurate enough for a dimension of ±0.03 mm",
+            "Too coarse: the rule of ten works on the whole band, lower to upper limit, so the step must be finer",
+            "Fine: reading three times per part averages the step away, so a coarse gauge is no problem",
           ],
-          answer: "Whether that gauge had an R&R with the people who use it",
-          hint: "A Cpk is built from measurements. What do those numbers rest on?",
-          why: "A capability figure is only as good as the gauge behind it. A gauge that was never checked, or only checked by its best user, can make the spread look better or worse than it is. So ask for the R&R before you argue about the Cpk.",
+          answer: "Too coarse: the rule of ten works on the whole band, lower to upper limit, so the step must be finer",
+          hint: "Is the tolerance the ± value, or the width from the lower to the upper limit?",
+          why: "The rule of ten uses the full tolerance band: ±0.03 is a band of 0.06, so the step should be at most 0.006 mm. A step of 0.01 mm hides real differences between parts. Calibration shows whether a gauge reads right, not how finely it reads, and repeating a reading does not make the steps finer.",
         },
         {
           q: "A gauge R&R shows that the gauge uses 20% of the tolerance, and a better gauge costs a lot of money. What is the best conclusion?",

@@ -114,16 +114,16 @@ export default {
       said: "Wat engineers zeggen: “Hij is 20,06 op twintig plus-min vijf honderdste, dus hij zit erbuiten. Of we keuren hem af, of kwaliteit vraagt een deviatie aan bij de klant.”",
       recall: [
         {
-          q: "Een deel met tekeningmaat Ø30 ±0,2 mm meet 30,18 mm. Een collega zegt: “Dat zit bijna op de grens, dus afkeuren voor de zekerheid.” Wat is de juiste beslissing?",
+          q: "Een serie assen is getekend als Ø20 ±0,05 mm. Alle assen meten tussen 20,02 en 20,04 mm en geen enkele meet 20,00. Een nieuwe collega wil de serie afkeuren. Wat is de juiste beslissing?",
           options: [
-            "Goedkeuren: het zit binnen de specgrenzen, hoe dicht bij een grens ook",
-            "Afkeuren: een deel moet binnen de helft van de tolerantie van nominaal blijven",
-            "Opnieuw meten tot de waarde op de nominale maat zit en dan goedkeuren",
-            "De klant om een afwijking vragen, want het zit dicht bij de grens",
+            "Goedkeuren: delen moeten tussen de specgrenzen liggen; nominaal is het streven, niet de eis",
+            "Afkeuren: delen moeten op nominaal gemaakt zijn en de ± is er voor meetfout",
+            "Afkeuren: een serie aan één kant van nominaal heeft die helft van de tolerantie opgebruikt",
+            "Goedkeuren, maar met een schriftelijke afwijking van de klant, want nominaal is niet gehaald",
           ],
-          answer: "Goedkeuren: het zit binnen de specgrenzen, hoe dicht bij een grens ook",
-          hint: "Kijkt de tekening naar de afstand tot nominaal, of naar de vraag of het deel binnen de grenzen valt?",
-          why: "De specgrenzen zijn de randen van wat de klant accepteert. Een deel daarbinnen is conform, hoe dicht bij een grens ook. Goede delen afkeuren kost geld, en een afwijking is er voor delen buiten de grenzen.",
+          answer: "Goedkeuren: delen moeten tussen de specgrenzen liggen; nominaal is het streven, niet de eis",
+          hint: "Wat bepaalt of een deel conform is: nominaal halen, of binnen de grenzen liggen?",
+          why: "Het nominaal is het streefmaat op de tekening; de specgrenzen zijn de randen van wat de klant accepteert. Delen tussen 19,95 en 20,05 zijn conform, waar ze in het veld ook zitten. Een afwijking is er voor delen buiten de grenzen. Een serie aan één kant is een reden om naar centrering te kijken, niet om af te keuren.",
         },
         {
           q: "Een maat is 25 +0,05/−0,02 mm. Wat is de ondergrens van die maat?",
@@ -2983,16 +2983,16 @@ export default {
       said: "Wat engineers zeggen: “Ernst negen en we vertrouwen op een visuele check? Dat is op z’n best een detectie van zeven. Daar moet vóór de start van productie een poka-yoke op.”",
       recall: [
         {
-          q: "Een PFMEA bevat twee faalwijzen met allebei een RPN van 120. Faalwijze A heeft ernst 10, kans op optreden 3 en detectie 4. Faalwijze B heeft ernst 4, kans op optreden 5 en detectie 6. Welke pak je eerst aan?",
+          q: "In een PFMEA-sessie wordt een ontbrekende sluitring pas gevonden als een operator het toevallig op het station ziet. Er is geen controle ingebouwd. Welke detectiescore past?",
           options: [
-            "A, want een ernst van 10 betekent een veiligheids- of wettelijk effect",
-            "B, want de scores voor kans op optreden en detectie zijn beide hoger dan bij A",
-            "Een van de twee, want een gelijke RPN betekent een gelijke prioriteit",
-            "Degene die goedkoper op te lossen is, want het risico is gelijk",
+            "Laag, rond 2: er staat een operator op het station, dus iemand merkt het wel",
+            "Laag, rond 1: een ontbrekende sluitring heeft een klein effect, dus scoort het laag",
+            "Hoog, rond 8 of 9: niets betrouwbaars vangt het op voordat het ons verlaat",
+            "Leeg laten tot er een betere controle is; scores horen bij geplande acties",
           ],
-          answer: "A, want een ernst van 10 betekent een veiligheids- of wettelijk effect",
-          hint: "Verbergt hetzelfde getal ook hetzelfde soort risico?",
-          why: "De RPN stopt drie verschillende kanten van een risico in één getal. Een ernst van 9 of 10 betekent dat mensen gewond kunnen raken of een regel wordt gebroken, en dat weegt zwaarder dan een risico dat alleen waarschijnlijk of lastig te merken is. Daarom kijkt Action Priority eerst naar de ernst.",
+          answer: "Hoog, rond 8 of 9: niets betrouwbaars vangt het op voordat het ons verlaat",
+          hint: "Detectie scoort de controles die er nu zijn. Hoe betrouwbaar is een toevallige blik, en welke kant loopt de schaal op?",
+          why: "Detectie gaat over de kans dat de fout wordt gevangen voordat hij ons verlaat, met de controles die er nu zijn. Een blik van wie er langsloopt is een zwakke controle, dus de kans is klein en de score hoog, op een schaal waar 10 geen kans betekent. De grootte van het effect hoort bij de ernst, niet bij detectie.",
         },
         {
           q: "Wat betekent een detectiescore van 1?",
@@ -3222,16 +3222,16 @@ export default {
       said: "Wat engineers zeggen: “Voordat we over de Cpk gaan discussiëren: heeft iemand een R&R op dat meetmiddel gedaan? Als die 40% van de tolerantie opeet, meten we ruis.”",
       recall: [
         {
-          q: "Een leverancier stuurt een Cpk van 1,8 op een boring en niets over het meetmiddel erachter. Welke vraag komt eerst, voordat je het getal bespreekt?",
+          q: "Op een tekening staat ±0,03 mm op een pen. Een collega wil die meten met een schuifmaat die in stappen van 0,01 mm leest: “een derde van de tolerantie, ruim voldoende.” Wat is de juiste kijk?",
           options: [
-            "Welk programma de tolerantie en de Cpk heeft uitgerekend",
-            "Hoe de leverancier de Cpk boven 2,0 wil krijgen in het komende jaar",
-            "Of de delen van de leverancier vorig jaar binnen de tolerantie bleven",
-            "Of dat meetmiddel een R&R had met de mensen die het gebruiken",
+            "Prima: de stap van 0,01 mm is kleiner dan de ±0,03 mm op de tekening, dus de tolerantie goed wordt opgelost",
+            "Prima: een gekalibreerde schuifmaat is nauwkeurig genoeg voor een maat van ±0,03 mm",
+            "Te grof: de vuistregel van tien rekent met het hele veld, van onder- tot bovengrens, dus de stap moet fijner",
+            "Prima: drie keer meten per deel middelt de stap weg, dus een grof meetmiddel levert hier echt geen probleem op",
           ],
-          answer: "Of dat meetmiddel een R&R had met de mensen die het gebruiken",
-          hint: "Een Cpk is opgebouwd uit metingen. Waar rusten die getallen op?",
-          why: "Een capabiliteitsgetal is zo goed als het meetmiddel erachter. Een meetmiddel dat nooit is gecontroleerd, of alleen door de beste gebruiker, kan de spreiding mooier of slechter laten lijken dan ze is. Vraag dus eerst naar de R&R voordat je over de Cpk discussieert.",
+          answer: "Te grof: de vuistregel van tien rekent met het hele veld, van onder- tot bovengrens, dus de stap moet fijner",
+          hint: "Is de tolerantie de ±-waarde, of de breedte van de ondergrens tot de bovengrens?",
+          why: "De vuistregel van tien gebruikt het volledige tolerantieveld: ±0,03 is een veld van 0,06, dus de stap mag hooguit 0,006 mm zijn. Een stap van 0,01 mm verbergt echte verschillen tussen delen. Kalibratie laat zien of een meetmiddel goed leest, niet hoe fijn het leest, en herhalen maakt de stappen niet fijner.",
         },
         {
           q: "Een gauge R&R toont dat het meetmiddel 20% van de tolerantie gebruikt, en een beter meetmiddel kost veel geld. Wat is de beste conclusie?",
