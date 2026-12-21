@@ -1311,7 +1311,7 @@ export default {
         },
         {
           q: 'Om de onderhoudsbacklog te melden telt een planner de uren op van alles wat in het CMMS openstaat. Welke van deze posten laat hij buiten die som?',
-          options: ['Een pomprevisie die stilligt totdat haar reserveonderdelen binnen zijn', 'Een lek dat een operator vanochtend heeft gemeld, nog niet beoordeeld', 'Een lagerwissel die voor de stilstand van volgende week is ingepland', 'Een preventieve taak waarvan de vervaldatum inmiddels is verstreken'],
+          options: ['Een pomprevisie die stilligt totdat haar reserveonderdelen binnen zijn', 'Een lek dat een operator vanochtend heeft gemeld, nog niet beoordeeld', 'Een lagerwissel die voor de stop van volgende week is ingepland', 'Een preventieve taak waarvan de vervaldatum inmiddels is verstreken'],
           answer: 'Een lek dat een operator vanochtend heeft gemeld, nog niet beoordeeld',
           hint: 'Kijk waar iedere post in de loop van een werkorder staat.',
           why: 'De backlog is goedgekeurd werk dat nog niet gedaan is. Een melding die niemand heeft beoordeeld is nog geen goedgekeurd werk, dus die blijft buiten de som tot ze is goedgekeurd. Een taak die op onderdelen wacht, een klus die in een stilstand is ingepland en een te late preventieve taak zijn goedgekeurd en nog te doen, dus die tellen mee.',
@@ -1934,7 +1934,7 @@ export default {
       recall: [
         {
           q: 'Na een lange storing op een vulmachine boekt de ploegleider die in de storingslijst als twee aparte stops. Welk cijfer ziet er door die boeking beter uit?',
-          options: ['De MTTR: dezelfde stilstand telt nu mee als twee kortere stops', 'De MTBF: de vulmachine lijkt nu langer te draaien tussen stops', 'De beschikbaarheid: twee korte stops kosten minder dan één lange', 'Geen cijfer: de lijn verloor hoe dan ook evenveel productie-uren'],
+          options: ['De MTTR: dezelfde stilstand telt nu mee als twee kortere stops', 'De MTBF: de vulmachine lijkt nu langer te draaien tussen twee stops', 'De beschikbaarheid: twee korte stops kosten minder dan één lange', 'Geen cijfer: de lijn verloor hoe dan ook evenveel productie-uren'],
           answer: 'De MTTR: dezelfde stilstand telt nu mee als twee kortere stops',
           hint: 'Stel je het rapport van deze vulmachine voor, vóór en na de boeking.',
           why: 'MTTR is reparatietijd gedeeld door het aantal storingen. Eén storing als twee boeken laat de uren gelijk maar verhoogt het aantal, dus de MTTR daalt en ziet er beter uit. De MTBF daalt ook en de beschikbaarheid blijft gelijk; daarom loont het om de langste stops na te lopen.',
