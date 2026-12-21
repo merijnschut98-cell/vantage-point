@@ -560,7 +560,7 @@ export default {
             "De inspecteurs zijn slordig en vinden na training elk defect, dus train ze en ga door met dezelfde inspectie",
             "Geen inspecteur vindt elk fout onderdeel, dus ontsnappers blijven komen tot de oorzaak in het proces weg is",
             "Een tweede inspecteur die de eerste controleert brengt de ontsnappers naar nul, dus zet er vandaag een op de lijn",
-            "Een paar ontsnappers per maand is normaal bij een cosmetisch defect, dus laat de oorzaak en houd de inspectie"
+            "Een paar ontsnappers per maand is normaal bij een cosmetisch defect, dus laat de oorzaak zitten en houd de inspectie aan"
           ],
           "answer": "Geen inspecteur vindt elk fout onderdeel, dus ontsnappers blijven komen tot de oorzaak in het proces weg is",
           "why": "Ook goede inspecteurs missen een deel van wat erlangs komt, in veel studies zo’n 20%, en meer bij vermoeidheid en zeldzame defecten. Een tweede inspecteur helpt, maar maakt het niet perfect. Een 100% inspectie is dus een tijdelijke maatregel: de klant is beschermd terwijl je de oorzaak zoekt en wegneemt."
@@ -2765,7 +2765,7 @@ export default {
             "Vanaf 09:00, want het punt van 10:00 toont dat de verandering ergens na die meting kwam",
             "Vanaf 10:00, want dat is het eerste punt op de kaart dat liet zien dat er iets mis was",
             "Vanaf 11:00, want het punt van 10:00 kan een losse uitschieter zijn en pas het tweede bewijst iets",
-            "Vanaf 09:30, halverwege tot het eerste signaal, want toen begon de verandering waarschijnlijk"
+            "Vanaf 09:30, halverwege naar het eerste signaal, want toen begon de verandering waarschijnlijk"
           ],
           "answer": "Vanaf 09:00, want het punt van 10:00 toont dat de verandering ergens na die meting kwam",
           "why": "Het punt van 10:00 was al een signaal, dus het proces veranderde ergens tussen 09:00 en 10:00, en niemand weet precies wanneer. Het punt van 09:00 is het laatste dat liet zien dat alles klopte, dus elk stuk vanaf dat moment houd je apart. Doordraaien na 10:00 verschuift dat begin niet, het maakt de stapel alleen groter. Eén punt buiten de grenzen is op zich al een signaal, en een middenpunt is een gok waarbij foute stuks doorgaan."
