@@ -24,10 +24,13 @@ test('reduced motion: burst adds nothing and countUp lands at once', () => {
 
 test('normal motion: burst adds seven dots', () => {
   setReduce(false);
+  globalThis.getComputedStyle = () => ({ position: 'static' });
   assert.equal(reducedMotion(), false);
   const host = h('div');
   burst(host);
   assert.equal(dots(host).length, 7);
+  assert.equal(host.style.position, 'relative');
+  delete globalThis.getComputedStyle;
 });
 
 test('countUp steps to the end value with requestAnimationFrame', () => {
@@ -40,6 +43,32 @@ test('countUp steps to the end value with requestAnimationFrame', () => {
   while (frames.length && now < 5000) { now += 250; frames.shift()(now); }
   assert.equal(el.textContent, '100');
   delete globalThis.requestAnimationFrame;
+});
+
+test('countUp returns a cancel that stops the count at the end value', () => {
+  setReduce(false);
+  const frames = [];
+  globalThis.requestAnimationFrame = (fn) => { frames.push(fn); return frames.length; };
+  const el = h('span', {}, '0');
+  const cancel = countUp(el, 80, 1000);
+  assert.equal(typeof cancel, 'function');
+  frames.shift()(0); frames.shift()(100);
+  cancel();
+  assert.equal(el.textContent, '80');
+  if (frames.length) frames.shift()(900);
+  assert.equal(el.textContent, '80');
+  delete globalThis.requestAnimationFrame;
+  setReduce(true);
+  assert.equal(typeof countUp(h('span'), 5), 'function');
+});
+
+test('classes rest at their end state without any animation', () => {
+  const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  const rule = (sel) => css.match(new RegExp(`\\n${sel.replace(/\./g, '\\.')} \\{([^}]*)\\}`))[1];
+  assert.match(rule('.card-off'), /opacity: 0/);
+  assert.match(rule('.card-off'), /translateX\(-440px\)/);
+  assert.match(rule('.flame-grow'), /scale\(1\.15\)/);
+  assert.doesNotMatch(css.slice(css.indexOf('/* Deck motion */'), css.indexOf('/* ---- v16 flair')), /\b(forwards|both)\b/);
 });
 
 test('ring: arc offset is the unfilled part, label is shown', () => {

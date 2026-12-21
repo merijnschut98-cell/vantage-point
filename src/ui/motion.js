@@ -38,6 +38,10 @@ export function ring(fraction, { size = 40, label = '' } = {}) {
 // Seven dots that fly out from the host and remove themselves after 1s. None under reduced motion.
 export function burst(host) {
   if (!host || reducedMotion()) return;
+  // The dots are absolutely placed, so the host must be a containing block.
+  try {
+    if (typeof getComputedStyle === 'function' && getComputedStyle(host).position === 'static') host.style.position = 'relative';
+  } catch { /* no layout here: the host's own CSS decides */ }
   const dots = [];
   for (let i = 0; i < 7; i++) {
     const a = (i / 7) * Math.PI * 2;
@@ -52,12 +56,15 @@ export function burst(host) {
 }
 
 // Count el's text up to `to`. Under reduced motion (or with no frame timer) it is the end value at once.
+// Returns a cancel function: it stops the count and leaves the end value in place.
 export function countUp(el, to, ms = 1200) {
   const end = Math.round(Number(to) || 0);
   const raf = globalThis.requestAnimationFrame;
-  if (reducedMotion() || typeof raf !== 'function' || ms <= 0) { el.textContent = String(end); return; }
+  if (reducedMotion() || typeof raf !== 'function' || ms <= 0) { el.textContent = String(end); return () => {}; }
   let t0 = null;
+  let stopped = false;
   const step = (now) => {
+    if (stopped) return;
     if (t0 == null) t0 = now;
     const p = Math.min(1, (now - t0) / ms);
     el.textContent = String(Math.round(end * (1 - (1 - p) ** 3)));
@@ -66,6 +73,7 @@ export function countUp(el, to, ms = 1200) {
   };
   el.textContent = '0';
   raf(step);
+  return () => { stopped = true; el.textContent = String(end); };
 }
 
 // The streak flame with its count; it grows once when the streak just went up.
