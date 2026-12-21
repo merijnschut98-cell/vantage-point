@@ -5,6 +5,7 @@ import { defaultState } from '../src/core/storage.js';
 import { MODULES, loadModule } from '../src/content/courses/index.js';
 import {
   flatLesson, partXp, partDone, partsDone, nextPart, settleParts, cleanParts,
+  cleanAgain, mergeAgain, pendingAgain,
   LESSON_BONUS_XP, PARTS_XP,
 } from '../src/core/micro.js';
 import {
@@ -243,4 +244,42 @@ test('a retake of a passed split lesson gives no XP and keeps passed', () => {
   assert.equal(r.xp, 0);
   assert.equal(r.state.xp, xp);
   assert.equal(lessonOf(r.state).passed, 13);
+});
+
+const A = 'eng.gridbasics.balance#r3'; const B = 'eng.gridbasics.balance#c1'; const P = 'eng.gridbasics.balance#p0';
+
+test('cleanAgain keeps well-formed ids only, in the three known lists', () => {
+  assert.equal(cleanAgain(null), null);
+  assert.equal(cleanAgain([A]), null);
+  assert.equal(cleanAgain('x'), null);
+  assert.equal(cleanAgain({ q: [] }), null, 'an empty q removes the field');
+  assert.equal(cleanAgain({ q: 'nope', got: [A] }), null);
+  assert.deepEqual(cleanAgain({ q: [A, B, A, 7, null, '<img src=x onerror=1>', 'eng.x#x1', 'ENG.x#r1', `${'a'.repeat(200)}#r1`, 'eng.x#r1234'], got: [B, 'eng.other#r0'], lost: [B, A], evil: 1 }),
+    { q: [A, B], got: [B], lost: [A] }, 'dedupe, drop bad ids and unknown keys, got and lost inside q, an id in both keeps got');
+  assert.deepEqual(cleanAgain({ q: [P] }), { q: [P], got: [], lost: [] });
+});
+
+test('cleanAgain caps each list at 24 and survives a hostile value', () => {
+  const many = Array.from({ length: 10000 }, (_, i) => `eng.a.b#r${i % 1000}`);
+  const out = cleanAgain({ q: many, got: many, lost: many });
+  assert.equal(out.q.length, 24); assert.ok(out.got.length <= 24); assert.equal(out.lost.length, 0);
+  const poisoned = JSON.parse('{"__proto__":{"q":["eng.a.b#r1"]},"q":["eng.a.b#r2"],"got":{"length":3}}');
+  assert.deepEqual(cleanAgain(poisoned), { q: ['eng.a.b#r2'], got: [], lost: [] });
+  assert.equal({}.q, undefined, 'nothing leaked onto Object.prototype');
+});
+
+test('mergeAgain is a sorted union; got wins over lost; it is commutative and idempotent', () => {
+  const x = { q: [B, A], got: [A], lost: [] }; const y = { q: [P, A], got: [], lost: [A, P] };
+  const m = mergeAgain(x, y);
+  assert.deepEqual(m, { q: [B, P, A].sort(), got: [A], lost: [P] });
+  assert.deepEqual(mergeAgain(y, x), m);
+  assert.deepEqual(mergeAgain(m, m), m);
+  assert.deepEqual(mergeAgain(x, undefined), { q: [A, B].sort(), got: [A], lost: [] });
+  assert.equal(mergeAgain(undefined, 'junk'), null);
+});
+
+test('pendingAgain is q minus got minus lost, and [] for anything malformed', () => {
+  assert.deepEqual(pendingAgain({ again: { q: [A, B, P], got: [A], lost: [P] } }), [B]);
+  assert.deepEqual(pendingAgain({ again: 'x' }), []);
+  assert.deepEqual(pendingAgain(null), []);
 });

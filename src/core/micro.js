@@ -22,6 +22,48 @@ export const validPart = (p) => isObj(p) && isTs(p.ts) && typeof p.ok === 'boole
 // The well-formed entries of a parts map, as { ts, ok } only. A non-object gives {}.
 export const cleanParts = (v) => Object.fromEntries(Object.entries(isObj(v) ? v : {}).filter(([, p]) => validPart(p)).map(([k, p]) => [k, { ts: p.ts, ok: p.ok }]));
 
+// ---- Flashcards: the `again` field (repeat series) ----
+// Per lesson record: again = { q, got, lost } (arrays of question ids). q holds the
+// cards missed on a first run, got those settled right in the repeat series, lost
+// those settled wrong. Stored and synced values are untrusted: cleaned by shape.
+export const CARD_XP = 2;
+export const CARD_HALF = 1;
+export const AGAIN_CAP = 24;
+export const AGAIN_ID = /^[a-z][a-z0-9._-]{0,80}#[rcp]\d{1,3}$/;
+
+const ownList = (v, k) => (isObj(v) && Object.hasOwn(v, k) && Array.isArray(v[k]) ? v[k] : []);
+const validId = (x) => typeof x === 'string' && AGAIN_ID.test(x);
+
+// A clean { q, got, lost }, or null when nothing valid is left in q.
+export function cleanAgain(v) {
+  const input = ownList(v, 'q');
+  const q = new Set();
+  for (let i = 0; i < input.length && q.size < AGAIN_CAP; i++) if (validId(input[i])) q.add(input[i]);
+  if (!q.size) return null;
+  const inside = (list) => {
+    const out = new Set();
+    for (let i = 0; i < list.length && out.size < AGAIN_CAP; i++) if (typeof list[i] === 'string' && q.has(list[i])) out.add(list[i]);
+    return out;
+  };
+  const got = inside(ownList(v, 'got'));
+  const lost = [...inside(ownList(v, 'lost'))].filter((id) => !got.has(id));
+  return { q: [...q], got: [...got], lost };
+}
+
+// A sorted union of both sides; an id in got is not in lost. Null when nothing is left.
+export function mergeAgain(a, b) {
+  const x = cleanAgain(a); const y = cleanAgain(b);
+  if (!x && !y) return null;
+  const u = (k) => [...new Set([...(x ? x[k] : []), ...(y ? y[k] : [])])].sort();
+  return cleanAgain({ q: u('q'), got: u('got'), lost: u('lost') });
+}
+
+// The ids still to do: q minus got minus lost.
+export function pendingAgain(rec) {
+  const a = cleanAgain(isObj(rec) ? rec.again : null);
+  return a ? a.q.filter((id) => !a.got.includes(id) && !a.lost.includes(id)) : [];
+}
+
 // ---- The content shape ----
 
 // A lesson with `parts` also gets the fields old readers expect (design 1.4):
