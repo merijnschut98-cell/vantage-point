@@ -87,12 +87,16 @@ export default {
       said: 'What engineers say: “Which rev are you working from? Because the R3 came in with rev C and that print says B.”',
       recall: [
         {
-          q: 'A drawing has scale 1:5. A line on the paper measures 40 mm. How long is the real feature, in mm, if the print is true to scale?',
-          number: 200,
-          tolerance: 0.5,
-          unit: 'mm',
-          hint: 'At 1:5 the paper shows a fifth of real size, so scale the paper length up.',
-          why: '1:5 means the drawing is a fifth of real size: 40 × 5 = 200 mm. In practice you read the dimension instead.',
+          q: 'A bracket drawing at scale 1:2 gives no dimension for the distance between two holes. A colleague wants to lay a ruler on the printout and convert the reading with the scale. Why is that unreliable?',
+          options: [
+            'A ruler shows real millimetres, so the scale is already built into the number',
+            'The sheet is not an exact copy of the drawing, so the reading can be off',
+            'At scale 1:2 half of the part is drawn, so the reading is incomplete',
+            'The revision on the printout may be old, so the scale can no longer be trusted',
+          ],
+          answer: 'The sheet is not an exact copy of the drawing, so the reading can be off',
+          hint: 'Think about what a ruler measures: the line on the paper or the part itself?',
+          why: 'A print is a copy that can shrink or stretch, so a ruler reading is only as good as the paper. Read the dimension, and when it is missing, ask the designer.',
         },
         {
           q: 'What does hatching (thin diagonal lines) in a view mean?',
@@ -521,12 +525,17 @@ export default {
           why: 'A triangle is a fillet weld, a flag means on site, a circle means all around and a5 is a throat of 5 mm.',
         },
         {
-          q: 'Complete the sentence.',
-          kind: 'gap',
-          text: 'In “z7” the 7 is the ___ of the weld, in mm.',
-          accept: ['leg'],
-          choices: ['leg', 'length', 'throat', 'depth'],
-          why: 'A z size is the leg length of the weld; the a size is the thickness.',
+          q: 'A T-joint between a plate and a base has a fillet weld symbol of the same size on the solid line of an ISO weld symbol and another on the dashed line. Which statements are right? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The dashed symbol repeats the solid one, so it adds nothing',
+            'The welder makes a weld on the arrow side of the joint',
+            'The two symbols together mean a weld around the whole plate',
+            'The welder makes a weld on the other side of the joint',
+            'The two symbols together mean the welds are made on site',
+          ],
+          answers: ['The welder makes a weld on the arrow side of the joint', 'The welder makes a weld on the other side of the joint'],
+          why: 'The line a symbol sits on gives the side: solid is the arrow side, dashed the other side. A symbol on each line therefore means a weld on each side of the joint. All around and on site have their own marks.',
         },
       ],
       situation: {
@@ -1041,12 +1050,17 @@ export default {
           why: 'Flatness is a band between two planes, perpendicularity refers to a datum, position is a round zone and runout is the wobble when turning.',
         },
         {
-          q: 'Complete the sentence.',
-          kind: 'gap',
-          text: 'A hole that comes out larger than its smallest size gets ___ tolerance with Ⓜ.',
-          accept: ['bonus'],
-          choices: ['bonus', 'flatness', 'runout', 'profile'],
-          why: 'At maximum material condition every bit of extra hole size earns bonus tolerance.',
+          q: 'A hole’s centre used to be limited to ±0.1 in X and ±0.1 in Y. The drawing now has a position tolerance with a round zone that just encloses that square. Which statements are right? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The round zone accepts the same holes as the square',
+            'A hole at a corner of the old square was accepted before and is accepted now',
+            'A hole displaced along an axis fits the bolt worse than one at a corner',
+            'The round zone also accepts holes farther out along an axis than the old square did',
+            'The position tolerance judges the X and Y deviations one at a time',
+          ],
+          answers: ['A hole at a corner of the old square was accepted before and is accepted now', 'The round zone also accepts holes farther out along an axis than the old square did'],
+          why: 'The corners of the square lie further out than its sides, and the bolt feels the distance from the exact spot, in any direction. The round zone keeps the corner parts and adds parts that fit just as well. The deviations are combined into one distance.',
         },
       ],
       situation: {
@@ -1555,12 +1569,16 @@ export default {
       said: 'What engineers say: “LIC one-oh-one throttles the outlet, but the high-high on one-oh-two trips XV one-oh-three. Don’t confuse the control loop with the trip.”',
       recall: [
         {
-          q: 'A 20 m³ tank has its level alarm high (LAH) at 80% of its volume. At what volume does the alarm go off, in m³?',
-          number: 16,
-          tolerance: 0.1,
-          unit: 'm³',
-          hint: 'Take the alarm percentage of the full tank volume.',
-          why: '0.8 × 20 = 16 m³.',
+          q: 'An operator points at a hand valve in a pipe that is not on the P&ID. The valve has clearly been there for years. How do you read this?',
+          options: [
+            'The drawing is the approved version, so the valve counts as absent until a change is filed',
+            'The drawing is out of date, so the plant must be checked against it before work is planned',
+            'Small hand valves are left off a P&ID, so the drawing is complete as it stands',
+            'The drawing is out of date, so the operator can sketch the valve onto it from memory',
+          ],
+          answer: 'The drawing is out of date, so the plant must be checked against it before work is planned',
+          hint: 'Which of the two can change without the other noticing: the pipe or the paper?',
+          why: 'A plant changes faster than its drawing: a valve added in a weekend is only on paper once someone updates it. A sketch from memory is no check; the plant is walked and compared with the drawing first.',
         },
         {
           q: 'What is a TIC?',
@@ -2012,12 +2030,17 @@ export default {
           why: 'Common letters: Q for the contactor, M for the motor, K for a relay and S for a push button.',
         },
         {
-          q: 'Complete the sentence.',
-          kind: 'gap',
-          text: 'Stop is deliberately an ___ contact: a broken wire stops the machine.',
-          accept: ['NC'],
-          choices: ['NC', 'NO', 'coil', 'main'],
-          why: 'A normally closed contact is closed at rest, so a broken wire acts like a pressed stop button.',
+          q: 'The overload relay of a conveyor trips while the motor runs, and its NC contact opens. Start and stop are not touched. Which statements are right? Select all that apply.',
+          kind: 'all',
+          options: [
+            'The coil stays on through its own contact until stop is pressed',
+            'The coil loses its voltage and the contactor drops out',
+            'Stop must be pressed before start works again',
+            'After the relay is reset the machine stays off until start is pressed',
+            'The machine starts again by itself once the relay is reset',
+          ],
+          answers: ['The coil loses its voltage and the contactor drops out', 'After the relay is reset the machine stays off until start is pressed'],
+          why: 'The overload contact sits in series, so the coil loses its supply and the own contact opens with it. Nothing holds the coil any more, and only a new press on start pulls it in again.',
         },
       ],
       situation: {
@@ -2329,12 +2352,16 @@ export default {
       said: 'What engineers say: “That loop’s been in manual at forty percent for months. Nobody trusts it in auto, so the operators just babysit it.”',
       recall: [
         {
-          q: 'The setpoint is 80 °C and the process value is 76.5 °C. What is the error (SP − PV), in °C?',
-          number: 3.5,
-          tolerance: 0.05,
-          unit: '°C',
-          hint: 'Subtract the measured value from the target value.',
-          why: 'Error = SP − PV = 80 − 76.5 = 3.5 °C.',
+          q: 'The temperature of a steam-heated tank is held at its setpoint by a controller. The process value now reads above the setpoint. What happens?',
+          options: [
+            'The error is negative, so the controller lowers the output and the steam valve closes',
+            'The error is positive, so the controller raises its output and the steam valve opens more',
+            'The error is negative, so the controller raises its output to pull the value back',
+            'The error is negative, so the controller holds its output until the value is back on target',
+          ],
+          answer: 'The error is negative, so the controller lowers the output and the steam valve closes',
+          hint: 'Compare SP and PV first: which one is larger, and what should a heater do then?',
+          why: 'The error is SP minus PV. With PV above SP it is negative, and a tank that is too warm needs less steam, so the output goes down.',
         },
         {
           q: 'PV sits well below SP and the output is stuck at 100%. What does that tell you?',
@@ -2521,12 +2548,16 @@ export default {
       said: 'What engineers say: “Before you touch the tuning, put it in manual and step the valve. Very often it’s a sticky valve, not the PID.”',
       recall: [
         {
-          q: 'A P-only controller has a gain of 2. The error increases by 5% (of the measuring range). By how many % does the output change?',
-          number: 10,
-          tolerance: 0.1,
-          unit: '%',
-          hint: 'With P only, the output change is the gain times the change in error.',
-          why: 'Output change = gain × error change = 2 × 5 = 10%.',
+          q: 'A level loop runs on P only. The operator doubles the gain because the loop reacts too slowly. The error is the same as before. What happens?',
+          options: [
+            'The output is the same size for the same error, so the valve reacts after a shorter wait',
+            'The output is twice as large for the same error, so the lasting error is gone',
+            'The output grows over time for the same error, so the error is worked off slowly',
+            'The output is twice as large for the same error, so the valve moves further at once',
+          ],
+          answer: 'The output is twice as large for the same error, so the valve moves further at once',
+          hint: 'Compare the output before and after the change, for one and the same error.',
+          why: 'In a P controller the output is the gain times the error, so doubling the gain doubles the output for the same error. A lasting error remains, because P needs an error to give any output.',
         },
         {
           q: 'Which part of PID removes the steady offset?',

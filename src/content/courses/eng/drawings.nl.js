@@ -87,12 +87,16 @@ export default {
       said: 'Wat engineers zeggen: “Met welke revisie werk je? Want die R3 kwam met rev C, en op die print staat B.”',
       recall: [
         {
-          q: 'Een tekening heeft schaal 1:5. Een lijn op papier meet 40 mm. Hoe lang is het echte onderdeel, in mm, als de print op schaal is?',
-          number: 200,
-          tolerance: 0.5,
-          unit: 'mm',
-          hint: 'Bij 1:5 toont het papier een vijfde van het echte formaat; reken de lengte dus terug naar het echte formaat.',
-          why: '1:5 betekent dat de tekening een vijfde van het echte formaat is: 40 × 5 = 200 mm. In de praktijk lees je gewoon de maat af.',
+          q: 'Op een beugeltekening met schaal 1:2 staat geen maat voor de afstand tussen twee gaten. Een collega wil een liniaal op de print leggen en de aflezing omrekenen met de schaal. Waarom is dat onbetrouwbaar?',
+          options: [
+            'Een liniaal toont echte millimeters, dus de schaal zit al in het getal verwerkt',
+            'De print is geen exacte kopie van de tekening, dus de aflezing kan afwijken',
+            'Bij schaal 1:2 is de helft van het onderdeel getekend, dus de aflezing is onvolledig',
+            'De revisie op de print kan verouderd zijn, dus de schaal is niet meer te vertrouwen',
+          ],
+          answer: 'De print is geen exacte kopie van de tekening, dus de aflezing kan afwijken',
+          hint: 'Bedenk wat een liniaal meet: de lijn op het papier of het onderdeel zelf?',
+          why: 'Een print is een kopie die kan krimpen of rekken, dus een liniaalmeting is niet beter dan het papier. Lees de maat af, en als die ontbreekt, vraag je de ontwerper.',
         },
         {
           q: 'Wat betekent arcering (dunne schuine lijntjes) in een aanzicht?',
@@ -522,12 +526,17 @@ export default {
           why: 'Een driehoekje is een hoeklas, een vlaggetje betekent op locatie, een rondje rondom en a5 een a-maat van 5 mm.',
         },
         {
-          q: 'Maak de zin af.',
-          kind: 'gap',
-          text: 'Bij “z7” is de 7 de ___ van de las, in mm.',
-          accept: ['beenlengte'],
-          choices: ['beenlengte', 'naadlengte', 'a-maat', 'boordiepte'],
-          why: 'Een z-maat is de beenlengte van de las; de a-maat is de dikte.',
+          q: 'Een T-verbinding tussen een plaat en een voet heeft een hoeklassymbool van gelijke maat op de doorgetrokken lijn van een ISO-lassymbool en nog een op de streeplijn. Welke uitspraken kloppen? Selecteer alles wat van toepassing is.',
+          kind: 'all',
+          options: [
+            'Het streepsymbool herhaalt het andere en voegt niets toe',
+            'De lasser maakt een las aan de pijlzijde van de verbinding',
+            'De twee symbolen samen betekenen een las rondom de plaat',
+            'De lasser maakt een las aan de andere kant van de verbinding',
+            'De twee symbolen samen betekenen dat de lassen op locatie komen',
+          ],
+          answers: ['De lasser maakt een las aan de pijlzijde van de verbinding', 'De lasser maakt een las aan de andere kant van de verbinding'],
+          why: 'De lijn waarop een symbool staat geeft de kant: doorgetrokken is de pijlzijde, streep de andere kant. Een symbool op elke lijn betekent dus een las aan beide kanten van de naad. Rondom en op locatie hebben hun eigen tekens.',
         },
       ],
       situation: {
@@ -1042,12 +1051,17 @@ export default {
           why: 'Vlakheid is een band tussen twee vlakken, haaksheid verwijst naar een referentie, positie is een ronde zone en slag is het slingeren bij draaien.',
         },
         {
-          q: 'Maak de zin af.',
-          kind: 'gap',
-          text: 'Een gat dat groter uitvalt dan zijn kleinste maat, krijgt bij Ⓜ ___tolerantie.',
-          accept: ['bonus'],
-          choices: ['bonus', 'vlakheid', 'slag', 'profiel'],
-          why: 'Bij maximum-materiaalvoorwaarde levert elk beetje extra gatmaat bonustolerantie op.',
+          q: 'Het midden van een gat was begrensd op ±0,1 in X en ±0,1 in Y. Nu staat er een positietolerantie met een ronde zone die dat vierkant net omsluit. Welke uitspraken kloppen? Selecteer alles wat van toepassing is.',
+          kind: 'all',
+          options: [
+            'De ronde zone accepteert dezelfde gaten als het vierkant',
+            'Een gat in een hoek van het oude vierkant werd geaccepteerd en wordt dat nu ook',
+            'Een gat dat langs een as verschoven is past slechter in de bout dan een gat in een hoek',
+            'De ronde zone accepteert ook gaten die langs een as verder weg zitten dan het vierkant',
+            'De positietolerantie beoordeelt de afwijkingen in X en Y los van elkaar',
+          ],
+          answers: ['Een gat in een hoek van het oude vierkant werd geaccepteerd en wordt dat nu ook', 'De ronde zone accepteert ook gaten die langs een as verder weg zitten dan het vierkant'],
+          why: 'De hoeken van het vierkant liggen verder weg dan de zijden, en de bout voelt de afstand tot de exacte plek, in elke richting. De ronde zone houdt de hoekgevallen en voegt onderdelen toe die even goed passen. De afwijkingen worden samengevoegd tot één afstand.',
         },
       ],
       situation: {
@@ -1556,12 +1570,16 @@ export default {
       said: 'Wat engineers zeggen: “LIC honderdeen knijpt de uitlaat, maar de hoog-hoog op honderdtwee trapt XV honderddrie dicht. Haal de regelkring en de beveiliging niet door elkaar.”',
       recall: [
         {
-          q: 'Een tank van 20 m³ heeft zijn hoog-niveaualarm (LAH) op 80% van zijn volume. Bij welk volume gaat het alarm af, in m³?',
-          number: 16,
-          tolerance: 0.1,
-          unit: 'm³',
-          hint: 'Neem het alarmpercentage van het volle tankvolume.',
-          why: '0,8 × 20 = 16 m³.',
+          q: 'Een operator wijst naar een handafsluiter in een leiding die niet op de P&ID staat. De afsluiter zit er al jaren. Hoe lees je dit?',
+          options: [
+            'De tekening is de goedgekeurde versie, dus de afsluiter telt als afwezig tot er een wijziging is ingediend',
+            'De tekening is verouderd, dus de installatie moet eerst met de tekening vergeleken worden',
+            'Kleine handafsluiters blijven buiten een P&ID, dus de tekening is compleet zoals hij is',
+            'De tekening is verouderd, dus de operator kan de afsluiter uit zijn hoofd op de tekening schetsen',
+          ],
+          answer: 'De tekening is verouderd, dus de installatie moet eerst met de tekening vergeleken worden',
+          hint: 'Wat kan veranderen zonder dat het andere het merkt: de leiding of het papier?',
+          why: 'Een installatie verandert sneller dan haar tekening: een afsluiter die in een weekend is bijgeplaatst, staat pas op papier als iemand de tekening bijwerkt. Een schets uit het hoofd is geen controle; eerst loop je de installatie na en vergelijk je die met de tekening.',
         },
         {
           q: 'Wat is een TIC?',
@@ -2013,12 +2031,17 @@ export default {
           why: 'Gangbare letters: Q voor de magneetschakelaar, M voor de motor, K voor een relais en S voor een drukknop.',
         },
         {
-          q: 'Maak de zin af.',
-          kind: 'gap',
-          text: 'Stop is bewust een ___contact: een gebroken draad stopt de machine.',
-          accept: ['verbreek'],
-          choices: ['verbreek', 'maak', 'hulp', 'hoofd'],
-          why: 'Een verbreekcontact staat in rust gesloten, dus een gebroken draad werkt als een ingedrukte stopknop.',
+          q: 'Het thermisch relais van een transportband valt af terwijl de motor draait, en zijn verbreekcontact gaat open. Start en stop worden niet aangeraakt. Welke uitspraken kloppen? Selecteer alles wat van toepassing is.',
+          kind: 'all',
+          options: [
+            'De spoel blijft aan via het eigen contact tot er op stop gedrukt wordt',
+            'De spoel verliest haar voeding en de magneetschakelaar valt af',
+            'Er moet eerst op stop gedrukt worden voordat start weer werkt',
+            'Na het resetten van het relais blijft de machine uit tot er op start gedrukt wordt',
+            'De machine start vanzelf weer zodra het relais is gereset',
+          ],
+          answers: ['De spoel verliest haar voeding en de magneetschakelaar valt af', 'Na het resetten van het relais blijft de machine uit tot er op start gedrukt wordt'],
+          why: 'Het contact van het relais staat in serie, dus de spoel verliest haar voeding en het eigen contact opent mee. Niets houdt de spoel nog vast, en pas een nieuwe druk op start trekt haar weer aan.',
         },
       ],
       situation: {
@@ -2330,12 +2353,16 @@ export default {
       said: 'Wat engineers zeggen: “Die kring staat al maanden in hand op veertig procent. Niemand vertrouwt hem in automaat, dus de operators zitten er maar bovenop.”',
       recall: [
         {
-          q: 'Het setpoint is 80 °C en de proceswaarde is 76,5 °C. Wat is de regelafwijking (SP − PV), in °C?',
-          number: 3.5,
-          tolerance: 0.05,
-          unit: '°C',
-          hint: 'Trek de gemeten waarde af van de streefwaarde.',
-          why: 'Regelafwijking = SP − PV = 80 − 76,5 = 3,5 °C.',
+          q: 'De temperatuur van een met stoom verwarmde tank wordt door een regelaar op het setpoint gehouden. De proceswaarde staat nu boven het setpoint. Wat gebeurt er?',
+          options: [
+            'De regelafwijking is negatief, dus de regelaar verlaagt de uitgang en het stoomventiel gaat dicht',
+            'De regelafwijking is positief, dus de regelaar verhoogt de uitgang en het stoomventiel gaat verder open',
+            'De regelafwijking is negatief, dus de regelaar verhoogt de uitgang om de waarde terug te halen',
+            'De regelafwijking is negatief, dus de regelaar houdt de uitgang vast tot de waarde weer op doel is',
+          ],
+          answer: 'De regelafwijking is negatief, dus de regelaar verlaagt de uitgang en het stoomventiel gaat dicht',
+          hint: 'Vergelijk eerst SP en PV: welke is groter, en wat moet een verwarming dan doen?',
+          why: 'De regelafwijking is SP min PV. Staat PV boven SP, dan is die negatief, en een te warme tank heeft minder stoom nodig, dus de uitgang gaat omlaag.',
         },
         {
           q: 'De PV zit ruim onder het SP en de uitgang staat vast op 100%. Wat zegt dat?',
@@ -2522,12 +2549,16 @@ export default {
       said: 'Wat engineers zeggen: “Voordat je aan de inregeling zit: zet hem in hand en geef de klep een stapje. Heel vaak is het een plakkende klep, niet de PID.”',
       recall: [
         {
-          q: 'Een P-regelaar heeft een versterking van 2. De afwijking neemt toe met 5% (van het meetbereik). Met hoeveel % verandert de uitgang?',
-          number: 10,
-          tolerance: 0.1,
-          unit: '%',
-          hint: 'Met alleen P is de verandering van de uitgang de versterking maal de verandering van de afwijking.',
-          why: 'Verandering van de uitgang = versterking × verandering van de afwijking = 2 × 5 = 10%.',
+          q: 'Een niveauregeling werkt alleen met P. De operator verdubbelt de versterking omdat de regeling te traag reageert. De afwijking is hetzelfde als eerst. Wat gebeurt er?',
+          options: [
+            'De uitgang is even groot bij dezelfde afwijking, dus de klep reageert na een kortere wachttijd',
+            'De uitgang is twee keer zo groot bij dezelfde afwijking, dus de blijvende afwijking is weg',
+            'De uitgang groeit in de tijd bij dezelfde afwijking, dus de afwijking wordt langzaam weggewerkt',
+            'De uitgang is twee keer zo groot bij dezelfde afwijking, dus de klep beweegt direct verder',
+          ],
+          answer: 'De uitgang is twee keer zo groot bij dezelfde afwijking, dus de klep beweegt direct verder',
+          hint: 'Vergelijk de uitgang voor en na de wijziging, bij dezelfde afwijking.',
+          why: 'Bij een P-regelaar is de uitgang de versterking maal de afwijking, dus een dubbele versterking geeft een dubbele uitgang bij dezelfde afwijking. Een blijvende afwijking blijft bestaan, want P heeft een afwijking nodig om uitgang te geven.',
         },
         {
           q: 'Welk deel van PID haalt de blijvende afwijking weg?',
