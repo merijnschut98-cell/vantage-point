@@ -1,34 +1,64 @@
 // A tiny DOM, enough for ui/dom.js's h() and the flair screens' tests:
 // elements, text, attributes, classes, events and simple selectors
 // ('.a', '.a.b', 'tag', '[attr]', 'tag.a', and descendant chains).
+// Real-browser collection types: NodeList (querySelectorAll, childNodes) and HTMLCollection (children).
+// They carry length, index access, item() and iteration, and NO array methods (find, map, filter ...),
+// so code that works on a fake DOM also works in a browser. NodeList also has forEach/entries/keys/values.
+class NodeListLike {
+  constructor(items) {
+    const arr = [...items];
+    Object.defineProperty(this, '_items', { value: arr });
+    arr.forEach((v, i) => { Object.defineProperty(this, i, { value: v, enumerable: true }); });
+  }
+  get length() { return this._items.length; }
+  item(i) { return this._items[i] || null; }
+  forEach(fn, thisArg) { this._items.forEach((v, i) => fn.call(thisArg, v, i, this)); }
+  entries() { return this._items.entries(); }
+  keys() { return this._items.keys(); }
+  values() { return this._items.values(); }
+  [Symbol.iterator]() { return this._items.values(); }
+}
+class HTMLCollectionLike {
+  constructor(items) {
+    const arr = [...items];
+    Object.defineProperty(this, '_items', { value: arr });
+    arr.forEach((v, i) => { Object.defineProperty(this, i, { value: v, enumerable: true }); });
+  }
+  get length() { return this._items.length; }
+  item(i) { return this._items[i] || null; }
+  namedItem(name) { return this._items.find((e) => e.getAttribute('id') === name || e.getAttribute('name') === name) || null; }
+  [Symbol.iterator]() { return this._items.values(); }
+}
 class FakeNode {
-  constructor() { this.parentNode = null; this.childNodes = []; }
-  get children() { return this.childNodes.filter((c) => c instanceof FakeElement); }
-  get childElementCount() { return this.children.length; }
-  get firstElementChild() { return this.children[0] || null; }
+  constructor() { this.parentNode = null; this.kids = []; }
+  get childNodes() { return new NodeListLike(this.kids); }
+  set childNodes(v) { this.kids = v; }
+  get children() { return new HTMLCollectionLike(this.kids.filter((c) => c instanceof FakeElement)); }
+  get childElementCount() { return this.kids.filter((c) => c instanceof FakeElement).length; }
+  get firstElementChild() { return this.kids.find((c) => c instanceof FakeElement) || null; }
   get isConnected() { return true; }
   append(...nodes) {
     for (const n of nodes) {
       const node = n instanceof FakeNode ? n : new FakeText(String(n));
-      if (node.parentNode) node.parentNode.childNodes = node.parentNode.childNodes.filter((c) => c !== node);
+      if (node.parentNode) node.parentNode.kids = node.parentNode.kids.filter((c) => c !== node);
       node.parentNode = this;
-      this.childNodes.push(node);
+      this.kids.push(node);
     }
   }
-  prepend(...nodes) { const old = this.childNodes; this.childNodes = []; this.append(...nodes); for (const c of old) if (!this.childNodes.includes(c)) this.childNodes.push(c); }
+  prepend(...nodes) { const old = this.kids; this.kids = []; this.append(...nodes); for (const c of old) if (!this.kids.includes(c)) this.kids.push(c); }
   appendChild(n) { this.append(n); return n; }
-  replaceChildren(...nodes) { this.childNodes = []; this.append(...nodes); }
-  remove() { if (this.parentNode) this.parentNode.childNodes = this.parentNode.childNodes.filter((c) => c !== this); this.parentNode = null; }
+  replaceChildren(...nodes) { this.kids = []; this.append(...nodes); }
+  remove() { if (this.parentNode) this.parentNode.kids = this.parentNode.kids.filter((c) => c !== this); this.parentNode = null; }
   replaceWith(n) {
     const p = this.parentNode;
     if (!p) return;
-    const i = p.childNodes.indexOf(this);
+    const i = p.kids.indexOf(this);
     n.parentNode = p;
-    p.childNodes[i] = n;
+    p.kids[i] = n;
     this.parentNode = null;
   }
-  get textContent() { return this.childNodes.map((c) => c.textContent).join(''); }
-  set textContent(v) { this.childNodes = [new FakeText(String(v))]; }
+  get textContent() { return this.kids.map((c) => c.textContent).join(''); }
+  set textContent(v) { this.kids = [new FakeText(String(v))]; }
 }
 class FakeText extends FakeNode {
   constructor(text) { super(); this.data = text; }
@@ -62,9 +92,9 @@ class FakeElement extends FakeNode {
       toggle: (c, on) => { const want = on === undefined ? !list().includes(c) : on; if (want) add(c); else remove(c); },
     };
   }
-  set innerHTML(v) { this.innerHTMLValue = String(v); this.childNodes = []; }
+  set innerHTML(v) { this.innerHTMLValue = String(v); this.kids = []; }
   get innerHTML() { return this.innerHTMLValue; }
-  get textContent() { return this.childNodes.length ? super.textContent : this.innerHTMLValue.replace(/<[^>]*>/g, ''); }
+  get textContent() { return this.kids.length ? super.textContent : this.innerHTMLValue.replace(/<[^>]*>/g, ''); }
   set textContent(v) { super.textContent = v; }
   setAttribute(k, v) { this.attributes[k] = String(v); }
   getAttribute(k) { return k in this.attributes ? this.attributes[k] : null; }
@@ -83,16 +113,16 @@ class FakeElement extends FakeNode {
     const av = sel.trim().match(/^\[([\w-]+)="((?:[^"\\]|\\.)*)"\]$/);
     if (av) {
       const want = av[2].replace(/\\(.)/g, '$1');
-      const find = (n) => { for (const c of n.children) { if (c.getAttribute(av[1]) === want) out.push(c); find(c); } };
+      const find = (n) => { for (const c of n.kids.filter((k) => k instanceof FakeElement)) { if (c.getAttribute(av[1]) === want) out.push(c); find(c); } };
       find(this);
-      return out;
+      return new NodeListLike(out);
     }
     const parts = sel.trim().split(/\s+/);
-    const walk = (n) => { for (const c of n.children) { if (matchChain(c, parts, this)) out.push(c); walk(c); } };
+    const walk = (n) => { for (const c of n.kids.filter((k) => k instanceof FakeElement)) { if (matchChain(c, parts, this)) out.push(c); walk(c); } };
     walk(this);
-    return out;
+    return new NodeListLike(out);
   }
-  querySelector(sel) { return this.querySelectorAll(sel)[0] || null; }
+  querySelector(sel) { return this.querySelectorAll(sel).item(0); }
 }
 
 function matchOne(el, sel) {
@@ -116,6 +146,7 @@ function matchChain(el, parts, root) {
   return i < 0;
 }
 
+export { NodeListLike, HTMLCollectionLike };
 export function installFakeDom() {
   globalThis.Node = FakeNode;
   globalThis.document = { createElement: (t) => new FakeElement(t), createElementNS: (_ns, t) => new FakeElement(t), createTextNode: (t) => new FakeText(t), documentElement: new FakeElement('html'),

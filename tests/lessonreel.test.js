@@ -51,7 +51,7 @@ async function openTrail(app, moduleId) {
   await tick();
   return root;
 }
-const cardsOf = (root) => root.querySelectorAll('.reel-card');
+const cardsOf = (root) => [...root.querySelectorAll('.reel-card')];
 const at = (root) => cardsOf(root).findIndex((c) => c.getAttribute('aria-hidden') == null);
 const cur = (root) => cardsOf(root)[at(root)];
 const key = (k) => document.dispatchEvent('keydown', { key: k });
@@ -60,7 +60,7 @@ const hint = (root) => root.querySelector('.reel-hint').textContent;
 function answerAll(card) {
   for (let i = 0; i < 10 && card.querySelector('.quiz-q'); i++) {
     const q = all.find((x) => x.q === card.querySelector('.quiz-q').textContent);
-    card.querySelectorAll('.opt').find((o) => o.textContent === q.answer).click();
+    [...card.querySelectorAll('.opt')].find((o) => o.textContent === q.answer).click();
     card.querySelector('.sheet .btn-chunky')?.click(); // the answer sheet's button goes on to the next question
   }
 }
@@ -164,7 +164,7 @@ test('Focus 3: leaving a voice card ends it; coming back gives a fresh one', asy
   cur(root).querySelector('.opt').click();
   key('PageDown'); key('PageDown');
   const voice = cur(root);
-  const say = () => cur(root).querySelectorAll('button').find((b) => b.textContent === t('voiceSaidIt'));
+  const say = () => [...cur(root).querySelectorAll('button')].find((b) => b.textContent === t('voiceSaidIt'));
   assert.ok(say(), 'the voice card');
   key('PageDown');
   assert.equal(at(root), 2, 'a voice card is locked until it is checked');
@@ -201,10 +201,10 @@ test('a module that is not in the pilot keeps the old flow with its finish momen
   assert.equal(root.querySelector('.reel'), null);
   assert.ok(root.querySelector('.pre-card'));
   for (let i = 0; i < 40 && !root.querySelector('.part-finish'); i++) {
-    if (root.querySelector('.quiz-card')) { const q = all.find((x) => x.q === root.querySelector('.quiz-q').textContent); root.querySelectorAll('.opt').find((o) => o.textContent === q.answer).click(); }
+    if (root.querySelector('.quiz-card')) { const q = all.find((x) => x.q === root.querySelector('.quiz-q').textContent); [...root.querySelectorAll('.opt')].find((o) => o.textContent === q.answer).click(); }
     else if (root.querySelector('.quiz-review')) root.querySelector('.quiz-review .btn-primary').click();
     else if (root.querySelector('.pre-card') && root.querySelector('.opt')) root.querySelector('.opt').click();
-    else root.querySelectorAll('.btn-primary').at(-1).click();
+    else [...root.querySelectorAll('.btn-primary')].at(-1).click();
     await tick();
   }
   assert.ok(root.querySelector('.part-finish'));
@@ -275,7 +275,7 @@ test('the last lesson of a reel module shows the level-up once, then Verder runs
   const { app, calls } = fakeApp({ ...base, courses: { ...base.courses, eng: { ...base.courses.eng, lessons } } });
   const root = await finishLast(app);
   const card = cur(root).querySelector('.lesson-done');
-  card.querySelectorAll('.btn-primary').at(-1).click();
+  [...card.querySelectorAll('.btn-primary')].at(-1).click();
   assert.equal(calls.length, 0, 'the level-up comes first');
   const lu = root.querySelector('.levelup');
   assert.ok(lu);
@@ -287,7 +287,7 @@ test('the last lesson of a reel module shows the level-up once, then Verder runs
 test('a lesson that is not the last of its module shows no level-up', async () => {
   const { app, calls } = fakeApp(withParts(done('push', 'kwh', 'phases')));
   const root = await finishLast(app);
-  cur(root).querySelector('.lesson-done').querySelectorAll('.btn-primary').at(-1).click();
+  [...cur(root).querySelector('.lesson-done').querySelectorAll('.btn-primary')].at(-1).click();
   assert.equal(root.querySelector('.levelup'), null);
 });
 

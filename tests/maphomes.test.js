@@ -151,7 +151,7 @@ test('introFold: the first paragraph stays open, the rest and the start line sit
   const more = el.querySelector('details.intro-more');
   assert.ok(more);
   assert.match(more.querySelector('summary').textContent, /Lees meer/);
-  assert.deepEqual(more.querySelectorAll('.module-intro-p').map((p) => p.textContent), ['Tweede.', 'Derde.', 'Begin met X.']);
+  assert.deepEqual([...more.querySelectorAll('.module-intro-p')].map((p) => p.textContent), ['Tweede.', 'Derde.', 'Begin met X.']);
   assert.equal(more.querySelectorAll('.module-intro-start').length, 1);
   // one paragraph and no start line: no fold at all
   assert.equal(introFold(a, ['Alleen.'], '').querySelector('details'), null);
@@ -162,7 +162,7 @@ test('the module screen: the continue button comes right after the intro, before
   const root = document.createElement('div');
   renderModule(a, { subject: 'eng', moduleId: 'eng.flow' }, root);
   const main = root.querySelector('.module-screen');
-  const kids = main.children.map((c) => (c.classList.contains('module-intro') ? 'intro' : c.classList.contains('module-continue') ? 'continue' : c.classList.contains('topics') ? 'topics' : c.classList.contains('tests') || c.classList.contains('tests-locked') ? 'tests' : c.classList.contains('path-end') ? 'end' : ''));
+  const kids = [...main.children].map((c) => (c.classList.contains('module-intro') ? 'intro' : c.classList.contains('module-continue') ? 'continue' : c.classList.contains('topics') ? 'topics' : c.classList.contains('tests') || c.classList.contains('tests-locked') ? 'tests' : c.classList.contains('path-end') ? 'end' : ''));
   assert.ok(kids.indexOf('intro') >= 0 && kids.indexOf('continue') === kids.indexOf('intro') + 1, kids.join());
   assert.ok(kids.indexOf('continue') < kids.indexOf('topics'));
   assert.equal(kids.filter((k) => k === 'continue').length, 1, 'once, not also at the bottom');

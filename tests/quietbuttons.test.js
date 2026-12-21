@@ -26,7 +26,7 @@ test('quiz question: Verder is the only primary button and comes first; hint and
   box.querySelector('.quiz-num').value = '4';
   box.querySelector('.quiz-actions .btn-primary').click();
   const actions = box.querySelector('.quiz-actions');
-  const kids = actions.children;
+  const kids = [...actions.children];
   assert.ok(kids[0].classList.contains('btn-primary'), 'Verder first (focus order)');
   assert.equal(actions.querySelectorAll('.btn-primary').length, 1);
   const row = kids[1];
@@ -38,7 +38,7 @@ test('quiz question: Verder is the only primary button and comes first; hint and
     assert.ok(b.classList.contains('btn-quiet'));
     assert.ok(!b.classList.contains('btn-ghost'), 'no outline on a quiet button');
   }
-  assert.ok(row.children.indexOf(hint) < row.children.indexOf(back), 'hint before back');
+  assert.ok([...row.children].indexOf(hint) < [...row.children].indexOf(back), 'hint before back');
   assert.equal(actions.querySelectorAll('.btn-ghost').length, 0);
 });
 

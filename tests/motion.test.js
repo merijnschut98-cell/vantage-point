@@ -9,7 +9,7 @@ const { reducedMotion, ring, burst, countUp, flame } = await import('../src/ui/m
 const { h } = await import('../src/ui/dom.js');
 
 const setReduce = (on) => { globalThis.window.matchMedia = (q) => ({ matches: on && /reduce/.test(q) }); };
-const dots = (host) => host.children.filter((c) => c.classList.contains('burst-dot'));
+const dots = (host) => [...host.children].filter((c) => c.classList.contains('burst-dot'));
 
 test('reduced motion: burst adds nothing and countUp lands at once', () => {
   setReduce(true);

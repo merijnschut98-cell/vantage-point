@@ -91,7 +91,7 @@ test('start screen shows the ring next to the title and keeps streak and level i
 test('progress shows seven day rings with one label each', () => {
   const state = { ...defaultState(), xpDays: { [TODAY]: 30, '2026-11-01': 10 }, dailyGoal: { xp: 20, ts: 1 } };
   const row = weekRings(t, state, TODAY, 'nl');
-  const rings = row.querySelectorAll('.goal-ring');
+  const rings = [...row.querySelectorAll('.goal-ring')];
   assert.equal(rings.length, 7);
   assert.ok(rings.every((r) => /van 20 XP$/.test(r.getAttribute('aria-label'))));
   assert.match(rings[6].getAttribute('aria-label'), /20 van 20 XP/);
@@ -103,7 +103,7 @@ test('settings goal options write dailyGoal with a ts', () => {
   let saved = null;
   const app = { t, state: defaultState(), setState(s) { saved = s; }, go() {} };
   const picker = goalPicker(app, () => 777);
-  const opts = picker.querySelectorAll('button');
+  const opts = [...picker.querySelectorAll('button')];
   assert.deepEqual(opts.map((b) => b.textContent), ['Licht (20 XP)', 'Normaal (30 XP)', 'Stevig (50 XP)']);
   assert.equal(opts[1].getAttribute('aria-pressed'), 'true');
   opts[2].click();
@@ -148,11 +148,11 @@ test('celebration shows one big moment and lists the others as quiet lines', () 
   assert.equal(el.querySelectorAll('.celebrate-big').length, 1);
   assert.ok(el.querySelector('.celebrate-big.celebrate-title'));
   assert.match(el.querySelector('.celebrate-big').textContent, /Nieuwe titel: Gezel/);
-  const quiet = el.querySelectorAll('.quiet-line').map((x) => x.textContent);
+  const quiet = [...el.querySelectorAll('.quiet-line')].map((x) => x.textContent);
   assert.deepEqual(quiet, ['Brons voor Capaciteit en flow', 'Dagdoel gehaald']);
   const medal = wrap(celebration(celebApp(), { xp: 0, medals: [{ subject: 'eng', moduleId: 'eng.flow', tier: 'silver' }], titles: [] }, { mark: mark(), play: () => {} }).nodes);
   assert.ok(medal.querySelector('.celebrate-big .medal-silver.medal-56'));
-  assert.deepEqual(medal.querySelectorAll('.quiet-line').map((x) => x.className.includes('result-goal')), [true], 'only the goal line (UI phase 3)');
+  assert.deepEqual([...medal.querySelectorAll('.quiet-line')].map((x) => x.className.includes('result-goal')), [true], 'only the goal line (UI phase 3)');
 });
 
 test('the end state is the rendered default (Ken looking out, ring at the new value) so reduced motion loses nothing', () => {
@@ -224,7 +224,7 @@ test('celebration: a zero-XP retake that unlocked a badge tells it as a quiet li
   const c = celebration(celebApp(), { xp: 0, medals: [], titles: [], badges: ['earlyWolf'] }, { mark: mark(), play: () => {} });
   const el = wrap(c.nodes);
   assert.equal(c.big, null);
-  assert.deepEqual(el.querySelectorAll('.quiet-line').map((x) => x.textContent), ['Badge behaald: Vroege wolf']);
+  assert.deepEqual([...el.querySelectorAll('.quiet-line')].map((x) => x.textContent), ['Badge behaald: Vroege wolf']);
   assert.ok(el.querySelector('.done-mark'), 'the mark stays');
   assert.equal(el.querySelectorAll('.celebrate-big').length, 0);
 });
@@ -245,7 +245,7 @@ test('the done screen heads the unlocked milestones with the badges title', asyn
   const app = { ...celebApp(), go() {} };
   const root = document.createElement('div');
   renderDone(app, { xp: 10, milestones: ['firstWords'] }, root);
-  const heads = root.querySelectorAll('h2').map((x) => x.textContent);
+  const heads = [...root.querySelectorAll('h2')].map((x) => x.textContent);
   assert.ok(heads.includes(t('badgesUnlockedTitle')));
   assert.ok(root.textContent.includes(t('ms_firstWords')));
 });
@@ -256,7 +256,7 @@ test('settings: picking the other language unlocks bilingual and toasts; picking
   const app = { t, lang: 'nl', state: defaultState(), today: () => TODAY, go() {}, toast: (x) => toasts.push(x), setState(s) { this.state = s; }, updateSettings(p) { this.state = { ...this.state, settings: { ...this.state.settings, ...p } }; this.lang = this.state.settings.lang; } };
   const root = document.createElement('div');
   renderSettings(app, {}, root);
-  const pick = (label) => root.querySelectorAll('.segmented button').find((x) => x.textContent === label).click();
+  const pick = (label) => [...root.querySelectorAll('.segmented button')].find((x) => x.textContent === label).click();
   pick('Nederlands');
   assert.equal((app.state.badges || {}).bilingual, undefined, 'same language: nothing');
   pick('English');

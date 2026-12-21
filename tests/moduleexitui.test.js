@@ -28,7 +28,7 @@ function fakeApp(over = {}) {
 }
 const tick = () => new Promise((r) => setTimeout(r, 0));
 const close = (root) => root.querySelector('header .icon-btn');
-const ghost = (root) => root.querySelectorAll('.btn-ghost').at(-1);
+const ghost = (root) => [...root.querySelectorAll('.btn-ghost')].at(-1);
 const fromModule = { subject: 'eng', moduleId: 'eng.flow', lessonId: 'eng.flow.takt', from: 'module' };
 const plain = { subject: 'eng', moduleId: 'eng.flow', lessonId: 'eng.flow.takt' };
 const MOD = ['module', { subject: 'eng', moduleId: 'eng.flow' }];

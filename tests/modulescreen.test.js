@@ -146,7 +146,7 @@ test('module row (nl): title on its own line, English name on a second small lin
   assert.equal(en.getAttribute('lang'), 'en');
   assert.equal(en.getAttribute('aria-hidden'), 'true', 'screen readers get the Dutch title once, not both');
   assert.ok(!row.querySelector('.module-en'), 'no inline English span any more');
-  const kids = row.children.map((c) => c.className);
+  const kids = [...row.children].map((c) => c.className);
   assert.ok(kids.indexOf('module-title') < kids.findIndex((c) => c.includes('module-en-line')), 'English line under the title');
 });
 

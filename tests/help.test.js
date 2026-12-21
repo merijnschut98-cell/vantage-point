@@ -30,7 +30,7 @@ test('a real, closed button with aria-expanded and aria-controls pointing at a h
   assert.equal(btn.getAttribute('type'), 'button');
   assert.equal(btn.getAttribute('aria-expanded'), 'false');
   assert.equal(btn.textContent.trim(), 'Snap ik niet');
-  const panel = el.querySelectorAll('.help-open').find((p) => p.getAttribute('id') === btn.getAttribute('aria-controls'));
+  const panel = [...el.querySelectorAll('.help-open')].find((p) => p.getAttribute('id') === btn.getAttribute('aria-controls'));
   assert.ok(panel, 'aria-controls points at the panel');
   assert.equal(panel.hidden, true);
 });
@@ -117,7 +117,7 @@ test('no help for a part without teach blocks', () => {
 
 // ---- on the screen ----
 const t = translator('nl');
-const primary = (root) => root.querySelectorAll('.btn-primary').at(-1);
+const primary = (root) => [...root.querySelectorAll('.btn-primary')].at(-1);
 async function toTeach(root) {
   for (let i = 0; i < 6 && root.querySelector('.pre-card'); i++) { const o = root.querySelector('.opt'); if (o) o.click(); else primary(root).click(); await tick(); }
 }
@@ -130,7 +130,7 @@ test('every teach screen has the help after the teach text, and no other screen 
   await toTeach(root);
   const card = root.querySelector('.teach-card');
   assert.ok(card, 'a teach screen');
-  const kids = card.children.map((c) => c.className.split(' ')[0]);
+  const kids = [...card.children].map((c) => c.className.split(' ')[0]);
   assert.ok(kids.indexOf('help') > kids.indexOf('teach-text'), `help after the teach text: ${kids}`);
   assert.equal(root.querySelectorAll('.help').length, 1);
   primary(root).click();

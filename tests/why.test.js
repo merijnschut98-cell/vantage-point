@@ -139,7 +139,7 @@ function setup() {
   return app;
 }
 const params = { subject: 'eng', moduleId: 'eng.sample', lessonId: LESSON_ID };
-const primary = (root) => root.querySelectorAll('.btn-primary').at(-1);
+const primary = (root) => [...root.querySelectorAll('.btn-primary')].at(-1);
 // Plays to the n-th teach screen (0 = first screen of part 1, which opens with the guess).
 async function toTeach(root, n) {
   for (let i = 0; i < 6 && root.querySelector('.pre-card'); i++) { const o = root.querySelector('.opt'); if (o) o.click(); else primary(root).click(); await tick(); }
@@ -161,7 +161,7 @@ test('the why fold sits under the teach text and before the help; closed; the gi
   assert.ok(card, 'a teach screen');
   const why = card.querySelector('.why');
   assert.ok(why);
-  const kids = card.children.map((c) => c.className.split(' ')[0]);
+  const kids = [...card.children].map((c) => c.className.split(' ')[0]);
   assert.ok(kids.indexOf('teach-text') < kids.indexOf('why'), `teach text before the why: ${kids}`);
   if (kids.includes('help')) assert.ok(kids.indexOf('why') < kids.indexOf('help'), `why before help: ${kids}`);
   const btn = why.querySelector('.why-btn');
@@ -182,7 +182,7 @@ test('the why fold is a real button: aria-expanded, aria-controls, a toggle', as
   // finish part 1 quickly: play the quiz
   const all = [...mod.lessons[0].recall, ...mod.lessons[0].practice, ...mod.lessons[0].pre];
   for (let i = 0; i < 40 && !root.querySelector('.part-finish'); i++) {
-    if (root.querySelector('.quiz-card')) { const q = all.find((x) => x.q === root.querySelector('.quiz-q').textContent); root.querySelectorAll('.opt').find((o) => o.textContent === q.answer).click(); }
+    if (root.querySelector('.quiz-card')) { const q = all.find((x) => x.q === root.querySelector('.quiz-q').textContent); [...root.querySelectorAll('.opt')].find((o) => o.textContent === q.answer).click(); }
     else if (root.querySelector('.quiz-review')) root.querySelector('.quiz-review .btn-primary').click();
     else primary(root).click();
     await tick();
@@ -195,7 +195,7 @@ test('the why fold is a real button: aria-expanded, aria-controls, a toggle', as
   assert.equal(btn.tagName.toLowerCase(), 'button');
   assert.equal(btn.getAttribute('type'), 'button');
   assert.equal(btn.getAttribute('aria-expanded'), 'false');
-    const panel = card.querySelectorAll('.why-more').find((e) => e.getAttribute('id') === btn.getAttribute('aria-controls'));
+    const panel = [...card.querySelectorAll('.why-more')].find((e) => e.getAttribute('id') === btn.getAttribute('aria-controls'));
   assert.ok(panel, 'aria-controls points at the panel');
   assert.equal(panel.hidden, true);
   btn.click();

@@ -197,7 +197,7 @@ test('topicPath: an info button on levels 2 to 4 only, named "What changes at <l
   const m = pathModel(all, meta, 'nl');
   const opened = []; const info = [];
   const el = topicPath(translator('nl'), 'Takt', m.topics[0], (id) => opened.push(id), (level) => info.push(level));
-  const btns = el.querySelectorAll('button.path-info');
+  const btns = [...el.querySelectorAll('button.path-info')];
   // The topic is in the name: every topic has the same three buttons.
   assert.deepEqual([...btns].map((b) => b.getAttribute('aria-label')), ['Wat verandert op Werkkennis (Takt)', 'Wat verandert op Gevorderd (Takt)', 'Wat verandert op Expert (Takt)']);
   btns[1].click();
