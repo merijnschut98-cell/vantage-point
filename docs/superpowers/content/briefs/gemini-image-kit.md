@@ -14,8 +14,10 @@ One primer per Gemini chat, then one short request per picture. The primer fixes
 | Scenes eng.flow.batch, eng.flow.wheel | **next** (Gemini limit reached 21 Dec) |
 | Scenes eng.quality (16) | prompts ready, not started |
 | Scenes eng.process (16) | prompts ready, not started |
+| Scenes eng.spc (16) | prompts ready, not started |
+| Scenes eng.reliability (16) | prompts ready, not started |
 | Read-card pictures (4 one-offs, below) | prompts ready, not started |
-| Scenes for the other 43 modules (720 lessons) | prompts still to write |
+| Scenes for the other 41 modules (688 lessons) | prompts still to write |
 | Badges | later, with their own primer |
 
 ## Primer (paste first, with `look-and-feel/wolf-sit.png` attached)
@@ -144,6 +146,52 @@ Check: as above.
 | scaleup | A small glass laboratory flask on a bench in the foreground, a huge stainless steel tank looming in the soft background. |
 | scheduling | A cleaned, empty mixing tank with its hatch open and a hose lying on a wet floor beside it. |
 | debottleneck | A pipe rack where one pipe narrows to a much smaller diameter between two wide sections, utility lines alongside. |
+
+Check: as above.
+
+### eng.spc (16 lessons)
+
+| Lesson | Request |
+|---|---|
+| measerror | A cloth tape measure lying across a rough-sawn oak plank in a carpenter's workshop, a pencil and some sawdust beside it, no readable markings. |
+| msa | A coordinate measuring machine in a quiet glass-walled metrology room, its probe hovering over one small machined part on the granite table. |
+| attribute | A bright inspection booth with a ring lamp above a table, a row of painted door handles laid out and a few set aside in a bin. |
+| uncertainty | A tensile testing machine with a snapped test bar still in its grips, a tray of other broken bars on the table beside it. |
+| limits | A straight polder drainage ditch with a low grass dike path on each bank, calm water running between them to the horizon. |
+| charts | A conveyor of plastic bottle caps with five consecutive caps resting in a small sample tray at the side of the belt. |
+| smallshift | A rain barrel at the corner of a brick barn, filled to the brim, a thin trickle from the downpipe just starting to run over. |
+| shortrun | A lathe with a bar feeder, a trolley beside it holding several small bins, each with a different kind of turned part. |
+| capread | A small car parked in a narrow brick garage, both wing mirrors almost touching the walls, soft light from the open door. |
+| ppk | A row of wooden fence posts crossing a meadow, evenly spaced and straight near the camera, drifting out of line towards the far end. |
+| nonnormal | A conical gravel heap leaning against a concrete quarry wall, steep on one side with a long thin spill trailing away across the yard. |
+| capspec | A goods-in bay with sealed crates stacked on pallets, one sample crate opened on a bench and a pallet jack parked beside it. |
+| floor | A chute dropping finished parts into a nearly full steel crate beside a machine, a second empty crate waiting next to it. |
+| tampering | A heavy brass handwheel on a lathe slide with a blank dial, its rim worn bright and streaked with oil, as if turned too often. |
+| patterns | A ploughed Dutch field with furrows running to the horizon in regular waves, one stretch shifted sideways from the rest. |
+| programme | A factory notice board by a hall door, old sheets curling at the corners under a layer of dust, nothing legible on them. |
+
+Check: as above.
+
+### eng.reliability (16 lessons)
+
+| Lesson | Request |
+|---|---|
+| mechanisms | A corroded pump impeller with flaking pits and a chipped vane lying on a workshop floor beside a drain grate. |
+| weibull | A row of old wooden fence posts along a field edge, some fresh, some leaning, some rotted through at the base. |
+| rca | A split gearbox casing on a workshop floor, its parts laid out in order on a clean tarpaulin, dark oil stains on the concrete. |
+| lifedata | A bench tray of used rubber O-ring seals, some cracked and flattened, others still supple, laid out in loose rows. |
+| criticality | A utility room with one huge compressor in the foreground and a line of small pumps and motors receding behind it. |
+| fmeca | A rotary vane vacuum pump with its cover removed on a workbench, an oil drip tray beneath it and tools laid out beside. |
+| redundancy | A brick Dutch pumping station beside a polder canal, two identical outlet pipes running side by side into the water. |
+| riskbased | A low brick house behind a grass dike with a small sluice gate, the canal beyond it high and calm under a pale sky. |
+| functions | A bucket elevator and tall grain silos at a farm cooperative, grain pouring from a spout into a waiting trailer. |
+| rcm | A red fire extinguisher and a hose reel on a plant wall, dusty and untouched, in a quiet corridor with a closed door. |
+| program | A wooden waterwheel turning beside a millstream, the water falling from the race and returning along the channel. |
+| assetmgmt | An old brick factory hall with a newer steel extension built onto it, a rail-mounted crane standing in the yard. |
+| mtbf | A string of old light bulbs hung along a barn beam, most glowing warmly, a few dark, in dim evening light. |
+| availability | A tractor stopped in the middle of a field, engine cover open, a lone toolbox on the ground and a farm lane stretching to a distant barn. |
+| spares | A caged stores area with large electric motors and gearboxes on pallets under plastic covers, a pallet truck parked at the side. |
+| lcc | A much-repaired old lathe with welded patches beside a new machine still strapped to its wooden transport pallet on a loading floor. |
 
 Check: as above.
 
