@@ -1160,6 +1160,35 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
   .reel-hint { transition: none; }
 }
 
+/* Deck motion */
+/* One easing, durations 150 / 260 / 450 / 600 / 1200 ms. Only transform, opacity and stroke-dashoffset move.
+   Nothing loops. Each class rests at its END state on the rule itself and its keyframes animate from the start,
+   so the global reduced-motion rule (animation: none) leaves the end state, not the start. */
+@keyframes deck-wobble { 0%, 100% { transform: none; } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+@keyframes deck-sheet-up { from { transform: translateY(calc(100% + 120px)); } to { transform: translateY(0); } }
+@keyframes deck-card-off { from { transform: none; opacity: 1; } }
+@keyframes deck-card-rise { from { transform: rotate(-2deg) scale(.96); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes deck-draw { from { stroke-dashoffset: var(--draw-from, 100); } }
+@keyframes deck-ring-fill { from { stroke-dashoffset: 100; } }
+@keyframes deck-beat { from { transform: scale(1); opacity: .6; } }
+@keyframes deck-flame { 0% { transform: scale(1); } 50% { transform: scale(1.35); } }
+@keyframes deck-burst { from { transform: translate(0, 0) scale(1); opacity: 1; } }
+
+.shake { animation: deck-wobble 450ms cubic-bezier(.2,.8,.2,1); }
+.ok-glow { border-color: var(--good); background: color-mix(in srgb, var(--good) 12%, var(--card)); transition: background 260ms cubic-bezier(.2,.8,.2,1), border-color 260ms cubic-bezier(.2,.8,.2,1); }
+.sheet { transform: translateY(calc(100% + 120px)); transition: transform 450ms cubic-bezier(.2,.8,.2,1); }
+.sheet.up { transform: translateY(0); }
+.card-off { transform: translateX(-440px) rotate(-14deg); opacity: 0; animation: deck-card-off 450ms cubic-bezier(.2,.8,.2,1); }
+.card-rise { animation: deck-card-rise 450ms cubic-bezier(.2,.8,.2,1); }
+.draw { stroke-dashoffset: 0; animation: deck-draw 1200ms cubic-bezier(.2,.8,.2,1); }
+.pulse2 { transform: scale(1.5); opacity: 0; transform-box: fill-box; transform-origin: center; animation: deck-beat 1200ms cubic-bezier(.2,.8,.2,1) 2; }
+.flame { display: inline-flex; align-items: center; gap: 4px; transform-origin: center; }
+.flame-grow { transform: scale(1.15); animation: deck-flame 600ms cubic-bezier(.2,.8,.2,1); }
+.deck-ring .ring-track { stroke: var(--hairline); }
+.deck-ring .ring-arc { stroke: var(--accent); animation: deck-ring-fill 600ms cubic-bezier(.2,.8,.2,1); }
+.deck-ring .ring-label { fill: var(--ink); font-size: var(--text-xs); }
+.burst-dot { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--accent); pointer-events: none; opacity: 0; transform: translate(var(--bx, 0), var(--by, 0)) scale(.4); animation: deck-burst 1200ms cubic-bezier(.2,.8,.2,1); }
+
 /* ---- v16 flair ----
    Every colour is an existing variable; every duration a motion token. The
    rendered default is the end state, animations only run from the start
