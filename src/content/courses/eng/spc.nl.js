@@ -338,12 +338,12 @@ export default {
         {
           "q": "In een R&R-studie komen herhaalmetingen van een onderdeel bijna identiek uit en het meetmiddel scoort 3% van de tolerantie. Het display springt in stappen van ongeveer een kwart van de tolerantieband. Wat doe je met dit resultaat?",
           "options": [
-            "Je wantrouwt die 3% en herhaalt de studie met een meetmiddel met fijnere stappen",
+            "Je wantrouwt de score en herhaalt de studie met een meetmiddel met fijnere stappen",
             "Je accepteert het: identieke herhaalmetingen verwacht je van een herhaalbaar meetmiddel",
             "Je middelt de herhaalmetingen, dan krijg je fijnere stappen dan het display geeft",
             "Je vraagt de klant de tolerantie te verruimen, zodat de stappen er klein bij lijken"
           ],
-          "answer": "Je wantrouwt die 3% en herhaalt de studie met een meetmiddel met fijnere stappen",
+          "answer": "Je wantrouwt de score en herhaalt de studie met een meetmiddel met fijnere stappen",
           "why": "Identieke herhaalmetingen kunnen komen doordat de stappen te grof zijn om spreiding te tonen, dus die 3% is te mooi. Stappen van een kwart van de band zitten ver boven de regel van tien, een tiende. Middelen voegt geen resolutie toe die het display mist, en een ruimere tolerantie verandert de spec, niet het meetmiddel."
         },
         {
@@ -557,12 +557,12 @@ export default {
         {
           "q": "Een fabriek voegt een 100% visuele inspectie toe na een terugkerend cosmetisch defect, en een maand later vindt de klant nog steeds enkele foute onderdelen. Wat is de juiste lezing?",
           "options": [
-            "Slordige inspecteurs: met goede training vindt een 100% inspectie de defecten, dus train ze en ga door",
-            "Aannemelijk: inspecteurs missen een deel van wat erlangs komt, dus extra inspectie laat ontsnappers over zolang de oorzaak blijft",
-            "Een tweede inspecteur die de eerste controleert brengt de ontsnappers naar nul, dus voeg er een toe",
-            "Goed genoeg: een paar ontsnappers per maand is normaal, dus de oorzaak kan blijven"
+            "Slordige inspecteurs: met goede training vindt een 100% inspectie de defecten, dus train ze en ga door met dezelfde inspectie",
+            "Mensen zien sommige foute onderdelen over het hoofd, hoe zorgvuldig ook, dus ontsnappers blijven komen tot het proces verandert",
+            "Een tweede inspecteur die de eerste controleert brengt de ontsnappers naar nul, dus zet er vandaag een op de lijn",
+            "Goed genoeg: een paar ontsnappers per maand is normaal bij een cosmetisch defect, dus de oorzaak kan blijven bestaan"
           ],
-          "answer": "Aannemelijk: inspecteurs missen een deel van wat erlangs komt, dus extra inspectie laat ontsnappers over zolang de oorzaak blijft",
+          "answer": "Mensen zien sommige foute onderdelen over het hoofd, hoe zorgvuldig ook, dus ontsnappers blijven komen tot het proces verandert",
           "why": "Ook goede inspecteurs missen een deel van wat erlangs komt, in veel studies zo’n 20%, en meer bij vermoeidheid en zeldzame defecten. Een tweede inspecteur helpt, maar maakt het niet perfect. Een 100% inspectie is dus een tijdelijke maatregel: de klant is beschermd terwijl je de oorzaak zoekt en wegneemt."
         },
         {
@@ -2760,15 +2760,15 @@ export default {
       "said": "Wat engineers zeggen: “Elke vier uur is 3.840 stuks in quarantaine als het misgaat. Meet elk uur en laat de machine het kussen bewaken.”",
       "recall": [
         {
-          "q": "Een lijn maakt 500 stuks per uur en wordt elke drie uur gecontroleerd; een meting kost 15 minuten van de operator. Een quarantaine van 1.500 stuks doet pijn, dus iemand stelt voor elk uur te meten. Hoe beoordeel je dat voorstel?",
+          "q": "Een pers is net ingesteld voor een nieuwe mal en gaat een lange serie starten. De volgende geplande meting is over twee uur. Wat doe je?",
           "options": [
-            "Zet de kosten van extra metingen af tegen de stuks die ze uit quarantaine houden, en meet vaker zolang dat loont",
-            "Meet zo vaak als de operator aankan, want meten kost weinig naast afkeur",
-            "Laat het zoals het is: afwijkingen zijn zeldzaam, dus meer metingen geven vooral papierwerk",
-            "Reken op de eindcontrole om foute stuks eruit te halen, dus extra metingen op de lijn leveren weinig op"
+            "Maak direct na het instellen één stuk, meet het aan de tekening en draai door als het klopt",
+            "Start de serie en meet op de geplande meting, want de regelkaart laat een probleem dan wel zien",
+            "Draai de eerste vijftig stuks om het proces te laten inlopen en meet dan het laatste voor je doorgaat",
+            "Meet op de geplande meting een volledige subgroep van vijf, want vijf stuks zeggen meer dan één"
           ],
-          "answer": "Zet de kosten van extra metingen af tegen de stuks die ze uit quarantaine houden, en meet vaker zolang dat loont",
-          "why": "Meer metingen kosten operatortijd, minder metingen laten meer stuks in gevaar, dus het interval is een afweging. Zet beide naast elkaar in geld of stuks: een goedkope meting en een dure quarantaine pleiten voor vaker meten, een dure meting en een goedkope quarantaine voor minder vaak. De eindcontrole komt te laat voor de partij die al gemaakt is."
+          "answer": "Maak direct na het instellen één stuk, meet het aan de tekening en draai door als het klopt",
+          "why": "Een instelfout, zoals een verkeerde offset of een los gespannen gereedschap, zit er vanaf het eerste stuk in en blijft de hele serie. Een stuk meten voordat de serie doorgaat vindt haar terwijl één stuk in gevaar is. De geplande meting komt uren later, en een grotere subgroep dan meet alleen de schade."
         },
         {
           "q": "Welke hiervan is een procesparameter en geen productkenmerk?",

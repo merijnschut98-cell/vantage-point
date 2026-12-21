@@ -338,12 +338,12 @@ export default {
         {
           "q": "In an R&R study, repeat readings of a part come out nearly identical and the gauge scores 3% of tolerance. The readout moves in steps of about a quarter of the tolerance band. What do you do with the result?",
           "options": [
-            "Distrust the 3% and repeat the study with a gauge that reads in finer steps",
+            "Distrust the score and repeat the study with a gauge that reads in finer steps",
             "Accept it: identical repeat readings are what you expect from a repeatable gauge",
             "Average the repeat readings, which gives finer steps than the readout shows",
             "Ask the customer to widen the tolerance so the steps look small next to it"
           ],
-          "answer": "Distrust the 3% and repeat the study with a gauge that reads in finer steps",
+          "answer": "Distrust the score and repeat the study with a gauge that reads in finer steps",
           "why": "Identical repeat readings can come from steps too coarse to show any scatter, so the 3% is flattered. Steps of a quarter of the band are far above the rule of ten, a tenth. Averaging adds no resolution the readout lacks, and a wider tolerance changes the spec, not the gauge."
         },
         {
@@ -557,12 +557,12 @@ export default {
         {
           "q": "A plant adds a 100% visual inspection after a recurring cosmetic defect, and a month later the customer still finds a few bad parts. What is the right reading?",
           "options": [
-            "Careless inspectors: with proper training a 100% inspection finds the defects, so retrain them",
-            "Plausible: inspectors miss part of what passes, so added inspection leaves escapes while the cause stays",
-            "A second inspector rechecking the first would bring the escapes to zero, so add one",
-            "Good enough: a few escapes a month is normal, so the cause can stay as it is"
+            "Careless inspectors: with proper training a 100% inspection finds the defects, so retrain them and carry on",
+            "People overlook some bad parts however careful they are, so escapes go on until the process itself is changed",
+            "A second inspector rechecking the first would bring the escapes to zero, so put one on the line today",
+            "Good enough: a few escapes a month is normal for a cosmetic defect, so the cause can stay as it is"
           ],
-          "answer": "Plausible: inspectors miss part of what passes, so added inspection leaves escapes while the cause stays",
+          "answer": "People overlook some bad parts however careful they are, so escapes go on until the process itself is changed",
           "why": "Even good inspectors miss part of what passes, around 20% in many studies and more with fatigue and rare defects. A second inspector helps but does not make it perfect. So a 100% inspection is containment: it protects the customer while you find and remove the cause."
         },
         {
@@ -2760,15 +2760,15 @@ export default {
       "said": "What engineers say: “Every four hours is 3,840 parts in quarantine when it goes wrong. Measure hourly and let the machine watch the cushion.”",
       "recall": [
         {
-          "q": "A line makes 500 parts an hour and is checked every three hours; a check costs 15 minutes of an operator. A quarantine of 1,500 parts hurts, so someone proposes checking every hour. How do you judge the proposal?",
+          "q": "A press has just been set up for a new mould and is about to start a long run. The next scheduled check is two hours away. What do you do?",
           "options": [
-            "Set the cost of the added checks against the parts they spare from quarantine, and check more while that pays",
-            "Check as often as the operator can manage, since measuring costs little next to scrap",
-            "Leave it as it is: drifts are rare, so more checks mostly add paperwork",
-            "Rely on final inspection to sort out bad parts, so added checks on the line buy little"
+            "Make one part right after the setup, measure it against the drawing, and run on once it is in order",
+            "Start the run and measure at the scheduled check, since the chart will show a problem when it comes",
+            "Run the first fifty parts to let the process settle, then measure the last one before going on",
+            "Measure a full subgroup of five at the scheduled check, since five parts show more than one would"
           ],
-          "answer": "Set the cost of the added checks against the parts they spare from quarantine, and check more while that pays",
-          "why": "More checks cost operator time, fewer checks leave more parts at risk, so the interval is a trade-off. Set the two side by side in money or parts: a cheap check and a costly quarantine point to checking more, a costly check and a cheap quarantine to checking less. Final inspection comes too late for the batch already made."
+          "answer": "Make one part right after the setup, measure it against the drawing, and run on once it is in order",
+          "why": "A setup error, such as a wrong offset or a loosely clamped tool, is there from the first part and stays through the run. Measuring one part before the run continues finds it while a single part is at risk. The scheduled check comes hours later, and a bigger subgroup taken then only measures the damage."
         },
         {
           "q": "Which of these is a process parameter rather than a product characteristic?",
