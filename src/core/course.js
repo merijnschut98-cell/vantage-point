@@ -11,7 +11,7 @@ import { creditXp, isPerfect, goalJustReached } from './xp.js';
 import { awardFlair } from './flair.js';
 import { judge, answerText, valueText } from './questionkinds.js';
 import { testPick, freshTestPick } from './testrules.js';
-import { LESSON_TOTAL_XP, LESSON_BONUS_XP, PARTS_XP, partXp, partDone, partsDone, nextPart, partIdsOf, lastPartTs, anyPart, settleParts, validPart } from './micro.js';
+import { LESSON_TOTAL_XP, LESSON_BONUS_XP, PARTS_XP, partXp, partDone, partsDone, nextPart, partIdsOf, lastPartTs, anyPart, settleParts, validPart, CARD_XP, CARD_HALF, AGAIN_ID, cleanAgain, pendingAgain } from './micro.js';
 
 const LESSON_XP = LESSON_TOTAL_XP;
 // Micro lessons (design 2026-12-10): the pure helpers live in micro.js.
@@ -172,16 +172,24 @@ export function countPart(state, today, xp) {
 // parts[partId] = { ts (the first completion), ok (every question right first time, no hint, at any run) };
 // and when every part is done the lesson is passed through the same end as a whole
 // lesson, with the 5 XP bonus. Running the same part again gives no XP and no session.
-export function applyPart(state, { subject, lessonId, partId, partIds, firstTry, sure = {}, lang }, today, now) {
+export function applyPart(state, { subject, lessonId, partId, partIds, firstTry, sure = {}, lang, cards }, today, now) {
   const index = (partIds || []).indexOf(partId);
   if (index < 0) return { state, xp: 0, partXp: 0, bonusXp: 0, lessonDone: false, medals: [], speakMedals: [], titles: [], goalReached: false };
   const before = ((state.courses || {})[subject] || { lessons: {} }).lessons[lessonId] || {};
   const old = before.parts && validPart(before.parts[partId]) ? before.parts[partId] : null;
-  const gained = !before.passed && !old ? partXp(partIds.length, index) : 0;
+  const first = !before.passed && !old;
+  const useCards = Array.isArray(cards);
+  const counted = useCards ? cards.filter((c) => c && typeof c === 'object').map((c) => ({ id: c.id, xp: Number.isFinite(c.xp) ? Math.max(0, Math.min(CARD_XP, Math.floor(c.xp))) : 0 })) : [];
+  const gained = useCards ? (first ? counted.reduce((n, c) => n + c.xp, 0) : 0) : (first ? partXp(partIds.length, index) : 0);
   let next = countPart(state, today, gained);
   next = { ...next, courseReviews: scheduleRecall(next.courseReviews || {}, { firstTry, sure, lessonId, subject, lang }, today) };
   const parts = { ...(before.parts || {}), [partId]: { ts: old ? Math.min(old.ts, now) : now, ok: !!(old && old.ok) || isPerfect(firstTry, sure) } };
   const rec = { ...before, parts };
+  if (useCards && first) {
+    const missed = counted.filter((c) => c.xp < CARD_XP && typeof c.id === 'string' && AGAIN_ID.test(c.id)).map((c) => c.id);
+    const again = cleanAgain({ q: [...((before.again && before.again.q) || []), ...missed], got: before.again && before.again.got, lost: before.again && before.again.lost });
+    if (again) rec.again = again;
+  }
   next = withSubject(next, subject, (c) => ({ ...c, lessons: { ...c.lessons, [lessonId]: rec } }));
   const complete = !before.passed && partIds.every((id) => validPart(parts[id]));
   let bonusXp = 0;
@@ -195,6 +203,19 @@ export function applyPart(state, { subject, lessonId, partId, partIds, firstTry,
     state: won.state, xp: gained + bonusXp, partXp: gained, bonusXp, lessonDone: complete,
     badges: won.badges, medals: won.medals, speakMedals: won.speakMedals, titles: won.titles, goalReached: goalJustReached(state, won.state, today),
   };
+}
+
+// A repeat card settled (flashcards): +1 XP once for a card that was pending and is
+// right in one go; a wrong one is settled with no XP. Anything else changes nothing
+// and returns the same state object.
+export function applyTopUp(state, { subject, lessonId, qid, ok }, today, now) {
+  const rec = (((state.courses || {})[subject] || {}).lessons || {})[lessonId];
+  if (!rec || !rec.passed || typeof qid !== 'string' || !pendingAgain(rec).includes(qid)) return { state, xp: 0, goalReached: false };
+  const a = cleanAgain(rec.again);
+  const again = cleanAgain({ q: a.q, got: ok ? [...a.got, qid] : a.got, lost: ok ? a.lost : [...a.lost, qid] });
+  let next = ok ? countPart(state, today, CARD_HALF) : state;
+  next = withSubject(next, subject, (c) => ({ ...c, lessons: { ...c.lessons, [lessonId]: { ...rec, again } } }));
+  return { state: next, xp: ok ? CARD_HALF : 0, goalReached: goalJustReached(state, next, today) };
 }
 
 export function applyDue(state, { subject, results, sure = {}, lang, maintenance = false, prep = null }, today, now) {
@@ -694,6 +715,24 @@ export function partQuiz(lesson, i, { earlier = [], guesses = [] } = {}) {
     out.push({ ...pre[k], id: `${lesson.id}#p${k}`, guess: g(k) });
   }
   return out;
+}
+
+// Every card of a lesson in order (the series is drawn from this list): each part's
+// questions, then each pre question not already in the list, as a plain card.
+export function lessonCards(lesson, { earlier = [], guesses = [] } = {}) {
+  const out = [];
+  (lesson.parts || []).forEach((_, i) => out.push(...partQuiz(lesson, i, { earlier, guesses })));
+  (lesson.pre || []).forEach((q, k) => {
+    const id = `${lesson.id}#p${k}`;
+    if (!out.some((x) => x.id === id)) out.push({ ...q, id });
+  });
+  return out;
+}
+
+// The cards of `questions` still pending in the repeat series, in the order of `questions`.
+export function seriesOf(rec, questions) {
+  const pending = new Set(pendingAgain(rec));
+  return (questions || []).filter((q) => q && pending.has(q.id));
 }
 
 // The guess question in the review: what he guessed, what he says now and the

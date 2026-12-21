@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { judge, startQuiz, answerQuiz, continueQuiz, applyLesson, applyDue, applySituation, markSayIt } from '../src/core/course.js';
+import { judge, startQuiz, answerQuiz, continueQuiz, applyLesson, applyDue, applySituation, markSayIt, applyPart, applyTopUp, lessonCards, seriesOf } from '../src/core/course.js';
 import { defaultState } from '../src/core/storage.js';
+import { sampleLesson } from './fixtures/micro-sample.js';
 
 const TODAY = '2026-11-02';
 const NOW = new Date(2026, 10, 2, 9).getTime();
@@ -700,4 +701,64 @@ test('roadOrder on the DMAIC road: Start, Define, Improve, Control, then Formats
   const ids = roadOrder('pm').map((m) => m.id);
   assert.deepEqual(ids.slice(0, 8), ['pm.approach', 'pm.intake', 'pm.measure', 'pm.analyse', 'pm.plan', 'pm.run', 'pm.land', 'pm.close']);
   assert.deepEqual(ids.slice(8, 11), ['pm.formats', 'pm.agile', 'pm.devops']);
+});
+
+// ---- Flashcards: XP per card, the top-up and the series list ----
+const L = 'eng.sample.grid';
+const IDS = ['push', 'kwh', 'phases', 'peak'];
+const recOf = (s) => s.courses.eng.lessons[L];
+const part = (state, partId, cards, extra = {}) => applyPart(state, { subject: 'eng', lessonId: L, partId, partIds: IDS, firstTry: {}, sure: {}, lang: 'nl', cards, ...extra }, '2026-12-21', 1000);
+
+test('applyPart with cards: XP is the sum of the cards, the misses go to again.q in order', () => {
+  const r = part(defaultState(), 'push', [{ id: `${L}#r0`, xp: 2 }, { id: `${L}#c0`, xp: 1 }]);
+  assert.equal(r.xp, 3); assert.equal(r.partXp, 3); assert.equal(r.state.xp, 3);
+  assert.deepEqual(recOf(r.state).again, { q: [`${L}#c0`], got: [], lost: [] });
+  const clean = part(defaultState(), 'push', [{ id: `${L}#r0`, xp: 2 }]);
+  assert.ok(!('again' in recOf(clean.state)), 'no misses, no field');
+});
+test('applyPart with cards: a second run of the part and a passed lesson give 0 and leave again alone', () => {
+  const once = part(defaultState(), 'push', [{ id: `${L}#r0`, xp: 1 }]).state;
+  const twice = part(once, 'push', [{ id: `${L}#r0`, xp: 0 }, { id: `${L}#c0`, xp: 0 }]);
+  assert.equal(twice.xp, 0); assert.deepEqual(recOf(twice.state).again, recOf(once).again);
+  let s = defaultState();
+  for (const id of IDS) s = part(s, id, [{ id: `${L}#r0`, xp: 2 }]).state;
+  assert.ok(recOf(s).passed);
+  const replay = part(s, 'kwh', [{ id: `${L}#r1`, xp: 0 }]);
+  assert.equal(replay.xp, 0); assert.ok(!('again' in recOf(replay.state)));
+});
+test('applyPart with cards: the bonus is still 5 on the last part; hostile card values are clamped', () => {
+  let s = defaultState(); let last;
+  for (const id of IDS) { last = part(s, id, [{ id: `${L}#r0`, xp: 2 }]); s = last.state; }
+  assert.equal(last.bonusXp, 5); assert.equal(last.xp, 7);
+  const odd = part(defaultState(), 'push', [{ id: `${L}#r0`, xp: 99 }, { id: '<b>', xp: -5 }, { id: `${L}#c0`, xp: 1.5 }, null]);
+  assert.equal(odd.xp, 3, 'each card is worth 0, 1 or 2: 2 + 0 + 1');
+  assert.deepEqual(recOf(odd.state).again, { q: [`${L}#c0`], got: [], lost: [] }, 'an id that is not a card id is never stored');
+});
+test('applyPart without cards is today: partXp, no again', () => {
+  const r = part(defaultState(), 'push', undefined);
+  assert.equal(r.xp, 4); assert.ok(!('again' in recOf(r.state)));
+});
+test('applyTopUp: pending and right gives +1 once; wrong gives 0; settled, unknown or not passed changes nothing', () => {
+  let s = defaultState();
+  for (const id of IDS) s = part(s, id, id === 'push' ? [{ id: `${L}#r0`, xp: 1 }, { id: `${L}#c0`, xp: 0 }] : [{ id: `${L}#r1`, xp: 2 }]).state;
+  const up = (st, qid, ok) => applyTopUp(st, { subject: 'eng', lessonId: L, qid, ok }, '2026-12-21', 2000);
+  const a = up(s, `${L}#r0`, true);
+  assert.equal(a.xp, 1); assert.equal(a.state.xp, s.xp + 1); assert.deepEqual(recOf(a.state).again.got, [`${L}#r0`]);
+  const again = up(a.state, `${L}#r0`, true);
+  assert.equal(again.xp, 0); assert.equal(again.state, a.state, 'the same state object: nothing to save');
+  const b = up(a.state, `${L}#c0`, false);
+  assert.equal(b.xp, 0); assert.deepEqual(recOf(b.state).again.lost, [`${L}#c0`]); assert.equal(b.state.xp, a.state.xp);
+  assert.equal(up(s, `${L}#r4`, true).state, s, 'not in q');
+  const open = part(defaultState(), 'push', [{ id: `${L}#r0`, xp: 1 }]).state;
+  assert.equal(up(open, `${L}#r0`, true).state, open, 'the lesson is not passed yet');
+});
+test('lessonCards and seriesOf: lesson order, unknown ids ignored, the guess back as a plain card', () => {
+  const lesson = sampleLesson('nl');
+  const cards = lessonCards(lesson, {});
+  assert.deepEqual(cards.map((q) => q.id), ['r0', 'c0', 'r1', 'r4', 'r2', 'c1', 'r3', 'p0'].map((x) => `${L}#${x}`));
+  assert.ok(!('guess' in cards.at(-1)));
+  const rec = { passed: 1, again: { q: [`${L}#p0`, `${L}#r1`, `${L}#r9`, `${L}#c0`], got: [`${L}#c0`], lost: [] } };
+  assert.deepEqual(seriesOf(rec, cards).map((q) => q.id), [`${L}#r1`, `${L}#p0`]);
+  assert.deepEqual(seriesOf({ again: { q: [`${L}#r9`], got: [], lost: [] } }, cards), [], 'content changed: nothing valid is pending');
+  assert.deepEqual(seriesOf(null, cards), []);
 });
