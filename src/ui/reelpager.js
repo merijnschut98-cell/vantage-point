@@ -17,6 +17,8 @@ export const FLICK_PX = 16; // a quick flick pages from this distance
 export const FLICK_SPEED = 0.5; // px per ms
 export const WHEEL_MS = 400; // one page per wheel gesture
 export const BLOCK_MS = 600; // how long the blocked mark and the hint stay
+export const EAT_MS = 400; // how long after a sideways mouse drag its own click may still come
+export const FOLLOW_PX = 8; // a drag decides between sideways (the card follows) and up-down (the card scrolls)
 
 const reducedMotion = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && !!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const now = () => Date.now();
@@ -37,9 +39,6 @@ function typing(doc, e) {
   }
   return false;
 }
-
-export const EAT_MS = 400; // how long after a sideways mouse drag its own click may still come
-export const FOLLOW_PX = 8; // a drag decides between sideways (the card follows) and up-down (the card scrolls)
 
 // Restart a CSS animation class: off, a reflow, on again.
 const restart = (c, cls) => { c.classList.remove(cls); void c.offsetWidth; c.classList.add(cls); };
@@ -156,11 +155,14 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y' } = {}
     c.classList.remove('deck-drag');
     if (c.style.transform) c.style.transform = '';
   };
-  const begin = (x, y) => {
+  // mouse: a mouse or pen drag (only it ends in a click that has to be eaten; a touch swipe makes none)
+  const begin = (x, y, mouse = false) => {
     eatUntil = 0;
     const card = topCard();
-    start = card ? { x, y, time: now(), edgeUp: atEdge(card, -1), edgeDown: atEdge(card, 1), lock: null } : null;
+    start = card ? { x, y, time: now(), edgeUp: atEdge(card, -1), edgeDown: atEdge(card, 1), lock: null, mouse } : null;
   };
+  // A drag that ends without its up (released outside, cancelled, capture lost): the card goes back, nothing pages.
+  const cancel = () => { start = null; settle(); };
   // Sideways: once the drag is clearly sideways the top card follows the finger (a little only where it cannot go).
   const follow = (x, y) => {
     const s = start;
@@ -190,7 +192,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y' } = {}
       const dy = y - s.y;
       const lock = s.lock || (Math.abs(dx) > Math.abs(dy) ? 'x' : 'y');
       const moved = !!(topCard() && topCard().classList.contains('deck-drag'));
-      const eat = lock === 'x' && Math.abs(dx) >= FOLLOW_PX;
+      const eat = s.mouse && lock === 'x' && Math.abs(dx) >= FOLLOW_PX;
       settle();
       // a left swipe goes forward; the drag's own click is eaten after, so a click the page makes (the sheet) passes
       if (lock === 'x' && swipe(dx)) page(dx < 0 ? 1 : -1, moved);
@@ -205,15 +207,32 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y' } = {}
   const onTouchStart = (e) => { const p = e.touches && e.touches[0]; if (p) begin(...pt(p)); };
   const onTouchMove = (e) => { const p = e.touches && e.touches[0]; if (p) follow(...pt(p)); };
   const onTouchEnd = (e) => { const p = e.changedTouches && e.changedTouches[0]; if (p) finish(...pt(p)); };
-  const onTouchCancel = () => { start = null; settle(); };
+  const onTouchCancel = () => cancel();
   const byPointer = (e) => e.pointerType === 'mouse' || e.pointerType === 'pen';
-  const onPointerDown = (e) => { if (byPointer(e)) begin(...pt(e)); };
-  const onPointerMove = (e) => { if (byPointer(e) && start) follow(...pt(e)); };
+  const onPointerDown = (e) => { if (byPointer(e)) { begin(...pt(e), true); if (start) start.pointerId = e.pointerId; } };
+  // Once a mouse drag is sideways the reel captures the pointer: its up comes back here even when the mouse is let go
+  // outside. Not before: a plain click must still reach its button.
+  const capture = (e) => {
+    if (!sideways || !start || start.captured || start.lock !== 'x' || e.pointerId == null || typeof el.setPointerCapture !== 'function') return;
+    start.captured = true;
+    try { el.setPointerCapture(e.pointerId); } catch { /* no capture: a move without a button still ends it */ }
+  };
+  const onPointerMove = (e) => {
+    if (!byPointer(e) || !start) return;
+    if (e.buttons === 0) { cancel(); return; } // the button was let go where the reel could not hear it
+    follow(...pt(e));
+    capture(e);
+  };
   const onPointerUp = (e) => { if (byPointer(e)) finish(...pt(e)); };
+  // only the mouse drag that is live: a late lostpointercapture of an old drag must not end a new touch
+  const ours = (e) => !!start && start.mouse && (e.pointerId == null || start.pointerId == null || e.pointerId === start.pointerId);
+  const onPointerCancel = (e) => { if (ours(e)) cancel(); };
+  const onLostCapture = (e) => { if (ours(e)) cancel(); };
   // a native drag of selected text would swallow the pointerup: on the deck a drag is a swipe
   const onDragStart = (e) => { if (e.preventDefault) e.preventDefault(); };
+  // only a pointer's click (detail > 0) is eaten: Enter or Space on a button, and the sheet's own click(), never are
   const onClick = (e) => {
-    if (!eatUntil) return;
+    if (!eatUntil || !(e.detail > 0)) return;
     const fresh = now() <= eatUntil;
     eatUntil = 0;
     if (!fresh) return;
@@ -222,6 +241,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y' } = {}
   };
   const onWheel = (e) => {
     if (dead) return;
+    eatUntil = 0;
     const dX = e.deltaX || 0;
     const dY = e.deltaY || 0;
     // sideways: only a sideways wheel pages, an up-down one scrolls the card
@@ -238,6 +258,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y' } = {}
   };
   const onKey = (e) => {
     if (dead || !el.isConnected || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+    eatUntil = 0; // a key after a drag: its click (Enter, Space, the sheet's) is a real one
     const fwd = sideways ? ['ArrowRight', 'PageDown'] : ['ArrowDown', 'PageDown'];
     const bwd = sideways ? ['ArrowLeft', 'PageUp'] : ['ArrowUp', 'PageUp'];
     const dir = fwd.includes(e.key) ? 1 : bwd.includes(e.key) ? -1 : 0;
@@ -260,7 +281,8 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y' } = {}
   el.addEventListener('pointerdown', onPointerDown);
   el.addEventListener('pointermove', onPointerMove);
   el.addEventListener('pointerup', onPointerUp);
-  el.addEventListener('pointercancel', onTouchCancel);
+  el.addEventListener('pointercancel', onPointerCancel);
+  el.addEventListener('lostpointercapture', onLostCapture);
   el.addEventListener('wheel', onWheel, { passive: false });
   if (sideways) { el.addEventListener('click', onClick, true); el.addEventListener('dragstart', onDragStart); }
   document.addEventListener('keydown', onKey);
@@ -284,7 +306,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y' } = {}
       dead = true;
       if (blockTimer) { clearTimeout(blockTimer); blockTimer = null; }
       document.removeEventListener('keydown', onKey);
-      for (const [type, fn] of [['touchstart', onTouchStart], ['touchmove', onTouchMove], ['touchend', onTouchEnd], ['touchcancel', onTouchCancel], ['pointerdown', onPointerDown], ['pointermove', onPointerMove], ['pointerup', onPointerUp], ['pointercancel', onTouchCancel], ['wheel', onWheel]]) el.removeEventListener(type, fn);
+      for (const [type, fn] of [['touchstart', onTouchStart], ['touchmove', onTouchMove], ['touchend', onTouchEnd], ['touchcancel', onTouchCancel], ['pointerdown', onPointerDown], ['pointermove', onPointerMove], ['pointerup', onPointerUp], ['pointercancel', onPointerCancel], ['lostpointercapture', onLostCapture], ['wheel', onWheel]]) el.removeEventListener(type, fn);
       if (sideways) { el.removeEventListener('click', onClick, true); el.removeEventListener('dragstart', onDragStart); }
     },
   };

@@ -410,8 +410,10 @@ test('the Deck pager CSS block: before the flair marker, deck-pg-* keyframes, on
 test('axis x: the click that ends a sideways mouse drag is not a tap; the next one is', () => {
   const { pager } = makeX();
   let real = 0;
-  const ev = () => ({ stopped: false, stopPropagation() { this.stopped = true; }, preventDefault() {} });
-  drag(pager, 300, 280, { steps: [290, 280], ms: 0 });
+  const ev = () => ({ detail: 1, stopped: false, stopPropagation() { this.stopped = true; }, preventDefault() {} });
+  pager.el.dispatch('pointerdown', { pointerType: 'mouse', pointerId: 1, clientX: 300, clientY: 300, buttons: 1 });
+  pager.el.dispatch('pointermove', { pointerType: 'mouse', pointerId: 1, clientX: 292, clientY: 300, buttons: 1 });
+  pager.el.dispatch('pointerup', { pointerType: 'mouse', pointerId: 1, clientX: 290, clientY: 300, buttons: 0 });
   const e1 = ev();
   for (const fn of pager.el.listeners.click || []) fn(e1);
   if (!e1.stopped) real++;
@@ -442,8 +444,121 @@ test('axis x: a click long after the drag is a tap again', () => {
   const real = Date.now;
   const t0 = real();
   Date.now = () => t0 + 5000;
-  const e = { stopped: false, stopPropagation() { this.stopped = true; }, preventDefault() {} };
+  const e = { detail: 1, stopped: false, stopPropagation() { this.stopped = true; }, preventDefault() {} };
   try { for (const fn of pager.el.listeners.click || []) fn(e); } finally { Date.now = real; }
   assert.equal(e.stopped, false);
+  pager.destroy();
+});
+
+// Fix round 1: a mouse drag let go outside the reel, keys after a drag, destroy.
+const mouse = (pager, type, x, extra = {}) => pager.el.dispatch(type, { pointerType: 'mouse', pointerId: 1, clientX: x, clientY: 300, buttons: 1, ...extra });
+const clickEv = (detail) => ({ detail, stopped: false, stopPropagation() { this.stopped = true; }, preventDefault() {} });
+const clickOn = (pager, e) => { for (const fn of pager.el.listeners.click || []) fn(e); return e; };
+
+test('axis x: a sideways mouse drag captures the pointer, so the up comes back to the reel; a click does not', () => {
+  const { pager } = makeX();
+  let captured = null;
+  pager.el.setPointerCapture = (id) => { captured = id; };
+  mouse(pager, 'pointerdown', 300);
+  assert.equal(captured, null, 'a press alone is not captured: its click must reach the button');
+  mouse(pager, 'pointermove', 302);
+  assert.equal(captured, null, 'nor a jitter');
+  mouse(pager, 'pointermove', 250);
+  assert.equal(captured, 1);
+  mouse(pager, 'pointerup', 200, { buttons: 0 });
+  assert.equal(pager.index(), 1);
+  pager.destroy();
+});
+
+test('axis x: a mouse drag whose up never arrives ends on the next move without a button; the card is back', () => {
+  const { pager, cards } = makeX();
+  mouse(pager, 'pointerdown', 300);
+  mouse(pager, 'pointermove', 260);
+  assert.match(cards[0].style.transform, /translateX/);
+  // let go outside the reel: no pointerup; the mouse hovers back over it
+  mouse(pager, 'pointermove', 250, { buttons: 0 });
+  assert.equal(cards[0].style.transform, '');
+  assert.ok(!cards[0].classList.contains('deck-drag'));
+  mouse(pager, 'pointermove', 150, { buttons: 0 });
+  assert.equal(cards[0].style.transform, '', 'hovering does not move the card');
+  mouse(pager, 'pointerup', 100, { buttons: 0 });
+  assert.equal(pager.index(), 0, 'nothing pages');
+  pager.destroy();
+});
+
+test('axis x: pointercancel and lostpointercapture snap the card back', () => {
+  const { pager, cards } = makeX();
+  for (const type of ['pointercancel', 'lostpointercapture']) {
+    mouse(pager, 'pointerdown', 300);
+    mouse(pager, 'pointermove', 260);
+    assert.match(cards[0].style.transform, /translateX/);
+    pager.el.dispatch(type, { pointerType: 'mouse', pointerId: 1 });
+    assert.equal(cards[0].style.transform, '', type);
+    mouse(pager, 'pointerup', 100, { buttons: 0 });
+    assert.equal(pager.index(), 0, `${type}: nothing pages`);
+  }
+  pager.destroy();
+});
+
+test('axis x: a touch swipe eats no click; after a mouse drag a keyboard click (detail 0) and a key are never eaten', () => {
+  const { pager } = makeX();
+  drag(pager, 300, 280, { steps: [290, 280], ms: 0 });
+  assert.equal(clickOn(pager, clickEv(1)).stopped, false, 'a touch swipe makes no click to eat');
+  mouse(pager, 'pointerdown', 300);
+  mouse(pager, 'pointermove', 292);
+  mouse(pager, 'pointerup', 290, { buttons: 0 });
+  assert.equal(clickOn(pager, clickEv(0)).stopped, false, 'Enter or Space on a button');
+  mouse(pager, 'pointerdown', 300);
+  mouse(pager, 'pointermove', 292);
+  mouse(pager, 'pointerup', 290, { buttons: 0 });
+  key('Shift');
+  assert.equal(clickOn(pager, clickEv(1)).stopped, false, 'a key in between clears it');
+  mouse(pager, 'pointerdown', 300);
+  mouse(pager, 'pointermove', 292);
+  mouse(pager, 'pointerup', 290, { buttons: 0 });
+  assert.equal(clickOn(pager, clickEv(1)).stopped, true, 'the drag\'s own click is eaten');
+  pager.destroy();
+});
+
+test('axis x: after a mouse drag, a key or wheel forward still presses the sheet button through beforeNext', () => {
+  let passed = [];
+  const { pager } = makeX({ beforeNext: () => { passed.push(!clickOn(pager, clickEv(1)).stopped); return true; } });
+  for (const go of [() => key('ArrowRight'), () => pager.el.dispatch('wheel', { deltaX: 120 })]) {
+    mouse(pager, 'pointerdown', 300);
+    mouse(pager, 'pointermove', 292);
+    mouse(pager, 'pointerup', 290, { buttons: 0 });
+    go();
+  }
+  assert.deepEqual(passed, [true, true]);
+  pager.destroy();
+});
+
+test('axis x: destroy() removes the click and dragstart listeners too', () => {
+  const { pager } = makeX();
+  const gone = [];
+  pager.el.removeEventListener = (type, fn) => gone.push([type, fn]);
+  pager.destroy();
+  for (const type of ['click', 'dragstart', 'pointercancel', 'lostpointercapture', 'touchmove', 'pointermove']) {
+    for (const fn of pager.el.listeners[type] || []) assert.ok(gone.some(([t, f]) => t === type && f === fn), type);
+    assert.ok((pager.el.listeners[type] || []).length > 0, `${type} was added`);
+  }
+});
+
+test('axis x: a late lostpointercapture of an old mouse drag does not end a new touch swipe', () => {
+  const { pager } = makeX();
+  mouse(pager, 'pointerdown', 300);
+  mouse(pager, 'pointermove', 295);
+  mouse(pager, 'pointerup', 295, { buttons: 0 });
+  const real = Date.now;
+  let t = real();
+  Date.now = () => t;
+  try {
+    pager.el.dispatch('touchstart', { touches: [{ clientX: 300, clientY: 300 }] });
+    pager.el.dispatch('lostpointercapture', { pointerType: 'mouse', pointerId: 1 });
+    pager.el.dispatch('pointercancel', { pointerType: 'touch', pointerId: 2 });
+    t += 300;
+    pager.el.dispatch('touchend', { changedTouches: [{ clientX: 200, clientY: 300 }] });
+  } finally { Date.now = real; }
+  assert.equal(pager.index(), 1);
   pager.destroy();
 });

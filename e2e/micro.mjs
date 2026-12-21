@@ -333,12 +333,32 @@ const deckSection = (width) => async ({ browser, server, out }) => {
   check(await page.locator('.deck-sheet').count() === 1, 'one back sheet under the stack');
   check(await reelIndex(page) === 3 && await page.locator(`${CUR}.teach-card`).count() === 1, 'it opens on the second micro lesson');
   check(await page.locator(`${CUR} .deck-scene`).count() === 0 && await page.locator(`${CUR} .deck-peek`).count() === 0, 'no painting or Ken on a later read card');
+  // a short sideways mouse drag let go outside the reel: the card goes back and does not follow the hovering mouse
+  {
+    const box = await page.locator('.reel').boundingBox();
+    const y = box.y + box.height / 3;
+    const x0 = box.x + box.width - 60;
+    await page.mouse.move(x0, y);
+    await page.mouse.down();
+    await page.mouse.move(x0 - 15, y, { steps: 3 });
+    await page.mouse.move(x0 - 30, y, { steps: 3 });
+    const during = await page.evaluate(() => document.querySelector('.reel-card:not([aria-hidden])').style.transform);
+    await page.waitForTimeout(300);
+    await page.mouse.move(x0 - 30, 4, { steps: 3 }); // up over the header, outside the reel
+    await page.mouse.up();
+    await page.mouse.move(box.x + 40, y, { steps: 4 }); // hover back over the reel, no button
+    await page.waitForTimeout(400);
+    const after = await page.evaluate(() => { const c = document.querySelector('.reel-card:not([aria-hidden])'); return { t: c.style.transform, drag: c.classList.contains('deck-drag') }; });
+    check(/translateX/.test(during), `the card follows the drag (${during})`);
+    check(after.t === '' && !after.drag, `let go outside the reel, the card is back in place (${JSON.stringify(after)})`);
+    check(await reelIndex(page) === 3, 'and nothing paged');
+  }
   await touchSwipe(page, cdp, { back: true });
   check(await reelIndex(page) === 2, 'a right finger swipe goes back');
   await swipeLeft(page, { back: true });
   check(await reelIndex(page) === 1, 'a right mouse drag goes back to the first read card');
   check(await page.locator(`${CUR} img.deck-scene`).count() === 1, 'the painting on the first read card');
-  const loaded = await page.evaluate(() => { const i = document.querySelector('.reel-card:not([aria-hidden]) img.deck-scene'); return new Promise((r) => (i.complete ? r(i.naturalWidth > 0) : i.addEventListener('load', () => r(true), { once: true }))); });
+  const loaded = await page.evaluate(() => { const i = document.querySelector('.reel-card:not([aria-hidden]) img.deck-scene'); return !i ? false : new Promise((r) => (i.complete ? r(i.naturalWidth > 0) : i.addEventListener('load', () => r(true), { once: true }))); });
   check(loaded, 'the painting loads');
   check(await page.locator(`${CUR} .deck-peek img.guide`).count() === 1, 'Ken peeks on the first read card');
   check(await page.locator(`${CUR} .reel-next.btn-chunky`).isVisible(), 'the chunky Verder on a read card');
