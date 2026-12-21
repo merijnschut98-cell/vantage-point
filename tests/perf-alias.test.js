@@ -19,6 +19,7 @@ test('tests 1, 4, 6, 7 and 8: the fold over every release and seeded state', () 
   for (let k = 0; k <= RELEASES; k++) for (const s of states(k)) {
     const f = F(s, W(k));
     assert.deepEqual(F(f, W(k)), f);                                                        // test 1
+    assert.equal(F(f, W(k)), f, 'a no-op fold returns the same object');
     assert.deepEqual(f.courses.pm, s.courses.pm); assert.deepEqual(f.events, s.events);     // test 4
     for (const key of Object.keys(s.courseReviews)) if (OLD.test(key)) assert.deepEqual(f.courseReviews[key], s.courseReviews[key]);
     for (const key of ['xp', 'xpDays', 'days', 'streak', 'badges', 'history', 'titles']) assert.deepEqual(f[key], s[key], key);   // test 8 (no perf title here)
@@ -173,4 +174,61 @@ test('the fold writes only its two keys inside courses.perf, and none at the top
   assert.deepEqual(Object.keys(f).sort(), Object.keys(BEFORE.state).sort());
   const allowed = new Set(['lessons', 'sessions', 'plans', 'prepped', 'medals', 'checks', 'tests', 'seenIntros', 'seenLevels', 'folded', 'title']);
   for (const k of Object.keys(f.courses.perf)) assert.ok(allowed.has(k), k);
+});
+
+const withCourses = (pm, perf) => ({ ...BEFORE.state, courses: { ...BEFORE.state.courses, pm: { ...BEFORE.state.courses.pm, ...pm }, ...(perf ? { perf: { lessons: {}, sessions: [], plans: [], prepped: [], ...perf } } : {}) } });
+const plan = (id, lessonId, extra = {}) => ({ id, lessonId, text: `Plan ${id}`, day: '2027-01-05', due: '2027-01-12', asked: 0, outcome: null, ...extra });
+
+test('step 3: an existing perf plan and a renamed plan under another id both survive', () => {
+  const mine = plan('p7', 'perf.kpis.kpicard', { day: '2027-01-08' });
+  const f = F(withCourses({}, { plans: [mine] }), W(1));
+  assert.deepEqual(f.courses.perf.plans.find((p) => p.id === 'p7'), mine);
+  assert.equal(f.courses.perf.plans.find((p) => p.id === 'p1').lessonId, 'perf.kpis.tree');
+  assert.equal(f.courses.perf.plans.length, 2);
+});
+
+test('step 3: two plans with the same id, the mergePlans rule decides', () => {
+  // an answered plan beats an open one, whichever side holds it; asked takes the maximum
+  const answered = plan('p1', 'perf.kpis.tree', { asked: 0, outcome: { used: 'partly', note: 'Done on the new id', ts: 1799500000000 } });
+  const kept = F(withCourses({}, { plans: [answered] }), W(1)).courses.perf.plans.find((p) => p.id === 'p1');
+  assert.deepEqual(kept, { ...answered, asked: 1 });
+  // and an answered old plan beats an open new one
+  const open = plan('p2', 'perf.goals.smart', { asked: 0 });
+  const won = F(withCourses({}, { plans: [open] }), W(2)).courses.perf.plans.find((p) => p.id === 'p2');
+  assert.deepEqual(won, { ...BEFORE.state.courses.pm.plans.find((p) => p.id === 'p2'), lessonId: 'perf.goals.smart' });
+});
+
+test('step 5: an event about pm.perform that was never refreshed in pm is not added', () => {
+  const e3 = { id: 'e3', type: 'client', date: '2027-01-12', text: 'Another review', reflection: null, topics: ['pm.perform'] };
+  const f = F({ ...BEFORE.state, events: [...BEFORE.state.events, e3] }, W(1));
+  assert.deepEqual(f.courses.perf.prepped, ['e1']);
+});
+
+test('step 5: more than 50 prepped ids, the newest 50 are kept in descending order', () => {
+  const ids = Array.from({ length: 60 }, (_, i) => `e${String(i).padStart(2, '0')}`);
+  const events = ids.map((id) => ({ id, type: 'client', date: '2027-01-12', text: 'x', reflection: null, topics: ['pm.perform'] }));
+  const have = ['e05', 'e70', 'e71'];
+  const f = F({ ...withCourses({ prepped: ids }, { prepped: have }), events }, W(1));
+  const want = [...new Set([...have, ...ids])].sort().reverse().slice(0, 50);
+  assert.deepEqual(f.courses.perf.prepped, want);
+  assert.equal(f.courses.perf.prepped.length, 50);
+  assert.deepEqual(f.courses.perf.prepped.slice(0, 3), ['e71', 'e70', 'e59']);
+});
+
+test('step 1: mergeLesson(new, old), so the new record keeps its own plain fields', () => {
+  const f = F(withCourses({ lessons: { ...BEFORE.state.courses.pm.lessons, 'pm.perform.kpis': { read: 3, passed: 9, mark: 'old' } } },
+    { lessons: { 'perf.kpis.steer': { read: 5, passed: 4, mark: 'new' } } }), W(1));
+  assert.deepEqual(f.courses.perf.lessons['perf.kpis.steer'], { read: 3, passed: 4, mark: 'new' });
+});
+
+test('a fold that changes nothing returns the object it received', () => {
+  for (const k of [1, 3, 7, 8]) {
+    const f = F(BEFORE.state, W(k));
+    assert.notEqual(f, BEFORE.state);
+    assert.equal(F(f, W(k)), f);
+    assert.equal(F(f, W(k - 1)), f);                                                        // an older table has nothing new either
+  }
+  const full = withCourses({}, { prepped: Array.from({ length: 50 }, (_, i) => `z${i}`) });   // e1 sorts below the cap
+  const once = F(full, W(1));
+  assert.equal(F(once, W(1)), once);
 });

@@ -16,6 +16,15 @@ const REVIEW_KEY = /^(nl|en)\|(.+)#r(0|[1-9]\d?)$/;
 const validTitle = (t) => (isObject(t) && Number.isInteger(t.rank) && t.rank >= 1 && t.rank <= 4 && typeof t.ts === 'number' && Number.isFinite(t.ts) ? t : undefined);
 const sameTitle = (a, b) => !!a && !!b && a.rank === b.rank && a.ts === b.ts;
 const PREPPED_CAP = 50;
+// Equal as stored data (JSON values, keys in any order). A write is made only when the value changes,
+// so a fold that changes nothing returns the object it received.
+function same(a, b) {
+  if (a === b) return true;
+  if (typeof a !== 'object' || typeof b !== 'object' || a === null || b === null || Array.isArray(a) !== Array.isArray(b)) return false;
+  const ka = Object.keys(a);
+  if (ka.length !== Object.keys(b).length) return false;
+  return ka.every((k) => Object.hasOwn(b, k) && same(a[k], b[k]));
+}
 
 export function foldAliases(state, waves = ALIAS_WAVES) {
   if (!isObject(state)) return state;
@@ -38,7 +47,9 @@ export function foldAliases(state, waves = ALIAS_WAVES) {
     const old = get(obj(get(stored(subjectOf(o)), 'lessons')), o);
     if (!isObject(old)) continue;
     const sub = subjectOf(n);
-    const merged = mergeLesson(get(get(read(sub), 'lessons'), n), old);
+    const current = get(get(read(sub), 'lessons'), n);
+    const merged = mergeLesson(current, old);
+    if (same(merged, current)) continue;
     const c = write(sub);
     c.lessons = { ...obj(c.lessons), [n]: merged };
   }
@@ -77,7 +88,7 @@ export function foldAliases(state, waves = ALIAS_WAVES) {
   for (const [sub, f] of ledgers) {
     const had = get(read(sub), 'folded');
     if (!isObject(had) && !Object.keys(f).length) continue;
-    if (isObject(had) && Object.keys(f).length === Object.keys(had).length && Object.entries(f).every(([k, v]) => get(had, k) === v)) continue;
+    if (same(f, had)) continue;
     write(sub).folded = f;
   }
 
@@ -95,8 +106,9 @@ export function foldAliases(state, waves = ALIAS_WAVES) {
     }
   }
   for (const [sub, list] of renamed) {
-    const merged = mergePlans(get(read(sub), 'plans'), list);
-    write(sub).plans = merged;
+    const current = get(read(sub), 'plans');
+    const merged = mergePlans(current, list);
+    if (!same(merged, current)) write(sub).plans = merged;
   }
 
   // 5. Prepped events: an event already refreshed under the old subject counts as refreshed under the new one.
@@ -119,7 +131,8 @@ export function foldAliases(state, waves = ALIAS_WAVES) {
         const have = strings(get(read(sn), 'prepped'));
         const missing = about.filter((id) => !have.includes(id));
         if (!missing.length) continue;
-        write(sn).prepped = [...new Set([...have, ...missing])].sort().reverse().slice(0, PREPPED_CAP);
+        const merged = [...new Set([...have, ...missing])].sort().reverse().slice(0, PREPPED_CAP);
+        if (!same(merged, get(read(sn), 'prepped'))) write(sn).prepped = merged;
       }
     }
   }
