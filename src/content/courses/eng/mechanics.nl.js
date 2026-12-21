@@ -986,10 +986,10 @@ export default {
         {
           q: 'Een leverancier schrijft dat een hijsframe een veiligheidsfactor van 2 heeft en noemt het daarom veilig. Welke vraag stel je als eerste?',
           options: [
-            'Of de staalsoort op de tekening vermeld staat, en welke leverancier het staal heeft geleverd',
+            'Of de staalsoort op de tekening vermeld staat, en bij welke leverancier het staal is ingekocht',
             'Of hij gerekend is vanaf het begin van blijvend buigen of vanaf het breken, en bij welke last',
-            'Of de plaat wel dik genoeg is gekozen, en of de lasnaden daarna glad zijn geslepen',
-            'Of hij boven de waarden ligt die in de branche gangbaar zijn, en met hoeveel hij erboven ligt',
+            'Of de plaat wel dik genoeg is gekozen, en of de lasnaden na het lassen glad zijn geslepen',
+            'Of hij hoger ligt dan de waarden die in de branche gangbaar zijn, en hoeveel hoger precies',
           ],
           answer: 'Of hij gerekend is vanaf het begin van blijvend buigen of vanaf het breken, en bij welke last',
           hint: 'Een getal zegt weinig: wat moet erbij?',

@@ -984,7 +984,7 @@ export default {
             'Whether the steel grade is named on the drawing, and which mill supplied the steel',
             'Whether it counts from the start of bending or from breaking, and on which load',
             'Whether the plate is thick enough, and whether the welds have been ground smooth',
-            'Whether it beats the values usual in the trade, and by how much it beats them',
+            'Whether it lies above the values usual in the trade, and by what margin',
           ],
           answer: 'Whether it counts from the start of bending or from breaking, and on which load',
           hint: 'A number alone says little: what has to go with it?',
