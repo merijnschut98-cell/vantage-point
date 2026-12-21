@@ -233,3 +233,41 @@ test('sheet: after the last sheet button onClosed fires so the caller can move f
   next(box);
   assert.equal(closed, 1);
 });
+
+// Final review M1: a finger's double tap on the sheet button must not answer the next question unseen.
+test('sheet: a tap on an option right after a tap on the sheet button is ignored; a later tap answers', () => {
+  const box = document.createElement('div');
+  renderQuiz(fakeApp(), { questions: qs(), inline: true, onDone() {} }, box);
+  box.querySelectorAll('.opt')[0].click();
+  box.querySelector('.sheet .btn-chunky').dispatch('click', { detail: 1 }); // a finger tap
+  const opt = box.querySelectorAll('.opt')[1];
+  opt.dispatch('click', { detail: 2 }); // the second tap of the double tap lands here
+  assert.equal(box.querySelector('.sheet'), null, 'not answered');
+  assert.equal(box.querySelectorAll('.quiz-done-row').length, 1);
+  const real = Date.now;
+  const t0 = real();
+  Date.now = () => t0 + 1000;
+  try { box.querySelectorAll('.opt')[1].dispatch('click', { detail: 1 }); } finally { Date.now = real; }
+  assert.ok(box.querySelector('.sheet'), 'a tap a moment later answers');
+});
+
+// Final review M6: focus goes to the sheet button, so it carries the title and the why; no live region around it.
+test('sheet: the button is described by the title and the why; the sheet is not a status region', () => {
+  const box = document.createElement('div');
+  renderQuiz(fakeApp(), { questions: qs(), inline: true, onDone() {} }, box);
+  box.querySelectorAll('.opt')[1].click(); // wrong
+  const sheet = box.querySelector('.sheet');
+  assert.equal(sheet.getAttribute('role'), null);
+  assert.equal(sheet.getAttribute('aria-live'), null);
+  const ids = sheet.querySelector('.btn-chunky').getAttribute('aria-describedby').split(' ');
+  assert.equal(ids.length, 2);
+  assert.equal(sheet.querySelector('.answer-sheet-title').getAttribute('id'), ids[0]);
+  assert.equal(sheet.querySelector('.answer-sheet-body').getAttribute('id'), ids[1]);
+  assert.match(sheet.querySelector('.answer-sheet-body').textContent, /Waarom een/);
+});
+
+// Final review M6: a reel card focused from the keyboard shows a ring (every focusable element has one).
+test('reel card: no blanket outline: none; a focus-visible ring', () => {
+  assert.doesNotMatch(css, /\.reel-card:focus\s*\{\s*outline:\s*none/);
+  assert.match(css, /\.reel-card:focus-visible\s*\{\s*outline:\s*2px solid var\(--accent\)/);
+});

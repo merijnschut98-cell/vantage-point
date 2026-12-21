@@ -18,6 +18,8 @@ export const FLICK_SPEED = 0.5; // px per ms
 export const WHEEL_MS = 400; // one page per wheel gesture
 export const BLOCK_MS = 600; // how long the blocked mark and the hint stay
 export const EAT_MS = 400; // how long after a sideways mouse drag its own click may still come
+// Starts inside these belong to the element: a native film's seek bar, a field, or a box marked data-no-swipe.
+export const NO_SWIPE = ['video', 'audio', 'input', 'select', 'textarea', '[data-no-swipe]'];
 export const FOLLOW_PX = 8; // a drag decides between sideways (the card follows) and up-down (the card scrolls)
 
 const reducedMotion = () => typeof window !== 'undefined' && typeof window.matchMedia === 'function' && !!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -156,6 +158,12 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y' } = {}
     if (c.style.transform) c.style.transform = '';
   };
   // mouse: a mouse or pen drag (only it ends in a click that has to be eaten; a touch swipe makes none)
+  // A touch or press inside a native control (a film's seek bar, a field) or a [data-no-swipe] box is that control's:
+  // it starts no drag and no capture. Each selector alone, so the test DOM's closest() can follow it.
+  const ownGesture = (e) => {
+    const t = e && e.target;
+    return !!(t && typeof t.closest === 'function' && NO_SWIPE.some((sel) => t.closest(sel)));
+  };
   const begin = (x, y, mouse = false) => {
     eatUntil = 0;
     const card = topCard();
@@ -204,12 +212,12 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y' } = {}
     if (dy > 0 ? s.edgeDown : s.edgeUp) page(dy > 0 ? 1 : -1);
   };
   const pt = (p) => [p.clientX || 0, p.clientY || 0];
-  const onTouchStart = (e) => { const p = e.touches && e.touches[0]; if (p) begin(...pt(p)); };
+  const onTouchStart = (e) => { if (ownGesture(e)) { start = null; return; } const p = e.touches && e.touches[0]; if (p) begin(...pt(p)); };
   const onTouchMove = (e) => { const p = e.touches && e.touches[0]; if (p) follow(...pt(p)); };
   const onTouchEnd = (e) => { const p = e.changedTouches && e.changedTouches[0]; if (p) finish(...pt(p)); };
   const onTouchCancel = () => cancel();
   const byPointer = (e) => e.pointerType === 'mouse' || e.pointerType === 'pen';
-  const onPointerDown = (e) => { if (byPointer(e)) { begin(...pt(e), true); if (start) start.pointerId = e.pointerId; } };
+  const onPointerDown = (e) => { if (!byPointer(e)) return; if (ownGesture(e)) { start = null; return; } begin(...pt(e), true); if (start) start.pointerId = e.pointerId; };
   // Once a mouse drag is sideways the reel captures the pointer: its up comes back here even when the mouse is let go
   // outside. Not before: a plain click must still reach its button.
   const capture = (e) => {

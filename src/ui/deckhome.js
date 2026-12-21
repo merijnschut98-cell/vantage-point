@@ -2,7 +2,7 @@
 // and the streak flame. Every picture comes from sceneFor, so a missing painting never breaks the card.
 import { h, enableOnFail } from './dom.js';
 import { ring, flame } from './motion.js';
-import { sceneFor } from '../core/scenes.js';
+import { sceneFor, FALLBACK_SCENE } from '../core/scenes.js';
 import { REEL_MODULES } from '../core/reel.js';
 import { MODULES } from '../content/courses/index.js';
 import { dueCourseQuestions } from '../core/coursereview.js';
@@ -25,13 +25,22 @@ export function stackCard(app, { moduleId, lessonId, title, place = '', done = 0
         type: 'button', class: 'stack-top today-go',
         onclick: (e) => { const btn = e.currentTarget; btn.disabled = true; enableOnFail(btn, onOpen ? onOpen() : null); },
       },
-      h('img', { class: 'stack-scene', src: sceneFor(moduleId, lessonId), alt: '', width: 960, height: 640 }),
+      stackScene(moduleId, lessonId),
       h('span', { class: 'stack-body' },
         h('span', { class: 'stack-text' },
           place ? h('span', { class: 'stack-place' }, place) : null,
           h('span', { class: 'stack-title' }, title),
           h('span', { class: 'stack-next muted small' }, t('deckNext', done + 1, minutes))),
         ring(fraction, { size: 48, label: `${done}/${total}` })))));
+}
+
+// The stack's painting: the lesson's, else the module's, else the mountain; when all fail the image goes (alt is empty).
+function stackScene(moduleId, lessonId) {
+  const chain = [...new Set([sceneFor(moduleId, lessonId), sceneFor(moduleId), FALLBACK_SCENE])];
+  let n = 0;
+  const img = h('img', { class: 'stack-scene', src: chain[0], alt: '', width: 960, height: 640 });
+  img.addEventListener('error', () => { n += 1; if (n < chain.length) img.setAttribute('src', chain[n]); else img.hidden = true; });
+  return img;
 }
 
 // Small stacks with rings, one per module with reviews due: at most three, then a "more" line. Null with none.

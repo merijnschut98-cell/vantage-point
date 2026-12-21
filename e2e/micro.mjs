@@ -312,6 +312,96 @@ async function touchSwipe(page, cdp, { back = false } = {}) {
   await page.waitForTimeout(500);
 }
 
+// Final review I5: the trail's resume line ("Hier was je · kaart k van n") shows whole: it wraps, it is never clipped,
+// and its row keeps the trail's 84px step so the stop stays on the drawn path.
+async function resumeLineWhole(page, start, check) {
+  const subs = await page.evaluate(() => [...document.querySelectorAll('.trail-sub')].map((e) => ({
+    text: e.textContent, sw: e.scrollWidth, cw: e.clientWidth, row: Math.round(e.closest('.trail-row').getBoundingClientRect().height),
+    style: getComputedStyle(e).textOverflow + ' ' + getComputedStyle(e).whiteSpace,
+  })));
+  const line = subs.find((x) => x.text.startsWith(start));
+  check(!!line, `the resume line "${start} …" is on the trail`);
+  for (const x of subs) {
+    check(x.sw <= x.cw, `"${x.text}" is cut off (${x.sw} > ${x.cw})`);
+    check(!/ellipsis|nowrap/.test(x.style), `"${x.text}" may clip (${x.style})`);
+    check(x.row <= 84, `the row of "${x.text}" grew to ${x.row}px: its stop leaves the path`);
+  }
+  // no label runs into the next row's label
+  const rects = await page.evaluate(() => [...document.querySelectorAll('.trail-label')].map((l) => { const r = l.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom)]; }));
+  for (let i = 1; i < rects.length; i++) check(rects[i][0] >= rects[i - 1][1], `trail labels ${i - 1} and ${i} overlap (${rects[i - 1][1]} > ${rects[i][0]})`);
+}
+
+// Final review I5 in both languages: the resume line at 320, 360 and 390.
+const trailLineSection = (width, lang) => async ({ browser, server }) => {
+  const errors = [];
+  const tag = `[trail ${width} ${lang}]`;
+  const check = (ok, msg) => { if (!ok) errors.push(`${tag} ${msg}`); };
+  const LESSON = 'eng.gridbasics.basics';
+  const ctx = await browser.newContext({ viewport: { width, height: 740 }, deviceScaleFactor: 2, serviceWorkers: 'block' });
+  await ctx.addInitScript(`try { localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'eng' }, settings: { lang: '${lang}' }, courses: { eng: { lessons: { '${LESSON}': { opened: 1, pre: 1, parts: { push: { ts: 100, ok: true }, kwh: { ts: 101, ok: true } } } } } } })); } catch {}`);
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(`${tag} ${e.message}`));
+  await page.goto(server.base);
+  await page.waitForFunction(() => window.__app);
+  await page.evaluate((id) => window.__app.go('lesson', { subject: 'eng', moduleId: 'eng.gridbasics', lessonId: id }), LESSON);
+  await page.locator('.lesson-trail').waitFor();
+  await resumeLineWhole(page, lang === 'en' ? 'You were here' : 'Hier was je', check);
+  await noOverflow(page, `${tag} trail`, check);
+  await ctx.close();
+  return errors;
+};
+
+// Final review I3: on the film card of eng.gridbasics.load, a sideways drag that starts on the video (its seek bar)
+// belongs to the video: the card does not follow and the deck does not page. The film itself never loads here.
+const filmScrubSection = (width) => async ({ browser, server }) => {
+  const errors = [];
+  const tag = `[film scrub ${width}]`;
+  const check = (ok, msg) => { if (!ok) errors.push(`${tag} ${msg}`); };
+  const LESSON = 'eng.gridbasics.load';
+  const done = ['kva', 'simul', 'heatpump', 'solar', 'argue'].map((id, i) => `"${id}": { "ts": ${100 + i}, "ok": true }`).join(', ');
+  const ctx = await browser.newContext({ viewport: { width, height: 844 }, deviceScaleFactor: 2, hasTouch: true, serviceWorkers: 'block' });
+  await ctx.addInitScript(`try { localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'eng' }, settings: { lang: 'nl' }, courses: { eng: { lessons: { '${LESSON}': { opened: 1, pre: 1, parts: { ${done} } } } } } })); } catch {}`);
+  const page = await ctx.newPage();
+  await page.route(/\.mp4(\?|$)/, () => {}); // never answered: the video element stays, no fallback to the frame
+  const cdp = await ctx.newCDPSession(page);
+  page.on('pageerror', (e) => errors.push(`${tag} ${e.message}`));
+  await page.goto(server.base);
+  await page.waitForFunction(() => window.__app);
+  await page.evaluate((id) => window.__app.go('lesson', { subject: 'eng', moduleId: 'eng.gridbasics', lessonId: id }), LESSON);
+  await page.locator('.trail-go').click();
+  await page.locator('.reel.reel-x').waitFor();
+  const at0 = await reelIndex(page);
+  check(await page.locator(`${CUR}.film-card`).count() === 1, `it opens on the film card (card ${at0})`);
+  const video = page.locator(`${CUR} video.film-video`);
+  try { await video.waitFor({ timeout: 5000 }); } catch { check(false, 'the film card has its video'); await ctx.close(); return errors; }
+  await video.scrollIntoViewIfNeeded();
+  const box = await video.boundingBox();
+  // across the middle of the video: headless Chromium's own control bar swallows touches before the page sees them,
+  // the video's surface hands them on (with the old pager this drag paged the deck)
+  const y = Math.round(box.y + box.height / 2);
+  const [a, b] = [box.x + box.width - 30, box.x + 30];
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: Math.round(a), y }] });
+  let followed = false;
+  for (let k = 1; k <= 6; k++) {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: Math.round(a + ((b - a) * k) / 6), y }] });
+    followed = followed || await page.evaluate(() => { const c = document.querySelector('.reel-card:not([aria-hidden])'); return c.classList.contains('deck-drag') || !!c.style.transform; });
+  }
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await page.waitForTimeout(500);
+  check(!followed, 'a finger drag on the video does not move the card');
+  check(await reelIndex(page) === at0, 'and does not page');
+  await page.mouse.move(a, y);
+  await page.mouse.down();
+  await page.mouse.move((a + b) / 2, y, { steps: 4 });
+  await page.mouse.move(b, y, { steps: 4 });
+  await page.mouse.up();
+  await page.waitForTimeout(500);
+  check(await reelIndex(page) === at0, 'a mouse drag on the video does not page');
+  check(await page.evaluate(() => !document.querySelector('.reel-card:not([aria-hidden])').style.transform), 'the card is in place');
+  await ctx.close();
+  return errors;
+};
+
 // Deck (Task 6): the real eng.gridbasics.basics lesson with its first micro lesson done, so it opens on the second.
 // Swiped right back to the first read card (the painting, Ken), then left through the second micro lesson into the
 // third: a finger swipe, the question card snapping back, a swipe while the sheet is up acting as its button.
@@ -328,6 +418,8 @@ const deckSection = (width) => async ({ browser, server, out }) => {
   await page.goto(server.base);
   await page.waitForFunction(() => window.__app);
   await page.evaluate((id) => window.__app.go('lesson', { subject: 'eng', moduleId: 'eng.gridbasics', lessonId: id }), LESSON);
+  await page.locator('.lesson-trail').waitFor();
+  await resumeLineWhole(page, 'Hier was je', check);
   await page.locator('.trail-go').click();
   await page.locator('.reel.reel-x').waitFor();
   check(await page.locator('.deck-sheet').count() === 1, 'one back sheet under the stack');
@@ -540,7 +632,9 @@ export const microSections = [
   { name: 'micro lessons: reduced motion shows the finish moment settled', run: reducedSection },
   ...[320, 360, 390].map((w) => ({ name: `lesson reel at ${w} px: no scroll, the question card locks forward, the strip, reload resumes`, run: reelSection(w) })),
   { name: 'lesson reel: reduced motion changes cards without a slide', run: reelReducedSection },
-  ...[320, 390].map((w) => ({ name: `deck at ${w} px: swiped left through eng.gridbasics.basics, painting and Ken on the first read card, the sheet takes a swipe`, run: deckSection(w) })),
+  ...[320, 360, 390].map((w) => ({ name: `deck at ${w} px: swiped left through eng.gridbasics.basics, painting and Ken on the first read card, the sheet takes a swipe`, run: deckSection(w) })),
+  ...[320, 360, 390].flatMap((w) => ['nl', 'en'].map((lang) => ({ name: `trail at ${w} px (${lang}): the resume line shows whole`, run: trailLineSection(w, lang) }))),
+  { name: 'deck at 390 px: a drag on the film card\'s video is the video\'s, not a swipe', run: filmScrubSection(390) },
   ...[320, 390].map((w) => ({ name: `speaking topic 2 (pitch) at ${w} px: five parts, two done, the why fold after the text, no horizontal scroll`, run: pitchSection(w) })),
   ...[320, 390].map((w) => ({ name: `the why at ${w} px: visible on the voltage band part, unfolds by tap and keyboard, no horizontal scroll`, run: whySection(w) })),
   { name: 'the why in dark mode with reduced motion: the depth opens without animating', run: whySection(390, { scheme: 'dark', reduced: true }) },

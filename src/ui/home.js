@@ -23,6 +23,7 @@ import { levelsDone, dueSignal } from '../core/course.js';
 import { courseHome, openPick, pickWhy, placeLabel, modSummary, moduleMeta } from './coursehome.js';
 import { listenEntry } from './listenback.js';
 import { streakFlame } from './deckhome.js';
+import { levelUpAtHome } from './levelup.js';
 
 // The Vantage mark (one image per theme, CSS shows the right one) and the wordmark.
 export function brandLockup() {
@@ -447,6 +448,8 @@ export function renderHome(app, _params, root) {
   const t = app.t;
   const s = app.state;
   const today = app.today();
+  // A level-up he left without seeing (the cross on the done card, back, the app closed) shows once, first.
+  if (levelUpAtHome(app, root)) return;
   // Gentle, once a day: the streak broke, but the total never resets. And,
   // on the start screen, the one-time flair line. Decided before drawing.
   const once = homeNotices(s, today, { broke: app.broke, onStart: app.subject === 'start' });

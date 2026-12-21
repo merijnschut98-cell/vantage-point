@@ -54,7 +54,10 @@ const route = (from, to) => {
   return d;
 };
 
-export function lessonTrail(app, { lesson, model, onStart, onBack }) {
+// The sub line wraps between its parts ("Hier was je ·" / "kaart 6 van 16"), never inside one: each part keeps together.
+const subParts = (text) => text.split(' \u00b7 ').flatMap((part, i, all) => [h('span', { class: 'trail-sub-part' }, i < all.length - 1 ? `${part} \u00b7` : part), i < all.length - 1 ? ' ' : null]).filter(Boolean);
+
+export function lessonTrail(app, { lesson, model, onStart }) {
   const t = app.t;
   const { stops, nowIndex, start } = model;
   const last = stops.length - 1;
@@ -79,7 +82,7 @@ export function lessonTrail(app, { lesson, model, onStart, onBack }) {
       : h('span', { class: cls, 'aria-hidden': 'true' }, inner);
     const ken = s.state === 'now' ? guide(app.state, { mood: 'go', size: 72, motion: 'walk-in' }) : null;
     return h('li', { class: `trail-row trail-x${i % 2}${s.state === 'now' ? ' trail-now' : ''}`, 'aria-current': s.state === 'now' ? 'step' : null },
-      node, h('span', { class: 'trail-label' }, h('span', { class: 'trail-title' }, title), sub ? h('span', { class: 'trail-sub small muted' }, sub) : null), ken);
+      node, h('span', { class: 'trail-label' }, h('span', { class: 'trail-title' }, title), sub ? h('span', { class: 'trail-sub small muted' }, subParts(sub)) : null), ken);
   });
 
   const goLabel = nowIndex < 0 || !started ? t('trailStart') : t('trailGo', nowIndex + 1);

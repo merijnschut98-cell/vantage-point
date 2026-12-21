@@ -115,3 +115,15 @@ test('copy exists in nl and en', () => {
     assert.ok(tr('trailStart'));
   }
 });
+
+// Final review I5: the resume line "Hier was je · kaart k van n" wraps; it is never clipped with an ellipsis.
+test('the trail sub line wraps instead of clipping', async () => {
+  const fs = await import('node:fs');
+  const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  const rules = [...css.matchAll(/([^{}]*\.trail-sub(?![\w-])[^{}]*)\{([^}]*)\}/g)].map((m) => m[2]);
+  assert.ok(rules.length >= 1, 'a .trail-sub rule');
+  for (const body of rules) {
+    assert.doesNotMatch(body, /white-space:\s*nowrap/, 'no nowrap');
+    assert.doesNotMatch(body, /text-overflow:\s*ellipsis/, 'no ellipsis');
+  }
+});

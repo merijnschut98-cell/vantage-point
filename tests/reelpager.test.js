@@ -582,3 +582,40 @@ test('the shared chunky button grows with its label, and its focus ring shows on
   assert.ok(ring, 'a focus rule for the sheet button');
   assert.match(ring[1], /outline-color: var\(--card\)/);
 });
+
+// Final review I3: a drag that starts on a native video's controls (its seek bar) or inside [data-no-swipe] is that
+// element's own: the card does not follow, nothing pages and the pointer is not captured.
+test('axis x: a touch or mouse drag that starts inside a video or a data-no-swipe box neither drags, pages nor captures', () => {
+  const { pager, cards, log } = makeX();
+  const video = h('video', { controls: '' });
+  const box = h('div', { 'data-no-swipe': '' }, h('span', { class: 'inner' }, 'x'));
+  cards[0].append(h('div', { class: 'film-wrap' }, video), box);
+  let captured = null;
+  pager.el.setPointerCapture = (id) => { captured = id; };
+  const real = Date.now;
+  let t = real();
+  Date.now = () => t;
+  try {
+    for (const target of [video, box.querySelector('.inner')]) {
+      pager.el.dispatch('touchstart', { target, touches: [{ clientX: 300, clientY: 300 }] });
+      pager.el.dispatch('touchmove', { target, touches: [{ clientX: 240, clientY: 300 }] });
+      assert.equal(cards[0].classList.contains('deck-drag'), false, 'the card does not follow');
+      assert.equal(cards[0].style.transform || '', '');
+      t += 300;
+      pager.el.dispatch('touchend', { target, changedTouches: [{ clientX: 180, clientY: 300 }] });
+      assert.equal(pager.index(), 0, 'no page');
+      mouse(pager, 'pointerdown', 300, { target });
+      mouse(pager, 'pointermove', 240, { target });
+      assert.equal(captured, null, 'no capture: the scrub stays with the video');
+      mouse(pager, 'pointerup', 180, { target, buttons: 0 });
+      assert.equal(pager.index(), 0);
+    }
+    assert.deepEqual(log, []);
+    // the same drag on the card's text still swipes
+    pager.el.dispatch('touchstart', { target: cards[0], touches: [{ clientX: 300, clientY: 300 }] });
+    t += 300;
+    pager.el.dispatch('touchend', { target: cards[0], changedTouches: [{ clientX: 180, clientY: 300 }] });
+    assert.equal(pager.index(), 1);
+  } finally { Date.now = real; }
+  pager.destroy();
+});
