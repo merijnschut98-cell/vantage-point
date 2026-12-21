@@ -49,7 +49,7 @@ test('routeDots: clamped to 1 through 8', () => {
 
 test('the view: mountain, dots from state, gist, one primary, closed More', () => {
   const el = view(defaultState(), { partsDone: 3, partsTotal: 5 });
-  const imgs = el.querySelectorAll('img').filter((i) => /mountain\.webp/.test(i.getAttribute('src')));
+  const imgs = [...el.querySelectorAll('img')].filter((i) => /mountain\.webp/.test(i.getAttribute('src')));
   assert.equal(imgs.length, 1);
   assert.equal(el.querySelectorAll('.route-dot').length, 5);
   assert.equal(el.querySelectorAll('.route-dot.done').length, 3);

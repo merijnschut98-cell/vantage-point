@@ -51,7 +51,7 @@ const { voicePart } = await import('../src/ui/voicepart.js');
 const t = (k, ...a) => (typeof STRINGS.nl[k] === 'function' ? STRINGS.nl[k](...a) : STRINGS.nl[k]);
 const part = (seconds = 60) => ({ id: 'read', voice: { kind: 'read', text: 'Goedemorgen. | Drie punten.', seconds, measure: ['pauses', 'pace'], check: ['pauseAtMarks'], compare: 'previous' } });
 const mkApp = () => ({ t, lang: 'nl', state: defaultState(), setState(s) { this.state = s; } });
-const btn = (el, label) => el.querySelectorAll('button').find((b) => b.textContent.includes(label));
+const btn = (el, label) => [...el.querySelectorAll('button')].find((b) => b.textContent.includes(label));
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 test('a whole take: picture, one logged take, a URL that "Record again" and leaving both revoke, mic off', async () => {

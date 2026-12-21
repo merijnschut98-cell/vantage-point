@@ -74,7 +74,7 @@ const fakeApp = (state) => ({
 test('course home: one .standing panel above the start card, which holds exactly one .bubble', () => {
   const el = courseHome(fakeApp(defaultState()), 'eng');
   assert.equal(el.querySelectorAll('.standing').length, 1);
-  const kids = el.children;
+  const kids = [...el.children];
   const iStand = kids.findIndex((k) => k.classList.contains('standing'));
   const iCard = kids.findIndex((k) => k.classList.contains('course-today'));
   assert.ok(iStand >= 0 && iCard > iStand, 'panel above the card');

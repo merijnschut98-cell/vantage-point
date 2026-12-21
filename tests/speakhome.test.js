@@ -23,7 +23,7 @@ const render = (app) => { const root = document.createElement('div'); renderHome
 const fresh = () => ({ ...defaultState(), onboarded: true });
 const returning = () => ({ ...defaultState(), onboarded: true, ui: { andonIntro: true }, xpDays: { [TODAY]: 12 }, xp: 200 });
 const bandsOf = (root) => [...root.querySelectorAll('.band')];
-const kidsOf = (band) => band.children.filter((c) => !c.classList.contains('band-title'));
+const kidsOf = (band) => [...band.children].filter((c) => !c.classList.contains('band-title'));
 
 test('the four sections stay, in order, each with a heading', () => {
   const root = render(mkApp(returning()));
@@ -51,7 +51,7 @@ test('an action card has a title, one line and exactly one button; a row has ico
   for (const a of actions) {
     assert.ok(a.querySelector('.action-title'), `title in ${a.className}`);
     assert.ok(a.querySelector('.action-line'), `one line in ${a.className}`);
-    assert.equal(a.querySelectorAll('.btn').filter((b) => !b.classList.contains('btn-quiet')).length, 1, `one button in ${a.className}`);
+    assert.equal([...a.querySelectorAll('.btn')].filter((b) => !b.classList.contains('btn-quiet')).length, 1, `one button in ${a.className}`);
   }
   const rows = root.querySelectorAll('.row-card');
   assert.ok(rows.length >= 5, 'lesson, quick round, modules, challenge and real-life entries are rows');
@@ -122,7 +122,7 @@ test('a running programme lists the week\'s drills as buttons on its card (Merij
   const started = []; const app = mkApp({ ...returning(), programme: { start: TODAY, baseline: { drill: 'minute', promptId: 'x', lang: 'nl' } } });
   app.startDrill = (d) => started.push(d);
   const card = render(app).querySelector('.programme-card');
-  const btns = card.querySelectorAll('.prog-drills .btn');
+  const btns = [...card.querySelectorAll('.prog-drills .btn')];
   assert.equal(btns.length, 3);
   btns[0].click();
   assert.deepEqual(started, ['frame']);

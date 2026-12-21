@@ -23,7 +23,7 @@ test('cards are added in order and only the first is visible to assistive tech',
   assert.equal(pager.count(), 3);
   assert.equal(pager.index(), 0);
   assert.ok(pager.el.classList.contains('reel'));
-  const cards = pager.el.querySelectorAll('.reel-card');
+  const cards = [...pager.el.querySelectorAll('.reel-card')];
   assert.equal(cards.length, 3);
   assert.deepEqual(cards.map((c) => c.getAttribute('aria-hidden')), [null, 'true', 'true']);
   assert.deepEqual(cards.map((c) => c.hasAttribute('inert')), [false, true, true]);

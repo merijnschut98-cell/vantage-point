@@ -65,7 +65,7 @@ test('a miss still tells a medal or title earned on the way, as a quiet line, wi
   const el = wrap(c.nodes);
   assert.equal(el.querySelectorAll('.celebrate-big').length, 0);
   assert.deepEqual(plays, []);
-  const lines = el.querySelectorAll('.quiet-line').filter((x) => !x.className.includes('result-')).map((x) => x.textContent);
+  const lines = [...el.querySelectorAll('.quiet-line')].filter((x) => !x.className.includes('result-')).map((x) => x.textContent);
   assert.equal(lines.length, 2, 'title and medal as quiet lines');
   assert.match(c.summary, /Brons/);
 });
@@ -85,7 +85,7 @@ test('the test result card: the score leads, then the sentence, the count, and o
   for (const [res, word] of [[miss, 'Nog niet gehaald'], [pass, 'Toets gehaald']]) {
     const a = app();
     const card = testResultCard(a, res, { meta: META, spec: SPEC, subject: 'pm' });
-    const kids = card.children;
+    const kids = [...card.children];
     assert.ok(kids[0].classList.contains('result-score'), 'first child is the score');
     assert.equal(kids[0].querySelector('.result-figure').textContent, `${res.pct}%`);
     assert.ok(kids[0].querySelector('.result-bar'), 'the bar');
@@ -130,7 +130,7 @@ test('the goal line sits under the result on lessons too: ledByResult puts the l
 
 test('micro finish: the sentence comes before the XP, the goal is a quiet line', () => {
   const el = partFinish({ t, lang: 'nl', state: defaultState(), today: () => TODAY }, { index: 0, total: 4, doneBefore: 0, doneAfter: 1, xp: 4, goalReached: true, next: { title: 'kW en kWh' }, onNext() {}, onLater() {} }, { play: () => {} });
-  const kids = el.children;
+  const kids = [...el.children];
   const at = (sel) => kids.findIndex((k) => k.matches?.(sel));
   assert.ok(at('.part-title') < at('.part-xp'), 'sentence before XP');
   assert.ok(at('.part-ring') < at('.part-title'));

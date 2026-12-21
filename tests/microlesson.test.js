@@ -30,16 +30,16 @@ function fakeApp(state = defaultState()) {
 const params = { subject: 'eng', moduleId: 'eng.sample', lessonId: LESSON_ID };
 const withParts = (parts) => ({ ...defaultState(), courses: { ...defaultState().courses, eng: { ...defaultState().courses.eng, lessons: { [LESSON_ID]: { opened: 1, parts } } } } });
 const done = (...ids) => Object.fromEntries(ids.map((id, i) => [id, { ts: 100 + i, ok: true }]));
-const primary = (root) => root.querySelectorAll('.btn-primary').at(-1);
+const primary = (root) => [...root.querySelectorAll('.btn-primary')].at(-1);
 const bar = (root) => root.querySelector('.part-bar');
-const segs = (root) => bar(root).querySelectorAll('li');
+const segs = (root) => [...bar(root).querySelectorAll('li')];
 const label = (root) => root.querySelector('.part-bar-label').textContent;
 
 // Answers a quiz screen with the right answer for the sample's mc and best questions.
 const all = [...lessonNl.recall, ...lessonNl.practice, ...lessonNl.pre];
 function answerQuestion(root) {
   const q = all.find((x) => x.q === root.querySelector('.quiz-q').textContent);
-  const opt = root.querySelectorAll('.opt').find((o) => o.textContent === q.answer);
+  const opt = [...root.querySelectorAll('.opt')].find((o) => o.textContent === q.answer);
   opt.click();
 }
 // Plays screens until the quiz of the part is finished (read screens, then right answers and the review).
@@ -84,7 +84,7 @@ test('the part bar marks done parts as buttons that jump back without XP', async
   const root = document.createElement('div');
   renderLesson(app, params, root);
   await tick();
-  const jumps = root.querySelectorAll('button.part-jump');
+  const jumps = [...root.querySelectorAll('button.part-jump')];
   assert.equal(jumps.length, 2);
   assert.equal(jumps[0].getAttribute('aria-label'), `Terug naar microles 1: ${lessonNl.parts[0].title}`);
   jumps[0].click();
@@ -157,7 +157,7 @@ test('partBar: states, labels and the jump callback', () => {
   const parts = sampleLesson('nl').parts;
   const jumped = [];
   const el = partBar(t, parts, new Set(['push']), 1, (i) => jumped.push(i));
-  assert.deepEqual(el.querySelectorAll('li').map((l) => l.className), ['part part-done', 'part part-current', 'part part-todo', 'part part-todo']);
+  assert.deepEqual([...el.querySelectorAll('li')].map((l) => l.className), ['part part-done', 'part part-current', 'part part-todo', 'part part-todo']);
   assert.equal(el.querySelector('li.part-current').getAttribute('aria-current'), 'step');
   el.querySelector('button.part-jump').click();
   assert.deepEqual(jumped, [0]);
@@ -178,7 +178,7 @@ test('partBar: the wrapper carries the share done as --done, the label says "2 o
   assert.equal(partBar(t, five, new Set(['p0', 'p1']), 2).querySelector('.part-bar-label').textContent, '2 van 5');
   assert.match(partBar(t, five, new Set(), 0).getAttribute('style'), /--done:\s*0(;|$)/);
   assert.match(partBar(t, five, new Set(five.map((p) => p.id)), null).getAttribute('style'), /--done:\s*1(;|$)/);
-  const jumps = el.querySelectorAll('button.part-jump');
+  const jumps = [...el.querySelectorAll('button.part-jump')];
   assert.equal(jumps.length, 2);
   assert.ok(jumps.every((b) => b.getAttribute('aria-label')));
 });

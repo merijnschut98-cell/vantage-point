@@ -28,7 +28,7 @@ test('levelUp: scene, Ken howl rising, XP total at once under reduced motion, fl
   assert.ok(text(el).includes(t('levelDone')));
   assert.equal(text(find(el, 'levelup-xp-n')[0]), '140');
   assert.ok(find(el, 'flame-grow').length === 1);
-  const btns = el.querySelectorAll('button');
+  const btns = [...el.querySelectorAll('button')];
   assert.equal(btns.length, 2);
   assert.equal(text(btns[0]), t('reelNext'));
   assert.equal(text(btns[1]), t('levelTest'));

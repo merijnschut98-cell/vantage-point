@@ -36,7 +36,7 @@ test('the card says "2 of 24" for one milestone plus the Ken medal, and opens th
 
 test('the card shows the last three earned, newest first, undated milestones last', () => {
   const s = { ...old(), badges: { earlyWolf: 1.8e12, nightHowl: 1.9e12, packRunner: 1.85e12 } };
-  const minis = badgesCard(mkApp(s)).querySelectorAll('.badges-mini');
+  const minis = [...badgesCard(mkApp(s)).querySelectorAll('.badges-mini')];
   assert.deepEqual(minis.map((m) => m.getAttribute('data-id')), ['nightHowl', 'packRunner', 'earlyWolf']);
   assert.equal(badgesCard(mkApp(defaultState())).querySelectorAll('.badges-mini').length, 0);
 });
@@ -52,7 +52,7 @@ test('the card is on the course Progress view as well as the speaking one', () =
 
 test('the screen renders 24 badge buttons with names; a locked secret one is "Secret badge"', () => {
   const root = screen(mkApp(old()));
-  const btns = root.querySelectorAll('.badge-btn');
+  const btns = [...root.querySelectorAll('.badge-btn')];
   assert.equal(btns.length, BADGES.length);
   assert.equal(btns.length, 24);
   const label = (id) => btns.find((b) => b.getAttribute('data-id') === id).getAttribute('aria-label');
@@ -66,7 +66,7 @@ test('the screen renders 24 badge buttons with names; a locked secret one is "Se
 
 test('earned badges carry the earned class and a painting only where one exists', () => {
   const s = { ...old(), badges: { earlyWolf: 5000, firstWords: 6000 } };
-  const btns = screen(mkApp(s)).querySelectorAll('.badge-btn');
+  const btns = [...screen(mkApp(s)).querySelectorAll('.badge-btn')];
   const of = (id) => btns.find((b) => b.getAttribute('data-id') === id);
   assert.ok(of('earlyWolf').classList.contains('earned'));
   assert.equal(of('earlyWolf').querySelectorAll('img').length, 1);
@@ -114,7 +114,7 @@ test('the sheet for ken carries the kenMedal line, earned or not', () => {
 
 test('the sheet closes with its button and with Escape, and focus goes back to the badge', () => {
   const root = screen(mkApp(old()));
-  const btn = root.querySelectorAll('.badge-btn').find((b) => b.getAttribute('data-id') === 'earlyWolf');
+  const btn = [...root.querySelectorAll('.badge-btn')].find((b) => b.getAttribute('data-id') === 'earlyWolf');
   let focused = 0;
   btn.focus = () => { focused += 1; };
   btn.click();
@@ -157,7 +157,7 @@ test('five quick taps on Ken unlock Curious, with a toast, and the grid updates'
   } finally { Date.now = realNow; }
   assert.deepEqual(app.toasts, ['Badge unlocked: Curious']);
   assert.ok(app.state.badges.curious > 0);
-  const cur = root.querySelectorAll('.badge-btn').find((b) => b.getAttribute('data-id') === 'curious');
+  const cur = [...root.querySelectorAll('.badge-btn')].find((b) => b.getAttribute('data-id') === 'curious');
   assert.ok(cur.classList.contains('earned'));
   assert.equal(cur.getAttribute('aria-label'), 'Curious');
 });

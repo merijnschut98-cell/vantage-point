@@ -12,7 +12,7 @@ const qs = () => [
   { id: 'eng.fx.a#r0', q: 'Vraag een', options: ['juist', 'fout', 'x', 'y'], answer: 'juist', why: 'Waarom een' },
   { id: 'eng.fx.b#r0', q: 'Vraag twee', options: ['juist', 'fout', 'x', 'y'], answer: 'juist', why: 'Waarom twee' },
 ];
-const optText = (box) => box.querySelectorAll('.opt').map((o) => o.textContent);
+const optText = (box) => [...box.querySelectorAll('.opt')].map((o) => o.textContent);
 const next = (box) => box.querySelector('.sheet .btn-chunky').click();
 
 test('inline: answered question becomes a row, next question on the same box, no review or back', () => {
@@ -50,7 +50,7 @@ test('inline: a miss row is the question with a cross, the right answer and the 
   assert.ok(row.querySelector('.quiz-done-q .ico-x'));
   assert.ok(row.querySelector('.quiz-done-q').textContent.includes('Vraag een'));
   assert.ok(row.textContent.includes('juist'));
-  const why = row.querySelectorAll('p').find((p) => p.textContent === 'Waarom een');
+  const why = [...row.querySelectorAll('p')].find((p) => p.textContent === 'Waarom een');
   assert.ok(why && why.classList.contains('small'));
   assert.ok(!row.textContent.includes(tNl('quizYours', 'fout')), 'no "your answer" line: the row stays small');
 });
@@ -138,7 +138,7 @@ test('sheet: a right answer glows the option, then a sheet comes up with the XP 
   assert.ok(!/XP/.test(sheet.textContent), 'no per-question XP on the sheet');
   assert.ok(sheet.querySelector('img.guide').getAttribute('src').endsWith('cheer.webp'));
   assert.ok(sheet.querySelector('.btn-chunky').textContent.includes(tNl('reelNext')));
-  assert.ok(box.querySelectorAll('.opt').every((o) => o.disabled), 'the answered options are locked');
+  assert.ok([...box.querySelectorAll('.opt')].every((o) => o.disabled), 'the answered options are locked');
 });
 
 test('sheet: a wrong answer shakes the option and the sheet gives the why with Ken thinking', () => {
@@ -216,7 +216,7 @@ test('sheet: with the sheet up every control is dead and a second check press ch
   box.querySelectorAll('.opt').forEach((o) => o.click());
   check.click();
   assert.ok(box.querySelector('.sheet'));
-  assert.ok(box.querySelectorAll('button').filter((b) => !b.closest?.('.sheet') && !b.classList.contains('btn-chunky')).every((b) => b.disabled));
+  assert.ok([...box.querySelectorAll('button')].filter((b) => !b.closest?.('.sheet') && !b.classList.contains('btn-chunky')).every((b) => b.disabled));
   check.onclick?.();
   check.click();
   assert.deepEqual(seen, [1]);

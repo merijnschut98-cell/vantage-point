@@ -61,7 +61,7 @@ test('welcome: the last slide offers two choices, Aan de slag and Ik kijk rond',
   };
   const root = document.createElement('div');
   renderWelcome(app, {}, root);
-  const click = (label) => root.querySelectorAll('button').find((b) => b.textContent.trim() === label);
+  const click = (label) => [...root.querySelectorAll('button')].find((b) => b.textContent.trim() === label);
   click('Volgende').click();
   click('Volgende').click();
   assert.ok(click('Aan de slag'), 'start button');
