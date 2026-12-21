@@ -75,3 +75,21 @@ Only once the live app plays films from R2: delete the `films` bucket contents i
 ## Later: new films
 
 New films go straight to R2: `npx wrangler r2 object put vantage-films/<film id>/<nl or en>.mp4 --file <file> --content-type video/mp4 --remote`. Claude will update the film notes so builders upload there.
+
+### Upload a batch Claude sends as a zip
+
+Claude renders films in its cloud container and sends them as `films-out.zip` (folders `<film id>/nl.mp4` and `<film id>/en.mp4`). Unzip it, open a terminal in the folder that holds `films-out`, run `npx wrangler login` once, then:
+
+Windows (PowerShell):
+
+```
+Get-ChildItem films-out -Recurse -Filter *.mp4 | ForEach-Object { npx wrangler r2 object put "vantage-films/$($_.Directory.Name)/$($_.Name)" --file $_.FullName --content-type video/mp4 --remote }
+```
+
+Mac or Linux:
+
+```
+for f in films-out/*/*.mp4; do npx wrangler r2 object put "vantage-films/${f#films-out/}" --file "$f" --content-type video/mp4 --remote; done
+```
+
+Each file prints "Upload complete". Spot check one in the browser (`https://pub-<letters>.r2.dev/<film id>/nl.mp4`), then tell Claude "films uploaded". Uploading the same file again simply overwrites it, so a run that stops halfway can be repeated.
