@@ -56,13 +56,18 @@ const at = (root) => cardsOf(root).findIndex((c) => c.getAttribute('aria-hidden'
 const cur = (root) => cardsOf(root)[at(root)];
 const key = (k) => document.dispatchEvent('keydown', { key: k });
 const hint = (root) => root.querySelector('.reel-hint').textContent;
-// Answers every question of the card on screen with the right answer (the sample's mc and best questions).
+// Every direct .opt click on a question card runs under reduced motion: the flip is then immediate.
+const still = (fn) => { const mm = window.matchMedia; window.matchMedia = (q) => ({ matches: /reduce/.test(q) }); try { return fn(); } finally { window.matchMedia = mm; } };
+const frontQ = (card) => { const n = card.querySelector('.fc-front .quiz-q'); return n ? all.find((x) => x.q === n.textContent) : null; };
+// true when the front on screen is the card's last question ("Vraag k van n"; a single question has no counter)
+const lastFront = (card) => { const c = card.querySelector('.fc-front .fc-count'); const m = c && c.textContent.match(/(\d+) van (\d+)/); return !m || m[1] === m[2]; };
+const tap = (card, text) => still(() => [...card.querySelectorAll('.opt')].find((o) => o.textContent.startsWith(text)).click());
+const right = (card) => tap(card, frontQ(card).answer);
+const miss = (card) => { const q = frontQ(card); tap(card, q.options.find((o) => o !== q.answer)); tap(card, q.answer); };
+const nextQ = (card) => card.querySelector('.reel-next').click(); // on a back with a later question: that question's front
+// Answers every question of the card on screen right at the first try (the sample's mc and best questions).
 function answerAll(card) {
-  for (let i = 0; i < 10 && card.querySelector('.quiz-q'); i++) {
-    const q = all.find((x) => x.q === card.querySelector('.quiz-q').textContent);
-    [...card.querySelectorAll('.opt')].find((o) => o.textContent === q.answer).click();
-    card.querySelector('.sheet .btn-chunky')?.click(); // the answer sheet's button goes on to the next question
-  }
+  for (let i = 0; i < 10 && frontQ(card); i++) { const last = lastFront(card); right(card); if (last) return; nextQ(card); }
 }
 
 test('a fresh pilot lesson is a reel: one part bar, no dots, one card per reelCards card, the guess first', async () => {
@@ -98,7 +103,7 @@ test('Focus 4: the guess card blocks forward until every guess is given, the que
   assert.equal(at(root), 1, 'back always works, also from the first question');
 });
 
-test('answering a part fills its segment, the next card opens with the strip, and the old question card keeps its rows', async () => {
+test('answering a part fills its segment, the next card opens clean, and the question card keeps its last back', async () => {
   const { app } = fakeApp();
   const root = await open(app);
   cur(root).querySelector('.opt').click();
@@ -107,22 +112,20 @@ test('answering a part fills its segment, the next card opens with the strip, an
   assert.equal(root.querySelectorAll('.part-done').length, 0);
   answerAll(quiz);
   assert.equal(root.querySelectorAll('.part-done').length, 1, 'the segment fills when the micro lesson is done');
-  assert.equal(app.state.xp, 4);
-  assert.equal(quiz.querySelectorAll('.quiz-done-row').length, 2);
+  assert.equal(app.state.xp, 4, 'two cards, 2 XP each');
+  assert.equal(quiz.querySelectorAll('.quiz-done-row').length, 0);
   key('PageDown');
   assert.equal(at(root), 3);
-  const strip = cur(root).querySelector('.reel-strip');
-  assert.ok(strip, 'the strip');
-  assert.match(strip.textContent, /\+4 XP/);
+  assert.equal(cur(root).querySelector('.reel-strip'), null, 'no strip without a badge or goal');
   assert.equal(root.querySelector('.part-finish'), null);
   assert.equal(root.querySelector('.part-later-btn'), null, 'no Later');
   key('ArrowLeft');
   assert.equal(at(root), 2);
-  assert.equal(cur(root).querySelectorAll('.quiz-done-row').length, 2, 'the answered rows, not fresh options');
+  assert.ok(cur(root).querySelector('.fc-back'), 'the last back is still shown');
   assert.equal(cur(root).querySelectorAll('.opt').length, 0);
 });
 
-test('Focus 1: resuming after part 1 starts on part 2, with part 1 filled and its question card read-only with the answers', async () => {
+test('Focus 1: resuming after part 1 starts on part 2, with part 1 filled and its question card practice (no XP, nothing stored)', async () => {
   const { app } = fakeApp(withParts(done('push')));
   const root = await open(app);
   assert.equal(at(root), firstCardOf(reelCards(lessonNl, { filmMain: false }), 1));
@@ -131,11 +134,15 @@ test('Focus 1: resuming after part 1 starts on part 2, with part 1 filled and it
   assert.equal(at(root), firstCardOf(reelCards(lessonNl, { filmMain: false }), 0), 'tapping a done segment jumps to its first card');
   key('PageDown');
   const q = cur(root);
-  assert.ok(q.querySelector('.quiz-recap'));
-  assert.equal(q.querySelectorAll('.opt').length, 0);
-  assert.match(q.textContent, /De duw/);
+  assert.ok(q.querySelectorAll('.opt').length > 0, 'options, not a recap');
+  const state = app.state;
   key('PageDown');
-  assert.equal(at(root), 3, 'a recap is not locked');
+  assert.equal(at(root), 3, 'a practice card is not locked');
+  key('ArrowLeft');
+  right(cur(root));
+  assert.ok(cur(root).querySelector('.fc-back'));
+  assert.equal(cur(root).querySelector('.fc-xp'), null, 'no XP chip');
+  assert.equal(app.state, state, 'nothing stored');
 });
 
 test('Focus 2: a passed lesson starts at the top and its question cards can be answered again, without XP', async () => {
@@ -146,10 +153,11 @@ test('Focus 2: a passed lesson starts at the top and its question cards can be a
   cur(root).querySelector('.opt').click();
   key('PageDown'); key('PageDown');
   assert.ok(cur(root).querySelectorAll('.opt').length > 0, 'fresh options');
-  assert.equal(cur(root).querySelector('.quiz-recap'), null);
   const xp = app.state.xp;
   answerAll(cur(root));
   assert.equal(app.state.xp, xp);
+  assert.equal(root.querySelectorAll('.fc-xp').length, 0, 'no XP chip anywhere');
+  assert.equal(app.state.courses.eng.lessons[LESSON_ID].again, undefined);
   key('PageDown');
   assert.equal(at(root), 3);
   assert.equal(cur(root).querySelector('.reel-strip'), null, 'nothing to show without XP');
@@ -189,8 +197,9 @@ test('the last part ends in the lesson card with the bonus', async () => {
   key('PageDown');
   const card = cur(root).querySelector('.lesson-done');
   assert.ok(card);
-  assert.match(card.textContent, /\+3 XP · \+5 bonus/);
+  assert.equal(app.state.xp, 7, '2 for the card, 5 bonus');
   assert.ok(app.state.courses.eng.lessons[LESSON_ID].passed);
+  assert.equal(app.state.courses.eng.lessons[LESSON_ID].again, undefined);
   assert.equal(root.querySelector('.part-finish'), null);
 });
 
@@ -500,29 +509,25 @@ test('deck: a missing painting falls back to the module, then the mountain, then
   assert.equal(seen[seen.length - 2], 'brand/mountain.webp');
 });
 
-test('deck: a forward swipe or key while the answer sheet is up does what the sheet button does; the card stays', async () => {
+test('deck: a forward swipe or key on a flipped card brings the next question; the card stays; after the last one it pages', async () => {
   const { app } = fakeApp();
   const root = await open(app);
   cur(root).querySelector('.opt').click();
   key('ArrowRight'); key('ArrowRight');
   const card = cur(root);
   const q1 = card.querySelector('.quiz-q').textContent;
-  const q = all.find((x) => x.q === q1);
-  [...card.querySelectorAll('.opt')].find((o) => o.textContent === q.answer).click();
-  assert.ok(card.querySelector('.answer-sheet'), 'the sheet is up');
+  right(card);
+  assert.ok(card.querySelector('.fc-back'), 'flipped');
   swipeLeft(root);
   assert.equal(at(root), 2, 'the card stays');
-  assert.equal(card.querySelector('.answer-sheet'), null, 'the sheet went, as with its button');
-  assert.notEqual(card.querySelector('.quiz-q').textContent, q1, 'the next question');
+  assert.ok(card.querySelector('.fc-front'), 'the next question');
+  assert.notEqual(card.querySelector('.quiz-q').textContent, q1);
   assert.equal(hint(root), '', 'no "answer first" hint: the gesture was taken');
-  const q2 = all.find((x) => x.q === card.querySelector('.quiz-q').textContent);
-  [...card.querySelectorAll('.opt')].find((o) => o.textContent === q2.answer).click();
-  assert.ok(card.querySelector('.answer-sheet'));
-  key('ArrowRight');
-  assert.equal(card.querySelector('.answer-sheet'), null, 'the last sheet closes on the key');
+  right(card);
+  assert.ok(card.querySelector('.fc-back'));
   assert.equal(at(root), 2, 'still on the card: Verder shows');
   key('ArrowRight');
-  assert.equal(at(root), 3, 'the next key goes on');
+  assert.equal(at(root), 3, 'after the last one the key pages');
 });
 
 test('deck: the progress line grows from where it was when a micro lesson is done', async () => {
@@ -536,4 +541,92 @@ test('deck: the progress line grows from where it was when a micro lesson is don
   const wrap = root.querySelector('.part-bar-wrap');
   assert.ok(wrap.classList.contains('grow'));
   assert.match(wrap.getAttribute('style'), /--grow-from: 0\.5/);
+});
+
+test('a retry earns 1 XP for that card and the lesson record lists it in again.q', async () => {
+  const { app } = fakeApp();
+  const root = await open(app);
+  cur(root).querySelector('.opt').click();
+  key('PageDown'); key('PageDown');
+  const card = cur(root);
+  miss(card);
+  assert.match(card.querySelector('.fc-xp').textContent, /\+1 XP/);
+  assert.match(card.textContent, new RegExp(t('fcComesBack').slice(0, 20)));
+  nextQ(card);
+  right(card);
+  assert.equal(app.state.xp, 3);
+  assert.deepEqual(app.state.courses.eng.lessons[LESSON_ID].again, { q: ['eng.sample.grid#r0'], got: [], lost: [] });
+});
+
+test('a badge or goal line still opens the next card; a plain part opens it clean', async () => {
+  const base = defaultState();
+  const { app } = fakeApp({ ...base, dailyGoal: { xp: 20, ts: 0 }, xpDays: { '2026-12-16': 16 } });
+  const root = await open(app);
+  cur(root).querySelector('.opt').click();
+  key('PageDown'); key('PageDown');
+  answerAll(cur(root));
+  key('PageDown');
+  const strip = cur(root).querySelector('.reel-strip');
+  assert.ok(strip, 'the strip');
+  assert.ok(strip.querySelector('.part-goal'));
+  assert.equal(strip.querySelector('.part-xp'), null);
+});
+
+test('the part-done line and cue are on the question card, not on a strip', async () => {
+  const { app } = fakeApp();
+  const root = await open(app);
+  cur(root).querySelector('.opt').click();
+  key('PageDown'); key('PageDown');
+  const card = cur(root);
+  assert.equal(card.querySelector('.part-live').textContent, '');
+  answerAll(card);
+  assert.equal(card.querySelector('.part-live').textContent, t('partDoneLive', 1, 4));
+});
+
+test('a replayed part sets no part-done line', async () => {
+  const { app } = fakeApp(withParts(done('push', 'kwh', 'phases', 'peak'), { passed: 1 }));
+  const root = await open(app);
+  root.querySelector('.opt').click();
+  key('PageDown'); key('PageDown');
+  answerAll(cur(root));
+  assert.equal(cur(root).querySelector('.part-live').textContent, '');
+});
+
+test('a micro lesson left halfway starts over clean: a missed card gets a fresh first try worth 2 XP and nothing was stored (D10)', async () => {
+  const { app } = fakeApp();
+  const root = await open(app);
+  cur(root).querySelector('.opt').click();
+  key('PageDown'); key('PageDown');
+  miss(cur(root));
+  assert.match(cur(root).querySelector('.fc-xp').textContent, /\+1 XP/);
+  root.querySelector('.icon-btn').click(); // the cross: back to the trail
+  assert.ok(root.querySelector('.lesson-trail'));
+  const rec = app.state.courses.eng.lessons[LESSON_ID] || {};
+  assert.equal(app.state.xp, 0);
+  assert.equal(rec.parts, undefined);
+  assert.equal(rec.again, undefined);
+  root.querySelector('.trail-go').click();
+  assert.equal(at(root), 0, 'the guess card first');
+  for (let i = 0; i < 4 && !cur(root).classList.contains('quiz-pane'); i++) key('PageDown');
+  const card = cur(root);
+  assert.ok(card.querySelector('.fc-front'));
+  assert.equal(card.querySelector('.fc-wrong'), null);
+  assert.equal(card.querySelector('.fc-back'), null);
+  answerAll(card);
+  assert.equal(app.state.xp, 4);
+  assert.equal(app.state.courses.eng.lessons[LESSON_ID].again, undefined);
+});
+
+test('a module outside the pilot never gets cards', async () => {
+  const { app } = fakeApp();
+  const root = await openTrail(app, 'eng.sample');
+  for (let i = 0; i < 40 && !root.querySelector('.part-finish'); i++) {
+    if (root.querySelector('.quiz-card')) { const q = all.find((x) => x.q === root.querySelector('.quiz-q').textContent); [...root.querySelectorAll('.opt')].find((o) => o.textContent === q.answer).click(); }
+    else if (root.querySelector('.quiz-review')) { assert.ok(root.querySelector('.quiz-review')); root.querySelector('.quiz-review .btn-primary').click(); }
+    else if (root.querySelector('.pre-card') && root.querySelector('.opt')) root.querySelector('.opt').click();
+    else [...root.querySelectorAll('.btn-primary')].at(-1).click();
+    await tick();
+  }
+  assert.equal(app.state.xp, 4);
+  assert.equal(app.state.courses.eng.lessons[LESSON_ID].again, undefined);
 });

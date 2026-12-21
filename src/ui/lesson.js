@@ -3,7 +3,8 @@
 import { exitTarget, nextParams, FROM_MODULE } from '../core/moduleexit.js';
 import { h } from './dom.js';
 import { ico } from './icons.js';
-import { renderQuiz, quizRecap } from './quiz.js';
+import { renderQuiz } from './quiz.js';
+import { renderFlashQuiz } from './flashquiz.js';
 import { celebration, ledByResult, goalRing } from './flairui.js';
 import { applyLesson, applyPart, partQuiz, partDone, partsDone, nextPart, markOpened, openerDue, markLevelSeen, openerToShow, openerWithin, lessonEndNext, savePlanDraft, commitPlanDraft, newPlanId, lessonPhases, filmIsMain, filmAtEnd, picturesAfter, lessonSteps, lessonQuiz, guessFeedback, lessonBack, paragraphs, linkTerms, glossary } from '../core/course.js';
 import { metaOf, placeOf, loadOpeners, loadPictures } from '../content/courses/index.js';
@@ -23,6 +24,7 @@ import { sceneFor, FALLBACK_SCENE } from '../core/scenes.js';
 import { guideSays } from './guide.js';
 import { badgeName } from '../core/badges.js';
 import { goalProgress } from '../core/flair.js';
+import { CARD_XP } from '../core/micro.js';
 import { cheerOn, play as playCue } from '../core/sound.js';
 import { voicePart } from './voicepart.js';
 import { unclearKey, hasUnclear, markUnclear } from '../core/unclear.js';
@@ -516,7 +518,11 @@ export function renderLesson(app, params, root) {
       const stale = new Set(); // film and voice cards left behind: built fresh when he comes back
       const unlocked = new Set();
       const nextBtns = {};
-      const strips = {}; // card index -> what the micro lesson before it earned
+      const strips = {}; // card index -> a badge or the goal the micro lesson before it reached
+      const ctl = {}; // card index -> what renderFlashQuiz returned ({ next() })
+      const lives = {}; // card index -> the part-done line of its question card
+      let runXp = 0; // XP earned since this reel opened
+      const replayMisses = []; // questions below full card XP, answered on a replay
       let lastRes = null;
       let barEl = null;
       let barDone = doneAtOpen.size; // the parts done when the line was last drawn: it grows from there
@@ -567,44 +573,34 @@ export function renderLesson(app, params, root) {
       const stripNode = (s) => {
         const goal = s.goalReached ? goalProgress(app.state, app.today()) : null;
         return h('div', { class: 'reel-strip' },
-          s.xp > 0 ? h('p', { class: 'xp-line part-xp' }, `+${s.xp} XP`) : null,
           ...s.badges.map((id) => h('p', { class: 'quiet-line small part-badge' }, t('badgeUnlocked', badgeName(t, id)))),
-          goal ? h('p', { class: 'part-goal quiet-line small' }, goalRing(t, goal, { small: true }), h('span', {}, t('goalReached'))) : null,
-          h('p', { class: 'sr', 'aria-live': 'polite' }, t('partDoneLive', s.index + 1, parts.length, s.xp)));
+          goal ? h('p', { class: 'part-goal quiet-line small' }, goalRing(t, goal, { small: true }), h('span', {}, t('goalReached'))) : null);
       };
-      const attachStrip = (i) => {
-        const s = strips[i];
-        els[i].prepend(stripNode(s));
-        if (!s.cued) { s.cued = true; try { if (cheerOn(app.state.settings)) playCue('part', app.state.settings); } catch { /* no sound */ } }
-      };
+      const attachStrip = (i) => { els[i].prepend(stripNode(strips[i])); };
 
-      // A micro lesson's questions are answered: record it, unlock the card, fill the segment; what it earned
-      // opens the next card as a strip. The last card is the lesson's done card.
-      function partAnswered(i, pidx, firstTry, sure) {
+      // A micro lesson's questions are answered: record it, unlock the card, fill the segment. A badge or the goal
+      // opens the next card as a strip; the part-done line and cue ride on the question card itself.
+      function partAnswered(i, pidx, firstTry, sure, cardList) {
         const before = app.state;
-        const res = applyPart(before, { subject, lessonId: lesson.id, partId: parts[pidx].id, partIds, firstTry, sure, lang: app.lang }, app.today(), Date.now());
+        const res = applyPart(before, { subject, lessonId: lesson.id, partId: parts[pidx].id, partIds, firstTry, sure, lang: app.lang, cards: cardList }, app.today(), Date.now());
         saveResult(before, res.state);
         lastRes = res;
+        runXp += res.xp;
         unlock(i);
         refreshBar();
         // the question he was on is gone: a keyboard or screen reader user lands on Verder, not on the page body
         const a = typeof document !== 'undefined' ? document.activeElement : null;
         if (nextBtns[i] && (!a || a === document.body || !a.isConnected) && typeof nextBtns[i].focus === 'function') nextBtns[i].focus({ preventScroll: true });
+        if (!passedAtOpen && !doneAtOpen.has(partIds[pidx]) && !res.lessonDone) {
+          if (lives[i]) lives[i].textContent = t('partDoneLive', pidx + 1, parts.length);
+          try { if (cheerOn(app.state.settings)) playCue('part', app.state.settings); } catch { /* no sound */ }
+        }
         const badges = res.badges || [];
-        if (cards[i + 1] && cards[i + 1].kind !== 'done' && cards[i + 1].kind !== 'again' && (res.xp > 0 || badges.length || res.goalReached)) {
-          strips[i + 1] = { index: pidx, xp: res.xp, badges, goalReached: res.goalReached, cued: false };
+        if (cards[i + 1] && cards[i + 1].kind !== 'done' && cards[i + 1].kind !== 'again' && (badges.length || res.goalReached)) {
+          strips[i + 1] = { index: pidx, badges, goalReached: res.goalReached };
           if (built.has(i + 1)) attachStrip(i + 1);
         }
       }
-
-      // After an answer the newest feedback row goes to the top of the card, the next question under it (a scroll away
-      // when the card is short: the feedback is read first).
-      const showLatest = (el) => {
-        const rows = el.querySelectorAll('.quiz-done-row');
-        const last = rows[rows.length - 1];
-        if (!last || typeof last.getBoundingClientRect !== 'function') return;
-        el.scrollTop += last.getBoundingClientRect().top - el.getBoundingClientRect().top - 8;
-      };
 
       function build(i) {
         if (built.has(i)) return;
@@ -618,7 +614,7 @@ export function renderLesson(app, params, root) {
         let row = null;
         if (c.kind !== 'done') {
           const prevBtn = i > 0 ? h('button', { type: 'button', class: 'btn btn-quiet reel-prev', onclick: () => pager.prev() }, ico('chevron-left'), ' ', t('reelBack')) : null;
-          const nextBtn = h('button', { type: 'button', class: 'btn btn-chunky reel-next', hidden: locked, onclick: () => pager.next() }, t('reelNext'));
+          const nextBtn = h('button', { type: 'button', class: 'btn btn-chunky reel-next', hidden: locked, onclick: () => { if (ctl[i] && ctl[i].next()) return; pager.next(); } }, t('reelNext'));
           nextBtns[i] = nextBtn;
           row = h('div', { class: 'reel-row' }, prevBtn, nextBtn);
         }
@@ -650,17 +646,22 @@ export function renderLesson(app, params, root) {
         } else if (c.kind === 'quiz') {
           el.classList.add('quiz-pane');
           const questions = partQuizFor(lesson, c.part, mod, guesses);
-          if (!answerable(c.part)) body.push(quizRecap(app, questions));
-          else {
-            const box = h('div', { class: 'quiz-box' });
-            body.push(box);
-            renderQuiz(app, {
-              questions, termsOf: () => terms, inline: true,
-              onProgress: () => { Promise.resolve().then(() => showLatest(el)); },
-              onClosed: () => { if (nextBtns[i] && typeof nextBtns[i].focus === 'function') nextBtns[i].focus({ preventScroll: true }); },
-              onDone: (firstTry, sure) => { partAnswered(i, c.part, firstTry, sure); Promise.resolve().then(() => showLatest(el)); },
-            }, box);
-          }
+          const first = !passedAtOpen && !doneAtOpen.has(partIds[c.part]);
+          const gatedCard = answerable(c.part);
+          const box = h('div', { class: 'quiz-box' });
+          const live = h('p', { class: 'sr part-live', 'aria-live': 'polite' });
+          lives[i] = live;
+          body.push(box, live);
+          ctl[i] = renderFlashQuiz(app, {
+            questions, termsOf: () => terms,
+            stakeOf: () => (first ? 'earn' : 'none'), comesBack: first,
+            onCard: passedAtOpen ? (r) => { if (r.xp < CARD_XP) replayMisses.push(r.q); } : null,
+            onFace: ({ face, first: firstTry }) => {
+              el.classList.toggle('fc-petrol', face === 'back' && !!firstTry);
+              if (nextBtns[i]) nextBtns[i].hidden = gatedCard && face === 'front';
+            },
+            onDone: (r) => { if (gatedCard) partAnswered(i, c.part, r.firstTry, r.sure, r.cards); },
+          }, box);
         } else if (c.kind === 'again') {
           el.classList.add('again-card');
         } else {
@@ -681,21 +682,12 @@ export function renderLesson(app, params, root) {
         if (strips[i]) attachStrip(i);
       }
 
-      // The answer sheet is up: a forward swipe or key does what its button does (the next question, or on the
-      // last one the sheet goes and Verder shows); the card stays. Verder itself is never taken.
-      const sheetBtn = (i) => {
-        const b = els[i] && els[i].querySelector('.answer-sheet .btn-chunky');
-        return b && !b.disabled ? b : null;
-      };
+      // A flipped card with a later question: a forward swipe or key does what Verder does (the next question);
+      // the card stays. After the last one it pages.
       pager = reelPager(app, {
         axis: 'x',
         skip: (i) => cards[i].kind === 'again', // Task 17 replaces this predicate
-        beforeNext(i) {
-          const b = sheetBtn(i);
-          if (!b) return false;
-          b.click();
-          return true;
-        },
+        beforeNext: (i) => !!(ctl[i] && ctl[i].next()),
         onLeave(i) {
           // a film never plays on under another card, a recording stops with its card
           closeFilms();
