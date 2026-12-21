@@ -145,7 +145,18 @@ test("an old client's merge keeps one side's again whole; the next new merge cle
   let cloud = syncable(a);
   const b = reloadOld(withLesson({ opened: 2, again: { q: [A, B], got: [], lost: [] } }));
   ({ cloud } = syncOld(b, cloud));
+  assert.deepEqual(cloud.courses.eng.lessons[ID].again, { q: [A, B], got: [], lost: [] }, 'the old client keeps its own side whole');
   const healed = mergeStates(a, cloud).courses.eng.lessons[ID].again;
+  assert.deepEqual(healed, { q: [B, A], got: [A], lost: [] }, 'q is sorted by the merge');
   assert.deepEqual(cleanAgain(healed), healed);
-  assert.ok(healed.q.includes(A));
+});
+
+test('a poisoned again passed on by an old client is cleaned by the next new merge', () => {
+  const A = 'eng.sample.grid#r1';
+  const a = withLesson({ opened: 1, again: { q: [A], got: [A], lost: [] } });
+  let cloud = syncable(a);
+  const b = reloadOld(withLesson({ opened: 2, again: { q: [A, '<b>', 5], got: 7 } }));
+  ({ cloud } = syncOld(b, cloud));
+  assert.deepEqual(cloud.courses.eng.lessons[ID].again, { q: [A, '<b>', 5], got: 7 }, 'the old client passes it on untouched');
+  assert.deepEqual(mergeStates(a, cloud).courses.eng.lessons[ID].again, { q: [A], got: [A], lost: [] });
 });
