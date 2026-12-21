@@ -1,7 +1,7 @@
 // Shared Anthropic SDK call for browser use with the user's own key.
 // The SDK is lazy-loaded so the app (and tests) work without it.
 
-export const SDK_URL = 'https://esm.sh/@anthropic-ai/sdk@0.133.0';
+export const SDK_URL = '../vendor/anthropic.js';
 
 const defaultLoadSdk = () => import(/* @vite-ignore */ SDK_URL);
 

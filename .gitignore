@@ -10,3 +10,6 @@ films-out/
 e2e/out/
 e2e/out-*/
 .scratch/
+
+# build tools for the vendored SDKs
+scripts/vendor/node_modules
