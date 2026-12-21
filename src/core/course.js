@@ -3,7 +3,9 @@
 import { updateStreak, reconcileStreak, dayKey } from './progress.js';
 import { isoWeekKey } from './boss.js';
 import { scheduleCourseReview, dueCount, maintenanceQuestion, reviewCapOf, reviewsLeft, OWNED_BOX } from './coursereview.js';
-import { lessonOf, moduleOf, MODULES, TRACKS, topicsOf, placeOf } from '../content/courses/index.js';
+import { lessonOf, moduleOf, MODULES, TRACKS, topicsOf, placeOf, isRetiring } from '../content/courses/index.js';
+import { liveLessons, isLive, topicsView } from './idalias.js';
+import { canonical, ALIAS_WAVES } from '../content/courses/aliases.js';
 import { mapFor } from '../content/courses/maps/index.js';
 import { TEXT_FIRST_FILMS } from '../content/courses/films/textfirst.js';
 import { upcoming } from './realweek.js';
@@ -357,7 +359,7 @@ export function resumeLesson(state, subject, modules = MODULES) {
 // alone would put Portfolio before Agile; without a map, an Instap module
 // late in the course list (another track) still comes before any Specialist.
 export function roadOrder(subject, modules = MODULES) {
-  const own = modules.filter((m) => m.subject === subject);
+  const own = modules.filter((m) => m.subject === subject && !isRetiring(m));
   const map = mapFor(subject);
   const road = [...new Set(map ? (map.routes || []).flat() : [])].map((id) => own.find((m) => m.id === id)).filter(Boolean);
   const onMap = (id) => { const i = map ? map.places.findIndex((p) => p.module === id) : -1; return i < 0 ? own.length : i; };
@@ -498,31 +500,31 @@ export function reviewsToday(state, subject, today) {
 }
 export const reviewsLeftToday = (state, subject, today) => reviewsLeft(reviewCapOf(state.settings), reviewsToday(state, subject, today));
 // What the due card and a session can show: capped by what is left of today's limit.
-export const dueNow = (state, subject, lang, today) => dueCount(state.courseReviews || {}, today, subject, lang, reviewsLeftToday(state, subject, today));
+export const dueNow = (state, subject, lang, today, modules = MODULES) => dueCount(state.courseReviews || {}, today, subject, lang, reviewsLeftToday(state, subject, today), modules);
 // What is due in all, limit or not (the quiet "n wachten").
-export const dueWaiting = (state, subject, lang, today) => dueCount(state.courseReviews || {}, today, subject, lang);
+export const dueWaiting = (state, subject, lang, today, modules = MODULES) => dueCount(state.courseReviews || {}, today, subject, lang, Infinity, modules);
 // "Vandaag overslaan": the reviews stay due and untouched; only today's next step changes.
 export const dueSkipped = (state, subject, today) => ((((state.courses || {})[subject]) || {}).dueSkip) === today;
 // What the guide's light counts: nothing once he skipped today (the card is quiet too).
-export const dueSignal = (state, subject, lang, today) => (dueSkipped(state, subject, today) ? 0 : dueNow(state, subject, lang, today));
+export const dueSignal = (state, subject, lang, today, modules = MODULES) => (dueSkipped(state, subject, today) ? 0 : dueNow(state, subject, lang, today, modules));
 export function skipDueToday(state, subject, today) {
   return withSubject(state, subject, (c) => ({ ...c, dueSkip: today }));
 }
 
 // One next thing per course, deterministic for a state and day.
-export function courseTodayPick(state, subject, lang, today, modules = MODULES) {
+export function courseTodayPick(state, subject, lang, today, modules = MODULES, waves = ALIAS_WAVES) {
   const reviews = state.courseReviews || {};
   // Where he left off: a lesson he opened and did not finish comes back first (v16).
   const back = resumeLesson(state, subject, modules);
   if (back) return withPart(state, placed({ reason: 'lesson', why: 'resume', ...back }, modules), modules);
   // A plan follow-up is quick and time-sensitive: first.
-  const plan = openPlans(state, subject, today)[0];
+  const plan = openPlans(state, subject, today, modules)[0];
   if (plan) return { reason: 'apply', planId: plan.id, lessonId: plan.lessonId, moduleId: moduleOf(plan.lessonId) };
   // A real event within two days with a topic in this course: refresh it.
-  const prep = prepPick(state, subject, lang, today, modules);
+  const prep = prepPick(state, subject, lang, today, modules, waves);
   if (prep) return prep;
   // Skipped today (v18): the reviews wait, the lesson comes first. The daily limit also caps the count.
-  const due = dueSignal(state, subject, lang, today);
+  const due = dueSignal(state, subject, lang, today, modules);
   if (due >= 5) return { reason: 'due', count: due };
   const rec = nextCourseLesson(state, subject, modules);
   // v18 T2 (ruling 1): a practice test he never took, before a lesson that starts on
@@ -547,7 +549,7 @@ export function courseTodayPick(state, subject, lang, today, modules = MODULES) 
   if (say) return { reason: 'sayIt', ...say };
   if (due) return { reason: 'due', count: due };
   const last = (((state.courses || {})[subject]) || {}).lastMaintenance || null;
-  const keep = maintenanceQuestion(reviews, today, subject, lang, last);
+  const keep = maintenanceQuestion(reviews, today, subject, lang, last, modules);
   if (keep) return { reason: 'maintain', questionId: keep };
   return { reason: 'done' };
 }
@@ -556,11 +558,14 @@ export function courseTodayPick(state, subject, lang, today, modules = MODULES) 
 // first (owned last), then soonest due, then id. None when fewer than three.
 export function prepQuestions(state, event, lang, today, max = 5, modules = MODULES) {
   const reviews = state.courseReviews || {};
+  const lives = new Map();
+  const live = (sub) => { if (!lives.has(sub)) lives.set(sub, liveLessons(sub, modules)); return lives.get(sub); };
   const ids = ((event && event.topics) || []).flatMap((mid) => {
     const meta = modules.find((m) => m.id === mid);
     if (!meta) return [];
     const lessons = passedIn(state, meta.subject);
     return meta.lessons.filter((id) => lessons[id] && lessons[id].passed)
+      .filter((id) => isLive({ lessonId: id }, meta.subject, modules, live(meta.subject)))
       .flatMap((id) => Array.from({ length: (meta.questions || {})[id] || 0 }, (_, i) => `${id}#r${i}`));
   });
   if (ids.length < PREP_MIN) return [];
@@ -570,11 +575,11 @@ export function prepQuestions(state, event, lang, today, max = 5, modules = MODU
     .slice(0, max).map((x) => x.id);
 }
 
-function prepPick(state, subject, lang, today, modules) {
+function prepPick(state, subject, lang, today, modules, waves = ALIAS_WAVES) {
   const prepped = (((state.courses || {})[subject]) || {}).prepped || [];
   for (const ev of upcoming(state.events || [], today)) {
     if (shiftDay(today, PREP_DAYS) < ev.date) break;
-    const topics = (ev.topics || []).filter((id) => modules.some((m) => m.id === id && m.subject === subject));
+    const topics = topicsView(ev, waves, modules).filter((id) => modules.some((m) => m.id === id && m.subject === subject));
     if (!topics.length || prepped.includes(ev.id)) continue;
     const questionIds = prepQuestions(state, { ...ev, topics }, lang, today, 5, modules);
     if (questionIds.length) return { reason: 'prep', eventId: ev.id, moduleId: topics[0], questionIds, eventText: ev.text };
@@ -720,7 +725,7 @@ export function questionById(modules, questionId) {
 
 // Progress per course: owned modules per track, due now, sessions per day for
 // the last 14 days (today last), and the latest situations.
-export function courseSummary(state, subject, lang, today, modules = MODULES) {
+export function courseSummary(state, subject, lang, today, modules = MODULES, waves = ALIAS_WAVES) {
   const mods = modules.filter((m) => m.subject === subject);
   const tracks = (TRACKS[subject] || []).map((track) => {
     const inTrack = mods.filter((m) => m.track === track);
@@ -732,8 +737,11 @@ export function courseSummary(state, subject, lang, today, modules = MODULES) {
     const key = dayKey(new Date(y, m - 1, d - 13 + i));
     return sessions.filter((x) => x.day === key).length;
   });
-  const situations = sessions.filter((x) => x.kind === 'situation').slice(0, 5).map((x) => ({ lessonId: x.lessonId, pts: x.correct, ts: x.ts }));
-  return { tracks, due: dueNow(state, subject, lang, today), strip, situations };
+  // A situation shows under its new id; one whose lesson is in no module of this version is skipped, then five remain.
+  const open = new Set(modules.flatMap((m) => (Array.isArray(m.lessons) ? m.lessons : [])));
+  const situations = sessions.filter((x) => x && x.kind === 'situation').map((x) => ({ lessonId: canonical(waves, x.lessonId), pts: x.correct, ts: x.ts }))
+    .filter((x) => open.has(x.lessonId)).slice(0, 5);
+  return { tracks, due: dueNow(state, subject, lang, today, modules), strip, situations };
 }
 
 // The step indicator at the top of a lesson: Guess · Read · Example · Check.
@@ -789,6 +797,11 @@ export function planDue(today) {
 }
 
 const plansOf = (state, subject) => ((((state.courses || {})[subject]) || {}).plans || []);
+// The plans this version can open: the lesson is live for the subject (design 5.4).
+export function livePlansOf(state, subject, modules = MODULES) {
+  const lessons = liveLessons(subject, modules);
+  return plansOf(state, subject).filter((p) => p && isLive({ lessonId: p.lessonId }, subject, modules, lessons));
+}
 const withPlans = (state, subject, fn) => withSubject(state, subject, (c) => ({ ...c, plans: fn(c.plans || []) }));
 
 export function addPlan(state, { subject, lessonId, text }, today, id) {
@@ -832,15 +845,15 @@ export function skipPlan(state, { subject, id }, today, now = dayStart(today)) {
 }
 
 // Due, unanswered, and not left for more than two weeks; oldest due first.
-export function openPlans(state, subject, today) {
+export function openPlans(state, subject, today, modules = MODULES) {
   const oldest = shiftDay(today, -PLAN_STALE_DAYS);
-  return plansOf(state, subject).filter((p) => !p.outcome && p.due <= today && p.due >= oldest)
+  return livePlansOf(state, subject, modules).filter((p) => !p.outcome && p.due <= today && p.due >= oldest)
     .sort((a, b) => (a.due < b.due ? -1 : a.due > b.due ? 1 : a.id < b.id ? -1 : 1));
 }
 
 // Plans made since a day and how many were used (yes or partly). Information only.
-export function planStats(state, subject, since) {
-  const made = plansOf(state, subject).filter((p) => p.day >= since);
+export function planStats(state, subject, since, modules = MODULES) {
+  const made = livePlansOf(state, subject, modules).filter((p) => p.day >= since);
   return { made: made.length, used: made.filter((p) => p.outcome && p.outcome.used !== 'no').length };
 }
 

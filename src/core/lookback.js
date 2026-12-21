@@ -2,7 +2,7 @@
 // passed in a module, its level test opens and a sheet says so once. Passing the first level
 // test earns Ken's name medal. Pure. The list of shown sheets is device-only: state.ui.lookBack
 // is a list of "<moduleId>:<level>"; an old state without it reads as an empty list.
-import { MODULES, hasBank } from '../content/courses/index.js';
+import { MODULES, banked } from '../content/courses/index.js';
 import { levelTests } from './testrules.js';
 
 const keyOf = (moduleId, level) => `${moduleId}:${level}`;
@@ -15,7 +15,7 @@ const shownList = (state) => {
 // without a sheet) and whose sheet has not been shown. A module without a bank has no test.
 export function newLookBacks(state, modules = MODULES) {
   const shown = new Set(shownList(state));
-  return modules.filter((m) => hasBank(m.id)).flatMap((m) => levelTests(state, m)
+  return modules.filter((m) => banked(m)).flatMap((m) => levelTests(state, m)
     .filter((s) => s.open && !s.record && !shown.has(keyOf(m.id, s.level)))
     .map((s) => ({ moduleId: m.id, level: s.level })));
 }

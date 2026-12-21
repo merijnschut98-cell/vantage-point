@@ -29,7 +29,7 @@ test('skip today: the pick goes to the lesson, boxes and due dates stay exactly 
   assert.equal(k.xp, s.xp);
   assert.deepEqual(k.streak, s.streak, 'skipping does not touch the streak');
   assert.deepEqual(k.days, s.days);
-  assert.equal(dueWaiting(k, 'eng', 'nl', DAY), 8, 'still all due');
+  assert.equal(dueWaiting(k, 'eng', 'nl', DAY, MODS), 8, 'still all due');
 });
 
 test('skip lasts one day: tomorrow the reviews are the next step again', () => {
@@ -62,13 +62,13 @@ test('daily limit: default 20, only 10 / 20 / 40 / no limit are accepted', () =>
 
 test('daily limit caps the count and the session; the rest waits, nothing is rescheduled', () => {
   const s = withDue(35, { settings: { ...defaultState().settings, reviewCap: 10 } });
-  assert.equal(dueWaiting(s, 'eng', 'nl', DAY), 35);
-  assert.equal(dueNow(s, 'eng', 'nl', DAY), 10);
+  assert.equal(dueWaiting(s, 'eng', 'nl', DAY, MODS), 35);
+  assert.equal(dueNow(s, 'eng', 'nl', DAY, MODS), 10);
   const left = reviewsLeftToday(s, 'eng', DAY);
-  assert.equal(dueSession(s.courseReviews, DAY, 'eng', 'nl', seededRng(1), { left }).length, 10);
-  assert.equal(dueSession(s.courseReviews, DAY, 'eng', 'nl', seededRng(1), { max: 10, left: 4 }).length, 4);
-  assert.deepEqual(dueSession(s.courseReviews, DAY, 'eng', 'nl', seededRng(1), { left: 0 }), []);
-  assert.equal(dueCount(s.courseReviews, DAY, 'eng', 'nl'), 35, 'plain dueCount has no limit');
+  assert.equal(dueSession(s.courseReviews, DAY, 'eng', 'nl', seededRng(1), { left, modules: MODS }).length, 10);
+  assert.equal(dueSession(s.courseReviews, DAY, 'eng', 'nl', seededRng(1), { max: 10, left: 4, modules: MODS }).length, 4);
+  assert.deepEqual(dueSession(s.courseReviews, DAY, 'eng', 'nl', seededRng(1), { left: 0, modules: MODS }), []);
+  assert.equal(dueCount(s.courseReviews, DAY, 'eng', 'nl', Infinity, MODS), 35, 'plain dueCount has no limit');
 });
 
 test('daily limit counts today\'s answered due questions; the limit is spent after 20, the pile waits for tomorrow', () => {
@@ -76,18 +76,18 @@ test('daily limit counts today\'s answered due questions; the limit is spent aft
   const res = (n) => Object.fromEntries(ids(n).map((q) => [q, true]));
   s = applyDue(s, { subject: 'eng', results: res(10), lang: 'nl' }, DAY, NOW).state;
   assert.equal(reviewsToday(s, 'eng', DAY), 10);
-  assert.equal(dueNow(s, 'eng', 'nl', DAY), 10, 'the 10 answered moved on; 25 remain; 10 more allowed');
+  assert.equal(dueNow(s, 'eng', 'nl', DAY, MODS), 10, 'the 10 answered moved on; 25 remain; 10 more allowed');
   s = applyDue(s, { subject: 'eng', results: Object.fromEntries(ids(20).slice(10).map((q) => [q, true])), lang: 'nl' }, DAY, NOW).state;
   assert.equal(reviewsToday(s, 'eng', DAY), 20);
-  assert.equal(dueNow(s, 'eng', 'nl', DAY), 0);
+  assert.equal(dueNow(s, 'eng', 'nl', DAY, MODS), 0);
   assert.notEqual(courseTodayPick(s, 'eng', 'nl', DAY, MODS).reason, 'due', 'limit reached: the lesson is next');
   assert.equal(reviewsToday(s, 'eng', '2026-11-03'), 0, 'a new day starts fresh');
-  assert.equal(dueNow(s, 'eng', 'nl', '2026-11-03') > 0, true);
+  assert.equal(dueNow(s, 'eng', 'nl', '2026-11-03', MODS) > 0, true);
 });
 
 test('no limit (0) shows everything; a refresh before an event or a keep-sharp question does not use the limit', () => {
   let s = withDue(30, { settings: { ...defaultState().settings, reviewCap: 0 } });
-  assert.equal(dueNow(s, 'eng', 'nl', DAY), 30);
+  assert.equal(dueNow(s, 'eng', 'nl', DAY, MODS), 30);
   s = { ...s, settings: { ...s.settings, reviewCap: 10 } };
   s = applyDue(s, { subject: 'eng', results: { 'eng.flow.a#r0': true }, lang: 'nl', maintenance: true }, DAY, NOW).state;
   s = applyDue(s, { subject: 'eng', results: { 'eng.flow.a#r1': true }, lang: 'nl', prep: 'ev1' }, DAY, NOW).state;
@@ -140,7 +140,7 @@ test('a skipped question stays due and keeps its box when the rest of the sessio
   const s = withDue(3);
   const done = applyDue(s, { subject: 'eng', results: { 'eng.flow.a#r1': true, 'eng.flow.a#r2': false }, lang: 'nl' }, DAY, NOW).state;
   assert.deepEqual(done.courseReviews['nl|eng.flow.a#r0'], s.courseReviews['nl|eng.flow.a#r0']);
-  assert.equal(dueSession(done.courseReviews, DAY, 'eng', 'nl', seededRng(2)).includes('eng.flow.a#r0'), true);
+  assert.equal(dueSession(done.courseReviews, DAY, 'eng', 'nl', seededRng(2), { modules: MODS }).includes('eng.flow.a#r0'), true);
 });
 
 test('storage: a missing or odd reviewCap loads as 20; a good one and dueSkip survive a round trip; a bad dueSkip is dropped', () => {
@@ -180,14 +180,14 @@ test('sync: dueSkip merges as the later day; the daily limit stays on the device
 
 test('home summary: its due count honours the limit', () => {
   const s = withDue(30, { settings: { ...defaultState().settings, reviewCap: 10 } });
-  assert.equal(courseSummary(s, 'eng', 'nl', DAY).due, 10);
+  assert.equal(courseSummary(s, 'eng', 'nl', DAY, MODS).due, 10);
 });
 
 test('the guide light: skipped today, the course counts no reviews waiting; tomorrow it does again', () => {
   const s = withDue(8);
-  assert.equal(dueSignal(s, 'eng', 'nl', DAY), 8);
+  assert.equal(dueSignal(s, 'eng', 'nl', DAY, MODS), 8);
   const k = skipDueToday(s, 'eng', DAY);
-  assert.equal(dueSignal(k, 'eng', 'nl', DAY), 0, 'skipped: the light stays quiet');
-  assert.equal(dueSignal(k, 'eng', 'nl', '2026-11-03'), 8);
-  assert.equal(dueWaiting(k, 'eng', 'nl', DAY), 8, 'nothing changed in the pile');
+  assert.equal(dueSignal(k, 'eng', 'nl', DAY, MODS), 0, 'skipped: the light stays quiet');
+  assert.equal(dueSignal(k, 'eng', 'nl', '2026-11-03', MODS), 8);
+  assert.equal(dueWaiting(k, 'eng', 'nl', DAY, MODS), 8, 'nothing changed in the pile');
 });

@@ -1,8 +1,9 @@
 import { h } from './dom.js';
 import { ico } from './icons.js';
 import { EVENT_TYPES, SKILLS, pickableModules, addEvent, upcoming, needsReflection, reflect, rehearsalPrompts, setShare, runHardQuestion } from '../core/realweek.js';
-import { SUBJECTS as COURSE_SUBJECTS, metaOf } from '../content/courses/index.js';
+import { SUBJECTS as COURSE_SUBJECTS, shownSubjects, metaOf } from '../content/courses/index.js';
 import { prepQuestions } from '../core/course.js';
+import { topicsView } from '../core/idalias.js';
 
 // Event type -> icon name in icons.js.
 export const EVENT_ICON = { client: 'handshake', presentation: 'presentation', teamtalk: 'users', networking: 'message-circle', other: 'pin' };
@@ -98,7 +99,7 @@ export function renderRealweek(app, _params, root) {
   let topicSel = null;
   const makeTopicSel = () => h('select', { class: 'rw-topic-select', 'aria-label': t('rwTopic') },
     h('option', { value: '' }, t('rwTopicNone')),
-    COURSE_SUBJECTS.map((sub) => h('optgroup', { label: t(`subject_${sub}`) },
+    COURSE_SUBJECTS.filter((sub) => shownSubjects().includes(sub) && pickableModules(sub).length > 0).map((sub) => h('optgroup', { label: t(`subject_${sub}`) },
       pickableModules(sub).map((m) => h('option', { value: m.id }, m.title[app.lang] || m.title.en)))));
   // Exactly one filled button: the first action on the screen gets it.
   let filled = false;
@@ -107,7 +108,7 @@ export function renderRealweek(app, _params, root) {
   const ups = upcoming(events, today);
   const modTitle = (id) => { const m = metaOf(id); return m ? (m.title[app.lang] || m.title.en) : id; };
   const refreshBtn = (e) => {
-    const topic = (e.topics || [])[0];
+    const topic = topicsView(e)[0];
     if (!topic) return null;
     const ids = prepQuestions(app.state, { ...e, topics: [topic] }, app.lang, today);
     if (!ids.length) return null;
@@ -137,7 +138,7 @@ export function renderRealweek(app, _params, root) {
         h('h2', { class: 'card-title' }, t('rwComing')),
         ups.map((e, i) => h('div', { class: 'rw-event' },
           h('div', {}, h('p', { class: 'muted small' }, ico(EVENT_ICON[e.type]), ` ${fmtDay(app, e.date)}`), h('p', { class: 'rw-text' }, e.text),
-            (e.topics || [])[0] && metaOf(e.topics[0]) ? h('p', { class: 'muted small rw-topic-line' }, ico('book-open'), ` ${t('rwTopicShown', modTitle(e.topics[0]))}`) : null,
+            topicsView(e)[0] && metaOf(topicsView(e)[0]) ? h('p', { class: 'muted small rw-topic-line' }, ico('book-open'), ` ${t('rwTopicShown', modTitle(topicsView(e)[0]))}`) : null,
             app.state.settings.apiKey ? h('label', { class: 'toggle small rw-share' },
               h('input', {
                 type: 'checkbox', checked: !!e.shareWithCoach,

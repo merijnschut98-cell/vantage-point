@@ -102,6 +102,8 @@ const MODS = [
   { id: 'eng.quality', subject: 'eng', track: 'basics', level: 2, lessons: ['eng.quality.a'], questions: { 'eng.quality.a': 1 } },
   { id: 'pm.intake', subject: 'pm', track: 'project', level: 1, lessons: ['pm.intake.ask'], questions: { 'pm.intake.ask': 1 } },
 ];
+// The same modules with room for the slots the due tests use (readers show only slots the lesson has).
+const DMODS = MODS.map((m) => ({ ...m, questions: Object.fromEntries(Object.keys(m.questions).map((k) => [k, 6])) }));
 const passed = (st, ...ids) => ids.reduce((s, id) => ({ ...s, courses: { ...s.courses, [id.split('.')[0]]: { ...s.courses[id.split('.')[0]], lessons: { ...s.courses[id.split('.')[0]].lessons, [id]: { read: 1, passed: 1 } } } } }), st);
 const own = (st, lang, ...qids) => ({ ...st, courseReviews: { ...st.courseReviews, ...Object.fromEntries(qids.map((q) => [`${lang}|${q}`, { box: 4, due: '2026-12-30', lesson: q.split('#')[0], subject: q.split('.')[0] }])) } });
 
@@ -136,20 +138,20 @@ test('recommendation: a module in progress first, then the lowest level across t
 test('course today: due ≥ 5 beats a lesson; then lesson, situation, say-it, any due, maintenance, done', () => {
   const day = '2026-11-02';
   let s = defaultState();
-  assert.deepEqual(courseTodayPick(s, 'eng', 'nl', day, MODS), { reason: 'lesson', moduleId: 'eng.flow', lessonId: 'eng.flow.a' });
+  assert.deepEqual(courseTodayPick(s, 'eng', 'nl', day, DMODS), { reason: 'lesson', moduleId: 'eng.flow', lessonId: 'eng.flow.a' });
   const due5 = { ...s, courseReviews: Object.fromEntries([0, 1, 2, 3, 4].map((i) => [`nl|eng.flow.a#r${i}`, { box: 1, due: day, lesson: 'eng.flow.a', subject: 'eng' }])) };
-  assert.deepEqual(courseTodayPick(due5, 'eng', 'nl', day, MODS), { reason: 'due', count: 5 });
+  assert.deepEqual(courseTodayPick(due5, 'eng', 'nl', day, DMODS), { reason: 'due', count: 5 });
   s = passed(s, 'eng.flow.a', 'eng.flow.b', 'eng.machining.a', 'eng.quality.a');
-  assert.deepEqual(courseTodayPick(s, 'eng', 'nl', day, MODS), { reason: 'situation', moduleId: 'eng.flow', lessonId: 'eng.flow.a' });
+  assert.deepEqual(courseTodayPick(s, 'eng', 'nl', day, DMODS), { reason: 'situation', moduleId: 'eng.flow', lessonId: 'eng.flow.a' });
   for (const id of ['eng.flow.a', 'eng.flow.b', 'eng.machining.a', 'eng.quality.a']) s.courses.eng.lessons[id].situation = { pts: 2, ts: 1 };
-  assert.deepEqual(courseTodayPick(s, 'eng', 'nl', day, MODS), { reason: 'sayIt', moduleId: 'eng.flow', lessonId: 'eng.flow.a' });
+  assert.deepEqual(courseTodayPick(s, 'eng', 'nl', day, DMODS), { reason: 'sayIt', moduleId: 'eng.flow', lessonId: 'eng.flow.a' });
   for (const id of ['eng.flow.a', 'eng.flow.b', 'eng.machining.a', 'eng.quality.a']) s.courses.eng.lessons[id].sayIt = 1;
   const due1 = { ...s, courseReviews: { 'nl|eng.flow.a#r0': { box: 2, due: day, lesson: 'eng.flow.a', subject: 'eng' } } };
-  assert.deepEqual(courseTodayPick(due1, 'eng', 'nl', day, MODS), { reason: 'due', count: 1 });
+  assert.deepEqual(courseTodayPick(due1, 'eng', 'nl', day, DMODS), { reason: 'due', count: 1 });
   const owned = own(s, 'nl', 'eng.flow.a#r0');
-  assert.deepEqual(courseTodayPick(owned, 'eng', 'nl', day, MODS), { reason: 'maintain', questionId: 'eng.flow.a#r0' });
+  assert.deepEqual(courseTodayPick(owned, 'eng', 'nl', day, DMODS), { reason: 'maintain', questionId: 'eng.flow.a#r0' });
   const doneWeek = { ...owned, courses: { ...owned.courses, eng: { ...owned.courses.eng, lastMaintenance: '2026-W45' } } };
-  assert.deepEqual(courseTodayPick(doneWeek, 'eng', 'nl', day, MODS), { reason: 'done' });
+  assert.deepEqual(courseTodayPick(doneWeek, 'eng', 'nl', day, DMODS), { reason: 'done' });
 });
 
 test('glossary: every term with its lesson, sorted without regard to case', () => {
@@ -404,9 +406,9 @@ test('course today: lapsed questions count at most three toward "due"', () => {
   const day = '2026-11-02';
   const lapsed = Object.fromEntries([0, 1, 2, 3, 4, 5].map((i) => [`nl|eng.flow.a#r${i}`, { box: 2, due: '2026-08-01', lesson: 'eng.flow.a', subject: 'eng' }]));
   const s = { ...defaultState(), courseReviews: lapsed };
-  assert.equal(courseTodayPick(s, 'eng', 'nl', day, MODS).reason, 'lesson', 'six lapsed count as three');
+  assert.equal(courseTodayPick(s, 'eng', 'nl', day, DMODS).reason, 'lesson', 'six lapsed count as three');
   const plus2 = { ...s, courseReviews: { ...lapsed, 'nl|eng.flow.b#r0': { box: 2, due: day, lesson: 'eng.flow.b', subject: 'eng' }, 'nl|eng.flow.b#r1': { box: 2, due: day, lesson: 'eng.flow.b', subject: 'eng' } } };
-  assert.deepEqual(courseTodayPick(plus2, 'eng', 'nl', day, MODS), { reason: 'due', count: 5 });
+  assert.deepEqual(courseTodayPick(plus2, 'eng', 'nl', day, DMODS), { reason: 'due', count: 5 });
 });
 
 test('applyDue: a correct answer on a question not yet due keeps its box (no same-day climb); a miss still resets', () => {

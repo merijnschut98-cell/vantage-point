@@ -6,6 +6,7 @@ import { THEMES } from '../core/storage.js';
 import { checkKey } from '../core/claude.js';
 import { parseBackup } from '../core/storage.js';
 import { navBar } from './home.js';
+import { versionName } from '../core/version.js';
 import { planPicker } from './plan.js';
 import { recordings } from '../core/recordings.js';
 import { isAndroid, deviceTrackInput } from '../core/micshare.js';
@@ -111,6 +112,7 @@ export function renderSettings(app, _params, root) {
 
   // Import: read the picked file, show what it holds, replace only after a confirm.
   // File contents only ever reach the screen as numbers via textContent.
+  const versionLine = h('p', { class: 'muted small version-line', hidden: true });
   const importArea = h('div', { class: 'import-area', 'aria-live': 'polite' });
   const importErr = (code) => app.toast(t(code === 'json' ? 'importErrJson' : code === 'shape' ? 'importErrShape' : code === 'save' ? 'importErrSave' : 'importErrRead'));
   function showImportConfirm(text, summary) {
@@ -254,6 +256,14 @@ export function renderSettings(app, _params, root) {
             onclick: () => { if (window.confirm(t('resetConfirm'))) { app.reset(); app.go('home'); } },
           }, t('resetData'))),
         importArea)),
+    versionLine,
     navBar(app, 'settings'),
   );
+  // Merijn's check for the wave-1 gate: the line reads the CACHE name of sw.js. Text only, and hidden when empty.
+  if (globalThis.caches && typeof globalThis.caches.keys === 'function') {
+    Promise.resolve().then(() => globalThis.caches.keys()).then((keys) => {
+      versionLine.textContent = versionName(keys);
+      versionLine.hidden = !versionLine.textContent;
+    }).catch(() => {});
+  }
 }

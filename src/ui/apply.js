@@ -4,13 +4,13 @@
 import { h } from './dom.js';
 import { ico } from './icons.js';
 import { renderQuiz } from './quiz.js';
-import { answerPlan, skipPlan, applyRecall, applyQuestionId, questionById, PLAN_USED } from '../core/course.js';
+import { livePlansOf, answerPlan, skipPlan, applyRecall, applyQuestionId, questionById, PLAN_USED } from '../core/course.js';
 import { moduleOf, metaOf } from '../content/courses/index.js';
 
 export function renderApply(app, { subject, planId }, root) {
   const t = app.t;
   const seq = app.navSeq;
-  const plan = ((((app.state.courses || {})[subject]) || {}).plans || []).find((p) => p.id === planId);
+  const plan = livePlansOf(app.state, subject).find((p) => p.id === planId);
   const main = h('main', { class: 'screen apply' });
   root.append(
     h('header', { class: 'top round-top' },

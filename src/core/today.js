@@ -1,6 +1,7 @@
 // "One next thing": the single round the home screen recommends now, with
 // the reason. Stable for the whole day. Pure.
 import { DRILLS } from './progress.js';
+import { MODULES, shownSubjects } from '../content/courses/index.js';
 import { makePrompt, seededRng, weakestDrill } from './lesson.js';
 import { dueReviews } from './spaced.js';
 import { weekFocus } from './weekly.js';
@@ -54,8 +55,10 @@ export function todayPick(state, today, content, lang, now = Date.now()) {
 }
 
 // The start screen: ui.subject absent or 'start' means the overview.
-export const SUBJECTS = ['speak', 'eng', 'pm'];
-export const homeSubject = (ui) => (ui && SUBJECTS.includes(ui.subject) ? ui.subject : 'start');
+export const SUBJECTS = ['speak', 'eng', 'pm', 'perf'];
+// Speaking is always shown; a course subject only once it has a module.
+const isShown = (subject, modules) => subject === 'speak' || shownSubjects(modules).includes(subject);
+export const homeSubject = (ui, modules = MODULES) => (ui && SUBJECTS.includes(ui.subject) && isShown(ui.subject, modules) ? ui.subject : 'start');
 
 // The speaking home's bands and drill groups live in layout.js.
 export const MORE_GROUPS = [
@@ -71,14 +74,14 @@ const practisedToday = (state, subject, today) => (subject === 'speak'
 
 // One compact card per subject: its next step, the reason, whether it was
 // practised today, and one suggestion (the first subject not done today).
-export function startCards(state, today, content, lang, now = Date.now()) {
-  const cards = SUBJECTS.map((subject) => {
+export function startCards(state, today, content, lang, now = Date.now(), modules = MODULES) {
+  const cards = SUBJECTS.filter((s) => isShown(s, modules)).map((subject) => {
     const done = practisedToday(state, subject, today);
     if (subject === 'speak') {
       const p = todayPick(state, today, content, lang, now);
       return { subject, reason: p.reason, drill: p.prompt.drill, eventText: p.event ? p.event.text : '', done };
     }
-    return { subject, ...courseTodayPick(state, subject, lang, today), done };
+    return { subject, ...courseTodayPick(state, subject, lang, today, modules), done };
   });
   const pick = Math.max(0, cards.findIndex((c) => !c.done));
   return cards.map((c, i) => ({ ...c, suggested: i === pick }));

@@ -4,7 +4,7 @@
 // the level tests and the medal.
 import { h } from './dom.js';
 import { ico } from './icons.js';
-import { metaOf, fieldOf, SUBJECTS, isComing } from '../content/courses/index.js';
+import { metaOf, fieldOf, SUBJECTS, isComing, topicsOf, isRetiring } from '../content/courses/index.js';
 import { phaseOf } from '../content/courses/maps/index.js';
 import { STRINGS } from '../i18n.js';
 import { introSeen, markIntroSeen, openerText, introTextOf } from '../core/course.js';
@@ -19,7 +19,7 @@ import { lookBackSheet } from './lookback.js';
 import { newLookBacks, markLookBack } from '../core/lookback.js';
 import { FROM_MODULE } from '../core/moduleexit.js';
 import { levelTestId } from '../core/testrules.js';
-import { topicsSection, moduleEnd, levelTestRows, continueButton } from './coursehome.js';
+import { topicsSection, moduleEnd, levelTestRows, continueButton, lessonList } from './coursehome.js';
 
 // The module of an id, or null (a deep link or a restored session may point at
 // one that no longer exists).
@@ -51,6 +51,12 @@ export function moduleModel(state, meta, lang) {
   };
 }
 
+// Which parts of the screen a module draws. A module without topics (a retiring one) is a plain list.
+export function screenParts(meta) {
+  const topics = !!topicsOf(meta), retiring = isRetiring(meta);
+  return { path: topics, list: !topics, tests: topics && !retiring, medal: !retiring, startLine: topics };
+}
+
 // The paragraphs of a text introduction (UI phase 5, F8): the first stays open, the rest and the start line sit
 // behind "Read more" so the path and the continue button are not pushed off the phone. One paragraph and no
 // start line: no fold. The paragraphs stay in the page (a closed fold hides them, it does not remove them).
@@ -71,11 +77,11 @@ function textIntro(app, meta, model, blurb) {
   loadIntroTexts().then((texts) => {
     const ps = introTextOf(texts, meta.id, app.lang);
     if (!ps.length) return;
-    const first = meta.topics[0];
-    const topic = first.title[app.lang] || first.title.en;
+    const first = screenParts(meta).startLine ? meta.topics[0] : null;
+    const topic = first ? (first.title[app.lang] || first.title.en) : null;
     sec.replaceChildren(
       h('h2', { class: 'topic-title module-intro-title' }, app.t('moduleIntro')),
-      introFold(app, ps, STRINGS[app.lang === 'en' ? 'en' : 'nl'].introStart(topic)));
+      introFold(app, ps, topic ? STRINGS[app.lang === 'en' ? 'en' : 'nl'].introStart(topic) : null));
   }, () => {});
   return sec;
 }
@@ -128,8 +134,9 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
   // The info button on a level of the path reads that level's opener again,
   // inline under the topic's path. It never changes what is seen. A second tap
   // on the same button (or Close) puts it away and the focus back on the button.
-  const topicsEl = topicsSection(app, meta, { next: model.next, topics: model.topics }, (topic, level, btn) => {
-    const slot = topicsEl.querySelector(`.opener-slot[data-topic="${topic.id}"]`);
+  const parts = screenParts(meta);
+  const topicsEl = !parts.path ? null : topicsSection(app, meta, { next: model.next, topics: model.topics }, (topic, level, btn) => {
+    const slot = (topicsEl || root).querySelector(`.opener-slot[data-topic="${topic.id}"]`);
     if (!slot) return;
     // Only this topic's buttons: another topic's card may stay open.
     const close = () => {
@@ -175,11 +182,12 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
     intro,
     // The next step sits right under the intro (UI phase 5, F8), not after the path and the tests.
     continueButton(app, meta, model.next, 'btn btn-primary module-continue'),
-    topicsEl,
+    parts.path ? topicsEl : null,
+    parts.list ? lessonList(app, meta) : null,
     comingTopicsList(app, meta),
     moduleDrills(app, meta),
-    levelTestRows(app, meta),
-    moduleEnd(app, meta)));
+    parts.tests ? levelTestRows(app, meta) : null,
+    parts.medal ? moduleEnd(app, meta) : null));
   // Leaving the screen closes an open film, as in a lesson.
   return () => closeFilms();
 }

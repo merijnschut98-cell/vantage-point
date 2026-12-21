@@ -2,7 +2,7 @@
 // one big moment of a done screen. Pure. Earned by real learning only;
 // nothing earned is ever taken away, and nothing here gates content.
 // Spec: docs/superpowers/specs/2026-11-11-v16-flair-design.md.
-import { MODULES, SUBJECTS as COURSE_SUBJECTS, lessonTotal, unfinished } from '../content/courses/index.js';
+import { MODULES, SUBJECTS as COURSE_SUBJECTS, lessonTotal, unfinished, isRetiring } from '../content/courses/index.js';
 import { masteryOf } from './mastery.js';
 import { DRILL_GROUPS } from './layout.js';
 import { finalTestId, GOLD_PCT } from './testrules.js';
@@ -27,6 +27,7 @@ const courseOf = (state, subject) => ((state && state.courses) || {})[subject] |
 // silver and the final test (the Expert level test) at 90 percent or more (v18),
 // or a perfect module check (one done earlier still counts: nobody loses a medal).
 export function medalFor(state, meta) {
+  if (isRetiring(meta)) return null;
   const c = courseOf(state, meta.subject);
   const lessons = c.lessons || {};
   if (!meta.lessons.length || unfinished(meta) || !meta.lessons.every((id) => lessons[id] && lessons[id].passed)) return null;
@@ -99,11 +100,11 @@ export const TITLE_RULES = {
     { rank: 4, owned: 10, bosses: 3 },
   ],
 };
-export const SUBJECTS_TITLED = ['eng', 'pm', 'speak'];
+export const SUBJECTS_TITLED = ['eng', 'pm', 'speak', 'perf'];
 
 // Levels passed and medals (stored or by the rules, whichever is higher).
 function courseStanding(state, subject, modules) {
-  const mods = modules.filter((m) => m.subject === subject);
+  const mods = modules.filter((m) => m.subject === subject && !isRetiring(m));
   const lessons = courseOf(state, subject).lessons || {};
   const total = mods.reduce((a, m) => a + lessonTotal(m), 0); // lessons still to come count: a half-written module earns no rank early
   const passed = mods.reduce((a, m) => a + m.lessons.filter((id) => lessons[id] && lessons[id].passed).length, 0);
@@ -153,6 +154,13 @@ export const storedTitle = (state, subject) => {
   return t && Number.isInteger(t.rank) && t.rank >= 1 && t.rank <= 4 ? t.rank : 0;
 };
 
+// A perf title is also kept inside courses.perf (same { rank, ts }), so it travels with that record.
+function withPerfTitle(state, titles, now) {
+  const t = titles.find((x) => x.subject === 'perf');
+  const courses = state.courses || {};
+  return t ? { ...courses, perf: { ...(courses.perf || {}), title: { rank: t.rank, ts: now } } } : courses;
+}
+
 // Subjects whose rules now give a higher rank than the stored one.
 export function newTitles(state, now, modules = MODULES) {
   return SUBJECTS_TITLED.flatMap((subject) => {
@@ -180,7 +188,7 @@ export function awardFlair(state, now, modules = MODULES, { finished = false } =
   }
   const titles = newTitles(next, now, modules);
   if (titles.length) {
-    next = { ...next, titles: { ...(next.titles || {}), ...Object.fromEntries(titles.map((t) => [t.subject, { rank: t.rank, ts: now }])) } };
+    next = { ...next, titles: { ...(next.titles || {}), ...Object.fromEntries(titles.map((t) => [t.subject, { rank: t.rank, ts: now }])) }, courses: withPerfTitle(next, titles, now) };
   }
   // Ken's name medal: a one-off, earned with the first passed level test, told once.
   const ken = !hasKenMedal(next) && kenMedalEarned(next, modules);
@@ -228,7 +236,7 @@ export function backfillFlair(state, now, modules = MODULES) {
     next = { ...next, speakMedals: { ...(next.speakMedals || {}), ...speak } };
   }
   const titles = newTitles(next, now, modules);
-  if (titles.length) next = { ...next, titles: { ...(next.titles || {}), ...Object.fromEntries(titles.map((t) => [t.subject, { rank: t.rank, ts: now }])) } };
+  if (titles.length) next = { ...next, titles: { ...(next.titles || {}), ...Object.fromEntries(titles.map((t) => [t.subject, { rank: t.rank, ts: now }])) }, courses: withPerfTitle(next, titles, now) };
   const top = titles.reduce((best, t) => (!best || t.rank > best.rank ? t : best), null);
   const summary = count || top ? { medals: count, subject: top ? top.subject : null, rank: top ? top.rank : 0 } : null;
   return { state: { ...next, ui: { ...(next.ui || {}), flairBackfilled: true, ...(summary ? { flairNote: summary } : {}) } }, summary };

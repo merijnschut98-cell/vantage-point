@@ -741,3 +741,7 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 21 Dec | eng.power fix round 3 | fable | 19 | 6.2 min | 138k | done, re-review pending |
 | 21 Dec | Release-0 Task 14 review | sonnet | 13 | 1.2 min | 125k | approved, 3 Minor |
 | 21 Dec | eng.power re-review 3 | sonnet | 8 | 1.1 min | 115k | approved, 2 Minor fixed |
+| 21 Dec | Flashcards Task 1 build | haiku | 13 | 4.7 min | 105k | done |
+| 21 Dec | Flashcards Task 1 review | sonnet | - | - | - | approved, 2 Minor |
+| 21 Dec | Flashcards Task 2 build + opus review | sonnet / opus | 7 | 1.7 min | 100k | approved, 2 Minor |
+| 21 Dec | Release-0 final review | opus | 53 | 8.2 min | 250k | ready to push, I1 fix wave |

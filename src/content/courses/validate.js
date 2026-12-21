@@ -5,6 +5,7 @@ import { containsAnswer } from '../../core/hint.js';
 import { KINDS, kindOf, gapKey } from '../../core/questionkinds.js';
 import { KINDS as PICTURE_KINDS, pictureLabels } from '../../ui/picture.js';
 import { flatLesson } from '../../core/micro.js';
+import { BANKS } from './banklist.js';
 
 const MAX_BLOCK_WORDS = 90;
 const MAX_HINT_WORDS = 25;
@@ -93,7 +94,7 @@ function checkPushback(p, at, errs) {
 }
 
 // tier: the lesson's level, from its place in a topic, else the module level.
-function checkLesson(l, meta, lang, errs, tier = meta.level) {
+export function checkLesson(l, meta, lang, errs, tier = meta.level) {
   const at = `${lang} ${l.id}`;
   if (!str(l.title)) errs.push(`${at}: title missing`);
   const pre = l.pre || [];
@@ -134,7 +135,7 @@ function checkLesson(l, meta, lang, errs, tier = meta.level) {
   const s = l.situation || {};
   if (!(str(s.scene) && str(s.ask) && str(s.model))) errs.push(`${at}: situation needs scene, ask and model`);
   if (!Array.isArray(s.rubric) || s.rubric.length !== 3 || !s.rubric.every(str)) errs.push(`${at}: situation rubric needs exactly 3 lines`);
-  if ('pushback' in s || meta.subject === 'pm') checkPushback(s.pushback, at, errs);
+  if ('pushback' in s || meta.subject === 'pm' || meta.subject === 'perf') checkPushback(s.pushback, at, errs);
   if (!str(l.sayIt)) errs.push(`${at}: sayIt missing`);
   const terms = l.terms || [];
   if (terms.length < 2 || terms.length > 6 || !terms.every((x) => x && str(x.term) && str(x.def))) errs.push(`${at}: needs 2–6 terms with term and def`);
@@ -471,6 +472,17 @@ const TOPIC_ID = /^[a-z0-9]+$/;
 // A pilot module's topics still to be written (Speaking): 1 to 4 of them, each a slug id (not one of the
 // written topics) with a title in en and nl. A module with `coming: true` has no lessons at all and lists
 // its 4 topics here; it has no files, so nothing else of it is checked.
+// A retiring module (perf id move, design 5.4): only pm.perform, a flat list of the lessons still waiting, no bank.
+export function checkRetiring(meta, banks = BANKS) {
+  const errs = [];
+  if (!meta || meta.retiring === undefined) return errs;
+  if (meta.retiring !== true) errs.push('retiring must be true or absent');
+  if (meta.id !== 'pm.perform') errs.push(`${meta.id}: retiring is only pm.perform`);
+  if (meta.topics !== undefined) errs.push(`${meta.id}: a retiring module has no topics`);
+  if (banks.includes(meta.id)) errs.push(`${meta.id}: a retiring module has no bank (take it out of BANKS)`);
+  return errs;
+}
+
 export function checkComing(meta) {
   const errs = [];
   const coming = meta && meta.comingTopics;
@@ -990,7 +1002,7 @@ export async function runAll() {
     const [en, nl] = [await loadModule(m.subject, m.id, 'en'), await loadModule(m.subject, m.id, 'nl')];
     // The files as written (loadModule derives a split lesson's flat fields, which would hide a stray copy).
     const raw = async (lang) => (await import(`./${m.subject}/${m.id.split('.')[1]}.${lang}.js`)).default;
-    const errs = [...checkIntro(m), ...checkComing(m), ...validateModule(await raw('en'), await raw('nl'), m, { whyPending })]; // validateModule includes checkTopics
+    const errs = [...checkIntro(m), ...checkComing(m), ...checkRetiring(m), ...validateModule(await raw('en'), await raw('nl'), m, { whyPending })]; // validateModule includes checkTopics
     errs.push(...checkModulePictures(en, nl, fs.existsSync(new URL(`src/content/courses/pictures/${m.id}.js`, root)) ? await loadPictures(m.id) : null, m.id)); // v18 G1
     for (const lang of [en, nl]) {
       for (const l of lang.lessons.filter((x) => x.figure)) {

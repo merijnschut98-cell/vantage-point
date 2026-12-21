@@ -393,7 +393,7 @@ test('the pick: never tried first; then the lowest last score; then the oldest; 
 });
 
 test('the pick: reviews due (five or more) still come before a test', () => {
-  const reviews = Object.fromEntries(Array.from({ length: 6 }, (_, i) => [`nl|tiny.mod.a1#r${i}`, { box: 1, due: TODAY, lesson: 'tiny.mod.a1', subject: 'tiny' }]));
+  const reviews = Object.fromEntries(Array.from({ length: 6 }, (_, i) => { const lesson = i < 4 ? 'tiny.mod.a1' : 'tiny.mod.a2'; return [`nl|${lesson}#r${i % 4}`, { box: 1, due: TODAY, lesson, subject: 'tiny' }]; }));
   assert.equal(courseTodayPick({ ...allDoneState(), courseReviews: reviews }, 'tiny', 'nl', TODAY, [M]).reason, 'due');
 });
 
@@ -585,7 +585,7 @@ test('the pick (ruling 1): between modules a test that just opened comes before 
   const today = withLessons([...ALPHA, ...BETA], { tests: { 'tiny.mod/topic/alpha': R(90, 90, 1, TODAY) } });
   assert.equal(courseTodayPick(today, 'tiny', 'nl', TODAY, TWO).reason, 'lesson');
   // Five due reviews still come first.
-  const reviews = Object.fromEntries(Array.from({ length: 6 }, (_, i) => [`nl|tiny.mod.a1#r${i}`, { box: 1, due: TODAY, lesson: 'tiny.mod.a1', subject: 'tiny' }]));
+  const reviews = Object.fromEntries(Array.from({ length: 6 }, (_, i) => { const lesson = i < 4 ? 'tiny.mod.a1' : 'tiny.mod.a2'; return [`nl|${lesson}#r${i % 4}`, { box: 1, due: TODAY, lesson, subject: 'tiny' }]; }));
   assert.equal(courseTodayPick({ ...basis, courseReviews: reviews }, 'tiny', 'nl', TODAY, TWO).reason, 'due');
   // The tests of the module he worked in last come first, level tests before topic tests, the higher level first.
   const all = withLessons([...ALPHA, ...BETA]);

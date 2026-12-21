@@ -1,6 +1,6 @@
 // The tour page ("What's inside"): what the app holds, counted from the data
 // itself so the numbers never go stale. Pure; the screen is src/ui/tour.js.
-import { MODULES, FIELDS } from '../content/courses/index.js';
+import { MODULES, FIELDS, shownSubjects } from '../content/courses/index.js';
 import { mapFor } from '../content/courses/maps/index.js';
 import { DRILLS } from './progress.js';
 
@@ -10,7 +10,7 @@ export const FEATURED_FILM = 'eng.field.energy';
 // The subjects in the order of the app. Films are counted from the manifest of
 // rendered films (null while it has not loaded, so a screen shows no number
 // rather than a wrong one). Speaking has no modules: its drills are its content.
-export function tourModel(manifest) {
+export function tourModel(manifest, modules = MODULES) {
   const films = manifest && manifest.films ? Object.keys(manifest.films) : null;
   const course = (id) => {
     const mods = MODULES.filter((m) => m.subject === id);
@@ -31,5 +31,6 @@ export function tourModel(manifest) {
     { id: 'speak', modules: 0, lessons: 0, films: 0, drills: DRILLS.length, hasMap: false, firstModule: null },
     course('eng'),
     course('pm'),
+    ...(shownSubjects(modules).includes('perf') ? [course('perf')] : []),
   ];
 }
