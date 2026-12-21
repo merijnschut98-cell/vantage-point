@@ -73,7 +73,7 @@ export function shelfItems(app, subject, due = dueCourseQuestions(app.state.cour
 // (its last day is today). Nothing records the rise itself, so the day it grew is kept in localStorage.
 const GREW_KEY = 'vp-flame-grew';
 // True on the day the streak went up (its last day is today) and the rise has not been shown yet. `peek: true`
-// reads without marking the day as shown, so a second screen (the level-up) can ask without using it up.
+// reads without marking the day as shown. The level-up does not peek: it uses the day up, so home shows the flame grown.
 export function streakGrewToday(app, { peek = false } = {}) {
   const s = app.state.streak || {};
   const today = app.today();
