@@ -5,149 +5,149 @@ WEBVTT
 Een bord toont het werk per stap.
 
 2
-00:00:02.854 --> 00:00:05.571
+00:00:02.801 --> 00:00:05.448
 Maar wat als het team alles tegelijk start en er weinig afkomt?
 
 3
-00:00:06.214 --> 00:00:07.605
+00:00:06.130 --> 00:00:07.535
 Hier leer je hoe je dat begrenst.
 
 4
-00:00:08.912 --> 00:00:10.166
+00:00:08.836 --> 00:00:10.078
 WIP is begonnen maar niet af.
 
 5
-00:00:10.858 --> 00:00:12.565
+00:00:10.764 --> 00:00:12.424
 In de fabriek heet dat onderhanden werk.
 
 6
-00:00:13.237 --> 00:00:16.000
+00:00:13.097 --> 00:00:15.883
 Het kost geld, verbergt problemen en vertraagt.
 
 7
-00:00:17.011 --> 00:00:20.099
+00:00:16.895 --> 00:00:19.937
 Een WIP-limiet (WIP limit) is een maximum per kolom of voor het hele systeem,
 
 8
-00:00:20.389 --> 00:00:21.887
+00:00:20.227 --> 00:00:21.655
 zoals testen hooguit twee.
 
 9
-00:00:22.570 --> 00:00:25.786
+00:00:22.330 --> 00:00:25.546
 Is de kolom vol, dan begin je niets nieuws, en dat is pull.
 
 10
-00:00:26.721 --> 00:00:28.439
+00:00:26.459 --> 00:00:28.131
 Vijf dingen tegelijk is schakelen,
 
 11
-00:00:28.752 --> 00:00:30.412
+00:00:28.433 --> 00:00:30.070
 en contextwisseling (context switching) kost tijd.
 
 12
-00:00:31.124 --> 00:00:33.864
+00:00:30.754 --> 00:00:33.471
 Gerald Weinberg schatte dat twee projecten zo'n twintig
 
 13
-00:00:33.887 --> 00:00:36.430
+00:00:33.517 --> 00:00:36.083
 procent kosten en vijf projecten zo'n driekwart.
 
 14
-00:00:37.437 --> 00:00:39.515
+00:00:37.074 --> 00:00:39.175
 Erger nog is dat elk item langer stil ligt.
 
 15
-00:00:40.190 --> 00:00:42.094
+00:00:39.850 --> 00:00:41.859
 Iedereen is druk, en de klant wacht.
 
 16
-00:00:43.399 --> 00:00:44.328
+00:00:43.149 --> 00:00:44.089
 Zit een kolom vol?
 
 17
-00:00:45.090 --> 00:00:47.702
+00:00:44.854 --> 00:00:47.465
 Pak niets nieuws, maar help rechts afmaken.
 
 18
-00:00:48.367 --> 00:00:50.503
+00:00:48.123 --> 00:00:50.305
 Dat is swarming, samen een item afmaken.
 
 19
-00:00:51.474 --> 00:00:55.769
+00:00:51.272 --> 00:00:55.753
 Een ontwikkelaar helpt testen, of een engineer doet de controle voor een collega.
 
 20
-00:00:56.464 --> 00:00:58.472
+00:00:56.425 --> 00:00:58.406
 Onwennig, maar het team levert meer.
 
 21
-00:00:59.415 --> 00:01:03.076
+00:00:59.312 --> 00:01:02.934
 Het startgetal is ongeveer het aantal mensen in de stap, of iets minder,
 
 22
-00:01:03.378 --> 00:01:04.202
+00:01:03.236 --> 00:01:04.037
 en dan bijstellen.
 
 23
-00:01:04.833 --> 00:01:07.422
+00:01:04.676 --> 00:01:07.284
 Te ruim verandert niets, te krap laat mensen wachten.
 
 24
-00:01:08.417 --> 00:01:11.180
+00:01:08.273 --> 00:01:11.024
 Lean kent dit als een supermarkt of een vaste buffer.
 
 25
-00:01:11.827 --> 00:01:15.415
+00:01:11.714 --> 00:01:15.325
 De limiet maakt de bottleneck zichtbaar, want daar hoopt het werk zich op.
 
 26
-00:01:16.347 --> 00:01:18.785
+00:01:16.276 --> 00:01:18.737
 Typische fouten zijn limieten oprekken bij drukte
 
 27
-00:01:18.843 --> 00:01:20.991
+00:01:18.807 --> 00:01:20.943
 en limieten per persoon in plaats van per stap.
 
 28
-00:01:21.667 --> 00:01:23.792
+00:01:21.616 --> 00:01:23.822
 Ook is er geen afspraak als een kolom vol zit.
 
 29
-00:01:24.818 --> 00:01:27.094
+00:01:24.838 --> 00:01:27.160
 Sommigen kiezen één limiet voor het hele systeem.
 
 30
-00:01:27.782 --> 00:01:30.499
+00:01:27.803 --> 00:01:30.566
 Vraag een team wat het doet als de volgende kolom vol zit.
 
 31
-00:01:31.788 --> 00:01:35.968
+00:01:31.853 --> 00:01:36.079
 Een IT-team van vijf bij een zuivelfabriek heeft vijftien werkitems onderhanden.
 
 32
-00:01:36.673 --> 00:01:37.985
+00:01:36.786 --> 00:01:38.005
 Een wens duurt zes weken.
 
 33
-00:01:38.927 --> 00:01:42.073
+00:01:38.982 --> 00:01:42.024
 De limieten zijn bouwen hooguit vier en testen hooguit twee.
 
 34
-00:01:43.039 --> 00:01:44.305
+00:01:43.009 --> 00:01:44.251
 In week één zit testen vol.
 
 35
-00:01:45.003 --> 00:01:45.839
+00:01:44.942 --> 00:01:45.778
 Een vijfde in bouwen?
 
 36
-00:01:46.565 --> 00:01:50.930
+00:01:46.474 --> 00:01:50.734
 Nee, de ontwikkelaar helpt testen, en een item is dezelfde dag klaar.
 
 37
-00:01:51.865 --> 00:01:54.559
+00:01:51.678 --> 00:01:54.383
 Na zes weken zijn er zes tegelijk in plaats van vijftien,
 
 38
-00:01:54.826 --> 00:01:56.393
+00:01:54.661 --> 00:01:56.263
 en een wens duurt zo'n tweeënhalve week.

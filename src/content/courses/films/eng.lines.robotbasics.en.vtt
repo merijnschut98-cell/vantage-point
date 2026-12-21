@@ -1,137 +1,137 @@
 WEBVTT
 
 1
-00:00:00.836 --> 00:00:02.032
+00:00:00.839 --> 00:00:02.035
 This is a robot cell.
 
 2
-00:00:02.705 --> 00:00:06.628
+00:00:02.716 --> 00:00:06.652
 An industrial robot, bolted to the floor, with a fence around it.
 
 3
-00:00:07.695 --> 00:00:12.664
+00:00:07.721 --> 00:00:12.690
 On the left a belt brings parts up to a stop, so each part lies in a known place.
 
 4
-00:00:13.695 --> 00:00:17.352
+00:00:13.730 --> 00:00:17.283
 The robot puts them on the loading table of the machine on the right.
 
 5
-00:00:18.417 --> 00:00:21.367
+00:00:18.359 --> 00:00:21.389
 Outside the fence stands the controller, with the drives.
 
 6
-00:00:22.166 --> 00:00:25.753
+00:00:22.183 --> 00:00:25.712
 Each joint has a servo motor that drives to an exact position.
 
 7
-00:00:26.733 --> 00:00:29.868
+00:00:26.691 --> 00:00:29.779
 So it repeats the same cycle, day in, day out.
 
 8
-00:00:31.272 --> 00:00:33.130
+00:00:31.204 --> 00:00:33.073
 Each turning joint is an axis.
 
 9
-00:00:33.861 --> 00:00:37.007
+00:00:33.819 --> 00:00:36.918
 The base turns the arm round, shoulder and elbow lift,
 
 10
-00:00:37.170 --> 00:00:40.084
+00:00:37.070 --> 00:00:40.019
 and three axes in the wrist turn and tilt the hand.
 
 11
-00:00:41.124 --> 00:00:42.506
+00:00:41.053 --> 00:00:42.400
 On the wrist sits a gripper.
 
 12
-00:00:43.252 --> 00:00:46.781
+00:00:43.135 --> 00:00:46.722
 Two or three fingers that close round the part on compressed air.
 
 13
-00:00:47.773 --> 00:00:50.501
+00:00:47.712 --> 00:00:50.324
 A suction cup holds a flat part with vacuum.
 
 14
-00:00:51.133 --> 00:00:54.558
+00:00:50.950 --> 00:00:54.363
 For welding the tool is a welding torch, for gluing a glue gun.
 
 15
-00:00:55.268 --> 00:00:58.797
+00:00:55.041 --> 00:00:58.582
 The same robot loads a machine today and welds tomorrow.
 
 16
-00:00:59.491 --> 00:01:00.919
+00:00:59.259 --> 00:01:00.664
 The tool decides the job.
 
 17
-00:01:01.944 --> 00:01:04.672
+00:01:01.664 --> 00:01:04.323
 The program is a list of positions of one point.
 
 18
-00:01:05.450 --> 00:01:08.562
+00:01:05.115 --> 00:01:08.204
 That is the tool centre point, the working tip of the tool.
 
 19
-00:01:09.260 --> 00:01:13.301
+00:01:08.845 --> 00:01:12.886
 With a gripper it sits between the fingers, with a torch at the tip of the wire.
 
 20
-00:01:14.315 --> 00:01:18.645
+00:01:13.894 --> 00:01:18.144
 If the tool gets bent in a crash, every position is off by the same amount.
 
 21
-00:01:19.415 --> 00:01:22.410
+00:01:18.921 --> 00:01:21.985
 After a crash, the setter checks the tool centre point.
 
 22
-00:01:23.794 --> 00:01:26.023
+00:01:23.366 --> 00:01:25.572
 You teach positions with the teach pendant.
 
 23
-00:01:26.808 --> 00:01:30.523
+00:01:26.352 --> 00:01:30.044
 A heavy tablet on a cable, with a joystick and an emergency stop.
 
 24
-00:01:31.541 --> 00:01:34.804
+00:01:31.050 --> 00:01:34.324
 On the back sits the enabling switch, with three positions.
 
 25
-00:01:35.557 --> 00:01:37.693
+00:01:35.075 --> 00:01:37.211
 The robot only moves in the middle one.
 
 26
-00:01:38.370 --> 00:01:41.598
+00:01:37.880 --> 00:01:40.969
 Let go, or squeeze hard in a fright, and it stops.
 
 27
-00:01:42.704 --> 00:01:47.244
+00:01:42.075 --> 00:01:46.603
 In manual mode the tool moves at most 250 millimetres a second,
 
 28
-00:01:47.383 --> 00:01:52.132
+00:01:46.754 --> 00:01:51.549
 the limit from the robot safety standards, ISO 10218.
 
 29
-00:01:52.814 --> 00:01:58.747
+00:01:52.222 --> 00:01:58.259
 A point 1,500 millimetres away takes at least 6 seconds, and in practice longer.
 
 30
-00:01:59.444 --> 00:02:02.915
+00:01:58.957 --> 00:02:02.452
 The setter works in small steps and checks the position by eye.
 
 31
-00:02:03.963 --> 00:02:07.272
+00:02:03.483 --> 00:02:06.849
 With the cell empty, it runs in automatic at full speed,
 
 32
-00:02:07.458 --> 00:02:09.815
+00:02:07.024 --> 00:02:09.369
 and the same move takes well under a second.
 
 33
-00:02:10.526 --> 00:02:12.627
+00:02:10.086 --> 00:02:12.199
 Teaching a new product can take hours.
 
 34
-00:02:13.366 --> 00:02:15.374
+00:02:12.943 --> 00:02:14.917
 A cycle after that takes seconds.

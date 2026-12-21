@@ -1,221 +1,221 @@
 WEBVTT
 
 1
-00:00:00.836 --> 00:00:03.413
+00:00:00.829 --> 00:00:03.406
 A bottling line with six machines in a row.
 
 2
-00:00:04.096 --> 00:00:06.279
+00:00:04.088 --> 00:00:06.317
 On the screen every machine looks fine.
 
 3
-00:00:06.976 --> 00:00:10.795
+00:00:07.067 --> 00:00:10.817
 Still the line delivers too little, and we look for where that loss sits.
 
 4
-00:00:12.138 --> 00:00:16.329
+00:00:12.192 --> 00:00:16.372
 OEE is the share of the ideal output that a line really achieves.
 
 5
-00:00:17.110 --> 00:00:19.026
+00:00:17.152 --> 00:00:19.010
 Availability, so does it run.
 
 6
-00:00:19.689 --> 00:00:22.034
+00:00:19.657 --> 00:00:22.002
 Times performance, so at full speed.
 
 7
-00:00:22.768 --> 00:00:24.869
+00:00:22.733 --> 00:00:24.788
 Times quality, so good products.
 
 8
-00:00:25.658 --> 00:00:31.915
+00:00:25.565 --> 00:00:31.729
 Every machine reports above 90 percent availability, but the line OEE is 58 percent.
 
 9
-00:00:32.952 --> 00:00:33.823
+00:00:32.765 --> 00:00:33.601
 The hidden loss.
 
 10
-00:00:34.588 --> 00:00:37.049
+00:00:34.345 --> 00:00:36.771
 The micro-stop, seconds to minutes stopped,
 
 11
-00:00:37.166 --> 00:00:39.709
+00:00:36.899 --> 00:00:39.360
 quickly reset and hardly ever written down.
 
 12
-00:00:40.672 --> 00:00:45.433
+00:00:40.338 --> 00:00:45.156
 A part stuck in the feeder, a sensor that misreads, an operator who presses reset.
 
 13
-00:00:46.201 --> 00:00:47.559
+00:00:45.920 --> 00:00:47.313
 They are rarely written down,
 
 14
-00:00:47.664 --> 00:00:52.018
+00:00:47.441 --> 00:00:51.772
 but by a rough rule of thumb they often cost 10 to 20 percent of the output.
 
 15
-00:00:53.053 --> 00:00:54.853
+00:00:52.789 --> 00:00:54.589
 The team wants to replace the filler,
 
 16
-00:00:55.015 --> 00:00:58.312
+00:00:54.763 --> 00:00:58.014
 the machine that fills the bottles and is the slowest on paper.
 
 17
-00:00:59.042 --> 00:00:59.483
+00:00:58.747 --> 00:00:59.188
 Rightly?
 
 18
-00:01:00.203 --> 00:01:01.027
+00:00:59.904 --> 00:01:00.728
 What would you do now?
 
 19
-00:01:02.373 --> 00:01:05.589
+00:01:02.081 --> 00:01:05.297
 Every PLC can log the machine states of every station.
 
 20
-00:01:06.292 --> 00:01:07.279
+00:01:06.017 --> 00:01:07.027
 Running and faulted.
 
 21
-00:01:08.027 --> 00:01:09.722
+00:01:07.764 --> 00:01:09.506
 Starved, waiting for supply.
 
 22
-00:01:10.484 --> 00:01:13.073
+00:01:10.254 --> 00:01:12.797
 And blocked, unable to pass the product on.
 
 23
-00:01:14.086 --> 00:01:17.929
+00:01:13.808 --> 00:01:17.651
 If a station is often starved, it waits for something before it.
 
 24
-00:01:18.708 --> 00:01:21.855
+00:01:18.450 --> 00:01:21.678
 If it is often blocked, it waits for something after it.
 
 25
-00:01:22.913 --> 00:01:25.247
+00:01:22.746 --> 00:01:25.033
 Only machine data shows micro-stops.
 
 26
-00:01:26.043 --> 00:01:29.351
+00:01:25.829 --> 00:01:29.184
 So count stops per hour, and not only the hours of downtime.
 
 27
-00:01:30.467 --> 00:01:34.044
+00:01:30.150 --> 00:01:33.853
 The filler runs 71 percent, 22 percent blocked.
 
 28
-00:01:34.821 --> 00:01:38.211
+00:01:34.643 --> 00:01:38.114
 The capper 68 percent, 25 percent blocked.
 
 29
-00:01:38.989 --> 00:01:42.855
+00:01:38.874 --> 00:01:42.751
 The labeller runs 74 percent, 23 percent faulted.
 
 30
-00:01:43.906 --> 00:01:48.120
+00:01:43.792 --> 00:01:47.855
 And the labeller logs about 40 stops an hour, most of them under a minute.
 
 31
-00:01:49.190 --> 00:01:51.930
+00:01:48.928 --> 00:01:51.679
 The labeller runs the most and hardly ever waits.
 
 32
-00:01:52.662 --> 00:01:56.539
+00:01:52.420 --> 00:01:56.285
 That is the hidden bottleneck, even though on paper it is not the slowest.
 
 33
-00:01:57.285 --> 00:01:59.920
+00:01:57.020 --> 00:01:59.621
 Filler and capper are blocked a quarter of the time,
 
 34
-00:02:00.048 --> 00:02:03.368
+00:01:59.760 --> 00:02:03.150
 so a new filler is only blocked more often and gains nothing.
 
 35
-00:02:04.669 --> 00:02:09.359
+00:02:04.455 --> 00:02:09.262
 The labeller loses almost a quarter of its time to those 40 micro-stops an hour,
 
 36
-00:02:09.510 --> 00:02:10.567
+00:02:09.389 --> 00:02:10.434
 so focus there.
 
 37
-00:02:11.242 --> 00:02:14.411
+00:02:11.125 --> 00:02:14.248
 Log the stop reasons for a week and fix the top two.
 
 38
-00:02:15.117 --> 00:02:17.764
+00:02:14.959 --> 00:02:17.548
 See whether a bigger buffer before the labeller helps.
 
 39
-00:02:18.836 --> 00:02:21.146
+00:02:18.621 --> 00:02:20.955
 So find the bottleneck in the status data,
 
 40
-00:02:21.321 --> 00:02:24.351
+00:02:21.105 --> 00:02:24.182
 and put the improvement effort and the buffer protection there.
 
 41
-00:02:25.041 --> 00:02:29.906
+00:02:24.867 --> 00:02:29.755
 Look at the status data again after every improvement, because the bottleneck moves.
 
 42
-00:02:31.273 --> 00:02:35.557
+00:02:31.156 --> 00:02:35.429
 In a rigidly coupled line, without buffers, the availabilities multiply.
 
 43
-00:02:36.284 --> 00:02:39.999
+00:02:36.188 --> 00:02:39.834
 Four machines of 90 percent give about 66 percent.
 
 44
-00:02:40.747 --> 00:02:44.392
+00:02:40.604 --> 00:02:44.180
 Five of 95 percent give about 77 percent.
 
 45
-00:02:45.129 --> 00:02:46.801
+00:02:44.919 --> 00:02:46.579
 Buffers win a part of that back.
 
 46
-00:02:47.797 --> 00:02:51.582
+00:02:47.594 --> 00:02:51.379
 Measure the line OEE at the bottleneck or at the end of the line.
 
 47
-00:02:52.260 --> 00:02:54.861
+00:02:52.058 --> 00:02:54.717
 Measure it against the ideal cycle of the bottleneck,
 
 48
-00:02:55.023 --> 00:02:57.148
+00:02:54.868 --> 00:02:56.958
 the fastest cycle it was built for.
 
 49
-00:02:58.132 --> 00:03:00.233
+00:02:57.945 --> 00:03:00.081
 A robot is not faster by itself.
 
 50
-00:03:00.943 --> 00:03:05.889
+00:03:00.780 --> 00:03:05.796
 A robot station with a cycle of 36 seconds makes 100 an hour on paper.
 
 51
-00:03:06.600 --> 00:03:11.592
+00:03:06.507 --> 00:03:11.488
 With 90 percent availability and 20 micro-stops an hour of 30 seconds each,
 
 52
-00:03:11.744 --> 00:03:13.741
+00:03:11.685 --> 00:03:13.810
 it really makes 75 an hour.
 
 53
-00:03:14.439 --> 00:03:18.154
+00:03:14.520 --> 00:03:18.189
 A person who keeps doing 45 seconds a product makes 80.
 
 54
-00:03:19.229 --> 00:03:20.622
+00:03:19.397 --> 00:03:20.872
 So the sharp question is.
 
 55
-00:03:21.390 --> 00:03:24.421
+00:03:21.623 --> 00:03:24.584
 How many stops an hour, and how long does each stop last?

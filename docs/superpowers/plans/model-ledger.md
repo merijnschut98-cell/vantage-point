@@ -719,3 +719,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-21 | Deck Task 1 review + re-review | sonnet | 9 | 34s | 198k | 1 Important (vacuous test), fixed |
 | 2026-12-21 | Deck Task 3: motion kit (build + 1 fix round) | sonnet | 18 | 5m 4s | 122k | 8e4fe0d |
 | 2026-12-21 | Deck Task 3 review | opus | 6 | 58s | 119k | 1 Important (card-off under reduced motion), 8 minor |
+| 2026-12-18 | Render: 12 films (gridplanning flex, redundancy; pm.agile.wip; quality variation, spc, capability; maintenance.condition; spc.tampering; lines buffers, oee_auto, pokayoke, robotbasics) | sonnet | ~60 | ~4 h | n/a | all 24 guards pass, no sentence changed; two nl beats (flex s9, wip s31) re-synthesised once for a 0.42 s comma pause; mp4 not uploaded (R2 by Merijn) |

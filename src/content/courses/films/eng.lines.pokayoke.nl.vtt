@@ -1,205 +1,205 @@
 WEBVTT
 
 1
-00:00:00.826 --> 00:00:03.078
+00:00:00.826 --> 00:00:03.090
 Op dit station gaan acht schroeven in een behuizing.
 
 2
-00:00:03.755 --> 00:00:05.253
+00:00:03.781 --> 00:00:05.256
 Hoe zorg je dat er geen vergeten wordt?
 
 3
-00:00:05.966 --> 00:00:07.684
+00:00:05.972 --> 00:00:07.679
 Eerst de sensoren die meekijken,
 
 4
-00:00:07.963 --> 00:00:10.506
+00:00:07.958 --> 00:00:10.535
 dan de interlock die pas na de achtste schroef loslaat.
 
 5
-00:00:11.802 --> 00:00:13.648
+00:00:11.814 --> 00:00:13.637
 Foutvrij maken kent twee niveaus.
 
 6
-00:00:14.325 --> 00:00:16.229
+00:00:14.314 --> 00:00:16.090
 Voorkomen maakt de fout onmogelijk,
 
 7
-00:00:16.496 --> 00:00:19.341
+00:00:16.346 --> 00:00:19.063
 met een mal (fixture) met een pen of een stekker die maar op één manier past.
 
 8
-00:00:20.032 --> 00:00:22.818
+00:00:19.727 --> 00:00:22.583
 Detecteren ziet de fout meteen en stopt het proces.
 
 9
-00:00:23.507 --> 00:00:27.965
+00:00:23.239 --> 00:00:27.547
 Voorkomen gaat boven detecteren, en detecteren boven controleren aan het eind.
 
 10
-00:00:28.959 --> 00:00:31.294
+00:00:28.540 --> 00:00:30.837
 Kan dat niet, detecteer de fout dan en stop.
 
 11
-00:00:31.963 --> 00:00:34.935
+00:00:31.508 --> 00:00:34.469
 Een inductieve sensor (inductive sensor) ziet metaal op een paar millimeter,
 
 12
-00:00:35.249 --> 00:00:36.201
+00:00:34.770 --> 00:00:35.769
 zonder aanraken.
 
 13
-00:00:36.871 --> 00:00:37.591
+00:00:36.437 --> 00:00:37.180
 Hier de beugel.
 
 14
-00:00:38.603 --> 00:00:41.111
+00:00:38.193 --> 00:00:40.701
 Een foto-elektrische sensor (photoelectric sensor) werkt met licht.
 
 15
-00:00:41.810 --> 00:00:43.842
+00:00:41.388 --> 00:00:43.431
 De behuizing in de mal onderbreekt de straal.
 
 16
-00:00:44.821 --> 00:00:49.918
+00:00:44.416 --> 00:00:49.478
 Een visioncamera controleert aanwezigheid, positie, kleur of een etiket.
 
 17
-00:00:50.616 --> 00:00:53.704
+00:00:50.202 --> 00:00:53.290
 Een momentgestuurde schroefmachine controleert elke schroef,
 
 18
-00:00:53.960 --> 00:00:55.957
+00:00:53.581 --> 00:00:55.555
 het aanhaalmoment en de hoek die hij draaide.
 
 19
-00:00:56.964 --> 00:00:58.438
+00:00:56.549 --> 00:00:58.035
 Ze melden het aan de PLC.
 
 20
-00:00:59.077 --> 00:01:01.829
+00:00:58.719 --> 00:01:01.540
 De kleine industriële computer die de machine aanstuurt.
 
 21
-00:01:03.146 --> 00:01:06.834
+00:01:02.847 --> 00:01:06.446
 Eerst draaiden operators de 8 schroeven met een gewone handschroevendraaier.
 
 22
-00:01:07.448 --> 00:01:10.710
+00:01:07.085 --> 00:01:10.382
 Bij ongeveer één op de 2.000 behuizingen miste er een,
 
 23
-00:01:10.966 --> 00:01:13.636
+00:01:10.626 --> 00:01:13.180
 en de eindcontrole ving zo’n 85 procent.
 
 24
-00:01:14.366 --> 00:01:18.998
+00:01:13.916 --> 00:01:18.514
 Nu meet de schroefmachine van elke schroef moment en hoek, en de PLC telt mee.
 
 25
-00:01:19.954 --> 00:01:22.044
+00:01:19.495 --> 00:01:21.608
 De interlock is een regel in de PLC.
 
 26
-00:01:22.710 --> 00:01:25.496
+00:01:22.239 --> 00:01:25.002
 De volgende stap mag pas als alle checks OK zijn.
 
 27
-00:01:26.170 --> 00:01:29.456
+00:01:25.680 --> 00:01:28.931
 De pers gaat pas omlaag als beide productsensoren het bevestigen,
 
 28
-00:01:29.758 --> 00:01:32.730
+00:01:29.267 --> 00:01:32.274
 en hier laat de klem de behuizing pas los bij acht keer OK.
 
 29
-00:01:33.405 --> 00:01:37.190
+00:01:32.956 --> 00:01:36.625
 Zonder interlock is een sensor gewoon een lampje dat mensen leren negeren.
 
 30
-00:01:38.163 --> 00:01:39.359
+00:01:37.567 --> 00:01:38.774
 Een extra controleur?
 
 31
-00:01:40.099 --> 00:01:44.209
+00:01:39.460 --> 00:01:43.686
 Met het oog vang je volgens een gangbare vuistregel zo’n 80 tot 90 procent.
 
 32
-00:01:44.897 --> 00:01:50.458
+00:01:44.389 --> 00:01:49.985
 Van 400 ppm fout, bij 85 procent gevangen, komt nog 60 ppm bij de klant.
 
 33
-00:01:51.490 --> 00:01:53.568
+00:01:51.019 --> 00:01:53.190
 De klant heeft dit kwartaal drie keer geklaagd,
 
 34
-00:01:53.801 --> 00:01:56.425
+00:01:53.434 --> 00:01:56.035
 en de kwaliteitsmanager wil een tweede controleur erbij.
 
 35
-00:01:57.120 --> 00:01:59.976
+00:01:56.724 --> 00:01:59.581
 Die vangt een deel van wat de eerste mist, maar niet alles,
 
 36
-00:02:00.243 --> 00:02:01.578
+00:01:59.836 --> 00:02:01.183
 en kost elke dienst geld.
 
 37
-00:02:02.277 --> 00:02:04.553
+00:02:01.882 --> 00:02:04.110
 Ga naar de bron, de schroefmachine die telt,
 
 38
-00:02:04.796 --> 00:02:07.350
+00:02:04.378 --> 00:02:06.909
 met de interlock die pas bij acht keer OK loslaat.
 
 39
-00:02:08.042 --> 00:02:10.027
+00:02:07.611 --> 00:02:09.596
 Laat de schroefvolgorde op een scherm zien,
 
 40
-00:02:10.317 --> 00:02:13.301
+00:02:09.875 --> 00:02:12.894
 en volg de eerste weken het overbruggen en de valse alarmen.
 
 41
-00:02:14.277 --> 00:02:15.689
+00:02:13.865 --> 00:02:15.247
 Let ook op valse afkeur (false reject).
 
 42
-00:02:16.322 --> 00:02:17.982
+00:02:15.880 --> 00:02:17.540
 Een goed product dat de check afkeurt.
 
 43
-00:02:18.663 --> 00:02:21.840
+00:02:18.221 --> 00:02:21.364
 Te ruim laat fouten door, te streng geeft valse afkeur.
 
 44
-00:02:22.780 --> 00:02:27.261
+00:02:22.287 --> 00:02:26.861
 Keurt een camera 3 procent goede producten af, dan worden operators boos,
 
 45
-00:02:27.598 --> 00:02:29.966
+00:02:27.175 --> 00:02:29.509
 en al snel vindt iemand de overbruggingssleutel.
 
 46
-00:02:30.912 --> 00:02:33.431
+00:02:30.467 --> 00:02:32.986
 Kijk op de vloer naar een weggebogen sensorhouder,
 
 47
-00:02:33.780 --> 00:02:37.217
+00:02:33.300 --> 00:02:36.841
 tape over een sensor of een overbruggingssleutel op het paneel.
 
 48
-00:02:37.859 --> 00:02:39.960
+00:02:37.484 --> 00:02:39.539
 Dat zijn tekenen dat een check wordt ontweken.
 
 49
-00:02:40.925 --> 00:02:43.920
+00:02:40.508 --> 00:02:43.538
 Engineers discussiëren over hoe streng je een check afstelt.
 
 50
-00:02:44.606 --> 00:02:48.577
+00:02:44.225 --> 00:02:48.196
 Vraag dus hoe vaak elke check wordt overbrugd en hoe vaak hij vals alarm geeft.
 
 51
-00:02:49.274 --> 00:02:50.423
+00:02:48.892 --> 00:02:50.030
 Dan weet je of hij echt werkt.

@@ -1,241 +1,241 @@
 WEBVTT
 
 1
-00:00:00.830 --> 00:00:04.708
+00:00:00.830 --> 00:00:04.767
 Een draaibank maakt assen, de meettafel meet ze en het rek sorteert ze op maat.
 
 2
-00:00:05.405 --> 00:00:06.554
+00:00:05.460 --> 00:00:06.563
 Geen twee zijn gelijk.
 
 3
-00:00:07.246 --> 00:00:10.404
+00:00:07.249 --> 00:00:10.488
 Zo beschrijf je dat verschil, en zo ga je er verstandig mee om.
 
 4
-00:00:11.658 --> 00:00:13.330
+00:00:11.757 --> 00:00:13.417
 Geen twee onderdelen zijn gelijk,
 
 5
-00:00:13.654 --> 00:00:15.988
+00:00:13.708 --> 00:00:16.065
 ook niet van dezelfde machine met een minuut ertussen.
 
 6
-00:00:16.668 --> 00:00:19.048
+00:00:16.739 --> 00:00:19.003
 Elke gemeten as valt in het vak van zijn maat.
 
 7
-00:00:19.740 --> 00:00:22.468
+00:00:19.706 --> 00:00:22.365
 Engineers beschrijven die spreiding met twee getallen.
 
 8
-00:00:23.443 --> 00:00:25.440
+00:00:23.351 --> 00:00:25.336
 Het gemiddelde (mean) zegt waar het proces zit.
 
 9
-00:00:26.120 --> 00:00:29.173
+00:00:26.020 --> 00:00:29.004
 Van deze 25 assen is het 20,003.
 
 10
-00:00:30.148 --> 00:00:32.156
+00:00:29.953 --> 00:00:31.927
 De standaardafwijking (standard deviation), sigma,
 
 11
-00:00:32.493 --> 00:00:34.896
+00:00:32.275 --> 00:00:34.643
 is de typische afstand van een as tot het gemiddelde.
 
 12
-00:00:35.563 --> 00:00:37.676
+00:00:35.314 --> 00:00:37.403
 Hier is dat 0,008 millimeter.
 
 13
-00:00:38.342 --> 00:00:41.266
+00:00:38.075 --> 00:00:41.034
 Kleine sigma betekent dat de assen dicht bij elkaar liggen.
 
 14
-00:00:41.937 --> 00:00:44.073
+00:00:41.712 --> 00:00:43.848
 Bij grote sigma liggen ze alle kanten op.
 
 15
-00:00:45.040 --> 00:00:48.338
+00:00:44.809 --> 00:00:48.060
 Veel metingen volgen een normale verdeling (normal distribution), de klokvorm.
 
 16
-00:00:49.046 --> 00:00:52.262
+00:00:48.751 --> 00:00:52.071
 De meeste delen liggen rond het gemiddelde en steeds minder verder weg.
 
 17
-00:00:52.971 --> 00:00:55.502
+00:00:52.792 --> 00:00:55.300
 Dan valt 68 procent binnen één sigma,
 
 18
-00:00:55.827 --> 00:00:59.983
+00:00:55.625 --> 00:00:59.793
 95 procent binnen twee en 99,7 procent binnen drie.
 
 19
-00:01:00.993 --> 00:01:04.046
+00:01:00.763 --> 00:01:03.735
 Bij deze assen ligt bijna alles ruim binnen de specgrenzen.
 
 20
-00:01:05.016 --> 00:01:06.444
+00:01:04.687 --> 00:01:06.057
 Een andere maat doet hetzelfde.
 
 21
-00:01:07.184 --> 00:01:11.352
+00:01:06.784 --> 00:01:11.010
 Bij een gemiddelde van 10,00 millimeter en een sigma van 0,01
 
 22
-00:01:11.398 --> 00:01:13.987
+00:01:11.045 --> 00:01:13.657
 ligt bijna alles binnen drie honderdsten van het gemiddelde.
 
 23
-00:01:14.952 --> 00:01:17.135
+00:01:14.612 --> 00:01:16.830
 Echte data is niet altijd een nette klok.
 
 24
-00:01:17.824 --> 00:01:20.134
+00:01:17.520 --> 00:01:19.888
 Slijtage van het gereedschap geeft een helling.
 
 25
-00:01:20.788 --> 00:01:23.145
+00:01:20.554 --> 00:01:23.050
 Twee machines door elkaar geven twee bulten.
 
 26
-00:01:24.420 --> 00:01:25.918
+00:01:24.337 --> 00:01:25.823
 Spreiding met een gewone oorzaak (common cause)
 
 27
-00:01:25.941 --> 00:01:28.205
+00:01:25.858 --> 00:01:28.133
 komt uit vele kleine bronnen die er altijd zijn.
 
 28
-00:01:28.821 --> 00:01:33.639
+00:01:28.775 --> 00:01:33.593
 Het materiaal, de temperatuur, de speling in de spil en hoe de operator het doet.
 
 29
-00:01:34.328 --> 00:01:37.091
+00:01:34.290 --> 00:01:36.984
 Dat geeft een stabiele, voorspelbare spreiding.
 
 30
-00:01:37.784 --> 00:01:41.069
+00:01:37.717 --> 00:01:40.840
 Bij deze assen zie je precies dat, dus blijf van de machine af.
 
 31
-00:01:42.068 --> 00:01:45.098
+00:01:41.840 --> 00:01:44.882
 Die spreiding krijg je alleen omlaag door het systeem te veranderen.
 
 32
-00:01:45.809 --> 00:01:49.071
+00:01:45.569 --> 00:01:48.808
 Een betere machine, een andere opspanning of een andere methode.
 
 33
-00:01:49.736 --> 00:01:51.547
+00:01:49.503 --> 00:01:51.279
 Dat is een beslissing van het management.
 
 34
-00:01:52.584 --> 00:01:55.765
+00:01:52.319 --> 00:01:55.465
 Een speciale oorzaak (special cause) komt van een concrete gebeurtenis.
 
 35
-00:01:56.452 --> 00:01:58.786
+00:01:56.157 --> 00:01:58.479
 Een gebroken beitel, een nieuwe rol staal,
 
 36
-00:01:59.111 --> 00:02:02.130
+00:01:58.758 --> 00:02:01.707
 een koude machine op maandagochtend of een nieuwe operator.
 
 37
-00:02:02.812 --> 00:02:07.154
+00:02:02.369 --> 00:02:06.676
 Je ziet een sprong, een trend of een uitschieter, één punt ver van de rest.
 
 38
-00:02:07.845 --> 00:02:10.073
+00:02:07.364 --> 00:02:09.616
 Die zoek je op, los je op en voorkom je.
 
 39
-00:02:11.053 --> 00:02:12.748
+00:02:10.589 --> 00:02:12.246
 Volgens kwaliteitspionier W.
 
 40
-00:02:13.438 --> 00:02:16.573
+00:02:12.925 --> 00:02:16.025
 Edwards Deming zit het grootste deel van de problemen in het systeem,
 
 41
-00:02:16.875 --> 00:02:17.699
+00:02:16.304 --> 00:02:17.117
 niet bij mensen.
 
 42
-00:02:18.364 --> 00:02:21.429
+00:02:17.782 --> 00:02:20.847
 Vaak wordt 85 tot 94 procent genoemd.
 
 43
-00:02:22.429 --> 00:02:25.006
+00:02:21.862 --> 00:02:24.300
 Maandag om zes uur is het gemiddelde van de eerste
 
 44
-00:02:25.076 --> 00:02:27.201
+00:02:24.381 --> 00:02:26.482
 10 assen hoog en om zeven uur weer normaal.
 
 45
-00:02:27.844 --> 00:02:29.644
+00:02:27.129 --> 00:02:29.021
 Die sprong is een speciale oorzaak.
 
 46
-00:02:30.638 --> 00:02:34.481
+00:02:30.021 --> 00:02:33.911
 De machine is koud na het weekend, en de maten verschuiven tijdens het opwarmen.
 
 47
-00:02:35.154 --> 00:02:38.126
+00:02:34.574 --> 00:02:37.558
 De oplossing is een opwarmprogramma van 20 minuten,
 
 48
-00:02:38.370 --> 00:02:40.158
+00:02:37.801 --> 00:02:39.589
 niet elk uur aan de offsets draaien.
 
 49
-00:02:41.433 --> 00:02:45.056
+00:02:40.842 --> 00:02:44.511
 Een operator die het goed bedoelt, stelt na elke as de offset bij.
 
 50
-00:02:45.698 --> 00:02:47.962
+00:02:45.166 --> 00:02:47.430
 Dat is de correctiewaarde in het machineprogramma.
 
 51
-00:02:48.619 --> 00:02:51.649
+00:02:48.088 --> 00:02:51.153
 De operator corrigeert met de afwijking van de laatste as.
 
 52
-00:02:52.608 --> 00:02:55.278
+00:02:52.101 --> 00:02:54.864
 Dat heet overbijsturen, in het Engels tampering.
 
 53
-00:02:55.990 --> 00:02:57.174
+00:02:55.574 --> 00:02:56.758
 Je stuurt bij op ruis.
 
 54
-00:02:57.854 --> 00:03:01.129
+00:02:57.437 --> 00:03:00.711
 Elke afwijking is vooral toeval, dus wie daarop corrigeert,
 
 55
-00:03:01.349 --> 00:03:02.998
+00:03:00.920 --> 00:03:02.580
 zet er een tweede ruis bovenop.
 
 56
-00:03:03.909 --> 00:03:05.267
+00:03:03.508 --> 00:03:04.866
 De stapels worden breder.
 
 57
-00:03:05.927 --> 00:03:08.179
+00:03:05.508 --> 00:03:07.737
 De spreiding wordt zo’n 40 procent groter.
 
 58
-00:03:09.162 --> 00:03:11.147
+00:03:08.687 --> 00:03:10.742
 Vraag dus eerst of er iets veranderd is,
 
 59
-00:03:11.414 --> 00:03:13.701
+00:03:11.021 --> 00:03:13.262
 of dat dit gewoon is hoe breed het proces is.
 
 60
-00:03:14.345 --> 00:03:17.700
+00:03:13.918 --> 00:03:17.273
 Gewone spreiding behandelen als een speciale oorzaak maakt het erger.

@@ -942,24 +942,24 @@
     "pm.agile.wip": {
       "poster": "src/content/courses/films/pm.agile.wip.jpg",
       "nl": {
-        "dur": 116,
-        "bytes": 2983668,
+        "dur": 118,
+        "bytes": 3040953,
         "scenes": [
           0,
-          8.32,
-          41.01,
-          89.4
+          8.4,
+          42.72,
+          91.42
         ],
         "vtt": "src/content/courses/films/pm.agile.wip.nl.vtt"
       },
       "en": {
-        "dur": 123.9,
-        "bytes": 3104934,
+        "dur": 126.3,
+        "bytes": 3210015,
         "scenes": [
           0,
-          9.94,
-          46.48,
-          94.58
+          9.88,
+          49.02,
+          97.04
         ],
         "vtt": "src/content/courses/films/pm.agile.wip.en.vtt"
       }
@@ -1746,22 +1746,22 @@
     "eng.lines.buffers": {
       "poster": "src/content/courses/films/eng.lines.buffers.jpg",
       "nl": {
-        "dur": 180,
-        "bytes": 3397694,
+        "dur": 180.5,
+        "bytes": 3416383,
         "scenes": [
           0,
-          17.73,
-          84.91
+          17.67,
+          85.76
         ],
         "vtt": "src/content/courses/films/eng.lines.buffers.nl.vtt"
       },
       "en": {
-        "dur": 193.6,
-        "bytes": 3585207,
+        "dur": 195.1,
+        "bytes": 3619460,
         "scenes": [
           0,
-          17.61,
-          89.36
+          17.7,
+          90.58
         ],
         "vtt": "src/content/courses/films/eng.lines.buffers.en.vtt"
       }
@@ -1769,22 +1769,22 @@
     "eng.lines.robotbasics": {
       "poster": "src/content/courses/films/eng.lines.robotbasics.jpg",
       "nl": {
-        "dur": 128.6,
-        "bytes": 3445627,
+        "dur": 129.6,
+        "bytes": 3455882,
         "scenes": [
           0,
-          29.93,
-          79.37
+          30.07,
+          79.49
         ],
         "vtt": "src/content/courses/films/eng.lines.robotbasics.nl.vtt"
       },
       "en": {
-        "dur": 137,
-        "bytes": 3555420,
+        "dur": 136.7,
+        "bytes": 3547493,
         "scenes": [
           0,
-          30.76,
-          82.95
+          30.77,
+          82.93
         ],
         "vtt": "src/content/courses/films/eng.lines.robotbasics.en.vtt"
       }
@@ -1867,22 +1867,22 @@
     "eng.lines.pokayoke": {
       "poster": "src/content/courses/films/eng.lines.pokayoke.jpg",
       "nl": {
-        "dur": 170.6,
-        "bytes": 3901621,
+        "dur": 171.7,
+        "bytes": 3934463,
         "scenes": [
           0,
-          11.28,
-          62.28
+          11.39,
+          62.42
         ],
         "vtt": "src/content/courses/films/eng.lines.pokayoke.nl.vtt"
       },
       "en": {
-        "dur": 177.1,
-        "bytes": 3975607,
+        "dur": 178,
+        "bytes": 3970857,
         "scenes": [
           0,
-          12.61,
-          62.15
+          12.57,
+          62.05
         ],
         "vtt": "src/content/courses/films/eng.lines.pokayoke.en.vtt"
       }
@@ -1984,26 +1984,26 @@
     "eng.lines.oee_auto": {
       "poster": "src/content/courses/films/eng.lines.oee_auto.jpg",
       "nl": {
-        "dur": 196.6,
-        "bytes": 4647210,
+        "dur": 198.5,
+        "bytes": 4719656,
         "scenes": [
           0,
           10.35,
-          58.8,
-          118.22,
-          142.72
+          60.56,
+          119.84,
+          144.6
         ],
         "vtt": "src/content/courses/films/eng.lines.oee_auto.nl.vtt"
       },
       "en": {
-        "dur": 204.9,
-        "bytes": 4765725,
+        "dur": 206.3,
+        "bytes": 4781143,
         "scenes": [
           0,
-          11.65,
-          60.46,
-          122.53,
-          149.22
+          11.76,
+          61.65,
+          124.04,
+          150.72
         ],
         "vtt": "src/content/courses/films/eng.lines.oee_auto.en.vtt"
       }
@@ -2094,30 +2094,30 @@
     "eng.maintenance.condition": {
       "poster": "src/content/courses/films/eng.maintenance.condition.jpg",
       "nl": {
-        "dur": 196.9,
-        "bytes": 3015037,
+        "dur": 196.4,
+        "bytes": 3010381,
         "scenes": [
           0,
-          7.56,
-          37.01,
-          60.63,
-          91.7,
-          125.93,
-          160.15
+          7.52,
+          37.09,
+          60.69,
+          91.59,
+          125.85,
+          159.93
         ],
         "vtt": "src/content/courses/films/eng.maintenance.condition.nl.vtt"
       },
       "en": {
-        "dur": 216.5,
-        "bytes": 3241655,
+        "dur": 215.9,
+        "bytes": 3240302,
         "scenes": [
           0,
-          9.19,
-          42.96,
-          69.76,
-          102.35,
-          136.84,
-          175.53
+          9.1,
+          42.75,
+          69.49,
+          102.15,
+          136.6,
+          174.97
         ],
         "vtt": "src/content/courses/films/eng.maintenance.condition.en.vtt"
       }
@@ -2125,24 +2125,24 @@
     "eng.quality.variation": {
       "poster": "src/content/courses/films/eng.quality.variation.jpg",
       "nl": {
-        "dur": 195.1,
-        "bytes": 3612603,
+        "dur": 198.9,
+        "bytes": 3660022,
         "scenes": [
           0,
-          11.36,
-          84,
-          157.32
+          11.33,
+          83.9,
+          160.41
         ],
         "vtt": "src/content/courses/films/eng.quality.variation.nl.vtt"
       },
       "en": {
-        "dur": 202.4,
-        "bytes": 3634754,
+        "dur": 205.9,
+        "bytes": 3703921,
         "scenes": [
           0,
-          12.5,
-          91.33,
-          165
+          12.39,
+          91.36,
+          167.83
         ],
         "vtt": "src/content/courses/films/eng.quality.variation.en.vtt"
       }
@@ -2150,24 +2150,24 @@
     "eng.quality.capability": {
       "poster": "src/content/courses/films/eng.quality.capability.jpg",
       "nl": {
-        "dur": 199.7,
-        "bytes": 3940546,
+        "dur": 202.7,
+        "bytes": 3983655,
         "scenes": [
           0,
-          10.98,
-          56.03,
-          133.42
+          10.82,
+          56.23,
+          136.19
         ],
         "vtt": "src/content/courses/films/eng.quality.capability.nl.vtt"
       },
       "en": {
-        "dur": 208.4,
-        "bytes": 4023600,
+        "dur": 210.8,
+        "bytes": 4060245,
         "scenes": [
           0,
-          11.33,
-          58.1,
-          139.61
+          11.23,
+          57.82,
+          141.98
         ],
         "vtt": "src/content/courses/films/eng.quality.capability.en.vtt"
       }
@@ -2175,24 +2175,24 @@
     "eng.quality.spc": {
       "poster": "src/content/courses/films/eng.quality.spc.jpg",
       "nl": {
-        "dur": 192.2,
-        "bytes": 3374744,
+        "dur": 193.9,
+        "bytes": 3410019,
         "scenes": [
           0,
-          40.16,
-          99.41,
-          146.04
+          40.96,
+          99.7,
+          146.96
         ],
         "vtt": "src/content/courses/films/eng.quality.spc.nl.vtt"
       },
       "en": {
-        "dur": 208.3,
-        "bytes": 3540841,
+        "dur": 209.3,
+        "bytes": 3545405,
         "scenes": [
           0,
-          44.81,
-          111.17,
-          163.35
+          45.48,
+          111.51,
+          163.51
         ],
         "vtt": "src/content/courses/films/eng.quality.spc.en.vtt"
       }
@@ -2200,28 +2200,28 @@
     "eng.spc.tampering": {
       "poster": "src/content/courses/films/eng.spc.tampering.jpg",
       "nl": {
-        "dur": 201,
-        "bytes": 3586460,
+        "dur": 198.7,
+        "bytes": 3569137,
         "scenes": [
           0,
-          11.8,
-          49.63,
-          93.11,
-          135.18,
-          167.25
+          11.85,
+          49.53,
+          90.68,
+          132.77,
+          164.95
         ],
         "vtt": "src/content/courses/films/eng.spc.tampering.nl.vtt"
       },
       "en": {
-        "dur": 205.9,
-        "bytes": 3539876,
+        "dur": 203.2,
+        "bytes": 3522674,
         "scenes": [
           0,
-          13.09,
-          50.59,
-          97.2,
-          139.5,
-          171.94
+          12.97,
+          50.57,
+          94.62,
+          136.89,
+          169.21
         ],
         "vtt": "src/content/courses/films/eng.spc.tampering.en.vtt"
       }
@@ -2368,26 +2368,26 @@
     "eng.gridplanning.redundancy": {
       "poster": "src/content/courses/films/eng.gridplanning.redundancy.jpg",
       "nl": {
-        "dur": 182.5,
-        "bytes": 4072915,
+        "dur": 180.8,
+        "bytes": 4058391,
         "scenes": [
           0,
-          10.84,
-          61.81,
-          90.9,
-          133.65
+          10.87,
+          59.81,
+          88.73,
+          131.93
         ],
         "vtt": "src/content/courses/films/eng.gridplanning.redundancy.nl.vtt"
       },
       "en": {
-        "dur": 193.9,
-        "bytes": 4292608,
+        "dur": 190.8,
+        "bytes": 4235212,
         "scenes": [
           0,
-          11.25,
-          67.5,
-          97.2,
-          141.78
+          11.18,
+          64.48,
+          94.26,
+          138.83
         ],
         "vtt": "src/content/courses/films/eng.gridplanning.redundancy.en.vtt"
       }
@@ -2395,28 +2395,28 @@
     "eng.gridplanning.flex": {
       "poster": "src/content/courses/films/eng.gridplanning.flex.jpg",
       "nl": {
-        "dur": 170.1,
-        "bytes": 3817222,
+        "dur": 172,
+        "bytes": 3849985,
         "scenes": [
           0,
-          27.05,
-          49.63,
-          83.33,
-          110.21,
-          143.88
+          26.8,
+          49.43,
+          83.05,
+          111.93,
+          145.43
         ],
         "vtt": "src/content/courses/films/eng.gridplanning.flex.nl.vtt"
       },
       "en": {
-        "dur": 180.7,
-        "bytes": 3977908,
+        "dur": 183.4,
+        "bytes": 4011402,
         "scenes": [
           0,
-          29.79,
-          50.62,
-          83.85,
-          111.8,
-          150.82
+          29.96,
+          50.96,
+          84.1,
+          114.41,
+          153.36
         ],
         "vtt": "src/content/courses/films/eng.gridplanning.flex.en.vtt"
       }
