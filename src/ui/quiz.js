@@ -4,11 +4,12 @@
 // not climb a box (sure = !hinted).
 import { h } from './dom.js';
 import { ico } from './icons.js';
-import { startQuiz, answerQuiz, backQuiz, continueQuiz, hintQuiz, skipQuiz, judge, guessCompare } from '../core/course.js';
+import { PARTS_XP, startQuiz, answerQuiz, backQuiz, continueQuiz, hintQuiz, skipQuiz, judge, guessCompare } from '../core/course.js';
 import { questionHint } from '../core/hint.js';
 import { kindOf, grade, answerText, valueText } from '../core/questionkinds.js';
 import { hasBody, kindBody } from './quizkinds.js';
 import { guide, guideSays, guideLine } from './guide.js';
+import { burst } from './motion.js';
 
 const shown = (q, v) => valueText(q, v);
 const correct = (q) => answerText(q);
@@ -52,6 +53,8 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
   let saidWrong = false; // the guide's line on a miss comes once per quiz (v16)
   const rows = []; // inline: the answered rows, kept across draw() and passes
   let drawn = false;
+  let doneFired = false; // inline: onDone fires on the last answer, not on the sheet's button
+  let sheetEl = null;
 
   const answer = (value) => {
     const q = questions[st.order[st.i]];
@@ -61,10 +64,58 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
       const last = lastPass[lastPass.length - 1];
       rows.push(doneRow(last));
       if (onProgress) onProgress({ answered: Object.keys(st.answers).length, total: questions.length, done: st.phase === 'review' && !st.misses.length });
+      // Inline: the card stays, the answer sheet comes up. A last right answer settles at once, so leaving
+      // the card without the button loses nothing.
+      if (st.phase === 'review' && !st.misses.length) {
+        st = continueQuiz(st);
+        lastPass = [];
+        doneFired = true;
+        onDone(st.firstTry, st.sure || {});
+      }
+      showSheet(q, value, last.ok);
+      return;
     }
     if (onePass && onScore && !scored && st.phase !== 'ask') { scored = true; onScore(st.firstTry, st.sure || {}); }
     draw();
   };
+
+  // Inline: one answered question's sheet (deck design). Right: dark, "+xp XP", a burst, Ken cheering. Wrong: brick,
+  // the right answer and the why, Ken thinking. The sheet sits in the card's screen, below the answers.
+  function answerSheet({ ok, why, xp, answerEl = null, onNext, onAgain }) {
+    const go = ok ? onNext : (onAgain || onNext);
+    const xpEl = ok && xp > 0 ? h('span', { class: 'answer-sheet-xp' }, `+${xp} XP`) : null;
+    const sheet = h('div', { class: `sheet up answer-sheet ${ok ? 'right' : 'wrong'}`, role: 'status', 'aria-live': 'polite' },
+      h('div', { class: 'answer-sheet-head' },
+        guide(app.state, ok ? { mood: 'cheer', size: 48, motion: 'hop' } : { mood: 'think', size: 48, motion: 'tilt' }),
+        h('strong', { class: 'answer-sheet-title' }, ok ? t('sheetRight') : t('sheetWrong')),
+        xpEl),
+      ok ? null : h('div', { class: 'answer-sheet-body' }, answerEl, why ? h('p', { class: 'small' }, why) : null),
+      h('button', { class: 'btn btn-chunky', onclick: go }, ok ? t('reelNext') : t('reelAgain')));
+    if (ok && xpEl) burst(xpEl);
+    return sheet;
+  }
+
+  function showSheet(q, value, ok) {
+    const card = box.querySelector('.quiz-card');
+    const optBtns = box.querySelectorAll('.opt');
+    for (const b of optBtns) { b.disabled = true; b.setAttribute('aria-disabled', 'true'); }
+    const chosen = optBtns.find((b) => b.textContent === String(value));
+    const target = chosen || card;
+    if (target) target.classList.add(ok ? 'ok-glow' : 'shake');
+    const xp = Math.max(1, Math.round(PARTS_XP / Math.max(1, questions.length)));
+    sheetEl = answerSheet({
+      ok, why: q.why, xp, answerEl: ok ? null : ('guess' in q ? guessSteps(q, value) : answerNode(q)),
+      onNext: proceed, onAgain: proceed,
+    });
+    box.append(sheetEl);
+    const btn = sheetEl.querySelector('.btn-chunky');
+    if (btn && btn.focus) btn.focus({ preventScroll: true });
+  }
+
+  function proceed() {
+    sheetEl = null;
+    draw();
+  }
 
   // Going back restores the answer he gave; a hint he took stays shown.
   const back = () => {
@@ -257,9 +308,9 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
     if (inline && st.phase === 'review') {
       st = continueQuiz(st);
       lastPass = [];
-      if (st.phase === 'done') { box.replaceChildren(h('section', { class: 'card quiz-card' }, h('div', { class: 'quiz-done-rows' }, rows))); drawn = true; onDone(st.firstTry, st.sure || {}); return; }
     }
     // sure is !hinted: the screens pass it on to the scheduling as before.
+    if (st.phase === 'done' && inline) { box.replaceChildren(h('section', { class: 'card quiz-card' }, h('div', { class: 'quiz-done-rows' }, rows))); drawn = true; if (!doneFired) { doneFired = true; onDone(st.firstTry, st.sure || {}); } return; }
     if (st.phase === 'done') { onDone(st.firstTry, st.sure || {}); return; }
     // A keyboard or screen reader user who just answered lands on the next
     // card's heading, not on the page body (an input still takes focus itself).
