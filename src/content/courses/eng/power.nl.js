@@ -96,9 +96,9 @@ export default {
       recall: [
         {
           q: 'Een pers trekt veel vermogen in korte stoten en weinig terwijl hij wacht tussen de stoten door. Hoe vind je de energie die hij in één dienst heeft verbruikt?',
-          options: ['Het hoogste vermogen maal de duur van de dienst, want de stoten zijn waar de pers voor gebouwd is', 'Het vermogen op een willekeurig moment maal de dienst, want één meting laat de gewone belasting zien', 'De energie van de stoten en van het wachten apart optellen, want het vermogen verschilt er veel', 'Het gecontracteerde aansluitvermogen maal de dienst, want de fabriek betaalt op die capaciteit'],
-          answer: 'De energie van de stoten en van het wachten apart optellen, want het vermogen verschilt er veel',
-          hint: 'Zie het bad voor je dat vol loopt terwijl de kraan wijd open gaat en dan bijna dicht.',
+          options: ['Neem het hoogste vermogen voor de hele dienst, want de stoten zijn waar de pers voor gebouwd is', 'Neem het vermogen op een willekeurig moment voor de hele dienst, want dat moment laat de gewone belasting zien', 'Neem het vermogen van iedere periode voor de duur ervan, want het vermogen verschilt veel tijdens de dienst', 'Neem het gecontracteerde aansluitvermogen voor de hele dienst, want de fabriek betaalt op die capaciteit'],
+          answer: 'Neem het vermogen van iedere periode voor de duur ervan, want het vermogen verschilt veel tijdens de dienst',
+          hint: 'Denk aan wat het vermogen doet tijdens de dienst.',
           why: 'Energie is vermogen over tijd, dus een belasting die wisselt moet je deel voor deel tellen: de stoten gebruiken veel voor korte tijd, het wachten weinig voor lange tijd. Het hoogste vermogen schat te hoog, één meting kan op een stoot of op een wachtstuk vallen, en het gecontracteerde vermogen is de maat van de aansluiting, niet wat er doorheen is gegaan.',
         },
         {
@@ -258,10 +258,10 @@ export default {
         },
         {
           q: 'Een fabriek verbruikte deze maand duidelijk minder elektriciteit dan vorige maand en een collega noemt dat een besparing. Hoe reageer je?',
-          options: ['Instemmen, want een lager totaal betekent dat de fabriek zuiniger is gaan werken', 'Vragen wat er gemaakt is, want minder productie verklaart minder verbruik zonder besparing', 'Instemmen, want de rekening van de maand is lager en die rekening telt', 'Vragen naar het piekvermogen van de maand, want de piek laat het rendement beter zien dan het totaal'],
-          answer: 'Vragen wat er gemaakt is, want minder productie verklaart minder verbruik zonder besparing',
-          hint: 'Vraag je af wat er verder is veranderd tussen de twee maanden.',
-          why: 'Een totaal volgt het volume: bij minder producten gaat er minder energie doorheen, ook als ieder product net zoveel kost als eerst. Deel door wat er gemaakt is en vergelijk dat getal voordat je het een besparing noemt. De rekening en de piek beantwoorden andere vragen.',
+          options: ['Instemmen, want een lager totaal betekent dat de fabriek zuiniger is gaan werken', 'Vragen wat er geproduceerd is, want wie minder maakt verbruikt minder zonder te besparen', 'Instemmen, want minder elektriciteit gebruiken is voor een fabriek per definitie besparen', 'Vragen naar het piekvermogen van de maand, want de piek laat het rendement beter zien dan het totaal'],
+          answer: 'Vragen wat er geproduceerd is, want wie minder maakt verbruikt minder zonder te besparen',
+          hint: 'Bedenk waar een totaal van afhangt, behalve van het rendement.',
+          why: 'Een totaal volgt het volume: bij minder producten gaat er minder energie doorheen, ook als ieder product net zoveel kost als eerst. Deel door wat er gemaakt is en vergelijk dat getal voordat je het een besparing noemt. De piek beantwoordt een andere vraag.',
         },
         {
           q: 'Een Nederlandse fabriek in een gebied met netcongestie wil een grote elektrische ketel plaatsen. Wat is de eerste vraag?',
@@ -715,9 +715,9 @@ export default {
       recall: [
         {
           q: 'Twee asynchrone motoren draaien op hetzelfde net van 50 Hz, een met 2 polen en een met 8 polen. Welke uitspraak over hun toerental klopt?',
-          options: ['De motor met 8 polen draait sneller, want meer polen trekken de rotor harder mee', 'Ze draaien even snel, want de netfrequentie bepaalt het toerental', 'Het toerental hangt van de spanning af, want een hogere spanning laat het veld sneller draaien', 'De motor met 2 polen draait sneller, want zijn veld komt in één toer langs minder polen'],
-          answer: 'De motor met 2 polen draait sneller, want zijn veld komt in één toer langs minder polen',
-          hint: 'Bedenk wat er in de motor zelf, naast het net, het toerental van het veld bepaalt.',
+          options: ['De motor met 8 polen draait sneller, want meer polen trekken de rotor bij iedere stap harder mee', 'Ze draaien even snel, want de netfrequentie bepaalt het toerental van een asynchrone motor', 'Het toerental hangt van de netspanning af, want een hogere spanning laat het veld sneller draaien', 'De motor met 2 polen draait sneller, want bij het tempo van het net legt zijn veld minder polen af'],
+          answer: 'De motor met 2 polen draait sneller, want bij het tempo van het net legt zijn veld minder polen af',
+          hint: 'Bedenk wat er in de motor verandert als je polen toevoegt.',
           why: 'Het veld draait met 120 × frequentie / polen, dus op hetzelfde net geven minder polen een sneller veld: 3.000 toeren per minuut bij 2 polen tegen 750 bij 8. De spanning en de kracht van de trek bepalen dat toerental niet.',
         },
         {
@@ -907,11 +907,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Een fabriek overweegt een hogere IE-klasse voor twee pompmotoren: motor A is net doorgebrand, motor B draait nog prima. Welke uitspraken over de terugverdientijd kloppen? Kies alle juiste antwoorden.',
+          q: 'Een fabriek bekijkt of een hogere IE-klasse loont voor een pompmotor. Welke veranderingen verkorten de terugverdientijd? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Bij motor A moet het prijsverschil tussen de klassen worden terugverdiend, want er moet toch een motor gekocht worden', 'Bij motor A moet de volle prijs van de nieuwe motor worden terugverdiend, want de besparing komt van de nieuwe motor', 'Bij motor B moet de volle prijs van de nieuwe motor worden terugverdiend, want er hoefde niets gekocht te worden', 'Bij motor B telt het prijsverschil, want de fabriek koopt ooit toch een motor', 'Motor B verdient zich sneller terug dan motor A, want de oude motor is nog in goede staat'],
-          answers: ['Bij motor A moet het prijsverschil tussen de klassen worden terugverdiend, want er moet toch een motor gekocht worden', 'Bij motor B moet de volle prijs van de nieuwe motor worden terugverdiend, want er hoefde niets gekocht te worden'],
-          why: 'Als de oude motor kapot is, moet er toch een motor gekocht worden, dus de meerprijs van de hogere klasse is wat terugverdiend moet worden. Bij een gezonde motor kiest de fabriek zelf om geld uit te geven, dus de hele nieuwe motor zit in de som, en daarom verdient een gezonde motor zich zelden terug op het rendement.',
+          options: ['De motor draait minder uren per jaar, want de motor slijt dan minder per jaar', 'De elektriciteitsprijs stijgt, want iedere bespaarde kWh is dan meer waard', 'De motor draait op een lagere belasting, want de motor verliest dan minder energie', 'De meerprijs van de hogere klasse wordt kleiner, want er hoeft minder terugverdiend te worden', 'De motor wordt voor een hogere spanning geschakeld, want de stroom wordt dan kleiner'],
+          answers: ['De elektriciteitsprijs stijgt, want iedere bespaarde kWh is dan meer waard', 'De meerprijs van de hogere klasse wordt kleiner, want er hoeft minder terugverdiend te worden'],
+          why: 'De terugverdientijd is de extra investering gedeeld door de jaarlijkse besparing. Een duurdere kWh of een kleinere meerprijs verbetert die verhouding. Minder uren of een lagere belasting verkleinen de besparing, en een andere spanning verandert niet hoeveel energie de motor gebruikt.',
         },
       ],
       situation: {
@@ -1332,11 +1332,11 @@ export default {
       said: 'Wat engineers zeggen: “Elke keer dat die breker direct inschakelt, dipt de hele hal. Een softstarter trekt hem vol niet, daar moet een regelaar op.”',
       recall: [
         {
-          q: 'De motor van een transportband van enkele kW start direct op het net. De lampen knipperen niet, maar banden en koppelingen slijten snel. Welke verklaring past bij de manier van starten?',
-          options: ['Het volle koppel komt in één keer, dus banden en koppelingen krijgen bij de start een schok', 'De motor draait met slip, dus de band slipt over de trommel en slijt', 'Het koppel is bij de start laag, dus de band schuurt over de trommel voordat hij grip krijgt', 'De aanloopstroom verhit de wikkelingen, dus de warmte trekt via de as de band in'],
-          answer: 'Het volle koppel komt in één keer, dus banden en koppelingen krijgen bij de start een schok',
-          hint: 'Denk aan wat de machine bereikt als de motor wordt ingeschakeld, niet aan wat het net bereikt.',
-          why: 'Direct inschakelen geeft vanaf het eerste moment het volle koppel, dus de aandrijving krijgt bij iedere start een klap. De stroom is ook groot, maar die gaat naar het net, niet de band in. Slip is een toerentalverschil in de motor, en het aanloopkoppel is hoog, niet laag.',
+          q: 'De motor van een transportband op een stevig net start direct op het net. De lampen knipperen niet, maar banden en koppelingen slijten snel. Welke verklaring past bij de manier van starten?',
+          options: ['De motor geeft zijn hele aanloopkoppel in een keer, dus de aandrijving krijgt een harde klap', 'De motor draait met slip, dus de band en de koppeling slippen over elkaar en slijten', 'Het koppel is bij de start laag, dus de band schuurt over de trommel voordat hij grip krijgt', 'De start duurt te lang, dus de band loopt warm terwijl hij over de trommel schuurt'],
+          answer: 'De motor geeft zijn hele aanloopkoppel in een keer, dus de aandrijving krijgt een harde klap',
+          hint: 'Denk aan wat de motor in de eerste seconde met de machine doet.',
+          why: 'Een motor die direct op het net start, zet zijn hele aanloopkoppel in één keer op de aandrijving, dus iedere start is een klap. De stroom is ook groot, maar die gaat naar het net, niet de band in. Slip is een toerentalverschil in de motor, en het aanloopkoppel is hoog, niet laag.',
         },
         {
           q: 'Met welk apparaat kun je een motor continu op een ander toerental laten draaien?',

@@ -96,9 +96,9 @@ export default {
       recall: [
         {
           q: 'A press draws a lot of power in short bursts and very little while it waits between them. How do you find the energy it used in one shift?',
-          options: ['Multiply the highest power by the length of the shift, because the bursts are what the press is built for', 'Read the power at a random moment and multiply it by the shift, because one reading shows the typical load', 'Add up the energy of the bursts and of the waits separately, because the power differs a lot between them', 'Multiply the contracted connection power by the shift, because the plant is billed on that capacity'],
-          answer: 'Add up the energy of the bursts and of the waits separately, because the power differs a lot between them',
-          hint: 'Picture the tub filling while the tap goes wide open and then nearly closed.',
+          options: ['Use the highest power for the whole shift, because the bursts are what the press is built for', 'Use the power read at a random moment for the whole shift, because that moment shows the typical load', 'Use the power of each period for its own duration, because the power differs a lot during the shift', 'Use the contracted connection power for the whole shift, because the plant is billed on that capacity'],
+          answer: 'Use the power of each period for its own duration, because the power differs a lot during the shift',
+          hint: 'Think about what the power does during the shift.',
           why: 'Energy is power over time, so a load that changes has to be counted part by part: the bursts use a lot for a short time, the waiting a little for a long time. The highest power overstates it, one reading may land on a burst or on a wait, and the contracted power is the size of the connection, not what flowed through it.',
         },
         {
@@ -258,10 +258,10 @@ export default {
         },
         {
           q: 'A plant used clearly less electricity this month than last month, and a colleague calls it a saving. How do you respond?',
-          options: ['Agree, because a lower total means the plant has become more efficient', 'Ask what was made, because less output would explain less use without any saving', 'Agree, because the bill for the month is lower, and the bill is what counts', 'Ask for the peak power of the month, because the peak shows efficiency better than the total'],
-          answer: 'Ask what was made, because less output would explain less use without any saving',
-          hint: 'Ask yourself what else changed between the two months.',
-          why: 'A total follows the volume: with fewer products, less energy is used even when each product costs as much as before. Divide by what was made and compare that figure before you call it a saving. The bill and the peak answer other questions.',
+          options: ['Agree, because a lower total means the plant has become more efficient', 'Ask how much was produced, because a plant making less uses less without saving anything', 'Agree, because less electricity used is by definition a saving for the plant', 'Ask for the peak power of the month, because the peak shows efficiency better than the total'],
+          answer: 'Ask how much was produced, because a plant making less uses less without saving anything',
+          hint: 'Think about what a total depends on besides efficiency.',
+          why: 'A total follows the volume: with fewer products, less energy is used even when each product costs as much as before. Divide by what was made and compare that figure before you call it a saving. The peak answers another question.',
         },
         {
           q: 'A Dutch plant in a congested grid area wants to install a large electric boiler. What is the first question?',
@@ -715,9 +715,9 @@ export default {
       recall: [
         {
           q: 'Two induction motors run on the same 50 Hz grid, one with 2 poles and one with 8 poles. Which statement about their speeds is right?',
-          options: ['The 8-pole motor runs faster, because more poles pull the rotor along harder', 'They run at the same speed, because the grid frequency sets the speed', 'The speed depends on the voltage, because a higher voltage makes the field turn faster', 'The 2-pole motor runs faster, because its field passes fewer poles in one turn'],
-          answer: 'The 2-pole motor runs faster, because its field passes fewer poles in one turn',
-          hint: 'Think about what in the motor itself, apart from the grid, sets the speed of the field.',
+          options: ['The 8-pole motor runs faster, because more poles pull the rotor along harder as it turns', 'They run at the same speed, because the grid frequency sets the speed of any induction motor', 'The speed depends on the supply voltage, because a higher voltage makes the field turn faster', 'The 2-pole motor runs faster, because at the grid’s pace its field covers fewer poles per turn'],
+          answer: 'The 2-pole motor runs faster, because at the grid’s pace its field covers fewer poles per turn',
+          hint: 'Think about what changes inside the motor when you add poles.',
           why: 'The field turns at 120 × frequency / poles, so on the same grid fewer poles give a faster field: 3,000 rpm for 2 poles against 750 for 8. The voltage and the strength of the pull do not set that speed.',
         },
         {
@@ -907,11 +907,11 @@ export default {
       ],
       practice: [
         {
-          q: 'A plant weighs a higher IE class for two pump motors: motor A has just burnt out, motor B still runs fine. Which statements about the payback time are right? Choose all that apply.',
+          q: 'A plant checks whether a higher IE class pays for a pump motor. Which changes would shorten the payback time? Choose all that apply.',
           kind: 'all',
-          options: ['For motor A, the price gap between the classes must be earned back, because a motor has to be bought anyway', 'For motor A, the full price of the new motor must be earned back, because the saving comes from the new motor', 'For motor B, the full price of the new motor must be earned back, because no purchase was needed', 'For motor B, the price gap is what must be earned back, because the plant will buy a motor some day', 'Motor B pays back sooner than motor A, because the old motor is still in good shape'],
-          answers: ['For motor A, the price gap between the classes must be earned back, because a motor has to be bought anyway', 'For motor B, the full price of the new motor must be earned back, because no purchase was needed'],
-          why: 'When the old motor has failed, a motor has to be bought anyway, so just the extra price of the higher class needs earning back. For a healthy motor the plant chooses to spend money, so the whole new motor sits in the sum, which is why healthy motors rarely pay back on efficiency alone.',
+          options: ['The motor runs fewer hours a year, because the motor wears less over a year', 'The price of electricity rises, because a saved kWh is then worth more', 'The motor runs at a lower load, because the motor then loses less energy', 'The extra price of the higher class shrinks, because less has to be earned back', 'The motor is wired for a higher voltage, because the current drops'],
+          answers: ['The price of electricity rises, because a saved kWh is then worth more', 'The extra price of the higher class shrinks, because less has to be earned back'],
+          why: 'Payback is the extra investment divided by the yearly saving. A dearer kWh or a smaller extra price improves that ratio. Fewer hours or a lower load shrink the saving, and a different voltage does not change how much energy the motor uses.',
         },
       ],
       situation: {
@@ -1332,11 +1332,11 @@ export default {
       said: 'What engineers say: “Every time that crusher starts DOL the whole hall dips. Soft starter won’t pull it loaded; it needs a drive.”',
       recall: [
         {
-          q: 'A conveyor motor of a few kW is started direct on line. The lights do not flicker, but belts and couplings wear out early. Which explanation fits the way it starts?',
-          options: ['The full torque arrives at once, so belts and couplings take a jolt at each start', 'The motor runs with slip, so the belt slips against the drum and wears', 'The torque is low at the start, so the belt scrubs on the drum before it grips', 'The starting current heats the windings, so the heat passes through the shaft into the belt'],
-          answer: 'The full torque arrives at once, so belts and couplings take a jolt at each start',
-          hint: 'Think about what reaches the machine when the motor is switched on, not what reaches the grid.',
-          why: 'Direct on line gives the full torque from the first moment, so the drivetrain takes a blow at each start. The current is large too, but it goes to the grid, not into the belt. Slip is a speed difference inside the motor, and the starting torque is high, not low.',
+          q: 'A conveyor motor on a stiff supply is started direct on line. The lights do not flicker, but belts and couplings wear out early. Which explanation fits the way it starts?',
+          options: ['The motor delivers its whole starting torque at once, so the drivetrain gets a hard knock', 'The motor runs with slip, so the belt and the coupling slip against one another and wear', 'The torque is low at the start, so the belt scrubs on the drum before it grips', 'The start takes too long, so the belt runs hot while it rubs on the drum'],
+          answer: 'The motor delivers its whole starting torque at once, so the drivetrain gets a hard knock',
+          hint: 'Think about what the motor does to the machine in the first second.',
+          why: 'A motor started direct on line puts its whole starting torque on the drivetrain at once, so each start is a blow. The current is large too, but it goes to the grid, not into the belt. Slip is a speed difference inside the motor, and the starting torque is high, not low.',
         },
         {
           q: 'Which device lets you run a motor at a different speed continuously?',
