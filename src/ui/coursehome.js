@@ -81,7 +81,8 @@ function todayCard(app, subject, pick, due = 0) {
   if (pick.reason === 'lesson' && pick.part && reelOn(pick.moduleId)) {
     const left = pick.part.total - pick.part.index;
     return stackCard(app, {
-      moduleId: pick.moduleId, lessonId: pick.lessonId, title: stepName(app, pick) || '', place: pick.level ? t(`level_${pick.level}`) : '',
+      moduleId: pick.moduleId, lessonId: pick.lessonId, title: stepName(app, pick) || '',
+      place: [meta && (meta.title[app.lang] || meta.title.en), pick.level ? t(`level_${pick.level}`) : ''].filter(Boolean).join(' · '),
       done: pick.part.index, total: pick.part.total, minutes: left * 2,
       onOpen: () => openPick(app, subject, pick),
     });
@@ -343,10 +344,12 @@ export function courseHome(app, subject) {
       h('button', { class: 'btn btn-ghost small glossary-entry', onclick: () => app.go('glossary', { subject }) }, ico('library'), ' ', t('glossary')),
       realWeekEntry(app, true)),
     due: () => {
-      // Reviews of reel modules sit on the shelf; any other due question keeps the due card.
-      const items = shelfItems(app, subject);
-      const total = dueCourseQuestions(app.state.courseReviews || {}, app.today(), subject, app.lang).length;
-      return items.length && items.reduce((n, i) => n + i.due, 0) === total && !skipped ? shelf(app, items) : dueCard(app, subject, { due, waiting, skipped, offerSkip: pick.reason !== 'due' });
+      // Reviews of reel modules sit on the shelf; the old due card stays for any other due question.
+      const all = dueCourseQuestions(app.state.courseReviews || {}, app.today(), subject, app.lang);
+      const items = skipped ? [] : shelfItems(app, subject, all);
+      const onShelf = items.reduce((n, i) => n + i.due, 0);
+      if (!items.length) return dueCard(app, subject, { due, waiting, skipped, offerSkip: pick.reason !== 'due' });
+      return [shelf(app, items), onShelf < all.length ? dueCard(app, subject, { due, waiting, skipped, offerSkip: pick.reason !== 'due' }) : null];
     },
     tracks: () => [...tracks, tracks.some(Boolean) ? null : h('p', { class: 'note' }, t('courseEmpty'))],
   };

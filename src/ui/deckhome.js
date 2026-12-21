@@ -1,6 +1,6 @@
 // Deck home (plan 2026-12-21, Task 4): the next lesson as a fanned stack, the shelf of stacks with reviews due,
 // and the streak flame. Every picture comes from sceneFor, so a missing painting never breaks the card.
-import { h } from './dom.js';
+import { h, enableOnFail } from './dom.js';
 import { ring, flame } from './motion.js';
 import { sceneFor } from '../core/scenes.js';
 import { REEL_MODULES } from '../core/reel.js';
@@ -11,18 +11,19 @@ import { isStreakAlive } from '../core/progress.js';
 
 export const SHELF_MAX = 3;
 
+// `minutes` is an estimate (the caller uses two minutes per micro lesson left); nothing measures it.
 // The fanned stack: two back sheets and the top card with the scene, place line, title, ring and next step.
 export function stackCard(app, { moduleId, lessonId, title, place = '', done = 0, total = 0, minutes = 0, onOpen }) {
   const t = app.t;
   const fraction = total ? done / total : 0;
-  return h('section', { class: 'deck-stack', 'data-module': moduleId, 'data-lesson': lessonId },
+  return h('section', { class: 'deck-stack today-card course-today', 'data-reason': 'lesson', 'data-module': moduleId, 'data-lesson': lessonId },
     h('p', { class: 'deck-today-label' }, t('deckToday')),
     h('div', { class: 'stack-fan' },
       h('span', { class: 'stack-back stack-back-1', 'aria-hidden': 'true' }),
       h('span', { class: 'stack-back stack-back-2', 'aria-hidden': 'true' }),
       h('button', {
-        type: 'button', class: 'stack-top',
-        onclick: (e) => { if (e && e.currentTarget) e.currentTarget.disabled = true; if (onOpen) onOpen(); },
+        type: 'button', class: 'stack-top today-go',
+        onclick: (e) => { const btn = e.currentTarget; btn.disabled = true; enableOnFail(btn, onOpen ? onOpen() : null); },
       },
       h('img', { class: 'stack-scene', src: sceneFor(moduleId, lessonId), alt: '', width: 960, height: 640 }),
       h('span', { class: 'stack-body' },
@@ -43,8 +44,8 @@ export function shelf(app, items) {
     h('h2', { class: 'deck-shelf-title' }, t('deckShelf')),
     h('p', { class: 'muted small deck-shelf-due' }, t('deckShelfDue', list.length)),
     h('div', { class: 'shelf-row' }, shown.map((it) => h('button', {
-      type: 'button', class: 'shelf-stack', 'data-module': it.moduleId, 'aria-label': `${it.title}, ${it.due}`,
-      onclick: (e) => { if (e && e.currentTarget) e.currentTarget.disabled = true; if (it.onOpen) it.onOpen(); },
+      type: 'button', class: 'shelf-stack', 'data-module': it.moduleId, 'aria-label': t('deckShelfLabel', it.title, it.due),
+      onclick: (e) => { const btn = e.currentTarget; btn.disabled = true; enableOnFail(btn, it.onOpen ? it.onOpen() : null); },
     },
     h('span', { class: 'shelf-sheet', 'aria-hidden': 'true' }),
     ring(it.fraction || 0, { size: 40, label: String(it.due) }),
@@ -53,9 +54,8 @@ export function shelf(app, items) {
 }
 
 // The shelf's items for a subject: each reel module with reviews due, from the review table and the index alone.
-// Opening one starts the subject's review session. `all` tells whether the shelf covers every due question.
-export function shelfItems(app, subject) {
-  const due = dueCourseQuestions(app.state.courseReviews || {}, app.today(), subject, app.lang);
+// Opening one starts the subject's review session. `due` is the subject's due list, computed once per render.
+export function shelfItems(app, subject, due = dueCourseQuestions(app.state.courseReviews || {}, app.today(), subject, app.lang)) {
   const counts = new Map();
   for (const q of due) {
     const id = String(q.lessonId || q.questionId).split('.').slice(0, 2).join('.');
@@ -69,10 +69,20 @@ export function shelfItems(app, subject) {
   }).filter(Boolean);
 }
 
-// The streak with its flame; it grows once, on the day the streak went up (its last day is today).
+// The streak with its flame; it grows once a day, the first time home draws on a day the streak went up
+// (its last day is today). Nothing records the rise itself, so the day it grew is kept in localStorage.
+const GREW_KEY = 'vp-flame-grew';
 export function streakFlame(app) {
   const s = app.state.streak;
   const today = app.today();
   const count = isStreakAlive(s, today) ? s.count : 0;
-  return flame(count, { grew: count > 0 && s.lastDay === today });
+  let grew = false;
+  if (count > 0 && s.lastDay === today) {
+    try {
+      const ls = globalThis.localStorage;
+      grew = !ls || ls.getItem(GREW_KEY) !== today;
+      if (grew && ls) ls.setItem(GREW_KEY, today);
+    } catch { grew = true; }
+  }
+  return flame(count, { grew });
 }

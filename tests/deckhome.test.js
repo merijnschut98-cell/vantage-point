@@ -44,9 +44,27 @@ test('shelfItems: one per reel module with reviews due', () => {
   assert.equal(shelfItems({ ...app, go() {} }, 'eng').length, 0);
 });
 
+test('a failed open enables the stack and shelf buttons again', async () => {
+  const el = stackCard(app, { moduleId: 'eng.gridbasics', lessonId: 'eng.gridbasics.basics', title: 'x', done: 0, total: 6, minutes: 12, onOpen: () => Promise.resolve(false) });
+  const btn = el.querySelector('button');
+  btn.click();
+  assert.equal(btn.disabled, true);
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(btn.disabled, false);
+  const sh = shelf(app, [{ moduleId: 'm', title: 'a', due: 2, onOpen: () => Promise.reject(new Error('no')) }]);
+  const sb = sh.querySelector('button');
+  sb.click();
+  await new Promise((r) => setTimeout(r, 0));
+  assert.equal(sb.disabled, false);
+  assert.match(sb.getAttribute('aria-label'), /2 te herhalen/);
+});
+
 test('streak flame grows only on the day the streak went up', () => {
+  const store = {};
+  globalThis.localStorage = { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } };
   const grew = (streak) => streakFlame({ ...app, state: { ...defaultState(), streak } }).classList.contains('flame-grow');
   assert.equal(grew({ count: 3, lastDay: '2026-12-21' }), true);
+  assert.equal(grew({ count: 3, lastDay: '2026-12-21' }), false, 'once per day');
   assert.equal(grew({ count: 3, lastDay: '2026-12-20' }), false);
   assert.equal(streakFlame({ ...app, state: { ...defaultState(), streak: { count: 3, lastDay: '2026-12-20' } } }).querySelector('.flame-n').textContent, '3');
 });
