@@ -714,3 +714,8 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-18 | Draft perf.kpis scorecard, dictionary (recommended options) | sonnet | 50 | 10 min | 233k | 18cb91e; Kaplan-Norton 1992 read in full |
 | 2026-12-18 | Opus review perf.kpis scorecard, dictionary | opus | - | - | - | 12 fixes (wrong back-reference, weak distractor, owner roles, plant pronoun, word limit), d3b16e8 |
 | 2026-12-21 | Map lesson and home UI for the deck plan (read-only) | haiku | 12 | 5m 21s | 120k | done; facts used in the deck plan |
+| 2026-12-21 | Scene prompts eng.flow, eng.quality, eng.process (kit) | sonnet | 11 | 1m 39s | 126k | 408fbe8, cherry-picked |
+| 2026-12-21 | Deck Task 1: scenes (build + 1 fix round) | sonnet | 11 | 4m 32s | 98k | 077d944, merged |
+| 2026-12-21 | Deck Task 1 review + re-review | sonnet | 9 | 34s | 198k | 1 Important (vacuous test), fixed |
+| 2026-12-21 | Deck Task 3: motion kit (build + 1 fix round) | sonnet | 18 | 5m 4s | 122k | 8e4fe0d |
+| 2026-12-21 | Deck Task 3 review | opus | 6 | 58s | 119k | 1 Important (card-off under reduced motion), 8 minor |
