@@ -5,6 +5,9 @@ import { cleanParts, settleParts } from './micro.js';
 import { cleanUnclear } from './unclear.js';
 import { cleanVoiceLog } from './voicelog.js';
 import { MODULES } from '../content/courses/index.js';
+import { isObject, isDay, validPlan, cleanPlans } from './joins.js';
+
+export { validPlan, cleanPlans };
 
 // The key keeps the app's old name on purpose: renaming it would lose everyone's progress.
 export const KEY = 'spraakwater:v1';
@@ -46,16 +49,7 @@ export function defaultState() {
   };
 }
 
-const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
-const isDay = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
 
-// A lesson plan ("use it this week") as stored and synced; anything else is dropped.
-export function validPlan(p) {
-  if (!isObject(p) || typeof p.id !== 'string' || !p.id || typeof p.lessonId !== 'string' || typeof p.text !== 'string' || !p.text) return false;
-  if (!isDay(p.day) || !isDay(p.due) || ![0, 1, 2].includes(p.asked)) return false;
-  const o = p.outcome;
-  return o === null || (isObject(o) && ['yes', 'partly', 'no'].includes(o.used) && typeof o.note === 'string' && typeof o.ts === 'number');
-}
 // v16 flair: well-formed entries only, so a broken value never shows.
 export const MEDAL_TIERS = ['bronze', 'silver', 'gold'];
 const GOAL_XP = [20, 30, 50];
@@ -89,7 +83,6 @@ export function cleanLessonParts(rec) {
 export const cleanLessons = (v) => Object.fromEntries(Object.entries(isObject(v) ? v : {}).map(([id, rec]) => [id, cleanLessonParts(rec)]));
 
 export const strings = (v) => (Array.isArray(v) ? v.filter((x) => typeof x === 'string') : []);
-export const cleanPlans = (v) => (Array.isArray(v) ? v.filter(validPlan) : []);
 
 export function load(backend, modules = MODULES) {
   const base = defaultState();
