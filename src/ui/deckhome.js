@@ -72,17 +72,23 @@ export function shelfItems(app, subject, due = dueCourseQuestions(app.state.cour
 // The streak with its flame; it grows once a day, the first time home draws on a day the streak went up
 // (its last day is today). Nothing records the rise itself, so the day it grew is kept in localStorage.
 const GREW_KEY = 'vp-flame-grew';
+// True on the day the streak went up (its last day is today) and the rise has not been shown yet. `peek: true`
+// reads without marking the day as shown, so a second screen (the level-up) can ask without using it up.
+export function streakGrewToday(app, { peek = false } = {}) {
+  const s = app.state.streak || {};
+  const today = app.today();
+  if (!((isStreakAlive(s, today) ? s.count : 0) > 0 && s.lastDay === today)) return false;
+  try {
+    const ls = globalThis.localStorage;
+    if (!ls) return true;
+    if (ls.getItem(GREW_KEY) === today) return false;
+    if (!peek) ls.setItem(GREW_KEY, today);
+    return true;
+  } catch { return true; }
+}
+
 export function streakFlame(app) {
   const s = app.state.streak;
-  const today = app.today();
-  const count = isStreakAlive(s, today) ? s.count : 0;
-  let grew = false;
-  if (count > 0 && s.lastDay === today) {
-    try {
-      const ls = globalThis.localStorage;
-      grew = !ls || ls.getItem(GREW_KEY) !== today;
-      if (grew && ls) ls.setItem(GREW_KEY, today);
-    } catch { grew = true; }
-  }
-  return flame(count, { grew });
+  const count = isStreakAlive(s, app.today()) ? s.count : 0;
+  return flame(count, { grew: streakGrewToday(app) });
 }

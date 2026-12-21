@@ -349,7 +349,8 @@ export function courseHome(app, subject) {
       const items = skipped ? [] : shelfItems(app, subject, all);
       const onShelf = items.reduce((n, i) => n + i.due, 0);
       if (!items.length) return dueCard(app, subject, { due, waiting, skipped, offerSkip: pick.reason !== 'due' });
-      return [shelf(app, items), onShelf < all.length ? dueCard(app, subject, { due, waiting, skipped, offerSkip: pick.reason !== 'due' }) : null];
+      // The card counts what the shelf does not.
+      return [shelf(app, items), onShelf < all.length ? dueCard(app, subject, { due: Math.max(0, due - onShelf), waiting, skipped, offerSkip: pick.reason !== 'due' }) : null];
     },
     tracks: () => [...tracks, tracks.some(Boolean) ? null : h('p', { class: 'note' }, t('courseEmpty'))],
   };

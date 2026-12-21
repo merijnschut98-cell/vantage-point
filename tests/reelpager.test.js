@@ -213,7 +213,7 @@ test('reduced motion: no slide class and no timers on a card change', () => {
 test('the stylesheet has the reel section on the look tokens only', () => {
   const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
   const from = css.indexOf('/* Lesson reel');
-  const sec = css.slice(from, css.indexOf('/* ---- v16 flair ----', from));
+  const sec = css.slice(from, Math.min(...['/* Deck ', '/* ---- v16 flair ----'].map((m) => css.indexOf(m, from)).filter((i) => i > 0)));
   assert.ok(sec.includes('.reel-card'));
   assert.match(sec, /touch-action/);
   assert.doesNotMatch(sec, /gradient|box-shadow: 0|#[0-9a-f]{3,6}\b/i);

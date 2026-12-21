@@ -4,6 +4,7 @@ import { h } from './dom.js';
 import { guide } from './guide.js';
 import { countUp, flame } from './motion.js';
 import { sceneFor } from '../core/scenes.js';
+import { streakGrewToday } from './deckhome.js';
 import { reelOn } from '../core/reel.js';
 import { nextLesson } from '../core/course.js';
 import { hasBank } from '../content/courses/index.js';
@@ -31,8 +32,8 @@ export function levelUp(app, { moduleId, title = '', level = '', line = '', xp =
       h('div', { class: 'levelup-stats' },
         h('p', { class: 'levelup-xp' }, num, lessons ? ` ${t('levelLessons')}` : ' XP ', lessons ? null : h('span', { class: 'muted' }, t('levelXp'))),
         streak > 0 ? h('p', { class: 'levelup-streak' }, flame(streak, { grew: streakGrew }), ' ', h('span', { class: 'muted' }, t('levelStreak'))) : null),
-      h('button', { class: 'btn btn-primary btn-big btn-chunky', onclick: onNext }, t('reelNext')),
-      onTest ? h('button', { class: 'btn btn-ghost btn-big btn-chunky levelup-test', onclick: onTest }, t('levelTest')) : null));
+      h('button', { class: 'btn btn-chunky', onclick: onNext }, t('reelNext')),
+      onTest ? h('button', { class: 'btn btn-chunky btn-ghost levelup-test', onclick: onTest }, t('levelTest')) : null));
   el.focusTarget = heading;
   return el;
 }
@@ -54,7 +55,7 @@ export function levelUpStep(app, { meta, subject, moduleId, params = {}, lesson 
       const after = () => fn();
       const view = levelUp(app, {
         moduleId, title: meta.title[lang] || meta.title.en, line: lesson.gist || '',
-        lessons: n, streak: s.count || 0, streakGrew: s.lastDay === app.today() && (s.count || 0) > 1,
+        lessons: n, streak: s.count || 0, streakGrew: streakGrewToday(app, { peek: true }),
         onNext: after,
         onTest: testOpen ? () => app.go('test', { subject, moduleId, testId, from: params.from }) : null,
       });

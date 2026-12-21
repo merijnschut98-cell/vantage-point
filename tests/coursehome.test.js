@@ -96,3 +96,17 @@ test('continueLine: reviews due say the status; a split lesson says what is left
   assert.match(continueLine(t, 'en', { reason: 'lesson', part: { index: 1, total: 4 } }, null, 0), /3 micro lessons are left/);
   assert.match(continueLine(t, 'en', { reason: 'lesson', part: { index: 3, total: 4 } }, null, 0), /One micro lesson is left/);
 });
+// Integration: the old due card counts only what the shelf does not show.
+test('course home: the due card count excludes the questions on the shelf', () => {
+  const rv = (lesson) => ({ box: 1, due: '2026-12-13', lesson, subject: 'eng', lastSure: true });
+  const s = { ...defaultState(), courseReviews: {
+    'en|eng.gridbasics.basics#b1': rv('eng.gridbasics.basics'), 'en|eng.gridbasics.basics#b2': rv('eng.gridbasics.basics'),
+    'en|eng.flow.takt#a1': rv('eng.flow.takt'), 'en|eng.flow.takt#a2': rv('eng.flow.takt'), 'en|eng.flow.takt#a3': rv('eng.flow.takt'),
+  } };
+  const el = courseHome(fakeApp(s), 'eng');
+  assert.equal(el.querySelectorAll('.shelf-stack').length, 1);
+  const card = el.querySelector('.due-card');
+  assert.ok(card, 'the old card shows for the other module');
+  assert.match(card.textContent, /3 questions/);
+  assert.doesNotMatch(card.textContent, /5 questions/);
+});
