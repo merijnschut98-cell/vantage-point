@@ -114,6 +114,10 @@
     "eng.process.types#r0": "num→mc, rewritten read-and-judge (calc rule, 21 Dec)",
     "eng.process.variables#r0": "num→mc, rewritten read-and-judge (calc rule, 21 Dec)",
     "eng.process.mass#r1": "num→mc, rewritten read-and-judge (calc rule, 21 Dec)",
-    "eng.process.scaleup#r0": "num→mc, rewritten read-and-judge (calc rule, 21 Dec)"
+    "eng.process.scaleup#r0": "num→mc, rewritten read-and-judge (calc rule, 21 Dec)",
+    "eng.quality.tolerance#r0": "0.2 mm tolerance-band sum (Ø40 ±0.1, upper minus lower limit), now: what to do with a batch of Ø20 ±0.05 shafts that all measure 20.02 to 20.04 (accept: the nominal is the target, the spec limits decide)",
+    "eng.quality.capability#r0": "Cp = 1.0 sum (0.06 / 0.06), now: what a Cp of 0.8 says (the spread is wider than the tolerance, even for a perfectly centred process)",
+    "eng.quality.fmea#r0": "140 RPN sum (7 x 4 x 5), now: which detection score fits a fault that is only found when an operator happens to see it (a high one, 8 or 9: no reliable control catches it, and a smaller chance of finding it scores higher)",
+    "eng.quality.controlplan#r0": "0.005 mm rule-of-ten sum (0.05 / 10), now: whether a supplier Cpk of 1.7 on a Ø8 ±0.015 mm pin, measured with a 0.01 mm caliper whose readings sit on three values, can be trusted (unreliable: a step that coarse hides differences of a few thousandths, so the real spread is not seen)"
   }
 }

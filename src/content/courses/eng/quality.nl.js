@@ -114,12 +114,16 @@ export default {
       said: "Wat engineers zeggen: “Hij is 20,06 op twintig plus-min vijf honderdste, dus hij zit erbuiten. Of we keuren hem af, of kwaliteit vraagt een deviatie aan bij de klant.”",
       recall: [
         {
-          q: "Een maat is Ø40 ±0,1 mm. Hoe breed is het tolerantieveld (van ondergrens tot bovengrens), in mm?",
-          number: 0.2,
-          tolerance: 0.001,
-          unit: "mm",
-          hint: "Zoek de ondergrens en de bovengrens, en trek de ondergrens van de bovengrens af.",
-          why: "Van 39,9 tot 40,1 is een veld van 0,2 mm.",
+          q: "Een serie assen is getekend als Ø20 ±0,05 mm. Alle assen meten tussen 20,02 en 20,04 mm en geen enkele meet 20,00. Een nieuwe collega wil de serie afkeuren. Wat is de juiste beslissing?",
+          options: [
+            "Goedkeuren: delen moeten tussen de specgrenzen liggen; nominaal is het streven, niet de eis",
+            "Afkeuren: delen moeten op nominaal gemaakt zijn en de ± is er voor meetfout",
+            "Afkeuren: een serie aan één kant van nominaal heeft die kant van het tolerantieveld opgebruikt",
+            "Goedkeuren, maar met een schriftelijke afwijking van de klant, want nominaal is niet gehaald",
+          ],
+          answer: "Goedkeuren: delen moeten tussen de specgrenzen liggen; nominaal is het streven, niet de eis",
+          hint: "Wat bepaalt of een deel conform is: nominaal halen, of binnen de grenzen liggen?",
+          why: "De nominale maat is de streefmaat op de tekening; de specgrenzen zijn de randen van wat de klant accepteert. Delen tussen 19,95 en 20,05 zijn conform, waar in het tolerantieveld ze ook zitten. Een afwijking is er voor delen buiten de grenzen. Een serie aan één kant is een reden om naar centrering te kijken, niet om af te keuren.",
         },
         {
           q: "Een maat is 25 +0,05/−0,02 mm. Wat is de ondergrens van die maat?",
@@ -1203,12 +1207,16 @@ export default {
       said: "Wat engineers zeggen: “Cp is 1,67 maar Cpk is 1,17, dus het is niet de spreiding, hij zit uit het midden. Offset verschuiven en we zijn er.”",
       recall: [
         {
-          q: "De tolerantiebreedte is 0,06 mm en 6σ van het proces is ook 0,06 mm. Wat is de Cp?",
-          number: 1,
-          tolerance: 0.01,
-          unit: "",
-          hint: "Cp is de tolerantiebreedte gedeeld door zes sigma.",
-          why: "Cp = 0,06 / 0,06 = 1,0: de spreiding vult de tolerantie precies.",
+          q: "Een proces heeft een Cp van 0,8. Welke uitspraak klopt?",
+          options: [
+            "Het proces is capabel, want een Cp onder 1 betekent dat de spreiding smaller is dan de tolerantie",
+            "De spreiding is breder dan de tolerantie, zelfs als het proces precies gecentreerd is",
+            "De spreiding past in de tolerantie, maar het gemiddelde zit te ver naast het midden",
+            "Het is prima zolang het gemiddelde op de nominale waarde zit",
+          ],
+          answer: "De spreiding is breder dan de tolerantie, zelfs als het proces precies gecentreerd is",
+          hint: "Cp zet de spreiding van het proces naast de breedte van de tolerantie. Wat zegt een waarde onder 1 over wat breder is?",
+          why: "Cp is de tolerantiebreedte gedeeld door 6σ. Onder 1,0 is de 6σ-spreiding breder dan de tolerantie, dus vallen er delen buiten de grenzen, ook bij een perfect gecentreerd proces. Naast het midden zitten is wat Cpk toevoegt.",
         },
         {
           q: "Een proces zit dicht tegen de bovengrens van de tolerantie. Welke afstand gebruikt Cpk om dat te beoordelen?",
@@ -2975,11 +2983,16 @@ export default {
       said: "Wat engineers zeggen: “Ernst negen en we vertrouwen op een visuele check? Dat is op z’n best een detectie van zeven. Daar moet vóór de start van productie een poka-yoke op.”",
       recall: [
         {
-          q: "Een faalwijze scoort ernst 7, kans op optreden 4, detectie 5. Wat is de RPN?",
-          number: 140,
-          tolerance: 0.5,
-          unit: "",
-          why: "RPN = S × O × D = 7 × 4 × 5 = 140.",
+          q: "In een PFMEA-sessie wordt een ontbrekende sluitring pas gevonden als een operator het toevallig op het station ziet. Er is geen controle ingebouwd. Welke detectiescore past?",
+          options: [
+            "Laag, rond 2: er staat een operator op het station, dus iemand merkt het wel",
+            "Laag, rond 1: een ontbrekende sluitring heeft een klein effect, dus scoort het laag",
+            "Hoog, rond 8 of 9: er is geen betrouwbare controle die het opvangt",
+            "Gemiddeld, rond 5: soms ziet iemand het wel en soms niet, dus de kans is fifty-fifty",
+          ],
+          answer: "Hoog, rond 8 of 9: er is geen betrouwbare controle die het opvangt",
+          hint: "Detectie scoort de controles die er nu zijn. Hoe betrouwbaar is een toevallige blik, en welke kant loopt de schaal op?",
+          why: "Detectie gaat over de kans dat de fout wordt gevangen voordat hij ons verlaat, met de controles die er nu zijn. Een blik van wie er langsloopt is een zwakke controle, dus de kans is klein en de score hoog: hoe kleiner de kans op vinden, hoe hoger het getal. De grootte van het effect hoort bij de ernst, niet bij detectie.",
         },
         {
           q: "Wat betekent een detectiescore van 1?",
@@ -3209,11 +3222,16 @@ export default {
       said: "Wat engineers zeggen: “Voordat we over de Cpk gaan discussiëren: heeft iemand een R&R op dat meetmiddel gedaan? Als die 40% van de tolerantie opeet, meten we ruis.”",
       recall: [
         {
-          q: "De tolerantie is 0,05 mm. Wat is volgens de vuistregel van tien de grofste resolutie die je meetmiddel mag hebben, in mm?",
-          number: 0.005,
-          tolerance: 0.0001,
-          unit: "mm",
-          why: "Een tiende van de tolerantie: 0,05 / 10 = 0,005 mm.",
+          q: "Een leverancier meldt een Cpk van 1,7 voor een pen van Ø8 ±0,015 mm. De 125 metingen zijn gedaan met een digitale schuifmaat die in stappen van 0,01 mm afleest. Bijna alle metingen geven 8,00, een handvol 7,99 of 8,01. Wat vind je van die Cpk?",
+          options: [
+            "Betrouwbaar: de schuifmaat heeft een geldige kalibratie, dus je kunt op de metingen vertrouwen",
+            "Betrouwbaar: de meeste pennen zitten op de nominale maat, dus het proces is strak en mooi gecentreerd",
+            "Onbetrouwbaar: de metingen springen heen en weer tussen drie waarden, dus het proces is niet stabiel",
+            "Onbetrouwbaar: verschillen van een paar duizendsten vallen weg, dus de echte spreiding zie je niet",
+          ],
+          answer: "Onbetrouwbaar: verschillen van een paar duizendsten vallen weg, dus de echte spreiding zie je niet",
+          hint: "Wat laat deze schuifmaat zien bij twee pennen die drie duizendste millimeter verschillen?",
+          why: "Het tolerantieveld is 0,03 mm en de schuifmaat leest af in stappen van 0,01 mm, een derde van het veld; de vuistregel van tien vraagt 0,003 mm of fijner. Pennen die echt een paar duizendsten verschillen, lezen allemaal 8,00 af, dus de metingen verbergen juist de spreiding waar de Cpk op rust. Een geldige kalibratie zegt dat de schuifmaat goed afleest, niet dat hij fijn genoeg afleest. Metingen die één stap rond 8,00 heen en weer gaan, zijn de stappen van de schuifmaat, geen proces dat wegloopt.",
         },
         {
           q: "Een gauge R&R toont dat het meetmiddel 20% van de tolerantie gebruikt, en een beter meetmiddel kost veel geld. Wat is de beste conclusie?",

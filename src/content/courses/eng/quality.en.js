@@ -114,12 +114,16 @@ export default {
       said: "What engineers say: “It’s 20.06 on a twenty plus-minus fifty microns, so it’s out. Either we scrap it or quality asks the customer for a deviation.”",
       recall: [
         {
-          q: "A dimension is Ø40 ±0.1 mm. How wide is the tolerance band (from lower to upper limit), in mm?",
-          number: 0.2,
-          tolerance: 0.001,
-          unit: "mm",
-          hint: "Find the lower limit and the upper limit, then subtract the lower from the upper.",
-          why: "From 39.9 to 40.1 is a band of 0.2 mm.",
+          q: "A batch of shafts is drawn as Ø20 ±0.05 mm. Every shaft measures between 20.02 and 20.04 mm, and none reads 20.00. A new colleague wants to reject the batch. What is the right call?",
+          options: [
+            "Accept it: parts must lie between the spec limits; nominal is the aim, not the rule",
+            "Reject it: parts must be made on nominal, and the ± is there to cover measuring error",
+            "Reject it: a batch on one side of nominal has used up that side of the tolerance",
+            "Accept it, but with a written deviation from the customer, since nominal was not hit",
+          ],
+          answer: "Accept it: parts must lie between the spec limits; nominal is the aim, not the rule",
+          hint: "What decides whether a part conforms: reaching the nominal, or lying inside the limits?",
+          why: "The nominal is the target on the drawing; the spec limits are the edges of what the customer accepts. Parts between 19.95 and 20.05 conform, wherever they sit in the band. A deviation is for parts outside the limits. A batch that sits to one side is a reason to look at centring, not to reject.",
         },
         {
           q: "A dimension is 25 +0.05/−0.02 mm. What is the lower spec limit of that dimension?",
@@ -1208,12 +1212,16 @@ export default {
       said: "What engineers say: “Cp is 1.67 but Cpk is 1.17, so it’s not the spread, it’s off-centre. Shift the offset and we’re there.”",
       recall: [
         {
-          q: "The tolerance width is 0.06 mm and 6σ of the process is also 0.06 mm. What is the Cp?",
-          number: 1,
-          tolerance: 0.01,
-          unit: "",
-          hint: "Cp is the tolerance width divided by six sigma.",
-          why: "Cp = 0.06 / 0.06 = 1.0: the spread just fills the tolerance.",
+          q: "A process has a Cp of 0.8. Which statement is right?",
+          options: [
+            "It is capable, because a Cp below 1 means the spread is narrower than the tolerance",
+            "Its spread is wider than the tolerance, even if perfectly centred",
+            "The spread fits the tolerance, but the mean sits too far off-centre",
+            "It is fine as long as the mean sits right on the nominal value",
+          ],
+          answer: "Its spread is wider than the tolerance, even if perfectly centred",
+          hint: "Cp compares the spread of the process with the width of the tolerance. What does a value below 1 say about which is wider?",
+          why: "Cp is the tolerance width divided by 6σ. Below 1.0 the 6σ spread is wider than the tolerance, so parts fall outside the limits even when the process is perfectly centred. Being off-centre is what Cpk adds.",
         },
         {
           q: "A process sits close to the upper limit of the tolerance. Which distance does Cpk use to judge that?",
@@ -2980,11 +2988,16 @@ export default {
       said: "What engineers say: “Severity nine and we’re relying on a visual check? That’s a detection of seven at best. We need a poka-yoke there before start of production.”",
       recall: [
         {
-          q: "A failure mode scores severity 7, occurrence 4, detection 5. What is the RPN?",
-          number: 140,
-          tolerance: 0.5,
-          unit: "",
-          why: "RPN = S × O × D = 7 × 4 × 5 = 140.",
+          q: "In a PFMEA session, a missing washer is only found when an operator happens to notice it at the station. No check is built in. Which detection score fits?",
+          options: [
+            "Low, around 2: an operator stands at the station, so someone will notice",
+            "Low, around 1: a missing washer has a small effect, so it scores low",
+            "High, around 8 or 9: no reliable control is there to catch it",
+            "Medium, around 5: sometimes someone sees it and sometimes not, so the odds are even",
+          ],
+          answer: "High, around 8 or 9: no reliable control is there to catch it",
+          hint: "Detection scores the controls that exist today. How reliable is a chance glance, and which way does the scale run?",
+          why: "Detection is about the chance of catching the fault before it leaves us, with the controls in place now. A glance by whoever passes is a weak control, so the chance is small and the score high: the smaller the chance of finding it, the higher the number. The size of the effect belongs to severity, not detection.",
         },
         {
           q: "What does a detection score of 1 mean?",
@@ -3214,11 +3227,16 @@ export default {
       said: "What engineers say: “Before we argue about the Cpk, has anyone done an R&R on that gauge? If it eats 40% of the tolerance, we’re measuring noise.”",
       recall: [
         {
-          q: "The tolerance is 0.05 mm. According to the rule of ten, what is the coarsest resolution your gauge may have, in mm?",
-          number: 0.005,
-          tolerance: 0.0001,
-          unit: "mm",
-          why: "A tenth of the tolerance: 0.05 / 10 = 0.005 mm.",
+          q: "A supplier reports a Cpk of 1.7 for a pin of Ø8 ±0.015 mm. The 125 readings were taken with a digital caliper that reads in steps of 0.01 mm. Nearly all read 8.00; a handful read 7.99 or 8.01. How do you judge that Cpk?",
+          options: [
+            "Reliable: the caliper has a valid calibration, so its readings can be trusted",
+            "Reliable: most pins land right on nominal, which shows a tight and well centred process",
+            "Unreliable: the readings keep jumping between three values, so the process is not stable",
+            "Unreliable: pins a few thousandths apart read the same, so the real spread is hidden",
+          ],
+          answer: "Unreliable: pins a few thousandths apart read the same, so the real spread is hidden",
+          hint: "What would this caliper show for two pins that differ by three thousandths of a millimetre?",
+          why: "The band is 0.03 mm and the caliper steps in 0.01 mm, a third of the band; the rule of ten asks for 0.003 mm or finer. Pins that really differ by a few thousandths all read 8.00, so the readings hide the spread the Cpk is built on. A valid calibration says the caliper reads right, not that it reads finely enough. Readings that hop one step around 8.00 are the caliper’s steps, not a drifting process.",
         },
         {
           q: "A gauge R&R shows that the gauge uses 20% of the tolerance, and a better gauge costs a lot of money. What is the best conclusion?",
