@@ -1212,6 +1212,23 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .levelup-stats { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .levelup-xp, .levelup-streak { margin: 0; display: inline-flex; align-items: center; gap: 4px; }
 .levelup-xp-n { font-size: var(--text-xl, 1.5rem); color: var(--accent); }
+/* Deck question */
+/* The answer sheet under the answered card. Right: petrol. Wrong: brick. Text is the card colour, so each
+   theme stays readable. It rests in place on the rule; the keyframe only slides it up, so reduced motion
+   leaves it up. */
+@keyframes deck-q-sheet-in { from { transform: translateY(calc(100% + 120px)); } }
+.answer-sheet { position: sticky; bottom: 0; margin: 16px 0 0; padding: 16px; border-radius: var(--radius-lg); color: var(--card); display: flex; flex-direction: column; gap: 12px; animation: deck-q-sheet-in 450ms cubic-bezier(.2,.8,.2,1); }
+.answer-sheet.right { background: var(--accent); }
+.answer-sheet.wrong { background: var(--bad); }
+.answer-sheet-head { display: flex; align-items: center; gap: 12px; position: relative; }
+.answer-sheet-head .guide { flex: none; }
+.answer-sheet-title { flex: 1; min-width: 0; font-size: var(--text-lg); font-weight: 600; }
+.answer-sheet-body { max-height: 60vh; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; }
+.answer-sheet-body p, .answer-sheet-body li { margin: 0; color: var(--card); }
+.answer-sheet .burst-dot { background: var(--card); }
+.answer-sheet .btn-chunky { width: 100%; min-height: 56px; border: 0; border-bottom: 4px solid var(--hairline); border-radius: var(--radius-md); background: var(--card); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+.answer-sheet .btn-chunky:active { transform: translateY(4px); border-bottom-color: transparent; }
+.quiz-opts .opt:disabled { cursor: default; }
 
 /* ---- v16 flair ----
    Every colour is an existing variable; every duration a motion token. The

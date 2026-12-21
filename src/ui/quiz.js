@@ -9,6 +9,7 @@ import { questionHint } from '../core/hint.js';
 import { kindOf, grade, answerText, valueText } from '../core/questionkinds.js';
 import { hasBody, kindBody } from './quizkinds.js';
 import { guide, guideSays, guideLine } from './guide.js';
+import { burst } from './motion.js';
 
 const shown = (q, v) => valueText(q, v);
 const correct = (q) => answerText(q);
@@ -44,7 +45,7 @@ export function quizRecap(app, questions) {
 // flag (onePass, v18 T3, the AI extra tests): { canFlag(q), isFlagged(q), onFlag(q) }. A "Klopt niet" button under the
 // questions it applies to; flagged before answering it moves on (unanswered, the caller leaves it out of the score), in the
 // review it marks the row. The caller keeps the list.
-export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = () => [], onePass = false, skippable = false, onScore = null, flag = null, inline = false, onProgress = null }, box) {
+export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = () => [], onePass = false, skippable = false, onScore = null, flag = null, inline = false, onProgress = null, onClosed = null }, box) {
   const t = app.t;
   let st = startQuiz(questions);
   let scored = false;
@@ -52,8 +53,11 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
   let saidWrong = false; // the guide's line on a miss comes once per quiz (v16)
   const rows = []; // inline: the answered rows, kept across draw() and passes
   let drawn = false;
+  let doneFired = false; // inline: onDone fires on the last answer, not on the sheet's button
+  let sheetEl = null;
 
   const answer = (value) => {
+    if (inline && sheetEl) return; // the sheet is up: a second tap must not answer the next, unseen question
     const q = questions[st.order[st.i]];
     lastPass.push({ q, value, ok: judge(q, value), hinted: !!(st.hints || {})[q.id] });
     st = answerQuiz(st, questions, value);
@@ -61,10 +65,58 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
       const last = lastPass[lastPass.length - 1];
       rows.push(doneRow(last));
       if (onProgress) onProgress({ answered: Object.keys(st.answers).length, total: questions.length, done: st.phase === 'review' && !st.misses.length });
+      // Inline: the card stays, the answer sheet comes up. A last right answer settles at once, so leaving
+      // the card without the button loses nothing.
+      if (st.phase === 'review' && !st.misses.length) {
+        st = continueQuiz(st);
+        lastPass = [];
+        doneFired = true;
+        onDone(st.firstTry, st.sure || {});
+      }
+      showSheet(q, value, last.ok);
+      return;
     }
     if (onePass && onScore && !scored && st.phase !== 'ask') { scored = true; onScore(st.firstTry, st.sure || {}); }
     draw();
   };
+
+  // Inline: one answered question's sheet (deck design). Right: dark, "+xp XP", a burst, Ken cheering. Wrong: brick,
+  // the right answer and the why, Ken thinking. The sheet sits in the card's screen, below the answers.
+  function answerSheet({ ok, why, answerEl = null, onNext, onAgain }) {
+    const go = ok ? onNext : (onAgain || onNext);
+    const sheet = h('div', { class: `sheet up answer-sheet ${ok ? 'right' : 'wrong'}`, role: 'status', 'aria-live': 'polite' },
+      h('div', { class: 'answer-sheet-head' },
+        guide(app.state, ok ? { mood: 'cheer', size: 48, motion: 'hop' } : { mood: 'think', size: 48, motion: 'tilt' }),
+        h('strong', { class: 'answer-sheet-title' }, ok ? t('sheetRight') : t('sheetWrong'))),
+      ok ? null : h('div', { class: 'answer-sheet-body' }, answerEl, why ? h('p', { class: 'small' }, why) : null),
+      h('button', { class: 'btn btn-chunky', onclick: go }, ok ? t('reelNext') : t('reelAgain')));
+    if (ok) burst(sheet.querySelector('.answer-sheet-head'));
+    return sheet;
+  }
+
+  function showSheet(q, value, ok) {
+    const card = box.querySelector('.quiz-card');
+    const optBtns = [...box.querySelectorAll('.opt')];
+    // every control of the answered card goes dead: options, the check button, a gap input, hint and skip
+    for (const b of [...box.querySelectorAll('button'), ...box.querySelectorAll('input')]) { b.disabled = true; b.setAttribute('aria-disabled', 'true'); }
+    const chosen = optBtns.find((b) => b.textContent === String(value));
+    const target = chosen || card;
+    if (target) target.classList.add(ok ? 'ok-glow' : 'shake');
+    sheetEl = answerSheet({
+      ok, why: q.why, answerEl: ok ? null : ('guess' in q ? guessSteps(q, value) : answerNode(q)),
+      onNext: proceed, onAgain: proceed,
+    });
+    box.append(sheetEl);
+    const btn = sheetEl.querySelector('.btn-chunky');
+    if (btn && btn.focus) btn.focus({ preventScroll: true });
+  }
+
+  function proceed() {
+    sheetEl = null;
+    draw();
+    // the focused sheet button is gone: the caller puts focus on its next control
+    if (inline && st.phase === 'done' && onClosed) onClosed();
+  }
 
   // Going back restores the answer he gave; a hint he took stays shown.
   const back = () => {
@@ -257,9 +309,9 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
     if (inline && st.phase === 'review') {
       st = continueQuiz(st);
       lastPass = [];
-      if (st.phase === 'done') { box.replaceChildren(h('section', { class: 'card quiz-card' }, h('div', { class: 'quiz-done-rows' }, rows))); drawn = true; onDone(st.firstTry, st.sure || {}); return; }
     }
     // sure is !hinted: the screens pass it on to the scheduling as before.
+    if (st.phase === 'done' && inline) { box.replaceChildren(h('section', { class: 'card quiz-card' }, h('div', { class: 'quiz-done-rows' }, rows))); drawn = true; if (!doneFired) { doneFired = true; onDone(st.firstTry, st.sure || {}); } return; }
     if (st.phase === 'done') { onDone(st.firstTry, st.sure || {}); return; }
     // A keyboard or screen reader user who just answered lands on the next
     // card's heading, not on the page body (an input still takes focus itself).

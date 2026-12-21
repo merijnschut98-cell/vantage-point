@@ -13,6 +13,7 @@ const qs = () => [
   { id: 'eng.fx.b#r0', q: 'Vraag twee', options: ['juist', 'fout', 'x', 'y'], answer: 'juist', why: 'Waarom twee' },
 ];
 const optText = (box) => box.querySelectorAll('.opt').map((o) => o.textContent);
+const next = (box) => box.querySelector('.sheet .btn-chunky').click();
 
 test('inline: answered question becomes a row, next question on the same box, no review or back', () => {
   const box = document.createElement('div');
@@ -20,6 +21,7 @@ test('inline: answered question becomes a row, next question on the same box, no
   assert.equal(box.querySelector('.quiz-back'), null);
   assert.equal(box.querySelector('.lesson-back'), null);
   box.querySelectorAll('.opt')[0].click();
+  next(box);
   assert.equal(box.querySelectorAll('.quiz-done-row.ok').length, 1);
   assert.equal(box.querySelector('.quiz-review'), null);
   assert.equal(box.querySelector('.quiz-back'), null);
@@ -31,6 +33,7 @@ test('inline: a right answer is one compact line, the question with a check and 
   const box = document.createElement('div');
   renderQuiz(fakeApp(), { questions: qs(), inline: true, onDone() {} }, box);
   box.querySelectorAll('.opt')[0].click();
+  next(box);
   const row = box.querySelector('.quiz-done-row.ok');
   assert.equal(row.children.length, 1, 'only the question line');
   assert.ok(row.querySelector('.quiz-done-q .ico-check'));
@@ -42,6 +45,7 @@ test('inline: a miss row is the question with a cross, the right answer and the 
   const box = document.createElement('div');
   renderQuiz(fakeApp(), { questions: qs(), inline: true, onDone() {} }, box);
   box.querySelectorAll('.opt')[1].click();
+  next(box);
   const row = box.querySelector('.quiz-done-row.miss');
   assert.ok(row.querySelector('.quiz-done-q .ico-x'));
   assert.ok(row.querySelector('.quiz-done-q').textContent.includes('Vraag een'));
@@ -56,7 +60,9 @@ test('inline: a miss shows the given and right answer, then the question comes a
   const done = [];
   renderQuiz(fakeApp(), { questions: qs(), inline: true, onDone: (ft, sure) => done.push([ft, sure]) }, box);
   box.querySelectorAll('.opt')[0].click();
+  next(box);
   box.querySelectorAll('.opt')[1].click();
+  next(box);
   assert.equal(done.length, 0);
   assert.equal(box.querySelector('.quiz-review'), null);
   const miss = box.querySelector('.quiz-done-row.miss');
@@ -65,6 +71,7 @@ test('inline: a miss shows the given and right answer, then the question comes a
   assert.ok(box.querySelector('.quiz-q').textContent.includes('Vraag twee'));
   assert.equal(optText(box).length, 4);
   box.querySelectorAll('.opt')[0].click();
+  next(box);
   assert.equal(done.length, 1);
   assert.deepEqual(done[0][0], { 'eng.fx.a#r0': true, 'eng.fx.b#r0': false });
   assert.equal(box.querySelectorAll('.quiz-done-row').length, 3, 'rows of the first pass stay');
@@ -75,6 +82,7 @@ test('inline: onProgress after every answer', () => {
   const seen = [];
   renderQuiz(fakeApp(), { questions: qs(), inline: true, onDone() {}, onProgress: (p) => seen.push(p) }, box);
   box.querySelectorAll('.opt')[0].click();
+  next(box);
   box.querySelectorAll('.opt')[0].click();
   assert.deepEqual(seen.map((p) => p.answered), [1, 2]);
   assert.ok(seen.every((p) => p.total === 2));
@@ -87,10 +95,12 @@ test('inline: the guess-back question shows its guess steps in a miss row, one l
   renderQuiz(fakeApp(), { questions: [q, qs()[1]], inline: true, onDone() {} }, box);
   assert.ok(box.querySelector('.quiz-guess'));
   box.querySelectorAll('.opt')[0].click();
+  next(box);
   assert.equal(box.querySelector('.quiz-done-row .guess-steps'), null);
   const box2 = document.createElement('div');
   renderQuiz(fakeApp(), { questions: [q, qs()[1]], inline: true, onDone() {} }, box2);
   box2.querySelectorAll('.opt')[1].click();
+  next(box2);
   assert.ok(box2.querySelector('.quiz-done-row.miss .guess-steps'));
 });
 
@@ -111,4 +121,113 @@ test('quizRecap lists each question with the right answer and why, no buttons', 
   assert.ok(el.textContent.includes('juist'));
   assert.ok(el.textContent.includes('Waarom twee'));
   assert.equal(el.querySelectorAll('button').length, 0);
+});
+
+// ---- Deck: the answer sheet ----
+import { readFileSync } from 'node:fs';
+const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+
+test('sheet: a right answer glows the option, then a sheet comes up with the XP and Ken cheering', () => {
+  const box = document.createElement('div');
+  renderQuiz(fakeApp(), { questions: qs(), inline: true, onDone() {} }, box);
+  box.querySelectorAll('.opt')[0].click();
+  assert.ok(box.querySelectorAll('.opt')[0].classList.contains('ok-glow'));
+  const sheet = box.querySelector('.sheet.up');
+  assert.ok(sheet && sheet.classList.contains('right'));
+  assert.ok(sheet.textContent.includes(tNl('sheetRight')));
+  assert.ok(!/XP/.test(sheet.textContent), 'no per-question XP on the sheet');
+  assert.ok(sheet.querySelector('img.guide').getAttribute('src').endsWith('cheer.webp'));
+  assert.ok(sheet.querySelector('.btn-chunky').textContent.includes(tNl('reelNext')));
+  assert.ok(box.querySelectorAll('.opt').every((o) => o.disabled), 'the answered options are locked');
+});
+
+test('sheet: a wrong answer shakes the option and the sheet gives the why with Ken thinking', () => {
+  const box = document.createElement('div');
+  renderQuiz(fakeApp(), { questions: qs(), inline: true, onDone() {} }, box);
+  box.querySelectorAll('.opt')[1].click();
+  assert.ok(box.querySelectorAll('.opt')[1].classList.contains('shake'));
+  const sheet = box.querySelector('.sheet.up');
+  assert.ok(sheet.classList.contains('wrong'));
+  assert.ok(sheet.textContent.includes(tNl('sheetWrong')));
+  assert.ok(sheet.textContent.includes('Waarom een'));
+  assert.ok(sheet.querySelector('img.guide').getAttribute('src').endsWith('think.webp'));
+  assert.ok(sheet.querySelector('.btn-chunky').textContent.includes(tNl('reelAgain')));
+});
+
+test('sheet: with the guide off the sheet has no Ken', () => {
+  const app = fakeApp();
+  app.state = { ...app.state, settings: { ...app.state.settings, guide: false } };
+  const box = document.createElement('div');
+  renderQuiz(app, { questions: qs(), inline: true, onDone() {} }, box);
+  box.querySelectorAll('.opt')[0].click();
+  assert.ok(box.querySelector('.sheet.up'));
+  assert.equal(box.querySelector('.sheet img'), null);
+});
+
+test('sheet: the last answer fires onDone at once, the button only closes the sheet', () => {
+  const box = document.createElement('div');
+  let done = 0;
+  renderQuiz(fakeApp(), { questions: [qs()[0]], inline: true, onDone() { done += 1; } }, box);
+  box.querySelectorAll('.opt')[0].click();
+  assert.equal(done, 1, 'a swipe forward loses nothing');
+  next(box);
+  assert.equal(done, 1);
+  assert.equal(box.querySelector('.sheet'), null);
+});
+
+test('sheet: non-inline quiz has no sheet and keeps its classes', () => {
+  const box = document.createElement('div');
+  renderQuiz(fakeApp(), { questions: qs(), onDone() {} }, box);
+  box.querySelectorAll('.opt')[0].click();
+  assert.equal(box.querySelector('.sheet'), null);
+  assert.equal(box.querySelector('.ok-glow'), null);
+  assert.deepEqual(box.querySelector('section').className.split(' ').sort(), ['card', 'quiz-card']);
+});
+
+test('sheet: a long why scrolls inside the sheet body (60vh)', () => {
+  const rule = css.match(/\.answer-sheet-body\s*\{[^}]*\}/);
+  assert.ok(rule, 'rule exists');
+  assert.match(rule[0], /overflow-y:\s*auto/);
+  assert.match(rule[0], /max-height:\s*60vh/);
+  const box = document.createElement('div');
+  const long = [{ ...qs()[0], why: 'x'.repeat(600) }];
+  renderQuiz(fakeApp(), { questions: long, inline: true, onDone() {} }, box);
+  box.querySelectorAll('.opt')[1].click();
+  assert.ok(box.querySelector('.sheet .answer-sheet-body').textContent.includes('x'.repeat(600)));
+});
+
+test('sheet: Deck question CSS block sits before the flair marker, keyframes are deck-q-*', () => {
+  const at = css.indexOf('/* Deck question */');
+  assert.ok(at > 0 && at < css.indexOf('/* ---- v16 flair'));
+  const block = css.slice(at, css.indexOf('/* ---- v16 flair'));
+  for (const m of block.matchAll(/@keyframes\s+([\w-]+)/g)) assert.ok(m[1].startsWith('deck-q-'), m[1]);
+  assert.ok(!/forwards/.test(block));
+});
+
+test('sheet: with the sheet up every control is dead and a second check press changes nothing', () => {
+  const box = document.createElement('div');
+  const seen = []; let done = 0;
+  const q = [{ id: 'k1', q: 'Kies alle', kind: 'all', options: ['a', 'b', 'c'], answer: ['a', 'b'], why: 'w1' }, qs()[1]];
+  renderQuiz(fakeApp(), { questions: q, inline: true, onDone() { done += 1; }, onProgress: (p) => seen.push(p.answered) }, box);
+  const check = box.querySelector('.quiz-check');
+  assert.ok(check, 'a kind question has a check button');
+  box.querySelectorAll('.opt').forEach((o) => o.click());
+  check.click();
+  assert.ok(box.querySelector('.sheet'));
+  assert.ok(box.querySelectorAll('button').filter((b) => !b.closest?.('.sheet') && !b.classList.contains('btn-chunky')).every((b) => b.disabled));
+  check.onclick?.();
+  check.click();
+  assert.deepEqual(seen, [1]);
+  assert.equal(box.querySelectorAll('.sheet').length, 1);
+  assert.equal(done, 0);
+});
+
+test('sheet: after the last sheet button onClosed fires so the caller can move focus', () => {
+  const box = document.createElement('div');
+  let closed = 0;
+  renderQuiz(fakeApp(), { questions: [qs()[0]], inline: true, onDone() {}, onClosed() { closed += 1; } }, box);
+  box.querySelectorAll('.opt')[0].click();
+  assert.equal(closed, 0);
+  next(box);
+  assert.equal(closed, 1);
 });

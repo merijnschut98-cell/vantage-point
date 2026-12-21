@@ -51,6 +51,7 @@ function answerAll(card) {
   for (let i = 0; i < 10 && card.querySelector('.quiz-q'); i++) {
     const q = all.find((x) => x.q === card.querySelector('.quiz-q').textContent);
     card.querySelectorAll('.opt').find((o) => o.textContent === q.answer).click();
+    card.querySelector('.sheet .btn-chunky')?.click(); // the answer sheet's button goes on to the next question
   }
 }
 
