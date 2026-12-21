@@ -2,7 +2,7 @@
 import { h, enableOnFail } from './dom.js';
 import { ico } from './icons.js';
 import { masteryBadge, realWeekEntry, progressBar } from './home.js';
-import { MODULES, TRACKS, FIELDS, topicsOf, placeOf, moduleOf, hasBank, partsOf } from '../content/courses/index.js';
+import { MODULES, TRACKS, FIELDS, topicsOf, placeOf, moduleOf, hasBank, partsOf, isRetiring } from '../content/courses/index.js';
 import { mapFor } from '../content/courses/maps/index.js';
 import { subjectMap } from './subjectmap.js';
 import { guideOn, guideSays, statusLine } from './guide.js';
@@ -185,6 +185,7 @@ function topicModuleRow(app, meta) {
 // The level tests join it (v18 T2): the Expert test is the module's final test and
 // replaces the module check (old links go to the module screen, old records still count).
 export function moduleEnd(app, meta) {
+  if (isRetiring(meta)) return null;
   const end = moduleEndModel(app.state, meta);
   const note = goldNote(app.t, meta, end.tier);
   return h('div', { class: 'path-end' }, medalSeal(app.t, end.tier, 24), note ? h('p', { class: 'muted small gold-note' }, note) : null);
@@ -195,13 +196,13 @@ export function levelTestRows(app, meta) {
   return testRows(app.t, app.state, meta, (testId) => app.go('test', { subject: meta.subject, moduleId: meta.id, testId, from: FROM_MODULE }), app.lang);
 }
 
-function moduleRow(app, meta) {
-  if (topicsOf(meta)) return topicModuleRow(app, meta);
+// The lesson rows of a flat module (no topics): one button per lesson, passed ones ticked. It starts loading
+// when it is called; titles come from the content file, never from state.
+export function lessonList(app, meta) {
   const t = app.t;
   const lessons = ((app.state.courses || {})[meta.subject] || { lessons: {} }).lessons;
-  const done = meta.lessons.filter((id) => lessons[id] && lessons[id].passed).length;
   const list = h('div', { class: 'lesson-list' });
-  const fill = () => app.openModule(meta.subject, meta.id).then((mod) => {
+  app.openModule(meta.subject, meta.id).then((mod) => {
     list.replaceChildren(...mod.lessons.map((l) => {
       const p = lessons[l.id] || {};
       const ids = partsOf(meta, l.id);
@@ -212,10 +213,21 @@ function moduleRow(app, meta) {
       }, ico(p.passed ? 'circle-check' : 'circle'), h('span', {}, l.title), some ? h('span', { class: 'lesson-parts mono small muted', 'aria-label': t('partsDone', some, ids.length) }, `${some}/${ids.length}`) : null);
     }));
   }).catch(() => list.replaceChildren(h('p', { class: 'note' }, t('loadError'))));
-  return h('details', { class: 'module', ontoggle: (e) => { if (e.currentTarget.open && !list.childElementCount) fill(); } },
+  return list;
+}
+
+function moduleRow(app, meta) {
+  if (topicsOf(meta)) return topicModuleRow(app, meta);
+  const t = app.t;
+  const lessons = ((app.state.courses || {})[meta.subject] || { lessons: {} }).lessons;
+  const done = meta.lessons.filter((id) => lessons[id] && lessons[id].passed).length;
+  // The list loads on the first toggle, as before: a holder first, the list put in on open.
+  const holder = h('div', { class: 'lesson-list-holder' });
+  const fill = () => holder.replaceChildren(lessonList(app, meta));
+  return h('details', { class: 'module', ontoggle: (e) => { if (e.currentTarget.open && !holder.childElementCount) fill(); } },
     modSummary(app, meta, 'summary', {}, ...moduleMeta(app, meta, t('moduleLessons', done, meta.lessons.length))),
     h('p', { class: 'muted small module-blurb' }, meta.blurb[app.lang] || meta.blurb.en),
-    list,
+    holder,
     nextLesson(app.state, meta) ? h('button', {
       class: 'btn btn-ghost small',
       onclick: () => app.go('lesson', { subject: meta.subject, moduleId: meta.id, lessonId: nextLesson(app.state, meta) }),

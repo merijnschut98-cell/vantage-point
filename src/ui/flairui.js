@@ -12,7 +12,7 @@ import { guide, guideSays, guideLine, guideOn, statusModel, statusLine, andonInt
 import { dueSignal } from '../core/course.js';
 import { introFilm } from './film.js';
 import { introSeen } from '../core/course.js';
-import { MODULES, placeOf, hasBank } from '../content/courses/index.js';
+import { MODULES, placeOf, hasBank, isRetiring } from '../content/courses/index.js';
 
 const CHECK_PATH = '<path class="seal-check" d="M7.5 12.5 10.5 15.5 16.5 9" />';
 
@@ -58,6 +58,7 @@ export function goldNote(t, meta, tier) {
 
 // On a module row's meta line: the stored medal, small; nothing without one.
 export function metaSeal(t, state, meta) {
+  if (isRetiring(meta)) return null;
   const tier = storedMedal(state, meta.subject, meta.id);
   return tier ? medalSeal(t, tier, 24) : null;
 }
@@ -146,8 +147,11 @@ export function titleNextLine(t, state, subject, now) {
 }
 
 // "3 brons · 1 zilver · 0 goud": the stored medals of a subject.
-export function medalsLine(t, state, subject) {
-  const all = subject === 'speak' ? (state.speakMedals || {}) : ((((state.courses || {})[subject]) || {}).medals || {});
+// For a course subject only the medals of modules in `modules` that are not retiring count (design 5.4).
+export function medalsLine(t, state, subject, modules = MODULES) {
+  const live = new Set(modules.filter((m) => !isRetiring(m)).map((m) => m.id));
+  const stored = subject === 'speak' ? (state.speakMedals || {}) : ((((state.courses || {})[subject]) || {}).medals || {});
+  const all = subject === 'speak' ? stored : Object.fromEntries(Object.entries(stored).filter(([id]) => live.has(id)));
   const n = (tier) => Object.values(all).filter((m) => m && m.tier === tier).length;
   const line = t('medalsCount', ...TIERS.map(n));
   return hasKenMedal(state) ? `${line} · ${t('kenMedalName')}` : line;
