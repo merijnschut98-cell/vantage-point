@@ -1951,16 +1951,16 @@ export default {
           why: 'A failure mode names what fails and why, so you can pick a task that addresses it.',
         },
         {
-          q: 'A fan that ventilates a storeroom runs on a belt that snaps about once a year. A technician then fits a new €20 belt in ten minutes; nothing is lost and nobody is at risk in the meantime. The belt wear shows in the vibration weeks before it snaps. A contractor offers monthly vibration visits for €900 a year. What do you advise?',
+          q: 'A fan that ventilates a storeroom runs on a belt that snaps about once a year. A new belt is cheap and fitted in a few minutes; nothing is lost and nobody is at risk in the meantime. The belt wear shows in the vibration about four weeks before it snaps. A contractor offers vibration visits every two weeks for a yearly fee. What do you advise?',
           options: [
             'Take it: the wear shows weeks ahead, so the visits will catch it in time',
-            'Turn it down: the visits cost more a year than the failures they prevent',
+            'Turn it down: a year of visits costs more than the failures it prevents',
             'Take it: preventing a failure costs less than repairing it once it happens',
             'Turn it down: the visits find the wear but do not prevent the failure',
           ],
-          answer: 'Turn it down: the visits cost more a year than the failures they prevent',
-          hint: 'Can it be done, and does it pay? Those are two separate questions.',
-          why: 'A task must be technically possible and worth doing. This one is possible, as the wear shows weeks ahead, and spotting it would let you swap the belt before it snaps. But it is not worth it: €900 a year to save one €20 belt and ten minutes, when a snapped belt loses nothing and hurts nobody. Preventing a failure only pays when the failure costs more than the task.',
+          answer: 'Turn it down: a year of visits costs more than the failures it prevents',
+          hint: 'Picture a year with the visits and a year without them.',
+          why: 'A task must be technically possible and worth doing. This one is possible: with four weeks of warning, a visit every two weeks spots the wear in time to swap the belt before it snaps. But it does not pay: a year of paid visits saves one cheap belt and a few minutes, when a snapped belt loses nothing and hurts nobody. Preventing a failure pays only when the failure costs more than the task.',
         },
         {
           q: 'A pressure relief valve has never been called on to open. What kind of task fits it in RCM?',
