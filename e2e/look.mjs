@@ -42,6 +42,8 @@ async function playToEnd(page) {
       const click = (el) => el && el.click();
       // in the lesson reel only the card on screen counts (the others stay in the page, hidden from view)
       const scope = document.querySelector('.reel-card:not([aria-hidden])') || document;
+      const sheetBtn = scope.querySelector('.sheet .btn-chunky'); // the answer sheet's button goes on
+      if (sheetBtn) return click(sheetBtn);
       if (scope.querySelector('.quiz-review')) return click(scope.querySelector('.quiz-review .btn-primary'));
       const qEl = scope.querySelector('.quiz-card .quiz-q, .pre-card .quiz-q');
       const primary = [...scope.querySelectorAll(scope === document ? '.screen.lesson .btn-primary' : '.btn-primary')].filter((b) => !b.hidden && !b.closest('[hidden]')).at(-1);

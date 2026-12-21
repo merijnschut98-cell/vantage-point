@@ -605,6 +605,7 @@ export function renderLesson(app, params, root) {
             renderQuiz(app, {
               questions, termsOf: () => terms, inline: true,
               onProgress: () => { Promise.resolve().then(() => showLatest(el)); },
+              onClosed: () => { if (nextBtns[i] && typeof nextBtns[i].focus === 'function') nextBtns[i].focus({ preventScroll: true }); },
               onDone: (firstTry, sure) => { partAnswered(i, c.part, firstTry, sure); Promise.resolve().then(() => showLatest(el)); },
             }, box);
           }

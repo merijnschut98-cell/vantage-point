@@ -4,7 +4,7 @@
 // not climb a box (sure = !hinted).
 import { h } from './dom.js';
 import { ico } from './icons.js';
-import { PARTS_XP, startQuiz, answerQuiz, backQuiz, continueQuiz, hintQuiz, skipQuiz, judge, guessCompare } from '../core/course.js';
+import { startQuiz, answerQuiz, backQuiz, continueQuiz, hintQuiz, skipQuiz, judge, guessCompare } from '../core/course.js';
 import { questionHint } from '../core/hint.js';
 import { kindOf, grade, answerText, valueText } from '../core/questionkinds.js';
 import { hasBody, kindBody } from './quizkinds.js';
@@ -45,7 +45,7 @@ export function quizRecap(app, questions) {
 // flag (onePass, v18 T3, the AI extra tests): { canFlag(q), isFlagged(q), onFlag(q) }. A "Klopt niet" button under the
 // questions it applies to; flagged before answering it moves on (unanswered, the caller leaves it out of the score), in the
 // review it marks the row. The caller keeps the list.
-export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = () => [], onePass = false, skippable = false, onScore = null, flag = null, inline = false, onProgress = null }, box) {
+export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = () => [], onePass = false, skippable = false, onScore = null, flag = null, inline = false, onProgress = null, onClosed = null }, box) {
   const t = app.t;
   let st = startQuiz(questions);
   let scored = false;
@@ -57,6 +57,7 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
   let sheetEl = null;
 
   const answer = (value) => {
+    if (inline && sheetEl) return; // the sheet is up: a second tap must not answer the next, unseen question
     const q = questions[st.order[st.i]];
     lastPass.push({ q, value, ok: judge(q, value), hinted: !!(st.hints || {})[q.id] });
     st = answerQuiz(st, questions, value);
@@ -81,30 +82,28 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
 
   // Inline: one answered question's sheet (deck design). Right: dark, "+xp XP", a burst, Ken cheering. Wrong: brick,
   // the right answer and the why, Ken thinking. The sheet sits in the card's screen, below the answers.
-  function answerSheet({ ok, why, xp, answerEl = null, onNext, onAgain }) {
+  function answerSheet({ ok, why, answerEl = null, onNext, onAgain }) {
     const go = ok ? onNext : (onAgain || onNext);
-    const xpEl = ok && xp > 0 ? h('span', { class: 'answer-sheet-xp' }, `+${xp} XP`) : null;
     const sheet = h('div', { class: `sheet up answer-sheet ${ok ? 'right' : 'wrong'}`, role: 'status', 'aria-live': 'polite' },
       h('div', { class: 'answer-sheet-head' },
         guide(app.state, ok ? { mood: 'cheer', size: 48, motion: 'hop' } : { mood: 'think', size: 48, motion: 'tilt' }),
-        h('strong', { class: 'answer-sheet-title' }, ok ? t('sheetRight') : t('sheetWrong')),
-        xpEl),
+        h('strong', { class: 'answer-sheet-title' }, ok ? t('sheetRight') : t('sheetWrong'))),
       ok ? null : h('div', { class: 'answer-sheet-body' }, answerEl, why ? h('p', { class: 'small' }, why) : null),
       h('button', { class: 'btn btn-chunky', onclick: go }, ok ? t('reelNext') : t('reelAgain')));
-    if (ok && xpEl) burst(xpEl);
+    if (ok) burst(sheet.querySelector('.answer-sheet-head'));
     return sheet;
   }
 
   function showSheet(q, value, ok) {
     const card = box.querySelector('.quiz-card');
-    const optBtns = box.querySelectorAll('.opt');
-    for (const b of optBtns) { b.disabled = true; b.setAttribute('aria-disabled', 'true'); }
+    const optBtns = [...box.querySelectorAll('.opt')];
+    // every control of the answered card goes dead: options, the check button, a gap input, hint and skip
+    for (const b of [...box.querySelectorAll('button'), ...box.querySelectorAll('input')]) { b.disabled = true; b.setAttribute('aria-disabled', 'true'); }
     const chosen = optBtns.find((b) => b.textContent === String(value));
     const target = chosen || card;
     if (target) target.classList.add(ok ? 'ok-glow' : 'shake');
-    const xp = Math.max(1, Math.round(PARTS_XP / Math.max(1, questions.length)));
     sheetEl = answerSheet({
-      ok, why: q.why, xp, answerEl: ok ? null : ('guess' in q ? guessSteps(q, value) : answerNode(q)),
+      ok, why: q.why, answerEl: ok ? null : ('guess' in q ? guessSteps(q, value) : answerNode(q)),
       onNext: proceed, onAgain: proceed,
     });
     box.append(sheetEl);
@@ -115,6 +114,8 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
   function proceed() {
     sheetEl = null;
     draw();
+    // the focused sheet button is gone: the caller puts focus on its next control
+    if (inline && st.phase === 'done' && onClosed) onClosed();
   }
 
   // Going back restores the answer he gave; a hint he took stays shown.

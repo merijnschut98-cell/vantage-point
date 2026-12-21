@@ -1206,14 +1206,12 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
    theme stays readable. It rests in place on the rule; the keyframe only slides it up, so reduced motion
    leaves it up. */
 @keyframes deck-q-sheet-in { from { transform: translateY(calc(100% + 120px)); } }
-@keyframes deck-q-xp-in { 0% { transform: scale(.6); opacity: 0; } 60% { transform: scale(1.2); } }
 .answer-sheet { position: sticky; bottom: 0; margin: 16px 0 0; padding: 16px; border-radius: var(--radius-lg); color: var(--card); display: flex; flex-direction: column; gap: 12px; animation: deck-q-sheet-in 450ms cubic-bezier(.2,.8,.2,1); }
 .answer-sheet.right { background: var(--accent); }
 .answer-sheet.wrong { background: var(--bad); }
 .answer-sheet-head { display: flex; align-items: center; gap: 12px; position: relative; }
 .answer-sheet-head .guide { flex: none; }
 .answer-sheet-title { flex: 1; min-width: 0; font-size: var(--text-lg); font-weight: 600; }
-.answer-sheet-xp { font-weight: 600; font-size: var(--text-md); animation: deck-q-xp-in 450ms cubic-bezier(.2,.8,.2,1); }
 .answer-sheet-body { max-height: 60vh; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; }
 .answer-sheet-body p, .answer-sheet-body li { margin: 0; color: var(--card); }
 .answer-sheet .burst-dot { background: var(--card); }

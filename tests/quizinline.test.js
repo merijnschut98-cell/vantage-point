@@ -135,7 +135,7 @@ test('sheet: a right answer glows the option, then a sheet comes up with the XP 
   const sheet = box.querySelector('.sheet.up');
   assert.ok(sheet && sheet.classList.contains('right'));
   assert.ok(sheet.textContent.includes(tNl('sheetRight')));
-  assert.match(sheet.textContent, /\+\d+ XP/);
+  assert.ok(!/XP/.test(sheet.textContent), 'no per-question XP on the sheet');
   assert.ok(sheet.querySelector('img.guide').getAttribute('src').endsWith('cheer.webp'));
   assert.ok(sheet.querySelector('.btn-chunky').textContent.includes(tNl('reelNext')));
   assert.ok(box.querySelectorAll('.opt').every((o) => o.disabled), 'the answered options are locked');
@@ -150,7 +150,6 @@ test('sheet: a wrong answer shakes the option and the sheet gives the why with K
   assert.ok(sheet.classList.contains('wrong'));
   assert.ok(sheet.textContent.includes(tNl('sheetWrong')));
   assert.ok(sheet.textContent.includes('Waarom een'));
-  assert.ok(!/\+\d+ XP/.test(sheet.textContent));
   assert.ok(sheet.querySelector('img.guide').getAttribute('src').endsWith('think.webp'));
   assert.ok(sheet.querySelector('.btn-chunky').textContent.includes(tNl('reelAgain')));
 });
@@ -203,4 +202,32 @@ test('sheet: Deck question CSS block sits before the flair marker, keyframes are
   const block = css.slice(at, css.indexOf('/* ---- v16 flair'));
   for (const m of block.matchAll(/@keyframes\s+([\w-]+)/g)) assert.ok(m[1].startsWith('deck-q-'), m[1]);
   assert.ok(!/forwards/.test(block));
+});
+
+test('sheet: with the sheet up every control is dead and a second check press changes nothing', () => {
+  const box = document.createElement('div');
+  const seen = []; let done = 0;
+  const q = [{ id: 'k1', q: 'Kies alle', kind: 'all', options: ['a', 'b', 'c'], answer: ['a', 'b'], why: 'w1' }, qs()[1]];
+  renderQuiz(fakeApp(), { questions: q, inline: true, onDone() { done += 1; }, onProgress: (p) => seen.push(p.answered) }, box);
+  const check = box.querySelector('.quiz-check');
+  assert.ok(check, 'a kind question has a check button');
+  box.querySelectorAll('.opt').forEach((o) => o.click());
+  check.click();
+  assert.ok(box.querySelector('.sheet'));
+  assert.ok(box.querySelectorAll('button').filter((b) => !b.closest?.('.sheet') && !b.classList.contains('btn-chunky')).every((b) => b.disabled));
+  check.onclick?.();
+  check.click();
+  assert.deepEqual(seen, [1]);
+  assert.equal(box.querySelectorAll('.sheet').length, 1);
+  assert.equal(done, 0);
+});
+
+test('sheet: after the last sheet button onClosed fires so the caller can move focus', () => {
+  const box = document.createElement('div');
+  let closed = 0;
+  renderQuiz(fakeApp(), { questions: [qs()[0]], inline: true, onDone() {}, onClosed() { closed += 1; } }, box);
+  box.querySelectorAll('.opt')[0].click();
+  assert.equal(closed, 0);
+  next(box);
+  assert.equal(closed, 1);
 });

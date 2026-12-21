@@ -43,6 +43,8 @@ async function playPart(page) {
       const l = sampleLesson('nl');
       const all = [...l.recall, ...l.practice, ...l.pre];
       const qEl = document.querySelector('.quiz-card .quiz-q, .pre-card .quiz-q');
+      const sheetBtn = document.querySelector('.sheet .btn-chunky');
+      if (sheetBtn) { sheetBtn.click(); return 'sheet'; }
       if (document.querySelector('.quiz-review')) { document.querySelector('.quiz-review .btn-primary').click(); return 'review'; }
       if (qEl) {
         const q = all.find((x) => x.q === qEl.textContent);
@@ -280,6 +282,9 @@ const answerOnCard = (page) => page.evaluate(async () => {
   return true;
 });
 
+// The answer sheet's button goes on to the next question (no-op when no sheet is up).
+const pressSheet = (page) => page.evaluate(() => { const b = document.querySelector('.reel-card:not([aria-hidden]) .sheet .btn-chunky'); if (b) b.click(); return !!b; });
+
 const reelSection = (width) => async ({ browser, server, out }) => {
   const errors = [];
   const tag = `[reel ${width}]`;
@@ -328,6 +333,8 @@ const reelSection = (width) => async ({ browser, server, out }) => {
   check(await reelIndex(page) === 2, 'ArrowDown stays too');
   check(await page.locator(`${CUR} .reel-next`).isHidden(), 'no Verder button on a locked card');
   await answerOnCard(page);
+  check(await page.locator(`${CUR} .sheet.up`).count() === 1, 'the answer sheet comes up after an answer');
+  await pressSheet(page);
   await page.waitForTimeout(150);
   check(await page.locator(`${CUR} .quiz-done-row`).count() === 1 && await page.locator(`${CUR} .quiz-q`).count() === 1, 'one answered row above the next question');
   await fits('question card, one answered');
@@ -335,6 +342,9 @@ const reelSection = (width) => async ({ browser, server, out }) => {
   await answerOnCard(page);
   await page.waitForTimeout(150);
   check(await page.locator('.part-bar .part-done').count() === 1, 'the segment fills when the micro lesson is done');
+  await pressSheet(page);
+  await page.waitForTimeout(150);
+  check(await page.evaluate(() => document.activeElement && document.activeElement.classList.contains('reel-next')), 'after the last sheet focus lands on Verder');
   await page.locator(`${CUR} .reel-next`).click();
   await page.waitForTimeout(350);
   check(await reelIndex(page) === 3 && await page.locator(`${CUR} .reel-strip`).count() === 1, 'the next card opens with the strip');
