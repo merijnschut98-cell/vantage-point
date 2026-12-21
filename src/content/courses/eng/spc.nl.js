@@ -557,12 +557,12 @@ export default {
         {
           "q": "Een fabriek voegt een 100% visuele inspectie toe na een terugkerend cosmetisch defect, en een maand later vindt de klant nog steeds enkele foute onderdelen. Wat is de juiste lezing?",
           "options": [
-            "Slordige inspecteurs: met goede training vindt een 100% inspectie de defecten, dus train ze en ga door met dezelfde inspectie",
-            "Mensen zien sommige foute onderdelen over het hoofd, hoe zorgvuldig ook, dus ontsnappers blijven komen tot het proces verandert",
+            "De inspecteurs zijn slordig en vinden na training elk defect, dus train ze en ga door met dezelfde inspectie",
+            "Geen inspecteur vindt elk fout onderdeel, dus ontsnappers blijven komen tot de oorzaak in het proces weg is",
             "Een tweede inspecteur die de eerste controleert brengt de ontsnappers naar nul, dus zet er vandaag een op de lijn",
-            "Goed genoeg: een paar ontsnappers per maand is normaal bij een cosmetisch defect, dus de oorzaak kan blijven bestaan"
+            "Een paar ontsnappers per maand is normaal bij een cosmetisch defect, dus laat de oorzaak en houd de inspectie"
           ],
-          "answer": "Mensen zien sommige foute onderdelen over het hoofd, hoe zorgvuldig ook, dus ontsnappers blijven komen tot het proces verandert",
+          "answer": "Geen inspecteur vindt elk fout onderdeel, dus ontsnappers blijven komen tot de oorzaak in het proces weg is",
           "why": "Ook goede inspecteurs missen een deel van wat erlangs komt, in veel studies zo’n 20%, en meer bij vermoeidheid en zeldzame defecten. Een tweede inspecteur helpt, maar maakt het niet perfect. Een 100% inspectie is dus een tijdelijke maatregel: de klant is beschermd terwijl je de oorzaak zoekt en wegneemt."
         },
         {
@@ -2760,15 +2760,15 @@ export default {
       "said": "Wat engineers zeggen: “Elke vier uur is 3.840 stuks in quarantaine als het misgaat. Meet elk uur en laat de machine het kussen bewaken.”",
       "recall": [
         {
-          "q": "Een pers is net ingesteld voor een nieuwe mal en gaat een lange serie starten. De volgende geplande meting is over twee uur. Wat doe je?",
+          "q": "Een draaibank wordt elk uur gemeten. Het punt van 09:00 valt binnen de grenzen. Om 10:00 valt een punt erbuiten, maar de operator noteert het en draait door. Om 11:00 valt ook het volgende punt erbuiten en wordt de lijn stilgezet. Vanaf wanneer zijn de stuks verdacht?",
           "options": [
-            "Maak direct na het instellen één stuk, meet het aan de tekening en draai door als het klopt",
-            "Start de serie en meet op de geplande meting, want de regelkaart laat een probleem dan wel zien",
-            "Draai de eerste vijftig stuks om het proces te laten inlopen en meet dan het laatste voor je doorgaat",
-            "Meet op de geplande meting een volledige subgroep van vijf, want vijf stuks zeggen meer dan één"
+            "Vanaf 09:00, want het punt van 10:00 toont dat de verandering ergens na die meting kwam",
+            "Vanaf 10:00, want dat is het eerste punt op de kaart dat liet zien dat er iets mis was",
+            "Vanaf 11:00, want het punt van 10:00 kan een losse uitschieter zijn en pas het tweede bewijst iets",
+            "Vanaf 09:30, halverwege tot het eerste signaal, want toen begon de verandering waarschijnlijk"
           ],
-          "answer": "Maak direct na het instellen één stuk, meet het aan de tekening en draai door als het klopt",
-          "why": "Een instelfout, zoals een verkeerde offset of een los gespannen gereedschap, zit er vanaf het eerste stuk in en blijft de hele serie. Een stuk meten voordat de serie doorgaat vindt haar terwijl één stuk in gevaar is. De geplande meting komt uren later, en een grotere subgroep dan meet alleen de schade."
+          "answer": "Vanaf 09:00, want het punt van 10:00 toont dat de verandering ergens na die meting kwam",
+          "why": "Het punt van 10:00 was al een signaal, dus het proces veranderde ergens tussen 09:00 en 10:00, en niemand weet precies wanneer. Het punt van 09:00 is het laatste dat liet zien dat alles klopte, dus elk stuk vanaf dat moment houd je apart. Doordraaien na 10:00 verschuift dat begin niet, het maakt de stapel alleen groter. Eén punt buiten de grenzen is op zich al een signaal, en een middenpunt is een gok waarbij foute stuks doorgaan."
         },
         {
           "q": "Welke hiervan is een procesparameter en geen productkenmerk?",
