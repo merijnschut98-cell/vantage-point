@@ -20,6 +20,9 @@ export const SCENES = Object.freeze({
 
 export const FALLBACK_SCENE = 'brand/mountain.webp';
 
-export function sceneFor(moduleId, lessonId) {
-  return SCENES[lessonId] || SCENES[moduleId] || FALLBACK_SCENE;
+export function sceneFor(moduleId, lessonId, scenes = SCENES) {
+  for (const key of [lessonId, moduleId]) {
+    if (typeof key === 'string' && Object.hasOwn(scenes, key)) return scenes[key];
+  }
+  return FALLBACK_SCENE;
 }
