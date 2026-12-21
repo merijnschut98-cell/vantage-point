@@ -7,7 +7,7 @@ import { sceneFor, SCENES } from '../core/scenes.js';
 import { streakGrewToday } from './deckhome.js';
 import { reelOn } from '../core/reel.js';
 import { nextLesson } from '../core/course.js';
-import { hasBank, metaOf } from '../content/courses/index.js';
+import { hasBank, metaOf, isRetiring } from '../content/courses/index.js';
 import { finalTestId } from '../core/testrules.js';
 import { specOf, testStatus } from '../core/practicetest.js';
 
@@ -92,7 +92,7 @@ const focusView = (view) => { try { window.scrollTo(0, 0); view.focusTarget.focu
 // is still pending; else { wrap(fn) } where wrap(fn) is what a button calls: it shows the level-up once, then runs fn.
 // Left any other way (the cross, back, the app closed) it stays pending and the next home visit shows it.
 export function levelUpStep(app, { meta, subject, moduleId, params = {}, lesson = {}, show, reached = false }) {
-  if (!meta || !reached || !reelOn(moduleId) || !levelUpPending(app.state, moduleId)) return null;
+  if (!meta || isRetiring(meta) || !reached || !reelOn(moduleId) || !levelUpPending(app.state, moduleId)) return null;
   return {
     wrap: (fn) => () => {
       if (!levelUpPending(app.state, moduleId)) { fn(); return; }

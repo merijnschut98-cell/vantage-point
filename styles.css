@@ -124,6 +124,8 @@ h1, h2, h3 { font-family: var(--font-display); color: var(--heading); font-weigh
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .muted { color: var(--muted); }
 .small { font-size: var(--text-sm); }
+/* The settings version line keeps its one line while empty, so its async fill never moves the page. */
+.version-line.version-empty { visibility: hidden; }
 .center { text-align: center; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; }
 .ico { width: 1.15em; height: 1.15em; vertical-align: -0.2em; flex: none; }
@@ -826,7 +828,7 @@ details.finder summary::-webkit-details-marker { display: none; }
 .module-row { list-style: none; cursor: pointer; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 4px; row-gap: 4px; min-height: 44px; align-content: center; align-items: center; }
 .module-row::before { grid-row: span 2; }
 .module-row > * { grid-column: 2; }
-.module > .module-blurb, .module > .lesson-list, .module > .btn { margin-left: 20px; }
+.module > .module-blurb, .module > .lesson-list, .module > .lesson-list-holder > .lesson-list, .module > .btn { margin-left: 20px; }
 .module-row::-webkit-details-marker { display: none; }
 .module-row .module-title, .module-row .module-en-line { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .module-row .module-en-line { font-size: var(--text-xs); line-height: 1.25; color: var(--muted, inherit); }

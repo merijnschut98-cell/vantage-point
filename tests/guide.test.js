@@ -352,7 +352,7 @@ test('everything done on the Projects home: the done sentence is said once (Ando
 
 // ---- Andon recognisable (v17): status light, name, speech bubble, one-time introduction ----
 const { statusModel, andonIntroSeen, markAndonIntroSeen, leaveAndonIntro } = await import('../src/ui/guide.js');
-const dueState = (st = stOn()) => ({ ...st, courseReviews: { 'nl|q1': { subject: 'eng', lesson: 'l', box: 1, due: '2026-11-01' } } });
+const dueState = (st = stOn()) => ({ ...st, courseReviews: { 'nl|eng.flow.takt#r0': { subject: 'eng', lesson: 'eng.flow.takt', box: 1, due: '2026-11-01' } } });
 
 test('statusModel: what is due and whether the goal is done; pure', () => {
   assert.deepEqual(statusModel({}), { status: 'ok', due: 0, goalDone: false, on: ['g-low'], warn: [], key: 'g-low' });

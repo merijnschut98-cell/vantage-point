@@ -1,11 +1,13 @@
 // Merging progress from another device. Never an overwrite: anything done on
 // either device survives. Device settings (API key, theme, language) and ui
 // state never leave the device. Pure.
-import { cleanParts, mergeAgain } from './micro.js';
 import { cleanVoiceLog } from './voicelog.js';
 import { mergeUnclear, cleanUnclear } from './unclear.js';
 import { BADGES, FILMS_SEEN_CAP } from './badges.js';
-import { cleanPlans, cleanLessons, strings, cleanXpDays, cleanGoal, cleanMedals, cleanSpeakMedals, cleanTitles, cleanKenMedal, cleanChecks, cleanTests, MEDAL_TIERS } from './storage.js';
+import { cleanLessons, strings, cleanXpDays, cleanGoal, cleanMedals, cleanSpeakMedals, cleanTitles, cleanKenMedal, cleanChecks, cleanTests, cleanFolded, cleanCourseTitle, MEDAL_TIERS } from './storage.js';
+import { isObject as isObj, obj, perKey, minDefined, maxDefined, mergeLesson, mergePlans, higher, pickReview, mergeFolded, higherTitle } from './joins.js';
+import { foldAliases } from './idalias.js';
+import { ALIAS_WAVES } from '../content/courses/aliases.js';
 
 const HISTORY_CAP = 200;
 const SESSIONS_CAP = 200;
@@ -15,9 +17,7 @@ const SEEN_LEVELS_CAP = 1200; // as in course.js (v17 level openers)
 // Device-only: settings (API key, theme, language), ui state, and the reminder plan (cue and hour).
 const LOCAL_ONLY = ['settings', 'ui', 'plan'];
 
-const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 const arr = (v) => (Array.isArray(v) ? v : []);
-const obj = (v) => (isObj(v) ? v : {});
 
 // Badges: { id: ts } for known ids only, ts a finite number >= 0. The merge keeps the earlier ts, so an unlock never goes away.
 const BADGE_IDS = new Set(BADGES.map((b) => b.id));
@@ -42,86 +42,10 @@ function unionBy(a, b, key, cap) {
   return [...seen.values()].sort((x, y) => (y.ts || 0) - (x.ts || 0)).slice(0, cap);
 }
 
-function perKey(a, b, pick) {
-  const out = { ...obj(a) };
-  for (const [k, v] of Object.entries(obj(b))) out[k] = k in out ? pick(out[k], v) : v;
-  return out;
-}
-
-const laterDue = (x, y) => {
-  if (!isObj(x)) return y;
-  if (!isObj(y)) return x;
-  if (x.due !== y.due) return (x.due || '') > (y.due || '') ? x : y;
-  return (x.box || 0) >= (y.box || 0) ? x : y;
-};
-
-const minDefined = (x, y) => (x == null ? y : y == null ? x : Math.min(x, y));
-const maxDefined = (x, y) => (x == null ? y : y == null ? x : Math.max(x, y));
-
-function mergeLesson(x, y) {
-  const a = obj(x);
-  const b = obj(y);
-  const out = { ...b, ...a };
-  for (const k of ['read', 'passed', 'perfect']) { const v = minDefined(a[k], b[k]); if (v != null) out[k] = v; }
-  const say = maxDefined(a.sayIt, b.sayIt);
-  if (say != null) out.sayIt = say;
-  const opened = maxDefined(a.opened, b.opened);
-  if (opened != null) out.opened = opened;
-  const sa = isObj(a.situation) ? a.situation : null;
-  const sb = isObj(b.situation) ? b.situation : null;
-  if (sa || sb) out.situation = !sa ? sb : !sb ? sa : (sb.ts > sa.ts ? sb : sa);
-  const pa = isObj(a.pushback) ? a.pushback : null;
-  const pb = isObj(b.pushback) ? b.pushback : null;
-  if (pa || pb) out.pushback = !pa ? pb : !pb ? pa : (pb.ts > pa.ts ? pb : pa);
-  // Micro lessons (design 2.5): a union by part id. A part done on either device stays done,
-  // with its earliest ts, and ok when it was perfect anywhere. A malformed entry is dropped.
-  const ma = isObj(a.parts) ? cleanParts(a.parts) : null;
-  const mb = isObj(b.parts) ? cleanParts(b.parts) : null;
-  if (ma || mb) out.parts = perKey(ma, mb, (p, q) => ({ ts: Math.min(p.ts, q.ts), ok: !!(p.ok || q.ok) }));
-  else delete out.parts;
-  // Flashcards: the repeat series merges as a union; a malformed side is dropped.
-  const ag = mergeAgain(a.again, b.again);
-  if (ag) out.again = ag; else delete out.again;
-  return out;
-}
-
-// Plans: union by id. An answered plan beats an open one; of two answers the
-// later one wins; asked takes the maximum (with the due date that goes with it).
-const PLANS_CAP = 50;
-function mergePlan(x, y) {
-  // A real answer beats an automatic expiry, whichever came later.
-  const real = (p) => !!p.outcome && !p.outcome.expired;
-  if (real(x) !== real(y)) return { ...(real(x) ? x : y), asked: Math.max(x.asked, y.asked) };
-  const ax = x.outcome ? x.outcome.ts : -1;
-  const ay = y.outcome ? y.outcome.ts : -1;
-  let win;
-  if (ax !== ay) win = ax > ay ? x : y;
-  else if (x.asked !== y.asked) win = x.asked > y.asked ? x : y;
-  else win = x.due >= y.due ? x : y;
-  return { ...win, asked: Math.max(x.asked, y.asked) };
-}
-function mergePlans(a, b) {
-  const byId = new Map();
-  for (const p of [...cleanPlans(a), ...cleanPlans(b)]) byId.set(p.id, byId.has(p.id) ? mergePlan(byId.get(p.id), p) : p);
-  const sorted = [...byId.values()].sort((x, y) => (x.day !== y.day ? (x.day < y.day ? 1 : -1) : x.id < y.id ? 1 : x.id > y.id ? -1 : 0));
-  // One open plan per lesson, as on a single device: the newest stays.
-  const openFor = new Set();
-  return sorted.filter((p) => {
-    if (p.outcome) return true;
-    if (openFor.has(p.lessonId)) return false;
-    openFor.add(p.lessonId);
-    return true;
-  }).slice(0, PLANS_CAP);
-}
-
 // v16 flair. Medals and titles: the higher one wins, on a tie the earlier
 // ts (when it was first earned). Checks: best max, perfect earliest, last
 // latest. The daily goal: the later choice.
 const tierRank = (m) => MEDAL_TIERS.indexOf(m && m.tier);
-const higher = (rank) => (x, y) => {
-  if (rank(x) !== rank(y)) return rank(x) > rank(y) ? x : y;
-  return (y.ts < x.ts ? y : x);
-};
 const mergeMedals = (a, b) => perKey(cleanMedals(a), cleanMedals(b), higher(tierRank));
 const mergeTitles = (a, b) => perKey(cleanTitles(a), cleanTitles(b), higher((t) => t.rank));
 function mergeCheck(x, y) {
@@ -173,6 +97,12 @@ function mergeCourses(a, b) {
     if (ds) out.dueSkip = ds;
     const lm = [cx.lastMaintenance, cy.lastMaintenance].filter(Boolean).sort().pop();
     if (lm) out.lastMaintenance = lm;
+    // Perf move: the ledger of copied boxes merges per pair (the larger signature); the course title by rank.
+    delete out.folded;
+    if ('folded' in cx || 'folded' in cy) out.folded = mergeFolded(cleanFolded(cx.folded), cleanFolded(cy.folded));
+    delete out.title;
+    const title = higherTitle(cleanCourseTitle(cx.title), cleanCourseTitle(cy.title));
+    if (title) out.title = title;
     return out;
   });
 }
@@ -225,13 +155,20 @@ function clean(r) {
   out.badges = cleanBadges(r.badges);
   out.filmsSeen = cleanFilmsSeen(r.filmsSeen);
   if (isObj(r.courses)) {
-    out.courses = Object.fromEntries(Object.entries(r.courses).map(([k, c]) => [k, isObj(c) ? { ...c, ...(isObj(c.lessons) ? { lessons: cleanLessons(c.lessons) } : {}), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests) } : c]));
+    out.courses = Object.fromEntries(Object.entries(r.courses).map(([k, c]) => {
+      if (!isObj(c)) return [k, c];
+      const { folded, title, ...rest } = c;
+      const ct = 'title' in c ? cleanCourseTitle(title) : null;
+      return [k, { ...rest, ...(isObj(c.lessons) ? { lessons: cleanLessons(c.lessons) } : {}), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests),
+        ...('folded' in c ? { folded: cleanFolded(folded) } : {}), ...(ct ? { title: ct } : {}) }];
+    }));
   }
   return out;
 }
 
-export function mergeStates(local, remote) {
-  if (!isObj(remote)) return local;
+// Both returns go through the perf fold (design 4.1), so a merge never undoes a copy. No filter by table here.
+export function mergeStates(local, remote, waves = ALIAS_WAVES) {
+  if (!isObj(remote)) return foldAliases(local, waves);
   const l = local;
   const r = clean(remote);
   const m = { ...r, ...l };
@@ -244,8 +181,9 @@ export function mergeStates(local, remote) {
   // Each side is cleaned before the union and the cap, and a take is keyed by moment and part (voicelog.js).
   m.voiceLog = cleanVoiceLog([...cleanVoiceLog(l.voiceLog), ...cleanVoiceLog(r.voiceLog)]);
   m.unclear = mergeUnclear(l.unclear, r.unclear);
-  m.reviews = perKey(l.reviews, r.reviews, laterDue);
-  m.courseReviews = perKey(l.courseReviews, r.courseReviews, laterDue);
+  // Review entries: the true maximum (joins.js), so the merge gives the same entry in either order.
+  m.reviews = perKey(l.reviews, r.reviews, pickReview);
+  m.courseReviews = perKey(l.courseReviews, r.courseReviews, pickReview);
   m.courses = mergeCourses(l.courses, r.courses);
   m.events = (() => {
     const byId = new Map();
@@ -277,5 +215,5 @@ export function mergeStates(local, remote) {
   const dayOf = (q) => (isObj(q) && q.day) || '';
   m.quests = dayOf(r.quests) > dayOf(l.quests) ? r.quests : l.quests;
   for (const k of LOCAL_ONLY) { if (k in l) m[k] = l[k]; else delete m[k]; }
-  return m;
+  return foldAliases(m, waves);
 }

@@ -23,7 +23,7 @@ const fxEn = { lessons: [lesson('eng.fx.a'), lesson('eng.fx.b')] };
 const fxNl = { lessons: [lesson('eng.fx.a'), lesson('eng.fx.b')] };
 
 test('index: every module has a known subject and track, ≥ 3 lessons, level 1–4, titles in both languages', () => {
-  assert.deepEqual(SUBJECTS, ['eng', 'pm', 'speak']);
+  assert.deepEqual(SUBJECTS, ['eng', 'pm', 'speak', 'perf']);
   for (const m of MODULES) {
     if (m.coming) { assert.ok(m.title.en && m.title.nl && m.blurb.en && m.blurb.nl, m.id); continue; }
     assert.ok(SUBJECTS.includes(m.subject), m.id);
@@ -123,7 +123,7 @@ test('validateModule: a figure id must be a plain id; every shipped figure file 
 });
 
 test('every module file on disk is in the index (none silently dropped)', () => {
-  for (const subject of SUBJECTS) {
+  for (const subject of SUBJECTS.filter((s) => fs.existsSync(`src/content/courses/${s}`))) {
     for (const f of fs.readdirSync(`src/content/courses/${subject}`).filter((x) => x.endsWith('.en.js'))) {
       const id = `${subject}.${f.replace('.en.js', '')}`;
       assert.ok(MODULES.some((m) => m.id === id), `${id} has files but no index entry`);

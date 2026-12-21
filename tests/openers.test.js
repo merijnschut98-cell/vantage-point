@@ -9,8 +9,9 @@ import { checkOpeners, openerKey, openerSentences, OPENER_MAX_CHARS, OPENER_LEVE
 import engOpeners from '../src/content/courses/openers.eng.js';
 import pmOpeners from '../src/content/courses/openers.pm.js';
 import speakOpeners from '../src/content/courses/openers.speak.js';
+import perfOpeners from '../src/content/courses/openers.perf.js';
 
-const OPENERS = { eng: engOpeners, pm: pmOpeners, speak: speakOpeners };
+const OPENERS = { eng: engOpeners, pm: pmOpeners, speak: speakOpeners, perf: perfOpeners };
 const mods = (subject) => MODULES.filter((m) => m.subject === subject);
 const topicsOf = (subject) => mods(subject).flatMap((m) => (m.topics || []).map((t) => ({ m, t, key: openerKey(m.id, t.id) })));
 
