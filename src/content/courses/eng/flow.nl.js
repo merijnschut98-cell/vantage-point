@@ -96,9 +96,8 @@ export default {
       recall: [
         {
           q: 'De vraag is 600 stuks per dienst. De netto beschikbare tijd (de dienst min geplande pauzes) is 450 minuten per dienst. Wat is de takt, in seconden per stuk?',
-          number: 45,
-          tolerance: 1,
-          unit: 's',
+          options: ['0,75 seconden', '45 seconden', '1,3 seconden', '75 seconden'],
+          answer: '45 seconden',
           why: '450 × 60 = 27.000 seconden; 27.000 / 600 = 45 seconden per stuk.',
         },
         {
@@ -772,9 +771,8 @@ export default {
       recall: [
         {
           q: 'Een product gaat langs vier stations op een rij. Elk station doet per product: 35, 48, 60 en 42 seconden. Hoeveel stuks per uur maakt de lijn, als er geen stops zijn?',
-          number: 60,
-          tolerance: 1,
-          unit: 'stuks/uur',
+          options: ['75 stuks per uur', '103 stuks per uur', '60 stuks per uur', '86 stuks per uur'],
+          answer: '60 stuks per uur',
           hint: 'Zoek eerst het langzaamste station. Hoeveel seconden zitten er in een uur?',
           why: 'Het station van 60 seconden is de bottleneck: 3.600 / 60 = 60 stuks per uur.',
         },
@@ -1405,9 +1403,8 @@ export default {
       recall: [
         {
           q: 'Beschikbaarheid 80%, performance 90%, kwaliteit 95%. Wat is de OEE, in procent?',
-          number: 68.4,
-          tolerance: 0.5,
-          unit: '%',
+          options: ['85%', '72%', '68,4%', '76,8%'],
+          answer: '68,4%',
           hint: 'Vermenigvuldig de drie delen als fracties, en maak er dan weer een percentage van.',
           why: '0,80 × 0,90 × 0,95 = 0,684.',
         },
@@ -2056,9 +2053,8 @@ export default {
         },
         {
           q: 'Een machine heeft 4 omstellingen per dag van elk 50 minuten. Met SMED gaan ze elk naar 20 minuten. Hoeveel minuten per dag komen er vrij?',
-          number: 120,
-          tolerance: 1,
-          unit: 'minuten',
+          options: ['80 minuten', '200 minuten', '120 minuten', '30 minuten'],
+          answer: '120 minuten',
           why: '4 × (50 − 20) = 120 minuten.',
         },
         {

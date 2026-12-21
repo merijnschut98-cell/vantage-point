@@ -96,9 +96,8 @@ export default {
       recall: [
         {
           q: 'Demand is 600 units per shift. Net available time (the shift minus planned breaks) is 450 minutes per shift. What is takt, in seconds per unit?',
-          number: 45,
-          tolerance: 1,
-          unit: 's',
+          options: ['0.75 seconds', '45 seconds', '1.3 seconds', '75 seconds'],
+          answer: '45 seconds',
           why: '450 × 60 = 27,000 seconds; 27,000 / 600 = 45 seconds per unit.',
         },
         {
@@ -772,9 +771,8 @@ export default {
       recall: [
         {
           q: 'A product passes four stations in a row. Each station takes, per product: 35, 48, 60 and 42 seconds. How many parts per hour does the line make, if there are no stops?',
-          number: 60,
-          tolerance: 1,
-          unit: 'parts/hour',
+          options: ['75 parts per hour', '103 parts per hour', '60 parts per hour', '86 parts per hour'],
+          answer: '60 parts per hour',
           hint: 'Find the slowest station first. How many seconds are in an hour?',
           why: 'The 60-second station is the bottleneck: 3,600 / 60 = 60 parts per hour.',
         },
@@ -1405,9 +1403,8 @@ export default {
       recall: [
         {
           q: 'Availability 80%, performance 90%, quality 95%. What is the OEE, in percent?',
-          number: 68.4,
-          tolerance: 0.5,
-          unit: '%',
+          options: ['85%', '72%', '68.4%', '76.8%'],
+          answer: '68.4%',
           hint: 'Multiply the three parts as fractions, then turn the result back into a percentage.',
           why: '0.80 × 0.90 × 0.95 = 0.684.',
         },
@@ -2056,9 +2053,8 @@ export default {
         },
         {
           q: 'A machine has 4 changeovers a day of 50 minutes each. SMED brings each to 20 minutes. How many minutes per day are freed?',
-          number: 120,
-          tolerance: 1,
-          unit: 'minutes',
+          options: ['80 minutes', '200 minutes', '120 minutes', '30 minutes'],
+          answer: '120 minutes',
           why: '4 × (50 − 20) = 120 minutes.',
         },
         {
