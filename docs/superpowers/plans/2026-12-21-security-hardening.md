@@ -32,14 +32,15 @@ Not in this plan: F4, F8 and the PKCE half of F1 (see "Decisions for Merijn"), a
 - Before every push: `npm test`, `node src/content/courses/validate.js`, `node e2e/micro.mjs`, `node e2e/look.mjs`, `bash scripts/shellcheck.sh` (it checks HEAD, so commit first). All must pass.
 - Every new file under `src/` goes in the `SHELL` list of `sw.js` in the task that creates it (`tests/sw.test.js` fails otherwise). `CACHE` in `sw.js` is bumped once per push, by the integrator, never by an implementer.
 - Tests use `tests/fixtures/fakedom.js`. Its NodeLists have no array methods: use `.item(i)`, `.length` or `Array.from(list)`.
-- Supabase: never delete anything; additive migrations only; no service role key anywhere; RLS unchanged or tighter. Implementers do not call Supabase or any other remote service. Only the integrator talks to the live database, and only after the read-only checks in Task 3.
+- Supabase: never delete anything; additive migrations only; no service role key anywhere; RLS unchanged or tighter. Implementers do not call Supabase or any other remote service, with one exception: the build in Tasks 4 and 10 fetches packages from the npm registry. Only the integrator talks to the live database, and only after the read-only checks in Task 3.
 - Never ask for or show secrets. No test, fixture or e2e holds a real key or token; use `sk-ant-test` and `x.y.z`.
 - Stored and synced data is untrusted: it reaches the DOM as text nodes only. No new `innerHTML`, `srcdoc` or `trustedSvg` use without a line in the allowlist of Task 6 and a named, constant or escaped source.
 - The service worker caches no user data; nothing in this plan changes the `fetch` handler of `sw.js`.
 - Copy is in English and Dutch (`src/i18n.js`, both tables, same keys). Most learners use a phone: every new control is a tap, at least 44 px high, and fits 320 px wide without horizontal scroll.
 - No model names in commit message bodies.
 - `src/core/sync.js` and `src/core/storage.js` are also changed by `docs/superpowers/plans/2026-12-21-perf-migration-release0.md`. Task 7 never runs at the same time as a task of that plan; the integrator runs them one after the other. That plan may have moved `perKey` to `src/core/joins.js`: find it with `grep -rn "function perKey" src/core`. Never edit `tests/fixtures/perf-w0-client/`.
-- Pushes, in this order, each with its own `CACHE` bump: **Push A** after Tasks 1-2; **Push B** after Tasks 3-8; **Push C** after Task 9, at least one day after Push B; **Push D** after Task 10. The CSP never ships in the same push as the vendoring: a device that holds a new `index.html` and an old `cloud.js` would have its SDK import blocked.
+- Pushes, in this order, each with its own `CACHE` bump: **Push A** after Tasks 1-2; **Push B** after Tasks 3-8; **Push C** after Task 9; **Push D** after Task 10. The CSP never ships in the same push as the vendoring. What protects a device is not the wait between pushes: the service worker refreshes each file it serves, one at a time (`sw.js:117-125`), so a device that skipped Push B gets the new `cloud.js` in the same visit as the new `index.html`, and `frameAllowed` (Task 9) keeps a film or figure page that is out of step with the hash list from being shown blank. A day between Push B and Push C is kept as a soak period only. Known and accepted: a device whose first visit after Push C is cut short can hold the new `index.html` with an old `claude.js` for one visit; the coach fails once and heals on the next visit.
+- The two migrations are applied by the integrator, apart from the pushes (the app does not depend on them): Task 3's after Push B, Task 5's only after decision 4.
 - Reviews: Tasks 1, 2, 3, 4, 5, 6, 7, 9 and 10 touch auth, sync, storage, shared code or the CSP and get an **opus** review. Task 8 gets a sonnet review. Implementers are sonnet.
 
 ## Review Focus
@@ -49,7 +50,7 @@ Each line names the task whose tests pin it.
 1. **A hostile synced payload.** A remote row with `__proto__`, `constructor` and `toString` keys, wrong types, 5000-character strings and markup in text fields must merge without a throw, without touching any prototype, with every string capped, and must show as plain text. Task 7 (`mergeStates survives a hostile row`), Task 2 (the email in the sheet is a text node).
 2. **A token from another account.** A device that syncs as `me@example.com` opens a link that signs it in as `other@example.com`: no row is read or written before a yes, not on boot, not when the app goes to the background, not after a reload with the sheet open, and a no leaves the device signed out with its local progress intact. Task 1 (cloud and syncer tests), Task 2 (`e2e/account.mjs`).
 3. **An offline first load after the CSP.** With the service worker installed and the network off, a reload boots the app, opens a film frame that says hello, and imports both vendored SDKs, with no CSP message in the console. Task 9 (`e2e/csp.mjs`, section `offline`).
-4. **A film or figure page that changed without the hashes.** A rebuilt film has new inline scripts; a stale meta tag would show an empty frame in production. Task 9 (`the CSP meta is what the generator writes` fails and names the command to run).
+4. **A film or figure page that is out of step with the hash list.** In the repo: a rebuilt film has new inline scripts and a stale meta tag (Task 9, `the CSP meta is what the generator writes` fails and names the command to run). On a device: the service worker refreshes `index.html` on every visit and a frame page only when it is opened, so after any deploy that changes a film or figure a device can hold a new list with an old page, or an old list with a new page. It must never show a blank frame: the page is fetched once more, and if it is still not on the list the existing fallback runs (Task 9, `tests/framecsp.test.js` and e2e section `skew`).
 5. **A learner who already syncs when Push A lands.** `syncOn` true and `syncEmail` equal to the session email: sync goes on with no question. `syncOn` true and `syncEmail` empty (the link was opened in another browser than the one typed in): one confirm, then sync goes on. Task 1 (`signInCheck`), Task 2 (e2e section `existing`).
 
 ---
@@ -117,11 +118,20 @@ test('signInCheck: no session, the typed address, or anything else', () => {
 });
 
 test('a pull refused for the wrong account tells the app once and changes nothing', async () => {
-  // cloud.pull resolves { ok: false, error: 'account', email: 'other@example.com' }
-  // assert: onAccount called once with 'other@example.com'; onAuthLost not called;
-  // setState not called; cloud.push not called; status().error === 'account'
+  const seen = { account: [], authLost: 0 };
+  const r = rig({ pull: { ok: false, error: 'account', email: 'other@example.com' }, onAccount: (e) => seen.account.push(e), onAuthLost: () => { seen.authLost += 1; } });
+  const before = JSON.stringify(r.state);
+  const res = await r.syncer.syncNow();
+  assert.equal(res.error, 'account');
+  assert.deepEqual(seen.account, ['other@example.com']);
+  assert.equal(seen.authLost, 0);
+  assert.equal(JSON.stringify(r.state), before);
+  assert.equal(r.pushed.length, 0);
+  assert.equal(r.syncer.status().error, 'account');
 });
 ```
+
+`rig()` in `tests/syncer.test.js` gets three new options for this: `pull` (the result `cloud.pull` resolves with, in place of `pullOk`), `onAccount` and `onAuthLost`, both passed on to `createSyncer`.
 
 - [ ] **Step 2: Run** `node --test tests/cloud.test.js tests/syncer.test.js`. Expected: FAIL, `sameAccount` and `signInCheck` are not exported.
 - [ ] **Step 3: Implement** the four interfaces. In `cloud.js` the check sits in one helper used by both `pull` and `push`, after the session lookup and before `c.from`.
@@ -134,47 +144,67 @@ test('a pull refused for the wrong account tells the app once and changes nothin
 
 **Files:**
 - Create: `src/ui/accountconfirm.js`, `tests/accountconfirm.test.js`, `e2e/account.mjs`
-- Modify: `src/app.js` (`ensureCloud`, the boot block at "Sync: back from a login link", a new `askAccount`), `src/i18n.js`, `sw.js` (`SHELL`), `styles.css` only if the sheet needs a rule the badge sheet does not have
+- Modify: `src/app.js` (`ensureCloud`, the boot block at "Sync: back from a login link", a new `askAccount`), `src/i18n.js`, `sw.js` (`SHELL`), `styles.css` only if the sheet needs a rule the badge sheet does not have, `src/core/storage.js` only if `load()` drops an unknown `ui` key (then let `ui.accountAsk` through as a string of at most 254 characters)
 
 **Interfaces:**
 - Consumes: `sameAccount`, `createCloud({ expect })`, `createSyncer({ onAccount })`, `signInCheck` from Task 1.
 - Produces:
-  - `confirmAccount(app, email): Promise<boolean>` from `src/ui/accountconfirm.js`: a modal sheet built like the badge sheet (`src/ui/badges.js:58`: `role: 'dialog'`, `aria-modal`, `aria-labelledby`), appended to `document.body`, focus on the "no" button, removed on answer. Resolves `true` on yes, `false` on no and on Escape. The email goes in through `h()` as a child, never through `trustedSvg`/`html`.
-  - `app.askAccount(email): Promise<boolean>`: one sheet at a time (a second call returns the open one's promise). Yes: `updateSettings({ syncEmail: email.trim().toLowerCase() })`, then `startSync()`. No: `await cloud.signOut()`, `updateSettings({ syncOn: false })`, toast `syncSignedOut`.
+  - `confirmAccount(app, email): Promise<boolean>` from `src/ui/accountconfirm.js`: a modal sheet built like the badge sheet (`src/ui/badges.js:58`: `role: 'dialog'`, `aria-modal`, `aria-labelledby`), appended to `document.body`, focus on the "no" button, removed on answer. Tab and Shift+Tab move between the two buttons and stay in the sheet (the badge sheet blocks Tab because it has one stop; this one has two). Resolves `true` on yes, `false` on no and on Escape. The email goes in through `h()` as a child, never through `trustedSvg`/`html`.
+  - `app.askAccount(email): Promise<boolean>`: one sheet at a time (a second call returns the open one's promise). Before the sheet opens it stores `ui.accountAsk = email` (device-only: `ui` never syncs) and it clears that key on either answer. Yes: `updateSettings({ syncEmail: email.trim().toLowerCase() })`, then `startSync()`. No: `await cloud.signOut()`, `updateSettings({ syncOn: false })`, toast `syncSignedOut`.
   - `ensureCloud()` passes `expect: () => this.state.settings.syncEmail` to `createCloud` and `onAccount: (email) => this.askAccount(email)` to `createSyncer`.
-  - Boot, when `authReturn(location.hash) === 'token'`: `const who = await app.ensureCloud().who()`, then by `signInCheck(who.email, app.state.settings.syncEmail)`: `'none'` toasts `syncFailed`; `'go'` calls `startSync()` as today; `'ask'` calls `askAccount(who.email)`. The `syncOn` branch without a token stays as it is (the guard and `onAccount` cover it).
+  - Boot, when `authReturn(location.hash) === 'token'`: `const who = await app.ensureCloud().who()`, then by `signInCheck(who.email, app.state.settings.syncEmail)`: `'none'` toasts `syncFailed`; `'go'` calls `startSync()` as today; `'ask'` calls `askAccount(who.email)`. The `syncOn` branch without a token stays as it is (the guard and `onAccount` cover it). One more boot branch, for a reload with the sheet open while `syncOn` is false (a first sign-in in a mail app's browser: no hash is left and no sync runs, so the question would never come back and the link is used up): when there is no token and `ui.accountAsk` is set, call `who()`; if `sameAccount(who.email, ui.accountAsk)` call `askAccount(who.email)`, else clear `ui.accountAsk`.
 - Copy (exact), keys in both tables of `src/i18n.js`:
 
 | Key | en | nl |
 |---|---|---|
 | `accountTitle` | `Sync with this account?` | `Synchroniseren met dit account?` |
-| `accountBody` | `(e) => \`This login link signs this device in as ${e}. Your progress on this device will be merged into that account. Only go on if this is your own email address.\`` | `(e) => \`Deze inloglink meldt dit apparaat aan als ${e}. Je voortgang op dit apparaat wordt samengevoegd met dat account. Ga alleen door als dit je eigen e-mailadres is.\`` |
+| `accountBody` | `(e) => \`This device is signed in as ${e}. Your progress on this device will be merged into that account. Only go on if this is your own email address.\`` | `(e) => \`Dit apparaat is aangemeld als ${e}. Je voortgang op dit apparaat wordt samengevoegd met dat account. Ga alleen door als dit je eigen e-mailadres is.\`` |
 | `accountYes` | `Yes, this is me` | `Ja, dat ben ik` |
 | `accountNo` | `No, sign out` | `Nee, uitloggen` |
 
 - [ ] **Step 1: Write the failing unit test** `tests/accountconfirm.test.js` (fakedom):
 
 ```js
-test('the sheet shows the address as text and resolves on a tap', async () => {
-  const p = confirmAccount(app, '<img src=x onerror=alert(1)>@example.com');
-  const sheet = document.body.querySelectorAll('[role="dialog"]').item(0);
-  assert.ok(sheet.textContent.includes('<img src=x onerror=alert(1)>@example.com'));
+// fakedom has no document.body and no tag[attr] selector: make the body, select by attribute alone.
+installFakeDom();
+document.body = new FakeElement('body');
+const app = { t: (k, ...a) => (typeof en[k] === 'function' ? en[k](...a) : en[k]) };   // en: the English table of src/i18n.js
+const sheetNow = () => document.body.querySelectorAll('[role="dialog"]');
+const EVIL = '<img src=x onerror=alert(1)>@example.com';
+
+test('the sheet shows the address as text and no resolves false', async () => {
+  const p = confirmAccount(app, EVIL);
+  const sheet = sheetNow().item(0);
+  assert.ok(sheet.textContent.includes(EVIL));
   assert.equal(sheet.querySelectorAll('img').length, 0);
   assert.equal(sheet.querySelectorAll('button').length, 2);
-  sheet.querySelectorAll('button[data-answer="no"]').item(0).click();
+  sheet.querySelectorAll('[data-answer="no"]').item(0).click();
   assert.equal(await p, false);
-  assert.equal(document.body.querySelectorAll('[role="dialog"]').length, 0);
+  assert.equal(sheetNow().length, 0);
 });
-test('yes resolves true', async () => { /* click button[data-answer="yes"], assert true */ });
+test('yes resolves true and removes the sheet', async () => {
+  const p = confirmAccount(app, 'me@example.com');
+  sheetNow().item(0).querySelectorAll('[data-answer="yes"]').item(0).click();
+  assert.equal(await p, true);
+  assert.equal(sheetNow().length, 0);
+});
+test('Escape resolves false and removes the sheet', async () => {
+  const p = confirmAccount(app, 'me@example.com');
+  sheetNow().item(0).dispatchEvent({ type: 'keydown', key: 'Escape', preventDefault() {} });
+  assert.equal(await p, false);
+  assert.equal(sheetNow().length, 0);
+});
 ```
+
+If the fixture dispatches events another way, use the way `tests/badgesui.test.js` closes the badge sheet with Escape; the three assertions stay.
 
 - [ ] **Step 2: Run** `node --test tests/accountconfirm.test.js`. Expected: FAIL, cannot find module `../src/ui/accountconfirm.js`.
 - [ ] **Step 3: Implement** `confirmAccount`, the four i18n keys, and add `'src/ui/accountconfirm.js'` to `SHELL`. Run `npm test`. Expected: `# fail 0` (the i18n parity test and `tests/sw.test.js` included).
 - [ ] **Step 4: Write the failing e2e** `e2e/account.mjs`, in the style of `e2e/micro.mjs` (`startServer`, `serviceWorkers: 'block'`, viewport 320 x 640). No real sign-in: route both SDK addresses (`https://esm.sh/@supabase/**` and `**/src/vendor/supabase.js*`) to a fake module whose `createClient` returns a client with a fixed session email, `signOut`, and a `from('progress')` that pushes every `select` and `upsert` onto `window.__calls`. Seed `localStorage['spraakwater:v1']` with an init script. Sections and checks:
   - `other account`: state `syncOn: true, syncEmail: 'me@example.com'`, session `other@example.com`, open `/#access_token=x.y.z&refresh_token=r`. Check: the sheet is visible and contains `other@example.com`; `__calls` is empty; after `document.dispatchEvent(new Event('visibilitychange'))` with `visibilityState` overridden to `hidden`, `__calls` is still empty; no horizontal scroll; both buttons are at least 44 px high.
-  - `reload`: reload the same page without the hash. Check: the sheet shows again; `__calls` is empty.
+  - `reload`: open the page again with `page.goto('/')` (the fake client does not clear the hash, so a plain reload would keep it). Check: the sheet shows again; `__calls` is empty. Then the same with a first sign-in: state `syncOn: false, syncEmail: ''`, session `other@example.com`, open with the hash, then `page.goto('/')`. Check: the sheet shows again (from `ui.accountAsk`); `__calls` is empty; after "no", `ui.accountAsk` is gone and a further `page.goto('/')` shows no sheet.
   - `no`: tap "no". Check: `signOut` was called; `window.__app.state.settings.syncOn === false`; `syncEmail` is still `me@example.com`; `__calls` is empty; `xp` and `history` in the stored state are unchanged.
-  - `yes`: same start, tap "yes". Check: `__calls` holds one `select` then one `upsert`; `settings.syncEmail === 'other@example.com'`; `syncOn === true`; the upserted state has no `settings`, `ui` or `plan` key.
+  - `yes`: same start, tap "yes". Check: the first two entries of `__calls` are a `select` then an `upsert` (do not assert the total: `updateSettings` queues one more sync 3 s later); `settings.syncEmail === 'other@example.com'`; `syncOn === true`; the upserted state has no `settings`, `ui` or `plan` key.
   - `existing`: state `syncOn: true, syncEmail: 'me@example.com'`, session `Me@Example.com`, no hash. Check: no sheet; one `upsert`.
   - `first sign-in`: state `syncOn: false, syncEmail: 'me@example.com'`, session `me@example.com`, with the hash. Check: no sheet; one `upsert`; `syncOn === true`.
 - [ ] **Step 5: Run** `node e2e/account.mjs`. Expected: FAIL in section `other account` (no sheet; `__calls` holds an upsert).
@@ -194,7 +224,15 @@ test('yes resolves true', async () => { /* click button[data-answer="yes"], asse
 **Interfaces:**
 - Produces: the lint in `tests/migrations.test.js`, which Task 5 and every later migration must pass; the check file the integrator runs before applying anything.
 
-The implementer cannot see the live database. The file is written from the design (`docs/superpowers/specs/2026-11-02-learning-platform-design.md:35`) so that on the live database it is a no-op where things exist and an addition where they are missing. It never drops, replaces, alters a policy or revokes.
+The live rules are known (read-only query of `pg_policies`, 21 Dec 2026). `public.progress` has row level security enabled and exactly these three policies, and no delete policy:
+
+| policyname | cmd | roles | qual (using) | with_check |
+|---|---|---|---|---|
+| `own progress: select` | SELECT | `{authenticated}` | `((select auth.uid()) = user_id)` | none |
+| `own progress: insert` | INSERT | `{authenticated}` | none | `((select auth.uid()) = user_id)` |
+| `own progress: update` | UPDATE | `{authenticated}` | `((select auth.uid()) = user_id)` | `((select auth.uid()) = user_id)` |
+
+The migration records these names and expressions exactly. On the live database it must change nothing: every statement is a no-op where the thing exists, and the by-command guards mean a second policy for a command can never be created. It never drops, replaces, alters a policy, grants or revokes. Still unknown, and filled in by the integrator from the check output before the commit: column defaults, the foreign key's delete rule, grants per role, `relforcerowsecurity`, triggers.
 
 - [ ] **Step 1: Write the failing test** `tests/migrations.test.js`. It reads every `supabase/migrations/*.sql`, strips `--` comments, lowercases, and asserts:
 
@@ -202,7 +240,9 @@ The implementer cannot see the live database. The file is written from the desig
 test('migrations only add', () => {
   // for each file, none of these match:
   // /\bdrop\b/, /\btruncate\b/, /\bdelete\s+from\b/, /\balter\s+policy\b/,
-  // /\bdisable\s+row\s+level\b/, /\bto\s+(anon|public)\b/, /\bcreate\s+or\s+replace\s+table\b/
+  // /\bdisable\s+row\s+level\b/, /\bcreate\s+or\s+replace\s+table\b/,
+  // /\bto\s+[^;()]*\b(anon|public)\b/      (also catches "to authenticated, anon")
+  // /\balter\s+table\b[^;]*\balter\s+column\b/
 });
 test('every table a migration creates has row level security enabled in the same file', () => {
   // each /create table (?:if not exists )?(public\.\w+)/ name also appears in
@@ -216,14 +256,25 @@ test('the progress check file only reads', () => {
 });
 test('the progress migration records own-row rules for signed-in users only', () => {
   // contains: "create table if not exists public.progress",
-  // "alter table public.progress enable row level security",
-  // three policies, each "to authenticated", each with "(select auth.uid()) = user_id";
-  // insert and update carry "with check"; there is no "for delete" and no "for all"
+  // "alter table public.progress enable row level security";
+  // exactly three "create policy", all between "do $$" and "end $$", with the names
+  // "own progress: select", "own progress: insert", "own progress: update",
+  // each "to authenticated", each with "(select auth.uid()) = user_id";
+  // insert and update carry "with check"; there is no "for delete" and no "for all";
+  // the file has no "grant", "revoke", "force row level security" or "create or replace"
 });
 ```
 
 - [ ] **Step 2: Run** `node --test tests/migrations.test.js`. Expected: FAIL, no such directory `supabase/migrations`.
-- [ ] **Step 3: Write** `supabase/migrations/20261221000000_progress.sql`. Header comment in the style of `.claude/worktrees/ask-backend/supabase/migrations/20261212000000_help_ask.sql`: what it is, "Additive only", "Safe to run twice", and the line `-- Compared with the live database on: NOT YET (integrator fills this in)`. Body, exactly:
+- [ ] **Step 3: Write** `supabase/migrations/20261221000000_progress.sql`. Header comment, these lines first (the style of the ask backend's migration, which is not in an implementer's worktree), then the line `-- Compared with the live database on: NOT YET (integrator fills this in)`:
+
+```sql
+-- Sync: one row of progress per signed-in learner. Recorded from the live database, 21 Dec 2026.
+-- Additive only: creates what is missing. Nothing existing is altered, dropped or
+-- deleted, and nothing here deletes a row. Safe to run twice. On the live database it changes nothing.
+```
+
+Body, exactly:
 
 ```sql
 create table if not exists public.progress (
@@ -237,15 +288,15 @@ alter table public.progress enable row level security;
 do $$
 begin
   if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'progress' and cmd in ('SELECT', 'ALL')) then
-    create policy progress_select_own on public.progress for select to authenticated
+    create policy "own progress: select" on public.progress for select to authenticated
       using ((select auth.uid()) = user_id);
   end if;
   if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'progress' and cmd in ('INSERT', 'ALL')) then
-    create policy progress_insert_own on public.progress for insert to authenticated
+    create policy "own progress: insert" on public.progress for insert to authenticated
       with check ((select auth.uid()) = user_id);
   end if;
   if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'progress' and cmd in ('UPDATE', 'ALL')) then
-    create policy progress_update_own on public.progress for update to authenticated
+    create policy "own progress: update" on public.progress for update to authenticated
       using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
   end if;
 end $$;
@@ -255,11 +306,11 @@ end $$;
 - [ ] **Step 5: Run** `npm test`. Expected: `# fail 0`.
 - [ ] **Step 6: Commit** `git add supabase tests/migrations.test.js && git commit -m "Record the progress table and its row-level rules"`.
 
-**Integrator, before applying (not an implementer step).** Run `supabase/checks/progress.sql` against the live project, read-only. Then:
-1. Edit the `create table` block and the header date so the file describes what is live (column defaults, the foreign key's delete rule, a trigger on `updated_at`). That block is a no-op live; it is documentation and must be true.
-2. Go on only if all of these hold: `relrowsecurity` is true; every policy's roles are `{authenticated}`; every `qual` and `with_check` compares `auth.uid()` with `user_id`; insert and update have a `with_check`; no policy has `qual` `true`.
-3. If any does not hold, apply nothing and ask Merijn with a multiple-choice question that names the open rule in plain words. Removing or narrowing a live policy is not in this plan.
-4. If all hold, apply the migration (it changes nothing or adds a missing own-row policy), run Supabase's security advisor once, and note both results in the file header.
+**Integrator, before applying (not an implementer step).** Run `supabase/checks/progress.sql` against the live project, read-only, and keep the output. Then:
+1. Edit the `create table` block and the header so the file describes what is live: column defaults, the foreign key's delete rule, grants per role, `relforcerowsecurity`, any trigger on `updated_at`. That block is a no-op live; it is documentation and must be true. Commit that before applying.
+2. Go on only if the policy rows in the output are the three in the table above, character for character, `relrowsecurity` is true, and no grant or policy names `anon`.
+3. If anything differs, apply nothing and ask Merijn with a multiple-choice question that names the difference in plain words. Removing or narrowing a live policy is not in this plan.
+4. Apply the migration. **It must change nothing.** Run the check file again and compare with the output of before: the two must be identical. Any difference is reported to Merijn at once. Then run Supabase's security advisor once and note the date and both results in the file header.
 
 ---
 
@@ -267,7 +318,7 @@ end $$;
 
 **Files:**
 - Create: `scripts/vendor/package.json`, `scripts/vendor/package-lock.json`, `scripts/vendor/entry-supabase.js`, `scripts/vendor/entry-anthropic.js`, `scripts/vendor/build.sh`, `scripts/vendor/SHA256SUMS`, `src/vendor/supabase.js`, `src/vendor/anthropic.js`, `tests/vendor.test.js`
-- Modify: `src/core/cloud.js:9`, `src/core/claude.js:4`, `sw.js` (`SHELL`), `LICENSES.md`, `.gitignore` (`scripts/vendor/node_modules`)
+- Modify: `src/core/cloud.js:9`, `src/core/claude.js:4`, `sw.js` (`SHELL`), `LICENSES.md`, `.gitignore` (`scripts/vendor/node_modules`), `e2e/smoke.mjs` (its two `https://esm.sh/**` routes, near lines 133 and 4236)
 
 **Interfaces:**
 - Produces: `src/vendor/supabase.js` (ES module, named export `createClient`), `src/vendor/anthropic.js` (ES module, default export the `Anthropic` class with its static error classes). `cloud.js`: `const SDK_URL = '../vendor/supabase.js'`; the `?retry=N` suffix stays. `claude.js`: `export const SDK_URL = '../vendor/anthropic.js'`.
@@ -278,7 +329,8 @@ end $$;
 ```js
 test('no module is imported from another origin', () => {
   // walk src/ (*.js, not src/vendor/): no match of /import\s*\(\s*[`'"]https?:/ or /from\s+['"]https?:/
-  // and no 'esm.sh' anywhere under src/ or in sw.js
+  // and no 'esm.sh' anywhere under src/, in sw.js or in e2e/*.mjs
+  // (an e2e that still stubs esm.sh would load the real SDK and call api.anthropic.com)
 });
 test('the vendored files are the ones that were built', () => {
   // sha256 of src/vendor/supabase.js and src/vendor/anthropic.js equal the lines of scripts/vendor/SHA256SUMS
@@ -300,17 +352,17 @@ test('LICENSES.md names both SDKs', () => { /* '@supabase/supabase-js' and '@ant
 ```
 
 - [ ] **Step 2: Run** `node --test tests/vendor.test.js`. Expected: FAIL, `esm.sh` found in `src/core/cloud.js`. If a built bundle later proves impossible to import in Node, move that one assertion to `e2e/account.mjs` (a real browser) and say so in the report; do not drop it.
-- [ ] **Step 3: Build.** `scripts/vendor/package.json` is private with three exact `devDependencies`: the two SDKs at the versions above and `esbuild` at the exact version current on the day. Entries: `export { createClient } from '@supabase/supabase-js';` and `export { default } from '@anthropic-ai/sdk';`. `build.sh` runs `npm ci` in `scripts/vendor`, then for each entry `npx esbuild <entry> --bundle --format=esm --platform=browser --target=es2020 --minify --legal-comments=eof --outfile=../../src/vendor/<name>.js`, then writes `SHA256SUMS`. The build must end with no external or unresolved import; if esbuild reports one, fix the entry or add a browser alias, never `--external`. Commit the lockfile: it pins the integrity hash of every package.
-- [ ] **Step 4: Point the code at the files** (the two `SDK_URL` lines), add both files to `SHELL`, add a "SDKs (vendored)" section to `LICENSES.md` with each package's name, version and licence text from its npm package, and one line on how to rebuild (`bash scripts/vendor/build.sh`).
-- [ ] **Step 5: Run** `bash scripts/vendor/build.sh && git diff --stat src/vendor`. Expected: no change (the build is repeatable). Then `npm test`, `node e2e/micro.mjs`, `node e2e/look.mjs`, `node e2e/account.mjs`. Expected: `# fail 0`; each e2e exits 0.
-- [ ] **Step 6: Commit** `git add scripts/vendor src/vendor src/core/cloud.js src/core/claude.js sw.js LICENSES.md .gitignore tests/vendor.test.js && git commit -m "Serve the Supabase and Anthropic SDKs from the app's own origin"`.
+- [ ] **Step 3: Build.** `scripts/vendor/package.json` is private with three exact `devDependencies`: the two SDKs at the versions above and `esbuild` at the exact version current on the day. Entries: `export { createClient } from '@supabase/supabase-js';` and `export { default } from '@anthropic-ai/sdk';`. This task and Task 10 are the only ones that may reach the network, and only the npm registry. The lockfile does not exist yet: make it once with `npm install --package-lock-only --ignore-scripts` in `scripts/vendor`. `build.sh` runs `npm ci --ignore-scripts` in `scripts/vendor`, then for each entry `npx esbuild <entry> --bundle --format=esm --platform=browser --target=es2020 --minify --legal-comments=eof --outfile=../../src/vendor/<name>.js`, then writes `SHA256SUMS`. The build must end with no external or unresolved import; if esbuild reports one, fix the entry or add a browser alias, never `--external`. Commit the lockfile: it pins the integrity hash of every package. `SHA256SUMS` sits next to the files it checks, so it shows a forgotten rebuild, not tampering; the lockfile and a rebuild are the check against tampering.
+- [ ] **Step 4: Point the code at the files** (the two `SDK_URL` lines), add both files to `SHELL`, change the two routes in `e2e/smoke.mjs` so the fakes answer `**/src/vendor/anthropic.js*` and `**/src/vendor/supabase.js*` (no e2e may load a real SDK and call a real service), add a "SDKs (vendored)" section to `LICENSES.md` with each package's name, version and licence text from its npm package, and one line on how to rebuild (`bash scripts/vendor/build.sh`).
+- [ ] **Step 5: Run** `bash scripts/vendor/build.sh && git diff --stat src/vendor`. Expected: no change (the build is repeatable). Then `npm test`, `node e2e/micro.mjs`, `node e2e/look.mjs`, `node e2e/account.mjs`, `node e2e/smoke.mjs`. Expected: `# fail 0`; each e2e exits 0.
+- [ ] **Step 6: Commit** `git add scripts/vendor src/vendor src/core/cloud.js src/core/claude.js sw.js LICENSES.md .gitignore tests/vendor.test.js e2e/smoke.mjs && git commit -m "Serve the Supabase and Anthropic SDKs from the app's own origin"`.
 
 ---
 
 ### Task 5: A size limit on a synced row (F5) [opus review]
 
 **Files:**
-- Create: `supabase/migrations/20261221000100_progress_state_size.sql`
+- Create: `supabase/migrations/20261221000100_progress_state_size.sql`, `tests/statesize.test.js`
 - Modify: `tests/migrations.test.js`
 
 **Interfaces:**
@@ -322,17 +374,30 @@ test('LICENSES.md names both SDKs', () => { /* '@supabase/supabase-js' and '@ant
 ```js
 test('the size limit is added once, by name, and only if it is missing', () => {
   // the file contains "progress_state_size", "octet_length(state::text) <= 1048576",
-  // "if not exists (select 1 from pg_constraint where conname = 'progress_state_size'",
+  // "where conname = 'progress_state_size' and conrelid = 'public.progress'::regclass",
   // and "alter table public.progress add constraint"; the lint of Task 3 passes on it
 });
 ```
 
-- [ ] **Step 2: Run** `node --test tests/migrations.test.js`. Expected: FAIL, the file does not exist.
-- [ ] **Step 3: Write the migration**: a header (additive, safe to run twice, what it limits and why: one account cannot fill the database), then one `do $$ ... $$` block that adds the check constraint when `pg_constraint` has no `progress_state_size`.
-- [ ] **Step 4: Run** `npm test`. Expected: `# fail 0`.
-- [ ] **Step 5: Commit** `git add supabase/migrations/20261221000100_progress_state_size.sql tests/migrations.test.js && git commit -m "Limit a synced progress row to 1 MiB"`.
+And `tests/statesize.test.js`, which shows that an honest device stays far under the limit:
 
-**Integrator, before applying.** Read the largest row from the check file. Apply only if it is under 262144 bytes (a quarter of the limit). If it is larger, apply nothing and ask Merijn (multiple choice: a higher limit, or look at why a row is that big first). An existing row over the limit makes the statement fail and change nothing; it never deletes.
+```js
+test('a device with every list at its cap syncs well under the limit', () => {
+  // build a state with every cap filled: 200 history entries, 200 sessions per subject, 200 events with
+  // full reflections, the voice log at its cap, friend asks and ratings, and every lesson of every module
+  // in the content index done, with checks, tests, medals and plans; strings at their maximum length
+  assert.ok(JSON.stringify(syncable(state)).length < 524288);     // half the limit
+});
+```
+
+If this test cannot pass with honest data, stop and report: the limit is raised in this task before anything is applied, and the test keeps the rule "a full device is under half the limit".
+
+- [ ] **Step 2: Run** `node --test tests/migrations.test.js tests/statesize.test.js`. Expected: FAIL, the migration file does not exist (the size test may already pass; it pins the margin).
+- [ ] **Step 3: Write the migration**: a header (additive, safe to run twice, what it limits and why: one account cannot fill the database; that `jsonb::text` is about 10 percent longer than the JSON the app sends; and that the only way back is `alter table public.progress drop constraint progress_state_size`, a manual change by hand that this repo's lint forbids in a migration), then one `do $$ ... $$` block that adds the check constraint when `pg_constraint` has no row `where conname = 'progress_state_size' and conrelid = 'public.progress'::regclass`.
+- [ ] **Step 4: Run** `npm test`. Expected: `# fail 0`.
+- [ ] **Step 5: Commit** `git add supabase/migrations/20261221000100_progress_state_size.sql tests/migrations.test.js tests/statesize.test.js && git commit -m "Limit a synced progress row to 1 MiB"`.
+
+**Integrator, before applying.** Applying this is Merijn's choice (decision 4): until he answers, the file is in the repo and nothing is applied. After a yes: read the largest row from the check file. Apply only if it is under 262144 bytes (a quarter of the limit). If it is larger, apply nothing and ask Merijn (multiple choice: a higher limit, or look at why a row is that big first). An existing row over the limit makes the statement fail and change nothing; it never deletes.
 
 ---
 
@@ -373,6 +438,7 @@ const SINKS = {
 };
 test('every DOM sink in the app is on the allowlist, with its count', () => {
   // walk src/**/*.js and sw.js, skipping src/vendor/; count each SINKS pattern per file;
+  // the `html` and `trustedSvg` patterns count only in src/ui/ and src/app.js (a lesson text may say "html:");
   // assert.deepEqual(found, ALLOWED) (files with no sink are left out of `found`)
 });
 test('h() no longer turns an html attribute into markup', () => {
@@ -439,7 +505,9 @@ test('mergeStates survives a hostile row', () => {
   assert.equal(m.friendRatings.good1234.line.length, 140);
   assert.deepEqual(m.friendAsks, {});
   assert.deepEqual(m.seen, { p2: 3 });
-  assert.deepEqual(m.drillLevels, { story: 2 });
+  assert.equal(m.drillLevels.story, 2);
+  assert.equal(m.drillLevels.minute, 1);                        // the default; the remote Infinity is dropped
+  assert.ok(Object.values(m.drillLevels).every(Number.isFinite));
   assert.notEqual(typeof m.programme, 'string');
   assert.equal(Array.isArray(m.quests), false);
   assert.deepEqual(m.someNewField, { a: 1 });
@@ -448,10 +516,28 @@ test('mergeStates survives a hostile row', () => {
 });
 
 test('stripUnsafeKeys removes the three names at any depth and stops at 40 levels', () => { /* nested fixture; a 60-deep chain ends in null */ });
-test('a row from an honest device merges exactly as before', () => { /* mergeStates(a, syncable(b)) deepEqual the value this test recorded before the change, for the file's existing two-device fixture */ });
+// The test that stops a cleaner from dropping real data, which would empty the cloud copy.
+test('a row from an honest device comes through whole', () => {
+  const full = { id: 'e1abc', type: 'client', date: '2026-12-24', text: 'Kick-off with the client',
+    reflection: { rating: 4, next: 'n', skills: ['frame', 'pause'] }, topics: ['eng.gridbasics'], shareWithCoach: true };
+  const open = { id: 'e2abc', type: 'presentation', date: '2026-12-28', text: 'Board update', reflection: null };
+  const remote = {
+    ...syncable(defaultState()),
+    events: [full, open],
+    friendAsks: { abcd1234: { promptId: 'p1', drill: 'minute', ts: 1700000000000 } },
+    friendRatings: { abcd1234: { clear: 4, structured: 5, confident: 3, line: 'Clear and calm', ts: 1700000000001 } },
+    seen: { p1: 3, p2: 1 },
+    drillLevels: { ...defaultState().drillLevels, story: 3 },
+    programme: /* a valid programme as src/core/programme.js makes it */,
+    weekly: /* a valid week as the weekly module makes it */,
+    quests: /* a valid day of quests as the quests module makes it */,
+  };
+  const m = mergeStates(defaultState(), remote);
+  for (const k of ['events', 'friendAsks', 'friendRatings', 'seen', 'drillLevels', 'programme', 'weekly', 'quests']) assert.deepEqual(m[k], remote[k], k);
+});
 ```
 
-`tests/realweek.test.js` and `tests/friend.test.js` get one test per cleaner with the same kinds of bad items, plus: a list of 250 valid events comes back as the 200 latest.
+`'eng.gridbasics'` stands for any module id that `pickableModules` returns; build `programme`, `weekly` and `quests` with the app's own functions, not by hand. `tests/realweek.test.js` and `tests/friend.test.js` get one test per cleaner with the same kinds of bad items, plus: a list of 250 valid events comes back as the 200 latest.
 
 - [ ] **Step 2: Run** `node --test tests/sync.test.js tests/realweek.test.js tests/friend.test.js`. Expected: FAIL, `stripUnsafeKeys` is not exported.
 - [ ] **Step 3: Implement** the Interfaces block.
@@ -485,20 +571,27 @@ test('newNonce does not use Math.random', () => {
 - [ ] **Step 4: Run** `npm test`. Expected: `# fail 0`.
 - [ ] **Step 5: Commit** `git add src/core/friend.js tests/friend.test.js && git commit -m "Friend-link nonce from the secure random generator"`.
 
-**Push B** (integrator): Tasks 3 to 8 merged, `CACHE` bumped once, all checks plus `node e2e/account.mjs`. After the deploy, open the app once on a phone and tap "Sync now"; it must say when it last synced.
+**Push B** (integrator): Tasks 3 to 8 merged, `CACHE` bumped once, all checks plus `node e2e/account.mjs`. After the deploy, open the app once on a phone and tap "Sync now"; it must say when it last synced. **Rollback:** `git revert` the commit of Task 4 (the only task of this push that changes how the app loads), bump `CACHE`, push. The Task 3 migration is applied after this push, by the integrator block of Task 3; the Task 5 migration waits for decision 4.
+
+**Before Push C:** the final opus review of the whole branch (Tasks 1 to 9), so it comes before the riskiest push and not after three of them.
 
 ---
 
 ### Task 9: A Content Security Policy that the films survive (F2b) [opus review]
 
 **Files:**
-- Create: `scripts/csp.mjs`, `tests/csp.test.js`, `e2e/csp.mjs`
-- Modify: `index.html` (one meta tag, directly after `<meta charset>`), `docs/superpowers/plans/2026-11-11-v16-notes.md` (one line under the film rules: after any change to a film or figure page, run `node scripts/csp.mjs --write`)
+- Create: `src/core/framecsp.js`, `scripts/csp.mjs`, `tests/csp.test.js`, `tests/framecsp.test.js`, `e2e/csp.mjs`
+- Modify: `index.html` (one meta tag, directly after `<meta charset>`), `src/ui/film.js` (`loadFilm`, and the second `srcdoc` path near line 305), `src/ui/figure.js` (`loadFigure`), `sw.js` (`SHELL`: `'src/core/framecsp.js'`; the `fetch` handler is not touched), `tests/film.test.js` and the figure test, `docs/superpowers/plans/2026-11-11-v16-notes.md` (one line under the film rules: after any change to a film or figure page, run `node scripts/csp.mjs --write`; every film or figure branch edits the same one line of `index.html`, so on a merge conflict in that line take either side and run the command again; the integrator runs it after every merge that touches a film or figure page)
 
 **Interfaces:**
 - Consumes: `src/vendor/*.js` from Task 4 (no remote script origin is left to allow).
+- Produces, from `src/core/framecsp.js` (runs in the page and in Node; no import):
+  - `inlineScripts(html: string): string[]`: the text between the tags of every `<script>` without `src` whose type is absent, `module` or `text/javascript`. `application/json` blocks are skipped. This is the one extractor; `scripts/csp.mjs` imports it, so the page and the generator cannot drift.
+  - `hashesOf(html: string): Promise<string[]>`: `'sha256-' + base64` of each, with `crypto.subtle.digest('SHA-256', ...)` over the UTF-8 text.
+  - `frameAllowed(html: string, doc = document): Promise<boolean>`: `true` when `doc` has no `meta[http-equiv="Content-Security-Policy"]`, or when every hash of `html` is in that tag's `script-src`.
+- Changes `loadFilm(frame, url, fetchFn, wait)` and `loadFigure(frame, src, fetchFn, wait)`, `wait = (ms) => new Promise((r) => setTimeout(r, ms))`: after the fetch, if `!(await frameAllowed(html))`, `await wait(1500)` and fetch once more (by then the worker's background refresh has stored the new page; this heals a new list with an old page while online). Still not allowed: return `false` and never set `srcdoc`; the existing fallbacks then run (film: the video or the lesson text; figure: the wrapper is removed). The path near `film.js:305` that sets `srcdoc` from text it fetched itself goes through the same check. Keep the number of `.srcdoc` assignments per file as it is (film.js 2, figure.js 1), so the Task 6 allowlist holds.
 - Produces, from `scripts/csp.mjs`:
-  - `inlineScriptHashes(html: string): string[]`: for every `<script>` without `src` whose type is absent, `module` or `text/javascript`, `'sha256-' + base64(sha256(text between the tags, as UTF-8))`. `application/json` blocks are skipped.
+  - `inlineScriptHashes(html: string): string[]`: the same hashes as `hashesOf`, computed with `node:crypto` over `inlineScripts(html)`.
   - `framePages(): string[]`: every `.html` under `src/content/courses/films/` and `src/content/courses/figures/`.
   - `policy(hashes: string[]): string`: the directives below, hashes sorted and unique.
   - `metaTag(policy): string` and a CLI: `node scripts/csp.mjs --write` rewrites the tag in `index.html`; `--check` exits 1 when it differs.
@@ -528,6 +621,7 @@ Why hashes and not `'unsafe-inline'` for scripts: the realistic future hole is m
 test('the CSP meta is what the generator writes', () => {
   // index.html contains metaTag(policy(all hashes of framePages()));
   // on failure the message says: run `node scripts/csp.mjs --write`
+  // (after a merge conflict in that line: take either side, then run it)
 });
 test('the meta tag comes before anything that loads', () => {
   // its index in index.html is lower than the first <link, <script and <style
@@ -536,7 +630,8 @@ test('scripts may come from this origin and the listed hashes only', () => {
   // the script-src directive has no 'unsafe-inline', 'unsafe-eval', 'unsafe-hashes', '*', 'https:', 'data:', 'blob:' and no host
 });
 test('only three other origins are named, each for a reason', () => {
-  // every https:// origin in the policy is one of: the Supabase URL from cloud.js, https://api.anthropic.com, FILMS_R2 from filmrange.js
+  // every https:// origin in the policy is one of: the Supabase URL from cloud.js, https://api.anthropic.com, FILMS_R2 from filmrange.js;
+  // and `base` in src/content/courses/films/manifest.json equals FILMS_R2
 });
 test('no page relies on what the policy blocks', () => {
   // index.html and every framePages() file: no inline event handler (/\son[a-z]+\s*=\s*["']/ inside a tag),
@@ -548,21 +643,55 @@ test('inlineScriptHashes skips data blocks and hashes module scripts', () => {
 });
 ```
 
-- [ ] **Step 2: Run** `node --test tests/csp.test.js`. Expected: FAIL, cannot find module `../scripts/csp.mjs`.
-- [ ] **Step 3: Implement** `scripts/csp.mjs` and run `node scripts/csp.mjs --write`. Run `node --test tests/csp.test.js`. Expected: PASS.
+And `tests/framecsp.test.js`, plus the loader tests in `tests/film.test.js` and the figure test (fake `fetchFn`, `wait` that resolves at once and records its argument, a fake `doc` whose meta lists only the hash of `ok()`):
+
+```js
+const LISTED = '<script>ok()</script>';
+const UNLISTED = '<script>ok()</script><script>extra()</script>';
+
+test('hashesOf gives what the generator gives', async () => {
+  // for three real pages (one film, one figure, one figure with a vp-phone script):
+  // assert.deepEqual(await hashesOf(html), inlineScriptHashes(html))
+});
+test('a document without a policy allows every page', async () => {
+  assert.equal(await frameAllowed(UNLISTED, docWithoutMeta), true);
+});
+test('a page with a script that is not on the list is not allowed', async () => {
+  assert.equal(await frameAllowed(LISTED, doc), true);
+  assert.equal(await frameAllowed(UNLISTED, doc), false);
+});
+test('a page out of step is fetched once more and then shown', async () => {
+  // fetchFn answers UNLISTED, then LISTED
+  assert.equal(await loadFilm(frame, url, fetchFn, wait), true);
+  assert.equal(frame.srcdoc, LISTED);
+  assert.deepEqual(waited, [1500]);
+  assert.equal(fetches, 2);
+});
+test('a page still out of step is never put in the frame', async () => {
+  // fetchFn answers UNLISTED twice
+  assert.equal(await loadFilm(frame, url, fetchFn, wait), false);
+  assert.equal(srcdocWrites, 0);          // frame.srcdoc has a setter that counts
+  assert.equal(fetches, 2);
+});
+// the same two tests for loadFigure
+```
+
+- [ ] **Step 2: Run** `node --test tests/csp.test.js tests/framecsp.test.js`. Expected: FAIL, cannot find module `../scripts/csp.mjs`.
+- [ ] **Step 3: Implement** `src/core/framecsp.js`, the two loaders, `scripts/csp.mjs`, add `'src/core/framecsp.js'` to `SHELL`, and run `node scripts/csp.mjs --write`. Run `npm test`. Expected: `# fail 0`.
 - [ ] **Step 4: Write the e2e** `e2e/csp.mjs` (Playwright, `startServer`). It collects every console message and page error that contains `Content Security Policy` or `Content-Security-Policy` from every frame, and fails on any outside the `control` section. External origins are answered by `context.route` stubs with CORS headers, so nothing leaves the machine. Sections:
-  - `control` (proves the policy is on): `import('https://esm.sh/x.js')` (routed to a script that sets `window.__cdn`) rejects and `__cdn` is undefined; a `div` whose `innerHTML` is `<img src="/nope.png" onerror="window.__pwned = 1">` leaves `__pwned` undefined after 500 ms; `fetch('https://example.com/')` (routed) rejects; `new Function('return 1')` throws.
-  - `frames`: for every `framePages()` file, on the app page, make `iframe[sandbox="allow-scripts"]`, set `name` to `?theme=light&lang=nl`, set `srcdoc` to the fetched text, wait for load plus 300 ms. Films: the parent received a `{ type: 'vp-film', op: 'hello' }` message from that frame (the message `filmBridge` in `src/ui/film.js` waits for). Figures: the frame's document has rendered (`frame.evaluate(() => document.body.getBoundingClientRect().height > 0)`). No CSP message for any of the 136 pages.
+  - `control` (proves the policy is on and that a block is seen, in each engine): a sandboxed `srcdoc` frame with one inline script that is not on the list and would `postMessage` to the parent: no message arrives within 500 ms, at least one CSP message was captured from that frame and at least one from the top page (if an engine gives no message from inside a sandboxed frame, the run fails here and not silently later). Also: `import('https://esm.sh/x.js')` (routed to a script that sets `window.__cdn`) rejects and `__cdn` is undefined; a `div` whose `innerHTML` is `<img src="/nope.png" onerror="window.__pwned = 1">` leaves `__pwned` undefined after 500 ms; `fetch('https://example.com/')` (routed) rejects; `new Function('return 1')` throws.
+  - `frames`: for every `framePages()` file, on the app page, make `iframe[sandbox="allow-scripts"]`, set `name` to `?theme=light&lang=nl`, set `srcdoc` to the fetched text, wait for load plus 300 ms. Films: the parent received a `{ type: 'vp-film', op: 'hello' }` message from that frame (the message `filmBridge` in `src/ui/film.js` waits for). Figures: at 320 px wide, each of the 40 figures (all carry a `vp-phone` script) posts `{ type: 'vp-figure', op: 'size' }` to the parent; a rendered body is not proof, since it is there even when no script ran. No CSP message for any of the 136 pages.
   - `app`: one film opened through the lesson screen the way `e2e/micro.mjs` opens the sample lesson, and one figure; both visible. An element built with `h('div', { style: { width: '10px' } })` and one with a `style` attribute both get their style.
   - `origins`: `fetch` to the Supabase URL, to `https://api.anthropic.com/v1/messages` and to an R2 `.mp4` address (all routed) resolve; a `<video>` with the R2 address raises no CSP message; `URL.createObjectURL` audio and a `data:` image raise none.
+  - `skew`: route one film page and one figure page to copies with one extra inline script (a page out of step with the list). Check: neither frame is shown; the lesson goes on; the film falls back to its video or text; the figure's wrapper is gone; there is no CSP message, because the page was never put in a frame.
   - `sdks`: `import('/src/vendor/supabase.js')` gives `createClient`, and `createClient(url, key)` does not throw; `import('/src/vendor/anthropic.js')` gives a default export that constructs with `{ apiKey: 'sk-ant-test', dangerouslyAllowBrowser: true }`.
   - `offline`: a context with service workers allowed; load, wait for `navigator.serviceWorker.controller`; `context.setOffline(true)`; reload. `window.__app` exists; a film frame says hello; both SDK imports resolve; no CSP message.
-  - `webkit`: the `control`, `frames` (every tenth page plus all figures with a `vp-phone` script) and `app` sections again in `playwright.webkit`. If WebKit cannot launch, print `webkit: NOT RUN` and exit 0; the last line of the output states which engines ran.
+  - `webkit`: the `control`, `frames` (every tenth film plus all 40 figures), `skew` and `app` sections again in `playwright.webkit`. If WebKit cannot launch, print `webkit: NOT RUN` and exit 0; the last line of the output states which engines ran.
 - [ ] **Step 5: Run** `node e2e/csp.mjs`. Expected: exit 0, last line `csp: chromium ok, webkit ok` (or `webkit NOT RUN`). Then `node e2e/micro.mjs`, `node e2e/look.mjs`, `node e2e/account.mjs`, `npm test`. Expected: each exits 0; `# fail 0`.
 - [ ] **Step 6: If a section fails**, fix the page or the policy by the narrowest change and say which in the report. Never add `'unsafe-inline'` or `'unsafe-eval'` to `script-src`, a wildcard, or a new origin; if nothing narrower works, stop and report.
-- [ ] **Step 7: Commit** `git add scripts/csp.mjs tests/csp.test.js e2e/csp.mjs index.html docs/superpowers/plans/2026-11-11-v16-notes.md && git commit -m "Content Security Policy: own origin, hashed frame scripts, three named services"`.
+- [ ] **Step 7: Commit** `git add src/core/framecsp.js src/ui/film.js src/ui/figure.js sw.js scripts/csp.mjs tests e2e/csp.mjs index.html docs/superpowers/plans/2026-11-11-v16-notes.md && git commit -m "Content Security Policy: own origin, hashed frame scripts, three named services"`.
 
-**Push C** (integrator), at least a day after Push B. Most learners use a phone, and iPhones run WebKit. If the e2e printed `webkit NOT RUN`, ask Merijn before pushing (multiple choice: he opens a film and a figure on his iPhone right after the deploy while the integrator waits, or the push waits until WebKit can run). After the deploy, on a phone: open one film, one figure, the coach with a key, "Sync now". **Rollback:** `git revert` the commit of this task, bump `CACHE`, push; the policy is one tag and nothing else depends on it.
+**Push C** (integrator), after the whole-branch review, and a day after Push B as a soak period. Most learners use a phone, and iPhones run WebKit. If the e2e printed `webkit NOT RUN`, ask Merijn before pushing (multiple choice: he opens a film and a figure on his iPhone right after the deploy while the integrator waits, or the push waits until WebKit can run). After the deploy, on a phone: open one film, one figure, the coach with a key, "Sync now". **Rollback:** `git revert` the commit of this task, bump `CACHE`, push; without the tag `frameAllowed` allows every page, so nothing else depends on it.
 
 ---
 
@@ -610,14 +739,14 @@ test('a session stored by the old version is read by the new one', async () => {
 
 - Add `docs/security-checks.md` with the audit's seven standing checks, each with the test that now enforces it where one exists (check 1: `tests/domsinks.test.js`; check 2: `tests/vendor.test.js` and `tests/csp.test.js`; check 3: Task 7's cleaners; check 4: `tests/migrations.test.js`; check 6: `e2e/account.mjs`), and point to it from the Security line of `CLAUDE.md`.
 - One line per finished agent in `docs/superpowers/plans/model-ledger.md`.
-- A final opus review of the whole branch before Push D.
+- The final opus review of the whole branch comes before Push C (see the note after Push B); Task 10 gets its own opus review before Push D.
 
 ## Decisions for Merijn
 
-None of these is planned as a task. Each needs one answer.
+None of these is planned as a task, except that decision 4 says whether the file of Task 5 is applied. Each needs one answer.
 
 **1. Who may put a new version live? (F4)** Today every push of the agent branch goes live at once, with the tests as the only gate.
-- **A. You approve each deploy with one tap in GitHub (recommended).** Cost: one tap per push, on your phone or laptop; a push waits until you tap.
+- **A. You approve each deploy with one tap in GitHub (recommended).** Cost: one tap per push, and a push waits until you tap; this plan alone needs four. The tap confirms that a deploy happens, not that the code is right: the reviews stay the check on the code. On a private repository this setting needs a paid GitHub plan; the integrator checks the repository's visibility before this option is offered.
 - B. Only the `main` branch goes live. Cost: every release needs a merge to `main`, and the rule "PR #1 is never merged" has to change.
 - C. Leave it as it is. Cost: nothing now; a wrong or tampered push reaches every learner's phone, where their own Anthropic key is stored.
 
@@ -632,3 +761,7 @@ With A or B, a small follow-up task also pins the workflow's actions to exact ve
 - A. Do nothing. Cost: none; the risk is small (a tricked tap on Settings or sign out).
 - **B. A small guard in the app's own code that refuses to run inside another site's page (recommended).** Cost: one small task; it does not cover the first-visit case.
 - C. Put Cloudflare in front of the site. Cost: about an hour of your time for a DNS change, one more service to look after (free plan); it gives the full set of headers.
+
+**4. Put the 1 MiB limit on the live database? (F5)** Task 5 writes the rule that one account's synced progress may not be larger than 1 MiB. Applying it is a change to the live database.
+- **A. Apply it after the size check (recommended).** Cost: a row that ever grows over the limit stops syncing until someone looks at it (a full device stays under half the limit, and a test keeps it so), and taking the limit off again is a manual database change.
+- B. Keep the file in the repo and apply it later. Cost: until then one account can fill the free database and stop sync for everyone.
