@@ -807,6 +807,7 @@ const flashSection = (width) => async ({ browser, server, out }) => {
     await answerQ(page, 'right');
     check((await page.locator(`${CUR} .fc-back`).textContent()).includes('Jouw gok'), 'the guess flips to "Jouw gok"');
     check(await page.locator(`${CUR} .fc-xp`).count() === 0, 'a guess earns no XP chip');
+    await shot('pre-back');
 
     // 2 and 3. read through to the first choice question; its layout is checked on the way
     let missed2 = false;

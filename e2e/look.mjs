@@ -31,49 +31,114 @@ async function seed(page, state) {
 }
 
 // Answers whatever the lesson shows with the right answer, read from the lesson's own data, until the lesson end is up.
+// The lesson is a reel of flashcards: a front is answered, a back goes on with its .reel-next, the faded example is turned over.
 async function playToEnd(page) {
-  for (let i = 0; i < 120; i++) {
+  for (let i = 0; i < 200; i++) {
     if (await page.locator('.lesson-view').count()) return;
     await page.evaluate(async ([moduleId, lessonId]) => {
       const { loadModule } = await import('/src/content/courses/index.js');
       const mod = await loadModule('eng', moduleId, 'nl');
-      const l = mod.lessons.find((x) => x.id === lessonId);
-      const all = [...(l.pre || []), ...(l.practice || []), ...(l.recall || [])];
+      const all = mod.lessons.flatMap((x) => [...(x.pre || []), ...(x.practice || []), ...(x.recall || [])]);
       const click = (el) => el && el.click();
-      // in the lesson reel only the card on screen counts (the others stay in the page, hidden from view)
       const scope = document.querySelector('.reel-card:not([aria-hidden])') || document;
-      const sheetBtn = scope.querySelector('.sheet .btn-chunky'); // the answer sheet's button goes on
-      if (sheetBtn) return click(sheetBtn);
-      if (scope.querySelector('.quiz-review')) return click(scope.querySelector('.quiz-review .btn-primary'));
-      const qEl = scope.querySelector('.quiz-card .quiz-q, .pre-card .quiz-q');
-      const primary = [...scope.querySelectorAll(scope === document ? '.screen.lesson .btn-primary, .screen.lesson .btn-chunky' : '.btn-primary, .btn-chunky')].filter((b) => !b.hidden && !b.closest('[hidden]')).at(-1);
-      if (qEl) {
-        const q = all.find((x) => x.q === qEl.textContent);
-        const opts = [...scope.querySelectorAll('.opt')];
-        const kind = q && q.kind || 'mc';
-        if (scope.querySelector('.pre-card') || scope.classList.contains('pre-card')) return click(opts[0] || primary);
-        if (kind === 'gap') {
-          if (scope.querySelector('.quiz-card .chosen, .quiz-card [aria-pressed="true"]')) return click(primary);
-          const pick = [...scope.querySelectorAll('.quiz-card button')].find((b) => q.accept.includes(b.textContent.trim()));
-          if (pick) return click(pick);
-          const input = scope.querySelector('input.text-input, .quiz-card input');
-          if (input) { input.value = q.accept[0]; input.dispatchEvent(new Event('input', { bubbles: true })); }
-          return click(primary || [...scope.querySelectorAll('.quiz-card button')].at(-1));
+      const next = () => [...scope.querySelectorAll('.reel-next')].find((b) => !b.hidden && !b.closest('[hidden]'));
+      if (scope.querySelector('.fc-back')) return click(next());
+      const front = scope.querySelector('.fc-front');
+      if (!front) return click(next());
+      const turn = front.querySelector('.fc-turn');
+      if (turn) return click(turn);
+      const qEl = front.querySelector('.quiz-q');
+      const q = qEl && ((rows) => rows.find((x) => x.text && front.textContent.includes(x.text.split('___')[0].trim())) || rows[0])(all.filter((x) => x.q === qEl.textContent)); // several gaps share "Maak de zin af."
+      if (!q) return click(front.querySelector('.opt') || next());
+      const item = (root, sel, text) => [...root.querySelectorAll(sel)].find((e) => ((e.querySelector('.opt-text, .item') || e).textContent) === text) || { click() { /* already taken: the step is repeated until the card moves on */ } };
+      const check = () => front.querySelector('.quiz-check').click();
+      const set = (input, v) => { input.value = String(v); input.dispatchEvent(new Event('input', { bubbles: true })); };
+      if (front.querySelector('.quiz-num')) { set(front.querySelector('.quiz-num'), q.number); return check(); }
+      if (front.querySelector('.kind-order')) { for (const it of q.items) item(front, '.order-pool .order-item', it).click(); return check(); }
+      if (front.querySelector('.kind-match')) {
+        for (const [a, b] of q.pairs) {
+          item(front.querySelector('.match-col:nth-child(1)'), '.match-item:not(.paired)', a).click();
+          item(front.querySelector('.match-col:nth-child(2)'), '.match-item:not(.paired)', b).click();
         }
-        if (kind === 'all') {
-          if (opts.some((o) => o.getAttribute('aria-pressed') === 'true')) return click(primary);
-          opts.filter((o) => q.answers.includes(o.textContent)).forEach(click);
-          return;
-        }
-        if (q && q.answer && opts.length) return click(opts.find((o) => o.textContent === q.answer) || opts[0]);
-        return click(primary);
+        return check();
       }
-      return click(primary);
+      if (front.querySelector('.kind-all')) { for (const o of q.answers) item(front, '.opt-tick', o).click(); return check(); }
+      if (front.querySelector('.kind-gap')) {
+        const input = front.querySelector('.gap-input');
+        const ans = (q.accept && q.accept[0]) ?? (Array.isArray(q.answer) ? q.answer[0] : q.answer);
+        if (input) set(input, ans); else item(front, '.gap-chip', String(ans)).click();
+        return check();
+      }
+      const opts = [...front.querySelectorAll('.opt')];
+      return click(opts.find((o) => o.textContent === String(q.answer)) || opts[0] || next()); // nothing to press yet: the card is mid-turn
     }, [MODULE, LESSON]);
     await page.waitForTimeout(80);
   }
   throw new Error('the lesson did not reach its end');
 }
+
+
+// A flashcard screen: the reel of the voltage lesson with the part "drop" done, played to the first choice question.
+const flashOpen = async (page) => {
+  await seed(page, stateOf({ parts: ['drop'] }));
+  await page.evaluate(([m, l]) => window.__app.go('lesson', { subject: 'eng', moduleId: m, lessonId: l }), [MODULE, LESSON]);
+  await page.locator('.trail-go').click();
+  await page.locator('.reel').waitFor();
+};
+const CARD = '.reel-card:not([aria-hidden])';
+// Plays card by card (answering right) until the card on screen is a choice question front with at least two options.
+const toChoice = async (page) => {
+  for (let i = 0; i < 80; i++) {
+    const n = await page.evaluate(() => { const c = document.querySelector('.reel-card:not([aria-hidden])'); return c && !c.classList.contains('pre-card') && !c.querySelector('.fc-back') && c.querySelector('.fc-front .quiz-q') ? c.querySelectorAll('.fc-front .opt').length : 0; });
+    if (n >= 2) return;
+    await playOne(page);
+  }
+  throw new Error('no choice question found');
+};
+// One step: turn, answer right or go on, like playToEnd but a single move.
+const playOne = (page) => page.evaluate(async ([moduleId, lessonId]) => {
+  const { loadModule } = await import('/src/content/courses/index.js');
+  const mod = await loadModule('eng', moduleId, 'nl');
+  const all = mod.lessons.flatMap((x) => [...(x.pre || []), ...(x.practice || []), ...(x.recall || [])]);
+  const scope = document.querySelector('.reel-card:not([aria-hidden])');
+  const next = () => [...scope.querySelectorAll('.reel-next')].find((b) => !b.hidden && !b.closest('[hidden]'));
+  if (scope.querySelector('.fc-back')) return next().click();
+  const front = scope.querySelector('.fc-front');
+  if (!front) return next().click();
+  const turn = front.querySelector('.fc-turn');
+  if (turn) return turn.click();
+  const q = ((rows) => rows.find((x) => x.text && front.textContent.includes(x.text.split('___')[0].trim())) || rows[0])(all.filter((x) => x.q === (front.querySelector('.quiz-q') || {}).textContent));
+  const opts = [...front.querySelectorAll('.opt')];
+  if (scope.classList.contains('pre-card') || !q) return (opts[0] || next()).click();
+  const item = (root, sel, text) => [...root.querySelectorAll(sel)].find((e) => ((e.querySelector('.opt-text, .item') || e).textContent) === text) || { click() { /* already taken: the step is repeated until the card moves on */ } };
+  const set = (input, v) => { input.value = String(v); input.dispatchEvent(new Event('input', { bubbles: true })); };
+  const check = () => front.querySelector('.quiz-check').click();
+  if (front.querySelector('.quiz-num')) { set(front.querySelector('.quiz-num'), q.number); return check(); }
+  if (front.querySelector('.kind-order')) { for (const it of q.items) item(front, '.order-pool .order-item', it).click(); return check(); }
+  if (front.querySelector('.kind-match')) {
+    for (const [a, b] of q.pairs) { item(front.querySelector('.match-col:nth-child(1)'), '.match-item:not(.paired)', a).click(); item(front.querySelector('.match-col:nth-child(2)'), '.match-item:not(.paired)', b).click(); }
+    return check();
+  }
+  if (front.querySelector('.kind-all')) { for (const o of q.answers) item(front, '.opt-tick', o).click(); return check(); }
+  if (front.querySelector('.kind-gap')) {
+    const input = front.querySelector('.gap-input');
+    const ans = (q.accept && q.accept[0]) ?? (Array.isArray(q.answer) ? q.answer[0] : q.answer);
+    if (input) set(input, ans); else item(front, '.gap-chip', String(ans)).click();
+    return check();
+  }
+  return (opts.find((o) => o.textContent === String(q.answer)) || opts[0]).click();
+}, [MODULE, LESSON]);
+// The right and a wrong option of the choice question on screen, as indexes.
+const choiceIdx = (page) => page.evaluate(async ([moduleId, lessonId]) => {
+  const { loadModule } = await import('/src/content/courses/index.js');
+  const mod = await loadModule('eng', moduleId, 'nl');
+  const all = mod.lessons.flatMap((x) => [...(x.pre || []), ...(x.practice || []), ...(x.recall || [])]);
+  const front = document.querySelector('.reel-card:not([aria-hidden]) .fc-front');
+  const q = all.find((x) => x.q === front.querySelector('.quiz-q').textContent);
+  const opts = [...front.querySelectorAll('.opt')];
+  const right = opts.findIndex((o) => o.textContent === String(q.answer));
+  return { right, wrong: opts.findIndex((o, i) => i !== right) };
+}, [MODULE, LESSON]);
 
 const SCREENS = [
   { name: 'start', setup: async (page) => { await seed(page, stateOf({ subject: 'start' })); await page.evaluate(() => window.__app.go('home')); await page.locator('.screen.start').waitFor(); } },
@@ -96,11 +161,57 @@ const SCREENS = [
       check(hero && dot && dot.x >= hero.x && dot.y >= hero.y && dot.x + dot.width <= hero.x + hero.width && dot.y + dot.height <= hero.y + hero.height, `the summit dot lies inside the hero (dot ${JSON.stringify(dot)}, hero ${JSON.stringify(hero)})`);
       const more = page.locator('.lesson-view .more');
       if (await more.count()) await more.evaluate((d) => { d.open = true; });
-      const label = page.locator('.guess-review .card-title');
-      if (await label.count()) {
-        const st = await label.evaluate((e) => { const c = getComputedStyle(e); return { ls: c.letterSpacing, tt: c.textTransform }; });
-        check(st.tt === 'none' && (st.ls === 'normal' || parseFloat(st.ls) === 0), `the guesses label has no tracking and no uppercase (${JSON.stringify(st)})`);
-      }
+      for (const sel of ['.view-walked', '.view-gist', '.view-place']) check((await page.locator(sel).count()) === 0, `the end screen has no ${sel}`);
+      check((await page.locator('.xp-line').count()) === 1, `the end screen has exactly one .xp-line (${await page.locator('.xp-line').count()})`);
+    },
+  },
+  {
+    name: 'flash-front',
+    setup: async (page) => { await flashOpen(page); await toChoice(page); },
+    extra: async (page, check) => {
+      const r = await page.evaluate(() => {
+        const card = document.querySelector('.reel-card:not([aria-hidden])');
+        const row = card.querySelector('.reel-row');
+        const o = card.querySelector('.fc-front .opt').getBoundingClientRect();
+        return { top: o.top, bottom: o.bottom, cardTop: card.getBoundingClientRect().top, rowTop: row ? row.getBoundingClientRect().top : card.getBoundingClientRect().bottom };
+      });
+      if (page.viewportSize().width === 390) check(r.top >= r.cardTop - 0.5 && r.bottom <= r.rowTop + 0.5, `the first option is fully visible (${JSON.stringify(r)})`);
+    },
+  },
+  {
+    name: 'flash-wrong',
+    setup: async (page) => {
+      await flashOpen(page); await toChoice(page);
+      const { wrong } = await choiceIdx(page);
+      await page.locator(`${CARD} .fc-front .opt`).nth(wrong).click();
+      await page.locator(`${CARD} .fc-wrong`).waitFor();
+      await page.waitForTimeout(500);
+    },
+    extra: async (page, check) => {
+      check((await page.locator(`${CARD} .fc-wrong-label`).count()) >= 1, 'the wrong label is there');
+      check(await page.locator(`${CARD} .fc-wrong-label`).first().isVisible(), 'the wrong label is visible');
+    },
+  },
+  {
+    name: 'flash-back',
+    setup: async (page) => {
+      await flashOpen(page); await toChoice(page);
+      const { right } = await choiceIdx(page);
+      await page.locator(`${CARD} .fc-front .opt`).nth(right).click();
+      await page.locator(`${CARD} .fc-back`).waitFor();
+      await page.waitForTimeout(600);
+    },
+    extra: async (page, check) => {
+      const vp = page.viewportSize();
+      const g = await page.evaluate(() => {
+        const e = document.querySelector('.reel-card:not([aria-hidden]) img.guide');
+        if (!e) return null;
+        const r = e.getBoundingClientRect();
+        return { top: r.top, bottom: r.bottom, loaded: e.complete && e.naturalWidth > 0 };
+      });
+      if (g) check(g.loaded && g.top >= 0 && g.bottom <= vp.height, `img.guide is loaded and inside the viewport (${JSON.stringify(g)})`);
+      const v = await page.locator(`${CARD} button:visible`).filter({ hasText: /^Verder$/ }).count();
+      check(v === 1, `one visible Verder (${v})`);
     },
   },
   { name: 'module-lookback', setup: async (page) => { await seed(page, stateOf({ basis: true })); await page.evaluate(([m]) => window.__app.go('module', { subject: 'eng', moduleId: m }), [MODULE]); await page.locator('.look-back').waitFor(); } },
@@ -164,7 +275,7 @@ async function run(browser, server, out, size, scheme, screen) {
     await page.waitForTimeout(600);
     await page.evaluate(() => Promise.all([...document.images].map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))));
     const m = await page.evaluate((w) => {
-      const vis = (e) => { const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
+      const vis = (e) => { if (e.closest('.reel-card[aria-hidden]')) return false; /* the other cards of the reel lie beside the screen */ const r = e.getBoundingClientRect(); const s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none'; };
       const box = (e) => { const r = e.getBoundingClientRect(); return { l: Math.round(r.left), r: Math.round(r.right) }; };
       return {
         sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
