@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { pickReview, sigOf, sigMax, mergeFolded, higherTitle, validPlan, cleanPlans, mergePlans, mergeLesson, higher } from '../src/core/joins.js';
+import { perKey, pickReview, sigOf, sigMax, mergeFolded, higherTitle, validPlan, cleanPlans, mergePlans, mergeLesson, higher } from '../src/core/joins.js';
 import * as storage from '../src/core/storage.js';
 
 const src = fs.readFileSync(new URL('../src/core/joins.js', import.meta.url), 'utf8');
@@ -40,6 +40,32 @@ test('sigOf, sigMax, mergeFolded', () => {
   assert.deepEqual(mergeFolded({ a: '|2', b: '2027-01-01|1' }, { a: '2027-01-01|1', c: '|3' }), { a: '2027-01-01|1', b: '2027-01-01|1', c: '|3' });
 });
 
+test('sigMax and mergeFolded are a true join: left-larger cases and commutativity', () => {
+  assert.equal(sigMax('2027-01-21|1', '2027-01-20|3'), '2027-01-21|1');
+  assert.equal(sigMax('2027-01-20|4', '2027-01-20|3'), '2027-01-20|4');
+  assert.equal(sigMax('2027-01-01|1', '|6'), '2027-01-01|1');
+  assert.deepEqual(mergeFolded({ a: '2027-01-02|1', b: '|2' }, { a: '2027-01-01|6', b: '|1' }), { a: '2027-01-02|1', b: '|2' });
+  const sigs = ['|1', '|6', '2027-01-01|1', '2027-01-01|4', '2027-01-02|1'];
+  for (const a of sigs) for (const b of sigs) {
+    assert.equal(sigMax(a, b), sigMax(b, a));
+    assert.deepEqual(mergeFolded({ k: a }, { k: b }), mergeFolded({ k: b }, { k: a }));
+    for (const c of sigs) assert.equal(sigMax(sigMax(a, b), c), sigMax(a, sigMax(b, c)));
+  }
+  assert.deepEqual(mergeFolded({ a: 'junk', b: 'x' }, { a: 5, c: '|2' }), { c: '|2' });
+  assert.deepEqual(mergeFolded({ a: 'junk' }, { a: '|3' }), { a: '|3' });
+  assert.equal(sigMax('junk', 'bad'), undefined);
+});
+
+test('perKey skips unsafe keys', () => {
+  const evil = JSON.parse('{"__proto__":{"x":1},"constructor":{"y":1},"prototype":{"z":1},"ok":1}');
+  const out = perKey(evil, JSON.parse('{"__proto__":{"x":2},"ok":2}'), Math.max);
+  assert.equal(({}).x, undefined);
+  assert.equal(Object.getPrototypeOf(out), Object.prototype);
+  assert.equal(out.x, undefined);
+  assert.deepEqual(Object.keys(out), ['ok']);
+  assert.equal(out.ok, 2);
+});
+
 test('hostile keys never grow a prototype', () => {
   const evil = JSON.parse('{"__proto__": "|2", "constructor": "|1"}');
   const out = mergeFolded(evil, JSON.parse('{"__proto__": "2027-01-01|1"}'));
@@ -66,5 +92,8 @@ test('moved functions are exported and storage re-exports the plan cleaners', ()
 });
 
 test('joins.js is a leaf: its only import is ./micro.js', () => {
-  assert.deepEqual([...src.matchAll(/^import .* from '(.+)';$/gm)].map((m) => m[1]), ['./micro.js']);
+  const specs = [...src.matchAll(/(?:^|[\s;])(?:import|export)\s*(?:[^'"`;]*?\sfrom\s*)?['"]([^'"]+)['"]/g)].map((m) => m[1]);
+  assert.deepEqual(specs, ['./micro.js']);
+  assert.equal(/\bimport\s*\(/.test(src), false);
+  assert.equal(/\brequire\s*\(/.test(src), false);
 });
