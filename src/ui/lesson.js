@@ -489,7 +489,7 @@ export function renderLesson(app, params, root) {
     // ---- The lesson reel (design 2026-12-16): a split lesson of a pilot module as full-screen cards ----
     // Read cards, then one question card per micro lesson, then the next micro lesson. The progress line is
     // the part bar (a segment fills when its whole micro lesson is done). Cards are built when first entered
-    // and kept, so an answered question card keeps its rows; a film or voice card is built fresh each time.
+    // and kept, so an answered question card stays as it was left; a film or voice card is built fresh each time.
     // The trail comes first (Task 5); Begin or Verder opens the reel at a card, the cross on a card comes back here.
     function drawReel() {
       closeAct = null;
@@ -509,7 +509,7 @@ export function renderLesson(app, params, root) {
       const cards = reelCards(lesson, { filmMain: filmIsMain(lesson) });
       const passedAtOpen = !!(lessonsNow()[lesson.id] || {}).passed;
       const doneAtOpen = doneSet();
-      // A part he already did shows its questions read-only with the answers; a passed lesson can be redone.
+      // A part he already did plays again as flashcards without XP and without gating Verder; a passed lesson can be redone.
       const answerable = (i) => passedAtOpen || !doneAtOpen.has(partIds[i]);
       const startPart = nextPart(lessonsNow(), lesson.id, partIds);
       const start = startCard;
@@ -597,7 +597,7 @@ export function renderLesson(app, params, root) {
         }
         const badges = res.badges || [];
         if (cards[i + 1] && cards[i + 1].kind !== 'done' && cards[i + 1].kind !== 'again' && (badges.length || res.goalReached)) {
-          strips[i + 1] = { index: pidx, badges, goalReached: res.goalReached };
+          strips[i + 1] = { badges, goalReached: res.goalReached };
           if (built.has(i + 1)) attachStrip(i + 1);
         }
       }

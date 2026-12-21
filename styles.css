@@ -1155,7 +1155,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .screen.lesson.reel-on { padding-bottom: 16px; }
 .reel-card > .reel-row .reel-prev { flex: 0 0 auto; }
 .reel-card > .reel-row .reel-next[hidden] { display: none; }
-/* the cards inside a reel card (the quiz, the recap, a card of the old builders) lose their own frame */
+/* the cards inside a reel card (the quiz, a card of the old builders) lose their own frame */
 .reel-card .card { margin: 0; padding: 0; border: 0; box-shadow: none; background: none; }
 .reel-card.reel-done { padding: 0; border: 0; box-shadow: none; background: none; }
 /* what the micro lesson before earned, quiet, at the top of the next card */
@@ -1215,8 +1215,6 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .btn-chunky { width: 100%; min-height: 56px; padding: 0 16px; border: 0; border-radius: var(--radius-lg); background: var(--accent); color: var(--card); font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 60%, black); transition: transform 150ms cubic-bezier(.2,.8,.2,1), box-shadow 150ms cubic-bezier(.2,.8,.2,1); }
 .btn-chunky:active:not(:disabled) { transform: translateY(4px); box-shadow: none; opacity: 1; }
 .btn-chunky.btn-ghost { background: var(--card); color: var(--ink); box-shadow: 0 4px 0 var(--hairline), inset 0 0 0 1px var(--hairline); }
-.answer-sheet .btn-chunky:focus-visible { outline-color: var(--card); }
-.answer-sheet .btn-chunky { background: var(--card); color: var(--ink); box-shadow: 0 4px 0 color-mix(in srgb, var(--card) 70%, black); }
 
 /* Deck level-up */
 @keyframes deck-lu-zoom { from { transform: scale(1); } to { transform: scale(1.08); } }
@@ -1229,25 +1227,8 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .levelup-stats { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .levelup-xp, .levelup-streak { margin: 0; display: inline-flex; align-items: center; gap: 4px; }
 .levelup-xp-n { font-size: var(--text-xl, 1.5rem); color: var(--accent); }
-/* Deck question */
-/* The answer sheet under the answered card. Right: petrol. Wrong: brick. Text is the card colour, so each
-   theme stays readable. It rests in place on the rule; the keyframe only slides it up, so reduced motion
-   leaves it up. */
-@keyframes deck-q-sheet-in { from { transform: translateY(calc(100% + 120px)); } }
-.answer-sheet { position: sticky; bottom: 0; z-index: 2; margin: 16px 0 0; padding: 16px; border-radius: var(--radius-lg); color: var(--card); display: flex; flex-direction: column; gap: 12px; animation: deck-q-sheet-in 450ms cubic-bezier(.2,.8,.2,1); }
-.answer-sheet.right { background: var(--accent); }
-.answer-sheet.wrong { background: var(--bad); }
-.answer-sheet-head { display: flex; align-items: center; gap: 12px; position: relative; }
-.answer-sheet-head .guide { flex: none; }
-.answer-sheet-title { flex: 1; min-width: 0; font-size: var(--text-lg); font-weight: 600; }
-.answer-sheet-body { max-height: 60vh; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 8px; }
-.answer-sheet-body p, .answer-sheet-body li { margin: 0; color: var(--card); }
-/* The guess back on the brick sheet: its muted labels and its check and cross icons take the card colour too
-   (their own --muted, --good and --bad sit at 1.0 to 1.6:1 on brick). Shape tells the check from the cross. */
-.answer-sheet.wrong .answer-sheet-body .muted, .answer-sheet.wrong .answer-sheet-body .ico { color: var(--card); }
-.answer-sheet .burst-dot { background: var(--card); }
-.quiz-opts .opt:disabled { cursor: default; }
 /* Deck flashcard */
+.quiz-opts .opt:disabled { cursor: default; }
 /* Classes rest at their end state; the keyframes only run from the start, so reduced motion leaves the end state. */
 @keyframes deck-buzz { 0% { transform: translateX(0); } 20% { transform: translateX(-6px); } 45% { transform: translateX(5px); } 65% { transform: translateX(-3px); } 85% { transform: translateX(2px); } 100% { transform: translateX(0); } }
 @keyframes deck-fc-out { from { transform: rotateY(0); } }
@@ -1943,19 +1924,3 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .more-body .btn { width: 100%; justify-content: center; }
 .more-body .card { margin: 0; }
 .view-quiet .quiet-line, .view-quiet .xp-line { justify-content: flex-start; text-align: left; }
-
-/* Lesson reel: quiz rows */
-.quiz-done-rows { margin-bottom: 12px; }
-.quiz-done-row { border-top: 1px solid var(--border-subtle); padding: 8px 0; }
-.quiz-done-row .quiz-done-q { margin: 0 0 4px; font-size: var(--text-base); font-weight: 500; color: var(--heading); }
-.quiz-done-row p { margin: 0 0 4px; }
-.quiz-done-row.ok .mark { color: var(--good); }
-.quiz-done-row.miss .mark { color: var(--bad); }
-.quiz-done-row.flagged { opacity: 0.7; }
-.quiz-again { margin: 0 0 8px; }
-/* inline rows (the reel): the question on one line, so the next question's options stay in view */
-.quiz-done-rows .quiz-done-q { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; font-size: var(--text-sm); }
-.quiz-done-rows .quiz-done-row.ok { padding: 4px 0; }
-.quiz-done-rows .quiz-done-row.ok .quiz-done-q { margin: 0; font-weight: 400; color: var(--ink-2); }
-.quiz-done-rows .quiz-done-row .review-list { margin: 0 0 4px; }
-.quiz-recap .quiz-done-row:first-child, .quiz-done-rows .quiz-done-row:first-child { border-top: 0; }

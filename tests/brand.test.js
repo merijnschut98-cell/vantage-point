@@ -111,18 +111,10 @@ test('no gradients, no pills, no retired colours in the stylesheet', () => {
 
 // Final review I2: the wrong-answer sheet is brick (--bad) with card-coloured text; the guess back's muted labels
 // and its check and cross icons must not keep their own colours there (1.0 to 1.6:1).
-test('the wrong sheet gives its muted labels and icons the card colour, 4.5:1 on brick in both themes', () => {
-  const rule = css.match(/([^{}]*)\{\s*color:\s*var\(--card\);\s*\}/g)?.find((r) => /\.answer-sheet-body \.muted/.test(r) && /\.answer-sheet-body \.ico/.test(r));
-  assert.ok(rule, 'one rule recolours .muted and .ico inside the sheet body');
-  // it must outrank .muted (0,1,0) and .guess-step.miss .ico (0,3,0)
-  for (const sel of rule.slice(0, rule.indexOf('{')).split('*/').at(-1).split(',')) {
-    const classes = (sel.match(/\.[\w-]+/g) || []).length;
-    assert.ok(classes >= 4, `${sel.trim()} outranks .guess-step.miss .ico`);
-  }
-  assert.match(css, /\.answer-sheet\.wrong \{ background: var\(--bad\); \}/);
+test('the brick outline and its label reach contrast on the card in both themes', () => {
   for (const name of Object.keys(themes)) {
-    const c = contrast(color(name, 'card'), color(name, 'bad'));
-    assert.ok(c >= 4.5, `${name} card/bad ${c.toFixed(2)}`);
+    const c = contrast(color(name, 'bad'), color(name, 'card'));
+    assert.ok(c >= 4.5, `${name} bad/card ${c.toFixed(2)}`);
   }
 });
 
