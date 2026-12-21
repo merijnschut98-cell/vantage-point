@@ -13,12 +13,12 @@ import { burst } from './motion.js';
 
 const shown = (q, v) => valueText(q, v);
 const correct = (q) => answerText(q);
-const KIND_LABEL = { best: 'kindBest', all: 'kindAll', gap: 'kindGap', order: 'kindOrder', match: 'kindMatch' };
+export const KIND_LABEL = { best: 'kindBest', all: 'kindAll', gap: 'kindGap', order: 'kindOrder', match: 'kindMatch' };
 
 // The right answer; an order or a set of pairs reads better as a list.
 let sheetN = 0; // ids for the answer sheets' title and body
 
-function answerNode(q) {
+export function answerNode(q) {
   const kind = kindOf(q);
   if (kind === 'order') return h('ol', { class: 'review-list small' }, q.items.map((x) => h('li', {}, h('b', {}, x))));
   if (kind === 'match') return h('ul', { class: 'review-list small' }, q.pairs.map(([l, r]) => h('li', {}, h('b', {}, `${l} → ${r}`))));
@@ -33,6 +33,32 @@ export function quizRecap(app, questions) {
       h('p', { class: 'quiz-done-q' }, h('span', { class: 'mark' }, ico('check')), ' ', q.q),
       answerNode(q),
       q.why ? h('p', { class: 'muted small' }, q.why) : null)));
+}
+
+// The hint's lines; a struck option is also struck in the list itself.
+export const hintLines = (t, hint) => {
+  if (!hint) return [];
+  const term = hint.term ? h('p', { class: 'hint-term' }, h('b', {}, hint.term.term), `: ${hint.term.def}`) : null;
+  if (hint.kind === 'own') return [h('p', {}, hint.text)];
+  if (hint.kind === 'choice') return [h('p', {}, t('hintStrike', hint.strike)), term];
+  if (hint.kind === 'count') return [h('p', {}, t('hintCount', hint.count))];
+  if (hint.kind === 'letter') return [h('p', {}, t('hintLetter', hint.letter))];
+  if (hint.kind === 'first') return [h('p', {}, t('hintFirst', hint.item))];
+  if (hint.kind === 'pair') return [h('p', {}, t('hintPair', hint.left, hint.right))];
+  return [hint.step ? h('p', { class: 'hint-step' }, t('hintStep', hint.step)) : null, hint.unit ? h('p', {}, t('hintUnit', hint.unit)) : null, term];
+};
+
+
+// Guess at the start → answer now → the right answer, each marked, so he
+// sees what the lesson changed.
+export function guessSteps(t, q, value) {
+  const c = guessCompare(q, value);
+  const step = (label, text, ok) => h('li', { class: `guess-step ${ok ? 'ok' : 'miss'}` },
+    h('span', { class: 'muted' }, label), ' ', ico(ok ? 'check' : 'x'), ' ', text);
+  return h('ol', { class: 'guess-steps small', 'aria-label': t('quizGuessCompare') },
+    step(t('quizGuessStart'), c.guess, c.guessOk),
+    step(t('quizGuessNow'), c.now, c.nowOk),
+    h('li', { class: 'guess-step answer' }, h('span', { class: 'muted' }, t('quizGuessRight')), ' ', h('b', {}, c.answer)));
 }
 
 // termsOf(question): the terms of the question's lesson, for the hint.
@@ -111,7 +137,7 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
     const target = chosen || card;
     if (target) target.classList.add(ok ? 'ok-glow' : 'shake');
     sheetEl = answerSheet({
-      ok, why: q.why, answerEl: ok ? null : ('guess' in q ? guessSteps(q, value) : answerNode(q)),
+      ok, why: q.why, answerEl: ok ? null : ('guess' in q ? guessSteps(t, q, value) : answerNode(q)),
       onNext: proceed, onAgain: proceed,
     });
     box.append(sheetEl);
@@ -147,19 +173,6 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
   // Hint, back, skip and flag are quiet text buttons in one row under the one primary button.
   const quietRow = (...btns) => h('div', { class: 'quiet-row' }, ...btns.filter(Boolean));
 
-  // The hint's lines; a struck option is also struck in the list itself.
-  const hintLines = (hint) => {
-    if (!hint) return [];
-    const term = hint.term ? h('p', { class: 'hint-term' }, h('b', {}, hint.term.term), `: ${hint.term.def}`) : null;
-    if (hint.kind === 'own') return [h('p', {}, hint.text)];
-    if (hint.kind === 'choice') return [h('p', {}, t('hintStrike', hint.strike)), term];
-    if (hint.kind === 'count') return [h('p', {}, t('hintCount', hint.count))];
-    if (hint.kind === 'letter') return [h('p', {}, t('hintLetter', hint.letter))];
-    if (hint.kind === 'first') return [h('p', {}, t('hintFirst', hint.item))];
-    if (hint.kind === 'pair') return [h('p', {}, t('hintPair', hint.left, hint.right))];
-    return [hint.step ? h('p', { class: 'hint-step' }, t('hintStep', hint.step)) : null, hint.unit ? h('p', {}, t('hintUnit', hint.unit)) : null, term];
-  };
-
   // Secondary, never the primary button; once per question, then the hint stays.
   function hintParts(q, opts, apply = null) {
     const hint = questionHint(q, termsOf(q) || []);
@@ -174,7 +187,7 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
       }
     };
     const show = () => {
-      panel.replaceChildren(h('p', { class: 'hint-title' }, t('hintTitle')), ...hintLines(hint).filter(Boolean));
+      panel.replaceChildren(h('p', { class: 'hint-title' }, t('hintTitle')), ...hintLines(t, hint).filter(Boolean));
       panel.classList.add('on');
       strike();
       if (apply) apply(hint);
@@ -245,18 +258,6 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
       hp.btn || backBtn || skip || flagBtn(q) ? h('div', { class: 'quiz-actions' }, quietRow(hp.btn, backBtn, skip, flagBtn(q))) : null);
   }
 
-  // Guess at the start → answer now → the right answer, each marked, so he
-  // sees what the lesson changed.
-  function guessSteps(q, value) {
-    const c = guessCompare(q, value);
-    const step = (label, text, ok) => h('li', { class: `guess-step ${ok ? 'ok' : 'miss'}` },
-      h('span', { class: 'muted' }, label), ' ', ico(ok ? 'check' : 'x'), ' ', text);
-    return h('ol', { class: 'guess-steps small', 'aria-label': t('quizGuessCompare') },
-      step(t('quizGuessStart'), c.guess, c.guessOk),
-      step(t('quizGuessNow'), c.now, c.nowOk),
-      h('li', { class: 'guess-step answer' }, h('span', { class: 'muted' }, t('quizGuessRight')), ' ', h('b', {}, c.answer)));
-  }
-
   // What the review adds per kind: the runner-up, how many ticks were right,
   // the typo, the wrong places and the wrong pairs.
   function kindDetail(q, value, ok) {
@@ -278,7 +279,7 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
     if (ok) return h('div', { class: 'quiz-done-row ok' }, line);
     return h('div', { class: `quiz-done-row miss${'guess' in q ? ' guess-row-back' : ''}` },
       line,
-      'guess' in q ? guessSteps(q, value) : answerNode(q),
+      'guess' in q ? guessSteps(t, q, value) : answerNode(q),
       q.why ? h('p', { class: 'muted small' }, q.why) : null);
   }
 
@@ -300,7 +301,7 @@ export function renderQuiz(app, { questions, onDone, onBack = null, termsOf = ()
         h('p', { class: 'muted small' }, t('testFlagged'))) : h('div', { class: `review-row${ok ? ' ok' : ' miss'}${hinted ? ' hinted' : ''}${'guess' in q ? ' guess-row-back' : ''}` },
         h('p', { class: 'quiz-q' }, h('span', { class: 'mark' }, ico(ok ? 'check' : 'x')), ' ', q.q),
         hinted ? h('p', { class: 'hint-mark small' }, t('hintUsed')) : null,
-        'guess' in q ? guessSteps(q, value) : [
+        'guess' in q ? guessSteps(t, q, value) : [
           ok ? null : h('p', { class: 'small' }, t('quizYours', shown(q, value))),
           kindDetail(q, value, ok),
           answerNode(q)],
