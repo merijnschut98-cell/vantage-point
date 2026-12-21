@@ -1,0 +1,62 @@
+// Deck home (plan 2026-12-21, Task 4): the today stack, the shelf and the streak flame.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { installFakeDom } from './fixtures/fakedom.js';
+import { translator } from '../src/i18n.js';
+import { defaultState } from '../src/core/storage.js';
+import { sceneFor } from '../src/core/scenes.js';
+
+installFakeDom();
+const { stackCard, shelf, shelfItems, streakFlame } = await import('../src/ui/deckhome.js');
+const t = translator('nl');
+const app = { t, lang: 'nl', today: () => '2026-12-21', state: defaultState() };
+
+test('stackCard shows the title, the 2/6 ring, the next micro lesson and the scene', () => {
+  const opened = [];
+  const el = stackCard(app, { moduleId: 'eng.gridbasics', lessonId: 'eng.gridbasics.basics', title: 'Vermogen', place: 'Vermogen · Basis', done: 2, total: 6, minutes: 8, onOpen: () => opened.push(1) });
+  assert.match(el.textContent, /Vermogen/);
+  assert.match(el.textContent, /Vermogen · Basis/);
+  assert.match(el.textContent, /2\/6/);
+  assert.match(el.textContent, /Microles 3 · nog 8 minuten/);
+  assert.equal(el.querySelector('img').getAttribute('src'), sceneFor('eng.gridbasics', 'eng.gridbasics.basics'));
+  assert.equal(el.querySelectorAll('.stack-back').length, 2, 'two back sheets');
+  assert.ok(el.querySelector('.deck-ring'));
+  el.querySelector('button').click();
+  assert.equal(opened.length, 1);
+});
+
+test('shelf shows at most three stacks and a more line; none gives null', () => {
+  const items = ['a', 'b', 'c', 'd'].map((x, i) => ({ moduleId: `eng.gridbasics`, title: x, due: i + 1, onOpen() {} }));
+  const el = shelf(app, items);
+  assert.equal(el.querySelectorAll('.shelf-stack').length, 3);
+  assert.match(el.textContent, /Je plank/);
+  assert.match(el.textContent, /\+1/);
+  assert.equal(shelf(app, []), null);
+});
+
+test('shelfItems: one per reel module with reviews due', () => {
+  const st = { ...defaultState(), courseReviews: { 'nl|eng.gridbasics.basics#b1': { box: 1, due: '2026-12-20', lesson: 'eng.gridbasics.basics', subject: 'eng', lastSure: true } } };
+  const items = shelfItems({ ...app, state: st, go() {} }, 'eng');
+  assert.equal(items.length, 1);
+  assert.equal(items[0].moduleId, 'eng.gridbasics');
+  assert.equal(items[0].due, 1);
+  assert.equal(shelfItems({ ...app, go() {} }, 'eng').length, 0);
+});
+
+test('streak flame grows only on the day the streak went up', () => {
+  const grew = (streak) => streakFlame({ ...app, state: { ...defaultState(), streak } }).classList.contains('flame-grow');
+  assert.equal(grew({ count: 3, lastDay: '2026-12-21' }), true);
+  assert.equal(grew({ count: 3, lastDay: '2026-12-20' }), false);
+  assert.equal(streakFlame({ ...app, state: { ...defaultState(), streak: { count: 3, lastDay: '2026-12-20' } } }).querySelector('.flame-n').textContent, '3');
+});
+
+test('i18n keys exist in both languages; CSS block sits between deck motion and flair', () => {
+  const en = translator('en');
+  for (const k of ['deckToday', 'deckNext', 'deckShelf', 'deckShelfDue', 'deckShelfMore']) {
+    assert.notEqual(t(k, 1, 2), k); assert.notEqual(en(k, 1, 2), k);
+  }
+  const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  const a = css.indexOf('/* Deck motion */'); const b = css.indexOf('/* Deck home */'); const c = css.indexOf('/* ---- v16 flair');
+  assert.ok(a > 0 && b > a && c > b);
+});
