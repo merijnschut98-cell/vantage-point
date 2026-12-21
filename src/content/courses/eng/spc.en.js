@@ -336,12 +336,15 @@ export default {
           "why": "Study variation is the spread of the chosen parts; if they are nearly identical, any gauge noise looks large."
         },
         {
-          "q": "A diameter has a tolerance of ±0.05 mm, so a total band of 0.10 mm. Using the rule of ten (resolution at most a tenth of the tolerance band), what is the coarsest gauge resolution you accept, in mm?",
-          "number": 0.01,
-          "tolerance": 0.001,
-          "unit": "mm",
-          "hint": "Take the full width of the tolerance band, not the plus-or-minus value, and divide by ten.",
-          "why": "0.10 mm / 10 = 0.01 mm."
+          "q": "In an R&R study, repeat readings of a part come out nearly identical and the gauge scores 3% of tolerance. The readout moves in steps of about a quarter of the tolerance band. What do you do with the result?",
+          "options": [
+            "Distrust the score and repeat the study with a gauge that reads in finer steps",
+            "Accept it: identical repeat readings are what you expect from a repeatable gauge",
+            "Average the repeat readings, which gives finer steps than the readout shows",
+            "Ask the customer to widen the tolerance so the steps look small next to it"
+          ],
+          "answer": "Distrust the score and repeat the study with a gauge that reads in finer steps",
+          "why": "Identical repeat readings can come from steps too coarse to show any scatter, so the 3% is flattered. Steps of a quarter of the band are far above the rule of ten, a tenth. Averaging adds no resolution the readout lacks, and a wider tolerance changes the spec, not the gauge."
         },
         {
           "q": "A gauge passes its R&R at 6% of tolerance. What can still be wrong with it?",
@@ -552,12 +555,15 @@ export default {
           "why": "Kappa corrects for chance; below about 0.4 agreement is poor."
         },
         {
-          "q": "A 100% visual inspection catches 80% of the bad parts that pass through it, so it misses 20%. 2,000 bad parts reach the inspection each month. Assume that rate holds. How many bad parts per month slip through?",
-          "number": 400,
-          "tolerance": 1,
-          "unit": "parts/month",
-          "hint": "Apply the share it misses to the monthly number.",
-          "why": "20% slip through: 0.20 × 2,000 = 400 parts per month."
+          "q": "A plant adds a 100% visual inspection after a recurring cosmetic defect, and a month later the customer still finds a few bad parts. What is the right reading?",
+          "options": [
+            "The inspectors are careless, and once trained they will find every defect, so retrain them and carry on",
+            "No inspector finds every bad part, so escapes keep coming until the cause in the process is removed",
+            "A second inspector rechecking the first would bring the escapes to zero, so put one on the line today",
+            "A few escapes a month are normal for a cosmetic defect, so leave the cause and keep the inspection"
+          ],
+          "answer": "No inspector finds every bad part, so escapes keep coming until the cause in the process is removed",
+          "why": "Even good inspectors miss part of what passes, around 20% in many studies and more with fatigue and rare defects. A second inspector helps but does not make it perfect. So a 100% inspection is containment: it protects the customer while you find and remove the cause."
         },
         {
           "q": "Inspectors agree poorly on a cosmetic defect. What is the best first step?",
@@ -1837,12 +1843,15 @@ export default {
       "said": "What engineers say: “Zero rejects in 125 parts, fine. But expected overall says about 1,700 ppm, and that’s what the customer will see.”",
       "recall": [
         {
-          "q": "A sample of 300 parts has no parts out of spec. Using the rule of three, what is the approximate 95% upper bound on the defect rate, in ppm?",
-          "number": 10000,
-          "tolerance": 50,
-          "unit": "ppm",
-          "hint": "Divide three by the number of parts, then turn that fraction into parts per million.",
-          "why": "3 / 300 = 0.01; 0.01 × 1,000,000 = 10,000 ppm."
+          "q": "Two capability reports on the same process both show 0 parts out of spec: one on 60 parts, one on 600. What can you claim?",
+          "options": [
+            "Zero in the sample means zero in production, so both reports show a perfect process",
+            "Neither shows zero; the 600 gives a lower ceiling on the true rate than the 60 does",
+            "The 600 proves the process is capable, and the 60 adds nothing to it",
+            "Both say the same: the defect rate belongs to the process, so 60 or 600 parts changes nothing"
+          ],
+          "answer": "Neither shows zero; the 600 gives a lower ceiling on the true rate than the 60 does",
+          "why": "Zero found is not zero true. By the rule of three the true rate stays, with 95% confidence, below about 3 divided by the number of parts: about 5% for 60 parts but 0.5% for 600. A larger sample lowers that ceiling; it never proves zero."
         },
         {
           "q": "The histogram has a sharp cliff right at the upper spec limit, with no parts beyond it. What is the most likely reason?",
@@ -2751,12 +2760,15 @@ export default {
       "said": "What engineers say: “Every four hours is 3,840 parts in quarantine when it goes wrong. Measure hourly and let the machine watch the cushion.”",
       "recall": [
         {
-          "q": "A line makes 450 parts an hour and the operator checks a subgroup every 1.5 hours (90 minutes). A shift starts right after a check. Up to how many parts are suspect when the next check catches it?",
-          "number": 675,
-          "tolerance": 1,
-          "unit": "parts",
-          "hint": "Multiply the hourly output by the hours between checks.",
-          "why": "450 × 1.5 = 675 parts."
+          "q": "A lathe is checked once an hour. The 09:00 point is inside the limits. At 10:00 a point falls outside, but the operator notes it and runs on. At 11:00 the next point is outside too, and the line is stopped. From when are the parts suspect?",
+          "options": [
+            "From 09:00, as the 10:00 point shows the change came at some moment after that check",
+            "From 10:00, as that is the first point on the chart that showed something was wrong",
+            "From 11:00, as the 10:00 point could be a one-off and it takes a second one as proof",
+            "From 09:30, halfway to the first signal, as that is when the change most likely began"
+          ],
+          "answer": "From 09:00, as the 10:00 point shows the change came at some moment after that check",
+          "why": "The 10:00 point was already a signal, so the process changed somewhere between 09:00 and 10:00, and nobody can say when. The 09:00 point is the last one that showed it in order, so every part from then on is held. Running on after 10:00 does not move that start, it only makes the pile bigger. One point outside the limits is a signal on its own, and a midpoint is a guess that lets bad parts go."
         },
         {
           "q": "Which of these is a process parameter rather than a product characteristic?",

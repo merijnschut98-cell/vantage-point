@@ -336,12 +336,15 @@ export default {
           "why": "Studievariatie is de spreiding van de gekozen onderdelen; zijn die bijna gelijk, dan lijkt elke meetruis groot."
         },
         {
-          "q": "Een diameter heeft een tolerantie van ±0,05 mm, dus een totale band van 0,10 mm. Volgens de regel van tien (resolutie hooguit een tiende van de tolerantieband): wat is de grofste resolutie van een meetmiddel die je accepteert, in mm?",
-          "number": 0.01,
-          "tolerance": 0.001,
-          "unit": "mm",
-          "hint": "Neem de volle breedte van de tolerantieband, niet de plus-minwaarde, en deel door tien.",
-          "why": "0,10 mm / 10 = 0,01 mm."
+          "q": "In een R&R-studie komen herhaalmetingen van een onderdeel bijna identiek uit en het meetmiddel scoort 3% van de tolerantie. Het display springt in stappen van ongeveer een kwart van de tolerantieband. Wat doe je met dit resultaat?",
+          "options": [
+            "Je wantrouwt de score en herhaalt de studie met een meetmiddel met fijnere stappen",
+            "Je accepteert het: identieke herhaalmetingen verwacht je van een herhaalbaar meetmiddel",
+            "Je middelt de herhaalmetingen, dan krijg je fijnere stappen dan het display geeft",
+            "Je vraagt de klant de tolerantie te verruimen, zodat de stappen er klein bij lijken"
+          ],
+          "answer": "Je wantrouwt de score en herhaalt de studie met een meetmiddel met fijnere stappen",
+          "why": "Identieke herhaalmetingen kunnen komen doordat de stappen te grof zijn om spreiding te tonen, dus die 3% is te mooi. Stappen van een kwart van de band zitten ver boven de regel van tien, een tiende. Middelen voegt geen resolutie toe die het display mist, en een ruimere tolerantie verandert de spec, niet het meetmiddel."
         },
         {
           "q": "Een meetmiddel komt door de R&R met 6% van de tolerantie. Wat kan er dan nog mis zijn?",
@@ -552,12 +555,15 @@ export default {
           "why": "Kappa corrigeert voor toeval; onder ongeveer 0,4 is de overeenstemming slecht."
         },
         {
-          "q": "Een 100% visuele inspectie vangt 80% van de foute onderdelen die erlangs komen en mist dus 20%. Per maand komen er 2.000 foute onderdelen langs. Neem aan dat dat percentage klopt. Hoeveel foute onderdelen per maand glippen erdoor?",
-          "number": 400,
-          "tolerance": 1,
-          "unit": "stuks/maand",
-          "hint": "Pas het deel dat gemist wordt toe op het aantal per maand.",
-          "why": "20% glipt erdoor: 0,20 × 2.000 = 400 stuks per maand."
+          "q": "Een fabriek voegt een 100% visuele inspectie toe na een terugkerend cosmetisch defect, en een maand later vindt de klant nog steeds enkele foute onderdelen. Wat is de juiste lezing?",
+          "options": [
+            "De inspecteurs zijn slordig en vinden na training elk defect, dus train ze en ga door met dezelfde inspectie",
+            "Geen inspecteur vindt elk fout onderdeel, dus ontsnappers blijven komen tot de oorzaak in het proces weg is",
+            "Een tweede inspecteur die de eerste controleert brengt de ontsnappers naar nul, dus zet er vandaag een op de lijn",
+            "Een paar ontsnappers per maand is normaal bij een cosmetisch defect, dus laat de oorzaak en houd de inspectie"
+          ],
+          "answer": "Geen inspecteur vindt elk fout onderdeel, dus ontsnappers blijven komen tot de oorzaak in het proces weg is",
+          "why": "Ook goede inspecteurs missen een deel van wat erlangs komt, in veel studies zo’n 20%, en meer bij vermoeidheid en zeldzame defecten. Een tweede inspecteur helpt, maar maakt het niet perfect. Een 100% inspectie is dus een tijdelijke maatregel: de klant is beschermd terwijl je de oorzaak zoekt en wegneemt."
         },
         {
           "q": "Inspecteurs zijn het slecht met elkaar eens over een cosmetisch defect. Wat is de beste eerste stap?",
@@ -1837,12 +1843,15 @@ export default {
       "said": "Wat engineers zeggen: “Nul afkeur op 125 stuks, prima. Maar verwacht totaal zegt zo’n 1.700 ppm, en dat gaat de klant zien.”",
       "recall": [
         {
-          "q": "Een steekproef van 300 onderdelen heeft geen enkel onderdeel buiten spec. Wat is volgens de regel van drie ongeveer de 95%-bovengrens van het foutpercentage, in ppm?",
-          "number": 10000,
-          "tolerance": 50,
-          "unit": "ppm",
-          "hint": "Deel drie door het aantal onderdelen en reken die fractie om naar delen per miljoen.",
-          "why": "3 / 300 = 0,01; 0,01 × 1.000.000 = 10.000 ppm."
+          "q": "Twee capabilityrapporten van hetzelfde proces laten allebei 0 onderdelen buiten spec zien: een op 60 onderdelen, een op 600. Wat kun je beweren?",
+          "options": [
+            "Nul in de steekproef is nul in productie, dus beide rapporten tonen een perfect proces",
+            "Geen van beide toont nul; de 600 geeft een lager plafond voor het echte percentage dan de 60",
+            "De 600 bewijst dat het proces capabel is en de 60 voegt daar niets aan toe",
+            "Beide zeggen hetzelfde: het foutpercentage hoort bij het proces, dus 60 of 600 onderdelen maakt niets uit"
+          ],
+          "answer": "Geen van beide toont nul; de 600 geeft een lager plafond voor het echte percentage dan de 60",
+          "why": "Nul gevonden is niet nul in werkelijkheid. Volgens de regel van drie ligt het echte percentage met 95% zekerheid onder ongeveer 3 gedeeld door het aantal onderdelen: zo’n 5% bij 60 onderdelen, maar 0,5% bij 600. Een grotere steekproef verlaagt dat plafond, maar nul bewijst een steekproef nooit."
         },
         {
           "q": "Het histogram heeft een scherpe klif precies bij de bovenste specgrens, zonder onderdelen erachter. Wat is de meest waarschijnlijke reden?",
@@ -2751,12 +2760,15 @@ export default {
       "said": "Wat engineers zeggen: “Elke vier uur is 3.840 stuks in quarantaine als het misgaat. Meet elk uur en laat de machine het kussen bewaken.”",
       "recall": [
         {
-          "q": "Een lijn maakt 450 stuks per uur en de operator meet elke 1,5 uur (90 minuten) een subgroep. Een verschuiving begint vlak na een meting. Tot hoeveel stuks zijn verdacht als de volgende meting haar vangt?",
-          "number": 675,
-          "tolerance": 1,
-          "unit": "stuks",
-          "hint": "Vermenigvuldig de productie per uur met het aantal uren tussen twee metingen.",
-          "why": "450 × 1,5 = 675 stuks."
+          "q": "Een draaibank wordt elk uur gemeten. Het punt van 09:00 valt binnen de grenzen. Om 10:00 valt een punt erbuiten, maar de operator noteert het en draait door. Om 11:00 valt ook het volgende punt erbuiten en wordt de lijn stilgezet. Vanaf wanneer zijn de stuks verdacht?",
+          "options": [
+            "Vanaf 09:00, want het punt van 10:00 toont dat de verandering ergens na die meting kwam",
+            "Vanaf 10:00, want dat is het eerste punt op de kaart dat liet zien dat er iets mis was",
+            "Vanaf 11:00, want het punt van 10:00 kan een losse uitschieter zijn en pas het tweede bewijst iets",
+            "Vanaf 09:30, halverwege tot het eerste signaal, want toen begon de verandering waarschijnlijk"
+          ],
+          "answer": "Vanaf 09:00, want het punt van 10:00 toont dat de verandering ergens na die meting kwam",
+          "why": "Het punt van 10:00 was al een signaal, dus het proces veranderde ergens tussen 09:00 en 10:00, en niemand weet precies wanneer. Het punt van 09:00 is het laatste dat liet zien dat alles klopte, dus elk stuk vanaf dat moment houd je apart. Doordraaien na 10:00 verschuift dat begin niet, het maakt de stapel alleen groter. Eén punt buiten de grenzen is op zich al een signaal, en een middenpunt is een gok waarbij foute stuks doorgaan."
         },
         {
           "q": "Welke hiervan is een procesparameter en geen productkenmerk?",

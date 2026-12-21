@@ -91,6 +91,8 @@
     "eng.improve.doe#r1": "40 N main effect sum ((240 + 260) / 2 - (200 + 220) / 2), now: how a main effect is found (the average at the high level minus the average at the low level)",
     "eng.improve.8d#r0": "12,000 x 2% x 15% = 36 bad parts sum (a visual sort catching 85%), now: what share of the bad parts still gets through a visual sort (a small share, often 10-20%)",
     "eng.spc.charts#r2": "11.5% p-chart upper limit sum (p-bar 0.05, n 100), now: what a p chart says when 2 bad parts (4%) turn up in a sample of 50 at 1% defective (nothing: the upper limit sits near 5.2%, so rare defects need large samples)",
+    "eng.spc.msa#r2": "num→mc, rewritten read-and-judge (calc rule, 21 Dec): rule-of-ten resolution sum, now: how to read a low R&R when the readout steps are coarse",
+    "eng.spc.attribute#r2": "num→mc, rewritten read-and-judge (calc rule, 21 Dec): 20% of 2,000 escapes sum, now: what a 100% visual inspection that still lets defects through means (containment)",
     "eng.spc.ppk#r1": "1.33 Cpk calculation ((10.30-10.10)/0.15), now: which distance Cpk uses (the nearest limit, 0.20)",
     "eng.spc.nonnormal#r0": "Cpu calculation for a one-sided spec, now: which index describes a characteristic with only an upper limit (Cpu)",
     "eng.spc.tampering#r0": "0.0141 mm sum (0.010 x sqrt 2 after the variance doubles), now: how much larger the spread gets in the funnel experiment (about 41%)",
