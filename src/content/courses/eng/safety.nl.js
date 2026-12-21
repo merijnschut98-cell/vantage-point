@@ -103,12 +103,16 @@ export default {
           why: 'Volgens artikel 5 van de Arbowet moet elke werkgever met personeel er een hebben, met een plan van wie wat wanneer doet.',
         },
         {
-          q: 'Bij de methode van Fine en Kinney is de risicoscore = waarschijnlijkheid × blootstelling × effect, elk uit een vaste tabel. Een taak scoort 3 op waarschijnlijkheid, 6 op blootstelling en 15 op effect. Wat is de risicoscore? (De score heeft geen eenheid.)',
-          number: 270,
-          tolerance: 0.5,
-          unit: '',
-          why: '3 × 6 × 15 = 270. In veel tabellen is dat de klasse net onder de hoogste (ongeveer 200 tot 400, “hoog risico, direct verbeteren”); veel bedrijven gebruiken eigen klassen. De score zet risico’s ten opzichte van elkaar op volgorde; hij zegt op zichzelf niet of de taak veilig is.',
-          hint: 'Vermenigvuldig de drie tabelwaarden met elkaar; de score heeft geen eenheid.',
+          q: 'Een transportband is even gevaarlijk als eerst, maar na een nieuwe indeling komen mensen er één keer per dienst langs in plaats van uren ernaast te werken. De kans op een ongeval tijdens één bezoek en het letsel dat daarbij hoort, blijven gelijk. Welk onderdeel van de score van Fine en Kinney heeft de wijziging verlaagd?',
+          options: [
+            'De waarschijnlijkheid, want wie minder vaak bij de band is, heeft minder kans op een ongeval',
+            'De blootstelling, want mensen brengen nu weinig tijd bij de band door',
+            'Het effect, want met minder blootstelling aan de band is er minder schade in totaal',
+            'Geen van de drie, want de band zelf is even gevaarlijk als eerst',
+          ],
+          answer: 'De blootstelling, want mensen brengen nu weinig tijd bij de band door',
+          hint: 'Kijk naar wat in het verhaal gelijk blijft en naar wat er verandert.',
+          why: 'Blootstelling is hoe vaak mensen bij het gevaar zijn. Het verhaal houdt de kans per bezoek en het letsel gelijk, dus alleen het aantal bezoeken is veranderd. Het gevaar is er nog: de score daalt, het risico verdwijnt niet, en de score rangschikt nog steeds alleen.',
         },
         {
           q: 'In een houtbewerkingsbedrijf hangt veel zaagstof in de zaagruimte. De directeur wil snel iets doen en overweegt stofmaskers voor iedereen. Welke verbetering is sterker dan die maskers?',
@@ -1531,12 +1535,16 @@ export default {
           why: 'Geen machine is zonder risico. Wat overblijft, moet in de gebruiksaanwijzing staan.',
         },
         {
-          q: 'Volgens de vuistregel in de tekst vraagt elke extra 0,1 s stoptijd 200 mm meer afstand. Door slijtage van de rem groeit de stoptijd van een pers met 0,3 s. Hoeveel mm verder moet het lichtscherm komen?',
-          number: 600,
-          tolerance: 1,
-          unit: 'mm',
-          hint: 'Tel hoeveel keer 0,1 s in 0,3 s past en vermenigvuldig met 200 mm.',
-          why: '0,3 s is drie keer 0,1 s, dus 3 × 200 = 600 mm verder weg volgens deze vuistregel, of de rem repareren. Boven 500 mm staat de norm een lagere naderingssnelheid toe, dus een echt ontwerp reken je na.',
+          q: 'Een pers krijgt een zwaardere matrijs en een hogere slagsnelheid. De rem en de plaats van het lichtscherm blijven zoals ze waren. Wat betekent dit voor de afstand van het lichtscherm?',
+          options: [
+            'De afstand moet opnieuw worden gecontroleerd, want een zwaardere, snellere pers heeft langer nodig om te stoppen',
+            'De afstand blijft geldig, want een rem waar niets aan is gedaan stopt de pers in dezelfde tijd',
+            'De afstand moet opnieuw worden gecontroleerd, want een zwaardere matrijs brengt het gevaarpunt dichter bij het lichtscherm',
+            'De afstand moet opnieuw worden gecontroleerd, want de hand nadert nu sneller dan de norm veronderstelt',
+          ],
+          answer: 'De afstand moet opnieuw worden gecontroleerd, want een zwaardere, snellere pers heeft langer nodig om te stoppen',
+          hint: 'Wat heeft de wijziging met de machine gedaan, en waar is niets aan veranderd?',
+          why: 'De veiligheidsafstand volgt uit de totale stoptijd, en die hangt af van massa en snelheid, niet alleen van de rem. Een zwaardere, snellere pers heeft met dezelfde rem langer nodig om te stoppen, dus de oude afstand kan te kort zijn. De handsnelheid uit de norm verandert niet met de pers en het gevaarpunt verschuift niet.',
         },
         {
           q: 'Waarom meet je een stoptijd in plaats van hem uit de catalogus te halen?',
@@ -2333,12 +2341,16 @@ export default {
       said: 'Wat veiligheidsmanagers zeggen: “De LTIF vertelt me hoe vorig jaar ging. Ik wil weten wat er straks misgaat.”',
       recall: [
         {
-          q: 'Een fabriek werkte vorig jaar 500.000 uur en had 2 verzuimongevallen. Wat is de LTIF, in verzuimongevallen per miljoen gewerkte uren?',
-          number: 4,
-          tolerance: 0.1,
-          unit: 'per miljoen uur',
-          hint: 'Vermenigvuldig de ongevallen met een miljoen, en deel door de gewerkte uren.',
-          why: '2 × 1.000.000 ÷ 500.000 = 4 verzuimongevallen per miljoen uur.',
+          q: 'In een groepsrapport staan twee fabrieken op volgorde van hun aantal verzuimongevallen. De grote fabriek, met een grote ploeg, scoort slechter dan een kleine werkplaats. Hoe vergelijk je de twee eerlijk?',
+          options: [
+            'Per gewerkt uur, want een grotere ploeg heeft meer tijd waarin iemand gewond kan raken',
+            'Per openingsuur, want een bedrijf dat langer open is heeft meer kans op letsel',
+            'Per ton product, want productie is waar beide fabrieken voor bestaan',
+            'Per fabriek, want een telling van echt letsel is een feit en een frequentie is een schatting',
+          ],
+          answer: 'Per gewerkt uur, want een grotere ploeg heeft meer tijd waarin iemand gewond kan raken',
+          hint: 'Bedenk wat de twee bedrijven verschilt, behalve het letsel.',
+          why: 'Een frequentie zet het letsel af tegen de uren die mensen werkten, zodat een grote en een kleine ploeg te vergelijken zijn. De ruwe telling zegt meer over de grootte van de ploeg dan over hoe veilig het werk is. Openingsuren en productie meten niet hoe lang mensen aan het gevaar bloot stonden.',
         },
         {
           q: 'Waarin verschilt de TRIR van de LTIF in wat er wordt geteld?',
