@@ -11,7 +11,10 @@ One primer per Gemini chat, then one short request per picture. The primer fixes
 | Ken poses: cheer, think, howl, peek, rest | done 21 Dec, in `brand/ken/` |
 | Scenes eng.gridbasics: 15 of 16 | done 21 Dec, in `brand/scenes/` (sources in `docs/superpowers/specs/look-and-feel/scenes/`) |
 | Scene eng.gridbasics.transition | **next** (Gemini limit reached 21 Dec) |
-| Scenes for the other 46 modules (768 lessons) | prompts still to write, module by module |
+| Scenes eng.flow (16) | prompts ready, not started |
+| Scenes eng.quality (16) | prompts ready, not started |
+| Scenes eng.process (16) | prompts ready, not started |
+| Scenes for the other 43 modules (720 lessons) | prompts still to write |
 | Badges | later, with their own primer |
 
 ## Primer (paste first, with `look-and-feel/wolf-sit.png` attached)
@@ -73,3 +76,72 @@ Then one request per lesson, named "Scene – <lesson id>". Pilot module eng.gri
 | **transition (next)** | Wind turbines, a solar field and a line of pylons together in one landscape in early morning light. |
 
 Check: no people, no legible text, the top third calm, the same paper and palette as the Ken pictures.
+
+### eng.flow (16 lessons)
+
+| Lesson | Request |
+|---|---|
+| takt | A long assembly line seen from one end, identical finished units spaced evenly along the belt, one per station, calm hall light. |
+| balance | A row of five identical work benches side by side, each with a similar small tray of parts, even and tidy. |
+| precedence | A half-built bicycle on an assembly stand, with wheels, saddle and chain laid out in order on a rack beside it. |
+| staffing | A packing hall with several work tables, some set up with chairs and tools, the others covered with folded tarpaulins. |
+| bottleneck | A canal lock with a single narrow gate, several barges queued up in front of it, the water beyond it empty. |
+| capacity | A bakery tray rack beside a large industrial oven, the trays about three quarters full with a few empty slots. |
+| toc | A heavy steel chain hanging from a hoist hook in a workshop, one link visibly thinner and more worn than the rest. |
+| throughput | A delivery truck waiting with an empty trailer at an open loading dock, the dock floor bare, morning light. |
+| oee | An industrial machine stopped mid-cycle, a tall stack of good parts on one side and a small bin of rejects on the other. |
+| downtime | A production machine with its guard door open, a toolbox and a small stepladder on the floor in front of it. |
+| teep | A factory at night, the hall windows dark, machines standing idle, one lamp lit over an empty yard. |
+| oeecase | Neat shrink-wrapped pallets of boxes stacked beside a packaging machine, a parked forklift, a wide quiet hall. |
+| changeover | A heavy press die hanging from an overhead crane beside an open press, a die cart waiting next to it. |
+| smed | A tool shadow board on a workshop wall with spanners hung in their outlines, a wheeled trolley with the next set of tools beside a machine. |
+| batch | A warehouse aisle between tall racks full of pallets, receding into the distance, a single small pallet in the foreground. |
+| wheel | A row of paint buckets on a workshop shelf arranged from the lightest colour to the darkest, a brush laid across the top one. |
+
+Check: as above.
+
+### eng.quality (16 lessons)
+
+| Lesson | Request |
+|---|---|
+| tolerance | A turned steel pin lying beside a drilled hole in a steel block, the pin slightly smaller than the hole, a thin gap visible. |
+| gauges | A vernier caliper and a micrometer lying on a granite surface plate next to a small steel part, no readable markings. |
+| gdt | A machined steel flange with four bolt holes, a straight edge laid across it and a pin gauge standing in one hole. |
+| stackup | Three machined steel blocks stacked in a column inside a clamp frame on a bench, a small gap left at the top. |
+| variation | A tray of nearly identical turned brass pins in neat rows, one a little longer than the others. |
+| capability | A bullseye target on a hay bale in a meadow, arrows clustered tightly together just beside the centre. |
+| capstudy | A long workbench with fifty small turned parts laid out in a single row in the order they were made, a lathe behind them. |
+| sigma | Rows of identical glass bottles on a packing line, one of them cracked, even light from a high window. |
+| datatools | Five scrap bins in a row on a factory floor, filled to decreasing heights, from nearly full to almost empty. |
+| spc | A bowling lane with gutters on both sides and a ball rolling down the middle, seen from behind. |
+| chartchoice | A shelf with a digital scale on one side and a hand tally counter and a sorting tray on the other. |
+| spcpractice | Rows of freshly cast aluminium parts cooling on a rack, a sample tray with a few parts pulled out. |
+| nonconform | A corner of a factory hall fenced off with wire mesh and red tape, a pallet of rejected parts behind it. |
+| fmea | A half-assembled wheel hub on a test bench with a cutaway section showing the bearing, a red felt marker beside it. |
+| controlplan | A measuring fixture beside a machine with a steel shaft clamped in it, a stack of empty sample bags on the table. |
+| eightd | A cracked steel bracket broken in two on a workbench, a magnifying glass lying next to it, raking light. |
+
+Check: as above.
+
+### eng.process (16 lessons)
+
+| Lesson | Request |
+|---|---|
+| types | A row of large stainless steel batch vessels with manways and a catwalk in a bright process hall. |
+| diagrams | A chemical plant seen from a low hill: pipe racks, tanks and a stack in morning haze. |
+| buffers | Two large cylindrical storage tanks standing between a process building and a pipe rack. |
+| continuous | A stainless steel pipe with a glass sight section where creamy white liquid meets a pink liquid. |
+| variables | A close view of a pump skid with a pressure gauge dial, a thermometer well and a small flow meter on the pipe, no readable markings. |
+| loops | A pneumatic control valve on a pipe in the foreground, the pipe running far away to a sensor in the distance. |
+| strategies | Two feed pipes, one tinted red and one white, merging into a mixing tee with a small valve on each. |
+| variability | A filling spout above an open paper sack on a scale, grain heaped slightly above the rim and spilling over. |
+| mass | A truck weighbridge with a tanker lorry standing on it, a small weighing cabin beside it. |
+| energy | A tall evaporator column at a food plant with a plume of white steam rising from its vent stack. |
+| blending | A large blending tank with an agitator motor on top and a recycle pipe looping from its outlet back to its inlet. |
+| pinch | A bundle of heat exchanger tubes pulled out of its shell and lying on the grass beside a plant. |
+| batch | A tall stainless steel tank on legs with a bottom discharge valve above a row of waiting barrels. |
+| scaleup | A small glass laboratory flask on a bench in the foreground, a huge stainless steel tank looming in the soft background. |
+| scheduling | A cleaned, empty mixing tank with its hatch open and a hose lying on a wet floor beside it. |
+| debottleneck | A pipe rack where one pipe narrows to a much smaller diameter between two wide sections, utility lines alongside. |
+
+Check: as above.
