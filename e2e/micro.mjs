@@ -451,6 +451,15 @@ const reelSection = (width) => async ({ browser, server, out }) => {
   check(await page.locator(`${CUR} .reel-next`).isHidden(), 'no Verder button on a locked card');
   await answerOnCard(page);
   check(await page.locator(`${CUR} .sheet.up`).count() === 1, 'the answer sheet comes up after an answer');
+  await page.waitForTimeout(700);
+  check(await page.evaluate(() => {
+    const b = document.querySelector('.reel-card:not([aria-hidden]) .sheet .btn-chunky');
+    if (!b) return false;
+    b.scrollIntoView({ block: 'nearest' });
+    const r = b.getBoundingClientRect();
+    const e = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+    return !!e && (e === b || b.contains(e));
+  }), 'the answer sheet button is not covered (the reel row sits under the sheet)');
   await pressSheet(page);
   await page.waitForTimeout(150);
   check(await page.locator(`${CUR} .quiz-done-row`).count() === 1 && await page.locator(`${CUR} .quiz-q`).count() === 1, 'one answered row above the next question');

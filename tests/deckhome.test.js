@@ -1,5 +1,5 @@
 // Deck home (plan 2026-12-21, Task 4): the today stack, the shelf and the streak flame.
-import { test } from 'node:test';
+import { test, after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { installFakeDom } from './fixtures/fakedom.js';
@@ -8,7 +8,9 @@ import { defaultState } from '../src/core/storage.js';
 import { sceneFor } from '../src/core/scenes.js';
 
 installFakeDom();
-const { stackCard, shelf, shelfItems, streakFlame } = await import('../src/ui/deckhome.js');
+const realLS = globalThis.localStorage;
+after(() => { if (realLS === undefined) delete globalThis.localStorage; else globalThis.localStorage = realLS; });
+const { stackCard, shelf, shelfItems, streakFlame, streakGrewToday } = await import('../src/ui/deckhome.js');
 const t = translator('nl');
 const app = { t, lang: 'nl', today: () => '2026-12-21', state: defaultState() };
 
@@ -77,4 +79,19 @@ test('i18n keys exist in both languages; CSS block sits between deck motion and 
   const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
   const a = css.indexOf('/* Deck motion */'); const b = css.indexOf('/* Deck home */'); const c = css.indexOf('/* ---- v16 flair');
   assert.ok(a > 0 && b > a && c > b);
+});
+
+test('streakGrewToday: peek reads without consuming, the plain call consumes once', () => {
+  const store = {};
+  globalThis.localStorage = { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } };
+  const a = (streak) => ({ ...app, state: { ...defaultState(), streak } });
+  const up = a({ count: 2, lastDay: '2026-12-21' });
+  assert.equal(streakGrewToday(up, { peek: true }), true);
+  assert.equal(streakGrewToday(up, { peek: true }), true, 'peeking twice does not consume');
+  assert.equal(store['vp-flame-grew'], undefined);
+  assert.equal(streakGrewToday(up), true);
+  assert.equal(streakGrewToday(up), false, 'consumed');
+  assert.equal(streakGrewToday(up, { peek: true }), false);
+  assert.equal(streakGrewToday(a({ count: 3, lastDay: '2026-12-20' }), { peek: true }), false);
+  assert.equal(streakGrewToday(a({ count: 0, lastDay: '2026-12-21' }), { peek: true }), false);
 });

@@ -85,5 +85,5 @@ export function lessonTrail(app, { lesson, model, onStart, onBack }) {
   const goLabel = nowIndex < 0 || !started ? t('trailStart') : t('trailGo', nowIndex + 1);
   return h('section', { class: 'lesson-trail' },
     h('div', { class: 'trail' }, map, h('ol', { class: 'trail-stops' }, items)),
-    h('button', { type: 'button', class: 'btn btn-primary trail-go', onclick: () => onStart(start) }, goLabel));
+    h('button', { type: 'button', class: 'btn btn-chunky trail-go', onclick: () => onStart(start) }, goLabel));
 }

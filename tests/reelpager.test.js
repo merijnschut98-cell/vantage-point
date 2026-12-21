@@ -562,3 +562,23 @@ test('axis x: a late lostpointercapture of an old mouse drag does not end a new 
   assert.equal(pager.index(), 1);
   pager.destroy();
 });
+
+test('the answer sheet is stacked above the sticky reel row, and the pager block adds no second chunky look', () => {
+  const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  assert.match(css.match(/\n\.answer-sheet \{([^}]*)\}/)[1], /z-index: [1-9]/);
+  const at = css.indexOf('/* Deck pager */');
+  assert.ok(at > 0, 'the Deck pager marker exists');
+  const pager = css.slice(at);
+  assert.doesNotMatch(pager.slice(0, pager.indexOf('/* ---- v16')), /btn-chunky/);
+  assert.equal((css.match(/\n\.btn-chunky \{/g) || []).length, 1);
+});
+
+test('the shared chunky button grows with its label, and its focus ring shows on the answer sheet', () => {
+  const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  const body = css.match(/\n\.btn-chunky \{([^}]*)\}/)[1];
+  assert.match(body, /min-height: 56px/);
+  assert.doesNotMatch(body, /[^-]height: 56px/);
+  const ring = css.match(/\n\.answer-sheet \.btn-chunky:focus-visible \{([^}]*)\}/);
+  assert.ok(ring, 'a focus rule for the sheet button');
+  assert.match(ring[1], /outline-color: var\(--card\)/);
+});

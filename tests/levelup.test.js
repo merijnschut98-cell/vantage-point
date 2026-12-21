@@ -85,3 +85,39 @@ test('markLevelUpSeen keeps other modules', () => {
   const s = markLevelUpSeen(markLevelUpSeen(defaultState(), 'a'), 'b');
   assert.deepEqual(s.ui.levelUpSeen, { a: true, b: true });
 });
+
+// Ruling: the flame grows once per day, on the first screen that shows the rise.
+test('flame: a rise shown by the level-up uses up the day, home then shows it grown already', async () => {
+  setReduce(true);
+  const { streakFlame } = await import('../src/ui/deckhome.js');
+  const store = {};
+  const realLS = globalThis.localStorage;
+  globalThis.localStorage = { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } };
+  try {
+    const meta = metaOf('eng.gridbasics');
+    const base = defaultState();
+    const lessons = Object.fromEntries(meta.lessons.map((id) => [id, { passed: 1 }]));
+    const state = { ...base, streak: { count: 3, lastDay: '2026-12-21' }, courses: { ...base.courses, eng: { ...base.courses.eng, lessons } } };
+    const shown = [];
+    const { app } = mk(state);
+    levelUpStep(app, { meta, subject: 'eng', moduleId: 'eng.gridbasics', params: {}, lesson: {}, show: (n) => shown.push(n) }).wrap(() => {})();
+    assert.equal(find(shown[0], 'flame-grow').length, 1, 'the level-up grows it');
+    assert.equal(streakFlame(app).classList.contains('flame-grow'), false, 'home does not grow it a second time');
+    assert.equal(text(streakFlame(app).querySelector('.flame-n')), '3');
+  } finally { globalThis.localStorage = realLS; }
+});
+
+test('flame: a rise without a level-up grows once on home; a key from yesterday does not block today', async () => {
+  const { streakFlame } = await import('../src/ui/deckhome.js');
+  const store = { 'vp-flame-grew': '2026-12-20' };
+  const realLS = globalThis.localStorage;
+  globalThis.localStorage = { getItem: (k) => store[k] ?? null, setItem: (k, v) => { store[k] = v; } };
+  try {
+    const { app } = mk({ ...defaultState(), streak: { count: 2, lastDay: '2026-12-21' } });
+    assert.equal(streakFlame(app).classList.contains('flame-grow'), true);
+    assert.equal(streakFlame(app).classList.contains('flame-grow'), false);
+    // midnight: the next day the streak rises again and the old key no longer blocks it
+    const next = { ...app, today: () => '2026-12-22', state: { ...app.state, streak: { count: 3, lastDay: '2026-12-22' } } };
+    assert.equal(streakFlame(next).classList.contains('flame-grow'), true);
+  } finally { globalThis.localStorage = realLS; }
+});

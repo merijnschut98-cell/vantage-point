@@ -96,3 +96,34 @@ test('continueLine: reviews due say the status; a split lesson says what is left
   assert.match(continueLine(t, 'en', { reason: 'lesson', part: { index: 1, total: 4 } }, null, 0), /3 micro lessons are left/);
   assert.match(continueLine(t, 'en', { reason: 'lesson', part: { index: 3, total: 4 } }, null, 0), /One micro lesson is left/);
 });
+// Integration: the old due card counts only what the shelf does not, and says nothing made of shelf questions.
+const rv = (lesson, due = '2026-12-13') => ({ box: 1, due, lesson, subject: 'eng', lastSure: true });
+const shelfRv = (n) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`en|eng.gridbasics.basics#b${i}`, rv('eng.gridbasics.basics')]));
+const otherRv = (n) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`en|eng.flow.takt#a${i}`, rv('eng.flow.takt')]));
+test('course home: the due card count and its waiting line leave out the questions on the shelf', () => {
+  const s = { ...defaultState(), courseReviews: { ...shelfRv(2), ...otherRv(3) } };
+  const el = courseHome(fakeApp(s), 'eng');
+  assert.equal(el.querySelectorAll('.shelf-stack').length, 1);
+  const wrap = el.querySelector('.due-wrap');
+  assert.ok(wrap, 'the old card shows for the other module');
+  assert.match(wrap.textContent, /3 questions/);
+  assert.doesNotMatch(wrap.textContent, /5 questions/);
+  assert.equal(el.querySelectorAll('.due-more').length, 0, 'no "wait for tomorrow" line made of shelf questions');
+  assert.doesNotMatch(wrap.textContent, /wait for tomorrow/);
+});
+test('course home: only shelf questions due means no old card and no "enough for today" note', () => {
+  const el = courseHome(fakeApp({ ...defaultState(), courseReviews: shelfRv(2) }), 'eng');
+  assert.equal(el.querySelectorAll('.shelf-stack').length, 1);
+  assert.equal(el.querySelectorAll('.due-wrap, .due-quiet, .due-card').length, 0);
+});
+test('course home: lapsed and over-the-limit shelf questions do not leak into the old card', () => {
+  const lapsed = Object.fromEntries(Array.from({ length: 6 }, (_, i) => [`en|eng.gridbasics.basics#l${i}`, rv('eng.gridbasics.basics', '2026-09-01')]));
+  const el = courseHome(fakeApp({ ...defaultState(), courseReviews: { ...lapsed, ...otherRv(2) } }), 'eng');
+  const wrap = el.querySelector('.due-wrap');
+  assert.match(wrap.textContent, /2 questions/);
+  assert.equal(el.querySelectorAll('.due-more').length, 0);
+  const capped = { ...defaultState(), settings: { ...defaultState().settings, reviewCap: 10 }, courseReviews: { ...shelfRv(12), ...otherRv(3) } };
+  const el2 = courseHome(fakeApp(capped), 'eng');
+  assert.match(el2.querySelector('.due-wrap').textContent, /3 questions/);
+  assert.equal(el2.querySelectorAll('.due-more').length, 0);
+});

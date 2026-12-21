@@ -279,7 +279,7 @@ test('the last lesson of a reel module shows the level-up once, then Verder runs
   assert.equal(calls.length, 0, 'the level-up comes first');
   const lu = root.querySelector('.levelup');
   assert.ok(lu);
-  lu.querySelector('.btn-primary').click();
+  lu.querySelector('.btn-chunky').click();
   assert.equal(calls.length, 1, 'then the done view\'s own action');
   assert.equal(app.state.ui.levelUpSeen['eng.gridbasics'], true);
 });

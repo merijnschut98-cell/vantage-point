@@ -608,7 +608,7 @@ export function renderLesson(app, params, root) {
         let row = null;
         if (c.kind !== 'done') {
           const prevBtn = i > 0 ? h('button', { type: 'button', class: 'btn btn-quiet reel-prev', onclick: () => pager.prev() }, ico('chevron-left'), ' ', t('reelBack')) : null;
-          const nextBtn = h('button', { type: 'button', class: 'btn btn-primary btn-chunky reel-next', hidden: locked, onclick: () => pager.next() }, t('reelNext'));
+          const nextBtn = h('button', { type: 'button', class: 'btn btn-chunky reel-next', hidden: locked, onclick: () => pager.next() }, t('reelNext'));
           nextBtns[i] = nextBtn;
           row = h('div', { class: 'reel-row' }, prevBtn, nextBtn);
         }
