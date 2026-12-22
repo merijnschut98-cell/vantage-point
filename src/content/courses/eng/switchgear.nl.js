@@ -742,8 +742,8 @@ export default {
       recall: [
         {
           q: 'Een inkoper vraagt waarom netbeheerders jarenlang SF6-installaties kochten, terwijl dat gas zo slecht is voor het klimaat. Wat is het antwoord?',
-          options: ['Het is lichter dan lucht en blijft daardoor boven de contacten hangen', 'Het isoleert en dooft vlambogen extreem goed, dus installaties worden compact', 'Het breekt in de lucht snel af, dus de netbeheerder zag geen klimaatprobleem', 'De wet schreef SF6 jarenlang voor in MS-installaties'],
-          answer: 'Het isoleert en dooft vlambogen extreem goed, dus installaties worden compact',
+          options: ['Het is lichter dan lucht, dus een lek stijgt weg van de mensen in de buurt', 'Het isoleert en dooft vlambogen heel goed, dus installaties worden compact', 'Het breekt in de lucht snel af, dus netbeheerders zagen geen klimaatprobleem', 'Het was voor MS-installaties wettelijk verplicht, dus er was geen keuze'],
+          answer: 'Het isoleert en dooft vlambogen heel goed, dus installaties worden compact',
           why: 'SF6 isoleert veel beter dan lucht en dooft vlambogen goed, waardoor een installatie klein kan zijn. Het nadeel is het enorme broeikaseffect per kilo.',
         },
         {
@@ -905,8 +905,8 @@ export default {
       recall: [
         {
           q: 'Op een ring van enkele honderden klanten ontstaat een kabelstoring. Hoe verandert afstandsbediening in sleutelstations de klantminuten?',
-          options: ['De klantminuten veranderen weinig, omdat klanten pas terug zijn als de kabel gerepareerd is', 'De meeste klanten zijn in minuten terug in plaats van na uren, dus de klantminuten dalen sterk', 'Er komen minder storingen, maar de duur van een storing blijft gelijk', 'De winst zit bij de klant naast de fout; de rest van de ring blijft even lang zonder stroom'],
-          answer: 'De meeste klanten zijn in minuten terug in plaats van na uren, dus de klantminuten dalen sterk',
+          options: ['De stroom blijft uren weg tot de kabel gerepareerd is, dus de klantminuten veranderen weinig', 'De meeste aansluitingen zijn snel terug, niet na uren, dus de klantminuten dalen sterk', 'Er ontstaan veel minder kabelstoringen op de ring, dus de klantminuten dalen sterk', 'Schakelen op afstand bespaart maar een kort ritje, dus de klantminuten dalen weinig'],
+          answer: 'De meeste aansluitingen zijn snel terug, niet na uren, dus de klantminuten dalen sterk',
           why: 'Het bedrijfsvoeringscentrum schakelt het defecte stuk op afstand vrij, zodat de meeste klanten in minuten weer stroom hebben in plaats van na één à twee uur: veel minder klantminuten.',
         },
         {
@@ -1411,8 +1411,8 @@ export default {
       recall: [
         {
           q: 'Een spanningstransformator maakt van 10 kV zo’n 100 V. Waarom sluit je het relais niet gewoon direct op de 10 kV aan?',
-          options: ['Een relais meet stroom, dus de spanning wordt apart beveiligd', 'De netspanning is voor een relais te onnauwkeurig om te meten', 'De norm staat een relais op gelijkspanning toe', 'Relais en de mensen eromheen moeten met een veilige standaardwaarde werken'],
-          answer: 'Relais en de mensen eromheen moeten met een veilige standaardwaarde werken',
+          options: ['Een relais is gemaakt om stroom te meten, dus de spanning wordt apart beveiligd', 'De 100 V is voor meters die monteurs aflezen, dus het relais zelf kan 10 kV aan', 'Een relais werkt op gelijkspanning, dus 10 kV wisselspanning kan er niet op', 'Relais en monteurs moeten veilig zijn, dus krijgen ze een lage standaardwaarde'],
+          answer: 'Relais en monteurs moeten veilig zijn, dus krijgen ze een lage standaardwaarde',
           why: 'Een spanningstransformator schaalt de netspanning terug naar een veilige standaardwaarde, zodat relais en mensen eromheen niet met 10 kV in aanraking komen.',
         },
         {
@@ -1562,8 +1562,8 @@ export default {
       recall: [
         {
           q: 'Een relais hoger in het net, dichter bij de bron, is trager ingesteld dan het relais eronder. Wat is de prijs daarvan?',
-          options: ['Fouten dicht bij de bron, met de hoogste foutstroom, worden het langzaamst afgeschakeld', 'Het relais bij de bron schakelt af voordat de fout daar is aangekomen, dus te vroeg', 'De reservebeveiliging valt weg, zodat een fout in het net niet meer wordt afgeschakeld', 'De tijdtrap moet kleiner worden naarmate een relais hoger in het net staat'],
-          answer: 'Fouten dicht bij de bron, met de hoogste foutstroom, worden het langzaamst afgeschakeld',
+          options: ['Dicht bij de bron wordt gewacht, dus de zwaarste foutstromen lopen het langst', 'Het relais bij de bron ziet minder stroom, dus het merkt een fout te laat op', 'De reservebeveiliging van hogerop valt weg, dus een gemiste fout blijft in het net', 'De relais eronder moeten ook wachten, dus vlak bij een fout gaat het trager'],
+          answer: 'Dicht bij de bron wordt gewacht, dus de zwaarste foutstromen lopen het langst',
           why: 'Elke stap omhoog voegt een tijdtrap toe, dus het relais het dichtst bij de bron wacht het langst, terwijl fouten daar de hoogste stroom hebben. Dat is de prijs van tijdselectiviteit.',
         },
         {

@@ -742,8 +742,8 @@ export default {
       recall: [
         {
           q: 'A buyer asks why grid operators bought SF6 installations for years, while the gas is so bad for the climate. What is the answer?',
-          options: ['It is lighter than air and so stays above the contacts', 'It insulates and quenches arcs extremely well, so installations can be compact', 'It breaks down quickly in the air, so the operator saw no climate problem', 'The law prescribed SF6 for years in MV installations'],
-          answer: 'It insulates and quenches arcs extremely well, so installations can be compact',
+          options: ['It is lighter than air, so a leak rises away from the people working nearby', 'It insulates and quenches arcs very well, so installations can be compact', 'It breaks down quickly in the air, so operators saw no climate problem', 'It was required by law for MV installations, so there was no other choice'],
+          answer: 'It insulates and quenches arcs very well, so installations can be compact',
           why: 'SF6 insulates far better than air and quenches arcs well, so an installation can be small. The drawback is the huge greenhouse effect per kilo.',
         },
         {
@@ -905,8 +905,8 @@ export default {
       recall: [
         {
           q: 'A cable fault occurs on a ring of a few hundred customers. How does remote operation in key stations change the customer minutes?',
-          options: ['The customer minutes hardly change, because customers are back once the cable is repaired', 'Most customers are back in minutes instead of after hours, so the customer minutes drop sharply', 'There are fewer faults, but the duration of a fault stays the same', 'The gain is for the customer next to the fault; the rest of the ring stays out just as long'],
-          answer: 'Most customers are back in minutes instead of after hours, so the customer minutes drop sharply',
+          options: ['Power stays off for hours until the cable is repaired, so the customer minutes hardly change', 'Most connections are back fast, not hours later, so the customer minutes drop sharply', 'Far fewer cable faults occur on the ring, so the customer minutes drop sharply', 'Switching from a distance saves just a short drive, so the customer minutes drop little'],
+          answer: 'Most connections are back fast, not hours later, so the customer minutes drop sharply',
           why: 'The control room isolates the faulty section remotely, so most customers have power again in minutes instead of after one to two hours: far fewer customer minutes.',
         },
         {
@@ -1411,8 +1411,8 @@ export default {
       recall: [
         {
           q: 'A voltage transformer turns 10 kV into about 100 V. Why not connect the relay straight to the 10 kV?',
-          options: ['A relay measures current, so the voltage is protected separately', 'The network voltage is too inaccurate for a relay to measure', 'The standard allows a relay on direct voltage', 'Relays and the people around them must work with a safe standard value'],
-          answer: 'Relays and the people around them must work with a safe standard value',
+          options: ['A relay is built to measure current, so the voltage is guarded separately', 'The 100 V is for meters that staff read, so the relay itself could take 10 kV', 'A relay runs on direct voltage, so 10 kV alternating voltage cannot feed it', 'Relay and staff must be kept safe, so they are given a low standard value'],
+          answer: 'Relay and staff must be kept safe, so they are given a low standard value',
           why: 'A voltage transformer scales the network voltage down to a safe standard value, so relays and the people around them do not come into contact with 10 kV.',
         },
         {
@@ -1562,8 +1562,8 @@ export default {
       recall: [
         {
           q: 'A relay higher up in the grid, closer to the source, is set slower than the relay below it. What is the price of that?',
-          options: ['Faults close to the source, with the highest fault current, are cleared the slowest', 'The relay at the source trips before the fault has arrived there, so too early', 'The backup protection falls away, so a fault in the network is no longer cleared', 'The time step must get smaller the higher up a relay sits'],
-          answer: 'Faults close to the source, with the highest fault current, are cleared the slowest',
+          options: ['Near the source the relay waits, so the heaviest fault currents flow longest', 'The relay at the source sees less current, so it notices a fault too late', 'The backup from the next relay up is lost, so a missed fault stays in the grid', 'Relays lower down must wait too, so clearing right by a fault gets slower'],
+          answer: 'Near the source the relay waits, so the heaviest fault currents flow longest',
           why: 'Each step up adds a time step, so the relay nearest the source waits the longest, while faults there have the highest current. That is the price of time grading.',
         },
         {
