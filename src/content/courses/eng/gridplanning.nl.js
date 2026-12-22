@@ -259,16 +259,15 @@ export default {
       said: 'Wat engineers zeggen: “Het station heeft ruimte, maar die streng zit in de winterpiek op 95% en de spanning aan het eind zit al tegen de grens.”',
       recall: [
         {
-          q: 'Een kabel met een belastbaarheid van 400 A voert in de piek 340 A. Wat is de belasting, in %?',
-          number: 85,
-          tolerance: 1,
-          unit: '%',
-          hint: 'Deel de piekstroom door de belastbaarheid en maak er een percentage van.',
-          why: '340 / 400 = 0,85, dus 85% van de belastbaarheid.',
+          q: 'Vlak naast een bestaande kabel komen over een lang stuk meerdere zwaar belaste kabels te liggen. De klanten op die kabel blijven dezelfde. Wat moet de netplanner verwachten voor de belasting ervan?',
+          options: ['Die gaat omhoog, want de warme grond eromheen verlaagt de belastbaarheid', 'Die gaat omhoog, want de buurkabels duwen er extra stroom doorheen', 'Die blijft gelijk, want de belastbaarheid volgt uit doorsnede en grondsoort', 'Die blijft gelijk, want de klanten op die kabel vragen niet meer dan eerst'],
+          answer: 'Die gaat omhoog, want de warme grond eromheen verlaagt de belastbaarheid',
+          hint: 'Belasting vergelijkt de stroom met een grens. Wat bepaalt die grens bij een kabel?',
+          why: 'Belasting is de stroom in % van wat de kabel mag dragen. Belaste kabels ernaast warmen de grond op, dus de kabel raakt zijn eigen warmte slechter kwijt en zijn belastbaarheid daalt. Dezelfde stroom is dan een groter deel.',
         },
         {
           q: 'Een nieuwe aansluiting van 3 MVA op een 10 kV-streng vraagt zo’n 173 A. Wat betekent dat voor een gangbare aluminium MS-kabel van 250 tot 300 A?',
-          options: ['Het is weinig: nog geen kwart van wat de kabel draagt', 'Het is ruim meer dan de kabel kan dragen', 'Het is ruim de helft van wat de kabel continu kan dragen', 'Het is net te veel voor één kabel van 300 A'],
+          options: ['Het is weinig: nog geen kwart van wat de kabel continu kan dragen', 'Het is ruim meer dan de kabel kan dragen', 'Het is ruim de helft van wat de kabel continu kan dragen', 'Het is net te veel voor één kabel van 300 A'],
           answer: 'Het is ruim de helft van wat de kabel continu kan dragen',
           why: 'Zo’n 173 A is ruim de helft van 250 tot 300 A: één aansluiting neemt dan al een flink deel van de belastbaarheid van de streng.',
         },
@@ -1094,16 +1093,15 @@ export default {
       said: 'Wat engineers zeggen: “Op papier is hij half leeg, maar dat is onze N-1-reserve. Die kunnen we alleen non-firm uitgeven.”',
       recall: [
         {
-          q: 'Een station heeft drie trafo’s van 25 MVA. Wat is onder N-1 de vaste capaciteit, in MVA?',
-          number: 50,
-          tolerance: 0.5,
-          unit: 'MVA',
-          hint: 'Haal de grootste trafo eraf en tel op wat overblijft.',
-          why: 'Valt er één uit, dan moeten de andere twee de belasting dragen: 2 × 25 = 50 MVA.',
+          q: 'Een station heeft één grote trafo en een veel kleinere. Een collega zegt: de grote laat zien hoe sterk het station is, dus de vaste capaciteit is wat die kan dragen. Hoe beoordeel je dat?',
+          options: ['Terecht: valt de kleine uit, dan neemt de grote over, dus reken met wat die draagt', 'Terecht: de grote doet het meeste werk, dus die bepaalt wat het station aankan', 'Onjuist: op een gewone dag draaien ze samen, dus reken met het vermogen van beide', 'Onjuist: de grote kan zelf ook uitvallen, dus reken met wat de kleine dan draagt'],
+          answer: 'Onjuist: de grote kan zelf ook uitvallen, dus reken met wat de kleine dan draagt',
+          hint: 'Stel je de ene uitval voor die dit station het hardst raakt.',
+          why: 'Vaste capaciteit is wat het station levert als het grootste component eruit ligt. Hier kan juist de grote trafo uitvallen, en dan moet de kleine de belasting alleen dragen.',
         },
         {
           q: 'Waarom plant een netbeheerder gepland onderhoud op momenten met weinig belasting?',
-          options: ['Omdat monteurs bij weinig belasting sneller en veiliger kunnen werken', 'Omdat de reserve dan even ontbreekt en een uitval dan minder gevolgen heeft', 'Omdat N-1 op drukke momenten niet van toepassing is', 'Omdat de wet gepland onderhoud op drukke momenten verbiedt'],
+          options: ['Omdat monteurs bij weinig belasting een stuk sneller en veiliger kunnen werken', 'Omdat de reserve dan even ontbreekt en een uitval dan minder gevolgen heeft', 'Omdat N-1 op drukke momenten niet van toepassing is', 'Omdat de wet gepland onderhoud op drukke momenten verbiedt'],
           answer: 'Omdat de reserve dan even ontbreekt en een uitval dan minder gevolgen heeft',
           why: 'Tijdens gepland werk draai je vaak zonder reserve. Valt er dan iets uit, dan zijn de gevolgen bij weinig belasting kleiner.',
         },
@@ -2262,12 +2260,11 @@ export default {
       said: 'Wat engineers zeggen: “We kunnen ze morgen aansluiten als ze een tijdsafhankelijk contract tekenen en tussen vijf en acht van het net af blijven.”',
       recall: [
         {
-          q: 'Een zonnepark van 14 MWp (14 MW piekvermogen aan panelen) wordt aangesloten op de helft van zijn piekvermogen. Wat is het aansluitvermogen, in MW?',
-          number: 7,
-          tolerance: 0.1,
-          unit: 'MW',
-          hint: 'Neem de helft van het piekvermogen.',
-          why: 'De helft van 14 MW is 7 MW; wat je verliest door de pieken af te toppen is weinig.',
+          q: 'Twee zonneparken met dezelfde panelen hangen aan één streng. Park A is afgetopt. Park B is aangesloten op het volle piekvermogen en regelt op verzoek terug, tegen vergoeding. Op een heldere middag heeft de streng ruimte over. Wat gebeurt er?',
+          options: ['Beide leveren volop, want terugregelen speelt pas als het net vol zit', 'Beide blijven begrensd, want zo’n afspraak geeft een park vooraf een vast plafond', 'A levert volop, terwijl B wacht, want B mag pas invoeden na een verzoek', 'B levert volop, terwijl A begrensd blijft, want de grens van A staat vast'],
+          answer: 'B levert volop, terwijl A begrensd blijft, want de grens van A staat vast',
+          hint: 'Bedenk wanneer elk van de twee regelingen effect heeft.',
+          why: 'Aftoppen is een vaste vorm van terugregelen: de kleinere aansluiting houdt park A ook tegen als de streng ruimte heeft. Park B regelt terug als erom gevraagd wordt, dus bij ruimte op de streng kan het volop leveren.',
         },
         {
           q: 'Waar wordt GOPACS vooral voor gebruikt?',
@@ -2433,12 +2430,11 @@ export default {
       said: 'Wat engineers zeggen: “Een batterij helpt als wij hem om vijf uur kunnen sturen. Jaagt hij op prijzen, dan is het gewoon weer een grote aansluiting.”',
       recall: [
         {
-          q: 'Een thuisbatterij van 6 kW / 12 kWh is helemaal vol. Hoeveel uur kan hij vol vermogen leveren?',
-          number: 2,
-          tolerance: 0.1,
-          unit: 'uur',
-          hint: 'Deel de energie in kWh door het vermogen in kW.',
-          why: '12 kWh / 6 kW = 2 uur.',
+          q: 'Achter een knelpunt staat een batterij met veel MWh, maar met een bescheiden vermogen in MW. Op een avond komt de kabel korte tijd boven zijn grens, met veel meer MW dan het vermogen van de batterij. Wat moet de netplanner verwachten?',
+          options: ['De overbelasting is gedekt, want met zoveel MWh kan hij even meer vermogen leveren', 'De overbelasting is gedekt, want zo’n korte tijd vraagt weinig van zijn MWh', 'Een deel van de overbelasting blijft, want de batterij levert niet sneller dan zijn MW', 'Een deel van de overbelasting blijft, want een batterij reageert te traag op zo’n korte piek'],
+          answer: 'Een deel van de overbelasting blijft, want de batterij levert niet sneller dan zijn MW',
+          hint: 'Vraag je af waar elk van de twee getallen van de batterij een grens aan stelt.',
+          why: 'MW is hoe snel de batterij kan leveren en MWh is hoeveel erin past. Veel opgeslagen energie maakt dat tempo niet hoger, dus wat boven zijn MW uitkomt blijft op de kabel staan.',
         },
         {
           q: 'Een netbeheerder wil een avondpiek van vier uur met een batterij opvangen. Waar moet hij vooral op letten bij de keuze?',
