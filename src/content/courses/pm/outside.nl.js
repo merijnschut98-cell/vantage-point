@@ -613,7 +613,7 @@ export default {
             "Geloofwaardigheid, wat je zegt en weet",
             "Eigenbelang, je aandacht voor jezelf",
             "Betrouwbaarheid, wat je blijft doen",
-            "Nabijheid, veiligheid die men voelt"
+            "Nabijheid, veilig je verhaal kwijt kunnen"
           ],
           "answer": "Eigenbelang, je aandacht voor jezelf",
           "why": "Hoe meer je op jezelf gericht lijkt, hoe meer het geloofwaardigheid, betrouwbaarheid en nabijheid tenietdoet."
@@ -3143,11 +3143,11 @@ export default {
           "q": "In het plan van een leverancier voor een nieuw ordersysteem wordt het ontwerp in maart goedgekeurd, en daarna valt er niets te controleren tot de generale repetitie van de livegang in augustus. Tussendoor krijg je statusrapporten. Volgens de leverancier heeft eerder controleren geen zin, omdat de onderdelen pas aan het eind samenkomen. Waar vraag je om?",
           "options": [
             "Maandelijks per module een ontwerpdocument, getekend door hun teamleider",
-            "Binnen een paar weken één ordersoort van begin tot eind, met echte data",
+            "Snel één ordersoort werkend van begin tot eind, getoond met echte data",
             "Om de twee weken een demo van de nieuwe schermen, met hun voorbeelddata",
             "Een extra repetitie in juni met echte data, en nu al getekende criteria"
           ],
-          "answer": "Binnen een paar weken één ordersoort van begin tot eind, met echte data",
+          "answer": "Snel één ordersoort werkend van begin tot eind, getoond met echte data",
           "why": "Een dunne versie van één ordersoort, van begin tot eind op echte data, laat binnen een paar weken zien of de onderdelen passen. Documenten en schermen met voorbeelddata kunnen kloppen terwijl de koppelingen falen, en na een repetitie in juni is er weinig hersteltijd.",
           "hint": "Wat kan er nog misgaan nadat zo’n controle is geslaagd?"
         },
