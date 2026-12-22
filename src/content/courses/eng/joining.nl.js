@@ -898,11 +898,15 @@ export default {
       said: 'Wat engineers zeggen: “Niet zomaar de stroom opdraaien. Check eerst de kappenfrees. Als de kappen uitgepaddenstoeld zijn, breed en plat, krijg je met meer ampère alleen maar spatten en een zwakker punt.”',
       recall: [
         {
-          q: 'De dunste plaat in een puntgelaste verbinding is 2,25 mm dik. Met de vuistregel lensdiameter ≥ 4√t: wat is de minimale lensdiameter, in mm?',
-          number: 6,
-          tolerance: 0.05,
-          unit: 'mm',
-          why: '√2,25 = 1,5; 4 × 1,5 = 6 mm.',
+          q: 'De puntlassen van jullie bedrijf halen al jaren de gangbare vuistregel voor de lensmaat. Volgende maand maken jullie een onderdeel van dezelfde platen voor een andere autofabrikant. Een collega zegt dat de lassen al goedgekeurd zijn. Wat vind jij?',
+          options: [
+            'Akkoord: dezelfde platen vragen bij een andere klant geen grotere lens',
+            'Akkoord: onze breekproeven tonen al dat deze lassen goed zijn, wie ook koopt',
+            'Nog niet: hun ondergrens kan hoger liggen, dus leg die naast onze lenzen',
+            'Nog niet: verhoog eerst de stroom, zodat de lenzen wat maat over hebben',
+          ],
+          answer: 'Nog niet: hun ondergrens kan hoger liggen, dus leg die naast onze lenzen',
+          why: '4√t is een gangbare vuistregel en autobouwers verschillen: sommige eisen 5√t. Lenzen die jouw grens haalden, kunnen voor hen te klein zijn, dus kijk eerst wat zij eisen. Zomaar de stroom verhogen geeft kans op uitspatten.',
         },
         {
           q: 'Een puntlasser verhoogt de lasstroom met 10%; weerstand en lastijd blijven gelijk. Wat gebeurt er met de warmte in het punt?',
@@ -910,7 +914,7 @@ export default {
             'De warmte neemt met hetzelfde percentage toe',
             'Sneller dan de stroom: die telt in het kwadraat',
             'Ze neemt af, want meer stroom koelt het metaal',
-            'Ze blijft gelijk, want de tijd verandert niet',
+            'Ze blijft gelijk, want de lastijd verandert niet',
           ],
           answer: 'Sneller dan de stroom: die telt in het kwadraat',
           why: 'Warmte is stroom in het kwadraat maal weerstand maal tijd. Een kleine stijging van de stroom geeft daardoor een grotere stijging van de warmte.',
@@ -2144,11 +2148,15 @@ export default {
       said: 'Wat engineers zeggen: “Het is EXC2, dus niveau C, tenzij de tekening anders zegt. De spec vraagt tien procent UT op de trekbelaste stuiklassen; keurt er één af, dan testen we meer werk van die lasser.”',
       recall: [
         {
-          q: 'Een project heeft 240 stompe lassen; de specificatie vraagt 20% ultrasoon onderzoek. Hoeveel lassen worden er getest?',
-          number: 48,
-          tolerance: 0.5,
-          unit: 'lassen',
-          why: '0,20 × 240 = 48 lassen.',
+          q: 'Je plant het ultrasoon onderzoek voor een brug in een hogere uitvoeringsklasse dan de hal die je hiervoor bouwde. Een collega zegt: test hetzelfde percentage van de lassen als bij de hal. Wat doe je?',
+          options: [
+            'Opnieuw opzoeken: bij deze klasse en lassoorten hoort een eigen percentage',
+            'Overnemen: het kwaliteitsniveau bepaalt het percentage, welk werk het ook is',
+            'Opnieuw opzoeken: het ISO 9712-niveau van de onderzoeker bepaalt dat percentage',
+            'Verdubbelen: een hogere klasse vraagt twee keer zoveel en dat volstaat',
+          ],
+          answer: 'Opnieuw opzoeken: bij deze klasse en lassoorten hoort een eigen percentage',
+          why: 'EN 1090-2 legt het extra onderzoek vast per lassoort en uitvoeringsklasse, als percentage van de lassen. De getallen voor dit werk staan in de projectspecificatie, dus lees ze daar en neem ze niet over van het vorige werk.',
         },
         {
           q: 'Wie bepaalt aan welk ISO 5817-kwaliteitsniveau een las moet voldoen?',
@@ -2771,19 +2779,23 @@ export default {
       said: 'Wat engineers zeggen: “Het gereedschap zegt vijftig newtonmeter, prima, maar wat is de klemkracht, de echte voorspanning? Iemand heeft die bouten geolied, dus we zitten er ver boven.”',
       recall: [
         {
-          q: 'De nominale voorspanning van een verbinding is 25 kN. Bij aandraaien op moment spreidt de voorspanning zo’n ±25% rond die waarde. Wat is de laagste voorspanning die je kunt krijgen, in kN?',
-          number: 18.75,
-          tolerance: 0.3,
-          unit: 'kN',
-          why: '25 × 0,75 = 18,75 kN.',
+          q: 'Jullie willen minder spreiding in de voorspanning en gaan de wrijving in de draad nauwkeurig beheersen. Het vlak onder de boutkop blijft zoals het is, want de kop rust daar alleen op. Wat zeg je?',
+          options: [
+            'Genoeg: de draad doet het klemwerk, dus die wrijving bepaalt de voorspanning',
+            'Niet genoeg: het vlak onder de boutkop slokt nog meer moment op dan de draad',
+            'Genoeg: de kop glijdt daar maar wat, en het sleutelmoment dekt dat al',
+            'Niet genoeg: een ruw vlak onder de kop geeft meer grip en zo meer voorspanning',
+          ],
+          answer: 'Niet genoeg: het vlak onder de boutkop slokt nog meer moment op dan de draad',
+          why: 'Ongeveer de helft van het moment gaat op aan wrijving onder de kop, meer dan de 40% in de draad. Een verandering van dat vlak verandert dus de voorspanning bij hetzelfde moment, dus beheers dat ook.',
         },
         {
           q: 'Welke uitspraak over aanhaalmoment en klemkracht klopt?',
           options: [
             'Hetzelfde moment kan heel verschillende klemkrachten geven door wrijving',
-            'Hetzelfde moment geeft dezelfde klemkracht op iedere bout van die maat',
-            'Een hoger moment geeft een lagere klemkracht door de wrijving',
-            'De klemkracht volgt uit de sterkteklasse, niet uit wrijving',
+            'Hetzelfde moment geeft dezelfde klemkracht op iedere bout van dezelfde maat',
+            'Een hoger moment geeft een lagere klemkracht, want de wrijving stijgt mee',
+            'De klemkracht volgt uit de sterkteklasse van de bout, niet uit wrijving',
           ],
           answer: 'Hetzelfde moment kan heel verschillende klemkrachten geven door wrijving',
           why: 'Het grootste deel van het moment gaat verloren aan wrijving onder de kop en in de draad, en die wrijving verschilt per bout. Hetzelfde moment kan dus heel verschillende voorspanningen geven.',
@@ -3432,11 +3444,15 @@ export default {
       said: 'Wat engineers zeggen: “Lijm is top op afschuiving, maar deze verbinding pelt open bij een crash, één rand trekt omhoog. Zet een klinknagel aan elk eind van de rups om het pellen te stoppen.”',
       recall: [
         {
-          q: 'Een overlappende lijmverbinding (twee strips over elkaar) heeft een overlap van 25 mm × 20 mm. De afschuifsterkte van de lijm is 20 MPa, dat is 20 N per mm². Neem aan dat de belasting zich gelijk over de hele overlap verdeelt. Welke belasting kan hij ongeveer op afschuiving dragen, in kN?',
-          number: 10,
-          tolerance: 0.2,
-          unit: 'kN',
-          why: '25 × 20 = 500 mm²; 500 × 20 N/mm² = 10.000 N = 10 kN.',
+          q: 'Een naamplaatje dat op een machinekap is gelijmd, komt steeds los: mensen pakken één uiteinde en trekken het van de kap. Een collega stelt een langer plaatje voor, even breed, voor meer lijmvlak. Wat verwacht je?',
+          options: [
+            'Veel sterker: door meer lijmvlak krijgt ieder stukje minder te dragen',
+            'Amper sterker: de trek komt nog op een dun lijntje aan de rand terecht',
+            'Veel sterker: het dunne lijntje aan de rand groeit met de lengte van het plaatje',
+            'Amper sterker: lijm hecht maar weinig op metaal, hoe lang het plaatje ook is',
+          ],
+          answer: 'Amper sterker: de trek komt nog op een dun lijntje aan de rand terecht',
+          why: 'Eén uiteinde lostrekken is afpellen: de belasting zit op een dun lijntje aan de rand die opengaat, dus extra lengte daarachter helpt nauwelijks. Een langer lijmvlak helpt vooral bij afschuiven, waar het hele vlak samen draagt.',
         },
         {
           q: 'Bij welk soort belasting is een lijmverbinding het zwakst?',
