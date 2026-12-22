@@ -4,7 +4,7 @@ export default {
   lessons: [
     {
       id: 'perf.data.record',
-      gist: 'A KPI is added up from single records; start from the number you need and work back to the fields.',
+      gist: 'A KPI is built from single records; start from the number you need and work back to the fields.',
       title: 'What do you record?',
       pre: [
         {
@@ -19,7 +19,7 @@ export default {
           id: 'rows',
           title: 'From number to record',
           teach: [
-            'A KPI (a number you follow the work with) does not fall from the sky. It is added up from records: single lines that someone or something has stored. Behind “92% on time” there is a list of deliveries, and for each one you can say: on time or not.\n\nIf an engineer asks how you got to 92%, you must be able to show that list.',
+            'A KPI (a number you use to follow the work) does not fall from the sky. It is built from records: single lines that someone or something has stored. Behind “92% on time” there is a list of deliveries, and for each one you can say: on time or not.\n\nIf an engineer asks how you got to 92%, you must be able to show that list.',
             'So start at the end. Which number do you need, and which decision hangs on it? Then work back: what must be written for each case to make that number?\n\nDouglas Hubbard (How to Measure Anything) points out that organisations often measure the wrong things. If you work back from the question, you know why every item is there.',
           ],
           why: [
@@ -110,7 +110,7 @@ export default {
         {
           kind: 'all',
           q: 'A grid operator reports that 80% of faults were fixed within four hours. Which questions can you not answer with that percentage alone? Select all that apply.',
-          options: ['Which faults took longer than four hours?', 'What percentage was fixed within four hours?', 'Where were the faults that took too long?', 'What percentage took longer than four hours?', 'Does it hold up if a colleague recounts it?'],
+          options: ['Which faults took longer than four hours?', 'What percentage was fixed within four hours?', 'What percentage took longer than four hours?', 'Where were the faults that took too long?', 'Does it hold up if a colleague recounts it?'],
           answers: ['Which faults took longer than four hours?', 'Where were the faults that took too long?', 'Does it hold up if a colleague recounts it?'],
           why: 'Which, where and recounting need the single records. Within or over four hours already follows from the percentage itself.',
         },
@@ -119,7 +119,7 @@ export default {
           q: 'Match each question to what one record must then be.',
           pairs: [
             ['How often does the press stop?', 'One stop'],
-            ['How often does a technician return?', 'One visit'],
+            ['How often does a customer have to call again?', 'One call'],
             ['Which deliveries were late?', 'One order line'],
             ['How fast is a fault fixed?', 'One fault'],
           ],
@@ -128,7 +128,7 @@ export default {
         {
           kind: 'all',
           q: 'A grid operator wants to know what share of technician visits starts on the agreed day. Which fields are needed for each visit? Select all that apply.',
-          options: ['The technician’s travel time', 'A number for the visit', 'The agreed day', 'The name of the team leader', 'The day the visit started', 'Whether the customer was satisfied with the visit'],
+          options: ['The technician’s travel time', 'The name of the team leader', 'A number for the visit', 'The agreed day', 'Whether the customer was satisfied with the visit', 'The day the visit started'],
           answers: ['A number for the visit', 'The agreed day', 'The day the visit started'],
           why: 'Which visit, when agreed and when started: the number follows from those. The rest answers a different question.',
         },
@@ -136,7 +136,7 @@ export default {
       situation: {
         scene: 'At a parts manufacturer (made-up example) the shift leader in injection moulding writes one figure on the board every Friday: “breakdown hours this week”. He estimates it from memory. The plant manager now wants to know which machine costs the most time.',
         ask: 'What do you propose to the shift leader?',
-        model: 'I would say that his weekly figure cannot be taken apart any more, and ask whether we can note it per stop for four weeks: which machine, which day, how many minutes. No more fields. After four weeks we add up per machine, and he still has his weekly figure too.',
+        model: 'I would say that his weekly figure cannot be taken apart any more, and ask whether we can note every stop for four weeks: which machine, which day, how many minutes. No more fields. After four weeks we add up per machine, and he still has his weekly figure too.',
         rubric: [
           'Explains that the weekly total cannot answer the question per machine',
           'Proposes one record per stop with machine, date and duration',
@@ -179,7 +179,7 @@ export default {
           id: 'existing',
           title: 'First look at what exists',
           teach: [
-            'Before you ask anyone to fill in something new, look at what already exists: a logbook, counters on the machine, work orders, time stamps in the system, the note at handover. Walk along for a shift and check whether it really gets filled in. A column that stays half empty is one you do not have.\n\nWhat follows is practical experience. We found no controlled research on these steps.',
+            'Before you ask anyone to fill in something new, look at what already exists: a logbook, counters on the machine, work orders, time stamps in the system, the note at handover. Walk along for a shift and check whether it really gets filled in. A logbook column that stays half empty is in fact one you do not have.\n\nWhat follows is practical experience. We found no controlled research on these steps.',
           ],
           why: [
             'A form says what was intended. Only on the floor do you see what ends up in it, and what you already have nobody needs to write twice.',
@@ -207,7 +207,7 @@ export default {
           id: 'reasons',
           title: 'A short list of reasons',
           teach: [
-            'For the “why” you give a short list of reasons in the crew’s own words, to tick. Choose reasons so that only one fits, and so that each reason has someone who can do something about it.\n\nAdd “other”, with a few words of explanation. If the same thing keeps turning up there, make it a reason of its own.',
+            'For the “why” you give a short list of reasons in the crew’s own words, to tick. Choose reasons so that only one fits each stop, and so that each reason has someone who can do something about it.\n\nAdd “other”, with a few words of explanation. If the same thing keeps turning up there, make it a reason of its own.',
             'A sheet like this, where you put ticks or tally marks, is called a check sheet; the lesson on data tools in Engineering shows more of them. For a one-off baseline in a project there is the data collection plan from the Measure module. This is about something that runs every week.',
           ],
           why: [
@@ -226,7 +226,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Example at a parts manufacturer (made up). The crew in the press shop wants to know where the downtime is. Together with the operators you make this sheet for one shift:\n\nMachine | Minutes | Reason\nPress 1 | 15 | no material\nPress 3 | 40 | breakdown\nPress 2 | 10 | changeover\n\nThe reasons on the sheet: no material, changeover, breakdown, waiting for quality, other. The operator ticks when restarting. The shift leader watches over the sheet: halfway through the shift he checks that it is being filled in.',
+            text: 'Example at a parts manufacturer (made up). The crew in the press shop wants to know where the downtime is. Together with the operators you make this sheet for one shift:\n\nMachine | Minutes | Reason\nPress 1 | 15 | no material\nPress 3 | 40 | breakdown\nPress 2 | 10 | changeover\n\nThe date and shift are at the top. The reasons are at the bottom: no material, changeover, breakdown, waiting for quality, other. At every restart the operator fills in one line: press, minutes and a reason from that list. The shift leader watches over the sheet: halfway through the shift he checks that it is being filled in.',
           },
           ask: ['r2', 'c1'],
         },
@@ -263,7 +263,7 @@ export default {
       recall: [
         {
           q: 'A maintenance manager wants to follow waiting time for parts and has a new form ready. What do you do before he hands it out?',
-          options: ['You have the quality department check the layout of the form', 'You check what work orders and the stores system already keep on this', 'You ask the technicians whether they think it is a useful form to have', 'You agree with him beforehand which target the waiting time has to reach'],
+          options: ['You have the quality department check the layout of the form', 'You check what work orders and the stores system already keep on this', 'You ask the technicians whether they find the new form useful and clear', 'You agree with him beforehand which target the waiting time has to reach'],
           answer: 'You check what work orders and the stores system already keep on this',
           why: 'Request and issue may already be stored with a time stamp. Then the form needs to ask far less, or nothing.',
         },
@@ -275,7 +275,7 @@ export default {
         },
         {
           q: 'A team leader puts “production problem” on the list of reasons for stops. What is wrong with that?',
-          options: ['It is too short, because a reason has to be written out as a full sentence', 'It sounds negative, so operators would rather not tick it', 'It turns up too often for anyone to be able to make a total of it later on', 'It points to nobody who can act on it, and almost anything fits under it'],
+          options: ['It does not say on which machine and for which product it happened', 'It sounds negative, so operators would rather not tick it', 'Nothing, because with such a broad reason an operator will rarely pick wrongly', 'It points to nobody who can act on it, and almost anything fits under it'],
           answer: 'It points to nobody who can act on it, and almost anything fits under it',
           why: 'A reason that everything fits under will end up on top and say nothing. Split it into reasons someone can get to work on.',
         },
@@ -291,21 +291,21 @@ export default {
           options: ['Remind the crew at the start of the day for a few weeks that filling in is compulsory', 'Make filling in part of the yearly performance review of the operators', 'Show what happened with the earlier lines and tackle one reason together', 'Put the crews in a ranking by the number of lines filled in'],
           answer: 'Show what happened with the earlier lines and tackle one reason together',
           close: 'Remind the crew at the start of the day for a few weeks that filling in is compulsory',
-          why: 'A reminder works briefly. People keep filling in when they notice their lines change something; pressure or a ranking mostly invites padding.',
+          why: 'A reminder works briefly. People keep filling in when they notice their lines change something; pressure or a ranking mostly gets boxes filled, not reliable lines.',
         },
       ],
       practice: [
         {
           kind: 'all',
           q: 'A crew is going to follow changeover times. Where can you already find data before you ask for anything new? Select all that apply.',
-          options: ['Counters and time stamps on the machine', 'The target for changeover times on the board', 'The handover book of the shifts', 'A form you still have to design', 'Work orders in the maintenance system'],
+          options: ['The target for changeover times on the board', 'Counters and time stamps on the machine', 'The handover book of the shifts', 'The work instruction for changeovers', 'Work orders in the maintenance system'],
           answers: ['Counters and time stamps on the machine', 'The handover book of the shifts', 'Work orders in the maintenance system'],
-          why: 'Those three are recording something already. A target and an empty form hold no data yet.',
+          why: 'Those three are recording something already. A target and a work instruction say what was intended, not what happened.',
         },
         {
           kind: 'all',
           q: 'After the first week many lines say “other”. What do you do? Select all that apply.',
-          options: ['Read the explanations on those lines', 'Take “other” off the list', 'Turn what keeps coming back into a reason of its own', 'Add a separate reason per explanation', 'Ask the crew which reason they missed'],
+          options: ['Take “other” off the list', 'Read the explanations on those lines', 'Add a separate reason per explanation', 'Turn what keeps coming back into a reason of its own', 'Ask the crew which reason they missed'],
           answers: ['Read the explanations on those lines', 'Turn what keeps coming back into a reason of its own', 'Ask the crew which reason they missed'],
           why: 'The explanations and the crew tell you what the list is missing. Without “other”, or with a reason per explanation, you can no longer count.',
         },
@@ -324,7 +324,7 @@ export default {
       situation: {
         scene: 'At a grid operator (made-up example) the team leader of a maintenance crew has made a form with fourteen fields to follow waiting time. Everyone has to start using it on Monday. One technician rolls his eyes.',
         ask: 'What do you say to the team leader?',
-        model: 'I would say it is good that he wants to see the waiting time, and then ask per field: what will we do differently if we know this? I would first look at what the work orders already give, cut the rest down to a few fields and a short list of reasons, and try it first for one shift with two technicians.',
+        model: 'I would say: good that you want to see the waiting time. Then I ask per field: what will we do differently if we know this? I would first look at what the work orders already give, cut the rest down to a few fields and a short list of reasons, and try it first for one shift with two technicians.',
         rubric: [
           'First looks at what is already recorded',
           'Cuts the number of fields with a test per field',
@@ -357,7 +357,7 @@ export default {
       pre: [
         {
           q: 'You want to know what a maintenance technician most often has to wait for. The system does not record it. What is a sensible first step?',
-          options: ['Have technicians tally briefly, for a few weeks, what they wait for', 'Have technicians record their working day and waiting in the system by the minute', 'Wait until the system has been changed and can track this itself', 'Have the planner estimate the causes and put those on the board'],
+          options: ['Have technicians tally briefly, for a few weeks, what they wait for', 'Have technicians record their whole working day and waiting time by the minute from now on', 'Wait until the system has been changed and can track this itself', 'Have the planner estimate the causes and put those on the board'],
           answer: 'Have technicians tally briefly, for a few weeks, what they wait for',
           why: 'A short, bounded collection gives an answer without a lasting burden. The rest takes long, costs too much or is a guess.',
         },
@@ -367,7 +367,7 @@ export default {
           id: 'ways',
           title: 'Three ways',
           teach: [
-            'You can get data in three ways. From a system: you pull out what has already been booked. Automatically: a machine or sensor measures by itself. By hand: someone notes or tallies.\n\nThe lesson on machine data in Engineering sums it up: machines are good at when and how long, people are needed for the why.',
+            'You can get data in three ways. From a system: you pull out what has already been booked. Automatically: a machine or sensor measures by itself. By hand: someone notes or tallies.\n\nThe lesson on machine data in Engineering sums it up: machines are good at when and how long, people are needed for the why. The sample in the title is a different choice: how many cases you look at. That comes next.',
             'Choose on three things: what is the number for, what does it cost people, and what can go wrong? A system is cheap, but follows its own definition and only knows what was booked. Automatic is precise on time, but needs setting up and does not see the cause. By hand follows your definition, but costs time every time and gets forgotten or made to look better.',
           ],
           why: [
@@ -385,7 +385,7 @@ export default {
           title: 'Everything or a sample',
           teach: [
             'You do not always need to record everything. A sample (part of the cases) is often enough if you want to know roughly how big something is or what happens most. You need everything when each case asks for action, such as a safety incident, or when a customer or the law requires it.',
-            'Draw the sample so that every case has a chance. Not only the day shift, not only quiet moments, not whatever lies on top. Drawing lots works, or every so-many-th in order of arrival. Watch that this step does not fall in with a fixed rhythm, so that you keep hitting the same weekday.',
+            'Draw the sample so that every case has a chance. Not only the day shift, not only quiet moments, not whatever lies on top. Drawing lots works, or every so-many-th in order of arrival. Watch that this step does not fall in with a fixed rhythm, or you will keep hitting the same weekday.',
           ],
           why: [
             'The purpose decides whether a missed case can do harm. For a picture of the whole it cannot; for something you must act on case by case it can.',
@@ -444,7 +444,7 @@ export default {
         },
         {
           q: 'A grid operator wants to know how often technicians are missing a part during a visit. Noting every visit is too much. Which sample gives the best picture?',
-          options: ['The visits of the two technicians who usually record the most neatly of the team', 'The visits that fall on a Monday, because planning is quietest then', 'The visits that a technician himself thinks are worth the effort of noting', 'Every seventh visit in the planning, across all technicians and weekdays'],
+          options: ['The visits of the two technicians who usually record the most neatly', 'The visits that fall on a Monday, because planning is quietest then', 'The visits that a technician himself thinks are worth the effort of noting', 'Every seventh visit in the planning, across all technicians and weekdays'],
           answer: 'Every seventh visit in the planning, across all technicians and weekdays',
           why: 'That way every visit has a chance. The other three select by technician, day or own judgement, and that colours the outcome.',
         },
@@ -475,8 +475,8 @@ export default {
         {
           kind: 'all',
           q: 'For which questions are minutes rounded to five good enough? Select all that apply.',
-          options: ['Which of our four presses is down by far the longest?', 'Did the changeover go from eight to six minutes?', 'Is our downtime mostly breakdowns or waiting for material?', 'How often does the belt stop for less than a minute?'],
-          answers: ['Which of our four presses is down by far the longest?', 'Is our downtime mostly breakdowns or waiting for material?'],
+          options: ['Did changing a roll go from seven to five minutes?', 'Which of our three loading doors has by far the most waiting time?', 'Is our downtime mostly breakdowns or waiting for material?', 'How often does the belt stop for less than a minute?'],
+          answers: ['Which of our three loading doors has by far the most waiting time?', 'Is our downtime mostly breakdowns or waiting for material?'],
           why: 'Large differences survive rounding. A difference of two minutes and stops under a minute disappear in it.',
         },
         {
@@ -494,7 +494,7 @@ export default {
       situation: {
         scene: 'At a grid operator (made-up example) the manager wants to know why fault crews are sometimes on the road for a long time. He proposes that all technicians from now on enter every trip with start, end and reason in an app, with no end date.',
         ask: 'What do you advise?',
-        model: 'I would ask what he wants to use it for. Start and end times of trips are probably already in the planning or the vehicles; we take them from there. We ask for the reason only on a sample of the long trips, with a short list, spread over crews and shifts, and we agree now that it stops after six weeks.',
+        model: 'I would ask what he wants to use it for. Start and end times of trips are probably already in the planning; we take them from there. We do not use gps data from the vans without talking to the works council first. We ask for the reason only on a sample of the long trips, with a short list, spread over crews and shifts, and we agree now that it stops after six weeks.',
         rubric: [
           'Uses what is already recorded for the times',
           'Proposes a fair sample for the reason',
@@ -555,15 +555,15 @@ export default {
           title: 'Who benefits from it',
           teach: [
             'For each form, preferably each field, find out who uses it. Do not ask “is this useful?”, because then everyone says yes. Ask: when did you last use this, and for what?\n\nAlso look at who has the work and who has the benefit. A technician who fills in a report he never sees gets nothing back for it.',
-            'With a report you can stop sending it round for a month and see who asks for it. Let the recording itself carry on meanwhile, and do not do this with anything you are not sure is optional.',
+            'If the owner of a report agrees, you can stop sending it round for a while and see who asks for it. Do it long enough: for a quarterly report one month says nothing. The recording carries on. If the report may be compulsory, have that checked first.',
           ],
           why: [
             'You can think up a general use for anything. A concrete use with a moment either exists or it does not.',
-            'Silence after a report disappears says more than a yes in a meeting. A gap in the data you cannot fill later.',
+            'If nobody asks for it, that is a sign, not yet proof. So you keep recording: a gap in the data cannot be filled later.',
           ],
           simpler: [
             'Think of things in the attic. If you ask whether something might still be handy, everything may stay. If you ask when you last took it out, you get an honest answer.',
-            'Think of a magazine subscription. Leave it off the table for a while and see whether anyone looks for it. You can still cancel the bill after that.',
+            'Think of a magazine subscription. Leave it off the table for a while and see whether anyone looks for it. You can still cancel the subscription after that.',
           ],
           ask: ['r1'],
         },
@@ -588,7 +588,7 @@ export default {
           id: 'drop',
           title: 'Stopping, and who decides',
           teach: [
-            'Stopping is a decision for the owner of the work process, not for whoever is fed up with it. First ask per form: does a law, a customer or a standard we are certified against require this? Have it checked by whoever covers quality or safety, with the requirement attached. “The audit wants it” is not proof yet.',
+            'Stopping is a decision for the owner of the work process, not for whoever is fed up with it. First ask per form: does a law, a customer or a standard the company is certified against require this? Have it checked by whoever covers quality or safety, with the requirement attached. “The audit wants it” is not proof yet.',
             'For the rest: stop, merge or shorten. Write down what stops, why, and when you will look back. Also take the blank copies out of the drawer. Keep completed forms for as long as required.',
           ],
           why: [
@@ -603,7 +603,7 @@ export default {
             kind: 'faded',
             text: 'Example at a grid operator (made up). At every substation visit technicians fill in four forms: a safety check, an inspection report, a time record and a list of “particulars”, introduced years ago after a fault. Address and date are on all four. Nobody knows who still reads the fourth. A team leader wants to drop everything except the time record.',
             ask: 'What do you do with each of the four, and who decides?',
-            reveal: 'Safety check and inspection report: first have safety or quality look up the requirement; if they are compulsory, at most shorten them. Time record: find out who uses it; do not keep it just because the team leader wants to. Particulars: ask who used the list last; if that turns up nothing and nobody requires it, stop it with a date to look back. Address and date once only. The process owner decides.',
+            reveal: 'Safety check and inspection report: first have safety or quality look up the requirement; if they are compulsory, at most shorten them. Time record: check the requirement here too, because an employer must record working hours; then find out who uses the rest. Do not keep all of it just because the team leader wants to. Particulars: ask who used the list last; if that turns up nothing and nobody requires it, stop it with a date to look back. Address and date once only. The process owner decides.',
           },
           ask: ['r3', 'c2'],
         },
@@ -625,10 +625,10 @@ export default {
         {
           kind: 'best',
           q: 'Technicians note their travel time per job. The figures are suspiciously alike. One says: “Before you know it we get blamed for it.” What is the best thing to do?',
-          options: ['Find out who sees the times and why, and discuss that honestly with them', 'Promise that nobody will ever be taken to task over these figures', 'Explain that the times are for the company and that they need not worry', 'Take the travel time from the vans’ gps from now on, so nobody can steer it'],
-          answer: 'Find out who sees the times and why, and discuss that honestly with them',
+          options: ['Find out who sees the times and why, and then discuss that with them', 'Promise that nobody will ever be taken to task over these figures', 'Explain that the times are for the company and that they need not worry', 'Take the travel time from the vans’ gps from now on, so nobody can steer it'],
+          answer: 'Find out who sees the times and why, and then discuss that with them',
           close: 'Promise that nobody will ever be taken to task over these figures',
-          why: 'An honest answer takes the worry seriously. A broad promise is often one you cannot keep, and gps turns filling in into tracking, which needs the works council first.',
+          why: 'An honest answer takes the worry seriously. A broad promise is often one you cannot keep. And with gps they no longer fill it in themselves but are tracked, which needs the works council first.',
         },
         {
           q: 'A team leader wants to drop a weekly inspection list that nobody reads. A colleague says: “The customer requires it.” What do you do?',
@@ -641,7 +641,7 @@ export default {
         {
           kind: 'all',
           q: 'You estimate how much working time an inspection form costs. Which items do you count? Select all that apply.',
-          options: ['How many minutes filling it in takes', 'How long the form has existed', 'How often it is filled in per week', 'How neat the layout of the form is', 'How many people fill it in'],
+          options: ['How many minutes filling it in takes', 'How often it is filled in per week', 'How long the form has existed', 'How many people fill it in', 'How neat the layout of the form is'],
           answers: ['How many minutes filling it in takes', 'How often it is filled in per week', 'How many people fill it in'],
           why: 'Time per go, how often and by how many people together give the burden. Age and layout say nothing about it.',
         },
@@ -677,7 +677,7 @@ export default {
             'I have no time for a study. You are the expert, name three.',
             'If something is missing at the audit, I am the one who pays.',
           ],
-          model: 'Precisely because you are the one held to account, I do not want to guess. From you I need one day of walking along and an hour from quality. This week you get the first lists that can safely stop or be merged, with the reason. Who at quality can I ask?',
+          model: 'Precisely because you are the one held to account, I do not want to guess. I need you to let me walk along for a day, plus an hour from someone in quality. This week you get the first lists that can safely stop or be merged, with the reason. Who at quality can I ask?',
           rubric: [
             'Acknowledges his risk and time pressure',
             'Insists on checking before dropping',

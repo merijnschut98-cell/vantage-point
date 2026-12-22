@@ -17,8 +17,8 @@ All questions are tap answers (mc, best, all, order, match); no num, no gap, no 
 - The Conte study is cited once (`record` part `fields`), not again in `routine`. Its "errors are probably not random" is `[check]` in the proposal and is not used.
 - The worked example with the reason sheet sits in `routine` part `reasons`; it already names the shift leader who watches over the sheet, which part `trial` then teaches.
 - The link to `perf.kpis.choose` (in `method` part `stop`) says "choosing KPIs" without a lesson name, because that lesson is not registered yet. Add the title at wiring.
-- `burden` part `who` adds one practice tip not in the proposal: stop sending a report round for a month and see who asks (the recording itself carries on, and never for something that may be compulsory).
-- No bank items (the blueprint comes first).
+- `burden` part `who` adds one practice tip not in the proposal, in the safer form from the review: only with the owner's agreement, long enough, the recording carries on, a possibly compulsory report is checked first, and silence is a sign, not proof.
+- No bank items (the blueprint comes first). The bank should not add another "look at what exists first" item: `routine` already asks it three times.
 
 ## Pictures
 
@@ -62,8 +62,9 @@ Grades as in the proposal: A experiments, meta-analysis or standard; B consisten
 | Ways of collecting, sampling, precision rule of thumb, end and review date (method) | practice and elementary sampling reasoning | C | precision rule is labelled a rule of thumb |
 | Machines for when and how long, people for why (method) | `eng.industry40.machinedata` | C | recalled from the live lesson |
 | Forms pile up, useful fields suffer, ask for the last use, fear, who may stop (burden) | practice; the lesson says it is not tested research | C | |
+| An employer must record working hours (burden example) | Arbeidstijdenwet art. 4:3, as cited by the review | law | not checked in the primary text; the lesson names no article |
 | Works council and privacy first for records on persons (burden) | WOR art. 27(1)(k) and (l); `pm.measure.people` | law | `[check]` in the proposal (official page did not load); the lesson names no article |
 
 ## Checks run on the drafts
 
-`checkLesson` (with the tiers 1 to 4), `checkParts` (every why required), `danglingRefs`, `checkModulePictures`, `checkKindParity`, `selectAllPrefix` and `lintQuestion` on every pre, recall and practice item: no errors and no lint findings. nl and en have the same parts, ask lists, counts, kinds and key positions. Key positions over the 21 single-choice items: 4 / 6 / 6 / 5. The key is never the only longest or the only shortest option, in either language. `validate.js` and `scripts/lintquestions.js` read registered modules only, so they do not see these files.
+`checkLesson` (with the tiers 1 to 4), `checkParts` (every why required), `danglingRefs`, `checkModulePictures`, `checkKindParity`, `selectAllPrefix` and `lintQuestion` on every pre, recall and practice item: no errors and no lint findings. nl and en have the same parts, ask lists, counts, kinds and key positions. Key positions over the 21 single-choice items: 4 / 6 / 6 / 5. The key is never the only longest or the only shortest option, except the Dutch `method` pre question, where the review's wording makes it longest by one character. The right options of the six select-all items sit in a different position pattern per question, the same in nl and en. `validate.js` and `scripts/lintquestions.js` read registered modules only, so they do not see these files.
