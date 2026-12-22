@@ -108,11 +108,16 @@ export default {
       said: 'Wat je hoort van een key user: “Zorg nou maar dat hij alles kan wat het oude systeem kon. Dan praten we daarna over extra’s.”',
       recall: [
         {
-          q: 'Een workshop levert 300 wensen op. 75 zijn dubbel. Van de rest hoort 20% bij geen enkele stap in het to-be-proces en gaat op de parkeerlijst. Hoeveel requirements blijven er over?',
-          number: 180,
-          tolerance: 0.5,
-          unit: 'requirements',
-          why: '300 − 75 = 225. 20% van 225 is 45, dus 225 − 45 = 180 blijven over.',
+          q: 'Op de lijst van een magazijnchef voor een nieuw systeem staat: “Print elke vrijdag een leveroverzicht.” Ze zegt dat het magazijn dat altijd al had, maar kan niet zeggen wie het leest. Wat doe je met de regel?',
+          options: [
+            'Hem vandaag van de lijst schrappen, want zij weet zelf niet wie het leest',
+            'Hem testbaar maken: het overzicht is vrijdag om 17.00 uur geprint',
+            'Hem parkeren tot iemand kan zeggen waarvoor het overzicht gebruikt wordt',
+            'Hem als Must labelen, want het magazijn heeft dat overzicht al jaren',
+          ],
+          answer: 'Hem parkeren tot iemand kan zeggen waarvoor het overzicht gebruikt wordt',
+          why: 'Een requirement moet een stap of een besluit beter maken. Kan niemand zeggen welke, dan is de regel waarschijnlijk gewoonte, en de leverancier zou hem toch beprijzen en bouwen. Dat één persoon het niet weet, is nog geen reden om te schrappen; anderen gebruiken het misschien.',
+          hint: 'Vraag je af wat een requirement beter moet maken.',
         },
         {
           q: 'Welke van deze is een niet-functionele eis?',
@@ -318,11 +323,16 @@ export default {
       said: 'Wat je hoort in een prioriteringsworkshop: “Alles op mijn lijst is een Must. Als het er bij de go-live niet in zit, krijgen we het nooit meer.”',
       recall: [
         {
-          q: 'Een team heeft 250 mensdagen tot de go-live. Hoeveel mensdagen mogen de Musts volgens de vuistregel van DSDM maximaal kosten?',
-          number: 150,
-          tolerance: 0.5,
-          unit: 'mensdagen',
-          why: 'Meestal niet meer dan 60% van de inspanning: 0,6 × 250 = 150 mensdagen.',
+          q: 'Een project heeft 450 mensdagen bouwcapaciteit tot de go-live. Hoeveel van die dagen mogen de Musts volgens de vuistregel van DSDM hooguit kosten?',
+          options: [
+            '90 mensdagen',
+            '180 mensdagen',
+            '270 mensdagen',
+            '360 mensdagen',
+          ],
+          answer: '270 mensdagen',
+          why: 'Musts kosten doorgaans niet meer dan 60% van de inspanning: 0,6 × 450 = 270 mensdagen.',
+          hint: 'Denk aan het deel van de inspanning dat DSDM de Musts toestaat.',
         },
         {
           q: 'Wat is de toetsvraag voor een Must have?',
@@ -340,8 +350,8 @@ export default {
           options: [
             'Omdat de leverancier per regel op de requirementslijst rekent',
             'Zodat het vanzelf in de eerste sprint na de go-live wordt gebouwd',
-            'Zodat iedereen ziet dat het besproken is en het niet terugsluipt',
             'Omdat DSDM voorschrijft dat een opgeschreven requirement niet meer wordt geschrapt',
+            'Zodat iedereen ziet dat het besproken is en het niet terugsluipt',
           ],
           answer: 'Zodat iedereen ziet dat het besproken is en het niet terugsluipt',
           why: 'Opschrijven maakt de afspraak zichtbaar en voorkomt dat de discussie elke week opnieuw begint.',
@@ -567,11 +577,16 @@ export default {
       said: 'Wat je hoort van een plantmanager: “Wij zijn anders. De standaard is voor bedrijven die niet weten hoe ze werken.”',
       recall: [
         {
-          q: 'Een bedrijf houdt 6 maatwerkaanpassingen. De leverancier brengt twee updates per jaar uit, en één aanpassing hertesten kost 1,5 dag per update. Hoeveel mensdagen hertesten is dat over 5 jaar?',
-          number: 90,
-          tolerance: 0.5,
-          unit: 'mensdagen',
-          why: '6 × 2 × 1,5 × 5 = 90 mensdagen, bovenop de bouwkosten.',
+          q: 'Een bedrijf houdt 7 maatwerkaanpassingen in zijn SaaS-systeem. De leverancier brengt 4 updates per jaar uit, en één aanpassing hertesten kost 2 dagen per update. Hoeveel mensdagen hertesten is dat over 3 jaar?',
+          options: [
+            '42 mensdagen',
+            '56 mensdagen',
+            '168 mensdagen',
+            '336 mensdagen',
+          ],
+          answer: '168 mensdagen',
+          why: '7 aanpassingen × 4 updates × 2 dagen × 3 jaar = 168 mensdagen, bovenop de bouwkosten.',
+          hint: 'Maatwerk kost bij elke update opnieuw, voor elk stuk eigen code.',
         },
         {
           q: 'De planners willen een extra goedkeuringsstap bij het afsluiten van een werkorder. De leverancier zegt dat dat met een standaardinstelling kan. Wat is dat, en wat betekent het bij updates?',
@@ -587,8 +602,8 @@ export default {
         {
           q: 'Wat verandert er in een fit-to-standard-workshop vergeleken met een klassieke requirementsworkshop?',
           options: [
-            'Gebruikers schrijven hun wensen gedetailleerder op, per scherm en per veld',
             'Gebruikers zien de standaard werken en zeggen waarom die niet zou passen',
+            'Gebruikers schrijven hun wensen gedetailleerder op, per scherm en per veld',
             'De leverancier beslist zelf welke requirements in scope zijn',
             'De workshop gaat over de techniek van het pakket; gebruikers kijken mee zonder mee te doen',
           ],
@@ -808,19 +823,24 @@ export default {
       said: 'Wat je hoort van een sponsor: “De datum staat vast, het budget staat vast, en ik wil alles. Daar betalen we de partner voor.”',
       recall: [
         {
-          q: 'Een team van 8 mensen verliest 3 weken van 5 werkdagen. Hoeveel mensdagen scope moeten eruit om de datum te halen?',
-          number: 120,
-          tolerance: 0.5,
-          unit: 'mensdagen',
-          why: '8 × 5 × 3 = 120 mensdagen.',
+          q: 'Een project met een vaste datum verliest 3 weken: een team van 9 mensen, 5 werkdagen per week. De Coulds tellen op tot 110 mensdagen en vallen als eerste af. Hoeveel mensdagen aan Shoulds moeten er daarnaast nog vervallen?',
+          options: [
+            '0 mensdagen',
+            '25 mensdagen',
+            '135 mensdagen',
+            '245 mensdagen',
+          ],
+          answer: '25 mensdagen',
+          why: 'Er gaat 9 × 3 × 5 = 135 mensdagen capaciteit verloren. De Coulds dekken er 110, dus moeten er daarnaast 135 − 110 = 25 mensdagen aan Shoulds vervallen.',
+          hint: 'Reken eerst uit hoeveel capaciteit wegvalt, en kijk dan wat de reserve al opvangt.',
         },
         {
           q: 'Een sponsor wil de aanpak van DSDM begrijpen voor een project met een harde go-livedatum. Wat zet DSDM vast en wat laat het meebewegen?',
           options: [
             'Het zet de scope vast, en laat tijd en geld meebewegen',
             'Het zet het geld vast, en laat tijd en scope meebewegen',
-            'Het zet tijd en geld vast, en laat de scope meebewegen',
             'Het zet niets vast en plant de scope per sprint opnieuw',
+            'Het zet tijd en geld vast, en laat de scope meebewegen',
           ],
           answer: 'Het zet tijd en geld vast, en laat de scope meebewegen',
           why: 'Het omgekeerde van de traditionele aanpak. MoSCoW bepaalt wat er gaat als de scope moet meebewegen.',
@@ -1049,11 +1069,16 @@ export default {
       said: 'Wat je hoort van een IT-manager: “Het is SaaS, dus de leverancier regelt alles. Wij loggen gewoon in.”',
       recall: [
         {
-          q: 'Een SaaS-MES kost € 110 per gebruiker per maand, voor 80 gebruikers. Wat kost dat per jaar, in euro?',
-          number: 105600,
-          tolerance: 1,
-          unit: '€',
-          why: '80 × € 110 = € 8.800 per maand; × 12 = € 105.600 per jaar.',
+          q: 'Een bedrijf kiest een SaaS-systeem voor 40 gebruikers à € 100 per gebruiker per maand. De implementatiepartner offreert € 130.000 voor de inrichting, helemaal gefactureerd in het eerste jaar. Wat betaalt het bedrijf in het eerste jaar?',
+          options: [
+            '€ 48.000',
+            '€ 134.000',
+            '€ 178.000',
+            '€ 1.608.000',
+          ],
+          answer: '€ 178.000',
+          why: 'Het abonnement is 40 × € 100 × 12 = € 48.000 per jaar. Met de inrichting van € 130.000 kost het eerste jaar € 178.000: veel meer dan de abonnementsprijs doet denken.',
+          hint: 'De abonnementsprijs is maar een deel van de rekening. Let op wat maandelijks betaald wordt en wat eenmalig.',
         },
         {
           q: 'Wat doet de implementatiepartner?',
@@ -1293,12 +1318,16 @@ export default {
       said: 'Wat je hoort na een demo van een leverancier: “Zag je dat dashboard? Dat is precies wat we nodig hebben.”',
       recall: [
         {
-          q: 'Gewichten: fit 50%, kosten 40%, partner 10%. Een leverancier scoort 5, 3 en 3. Wat is de gewogen score?',
-          number: 4,
-          tolerance: 0.01,
-          unit: '',
-          why: '0,50 × 5 + 0,40 × 3 + 0,10 × 3 = 2,5 + 1,2 + 0,3 = 4,0.',
-          hint: 'Vermenigvuldig elke score met zijn gewicht en tel de drie uitkomsten op.',
+          q: 'Een scoringsmatrix heeft deze gewichten: fit 50%, kosten 30%, partner 20%. Een leverancier scoort 5 op fit, 2 op kosten en 2 op partner. Wat is de gewogen score?',
+          options: [
+            '2,6',
+            '3,0',
+            '3,5',
+            '9,0',
+          ],
+          answer: '3,5',
+          why: '0,50 × 5 + 0,30 × 2 + 0,20 × 2 = 2,5 + 0,6 + 0,4 = 3,5.',
+          hint: 'Elke score telt mee naar verhouding van zijn eigen gewicht.',
         },
         {
           q: 'Wat maakt een scripted demo anders dan een gewone demo van een leverancier?',
@@ -1327,8 +1356,8 @@ export default {
           options: [
             'Hoeveel gebruikers en vestigingen hebben jullie nu op het systeem?',
             'Zijn jullie tevreden over de software en over de leverancier?',
-            'Wat zou je anders doen, en hoe ging de go-live?',
             'Welke versie van de software draaien jullie op dit moment?',
+            'Wat zou je anders doen, en hoe ging de go-live?',
           ],
           answer: 'Wat zou je anders doen, en hoe ging de go-live?',
           why: 'Die haalt lessen en problemen boven. “Zijn jullie tevreden?” levert meestal een beleefd ja op.',
@@ -1520,11 +1549,16 @@ export default {
       said: 'Wat je hoort in een directievergadering: “De SaaS-optie is € 120.000 per jaar. Dat is een stuk goedkoper dan wat we nu aan het oude systeem kwijt zijn.”',
       recall: [
         {
-          q: '5 key users steken 12 maanden lang 50% van hun tijd in het project. Backfill kost € 6.000 per persoon per voltijdmaand. Wat zijn de kosten van backfill, in euro?',
-          number: 180000,
-          tolerance: 1,
-          unit: '€',
-          why: '5 × 0,5 × 12 = 30 voltijdmaanden; × € 6.000 = € 180.000.',
+          q: 'Vier key users besteden elk 10 maanden lang 25% van hun tijd aan een project. Backfill (vervanging) kost € 5.000 per voltijdmaand. Wat kost de backfill over het hele project?',
+          options: [
+            '€ 12.500',
+            '€ 50.000',
+            '€ 60.000',
+            '€ 200.000',
+          ],
+          answer: '€ 50.000',
+          why: '4 × 0,25 × 10 = 10 voltijdmaanden; × € 5.000 = € 50.000.',
+          hint: 'Reken eerst de deeltijduren van alle key users om naar voltijdmaanden.',
         },
         {
           q: 'Een directeur vergelijkt twee ERP-offertes en kijkt alleen naar de prijs van de licentie of het abonnement. Welke maat past beter?',
@@ -1751,11 +1785,15 @@ export default {
       said: 'Wat je hoort van de accountmanager van een partner: “Dit is ons standaardcontract. Al onze klanten tekenen het zoals het is.”',
       recall: [
         {
-          q: 'Een implementatie kost € 750.000. Na de sign-off van de UAT wordt 18% betaald. Hoeveel is dat, in euro?',
-          number: 135000,
-          tolerance: 1,
-          unit: '€',
-          why: '0,18 × € 750.000 = € 135.000.',
+          q: 'Een conceptcontract betaalt de partner 30% op 1 juni, de dag dat het ontwerp klaar moet zijn. Wat verander je?',
+          options: [
+            'De datum naar 1 juli schuiven, zodat de partner een hele maand speling heeft',
+            'Pas betalen als jij het ontwerp hebt goedgekeurd, welke datum het ook is',
+            'Betalen zodra de partner de ontwerpdocumenten bij jou heeft ingeleverd',
+            'Deze termijn naar de go-live schuiven, als het goedgekeurde systeem zich bewijst',
+          ],
+          answer: 'Pas betalen als jij het ontwerp hebt goedgekeurd, welke datum het ook is',
+          why: 'Een betaling volgt op een geaccepteerd resultaat. Een nieuwe datum blijft een datum, inleveren is geen goedkeuren, en wachten tot de go-live laat het ontwerp zonder reden onbetaald.',
         },
         {
           q: 'Wat is het grootste nadeel van een vaste prijs voor een implementatie?',
@@ -1984,11 +2022,16 @@ export default {
       said: 'Wat je hoort van een plantmanager: “Zet het gewoon in één keer allemaal aan. Dan is de pijn in een week voorbij.”',
       recall: [
         {
-          q: 'Een zuivelgroep met vijf even grote fabrieken voert een nieuw MES gefaseerd in. De eerste fabriek gaat als pilot live. Welk percentage van het volume staat bij die go-live op het spel?',
-          number: 20,
-          tolerance: 0.5,
-          unit: '%',
-          why: 'Eén van de vijf fabrieken schakelt om, dus 20% van het volume staat op het spel in plaats van 100% bij een big bang.',
+          q: 'Een groothandel heeft één locatie, waar verkoop, voorraad en inkoop elke order binnen een uur afhandelen. De projectleider vraagt of die afdelingen tegelijk overgaan of een voor een. Welke redenering klopt?',
+          options: [
+            'Big bang, want één trainingsronde en één weekend maken het de veiligste weg',
+            'Gefaseerd, want voorraad en inkoop merken niets zolang verkoop eerst gaat',
+            'Gefaseerd, want zo kan een afdeling rustig haar eigen orderfouten oplossen',
+            'Big bang, want bij splitsen gaan de orders heen en weer tussen de systemen',
+          ],
+          answer: 'Big bang, want bij splitsen gaan de orders heen en weer tussen de systemen',
+          why: 'Bij afdelingen die zo nauw verbonden zijn, vraagt een voor een overgaan voor bijna elke order tijdelijke koppelingen tussen oud en nieuw. Eén overstap voorkomt die, tegen meer risico op die dag.',
+          hint: 'Bedenk hoe een order door dit bedrijf loopt.',
         },
         {
           q: 'Wat betekent go-live?',
@@ -2218,11 +2261,15 @@ export default {
       said: 'Wat je hoort van een projectleider: “We migreren gewoon alles en ruimen het in het nieuwe systeem op. Dat is veel makkelijker.”',
       recall: [
         {
-          q: 'Een proefmigratie moet 15.200 artikelen laden. Er komen er 15.048 aan. Hoeveel zijn er geweigerd?',
-          number: 152,
-          tolerance: 0.5,
-          unit: 'artikelen',
-          why: '15.200 − 15.048 = 152 geweigerde artikelen, elk met een oorzaak om te vinden.',
+          q: 'Na een proefmigratie kloppen het totale aantal artikelen en de totale voorraadwaarde met het oude systeem. De vestiging heeft twee magazijnen. Wat vergelijk je nog voordat iemand tekent?',
+          options: [
+            'De totalen na een tweede lading, want één goede run kan toeval zijn',
+            'De aantallen per magazijn, want twee fouten kunnen in een totaal wegvallen',
+            'De orderhistorie van oude jaren, want planners zullen daarin willen zoeken',
+            'De laadtijd per magazijn, want een trage stap kan het weekend verstoren',
+          ],
+          answer: 'De aantallen per magazijn, want twee fouten kunnen in een totaal wegvallen',
+          why: 'Reconciliatie vergelijkt ook de aantallen per magazijn: een totaal kan kloppen terwijl de voorraad op de verkeerde plek staat.',
         },
         {
           q: 'Welke hiervan is stamdata?',
@@ -2439,11 +2486,15 @@ export default {
       said: 'Wat je om 02:00 in een cutovernacht hoort: “We zijn te ver om nog te stoppen. Gewoon doordrukken.”',
       recall: [
         {
-          q: 'In de generale repetitie duurde het laden van de data 6 uur. Het cutoverdraaiboek telt er 50% marge bij op. Hoeveel uur wordt er gepland?',
-          number: 9,
-          tolerance: 0.05,
-          unit: 'uur',
-          why: '6 × 1,5 = 9 uur.',
+          q: 'De go/no-go van zaterdag zegt nee. Een paar lijnen draaiden die ochtend en noteerden hun productie op papier. Het plan zegt hoe het oude systeem weer aan gaat. Wat ontbreekt nog?',
+          options: [
+            'Wie de papieren notities van het weekend in het nieuwe systeem zet, en wanneer',
+            'Wie het oude systeem bevroren houdt tot er een nieuwe datum is, en hoe lang',
+            'Wie de papieren notities van het weekend in het oude systeem zet, en wanneer',
+            'Wie de eindtelling van de voorraad voor het nieuwe systeem overdoet, en hoe',
+          ],
+          answer: 'Wie de papieren notities van het weekend in het oude systeem zet, en wanneer',
+          why: 'Na een nee draait het oude systeem door, dus wat op papier staat hoort daarin en de freeze vervalt.',
         },
         {
           q: 'Vrijdag 18:00 begint de freeze uit het cutoverdraaiboek. Wat betekent dat voor de planners en het magazijn?',
@@ -2666,11 +2717,16 @@ export default {
       said: 'Wat je in week 3 hoort van een partner: “Het aantal tickets is flink gedaald. We ronden de hypercare vrijdag af, zoals gepland.”',
       recall: [
         {
-          q: 'Nieuwe tickets dalen van 200 in week 1 naar 50 in week 4. Met hoeveel procent zijn ze gedaald?',
-          number: 75,
-          tolerance: 0.5,
-          unit: '%',
-          why: '(200 − 50) / 200 = 150 / 200 = 0,75, dus 75%.',
+          q: 'Een sausfabrikant gaat maandag live met een nieuw ERP. Verkoop heeft voor diezelfde week een grote actie gepland. Wat adviseer je vóór de go-live?',
+          options: [
+            'De actie houden en vooraf flink extra voorraad opbouwen als buffer',
+            'De actie houden, en die week twee keer per dag de voorraad in het magazijn tellen',
+            'De actie naar een latere week schuiven en hypercare stoppen als week 1 rustig is',
+            'De actie naar een latere week schuiven en vooraf wat extra voorraad opbouwen',
+          ],
+          answer: 'De actie naar een latere week schuiven en vooraf wat extra voorraad opbouwen',
+          why: 'De prestaties zakken in de eerste weken meestal even in. Daarop plannen betekent minder orders in week 1 en voorraad opbouwen vóór de go-live. Voorraad alleen helpt niet als het magazijn in de dip de extra orders niet kan verzenden.',
+          hint: 'Denk na over hoeveel de eerste weken na de go-live aankunnen.',
         },
         {
           q: 'Na de go-live loopt een probleem van de nachtploeg via mails en wachten op de partner naar een oplossing. Wat richt je in de hypercare in om dat te verkorten?',
@@ -2899,11 +2955,16 @@ export default {
       said: 'Wat je hoort van een partner: “Wij hebben alles al getest. De UAT is een formaliteit, een paar dagen.”',
       recall: [
         {
-          q: '90 testscripts kosten elk 2 uur. 6 key users zijn elk 15 uur per week vrijgemaakt. Hoeveel weken duurt één ronde?',
-          number: 2,
-          tolerance: 0.05,
-          unit: 'weken',
-          why: '90 × 2 = 180 uur. 6 × 15 = 90 uur per week. 180 / 90 = 2 weken.',
+          q: 'Een UAT-ronde heeft 50 testscripts van elk 3 uur. 5 key users zijn elk 10 uur per week vrijgemaakt. Hoeveel weken duurt één ronde?',
+          options: [
+            '3 weken',
+            '10 weken',
+            '15 weken',
+            '30 weken',
+          ],
+          answer: '3 weken',
+          why: '50 × 3 = 150 uur testen. 5 × 10 = 50 uur per week. 150 / 50 = 3 weken.',
+          hint: 'Vergelijk de uren die de ronde vraagt met de uren die het team per week heeft.',
         },
         {
           q: 'Wat controleert de ketentest?',
@@ -3123,11 +3184,16 @@ export default {
       said: 'Wat je hoort in een triageoverleg: “Dat is geen ernst 1, er is een omweg: ze kunnen het batchnummer er toch met de hand op schrijven.”',
       recall: [
         {
-          q: 'Een UAT heeft 160 testscripts. Het exitcriterium is minstens 95% geslaagd. Hoeveel scripts moeten er minstens slagen?',
-          number: 152,
-          tolerance: 0.5,
-          unit: 'scripts',
-          why: '0,95 × 160 = 152 scripts.',
+          q: 'In de laatste week van de UAT ligt het slagingspercentage net onder de afgesproken 95%. De partner stelt voor de grens op 90% te zetten, zodat de fase op tijd dicht kan. Wat is de beste reactie?',
+          options: [
+            '90% accepteren en dat de stuurgroep melden, want er staat geen ernst 1 open',
+            'Het afgesproken niveau vasthouden en de stuurgroep een latere einddatum laten afwegen',
+            'De gezakte scripts uit de set halen, zodat het percentage het afgesproken niveau haalt',
+            'Het afgesproken niveau houden en scripts met een omweg als geslaagd tellen',
+          ],
+          answer: 'Het afgesproken niveau vasthouden en de stuurgroep een latere einddatum laten afwegen',
+          why: 'Exitcriteria spreek je vóór de test af, zodat je ze niet verbuigt als de uitslag tegenvalt. Ze niet halen is een keuze over tijd en risico, voor de stuurgroep.',
+          hint: 'Bedenk waarom de criteria al vóór het testen zijn vastgelegd.',
         },
         {
           q: 'Wat is het verschil tussen ernst en prioriteit?',
@@ -3357,11 +3423,15 @@ export default {
       said: 'Wat je hoort van een HR-manager: “Geef iedereen gewoon de volledige training. Dan kunnen ze elkaar vervangen.”',
       recall: [
         {
-          q: '175 operators moeten getraind worden in groepen van maximaal 7. Hoeveel sessies is dat?',
-          number: 25,
-          tolerance: 0.5,
-          unit: 'sessies',
-          why: '175 / 7 = 25 sessies.',
+          q: 'Key users hebben hun collega’s opgeleid voor een nieuw MES en helpen de eerste weken aan de lijn. Ze werken allemaal overdag, maar de lijnen draaien ook ’s nachts. Wat regel je?',
+          options: [
+            'Een deel van de key users in die eerste weken in de nachtdienst inplannen',
+            'De nachtploeg het nummer van de helpdesk en een kaartje per taak geven',
+            'De key users in de ochtend de problemen van de nacht met hen laten nalopen',
+            'Een consultant van de partner in die eerste weken in de nachtdienst inplannen',
+          ],
+          answer: 'Een deel van de key users in die eerste weken in de nachtdienst inplannen',
+          why: 'De eerste hulp op de vloer is een collega die het werk en het systeem kent, en de nacht heeft die net zo nodig als de dag.',
         },
         {
           q: 'De nachtploeg van een vleesverwerker moet maandag met het nieuwe MES werken. Hoe train je de operators het best?',
@@ -3596,11 +3666,16 @@ export default {
       said: 'Wat je twee maanden na de go-live van een planner hoort: “Het systeem is prima voor de boekhouding. De echte planning doe ik nog in mijn eigen sheet.”',
       recall: [
         {
-          q: 'Een lijn meldt 44 van zijn 80 orders binnen de ploeg terug. Welk percentage is dat?',
-          number: 55,
-          tolerance: 0.5,
-          unit: '%',
-          why: '44 / 80 = 0,55, dus 55%.',
+          q: 'Een lijn meldt zijn orders pas de volgende ochtend in één keer gereed in het MES. Het weekrapport laat zien dat elke order gereedgemeld is. Welke conclusie klopt?',
+          options: [
+            'Het rapport toont gebruik: de orders staan erin, dus de lijn gebruikt het systeem',
+            'Het rapport zegt niets over de juistheid: kloppende aantallen tonen echt gebruik',
+            'Het rapport zegt niets over het moment: tijdens de dienst liep het systeem achter',
+            'Het rapport toont een trainingstekort: de dienst van de lijn moet opnieuw oefenen',
+          ],
+          answer: 'Het rapport zegt niets over het moment: tijdens de dienst liep het systeem achter',
+          why: 'Gebruiksdata laat ook zien wanneer iets is vastgelegd. Achteraf ingevoerde orders betekenen dat het systeem het werk nog niet volgt, ook al komt elke order er uiteindelijk in.',
+          hint: 'Vraag je af wat het rapport meet, en wat het openlaat.',
         },
         {
           q: 'Maanden na de go-live draait bij de planners naast het nieuwe MES nog een eigen Excel-lijst. Hoe benoem je dat, en wat zegt het je?',
