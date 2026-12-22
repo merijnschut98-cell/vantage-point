@@ -382,7 +382,7 @@ export default {
     },
     {
       id: 'perf.conversation.stuck',
-      gist: 'If stuck, choose out loud: go on, go and look together, stop and set a time, or carry on with just the two of you.',
+      gist: 'When a talk gets stuck, choose out loud: go on, go and look together, stop and set a time, or carry on in private.',
       title: 'When the conversation gets stuck',
       pre: [
         {
@@ -647,7 +647,7 @@ export default {
           title: 'Illness: never ask, do not record',
           teach: [
             'Never ask about someone’s health. “How are you?” is fine, of course. You do not ask what someone has, not even if you think it helps. If Hans talks about it himself, listen. Do not write it down and do not pass it on.',
-            'If he wants his manager to know, he tells her himself. If he wants help, he can also go to the company doctor.\n\nIf there is danger now, for example because someone becomes unwell at a machine, call the first-aider and the supervisor on the floor at once. Tell them what they need to know to help.\n\nIf someone tells you about bullying or harassment, point to the confidential adviser (the lesson “What do you do with what you hear?”). This is not legal advice.',
+            'If his manager should know, he tells her himself. For help he can go to the company doctor.\n\nDanger comes first. If someone becomes unwell, call the first-aider. If someone is dizzy on the forklift, make him stop and fetch the floor supervisor. Say it is not safe now, not what he has. Only first-aiders hear more.\n\nFor bullying or harassment, point to the confidential adviser (the lesson “What do you do with what you hear?”). In doubt, ask your project lead, without the name. This is not legal advice.',
           ],
           why: [
             'His health is his own. In the Netherlands even his employer may not ask what is wrong when he calls in sick, and you stand further from him still.',
