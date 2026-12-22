@@ -45,7 +45,7 @@ export default {
           title: 'Wat elk overleg beslist',
           teach: [
             'Vraag per overleg om één zin: wie beslist hier wat? Bijvoorbeeld: “In het weekoverleg beslist de productiechef welke oorzaak we aanpakken.”\n\nKan niemand die zin afmaken, dan is onduidelijk waar dat overleg voor is.',
-            'Ook andere methodes werken met vaste momenten, zoals de wekelijkse sessie van 4DX en de check-in van OKR. Die staan in Doelen en targets (Eén team door 4DX en Een kleine OKR-set schrijven).',
+            'Ook andere methodes werken met vaste momenten, zoals de wekelijkse sessie van 4DX en de check-in van OKR. Die staan in Doelen en targets (Met één team door 4DX en Een kleine OKR-set schrijven).',
           ],
           why: ['Met die zin weet iedereen waar hij met een vraag terechtkan en wie de knoop doorhakt.', 'Kom je die woorden bij een klant tegen, dan weet je dat het om een vast ritme gaat.'],
           simpler: ['Denk aan een sportclub. De aanvoerder wisselt tijdens de wedstrijd, de trainer plant de trainingen en het bestuur koopt nieuwe doelen. Vraag bij ieder: wat beslis jij?', null],
@@ -307,7 +307,7 @@ export default {
         {
           q: 'Een maakbedrijf bekijkt ongeplande stilstand alleen in het maandoverleg. Stilstand komt elke dag voor en de ploeg kan er meestal zelf iets aan doen. Wat stel je voor?',
           options: [
-            'In het maandoverleg houden, want daar zit het management erbij',
+            'In het maandoverleg houden, daar zit het management',
             'Elke dag aan het bord bekijken, en per maand de trend',
             'Eens per week in het afdelingsoverleg, als gulden middenweg',
             'In het maandrapport alle stilstanden per dag laten uitsplitsen',
@@ -730,14 +730,14 @@ export default {
           kind: 'best',
           q: 'Elke donderdag, een dag nadat de cijfers klaar zijn, is er al een planningsoverleg met de manager. Toch wil hij voor extra diensten een nieuw wekelijks overleg. Wat is het beste voorstel?',
           options: [
-            '“Begin het nieuwe overleg, en stop ermee als het na drie maanden niet helpt.”',
-            '“Houd het in de maandreview en vraag de cijfers eerder op.”',
+            '“Start het nieuwe overleg op donderdag, als proef van drie maanden.”',
+            '“Laat dat overleg zoals het is en beslis dit in de maandreview.”',
             '“Zet het als vast punt in het planningsoverleg van de donderdag.”',
-            '“Laat de planner dit zelf beslissen, dan is er geen overleg nodig.”',
+            '“Laat de planner dit donderdags zelf beslissen.”',
           ],
           answer: '“Zet het als vast punt in het planningsoverleg van de donderdag.”',
-          close: '“Begin het nieuwe overleg, en stop ermee als het na drie maanden niet helpt.”',
-          why: 'Een proef met een eindpunt is netjes, maar kost elke week extra tijd terwijl er al een overleg op het goede moment is. Eerdere cijfers helpen niet als de review zelf in de maand erna valt.',
+          close: '“Start het nieuwe overleg op donderdag, als proef van drie maanden.”',
+          why: 'Een proef met een eindpunt is netjes, maar kost elke week extra tijd terwijl er al een overleg op het goede moment is. De maandreview helpt niet: die valt pas als de maand al loopt.',
         },
         {
           q: 'Je wilt het besluit naar de donderdag in week 3 brengen. Wat doe je voordat je het in een overleg voorstelt?',

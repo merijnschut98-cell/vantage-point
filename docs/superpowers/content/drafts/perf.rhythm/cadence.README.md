@@ -25,7 +25,6 @@ Every changed or added word:
 
 - Basis: the proposal puts the four rhythms and "who decides what" in parts 1 and 2. The bullet list and the table sit in part 1, so that its recall question is asked after it is taught. Part 2 holds the "one sentence" question and the line on 4DX and OKR.
 - "Line over months" in the proposal is written as "trend", to avoid confusion with a production line.
-- One length flag remains, left on purpose: nl `cadence` practice 0, the key is the shortest option (the review's own text).
 - `followup` part 3 says that applying the research to an action list is "our own step": that is a strength label for the claim, kept.
 - The research sentence on agendas is used in R1 Werkkennis, not in Basis.
 
@@ -36,7 +35,7 @@ Every changed or added word:
 | Purpose and agenda in advance help a meeting | cadence part 2 | Mroz et al. 2018, review (B), meetings in general; follow-up of actions not confirmed |
 | A rhythm improves a plant's results: not shown | cadence part 2 | no controlled study found |
 | Checking progress helps reach a goal, more when recorded or reported | followup part 3 | Harkin et al. 2016 (A), mostly personal health goals; applying it to an action list is our step, said in the text. Abstract only |
-| Companies run a fixed, usually monthly, sales and operations planning cycle ending in a senior meeting | calendar part 3 | Dreyer, Kiil, Dukovska-Popovska and Kaipia (2018), IJPDLM 48(2):114-138, https://doi.org/10.1108/IJPDLM-01-2017-0018 (B, description only, no effect on results). Source as read by the reviewer |
+| Companies run a fixed, usually monthly, sales and operations planning cycle ending in a senior meeting | calendar part 3 | Dreyer, Kiil, Dukovska-Popovska and Kaipia (2018), IJPDLM 48(2):114-138, https://doi.org/10.1108/IJPDLM-01-2017-0018 (B, description only, no effect on results). Parts of the accepted manuscript read by the reviewer (process description and setup parameters) |
 | Four rhythms, action list choices, one late decision | meetings, followup, calendar | practice (C), labelled as practice in the lesson |
 
 ## Doubts
@@ -44,3 +43,10 @@ Every changed or added word:
 - Works council: the lesson only says HR knows whether rules or staff say apply to working hours. No legal claim.
 - Links to `perf.variation.regress` and the module names assume waves 2 and 3 are live first.
 - The table pictures are not rendered on screen.
+
+## For the wiring step
+
+Live lesson `pm.formats.governance`, part `chair`, teach block 1 (not edited here). It hands over a meeting after two or three times, which clashes with `cadence` without a scope. Add after "met jou als coach." / "with you as coach.":
+
+- nl: Dit geldt voor een overleg dat jij zelf leidt, zoals in een project; een prestatieoverleg van de lijn zit de lijnmanager vanaf de eerste keer voor.
+- en: This is for a meeting you lead yourself, as in a project; the line manager chairs a performance review of the line from the first time.
