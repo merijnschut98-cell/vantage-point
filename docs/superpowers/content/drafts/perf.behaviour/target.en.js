@@ -171,7 +171,7 @@ export default {
           id: 'goodhart',
           title: 'Goodhart’s law',
           teach: [
-            'Ordinary attention is different from pressure. Put pressure on a number and people look for the easiest way to move it, even if the work gets no better. That is gaming: playing the number.\n\nAt the American bank Wells Fargo, staff were under heavy sales targets. In 2016 a regulator reported about two million accounts and credit card applications that customers may not have authorised.',
+            'Ordinary attention is different from pressure. Put pressure on a number and people look for the easiest way to move it, even if the work gets no better. That is gaming: playing the number.\n\nAt the American bank Wells Fargo, staff were under heavy sales targets. To hit them and earn a bonus, they opened accounts without customers’ consent. In 2016 a regulator reported about two million accounts and credit card applications where that consent may have been missing.',
             'The economist Charles Goodhart warned in 1975 that a number you start steering by begins to behave differently. The familiar sentence comes from the anthropologist Marilyn Strathern (1997): “When a measure becomes a target, it ceases to be a good measure.” A measure is the number you use to measure something. This is called Goodhart’s law.',
           ],
           why: [
@@ -367,7 +367,7 @@ export default {
           title: 'Safety as the example',
           teach: [
             'Safety shows it sharply. A bonus for months without injury can lead people to hide injuries or record them as first aid, that is, as minor injuries outside the accident register. The American regulator OSHA warned in a 2012 memo that incentives which stop people from reporting can be unlawful under American law. In 2018 OSHA added that rewarding a low injury count is allowed, as long as it does not discourage reporting.',
-            'Near misses, events in which someone could have been hurt, then get reported less too. In the made-up chart, recordable injuries and reported near misses fall together. That may be safer work, but it may also be silence. So ask what happens when someone reports something. The Engineering lessons on safety say more. A workplace where people do report such things early has a good reporting culture.',
+            'Near misses, events in which someone could have been hurt, then get reported less too. In the made-up chart, recordable injuries and reported near misses fall together. That may be safer work, but it may also be silence. So ask what happens when someone reports something. A workplace where people report problems and near misses early has a good reporting culture. The Engineering lessons on safety say more.',
           ],
           why: [
             'The bonus rewards a low count, not safe work. Not reporting is the quickest way to keep that count low.',
@@ -384,7 +384,7 @@ export default {
           id: 'use',
           title: 'Learn or judge',
           teach: [
-            'You can use the same number in two ways; Robert Austin (1996) wrote about this. Informational measurement is for getting to know the process and improving it. Motivational measurement is meant to steer what the measured people do, for instance by rewarding or punishing them. If a measure does not cover everything that matters, that steering can invite people to serve the number instead of the work.',
+            'You can use the same number in two ways; Robert Austin (1996) wrote about this. Informational measurement is for getting to know the process and improving it. Motivational measurement is meant to steer what the measured people do, for instance by rewarding or punishing them. If a number does not cover everything that matters and you steer on it anyway, people may start serving the number instead of the work.',
             'So choose before the start which use a number has, and say it out loud: “This is for learning; nobody is judged on it.” Say it only if it is true. If the number turns up in an appraisal later, nobody will believe you next time. Experts disagree on whether one number can serve both uses. If in doubt, keep it for learning.',
           ],
           why: [
@@ -666,7 +666,7 @@ export default {
           kind: 'all',
           options: ['Who takes the decision', 'At which observation you stop', 'An appeal to record the number honestly', 'A higher number for the weeks after', 'That everyone knows it beforehand'],
           answers: ['Who takes the decision', 'At which observation you stop', 'That everyone knows it beforehand'],
-          why: 'Without an observation, a decider and prior knowledge, stopping becomes an argument afterwards. An appeal or a name decides nothing.',
+          why: 'Without an observation, a decider and prior knowledge, stopping becomes an argument afterwards. An appeal or a higher number decides nothing.',
         },
         {
           q: 'You find figures that do not add up, and there is no sign of fraud or danger. Put the steps in order.',

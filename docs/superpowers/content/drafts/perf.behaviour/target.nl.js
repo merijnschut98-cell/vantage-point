@@ -171,7 +171,7 @@ export default {
           id: 'goodhart',
           title: 'De wet van Goodhart',
           teach: [
-            'Gewone aandacht is wat anders dan druk. Komt er druk op een cijfer, dan gaan mensen zoeken naar de makkelijkste manier om het te laten bewegen, ook als het werk er niet beter van wordt. Dat heet gaming: spelen met het cijfer.\n\nBij de Amerikaanse bank Wells Fargo stonden medewerkers onder zware verkoopdoelen. Een toezichthouder meldde in 2016 ongeveer twee miljoen rekeningen en creditcardaanvragen waarvoor klanten mogelijk geen toestemming hadden gegeven.',
+            'Gewone aandacht is wat anders dan druk. Komt er druk op een cijfer, dan gaan mensen zoeken naar de makkelijkste manier om het te laten bewegen, ook als het werk er niet beter van wordt. Dat heet gaming: spelen met het cijfer.\n\nBij de Amerikaanse bank Wells Fargo stonden medewerkers onder zware verkoopdoelen. Om die te halen en een bonus te krijgen openden ze rekeningen zonder toestemming van klanten. Een toezichthouder meldde in 2016 ongeveer twee miljoen rekeningen en creditcardaanvragen waarbij die toestemming mogelijk ontbrak.',
             'Econoom Charles Goodhart waarschuwde in 1975 dat een cijfer waarmee je gaat sturen, zich anders gaat gedragen. De bekende zin komt van antropoloog Marilyn Strathern (1997): “Zodra een maatstaf een doel wordt, is het geen goede maatstaf meer.” Een maatstaf is het cijfer waarmee je iets meet. Dit heet de wet van Goodhart.',
           ],
           why: [
@@ -217,7 +217,7 @@ export default {
             'Mensen die het werk doen, weten hoe het cijfer tot stand komt. Zonder verwijt vertellen ze het eerder.',
           ],
           simpler: [
-            'Denk aan een lengte-eis bij een achtbaan. Staat bijna niemand er net onder en staan heel veel mensen er net boven, dan staat er iemand op zijn tenen.',
+            'Denk aan een lengte-eis bij een achtbaan. Staat bijna niemand er net onder en staan heel veel mensen er net boven, dan staan er mensen op hun tenen.',
             'Denk aan een monteur die uitlegt hoe de hersteltijd wordt genoteerd. Vraag je wie er sjoemelt, dan zwijgt hij. Vraag je hoe het gaat, dan legt hij het uit.',
           ],
           pictures: [{ id: 'perf.behaviour.gaming.bands', alt: 'Staven met het aantal teamscores per klasse: heel weinig net onder de grens van 90, een hoge staaf net erboven.' }],
@@ -367,7 +367,7 @@ export default {
           title: 'Veiligheid als voorbeeld',
           teach: [
             'Veiligheid laat het scherp zien. Een bonus voor maanden zonder ongeval kan mensen ertoe brengen letsel te verzwijgen of als EHBO-geval te noteren, dus als klein letsel buiten de ongevallenregistratie. De Amerikaanse toezichthouder OSHA waarschuwde in een memo uit 2012 dat beloningen die mensen van melden weerhouden, onder de Amerikaanse wet onrechtmatig kunnen zijn. In 2018 schreef OSHA erbij dat een beloning voor weinig ongevallen mag, zolang die het melden niet ontmoedigt.',
-            'Ook bijna-ongevallen, voorvallen waarbij iemand gewond had kunnen raken, worden dan minder gemeld. In de verzonnen grafiek dalen de registreerbare ongevallen en de gemelde bijna-ongevallen samen. Dat kan veiliger werk zijn, maar ook stilte. Vraag dus wat er gebeurt als iemand iets meldt. Meer hierover staat in de veiligheidslessen van Engineering. Een werkplek waar mensen zulke dingen wel vroeg melden, heet een goede meldcultuur.',
+            'Ook bijna-ongevallen, voorvallen waarbij iemand gewond had kunnen raken, worden dan minder gemeld. In de verzonnen grafiek dalen de registreerbare ongevallen en de gemelde bijna-ongevallen samen. Dat kan veiliger werk zijn, maar ook stilte. Vraag dus wat er gebeurt als iemand iets meldt. Een werkplek waar mensen problemen en bijna-ongevallen vroeg melden, heet een goede meldcultuur. Meer hierover staat in de veiligheidslessen van Engineering.',
           ],
           why: [
             'De bonus beloont een laag aantal, niet veilig werken. Niet melden is de snelste manier om dat aantal laag te houden.',
@@ -384,7 +384,7 @@ export default {
           id: 'use',
           title: 'Leren of oordelen',
           teach: [
-            'Je kunt hetzelfde cijfer op twee manieren gebruiken; Robert Austin (1996) schreef daarover. Informatief meten is om het proces te leren kennen en te verbeteren. Motiverend meten is bedoeld om te sturen wat de gemeten mensen doen, bijvoorbeeld door ze te belonen of te straffen. Dekt een maatstaf niet alles wat telt, dan kan dat sturen mensen uitnodigen om het cijfer te dienen in plaats van het werk.',
+            'Je kunt hetzelfde cijfer op twee manieren gebruiken; Robert Austin (1996) schreef daarover. Informatief meten is om het proces te leren kennen en te verbeteren. Motiverend meten is bedoeld om te sturen wat de gemeten mensen doen, bijvoorbeeld door ze te belonen of te straffen. Dekt een cijfer niet alles wat telt en stuur je er toch op, dan gaan mensen soms het cijfer dienen in plaats van het werk.',
             'Kies dus vóór de start welke toepassing een cijfer heeft, en zeg het hardop: “Dit is om te leren; niemand wordt hierop afgerekend.” Zeg het alleen als het klopt. Komt het cijfer later toch in een beoordeling, dan gelooft niemand je de volgende keer. Deskundigen zijn het er niet over eens of één cijfer beide toepassingen kan dienen. Twijfel je, houd het dan bij leren.',
           ],
           why: [
@@ -666,7 +666,7 @@ export default {
           kind: 'all',
           options: ['Wie het besluit neemt', 'Bij welke waarneming je stopt', 'Een oproep om het cijfer eerlijk in te vullen', 'Een hoger doel voor de weken daarna', 'Dat iedereen het vooraf weet'],
           answers: ['Wie het besluit neemt', 'Bij welke waarneming je stopt', 'Dat iedereen het vooraf weet'],
-          why: 'Zonder waarneming, beslisser en bekendheid vooraf wordt stoppen een discussie achteraf. Een oproep of een naam beslist niets.',
+          why: 'Zonder waarneming, beslisser en bekendheid vooraf wordt stoppen een discussie achteraf. Een oproep of een hoger doel beslist niets.',
         },
         {
           q: 'Je vindt cijfers die niet kloppen, en er is geen teken van fraude of gevaar. Zet de stappen in volgorde.',
