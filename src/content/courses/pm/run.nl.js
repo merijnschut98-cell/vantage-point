@@ -97,7 +97,7 @@ export default {
       recall: [
         {
           q: 'Wat betekent rood in een status met afgesproken definities?',
-          options: ['Het project is mislukt en moet worden stopgezet', 'Iemand heeft een fout gemaakt en moet dat uitleggen', 'Het team loopt achter, maar haalt het met eigen acties', 'We halen de mijlpaal niet, tenzij de stuurgroep ingrijpt'],
+          options: ['Het project is mislukt en moet worden stopgezet', 'Iemand heeft een fout gemaakt en moet dat uitleggen', 'Het team loopt achter, maar haalt het in met eigen acties', 'We halen de mijlpaal niet, tenzij de stuurgroep ingrijpt'],
           answer: 'We halen de mijlpaal niet, tenzij de stuurgroep ingrijpt',
           why: 'Rood is een vraag om een besluit of hulp van de stuurgroep. Dat het team het zelf inhaalt is oranje; mislukt of schuld zijn oordelen die de kleur niet geeft.',
         },
@@ -290,12 +290,11 @@ export default {
           why: 'De geen-verrassingenregel: slecht nieuws hoort de sponsor vooraf en persoonlijk. Rood als eerste agendapunt is goed voor het besluit, maar zij hoort het dan nog steeds voor het eerst in de zaal; doe dat ná het gesprek.',
         },
         {
-          q: 'Je stuurgroep duurt 90 minuten met zes mensen aan tafel, onder wie de sponsor. Hoeveel persoonsuren kost één vergadering, de voorbereiding niet meegerekend?',
-          number: 9,
-          tolerance: 0.1,
-          unit: 'persoonsuren',
-          hint: 'Zet de minuten om in uren en vermenigvuldig met het aantal mensen.',
-          why: '90 minuten = 1,5 uur; 1,5 × 6 = 9 persoonsuren. Daarom loont een goed stuk vooraf.',
+          q: 'Je stuurgroep telt acht leden en het stuk kwam pas die ochtend, dus gaan de eerste 15 minuten op aan lezen. Hoeveel persoonsuren kost dat lezen?',
+          options: ['8 persoonsuren', '15 persoonsuren', '2 persoonsuren', '120 persoonsuren'],
+          answer: '2 persoonsuren',
+          hint: 'Zet de minuten om in uren en tel iedereen mee die zit te lezen.',
+          why: '15 minuten = 0,25 uur; 8 × 0,25 = 2 persoonsuren. Een vooraf gelezen stuk houdt die tijd over voor de besluiten.',
         },
         {
           q: 'Een verbeterproject heeft de fase Analyse afgerond. Wie besluit of het naar Improve gaat, en hoe heet dat moment?',
@@ -463,20 +462,18 @@ export default {
       said: 'Wat je hoort in projecten: “We zitten op 90%.” Al drie weken.',
       recall: [
         {
-          q: 'Een project heeft na zes weken een geplande waarde van 80.000 euro, een verdiende waarde van 60.000 en werkelijke kosten van 75.000. Wat is de SPI?',
-          number: 0.75,
-          tolerance: 0.01,
-          unit: '',
-          hint: 'De SPI gaat over het schema: vergelijk de verdiende met de geplande waarde en laat de kosten buiten beschouwing.',
-          why: 'SPI = EV / PV = 60.000 / 80.000 = 0,75: je loopt achter op schema. De werkelijke kosten horen bij de CPI.',
+          q: 'Na acht weken heeft een project een geplande waarde van 40.000 euro, een verdiende waarde van 34.000 en werkelijke kosten van 50.000. Wat is de SPI?',
+          options: ['1,18', '0,68', '0,80', '0,85'],
+          answer: '0,85',
+          hint: 'De SPI gaat over het schema. Welke twee van de drie bedragen zeggen daar iets over?',
+          why: 'SPI = EV / PV = 34.000 / 40.000 = 0,85: je loopt achter op schema. De werkelijke kosten horen bij de CPI.',
         },
         {
-          q: 'Bij dezelfde cijfers (PV 80.000, EV 60.000, AC 75.000 euro) vraagt de sponsor hoeveel begroot werk elke uitgegeven euro oplevert. Wat is de CPI?',
-          number: 0.8,
-          tolerance: 0.01,
-          unit: '',
-          hint: 'De CPI gaat over de kosten: vergelijk de verdiende waarde met wat er is uitgegeven.',
-          why: 'CPI = EV / AC = 60.000 / 75.000 = 0,8: elke euro levert 80 cent aan begroot werk op.',
+          q: 'Een ander project heeft een geplande waarde van 40.000 euro, een verdiende waarde van 52.000 en werkelijke kosten van 65.000. De sponsor vraagt hoeveel begroot werk elke uitgegeven euro oplevert. Wat is de CPI?',
+          options: ['0,80', '1,30', '0,62', '1,25'],
+          answer: '0,80',
+          hint: 'De CPI gaat over de kosten: wat leverde het uitgegeven geld op?',
+          why: 'CPI = EV / AC = 52.000 / 65.000 = 0,80: elke euro levert 80 cent aan begroot werk op, ook al loopt dit project voor op schema.',
         },
         {
           q: 'Een project meldt een SPI van 0,9 en een CPI van 1,1. Welke conclusie past bij die twee cijfers samen?',
@@ -693,12 +690,11 @@ export default {
       said: 'Wat je hoort in projecten: “We gaan er nog niet over, dus er is niks te melden.”',
       recall: [
         {
-          q: 'Een fase heeft een budget (BAC) van 200 duizend euro. Tot nu toe is voor 100 duizend aan werk af (EV) en 125 duizend uitgegeven (AC). De efficiëntie blijft gelijk. Welke prognose (EAC) meld je, in duizenden euro’s?',
-          number: 250,
-          tolerance: 1,
-          unit: 'duizend euro',
-          hint: 'Bereken eerst de CPI uit de verdiende waarde en de werkelijke kosten, en deel dan het budget daardoor.',
-          why: 'CPI = 100 / 125 = 0,8; EAC = BAC / CPI = 200 / 0,8 = 250 duizend euro.',
+          q: 'Een fase heeft een budget (BAC) van 240 duizend euro. Tot nu toe is voor 96 duizend aan werk af (EV) en 120 duizend uitgegeven (AC). De efficiëntie blijft gelijk. Welke prognose (EAC) meld je?',
+          options: ['192 duizend euro', '300 duizend euro', '240 duizend euro', '264 duizend euro'],
+          answer: '300 duizend euro',
+          hint: 'Kijk eerst hoeveel werk elke euro tot nu toe opleverde en trek dat door naar het hele budget.',
+          why: 'CPI = 96 / 120 = 0,8; EAC = BAC / CPI = 240 / 0,8 = 300 duizend euro. Dat de uitgaven nog onder het budget zitten, zegt niet dat de prognose dat doet.',
         },
         {
           q: 'Je prognose valt buiten de kostentolerantie en je schrijft een uitzonderingsrapport. De projectleider wil het kort houden en alleen het extra bedrag noemen. Wat mag er niet ontbreken?',
@@ -707,12 +703,11 @@ export default {
           why: 'De stuurgroep moet kunnen kiezen; daarvoor heeft ze oorzaak, gevolgen, opties en een advies nodig. Het bedrag alleen laat niets te kiezen, een uren- of planningsoverzicht is detail.',
         },
         {
-          q: 'Een fase heeft een budget van 120 duizend euro en een kostentolerantie van plus 10%. De prognose komt uit op 135 duizend. Hoeveel duizend euro ligt de prognose boven de grens van de tolerantie, niet boven het budget?',
-          number: 3,
-          tolerance: 0.1,
-          unit: 'duizend euro',
-          hint: 'Reken eerst de grens uit: het budget plus 10%. Trek die af van de prognose.',
-          why: 'Grens = 120 × 1,1 = 132; 135 − 132 = 3 duizend euro erboven (15 boven het budget).',
+          q: 'Een fase heeft een budget van 160 duizend euro en een kostentolerantie van plus 5%. De prognose komt uit op 175 duizend. Hoeveel ligt de prognose boven de grens van de tolerantie?',
+          options: ['15 duizend euro', '23 duizend euro', '7 duizend euro', '8 duizend euro'],
+          answer: '7 duizend euro',
+          hint: 'Reken eerst uit waar de grens ligt en vergelijk de prognose daarmee.',
+          why: 'Grens = 160 × 1,05 = 168; 175 − 168 = 7 duizend euro erboven (15 boven het budget).',
         },
         {
           q: 'Eén dure meting maakte de fase 10 duizend euro duurder en dat gebeurt niet nog eens. BAC is 200, EV 100 en AC 110, alles in duizenden euro’s. Welke prognose (EAC) past het best?',
@@ -914,12 +909,11 @@ export default {
       said: 'Wat je hoort in projecten: “Het is maar één klein dingetje extra. Je bent hier toch al?”',
       recall: [
         {
-          q: 'Je project is begroot op 40 consultantdagen. Je zegt ja op vijf kleine verzoeken van elk twee dagen en het project staat nog op groen. Met hoeveel procent van de oorspronkelijke 40 dagen is de scope gegroeid?',
-          number: 25,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Tel eerst de extra dagen op, deel dan door de oorspronkelijke 40 en reken om naar procenten.',
-          why: '5 × 2 = 10 dagen; 10 / 40 = 25%.',
+          q: 'Een project moet de tijd van order tot bevestiging terugbrengen van vijf dagen naar twee. De scope is alleen de orderinvoer, maar uit de data blijkt dat het meeste wachten bij de kredietcontrole zit. Wat stel je voor?',
+          options: ['De stuurgroep om meer weken voor de orderinvoer vragen, met planning en prijs erbij', 'De kredietcontrole ernaast uitzoeken en dat aan het eind aan de stuurgroep melden', 'De stuurgroep vragen de kredietcontrole in de scope te zetten, met planning en prijs', 'Met het hoofd orderverwerking een deel van de invoer inruilen voor de kredietcontrole'],
+          answer: 'De stuurgroep vragen de kredietcontrole in de scope te zetten, met planning en prijs',
+          hint: 'Bedenk wat de data over het doel laat zien.',
+          why: 'Met alleen de orderinvoer is het doel niet haalbaar, dus is een wijziging terecht: de kredietcontrole moet in de scope. Dat vraag je vooraf aan de stuurgroep, met een nieuwe planning. Meer weken voor de invoer veranderen niets aan het wachten. Het ernaast doen, of ruilen met iemand die niet beslist, laat de scope ongemerkt schuiven.',
         },
         {
           q: 'Een afdelingshoofd bij de klant vraagt om een flinke uitbreiding van het project. Wie neemt het besluit?',
@@ -941,13 +935,8 @@ export default {
         },
         {
           q: 'Je team bouwt een extra rapportage in het dashboard omdat het mooi is. Niemand vroeg erom. Wat is dit?',
-          options: [
-            'Scope creep: de klant voegt ongemerkt werk toe',
-            'Een wijzigingsverzoek dat de sponsor moet goedkeuren',
-            'Een terechte verbetering: extra service verhoogt de tevredenheid',
-            'Gold plating: het team voegt zelf extra’s toe, en dat eet dezelfde uren op',
-          ],
-          answer: 'Gold plating: het team voegt zelf extra’s toe, en dat eet dezelfde uren op',
+          options: ['Scope creep: er komt ongemerkt werk van de klant bij dat niemand afsprak', 'Een wijzigingsverzoek: de sponsor moet dit eerst nog goedkeuren', 'Een terechte verbetering: extra service verhoogt de tevredenheid', 'Gold plating: het team voegt zelf extra’s toe waar niemand om vroeg'],
+          answer: 'Gold plating: het team voegt zelf extra’s toe waar niemand om vroeg',
           why: 'Gold plating is werk dat het team zelf toevoegt zonder dat iemand erom vroeg. Het kost dezelfde uren als scope creep, ook al voelt het als service.',
         },
       ],
@@ -1085,12 +1074,11 @@ export default {
       said: 'Wat je hoort in projecten: “Dat was toch allang afgesproken? Dat heb ik in de kantine al tegen je gezegd.”',
       recall: [
         {
-          q: 'Je project heeft 60 consultantdagen. In de wijzigingslog staan drie goedgekeurde wijzigingen van 3, 4 en 5 dagen. Met hoeveel procent is het werk gegroeid ten opzichte van het oorspronkelijke budget?',
-          number: 20,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Tel eerst de dagen van de drie wijzigingen op en deel dat door het oorspronkelijke budget.',
-          why: '3 + 4 + 5 = 12 dagen; 12 / 60 = 20%.',
+          q: 'Het mandaat: de projectleider tot drie dagen werk zonder gevolg voor de einddatum, de sponsor tot 10% van het budget, daarboven de stuurgroep. Een afdeling vraagt een training van één dag, ruim binnen het budget, maar die kan pas een week na de geplande einddatum, waardoor het project een week later klaar is. Wie beslist?',
+          options: ['De projectleider, want één dag werk blijft binnen de drie dagen die zijn afgesproken', 'De stuurgroep, want de einddatum verschuiven is meer dan een sponsor mag goedkeuren', 'De sponsor, want een training kost geld en uitgaven keurt de sponsor goed', 'De sponsor, want over een latere einddatum beslist de projectleider niet zelf'],
+          answer: 'De sponsor, want over een latere einddatum beslist de projectleider niet zelf',
+          hint: 'Leg het verzoek naast elk onderdeel van het mandaat.',
+          why: 'Eén dag past binnen drie dagen, maar het verzoek verschuift de einddatum, dus de projectleider mag niet beslissen. De sponsor wel, want het blijft binnen 10% van het budget. De einddatum brengt het bij de sponsor, niet de kosten.',
         },
         {
           q: 'Een afdeling vraagt een extra lijn in de pilot. Wat neem je op in de impactanalyse?',
@@ -1247,12 +1235,11 @@ export default {
       said: 'Wat je hoort in projecten: “We passen de planning gewoon even aan, dan staan we weer op groen.”',
       recall: [
         {
-          q: 'Je project van 200 duizend euro heeft 30 duizend risicoreserve en is voor de helft klaar. Er is 18 duizend van de risicoreserve verbruikt. Hoeveel procent van de risicoreserve is op, om te vergelijken met de 50% werk die af is?',
-          number: 60,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Deel het verbruikte bedrag door de hele risicoreserve en reken om naar procenten.',
-          why: '18 / 30 = 0,6 = 60%: dat is meer dan de 50% werk die af is, een vroeg signaal dat de reserve te krap wordt.',
+          q: 'Je project van 300 duizend euro heeft 40 duizend risicoreserve. Nu 55% van het werk klaar is, is er 10 duizend van die reserve verbruikt. Hoeveel procent van de risicoreserve is op?',
+          options: ['3%', '75%', '33%', '25%'],
+          answer: '25%',
+          hint: 'Welk bedrag is hier de 100%?',
+          why: '10 / 40 = 25%: ruim onder de 55% werk die af is, dus de reserve raakt niet sneller op dan het werk vordert.',
         },
         {
           q: 'Het kritieke pad loopt twee weken achter en er is geen geld meer vrij, maar twee taken die nu na elkaar staan kunnen deels tegelijk. Welke hefboom past?',
@@ -1421,12 +1408,11 @@ export default {
       said: 'Wat je hoort in projecten: “We zitten er nu al zo diep in, stoppen is geen optie meer.”',
       recall: [
         {
-          q: 'Afmaken kost nog 90 duizend euro. De sponsor rekent op een opbrengst van 70 duizend per jaar, over twee jaar. Er is al 150 duizend uitgegeven. Wat levert doorgaan netto nog op, in duizenden euro’s?',
-          number: 50,
-          tolerance: 1,
-          unit: 'duizend euro',
-          hint: 'Reken alleen met wat nog komt: de opbrengst over beide jaren min de kosten om af te maken.',
-          why: '70 × 2 = 140; 140 − 90 = 50 duizend euro. De 150 die al is uitgegeven telt niet mee.',
+          q: 'Een project afmaken kost nog 65 duizend euro. De sponsor rekent op een opbrengst van 45 duizend per jaar, over drie jaar. Er is al 110 duizend uitgegeven. Wat levert doorgaan netto nog op?',
+          options: ['70 duizend euro', '25 duizend euro', '−40 duizend euro', '135 duizend euro'],
+          answer: '70 duizend euro',
+          hint: 'Welke bedragen veranderen nog door het besluit?',
+          why: '45 × 3 = 135; 135 − 65 = 70 duizend euro. De 110 die al is uitgegeven telt niet mee.',
         },
         {
           q: 'De sponsor van een magazijnproject zegt: “We hebben al 150 duizend uitgegeven, dus we maken dit af.” Waar gaat die redenering mis?',
@@ -1608,7 +1594,7 @@ export default {
         },
         {
           q: 'Je hebt voor de stuurgroep drie informatiepunten en één besluit. Waar horen de informatiepunten thuis?',
-          options: ['Als warming-up aan het begin van de stuurgroep, zodat iedereen bij is', 'In een schriftelijke update, zodat de vergadertijd naar het besluit gaat', 'In de rondvraag aan het eind, als er nog tijd is', 'In de stand-up van het team, waar ze het snelst gehoord worden'],
+          options: ['Als warming-up aan het begin van de stuurgroep, zodat iedereen is bijgepraat', 'In een schriftelijke update, zodat de vergadertijd naar het besluit gaat', 'In de rondvraag aan het eind, als er nog tijd is', 'In de stand-up van het team, waar ze het snelst gehoord worden'],
           answer: 'In een schriftelijke update, zodat de vergadertijd naar het besluit gaat',
           why: 'Overlegtijd is voor bespreken en besluiten; lezen kan iedereen alleen. De rondvraag of een stand-up geeft de punten geen plek waar ze iets opleveren.',
         },
@@ -1620,7 +1606,7 @@ export default {
         },
         {
           q: 'Je start een project en wilt een stand-up bij het bord. Waar is zo’n overleg voor?',
-          options: ['Binnen een kwartier checken wat af is, wat de volgende stap is en wat blokkeert', 'De planning voor de komende maanden uitgebreid bespreken met het hele team', 'De sponsor informeren over de status en de gevraagde besluiten', 'De prioriteiten van het team herzien en de taken opnieuw verdelen'],
+          options: ['Binnen een kwartier checken wat af is, wat de volgende stap is en wat blokkeert', 'De planning voor de komende maanden uitgebreid bespreken met het hele projectteam', 'De sponsor informeren over de status en de gevraagde besluiten', 'De prioriteiten van het team herzien en de taken opnieuw verdelen'],
           answer: 'Binnen een kwartier checken wat af is, wat de volgende stap is en wat blokkeert',
           why: 'Kort en vaak, zodat blokkades binnen dagen boven komen in plaats van binnen weken. Planning en besluiten horen in het weekoverleg en de stuurgroep.',
         },
@@ -2082,20 +2068,18 @@ export default {
       said: 'Wat je hoort in projecten: “Mijn werkstroom ligt op schema. Dat zij op ons wachten, is hun probleem.”',
       recall: [
         {
-          q: 'Een projectteam van 8 mensen werkt in één groep en iedereen kan met iedereen overleggen. Hoeveel mogelijke communicatielijnen (paren) zijn er?',
-          number: 28,
-          tolerance: 0.5,
-          unit: 'lijnen',
-          hint: 'Gebruik de formule van Brooks: het aantal mensen keer één minder dan dat, gedeeld door twee.',
-          why: '8 × 7 / 2 = 28 lijnen. Twee werkstromen van 4 hebben er samen maar 12.',
+          q: 'Een projectteam van 10 mensen werkt in één groep en iedereen kan met iedereen overleggen. Hoeveel mogelijke communicatielijnen (paren) zijn er?',
+          options: ['9 lijnen', '90 lijnen', '45 lijnen', '50 lijnen'],
+          answer: '45 lijnen',
+          hint: 'Gebruik de formule van Brooks voor het aantal paren.',
+          why: '10 × 9 / 2 = 45 lijnen. Twee werkstromen van 5 hebben er samen maar 20.',
         },
         {
-          q: 'In het programma vergaderen tien mensen dertig weken lang wekelijks anderhalf uur. Hoeveel persoonsuren kost dat overleg in totaal?',
-          number: 450,
-          tolerance: 1,
-          unit: 'persoonsuren',
-          hint: 'Vermenigvuldig het aantal mensen met de duur per keer en met het aantal weken.',
-          why: '10 × 1,5 = 15 persoonsuren per week; 15 × 30 = 450 persoonsuren.',
+          q: 'In een programma vergaderen acht mensen 24 weken lang wekelijks 45 minuten. Hoeveel persoonsuren kost dat overleg in totaal?',
+          options: ['6 persoonsuren', '18 persoonsuren', '192 persoonsuren', '144 persoonsuren'],
+          answer: '144 persoonsuren',
+          hint: 'Tel de mensen, de duur in uren en het aantal weken mee.',
+          why: '8 × 0,75 = 6 persoonsuren per week; 6 × 24 = 144 persoonsuren.',
         },
         {
           q: 'Je programma heeft drie werkstromen en het leidersoverleg duurt 90 minuten met de details van elke stroom. Waar moet het wekelijkse overleg van de werkstroomleiders vooral over gaan?',
@@ -2308,7 +2292,7 @@ export default {
           q: 'Wat is het verschil tussen een risico en een issue?',
           options: ['Een risico is een groot probleem, een issue is een klein probleem', 'Een risico kan nog gebeuren, een issue gebeurt nu en vraagt actie', 'Een risico staat in de issuelog, een issue in de risicolijst', 'Een risico gaat over geld en planning, een issue over mensen en gedrag'],
           answer: 'Een risico kan nog gebeuren, een issue gebeurt nu en vraagt actie',
-          why: 'Het onderscheid zit in de tijd: misschien later tegenover nu. Een risico dat werkelijkheid wordt verhuist van de risicolijst naar de issuelog, dus de lijsten zijn omgedraaid in de derde optie.',
+          why: 'Het onderscheid zit in de tijd: misschien later tegenover nu. Een risico dat werkelijkheid wordt verhuist van de risicolijst naar de issuelog, niet andersom.',
         },
         {
           q: 'Een issue over verkeerde cijfers van een vulmachine moet een eigenaar krijgen. Wie wordt dat?',
@@ -2317,16 +2301,15 @@ export default {
           why: 'Een issue heeft één eigenaar met een naam; als het hele team eigenaar is, is niemand het. Wie de log bijhoudt is niet automatisch eigenaar.',
         },
         {
-          q: 'Er staan 20 issues open, waarvan er 5 over hun datum zijn. Welk percentage van de open issues is over de datum?',
-          number: 25,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Deel het aantal issues over de datum door het totaal aantal open issues.',
-          why: '5 / 20 = 0,25 = 25%. Staat een kwart over de datum, dan werkt de log niet.',
+          q: 'De issuelog heeft 50 regels: 20 zijn gesloten en 30 staan open. Van de open issues zijn er 18 over hun datum. Welk percentage van de open issues is over de datum?',
+          options: ['60%', '18%', '36%', '40%'],
+          answer: '60%',
+          hint: 'Over welke groep gaat de vraag?',
+          why: '18 / 30 = 60%. Gesloten regels tellen niet mee. Dat is veel meer dan een kwart, dus de log werkt niet.',
         },
         {
           q: 'Een issue over toegang tot het nieuwe systeem staat drie weken open zonder nieuwe actie. Waar leg je het nu neer?',
-          options: ['Bij de sponsor, want er ontbreekt een besluit dat niemand neemt', 'Bij de ploegleider, die het issue beter moet opvolgen', 'Bij het team, met een nieuwe actie voor volgende week', 'In de risicolijst, want het speelt kennelijk nog niet echt'],
+          options: ['Bij de sponsor, want er ontbreekt een besluit dat niemand neemt', 'Bij de ploegleider, die het issue beter moet opvolgen', 'Bij het team, met een nieuwe actie voor volgende week', 'In de risicolijst, want het probleem speelt kennelijk nog niet echt'],
           answer: 'Bij de sponsor, want er ontbreekt een besluit dat niemand neemt',
           why: 'Een issue dat drie weken zonder actie openstaat is een besluit dat niemand neemt; dan hoort het bij de sponsor. Een nieuwe actie voor het team herhaalt wat al drie weken niet werkt.',
         },
@@ -2644,12 +2627,11 @@ export default {
       said: 'Wat je hoort in projecten: “Ik wilde niet meteen moeilijk doen, dus ik heb het nog even zelf geprobeerd.”',
       recall: [
         {
-          q: 'Het project werkt met de escalatieregel: een werkdag op tier 1, twee werkdagen op tier 2. Een issue komt maandagochtend op tier 1. Na hoeveel werkdagen ligt het uiterlijk bij tier 3?',
-          number: 3,
-          tolerance: 0.1,
-          unit: 'werkdagen',
-          hint: 'Tel de tijd op die een issue op elke lagere laag mag blijven voordat het naar de leiding gaat.',
-          why: '1 + 2 = 3 werkdagen.',
+          q: 'Een sponsor zegt dat problemen hem weken te laat bereiken. Elke laag overlegt al dagelijks, toch blijven problemen die een team niet kan oplossen wekenlang op het bord staan. Wat stel je voor?',
+          options: ['De sponsor laten aanschuiven bij de stand-ups, zodat problemen hem direct bereiken', 'Afspreken hoeveel werkdagen een probleem op elke laag mag blijven voor het doorgaat', 'Afspreken binnen hoeveel werkdagen een team een probleem op de eigen laag oplost', 'Een vaste dag per week afspreken waarop een laag open problemen naar boven doorgeeft'],
+          answer: 'Afspreken hoeveel werkdagen een probleem op elke laag mag blijven voor het doorgaat',
+          hint: 'Bedenk wat er met een probleem gebeurt tussen twee overleggen.',
+          why: 'Wat ontbreekt is een escalatieregel: hoe lang een probleem op een laag mag blijven voor het omhoog gaat. Een termijn om het op te lossen houdt het bij het team, een vaste dag per week kan per laag een week toevoegen en een sponsor bij de stand-up slaat de lagen over.',
         },
         {
           q: 'Tier 2 bespreekt de punten die ook in de stand-ups aan bod kwamen en de vergadering loopt uit. Wat is de oplossing?',
@@ -2665,7 +2647,7 @@ export default {
         },
         {
           q: 'Een netbeheerder heeft de borden van drie werkstromen verspreid over drie kamers en escalaties duren weken. Welke ruimte lost dat het best op?',
-          options: ['Een extra stand-up van vijftien minuten voor de werkstromen', 'Een gezamenlijk archief waarin de besluiten van het programma staan', 'Een tweede stuurgroep per werkstroom, met een eigen sponsor', 'Een obeya: één ruimte waar alle borden van het programma samen hangen'],
+          options: ['Een extra stand-up van vijftien minuten voor de werkstromen', 'Een gezamenlijk archief waarin de besluiten van het hele programma staan', 'Een tweede stuurgroep per werkstroom, met een eigen sponsor', 'Een obeya: één ruimte waar alle borden van het programma samen hangen'],
           answer: 'Een obeya: één ruimte waar alle borden van het programma samen hangen',
           why: 'Een obeya, “grote kamer”, laat alles op één plek zien, zodat problemen snel boven komen. Extra overleggen of archieven maken problemen niet zichtbaar.',
         },
@@ -2813,12 +2795,11 @@ export default {
       said: 'Wat je hoort in projecten: “Dat staat in het contract. Laat hun dat maar oplossen.”',
       recall: [
         {
-          q: 'Een contract van 400 duizend euro heeft een boete van 0,5% per week te laat, met een maximum van 10%. De cel is 6 weken te laat. Hoeveel is de boete volgens de clausule, vóór je beoordeelt wiens schuld de vertraging is, in duizenden euro’s?',
-          number: 12,
-          tolerance: 0.1,
-          unit: 'duizend euro',
-          hint: 'Reken eerst het totale percentage uit over alle weken, check het maximum, en neem dat deel van de contractwaarde.',
-          why: '6 × 0,5% = 3%; 3% van 400 = 12 duizend euro, onder het maximum van 40.',
+          q: 'Een contract van 240 duizend euro heeft een boete van 1,5% per week te laat, met een maximum van 10%. De levering is 9 weken te laat. Hoeveel is de boete volgens de clausule, vóór je beoordeelt wiens schuld de vertraging is?',
+          options: ['32,4 duizend euro', '24 duizend euro', '3,6 duizend euro', '10 duizend euro'],
+          answer: '24 duizend euro',
+          hint: 'Reken het percentage over alle weken uit en kijk wat de clausule nog meer zegt.',
+          why: '9 × 1,5% = 13,5%, boven het maximum van 10%; 10% van 240 = 24 duizend euro.',
         },
         {
           q: 'De productiemanager wil bij elke vertraging de directeur van de leverancier bellen. Je legt uit waarvoor de escalatiematrix dient. Welke uitleg is het best?',
@@ -2828,7 +2809,7 @@ export default {
         },
         {
           q: 'De cel komt zes weken te laat; uit de gezamenlijke issuelog blijkt dat twee weken komen door tekeningen die de fabriek te laat aanleverde. De productiemanager wil de volle boete. Wat adviseer je?',
-          options: ['Inkoop of een jurist de schuld per week laten bepalen: voor de twee weken van de fabriek geldt geen boete', 'De volle boete eisen en bij bezwaar de gezamenlijke issuelog inzetten als bewijs voor de vertraging', 'De boete over vier weken eisen en de ingebrekestelling zelf per mail sturen, zodat de termijn gaat lopen', 'De boete laten vallen, om de relatie met de leverancier voor volgende projecten niet te beschadigen'],
+          options: ['Inkoop of een jurist de schuld per week laten bepalen: voor de twee weken van de fabriek geldt geen boete', 'De volle boete eisen en bij bezwaar de gezamenlijke issuelog inzetten als bewijs voor de vertraging', 'De boete over vier weken eisen en de ingebrekestelling zelf per mail sturen, zodat de termijn meteen gaat lopen', 'De boete laten vallen, om de relatie met de leverancier voor volgende projecten niet te beschadigen'],
           answer: 'Inkoop of een jurist de schuld per week laten bepalen: voor de twee weken van de fabriek geldt geen boete',
           why: 'Voor vertraging die de leverancier niet te verwijten is, is geen boete verschuldigd; en een ingebrekestelling is juridisch werk waarvoor je inkoop of juristen inschakelt. De log helpt om de weken te scheiden, niet om de volle boete te eisen.',
         },
