@@ -3090,7 +3090,7 @@ export default {
             "160 minuten",
             "320 minuten",
             "80 minuten",
-            "140 minuten"
+            "40 minuten"
           ],
           "answer": "160 minuten",
           "hint": "Begin met het aantal gesprekken, niet met de minuten.",

@@ -3090,7 +3090,7 @@ export default {
             "160 minutes",
             "320 minutes",
             "80 minutes",
-            "140 minutes"
+            "40 minutes"
           ],
           "answer": "160 minutes",
           "hint": "Start with the number of conversations, not with the minutes.",
