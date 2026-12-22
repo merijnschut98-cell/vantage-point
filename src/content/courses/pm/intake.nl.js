@@ -1957,7 +1957,7 @@ export default {
         {
           q: 'Een magazijn wil de pickfouten terug naar 1%. De sponsor zegt: “Komt week 12 op 1% of minder uit, dan teken ik af.” Wat stel jij voor?',
           options: [
-            'De beste van een paar weken nemen, want die laat zien wat het team inmiddels kan halen',
+            'De beste van een paar weken op rij nemen, want die laat zien wat het team inmiddels kan halen',
             'Meerdere weken op rij beoordelen, want één week kan goed lijken zonder echte verandering',
             'Hem op week 12 laten tekenen, want een vooraf gekozen week laat geen ruimte voor toeval',
             'De testweek kiezen als de cijfers binnen zijn, want dan weet je welke weken normaal waren',

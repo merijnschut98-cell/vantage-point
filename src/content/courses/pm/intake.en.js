@@ -1959,7 +1959,7 @@ export default {
         {
           q: 'A warehouse wants picking errors down to 1%. The sponsor says: “If week 12 comes in at 1% or less, I will sign it off.” What do you propose?',
           options: [
-            'Take the best of several weeks, since that shows what the team is now able to reach',
+            'Take the best of several weeks in a row, since that shows what the team is now able to reach',
             'Judge several weeks in a row, since one week can look good while little has changed',
             'Let him sign on week 12, since a week fixed in advance leaves no room for chance',
             'Pick the test week once the results are in, since by then you know which were normal',
