@@ -330,11 +330,11 @@ export default {
           q: "Het machine-uurtarief in je fabriek bevat de operator al. De kostprijsberekening van een onderdeel heeft een regel voor machinetijd tegen dat tarief, plus een arbeidsregel voor de operator aan die machine. Wat vind je daarvan?",
           options: [
             "Goed, want het loon van de operator staat los van de machinekosten",
-            "Fout, want het onderdeel betaalt nu twee keer voor één operator",
+            "Fout, want zo wordt dezelfde operator twee keer doorberekend",
             "Goed, want de tijd van de operator hoort op een eigen regel",
             "Fout, want de operator hoort in de overheadopslag van de fabriek",
           ],
-          answer: "Fout, want het onderdeel betaalt nu twee keer voor één operator",
+          answer: "Fout, want zo wordt dezelfde operator twee keer doorberekend",
           hint: "Volg één minuut loon van de operator door de hele berekening.",
           why: "Een tarief met operator rekent die tijd al door, dus een arbeidsregel voor hetzelfde werk telt hem dubbel. Zit de operator niet in het tarief, dan is de arbeidsregel juist nodig: vraag welke van de twee het is.",
         },
@@ -1010,11 +1010,11 @@ export default {
           options: [
             "Klopt, want een stuk brengt meer op dan zijn variabele kosten",
             "Klopt, want de vaste kosten zijn er ook als de lijn niets verkoopt",
-            "Onbewezen, want het totaal moet groter zijn dan de vaste kosten",
+            "Onbewezen, want de som ervan moet boven de vaste kosten liggen",
             "Onbewezen, want de variabele kosten moeten nog van de bijdrage af",
           ],
-          answer: "Onbewezen, want het totaal moet groter zijn dan de vaste kosten",
-          hint: "Denk aan de hele maand, niet aan één stuk: wat moet er nog betaald?",
+          answer: "Onbewezen, want de som ervan moet boven de vaste kosten liggen",
+          hint: "Denk aan de hele maand: wat moet er betaald worden?",
           why: "Elke bijdrage gaat eerst naar de vaste kosten. De lijn maakt pas winst als alle bijdragen samen groter zijn dan die kosten; bij lage verkoop kan hij verlies lijden terwijl elk stuk iets bijdraagt.",
         },
         {
@@ -1235,14 +1235,14 @@ export default {
       said: "Wat engineers zeggen: “Die offerte zit onder onze kostprijs, ja. Maar de helft van die kostprijs blijft als het onderdeel de deur uit gaat. Vergelijk wat echt verdwijnt.”",
       recall: [
         {
-          q: "Of je een klephuis nu zelf maakt of koopt, je eigen mensen testen het vóór de montage op druk, op dezelfde testbank en met evenveel minuten. Hoe telt die test mee in de make-or-buyvergelijking?",
+          q: "Of je een klephuis nu zelf maakt of koopt, je eigen mensen testen het vóór de montage op druk, op dezelfde testbank en even lang. Hoe telt die test mee in de make-or-buyvergelijking?",
           options: [
             "Bij zelf maken, want je eigen mensen doen dat werk",
             "Bij kopen, want het controleert een onderdeel dat van buiten komt",
             "Bij geen van beide, want testen voegt niets toe aan het onderdeel",
-            "Bij geen van beide, want die betaal je hoe je ook kiest",
+            "Bij geen van beide, want die maakt voor de keuze niets uit",
           ],
-          answer: "Bij geen van beide, want die betaal je hoe je ook kiest",
+          answer: "Bij geen van beide, want die maakt voor de keuze niets uit",
           hint: "Zet beide opties naast elkaar en zoek wat er anders wordt.",
           why: "De test vraagt bij beide opties hetzelfde werk, dus hij kan de keuze niet omdraaien en valt uit de vergelijking. Een extra controle die alleen gekochte delen nodig hebben, telt wel bij kopen.",
         },
@@ -2155,15 +2155,15 @@ export default {
       said: "Wat engineers zeggen: “Het verdient zich in één komma twee jaar terug als er vier mensen vertrekken. Wie gaan er weg? Noem ze, of we halveren de besparing.”",
       recall: [
         {
-          q: "Een nieuw type afdichting is duurder dan de oude en bespaart elke maand kasgeld. Hij is versleten voordat zijn terugverdientijd om is. Wat gebeurt er met het extra geld dat je eraan uitgaf?",
+          q: "Een voorstel voor een nieuw type afdichting toont één cijfer, de terugverdientijd. De leverancier zegt dat de afdichting eerder versleten is. Wat vind je van het voorstel?",
           options: [
-            "Een deel is weg, want de besparing houdt eerder op dan nodig is",
-            "Het komt terug, want de terugverdientijd is vooraf berekend",
-            "Het komt terug, want hij wordt over zijn korte leven afgeschreven",
-            "Een deel is weg, want terugverdientijd slaat latere jaren over",
+            "Zwak, want de besparing stopt voordat het geld is terugverdiend",
+            "Goed, want de terugverdientijd rekent de levensduur al mee",
+            "Goed, want via de afschrijving komt het uitgegeven geld toch terug",
+            "Zwak, want de terugverdientijd telt de latere jaren niet mee",
           ],
-          answer: "Een deel is weg, want de besparing houdt eerder op dan nodig is",
-          hint: "Volg de maandelijkse besparing vanaf de montage tot de afdichting versleten is.",
+          answer: "Zwak, want de besparing stopt voordat het geld is terugverdiend",
+          hint: "Volg de besparing vanaf de montage tot de afdichting versleten is.",
           why: "De terugverdientijd zegt wanneer het geld terug zou zijn als de besparing doorloopt. Een versleten afdichting bespaart niets meer, dus de rest van het extra geld komt niet terug. Leg de levensduur altijd naast de terugverdientijd.",
         },
         {
