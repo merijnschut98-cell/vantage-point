@@ -1253,16 +1253,16 @@ export default {
           "why": "De voorwaarde koppelt jouw stap aan een stap van hen, zodat niets gratis weggaat."
         },
         {
-          "q": "Je opent op 24 dagen. Daarna doe je drie concessies van 2, 1 en 0,5 dag. Op hoeveel dagen eindig je na alle drie?",
+          "q": "Je opent op 30 dagen. Daarna doe je drie concessies van 4, 2 en 1 dag. Op hoeveel dagen eindig je na alle drie?",
           "options": [
-            "15,5 dagen",
-            "20,5 dagen",
-            "21 dagen",
-            "22 dagen"
+            "13 dagen",
+            "23 dagen",
+            "24 dagen",
+            "26 dagen"
           ],
-          "answer": "20,5 dagen",
+          "answer": "23 dagen",
           "hint": "Bedenk hoeveel van je openingsgetal je aan het eind hebt weggegeven.",
-          "why": "2 + 1 + 0,5 = 3,5 dag aan concessies; 24 − 3,5 = 20,5 dag."
+          "why": "4 + 2 + 1 = 7 dagen aan concessies; 30 − 7 = 23 dagen."
         },
         {
           "q": "Je geeft in drie rondes toe: eerst €500, dan €300, dan €100. Wat leest de ander daaruit?",
@@ -3313,14 +3313,14 @@ export default {
         {
           "q": "In een projectoverleg zei je dat de livegangdatum moeilijk haalbaar lijkt. De directeur reageert scherp, waar haar team bij zit: “Die datum staat. We hebben dit goed gepland.” Hoe reageer je?",
           "options": [
-            "Harder en sneller antwoorden, en door je data heen lopen om zekerheid te tonen",
-            "Rustig en zacht antwoorden, en zeggen dat haar datum met dit plan niet lukt",
-            "Rustig en zacht antwoorden, en vragen waar ze op rekent om die datum te halen",
-            "Snel je excuses aanbieden, en beloven dat je niet meer op de datum terugkomt"
+            "Meteen en stevig antwoorden, en vragen of je dit later samen kunt bekijken",
+            "Rustig en zacht antwoorden, en vragen of je dit later samen kunt bekijken",
+            "Rustig en zacht antwoorden, en nu meteen je cijfers met haar doornemen",
+            "Meteen en stevig antwoorden, en nu je cijfers met haar en het team doornemen"
           ],
-          "answer": "Rustig en zacht antwoorden, en vragen waar ze op rekent om die datum te halen",
+          "answer": "Rustig en zacht antwoorden, en vragen of je dit later samen kunt bekijken",
           "hint": "Bedenk hoe dit voor haar voelt nu haar team meekijkt.",
-          "why": "Kalmte komt over als zelfvertrouwen, en door een vraag kan ze je zorg opnemen zonder gezichtsverlies bij haar team. Een oordeel, ook zacht uitgesproken, zet haar ertoe aan de datum te verdedigen."
+          "why": "Ze heeft haar standpunt al uitgesproken waar haar team bij zit; een tweede ronde in de kamer laat haar het alleen verdedigen. Een rustig, zacht antwoord komt over als zelfvertrouwen, en onder vier ogen kan ze je zorg opnemen zonder gezichtsverlies."
         },
         {
           "q": "Je weerlegt de directeur in de stuurgroep met harde cijfers, voor het oog van iedereen. De cijfers kloppen. Wat is het risico?",

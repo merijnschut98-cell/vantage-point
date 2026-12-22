@@ -134,7 +134,7 @@ export default {
             "Whoever has the higher position in the project decides",
             "Splitting the difference between both estimates in two",
             "The actual days spent on three similar analyses last year",
-            "The number of days the client happens to have set aside in his budget"
+            "The number of days the client has set aside for it in this year’s budget"
           ],
           "answer": "The actual days spent on three similar analyses last year",
           "why": "Past data is a standard both sides can check, independent of who pushes hardest."
@@ -1253,16 +1253,16 @@ export default {
           "why": "The condition ties your step to one of theirs, so nothing is given for free."
         },
         {
-          "q": "You open at 24 days. You then make three concessions of 2, 1 and 0.5 days. At how many days do you end after all three?",
+          "q": "You open at 30 days. You then make three concessions of 4, 2 and 1 days. At how many days do you end after all three?",
           "options": [
-            "15.5 days",
-            "20.5 days",
-            "21 days",
-            "22 days"
+            "13 days",
+            "23 days",
+            "24 days",
+            "26 days"
           ],
-          "answer": "20.5 days",
+          "answer": "23 days",
           "hint": "Think about how much of your opening number you have given away by the end.",
-          "why": "2 + 1 + 0.5 = 3.5 days of concessions; 24 − 3.5 = 20.5 days."
+          "why": "4 + 2 + 1 = 7 days of concessions; 30 − 7 = 23 days."
         },
         {
           "q": "You concede in three rounds: first €500, then €300, then €100. What does the other side read from that?",
@@ -1968,12 +1968,12 @@ export default {
         {
           "q": "A client asks in passing for two extra days of analysis at no extra cost. What do you do before you agree?",
           "options": [
-            "First check with your own manager about the effect on the firm",
+            "First check with your own manager what effect this has on the firm",
             "Refuse the request, because extra work falls outside the agreement",
             "See whether the relationship with the client is good enough, then agree",
             "Schedule the days already and settle the cost with the client later"
           ],
-          "answer": "First check with your own manager about the effect on the firm",
+          "answer": "First check with your own manager what effect this has on the firm",
           "why": "Extra days cost your firm money or time, and the decision to give them may not be yours to make."
         }
       ],
@@ -3313,14 +3313,14 @@ export default {
         {
           "q": "In a project meeting you said the go-live date looks hard to reach. The director answers sharply, in front of her team: “That date stands. We have planned this carefully.” How do you respond?",
           "options": [
-            "Answer louder and faster, and run through your data to show that you are sure",
-            "Answer slowly and quietly, and say that her date cannot be met with this plan",
-            "Answer slowly and quietly, and ask what she is counting on to meet that date",
-            "Answer with a quick apology, and say that you will not bring the date up again"
+            "Answer firmly and at once, and ask to go through it with her alone afterwards",
+            "Answer slowly and quietly, and ask to go through it with her alone afterwards",
+            "Answer slowly and quietly, and take her through your data while they listen",
+            "Answer firmly and at once, and take her through your data with the team present"
           ],
-          "answer": "Answer slowly and quietly, and ask what she is counting on to meet that date",
+          "answer": "Answer slowly and quietly, and ask to go through it with her alone afterwards",
           "hint": "Picture how this feels for her while her team is watching.",
-          "why": "Calm reads as confident, and a question lets her take in your concern without losing face in front of her team. A verdict, even a quiet one, pushes her to defend the date."
+          "why": "She has stated her view in front of her team, so a second round in the room would make her defend it. A calm, low answer reads as confident, and a talk alone lets her take in your concern without losing face."
         },
         {
           "q": "You refute the director with hard numbers in the steering committee, in front of everyone. The numbers are right. What is the risk?",
