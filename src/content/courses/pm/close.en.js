@@ -106,12 +106,16 @@ export default {
       "said": "What you hear in projects: “Nice numbers, but sales were lower this quarter anyway. How much of this is really you?”",
       "recall": [
         {
-          "q": "A line is planned for 5,000 hours a year. Downtime, as a share of those hours, drops by 4 percentage points. The line is sold out, so each extra running hour is worth 300 euro of contribution margin. What is the yearly value in euro?",
-          "number": 60000,
-          "tolerance": 500,
-          "unit": "euro",
-          "why": "5,000 × 0.04 = 200 extra running hours; 200 × 300 = 60,000 euro a year.",
-          "hint": "Work out first how many extra running hours 4 percentage points of the planned hours are."
+          "q": "A sold-out line is planned for 8,000 hours a year. Downtime, as a share of those hours, falls from 15% to 12%. The product from one running hour sells for 900 euro and has 650 euro of variable costs. What is the yearly value?",
+          "options": [
+            "216,000 euro",
+            "60,000 euro",
+            "400,000 euro",
+            "156,000 euro"
+          ],
+          "answer": "60,000 euro",
+          "hint": "Find the extra running hours first, then what one such hour adds to profit.",
+          "why": "3 points of 8,000 hours is 240 extra running hours. Each adds 900 − 650 = 250 euro, so 60,000 euro. 216,000 uses the sales price, 156,000 the variable costs, and 400,000 takes the relative drop of 20% instead of 3 points."
         },
         {
           "q": "Your project frees up 20 hours a week in a department. When are those hours actually money?",
@@ -361,12 +365,16 @@ export default {
       "said": "What you hear on projects: “Last week we were at 4%. Isn’t that the proof?”",
       "recall": [
         {
-          "q": "Downtime in the baseline was 8, 11, 9, 14, 10, 12 and 9% over seven weeks. What is the median, in percent?",
-          "number": 10,
-          "tolerance": 0.1,
-          "unit": "%",
-          "why": "Sorted: 8, 9, 9, 10, 11, 12, 14. With seven values, the fourth is the middle one.",
-          "hint": "Sort the seven values from low to high and find the middle one."
+          "q": "Downtime in six baseline weeks was 15, 11, 18, 8, 23 and 12%, in that order. What is the median?",
+          "options": [
+            "14.5%",
+            "12%",
+            "13.5%",
+            "13%"
+          ],
+          "answer": "13.5%",
+          "hint": "Look at how many values there are, and at the order they are in.",
+          "why": "Sorted: 8, 11, 12, 15, 18, 23. With six values you take the mean of the two middle ones: (12 + 15) / 2 = 13.5%. 14.5% is the mean, 13% takes the two middle weeks without sorting and 12% stops at one of the two middle values."
         },
         {
           "q": "You look at the run chart of downtime after the change. Which series counts as a shift?",
@@ -627,31 +635,39 @@ export default {
       "said": "What you hear on projects: “Line B got better too, and you did nothing there. How do you know it’s because of you?”",
       "recall": [
         {
-          "q": "At a grid operator, last-week cancellations, planned jobs that get scrapped at the last minute, fell from 18 to 9% in region North (with the project). In region South (without the project) they fell from 17 to 14% in the same period. How many percentage points of drop do you attribute to the project with difference-in-differences?",
-          "number": 6,
-          "tolerance": 0.1,
-          "unit": "percentage points",
-          "why": "North: 9 − 18 = −9. South: 14 − 17 = −3. Effect: −9 − (−3) = −6, so a drop of 6 points.",
-          "hint": "Work out how many points each region changed, then subtract South’s drop from North’s."
+          "q": "Overdue maintenance jobs, as a share of all jobs, fell from 28 to 17% in depot East, which ran your project. In depot West, without it, they fell from 25 to 21% in the same weeks. How many percentage points do you attribute to the project with difference-in-differences?",
+          "options": [
+            "11 percentage points",
+            "4 percentage points",
+            "15 percentage points",
+            "7 percentage points"
+          ],
+          "answer": "7 percentage points",
+          "hint": "Work out the change in each depot before you compare them.",
+          "why": "East fell 11 points (28 to 17), West 4 points (25 to 21). The difference is 11 − 4 = 7. 11 ignores West, 15 adds the two drops and 4 is only what West did, or the gap between the depots afterwards."
         },
         {
           "q": "You compare line A, with the project, to line B, without it. In the baseline B swung up and down a lot and A hardly moved. What does that mean for your difference-in-differences?",
           "options": [
             "The parallel trend does not hold well: pick another comparison line or report the effect as uncertain",
             "It does not matter much, because the level of the two lines does not have to be the same",
-            "You work out the difference over a longer period, and then it averages out by itself over time",
+            "You work out the difference over a much longer period, and then the swings will average out by themselves",
             "You take the average of both lines as the new baseline and compare against that"
           ],
           "answer": "The parallel trend does not hold well: pick another comparison line or report the effect as uncertain",
           "why": "The method only works if, without the project, the lines would have followed about the same course. The level may differ, the course may not; with a deviating line you estimate the effect wrongly."
         },
         {
-          "q": "Before the project a line scrapped 1,200 pieces out of 40,000 produced. After, 1,350 out of 60,000. How many scrapped pieces per 1,000 produced is that after?",
-          "number": 22.5,
-          "tolerance": 0.1,
-          "unit": "per 1,000 pieces",
-          "why": "1,350 / 60 = 22.5 per 1,000 pieces, against 1,200 / 40 = 30 before. In pieces scrap rose; per unit it fell.",
-          "hint": "Divide the scrapped pieces by the number of thousands produced."
+          "q": "Before your project a line scrapped 630 pieces out of 18,000 produced. After it, 780 out of 30,000. How many scrapped pieces per 1,000 produced is that after?",
+          "options": [
+            "26 pieces",
+            "9 pieces",
+            "2.6 pieces",
+            "12.5 pieces"
+          ],
+          "answer": "26 pieces",
+          "hint": "Take the figures of the right period and count the production in thousands.",
+          "why": "780 / 30 = 26 per 1,000 after, against 630 / 18 = 35 before. 9 is the change in the rate, 2.6 is the figure per 100, and 12.5 divides only the extra scrap by the extra production."
         },
         {
           "q": "The sponsor wants to stop measuring: the after-measurement shows a clear drop. Why do you still measure once more when the project no longer looks over their shoulders?",
@@ -659,7 +675,7 @@ export default {
             "Because the comparison line shows its own improvement after closing",
             "Because part of the gain may be attention that fades; what remains is the real result",
             "Because the controller signs a saving after a full year cycle of data",
-            "Because the baseline has to be set again after closing, with the new way of working"
+            "Because the baseline has to be set again after closing, this time with the new way of working"
           ],
           "answer": "Because part of the gain may be attention that fades; what remains is the real result",
           "why": "That is the Hawthorne effect. How strong it is, is disputed, but what remains when the attention is gone is the real result."
@@ -923,12 +939,16 @@ export default {
       "said": "What you hear on projects: “Just do ten weeks times five and we have an annual figure.”",
       "recall": [
         {
-          "q": "A project cost 30,000 euro. The new way of working brings a gross 7,000 euro a month and costs an ongoing 2,000 euro a month in extra meeting time. What is the payback period, in months?",
-          "number": 6,
-          "tolerance": 0.1,
-          "unit": "months",
-          "why": "Net per month: 7,000 − 2,000 = 5,000 euro. Payback: 30,000 / 5,000.",
-          "hint": "First subtract the running costs from the monthly benefit."
+          "q": "A project cost 36,000 euro. The new way of working brings a gross 5,500 euro a month and costs an ongoing 1,000 euro a month. What is the payback period?",
+          "options": [
+            "36 months",
+            "6.5 months",
+            "8 months",
+            "5.5 months"
+          ],
+          "answer": "8 months",
+          "hint": "Settle first what is left of the monthly benefit.",
+          "why": "Net per month: 5,500 − 1,000 = 4,500 euro. 36,000 / 4,500 = 8 months. 6.5 divides by the gross benefit, 5.5 adds the ongoing cost to it and 36 divides by the ongoing cost."
         },
         {
           "kind": "best",
@@ -955,12 +975,16 @@ export default {
           "why": "A range with assumptions shows what you know and what you do not. The controller can check each assumption; a falsely certain amount falls at the first question."
         },
         {
-          "q": "A project gives 3 extra running hours a week on a sold-out line. A running hour is worth 500 euro contribution margin and the line runs 46 weeks a year. Because of ramp-up you expect 75% of the full effect in the first year. What is the value in the first year, in euro?",
-          "number": 51750,
-          "tolerance": 100,
-          "unit": "euro",
-          "why": "Full year: 3 × 46 × 500 = 69,000 euro. First year: 0.75 × 69,000.",
-          "hint": "Work out the full-year value first, then apply the ramp-up percentage."
+          "q": "At full effect a project gives 5 extra running hours a week on a sold-out line that runs 40 weeks a year. An hour is worth 320 euro contribution margin. Because of ramp-up you expect 60% of the full effect in the first year. What is the first-year value?",
+          "options": [
+            "64,000 euro",
+            "25,600 euro",
+            "49,920 euro",
+            "38,400 euro"
+          ],
+          "answer": "38,400 euro",
+          "hint": "Work out a full year first, with the weeks the line really runs.",
+          "why": "Full year: 5 × 40 × 320 = 64,000 euro. First year: 0.6 × 64,000 = 38,400 euro. 64,000 forgets the ramp-up, 25,600 takes the 40% not yet reached and 49,920 uses 52 weeks."
         },
         {
           "q": "The sponsor wants a slide saying “saving: 150,000 euro a year”. That is the gross amount; the new way of working costs 40,000 euro a year on an ongoing basis. What do you put in the closing report?",
@@ -1451,7 +1475,7 @@ export default {
         {
           "q": "You are finishing a project and the line must be able to check in a year how things were measured. Where do you keep the project archive?",
           "options": [
-            "In the project team’s mailboxes, because they hold what was discussed and decided",
+            "In the project team’s mailboxes, because they hold what was discussed and decided along the way",
             "In one place at the client: charter, criteria, sign-off, definitions, data, final report",
             "On your own laptop, so you can send it if someone asks for it a year later",
             "In your own firm’s shared project folder, where your colleagues can reach it too"
@@ -1471,12 +1495,16 @@ export default {
           "why": "The GDPR says personal data is not kept longer than needed for its purpose. The seven years apply to financial documents."
         },
         {
-          "q": "A project had a fixed fee of 48,000 euro, invoiced in four equal instalments. Three have been paid. The sponsor approved an extra region in writing for 6,000 euro. What is the final invoice, in euro?",
-          "number": 18000,
-          "tolerance": 1,
-          "unit": "euro",
-          "why": "One instalment is 48,000 / 4 = 12,000 euro; the last one is still open. Plus the approved change: 12,000 + 6,000.",
-          "hint": "First work out how much of the fixed fee is still open."
+          "q": "A project had a fixed fee of 42,000 euro in six equal instalments, and five are paid. The sponsor approved a training day in writing for 2,500 euro. An extra site visit for 1,500 euro was discussed but never approved. What is the final invoice?",
+          "options": [
+            "7,000 euro",
+            "9,500 euro",
+            "2,500 euro",
+            "11,000 euro"
+          ],
+          "answer": "9,500 euro",
+          "hint": "Check what is still open and what was agreed in writing.",
+          "why": "One instalment is 42,000 / 6 = 7,000 euro and one is still open. Add the approved 2,500: 9,500 euro. 7,000 forgets the approved change, 2,500 forgets the open instalment and 11,000 bills the visit nobody approved."
         },
         {
           "q": "The project is finished and you still have access to the project folder, the Teams group and a client system. Who revokes that access, and when?",
@@ -1682,18 +1710,22 @@ export default {
       "said": "What you hear on projects: “It’s been stopped, so why would we still write anything down?”",
       "recall": [
         {
-          "q": "After the stop decision three pieces of work are half done. Finishing the set-up standard costs 4,000 euro and brings 10,000 euro in the months the line still runs. Finishing the cell layout costs 6,000 euro and brings 5,000 euro. Finishing the work instructions costs 2,000 euro and brings 3,000 euro. You finish only the pieces that are worth it. What is their total net value, in thousands of euro?",
-          "number": 7,
-          "tolerance": 0.1,
-          "unit": "thousand euro",
-          "why": "Standard: 10 − 4 = 6. Cell: 5 − 6 = −1, so you leave it. Work instructions: 3 − 2 = 1. Together 6 + 1 thousand euro; what was already spent does not count.",
-          "hint": "For each piece, subtract what finishing costs from what it brings, and leave out the pieces that lose money."
+          "q": "After the stop decision three pieces of work are half done. The label template costs 8,000 euro to finish and then brings 14,000. The parts rack costs 9,000 to finish and brings 6,000; 20,000 has already gone into it. The order screen costs 2,000 to finish and brings 7,000. You finish only what is worth it. What is the total net value?",
+          "options": [
+            "8,000 euro",
+            "21,000 euro",
+            "11,000 euro",
+            "27,000 euro"
+          ],
+          "answer": "11,000 euro",
+          "hint": "Judge each piece on what happens from today on.",
+          "why": "Template: 14,000 − 8,000 = 6,000. Order screen: 7,000 − 2,000 = 5,000. The rack loses 3,000, so you leave it, whatever is already in it. 8,000 finishes the rack too, 21,000 leaves out the costs and 27,000 adds up every return."
         },
         {
           "q": "You stop a project in the middle of a changeover of four lines, after the steering group has decided so. Which end state of that changeover is a safe stopping point?",
           "options": [
             "Two lines on the new standard and two on the old one, with a plan for later",
-            "The state at the last invoiced milestone, even if the lines differ because of it",
+            "The state at the last invoiced milestone, even if the lines differ from one another because of it",
             "The state in which the budget has run out and the stop decision is official",
             "A recorded state in which the lines run on one way of working, without the project"
           ],
@@ -1706,7 +1738,7 @@ export default {
             "“Finishing is only sensible if what it still costs is worth it from now on; what is already spent does not count.”",
             "“We finish it, because otherwise the money we have spent so far was for nothing.”",
             "“We finish nothing more: a stopped project leaves the work as it lies.”",
-            "“We work out what finishing costs against what it has already cost and take the cheapest route.”"
+            "“We work out what finishing costs against what the cell has already cost us, and then we take the cheapest route.”"
           ],
           "answer": "“Finishing is only sensible if what it still costs is worth it from now on; what is already spent does not count.”",
           "why": "The money that is gone does not come back whatever you decide. Only what finishing still costs and still returns belongs in the choice; the last option still counts the money already spent."
@@ -1717,7 +1749,7 @@ export default {
             "The project charter, because it holds the scope, roles and planning of the project",
             "The business case, because it says what the project was allowed to cost and return",
             "The early termination clause, which says what the client pays if it stops before the end",
-            "The agreements on the project archive, because they say how long documents are kept"
+            "The agreements on the project archive, because they say how long the documents have to be kept"
           ],
           "answer": "The early termination clause, which says what the client pays if it stops before the end",
           "why": "The early termination clause says what is invoiced after a premature stop, often the work done plus a notice period. Who decides to stop is the steering group’s business, not the contract’s."
@@ -1956,12 +1988,16 @@ export default {
           "why": "The reason behind a decision is forgotten after a year. Whoever can read the decision log does not reverse a good decision by accident."
         },
         {
-          "q": "At the close 12 risks are open. Five lapse because the work is done. Three are already tasks on the open points list. One is already in the line’s risk register. The rest you transfer as new risks to the line’s register. How many risks is that?",
-          "number": 3,
-          "tolerance": 0.1,
-          "unit": "risks",
-          "why": "12 − 5 lapsed − 3 already on the open points list − 1 already in the line register. Recording them twice only clutters the register.",
-          "hint": "Subtract what lapses, what is already on the open points list and what the line already has in its register."
+          "q": "You are closing a warehouse move and going through the risk register. Which of these risks may you strike as lapsed?",
+          "options": [
+            "The permit may be refused; the application went in a week ago",
+            "The temporary crew may misplace stock; their contract ends next month",
+            "The old crane may fail during the lift; the crane has since left",
+            "The trained planner may fall ill; she has had no sick days this year"
+          ],
+          "answer": "The old crane may fail during the lift; the crane has since left",
+          "hint": "Look ahead from today, one risk at a time.",
+          "why": "A risk lapses when it can no longer happen. The crane has left, so it cannot fail during the lift any more. An application that is in, a contract still running or a healthy year so far leaves the risk possible."
         },
         {
           "q": "Your project keeps three lists: a risk register, an issue log and a decision log. Where does “the client may cut the aftercare budget next year” go?",
@@ -2162,7 +2198,7 @@ export default {
           "q": "Which of these lessons from a retro has become an action?",
           "options": [
             "“Communication between the shifts could be better next time.”",
-            "“Next time we should plan more time for IT in a project like this, it often takes longer.”",
+            "“Next time we should plan more time for IT in a project like this, as it often takes much longer.”",
             "“The test environment is booked in week 1 of the next rollout; owner: the test team leader.”",
             "“The planners should be involved earlier in the design next time.”"
           ],
@@ -2646,17 +2682,21 @@ export default {
       "said": "What you hear on projects: “Another retro with sticky notes? Can’t we just go round and say what could be better?”",
       "recall": [
         {
-          "q": "At the end, eight people give ROTI scores on the 0 to 4 scale: 4, 3, 3, 2, 2, 2, 1 and 3. What is the average?",
-          "number": 2.5,
-          "tolerance": 0.05,
-          "unit": "points",
-          "why": "4 + 3 + 3 + 2 + 2 + 2 + 1 + 3 = 20; divided by 8 people. Just above break-even: ask whoever gave a 1 what they missed.",
-          "hint": "Add up all the scores and divide by the number of people."
+          "q": "At the end of a retrospective most people hold up 3 or 4 fingers for ROTI, but two hold up 1. You are about to close. What do you do about those two scores?",
+          "options": [
+            "Ask the group what the two have missed, and go through it again",
+            "Ask the two what would have made the time worth it for them",
+            "Ask the two to defend their score, so the others can respond",
+            "Ask the sponsor whether two low scores call for a follow-up"
+          ],
+          "answer": "Ask the two what would have made the time worth it for them",
+          "hint": "Think about what a low score can still give you.",
+          "why": "The two can tell you what was lacking, and that improves the next session. Explaining the content again, or making the two defend their score, loses that."
         },
         {
           "q": "Your 90-minute retro has gathered the data: the highs and lows are up on the timeline. A team member says: “We know enough, let’s pick actions.” Which phase of Derby and Larsen comes next?",
           "options": [
-            "Deciding what to do, because the facts are now on the table",
+            "Deciding what to do, because the facts are now clearly on the table",
             "Closing with ROTI, because the data has been collected",
             "Generating insights: why did it happen and which themes are in it",
             "Setting the stage with a check-in, so the group is present"
@@ -2892,7 +2932,7 @@ export default {
           "options": [
             "Questioning whether a full value stream map is really needed for a small client with one line",
             "Making the value stream map faster by requesting the client’s data beforehand",
-            "Fixing a formula error in the planning spreadsheet before the steering group sees it",
+            "Fixing a formula error in the planning spreadsheet before the steering group gets to see the figures",
             "Requesting access a week earlier at the next client so the project starts sooner"
           ],
           "answer": "Questioning whether a full value stream map is really needed for a small client with one line",
@@ -3607,12 +3647,16 @@ export default {
       "said": "What you hear on projects: “An evaluation form? I’ve had four already this month.”",
       "recall": [
         {
-          "q": "Twenty client contacts answer the recommendation question. Nine give a 9 or 10, six a 7 or 8, and five a 6 or lower. What is the Net Promoter Score?",
-          "number": 20,
-          "tolerance": 0.5,
-          "unit": "",
-          "why": "Promoters: 9 / 20 = 45%. Detractors: 5 / 20 = 25%. NPS: 45 − 25. The passives do not count in the subtraction.",
-          "hint": "Work out what percentage are promoters and what percentage are detractors, and subtract."
+          "q": "You asked 25 people how likely they are to recommend your firm. The scores came back as fourteen 9s and 10s, five 7s and 8s, and six scores of 6 or lower. Which NPS do you report?",
+          "options": [
+            "56",
+            "32",
+            "52",
+            "40"
+          ],
+          "answer": "32",
+          "hint": "Think about which answers count, and out of how many.",
+          "why": "Promoters: 14 / 25 = 56%. Detractors: 6 / 25 = 24%. NPS: 56 − 24 = 32. 56 forgets the detractors, 52 counts the passives as promoters and 40 leaves the passives out of the total."
         },
         {
           "q": "A sponsor gives an 8 on the recommendation question and says the project went well. How do they count in the Net Promoter Score?",
@@ -3630,7 +3674,7 @@ export default {
           "options": [
             "From the reasons behind the scores, because a number from twelve answers swings by chance",
             "From the NPS to one decimal, because that makes clients comparable with one another",
-            "From the shift against last year, because it shows the direction of satisfaction",
+            "From the shift against last year, because it shows which way client satisfaction is heading now",
             "From the lowest score of the year, because that holds the biggest chance to improve"
           ],
           "answer": "From the reasons behind the scores, because a number from twelve answers swings by chance",
@@ -3879,7 +3923,7 @@ export default {
           "q": "You advise a follow-on project that your firm would deliver. How do you handle the conflict of interest?",
           "options": [
             "Don’t mention it, because the client knows you earn from it anyway",
-            "Let a colleague give the advice instead, so the client does not hear it from you directly",
+            "Let a colleague give the advice instead, so the client does not have to hear it from you directly",
             "Mention it and also give the options that the client does it themselves or asks another firm",
             "Give a discount on the follow-on project, so your interest and the client’s are in balance"
           ],
@@ -3898,12 +3942,16 @@ export default {
           "why": "Block wants you to make that choice consciously, together with the client, instead of letting the project run on."
         },
         {
-          "q": "You are at a client three days a week. You agree a phase-out: every four weeks you halve your presence, until you are below half a day a week and only do the follow-ups. After how many four-week periods is that?",
-          "number": 3,
-          "tolerance": 0.1,
-          "unit": "periods",
-          "why": "3 → 1.5 → 0.75 → 0.375 days a week. Only after the third halving are you below half a day.",
-          "hint": "Keep halving the three days and count how often until you are below half a day."
+          "q": "You are tapering off at a client, and a planner is taking over the weekly planning meeting that you led. Which success criterion do you agree with the client?",
+          "options": [
+            "The team says after a month that it can manage without you",
+            "The planner leads it for a month with you sitting next to her",
+            "The planner runs it for a month on her own, problems included",
+            "The planner runs it once on her own and the team is satisfied"
+          ],
+          "answer": "The planner runs it for a month on her own, problems included",
+          "hint": "Think about what would show that the handover has held.",
+          "why": "A phase-out is done when the owner does the work alone. A month on her own, snags included, shows that. A team’s opinion, a month with you beside her or a single good run does not."
         },
         {
           "q": "Your work with the client is coming to an end and you do not want to leave a dependency behind. Which question do you ask for each task you do now?",

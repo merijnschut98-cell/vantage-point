@@ -106,12 +106,16 @@ export default {
       "said": "Wat je hoort in projecten: “Mooie cijfers, maar de afzet was dit kwartaal toch al lager. Hoeveel hiervan komt echt door jullie?”",
       "recall": [
         {
-          "q": "Een lijn is gepland op 5.000 uur per jaar. De stilstand, als deel van die uren, daalt met 4 procentpunt. De lijn is uitverkocht, dus elk extra draaiuur is 300 euro dekkingsbijdrage waard. Wat is de waarde per jaar in euro?",
-          "number": 60000,
-          "tolerance": 500,
-          "unit": "euro",
-          "why": "5.000 × 0,04 = 200 extra draaiuren; 200 × 300 = 60.000 euro per jaar.",
-          "hint": "Reken eerst uit hoeveel extra draaiuren 4 procentpunt van de geplande uren is."
+          "q": "Een uitverkochte lijn is gepland op 8.000 uur per jaar. De stilstand, als deel van die uren, daalt van 15% naar 12%. Het product van één draaiuur wordt verkocht voor 900 euro en heeft 650 euro variabele kosten. Wat is de waarde per jaar?",
+          "options": [
+            "216.000 euro",
+            "60.000 euro",
+            "400.000 euro",
+            "156.000 euro"
+          ],
+          "answer": "60.000 euro",
+          "hint": "Zoek eerst de extra draaiuren en dan wat zo’n uur aan winst toevoegt.",
+          "why": "3 procentpunt van 8.000 uur is 240 extra draaiuren. Elk uur voegt 900 − 650 = 250 euro toe, dus 60.000 euro. 216.000 rekent met de verkoopprijs, 156.000 met de variabele kosten en 400.000 neemt de relatieve daling van 20% in plaats van 3 procentpunt."
         },
         {
           "q": "Je project maakt op een afdeling 20 uur per week vrij. Wanneer zijn die uren ook echt geld?",
@@ -361,12 +365,16 @@ export default {
       "said": "Wat je hoort in projecten: “Vorige week zaten we op 4%. Dat is toch het bewijs?”",
       "recall": [
         {
-          "q": "De stilstand in de nulmeting was zeven weken lang 8, 11, 9, 14, 10, 12 en 9%. Wat is de mediaan, in procent?",
-          "number": 10,
-          "tolerance": 0.1,
-          "unit": "%",
-          "why": "Op volgorde: 8, 9, 9, 10, 11, 12, 14. Bij zeven waarden is de vierde het middelste getal.",
-          "hint": "Zet de zeven waarden op volgorde van laag naar hoog en zoek het middelste getal."
+          "q": "De stilstand in zes weken nulmeting was 15, 11, 18, 8, 23 en 12%, in die volgorde. Wat is de mediaan?",
+          "options": [
+            "14,5%",
+            "12%",
+            "13,5%",
+            "13%"
+          ],
+          "answer": "13,5%",
+          "hint": "Let op hoeveel waarden er zijn en in welke volgorde ze staan.",
+          "why": "Op volgorde: 8, 11, 12, 15, 18, 23. Bij zes waarden neem je het gemiddelde van de twee middelste: (12 + 15) / 2 = 13,5%. 14,5% is het gemiddelde, 13% neemt de twee middelste weken zonder te sorteren en 12% stopt bij een van de twee middelste waarden."
         },
         {
           "q": "Je kijkt naar de run chart van de stilstand na de verandering. Welke reeks telt als verschuiving?",
@@ -627,31 +635,39 @@ export default {
       "said": "Wat je hoort in projecten: “Lijn B is ook beter geworden, en daar hebben jullie niks gedaan. Hoe weet je dat het door jullie komt?”",
       "recall": [
         {
-          "q": "Bij een netbeheerder daalden de afzeggingen in de laatste week, geplande klussen die op het laatst worden geschrapt, in regio Noord (met project) van 18 naar 9%. In regio Zuid (zonder project) daalden ze in dezelfde periode van 17 naar 14%. Hoeveel procentpunt daling schrijf je met verschil-in-verschillen toe aan het project?",
-          "number": 6,
-          "tolerance": 0.1,
-          "unit": "procentpunt",
-          "why": "Noord: 9 − 18 = −9. Zuid: 14 − 17 = −3. Effect: −9 − (−3) = −6, dus een daling van 6 punten.",
-          "hint": "Reken per regio uit hoeveel punten het veranderde, en trek de daling in Zuid af van die in Noord."
+          "q": "Achterstallige onderhoudsklussen, als deel van alle klussen, daalden in depot Oost, waar jouw project liep, van 28 naar 17%. In depot West, zonder project, daalden ze in dezelfde weken van 25 naar 21%. Hoeveel procentpunt schrijf je met verschil-in-verschillen toe aan het project?",
+          "options": [
+            "11 procentpunt",
+            "4 procentpunt",
+            "15 procentpunt",
+            "7 procentpunt"
+          ],
+          "answer": "7 procentpunt",
+          "hint": "Reken per depot de verandering uit voordat je ze vergelijkt.",
+          "why": "Oost daalde 11 punten (28 naar 17), West 4 punten (25 naar 21). Het verschil is 11 − 4 = 7. 11 negeert West, 15 telt de twee dalingen op en 4 is alleen wat West deed, of het gat tussen de depots achteraf."
         },
         {
           "q": "Je vergelijkt lijn A, met project, met lijn B, zonder project. In de nulmeting bewoog B sterk op en neer en A bijna niet. Wat betekent dat voor je verschil-in-verschillen?",
           "options": [
             "De parallelle trend klopt niet goed: kies een andere vergelijkingslijn of meld het effect als onzeker",
             "Het maakt niet uit, want het niveau van de twee lijnen hoeft niet gelijk te zijn",
-            "Je rekent het verschil over een langere periode uit, dan middelt het verschil vanzelf weg",
+            "Je rekent het verschil over een veel langere periode uit, en dan middelen de schommelingen vanzelf weg",
             "Je neemt het gemiddelde van beide lijnen als nieuwe nulmeting en vergelijkt daarmee"
           ],
           "answer": "De parallelle trend klopt niet goed: kies een andere vergelijkingslijn of meld het effect als onzeker",
           "why": "De methode werkt alleen als de lijnen zonder project ongeveer hetzelfde verloop hadden. Het niveau mag verschillen, het verloop niet; met een afwijkende lijn schat je het effect scheef."
         },
         {
-          "q": "Vóór het project keurde een lijn 1.200 stuks af op 40.000 geproduceerde stuks. Erna 1.350 stuks op 60.000. Hoeveel afgekeurde stuks per 1.000 geproduceerde stuks is dat erna?",
-          "number": 22.5,
-          "tolerance": 0.1,
-          "unit": "per 1.000 stuks",
-          "why": "1.350 / 60 = 22,5 per 1.000 stuks, tegen 1.200 / 40 = 30 ervoor. In stuks steeg de afkeur, per eenheid daalde hij.",
-          "hint": "Deel het aantal afgekeurde stuks door het aantal duizendtallen dat geproduceerd is."
+          "q": "Vóór je project keurde een lijn 630 stuks af op 18.000 geproduceerde stuks. Erna 780 op 30.000. Hoeveel afgekeurde stuks per 1.000 geproduceerde stuks is dat erna?",
+          "options": [
+            "26 stuks",
+            "9 stuks",
+            "2,6 stuks",
+            "12,5 stuks"
+          ],
+          "answer": "26 stuks",
+          "hint": "Neem de cijfers van de juiste periode en tel de productie in duizendtallen.",
+          "why": "780 / 30 = 26 per 1.000 erna, tegen 630 / 18 = 35 ervoor. 9 is de verandering in dat cijfer, 2,6 is het cijfer per 100 en 12,5 deelt alleen de extra afkeur door de extra productie."
         },
         {
           "q": "De sponsor wil niet meer meten: de nameting toont een duidelijke daling. Waarom meet je toch nog eens zodra het project niet meer meekijkt?",
@@ -659,7 +675,7 @@ export default {
             "Omdat de vergelijkingslijn na de afsluiting zijn eigen verbetering laat zien",
             "Omdat een deel van de winst aandacht kan zijn die wegzakt; wat overblijft is het echte resultaat",
             "Omdat de controller een besparing tekent na een volle jaarcyclus aan data",
-            "Omdat de nulmeting na afsluiting opnieuw vastgesteld moet worden met de nieuwe werkwijze"
+            "Omdat de nulmeting na de afsluiting opnieuw moet worden vastgesteld, nu met de nieuwe werkwijze erin"
           ],
           "answer": "Omdat een deel van de winst aandacht kan zijn die wegzakt; wat overblijft is het echte resultaat",
           "why": "Dat heet het Hawthorne-effect. Hoe sterk het is, staat ter discussie, maar wat blijft als de aandacht weg is, is het echte resultaat."
@@ -923,18 +939,22 @@ export default {
       "said": "Wat je hoort in projecten: “Doe gewoon tien weken maal vijf, dan hebben we een jaarbedrag.”",
       "recall": [
         {
-          "q": "Een project kostte 30.000 euro. De nieuwe werkwijze levert bruto 7.000 euro per maand op en kost blijvend 2.000 euro per maand aan extra overlegtijd. Wat is de terugverdientijd, in maanden?",
-          "number": 6,
-          "tolerance": 0.1,
-          "unit": "maanden",
-          "why": "Netto per maand: 7.000 − 2.000 = 5.000 euro. Terugverdientijd: 30.000 / 5.000.",
-          "hint": "Trek eerst de lopende kosten van de maandelijkse opbrengst af."
+          "q": "Een project kostte 36.000 euro. De nieuwe werkwijze levert bruto 5.500 euro per maand op en kost blijvend 1.000 euro per maand. Wat is de terugverdientijd?",
+          "options": [
+            "36 maanden",
+            "6,5 maanden",
+            "8 maanden",
+            "5,5 maanden"
+          ],
+          "answer": "8 maanden",
+          "hint": "Bepaal eerst wat er van de maandelijkse opbrengst overblijft.",
+          "why": "Netto per maand: 5.500 − 1.000 = 4.500 euro. 36.000 / 4.500 = 8 maanden. 6,5 deelt door de bruto opbrengst, 5,5 telt de blijvende kosten erbij op en 36 deelt door de blijvende kosten."
         },
         {
           "kind": "best",
           "q": "Na acht weken vraagt de sponsor een jaarbedrag. De fabriek draait 46 weken per jaar en die acht weken vielen in een rustige zomer. Wat is de beste manier om het effect om te rekenen?",
           "options": [
-            "De mediaan van de beste vier weken maal 46, want die tonen wat de lijn kan",
+            "De mediaan van de beste vier weken maal 46, want die tonen wat de lijn echt aankan als het goed loopt",
             "De mediaan van alle acht weken maal 46, met een correctie voor het rustige seizoen",
             "Het gemiddelde van de acht weken maal 52, want zo krijg je een heel jaar",
             "De mediaan van alle acht weken maal 46, zonder iets over het seizoen te zeggen"
@@ -955,12 +975,16 @@ export default {
           "why": "Een bandbreedte met aannames laat zien wat je weet en wat niet. De controller kan elke aanname zelf checken; een schijnzeker bedrag valt bij de eerste vraag om."
         },
         {
-          "q": "Een project levert op een uitverkochte lijn 3 extra draaiuren per week op. Een draaiuur is 500 euro dekkingsbijdrage waard en de lijn draait 46 weken per jaar. Door de aanloop verwacht je in het eerste jaar 75% van het volle effect. Wat is de waarde in het eerste jaar, in euro?",
-          "number": 51750,
-          "tolerance": 100,
-          "unit": "euro",
-          "why": "Vol jaar: 3 × 46 × 500 = 69.000 euro. Eerste jaar: 0,75 × 69.000.",
-          "hint": "Reken eerst de volle jaarwaarde uit en pas dan het aanlooppercentage toe."
+          "q": "Bij vol effect levert een project 5 extra draaiuren per week op een uitverkochte lijn die 40 weken per jaar draait. Een uur is 320 euro dekkingsbijdrage waard. Door de aanloop verwacht je in het eerste jaar 60% van het volle effect. Wat is de waarde in het eerste jaar?",
+          "options": [
+            "64.000 euro",
+            "25.600 euro",
+            "49.920 euro",
+            "38.400 euro"
+          ],
+          "answer": "38.400 euro",
+          "hint": "Reken eerst een vol jaar uit, met de weken die de lijn echt draait.",
+          "why": "Vol jaar: 5 × 40 × 320 = 64.000 euro. Eerste jaar: 0,6 × 64.000 = 38.400 euro. 64.000 vergeet de aanloop, 25.600 neemt de 40% die nog niet gehaald is en 49.920 rekent met 52 weken."
         },
         {
           "q": "De sponsor wil op een slide “besparing: 150.000 euro per jaar”. Dat is het bruto bedrag; de nieuwe werkwijze kost blijvend 40.000 euro per jaar. Wat zet je in het eindrapport?",
@@ -1230,7 +1254,7 @@ export default {
             "“Prima, dat nemen we nog mee voor de ondertekening, dan tekent u straks met uw wens erin.”",
             "“Die wens is mooi, maar ondertekend wordt wat we hebben afgesproken, dus daar beginnen we niet aan.”",
             "“Laten we het toetsen aan de afgesproken criteria; deze wens gaat op de lijst voor de lijn of een vervolg.”",
-            "“Dan stel ik voor dat we de ondertekening een maand uitstellen en de criteria opnieuw met u doornemen.”"
+            "“Dan stel ik voor dat we de ondertekening een maand uitstellen en de criteria nog eens met u en uw team doornemen.”"
           ],
           "answer": "“Laten we het toetsen aan de afgesproken criteria; deze wens gaat op de lijst voor de lijn of een vervolg.”",
           "why": "Je houdt je aan de afspraak en neemt de wens toch serieus: hij krijgt een eigenaar op de lijst. Erbij nemen schuift de einddatum op; afwijzen laat de klant met zijn wens zitten."
@@ -1451,7 +1475,7 @@ export default {
         {
           "q": "Je rondt een project af en de lijn moet over een jaar kunnen nagaan hoe er gemeten is. Waar bewaar je het projectarchief?",
           "options": [
-            "In de mailboxen van het projectteam, die samen het projectarchief vormen",
+            "In de mailboxen van het projectteam, want daarin staat wat er tijdens het project is besproken en besloten",
             "Op één plek bij de klant: opdracht, criteria, ondertekening, definities, data, eindrapport",
             "Op je eigen laptop, zodat je het kunt sturen als iemand er een jaar later om vraagt",
             "In de gedeelde projectmap van je eigen bureau, waar je collega’s er ook bij kunnen"
@@ -1471,12 +1495,16 @@ export default {
           "why": "De AVG zegt dat persoonsgegevens niet langer bewaard worden dan nodig is voor het doel. De zeven jaar geldt voor financiële stukken."
         },
         {
-          "q": "Een project had een vast bedrag van 48.000 euro, gefactureerd in vier gelijke termijnen. Drie termijnen zijn betaald. De sponsor keurde schriftelijk een extra regio goed voor 6.000 euro. Wat is de eindfactuur, in euro?",
-          "number": 18000,
-          "tolerance": 1,
-          "unit": "euro",
-          "why": "Eén termijn is 48.000 / 4 = 12.000 euro; de laatste staat nog open. Plus de goedgekeurde wijziging: 12.000 + 6.000.",
-          "hint": "Reken eerst uit hoeveel van het vaste bedrag nog openstaat."
+          "q": "Een project had een vast bedrag van 42.000 euro in zes gelijke termijnen, waarvan er vijf betaald zijn. De sponsor keurde schriftelijk een trainingsdag van 2.500 euro goed. Een extra locatiebezoek van 1.500 euro is besproken maar nooit goedgekeurd. Wat is de eindfactuur?",
+          "options": [
+            "7.000 euro",
+            "9.500 euro",
+            "2.500 euro",
+            "11.000 euro"
+          ],
+          "answer": "9.500 euro",
+          "hint": "Kijk wat nog openstaat en wat schriftelijk is afgesproken.",
+          "why": "Eén termijn is 42.000 / 6 = 7.000 euro en er staat er nog één open. Tel de goedgekeurde 2.500 erbij: 9.500 euro. 7.000 vergeet de goedgekeurde wijziging, 2.500 vergeet de open termijn en 11.000 factureert het bezoek dat niemand goedkeurde."
         },
         {
           "q": "Het project is klaar en jij hebt nog toegang tot de projectmap, de Teams-groep en een systeem van de klant. Wie trekt die toegang in en wanneer?",
@@ -1682,18 +1710,22 @@ export default {
       "said": "Wat je hoort in projecten: “Het is toch gestopt, waarom zouden we nog iets opschrijven?”",
       "recall": [
         {
-          "q": "Na het stopbesluit zijn drie stukken werk half af. De instelstandaard afmaken kost 4.000 euro en levert in de maanden dat de lijn nog draait 10.000 euro op. De opstelling van de cel afmaken kost 6.000 euro en levert 5.000 euro op. De werkinstructies afmaken kost 2.000 euro en levert 3.000 euro op. Je maakt alleen de stukken af die het waard zijn. Wat is hun netto waarde samen, in duizenden euro?",
-          "number": 7,
-          "tolerance": 0.1,
-          "unit": "duizend euro",
-          "why": "Standaard: 10 − 4 = 6. Cel: 5 − 6 = −1, die laat je liggen. Werkinstructies: 3 − 2 = 1. Samen 6 + 1 duizend euro; wat al is uitgegeven telt niet mee.",
-          "hint": "Trek per stuk de kosten van afmaken af van wat het oplevert, en laat de stukken weg die geld kosten."
+          "q": "Na het stopbesluit zijn drie stukken werk half af. Het labelsjabloon kost nog 8.000 euro om af te maken en levert dan 14.000 op. Het onderdelenrek kost nog 9.000 en levert 6.000 op; er zit al 20.000 in. Het orderscherm kost nog 2.000 en levert 7.000 op. Je maakt alleen af wat het waard is. Wat is de netto waarde samen?",
+          "options": [
+            "8.000 euro",
+            "21.000 euro",
+            "11.000 euro",
+            "27.000 euro"
+          ],
+          "answer": "11.000 euro",
+          "hint": "Beoordeel elk stuk op wat er vanaf vandaag gebeurt.",
+          "why": "Sjabloon: 14.000 − 8.000 = 6.000. Orderscherm: 7.000 − 2.000 = 5.000. Het rek verliest 3.000, dus dat laat je liggen, wat er ook al in zit. 8.000 maakt het rek ook af, 21.000 laat de kosten weg en 27.000 telt elke opbrengst op."
         },
         {
           "q": "Je stopt een project midden in een ombouw van vier lijnen, nadat de stuurgroep dat heeft besloten. Welke eindtoestand van die ombouw is een veilig stoppunt?",
           "options": [
             "Twee lijnen op de nieuwe standaard en twee op de oude, met een planning voor later",
-            "De toestand bij de laatste gefactureerde mijlpaal, ook als de lijnen daardoor verschillen",
+            "De toestand bij de laatste gefactureerde mijlpaal, ook als de lijnen daardoor onderling verschillen",
             "De toestand waarin het budget op is en het stopbesluit officieel is genomen",
             "Een vastgelegde toestand waarin de lijnen volgens één werkwijze draaien, zonder het project"
           ],
@@ -1717,7 +1749,7 @@ export default {
             "De projectopdracht, want daarin staan scope, rollen en planning van het project",
             "De businesscase, want daarin staat wat het project mocht kosten en opleveren",
             "De beëindigingsclausule, die zegt wat de klant betaalt als het voor het einde stopt",
-            "De afspraken over het archief, want daarin staat hoe lang stukken blijven bestaan"
+            "De afspraken over het archief, want daarin staat hoe lang de projectstukken moeten blijven bestaan"
           ],
           "answer": "De beëindigingsclausule, die zegt wat de klant betaalt als het voor het einde stopt",
           "why": "De beëindigingsclausule zegt wat er na een voortijdige stop gefactureerd wordt, vaak het gedane werk plus een opzegtermijn. Wie besluit te stoppen, regelt de stuurgroep, niet het contract."
@@ -1956,12 +1988,16 @@ export default {
           "why": "De reden achter een besluit is na een jaar vergeten. Wie de besluitenlijst kan nalezen, draait een goed besluit niet per ongeluk terug."
         },
         {
-          "q": "Bij de afsluiting staan 12 risico’s open. Vijf vervallen omdat het werk klaar is. Drie staan al als taak op de openpuntenlijst. Eén staat al in het risicoregister van de lijn. De rest draag je over als nieuw risico aan het register van de lijn. Hoeveel risico’s zijn dat?",
-          "number": 3,
-          "tolerance": 0.1,
-          "unit": "risico’s",
-          "why": "12 − 5 vervallen − 3 al op de openpuntenlijst − 1 al in het lijnregister. Dubbel opnemen maakt het register alleen onoverzichtelijk.",
-          "hint": "Tel af wat vervalt, wat al op de openpuntenlijst staat en wat de lijn al in haar register heeft."
+          "q": "Je sluit de verhuizing van een magazijn af en loopt het risicoregister door. Welk van deze risico’s mag je als vervallen schrappen?",
+          "options": [
+            "De vergunning kan geweigerd worden; de aanvraag ging vorige week de deur uit",
+            "De uitzendkrachten kunnen voorraad zoekmaken; hun contract loopt nog een maand",
+            "De oude kraan kan uitvallen bij het hijsen; de kraan is intussen afgevoerd",
+            "De getrainde planner kan ziek worden; ze is dit jaar nog niet ziek geweest"
+          ],
+          "answer": "De oude kraan kan uitvallen bij het hijsen; de kraan is intussen afgevoerd",
+          "hint": "Kijk vanaf vandaag vooruit, risico voor risico.",
+          "why": "Een risico vervalt als het niet meer kan gebeuren. De kraan is weg, dus die kan bij het hijsen niet meer uitvallen. Een ingediende aanvraag, een lopend contract of een gezond jaar tot nu toe laat het risico bestaan."
         },
         {
           "q": "Je project houdt drie lijsten bij: een risicoregister, een issuelog en een besluitenlijst. Waar komt “de klant kan volgend jaar het budget voor nazorg schrappen” in?",
@@ -2646,17 +2682,21 @@ export default {
       "said": "Wat je hoort in projecten: “Weer een retro met post-its? Kunnen we niet gewoon even rondgaan wat er beter kan?”",
       "recall": [
         {
-          "q": "Acht mensen geven aan het eind ROTI-scores op de schaal van 0 tot 4: 4, 3, 3, 2, 2, 2, 1 en 3. Wat is het gemiddelde?",
-          "number": 2.5,
-          "tolerance": 0.05,
-          "unit": "punten",
-          "why": "4 + 3 + 3 + 2 + 2 + 2 + 1 + 3 = 20; gedeeld door 8 mensen. Iets boven quitte: vraag wie 1 gaf wat hij miste.",
-          "hint": "Tel alle scores op en deel door het aantal mensen."
+          "q": "Aan het eind van een terugblik steken de meesten 3 of 4 vingers op voor ROTI, maar twee mensen 1. Je gaat bijna afsluiten. Wat doe je met die twee scores?",
+          "options": [
+            "Vraag de groep wat die twee gemist hebben en loop dat nog eens door",
+            "Vraag die twee wat de tijd voor hen de moeite waard had gemaakt",
+            "Vraag die twee hun score te verdedigen, zodat de rest kan reageren",
+            "Vraag de sponsor of er na twee lage scores een vervolg nodig is"
+          ],
+          "answer": "Vraag die twee wat de tijd voor hen de moeite waard had gemaakt",
+          "hint": "Bedenk wat een lage score je nog kan opleveren.",
+          "why": "Die twee kunnen vertellen wat er ontbrak, en daar wordt de volgende sessie beter van. De inhoud nog eens uitleggen, of die twee hun score laten verdedigen, gooit dat weg."
         },
         {
           "q": "Je terugblik van 90 minuten heeft de gegevens verzameld: de hoogte- en dieptepunten hangen op de tijdlijn. Een teamlid zegt: “We weten genoeg, laten we acties kiezen.” Welke fase van Derby en Larsen komt daarna?",
           "options": [
-            "Besluiten wat je gaat doen, want de feiten liggen nu op tafel",
+            "Besluiten wat je gaat doen, want de feiten liggen nu duidelijk op tafel",
             "Afsluiten met ROTI, want de gegevens zijn verzameld",
             "Inzichten zoeken: waarom gebeurde het en welke thema’s zitten erin",
             "De toon zetten met een check-in, zodat de groep erbij is"
@@ -2893,7 +2933,7 @@ export default {
             "Bevragen of een volledige waardestroomkaart bij een kleine klant met één lijn echt nodig is",
             "De waardestroomkaart sneller maken door vooraf de data van de klant op te vragen",
             "Een fout in het planningsrekenblad herstellen voordat de stuurgroep die ziet",
-            "De toegang bij de volgende klant een week eerder aanvragen zodat het project sneller start"
+            "De toegang bij de volgende klant een week eerder aanvragen, zodat het project daar sneller kan starten"
           ],
           "answer": "Bevragen of een volledige waardestroomkaart bij een kleine klant met één lijn echt nodig is",
           "why": "Dubbele-lusleren bevraagt de aanname achter hoe je werkt. De andere opties verbeteren alleen de uitvoering."
@@ -3388,7 +3428,7 @@ export default {
           "q": "Je sluit een project af en wilt weten waar het volgende project waarschijnlijk begint. Waar zoek je?",
           "options": [
             "Bij de open punten, de verliezen die je zag en de mensen met wie je werkte",
-            "Bij een nieuwe marketingcampagne van je bureau gericht op dezelfde sector",
+            "Bij een nieuwe marketingcampagne van je bureau die op dezelfde sector is gericht",
             "Bij het jaarverslag van de klant en de doelen die daarin staan",
             "Bij een aanbesteding van een andere regio van dezelfde klant"
           ],
@@ -3607,12 +3647,16 @@ export default {
       "said": "Wat je hoort in projecten: “Een evaluatieformulier? Ik heb er deze maand al vier gekregen.”",
       "recall": [
         {
-          "q": "Twintig contactpersonen bij klanten beantwoorden de aanbevelingsvraag. Negen geven een 9 of 10, zes een 7 of 8, en vijf een 6 of lager. Wat is de Net Promoter Score?",
-          "number": 20,
-          "tolerance": 0.5,
-          "unit": "",
-          "why": "Promotors: 9 / 20 = 45%. Critici: 5 / 20 = 25%. NPS: 45 − 25. De passieven tellen niet mee in de aftreksom.",
-          "hint": "Reken uit welk percentage promotor is en welk percentage criticus, en trek ze van elkaar af."
+          "q": "Je vroeg 25 mensen hoe waarschijnlijk ze je bureau aanbevelen. Je kreeg veertien keer een 9 of 10, vijf keer een 7 of 8 en zes keer een 6 of lager. Welke NPS rapporteer je?",
+          "options": [
+            "56",
+            "32",
+            "52",
+            "40"
+          ],
+          "answer": "32",
+          "hint": "Bedenk welke antwoorden meetellen, en van hoeveel in totaal.",
+          "why": "Promotors: 14 / 25 = 56%. Critici: 6 / 25 = 24%. NPS: 56 − 24 = 32. 56 vergeet de critici, 52 telt de passieven als promotor en 40 haalt de passieven uit het totaal."
         },
         {
           "q": "Een sponsor geeft op de aanbevelingsvraag een 8 en zegt dat het project goed ging. Hoe telt hij mee in de Net Promoter Score?",
@@ -3879,7 +3923,7 @@ export default {
           "q": "Je adviseert een vervolgproject dat jouw bureau zou uitvoeren. Hoe ga je om met het belangenconflict?",
           "options": [
             "Het niet noemen, want de klant weet toch wel dat je eraan verdient",
-            "Het advies door een collega laten geven, zodat de klant het niet van jou hoort",
+            "Het advies door een collega laten geven, zodat de klant het niet rechtstreeks van jou hoeft te horen",
             "Het noemen en ook de opties geven dat de klant het zelf doet of een ander bureau vraagt",
             "Een korting geven op het vervolgproject, zodat het belang in evenwicht is"
           ],
@@ -3898,12 +3942,16 @@ export default {
           "why": "Block wil dat je die keuze bewust maakt, samen met de klant, in plaats van het project te laten doorlopen."
         },
         {
-          "q": "Je bent drie dagen per week bij een klant. Je spreekt een afbouw af: elke vier weken halveer je je aanwezigheid, tot je onder een halve dag per week zit en alleen nog de follow-ups doet. Na hoeveel periodes van vier weken is dat?",
-          "number": 3,
-          "tolerance": 0.1,
-          "unit": "periodes",
-          "why": "3 → 1,5 → 0,75 → 0,375 dag per week. Pas na de derde halvering zit je onder een halve dag.",
-          "hint": "Halveer de drie dagen telkens en tel hoe vaak tot je onder een halve dag zit."
+          "q": "Je bouwt af bij een klant en een planner neemt het wekelijkse planningsoverleg over dat jij leidde. Welk succescriterium spreek je met de klant af?",
+          "options": [
+            "Het team zegt na een maand dat het ook zonder jou wel lukt",
+            "De planner leidt het een maand lang terwijl jij naast haar zit",
+            "De planner draait het een maand zelf, met haperingen en al",
+            "De planner draait het één keer zelf en het team is tevreden"
+          ],
+          "answer": "De planner draait het een maand zelf, met haperingen en al",
+          "hint": "Bedenk waaraan je ziet dat de overdracht standhoudt.",
+          "why": "De afbouw is klaar als de eigenaar het werk alleen doet. Een maand zelf, met haperingen en al, laat dat zien. Een mening van het team, een maand met jou ernaast of één geslaagde keer doet dat niet."
         },
         {
           "q": "Je werk bij de klant loopt af en je wilt geen afhankelijkheid achterlaten. Welke vraag stel je bij elke taak die je nu doet?",
