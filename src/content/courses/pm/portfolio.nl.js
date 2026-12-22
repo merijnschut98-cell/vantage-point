@@ -86,12 +86,10 @@ export default {
           why: 'Elk project stuurt zichzelf; wat er tussen de projecten heen en weer gaat, stuurt niemand, tenzij het programma dat doet.',
         },
         {
-          q: 'Een programma heeft vier onafhankelijke projecten die elk 90% kans hebben om op tijd te leveren. Hoeveel procent kans is er dat ze alle vier op tijd zijn?',
-          number: 66,
-          tolerance: 1,
-          unit: '%',
-          why: '0,9 × 0,9 × 0,9 × 0,9 = 0,656, dus ongeveer 66%. Afhankelijkheden stapelen risico.',
-          hint: 'Schrijf de kans per project als kommagetal en vermenigvuldig hem met zichzelf, één keer per project.',
+          q: 'Drie onafhankelijke projecten hebben 95%, 85% en 75% kans om op tijd te leveren. Hoe groot is de kans dat ze alle drie op tijd zijn?',
+          options: ['55%', '75%', '61%', '85%'],
+          answer: '61%',
+          why: 'Vermenigvuldig de drie kansen: 0,95 × 0,85 × 0,75 = 0,61. Alleen het zwakste project (75%) of het gemiddelde (85%) vergeet dat alle drie het moeten halen, en de drie risico’s van 100% aftrekken is niet hoe je kansen combineert.',
         },
         {
           q: 'Wat moet er in elke regel van een afhankelijkhedenlijst staan?',
@@ -235,12 +233,10 @@ export default {
       said: 'Wat je hoort in programma’s: “Het systeem is live. Waarom werkt iedereen nog in zijn eigen spreadsheet?”',
       recall: [
         {
-          q: 'Tranche 1 van een ERP-programma gaat live in maand 9 en levert vanaf dan € 300k per jaar op. Het programma eindigt in maand 24. Hoeveel baten, in duizenden euro’s, heeft tranche 1 dan al opgeleverd?',
-          number: 375,
-          tolerance: 5,
-          unit: 'k€',
-          why: 'Van maand 9 tot maand 24 is 15 maanden; € 300k per jaar is € 25k per maand; 15 × € 25k = € 375k.',
-          hint: 'Tel de maanden van livegang tot het einde, en reken uit wat het per maand oplevert.',
+          q: 'Een programma duurt 30 maanden. Een tranche gaat in gebruik als er daarvan nog 14 maanden te gaan zijn, en levert vanaf dan € 480k per jaar op. Hoeveel heeft hij opgeleverd als het programma eindigt?',
+          options: ['€ 40k', '€ 560k', '€ 480k', '€ 1.200k'],
+          answer: '€ 560k',
+          why: '€ 480k per jaar is € 40k per maand, en de tranche is 14 maanden in gebruik: € 560k. € 40k is één maand, € 480k één jaar, en € 1.200k telt alle 30 maanden, ook de tijd vóór de livegang.',
         },
         {
           q: 'Welke MSP-rol zorgt dat de fabriek de nieuwe mogelijkheden echt gebruikt en de baten binnenkomen?',
@@ -388,12 +384,10 @@ export default {
           why: 'Over externe partijen heb je geen zeggenschap, dus je volgt ze nauw en beschermt de planning met tijd.',
         },
         {
-          q: 'Vier paden komen samen in één livegang. Drie hebben elk 90% kans om op tijd te zijn; de vierde, een levering van een leverancier, 70%. Hoeveel procent kans is er dat de livegang gehaald wordt, als ze onafhankelijk zijn?',
-          number: 51,
-          tolerance: 1,
-          unit: '%',
-          why: '0,9 × 0,9 × 0,9 × 0,7 = 0,51, dus ongeveer 51%.',
-          hint: 'Schrijf elke kans als kommagetal en vermenigvuldig alle vier.',
+          q: 'Drie onafhankelijke paden komen samen bij één opleveringsmijlpaal. Ze zijn met 95%, 75% en 65% kans op tijd. Hoe groot is de kans dat de mijlpaal te laat is?',
+          options: ['54%', '35%', '46%', '65%'],
+          answer: '54%',
+          why: 'Op tijd is 0,95 × 0,75 × 0,65 = 0,46, dus te laat is ongeveer 54%. 46% is de kans op tijd, 35% kijkt alleen naar het zwakste pad en 65% telt de drie risico’s gewoon op.',
         },
         {
           q: 'Twee paden naar een mijlpaal hebben dezelfde engineer in dezelfde weken nodig. Wat betekent dat voor je planning?',
@@ -540,12 +534,10 @@ export default {
           why: 'De review maakt van het einde van een tranche een echt besluit over de rest van het programma.',
         },
         {
-          q: 'Een heatmap scoort hoe hard elke verandering de ploegleiders raakt (0–3): ERP-planning 3, omstellen 2, 5S 2, een nieuwe veiligheidsprocedure 1. De vestiging sprak af dat meer dan 5 punten in één kwartaal te veel is. Als alle vier in hetzelfde kwartaal landen, hoeveel punten zit het dan boven de grens?',
-          number: 3,
-          tolerance: 0.5,
-          unit: 'punten',
-          why: '3 + 2 + 2 + 1 = 8 punten; 8 − 5 = 3 boven de grens.',
-          hint: 'Tel de scores van de veranderingen in dat kwartaal op en vergelijk met de grens.',
+          q: 'Een vestiging staat hooguit 4 punten verandering per groep per kwartaal toe. De planners krijgen in één kwartaal een nieuw planningssysteem (score 3), een nieuw ploegenrooster (score 2) en een nieuwe rapportagetool (score 1). Hoeveel zit dat boven de grens?',
+          options: ['0 punten', '1 punt', '6 punten', '2 punten'],
+          answer: '2 punten',
+          why: 'Tel de scores van de groep in dat kwartaal op: 3 + 2 + 1 = 6, en 6 − 4 = 2 punten te veel. Per verandering afzonderlijk lijkt er niets boven de grens, 1 punt rekent met een grens van 5 en 6 is het totaal zonder de grens eraf.',
         },
         {
           q: 'Een programma loopt al twee jaar en een deel van de visie is bereikt. Wanneer sluit je het volgens MSP af?',
@@ -671,12 +663,10 @@ export default {
       said: 'Wat je hoort in projecten: “Alles op deze lijst heeft prioriteit één.”',
       recall: [
         {
-          q: 'Een project is € 120k per jaar waard en heeft 40 dagen van je schaarse engineers nodig. Wat is de waarde per schaarse dag, in duizenden euro’s?',
-          number: 3,
-          tolerance: 0.1,
-          unit: 'k€ per dag',
-          why: '€ 120k gedeeld door 40 dagen is € 3k per schaarse dag.',
-          hint: 'Deel de jaarwaarde door het aantal dagen dat de schaarse mensen eraan besteden.',
+          q: 'Een project is € 480k per jaar waard en vraagt 32 dagen van je schaarse engineers. Je hebt 60% vertrouwen dat het levert. Wat is de risicogecorrigeerde waarde per schaarse dag?',
+          options: ['€ 6k', '€ 15k', '€ 9k', '€ 25k'],
+          answer: '€ 9k',
+          why: 'Corrigeer eerst de waarde: 60% van € 480k is € 288k, en € 288k over 32 dagen is € 9k per dag. € 15k negeert het risico, € 6k rekent met de 40% kans op mislukken en € 25k past de 60% toe op de dagen.',
         },
         {
           q: 'Waarom rangschik je op waarde per schaarse dag en niet op totale waarde?',
@@ -826,12 +816,10 @@ export default {
       said: 'Wat je hoort in projecten: “Kunnen we Fatima niet gewoon een paar dagen lenen?”',
       recall: [
         {
-          q: 'Een expert heeft 190 beschikbare dagen per jaar en besteedt 70% aan zijn eigen werk. Hoeveel projectdagen heeft hij per jaar?',
-          number: 57,
-          tolerance: 1,
-          unit: 'dagen',
-          why: '30% van 190 is 57 dagen, ongeveer vijf per maand.',
-          hint: 'Reken uit welk deel van zijn tijd overblijft na zijn eigen werk, en neem dat deel van de beschikbare dagen.',
+          q: 'Een planner heeft op papier 240 werkdagen. Vakantie, ziekte en opleiding kosten er 45, overleg en administratie nog 15. Haar gewone werk neemt 60% van wat overblijft. Hoeveel projectdagen heeft ze per jaar?',
+          options: ['78 dagen', '72 dagen', '96 dagen', '108 dagen'],
+          answer: '72 dagen',
+          why: '240 − 45 − 15 = 180 echte dagen, en 40% van 180 is 72. 78 vergeet het overleg, 96 neemt 40% van de dagen op papier en 108 is het deel voor haar gewone werk.',
         },
         {
           q: 'Wat zet je in een capaciteitsmatrix?',
@@ -972,12 +960,10 @@ export default {
       said: 'Wat je hoort in investeringsoverleggen: “Het ligt al een jaar te wachten, dan maakt een kwartaal meer ook niet uit.”',
       recall: [
         {
-          q: 'Een fabrieksproject gaat € 30k per maand besparen zodra het live is en heeft 2 maanden van het engineeringteam nodig. Wat is de CD3 (maandelijkse kosten van vertraging in duizenden euro’s, gedeeld door de duur in maanden)?',
-          number: 15,
-          tolerance: 0.1,
-          unit: '',
-          why: '€ 30k per maand ÷ 2 maanden = 15.',
-          hint: 'Deel de maandbesparing, in duizenden, door het aantal maanden dat het team nodig heeft.',
+          q: 'Een fabrieksproject bespaart € 168k per jaar zodra het live is en vraagt 2 maanden van het engineeringteam. Wat is de CD3, met de kosten van vertraging in duizenden euro’s per maand?',
+          options: ['14', '28', '84', '7'],
+          answer: '7',
+          why: '€ 168k per jaar is € 14k per maand, en 14 ÷ 2 = 7. 14 laat de duur weg, 28 vermenigvuldigt ermee en 84 deelt het jaarbedrag.',
         },
         {
           q: 'Een fabriek moet een nieuw systeem draaien voor een wettelijke termijn. Hoe ziet het urgentieprofiel van die vaste datum eruit?',
@@ -1130,12 +1116,10 @@ export default {
           why: 'Potjes beschermen strategisch werk tegen verdringing door kleine, veilige projecten.',
         },
         {
-          q: 'Een fabriek heeft € 3,0 miljoen capex. Verplichte veiligheids- en milieuprojecten kosten € 0,6 miljoen. De rest wordt verdeeld: 50% draaien, 30% verbeteren en 20% groeien. Hoeveel gaat er naar verbeteren, in duizenden euro’s?',
-          number: 720,
-          tolerance: 5,
-          unit: 'k€',
-          why: '€ 3,0 miljoen − € 0,6 miljoen = € 2,4 miljoen; 30% van € 2,4 miljoen = € 720k.',
-          hint: 'Haal eerst de verplichte projecten eraf en neem dan het verbeteraandeel van wat overblijft.',
+          q: 'Een fabriek heeft € 5,2 miljoen capex, waarvan verplichte projecten € 1,2 miljoen kosten. De rest wordt verdeeld: 45% draaien, 35% verbeteren en 20% groeien. Hoeveel gaat er naar verbeteren?',
+          options: ['€ 1.400k', '€ 420k', '€ 620k', '€ 1.820k'],
+          answer: '€ 1.400k',
+          why: 'Eerst € 5,2 miljoen − € 1,2 miljoen = € 4,0 miljoen, daarna 35% daarvan: € 1.400k. € 420k neemt 35% van het verplichte deel, € 620k trekt het verplichte deel pas na het aandeel af en € 1.820k haalt het er niet af.',
         },
         {
           q: 'Je zit bij een portfolioreview en een project sleept al jaren voort. Welke vraag ontmaskert een zombieproject het best?',
@@ -1273,7 +1257,7 @@ export default {
       recall: [
         {
           q: 'De projectleider mag binnen 10% op budget beslissen; daarbuiten beslist de stuurgroep. Een project van € 400k heeft nu een prognose van € 450k. Wie beslist?',
-          options: ['De projectleider', 'De stuurgroep', 'De directie', 'Finance'],
+          options: ['De projectleider', 'De stuurgroep', 'De directie', 'De projectcontroller'],
           answer: 'De stuurgroep',
           why: '€ 50k op € 400k is 12,5%, buiten de 10% van de projectleider maar binnen de ruimte van de stuurgroep.',
         },
@@ -1285,7 +1269,7 @@ export default {
         },
         {
           q: 'Wanneer moet een projectleider escaleren?',
-          options: ['Pas als de tolerantie echt overschreden is, met de cijfers erbij', 'Telkens als de sponsor vraagt hoe het met het project gaat', 'Als een tolerantie overschreden is of binnen twee weken wordt, met opties', 'Pas in het maandelijkse overleg, zodat de hele groep het tegelijk ziet'],
+          options: ['Pas als de tolerantie echt overschreden is, met de volledige cijfers erbij', 'Telkens als de sponsor vraagt hoe het met het project gaat', 'Als een tolerantie overschreden is of binnen twee weken wordt, met opties', 'Pas in het maandelijkse overleg, zodat de hele groep het tegelijk ziet'],
           answer: 'Als een tolerantie overschreden is of binnen twee weken wordt, met opties',
           why: 'Vroeg escaleren met opties laat ruimte om te handelen; laat escaleren meldt alleen schade.',
         },
@@ -1432,12 +1416,10 @@ export default {
           why: 'Hold zet een gezond project op de plank tot er middelen vrijkomen; recycle is voor ontbrekend werk.',
         },
         {
-          q: 'Een robotcel kost € 360k en bespaart € 120k per jaar. Wat is de eenvoudige terugverdientijd, in jaren?',
-          number: 3,
-          tolerance: 0.1,
-          unit: 'jaar',
-          why: '€ 360k ÷ € 120k per jaar = 3 jaar.',
-          hint: 'Deel de investering door de jaarlijkse besparing.',
+          q: 'Een robotcel kost € 585k plus € 45k installatie, en bespaart € 15k per maand. Wat is de eenvoudige terugverdientijd?',
+          options: ['0,3 jaar', '3,5 jaar', '3,25 jaar', '42 jaar'],
+          answer: '3,5 jaar',
+          why: 'De investering is € 585k + € 45k = € 630k en de jaarlijkse besparing 12 × € 15k = € 180k: 630 ÷ 180 = 3,5 jaar. 0,3 deelt andersom, 3,25 laat de installatie weg en 42 telt de maanden als jaren.',
         },
         {
           q: 'Een manager knipt een investering van € 400k op in acht aanvragen van € 50k, elk binnen zijn eigen goedkeuringsgrens. Hoe heet dit?',
@@ -1576,12 +1558,10 @@ export default {
           why: 'Lezers haken af na de eerste alinea; daar moet de vraag in staan.',
         },
         {
-          q: 'Je hebt een slot van 20 minuten. Hoeveel minuten praat je ongeveer voordat de discussie begint?',
-          number: 5,
-          tolerance: 2,
-          unit: 'minuten',
-          why: 'Ongeveer een kwart praten en de rest discussie, want de directie beslist in de discussie.',
-          hint: 'Zie het slot als grofweg een kwart praten en driekwart discussie.',
+          q: 'Een collega heeft een ruim slot op de directieagenda voor één besluit. Hoe verdeelt ze die tijd het best?',
+          options: ['Het grootste deel van het slot presenteren, en dan op vragen wachten', 'Ongeveer de helft van het slot presenteren, en de andere helft discussiëren', 'Ongeveer een kwart van het slot presenteren, en de rest voor discussie', 'Het besluit in één zin presenteren, en de rest aan hun vragen overlaten'],
+          answer: 'Ongeveer een kwart van het slot presenteren, en de rest voor discussie',
+          why: 'De directie beslist in de discussie, dus die krijgt de meeste tijd. Een kwart is genoeg voor het besluit, je advies en de redenen, en die passen niet in één zin.',
         },
         {
           q: 'Je loopt een directiestuk langs enkele directieleden voordat het op de agenda staat. Waarom doe je dat?',
@@ -1591,7 +1571,7 @@ export default {
         },
         {
           q: 'Een directielid vraagt: “Is dit nu echt de prioriteit?” Wat is de beste reactie?',
-          options: ['De verborgen vergelijking benoemen: “Je vraagt of dit beter is dan X. Zo zit het.”', 'De belangrijkste voordelen van je project nog een keer herhalen, en dan stelliger', 'Zeggen dat de sponsor al akkoord is met het voorstel', 'Beloven volgend kwartaal terug te komen met een vollere analyse'],
+          options: ['De verborgen vergelijking benoemen: “Je vraagt of dit beter is dan X. Zo zit het.”', 'De belangrijkste voordelen van je project nog een keer herhalen, maar dan stelliger', 'Zeggen dat de sponsor al akkoord is met het voorstel', 'Beloven volgend kwartaal terug te komen met een vollere analyse'],
           answer: 'De verborgen vergelijking benoemen: “Je vraagt of dit beter is dan X. Zo zit het.”',
           why: 'Zo beantwoord je het echte bezwaar in plaats van de woorden.',
         },
@@ -1734,12 +1714,10 @@ export default {
           why: 'Daar gaat onafhankelijkheid om: wie rapporteert, hoort niet de enige rechter te zijn.',
         },
         {
-          q: 'Een test van de datamigratie vindt 2.700 van de 15.000 artikelrecords die door de kwaliteitscheck vallen. Het criterium voor de livegang is hooguit 2% fout. Hoeveel records moeten er minimaal hersteld worden om dat te halen?',
-          number: 2400,
-          tolerance: 1,
-          unit: 'records',
-          why: '2% van 15.000 = 300 foute records toegestaan; 2.700 − 300 = 2.400.',
-          hint: 'Reken uit hoeveel foute records die 2% toestaat, en vergelijk dat met hoeveel er nu fout zijn.',
+          q: 'Een test van de datamigratie controleert 8.000 klantrecords en er vallen er 1.100 door. Het criterium voor de livegang is hooguit 3% fout. Hoeveel records moeten er minimaal hersteld worden?',
+          options: ['240 records', '1.067 records', '1.100 records', '860 records'],
+          answer: '860 records',
+          why: '3% van 8.000 is 240 toegestane foute records, dus er moeten er 1.100 − 240 = 860 hersteld worden. 240 is wat fout mag blijven, 1.067 neemt 3% van de foute records en 1.100 negeert de marge.',
         },
       ],
       practice: [
@@ -1868,12 +1846,10 @@ export default {
           why: 'De baten ontstaan in de lijn nadat het project klaar is, dus moet de lijn er eigenaar van zijn.',
         },
         {
-          q: 'Een project bespaart 1.200 ploegdagen per jaar tegen € 750 per ploegdag. Wat zijn de jaarlijkse baten, in duizenden euro’s?',
-          number: 900,
-          tolerance: 1,
-          unit: 'k€',
-          why: '1.200 × € 750 = € 900.000.',
-          hint: 'Vermenigvuldig de bespaarde ploegdagen met de waarde van één ploegdag en reken om naar duizenden.',
+          q: 'Een gereedheidscheck brengt de verspilde ploegdagen terug van 130 naar 80 per maand. Een ploegdag kost € 650. Wat is de baat per jaar?',
+          options: ['€ 390k', '€ 32,5k', '€ 624k', '€ 1.014k'],
+          answer: '€ 390k',
+          why: 'De check bespaart 50 ploegdagen per maand: 50 × € 650 × 12 = € 390k. € 32,5k is één maand, € 624k telt de 80 dagen die nog verspild worden en € 1.014k telt de oude 130.',
         },
         {
           q: '“De nieuwe planningstool is live.” Wat is dit?',
@@ -2024,12 +2000,10 @@ export default {
           why: 'Bedrijfsveranderingen zitten tussen middelen en baten in: mensen die anders werken.',
         },
         {
-          q: 'De voorraad daalt van € 6,0 naar € 4,8 miljoen. De controller zet de jaarlijkse kosten van voorraad aanhouden op 15% van de waarde. Wat is de jaarlijkse besparing op die kosten, in duizenden euro’s?',
-          number: 180,
-          tolerance: 1,
-          unit: 'k€',
-          why: '€ 6,0 miljoen − € 4,8 miljoen = € 1,2 miljoen; 15% van € 1,2 miljoen = € 180k per jaar.',
-          hint: 'Reken eerst uit hoeveel de voorraad daalt, en neem daar het percentage van.',
+          q: 'De voorraad daalt van € 8,5 naar € 7,1 miljoen. De controller zet de jaarlijkse kosten van voorraad aanhouden op 20% van de waarde. Wat is de jaarlijkse besparing op die kosten?',
+          options: ['€ 1.420k', '€ 1.700k', '€ 280k', '€ 1.400k'],
+          answer: '€ 280k',
+          why: 'De daling is € 1,4 miljoen en 20% daarvan is € 280k per jaar. € 1.400k is het eenmalige kasgeld, € 1.420k de houdkosten van de voorraad die overblijft en € 1.700k die van de oude voorraad.',
         },
         {
           q: 'Je vindt op de kaart een middel zonder lijn naar een baat. Wat zegt dat?',
@@ -2164,12 +2138,10 @@ export default {
       said: 'Wat je hoort in portfolioreviews: “Elk project haalde zijn doel, maar de kosten van de fabriek bewogen niet.”',
       recall: [
         {
-          q: 'Een baat van € 240k per jaar groeit aan: 25% in het eerste kwartaal, 50% in het tweede, en 100% vanaf het derde. Hoeveel levert hij in het eerste jaar op, in duizenden euro’s?',
-          number: 165,
-          tolerance: 1,
-          unit: 'k€',
-          why: 'Vol is € 60k per kwartaal: 15 + 30 + 60 + 60 = € 165k.',
-          hint: 'Reken de volle baat per kwartaal uit, neem per kwartaal het percentage en tel de vier op.',
+          q: 'Een baat van € 360k per jaar groeit aan: 20% in het eerste kwartaal, 60% in het tweede, vol vanaf het derde. Hoeveel komt er in het eerste jaar binnen?',
+          options: ['€ 72k', '€ 162k', '€ 216k', '€ 252k'],
+          answer: '€ 252k',
+          why: 'Een vol kwartaal is € 90k: 18 + 54 + 90 + 90 = € 252k. € 72k stopt na twee kwartalen, € 162k mist het vierde en € 216k middelt drie percentages over het jaar.',
         },
         {
           q: 'Je wilt na de livegang van een ERP-planningsmodule vroeg zien of de baten komen. Welke indicator is voorlopend?',
@@ -2322,12 +2294,10 @@ export default {
           why: 'Het vervangt de binnenblik op dit project door het trackrecord van vergelijkbare projecten.',
         },
         {
-          q: 'Een businesscase belooft € 500k per jaar. Vergelijkbare eerdere projecten leverden gemiddeld 70% van wat ze beloofden. Met welke jaarbaat moet de gecorrigeerde case rekenen, in duizenden euro’s?',
-          number: 350,
-          tolerance: 1,
-          unit: 'k€',
-          why: '70% van € 500k = € 350k per jaar.',
-          hint: 'Pas het percentage dat eerdere projecten leverden toe op de beloofde jaarbaat.',
+          q: 'Een case belooft € 640k per jaar uit verpakkingsautomatisering. Je laatste vergelijkbare projecten beloofden samen € 2,0 miljoen en leverden € 1,5 miljoen. Met welke jaarbaat moet de case rekenen?',
+          options: ['€ 640k', '€ 480k', '€ 160k', '€ 853k'],
+          answer: '€ 480k',
+          why: 'De eerdere projecten leverden 1,5 ÷ 2,0 = 75%, en 75% van € 640k is € 480k. € 640k houdt de belofte aan, € 160k is het deel dat tekortschoot en € 853k deelt door 75% in plaats van te vermenigvuldigen.',
         },
         {
           q: 'Waarom houd je 12 tot 18 maanden na de opstart een evaluatie na de investering?',
