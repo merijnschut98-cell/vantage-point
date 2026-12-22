@@ -19,7 +19,7 @@ export default {
           id: 'ways',
           title: 'Two ways to be off',
           teach: [
-            'A number can be off in two ways. Sometimes it is always off to one side: round a stop down and you write too little. That is called bias. Sometimes it is high, then low, because someone guesses from memory. That is noise.\n\nIn the drawing each stop really takes 12 minutes. A dot is one stop as written down, further right is longer. Stacked dots only do not fit side by side. The line is the true value, not a target.',
+            'A number can be off in two ways. Sometimes it is always off to one side: round a stop down and you write too little. That is called bias. Sometimes it is high, then low, because someone guesses from memory. That is noise.\n\nIn the drawing each stop really takes 12 minutes. Each dot is one stop as written down; further right is longer. Dots on top of each other were written down as the same length. The line is the true value, not a target.',
             'These are ordinary things. Someone who rounds or guesses on a busy shift does nothing wrong. The question is not who did it, but which way the number leans and whether that matters for what you want to do with it.',
           ],
           why: [
@@ -209,7 +209,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A practice example at a made-up parts maker: the downtime of line 3.\n\nSystem to floor: ten lines followed up, nine are right, one is in twice.\nFloor to system: a morning of watching, twelve stops seen, nine found again. The three that are missing took a few minutes each.\n\nThe double line makes the number a little too high, the missed short stops make it too low. Next to the number on the board you write: short stops are missing.',
+            text: 'A practice example at a made-up parts maker: the downtime of line 3.\n\nSystem to floor: ten lines followed up, nine are right, one is in twice.\nFloor to system: a morning of watching, twelve stops seen, nine found again. The three that are missing took a few minutes each.\n\nThe double line makes the number a little too high, the missed short stops make it too low. After talking to your project lead, you ask whoever looks after the number to add: short stops are missing.',
           },
           ask: ['r2', 'c0', 'c1'],
         },

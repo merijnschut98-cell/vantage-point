@@ -19,7 +19,7 @@ export default {
           id: 'ways',
           title: 'Twee manieren om ernaast te zitten',
           teach: [
-            'Een cijfer kan op twee manieren afwijken. Soms steeds naar dezelfde kant: wie een stop naar beneden afrondt, noteert telkens te weinig. Dat heet een vaste afwijking (bias). Soms is het nu te hoog, dan te laag, omdat iemand op gevoel schat. Dat is ruis.\n\nIn de tekening duurt elke stop echt 12 minuten. Een stipje is een genoteerde stop, verder naar rechts is langer. Boven elkaar passen ze alleen niet naast elkaar. De streep is geen doel, maar de echte waarde.',
+            'Een cijfer kan op twee manieren afwijken. Soms steeds naar dezelfde kant: wie een stop naar beneden afrondt, noteert telkens te weinig. Dat heet een vaste afwijking (bias). Soms is het nu te hoog, dan te laag, omdat iemand op gevoel schat. Dat is ruis.\n\nIn de tekening duurt elke stop echt 12 minuten. Elk stipje is een genoteerde stop; verder naar rechts is langer. Stipjes op elkaar zijn even lang genoteerd. De streep is geen doel, maar de echte waarde.',
             'Dit zijn gewone dingen. Wie op een drukke dienst afrondt of schat, doet niets verkeerd. De vraag is niet wie het deed, maar welke kant het cijfer op wijkt en of dat uitmaakt voor wat je ermee wilt.',
           ],
           why: [
@@ -209,7 +209,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Oefenvoorbeeld bij een verzonnen onderdelenfabrikant: de stilstand van lijn 3.\n\nVan systeem naar vloer: tien regels nagevraagd, negen kloppen, één staat dubbel.\nVan vloer naar systeem: een ochtend meegekeken, twaalf stops gezien, negen teruggevonden. De drie die ontbreken duurden elk een paar minuten.\n\nDe dubbele regel maakt het cijfer iets te hoog, de gemiste korte stops maken het te laag. Bij het cijfer op het bord schrijf je: korte stops ontbreken.',
+            text: 'Oefenvoorbeeld bij een verzonnen onderdelenfabrikant: de stilstand van lijn 3.\n\nVan systeem naar vloer: tien regels nagevraagd, negen kloppen, één staat dubbel.\nVan vloer naar systeem: een ochtend meegekeken, twaalf stops gezien, negen teruggevonden. De drie die ontbreken duurden elk een paar minuten.\n\nDe dubbele regel maakt het cijfer iets te hoog, de gemiste korte stops maken het te laag. Na overleg met je projectleider vraag je wie het cijfer beheert om erbij te zetten: korte stops ontbreken.',
           },
           ask: ['r2', 'c0', 'c1'],
         },
