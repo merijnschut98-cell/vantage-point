@@ -90,7 +90,7 @@ export default {
             'That the crew has slowed down, from 10 to 30',
           ],
           answer: 'That it will take about 10 days or about 30 days',
-          why: 'With two groups the average falls in the gap between them. None of these eight repairs took about 20 days.',
+          why: 'With two groups the average falls in the gap between them. None of these eight repairs took about 20 days. You do not know in which order they came.',
         },
         {
           kind: 'all',
@@ -519,7 +519,7 @@ export default {
             'Yes, one long fault disappears among many short ones',
           ],
           answer: 'Yes, one long fault disappears among many short ones',
-          why: 'An average can look fine while one customer had a very bad day. You only see that in the single cases.',
+          why: 'An average can be right while one customer had a very bad day. You only see that in the single cases.',
         },
       ],
       parts: [
@@ -648,15 +648,15 @@ export default {
           why: 'Both summaries, the mark and the reason show where the jump comes from. Without the old months, or with one summary, nobody can see that.',
         },
         {
-          q: 'You think a manager chose the switch on purpose to look better. Whom do you talk to first?',
+          q: 'You think a manager chose the switch on purpose to look better. Whom do you tell?',
           options: [
             'Nobody; you leave the wall board as it is',
             'The manager’s crew, to gather support',
             'Senior management, at the very next meeting they have',
-            'Your own project lead, before you claim anything',
+            'Your own project lead, and you leave it at that',
           ],
-          answer: 'Your own project lead, before you claim anything',
-          why: 'A suspicion of intent goes to your project lead first. Telling others or going straight up harms someone without proof.',
+          answer: 'Your own project lead, and you leave it at that',
+          why: 'A suspicion of intent goes only to your project lead. He follows the client’s rules. Telling others or going straight up harms someone without proof.',
         },
       ],
       practice: [

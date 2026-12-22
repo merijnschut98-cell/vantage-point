@@ -93,7 +93,7 @@ export default {
             'Dat de ploeg trager is geworden, van 10 naar 30',
           ],
           answer: 'Dat het ongeveer 10 of ongeveer 30 dagen gaat duren',
-          why: 'Bij twee groepen valt het gemiddelde in het gat ertussen. Geen van deze acht reparaties duurde ongeveer 20 dagen.',
+          why: 'Bij twee groepen valt het gemiddelde in het gat ertussen. Geen van deze acht reparaties duurde ongeveer 20 dagen. In welke volgorde ze kwamen, weet je niet.',
         },
         {
           kind: 'all',
@@ -200,7 +200,7 @@ export default {
           id: 'open',
           title: 'Wat nog openstaat',
           teach: [
-            'Kijk voor je rapporteert of openstaande gevallen ontbreken. Een order die al 38 dagen open staat, is te laat, ook al is hij niet geleverd.',
+            'Kijk voor je rapporteert of openstaande gevallen ontbreken. Een order die al 38 dagen openstaat, is te laat, ook al is hij niet geleverd.',
             'In het plaatje zie je 16 geleverde orders (dichte stippen) en 4 die nog openstaan (open rondjes). Een open rondje toont hoeveel dagen de order nu al openstaat; het schuift dus nog naar rechts. Beloofd is 20 dagen (de doorgetrokken lijn) en de mediaan van de geleverde orders is 12 (de streepjeslijn).\n\nVan de geleverde waren er 14 binnen 20 dagen. Drie open orders zijn al over de 20. De traagste geleverde order, omcirkeld, duurde 46 dagen.',
           ],
           why: ['Wie alleen geleverde orders telt, mist de orders die nu al te laat zijn. Het beeld wordt vanzelf te mooi.', 'Zonder de open orders lijkt de belofte vaker gehaald dan de klant het beleeft.'],
@@ -528,7 +528,7 @@ export default {
             'Ja, één lange storing valt weg tussen veel korte',
           ],
           answer: 'Ja, één lange storing valt weg tussen veel korte',
-          why: 'Een gemiddelde kan er goed uitzien terwijl één klant een heel slechte dag had. Dat zie je pas bij de losse gevallen.',
+          why: 'Een gemiddelde kan kloppen terwijl één klant een heel slechte dag had. Dat zie je pas bij de losse gevallen.',
         },
       ],
       parts: [
@@ -654,15 +654,15 @@ export default {
           why: 'Beide samenvattingen, de markering en de reden laten zien waar de sprong vandaan komt. Zonder de oude maanden, of met één samenvatting, ziet niemand dat.',
         },
         {
-          q: 'Je denkt dat een manager de wissel bewust koos om beter te lijken. Met wie overleg je eerst?',
+          q: 'Je denkt dat een manager de wissel bewust koos om beter te lijken. Met wie bespreek je dat?',
           options: [
             'Met niemand; je laat het bord zoals het nu is',
             'Met de ploeg van de manager, om steun te verzamelen',
             'Met de directie, in de eerstvolgende vergadering',
-            'Met je eigen projectleider, voordat je iets beweert',
+            'Met je eigen projectleider, en daar laat je het bij',
           ],
-          answer: 'Met je eigen projectleider, voordat je iets beweert',
-          why: 'Een vermoeden van opzet bespreek je eerst met je projectleider. Rondvertellen of direct naar boven stappen schaadt iemand zonder bewijs.',
+          answer: 'Met je eigen projectleider, en daar laat je het bij',
+          why: 'Een vermoeden van opzet bespreek je alleen met je projectleider. Hij volgt de regels van de klant. Rondvertellen of direct naar boven stappen schaadt iemand zonder bewijs.',
         },
       ],
       practice: [

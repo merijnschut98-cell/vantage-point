@@ -6,7 +6,7 @@ Draft only, not registered in the app. Files: `shape.nl.js`, `shape.en.js`, `sha
 |---|---|---|---|---|
 | Basis | `perf.data.average` | 3 | 1 / 4 / 2 | chart: dots, three panels, same average of 20 days |
 | Werkkennis | `perf.data.summary` | 3 | 1 / 4 / 2 | chart: dots, median and promised line, open cases outlined, slowest ringed |
-| Gevorderd | `perf.data.mix` | 4 | 1 / 5 / 2 | chart: paired bars; table: job counts |
+| Gevorderd | `perf.data.mix` | 4 | 1 / 5 / 2 | chart: paired bars; table: jobs on time |
 | Expert | `perf.data.blindspot` | 4 | 1 / 5 / 2 | two charts: line with a break after June; average and median over the whole year |
 
 All questions are tap answers: no `num`, no `gap`, no sums asked. All companies, cases and numbers are made up and marked as examples.
