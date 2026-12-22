@@ -337,12 +337,16 @@ export default {
       "said": "Wat je hoort in projecten: “Laten we gewoon stemmen, dan weten we wat het team denkt.”",
       "recall": [
         {
-          "q": "Twee uitkomsten: doorlooptijd (gewicht 10) en klachten (gewicht 5). Een kandidaat scoort 3 op doorlooptijd en 9 op klachten. Wat is zijn totaal?",
-          "number": 75,
-          "tolerance": 0.5,
-          "unit": "",
-          "why": "3 × 10 + 9 × 5 = 30 + 45 = 75. Per uitkomst vermenigvuldig je de score met het gewicht en daarna tel je op.",
-          "hint": "Vermenigvuldig per uitkomst en tel op."
+          "q": "Een team vult een oorzaak-gevolgmatrix in voor klachten over late leveringen. Na tien minuten staat in bijna elk vakje een 9, en de vier kandidaten eindigen een paar punten uit elkaar. Wat doe je?",
+          "options": [
+            "Scoor opnieuw op een schaal van 1 tot 10, zodat kleine verschillen uit Measure blijken",
+            "Scoor opnieuw en vraag per vakje welke meting uit Measure zo’n sterk verband steunt",
+            "Scoor opnieuw en laat de meest ervaren collega beslissen over de vakjes met twijfel",
+            "Scoor opnieuw met gelijke gewichten, zodat geen uitkomst de andere kan overstemmen"
+          ],
+          "answer": "Scoor opnieuw en vraag per vakje welke meting uit Measure zo’n sterk verband steunt",
+          "why": "Bijna overal een 9 betekent dat er niet over de scores is nagedacht. Per vakje vragen wat Measure laat zien brengt de verschillen terug. Een fijnere schaal of andere gewichten laten het giswerk staan, en de meest ervaren collega geeft een mening, geen bewijs.",
+          "hint": "Vraag je af wat het zegt als een hulpmiddel dat kandidaten moet scheiden ze nauwelijks scheidt."
         },
         {
           "q": "Na de visgraatsessie stemt het team met drie stippen per persoon. De oorzaak van de manager ontwerp krijgt de meeste stippen. Wat zegt die stemming?",
@@ -565,12 +569,16 @@ export default {
           "why": "Voor een overgang zijn risico’s, afhankelijkheden en fit-gap het goede werk. De retouren-oorzaak is dichtbij en wint als de 20% retouren de reden van de overgang is; het pareto en het trainingsplan beantwoorden de vraag niet."
         },
         {
-          "q": "De acceptatielijst heeft 40 criteria: 31 passen zoals geleverd, 6 passen na een aanpassing en 3 niet. Welk percentage past zoals geleverd?",
-          "number": 77.5,
-          "tolerance": 0.1,
-          "unit": "%",
-          "why": "31 ÷ 40 = 0,775, dus 77,5%. De 6 en de 3 vragen elk een besluit; ze tellen niet mee als “past”.",
-          "hint": "Deel 31 door 40."
+          "q": "Een fit-gap heeft 50 eisen: 34 passen zoals geleverd, 11 passen na een aanpassing en 5 passen niet. Welk deel van de eisen vraagt nog een besluit?",
+          "options": [
+            "10%",
+            "22%",
+            "32%",
+            "47%"
+          ],
+          "answer": "32%",
+          "why": "De 11 aanpassingen en de 5 gaten vragen allebei een besluit: 16 van de 50 is 32%. Bij 10% tel je alleen de gaten, bij 22% tel je alleen de aanpassingen en bij 47% deel je de 16 door de 34.",
+          "hint": "Vraag je af bij welke eisen nog een keuze openstaat."
         },
         {
           "q": "Risico’s: migratie van 120 aanvragen (kans 3, gevolg 5), planners niet getraind (kans 4, gevolg 3), interface te laat (kans 2, gevolg 4). In welke volgorde krijgen ze aandacht?",
@@ -1012,12 +1020,16 @@ export default {
       "said": "Wat je hoort in projecten: “Het zijn allemaal losse oorzaken. Alles is even belangrijk.”",
       "recall": [
         {
-          "q": "De staven van een pareto zijn 68, 54, 30, 22, 12, 8 en 6 (totaal 200). Op welk opgeteld percentage zit de lijn na de tweede staaf?",
-          "number": 61,
-          "tolerance": 0.5,
-          "unit": "%",
-          "why": "68 + 54 = 122 en 122 ÷ 200 = 0,61, dus 61%. De lijn telt de staven van links naar rechts op.",
-          "hint": "Tel de eerste twee staven op en deel door het totaal."
+          "q": "Een pareto van 150 mislukte huisbezoeken heeft staven van 51, 45, 27, 15, 8 en 4. Waar staat de cumulatieve lijn bij de derde staaf?",
+          "options": [
+            "18%",
+            "64%",
+            "82%",
+            "92%"
+          ],
+          "answer": "82%",
+          "why": "51 + 45 + 27 = 123 en 123 ÷ 150 = 82%. 18% is de derde staaf alleen, 64% stopt bij de tweede staaf en bij 92% tel je de vierde staaf mee.",
+          "hint": "De lijn is een lopend totaal, gelezen als deel van alle gevallen."
         },
         {
           "q": "Wat toont de lijn in een paretodiagram?",
@@ -1212,12 +1224,16 @@ export default {
       "said": "Wat je hoort in projecten: “We hebben de cijfers al, het scheelt gewoon een paar procent per regio.”",
       "recall": [
         {
-          "q": "Een team telde 120 geretourneerde offertes: verkeerd tarief 42, ontbrekende locatiegegevens 30, verkeerde klantgegevens 24, korting niet goedgekeurd 12, sjabloon 8, overig 4. Welk opgeteld percentage hebben de eerste drie samen?",
-          "number": 80,
-          "tolerance": 0.5,
-          "unit": "%",
-          "why": "42 + 30 + 24 = 96 en 96 ÷ 120 = 0,80, dus 80%. Eerst optellen, dan delen door het totaal van 120.",
-          "hint": "Tel de eerste drie op en deel door 120."
+          "q": "Een team telde waarom 250 vergunningsaanvragen werden afgewezen: overig 25, verkeerd tarief 15, ontbrekende tekening 110, verkeerd adres 20, niet ondertekend 80. Waar staat in een goed gebouwde pareto de cumulatieve lijn na de derde staaf?",
+          "options": [
+            "60%",
+            "84%",
+            "86%",
+            "93%"
+          ],
+          "answer": "84%",
+          "why": "Sorteer eerst, met “overig” achteraan: 110, 80, 20, 15, 25. De eerste drie zijn 210 van 250, dus 84%. Bij 86% zet je “overig” op grootte als derde, bij 60% tel je de eerste drie van de lijst op en bij 93% laat je “overig” uit het totaal.",
+          "hint": "Bedenk in welke volgorde de staven komen voordat je iets optelt."
         },
         {
           "q": "Van de 30 offertes met ontbrekende locatiegegevens komen er 24 uit regio Noord, dat 25% van alle aanvragen levert. Wat lees je daaruit?",
@@ -1452,12 +1468,16 @@ export default {
           "why": "De sponsor telt doorlooptijd, dus dagen; binnen je scope ontwerpcapaciteit, met een plan rond de vergunning. Op aantal is het naaste alternatief en wint als het doel het aantal klachten of herwerk telt."
         },
         {
-          "q": "Ontwerpcapaciteit veroorzaakt 54 te late aanvragen met gemiddeld 5 dagen vertraging; het totaal is 924 verloren dagen. Welk percentage van de verloren dagen is dat?",
-          "number": 29.2,
-          "tolerance": 0.3,
-          "unit": "%",
-          "why": "54 × 5 = 270 dagen en 270 ÷ 924 = 0,292, dus 29,2%. Eerst vermenigvuldigen met de vertraging, dan delen door het totaal.",
-          "hint": "Vermenigvuldig 54 met 5 en deel door 924."
+          "q": "Te late locatiebezoeken: 40 keer geen toegang (elk 4 verloren dagen), 20 keer geen vergunning (elk 9 dagen) en 60 keer een verkeerd telefoonnummer (elk 1 dag). Welk deel van de verloren dagen zit in de staaf vergunning?",
+          "options": [
+            "17%",
+            "22%",
+            "45%",
+            "64%"
+          ],
+          "answer": "45%",
+          "why": "De verloren dagen zijn 160, 180 en 60, samen 400; de vergunning heeft er 180, dus 45%. Bij 17% gebruik je alleen de aantallen, bij 64% alleen de dagen per geval en bij 22% tel je aantal en dagen op in plaats van te vermenigvuldigen.",
+          "hint": "Een gewogen staaf combineert hoe vaak met hoe zwaar."
         },
         {
           "q": "In een pareto is de “overig”-staaf 30%, groter dan de eerste benoemde staaf. Wat doe je?",
@@ -1669,12 +1689,16 @@ export default {
           "why": "Versmallen met uitleg aan de directie is eerlijk en geeft de twee categorieën de inzet. Brede scope met prioriteit is het naaste alternatief en wint als de directie de brede scope als eis heeft en de inzet toch wordt gesplitst."
         },
         {
-          "q": "Het doel is van 33% naar 15% te late aanvragen, bij 600 aanvragen per half jaar. Nu zijn er 200 te laat. Hoeveel te late aanvragen moeten verdwijnen?",
-          "number": 110,
-          "tolerance": 1,
-          "unit": "",
-          "why": "15% van 600 is 90, dus 200 − 90 = 110. Dat is 55% van de huidige te late aanvragen.",
-          "hint": "Bereken 15% van 600 en trek af van 200."
+          "q": "Een team wil het aandeel afgekeurde facturen terugbrengen van 25% naar 10%, bij 480 facturen per kwartaal. De twee grootste categorieën bevatten 90 van de huidige afkeuringen. Als er verder niets verandert, welk deel van die 90 moeten de twee oplossingen minstens wegnemen?",
+          "options": [
+            "53%",
+            "60%",
+            "75%",
+            "80%"
+          ],
+          "answer": "80%",
+          "why": "Nu zijn er 120 afgekeurd en het doel staat er 48 toe, dus 72 moeten weg: 72 van de 90 is 80%. Bij 53% reken je met de 48 die mogen blijven, bij 60% zet je de 72 tegen alle 120 en 75% is het deel dat de twee categorieën van de afkeuringen hebben.",
+          "hint": "Bepaal eerst hoeveel er weg moeten en kijk dan waar die vandaan moeten komen."
         },
         {
           "q": "Een pareto toont zeven staven van 10 tot 18% en geen knik. De sponsor vraagt een verbeterplan per staaf. Wat zeg je?",
@@ -2104,12 +2128,16 @@ export default {
       "said": "Wat je hoort in projecten: “Zet het in een grafiek, dan zien we het wel.”",
       "recall": [
         {
-          "q": "Papier en e-mail: 120 aanvragen, 60 te laat. Online: 180 aanvragen, 40 te laat. Welk percentage van de online aanvragen is te laat?",
-          "number": 22.2,
-          "tolerance": 0.2,
-          "unit": "%",
-          "why": "40 ÷ 180 = 0,222, dus 22,2%. Je deelt het aantal te late aanvragen door het aantal aanvragen van die groep, niet door het totaal van 300.",
-          "hint": "Deel 40 door 180."
+          "q": "Vorige maand waren 49 van de 140 baliaanvragen te laat, en 42 van de 210 aanvragen via de app. Welk deel van de baliaanvragen was te laat?",
+          "options": [
+            "14%",
+            "26%",
+            "35%",
+            "54%"
+          ],
+          "answer": "35%",
+          "why": "49 van de 140 is 35%, gedeeld door de grootte van de eigen groep. Bij 14% deel je door alle 350 aanvragen, 26% is het te late deel van beide kanalen samen en 54% is het deel van de balie in alle 91 te late aanvragen.",
+          "hint": "Vraag je af bij welke groep het aandeel hoort."
         },
         {
           "q": "Een spreidingsdiagram van 10 weken laat de wachttijd bij ontwerp stijgen van 1,5 naar 6,4 dagen naarmate de rij groeit van 20 naar 65 aanvragen, met stippen dicht om een lijn. Wat lees je?",
@@ -2577,12 +2605,16 @@ export default {
           "why": "Twee niveaus laten kosten en omkeerbaarheid bepalen wat je moet laten zien. Het hoogste niveau voor beide is het naaste alternatief en wint als de organisatie één auditregel voor alle besluiten heeft; de rest laat de duurste keuze zonder toets."
         },
         {
-          "q": "Een proef van zes weken met twee tijdelijke ontwerpers kost 2 × € 95.000 × 6/52. Hoeveel is dat in euro’s, afgerond op honderd?",
-          "number": 21900,
-          "tolerance": 100,
-          "unit": "€",
-          "why": "2 × 95.000 = 190.000 per jaar; × 6/52 = 21.923, afgerond € 21.900. Dat is ongeveer 8% van € 285.000, de kosten van een jaar voor de drie vaste mensen.",
-          "hint": "Reken 190.000 maal 6 gedeeld door 52."
+          "q": "Een planner kost € 78.000 per jaar, en een tijdelijke ongeveer evenveel per gewerkte week. Wat kost een proef van zes weken met drie tijdelijke planners?",
+          "options": [
+            "€ 4.500",
+            "€ 9.000",
+            "€ 27.000",
+            "€ 117.000"
+          ],
+          "answer": "€ 27.000",
+          "why": "3 × 78.000 × 6/52 = € 27.000. € 9.000 is één planner, € 4.500 is één week met drie planners en bij € 117.000 tel je de zes weken als zes maanden.",
+          "hint": "Reken de jaarkosten om naar de kosten van de weken die echt gewerkt worden."
         },
         {
           "q": "De ontwerpdirecteur, de best betaalde in de zaal, zegt vooraf dat de oorzaak de bezetting is. Hoe ga je ermee om?",
@@ -2773,12 +2805,16 @@ export default {
       "said": "Wat je hoort in projecten: “Elke stap is nodig, anders stond hij er niet.”",
       "recall": [
         {
-          "q": "Van de 3,5 uur werk is 1,5 uur waarde toevoegend. Welk percentage van de procestijd is dat?",
-          "number": 42.9,
-          "tolerance": 0.2,
-          "unit": "%",
-          "why": "1,5 ÷ 3,5 = 0,429, dus 42,9%. Dat is het aandeel van het werk, niet van de tijd.",
-          "hint": "Deel 1,5 door 3,5."
+          "q": "Een schadeclaim vraagt 8 uur werk en heeft een doorlooptijd van 56 uur. Van het werk is 2,8 uur waarde toevoegend. Welk deel van de procestijd voegt waarde toe?",
+          "options": [
+            "5%",
+            "35%",
+            "54%",
+            "65%"
+          ],
+          "answer": "35%",
+          "why": "De procestijd is de 8 uur werk: 2,8 ÷ 8 = 35%. Bij 5% deel je door de doorlooptijd, 65% is het werk dat geen waarde toevoegt en bij 54% zet je de 2,8 tegen de andere 5,2 uur.",
+          "hint": "Kijk door welke tijd de vraag deelt."
         },
         {
           "q": "De doorlooptijd is 72 uur, waarvan 1,5 uur waarde toevoegend. Welk percentage van de doorlooptijd is dat, op één decimaal?",
@@ -2988,12 +3024,16 @@ export default {
       "said": "Wat je hoort in projecten: “Zet een limiet op het aantal open aanvragen, dan is de doorlooptijd vanzelf korter.”",
       "recall": [
         {
-          "q": "De doorlooptijd is 72 uur, de bewerkingstijd 3,5 uur. Welk percentage van de doorlooptijd is wachten, op één decimaal?",
-          "number": 95.1,
-          "tolerance": 0.2,
-          "unit": "%",
-          "why": "72 − 3,5 = 68,5 uur wachten en 68,5 ÷ 72 = 0,951, dus 95,1%. Het is het complement van het aandeel werk.",
-          "hint": "Trek de bewerkingstijd af van 72 en deel door 72."
+          "q": "Een vergunningsaanvraag heeft een doorlooptijd van 6 werkdagen van 8 uur. Het werk eraan kost 12 uur. Welk deel van de doorlooptijd is wachten?",
+          "options": [
+            "25%",
+            "33%",
+            "75%",
+            "92%"
+          ],
+          "answer": "75%",
+          "why": "6 dagen zijn 48 werkuren, dus 36 uur wachten: 36 ÷ 48 = 75%. 25% is het deel werk, bij 33% zet je het werk tegen het wachten en bij 92% reken je met dagen van 24 uur.",
+          "hint": "Zet doorlooptijd en werk eerst in dezelfde eenheid."
         },
         {
           "q": "Aanvragen komen gelijkmatig binnen en ontwerp pakt ze één keer per week op, over vijf werkdagen. Hoeveel werkdagen wacht een aanvraag gemiddeld op de batch?",
@@ -3193,12 +3233,16 @@ export default {
       "said": "Wat je hoort in projecten: “We zitten op 90%, dat is toch efficiënt?”",
       "recall": [
         {
-          "q": "Drie ontwerpers met 28 productieve uren geven 84 uur capaciteit. De vraag is 30 aanvragen van 2,5 uur. Welke bezetting is dat, in procenten op één decimaal?",
-          "number": 89.3,
-          "tolerance": 0.2,
-          "unit": "%",
-          "why": "30 × 2,5 = 75 uur en 75 ÷ 84 = 0,893, dus 89,3%. Vraag gedeeld door capaciteit.",
-          "hint": "Bereken eerst de vraag in uren en deel door 84."
+          "q": "Een teststap heeft drie testers met elk 32 productieve uren. Elke week komen er 36 klussen van elk 2 uur binnen. Wat is de bezetting van de stap?",
+          "options": [
+            "38%",
+            "75%",
+            "133%",
+            "225%"
+          ],
+          "answer": "75%",
+          "why": "De vraag is 36 × 2 = 72 uur, de capaciteit 3 × 32 = 96 uur: 72 ÷ 96 = 75%. Bij 38% tel je klussen in plaats van uren, bij 133% deel je andersom en bij 225% vergeet je twee testers.",
+          "hint": "Zet vraag en capaciteit in uren per week voordat je ze vergelijkt."
         },
         {
           "q": "De bezetting van het ontwerpteam stijgt van 80% naar 90%, bij gelijke variatie. Wat gebeurt er ruwweg met de gemiddelde wachttijd?",
@@ -3359,7 +3403,7 @@ export default {
           "id": "space",
           "title": "Ruimte kost geld",
           "teach": [
-            "Ruimte kost geld en koopt doorlooptijd. Het ontwerpteam heeft 75 uur vraag. Op 89% bezetting (84 uur) is de wachtfactor, hoe sterk de wachttijd met de bezetting oploopt, 8,3; op 80% (93,75 uur nodig) is hij 4: ongeveer de helft. Dat zijn 9,75 uur extra, 0,35 fte (fulltime-equivalent: één voltijdmedewerker is 1 fte) bij 28 uur per fte: bij € 95.000 per fte ongeveer € 33.000 per jaar. Leg beide getallen aan de sponsor voor: wat de ruimte kost en wat de klant wint."
+            "Ruimte kost geld en koopt doorlooptijd. Het ontwerpteam heeft 75 uur vraag. Op 89% bezetting (84 uur) is de wachtfactor, hoe sterk de wachttijd met de bezetting oploopt, 8,3; op 80% (93,75 uur nodig: 75 ÷ 0,8) is hij 4: ongeveer de helft. Dat zijn 9,75 uur extra, 0,35 fte (fulltime-equivalent: één voltijdmedewerker is 1 fte) bij 28 uur per fte: bij € 95.000 per fte ongeveer € 33.000 per jaar. Leg beide getallen aan de sponsor voor: wat de ruimte kost en wat de klant wint."
           ],
           "why": [
             "Extra ruimte betekent extra mensen of uren, en die kosten geld. Daar staat tegenover dat de wachttijd bij lagere bezetting sterk daalt, dus de sponsor weegt twee getallen."
@@ -3412,12 +3456,16 @@ export default {
           "why": "Twee goedkope stappen leveren 3,0 dagen en veranderen de stroom. Extra ontwerp is het naaste alternatief en wint als de bottleneck na de eerste twee nog begrenst en de sponsor de € 33.000 wil betalen; alle vier doen spreidt de aandacht, crewplanning is lokaal."
         },
         {
-          "q": "Ontwerp heeft 75 uur vraag per week. Hoeveel uur capaciteit is nodig voor een bezetting van 80%?",
-          "number": 93.75,
-          "tolerance": 0.3,
-          "unit": "hours",
-          "why": "75 ÷ 0,8 = 93,75 uur. Dat is 9,75 uur meer dan de huidige 84 uur, ongeveer 0,35 fte bij 28 uur.",
-          "hint": "Deel de vraag door 0,8."
+          "q": "Een loket heeft 60 uur vraag per week en 68 uur capaciteit. Je wilt dat het op 75% bezetting draait. Hoeveel uur extra capaciteit is daarvoor nodig?",
+          "options": [
+            "12 uur",
+            "17 uur",
+            "20 uur",
+            "80 uur"
+          ],
+          "answer": "12 uur",
+          "why": "60 ÷ 0,75 = 80 uur is nodig en 68 is er, dus 12 extra. 80 is het totaal, bij 20 tel je vanaf de vraag in plaats van de capaciteit en bij 17 tel je 25% van de huidige capaciteit op.",
+          "hint": "Bepaal de capaciteit die bij het doel past en vergelijk die met wat er is."
         },
         {
           "q": "De directie beoordeelt planners op een bezetting van 95%. Jij wilt in de toekomstige situatie ontwerp op 80% plannen. Wat zeg je tegen de sponsor?",
