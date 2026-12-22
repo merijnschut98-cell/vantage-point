@@ -32,7 +32,7 @@ function sealSvg(tier, draw) {
 
 export function medalSeal(t, tier, size = 24, { draw = false } = {}) {
   return h('span', { class: `medal medal-${tier || 'none'} medal-${size}` },
-    h('span', { class: 'seal-wrap', html: sealSvg(tier, draw) }),
+    h('span', { class: 'seal-wrap', trustedSvg: sealSvg(tier, draw) }),
     h('span', { class: 'medal-word' }, tier ? t(`medal_${tier}`) : t('medalNone')));
 }
 
@@ -80,7 +80,7 @@ function ringSvg(share, done, fromShare) {
 
 export function goalRing(t, { xp, goal, done }, { from = null, small = false, label = null } = {}) {
   return h('span', { class: `goal-ring${small ? ' goal-ring-sm' : ''}${done ? ' done' : ''}`, role: 'img', 'aria-label': label || t('goalRing', xp, goal) },
-    h('span', { class: 'gring-wrap', html: ringSvg(xp / goal, done, from == null ? null : from / goal) }),
+    h('span', { class: 'gring-wrap', trustedSvg: ringSvg(xp / goal, done, from == null ? null : from / goal) }),
     small ? null : h('span', { class: 'goal-num mono' }, `${xp}/${goal}`));
 }
 
@@ -192,7 +192,7 @@ export function kenMedalNode(t, state) {
   const speech = guideSays(state, { mood: 'view', size: 72, line: t('kenMedal') });
   return h('div', { class: 'celebrate-big celebrate-ken' },
     h('span', { class: 'medal medal-ken medal-56' },
-      h('span', { class: 'seal-wrap', html: '<svg class="seal" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="seal-ring draw" cx="12" cy="12" r="10" pathLength="100" /><circle class="seal-fill" cx="12" cy="12" r="3.5" /></svg>' }),
+      h('span', { class: 'seal-wrap', trustedSvg: '<svg class="seal" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="seal-ring draw" cx="12" cy="12" r="10" pathLength="100" /><circle class="seal-fill" cx="12" cy="12" r="3.5" /></svg>' }),
       h('span', { class: 'medal-word' }, t('kenMedalName'))),
     speech || h('p', { class: 'ken-meaning' }, t('kenMedal')));
 }

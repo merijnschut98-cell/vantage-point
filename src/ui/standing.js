@@ -62,7 +62,7 @@ export function standingPanel(app, subject) {
   return h('section', { class: 'standing', 'data-level': st.level },
     h('div', { class: 'stand-pic' },
       h('img', { class: 'stand-mountain', src: 'brand/mountain.webp', alt: '', draggable: 'false' }),
-      h('div', { class: 'stand-route', 'aria-hidden': 'true', html: `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${line}"/></svg>` }),
+      h('div', { class: 'stand-route', 'aria-hidden': 'true', trustedSvg: `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${line}"/></svg>` }),
       dots),
     h('p', { class: 'stand-line muted small' }, t('standLine', t(`level_${st.level + 1}`), t(`subject_${subject}`), st.lessonsDone, st.lessonsTotal)));
 }

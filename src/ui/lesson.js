@@ -208,7 +208,7 @@ export function renderLesson(app, params, root) {
 
   function run(lesson, meta, terms = [], mod = { lessons: [] }, pictures = {}) {
     // The pictures that sit after a teach block (or 'example'): figure with the drawing, alt text on the svg.
-    const picturesOf = (after) => picturesAfter(lesson, after).filter((p) => pictures[p.id]).map((p) => h('figure', { class: 'picture', html: pictureSvg(pictures[p.id], app.lang, p.alt) }));
+    const picturesOf = (after) => picturesAfter(lesson, after).filter((p) => pictures[p.id]).map((p) => h('figure', { class: 'picture', trustedSvg: pictureSvg(pictures[p.id], app.lang, p.alt) }));
     const filmLink = (level) => (filmAtEnd(lesson) ? h('div', { class: 'film-end' }, filmButton(app, lesson.film, level, { video: true, labelKey: 'filmAlso' })) : null);
     // Remembered, so the course home can bring him back here if he leaves (v16).
     app.setState(markOpened(app.state, subject, lesson.id, Date.now()));
