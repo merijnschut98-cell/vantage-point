@@ -12,7 +12,7 @@ export default {
           q: 'Een teamleider zet vanaf maandag het aantal afgeronde werkorders per week op het bord. Wat verandert er waarschijnlijk het eerst?',
           options: ['De ploeg gaat slordig werken om zo hoog mogelijk te scoren', 'Er verandert weinig zolang er geen bonus aan het cijfer hangt', 'De ploeg besteedt meer aandacht aan het afronden van orders', 'Ook de rest van het ploegwerk gaat in hetzelfde tempo omhoog'],
           answer: 'De ploeg besteedt meer aandacht aan het afronden van orders',
-          why: 'Wat zichtbaar geteld wordt, valt op. Ook zonder bonus verschuift de aandacht ernaartoe.',
+          why: 'Wat zichtbaar geteld wordt, valt op. Ook zonder bonus kan de aandacht ernaartoe verschuiven.',
         },
       ],
       parts: [
@@ -20,7 +20,7 @@ export default {
           id: 'shift',
           title: 'Aandacht verschuift',
           teach: [
-            'Op een werkdag is er altijd meer te doen dan er aandacht is. Mensen kiezen dus. Hang je een cijfer op het bord, dan help je bij dat kiezen: wat geteld wordt, valt op.\n\nDaarom kan er al iets bewegen zonder dat je verder iets verandert. Iemand ziet de stand, het komt ter sprake in het dagoverleg en het getelde werk wordt eerder opgepakt.',
+            'Op een werkdag is er meer te doen dan er aandacht is, dus mensen kiezen. Een cijfer op het bord helpt daarbij: wat geteld wordt, valt op.\n\nZo kan er al iets bewegen: de stand komt in het dagoverleg en dat werk wordt eerder opgepakt.\n\nHet sterkste onderzoek hierover gaat over werk waarbij geld aan een resultaat hangt. Dat een cijfer zonder geld ook aandacht trekt, is aannemelijk, maar minder goed bewezen. Het kan dus gebeuren; het hoeft niet.',
           ],
           why: [
             'Een cijfer dat iedereen ziet, is een bericht van de leiding: dit vinden we belangrijk. Daar richten mensen zich op.',
@@ -75,27 +75,27 @@ export default {
       recall: [
         {
           q: 'Een productieleider vraagt waarom hij omsteltijden op het bord zou zetten, want de ploeg weet al dat omstellen belangrijk is. Wat antwoord je?',
-          options: ['Een cijfer op het bord maakt de omsteltijd vanzelf een stuk korter', 'De ploeg weet pas wat omstellen is als iemand het ook gaat meten', 'Dan zie je later op het bord welke dienst te traag is geweest', 'Wat zichtbaar geteld wordt, krijgt eerder aandacht en tijd'],
-          answer: 'Wat zichtbaar geteld wordt, krijgt eerder aandacht en tijd',
+          options: ['Met een cijfer op het bord gaat het omstellen vanzelf een stuk sneller', 'Zonder bord weet de ploeg niet goed wat er bij het omstellen hoort', 'Op het bord zie je later welke dienst te traag heeft omgesteld', 'Wie elke dag de stand ziet, pakt het omstellen eerder op'],
+          answer: 'Wie elke dag de stand ziet, pakt het omstellen eerder op',
           why: 'Weten dat iets belangrijk is, is iets anders dan het elke dag zien. Het bord richt de aandacht; korter wordt het pas als mensen er iets mee doen.',
         },
         {
-          q: 'Een teamleider schrikt: sinds het cijfer ophangt, praat zijn ploeg vooral over te late orders, en daarvoor hing hij het op. Wat zeg je?',
-          options: ['Haal het cijfer weg voordat de ploeg er te veel op gaat sturen', 'Dit was juist de bedoeling; kijk nu wat daardoor moet wijken', 'Wacht maar, dit zakt vanzelf weg zodra het nieuwe van het bord af is', 'Ga na wie in de ploeg het cijfer mooier voorstelt dan het werk is'],
-          answer: 'Dit was juist de bedoeling; kijk nu wat daardoor moet wijken',
+          q: 'Een teamleider hing het aantal te late orders op. Nu schrikt hij: de ploeg heeft het in het dagoverleg bijna nergens anders meer over. Wat zeg je?',
+          options: ['Haal het cijfer weg voordat de ploeg er te veel op gaat sturen', 'Daar hing je het voor op; kijk nu wat daardoor moet wijken', 'Wacht maar, dit zakt vanzelf weg zodra het nieuwe eraf is', 'Mooi, dan gaat het werk nu beter en hoef je niets na te gaan'],
+          answer: 'Daar hing je het voor op; kijk nu wat daardoor moet wijken',
           why: 'Aandacht voor te late orders was het doel. Het enige dat je nog moet weten, is wat daardoor minder tijd krijgt.',
         },
         {
           q: 'Een servicedesk gaat vanaf maandag het aantal afgesloten meldingen per dag tellen. Welke vraag stel je vooraf om te zien wat dat kost?',
-          options: ['Welk werk krijgt hierdoor straks minder tijd dan nu?', 'Wie in het team sluit op dit moment de minste meldingen af?', 'Hoeveel afgesloten meldingen per dag moet het team halen?', 'Hoe vaak per week bespreken we het nieuwe cijfer samen?'],
+          options: ['Welk werk krijgt hierdoor straks minder tijd dan nu?', 'Wie in het team sluit op dit moment de minste meldingen af?', 'Hoeveel tijd kost het bijhouden van de telling per dag?', 'Hoe vaak per week bespreken we het nieuwe cijfer samen?'],
           answer: 'Welk werk krijgt hierdoor straks minder tijd dan nu?',
           why: 'De dag wordt niet langer. De prijs van het cijfer zit in het werk dat minder tijd krijgt. Wie de minste sluit, zegt daar niets over.',
         },
         {
           kind: 'best',
-          q: 'In een magazijn gaan de picks per uur omhoog, maar verkeerd gevulde locaties worden niet meer gemeld. Wat is de beste eerste stap?',
-          options: ['Het cijfer van het bord halen, omdat het blijkbaar schade doet', 'De snelste pickers vragen waarom juist zij niets meer melden', 'Met de chef zeggen dat melden erbij hoort, en daarop letten', 'De avonddienst voortaan de locaties en pallets laten nalopen'],
-          answer: 'Met de chef zeggen dat melden erbij hoort, en daarop letten',
+          q: 'In een werkplaats gaat het aantal reparaties per dag omhoog, maar gebruikt gereedschap blijft nu vaak rondslingeren. Wat is de beste eerste stap?',
+          options: ['Het cijfer van het bord halen, omdat het blijkbaar schade doet', 'De snelste monteurs vragen waarom juist zij niets opruimen', 'Met de chef zeggen dat opruimen erbij hoort, en daarop letten', 'De avonddienst voortaan het gereedschap laten opruimen'],
+          answer: 'Met de chef zeggen dat opruimen erbij hoort, en daarop letten',
           close: 'Het cijfer van het bord halen, omdat het blijkbaar schade doet',
           why: 'Het cijfer doet wat het moest doen. Eerst benoem je wat niet mag wegvallen. Lukt dat niet, dan pas is weghalen aan de orde.',
         },
@@ -114,7 +114,7 @@ export default {
         {
           q: 'Een onderhoudsploeg telt voortaan het aantal afgeronde werkorders. Welk werk loopt nu risico op minder tijd? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Korte klussen uit de werkorders oppakken', 'Een nieuwe collega inwerken', 'Een lek melden bij een machine waar je niet voor kwam', 'De eigen klus afmelden in het systeem', 'De geplande werkorder van de dag afmaken'],
+          options: ['Korte orders uit de weekplanning oppakken', 'Een nieuwe collega inwerken', 'Een lek melden bij een machine waar je niet voor kwam', 'De eigen klus afmelden in het systeem', 'De geplande werkorder van de dag afmaken'],
           answers: ['Een nieuwe collega inwerken', 'Een lek melden bij een machine waar je niet voor kwam'],
           why: 'Inwerken en melden tellen niet mee als order. Korte klussen, afmelden en de geplande werkorder leveren juist een order op.',
         },
@@ -171,7 +171,7 @@ export default {
           id: 'goodhart',
           title: 'De wet van Goodhart',
           teach: [
-            'Gewone aandacht is wat anders dan druk. Komt er druk op een cijfer, dan gaan mensen zoeken naar de makkelijkste manier om het te laten bewegen, ook als het werk er niet beter van wordt. Dat heet gaming: spelen met het cijfer.\n\nBij de Amerikaanse bank Wells Fargo openden medewerkers onder zware verkoopdoelen rekeningen waar klanten niet om hadden gevraagd. Volgens toezichthouders ging het in 2016 om ongeveer twee miljoen rekeningen en creditcards.',
+            'Gewone aandacht is wat anders dan druk. Komt er druk op een cijfer, dan gaan mensen zoeken naar de makkelijkste manier om het te laten bewegen, ook als het werk er niet beter van wordt. Dat heet gaming: spelen met het cijfer.\n\nBij de Amerikaanse bank Wells Fargo stonden medewerkers onder zware verkoopdoelen. Een toezichthouder meldde in 2016 ongeveer twee miljoen rekeningen en creditcardaanvragen waarvoor klanten mogelijk geen toestemming hadden gegeven.',
             'Econoom Charles Goodhart waarschuwde in 1975 dat een cijfer waarmee je gaat sturen, zich anders gaat gedragen. De bekende zin komt van antropoloog Marilyn Strathern (1997): “Zodra een maatstaf een doel wordt, is het geen goede maatstaf meer.” Een maatstaf is het cijfer waarmee je iets meet. Dit heet de wet van Goodhart.',
           ],
           why: [
@@ -199,13 +199,17 @@ export default {
             'Denk aan opruimen voor bezoek. Alles gaat snel in een kast. De kamer lijkt netjes, maar er is niets opgeruimd. Je hebt alleen verplaatst wat in het zicht lag.',
             'Denk aan een kind dat een ijsje krijgt voor een leeg bord. De spruitjes gaan naar de hond. Het kind is niet gemeen; de afspraak vraagt om een leeg bord, niet om eten.',
           ],
+          example: {
+            kind: 'worked',
+            text: 'Dit voorbeeld is verzonnen. Een netbeheerder koppelt een teambonus aan het aandeel storingen dat binnen 4 uur is verholpen. In één kwartaal gaat dat van 88% naar 97%. In hetzelfde kwartaal stijgt het aantal storingen dat binnen 30 dagen op hetzelfde adres terugkomt van 6 naar 14 per 100.\n\nHet vermoeden: de klok wordt stilgezet met een tijdelijke oplossing. De stroom is terug, de echte reparatie blijft liggen.\n\nEerst controleren, niet beschuldigen. Je legt de storingen naast de vervolgorders (klussen om een reparatie af te maken) en vraagt de ploegen wat ze doen om de 4 uur te halen.\n\nDan pas het doel aanpassen: zet terugkerende storingen naast de 4 uur en stel voor de bonus van dat ene cijfer los te maken. Dat het werk zelf ook kan lijden, staat in de les Meten om te leren of om te oordelen.',
+          },
           ask: ['r3', 'c1'],
         },
         {
           id: 'signs',
           title: 'De waarschuwingstekens',
           teach: [
-            'Gaming herken je doordat het cijfer beter wordt, maar weinig eromheen. Let op sprongen vlak voor een deadline, en op een gekoppeld cijfer dat de verkeerde kant op gaat: levering op tijd omhoog, klachten ook.\n\nLet ook op een ophoping net boven de grens, de lijn tussen rood en groen. In de verzonnen grafiek staat het aantal teamscores per klasse, met de grens op 90%. Net onder de grens staat bijna niets, net boven de grens veel.',
+            'Gaming herken je doordat het cijfer beter wordt, maar weinig eromheen. Let op sprongen vlak voor een deadline, en op een gekoppeld cijfer dat de verkeerde kant op gaat: levering op tijd omhoog, klachten ook.\n\nLet ook op een ophoping net boven de grens, de lijn tussen rood en groen. In de verzonnen grafiek staat het aantal teamscores per klasse, met de grens op 90%. De staaf 88 telt de scores van 88 tot 90%. Net onder de grens staat bijna niets, net boven de grens veel.',
             'Vraag het daarna op de vloer, zonder verwijt: “Wat moet je doen om dit groen te krijgen?” En stel jezelf de vraag: “Als ik dit cijfer wilde halen zonder iets te verbeteren, hoe zou ik dat doen?”',
           ],
           why: [
@@ -213,8 +217,8 @@ export default {
             'Mensen die het werk doen, weten hoe het cijfer tot stand komt. Zonder verwijt vertellen ze het eerder.',
           ],
           simpler: [
-            'Denk aan de lengtes van mensen. In een lijst zie je mensen normaal ongeveer even vaak net onder als net boven een ronde lengte. Staat er niemand net onder en een hele groep net boven, dan heeft iemand zich langer gemaakt.',
-            'Denk aan een monteur die jou vertelt hoe de klok werkt. Vraag je wie er sjoemelt, dan zwijgt hij. Vraag je hoe het gaat, dan legt hij het uit.',
+            'Denk aan een lengte-eis bij een achtbaan. Staat bijna niemand er net onder en staan heel veel mensen er net boven, dan staat er iemand op zijn tenen.',
+            'Denk aan een monteur die uitlegt hoe de hersteltijd wordt genoteerd. Vraag je wie er sjoemelt, dan zwijgt hij. Vraag je hoe het gaat, dan legt hij het uit.',
           ],
           pictures: [{ id: 'perf.behaviour.gaming.bands', alt: 'Staven met het aantal teamscores per klasse: heel weinig net onder de grens van 90, een hoge staaf net erboven.' }],
           ask: ['r1', 'c2'],
@@ -223,8 +227,8 @@ export default {
           id: 'pair',
           title: 'Een tweede cijfer ernaast',
           teach: [
-            'Zie je dat er gespeeld wordt, verander dan de maatstaf en zet er een tweede cijfer naast dat de bijwerking laat zien. Snel hersteld? Tel dan ook wat binnen 30 dagen terugkomt. Levering op tijd? Tel dan ook hoe vaak de beloofde datum is verschoven.',
-            'Zo’n paar is niet waterdicht. Kijk daarom ook naar het werk zelf, en pas de definitie aan als je ziet hoe ermee gespeeld wordt. Stel ook voor om aan dat ene cijfer geen bonus te hangen. Welke set cijfers een team in totaal houdt, is een andere vraag.',
+            'Zie je dat er gespeeld wordt, verander dan de maatstaf en zet er een tweede cijfer naast dat de bijwerking laat zien. Meet je snel herstellen? Tel dan ook wat binnen 30 dagen terugkomt. Meet je levering op tijd? Tel dan ook hoe vaak de beloofde datum is verschoven.',
+            'Zo’n paar is niet waterdicht. Kijk daarom ook naar het werk zelf, en pas de definitie aan als je ziet hoe ermee gespeeld wordt. Stel ook voor om aan dat ene cijfer geen bonus te hangen.',
           ],
           why: [
             'Twee cijfers die aan elkaar trekken, maken het lastiger om het ene te halen ten koste van het andere.',
@@ -234,10 +238,6 @@ export default {
             'Denk aan een weegschaal én een broekriem. Val je alleen af door niet te drinken, dan zegt de riem iets anders dan de weegschaal. Samen zijn ze moeilijker voor de gek te houden.',
             'Denk aan een nieuw slot. Het houdt veel tegen, maar niet alles. Je kijkt dus af en toe of de deur nog dicht zit.',
           ],
-          example: {
-            kind: 'worked',
-            text: 'Dit voorbeeld is verzonnen. Een netbeheerder koppelt een teambonus aan het aandeel storingen dat binnen 4 uur is verholpen. In één kwartaal gaat dat van 88% naar 97%. In hetzelfde kwartaal stijgt het aantal storingen dat binnen 30 dagen op hetzelfde adres terugkomt van 6 naar 14 per 100.\n\nHet vermoeden: de klok wordt stilgezet met een tijdelijke oplossing. De stroom is terug, de echte reparatie blijft liggen.\n\nEerst controleren, niet beschuldigen. Je legt de storingen naast de vervolgorders (klussen om een reparatie af te maken) en vraagt de ploegen wat ze doen om de 4 uur te halen.\n\nDan pas het doel aanpassen: zet terugkerende storingen naast de 4 uur en stel voor de bonus van dat ene cijfer los te maken. Dat het werk zelf ook kan lijden, staat in de les Meten om te leren of om te oordelen.',
-          },
           ask: ['r2', 'c3'],
         },
       ],
@@ -257,7 +257,7 @@ export default {
         },
         {
           q: 'Je vermoedt dat een team een KPI aan het gamen is. Welke reactie pakt de oorzaak aan?',
-          options: ['Het team schriftelijk waarschuwen dat gaming voortaan wordt bestraft', 'De maatstaf herontwerpen en koppelen aan een cijfer dat de bijwerking toont', 'Een tweede bonus invoeren die het eerlijk rapporteren van het cijfer beloont', 'Helemaal stoppen met dit cijfer meten tot het team zich gedraagt'],
+          options: ['Het team uitleggen waar het cijfer voor is en vragen eerlijk te meten', 'De maatstaf herontwerpen en koppelen aan een cijfer dat de bijwerking toont', 'Een tweede bonus invoeren die het eerlijk rapporteren van het cijfer beloont', 'Het cijfer vaker controleren en wie sjoemelt daar persoonlijk op aanspreken'],
           answer: 'De maatstaf herontwerpen en koppelen aan een cijfer dat de bijwerking toont',
           why: 'Gaming is meestal een redelijke reactie op een slecht ontworpen systeem. Verander je het systeem, dan verdwijnt de reden ervoor.',
         },
@@ -285,7 +285,7 @@ export default {
           why: 'Bij alle drie verandert het cijfer en niet het werk. Een extra monteur en een beter onderdeel verbeteren het werk zelf.',
         },
         {
-          q: 'Een ploeg moet meldingen binnen 24 uur sluiten. Veel meldingen gaan na 23 uur dicht en bijna geen na 25 uur. Wat doe je eerst?',
+          q: 'Een ploeg moet meldingen binnen 24 uur sluiten. Veel meldingen gaan net vóór de 24 uur dicht en bijna geen net erna. Wat doe je eerst?',
           options: ['Op de vloer vragen wat er gebeurt om de 24 uur te halen', 'De teamleider melden dat de ploeg met de tijden knoeit', 'De grens naar 30 uur verzetten, zodat de piek verdwijnt', 'Nog drie maanden wachten om te zien of het cijfer verandert'],
           answer: 'Op de vloer vragen wat er gebeurt om de 24 uur te halen',
           why: 'De piek is een aanwijzing, nog geen bewijs van knoeien. Eerst hoor je hoe de tijd tot stand komt.',
@@ -349,7 +349,7 @@ export default {
           id: 'work',
           title: 'Wat Campbell toevoegt',
           teach: [
-            'Bij gaming verliest het cijfer zijn betekenis. Er kan iets ergers gebeuren: het werk zelf wordt slechter. Sociaal wetenschapper Donald T. Campbell beschreef dat in een artikel dat in 1979 verscheen: hoe meer een cijfer wordt gebruikt voor belangrijke besluiten, hoe meer het bloot staat aan druk om het te vervalsen, en hoe meer het juist het werk verstoort dat het moest volgen.',
+            'Bij gaming verliest het cijfer zijn betekenis. Er kan iets ergers gebeuren: het werk zelf wordt slechter. Sociaal wetenschapper Donald T. Campbell beschreef dat in een artikel dat in 1979 verscheen: hoe meer een cijfer wordt gebruikt voor belangrijke besluiten, hoe meer het bloot staat aan druk om het te vervalsen, en hoe meer het juist het werk verstoort dat het moest volgen. Hij schreef over cijfers van de overheid, zoals toetsscores en misdaadcijfers. Dat het in een bedrijf net zo werkt, is aannemelijk.',
             'Stel dat een leidinggevende wordt beoordeeld op het aantal gesloten klussen. Dan kunnen klussen half worden gedaan en snel gesloten. Het getal stijgt, en de machine staat later weer stil. Dit heet de wet van Campbell. Het is een patroon dat hij met voorbeelden onderbouwde, geen natuurwet.',
           ],
           why: [
@@ -357,7 +357,7 @@ export default {
             'Een vervalst cijfer zou je nog kunnen corrigeren. Slecht uitgevoerd werk zit al in de machine of ligt bij de klant.',
           ],
           simpler: [
-            'Denk aan een kok die wordt beoordeeld op hoe snel borden uitgaan. Hij kan de klok stilzetten, maar ook halfgaar vlees serveren. Het tweede is erger dan een mooie tijd.',
+            'Denk aan een kok die wordt beoordeeld op hoe snel borden uitgaan. Hij kan de klok te vroeg stilzetten, maar ook halfgaar vlees opdienen. Met het eerste klopt alleen de tijd niet, met het tweede is het eten slecht.',
             'Denk aan een tuinman die per gemaaid grasveld betaald krijgt. Hij maait snel en slaat de randen over. Het aantal velden klopt, de tuin niet.',
           ],
           ask: ['r0', 'c0'],
@@ -366,8 +366,8 @@ export default {
           id: 'safety',
           title: 'Veiligheid als voorbeeld',
           teach: [
-            'Veiligheid laat het scherp zien. Een bonus voor maanden zonder ongeval kan mensen ertoe brengen letsel te verzwijgen of als EHBO-geval te noteren, dus als klein letsel buiten de ongevallenregistratie. De Amerikaanse toezichthouder OSHA waarschuwde in een memo uit 2012 dat beloningen die mensen van melden weerhouden, onder de Amerikaanse wet onrechtmatig kunnen zijn.',
-            'Ook bijna-ongevallen, voorvallen waarbij iemand gewond had kunnen raken, worden dan minder gemeld. In de verzonnen grafiek dalen de registreerbare ongevallen en de gemelde bijna-ongevallen samen. Dat kan veiliger werk zijn, maar ook stilte. Vraag dus wat er gebeurt als iemand iets meldt. Meer hierover staat in de veiligheidslessen van Engineering.',
+            'Veiligheid laat het scherp zien. Een bonus voor maanden zonder ongeval kan mensen ertoe brengen letsel te verzwijgen of als EHBO-geval te noteren, dus als klein letsel buiten de ongevallenregistratie. De Amerikaanse toezichthouder OSHA waarschuwde in een memo uit 2012 dat beloningen die mensen van melden weerhouden, onder de Amerikaanse wet onrechtmatig kunnen zijn. In 2018 schreef OSHA erbij dat een beloning voor weinig ongevallen mag, zolang die het melden niet ontmoedigt.',
+            'Ook bijna-ongevallen, voorvallen waarbij iemand gewond had kunnen raken, worden dan minder gemeld. In de verzonnen grafiek dalen de registreerbare ongevallen en de gemelde bijna-ongevallen samen. Dat kan veiliger werk zijn, maar ook stilte. Vraag dus wat er gebeurt als iemand iets meldt. Meer hierover staat in de veiligheidslessen van Engineering. Een werkplek waar mensen zulke dingen wel vroeg melden, heet een goede meldcultuur.',
           ],
           why: [
             'De bonus beloont een laag aantal, niet veilig werken. Niet melden is de snelste manier om dat aantal laag te houden.',
@@ -384,8 +384,8 @@ export default {
           id: 'use',
           title: 'Leren of oordelen',
           teach: [
-            'Robert Austin (1996) onderscheidt twee toepassingen van hetzelfde cijfer. Informatief meten is om het proces te leren kennen en te verbeteren. Motiverend meten is om mensen te belonen of te straffen. Zijn model zegt: dekt een maatstaf niet alles wat telt, dan nodigt motiverend gebruik uit om de maatstaf te dienen in plaats van het werk.',
-            'Kies dus vóór de start welke toepassing een cijfer heeft, en zeg het hardop: “Dit is om te leren; niemand wordt hierop afgerekend.” Zeg het alleen als het klopt. Komt het cijfer later toch in een beoordeling, dan gelooft niemand je de volgende keer.',
+            'Je kunt hetzelfde cijfer op twee manieren gebruiken; Robert Austin (1996) schreef daarover. Informatief meten is om het proces te leren kennen en te verbeteren. Motiverend meten is bedoeld om te sturen wat de gemeten mensen doen, bijvoorbeeld door ze te belonen of te straffen. Dekt een maatstaf niet alles wat telt, dan kan dat sturen mensen uitnodigen om het cijfer te dienen in plaats van het werk.',
+            'Kies dus vóór de start welke toepassing een cijfer heeft, en zeg het hardop: “Dit is om te leren; niemand wordt hierop afgerekend.” Zeg het alleen als het klopt. Komt het cijfer later toch in een beoordeling, dan gelooft niemand je de volgende keer. Deskundigen zijn het er niet over eens of één cijfer beide toepassingen kan dienen. Twijfel je, houd het dan bij leren.',
           ],
           why: [
             'Hetzelfde getal vraagt iets anders van mensen. Om te leren wil je het slechte zien; om te oordelen willen zij het slechte verbergen.',
@@ -401,8 +401,8 @@ export default {
           id: 'away',
           title: 'Wat je niet beloont',
           teach: [
-            'Sommige cijfers wil je juist hoger zien: gemelde bijna-ongevallen, fouten die het team zelf vond, problemen die iemand omhoog brengt. Hang je daar straf of bonus aan, dan leer je mensen iets anders dan je bedoelt. Bedank mensen voor het aantal in plaats van het te bestraffen.',
-            'Zet er ook geen ranglijst op. Teams kunnen dan om de score gaan melden, of juist zwijgen. Laat elk team zijn eigen verloop zien. Deskundigen zijn het er niet over eens of één cijfer beide toepassingen kan dienen. Twijfel je, houd het dan bij leren.',
+            'Sommige cijfers wil je juist hoger zien: gemelde bijna-ongevallen, fouten die het team zelf vond, problemen die iemand omhoog brengt. Hang je daar straf of bonus aan, dan leer je mensen iets anders dan je bedoelt. Bedank mensen voor het aantal in plaats van het te bestraffen. Dus: zijn het er veel, zeg dan dank je en mopper niet.',
+            'Zet er ook geen ranglijst op. Teams kunnen dan om de score gaan melden, of juist zwijgen. Laat elk team zijn eigen verloop zien.\n\nZet naast het aantal ongevallen ook voorlopende cijfers. Die zeggen iets voordat er iemand gewond raakt, zoals gelopen veiligheidsrondes en afgeronde acties. Het aantal ongevallen loopt achter: dat zie je pas als het al mis is.',
           ],
           why: [
             'Zo’n cijfer is nieuws over problemen. Maak je dat nieuws duur voor de brenger, dan komt het niet meer.',
@@ -505,8 +505,8 @@ export default {
       terms: [
         { term: 'Wet van Campbell', def: 'Hoe meer een cijfer wordt gebruikt voor belangrijke besluiten, hoe meer het wordt vervalst en hoe meer het het werk verstoort dat het volgt (Campbell, 1979).' },
         { term: 'Bijna-ongeval', def: 'Een voorval waarbij iemand gewond had kunnen raken maar dat niet gebeurde; een vroege waarschuwing die je gemeld wilt zien.' },
-        { term: 'Informatief meten', def: 'Een cijfer gebruiken om te leren over het proces en het te verbeteren (Austin, 1996).' },
-        { term: 'Motiverend meten', def: 'Een cijfer gebruiken om mensen te belonen of te straffen; lokt vervorming uit als de maatstaf onvolledig is (Austin, 1996).' },
+        { term: 'Informatief meten', def: 'Een cijfer gebruiken om te leren over het proces en het te verbeteren.' },
+        { term: 'Motiverend meten', def: 'Een cijfer gebruiken om te sturen wat mensen doen, bijvoorbeeld met beloning of straf; kan vervorming uitlokken als de maatstaf onvolledig is.' },
         { term: 'Meldcultuur', def: 'Een werkplek waar mensen problemen en bijna-ongevallen vroeg melden omdat dat veilig en nuttig is.' },
       ],
     },
@@ -576,10 +576,10 @@ export default {
         },
         {
           id: 'bent',
-          title: 'Als je geknoei ontdekt',
+          title: 'Als cijfers niet kloppen',
           teach: [
-            'Lijken cijfers gebogen, kijk dan eerst of het een vergissing is: een andere definitie, een verkeerde datum, een dubbele telling. Zie je tekenen van fraude of gevaar, ga dan naar je eigen leidinggevende, volg de regels van het bedrijf en onderzoek het niet zelf.',
-            'Zijn die tekenen er niet, vraag dan de persoon die het invulde wat er gebeurde. Zeg vooraf dat je het niet voor jezelf kunt houden. Ga daarna naar de eigenaar van het cijfer. Deze volgorde is vakwijsheid, geen bewezen methode. Hoe je corrigeert, staat in de lessen over data.',
+            'Zie je gevaar, meld het dan meteen volgens de regels van het bedrijf en zeg dat je dat doet.\n\nKloppen cijfers niet, kijk dan eerst of het een vergissing is: een andere definitie, een verkeerde datum, een dubbele telling. Zie je tekenen van fraude, ga dan naar je eigen leidinggevende, volg de regels van het bedrijf en onderzoek het niet zelf.',
+            'Zijn die tekenen er niet, vraag dan de persoon die het invulde wat er gebeurde. Zeg vooraf dat je het niet voor jezelf kunt houden. Ga daarna naar de eigenaar van het cijfer. Spreek dan af wat er aan het cijfer verandert. Deze volgorde is vakwijsheid, geen bewezen methode. Hoe je corrigeert, staat in de lessen over data.',
           ],
           why: [
             'Een verschil is vaak onschuldig. Kom je met een beschuldiging die niet klopt, dan is het vertrouwen weg.',
@@ -595,7 +595,7 @@ export default {
           id: 'page',
           title: 'Het plan op één pagina',
           teach: [
-            'Zet het plan op één pagina, zodat het team ziet wat er komt en kan tegenspreken. Vijf regels, met per regel wat erin staat:\n\nHet cijfer: wat je telt.\nHet tweede cijfer: welke bijwerking het laat zien.\nDe steekproef: wie wat nakijkt.\nDe einddatum: wanneer je beslist.\nDe stopregel: wanneer je eerder stopt.',
+            'Zet het plan op één pagina, zodat het team ziet wat er komt en kan tegenspreken. Vijf regels, met per regel wat erin staat:\n\nHet cijfer: wat je telt.\nHet tweede cijfer: welke bijwerking het laat zien.\nDe steekproef: wie wat nakijkt.\nDe einddatum: wanneer je beslist.\nDe stopregel: wanneer je eerder stopt.\n\nOp de einddatum leg je de pagina erbij en kies je: houden, aanpassen of stoppen. Is het tweede cijfer slechter geworden, dan weet je niet of het werk beter is.',
           ],
           why: [
             'Wat in één pagina past, leest iedereen. Wat in een rapport staat, leest vooral de schrijver.',
@@ -636,7 +636,7 @@ export default {
           why: 'Een stopregel helpt, maar bij vijf ploegen tegelijk slijten de uitwegen overal in. “Tot het goed genoeg is” heeft geen moment van beslissen.',
         },
         {
-          q: 'Een teamleider zette bij zes orders de gereeddatum eerder dan het logboek zegt. Het is geen systeemfout, en er hangt geen geld of veiligheid aan. Wat doe je eerst?',
+          q: 'Een teamleider zette bij zes orders een eerdere gereeddatum dan in het logboek staat. Een systeemfout is het niet, een vergissing kan nog, en er hangt geen geld of veiligheid aan. Wat doe je eerst?',
           options: ['Hem vragen wat er gebeurde en zeggen dat je het niet kunt verzwijgen', 'De plantmanager de zes orders mailen voordat je de teamleider spreekt', 'De zes datums zelf terugzetten en het daarna met niemand meer hebben', 'Hem beloven dat het tussen jullie blijft als het cijfer voortaan klopt'],
           answer: 'Hem vragen wat er gebeurde en zeggen dat je het niet kunt verzwijgen',
           why: 'Zonder tekenen van fraude of gevaar krijgt de invuller eerst de kans, en hij weet meteen dat het niet tussen jullie blijft.',
@@ -644,8 +644,8 @@ export default {
         {
           kind: 'best',
           q: 'Op de einddatum is het cijfer gestegen, maar het aantal verschoven datums is verdubbeld. Wat is het beste voorstel?',
-          options: ['Invoeren bij de andere ploegen, want het cijfer is omhoog zoals bedoeld', 'Invoeren bij de andere ploegen en het schuiven van datums later apart aanpakken', 'Aanpassen en nog een proef draaien, met het verzetten eerst geregeld', 'De cijfers bij de planning schrappen, want men omzeilt ze toch'],
-          answer: 'Aanpassen en nog een proef draaien, met het verzetten eerst geregeld',
+          options: ['Invoeren bij de andere ploegen, want het cijfer is omhoog zoals bedoeld', 'Invoeren bij de andere ploegen en het schuiven van datums later apart aanpakken', 'Aanpassen en nog een proef draaien, en eerst het verschuiven regelen', 'De cijfers bij de planning schrappen, want men omzeilt ze toch'],
+          answer: 'Aanpassen en nog een proef draaien, en eerst het verschuiven regelen',
           close: 'Invoeren bij de andere ploegen en het schuiven van datums later apart aanpakken',
           why: 'Het cijfer steeg deels door schuiven, dus je weet niet of het werk beter is. Invoeren maakt die uitweg gewoon.',
         },
@@ -664,7 +664,7 @@ export default {
         {
           q: 'Wat moet er bij een stopregel geregeld zijn om hem te kunnen gebruiken? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Wie het besluit neemt', 'Bij welke waarneming je stopt', 'Een oproep om het cijfer eerlijk in te vullen', 'De naam van de snelste ploeg', 'Dat iedereen het vooraf weet'],
+          options: ['Wie het besluit neemt', 'Bij welke waarneming je stopt', 'Een oproep om het cijfer eerlijk in te vullen', 'Een hoger doel voor de weken daarna', 'Dat iedereen het vooraf weet'],
           answers: ['Wie het besluit neemt', 'Bij welke waarneming je stopt', 'Dat iedereen het vooraf weet'],
           why: 'Zonder waarneming, beslisser en bekendheid vooraf wordt stoppen een discussie achteraf. Een oproep of een naam beslist niets.',
         },
@@ -689,7 +689,7 @@ export default {
             'Dat duurt te lang. Maandag wil ik het op het bord.',
             'Als je het team vraagt hoe ze kunnen sjoemelen, breng je ze op ideeën.',
           ],
-          model: 'Maandag kan, als proef bij één ploeg. De achterdeuren kennen ze al, of ze vinden ze snel genoeg. Vragen wij ernaar, dan horen wij ze ook en kunnen we er iets tegenover zetten. Geef me vrijdagochtend een halfuur met twee operators. Levert het niets op, dan ben je een halfuur kwijt.',
+          model: 'Maandag kan, als proef bij één ploeg. De achterdeuren kennen ze al, of ze vinden ze snel genoeg. Vragen wij ernaar, dan horen wij ze ook en kunnen we er iets tegenover zetten. Geef me vóór de start een halfuur met twee operators. Levert het niets op, dan ben je een halfuur kwijt.',
           rubric: [
             'Komt tegemoet aan de datum zonder de proef los te laten',
             'Legt uit dat de uitvoerders de uitwegen al kennen',

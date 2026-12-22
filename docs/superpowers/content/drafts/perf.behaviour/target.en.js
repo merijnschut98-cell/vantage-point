@@ -12,7 +12,7 @@ export default {
           q: 'From Monday, a team leader puts the number of finished work orders per week on the board. What will probably change first?',
           options: ['The crew starts working carelessly to score as high as possible', 'Little changes as long as no bonus is tied to the number', 'The crew pays more attention to getting orders finished', 'The rest of the crew’s work speeds up at the same pace too'],
           answer: 'The crew pays more attention to getting orders finished',
-          why: 'What is counted in plain view stands out. Attention moves towards it, even without a bonus.',
+          why: 'What is counted in plain view stands out. Attention can move towards it, even without a bonus.',
         },
       ],
       parts: [
@@ -20,7 +20,7 @@ export default {
           id: 'shift',
           title: 'Attention moves',
           teach: [
-            'On a working day there is always more to do than there is attention. So people choose. Put a number on the board and you help them choose: what is counted stands out.\n\nThat is why something can start moving when you change nothing else. Someone sees the score, it comes up in the daily stand-up, and the counted work gets picked up sooner.',
+            'A working day holds more to do than there is attention, so people choose. A number on the board helps them: what is counted stands out.\n\nSo something can start moving: the score comes up in the daily stand-up and that work gets picked up sooner.\n\nThe strongest research on this is about work where money hangs on a result. That a number without money pulls attention too is plausible, but less well proven. So it can happen; it need not.',
           ],
           why: [
             'A number everyone can see is a message from management: we think this matters. People turn towards it.',
@@ -75,27 +75,27 @@ export default {
       recall: [
         {
           q: 'A production leader asks why he should put changeover times on the board, since the crew already knows changeovers matter. What do you say?',
-          options: ['A number on the board by itself makes changeovers much shorter', 'The crew does not know what a changeover is until someone times it', 'Then you can later see on the board which shift was too slow', 'What is counted in plain view gets attention and time sooner'],
-          answer: 'What is counted in plain view gets attention and time sooner',
+          options: ['With a number on the board, changeovers get much faster by themselves', 'Without a board the crew does not really know what a changeover involves', 'On the board you can later see which shift changed over too slowly', 'People who see the score daily will pick up changeovers sooner'],
+          answer: 'People who see the score daily will pick up changeovers sooner',
           why: 'Knowing something matters differs from seeing it every day. The board directs attention; it only gets shorter once people act on it.',
         },
         {
-          q: 'A team leader is alarmed: since the number went up, his crew talks mostly about late orders, which is why he put it up. What do you say?',
-          options: ['Take the number down before the crew starts steering on nothing else', 'This was the aim; the next thing is to see what has to give way', 'Just wait, it will fade once the novelty of the board has worn off', 'Check who in the crew makes the number look better than the work'],
-          answer: 'This was the aim; the next thing is to see what has to give way',
+          q: 'A team leader put up the number of late orders. Now he is alarmed: in the daily stand-up the crew talks of little else. What do you say?',
+          options: ['Take the number down before the crew starts steering on nothing else', 'That is why you put it up; now see what has to give way for it', 'Just wait, it will fade once the novelty of the number wears off', 'Good, so the work is better now and there is nothing left to check'],
+          answer: 'That is why you put it up; now see what has to give way for it',
           why: 'Attention for late orders was the goal. All you still need to know is what gets less time because of it.',
         },
         {
           q: 'From Monday a service desk will count the number of tickets closed per day. Which question do you ask beforehand to see what it will cost?',
-          options: ['Which work will get less time than now because of this?', 'Who in the team closes the fewest tickets at the moment?', 'How many closed tickets per day does the team have to reach?', 'How often per week will we discuss the new number together?'],
+          options: ['Which work will get less time than now because of this?', 'Who in the team closes the fewest tickets at the moment?', 'How much time per day will keeping the count itself take?', 'How often per week will we discuss the new number together?'],
           answer: 'Which work will get less time than now because of this?',
           why: 'The day does not get longer. The price of the number is in the work that gets less time. Who closes fewest says nothing about that.',
         },
         {
           kind: 'best',
-          q: 'In a warehouse, picks per hour go up, but wrongly filled locations are no longer reported. What is the best first step?',
-          options: ['Take the number off the board, since it is clearly doing harm', 'Ask the fastest pickers why they in particular report nothing now', 'Say with the manager that reporting is part of the job, and watch', 'Have the evening shift check the locations and pallets from now on'],
-          answer: 'Say with the manager that reporting is part of the job, and watch',
+          q: 'In a workshop, repairs per day go up, but used tools are now often left lying around. What is the best first step?',
+          options: ['Take the number off the board, since it is clearly doing harm', 'Ask the fastest technicians why they in particular leave tools lying', 'Say with the manager that tidying is part of the job, and watch', 'Have the evening shift put the tools away from now on'],
+          answer: 'Say with the manager that tidying is part of the job, and watch',
           close: 'Take the number off the board, since it is clearly doing harm',
           why: 'The number does what it had to do. First you name what must not drop away. Only if that fails does taking it down come up.',
         },
@@ -171,7 +171,7 @@ export default {
           id: 'goodhart',
           title: 'Goodhart’s law',
           teach: [
-            'Ordinary attention is different from pressure. Put pressure on a number and people look for the easiest way to move it, even if the work gets no better. That is gaming: playing the number.\n\nAt the American bank Wells Fargo, staff under heavy sales targets opened accounts that customers had not asked for. According to regulators in 2016 it was about two million accounts and credit cards.',
+            'Ordinary attention is different from pressure. Put pressure on a number and people look for the easiest way to move it, even if the work gets no better. That is gaming: playing the number.\n\nAt the American bank Wells Fargo, staff were under heavy sales targets. In 2016 a regulator reported about two million accounts and credit card applications that customers may not have authorised.',
             'The economist Charles Goodhart warned in 1975 that a number you start steering by begins to behave differently. The familiar sentence comes from the anthropologist Marilyn Strathern (1997): “When a measure becomes a target, it ceases to be a good measure.” A measure is the number you use to measure something. This is called Goodhart’s law.',
           ],
           why: [
@@ -199,13 +199,17 @@ export default {
             'Think of tidying before visitors. Everything goes quickly into a cupboard. The room looks neat, but nothing is sorted. You have only moved what was in sight.',
             'Think of a child who gets ice cream for an empty plate. The sprouts go to the dog. The child is not mean; the deal asks for an empty plate, not for eating.',
           ],
+          example: {
+            kind: 'worked',
+            text: 'This example is made up. A grid operator links a team bonus to the share of outages restored within 4 hours. In one quarter it goes from 88% to 97%. In the same quarter, outages that return at the same address within 30 days go from 6 to 14 per 100.\n\nThe suspicion: the clock is stopped with a temporary fix. Power is back, the real repair is left.\n\nCheck first, do not accuse. You compare the outages with follow-up orders (jobs to finish a repair) and ask the crews what they do to make the 4 hours.\n\nOnly then change the goal: put returning outages beside the 4 hours and propose taking the bonus off that single number. That the work itself can suffer too is in the lesson Measuring to learn or to judge.',
+          },
           ask: ['r3', 'c1'],
         },
         {
           id: 'signs',
           title: 'The warning signs',
           teach: [
-            'You spot gaming because the number improves and little else does. Watch for jumps just before a deadline, and for a paired number going the wrong way: on-time delivery up, complaints up too.\n\nWatch too for a pile-up just above the threshold, the line between red and green. The made-up chart shows the number of team scores per band, with the threshold at 90%. There is hardly anything just below the threshold and a lot just above the threshold.',
+            'You spot gaming because the number improves and little else does. Watch for jumps just before a deadline, and for a paired number going the wrong way: on-time delivery up, complaints up too.\n\nWatch too for a pile-up just above the threshold, the line between red and green. The made-up chart shows the number of team scores per band, with the threshold at 90%. The column 88 counts the scores from 88 to 90%. There is hardly anything just below the threshold and a lot just above the threshold.',
             'Then ask on the floor, without blame: “What do you have to do to get this green?” And ask yourself: “If I wanted to hit this number without improving anything, how would I do it?”',
           ],
           why: [
@@ -213,8 +217,8 @@ export default {
             'The people who do the work know how the number comes about. Without blame they tell you sooner.',
           ],
           simpler: [
-            'Think of people’s heights. In a list you normally see people just under a round height about as often as just over it. If nobody is just under and a whole group is just over, someone has been stretching.',
-            'Think of a technician telling you how the clock works. Ask who is fiddling and he goes quiet. Ask how it goes and he explains.',
+            'Think of a height limit at a roller coaster. If hardly anyone is just under it and very many are just over, people are standing on tiptoe.',
+            'Think of a technician explaining how the repair time gets noted. Ask who is fiddling and he goes quiet. Ask how it goes and he explains.',
           ],
           pictures: [{ id: 'perf.behaviour.gaming.bands', alt: 'Columns with the number of team scores per band: very few just below the line of 90, a tall column just above.' }],
           ask: ['r1', 'c2'],
@@ -223,8 +227,8 @@ export default {
           id: 'pair',
           title: 'A second number beside it',
           teach: [
-            'If you see the number being played, change the measure and put a second number beside it that shows the side effect. Fast repairs? Then also count what comes back within 30 days. On-time delivery? Then also count how often the promised date was moved.',
-            'Such a pair is not watertight. So look at the work itself too, and change the definition when you see how it is being played. Also propose hanging no bonus on that single number. Which set of numbers a team keeps in all is a different question.',
+            'If you see the number being played, change the measure and put a second number beside it that shows the side effect. Do you measure fast repairs? Then also count what comes back within 30 days. Do you measure on-time delivery? Then also count how often the promised date was moved.',
+            'Such a pair is not watertight. So look at the work itself too, and change the definition when you see how it is being played. Also propose hanging no bonus on that single number.',
           ],
           why: [
             'Two numbers that pull against each other make it harder to hit one at the cost of the other.',
@@ -234,10 +238,6 @@ export default {
             'Think of scales and a belt. If you lose weight by not drinking, the belt says something else than the scales. Together they are harder to fool.',
             'Think of a new lock. It stops a lot, but not everything. So you check now and then that the door is still shut.',
           ],
-          example: {
-            kind: 'worked',
-            text: 'This example is made up. A grid operator links a team bonus to the share of outages restored within 4 hours. In one quarter it goes from 88% to 97%. In the same quarter, outages that return at the same address within 30 days go from 6 to 14 per 100.\n\nThe suspicion: the clock is stopped with a temporary fix. Power is back, the real repair is left.\n\nCheck first, do not accuse. You compare the outages with follow-up orders (jobs to finish a repair) and ask the crews what they do to make the 4 hours.\n\nOnly then change the goal: put returning outages beside the 4 hours and propose taking the bonus off that single number. That the work itself can suffer too is in the lesson Measuring to learn or to judge.',
-          },
           ask: ['r2', 'c3'],
         },
       ],
@@ -257,7 +257,7 @@ export default {
         },
         {
           q: 'You suspect a team is gaming a KPI. Which response addresses the cause?',
-          options: ['Warn the team in writing that any gaming will be punished from now on', 'Redesign the measure and pair it with one that shows the side effect', 'Add a second bonus that rewards honest reporting of the number', 'Stop measuring this number altogether until the team behaves'],
+          options: ['Explain to the team what the number is for and ask them to record honestly', 'Redesign the measure and pair it with one that shows the side effect', 'Add a second bonus that rewards honest reporting of the number', 'Check the number more often and take up any fiddling with the person'],
           answer: 'Redesign the measure and pair it with one that shows the side effect',
           why: 'Gaming is usually a reasonable response to a badly designed system. Changing the system removes the reason for it.',
         },
@@ -285,7 +285,7 @@ export default {
           why: 'In all three the number changes and the work does not. An extra technician and a better part improve the work itself.',
         },
         {
-          q: 'A crew has to close tickets within 24 hours. Many are closed after 23 hours and almost none after 25. What do you do first?',
+          q: 'A crew has to close tickets within 24 hours. Many are closed just before the 24 hours and almost none just after. What do you do first?',
           options: ['Ask on the floor what happens to make the 24 hours', 'Tell the team leader that the crew is fiddling the times', 'Move the line to 30 hours, so that the peak disappears', 'Wait three more months to see whether the number changes'],
           answer: 'Ask on the floor what happens to make the 24 hours',
           why: 'The peak is a clue, not yet proof of fiddling. First you hear how the time comes about.',
@@ -349,7 +349,7 @@ export default {
           id: 'work',
           title: 'What Campbell adds',
           teach: [
-            'With gaming the number loses its meaning. Something worse can happen: the work itself gets worse. The social scientist Donald T. Campbell described this in a paper published in 1979: the more a number is used for important decisions, the more it is open to corruption pressures, and the more it distorts the very work it was meant to monitor.',
+            'With gaming the number loses its meaning. Something worse can happen: the work itself gets worse. The social scientist Donald T. Campbell described this in a paper published in 1979: the more a number is used for important decisions, the more it is open to corruption pressures, and the more it distorts the very work it was meant to monitor. He wrote about government figures, such as test scores and crime figures. That it works the same way in a company is plausible.',
             'Say a supervisor is judged on the number of jobs closed. Jobs can then be half done and closed quickly. The number rises, and later the machine stops again. This is called Campbell’s law. It is a pattern he argued with examples, not a law of nature.',
           ],
           why: [
@@ -357,7 +357,7 @@ export default {
             'A corrupted number you could still correct. Badly done work is already in the machine or with the customer.',
           ],
           simpler: [
-            'Think of a cook judged on how fast plates go out. He can stop the clock, but he can also serve half-cooked meat. The second is worse than a flattering time.',
+            'Think of a cook judged on how fast plates go out. He can stop the clock too early, but he can also serve half-cooked meat. The first only spoils the figure, the second spoils the food.',
             'Think of a gardener paid per lawn mown. He mows fast and skips the edges. The number of lawns is right, the garden is not.',
           ],
           ask: ['r0', 'c0'],
@@ -366,8 +366,8 @@ export default {
           id: 'safety',
           title: 'Safety as the example',
           teach: [
-            'Safety shows it sharply. A bonus for months without injury can lead people to hide injuries or record them as first aid, that is, as minor injuries outside the accident register. The American regulator OSHA warned in a 2012 memo that incentives which stop people from reporting can be unlawful under American law.',
-            'Near misses, events in which someone could have been hurt, then get reported less too. In the made-up chart, recordable injuries and reported near misses fall together. That may be safer work, but it may also be silence. So ask what happens when someone reports something. The Engineering lessons on safety say more.',
+            'Safety shows it sharply. A bonus for months without injury can lead people to hide injuries or record them as first aid, that is, as minor injuries outside the accident register. The American regulator OSHA warned in a 2012 memo that incentives which stop people from reporting can be unlawful under American law. In 2018 OSHA added that rewarding a low injury count is allowed, as long as it does not discourage reporting.',
+            'Near misses, events in which someone could have been hurt, then get reported less too. In the made-up chart, recordable injuries and reported near misses fall together. That may be safer work, but it may also be silence. So ask what happens when someone reports something. The Engineering lessons on safety say more. A workplace where people do report such things early has a good reporting culture.',
           ],
           why: [
             'The bonus rewards a low count, not safe work. Not reporting is the quickest way to keep that count low.',
@@ -384,8 +384,8 @@ export default {
           id: 'use',
           title: 'Learn or judge',
           teach: [
-            'Robert Austin (1996) separates two uses of the same number. Informational measurement is for getting to know the process and improving it. Motivational measurement is for rewarding or punishing people. His model says: if a measure does not cover everything that matters, motivational use invites people to serve the measure instead of the work.',
-            'So choose before the start which use a number has, and say it out loud: “This is for learning; nobody is judged on it.” Say it only if it is true. If the number turns up in an appraisal later, nobody will believe you next time.',
+            'You can use the same number in two ways; Robert Austin (1996) wrote about this. Informational measurement is for getting to know the process and improving it. Motivational measurement is meant to steer what the measured people do, for instance by rewarding or punishing them. If a measure does not cover everything that matters, that steering can invite people to serve the number instead of the work.',
+            'So choose before the start which use a number has, and say it out loud: “This is for learning; nobody is judged on it.” Say it only if it is true. If the number turns up in an appraisal later, nobody will believe you next time. Experts disagree on whether one number can serve both uses. If in doubt, keep it for learning.',
           ],
           why: [
             'The same number asks something different of people. To learn you want to see the bad news; to judge, they want to hide it.',
@@ -401,8 +401,8 @@ export default {
           id: 'away',
           title: 'What you do not reward',
           teach: [
-            'Some numbers you want to see higher: near misses reported, faults the team found itself, problems someone raises. Hang a penalty or a bonus on them and you teach people something other than what you mean. Thank people for the count instead of punishing it.',
-            'Do not put a league table on them either. Teams may then report for the score, or keep quiet. Let each team see its own trend. Experts disagree on whether one number can serve both uses. If in doubt, keep it for learning.',
+            'Some numbers you want to see higher: near misses reported, faults the team found itself, problems someone raises. Hang a penalty or a bonus on them and you teach people something other than what you mean. Thank people for the count instead of punishing it. So: when there are many, say thank you and do not grumble.',
+            'Do not put a league table on them either. Teams may then report for the score, or keep quiet. Let each team see its own trend.\n\nPut leading numbers beside the injury count too. They tell you something before anyone gets hurt, such as safety walks done and actions closed. The injury count is lagging: you only see it once things have gone wrong.',
           ],
           why: [
             'Such a number is news about problems. Make that news costly for whoever brings it and it stops coming.',
@@ -425,7 +425,7 @@ export default {
       recall: [
         {
           q: 'Goodhart’s law says a number loses its meaning under pressure. What does Campbell’s law add to that?',
-          options: ['Numbers should be reported once a year to stay reliable', 'Numbers about people can’t be measured reliably inside a factory or office', 'A number becomes more reliable once it is linked to pay', 'The pressure also corrupts the work the number was meant to monitor'],
+          options: ['Numbers should be reported once a year to stay reliable', 'Numbers about people can’t be measured well inside a factory', 'A number becomes more reliable once it is linked to pay', 'The pressure also corrupts the work the number was meant to monitor'],
           answer: 'The pressure also corrupts the work the number was meant to monitor',
           why: 'Goodhart: the number loses its meaning. Campbell: the work it watches gets distorted too.',
         },
@@ -505,8 +505,8 @@ export default {
       terms: [
         { term: 'Campbell’s law', def: 'The more a number is used for important decisions, the more it is corrupted and the more it distorts the work it monitors (Campbell, 1979).' },
         { term: 'Near miss', def: 'An event that could have hurt someone but did not; an early warning you want reported.' },
-        { term: 'Informational measurement', def: 'Using a number to learn about and improve the process (Austin, 1996).' },
-        { term: 'Motivational measurement', def: 'Using a number to reward or punish people; invites distortion when the measure is incomplete (Austin, 1996).' },
+        { term: 'Informational measurement', def: 'Using a number to learn about and improve the process.' },
+        { term: 'Motivational measurement', def: 'Using a number to steer what people do, for instance with reward or punishment; can invite distortion when the measure is incomplete.' },
         { term: 'Reporting culture', def: 'A workplace where people raise problems and near misses early because it is safe and useful.' },
       ],
     },
@@ -576,10 +576,10 @@ export default {
         },
         {
           id: 'bent',
-          title: 'If you find bent figures',
+          title: 'If figures do not add up',
           teach: [
-            'If figures seem bent, first check whether it is a mistake: a different definition, a wrong date, a double count. If you see signs of fraud or danger, go to your own lead, follow the company’s rules and do not investigate yourself.',
-            'If those signs are not there, ask the person who recorded it what happened. Say beforehand that you cannot keep it to yourself. Then go to the owner of the number. This order is craft, not a proven method. How you correct is covered in the data lessons.',
+            'If you see danger, report it at once under the company’s rules and say that you are doing so.\n\nIf figures do not add up, first check whether it is a mistake: a different definition, a wrong date, a double count. If you see signs of fraud, go to your own lead, follow the company’s rules and do not investigate yourself.',
+            'If those signs are not there, ask the person who recorded it what happened. Say beforehand that you cannot keep it to yourself. Then go to the owner of the number. Then agree what changes in the number. This order is craft, not a proven method. How you correct is covered in the data lessons.',
           ],
           why: [
             'A difference is often harmless. Come with an accusation that turns out wrong and the trust is gone.',
@@ -595,7 +595,7 @@ export default {
           id: 'page',
           title: 'The plan on one page',
           teach: [
-            'Put the plan on one page, so the team sees what is coming and can argue back. Five lines, and for each line what goes in it:\n\nThe number: what you count.\nThe second number: which side effect it shows.\nThe spot check: who checks what.\nThe end date: when you decide.\nThe stop rule: when you stop early.',
+            'Put the plan on one page, so the team sees what is coming and can argue back. Five lines, and for each line what goes in it:\n\nThe number: what you count.\nThe second number: which side effect it shows.\nThe spot check: who checks what.\nThe end date: when you decide.\nThe stop rule: when you stop early.\n\nOn the end date you take out the page and choose: keep, change or stop. If the second number got worse, you do not know whether the work is better.',
           ],
           why: [
             'What fits on one page, everyone reads. What sits in a report is mostly read by its writer.',
@@ -636,9 +636,9 @@ export default {
           why: 'A stop rule helps, but with five crews at once the ways out settle in everywhere. “Until it is good enough” has no moment of decision.',
         },
         {
-          q: 'A team leader set the ready date of six orders earlier than the logbook says. It is no system fault, and no money or safety hangs on it. What do you do first?',
-          options: ['Ask him first what happened and say that you cannot keep it to yourself', 'Mail the plant manager the six orders before you speak to the team leader', 'Put the six dates right yourself and then not mention it to anyone again', 'Promise him it stays between you two if he stops doing it from now on'],
-          answer: 'Ask him first what happened and say that you cannot keep it to yourself',
+          q: 'A team leader gave six orders an earlier ready date than the logbook shows. It is no system fault, it may still be a mistake, and no money or safety hangs on it. What do you do first?',
+          options: ['Ask him what happened and say that you cannot keep it to yourself', 'Mail the plant manager the six orders before you speak to the team leader', 'Put the six dates right yourself and then not mention it to anyone again', 'Promise him it stays between you two if he stops doing it from now on'],
+          answer: 'Ask him what happened and say that you cannot keep it to yourself',
           why: 'With no sign of fraud or danger the person who recorded it gets the first chance, and knows at once it will not stay between you.',
         },
         {
@@ -664,7 +664,7 @@ export default {
         {
           q: 'What has to be settled about a stop rule for you to be able to use it? Choose all that apply.',
           kind: 'all',
-          options: ['Who takes the decision', 'At which observation you stop', 'An appeal to record the number honestly', 'The name of the fastest crew', 'That everyone knows it beforehand'],
+          options: ['Who takes the decision', 'At which observation you stop', 'An appeal to record the number honestly', 'A higher number for the weeks after', 'That everyone knows it beforehand'],
           answers: ['Who takes the decision', 'At which observation you stop', 'That everyone knows it beforehand'],
           why: 'Without an observation, a decider and prior knowledge, stopping becomes an argument afterwards. An appeal or a name decides nothing.',
         },
@@ -676,7 +676,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'A plant manager wants a new number on the board on Monday: “first time right”, the share of products finished without rework. He asks whether it can simply go up.',
+        scene: 'A plant manager wants a new number on the board on Monday: “first time right”, the share of products finished without rework. He asks whether he can just put it up.',
         ask: 'What do you answer?',
         model: 'I would say: yes, as a trial in one crew. First I ask the people on the line how it could be got round. Then we put a second number and a spot check beside it, agree an end date and a stop rule, and write it on one page. That takes an hour or two this week.',
         rubric: [
@@ -689,7 +689,7 @@ export default {
             'That takes too long. I want it on the board on Monday.',
             'If you ask the team how they could cheat, you give them ideas.',
           ],
-          model: 'Monday is fine, as a trial in one crew. They know the back doors already, or will find them soon enough. If we ask, we hear them too and can set something against them. Give me half an hour with two operators on Friday morning. If it yields nothing, you have lost half an hour.',
+          model: 'Monday is fine, as a trial in one crew. They know the back doors already, or will find them soon enough. If we ask, we hear them too and can set something against them. Give me half an hour with two operators before the start. If it yields nothing, you have lost half an hour.',
           rubric: [
             'Meets the date without giving up the trial',
             'Explains that the people doing the work already know the ways out',
