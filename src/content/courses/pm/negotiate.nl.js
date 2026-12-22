@@ -99,7 +99,7 @@ export default {
           "q": "Welke van deze is een belang en geen standpunt?",
           "options": [
             "“De prijs moet 10% omlaag voordat we iets tekenen”",
-            "“We moeten het eindrapport vrijdag op ons bureau hebben”",
+            "“We moeten het eindrapport vrijdag vóór twaalf uur op ons bureau hebben”",
             "Een besparing kunnen tonen aan de directie vóór de begroting",
             "“Ook de prijs van een tweede fase moet omlaag”"
           ],
@@ -109,7 +109,7 @@ export default {
         {
           "q": "Een inkoper zegt: “Ik wil de levertijd van acht naar zes weken.” Welke reactie brengt het belang erachter het meest waarschijnlijk boven?",
           "options": [
-            "“Zes weken is niet haalbaar. Kun je met acht leven?”",
+            "“Zes weken is echt niet haalbaar. Kun je met acht weken leven?”",
             "“Wat gebeurt er bij jullie als het geen zes weken wordt?”",
             "“Waarom zou ik zes weken beloven als ik acht kan?”",
             "“Als ik naar zeven weken kom, ben je dan akkoord?”"
@@ -123,7 +123,7 @@ export default {
             "Ze laten zien welke kant gelijk heeft en welke kant moet toegeven",
             "Ze maken ruilen mogelijk: geef wat jou weinig kost en de ander veel waard is",
             "Ze geven beide kanten een goede reden om het besluit nog uit te stellen",
-            "Ze bewijzen dat de ander onredelijk is in wat hij eist van jou"
+            "Ze bewijzen dat de ander onredelijk is in de eisen die hij aan jou blijft stellen"
           ],
           "answer": "Ze maken ruilen mogelijk: geef wat jou weinig kost en de ander veel waard is",
           "why": "Als beide partijen dezelfde dingen even zwaar wegen, is elke winst het verlies van de ander. Verschillen maken ruimte voor deals."
@@ -134,7 +134,7 @@ export default {
             "Wie hoger in rang staat in het project, die beslist",
             "Het verschil tussen beide schattingen in tweeën delen",
             "De werkelijke dagen van drie vergelijkbare analyses vorig jaar",
-            "Het aantal dagen dat de klant in zijn budget heeft staan"
+            "Het aantal dagen dat de klant er in zijn eigen budget voor heeft staan"
           ],
           "answer": "De werkelijke dagen van drie vergelijkbare analyses vorig jaar",
           "why": "Data uit het verleden is een maatstaf die beide partijen kunnen checken, los van wie het hardst duwt."
@@ -321,20 +321,24 @@ export default {
           "q": "Wat is de ZOPA?",
           "options": [
             "Je openingsbod min je eigen ondergrens, uitgedrukt in euro’s",
-            "De ruimte waarin een akkoord mogelijk is: tussen jouw ondergrens en die van hen",
-            "Het gemiddelde van beide openingsbiedingen, waar de meeste deals eindigen",
+            "Het bereik tussen jouw ondergrens en die van de andere partij",
+            "Het gemiddelde van beide openingsbiedingen, waar de meeste deals op uitkomen",
             "De tijd die nog over is tot de deadline die beide kanten afspraken"
           ],
-          "answer": "De ruimte waarin een akkoord mogelijk is: tussen jouw ondergrens en die van hen",
+          "answer": "Het bereik tussen jouw ondergrens en die van de andere partij",
           "why": "Elke deal daarbinnen is voor beide partijen beter dan weglopen. Daarbuiten is één partij beter af zonder deal."
         },
         {
-          "q": "Je bent zelfstandig consultant. Het laagste dagtarief dat je accepteert is €900. Het hoogste dagtarief dat de klant wil betalen, wat jij niet weet, is €1.050. Hoe breed is de zone waarin een akkoord mogelijk is, in euro per dag?",
-          "number": 150,
-          "tolerance": 0.5,
-          "unit": "€ per dag",
-          "hint": "Trek het laagste tarief dat jij accepteert af van het hoogste tarief dat de klant wil betalen.",
-          "why": "Elk tarief tussen €900 en €1.050 werkt voor allebei: €1.050 − €900 = €150 per dag."
+          "q": "Je bent zelfstandig consultant. Je opent op €1.250 per dag, maar het laagste dagtarief dat je accepteert is €900. Het hoogste tarief dat de klant wil betalen, wat jij niet weet, is €1.050. Hoe breed is de zone waarin een akkoord mogelijk is, in euro per dag?",
+          "options": [
+            "€75 per dag",
+            "€150 per dag",
+            "€200 per dag",
+            "€350 per dag"
+          ],
+          "answer": "€150 per dag",
+          "hint": "Bepaal eerst welke van de drie bedragen grenzen zijn en welk bedrag je alleen vraagt.",
+          "why": "De zone loopt van de ene ondergrens tot de andere: €1.050 − €900 = €150 per dag. Je openingstarief is wat je vraagt, geen grens."
         },
         {
           "q": "Je hebt een vast aanbod om dezelfde dagen voor een andere klant te werken voor €1.100 per dag. Klant A biedt €1.040 per dag. Ga ervan uit dat de twee klussen verder in alles gelijk zijn: reistijd, hoe leuk het werk is, de relatie. Wat doe je?",
@@ -1042,12 +1046,16 @@ export default {
           "why": "Een tegenbod vlak bij hun getal of erover in discussie gaan houdt hun anker in het midden."
         },
         {
-          "q": "Een ondersteuningscontract van 24 weken kost in totaal €14.400. Je wilt het per week framen. Hoeveel is dat, in euro per week?",
-          "number": 600,
-          "tolerance": 0.5,
-          "unit": "€ per week",
-          "hint": "Deel het totaalbedrag van het contract door het aantal weken dat het loopt.",
-          "why": "€14.400 / 24 weken = €600 per week."
+          "q": "Een ondersteuningscontract van 24 weken kost in totaal €10.800. Je wilt het per week framen. Welk bedrag zet je in je zin?",
+          "options": [
+            "€90 per week",
+            "€208 per week",
+            "€450 per week",
+            "€1.800 per week"
+          ],
+          "answer": "€450 per week",
+          "hint": "Gebruik de looptijd van dit contract, in de eenheid waar de vraag om gaat.",
+          "why": "€10.800 / 24 weken = €450 per week."
         }
       ],
       "practice": [
@@ -1245,11 +1253,15 @@ export default {
           "why": "De voorwaarde koppelt jouw stap aan een stap van hen, zodat niets gratis weggaat."
         },
         {
-          "q": "Je opent op 24 dagen. Je plant drie concessies van 2, 1 en 0,5 dag. Op hoeveel dagen eindig je na alle drie?",
-          "number": 20.5,
-          "tolerance": 0.05,
-          "unit": "dagen",
-          "hint": "Tel de drie concessies op en trek het totaal af van je openingsgetal.",
+          "q": "Je opent op 24 dagen. Daarna doe je drie concessies van 2, 1 en 0,5 dag. Op hoeveel dagen eindig je na alle drie?",
+          "options": [
+            "15,5 dagen",
+            "20,5 dagen",
+            "21 dagen",
+            "22 dagen"
+          ],
+          "answer": "20,5 dagen",
+          "hint": "Bedenk hoeveel van je openingsgetal je aan het eind hebt weggegeven.",
           "why": "2 + 1 + 0,5 = 3,5 dag aan concessies; 24 − 3,5 = 20,5 dag."
         },
         {
@@ -1490,10 +1502,14 @@ export default {
         },
         {
           "q": "Je scoort punten. Pakket A geeft je 40 punten op het tarief, 20 op de scope en 10 op de startdatum. Pakket B geeft je 30 op het tarief en 25 op de scope. Hoeveel punten moet de startdatum je in B opleveren om beide pakketten voor jou even veel waard te maken?",
-          "number": 15,
-          "tolerance": 0.5,
-          "unit": "punten",
-          "hint": "Tel de punten van pakket A op en trek af wat pakket B je al geeft.",
+          "options": [
+            "10 punten",
+            "15 punten",
+            "20 punten",
+            "25 punten"
+          ],
+          "answer": "15 punten",
+          "hint": "Vergelijk wat elk pakket je in totaal waard is.",
           "why": "A = 40 + 20 + 10 = 70 punten. B heeft 70 − 30 − 25 = 15 punten nodig van de startdatum."
         },
         {
@@ -1917,10 +1933,14 @@ export default {
       "recall": [
         {
           "q": "Een project tegen vaste prijs was gepland op 60 dagen werk. De klant voegde extra verzoeken toe van samen 15 dagen, en jij deed ze zonder de prijs of de planning aan te passen. Met hoeveel procent groeide het werk ten opzichte van de planning?",
-          "number": 25,
-          "tolerance": 0.5,
-          "unit": "%",
-          "hint": "Deel de extra dagen door de geplande dagen en schrijf het als percentage.",
+          "options": [
+            "15%",
+            "20%",
+            "25%",
+            "125%"
+          ],
+          "answer": "25%",
+          "hint": "Kijk waarmee de vraag de extra dagen vergelijkt.",
           "why": "15 extra dagen op 60 geplande dagen: 15 / 60 = 25% meer werk voor dezelfde prijs."
         },
         {
@@ -1928,7 +1948,7 @@ export default {
           "options": [
             "Om de klant ieder uur en ieder klein verzoek in rekening te brengen",
             "Zodat het over feiten gaat: wat gevraagd is, hoeveel werk, wat besloten is",
-            "Omdat auditors en kwaliteitsmanagers er bij ieder project een eisen",
+            "Omdat auditors en kwaliteitsmanagers er bij ieder project een verplicht stellen",
             "Om een dossier op te bouwen dat bewijst dat de klant lastig is"
           ],
           "answer": "Zodat het over feiten gaat: wat gevraagd is, hoeveel werk, wat besloten is",
@@ -1948,12 +1968,12 @@ export default {
         {
           "q": "Een klant vraagt in het voorbijgaan om twee extra dagen analyse, zonder extra kosten. Wat doe je voordat je toezegt?",
           "options": [
-            "Eerst afstemmen met je eigen manager over de gevolgen voor het bureau",
+            "Eerst afstemmen met je eigen manager over het effect op het bureau",
             "Het verzoek weigeren, want extra werk valt buiten de afspraak",
             "Kijken of de relatie met de klant goed genoeg is en dan toezeggen",
             "De dagen alvast inplannen en de kosten later met de klant verrekenen"
           ],
-          "answer": "Eerst afstemmen met je eigen manager over de gevolgen voor het bureau",
+          "answer": "Eerst afstemmen met je eigen manager over het effect op het bureau",
           "why": "Extra dagen kosten je bureau geld of tijd, en het besluit om ze te geven is misschien niet aan jou."
         }
       ],
@@ -2127,10 +2147,14 @@ export default {
       "recall": [
         {
           "q": "Een inkoper vraagt 8% korting op je vaste prijs van €60.000. Je houdt je dagtarief van €1.200 vast en biedt in plaats daarvan minder werk. Hoeveel dagen moeten er uit de planning om die 8% te halen?",
-          "number": 4,
-          "tolerance": 0.05,
-          "unit": "dagen",
-          "hint": "Reken eerst uit hoeveel euro de gevraagde korting is, en deel dat door het dagtarief.",
+          "options": [
+            "4 dagen",
+            "4,3 dagen",
+            "8 dagen",
+            "46 dagen"
+          ],
+          "answer": "4 dagen",
+          "hint": "Begin bij het bedrag in euro’s dat de inkoper eraf wil.",
           "why": "8% × €60.000 = €4.800. €4.800 / €1.200 = 4 dagen."
         },
         {
@@ -3267,7 +3291,7 @@ export default {
         {
           "q": "Een senior manager besluit tegen je advies in. Het gaat niet over veiligheid of integriteit. Wat doe je?",
           "options": [
-            "Het in ieder overleg opnieuw aankaarten tot hij van mening verandert",
+            "Het in de volgende overleggen blijven aankaarten tot hij van mening verandert",
             "Naar zijn baas stappen en uitleggen waarom het besluit verkeerd is",
             "Het besluit accepteren, ervoor gaan, en noteren wat je hebt geadviseerd",
             "Stilletjes doorgaan en het toch op jouw eigen manier doen"
@@ -3287,12 +3311,16 @@ export default {
           "why": "Dat zijn geen smaakkwesties. Al het andere is zijn beslissing, als jij je punt hebt gemaakt."
         },
         {
-          "q": "Van 140 te late orders in de laatste 12 weken startten er 98 te laat omdat een machine in storing stond. Welk deel van de te late orders is dat, in %?",
-          "number": 70,
-          "tolerance": 0.5,
-          "unit": "%",
-          "hint": "Deel de orders met een storing door alle te late orders en schrijf het als percentage.",
-          "why": "98 / 140 = 0,70, dus 70% van de te late orders."
+          "q": "Van 150 te late orders in de laatste 12 weken startten er 96 te laat omdat een machine in storing stond. Je wilt dit als feit noemen. Welk deel van de te late orders is het?",
+          "options": [
+            "36%",
+            "39%",
+            "64%",
+            "96%"
+          ],
+          "answer": "64%",
+          "hint": "Bepaal eerst wat hier het geheel is.",
+          "why": "96 / 150 = 0,64, dus 64% van de te late orders."
         },
         {
           "q": "Je weerlegt de directeur in de stuurgroep met harde cijfers, voor het oog van iedereen. De cijfers kloppen. Wat is het risico?",
