@@ -21,8 +21,8 @@ const good = {
 };
 
 test('request carries model, fallbacks, schema and transcript', () => {
-  const r = buildCoachRequest({ ...args, model: 'claude-opus-5-5' });
-  assert.equal(r.model, 'claude-opus-5-5');
+  const r = buildCoachRequest({ ...args, model: 'claude-opus-5-6' });
+  assert.equal(r.model, 'claude-opus-5-6');
   assert.deepEqual(r.betas, ['server-side-fallback-2026-07-01']);
   assert.equal(r.fallbacks, 'default');
   assert.equal(r.output_config.effort, 'low');
@@ -40,7 +40,7 @@ test('haiku gets no fallbacks (unsupported)', () => {
 });
 
 test('dutch request asks for Dutch feedback', () => {
-  assert.match(buildCoachRequest({ ...args, lang: 'nl', model: 'claude-opus-5-5' }).system, /Dutch/);
+  assert.match(buildCoachRequest({ ...args, lang: 'nl', model: 'claude-opus-5-6' }).system, /Dutch/);
 });
 
 test('schema forbids extra properties everywhere', () => {
@@ -78,14 +78,14 @@ function fakeSdk(behaviour) {
 
 test('runCoach success', async () => {
   const sdk = fakeSdk(async () => ({ stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify(good) }] }));
-  const r = await runCoach('sk-test', { ...args, model: 'claude-opus-5-5' }, async () => sdk);
+  const r = await runCoach('sk-test', { ...args, model: 'claude-opus-5-6' }, async () => sdk);
   assert.deepEqual(r, { ok: true, data: good });
 });
 
 test('runCoach maps auth error to key message', async () => {
   let sdk;
   sdk = fakeSdk(async () => { throw new sdk.default.AuthenticationError('401'); });
-  const r = await runCoach('bad', { ...args, model: 'claude-opus-5-5' }, async () => sdk);
+  const r = await runCoach('bad', { ...args, model: 'claude-opus-5-6' }, async () => sdk);
   assert.equal(r.ok, false);
   assert.equal(r.error, 'key');
 });
@@ -108,7 +108,7 @@ test('live conversation: coach sees the full dialogue', () => {
   const r = buildCoachRequest({
     ...args,
     drill: 'smalltalk',
-    model: 'claude-opus-5-5',
+    model: 'claude-opus-5-6',
     prompt: { body: 'Busy week?', extra: { setting: 'Coffee machine', dialogue: [
       { role: 'partner', text: 'Busy week?' },
       { role: 'user', text: 'Yes, workshops.' },
@@ -166,7 +166,7 @@ test('story3 frame is described to the coach', () => {
 
 test('a course say-it round tells the coach the lesson terms', () => {
   const prompt = { id: 'course:eng.flow.oee', drill: 'explain', body: 'Explain OEE to a new operator.', extra: { course: { subject: 'eng', lessonId: 'eng.flow.oee', terms: ['OEE', 'Micro-stop'] } }, seenIds: [] };
-  const r = buildCoachRequest({ drill: 'explain', prompt, transcript: 'OEE is ...', lang: 'nl', durationS: 50, metrics: { words: 100, wpm: 120, fillerCount: 1, fillerRate: 1 }, model: 'claude-opus-5-5' });
+  const r = buildCoachRequest({ drill: 'explain', prompt, transcript: 'OEE is ...', lang: 'nl', durationS: 50, metrics: { words: 100, wpm: 120, fillerCount: 1, fillerRate: 1 }, model: 'claude-opus-5-6' });
   const user = r.messages[0].content;
   assert.match(user, /OEE, Micro-stop/);
   assert.match(user, /Explain OEE to a new operator\./);

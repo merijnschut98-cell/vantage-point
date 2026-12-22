@@ -137,7 +137,7 @@ function parseLoose(text) {
 
 function lastText(message) {
   if (!message || message.stop_reason === 'refusal') return { error: 'refusal' };
-  if (message.stop_reason === 'max_tokens') return { error: 'parse' };
+  if (['max_tokens', 'schema_enforcement_failed'].includes(message.stop_reason)) return { error: 'parse' };
   const texts = (message.content || []).filter((b) => b && b.type === 'text');
   const last = texts[texts.length - 1];
   return last ? { text: last.text } : { error: 'parse' };

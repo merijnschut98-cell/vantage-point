@@ -57,7 +57,8 @@ export function withFallbacks(params) {
 // Last text block (thinking and fallback blocks are skipped) parsed as JSON.
 export function lastJson(message) {
   if (!message || message.stop_reason === 'refusal') return { ok: false, error: 'refusal' };
-  if (message.stop_reason === 'max_tokens') return { ok: false, error: 'parse' };
+  // Cut off, or the output never matched the schema (HTTP 200): nothing in it can be trusted.
+  if (['max_tokens', 'schema_enforcement_failed'].includes(message.stop_reason)) return { ok: false, error: 'parse' };
   const texts = (message.content || []).filter((b) => b.type === 'text');
   const last = texts[texts.length - 1];
   if (!last) return { ok: false, error: 'parse' };

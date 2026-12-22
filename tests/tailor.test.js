@@ -14,7 +14,7 @@ const msg = (obj) => ({ stop_reason: 'end_turn', content: [{ type: 'text', text:
 const base = { focus: 'Structure first', body: 'Should Fridays be meeting-free?', audience: '', words: [], setting: '' };
 
 test('request carries the weak spots and improvement notes', () => {
-  const r = buildTailorRequest({ review, improvements: ['Start with your point.', 'Fewer "eh".'], lang: 'nl', model: 'claude-opus-5-5' });
+  const r = buildTailorRequest({ review, improvements: ['Start with your point.', 'Fewer "eh".'], lang: 'nl', model: 'claude-opus-5-6' });
   const u = r.messages[0].content;
   assert.match(u, /"eh" ×14/);
   assert.match(u, /prep/);

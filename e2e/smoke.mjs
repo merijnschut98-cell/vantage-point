@@ -1137,7 +1137,7 @@ await step('lesson: 3 rounds', async () => {
 await step('coach request is well-formed', async () => {
   const req = await page.evaluate(() => window.__coachReq);
   const opts = await page.evaluate(() => window.__coachOpts);
-  if (req.model !== 'claude-opus-5-5' || req.fallbacks !== 'default' || !opts.dangerouslyAllowBrowser) throw new Error(JSON.stringify(req).slice(0, 200));
+  if (req.model !== 'claude-opus-5-6' || req.fallbacks !== 'default' || !opts.dangerouslyAllowBrowser) throw new Error(JSON.stringify(req).slice(0, 200));
   if (!/Um so I think/.test(req.messages[0].content)) throw new Error('transcript missing');
 });
 
