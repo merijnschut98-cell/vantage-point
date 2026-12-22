@@ -813,3 +813,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | eng.gridops deck-ready + fix | sonnet | 23 | 25 min | 170k | approved after 1 round |
 | 2026-12-22 | eng.ot deck-ready + fix | sonnet | 29 | 32 min | 208k | approved after 1 round |
 | 2026-12-22 | eng.improve deck-ready + fix | sonnet | 35 | 35 min | 199k | approved after 1 round |
+| 2026-12-22 | eng.industry40 deck-ready + fix | sonnet | 34 | 26 min | 199k | approved after 1 round |
+| 2026-12-22 | eng.cyber deck-ready + fix | sonnet | 41 | 27 min | 194k | approved after 1 round |
+| 2026-12-22 | eng.gridplanning deck-ready + 2 fixes | sonnet | 30 | 31 min | 199k | approved after 2 rounds |
