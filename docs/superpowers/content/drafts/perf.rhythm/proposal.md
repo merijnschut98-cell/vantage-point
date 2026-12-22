@@ -224,6 +224,8 @@ Readable at 390 px, colour never the only clue. No paintings needed now.
 
 # Choices for Merijn, over all three modules
 
+**Decided (Merijn, 22 Dec 2026):** 1 a, a full topic of four lessons on bonuses and pay. 2 a, mostly the consultant, with one scene as team captain in every topic. The text below is what he chose from.
+
 **Two choices for the modules on meetings, targets and people, and conversations.** Together they get 36 lessons: 6 you already have, reworked, and 30 new ones. The recommended answer comes first.
 
 **1. Bonuses and pay**
