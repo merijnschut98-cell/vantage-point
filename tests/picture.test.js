@@ -109,7 +109,7 @@ test('every picture file in the course content is valid and supported by its les
     const pics = await loadPictures(m.id);
     const [en, nl] = [await loadModule(m.subject, m.id, 'en'), await loadModule(m.subject, m.id, 'nl')];
     assert.deepEqual(checkModulePictures(en, nl, pics, m.id), [], m.id);
-    for (const [id, pic] of Object.entries(pics)) for (const lang of ['nl', 'en']) assert.ok(pictureSvg(pic, lang, 'x').length > 100, `${id} ${lang}`);
+    for (const [id, pic] of Object.entries(pics)) if (pic.kind !== 'chart') for (const lang of ['nl', 'en']) assert.ok(pictureSvg(pic, lang, 'x').length > 100, `${id} ${lang}`);
   }
   assert.ok(found >= 1);
 });
@@ -148,4 +148,30 @@ test('the service worker caches the picture kit and its data', () => {
   const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
   assert.ok(sw.includes("'src/ui/picture.js'"));
   assert.ok(sw.includes("'src/content/courses/pictures/pm.approach.js'"));
+});
+// ---- kind 'chart' (src/core/chart.js) ----
+const { CHARTS } = await import('./fixtures/charts.js');
+
+test('a chart in the picture file is checked, and only its series, line and mark names must be in the lesson text', () => {
+  const errs = [];
+  checkPictureData(CHARTS.blind, 'p', errs);
+  assert.deepEqual(errs, []);
+  checkPictureData({ ...CHARTS.blind, type: 'pie' }, 'p', errs);
+  assert.deepEqual(errs, ['p: chart type must be one of line, bars, columns, dots']);
+  const lesson = { id: 'l', teach: ['The lead time falls.'], pictures: [{ id: 'm.x.blind', after: 0, alt: 'x' }] };
+  const missing = [];
+  checkPictureLabels(lesson, { 'm.x.blind': CHARTS.blind }, 'en', missing);
+  assert.deepEqual(missing, ['en l: picture label "from here: median, not average" does not occur in the lesson text']);
+  assert.doesNotThrow(() => checkPictureLabels(lesson, { 'm.x.blind': { kind: 'chart' } }, 'en', []), 'broken data is reported by checkPictureData');
+});
+
+test('the lesson draws a chart from nodes and the older kinds from the kit', async () => {
+  const { installFakeDom } = await import('./fixtures/fakedom.js');
+  installFakeDom();
+  const { pictureFigure } = await import('../src/ui/lesson.js');
+  const t = (k) => k;
+  const chart = pictureFigure(t, CHARTS.fore, 'nl', 'Alt');
+  assert.equal(chart.querySelector('svg').getAttribute('aria-label'), 'Alt');
+  assert.ok(chart.querySelector('details'));
+  assert.equal(pictureFigure(t, SAMPLES.table, 'nl', 'Alt').querySelector('details'), null);
 });

@@ -10,6 +10,7 @@ import { celebration, ledByResult, goalRing } from './flairui.js';
 import { applyLesson, applyPart, applyTopUp, lessonCards, seriesOf, partQuiz, partDone, partsDone, nextPart, markOpened, openerDue, markLevelSeen, openerToShow, openerWithin, lessonEndNext, savePlanDraft, commitPlanDraft, newPlanId, lessonPhases, filmIsMain, filmAtEnd, picturesAfter, lessonSteps, lessonQuiz, guessFeedback, lessonBack, paragraphs, linkTerms, glossary } from '../core/course.js';
 import { metaOf, placeOf, loadOpeners, loadPictures } from '../content/courses/index.js';
 import { pictureSvg } from './picture.js';
+import { chartFigure } from './chart.js';
 import { openerCard } from './opener.js';
 import { placeLabel } from './coursehome.js';
 import { lessonView } from './lessonview.js';
@@ -168,6 +169,10 @@ export function partBar(t, parts, doneSet, current, onJump = null, { grewFrom = 
 // How long the lesson waits for the level openers to load before it starts without one.
 export const OPENER_WAIT = 2500;
 
+// One lesson picture: a chart is built from nodes, the six older kinds are the kit's own svg text.
+export const pictureFigure = (t, pic, lang, alt) => (pic.kind === 'chart' ? chartFigure(t, pic, lang, alt)
+  : h('figure', { class: 'picture', trustedSvg: pictureSvg(pic, lang, alt) }));
+
 export function renderLesson(app, params, root) {
   const { subject, moduleId, lessonId } = params;
   const exit = () => app.go(...exitTarget(params));
@@ -208,7 +213,7 @@ export function renderLesson(app, params, root) {
 
   function run(lesson, meta, terms = [], mod = { lessons: [] }, pictures = {}) {
     // The pictures that sit after a teach block (or 'example'): figure with the drawing, alt text on the svg.
-    const picturesOf = (after) => picturesAfter(lesson, after).filter((p) => pictures[p.id]).map((p) => h('figure', { class: 'picture', trustedSvg: pictureSvg(pictures[p.id], app.lang, p.alt) }));
+    const picturesOf = (after) => picturesAfter(lesson, after).filter((p) => pictures[p.id]).map((p) => pictureFigure(t, pictures[p.id], app.lang, p.alt));
     const filmLink = (level) => (filmAtEnd(lesson) ? h('div', { class: 'film-end' }, filmButton(app, lesson.film, level, { video: true, labelKey: 'filmAlso' })) : null);
     // Remembered, so the course home can bring him back here if he leaves (v16).
     app.setState(markOpened(app.state, subject, lesson.id, Date.now()));
