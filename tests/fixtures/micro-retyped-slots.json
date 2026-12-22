@@ -105,7 +105,7 @@
     "eng.maintenance.condition#r0": "num→mc, rewritten read-and-judge (calc rule, 21 Dec): 8 / 2 = 4 weeks half-interval sum, now: where a pump that still runs but no longer supplies the needed flow stands on the P-F line (at F, the functional failure)",
     "eng.maintenance.cmms#r1": "num→mc, rewritten read-and-judge (calc rule, 21 Dec): 84 / 120 = 70% PM compliance sum, now: which open CMMS item stays out of the backlog sum (a leak report not yet reviewed, since the backlog is approved work only; jobs waiting for parts, booked into a shutdown or overdue do count)",
     "eng.maintenance.metrics#r0": "num→mc, rewritten read-and-judge (calc rule, 21 Dec): 750 / 15 = 50 hours MTBF sum, now: which figure looks better when one long breakdown is booked as two stops (the MTTR, as the same downtime is spread over more failures)",
-    "eng.improve.isisnot#r0": "1.7% reject rate of the other seven cavities (400 - 280 = 120 over 7,000 parts), now: what it says when 280 of 400 rejects sit on one cavity (the defect is concentrated: look at what is special about that cavity)",
+    "eng.improve.isisnot#r0": "1.7% reject rate of the other seven cavities (400 - 280 = 120 over 7,000 parts), now: what it says when 280 of 400 rejects sit on one cavity (the defect is concentrated: look at what sets that cavity apart)",
     "eng.improve.data#r0": "3 / 0.005 = 600 rule-of-three sum (good parts needed to claim a rate under 0.5%), now: how the number of good parts needed changes with the rate you want to claim (the lower the rate, the more parts)",
     "eng.improve.doe#r0": "16 runs = 2^4 sum for 4 factors, now: what happens to the number of runs of a full factorial when a factor is added (it doubles)",
     "eng.improve.doe#r1": "40 N main effect sum ((240 + 260) / 2 - (200 + 220) / 2), now: how a main effect is found (the average at the high level minus the average at the low level)",
@@ -162,6 +162,7 @@
     "eng.moulding.machine#r0": "250 cm2 x 0.4 t per cm2 = 100 t clamp force sum, now: how an opening in a part changes the clamp force (no melt pushes where the steel halves meet, so it falls outside the projected area)",
     "eng.moulding.cycle#r0": "3,600 / 30 x 8 = 960 parts per hour sum, now: whether each part of a many-cavity mould costs a whole cycle of press time (the parts of one shot share it)",
     "eng.moulding.materials#r0": "3 h x 20 kg per hour = 60 kg dryer content sum, now: what a higher granule use does in an unchanged dryer (less drying time, wet granules reach the screw)",
-    "eng.moulding.tooling#r0": "15 changes x 1.5 h = 22.5 h freed sum, now: whether freed hours are money on presses that lack orders (only if there is work to fill them)"
+    "eng.moulding.tooling#r0": "15 changes x 1.5 h = 22.5 h freed sum, now: whether freed hours are money on presses that lack orders (only if there is work to fill them)",
+    "eng.improve.verify#r0": "num→mc, rewritten read-and-judge (calc rule, 22 Dec): 2,000 x 0.5% = 10 expected defects sum, now: what a quiet week says for a frequent defect against a rare one (far more for the frequent one)"
   }
 }
