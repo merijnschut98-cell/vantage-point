@@ -191,16 +191,16 @@
     "eng.gridbasics.basics#r0": "num→mc, rewritten read-and-judge (calc rule, 21 Dec): 3 kW x 8 h = 24 kWh sum, now: what a more powerful element in a hot-water tank changes (more kW while heating, shorter, about the same kWh)",
     "eng.gridbasics.path#r0": "num→mc, rewritten read-and-judge (calc rule, 21 Dec): 400 kVA / 2 kVA = 200 homes sum, now: what a damaged street cable means for a street on another cable of the same station (it stays on, each cable has its own fuse)",
     "eng.gridbasics.roles#r0": "num→mc, rewritten read-and-judge (calc rule, 21 Dec): 50 million / 2 million = 25 minutes sum, now: how one long outage fits with about twenty outage minutes a year (the figure is an average across customers)",
-    "pm.approach.route#r2": "15 to 11 working days = 80% of the wanted gain sum (worked-example numbers), now: what a delivery project looks into during Analyse (dependencies and risks, not causes)",
+    "pm.approach.route#r2": "15 to 11 working days = 80% of the wanted gain sum (worked-example numbers), now: what a delivery project looks into during Analyse (what a move depends on, not causes)",
     "pm.approach.takeover#r2": "9 of 14 open actions = 64% older than four weeks sum, now: how to show later whether things improved (repeat the same count and compare with the status check)",
     "pm.approach.clientroute#r0": "12 x 3 = 36 of 1,200 hours = 3% sum (worked-example numbers), now: a fresh template-share sum as a number choice (6 x 5 = 30 of 600 hours = 5%)",
-    "pm.approach.families#r3": "30 minus 12 = 18 percentage points sum, now: what the predictive family does with a new idea halfway (judge it as a deviation before building)",
-    "pm.approach.dmaic#r2": "6 minus 4 plus 1 = 3 working days sum (worked-example numbers), now: which next step fits when most waiting is one signature (test on routine cases and measure)",
+    "pm.approach.families#r3": "30 minus 12 = 18 percentage points sum, now: what a predictive project does with a new idea halfway (work out its effect on the plan; the approver decides)",
+    "pm.approach.dmaic#r2": "6 minus 4 plus 1 = 3 working days sum (worked-example numbers), now: which next step fits when most waiting is one signature (a small trial and a new count)",
     "pm.approach.toolfamilies#r2": "5 x 12 minutes = 1 hour sum (worked-example numbers), now: a fresh weekly time-saved sum as a number choice (200 minus 80 = 120 minutes)",
-    "pm.approach.board#r2": "48 minus 20 = 28 minutes saved by the filter sum (worked-example numbers), now: what to do when most overdue cards sit in Waiting for client",
-    "pm.approach.toolcost#r0": "4 x 3 x 12 = 144 hours of retyping sum (worked-example numbers), now: what a link between tools still needs (someone who notices when it fails)",
-    "pm.approach.guest#r1": "12 of 31 items = 39% done sum (worked-example numbers), now: the message to the sponsor when hours match progress but one approval blocks items",
-    "pm.approach.recordof#r1": "3 days old report count (worked-example dates), now: how to answer who made the mistake when board and report count done differently",
-    "pm.approach.landscape#r3": "weeks 15 to 26 = 12 weeks count (fencepost, worked-example numbers), now: what to arrange for reporting in the switch week of an ERP upgrade (a plan B agreed beforehand)"
+    "pm.approach.board#r2": "48 minus 20 = 28 minutes saved by the filter sum (worked-example numbers), now: what to do when most overdue cards sit in Waiting for client (go through them with the client)",
+    "pm.approach.toolcost#r0": "4 x 3 x 12 = 144 hours of retyping sum (worked-example numbers), now: what to arrange for an automatic link (someone who checks the figures arrive)",
+    "pm.approach.guest#r1": "12 of 31 items = 39% done sum (worked-example numbers), now: the message to the sponsor when hours are level but one approval blocks six items (ask help, re-plan)",
+    "pm.approach.recordof#r1": "3 days old report count (worked-example dates), now: which system is wrong when ERP and board count travel time differently (neither; agree the figure)",
+    "pm.approach.landscape#r3": "weeks 15 to 26 = 12 weeks count (fencepost, worked-example numbers), now: how to know beforehand a report survives an ERP upgrade (a test run)"
   }
 }

@@ -124,13 +124,13 @@ export default {
         {
           q: 'Een netbeheerder verhuist zijn controlekamer naar een ander gebouw, en je leidt dit als opleverproject. Waar kijk je in Analyse vooral naar?',
           options: [
-            'Welke koppelingen de nieuwe kamer nodig heeft, en wat als er eentje uitloopt',
-            'Welke oorzaken storingen nu lang laten duren, en in welke stap dat ontstaat',
-            'Welke functies de operators in de nieuwe kamer willen, en hoe ze die ordenen',
-            'Welke baten de nieuwe kamer oplevert, en hoe je die achteraf kunt aantonen',
+            'Waar de verhuizing van afhangt, en wat er gebeurt als daar iets uitloopt',
+            'Wat de oude kamer nu doet en op de eerste dag meteen weer moet werken',
+            'Waarom de oude kamer storingen traag afhandelt, zodat je dat kunt oplossen',
+            'Welke functies de operators in de nieuwe kamer willen, en wat het zwaarst weegt',
           ],
-          answer: 'Welke koppelingen de nieuwe kamer nodig heeft, en wat als er eentje uitloopt',
-          why: 'Een opleverproject verbetert geen lopend proces, dus zoekt Analyse risico’s en afhankelijkheden in plaats van oorzaken. Waarom storingen lang duren hoort bij een verbetering; wensen en baten beantwoorden andere vragen.',
+          answer: 'Waar de verhuizing van afhangt, en wat er gebeurt als daar iets uitloopt',
+          why: 'Een opleverproject verbetert geen lopend proces, dus zoekt Analyse risico’s en afhankelijkheden in plaats van oorzaken. Waarom storingen lang duren hoort bij een verbetering; wat moet blijven werken hoort bij Measure, en wensen zijn niet het risico.',
           hint: 'Bedenk waar dit project voor is: het moet iets opleveren.',
         },
         {
@@ -356,7 +356,7 @@ export default {
         {
           q: 'Zes weken nadat je een project hebt overgenomen, vraagt de sponsor of het beter gaat. In je eerste week deed je een statuscheck. Wat doe je nu?',
           options: [
-            'Tellen wat nu het zwakst lijkt en dat als nieuw startcijfer gebruiken',
+            'Dezelfde dingen tellen, bij wat in het project sinds jouw komst is geopend',
             'Opnieuw tellen zoals toen en beide uitkomsten naast elkaar leggen',
             'Het team een cijfer laten geven en dat naast je eerste getal leggen',
             'Je acties sinds week één opsommen en die als de vooruitgang tonen',
@@ -898,7 +898,7 @@ export default {
           id: 'predagile',
           title: 'Voorspellend en agile',
           teach: [
-            'Voorspellend (predictive): eerst plannen, dan uitvoeren en afwijkingen beheren. Je ontwerpt een nieuw orderproces, bouwt het en voert het in; na ongeveer zes maanden is het klaar. Hier horen waterfall (fasen in vaste volgorde), PRINCE2 (een methode met fasen, thema’s en rollen) en stage-gate (een besluitpoort na elke fase) bij.',
+            'Voorspellend (predictive): eerst plannen, dan uitvoeren en afwijkingen beheren. Je ontwerpt een nieuw orderproces, bouwt het en voert het in; na ongeveer zes maanden is het klaar. Een nieuw idee halverwege wordt eerst tegen het plan gewogen, en wie het plan goedkeurde beslist. Hier horen waterfall (fasen in vaste volgorde), PRINCE2 (een methode met fasen, thema’s en rollen) en stage-gate (een besluitpoort na elke fase) bij.',
             'Agile: korte rondes met elke keer iets werkends. In rondes van twee weken test je met één team een nieuwe wekelijkse afsluittijd, kijkt wat er gebeurt en past aan. Hier horen Scrum (werken in sprints, korte rondes), Kanban (werk op een bord, met een grens aan wat tegelijk loopt) en SAFe (agile voor veel teams samen) bij.',
           ],
           why: [
@@ -970,7 +970,7 @@ export default {
           title: 'Eén probleem, alle aanpakken',
           example: {
             kind: 'worked',
-            text: 'Eén probleem bij een netbeheerder: van de 100 werkorders per week komen er 30 te laat bij de monteurs. Hoe pakt elke familie dat aan?\n\nVoorspellend: je ontwerpt een nieuw orderproces, bouwt het en voert het in; na ongeveer zes maanden is het klaar.\n\nAgile: in rondes van twee weken test je een nieuwe wekelijkse afsluittijd met één team, kijkt wat er gebeurt en past aan.\n\nLean-verbeteren: in een kaizenevent van drie dagen tekent een team met de planners de waardestroom van een order en haalt de eerste wachttijd weg.\n\nDMAIC: je legt het doel vast, meet vier weken waar de orders wachten, vindt dat de goedkeuring de grootste vertraging is, verbetert die stap en zet een wekelijkse meting neer die het vasthoudt. Met statistiek heet dit Six Sigma; zonder is het een goed gestructureerd verbeterproject.\n\nHybride: DMAIC als structuur, met in de fase Verbeteren korte rondes om de nieuwe afsluittijd te testen.',
+            text: 'Eén probleem bij een netbeheerder: van de 100 werkorders per week komen er 30 te laat bij de monteurs. Hoe pakt elke familie dat aan?\n\nVoorspellend: je ontwerpt een nieuw orderproces, bouwt het en voert het in; na ongeveer zes maanden is het klaar. Een nieuw idee halverwege wordt eerst tegen het plan gewogen, en wie het plan goedkeurde beslist.\n\nAgile: in rondes van twee weken test je een nieuwe wekelijkse afsluittijd met één team, kijkt wat er gebeurt en past aan.\n\nLean-verbeteren: in een kaizenevent van drie dagen tekent een team met de planners de waardestroom van een order en haalt de eerste wachttijd weg.\n\nDMAIC: je legt het doel vast, meet vier weken waar de orders wachten, vindt dat de goedkeuring de grootste vertraging is, verbetert die stap en zet een wekelijkse meting neer die het vasthoudt. Met statistiek heet dit Six Sigma; zonder is het een goed gestructureerd verbeterproject.\n\nHybride: DMAIC als structuur, met in de fase Verbeteren korte rondes om de nieuwe afsluittijd te testen.',
           },
           ask: ['r3'],
         },
@@ -991,7 +991,7 @@ export default {
         {
           q: 'Een kandidaat laat een certificaat zien. Wat weet je daarmee?',
           options: [
-            'Dat de projecten van de kandidaat vaker goed slagen dan die van anderen',
+            'Dat de projecten van de kandidaat vaker tot een goed einde komen dan andere',
             'Dat de kandidaat de methode goed met agile kan combineren',
             'Dat de klanten van de kandidaat de methode strak toepassen',
             'Dat de kandidaat een examen heeft gehaald, niet hoe de projecten werken',
@@ -1013,14 +1013,14 @@ export default {
         {
           q: 'Een maakbedrijf plaatst een nieuwe verpakkingslijn en pakt dat voorspellend aan. Halverwege stelt een operator een andere opstelling voor. Wat gebeurt er met dat idee?',
           options: [
-            'Het gaat mee in de volgende ronde van twee weken en het team probeert het',
-            'Het wordt meteen door de operators geprobeerd en blijft als het beter loopt',
-            'Het is een afwijking, dus het project stopt en het plan wordt herschreven',
-            'Het wordt als afwijking van het plan gewogen voordat iemand het gaat bouwen',
+            'Het blijft tot de oplevering liggen, want het plan staat al vast',
+            'De projectleider zet het in het plan, want operators kennen de lijn',
+            'Het wordt ingebouwd nu dat nog goedkoop is, en het plan volgt later',
+            'De gevolgen voor tijd en geld worden bepaald en de sponsor beslist',
           ],
-          answer: 'Het wordt als afwijking van het plan gewogen voordat iemand het gaat bouwen',
-          why: 'De voorspellende familie plant eerst en voert daarna uit, met sturen op afwijkingen: een wijziging wordt tegen het plan gewogen voordat ze wordt gebouwd. Rondes horen bij agile, proberen op de werkvloer bij Lean-verbeteren, en een afwijking legt het project niet stil.',
-          hint: 'Bedenk wat de voorspellende familie doet nadat ze haar plan heeft gemaakt.',
+          answer: 'De gevolgen voor tijd en geld worden bepaald en de sponsor beslist',
+          why: 'Voorspellend is eerst plannen en daarna sturen op afwijkingen. Een nieuw idee weeg je op het effect op het goedgekeurde plan, en wie dat plan goedkeurde beslist. Je wijst het niet bij voorbaat af en schuift het er niet ongemerkt in.',
+          hint: 'Bedenk wie heeft goedgekeurd wat er gebouwd wordt.',
         },
         {
           kind: 'match',
@@ -1226,7 +1226,7 @@ export default {
           q: 'Een team heeft de offertetijd van 6 naar 3,4 dagen gebracht en wil sluiten. De teamleider zegt: “Het werkt, borgen is overbodig.” Wat is je antwoord?',
           options: [
             'Zonder eigenaar, vaste meting en afspraken zakt het getal terug zodra de aandacht weg is',
-            'De test van drie weken is te kort; borgen is extra tijd om te bewijzen dat de oplossing echt werkt',
+            'De test van drie weken is te kort; borgen is extra tijd om de oplossing echt te bewijzen',
             'Borgen is extra tijd om de verbetering nog verder naar 3 dagen te brengen',
             'Borgen is nodig zodat de sponsor een extra besluitmoment over het budget krijgt',
           ],
@@ -1234,16 +1234,16 @@ export default {
           why: 'Een verbetering zonder eigenaar en meting verdwijnt vaak weer; dat is waarom borgen een eigen fase is. De test hoort bij verbeteren en een extra besluitmoment of verdere winst is niet het doel.',
         },
         {
-          q: 'Een team in een ziekenhuis telt waar ontslagbrieven wachten en ziet dat de meeste tijd opgaat aan de handtekening van één arts. Welke volgende stap past?',
+          q: 'Een team telt waar inkooporders wachten en ziet dat de meeste tijd opgaat aan de handtekening van één manager. Welke volgende stap past?',
           options: [
-            'Gewone brieven zonder die handtekening laten gaan en een paar weken meten',
-            'Die handtekening schrappen en dat meteen aan de hele afdeling melden',
-            'Een tweede arts laten tekenen en dat direct op meer afdelingen invoeren',
-            'De arts vragen sneller te tekenen en het getal volgend jaar weer bekijken',
+            'Kleine orders van één afdeling een paar weken zonder laten gaan en weer tellen',
+            'De handtekening nu in één keer schrappen, want de telling bewijst het al',
+            'Een vervanger kleine orders laten tekenen en dat meteen bedrijfsbreed invoeren',
+            'Nog een paar maanden doortellen tot de oorzaak echt boven water is',
           ],
-          answer: 'Gewone brieven zonder die handtekening laten gaan en een paar weken meten',
-          why: 'In Verbeteren test je een oplossing op kleine schaal en meet je of het getal beweegt; pas daarna voer je haar breed in. De handtekening meteen schrappen, overal een tweede arts inzetten of een jaar wachten slaat die test over.',
-          hint: 'Bedenk hoe je ontdekt of een oplossing werkt voordat iedereen ermee te maken krijgt.',
+          answer: 'Kleine orders van één afdeling een paar weken zonder laten gaan en weer tellen',
+          why: 'In Verbeteren test je een oplossing op kleine schaal en meet je of het getal beweegt; pas daarna voer je haar breed in. De handtekening meteen schrappen, overal een vervanger invoeren of maanden doortellen slaat die test over.',
+          hint: 'Bedenk welke fase volgt nadat je weet waar het werk wacht.',
         },
         {
           q: 'Een manager wil één afdeling binnen één werkweek laten verbeteren, met de mensen die er werken. Welke verbeterweg past bij die maat?',
@@ -1918,7 +1918,7 @@ export default {
           why: 'Een samenwerkingsbord is een digitaal bord waarop meerdere mensen tegelijk schrijven, tekenen en plakken. De andere drie bewaken taken, afhankelijkheden en werk dat nog moet gebeuren.',
         },
         {
-          q: 'Een team van 8 mensen besteedt elk 25 minuten per week aan het bijwerken van een gemailde lijst. Met een takenbord kost het ieder 10 minuten. Hoeveel minuten per week bespaart het team?',
+          q: 'In een team van 8 mensen besteedt ieder 25 minuten per week aan het bijwerken van een gemailde lijst. Met een takenbord kost het ieder 10 minuten. Hoeveel minuten per week bespaart het team?',
           options: [
             '15 minuten',
             '80 minuten',
@@ -2105,7 +2105,7 @@ export default {
           options: [
             'Het bord is goed ingericht, want iedereen ziet bij wie een kaart ligt',
             'Er zijn te veel labels, waardoor niemand nog op de bucket filtert',
-            'De kaarten missen een datum, daarom komt er vooraf geen melding van de afwezigheid',
+            'De kaarten missen een datum, daarom stuurt het bord geen melding van die afwezigheid',
             'De buckets volgen mensen in plaats van werk, dus zijn werk wordt een zwart gat',
           ],
           answer: 'De buckets volgen mensen in plaats van werk, dus zijn werk wordt een zwart gat',
@@ -2125,13 +2125,13 @@ export default {
         {
           q: 'In je weekoverleg toont het filter op achterstand zes kaarten, en vijf daarvan staan in Wachten op klant. Wat doe je met die vijf?',
           options: [
-            'De open punten bij de klant neerleggen en per punt een datum afspreken',
+            'De open punten met de klant doorlopen en per kaart een datum afspreken',
+            'De klant om een latere einddatum vragen en de vijf kaarten laten staan',
+            'De sponsor melden dat de klant vertraagt en intussen ander werk doen',
             'De datums van de kaarten twee weken opschuiven en dan weer eens kijken',
-            'De kaarten naar een andere bucket zetten en om de klant heen plannen',
-            'De kaarten een label klant geven en ze eens per maand bespreken',
           ],
-          answer: 'De open punten bij de klant neerleggen en per punt een datum afspreken',
-          why: 'Een bucket zoals Wachten op klant laat zien waar het project vastzit, dus de volgende actie ligt bij de klant: spreek af wat nodig is en tegen wanneer. Verplaatsen, labelen of datums opschuiven verbergt de vertraging.',
+          answer: 'De open punten met de klant doorlopen en per kaart een datum afspreken',
+          why: 'Een bucket zoals Wachten op klant laat zien waar het project vastzit, dus de volgende actie ligt bij de klant: spreek af wat nodig is en tegen wanneer. Een latere einddatum, de klant de schuld geven of datums opschuiven laat onbekend waar elke kaart op wacht.',
           hint: 'Bedenk wat deze bucket je vertelt over waar het werk stilvalt.',
         },
         {
@@ -2551,16 +2551,16 @@ export default {
       said: 'Wat je hoort in projecten: “Iedereen heeft zijn eigen sheet, daar werk ik wel mee.”',
       recall: [
         {
-          q: 'Je vervangt het maandelijkse overtypen door een automatische koppeling tussen de borden en het rapport. Een collega zegt dat de cijfers nu veilig zijn. Wat voeg jij toe?',
+          q: 'Je vervangt het maandelijkse overtypen door een automatische koppeling tussen de borden en het rapport. Wat regel je nu niemand de cijfers meer overtypt?',
           options: [
-            'Ze neemt de overtypfouten weg, dus een afsluitmoment is niet meer nodig',
-            'Ze werkt in twee richtingen, dus beide systemen kunnen als bron gelden',
-            'Ze wordt door IT gebouwd, dus de cijfers zijn voortaan van de IT-afdeling',
-            'Ze kan uitvallen zonder dat iemand het merkt, dus wijs een controleur aan',
+            'Een ontwikkelaar van IT die eigenaar wordt van de cijfers in de koppeling',
+            'Verkeer in twee richtingen, zodat bord en rapport elk de bron zijn',
+            'Cijfers die doorlopend binnenkomen, zodat het afsluitmoment kan vervallen',
+            'Eén persoon die elke maand nagaat of de cijfers echt zijn aangekomen',
           ],
-          answer: 'Ze kan uitvallen zonder dat iemand het merkt, dus wijs een controleur aan',
+          answer: 'Eén persoon die elke maand nagaat of de cijfers echt zijn aangekomen',
           why: 'Elke koppeling tussen tools kan stuk. Kijkt niemand ernaar, dan komen oude of ontbrekende cijfers ongemerkt in het rapport. Een afsluitmoment en één bron blijven nodig, en wie de koppeling bouwt wordt daarmee geen eigenaar van de cijfers.',
-          hint: 'Bedenk wat er met een verbinding tussen twee systemen kan gebeuren.',
+          hint: 'Bedenk wat je bij het overtypen vanzelf in de gaten hield.',
         },
         {
           q: 'Op de afdeling van een klant noemen drie mensen elk een ander systeem als plek van het projectbudget. Welke drie vragen stel je om dat uit te zoeken?',
@@ -2577,7 +2577,7 @@ export default {
           q: 'Je hebt voor een project van zes maanden een bord opgezet dat het team goed gebruikt. Hoe weeg je de kosten van dit bord na jouw vertrek?',
           options: [
             'Iemand bij de klant moet het beheren en betalen, anders blijft een lege plek',
-            'Het abonnement is de kostenpost die telt, en de klant betaalt dat vanzelf wel',
+            'Het abonnement is de kostenpost die telt, en de klant gaat dat vanzelf betalen',
             'De klant neemt het bord vanzelf over omdat het team eraan gewend is',
             'Een bord is gratis te kopiëren, dus na je vertrek kost het niets',
           ],
@@ -3005,15 +3005,15 @@ export default {
           why: 'Een epic bundelt veel kleinere items tot één groot resultaat. Een story is klein, een bug is een fout en een feature is een deel van een epic.',
         },
         {
-          q: 'In een ander project lopen de geboekte uren gelijk met de voortgang, maar zes items wachten op goedkeuring van een leverancier. Wat is je boodschap aan de sponsor?',
+          q: 'In een ander project kloppen de geboekte uren met de voortgang, maar zes items wachten op dezelfde goedkeuring van een leverancier. Wat is je boodschap aan de sponsor?',
           options: [
-            'De uren lopen gelijk, en één goedkeuring houdt nu zes items tegen',
-            'De uren lopen gelijk, en dus is er geen nieuws om je te brengen',
-            'Zes items staan stil, en dus gaat het budget overschreden worden',
-            'Zes items wachten op goedkeuring, en dus heeft het team hulp nodig',
+            'Uren en voortgang kloppen; help met die ene goedkeuring, dan herplannen we',
+            'Uren en voortgang kloppen; we vragen van je zes losse acties, één per item',
+            'Uren en voortgang kloppen, dus het plan blijft en we herplannen na uitloop',
+            'Uren en voortgang kloppen, dus we halen de zes items later met hulp in',
           ],
-          answer: 'De uren lopen gelijk, en één goedkeuring houdt nu zes items tegen',
-          why: 'Lees beide bronnen samen en noem de oorzaak: uren en voortgang lopen gelijk, maar één goedkeuring houdt zes items tegen, dus daar kan de sponsor iets aan doen. Gelijke uren halen de blokkade niet weg, en een blokkade is nog geen overschrijding of tekort aan mensen.',
+          answer: 'Uren en voortgang kloppen; help met die ene goedkeuring, dan herplannen we',
+          why: 'Uren en voortgang kloppen, dus het nieuws is de ene oorzaak: vraag hulp om die weg te nemen en herplan. Zes losse acties missen de gedeelde oorzaak, en wachten of mensen toevoegen neemt haar niet weg.',
           hint: 'Lees de twee bronnen samen en kijk dan wat in de weg staat.',
         },
         {
@@ -3218,7 +3218,7 @@ export default {
           q: 'Vier teamleiders typen elke maand hun cijfers uit het bord over in het PMO-systeem. Wat is de eerste stap om die dubbele invoer weg te nemen?',
           options: [
             'Het bord afschaffen en het team in het PMO-systeem laten werken',
-            'Een extra controle toevoegen waarbij twee mensen de invoer samen met elkaar vergelijken',
+            'Een extra controle toevoegen waarbij twee mensen de invoer naast elkaar vergelijken',
             'Het PMO vragen de cijfers voortaan uit het bord over te nemen',
             'Vaststellen welk systeem de bron is, wie het voedt en wat het afsluitmoment is',
           ],
@@ -3226,15 +3226,15 @@ export default {
           why: 'Elk feit krijgt één thuis; daarvoor stel je bron, voeding en afsluitmoment vast. Het bord afschaffen of controleren verplaatst het probleem, en het PMO kan geen cijfers overnemen zonder afspraak.',
         },
         {
-          q: 'Je ontdekt dat bord en rapport verschillen omdat ze “klaar” anders tellen. In de stuurgroep vraagt iemand wie de fout maakte. Wat antwoord je?',
+          q: 'Het ERP toont meer uren op je project dan je bord, omdat het ERP reistijd meetelt en het bord niet. De sponsor vraagt welk van de twee fout zit. Wat antwoord je?',
           options: [
-            'Het rapport; we vragen het PMO klaar te tellen zoals ons bord dat doet',
-            'Ons bord; we laten het voortaan de telling van het rapport volgen',
-            'Niemand; we leggen het verschil vast en spreken af welk getal telt',
-            'Niemand; we tonen bord en rapport naast elkaar en ieder kiest zelf',
+            'Het bord; we zetten voortaan reisuren op de kaarten zodat de totalen kloppen',
+            'Het ERP; we vragen het PMO om de reistijd van de projectcode te halen',
+            'Geen van beide; ze tellen anders, dus we spreken af welk getal we melden',
+            'Geen van beide; we spreken af het gemiddelde van de twee te melden',
           ],
-          answer: 'Niemand; we leggen het verschil vast en spreken af welk getal telt',
-          why: 'Een verschil in definitie is niemands fout: bord en rapport tellen elk op hun eigen manier. Leg het vast en spreek af welk getal officieel telt, anders komt dezelfde discussie volgende maand terug.',
+          answer: 'Geen van beide; ze tellen anders, dus we spreken af welk getal we melden',
+          why: 'Een verschil in definitie is niemands fout: bord en ERP tellen elk op hun eigen manier. Leg het vast en spreek af welk getal officieel telt, anders komt dezelfde discussie volgende maand terug.',
           hint: 'Bedenk wat een verschil in definitie is en wat het daarna nodig heeft.',
         },
         {
@@ -3460,7 +3460,7 @@ export default {
             'Wachten op de aankondiging van de leverancier over de opvolger',
             'Opschrijven welke functie je nodig hebt en een verhuisdatum plannen',
             'Nu al de gegevens naar een spreadsheet halen',
-            'De sponsor vragen bij de leverancier te lobbyen voor een langere verlenging',
+            'De sponsor vragen bij de leverancier te lobbyen voor een jaar extra ondersteuning',
           ],
           answer: 'Opschrijven welke functie je nodig hebt en een verhuisdatum plannen',
           why: 'Een geplande verhuizing is goedkoper dan een noodverhuizing; leg de benodigde functie en het verhuismoment vast. Wachten of lobbyen laat je plan van één product afhangen.',
@@ -3477,16 +3477,16 @@ export default {
           why: 'Zonder meldroute hoor je een wijziging pas als de monteur het merkt; vraag wie meldt, met welke doorlooptijd en waar je je abonneert. Geschiedenis, rechten en afstemming zeggen niet hoe wijzigingen jou bereiken.',
         },
         {
-          q: 'Je klant zet zijn ERP midden in je project over op een nieuwe versie, en je weekrapport haalt daar gegevens uit. Wat regel je voor de overstapweek?',
+          q: 'Je klant zet zijn ERP midden in je project over op een nieuwe versie, en je weekrapport haalt daar gegevens uit. Hoe kom je vooraf te weten of het rapport het blijft doen?',
           options: [
-            'Een belofte van de leverancier dat de nieuwe versie dezelfde rapporten geeft',
-            'Een pauze in de rapportage tot de nieuwe versie een paar weken draait',
-            'Een volledige kopie van het oude systeem die je eigen team bijhoudt',
-            'Een tweede weg naar de cijfers, afgesproken voordat de overstap begint',
+            'Van IT schriftelijk laten bevestigen dat de koppeling is overgezet naar de nieuwe versie',
+            'De releasenotes van de leverancier lezen op wijzigingen in je rapportvelden',
+            'Het PMO vragen hoe de rapporten het bij de vorige overstap deden',
+            'Je rapport een keer op de nieuwe versie laten draaien en de cijfers vergelijken',
           ],
-          answer: 'Een tweede weg naar de cijfers, afgesproken voordat de overstap begint',
-          why: 'Door een overstap kan de rapportage even wegvallen, dus spreek je vooraf een plan B voor de cijfers af. Een belofte van de leverancier is geen plan, een pauze laat de sponsor zonder cijfers en een eigen kopie wordt een tweede bron.',
-          hint: 'Bedenk waar je op terugvalt als het rapport die week uitvalt.',
+          answer: 'Je rapport een keer op de nieuwe versie laten draaien en de cijfers vergelijken',
+          why: 'Alleen een proefdraai van je eigen rapport toont het resultaat vóór de overstap. Een bevestiging, releasenotes en een eerdere overstap testen jouw rapport niet.',
+          hint: 'Bedenk wat je het echte resultaat laat zien voordat de sponsor het ziet.',
         },
         {
           kind: 'match',
