@@ -62,7 +62,8 @@ export async function runWorkers(file, args, workers) {
       if (l.startsWith('BUG ')) bugs += 1;
       if (l && l !== 'all good' && !l.startsWith('e2e server:')) console.log(l);
     });
-    lines(kid.stderr, (l) => errors.push(`[worker ${i}] ${l}`));
+    // Shown, not counted: a crash already fails the run through its exit code and missing report.
+    lines(kid.stderr, (l) => { if (l) console.log(`[worker ${i}] ${l}`); });
     kid.on('close', (code) => resolve(code));
   })));
   fs.rmSync(claims, { recursive: true, force: true });

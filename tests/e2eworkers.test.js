@@ -40,13 +40,14 @@ test('runWorkers: 0 when all is well, 1 when a worker reports an error or dies h
   const file = path.join(dir, 'run.mjs');
   const log = console.log;
   fs.writeFileSync(file, `import { claim, REPORT } from ${JSON.stringify(lib)};
-const mode = process.argv[2]; const seen = ['a', 'b', 'c']; const ran = [];
+const mode = process.argv[2]; if (mode === 'warn') console.error('sh: ffmpeg: not found'); const seen = ['a', 'b', 'c']; const ran = [];
 for (const g of seen) if (claim(g)) { ran.push(g); if (g === 'b' && mode === 'die') process.exit(0); }
 console.log(REPORT + JSON.stringify({ seen, ran }));
 if (mode === 'fail' && ran.includes('b')) { console.log('\\nERRORS:\\nb: broken'); process.exit(1); }`);
   try {
     console.log = () => {};
     assert.equal(await runWorkers(file, ['ok'], 2), 0);
+    assert.equal(await runWorkers(file, ['warn'], 2), 0, 'a line on stderr is not a failure');
     assert.equal(await runWorkers(file, ['fail'], 2), 1);
     assert.equal(await runWorkers(file, ['die'], 2), 1, 'a silent exit is not a pass');
   } finally {

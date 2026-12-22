@@ -125,7 +125,7 @@ const FILM_BASE = JSON.parse(fs.readFileSync(new URL('../src/content/courses/fil
 const FILM_URL = new RegExp(`^${FILM_BASE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/`);
 let STUB_MP4 = Buffer.alloc(0);
 try {
-  execSync(`ffmpeg -y -loglevel error -f lavfi -i color=c=0x0d252b:s=320x180:d=2 -f lavfi -i anullsrc=r=22050:cl=mono -t 2 -c:v libx264 -pix_fmt yuv420p -c:a aac -movflags +faststart ${out}/stub-film-${process.pid}.mp4`);
+  execSync(`ffmpeg -y -loglevel error -f lavfi -i color=c=0x0d252b:s=320x180:d=2 -f lavfi -i anullsrc=r=22050:cl=mono -t 2 -c:v libx264 -pix_fmt yuv420p -c:a aac -movflags +faststart ${out}/stub-film-${process.pid}.mp4`, { stdio: 'ignore' });
   STUB_MP4 = fs.readFileSync(`${out}/stub-film-${process.pid}.mp4`);
   fs.rmSync(`${out}/stub-film-${process.pid}.mp4`);
 } catch { /* no ffmpeg: the video stays empty */ }
@@ -638,15 +638,15 @@ async function lessonOf(pg, subject, slug, lessonId) {
   }, [subject, slug, lessonId]);
 }
 // Every question a lesson can ask: of all its parts, or (a lesson that is not split) its one quiz.
-async function quizOf(pg, subject, slug, lessonId) {
-  return pg.evaluate(async ([sub, sl, id]) => {
+async function quizOf(pg, subject, slug, lessonId, guesses = []) {
+  return pg.evaluate(async ([sub, sl, id, g]) => {
     const { quizFor, earlierOf } = await import('/src/ui/lesson.js');
     const { glossary, lessonCards } = await import('/src/core/course.js');
     const mod = await window.__app.openModuleTerms(sub, `${sub}.${sl}`);
     const lesson = mod.lessons.find((l) => l.id === id);
     if (lesson.parts && lesson.parts.length) return lessonCards(lesson, { earlier: earlierOf(lesson, mod) });
-    return quizFor(window.__app.t, lesson, mod, glossary([{ ...mod, id: `${sub}.${sl}` }]), []);
-  }, [subject, slug, lessonId]);
+    return quizFor(window.__app.t, lesson, mod, glossary([{ ...mod, id: `${sub}.${sl}` }]), g);
+  }, [subject, slug, lessonId, guesses]);
 }
 // The questions of micro lesson i, in the order the app asks them.
 async function partQuizOf(pg, subject, slug, lessonId, i, guesses = []) {
@@ -897,8 +897,9 @@ await step('a full lesson: guess, read, example, quiz with one miss, review, pas
   if (!st.courses.eng.lessons['eng.flow.takt'].passed) throw new Error('lesson not passed');
   // r0 was missed; r2 was tapped wrong and taken back, which is not a miss.
   if (st.courseReviews['nl|eng.flow.takt#r0'].box !== 1 || st.courseReviews['nl|eng.flow.takt#r1'].box !== 2 || st.courseReviews['nl|eng.flow.takt#r2'].box !== 2) throw new Error('queue boxes wrong');
-  const missing = lesson.recall.map((_, i) => `nl|eng.flow.takt#r${i}`).filter((k) => !st.courseReviews[k]);
-  if (missing.length) throw new Error(`not every question scheduled: ${missing}`);
+  // Every recall question of the lesson comes back later, and nothing else does.
+  const scheduled = Object.keys(st.courseReviews).sort().join();
+  if (scheduled !== lesson.recall.map((_, i) => `nl|eng.flow.takt#r${i}`).sort().join()) throw new Error(`scheduled: ${scheduled}`);
   await page.locator('.lesson-done .btn', { hasText: 'Terug naar de cursus' }).click();
   await page.locator('.course-today .today-go', { hasText: 'Verder met Bottleneck' }).waitFor();
   await page.locator('.subject-tab', { hasText: 'Spreken' }).click();
@@ -1130,11 +1131,71 @@ await step('a lesson with a figure shows it under the last reading block', async
   // the explain box): the split flow draws them only on a last screen that is a read card.
   const neck = await openAtPart(page, 'eng', 'flow', 'eng.flow.bottleneck', 4);
   await knownBug('a split lesson that ends in an example never shows its figure (eng.flow.bottleneck)', async () => {
-    let figures = 0;
-    await readPart(page, neck, 4, { onScreen: async () => { figures += await page.locator('.figure-frame').count(); } });
+    let figures = 0; // the wrap is there at once, the frame inside it only after a fetch
+    await readPart(page, neck, 4, { onScreen: async () => { figures += await page.locator('.figure-wrap').count(); } });
     return figures === 0;
   });
+  const cutting = await openAtPart(page, 'eng', 'machining', 'eng.machining.cutting', 4);
+  await knownBug('a split lesson that ends in its film never shows its figure (eng.machining.cutting)', async () => {
+    await readPart(page, cutting, 4, { stopAtLast: true });
+    return !(await page.locator('.figure-wrap').count());
+  });
   await page.evaluate(() => window.__app.go('home'));
+});
+
+// The lessons of pm.perform are not split in micro lessons: four steps, one quiz at the end.
+group('lesson in one piece');
+await step('a lesson that is not split: guess, read, example, one quiz with a miss, pass; back to the guess and a jump to a done step', async () => {
+  const id = 'pm.perform.kpis';
+  await page.evaluate((x) => window.__app.go('lesson', { subject: 'pm', moduleId: 'pm.perform', lessonId: x }), id);
+  await page.locator('.opener-card, .pre-card').first().waitFor();
+  if (await page.locator('.opener-card').count()) await page.locator('.opener-begin').click();
+  const lesson = await lessonOf(page, 'pm', 'perform', id);
+  if (lesson.parts) throw new Error(`${id} is split now: take another lesson, or drop this step when none is left`);
+  const now = async (name) => page.locator('.steps [aria-current="step"]', { hasText: name }).waitFor();
+  const verder = () => page.locator('.lesson > .btn-primary', { hasText: 'Verder' }).click();
+  await now('Raden');
+  const guesses = await playPre(page, lesson);
+  // Always a way back: the guess is shown as it was, not asked again.
+  await page.locator('.teach-card').waitFor();
+  await page.locator('.lesson > .lesson-back').click();
+  await page.locator('.pre-card').waitFor();
+  if (await page.locator('.pre-card .opt').count()) throw new Error('going back asked the guess again');
+  await page.locator('.lesson > .pre-next', { hasText: 'Verder' }).click();
+  await now('Lezen');
+  for (let i = 0; i < lesson.teach.length; i++) {
+    await onePrimary(page, `read screen ${i + 1}`);
+    if (await page.locator('.teach-card .dots i.on').count() !== i + 1) throw new Error(`read screen ${i + 1} is not on`);
+    await verder();
+  }
+  await now('Voorbeeld');
+  if (lesson.example.kind === 'faded') { await page.locator('.reveal-btn').click(); await page.locator('.example-card .btn-primary').click(); } else await verder();
+  await now('Check');
+  // A done step is a button back to it.
+  await page.locator('.steps .step-jump', { hasText: 'Lezen' }).click();
+  await page.locator('.teach-card').waitFor();
+  for (let i = 0; i < lesson.teach.length; i++) await verder();
+  if (lesson.example.kind === 'faded') { await page.locator('.reveal-btn').click(); await page.locator('.example-card .btn-primary').click(); } else await verder();
+  const quiz = await quizOf(page, 'pm', 'perform', id, guesses);
+  for (let k = 0; k < quiz.length; k++) {
+    await page.locator('.quiz-card .quiz-progress', { hasText: `${k + 1}/${quiz.length}` }).waitFor();
+    if (k === 1) {
+      // An accidental wrong tap, taken back.
+      await answerQ(page, quiz[1], { wrong: true });
+      await page.locator('.quiz-card .quiz-back').click();
+    }
+    await answerQ(page, quiz[k], { wrong: k === 0 });
+  }
+  await page.locator('.quiz-review').waitFor();
+  if (await page.locator('.review-row.miss').count() !== 1) throw new Error('expected one miss in the review');
+  if (await page.locator('.quiz-review .guess-row-back .guess-step').count() !== 3) throw new Error('no guess → now → right answer in the review');
+  await page.locator('.quiz-review .btn-primary').click();
+  await answerQ(page, quiz[0]);
+  await page.locator('.quiz-review .btn-primary').click();
+  await page.locator('.lesson-done').waitFor();
+  await onePrimary(page, 'lesson done');
+  if (!(await page.locator('.guess-review .review-row').count())) throw new Error('no feedback on the guesses');
+  if (!(await page.evaluate((x) => window.__app.state.courses.pm.lessons[x].passed, id))) throw new Error('lesson not passed');
 });
 
 // v14b: in a lesson with a film the Film step replaces the reading. The video
@@ -4084,60 +4145,56 @@ await step(`films: every film loads without console errors (light/dark, nl/en, r
   const cf = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const ids = fs.readdirSync('src/content/courses/films').filter((f) => f.endsWith('.html')).map((f) => f.slice(0, -5)).filter((_, i) => i % 12 === part);
   if (!ids.length) throw new Error('nothing to check');
-  const problems = [];
-  // four pages side by side, so the sweep stays quick
-  await Promise.all([0, 1, 2, 3].map(async (w) => {
-    const pf = await cf.newPage();
-    const bad = [];
-    pf.on('console', (m) => { if (m.type() === 'error' && !/favicon/.test(m.text())) bad.push(m.text()); });
-    pf.on('pageerror', (e) => bad.push(e.message));
-    await pf.goto(BASE);
-    for (const id of ids.filter((_, i) => i % 4 === w)) {
-      for (const [theme, lang, extra] of [['light', 'nl', '&level=2&muted=1'], ['dark', 'en', '&level=3'], ['dark', 'nl', '&motion=reduce'], ['light', 'en', '&motion=reduce&scene=5']]) {
-        const before = bad.length;
-        const where = `${id} ${theme} ${lang}${extra}`;
-        await pf.evaluate((src) => { document.body.innerHTML = `<iframe sandbox="allow-scripts" width="390" height="700" src="${src}"></iframe>`; }, `src/content/courses/films/${id}.html?theme=${theme}&lang=${lang}${extra}`);
-        const fr = pf.frameLocator('iframe');
-        await fr.locator('.fp-poster-go').click({ timeout: 5000 });
-        await pf.waitForTimeout(400);
-        const data = JSON.parse(await fr.locator('#film-data').textContent());
-        const caption = async () => (await fr.locator('.fp-cap').innerText()).trim();
-        if (!(await caption())) bad.push(`${where}: caption empty after play`);
-        // the last scene, then the end and replay
-        await fr.locator('[data-act="scenes"]').click();
-        await fr.locator('.fp-item').last().click();
-        await pf.waitForTimeout(300);
-        const n = await fr.locator('html').getAttribute('data-scene');
-        if (n !== String(data.scenes.length)) bad.push(`${where}: last scene shows ${n}`);
-        if (!(await caption())) bad.push(`${where}: caption empty in the last scene`);
-        if (lang === 'en') {
-          const dutch = data.scenes.flatMap((s) => s.terms).filter((t) => t.nl.toLowerCase() !== t.en.toLowerCase()).map((t) => t.nl.toLowerCase());
-          for (let i = 0; i < data.scenes.length; i++) {
-            await fr.locator('[data-act="scenes"]').click();
-            await fr.locator('.fp-item').nth(i).click();
-            await pf.waitForTimeout(120);
-            const text = (await caption()).toLowerCase();
-            const hit = dutch.find((w) => new RegExp(`(^|[^\\p{L}-])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}-])`, 'u').test(text));
-            if (hit) bad.push(`${where}: Dutch "${hit}" in the English caption of scene ${i + 1}`);
-          }
+  const pf = await cf.newPage();
+  const bad = [];
+  pf.on('console', (m) => { if (m.type() === 'error' && !/favicon/.test(m.text())) bad.push(m.text()); });
+  pf.on('pageerror', (e) => bad.push(e.message));
+  await pf.goto(BASE);
+  for (const id of ids) {
+    for (const [theme, lang, extra] of [['light', 'nl', '&level=2&muted=1'], ['dark', 'en', '&level=3'], ['dark', 'nl', '&motion=reduce'], ['light', 'en', '&motion=reduce&scene=5']]) {
+      const before = bad.length;
+      const where = `${id} ${theme} ${lang}${extra}`;
+      await pf.evaluate((src) => { document.body.innerHTML = `<iframe sandbox="allow-scripts" width="390" height="700" src="${src}"></iframe>`; }, `src/content/courses/films/${id}.html?theme=${theme}&lang=${lang}${extra}`);
+      const fr = pf.frameLocator('iframe');
+      await fr.locator('.fp-poster-go').click({ timeout: 5000 });
+      const data = JSON.parse(await fr.locator('#film-data').textContent());
+      const caption = async () => (await fr.locator('.fp-cap').innerText()).trim();
+      // Waits for the state itself, not a fixed time: a busy machine is slow, not wrong.
+      const captioned = () => fr.locator('.fp-cap', { hasText: /\S/ }).waitFor({ timeout: 5000 }).then(() => true, () => false);
+      const atScene = (n) => fr.locator(`html[data-scene="${n}"]`).waitFor({ state: 'attached', timeout: 5000 }).then(() => true, () => false);
+      if (!(await captioned())) bad.push(`${where}: caption empty after play`);
+      // the last scene, then the end and replay
+      await fr.locator('[data-act="scenes"]').click();
+      await fr.locator('.fp-item').last().click();
+      if (!(await atScene(data.scenes.length))) bad.push(`${where}: the last scene does not show`);
+      await pf.waitForTimeout(300); // time for an error in the scene to come up
+      if (!(await captioned())) bad.push(`${where}: caption empty in the last scene`);
+      if (lang === 'en') {
+        const dutch = data.scenes.flatMap((s) => s.terms).filter((t) => t.nl.toLowerCase() !== t.en.toLowerCase()).map((t) => t.nl.toLowerCase());
+        for (let i = 0; i < data.scenes.length; i++) {
+          await fr.locator('[data-act="scenes"]').click();
+          await fr.locator('.fp-item').nth(i).click();
+          if (!(await atScene(i + 1))) bad.push(`${where}: scene ${i + 1} does not show`);
+          await pf.waitForTimeout(120);
+          const text = (await caption()).toLowerCase();
+          const hit = dutch.find((w) => new RegExp(`(^|[^\\p{L}-])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}-])`, 'u').test(text));
+          if (hit) bad.push(`${where}: Dutch "${hit}" in the English caption of scene ${i + 1}`);
         }
-        if (extra.includes('muted')) {
-          // muted, the clock runs freely: to the end, the end card, replay
-          await fr.locator('.fp-range').evaluate((r) => { r.value = r.max; r.dispatchEvent(new Event('input')); });
-          const ds = await fr.locator('.fp').evaluate((m) => ({ ...m.dataset }));
-          if (ds.ended !== '1' && ds.playing !== '1') await fr.locator('[data-act="play"]').click();
-          await fr.locator('.fp[data-ended="1"]').waitFor({ state: 'attached', timeout: 3000 });
-          await fr.locator('.fp-again').click();
-          await pf.waitForTimeout(300);
-          if ((await fr.locator('html').getAttribute('data-scene')) !== '1') bad.push(`${where}: replay did not start at scene 1`);
-        } else if (extra.includes('reduce') && !(await fr.locator('[data-act="next"]').isVisible())) bad.push(`${where}: reduced motion has no Next button`);
-        if (bad.length > before) bad.splice(before, bad.length - before, `${where}: ${bad.slice(before).join(' | ').slice(0, 300)}`);
       }
+      if (extra.includes('muted')) {
+        // muted, the clock runs freely: to the end, the end card, replay
+        await fr.locator('.fp-range').evaluate((r) => { r.value = r.max; r.dispatchEvent(new Event('input')); });
+        const ds = await fr.locator('.fp').evaluate((m) => ({ ...m.dataset }));
+        if (ds.ended !== '1' && ds.playing !== '1') await fr.locator('[data-act="play"]').click();
+        await fr.locator('.fp[data-ended="1"]').waitFor({ state: 'attached', timeout: 10000 });
+        await fr.locator('.fp-again').click();
+        if (!(await atScene(1))) bad.push(`${where}: replay did not start at scene 1`);
+      } else if (extra.includes('reduce') && !(await fr.locator('[data-act="next"]').isVisible())) bad.push(`${where}: reduced motion has no Next button`);
+      if (bad.length > before) bad.splice(before, bad.length - before, `${where}: ${bad.slice(before).join(' | ').slice(0, 300)}`);
     }
-    problems.push(...bad);
-  }));
+  }
   await cf.close();
-  if (problems.length) throw new Error(problems.join('\n'));
+  if (bad.length) throw new Error(bad.join('\n'));
 });
 }
 
