@@ -27,7 +27,8 @@ const SKIP_WELCOME = `try { if (!localStorage.getItem('spraakwater:v1')) localSt
 const CSP = /content[- ]security[- ]policy/i;
 // Playwright's own `serviceWorkers: 'block'` script reads navigator.serviceWorker in every frame, which throws in a
 // sandboxed one. No page of the app names serviceWorker in a frame.
-const BLOCKER = /Failed to read the 'serviceWorker' property from 'Navigator'.*sandboxed/;
+// Chromium and WebKit word it differently.
+const BLOCKER = /^(Failed to read the 'serviceWorker' property from 'Navigator'.*sandboxed|Service Worker is disabled because the context is sandboxed)/;
 const EXTRA = '<script>window.__extra = 1</script>';
 const SKEW_FILM = 'eng.gridbasics.load';
 const SKEW_FIGURE = 'eng.gridbasics.levels';
