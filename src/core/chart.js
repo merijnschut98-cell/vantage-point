@@ -1,0 +1,214 @@
+// The chart format (kind: 'chart' in a module's picture file): its limits, what is wrong with a chart, and the chart
+// in words. Pure: no DOM. src/ui/chart.js draws it. Design: docs/superpowers/specs/2026-12-22-chart-component-design.md
+import { fmtFixed } from './numfmt.js';
+
+export const TYPES = ['line', 'bars', 'columns', 'dots'];
+export const LOOKS = ['solid', 'outline', 'hatched', 'light']; // actual, plan, forecast, last year
+export const ROLES = ['average', 'limit', 'target', 'action'];
+const PANEL_FIELDS = ['type', 'x', 'axis', 'cut', 'decimals', 'series', 'refs', 'marks'];
+const POINTS = { line: [1, 24], bars: [1, 6], columns: [1, 6], dots: [1, 40] };
+
+const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+const isNum = (v) => typeof v === 'number' && Number.isFinite(v);
+const whole = (v) => Math.abs(v - Math.round(v)) < 1e-6;
+const isBars = (p) => p.type === 'bars' || p.type === 'columns';
+// every() and forEach() skip the empty place a double comma leaves, so it is looked for first.
+const hasHole = (v) => v !== null && typeof v === 'object' && ((Array.isArray(v) && Object.keys(v).length !== v.length) || Object.values(v).some(hasHole));
+
+// A panel takes every field it does not have itself from the chart. A chart without panels is one panel.
+export function panelsOf(pic) {
+  const { kind, title, small, panels, ...shared } = pic;
+  return panels ? panels.map((p) => ({ ...shared, ...p })) : [shared];
+}
+export const isSigned = (p) => isBars(p) && p.axis.min < 0;
+export const ticksOf = (axis) => Array.from({ length: Math.round((axis.max - axis.min) / axis.step) + 1 }, (_, i) => axis.min + i * axis.step);
+export function fmtValue(p, v, lang, signed = false) {
+  const s = fmtFixed(Math.abs(v), lang, p.decimals || 0);
+  return v < 0 ? `−${s}` : signed && v > 0 ? `+${s}` : s;
+}
+const pointName = (p, i, lang) => (p.x.labels ? p.x.labels[i][lang] : String(p.x.from + i));
+
+// The rows of a panel's key: { id, name, label } plus what the sample needs. Same id = same sample.
+export function keyRows(p, lang) {
+  const up = p.type === 'bars' || p.type === 'dots';
+  return [
+    ...p.series.map((s) => ({ id: s.look, name: s.label[lang], label: s.label[lang], type: p.type, look: s.look })),
+    ...(p.refs || []).map((r) => ({ id: `${r.role} ${r.at}`, name: r.label[lang], label: `${r.label[lang]} ${fmtValue(p, r.at, lang, isSigned(p))}`, role: r.role, up })),
+    ...(p.marks || []).filter((m) => m.at).map((m, n) => ({ id: `ring ${n}`, name: m.label[lang], label: m.label[lang], ring: n })),
+    ...(p.marks || []).filter((m) => !m.at).map((m) => ({ id: m.from ? 'band' : 'break', name: m.label[lang], label: m.label[lang], [m.from ? 'band' : 'break']: true })),
+  ];
+}
+// One key for all panels, or null when a name or a sample means two things; then every panel gets its own.
+export function sharedKey(pic, lang) {
+  const rows = [];
+  for (const r of panelsOf(pic).flatMap((p) => keyRows(p, lang))) {
+    if (rows.some((q) => q.id === r.id && q.name === r.name)) continue;
+    if (rows.some((q) => q.id === r.id || q.name === r.name)) return null;
+    rows.push(r);
+  }
+  return rows;
+}
+
+// The labels that must occur in the lesson text. Titles, units, x labels and numbers are exempt.
+export const chartWords = (pic, lang) => [...new Set(panelsOf(pic).flatMap((p) => [...p.series, ...(p.refs || []), ...(p.marks || [])].map((x) => x.label[lang])))];
+
+export function checkChart(pic, at, errs) {
+  const start = errs.length;
+  let where = '';
+  const e = (m) => errs.push(`${at}: chart ${where}${m}`);
+  const only = (o, keys, what) => { for (const k of Object.keys(o)) if (!keys.includes(k)) e(`${what} has an unknown field ${k}`); };
+  const label = (l, max, what) => {
+    if (!isObj(l) || !['nl', 'en'].every((k) => typeof l[k] === 'string' && l[k].trim())) { e(`${what} needs text in nl and en`); return false; }
+    only(l, ['nl', 'en'], what);
+    for (const k of ['nl', 'en']) {
+      if (l[k].length > max) e(`${what} has ${l[k].length} characters in ${k} (max ${max})`);
+      if (/[<>]/.test(l[k])) e(`${what} may not contain < or >`);
+    }
+    return true;
+  };
+  const listOf = (o, key, max) => {
+    if (!(key in o)) return [];
+    if (Array.isArray(o[key]) && o[key].length >= 1 && o[key].length <= max && o[key].every(isObj)) return o[key];
+    e(`${key} needs 1 to ${max} entries`); return [];
+  };
+
+  if (!isObj(pic)) { e('must be an object'); return; }
+  if (hasHole(pic)) { e('has an empty place in a list'); return; }
+  only(pic, ['kind', 'title', 'small', 'panels', ...PANEL_FIELDS], 'data');
+  label(pic.title, 60, 'title');
+  if ('small' in pic && pic.small !== true) e('small may only be true');
+  const small = pic.small === true;
+  if (small && !pic.panels) e('small needs panels');
+  if ('panels' in pic) {
+    const [lo, hi] = [2, small ? 6 : 4];
+    if (!Array.isArray(pic.panels) || !pic.panels.every(isObj) || pic.panels.length < lo || pic.panels.length > hi) { e(`panels needs ${lo} to ${hi} entries`); return; }
+    pic.panels.forEach((p, i) => { where = `panel ${i + 1} `; only(p, ['title', ...PANEL_FIELDS], 'data'); label(p.title, small ? 14 : 60, 'title'); });
+  }
+  panelsOf(pic).forEach((p, i) => { where = pic.panels ? `panel ${i + 1} ` : ''; checkPanel(p); });
+  where = '';
+  if (errs.length === start && small && !sharedKey(pic, 'nl')) e('small has one key for all panels, but a name or a look means two things; use the same look for the same name');
+
+  function checkPanel(p) {
+    if (!TYPES.includes(p.type)) { e(`type must be one of ${TYPES.join(', ')}`); return; }
+    const bars = isBars(p);
+    const dots = p.type === 'dots';
+    if ('decimals' in p && ![0, 1].includes(p.decimals)) { e('decimals must be 0 or 1'); return; }
+    const fits = (v) => whole(v * 10 ** (p.decimals || 0));
+
+    // series
+    const most = bars ? 4 : 2;
+    if (!Array.isArray(p.series) || p.series.length < 1 || p.series.length > (small ? 1 : most) || !p.series.every((s) => isObj(s) && Array.isArray(s.values))) { e(`needs 1 to ${small ? 1 : most} series with values`); return; }
+    const n = p.series[0].values.length;
+    const [lo, hi] = POINTS[p.type];
+    p.series.forEach((s, k) => {
+      only(s, ['look', 'label', 'values'], `series ${k + 1}`);
+      label(s.label, 40, `series ${k + 1} label`);
+      if (!LOOKS.includes(s.look)) e(`series ${k + 1} look must be one of ${LOOKS.join(', ')}`);
+      if (s.values.length < lo || s.values.length > hi) e(`series ${k + 1} needs ${lo} to ${hi} values`);
+      if (!dots && s.values.length !== n) e('series need the same number of values');
+    });
+    if (new Set(p.series.map((s) => s.look)).size !== p.series.length) e('series need different looks');
+    if (bars && p.series.length > 2 && n > 2) e('three or four series fit only with 1 or 2 groups');
+    if (small && p.type === 'bars' && n > 4) e('small bars need 1 to 4 rows');
+
+    // axis
+    const a = p.axis;
+    if (!isObj(a) || ![a.min, a.max, a.step].every(isNum) || a.step <= 0 || a.max <= a.min) { e('axis needs min, max and step'); return; }
+    only(a, ['min', 'max', 'step', 'unit'], 'axis');
+    if ('unit' in a) { if (small) e('axis unit does not show in a small chart; put it in the title'); else label(a.unit, 14, 'axis unit'); }
+    const steps = (a.max - a.min) / a.step;
+    const maxSteps = dots ? 6 : 5;
+    if (!whole(steps) || steps < 1.5 || steps > maxSteps + 0.5) { e(`axis needs 2 to ${maxSteps} whole steps from min to max`); return; }
+    const longest = Math.max(...ticksOf(a).map((v) => fmtValue(p, v, 'en', isSigned(p)).length));
+    if (longest > 6) e('axis numbers are longer than 6 characters; use a larger unit');
+    if (!ticksOf(a).every(fits)) e('axis numbers need more decimals');
+    if (!small && (p.type === 'bars' || dots) && (Math.round(steps) + 1) * (longest + 1) > 32) e('axis numbers do not fit next to each other; use fewer steps');
+    if ('cut' in p && !(p.cut === true && bars)) e('cut may only be true, on bars or columns');
+    else if (bars) {
+      const zero = a.min <= 0 && a.max >= 0;
+      if (!zero && !p.cut) e('bars start at zero; a chart that is wrong on purpose says cut: true');
+      if (zero && p.cut) e('has cut: true but its axis holds zero');
+    }
+    const onAxis = (v) => isNum(v) && v >= a.min && v <= a.max;
+    p.series.forEach((s, k) => {
+      s.values.forEach((v, i) => {
+        if (v === null && p.type === 'line') return;
+        if (!onAxis(v)) e(`series ${k + 1} value ${i + 1} must be a number on the axis`);
+        else if (!fits(v)) e(`series ${k + 1} value ${i + 1} needs more decimals`);
+      });
+      if (p.type === 'line' && s.values.every((v) => v === null)) e(`series ${k + 1} has no value`);
+    });
+
+    // x
+    if (dots) { if ('x' in p) e('x is not used with dots'); } else if (!isObj(p.x) || ('from' in p.x) === ('labels' in p.x)) e('x needs from or labels, not both');
+    else {
+      only(p.x, ['from', 'labels', 'title'], 'x');
+      if ('title' in p.x) { if (bars || small) e('x title shows only in a line chart that is not small'); else label(p.x.title, 16, 'x title'); }
+      if ('from' in p.x) { if (bars) e('x needs labels with bars and columns'); else if (!Number.isInteger(p.x.from) || p.x.from < 0 || p.x.from > 9000) e('x from must be a whole number from 0 to 9000'); }
+      else if (!Array.isArray(p.x.labels) || p.x.labels.length !== n) e(`x needs ${n} labels`);
+      else {
+        const max = p.type === 'line' ? 5 : p.type === 'columns' ? Math.min(12, Math.floor(28 / n)) : small ? 7 : 22;
+        p.x.labels.forEach((l, i) => {
+          if (!label(l, max, `x label ${i + 1}`) || p.type !== 'bars') return;
+          const values = p.series.map((s) => (isNum(s.values[i]) ? fmtValue(p, s.values[i], 'en', isSigned(p)) : '')).join(' / ');
+          if (Math.max(l.nl.length, l.en.length) + values.length > 31) e(`x label ${i + 1} and its values do not fit on one line`);
+        });
+      }
+    }
+
+    // reference lines
+    const refs = listOf(p, 'refs', 3);
+    refs.forEach((r, i) => {
+      only(r, ['role', 'at', 'label'], `ref ${i + 1}`);
+      label(r.label, 24, `ref ${i + 1} label`);
+      if (!ROLES.includes(r.role)) e(`ref ${i + 1} role must be one of ${ROLES.join(', ')}`);
+      if (!onAxis(r.at) || !fits(r.at)) e(`ref ${i + 1} must be a number on the axis`);
+    });
+    for (const role of ROLES) if (refs.filter((r) => r.role === role).length > (role === 'limit' ? 2 : 1)) e(`refs have too many of ${role}`);
+
+    // marks
+    const marks = listOf(p, 'marks', 3);
+    marks.forEach((m, i) => {
+      const w = `mark ${i + 1}`;
+      label(m.label, 40, `${w} label`);
+      const forms = ['at', 'from', 'after'].filter((k) => k in m);
+      if (forms.length !== 1) { e(`${w} needs one of at, from with to, or after`); return; }
+      if (forms[0] === 'at') {
+        only(m, ['at', 'series', 'label'], w);
+        const s = p.series[(m.series === undefined ? 1 : m.series) - 1];
+        if (!s) { e(`${w} series does not exist`); return; }
+        if (!Array.isArray(m.at) || m.at.length < 1 || m.at.length > 12 || new Set(m.at).size !== m.at.length || !m.at.every((k) => Number.isInteger(k) && isNum(s.values[k - 1]))) e(`${w} at must list 1 to 12 different points that have a value`);
+      } else if (p.type !== 'line') e(`${w}: only a line chart has a stretch or a break`);
+      else if (forms[0] === 'from') {
+        only(m, ['from', 'to', 'label'], w);
+        if (!Number.isInteger(m.from) || !Number.isInteger(m.to) || m.from < 1 || m.to <= m.from || m.to > n) e(`${w} needs from and to, in order, between 1 and ${n}`);
+      } else {
+        only(m, ['after', 'label'], w);
+        if (!Number.isInteger(m.after) || m.after < 1 || m.after >= n) e(`${w} after must be a point from 1 to ${n - 1}`);
+      }
+    });
+    for (const [k, max] of [['at', 2], ['from', 1], ['after', 1]]) if (marks.filter((m) => k in m).length > max) e(`marks have more than ${max} with ${k}`);
+  }
+}
+
+// The whole chart as plain sentences: every value, the looks and the range of every axis, and no judgement.
+export function chartText(t, pic, lang) {
+  const many = !!pic.panels;
+  return [...(many ? [`${pic.title[lang]}.`] : []), ...panelsOf(pic).map((p, i) => {
+    const sg = isSigned(p);
+    const v = (x) => fmtValue(p, x, lang, sg);
+    const unit = p.axis.unit ? ` (${p.axis.unit[lang]})` : '';
+    const name = many ? pic.panels[i].title[lang] : pic.title[lang];
+    return [
+      `${name}: ${t(`chartType_${p.type}`)}. ${t('chartAxis', fmtValue(p, p.axis.min, lang), fmtValue(p, p.axis.max, lang))}${unit}.`,
+      ...p.series.map((s) => `${s.label[lang]} (${t(`chartLook_${s.look}`)}): ${s.values.map((x, k) => (x === null ? '' : p.type === 'dots' ? v(x) : `${pointName(p, k, lang)}: ${v(x)}`)).filter(Boolean).join('; ')}.`),
+      ...(p.refs || []).map((r) => `${t('chartLineAt')} ${r.label[lang]}: ${v(r.at)}.`),
+      ...(p.marks || []).map((m) => {
+        const s = m.at && p.series[(m.series || 1) - 1];
+        const spot = m.at ? m.at.map((k) => (p.type === 'dots' ? v(s.values[k - 1]) : pointName(p, k - 1, lang))).join('; ')
+          : m.from ? t('chartFromTo', pointName(p, m.from - 1, lang), pointName(p, m.to - 1, lang)) : t('chartAfter', pointName(p, m.after - 1, lang));
+        return `${t('chartMarked')} ${m.label[lang]}: ${spot}.`;
+      }),
+    ].join(' ');
+  })];
+}
