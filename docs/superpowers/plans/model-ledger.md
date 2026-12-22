@@ -806,3 +806,7 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | eng.machining deck-ready + fix | sonnet | 31 | 21 min | 419k | approved after 1 round |
 | 2026-12-22 | films 3D weldcell round 2 + renderer | opus | 52 | 17 min | 179k | v2 stills, chunked renderer, poster |
 | 2026-12-22 | perf.goals G5 4DX draft + fix + reviews | sonnet/opus | 70 | 20 min | 580k | approved after 1 round |
+| 2026-12-22 | eng.moulding deck-ready + minors | sonnet | 28 | 15 min | 222k | approved first round |
+| 2026-12-22 | eng.cost deck-ready + fix | sonnet | 29 | 20 min | 215k | approved after 1 round |
+| 2026-12-22 | eng.itbasics deck-ready + fix | sonnet | 38 | 22 min | 204k | approved after 1 round |
+| 2026-12-22 | eng.joining deck-ready + fix | sonnet | 30 | 26 min | 212k | approved after 1 round |
