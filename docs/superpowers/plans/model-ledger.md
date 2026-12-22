@@ -906,3 +906,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | red fixes | sonnet | 10 | 4 min | 155k | in re-review |
 | 2026-12-22 | feedback fixes | sonnet | 4 | 2 min | 343k | in re-review |
 | 2026-12-22 | chart tasks 4 and 5 | sonnet | - | - | - | whole-stage look running |
+| 2026-12-22 | cadence final texts + draft reward | sonnet | - | - | - | cadence accepted, reward in review |
+| 2026-12-22 | re-review feedback | sonnet | 7 | 1 min | 335k | approved, 7 minor |
+| 2026-12-22 | re-review red | opus | 5 | 1 min | 263k | 1 important, 3 minor |
