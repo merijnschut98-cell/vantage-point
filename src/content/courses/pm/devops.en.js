@@ -1287,7 +1287,7 @@ export default {
         {
           q: 'A team often repairs a broken deployment after a quick message in the group chat, and nobody opens an incident. What happens to the change fail rate you read from the systems?',
           options: [
-            'It looks better than it is, since the system counts a failure when its repair took long',
+            'It looks better than it is, since the system skips a failure when its repair was quick',
             'It looks better than it is, since repairs missing from the system are not counted',
             'It stays right, since the pipeline itself keeps a record of which deployments broke',
             'It stays right, since a deployment that is repaired quickly has not failed',

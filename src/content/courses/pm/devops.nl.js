@@ -1287,7 +1287,7 @@ export default {
         {
           q: 'Een team herstelt een kapotte deployment vaak na een kort bericht in de groepsapp, en niemand maakt een incident aan. Wat gebeurt er met de change fail rate die je uit de systemen haalt?',
           options: [
-            'Hij lijkt beter dan hij is, want het systeem telt herstel pas mee als dat lang heeft geduurd',
+            'Hij lijkt beter dan hij is, want het systeem slaat een herstel over als dat snel klaar was',
             'Hij lijkt beter dan hij is, want herstel dat niet in het systeem staat, telt niet mee',
             'Hij blijft kloppen, want de pipeline zelf legt al vast welke deployments stuk gingen',
             'Hij blijft kloppen, want een snel herstelde deployment is niet echt mislukt',
