@@ -115,6 +115,25 @@ try {
 } catch { /* no ffmpeg: the video stays empty */ }
 const fulfillStub = (r) => r.fulfill({ status: 200, contentType: 'video/mp4', headers: { 'access-control-allow-origin': '*' }, body: STUB_MP4 });
 
+// Stands in for the vendored Supabase client: one signed-in user, the row in localStorage.
+const FAKE_SUPABASE = `
+  const store = JSON.parse(localStorage.getItem('__fakeCloud') || 'null') || { row: null };
+  const save = () => localStorage.setItem('__fakeCloud', JSON.stringify(store));
+  const user = { id: 'u1', email: 'merijn@example.com' };
+  export function createClient() {
+    return {
+      auth: {
+        getSession: async () => ({ data: { session: { user } } }),
+        signInWithOtp: async ({ email }) => { localStorage.setItem('__otp', email); return { error: null }; },
+        signOut: async () => ({ error: null }),
+      },
+      from: () => ({
+        select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: store.row, error: null }) }) }),
+        upsert: async (row) => { store.row = row; save(); return { error: null }; },
+      }),
+    };
+  }`;
+
 const errors = [];
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
@@ -130,7 +149,11 @@ await ctx.addInitScript(() => {
     if (st) localStorage.setItem('spraakwater:v1', JSON.stringify({ ...st, ui: { ...ui, moreOpen: true, speakOpen: ui.speakOpen || ['quests', 'practice'], subject } }));
   } catch { /* first run */ }
 });
-await ctx.route('https://esm.sh/**', (route) => route.fulfill({ contentType: 'application/javascript', body: FAKE_SDK }));
+// The real SDKs never load here. The server answers for them, so the service
+// worker's cache holds the fakes too; the route covers this context without it.
+server.fake('/src/vendor/anthropic.js', FAKE_SDK);
+server.fake('/src/vendor/supabase.js', FAKE_SUPABASE);
+await ctx.route('**/src/vendor/anthropic.js*', (route) => route.fulfill({ contentType: 'application/javascript', body: FAKE_SDK }));
 await ctx.route(FILM_URL, fulfillStub);
 const page = await ctx.newPage();
 let currentStep = 'setup';
@@ -1021,25 +1044,7 @@ await step('films: a film lesson shows Raden · Film · Check, plays the video w
 });
 
 await step('sync: send a code; a signed-in device merges the cloud state without losing local rounds', async () => {
-  const FAKE_SUPABASE = `
-    const store = JSON.parse(localStorage.getItem('__fakeCloud') || 'null') || { row: null };
-    const save = () => localStorage.setItem('__fakeCloud', JSON.stringify(store));
-    const user = { id: 'u1', email: 'merijn@example.com' };
-    export function createClient() {
-      return {
-        auth: {
-          getSession: async () => ({ data: { session: { user } } }),
-          signInWithOtp: async ({ email }) => { localStorage.setItem('__otp', email); return { error: null }; },
-          signOut: async () => ({ error: null }),
-        },
-        from: () => ({
-          select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: store.row, error: null }) }) }),
-          upsert: async (row) => { store.row = row; save(); return { error: null }; },
-        }),
-      };
-    }`;
   const saved = await page.evaluate(() => localStorage.getItem('spraakwater:v1'));
-  await page.route('**/@supabase/supabase-js@*', (r) => r.fulfill({ contentType: 'application/javascript', body: FAKE_SUPABASE }));
   await page.evaluate(() => window.__app.go('settings'));
   await page.locator('.sync-card input[type=email]').fill('merijn@example.com');
   await page.locator('.sync-card .btn', { hasText: 'Stuur me een code' }).click();
@@ -1067,7 +1072,6 @@ await step('sync: send a code; a signed-in device merges the cloud state without
   await shot('69-sync-on');
   await page.locator('.sync-card .btn', { hasText: 'Synchroniseren uitzetten' }).click();
   await page.locator('.sync-card input[type=email]').waitFor();
-  await page.unroute('**/@supabase/supabase-js@*');
   // Leave the state as later steps expect it: no merged round, sync off.
   await page.evaluate((st) => { localStorage.removeItem('__fakeCloud'); localStorage.removeItem('__otp'); localStorage.setItem('spraakwater:v1', st); }, saved);
   await page.reload();
@@ -4234,7 +4238,7 @@ await step('extra test: button with a key, generated set, Klopt niet, cache, lis
   await bare.p.locator('.test-start').waitFor();
   if (await bare.p.locator('.test-extra').count()) throw new Error('no key: no extra test button');
   await bare.c.close();
-  const { c, p, shotP } = await topicContext(seed({ apiKey: 'sk-test' }), { setup: (cx) => cx.route('https://esm.sh/**', (route) => route.fulfill({ contentType: 'application/javascript', body: FAKE_SDK })) });
+  const { c, p, shotP } = await topicContext(seed({ apiKey: 'sk-test' }), { setup: (cx) => cx.route('**/src/vendor/anthropic.js*', (route) => route.fulfill({ contentType: 'application/javascript', body: FAKE_SDK })) });
   await p.evaluate((items) => { window.__extraItems = items; }, EXTRA_ITEMS_NL);
   await open(p);
   await p.locator('.test-extra-btn').waitFor();

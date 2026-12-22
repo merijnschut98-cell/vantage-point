@@ -1,6 +1,7 @@
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { rateLink, parseRateLink, answerLink, parseAnswer, askFriend, addFriendRating, friendAverages, newNonce } from '../src/core/friend.js';
+import { rateLink, parseRateLink, answerLink, parseAnswer, askFriend, addFriendRating, friendAverages, newNonce, cleanFriendAsks, cleanFriendRatings } from '../src/core/friend.js';
 import { defaultState } from '../src/core/storage.js';
 
 const BASE = 'https://example.org/app/?c=old#x';
@@ -24,6 +25,13 @@ test('malformed rate links are rejected', () => {
 test('newNonce gives 8 chars of [a-z0-9]', () => {
   assert.match(newNonce(), /^[a-z0-9]{8}$/);
   assert.equal(newNonce(() => 0), 'aaaaaaaa');
+});
+
+test('newNonce does not use Math.random', () => {
+  const real = Math.random;
+  Math.random = () => { throw new Error('Math.random used'); };
+  try { assert.match(newNonce(), /^[a-z0-9]{8}$/); } finally { Math.random = real; }
+  assert.equal(readFileSync(new URL('../src/core/friend.js', import.meta.url), 'utf8').includes('Math.random'), false);
 });
 
 test('answer link round-trips scores and a UTF-8 line', () => {
@@ -90,4 +98,24 @@ test('asking a friend prunes asks older than 30 days', () => {
   const s = { ...defaultState(), friendAsks: { old: { promptId: 'x', drill: 'minute', ts: now - 31 * DAY }, fresh: { promptId: 'y', drill: 'minute', ts: now - 2 * DAY } } };
   const next = askFriend(s, { id: 'z', drill: 'minute' }, 'new', now);
   assert.deepEqual(Object.keys(next.friendAsks).sort(), ['fresh', 'new']);
+});
+
+test('cleanFriendAsks keeps asks under a nonce key with short strings and a finite ts', () => {
+  const ask = { promptId: 'topic:t01', drill: 'minute', ts: 5 };
+  const v = JSON.parse(`{ "abc12345": { "promptId": "topic:t01", "drill": "minute", "ts": 5, "extra": "x" }, "BAD KEY": {}, "__proto__": { "a": 1 }, "toString": 1 }`);
+  assert.deepEqual(cleanFriendAsks(v), { abc12345: ask });
+  for (const bad of [null, 'x', [], { ...ask, promptId: 'p'.repeat(81) }, { ...ask, promptId: 1 }, { ...ask, drill: 'd'.repeat(41) }, { ...ask, ts: '5' }, { ...ask, ts: Infinity }]) {
+    assert.deepEqual(cleanFriendAsks({ abc12345: bad }), {}, JSON.stringify(bad));
+  }
+  for (const v2 of [undefined, null, 'x', [ask]]) assert.deepEqual(cleanFriendAsks(v2), {});
+});
+
+test('cleanFriendRatings keeps ratings with three scores 1–5, a cleaned line and a finite ts', () => {
+  const r = { clear: 4, structured: 5, confident: 1, line: 'ok', ts: 9 };
+  assert.deepEqual(cleanFriendRatings({ abc12345: { ...r, extra: 1 }, 'x y': r }), { abc12345: r });
+  assert.equal(cleanFriendRatings({ abc12345: { ...r, line: `a\u0000\n b${'y'.repeat(999)}` } }).abc12345.line.length, 140);
+  for (const bad of [null, 'x', { ...r, clear: 0 }, { ...r, structured: 9 }, { ...r, confident: 2.5 }, { ...r, clear: '4' }, { ...r, line: 7 }, { ...r, ts: null }]) {
+    assert.deepEqual(cleanFriendRatings({ abc12345: bad }), {}, JSON.stringify(bad));
+  }
+  for (const v of [undefined, null, 'x', [r]]) assert.deepEqual(cleanFriendRatings(v), {});
 });

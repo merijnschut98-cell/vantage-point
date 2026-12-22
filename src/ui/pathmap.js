@@ -47,7 +47,7 @@ function partArc({ done, total }) {
   const off = Math.round((100 - (done / total) * 100) * 100) / 100;
   return h('span', {
     class: 'part-arc', 'aria-hidden': 'true',
-    html: `<svg viewBox="0 0 44 44" focusable="false"><circle class="arc-track" cx="22" cy="22" r="19" /><circle class="arc-fill" cx="22" cy="22" r="19" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${off}" transform="rotate(-90 22 22)" /></svg>`,
+    trustedSvg: `<svg viewBox="0 0 44 44" focusable="false"><circle class="arc-track" cx="22" cy="22" r="19" /><circle class="arc-fill" cx="22" cy="22" r="19" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${off}" transform="rotate(-90 22 22)" /></svg>`,
   });
 }
 

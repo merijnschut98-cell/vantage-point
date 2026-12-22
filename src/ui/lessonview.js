@@ -38,7 +38,7 @@ const pct = (v) => `${(v * 100).toFixed(2)}%`;
 // The dotted route as one SVG line in picture fractions (stretched, so the stroke does not scale).
 function routeLine() {
   const pts = ROUTE.map(([x, y]) => `${x},${y}`).join(' ');
-  return h('div', { class: 'view-route', 'aria-hidden': 'true', html: `<svg viewBox="0 0 1 1" preserveAspectRatio="none" focusable="false"><polyline points="${pts}" fill="none" vector-effect="non-scaling-stroke"/></svg>` });
+  return h('div', { class: 'view-route', 'aria-hidden': 'true', trustedSvg: `<svg viewBox="0 0 1 1" preserveAspectRatio="none" focusable="false"><polyline points="${pts}" fill="none" vector-effect="non-scaling-stroke"/></svg>` });
 }
 
 export function lessonView(app, { lesson, partsDone = 0, partsTotal = 1, place = '', celebration = [], next = null, onNext, onBack, more = [], minimal = false } = {}) {

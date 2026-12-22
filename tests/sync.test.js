@@ -1,7 +1,16 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mergeStates, syncable } from '../src/core/sync.js';
+import { mergeStates, syncable, stripUnsafeKeys } from '../src/core/sync.js';
 import { defaultState } from '../src/core/storage.js';
+import { startProgramme } from '../src/core/programme.js';
+import { chooseFocus, weekFocus, weekOptions } from '../src/core/weekly.js';
+import { questsForDay, currentQuests, applyQuests } from '../src/core/quests.js';
+import { programmeWeek } from '../src/core/programme.js';
+import { todayPick } from '../src/core/today.js';
+import { isoWeekKey } from '../src/core/boss.js';
+import { pickableModules, addEvent, reflect, setShare } from '../src/core/realweek.js';
+import { seededRng } from '../src/core/lesson.js';
+import nl from '../src/content/prompts.nl.js';
 
 const h = (ts, drill = 'minute') => ({ ts, drill, promptId: `topic:t${ts}`, metrics: { words: 50, fillerRate: 2 } });
 const base = () => defaultState();
@@ -320,4 +329,197 @@ test('a malformed badges or filmsSeen field from another device is dropped witho
 test('filmsSeen merge is capped at 500', () => {
   const ids = (a, b) => Array.from({ length: b - a }, (_, i) => `f${String(a + i).padStart(4, '0')}`);
   assert.equal(mergeStates({ ...base(), filmsSeen: ids(0, 400) }, { ...base(), filmsSeen: ids(300, 700) }).filmsSeen.length, 500);
+});
+
+// Task 7 (F9): a row from another device is untrusted input.
+const hostile = JSON.parse(`{
+  "xp": 5, "__proto__": { "polluted": 1 },
+  "days": { "__proto__": { "x": 1 }, "toString": 7, "2026-12-01": 2 },
+  "reviews": { "constructor": { "due": "2999-01-01" } },
+  "bests": { "__proto__": { "value": 1 } },
+  "events": [
+    { "id": "e1", "type": "client", "date": "2026-12-24", "text": "<img src=x onerror=alert(1)>", "future": "kept",
+      "reflection": { "rating": 99, "next": "${'x'.repeat(5000)}", "skills": ["frame", "evil"] } },
+    { "id": { "a": 1 }, "type": "client", "date": "2026-12-24", "text": "t" },
+    { "id": "e3", "type": "heist", "date": "2026-12-24", "text": "t" }, "str", null ],
+  "friendRatings": { "abc12345": { "clear": 9, "structured": 2, "confident": 3, "line": "hi", "ts": 1 },
+                     "good1234": { "clear": 4, "structured": 5, "confident": 3, "line": "${'y'.repeat(999)}", "ts": 2 } },
+  "friendAsks": { "BAD KEY": { "promptId": "p", "drill": "minute", "ts": 1 } },
+  "seen": { "p1": "many", "p2": 3 }, "drillLevels": { "minute": 1e400, "story": 2 },
+  "programme": "soon", "quests": [1, 2], "someNewField": { "a": 1 }
+}`);
+
+test('mergeStates survives a hostile row', () => {
+  const m = mergeStates(defaultState(), hostile);
+  assert.equal({}.polluted, undefined);
+  assert.equal(Object.getPrototypeOf(m), Object.prototype);
+  assert.equal(Object.getPrototypeOf(m.days), Object.prototype);
+  assert.equal(Object.getPrototypeOf(m.bests), Object.prototype);
+  assert.equal(Object.hasOwn(m.reviews, 'constructor'), false);
+  assert.deepEqual(m.days, { toString: 7, '2026-12-01': 2 });
+  assert.equal(m.events.length, 1);
+  assert.equal(m.events[0].text, '<img src=x onerror=alert(1)>'); // text stays text; h() renders it as a text node
+  assert.equal(m.events[0].future, 'kept');
+  assert.deepEqual(m.events[0].reflection, { rating: 5, next: 'x'.repeat(160), skills: ['frame'] });
+  assert.deepEqual(Object.keys(m.friendRatings), ['good1234']);
+  assert.equal(m.friendRatings.good1234.line.length, 140);
+  assert.deepEqual(m.friendAsks, {});
+  assert.deepEqual(m.seen, { p2: 3 });
+  assert.equal(m.drillLevels.story, 2);
+  assert.equal(m.drillLevels.minute, 1); // the default; the remote Infinity is dropped
+  assert.ok(Object.values(m.drillLevels).every(Number.isFinite));
+  assert.notEqual(typeof m.programme, 'string');
+  assert.equal(Array.isArray(m.quests), false);
+  assert.deepEqual(m.someNewField, { a: 1 });
+  assert.doesNotThrow(() => JSON.stringify(m));
+  assert.doesNotThrow(() => mergeStates(m, hostile)); // a second pull of the same row
+});
+
+test('stripUnsafeKeys removes the three names at any depth and stops at 40 levels', () => {
+  const v = JSON.parse('{"a":[{"__proto__":{"p":1},"constructor":2,"prototype":3,"keep":{"toString":4}}],"n":null,"s":"x","b":false,"z":0}');
+  const out = stripUnsafeKeys(v);
+  assert.deepEqual(out, { a: [{ keep: { toString: 4 } }], n: null, s: 'x', b: false, z: 0 });
+  assert.equal(Object.hasOwn(out.a[0], '__proto__'), false);
+  assert.equal(Object.getPrototypeOf(out.a[0]), Object.prototype);
+  assert.notEqual(out.a, v.a, 'a copy');
+  let chain = 'end';
+  for (let i = 0; i < 60; i++) chain = { c: chain };
+  let at = stripUnsafeKeys(chain);
+  let depth = 0;
+  while (at !== null && typeof at === 'object') { at = at.c; depth += 1; }
+  assert.equal(at, null);
+  assert.equal(depth, 40);
+});
+
+test('perKey and bests never take an inherited name for a stored one', () => {
+  const m = mergeStates(
+    { ...base(), seen: { valueOf: 1 }, bests: { toString: 5 } },
+    { seen: { toString: 2 }, days: { toString: 3 }, bests: { valueOf: { value: 1, ts: 1 }, byDrill: {} } },
+  );
+  assert.deepEqual(m.seen, { valueOf: 1, toString: 2 });
+  assert.equal(m.days.toString, 3);
+  assert.equal(m.bests.toString, undefined); // 5 is no record, and the inherited function never stands in for it
+  assert.deepEqual(m.bests.valueOf, { value: 1, ts: 1 });
+});
+
+// The test that stops a cleaner from dropping real data, which would empty the cloud copy.
+function honestRow() {
+  const topic = pickableModules('eng')[0].id;
+  let events = addEvent([], { type: 'client', date: '2026-12-24', text: 'Kick-off with the client', topics: [topic] }, 'e1abc');
+  events = setShare(reflect(events, 'e1abc', { rating: 4, next: 'n', skills: ['pause', 'frame'] }), 'e1abc', true);
+  events = addEvent(events, { type: 'presentation', date: '2026-12-28', text: 'Board update' }, 'e2abc');
+  const d = defaultState();
+  return JSON.parse(JSON.stringify({
+    ...syncable(d),
+    events,
+    friendAsks: { abcd1234: { promptId: 'topic:t01', drill: 'minute', ts: 1700000000000 } },
+    friendRatings: { abcd1234: { clear: 4, structured: 5, confident: 3, line: 'Clear and calm', ts: 1700000000001 } },
+    seen: { 'topic:t01': 3, 'topic:t02': 1 },
+    drillLevels: { ...d.drillLevels, story: 3 },
+    freezeLog: ['2026-12-02'],
+    milestones: ['tableTopics'],
+    programme: startProgramme(d, '2026-12-01', nl, 'nl', seededRng(1)).programme,
+    weekly: chooseFocus(d, new Date(2026, 11, 15), 'frame').weekly,
+    quests: { day: '2026-12-15', items: questsForDay('2026-12-15', false) },
+    courseReviews: { 'nl|eng.flow.takt#r0': { box: 3, due: '2026-12-30', lesson: 'eng.flow.takt', subject: 'eng', lastSure: true } },
+    courses: { ...d.courses, perf: { ...d.courses.perf, folded: { 'nl|eng.a.b#r0>nl|perf.a.b#r0': '2026-12-01|2' }, title: { rank: 2, ts: 5 } } },
+  }));
+}
+
+test('a row from an honest device comes through whole', () => {
+  const remote = honestRow();
+  const m = mergeStates(defaultState(), remote);
+  for (const k of ['events', 'friendAsks', 'friendRatings', 'seen', 'drillLevels', 'programme', 'weekly', 'quests', 'freezeLog', 'milestones', 'courseReviews']) assert.deepEqual(m[k], remote[k], k);
+  assert.deepEqual(m.courses.perf.folded, remote.courses.perf.folded);
+  assert.deepEqual(m.courses.perf.title, remote.courses.perf.title);
+});
+
+test('a review entry from another device that is no object is dropped, so no reader meets a null', () => {
+  const m = mergeStates(defaultState(), { reviews: { 'nl|a': null, 'nl|b': 'x', 'nl|c': { box: 1, due: { toString: 1, valueOf: 1 } }, 'nl|d': { box: 1, due: '2026-12-01' } } });
+  assert.deepEqual(m.reviews, { 'nl|c': { box: 1, due: null }, 'nl|d': { box: 1, due: '2026-12-01' } });
+});
+
+// The home screen's readers, on a merged state.
+const TODAY = '2026-12-22';
+const NOW = new Date(2026, 11, 22, 12);
+function readHome(m) {
+  const items = currentQuests(m, TODAY);
+  assert.ok(Array.isArray(items) && items.every((q) => typeof q.id === 'string'));
+  applyQuests(m, { metrics: { words: 30, fillerRate: 1, fillerCount: 0 }, prompt: { drill: 'minute', extra: {} }, lang: 'nl', transcript: 't', ts: NOW.getTime() }, TODAY);
+  const week = programmeWeek(m, TODAY);
+  assert.ok(week === null || [1, 2, 3, 4].includes(week), `programme week ${week}`);
+  todayPick(m, TODAY, nl, 'nl', NOW.getTime());
+  weekFocus(m, NOW);
+  weekOptions(m, NOW);
+}
+const thisWeek = isoWeekKey(NOW);
+const baseline = { drill: 'minute', promptId: 'topic:t01', lang: 'nl' };
+
+for (const [name, row] of [
+  ['quests without items', { quests: { day: TODAY } }],
+  ['quests with a null item', { quests: { day: TODAY, items: [null] } }],
+  ['quests with items that are no list', { quests: { day: TODAY, items: 'abc' } }],
+  ['quests with an item without an id', { quests: { day: TODAY, items: [{ done: true }] } }],
+  ['quests with a day that is no date', { quests: { day: 'zzz', items: [] } }],
+  ['a programme that starts on a number', { programme: { start: 5, baseline } }],
+  ['a programme that starts on a list', { programme: { start: ['2026-12-01'], baseline } }],
+  ['a programme that starts on no date', { programme: { start: 'zzz', baseline } }],
+  ['a programme without a baseline', { programme: { start: TODAY } }],
+  ['an unknown week focus', { weekly: { week: thisWeek, focus: 'bogus' } }],
+  ['a week focus that is a number', { weekly: { week: thisWeek, focus: 5 } }],
+  ['a week focus that is an object', { weekly: { week: thisWeek, focus: {} } }],
+  ['a week that is a number', { weekly: { week: 9999, focus: 'frame' } }],
+]) {
+  test(`the home screen still reads after a row with ${name}`, () => {
+    readHome(mergeStates(defaultState(), JSON.parse(JSON.stringify(row))));
+  });
+}
+
+test('a bad programme, quests or week never replaces a good one on this device', () => {
+  const mine = mergeStates(defaultState(), honestRow());
+  const m = mergeStates(mine, { programme: { start: 'zzz', baseline }, quests: { day: 'zzz', items: [] }, weekly: { week: 9999, focus: 'frame' } });
+  for (const k of ['programme', 'quests', 'weekly']) assert.deepEqual(m[k], mine[k], k);
+});
+
+test('an unknown week focus keeps the week, so he is not asked again', () => {
+  const m = mergeStates(defaultState(), { weekly: { week: thisWeek, focus: 'a-newer-drill' } });
+  assert.deepEqual(m.weekly, { week: thisWeek, focus: null });
+  for (const focus of ['adaptive', 'frame', null]) assert.deepEqual(mergeStates(defaultState(), { weekly: { week: thisWeek, focus } }).weekly, { week: thisWeek, focus });
+});
+
+// Every place in a full row is replaced in turn by a value of the wrong type. {"toString":1,"valueOf":1} is
+// plain JSON that throws on any coercion to a string or a number.
+test('no single bad value anywhere in a row makes the merge throw or empties the rest', () => {
+  const full = honestRow();
+  full.history = [h(5)];
+  full.days = { '2026-12-01': 1 };
+  full.streak = { count: 1, lastDay: '2026-12-01' };
+  full.bests = { words: { value: 90, ts: 1 }, fillerRate: { value: 1.4, ts: 1 }, byDrill: { minute: { words: { value: 90, ts: 1 }, fillerRate: { value: 1, ts: 1 } } } };
+  full.reviews = { 'nl|topic:t1': { box: 1, due: '2026-12-03', drill: 'minute', lang: 'nl' } };
+  full.dailyGoal = { xp: 30, ts: 1 };
+  full.courses.eng = { ...full.courses.eng, lessons: { 'eng.flow.takt': { read: 1, passed: 2, situation: { pts: 1, ts: 1 } } }, sessions: [{ ts: 1, kind: 'lesson', day: 'a' }], dueSkip: '2026-12-01', lastMaintenance: '2026-12-01' };
+  const paths = [];
+  const walk = (v, path) => {
+    if (path.length) paths.push(path);
+    if (v && typeof v === 'object') for (const k of Object.keys(v)) walk(v[k], [...path, k]);
+  };
+  walk(full, []);
+  const local = mergeStates(defaultState(), full);
+  const bads = [{ toString: 1, valueOf: 1 }, [{ toString: 1, valueOf: 1 }], null, 'x'];
+  for (const path of paths) {
+    for (const bad of bads) {
+      const row = JSON.parse(JSON.stringify(full));
+      let at = row;
+      for (const k of path.slice(0, -1)) at = at[k];
+      at[path.at(-1)] = bad;
+      const where = `${path.join('.')} = ${JSON.stringify(bad)}`;
+      for (const mine of [local, defaultState()]) {
+        let m;
+        assert.doesNotThrow(() => { m = mergeStates(mine, row); }, where);
+        assert.doesNotThrow(() => mergeStates(m, row), where);
+        assert.doesNotThrow(() => readHome(m), where);
+      }
+      if (path[0] !== 'xp') assert.equal(mergeStates(defaultState(), row).xp, full.xp, where);
+    }
+  }
 });

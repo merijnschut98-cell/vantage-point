@@ -10,7 +10,12 @@ export const LINE_MAX = 140;
 const B64_MAX = Math.ceil((LINE_MAX * 4 * 4) / 3); // 140 characters of up to 4 UTF-8 bytes each
 const ALPHABET = 'abcdefghijklmnopqrstuvwxyz0123456789';
 
-export function newNonce(rand = Math.random) {
+// Uniform in [0, 1) from the platform's secure generator (browsers and Node 19+).
+export function secureRand() {
+  return crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
+}
+
+export function newNonce(rand = secureRand) {
   let s = '';
   for (let i = 0; i < 8; i += 1) s += ALPHABET[Math.floor(rand() * ALPHABET.length) % ALPHABET.length];
   return s;
@@ -97,6 +102,22 @@ export function addFriendRating(state, answer, ts) {
   const { clear, structured, confident, line } = answer;
   return { ...state, friendRatings: { ...(state.friendRatings || {}), [answer.nonce]: { clear, structured, confident, line, ts } } };
 }
+
+// Asks and ratings from another device (sync) are untrusted: a nonce key and the exact shape, or the entry is dropped.
+// Unknown fields of an ask or a rating are dropped, so a newer version that adds one must widen these cleaners first.
+const PROMPT_ID_MAX = 80;
+const DRILL_MAX = 40;
+const shortString = (v, max) => typeof v === 'string' && v.length <= max;
+const cleanByNonce = (v, pick) => Object.fromEntries(Object.entries(v !== null && typeof v === 'object' && !Array.isArray(v) ? v : {})
+  .filter(([k, x]) => NONCE_RE.test(k) && x !== null && typeof x === 'object')
+  .map(([k, x]) => [k, pick(x)]).filter(([, x]) => x));
+
+export const cleanFriendAsks = (v) => cleanByNonce(v, ({ promptId, drill, ts }) => (
+  shortString(promptId, PROMPT_ID_MAX) && shortString(drill, DRILL_MAX) && Number.isFinite(ts) ? { promptId, drill, ts } : null));
+
+export const cleanFriendRatings = (v) => cleanByNonce(v, ({ clear, structured, confident, line, ts }) => (
+  [clear, structured, confident].every(validScore) && typeof line === 'string' && Number.isFinite(ts)
+    ? { clear, structured, confident, line: cleanLine(line), ts } : null));
 
 const round1 = (x) => Math.round(x * 10) / 10;
 

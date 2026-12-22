@@ -1,4 +1,5 @@
 // App shell: state, persistence, navigation.
+import './core/frameguard.js';
 import { legacyRoute } from './core/moduleexit.js';
 import { load, save, defaultState, KEY, needsWelcome, importBackup } from './core/storage.js';
 import { dayKey, reconcileStreak } from './core/progress.js';

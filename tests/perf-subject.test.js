@@ -54,7 +54,7 @@ test('Task 14: the version line shows the CACHE name and nothing else', () => {
   assert.equal(versionName(['vantage-point-v748', 'vantage-point-v747']), 'vantage-point-v747');
   for (const keys of [[], null, 'vantage-point-v747', ['<img src=x onerror=alert(1)>', 'vantage-point-v1<script>', 'user@example.com', 'vantage-point-v1234567']]) assert.equal(versionName(keys), '');
   const st = src('src/ui/settings.js');
-  assert.match(st, /version-line/); assert.match(st, /textContent = versionName\(/); assert.doesNotMatch(st, /html:[^\n]*version/i);
+  assert.match(st, /version-line/); assert.match(st, /textContent = versionName\(/); assert.doesNotMatch(st, /(html|trustedSvg):[^\n]*version/i);
   const shell = src('sw.js');
   assert.ok(shell.includes("'src/core/version.js'") && shell.includes("'src/content/courses/openers.perf.js'"));
 });

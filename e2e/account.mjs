@@ -51,7 +51,6 @@ const fulfillFake = (route) => route.fulfill({ status: 200, contentType: 'text/j
 
 async function open(browser, server, errors, { state, cfg = {}, hash = '', clock = false }) {
   const ctx = await browser.newContext({ viewport: { width: 320, height: 640 }, serviceWorkers: 'block' });
-  await ctx.route('https://esm.sh/@supabase/**', fulfillFake);
   await ctx.route('**/src/vendor/supabase.js*', fulfillFake);
   // Seed once per tab: a later page.goto('/') keeps what the app stored.
   await ctx.addInitScript(([k, s, c]) => {

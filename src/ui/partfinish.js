@@ -39,7 +39,7 @@ export function partFinish(app, { index, total, doneBefore, doneAfter, xp = 0, g
   const goal = goalReached ? goalProgress(app.state, app.today()) : null;
   el.append(...[ // the native append writes a null child as the text "null": left-out lines are filtered
     h('div', { class: 'part-ring', 'aria-hidden': 'true' },
-      h('span', { class: 'part-ring-wrap', html: ringSvg(doneAfter / total, doneBefore / total) }),
+      h('span', { class: 'part-ring-wrap', trustedSvg: ringSvg(doneAfter / total, doneBefore / total) }),
       h('span', { class: 'part-count mono' }, `${doneAfter}/${total}`)),
     h('h2', { class: 'card-title part-title' }, t('partFinishTitle')),
     xp > 0 ? h('p', { class: 'xp-line part-xp' }, `+${xp} XP`) : null,

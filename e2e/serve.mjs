@@ -16,9 +16,19 @@ const TYPES = {
 };
 
 export async function startServer() {
+  // Paths served from memory instead of the file: how an e2e fakes a vendored
+  // SDK when a service worker is on (a Playwright route does not see what the
+  // worker answers from its cache).
+  const fakes = new Map();
   const server = http.createServer((req, res) => {
     let rel;
     try { rel = decodeURIComponent(new URL(req.url, 'http://x').pathname); } catch { res.writeHead(400).end(); return; }
+    if (fakes.has(rel)) {
+      const buf = Buffer.from(fakes.get(rel));
+      res.writeHead(200, { 'Content-Type': TYPES.js, 'Content-Length': buf.length });
+      res.end(buf);
+      return;
+    }
     let file = path.join(ROOT, rel);
     if (file !== ROOT && !file.startsWith(ROOT + path.sep)) { res.writeHead(403).end(); return; }
     try { if (fs.statSync(file).isDirectory()) file = path.join(file, 'index.html'); } catch { /* 404 below */ }
@@ -36,5 +46,6 @@ export async function startServer() {
   const stop = () => { if (closed) return; closed = true; server.closeAllConnections?.(); server.close(); };
   process.on('exit', stop);
   for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { stop(); process.exit(130); });
-  return { port, base: `http://localhost:${port}/`, stop };
+  const fake = (pathname, body) => { fakes.set(pathname, body); };
+  return { port, base: `http://localhost:${port}/`, stop, fake };
 }

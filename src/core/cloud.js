@@ -6,7 +6,7 @@ import { syncable } from './sync.js';
 export const SUPABASE_URL = 'https://ysybqtdzcutmyabfwijl.supabase.co';
 // Publishable key: safe in the page; row-level security guards the data.
 export const SUPABASE_KEY = 'sb_publishable_lODBviZTqHwCMv1SMTVwXQ_kOJ3koNj';
-const SDK_URL = 'https://esm.sh/@supabase/supabase-js@2.45.4';
+const SDK_URL = '../vendor/supabase.js';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Two addresses name the same account: both set, equal apart from case and

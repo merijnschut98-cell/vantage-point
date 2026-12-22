@@ -1,6 +1,6 @@
 # Third-party licences
 
-Vantage Point ships three kinds of third-party material: the typefaces of the Vantage design system and Figtree for reading, a small set of Lucide icons, and (in the hosted explainer videos) Piper narration voices.
+Vantage Point ships four kinds of third-party material: the typefaces of the Vantage design system and Figtree for reading, a small set of Lucide icons, two vendored SDKs, and (in the hosted explainer videos) Piper narration voices.
 
 ## Fonts (SIL Open Font License 1.1)
 
@@ -156,6 +156,88 @@ The explainer videos (hosted in Supabase Storage, not in this repository) carry 
 - **en_GB-alan-medium**: dataset from the Mycroft mimic3 voices (`en_UK/apope_low`), whose licence the model card leaves to that source, also fine-tuned from en_US lessac.
 
 Both voices descend from the lessac model, which was trained on the Blizzard 2013 Lessac data; that data's licence has research and non-commercial terms. Check the voice licences before the videos are used commercially, or swap in voices with clear licences: the voice is one setting in `films/_kit/narrate.mjs` (`VOICES`), and a re-render takes about 12 minutes per film.
+
+## SDKs (vendored)
+
+`src/vendor/supabase.js` and `src/vendor/anthropic.js` are built from the npm packages below and served from the app's own origin. To rebuild: `bash scripts/vendor/build.sh` (versions in `scripts/vendor/package.json`, integrity hashes in its lockfile, checksums of the result in `scripts/vendor/SHA256SUMS`).
+
+### @supabase/supabase-js 2.45.4 (MIT)
+
+With @supabase/auth-js 2.65.0, @supabase/functions-js 2.4.1, @supabase/postgrest-js 1.16.1, @supabase/realtime-js 2.10.2 and @supabase/storage-js 2.7.0, all MIT, Copyright (c) 2020 Supabase.
+
+```
+MIT License
+
+Copyright (c) 2020 Supabase
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+Also bundled with it: @supabase/node-fetch 2.6.15 (MIT, Copyright (c) 2016 David Frank) and the browser stub of ws 8.23.4 (MIT), under the same permission and warranty text as above:
+
+```
+Copyright (c) 2011 Einar Otto Stangvik <einaros@gmail.com>
+Copyright (c) 2013 Arnout Kazemier and contributors
+Copyright (c) 2016 Luigi Pinca and contributors
+```
+
+### @anthropic-ai/sdk 0.133.0 (MIT)
+
+```
+Copyright 2023 Anthropic, PBC.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
+The SDK carries its own copy of partial-json-parser (MIT, by Promplate, https://github.com/promplate/partial-json-parser-js).
+
+### standardwebhooks 1.4.2 (MIT), a dependency of @anthropic-ai/sdk
+
+It includes @noble/hashes and scure-base (both MIT, Copyright (c) 2022 Paul Miller, https://paulmillr.com), under the same permission and warranty text.
+
+```
+The MIT License
+
+Copyright (c) 2023 Standard Webhooks
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+```
 
 ## Brand
 

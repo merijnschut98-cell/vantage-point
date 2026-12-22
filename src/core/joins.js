@@ -7,12 +7,16 @@ export const isDay = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(
 const isObj = isObject;
 export const obj = (v) => (isObj(v) ? v : {});
 
-const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+// The 4-week programme as stored and synced, for load() and for a row from another device: its readers split
+// `start` as a date and look the baseline prompt up by id.
+export const validProgramme = (p) => isObj(p) && isDay(p.start) && isObj(p.baseline) && typeof p.baseline.promptId === 'string';
+
+export const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 export function perKey(a, b, pick) {
   const out = Object.fromEntries(Object.entries(obj(a)).filter(([k]) => !UNSAFE_KEYS.has(k)));
   for (const [k, v] of Object.entries(obj(b))) {
     if (UNSAFE_KEYS.has(k)) continue;
-    out[k] = k in out ? pick(out[k], v) : v;
+    out[k] = Object.hasOwn(out, k) ? pick(out[k], v) : v;
   }
   return out;
 }
