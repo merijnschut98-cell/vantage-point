@@ -3551,7 +3551,7 @@ export default {
           "id": "kinds",
           "title": "Many kinds of digital twin",
           "teach": [
-            "“Digital twin” covers different things: a 3D CAD model, the design on screen; virtual commissioning, testing PLC code on a simulation before the machine is built; discrete-event simulation (DES) of material flow; a physics model; or a live model fed real-time data.\n\nStrictly, a twin stays linked to live data from the real line; without that link, a simulation is a model, often a twin’s start.\n\nAsk which is meant."
+            "“Digital twin” covers different things: a 3D CAD model, the design on screen; virtual commissioning, testing PLC code on a simulation before the machine is built; discrete-event simulation (DES) of material flow; a physics model; or a live model fed real-time data.\n\nStrictly, a twin stays linked to live data from the real line; without that link, a simulation is a model, often a twin’s start.\n\nAsk which is meant. Most twins are built from physics or flow logic, not learned from data."
           ],
           "why": [
             "The word twin is used for any computer model of a machine or line. Models differ in what they imitate and what question they can answer, so you cannot judge one until you know which kind it is."
