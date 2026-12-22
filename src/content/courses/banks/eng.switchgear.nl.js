@@ -169,10 +169,9 @@ export default {
       topic: 'stations',
       level: 3,
       source: { lesson: 'eng.switchgear.substation', quote: 'De batterij is berekend op uren ruststroom plus de uitschakelpulsen aan het eind.' },
-      kind: 'gap',
-      q: 'Vul het ontbrekende getal in.',
-      text: 'Het gelijkstroomsysteem van een station heeft een bruikbare accu van 90 Ah en een ruststroom van 6 A. Zonder lader kan de accu die ruststroom ___ uur voeden.',
-      accept: ['15', 'vijftien'],
+      q: 'Het gelijkstroomsysteem van een station heeft een bruikbare accu van 90 Ah en een ruststroom van 6 A. Hoe lang kan de accu die ruststroom zonder lader voeden?',
+      options: ['7,5 uur', '15 uur', '84 uur', '540 uur'],
+      answer: '15 uur',
       why: '90 Ah / 6 A = 15 uur. Een echte accu geeft minder als hij oud of koud is, en moet een reserve houden voor de uitschakelpulsen aan het eind, daarom testen netbeheerders hun accu’s jaarlijks met een belastingtest.',
     },
     {

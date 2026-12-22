@@ -402,10 +402,9 @@ export default {
       topic: 'congestion',
       level: 3,
       source: { lesson: 'eng.gridbasics.options', quote: 'Peak shaving achter de meter, met een sturing die laders of koeling even terugzet, verlaagt die piek zonder iets aan het net te veranderen' },
-      kind: 'gap',
-      q: 'Vul het ontbrekende woord in.',
-      text: 'Een bedrijf laadt een batterij ’s nachts en gebruikt hem ’s avonds, zodat het net aan de meter in de avond een lagere ___ ziet.',
-      accept: ['piek', 'piekbelasting'],
+      q: 'Een bedrijf laadt een batterij ’s nachts en gebruikt hem ’s avonds. Wat merkt het net aan de meter van het bedrijf?',
+      options: ['Een lagere avondpiek, dus er is minder transportcapaciteit nodig zonder iets aan het net te veranderen', 'Een lager aantal kWh per dag, dus er is minder transportcapaciteit nodig zonder iets aan het net te veranderen', 'Dezelfde avondpiek, want een batterij achter de meter blijft voor het net buiten beeld', 'Een gecontracteerd vermogen dat vanzelf daalt zodra de batterij begint te werken'],
+      answer: 'Een lagere avondpiek, dus er is minder transportcapaciteit nodig zonder iets aan het net te veranderen',
       why: 'De batterij levert een deel van het avondverbruik, dus het hoogste vermogen dat in die uren uit het net wordt gehaald, daalt. Die lagere piek is wat telt voor de transportcapaciteit, zonder dat er iets in het net zelf verandert.',
     },
     {

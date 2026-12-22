@@ -250,10 +250,9 @@ export default {
       topic: 'outage',
       level: 1,
       source: { lesson: 'eng.gridops.outage', quote: 'SAIDI = SAIFI × CAIDI: de gemiddelde uitvalminuten per klant per jaar.' },
-      kind: 'gap',
-      q: 'Vul het ontbrekende getal in.',
-      text: 'Regio A heeft drie keer zoveel klanten als regio B. A heeft een SAIDI van 10 minuten en B een SAIDI van 30 minuten. Samen is de SAIDI van de twee regio\'s ___ minuten per klant per jaar.',
-      accept: ['15', 'vijftien'],
+      q: 'Regio A heeft drie keer zoveel klanten als regio B. A heeft een SAIDI van 10 minuten en B een SAIDI van 30 minuten. Een collega meldt voor de twee samen 20 minuten, het midden van de twee cijfers. Wat klopt?',
+      options: ['Het gezamenlijke cijfer ligt dichter bij 10 minuten, want SAIDI telt per klant en de meeste klanten zitten in A', 'Het gezamenlijke cijfer ligt dichter bij 30 minuten, want de regio met de langere storingen weegt zwaarder in SAIDI', 'Het gezamenlijke cijfer is inderdaad 20 minuten, want een regio is één gebied in het rapport, dus beide wegen even zwaar', 'Het gezamenlijke cijfer is 40 minuten, want de storingsminuten van de twee regio\'s tellen op tot één totaal'],
+      answer: 'Het gezamenlijke cijfer ligt dichter bij 10 minuten, want SAIDI telt per klant en de meeste klanten zitten in A',
       why: 'SAIDI is een gemiddelde per klant, dus de grotere regio weegt zwaarder. Met drie delen A en één deel B: (3 × 10 + 1 × 30) / 4 = 60 / 4 = 15 minuten. Het gewone gemiddelde van 10 en 30, dus 20, klopt niet.',
     },
     {

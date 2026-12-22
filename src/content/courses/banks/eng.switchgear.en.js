@@ -169,10 +169,9 @@ export default {
       topic: 'stations',
       level: 3,
       source: { lesson: 'eng.switchgear.substation', quote: 'The battery is sized for hours of standing load plus the trip pulses at the end.' },
-      kind: 'gap',
-      q: 'Fill in the missing number.',
-      text: 'The DC system of a station has a usable battery of 90 Ah and a standing load of 6 A. Without the charger the battery can feed that load for ___ hours.',
-      accept: ['15', 'fifteen'],
+      q: 'The DC system of a station has a usable battery of 90 Ah and a standing load of 6 A. Without the charger, for how long can the battery feed that load?',
+      options: ['7.5 hours', '15 hours', '84 hours', '540 hours'],
+      answer: '15 hours',
       why: '90 Ah / 6 A = 15 hours. A real battery gives less when it is old or cold, and it must keep a reserve for the trip pulses at the end, which is why operators load-test their batteries every year.',
     },
     {

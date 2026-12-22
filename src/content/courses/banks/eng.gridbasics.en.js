@@ -402,10 +402,9 @@ export default {
       topic: 'congestion',
       level: 3,
       source: { lesson: 'eng.gridbasics.options', quote: 'Peak shaving behind the meter, with control that briefly turns chargers or cooling down, lowers that peak without changing anything on the grid' },
-      kind: 'gap',
-      q: 'Fill in the missing word.',
-      text: 'A company charges a battery at night and uses it in the evening, so the grid sees a lower evening ___ at the meter.',
-      accept: ['peak', 'peak load'],
+      q: 'A company charges a battery at night and uses it in the evening. What does the grid notice at the company’s meter?',
+      options: ['A lower evening peak, so less transport capacity is needed without changing the grid', 'A lower total of kWh per day, so less transport capacity is needed without changing the grid', 'The same evening peak, since a battery behind the meter is out of sight of the grid', 'A contracted capacity that drops by itself as soon as the battery starts to run'],
+      answer: 'A lower evening peak, so less transport capacity is needed without changing the grid',
       why: 'The battery supplies part of the evening use, so the highest power taken from the grid in those hours falls. That lower peak is what counts for the transport capacity, without changing anything in the grid itself.',
     },
     {

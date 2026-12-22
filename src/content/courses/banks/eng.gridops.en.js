@@ -250,10 +250,9 @@ export default {
       topic: 'outage',
       level: 1,
       source: { lesson: 'eng.gridops.outage', quote: 'SAIDI = SAIFI × CAIDI: average outage minutes per customer per year.' },
-      kind: 'gap',
-      q: 'Fill in the missing number.',
-      text: 'Region A has three times as many customers as region B. A has a SAIDI of 10 minutes and B a SAIDI of 30 minutes. Taken together, the SAIDI of the two regions is ___ minutes per customer per year.',
-      accept: ['15', 'fifteen'],
+      q: 'Region A has three times as many customers as region B. A has a SAIDI of 10 minutes and B a SAIDI of 30 minutes. A colleague reports 20 minutes for the two together, the middle of the two figures. What is right?',
+      options: ['The joint figure lies nearer to 10 minutes, since SAIDI counts per customer and most customers are in A', 'The joint figure lies nearer to 30 minutes, since the region with the longer outages weighs more in SAIDI', 'The joint figure is indeed 20 minutes, since a region is one area in the report, so both weigh the same', 'The joint figure is 40 minutes, since the outage minutes of the two regions add up to one total'],
+      answer: 'The joint figure lies nearer to 10 minutes, since SAIDI counts per customer and most customers are in A',
       why: 'SAIDI is an average per customer, so the larger region weighs more. With three parts A and one part B: (3 × 10 + 1 × 30) / 4 = 60 / 4 = 15 minutes. The plain average of 10 and 30, which is 20, is wrong.',
     },
     {
