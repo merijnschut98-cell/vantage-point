@@ -128,7 +128,7 @@ export default {
             'The problem, because it is what goes wrong',
             'The goal, because it says what has to change',
             'The symptom, because it is what the customer sees',
-            'A solution the manager has already chosen',
+            'A solution the manager has already chosen for it',
           ],
           answer: 'The symptom, because it is what the customer sees',
           why: 'Late orders are what the customer sees: the symptom. The problem is the cause underneath, for example reservations not linked to the planning; the goal is the measurable difference.',
@@ -588,11 +588,15 @@ export default {
           why: 'A cause does not belong in the problem statement, even if it looks true: everyone sets out to prove that cause and the investigation is closed before it starts. With the standard added the sentence can be checked.',
         },
         {
-          q: 'In March 27 of 180 orders left late, 9 of them because a supplier did not deliver. The standard is at most 5% late, across the orders. By how many percentage points is the factory above the standard?',
-          number: 10,
-          tolerance: 0.5,
-          unit: 'percentage points',
-          why: '27 / 180 = 0.15, so 15% left late; minus the standard of 5% is 10 percentage points. The 9 supplier orders count: the problem statement says what happens, not why.',
+          q: 'In April 42 of 150 orders left late, 12 of them because a carrier did not show up. The standard is at most 7% late, across the orders. By how many percentage points is the factory above the standard?',
+          options: [
+            '28 percentage points',
+            '21 percentage points',
+            '13 percentage points',
+            '35 percentage points',
+          ],
+          answer: '21 percentage points',
+          why: '42 / 150 = 0.28, so 28% left late; minus the standard of 7% is 21 percentage points. The 12 carrier orders count: the problem statement says what happens, not why.',
         },
         {
           kind: 'best',
@@ -810,11 +814,15 @@ export default {
           why: 'The branches must be MECE: no overlap and together the whole problem. Breakdowns and machine problems overlap, and speed and quality (the other parts of OEE) are not covered. Order and owners can come later.',
         },
         {
-          q: 'Line 5 reaches 62% OEE, so 38 points are lost: breakdowns 14, running slow 10, changeovers 9, scrap 5. You have time for two branches. What percentage of the loss do the two biggest branches cover together?',
-          number: 63.2,
-          tolerance: 1,
-          unit: '%',
-          why: 'The two biggest branches are breakdowns and running slow: 14 + 10 = 24 points. 24 / 38 = 0.632, so about 63% of the loss; changeovers and scrap you leave on purpose.',
+          q: 'Line 5 reaches 62% OEE, so 38 points are lost: breakdowns 14, running slow 10, changeovers 9, scrap 5. You have time for two branches. About what percentage of the loss do the two biggest branches cover together?',
+          options: [
+            '24%',
+            '39%',
+            '63%',
+            '87%',
+          ],
+          answer: '63%',
+          why: 'The two biggest branches are breakdowns and running slow: 14 + 10 = 24 points. 24 / 38 is about 63% of the loss. Divide by the total loss, not by 100 or by the 62% OEE.',
         },
         {
           q: 'After a week of data a team member says: “My hypothesis holds, the stop data supports it.” Nobody wrote down beforehand what would disprove it. What should have been done?',
@@ -1059,7 +1067,7 @@ export default {
           q: 'After the intake your stakeholder map holds only names from the org chart. Which question gets you the missing blockers fastest?',
           options: [
             '“Who can stop this, even without saying so out loud?”',
-            '“Who has the highest position in the org chart?”',
+            '“Who holds the most senior position in the org chart?”',
             '“Who approved this project in the budget?”',
             '“Who would most like to support this project?”',
           ],
@@ -1273,17 +1281,21 @@ export default {
           why: 'That history tells you what to avoid, and you acknowledge that he knows the process better. The other answers wave his experience away.',
         },
         {
-          q: 'A torque wrench is missing in the afternoon shift and that costs 20 minutes per shift. The other shifts have one. It concerns 5 days a week, 46 working weeks a year. How many hours a year are lost?',
-          number: 76.7,
-          tolerance: 1,
-          unit: 'hours',
-          why: '20 minutes × 5 days × 46 weeks = 4,600 minutes; divided by 60 that is about 76.7 hours a year. One missing tool in one shift is already almost two working weeks.',
+          q: 'The label printer on the night shift jams and costs 18 minutes per shift; the other shifts have a good one. The line runs 5 days a week, 40 working weeks a year. How many hours a year are lost?',
+          options: [
+            '84 hours',
+            '180 hours',
+            '60 hours',
+            '3,600 hours',
+          ],
+          answer: '60 hours',
+          why: '18 minutes × 5 days × 40 weeks = 3,600 minutes; divided by 60 that is 60 hours a year. Only the night shift loses the time, and you count the 5 working days.',
         },
         {
           q: 'The weekly check with the process owner overruns and nobody remembers why it exists. What do you fix first?',
           options: [
             'A fixed day and time with a fixed agenda: progress, what is stuck, which decisions are needed',
-            'Increase the number of attendees so there are more opinions and nobody feels left out',
+            'Increase the number of attendees so there are more opinions on the table and nobody feels left out',
             'A new slide deck for the weekly check so it looks professional to the sponsor',
             'Drop the meeting in weeks without a problem, so it does not become tedious',
           ],
@@ -1483,11 +1495,15 @@ export default {
           why: 'Wants and offers go both ways: the sponsor also says what he wants from you. Only then does it become an agreement instead of an order.',
         },
         {
-          q: 'You ask for 3 operators for 3 hours a week, for 10 weeks, plus the shift lead at 4 workshops of 2 hours each. You yourself spend 6 hours a week on it, but those are not the client’s hours. How many hours of the client’s people is that in total?',
-          number: 98,
-          tolerance: 1,
-          unit: 'hours',
-          why: '3 operators × 3 hours × 10 weeks = 90 hours, plus 4 workshops × 2 hours = 8 hours for the shift lead: 98 hours. Your own hours do not belong in the request to the client.',
+          q: 'You ask for 3 operators for 3 hours a week, for 10 weeks, plus the shift lead at 4 workshops of 2 hours each. You yourself spend 6 hours a week on it. How many hours of the client’s people do you ask for in total?',
+          options: [
+            '158 hours',
+            '90 hours',
+            '38 hours',
+            '98 hours',
+          ],
+          answer: '98 hours',
+          why: '3 operators × 3 hours × 10 weeks = 90 hours, plus 4 workshops × 2 hours = 8 hours for the shift lead: 98 hours. Your own 6 hours a week are not the client’s hours.',
         },
         {
           q: 'You had agreed two operators, but after week 3 there are none. The sponsor says the project must simply carry on. What do you do?',
@@ -1941,18 +1957,22 @@ export default {
           why: 'If it comes up later you point to the list: “Good idea, it is out of scope, so we swap it or the sponsor adds time.” That prevents scope creep, one reasonable request at a time.',
         },
         {
-          q: 'At a food plant scrap is 3.2% of a weekly output of 75,000 kg, about 2,400 kg a week. The goal is 2.0% of the same weekly output. How many kg of scrap a week does it save if you reach the goal?',
-          number: 900,
-          tolerance: 10,
-          unit: 'kg',
-          why: '3.2% minus 2.0% is 1.2% of 75,000 kg: 900 kg a week. The 2,400 kg is the current loss, not the difference the project delivers.',
+          q: 'A bakery makes 40,000 kg a week and scraps 4.5% of it, about 1,800 kg. The goal is 3.0% of the same weekly output. How many kg of scrap a week does it save if you reach the goal?',
+          options: [
+            '1,200 kg',
+            '600 kg',
+            '27 kg',
+            '1,800 kg',
+          ],
+          answer: '600 kg',
+          why: '4.5% minus 3.0% is 1.5% of 40,000 kg: 600 kg a week. The 1,800 kg is the current loss and 1,200 kg is what is still scrapped at the goal.',
         },
         {
           q: 'The client says: “Just put in the goal that it has to go from 14 to 8 hours, I am estimating that 14 off the cuff.” There is no measurement. What do you do?',
           options: [
             'Use his estimate as the baseline, since he knows the line best',
             'Skip the baseline and focus on the target and the deadline',
-            'Take a benchmark from a comparable factory as the baseline',
+            'Take a benchmark from a comparable factory elsewhere and use it as the baseline',
             'Measure for two weeks as the first deliverable, before you promise a goal',
           ],
           answer: 'Measure for two weeks as the first deliverable, before you promise a goal',
@@ -2152,9 +2172,13 @@ export default {
         },
         {
           q: 'A consultant works 10 weeks, 1.5 days a week, at €1,050 a day. The agency invoices the €800 travel costs separately, so they do not count here. What does the consultant’s input cost?',
-          number: 15750,
-          tolerance: 50,
-          unit: '€',
+          options: [
+            '€10,500',
+            '€15,750',
+            '€16,550',
+            '€52,500',
+          ],
+          answer: '€15,750',
           why: '10 weeks × 1.5 days = 15 days; 15 × €1,050 = €15,750. The travel costs are not included, because they are invoiced separately.',
         },
         {
@@ -2612,10 +2636,14 @@ export default {
         },
         {
           q: 'A phase has a budget of €50,000 with a budget tolerance of 10%. The current forecast is €52,000, including an already approved change request of €1,500. How much may the forecast still rise before the project manager must escalate?',
-          number: 3000,
-          tolerance: 50,
-          unit: '€',
-          why: 'The upper limit is €50,000 × 1.10 = €55,000. The forecast is €52,000, so €3,000 of room is left; the approved request is already in the forecast.',
+          options: [
+            '€3,000',
+            '€1,500',
+            '€5,200',
+            '€2,000',
+          ],
+          answer: '€3,000',
+          why: 'The upper limit is €50,000 × 1.10 = €55,000. The forecast is €52,000, so €3,000 of room is left; the approved request is already in the forecast. The tolerance is taken over the budget, not over the forecast.',
         },
         {
           q: 'Midway through the diagnosis the production manager asks you to include assembly: 5 extra days, €5,000, which takes you above the phase tolerance. What do you do?',
@@ -2812,10 +2840,14 @@ export default {
       said: 'What you hear in projects: “That easily yields a hundred grand.” Then ask: “Show me the sum.”',
       recall: [
         {
-          q: 'A project costs €36,000 one-off, training included. It yields €2,300 a month, but a licence of €300 a month comes on top. What is the payback period in months?',
-          number: 18,
-          tolerance: 0.5,
-          unit: 'months',
+          q: 'A project costs €36,000 one-off, training included. It yields €2,300 a month, but a licence of €300 a month comes on top. What is the payback period?',
+          options: [
+            '14 months',
+            '16 months',
+            '1.5 months',
+            '18 months',
+          ],
+          answer: '18 months',
           why: 'The net benefits are €2,300 − €300 = €2,000 a month. €36,000 / €2,000 = 18 months. Without deducting the licence you get nearly 16 months and the project looks better than it is.',
         },
         {
@@ -2830,11 +2862,15 @@ export default {
           why: 'Less downtime only earns money if you can sell the hours it frees up; otherwise it is capacity, not euros. Whether downtime ends below five percent, whether it pays back fast or whether the controller books the hours says nothing about that.',
         },
         {
-          q: 'A project saves 4 hours of downtime a week. The factory can sell the extra output. An hour of production yields €350 contribution margin, at revenue of €1,100 an hour. What are the benefits over 46 production weeks?',
-          number: 64400,
-          tolerance: 100,
-          unit: '€',
-          why: 'You count benefits with the contribution margin (revenue minus variable costs), not the revenue: 4 × €350 = €1,400 a week; × 46 weeks = €64,400.',
+          q: 'A project saves 3 hours of downtime a week. The factory can sell the extra output. An hour of production yields €450 contribution margin, at revenue of €1,200 an hour. What are the benefits over 44 production weeks?',
+          options: [
+            '€70,200',
+            '€158,400',
+            '€59,400',
+            '€99,000',
+          ],
+          answer: '€59,400',
+          why: 'You count benefits with the contribution margin (revenue minus variable costs), not the revenue or the costs: 3 × €450 = €1,350 a week; × 44 production weeks = €59,400.',
         },
         {
           q: 'A business case counts the consultant and the tooling. The project also needs two operators four hours a week for eight weeks, but that is not mentioned. Which item is missing?',
@@ -3087,9 +3123,13 @@ export default {
         },
         {
           q: 'A proposal counts 24 consulting days at €950, with a 10% surcharge for a fixed price. The firm charges the €600 travel costs separately. What is the fixed price for the consulting work?',
-          number: 25080,
-          tolerance: 50,
-          unit: '€',
+          options: [
+            '€22,800',
+            '€25,080',
+            '€25,740',
+            '€20,520',
+          ],
+          answer: '€25,080',
           why: '24 × €950 = €22,800; with a 10% surcharge that is €22,800 × 1.10 = €25,080. The travel costs are not part of the fixed price for the consulting work.',
         },
         {
@@ -3506,11 +3546,15 @@ export default {
           why: 'A sensitivity analysis shows how the outcome changes if an assumption turns out differently. You pick the two or three assumptions the case depends on most and work them through.',
         },
         {
-          q: 'An investment of €80,000 would yield €32,000 a year. Two comparable projects show that benefits came out 20% lower than estimated. How many years is the payback period if you count with that correction?',
-          number: 3.1,
-          tolerance: 0.1,
-          unit: 'years',
-          why: 'The corrected benefits are €32,000 × 0.8 = €25,600 a year. €80,000 / €25,600 = 3.1 years, against 2.5 years on the own estimate.',
+          q: 'An investment of €132,000 would yield €40,000 a year. Comparable projects show that benefits came out 40% lower than estimated. What is the payback period if you count with that correction?',
+          options: [
+            '3.3 years',
+            '5.5 years',
+            '2.0 years',
+            '4.6 years',
+          ],
+          answer: '5.5 years',
+          why: 'The corrected benefits are €40,000 × 0.6 = €24,000 a year. €132,000 / €24,000 = 5.5 years, against 3.3 years on the own estimate. You correct the benefits, not the payback period.',
         },
         {
           q: 'The controller discounts the year 3 benefits at 8%: €50,000 / 1.08³. A colleague says that makes the benefits look smaller than they are. What do you answer?',

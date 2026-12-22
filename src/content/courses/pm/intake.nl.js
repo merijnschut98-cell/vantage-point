@@ -350,7 +350,7 @@ export default {
         {
           q: 'De productiemanager vertelt dat omstellen het probleem is. Jij zegt: “Dus omstellen houdt het extra volume tegen?” Hij antwoordt: “Nee, het reinigen is het grotere probleem.” Wat levert je samenvatting op?',
           options: [
-            'Het bewijs dat je goed geluisterd hebt, zodat hij je vertrouwt',
+            'Het bewijs dat je goed geluisterd hebt, zodat hij je gaat vertrouwen',
             'Een correctie die laat zien waar jouw beeld van het zijne afwijkt',
             'Een bevestiging dat jouw hypothese klopt, zodat je door kunt',
             'Tijd om je aantekeningen bij te werken tijdens het gesprek',
@@ -386,7 +386,7 @@ export default {
           q: 'Het uur is om. Je hebt het probleem in zijn woorden gehoord. Wat moet je op dit moment hebben om verder te kunnen?',
           options: [
             'Een getekend voorstel en een eerste betaaltermijn',
-            'Een samenvatting met de oplossingen die de klant al noemde',
+            'Een samenvatting van de oplossingen die de klant zelf al heeft genoemd',
             'Namen van mensen om te spreken en een datum voor de volgende stap',
             'Akkoord over het budget en de einddatum van het project',
           ],
@@ -587,11 +587,15 @@ export default {
           why: 'Een oorzaak hoort niet in de probleemstelling, ook niet als ze waar lijkt: iedereen gaat die oorzaak bewijzen en het onderzoek is dicht voor het begint. Met de norm erbij wordt de zin controleerbaar.',
         },
         {
-          q: 'In maart gingen 27 van de 180 orders te laat de deur uit, waarvan 9 door een leverancier die niet leverde. De norm is hoogstens 5% te laat, over alle orders. Hoeveel procentpunt zit de fabriek boven de norm?',
-          number: 10,
-          tolerance: 0.5,
-          unit: 'procentpunt',
-          why: '27 / 180 = 0,15, dus 15% ging te laat weg; min de norm van 5% is 10 procentpunt. De 9 orders van de leverancier tellen mee: de probleemstelling zegt wat er gebeurt, niet waarom.',
+          q: 'In april gingen 42 van de 150 orders te laat de deur uit, waarvan 12 doordat een vervoerder niet kwam opdagen. De norm is hoogstens 7% te laat, over alle orders. Hoeveel procentpunt zit de fabriek boven de norm?',
+          options: [
+            '28 procentpunt',
+            '21 procentpunt',
+            '13 procentpunt',
+            '35 procentpunt',
+          ],
+          answer: '21 procentpunt',
+          why: '42 / 150 = 0,28, dus 28% ging te laat weg; min de norm van 7% is 21 procentpunt. De 12 orders van de vervoerder tellen mee: de probleemstelling zegt wat er gebeurt, niet waarom.',
         },
         {
           kind: 'best',
@@ -805,11 +809,15 @@ export default {
           why: 'De takken moeten MECE zijn: geen overlap en samen het hele probleem. Storingen en machineproblemen overlappen, en snelheid en kwaliteit (de andere delen van OEE) zijn niet gedekt. Volgorde en eigenaren kunnen later.',
         },
         {
-          q: 'Lijn 5 haalt 62% OEE, dus 38 punten gaan verloren: storingen 14, langzaam draaien 10, omstellen 9, afkeur 5. Je hebt tijd voor twee takken. Welk percentage van het verlies dekken de twee grootste takken samen?',
-          number: 63.2,
-          tolerance: 1,
-          unit: '%',
-          why: 'De twee grootste takken zijn storingen en langzaam draaien: 14 + 10 = 24 punten. 24 / 38 = 0,632, dus ongeveer 63% van het verlies; omstellen en afkeur laat je bewust liggen.',
+          q: 'Lijn 5 haalt 62% OEE, dus 38 punten gaan verloren: storingen 14, langzaam draaien 10, omstellen 9, afkeur 5. Je hebt tijd voor twee takken. Ongeveer welk percentage van het verlies dekken de twee grootste takken samen?',
+          options: [
+            '24%',
+            '39%',
+            '63%',
+            '87%',
+          ],
+          answer: '63%',
+          why: 'De twee grootste takken zijn storingen en langzaam draaien: 14 + 10 = 24 punten. 24 / 38 is ongeveer 63% van het verlies. Deel door het totale verlies, niet door 100 of door de 62% OEE.',
         },
         {
           q: 'Na een week data zegt een teamlid: “Mijn hypothese klopt, de stopdata steunt hem.” Vooraf is niet opgeschreven wat de hypothese zou weerleggen. Wat had je moeten doen?',
@@ -1054,7 +1062,7 @@ export default {
           q: 'Op je stakeholdermap staan na de intake alleen namen uit het organogram. Welke vraag levert de ontbrekende blokkeerders het snelst op?',
           options: [
             '“Wie kan dit tegenhouden, ook zonder het hardop te zeggen?”',
-            '“Wie heeft de hoogste functie in het organogram?”',
+            '“Wie heeft de hoogste functie in het organogram van deze klant?”',
             '“Wie heeft dit project in het budget goedgekeurd?”',
             '“Wie wil dit project het liefst steunen?”',
           ],
@@ -1268,11 +1276,15 @@ export default {
           why: 'Die geschiedenis vertelt je wat je moet vermijden, en je erkent dat hij het proces beter kent. De andere antwoorden wuiven zijn ervaring weg.',
         },
         {
-          q: 'Een momentsleutel ontbreekt in de middagdienst en dat kost 20 minuten per dienst. De andere diensten hebben een sleutel. Het gaat om 5 dagen per week, 46 werkweken per jaar. Hoeveel uur per jaar gaat verloren?',
-          number: 76.7,
-          tolerance: 1,
-          unit: 'uur',
-          why: '20 minuten × 5 dagen × 46 weken = 4.600 minuten; gedeeld door 60 is ongeveer 76,7 uur per jaar. Eén ontbrekend gereedschap in één dienst is zo al bijna twee werkweken.',
+          q: 'De labelprinter in de nachtdienst loopt vast en dat kost 18 minuten per dienst; de andere diensten hebben een goede. De lijn draait 5 dagen per week, 40 werkweken per jaar. Hoeveel uur per jaar gaat verloren?',
+          options: [
+            '84 uur',
+            '180 uur',
+            '60 uur',
+            '3.600 uur',
+          ],
+          answer: '60 uur',
+          why: '18 minuten × 5 dagen × 40 weken = 3.600 minuten; gedeeld door 60 is 60 uur per jaar. Alleen de nachtdienst verliest de tijd, en je rekent met de 5 werkdagen.',
         },
         {
           q: 'De wekelijkse check met de proceseigenaar loopt uit en niemand weet meer waarom hij er is. Wat repareer je eerst?',
@@ -1478,11 +1490,15 @@ export default {
           why: 'Wensen en aanbod gaan twee kanten op: ook de sponsor zegt wat hij van jou wil. Pas dan wordt het een afspraak in plaats van een bestelling.',
         },
         {
-          q: 'Je vraagt 3 operators voor 3 uur per week, 10 weken lang, plus de ploegleider bij 4 workshops van elk 2 uur. Jijzelf zit er 6 uur per week voor, maar dat zijn niet de uren van de klant. Hoeveel uur van de mensen van de klant is dat in totaal?',
-          number: 98,
-          tolerance: 1,
-          unit: 'uur',
-          why: '3 operators × 3 uur × 10 weken = 90 uur, plus 4 workshops × 2 uur = 8 uur voor de ploegleider: 98 uur. Je eigen uren horen niet in de vraag aan de klant.',
+          q: 'Je vraagt 3 operators voor 3 uur per week, 10 weken lang, plus de ploegleider bij 4 workshops van elk 2 uur. Zelf zit je er 6 uur per week voor. Hoeveel uur van de mensen van de klant vraag je in totaal?',
+          options: [
+            '158 uur',
+            '90 uur',
+            '38 uur',
+            '98 uur',
+          ],
+          answer: '98 uur',
+          why: '3 operators × 3 uur × 10 weken = 90 uur, plus 4 workshops × 2 uur = 8 uur voor de ploegleider: 98 uur. Jouw eigen 6 uur per week zijn geen uren van de klant.',
         },
         {
           q: 'Je had twee operators afgesproken, maar na week 3 zijn het er nul. De sponsor zegt dat het project gewoon moet doorgaan. Wat doe je?',
@@ -1939,11 +1955,15 @@ export default {
           why: 'Komt het later op tafel, dan wijs je naar de lijst: “Goed idee, het valt buiten scope, dus we ruilen het of de sponsor geeft er tijd bij.” Dat voorkomt scope creep, één redelijk verzoek tegelijk.',
         },
         {
-          q: 'Bij een voedingsfabriek is de afkeur 3,2% van een weekoutput van 75.000 kg, zo’n 2.400 kg per week. Het doel is 2,0% van dezelfde weekoutput. Hoeveel kg afkeur per week scheelt het als je het doel haalt?',
-          number: 900,
-          tolerance: 10,
-          unit: 'kg',
-          why: '3,2% min 2,0% is 1,2% van 75.000 kg: 900 kg per week. De 2.400 kg is het huidige verlies, niet het verschil dat het project oplevert.',
+          q: 'Een bakkerij maakt 40.000 kg per week en daarvan is 4,5% afkeur, zo’n 1.800 kg. Het doel is 3,0% van dezelfde weekoutput. Hoeveel kg afkeur per week scheelt het als je het doel haalt?',
+          options: [
+            '1.200 kg',
+            '600 kg',
+            '27 kg',
+            '1.800 kg',
+          ],
+          answer: '600 kg',
+          why: '4,5% min 3,0% is 1,5% van 40.000 kg: 600 kg per week. De 1.800 kg is het huidige verlies en 1.200 kg is wat je bij het doel nog afkeurt.',
         },
         {
           q: 'De klant zegt: “Zet maar in het doel dat het van 14 naar 8 uur moet, die 14 schat ik zo.” Er is geen meting. Wat doe je?',
@@ -2150,9 +2170,13 @@ export default {
         },
         {
           q: 'Een consultant werkt 10 weken, 1,5 dag per week, tegen €1.050 per dag. De reiskosten van €800 factureert het bureau apart en tellen hier niet mee. Wat kost de inzet van de consultant?',
-          number: 15750,
-          tolerance: 50,
-          unit: '€',
+          options: [
+            '€10.500',
+            '€15.750',
+            '€16.550',
+            '€52.500',
+          ],
+          answer: '€15.750',
           why: '10 weken × 1,5 dag = 15 dagen; 15 × €1.050 = €15.750. De reiskosten staan er niet in, want die worden apart gefactureerd.',
         },
         {
@@ -2609,10 +2633,14 @@ export default {
         },
         {
           q: 'Een fase heeft een budget van €50.000 met een budgettolerantie van 10%. De huidige prognose is €52.000, inclusief een al goedgekeurd wijzigingsverzoek van €1.500. Hoeveel mag de prognose nog stijgen voordat de projectleider moet escaleren?',
-          number: 3000,
-          tolerance: 50,
-          unit: '€',
-          why: 'De bovengrens is €50.000 × 1,10 = €55.000. De prognose is €52.000, dus er is nog €3.000 ruimte; het goedgekeurde verzoek zit al in de prognose.',
+          options: [
+            '€3.000',
+            '€1.500',
+            '€5.200',
+            '€2.000',
+          ],
+          answer: '€3.000',
+          why: 'De bovengrens is €50.000 × 1,10 = €55.000. De prognose is €52.000, dus er is nog €3.000 ruimte; het goedgekeurde verzoek zit al in de prognose. De tolerantie reken je over het budget, niet over de prognose.',
         },
         {
           q: 'Midden in de diagnose vraagt de productiemanager of je ook de assemblage meeneemt: 5 dagen extra, €5.000, waarmee je boven de tolerantie van de fase komt. Wat doe je?',
@@ -2812,10 +2840,14 @@ export default {
       said: 'Wat je hoort in projecten: “Dat levert makkelijk een ton op.” Vraag dan: “Laat me de som zien.”',
       recall: [
         {
-          q: 'Een project kost eenmalig €36.000, inclusief de training. Het levert €2.300 per maand op, maar er komt een licentie van €300 per maand bij. Wat is de terugverdientijd in maanden?',
-          number: 18,
-          tolerance: 0.5,
-          unit: 'maanden',
+          q: 'Een project kost eenmalig €36.000, inclusief de training. Het levert €2.300 per maand op, maar er komt een licentie van €300 per maand bij. Wat is de terugverdientijd?',
+          options: [
+            '14 maanden',
+            '16 maanden',
+            '1,5 maanden',
+            '18 maanden',
+          ],
+          answer: '18 maanden',
           why: 'De netto baten zijn €2.300 − €300 = €2.000 per maand. €36.000 / €2.000 = 18 maanden. Zonder de licentie af te trekken kom je op bijna 16 maanden en lijkt het project beter dan het is.',
         },
         {
@@ -2830,11 +2862,15 @@ export default {
           why: 'Minder stilstand levert alleen geld op als je de vrijgekomen uren ook kunt verkopen; anders is het capaciteit, geen euro’s. Of de stilstand onder de vijf procent komt, het snel is terugverdiend of de controller de uren boekt, zegt daar niets over.',
         },
         {
-          q: 'Een project bespaart 4 uur stilstand per week. De fabriek kan de extra output verkopen. Een uur productie levert €350 dekkingsbijdrage op, bij een omzet van €1.100 per uur. Wat zijn de baten over 46 productieweken?',
-          number: 64400,
-          tolerance: 100,
-          unit: '€',
-          why: 'Baten reken je met de dekkingsbijdrage (omzet min variabele kosten), niet met de omzet: 4 × €350 = €1.400 per week; × 46 weken = €64.400.',
+          q: 'Een project bespaart 3 uur stilstand per week. De fabriek kan de extra output verkopen. Een uur productie levert €450 dekkingsbijdrage op, bij een omzet van €1.200 per uur. Wat zijn de baten over 44 productieweken?',
+          options: [
+            '€70.200',
+            '€158.400',
+            '€59.400',
+            '€99.000',
+          ],
+          answer: '€59.400',
+          why: 'Baten reken je met de dekkingsbijdrage (omzet min variabele kosten), niet met de omzet of de kosten: 3 × €450 = €1.350 per week; × 44 productieweken = €59.400.',
         },
         {
           q: 'Een businesscase telt de consultant en het gereedschap. Het project vraagt ook twee operators vier uur per week gedurende acht weken, maar daar staat niets over. Welke post ontbreekt?',
@@ -3087,9 +3123,13 @@ export default {
         },
         {
           q: 'Een voorstel rekent 24 adviesdagen à €950, met 10% opslag voor een vaste prijs. De reiskosten van €600 rekent het bureau apart door. Wat is de vaste prijs voor het advieswerk?',
-          number: 25080,
-          tolerance: 50,
-          unit: '€',
+          options: [
+            '€22.800',
+            '€25.080',
+            '€25.740',
+            '€20.520',
+          ],
+          answer: '€25.080',
           why: '24 × €950 = €22.800; met 10% opslag is dat €22.800 × 1,10 = €25.080. De reiskosten horen niet bij de vaste prijs voor het advieswerk.',
         },
         {
@@ -3511,11 +3551,15 @@ export default {
           why: 'Een gevoeligheidsanalyse laat zien hoe de uitkomst verandert als een aanname anders uitvalt. Je kiest de twee of drie aannames waar het meest van afhangt en rekent ze door.',
         },
         {
-          q: 'Een investering van €80.000 zou €32.000 per jaar opleveren. Uit twee vergelijkbare projecten blijkt dat de baten 20% lager uitvielen dan geschat. Hoeveel jaar is de terugverdientijd als je met die correctie rekent?',
-          number: 3.1,
-          tolerance: 0.1,
-          unit: 'jaar',
-          why: 'De gecorrigeerde baten zijn €32.000 × 0,8 = €25.600 per jaar. €80.000 / €25.600 = 3,1 jaar, tegen 2,5 jaar op de eigen schatting.',
+          q: 'Een investering van €132.000 zou €40.000 per jaar opleveren. Uit vergelijkbare projecten blijkt dat de baten 40% lager uitvielen dan geschat. Wat is de terugverdientijd als je met die correctie rekent?',
+          options: [
+            '3,3 jaar',
+            '5,5 jaar',
+            '2,0 jaar',
+            '4,6 jaar',
+          ],
+          answer: '5,5 jaar',
+          why: 'De gecorrigeerde baten zijn €40.000 × 0,6 = €24.000 per jaar. €132.000 / €24.000 = 5,5 jaar, tegen 3,3 jaar op de eigen schatting. Je corrigeert de baten, niet de terugverdientijd.',
         },
         {
           q: 'De controller rekent de baten van jaar 3 terug met 8%: €50.000 / 1,08³. Een collega zegt dat dat de baten kleiner laat lijken dan ze zijn. Wat antwoord je?',
