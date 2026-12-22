@@ -109,12 +109,16 @@ export default {
       said: 'What engineers say: “Don’t look at the kWh, look at the peak. The cable doesn’t care about the annual total.”',
       recall: [
         {
-          q: 'A heat pump draws 3 kW and runs 8 hours on a cold day. How much energy does it use, in kWh?',
-          number: 24,
-          tolerance: 0.5,
-          unit: 'kWh',
-          hint: 'Energy is power times time: kW times hours.',
-          why: 'Energy = power × time = 3 kW × 8 h = 24 kWh.',
+          q: 'An installer wants to swap the heating element in an electric hot-water tank for a much more powerful one. The water to be heated is the same, and heat losses are left aside. What changes?',
+          options: [
+            'It draws more kW while heating, so a tankful now costs a lot more kWh',
+            'It draws about the same kW while heating, as the water is unchanged, but for less time',
+            'It draws more kW while heating, for a shorter time, at about the same kWh',
+            'It draws less kW over the day, being done sooner, so the fuse gets some relief',
+          ],
+          answer: 'It draws more kW while heating, for a shorter time, at about the same kWh',
+          hint: 'Ask yourself what the water needs, and what the cable notices while the element is on.',
+          why: 'Energy is power times time. The water needs the same energy, so a stronger element draws more kW for a shorter time. The connection notices the kW at that moment, while the bill counts the kWh.',
         },
         {
           q: 'A house has a 3 × 25 A connection. The resident asks what sets how much it can draw at one moment. What do you say?',
@@ -1005,12 +1009,12 @@ export default {
         {
           q: 'An operator converts an MV grid from 10 kV to 20 kV. The same power goes over the same cables. What happens to the cable losses?',
           options: [
-            'They halve, because the current halves and the voltage doubles',
+            'They halve, because the voltage doubles and the losses fall along with the current',
             'They stay the same, because the power stays the same',
-            'They fall to about a quarter: the current halves and losses follow the current squared',
+            'They fall to about a quarter, because losses follow the current squared',
             'They double, because the voltage doubles and so does the power',
           ],
-          answer: 'They fall to about a quarter: the current halves and losses follow the current squared',
+          answer: 'They fall to about a quarter, because losses follow the current squared',
           hint: 'Double the voltage halves the current, and losses go with the square of the current.',
           why: 'Double the voltage halves the current, and the heat lost in a cable grows with the current squared, so the losses fall to about a quarter, not a half.',
         },
@@ -1200,12 +1204,16 @@ export default {
       said: 'What engineers say: “We back-fed station 7 from the other half of the ring. The faulty section is switched out.”',
       recall: [
         {
-          q: 'A new housing estate has a distribution substation with a 400 kVA transformer. Planners count 2 kVA of peak load per home. How many homes can it feed at most, without any margin for growth?',
-          number: 200,
-          tolerance: 5,
-          unit: 'homes',
-          hint: 'Divide the transformer’s capacity by the peak per home.',
-          why: '400 / 2 = 200 homes, before any margin for growth.',
+          q: 'A digger cuts into one of the street cables leaving a distribution substation, and the homes on that cable lose power. What happens, as a rule, to a street on another cable from the same station?',
+          options: [
+            'It stays on, since the damaged cable has a fuse of its own in the station',
+            'It stays on, since the open point of the ring closes and feeds it from elsewhere',
+            'It goes dark too, since the two cables share one fuse inside the station',
+            'It goes dark too, since the ring has to be switched over before power returns',
+          ],
+          answer: 'It stays on, since the damaged cable has a fuse of its own in the station',
+          hint: 'Think about how the station hands its power out to the streets.',
+          why: 'The LV rack in a distribution substation has fuses for each outgoing street cable, so a fault on one cable takes out that cable only. The MV ring and its open point play no part in a street cable fault.',
         },
         {
           q: 'A technician opens the distribution substation in a residential street. What does he expect to find inside?',
@@ -1392,12 +1400,16 @@ export default {
           why: 'A supplier is often the balance responsible party (BRP). Deviating from the programme is imbalance, and the BRP pays the imbalance price. The difference is absorbed, but with reserves that cost money, and the BRP pays for that.',
         },
         {
-          q: 'A regional grid carries 20,000 GWh per year to its customers and loses 3.5% on the way. How many GWh does the grid operator have to buy to cover that?',
-          number: 700,
-          tolerance: 5,
-          unit: 'GWh',
-          hint: 'Take the stated percentage of the volume carried.',
-          why: '20,000 GWh × 0.035 = 700 GWh.',
+          q: 'The yearly figures of a regional grid show that less power reaches the customers’ meters than went in. The equipment is in good order. How do you explain the gap to a new colleague?',
+          options: [
+            'A fault, as a sound grid passes on what it receives, so someone is tapping power',
+            'Normal, as some of it stays in the cables and comes out again later on',
+            'A fault, as the gap is imbalance, so a supplier’s programme was wrong',
+            'Normal, as part of it is lost as heat in cables and transformers on the way',
+          ],
+          answer: 'Normal, as part of it is lost as heat in cables and transformers on the way',
+          hint: 'Think about what happens inside a cable while current flows through it.',
+          why: 'Every grid loses a few percent of what it carries as heat in cables and transformers. These grid losses are normal, and the grid operator buys that electricity itself. Imbalance is something else: a difference from the programme given to TenneT.',
         },
         {
           q: 'Nationally there is enough production for the consumption, but a transformer in an industrial area is full. How can that be?',
@@ -1762,12 +1774,16 @@ export default {
       said: 'What engineers say: “We don’t sell a single kWh. We move it, we connect, and we fix it when it breaks.”',
       recall: [
         {
-          q: 'A grid operator has 2 million customers. Together they were without power for 50 million customer minutes in a year. How many minutes was the average customer without power?',
-          number: 25,
-          tolerance: 0.5,
-          unit: 'min',
-          hint: 'Divide the total customer minutes by the number of customers.',
-          why: '50,000,000 / 2,000,000 = 25 minutes. Dividing the total by the number of customers gives the outage minutes per customer.',
+          q: 'A resident was without power for a whole afternoon last year after a digger hit her street cable. She says the operator’s figure of about twenty minutes a year cannot be right. What do you answer?',
+          options: [
+            'Both fit, since damage by a digger stays out of the figure, just like planned work',
+            'Both fit, since the figure is an average across customers, many of whom had no outage',
+            'She is right, since the figure is the longest a customer may be without power in a year',
+            'She is right, since one outage like hers would lift the average far above that figure',
+          ],
+          answer: 'Both fit, since the figure is an average across customers, many of whom had no outage',
+          hint: 'Think about how that yearly figure is put together.',
+          why: 'The outage minutes are an average: the customer minutes of a year divided by all customers. Many customers had no outage at all, so a few long ones fit with a low average. Damage by a digger does count, and planned work comes on top.',
         },
         {
           q: 'A customer thinks her regional grid operator charges too much, and she cannot switch to another one. Who decides how much the operator may earn?',
@@ -1791,7 +1807,7 @@ export default {
           options: [
             'Energy suppliers, who may sell it if the ACM agrees',
             'Provinces and municipalities; by law they cannot sell it to private owners',
-            'Foreign banks and funds, who may sell it to any private buyer',
+            'Foreign banks and investment funds, who may sell it on to any private buyer',
             'TenneT, which decides on any sale',
           ],
           answer: 'Provinces and municipalities; by law they cannot sell it to private owners',

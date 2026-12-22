@@ -109,12 +109,16 @@ export default {
       said: 'Wat engineers zeggen: “Kijk niet naar de kWh, kijk naar de piek. Het jaartotaal interesseert de kabel niks.”',
       recall: [
         {
-          q: 'Een warmtepomp trekt 3 kW en draait op een koude dag 8 uur. Hoeveel energie gebruikt hij, in kWh?',
-          number: 24,
-          tolerance: 0.5,
-          unit: 'kWh',
-          hint: 'Energie is vermogen maal tijd: kW maal uur.',
-          why: 'Energie = vermogen × tijd = 3 kW × 8 uur = 24 kWh.',
+          q: 'Een installateur wil het verwarmingselement in een elektrische boiler vervangen door een element met veel meer vermogen. Er moet evenveel water warm worden en warmteverlies telt niet mee. Wat verandert er?',
+          options: [
+            'Bij het opwarmen vraagt hij meer kW, dus kost een vulling nu veel meer kWh',
+            'Bij het opwarmen vraagt hij ongeveer evenveel kW, want het water is gelijk, maar korter',
+            'Bij het opwarmen vraagt hij meer kW, gedurende kortere tijd, voor ongeveer evenveel kWh',
+            'Over de dag vraagt hij minder kW, want hij is eerder klaar en de zekering krijgt lucht',
+          ],
+          answer: 'Bij het opwarmen vraagt hij meer kW, gedurende kortere tijd, voor ongeveer evenveel kWh',
+          hint: 'Vraag je af wat het water nodig heeft, en wat de kabel merkt zolang het element aan staat.',
+          why: 'Energie is vermogen maal tijd. Het water vraagt evenveel energie, dus een zwaarder element trekt korter meer kW. De aansluiting merkt de kW op dat moment, de rekening telt de kWh.',
         },
         {
           q: 'Een huis heeft een aansluiting van 3 × 25 A. De bewoner vraagt wat bepaalt hoeveel hij op één moment kan trekken. Wat zeg je?',
@@ -1007,10 +1011,10 @@ export default {
           options: [
             'Ze worden twee keer zo klein, want het verlies volgt de stroom die halveert',
             'Ze blijven gelijk, want het vermogen en de kabels blijven gelijk',
-            'Ze worden ongeveer vier keer zo klein, want het verlies volgt het kwadraat van de stroom',
+            'Ze worden zo’n vier keer zo klein, want de stroom telt in het kwadraat',
             'Ze worden twee keer zo groot, want de spanning wordt twee keer zo hoog',
           ],
-          answer: 'Ze worden ongeveer vier keer zo klein, want het verlies volgt het kwadraat van de stroom',
+          answer: 'Ze worden zo’n vier keer zo klein, want de stroom telt in het kwadraat',
           hint: 'Dubbele spanning halveert de stroom, en verliezen gaan met het kwadraat van de stroom.',
           why: 'Dubbele spanning halveert de stroom, en de warmte die in een kabel verloren gaat groeit met het kwadraat van de stroom. De verliezen worden dus ongeveer vier keer zo klein, niet twee keer.',
         },
@@ -1033,8 +1037,8 @@ export default {
         },
         {
           q: 'Een collega vraagt waarom we niet gewoon 230 V door het hele land sturen, want hoogspanning lijkt een stuk gevaarlijker. Wat antwoord je?',
-          options: ['Hoogspanning is veiliger voor wie onder de lijnen woont', 'Bij hoge spanning loopt er minder stroom, dus gaat er veel minder warmte in de kabels verloren', 'Kabels voor hoge spanning zijn goedkoper dan kabels voor lage spanning', 'Woningen hebben hoge spanning nodig voor hun apparaten'],
-          answer: 'Bij hoge spanning loopt er minder stroom, dus gaat er veel minder warmte in de kabels verloren',
+          options: ['Hoogspanning is veiliger voor wie onder de lijnen woont', 'Bij hoge spanning loopt er minder stroom, dus minder warmteverlies', 'Kabels voor hoge spanning zijn goedkoper dan kabels voor lage spanning', 'Woningen hebben hoge spanning nodig voor hun apparaten'],
+          answer: 'Bij hoge spanning loopt er minder stroom, dus minder warmteverlies',
           why: 'Hetzelfde vermogen vraagt bij hogere spanning minder stroom, en het verlies volgt het kwadraat van de stroom. Daarom reist stroom op hoge spanning.',
         },
         {
@@ -1200,12 +1204,16 @@ export default {
       said: 'Wat engineers zeggen: “We hebben station 7 teruggevoed vanuit de andere helft van de ring. Het defecte stuk is vrijgeschakeld.”',
       recall: [
         {
-          q: 'In een nieuwbouwwijk staat een netstation met een transformator van 400 kVA. De planners rekenen met 2 kVA piekbelasting per woning. Hoeveel woningen kan hij hooguit voeden, zonder marge voor groei?',
-          number: 200,
-          tolerance: 5,
-          unit: 'woningen',
-          hint: 'Deel het vermogen van de transformator door de piek per woning.',
-          why: '400 / 2 = 200 woningen, nog zonder marge voor groei.',
+          q: 'Een graafmachine raakt een van de straatkabels die uit een netstation komen, en de huizen aan die kabel vallen uit. Wat gebeurt er in de regel met een straat aan een andere kabel van hetzelfde station?',
+          options: [
+            'Die houdt stroom, want de kapotte kabel heeft een eigen zekering in het station',
+            'Die houdt stroom, want het openpunt van de ring sluit en voedt die van elders',
+            'Die valt ook uit, want de twee kabels delen samen één zekering in het station',
+            'Die valt ook uit, want de ring moet eerst worden omgeschakeld voor er stroom is',
+          ],
+          answer: 'Die houdt stroom, want de kapotte kabel heeft een eigen zekering in het station',
+          hint: 'Denk na over hoe het station zijn stroom over de straten verdeelt.',
+          why: 'Het LS-rek in een netstation heeft zekeringen voor elke uitgaande straatkabel, dus een fout op één kabel zet alleen die kabel uit. De MS-ring en zijn openpunt spelen bij een storing in een straatkabel geen rol.',
         },
         {
           q: 'Een monteur opent het netstation in een woonstraat. Wat verwacht hij daarin te vinden?',
@@ -1392,12 +1400,16 @@ export default {
           why: 'Een leverancier is vaak de balanceringsverantwoordelijke (BRP). Afwijken van het opgegeven programma is onbalans, en de BRP betaalt de onbalansprijs. Het verschil wordt wel opgevangen, maar met reserves die geld kosten, en dat betaalt de BRP.',
         },
         {
-          q: 'Een regionaal net brengt per jaar 20.000 GWh naar zijn klanten en verliest daarbij 3,5%. Hoeveel GWh moet de netbeheerder bijkopen om dat te dekken?',
-          number: 700,
-          tolerance: 5,
-          unit: 'GWh',
-          hint: 'Neem het genoemde percentage van het getransporteerde volume.',
-          why: '20.000 GWh × 0,035 = 700 GWh.',
+          q: 'De jaarcijfers van een regionaal net laten zien dat er bij de meters van de klanten minder stroom aankomt dan erin ging. De apparatuur is in orde. Hoe leg je dat verschil uit aan een nieuwe collega?',
+          options: [
+            'Een fout, want een goed net geeft door wat erin gaat, dus iemand tapt stroom af',
+            'Normaal, want een deel blijft in de kabels zitten en komt later weer vrij',
+            'Een fout, want dit is onbalans, dus een leverancier gaf TenneT een verkeerd programma',
+            'Normaal, want onderweg gaat een deel als warmte verloren in kabels en trafo’s',
+          ],
+          answer: 'Normaal, want onderweg gaat een deel als warmte verloren in kabels en trafo’s',
+          hint: 'Denk na over wat er in een kabel gebeurt terwijl er stroom doorheen loopt.',
+          why: 'Elk net verliest een paar procent van wat het transporteert als warmte in kabels en transformatoren. Die netverliezen zijn normaal, en de netbeheerder koopt die stroom zelf in. Onbalans is iets anders: een verschil met het programma dat aan TenneT is opgegeven.',
         },
         {
           q: 'Landelijk is er genoeg productie voor het verbruik, maar een transformator in een industriegebied zit vol. Hoe kan dat?',
@@ -1762,12 +1774,16 @@ export default {
       said: 'Wat engineers zeggen: “We verkopen geen enkele kWh. We transporteren het, we sluiten aan, en we repareren het als het stukgaat.”',
       recall: [
         {
-          q: 'Een netbeheerder heeft 2 miljoen klanten. Samen zaten ze in een jaar 50 miljoen klantminuten zonder stroom. Hoeveel minuten zat een gemiddelde klant zonder stroom?',
-          number: 25,
-          tolerance: 0.5,
-          unit: 'min',
-          hint: 'Deel het totaal aan klantminuten door het aantal klanten.',
-          why: '50.000.000 / 2.000.000 = 25 minuten. Het totaal delen door het aantal klanten geeft de uitvalminuten per klant.',
+          q: 'Een bewoner zat vorig jaar een hele middag zonder stroom nadat een graafmachine haar straatkabel raakte. Ze zegt dat het cijfer van de netbeheerder, zo’n twintig minuten per jaar, niet kan kloppen. Wat antwoord je?',
+          options: [
+            'Het kan allebei, want graafschade telt niet mee in dat cijfer, net als gepland werk',
+            'Het kan allebei, want het is een gemiddelde over klanten, van wie velen niets merkten',
+            'Ze heeft gelijk, want het cijfer is het maximum dat een klant per jaar zonder stroom mag zitten',
+            'Ze heeft gelijk, want zo’n lange storing zou het gemiddelde ver boven dat cijfer tillen',
+          ],
+          answer: 'Het kan allebei, want het is een gemiddelde over klanten, van wie velen niets merkten',
+          hint: 'Denk na over hoe dat jaarcijfer is opgebouwd.',
+          why: 'De uitvalminuten zijn een gemiddelde: de klantminuten van een jaar gedeeld door alle klanten. Veel klanten hadden geen storing, dus een paar lange passen bij een laag gemiddelde. Schade door een graafmachine telt wel mee, en gepland werk komt er nog bovenop.',
         },
         {
           q: 'Een klant vindt dat haar regionale netbeheerder te veel rekent, en ze kan niet overstappen naar een andere. Wie bepaalt hoeveel de netbeheerder mag verdienen?',
@@ -1791,7 +1807,7 @@ export default {
           options: [
             'Energieleveranciers, die mogen verkopen als de ACM instemt',
             'Provincies en gemeenten; volgens de wet mogen ze niet aan private partijen verkopen',
-            'Buitenlandse banken en fondsen, die aan een particuliere koper mogen verkopen',
+            'Buitenlandse banken en beleggingsfondsen, die aan een particuliere koper mogen verkopen',
             'TenneT, dat over een verkoop beslist',
           ],
           answer: 'Provincies en gemeenten; volgens de wet mogen ze niet aan private partijen verkopen',
@@ -2596,12 +2612,12 @@ export default {
         {
           q: 'Een waterzuivering stemt ermee in het pompen uit te stellen tot na de avondpiek, tegen een vergoeding van de netbeheerder. Welke maatregel is dit?',
           options: [
-            'Congestiemanagement: een klant wordt betaald om op de piek minder te gebruiken',
+            'Congestiemanagement: een klant wordt betaald om de piek te mijden',
             'Netverzwaring: de netbeheerder bouwt extra capaciteit bij het station',
             'Een wachtrij: de aanvraag wordt uitgesteld tot er capaciteit is',
             'Maatschappelijk prioriteren: projecten met een publiek doel gaan voor',
           ],
-          answer: 'Congestiemanagement: een klant wordt betaald om op de piek minder te gebruiken',
+          answer: 'Congestiemanagement: een klant wordt betaald om de piek te mijden',
           why: 'De installatie wordt betaald om haar gebruik uit de piek te halen, zodat er capaciteit vrijkomt op het bestaande net op het moment dat het vol zit. Verzwaren bouwt nieuwe capaciteit, een wachtrij stelt een aanvraag uit en prioriteren zet projecten in een volgorde.',
         },
         {
