@@ -205,7 +205,7 @@ export default {
       source: {"lesson":"eng.moulding.materials","quote":"Customers often allow a maximum, for example 10 to 25%, and some safety or medical parts none."},
       kind: "mc",
       q: "The specification of a medical customer allows no regrind in a part. Each shot of the mould carries a cold runner of 15 percent of the plastic. The planner suggests grinding the runners and adding 5 percent to the hopper, “well below the usual limit”. What is the right response?",
-      options: ["Accept: 5 percent is far below the usual 10 to 25 percent, so the customer will not notice any difference","Accept, but log every batch that contains regrind so that the customer can trace it","Refuse, because the grinder cannot make granules of the right size","Refuse: the specification allows none, so the runners are scrap, or a hot runner avoids them"],
+      options: ["Refuse: the specification allows none, so the runners are scrap, or a hot runner avoids them","Accept: 5 percent is far below the usual 10 to 25 percent, so the customer will not notice any difference","Accept, but log every batch that contains regrind so that the customer can trace it","Refuse, because the grinder cannot make granules of the right size"],
       answer: "Refuse: the specification allows none, so the runners are scrap, or a hot runner avoids them",
       why: "For this part the customer’s maximum is zero, so any regrind breaks the specification, however far below the usual limits for other parts it is. The runner waste is then scrapped, or avoided altogether with a hot runner. Logging it makes the breach traceable but does not remove it.",
     },

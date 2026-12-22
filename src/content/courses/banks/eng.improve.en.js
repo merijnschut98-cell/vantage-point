@@ -135,8 +135,8 @@ export default {
       options: [
         "Station 60, the end-of-line test, because it is the last chance to stop the housings before shipping",
         "Station 50, assembly, because a misplaced hole makes the parts fit badly and shows there",
-        "Station 20, where a position gauge on the hole would catch a worn fixture right after drilling",
         "The customer's incoming inspection, because that is where the defect was found and measured",
+        "Station 20, where a position gauge on the hole would catch a worn fixture right after drilling",
       ],
       answer: "Station 20, where a position gauge on the hole would catch a worn fixture right after drilling",
       why: "The escape point is the place nearest the cause where the defect should have been caught: right after the drilling at station 20. Catching it at station 60 is later, so more bad parts and more value are lost, and the customer is not a check at all. Fixing the end test alone leaves the cause unseen for longer than necessary.",

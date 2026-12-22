@@ -513,9 +513,9 @@ export default {
       kind: 'mc',
       q: 'A food group with four plants plans a new MES. The plants work quite differently from one another, and the group has no experience with this system. When does starting with a pilot plant pay off most?',
       options: [
+        'When the first plant can teach lessons that still change the plan for the three others',
         'When the four plants must switch over in the same weekend anyway, so the pilot is merely a rehearsal',
         'When the group wants to avoid temporary links between the old and the new system',
-        'When the first plant can teach lessons that still change the plan for the three others',
         'When the first plant is the largest, because its volume proves that the system works for everyone',
       ],
       answer: 'When the first plant can teach lessons that still change the plan for the three others',
