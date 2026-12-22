@@ -21,7 +21,7 @@ export default {
           title: 'Four letters, one page',
           teach: [
             'OGSM, named in one line in the cascade topic, is a plan on one page. O is the Objective, G the Goals, S the Strategies and M the Measures. Together they answer four questions: what do we want, how will we know, which way do we go, and who does what?',
-            'OGSM is a practitioner method, and where it comes from is disputed. The Dutch authors of Businessplan op 1 A4 (Van Eck, Leenhouts and Tielen, 2012) trace it to management by objectives. We found no peer-reviewed study of OGSM itself. Use it as a way of working, not as a proven recipe.',
+            'OGSM is a practitioner method, and where it comes from is unclear: accounts name management by objectives, Japanese carmakers and Procter & Gamble. The Dutch authors of Businessplan op 1 A4 (2012) trace it to management by objectives. We found no peer-reviewed study of OGSM itself. Use it as a way of working, not as a proven recipe.',
           ],
           why: [
             'A long plan is rarely reread. One page forces the writers to decide what matters and lets a team see the whole plan at once.',
@@ -78,7 +78,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Made-up example.\n\nObjective: by the end of next year, customers choose us because we deliver what we promise.\n\nGoals: orders on the promised day from 82% to 92%. Complaints from 30 to 15 a month.\n\nStrategy 1: stabilise the two bottleneck machines before buying a third. Strategy 2: promise dates only from the real plan.\n\nDashboard for strategy 1: unplanned stop hours per week. For strategy 2: share of promised dates taken from the plan.\n\nAction, strategy 1: the maintenance lead tackles the most frequent fault by March.',
+            text: 'Made-up example.\n\nObjective: by the end of next year, customers choose us because we deliver what we promise.\n\nGoals: orders on the promised day from 82% to 92% by December next year. Delivery complaints from 30 to 15 a month by December next year.\n\nStrategy 1: stabilise the two bottleneck machines before buying a third. Strategy 2: promise dates only from the real plan.\n\nDashboard for strategy 1: unplanned stop hours per week. For strategy 2: share of promised dates taken from the plan.\n\nAction, strategy 1: the maintenance lead tackles the most frequent fault by March.\n\nAction, strategy 2: the planning lead gives dates only from the plan from 1 February.',
           },
           ask: ['r3', 'c2'],
         },
@@ -86,16 +86,16 @@ export default {
       said: 'What you hear in projects: “We have an OGSM. Which of these lines did you actually choose?”',
       recall: [
         {
-          q: 'What do the four letters of OGSM stand for?',
-          options: ['Overview, Growth, Steering, Measurement', 'Objective, Goals, Strategies, Measures', 'Objective, Goals, Standards, Monitoring', 'Outcomes, Gaps, Solutions, Milestones'],
-          answer: 'Objective, Goals, Strategies, Measures',
-          why: 'What you want in words, how you know in numbers, which way you go, and how you act and track it.',
+          q: 'Which question does the S of OGSM answer?',
+          options: ['How will we know that we got there?', 'Which way do we choose to get there?', 'Who does what, and by which date?', 'What do we want to reach in the end?'],
+          answer: 'Which way do we choose to get there?',
+          why: 'O says what we want, G how we know, S which way we go and M who does what.',
         },
         {
           q: 'Which line works best as the Objective of a plant’s page?',
           kind: 'best',
-          options: ['Deliver 92% of all orders on the promised day in December', 'Be the supplier customers trust to deliver as agreed', 'Buy a new machine and train every operator in using it', 'Carry on with our daily work as well as we can manage'],
-          answer: 'Be the supplier customers trust to deliver as agreed',
+          options: ['Deliver 92% of all orders on the promised day in December', 'Be the supplier customers trust to deliver as was agreed', 'Buy a new machine and train every operator in using it', 'Carry on with our daily work as well as we can manage'],
+          answer: 'Be the supplier customers trust to deliver as was agreed',
           close: 'Deliver 92% of all orders on the promised day in December',
           why: 'The Objective states the direction in words. The percentage is useful, but it belongs under Goals.',
         },
@@ -127,14 +127,14 @@ export default {
         },
         {
           q: 'A page lists “work safely” as a Strategy. Why does the authors’ test reject it?',
-          options: ['It has no number, so it cannot be put on the page', 'Nobody would pick the opposite, so it chooses nothing', 'Safety belongs to the law and never to a plant’s plan', 'It is too short to tell the operators what they must do'],
+          options: ['It has no number, so it cannot be put on the page', 'Nobody would pick the opposite, so it chooses nothing', 'Safety is a daily KPI, so it may never be on the page', 'It is too short to tell the operators what they must do'],
           answer: 'Nobody would pick the opposite, so it chooses nothing',
           why: 'Strategies need no number. They need a real alternative.',
         },
         {
           q: 'Put these lines in the order of the page: O, G, S, M.',
           kind: 'order',
-          items: ['Be the supplier customers trust', 'Orders on time from 82% to 92%', 'Stabilise two machines before buying a third', 'Maintenance lead: tackle the top fault by March'],
+          items: ['Be the supplier customers trust', 'Orders on time from 82% to 92% by December', 'Stabilise two machines before buying a third', 'Maintenance lead: tackle the top fault by March'],
           why: 'Direction, proof, route, then who acts.',
         },
       ],
@@ -175,7 +175,7 @@ export default {
       pre: [
         {
           q: 'A team starts its OGSM by listing all current projects and adding them up. What is the main risk?',
-          options: ['The page will have too little text to be understood', 'The plan describes current work instead of the aim', 'The team will finish the page sooner than planned', 'The projects cannot be given a budget on one page'],
+          options: ['The page will have too little text to be understood', 'The plan describes current work instead of the aim', 'The team will set its Goals far too high to reach', 'The projects cannot be given a budget on one page'],
           answer: 'The plan describes current work instead of the aim',
           why: 'Start from where you want to stand. Then ask which work gets you there.',
         },
@@ -241,7 +241,7 @@ export default {
           id: 'lower',
           title: 'One level lower',
           teach: [
-            'A department can take a Strategy from the page above as its own Objective and write its own page. This is the hoshin idea from the cascade topic: the means of one level become the objectives of the next.\n\nLet the department answer back, as in catchball, before the page is fixed.',
+            'A department can take a Strategy from the page above as its own Objective and write its own page. This is the idea behind hoshin kanri, taught in full at level 3 of the cascade topic: the means of one level become the objectives of the next.\n\nLet the department answer back, as in catchball, before the page is fixed.',
           ],
           why: [
             'This keeps a line of sight: each lower page can point to the line above it that it serves. The reply shows what the level above could not see.',
@@ -283,15 +283,15 @@ export default {
         {
           q: 'All actions under a Strategy are done, but its number has not moved. What is the best response?',
           kind: 'best',
-          options: ['Report the Strategy as completed, since the list is done', 'Add more actions of the same kind to push harder', 'Ask why, and change the actions or the Strategy', 'Replace the number with one that did move this month'],
-          answer: 'Ask why, and change the actions or the Strategy',
+          options: ['Report the Strategy as completed, since the list is done', 'Add more actions of the same kind to push harder', 'Ask why, and then change the actions or the Strategy', 'Replace the number with one that did move this month'],
+          answer: 'Ask why, and then change the actions or the Strategy',
           close: 'Add more actions of the same kind to push harder',
           why: 'Done actions without an effect are information about the route. More of the same assumes the route is right.',
         },
         {
           q: 'How does a plant page connect to a maintenance page?',
-          options: ['Maintenance copies the plant Objective and Goals word for word', 'A plant Strategy can become the Objective of maintenance', 'Maintenance writes its page first and the plant adds it up', 'The two pages stay separate and meet in the yearly budget'],
-          answer: 'A plant Strategy can become the Objective of maintenance',
+          options: ['Maintenance copies the plant Objective and Goals word for word', 'Maintenance turns a route chosen by the plant into its own aim', 'Maintenance writes its page first and the plant adds it up', 'The two pages stay separate and meet in the yearly budget'],
+          answer: 'Maintenance turns a route chosen by the plant into its own aim',
           why: 'The route chosen above becomes the aim below, with its own Goals and Strategies.',
         },
       ],
@@ -310,13 +310,13 @@ export default {
           why: 'It rules out a route someone might well have proposed.',
         },
         {
-          q: 'Match each line of a maintenance page to the part of the page it belongs to.',
+          q: 'Match each line of a warehouse page to the part of the page it belongs to.',
           kind: 'match',
           pairs: [
-            ['Keep the line running when production needs it', 'Objective'],
-            ['Stop hours from 14 to 7 by September', 'Goals'],
-            ['Remove causes instead of repairing faster', 'Strategies'],
-            ['Sam walks the line with operators on Friday', 'Measures'],
+            ['Orders leave complete on the first try', 'Objective'],
+            ['Picking errors from 3% to 1% by June', 'Goals'],
+            ['Fix the locations before adding scanners', 'Strategies'],
+            ['Lena relabels aisle 4 by 15 March', 'Measures'],
           ],
           why: 'Direction, proof, route, then a named action.',
         },
@@ -358,7 +358,7 @@ export default {
       pre: [
         {
           q: 'A team has one stubborn fault and nobody knows the cause. Which page helps most to start?',
-          options: ['An OGSM, to set the direction for the team’s year', 'A strategy map, to link the aims of the whole firm', 'An A3, to work through that one problem in steps', 'A KPI board, to show the fault count every morning'],
+          options: ['An OGSM, to set the direction for the team’s year', 'A strategy map, to link the aims of the firm', 'An A3, to work through that one problem in steps', 'A KPI board, to show the fault count every morning'],
           answer: 'An A3, to work through that one problem in steps',
           why: 'With an unknown cause, the first job is to find it. A plan of strategies would be guessing.',
         },
@@ -368,7 +368,7 @@ export default {
           id: 'three',
           title: 'Three one-pagers',
           teach: [
-            'An OGSM answers: what do we choose, and who does what? A strategy map (Kaplan and Norton, 2004) answers: how do our aims help cause one another, from people and process up to money? The KPI module teaches it. An A3 takes one problem: current state, causes, countermeasures and follow-up.',
+            'An OGSM answers: what do we choose, and who does what? A strategy map (Kaplan and Norton, 2004) answers: how do our aims lead to one another, from people and process, via customers, up to money? The KPI module teaches it. A problem-solving A3 takes one problem: current state, target, causes, countermeasures, plan and follow-up.',
             'The X-matrix from the cascade topic is a fourth form. It links long-term and yearly objectives, priorities, figures and owners on one sheet, which suits a plant that already cascades across several departments.',
           ],
           why: [
@@ -413,7 +413,7 @@ export default {
           id: 'kpis',
           title: 'OGSM next to the KPIs',
           teach: [
-            'The page is for what must change. The daily KPIs, such as safety or quality, keep running on their own boards. As our advice, do not copy the whole board onto the page.\n\nA figure belongs on the page if a chosen Strategy is meant to move it. A Strategy with a new, unknown method may need a learning goal first.',
+            'The page is for what must change. The daily KPIs, such as safety or quality, keep running on their own boards. As our advice, do not copy the whole board onto the page.\n\nA figure belongs on the page if a chosen Strategy is meant to move it. A Strategy with a new, unknown method may need a learning goal first, as in level 3 of the first topic.',
           ],
           why: [
             'A page filled with every routine figure no longer shows the choices. Readers cannot tell what deserves extra hours.',
@@ -441,12 +441,12 @@ export default {
           why: 'The open question is cause and effect. Listing both views on a plan leaves the argument where it was.',
         },
         {
-          q: 'A client wants an OGSM for a leak whose cause is unknown. What is the best reply?',
+          q: 'A department of 50 asks for an OGSM. Its real trouble is one defect that keeps returning. What is the best advice?',
           kind: 'best',
-          options: ['“Good idea, we’ll list five Strategies against the leak.”', '“Start with an A3 on the cause, then see what to plan.”', '“A strategy map will show where the leak comes from.”', '“Set a Goal of zero leaks and the team will find a way.”'],
-          answer: '“Start with an A3 on the cause, then see what to plan.”',
-          close: '“Set a Goal of zero leaks and the team will find a way.”',
-          why: 'Choosing Strategies before the cause is known is guessing. A hard goal without a known method is weak support.',
+          options: ['“With 50 people an OGSM is the right size, so let’s fill it in.”', '“Work that defect through on an A3, whatever your headcount.”', '“Split into small teams and let each write its own OGSM.”', '“Draw a strategy map first, since the department is large.”'],
+          answer: '“Work that defect through on an A3, whatever your headcount.”',
+          close: '“With 50 people an OGSM is the right size, so let’s fill it in.”',
+          why: 'The kind of question picks the page. Headcount alone does not.',
         },
         {
           q: 'A page has clear Goals and actions, but the team had no say and thinks the Goals are absurd. Which condition from goal-setting research is missing?',
@@ -455,9 +455,9 @@ export default {
           why: 'Difficult goals help when people are committed to them. A clear number that nobody accepts does not give that.',
         },
         {
-          q: 'Which figure belongs on the OGSM page of a packing department?',
-          options: ['Every safety and quality figure on its daily board', 'The one that a chosen Strategy is meant to move', 'Each figure that head office has asked for before', 'Whichever figure looked best over the last quarter'],
-          answer: 'The one that a chosen Strategy is meant to move',
+          q: 'A packing department chose “pack right the first time” as Strategy 2. Which figure belongs on its page?',
+          options: ['Every safety and quality figure the team already tracks', 'The count of damaged boxes Strategy 2 aims to bring down', 'Each figure that head office has ever asked this team for', 'Whichever figure has looked the best over the last quarter'],
+          answer: 'The count of damaged boxes Strategy 2 aims to bring down',
           why: 'The page shows the change you chose. Routine figures stay on their boards.',
         },
       ],
@@ -474,19 +474,19 @@ export default {
           why: 'Direction, cause between aims, one problem, and alignment across departments.',
         },
         {
-          q: 'Which questions test a page against goal-setting research? Choose all correct answers.',
+          q: 'Which observations support a Goal, going by goal-setting research? Choose all correct answers.',
           kind: 'all',
-          options: ['Do the people accept this Goal?', 'Can they reach it with their skills and means?', 'Do they see their progress in time?', 'Does the page use the house colours?', 'Are there as many Goals as Strategies?'],
-          answers: ['Do the people accept this Goal?', 'Can they reach it with their skills and means?', 'Do they see their progress in time?'],
+          options: ['The team was heard before the Goal was set', 'The crew has the tools and training for it', 'A weekly figure shows them how far they are', 'The page is printed in the official house colours', 'There are as many Goals as Strategies'],
+          answers: ['The team was heard before the Goal was set', 'The crew has the tools and training for it', 'A weekly figure shows them how far they are'],
           why: 'Commitment, ability and feedback come from the research. Layout and equal counts do not.',
         },
         {
           q: 'A Strategy asks a team to use a method that is new to everyone. What is the best first Goal?',
           kind: 'best',
-          options: ['A hard output figure from the first week on', 'Find out by June which way of working does it', 'No goal at all until the method is fully known', 'The same figure as an experienced team has'],
-          answer: 'Find out by June which way of working does it',
+          options: ['A hard output figure from the first week on', 'Find out by June which way of working works', 'No goal at all until the method is fully known', 'The same figure as an experienced team has'],
+          answer: 'Find out by June which way of working works',
           close: 'No goal at all until the method is fully known',
-          why: 'A learning goal suits a new task. It still has a date and a result you can check.',
+          why: 'As in level 3 of the first topic, a learning goal suits a new task. It still has a date and a result you can check.',
         },
       ],
       situation: {
@@ -513,7 +513,7 @@ export default {
       },
       sayIt: 'Explain in 60 seconds when you would use an OGSM and when an A3 or a strategy map.',
       terms: [
-        { term: 'A3', def: 'A one-sheet way to work through one problem: state, causes, countermeasures, follow-up.' },
+        { term: 'A3', def: 'One problem on one sheet: state, target, causes, countermeasures, plan, follow-up.' },
         { term: 'Strategy map', def: 'A drawing of how objectives are assumed to cause one another.' },
         { term: 'Commitment', def: 'People’s resolve to reach a goal; goal-setting research names it as a condition.' },
       ],
@@ -526,7 +526,7 @@ export default {
       pre: [
         {
           q: 'A consultant writes a client’s OGSM alone and it looks excellent. What is the biggest risk?',
-          options: ['The page is too short for head office to approve', 'The people who must act do not treat it as theirs', 'The client has no printer for a sheet of that size', 'The Objective will use different words than usual'],
+          options: ['The page is too short for head office to approve', 'The people who must act do not treat it as theirs', 'The page will be judged on layout instead of content', 'The Objective will use different words than usual'],
           answer: 'The people who must act do not treat it as theirs',
           why: 'Goals work better when people are committed to them. A page handed over gives little reason to be.',
         },
@@ -564,7 +564,7 @@ export default {
           id: 'rhythm',
           title: 'A page without a rhythm',
           teach: [
-            'A page that is written in January and opened in December is a poster. Agree before you start when the dashboard is reviewed, by whom, and what may change.\n\nThen weigh how a red figure is received. If it brings blame, people learn to report green. The module on meeting rhythm covers the meetings.',
+            'A page that is written in January and opened in December is a poster. Agree before you start when the dashboard is reviewed, by whom, and what may change.\n\nThen weigh how a red figure is received. If it brings blame, people can learn to report green. The module on meeting rhythm covers the meetings.',
           ],
           why: [
             'Goal-setting research names feedback as a condition. Without a review there is little of it, and the page cannot be corrected while it matters.',
@@ -578,7 +578,7 @@ export default {
           id: 'proof',
           title: 'Honest about the evidence',
           teach: [
-            'When a client calls OGSM “proven”, ask which study, and say what you know. We found no peer-reviewed study of OGSM. Many users make it popular, not proven.\n\nParts of it have better support: research on specific goals with commitment and feedback. That supports those habits, not the page as a whole.',
+            'When a client calls OGSM “proven”, ask which study, and say what you know. The Dutch authors themselves call it proven, but we found no peer-reviewed study of OGSM. Many users make it popular, not proven.\n\nParts of it have better support: research on specific goals with commitment and feedback. That supports those habits, not the page as a whole.',
           ],
           why: [
             'A promise you cannot back comes back to you when results lag. An honest answer keeps room to change the page without anyone losing face.',
@@ -622,14 +622,14 @@ export default {
         {
           q: 'Every Goal on a page is owned by “the management team”. What is the best advice?',
           kind: 'best',
-          options: ['Name one owner per Goal who can act and helped shape it', 'Leave it, since managers are jointly responsible anyway', 'Give all Goals to the quality manager, who keeps the page', 'Add a column showing which meeting will discuss each Goal'],
-          answer: 'Name one owner per Goal who can act and helped shape it',
+          options: ['Agree with them who takes each Goal and has room to act', 'Leave it, since managers are jointly responsible anyway', 'Give all Goals to the quality manager, who keeps the page', 'Add a column showing which meeting will discuss each Goal'],
+          answer: 'Agree with them who takes each Goal and has room to act',
           close: 'Add a column showing which meeting will discuss each Goal',
           why: 'A meeting discusses but does not act. A keeper of the page usually cannot move the Goals.',
         },
         {
           q: 'All figures on a dashboard have been green for months while customers complain more. What should you check first?',
-          options: ['Whether a red figure can be reported without being blamed', 'Whether the page is printed large enough for the meeting room', 'Whether more figures can be added to fill the empty space', 'Whether the Objective can be worded in a more inspiring way'],
+          options: ['Whether a red figure can be reported without being blamed', 'Whether the targets were set too low at the start', 'Whether customers now expect more than they did before', 'Whether the Objective can be worded in a more inspiring way'],
           answer: 'Whether a red figure can be reported without being blamed',
           why: 'Constant green beside a worsening result suggests the figures or the reporting. Fear of blame is one possible cause to rule out.',
         },
@@ -644,8 +644,8 @@ export default {
         {
           q: 'Which question tests best whether a page can still steer?',
           kind: 'best',
-          options: ['“Does every box on the page have some text in it?”', '“Has everyone in the company received a copy by now?”', '“What result would make you change one of these?”', '“Would you say the Objective sounds ambitious enough?”'],
-          answer: '“What result would make you change one of these?”',
+          options: ['“Does every box on the page have some text in it?”', '“Has everyone in the company received a copy by now?”', '“What kind of result would make you change a line?”', '“Would you say the Objective sounds ambitious enough?”'],
+          answer: '“What kind of result would make you change a line?”',
           close: '“Would you say the Objective sounds ambitious enough?”',
           why: 'A page that no result could change is not steering anything.',
         },

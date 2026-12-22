@@ -10,8 +10,8 @@ export default {
       pre: [
         {
           q: 'Een pagina heeft vier kopjes: Objective, Goals, Strategies en Measures. Wat hoort onder Goals?',
-          options: ['Een zin over waar de fabriek wil staan', 'Cijfers die tonen of dat is bereikt', 'De keuzes over hoe de fabriek daar komt', 'De acties, met een naam en een datum erbij'],
-          answer: 'Cijfers die tonen of dat is bereikt',
+          options: ['Een zin over waar de fabriek wil staan', 'Cijfers die tonen of dat ook is bereikt', 'De keuzes over hoe de fabriek daar komt', 'De acties, met een naam en een datum erbij'],
+          answer: 'Cijfers die tonen of dat ook is bereikt',
           why: 'De Objective zegt het in woorden. De Goals maken er cijfers van die je kunt controleren.',
         },
       ],
@@ -20,8 +20,8 @@ export default {
           id: 'letters',
           title: 'Vier letters, één pagina',
           teach: [
-            'OGSM, in het onderwerp cascade in één regel genoemd, is een plan op één pagina. O is de Objective (het doel in woorden), G de Goals, S de Strategies en M de Measures. Samen beantwoorden ze vier vragen: wat willen we, hoe weten we het, welke weg nemen we en wie doet wat?',
-            'OGSM is een praktijkmethode, en over de oorsprong bestaat onenigheid. De Nederlandse auteurs van Businessplan op 1 A4 (Van Eck, Leenhouts en Tielen, 2012) herleiden het tot sturen op doelstellingen (MBO). Wij vonden geen collegiaal getoetst onderzoek naar OGSM zelf. Gebruik het als werkwijze, niet als bewezen recept.',
+            'OGSM, in het onderwerp cascade in één regel genoemd, is een plan op één pagina. O is de Objective, G de Goals, S de Strategies en M de Measures. Samen beantwoorden ze vier vragen: wat willen we, hoe weten we het, welke weg nemen we en wie doet wat?',
+            'OGSM is een praktijkmethode, en waar het vandaan komt is onduidelijk: bronnen noemen sturen op doelstellingen (MBO), Japanse autofabrikanten en Procter & Gamble. De Nederlandse auteurs van Businessplan op 1 A4 (2012) herleiden het tot MBO. Wij vonden geen collegiaal getoetst onderzoek naar OGSM zelf. Gebruik het als werkwijze, niet als bewezen recept.',
           ],
           why: [
             'Een lang plan wordt zelden herlezen. Eén pagina dwingt de schrijvers te beslissen wat ertoe doet en laat een team het hele plan in één keer zien.',
@@ -78,7 +78,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Verzonnen voorbeeld.\n\nObjective: eind volgend jaar kiezen klanten ons omdat we leveren wat we beloven.\n\nGoals: orders op de beloofde dag van 82% naar 92%. Klachten van 30 naar 15 per maand.\n\nStrategie 1: de twee knelpuntmachines stabiel krijgen voor we een derde kopen. Strategie 2: alleen datums beloven uit de echte planning.\n\nDashboard bij strategie 1: uren ongeplande stilstand per week. Bij strategie 2: deel van de beloofde datums dat uit de planning komt.\n\nActie bij strategie 1: de onderhoudsleider pakt voor maart de meest voorkomende storing aan.',
+            text: 'Verzonnen voorbeeld.\n\nObjective: eind volgend jaar kiezen klanten ons omdat we leveren wat we beloven.\n\nGoals: orders op de beloofde dag van 82% naar 92% in december volgend jaar. Klachten over levering van 30 naar 15 per maand in december volgend jaar.\n\nStrategie 1: de twee knelpuntmachines stabiel krijgen voor we een derde kopen. Strategie 2: alleen datums beloven uit de echte planning.\n\nDashboard bij strategie 1: uren ongeplande stilstand per week. Bij strategie 2: deel van de beloofde datums dat uit de planning komt.\n\nActie bij strategie 1: de onderhoudsleider pakt voor maart de meest voorkomende storing aan.\n\nActie bij strategie 2: de planningsleider geeft vanaf 1 februari alleen datums uit de planning.',
           },
           ask: ['r3', 'c2'],
         },
@@ -86,23 +86,23 @@ export default {
       said: 'Wat je hoort in projecten: “We hebben een OGSM. Welke van deze regels heb je echt gekozen?”',
       recall: [
         {
-          q: 'Waar staan de vier letters van OGSM voor?',
-          options: ['Overview, Growth, Steering, Measurement', 'Objective, Goals, Strategies, Measures', 'Objective, Goals, Standards, Monitoring', 'Outcomes, Gaps, Solutions, Milestones'],
-          answer: 'Objective, Goals, Strategies, Measures',
-          why: 'Wat je wilt in woorden, hoe je het weet in cijfers, welke weg je neemt en hoe je handelt en volgt.',
+          q: 'Welke vraag beantwoordt de S van OGSM?',
+          options: ['Hoe weten we dat we er zijn?', 'Welke weg kiezen we om er te komen?', 'Wie doet wat, en voor welke datum?', 'Wat willen we uiteindelijk bereiken?'],
+          answer: 'Welke weg kiezen we om er te komen?',
+          why: 'O zegt wat we willen, G hoe we het weten, S welke weg we nemen en M wie wat doet.',
         },
         {
           q: 'Wat is de beste Objective voor de pagina van een fabriek?',
           kind: 'best',
-          options: ['In december 92% van alle orders op de beloofde dag leveren', 'De leverancier zijn op wie klanten kunnen rekenen', 'Een nieuwe machine kopen en iedere operator erop opleiden', 'Ons dagelijks werk blijven doen zo goed als het ons lukt'],
-          answer: 'De leverancier zijn op wie klanten kunnen rekenen',
+          options: ['In december 92% van alle orders op de beloofde dag leveren', 'De leverancier zijn waar klanten altijd op kunnen rekenen', 'Een nieuwe machine kopen en iedere operator erop opleiden', 'Ons dagelijks werk blijven doen zo goed als het ons lukt'],
+          answer: 'De leverancier zijn waar klanten altijd op kunnen rekenen',
           close: 'In december 92% van alle orders op de beloofde dag leveren',
           why: 'De Objective geeft de richting in woorden. Het percentage is nuttig, maar hoort onder Goals.',
         },
         {
           q: 'Welke regel is een Strategy in de zin van OGSM?',
-          options: ['Zorgen dat we aan elke klant goede kwaliteit leveren', 'Orders op tijd van 82% naar 92% brengen voor december', 'Winnen met betrouwbaar leveren, niet met lage prijs', 'Elke maandag om acht uur het planningsoverleg houden'],
-          answer: 'Winnen met betrouwbaar leveren, niet met lage prijs',
+          options: ['Zorgen dat we aan elke klant goede kwaliteit leveren', 'Orders op tijd van 82% naar 92% brengen voor december', 'Winnen met betrouwbaar leveren, niet met lagere prijs', 'Elke maandag om acht uur het planningsoverleg houden'],
+          answer: 'Winnen met betrouwbaar leveren, niet met lagere prijs',
           why: 'Ze kiest de ene route boven een andere die een verstandig bedrijf ook zou kunnen nemen.',
         },
         {
@@ -127,14 +127,14 @@ export default {
         },
         {
           q: 'Op een pagina staat “veilig werken” als Strategy. Waarom zakt die bij de toets van de auteurs?',
-          options: ['Er staat geen cijfer bij, dus kan het niet op de pagina', 'Niemand kiest het tegendeel, dus ze kiest niets', 'Veiligheid hoort bij de wet en nooit in een fabrieksplan', 'Ze is te kort om de operators te zeggen wat ze moeten doen'],
+          options: ['Er staat geen cijfer bij, dus kan het niet op de pagina', 'Niemand kiest het tegendeel, dus ze kiest niets', 'Veiligheid is een dag-KPI en mag daarom nooit op de pagina', 'Ze is te kort om de operators te zeggen wat ze moeten doen'],
           answer: 'Niemand kiest het tegendeel, dus ze kiest niets',
           why: 'Strategies hebben geen cijfer nodig. Ze hebben een echt alternatief nodig.',
         },
         {
           q: 'Zet deze regels in de volgorde van de pagina: O, G, S, M.',
           kind: 'order',
-          items: ['De leverancier zijn die klanten vertrouwen', 'Orders op tijd van 82% naar 92%', 'Twee machines stabiel krijgen voor een derde', 'Onderhoudsleider: topstoring aanpakken voor maart'],
+          items: ['De leverancier zijn die klanten vertrouwen', 'Orders op tijd van 82% naar 92% voor december', 'Twee machines stabiel krijgen voor een derde', 'Onderhoudsleider: topstoring aanpakken voor maart'],
           why: 'Richting, bewijs, route en dan wie handelt.',
         },
       ],
@@ -152,7 +152,7 @@ export default {
             'Alle elf projecten zijn belangrijk. Ik kan er geen minder belangrijk noemen.',
             'Cijfers beperken ons. De ambitie is groter dan een percentage.',
           ],
-          model: 'Ik snap het, elk project is om een reden gestart. Een route kiezen stopt de andere morgen niet, het laat zien waar je beste mensen eerst heen gaan. En het cijfer vervangt de ambitie niet, het vertelt ons in december of we dichterbij zijn. Zullen we het met twee projecten proberen?',
+          model: 'Ik snap het, elk project is om een reden gestart. Een route kiezen stopt de andere morgen niet, het laat zien waar je beste mensen eerst heen gaan. En het cijfer vervangt de ambitie niet, het vertelt ons in december of we dichterbij zijn. Zullen we het met twee projecten proberen en kijken welk Goal ze bewegen?',
           rubric: [
             'Erkent waarom de projecten en de ambitie bestaan',
             'Legt uit wat kiezen en cijfers toevoegen',
@@ -175,8 +175,8 @@ export default {
       pre: [
         {
           q: 'Een team begint zijn OGSM met alle lopende projecten op een rij te zetten. Wat is het grootste risico?',
-          options: ['De pagina krijgt te weinig tekst om te snappen', 'Het plan beschrijft het huidige werk, niet het doel', 'Het team is sneller klaar met de pagina dan gepland', 'De projecten passen niet met budget op één pagina'],
-          answer: 'Het plan beschrijft het huidige werk, niet het doel',
+          options: ['De pagina krijgt te weinig tekst om te snappen', 'Het plan beschrijft het werk van nu, niet het doel', 'Het team stelt zijn Goals veel te hoog om te halen', 'De projecten passen niet met budget op één pagina'],
+          answer: 'Het plan beschrijft het werk van nu, niet het doel',
           why: 'Begin bij waar je wilt staan. Vraag daarna welk werk je daar brengt.',
         },
       ],
@@ -185,7 +185,7 @@ export default {
           id: 'goals',
           title: 'Van O naar G',
           teach: [
-            'Begin bij het einde, niet bij de actielijst. Neem de Objective woord voor woord en vraag: hoe zouden we dat zien? “Vertrouwd om te leveren” kan blijken uit orders op de beloofde dag en uit klachten.\n\nOns advies: houd twee tot vier Goals, elk met het niveau nu, het niveau dat je wilt en een datum.',
+            'Begin bij het einde, niet bij de actielijst. Neem de Objective woord voor woord en vraag: hoe zouden we dat zien? “Klanten rekenen op onze levering” kan blijken uit orders op de beloofde dag en uit klachten.\n\nOns advies: houd twee tot vier Goals, elk met het niveau nu, het niveau dat je wilt en een datum.',
           ],
           why: [
             'Een actielijst beschrijft wat mensen al doen. Terugredeneren vanaf het doel laat zien wat ontbreekt en wat niets toevoegt.',
@@ -241,7 +241,7 @@ export default {
           id: 'lower',
           title: 'Een niveau lager',
           teach: [
-            'Een afdeling kan een Strategy van de pagina erboven als eigen Objective nemen en een eigen pagina schrijven. Dat is het hoshin-idee uit het onderwerp cascade: de middelen van het ene niveau worden de doelen van het volgende.\n\nLaat de afdeling antwoorden, zoals in catchball, voor de pagina vaststaat.',
+            'Een afdeling kan een Strategy van de pagina erboven als eigen Objective nemen en een eigen pagina schrijven. Dat is het idee achter hoshin kanri, dat niveau 3 van het onderwerp cascade volledig behandelt: de middelen van het ene niveau worden de doelen van het volgende.\n\nLaat de afdeling antwoorden, zoals in catchball, voor de pagina vaststaat.',
           ],
           why: [
             'Zo blijft de zichtlijn: elke lagere pagina kan de regel erboven aanwijzen die ze dient. Het antwoord laat zien wat het niveau erboven niet zag.',
@@ -269,8 +269,8 @@ export default {
         {
           q: 'Een team heeft negen goede Strategies en wil ze allemaal. Wat is de beste volgende stap?',
           kind: 'best',
-          options: ['Alle negen houden en elk een kleiner budget geven', 'Er een paar kiezen en noteren welke vervallen', 'Ze samenvoegen onder drie kopjes met alle negen eronder', 'De manager in stilte laten kiezen en de pagina mailen'],
-          answer: 'Er een paar kiezen en noteren welke vervallen',
+          options: ['Alle negen houden en elk een kleiner budget geven', 'Er een paar kiezen en noteren welke er nu vervallen', 'Ze samenvoegen onder drie kopjes met alle negen eronder', 'De manager in stilte laten kiezen en de pagina mailen'],
+          answer: 'Er een paar kiezen en noteren welke er nu vervallen',
           close: 'Ze samenvoegen onder drie kopjes met alle negen eronder',
           why: 'Kopjes maken de pagina korter, terwijl hetzelfde werk om dezelfde uren strijdt.',
         },
@@ -290,8 +290,8 @@ export default {
         },
         {
           q: 'Hoe hangt een fabriekspagina samen met een onderhoudspagina?',
-          options: ['Onderhoud neemt Objective en Goals van de fabriek woord voor woord over', 'Een Strategy van de fabriek kan de Objective van onderhoud worden', 'Onderhoud schrijft eerst zijn pagina en de fabriek telt ze op', 'De twee pagina’s blijven los en komen samen in de jaarbegroting'],
-          answer: 'Een Strategy van de fabriek kan de Objective van onderhoud worden',
+          options: ['Onderhoud neemt Objective en Goals van de fabriek woord voor woord over', 'Onderhoud maakt van een gekozen route van de fabriek zijn eigen doel', 'Onderhoud schrijft eerst zijn pagina en de fabriek telt ze op', 'De twee pagina’s blijven los en komen samen in de jaarbegroting'],
+          answer: 'Onderhoud maakt van een gekozen route van de fabriek zijn eigen doel',
           why: 'De route die boven is gekozen wordt beneden het doel, met eigen Goals en Strategies.',
         },
       ],
@@ -310,13 +310,13 @@ export default {
           why: 'Ze sluit een route uit die iemand best had kunnen voorstellen.',
         },
         {
-          q: 'Koppel elke regel van een onderhoudspagina aan het deel van de pagina waar hij hoort.',
+          q: 'Koppel elke regel van een magazijnpagina aan het deel van de pagina waar hij hoort.',
           kind: 'match',
           pairs: [
-            ['De lijn draait wanneer productie haar nodig heeft', 'Objective'],
-            ['Uren stilstand van 14 naar 7 voor september', 'Goals'],
-            ['Oorzaken wegnemen in plaats van sneller repareren', 'Strategies'],
-            ['Sam loopt vrijdag met operators langs de lijn', 'Measures'],
+            ['Orders gaan in één keer compleet de deur uit', 'Objective'],
+            ['Pickfouten van 3% naar 1% voor juni', 'Goals'],
+            ['Eerst de locaties op orde, dan pas scanners', 'Strategies'],
+            ['Lena labelt gang 4 opnieuw voor 15 maart', 'Measures'],
           ],
           why: 'Richting, bewijs, route en dan een actie met een naam.',
         },
@@ -358,7 +358,7 @@ export default {
       pre: [
         {
           q: 'Een team heeft één hardnekkige storing en niemand weet de oorzaak. Welke pagina helpt het best om te beginnen?',
-          options: ['Een OGSM, om de richting voor het teamjaar te bepalen', 'Een strategy map, om de doelen van de firma te koppelen', 'Een A3, om dat ene probleem in stappen uit te zoeken', 'Een KPI-bord, om elke ochtend de storingen te tellen'],
+          options: ['Een OGSM, om de richting voor het teamjaar te bepalen', 'Een strategy map, om de doelen van het bedrijf te koppelen', 'Een A3, om dat ene probleem in stappen uit te zoeken', 'Een KPI-bord, om dagelijks de storingen te tellen'],
           answer: 'Een A3, om dat ene probleem in stappen uit te zoeken',
           why: 'Is de oorzaak onbekend, dan moet je die eerst vinden. Strategieën plannen is dan gokken.',
         },
@@ -368,8 +368,8 @@ export default {
           id: 'three',
           title: 'Drie one-pagers',
           teach: [
-            'Een OGSM beantwoordt: wat kiezen we en wie doet wat? Een strategy map (Kaplan en Norton, 2004) beantwoordt: hoe helpen onze doelen elkaar veroorzaken, van mens en proces tot geld? De KPI-module leert hem. Een A3 neemt één probleem: huidige situatie, oorzaken, tegenmaatregelen en opvolging.',
-            'De X-matrix uit het onderwerp cascade is een vierde vorm. Hij koppelt meerjaren- en jaardoelen, prioriteiten, cijfers en eigenaren op één blad, en past bij een fabriek die al door meerdere afdelingen heen cascadeert.',
+            'Een OGSM beantwoordt: wat kiezen we en wie doet wat? Een strategy map (Kaplan en Norton, 2004) beantwoordt: welke doelen leiden tot welke, van mens en proces, via de klant, tot geld? De KPI-module leert hem. Een A3 voor probleemoplossing neemt één probleem: huidige situatie, doel, oorzaken, tegenmaatregelen, plan en opvolging.',
+            'De X-matrix uit het onderwerp cascade is een vierde vorm. Hij koppelt meerjaren- en jaardoelen, prioriteiten, cijfers en eigenaren op één blad, en past bij een fabriek die doelen al over meerdere afdelingen doorvertaalt.',
           ],
           why: [
             'Elke pagina is om een andere vraag gebouwd. Gebruik je de ene voor de andere, dan blijft die vraag open, hoe netjes het blad ook oogt.',
@@ -413,7 +413,7 @@ export default {
           id: 'kpis',
           title: 'OGSM naast de KPI’s',
           teach: [
-            'De pagina is voor wat moet veranderen. De dagelijkse KPI’s, zoals veiligheid of kwaliteit, blijven op hun eigen borden draaien. Ons advies: kopieer niet het hele bord op de pagina.\n\nEen cijfer hoort op de pagina als een gekozen Strategy het moet bewegen. Een Strategy met een nieuwe, onbekende werkwijze vraagt misschien eerst een leerdoel.',
+            'De pagina is voor wat moet veranderen. De dagelijkse KPI’s, zoals veiligheid of kwaliteit, blijven op hun eigen borden draaien. Ons advies: kopieer niet het hele bord op de pagina.\n\nEen cijfer hoort op de pagina als een gekozen Strategy het moet bewegen. Een Strategy met een nieuwe, onbekende werkwijze vraagt misschien eerst een leerdoel, zoals in niveau 3 van het eerste onderwerp.',
           ],
           why: [
             'Een pagina vol routinecijfers toont de keuzes niet meer. Lezers zien niet wat extra uren verdient.',
@@ -441,12 +441,12 @@ export default {
           why: 'De open vraag is oorzaak en gevolg. Beide meningen op een plan zetten laat de twist waar ze was.',
         },
         {
-          q: 'Een klant wil een OGSM voor een lek waarvan de oorzaak onbekend is. Wat is het beste antwoord?',
+          q: 'Een afdeling van 50 mensen vraagt om een OGSM. Het echte probleem is één fout die steeds terugkomt. Wat is het beste advies?',
           kind: 'best',
-          options: ['“Goed idee, we zetten vijf Strategies tegen het lek.”', '“Eerst een A3 naar de oorzaak, dan zien we wat te plannen.”', '“Een strategy map laat zien waar het lek vandaan komt.”', '“Stel een Goal van nul lekken, dan vindt het team een weg.”'],
-          answer: '“Eerst een A3 naar de oorzaak, dan zien we wat te plannen.”',
-          close: '“Stel een Goal van nul lekken, dan vindt het team een weg.”',
-          why: 'Strategieën kiezen voor je de oorzaak kent is gokken. Een hard doel zonder bekende werkwijze steunt weinig.',
+          options: ['“Met 50 mensen is een OGSM op maat, dus we vullen er een in.”', '“Werk die fout uit op een A3, hoe groot de afdeling ook is.”', '“Splits in kleine teams en laat elk een eigen OGSM schrijven.”', '“Teken eerst een strategy map, want de afdeling is groot.”'],
+          answer: '“Werk die fout uit op een A3, hoe groot de afdeling ook is.”',
+          close: '“Met 50 mensen is een OGSM op maat, dus we vullen er een in.”',
+          why: 'Het soort vraag bepaalt de pagina. Het aantal mensen alleen niet.',
         },
         {
           q: 'Een pagina heeft heldere Goals en acties, maar het team had geen inbreng en vindt de Goals onzinnig. Welke voorwaarde uit goal-setting onderzoek ontbreekt?',
@@ -455,9 +455,9 @@ export default {
           why: 'Moeilijke doelen helpen als mensen erachter staan. Een helder cijfer dat niemand accepteert geeft dat niet.',
         },
         {
-          q: 'Welk cijfer hoort op de OGSM-pagina van een inpakafdeling?',
-          options: ['Elk veiligheids- en kwaliteitscijfer van het dagbord', 'Het cijfer dat een gekozen Strategy moet bewegen', 'Elk cijfer dat het hoofdkantoor ooit heeft gevraagd', 'Het cijfer dat er afgelopen kwartaal het best uitzag'],
-          answer: 'Het cijfer dat een gekozen Strategy moet bewegen',
+          q: 'Een inpakafdeling koos “in één keer goed inpakken” als Strategy 2. Welk cijfer hoort op haar pagina?',
+          options: ['Elk veiligheids- en kwaliteitscijfer dat het team al volgt', 'Het aantal beschadigde dozen dat Strategy 2 moet verlagen', 'Elk cijfer dat het hoofdkantoor dit team ooit heeft gevraagd', 'Het cijfer dat er het afgelopen kwartaal het best uitzag'],
+          answer: 'Het aantal beschadigde dozen dat Strategy 2 moet verlagen',
           why: 'De pagina toont de verandering die je koos. Routinecijfers blijven op hun eigen borden.',
         },
       ],
@@ -467,26 +467,26 @@ export default {
           kind: 'match',
           pairs: [
             ['“Waar gaan we volgend jaar voor?”', 'OGSM'],
-            ['“Stuwt vakmanschap echt onze marge?”', 'Strategy map'],
+            ['“Levert vakmanschap echt marge op?”', 'Strategy map'],
             ['“Waarom gaat deze afdichting steeds stuk?”', 'A3'],
             ['“Sluiten de prioriteiten van afdelingen aan?”', 'X-matrix'],
           ],
           why: 'Richting, oorzaak tussen doelen, één probleem en afstemming tussen afdelingen.',
         },
         {
-          q: 'Welke vragen toetsen een pagina aan goal-setting onderzoek? Kies alle juiste antwoorden.',
+          q: 'Welke waarnemingen steunen een Goal, volgens goal-setting onderzoek? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Accepteren de mensen dit Goal?', 'Kunnen ze het halen met hun kennis en middelen?', 'Zien ze op tijd hoe ze ervoor staan?', 'Gebruikt de pagina de huisstijlkleuren?', 'Zijn er evenveel Goals als Strategies?'],
-          answers: ['Accepteren de mensen dit Goal?', 'Kunnen ze het halen met hun kennis en middelen?', 'Zien ze op tijd hoe ze ervoor staan?'],
+          options: ['Het team is gehoord voor het Goal werd vastgesteld', 'De ploeg heeft er de middelen en opleiding voor', 'Een weekcijfer laat hen zien hoe ver ze zijn', 'De pagina is netjes in de huisstijlkleuren gedrukt', 'Er zijn evenveel Goals als Strategies'],
+          answers: ['Het team is gehoord voor het Goal werd vastgesteld', 'De ploeg heeft er de middelen en opleiding voor', 'Een weekcijfer laat hen zien hoe ver ze zijn'],
           why: 'Acceptatie, kunnen en terugkoppeling komen uit het onderzoek. Opmaak en gelijke aantallen niet.',
         },
         {
           q: 'Een Strategy vraagt een team een werkwijze die voor iedereen nieuw is. Wat is het beste eerste Goal?',
           kind: 'best',
-          options: ['Een hard productiecijfer vanaf de eerste week', 'Voor juni uitzoeken welke werkwijze het doet', 'Geen doel tot de werkwijze helemaal bekend is', 'Hetzelfde cijfer als een ervaren team heeft'],
-          answer: 'Voor juni uitzoeken welke werkwijze het doet',
+          options: ['Een hard productiecijfer vanaf de eerste week', 'Voor juni uitzoeken welke werkwijze werkt', 'Geen doel tot de werkwijze helemaal bekend is', 'Het cijfer van een ervaren team'],
+          answer: 'Voor juni uitzoeken welke werkwijze werkt',
           close: 'Geen doel tot de werkwijze helemaal bekend is',
-          why: 'Een leerdoel past bij een nieuwe taak. Het heeft nog steeds een datum en een resultaat dat je kunt controleren.',
+          why: 'Zoals in niveau 3 van het eerste onderwerp past een leerdoel bij een nieuwe taak. Het heeft nog steeds een datum en een resultaat dat je kunt controleren.',
         },
       ],
       situation: {
@@ -513,7 +513,7 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit wanneer je een OGSM gebruikt en wanneer een A3 of een strategy map.',
       terms: [
-        { term: 'A3', def: 'Een manier om op één blad één probleem uit te werken: situatie, oorzaken, tegenmaatregelen, opvolging.' },
+        { term: 'A3', def: 'Eén probleem op één blad: situatie, doel, oorzaken, tegenmaatregelen, plan, opvolging.' },
         { term: 'Strategy map', def: 'Een tekening van hoe doelen elkaar naar verwachting veroorzaken.' },
         { term: 'Commitment', def: 'De vastberadenheid van mensen om een doel te halen; goal-setting onderzoek noemt het als voorwaarde.' },
       ],
@@ -526,8 +526,8 @@ export default {
       pre: [
         {
           q: 'Een adviseur schrijft alleen de OGSM van een klant en die ziet er uitstekend uit. Wat is het grootste risico?',
-          options: ['De pagina is te kort voor het hoofdkantoor om goed te keuren', 'Wie moet handelen ziet het niet als het eigen plan', 'De klant heeft geen printer voor een blad van dat formaat', 'De Objective gebruikt andere woorden dan men gewend is'],
-          answer: 'Wie moet handelen ziet het niet als het eigen plan',
+          options: ['De pagina is te kort voor het hoofdkantoor om goed te keuren', 'Wie ermee aan de slag moet, ziet het niet als eigen plan', 'De pagina wordt op opmaak beoordeeld in plaats van inhoud', 'De Objective gebruikt andere woorden dan men gewend is'],
+          answer: 'Wie ermee aan de slag moet, ziet het niet als eigen plan',
           why: 'Doelen werken beter als mensen erachter staan. Een pagina die je overhandigt geeft daar weinig reden toe.',
         },
       ],
@@ -564,7 +564,7 @@ export default {
           id: 'rhythm',
           title: 'Een pagina zonder ritme',
           teach: [
-            'Een pagina die je in januari schrijft en in december opent, is een poster. Spreek vooraf af wanneer het dashboard wordt besproken, door wie en wat mag veranderen.\n\nWeeg daarna hoe een rood cijfer wordt ontvangen. Levert het verwijten op, dan leren mensen groen melden. De module over overlegritme behandelt de overleggen.',
+            'Een pagina die je in januari schrijft en in december opent, is een poster. Spreek vooraf af wanneer het dashboard wordt besproken, door wie en wat mag veranderen.\n\nWeeg daarna hoe een rood cijfer wordt ontvangen. Levert het verwijten op, dan kunnen mensen leren groen te melden. De module over overlegritme behandelt de overleggen.',
           ],
           why: [
             'Goal-setting onderzoek noemt terugkoppeling als voorwaarde. Zonder evaluatie is die er nauwelijks, en kun je niet bijsturen zolang het ertoe doet.',
@@ -578,7 +578,7 @@ export default {
           id: 'proof',
           title: 'Eerlijk over het bewijs',
           teach: [
-            'Noemt een klant OGSM “bewezen”, vraag dan welk onderzoek en zeg wat je weet. Wij vonden geen collegiaal getoetst onderzoek naar OGSM. Veel gebruikers maken het populair, niet bewezen.\n\nVoor delen is er betere steun: onderzoek naar specifieke doelen met commitment en terugkoppeling. Dat steunt die gewoontes, niet de pagina als geheel.',
+            'Noemt een klant OGSM “bewezen”, vraag dan welk onderzoek en zeg wat je weet. De Nederlandse auteurs noemen het zelf bewezen, maar wij vonden geen collegiaal getoetst onderzoek naar OGSM. Veel gebruikers maken het populair, niet bewezen.\n\nVoor delen is er betere steun: onderzoek naar specifieke doelen met commitment en terugkoppeling. Dat steunt die gewoontes, niet de pagina als geheel.',
           ],
           why: [
             'Een belofte die je niet kunt waarmaken komt terug als de resultaten achterblijven. Een eerlijk antwoord laat ruimte om de pagina te wijzigen zonder gezichtsverlies.',
@@ -609,7 +609,7 @@ export default {
           ask: ['r4', 'c2'],
         },
       ],
-      said: 'Wat je hoort in projecten: “Welk cijfer zou je deze pagina laten veranderen, en wie zou dat zeggen?”',
+      said: 'Wat je hoort in projecten: “Bij welk cijfer pas je deze pagina aan, en wie zegt dat dan?”',
       recall: [
         {
           q: 'Op een pagina staat als Strategy: “5S-training uitrollen”. Wat is de beste vraag?',
@@ -622,14 +622,14 @@ export default {
         {
           q: 'Elk Goal op een pagina is van “het managementteam”. Wat is het beste advies?',
           kind: 'best',
-          options: ['Noem per Goal één eigenaar die kan handelen en meeschreef', 'Laat het zo, managers zijn toch samen verantwoordelijk', 'Geef alle Goals aan de kwaliteitsmanager, die de pagina bewaart', 'Voeg een kolom toe met welk overleg elk Goal bespreekt'],
-          answer: 'Noem per Goal één eigenaar die kan handelen en meeschreef',
+          options: ['Spreek met hen af wie elk Goal neemt, met ruimte om te handelen', 'Laat het zo, managers zijn toch samen verantwoordelijk', 'Geef alle Goals aan de kwaliteitsmanager, die de pagina bewaart', 'Voeg een kolom toe met welk overleg elk Goal bespreekt'],
+          answer: 'Spreek met hen af wie elk Goal neemt, met ruimte om te handelen',
           close: 'Voeg een kolom toe met welk overleg elk Goal bespreekt',
           why: 'Een overleg bespreekt maar handelt niet. Wie de pagina bewaart kan de Goals meestal niet bewegen.',
         },
         {
           q: 'Alle dashboardcijfers staan al maanden op groen, terwijl klanten vaker klagen. Wat controleer je eerst?',
-          options: ['Of een rood cijfer gemeld kan worden zonder verwijten', 'Of de pagina groot genoeg is afgedrukt voor de vergaderzaal', 'Of er meer cijfers bij kunnen om de lege ruimte te vullen', 'Of de Objective inspirerender geformuleerd kan worden'],
+          options: ['Of een rood cijfer gemeld kan worden zonder verwijten', 'Of de doelen bij de start te laag zijn gesteld', 'Of klanten nu meer verwachten dan ze eerder deden', 'Of de Objective inspirerender geformuleerd kan worden'],
           answer: 'Of een rood cijfer gemeld kan worden zonder verwijten',
           why: 'Altijd groen naast een slechter resultaat wijst op de cijfers of de rapportage. Angst voor verwijten is een mogelijke oorzaak om uit te sluiten.',
         },
