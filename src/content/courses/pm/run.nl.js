@@ -910,10 +910,10 @@ export default {
       recall: [
         {
           q: 'Een project moet de tijd van order tot bevestiging terugbrengen van vijf dagen naar twee. De scope is alleen de orderinvoer, maar uit de data blijkt dat het meeste wachten bij de kredietcontrole zit. Wat stel je voor?',
-          options: ['Doorwerken aan de orderinvoer, want de kredietcontrole hoorde niet bij de afspraak', 'De kredietcontrole ernaast uitzoeken en dat aan het eind aan de stuurgroep melden', 'De stuurgroep vragen de scope officieel te wijzigen, met planning en prijs erbij', 'Met het hoofd orderverwerking regelen welk deel van de invoer ervoor moet wijken'],
-          answer: 'De stuurgroep vragen de scope officieel te wijzigen, met planning en prijs erbij',
-          hint: 'Het doel blijft staan. Kan het afgesproken werk dat halen?',
-          why: 'Met deze scope is het doel niet haalbaar, dus is een wijziging terecht. Die voer je officieel door, met een nieuwe planning, en de stuurgroep beslist. Het er even bij doen, of werk ruilen met iemand die niet beslist, laat de scope ongemerkt schuiven.',
+          options: ['De stuurgroep om meer weken voor de orderinvoer vragen, met planning en prijs erbij', 'De kredietcontrole ernaast uitzoeken en dat aan het eind aan de stuurgroep melden', 'De stuurgroep vragen de kredietcontrole in de scope te zetten, met planning en prijs', 'Met het hoofd orderverwerking een deel van de invoer inruilen voor de kredietcontrole'],
+          answer: 'De stuurgroep vragen de kredietcontrole in de scope te zetten, met planning en prijs',
+          hint: 'Bedenk wat de data over het doel laat zien.',
+          why: 'Met alleen de orderinvoer is het doel niet haalbaar, dus is een wijziging terecht: de kredietcontrole moet in de scope. Dat vraag je vooraf aan de stuurgroep, met een nieuwe planning. Meer weken voor de invoer veranderen niets aan het wachten. Het ernaast doen, of ruilen met iemand die niet beslist, laat de scope ongemerkt schuiven.',
         },
         {
           q: 'Een afdelingshoofd bij de klant vraagt om een flinke uitbreiding van het project. Wie neemt het besluit?',
@@ -935,13 +935,8 @@ export default {
         },
         {
           q: 'Je team bouwt een extra rapportage in het dashboard omdat het mooi is. Niemand vroeg erom. Wat is dit?',
-          options: [
-            'Scope creep: de klant voegt ongemerkt werk toe',
-            'Een wijzigingsverzoek dat de sponsor moet goedkeuren',
-            'Een terechte verbetering: extra service verhoogt de tevredenheid',
-            'Gold plating: het team voegt zelf extra’s toe, en dat eet dezelfde uren op',
-          ],
-          answer: 'Gold plating: het team voegt zelf extra’s toe, en dat eet dezelfde uren op',
+          options: ['Scope creep: er komt ongemerkt werk van de klant bij dat niemand afsprak', 'Een wijzigingsverzoek: de sponsor moet dit eerst nog goedkeuren', 'Een terechte verbetering: extra service verhoogt de tevredenheid', 'Gold plating: het team voegt zelf extra’s toe waar niemand om vroeg'],
+          answer: 'Gold plating: het team voegt zelf extra’s toe waar niemand om vroeg',
           why: 'Gold plating is werk dat het team zelf toevoegt zonder dat iemand erom vroeg. Het kost dezelfde uren als scope creep, ook al voelt het als service.',
         },
       ],
@@ -1079,11 +1074,11 @@ export default {
       said: 'Wat je hoort in projecten: “Dat was toch allang afgesproken? Dat heb ik in de kantine al tegen je gezegd.”',
       recall: [
         {
-          q: 'Het mandaat: de projectleider tot drie dagen werk zonder gevolg voor de einddatum, de sponsor tot 10% van het budget, daarboven de stuurgroep. Een afdeling vraagt een training van één dag, ruim binnen het budget, maar die kan pas een week na de geplande einddatum. Wie beslist?',
-          options: ['De projectleider, want één dag werk blijft binnen de drie dagen die zijn afgesproken', 'De stuurgroep, want de einddatum verschuiven is meer dan een sponsor mag goedkeuren', 'De projectleider, want een enkele trainingsdag kost nauwelijks iets extra’s', 'De sponsor, want over een latere einddatum beslist de projectleider niet zelf'],
+          q: 'Het mandaat: de projectleider tot drie dagen werk zonder gevolg voor de einddatum, de sponsor tot 10% van het budget, daarboven de stuurgroep. Een afdeling vraagt een training van één dag, ruim binnen het budget, maar die kan pas een week na de geplande einddatum, waardoor het project een week later klaar is. Wie beslist?',
+          options: ['De projectleider, want één dag werk blijft binnen de drie dagen die zijn afgesproken', 'De stuurgroep, want de einddatum verschuiven is meer dan een sponsor mag goedkeuren', 'De sponsor, want een training kost geld en uitgaven keurt de sponsor goed', 'De sponsor, want over een latere einddatum beslist de projectleider niet zelf'],
           answer: 'De sponsor, want over een latere einddatum beslist de projectleider niet zelf',
           hint: 'Leg het verzoek naast elk onderdeel van het mandaat.',
-          why: 'Eén dag past binnen drie dagen, maar het verzoek verschuift de einddatum, dus de projectleider mag niet beslissen. De sponsor wel, want het blijft binnen 10% van het budget.',
+          why: 'Eén dag past binnen drie dagen, maar het verzoek verschuift de einddatum, dus de projectleider mag niet beslissen. De sponsor wel, want het blijft binnen 10% van het budget. De einddatum brengt het bij de sponsor, niet de kosten.',
         },
         {
           q: 'Een afdeling vraagt een extra lijn in de pilot. Wat neem je op in de impactanalyse?',
@@ -1240,7 +1235,7 @@ export default {
       said: 'Wat je hoort in projecten: “We passen de planning gewoon even aan, dan staan we weer op groen.”',
       recall: [
         {
-          q: 'Je project van 300 duizend euro heeft 40 duizend risicoreserve. Bij 55% van het werk is er 10 duizend van die reserve verbruikt. Hoeveel procent van de risicoreserve is op?',
+          q: 'Je project van 300 duizend euro heeft 40 duizend risicoreserve. Nu 55% van het werk klaar is, is er 10 duizend van die reserve verbruikt. Hoeveel procent van de risicoreserve is op?',
           options: ['3%', '75%', '33%', '25%'],
           answer: '25%',
           hint: 'Welk bedrag is hier de 100%?',
@@ -2297,7 +2292,7 @@ export default {
           q: 'Wat is het verschil tussen een risico en een issue?',
           options: ['Een risico is een groot probleem, een issue is een klein probleem', 'Een risico kan nog gebeuren, een issue gebeurt nu en vraagt actie', 'Een risico staat in de issuelog, een issue in de risicolijst', 'Een risico gaat over geld en planning, een issue over mensen en gedrag'],
           answer: 'Een risico kan nog gebeuren, een issue gebeurt nu en vraagt actie',
-          why: 'Het onderscheid zit in de tijd: misschien later tegenover nu. Een risico dat werkelijkheid wordt verhuist van de risicolijst naar de issuelog, dus de lijsten zijn omgedraaid in de derde optie.',
+          why: 'Het onderscheid zit in de tijd: misschien later tegenover nu. Een risico dat werkelijkheid wordt verhuist van de risicolijst naar de issuelog, niet andersom.',
         },
         {
           q: 'Een issue over verkeerde cijfers van een vulmachine moet een eigenaar krijgen. Wie wordt dat?',
@@ -2632,11 +2627,11 @@ export default {
       said: 'Wat je hoort in projecten: “Ik wilde niet meteen moeilijk doen, dus ik heb het nog even zelf geprobeerd.”',
       recall: [
         {
-          q: 'Een sponsor zegt dat problemen hem weken te laat bereiken. Elke laag overlegt al dagelijks, maar elk team bepaalt zelf hoe lang het een probleem bij zich houdt. Wat verander je?',
-          options: ['De sponsor laten aanschuiven bij de stand-ups, zodat problemen hem direct bereiken', 'Afspreken hoeveel werkdagen een probleem op elke laag mag blijven voor het doorgaat', 'Elk tier-overleg langer maken, zodat meer problemen op de eigen laag worden opgelost', 'Elke werkstroom de sponsor iedere vrijdag een lijst met open problemen laten sturen'],
+          q: 'Een sponsor zegt dat problemen hem weken te laat bereiken. Elke laag overlegt al dagelijks, toch blijven problemen die een team niet kan oplossen wekenlang op het bord staan. Wat stel je voor?',
+          options: ['De sponsor laten aanschuiven bij de stand-ups, zodat problemen hem direct bereiken', 'Afspreken hoeveel werkdagen een probleem op elke laag mag blijven voor het doorgaat', 'Afspreken binnen hoeveel werkdagen een team een probleem op de eigen laag oplost', 'Een vaste dag per week afspreken waarop een laag open problemen naar boven doorgeeft'],
           answer: 'Afspreken hoeveel werkdagen een probleem op elke laag mag blijven voor het doorgaat',
-          hint: 'De overleggen zijn er. Wat ontbreekt ertussen?',
-          why: 'Wat ontbreekt is een escalatieregel: hoe lang een probleem op een laag mag blijven. Zonder limiet kan elke laag het nog even zelf proberen, en zo blijft een probleem weken liggen.',
+          hint: 'Bedenk wat er met een probleem gebeurt tussen twee overleggen.',
+          why: 'Wat ontbreekt is een escalatieregel: hoe lang een probleem op een laag mag blijven voor het omhoog gaat. Een termijn om het op te lossen houdt het bij het team, een vaste dag per week kan per laag een week toevoegen en een sponsor bij de stand-up slaat de lagen over.',
         },
         {
           q: 'Tier 2 bespreekt de punten die ook in de stand-ups aan bod kwamen en de vergadering loopt uit. Wat is de oplossing?',

@@ -910,10 +910,10 @@ export default {
       recall: [
         {
           q: 'A project must cut the time from order to confirmation from five days to two. Its scope is order entry only, but the data shows that most of the waiting is at the credit check. What do you propose?',
-          options: ['Keep working on order entry, since the credit check was not part of what was agreed', 'Look into the credit check on the side and report it to the steering group at the end', 'Ask the steering group to change the scope officially, with a new plan and its cost', 'Agree with the head of the order desk which part of order entry makes way for it'],
-          answer: 'Ask the steering group to change the scope officially, with a new plan and its cost',
-          hint: 'The goal still stands. Can the agreed work reach it?',
-          why: 'With this scope the goal is out of reach, so a change is justified. Then you change it officially, with a new plan, and the steering group decides. Adding it on the side, or swapping work with someone who does not decide, lets the scope move unnoticed.',
+          options: ['Ask the steering group for more weeks for order entry, with a new plan and its cost', 'Look into the credit check on the side and report it to the steering group at the end', 'Ask the steering group to add the credit check to the scope, with a new plan and cost', 'Agree with the head of the order desk to swap part of order entry for the credit check'],
+          answer: 'Ask the steering group to add the credit check to the scope, with a new plan and cost',
+          hint: 'Think about what the data says about the goal.',
+          why: 'With order entry only, the goal is out of reach, so a change is justified: the credit check has to come into the scope. You ask the steering group beforehand, with a new plan. More weeks for order entry do not touch the waiting. Working on it on the side, or swapping with someone who does not decide, lets the scope move unnoticed.',
         },
         {
           q: 'A department head at the client asks for a substantial extension of the project. Who takes the decision?',
@@ -935,13 +935,8 @@ export default {
         },
         {
           q: 'Your team builds an extra report into the dashboard because it looks good. Nobody asked for it. What is this?',
-          options: [
-            'Scope creep: the client adds work unnoticed',
-            'A change request the sponsor has to approve',
-            'A justified improvement: extra service raises satisfaction',
-            'Gold plating: the team adds extras itself, and that eats the same hours',
-          ],
-          answer: 'Gold plating: the team adds extras itself, and that eats the same hours',
+          options: ['Scope creep: work from the client slips in that nobody agreed to', 'A change request: it still needs the approval of the sponsor', 'A justified improvement: extra service raises satisfaction', 'Gold plating: the team adds extras itself that nobody asked for'],
+          answer: 'Gold plating: the team adds extras itself that nobody asked for',
           why: 'Gold plating is work the team adds itself without anyone asking. It costs the same hours as scope creep, even though it feels like service.',
         },
       ],
@@ -1079,11 +1074,11 @@ export default {
       said: 'What you hear in projects: “But that was agreed ages ago? I told you in the canteen.”',
       recall: [
         {
-          q: 'The mandate: the project manager up to three days of work with no effect on the end date, the sponsor up to 10% of the budget, above that the steering group. A department asks for a one-day training, well within the budget, but it can only be held a week after the planned end. Who decides?',
-          options: ['The project manager, because one day of work stays within the three days agreed', 'The steering group, because moving the end date is more than a sponsor may approve', 'The project manager, because a single day of training hardly costs anything extra', 'The sponsor, because a later end date goes beyond what the project manager decides'],
+          q: 'The mandate: the project manager up to three days of work with no effect on the end date, the sponsor up to 10% of the budget, above that the steering group. A department asks for a one-day training, well within the budget, but it can only be held a week after the planned end, so the project would finish a week later. Who decides?',
+          options: ['The project manager, because one day of work stays within the three days agreed', 'The steering group, because moving the end date is more than a sponsor may approve', 'The sponsor, because a training costs money and spending is for the sponsor to approve', 'The sponsor, because a later end date goes beyond what the project manager decides'],
           answer: 'The sponsor, because a later end date goes beyond what the project manager decides',
           hint: 'Check the request against each part of the mandate.',
-          why: 'One day is within three days, but the request moves the end date, so the project manager may not decide. The sponsor may, as it stays within 10% of the budget.',
+          why: 'One day is within three days, but the request moves the end date, so the project manager may not decide. The sponsor may, as it stays within 10% of the budget. The end date brings it to the sponsor, not the cost.',
         },
         {
           q: 'A department asks for an extra line in the pilot. What do you include in the impact analysis?',
@@ -2297,7 +2292,7 @@ export default {
           q: 'What is the difference between a risk and an issue?',
           options: ['A risk is a big problem, an issue is a small problem', 'A risk may still happen, an issue is happening now and needs action', 'A risk is in the issue log, an issue in the risk register', 'A risk is about money and schedule, an issue about people and behaviour'],
           answer: 'A risk may still happen, an issue is happening now and needs action',
-          why: 'The difference is in time: maybe later against now. A risk that comes true moves from the risk register to the issue log, so the third option swaps the two lists.',
+          why: 'The difference is in time: maybe later against now. A risk that comes true moves from the risk register to the issue log, not the other way round.',
         },
         {
           q: 'An issue about wrong readings from a filling machine needs an owner. Who becomes the owner?',
@@ -2632,11 +2627,11 @@ export default {
       said: 'What you hear in projects: “I didn’t want to make a fuss straight away, so I tried a bit longer myself.”',
       recall: [
         {
-          q: 'A sponsor says problems reach him weeks late. Every tier already meets daily, but each team decides for itself how long it keeps a problem. What do you change?',
-          options: ['Let the sponsor join the workstream stand-ups, so problems reach him straight away', 'Agree how many working days a problem may stay on each tier before it moves one up', 'Make each tier meeting longer, so more problems are solved on the tier where they are', 'Have each workstream send the sponsor a list of its open problems every Friday'],
+          q: 'A sponsor says problems reach him weeks late. Every tier already meets daily, yet problems a team cannot solve stay on its board for weeks. What do you propose?',
+          options: ['Let the sponsor join the workstream stand-ups, so problems reach him straight away', 'Agree how many working days a problem may stay on each tier before it moves one up', 'Agree within how many working days a team must solve a problem on its own tier', 'Agree one day a week on which a tier passes its open problems to the next one up'],
           answer: 'Agree how many working days a problem may stay on each tier before it moves one up',
-          hint: 'The meetings are there. What is missing between them?',
-          why: 'What is missing is an escalation rule: how long a problem may stay on a level. Without a limit each level can try a little longer, and that is how a problem sinks for weeks.',
+          hint: 'Think about what happens to a problem between two meetings.',
+          why: 'What is missing is an escalation rule: how long a problem may stay on a tier before it goes up. A deadline for solving it keeps the problem with the team, a fixed weekly day can add a week per tier, and a sponsor at the stand-up skips the tiers.',
         },
         {
           q: 'Tier 2 discusses the points that also came up in the stand-ups and the meeting overruns. What is the fix?',

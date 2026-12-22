@@ -237,7 +237,7 @@
     "pm.run.earned#r1": "num→mc (all to tap answers, 22 Dec): CPI 60/75 = 0.8 typed, now: CPI 52/65 = 0.80 as a choice on fresh figures",
     "pm.run.exception#r0": "num→mc (all to tap answers, 22 Dec): EAC 200/0.8 = 250 typed, now: EAC 240/0.8 = 300 as a choice",
     "pm.run.exception#r2": "num→mc (all to tap answers, 22 Dec): 3 thousand above the tolerance limit typed, now: the same sum as a choice, 175 - 168 = 7 thousand",
-    "pm.run.scope#r0": "num→mc (all to tap answers, 22 Dec): scope growth 25% typed (a repeat of the worked example), now: what to propose when the agreed scope cannot reach the goal (change it officially)",
+    "pm.run.scope#r0": "num→mc (all to tap answers, 22 Dec): scope growth 25% typed (a repeat of the worked example), now: what to propose when the agreed scope cannot reach the goal (ask the steering group to widen it)",
     "pm.run.change#r0": "num→mc (all to tap answers, 22 Dec): 12 of 60 days = 20% typed, now: who decides a small change that moves the end date (mandate)",
     "pm.run.replan#r0": "num→mc (all to tap answers, 22 Dec): 18/30 = 60% of the reserve typed, now: 10/40 = 25% as a choice",
     "pm.run.rescope#r0": "num→mc (all to tap answers, 22 Dec): net yield 50 thousand typed, now: the same sum as a choice, 3 x 45 - 65 = 70 thousand",
