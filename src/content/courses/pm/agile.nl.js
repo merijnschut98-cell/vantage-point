@@ -1015,16 +1015,15 @@ export default {
       said: 'Wat je hoort in teams: “Wie is hier eigenlijk de Product Owner? De IT-manager, de productieleider of de leverancier?”',
       recall: [
         {
-          q: 'Een Scrum Team van negen heeft drie testers. Een van hen stelt voor binnen het team een aparte testgroep te maken, met een eigen leider die het testwerk uitdeelt. Past dat bij Scrum?',
-          hint: 'Hoe beschrijft de Guide de binnenkant van een Scrum Team?',
+          q: 'De afdeling inkoop van een fabriek hoort niet bij het Scrum Team. Ze plant nog alsof de nieuwe software volgend jaar in één keer wordt opgeleverd, en mist zo de kansen om werkende delen te proberen. Wat doet de Scrum Master daarmee?',
           options: [
-            'Ja: het team is klein genoeg, dus het mag zelf groepen en rangen instellen',
-            'Nee: het team is één geheel, dus er zijn geen kleinere groepen of rangen in',
-            'Ja: testers tellen niet als Developers, dus hun groep mag een eigen leider hebben',
-            'Nee: de Scrum Master leidt het team, dus die hoort het testwerk uit te delen',
+            'Niets, want inkoop zit buiten het team en het werk van deze rol houdt daar op',
+            'Inkoop helpen om rond de sprints te plannen, want de rol reikt verder dan het team',
+            'Inkoop een jaarplanning met opleverdata geven, want dat houdt vragen bij het team weg',
+            'Inkoop verplichten om naar de reviews te komen, want de rol geeft gezag over anderen',
           ],
-          answer: 'Nee: het team is één geheel, dus er zijn geen kleinere groepen of rangen in',
-          why: 'Volgens de Guide heeft een Scrum Team geen subteams en geen hiërarchie, hoe klein het ook is. Testers zijn ook Developers, en de Scrum Master is geen baas die werk uitdeelt.',
+          answer: 'Inkoop helpen om rond de sprints te plannen, want de rol reikt verder dan het team',
+          why: 'De Scrum Master helpt het team en ook de organisatie eromheen om Scrum goed te gebruiken, dus een afdeling die nog op één grote oplevering plant hoort bij het werk. De Scrum Master is geen baas die bevelen geeft, en een jaarplanning met opleverdata haalt de waterval weer terug.',
         },
         {
           q: 'Welke drie verantwoordelijkheden kent de Scrum Guide van 2020?',
@@ -1264,7 +1263,7 @@ export default {
             '3,5 uur',
             '31,5 uur',
             '21 uur',
-            '22,5 uur',
+            '1,5 uur',
           ],
           answer: '21 uur',
           why: '14 werkdagen × 15 minuten = 210 minuten, ofwel 3,5 uur per persoon. Voor zes Developers is dat 21 uur. De Daily Scrum is op werkdagen, dus de feestdag telt niet mee.',
@@ -1755,7 +1754,7 @@ export default {
           why: 'De fases staan nog steeds na elkaar; alleen de hokjes zijn kleiner. Werk is aan het eind van de sprint niet af.',
         },
         {
-          q: 'Een team nam 20 items in de sprint. Aan het eind zijn er 13 gebouwd en getest, 4 gebouwd maar nog niet getest en 3 niet gestart. Welk deel van de items is echt af?',
+          q: 'Een team nam 20 items mee in de sprint, en testen hoort bij zijn Definition of Done. Aan het eind zijn er 13 gebouwd en getest, 4 gebouwd maar nog niet getest en 3 niet gestart. Welk deel van de items is echt af?',
           options: [
             '65%',
             '85%',
@@ -2403,15 +2402,15 @@ export default {
       said: 'Wat je hoort van managers: “Team B haalt 40 punten per sprint en team A maar 25. Wat doet team A fout?”',
       recall: [
         {
-          q: 'Een team maakt in vier sprints 37, 41, 23 en 39 punten af. In de derde sprint begon het ook aan een story van 8 punten die niet af kwam. Wat is de gemiddelde velocity, in punten per sprint?',
+          q: 'Een team maakt in vier sprints 35, 43, 19 en 39 punten af. In de derde sprint begon het ook aan een story van 8 punten die niet afkwam. Wat is de gemiddelde velocity, in punten per sprint?',
           options: [
-            '37',
-            '35',
+            '36',
+            '34',
             '39',
-            '32',
+            '31',
           ],
-          answer: '35',
-          why: 'Alleen afgemaakte punten tellen: 37 + 41 + 23 + 39 = 140, en 140 / 4 = 35. De 8 onafgemaakte punten tel je niet mee, en de trage sprint blijft in het gemiddelde.',
+          answer: '34',
+          why: 'Alleen afgemaakte punten tellen: 35 + 43 + 19 + 39 = 136, en 136 / 4 = 34. De 8 onafgemaakte punten tel je niet mee, en de trage sprint blijft in het gemiddelde.',
         },
         {
           q: 'Welk getal komt in de gangbare aangepaste Fibonacci-reeks na 8?',
@@ -3359,7 +3358,7 @@ export default {
           q: 'Een stabiel team heeft gemiddeld 36 items onderhanden en maakt er gemiddeld 16 per twee weken af. Wat is de gemiddelde cycle time, in weken?',
           options: [
             '2,25 weken',
-            '28 weken',
+            '0,44 weken',
             '4,5 weken',
             '0,22 weken',
           ],
@@ -3602,9 +3601,9 @@ export default {
           q: 'Een programmeur heeft 40 uur per week en is voor 35 daarvan ingepland. In het eenvoudigste wachtrijmodel groeit de wachttijd met bezetting / (1 − bezetting). Wat is die factor hier?',
           hint: 'Reken eerst uit welk deel van de week ingepland is, en welk deel nog vrij is.',
           options: [
-            '1,14',
-            '0,875',
-            '0,14',
+            '5',
+            '4',
+            '8',
             '7',
           ],
           answer: '7',

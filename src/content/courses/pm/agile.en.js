@@ -1015,16 +1015,15 @@ export default {
       said: 'What you hear in teams: “Who is actually the Product Owner here? The IT manager, the production manager or the supplier?”',
       recall: [
         {
-          q: 'A Scrum Team of nine has three testers. One of them proposes a separate test group inside the team, with its own lead who hands out the test work. Does that fit Scrum?',
-          hint: 'How does the Guide describe the inside of a Scrum Team?',
+          q: 'A factory’s purchasing department is not part of the Scrum Team. It still plans as if the new software will arrive in one delivery next year, and so misses the chances to try working parts. What should the Scrum Master do about it?',
           options: [
-            'Yes: the team is small enough, so it may set up its own groups and ranks',
-            'No: the team is a single unit, so it has no smaller groups or ranks inside it',
-            'Yes: testers do not count as Developers, so their group may have its own lead',
-            'No: the Scrum Master leads the team, so it is for that person to hand out test work',
+            'Leave it be, since purchasing is outside the team and the job stops at the team',
+            'Help purchasing to plan around the sprints, since the job reaches beyond the team',
+            'Hand purchasing a one-year delivery plan, since that keeps questions off the team',
+            'Order purchasing to come to the reviews, since the job brings authority over others',
           ],
-          answer: 'No: the team is a single unit, so it has no smaller groups or ranks inside it',
-          why: 'The Guide says a Scrum Team has no sub-teams and no hierarchy, however small it is. Testers are Developers too, and the Scrum Master is not a boss who hands out work.',
+          answer: 'Help purchasing to plan around the sprints, since the job reaches beyond the team',
+          why: 'The Scrum Master helps the team and also the organisation around it to use Scrum well, so a department that still plans on one big delivery is part of the work. The Scrum Master is not a boss who gives orders, and a one-year delivery plan would bring the waterfall back.',
         },
         {
           q: 'Which three accountabilities does the 2020 Scrum Guide name?',
@@ -1264,7 +1263,7 @@ export default {
             '3.5 hours',
             '31.5 hours',
             '21 hours',
-            '22.5 hours',
+            '1.5 hours',
           ],
           answer: '21 hours',
           why: '14 working days × 15 minutes = 210 minutes, or 3.5 hours per person. For six Developers that is 21 hours. The Daily Scrum is held on working days, so the holiday does not count.',
@@ -1755,7 +1754,7 @@ export default {
           why: 'The phases are still in sequence; only the boxes are smaller. Work is not done at the end of the sprint.',
         },
         {
-          q: 'A team took on 20 items for its sprint. At the end, 13 are built and tested, 4 are built but still untested and 3 have not been started. What share of the items is really done?',
+          q: 'A team took on 20 items for its sprint, and its Definition of Done includes testing. At the end, 13 are built and tested, 4 are built but still untested and 3 have not been started. What share of the items is really done?',
           options: [
             '65%',
             '85%',
@@ -2403,15 +2402,15 @@ export default {
       said: 'What you hear from managers: “Team B does 40 points a sprint and team A only 25. What is team A doing wrong?”',
       recall: [
         {
-          q: 'A team finishes 37, 41, 23 and 39 points in four sprints. In the third sprint it also started a story of 8 points that was not finished. What is its average velocity, in points per sprint?',
+          q: 'A team finishes 35, 43, 19 and 39 points in four sprints. In the third sprint it also started a story of 8 points that was not finished. What is its average velocity, in points per sprint?',
           options: [
-            '37',
-            '35',
+            '36',
+            '34',
             '39',
-            '32',
+            '31',
           ],
-          answer: '35',
-          why: 'Only finished points count: 37 + 41 + 23 + 39 = 140, and 140 / 4 = 35. The unfinished 8 points are not added, and the slow sprint stays in the average.',
+          answer: '34',
+          why: 'Only finished points count: 35 + 43 + 19 + 39 = 136, and 136 / 4 = 34. The unfinished 8 points are not added, and the slow sprint stays in the average.',
         },
         {
           q: 'Which number comes after 8 in the common modified Fibonacci sequence?',
@@ -3359,7 +3358,7 @@ export default {
           q: 'A stable team has on average 36 items in progress and finishes on average 16 items every two weeks. What is the average cycle time, in weeks?',
           options: [
             '2.25 weeks',
-            '28 weeks',
+            '0.44 weeks',
             '4.5 weeks',
             '0.22 weeks',
           ],
@@ -3602,9 +3601,9 @@ export default {
           q: 'A programmer has 40 hours a week and is booked for 35 of them. In the simplest queueing model, waiting time grows with utilisation / (1 − utilisation). What is that factor here?',
           hint: 'First work out which share of the week is booked, and which share is still free.',
           options: [
-            '1.14',
-            '0.875',
-            '0.14',
+            '5',
+            '4',
+            '8',
             '7',
           ],
           answer: '7',
