@@ -327,22 +327,26 @@ export default {
       said: "What engineers say: “That rate assumes 3,600 hours. We did 2,400 last year on the old one. Quote on that.”",
       recall: [
         {
-          q: "A machine costs €90,000 a year in total (depreciation, interest, space, energy, maintenance). It runs 3,000 productive hours a year. What is its machine hour rate, in euros per hour?",
-          number: 30,
-          tolerance: 0.1,
-          unit: "€/h",
-          hint: "Divide the machine’s yearly costs by its productive hours.",
-          why: "€90,000 / 3,000 hours = €30 per hour.",
+          q: "The machine hour rate in your plant already includes the operator. A part’s cost sheet has a line for machine time at that rate, plus a labour line for the operator at that machine. What do you make of it?",
+          options: [
+            "Right, as the operator’s wage is a separate cost from the machine",
+            "Wrong, as the part now gets charged two times for one operator",
+            "Right, as the operator’s time belongs on its own labour line",
+            "Wrong, as the operator belongs in the plant’s overhead surcharge",
+          ],
+          answer: "Wrong, as the part now gets charged two times for one operator",
+          hint: "Follow one minute of the operator’s pay through the whole sheet.",
+          why: "A rate that includes the operator already charges that person’s time, so a labour line for the same work counts it twice. Where the rate leaves the operator out, the labour line is needed: ask which it is.",
         },
         {
           q: "Two machines cost the same to buy and last the same number of years. Machine B is expected to be worth much more at the end of its life than machine A. How do their yearly depreciations compare?",
           options: [
             "B depreciates more per year, as it is the more valuable machine",
-            "B depreciates less per year, as less value has to be written off",
+            "B depreciates less per year, as less value is written off",
             "They are the same, as price and life are the same",
             "B depreciates less in the early years and more later",
           ],
-          answer: "B depreciates less per year, as less value has to be written off",
+          answer: "B depreciates less per year, as less value is written off",
           why: "Depreciation spreads the purchase price minus the residual value over the life, so a higher residual value leaves less to write off each year.",
         },
         {
@@ -1002,12 +1006,16 @@ export default {
       said: "What engineers say: “Below cost price isn’t the question. Above variable cost, on capacity we’d otherwise not use, it’s money in the bank.”",
       recall: [
         {
-          q: "A product sells for €25 per unit. Its variable cost is €17 per unit. What is the contribution margin per unit, in euros?",
-          number: 8,
-          tolerance: 0.01,
-          unit: "€",
-          hint: "Price minus the costs that move with each unit.",
-          why: "€25 − €17 = €8 per unit.",
+          q: "A product manager says: “Every unit we sell has a positive contribution margin, so this line is making a profit.” What is the best reply?",
+          options: [
+            "Right, as a unit sells for more than its variable cost",
+            "Right, as the fixed costs are there whether it sells or not",
+            "Unproven, as the margins together must exceed the fixed costs",
+            "Unproven, as the variable costs still have to come off the margin",
+          ],
+          answer: "Unproven, as the margins together must exceed the fixed costs",
+          hint: "Think of the whole month, not one unit: what is still to be paid?",
+          why: "Each margin first goes towards the fixed costs. The line earns a profit only when all the margins together are larger than those costs; with low sales it can lose money although every unit contributes.",
         },
         {
           q: "A line has fixed costs and every unit sold brings a contribution margin. The price rises while the variable cost per unit stays the same. What happens to the break-even volume?",
@@ -1227,12 +1235,16 @@ export default {
       said: "What engineers say: “The quote beats our cost price, sure. But half our cost price stays when the part leaves. Compare what actually goes away.”",
       recall: [
         {
-          q: "An in-house part has a cost price of €30: material €12, variable machine and labour cost €8, and €10 of allocated fixed costs that stay if you buy. What is the relevant in-house cost for a make-or-buy decision, in euros?",
-          number: 20,
-          tolerance: 0.01,
-          unit: "€",
-          hint: "Add up only the costs that disappear when you buy.",
-          why: "Only the costs that disappear count: €12 + €8 = €20.",
+          q: "Whether you make a valve body or buy it, your own people pressure-test it before assembly, on one test rig and with identical minutes. How does that test count in the make-or-buy comparison?",
+          options: [
+            "On the make side, as your own people do that work",
+            "On the buy side, as it checks a part that comes from outside",
+            "On neither side, as testing adds no value to the part itself",
+            "On neither side, as you pay for it whichever you pick",
+          ],
+          answer: "On neither side, as you pay for it whichever you pick",
+          hint: "Picture both options side by side and look for what changes.",
+          why: "The test takes the same work in both options, so it cannot tip the choice and drops out of the comparison. An extra check that only bought parts need would count on the buy side.",
         },
         {
           q: "Your own capacity is full. Making a part in-house means pushing out other work that earns a contribution. How does that lost contribution count?",
@@ -2143,12 +2155,16 @@ export default {
       said: "What engineers say: “It pays back in one point two years if four people leave. Who’s leaving? Name them, or we halve the saving.”",
       recall: [
         {
-          q: "A project costs €150,000 and saves €50,000 in cash every year. What is the simple payback time, in years?",
-          number: 3,
-          tolerance: 0.05,
-          unit: "years",
-          hint: "Divide the investment by the yearly cash saving.",
-          why: "€150,000 / €50,000 per year = 3 years.",
+          q: "A new kind of seal costs more than the old one and saves cash each month. It will wear out before its payback time is up. What happens to the extra money spent on it?",
+          options: [
+            "Part of it is lost, as the saving ends too soon to repay it",
+            "It comes back, as the payback time was worked out in advance",
+            "It comes back, as the seal is written off over its short life",
+            "Part of it is lost, as payback skips later years",
+          ],
+          answer: "Part of it is lost, as the saving ends too soon to repay it",
+          hint: "Follow the monthly saving from the day the seal goes in until it is worn out.",
+          why: "Payback time says when the money would be back if the saving kept coming. A worn-out seal saves nothing more, so the rest of the extra money never returns. Set the life of an asset beside its payback time.",
         },
         {
           q: "You will receive €10,000 two years from now. The required rate is 10% a year. What is that worth today?",
