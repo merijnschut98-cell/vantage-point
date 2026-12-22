@@ -270,12 +270,16 @@ export default {
         "lesson": "pm.analyse.pareto",
         "quote": "Here the line is at 61% after two bars and at 76% after three, after that a bar adds less than 12 percentage points."
       },
-      "q": "A pareto of 80 complaints: the first two bars, late delivery and damaged goods, hold 56 complaints together. Where does the cumulative line stand after the second bar, in percent?",
-      "number": 70,
-      "tolerance": 0.5,
-      "unit": "%",
-      "why": "56 ÷ 80 = 0.70, so 70%. The line adds up the bars from left to right and divides by the total.",
-      "hint": "Divide the complaints of the first two bars by the total."
+      "kind": "mc",
+      "q": "A pareto of 50 complaints has bars of 16, 12, 11, 6, 3 and 2. Where does the cumulative line stand at the third bar, in percent?",
+      "options": [
+        "22%",
+        "56%",
+        "78%",
+        "90%"
+      ],
+      "answer": "78%",
+      "why": "16 + 12 + 11 = 39, and 39 ÷ 50 = 78%. 22% is the third bar on its own, 56% stops at the second bar and 90% includes the fourth bar."
     },
     {
       "id": "b14",
@@ -659,17 +663,18 @@ export default {
       "level": 1,
       "source": {
         "lesson": "pm.analyse.valueadd",
-        "quote": "Divide by the lead time too: that share of the time is called flow efficiency, and in offices it is often only a few percent."
+        "quote": "And necessary is not forever: ask whether the owner can change the requirement."
       },
-      "q": "An intake has four steps of 10, 5, 20 and 15 minutes of work, and its lead time is two working days. Only the step of 20 minutes adds value for the customer. Which statement is right?",
+      "kind": "mc",
+      "q": "A planner spends two hours a month on a report that a client contract from years ago asks for. The team sorted it as necessary, and nobody knows if the client reads it. What now?",
       "options": [
-        "25% of the work adds value, since one step out of four does",
-        "40% of the work adds value, and a far smaller share of the lead time",
-        "40% of the lead time adds value, since the waiting is not counted as time",
-        "No step adds value until the waiting has been removed"
+        "Ask the client if they read it, and drop it if no answer comes within a month",
+        "Keep sending it for now, and ask the client whether the clause can change",
+        "Keep sending it, and leave the clause alone for as long as the contract runs",
+        "Ask the client if they read it, and if they do, sort it as value-adding"
       ],
-      "answer": "40% of the work adds value, and a far smaller share of the lead time",
-      "why": "The work is 10 + 5 + 20 + 15 = 50 minutes, and 20 of them add value: 40% of the work. Measured against two working days of lead time, the value-adding share is only a few percent. Count minutes, not steps."
+      "answer": "Keep sending it for now, and ask the client whether the clause can change",
+      "why": "Necessary is not forever: a requirement has an owner, here the client, who may be willing to change it. Until then you deliver it, because the contract holds. A contract does not make a step value-adding."
     },
     {
       "id": "b34",
