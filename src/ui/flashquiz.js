@@ -10,6 +10,8 @@ import { kindOf, shuffled, valueText } from '../core/questionkinds.js';
 import { flipTo, buzz, markWrongOption, backFace, selectAll } from './flashcard.js';
 import { answerNode, guessSteps, hintLines, KIND_LABEL } from './quiz.js';
 import { hasBody, kindBody } from './quizkinds.js';
+import { questionChart, chartAgain } from './chart.js';
+import { lettered } from '../core/chart.js';
 
 const WRONG = 'fc-wrong-part';
 
@@ -64,7 +66,7 @@ export function renderFlashQuiz(app, {
       chip,
       heading: revealed ? t('fcAnswer') : first ? t('fcRight') : t('fcRightTry', c.tries),
       question: q.q,
-      answer: !revealed && 'guess' in q ? guessSteps(t, q, value) : answerNode(q),
+      answer: !revealed && 'guess' in q ? guessSteps(t, q, value) : [answerNode(q), chartAgain(t, q, app.lang)],
       why: q.why || '',
       note,
     });
@@ -159,7 +161,7 @@ export function renderFlashQuiz(app, {
       actions = h('div', { class: 'quiz-actions' }, h('button', { type: 'button', class: 'btn btn-primary quiz-check', onclick: submit }, t('quizCheck')));
       main = [h('div', { class: 'quiz-num-row' }, input, q.unit ? h('span', { class: 'quiz-unit' }, q.unit) : null), actions];
     } else if (hasBody(kind)) {
-      const bq = kind === 'all' && series ? { ...q, options: againOrder(q.options, q.options, q.id) } : q;
+      const bq = kind === 'all' && series && !lettered(q) ? { ...q, options: againOrder(q.options, q.options, q.id) } : q;
       const shuffle = series ? (items, seed) => againOrder(items, shuffled(items, seed), q.id) : undefined;
       let body = null;
       const submit = (value) => attempt(q, value, (g) => body.markWrong(g), offerReveal);
@@ -169,7 +171,7 @@ export function renderFlashQuiz(app, {
       main = [body.el];
     } else {
       const btns = new Map();
-      const list = series ? againOrder(q.options, q.options, q.id) : q.options;
+      const list = series && !lettered(q) ? againOrder(q.options, q.options, q.id) : q.options;
       main = [h('div', { class: 'quiz-opts' }, list.map((o) => {
         const b = h('button', { type: 'button', class: `opt${hasGuess && o === q.guess ? ' chosen' : ''}`, 'aria-pressed': hasGuess && o === q.guess ? 'true' : null }, o);
         btns.set(o, b);
@@ -213,6 +215,7 @@ export function renderFlashQuiz(app, {
       series && index === 0 && intro ? h('p', { class: 'fc-intro muted small' }, intro) : null,
       guessLine,
       h('p', { class: 'quiz-q' }, q.q),
+      questionChart(t, q, app.lang),
       KIND_LABEL[kind] ? h('p', { class: 'quiz-kind muted small' }, t(KIND_LABEL[kind])) : null,
       panel,
       ...main,

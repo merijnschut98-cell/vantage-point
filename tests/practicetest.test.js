@@ -859,3 +859,26 @@ test('the intro: Start before the draw resolves reuses that one draw (a single l
   assert.equal(loads, 1);
   assert.match(root.textContent, /1\/\d+\D/);
 });
+
+test('the screen: charts load only for a bank that has them, and a failed load can be tried again', async () => {
+  const bank = await loadBank('pm.plan', 'nl');
+  const run = async (items, loadPictures) => {
+    const loads = [];
+    const { app } = fakeApp({ state: REALPASSED(REAL.lessons), openModule: () => Promise.resolve({ lessons: [] }), loadBank: async () => ({ items }), loadPictures: (id, attempt) => { loads.push([id, attempt]); return loadPictures(); } });
+    const root = document.createElement('div');
+    renderTest(app, { subject: 'pm', moduleId: 'pm.plan', testId: 'pm.plan/level/1', from: 'module' }, root);
+    root.querySelector('.test-start').click(); await tick(); await tick(); await tick();
+    return { root, loads };
+  };
+  const { CHARTS } = await import('./fixtures/charts.js');
+  const withChart = bank.items.map((b) => (b.options ? { ...b, chart: 'pm.plan.x' } : b));
+  const without = await run(bank.items, async () => ({}));
+  assert.deepEqual(without.loads, [], 'no chart, no request');
+  const good = await run(withChart, async () => ({ 'pm.plan.x': CHARTS.fore }));
+  assert.deepEqual(good.loads, [['pm.plan', 0]]);
+  assert.ok(good.root.querySelector('.quiz-card'));
+  const bad = await run(withChart, async () => { throw new Error('offline'); });
+  assert.match(bad.root.textContent, /verbinding/);
+  bad.root.querySelector('.test-start').click(); await tick(); await tick(); await tick();
+  assert.deepEqual(bad.loads.map(([, a]) => a), [0, 1]);
+});
