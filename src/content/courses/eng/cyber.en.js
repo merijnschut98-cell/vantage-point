@@ -78,7 +78,7 @@ export default {
             "Multiplying chance and damage turns a vague worry into an amount per year that you can set next to the price of a measure. People are almost always in the route, because they click, type and configure."
           ],
           "simpler": [
-            "Think of hail cover for an orchard. The grower asks how likely a hailstorm is and what the ruined harvest would cost. A rare storm that ruins a lot and a frequent one that ruins little can come to the same amount. A hail net pays off when it costs less than the expected loss."
+            "Think of hail cover for an orchard. The grower asks how likely a hailstorm is and what the ruined harvest would cost. A rare storm that ruins a lot and a frequent one that ruins little can come to the same amount. A hail net pays off when the loss it prevents each year is larger than what it costs."
           ],
           "ask": [
             "r1"
@@ -122,9 +122,9 @@ export default {
           "q": "A vendor offers a monitoring service for the plant at a yearly price far below the damage of one ransomware stop. A colleague says: “Then it pays for itself.” What is the right reply?",
           "options": [
             "Agreed: one stop costs far more than the service, so it saves money",
-            "Agreed: the service takes away the expected yearly loss, which is larger than its price",
+            "Agreed: the service takes away the expected yearly loss, which is far larger than its price",
             "Not yet: it pays if it takes more off the expected yearly loss than it costs",
-            "Not yet: the expected yearly loss rests on a guess, so a price cannot be set against it"
+            "Not yet: it pays once the plant has had a stop that the service would have prevented"
           ],
           "answer": "Not yet: it pays if it takes more off the expected yearly loss than it costs",
           "hint": "What is different about the plant’s risk once the service is running?",
@@ -1460,16 +1460,16 @@ export default {
           "why": "Capability is what the product can do. What your zone reaches (SL-A) also depends on settings and the rest of the zone."
         },
         {
-          "q": "An OT engineer reports on a cell zone: above target on identification and use control, below target on restricted data flow. A manager says: “On balance we meet the target.” What is the right reply?",
+          "q": "An OT engineer reports on a cell zone: above target on system integrity and resource availability, below target on data confidentiality. A manager says: “On balance we meet the target.” What is the right reply?",
           "options": [
             "Agreed: two above target make up for one below it, so the zone passes",
-            "Agreed: login guards the way in, so the data flow requirement weighs far less",
-            "Not so: a requirement is met or missed on its own, so data flow is still a gap",
+            "Agreed: a plant puts availability first, so a confidentiality gap does not count",
+            "Not so: a requirement is met or missed on its own, so confidentiality is still a gap",
             "Not so: a zone is rated at its weakest point, so the other two drop to that level too"
           ],
-          "answer": "Not so: a requirement is met or missed on its own, so data flow is still a gap",
-          "hint": "Why would the standard give a row of levels instead of one number?",
-          "why": "A security level is a row of seven, and each foundational requirement has its own target and achieved level. Extra strength in identification does nothing to limit data flows, so that gap stays and needs its own measure."
+          "answer": "Not so: a requirement is met or missed on its own, so confidentiality is still a gap",
+          "hint": "What does strength in one area do for another?",
+          "why": "A security level is a row of seven, and each foundational requirement has its own target and achieved level. Extra strength in integrity or availability does nothing to keep data secret, so that gap stays and needs its own measure."
         },
         {
           "q": "A buyer asks what kind of attacker a zone with security level 2 is designed for. What do you answer?",
@@ -2368,7 +2368,7 @@ export default {
         {
           "q": "A director of a mid-sized important entity says: “The fine for breaching the duty of care is a percentage of turnover, and our turnover is modest, so our maximum is small.” What is right?",
           "options": [
-            "Right: the lower of the percentage and the fixed amount counts, which shields smaller firms",
+            "Right: the higher of the two counts, and on a modest turnover that is still the percentage",
             "Right: the fixed amount is for essential entities, so yours is the percentage alone",
             "Wrong: the higher of the two counts, so for your company the fixed amount is the ceiling",
             "Wrong: the two are added, so your maximum is the fixed amount plus the percentage"
@@ -2489,7 +2489,7 @@ export default {
     },
     {
       "id": "eng.cyber.reporting",
-      "gist": "A significant incident is reported in three steps: early warning within 24 hours, notification within 72 hours, final report within a month of handling.",
+      "gist": "A significant incident is reported in three steps: early warning within 24 hours, notification within 72 hours, final report within a month of the notification.",
       "title": "Reporting incidents: 24 hours, 72 hours, one month",
       "pre": [
         {
@@ -2612,10 +2612,10 @@ export default {
             "Put them in the incident notification, so others can look for the same things early",
             "Keep them for the final report, so they can be verified and tied to a proven cause",
             "Leave them out of the reports, since others have little use for details from your network",
-            "Add them to the notification once the cause is proven, even if that runs past the deadline"
+            "Give them to the police instead, as the notification covers severity and impact, not technology"
           ],
           "answer": "Put them in the incident notification, so others can look for the same things early",
-          "hint": "Who besides your own team could use these findings, and how soon?",
+          "hint": "What is the second report for, compared with the last one?",
           "why": "The incident notification, due within 72 hours, carries a first assessment of severity and impact and, if you have them, indicators of compromise, such as attacker addresses and file fingerprints. Others can check their own networks with them, so they do not wait for the cause. The final report adds cause and measures."
         },
         {

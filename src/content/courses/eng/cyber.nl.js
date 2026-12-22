@@ -78,7 +78,7 @@ export default {
             "Door kans en schade te vermenigvuldigen wordt een vage zorg een bedrag per jaar, dat je naast de prijs van een maatregel kunt leggen. Mensen zitten bijna altijd in de route, omdat zij klikken, typen en instellen."
           ],
           "simpler": [
-            "Denk aan een hagelverzekering voor een boomgaard. De fruitteler vraagt zich af hoe waarschijnlijk een hagelbui is en wat de verwoeste oogst zou kosten. Een zeldzame bui die veel verwoest en een veelvoorkomende die weinig verwoest, kunnen op hetzelfde bedrag uitkomen. Een hagelnet loont als het minder kost dan het verwachte verlies."
+            "Denk aan een hagelverzekering voor een boomgaard. De fruitteler vraagt zich af hoe waarschijnlijk een hagelbui is en wat de verwoeste oogst zou kosten. Een zeldzame bui die veel verwoest en een veelvoorkomende die weinig verwoest, kunnen op hetzelfde bedrag uitkomen. Een hagelnet loont als het verlies dat het per jaar voorkomt groter is dan wat het kost."
           ],
           "ask": [
             "r1"
@@ -122,9 +122,9 @@ export default {
           "q": "Een leverancier biedt een bewakingsdienst voor de fabriek aan, met een jaarprijs die ver onder de schade van één ransomwarestop ligt. Een collega zegt: “Dan verdient die zichzelf terug.” Wat is het juiste antwoord?",
           "options": [
             "Mee eens: één stop kost veel meer dan de dienst, dus die bespaart geld",
-            "Mee eens: de dienst haalt het verwachte jaarverlies weg, en dat is hoger dan de prijs",
+            "Mee eens: de dienst haalt het verwachte jaarverlies weg, en dat is veel hoger dan de prijs",
             "Nog niet: het loont als de daling van het verwachte jaarverlies groter is dan de prijs",
-            "Nog niet: het verwachte jaarverlies is een schatting, dus een prijs zet je er niet tegenover"
+            "Nog niet: het loont pas als de fabriek een stop heeft gehad die de dienst had voorkomen"
           ],
           "answer": "Nog niet: het loont als de daling van het verwachte jaarverlies groter is dan de prijs",
           "hint": "Wat is er anders aan het risico van de fabriek als de dienst draait?",
@@ -1460,16 +1460,16 @@ export default {
           "why": "Capaciteit is wat het product kan. Wat je zone haalt (SL-A) hangt ook af van instellingen en de rest van de zone."
         },
         {
-          "q": "Een OT-engineer rapporteert over een celzone: boven het doel bij identificatie en gebruikscontrole, onder het doel bij beperkte datastroom. Een manager zegt: “Per saldo halen we het doel.” Wat is het juiste antwoord?",
+          "q": "Een OT-engineer rapporteert over een celzone: boven het doel bij systeemintegriteit en beschikbaarheid van middelen, onder het doel bij vertrouwelijkheid van data. Een manager zegt: “Per saldo halen we het doel.” Wat is het juiste antwoord?",
           "options": [
             "Mee eens: twee boven het doel maken één eronder goed, dus de zone is in orde",
-            "Mee eens: inloggen bewaakt de voordeur, dus de eis voor datastromen weegt veel lichter",
-            "Niet mee eens: een eis haal je los van de andere, dus bij datastromen blijft een gat",
+            "Mee eens: in een fabriek gaat beschikbaarheid voor, dus dit gat telt niet mee",
+            "Niet mee eens: een eis telt apart, dus bij vertrouwelijkheid blijft er een gat",
             "Niet mee eens: een zone telt als haar zwakste punt, dus de andere twee zakken mee"
           ],
-          "answer": "Niet mee eens: een eis haal je los van de andere, dus bij datastromen blijft een gat",
-          "hint": "Waarom zou de norm een rij niveaus geven in plaats van één cijfer?",
-          "why": "Een security level is een rij van zeven, en elke fundamentele eis heeft een eigen doelniveau en bereikt niveau. Extra sterkte bij identificatie beperkt geen datastromen, dus dat gat blijft en vraagt een eigen maatregel."
+          "answer": "Niet mee eens: een eis telt apart, dus bij vertrouwelijkheid blijft er een gat",
+          "hint": "Wat doet sterkte op het ene punt voor het andere?",
+          "why": "Een security level is een rij van zeven, en elke fundamentele eis heeft een eigen doelniveau en bereikt niveau. Extra sterkte bij integriteit of beschikbaarheid houdt geen gegevens geheim, dus dat gat blijft en vraagt een eigen maatregel."
         },
         {
           "q": "Een inkoper vraagt tegen wat voor aanvaller een zone met securitylevel 2 is ingericht. Wat antwoord je?",
@@ -2368,7 +2368,7 @@ export default {
         {
           "q": "Een bestuurder van een middelgrote belangrijke entiteit zegt: “De boete voor het schenden van de zorgplicht is een percentage van de omzet, en onze omzet is bescheiden, dus ons maximum is laag.” Wat klopt?",
           "options": [
-            "Klopt: het laagste van het percentage en het vaste bedrag telt, wat kleine firma’s spaart",
+            "Klopt: het hoogste van de twee telt, en bij bescheiden omzet is dat toch het percentage",
             "Klopt: het vaste bedrag is voor essentiële entiteiten, dus voor jullie geldt het percentage",
             "Klopt niet: het hoogste van de twee telt, dus voor jullie is het vaste bedrag de bovengrens",
             "Klopt niet: de twee worden opgeteld, dus jullie maximum is het vaste bedrag plus het percentage"
@@ -2489,7 +2489,7 @@ export default {
     },
     {
       "id": "eng.cyber.reporting",
-      "gist": "Een significant incident meld je in drie stappen: vroegtijdige waarschuwing binnen 24 uur, incidentmelding binnen 72 uur, eindrapport binnen een maand na afhandeling.",
+      "gist": "Een significant incident meld je in drie stappen: vroegtijdige waarschuwing binnen 24 uur, incidentmelding binnen 72 uur, eindrapport binnen een maand na de incidentmelding.",
       "title": "Incidenten melden: 24 uur, 72 uur, een maand",
       "pre": [
         {
@@ -2609,13 +2609,13 @@ export default {
         {
           "q": "Ransomware bij een machinebouwer: de vroege waarschuwing is verstuurd, de incidentmelding nog niet. Het team heeft de adressen gevonden waarvandaan de aanvaller verbinding maakte, en vingerafdrukken van de malwarebestanden. De oorzaak is onbekend. De IT-chef wil deze vondsten bewaren voor het eindrapport. Wat raad je aan?",
           "options": [
-            "Zet ze in de incidentmelding, zodat anderen vroeg naar dezelfde dingen kunnen zoeken",
+            "Zet ze in de incidentmelding, zodat anderen al snel naar dezelfde dingen kunnen zoeken",
             "Bewaar ze voor het eindrapport, zodat ze nagekeken zijn en aan een bewezen oorzaak hangen",
             "Laat ze uit de meldingen, omdat anderen weinig hebben aan details uit jullie netwerk",
-            "Voeg ze bij de melding als de oorzaak bewezen is, ook als dat na de termijn valt"
+            "Geef ze aan de politie, want de melding gaat over ernst en gevolgen, niet over techniek"
           ],
-          "answer": "Zet ze in de incidentmelding, zodat anderen vroeg naar dezelfde dingen kunnen zoeken",
-          "hint": "Wie buiten je eigen team heeft iets aan deze vondsten, en hoe snel?",
+          "answer": "Zet ze in de incidentmelding, zodat anderen al snel naar dezelfde dingen kunnen zoeken",
+          "hint": "Waar is de tweede melding voor, vergeleken met de laatste?",
           "why": "De incidentmelding, binnen 72 uur, bevat een eerste inschatting van ernst en gevolgen en, als je die hebt, indicators of compromise, zoals adressen van de aanvaller en vingerafdrukken van bestanden. Anderen kunnen daarmee hun eigen netwerk nakijken, dus je wacht niet op de oorzaak. Het eindrapport voegt oorzaak en maatregelen toe."
         },
         {
