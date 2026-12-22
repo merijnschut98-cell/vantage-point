@@ -392,7 +392,7 @@ export default {
           "q": "Wat is valse bescheidenheid?",
           "options": [
             "Vragen blijven stellen zonder te leren, zodat experts zich herhalen",
-            "Zo weinig vragen stellen dat experts denken dat je het allang weet",
+            "Zo weinig vragen stellen dat de experts denken dat je het allang weet",
             "Een fout pas toegeven als iemand anders hem heeft aangewezen",
             "“Ik weet het niet” zeggen om geen standpunt in te nemen"
           ],
@@ -621,7 +621,7 @@ export default {
         {
           "q": "Een projectleider zonder technische achtergrond wil geloofwaardig zijn bij een team van experts. Waar bouwt hij die geloofwaardigheid op?",
           "options": [
-            "Een gat liever niet toegeven, zodat de experts hun vertrouwen houden",
+            "Een gat in zijn kennis liever niet toegeven, zodat de experts hun vertrouwen houden",
             "De technische inhoud bijna net zo goed kennen als de experts",
             "Duidelijk laten merken dat de sponsor achter hem staat",
             "Planning, risico’s en besluiten het best kennen, en eerlijk zijn over gaten"
@@ -887,7 +887,7 @@ export default {
           "options": [
             "Leveranciers weten zelden genoeg van de risico’s van de klant",
             "De klant verliest daardoor het recht op garantie",
-            "Risico’s in IT-projecten zijn meestal te klein om mee te tellen",
+            "Risico’s in IT-projecten zijn meestal veel te klein om mee te tellen",
             "Dan worden de risico’s beheerst tegen de doelen van de leverancier"
           ],
           "answer": "Dan worden de risico’s beheerst tegen de doelen van de leverancier",
@@ -1125,7 +1125,7 @@ export default {
           "q": "Welke helft van de scopevraag is het belangrijkst?",
           "options": [
             "Wat er uitdrukkelijk niet in zit",
-            "Wat de hele scope gaat kosten",
+            "Wat de volledige scope gaat kosten",
             "Wat we aan het eind opleveren",
             "Wie de scope aftekent"
           ],
@@ -1626,17 +1626,21 @@ export default {
           "why": "Benoemd door Kahneman en Tversky (1979); experts zijn er niet immuun voor."
         },
         {
-          "q": "Een optimistische schatting van 4 weken, meest waarschijnlijk 6, pessimistisch 14. Wat is de driepuntsschatting in weken, met de formule (O + 4M + P) ÷ 6?",
-          "number": 7,
-          "tolerance": 0.1,
-          "unit": "weken",
+          "q": "Een optimistische schatting van 4 weken, meest waarschijnlijk 6, pessimistisch 14. Wat is de gewogen driepuntsschatting (PERT)?",
+          "options": [
+            "6 weken",
+            "7 weken",
+            "8 weken",
+            "9 weken"
+          ],
+          "answer": "7 weken",
           "why": "(4 + 4 × 6 + 14) ÷ 6 = 42 ÷ 6 = 7 weken."
         },
         {
           "q": "Je wilt de schatting van een expert toetsen zonder de techniek te kennen. Wat gebruik je als referentieklasse?",
           "options": [
             "Een training waarin experts leren schatten",
-            "De schatting van de meest senior expert, als maatstaf",
+            "De schatting van de expert met de meeste ervaring, als maatstaf",
             "Een groep vergelijkbare eerdere projecten als maatstaf",
             "Het budget van dit project, als maatstaf"
           ],
@@ -1877,7 +1881,7 @@ export default {
           "q": "Een expert gebruikt jargon dat je niet volgt. Welke drie vragen maken er een gevolg voor het project van?",
           "options": [
             "Wie is eigenaar, wat is er nodig, waar zit het vast?",
-            "Waarom, waarom en nog eens waarom, tot de grondoorzaak?",
+            "Waarom, waarom en nog eens waarom, tot aan de grondoorzaak?",
             "Zit het in de scope, is het getest, is het afgetekend?",
             "Wat betekent het voor de datum, de kosten en het risico?"
           ],
@@ -2124,7 +2128,7 @@ export default {
             "Belangrijk werk wordt gecontroleerd door een tweede bevoegde persoon",
             "Kritische onderdelen worden bij twee leveranciers gekocht",
             "Het project heeft twee leiders die de rol delen",
-            "Experts werken samen met een junior die over hun schouder meekijkt"
+            "Experts werken samen met een junior medewerker die over hun schouder meekijkt"
           ],
           "answer": "Belangrijk werk wordt gecontroleerd door een tweede bevoegde persoon",
           "why": "Een tweede bevoegde controle vangt wat de eerste persoon in zijn eigen werk niet ziet."
@@ -2628,7 +2632,7 @@ export default {
           "q": "Je wilt een team van kenniswerkers motiveren. Welke drie drijfveren noemt Daniel Pink voor kenniswerk?",
           "options": [
             "Geld, status en zekerheid",
-            "Regels, beloningen en deadlines",
+            "Regels, beloningen en strakke deadlines",
             "Feedback, doelen en bonussen",
             "Autonomie, meesterschap en zingeving"
           ],
@@ -2861,7 +2865,7 @@ export default {
             "Dat ongeveer 90% van de grote projecten over budget gaat",
             "Dat de laatste 10% net zo lang kan duren als de eerste 90%",
             "Dat 90% van de bugs meestal in 10% van de code zit",
-            "Dat 90% van de waarde uit de eerste 10% van het werk komt"
+            "Dat 90% van de waarde al uit de eerste 10% van het werk komt"
           ],
           "answer": "Dat de laatste 10% net zo lang kan duren als de eerste 90%",
           "why": "Toegeschreven aan Tom Cargill, bekend gemaakt door Jon Bentley (1985): “bijna klaar” kan lang duren."
@@ -3117,7 +3121,7 @@ export default {
           "q": "Wanneer telt een mijlpaal als af?",
           "options": [
             "Als de verantwoordelijke expert zegt dat hij af is",
-            "Als de geplande datum zonder problemen voorbij is",
+            "Als de geplande datum voorbij is zonder gemelde problemen",
             "Als het bewijs er is, zoals een getekend testrapport",
             "Als het budget dat ervoor stond op is"
           ],
@@ -3136,11 +3140,16 @@ export default {
           "why": "Fabrieksacceptatietest en locatieacceptatietest."
         },
         {
-          "q": "Een project heeft 8 mijlpalen. Er worden er 5 als af gemeld, maar maar 3 hebben bewijs. Hoeveel meld jij als af?",
-          "number": 3,
-          "tolerance": 0.5,
-          "unit": "mijlpalen",
-          "why": "Alleen mijlpalen met bewijs tellen; de andere 2 zijn beweringen tot ze gecontroleerd zijn."
+          "q": "In het plan van een leverancier wordt het ontwerp in maart goedgekeurd, en daarna valt er niets te controleren tot de generale repetitie van de livegang in augustus. Tussendoor krijg je statusrapporten. Waar vraag je om?",
+          "options": [
+            "Een wekelijks statusrapport, met een percentage per openstaande taak",
+            "Eén grote demo in juni, met het hele systeem op echte data",
+            "Om de paar weken een klein werkend stuk, getoond met echte data",
+            "Strenge acceptatiecriteria voor de repetitie in augustus, nu al getekend"
+          ],
+          "answer": "Om de paar weken een klein werkend stuk, getoond met echte data",
+          "why": "Als er maanden niets te controleren valt, kan een probleem tot augustus verborgen blijven. Een korte demo met echte data om de twee tot vier weken laat vroeg zien of de onderdelen werken; rapporten beschrijven alleen voortgang.",
+          "hint": "Wat zou je in april zelf kunnen zien?"
         },
         {
           "q": "Welke van deze is een goede mijlpaal voor een kabelleggingsproject?",
@@ -3634,7 +3643,7 @@ export default {
           "q": "Je geeft een uitleg van een expert door aan mensen buiten het vak. Wat is een klassieke communicatiefout?",
           "options": [
             "Het bericht openen met de conclusie",
-            "Operators vertellen wat er op hun dienst verandert",
+            "De operators vertellen wat er op hun dienst verandert",
             "De mail van de expert doorsturen met “zie hieronder”",
             "Afsluiten met wat je van de lezer nodig hebt"
           ],
@@ -3863,7 +3872,7 @@ export default {
             "De term, zodat de lijst kort blijft",
             "De term, een betekenis in één regel en een voorbeeld",
             "De volledige definitie uit de technische norm",
-            "De term en de naam van de expert die hem gebruikt"
+            "De term en de naam van de expert die hem het meest gebruikt"
           ],
           "answer": "De term, een betekenis in één regel en een voorbeeld",
           "why": "Kort genoeg om bij te houden, concreet genoeg om te onthouden."
@@ -3883,7 +3892,7 @@ export default {
           "q": "Je begint aan een project in een vak dat je niet kent. Wat is een klassieke fout bij het leren daarvan?",
           "options": [
             "Experts in de eerste week basisvragen stellen",
-            "Het systeem tekenen voordat je het helemaal snapt",
+            "Het systeem al tekenen voordat je het helemaal snapt",
             "Wekenlang theorie lezen voordat je met iemand praat",
             "Een begrippenlijst bijhouden die nog niet af is"
           ],
