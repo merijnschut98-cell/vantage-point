@@ -370,7 +370,7 @@ export default {
             '100',
             '120',
             '80',
-            '20',
+            '125',
           ],
           answer: '80',
           why: '4 × 25 = 100 points, and 100 × 0.8 = 80. The 20 points that stay free are for faults and unexpected work.',
@@ -1102,7 +1102,7 @@ export default {
           options: [
             '15',
             '3',
-            '18',
+            '5',
             '12',
           ],
           answer: '12',
@@ -1311,15 +1311,15 @@ export default {
       said: 'What you hear from a Business Owner: “My feature earns the most, so surely it must come first?”',
       recall: [
         {
-          q: 'A feature has value 5, time criticality 13 and risk or opportunity 3, and size 3. What is the WSJF?',
+          q: 'A feature has value 8, time criticality 13 and risk or opportunity 3, and size 3. What is the WSJF?',
           options: [
-            '7',
-            '21',
-            '19',
-            '0.14',
+            '8',
+            '24',
+            '22',
+            '0.13',
           ],
-          answer: '7',
-          why: 'Cost of delay: 5 + 13 + 3 = 21. WSJF = 21 / 3 = 7.',
+          answer: '8',
+          why: 'Cost of delay: 8 + 13 + 3 = 24. WSJF = 24 / 3 = 8.',
         },
         {
           q: 'Feature A has cost of delay 20 and size 5. Feature B has cost of delay 18 and size 3. Which goes first according to WSJF?',
@@ -2283,15 +2283,15 @@ export default {
       said: 'What you hear from a buyer: “They want to order the switchgear next month. But the supplier has no free slot in his schedule until well after the summer.”',
       recall: [
         {
-          q: 'The first wave starts in week 46. Transport and installation take 3 weeks, the FAT 2 weeks, building the series 12 weeks, the lead time of the transformer 18 weeks and ordering 1 week. In which week must the design freeze be at the latest?',
+          q: 'The first wave starts in week 46. Transport and installation take 4 weeks, the FAT 3 weeks, building the series 10 weeks, the lead time of the transformer 22 weeks and ordering 2 weeks. In which week must the design freeze be at the latest?',
           options: [
-            'Week 28',
-            'Week 11',
-            'Week 10',
-            'Week 22',
+            'Week 27',
+            'Week 7',
+            'Week 5',
+            'Week 15',
           ],
-          answer: 'Week 10',
-          why: '46 − 3 − 2 − 12 − 18 − 1 = 10. After week 10 the design of the transformer is fixed.',
+          answer: 'Week 5',
+          why: '46 − 4 − 3 − 10 − 22 − 2 = 5. After week 5 the design of the transformer is fixed.',
         },
         {
           q: 'Which part of the MV station do you put as a fixed milestone on the ART Planning Board?',
@@ -3142,7 +3142,7 @@ export default {
         {
           q: 'The three teams of the application portal want to build one wish, “Applicant gets a message about congestion”, that runs through all three. How many handovers between teams are there if each builds a piece of its own?',
           options: [
-            '0',
+            '4',
             '2',
             '3',
             '6',

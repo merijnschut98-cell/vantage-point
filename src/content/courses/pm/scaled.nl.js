@@ -370,7 +370,7 @@ export default {
             '100',
             '120',
             '80',
-            '20',
+            '125',
           ],
           answer: '80',
           why: '4 × 25 = 100 punten, en 100 × 0,8 = 80. De 20 punten die vrij blijven, zijn voor storingen en onverwacht werk.',
@@ -1102,7 +1102,7 @@ export default {
           options: [
             '15',
             '3',
-            '18',
+            '5',
             '12',
           ],
           answer: '12',
@@ -1311,15 +1311,15 @@ export default {
       said: 'Wat je hoort van een Business Owner: “Mijn feature levert het meeste op, dus die moet toch als eerste?”',
       recall: [
         {
-          q: 'Een feature heeft waarde 5, tijdkritiek 13 en risico of kans 3, en grootte 3. Wat is de WSJF?',
+          q: 'Een feature heeft waarde 8, tijdkritiek 13 en risico of kans 3, en grootte 3. Wat is de WSJF?',
           options: [
-            '7',
-            '21',
-            '19',
-            '0,14',
+            '8',
+            '24',
+            '22',
+            '0,13',
           ],
-          answer: '7',
-          why: 'Kosten van uitstel: 5 + 13 + 3 = 21. WSJF = 21 / 3 = 7.',
+          answer: '8',
+          why: 'Kosten van uitstel: 8 + 13 + 3 = 24. WSJF = 24 / 3 = 8.',
         },
         {
           q: 'Feature A heeft kosten van uitstel 20 en grootte 5. Feature B heeft kosten van uitstel 18 en grootte 3. Welke gaat volgens WSJF voor?',
@@ -2283,15 +2283,15 @@ export default {
       said: 'Wat je hoort van een inkoper: “Ze willen de schakelinstallatie volgende maand bestellen. Maar de leverancier heeft een vaste plek in zijn planning pas ver na de zomer.”',
       recall: [
         {
-          q: 'De eerste golf start in week 46. Transport en plaatsing duren 3 weken, de FAT 2 weken, de bouw van de serie 12 weken, de levertijd van de transformator 18 weken en bestellen 1 week. In welke week moet de design freeze uiterlijk zijn?',
+          q: 'De eerste golf start in week 46. Transport en plaatsing duren 4 weken, de FAT 3 weken, de bouw van de serie 10 weken, de levertijd van de transformator 22 weken en bestellen 2 weken. In welke week moet de design freeze uiterlijk zijn?',
           options: [
-            'Week 28',
-            'Week 11',
-            'Week 10',
-            'Week 22',
+            'Week 27',
+            'Week 7',
+            'Week 5',
+            'Week 15',
           ],
-          answer: 'Week 10',
-          why: '46 − 3 − 2 − 12 − 18 − 1 = 10. Na week 10 ligt het ontwerp van de transformator vast.',
+          answer: 'Week 5',
+          why: '46 − 4 − 3 − 10 − 22 − 2 = 5. Na week 5 ligt het ontwerp van de transformator vast.',
         },
         {
           q: 'Welk onderdeel van de MS-ruimte zet je als vaste mijlpaal op de ART Planning Board?',
@@ -3142,7 +3142,7 @@ export default {
         {
           q: 'De drie teams van het aanvraagportaal willen één wens bouwen, “Aanvrager krijgt een melding bij congestie”, die langs alle drie loopt. Hoeveel overdrachten tussen teams zijn er als elk een eigen stuk bouwt?',
           options: [
-            '0',
+            '4',
             '2',
             '3',
             '6',
