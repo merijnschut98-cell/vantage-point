@@ -101,7 +101,7 @@ export default {
             "Ja: de switch naast de vulmachine stuurt berichten van buiten door naar dat nummer",
             "Nee: zulke nummers horen binnen jullie bedrijf en leiden op internet nergens heen",
             "Nee: zijn laptop heeft eerst een nummer nodig dat ook met 192.168.10 begint",
-            "Ja: een apparaatnummer is uniek, dus via internet komt het ook van ver weg aan"
+            "Ja: een apparaatnummer is uniek, dus ook van ver weg kom je er via internet bij"
           ],
           "answer": "Nee: zulke nummers horen binnen jullie bedrijf en leiden op internet nergens heen",
           "hint": "Kijk waarmee het adres begint en waar zijn computer staat.",
@@ -1033,10 +1033,10 @@ export default {
           "options": [
             "Ja: de reserve heeft een eigen besturingssysteem, dus die draait door als de eerste uitvalt",
             "Nee: een VM zit vast aan de server waarop hij is gemaakt, dus een kopie start niet op",
-            "Nee: beide kopieën zitten in dezelfde kast, dus die ene storing legt ze samen stil",
+            "Nee: beide kopieën draaien op dezelfde computer, dus die ene storing legt ze samen stil",
             "Ja: de hypervisor geeft het werk aan de reserve als er een onderdeel uitvalt"
           ],
-          "answer": "Nee: beide kopieën zitten in dezelfde kast, dus die ene storing legt ze samen stil",
+          "answer": "Nee: beide kopieën draaien op dezelfde computer, dus die ene storing legt ze samen stil",
           "hint": "Vraag je af waar de reserve eigenlijk draait.",
           "why": "Virtueel is niet dubbel: beide VM’s hangen aan dezelfde fysieke server en vallen samen stil als die uitvalt. Echte reserve vraagt een tweede fysieke server die kan overnemen."
         },
@@ -1914,14 +1914,14 @@ export default {
           "why": "De kolom verwijst naar de primaire sleutel van een andere tabel."
         },
         {
-          "q": "De tabel met stilstanden verwijst naar elke operator met een personeelsnummer. Een ploegleider wil dat in elke rij ook het mobiele nummer van de operator komt, ingetypt bij de stop. Wat vind je?",
+          "q": "In de tabel met stilstanden staat bij elke stop het personeelsnummer van de operator. Een ploegleider wil dat in elke rij ook het mobiele nummer van de operator komt, ingetypt bij de stop. Wat vind je?",
           "options": [
-            "Slecht plan: krijgt iemand een nieuwe telefoon, dan tonen oudere rijen het dode nummer",
+            "Slecht plan: wisselt iemand van nummer, dan tonen de oudere rijen nog het oude nummer",
             "Slecht plan: een kolom mag geen waarde herhalen, dus een tweede stop wordt geweigerd",
             "Goed plan: de database vernieuwt de oude kopieën zelf zodra iemand een nieuw nummer typt",
             "Goed plan: de kopieën in de rijen dienen als back-up als de personeelstabel stukgaat"
           ],
-          "answer": "Slecht plan: krijgt iemand een nieuwe telefoon, dan tonen oudere rijen het dode nummer",
+          "answer": "Slecht plan: wisselt iemand van nummer, dan tonen de oudere rijen nog het oude nummer",
           "hint": "Stel je de tabel met stilstanden over een jaar voor.",
           "why": "Elk gegeven hoort op één plek: het mobiele nummer staat in de personeelstabel, en het personeelsnummer in de stilstandrij verwijst ernaar. Gekopieerd naar veel rijen blijven er oude versies achter."
         },
@@ -2827,11 +2827,11 @@ export default {
           "q": "De enige MES-server is uitgevallen. De terminals aan de lijn branden nog, maar er komt niets door. Een manager zegt: deel de reservetablets uit, die zijn opgeladen en openen hetzelfde MES in de browser. Komt het melden zo weer op gang?",
           "options": [
             "Ja: een opgeladen tablet bevat een kopie van het MES en kan zo zelf meldingen aannemen",
-            "Ja: de reservetablets maken een nieuwe verbinding, en daarmee komt de server weer op",
+            "Ja: de oude terminals zijn vastgelopen, en een nieuw apparaat begint weer schoon",
             "Nee: de meldingen staan op de oude terminals, dus een reservetablet begint leeg",
-            "Nee: een reservetablet moet het ook aan die server vragen, en daar antwoordt niets"
+            "Nee: een reservetablet heeft die server ook nodig, en die geeft nu geen antwoord"
           ],
-          "answer": "Nee: een reservetablet moet het ook aan die server vragen, en daar antwoordt niets",
+          "answer": "Nee: een reservetablet heeft die server ook nodig, en die geeft nu geen antwoord",
           "hint": "Vraag je af wat een tablet met een melding doet als je op OK tikt.",
           "why": "Een tablet is een client: hij stuurt een verzoek en de server doet het werk. Ligt de enige server plat, dan krijgt geen client antwoord, hoe vol de accu ook is."
         },

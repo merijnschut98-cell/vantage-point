@@ -99,11 +99,11 @@ export default {
           "q": "A machine builder wants to check your filler from their own office, over the ordinary internet. The filler has the address 192.168.10.40. Their engineer asks whether typing that in will work. What do you answer?",
           "options": [
             "Yes: the switch beside the filler passes messages from outside on to that number",
-            "No: numbers like this one belong inside your firm and lead nowhere on the internet",
+            "No: numbers like this belong inside your company and lead nowhere on the internet",
             "No: their laptop first needs a number that also starts with 192.168.10, to match",
             "Yes: a device number is unique, so the internet can deliver to it even from far away"
           ],
-          "answer": "No: numbers like this one belong inside your firm and lead nowhere on the internet",
+          "answer": "No: numbers like this belong inside your company and lead nowhere on the internet",
           "hint": "Look at how the address begins, and at where their computer is.",
           "why": "Addresses that start with 192.168 are private: they work inside the company network, not on the internet. Many companies use the same numbers, so a visitor from outside needs another, secured way in."
         },
@@ -1033,10 +1033,10 @@ export default {
           "options": [
             "Yes: the standby has its own operating system, so it stays up when the first one drops",
             "No: a VM is tied to the server it was made on, so a copy of it would not start up",
-            "No: the two copies live in the same box, so that one failure stops them together",
+            "No: the two copies run on the same computer, so that single failure stops them both",
             "Yes: the hypervisor moves the work over to the standby when a part gives out"
           ],
-          "answer": "No: the two copies live in the same box, so that one failure stops them together",
+          "answer": "No: the two copies run on the same computer, so that single failure stops them both",
           "hint": "Ask yourself where the standby actually runs.",
           "why": "Virtual is not duplicated: both VMs depend on the same physical server and stop together when it fails. Spare capacity needs a second physical server that can take over."
         },
@@ -1916,12 +1916,12 @@ export default {
         {
           "q": "The stop table refers to each operator by staff number. A shift leader wants every stop row to hold the operator’s mobile number as well, typed in with the stop. What is your view?",
           "options": [
-            "Poor idea: once someone gets a new phone, older rows go on showing the dead number",
+            "Poor idea: if someone’s number changes, the older rows go on showing the old one",
             "Poor idea: a column may not repeat a value, so a second stop by one person is refused",
             "Good idea: the database renews the older copies by itself when a new number is typed",
             "Good idea: the copies in the rows act as a backup if the staff table is damaged"
           ],
-          "answer": "Poor idea: once someone gets a new phone, older rows go on showing the dead number",
+          "answer": "Poor idea: if someone’s number changes, the older rows go on showing the old one",
           "hint": "Picture the stop table a year from now.",
           "why": "Each piece of data belongs in one place: the mobile number goes in the staff table, and the staff number in the stop row leads to it. Copied into many rows, it leaves old versions behind."
         },
@@ -2827,7 +2827,7 @@ export default {
           "q": "The only MES server has failed. The line terminals still light up, but nothing gets through. A manager says: hand out the spare tablets, they are charged and open the same MES in their browser. Will that get reporting going?",
           "options": [
             "Yes: a charged tablet holds a copy of the MES, so it can take in reports without help",
-            "Yes: the spare tablets make a new connection, which brings the server back up",
+            "Yes: the old terminals are stuck on a dead link, and a fresh device starts clean",
             "No: reports are kept on the old terminals, so a spare tablet would start empty",
             "No: a spare tablet also has to ask that server, and nothing is there to answer it"
           ],
