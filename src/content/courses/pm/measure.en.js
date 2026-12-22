@@ -577,7 +577,7 @@ export default {
           options: ['12 working days', '13 working days', '14 working days', '16 working days'],
           answer: '14 working days',
           why: 'Sorted: 4, 6, 7, 14, 15, 16, 22, so the fourth value is 14. 16 is the fourth as listed, 12 the average and 13 halfway between shortest and longest.',
-          hint: 'The order in which the quotes are listed says nothing.',
+          hint: 'Think about what the middle means for a set of values like these.',
         },
         {
           q: 'Two analysts measure “lead time of a quote” from the same data and get 6 days and 11 days. What is the most likely reason?',
@@ -814,9 +814,9 @@ export default {
         },
         {
           q: 'After the cut-over of family C, both the number of open requests and the number finished a week are up by about half. The criterion says the lead time may not get longer. What do you report?',
-          options: ['Missed: the team now has more on its plate, so the new system slows the work down', 'Met: the team now finishes far more a week, so a request gets through sooner', 'Missed: a lot more is open than before the move, so a request now waits much longer', 'Met: open and finished grew together, so a request takes about as long as before'],
-          answer: 'Met: open and finished grew together, so a request takes about as long as before',
-          why: 'Lead time is open requests divided by the number finished a week. When both grow by the same share, the result stays about the same. Looking at one of the two alone misleads.',
+          options: ['Missed: open and finished both rose, so a busier team now needs longer for a request', 'Met: open and finished both rose, so the faster team gets a request through sooner', 'Missed: open and finished both rose, so the longer queue holds a request up more', 'Met: open and finished both rose in step, so a request takes about as long as before'],
+          answer: 'Met: open and finished both rose in step, so a request takes about as long as before',
+          why: 'Lead time is open requests divided by the number finished a week. When both grow by the same share, the result stays about the same. A longer queue or a busier team alone does not tell you it got longer.',
           hint: 'Think about where the lead time came from before the move.',
         },
         {
@@ -935,9 +935,9 @@ export default {
         },
         {
           q: 'Your baseline came from two weeks in which the team was watched. Months after the change, with nobody watching, it closes about as many requests a week as in those two weeks. The sponsor says the change did nothing. How do you read this?',
-          options: ['Too early to say: the watched weeks may sit high, so look at unwatched weeks too', 'The change failed: a baseline taken with people looking on is the firmest yardstick', 'Too early to say: the team may have eased off since, so watch it for two more weeks', 'The change worked: holding a level with nobody looking on is already a gain'],
-          answer: 'Too early to say: the watched weeks may sit high, so look at unwatched weeks too',
-          why: 'People who are watched tend to work faster, so those two weeks may be above the normal level. Matching them without a watcher can still be a gain. System data from before the watching shows it.',
+          options: ['Too early to say: the watched weeks may sit high, so compare with weeks from before them', 'The change failed: a baseline taken with people looking on is the firmest yardstick', 'Too early to say: the team may have eased off since, so watch it for two more weeks', 'The change worked: watched people hold back, so matching those weeks now is clearly a gain'],
+          answer: 'Too early to say: the watched weeks may sit high, so compare with weeks from before them',
+          why: 'People who are watched tend to work faster, so those two weeks may be above the normal level. Matching them does not yet show that nothing changed. System data from before the watching shows it.',
           hint: 'Which of the two periods was measured under unusual conditions?',
         },
         {
@@ -1448,10 +1448,10 @@ export default {
       said: 'What you hear on projects: “Stock is cash. Cut it and the money is ours.”',
       recall: [
         {
-          q: 'A line has 900 pieces of work in progress, each worth 40 euro, and finishes 150 pieces a day. A project cuts the lead time by a third at the same output. How much cash is freed once?',
-          options: ['6,000 euro', '12,000 euro', '24,000 euro', '36,000 euro'],
+          q: 'A line has 900 pieces of work in progress, each worth 40 euro, and finishes 180 pieces a day. A project cuts the lead time by a third at the same output. How much cash is freed once?',
+          options: ['7,200 euro', '12,000 euro', '24,000 euro', '36,000 euro'],
           answer: '12,000 euro',
-          why: 'At the same output, a third less lead time is a third less work in progress: 300 pieces × 40 = 12,000 euro. 6,000 is one day of output, 24,000 the stock that stays and 36,000 the whole stock.',
+          why: 'At the same output, a third less lead time is a third less work in progress: 300 pieces × 40 = 12,000 euro. 7,200 is one day of output, 24,000 the stock that stays and 36,000 the whole stock.',
           hint: 'Only the pieces that are no longer there free money.',
         },
         {
@@ -1577,7 +1577,7 @@ export default {
           options: ['Keep it and note the errors, since they barely move a figure counted in weeks', 'Keep it without a note, since ten records are too few to show anything is wrong', 'Collect weeks of new data by hand, since four wrong records in ten is too many', 'Shift it by the average gap, since that takes the errors out of the figures'],
           answer: 'Keep it and note the errors, since they barely move a figure counted in weeks',
           why: 'The errors are small and go both ways, so they hardly change the result. You still write them down. Shifting fits errors that lean one way, and new collection fits data that cannot be used.',
-          hint: 'Look at how large the errors are and which way they point.',
+          hint: 'Think about what these errors do to the average of the ten.',
         },
         {
           q: 'A delay-reason dropdown lists “Waiting for customer” first. Of 100 delayed requests, 70 carry that code, but of ten you checked by hand the customer caused the delay in three. What does this suggest?',
@@ -1684,10 +1684,10 @@ export default {
       recall: [
         {
           q: 'A planner codes 20 requests, and a few days later codes the same ones again without seeing the first answers. The planner often picks a different code. What does this tell you?',
-          options: ['One person’s use of the codes is not steady, so look at the codes before analysing', 'Agreement is between people, so this says little until a second planner joins in', 'The requests have moved on since then, so the new codes show how they stand now', 'The planner knows the requests better now, so take the second round for the analysis'],
+          options: ['One person’s use of the codes is not steady, so look at the codes before analysing', 'Agreement is between people, so this says little until a second planner joins in', 'One person’s use of the codes is not steady, so give this coding to a steadier planner', 'The planner knows the requests better now, so take the second round for the analysis'],
           answer: 'One person’s use of the codes is not steady, so look at the codes before analysing',
-          why: 'The items and the person are the same, so the difference comes from how the codes are read. That is a repeatability problem, and Analyse cannot lean on those codes yet.',
-          hint: 'The requests and the coder are the same both times.',
+          why: 'The items and the person are the same, so the difference comes from how the codes are read. That is a repeatability problem, and Analyse cannot lean on those codes yet. A different planner does not sharpen an unclear code.',
+          hint: 'Think of a code as a reading: what was read twice here?',
         },
         {
           q: 'Planners A and C agreed on 12 of 20 items. After sharpening the definitions they agree on 18 of 20 new items. By how many percentage points did the agreement rise?',
@@ -1971,10 +1971,10 @@ export default {
         },
         {
           q: 'A supplier’s on-time dashboard was set up to work out the bonuses of their drivers. Your sponsor wants to put its figure in the business case. What do you advise?',
-          options: ['Test it first: a figure built for bonuses may count on time differently from you', 'Quote it: money rides on this figure, so the supplier has surely checked it', 'Drop it: bonus figures are bent to make on time look good, so they tell you nothing', 'Quote it with the supplier named as the source: the claim is then theirs to defend'],
+          options: ['Test it first: a figure built for bonuses may count on time differently from you', 'Quote it: money rides on this figure, so the supplier has surely checked it', 'Drop it: bonus figures are bent to make on time look good, so they tell you nothing', 'Test it first: ask the supplier to confirm in writing that the figure is correct'],
           answer: 'Test it first: a figure built for bonuses may count on time differently from you',
-          why: 'A figure made for another purpose can count in another way, without anyone cheating. So you neither take it over nor throw it out: you find out what it counts and check a sample.',
-          hint: 'Ask yourself which question the figure was made to answer.',
+          why: 'A figure made for another purpose can count in another way, without anyone cheating. So you neither take it over nor throw it out: you find out what it counts and check a sample. A written confirmation does not show what is counted.',
+          hint: 'Think about who made the number, and what for.',
         },
         {
           q: 'Two systems disagree by 20 points on the same measure, and nobody can define it. The Measure tollgate is in two weeks. What is the best proposal to the sponsor?',

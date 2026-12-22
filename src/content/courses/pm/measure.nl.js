@@ -577,7 +577,7 @@ export default {
           options: ['12 werkdagen', '13 werkdagen', '14 werkdagen', '16 werkdagen'],
           answer: '14 werkdagen',
           why: 'Gesorteerd: 4, 6, 7, 14, 15, 16, 22, dus de vierde waarde is 14. 16 is de vierde zoals opgesomd, 12 het gemiddelde en 13 het midden tussen kortste en langste.',
-          hint: 'De volgorde waarin de offertes staan, zegt niets.',
+          hint: 'Bedenk wat het midden is bij een rij waarden als deze.',
         },
         {
           q: 'Twee analisten meten “doorlooptijd van een offerte” uit dezelfde data en krijgen 6 dagen en 11 dagen. Wat is de meest waarschijnlijke reden?',
@@ -814,9 +814,9 @@ export default {
         },
         {
           q: 'Na de overgang van familie C liggen zowel het aantal openstaande aanvragen als het aantal afgeronde per week ongeveer de helft hoger. Volgens het criterium mag de doorlooptijd niet langer worden. Wat meld je?',
-          options: ['Niet gehaald: het team heeft nu meer op zijn bord, dus het nieuwe systeem remt het werk', 'Gehaald: het team rondt per week nu veel meer af, dus een aanvraag is eerder klaar', 'Niet gehaald: er staat een stuk meer open dan eerst, dus een aanvraag wacht nu veel langer', 'Gehaald: open en afgerond groeiden gelijk op, dus een aanvraag duurt ongeveer even lang'],
-          answer: 'Gehaald: open en afgerond groeiden gelijk op, dus een aanvraag duurt ongeveer even lang',
-          why: 'De doorlooptijd is het aantal openstaande aanvragen gedeeld door het aantal afgeronde per week. Groeien beide met hetzelfde aandeel, dan blijft de uitkomst ongeveer gelijk. Eén van de twee bekijken misleidt.',
+          options: ['Niet gehaald: open en afgerond stegen allebei, dus het drukkere team doet langer over een aanvraag', 'Gehaald: open en afgerond stegen allebei, dus het team werkt sneller en is eerder klaar', 'Niet gehaald: open en afgerond stegen allebei, dus de langere rij houdt een aanvraag op', 'Gehaald: open en afgerond stegen allebei even hard, dus een aanvraag duurt net zo lang als eerst'],
+          answer: 'Gehaald: open en afgerond stegen allebei even hard, dus een aanvraag duurt net zo lang als eerst',
+          why: 'De doorlooptijd is het aantal openstaande aanvragen gedeeld door het aantal afgeronde per week. Groeien beide met hetzelfde aandeel, dan blijft de uitkomst ongeveer gelijk. Een langere rij of een drukker team zegt op zichzelf niet dat het langer duurt.',
           hint: 'Bedenk waar de doorlooptijd vóór de overgang vandaan kwam.',
         },
         {
@@ -935,9 +935,9 @@ export default {
         },
         {
           q: 'Je nulmeting komt uit twee weken waarin werd meegekeken met het team. Maanden na de verandering, zonder dat iemand kijkt, sluit het per week ongeveer evenveel aanvragen af als toen. De sponsor zegt dat de verandering niets deed. Hoe lees jij dit?',
-          options: ['Nog niet te zeggen: de bekeken weken liggen mogelijk hoog, dus kijk ook naar onbekeken weken', 'De verandering mislukte: een nulmeting waarbij mensen toekeken is de stevigste maatstaf', 'Nog niet te zeggen: het team doet het sindsdien misschien rustiger aan, dus kijk nog twee weken mee', 'De verandering werkte: een niveau vasthouden terwijl niemand meekijkt is op zich al winst'],
-          answer: 'Nog niet te zeggen: de bekeken weken liggen mogelijk hoog, dus kijk ook naar onbekeken weken',
-          why: 'Wie bekeken wordt, werkt vaak sneller, dus die twee weken kunnen boven het gewone niveau liggen. Hetzelfde halen zonder toeschouwer kan dan toch winst zijn. Systeemdata van vóór het meekijken laten dat zien.',
+          options: ['Nog niet te zeggen: de bekeken weken liggen mogelijk hoog, dus vergelijk met weken ervoor', 'De verandering mislukte: een nulmeting waarbij mensen toekeken is de stevigste maatstaf', 'Nog niet te zeggen: het team doet het sindsdien misschien rustiger aan, dus kijk nog twee weken mee', 'De verandering werkte: wie bekeken wordt houdt zich in, dus dat niveau nu halen is duidelijk winst'],
+          answer: 'Nog niet te zeggen: de bekeken weken liggen mogelijk hoog, dus vergelijk met weken ervoor',
+          why: 'Wie bekeken wordt, werkt vaak sneller, dus die twee weken kunnen boven het gewone niveau liggen. Hetzelfde halen zegt dan nog niet dat er niets veranderde. Systeemdata van vóór het meekijken laten dat zien.',
           hint: 'Welke van de twee periodes is onder ongewone omstandigheden gemeten?',
         },
         {
@@ -1066,10 +1066,10 @@ export default {
           why: 'Takt is de beschikbare tijd gedeeld door de vraag: 480 ÷ 60 = 8 minuten per offerte. De omgekeerde deling geeft offertes per minuut en de 60 per dag is de vraag zelf.',
         },
         {
-          q: 'Van 80 aanvragen bij de volledigheidscontrole komen er 52 meteen door, repareert een planner er 12 en geeft ze door, en gaan er 16 terug naar de klant en komen daarna alsnog door. Wat is de first pass yield van de controle?',
+          q: 'Van 80 aanvragen bij de volledigheidscontrole komen er 52 meteen door, herstelt een planner er 12 en geeft ze door, en gaan er 16 terug naar de klant en komen daarna alsnog door. Wat is de first pass yield van de controle?',
           options: ['35%', '50%', '65%', '80%'],
           answer: '65%',
-          why: 'Alleen de 52 die meteen doorkomen tellen: 52 ÷ 80 = 65%. 35% is het deel met herwerk, 50% trekt de gerepareerde er nog eens af en 80% telt reparaties als in één keer goed.',
+          why: 'Alleen de 52 die meteen doorkomen tellen: 52 ÷ 80 = 65%. 35% is het deel met herwerk, 50% trekt de herstelde er nog eens af en 80% telt herstel als in één keer goed.',
           hint: 'Bepaal eerst welke van de drie groepen geen extra werk vroeg.',
         },
         {
@@ -1448,10 +1448,10 @@ export default {
       said: 'Wat je hoort in projecten: “Voorraad is geld. Verlaag het en het geld is van ons.”',
       recall: [
         {
-          q: 'Een lijn heeft 900 stuks onderhanden werk van elk 40 euro en rondt 150 stuks per dag af. Een project verkort de doorlooptijd met een derde bij dezelfde output. Hoeveel geld komt eenmalig vrij?',
-          options: ['6.000 euro', '12.000 euro', '24.000 euro', '36.000 euro'],
+          q: 'Een lijn heeft 900 stuks onderhanden werk van elk 40 euro en rondt 180 stuks per dag af. Een project verkort de doorlooptijd met een derde bij dezelfde output. Hoeveel geld komt eenmalig vrij?',
+          options: ['7.200 euro', '12.000 euro', '24.000 euro', '36.000 euro'],
           answer: '12.000 euro',
-          why: 'Bij dezelfde output betekent een derde minder doorlooptijd ook een derde minder onderhanden werk: 300 stuks × 40 = 12.000 euro. 6.000 is één dag productie, 24.000 de voorraad die blijft en 36.000 de hele voorraad.',
+          why: 'Bij dezelfde output betekent een derde minder doorlooptijd ook een derde minder onderhanden werk: 300 stuks × 40 = 12.000 euro. 7.200 is één dag productie, 24.000 de voorraad die blijft en 36.000 de hele voorraad.',
           hint: 'Alleen de stuks die er niet meer liggen, maken geld vrij.',
         },
         {
@@ -1573,11 +1573,11 @@ export default {
           why: 'Alleen terugvolgen naar het echte werk laat zien of de data de waarheid vertellen. De uitersten weghalen haalt echte gevallen weg, een aantal records zegt niets over juistheid en het rapport van vorig jaar kan dezelfde fout hebben.',
         },
         {
-          q: 'Je volgt tien offertes terug. Vier wijken een paar uur af, de ene te vroeg en de andere te laat, bij doorlooptijden van weken. Wat doe je met de systeemdata?',
-          options: ['Houden en de fouten noteren, want op een cijfer in weken maken ze maar weinig uit', 'Houden zonder notitie, want tien records zijn te weinig om een fout aan te tonen', 'Weken lang opnieuw met de hand verzamelen, want vier fouten op tien is te veel', 'Verschuiven met het gemiddelde verschil, want zo haal je de fouten uit de cijfers'],
+          q: 'Je volgt tien offertes terug. Vier wijken een paar uur af, sommige te vroeg en andere te laat, bij doorlooptijden van weken. Wat doe je met de systeemdata?',
+          options: ['Houden en de fouten noteren, want op een cijfer in weken maken ze maar weinig uit', 'Houden zonder notitie, want tien records zijn te weinig om een fout aan te tonen', 'Wekenlang opnieuw met de hand verzamelen, want vier fouten op tien is te veel', 'Verschuiven met het gemiddelde verschil, want zo haal je de fouten uit de cijfers'],
           answer: 'Houden en de fouten noteren, want op een cijfer in weken maken ze maar weinig uit',
           why: 'De fouten zijn klein en gaan twee kanten op, dus ze veranderen de uitkomst nauwelijks. Je schrijft ze wel op. Verschuiven past bij fouten die één kant op gaan, opnieuw verzamelen bij onbruikbare data.',
-          hint: 'Kijk hoe groot de fouten zijn en welke kant ze op gaan.',
+          hint: 'Bedenk wat deze fouten met het gemiddelde van de tien doen.',
         },
         {
           q: 'Een keuzelijst met vertragingsredenen zet “Wachten op klant” bovenaan. Van 100 vertraagde aanvragen hebben er 70 die code, maar van tien die je met de hand controleerde, veroorzaakte de klant de vertraging in drie. Wat suggereert dit?',
@@ -1684,10 +1684,10 @@ export default {
       recall: [
         {
           q: 'Een planner codeert 20 aanvragen en een paar dagen later dezelfde nog eens, zonder de eerste antwoorden te zien. Vaak kiest de planner een andere code. Wat zegt dit?',
-          options: ['Eén persoon gebruikt de codes wisselend, dus bekijk de codes voordat je analyseert', 'Overeenstemming meet je tussen mensen, dus dit zegt weinig zonder tweede planner', 'De aanvragen zijn sindsdien verder, dus de nieuwe codes tonen de stand van nu', 'De planner kent de aanvragen nu vast beter, dus neem de tweede ronde voor de analyse'],
+          options: ['Eén persoon gebruikt de codes wisselend, dus bekijk de codes voordat je analyseert', 'Overeenstemming meet je tussen mensen, dus dit zegt weinig zonder tweede planner', 'Eén persoon gebruikt de codes wisselend, dus laat een stabielere planner het coderen', 'De planner kent de aanvragen nu vast beter, dus neem de tweede ronde voor de analyse'],
           answer: 'Eén persoon gebruikt de codes wisselend, dus bekijk de codes voordat je analyseert',
-          why: 'De items en de persoon zijn gelijk, dus het verschil komt uit hoe de codes worden gelezen. Dat is een probleem met herhaalbaarheid, en Analyse kan nog niet op die codes leunen.',
-          hint: 'De aanvragen en de codeur zijn beide keren dezelfde.',
+          why: 'De items en de persoon zijn gelijk, dus het verschil komt uit hoe de codes worden gelezen. Dat is een probleem met herhaalbaarheid, en Analyse kan nog niet op die codes leunen. Een andere planner maakt een onduidelijke code niet scherper.',
+          hint: 'Zie een code als een meting: wat is hier twee keer gemeten?',
         },
         {
           q: 'Planners A en C waren het eens over 12 van de 20 items. Na het aanscherpen van de definities zijn ze het eens over 18 van de 20 nieuwe items. Hoeveel procentpunt steeg de overeenstemming?',
@@ -1971,10 +1971,10 @@ export default {
         },
         {
           q: 'Het dashboard van een leverancier over op tijd leveren is opgezet om de bonussen van hun chauffeurs te berekenen. Je sponsor wil het cijfer in de businesscase zetten. Wat raad je aan?',
-          options: ['Eerst toetsen: een cijfer voor bonussen telt op tijd mogelijk anders dan jij nodig hebt', 'Overnemen: er hangt geld aan dit cijfer, dus de leverancier zal het goed gecontroleerd hebben', 'Weglaten: bonuscijfers worden opgepoetst om op tijd te lijken, dus ze zeggen je niets', 'Overnemen met de leverancier als bron erbij: dan is het aan hen om het te verdedigen'],
+          options: ['Eerst toetsen: een cijfer voor bonussen telt op tijd mogelijk anders dan jij nodig hebt', 'Overnemen: er hangt geld aan dit cijfer, dus de leverancier zal het goed gecontroleerd hebben', 'Weglaten: bonuscijfers worden opgepoetst om op tijd te lijken, dus ze zeggen je niets', 'Eerst toetsen: laat de leverancier schriftelijk bevestigen dat het cijfer juist is'],
           answer: 'Eerst toetsen: een cijfer voor bonussen telt op tijd mogelijk anders dan jij nodig hebt',
-          why: 'Een cijfer dat voor een ander doel is gemaakt, kan anders tellen zonder dat iemand sjoemelt. Je neemt het dus niet over en gooit het niet weg: je zoekt uit wat het telt en controleert een steekproef.',
-          hint: 'Vraag je af welke vraag het cijfer moest beantwoorden.',
+          why: 'Een cijfer dat voor een ander doel is gemaakt, kan anders tellen zonder dat iemand sjoemelt. Je neemt het dus niet over en gooit het niet weg: je zoekt uit wat het telt en controleert een steekproef. Een schriftelijke bevestiging laat niet zien wat er geteld wordt.',
+          hint: 'Bedenk wie het cijfer heeft gemaakt en waarvoor.',
         },
         {
           q: 'Twee systemen verschillen 20 punten over dezelfde maat, en niemand kan hem definiëren. De fasepoort van Measure is over twee weken. Wat is het beste voorstel aan de sponsor?',
@@ -1986,8 +1986,8 @@ export default {
         },
         {
           q: 'Je schreef op waar elk nulmetingsgetal vandaan kwam, wie het controleerde en wat je corrigeerde. Maanden later trekt de controller het resultaat in twijfel. Wat geeft de trail je?',
-          options: ['Bewijs dat de claim klopt, waarmee de discussie met de controller is gesloten en niemand er meer aan kan twijfelen', 'De instemming van de controller vooraf, zodat niets betwist kan worden', 'Een reden om correcties op de getallen te weigeren, ook eerlijke', 'Een manier om te laten zien hoe de getallen zijn gemaakt en gecorrigeerd, zodat de claim gecontroleerd kan worden'],
-          answer: 'Een manier om te laten zien hoe de getallen zijn gemaakt en gecorrigeerd, zodat de claim gecontroleerd kan worden',
+          options: ['Bewijs dat de nulmeting klopt, waarmee de discussie over de getallen is gesloten', 'De instemming van de controller vooraf, zodat niets betwist kan worden', 'Een reden om correcties op de getallen te weigeren, ook eerlijke', 'Een manier om de herkomst en correcties van de getallen na te gaan'],
+          answer: 'Een manier om de herkomst en correcties van de getallen na te gaan',
           why: 'Een trail maakt het werk herhaalbaar, zodat een scepticus het kan volgen. Het bewijst niet dat de nulmeting juist is, het sluit de nulmeting niet af voor eerlijke correcties en het is geen instemming.',
         },
       ],
