@@ -92,7 +92,7 @@ export default {
       q: 'In de vijf weken na de verandering won je lijn 4, 14, 5, 3 en 4 extra draaiuren. Met welk weekcijfer reken je het jaarbedrag uit?',
       options: ['4 uur', '5 uur', '6 uur', '14 uur'],
       answer: '4 uur',
-      hint: 'Neem het cijfer dat de les verkiest boven de beste weken.',
+      hint: 'Bedenk wat één uitzonderlijke week met elk cijfer doet.',
       why: 'Op volgorde: 3, 4, 4, 5, 14. De mediaan is 4. Het gemiddelde is 6, omhooggetrokken door één uitzonderlijke week.',
     },
     {

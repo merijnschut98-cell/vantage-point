@@ -92,7 +92,7 @@ export default {
       q: 'In the five weeks after the change your line gained 4, 14, 5, 3 and 4 extra running hours. Which weekly figure do you use to work out the yearly amount?',
       options: ['4 hours', '5 hours', '6 hours', '14 hours'],
       answer: '4 hours',
-      hint: 'Use the figure the lesson prefers over the best weeks.',
+      hint: 'Think about what one exceptional week does to each figure.',
       why: 'Sorted: 3, 4, 4, 5, 14. The median is 4. The average is 6, pulled up by one exceptional week.',
     },
     {
