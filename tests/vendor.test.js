@@ -193,7 +193,7 @@ test('the vendored client sends the compare in one PATCH with the updated_at as 
       load: async () => ({ createClient: (u, k, o) => createClient(u, k, { ...o, auth: { ...o.auth, storage, autoRefreshToken: false } }) }),
       expect: () => 'me@example.com',
     });
-    assert.deepEqual(await cloud.pushIf({ xp: 5 }, rev), { ok: true, written: false, rev: null });
+    assert.deepEqual(await cloud.push({ xp: 5 }, rev), { ok: true, written: false, rev: null });
   });
   assert.equal(seen.length, 1);
   const [method, url, body] = seen[0];
@@ -203,6 +203,26 @@ test('the vendored client sends the compare in one PATCH with the updated_at as 
   assert.equal(url.searchParams.get('updated_at'), `eq.${rev}`);
   assert.equal(url.searchParams.get('select'), 'updated_at');
   assert.deepEqual(body, { state: { xp: 5 } });
+});
+
+// The answer to an insert onto an existing row, as PostgREST words it.
+test('the vendored client reports a duplicate insert with the code the app reads', async () => {
+  const seen = [];
+  await withFetch(async (url, init) => {
+    seen.push([init.method, new Headers(init.headers).get('prefer')]);
+    return new Response(JSON.stringify({ code: '23505', details: null, hint: null, message: 'duplicate key value violates unique constraint "progress_pkey"' }), { status: 409, headers: { 'content-type': 'application/json' } });
+  }, async () => {
+    const storage = memoryStorage({ [STORAGE_KEY]: JSON.stringify(storedSession(3600)) });
+    const { createClient } = await import('../src/vendor/supabase.js');
+    const cloud = createCloud({
+      load: async () => ({ createClient: (u, k, o) => createClient(u, k, { ...o, auth: { ...o.auth, storage, autoRefreshToken: false } }) }),
+      expect: () => 'me@example.com',
+    });
+    assert.deepEqual(await cloud.push({ xp: 5 }), { ok: true, written: false, rev: null });
+  });
+  assert.equal(seen.length, 1);
+  assert.equal(seen[0][0], 'POST');
+  assert.doesNotMatch(seen[0][1] || '', /resolution=/, 'a plain insert, not an upsert');
 });
 
 test('the vendored Anthropic SDK loads with its error classes', async () => {

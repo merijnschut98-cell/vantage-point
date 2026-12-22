@@ -119,6 +119,12 @@ const fulfillStub = (r) => r.fulfill({ status: 200, contentType: 'video/mp4', he
 const FAKE_SUPABASE = `
   const store = JSON.parse(localStorage.getItem('__fakeCloud') || 'null') || { row: null };
   const save = () => localStorage.setItem('__fakeCloud', JSON.stringify(store));
+  const write = (patch) => {
+    store.n = (store.n || 0) + 1;
+    store.row = { ...store.row, ...patch, updated_at: 't' + store.n };
+    save();
+    return { data: [{ updated_at: store.row.updated_at }], error: null };
+  };
   const user = { id: 'u1', email: 'merijn@example.com' };
   export function createClient() {
     return {
@@ -129,9 +135,12 @@ const FAKE_SUPABASE = `
       },
       from: () => ({
         select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: store.row, error: null }) }) }),
-        upsert: (row) => ({ select: async () => { store.row = { ...row, updated_at: 't1' }; save(); return { data: [{ updated_at: 't1' }], error: null }; } }),
+        // as the database does: a new updated_at on every write, an insert
+        // refused when the row exists, an update only where the filters match
+        insert: (row) => ({ select: async () => (store.row ? { data: null, error: { code: '23505', message: 'duplicate key' } } : write(row)) }),
         update: (patch) => {
-          const q = { eq: () => q, select: async () => { store.row = { ...store.row, ...patch }; save(); return { data: [{ updated_at: 't1' }], error: null }; } };
+          const where = [];
+          const q = { eq: (col, v) => { where.push([col, v]); return q; }, select: async () => (store.row && where.every(([col, v]) => col === 'user_id' || store.row[col] === v) ? write(patch) : { data: [], error: null }) };
           return q;
         },
       }),
@@ -1059,7 +1068,7 @@ await step('sync: send a code; a signed-in device merges the cloud state without
   const localTs = await page.evaluate(() => {
     const st = JSON.parse(localStorage.getItem('spraakwater:v1'));
     const remote = { ...st, settings: undefined, ui: undefined, xp: st.xp + 500, history: [{ ts: 42, drill: 'minute', promptId: 'topic:t01', lang: 'nl', mode: 'type', durationS: 40, transcript: 'x', metrics: { words: 60, wpm: 90, fillerCount: 1, fillerRate: 1.5, fillers: {} }, rating: 3, xp: 20 }] };
-    localStorage.setItem('__fakeCloud', JSON.stringify({ row: { user_id: 'u1', state: remote } }));
+    localStorage.setItem('__fakeCloud', JSON.stringify({ row: { user_id: 'u1', state: remote, updated_at: 't0' } }));
     // Signed in by a verified code: the confirmed address is the session's.
     localStorage.setItem('spraakwater:v1', JSON.stringify({ ...st, settings: { ...st.settings, syncOn: true, syncEmail: 'merijn@example.com' } }));
     return st.history.map((e) => e.ts);

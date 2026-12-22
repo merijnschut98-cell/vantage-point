@@ -202,9 +202,9 @@ export const app = {
     return this.accountAsk;
   },
   // Pull, merge and push; on the first success after a verified code, sync is on.
-  async startSync() {
+  async startSync(opts) {
     this.ensureCloud();
-    const res = await this.syncer.syncNow();
+    const res = await this.syncer.syncNow(opts);
     if (res.ok && !this.state.settings.syncOn) {
       // fromSync: the sync just pushed, so turning it on must not queue another push.
       this.setState({ ...this.state, settings: { ...this.state.settings, syncOn: true } }, true);
@@ -440,8 +440,9 @@ document.addEventListener('visibilitychange', () => {
   if (app.state.settings.syncOn && app.cloud) {
     if (document.visibilityState === 'hidden') app.syncer.leaving();
     else {
-      // Show what the other device did, as on boot.
-      app.startSync().then((res) => { if (res.ok && res.changed && root.dataset.screen === 'home') app.go('home'); });
+      // Show what the other device did, as on boot. fresh: a sync that was
+      // under way when the app was left has an old pull.
+      app.startSync({ fresh: true }).then((res) => { if (res.ok && res.changed && root.dataset.screen === 'home') app.go('home'); });
     }
   }
   if (document.visibilityState !== 'visible') return;

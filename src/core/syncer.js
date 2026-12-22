@@ -3,6 +3,7 @@
 import { mergeStates } from './sync.js';
 
 const PUSH_DELAY = 3000;
+const WRITE_TRIES = 3;
 export const RESEND_SECONDS = 60;
 export const CODE_WINDOW_MS = 3600000;
 
@@ -19,36 +20,62 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
   let rev = null;
   const st = { lastSync: null, error: null };
 
+  const failed = (res) => {
+    st.error = res.error;
+    if (res.error === 'account') onAccount(res.email);
+    return res;
+  };
+
   async function run() {
     inStep = false;
-    const pulled = await cloud.pull();
-    if (!pulled.ok) {
-      st.error = pulled.error;
-      if (pulled.error === 'auth') onAuthLost();
-      else if (pulled.error === 'account') onAccount(pulled.email);
-      return pulled;
+    let changed = false;
+    // The write holds only if the row is still the one that was pulled. If it
+    // is not, another device wrote: pull and merge again, at most twice more.
+    for (let tries = 0; tries < WRITE_TRIES; tries += 1) {
+      const pulled = await cloud.pull();
+      if (!pulled.ok) {
+        if (pulled.error === 'auth') onAuthLost();
+        return failed(pulled);
+      }
+      const merged = mergeStates(getState(), pulled.state);
+      if (JSON.stringify(merged) !== JSON.stringify(getState())) {
+        setState(merged);
+        changed = true;
+      }
+      const pushed = await cloud.push(merged, pulled.rev);
+      if (!pushed.ok) return failed(pushed);
+      if (pushed.written === false) continue;
+      inStep = true;
+      rev = pushed.rev || null;
+      st.lastSync = now();
+      st.error = null;
+      return { ok: true, changed };
     }
-    const merged = mergeStates(getState(), pulled.state);
-    const changed = JSON.stringify(merged) !== JSON.stringify(getState());
-    if (changed) setState(merged);
-    const pushed = await cloud.push(merged);
-    if (!pushed.ok) {
-      st.error = pushed.error;
-      if (pushed.error === 'account') onAccount(pushed.email);
-      return pushed;
-    }
-    inStep = true;
-    rev = pushed.rev || null;
-    st.lastSync = now();
-    st.error = null;
-    return { ok: true, changed };
+    return failed({ ok: false, error: 'push' });
   }
 
+  // The sync asked for while another one was running, to start after it.
+  let next = null;
+
   return {
-    // One sync at a time; a second call waits for the running one.
-    syncNow() {
-      if (!running) running = run().finally(() => { running = null; });
-      return running;
+    // One sync at a time; a second call waits for the running one. With
+    // `fresh` (back in the app) it gets a sync that pulls after this call:
+    // the running one may have pulled long ago, before the page was frozen.
+    syncNow({ fresh = false } = {}) {
+      if (!running) {
+        running = run().finally(() => { running = null; });
+        return running;
+      }
+      if (!fresh) return running;
+      if (!next) {
+        let changed = false;
+        next = running
+          .then((res) => { changed = !!res.changed; }, () => {})
+          .then(() => { next = null; return this.syncNow(); })
+          // what the first one brought in still needs drawing
+          .then((res) => (res.ok ? { ...res, changed: res.changed || changed } : res));
+      }
+      return next;
     },
     // Something changed locally: sync soon. Always pull and merge first, so
     // a device that was away never rolls the cloud back.
@@ -66,7 +93,7 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
     leaving() {
       if (!inStep || !rev) return Promise.resolve(null);
       const seen = rev;
-      return cloud.pushIf(getState(), seen).then((res) => {
+      return cloud.push(getState(), seen).then((res) => {
         // A sync that ran meanwhile knows a newer one.
         if (res.ok && res.written && rev === seen) rev = res.rev;
         return res;

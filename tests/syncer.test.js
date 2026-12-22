@@ -147,7 +147,9 @@ test('a push refused for the wrong account tells the app once too', async () => 
 // a write with `.eq('updated_at', x)` changes the row only when it still is x.
 const STAMP = (n) => `2026-12-22T10:00:00.${String(100000 + n)}+00:00`;
 function device({ row, mode = 'online', xp = 100 }) {
-  const server = { row: row && { ...row, updated_at: STAMP(0) }, mode, gate: null, writes: 0, updates: 0, n: 0, lose: false, stamps: true };
+  // afterPull: runs once a pull has been answered, before the sync goes on.
+  // holdWrite: the answer to an update waits for it. writeError: every write fails.
+  const server = { holdAnswer: null, row: row && { ...row, updated_at: STAMP(0) }, mode, gate: null, writes: 0, updates: 0, inserts: 0, pulls: 0, n: 0, lose: false, stamps: true, afterPull: null, holdWrite: null, writeError: null };
   const session = { user: { id: 'u1', email: 'me@example.com' } };
   const offline = { message: 'fetch failed' };
   const write = (r) => {
@@ -167,18 +169,30 @@ function device({ row, mode = 'online', xp = 100 }) {
     from: () => ({
       select: () => ({ eq: () => ({ maybeSingle: async () => {
         if (server.gate) await server.gate;
-        return server.mode === 'down' ? { data: null, error: offline } : { data: server.row, error: null };
+        server.pulls += 1;
+        if (server.mode === 'down') return { data: null, error: offline };
+        const data = server.row;
+        if (server.afterPull) await server.afterPull();
+        return { data, error: null };
       } }) }),
-      upsert: (r) => ({ select: async () => (server.mode === 'down' ? { data: null, error: offline } : write(r)) }),
+      insert: (r) => ({ select: async () => {
+        server.inserts += 1;
+        if (server.mode === 'down' || server.writeError) return { data: null, error: server.writeError || offline };
+        return server.row ? { data: null, error: { code: '23505', message: 'duplicate key' } } : write(r);
+      } }),
       update: (patch) => {
         const where = {};
         const q = {
           eq: (col, v) => { where[col] = v; return q; },
           select: async () => {
             server.updates += 1;
-            if (server.mode === 'down') return { data: null, error: offline };
+            if (server.mode === 'down' || server.writeError) return { data: null, error: server.writeError || offline };
+            if (server.holdWrite) await server.holdWrite;
             const hit = server.row && Object.entries(where).every(([col, v]) => server.row[col] === v);
-            return hit ? write(patch) : { data: [], error: null };
+            const answer = hit ? write(patch) : { data: [], error: null };
+            const held = server.holdAnswer;
+            if (held) await held;
+            return answer;
           },
         };
         return q;
@@ -253,7 +267,9 @@ test('a sync that fails after a good one stops the push again', async () => {
   await d.syncer.syncNow();
   d.server.mode = 'online';
   d.server.row = newer();
+  const tried = d.server.updates;
   await d.syncer.leaving();
+  assert.equal(d.server.updates, tried, 'no write is tried after a failed sync');
   assert.equal(d.server.row.state.xp, 500);
 });
 
@@ -303,6 +319,7 @@ test('without an updated_at from the sync, leaving writes nothing', async () => 
   await d.syncer.leaving();
   assert.equal(d.server.writes, 1);
   assert.equal(d.server.updates, 0);
+  assert.equal(d.server.inserts, 1);
 });
 
 test('two quick leaves in a row: the second compares with what the first stored', async () => {
@@ -349,3 +366,126 @@ test('a leave whose answer is lost makes the next one skip, not overwrite', asyn
   await d.syncer.syncNow();
   assert.deepEqual(rounds(d.server.row.state), [1, 3]);
 });
+
+// The same gap inside a sync: another device writes after the pull was answered
+// and before the write is sent (on a phone the page can be frozen right there).
+const once = (fn) => { let done = false; return () => { if (!done) { done = true; fn(); } }; };
+
+test('another device writes between the pull and the write: the sync pulls again and keeps both', async () => {
+  const d = device({ row: null });
+  await d.syncer.syncNow();
+  d.server.afterPull = once(() => d.other(newer()));
+  const running = d.syncer.syncNow();
+  const joined = d.syncer.syncNow();
+  assert.equal((await running).ok, true);
+  await joined;
+  assert.equal(d.server.row.state.xp, 500);
+  assert.deepEqual(rounds(d.server.row.state), [1, 2]);
+  assert.deepEqual(rounds(d.state), [1, 2]);
+});
+
+test('another device creates the row first: the insert conflicts and the sync merges', async () => {
+  const d = device({ row: null });
+  d.server.afterPull = once(() => d.other(newer()));
+  const res = await d.syncer.syncNow();
+  assert.deepEqual([res.ok, res.changed], [true, true]);
+  assert.deepEqual(rounds(d.server.row.state), [1, 2]);
+  assert.equal(d.server.row.state.xp, 500);
+});
+
+test('one device: each sync is one pull and one write', async () => {
+  const d = device({ row: null });
+  await d.syncer.syncNow();
+  assert.deepEqual([d.server.pulls, d.server.inserts, d.server.updates], [1, 1, 0]);
+  d.play(3);
+  await d.syncer.syncNow();
+  assert.deepEqual([d.server.pulls, d.server.inserts, d.server.updates, d.server.writes], [2, 1, 1, 2]);
+});
+
+test('a row that changes under two writes is merged on the third', async () => {
+  const d = device({ row: newer() });
+  let n = 0;
+  d.server.afterPull = () => { n += 1; if (n <= 2) d.other(newer()); };
+  assert.equal((await d.syncer.syncNow()).ok, true);
+  assert.deepEqual([d.server.pulls, d.server.updates, d.server.writes], [3, 3, 1]);
+  assert.deepEqual(rounds(d.server.row.state), [1, 2]);
+});
+
+test('a row that keeps changing: three tries, then an error, and nothing overwritten', async () => {
+  const d = device({ row: newer() });
+  d.server.afterPull = () => d.other(newer());
+  assert.deepEqual(await d.syncer.syncNow(), { ok: false, error: 'push' });
+  assert.equal(d.syncer.status().error, 'push');
+  assert.equal(d.syncer.status().lastSync, null);
+  assert.deepEqual([d.server.pulls, d.server.updates, d.server.writes], [3, 3, 0]);
+  await d.syncer.leaving();
+  assert.equal(d.server.updates, 3);
+  // once it is quiet, the next sync delivers
+  d.server.afterPull = null;
+  assert.equal((await d.syncer.syncNow()).ok, true);
+  assert.deepEqual(rounds(d.server.row.state), [1, 2]);
+});
+
+test('a write that fails is an error, not a changed row: no second try', async () => {
+  for (const row of [null, newer()]) {
+    const d = device({ row });
+    d.server.writeError = { code: '42501', message: 'new row violates row-level security policy' };
+    assert.equal((await d.syncer.syncNow()).error, 'push');
+    assert.deepEqual([d.server.pulls, d.server.inserts + d.server.updates, d.server.writes], [1, 1, 0]);
+  }
+});
+
+test('back in the app while a sync is running: another pull follows it', async () => {
+  const d = device({ row: null });
+  await d.syncer.syncNow();
+  let release;
+  d.server.holdWrite = new Promise((r) => { release = r; });
+  const running = d.syncer.syncNow();
+  const back = d.syncer.syncNow({ fresh: true });
+  const again = d.syncer.syncNow({ fresh: true });
+  d.server.holdWrite = null;
+  release();
+  await running;
+  d.other(newer());
+  const res = await back;
+  await again;
+  assert.deepEqual([res.ok, res.changed], [true, true]);
+  assert.equal(d.server.pulls, 3, 'one more pull, however often it was asked');
+  assert.deepEqual(rounds(d.state), [1, 2]);
+});
+
+test('back in the app with nothing running: one pull, one write', async () => {
+  const d = device({ row: newer() });
+  await d.syncer.syncNow({ fresh: true });
+  assert.deepEqual([d.server.pulls, d.server.writes], [1, 1]);
+});
+
+// M1: every good sync renews what leaving compares with.
+test('after another device and a second sync, leaving writes again', async () => {
+  const d = device({ row: null });
+  await d.syncer.syncNow();
+  d.other(newer());
+  await d.syncer.syncNow();
+  d.play(3);
+  assert.equal((await d.syncer.leaving()).written, true);
+  assert.deepEqual(rounds(d.server.row.state), [1, 2, 3]);
+});
+
+// M2: a late answer to a leave must not replace what a later sync learnt.
+test('a leave answered after a later sync does not set the updated_at back', async () => {
+  const d = device({ row: null });
+  await d.syncer.syncNow();
+  let release;
+  // the leave lands at once; only its answer is held
+  d.server.holdAnswer = new Promise((r) => { release = r; });
+  const late = d.syncer.leaving();
+  await new Promise((r) => { setImmediate(r); });
+  d.server.holdAnswer = null;
+  await d.syncer.syncNow();
+  release();
+  await late;
+  d.play(3);
+  assert.equal((await d.syncer.leaving()).written, true);
+  assert.deepEqual(rounds(d.server.row.state), [1, 3]);
+});
+

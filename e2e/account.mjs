@@ -43,7 +43,7 @@ export function createClient(url, key, options) {
         rec('__calls', ['select', table]);
         return { eq: () => ({ maybeSingle: async () => (cfg().selectFail ? { data: null, error: { message: 'boom' } } : { data: null, error: null }) }) };
       },
-      upsert: (row) => ({ select: async () => { rec('__calls', ['upsert', table, row]); return { data: [{ updated_at: 't1' }], error: null }; } }),
+      insert: (row) => ({ select: async () => { rec('__calls', ['insert', table, row]); return { data: [{ updated_at: 't1' }], error: null }; } }),
       update: (row) => {
         const q = { eq: () => q, select: async () => { rec('__calls', ['update', table, row]); return { data: [{ updated_at: 't2' }], error: null }; } };
         return q;
@@ -135,7 +135,7 @@ export const accountSections = [
   section('link ignored while signed in: the device goes on syncing as itself', async ({ go, check }) => {
     const page = await go({ state: stateOf({ syncOn: true, syncEmail: 'me@example.com' }), cfg: { session: 'me@example.com' }, hash: TOKEN });
     check(await page.evaluate(() => location.hash) === '', 'the hash is still there');
-    check(same(await firstTwo(page), ['select', 'upsert']), 'the first two calls are not a select then an upsert');
+    check(same(await firstTwo(page), ['select', 'insert']), 'the first two calls are not a select then an insert');
     const opts = await win(page, '__opts');
     check(opts && opts.auth && opts.auth.detectSessionInUrl === false, `detectSessionInUrl is ${opts && opts.auth && opts.auth.detectSessionInUrl}`);
     check((await stored(page)).settings.syncEmail === 'me@example.com', 'syncEmail changed');
@@ -165,7 +165,7 @@ export const accountSections = [
     check(await page.locator('.sync-card [data-role="resend"]').isDisabled(), 'resend is enabled after the reload');
     await code.fill('123 456');
     await page.locator('.sync-card [data-role="verify"]').click();
-    check(same(await firstTwo(page), ['select', 'upsert']), 'the first two calls are not a select then an upsert');
+    check(same(await firstTwo(page), ['select', 'insert']), 'the first two calls are not a select then an insert');
     const auth1 = (await win(page, '__auth'))[1];
     check(same(auth1, ['verify', { email: 'me@example.com', token: '123456', type: 'email' }]), `verify call was ${JSON.stringify(auth1)}`);
     await page.waitForFunction((k) => JSON.parse(localStorage.getItem(k)).settings.syncOn === true, KEY);
@@ -173,7 +173,7 @@ export const accountSections = [
     check(st.settings.syncEmail === 'me@example.com', `syncEmail is ${st.settings.syncEmail}`);
     check(!('syncPending' in st.ui), 'ui.syncPending is still there');
     const row = (await win(page, '__calls'))[1][2];
-    for (const k of ['settings', 'ui', 'plan']) check(!(k in row.state), `the upserted state has ${k}`);
+    for (const k of ['settings', 'ui', 'plan']) check(!(k in row.state), `the written state has ${k}`);
   }),
 
   section('wrong code: say so, empty the field, read and write nothing; a good code still works', async ({ go, check }) => {
@@ -191,7 +191,7 @@ export const accountSections = [
     await setCfg(page, { verify: {} });
     await code.fill('123456');
     await page.locator('.sync-card [data-role="verify"]').click();
-    check(same(await firstTwo(page), ['select', 'upsert']), 'a good code after a wrong one did not start sync');
+    check(same(await firstTwo(page), ['select', 'insert']), 'a good code after a wrong one did not start sync');
   }),
 
   section('wrong code: a good code with a failing first sync shows the signed-in card', async ({ go, check }) => {
@@ -241,7 +241,7 @@ export const accountSections = [
 
   section('existing: a device that already syncs goes on with no question', async ({ go, check }) => {
     const page = await go({ state: stateOf({ syncOn: true, syncEmail: 'me@example.com' }), cfg: { session: 'Me@Example.com' } });
-    check(same(await firstTwo(page), ['select', 'upsert']), 'the first two calls are not a select then an upsert');
+    check(same(await firstTwo(page), ['select', 'insert']), 'the first two calls are not a select then an insert');
     check(await page.locator('[role="dialog"]').count() === 0, 'a sheet showed');
     await settings(page);
     check(await page.locator('.sync-card [data-role="code"]').count() === 0, 'a code field showed');
@@ -253,7 +253,7 @@ export const accountSections = [
       Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' });
       document.dispatchEvent(new Event('visibilitychange'));
     });
-    const writes = async (page) => ((await win(page, '__calls')) || []).filter((c) => c[0] === 'upsert' || c[0] === 'update').length;
+    const writes = async (page) => ((await win(page, '__calls')) || []).filter((c) => c[0] === 'insert' || c[0] === 'update').length;
     const start = { state: stateOf({ syncOn: true, syncEmail: 'me@example.com' }), cfg: { session: 'me@example.com', offline: true } };
     const page = await go(start);
     await page.waitForFunction(() => window.__app.syncer && window.__app.syncer.status().error === 'network');
@@ -265,7 +265,7 @@ export const accountSections = [
     const page2 = await go({ ...start, cfg: { session: 'me@example.com' } });
     await page2.waitForFunction(() => window.__app.syncer && window.__app.syncer.status().lastSync !== null);
     await hide(page2);
-    // the sync's upsert, then the compare-and-write on the way out
+    // the sync's insert, then the compare-and-write on the way out
     await page2.waitForFunction(() => (window.__calls || []).some((c) => c[0] === 'update'), null, { timeout: 5000 });
     check(await writes(page2) === 2, `${await writes(page2)} writes after leaving, not 2`);
   }),
@@ -301,7 +301,7 @@ export const accountSections = [
     const page2 = await go(start);
     await page2.locator('[role="dialog"]').waitFor();
     await page2.locator('[data-answer="yes"]').click();
-    check(same(await firstTwo(page2), ['select', 'upsert']), 'yes did not start sync');
+    check(same(await firstTwo(page2), ['select', 'insert']), 'yes did not start sync');
     const st2 = await stored(page2);
     check(st2.settings.syncEmail === 'other@example.com', `syncEmail is ${st2.settings.syncEmail}`);
     check(st2.settings.syncOn === true, 'syncOn is not true');
