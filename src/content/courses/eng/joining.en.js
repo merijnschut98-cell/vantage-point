@@ -892,10 +892,10 @@ export default {
           options: [
             'Agreed: the same sheets need no bigger nugget for a different customer',
             'Agreed: our teardowns proved these welds, whoever buys the part',
-            'Not yet: their minimum may be higher, so hold our nuggets against it',
+            'Not yet: their minimum may be higher, so compare our nuggets with that',
             'Not yet: raise the current first, so the nuggets have some size to spare',
           ],
-          answer: 'Not yet: their minimum may be higher, so hold our nuggets against it',
+          answer: 'Not yet: their minimum may be higher, so compare our nuggets with that',
           why: '4√t is a common rule of thumb and carmakers differ: some ask for 5√t. Nuggets that passed your limit can be too small under theirs, so check their requirement first. Turning up the current blindly risks expulsion.',
         },
         {
@@ -2147,7 +2147,7 @@ export default {
           options: [
             'Look it up again: this job’s class and weld types set their own share',
             'Keep it: the drawing’s quality level fixes the share, whatever the job',
-            'Keep it: the share belongs to ultrasonic testing, so it carries over',
+            'Look it up again: the tester’s ISO 9712 level sets the share for this job',
             'Double it: a higher class means twice the share, so that is enough',
           ],
           answer: 'Look it up again: this job’s class and weld types set their own share',
@@ -2774,15 +2774,15 @@ export default {
       said: 'What engineers say: “The tool says fifty newton-metre, fine, but what’s the clamp load, the actual preload? Somebody oiled those bolts, so we’re way over.”',
       recall: [
         {
-          q: 'Bolts and threads are as before, but the surface under the bolt head is now rough and gritty. The wrench is set to the same torque. What happens to the preload?',
+          q: 'Your team wants less scatter in preload and will control the friction in the thread closely. The face under the bolt head is left as it comes, because it only rests on the part. What do you say?',
           options: [
-            'Same preload: the thread is unchanged, and friction there is what counts',
-            'Same preload: the wrench stops at the same torque as it did before',
-            'More preload: a rough face grips the head, so it holds the force well',
-            'Less preload: more of the torque is now lost in friction under the head',
+            'Enough: the thread does the clamping, so its friction decides the preload',
+            'Not enough: the face under the head takes even more torque than the thread',
+            'Enough: the head just slides there, and the wrench torque already covers it',
+            'Not enough: a rough face under the head adds grip, and so adds more preload',
           ],
-          answer: 'Less preload: more of the torque is now lost in friction under the head',
-          why: 'A large part of the torque goes into friction under the head, not just in the thread. A rougher surface there eats more of it, so less is left to stretch the bolt. The wrench still stops at the same torque and does not show this.',
+          answer: 'Not enough: the face under the head takes even more torque than the thread',
+          why: 'Roughly half of the torque goes into friction under the head, more than the 40% in the thread. A change in that face therefore changes the preload at the same torque, so control it as well.',
         },
         {
           q: 'Which statement about torque and clamp force is right?',
@@ -3443,7 +3443,7 @@ export default {
           options: [
             'Much stronger: more glued area spreads the pull out more thinly',
             'Hardly stronger: the pull still lands on a thin line at the edge',
-            'Much stronger: the extra length must peel as well before it lets go',
+            'Much stronger: the thin line at the edge grows along with the plate’s length',
             'Hardly stronger: glue has little grip on metal, however long the plate',
           ],
           answer: 'Hardly stronger: the pull still lands on a thin line at the edge',

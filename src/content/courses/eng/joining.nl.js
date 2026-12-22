@@ -901,7 +901,7 @@ export default {
           q: 'De puntlassen van jullie bedrijf halen al jaren de gangbare vuistregel voor de lensmaat. Volgende maand maken jullie een onderdeel van dezelfde platen voor een andere autofabrikant. Een collega zegt dat de lassen al goedgekeurd zijn. Wat vind jij?',
           options: [
             'Akkoord: dezelfde platen vragen bij een andere klant geen grotere lens',
-            'Akkoord: onze breekproeven hebben deze lassen al bewezen, ongeacht de koper',
+            'Akkoord: onze breekproeven tonen al dat deze lassen goed zijn, wie ook koopt',
             'Nog niet: hun ondergrens kan hoger liggen, dus leg die naast onze lenzen',
             'Nog niet: verhoog eerst de stroom, zodat de lenzen wat maat over hebben',
           ],
@@ -2148,14 +2148,14 @@ export default {
       said: 'Wat engineers zeggen: “Het is EXC2, dus niveau C, tenzij de tekening anders zegt. De spec vraagt tien procent UT op de trekbelaste stuiklassen; keurt er één af, dan testen we meer werk van die lasser.”',
       recall: [
         {
-          q: 'Je plant het ultrasoon onderzoek voor een brug in een hogere uitvoeringsklasse dan de hal die je hiervoor bouwde. Een collega zegt: test hetzelfde deel van de lassen als bij de hal. Wat doe je?',
+          q: 'Je plant het ultrasoon onderzoek voor een brug in een hogere uitvoeringsklasse dan de hal die je hiervoor bouwde. Een collega zegt: test hetzelfde percentage van de lassen als bij de hal. Wat doe je?',
           options: [
-            'Opnieuw opzoeken: klasse en lassoorten van dit werk geven een eigen deel',
-            'Overnemen: het kwaliteitsniveau op de tekening bepaalt dat deel, niet het werk',
-            'Overnemen: dat deel hoort bij ultrasoon onderzoek en geldt dus ook hier',
+            'Opnieuw opzoeken: bij deze klasse en lassoorten hoort een eigen percentage',
+            'Overnemen: het kwaliteitsniveau bepaalt het percentage, welk werk het ook is',
+            'Opnieuw opzoeken: het ISO 9712-niveau van de onderzoeker bepaalt dat percentage',
             'Verdubbelen: een hogere klasse vraagt twee keer zoveel en dat volstaat',
           ],
-          answer: 'Opnieuw opzoeken: klasse en lassoorten van dit werk geven een eigen deel',
+          answer: 'Opnieuw opzoeken: bij deze klasse en lassoorten hoort een eigen percentage',
           why: 'EN 1090-2 legt het extra onderzoek vast per lassoort en uitvoeringsklasse, als percentage van de lassen. De getallen voor dit werk staan in de projectspecificatie, dus lees ze daar en neem ze niet over van het vorige werk.',
         },
         {
@@ -2779,15 +2779,15 @@ export default {
       said: 'Wat engineers zeggen: “Het gereedschap zegt vijftig newtonmeter, prima, maar wat is de klemkracht, de echte voorspanning? Iemand heeft die bouten geolied, dus we zitten er ver boven.”',
       recall: [
         {
-          q: 'De bouten en de draad zijn als voorheen, maar het vlak onder de boutkop is nu ruw en korrelig. De sleutel staat op hetzelfde moment. Wat gebeurt er met de voorspanning?',
+          q: 'Jullie willen minder spreiding in de voorspanning en gaan de wrijving in de draad nauwkeurig beheersen. Het vlak onder de boutkop blijft zoals het is, want de kop rust daar alleen op. Wat zeg je?',
           options: [
-            'Gelijke voorspanning: de draad is niet veranderd, en daar telt de wrijving',
-            'Gelijke voorspanning: de sleutel stopt bij hetzelfde moment als voorheen',
-            'Meer voorspanning: een ruw vlak grijpt de boutkop en houdt de kracht goed vast',
-            'Minder voorspanning: onder de kop gaat nu meer moment aan wrijving verloren',
+            'Genoeg: de draad doet het klemwerk, dus die wrijving bepaalt de voorspanning',
+            'Niet genoeg: het vlak onder de boutkop slokt nog meer moment op dan de draad',
+            'Genoeg: de kop glijdt daar maar wat, en het sleutelmoment dekt dat al',
+            'Niet genoeg: een ruw vlak onder de kop geeft meer grip en zo meer voorspanning',
           ],
-          answer: 'Minder voorspanning: onder de kop gaat nu meer moment aan wrijving verloren',
-          why: 'Een groot deel van het moment gaat op aan wrijving onder de kop, niet alleen in de draad. Een ruwer vlak eet daar meer van op, dus blijft er minder over om de bout uit te rekken. De sleutel stopt nog op hetzelfde moment en laat dat niet zien.',
+          answer: 'Niet genoeg: het vlak onder de boutkop slokt nog meer moment op dan de draad',
+          why: 'Ongeveer de helft van het moment gaat op aan wrijving onder de kop, meer dan de 40% in de draad. Een verandering van dat vlak verandert dus de voorspanning bij hetzelfde moment, dus beheers dat ook.',
         },
         {
           q: 'Welke uitspraak over aanhaalmoment en klemkracht klopt?',
@@ -3448,7 +3448,7 @@ export default {
           options: [
             'Veel sterker: door meer lijmvlak krijgt ieder stukje minder te dragen',
             'Amper sterker: de trek komt nog op een dun lijntje aan de rand terecht',
-            'Veel sterker: de extra lengte moet ook loskomen voordat het plaatje valt',
+            'Veel sterker: het dunne lijntje aan de rand groeit met de lengte van het plaatje',
             'Amper sterker: lijm hecht maar weinig op metaal, hoe lang het plaatje ook is',
           ],
           answer: 'Amper sterker: de trek komt nog op een dun lijntje aan de rand terecht',
