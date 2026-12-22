@@ -100,8 +100,8 @@ export default {
           "q": "Each time the team presents a result, someone says it was really about something else. Which kind of stuck fits best?",
           "options": [
             "Unclear goal",
-            "Lack of capacity",
-            "People",
+            "Capacity problem",
+            "People problem",
             "Unclear way"
           ],
           "answer": "Unclear goal",
@@ -346,12 +346,12 @@ export default {
           "options": [
             "85%",
             "70%",
-            "30%",
+            "82%",
             "78%"
           ],
           "answer": "70%",
           "hint": "Settle first what counts as done, and what it is divided by.",
-          "why": "Half done does not count: 14 / 20 = 0.7, so 70%. 85% and 78% count the half-done actions wholly or half, and 30% is the share not finished."
+          "why": "Half done does not count: 14 / 20 = 0.7, so 70%. 85% and 78% count the half-done actions wholly or half, and 82% leaves the half-done ones out of the total."
         },
         {
           "q": "The figures in the system look fine, but the crew at the line says nobody knows the new way of working. What is the wisest conclusion?",
@@ -1576,7 +1576,7 @@ export default {
         {
           "q": "A planner makes 45 confirmation calls of 8 minutes each. How many hours is that?",
           "options": [
-            "360 hours",
+            "0.13 hours",
             "3.6 hours",
             "0.75 hours",
             "6 hours"
@@ -3089,8 +3089,8 @@ export default {
           "options": [
             "160 minutes",
             "320 minutes",
-            "40 minutes",
-            "640 minutes"
+            "80 minutes",
+            "140 minutes"
           ],
           "answer": "160 minutes",
           "hint": "Start with the number of conversations, not with the minutes.",

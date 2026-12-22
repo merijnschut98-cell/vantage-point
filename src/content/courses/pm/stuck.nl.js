@@ -100,8 +100,8 @@ export default {
           "q": "Elke keer dat het team een uitkomst presenteert, vindt iemand dat het eigenlijk om iets anders ging. Welke soort vastzitten past hier het best?",
           "options": [
             "Onduidelijk doel",
-            "Capaciteit",
-            "Mensen",
+            "Capaciteitsprobleem",
+            "Mensenprobleem",
             "Onduidelijke weg"
           ],
           "answer": "Onduidelijk doel",
@@ -346,12 +346,12 @@ export default {
           "options": [
             "85%",
             "70%",
-            "30%",
+            "82%",
             "78%"
           ],
           "answer": "70%",
           "hint": "Bepaal eerst wat als af telt, en waardoor je deelt.",
-          "why": "Half af telt niet: 14 / 20 = 0,7, dus 70%. Bij 85% en 78% tellen de halve acties heel of half mee, en 30% is het deel dat niet af is."
+          "why": "Half af telt niet: 14 / 20 = 0,7, dus 70%. Bij 85% en 78% tellen de halve acties heel of half mee, en bij 82% vallen de halve acties uit het totaal."
         },
         {
           "q": "De cijfers in het systeem zien er goed uit, maar de ploeg bij de lijn zegt dat niemand de nieuwe werkwijze kent. Wat is de verstandigste conclusie?",
@@ -1576,7 +1576,7 @@ export default {
         {
           "q": "Een planner pleegt 45 bevestigingsbelletjes van elk 8 minuten. Hoeveel uur is dat?",
           "options": [
-            "360 uur",
+            "0,13 uur",
             "3,6 uur",
             "0,75 uur",
             "6 uur"
@@ -3089,8 +3089,8 @@ export default {
           "options": [
             "160 minuten",
             "320 minuten",
-            "40 minuten",
-            "640 minuten"
+            "80 minuten",
+            "140 minuten"
           ],
           "answer": "160 minuten",
           "hint": "Begin met het aantal gesprekken, niet met de minuten.",
@@ -3354,7 +3354,7 @@ export default {
             "150 meter"
           ],
           "answer": "150 meter",
-          "hint": "Ga van wat er op één rol verandert naar een hele week.",
+          "hint": "Begin bij wat er op één rol verandert en reken dan door naar een week.",
           "why": "16 − 10 = 6 meter per rol; 6 × 25 = 150 meter per week."
         },
         {
