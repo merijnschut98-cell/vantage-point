@@ -89,7 +89,7 @@ export default {
           q: 'Drie onafhankelijke projecten hebben 95%, 85% en 75% kans om op tijd te leveren. Hoe groot is de kans dat ze alle drie op tijd zijn?',
           options: ['55%', '75%', '61%', '85%'],
           answer: '61%',
-          why: 'Vermenigvuldig de drie kansen: 0,95 × 0,85 × 0,75 = 0,61. Alleen het zwakste project (75%) of het gemiddelde (85%) vergeet dat alle drie het moeten halen, en de drie risico’s van 100% aftrekken is niet hoe je kansen combineert.',
+          why: 'Vermenigvuldig de drie kansen: 0,95 × 0,85 × 0,75 = 0,61. Alleen het zwakste project (75%) of het gemiddelde (85%) vergeet dat alle drie het moeten halen, en door de drie risico’s van 100% af te trekken combineer je de kansen niet goed.',
         },
         {
           q: 'Wat moet er in elke regel van een afhankelijkhedenlijst staan?',
@@ -233,7 +233,7 @@ export default {
       said: 'Wat je hoort in programma’s: “Het systeem is live. Waarom werkt iedereen nog in zijn eigen spreadsheet?”',
       recall: [
         {
-          q: 'Een programma duurt 30 maanden. Een tranche gaat in gebruik als er daarvan nog 14 maanden te gaan zijn, en levert vanaf dan € 480k per jaar op. Hoeveel heeft hij opgeleverd als het programma eindigt?',
+          q: 'Een programma duurt 30 maanden. Een tranche gaat in gebruik met nog 14 van die maanden te gaan, en levert vanaf dan € 480k per jaar op. Hoeveel heeft hij opgeleverd als het programma eindigt?',
           options: ['€ 40k', '€ 560k', '€ 480k', '€ 1.200k'],
           answer: '€ 560k',
           why: '€ 480k per jaar is € 40k per maand, en de tranche is 14 maanden in gebruik: € 560k. € 40k is één maand, € 480k één jaar, en € 1.200k telt alle 30 maanden, ook de tijd vóór de livegang.',
@@ -384,10 +384,10 @@ export default {
           why: 'Over externe partijen heb je geen zeggenschap, dus je volgt ze nauw en beschermt de planning met tijd.',
         },
         {
-          q: 'Drie onafhankelijke paden komen samen bij één opleveringsmijlpaal. Ze zijn met 95%, 75% en 65% kans op tijd. Hoe groot is de kans dat de mijlpaal te laat is?',
-          options: ['54%', '35%', '46%', '65%'],
-          answer: '54%',
-          why: 'Op tijd is 0,95 × 0,75 × 0,65 = 0,46, dus te laat is ongeveer 54%. 46% is de kans op tijd, 35% kijkt alleen naar het zwakste pad en 65% telt de drie risico’s gewoon op.',
+          q: 'Drie onafhankelijke paden komen samen bij één opleveringsmijlpaal. Ze zijn met 95%, 75% en 60% kans op tijd. Hoe groot is de kans dat de mijlpaal te laat is?',
+          options: ['57%', '40%', '43%', '70%'],
+          answer: '57%',
+          why: 'Op tijd is 0,95 × 0,75 × 0,60 = 0,43, dus te laat is ongeveer 57%. 43% is de kans op tijd, 40% kijkt alleen naar het zwakste pad en 70% telt de drie risico’s gewoon op.',
         },
         {
           q: 'Twee paden naar een mijlpaal hebben dezelfde engineer in dezelfde weken nodig. Wat betekent dat voor je planning?',
@@ -534,7 +534,7 @@ export default {
           why: 'De review maakt van het einde van een tranche een echt besluit over de rest van het programma.',
         },
         {
-          q: 'Een vestiging staat hooguit 4 punten verandering per groep per kwartaal toe. De planners krijgen in één kwartaal een nieuw planningssysteem (score 3), een nieuw ploegenrooster (score 2) en een nieuwe rapportagetool (score 1). Hoeveel zit dat boven de grens?',
+          q: 'Een vestiging staat hooguit 4 punten verandering per groep per kwartaal toe. De planners krijgen in één kwartaal een nieuw planningssysteem (score 3), een nieuw ploegenrooster (score 2) en een nieuwe rapportagetool (score 1). Zit dat boven de grens, en zo ja: hoeveel punten?',
           options: ['0 punten', '1 punt', '6 punten', '2 punten'],
           answer: '2 punten',
           why: 'Tel de scores van de groep in dat kwartaal op: 3 + 2 + 1 = 6, en 6 − 4 = 2 punten te veel. Per verandering afzonderlijk lijkt er niets boven de grens, 1 punt rekent met een grens van 5 en 6 is het totaal zonder de grens eraf.',
@@ -973,7 +973,7 @@ export default {
         },
         {
           q: 'Eén team, twee projecten. A: € 20k per maand, 2 maanden. B: € 20k per maand, 4 maanden. Welke volgorde kost in totaal de minste vertraging, en waarom?',
-          options: ['B eerst, omdat het grotere project meer waarde draagt', 'A eerst: bij gelijke kosten van vertraging gaat de kortste klus voor', 'Maakt niet uit, omdat de bedragen per maand gelijk zijn', 'Allebei tegelijk op halve snelheid, zodat geen van beide wacht'],
+          options: ['B eerst, omdat het grotere project over zijn looptijd meer waarde oplevert', 'A eerst: bij gelijke kosten van vertraging gaat de kortste klus voor', 'Maakt niet uit, omdat de bedragen per maand gelijk zijn', 'Allebei tegelijk op halve snelheid, zodat geen van beide wacht'],
           answer: 'A eerst: bij gelijke kosten van vertraging gaat de kortste klus voor',
           why: 'A eerst: B wacht 2 maanden, € 40k. B eerst: A wacht 4 maanden, € 80k.',
         },
@@ -1558,10 +1558,10 @@ export default {
           why: 'Lezers haken af na de eerste alinea; daar moet de vraag in staan.',
         },
         {
-          q: 'Een collega heeft een ruim slot op de directieagenda voor één besluit. Hoe verdeelt ze die tijd het best?',
-          options: ['Het grootste deel van het slot presenteren, en dan op vragen wachten', 'Ongeveer de helft van het slot presenteren, en de andere helft discussiëren', 'Ongeveer een kwart van het slot presenteren, en de rest voor discussie', 'Het besluit in één zin presenteren, en de rest aan hun vragen overlaten'],
-          answer: 'Ongeveer een kwart van het slot presenteren, en de rest voor discussie',
-          why: 'De directie beslist in de discussie, dus die krijgt de meeste tijd. Een kwart is genoeg voor het besluit, je advies en de redenen, en die passen niet in één zin.',
+          q: 'Een collega baalt: na een paar minuten begon de directie vragen te stellen en haar slides kreeg ze niet af. Wat raad je haar aan voor de volgende keer?',
+          options: ['Vraag de voorzitter de vragen op te sparen, zodat je verhaal heel blijft', 'Houd je slides en neem tussendoor pauzes, zodat ze onderweg kunnen vragen', 'Maak je verhaal korter, zodat er ook volop ruimte is voor vragen zoals deze', 'Maak je verhaal korter en sneller, zodat je klaar bent voordat de vragen komen'],
+          answer: 'Maak je verhaal korter, zodat er ook volop ruimte is voor vragen zoals deze',
+          why: 'De directie beslist in de discussie, dus vroege vragen horen bij het werk. Ze uitstellen of sneller praten redt de slides en kost de discussie, en met pauzes tussen dezelfde slides blijft het verhaal te lang.',
         },
         {
           q: 'Je loopt een directiestuk langs enkele directieleden voordat het op de agenda staat. Waarom doe je dat?',
@@ -2138,10 +2138,10 @@ export default {
       said: 'Wat je hoort in portfolioreviews: “Elk project haalde zijn doel, maar de kosten van de fabriek bewogen niet.”',
       recall: [
         {
-          q: 'Een baat van € 360k per jaar groeit aan: 20% in het eerste kwartaal, 60% in het tweede, vol vanaf het derde. Hoeveel komt er in het eerste jaar binnen?',
-          options: ['€ 72k', '€ 162k', '€ 216k', '€ 252k'],
-          answer: '€ 252k',
-          why: 'Een vol kwartaal is € 90k: 18 + 54 + 90 + 90 = € 252k. € 72k stopt na twee kwartalen, € 162k mist het vierde en € 216k middelt drie percentages over het jaar.',
+          q: 'Een baat van € 480k per jaar groeit aan: 20% in het eerste kwartaal, 60% in het tweede, vol vanaf het derde. Hoeveel komt er in het eerste jaar binnen?',
+          options: ['€ 96k', '€ 216k', '€ 288k', '€ 336k'],
+          answer: '€ 336k',
+          why: 'Een vol kwartaal is € 120k: 24 + 72 + 120 + 120 = € 336k. € 96k stopt na twee kwartalen, € 216k mist het vierde en € 288k middelt drie percentages over het jaar.',
         },
         {
           q: 'Je wilt na de livegang van een ERP-planningsmodule vroeg zien of de baten komen. Welke indicator is voorlopend?',

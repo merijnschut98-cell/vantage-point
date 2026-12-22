@@ -384,10 +384,10 @@ export default {
           why: 'You have no authority over outside parties, so you monitor them closely and protect the plan with time.',
         },
         {
-          q: 'Three independent paths meet at one handover milestone. Their chances of being on time are 95%, 75% and 65%. What is the chance that the milestone is late?',
-          options: ['54%', '35%', '46%', '65%'],
-          answer: '54%',
-          why: 'On time is 0.95 × 0.75 × 0.65 = 0.46, so late is about 54%. 46% is the chance of being on time, 35% looks at the weakest path alone, and 65% simply adds the three risks.',
+          q: 'Three independent paths meet at one handover milestone. Their chances of being on time are 95%, 75% and 60%. What is the chance that the milestone is late?',
+          options: ['57%', '40%', '43%', '70%'],
+          answer: '57%',
+          why: 'On time is 0.95 × 0.75 × 0.60 = 0.43, so late is about 57%. 43% is the chance of being on time, 40% looks at the weakest path alone, and 70% simply adds the three risks.',
         },
         {
           q: 'Two paths into a milestone need the same engineer in the same weeks. What does that mean for your plan?',
@@ -534,7 +534,7 @@ export default {
           why: 'The review turns a tranche end into a real decision about the rest of the programme.',
         },
         {
-          q: 'A site allows at most 4 points of change per group per quarter. In one quarter the planners get a new planning system (score 3), a new shift roster (score 2) and a new report tool (score 1). By how much is the limit exceeded?',
+          q: 'A site allows at most 4 points of change per group per quarter. In one quarter the planners get a new planning system (score 3), a new shift roster (score 2) and a new report tool (score 1). By how many points, if any, is the limit exceeded?',
           options: ['0 points', '1 point', '6 points', '2 points'],
           answer: '2 points',
           why: 'Add the scores for the group in that quarter: 3 + 2 + 1 = 6, and 6 − 4 = 2 points over. Looking at each change on its own shows nothing over, 1 point uses a limit of 5, and 6 is the total before the limit comes off.',
@@ -1558,10 +1558,10 @@ export default {
           why: 'Readers stop after the first paragraph; it must contain the ask.',
         },
         {
-          q: 'A colleague has a long slot on the board agenda for one decision. How should she plan that time?',
-          options: ['Present for most of the slot, and keep the end of it for their questions', 'Present for about half of the slot, and use the other half to discuss it', 'Present for about a quarter of the slot, and leave the rest to discuss it', 'Present the decision in a sentence, and leave the rest to their questions'],
-          answer: 'Present for about a quarter of the slot, and leave the rest to discuss it',
-          why: 'The board decides in the discussion, so it gets most of the time. A quarter is still enough for the decision, your recommendation and the reasons, which one sentence cannot carry.',
+          q: 'A colleague is unhappy: the board started asking questions a few minutes in, and she never finished her slides. What do you advise for next time?',
+          options: ['Ask the chair to hold questions to the end, so your case is heard whole', 'Keep your slides and pause between them, so they can ask as you go along', 'Plan a shorter talk, so there is plenty of room for questions like these', 'Make the talk shorter and quicker, so you finish before the questions start'],
+          answer: 'Plan a shorter talk, so there is plenty of room for questions like these',
+          why: 'The board decides in the discussion, so early questions are part of the work. Holding them back or talking faster saves the slides and loses the discussion, and pausing between the same slides still leaves too much talk.',
         },
         {
           q: 'You walk a board paper past a few board members before it reaches the agenda. Why do you do that?',
@@ -2138,10 +2138,10 @@ export default {
       said: 'What you hear in portfolio reviews: “Each project hit its target, but the plant’s costs didn’t move.”',
       recall: [
         {
-          q: 'A benefit of €360k a year ramps up: 20% in the first quarter, 60% in the second, full from the third. How much comes in during the first year?',
-          options: ['€72k', '€162k', '€216k', '€252k'],
-          answer: '€252k',
-          why: 'A full quarter is €90k: 18 + 54 + 90 + 90 = €252k. €72k stops after two quarters, €162k misses the fourth, and €216k averages three percentages over the year.',
+          q: 'A benefit of €480k a year ramps up: 20% in the first quarter, 60% in the second, full from the third. How much comes in during the first year?',
+          options: ['€96k', '€216k', '€288k', '€336k'],
+          answer: '€336k',
+          why: 'A full quarter is €120k: 24 + 72 + 120 + 120 = €336k. €96k stops after two quarters, €216k misses the fourth, and €288k averages three percentages over the year.',
         },
         {
           q: 'After go-live of an ERP planning module you want to see early whether the benefits are coming. Which indicator is a leading one?',

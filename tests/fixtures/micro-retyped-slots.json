@@ -225,6 +225,6 @@
     "pm.portfolio.prioritise#r0": "120k / 40 days = 3k per scarce day sum, now: risk-adjusted value per scarce day (60% of 480k over 32 days = 9k) as a tap answer",
     "pm.portfolio.benefits#r1": "1,200 crew-days x 750 = 900k sum, now: yearly benefit of cutting wasted crew-days from 130 to 80 a month at 650 (390k) as a tap answer",
     "pm.portfolio.capacity#r0": "30% of 190 = 57 days sum (the card’s own example), now: project days from 240 paper days, 45 + 15 lost and a 60% day job (72) as a tap answer",
-    "pm.portfolio.boardroom#r1": "20-minute slot, 5 minutes of talking number, now: how to split a long board slot between presenting and discussion"
+    "pm.portfolio.boardroom#r1": "20-minute slot, 5 minutes of talking number, now: what to change when the board interrupts early"
   }
 }
