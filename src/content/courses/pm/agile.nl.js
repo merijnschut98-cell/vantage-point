@@ -108,11 +108,15 @@ export default {
       said: 'Wat je hoort op de vloer: “IT gaat het agile doen, dus over een jaar is er nog steeds niks af en is het wel steeds anders.”',
       recall: [
         {
-          q: 'Een project duurt 30 weken en werkt in iteraties (korte rondes met elk een werkend stuk) van 3 weken. Hoeveel iteraties zijn dat?',
-          number: 10,
-          tolerance: 0.5,
-          unit: 'iteraties',
-          why: '30 weken / 3 weken per iteratie = 10 iteraties, en dus 10 keer een kans om op reacties van gebruikers bij te sturen.',
+          q: 'Een project duurt 33 weken. De eerste 6 weken gaan op aan inrichten, zonder iets dat gebruikers kunnen proberen. Daarna werkt het team in iteraties van 3 weken, elk met een werkend stuk. Hoeveel werkende stukken krijgen gebruikers te proberen?',
+          options: [
+            '27',
+            '8',
+            '9',
+            '11',
+          ],
+          answer: '9',
+          why: '33 − 6 = 27 weken aan iteraties, en 27 / 3 = 9. Elk van die 9, ook de eerste, is een kans om bij te sturen op wat gebruikers zeggen.',
         },
         {
           q: 'Welke waarde staat in het Agile Manifesto?',
@@ -1011,11 +1015,15 @@ export default {
       said: 'Wat je hoort in teams: “Wie is hier eigenlijk de Product Owner? De IT-manager, de productieleider of de leverancier?”',
       recall: [
         {
-          q: 'Hoeveel mensen telt een Scrum Team volgens de Scrum Guide meestal hooguit?',
-          number: 10,
-          tolerance: 0.5,
-          unit: 'mensen',
-          why: 'De Guide zegt meestal tien of minder: klein genoeg om snel te schakelen, groot genoeg om echt werk af te maken.',
+          q: 'De afdeling inkoop van een fabriek hoort niet bij het Scrum Team. Ze plant nog alsof de nieuwe software volgend jaar in één keer wordt opgeleverd, en mist zo de kansen om werkende delen te proberen. Wat doet de Scrum Master daarmee?',
+          options: [
+            'Het aan de Product Owner laten, want de Scrum Master helpt het team en geen afdelingen',
+            'Samen met inkoop per sprint leren plannen, want ook andere afdelingen horen bij die rol',
+            'Het team één datum voor het hele pakket laten noemen, want dat neemt een belemmering weg',
+            'Inkoop na de sprint een verslag sturen, want de rol is om buitenstaanders in te lichten',
+          ],
+          answer: 'Samen met inkoop per sprint leren plannen, want ook andere afdelingen horen bij die rol',
+          why: 'De Scrum Master helpt ook de organisatie rond het team om Scrum goed te gebruiken, dus een afdeling die nog op één oplevering plant hoort bij het werk. Een verslag informeert maar verandert niet hoe inkoop plant, en één datum voor het hele pakket haalt de waterval terug.',
         },
         {
           q: 'Welke drie verantwoordelijkheden kent de Scrum Guide van 2020?',
@@ -1250,11 +1258,15 @@ export default {
       said: 'Wat je hoort in teams: “Die stand-up loopt altijd uit tot drie kwartier, want de manager wil van iedereen een update.”',
       recall: [
         {
-          q: 'Een sprint van drie weken telt 15 werkdagen, met elke werkdag een Daily Scrum van 15 minuten. Hoeveel minuten Daily Scrum is dat per persoon per sprint?',
-          number: 225,
-          tolerance: 1,
-          unit: 'minuten',
-          why: '15 × 15 = 225 minuten, bijna vier uur per persoon per sprint voor een overleg van een kwartier per dag.',
+          q: 'Zes Developers werken in een sprint van drie weken. Eén dag is een feestdag, dus de sprint telt 14 werkdagen. Elke Daily Scrum duurt de volle 15 minuten. Hoeveel uur besteden de zes er deze sprint samen aan?',
+          options: [
+            '3,5 uur',
+            '31,5 uur',
+            '21 uur',
+            '1,5 uur',
+          ],
+          answer: '21 uur',
+          why: '14 werkdagen × 15 minuten = 210 minuten, ofwel 3,5 uur per persoon. Voor zes Developers is dat 21 uur. De Daily Scrum is op werkdagen, dus de feestdag telt niet mee.',
         },
         {
           q: 'Wat is de maximale duur van de Sprint Planning bij een sprint van een maand?',
@@ -1742,11 +1754,15 @@ export default {
           why: 'De fases staan nog steeds na elkaar; alleen de hokjes zijn kleiner. Werk is aan het eind van de sprint niet af.',
         },
         {
-          q: 'Een Product Owner wacht gemiddeld 3 werkdagen op elk besluit; de sprint telt 15 werkdagen. Welk deel van de sprint is dat, in procent?',
-          number: 20,
-          tolerance: 1,
-          unit: '%',
-          why: '3 / 15 = 0,2 = 20%. Een vijfde van de sprint gaat op aan wachten op besluiten.',
+          q: 'Een team nam 20 items mee in de sprint, en testen hoort bij zijn Definition of Done. Aan het eind zijn er 13 gebouwd en getest, 4 gebouwd maar nog niet getest en 3 niet gestart. Welk deel van de items is echt af?',
+          options: [
+            '65%',
+            '85%',
+            '76%',
+            '35%',
+          ],
+          answer: '65%',
+          why: 'Alleen de 13 gebouwde en geteste items zijn af: 13 / 20 = 65%. Ongetest werk is nog niet af, en de niet gestarte items blijven in het totaal van 20 staan.',
         },
         {
           kind: 'match',
@@ -2386,11 +2402,15 @@ export default {
       said: 'Wat je hoort van managers: “Team B haalt 40 punten per sprint en team A maar 25. Wat doet team A fout?”',
       recall: [
         {
-          q: 'Velocity in 4 sprints: 12, 15, 9, 16 punten. Wat is de gemiddelde velocity, in punten per sprint?',
-          number: 13,
-          tolerance: 0.1,
-          unit: 'punten per sprint',
-          why: '12 + 15 + 9 + 16 = 52; 52 / 4 = 13 punten per sprint.',
+          q: 'Een team maakt in vier sprints 35, 43, 19 en 39 punten af. In de derde sprint begon het ook aan een story van 8 punten die niet afkwam. Wat is de gemiddelde velocity, in punten per sprint?',
+          options: [
+            '36',
+            '34',
+            '39',
+            '31',
+          ],
+          answer: '34',
+          why: 'Alleen afgemaakte punten tellen: 35 + 43 + 19 + 39 = 136, en 136 / 4 = 34. De 8 onafgemaakte punten tel je niet mee, en de trage sprint blijft in het gemiddelde.',
         },
         {
           q: 'Welk getal komt in de gangbare aangepaste Fibonacci-reeks na 8?',
@@ -2616,11 +2636,15 @@ export default {
       said: 'Wat je hoort in stuurgroepen: “Ik wil geen kansen, ik wil een datum.”',
       recall: [
         {
-          q: 'Een team schat bij het eerste idee 5 maanden. Wat is volgens de onzekerheidskegel de bovengrens van de bandbreedte, in maanden?',
-          number: 20,
-          tolerance: 0.5,
-          unit: 'maanden',
-          why: '4 × 5 = 20 maanden. De ondergrens is 0,25 × 5 = 1,25 maand: een factor 16 tussen laag en hoog.',
+          q: 'Een team schat 9 maanden voor een project dat nog maar een eerste idee is. Wat is volgens de onzekerheidskegel de bovengrens van de bandbreedte?',
+          options: [
+            '13 maanden',
+            '45 maanden',
+            '2,25 maanden',
+            '36 maanden',
+          ],
+          answer: '36 maanden',
+          why: 'Bij het eerste idee loopt de bandbreedte van 0,25 tot 4 keer de schatting. De bovengrens is 4 × 9 = 36 maanden, de ondergrens 0,25 × 9 = 2,25 maanden.',
         },
         {
           q: 'Een stuurgroep vraagt om een probabilistische voorspelling van de opleverdatum. Welk antwoord is dat?',
@@ -3092,11 +3116,15 @@ export default {
       said: 'Wat je hoort in teams: “Als ik niks nieuws mag beginnen, zit ik toch maar te wachten?”',
       recall: [
         {
-          q: 'Een team van 6 mensen heeft 30 werkitems onderhanden. Hoeveel is dat gemiddeld per persoon?',
-          number: 5,
-          tolerance: 0.05,
-          unit: 'items per persoon',
-          why: '30 / 6 = 5 items per persoon, dus veel schakelen en veel werk dat stilligt.',
+          q: 'Een engineer werkt 30 uur per week aan 4 projecten. Volgens de vuistregel van Weinberg gaat dan ongeveer 60% van de tijd verloren aan schakelen. Als de rest gelijk verdeeld wordt, hoeveel uur krijgt elk project per week?',
+          options: [
+            '3 uur',
+            '7,5 uur',
+            '18 uur',
+            '12 uur',
+          ],
+          answer: '3 uur',
+          why: 'Van de 30 uur gaat 60% verloren, dus er blijft 40% over: 0,4 × 30 = 12 uur. Verdeeld over 4 projecten is dat 3 uur elk.',
         },
         {
           q: 'Wat is een WIP-limiet?',
@@ -3327,11 +3355,15 @@ export default {
       said: 'Wat je hoort in teams: “Onze gemiddelde doorlooptijd is prima, maar die ene klant wacht al vier maanden.”',
       recall: [
         {
-          q: 'Een team heeft gemiddeld 30 items onderhanden en maakt er gemiddeld 6 per week af, in een stabiel systeem. Wat is de gemiddelde cycle time, in weken?',
-          number: 5,
-          tolerance: 0.05,
-          unit: 'weken',
-          why: 'Wet van Little: 30 / 6 = 5 weken.',
+          q: 'Een stabiel team heeft gemiddeld 36 items onderhanden en maakt er gemiddeld 16 per twee weken af. Wat is de gemiddelde cycle time, in weken?',
+          options: [
+            '2,25 weken',
+            '0,44 weken',
+            '4,5 weken',
+            '0,22 weken',
+          ],
+          answer: '4,5 weken',
+          why: '16 items per twee weken is 8 per week. Wet van Little: 36 / 8 = 4,5 weken.',
         },
         {
           q: 'Een Kanban-team rapporteert zijn cycle time per item. Wat wordt daarmee precies gemeten?',
@@ -3566,12 +3598,16 @@ export default {
       said: 'Wat je hoort van managers: “Ik betaal die programmeurs niet om stil te zitten. Ik wil ze voor 100% ingepland.”',
       recall: [
         {
-          q: 'In het eenvoudigste wachtrijmodel groeit de wachttijd met bezetting / (1 − bezetting). Wat is die factor bij 75% bezetting?',
-          hint: 'Schrijf de bezetting als decimaal getal en deel die door (1 min dat getal).',
-          number: 3,
-          tolerance: 0.05,
-          unit: '',
-          why: '0,75 / (1 − 0,75) = 0,75 / 0,25 = 3. Bij 50% is het 1.',
+          q: 'Een programmeur heeft 40 uur per week en is voor 35 daarvan ingepland. In het eenvoudigste wachtrijmodel groeit de wachttijd met bezetting / (1 − bezetting). Wat is die factor hier?',
+          hint: 'Reken eerst uit welk deel van de week ingepland is, en welk deel nog vrij is.',
+          options: [
+            '5',
+            '4',
+            '8',
+            '7',
+          ],
+          answer: '7',
+          why: 'De bezetting is 35 / 40 = 0,875. De factor is 0,875 / (1 − 0,875) = 0,875 / 0,125 = 7.',
         },
         {
           q: 'Je team stelt uit zijn eigen data een service level expectation op voor de stuurgroep. Welke omschrijving past daarbij?',
