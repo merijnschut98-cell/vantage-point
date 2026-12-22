@@ -164,7 +164,7 @@ export default {
           title: 'A request that works',
           teach: [
             'Whoever in IT or planning makes an extract cannot look inside your head. So put four things in your request.\n\nWhich records: for example one line per work order.\nWhich period: from when to when, and by which date you count.\nWhich fields: the columns you need.\nWhich filters: what is in and what is out, such as cancelled orders.',
-            'Also say what you want to know and when you need it. Then the other person can warn you if a field means something else. Leave out names you will not use.\n\nYour mail could read: “Can you send me all breakdown orders reported in March, including the ones still open? One line per order, with order number, machine, date of the report, minutes and status. I want to see which machines stand still longest. Could you do that by Friday?”',
+            'Also say what you want to know and when you need it. Then the other person can warn you if a field does not mean what you think. Leave out names you will not use.\n\nYour mail could read: “Can you send me all breakdown orders reported in March, including the ones still open? One line per order, with order number, machine, date of the report, minutes of downtime and status. I want to see which machines stand still longest. Could you do that by Friday?”',
           ],
           why: [
             'Every gap in your request is filled in by the maker, and you notice late or never.',
@@ -273,7 +273,7 @@ export default {
       situation: {
         scene: 'At a made-up grid operator an IT analyst sends you a file with “all faults this year”. Your team leader wants the average repair time on a slide this afternoon.',
         ask: 'What do you do, and what do you tell your team leader?',
-        model: 'I would say: you will have the number this afternoon, but I want to check it for half an hour first. I keep the file, compare the count with what the control room knows, and look for empty, double and impossible times. This afternoon he gets the average with one line attached: how many faults it rests on and how many I could not use.',
+        model: 'I would say: you will have the number this afternoon, but I want to check it for half an hour first. I keep the file, compare the count with what the control room knows, and look for empty, double and impossible times. This afternoon you get the average with one line attached: how many faults it rests on and how many I could not use.',
         rubric: [
           'Checks total, edges and odd values before calculating',
           'Keeps the original apart',
@@ -316,7 +316,7 @@ export default {
           title: 'Putting them side by side',
           teach: [
             'Comparing two totals only tells you that there is a gap. So put the records side by side. Choose a key: something that is the same in both lists, such as the order number. Then look up for each number whether it is in the other list.\n\nYou need this even when the totals are equal: a missed record and a double one cancel out.',
-            'Before you match, check four things: do both lists use the same definition, period, filter and refresh time (when the data were last fetched)? If those are equal and the numbers still differ, you have to go into the records.',
+            'Before you match, check four things: do both lists use the same definition, period, filter and refresh time (when the data were last fetched)? Set those alike first. Whatever still differs after that, you only find in the records.',
           ],
           why: [
             'A record you can point to can be checked with someone who did the work. A total cannot.',
@@ -347,7 +347,7 @@ export default {
             reveal: 'Start with the 22 that are only in B: there are many and they have something in common. One suspicion is that no work order is made at night. Take five and ask the night crew. Then come the 14 with another end time. The totals, 197 against 216, would not have told you where to look.',
           },
           pictures: [
-            { id: 'perf.data.reconcile.piles', alt: 'Table of the four piles and what each one means: in both and equal, in both but different, only in A, only in B.' },
+            { id: 'perf.data.reconcile.piles', alt: 'Table of the four piles and what you do with each one: in both and equal, in both but different, only in A, only in B.' },
           ],
           ask: ['r1', 'c0', 'c2'],
         },
@@ -424,7 +424,7 @@ export default {
         },
         {
           q: 'The warehouse count and the system differ by a few cheap bolts every month. The cause is known. What is sensible?',
-          options: ['Trace the bolts each month until the count and the system match again', 'Note it with the cause, and agree a limit above which you look again', 'Bring the stock in the system in line with the count without saying', 'Stop counting, since the result is the same month after month'],
+          options: ['Trace the bolts monthly until the count and the system match again', 'Note it with the cause, and agree a limit above which you look again', 'Bring the stock in the system in line with the count without saying', 'Stop counting, since the result is the same month after month'],
           answer: 'Note it with the cause, and agree a limit above which you look again',
           why: 'The gap is known and small and changes no decision. The limit makes sure you notice when that changes.',
         },
@@ -514,7 +514,7 @@ export default {
           id: 'rules',
           title: 'Until when and by whom',
           teach: [
-            'Agree three things: until when a week can simply be corrected, for example until the Tuesday after, who does it and who hears of it. After that moment it can still be done, but with a reason and a message.\n\nDo not leave it only to the person who is judged on the number. A second person looks along or makes the change.',
+            'Agree three things: until when a week can simply be corrected, for example until the Tuesday after, who does it and who hears of it. After that moment it can still be done, but with a reason and a message.\n\nDo not leave it only to the person who is judged on the number. A second person checks the change before it goes in.',
             'In larger organisations each kind of data has a data owner: the manager who decides what it means and who makes sure it is right. The module Data and digital manufacturing covers this under data ownership. If there is such a person, your rules for correcting go to them.',
           ],
           why: [
@@ -529,7 +529,7 @@ export default {
             kind: 'faded',
             text: 'A made-up parts manufacturer. The maintenance team leader is judged on the share of jobs finished on time. He can change end dates himself, even months back, and the old date then disappears. The controller no longer trusts the number.',
             ask: 'Which rules do you propose, and how do you bring them to the team leader?',
-            reveal: 'Propose a closing moment each week, after which changes need a reason. The old date stays visible, with who and when. The planner makes changes at the team leader’s request. Add that this protects him: if someone has doubts, he can show what happened. The controller gets the list of changes every week.',
+            reveal: 'Propose a closing moment each week, after which changes need a reason. The old date stays visible, with who and when. The planner checks the team leader’s requests and makes the changes. Add that this protects him: if someone has doubts, he can show what happened. The controller gets the list of changes every week.',
           },
           ask: ['r1', 'c1'],
         },
@@ -576,7 +576,7 @@ export default {
         {
           kind: 'best',
           q: 'A regional manager is judged on repair time and wants to be the only one who can correct the times. What is the best proposal?',
-          options: ['He proposes changes, and someone else checks and makes them', 'Agreed, he knows the faults and is held to account', 'No number is changed afterwards, so no argument can arise', 'IT enters what he sends in, so he never touches the system'],
+          options: ['He proposes changes, and someone else checks and makes them', 'Agreed, he knows the faults and is held to account', 'No number is changed afterwards, so no argument can arise', 'IT makes the change he sends in, so he stays out of the system'],
           answer: 'He proposes changes, and someone else checks and makes them',
           close: 'No number is changed afterwards, so no argument can arise',
           why: 'His knowledge is still needed, but not as the only check. Freezing everything leaves known mistakes in place. Someone who only enters what he sends in checks nothing.',

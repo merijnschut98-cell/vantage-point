@@ -37,7 +37,7 @@ Grades as in the proposal, section 4: A, B, C. All cases, names and numbers in t
 
 - `validateModule` with a stand-in index entry: no errors except "needs 2-8 topics" (the stand-in holds one topic).
 - `checkPictureData` and `checkModulePictures`: no errors.
-- Question lint on the drafts (`lintModule`), after the review fixes: five findings from the review's own wording, left as given. `reconcile#r4` absolute (nl, en), `corrections#r1` absolute and off-topic (en), `extract#r1` off-topic (nl). `scripts/lintquestions.js` reads only registered modules.
+- Question lint on the drafts (`lintModule`, nl and en): no findings. `scripts/lintquestions.js` reads only registered modules.
 - nl and en have the same structure and the same key positions. Keys of single-answer questions: position 1: 4, 2: 6, 3: 6, 4: 5.
 
 ## For wiring

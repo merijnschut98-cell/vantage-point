@@ -81,7 +81,7 @@ export default {
         },
         {
           q: 'Monteurs van een netbeheerder melden hun klussen meestal vrijdag af, ook het werk van maandag. Het systeem neemt de dag van afmelden over als einddatum. Een planner telt per einddatum de klaar gemelde klussen. Wat ziet hij?',
-          options: ['Te veel klussen op vrijdag en te weinig op de dagen ervoor', 'Het juiste beeld, want niemand typt de datum zelf in', 'Minder klussen in de week, want late meldingen vallen weg', 'Een vrijdagpiek die echt is, omdat dan het meeste werk klaar komt'],
+          options: ['Te veel klussen op vrijdag en te weinig op de dagen ervoor', 'Het juiste beeld, want niemand typt de datum zelf in', 'Minder klussen in de week, want late meldingen vallen weg', 'Een vrijdagpiek die echt is, omdat dan het meeste werk af is'],
           answer: 'Te veel klussen op vrijdag en te weinig op de dagen ervoor',
           why: 'De einddatum legt het moment van afmelden vast. Werk van eerder in de week schuift zo naar vrijdag.',
         },
@@ -164,7 +164,7 @@ export default {
           title: 'Een vraag die klopt',
           teach: [
             'Wie in IT of planning een uitdraai maakt, kan niet in je hoofd kijken. Zet daarom vier dingen in je vraag.\n\nWelke regels: bijvoorbeeld één regel per werkorder.\nWelke periode: van wanneer tot wanneer, en op welke datum je telt.\nWelke velden: de kolommen die je nodig hebt.\nWelke filters: wat wel en niet meedoet, zoals geannuleerde orders.',
-            'Zet er ook bij wat je wilt weten en wanneer je het nodig hebt. Dan kan de ander je waarschuwen als een veld iets anders betekent. Namen van mensen laat je weg als je er niets mee doet.\n\nZo kan je mail eruitzien: “Kun je me alle storingsorders sturen die in maart zijn gemeld, ook de orders die nog openstaan? Eén regel per order, met ordernummer, machine, datum van de melding, minuten en status. Ik wil zien welke machines het langst stilstaan. Lukt dat vóór vrijdag?”',
+            'Zet er ook bij wat je wilt weten en wanneer je het nodig hebt. Dan kan de ander je waarschuwen als een veld niet betekent wat jij denkt. Namen van mensen laat je weg als je er niets mee doet.\n\nZo kan je mail eruitzien: “Kun je me alle storingsorders sturen die in maart zijn gemeld, ook de orders die nog openstaan? Eén regel per order, met ordernummer, machine, datum van de melding, minuten stilstand en status. Ik wil zien welke machines het langst stilstaan. Lukt dat vóór vrijdag?”',
           ],
           why: [
             'Elk gat in je vraag vult de maker zelf in, en dat merk jij pas laat of nooit.',
@@ -238,7 +238,7 @@ export default {
         },
         {
           q: 'Een uitdraai met de klachten van een kwartaal heeft 90 regels. De klantenservice zegt dat er ongeveer 300 binnenkwamen. Wat doe je?',
-          options: ['Het percentage op die 90 regels uitrekenen, dat is een flinke steekproef', 'De 90 aanhouden, want een schatting is minder hard dan een systeem', 'Navragen wat de selectie meenam, zoals welke kanalen en welke statussen', 'Beide aantallen op de slide zetten, met een voetnoot over het verschil'],
+          options: ['Het percentage op die 90 regels uitrekenen, dat is een flinke steekproef', 'De 90 uit de uitdraai aanhouden, want een schatting is minder hard', 'Navragen wat de selectie meenam, zoals welke kanalen en welke statussen', 'Beide aantallen op de slide zetten, met een voetnoot over het verschil'],
           answer: 'Navragen wat de selectie meenam, zoals welke kanalen en welke statussen',
           why: 'Zo’n groot verschil wijst op iets wat buiten de selectie viel. Die 90 zijn geen willekeurige greep.',
         },
@@ -273,7 +273,7 @@ export default {
       situation: {
         scene: 'Bij een verzonnen netbeheerder stuurt een analist van IT je een bestand met “alle storingen van dit jaar”. Je teamleider wil vanmiddag de gemiddelde hersteltijd op een slide.',
         ask: 'Wat doe je, en wat zeg je tegen je teamleider?',
-        model: 'Ik zou zeggen: dat cijfer krijg je vanmiddag, maar ik wil het eerst een halfuur controleren. Ik bewaar het bestand, vergelijk het aantal met het aantal dat de meldkamer kent, en zoek lege, dubbele en onmogelijke tijden. Vanmiddag krijgt hij het gemiddelde met één regel erbij: op hoeveel storingen het rust en hoeveel ik niet kon gebruiken.',
+        model: 'Ik zou zeggen: dat cijfer krijg je vanmiddag, maar ik wil het eerst een halfuur controleren. Ik bewaar het bestand, vergelijk het aantal met het aantal dat de meldkamer kent, en zoek lege, dubbele en onmogelijke tijden. Vanmiddag krijg je het gemiddelde met één regel erbij: op hoeveel storingen het rust en hoeveel ik niet kon gebruiken.',
         rubric: [
           'Controleert totaal, randen en vreemde waarden vóór het rekenen',
           'Houdt het origineel apart',
@@ -316,7 +316,7 @@ export default {
           title: 'Naast elkaar leggen',
           teach: [
             'Twee totalen vergelijken vertelt alleen dát er een verschil is. Leg daarom de regels naast elkaar. Kies een sleutel: iets wat in beide lijsten hetzelfde is, zoals het ordernummer. Zoek dan per nummer of het in de andere lijst staat.\n\nOok bij gelijke totalen is dit nodig: een gemiste regel en een dubbele regel heffen elkaar op.',
-            'Controleer vóór het koppelen vier dingen: gebruiken beide lijsten dezelfde definitie, periode, hetzelfde filter en hetzelfde verversmoment (wanneer de gegevens voor het laatst zijn opgehaald)? Is dat gelijk en verschillen de cijfers nog, dan moet je de regels in.',
+            'Controleer vóór het koppelen vier dingen: gebruiken beide lijsten dezelfde definitie, periode, hetzelfde filter en hetzelfde verversmoment (wanneer de gegevens voor het laatst zijn opgehaald)? Zet die eerst gelijk. Wat daarna nog verschilt, vind je alleen in de regels.',
           ],
           why: [
             'Een regel die je kunt aanwijzen, kun je navragen bij iemand die het werk deed. Een totaal niet.',
@@ -347,7 +347,7 @@ export default {
             reveal: 'Begin bij de 22 die alleen in B staan: het zijn er veel en ze hebben iets gemeen. Een vermoeden is dat er ’s nachts geen werkorder wordt gemaakt. Neem er vijf en vraag het de nachtploeg. Daarna komen de 14 met een andere eindtijd. De totalen, 197 tegen 216, hadden je niet verteld waar je moest kijken.',
           },
           pictures: [
-            { id: 'perf.data.reconcile.piles', alt: 'Tabel met de vier stapels en wat elke stapel betekent: in beide en gelijk, in beide maar verschillend, alleen in A, alleen in B.' },
+            { id: 'perf.data.reconcile.piles', alt: 'Tabel met de vier stapels en wat je bij elke stapel doet: in beide en gelijk, in beide maar verschillend, alleen in A, alleen in B.' },
           ],
           ask: ['r1', 'c0', 'c2'],
         },
@@ -424,7 +424,7 @@ export default {
         },
         {
           q: 'De telling in het magazijn en die in het systeem verschillen elke maand een paar goedkope boutjes. De oorzaak is bekend. Wat is verstandig?',
-          options: ['Elke maand de boutjes uitzoeken tot de telling en het systeem gelijk zijn', 'Noteren met de oorzaak en een grens afspreken waarboven je opnieuw kijkt', 'De voorraad in het systeem zonder melding gelijktrekken met de telling', 'Stoppen met tellen, omdat er toch maand na maand hetzelfde uitkomt'],
+          options: ['Maandelijks de boutjes uitzoeken tot de telling en het systeem gelijk zijn', 'Noteren met de oorzaak en een grens afspreken waarboven je opnieuw kijkt', 'De voorraad in het systeem zonder melding gelijktrekken met de telling', 'Stoppen met tellen, omdat er toch maand na maand hetzelfde uitkomt'],
           answer: 'Noteren met de oorzaak en een grens afspreken waarboven je opnieuw kijkt',
           why: 'Het verschil is bekend en klein en verandert geen besluit. De grens zorgt dat je merkt wanneer dat niet meer zo is.',
         },
@@ -514,7 +514,7 @@ export default {
           id: 'rules',
           title: 'Tot wanneer en door wie',
           teach: [
-            'Spreek drie dingen af: tot wanneer een week nog gewoon verbeterd kan worden, bijvoorbeeld tot dinsdag daarna, wie dat doet en aan wie je het meldt. Na dat moment kan het nog, maar met een reden en een melding.\n\nLaat het niet alleen over aan degene die op het cijfer wordt beoordeeld. Een tweede persoon kijkt mee of voert de wijziging door.',
+            'Spreek drie dingen af: tot wanneer een week nog gewoon verbeterd kan worden, bijvoorbeeld tot dinsdag daarna, wie dat doet en aan wie je het meldt. Na dat moment kan het nog, maar met een reden en een melding.\n\nLaat het niet alleen over aan degene die op het cijfer wordt beoordeeld. Een tweede persoon controleert de wijziging voordat die erin gaat.',
             'In grotere organisaties heeft elk soort gegeven een data-eigenaar: de manager die beslist wat het betekent en wie erop let dat het klopt. De module Data en digitale productie gaat daarop in bij data-eigenaarschap. Jouw afspraken over corrigeren leg je bij die persoon neer, als die er is.',
           ],
           why: [
@@ -529,7 +529,7 @@ export default {
             kind: 'faded',
             text: 'Een verzonnen onderdelenfabrikant. De teamleider onderhoud wordt beoordeeld op het aandeel klussen dat op tijd klaar is. Hij kan zelf einddatums wijzigen, ook van maanden terug, en de oude datum verdwijnt dan. De controller vertrouwt het cijfer niet meer.',
             ask: 'Welke afspraken stel je voor, en hoe leg je ze voor aan de teamleider?',
-            reveal: 'Stel een sluitmoment per week voor, daarna alleen wijzigen met een reden. De oude datum blijft zichtbaar, met wie en wanneer. De planner voert wijzigingen door op verzoek van de teamleider. Zeg erbij dat het hem beschermt: als iemand twijfelt, kan hij laten zien wat er is gebeurd. De controller krijgt elke week de lijst met wijzigingen.',
+            reveal: 'Stel een sluitmoment per week voor, daarna alleen wijzigen met een reden. De oude datum blijft zichtbaar, met wie en wanneer. De planner controleert de verzoeken van de teamleider en voert ze door. Zeg erbij dat het hem beschermt: als iemand twijfelt, kan hij laten zien wat er is gebeurd. De controller krijgt elke week de lijst met wijzigingen.',
           },
           ask: ['r1', 'c1'],
         },
@@ -576,7 +576,7 @@ export default {
         {
           kind: 'best',
           q: 'Een regiomanager wordt afgerekend op de hersteltijd en wil als enige de tijden kunnen corrigeren. Wat is het beste voorstel?',
-          options: ['Hij doet voorstellen, en een ander controleert ze en voert ze door', 'Akkoord, hij kent de storingen en wordt op het cijfer aangesproken', 'Niemand verandert de tijden achteraf, dan kan er geen discussie ontstaan', 'IT voert door wat hij aanlevert, dan komt hij niet in het systeem'],
+          options: ['Hij doet voorstellen, en een ander controleert ze en voert ze door', 'Akkoord, hij kent de storingen en wordt op het cijfer aangesproken', 'Niemand verandert de tijden achteraf, dan kan er geen discussie ontstaan', 'IT voert de wijziging in die hij aanlevert, dan komt hij niet in het systeem'],
           answer: 'Hij doet voorstellen, en een ander controleert ze en voert ze door',
           close: 'Niemand verandert de tijden achteraf, dan kan er geen discussie ontstaan',
           why: 'Zijn kennis blijft nodig, maar niet als enige. Alles bevriezen laat bekende fouten staan. Wie alleen invoert wat hij aanlevert, controleert niets.',
