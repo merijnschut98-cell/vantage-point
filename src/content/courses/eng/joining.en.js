@@ -4641,7 +4641,7 @@ export default {
       pre: [
         {
           q: 'A manual welder works 8 hours. For how long does the arc usually burn?',
-          options: ['Almost 8 hours', 'About 6 hours', 'Less than 10 minutes', 'About 1 to 2.5 hours'],
+          options: ['Almost 8 hours', 'About 6 hours', 'About 1 to 2.5 hours', 'Less than 10 minutes'],
           answer: 'About 1 to 2.5 hours',
           why: 'In manual welding the arc often burns only 10 to 30% of the time; the rest is preparing, tacking, grinding, waiting and walking.',
         },

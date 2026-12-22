@@ -4643,7 +4643,7 @@ export default {
       pre: [
         {
           q: 'Een handlasser werkt 8 uur. Hoe lang brandt de boog daarvan meestal?',
-          options: ['Bijna 8 uur', 'Zo’n 6 uur', 'Minder dan 10 minuten', 'Zo’n 1 tot 2,5 uur'],
+          options: ['Bijna 8 uur', 'Zo’n 6 uur', 'Zo’n 1 tot 2,5 uur', 'Minder dan 10 minuten'],
           answer: 'Zo’n 1 tot 2,5 uur',
           why: 'Bij handlassen brandt de boog vaak maar 10 tot 30% van de tijd; de rest is voorbereiden, hechten, slijpen, wachten en lopen.',
         },
