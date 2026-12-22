@@ -6,7 +6,7 @@ const base = {
   setting: 'At the coffee machine with a colleague you barely know',
   opener: 'Busy week so far?',
   lang: 'en',
-  model: 'claude-opus-5-5',
+  model: 'claude-opus-5-6',
 };
 
 test('request: opener in system prompt, turns become alternating messages starting with user', () => {

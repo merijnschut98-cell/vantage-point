@@ -209,7 +209,7 @@ export function renderSettings(app, _params, root) {
         keyStatus,
         h('label', { class: 'field-label' }, t('model')),
         h('select', { onchange: (e) => set({ model: e.target.value }) },
-          h('option', { value: 'claude-opus-5-5', selected: s.model === 'claude-opus-5-5' }, t('modelBest')),
+          h('option', { value: 'claude-opus-5-6', selected: s.model === 'claude-opus-5-6' }, t('modelBest')),
           h('option', { value: 'claude-haiku-5-5', selected: s.model === 'claude-haiku-5-5' }, t('modelCheap'))),
         h('label', { class: 'field-label', for: 'ctx-input' }, t('ctxLabel')),
         ctxInput,

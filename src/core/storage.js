@@ -19,7 +19,7 @@ const HISTORY_CAP = 200;
 export function defaultState() {
   return {
     version: 1,
-    settings: { lang: 'nl', mode: 'speak', apiKey: '', model: 'claude-opus-5-5', record: false, remind: false, theme: 'auto', voiceStats: false, context: '', guide: true, cheer: false, reviewCap: 20 }, // reviewCap (v18): most reviews a course shows per day, 10/20/40 or 0 = no limit, device-only // guide: the Andon light (v16, device-only); cheer: a sound on a celebration, off by default (Q10) // context: his work, device-only, sent only on a coach tap
+    settings: { lang: 'nl', mode: 'speak', apiKey: '', model: 'claude-opus-5-6', record: false, remind: false, theme: 'auto', voiceStats: false, context: '', guide: true, cheer: false, reviewCap: 20 }, // reviewCap (v18): most reviews a course shows per day, 10/20/40 or 0 = no limit, device-only // guide: the Andon light (v16, device-only); cheer: a sound on a celebration, off by default (Q10) // context: his work, device-only, sent only on a coach tap
     xp: 0,
     streak: { count: 0, lastDay: null },
     days: {}, // 'YYYY-MM-DD' -> rounds completed that day
@@ -123,6 +123,8 @@ export function load(backend, modules = MODULES, waves = ALIAS_WAVES) {
   }
   // Retired colour themes (default, ocean, forest, night) follow the system now.
   if (!THEMES.includes(merged.settings.theme)) merged.settings.theme = 'auto';
+  // Opus 5.6 took the place of 5.5 in the menu: a saved 5.5 moves along.
+  if (merged.settings.model === 'claude-opus-5-5') merged.settings.model = 'claude-opus-5-6';
   merged.settings.context = typeof merged.settings.context === 'string' ? merged.settings.context.slice(0, 400) : '';
   if (!Array.isArray(merged.history)) merged.history = [];
   if (!Array.isArray(merged.events)) merged.events = [];

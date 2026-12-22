@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkKey, callClaude } from '../src/core/claude.js';
+import { checkKey, callClaude, lastJson } from '../src/core/claude.js';
 
 function fakeSdk({ retrieve, create }) {
   class APIError extends Error {}
@@ -47,4 +47,10 @@ test('bad request keeps the API message as detail (e.g. low credit)', async () =
 
 test('checkKey without key', async () => {
   assert.deepEqual(await checkKey('', 'm'), { ok: false, error: 'nokey' });
+});
+
+test('lastJson discards an answer that never matched the schema, even when it parses', () => {
+  const content = [{ type: 'text', text: '{"reply":"half"}' }];
+  assert.deepEqual(lastJson({ stop_reason: 'schema_enforcement_failed', content }), { ok: false, error: 'parse' });
+  assert.deepEqual(lastJson({ stop_reason: 'end_turn', content }), { ok: true, data: { reply: 'half' } });
 });

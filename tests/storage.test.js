@@ -10,7 +10,7 @@ function fakeBackend(init = {}) {
 test('missing data gives defaults', () => {
   const s = load(fakeBackend());
   assert.deepEqual(s, defaultState());
-  assert.deepEqual(s.settings, { lang: 'nl', mode: 'speak', apiKey: '', model: 'claude-opus-5-5', record: false, remind: false, theme: 'auto', voiceStats: false, context: '', guide: true, cheer: false, reviewCap: 20 });
+  assert.deepEqual(s.settings, { lang: 'nl', mode: 'speak', apiKey: '', model: 'claude-opus-5-6', record: false, remind: false, theme: 'auto', voiceStats: false, context: '', guide: true, cheer: false, reviewCap: 20 });
 });
 
 test('corrupt data gives defaults and is backed up', () => {
@@ -301,4 +301,13 @@ test('settings.guide defaults to true and stays a boolean; celebration sound def
   assert.equal(at({}).guide, true);
   assert.equal(at({ cheer: true }).cheer, true);
   assert.equal(at({ cheer: 1 }).cheer, false);
+});
+
+// Opus 5.6 replaces 5.5 in the settings menu: a device that saved 5.5 moves along, other choices stay.
+test('load moves a saved Opus 5.5 choice to Opus 5.6 and keeps the rest', () => {
+  const at = (model) => load({ getItem: () => JSON.stringify({ settings: { model, apiKey: 'sk-x' } }), setItem() {} }).settings;
+  assert.equal(at('claude-opus-5-5').model, 'claude-opus-5-6');
+  assert.equal(at('claude-opus-5-5').apiKey, 'sk-x');
+  assert.equal(at('claude-opus-5-6').model, 'claude-opus-5-6');
+  assert.equal(at('claude-haiku-5-5').model, 'claude-haiku-5-5');
 });

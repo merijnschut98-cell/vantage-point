@@ -24,7 +24,9 @@ test('perf wiring: with the real, empty table the new load is the w0 load plus a
   for (const raw of [JSON.stringify(BEFORE.state), read('v18-state-before-micro.json'), JSON.stringify(JSON.parse(read('v19-state-before-speak-modules.json')).state)]) {
     const now = load({ getItem: () => raw, setItem() {} });
     const was = oldLoad({ getItem: () => raw, setItem() {} });
-    assert.deepEqual(now, { ...was, courses: { ...was.courses, perf: defaultState().courses.perf } });
+    // the coach model is the other difference: a saved Opus 5.5 moves to 5.6 (v764)
+    assert.equal(was.settings.model, 'claude-opus-5-5');
+    assert.deepEqual(now, { ...was, settings: { ...was.settings, model: 'claude-opus-5-6' }, courses: { ...was.courses, perf: defaultState().courses.perf } });
   }
 });
 

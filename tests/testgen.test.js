@@ -24,7 +24,7 @@ before(async () => {
   bp = await loadBlueprint('pm.plan');
 });
 
-const ctxOf = (lang = 'en') => ({ meta: META, topicId: 'breakdown', lessons: lang === 'en' ? en : nl, blueprint: bp, bank: lang === 'en' ? bankEn : bankNl, lang, model: 'claude-opus-5-5' });
+const ctxOf = (lang = 'en') => ({ meta: META, topicId: 'breakdown', lessons: lang === 'en' ? en : nl, blueprint: bp, bank: lang === 'en' ? bankEn : bankNl, lang, model: 'claude-opus-5-6' });
 
 // ---- fixtures: items in the bank's shape (topic, level, source { lesson, quote }), written against the real wbs lesson ----
 const QUOTE_80 = 'bigger than about 80 hours hides surprises and can’t be tracked';
@@ -99,7 +99,7 @@ test('the request carries lesson text, blueprint, three exemplars and the level 
   const req = buildGenRequest({ ...ctxOf('en'), context: 'I work at Acme Foods in Zwolle', apiKey: 'sk-ant-SECRET', name: 'Merijn', state: { courseReviews: {} } });
   const raw = JSON.stringify(req);
   for (const bad of ['Acme', 'Zwolle', 'SECRET', 'sk-ant', 'Merijn', 'courseReviews']) assert.ok(!raw.includes(bad), `not sent: ${bad}`);
-  assert.equal(req.model, 'claude-opus-5-5');
+  assert.equal(req.model, 'claude-opus-5-6');
   assert.deepEqual(req.betas, ['server-side-fallback-2026-07-01'], 'fallbacks like the other coach calls');
   assert.equal(buildGenRequest({ ...ctxOf('en'), model: 'claude-haiku-5-5' }).betas, undefined, 'none for haiku');
   assert.equal(req.output_config.effort, 'low');
@@ -403,7 +403,7 @@ test('generateExtra: one call to generate, one blind call to verify, both with t
   assert.equal(calls.length, 2);
   assert.equal(seen.find((s) => s.ctor).ctor.apiKey, 'sk-ant-TESTKEY');
   for (const c of calls) {
-    assert.equal(c.call.model, 'claude-opus-5-5');
+    assert.equal(c.call.model, 'claude-opus-5-6');
     assert.ok(!JSON.stringify(c.call).includes('TESTKEY'), 'the key is not in a request body');
   }
   assert.ok(!JSON.stringify(res).includes('TESTKEY'), 'nor in the result');
@@ -673,4 +673,10 @@ test('an extra test counts as a practised day, writes no test record and logs a 
 // ---- the topic-level wiring ----
 test('the real bank has enough in every topic to top up a set', () => {
   for (const t of META.topics) assert.ok(bankEn.items.filter((b) => b.topic === t.id).length >= EXTRA_SIZE - 0, t.id);
+});
+
+test('an answer that never matched the schema is discarded, for the questions and the check', () => {
+  const failed = (o) => ({ stop_reason: 'schema_enforcement_failed', content: [{ type: 'text', text: JSON.stringify(o) }] });
+  assert.deepEqual(parseGenerated(failed({ items: [{ kind: 'mc', level: 1, q: 'x' }] }), 'breakdown'), { ok: false, error: 'parse' });
+  assert.deepEqual(parseVerdicts(failed({ verdicts: [{ n: 0 }] })), { ok: false, error: 'parse' });
 });
