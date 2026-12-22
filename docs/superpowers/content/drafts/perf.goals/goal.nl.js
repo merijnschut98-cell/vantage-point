@@ -62,7 +62,7 @@ export default {
           title: 'Sterker maken en wat misgaat',
           teach: [
             'Maak een SMART-doel sterker in drie stappen. Voeg de eerste acties toe: “door de twee grootste defectoorzaken op de pareto aan te pakken” (een grafiek met oorzaken van groot naar klein). Voeg een bewaker toe: een gekoppelde indicator, zoals output per dienst, die niet mag zakken. En zeg wat je níet gaat doen, zodat het doel niet stilletjes alle tijd van het team opslokt.',
-            'Wat misgaat: SMART wordt invulwerk in de jaarlijkse beoordeling; doelen die in januari worden gezet en in maart vergeten zijn; teamleiders die doelen opschrijven waarvan ze weten dat ze die halen.\n\nDeskundigen zijn het oneens of individuele getalsdoelen überhaupt in een beoordeling horen; Deming zei nee, zoals niveau 4 uitlegt.\n\nEen scherpe vraag: “Als we deze streefwaarde halen en verder verandert er niks, merkt de klant het dan?”',
+            'Wat misgaat: SMART wordt invulwerk in de jaarlijkse beoordeling; doelen die in januari worden gezet en in maart vergeten zijn; teamleiders die doelen opschrijven waarvan ze weten dat ze die halen.\n\nDeskundigen zijn het oneens of individuele getalsdoelen überhaupt in een beoordeling horen; Deming keerde zich tegen sturen op getalsdoelen, zoals niveau 4 uitlegt.\n\nEen scherpe vraag: “Als we deze streefwaarde halen en verder verandert er niks, merkt de klant het dan?”',
           ],
           why: [
             'Een getal alleen geeft een team niets om morgen te doen. Acties geven de weg, en de bewaker voorkomt dat iets anders stilletjes slechter wordt.',
@@ -128,7 +128,7 @@ export default {
           why: 'Het doel zegt waarom, de KPI is het cijfer, de streefwaarde het niveau en de deadline het moment.',
         },
         {
-          q: 'Een teamleider schrijft: “Het verzuim van logboeken verminderen.” Zet de stappen om hier een sterk doel van te maken in een logische volgorde.',
+          q: 'Een teamleider schrijft: “Minder vergeten logboekregels.” Zet de stappen om hier een sterk doel van te maken in een logische volgorde.',
           kind: 'order',
           items: ['Kies het cijfer en meet het huidige niveau', 'Zet de streefwaarde, de datum en de eigenaar erbij', 'Voeg de eerste acties toe', 'Voeg een bewaker toe die niet mag zakken'],
           why: 'Zonder cijfer en nulmeting kun je geen niveau kiezen. Pas als je weet waarheen, kies je de acties en wat intussen niet slechter mag worden.',
@@ -329,13 +329,13 @@ export default {
     },
     {
       id: 'perf.goals.stretch',
-      gist: 'Kies het soort doel bij de taak: leerdoel bij nieuw werk, stretch alleen met ruimte, weinig doelen, en teamdoelen bij samenwerk.',
+      gist: 'Kies het soort doel bij de taak: leerdoel bij nieuw werk, stretch alleen met ruimte, weinig doelen, en teamdoelen bij gedeeld werk.',
       title: 'Welk soort doel?',
       pre: [
         {
           q: 'Een team krijgt een nieuwe machine die niemand kent. Welk doel past in de eerste weken meestal het best?',
-          options: ['Zo snel mogelijk de productie van de oude machine halen', 'Drie manieren vinden om de omstellingen betrouwbaar te krijgen', 'Elke dag het uurdoel van de ervaren lijn halen', 'Geen enkel doel, tot iedereen de machine kent'],
-          answer: 'Drie manieren vinden om de omstellingen betrouwbaar te krijgen',
+          options: ['Zo snel mogelijk de productie van de oude machine halen', 'Drie manieren vinden om betrouwbaar om te stellen', 'Elke dag het uurdoel van de ervaren lijn halen', 'Geen enkel doel, tot iedereen de machine kent'],
+          answer: 'Drie manieren vinden om betrouwbaar om te stellen',
           why: 'Als nog niemand weet hoe het moet, helpt een doel om te leren meer dan een doel op de uitkomst.',
         },
       ],
@@ -362,7 +362,7 @@ export default {
           title: 'Wanneer een stretchdoel past',
           teach: [
             'Een stretchdoel ligt ver voorbij alles wat ooit gehaald is, zoals de doorlooptijd halveren zonder dat iemand weet hoe. Sitkin en collega’s (2011) beschreven een paradox: organisaties met recent succes en reserves in mensen en geld kunnen zo’n doel het best dragen, maar kiezen het het minst. Organisaties die het moeilijk hebben, grijpen er het vaakst naar en lopen het meeste risico.',
-            'Vraag daarom drie dingen voor je een stretchdoel steunt. Zijn er vrije mensen, tijd en geld? Mag het team experimenteren en onderweg missen? En ging het de laatste tijd goed genoeg om dat te dragen? Is het antwoord drie keer nee, stel dan een gewoon doel of een leerdoel voor.',
+            'Vraag daarom drie dingen voor je een stretchdoel steunt. Zijn er vrije mensen, tijd en geld? Mag het team experimenteren en onderweg missen? En ging het de laatste tijd goed genoeg om dat te dragen? Is één antwoord nee, stel dan een gewoon doel of een leerdoel voor.',
           ],
           why: [
             'Een sprong vraagt proberen en mislukken, en dat kost capaciteit. Een organisatie in nood heeft die niet en verliest dan ook haar dagelijkse werk uit het oog.',
@@ -378,10 +378,10 @@ export default {
           id: 'many',
           title: 'Te veel doelen tegelijk',
           teach: [
-            'Elk doel vraagt aandacht. Ordóñez en collega’s (2009) wijzen erop dat mensen met veel doelen kiezen welk doel ze dienen, vaak het doel dat het makkelijkst te tellen is. Bij snelheid naast kwaliteit wint dan meestal de snelheid.\n\nZet de doelen van een team naast elkaar en zoek de paren die aan elkaar trekken. Kies wat voorgaat, maak van de rest een ondergrens of schrap het.',
+            'Elk doel vraagt aandacht. Ordóñez en collega’s (2009) wijzen erop dat mensen met veel doelen kiezen welk doel ze dienen, vaak het doel dat het makkelijkst te tellen is. In een experiment met een lastig doel voor aantal én voor kwaliteit lieten mensen de kwaliteit schieten.\n\nZet de doelen van een team naast elkaar en zoek de paren die aan elkaar trekken. Kies wat voorgaat, maak van de rest een ondergrens of schrap het.',
           ],
           why: [
-            'Uren en aandacht tellen niet op. Zonder gekozen volgorde kiest ieder voor zich, en dan doet elke dienst iets anders.',
+            'Uren en aandacht zijn beperkt. Zonder gekozen volgorde kiest ieder voor zich, en dan doet elke dienst iets anders.',
           ],
           simpler: [
             'Denk aan jongleren. Met een paar ballen houd je alles in de lucht. Met een hele mand houd je er een paar vast en laat je de rest vallen, en je kiest niet bewust welke.',
@@ -392,7 +392,7 @@ export default {
           id: 'team',
           title: 'Team of persoon',
           teach: [
-            'Hangt het resultaat af van samenwerking, dan past een teamdoel. Persoonlijke doelen kunnen dan betekenen dat iemand zijn eigen cijfer redt ten koste van een collega. Onderzoek naar groepsdoelen (Kleingeld en collega’s, 2011) wijst dezelfde kant op: doelen die op het eigen deel gericht zijn, kunnen het groepsresultaat schaden.\n\nBij werk dat iemand alleen doet, kan een eigen doel wel. Controleer dan dat het het teamdoel niet tegenwerkt.',
+            'Hangt het resultaat af van samenwerking, dan past een teamdoel. Persoonlijke doelen kunnen dan betekenen dat iemand zijn eigen cijfer redt ten koste van een collega. In onderzoek naar groepsdoelen (Kleingeld en collega’s, 2011) schaadden persoonlijke doelen gericht op de eigen score het groepsresultaat; persoonlijke doelen gericht op de eigen bijdrage aan de groep hielpen juist.\n\nBij werk dat iemand alleen doet, kan een eigen doel wel. Controleer dan dat het het teamdoel niet tegenwerkt.',
           ],
           why: [
             'Een persoonlijk cijfer beloont wat binnen je eigen stukje zichtbaar is. Hulp aan een ander valt daarbuiten en verdwijnt dan.',
@@ -413,28 +413,28 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'Een planningsteam gaat werken met nieuwe software. De manager wil vanaf week een meer orders per persoon. Wat is het beste voorstel?',
-          options: ['Hetzelfde doel als vroeger, zodat de lat niet zakt', 'Eerst een leerdoel: de beste manier vinden om te plannen met de software', 'Een hoger doel, zodat mensen de software snel leren', 'Geen doel en geen afspraak tot de cijfers vanzelf stijgen'],
-          answer: 'Eerst een leerdoel: de beste manier vinden om te plannen met de software',
+          q: 'Een planningsteam gaat werken met nieuwe software. De manager wil vanaf week één meer orders per persoon. Wat is het beste voorstel?',
+          options: ['Hetzelfde doel als vroeger, zodat de lat niet zakt', 'Eerst een leerdoel: uitzoeken hoe je ermee plant', 'Een hoger doel, zodat mensen de software snel leren', 'Geen doel en geen afspraak tot de cijfers vanzelf stijgen'],
+          answer: 'Eerst een leerdoel: uitzoeken hoe je ermee plant',
           close: 'Hetzelfde doel als vroeger, zodat de lat niet zakt',
           why: 'De aanpak is nog onbekend, dus eerst leren. Het oude doel lijkt veilig, maar trekt aandacht naar het getal voor iemand weet hoe het moet.',
         },
         {
           q: 'Welke organisatie kan volgens Sitkin en collega’s een stretchdoel het best dragen?',
-          options: ['Een organisatie met recent succes en reserves in mensen en geld', 'Een organisatie die verlies maakt en snel een ommekeer nodig heeft', 'Een organisatie waar elke afdeling al volledig bezet is', 'Een organisatie die net een reeks projecten heeft zien mislukken'],
-          answer: 'Een organisatie met recent succes en reserves in mensen en geld',
+          options: ['Een organisatie die het goed deed en ruimte over heeft', 'Een organisatie die verlies maakt en snel een ommekeer nodig heeft', 'Een organisatie waar elke afdeling al volledig bezet is', 'Een organisatie die net een reeks projecten heeft zien mislukken'],
+          answer: 'Een organisatie die het goed deed en ruimte over heeft',
           why: 'Die kan proberen en missen zonder om te vallen. Juist organisaties in nood grijpen er vaker naar, en dat is de paradox.',
         },
         {
           q: 'Een teamleider heeft negen doelen voor zijn ploeg. Wat is het waarschijnlijkste gevolg?',
-          options: ['Elk doel krijgt evenveel aandacht, omdat ze allemaal op het bord staan', 'Mensen kiezen zelf welke doelen ze dienen en laten de rest liggen', 'De ploeg werkt harder, omdat er meer te halen valt', 'De kwaliteit stijgt, omdat er meer wordt gecontroleerd'],
-          answer: 'Mensen kiezen zelf welke doelen ze dienen en laten de rest liggen',
+          options: ['Elk doel krijgt evenveel aandacht, omdat ze allemaal op het bord staan', 'Mensen pakken er een paar op en laten de rest liggen', 'De ploeg werkt harder, omdat er meer te halen valt', 'De kwaliteit stijgt, omdat er meer wordt gecontroleerd'],
+          answer: 'Mensen pakken er een paar op en laten de rest liggen',
           why: 'Aandacht is beperkt. Zonder gekozen voorrang beslist iedereen zelf, vaak voor wat het makkelijkst te tellen is.',
         },
         {
           q: 'Vier orderpickers helpen elkaar bij zware orders. Elk krijgt een eigen doel voor regels per uur. Wat is het grootste risico?',
-          options: ['De cijfers zijn niet meer per dag te meten', 'Niemand helpt nog met de zware orders van een ander', 'De snelste picker krijgt te weinig werk', 'Het doel is niet meer tijdgebonden'],
-          answer: 'Niemand helpt nog met de zware orders van een ander',
+          options: ['De cijfers zijn niet meer per dag te meten', 'Niemand helpt nog bij zware orders', 'De snelste picker raakt ontmoedigd omdat anderen achterblijven', 'Regels per uur laten niet meer zien wie het hardst werkt'],
+          answer: 'Niemand helpt nog bij zware orders',
           why: 'Helpen kost je eigen regels. Bij werk dat van elkaar afhangt, past een doel voor het team beter.',
         },
       ],
@@ -451,10 +451,10 @@ export default {
           why: 'Het soort doel volgt uit de taak en de omstandigheden, niet uit hoe ambitieus de manager wil klinken.',
         },
         {
-          q: 'Wat vraag je voor je een stretchdoel steunt? Kies alle juiste antwoorden.',
+          q: 'Welke feiten pleiten ervoor een stretchdoel te steunen? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Zijn er vrije mensen, tijd en geld?', 'Mag het team experimenteren en onderweg missen?', 'Ging het de laatste tijd goed genoeg om dat te dragen?', 'Staat het doel al op een poster in de hal?', 'Is er een bonus voor de snelste persoon?'],
-          answers: ['Zijn er vrije mensen, tijd en geld?', 'Mag het team experimenteren en onderweg missen?', 'Ging het de laatste tijd goed genoeg om dat te dragen?'],
+          options: ['Twee mensen kunnen een dag per week vrij worden gemaakt', 'Het team mag proberen en missen zonder verwijt', 'De resultaten waren het afgelopen jaar goed', 'Het doel staat al op een poster in de hal', 'Er is een bonus voor de snelste persoon'],
+          answers: ['Twee mensen kunnen een dag per week vrij worden gemaakt', 'Het team mag proberen en missen zonder verwijt', 'De resultaten waren het afgelopen jaar goed'],
           why: 'Reserve, ruimte om te leren en een stevige basis bepalen of een sprong kan. Posters en bonussen veranderen dat niet.',
         },
       ],
@@ -469,10 +469,10 @@ export default {
         ],
         pushback: {
           lines: [
-            '“Juist omdat het slecht gaat, moeten we groot denken.”',
-            '“Uitzoeken is geen doel. Ik wil een getal kunnen rapporteren.”',
+            'Juist omdat het slecht gaat, moeten we groot denken.',
+            'Uitzoeken is geen doel. Ik wil een getal kunnen rapporteren.',
           ],
-          model: '“Groot denken mag, en halveren blijft de richting. Maar uw ploegen hebben nu geen ruimte om te mislukken. U krijgt wel iets te rapporteren: binnen zes weken de drie grootste tijdvreters, met cijfers, en daarna een doel dat erop past. Kunnen we daarvoor twee mensen een dag per week vrijmaken?”',
+          model: 'Groot denken mag, en halveren blijft de richting. Maar je ploegen hebben nu geen ruimte om te mislukken. Je krijgt wel iets te rapporteren: binnen zes weken de drie grootste tijdvreters, met cijfers, en daarna een doel dat erop past. Kunnen we daarvoor twee mensen een dag per week vrijmaken?',
           rubric: [
             'Neemt de ambitie serieus',
             'Legt uit waarom ruimte en aanpak eerst nodig zijn',
@@ -506,7 +506,7 @@ export default {
           title: 'Punt 11 en het systeem',
           teach: [
             'W. Edwards Deming, de statisticus die na de oorlog kwaliteit doceerde in Japan, zette in Out of the Crisis (1986) 14 punten voor management op een rij. Punt 11: schaf quota op de vloer af, en schaf sturen op doelstellingen (management by objective) af, managen met getalsdoelen; zet er leiderschap voor in de plaats.\n\nZijn redenering: in een stabiel proces, waarvan de resultaten alleen rond een vast gemiddelde schommelen, bepaalt het systeem het resultaat. Een doel zonder methode verandert de druk, niet het resultaat. Zijn vraag was: met welke methode?',
-            'De rekensom erachter: in een stabiel proces valt ongeveer de helft van de weken onder het gemiddelde, vanzelf. Zet het doel op het gemiddelde en ongeveer de helft van de weken wordt rood, en elke rode week leidt tot uitleg van ruis. De achtergrond staat in Kwaliteit: de basis (Spreiding: gewone en speciale oorzaken).',
+            'De rekensom erachter: in een stabiel proces valt ongeveer de helft van de weken onder het gemiddelde, vanzelf. Zet het doel op het gemiddelde en ongeveer de helft van de weken wordt rood, en elke rode week leidt tot uitleg van ruis. De achtergrond staat in de module over spreiding.',
           ],
           why: [
             'Als het werk niet verandert, levert hetzelfde werk hetzelfde patroon op. Harder roepen voegt niets toe aan hoe het proces loopt.',
@@ -539,7 +539,7 @@ export default {
           id: 'debate',
           title: 'Het debat over doelen',
           teach: [
-            'Dat lijkt te botsen met de les over doelen. In “Goals gone wild” (2009) zetten Ordóñez en collega’s de bijwerkingen van doelen op een rij: een smalle blik, meer risico nemen, valsspelen. Locke en Latham antwoordden in hetzelfde nummer, in “Has goal setting gone wild, or have its attackers abandoned good scholarship?”, dat de schade werd overdreven.',
+            'Dat lijkt te botsen met niveau 2 van dit onderwerp. In “Goals gone wild” (2009), het artikel uit niveau 3, zetten Ordóñez en collega’s de bijwerkingen van doelen op een rij: een smalle blik, meer risico nemen, valsspelen. Locke en Latham antwoordden in hetzelfde nummer, in “Has goal setting gone wild, or have its attackers abandoned good scholarship?”, dat de schade werd overdreven.',
           ],
           why: [
             'Beide kanten kijken naar andere situaties en wegen bijwerkingen anders. Ken beide, want een klant haalt vaak maar één ervan aan.',

@@ -773,3 +773,24 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-21 | Review Flashcards Task 20 | sonnet | — | — | — | approved, 5 Minor |
 | 2026-12-21 | Flashcards final whole-branch review | opus | 47 | 6.3 min | 232k | ready to ship, 0 C/0 I, 3 Minor |
 | 2026-12-21 | Flashcards follow-up T17 M2+M4 | sonnet | 12 | 2 min | 95k | complete; integrator read the 2-line diff |
+| 2026-12-21 | Security Task 3 progress migration | sonnet | 4 | 1.4 min | 101k | built |
+| 2026-12-21 | Review Security Task 3 | opus | 5 | 2.5 min | 112k | changes needed, 4 Important |
+| 2026-12-21 | Security Task 3 fix + opus re-review | sonnet+opus | 8 | 3.4 min | 226k | complete |
+| 2026-12-21 | Security Task 4 vendor SDKs | sonnet | 28 | 59 min | 173k | built, concerns |
+| 2026-12-21 | Review Security Task 4 | opus | — | — | — | approved, 4 Minor |
+| 2026-12-22 | Security Task 5 size limit | sonnet | 19 | 3.6 min | 188k | blocked on limit value |
+| 2026-12-22 | Review Security Task 6 | opus | 23 | 2.9 min | 148k | changes needed (1 I) |
+| 2026-12-22 | Security Task 6 fix round 1 | sonnet | 3 | 1.5 min | 163k | approved (integrator read) |
+| 2026-12-22 | perf.goals level proposal | opus | — | — | — | proposal, 5 decisions for Merijn |
+| 2026-12-22 | Security Task 5 set 8 MiB | haiku | 15 | 5.1 min | 101k | done |
+| 2026-12-22 | Film inventory | sonnet | 26 | 7.5 min | 204k | 96 films; best eng.joining.weldcell |
+| 2026-12-22 | Security Task 7 clean sync input | sonnet | — | — | — | done, concerns |
+| 2026-12-22 | Review Security Task 5 | opus | 20 | 3.6 min | 134k | approved, 8 Minor |
+| 2026-12-22 | perf.goals G1 draft | sonnet | 28 | 4 min | 208k | 16 micro lessons, 10 new bank items, 11 [check] |
+| 2026-12-22 | Review Security Task 7 | opus | 27 | 3.7 min | 158k | changes needed (1 I) |
+| 2026-12-22 | Review deck-ready eng.transformers | sonnet | 14 | 1.6 min | 170k | changes needed (2 I) |
+| 2026-12-22 | Security Task 8 friend nonce | haiku | — | — | — | done |
+| 2026-12-22 | Deck-ready eng.switchgear audit | sonnet | — | — | — | no change needed; 4 length cues |
+| 2026-12-22 | Review Security Task 8 | sonnet | — | — | — | approved |
+| 2026-12-22 | Security Task 7 fix + opus re-review | sonnet/opus | — | — | — | approved |
+| 2026-12-22 | Review perf.goals G1 | opus | 38 | 5.6 min | 206k | changes needed (6 I) |

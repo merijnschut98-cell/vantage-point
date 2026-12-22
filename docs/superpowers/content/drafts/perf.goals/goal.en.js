@@ -59,10 +59,10 @@ export default {
         },
         {
           id: 'stronger',
-          title: 'Make it stronger, avoid traps',
+          title: 'Stronger goals and what goes wrong',
           teach: [
             'Make a SMART goal stronger in three steps. Add the first actions: “by fixing the two biggest defect causes on the Pareto” (a chart of causes ranked from biggest to smallest). Add a guard: a paired indicator, such as output per shift, that must not drop. And say what you won’t do, so the goal doesn’t quietly eat all the team’s time.',
-            'What goes wrong: SMART turns into form-filling in the yearly appraisal; goals set in January and forgotten by March; team leaders writing goals they know they will hit.\n\nExperts disagree on whether individual numerical goals belong in appraisals at all; Deming said no, as level 4 explains.\n\nA sharp question: “If we hit this target and nothing else changed, would the customer notice?”',
+            'What goes wrong: SMART turns into form-filling in the yearly appraisal; goals set in January and forgotten by March; team leaders writing goals they know they will hit.\n\nExperts disagree on whether individual numerical goals belong in appraisals at all; Deming argued against managing by numerical goals, as level 4 explains.\n\nA sharp question: “If we hit this target and nothing else changed, would the customer notice?”',
           ],
           why: [
             'A number alone gives a team nothing to do tomorrow. Actions give the path, and the guard stops something else from quietly getting worse.',
@@ -362,7 +362,7 @@ export default {
           title: 'When a stretch goal fits',
           teach: [
             'A stretch goal lies far beyond anything ever achieved, such as halving lead time when nobody knows how. Sitkin and colleagues (2011) described a paradox: organisations with recent success and spare people and money can best carry such a goal, yet choose it least. Struggling organisations reach for it most and run the most risk.',
-            'So ask three things before you support a stretch goal. Are there free people, time and money? May the team experiment and miss along the way? And has it gone well enough lately to carry that? If the answer is no three times, propose an ordinary goal or a learning goal.',
+            'So ask three things before you support a stretch goal. Are there free people, time and money? May the team experiment and miss along the way? And has it gone well enough lately to carry that? If any answer is no, propose an ordinary goal or a learning goal.',
           ],
           why: [
             'A leap needs trying and failing, and that costs capacity. An organisation in trouble lacks it and then loses sight of the daily work too.',
@@ -378,10 +378,10 @@ export default {
           id: 'many',
           title: 'Too many goals at once',
           teach: [
-            'Every goal asks for attention. Ordóñez and colleagues (2009) point out that people with many goals choose which one to serve, often the one that is easiest to count. With speed next to quality, speed then usually wins.\n\nPut a team’s goals side by side and look for the pairs that pull against each other. Choose what comes first, turn the rest into a floor, or drop it.',
+            'Every goal asks for attention. Ordóñez and colleagues (2009) point out that people with many goals choose which one to serve, often the one that is easiest to count. In one experiment with a hard quantity goal and a hard quality goal, people let quality slip.\n\nPut a team’s goals side by side and look for the pairs that pull against each other. Choose what comes first, turn the rest into a floor, or drop it.',
           ],
           why: [
-            'Hours and attention do not add up. Without a chosen order, each person picks for themselves, and every shift does something else.',
+            'Hours and attention are limited. Without a chosen order, each person picks for themselves, and every shift does something else.',
           ],
           simpler: [
             'Think of juggling. With a few balls you keep everything in the air. With a whole basket you hold on to a few and drop the rest, without really choosing which.',
@@ -392,7 +392,7 @@ export default {
           id: 'team',
           title: 'Team or individual',
           teach: [
-            'If the result depends on working together, a team goal fits. Individual goals can then mean someone saves their own number at a colleague’s expense. Research on group goals (Kleingeld and colleagues, 2011) points the same way: goals aimed at one’s own share can hurt the group result.\n\nFor work someone does alone, an individual goal is fine. Then check that it does not work against the team goal.',
+            'If the result depends on working together, a team goal fits. Individual goals can then mean someone saves their own number at a colleague’s expense. In research on group goals (Kleingeld and colleagues, 2011), personal goals aimed at one’s own score hurt the group result, while personal goals aimed at one’s contribution to the group helped.\n\nFor work someone does alone, an individual goal is fine. Then check that it does not work against the team goal.',
           ],
           why: [
             'A personal number rewards what shows inside your own piece. Helping someone else falls outside it and then disappears.',
@@ -414,27 +414,27 @@ export default {
         {
           kind: 'best',
           q: 'A planning team is moving to new software. The manager wants more orders per person from week one. What is the best proposal?',
-          options: ['The same target as before, so the bar doesn’t drop', 'First a learning goal: find the best way to plan with the software', 'A higher target, so people learn the software fast', 'No goal and no agreement until the numbers rise by themselves'],
-          answer: 'First a learning goal: find the best way to plan with the software',
+          options: ['The same target as before, so the bar doesn’t drop', 'First a learning goal: find how best to plan with it', 'A higher target, so people learn the software fast', 'No goal and no agreement until the numbers rise by themselves'],
+          answer: 'First a learning goal: find how best to plan with it',
           close: 'The same target as before, so the bar doesn’t drop',
           why: 'The approach is still unknown, so learn first. The old target looks safe, but it pulls attention to the number before anyone knows how.',
         },
         {
           q: 'According to Sitkin and colleagues, which organisation can best carry a stretch goal?',
-          options: ['One with recent success and spare people and money', 'One that is losing money and needs a quick turnaround', 'One where every department is already fully booked', 'One that has just seen a series of projects fail'],
-          answer: 'One with recent success and spare people and money',
+          options: ['One that did well lately and has slack to spare', 'One that is losing money and needs a quick turnaround', 'One where every department is already fully booked', 'One that has just seen a series of projects fail'],
+          answer: 'One that did well lately and has slack to spare',
           why: 'It can try and miss without falling over. Organisations in trouble reach for stretch goals more often, and that is the paradox.',
         },
         {
           q: 'A team leader has nine goals for his crew. What is the most likely result?',
-          options: ['Every goal gets equal attention, because all are on the board', 'People choose which goals to serve and leave the rest', 'The crew works harder, because there is more to reach', 'Quality rises, because more gets checked'],
-          answer: 'People choose which goals to serve and leave the rest',
+          options: ['Every goal gets equal attention, because all are on the board', 'People pick a few goals and let the rest slide', 'The crew works harder, because there is more to reach', 'Quality rises, because more gets checked'],
+          answer: 'People pick a few goals and let the rest slide',
           why: 'Attention is limited. Without a chosen priority, everyone decides alone, often for what is easiest to count.',
         },
         {
           q: 'Four order pickers help each other with heavy orders. Each gets a personal target for lines per hour. What is the biggest risk?',
-          options: ['The numbers can no longer be measured per day', 'Nobody helps with another person’s heavy orders any more', 'The fastest picker gets too little work', 'The goal is no longer time-related'],
-          answer: 'Nobody helps with another person’s heavy orders any more',
+          options: ['The numbers can no longer be measured per day', 'Nobody helps with heavy orders any more', 'The fastest picker loses heart because others lag', 'Lines per hour stop showing who works hardest'],
+          answer: 'Nobody helps with heavy orders any more',
           why: 'Helping costs you your own lines. For work that depends on each other, a team goal fits better.',
         },
       ],
@@ -451,10 +451,10 @@ export default {
           why: 'The kind of goal follows from the task and the circumstances, not from how ambitious the manager wants to sound.',
         },
         {
-          q: 'What do you ask before you support a stretch goal? Choose all correct answers.',
+          q: 'Which facts speak for supporting a stretch goal? Choose all correct answers.',
           kind: 'all',
-          options: ['Are there free people, time and money?', 'May the team experiment and miss along the way?', 'Has it gone well enough lately to carry that?', 'Is the goal already on a poster in the hall?', 'Is there a bonus for the fastest person?'],
-          answers: ['Are there free people, time and money?', 'May the team experiment and miss along the way?', 'Has it gone well enough lately to carry that?'],
+          options: ['Two people can be freed one day a week', 'The team may try things and miss without blame', 'Results were solid over the past year', 'The goal is already on a poster in the hall', 'There is a bonus for the fastest person'],
+          answers: ['Two people can be freed one day a week', 'The team may try things and miss without blame', 'Results were solid over the past year'],
           why: 'Reserves, room to learn and a solid base decide whether a leap is possible. Posters and bonuses do not change that.',
         },
       ],
@@ -469,10 +469,10 @@ export default {
         ],
         pushback: {
           lines: [
-            '“Precisely because it’s going badly, we have to think big.”',
-            '“Finding out is not a goal. I want a number I can report.”',
+            'Precisely because it’s going badly, we have to think big.',
+            'Finding out is not a goal. I want a number I can report.',
           ],
-          model: '“Think big, and halving stays the direction. But your crews have no room to fail right now. You will have something to report: within six weeks the three biggest time sinks, with numbers, and then a target that fits them. Can we free two people one day a week for that?”',
+          model: 'Think big, and halving stays the direction. But your crews have no room to fail right now. You will have something to report: within six weeks the three biggest time sinks, with numbers, and then a target that fits them. Can we free two people one day a week for that?',
           rubric: [
             'Takes the ambition seriously',
             'Explains why room and an approach come first',
@@ -506,7 +506,7 @@ export default {
           title: 'Point 11 and the system',
           teach: [
             'W. Edwards Deming, the statistician who taught quality in Japan after the war, listed 14 points for management in Out of the Crisis (1986). Point 11: eliminate quotas on the floor, and eliminate management by objective, managing by numerical goals; substitute leadership.\n\nHis reasoning: in a stable process, one whose results vary only around a steady average, the system sets the result. A target without a method changes the pressure, not the result. His question was: by what method?',
-            'The arithmetic behind it: in a stable process about half the weeks fall below the average, by nature. Set the target at the average and about half the weeks turn red, each one triggering explanations of noise. The background is in Quality basics (Variation: common and special cause).',
+            'The arithmetic behind it: in a stable process about half the weeks fall below the average, by nature. Set the target at the average and about half the weeks turn red, each one triggering explanations of noise. The background is in the module on variation.',
           ],
           why: [
             'If the work does not change, the same work gives the same pattern. Shouting louder adds nothing to how the process runs.',
@@ -539,7 +539,7 @@ export default {
           id: 'debate',
           title: 'The debate about goals',
           teach: [
-            'This seems to clash with the targets lesson. In “Goals gone wild” (2009), Ordóñez and colleagues listed side effects of goals: narrow focus, more risk-taking, cheating. Locke and Latham replied in the same issue, in “Has goal setting gone wild, or have its attackers abandoned good scholarship?”, that the harm was overstated.',
+            'This seems to clash with level 2 of this topic. In “Goals gone wild” (2009), the paper from level 3, Ordóñez and colleagues listed side effects of goals: narrow focus, more risk-taking, cheating. Locke and Latham replied in the same issue, in “Has goal setting gone wild, or have its attackers abandoned good scholarship?”, that the harm was overstated.',
           ],
           why: [
             'The two sides look at different situations and weigh side effects differently. Know both, because a client often quotes only one.',

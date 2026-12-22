@@ -2141,7 +2141,7 @@ export default {
           q: 'Om een week te winnen wil een planner het kabelontwerp van de straat ernaast overnemen, zonder deze straat te bekijken. Wat verwacht je voor de doorlooptijd?',
           options: ['Korter: de tekening is eerder klaar en de ploeg regelt verrassingen wel ter plekke', 'Korter: ontwerpen is bureauwerk, dus een fout tracé is later snel opnieuw getekend', 'Langer: een laat ontdekt obstakel stuurt de klus voor weken terug naar de tekentafel', 'Langer: zonder ronde langs het tracé moet de capaciteitscheck nog een keer worden gedaan'],
           answer: 'Langer: een laat ontdekt obstakel stuurt de klus voor weken terug naar de tekentafel',
-          hint: 'Wanneer komt de planner erachter wat er is veranderd, en wat gebeurt er dan?',
+          hint: 'Wanneer komt de planner erachter waarin deze straat afwijkt, en wat gebeurt er dan?',
           why: 'Een ontwerp dat niet past bij de straat geeft herstelwerk: opnieuw tekenen, mogelijk een nieuwe vergunning en een nieuwe plek in de ploegplanning. Dat kost veel meer dan de gewonnen week. De capaciteitscheck gaat over ruimte op het net, niet over wat er in de straat ligt.',
         },
         {

@@ -2141,7 +2141,7 @@ export default {
           q: 'To save a week, a planner wants to reuse the cable design of the street next door, without visiting this one. What do you expect for the lead time?',
           options: ['Shorter: the drawing is ready sooner, and the crew sorts out surprises on the day', 'Shorter: design is desk work, so a wrong route is quickly drawn again later', 'Longer: an obstacle found late sends the job back to the drawing board for weeks', 'Longer: without a walk along the route, the capacity check has to be done again'],
           answer: 'Longer: an obstacle found late sends the job back to the drawing board for weeks',
-          hint: 'When would the planner find out what has changed, and what happens then?',
+          hint: 'When would the planner find out where this street differs, and what happens then?',
           why: 'A design that does not fit the street leads to rework: redrawing, perhaps a new permit and a new slot for the crew. That costs far more than the week saved. The capacity check is about room in the grid, not about what lies in the street.',
         },
         {
