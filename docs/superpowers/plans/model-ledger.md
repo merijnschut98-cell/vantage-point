@@ -794,3 +794,7 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | Review Security Task 8 | sonnet | — | — | — | approved |
 | 2026-12-22 | Security Task 7 fix + opus re-review | sonnet/opus | — | — | — | approved |
 | 2026-12-22 | Review perf.goals G1 | opus | 38 | 5.6 min | 206k | changes needed (6 I) |
+| 2026-12-22 | perf.goals G1 fix + re-review | sonnet/opus | — | — | — | approved |
+| 2026-12-22 | Review Security Task 11 | opus | — | — | — | approved |
+| 2026-12-22 | perf.goals G2 draft | sonnet | 27 | 5.7 min | 235k | 16 micro lessons, 10 bank, 13 [check] |
+| 2026-12-22 | Review perf.goals G2 | opus | — | — | — | changes needed (3 I) |
