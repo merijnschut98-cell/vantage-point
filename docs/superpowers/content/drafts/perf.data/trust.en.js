@@ -19,18 +19,18 @@ export default {
           id: 'ways',
           title: 'Two ways to be off',
           teach: [
-            'A number can be off in two ways. Sometimes it leans to one side: round a stop down and you write too little each time. That is called bias. Sometimes it is too high one time and too low the next, because someone guesses from memory. That is noise.\n\nIn the drawing the true value of each stop is 12 minutes. You see what was written down when rounding down and when guessing.',
+            'A number can be off in two ways. Sometimes it is always off to one side: round a stop down and you write too little. That is called bias. Sometimes it is high, then low, because someone guesses from memory. That is noise.\n\nIn the drawing each stop really takes 12 minutes. A dot is one stop as written down, further right is longer. Stacked dots only do not fit side by side. The line is the true value, not a target.',
             'These are ordinary things. Someone who rounds or guesses on a busy shift does nothing wrong. The question is not who did it, but which way the number leans and whether that matters for what you want to do with it.',
           ],
           why: [
             'The two kinds ask different things of you. So first find out which one you are looking at.',
-            'If you look for someone to blame, people start writing down what sounds good. Then you learn nothing more about the error.',
+            'If you look for someone to blame, people write down what sounds good. Then you no longer see the error.',
           ],
           simpler: [
             'Think of a clock that runs five minutes slow. It is wrong to the same side each time. Someone who guesses the time is sometimes ahead and sometimes behind.',
             'Think of a cook who salts by eye. That is not careless, it is how cooking goes. Once you taste, you know which way to adjust.',
           ],
-          pictures: [{ id: 'perf.data.error.dots', alt: 'Two dot charts with a line at the true value. When rounding, the dots lie on one side; when guessing, on both sides.' }],
+          pictures: [{ id: 'perf.data.error.dots', alt: 'Two dot charts with a line at the true value of 12 minutes. Above, all dots lie to the left of the line; below, they lie on both sides.' }],
           ask: ['r0', 'c2'],
         },
         {
@@ -40,7 +40,7 @@ export default {
             'More data helps against noise. With many guesses the high ones and the low ones cancel, and the average moves closer to the true value.\n\nAgainst bias, more does not help. If people round down, six months give the same low average as a week, it only looks more certain. You repair bias at the source: by writing things down differently, or by finding out how big it is.',
           ],
           why: [
-            'A large number of lines feels convincing. It tells you something about chance, not about the side the whole lot leans to.',
+            'A large number of lines feels convincing. More lines only remove the chance part, not the side the whole lot leans to.',
           ],
           simpler: [
             'Think of a scale that shows a kilo too much. Stand on it ten times and you are very sure of something that is wrong. Only setting it to zero gets rid of it.',
@@ -54,14 +54,14 @@ export default {
             'Watch three weak spots when people record something. Forgetting: a short stop never reaches the list. Guessing: the operator fills it in from memory at the end of the shift. Choosing: from a list of reasons someone takes the top one, or “other”.\n\nForgetting and rounding down make the downtime too low. Choosing does not change how much downtime you count, but it does change where you think it comes from.',
           ],
           why: [
-            'Each of the three asks for a different fix: easier entry, earlier entry or a shorter list of reasons.',
+            'Each of the three asks for a different fix: easier entry, earlier entry or a shorter list of reasons. Note that guessing, too, can lean to one side.',
           ],
           simpler: [
             'Think of keeping track of spending. You forget small amounts, you guess larger ones later, and in doubt you put them under “misc”. The picture that results is not right.',
           ],
           example: {
             kind: 'worked',
-            text: 'A made-up parts maker counts the downtime of press 2. The list shows three stops of 10 minutes and one of 30, filled in at a quarter to two.\n\nForgotten? Ask whether short stops belong on it. Guessed? The round numbers and the single time point that way. Chosen? Three of the four say “other”.\n\nConclusion: read the list as a lower limit, because the real downtime is probably higher. “Other” says little about the cause.',
+            text: 'A made-up parts maker counts the downtime of press 2. The list shows three stops of 10 minutes and one of 30, filled in at a quarter to two. Three have “other” as the reason.\n\nForgotten? There are no short stops on it, so ask whether there were any. Guessed? The round numbers and the single time point that way. Chosen? “Other” says little about the cause.\n\nConclusion: read the minutes as a rough estimate. If there were short stops too, the real downtime is probably higher.',
           },
           ask: ['r2', 'r3', 'c1'],
         },
@@ -77,7 +77,7 @@ export default {
         {
           kind: 'best',
           q: 'A planner often enters the end date of a job a day late. A colleague wants to measure a year instead of a month to get the lead time sharp. What is the best advice?',
-          options: ['Take the year, as with that many jobs the extra day drops out', 'Take the month, as too much changes in the work over a year', 'Have the planner guess this year’s end dates once again', 'Find out how often and how much later the date is entered'],
+          options: ['Take the year, as the extra day drops out over many jobs', 'Take the month, as too much changes in the work over a year', 'Find out which planner is late most often and take it up with them', 'Find out how often and how much later the date is entered'],
           answer: 'Find out how often and how much later the date is entered',
           close: 'Take the month, as too much changes in the work over a year',
           why: 'The error goes one way, so more jobs do not remove it. Once you know its size you can allow for it, or change how the date is entered.',
@@ -116,16 +116,16 @@ export default {
         {
           kind: 'best',
           q: 'A colleague says: “The operators fill in the times wrong.” What is the best answer?',
-          options: ['Then we ask them to fill in the times more carefully from now on', 'Then we leave the times out until the filling in improves', 'Let’s look at when they fill them in and what that does to the times', 'Then we add a fixed extra of ten percent on top of the times they give us'],
+          options: ['Then we ask them to fill in the times more carefully from now on', 'Let’s find out which operator gets the times wrong most often', 'Let’s look at when they fill them in and what that does to the times', 'Then we add a fixed extra of ten percent on top of the times they give'],
           answer: 'Let’s look at when they fill them in and what that does to the times',
           close: 'Then we ask them to fill in the times more carefully from now on',
-          why: 'Often it comes down to the moment and the form. Asking for care changes neither, and a fixed extra is a guess.',
+          why: 'Often it comes down to the moment and the form. Asking for care changes neither, a fixed extra is a guess and hunting for a culprit makes people guarded.',
         },
       ],
       situation: {
         scene: 'At a made-up grid operator, technicians fill in the week’s travel time on Friday, in whole hours. Your team leader wants to use the figures for the new planning and says: “There are hundreds of lines, so it averages out.”',
         ask: 'What do you say?',
-        model: 'I would say: many lines help against chance differences, not against an error that goes one way. Whole hours on a Friday point to guessing, and I don’t know which way. Shall we write down a few trips on the day itself for a week and lay them next to these? That is not about the technicians, it is how the filling in is set up now.',
+        model: 'Many lines help against chance differences, not against an error that goes one way. Whole hours on a Friday point to guessing, and I don’t know yet which way. Shall we write down a few trips on the day itself for a week and lay them next to these? That is not about the technicians, it is how the filling in is set up now.',
         rubric: [
           'Explains that more lines do not remove bias',
           'Proposes a small check to see the direction',
@@ -156,10 +156,10 @@ export default {
       title: 'Checking a number both ways',
       pre: [
         {
-          q: 'You lay twenty lines from the system next to the job sheets and they all match. What do you still not know?',
-          options: ['Whether the jobs in those lines were really carried out', 'Whether the customer signed the job sheets on the right day', 'Whether this is the right system', 'Whether work was done that never got into the system'],
-          answer: 'Whether work was done that never got into the system',
-          why: 'You started at the system. What never got in was not among your twenty lines either.',
+          q: 'You check more and more lines from the system against the work itself. What will you never find that way, however many lines you take?',
+          options: ['That a job has been put into the system twice by mistake', 'That the end time of a job has been entered wrongly', 'That a job is marked done while people are still on it', 'That work was done which never made it into the system'],
+          answer: 'That work was done which never made it into the system',
+          why: 'You always start from a line. Work that never got in has no line to start from.',
         },
       ],
       parts: [
@@ -182,7 +182,7 @@ export default {
           title: 'From floor to system',
           teach: [
             'The second direction, floor to system, starts at the workplace. Watch for a while, or take a source outside the system, such as a logbook, the call records or a paper job sheet. Note what you see happen and then look up whether it was recorded. What you cannot find is what is missing.',
-            'For each direction, set out where you start, what you look up and what you find. Keep it small, half a shift for instance. Say beforehand that you are checking the recording and not the people. Accountants also check both ways; using it for figures from the floor is our own translation.',
+            'The table shows for each direction where you start, what you look up and what you find. Keep it small, half a shift for instance. Say beforehand that you are checking the recording and not the people. Accountants also check both ways; using this for figures from the floor is our own translation.',
           ],
           why: [
             'This direction starts from what really happens. That way something can turn up that is in no list at all.',
@@ -199,13 +199,13 @@ export default {
           id: 'lean',
           title: 'Which way it leans',
           teach: [
-            'With each difference, note which way it goes. If stops are missing, the downtime on the board is too low. If a job is in twice, the count is too high. Errors that go both ways are less serious than as many errors going one way.\n\nWith a small sample (a part of the cases) you read the direction, not a sharp percentage. Write down what you found, with the count, such as: 3 of the 12 stops seen were not entered.',
+            'With each difference, note which way it goes. If stops are missing, the downtime on the board is too low. If a job is in twice, the count is too high. In a total, both ways is less serious than one way.\n\nWith a small sample (a part of the cases) you read the direction, not a sharp percentage. Write down what you found, with the count, such as: 3 of the 12 stops seen were not entered.', 'If a number turns out wrong, tell your own project lead and agree who reports it to the person who looks after the number. Change nothing in the system yourself; who may do that is in the lesson Who may change a number? Do not make it a reproach to whoever enters it.'
           ],
           why: [
-            'The direction says whether the number on the board looks better or worse than the work. You need that to read it.',
+            'The direction says whether the number on the board looks better or worse than the work. You need that to read it.', 'That way the error reaches someone who can act on it. Changing it quietly yourself shows nobody that the number was wrong.'
           ],
           simpler: [
-            'Think of counting a bag of change. A coin too many here, one too few there: that is not bad. If money is missing each time, you want to know where it goes.',
+            'Think of counting the till at the end of the day. A euro over one day, a euro short the next: that is not bad. If it is short every time, you want to know where the money goes.', null
           ],
           example: {
             kind: 'worked',
@@ -220,7 +220,7 @@ export default {
             'A check holds for the moment you do it. After that all sorts of things change: a new crew, a different form, a busy period, or a number that suddenly matters. So repeat the check now and then, once a quarter for instance and after such a change. Agree who does it.\n\nPick different moments each time, a night shift or a busy day too.',
           ],
           why: [
-            'Recording wears down without anyone noticing. If you do not look for a year, you steer on an old picture.',
+            'The way things are recorded changes slowly, without anyone noticing. If you do not look for a year, you steer on an old picture.',
           ],
           simpler: [
             'Think of the tyres of a car. Pumping them once is not enough. You look now and then, and certainly before a long drive or after hitting a kerb.',
@@ -242,7 +242,7 @@ export default {
           options: ['Phoning the technician about a few urgent jobs from the system', 'Comparing the count with last year', 'Asking the technicians whether their urgent jobs are in the system', 'Laying the fault line’s call records next to the system'],
           answer: 'Laying the fault line’s call records next to the system',
           close: 'Asking the technicians whether their urgent jobs are in the system',
-          why: 'The call records arise outside the system. They also show the job that never got in; you cannot rely on an answer from memory.',
+          why: 'The call records arise outside the system. They also show the job that never got in. You cannot rely on someone’s memory.',
         },
         {
           kind: 'best',
@@ -287,7 +287,7 @@ export default {
       situation: {
         scene: 'At a made-up grid operator, the system says 96 percent of faults were fixed within the agreed time. The manager says: “We went through that last month: twenty reports, and they were right.”',
         ask: 'What do you say?',
-        model: 'Good, then we know that what is in there is probably right. We don’t yet know what is not in there. For one week I want to lay the calls to the fault line next to the system and see whether they are there, the awkward ones too. That takes a morning.',
+        model: 'Good, then we know that what is in there is probably right. We don’t yet know what is not in there. Shall I lay one week of calls to the fault line next to the system, to see whether every fault is in it? That takes me a morning.',
         rubric: [
           'Values the check that has been done',
           'Proposes going from a source outside the system to the system',
@@ -318,7 +318,7 @@ export default {
       title: 'Good enough to steer on?',
       pre: [
         {
-          q: 'The board says 78 percent and the action line is 90. The number may be a few points off. What does that mean for the action?',
+          q: 'The board says 78 percent. Below 90 there will be an action. The number may be a few points off. What does that mean for the action?',
           options: ['Repair the number first, as you cannot work with a gap in it', 'The action goes ahead, as a few points more still do not reach 90', 'The action waits until you know how many points the gap really is', 'The action is dropped, as the gap could also make the number higher'],
           answer: 'The action goes ahead, as a few points more still do not reach 90',
           why: 'A few points change nothing about what you do here. You may repair it, but the action need not wait.',
@@ -329,15 +329,15 @@ export default {
           id: 'beside',
           title: 'The error next to the decision',
           teach: [
-            'A number need not be perfect, but it must be good enough for what you do with it. Take a limit of 90 and a gap of up to 3 points either way.\n\nIf the number on the board is 78, the true value is 75 to 81. It stays below. Does the error matter? No. If it is 91, the true value is 88 to 94. The number can be below. Yes, now the error matters.',
-            'And a check without errors is no proof. Look at 20 lines picked at random and find no error, and still up to about 14 in 100 lines can be wrong (at 95 percent confidence). More on this in the lesson Measuring before concluding.',
+            'A number need not be perfect, but it must be good enough for what you do with it. Take a limit of 90, and a number that may be 3 points off.\n\nIf it says 78 on the board, the true value is 75 to 81. It stays below: the error does not matter. If it says 91, that is 88 to 94. The true value can be below: the error does matter.',
+            'And a check without errors is no proof. Draw 20 lines by lot, not the top ones. If none is wrong, up to about 15 in 100 in the whole file can still be wrong. It says nothing about missing lines. More in the lesson Measuring before concluding.',
           ],
           why: [
-            'That way your time goes to errors that change something. The others need nothing from you right now.',
+            'That way your time goes to errors that change something. The other errors need nothing from you right now.',
             'A small sample can easily miss errors. Finding nothing is different from nothing being wrong.',
           ],
           simpler: [
-            'Think of a bridge three metres high. If your lorry is two metres, a centimetre does not matter. If it is nearly three, you want to know exactly.',
+            'Think of a bridge with three metres of clearance. If your lorry is two metres high, a centimetre does not matter. If it is nearly three, you want to know exactly.',
             'Think of apples in a crate. You pick up a few and they are sound. That is good news, but a rotten one may still lie at the bottom.',
           ],
           pictures: [{ id: 'perf.data.goodenough.range', alt: 'Table: at 78 the number stays below the limit of 90, at 91 it can be below it.' }],
@@ -347,13 +347,13 @@ export default {
           id: 'choices',
           title: 'Four choices',
           teach: [
-            'You have four choices. Use it: the error does not change the decision. Use it with a note: usable, but the reader must know something. Repair it first: the error can turn the decision round and you can fix it. Stop showing it: the number cannot be repaired and sends people the wrong way.\n\nNot showing it is a choice too. A number that stays up keeps counting.',
+            'You have four choices. Use it: the error does not change the decision. Use it with a note: the reader must know something. Repair it first: the error can turn the decision round and can be fixed. Stop showing it: it cannot be fixed and sends people wrong.\n\nAs an adviser you propose the choice; whoever looks after the number decides. Not showing it is a choice too: a number that stays up keeps counting.',
           ],
           why: [
-            'Without the four choices it stays at “the data aren’t right”, and nothing happens or it all just carries on.',
+            'Without the four choices it stays at “the data aren’t right”, and either nothing happens or it all just carries on.',
           ],
           simpler: [
-            'Think of a fuel gauge that acts oddly. You can trust it, remember that it reads high, have it fixed, or rather count the kilometres.',
+            'Think of a fuel gauge that acts oddly. You can trust it, remember that it reads high, have it fixed, or ignore it and count the kilometres.',
           ],
           ask: ['r1', 'c1'],
         },
@@ -361,7 +361,7 @@ export default {
           id: 'note',
           title: 'Writing a note',
           teach: [
-            'A good note says three things: what may be wrong, which way the number leans and what that means for the decision. For example: “Short stops are missing, so the real downtime is higher. For choosing which line to tackle first that makes little difference.”\n\nPut it with the number itself, not in an appendix. “Data may be inaccurate” helps nobody.',
+            'A good note says three things: what may be wrong, which way the number leans and what that means for the decision. For example: “Short stops are missing, so the real downtime is higher. Line 3 is already over the limit, so this changes nothing about the decision to tackle it.”\n\nPut it with the number itself, not in an appendix. “Data may be inaccurate” helps nobody.',
           ],
           why: [
             'The reader decides with what he sees. If the warning is somewhere else, he decides without it.',
@@ -389,7 +389,7 @@ export default {
           id: 'five',
           title: 'Five questions for any number',
           teach: [
-            'When someone shows you a number, ask five questions.\n\n1. Where does it come from?\n2. What counts, and what does not?\n3. What is missing?\n4. Which way would a mistake lean?\n5. Which decision hangs on it, and would the mistake change that decision?\n\nThis is a handy list from practice, not tested in research. If you send a number to the board yourself, use the check from the lesson Who owns the definition?',
+            'When someone shows you a number, ask five questions.\n\n1. Where does it come from?\n2. What counts, and what does not?\n3. What is missing?\n4. Which way would a mistake pull the number?\n5. Which decision hangs on it, and would the mistake change that decision?\n\nThis is a handy list from practice, not tested in research. If you send a number to the board yourself, use the check from the lesson Who owns the definition?',
           ],
           why: [
             'The last question makes the other four useful: an error matters if it changes what you do.',
@@ -399,9 +399,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'This example is made up. A maintenance manager shows you: 92 percent of preventive maintenance is on time, the limit is 90. You find that a job with a moved date counts as on time, and that this concerns about 5 in 100 jobs.',
-            ask: 'Pick one of the four and write the note.',
-            reveal: 'Repair it first, and use a note until then: without the moved jobs the number may be around 87, below the limit.\n\n“Moved jobs count as on time, so the real number is lower and possibly below 90. Doing nothing is therefore not safe.”',
+            text: 'This example is made up. A maintenance manager shows you: 92 percent of preventive maintenance is on time. If it drops below 90, he asks for more people. You find that a job with a moved date counts as on time, and that this concerns about 5 in 100 jobs.',
+            ask: 'Which of the four choices fits, and what do you put in the note?',
+            reveal: 'Repair it first: from now on count against the first planned date. Until then, use it with a note. If all 5 of those jobs were late, it is 87 and not 92.\n\n“Jobs with a moved date now count as on time. The real figure may be around 87, below the limit of 90. Do not decide yet that no extra people are needed.”',
           },
           ask: ['r4', 'c3'],
         },
@@ -432,15 +432,15 @@ export default {
         },
         {
           q: 'An engineer supplies dimensions of a part, and you are deciding on a tight margin. Which question do you ask him?',
-          options: ['Can you take the dimensions again until they fall within the margin?', 'How big is the measurement error if you put it next to that margin?', 'May I recalculate the dimensions myself with the gauge’s formula?', 'Are you sure the operator has not made a mistake in measuring?'],
-          answer: 'How big is the measurement error if you put it next to that margin?',
-          why: 'It puts the error next to the decision. Measuring again until it fits and suspecting someone do not help.',
+          options: ['Can you take the dimensions again until they fall within the margin?', 'Is the measurement error small enough to tell good from bad here?', 'Could we widen the margin a little, so that the dimensions fit inside?', 'Are you sure the operator has taken these dimensions correctly?'],
+          answer: 'Is the measurement error small enough to tell good from bad here?',
+          why: 'It puts the error next to the decision. Measuring again until it fits, widening the margin or suspecting someone does not help.',
         },
         {
           q: 'A supplier shows 99 percent on time and you have to decide whether you can build on it. Which question gets you furthest?',
-          options: ['How many deliveries is this year’s number based on?', 'Can you show this number month by month?', 'Who on your side calculated and checked the percentage?', 'What is counted, and which deliveries are left out?'],
+          options: ['How many deliveries is this year’s number based on?', 'Do you count in the same way from month to month?', 'Who on your side calculated and checked the percentage?', 'What is counted, and which deliveries are left out?'],
           answer: 'What is counted, and which deliveries are left out?',
-          why: 'What falls outside the count can explain a high percentage. Totals and months say nothing about that.',
+          why: 'What falls outside the count can explain a high percentage. The total, the months and who calculated say nothing about that.',
         },
       ],
       practice: [
@@ -465,9 +465,9 @@ export default {
         {
           kind: 'best',
           q: 'You have checked 20 job sheets picked at random and found no error. What is best to tell the manager?',
-          options: ['We found nothing, but a share of the sheets may still be wrong', 'This proves that the recording is good, so the checking can now stop', 'Twenty sheets says nothing, we must go through the whole pile', 'The share of errors is zero, so we can put that on the board'],
+          options: ['We found nothing, but a share of the sheets may still be wrong', 'This proves that the recording is good, so the checking can now stop', 'Twenty sheets say nothing, we must go through the whole pile', 'The share of errors is zero, so we can put that on the board'],
           answer: 'We found nothing, but a share of the sheets may still be wrong',
-          close: 'Twenty sheets says nothing, we must go through the whole pile',
+          close: 'Twenty sheets say nothing, we must go through the whole pile',
           why: 'Twenty clean sheets is good news, not proof. Whether that is enough depends on the decision.',
         },
         {
@@ -479,9 +479,9 @@ export default {
         },
       ],
       situation: {
-        scene: 'On Monday a plant manager wants to decide whether line 2 gets extra maintenance. The board says 89 percent availability, the action line is 85. You know that short stops are not entered.',
+        scene: 'On Monday a plant manager wants to decide whether line 2 gets extra maintenance. The board says the line ran 89 percent of planned time, worked out from the stops that were entered. Below 85 it gets more maintenance. You know short stops are not entered.',
         ask: 'What do you tell him?',
-        model: '89 looks above the line, but short stops are not in it, so the real value is lower. I don’t know yet by how much. Let’s watch half a shift this week before we decide on Monday. If that is not possible, I will note next to the number that it is 89 at most and that line 2 may be below 85.',
+        model: '89 looks above the line, but short stops are not in it, so the line ran less than that. I don’t know yet how much less. Shall we watch half a shift this week before you decide on Monday? If we cannot, I will ask whoever runs the board to add: 89 at most, possibly below 85.',
         rubric: [
           'Puts the error next to the line and the decision',
           'Says which way the error goes',
@@ -538,7 +538,7 @@ export default {
           id: 'scorer',
           title: 'Other person, other score',
           teach: [
-            'If a score changes, the work may be different, or the scorer may be. Have two people score the same places separately. In the drawing (a made-up example) assessor B scores higher than assessor A everywhere. After a change of assessor, a jump then says little.\n\nTest this in your own plant; how big the difference is there you only know after the test. How to test it is in the lesson Do two people say the same?',
+            'If a score changes, the work may be different, or the scorer may be. Have two people score the same places separately. In the drawing (a made-up example) assessor B scores higher than assessor A everywhere. After a change of assessor, a jump then says little.\n\nTest this on site; how big the difference is there you only know after the test. How to test it is in the lesson Do two people say the same?',
             'Make the description sharper: what do you see at a 2 and what at a 4? Practise together on the same spot and talk through the differences. Note with each score who gave it.',
           ],
           why: [
@@ -556,7 +556,7 @@ export default {
           id: 'silent',
           title: 'Who did not answer',
           teach: [
-            'In a survey it matters who answered, but also who did not. A low response rate (the share who filled it in) does not by itself make the result biased, and a higher one does not rule out bias. Groves showed this in 2006 for household surveys in the US. That you may read staff and customer surveys the same way is our own step.\n\nSo ask: who is missing, and would they answer differently? Think of the night crew or customers who have already left.',
+            'A low response rate (the share who filled it in) does not by itself bias a result, and a higher one does not rule bias out. It is often there, though. This is from Groves (2006), on US household surveys. Reading staff and customer surveys that way is our own step.\n\nSo ask: who is missing, and would they answer differently? Think of the night crew or customers who have left.',
           ],
           why: [
             'Bias arises when the silent think differently from those who answer. The percentage itself does not say whether that is so.',
@@ -570,7 +570,7 @@ export default {
           id: 'talk',
           title: 'Talk or target',
           teach: [
-            'A score like this is good for opening a talk: what did the auditor see, what does the team think, what is changing? As a target someone is judged on, it is weaker. It then pays to choose the scorer, to tidy up just before the audit or to ask happy customers.\n\nMake it a target only once scorers agree, the description is fixed and something countable stands next to it. More in the lesson When the number becomes the goal.',
+            'A score like this opens a talk well: what did the auditor see, what does the team think, what is changing? As a target to judge people on, it is weak. It then pays to choose the scorer, to tidy up just before the audit or to ask happy customers.\n\nBy rule of thumb, set a target only once scorers agree, the description is fixed and something countable stands beside it. See the lesson When the number becomes the goal.',
           ],
           why: [
             'A judgement is easier to influence than a count. The more hangs on it, the more that starts to play a part.',
@@ -580,7 +580,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'This example is made up. The board wants to make the maintenance department’s satisfaction score a target: an average of 8. It is now 7.4, with a 30 percent response, mostly from departments with few faults.',
+            text: 'This example is made up. Senior management wants to make the maintenance department’s satisfaction score a target: an average of 8. It is now 7.4, with a 30 percent response, mostly from departments with few faults.',
             ask: 'What do you advise?',
             reveal: 'No target yet. First find out who did not answer, above all the departments with many faults. For now use the score to start a talk with those departments, and put next to it what you can count, such as faults that come back.',
           },
@@ -611,18 +611,18 @@ export default {
         },
         {
           kind: 'best',
-          q: 'A customer survey has a response of 80 percent and gives an 8.2. What is best to tell the board?',
-          options: ['With 80 percent the 8.2 is reliable enough to steer on', 'Without a full response the result may not be put on the board', 'First see who the 20 percent are and whether they would differ', 'Count the silent 20 percent as an 8.2 and report it that way'],
-          answer: 'First see who the 20 percent are and whether they would differ',
+          q: 'A customer survey has a response of 80 percent and gives an 8.2. What is best to tell senior management?',
+          options: ['With 80 percent the 8.2 is reliable enough to steer on', 'Without a full response the result may not be put on the board', 'First see who the other 20 percent are and whether they differ', 'If the response is up on last year, you can build on the 8.2'],
+          answer: 'First see who the other 20 percent are and whether they differ',
           close: 'With 80 percent the 8.2 is reliable enough to steer on',
           why: 'A high response helps, but rules nothing out. If it is the unhappy customers who are silent, 8.2 is too good.',
         },
         {
           kind: 'best',
           q: 'A manager wants to give team leaders a target on the tidiness score of their own department. What is the best proposal?',
-          options: ['Bring in the target and have team leaders score each other’s department', 'First use it to talk, and set a target only once scorers agree', 'Drop the scores, since a judgement is no number', 'Bring in the target with a higher norm, so that tidying up pays more'],
-          answer: 'First use it to talk, and set a target only once scorers agree',
-          close: 'Bring in the target and have team leaders score each other’s department',
+          options: ['Bring in the target and let team leaders score each other', 'Talk about it first, and set a target only once scorers agree', 'Drop the scores, since a judgement is not a number you can steer on', 'Bring in the target with a higher norm, so that tidying up pays more'],
+          answer: 'Talk about it first, and set a target only once scorers agree',
+          close: 'Bring in the target and let team leaders score each other',
           why: 'Without agreement the target also measures who scored. Scoring each other does not solve that and adds an interest.',
         },
       ],
@@ -647,16 +647,16 @@ export default {
         {
           kind: 'best',
           q: 'A team finds the audit score unfair and wants to stop using it. What is the best proposal?',
-          options: ['Stop the score, since a judgement does not convince the team', 'Keep the score as it is', 'Show the score to management from now on and not to the team', 'Agree together what a 2 and a 4 are and talk about them'],
-          answer: 'Agree together what a 2 and a 4 are and talk about them',
-          close: 'Keep the score as it is',
+          options: ['Stop the score, since a judgement does not convince the team', 'Keep the score and explain that the auditor knows the trade', 'Show the score to management from now on and not to the team', 'Agree together what a 2 and a 4 look like, and talk it over'],
+          answer: 'Agree together what a 2 and a 4 look like, and talk it over',
+          close: 'Keep the score and explain that the auditor knows the trade',
           why: 'That makes the judgement possible to follow and keeps the talk alive. Stopping or hiding it takes that away.',
         },
       ],
       situation: {
         scene: 'At a made-up parts maker, the tidiness score of assembly has risen from 2.8 to 3.9. The production manager wants to report this as a success on Monday. You know that since last month a different colleague has been scoring.',
         ask: 'What do you say?',
-        model: 'Great if it really is better, and I would like us to be able to show that. Only, someone else scored last month. Let’s have both assessors score the same workplaces this week. If they are close together, you can report the rise with confidence. If not, we report what has visibly changed.',
+        model: 'Great if it really is better, and I would like us to be able to show that. Only, someone else has been scoring since last month. Shall we have the old and the new assessor score the same workplaces this week? If they are close together, you can report the rise. If not, we report what has visibly changed.',
         rubric: [
           'Asks who scored without suspecting anyone',
           'Proposes comparing the two assessors',
@@ -667,7 +667,7 @@ export default {
             'The team has worked hard. Do you want to take that away?',
             'There’s no time for that before Monday.',
           ],
-          model: 'No, I want their work to stand: a score that falls over later takes away more. For Monday we name two visible changes with the team, and we add that someone else did the scoring. We do the comparison afterwards.',
+          model: 'No, I want their work to stand: if the score drops again later, that costs them more. For Monday we name two visible changes with the team, and we add that someone else did the scoring. We do the comparison afterwards.',
           rubric: [
             'Recognises the team’s work',
             'Offers something that is possible by Monday',

@@ -17,20 +17,35 @@ All questions are tap answers; no `num`, no `gap`, no sums for the learner. All 
 
 ## Sources per claim
 
-| Claim (lesson) | Source | What was seen |
+| Claim (lesson) | Source |
+|---|---|
+| Bias is the difference between the average of measurements and the true value (error) | NIST/SEMATECH e-Handbook, section 2.1.1.3. That more data does not remove it follows from this definition |
+| Checking both ways: a line back to the event, an event forward to the record (twoway) | ACCA, "The audit of assertions". Using it for shop-floor numbers is our own step, and the lesson says so |
+| 20 random records without an error still allow up to about 15 in 100 wrong (goodenough) | rule of three, Hanley and Lippman-Hand 1983, the same rule as in `eng.improve.data`. The exact binomial value is 14 (1 - 0.05^(1/20)); the lesson gives only the rule of thumb and names no author |
+| A low response rate need not mean bias, a high one does not rule it out, and bias is often there (ratings) | Groves 2006, Public Opinion Quarterly 70(5); household surveys in the US. Using it for staff and customer surveys is our own step, and the lesson says so |
+| Unrecorded short stops count in performance, not in availability (goodenough situation) | the app's Engineering lesson on the six big losses |
+| Two scorers can differ (ratings) | none; the lesson says to test it on site |
+| Forget, guess, choose; the four choices; the five questions; talk or target (all) | practice. The five questions and talk or target are labelled as practice, not tested |
+
+### What was really read (from the review)
+
+| Claim | What I could read | Holds? |
 |---|---|---|
-| Bias is the difference between the average of measurements and the true value (error) | NIST/SEMATECH e-Handbook, section 2.1.1.3 | page opened. That more data does not remove it follows from this definition; the page does not say it in those words |
-| Checking both ways: a line back to the event, an event forward to the record (twoway) | ACCA, "The audit of assertions" | page opened (occurrence and completeness). Using it for shop-floor numbers is our own step, and the lesson says so |
-| Good enough means fit for the use (goodenough) | UK Government Data Quality Framework | page opened. The lesson names it as the British framework |
-| 20 random records without an error still allow about 14 in 100 wrong, 95 percent (goodenough) | rule of three, Hanley and Lippman-Hand 1983 | the paper was not opened (reference and rule seen in Wikipedia and a search summary); 14 percent is the exact binomial value 1 - 0.05^(1/20). The lesson names no author |
-| A low response rate need not mean bias, a high one does not rule it out (ratings) | Groves 2006, Public Opinion Quarterly 70(5) | abstract and first part opened on the publisher's page; household surveys in the US. Using it for staff and customer surveys is our own step, and the lesson says so |
-| Two scorers can differ (ratings) | none | the 5S audit theses named in the proposal refused access (403), so no study is claimed; the lesson says to test it in your own plant |
-| Forget, guess, choose; the four choices; the five questions | practice | the five questions are labelled as practice, not tested |
+| Bias: difference between the average of measurements and the true value (NIST 2.1.1.3) | The page (definition and how to reduce bias), through a fetch summary | Yes. The page does not say in those words that more data leaves it; that follows from the definition |
+| Checking both ways (ACCA, "The audit of assertions") | The page: occurrence starts at the ledger, completeness at the source document | Yes, and the lesson labels the move to the floor as its own |
+| Fit for use (UK Government Data Quality Framework) | The page | Yes. The lesson names no source |
+| 20 clean records, up to about 14 in 100 (rule of three, Hanley and Lippman-Hand 1983) | Only the reference record in PubMed (no abstract); **the paper was not read**. Arithmetic recalculated myself | The arithmetic holds; the lesson names no author |
+| Low response need not mean bias (Groves 2006, POQ 70(5)) | The abstract only | Yes: nonresponse "can, but need not" cause bias; the abstract adds that bias is often present |
+| Two scorers differ | No study claimed | Fine: the lesson says to test on site |
+| Microstops count in performance | The app's own Engineering text | Used for G2 |
+| Forget, guess, choose; four choices; five questions; talk or target | Craft | Five questions are labelled; m14 labels talk or target too |
+
+While drafting, the Groves abstract and first part were opened on the publisher's page. The 5S audit theses named in the proposal refused access (403), so no study is claimed for them.
 
 ## Departures and doubts
 
 - `twoway` does not use Redman's "last 100 units" (optional in the proposal).
 - `goodenough` uses a table instead of two points with a range, as the proposal allows.
 - `goodenough` practice 1 shows ranges for the true value, so that the learner reads and does not add.
-- The chart in `error` shows made-up values; in the first panel rounding down is shown as 9 to 11 for a true 12.
+- The chart in `error` shows made-up values; the panels contrast "always too low" with "sometimes high, sometimes low".
 - `goodenough` links to `eng.improve.data`, `eng.spc.msa` and `perf.kpis.dictionary` by lesson title; `ratings` links to `pm.measure.agree` and to the gaming lesson of `perf.behaviour` (branch `perf-behaviour-red`), which is not registered yet.

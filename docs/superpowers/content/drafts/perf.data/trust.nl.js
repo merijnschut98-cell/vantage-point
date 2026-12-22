@@ -19,28 +19,28 @@ export default {
           id: 'ways',
           title: 'Twee manieren om ernaast te zitten',
           teach: [
-            'Een cijfer kan op twee manieren afwijken. Soms steeds naar dezelfde kant: wie een stop naar beneden afrondt, noteert telkens te weinig. Dat heet een scheve fout (bias). Soms is het de ene keer te hoog en de andere keer te laag, omdat iemand op gevoel schat. Dat is ruis.\n\nIn de tekening is de echte waarde van elke stop 12 minuten. Je ziet wat er is genoteerd bij naar beneden afronden en bij schatten.',
+            'Een cijfer kan op twee manieren afwijken. Soms steeds naar dezelfde kant: wie een stop naar beneden afrondt, noteert telkens te weinig. Dat heet een vaste afwijking (bias). Soms is het nu te hoog, dan te laag, omdat iemand op gevoel schat. Dat is ruis.\n\nIn de tekening duurt elke stop echt 12 minuten. Een stipje is een genoteerde stop, verder naar rechts is langer. Boven elkaar passen ze alleen niet naast elkaar. De streep is geen doel, maar de echte waarde.',
             'Dit zijn gewone dingen. Wie op een drukke dienst afrondt of schat, doet niets verkeerd. De vraag is niet wie het deed, maar welke kant het cijfer op wijkt en of dat uitmaakt voor wat je ermee wilt.',
           ],
           why: [
             'De twee soorten vragen elk iets anders van je. Daarom wil je eerst weten welke je voor je hebt.',
-            'Zoek je een schuldige, dan gaan mensen voorzichtiger invullen wat goed klinkt. Dan leer je niets meer over de fout.',
+            'Zoek je een schuldige, dan gaan mensen invullen wat goed klinkt. Dan zie je de fout niet meer.',
           ],
           simpler: [
             'Denk aan een klok die vijf minuten achterloopt. Die zit steeds naar dezelfde kant mis. Iemand die de tijd op gevoel raadt, zit er soms voor en soms na.',
-            'Denk aan een kok die op het oog zout toevoegt. Dat is niet slordig bedoeld, zo gaat koken. Proef je, dan weet je welke kant je op moet bijsturen.',
+            'Denk aan een kok die op het oog zout toevoegt. Dat is niet slordig, zo gaat dat bij koken. Proef je, dan weet je welke kant je op moet bijsturen.',
           ],
-          pictures: [{ id: 'perf.data.error.dots', alt: 'Twee stippengrafieken met een lijn bij de echte waarde. Bij afronden liggen de stippen aan één kant, bij schatten aan beide kanten.' }],
+          pictures: [{ id: 'perf.data.error.dots', alt: 'Twee stippengrafieken met een streep bij de echte waarde van 12 minuten. Boven liggen alle stippen links van de streep, onder liggen ze aan beide kanten.' }],
           ask: ['r0', 'c2'],
         },
         {
           id: 'more',
           title: 'Meer data helpt niet altijd',
           teach: [
-            'Meer gegevens helpen tegen ruis. Bij veel schattingen vallen de te hoge en de te lage tegen elkaar weg, en het gemiddelde komt dichter bij de echte waarde.\n\nTegen een scheve fout helpt meer niet. Rondt iedereen naar beneden af, dan geeft een halfjaar hetzelfde te lage gemiddelde als een week, alleen ziet het er zekerder uit. Een scheve fout herstel je bij de bron: door anders te noteren, of door na te gaan hoe groot hij is.',
+            'Meer gegevens helpen tegen ruis. Bij veel schattingen vallen de te hoge en de te lage tegen elkaar weg, en het gemiddelde komt dichter bij de echte waarde.\n\nTegen een vaste afwijking helpt meer niet. Rondt iedereen naar beneden af, dan geeft een halfjaar hetzelfde te lage gemiddelde als een week, alleen ziet het er zekerder uit. Een vaste afwijking herstel je bij de bron: door anders te noteren, of door na te gaan hoe groot hij is.',
           ],
           why: [
-            'Een groot aantal regels voelt overtuigend. Het zegt alleen iets over het toeval, niet over de kant waar het geheel op wijkt.',
+            'Een groot aantal regels voelt overtuigend. Meer regels halen alleen het toeval weg, niet de kant waar alles op wijkt.',
           ],
           simpler: [
             'Denk aan een weegschaal die een kilo te veel aangeeft. Sta er tien keer op en je weet heel zeker iets dat niet klopt. Pas als je hem op nul zet, ben je ervan af.',
@@ -54,30 +54,30 @@ export default {
             'Let bij een registratie op drie zwakke plekken. Vergeten: een korte stop komt niet in de lijst. Schatten: de operator vult aan het eind van de dienst uit zijn hoofd in. Kiezen: uit een lijst met redenen pakt iemand de bovenste, of “overig”.\n\nVergeten en naar beneden afronden maken de stilstand te laag. Kiezen verandert niet hoeveel stilstand je telt, wel waar je denkt dat hij vandaan komt.',
           ],
           why: [
-            'Elk van de drie vraagt een andere verbetering: makkelijker invoeren, eerder invoeren of een kortere lijst met redenen.',
+            'Elk van de drie vraagt een andere verbetering: makkelijker invoeren, eerder invoeren of een kortere lijst met redenen. Let op: ook schatten kan steeds naar één kant wijken.',
           ],
           simpler: [
             'Denk aan uitgaven bijhouden. Kleine bedragen vergeet je, grotere schat je later, en bij twijfel zet je ze onder “diversen”. Zo ontstaat een beeld dat niet klopt.',
           ],
           example: {
             kind: 'worked',
-            text: 'Een verzonnen onderdelenfabrikant telt de stilstand van pers 2. Op de lijst staan drie stops van 10 minuten en één van 30, om kwart voor twee ingevuld.\n\nVergeten? Vraag of korte stops erbij horen. Geschat? De ronde getallen en het ene tijdstip wijzen daarop. Gekozen? Drie van de vier staan op “overig”.\n\nConclusie: lees de lijst als ondergrens, want de echte stilstand is waarschijnlijk hoger. “Overig” zegt weinig over de oorzaak.',
+            text: 'Een verzonnen onderdelenfabrikant telt de stilstand van pers 2. Op de lijst staan drie stops van 10 minuten en één van 30, om kwart voor twee ingevuld. Bij drie staat als reden “overig”.\n\nVergeten? Er staan geen korte stops bij, dus vraag of die er waren. Geschat? De ronde getallen en het ene tijdstip wijzen daarop. Gekozen? “Overig” zegt weinig over de oorzaak.\n\nConclusie: lees de minuten als ruwe schatting. Zijn er ook korte stops geweest, dan is de echte stilstand waarschijnlijk hoger.',
           },
           ask: ['r2', 'r3', 'c1'],
         },
       ],
-      said: 'Wat je hoort op de vloer: “Ik zet er ongeveer een kwartier voor.”',
+      said: 'Wat je hoort op de vloer: “Ik zet er gewoon een kwartiertje neer.”',
       recall: [
         {
           q: 'Een monteur schrijft zijn rijtijd na de dienst op. De ene dag schat hij te ruim, de andere dag te krap. Wat voor fout is dat?',
-          options: ['Ruis, want de afwijking gaat de ene keer omhoog, dan omlaag', 'Een scheve fout, want hij meet de rijtijd niet met een klok', 'Geen fout, want over een hele week komt het op nul uit', 'Een keuzefout, omdat hij zelf bepaalt wat hij opschrijft'],
+          options: ['Ruis, want de afwijking gaat de ene keer omhoog, dan omlaag', 'Een vaste afwijking, want hij meet de rijtijd niet met een klok', 'Geen fout, want over een hele week komt het op nul uit', 'Een keuzefout, omdat hij zelf bepaalt wat hij opschrijft'],
           answer: 'Ruis, want de afwijking gaat de ene keer omhoog, dan omlaag',
           why: 'Het gaat naar twee kanten. Een klok ontbreekt wel, maar daarmee wordt de fout nog niet scheef.',
         },
         {
           kind: 'best',
           q: 'Een planner zet de einddatum van een klus vaak een dag te laat in het systeem. Een collega wil een jaar meten in plaats van een maand, om de doorlooptijd scherp te krijgen. Wat is het beste advies?',
-          options: ['Neem het jaar, want bij zoveel klussen valt die dag vanzelf weg', 'Neem de maand, want in een jaar verandert er te veel in het werk', 'Laat de planner de datums van dit jaar opnieuw schatten', 'Zoek uit hoe vaak en hoeveel later de datum wordt gezet'],
+          options: ['Neem het jaar, want bij zoveel klussen valt die dag weg', 'Neem de maand, want in een jaar verandert er te veel in het werk', 'Zoek uit welke planner het vaakst te laat is en spreek die erop aan', 'Zoek uit hoe vaak en hoeveel later de datum wordt gezet'],
           answer: 'Zoek uit hoe vaak en hoeveel later de datum wordt gezet',
           close: 'Neem de maand, want in een jaar verandert er te veel in het werk',
           why: 'De fout gaat één kant op, dus meer klussen halen hem niet weg. Weet je hoe groot hij is, dan kun je ermee rekenen of anders laten noteren.',
@@ -97,11 +97,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Wat past bij een scheve fout? Kies alle juiste antwoorden.',
+          q: 'Wat past bij een vaste afwijking? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Meer gegevens laten hem niet verdwijnen', 'De afwijking gaat telkens dezelfde kant op', 'Je pakt hem aan waar genoteerd wordt', 'Over een maand middelt de afwijking vanzelf uit', 'Hij ontstaat als iemand met opzet iets wegstreept'],
           answers: ['Meer gegevens laten hem niet verdwijnen', 'De afwijking gaat telkens dezelfde kant op', 'Je pakt hem aan waar genoteerd wordt'],
-          why: 'Een scheve fout blijft staan hoeveel je ook verzamelt, en opzet is er meestal niet bij. Je verandert iets aan het noteren.',
+          why: 'Een vaste afwijking blijft staan hoeveel je ook verzamelt, en opzet is er meestal niet bij. Je verandert iets aan het noteren.',
         },
         {
           q: 'Koppel elk voorbeeld aan de zwakke plek.',
@@ -116,18 +116,18 @@ export default {
         {
           kind: 'best',
           q: 'Een collega zegt: “De operators vullen de tijden verkeerd in.” Wat is het beste antwoord?',
-          options: ['Dan vragen we ze om de tijden voortaan nauwkeuriger in te vullen', 'Dan laten we de tijden weg tot het invullen beter gaat', 'Laten we kijken wanneer ze invullen en wat dat met de tijden doet', 'Dan tellen we bij de tijden een vaste toeslag van tien procent op'],
+          options: ['Dan vragen we ze om de tijden voortaan nauwkeuriger in te vullen', 'Laten we uitzoeken welke operator de tijden het vaakst verkeerd heeft', 'Laten we kijken wanneer ze invullen en wat dat met de tijden doet', 'Dan tellen we bij de tijden een vaste toeslag van tien procent op'],
           answer: 'Laten we kijken wanneer ze invullen en wat dat met de tijden doet',
           close: 'Dan vragen we ze om de tijden voortaan nauwkeuriger in te vullen',
-          why: 'Vaak ligt het aan het moment en het formulier. Een oproep tot nauwkeurigheid verandert daar niets aan, en een toeslag is gegokt.',
+          why: 'Vaak ligt het aan het moment en het formulier. Een oproep tot nauwkeurigheid verandert daar niets aan, een toeslag is gegokt en een schuldige zoeken maakt mensen voorzichtig.',
         },
       ],
       situation: {
         scene: 'Bij een verzonnen netbeheerder vullen monteurs op vrijdag hun reistijd van de week in, in hele uren. Je teamleider wil die cijfers gebruiken voor de nieuwe planning en zegt: “Het zijn honderden regels, dus het middelt wel uit.”',
         ask: 'Wat zeg je?',
-        model: 'Ik zou zeggen: veel regels helpen tegen toevallige verschillen, niet tegen een fout die één kant op gaat. Hele uren op vrijdag wijzen op schatten, en ik weet niet welke kant op. Zullen we een week lang een paar ritten op de dag zelf noteren en die ernaast leggen? Dat ligt niet aan de monteurs, zo is het invullen nu geregeld.',
+        model: 'Veel regels helpen tegen toevallige verschillen, niet tegen een fout die één kant op gaat. Hele uren op vrijdag wijzen op schatten, en ik weet nog niet welke kant op. Zullen we een week lang een paar ritten op de dag zelf noteren en die ernaast leggen? Dat ligt niet aan de monteurs, zo is het invullen nu geregeld.',
         rubric: [
-          'Legt uit dat meer regels een scheve fout niet weghalen',
+          'Legt uit dat meer regels een vaste afwijking niet weghalen',
           'Stelt een kleine controle voor om de richting te zien',
           'Maakt de monteurs niet verdacht',
         ],
@@ -144,9 +144,9 @@ export default {
           ],
         },
       },
-      sayIt: 'Leg in 60 seconden uit waarom een half jaar extra gegevens een scheve fout niet weghaalt.',
+      sayIt: 'Leg in 60 seconden uit waarom een half jaar extra gegevens een vaste afwijking niet weghaalt.',
       terms: [
-        { term: 'Scheve fout', def: 'Een afwijking die steeds dezelfde kant op gaat (bias).' },
+        { term: 'Vaste afwijking', def: 'Een afwijking die steeds dezelfde kant op gaat (bias).' },
         { term: 'Ruis', def: 'Toevallige verschillen die de ene keer hoger en de andere keer lager uitvallen.' },
       ],
     },
@@ -156,10 +156,10 @@ export default {
       title: 'Een cijfer in twee richtingen controleren',
       pre: [
         {
-          q: 'Je legt twintig regels uit het systeem naast de werkbonnen en ze kloppen allemaal. Wat weet je dan nog niet?',
-          options: ['Of de klussen die in die regels staan echt zijn uitgevoerd', 'Of de werkbonnen op de juiste dag door de klant zijn getekend', 'Of de twintig regels uit het juiste systeem zijn gehaald', 'Of er werk is gedaan dat nooit in het systeem is gekomen'],
-          answer: 'Of er werk is gedaan dat nooit in het systeem is gekomen',
-          why: 'Je begon bij het systeem. Wat daar nooit in kwam, zat ook niet in je twintig regels.',
+          q: 'Je gaat steeds meer regels uit het systeem na bij het werk zelf. Wat vind je zo nooit, hoeveel regels je ook pakt?',
+          options: ['Dat een klus per ongeluk twee keer in het systeem is gezet', 'Dat de eindtijd van een klus verkeerd is ingevoerd', 'Dat een klus gereed staat terwijl er nog aan gewerkt wordt', 'Dat er werk is gedaan dat nooit in het systeem is gekomen'],
+          answer: 'Dat er werk is gedaan dat nooit in het systeem is gekomen',
+          why: 'Je begint steeds bij een regel. Werk dat er nooit in kwam, heeft geen regel om bij te beginnen.',
         },
       ],
       parts: [
@@ -182,7 +182,7 @@ export default {
           title: 'Van vloer naar systeem',
           teach: [
             'De tweede richting, van vloer naar systeem, begint op de werkplek. Kijk een tijdje mee, of pak een bron buiten het systeem, zoals een logboek, de belregistratie of een papieren werkbon. Noteer wat je ziet gebeuren en zoek daarna op of het is vastgelegd. Wat je niet terugvindt, is wat ontbreekt.',
-            'Per richting zet je dit naast elkaar: waar je begint, wat je opzoekt en wat je vindt. Houd het klein, bijvoorbeeld een halve dienst. Zeg vooraf dat je de registratie controleert en niet de mensen. Accountants controleren ook in twee richtingen; dat toepassen op cijfers van de werkvloer is onze eigen vertaling.',
+            'In de tabel zie je per richting waar je begint, wat je opzoekt en wat je vindt. Houd het klein, bijvoorbeeld een halve dienst. Zeg vooraf dat je de registratie controleert en niet de mensen. Accountants controleren ook in twee richtingen; dat we dit op cijfers van de werkvloer toepassen, is onze eigen vertaling.',
           ],
           why: [
             'Deze richting start bij wat echt gebeurt. Daardoor kan iets opduiken dat in geen enkele lijst staat.',
@@ -199,13 +199,13 @@ export default {
           id: 'lean',
           title: 'Welke kant op',
           teach: [
-            'Noteer bij elk verschil welke kant het op gaat. Ontbreken er stops, dan is de stilstand op het bord te laag. Staat een klus dubbel, dan is het aantal te hoog. Fouten naar twee kanten zijn minder erg dan evenveel fouten naar één kant.\n\nBij een kleine steekproef (een deel van de gevallen) lees je de richting, niet een scherp percentage. Schrijf op wat je vond, met het aantal erbij, zoals: 3 van de 12 geziene stops niet ingevoerd.',
+            'Noteer bij elk verschil welke kant het op gaat. Ontbreken er stops, dan is de stilstand op het bord te laag. Staat een klus dubbel, dan is het aantal te hoog. In een totaal is twee kanten op minder erg dan één kant.\n\nBij een kleine steekproef (een deel van de gevallen) lees je de richting, niet een scherp percentage. Noteer wat je vond, met het aantal, zoals: 3 van de 12 geziene stops niet ingevoerd.', 'Klopt een cijfer niet, vertel het dan je eigen projectleider en overleg wie het meldt aan degene die het cijfer beheert. Verander zelf niets in het systeem; wie dat mag, staat in de les Wie mag een cijfer aanpassen? Maak er geen verwijt van aan wie invoert.'
           ],
           why: [
-            'De richting zegt of het cijfer op het bord mooier of slechter is dan het werk. Dat heb je nodig om het te lezen.',
+            'De richting zegt of het cijfer op het bord mooier of slechter is dan het werk. Dat heb je nodig om het te lezen.', 'Zo komt de fout bij iemand die er iets mee kan. Wie zelf stil aanpast, laat niemand zien dat het cijfer niet klopte.'
           ],
           simpler: [
-            'Denk aan een tas vol wisselgeld natellen. Soms een muntje te veel, soms te weinig: dat valt mee. Mist er telkens geld, dan wil je weten waar het blijft.',
+            'Denk aan de kassa tellen aan het eind van de dag. De ene keer een euro te veel, de andere keer te weinig: dat valt mee. Is er elke keer te weinig, dan wil je weten waar het geld blijft.', null
           ],
           example: {
             kind: 'worked',
@@ -220,7 +220,7 @@ export default {
             'Een controle geldt voor het moment waarop je hem doet. Daarna verandert er van alles: een nieuwe ploeg, een ander formulier, drukte, of een cijfer dat opeens belangrijk wordt. Herhaal de controle daarom af en toe, bijvoorbeeld eens per kwartaal en na zo’n verandering. Spreek af wie het doet.\n\nKies telkens andere momenten, ook eens de nachtdienst of een drukke dag.',
           ],
           why: [
-            'Registreren slijt ongemerkt. Wie een jaar niet kijkt, stuurt op een beeld van toen.',
+            'De manier van noteren verandert langzaam, zonder dat iemand het merkt. Wie een jaar niet kijkt, stuurt op een beeld van toen.',
           ],
           simpler: [
             'Denk aan de banden van een auto. Eén keer oppompen is niet genoeg. Je kijkt af en toe, en zeker voor een lange rit of na een klap tegen de stoeprand.',
@@ -242,7 +242,7 @@ export default {
           options: ['Een paar spoedklussen uit het systeem nabellen bij de monteur', 'Het aantal spoedklussen vergelijken met dat van vorig jaar', 'De monteurs vragen of hun spoedklussen goed in het systeem staan', 'De belregistratie van de storingsdienst naast het systeem leggen'],
           answer: 'De belregistratie van de storingsdienst naast het systeem leggen',
           close: 'De monteurs vragen of hun spoedklussen goed in het systeem staan',
-          why: 'De belregistratie ontstaat buiten het systeem. Zo zie je ook de klus die er nooit in kwam; op een navraag uit het hoofd kun je niet bouwen.',
+          why: 'De belregistratie ontstaat buiten het systeem. Zo zie je ook de klus die er nooit in kwam. Op iemands geheugen kun je niet bouwen.',
         },
         {
           kind: 'best',
@@ -287,7 +287,7 @@ export default {
       situation: {
         scene: 'Bij een verzonnen netbeheerder is volgens het systeem 96 procent van de storingen binnen de afgesproken tijd verholpen. De manager zegt: “Dat hebben we vorige maand nog nagelopen: twintig meldingen, en ze klopten.”',
         ask: 'Wat zeg je?',
-        model: 'Mooi, dan weten we dat wat erin staat waarschijnlijk klopt. We weten nog niet wat er niet in staat. Ik wil van een week de telefoontjes bij de storingsdienst naast het systeem leggen en kijken of ze er staan, ook de lastige. Dat kost een ochtend.',
+        model: 'Mooi, dan weten we dat wat erin staat waarschijnlijk klopt. We weten nog niet wat er niet in staat. Zal ik van één week de telefoontjes bij de storingsdienst naast het systeem leggen, om te zien of elke storing erin staat? Dat kost me een ochtend.',
         rubric: [
           'Waardeert de controle die al is gedaan',
           'Stelt voor van een bron buiten het systeem naar het systeem te gaan',
@@ -318,7 +318,7 @@ export default {
       title: 'Goed genoeg om op te sturen?',
       pre: [
         {
-          q: 'Het bord zegt 78 procent en de actiegrens is 90. Het cijfer kan een paar punten afwijken. Wat betekent dat voor de actie?',
+          q: 'Het bord zegt 78 procent. Onder de 90 komt er een actie. Het cijfer kan er een paar punten naast zitten. Wat betekent dat voor de actie?',
           options: ['Eerst het cijfer repareren, want met een afwijking kun je niet goed werken', 'De actie gaat door, want ook met een paar punten erbij haal je 90 niet', 'De actie wacht tot je weet hoeveel punten de afwijking groot is', 'De actie vervalt, want de afwijking kan het cijfer ook hoger maken'],
           answer: 'De actie gaat door, want ook met een paar punten erbij haal je 90 niet',
           why: 'Een paar punten veranderen hier niets aan wat je doet. Repareren mag, maar de actie hoeft er niet op te wachten.',
@@ -329,15 +329,15 @@ export default {
           id: 'beside',
           title: 'De fout naast het besluit',
           teach: [
-            'Een cijfer hoeft niet perfect te zijn, wel goed genoeg voor wat je ermee doet. Stel: je hebt een grens van 90, en het cijfer kan 3 punten naar twee kanten afwijken.\n\nStaat er op het bord 78, dan ligt de echte waarde ergens van 75 tot 81. Die blijft eronder. Doet de fout ertoe? Nee. Staat er 91, dan is dat 88 tot 94. Het cijfer kan eronder liggen. Ja, nu doet de fout ertoe.',
-            'En een controle zonder fouten is geen bewijs. Bekijk je 20 willekeurig gekozen regels en is er geen fout bij, dan kan nog steeds tot ongeveer 14 van de 100 regels fout zijn (met 95 procent betrouwbaarheid). Meer daarover in de les Meten voordat je concludeert.',
+            'Een cijfer hoeft niet perfect te zijn, wel goed genoeg voor wat je ermee doet. Stel: je hebt een grens van 90, en het cijfer kan er 3 punten naast zitten.\n\nStaat er op het bord 78, dan is de echte waarde 75 tot 81. Die blijft eronder: de fout doet er niet toe. Staat er 91, dan is dat 88 tot 94. De echte waarde kan eronder liggen: de fout doet er wel toe.',
+            'En een controle zonder fouten is geen bewijs. Loot 20 regels, pak niet de bovenste. Is er geen fout bij, dan kunnen er in het hele bestand nog tot ongeveer 15 van de 100 fout zijn. Over ontbrekende regels zegt dit niets. Meer in de les Meten voordat je concludeert.',
           ],
           why: [
-            'Zo gaat je tijd naar de fouten die iets veranderen. Aan de andere hoef je nu niets te doen.',
+            'Zo gaat je tijd naar de fouten die iets veranderen. Aan de andere fouten hoef je nu niets te doen.',
             'Een kleine steekproef kan fouten makkelijk missen. Niets gevonden is iets anders dan niets aan de hand.',
           ],
           simpler: [
-            'Denk aan een brug van drie meter hoog. Is je vrachtwagen twee meter, dan maakt een centimeter niet uit. Is hij bijna drie meter, dan wil je het precies weten.',
+            'Denk aan een viaduct met drie meter doorrijhoogte. Is je vrachtwagen twee meter hoog, dan maakt een centimeter niet uit. Is hij bijna drie meter, dan wil je het precies weten.',
             'Denk aan appels in een kist. Je pakt er een paar en ze zijn gaaf. Dat is goed nieuws, maar er kan onderin nog een rotte liggen.',
           ],
           pictures: [{ id: 'perf.data.goodenough.range', alt: 'Tabel: bij 78 blijft het cijfer onder de grens van 90, bij 91 kan het eronder zijn.' }],
@@ -347,13 +347,13 @@ export default {
           id: 'choices',
           title: 'Vier keuzes',
           teach: [
-            'Je hebt vier keuzes. Gebruiken: de fout verandert het besluit niet. Gebruiken met een kanttekening: bruikbaar, maar de lezer moet iets weten. Eerst repareren: de fout kan het besluit omdraaien en je kunt hem herstellen. Niet meer tonen: het cijfer is niet te herstellen en stuurt mensen de verkeerde kant op.\n\nNiet meer tonen is ook een keuze. Een cijfer dat blijft hangen, blijft meewegen.',
+            'Je hebt vier keuzes. Gebruiken: de fout verandert het besluit niet. Gebruiken met een kanttekening: de lezer moet iets weten. Eerst repareren: de fout kan het besluit omdraaien en is te herstellen. Niet meer tonen: niet te herstellen, en het stuurt mensen verkeerd.\n\nAls adviseur stel je de keuze voor; wie het cijfer beheert, beslist. Niet meer tonen is ook een keuze: een cijfer dat blijft staan, blijft meewegen.',
           ],
           why: [
-            'Zonder de vier keuzes blijft het bij “de data kloppen niet”, en gebeurt er niets of alles gaat gewoon door.',
+            'Zonder de vier keuzes blijft het bij “de data kloppen niet”, en gebeurt er niets of gaat alles gewoon door.',
           ],
           simpler: [
-            'Denk aan een benzinemeter die raar doet. Je kunt erop vertrouwen, erbij onthouden dat hij hoog staat, hem laten maken, of liever de kilometers tellen.',
+            'Denk aan een benzinemeter die raar doet. Je kunt erop vertrouwen, onthouden dat hij te veel aangeeft, hem laten maken, of er niet meer op letten en de kilometers tellen.',
           ],
           ask: ['r1', 'c1'],
         },
@@ -361,7 +361,7 @@ export default {
           id: 'note',
           title: 'Een kanttekening schrijven',
           teach: [
-            'Een goede kanttekening zegt drie dingen: wat er mis kan zijn, welke kant het cijfer op wijkt en wat dat voor het besluit betekent. Bijvoorbeeld: “Korte stops ontbreken, dus de echte stilstand is hoger. Voor de keuze welke lijn we eerst aanpakken maakt dat weinig uit.”\n\nZet hem bij het cijfer zelf, niet in een bijlage. “Data kunnen onnauwkeurig zijn” helpt niemand.',
+            'Een goede kanttekening zegt drie dingen: wat er mis kan zijn, welke kant het cijfer op wijkt en wat dat voor het besluit betekent. Bijvoorbeeld: “Korte stops ontbreken, dus de echte stilstand is hoger. Lijn 3 zit al boven de grens, dus aan het besluit om hem aan te pakken verandert dat niets.”\n\nZet hem bij het cijfer zelf, niet in een bijlage. “Data kunnen onnauwkeurig zijn” helpt niemand.',
           ],
           why: [
             'De lezer beslist met wat hij ziet. Staat de waarschuwing ergens anders, dan beslist hij zonder.',
@@ -389,7 +389,7 @@ export default {
           id: 'five',
           title: 'Vijf vragen bij elk cijfer',
           teach: [
-            'Laat iemand je een cijfer zien, stel dan vijf vragen.\n\n1. Waar komt het vandaan?\n2. Wat telt mee, en wat niet?\n3. Wat ontbreekt?\n4. Welke kant op zou een fout wijken?\n5. Welk besluit hangt eraan, en zou de fout dat besluit veranderen?\n\nDit is een handige lijst uit de praktijk, niet in onderzoek getest. Stuur je zelf een cijfer naar het bord, gebruik dan de controle uit de les Wie is eigenaar van de definitie?',
+            'Laat iemand je een cijfer zien, stel dan vijf vragen.\n\n1. Waar komt het vandaan?\n2. Wat telt mee, en wat niet?\n3. Wat ontbreekt?\n4. Naar welke kant zou een fout het cijfer trekken?\n5. Welk besluit hangt eraan, en zou de fout dat besluit veranderen?\n\nDit is een handige lijst uit de praktijk, niet in onderzoek getest. Stuur je zelf een cijfer naar het bord, gebruik dan de controle uit de les Wie is eigenaar van de definitie?',
           ],
           why: [
             'De laatste vraag maakt de andere vier nuttig: een fout doet ertoe als hij verandert wat je doet.',
@@ -399,9 +399,9 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'Dit voorbeeld is verzonnen. Een onderhoudsmanager laat zien: 92 procent van het preventief onderhoud is op tijd, de grens is 90. Je ontdekt dat een klus met een verschoven datum als op tijd telt, en dat dit om ongeveer 5 van de 100 klussen gaat.',
-            ask: 'Kies een van de vier en schrijf de kanttekening.',
-            reveal: 'Eerst repareren, en tot die tijd met een kanttekening: zonder de verschoven klussen kan het cijfer rond 87 liggen, onder de grens.\n\n“Verschoven klussen tellen als op tijd, dus het echte cijfer ligt lager en mogelijk onder 90. Niets doen is daarmee niet veilig.”',
+            text: 'Dit voorbeeld is verzonnen. Een onderhoudsmanager laat zien: 92 procent van het preventief onderhoud is op tijd. Zakt het onder de 90, dan vraagt hij extra mensen. Je ontdekt dat een klus met een verschoven datum als op tijd telt, en dat dit om ongeveer 5 van de 100 klussen gaat.',
+            ask: 'Welke van de vier keuzes past, en wat zet je in de kanttekening?',
+            reveal: 'Eerst repareren: tel voortaan met de eerste geplande datum. Tot die tijd gebruik je het met een kanttekening. Waren die 5 klussen allemaal te laat, dan is het 87 en niet 92.\n\n“Klussen met een verschoven datum tellen nu als op tijd. Het echte cijfer kan rond 87 liggen, onder de grens van 90. Besluit nog niet dat er geen extra mensen nodig zijn.”',
           },
           ask: ['r4', 'c3'],
         },
@@ -411,9 +411,9 @@ export default {
         {
           kind: 'best',
           q: 'De actiegrens voor leveren op tijd is 95. Het bord zegt 96 en het cijfer kan een paar punten afwijken. Wat kun je het beste zeggen?',
-          options: ['Het cijfer zit boven de grens, dus er hoeft nu niets te gebeuren', 'Het cijfer heeft een fout, dus het is onbruikbaar voor een besluit', 'Een paar punten is weinig, dus behandel 96 als een vaste uitkomst', 'De fout kan het besluit omdraaien, dus zoek eerst uit welke kant'],
-          answer: 'De fout kan het besluit omdraaien, dus zoek eerst uit welke kant',
-          close: 'Het cijfer zit boven de grens, dus er hoeft nu niets te gebeuren',
+          options: ['Het cijfer is boven de grens, dus er hoeft niets te gebeuren', 'Het cijfer heeft een fout, dus het is onbruikbaar voor een besluit', 'Een paar punten is weinig, dus behandel 96 als een vaste uitkomst', 'De fout kan het besluit omdraaien, dus zoek uit naar welke kant'],
+          answer: 'De fout kan het besluit omdraaien, dus zoek uit naar welke kant',
+          close: 'Het cijfer is boven de grens, dus er hoeft niets te gebeuren',
           why: 'Vlak bij de grens kan een kleine fout het antwoord veranderen. Ver ervandaan had dat niet uitgemaakt.',
         },
         {
@@ -432,15 +432,15 @@ export default {
         },
         {
           q: 'Een engineer levert maten van een onderdeel, en jullie beslissen op een krappe marge. Welke vraag stel je hem?',
-          options: ['Kun je de maten nog eens nemen tot ze binnen de marge vallen?', 'Hoe groot is de meetfout als je die naast die marge legt?', 'Mag ik de maten zelf narekenen met de formule van het meetmiddel?', 'Weet je zeker dat de operator goed heeft gemeten?'],
-          answer: 'Hoe groot is de meetfout als je die naast die marge legt?',
-          why: 'Dat legt de fout naast het besluit. Opnieuw meten tot het past en iemand verdenken helpen niet.',
+          options: ['Kun je de maten nog eens nemen tot ze binnen de marge vallen?', 'Is de meetfout klein genoeg om bij die marge goed van fout te scheiden?', 'Kunnen we de marge wat ruimer zetten, zodat de maten die je nu hebt erin passen?', 'Weet je zeker dat de operator de maten van dit onderdeel wel goed heeft genomen?'],
+          answer: 'Is de meetfout klein genoeg om bij die marge goed van fout te scheiden?',
+          why: 'Dat legt de fout naast het besluit. Opnieuw meten tot het past, de marge oprekken of iemand verdenken helpt niet.',
         },
         {
           q: 'Een leverancier toont 99 procent op tijd en jij moet beslissen of je erop kunt bouwen. Welke vraag levert het meest op?',
-          options: ['Op hoeveel leveringen is dit cijfer van dit jaar gebaseerd?', 'Hebben jullie dit cijfer ook per maand?', 'Wie bij jullie heeft dit cijfer berekend en nagekeken?', 'Wat telt er mee, en welke leveringen vallen erbuiten?'],
+          options: ['Op hoeveel leveringen van dit jaar is dit cijfer gebaseerd?', 'Tellen jullie per maand op dezelfde manier?', 'Wie bij jullie heeft dit cijfer berekend en nagekeken?', 'Wat telt er mee, en welke leveringen vallen erbuiten?'],
           answer: 'Wat telt er mee, en welke leveringen vallen erbuiten?',
-          why: 'Wat buiten de telling valt, kan een hoog percentage verklaren. Aantallen en maanden zeggen daar niets over.',
+          why: 'Wat buiten de telling valt, kan een hoog percentage verklaren. Het aantal, de maanden en de rekenaar zeggen daar niets over.',
         },
       ],
       practice: [
@@ -456,7 +456,7 @@ export default {
           kind: 'match',
           pairs: [
             ['De afwijking verandert het besluit niet', 'Gebruiken'],
-            ['De lezer moet iets weten om goed te lezen', 'Gebruiken met een kanttekening'],
+            ['De lezer moet iets weten om het goed te lezen', 'Gebruiken met een kanttekening'],
             ['De fout kan het besluit omdraaien en is te herstellen', 'Eerst repareren'],
             ['Niet te herstellen en stuurt de verkeerde kant op', 'Niet meer tonen'],
           ],
@@ -465,23 +465,23 @@ export default {
         {
           kind: 'best',
           q: 'Je hebt 20 willekeurig gekozen werkbonnen nagekeken en geen fout gevonden. Wat zeg je het beste tegen de manager?',
-          options: ['We vonden niets, maar een deel van de bonnen kan nog fout zijn', 'De registratie is hiermee bewezen goed, nakijken kan stoppen', 'Twintig bonnen zegt niets, we moeten de hele stapel nakijken', 'Het percentage fouten is nul, dat kunnen we zo op het bord zetten'],
+          options: ['We vonden niets, maar een deel van de bonnen kan nog fout zijn', 'De registratie is hiermee bewezen goed, nakijken kan stoppen', 'Twintig bonnen zeggen niets, we moeten de hele stapel nakijken', 'Het percentage fouten is nul, dat kunnen we zo op het bord zetten'],
           answer: 'We vonden niets, maar een deel van de bonnen kan nog fout zijn',
-          close: 'Twintig bonnen zegt niets, we moeten de hele stapel nakijken',
+          close: 'Twintig bonnen zeggen niets, we moeten de hele stapel nakijken',
           why: 'Twintig schone bonnen is goed nieuws, geen bewijs. Of dat genoeg is, hangt af van het besluit.',
         },
         {
           q: 'Een collega meldt: “90 procent van de klachten is binnen een week opgelost.” Welke vragen helpen je beslissen of je erop kunt sturen? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Welk besluit neem je met dit percentage?', 'Welke klachten tellen niet mee?', 'Komen er klachten niet in het systeem?', 'Is het hoger dan het cijfer van vorige maand?', 'Hebben andere afdelingen ook zo’n cijfer?'],
-          answers: ['Welk besluit neem je met dit percentage?', 'Welke klachten tellen niet mee?', 'Komen er klachten niet in het systeem?'],
+          options: ['Welk besluit neem je met dit percentage?', 'Welke klachten tellen niet mee?', 'Zijn er klachten die niet in het systeem komen?', 'Is het hoger dan het cijfer van vorige maand?', 'Hebben andere afdelingen ook zo’n cijfer?'],
+          answers: ['Welk besluit neem je met dit percentage?', 'Welke klachten tellen niet mee?', 'Zijn er klachten die niet in het systeem komen?'],
           why: 'Wat meetelt, wat ontbreekt en welk besluit eraan hangt zeggen of je erop kunt sturen. Een vergelijking zegt dat niet.',
         },
       ],
       situation: {
-        scene: 'Een plantmanager wil maandag besluiten of lijn 2 extra onderhoud krijgt. Het bord zegt 89 procent beschikbaarheid, de actiegrens is 85. Je weet dat korte stops niet worden ingevoerd.',
+        scene: 'Een plantmanager wil maandag besluiten of lijn 2 extra onderhoud krijgt. Volgens het bord draaide de lijn 89 procent van de geplande tijd, berekend uit de ingevoerde stops. Onder de 85 komt er onderhoud bij. Je weet dat korte stops niet worden ingevoerd.',
         ask: 'Wat zeg je tegen hem?',
-        model: '89 lijkt boven de grens, maar korte stops staan er niet in, dus de echte waarde ligt lager. Ik weet nog niet hoeveel. Laten we deze week een halve dienst meekijken voor we maandag beslissen. Lukt dat niet, dan zet ik bij het cijfer dat het hooguit 89 is en dat lijn 2 mogelijk onder 85 zit.',
+        model: '89 lijkt boven de grens, maar korte stops staan er niet in, dus de lijn draaide minder dan dat. Ik weet nog niet hoeveel. Zullen we deze week een halve dienst meekijken voor u maandag beslist? Lukt dat niet, dan vraag ik wie het bord beheert om erbij te zetten: hooguit 89, mogelijk onder 85.',
         rubric: [
           'Legt de fout naast de grens en het besluit',
           'Zegt welke kant de fout op gaat',
@@ -538,7 +538,7 @@ export default {
           id: 'scorer',
           title: 'Ander mens, andere score',
           teach: [
-            'Verandert een score, dan kan het werk anders zijn, of de beoordelaar. Laat twee mensen dezelfde plekken los van elkaar scoren. In de tekening (een verzonnen voorbeeld) geeft beoordelaar B overal hoger dan beoordelaar A. Na een wissel van beoordelaar zegt een sprong dan weinig.\n\nTest dit in je eigen fabriek; hoe groot het verschil daar is, weet je pas na de test. Hoe je dat test, staat in de les Zeggen twee mensen hetzelfde?',
+            'Verandert een score, dan kan het werk anders zijn, of de beoordelaar. Laat twee mensen dezelfde plekken los van elkaar scoren. In de tekening (een verzonnen voorbeeld) scoort beoordelaar B overal hoger dan beoordelaar A. Na een wissel van beoordelaar zegt een sprong dan weinig.\n\nTest dit op de plek zelf; hoe groot het verschil daar is, weet je pas na de test. Hoe je dat test, staat in de les Zeggen twee mensen hetzelfde?',
             'Maak de omschrijving scherper: wat zie je bij een 2 en wat bij een 4? Oefen samen op dezelfde plek en bespreek de verschillen. Noteer bij elke score wie hem gaf.',
           ],
           why: [
@@ -549,14 +549,14 @@ export default {
             'Denk aan twee juryleden bij het schoonspringen. Geeft de een steevast hoger, dan hangt de uitslag ervan af wie er zit. Daarom spreken ze vooraf af wat een mooie sprong is.',
             'Denk aan de was sorteren. “Vies” betekent voor de een iets anders dan voor de ander, tot je samen een paar stukken bekijkt en afspreekt wat in welke mand gaat.',
           ],
-          pictures: [{ id: 'perf.data.ratings.scorers', alt: 'Liggende staven: vier werkplekken, door twee beoordelaars gescoord. Beoordelaar B geeft bij elke plek hoger.' }],
+          pictures: [{ id: 'perf.data.ratings.scorers', alt: 'Liggende staven: vier werkplekken, door twee beoordelaars gescoord. Beoordelaar B scoort bij elke plek hoger.' }],
           ask: ['r1', 'r2'],
         },
         {
           id: 'silent',
           title: 'Wie antwoordde niet',
           teach: [
-            'Bij een enquête telt wie antwoordde, maar ook wie niet. Een lage respons (het deel dat invulde) maakt de uitkomst niet vanzelf vertekend, en een hogere respons sluit vertekening niet uit. Groves liet dat in 2006 zien voor huishoudonderzoek in de VS. Dat je personeels- en klantenenquêtes zo mag lezen, is onze eigen stap.\n\nVraag daarom: wie ontbreekt, en zou die anders antwoorden? Denk aan de nachtploeg of klanten die al weg zijn.',
+            'Een lage respons (het deel dat invulde) maakt een uitkomst niet vanzelf vertekend, een hogere sluit vertekening niet uit. Ze komt wel vaak voor. Dit komt van Groves (2006), over huishoudonderzoek in de VS. Personeels- en klantenenquêtes zo lezen is onze eigen stap.\n\nVraag daarom: wie ontbreekt, en zou die anders antwoorden? Denk aan de nachtploeg of klanten die al weg zijn.',
           ],
           why: [
             'Vertekening ontstaat als de zwijgers anders denken dan de invullers. Het percentage zelf zegt niet of dat zo is.',
@@ -570,7 +570,7 @@ export default {
           id: 'talk',
           title: 'Gesprek of doel',
           teach: [
-            'Zo’n score is goed om een gesprek te openen: wat zag de auditor, wat vindt het team, wat verandert er? Als doel waarop iemand wordt afgerekend is hij zwakker. Dan gaat het lonen om de beoordelaar te kiezen, vlak voor de audit op te ruimen of tevreden klanten te vragen.\n\nMaak er pas een doel van als beoordelaars het eens zijn, de omschrijving vastligt en er iets telbaars naast staat. Meer in de les Als het cijfer het doel wordt.',
+            'Zo’n score opent goed een gesprek: wat zag de auditor, wat vindt het team, wat verandert er? Als afrekendoel is hij zwakker. Dan gaat het lonen om de beoordelaar te kiezen, vlak voor de audit op te ruimen of tevreden klanten te vragen.\n\nPraktijkregel: maak er pas een doel van als beoordelaars het eens zijn, de omschrijving vastligt en er iets telbaars naast staat. Meer in de les Als het cijfer het doel wordt.',
           ],
           why: [
             'Een oordeel is makkelijker te beïnvloeden dan een telling. Hoe meer er van afhangt, hoe meer dat gaat spelen.',
@@ -612,16 +612,16 @@ export default {
         {
           kind: 'best',
           q: 'Een klantenquête heeft een respons van 80 procent en geeft een 8,2. Wat zeg je het beste tegen de directie?',
-          options: ['Met 80 procent is de 8,2 betrouwbaar genoeg om op te sturen', 'Zonder volledige respons mag de uitkomst niet op het bord komen', 'Kijk eerst wie de 20 procent is en of die anders zou antwoorden', 'Reken voor de stille 20 procent een 8,2 mee en meld het zo'],
-          answer: 'Kijk eerst wie de 20 procent is en of die anders zou antwoorden',
+          options: ['Met 80 procent is de 8,2 betrouwbaar genoeg om op te sturen', 'Zonder volledige respons mag de uitkomst niet op het bord komen', 'Kijk eerst wie de andere 20 procent zijn en of die anders denken', 'Als de respons hoger is dan vorig jaar, kun je op de 8,2 gaan bouwen'],
+          answer: 'Kijk eerst wie de andere 20 procent zijn en of die anders denken',
           close: 'Met 80 procent is de 8,2 betrouwbaar genoeg om op te sturen',
           why: 'Een hoge respons helpt, maar sluit niets uit. Zijn juist de ontevreden klanten stil, dan is 8,2 te mooi.',
         },
         {
           kind: 'best',
           q: 'Een manager wil teamleiders een doel geven op de netheidsscore van hun eigen afdeling. Wat is het beste voorstel?',
-          options: ['Het doel invoeren en de teamleiders elkaars afdeling laten scoren', 'Eerst als gesprek gebruiken, en een doel pas als beoordelaars gelijk scoren', 'De scores niet meer bijhouden, want een oordeel is geen echt cijfer om op te sturen', 'Het doel invoeren met een hogere norm, zodat opruimen meer loont'],
-          answer: 'Eerst als gesprek gebruiken, en een doel pas als beoordelaars gelijk scoren',
+          options: ['Het doel invoeren en de teamleiders elkaars afdeling laten scoren', 'Eerst bespreken, en een doel pas als de beoordelaars het eens zijn', 'De scores schrappen, want een oordeel is geen cijfer om op te sturen', 'Het doel invoeren met een hogere norm, zodat opruimen meer loont'],
+          answer: 'Eerst bespreken, en een doel pas als de beoordelaars het eens zijn',
           close: 'Het doel invoeren en de teamleiders elkaars afdeling laten scoren',
           why: 'Zonder overeenstemming meet het doel ook wie scoorde. Elkaar scoren lost dat niet op en voegt een belang toe.',
         },
@@ -656,7 +656,7 @@ export default {
       situation: {
         scene: 'Bij een verzonnen onderdelenfabrikant is de netheidsscore van de montage van 2,8 naar 3,9 gestegen. De productiemanager wil dit maandag als succes melden. Je weet dat sinds vorige maand een andere collega scoort.',
         ask: 'Wat zeg je?',
-        model: 'Mooi als het echt beter is, en dat wil ik graag kunnen laten zien. Alleen scoorde vorige maand iemand anders. Laten we beide beoordelaars deze week dezelfde werkplekken laten scoren. Liggen ze dicht bij elkaar, dan meld je de stijging met een gerust hart. Anders melden we wat er zichtbaar is veranderd.',
+        model: 'Mooi als het echt beter is, en dat wil ik graag kunnen laten zien. Alleen scoort sinds vorige maand iemand anders. Zullen we de vorige en de nieuwe beoordelaar deze week dezelfde werkplekken laten scoren? Liggen ze dicht bij elkaar, dan kunt u de stijging melden. Anders melden we wat er zichtbaar is veranderd.',
         rubric: [
           'Vraagt wie scoorde zonder iemand te verdenken',
           'Stelt voor de twee beoordelaars te vergelijken',
@@ -667,7 +667,7 @@ export default {
             'Het team heeft hard gewerkt. Wil je dat afpakken?',
             'Voor maandag is daar geen tijd voor.',
           ],
-          model: 'Nee, hun werk wil ik juist overeind houden: een score die later onderuitgaat, pakt meer af. Voor maandag noemen we met het team twee zichtbare veranderingen, en we zeggen erbij dat iemand anders heeft gescoord. De vergelijking doen we daarna.',
+          model: 'Nee, hun werk wil ik juist overeind houden: zakt de score later weer, dan kost dat ze meer. Voor maandag noemen we met het team twee zichtbare veranderingen, en we zeggen erbij dat iemand anders heeft gescoord. De vergelijking doen we daarna.',
           rubric: [
             'Erkent het werk van het team',
             'Biedt iets dat maandag wel kan',
