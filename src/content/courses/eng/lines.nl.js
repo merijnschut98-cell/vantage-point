@@ -251,11 +251,10 @@ export default {
       said: 'Wat engineers zeggen: “Hij is star gekoppeld, er zit geen buffer in. Elk hikje bij de pers legt de hele lijn plat.” Star gekoppeld betekent: geen plek voor producten tussen de stations.',
       recall: [
         {
-          q: 'Een lijn maakt elke 30 seconden een product. Een station verderop heeft stops die meestal 5 minuten (300 seconden) duren. Voor hoeveel producten moet de buffer vóór dat station plek hebben, zodat de stations ervoor één zo’n stop kunnen doorwerken? Ga ervan uit dat die hun cyclus van 30 seconden houden.',
-          number: 10,
-          tolerance: 0.5,
-          unit: 'producten',
-          why: '5 minuten = 300 seconden; 300 / 30 = 10 producten.',
+          q: 'Een paar keer per uur staat een lijmstation ongeveer een minuut stil. De lasrobot er vlak voor is duur, en het team wil dat die tijdens zulke stops doorwerkt. Welke buffer zorgt daarvoor?',
+          options: ['Een volle buffer tussen de robot en het lijmstation', 'Lege plekken tussen het lijmstation en het volgende', 'Lege plekken tussen de robot en het lijmstation', 'Een volle buffer tussen de robot en het station ervoor'],
+          answer: 'Lege plekken tussen de robot en het lijmstation',
+          why: 'Zolang het lijmstation stilstaat, kan de robot alleen door als hij zijn producten ergens kwijt kan: lege plekken tussen die twee. Een volle buffer daar laat hem vastzitten, en een buffer ergens anders helpt andere stations.',
         },
         {
           q: 'Wat is het grootste nadeel van grote buffers tussen stations?',
@@ -960,7 +959,7 @@ export default {
             'Een rating ruim boven 12 kg, zodat er marge is',
             'Een rating van 7 kg, want het product telt zwaar mee',
             'Een rating van 5 kg, want de grijper telt',
-            'Een rating van 12 kg, op de rand',
+            'Een rating van 12 kg, zodat het draagvermogen volledig wordt benut',
           ],
           answer: 'Een rating ruim boven 12 kg, zodat er marge is',
           why: 'De payload geldt voor alles aan de flens: grijper plus product, hier 12 kg. De rating moet daar duidelijk boven liggen.',
@@ -1646,11 +1645,10 @@ export default {
       said: 'Wat engineers zeggen: “Zet er geen controleur bij, interlock het. Geen acht keer OK, dan gaat hij niet door.” Interlocken betekent: de machine laat het product pas los als de check OK is.',
       recall: [
         {
-          q: 'Een proces maakt 600 foute producten per miljoen (ppm). De eindcontrole laat er 10% van door. Hoeveel foute producten per miljoen komen bij de klant?',
-          number: 60,
-          tolerance: 1,
-          unit: 'ppm',
-          why: '10% glipt erdoor: 600 × 0,1 = 60 ppm.',
+          q: 'In een korte proef waarbij een derde van de producten de ring miste, haalde een controleur ze er allemaal uit. Op de lijn ontbreekt de ring ongeveer eens per maand. Een planner wil op deze controle vertrouwen. Wat antwoord je?',
+          options: ['Eens: de proef laat zien dat deze controleur een ontbrekende ring kan herkennen', 'Eens: met de proef is het oog van de controleur nu getraind op deze soort fout', 'Oneens: bij een fout die zo weinig voorkomt, zakt de aandacht veel verder weg', 'Oneens: na zo’n proef gaat de controleur waarschijnlijk ook goede producten afkeuren'],
+          answer: 'Oneens: bij een fout die zo weinig voorkomt, zakt de aandacht veel verder weg',
+          why: 'Een proef vol fouten houdt de controleur scherp. Op de lijn komt de fout bijna niet voor, zakt de aandacht weg en glippen er meer langs.',
         },
         {
           q: 'Welke van deze is voorkomen en niet detecteren?',
@@ -2574,7 +2572,7 @@ export default {
           options: [
             'Tussen de twee, dichter bij A want A is het grootste deel',
             'Bij B, want het zwaarste model beslist',
-            'In het midden van de twee, omdat er twee modellen zijn',
+            'In het midden van de twee, omdat beide modellen even zwaar meetellen',
             'Boven B, want de modellen tellen op',
           ],
           answer: 'Tussen de twee, dichter bij A want A is het grootste deel',
@@ -3283,11 +3281,10 @@ export default {
       said: 'Wat engineers zeggen: “Kijk naar de statussen, niet naar de snelheden. De etiketteerder valt nooit droog, dat is je beperking.” Nooit droogvallen betekent: hij wacht nooit op flessen; de beperking is de machine die de lijn begrenst.',
       recall: [
         {
-          q: 'Vier machines zijn star gekoppeld, zonder buffers, dus als er één stopt, stoppen ze allemaal. Elke machine heeft 90% beschikbaarheid, en hun stops staan los van elkaar. Drie ervan samen draaien 73% van de tijd. Wat is de beschikbaarheid van alle vier, in procent?',
-          number: 66,
-          tolerance: 1,
-          unit: '%',
-          why: '0,73 × 0,9 = 0,657, zo’n 66%.',
+          q: 'Een team berekent de lijn-OEE door de producten te tellen die de eerste machine van een lange lijn verlaten. Die machine loopt vaak vooruit op de rest. Kun je dat cijfer vertrouwen?',
+          options: ['Ja, want de producten voor de hele lijn moeten eerst door die ene machine heen komen', 'Ja, want de snelste machine laat zien wat de lijn als geheel kan produceren', 'Nee, want de lijn-OEE hoort het gemiddelde te zijn van de scores van de losse machines', 'Nee, want wat daar geteld is, kan verderop nog blijven hangen of worden afgekeurd'],
+          answer: 'Nee, want wat daar geteld is, kan verderop nog blijven hangen of worden afgekeurd',
+          why: 'Producten die aan het begin geteld zijn, kunnen nog als voorraad in de lijn staan of later worden afgekeurd, dus ze zeggen weinig over wat de lijn aflevert. Tel aan het eind van de lijn of bij de bottleneck, tegen de ideale cyclus van de bottleneck.',
         },
         {
           q: 'Een station op een geautomatiseerde lijn is het grootste deel van de tijd “blocked”. Wat betekent dat?',
@@ -3933,11 +3930,10 @@ export default {
       said: 'Wat engineers zeggen: “Ga geen puinhoop automatiseren. Eerst het proces stabiel, dan praten we over robots.” Stabiel betekent: het maakt voorspelbaar goede producten, zonder veel afkeur of storingen.',
       recall: [
         {
-          q: 'Een automatiseringsproject kost € 240.000 en bespaart netto € 80.000 per jaar (na de eigen kosten van de cel). Wat is de terugverdientijd, in jaren?',
-          number: 3,
-          tolerance: 0.1,
-          unit: 'jaar',
-          why: '€ 240.000 / € 80.000 = 3 jaar.',
+          q: 'Een engineer stelt een cel voor die zich in ongeveer acht jaar terugverdient. Het product wordt nog heel lang gemaakt, dus ze rekent op een vlot ja. Wat zeg je haar?',
+          options: ['Reken op weerstand, want een bedrijf wil zijn geld een flink stuk eerder terugzien', 'Reken op een ja, want de cel heeft zich ruim vóór het einde van het product terugbetaald', 'Reken op een ja, want de besparing op arbeid loopt na het terugverdienen jaren door', 'Reken op weerstand, want bij een lange productlevensduur is een terugverdientijd te onzeker'],
+          answer: 'Reken op weerstand, want een bedrijf wil zijn geld een flink stuk eerder terugzien',
+          why: 'Terugverdienen voordat het product stopt is op zich niet genoeg: bedrijven willen hun geld vaak binnen een paar jaar terug, dus acht jaar stuit waarschijnlijk op weerstand. De uitgespaarde arbeid is juist het grootste deel van een terugverdientijd.',
         },
         {
           q: 'Een fabriek overweegt een nieuwe robotcel. Welke situatie pleit het sterkst tegen nu automatiseren?',
