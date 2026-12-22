@@ -88,11 +88,11 @@ export default {
         lesson: 'eng.fluids.friction',
         quote: 'Roughness is the height of the bumps on the inside wall.'
       },
-      q: 'The pump of a new stainless line cannot reach the design flow. The inside of the welds turned out rough and crusty because no shielding gas was used when welding. How do these welds cost flow?',
-      options: ['The welds make the liquid thicker along the wall, so its viscosity goes up and the same flow loses more pressure', 'The welds raise the wall roughness and with it the friction factor, so the same flow loses more pressure', 'The welds hardly count, since drawn stainless is smooth, so the lost flow has to come from a weak pump', 'The welds add friction in laminar flow, not in turbulent flow, so here the lost pressure comes from the bends'],
+      q: 'The pump of a new stainless line cannot reach the design flow. The inside of the welds turned out rough and crusty because no shielding gas was used when welding. Why do these welds cost flow?',
+      options: ['The welds make the liquid more viscous at the wall, so the friction factor and the pressure loss go up', 'The welds raise the wall roughness and with it the friction factor, so the same flow loses more pressure', 'The welds raise the wall roughness, but stainless is so smooth that a few welds hardly count, so check the pump', 'The welds raise the wall roughness, but that counts in laminar flow and not in turbulent flow, so look at the bends'],
       answer: 'The welds raise the wall roughness and with it the friction factor, so the same flow loses more pressure',
       why: 'Roughness is the height of the bumps on the inside wall. At the same bore, a higher roughness raises the friction factor, so the same flow loses more pressure. Drawn stainless is among the smoothest pipes there is; rough welds undo that, and in a food line they also hold product, which is a hygiene problem.',
-      hint: 'Think of what sets the friction factor besides the Reynolds number.'
+      hint: 'Think about what the pump has to overcome and what that depends on.'
     },
     {
       id: 'b6',
@@ -505,10 +505,10 @@ export default {
         quote: 'A plate heat exchanger is a stack of thin corrugated plates with rubber gaskets: compact, efficient, easy to open and clean; common in food and building services, but limited in pressure and sensitive to particles.'
       },
       q: 'A dairy needs a heat exchanger for a clean, low-pressure product that can be opened quickly for cleaning and inspection. What is the usual choice, and why?',
-      options: ['A shell and tube exchanger, because its tube bundle is the quickest of all to open and inspect', 'A shell and tube exchanger, because it takes high pressure and so is the safe choice for food', 'A finned air cooler, because its open surface can be rinsed and inspected without opening anything', 'A plate exchanger, because its gasketed plates come apart, so each surface can be checked'],
-      answer: 'A plate exchanger, because its gasketed plates come apart, so each surface can be checked',
+      options: ['A shell and tube exchanger, because its bundle slides out, so each surface is seen sooner than with plates', 'A shell and tube exchanger, because it is built stronger, which matters more for food than quick opening', 'A plate exchanger, because it is compact and efficient, and a smaller unit is also quicker to see inside', 'A plate exchanger, because its gasketed plates come apart, so that each surface can be reached and checked'],
+      answer: 'A plate exchanger, because its gasketed plates come apart, so that each surface can be reached and checked',
       why: 'A plate exchanger is a stack of thin plates with gaskets: compact, efficient and easy to open and clean, which suits food. It is limited in pressure and sensitive to particles; for high pressure, high temperature or a dirty stream, a shell and tube exchanger is the usual choice.',
-      hint: 'Here opening and inspecting matter more than standing up to pressure.'
+      hint: 'Think about what you can reach in each type once it is open.'
     },
     {
       id: 'b27',

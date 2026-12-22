@@ -29,7 +29,7 @@ export default {
       level: 1,
       source: { lesson: "eng.flow.takt", quote: "Takt is set by demand, not by the machine." },
       q: "A line has a takt of 1.5 minutes per unit and 270 net minutes in the shift. How many units must it deliver per shift to keep up with the customer?",
-      options: ["147 units", "160 units", "180 units", "405 units"],
+      options: ["108 units", "160 units", "180 units", "405 units"],
       answer: "180 units",
       why: "Takt is the available time divided by demand, so demand = available time / takt = 270 / 1.5 = 180 units per shift. The customer sets the pace; the speed of the machines does not come into it.",
     },

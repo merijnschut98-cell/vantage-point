@@ -241,7 +241,7 @@ export default {
       level: 1,
       source: { lesson: 'eng.power.drives', quote: 'A variable frequency drive (VFD, also called inverter or frequency converter) changes the frequency, and so the speed, smoothly.' },
       q: 'A conveyor belt driven by a motor on a VFD runs at 1.2 m/s at 50 Hz. A delicate product needs exactly half of that speed, 0.6 m/s. Ignoring slip, to what frequency must the VFD be set?',
-      options: ['12.5 Hz', '25 Hz', '35 Hz', '100 Hz'],
+      options: ['12.5 Hz', '25 Hz', '30 Hz', '100 Hz'],
       answer: '25 Hz',
       why: 'Half the speed needs half the frequency: 50 / 2 = 25 Hz. A VFD changes the speed smoothly and in proportion to the frequency; the slip makes the real speed a little lower, so the belt speed is worth a check after setting.',
     },

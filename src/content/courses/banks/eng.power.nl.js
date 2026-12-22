@@ -241,7 +241,7 @@ export default {
       level: 1,
       source: { lesson: 'eng.power.drives', quote: 'Een frequentieregelaar (VFD, ook omvormer) verandert de frequentie en daarmee het toerental, traploos.' },
       q: 'Een transportband wordt aangedreven door een motor op een frequentieregelaar en loopt op 50 Hz met 1,2 m/s. Een kwetsbaar product vraagt precies de helft van die snelheid, 0,6 m/s. Zonder slip gerekend, op welke frequentie moet de regelaar staan?',
-      options: ['12,5 Hz', '25 Hz', '35 Hz', '100 Hz'],
+      options: ['12,5 Hz', '25 Hz', '30 Hz', '100 Hz'],
       answer: '25 Hz',
       why: 'De helft van de snelheid vraagt de helft van de frequentie: 50 / 2 = 25 Hz. Een frequentieregelaar verandert het toerental traploos en evenredig met de frequentie; door de slip is het echte toerental iets lager, dus de bandsnelheid is na het instellen een controle waard.',
     },

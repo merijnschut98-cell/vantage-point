@@ -29,7 +29,7 @@ export default {
       level: 1,
       source: { lesson: "eng.flow.takt", quote: "Takt hangt af van de vraag, niet van de machine." },
       q: "Een lijn heeft een takt van 1,5 minuut per product en 270 netto minuten in de dienst. Hoeveel producten moet hij per dienst leveren om de klant bij te houden?",
-      options: ["147 producten", "160 producten", "180 producten", "405 producten"],
+      options: ["108 producten", "160 producten", "180 producten", "405 producten"],
       answer: "180 producten",
       why: "Takt is de beschikbare tijd gedeeld door de vraag, dus vraag = beschikbare tijd / takt = 270 / 1,5 = 180 producten per dienst. De klant bepaalt het tempo; de snelheid van de machines doet er niet toe.",
     },

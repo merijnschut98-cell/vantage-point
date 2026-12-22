@@ -88,11 +88,11 @@ export default {
         lesson: 'eng.fluids.friction',
         quote: 'Wandruwheid (roughness) is de hoogte van de oneffenheden op de binnenwand.'
       },
-      q: 'De pomp van een nieuwe rvs-leiding haalt het ontwerpdebiet niet. De binnenkant van de lassen bleek ruw en korstig omdat er bij het lassen geen beschermgas is gebruikt. Hoe kosten deze lassen debiet?',
-      options: ['De lassen maken de vloeistof langs de wand dikker, dus de viscositeit stijgt en hetzelfde debiet verliest meer druk', 'De lassen verhogen de wandruwheid en daarmee de wrijvingsfactor, dus hetzelfde debiet verliest meer druk', 'De lassen tellen amper mee, want getrokken rvs is glad, dus het verloren debiet moet van een zwakke pomp komen', 'De lassen geven wrijving bij laminaire stroming, niet bij turbulente, dus hier komt het drukverlies van de bochten'],
+      q: 'De pomp van een nieuwe rvs-leiding haalt het ontwerpdebiet niet. De binnenkant van de lassen bleek ruw en korstig omdat er bij het lassen geen beschermgas is gebruikt. Waardoor gaat door deze lassen debiet verloren?',
+      options: ['De lassen maken de vloeistof langs de wand stroperiger, dus stijgt de wrijvingsfactor en het drukverlies', 'De lassen verhogen de wandruwheid en daarmee de wrijvingsfactor, dus hetzelfde debiet verliest meer druk', 'De lassen verhogen de wandruwheid, maar rvs is zo glad dat een paar lassen amper meetellen, dus zoek bij de pomp', 'De lassen verhogen de wandruwheid, maar die telt bij laminaire stroming en niet bij turbulente, dus kijk naar de bochten'],
       answer: 'De lassen verhogen de wandruwheid en daarmee de wrijvingsfactor, dus hetzelfde debiet verliest meer druk',
       why: 'Wandruwheid is de hoogte van de oneffenheden op de binnenwand. Bij dezelfde doorsnede geeft een hogere ruwheid een hogere wrijvingsfactor, dus hetzelfde debiet verliest meer druk. Getrokken rvs is een van de gladste buizen die er zijn; ruwe lassen maken dat ongedaan, en in een voedingsleiding houden ze ook product vast, wat een hygiëneprobleem is.',
-      hint: 'Denk aan wat naast het Reynoldsgetal de wrijvingsfactor bepaalt.'
+      hint: 'Bedenk wat de pomp moet overwinnen en waar dat van afhangt.'
     },
     {
       id: 'b6',
@@ -505,10 +505,10 @@ export default {
         quote: 'Een platenwarmtewisselaar is een pakket dunne, geprofileerde platen met rubberen pakkingen: compact, efficiënt, makkelijk open te maken en te reinigen; veel in voeding en installatietechniek, maar beperkt in druk en gevoelig voor deeltjes.'
       },
       q: 'Een zuivelfabriek heeft een warmtewisselaar nodig voor een schoon product bij lage druk, die snel open kan voor reiniging en inspectie. Wat is de gebruikelijke keuze, en waarom?',
-      options: ['Een pijpenbundelwisselaar, want zijn bundel pijpen is van alle typen het snelst te openen en te inspecteren', 'Een pijpenbundelwisselaar, want hij kan hoge druk aan en is daarom de veilige keuze voor voeding', 'Een luchtkoeler met lamellen, want het open oppervlak is te spoelen en te bekijken zonder iets te openen', 'Een platenwisselaar, want zijn platen met pakkingen gaan uit elkaar, dus elk oppervlak is te controleren'],
-      answer: 'Een platenwisselaar, want zijn platen met pakkingen gaan uit elkaar, dus elk oppervlak is te controleren',
+      options: ['Een pijpenbundelwisselaar, want zijn bundel trek je uit de mantel, dus elk oppervlak is sneller te zien dan bij platen', 'Een pijpenbundelwisselaar, want hij is steviger gebouwd, en dat telt bij voeding zwaarder dan snel open kunnen', 'Een platenwisselaar, want hij is compact en efficiënt, en een kleiner apparaat is ook sneller van binnen te zien', 'Een platenwisselaar, want zijn platen met pakkingen gaan uit elkaar, dus je kunt daarna elk oppervlak controleren'],
+      answer: 'Een platenwisselaar, want zijn platen met pakkingen gaan uit elkaar, dus je kunt daarna elk oppervlak controleren',
       why: 'Een platenwisselaar is een pakket dunne platen met pakkingen: compact, efficiënt en makkelijk open te maken en te reinigen, wat past bij voeding. Hij is beperkt in druk en gevoelig voor deeltjes; bij hoge druk, hoge temperatuur of een vuile stroom is een pijpenbundelwisselaar de gebruikelijke keuze.',
-      hint: 'Hier telt openen en inspecteren zwaarder dan bestand zijn tegen druk.'
+      hint: 'Bedenk wat je van elk type kunt bereiken als het open is.'
     },
     {
       id: 'b27',
