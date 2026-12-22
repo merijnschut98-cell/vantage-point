@@ -22,6 +22,7 @@ Every `Agent` call carries an explicit `model` (`haiku`, `sonnet`, `opus` or `fa
 - Resuming with SendMessage has no model parameter; if the model matters, start a fresh agent with `model`.
 - Agents at once: on the Max plan 3 to 4 agents at once (Merijn, 11 Dec, after six hit the 5-hour limit; earlier "several", 10 Dec), as long as they touch different files; on the Pro plan one at a time (Merijn, 4 Dec: the usage limit ran out too fast with three). Each agent works in its own worktree. When an agent stops on the limit, resume it with SendMessage instead of starting a fresh one, so it does not re-read everything.
 - Safety net: `.claude/settings.json` sets `CLAUDE_CODE_SUBAGENT_MODEL=sonnet`, so a forgotten model falls back to Sonnet. It does not replace passing `model`.
+- Model versions (Merijn, 22 Dec): `opus` means Opus 5.6 and `sonnet` means Sonnet 5.6, the new standards for subagents. The Agent tool takes only the family names, which resolve to the newest version; check a builder's commit trailer if in doubt.
 - When an agent finishes, add one line to `docs/superpowers/plans/model-ledger.md` (date, task, model, tool uses, duration, tokens, outcome).
 
 ## Standing rules for this repo
