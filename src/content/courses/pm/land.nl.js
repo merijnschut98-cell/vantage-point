@@ -290,16 +290,16 @@ export default {
       said: 'Wat je hoort in projecten: “Standaardwerk? Dan worden we robots. Iedereen heeft zijn eigen manier, en die werkt prima.”',
       recall: [
         {
-          q: 'Na het spuitgieten moet elk onderdeel 135 seconden afkoelen voordat de volgende stap het kan pakken. De takt is 45 seconden, en er zit altijd één onderdeel in de matrijs. Hoeveel stuks vormen het standaard onderhanden werk voor deze stap, koelrek en matrijs samen?',
+          q: 'Na het spuitgieten moet elk onderdeel 200 seconden afkoelen voordat de volgende stap het kan pakken. De takt is 40 seconden, en er zit altijd één onderdeel in de matrijs. Hoeveel stuks vormen het standaard onderhanden werk voor deze stap, koelrek en matrijs samen?',
           options: [
-            '2 stuks',
-            '3 stuks',
             '4 stuks',
             '5 stuks',
+            '6 stuks',
+            '7 stuks',
           ],
-          answer: '4 stuks',
+          answer: '6 stuks',
           hint: 'Stel je de stap op één moment voor: waar kan een onaf stuk liggen, en hoeveel passen er op elke plek?',
-          why: '135 / 45 = 3 stuks die afkoelen, plus 1 in de matrijs = 4 stuks. Minder en de volgende stap wacht; meer verbergt alleen problemen.',
+          why: '200 / 40 = 5 stuks die afkoelen, plus 1 in de matrijs = 6 stuks. Minder en de volgende stap wacht; meer verbergt alleen problemen.',
         },
         {
           q: 'Een blad bij het station geeft de stappen in volgorde, maar nog geen tempo of voorraadregel. Welke drie elementen horen volgens het Lean Enterprise Institute samen bij standaardwerk?',
@@ -514,16 +514,16 @@ export default {
           why: 'Alleen iemand op O traint met Job Instruction. U haalt de standaardtijd maar is nog geen trainer; de teamleider hoeft de taak zelf niet te beheersen.',
         },
         {
-          q: 'Een lijn heeft 7 stations. Volgens de regel van drie wil je per station drie mensen op L of hoger. Nu zijn er 13 van zulke kwalificaties, en geen station heeft er meer dan drie. Hoeveel kwalificaties moet je er nog bij trainen?',
+          q: 'Een lijn heeft 9 stations. Volgens de regel van drie wil je per station drie mensen op L of hoger. Nu zijn er 17 van zulke kwalificaties, en geen station heeft er meer dan drie. Hoeveel kwalificaties moet je er nog bij trainen?',
           options: [
             '1 kwalificatie',
-            '6 kwalificaties',
-            '8 kwalificaties',
-            '21 kwalificaties',
+            '10 kwalificaties',
+            '27 kwalificaties',
+            '44 kwalificaties',
           ],
-          answer: '8 kwalificaties',
+          answer: '10 kwalificaties',
           hint: 'Begin bij wat de regel van de hele lijn vraagt, en kijk dan wat je al hebt.',
-          why: '7 × 3 = 21 nodig; 21 − 13 = 8 erbij.',
+          why: '9 × 3 = 27 nodig; 27 − 17 = 10 erbij.',
         },
         {
           q: 'Het hoofdkantoor wil de vaardigheidsmatrix van je cel voortaan alleen digitaal in het HR-systeem bijhouden. Wat is je beste argument om hem ook op de vloer te houden?',
@@ -938,7 +938,7 @@ export default {
           options: [
             'Kotter heeft acht stappen voor de organisatie, ADKAR vijf stappen die één persoon doorloopt',
             'Kotter is bedoeld voor de werkvloer en ADKAR voor het management',
-            'ADKAR heeft acht stappen voor de hele organisatie en Kotter vijf stappen die één mens doorloopt',
+            'ADKAR heeft acht stappen voor de hele organisatie en Kotter vijf stappen die één persoon doorloopt',
             'Kotter gaat over weerstand en ADKAR over de communicatie',
           ],
           answer: 'Kotter heeft acht stappen voor de organisatie, ADKAR vijf stappen die één persoon doorloopt',
@@ -1640,16 +1640,16 @@ export default {
       said: 'Wat je hoort in projecten: “Het ging echt goed toen jij er was. Toen kwam de zomer en ja, je weet hoe het gaat.”',
       recall: [
         {
-          q: 'De leverbetrouwbaarheid ging van 72% naar 90% en zakte daarna naar 81%. Welk percentage van de verbetering (de stijging van 72% naar 90%) is verloren?',
+          q: 'De leverbetrouwbaarheid ging van 60% naar 80% en zakte daarna naar 68%. Welk percentage van de verbetering (de stijging van 60% naar 80%) is verloren?',
           options: [
-            '9%',
-            '10%',
-            '50%',
-            '90%',
+            '12%',
+            '15%',
+            '40%',
+            '60%',
           ],
-          answer: '50%',
+          answer: '60%',
           hint: 'Bepaal eerst wat het geheel is waar het verloren stuk bij hoort.',
-          why: 'De verbetering was 18 punten; 9 punten verloren; 9 / 18 = 50%.',
+          why: 'De verbetering was 20 punten; 12 punten verloren; 12 / 20 = 60%.',
         },
         {
           q: 'De klant wil bij de overdracht afspreken: “bel ons maar als het misgaat”. Waarom spreek je liever vooraf een trigger af om terug te komen?',
@@ -2761,12 +2761,12 @@ export default {
         {
           q: 'Na een project levert de review vier voorstellen op. Welk leerpunt is het bruikbaarst?',
           options: [
-            '“Meetblad bovenaan de omstelchecklist; eigenaar: teamleider”',
+            '“Het meetblad staat bovenaan de omstellijst; eigenaar: teamleider”',
             '“De communicatie met de werkvloer moet de volgende keer echt beter”',
             '“We moeten de mensen eerder bij de verandering betrekken”',
             '“Iedereen moet zich meer eigenaar voelen van het resultaat”',
           ],
-          answer: '“Meetblad bovenaan de omstelchecklist; eigenaar: teamleider”',
+          answer: '“Het meetblad staat bovenaan de omstellijst; eigenaar: teamleider”',
           why: 'Concreet, uitvoerbaar en met een eigenaar. De andere drie zijn waar, maar te vaag om iets aan de standaard, de checklist of het rooster te veranderen.',
         },
         {
@@ -2947,7 +2947,7 @@ export default {
           q: 'Regio Oost wil meedoen met de gereedheidscheck, maar heeft geen lokale eigenaar. Wat is de beste aanpak?',
           options: [
             'Eerst een eigenaar regelen; tot die er is, wacht de uitrol daar',
-            'Toch alvast starten; de eigenaar komt vanzelf boven als het werkt',
+            'Toch alvast starten; de eigenaar komt vanzelf bovendrijven als het werkt',
             'De teamleider van de modellijn tijdelijk eigenaar maken',
             'Het projectteam het daar laten draaien tot er iemand is',
           ],

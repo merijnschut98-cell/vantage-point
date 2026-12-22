@@ -287,16 +287,16 @@ export default {
       said: 'What you hear in projects: “Standardised work? Then we become robots. Everyone has their own way, and it works fine.”',
       recall: [
         {
-          q: 'After injection moulding, each part must cool for 135 seconds before the next step can handle it. Takt is 45 seconds, and one part is always in the mould. How many parts make up the standard work-in-process for this step, cooling rack and mould together?',
+          q: 'After injection moulding, each part must cool for 200 seconds before the next step can handle it. Takt is 40 seconds, and one part is always in the mould. How many parts make up the standard work-in-process for this step, cooling rack and mould together?',
           options: [
-            '2 parts',
-            '3 parts',
             '4 parts',
             '5 parts',
+            '6 parts',
+            '7 parts',
           ],
-          answer: '4 parts',
+          answer: '6 parts',
           hint: 'Picture the station at one moment: where can an unfinished part be, and how many fit in each place?',
-          why: '135 / 45 = 3 parts cooling, plus 1 in the mould = 4 parts. Fewer and the next step waits; more only hides problems.',
+          why: '200 / 40 = 5 parts cooling, plus 1 in the mould = 6 parts. Fewer and the next step waits; more only hides problems.',
         },
         {
           q: 'A sheet at the station gives the steps in order, but no pace or stock rule yet. Which three elements belong together in standardised work, according to the Lean Enterprise Institute?',
@@ -508,16 +508,16 @@ export default {
           why: 'Only someone at O trains with Job Instruction. U meets the standard time but is not yet a trainer; the team leader does not have to master the task themselves.',
         },
         {
-          q: 'A line has 7 stations. Under the rule of three you want three people at L or higher per station. There are now 13 such qualifications, and no station has more than three. How many more qualifications must you train?',
+          q: 'A line has 9 stations. Under the rule of three you want three people at L or higher per station. There are now 17 such qualifications, and no station has more than three. How many more qualifications must you train?',
           options: [
             '1 qualification',
-            '6 qualifications',
-            '8 qualifications',
-            '21 qualifications',
+            '10 qualifications',
+            '27 qualifications',
+            '44 qualifications',
           ],
-          answer: '8 qualifications',
+          answer: '10 qualifications',
           hint: 'Start from what the rule asks of the whole line, then look at what you already have.',
-          why: '7 × 3 = 21 needed; 21 − 13 = 8 more.',
+          why: '9 × 3 = 27 needed; 27 − 17 = 10 more.',
         },
         {
           q: 'Head office wants to keep your cell’s skills matrix only digitally in the HR system from now on. What is your best argument for keeping it on the floor too?',
@@ -1634,16 +1634,16 @@ export default {
       said: 'What you hear in projects: “It went really well while you were here. Then summer came and, well, you know how it goes.”',
       recall: [
         {
-          q: 'On-time delivery went from 72% to 90%, then dropped to 81%. What percentage of the gain (the rise from 72% to 90%) was lost?',
+          q: 'On-time delivery went from 60% to 80%, then dropped to 68%. What percentage of the gain (the rise from 60% to 80%) was lost?',
           options: [
-            '9%',
-            '10%',
-            '50%',
-            '90%',
+            '12%',
+            '15%',
+            '40%',
+            '60%',
           ],
-          answer: '50%',
+          answer: '60%',
           hint: 'First decide what the whole is that the lost part belongs to.',
-          why: 'Gain was 18 points; 9 points lost; 9 / 18 = 50%.',
+          why: 'Gain was 20 points; 12 points lost; 12 / 20 = 60%.',
         },
         {
           q: 'At the handover the client proposes: “just call us if it goes wrong”. Why do you prefer to agree a trigger up front for coming back?',
@@ -2740,12 +2740,12 @@ export default {
         {
           q: 'After a project the review produces four proposals. Which learning point is the most usable?',
           options: [
-            '“Measuring sheet tops the changeover checklist; owner: team leader”',
+            '“The measuring sheet opens the changeover list; owner: team leader”',
             '“Communication with the shop floor must really be a lot better next time”',
             '“We must involve the people in the change a lot earlier on”',
             '“Everyone must feel a stronger ownership of the result itself”',
           ],
-          answer: '“Measuring sheet tops the changeover checklist; owner: team leader”',
+          answer: '“The measuring sheet opens the changeover list; owner: team leader”',
           why: 'Concrete, doable and with an owner. The other three are true, but too vague to change anything in the standard, the checklist or the timetable.',
         },
         {
