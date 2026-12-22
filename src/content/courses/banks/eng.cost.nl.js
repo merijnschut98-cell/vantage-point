@@ -40,7 +40,7 @@ export default {
       level: 2,
       source: { lesson: "eng.cost.hourrate", quote: "afschrijving, rente en ruimte liggen per jaar vast; energie en slijtage gaan mee met de draaiuren" },
       q: "Een planner zegt: \"Als we deze draaibank in twee ploegen draaien in plaats van één, halveert zijn uurtarief.\" De machine zelf verandert niet. Wat is een verstandige reactie?",
-      options: ["Het halveert: de jaarkosten van de machine worden over twee keer zoveel uren verdeeld, dus het tarief wordt de helft","Het blijft gelijk: een tarief is een prijs per uur, dus het hangt niet af van het aantal gedraaide uren","Het daalt met minder dan de helft: vaste jaarkosten gaan over meer uren, maar een draaiuur kost evenveel","Het stijgt, want een tweede ploeg laat de machine sneller slijten en dat weegt zwaarder dan het verdelen van kosten"],
+      options: ["Het halveert: de jaarkosten van de machine worden over twee keer zoveel uren verdeeld, dus het tarief wordt de helft","Het blijft gelijk: een tarief is een prijs per uur, dus het hangt niet af van het aantal gedraaide uren","Het stijgt, want een tweede ploeg laat de machine sneller slijten en dat weegt zwaarder dan het verdelen van kosten","Het daalt met minder dan de helft: vaste jaarkosten gaan over meer uren, maar een draaiuur kost evenveel"],
       answer: "Het daalt met minder dan de helft: vaste jaarkosten gaan over meer uren, maar een draaiuur kost evenveel",
       why: "Afschrijving, rente en ruimte zijn jaarbedragen, dus ze verdelen zich over twee keer zoveel uren. Energie, slijtage en gereedschap worden per draaiuur betaald en worden niet minder. Een deel van het tarief halveert en een deel blijft, dus het tarief daalt met minder dan de helft.",
     },
