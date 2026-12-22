@@ -96,11 +96,16 @@ export default {
       "said": "What IT says: “That terminal is in a different subnet from the historian, so it goes through the firewall. Who requested that rule?”",
       "recall": [
         {
-          "q": "A subnet is 192.168.10.0/24. How many addresses can be used for devices?",
-          "number": 254,
-          "tolerance": 0.5,
-          "unit": "addresses",
-          "why": "With /24 only the last number varies: 2⁸ = 256 addresses; take away the first (network address) and the last (broadcast address) and 254 are left."
+          "q": "A machine builder wants to check your filler from their own office, over the ordinary internet. The filler has the address 192.168.10.40. Their engineer asks whether typing that in will work. What do you answer?",
+          "options": [
+            "Yes: the switch beside the filler passes messages from outside on to that number",
+            "No: numbers like this one belong inside your firm and lead nowhere on the internet",
+            "No: their laptop first needs a number that also starts with 192.168.10, to match",
+            "Yes: a device number is unique, so the internet can deliver to it even from far away"
+          ],
+          "answer": "No: numbers like this one belong inside your firm and lead nowhere on the internet",
+          "hint": "Look at how the address begins, and at where their computer is.",
+          "why": "Addresses that start with 192.168 are private: they work inside the company network, not on the internet. Many companies use the same numbers, so a visitor from outside needs another, secured way in."
         },
         {
           "q": "What does DNS do?",
@@ -1024,12 +1029,16 @@ export default {
           "why": "The hypervisor (such as VMware ESXi or Hyper-V) divides processor, memory and disk among the VMs."
         },
         {
-          "q": "Twelve VMs run spread evenly over three physical servers. One server fails and nothing is set up to move VMs automatically. How many VMs are down?",
-          "number": 4,
-          "tolerance": 0.5,
-          "unit": "VMs",
-          "hint": "Count only the VMs that run on the failed server.",
-          "why": "Per server 12 / 3 VMs; those on the failed server stay down until someone starts them by hand on another server."
+          "q": "A plant has one physical server. IT proposes to run a second, identical MES on it as a standby VM. Does that protect the line if the server’s mainboard dies?",
+          "options": [
+            "Yes: the standby has its own operating system, so it stays up when the first one drops",
+            "No: a VM is tied to the server it was made on, so a copy of it would not start up",
+            "No: the two copies live in the same box, so that one failure stops them together",
+            "Yes: the hypervisor moves the work over to the standby when a part gives out"
+          ],
+          "answer": "No: the two copies live in the same box, so that one failure stops them together",
+          "hint": "Ask yourself where the standby actually runs.",
+          "why": "Virtual is not duplicated: both VMs depend on the same physical server and stop together when it fails. Spare capacity needs a second physical server that can take over."
         },
         {
           "q": "Why does the system that drives the line directly usually still sit on-prem?",
@@ -1905,12 +1914,16 @@ export default {
           "why": "The column points to the primary key of another table."
         },
         {
-          "q": "The stop table holds per stop: stop number, machine number, order number, start time, minutes and reason. Order 50021 had 6 stops, all booked on Press 3 (M-0317), but the order really ran on Press 4 (M-0322). How many rows do you have to change?",
-          "number": 6,
-          "tolerance": 0.1,
-          "unit": "rows",
-          "hint": "Renaming a press touches the machine table. Here the machine number itself is wrong: where is it stored for each stop?",
-          "why": "The machine number is a foreign key in every stop row, so all 6 stop rows change from M-0317 to M-0322. The machine table stays as it is. A rename, by contrast, changes only one row in the machine table."
+          "q": "The stop table refers to each operator by staff number. A shift leader wants every stop row to hold the operator’s mobile number as well, typed in with the stop. What is your view?",
+          "options": [
+            "Poor idea: once someone gets a new phone, older rows go on showing the dead number",
+            "Poor idea: a column may not repeat a value, so a second stop by one person is refused",
+            "Good idea: the database renews the older copies by itself when a new number is typed",
+            "Good idea: the copies in the rows act as a backup if the staff table is damaged"
+          ],
+          "answer": "Poor idea: once someone gets a new phone, older rows go on showing the dead number",
+          "hint": "Picture the stop table a year from now.",
+          "why": "Each piece of data belongs in one place: the mobile number goes in the staff table, and the staff number in the stop row leads to it. Copied into many rows, it leaves old versions behind."
         },
         {
           "q": "Why does a database refuse “about 10” in a column for minutes?",
@@ -2811,12 +2824,16 @@ export default {
           "why": "The application layer holds the business rules. The screen shows, the database stores."
         },
         {
-          "q": "A plant has two MES servers. Server A serves three lines, with 8 terminals per line; server B serves two lines, with 6 terminals per line. Server A fails; every terminal is still switched on. How many terminals can no longer report?",
-          "number": 24,
-          "tolerance": 0.1,
-          "unit": "terminals",
-          "hint": "Which terminals send their requests to server A? Being switched on doesn’t help them.",
-          "why": "Only the clients of server A are hit, but all of them: 3 lines × 8 = 24 terminals. The 12 terminals on server B keep working."
+          "q": "The only MES server has failed. The line terminals still light up, but nothing gets through. A manager says: hand out the spare tablets, they are charged and open the same MES in their browser. Will that get reporting going?",
+          "options": [
+            "Yes: a charged tablet holds a copy of the MES, so it can take in reports without help",
+            "Yes: the spare tablets make a new connection, which brings the server back up",
+            "No: reports are kept on the old terminals, so a spare tablet would start empty",
+            "No: a spare tablet also has to ask that server, and nothing is there to answer it"
+          ],
+          "answer": "No: a spare tablet also has to ask that server, and nothing is there to answer it",
+          "hint": "Ask what a tablet does with a report once you tap OK.",
+          "why": "A tablet is a client: it sends a request and the server does the work. With the only server down, no client gets an answer, however full its battery is."
         },
         {
           "q": "On line 2 all operators log in with the same account “line2”. What is the main problem?",

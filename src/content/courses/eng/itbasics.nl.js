@@ -96,11 +96,16 @@ export default {
       "said": "Wat IT zegt: “Die terminal zit in een ander subnet dan de historian, dus het loopt via de firewall. Wie heeft die regel aangevraagd?”",
       "recall": [
         {
-          "q": "Een subnet is 192.168.10.0/24. Hoeveel adressen zijn er bruikbaar voor apparaten?",
-          "number": 254,
-          "tolerance": 0.5,
-          "unit": "adressen",
-          "why": "Bij /24 varieert alleen het laatste getal: 2⁸ = 256 adressen; min het eerste (netwerkadres) en het laatste (broadcastadres) blijven er 254 over."
+          "q": "Een machinebouwer wil vanaf zijn eigen kantoor, over het gewone internet, in jullie vulmachine meekijken. De vulmachine heeft adres 192.168.10.40. Zijn monteur vraagt of dat adres intypen genoeg is. Wat antwoord je?",
+          "options": [
+            "Ja: de switch naast de vulmachine stuurt berichten van buiten door naar dat nummer",
+            "Nee: zulke nummers horen binnen jullie bedrijf en leiden op internet nergens heen",
+            "Nee: zijn laptop heeft eerst een nummer nodig dat ook met 192.168.10 begint",
+            "Ja: een apparaatnummer is uniek, dus via internet komt het ook van ver weg aan"
+          ],
+          "answer": "Nee: zulke nummers horen binnen jullie bedrijf en leiden op internet nergens heen",
+          "hint": "Kijk waarmee het adres begint en waar zijn computer staat.",
+          "why": "Adressen die met 192.168 beginnen zijn privé: ze werken binnen het bedrijfsnetwerk, niet op internet. Veel bedrijven gebruiken dezelfde nummers, dus een bezoeker van buiten heeft een andere, beveiligde ingang nodig."
         },
         {
           "q": "Wat doet DNS?",
@@ -1024,12 +1029,16 @@ export default {
           "why": "De hypervisor (zoals VMware ESXi of Hyper-V) verdeelt processor, geheugen en schijf over de VM’s."
         },
         {
-          "q": "Twaalf VM’s draaien gelijk verdeeld over drie fysieke servers. Eén server valt uit en er is niets ingesteld om VM’s automatisch te verplaatsen. Hoeveel VM’s liggen stil?",
-          "number": 4,
-          "tolerance": 0.5,
-          "unit": "VM’s",
-          "hint": "Tel alleen de VM’s die op de uitgevallen server draaien.",
-          "why": "Per server 12 / 3 VM’s; die van de uitgevallen server liggen stil tot iemand ze handmatig op een andere server start."
+          "q": "Een fabriek heeft één fysieke server. IT stelt voor daarop een tweede, identiek MES als reserve-VM te draaien. Beschermt dat de lijn als het moederbord van de server kapotgaat?",
+          "options": [
+            "Ja: de reserve heeft een eigen besturingssysteem, dus die draait door als de eerste uitvalt",
+            "Nee: een VM zit vast aan de server waarop hij is gemaakt, dus een kopie start niet op",
+            "Nee: beide kopieën zitten in dezelfde kast, dus die ene storing legt ze samen stil",
+            "Ja: de hypervisor geeft het werk aan de reserve als er een onderdeel uitvalt"
+          ],
+          "answer": "Nee: beide kopieën zitten in dezelfde kast, dus die ene storing legt ze samen stil",
+          "hint": "Vraag je af waar de reserve eigenlijk draait.",
+          "why": "Virtueel is niet dubbel: beide VM’s hangen aan dezelfde fysieke server en vallen samen stil als die uitvalt. Echte reserve vraagt een tweede fysieke server die kan overnemen."
         },
         {
           "q": "Waarom staat het systeem dat de lijn direct stuurt meestal nog on-prem?",
@@ -1905,12 +1914,16 @@ export default {
           "why": "De kolom verwijst naar de primaire sleutel van een andere tabel."
         },
         {
-          "q": "De tabel met stilstanden bevat per stilstand: stopnummer, machinenummer, ordernummer, starttijd, minuten en reden. Order 50021 had 6 stilstanden, allemaal geboekt op Pers 3 (M-0317), maar de order liep in werkelijkheid op Pers 4 (M-0322). Hoeveel rijen moet je aanpassen?",
-          "number": 6,
-          "tolerance": 0.1,
-          "unit": "rijen",
-          "hint": "Een pers hernoemen raakt de tabel met machines. Hier is het machinenummer zelf fout: waar staat dat per stilstand?",
-          "why": "Het machinenummer is een vreemde sleutel in elke rij van de stilstanden, dus alle 6 rijen gaan van M-0317 naar M-0322. De tabel met machines blijft ongewijzigd. Een nieuwe naam verandert daarentegen maar één rij in de tabel met machines."
+          "q": "De tabel met stilstanden verwijst naar elke operator met een personeelsnummer. Een ploegleider wil dat in elke rij ook het mobiele nummer van de operator komt, ingetypt bij de stop. Wat vind je?",
+          "options": [
+            "Slecht plan: krijgt iemand een nieuwe telefoon, dan tonen oudere rijen het dode nummer",
+            "Slecht plan: een kolom mag geen waarde herhalen, dus een tweede stop wordt geweigerd",
+            "Goed plan: de database vernieuwt de oude kopieën zelf zodra iemand een nieuw nummer typt",
+            "Goed plan: de kopieën in de rijen dienen als back-up als de personeelstabel stukgaat"
+          ],
+          "answer": "Slecht plan: krijgt iemand een nieuwe telefoon, dan tonen oudere rijen het dode nummer",
+          "hint": "Stel je de tabel met stilstanden over een jaar voor.",
+          "why": "Elk gegeven hoort op één plek: het mobiele nummer staat in de personeelstabel, en het personeelsnummer in de stilstandrij verwijst ernaar. Gekopieerd naar veel rijen blijven er oude versies achter."
         },
         {
           "q": "Waarom weigert een database “ongeveer 10” in een kolom voor minuten?",
@@ -2811,12 +2824,16 @@ export default {
           "why": "De applicatielaag bevat de bedrijfsregels. Het scherm toont, de database bewaart."
         },
         {
-          "q": "Een fabriek heeft twee MES-servers. Server A bedient drie lijnen, met 8 terminals per lijn; server B bedient twee lijnen, met 6 terminals per lijn. Server A valt uit; alle terminals staan nog aan. Hoeveel terminals kunnen niet meer melden?",
-          "number": 24,
-          "tolerance": 0.1,
-          "unit": "terminals",
-          "hint": "Welke terminals sturen hun verzoeken naar server A? Dat ze aanstaan, helpt ze niet.",
-          "why": "Alleen de clients van server A zijn geraakt, maar dan ook allemaal: 3 lijnen × 8 = 24 terminals. De 12 terminals op server B werken gewoon door."
+          "q": "De enige MES-server is uitgevallen. De terminals aan de lijn branden nog, maar er komt niets door. Een manager zegt: deel de reservetablets uit, die zijn opgeladen en openen hetzelfde MES in de browser. Komt het melden zo weer op gang?",
+          "options": [
+            "Ja: een opgeladen tablet bevat een kopie van het MES en kan zo zelf meldingen aannemen",
+            "Ja: de reservetablets maken een nieuwe verbinding, en daarmee komt de server weer op",
+            "Nee: de meldingen staan op de oude terminals, dus een reservetablet begint leeg",
+            "Nee: een reservetablet moet het ook aan die server vragen, en daar antwoordt niets"
+          ],
+          "answer": "Nee: een reservetablet moet het ook aan die server vragen, en daar antwoordt niets",
+          "hint": "Vraag je af wat een tablet met een melding doet als je op OK tikt.",
+          "why": "Een tablet is een client: hij stuurt een verzoek en de server doet het werk. Ligt de enige server plat, dan krijgt geen client antwoord, hoe vol de accu ook is."
         },
         {
           "q": "Op lijn 2 loggen alle operators in met hetzelfde account “lijn2”. Wat is het belangrijkste probleem?",
