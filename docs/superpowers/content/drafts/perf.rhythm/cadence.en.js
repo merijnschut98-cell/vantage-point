@@ -13,7 +13,7 @@ export default {
             'What is urgent today waits until the month is over',
             'Management hears too few details about the month',
             'The numbers become less accurate through the long wait',
-            'The meeting gets so short that nobody dares to say anything',
+            'The meeting runs so long that the managers stop coming',
           ],
           answer: 'What is urgent today waits until the month is over',
           why: 'A breakdown asks for action the same day. In a monthly review it arrives weeks too late.',
@@ -128,10 +128,10 @@ export default {
           options: [
             'Both to the week, because there is time for the cause',
             'Both to the daily meeting, because the customer will not wait longer',
-            'Save tomorrow in the daily meeting, the repeat goes to the week',
+            'Tomorrow’s delivery to the daily, the repeat to the weekly',
             'Report tomorrow to the chief and keep the repeat for the quarter',
           ],
-          answer: 'Save tomorrow in the daily meeting, the repeat goes to the week',
+          answer: 'Tomorrow’s delivery to the daily, the repeat to the weekly',
           why: 'There are two questions: save this delivery and find out why it keeps coming back. Each belongs in its own meeting.',
         },
       ],
@@ -172,7 +172,7 @@ export default {
         ],
         pushback: {
           lines: ['If it is not in my meeting, I will not hear about it.', 'Even more meetings, I have no time for that.'],
-          model: 'You will hear it: what keeps coming back shows up in the month. And I am not asking for new meetings. First we look at which ones you already have and what gets decided there. Only yesterday’s outage moves to the morning.',
+          model: 'You will hear it: the team tells you anything serious the same day, and what keeps coming back shows up in the month. And I am not asking for new meetings. First we look at which ones you already have and what gets decided there. Only yesterday’s outage moves to the morning.',
           rubric: ['Shows how the manager still gets to hear it', 'Says no new meetings are needed to start', 'Keeps the daily handling of outages'],
         },
       },
@@ -193,7 +193,7 @@ export default {
           q: 'Six months after a consultant leaves, what most often kills a new performance review routine?',
           options: [
             'The KPIs turn out to be the wrong ones once the consultant is gone',
-            'The licence for the dashboard software expires and nobody renews it',
+            'The dashboard licence runs out and nobody renews it',
             'Nobody in the line owns the meeting, so it slowly slips away',
             'The targets were set too low, so the team loses interest in the meeting',
           ],
@@ -237,38 +237,28 @@ export default {
           id: 'chair',
           title: 'Who chairs?',
           teach: [
-            'Design for your exit from day one. A line manager chairs from the start; you coach from the side, then step back. That gradual handover to the people who run the work is the real deliverable.',
-            'A line manager runs the daily work, such as a production chief. Coaching means watching along and talking afterwards about what can go better.',
+            'Design for your exit from day one. A line manager chairs from the start; you coach from the side, then step back. That gradual handover to the people who run the work is the real deliverable.\n\nA line manager runs the daily work, such as a production chief. Coaching means watching along and talking afterwards about what can go better.',
+            'The data refreshes without you: no spreadsheet only you can update. Leave a one-page description of who, when, which numbers and how problems go up. Check after you leave whether the meetings still happen.',
           ],
           why: [
             'What people lead themselves feels like theirs. What the adviser leads feels like the adviser’s.',
-            'That way the manager knows what he gets from you: help afterwards, not a second chair.',
+            'Everything that sits in your head or your file disappears on the day your contract ends.',
           ],
           simpler: [
             'Think of learning to ride a bike. The parent does not hold the handlebars, but walks alongside and lets go as soon as possible. Otherwise the child still cannot do it alone a month later.',
-            null,
+            'Think of going on holiday when you always water the plants. You write down which plant needs what, someone else does it, and after a week you give them a call.',
           ],
-          ask: ['r0', 'c2'],
-        },
-        {
-          id: 'exit',
-          title: 'Ready for your exit',
-          teach: [
-            'The data refreshes without you: no spreadsheet only you can update. Leave a one-page description of who, when, which numbers and how problems go up. Check after you leave whether the meetings still happen.',
-          ],
-          why: ['Everything that sits in your head or your file disappears on the day your contract ends.'],
-          simpler: ['Think of going on holiday when you always water the plants. You write down which plant needs what, someone else does it, and after a week you give them a call.'],
           example: {
             kind: 'worked',
-            text: 'Made-up example. At a parts manufacturer you set up a weekly KPI review. You’ve chaired it for eight weeks and you update the spreadsheet yourself every Monday morning. It would have been better if the production manager had chaired from the first meeting. The production manager attends and likes it. Your contract ends in four weeks.\n\nYou hand over in steps. Week 1: the production manager chairs and you sit next to him. Week 2: you only attend. Weeks 3 and 4: you stay away and ask afterwards how it went.\n\nYou move the data refresh to an automatic export, or to the planner who owns the source, and test it while you’re still there. You write the one-pager. And you agree with the sponsor on a check four and twelve weeks after you leave. How results are kept up after a project is in Land (Sustaining results).',
+            text: 'Made-up example of putting things right. At a parts manufacturer you set up a weekly KPI review. You have chaired it yourself for eight weeks and you update the spreadsheet every Monday morning. That is not how it should be: the production manager should have chaired from the start. He attends and is happy as it is. Your contract ends in four weeks.\n\nYou hand over in steps. Week 1: the production manager chairs and you sit next to him. Week 2: you only attend. Weeks 3 and 4: you stay away and ask afterwards how it went.\n\nYou move the data refresh to an automatic export, or to the planner who owns the source, and test it while you’re still there. You write the one-pager. And you agree with the sponsor on a check four and twelve weeks after you leave. How results are kept up after a project is in Land (Sustaining results).',
           },
-          ask: ['r4'],
+          ask: ['r0', 'c2', 'c4'],
         },
         {
           id: 'stops',
           title: 'How you see it stopping',
           teach: [
-            'What you see when it fails: meetings cancelled “just this once” in busy weeks, then for good; the same action carried over for six weeks; a board kept up by one enthusiast who then goes on holiday.\n\nCount the cost honestly: a daily 15-minute review for a team of eight takes 10 person-hours a week, so it must save more than that.\n\nA sharp question for the owner: “If I don’t show up next week, will this meeting happen?”',
+            'What you see when it fails: meetings cancelled “just this once” in busy weeks, then for good; the same action carried over for six weeks; a board kept up by one enthusiast who then goes on holiday.\n\nCount the cost honestly: minutes, people and times a week. The meeting must bring more than that time is worth.\n\nA sharp question for the owner: “If I don’t show up next week, will this meeting happen?”',
           ],
           why: ['These signs come before the real stop. If you see them in time, you can still adjust with the owner.'],
           simpler: ['Think of a small sports group. First one person skips once, then half of them, and one day nobody comes. Whoever sees the first skip can still do something.'],
@@ -308,29 +298,18 @@ export default {
           hint: 'Work out the minutes per person per week first, then multiply by the people and convert to hours.',
           why: '15 minutes × 5 days = 75 minutes = 1.25 hours per person; 1.25 × 8 people = 10 person-hours per week.',
         },
-        {
-          q: 'After you leave, the board stands still: the numbers came from a file only you updated. What should you have arranged earlier?',
-          options: [
-            'That the file was protected with a strong password',
-            'That the manager got the file from you monthly',
-            'That the board got fewer numbers than at the start',
-            'That someone in the line can refresh the numbers',
-          ],
-          answer: 'That someone in the line can refresh the numbers',
-          why: 'The problem is that only you could do it. A password, a monthly copy or fewer numbers change nothing about that.',
-        },
       ],
       practice: [
         {
-          q: 'A warehouse chief wants to discuss customer satisfaction, measured once a quarter, every morning. What do you propose?',
+          q: 'A manufacturer looks at unplanned stops only in the monthly review. Stops happen every day and the team can usually do something about them itself. What do you propose?',
           options: [
-            'Mention it in the mornings, so the target stays known',
-            'Discuss it when a new measurement is in, not every morning',
-            'Call a few customers yourself daily to get a fresh number',
-            'Take the number away, because satisfaction cannot be steered',
+            'Keep it in the monthly review, because management sits there',
+            'Look at it daily at the board, and at the trend monthly',
+            'Once a week in the department meeting, as a middle way',
+            'Have the monthly report split the stops out by day',
           ],
-          answer: 'Discuss it when a new measurement is in, not every morning',
-          why: 'You review a number about as often as it can change. Between two measurements there is nothing new to say.',
+          answer: 'Look at it daily at the board, and at the trend monthly',
+          why: 'You look at a number about as often as it changes and someone can act on it. Every day the team can do something; the month shows whether it gets better. A fuller report still comes weeks too late.',
         },
         {
           kind: 'order',
@@ -373,11 +352,22 @@ export default {
           ],
           why: 'Cancelling, carrying over and hanging on one person are the early signs. A short meeting or a chief who chairs are good news.',
         },
+        {
+          q: 'After you leave, the board stands still: the numbers came from a file only you updated. What should you have arranged earlier?',
+          options: [
+            'That the file was protected with a strong password',
+            'That the manager got the file from you monthly',
+            'That the board got fewer numbers than at the start',
+            'That someone in the line can refresh the numbers',
+          ],
+          answer: 'That someone in the line can refresh the numbers',
+          why: 'The problem is that only you could do it. A password, a monthly copy or fewer numbers change nothing about that.',
+        },
       ],
       situation: {
         scene: 'At a grid operator, the operations director says in your last month: “This works well. Once you’re gone we’ll keep doing it. Just send us the monthly analysis from your side, like you do now.”',
         ask: 'What do you answer?',
-        model: 'I’d thank him and say that if the analysis comes from me, the routine depends on me. I’d propose that one of his analysts takes it over now, while I’m still here: we do the next two monthly analyses together, then she does it alone and I review. And we agree that the department heads keep chairing their own reviews, and that he and I check in three months from now.',
+        model: 'Thank you, good to hear. Only, if the analysis comes from me, the routine depends on me. Could one of your analysts take it over now, while I am still here? We do the next two monthly analyses together, then she does it alone and I review. The department heads keep chairing their own reviews, and you and I check in three months from now.',
         rubric: ['Points out the dependency on the consultant', 'Proposes moving the work to someone in the line while still there', 'Agrees a check after leaving'],
         pushback: {
           lines: ['My analysts are fully booked. You know the analysis best, so it’s more efficient if you keep doing it.', 'Honestly, it sounds like you just don’t want to do the work.'],
@@ -423,7 +413,10 @@ export default {
             'An action is done when the work is carried out: the instruction is written, the parts are ordered. Worked is something else: the problem you did it for has become smaller.\n\nSo write next to each action which number or complaint should change, and when you will look.',
             'That is the check step of PDCA, an improvement cycle, applied to an action list. The cycle itself is in Engineering problem solving (PDCA: improving as an experiment).',
           ],
-          why: ['Otherwise you count work done, while the customer or the team still has the same problem.', 'Then you know where to read the rest and only repeat here the step you need now.'],
+          why: [
+            'Otherwise you count work done, while the customer or the team still has the same problem.',
+            'Without that step you do not know whether the idea was right, and you learn nothing for the next action.',
+          ],
           simpler: ['Think of taking medicine. That you finished the course is done. Whether the fever has gone is worked. One says nothing yet about the other.', null],
           ask: ['r0', 'c0'],
         },
@@ -496,11 +489,11 @@ export default {
           kind: 'all',
           q: 'A team reports that an action is finished. Which reports also say something about whether it worked? Choose all the right answers.',
           options: [
-            '“The new instruction now hangs by the machine.”',
+            '“Since 3 May the new instruction hangs at five machines.”',
             '“Rejects from that fault went from eight on average to three a week.”',
             '“The parts came in yesterday and have been put away.”',
             '“That stoppage used to happen weekly, in six weeks now once.”',
-            '“The fitters have had the explanation and signed for it.”',
+            '“Twelve fitters have had the explanation and signed for it.”',
           ],
           answers: ['“Rejects from that fault went from eight on average to three a week.”', '“That stoppage used to happen weekly, in six weeks now once.”'],
           why: 'Only those two say something about the problem itself, compared with what was usual. The other three say that the work was done.',
@@ -570,10 +563,10 @@ export default {
             'It worked, because the team is happy and the fault was not seen',
             'It failed, because after two weeks no difference can be proven',
             'Cannot tell yet, with a name and a date on which you will look',
-            'Nothing, you wait until someone reports the fault another time',
+            'Cannot tell yet, so leave it open until someone brings it up',
           ],
           answer: 'Cannot tell yet, with a name and a date on which you will look',
-          why: 'Two weeks show nothing about a monthly fault. A name and a date make sure the question comes back.',
+          why: 'Two weeks show nothing about a monthly fault. A name and a date make sure the question comes back. Leaving it open without a name and date does not come back.',
         },
       ],
       situation: {
@@ -632,7 +625,7 @@ export default {
           title: 'The month on one page',
           teach: [
             'Draw the client’s month in weeks and put in what returns every time. A made-up example:\n• Week 1: month close, then the monthly review. Now: extra shifts, too late.\n• Week 2: group report.\n• Week 3: order plan for next month, ready on Wednesday. Proposal: decide here.\n• Week 4: roster for next month fixed.',
-            'Now the decision is made in week 1, for the month that is already running. At month close the bookkeeping closes the previous month. The group report goes to the group the company belongs to.\n\nPut two days next to the decision: the last day on which it can be made, here Friday in week 3, and the day the numbers are there, here Wednesday in week 3.',
+            'Now the decision is made in week 1, for the month that is already running. At month close the bookkeeping closes the previous month. The group report goes to the parent company.\n\nPut two days next to the decision: the last day on which it can be made, here Friday in week 3, and the day the numbers are there, here Wednesday in week 3.',
           ],
           why: [
             'On one page you see the order, and where the decision sits now compared with the numbers.',
@@ -649,7 +642,7 @@ export default {
           title: 'What stays fixed',
           teach: [
             'Some moments you do not move. The month close and the group report follow the schedule of the company or the group. A meeting in which the manager himself decides can often move or take one more point.',
-            'Ask of each moment: who sets this, and can it move?\n\nSome companies also have a fixed monthly cycle to match sales and production, which ends with senior management. It is called sales and operations planning. Software vendors describe it like that; it is not research.',
+            'Ask of each moment: who sets this, and can it move?\n\nSome companies also have a fixed cycle, usually monthly, to match demand and production, ending in a meeting of senior management. It is called sales and operations planning. That is how the research literature describes it; companies set it up differently.',
           ],
           why: ['Whoever pulls at a fixed moment loses time and gets a no from someone he does not know.', 'That way you find the one point where your client has a say himself.'],
           simpler: ['Think of your children’s school times. You do not move those. The hour at which you do the shopping you can, and that is where your room is.', null],
@@ -664,7 +657,7 @@ export default {
           ],
           why: [
             'Someone can try one small change and undo it. Five at once mostly call up resistance.',
-            'That way you keep this lesson to the one decision and leave the tidying of the diary elsewhere.',
+            'If you also try to cut meetings straight away, you get an argument about everything and the one decision stays put.',
           ],
           simpler: ['Think of a group of friends who cannot do Saturday. You do not plan an extra evening, you put the subject on the drinks that are already there.', null],
           ask: ['r3'],
@@ -674,7 +667,7 @@ export default {
           title: 'Who has to say yes?',
           teach: [
             'Before you say it aloud, talk with whoever chairs the meeting, whoever delivers the numbers and whoever makes the decision. Ask each what changes for them. This is called pre-wiring, and it is in Formats and meetings (The meeting as governance).',
-            'Extra shifts also touch working hours. Whether there are rules or a say for staff there, HR knows, the personnel department. Ask them, but give no judgement yourself.',
+            'Extra shifts also touch working hours. HR, the personnel department, knows whether rules apply or staff have a say. Ask them, and give no judgement of your own.',
           ],
           why: [
             'Someone who hears it first in the group tends to defend what they had rather than think along.',
@@ -698,9 +691,9 @@ export default {
             '“The planning is not going smoothly and people notice it late.”',
             '“The team is tired of overtime and wants something to change.”',
             '“There are too many meetings here, so nothing gets a turn in time.”',
-            '“We decide shifts for May in May now; it has to happen in April.”',
+            '“You now decide May’s extra shifts in May; that has to be April.”',
           ],
-          answer: '“We decide shifts for May in May now; it has to happen in April.”',
+          answer: '“You now decide May’s extra shifts in May; that has to be April.”',
           why: 'That sentence names what, for when and how it goes now. You can build a move on it. The other three complain without a decision.',
         },
         {
@@ -728,7 +721,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'The manager wants to start a new weekly meeting to decide on extra shifts. What is the best proposal?',
+          q: 'Every Thursday, a day after the numbers are ready, there is already a planning meeting with the manager. Still he wants a new weekly meeting for extra shifts. What is the best proposal?',
           options: [
             '“Start the new meeting, and stop it if it does not help after three months.”',
             '“Keep it in the monthly review and ask for the numbers a week earlier.”',
@@ -780,7 +773,7 @@ export default {
         scene: 'Made-up situation. At an accounting office the temporary help for the busy first week keeps coming too late. The manager says: “We decide that in the monthly review, that is where it belongs.” The review falls in that first week.',
         ask: 'What do you propose?',
         model: 'I get that it is tidy in the review. Only, by then the busy week has started. Shall we put this as a fixed point in the weekly meeting of the week before? By then there is also a forecast of the amount of work. I will first ask the chair and the person who makes the forecast whether that works.',
-        rubric: ['Names that the decision starts to count after the busy week', 'Proposes one move to an existing meeting', 'Says whom they talk with first'],
+        rubric: ['Says that the decision is only made once the busy week is running', 'Proposes one move to an existing meeting', 'Says whom they talk with first'],
         pushback: {
           lines: ['Then I decide on a forecast instead of numbers.', 'One more point, that meeting already overruns.'],
           model: 'True, you decide on a forecast. If you wait for hard numbers, the rush is over. And it is one point with a yes or no, which I prepare on half a page. If it still does not fit, we look together at what can go.',
@@ -790,7 +783,7 @@ export default {
       sayIt: 'Explain in 60 seconds how you put a decision that comes too late into its place in the client’s month.',
       terms: [
         { term: 'Month close', def: 'The moment at which the bookkeeping closes the previous month.' },
-        { term: 'Group report', def: 'The report a company sends to the group it belongs to.' },
+        { term: 'Group report', def: 'The report a company sends to its parent company.' },
         { term: 'Latest day', def: 'The last day on which a decision can still make a difference.' },
         { term: 'Pre-wiring', def: 'Talking with key people about a proposal beforehand.' },
       ],

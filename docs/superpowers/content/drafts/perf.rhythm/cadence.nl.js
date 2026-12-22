@@ -13,7 +13,7 @@ export default {
             'Wat vandaag dringend is, wacht tot de maand voorbij is',
             'Het management hoort per maand te weinig details',
             'De cijfers worden door de lange wachttijd minder nauwkeurig',
-            'Het overleg wordt zo kort dat niemand meer iets durft te zeggen',
+            'Het overleg duurt zo lang dat de managers afhaken',
           ],
           answer: 'Wat vandaag dringend is, wacht tot de maand voorbij is',
           why: 'Een storing vraagt actie op dezelfde dag. In een maandoverleg komt die weken te laat.',
@@ -131,10 +131,10 @@ export default {
           options: [
             'Beide naar de week, want daar is tijd voor de oorzaak',
             'Beide naar het dagoverleg, want de klant wil niet langer wachten',
-            'Morgen redden in het dagoverleg, de herhaling naar de week',
+            'De levering van morgen naar de dag, de herhaling naar de week',
             'Morgen aan de chef melden en de herhaling bewaren voor het kwartaal',
           ],
-          answer: 'Morgen redden in het dagoverleg, de herhaling naar de week',
+          answer: 'De levering van morgen naar de dag, de herhaling naar de week',
           why: 'Er zijn twee vragen: deze levering redden en uitzoeken waarom het terugkomt. Elk hoort in zijn eigen overleg.',
         },
       ],
@@ -171,7 +171,7 @@ export default {
         rubric: ['Erkent dat de manager het overzicht wil houden', 'Zegt dat een storing van gisteren niet tot de maand kan wachten', 'Stelt voor per overleg op te schrijven wie wat beslist'],
         pushback: {
           lines: ['Als het niet in mijn overleg komt, hoor ik het niet.', 'Nog meer overleggen, daar heb ik geen tijd voor.'],
-          model: 'Je hoort het wel: wat vaak terugkomt, zie je in de maand. En ik vraag niet om nieuwe overleggen. We kijken eerst welke je al hebt en wat daar beslist wordt. Alleen de storing van gisteren verhuist naar de ochtend.',
+          model: 'Je hoort het wel: iets ernstigs meldt de ploeg je dezelfde dag, en wat terugkomt zie je in de maand. En ik vraag niet om nieuwe overleggen. We kijken eerst welke je al hebt en wat daar beslist wordt. Alleen de storing van gisteren verhuist naar de ochtend.',
           rubric: ['Laat zien hoe de manager het toch te horen krijgt', 'Zegt dat er geen nieuwe overleggen nodig zijn om te beginnen', 'Houdt vast aan de dagelijkse afhandeling van storingen'],
         },
       },
@@ -236,35 +236,28 @@ export default {
           id: 'chair',
           title: 'Wie zit voor?',
           teach: [
-            'Ontwerp vanaf dag één voor je vertrek. Een lijnmanager zit vanaf het begin voor; jij coacht vanaf de zijlijn en stapt dan terug. Die geleidelijke overdracht aan de mensen die het werk draaien, is het echte resultaat.',
-            'Een lijnmanager stuurt het dagelijkse werk aan, zoals een productiechef. Coachen is meekijken en na afloop bespreken wat beter kan.',
+            'Ontwerp vanaf dag één voor je vertrek. Een lijnmanager zit vanaf het begin voor; jij coacht vanaf de zijlijn en stapt dan terug. Die geleidelijke overdracht aan de mensen die het werk draaien, is het echte resultaat.\n\nEen lijnmanager stuurt het dagelijkse werk aan, zoals een productiechef. Coachen is meekijken en na afloop bespreken wat beter kan.',
+            'De data ververst zonder jou: geen spreadsheet die alleen jij kunt bijwerken. Laat een beschrijving van één pagina achter: wie, wanneer, welke cijfers en hoe problemen omhoog gaan. Check na je vertrek of de overleggen nog plaatsvinden.',
           ],
           why: [
             'Wat mensen zelf leiden, voelt als van henzelf. Wat de adviseur leidt, voelt als van de adviseur.',
-            'Zo weet de manager wat hij van jou krijgt: hulp achteraf, geen tweede voorzitter.',
+            'Alles wat in jouw hoofd of jouw bestand zit, verdwijnt op de dag dat je opdracht stopt.',
           ],
-          simpler: ['Denk aan leren fietsen. De ouder houdt niet het stuur vast, maar loopt ernaast en laat los zodra het kan. Anders kan het kind het na een maand nog niet alleen.', null],
-          ask: ['r0', 'c2'],
-        },
-        {
-          id: 'exit',
-          title: 'Klaar voor je vertrek',
-          teach: [
-            'De data ververst zonder jou: geen spreadsheet die alleen jij kunt bijwerken. Laat een beschrijving van één pagina achter: wie, wanneer, welke cijfers en hoe problemen omhoog gaan. Check na je vertrek of de overleggen nog plaatsvinden.',
+          simpler: [
+            'Denk aan leren fietsen. De ouder houdt niet het stuur vast, maar loopt ernaast en laat los zodra het kan. Anders kan het kind het na een maand nog niet alleen.',
+            'Denk aan op vakantie gaan als jij altijd de planten water geeft. Je schrijft op welke plant wat nodig heeft, iemand anders doet het, en na een week bel je even.',
           ],
-          why: ['Alles wat in jouw hoofd of jouw bestand zit, verdwijnt op de dag dat je opdracht stopt.'],
-          simpler: ['Denk aan op vakantie gaan als jij altijd de planten water geeft. Je schrijft op welke plant wat nodig heeft, iemand anders doet het, en na een week bel je even.'],
           example: {
             kind: 'worked',
-            text: 'Verzonnen voorbeeld. Bij een onderdelenfabrikant heb je een wekelijks KPI-overleg opgezet. Je zit het al acht weken voor en je werkt de spreadsheet elke maandagochtend zelf bij. Beter was het geweest als de productiemanager vanaf het eerste overleg had voorgezeten. De productiemanager is erbij en vindt het goed. Over vier weken loopt je opdracht af.\n\nJe draagt in stappen over. Week 1: de productiemanager zit voor en jij zit naast hem. Week 2: je bent er alleen bij. Week 3 en 4: je blijft weg en vraagt achteraf hoe het ging.\n\nJe legt het verversen van de data bij een automatische export, of bij de planner die eigenaar is van de bron, en test dat terwijl je er nog bent. Je schrijft de beschrijving van één pagina. En je spreekt met de sponsor een check af vier en twaalf weken na je vertrek. Hoe je resultaten na een project vasthoudt, staat in Landen (Resultaten vasthouden).',
+            text: 'Verzonnen voorbeeld van herstellen. Bij een onderdelenfabrikant heb je een wekelijks KPI-overleg opgezet. Je zit het zelf al acht weken voor en werkt elke maandagochtend de spreadsheet bij. Zo hoort het niet: de productiemanager had vanaf het begin moeten voorzitten. Hij is erbij en vindt het wel goed zo. Over vier weken loopt je opdracht af.\n\nJe draagt in stappen over. Week 1: de productiemanager zit voor en jij zit naast hem. Week 2: je bent er alleen bij. Week 3 en 4: je blijft weg en vraagt achteraf hoe het ging.\n\nJe legt het verversen van de data bij een automatische export, of bij de planner die eigenaar is van de bron, en test dat terwijl je er nog bent. Je schrijft de beschrijving van één pagina. En je spreekt met de sponsor een check af vier en twaalf weken na je vertrek. Hoe je resultaten na een project vasthoudt, staat in Landen (Resultaten vasthouden).',
           },
-          ask: ['r4'],
+          ask: ['r0', 'c2', 'c4'],
         },
         {
           id: 'stops',
           title: 'Waaraan je ziet dat het stopt',
           teach: [
-            'Wat je ziet als het misgaat: overleggen die in drukke weken “één keertje” vervallen, en dan voorgoed; dezelfde actie die zes weken wordt doorgeschoven; een bord dat één enthousiasteling bijhoudt, die dan op vakantie gaat.\n\nReken de kosten eerlijk uit: een dagelijks overleg van 15 minuten met een team van acht kost 10 manuren per week, dus het moet meer opleveren dan dat.\n\nEen scherpe vraag aan de eigenaar: “Als ik volgende week niet kom, gaat dit overleg dan door?”',
+            'Wat je ziet als het misgaat: overleggen die in drukke weken “één keertje” vervallen, en dan voorgoed; dezelfde actie die zes weken wordt doorgeschoven; een bord dat één enthousiasteling bijhoudt, die dan op vakantie gaat.\n\nReken de kosten eerlijk uit: minuten, mensen en keren per week. Het overleg moet meer opleveren dan die tijd waard is.\n\nEen scherpe vraag aan de eigenaar: “Als ik volgende week niet kom, gaat dit overleg dan door?”',
           ],
           why: ['Deze tekenen komen eerder dan het echte stoppen. Zie je ze op tijd, dan kun je met de eigenaar nog bijsturen.'],
           simpler: ['Denk aan een sportgroepje. Eerst slaat iemand een keer over, dan de helft, en op een dag komt niemand meer. Wie het eerste overslaan ziet, kan nog iets doen.'],
@@ -278,7 +271,7 @@ export default {
           options: [
             'De consultant, tot het overleg vanzelf soepel loopt',
             'Een lijnmanager die er eigenaar van blijft als de consultant weg is',
-            'De hoogste in rang die iedere week aanwezig kan zijn',
+            'De hoogste manager die er iedere week zonder uitzondering bij kan zijn',
             'Wie er in het team die week toevallig het meeste tijd heeft',
           ],
           answer: 'Een lijnmanager die er eigenaar van blijft als de consultant weg is',
@@ -294,7 +287,7 @@ export default {
           q: 'Wat komt als eerste op de agenda van een goed prestatieoverleg?',
           options: [
             'De acties die de vorige keer zijn afgesproken',
-            'De nieuwe cijfers van de afgelopen periode',
+            'De nieuwe cijfers van de periode sinds het vorige overleg',
             'Mededelingen van het management aan het team',
             'Een rondje hoe het met iedereen gaat',
           ],
@@ -309,29 +302,18 @@ export default {
           hint: 'Reken eerst de minuten per persoon per week uit, vermenigvuldig met het aantal mensen en reken om naar uren.',
           why: '15 minuten × 5 dagen = 75 minuten = 1,25 uur per persoon; 1,25 × 8 mensen = 10 manuren per week.',
         },
-        {
-          q: 'Na je vertrek staat het bord stil: de cijfers kwamen uit een bestand dat alleen jij bijwerkte. Wat had je eerder moeten regelen?',
-          options: [
-            'Dat het bestand werd beveiligd met een sterk wachtwoord',
-            'Dat de manager het bestand maandelijks van jou kreeg',
-            'Dat het bord minder cijfers kreeg dan in het begin',
-            'Dat iemand in de lijn de cijfers zelf kan verversen',
-          ],
-          answer: 'Dat iemand in de lijn de cijfers zelf kan verversen',
-          why: 'Het probleem is dat alleen jij het kon. Een wachtwoord, een maandelijkse kopie of minder cijfers veranderen daar niets aan.',
-        },
       ],
       practice: [
         {
-          q: 'Een magazijnchef wil de klanttevredenheid, die eens per kwartaal wordt gemeten, elke ochtend bespreken. Wat stel je voor?',
+          q: 'Een maakbedrijf bekijkt ongeplande stilstand alleen in het maandoverleg. Stilstand komt elke dag voor en de ploeg kan er meestal zelf iets aan doen. Wat stel je voor?',
           options: [
-            '’s Ochtends noemen, zodat het doel bekend blijft',
-            'Het bespreken bij een nieuwe meting, niet elke ochtend',
-            'Zelf elke dag een paar klanten bellen voor een vers cijfer',
-            'Het cijfer weghalen, want tevredenheid is niet te sturen',
+            'In het maandoverleg houden, want daar zit het management erbij',
+            'Elke dag aan het bord bekijken, en per maand de trend',
+            'Eens per week in het afdelingsoverleg, als gulden middenweg',
+            'In het maandrapport alle stilstanden per dag laten uitsplitsen',
           ],
-          answer: 'Het bespreken bij een nieuwe meting, niet elke ochtend',
-          why: 'Een cijfer bespreek je ongeveer zo vaak als het kan veranderen. Tussen twee metingen is er niets nieuws te zeggen.',
+          answer: 'Elke dag aan het bord bekijken, en per maand de trend',
+          why: 'Een cijfer bekijk je ongeveer zo vaak als het verandert en iemand erop kan handelen. Elke dag kan de ploeg iets doen; de maand laat zien of het beter wordt. Een uitgebreider rapport komt nog steeds weken te laat.',
         },
         {
           kind: 'order',
@@ -370,11 +352,22 @@ export default {
           answers: ['“Deze week even niet, te druk”, voor de derde week op rij', 'Dezelfde actie staat al zes weken op het bord', 'Kim is de enige die het bord bijwerkt, en zij gaat met vakantie'],
           why: 'Afzeggen, doorschuiven en hangen aan één persoon zijn de vroege tekenen. Een kort overleg of een chef die voorzit, zijn goed nieuws.',
         },
+        {
+          q: 'Na je vertrek staat het bord stil: de cijfers kwamen uit een bestand dat alleen jij bijwerkte. Wat had je eerder moeten regelen?',
+          options: [
+            'Dat het bestand werd beveiligd met een sterk wachtwoord',
+            'Dat de manager het bestand maandelijks van jou kreeg',
+            'Dat het bord minder cijfers kreeg dan in het begin',
+            'Dat iemand in de lijn de cijfers zelf kan verversen',
+          ],
+          answer: 'Dat iemand in de lijn de cijfers zelf kan verversen',
+          why: 'Het probleem is dat alleen jij het kon. Een wachtwoord, een maandelijkse kopie of minder cijfers veranderen daar niets aan.',
+        },
       ],
       situation: {
         scene: 'Bij een netbeheerder zegt de operationeel directeur in je laatste maand: “Dit werkt goed. Als jij weg bent, gaan we gewoon door. Stuur ons de maandanalyse maar vanuit jullie kant, zoals je nu ook doet.”',
         ask: 'Wat antwoord je?',
-        model: 'Ik zou hem bedanken en zeggen dat als de analyse van mij komt, het overleg van mij afhangt. Ik zou voorstellen dat een van zijn analisten het nu al overneemt, terwijl ik er nog ben: de komende twee maandanalyses doen we samen, daarna doet zij het alleen en kijk ik mee. En we spreken af dat de afdelingshoofden hun eigen overleg blijven voorzitten, en dat hij en ik over drie maanden even bijpraten.',
+        model: 'Dank je, fijn om te horen. Alleen: als de analyse van mij komt, hangt het overleg van mij af. Kan een van je analisten het nu overnemen, terwijl ik er nog ben? De komende twee maandanalyses doen we samen, daarna doet zij het alleen en kijk ik mee. De afdelingshoofden blijven hun eigen overleg voorzitten, en wij tweeën praten over drie maanden even bij.',
         rubric: [
           'Benoemt de afhankelijkheid van de consultant',
           'Stelt voor het werk naar iemand in de lijn te verplaatsen terwijl de consultant er nog is',
@@ -432,7 +425,7 @@ export default {
           ],
           why: [
             'Anders tel je gedaan werk, terwijl de klant of de ploeg nog steeds hetzelfde probleem heeft.',
-            'Zo weet je waar je de rest kunt lezen en herhaal je hier alleen de stap die je nu nodig hebt.',
+            'Zonder die stap weet je niet of het idee klopte, en leer je niets voor de volgende actie.',
           ],
           simpler: ['Denk aan medicijnen slikken. Dat je de kuur hebt afgemaakt, is klaar. Of de koorts weg is, is gelukt. Het ene zegt nog niets over het andere.', null],
           ask: ['r0', 'c0'],
@@ -503,11 +496,11 @@ export default {
           kind: 'all',
           q: 'Een ploeg meldt dat een actie af is. Welke meldingen zeggen ook iets over of hij gelukt is? Kies alle juiste antwoorden.',
           options: [
-            '“De nieuwe instructie hangt nu bij de machine.”',
+            '“De nieuwe instructie hangt sinds 3 mei bij vijf machines.”',
             '“De afkeur door die fout ging van gemiddeld acht naar drie per week.”',
             '“De onderdelen zijn gisteren binnengekomen en opgeruimd.”',
             '“Die storing kwam hiervoor wekelijks voor, in zes weken nu één keer.”',
-            '“De monteurs hebben de uitleg gehad en ervoor getekend.”',
+            '“Twaalf monteurs hebben de uitleg gehad en ervoor getekend.”',
           ],
           answers: ['“De afkeur door die fout ging van gemiddeld acht naar drie per week.”', '“Die storing kwam hiervoor wekelijks voor, in zes weken nu één keer.”'],
           why: 'Alleen die twee zeggen iets over het probleem zelf, vergeleken met wat gewoon was. De andere drie zeggen dat het werk is gedaan.',
@@ -577,10 +570,10 @@ export default {
             'Gelukt, want de ploeg is tevreden en de fout is niet meer gezien',
             'Mislukt, omdat er na twee weken nog geen verschil te bewijzen is',
             'Nog niet te zeggen, met een naam en de datum waarop je kijkt',
-            'Niets, je wacht tot iemand de fout een volgende keer meldt',
+            'Nog niet te zeggen, dus open laten tot iemand erover begint',
           ],
           answer: 'Nog niet te zeggen, met een naam en de datum waarop je kijkt',
-          why: 'In twee weken kun je bij een maandelijkse fout niets zien. Een naam en een datum zorgen dat de vraag terugkomt.',
+          why: 'In twee weken kun je bij een maandelijkse fout niets zien. Een naam en een datum zorgen dat de vraag terugkomt. Open laten zonder naam en datum komt niet terug.',
         },
       ],
       situation: {
@@ -639,7 +632,7 @@ export default {
           title: 'De maand op één pagina',
           teach: [
             'Teken de maand van de klant in weken en zet erin wat vast terugkomt. Een verzonnen voorbeeld:\n• Week 1: maandafsluiting, dan de maandreview. Nu: extra diensten, te laat.\n• Week 2: groepsrapport.\n• Week 3: orderplan voor volgende maand, klaar op woensdag. Voorstel: hier beslissen.\n• Week 4: rooster voor volgende maand vast.',
-            'Nu valt het besluit in week 1, voor de maand die dan al loopt. Bij de maandafsluiting sluit de boekhouding de vorige maand af. Het groepsrapport gaat naar de groep waar het bedrijf bij hoort.\n\nZet bij het besluit twee dagen: de laatste dag waarop het kan vallen, hier vrijdag in week 3, en de dag waarop de cijfers er zijn, hier woensdag in week 3.',
+            'Nu valt het besluit in week 1, voor de maand die dan al loopt. Bij de maandafsluiting sluit de boekhouding de vorige maand af. Het groepsrapport gaat naar het moederbedrijf.\n\nZet bij het besluit twee dagen: de laatste dag waarop het kan vallen, hier vrijdag in week 3, en de dag waarop de cijfers er zijn, hier woensdag in week 3.',
           ],
           why: [
             'Op één pagina zie je de volgorde, en waar het besluit nu staat ten opzichte van de cijfers.',
@@ -656,7 +649,7 @@ export default {
           title: 'Wat vaststaat',
           teach: [
             'Sommige momenten verschuif je niet. De maandafsluiting en het groepsrapport volgen het schema van het bedrijf of de groep. Een overleg waarin de manager zelf beslist, kan vaak wel schuiven of een punt erbij krijgen.',
-            'Vraag bij elk moment: wie bepaalt dit, en kan het bewegen?\n\nSommige bedrijven hebben ook een vaste maandcyclus om verkoop en productie op elkaar af te stemmen, die eindigt bij de directie. Dat heet sales- en operationsplanning. Zo beschrijven softwareleveranciers het; onderzoek is het niet.',
+            'Vraag bij elk moment: wie bepaalt dit, en kan het bewegen?\n\nSommige bedrijven hebben ook een vaste cyclus, meestal per maand, om vraag en productie op elkaar af te stemmen, met aan het eind een overleg van de directie. Dat heet sales- en operationsplanning. Zo beschrijft de vakliteratuur het; bedrijven richten het verschillend in.',
           ],
           why: ['Wie aan een vast moment trekt, verliest tijd en krijgt een nee van iemand die hij niet kent.', 'Zo vind je het ene punt waar je klant zelf iets over te zeggen heeft.'],
           simpler: ['Denk aan de schooltijden van je kinderen. Die verschuif je niet. Het uur waarop jij boodschappen doet wel, en daar zit je ruimte.', null],
@@ -671,7 +664,7 @@ export default {
           ],
           why: [
             'Eén kleine verandering kan iemand proberen en terugdraaien. Vijf tegelijk roepen vooral weerstand op.',
-            'Zo houd je deze les bij het ene besluit en laat je het opschonen van de agenda ergens anders.',
+            'Wil je meteen ook overleggen schrappen, dan krijg je discussie over alles en blijft het ene besluit liggen.',
           ],
           simpler: ['Denk aan een vriendengroep die niet op zaterdag kan. Je plant geen nieuwe avond erbij, je zet het onderwerp op de borrel die er al is.', null],
           ask: ['r3'],
@@ -681,7 +674,7 @@ export default {
           title: 'Wie moet ja zeggen?',
           teach: [
             'Spreek vóór je het hardop zegt met wie het overleg voorzit, wie de cijfers levert en wie het besluit neemt. Vraag elk wat er voor hem verandert. Dat heet voorsorteren, en staat in Werkvormen en overleggen (Het overleg als governance).',
-            'Extra diensten raken ook werktijden. Of daar regels of inspraak bij horen, weet HR, de personeelsafdeling. Vraag het na, maar geef er zelf geen oordeel over.',
+            'Extra diensten raken ook werktijden. HR, de personeelsafdeling, weet of daar regels of inspraak bij horen. Vraag het na, maar geef er zelf geen oordeel over.',
           ],
           why: [
             'Wie het voor het eerst in de groep hoort, verdedigt eerder wat hij had dan dat hij meedenkt.',
@@ -705,13 +698,13 @@ export default {
             '“De planning loopt niet lekker en iedereen merkt dat pas erg laat.”',
             '“De ploeg is moe van het overwerk en wil dat er iets verandert.”',
             '“Er zijn hier te veel overleggen, daardoor komt niets op tijd aan bod.”',
-            '“Over diensten voor mei besluiten we nu in mei; dat moet in april.”',
+            '“Extra diensten voor mei besluit jij nu in mei; dat moet in april.”',
           ],
-          answer: '“Over diensten voor mei besluiten we nu in mei; dat moet in april.”',
+          answer: '“Extra diensten voor mei besluit jij nu in mei; dat moet in april.”',
           why: 'Die zin noemt wat, voor wanneer en hoe het nu gaat. Daar kun je een verschuiving op bouwen. De andere drie klagen zonder besluit.',
         },
         {
-          q: 'Het verkoopplan is op de 18e klaar. Uitzendkrachten voor volgende maand bestel je uiterlijk de 24e. Wanneer laat je het besluit vallen?',
+          q: 'Het verkoopplan is op de 18e klaar. Uitzendkrachten voor volgende maand bestel je uiterlijk de 24e. Wanneer moet het besluit genomen worden?',
           options: [
             'Vóór de 18e, zodat er ruim tijd is tot de uiterste dag',
             'Tussen de 18e en de 24e, in een overleg dat er al is',
@@ -735,7 +728,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'De manager wil een nieuw wekelijks overleg beginnen om over extra diensten te beslissen. Wat is het beste voorstel?',
+          q: 'Elke donderdag, een dag nadat de cijfers klaar zijn, is er al een planningsoverleg met de manager. Toch wil hij voor extra diensten een nieuw wekelijks overleg. Wat is het beste voorstel?',
           options: [
             '“Begin het nieuwe overleg, en stop ermee als het na drie maanden niet helpt.”',
             '“Houd het in de maandreview en vraag de cijfers eerder op.”',
@@ -787,7 +780,7 @@ export default {
         scene: 'Verzonnen situatie. Bij een administratiekantoor komt tijdelijke hulp voor de drukke eerste week steeds te laat. De manager: “Dat beslissen we in de maandreview, daar hoort het.” De review valt in die eerste week.',
         ask: 'Wat stel je voor?',
         model: 'Ik snap dat het in de review overzichtelijk is. Alleen is de drukke week dan al begonnen. Zullen we dit als vast punt in het weekoverleg van de week ervoor zetten? Dan is er ook een verwachting van de hoeveelheid werk. Ik vraag eerst de voorzitter en degene die de verwachting maakt of dat kan.',
-        rubric: ['Benoemt dat het besluit na de drukke week begint te tellen', 'Stelt één verschuiving voor naar een bestaand overleg', 'Zegt met wie hij eerst praat'],
+        rubric: ['Benoemt dat er pas besloten wordt als de drukke week al loopt', 'Stelt één verschuiving voor naar een bestaand overleg', 'Zegt met wie hij eerst praat'],
         pushback: {
           lines: ['Dan beslis ik op een verwachting in plaats van op cijfers.', 'Nog een punt erbij, dat overleg loopt al uit.'],
           model: 'Klopt, je beslist op een verwachting. Wacht je op harde cijfers, dan is de drukte al voorbij. En het is één punt met een ja of nee, dat ik in een halve pagina voorbereid. Past het toch niet, dan kijken we samen wat eraf kan.',
@@ -797,7 +790,7 @@ export default {
       sayIt: 'Leg in 60 seconden uit hoe je een besluit dat te laat valt in de maand van de klant op zijn plek zet.',
       terms: [
         { term: 'Maandafsluiting', def: 'Het moment waarop de boekhouding de vorige maand afsluit.' },
-        { term: 'Groepsrapport', def: 'Het rapport dat een bedrijf naar de groep stuurt waar het bij hoort.' },
+        { term: 'Groepsrapport', def: 'Het rapport dat een bedrijf aan zijn moederbedrijf stuurt.' },
         { term: 'Uiterste dag', def: 'De laatste dag waarop een besluit nog iets uithaalt.' },
         { term: 'Voorsorteren', def: 'Vooraf met sleutelfiguren praten over een voorstel.' },
       ],
