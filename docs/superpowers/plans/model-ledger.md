@@ -884,3 +884,8 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | daystart fixes, 2 rounds | sonnet | 10 | 3 min | 348k | accepted |
 | 2026-12-22 | re-review daystart | sonnet | 8 | 1 min | 248k | 1 important, 3 minor |
 | 2026-12-22 | draft perf.conversation talk | sonnet | 37 | 12 min | 326k | in review |
+| 2026-12-22 | review draft target | sonnet | 44 | 5 min | 252k | 7 important, facts checked |
+| 2026-12-22 | target fixes | sonnet | 4 | 2 min | 195k | in re-review |
+| 2026-12-22 | re-review target | sonnet | 7 | 1 min | 297k | 1 important, 4 minor |
+| 2026-12-22 | review draft talk | opus | 30 | 6 min | 280k | 15 important, rules for later topics |
+| 2026-12-22 | talk fixes | sonnet | 9 | 2 min | 134k | in re-review |
