@@ -4,18 +4,18 @@ export default {
   lessons: [
     {
       id: 'perf.behaviour.fine',
-      gist: 'Een boete of bonus verandert ook hoe mensen de afspraak zien; kijk eerst wat er nu gebeurt voor je er geld aan hangt.',
+      gist: 'Een boete of bonus kan ook veranderen hoe mensen de afspraak zien; kijk eerst wat er nu gebeurt voor je er geld aan hangt.',
       title: 'Een boete is een prijs',
       pre: [
         {
-          q: 'Een sportschool vraagt voortaan vijf euro aan wie een les te laat afzegt. Wat kan er gebeuren?',
+          q: 'Een sportschool wil vijf euro vragen aan wie een les te laat afzegt. Wat kun je vooraf het beste zeggen?',
           options: [
-            'Het late afzeggen is binnen een maand zo goed als verdwenen',
-            'Sommige leden zeggen vaker laat af, nu het te koop lijkt',
-            'Leden merken de boete amper op, dus er verandert niets',
-            'Vooral nieuwe leden zeggen dan nog te laat hun les af',
+            'Het kan minder worden, en in het slechtste geval blijft het te laat afzeggen gelijk',
+            'Het kan minder worden, maar ook meer, als het te koop gaat lijken',
+            'Het wordt vast meer, want boetes werken meestal averechts',
+            'Het wordt vast minder, want niemand betaalt graag voor niets',
           ],
-          answer: 'Sommige leden zeggen vaker laat af, nu het te koop lijkt',
+          answer: 'Het kan minder worden, maar ook meer, als het te koop gaat lijken',
           why: 'Een bedrag kan het gedrag verminderen, maar ook tot iets maken wat je mag kopen. Welke van de twee het wordt, weet je niet vooraf.',
         },
       ],
@@ -41,11 +41,11 @@ export default {
           id: 'price',
           title: 'Wat een boete vertelt',
           teach: [
-            'De onderzoekers leggen het zo uit: een boete vertelt wat voor afspraak dit is. Eerst was te laat komen vervelend tegenover een leidster. Met de boete leek het een extra dienst met een prijs: je betaalt en het mag.\n\nDat is hun verklaring, geen bewezen feit.',
+            'De onderzoekers geven twee mogelijke verklaringen en kiezen er niet tussen. De eerste: een boete vertelt wat voor afspraak dit is. Te laat komen was vervelend tegenover een leidster. Met de boete leek het een extra dienst met een prijs: je betaalt en het mag.\n\nDe tweede: ouders leerden dat een boete het ergste was dat kon gebeuren. Geen van beide is bewezen.',
             'Vraag daarom bij een boete of bonus: wat zegt dit over wat wij van elkaar verwachten?',
           ],
           why: [
-            'Als gedrag te koop lijkt, hoeft niemand zich er nog voor te schamen. Het geweten krijgt een rekening.',
+            'Wie betaalt, voelt zich misschien niet meer bezwaard. Dan remt dat gevoel ook niemand meer.',
             'Die vraag zie je niet op de regeling zelf staan, en toch bepaalt ze wat mensen doen.',
           ],
           simpler: ['Denk aan parkeren. Een bord met “hier niet” voelt als een verbod. Een automaat die een uur verkoopt, voelt als een aanbod. Hetzelfde plekje, een andere boodschap.', null],
@@ -55,8 +55,8 @@ export default {
           id: 'bonus',
           title: 'Wat een bonus wel doet',
           teach: [
-            'Een bonus kan werk trekken naar wat hij betaalt. Een Amerikaans bedrijf dat autoruiten vervangt, ging van uurloon naar betaling per ruit. De productie per monteur steeg met 44 procent. Een deel daarvan kwam doordat er bekwamere mensen kwamen en bleven.',
-            'Dat was werk dat goed te tellen is: de ruit zit erin of niet. Bij werk waar kwaliteit of samenwerking telt, is zo’n uitkomst niet vanzelfsprekend.\n\nWat er gebeurt met wat niet geteld wordt, staat in Gedrag en prikkels (Als het cijfer het doel wordt).',
+            'Een bonus kan zorgen voor meer van het werk waarvoor hij betaalt. Een Amerikaans bedrijf dat autoruiten vervangt, ging van uurloon naar betaling per ruit. De productie per monteur steeg met 44 procent. Ongeveer de helft daarvan kwam doordat er bekwamere mensen kwamen en bleven.',
+            'Dat was werk dat goed te tellen is, en wie een ruit fout plaatste, moest hem in eigen tijd overdoen. Waar kwaliteit of samenwerking moeilijk te zien is, is zo’n uitkomst niet vanzelfsprekend.\n\nWat er gebeurt met wat niet geteld wordt, staat in Gedrag en prikkels (Wat je meet, krijgt aandacht).',
           ],
           why: ['Het laat de andere kant van de crèche zien: geld kan echt meer werk opleveren.', 'Anders neem je een uitkomst van het ene soort werk mee naar een soort werk waar ze niet past.'],
           simpler: ['Denk aan appels plukken per kist. Meer kisten, meer geld, dus mensen plukken sneller. Voor het verzorgen van een zieke boom zegt dat weinig.', null],
@@ -86,7 +86,7 @@ export default {
           why: 'De studie is echt, maar smal. Een vragenlijst vond het effect niet terug; dat is geen weerlegging en ook geen bewijs voor het omgekeerde.',
         },
         {
-          q: 'Hoe leggen de onderzoekers uit dat er na de boete meer ouders te laat kwamen?',
+          q: 'Er kwamen na de boete meer ouders te laat. Welke uitleg geven de onderzoekers daarvoor?',
           options: [
             'Te laat komen leek nu iets wat je gewoon kon kopen',
             'De ouders waren boos en wilden de crèche dwarszitten',
@@ -94,7 +94,7 @@ export default {
             'De leidsters letten daarna minder goed op de klok',
           ],
           answer: 'Te laat komen leek nu iets wat je gewoon kon kopen',
-          why: 'De boete maakte van een vervelend gedrag een dienst met een prijs. Het is hun verklaring; ze is niet apart bewezen.',
+          why: 'De boete maakte van een vervelend gedrag een dienst met een prijs. Dit is een van hun twee verklaringen; geen van beide is apart bewezen.',
         },
         {
           q: 'Een klant wil monteurs per geplaatste ruit gaan betalen. Wat mag je uit het onderzoek meenemen?',
@@ -105,7 +105,7 @@ export default {
             'Het werkt vooral in teams die al goed samenwerken',
           ],
           answer: 'Er kan meer werk uitkomen als het goed te tellen is',
-          why: 'De studie ging over hoeveel werk er af kwam, bij goed te tellen werk. Over kwaliteit, wennen of samenwerken zegt wat je hier las niets.',
+          why: 'De studie ging over hoeveel werk er af kwam, bij goed te tellen werk. Dat meer verdienen de kwaliteit verhoogt, dat mensen eraan wennen of dat het om samenwerken draait, volgt daar niet uit.',
         },
         {
           kind: 'all',
@@ -138,7 +138,7 @@ export default {
           options: [
             '“Voer de boete een maand in, dan zien we of het helpt.”',
             '“Wacht even: eerst vragen waarom ze laat zijn, dan pas kiezen.”',
-            '“Doe het, met een boete zo hoog dat niemand het risico neemt.”',
+            '“Vraag eerst wat de ploeg een eerlijk bedrag vindt, en voer hem dan in.”',
             '“Niet doen, want de crèche liet zien dat boetes averechts werken.”',
           ],
           answer: '“Wacht even: eerst vragen waarom ze laat zijn, dan pas kiezen.”',
@@ -152,7 +152,7 @@ export default {
         model: 'Ik snap dat je ervan af wilt. Weet je waarom de bonnen laat komen? Een boete kan juist zeggen dat te laat mag, als je maar betaalt. Zullen we eerst twee monteurs vragen wat het lastig maakt? En of je geld mag innen, vraag dat even aan HR.',
         rubric: ['Vraagt naar de oorzaak voordat er een boete komt', 'Legt uit dat een boete te laat komen te koop kan maken', 'Verwijst voor het innen van geld naar HR'],
         pushback: {
-          lines: ['Het is maar tien euro, daar doet niemand moeilijk over.', 'Die crèche was een ander land en een heel ander soort werk.'],
+          lines: ['Het is maar tien euro, daar doet niemand moeilijk over.', 'Die crèche zat in een ander land, en dat was heel ander werk.'],
           model: 'Juist een klein bedrag kan klinken als een prijs. En je hebt gelijk: het was één studie ergens anders, dus hier hoeft het niet zo te gaan. Daarom wil ik eerst weten waarom de bonnen laat zijn. Dat kost een kwartier.',
           rubric: ['Geeft toe dat de studie smal is', 'Houdt vast aan eerst de oorzaak uitzoeken', 'Maakt de stap klein en concreet'],
         },
@@ -176,9 +176,9 @@ export default {
             'Ze vragen de manager om de grens iets te verlagen',
             'Ze werken net zo als in de andere weken van de maand',
             'Ze geven het op omdat de grens toch niet haalbaar is',
-            'Ze pakken eerst de orders die snel klaar kunnen zijn',
+            'Ze pakken nu eerst de orders die het snelst af zijn',
           ],
-          answer: 'Ze pakken eerst de orders die snel klaar kunnen zijn',
+          answer: 'Ze pakken nu eerst de orders die het snelst af zijn',
           why: 'Vlak onder de grens kan elke extra order het verschil maken. Dan loont het om te kiezen wat snel telt.',
         },
       ],
@@ -201,7 +201,7 @@ export default {
           id: 'threshold',
           title: 'Vanaf welke grens?',
           teach: [
-            'De grens is het punt waarboven geld komt. Vaak is het alles of niets, bijvoorbeeld bij 95 procent. Dan is de ploeg die er vlak onder staat heel gevoelig voor elke extra order, en de ploeg die er al ruim boven zit niet.',
+            'De grens is het punt waarboven geld komt. Vaak is het alles of niets, bijvoorbeeld bij 95 procent. Dan telt voor een ploeg die er net onder staat elke extra order. Voor een ploeg die er al ruim boven zit niet.',
             'Staat een ploeg ver onder de grens, dan kan ze het opgeven. Dit volgt uit de regel zelf. Wat mensen echt doen, moet je op de vloer nakijken.',
           ],
           why: [
@@ -252,7 +252,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Verzonnen voorbeeld. Een magazijnploeg krijgt 100 euro per persoon als in een kwartaal 96 procent van de orders op tijd vertrekt.\n\nVraag en antwoord:\n• Waarvoor? Orders die op tijd vertrekken.\n• Grens? 96 procent, alles of niets.\n• Periode? Een kwartaal.\n• Invloed? Deels: late aanvoer sturen ze niet.\n• Niet erin? Fouten in de order.\n\nVoorspelling: in de laatste week gaan kleine orders voor.',
+            text: 'Verzonnen voorbeeld. Een magazijnploeg krijgt 100 euro per persoon als in een kwartaal 96 procent van de orders op tijd vertrekt.\n\nVraag en antwoord:\n• Waarvoor? Orders die op tijd vertrekken.\n• Grens? 96 procent, alles of niets.\n• Periode? Een kwartaal.\n• Invloed? Deels: op late aanvoer hebben ze geen invloed.\n• Niet in de regeling? Fouten in de order.\n\nVoorspelling: in de laatste week gaan kleine orders voor.',
           },
           ask: ['r4', 'c0', 'c1'],
         },
@@ -275,7 +275,7 @@ export default {
         {
           q: 'Een ploeg krijgt het hele bedrag bij 95 procent en niets eronder. Halverwege staat ze op 78. Wat ligt voor de hand?',
           options: [
-            'De regeling werkt sterker naarmate de stand lager staat',
+            'Hoe lager de stand, hoe harder de regeling werkt',
             'De ploeg werkt extra hard, juist omdat de grens ver weg is',
             'De bonus doet weinig meer, want 95 lijkt buiten bereik',
             'De ploeg vraagt dan vanzelf de planner om hulp erbij',
@@ -284,7 +284,7 @@ export default {
           why: 'Als de grens niet meer haalbaar lijkt, levert extra moeite geen geld op. Dan kan de ploeg het opgeven.',
         },
         {
-          q: 'Monteurs krijgen een bonus op de levertijd, die vooral van een leverancier afhangt. Wat zeg je tegen de manager?',
+          q: 'Monteurs krijgen een bonus voor elke afspraak die doorgaat, maar vaak is de klant niet thuis. Wat zeg je tegen de manager?',
           options: [
             '“Dit geld hangt vooral aan iets wat zij niet in de hand hebben.”',
             '“Prima, dan voelen ze zich ook voor de leverancier verantwoordelijk.”',
@@ -297,13 +297,13 @@ export default {
         {
           q: 'Het is de laatste week van het kwartaal en de ploeg staat net onder de grens. Welke vraag stel je?',
           options: [
-            '“Zullen we het geld vast uitkeren, dan is de druk eraf?”',
-            '“Kunnen we de grens deze week ongemerkt een beetje lager zetten?”',
-            '“Wie krijgt de schuld als ze de grens net niet weten te halen?”',
+            '“Hoeveel orders moeten deze week nog op tijd de deur uit?”',
+            '“Wie kan er deze week bijspringen, zodat de ploeg de grens toch nog haalt?”',
+            '“Hoe stond de ploeg er vorig kwartaal in dezelfde week voor?”',
             '“Welke orders halen ze nu naar voren, en wat blijft dan liggen?”',
           ],
           answer: '“Welke orders halen ze nu naar voren, en wat blijft dan liggen?”',
-          why: 'Daar lokt de regeling gedrag uit. Ongemerkt de grens verschuiven maakt het cijfer onbetrouwbaar, en betalen of schuld verdelen ligt niet bij jou.',
+          why: 'De andere vragen gaan over het halen van de grens. Deze laat zien welk gedrag de regeling uitlokt, en welk werk daardoor wacht.',
         },
         {
           kind: 'match',
@@ -334,24 +334,24 @@ export default {
         {
           q: 'De manager vraagt of de bonus beter in december kan worden uitbetaald, voor de belasting. Wat doe je?',
           options: [
-            'Aanraden het geld in januari uit te betalen, dat is veiliger',
+            'Zelf bij HR navragen en daarna zeggen welke maand je zou kiezen',
             'Uitleggen hoe de belasting op bonussen meestal werkt',
             'Zeggen dat HR dat weet en de vraag daar neerleggen',
             'De vraag bewaren tot de regeling helemaal klaar is',
           ],
           answer: 'Zeggen dat HR dat weet en de vraag daar neerleggen',
-          why: 'Belasting op loon is niet jouw vak. Wie het antwoord kent, hoort de vraag nu te krijgen.',
+          why: 'Belasting op loon is niet jouw vak, ook niet via een omweg. Wie het antwoord kent, hoort de vraag nu te krijgen.',
         },
       ],
       situation: {
         scene: 'Verzonnen situatie. Bij een onderdelenfabrikant zegt de productiemanager: “Elke operator krijgt 200 euro als de uitval in een maand onder 2 procent blijft. Wat vind je?”',
         ask: 'Wat zeg je?',
-        model: 'Mag ik eerst iets navragen? Hoeveel van de uitval komt door het materiaal, en wat kunnen operators daar zelf aan doen? Wat gebeurt er de laatste week als ze op 2,1 staan? Ik verwacht dat twijfelstukken dan later worden afgekeurd. Het besluit is aan jou en HR.',
+        model: 'Mag ik eerst iets navragen? Hoeveel van de uitval komt door het materiaal, en wat kunnen operators daar zelf aan doen? Wat gebeurt er de laatste week als ze op 2,1 staan? Ik verwacht dat twijfelstukken dan pas in de volgende maand worden afgekeurd. Het besluit is aan jou en HR.',
         rubric: ['Vraagt of de operators de uitval kunnen beïnvloeden', 'Voorspelt wat er vlak bij de grens gebeurt', 'Laat het besluit bij de manager en HR'],
         pushback: {
           lines: ['Het is een simpele regeling, je maakt het ingewikkeld.', 'Andere fabrieken doen dit ook, daar werkt het prima.'],
           model: 'Simpel is goed, en dit kost een kwartier. Dat het ergens anders werkt, zegt niet wat het hier doet. Als we nakijken hoeveel uitval van het materiaal komt, weet je of je operators betaalt voor iets wat ze kunnen sturen.',
-          rubric: ['Houdt de vraag klein in tijd', 'Legt uit waarom een ander bedrijf geen bewijs is', 'Stelt een concrete controle voor'],
+          rubric: ['Zegt dat het weinig tijd kost', 'Legt uit waarom een ander bedrijf geen bewijs is', 'Stelt een concrete controle voor'],
         },
       },
       sayIt: 'Leg in 60 seconden uit met welke vijf vragen je een bonusregeling leest en wat je daarna voorspelt.',
@@ -371,12 +371,12 @@ export default {
           q: 'Een monteur heeft een lastige storing opgelost. De chef wil hem 25 euro geven. Wat wil je eerst weten?',
           options: [
             'Wat voor werk het is en waar de monteur zelf om vraagt',
-            'Of het bedrag hoger is dan dat van de vorige monteur',
-            'Hoe snel de storing daarna in het systeem is gesloten',
-            'Of de andere ploegen voortaan hetzelfde bedrag krijgen',
+            'Of de monteur zulke storingen al eerder heeft opgelost',
+            'Of de chef dat bedrag uit zijn eigen budget kan halen',
+            'Of de andere monteurs dan ook 25 euro moeten krijgen',
           ],
           answer: 'Wat voor werk het is en waar de monteur zelf om vraagt',
-          why: 'Het soort werk en de wens van de persoon bepalen wat past. De andere vragen gaan over het bedrag, niet over wat het doet.',
+          why: 'Het soort werk en de wens van de persoon bepalen wat past. De andere vragen gaan over het geld of de storing, niet over wat een beloning hier doet.',
         },
       ],
       parts: [
@@ -384,11 +384,11 @@ export default {
           id: 'work',
           title: 'Wat voor werk is het?',
           teach: [
-            'Kijk eerst naar het werk. Is het goed te tellen, zoals ingevoerde regels? Of zit de waarde in hoe goed het is, zoals een storing echt verhelpen?',
-            'Een overzicht van 183 studies uit school, werk en sport vond dit patroon: hoeveel iemand doet, hangt sterker samen met een beloning. Hoe goed hij het doet, hangt sterker samen met plezier in het werk zelf. De twee hoeven elkaar niet te bijten.',
+            'Kijk eerst naar het werk. Is het goed te tellen, zoals ingetypte orders? Of zit de waarde in hoe goed het is, zoals een storing echt verhelpen?',
+            'Een overzicht van 183 studies uit school, werk en sport vond een patroon. Een beloning voorspelt vooral hoeveel iemand doet. Plezier in het werk voorspelt vooral hoe goed hij het doet. De twee hoeven elkaar niet te bijten.',
           ],
           why: [
-            'Het soort werk bepaalt wat geld kan bereiken. Bij kwaliteit haalt een bedrag per stuk weinig uit.',
+            'Geld hangt vooral samen met hoeveel. Een bedrag per stuk zegt dus niet dat het werk ook beter wordt.',
             'Het is een patroon over veel studies, geen belofte voor één ploeg. Zo breng je het ook.',
           ],
           simpler: ['Denk aan koken. Borden afwassen kun je per stuk belonen. Een lekkere saus krijg je niet door per lepel te betalen; daar heb je iemand voor nodig die het graag goed doet.', null],
@@ -399,11 +399,11 @@ export default {
           title: 'Wat geld doet',
           teach: [
             'Geld dat vooraf is beloofd, kan het plezier in leuk werk verminderen. Daarover zijn onderzoekers het oneens: het ene overzicht van studies vindt dat, een ander zegt dat het meestal meevalt.',
-            'Let ook op het stoppen. In een fabriek leverden drie korte beloningen (geld, een maaltijdbon en een compliment) meer dan 5 procent extra productie op. Na het stoppen daalde de productie na het geld, niet na het compliment. Het was één fabriek, over korte tijd.',
+            'Let ook op het stoppen. In een fabriek konden medewerkers één dag lang iets verdienen: geld, een maaltijdbon of een compliment. Die dag lag de productie hoger. Daarna zakte de productie na het geld zelfs onder het oude niveau, na het compliment niet. Het was één fabriek, over korte tijd.',
           ],
           why: [
             'Als deskundigen het oneens zijn, beloof je een klant niets in een van beide richtingen.',
-            'Een bonus die je tijdelijk bedoelt, kan na afloop minder opleveren dan ervoor was gehoopt.',
+            'Na een tijdelijke geldbonus kan er minder werk uitkomen dan vóór de bonus.',
           ],
           simpler: [null, 'Denk aan zakgeld voor de afwas. Stop je ermee, dan kan de afwas zomaar blijven staan. Een dankjewel had dat misschien niet gedaan.'],
           ask: ['r1', 'c0'],
@@ -412,8 +412,8 @@ export default {
           id: 'praise',
           title: 'Wanneer een compliment genoeg is',
           teach: [
-            'In een proef voerden ruim 300 mensen drie uur gegevens in. Sommige groepen kregen onverwacht erkenning. Daarna presteerden ze beter, het sterkst als alleen de besten werden genoemd. Vooral wie zelf niet genoemd werd, ging vooruit. Het was een kort, eenmalig klusje; voor een vast team is het niet bewezen.',
-            'Hoe je een compliment zegt, staat in Mensen leiden (Feedback die aankomt).\n\nUit de praktijk: lof voor iedereen tegelijk zegt weinig. En een compliment voelt goedkoop als mensen al lang om iets anders vragen.',
+            'In een proef voerden ruim 300 mensen, vooral studenten, drie uur gegevens in. Sommige groepen kregen onverwacht bedankkaartjes. Die groepen presteerden daarna beter, ook als iedereen er een kreeg. Kaartjes voor alleen de besten leken iets meer te doen, maar dat verschil was niet zeker. Dan ging vooral vooruit wie geen kaartje kreeg. Het was een eenmalig klusje; voor een vast team is het niet bewezen.',
+            'Hoe je een compliment zegt, staat in Mensen leiden (Feedback die aankomt).\n\nUit de praktijk: steeds dezelfde lof voor iedereen zegt weinig. En een compliment voelt goedkoop als mensen al lang om iets anders vragen.',
           ],
           why: [
             'Onverwachte erkenning kost weinig en kan iets doen, maar de proef lijkt niet op een jarenlange ploeg.',
@@ -451,7 +451,7 @@ export default {
       said: 'Wat je hoort bij de klant: “Geef ze een bon, dan voelen ze zich gezien.”',
       recall: [
         {
-          q: 'Een klant wil ergens geld aan hangen: regels invoeren of storingen uitzoeken. Waar ligt dat meer voor de hand?',
+          q: 'Een klant wil ergens geld aan hangen: gegevens invoeren of storingen uitzoeken. Waar ligt dat meer voor de hand?',
           options: [
             'Bij geen van beide, want geld verpest het plezier in werk',
             'Bij de storingen, want geld maakt mensen daar een stuk zorgvuldiger',
@@ -467,27 +467,27 @@ export default {
           options: [
             '“Onderzoekers zijn het oneens of beloning het plezier aantast.”',
             '“Geld maakt de motivatie van mensen kapot, dat is bewezen.”',
-            '“In een fabriek zakte de productie nadat een geldbonus stopte.”',
+            '“In een fabriek zakte de productie na een geldbonus onder het oude niveau.”',
             '“Beloning en plezier in werk hoeven elkaar niet te bijten.”',
             '“Een compliment kost niets en werkt dus beter dan geld.”',
           ],
           answers: [
             '“Onderzoekers zijn het oneens of beloning het plezier aantast.”',
-            '“In een fabriek zakte de productie nadat een geldbonus stopte.”',
+            '“In een fabriek zakte de productie na een geldbonus onder het oude niveau.”',
             '“Beloning en plezier in werk hoeven elkaar niet te bijten.”',
           ],
-          why: 'Het eerste, derde en vierde staan zo in het onderzoek, met zijn grenzen. De andere twee beweren meer dan iemand weet.',
+          why: 'Dat onderzoekers het oneens zijn, dat de productie in een fabriek zakte en dat beloning en plezier elkaar niet hoeven te bijten, staat zo in het onderzoek, met zijn grenzen. Dat geld motivatie kapotmaakt of dat een compliment beter werkt, weet niemand zo zeker.',
         },
         {
-          q: 'Een chef wil voortaan elke vrijdag de hele afdeling bedanken voor haar inzet. Wat raad je aan?',
+          q: 'Een manager heeft over die proef met kaartjes gehoord: “Dus elke maand een kaartje voor mijn beste monteurs.” Wat zeg je?',
           options: [
-            'Vervang het bedankje door een kleine bon voor de afdeling',
-            'Houd de vaste vrijdag aan, want herhaling maakt lof sterker',
-            'Noem wat iemand concreet deed, op het moment dat het opvalt',
-            'Stop met bedanken, want lof doet op de werkvloer niets',
+            '“Goed plan, de proef liet zien dat dit bij een vast team blijft werken.”',
+            '“Geef liever iedereen een kaartje, dat werkte in de proef het best.”',
+            '“Dat is getest bij één kort klusje. Voor een vast team is het niet bewezen.”',
+            '“Dat kan, maar verwacht vooral winst bij de monteurs die zelf een kaartje krijgen.”',
           ],
-          answer: 'Noem wat iemand concreet deed, op het moment dat het opvalt',
-          why: 'Lof voor iedereen op een vaste dag zegt niet wat goed ging. Een bon verandert dat niet, en helemaal stoppen gooit weg wat wel kan helpen.',
+          answer: '“Dat is getest bij één kort klusje. Voor een vast team is het niet bewezen.”',
+          why: 'Het was drie uur werk met een onverwacht kaartje. Of het elke maand in een ploeg werkt, weet je niet. Wie vooruitging, was vooral wie niets kreeg.',
         },
         {
           q: 'Een ploeg vraagt al maanden om een tweede scanner. De manager wil nu taart en een bedankje. Wat zeg je?',
@@ -495,10 +495,10 @@ export default {
             '“Prima, met taart laat je zien dat je de ploeg echt ziet.”',
             '“Regel eerst de scanner, anders voelt de taart als afkopen.”',
             '“Geef de monteurs liever een cadeaubon, dat is persoonlijker.”',
-            '“Wacht met het gebaar tot de scanner in de begroting past.”',
+            '“Doe de taart nu, en bekijk die scanner bij de begroting van volgend jaar.”',
           ],
           answer: '“Regel eerst de scanner, anders voelt de taart als afkopen.”',
-          why: 'Zolang de ergernis blijft, leest de ploeg het gebaar als een doekje voor het bloeden. Wachten tot het in de begroting past laat hen ook zitten.',
+          why: 'Zolang de ergernis blijft, leest de ploeg het gebaar als een doekje voor het bloeden. De scanner naar volgend jaar schuiven of een bon geven lost niets op.',
         },
         {
           kind: 'match',
@@ -517,14 +517,14 @@ export default {
           kind: 'best',
           q: 'Een klant wil een tijdelijke geldbonus om een achterstand weg te werken. Wat is het beste om erbij te zeggen?',
           options: [
-            '“Reken erop dat de productie kan zakken als het geld stopt.”',
-            '“Houd de bonus kort, dan merkt de ploeg nauwelijks dat hij stopt.”',
-            '“Maak de bonus vast, dan hoeft hij niet te stoppen.”',
+            '“Houd er rekening mee dat de productie kan zakken als het geld stopt.”',
+            '“Houd de bonus kort, dan merkt de ploeg er nauwelijks iets van als hij stopt.”',
+            '“Maak de bonus blijvend, dan hoeft hij ook niet te stoppen.”',
             '“Geef liever niets, want een geldbonus werkt op de vloer niet.”',
           ],
-          answer: '“Reken erop dat de productie kan zakken als het geld stopt.”',
-          close: '“Houd de bonus kort, dan merkt de ploeg nauwelijks dat hij stopt.”',
-          why: 'Kort houden klinkt veilig, maar de daling is juist bij korte geldbonussen gezien. Zeg het vooraf, dan kiest de manager met open ogen.',
+          answer: '“Houd er rekening mee dat de productie kan zakken als het geld stopt.”',
+          close: '“Houd de bonus kort, dan merkt de ploeg er nauwelijks iets van als hij stopt.”',
+          why: 'Kort houden klinkt veilig, maar de daling is gezien na beloningen van één dag. Zeg het vooraf, dan kiest de manager met open ogen.',
         },
         {
           q: 'Een teamleider zegt: “Ik geef ieder hetzelfde compliment, dan is niemand jaloers.” Wat antwoord je?',
@@ -535,7 +535,7 @@ export default {
             '“Dan zegt het niets over wat goed ging. Noem wat iemand deed.”',
           ],
           answer: '“Dan zegt het niets over wat goed ging. Noem wat iemand deed.”',
-          why: 'Gelijke lof is leeg. Een prijs voor één persoon of niets zeggen lossen dat niet op.',
+          why: 'Steeds dezelfde lof zegt niet wat goed ging. Een prijs voor één persoon of niets meer zeggen lost dat niet op.',
         },
       ],
       situation: {
@@ -545,8 +545,8 @@ export default {
         rubric: ['Vraagt eerst wat de monteurs dwarszit', 'Noemt dat kwaliteit bij dit werk meetelt', 'Laat het besluit over geld bij de teamleider en HR'],
         pushback: {
           lines: ['Praten helpt niet, ze willen gewoon geld zien.', 'Van een compliment koop je geen boodschappen.'],
-          model: 'Als zij dat zelf zeggen, is het een gesprek over loon, en dat hoort bij jou en HR, niet bij mij. Een compliment vervangt geen loon, daar heb je gelijk in. Maar een bonus per klus maakt een trage onderdelenaanvraag niet sneller. Laten we eerst horen wat er speelt.',
-          rubric: ['Erkent dat loon iets anders is dan een compliment', 'Verwijst het loongesprek naar de juiste persoon', 'Komt terug op wat het werk dwarszit'],
+          model: 'Als zij dat zelf zeggen, is het een gesprek over loon, en dat hoort bij jou en HR, niet bij mij. Een compliment vervangt geen loon, daar heb je gelijk in. Maar een bonus per klus haalt niet weg wat ze in het werk tegenkomt. Laten we eerst horen wat er speelt.',
+          rubric: ['Erkent dat loon iets anders is dan een compliment', 'Verwijst het loongesprek naar de juiste persoon', 'Komt terug op wat de monteurs in het werk dwarszit'],
         },
       },
       sayIt: 'Leg in 60 seconden uit hoe je kiest tussen geld, een compliment, iets oplossen en niets.',
@@ -558,18 +558,18 @@ export default {
     },
     {
       id: 'perf.behaviour.payround',
-      gist: 'Wil een klant geld aan jouw cijfer hangen, vertel dan wat het cijfer kan dragen en laat het besluit bij de werkgever en HR.',
+      gist: 'Wil een klant geld aan jouw cijfer hangen, vertel dan hoe sterk het cijfer is en laat het besluit bij de werkgever en HR.',
       title: 'Meepraten over beloning',
       pre: [
         {
           q: 'Een klant wil een bonus koppelen aan het cijfer dat jij hebt ingevoerd. Wat is jouw eigen bijdrage?',
           options: [
             'Een bedrag voorstellen dat eerlijk is voor de monteurs',
-            'Vertellen wat het cijfer kan dragen en wat je verwacht',
+            'Zeggen hoe sterk het cijfer is en wat jij verwacht',
             'Nagaan of de regeling volgens de wet is toegestaan',
             'De regeling uitschrijven en aan de ploeg uitleggen',
           ],
-          answer: 'Vertellen wat het cijfer kan dragen en wat je verwacht',
+          answer: 'Zeggen hoe sterk het cijfer is en wat jij verwacht',
           why: 'Jij weet hoe het cijfer tot stand komt. Bedrag, wet en invoering horen bij de werkgever en HR.',
         },
       ],
@@ -578,7 +578,7 @@ export default {
           id: 'notyours',
           title: 'Wat niet van jou is',
           teach: [
-            'Over loon gaan de werkgever, HR, de ondernemingsraad en de cao. Een cao is een afspraak met vakbonden over loon en voorwaarden. De ondernemingsraad is de gekozen vertegenwoordiging van het personeel.\n\nWat een eerlijk loon is, zeg jij niet.',
+            'Over loon gaan de werkgever en HR. De cao en de ondernemingsraad kunnen daar grenzen aan stellen. Een cao is een afspraak met vakbonden over loon en voorwaarden. De ondernemingsraad is de gekozen vertegenwoordiging van het personeel.\n\nWat een eerlijk loon is, zeg jij niet.',
             'Dit is geen juridisch advies. Vraag HR of de ondernemingsraad iets te zeggen heeft, voordat iemand het aankondigt. Twijfel je of dit bij jouw opdracht hoort, vraag het je projectleider.',
           ],
           why: ['Wie buiten zijn rol een bedrag noemt, wekt verwachtingen die anderen moeten waarmaken.', 'Een aankondiging die later terug moet, kost vertrouwen dat moeilijk terugkomt.'],
@@ -589,7 +589,7 @@ export default {
           id: 'yours',
           title: 'Wat jij wél weet',
           teach: [
-            'Jij weet hoe het cijfer tot stand komt. Vertel drie dingen:\n• Wat dit cijfer kan dragen: wie het invult, wat er ontbreekt en wie het kan beïnvloeden.\n• Wat je verwacht dat mensen gaan doen.\n• Wat je niet weet.\n\nZeg het als verwachting, niet als zekerheid.',
+            'Jij weet hoe het cijfer tot stand komt. Vertel drie dingen:\n• Hoe sterk het cijfer is: wie het invult, wat er ontbreekt en wie het kan beïnvloeden.\n• Wat je verwacht dat mensen gaan doen.\n• Wat je niet weet.\n\nZeg het als verwachting, niet als zekerheid.',
           ],
           why: ['Niemand anders aan tafel kent de zwakke plekken van het cijfer zo goed. Met dat overzicht kunnen zij kiezen.'],
           simpler: ['Denk aan iemand die een tweedehands auto met je bekijkt. Hij zegt wat hij ziet, wat hij verwacht en wat hij niet kan zien. Kopen doe jij.'],
@@ -599,8 +599,8 @@ export default {
           id: 'existing',
           title: 'Een bonus die er al is',
           teach: [
-            'Een bestaande bonus haal je niet zomaar weg. Mensen rekenen erop. In een fabriek zakte de productie nadat een korte geldbonus stopte. Voor een bonus die al jaren loopt, is dat niet onderzocht.',
-            'Stel stappen voor, bijvoorbeeld: eerst het cijfer op orde, dan een klein deel verschuiven, en op een vaste datum samen terugkijken. Of en hoe de regeling mag veranderen, is aan de werkgever en HR.',
+            'Een bestaande bonus haal je niet zomaar weg. Mensen rekenen erop. In een fabriek zakte de productie na een geldbonus van één dag onder het oude niveau. Over een bonus die al jaren loopt, zegt die studie niets.',
+            'Stel stappen voor, bijvoorbeeld: eerst het cijfer op orde, dan een klein deel verschuiven, en op een vaste datum samen terugkijken. Of en hoe de regeling mag veranderen, is aan de werkgever en HR. Ook bij wijzigen of stoppen kan de ondernemingsraad iets te zeggen hebben.',
           ],
           why: [
             'Plotseling schrappen voelt als loon afpakken, en de reactie daarop kun je niet voorzien.',
@@ -622,9 +622,9 @@ export default {
         },
         {
           id: 'halfpage',
-          title: 'Een half A4 voor HR',
+          title: 'Een half A4 advies',
           teach: [
-            'Werk in deze volgorde. Vraag wat de klant met de bonus wil bereiken. Kijk hoe het cijfer wordt ingevuld. Schrijf dan een half A4: de vraag, wat het cijfer kan dragen, wat je verwacht, een proef en wat je niet weet. Geef dat aan HR. De werkgever en HR beslissen.',
+            'Vraag wat de klant met de bonus wil bereiken. Kijk dan of het cijfer dat doel laat zien. Schrijf een half A4: de vraag, hoe sterk het cijfer is, wat je verwacht, een proef en wat je niet weet. Laat je projectleider meelezen en geef het aan je contactpersoon bij de klant, voor HR en de directie. Daar valt het besluit.',
           ],
           why: ['Een half A4 wordt gelezen. Het laat zien wat vaststaat, wat je vermoedt en wie verder moet kijken.'],
           simpler: ['Denk aan een briefje voor de huisarts: wat je wilt, wat je merkt, wat je niet weet. De arts beslist, jij zorgt dat hij genoeg heeft.'],
@@ -642,71 +642,71 @@ export default {
         {
           q: 'De directeur zegt: “Jij kent de cijfers, dus zeg jij maar hoe hoog de bonus wordt.” Wat antwoord je?',
           options: [
-            '“Het bedrag is aan jou en HR. Wat het cijfer aankan, zeg ik graag.”',
+            '“Het bedrag is aan jou en HR. Ik zeg wel hoe sterk het cijfer is.”',
             '“Goed, ik denk aan een paar honderd euro per kwartaal, als dat past.”',
             '“Daar ga ik niet over, dus over die bonus wil ik het niet hebben.”',
             '“Ik vraag de ondernemingsraad wat mag en kom dan met een bedrag.”',
           ],
-          answer: '“Het bedrag is aan jou en HR. Wat het cijfer aankan, zeg ik graag.”',
+          answer: '“Het bedrag is aan jou en HR. Ik zeg wel hoe sterk het cijfer is.”',
           why: 'Hij hoort dat je helpt en waar je grens ligt. Noem je een bedrag, dan houdt hij je eraan. Weiger je het gesprek, dan beslist hij zonder wat jij weet. Regel je het zelf, dan zit je in de rol van HR.',
         },
         {
-          q: 'Hij vraagt door over “first time right”, dat monteurs zelf invullen zonder herstelwerk achteraf: “Kan het een bonus dragen?” Wat zeg je?',
+          q: 'Hij vraagt door. ‘First time right’ is het deel van de klussen dat zonder herstelwerk klaar is. De monteurs vullen het zelf in, en herstelwerk na oplevering telt niet mee. “Kan daar een bonus aan?” Wat zeg je?',
           options: [
-            '“Dat weet niemand, dus daar kan ik echt niets zinnigs over zeggen.”',
-            '“Ja, dit cijfer kan dat best dragen, zolang de bonus maar klein blijft, hoor.”',
-            '“Nu nog niet: wie het invult heeft er belang bij en reparaties ontbreken.”',
-            '“Laat mij het een half jaar bijhouden, dan krijg je van mij een ja.”',
+            '“Dat kan niemand vooraf weten, dus daar durf ik niets over te zeggen.”',
+            '“Ja, dat kan, zolang de bonus klein blijft en jullie na een jaar terugkijken.”',
+            '“Nu nog niet: wie het invult, heeft er belang bij en nawerk telt niet mee.”',
+            '“Laat mij het een half jaar zelf bijhouden, dan krijg je van mij een ja.”',
           ],
-          answer: '“Nu nog niet: wie het invult heeft er belang bij en reparaties ontbreken.”',
-          why: 'Met de reden erbij kan hij vragen wat er nodig is. Een ja, ook met een kleine bonus, neemt hij mee naar de invoering. Bij “niemand weet het” haakt hij af. Zelf bijhouden maakt het cijfer afhankelijk van jou.',
+          answer: '“Nu nog niet: wie het invult, heeft er belang bij en nawerk telt niet mee.”',
+          why: 'Met de reden erbij kan hij vragen wat er nodig is. Een ja, ook met een kleine bonus, neemt hij mee naar de invoering. Zeg je dat niemand het weet, dan haakt hij af. Zelf bijhouden maakt het cijfer afhankelijk van jou.',
         },
         {
           q: 'Een teamleider zegt over een stukbonus die al jaren loopt: “Die deugt niet, schrap hem volgende maand.” Wat zeg je?',
           options: [
-            '“Ik vertel de ploeg deze week vast dat de bonus gaat stoppen.”',
+            '“Meet eerst een maand wat hij oplevert, en schrap hem dan in één keer.”',
             '“Goed plan, hoe sneller hij verdwenen is, hoe beter voor de cijfers.”',
             '“Laat hem maar gewoon staan, aan een bestaande bonus valt niet meer te tornen.”',
             '“Dat kan productie en vertrouwen kosten. Zullen we met HR stappen bedenken?”',
           ],
           answer: '“Dat kan productie en vertrouwen kosten. Zullen we met HR stappen bedenken?”',
-          why: 'Hij hoort het risico en een weg vooruit. Meegaan of blokkeren sluit het gesprek. Zelf de ploeg inlichten is niet jouw taak en is niet terug te draaien.',
+          why: 'Hij hoort het risico en een weg vooruit. In één keer schrappen blijft in één keer, ook na een maand meten. Meegaan of blokkeren sluit het gesprek.',
         },
         {
           q: 'Hij reageert op je voorstel voor stappen met: “Stappen? Dan ben ik een jaar verder.” Wat antwoord je?',
           options: [
-            '“De eerste stap kan meteen: zorgen dat het cijfer klopt.”',
-            '“Dan schrappen we de bonus nu, de onrust gaat vanzelf over.”',
-            '“Neem gerust een jaar, bij loon is er geen haast.”',
-            '“Ik regel het met de ploeg zelf, dan merkt HR er weinig van.”',
+            '“De eerste stap kan meteen: we kijken of het cijfer wel echt klopt.”',
+            '“Een jaar is bij loon heel gewoon, reken daar maar op.”',
+            '“Dan verschuiven we in januari de hele bonus, en het cijfer herstellen we later.”',
+            '“Dan slaan we het terugkijken over, dat scheelt je al gauw een paar maanden.”',
           ],
-          answer: '“De eerste stap kan meteen: zorgen dat het cijfer klopt.”',
-          why: 'Een kleine eerste stap laat zien dat het niet hoeft te slepen. Toegeven aan de haast of om HR heen gaan levert later meer werk op, en “neem een jaar” bevestigt zijn zorg.',
+          answer: '“De eerste stap kan meteen: we kijken of het cijfer wel echt klopt.”',
+          why: 'Een kleine eerste stap laat zien dat het niet hoeft te slepen. De hele bonus ineens verschuiven of niet terugkijken maakt een fout duur, en “een jaar is gewoon” bevestigt zijn zorg.',
         },
         {
           q: 'De manager zegt over jouw voorstel: “Een proef zonder geld bewijst helemaal niets.” Wat antwoord je?',
           options: [
-            '“Toch wel: wie zonder geld goed scoort, doet dat met geld ook zeker.”',
-            '“Niet wat geld doet, wel of het cijfer klopt en wat ermee gebeurt.”',
-            '“Dan beginnen we maar meteen met geld, dan weten we het zeker.”',
-            '“Klopt, dus laten we de proef en de bonus allebei maar vallen.”',
+            '“Jawel hoor, wat zonder geld goed gaat, gaat met geld ook goed.”',
+            '“Niet wat geld doet. Wel of het cijfer klopt, en dat wil je eerst weten.”',
+            '“Dan starten we meteen met een kleine bonus, dan zie je het echte gedrag.”',
+            '“Klopt, dus laat de proef maar zitten en voer de bonus in januari in.”',
           ],
-          answer: '“Niet wat geld doet, wel of het cijfer klopt en wat ermee gebeurt.”',
-          why: 'Je geeft toe wat de proef niet kan en houdt vast wat ze wel kan. Meer beloven dan dat houdt geen stand, en meteen met geld beginnen maakt een fout duur.',
+          answer: '“Niet wat geld doet. Wel of het cijfer klopt, en dat wil je eerst weten.”',
+          why: 'Je geeft toe wat de proef niet kan en houdt vast wat ze wel kan. Met geld beginnen, hoe klein ook, maakt een fout in het cijfer duur.',
         },
         {
           kind: 'all',
-          q: 'Je schrijft het halve A4 voor HR. Welke punten horen erop? Kies alle juiste antwoorden uit de lijst.',
+          q: 'Je schrijft het halve A4 over de bonus. Welke punten horen erop? Kies alle juiste antwoorden uit de lijst.',
           options: [
             'Wat je verwacht dat mensen met de bonus gaan doen',
             'Wat je niet weet en wie dat kan uitzoeken',
             'Welk bedrag volgens jou een eerlijk loon is',
-            'Wat het cijfer wel en niet kan dragen',
+            'Hoe sterk het cijfer is en wat eraan ontbreekt',
             'Jouw oordeel of de regeling wettelijk mag',
             'Een proef die je eerst voorstelt',
           ],
-          answers: ['Wat je verwacht dat mensen met de bonus gaan doen', 'Wat je niet weet en wie dat kan uitzoeken', 'Wat het cijfer wel en niet kan dragen', 'Een proef die je eerst voorstelt'],
-          why: 'Verwachting, onzekerheid, de draagkracht van het cijfer en een proef zijn jouw bijdrage. Loon en wet niet.',
+          answers: ['Wat je verwacht dat mensen met de bonus gaan doen', 'Wat je niet weet en wie dat kan uitzoeken', 'Hoe sterk het cijfer is en wat eraan ontbreekt', 'Een proef die je eerst voorstelt'],
+          why: 'Verwachting, onzekerheid, de sterkte van het cijfer en een proef zijn jouw bijdrage. Een loonbedrag en een oordeel over de wet horen er niet op.',
         },
       ],
       practice: [
@@ -714,11 +714,11 @@ export default {
           kind: 'order',
           q: 'Een klant vraagt je om advies over een bonus op een cijfer. Zet de stappen in volgorde.',
           items: [
-            'Vraag wat de klant met de bonus wil bereiken',
-            'Kijk hoe het cijfer nu wordt ingevuld',
+            'Vraag de klant wat hij met de bonus wil bereiken',
+            'Kijk of het cijfer dat doel echt laat zien',
             'Schrijf een half A4 met je verwachting en een proef',
-            'Geef het aan HR',
-            'De werkgever en HR nemen het besluit',
+            'Geef het aan je contactpersoon bij de klant',
+            'HR en de directie nemen het besluit',
           ],
           why: 'Eerst het doel, dan het cijfer, dan je advies. Het besluit komt als laatste en ligt niet bij jou.',
         },
@@ -726,7 +726,7 @@ export default {
           q: 'De directeur wil de nieuwe bonus maandag in het teamoverleg aankondigen. Wat zeg je?',
           options: [
             '“Niet doen, de ondernemingsraad zal hier zeker op tegen zijn.”',
-            '“Prima, dan kan de ondernemingsraad er daarna nog wel op reageren, toch?”',
+            '“Prima, als de ondernemingsraad bezwaar heeft, horen we dat daarna vanzelf.”',
             '“Vraag eerst HR of de ondernemingsraad hier iets over te zeggen heeft.”',
             '“Noem het maandag een proef, dan hoef je niets na te vragen.”',
           ],
@@ -737,7 +737,7 @@ export default {
       situation: {
         scene: 'Verzonnen situatie. Bij een netbeheerder zegt de operationeel directeur: “Volgend jaar hangt er een bonus aan jouw first time right. Zet jij de regeling even op?”',
         ask: 'Wat zeg je?',
-        model: 'Ik denk graag mee, maar de regeling is aan jou en HR. Wat ik kan doen: een half A4 over wat dit cijfer kan dragen. Nu vullen monteurs het zelf in en herstel achteraf ontbreekt. Ik zou eerst drie maanden zonder geld proberen. Vraag HR ook of de ondernemingsraad iets te zeggen heeft.',
+        model: 'Ik denk graag mee, maar de regeling is aan jou en HR. Wat ik kan doen: een half A4 over hoe sterk dit cijfer is. Nu vullen monteurs het zelf in en nawerk telt niet mee. Ik zou eerst drie maanden zonder geld proberen. Vraag HR ook of de ondernemingsraad iets te zeggen heeft. En ik stem dit af met mijn projectleider.',
         rubric: ['Zegt dat de regeling niet van de consultant is', 'Noemt een zwakke plek van het cijfer', 'Biedt een concrete, kleinere stap aan'],
         pushback: {
           lines: ['Een half A4 is leuk, maar ik heb in januari een regeling nodig.', 'HR weet niets van dit cijfer, jij wel.'],
@@ -747,7 +747,7 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit wat jij wel en niet bijdraagt als een klant een bonus aan een cijfer wil hangen.',
       terms: [
-        { term: 'Cao', def: 'Afspraak met vakbonden over loon en arbeidsvoorwaarden.' },
+        { term: 'Cao', def: 'Afspraak tussen werkgevers en vakbonden over loon en arbeidsvoorwaarden.' },
         { term: 'Ondernemingsraad', def: 'De gekozen vertegenwoordiging van het personeel in een bedrijf.' },
         { term: 'First time right', def: 'Het deel van het werk dat zonder herstel klaar is.' },
       ],
