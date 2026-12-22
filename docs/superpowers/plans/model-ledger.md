@@ -898,3 +898,11 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | draft perf.rhythm cadence + fixes | sonnet | 27 | 13 min | 259k | in re-review |
 | 2026-12-22 | review draft cadence | sonnet | 28 | 4 min | 359k | 5 important |
 | 2026-12-22 | re-review cadence | sonnet | 10 | 3 min | 149k | 1 important, 3 minor, contradiction with a live lesson solved |
+| 2026-12-22 | re-review chart stage 1 | opus | 12 | 1 min | 305k | approved, 2 minor |
+| 2026-12-22 | talk final texts + draft feedback | sonnet | 40 | 9 min | 315k | talk accepted, feedback in review |
+| 2026-12-22 | look at Push C (I1 fix) | opus | 6 | 2 min | 256k | approved after one test line |
+| 2026-12-22 | review draft red | opus | - | - | - | 13 important of 28 |
+| 2026-12-22 | review draft feedback | sonnet | - | - | - | 12 important |
+| 2026-12-22 | red fixes | sonnet | 10 | 4 min | 155k | in re-review |
+| 2026-12-22 | feedback fixes | sonnet | 4 | 2 min | 343k | in re-review |
+| 2026-12-22 | chart tasks 4 and 5 | sonnet | - | - | - | whole-stage look running |
