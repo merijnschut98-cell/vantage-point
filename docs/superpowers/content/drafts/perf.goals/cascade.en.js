@@ -48,7 +48,7 @@ export default {
           id: 'family',
           title: 'Five names you will hear',
           teach: [
-            'MBO (management by objectives, Peter Drucker, 1954): each manager has goals that serve the whole. Hoshin kanri (from Japan): a few big goals travel down and back up. OGSM: one page with an objective, goals, strategies and measures.\n\nOKR (objectives and key results, from Intel, made widely known by John Doerr): an objective with a few measurable results. 4DX (four disciplines of execution): one very important goal, a scoreboard and a weekly meeting.',
+            'MBO (management by objectives, Peter Drucker, 1954): each manager has goals that serve the whole. Hoshin kanri (from Japan): a few big goals travel down and back up. OGSM: one page with an objective, goals, strategies and measures.\n\nOKR (objectives and key results, from Intel, made widely known by John Doerr): an objective with a few measurable results. 4DX (the four disciplines of execution): one or two very important goals, a few measures that drive them, a scoreboard and a weekly meeting.',
             'This choice of five is ours, picked because clients ask for them by name. They overlap, and each has its own lesson or topic in this module, except MBO, which returns at level 4 of this topic.\n\nFor OGSM, OKR and 4DX the support is mainly practitioner books, so treat them as ways of working, not as proven recipes.',
           ],
           why: [
@@ -102,8 +102,8 @@ export default {
           pairs: [
             ['MBO', 'Each manager has goals that serve the whole'],
             ['OGSM', 'One page with strategies and measures'],
-            ['OKR', 'An objective with a few measurable results'],
-            ['4DX', 'One very important goal and a scoreboard'],
+            ['OKR', 'A goal plus a few results you can count'],
+            ['4DX', 'A top goal or two and a scoreboard'],
           ],
           why: 'The names differ, but each links a goal to work closer to the floor.',
         },
@@ -126,9 +126,9 @@ export default {
         },
         {
           q: 'Which of these is an example of 4DX, not of OKR or OGSM?',
-          options: ['A page that lists the strategies under each measurable goal', 'A team with one top goal, a scoreboard and a weekly meeting', 'A quarter with an objective and three results to reach', 'A manager who agrees yearly goals with each team leader'],
-          answer: 'A team with one top goal, a scoreboard and a weekly meeting',
-          why: 'One very important goal, a scoreboard and a weekly rhythm are the marks of 4DX.',
+          options: ['A page that lists the strategies under each measurable goal', 'A team with a top goal, a scoreboard and a weekly meeting', 'A quarter with an objective and three results to reach', 'A manager who agrees yearly goals with each team leader'],
+          answer: 'A team with a top goal, a scoreboard and a weekly meeting',
+          why: 'One or two very important goals, a scoreboard and a weekly rhythm are marks of 4DX.',
         },
         {
           q: 'Put this cascade in order from top to bottom.',
@@ -166,7 +166,7 @@ export default {
         { term: 'MBO', def: 'Management by objectives: Drucker’s idea that each manager has goals that serve the whole and steers by them.' },
       ],
     },
-    // Werkkennis. Adds: do one step of a cascade with a real team: what it controls, no equal split, one or two goals, the check in both directions and the means question.
+    // Werkkennis. Adds: do one step of a cascade with a real team: what it controls, no equal split, one or two goals, the coverage test and the means question.
     {
       id: 'perf.goals.translate',
       gist: 'Give a team a goal on what it controls, keep it to one or two, and ask by what means it will get there.',
@@ -224,15 +224,15 @@ export default {
         },
         {
           id: 'means',
-          title: 'Check both ways, ask how',
+          title: 'Add it up, ask how',
           teach: [
-            'Check the link in both directions. Downwards: if every team goal below is met, is the goal above met too? Upwards: can the team say what its goal does for the plant? A gap downwards means something is not covered.\n\nThen ask the means question: “How will you get there?” If nobody has an answer, you have a wish. Agree a first step or a short study before you agree the number.',
+            'Level 1 read a cascade both ways. Now test it as its maker: if every team goal below is met, is the goal above met too? Add it up; a shortfall means something is not covered.\n\nThen ask the means question: “How will you get there?” If nobody has an answer, you have a wish. Agree a first step or a short study before you agree the number.',
           ],
           why: [
-            'Each link can look sensible on its own while the whole does not add up. Only the two checks together show that.',
+            'Each link can look sensible on its own while the whole does not add up. Only adding the team goals up shows that.',
           ],
           simpler: [
-            'Think of planning a meal with friends. If everyone brings what they promised, is there a whole dinner? And does each person know which part of the meal they are bringing?',
+            'Think of planning a meal with friends. If everyone brings what they promised, is there a whole dinner? And if not, which dish is still missing and who will take it on?',
           ],
           example: {
             kind: 'worked',
@@ -295,7 +295,7 @@ export default {
         {
           q: 'Put the steps of one cascade step in a logical order.',
           kind: 'order',
-          items: ['Find where the plant figure comes from', 'Mark what this team controls', 'Agree one or two goals and their means', 'Check the link upwards and downwards'],
+          items: ['Find where the plant figure comes from', 'Mark what this team controls', 'Agree one or two goals and their means', 'Add up whether the goal above is met'],
           why: 'First the source of the problem, then the team’s grip on it, then the goal, then the test of the whole.',
         },
       ],
@@ -346,7 +346,7 @@ export default {
           id: 'breakthrough',
           title: 'Breakthrough or daily work',
           teach: [
-            'Hoshin kanri, Japanese for roughly “direction management” and in English often called policy deployment, grew in Japanese companies in the 1960s as part of total quality management. The book Hoshin Kanri, edited by Yoji Akao (English edition 1991), is a standard reference.',
+            'Hoshin kanri, Japanese for roughly “direction management” and in English often called policy deployment, grew in Japanese companies in the 1960s as part of total quality control (TQC). The book Hoshin Kanri, edited by Yoji Akao (English edition 1991), is a standard reference.',
             'It separates two kinds of work: a few breakthrough objectives that need a real change this year, and daily management, keeping the normal work at its standard. Some books plan breakthroughs over several years; this year’s objectives are then a slice of them.\n\nThe module on meeting rhythm covers the daily side. Your decision: does this goal need a new way of working, or only a steady one?',
           ],
           why: [
@@ -445,12 +445,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each plant means to the objective it becomes one level down.',
+          q: 'A bottling plant wants 10% more output. Match each of its means to the objective it becomes one level down.',
           kind: 'match',
           pairs: [
-            ['Stop defects leaving assembly', 'Assembly: add a camera check on line A'],
-            ['Make the tooling reliable', 'Maintenance: fix the three worst fixtures'],
-            ['Get better parts in', 'Purchasing: agree a quality plan with the supplier'],
+            ['Less time lost when switching products', 'Changeovers done within 30 minutes by June'],
+            ['Fewer sudden breakdowns', 'Planned servicing of the filler never skipped'],
+            ['No waiting for empty bottles', 'A day of glass stock ready each morning'],
           ],
           why: 'What the level above means to do becomes what the level below has to achieve.',
         },
@@ -463,9 +463,9 @@ export default {
         {
           q: 'Which signs show hoshin has gone hollow? Choose all correct answers.',
           kind: 'all',
-          options: ['The answer to catchball was fixed beforehand', 'The X-matrix is never opened after January', 'There are fifteen breakthroughs', 'A department states what it cannot do', 'The monthly check leads to a changed plan'],
+          options: ['The answer to catchball was fixed beforehand', 'The X-matrix is never opened after January', 'There are fifteen breakthroughs', 'A department states what it cannot do', 'The monthly check leads to a changed plan', 'The X-matrix links each objective to an owner'],
           answers: ['The answer to catchball was fixed beforehand', 'The X-matrix is never opened after January', 'There are fifteen breakthroughs'],
-          why: 'A stated limit and a changed plan are the method working. The other three leave it on paper.',
+          why: 'A stated limit, a changed plan and a named owner are the method working. The other three leave it on paper.',
         },
       ],
       situation: {
@@ -548,11 +548,11 @@ export default {
             'Read it with care. Successes tend to get published more often than failures, the studies are old, and a link with commitment does not prove it causes the gain. It says nothing about OGSM or OKR by name.\n\nDeming argued against managing by numerical goals, as level 4 of the first topic explains. Both views are worth knowing before you advise a client.',
           ],
           why: [
-            'A cascade competes with daily work for time. When the top stops asking about it, people below see that it can safely wait.',
+            'A likely reason: a cascade competes with daily work for time. When the top stops asking, people below see that it can wait.',
             'A client may quote one impressive figure as proof. A senior adviser can say what it rests on and how far it reaches.',
           ],
           simpler: [
-            'Think of a new house rule. When the parents keep it themselves and ask about it, it tends to stick. When they announce it once and forget, so does everyone else.',
+            'One likely explanation, as a picture: a new house rule. When the parents keep it themselves and ask about it, it tends to stick. When they announce it once and forget, so does everyone else.',
             'Think of holiday stories. People tell you about the trips that went well. From those alone you cannot tell how often a trip like that goes wrong.',
           ],
           ask: ['r2', 'c1'],
@@ -561,7 +561,7 @@ export default {
           id: 'questions',
           title: 'Questions before you cascade',
           teach: [
-            'Ask these before anything is split up. What is fixed, and what may the level below decide? Which departments will feel this goal pull against theirs? Who at the top will ask about it every month, and what will they give up for it? What will happen to the person who reports a gap?\n\nA group target marked “not for discussion” leaves the means open to discussion. If even those are fixed, say honestly that this is an instruction, and do not call it catchball.',
+            'Ask these before anything is split up. What is fixed, and what may the level below decide? Which departments will feel this goal pull against theirs? Who at the top will ask about it every month, and what will they give up for it? What will happen to the person who reports a gap?\n\nLevel 3 ran catchball on the means of a fixed target. If even the means are fixed, say honestly that this is an instruction, and do not call it catchball.',
           ],
           why: [
             'These answers decide whether people will tell the truth about progress. Once the numbers are out, they are much harder to change.',
@@ -597,10 +597,10 @@ export default {
         {
           q: 'A client says: “Research proves cascading works, 68 out of 70.” What is the best reply?',
           kind: 'best',
-          options: ['“That settles it, so we can roll the cascade out this month.”', '“Those were MBO studies; commitment at the top mattered a lot.”', '“That research is rather old, so we can simply ignore its result.”', '“Deming showed that all goals do harm, so drop the cascade.”'],
-          answer: '“Those were MBO studies; commitment at the top mattered a lot.”',
+          options: ['“That settles it, so we can roll the cascade out this month.”', '“MBO studies; gains were larger with a committed top.”', '“That research is rather old, so we can simply ignore its result.”', '“Deming showed that all goals do harm, so drop the cascade.”'],
+          answer: '“MBO studies; gains were larger with a committed top.”',
           close: '“That research is rather old, so we can simply ignore its result.”',
-          why: 'It says what was studied and what went with larger gains. Age is a fair caution, but no reason to throw the finding away.',
+          why: 'It says what was studied and what went with larger gains, without claiming cause. Age is a fair caution, but no reason to throw the finding away.',
         },
         {
           q: 'Which is the best question to ask before cascading a group target?',

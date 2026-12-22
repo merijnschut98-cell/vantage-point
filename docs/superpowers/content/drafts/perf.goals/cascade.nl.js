@@ -20,7 +20,7 @@ export default {
           id: 'down',
           title: 'Een doel dat afdaalt',
           teach: [
-            'Een fabrieksdoel als “95% van de orders op tijd geleverd” is te groot om als één team aan te werken. Daarom vertaal je het stap voor stap naar doelen dichter bij het werk: voor een afdeling, dan voor een team.\n\nDie vertaling heet een cascade, naar water dat van trede naar trede valt. Elk niveau vraagt zich af: welk deel van het doel erboven kunnen wij bewegen, en waarmee?',
+            'Een fabrieksdoel als “95% van de orders op tijd geleverd” is te groot voor één team om aan te werken. Daarom vertaal je het stap voor stap naar doelen dichter bij het werk: voor een afdeling, dan voor een team.\n\nDie vertaling heet een cascade, naar water dat van trede naar trede valt. Elk niveau vraagt zich af: welk deel van het doel erboven kunnen wij bewegen, en waarmee?',
           ],
           why: [
             'Mensen kunnen alleen iets doen met wat binnen hun bereik ligt. Een fabriekscijfer is de optelsom van veel teams, dus geen enkel team stuurt het rechtstreeks.',
@@ -34,7 +34,7 @@ export default {
           id: 'sight',
           title: 'Zichtlijn',
           teach: [
-            'Zichtlijn (line of sight) betekent dat mensen de doelen van de organisatie begrijpen en weten wat hun eigen werk eraan bijdraagt. Boswell en Boudreau (2001) gebruikten de term zo.\n\nDe toets op de vloer is eenvoudig. Vraag een teamlid: wat is het cijfer van jullie team, en wat gebeurt er met het fabriekscijfer als het jullie beter gaat? Haalt hij zijn schouders op, dan houdt de cascade op bij het papier.',
+            'Zichtlijn (line of sight) betekent dat mensen de doelen van de organisatie begrijpen en weten wat hun eigen werk eraan bijdraagt. Boswell en Boudreau (2001) gebruikten de term zo.\n\nDe toets op de vloer is eenvoudig. Vraag een teamlid: wat is het cijfer van jullie team, en wat gebeurt er met het fabriekscijfer als jullie cijfer beter wordt? Haalt hij zijn schouders op, dan houdt de cascade op bij het papier.',
           ],
           why: [
             'Een cijfer zonder lijn omhoog voelt als een willekeurige eis. Met die lijn ziet een team ook wanneer zijn cijfer niemand helpt.',
@@ -48,7 +48,7 @@ export default {
           id: 'family',
           title: 'Vijf namen die je hoort',
           teach: [
-            'MBO (management by objectives, sturen op doelstellingen, Peter Drucker, 1954): elke manager heeft doelen die het geheel dienen. Hoshin kanri (uit Japan): een paar grote doelen reizen omlaag en weer omhoog. OGSM: één pagina met een objective (doel in woorden), goals (doelen in cijfers), strategieën en maatstaven.\n\nOKR (objectives and key results, van Intel, breed bekend door John Doerr): een doel met een paar meetbare resultaten. 4DX (vier disciplines van uitvoering): één heel belangrijk doel, een scorebord en een wekelijks overleg.',
+            'MBO (management by objectives, sturen op doelstellingen, Peter Drucker, 1954): elke manager heeft doelen die het geheel dienen. Hoshin kanri (uit Japan): een paar grote doelen reizen omlaag en weer omhoog. OGSM: één pagina met een objective, goals, strategieën en maatstaven.\n\nOKR (objectives and key results, van Intel, breed bekend door John Doerr): een doel met een paar meetbare resultaten. 4DX (vier disciplines van uitvoering): een of twee heel belangrijke doelen, een paar cijfers die ze aandrijven, een scorebord en een wekelijks overleg.',
             'Deze keuze van vijf is van ons: klanten vragen er bij naam om. Ze overlappen, en elk krijgt een eigen les of onderwerp in deze module, behalve MBO, dat op niveau 4 van dit onderwerp terugkomt.\n\nVoor OGSM, OKR en 4DX komt de onderbouwing vooral uit praktijkboeken. Zie ze als werkwijzen, niet als bewezen recepten.',
           ],
           why: [
@@ -75,7 +75,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Een verzonnen pompenfabriek. Fabrieksdoel: orders op de beloofde dag geleverd van 82% naar 90% in december.\n\nStap 1: zoek waar het misgaat. De meeste late orders wachten op assemblage, vaak omdat er bij de start onderdelen ontbreken.\n\nStap 2: doel van de assemblageafdeling: orders die met alle onderdelen starten van 70% naar 90%.\n\nStap 3: doel van assemblageteam 2: elke order twee dagen voor de geplande start op onderdelen controleren en tekorten dezelfde dag melden.\n\nStap 4: lees omhoog. Vroeg gecontroleerd starten er minder orders onvolledig, dus is de assemblage op tijd klaar, dus gaan meer orders op de beloofde dag de deur uit.',
+            text: 'Een verzonnen pompenfabriek. Fabrieksdoel: orders op de beloofde dag geleverd van 82% naar 90% in december.\n\nStap 1: zoek waar het misgaat. De meeste late orders wachten op assemblage, vaak omdat er bij de start onderdelen ontbreken.\n\nStap 2: doel van de assemblageafdeling: orders die met alle onderdelen starten van 70% naar 90%.\n\nStap 3: doel van assemblageteam 2: elke order twee dagen voor de geplande start op onderdelen controleren en tekorten dezelfde dag melden.\n\nStap 4: lees omhoog. Wordt er vroeg gecontroleerd, dan starten minder orders onvolledig, dus is de assemblage op tijd klaar, dus gaan meer orders op de beloofde dag de deur uit.',
           },
           ask: ['r3', 'c2'],
         },
@@ -102,8 +102,8 @@ export default {
           pairs: [
             ['MBO', 'Elke manager heeft doelen die het geheel dienen'],
             ['OGSM', 'Eén pagina met strategieën en maatstaven'],
-            ['OKR', 'Een doel met een paar meetbare resultaten'],
-            ['4DX', 'Eén heel belangrijk doel en een scorebord'],
+            ['OKR', 'Een doel plus een paar resultaten om te tellen'],
+            ['4DX', 'Een of twee topdoelen en een scorebord'],
           ],
           why: 'De namen verschillen, maar elk verbindt een doel met werk dichter bij de vloer.',
         },
@@ -126,9 +126,9 @@ export default {
         },
         {
           q: 'Welk voorbeeld hoort bij 4DX, en niet bij OKR of OGSM?',
-          options: ['Een pagina met de strategieën onder elk meetbaar doel', 'Een team met één topdoel, een scorebord en een weekoverleg', 'Een kwartaalplan met één doel en drie resultaten om te halen', 'Een manager die jaardoelen afspreekt met elke teamleider'],
-          answer: 'Een team met één topdoel, een scorebord en een weekoverleg',
-          why: 'Eén heel belangrijk doel, een scorebord en een weekritme zijn de kenmerken van 4DX.',
+          options: ['Een pagina met de strategieën onder elk meetbaar doel', 'Een team met een topdoel, een scorebord en een weekoverleg', 'Een kwartaalplan met één doel en drie resultaten om te halen', 'Een manager die jaardoelen afspreekt met elke teamleider'],
+          answer: 'Een team met een topdoel, een scorebord en een weekoverleg',
+          why: 'Een of twee heel belangrijke doelen, een scorebord en een weekritme zijn kenmerken van 4DX.',
         },
         {
           q: 'Zet deze cascade in volgorde van boven naar beneden.',
@@ -166,7 +166,7 @@ export default {
         { term: 'MBO', def: 'Management by objectives: Druckers idee dat elke manager doelen heeft die het geheel dienen en daarop zichzelf stuurt.' },
       ],
     },
-    // Werkkennis. Voegt toe: zelf met een team één stap van de cascade zetten: wat het in de hand heeft, niet gelijk verdelen, een of twee doelen, de toets in twee richtingen en de vraag naar de middelen.
+    // Werkkennis. Voegt toe: zelf met een team één stap van de cascade zetten: wat het in de hand heeft, niet gelijk verdelen, een of twee doelen, de optelproef en de vraag naar de middelen.
     {
       id: 'perf.goals.translate',
       gist: 'Geef een team een doel op wat het zelf in de hand heeft, houd het bij een of twee en vraag met welke middelen.',
@@ -224,15 +224,15 @@ export default {
         },
         {
           id: 'means',
-          title: 'Twee kanten op, en hoe',
+          title: 'Optellen, en vragen hoe',
           teach: [
-            'Toets het verband in beide richtingen. Omlaag: als alle teamdoelen eronder gehaald zijn, is het doel erboven dan ook gehaald? Omhoog: kan het team zeggen wat zijn doel voor de fabriek doet? Een gat omlaag betekent dat iets niet gedekt is.\n\nStel daarna de middelenvraag: “Hoe ga je er komen?” Heeft niemand een antwoord, dan heb je een wens. Spreek eerst een eerste stap of een kort onderzoek af, dan pas het getal.',
+            'Op niveau 1 las je een cascade in twee richtingen. Toets hem nu als maker: als alle teamdoelen eronder gehaald zijn, is het doel erboven dan ook gehaald? Tel het op; een tekort betekent dat iets niet gedekt is.\n\nStel daarna de middelenvraag: “Hoe ga je er komen?” Heeft niemand een antwoord, dan heb je een wens. Spreek eerst een eerste stap of een kort onderzoek af, dan pas het getal.',
           ],
           why: [
-            'Elke schakel kan op zich logisch lijken terwijl het geheel niet optelt. Alleen de twee toetsen samen laten dat zien.',
+            'Elke schakel kan op zich logisch lijken terwijl het geheel niet optelt. Alleen de teamdoelen optellen laat dat zien.',
           ],
           simpler: [
-            'Denk aan samen koken met vrienden. Als ieder meebrengt wat hij beloofde, is er dan een hele maaltijd? En weet ieder welk deel van het eten hij meeneemt?',
+            'Denk aan samen koken met vrienden. Als ieder meebrengt wat hij beloofde, is er dan een hele maaltijd? En zo niet, welk gerecht ontbreekt er nog en wie neemt dat op zich?',
           ],
           example: {
             kind: 'worked',
@@ -295,7 +295,7 @@ export default {
         {
           q: 'Zet de stappen van één cascadestap in een logische volgorde.',
           kind: 'order',
-          items: ['Zoek uit waar het fabriekscijfer vandaan komt', 'Markeer wat dit team in de hand heeft', 'Spreek een of twee doelen en hun middelen af', 'Toets het verband omhoog en omlaag'],
+          items: ['Zoek uit waar het fabriekscijfer vandaan komt', 'Markeer wat dit team in de hand heeft', 'Spreek een of twee doelen en hun middelen af', 'Tel na of het doel erboven gehaald wordt'],
           why: 'Eerst de bron van het probleem, dan de grip van het team, dan het doel en daarna de toets van het geheel.',
         },
       ],
@@ -346,7 +346,7 @@ export default {
           id: 'breakthrough',
           title: 'Doorbraak of dagelijks werk',
           teach: [
-            'Hoshin kanri, Japans voor ruwweg “richting managen” en in het Engels vaak policy deployment genoemd, groeide in de jaren zestig in Japanse bedrijven als onderdeel van total quality management (integrale kwaliteitszorg). Het boek Hoshin Kanri, onder redactie van Yoji Akao (Engelse uitgave 1991), is een standaardwerk.',
+            'Hoshin kanri, Japans voor ruwweg “richting managen” en in het Engels vaak policy deployment genoemd, groeide in de jaren zestig in Japanse bedrijven als onderdeel van total quality control (integrale kwaliteitszorg). Het boek Hoshin Kanri, onder redactie van Yoji Akao (Engelse uitgave 1991), is een standaardwerk.',
             'Het scheidt twee soorten werk: een paar doorbraakdoelen die dit jaar een echte verandering vragen, en de dagelijkse sturing (daily management): het gewone werk op standaard houden. Sommige boeken plannen doorbraken over meerdere jaren; de doelen van dit jaar zijn dan een plak daarvan.\n\nDe module over overlegritme gaat over de dagelijkse kant. Jouw keuze: vraagt dit doel een nieuwe werkwijze, of alleen een vaste?',
           ],
           why: [
@@ -445,12 +445,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk middel van de fabriek aan het doel dat het een niveau lager wordt.',
+          q: 'Een bottelfabriek wil 10% meer productie. Koppel elk middel van de fabriek aan het doel dat het een niveau lager wordt.',
           kind: 'match',
           pairs: [
-            ['Voorkomen dat defecten de assemblage verlaten', 'Assemblage: een camerakeuring op lijn A plaatsen'],
-            ['Het gereedschap betrouwbaar maken', 'Onderhoud: de drie slechtste mallen repareren'],
-            ['Betere onderdelen binnenkrijgen', 'Inkoop: een kwaliteitsplan met de leverancier afspreken'],
+            ['Minder tijdverlies bij het wisselen van product', 'Ombouwen binnen 30 minuten, vanaf juni'],
+            ['Minder onverwachte storingen', 'Gepland onderhoud aan de vuller nooit overslaan'],
+            ['Niet wachten op lege flessen', 'Elke ochtend een dag glasvoorraad klaar'],
           ],
           why: 'Wat het niveau erboven wil doen, wordt wat het niveau eronder moet bereiken.',
         },
@@ -463,9 +463,9 @@ export default {
         {
           q: 'Welke signalen laten zien dat hoshin hol is geworden? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Het antwoord in catchball stond vooraf vast', 'De X-matrix gaat na januari nooit meer open', 'Er zijn vijftien doorbraken', 'Een afdeling zegt wat ze niet kan', 'De maandcheck leidt tot een aangepast plan'],
+          options: ['Het antwoord in catchball stond vooraf vast', 'De X-matrix gaat na januari nooit meer open', 'Er zijn vijftien doorbraken', 'Een afdeling zegt wat ze niet kan', 'De maandcheck leidt tot een aangepast plan', 'De X-matrix koppelt elk doel aan een eigenaar'],
           answers: ['Het antwoord in catchball stond vooraf vast', 'De X-matrix gaat na januari nooit meer open', 'Er zijn vijftien doorbraken'],
-          why: 'Een uitgesproken grens en een aangepast plan zijn juist de methode die werkt. De andere drie laten haar op papier staan.',
+          why: 'Een uitgesproken grens, een aangepast plan en een genoemde eigenaar zijn juist de methode die werkt. De andere drie laten haar op papier staan.',
         },
       ],
       situation: {
@@ -548,11 +548,11 @@ export default {
             'Lees het voorzichtig. Successen worden vaker gepubliceerd dan mislukkingen, de studies zijn oud, en een verband met inzet bewijst niet dat inzet de winst veroorzaakt. Over OGSM of OKR zegt het bij naam niets.\n\nDeming was tegen sturen op getalsdoelen, zoals niveau 4 van het eerste onderwerp uitlegt. Ken beide kanten voor je een klant adviseert.',
           ],
           why: [
-            'Een cascade vecht met het dagelijkse werk om tijd. Vraagt de top er niet meer naar, dan zien mensen dat het wel kan wachten.',
+            'Een waarschijnlijke reden: een cascade vecht met het dagelijkse werk om tijd. Vraagt de top er niet meer naar, dan kan het wachten.',
             'Een klant haalt soms één indrukwekkend getal aan als bewijs. Een senior adviseur kan zeggen waar het op rust en hoe ver het reikt.',
           ],
           simpler: [
-            'Denk aan een nieuwe huisregel. Houden de ouders zich er zelf aan en vragen ze ernaar, dan blijft hij eerder bestaan. Noemen ze hem één keer, dan vergeet iedereen hem.',
+            'Een mogelijke verklaring in een beeld: een nieuwe huisregel. Houden de ouders zich er zelf aan en vragen ze ernaar, dan blijft hij eerder bestaan. Noemen ze hem één keer, dan vergeet iedereen hem.',
             'Denk aan vakantieverhalen. Mensen vertellen vooral over reizen die goed gingen. Daaruit alleen weet je niet hoe vaak zo’n reis misgaat.',
           ],
           ask: ['r2', 'c1'],
@@ -561,7 +561,7 @@ export default {
           id: 'questions',
           title: 'Vragen voor je gaat cascaderen',
           teach: [
-            'Stel deze voor er iets wordt opgeknipt. Wat staat vast, en wat mag het niveau eronder beslissen? Bij welke afdelingen gaat dit doel tegen het hunne trekken? Wie aan de top vraagt er elke maand naar, en wat geeft die ervoor op? Wat gebeurt er met wie een gat meldt?\n\nBij een concerndoel met “niet ter discussie” blijven de middelen bespreekbaar. Staan ook die vast, zeg dan eerlijk dat het een opdracht is, en noem het geen catchball.',
+            'Stel deze voor er iets wordt opgeknipt. Wat staat vast, en wat mag het niveau eronder beslissen? Bij welke afdelingen gaat dit doel tegen het hunne trekken? Wie aan de top vraagt er elke maand naar, en wat geeft die ervoor op? Wat gebeurt er met wie een gat meldt?\n\nOp niveau 3 ging catchball over de middelen bij een vast doel. Staan ook de middelen vast, zeg dan eerlijk dat het een opdracht is, en noem het geen catchball.',
           ],
           why: [
             'Deze antwoorden bepalen of mensen eerlijk over de voortgang zullen zijn. Staan de cijfers eenmaal buiten, dan zijn ze veel lastiger te veranderen.',
@@ -597,10 +597,10 @@ export default {
         {
           q: 'Een klant zegt: “Onderzoek bewijst dat cascaderen werkt, 68 van de 70.” Wat is het beste antwoord?',
           kind: 'best',
-          options: ['“Dan is het beslist, we rollen de cascade deze maand uit.”', '“Dat waren MBO-studies; de inzet van de top woog zwaar mee.”', '“Dat onderzoek is oud, dus wat het vond kunnen we negeren.”', '“Deming liet zien dat alle doelen schaden, dus schrap de cascade.”'],
-          answer: '“Dat waren MBO-studies; de inzet van de top woog zwaar mee.”',
+          options: ['“Dan is het beslist, we rollen de cascade deze maand uit.”', '“MBO-studies; met een betrokken top was de winst groter.”', '“Dat onderzoek is oud, dus wat het vond kunnen we negeren.”', '“Deming liet zien dat alle doelen schaden, dus schrap de cascade.”'],
+          answer: '“MBO-studies; met een betrokken top was de winst groter.”',
           close: '“Dat onderzoek is oud, dus wat het vond kunnen we negeren.”',
-          why: 'Het zegt wat er onderzocht is en wat samenging met grotere winst. De leeftijd is een terechte kanttekening, maar geen reden om de uitkomst weg te gooien.',
+          why: 'Het zegt wat er onderzocht is en wat samenging met grotere winst, zonder een oorzaak te claimen. De leeftijd is een terechte kanttekening, maar geen reden om de uitkomst weg te gooien.',
         },
         {
           q: 'Wat is de beste vraag om te stellen voor je een concerndoel gaat cascaderen?',
