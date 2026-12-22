@@ -152,6 +152,10 @@
     "eng.lines.layout#r0": "300 s / 30 s = 10 buffer places sum, now: which buffer lets an upstream robot keep working while the next station stops (free places between the two)",
     "eng.lines.pokayoke#r0": "600 ppm x 10% escape = 60 ppm sum, now: whether a short trial full of faults shows that a check by eye will work on a line where the fault is very rare (it will not, attention drops)",
     "eng.lines.oee_auto#r0": "0.73 x 0.9 = 66% availability sum, now: whether line OEE counted at the first machine can be trusted (count at the end or the bottleneck)",
-    "eng.lines.business#r0": "240,000 / 80,000 = 3 years payback sum, now: how a plant takes a payback of about eight years on a long-lived product (pushback, plants want it back sooner)"
+    "eng.lines.business#r0": "240,000 / 80,000 = 3 years payback sum, now: how a plant takes a payback of about eight years on a long-lived product (pushback, plants want it back sooner)",
+    "eng.moulding.machine#r0": "250 cm2 x 0.4 t per cm2 = 100 t clamp force sum, now: how an opening in a part changes the clamp force (no melt pushes where the steel halves meet, so it falls outside the projected area)",
+    "eng.moulding.cycle#r0": "3,600 / 30 x 8 = 960 parts per hour sum, now: whether each part of a many-cavity mould costs a whole cycle of press time (the parts of one shot share it)",
+    "eng.moulding.materials#r0": "3 h x 20 kg per hour = 60 kg dryer content sum, now: what a higher granule use does in an unchanged dryer (less drying time, wet granules reach the screw)",
+    "eng.moulding.tooling#r0": "15 changes x 1.5 h = 22.5 h freed sum, now: whether freed hours are money on presses that lack orders (only if there is work to fill them)"
   }
 }
