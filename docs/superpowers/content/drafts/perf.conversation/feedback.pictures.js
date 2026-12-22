@@ -9,6 +9,6 @@ export default {
     title: L('Mark’s crew, 12 weeks', 'De ploeg van Mark, 12 weken'),
     axis: { min: 60, max: 90, step: 10, unit: L('%', '%') },
     x: { from: 1, title: L('Week', 'Week') },
-    series: [{ look: 'solid', label: L('started on the planned day', 'gestart op de geplande dag'), values: [71, 69, 73, 70, 72, 71, 78, 80, 77, 81, 79, 82] }],
+    series: [{ look: 'solid', label: L('started on the planned day', 'gestart op de geplande dag'), values: [71, 70, 72, 70, 71, 71, 80, 81, 79, 81, 80, 80] }],
   },
 };

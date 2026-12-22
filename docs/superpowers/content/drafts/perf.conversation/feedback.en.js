@@ -81,13 +81,13 @@ export default {
       recall: [
         {
           q: 'A colleague wants to start giving feedback after every shift. What do you tell him about what research shows?',
-          options: ['“Go ahead, it works in practically any case, as long as you stay friendly.”', '“Leave it, because on average research finds that performance stays the same.”', '“On average it helps, but it can harm too. Watch what happens afterwards.”', '“Give praise and no criticism, then performance cannot go wrong.”'],
+          options: ['“Go ahead, it works in practically any case, as long as you stay friendly.”', '“Leave it: it does harm more often than good, so it is not worth the risk.”', '“On average it helps, but it can harm too. Watch what happens afterwards.”', '“Give praise and no criticism, then performance cannot go wrong.”'],
           answer: '“On average it helps, but it can harm too. Watch what happens afterwards.”',
           why: 'Someone who thinks it works by itself does not notice people shutting down. Praise aimed at the person can pull attention off the work too.',
         },
         {
           q: 'A technician left two of the five readings blank on the form. Which sentence fits best?',
-          options: ['“You have not been taking the readings very seriously lately, have you?”', '“You’re someone who would rather skip the paperwork, is that right?”', '“The form is not really your thing, but do try to fill it in properly.”', '“Two of the five readings are blank. What made filling them in hard?”'],
+          options: ['“You have not been taking the readings very seriously lately, have you?”', '“You’re someone who would rather skip the paperwork, is that right?”', '“Two of the five are blank. Paperwork is not really your thing, is it?”', '“Two of the five readings are blank. What made filling them in hard?”'],
           answer: '“Two of the five readings are blank. What made filling them in hard?”',
           why: 'The other sentences are about what kind of person he is. Then he defends himself or shrugs, and the form stays half blank.',
         },
@@ -119,8 +119,8 @@ export default {
         },
         {
           q: 'Ahmed shows you his plan and says: “So, am I any good at this?” What do you say?',
-          options: ['“Oh yes, you really have a great feel for planning, I see that from how you go at it.”', '“Not quite yet, this work is something you pick up slowly.”', '“You’re doing better than the last planner in any case, so that helps.”', '“I won’t rate you. Four of the five jobs fitted this week. How did you choose them?”'],
-          answer: '“I won’t rate you. Four of the five jobs fitted this week. How did you choose them?”',
+          options: ['“Oh yes, you really have a great feel for planning, I see that from how you go at it.”', '“Not quite yet, this work is something you pick up slowly.”', '“You’re doing better than the last planner in any case, so that helps.”', '“Look at the work: four of the five jobs fitted. How did you pick them?”'],
+          answer: '“Look at the work: four of the five jobs fitted. How did you pick them?”',
           why: 'With a verdict on his talent, good or bad, he does not know what to do. A comparison with the last planner does not say that either.',
         },
         {
@@ -133,7 +133,7 @@ export default {
       situation: {
         scene: 'You are a junior consultant walking through a workshop. Team lead Sara has seen that her crew’s bins are full of wrong parts again. She asks: “Will you tell them to stop being so sloppy?”',
         ask: 'What do you say to Sara, and what could the crew hear?',
-        model: '“Shall we not call it sloppy? They will push back on that. This morning three of the eight bins held wrong parts. You’re their team lead, so you tell them, and then you ask how it happens. I’m happy to stand with you.” That keeps it about the bins, and it stays hers.',
+        model: '“Shall we not call it sloppy? They will push back on that. This morning three of the eight bins held wrong parts. Would you tell them that yourself and ask how it happens? I’ll stand with you.” That keeps it about the bins, and it stays hers.',
         rubric: [
           'Names what was there to see, without taking over the word sloppy',
           'Leaves Sara to say it to her own crew',
@@ -176,7 +176,7 @@ export default {
           title: 'One chart, ten minutes',
           teach: [
             'In this lesson you are a junior Lean consultant at a client. You show a crew how their own work is going; none of them works for you.\n\nTake ten minutes and one chart, for example: jobs started on the planned day, per week. More numbers can come later.',
-            'Ask the team lead beforehand whether the moment suits and who will be there. Print the chart large or put it on the screen, and say in one sentence what it shows.\n\nWith people in healthcare, giving figures back like this usually brought a small to moderate gain. Do not expect a miracle.',
+            'Ask the team lead beforehand whether the moment suits and who will be there. Ask him to join: it is his crew, and what they want to try needs his yes. Print the chart large or put it on the screen, and say in one sentence what it shows.\n\nIn research with healthcare staff, giving people their own figures back usually helped a little to moderately. Do not expect a miracle.',
           ],
           why: [
             'A crew that gets five charts picks one for itself or drops out. With one chart and a short time, everyone knows what this is about.',
@@ -193,7 +193,7 @@ export default {
           title: 'Their own past beside it',
           teach: [
             'Compare the crew with itself first: these weeks next to the weeks before. That is our choice, not a proven rule. They know their own past, and nobody has to beat another crew.',
-            'Before the talk, check whether something has changed or it is a normal week (the lesson “Signals and noise in the review”). One bad week needs no cause. If things really are better, say so just as clearly as when they are worse.',
+            'Before the talk, check whether something has changed or it is a normal week (the lesson “Signals and noise in the review”). One bad week needs no cause. If things really are better, say so just as clearly as when they are worse. With no chart with limits, or fewer than about ten weeks, it is too early to tell: agree who arranges the chart and when you look.',
           ],
           why: [
             'Another crew has different work, so there is nearly always something to object to. About their own weeks they can tell you what was different.',
@@ -235,7 +235,7 @@ export default {
             'Think of a shop receipt you believe is wrong. You do not quarrel about the total; you go down the lines together until you see the difference.',
             'Think of scales that behave oddly. First you put something on them that you know. Only then do you talk about your weight.',
           ],
-          ask: ['r3', 'c1'],
+          ask: ['r3', 'c2'],
         },
         {
           id: 'try',
@@ -252,7 +252,7 @@ export default {
             'Think of a plan with friends. One you name yourselves, like cooking together on Fridays, lasts longer than a little list from someone else.',
             'Think of a garden. Someone who wants to try one bed himself looks after it. Hand him a whole schedule and he just looks at it.',
           ],
-          ask: ['r4', 'c2', 'c3'],
+          ask: ['r4', 'c1', 'c3'],
         },
       ],
       said: 'What you hear in projects: “Nice chart, but what are we supposed to do with it?”',
@@ -265,18 +265,18 @@ export default {
         },
         {
           q: 'Kees’s crew had fewer jobs on time this week. It is within what they usually manage. What do you say?',
-          options: ['“A weaker week. Who can explain what went wrong this time?”', '“Mark’s crew did more. What are they doing that you are not?”', '“This fits your normal weeks. We won’t look for anything behind it.”', '“You are slipping, so I want to hear a proper action from you today, please.”'],
-          answer: '“This fits your normal weeks. We won’t look for anything behind it.”',
+          options: ['“A weaker week. Who can explain what went wrong this time?”', '“Mark’s crew did more. What are they doing that you are not?”', '“This is a normal week for you. We don’t need to find a cause for it.”', '“You are slipping, so I want to hear a proper action from you today, please.”'],
+          answer: '“This is a normal week for you. We don’t need to find a cause for it.”',
           why: 'Ask for an explanation anyway and someone makes one up. A comparison with Mark or a demand for action turns the chart into something to fight.',
         },
         {
           q: 'You have put the chart on the table. Nobody says anything. What do you say?',
-          options: ['“Let me explain: from week 7 it is clearly going better.”', '“Come on, someone must have a view on these weeks, surely?”', '“No questions? Then I’ll just pin the chart up.”', '“Take a moment. Which week catches your eye the most?”'],
-          answer: '“Take a moment. Which week catches your eye the most?”',
-          why: 'Explain it and they nod. Pressing feels like a quiz, and pinning it up says it does not count. Pointing at one week is small enough to start with.',
+          options: ['“Let me explain: from week 7 it is clearly going better.”', '“Come on, someone must have a view on these weeks, surely?”', '“No questions? Then I’ll just pin the chart up.”', '“Take a moment. What do you see happening here?”'],
+          answer: '“Take a moment. What do you see happening here?”',
+          why: 'Explain it and they nod. Pressing feels like a quiz, and pinning it up says it does not count. An open question and a short wait give them the first word.',
         },
         {
-          q: 'Ahmed says: “That 68 in week 4 is wrong, we were a man short then.” What do you say?',
+          q: 'Ahmed says: “That 70 in week 4 is wrong, we were a man short then.” What do you say?',
           options: ['“Shall we go through the jobs of week 4 together, to see what was counted?”', '“The system counts this automatically, so the number really cannot be the problem here.”', '“A man short is no excuse, the jobs were simply planned for that day.”', '“Okay, then we take week 4 out of the chart and we are done.”'],
           answer: '“Shall we go through the jobs of week 4 together, to see what was counted?”',
           why: 'Being a man short does not make the number wrong, but he only sees that once you look. Defend the system or drop the week and nobody trusts the chart.',
@@ -316,29 +316,29 @@ export default {
         {
           q: 'Which of these sentences let the crew speak without filling in the answer? Choose all that apply.',
           kind: 'all',
-          options: ['“Can you see too that it has been better since the summer?”', '“Which weeks stand out to you, and why those?”', '“That must be down to the new rota, surely?”', '“What strikes you when you put these weeks next to spring?”', '“Shall I first explain what the chart means?”'],
-          answers: ['“Which weeks stand out to you, and why those?”', '“What strikes you when you put these weeks next to spring?”'],
+          options: ['“Can you see too that it has been better since the summer?”', '“What do you see across these weeks as a whole?”', '“That must be down to the new rota, surely?”', '“What strikes you when you put these weeks next to spring?”', '“Shall I first explain what the chart means?”'],
+          answers: ['“What do you see across these weeks as a whole?”', '“What strikes you when you put these weeks next to spring?”'],
           why: 'With “can you see too” or “surely” they need no more than a nod. Explain first and they wait for your story.',
         },
       ],
       situation: {
-        scene: 'Now you are not the consultant: you captain your hockey team. You have counted the goals conceded from penalty corners over the whole season. The last six matches had clearly fewer than the six before. After training you have ten minutes.',
+        scene: 'Now you are not the consultant: you captain your hockey team. You count the goals conceded from penalty corners. There were 3 in the last six matches and 7 in the six before. You have no chart with limits. After training you have ten minutes.',
         ask: 'What do you say to the team?',
-        model: '“I counted the penalty corners against us: clearly fewer goals in the last six matches than in the six before. What have you noticed? What are we doing differently?” I wait and let the defenders go first. Then I say what I saw, and ask: “What do we want to keep, and shall we look again in four matches?”',
+        model: '“I count the goals we concede from penalty corners: 3 in the last six matches, 7 in the six before. Those are small numbers, so it may be chance. Have you noticed anything at the corner?” I wait and let the defenders go first. Then I say: “I’ll keep counting, and after the next six matches we look again.”',
         rubric: [
-          'Compares with the team’s own past and not with another team',
-          'Asks first what the team sees',
-          'Ends with one thing to keep and a moment to look',
+          'Compares with the team’s own past',
+          'Says it is too early to call it an improvement',
+          'Agrees who counts and when you look again',
         ],
         pushback: {
           lines: [
             'Are you keeping statistics now? It’s only hockey.',
             'Six matches means nothing, we had easy opponents.',
           ],
-          model: 'It’s no report, just one count of our own game. The opponents may well play a part, you have a point there. That is why we look again in four matches. What I want to know now: what do you feel is different at the corner?',
+          model: 'You have a point: six is not many and the opponents may play a part. That is why I don’t call it an improvement yet. It costs nobody anything if I keep counting, and in six matches we know more. What do you feel at the corner?',
           rubric: [
             'Keeps it small and honest',
-            'Admits what the count does not show',
+            'Admits it may be chance',
             'Asks back for what the team itself notices',
           ],
         },
@@ -386,7 +386,7 @@ export default {
             kind: 'faded',
             text: 'This example is made up. For five months a packing department has seen, every Monday, how many orders left late. Nothing changes. You shadow them for a week: most late orders only arrive from production after three o’clock. The crew itself packs them within an hour.',
             ask: 'Which reason is at play here, and what do you propose?',
-            reveal: 'The crew cannot reach it: the orders arrive too late. Showing it more often will not help. You propose discussing the number with production present, or giving the crew a number it does affect, such as the time from arrival to departure. The weekly feedback on late orders stops.',
+            reveal: 'The crew cannot reach it: the orders arrive too late. Showing it more often will not help. You propose discussing the number with production present, or giving the crew a number it does affect, such as the time from arrival to departure. You propose this to the plant manager, who decides.',
           },
           ask: ['r1', 'c0'],
         },
@@ -428,8 +428,8 @@ export default {
           id: 'stop',
           title: 'Stop, and change the work',
           teach: [
-            'Feedback is a tool. If it does not fit, you choose something else: another number, a smaller group, less often, or stopping altogether.',
-            'Stopping is a good answer when the crew cannot reach it or knows it already. Say so out loud: “Discussing this number does not help. We are taking it off the board and changing the handover.” Agree who does that and when you look. Do not promise more than you know.',
+            'Feedback is a tool. If it does not fit, you propose something else: another number, a smaller group, less often, or stopping altogether. If the level stays too low and daily work cannot fix it, it belongs in an improvement project.',
+            'Stopping is a good answer when the crew cannot reach it or knows it already. Tell whoever runs the board: “Discussing this number does not help. I propose we take it off and change the handover.” He decides. Agree who does it and when you look. Do not promise more than you know.',
           ],
           why: [
             'Keep discussing something nobody can change and the crew learns that the meeting is a ritual. That spills over onto the other numbers.',
@@ -451,7 +451,7 @@ export default {
           why: 'Agreeing or adding pressure makes the crew the problem before anyone has looked. Showing it more often is more of what did not work.',
         },
         {
-          q: 'On the twentieth of the month a crew gets the numbers for the month before. Nobody remembers the weeks. What do you change?',
+          q: 'On the twentieth of the month a crew gets the numbers for the month before. Nobody remembers the weeks. What do you propose?',
           options: ['Discuss the numbers sooner and closer to what happened', 'Put the numbers in a thicker report with more notes', 'Ask the crew to remember better what was going on then', 'Print the numbers larger and hang them by the coffee machine'],
           answer: 'Discuss the numbers sooner and closer to what happened',
           why: 'If nobody knows any more what happened, nobody can learn from it. More notes or a bigger sheet do not make the weeks fresher.',
@@ -470,8 +470,8 @@ export default {
         },
         {
           q: 'After five months it turns out the crew cannot change the number at all. What is the best step?',
-          options: ['Keep the number on the board, because removing it looks like giving up', 'Ask the crew to come up with a weekly action regardless', 'Stop it for this crew, explain why, and change the work', 'Give the number another colour, so that it hurts less'],
-          answer: 'Stop it for this crew, explain why, and change the work',
+          options: ['Keep the number on the board, because removing it looks like giving up', 'Ask the crew to come up with a weekly action regardless', 'Propose stopping here, say why, and propose changing the work', 'Give the number another colour, so that it hurts less'],
+          answer: 'Propose stopping here, say why, and propose changing the work',
           why: 'Made-up actions cost time and teach that acting pays. What the crew cannot reach belongs with those who can change it.',
         },
       ],
@@ -484,16 +484,16 @@ export default {
         },
         {
           q: 'A team lead says: “Just put up a league table with names, that will get things moving.” What do you say?',
-          options: ['“Names on a list is a matter for HR. What needs to get moving?”', '“That could work, I will make one for you later this week.”', '“Better not, I think people will get upset about that.”', '“Then make it a league table without a last place, that is a bit kinder.”'],
-          answer: '“Names on a list is a matter for HR. What needs to get moving?”',
-          why: 'Going along or softening it keeps the names on the list. He waves off a feeling; the rules and the question about the aim he cannot.',
+          options: ['“With names on it, HR needs a look first. What do you want to change?”', '“That could work, I will make one for you later this week.”', '“Better not, I think people will get upset about that.”', '“Then make it a league table without a last place, that is a bit kinder.”'],
+          answer: '“With names on it, HR needs a look first. What do you want to change?”',
+          why: 'Going along or softening it keeps the names on the list. He can wave off “people will get upset”. Naming HR and asking about the aim keeps the talk open.',
         },
         {
           q: 'Which reasons can explain why feedback changes nothing? Choose all that apply.',
           kind: 'all',
-          options: ['The cause is out of the crew’s reach', 'The crew’s chart has no colour or logo', 'The numbers arrive weeks after the work', 'Nobody knows what to do differently', 'The crew sits in a building at the back'],
+          options: ['The cause is out of the crew’s reach', 'There is no reward for the crew yet', 'The numbers arrive weeks after the work', 'Nobody knows what to do differently', 'The crew’s chart on the wall is too small'],
           answers: ['The cause is out of the crew’s reach', 'The numbers arrive weeks after the work', 'Nobody knows what to do differently'],
-          why: 'Colour, a logo or the building do not change what someone can do, knows or still remembers. The other three do.',
+          why: 'A reward or a bigger sheet does not change what someone can do, knows or still remembers. The other three do.',
         },
         {
           q: 'Match each reason to the step that fits it.',
@@ -510,7 +510,7 @@ export default {
       situation: {
         scene: 'As a junior consultant you support a packing department. Plant manager Ingrid says: “Five months of the same number on that board. Will you show it to them every day from now on?” You know the orders arrive late from production.',
         ask: 'What do you say to Ingrid?',
-        model: '“I suggest not showing it more often. Most late orders reach the crew after three, and they can do nothing about that. I want to discuss it with production there and take the number off this board. In four weeks I will show you what has happened to the arrival times.”',
+        model: '“I suggest not showing it more often. Most late orders reach the crew after three, and they can do nothing about that. My proposal is to discuss it with production there and to take it off this board. Is that what you want? Then I will track when the orders come in and show you in four weeks.”',
         rubric: [
           'Says why showing it more often will not help',
           'Proposes another step that fits the reason',
@@ -521,7 +521,7 @@ export default {
             'So you want to hide the number?',
             'Production says it is down to planning. So that’s that.',
           ],
-          model: 'Not hide it: the number stays, but it moves to the meeting with production, where someone can act on it. And if production says it is planning, we walk through one late order with them and the planner. Then we see where it gets stuck instead of guessing.',
+          model: 'Not hide it: my proposal is that the number stays but moves to the meeting with production, where someone can act on it. And if production says it is planning, I suggest we walk through one late order with them and the planner. Then we see where it gets stuck instead of guessing.',
           rubric: [
             'Says where the number will be discussed instead',
             'Proposes going through one case together',
@@ -541,10 +541,10 @@ export default {
       title: 'Coaching the leader in the review',
       pre: [
         {
-          q: 'In Amy Edmondson’s study of hospital nursing teams, the better teams reported more medication errors. What was her explanation?',
-          options: ['The better teams had more new nurses on their wards', 'The better teams worked longer shifts with more patients', 'Their managers counted errors more strictly than others', 'They felt safe to speak up, so more errors came to light'],
-          answer: 'They felt safe to speak up, so more errors came to light',
-          why: 'They probably didn’t make more errors; they reported more, because it was safe to.',
+          q: 'In Amy Edmondson’s study of hospital nursing teams, the better teams reported more medication errors. What did she suspect was behind it?',
+          options: ['The better teams had more new nurses on their wards', 'The better teams worked longer shifts with more patients', 'Their managers counted errors more strictly than others', 'They were readier to talk about them, so more showed up'],
+          answer: 'They were readier to talk about them, so more showed up',
+          why: 'The number of errors found depends on how many happen and on how many get reported. She suspected that better teams do not make more mistakes but talk about them more readily. It is not proven.',
         },
       ],
       parts: [
@@ -563,7 +563,7 @@ export default {
             'Think of a family where a broken vase earns a lecture. After a few times you hear nothing about vases, though they still break.',
             'Think of a coach who watches a whole match before saying anything about the defending. Then he knows what he means.',
           ],
-          ask: ['r1', 'c0', 'c4'],
+          ask: ['r1'],
         },
         {
           id: 'count',
@@ -574,7 +574,7 @@ export default {
             ask: 'What do you ask him first, and which counts do you then put side by side?',
             reveal: 'Ask how he saw it. Then, in private: “I counted 42 statements and 6 questions. At both reds your first question was who was on shift. After that, nobody raised anything new.” Ask what he wants from the meeting.',
           },
-          ask: ['r0'],
+          ask: ['r0', 'c0'],
         },
         {
           id: 'private',
@@ -591,14 +591,14 @@ export default {
             'Think of a colleague who says after a meeting: you cut Sam off, and after that he said nothing. You can hear that, certainly without an audience.',
             'Think of a choir leader who says after the singing which entry was good. The singer then knows what to do again tomorrow.',
           ],
-          ask: ['r2', 'c1'],
+          ask: ['r2', 'c1', 'c4'],
         },
         {
           id: 'try',
           title: 'One thing to try',
           teach: [
-            'Agree one behaviour, not five. Often it is the first question at red. With no signal, the note “normal week” is enough and he need not ask further. Agree a small sign you may give in the meeting, and look back together after two weeks.',
-            'What goes wrong: you become the leader’s bodyguard or his scold, you give feedback in front of his team, or you coach only the juniors.\n\nSome say safety means lower standards. Edmondson disagrees: she pairs high safety with high standards.',
+            'Agree one behaviour, not five. Often it is the first question at red: “What do we know so far?” brings in more than “Who was on that shift?”. With no signal, the note “within normal variation, no action this week” is enough. A serious case or a crossed action line is still discussed. Agree a small sign you may give and look back together after two weeks.',
+            'What goes wrong: you become the leader’s bodyguard or his scold, you give feedback in front of his team, or you coach only the juniors.\n\nSome say safety means lower standards. Edmondson disagrees: she pairs high safety with high standards. Put the review in his fixed rounds: see Land (Leader standard work and the gemba walk).',
           ],
           why: [
             'One behaviour he can remember in the meeting. With five at once he falls back into his old reaction as soon as things get tense.',
@@ -655,7 +655,7 @@ export default {
         },
         {
           q: 'The plant manager says: “Just give me five things to improve, I can take it.” What do you say?',
-          options: ['“Great, then I’ll mail you my list of five points this evening.”', '“Let’s do three, then you can still keep the whole thing somewhat manageable for yourself.”', '“One is enough: your first question at red. Shall we try that for two weeks?”', '“Ask your department heads, they know better what is needed.”'],
+          options: ['“Great, then I’ll mail you my list of five points this evening.”', '“Let’s do three, so you can still manage them in the meeting and miss nothing.”', '“One is enough: your first question at red. Shall we try that for two weeks?”', '“Ask your department heads, they know better what is needed.”'],
           answer: '“One is enough: your first question at red. Shall we try that for two weeks?”',
           why: 'A list of five or three points disappears in the rush. Sending him to his people puts them in an awkward spot.',
         },
@@ -680,7 +680,7 @@ export default {
       situation: {
         scene: 'As a junior consultant you facilitate the monthly review at a metal parts plant. When the scrap number of the press shop is red for the third month, the plant manager says to its team leader in front of everyone: “If this happens again, we’ll need to talk about your position.” After the meeting he asks you: “How did I do?”',
         ask: 'What do you answer?',
-        model: 'I’d answer honestly, in private: “You made the urgency clear. And after that remark, nobody raised anything for the rest of the meeting, including the team leader, who probably knows why scrap is up.” Then ask what he wanted to happen. I’d propose that next month he opens the red row with “What have you found so far?”, and that he sees the team leader one-to-one this week about support.',
+        model: 'Honestly? You made it clear this is urgent. After that remark nobody said anything else, the team leader included, and he may know why scrap is up. What did you want to happen? My suggestion: next month, open the red row with “What have you found so far?”, and talk to him one-to-one this week about what he needs.',
         rubric: [
           'Credits his intent and names the effect of the specific behaviour',
           'Asks what he wanted to achieve',
