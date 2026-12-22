@@ -935,7 +935,7 @@ export default {
         },
         {
           q: 'Je team bouwt een extra rapportage in het dashboard omdat het mooi is. Niemand vroeg erom. Wat is dit?',
-          options: ['Scope creep: er komt ongemerkt werk van de klant bij dat niemand afsprak', 'Een wijzigingsverzoek: de sponsor moet dit eerst nog goedkeuren', 'Een terechte verbetering: extra service verhoogt de tevredenheid', 'Gold plating: het team voegt zelf extra’s toe waar niemand om vroeg'],
+          options: ['Scope creep: er komt ongemerkt werk van de klant bij dat niemand afsprak', 'Een wijzigingsverzoek: de sponsor moet dit eerst nog goedkeuren', 'Een terechte verbetering: niemand vroeg erom, maar het is nuttig', 'Gold plating: het team voegt zelf extra’s toe waar niemand om vroeg'],
           answer: 'Gold plating: het team voegt zelf extra’s toe waar niemand om vroeg',
           why: 'Gold plating is werk dat het team zelf toevoegt zonder dat iemand erom vroeg. Het kost dezelfde uren als scope creep, ook al voelt het als service.',
         },
@@ -2627,7 +2627,7 @@ export default {
       said: 'Wat je hoort in projecten: “Ik wilde niet meteen moeilijk doen, dus ik heb het nog even zelf geprobeerd.”',
       recall: [
         {
-          q: 'Een sponsor zegt dat problemen hem weken te laat bereiken. Elke laag overlegt al dagelijks, toch blijven problemen die een team niet kan oplossen wekenlang op het bord staan. Wat stel je voor?',
+          q: 'Een sponsor zegt dat problemen hem weken te laat bereiken. Elke laag overlegt al dagelijks, toch hangen problemen die een team niet kan oplossen wekenlang op het bord. Wat stel je voor?',
           options: ['De sponsor laten aanschuiven bij de stand-ups, zodat problemen hem direct bereiken', 'Afspreken hoeveel werkdagen een probleem op elke laag mag blijven voor het doorgaat', 'Afspreken binnen hoeveel werkdagen een team een probleem op de eigen laag oplost', 'Een vaste dag per week afspreken waarop een laag open problemen naar boven doorgeeft'],
           answer: 'Afspreken hoeveel werkdagen een probleem op elke laag mag blijven voor het doorgaat',
           hint: 'Bedenk wat er met een probleem gebeurt tussen twee overleggen.',

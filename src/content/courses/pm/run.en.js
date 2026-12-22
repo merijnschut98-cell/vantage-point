@@ -935,7 +935,7 @@ export default {
         },
         {
           q: 'Your team builds an extra report into the dashboard because it looks good. Nobody asked for it. What is this?',
-          options: ['Scope creep: work from the client slips in that nobody agreed to', 'A change request: it still needs the approval of the sponsor', 'A justified improvement: extra service raises satisfaction', 'Gold plating: the team adds extras itself that nobody asked for'],
+          options: ['Scope creep: work from the client slips in that nobody agreed to', 'A change request: it still needs the approval of the sponsor', 'A justified improvement: nobody asked for it, but it is useful', 'Gold plating: the team adds extras itself that nobody asked for'],
           answer: 'Gold plating: the team adds extras itself that nobody asked for',
           why: 'Gold plating is work the team adds itself without anyone asking. It costs the same hours as scope creep, even though it feels like service.',
         },
@@ -2627,7 +2627,7 @@ export default {
       said: 'What you hear in projects: “I didn’t want to make a fuss straight away, so I tried a bit longer myself.”',
       recall: [
         {
-          q: 'A sponsor says problems reach him weeks late. Every tier already meets daily, yet problems a team cannot solve stay on its board for weeks. What do you propose?',
+          q: 'A sponsor says problems reach him weeks late. Every tier already meets daily, yet problems a team cannot solve sit on its board for weeks. What do you propose?',
           options: ['Let the sponsor join the workstream stand-ups, so problems reach him straight away', 'Agree how many working days a problem may stay on each tier before it moves one up', 'Agree within how many working days a team must solve a problem on its own tier', 'Agree one day a week on which a tier passes its open problems to the next one up'],
           answer: 'Agree how many working days a problem may stay on each tier before it moves one up',
           hint: 'Think about what happens to a problem between two meetings.',
