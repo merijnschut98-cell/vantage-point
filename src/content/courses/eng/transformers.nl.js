@@ -106,12 +106,11 @@ export default {
           why: 'Het vermogen blijft bijna gelijk, dus een spanning die 25 keer lager is geeft een stroom die zo’n 25 keer hoger is: ruwweg 577 A op 400 V voor een transformator van 400 kVA, tegen ongeveer 23 A op 10 kV.',
         },
         {
-          q: 'Een transformator zet 20 kV om naar 400 V. Neem aan dat beide wikkelingen op dezelfde manier geschakeld zijn, zodat de wikkelverhouding gelijk is aan de spanningsverhouding. Hoeveel keer meer windingen heeft de 20 kV-wikkeling dan de 400 V-wikkeling?',
-          number: 50,
-          tolerance: 0.5,
-          unit: '',
-          hint: 'Deel de hoge spanning door de lage spanning, allebei in volt.',
-          why: '20.000 / 400 = 50: de MS-wikkeling heeft 50 keer zoveel windingen.',
+          q: 'Een monteur wil een lagere spanning halen uit een grote accubank en sluit die rechtstreeks aan op de hoogspanningswikkeling van een reservetransformator. Wat geeft de andere wikkeling, een tijdje na het inschakelen?',
+          options: ['Geen spanning: de wikkelingen zitten niet aan elkaar vast, dus er komt niets over', 'Geen spanning: een gelijkblijvende stroom geeft een stilstaand veld dat niets opwekt', 'Een lagere spanning: de wikkelverhouding werkt net zo goed bij een gelijkblijvende stroom', 'Een lagere spanning: het veld blijft in de kern en voedt zo de tweede wikkeling'],
+          answer: 'Geen spanning: een gelijkblijvende stroom geeft een stilstaand veld dat niets opwekt',
+          hint: 'Bedenk hoe de stroom uit een accu verschilt van de stroom uit het net.',
+          why: 'Een wikkeling krijgt spanning van een magnetisch veld dat verandert. De wisselstroom uit het net houdt het veld in beweging; de stroom uit een accu loopt naar een vaste waarde, dus de andere wikkeling geeft niets. De accukant zou bovendien veel stroom trekken en heet worden.',
         },
         {
           q: 'Wat betekent ONAN?',
@@ -778,12 +777,11 @@ export default {
       said: 'Wat engineers zeggen: “De DGA laat acetyleen oplopen. Dat zijn vlambogen; we moeten erin voordat hij het begeeft.”',
       recall: [
         {
-          q: 'Een transformator draait 12 °C boven de ontwerp-hotspottemperatuur. Hoeveel keer sneller veroudert hij volgens de vuistregel dat elke 6 °C de verouderingssnelheid verdubbelt?',
-          number: 4,
-          tolerance: 0.2,
-          unit: '×',
-          hint: 'Tel hoeveel stappen van 6 °C de temperatuur steeg; elke stap verdubbelt de verouderingssnelheid.',
-          why: '12 / 6 = 2 verdubbelingen: 2 × 2 = 4 keer zo snel.',
+          q: 'Een stationstransformator draaide een paar winters veel te heet. Vorig voorjaar ging een deel van de belasting naar een nieuw station en sindsdien draait hij koel. Een manager wil hem als zo goed als nieuw in het plan zetten. Wat zeg je?',
+          options: ['Eens: het papier herstelt na een paar koele jaren, doordat de olie er weer in trekt', 'Eens: gefilterde en gedroogde olie maakt het papier weer zo goed als het was', 'Oneens: koel draaien remt verdere veroudering, maar de opgelopen schade blijft', 'Oneens: na het hete draaien breekt het papier even snel verder af, ook nu het koel is'],
+          answer: 'Oneens: koel draaien remt verdere veroudering, maar de opgelopen schade blijft',
+          hint: 'Bedenk wat warmte met het papier zelf doet.',
+          why: 'Warmte breekt het papier af, en die schade herstelt niet. De olie behandelen kan de transformator helpen, maar bouwt het papier niet opnieuw op. Een lagere belasting remt de veroudering wel vanaf nu, dus reken met de levensduur die over is.',
         },
         {
           q: 'Welk gas in de DGA wijst op vlambogen?',
@@ -2140,12 +2138,11 @@ export default {
       said: 'Wat engineers zeggen: “De ploeg staat er twee dagen. Het gaat om de achttien weken eromheen.”',
       recall: [
         {
-          q: 'Een school vraagt een aansluiting aan: behandeling 1 week, ontwerp 4 weken, vergunning 9 weken, uitvoering 3 weken, na elkaar. Wat is de totale doorlooptijd, in weken?',
-          number: 17,
-          tolerance: 0.5,
-          unit: 'weken',
-          hint: 'De stappen lopen na elkaar, dus tel hun weken op.',
-          why: '1 + 4 + 9 + 3 = 17 weken.',
+          q: 'Om een week te winnen wil een planner een kabeltracé ontwerpen op een oude kaart, zonder in de straat te gaan kijken. De straat is sindsdien heringericht. Wat verwacht je voor de doorlooptijd?',
+          options: ['Korter: de tekening is eerder klaar en de ploeg regelt verrassingen wel ter plekke', 'Korter: ontwerpen is bureauwerk, dus een fout tracé is later snel opnieuw getekend', 'Langer: een laat ontdekt obstakel stuurt de klus voor weken terug naar de tekentafel', 'Langer: zonder ronde langs het tracé moet de capaciteitscheck nog een keer worden gedaan'],
+          answer: 'Langer: een laat ontdekt obstakel stuurt de klus voor weken terug naar de tekentafel',
+          hint: 'Wanneer komt de planner erachter wat er is veranderd, en wat gebeurt er dan?',
+          why: 'Een ontwerp dat niet past bij de straat geeft herstelwerk: opnieuw tekenen, mogelijk een nieuwe vergunning en een nieuwe plek in de ploegplanning. Dat kost veel meer dan de gewonnen week. De capaciteitscheck gaat over ruimte op het net, niet over wat er in de straat ligt.',
         },
         {
           q: 'Hoe wordt een kleine aansluiting tot 3 × 80 A meestal aangesloten?',
@@ -2310,12 +2307,11 @@ export default {
       said: 'Wat engineers zeggen: “Zet er gewoon een standaard 630 neer. Bouwt sneller, en over vijf jaar heb je hem toch nodig.”',
       recall: [
         {
-          q: 'Een netbeheerder ontwerpt 250 stations per jaar. Een standaard bespaart 30 ontwerpuren per station. Hoeveel ontwerpuren per jaar wordt er bespaard?',
-          number: 7500,
-          tolerance: 10,
-          unit: 'uur',
-          hint: 'Vermenigvuldig het aantal stations met de bespaarde uren per station.',
-          why: '250 × 30 = 7.500 uur.',
+          q: 'In een straat met oudere woningen schrijft de standaard een station voor dat een maat groter is dan de belasting van vandaag vraagt. Bewoners beginnen elektrische auto’s te kopen. Een controller noemt de grotere maat weggegooid geld. Wat antwoord je?',
+          options: ['Terecht: een station op de belasting van nu was hier vermoedelijk goedkoper, en dat telt', 'Terecht: ruimte die bij de start leegstaat, verdient zich daarna niet meer terug', 'Onterecht: de winst zit in de hele reeks klussen, en nieuwe vraag kan de ruimte vullen', 'Onterecht: de grotere maat is gratis, want de leverancier rekent voor beide dezelfde prijs'],
+          answer: 'Onterecht: de winst zit in de hele reeks klussen, en nieuwe vraag kan de ruimte vullen',
+          hint: 'Kijk verder dan deze ene plek en dit ene jaar.',
+          why: 'De standaard kan op één plek meer kosten, maar bespaart ontwerptijd en voorraadgedoe over de hele reeks stations. De extra ruimte wordt hier mogelijk gebruikt zodra de elektrische auto’s komen. Een grotere unit is niet gratis.',
         },
         {
           q: 'Wat is het grootste nadeel van standaardstations?',
