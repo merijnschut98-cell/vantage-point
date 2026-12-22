@@ -110,13 +110,13 @@ export default {
         {
           q: 'Op de lijst van een magazijnchef voor een nieuw systeem staat: “Print elke vrijdag een leveroverzicht.” Ze zegt dat het magazijn dat altijd al had, maar kan niet zeggen wie het leest. Wat doe je met de regel?',
           options: [
-            'Hem in de offerte laten, want één rapport extra kost de leverancier weinig',
+            'Hem vandaag van de lijst schrappen, want zij weet zelf niet wie het leest',
             'Hem testbaar maken: het overzicht is vrijdag om 17.00 uur geprint',
             'Hem parkeren tot iemand kan zeggen waarvoor het overzicht gebruikt wordt',
             'Hem als Must labelen, want het magazijn heeft dat overzicht al jaren',
           ],
           answer: 'Hem parkeren tot iemand kan zeggen waarvoor het overzicht gebruikt wordt',
-          why: 'Een requirement moet een stap of een besluit beter maken. Kan niemand zeggen welke, dan is de regel waarschijnlijk gewoonte, en de leverancier zou hem toch beprijzen en bouwen.',
+          why: 'Een requirement moet een stap of een besluit beter maken. Kan niemand zeggen welke, dan is de regel waarschijnlijk gewoonte, en de leverancier zou hem toch beprijzen en bouwen. Dat één persoon het niet weet, is nog geen reden om te schrappen; anderen gebruiken het misschien.',
           hint: 'Vraag je af wat een requirement beter moet maken.',
         },
         {
@@ -350,8 +350,8 @@ export default {
           options: [
             'Omdat de leverancier per regel op de requirementslijst rekent',
             'Zodat het vanzelf in de eerste sprint na de go-live wordt gebouwd',
-            'Zodat iedereen ziet dat het besproken is en het niet terugsluipt',
             'Omdat DSDM voorschrijft dat een opgeschreven requirement niet meer wordt geschrapt',
+            'Zodat iedereen ziet dat het besproken is en het niet terugsluipt',
           ],
           answer: 'Zodat iedereen ziet dat het besproken is en het niet terugsluipt',
           why: 'Opschrijven maakt de afspraak zichtbaar en voorkomt dat de discussie elke week opnieuw begint.',
@@ -579,10 +579,10 @@ export default {
         {
           q: 'Een bedrijf houdt 7 maatwerkaanpassingen in zijn SaaS-systeem. De leverancier brengt 4 updates per jaar uit, en één aanpassing hertesten kost 2 dagen per update. Hoeveel mensdagen hertesten is dat over 3 jaar?',
           options: [
-            '24 mensdagen',
             '42 mensdagen',
             '56 mensdagen',
             '168 mensdagen',
+            '336 mensdagen',
           ],
           answer: '168 mensdagen',
           why: '7 aanpassingen × 4 updates × 2 dagen × 3 jaar = 168 mensdagen, bovenop de bouwkosten.',
@@ -602,8 +602,8 @@ export default {
         {
           q: 'Wat verandert er in een fit-to-standard-workshop vergeleken met een klassieke requirementsworkshop?',
           options: [
-            'Gebruikers schrijven hun wensen gedetailleerder op, per scherm en per veld',
             'Gebruikers zien de standaard werken en zeggen waarom die niet zou passen',
+            'Gebruikers schrijven hun wensen gedetailleerder op, per scherm en per veld',
             'De leverancier beslist zelf welke requirements in scope zijn',
             'De workshop gaat over de techniek van het pakket; gebruikers kijken mee zonder mee te doen',
           ],
@@ -823,7 +823,7 @@ export default {
       said: 'Wat je hoort van een sponsor: “De datum staat vast, het budget staat vast, en ik wil alles. Daar betalen we de partner voor.”',
       recall: [
         {
-          q: 'Een project met een vaste datum verliest 3 weken: een team van 9 mensen, 5 werkdagen per week. De Coulds tellen op tot 110 mensdagen en vallen als eerste af. Hoeveel mensdagen aan Shoulds moeten daarnaast nog af?',
+          q: 'Een project met een vaste datum verliest 3 weken: een team van 9 mensen, 5 werkdagen per week. De Coulds tellen op tot 110 mensdagen en vallen als eerste af. Hoeveel mensdagen aan Shoulds moeten er daarnaast nog vervallen?',
           options: [
             '0 mensdagen',
             '25 mensdagen',
@@ -831,7 +831,7 @@ export default {
             '245 mensdagen',
           ],
           answer: '25 mensdagen',
-          why: 'Er gaat 9 × 3 × 5 = 135 mensdagen capaciteit verloren. De Coulds dekken er 110, dus moeten er nog 135 − 110 = 25 mensdagen aan Shoulds af.',
+          why: 'Er gaat 9 × 3 × 5 = 135 mensdagen capaciteit verloren. De Coulds dekken er 110, dus moeten er daarnaast 135 − 110 = 25 mensdagen aan Shoulds vervallen.',
           hint: 'Reken eerst uit hoeveel capaciteit wegvalt, en kijk dan wat de reserve al opvangt.',
         },
         {
@@ -839,8 +839,8 @@ export default {
           options: [
             'Het zet de scope vast, en laat tijd en geld meebewegen',
             'Het zet het geld vast, en laat tijd en scope meebewegen',
-            'Het zet tijd en geld vast, en laat de scope meebewegen',
             'Het zet niets vast en plant de scope per sprint opnieuw',
+            'Het zet tijd en geld vast, en laat de scope meebewegen',
           ],
           answer: 'Het zet tijd en geld vast, en laat de scope meebewegen',
           why: 'Het omgekeerde van de traditionele aanpak. MoSCoW bepaalt wat er gaat als de scope moet meebewegen.',
@@ -1077,8 +1077,8 @@ export default {
             '€ 1.608.000',
           ],
           answer: '€ 178.000',
-          why: 'Het abonnement is 40 × € 100 × 12 = € 48.000 per jaar. Met de inrichting van € 130.000 kost het eerste jaar € 178.000: veel meer dan de licentieprijs doet denken.',
-          hint: 'De licentieprijs is maar een deel van de rekening. Let op wat maandelijks betaald wordt en wat eenmalig.',
+          why: 'Het abonnement is 40 × € 100 × 12 = € 48.000 per jaar. Met de inrichting van € 130.000 kost het eerste jaar € 178.000: veel meer dan de abonnementsprijs doet denken.',
+          hint: 'De abonnementsprijs is maar een deel van de rekening. Let op wat maandelijks betaald wordt en wat eenmalig.',
         },
         {
           q: 'Wat doet de implementatiepartner?',
@@ -1356,8 +1356,8 @@ export default {
           options: [
             'Hoeveel gebruikers en vestigingen hebben jullie nu op het systeem?',
             'Zijn jullie tevreden over de software en over de leverancier?',
-            'Wat zou je anders doen, en hoe ging de go-live?',
             'Welke versie van de software draaien jullie op dit moment?',
+            'Wat zou je anders doen, en hoe ging de go-live?',
           ],
           answer: 'Wat zou je anders doen, en hoe ging de go-live?',
           why: 'Die haalt lessen en problemen boven. “Zijn jullie tevreden?” levert meestal een beleefd ja op.',
@@ -1549,7 +1549,7 @@ export default {
       said: 'Wat je hoort in een directievergadering: “De SaaS-optie is € 120.000 per jaar. Dat is een stuk goedkoper dan wat we nu aan het oude systeem kwijt zijn.”',
       recall: [
         {
-          q: '4 key users besteden elk 10 maanden lang 25% van hun tijd aan een project. Vervanging kost € 5.000 per voltijdmaand. Wat kost de vervanging over het hele project?',
+          q: 'Vier key users besteden elk 10 maanden lang 25% van hun tijd aan een project. Backfill (vervanging) kost € 5.000 per voltijdmaand. Wat kost de backfill over het hele project?',
           options: [
             '€ 12.500',
             '€ 50.000',
@@ -1785,16 +1785,15 @@ export default {
       said: 'Wat je hoort van de accountmanager van een partner: “Dit is ons standaardcontract. Al onze klanten tekenen het zoals het is.”',
       recall: [
         {
-          q: 'Een zuivelbedrijf wil een nieuw MES, maar de processen zijn nog niet beschreven, dus niemand kan zeggen wat het systeem moet doen. De directie wil wel zoveel prijszekerheid als realistisch is. Welke contractvorm past?',
+          q: 'Een conceptcontract betaalt de partner 30% op 1 juni, de dag dat het ontwerp klaar moet zijn. Wat verander je?',
           options: [
-            'Een vaste prijs voor het hele werk, afgesproken vóór het ontwerp begint',
-            'Werken op uurbasis voor het hele werk, van het ontwerp tot de go-live',
-            'Op uurbasis werken voor het ontwerp, en daarna een vaste prijs per fase',
-            'Een vaste prijs voor het ontwerp, daarna de rest van het werk op uurbasis',
+            'De datum naar 1 juli schuiven, zodat de partner een hele maand speling heeft',
+            'Pas betalen als jij het ontwerp hebt goedgekeurd, welke datum het ook is',
+            'Betalen zodra de partner de ontwerpdocumenten bij jou heeft ingeleverd',
+            'Deze termijn naar de go-live schuiven, als het goedgekeurde systeem zich bewijst',
           ],
-          answer: 'Op uurbasis werken voor het ontwerp, en daarna een vaste prijs per fase',
-          why: 'Een vaste prijs werkt pas als de scope helder is. Per uur betalen tot het ontwerp klaar is, en daarna de prijs per fase vastzetten, geeft zekerheid waar dat realistisch is.',
-          hint: 'Vraag je af vanaf welk moment de scope helder genoeg is om er een prijs op te zetten.',
+          answer: 'Pas betalen als jij het ontwerp hebt goedgekeurd, welke datum het ook is',
+          why: 'Een betaling volgt op een geaccepteerd resultaat. Een nieuwe datum blijft een datum, inleveren is geen goedkeuren, en wachten tot de go-live laat het ontwerp zonder reden onbetaald.',
         },
         {
           q: 'Wat is het grootste nadeel van een vaste prijs voor een implementatie?',
@@ -2025,14 +2024,14 @@ export default {
         {
           q: 'Een groothandel heeft één locatie, waar verkoop, voorraad en inkoop elke order binnen een uur afhandelen. De projectleider vraagt of die afdelingen tegelijk overgaan of een voor een. Welke redenering klopt?',
           options: [
-            'Big bang, want gesplitst gaan de orders heen en weer tussen de systemen',
-            'Big bang, want met één locatie kan er op de dag zelf weinig misgaan',
-            'Gefaseerd, want na de eerste afdeling zijn tijdelijke koppelingen niet meer nodig',
-            'Gefaseerd, want de kleinere stappen kosten het project dan niets extra’s',
+            'Big bang, want één trainingsronde en één weekend maken het de veiligste weg',
+            'Gefaseerd, want voorraad en inkoop merken niets zolang verkoop eerst gaat',
+            'Gefaseerd, want zo kan een afdeling rustig haar eigen orderfouten oplossen',
+            'Big bang, want bij splitsen gaan de orders heen en weer tussen de systemen',
           ],
-          answer: 'Big bang, want gesplitst gaan de orders heen en weer tussen de systemen',
+          answer: 'Big bang, want bij splitsen gaan de orders heen en weer tussen de systemen',
           why: 'Bij afdelingen die zo nauw verbonden zijn, vraagt een voor een overgaan voor bijna elke order tijdelijke koppelingen tussen oud en nieuw. Eén overstap voorkomt die, tegen meer risico op die dag.',
-          hint: 'Denk na over wat er bij splitsen tussen het oude en het nieuwe systeem moet lopen.',
+          hint: 'Bedenk hoe een order door dit bedrijf loopt.',
         },
         {
           q: 'Wat betekent go-live?',
@@ -2262,16 +2261,15 @@ export default {
       said: 'Wat je hoort van een projectleider: “We migreren gewoon alles en ruimen het in het nieuwe systeem op. Dat is veel makkelijker.”',
       recall: [
         {
-          q: 'Na een proefmigratie kloppen de aantallen artikelen in oud en nieuw precies, maar de voorraadwaarde in het nieuwe systeem is lager. De migratieleider wil de controle afsluiten. Wat is de juiste stap?',
+          q: 'Na een proefmigratie kloppen het totale aantal artikelen en de totale voorraadwaarde met het oude systeem. De vestiging heeft twee magazijnen. Wat vergelijk je nog voordat iemand tekent?',
           options: [
-            'Het verschil per artikel uitzoeken tot het verklaard is, daarna tekent finance',
-            'De lading accepteren, want gelijke aantallen tonen dat de artikelen er zijn',
-            'IT het totaal in het nieuwe systeem laten ophogen tot de oude waarde, dan tekenen',
-            'Finance nu laten tekenen en het gat tijdens de weken van hypercare uitzoeken',
+            'De totalen na een tweede lading, want één goede run kan toeval zijn',
+            'De aantallen per magazijn, want twee fouten kunnen in een totaal wegvallen',
+            'De orderhistorie van oude jaren, want planners zullen daarin willen zoeken',
+            'De laadtijd per magazijn, want een trage stap kan het weekend verstoren',
           ],
-          answer: 'Het verschil per artikel uitzoeken tot het verklaard is, daarna tekent finance',
-          why: 'Reconciliatie betekent elk verschil verklaren, in waarde net zo goed als in aantallen. De business tekent voor het resultaat als dat begrepen is.',
-          hint: 'Dat één maat klopt, zegt weinig over de andere maten.',
+          answer: 'De aantallen per magazijn, want twee fouten kunnen in een totaal wegvallen',
+          why: 'Reconciliatie vergelijkt ook de aantallen per magazijn: een totaal kan kloppen terwijl de voorraad op de verkeerde plek staat.',
         },
         {
           q: 'Welke hiervan is stamdata?',
@@ -2488,16 +2486,15 @@ export default {
       said: 'Wat je om 02:00 in een cutovernacht hoort: “We zijn te ver om nog te stoppen. Gewoon doordrukken.”',
       recall: [
         {
-          q: 'Een cutoverplan regelt elk uur tot de eerste ploeg van maandag in het nieuwe systeem. Een planner vraagt: “En als de go/no-go van zaterdag nee zegt?” Wat moet er in het plan staan?',
+          q: 'De go/no-go van zaterdag zegt nee. Een paar lijnen draaiden die ochtend en noteerden hun productie op papier. Het plan zegt hoe het oude systeem weer aan gaat. Wat ontbreekt nog?',
           options: [
-            'Hoe de lijnen maandag op het oude systeem starten, met het weekendpapier erin',
-            'Een tweede go/no-go op zondag, met nog een kans om het oude systeem los te laten',
-            'Hoe de lijnen maandag in het nieuwe systeem starten, met de partner stand-by',
-            'Hoe de lijnen maandag stilstaan tot de datamigratie opnieuw is gedraaid',
+            'Wie de papieren notities van het weekend in het nieuwe systeem zet, en wanneer',
+            'Wie het oude systeem bevroren houdt tot er een nieuwe datum is, en hoe lang',
+            'Wie de papieren notities van het weekend in het oude systeem zet, en wanneer',
+            'Wie de eindtelling van de voorraad voor het nieuwe systeem overdoet, en hoe',
           ],
-          answer: 'Hoe de lijnen maandag op het oude systeem starten, met het weekendpapier erin',
-          why: 'Een nee moet ergens toe leiden. Het plan moet zeggen hoe maandag op het oude systeem draait, en hoe wat in het weekend op papier is genoteerd daarin komt.',
-          hint: 'Reken terug vanaf wat de eerste ploeg nodig heeft als het antwoord nee is.',
+          answer: 'Wie de papieren notities van het weekend in het oude systeem zet, en wanneer',
+          why: 'Na een nee draait het oude systeem door, dus wat op papier staat hoort daarin en de freeze vervalt.',
         },
         {
           q: 'Vrijdag 18:00 begint de freeze uit het cutoverdraaiboek. Wat betekent dat voor de planners en het magazijn?',
@@ -2722,13 +2719,13 @@ export default {
         {
           q: 'Een sausfabrikant gaat maandag live met een nieuw ERP. Verkoop heeft voor diezelfde week een grote actie gepland. Wat adviseer je vóór de go-live?',
           options: [
-            'De actie naar een latere week schuiven en vooraf wat extra voorraad opbouwen',
-            'De actie houden en meer consultants van de partner op de vloer neerzetten',
+            'De actie houden en vooraf flink extra voorraad opbouwen als buffer',
             'De actie houden, en die week twee keer per dag de voorraad in het magazijn tellen',
             'De actie naar een latere week schuiven en hypercare stoppen als week 1 rustig is',
+            'De actie naar een latere week schuiven en vooraf wat extra voorraad opbouwen',
           ],
           answer: 'De actie naar een latere week schuiven en vooraf wat extra voorraad opbouwen',
-          why: 'De prestaties zakken in de eerste weken meestal even in. Daarop plannen betekent minder orders in week 1 en voorraad opbouwen vóór de go-live.',
+          why: 'De prestaties zakken in de eerste weken meestal even in. Daarop plannen betekent minder orders in week 1 en voorraad opbouwen vóór de go-live. Voorraad alleen helpt niet als het magazijn in de dip de extra orders niet kan verzenden.',
           hint: 'Denk na over hoeveel de eerste weken na de go-live aankunnen.',
         },
         {
@@ -3192,7 +3189,7 @@ export default {
             '90% accepteren en dat de stuurgroep melden, want er staat geen ernst 1 open',
             'Het afgesproken niveau vasthouden en de stuurgroep een latere einddatum laten afwegen',
             'De gezakte scripts uit de set halen, zodat het percentage het afgesproken niveau haalt',
-            'Het afgesproken niveau houden en de partner de ernst van open bevindingen laten verlagen',
+            'Het afgesproken niveau houden en scripts met een omweg als geslaagd tellen',
           ],
           answer: 'Het afgesproken niveau vasthouden en de stuurgroep een latere einddatum laten afwegen',
           why: 'Exitcriteria spreek je vóór de test af, zodat je ze niet verbuigt als de uitslag tegenvalt. Ze niet halen is een keuze over tijd en risico, voor de stuurgroep.',
@@ -3426,16 +3423,15 @@ export default {
       said: 'Wat je hoort van een HR-manager: “Geef iedereen gewoon de volledige training. Dan kunnen ze elkaar vervangen.”',
       recall: [
         {
-          q: 'Key users hebben hun collega’s opgeleid voor een nieuw MES. Operations wil hen vanaf de go-live weer volledig in hun eigen werk, want er is een helpdesk. Wat stel je voor?',
+          q: 'Key users hebben hun collega’s opgeleid voor een nieuw MES en helpen de eerste weken aan de lijn. Ze werken allemaal overdag, maar de lijnen draaien ook ’s nachts. Wat regel je?',
           options: [
-            'Hen de eerste weken deels vrijhouden, zodat ze collega’s aan de lijn helpen',
-            'Hen terugsturen, en de lijnen het nummer van de helpdesk en een kaartje geven',
-            'Hen terugsturen, en de consultants van de partner operators te woord laten staan',
-            'Hen de eerste weken deels vrijhouden, om de klassikale sessies te herhalen',
+            'Een deel van de key users in die eerste weken in de nachtdienst inplannen',
+            'De nachtploeg het nummer van de helpdesk en een kaartje per taak geven',
+            'De key users in de ochtend de problemen van de nacht met hen laten nalopen',
+            'Een consultant van de partner in die eerste weken in de nachtdienst inplannen',
           ],
-          answer: 'Hen de eerste weken deels vrijhouden, zodat ze collega’s aan de lijn helpen',
-          why: 'De key users die opleiden zijn na de go-live ook de eerste hulp op de vloer. Een collega die het aan de lijn uitlegt, werkt beter dan een telefoonnummer.',
-          hint: 'Bedenk bij wie een operator als eerste aanklopt als er aan de lijn iets misgaat.',
+          answer: 'Een deel van de key users in die eerste weken in de nachtdienst inplannen',
+          why: 'De eerste hulp op de vloer is een collega die het werk en het systeem kent, en de nacht heeft die net zo nodig als de dag.',
         },
         {
           q: 'De nachtploeg van een vleesverwerker moet maandag met het nieuwe MES werken. Hoe train je de operators het best?',
@@ -3672,12 +3668,12 @@ export default {
         {
           q: 'Een lijn meldt zijn orders pas de volgende ochtend in één keer gereed in het MES. Het weekrapport laat zien dat elke order gereedgemeld is. Welke conclusie klopt?',
           options: [
-            'Het rapport mist de timing: tijdens de dienst liep het systeem nog achter',
-            'Het rapport toont gebruik: de orders staan erin, dus de lijn is om',
-            'Het rapport mist geld: een baat in euro’s moet tonen of ze het gebruiken',
-            'Het rapport toont een fout: het systeem kan tijdens een dienst geen meldingen aannemen',
+            'Het rapport toont gebruik: de orders staan erin, dus de lijn gebruikt het systeem',
+            'Het rapport zegt niets over de juistheid: kloppende aantallen tonen echt gebruik',
+            'Het rapport zegt niets over het moment: tijdens de dienst liep het systeem achter',
+            'Het rapport toont een trainingstekort: de dienst van de lijn moet opnieuw oefenen',
           ],
-          answer: 'Het rapport mist de timing: tijdens de dienst liep het systeem nog achter',
+          answer: 'Het rapport zegt niets over het moment: tijdens de dienst liep het systeem achter',
           why: 'Gebruiksdata laat ook zien wanneer iets is vastgelegd. Achteraf ingevoerde orders betekenen dat het systeem het werk nog niet volgt, ook al komt elke order er uiteindelijk in.',
           hint: 'Vraag je af wat het rapport meet, en wat het openlaat.',
         },

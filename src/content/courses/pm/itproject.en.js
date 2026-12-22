@@ -110,13 +110,13 @@ export default {
         {
           q: 'A warehouse manager’s list for a new system has the line: “Print a delivery summary every Friday.” She says the warehouse has always had it, but cannot say who reads it. What do you do with the line?',
           options: [
-            'Keep it in the quote, because one extra report costs the vendor little',
+            'Strike it from the list today, as she cannot say who reads it herself',
             'Make it testable: the summary is printed by Friday at 17:00',
             'Set it aside until someone can say what the summary is used for',
             'Mark it as a Must, because the warehouse has had that summary for years',
           ],
           answer: 'Set it aside until someone can say what the summary is used for',
-          why: 'A requirement should improve a step or a decision. If nobody can say which one, the line is probably habit, and the vendor would still price and build it.',
+          why: 'A requirement should improve a step or a decision. If nobody can say which one, the line is probably habit, and the vendor would still price and build it. One person not knowing is no reason to delete it yet; others may use it.',
           hint: 'Ask yourself what a requirement is meant to improve.',
         },
         {
@@ -350,8 +350,8 @@ export default {
           options: [
             'Because the vendor bills per line on the requirements list',
             'So it is built on its own in the first sprint after go-live',
-            'So everyone sees it was discussed and it does not creep back in',
             'Because DSDM prescribes that a written-down requirement is not deleted any more',
+            'So everyone sees it was discussed and it does not creep back in',
           ],
           answer: 'So everyone sees it was discussed and it does not creep back in',
           why: 'Writing it down makes the agreement visible and keeps the discussion from starting again every week.',
@@ -579,10 +579,10 @@ export default {
         {
           q: 'A company keeps 7 customisations in its SaaS system. The vendor updates 4 times a year, and retesting one customisation takes 2 days per update. How many person-days of retesting is that over 3 years?',
           options: [
-            '24 person-days',
             '42 person-days',
             '56 person-days',
             '168 person-days',
+            '336 person-days',
           ],
           answer: '168 person-days',
           why: '7 customisations × 4 updates × 2 days × 3 years = 168 person-days, on top of the build cost.',
@@ -602,8 +602,8 @@ export default {
         {
           q: 'What changes in a fit-to-standard workshop compared with a classic requirements workshop?',
           options: [
-            'Users write down their wishes in more detail, per screen and per field',
             'Users see the standard working and say why it would not fit',
+            'Users write down their wishes in more detail, per screen and per field',
             'The vendor decides on its own which requirements are in scope',
             'The workshop is about the technology of the package; users watch without taking part',
           ],
@@ -839,8 +839,8 @@ export default {
           options: [
             'It fixes the scope, and lets time and cost move',
             'It fixes the cost, and lets time and scope move',
-            'It fixes time and cost, and flexes the scope',
             'It fixes nothing and replans the scope per sprint',
+            'It fixes time and cost, and flexes the scope',
           ],
           answer: 'It fixes time and cost, and flexes the scope',
           why: 'The reverse of the traditional approach. MoSCoW decides what goes when the scope has to flex.',
@@ -1077,8 +1077,8 @@ export default {
             '€1,608,000',
           ],
           answer: '€178,000',
-          why: 'The subscription is 40 × €100 × 12 = €48,000 a year. With the set-up of €130,000 the first year costs €178,000: much more than the licence price suggests.',
-          hint: 'The licence price is only part of the bill. Watch what is paid monthly and what once.',
+          why: 'The subscription is 40 × €100 × 12 = €48,000 a year. With the set-up of €130,000 the first year costs €178,000: much more than the subscription price suggests.',
+          hint: 'The subscription price is only part of the bill. Watch what is paid monthly and what once.',
         },
         {
           q: 'What does the implementation partner do?',
@@ -1356,8 +1356,8 @@ export default {
           options: [
             'How many users and sites do you have on the system today?',
             'Are you satisfied with the software and with the vendor?',
-            'What would you do differently, and how did go-live go?',
             'Which version of the software are you running right now?',
+            'What would you do differently, and how did go-live go?',
           ],
           answer: 'What would you do differently, and how did go-live go?',
           why: 'It brings out lessons and problems. “Are you satisfied?” usually gets a polite yes.',
@@ -1549,7 +1549,7 @@ export default {
       said: 'What you hear in a board meeting: “The SaaS option is €120,000 a year. That’s a lot cheaper than what we spend on the old system.”',
       recall: [
         {
-          q: '4 key users each spend 25% of their time on a project for 10 months. Backfill costs €5,000 per full-time month. What is the backfill cost over the project?',
+          q: 'Four key users each spend 25% of their time on a project for 10 months. Backfill costs €5,000 per full-time month. What is the backfill cost over the project?',
           options: [
             '€12,500',
             '€50,000',
@@ -1785,16 +1785,15 @@ export default {
       said: 'What you hear from a partner’s account manager: “This is our standard contract. All our customers sign it as it is.”',
       recall: [
         {
-          q: 'A dairy wants a new MES, but its processes are not yet described, so nobody can say what the system must do. The board still wants as much price certainty as is realistic. Which contract set-up fits?',
+          q: 'A draft contract pays the partner 30% on 1 June, the day the design is due. What do you change?',
           options: [
-            'A fixed price for the whole job, agreed before the design starts',
-            'Time and materials for the whole job, from the design to go-live',
-            'Time and materials for the design, and then a fixed price per phase',
-            'A fixed price for the design, and then time and materials for the rest',
+            'Move the due date to 1 July, which gives the partner a month of slack',
+            'Make it due when you have approved the design, whatever the date is',
+            'Make it due when the partner has handed over the design documents',
+            'Move this payment to go-live, when the approved system has proven itself',
           ],
-          answer: 'Time and materials for the design, and then a fixed price per phase',
-          why: 'A fixed price only works once the scope is clear. Paying by the hour until the design is done, and then fixing the price per phase, gives certainty where it is realistic.',
-          hint: 'Ask at which point the scope is clear enough to put a price on it.',
+          answer: 'Make it due when you have approved the design, whatever the date is',
+          why: 'A payment follows an accepted result. A new date is still a date, handing over is not approval, and waiting for go-live leaves the design unpaid for no reason.',
         },
         {
           q: 'What is the main drawback of a fixed price for an implementation?',
@@ -2025,14 +2024,14 @@ export default {
         {
           q: 'A wholesaler has one site, where sales, stock and purchasing handle each order within the hour. The project lead asks whether to switch these departments over together or one at a time. Which reasoning holds?',
           options: [
+            'Big bang, because one training round and one weekend make it the safer way',
+            'Phased, because stock and purchasing are untouched while sales goes first',
+            'Phased, because a department can then iron out its own order errors in peace',
             'Big bang, because a split would send orders back and forth between systems',
-            'Big bang, because with one site there is little that can go wrong on the day',
-            'Phased, because temporary links are no longer needed after the first one',
-            'Phased, because the smaller steps then come at no extra cost to the project',
           ],
           answer: 'Big bang, because a split would send orders back and forth between systems',
           why: 'With departments this tightly linked, going one at a time would need temporary links between old and new for almost every order. One switchover avoids them, at the price of more risk on that day.',
-          hint: 'Think about what has to run between the old and the new system during a split.',
+          hint: 'Think about how an order travels through this company.',
         },
         {
           q: 'What does go-live mean?',
@@ -2262,16 +2261,15 @@ export default {
       said: 'What you hear from a project lead: “We’ll migrate everything and clean it up in the new system. That’s much easier.”',
       recall: [
         {
-          q: 'After a trial load, the article counts in old and new match exactly, yet the stock value in the new system is lower. The migration lead wants to close the check. What is the right step?',
+          q: 'After a trial load, the total article count and the total stock value match the old system. The site has two warehouses. What do you still compare before anyone signs?',
           options: [
-            'Trace the gap per article until it is explained, then have finance sign',
-            'Accept the load, since matching counts show that the articles have arrived',
-            'Have IT raise the total in the new system to the old value, then sign',
-            'Have finance sign now and look into the gap during the hypercare weeks',
+            'The totals after a second load, as one matching run may be a lucky one',
+            'The quantities in each warehouse, as two errors can cancel out in a total',
+            'The order history of past years, as the planners will want to look things up',
+            'The loading time per warehouse, as a slow step can upset the weekend plan',
           ],
-          answer: 'Trace the gap per article until it is explained, then have finance sign',
-          why: 'Reconciliation means explaining every difference, in values as well as counts. The business signs for the result once it is understood.',
-          hint: 'A match on one measure says little about the other measures.',
+          answer: 'The quantities in each warehouse, as two errors can cancel out in a total',
+          why: 'Reconciliation also compares quantities per warehouse: a total can match while the stock sits in the wrong place.',
         },
         {
           q: 'Which of these is master data?',
@@ -2488,16 +2486,15 @@ export default {
       said: 'What you hear at 02:00 on a cutover night: “We’re too far in to stop now. Let’s just push through.”',
       recall: [
         {
-          q: 'A cutover plan scripts each hour up to Monday’s first shift in the new system. A planner asks: “And if Saturday’s go/no-go says no?” What should the plan hold?',
+          q: 'Saturday’s go/no-go says no. Some lines ran that morning and noted their output on paper. The plan says how to switch the old system back on. What is still missing?',
           options: [
-            'How the lines start Monday on the old system, weekend paperwork included',
-            'A second go/no-go on Sunday, with another chance to leave the old system',
-            'How the lines start Monday in the new system, with the partner on call',
-            'How the lines stay idle on Monday until the data load has been repeated',
+            'Who enters the weekend’s paper records into the new system, and by when',
+            'Who keeps the old system frozen until a new date is set, and how',
+            'Who enters the weekend’s paper records into the old system, and by when',
+            'Who repeats the final stock count for the new system, and by what time',
           ],
-          answer: 'How the lines start Monday on the old system, weekend paperwork included',
-          why: 'A no must lead somewhere. The plan has to say how Monday runs on the old system, and how anything recorded on paper over the weekend gets into it.',
-          hint: 'Work back from what the first shift needs if the answer is no.',
+          answer: 'Who enters the weekend’s paper records into the old system, and by when',
+          why: 'After a no the old system carries on, so what was noted on paper belongs there and the freeze ends.',
         },
         {
           q: 'On Friday at 18:00 the freeze from the cutover plan starts. What does that mean for the planners and the warehouse?',
@@ -2722,13 +2719,13 @@ export default {
         {
           q: 'A sauce maker goes live with a new ERP on Monday. Sales has planned a big promotion for that same week. What do you advise before go-live?',
           options: [
-            'Move the promotion to a later week and build up some extra stock beforehand',
-            'Keep the promotion and put more of the partner’s consultants on the floor',
+            'Keep the promotion, and build up a large extra stock beforehand as a buffer',
             'Keep the promotion, and count the warehouse stock twice a day during that week',
             'Move the promotion to a later week and end hypercare once week 1 is calm',
+            'Move the promotion to a later week and build up some extra stock beforehand',
           ],
           answer: 'Move the promotion to a later week and build up some extra stock beforehand',
-          why: 'Performance usually dips in the first weeks. Planning for it means fewer orders in week 1 and stock built up before go-live.',
+          why: 'Performance usually dips in the first weeks. Planning for it means fewer orders in week 1 and stock built up before go-live. Stock alone does not help if the warehouse cannot ship the extra orders during the dip.',
           hint: 'Think about how much the first weeks after go-live can carry.',
         },
         {
@@ -3192,7 +3189,7 @@ export default {
             'Accept 90% and tell the steering group, since no severity 1 is open',
             'Hold the agreed level and let the steering group weigh a later closing date',
             'Drop the failed scripts from the set, so the pass rate reaches the agreed level',
-            'Hold the agreed level and let the partner lower the severity of open defects',
+            'Hold the agreed level and count the scripts with a workaround as passed',
           ],
           answer: 'Hold the agreed level and let the steering group weigh a later closing date',
           why: 'Exit criteria are agreed before the test so that they are not bent when the result disappoints. Missing them is a decision about time and risk, for the steering group.',
@@ -3426,16 +3423,15 @@ export default {
       said: 'What you hear from an HR manager: “Just give everyone the full training. Then they can stand in for each other.”',
       recall: [
         {
-          q: 'Key users have trained their colleagues for a new MES. Operations wants them fully back in their own jobs from go-live day, as there is a helpdesk. What do you propose?',
+          q: 'Key users have trained their colleagues for a new MES and will help at the line in the first weeks. They all work days, but the lines also run at night. What do you arrange?',
           options: [
-            'Keep them partly free in the first weeks, to help colleagues at the line',
-            'Send them back, and give the lines the helpdesk number and a quick card',
-            'Send them back, and have the partner’s consultants take calls from operators',
-            'Keep them partly free in the first weeks, to repeat the classroom sessions',
+            'Plan some of the key users into the night shifts during those first weeks',
+            'Give the night shift the helpdesk number and a quick card for the tasks',
+            'Have the key users go through the night’s problems with them in the morning',
+            'Plan a consultant from the partner into the night shifts for those weeks',
           ],
-          answer: 'Keep them partly free in the first weeks, to help colleagues at the line',
-          why: 'The key users who trained are also the first help on the floor after go-live. A colleague explaining at the line works better than a phone number.',
-          hint: 'Think about who an operator turns to first when something goes wrong at the line.',
+          answer: 'Plan some of the key users into the night shifts during those first weeks',
+          why: 'The first help on the floor is a colleague who knows the work and the system, and the night needs that as much as the day.',
         },
         {
           q: 'The night shift of a meat processor has to work with the new MES on Monday. How do you best train the operators?',
@@ -3672,12 +3668,12 @@ export default {
         {
           q: 'A line confirms its orders in the MES in one batch the next morning. The weekly report shows that each order has been confirmed. Which conclusion is sound?',
           options: [
-            'The report misses timing: during the shift the system was still out of date',
             'The report shows use: the orders are in, so the line has adopted the system',
-            'The report misses money: a benefit in euros is what shows if they use it',
-            'The report shows a fault: the system cannot take confirmations during a shift',
+            'The report leaves out accuracy: right quantities are what shows real use',
+            'The report leaves out timing: during the shift the system was out of date',
+            'The report shows a training gap: the shift should redo the confirming lesson',
           ],
-          answer: 'The report misses timing: during the shift the system was still out of date',
+          answer: 'The report leaves out timing: during the shift the system was out of date',
           why: 'Usage data also shows when something was recorded. Orders entered after the fact mean the system does not yet follow the work, even if each order ends up in it.',
           hint: 'Ask what the report measures, and what it leaves open.',
         },
