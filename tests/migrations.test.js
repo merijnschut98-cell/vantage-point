@@ -185,3 +185,11 @@ test('the progress migration records own-row rules for signed-in users only', ()
     assert.doesNotMatch(sql, rule);
   }
 });
+
+test('the size limit is added once, by name, and only if it is missing', () => {
+  const sql = flat(read('migrations/20261221000100_progress_state_size.sql'));
+  assert.ok(sql.includes("if not exists (select 1 from pg_constraint where conname = 'progress_state_size' and conrelid = 'public.progress'::regclass) then "
+    + 'alter table public.progress add constraint progress_state_size check (octet_length(state::text) <= 8388608); end if;'));
+  assert.equal(sql.match(/alter table/g).length, 1);
+  assert.deepEqual(problems(read('migrations/20261221000100_progress_state_size.sql')), []);
+});
