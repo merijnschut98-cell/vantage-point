@@ -176,7 +176,7 @@ export default {
           title: 'Eén grafiek, tien minuten',
           teach: [
             'In deze les ben je junior Lean-consultant bij een klant. Je laat een ploeg zien hoe hun eigen werk loopt; niemand van hen werkt voor jou.\n\nNeem tien minuten en één grafiek, bijvoorbeeld: klussen gestart op de geplande dag, per week. Meer cijfers komen later.',
-            'Vraag de teamleider vooraf of het uitkomt en wie erbij is. Vraag hem erbij: het is zijn ploeg, en wat ze willen proberen, moet hij goedvinden. Print de grafiek groot of zet hem op het scherm, en zeg in één zin wat erop staat.\n\nIn onderzoek bij zorgverleners hielp cijfers teruggeven meestal een beetje tot matig. Verwacht geen wonder.',
+            'Vraag de teamleider vooraf of het uitkomt, wie erbij is en of hij zelf meedoet: het is zijn ploeg, en wat ze willen proberen, moet hij goedvinden. Print de grafiek groot of zet hem op het scherm, en zeg in één zin wat erop staat.\n\nIn onderzoek bij zorgverleners hielp cijfers teruggeven meestal een beetje tot matig. Verwacht geen wonder.',
           ],
           why: [
             'Een ploeg die vijf grafieken krijgt, kiest er zelf één uit of haakt af. Met één grafiek en een korte tijd weet iedereen waar het over gaat.',
@@ -351,7 +351,7 @@ export default {
     },
     {
       id: 'perf.conversation.nohelp',
-      gist: 'Verandert er niets, zoek dan eerst waarom, en durf te stoppen met praten en het werk te veranderen.',
+      gist: 'Verandert er niets, zoek dan eerst waarom, en durf voor te stellen te stoppen of het werk te veranderen.',
       title: 'Als feedback niet helpt',
       pre: [
         {
@@ -386,7 +386,7 @@ export default {
             kind: 'faded',
             text: 'Dit voorbeeld is verzonnen. Een verpakkingsafdeling ziet al vijf maanden elke maandag het aantal orders dat te laat de deur uit ging. Er verandert niets. Jij loopt een week mee: de meeste late orders komen pas na drie uur van de productie binnen. De ploeg zelf pakt ze binnen een uur in.',
             ask: 'Welke reden speelt hier, en wat stel je voor?',
-            reveal: 'De ploeg kan er niet bij: de orders komen te laat bij hen aan. Vaker tonen helpt niet. Je stelt voor het cijfer te bespreken met productie erbij, of de ploeg een cijfer te geven dat zij wel raken, zoals de tijd van binnenkomst tot vertrek. Dat stel je voor aan de plantmanager; die beslist.',
+            reveal: 'De ploeg kan er niet bij: de orders komen te laat bij hen aan. Vaker tonen helpt niet. Je stelt de plantmanager voor het cijfer te bespreken met productie erbij, of de ploeg een cijfer te geven dat zij wel raken, zoals de tijd van binnenkomst tot vertrek. De plantmanager beslist.',
           },
           ask: ['r1', 'c0'],
         },
@@ -470,7 +470,7 @@ export default {
         },
         {
           q: 'Na vijf maanden blijkt: de ploeg kan niets aan het cijfer veranderen. Wat is de beste stap?',
-          options: ['Het cijfer op het bord houden, want weghalen lijkt op opgeven bij de ploeg', 'De ploeg vragen wekelijks toch een actie te verzinnen', 'Voorstellen hier te stoppen, met de reden, en het werk te veranderen', 'Het cijfer een andere kleur geven, zodat het minder pijn doet'],
+          options: ['Het cijfer op het bord houden, want weghalen lijkt op opgeven bij de ploeg', 'Voorstellen dat de ploeg wekelijks toch een actie verzint', 'Voorstellen hier te stoppen, met de reden, en het werk te veranderen', 'Het cijfer een andere kleur geven, zodat het minder pijn doet'],
           answer: 'Voorstellen hier te stoppen, met de reden, en het werk te veranderen',
           why: 'Verzonnen acties kosten tijd en leren dat toneel loont. Wat de ploeg niet raakt, hoort bij wie het wel kan veranderen.',
         },
@@ -598,7 +598,7 @@ export default {
           title: 'Eén ding om te proberen',
           teach: [
             'Spreek één gedrag af, niet vijf. Vaak is dat de eerste vraag bij rood: “Wat weten we tot nu toe?” haalt meer op dan “Wie had er dienst?”. Is er geen signaal, dan is de notitie “binnen de gewone schommeling, deze week geen actie” genoeg. Een ernstig geval of een overschreden afgesproken grens bespreek je wel. Spreek een klein teken af dat jij mag geven en kijk na twee weken samen terug.',
-            'Wat misgaat: je wordt de lijfwacht of de criticus van de leidinggevende, je geeft feedback waar zijn team bij staat, of je coacht alleen de junioren.\n\nSommigen zeggen dat veiligheid lagere normen betekent. Edmondson is het daar niet mee eens: zij combineert veel veiligheid met hoge normen. Zet het overleg in zijn vaste rondes: zie Landen (Leiderstandaardwerk en de gembawalk).',
+            'Wat misgaat: je wordt de lijfwacht of de criticus van de leidinggevende, je geeft feedback waar zijn team bij staat, of je coacht alleen de junioren.\n\nSommigen zeggen dat veiligheid lagere normen betekent. Edmondson is het daar niet mee eens: zij combineert veel veiligheid met hoge normen.\n\nZet het overleg in zijn vaste rondes: zie Landen (Leiderstandaardwerk en de gembawalk).',
           ],
           why: [
             'Eén gedrag kan hij in het overleg onthouden. Bij vijf tegelijk valt hij terug in zijn oude reactie zodra het spannend wordt.',
@@ -680,7 +680,7 @@ export default {
       situation: {
         scene: 'Je begeleidt als junior consultant het maandoverleg bij een metaalbedrijf. Als het uitvalcijfer van de perserij voor de derde maand rood is, zegt de plantmanager waar iedereen bij is tegen de teamleider: “Als dit nog een keer gebeurt, moeten we het over je functie hebben.” Na het overleg vraagt hij je: “Hoe deed ik het?”',
         ask: 'Wat antwoord je?',
-        model: 'Eerlijk? Je maakte duidelijk dat het dringend is. Na die opmerking zei niemand meer iets, ook de teamleider niet, en hij weet misschien waarom de uitval omhoog is. Wat wilde je bereiken? Mijn voorstel: open volgende maand de rode regel met “Wat heb je tot nu toe gevonden?”, en praat deze week onder vier ogen met hem over wat hij nodig heeft.',
+        model: 'Eerlijk? Je maakte duidelijk dat het dringend is. Na die opmerking zei niemand meer iets, ook de teamleider niet, en hij weet misschien waarom de uitval omhoog is. Wat wilde je bereiken? Mijn voorstel: open volgende maand de rode regel met “Wat heb je tot nu toe gevonden?”, en praat deze week onder vier ogen met je teamleider over wat hij nodig heeft.',
         rubric: [
           'Erkent zijn bedoeling en benoemt het effect van het specifieke gedrag',
           'Vraagt wat hij wilde bereiken',

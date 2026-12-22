@@ -176,7 +176,7 @@ export default {
           title: 'One chart, ten minutes',
           teach: [
             'In this lesson you are a junior Lean consultant at a client. You show a crew how their own work is going; none of them works for you.\n\nTake ten minutes and one chart, for example: jobs started on the planned day, per week. More numbers can come later.',
-            'Ask the team lead beforehand whether the moment suits and who will be there. Ask him to join: it is his crew, and what they want to try needs his yes. Print the chart large or put it on the screen, and say in one sentence what it shows.\n\nIn research with healthcare staff, giving people their own figures back usually helped a little to moderately. Do not expect a miracle.',
+            'Ask the team lead beforehand whether the moment suits, who will be there and whether he will join: it is his crew, and what they want to try needs his yes. Print the chart large or put it on the screen, and say in one sentence what it shows.\n\nIn research with healthcare staff, giving people their own figures back usually helped a little to moderately. Do not expect a miracle.',
           ],
           why: [
             'A crew that gets five charts picks one for itself or drops out. With one chart and a short time, everyone knows what this is about.',
@@ -351,7 +351,7 @@ export default {
     },
     {
       id: 'perf.conversation.nohelp',
-      gist: 'If nothing changes, find out why first, and dare to stop talking and change the work.',
+      gist: 'If nothing changes, find out why first, and dare to propose stopping or changing the work.',
       title: 'When feedback does not help',
       pre: [
         {
@@ -386,7 +386,7 @@ export default {
             kind: 'faded',
             text: 'This example is made up. For five months a packing department has seen, every Monday, how many orders left late. Nothing changes. You shadow them for a week: most late orders only arrive from production after three o’clock. The crew itself packs them within an hour.',
             ask: 'Which reason is at play here, and what do you propose?',
-            reveal: 'The crew cannot reach it: the orders arrive too late. Showing it more often will not help. You propose discussing the number with production present, or giving the crew a number it does affect, such as the time from arrival to departure. You propose this to the plant manager, who decides.',
+            reveal: 'The crew cannot reach it: the orders arrive too late. Showing it more often will not help. You propose to the plant manager that the number is discussed with production present, or that the crew gets a number it does affect, such as the time from arrival to departure. The plant manager decides.',
           },
           ask: ['r1', 'c0'],
         },
@@ -470,8 +470,8 @@ export default {
         },
         {
           q: 'After five months it turns out the crew cannot change the number at all. What is the best step?',
-          options: ['Keep the number on the board, because removing it looks like giving up', 'Ask the crew to come up with a weekly action regardless', 'Propose stopping here, say why, and propose changing the work', 'Give the number another colour, so that it hurts less'],
-          answer: 'Propose stopping here, say why, and propose changing the work',
+          options: ['Keep the number on the board, because removing it looks like giving up', 'Propose that the crew comes up with a weekly action regardless', 'Propose stopping here, with the reason, and changing the work', 'Give the number another colour, so that it hurts less'],
+          answer: 'Propose stopping here, with the reason, and changing the work',
           why: 'Made-up actions cost time and teach that acting pays. What the crew cannot reach belongs with those who can change it.',
         },
       ],
@@ -598,7 +598,7 @@ export default {
           title: 'One thing to try',
           teach: [
             'Agree one behaviour, not five. Often it is the first question at red: “What do we know so far?” brings in more than “Who was on that shift?”. With no signal, the note “within normal variation, no action this week” is enough. A serious case or a crossed action line is still discussed. Agree a small sign you may give and look back together after two weeks.',
-            'What goes wrong: you become the leader’s bodyguard or his scold, you give feedback in front of his team, or you coach only the juniors.\n\nSome say safety means lower standards. Edmondson disagrees: she pairs high safety with high standards. Put the review in his fixed rounds: see Land (Leader standard work and the gemba walk).',
+            'What goes wrong: you become the leader’s bodyguard or his scold, you give feedback in front of his team, or you coach only the juniors.\n\nSome say safety means lower standards. Edmondson disagrees: she pairs high safety with high standards.\n\nPut the review in his fixed rounds: see Land (Leader standard work and the gemba walk).',
           ],
           why: [
             'One behaviour he can remember in the meeting. With five at once he falls back into his old reaction as soon as things get tense.',
@@ -680,7 +680,7 @@ export default {
       situation: {
         scene: 'As a junior consultant you facilitate the monthly review at a metal parts plant. When the scrap number of the press shop is red for the third month, the plant manager says to its team leader in front of everyone: “If this happens again, we’ll need to talk about your position.” After the meeting he asks you: “How did I do?”',
         ask: 'What do you answer?',
-        model: 'Honestly? You made it clear this is urgent. After that remark nobody said anything else, the team leader included, and he may know why scrap is up. What did you want to happen? My suggestion: next month, open the red row with “What have you found so far?”, and talk to him one-to-one this week about what he needs.',
+        model: 'Honestly? You made it clear this is urgent. After that remark nobody said anything else, the team leader included, and he may know why scrap is up. What did you want to happen? My suggestion: next month, open the red row with “What have you found so far?”, and talk to your team leader one-to-one this week about what he needs.',
         rubric: [
           'Credits his intent and names the effect of the specific behaviour',
           'Asks what he wanted to achieve',
