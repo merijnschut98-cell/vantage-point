@@ -343,11 +343,15 @@ export default {
       "recall": [
         {
           "q": "In een week zijn 20 acties toegezegd. Er zijn er 14 helemaal af en 3 half af. Wat is de PPC, in procent?",
-          "number": 70,
-          "tolerance": 0.5,
-          "unit": "%",
-          "hint": "Alleen acties die helemaal af zijn tellen mee; deel ze door alle toegezegde acties.",
-          "why": "Half af telt niet: 14 / 20 = 0,7, dus 70%."
+          "options": [
+            "85%",
+            "70%",
+            "30%",
+            "78%"
+          ],
+          "answer": "70%",
+          "hint": "Bepaal eerst wat als af telt, en waardoor je deelt.",
+          "why": "Half af telt niet: 14 / 20 = 0,7, dus 70%. Bij 85% en 78% tellen de halve acties heel of half mee, en 30% is het deel dat niet af is."
         },
         {
           "q": "De cijfers in het systeem zien er goed uit, maar de ploeg bij de lijn zegt dat niemand de nieuwe werkwijze kent. Wat is de verstandigste conclusie?",
@@ -1570,12 +1574,16 @@ export default {
       "said": "Wat je hoort in projecten: “We kunnen niks veranderen voordat we zeker weten dat het werkt.”",
       "recall": [
         {
-          "q": "Een planner pleegt 30 bevestigingsbelletjes van elk 8 minuten. Hoeveel uur is dat?",
-          "number": 4,
-          "tolerance": 0.1,
-          "unit": "uur",
-          "hint": "Reken eerst alle minuten uit, en zet die dan om in uren.",
-          "why": "30 × 8 = 240 minuten; 240 / 60 = 4 uur."
+          "q": "Een planner pleegt 45 bevestigingsbelletjes van elk 8 minuten. Hoeveel uur is dat?",
+          "options": [
+            "360 uur",
+            "3,6 uur",
+            "0,75 uur",
+            "6 uur"
+          ],
+          "answer": "6 uur",
+          "hint": "Houd na elke stap van je som de eenheid in de gaten.",
+          "why": "45 × 8 = 360 minuten; 360 / 60 = 6 uur."
         },
         {
           "q": "Je krijgt vier voorstellen voor verandering. Welk besluit verdient de traagste, meest zorgvuldige analyse?",
@@ -2328,7 +2336,7 @@ export default {
           "q": "Welke vraag laat vaak zien dat de echte behoefte kleiner is dan de eis?",
           "options": [
             "“Wat moet je maandag kunnen laten zien?”",
-            "“Waarom heb je dit niet eerder gezegd?”",
+            "“Waarom heb je me dit niet eerder gezegd?”",
             "“Wie heeft hier nog meer zicht op?”",
             "“Wie heeft dit zo bedacht?”"
           ],
@@ -3078,10 +3086,14 @@ export default {
       "recall": [
         {
           "q": "Je plant een sponsorgesprek van 20 minuten, elke twee weken, in een project van 16 weken. Hoeveel minuten sponsortijd vraag je in totaal?",
-          "number": 160,
-          "tolerance": 1,
-          "unit": "minuten",
-          "hint": "Tel eerst hoeveel gesprekken er in 16 weken passen bij één gesprek per twee weken.",
+          "options": [
+            "160 minuten",
+            "320 minuten",
+            "40 minuten",
+            "640 minuten"
+          ],
+          "answer": "160 minuten",
+          "hint": "Begin met het aantal gesprekken, niet met de minuten.",
           "why": "16 / 2 = 8 gesprekken; 8 × 20 = 160 minuten, nog geen drie uur over het hele project."
         },
         {
@@ -3335,10 +3347,14 @@ export default {
         },
         {
           "q": "De verspilling bij een rolwissel daalt van 16 naar 10 meter folie. De lijn wisselt 25 rollen per week. Hoeveel meter folie per week bespaart dat?",
-          "number": 150,
-          "tolerance": 1,
-          "unit": "meter",
-          "hint": "Bereken eerst de besparing per rol, en vermenigvuldig die met het aantal rollen per week.",
+          "options": [
+            "250 meter",
+            "400 meter",
+            "6 meter",
+            "150 meter"
+          ],
+          "answer": "150 meter",
+          "hint": "Ga van wat er op één rol verandert naar een hele week.",
           "why": "16 − 10 = 6 meter per rol; 6 × 25 = 150 meter per week."
         },
         {
@@ -3573,7 +3589,7 @@ export default {
         {
           "q": "In een herstartgesprek benoem je ook je eigen aandeel in de eerlijke analyse. Waarom?",
           "options": [
-            "Je bureau schrijft dat voor in zijn methode",
+            "Je bureau schrijft dat voor in zijn werkmethode",
             "Het maakt de rest van de analyse geloofwaardig",
             "Het beschermt de klant tegen schuldvragen",
             "Het maakt het gesprek een stuk korter"
@@ -3826,12 +3842,16 @@ export default {
       "said": "Wat je hoort in projecten: “Alles op die lijst is essentieel. Als we iets schrappen, heeft het hele project geen zin.”",
       "recall": [
         {
-          "q": "Het team heeft nog 40 werkdagen, en de must haves zijn geschat op 30 dagen. Volgens de DSDM-richtlijn van ongeveer 60% voor must haves: hoeveel dagen aan must haves schuif je door naar should have?",
-          "number": 6,
-          "tolerance": 0.5,
-          "unit": "werkdagen",
-          "hint": "Bereken eerst hoeveel de must haves hooguit mogen vragen, en vergelijk dat met de schatting.",
-          "why": "60% × 40 = hooguit 24 werkdagen; 30 − 24 = 6 dagen aan must haves schuiven door naar should have."
+          "q": "Het team heeft nog 40 werkdagen, en de must haves zijn geschat op 34 dagen. Volgens de DSDM-richtlijn van ongeveer 60% voor must haves: hoeveel dagen aan must haves schuif je door naar should have?",
+          "options": [
+            "18 werkdagen",
+            "10 werkdagen",
+            "24 werkdagen",
+            "6 werkdagen"
+          ],
+          "answer": "10 werkdagen",
+          "hint": "Bepaal eerst het plafond voor must haves; gevraagd wordt wat er moet schuiven.",
+          "why": "60% × 40 = hooguit 24 werkdagen; 34 − 24 = 10 dagen aan must haves schuiven door naar should have."
         },
         {
           "q": "Het project is vastgelopen en je schrijft een herstelplan. Wat staat er in een goed herstelplan?",

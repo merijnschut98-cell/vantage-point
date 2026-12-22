@@ -100,7 +100,7 @@ export default {
           "q": "Each time the team presents a result, someone says it was really about something else. Which kind of stuck fits best?",
           "options": [
             "Unclear goal",
-            "Capacity",
+            "Lack of capacity",
             "People",
             "Unclear way"
           ],
@@ -110,7 +110,7 @@ export default {
         {
           "q": "The goal and the next steps are clear, but one key manager keeps missing their actions and stays silent. What is the right first move?",
           "options": [
-            "Escalate to the sponsor right away",
+            "Escalate it to the sponsor right away",
             "Run another team workshop on it",
             "A one-on-one conversation with them",
             "Re-plan the whole project"
@@ -343,11 +343,15 @@ export default {
       "recall": [
         {
           "q": "In one week 20 actions were committed. 14 are fully done and 3 are half done. What is the PPC, in percent?",
-          "number": 70,
-          "tolerance": 0.5,
-          "unit": "%",
-          "hint": "Only actions that are fully done count; divide them by all committed actions.",
-          "why": "Half done does not count: 14 / 20 = 0.7, so 70%."
+          "options": [
+            "85%",
+            "70%",
+            "30%",
+            "78%"
+          ],
+          "answer": "70%",
+          "hint": "Settle first what counts as done, and what it is divided by.",
+          "why": "Half done does not count: 14 / 20 = 0.7, so 70%. 85% and 78% count the half-done actions wholly or half, and 30% is the share not finished."
         },
         {
           "q": "The figures in the system look fine, but the crew at the line says nobody knows the new way of working. What is the wisest conclusion?",
@@ -1354,7 +1358,7 @@ export default {
           "q": "A senior gave you advice that helped. What do you do afterwards?",
           "options": [
             "Tell them what you did and how it went",
-            "Nothing, they are busy enough already",
+            "Nothing, because they are busy enough already",
             "Ask them for more advice right away",
             "Mention it in your next annual review"
           ],
@@ -1570,18 +1574,22 @@ export default {
       "said": "What you hear in projects: “We can’t change anything until we’re sure it works.”",
       "recall": [
         {
-          "q": "A planner makes 30 confirmation calls of 8 minutes each. How many hours is that?",
-          "number": 4,
-          "tolerance": 0.1,
-          "unit": "hours",
-          "hint": "First work out the total minutes, then convert them to hours.",
-          "why": "30 × 8 = 240 minutes; 240 / 60 = 4 hours."
+          "q": "A planner makes 45 confirmation calls of 8 minutes each. How many hours is that?",
+          "options": [
+            "360 hours",
+            "3.6 hours",
+            "0.75 hours",
+            "6 hours"
+          ],
+          "answer": "6 hours",
+          "hint": "Keep track of the unit after each step of your sum.",
+          "why": "45 × 8 = 360 minutes; 360 / 60 = 6 hours."
         },
         {
           "q": "You get four change proposals. Which decision deserves the slowest, most careful analysis?",
           "options": [
             "A new agenda for the weekly meeting",
-            "A trial of a planning rule with two planners",
+            "A trial of a new planning rule with two planners",
             "Changing the shift contract for 200 operators",
             "Moving a board to another wall"
           ],
@@ -2328,7 +2336,7 @@ export default {
           "q": "Which question often reveals that the real need is smaller than the demand?",
           "options": [
             "“What do you need to show on Monday?”",
-            "“Why didn’t you tell me earlier?”",
+            "“Why didn’t you tell me about this earlier?”",
             "“Who else has a view on this?”",
             "“Who came up with this?”"
           ],
@@ -3078,10 +3086,14 @@ export default {
       "recall": [
         {
           "q": "You plan a sponsor check-in of 20 minutes every two weeks in a 16-week project. How many minutes of sponsor time do you ask for in total?",
-          "number": 160,
-          "tolerance": 1,
-          "unit": "minutes",
-          "hint": "First count how many check-ins fit into 16 weeks at one every two weeks.",
+          "options": [
+            "160 minutes",
+            "320 minutes",
+            "40 minutes",
+            "640 minutes"
+          ],
+          "answer": "160 minutes",
+          "hint": "Start with the number of conversations, not with the minutes.",
           "why": "16 / 2 = 8 check-ins; 8 × 20 = 160 minutes, less than three hours over the whole project."
         },
         {
@@ -3335,10 +3347,14 @@ export default {
         },
         {
           "q": "Waste per reel change drops from 16 to 10 metres of film. The line changes 25 reels a week. How many metres of film a week does that save?",
-          "number": 150,
-          "tolerance": 1,
-          "unit": "metres",
-          "hint": "First work out the saving per reel, then multiply it by the number of reels per week.",
+          "options": [
+            "250 metres",
+            "400 metres",
+            "6 metres",
+            "150 metres"
+          ],
+          "answer": "150 metres",
+          "hint": "Work from what changes on one reel to a whole week.",
           "why": "16 − 10 = 6 metres per reel; 6 × 25 = 150 metres a week."
         },
         {
@@ -3826,12 +3842,16 @@ export default {
       "said": "What you hear on projects: “Everything on that list is essential. If we cut anything, the whole project is pointless.”",
       "recall": [
         {
-          "q": "The team has 40 working days left, and the must haves are estimated at 30 days. Under the DSDM guideline of about 60% for must haves, how many days of must haves do you move to should have?",
-          "number": 6,
-          "tolerance": 0.5,
-          "unit": "working days",
-          "hint": "First work out the most the must haves may take, then compare that with the estimate.",
-          "why": "60% × 40 = 24 working days at most; 30 − 24 = 6 days of must haves move to should have."
+          "q": "The team has 40 working days left, and the must haves are estimated at 34 days. Under the DSDM guideline of about 60% for must haves, how many days of must haves do you move to should have?",
+          "options": [
+            "18 working days",
+            "10 working days",
+            "24 working days",
+            "6 working days"
+          ],
+          "answer": "10 working days",
+          "hint": "Find the ceiling for must haves first; the question asks what has to move.",
+          "why": "60% × 40 = 24 working days at most; 34 − 24 = 10 days of must haves move to should have."
         },
         {
           "q": "The project has stalled and you are writing a recovery plan. What goes into a good recovery plan?",
