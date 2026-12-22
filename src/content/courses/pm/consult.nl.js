@@ -2720,7 +2720,7 @@ export default {
         {
           q: 'Je schrijft een half jaar artikelen over je vakgebied. Wat is de beste maat om te zien of het werkt voor je praktijk?',
           kind: 'best',
-          options: ['Klanten die uit zichzelf over je artikelen beginnen', 'Het aantal nieuwe volgers dat je per maand wint', 'Hoe vaak je gevraagd wordt om op een vakdag te spreken', 'De gemiddelde leestijd van je artikelen op je eigen website'],
+          options: ['Klanten die uit zichzelf over je artikelen beginnen', 'Het aantal nieuwe volgers dat je per maand wint', 'Hoe vaak je gevraagd wordt om op een vakdag te spreken', 'Hoe lang klanten op je website je artikelen blijven lezen'],
           answer: 'Klanten die uit zichzelf over je artikelen beginnen',
           close: 'Hoe vaak je gevraagd wordt om op een vakdag te spreken',
           why: 'Werk komt uit gesprekken, en wie als klant over je artikel begint, is al met je in gesprek. Uitnodigingen om te spreken zijn ook een goed teken, maar laten nog niet zien dat een koper interesse heeft.',

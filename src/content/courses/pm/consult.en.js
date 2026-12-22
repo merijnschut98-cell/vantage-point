@@ -2633,7 +2633,7 @@ export default {
         {
           q: 'You write articles about your field for half a year. How do you best measure whether it works for your practice?',
           kind: 'best',
-          options: ['Clients who bring up your articles of their own accord', 'How many new followers you gain in a month', 'How often you are asked to speak at industry meetings', 'The average reading time of your articles on your website'],
+          options: ['Clients who bring up your articles of their own accord', 'How many new followers you gain in a month', 'How often you are asked to speak at industry meetings', 'How long clients stay on your website to read your articles'],
           answer: 'Clients who bring up your articles of their own accord',
           close: 'How often you are asked to speak at industry meetings',
           why: 'Work comes from conversations, and a client who raises your article has started one. Invitations to speak are a good sign too, but they do not yet show that a buyer is interested.',
