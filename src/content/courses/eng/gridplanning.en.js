@@ -260,7 +260,7 @@ export default {
       recall: [
         {
           q: 'Several heavily loaded cables will be laid right beside an existing one, over a long stretch. Its own customers stay the same. What should the planner expect for the loading of that existing cable?',
-          options: ['It goes up, because the warm soil around it lowers its rating', 'It goes up, because the neighbours feed more current into it', 'It stays put, because its rating follows from its cross-section', 'It stays put, because its own customers draw no more than before'],
+          options: ['It goes up, because the warm soil around it lowers its rating', 'It goes up, because the neighbours feed more current into it', 'It stays put, because its rating follows from cross-section and soil type', 'It stays put, because its own customers draw no more than before'],
           answer: 'It goes up, because the warm soil around it lowers its rating',
           hint: 'Loading compares the current with a limit. What sets that limit for a cable?',
           why: 'Loading is the current as a % of what the cable may carry. Loaded cables alongside warm the soil, so the cable sheds its own heat less well and its rating drops. The same current is then a larger share.',
@@ -1094,8 +1094,8 @@ export default {
       recall: [
         {
           q: 'A substation has one large transformer and a much smaller one. A colleague says: the large one shows how strong the station is, so firm capacity is what it can carry. How do you judge that?',
-          options: ['Right: the large unit is the spare, so count what it is able to carry', 'Right: the large unit does most of the work, so it sets what the station holds', 'Wrong: on a normal day both are running, so count what the pair carries together', 'Wrong: the large unit may itself fail, so count what the small one carries'],
-          answer: 'Wrong: the large unit may itself fail, so count what the small one carries',
+          options: ['Right: if the small unit fails, the large one takes over, so count what it carries', 'Right: the large unit does most of the work, so it sets what the station holds', 'Wrong: on a normal day both are running, so count what the pair carries together', 'Wrong: the large unit may itself fail, so count what the small one can then carry'],
+          answer: 'Wrong: the large unit may itself fail, so count what the small one can then carry',
           hint: 'Picture the single outage that hurts this station most.',
           why: 'Firm capacity is what the station delivers with its largest component out. Here the large transformer can be the one that fails, and then the small one has to carry the load on its own.',
         },
@@ -2261,7 +2261,7 @@ export default {
       recall: [
         {
           q: 'Two solar parks with the same panels share a feeder. Park A is clipped. Park B is connected for its full panel peak and turns down on request, for a fee. On a bright noon the feeder has room to spare. What happens?',
-          options: ['Both deliver in full, as curtailment bites when the grid is full', 'Both stay capped, as either deal puts a ceiling on a park beforehand', 'A delivers in full, while B waits, as B may feed in after a request to do so', 'B delivers in full, while A stays capped, as the limit on A is fixed'],
+          options: ['Both deliver in full, as curtailment bites when the grid is full', 'Both stay capped, as either deal puts a fixed ceiling on a park beforehand', 'A delivers in full, while B waits, as B may feed in after a request to do so', 'B delivers in full, while A stays capped, as the limit on A is fixed'],
           answer: 'B delivers in full, while A stays capped, as the limit on A is fixed',
           hint: 'Think about when each of the two arrangements has an effect.',
           why: 'Clipping is a fixed form of curtailment: the smaller connection holds Park A back even when the feeder has room. Park B turns down when asked, so with room on the feeder it can deliver in full.',

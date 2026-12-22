@@ -260,7 +260,7 @@ export default {
       recall: [
         {
           q: 'Vlak naast een bestaande kabel komen over een lang stuk meerdere zwaar belaste kabels te liggen. De klanten op die kabel blijven dezelfde. Wat moet de netplanner verwachten voor de belasting ervan?',
-          options: ['Die gaat omhoog, want de warme grond eromheen verlaagt de belastbaarheid', 'Die gaat omhoog, want de buurkabels duwen er extra stroom doorheen', 'Die blijft gelijk, want de belastbaarheid volgt uit de doorsnede van de kabel', 'Die blijft gelijk, want de klanten op die kabel vragen niet meer dan eerst'],
+          options: ['Die gaat omhoog, want de warme grond eromheen verlaagt de belastbaarheid', 'Die gaat omhoog, want de buurkabels duwen er extra stroom doorheen', 'Die blijft gelijk, want de belastbaarheid volgt uit doorsnede en grondsoort', 'Die blijft gelijk, want de klanten op die kabel vragen niet meer dan eerst'],
           answer: 'Die gaat omhoog, want de warme grond eromheen verlaagt de belastbaarheid',
           hint: 'Belasting vergelijkt de stroom met een grens. Wat bepaalt die grens bij een kabel?',
           why: 'Belasting is de stroom in % van wat de kabel mag dragen. Belaste kabels ernaast warmen de grond op, dus de kabel raakt zijn eigen warmte slechter kwijt en zijn belastbaarheid daalt. Dezelfde stroom is dan een groter deel.',
@@ -1094,8 +1094,8 @@ export default {
       recall: [
         {
           q: 'Een station heeft één grote trafo en een veel kleinere. Een collega zegt: de grote laat zien hoe sterk het station is, dus de vaste capaciteit is wat die kan dragen. Hoe beoordeel je dat?',
-          options: ['Terecht: de grote is de reserve, dus reken met wat die kan leveren', 'Terecht: de grote doet het meeste werk, dus die bepaalt wat het station aankan', 'Onjuist: op een gewone dag draaien ze samen, dus reken met het vermogen van beide', 'Onjuist: de grote kan zelf uitvallen, dus reken met wat de kleine draagt'],
-          answer: 'Onjuist: de grote kan zelf uitvallen, dus reken met wat de kleine draagt',
+          options: ['Terecht: valt de kleine uit, dan neemt de grote over, dus reken met wat die draagt', 'Terecht: de grote doet het meeste werk, dus die bepaalt wat het station aankan', 'Onjuist: op een gewone dag draaien ze samen, dus reken met het vermogen van beide', 'Onjuist: de grote kan zelf ook uitvallen, dus reken met wat de kleine dan draagt'],
+          answer: 'Onjuist: de grote kan zelf ook uitvallen, dus reken met wat de kleine dan draagt',
           hint: 'Stel je de ene uitval voor die dit station het hardst raakt.',
           why: 'Vaste capaciteit is wat het station levert als het grootste component eruit ligt. Hier kan juist de grote trafo uitvallen, en dan moet de kleine de belasting alleen dragen.',
         },
@@ -2261,7 +2261,7 @@ export default {
       recall: [
         {
           q: 'Twee zonneparken met dezelfde panelen hangen aan één streng. Park A is afgetopt. Park B is aangesloten op het volle piekvermogen en regelt op verzoek terug, tegen vergoeding. Op een heldere middag heeft de streng ruimte over. Wat gebeurt er?',
-          options: ['Beide leveren volop, want terugregelen speelt pas als het net vol zit', 'Beide blijven begrensd, want zo’n afspraak geeft een park vooraf een plafond', 'A levert volop, terwijl B wacht, want B mag pas invoeden na een verzoek', 'B levert volop, terwijl A begrensd blijft, want de grens van A staat vast'],
+          options: ['Beide leveren volop, want terugregelen speelt pas als het net vol zit', 'Beide blijven begrensd, want zo’n afspraak geeft een park vooraf een vast plafond', 'A levert volop, terwijl B wacht, want B mag pas invoeden na een verzoek', 'B levert volop, terwijl A begrensd blijft, want de grens van A staat vast'],
           answer: 'B levert volop, terwijl A begrensd blijft, want de grens van A staat vast',
           hint: 'Bedenk wanneer elk van de twee regelingen effect heeft.',
           why: 'Aftoppen is een vaste vorm van terugregelen: de kleinere aansluiting houdt park A ook tegen als de streng ruimte heeft. Park B regelt terug als erom gevraagd wordt, dus bij ruimte op de streng kan het volop leveren.',
