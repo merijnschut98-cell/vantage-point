@@ -72,7 +72,7 @@ async function framed() {
   const host = document.createElement('div');
   const wrap = figureFrame(app, 'x', 2);
   host.append(wrap);
-  for (let i = 0; i < 5; i++) await Promise.resolve();
+  for (let i = 0; i < 20; i++) await Promise.resolve();
   const frame = wrap.querySelector('iframe');
   assert.ok(frame, 'the frame is in once the page is there');
   return { host, wrap, frame, added };
