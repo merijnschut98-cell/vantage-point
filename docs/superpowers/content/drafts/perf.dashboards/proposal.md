@@ -97,7 +97,7 @@ Nothing moves or changes in these modules. This module links to them.
 | `pm.portfolio.boardroom`, `pm.close.report` | the one-page paper, answer first, handling questions | B4 Expert stays with the chart and its message and links for the paper and the meeting |
 | `pm.devops.metricsuse` | whether team numbers belong on a board dashboard | linked from B1 Expert |
 
-### Shared borders (the same text in `perf.data`, `perf.variation` and `perf.dashboards`)
+### Shared borders (the same text in all six proposals from `perf.data` to `perf.conversation`)
 
 Each question has one lesson that teaches it. The neighbours use one line and a link.
 
@@ -118,6 +118,13 @@ Each question has one lesson that teaches it. The neighbours use one line and a 
 | What does this number hide, in one sentence? | `perf.kpis.dictionary`, "The check before the board" | `perf.data.blindspot` and `perf.dashboards.story` link |
 | What do you do with a red number? | `perf.dashboards.board` part 2, the rule below | `perf.variation.signals` part 3 links; `perf.variation.threshold` teaches the action line and the one serious case |
 | What can you stop? | a number: `perf.kpis.prune`; a form: `perf.data.burden`; a dashboard: `perf.dashboards.owner`; a wall board: `perf.dashboards.alive` | each keeps to its own case |
+| Why does nobody say it is going wrong, and how do you ask? | `perf.behaviour.hidden`, `askred` | `perf.rhythm.triage` sees that nothing goes up and links; `perf.conversation` starts when the number is on the table |
+| How should a manager react to red? | `perf.conversation.coach` | your own reaction is in `pm.lead.safety`; `perf.behaviour.askred` and `blame` link |
+| Is it safe enough to start measuring here? | `perf.behaviour.blame` | `perf.dashboards.owner` covers who becomes visible to whom; `perf.goals.wiglast` keeps its scoreboard case |
+| What does a target or a ranking do to people? | `perf.behaviour.gaming`, `campbell` | `perf.dashboards.owner`, `perf.goals.okrpay` and `perf.variation.smallcounts`: one line each |
+| Did an action help? | `perf.variation.regress` | `perf.rhythm.followup` asks it for every closed action and links |
+| Someone did not keep an agreement | `perf.conversation.promise` | `perf.rhythm.followup` judges the list, not the person; `leadstart` and `perf.goals.wiglast`: one line |
+| What do you say when a number is red but there is no signal? | `perf.conversation.dialogue` | the rule itself stays in `perf.dashboards.board` part 2 |
 
 **The rule for red.**
 - *One serious case,* such as a safety incident, is always looked into, red or not.

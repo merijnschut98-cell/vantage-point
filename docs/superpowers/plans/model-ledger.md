@@ -853,3 +853,10 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | revision of 3 perf proposals | opus | 51 | 8 min | 275k | 6 findings left after re-review |
 | 2026-12-22 | re-review of 3 perf proposals | opus | n/a | n/a | n/a | exact replacement text given |
 | 2026-12-22 | re-review of 3 perf proposals (usage) | opus | 37 | 4 min | 220k | see line above |
+| 2026-12-22 | proposals rhythm, behaviour, conversation | opus | 95 | 9 min | 212k | done, review pending |
+| 2026-12-22 | fix security T10 round 1 | sonnet | 10 | 8 min | 146k | fixed, re-review pending |
+| 2026-12-22 | fix rounds bank eng (2 commits) | sonnet | 20 | 15 min | 181k | re-review pending |
+| 2026-12-22 | fix rounds bank pm (2 commits) | sonnet | 25 | 13 min | 223k | re-review pending |
+| 2026-12-22 | review rhythm, behaviour, conversation | opus | 44 | 5 min | 309k | 12 important findings, exact text |
+| 2026-12-22 | re-review security T10 | opus | 4 | 1 min | 214k | approved |
+| 2026-12-22 | re-review bank eng | sonnet | 10 | 1 min | 139k | 4 wording points |
