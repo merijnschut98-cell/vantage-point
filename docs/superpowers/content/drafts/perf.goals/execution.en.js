@@ -10,7 +10,7 @@ export default {
       pre: [
         {
           q: 'A team agrees on an important improvement in January. In March nobody has worked on it. What is the most likely reason?',
-          options: ['The team did not understand what was agreed', 'Urgent daily tasks took the time and attention', 'The improvement was written down in too few words', 'Nobody had been sent on a course about it first'],
+          options: ['The team did not understand what was agreed', 'Urgent daily tasks took the time and attention', 'The improvement was not ambitious enough to interest people', 'Nobody had been sent on a course about it first'],
           answer: 'Urgent daily tasks took the time and attention',
           why: '4DX calls that daily work the whirlwind. It is needed, and it easily crowds out anything new.',
         },
@@ -20,8 +20,8 @@ export default {
           id: 'whirlwind',
           title: 'The whirlwind',
           teach: [
-            '4DX stands for The 4 Disciplines of Execution, a book by McChesney, Covey and Huling (2012, second edition 2021). Its starting point is the whirlwind: all the energy a team needs just to keep the work running. The disciplines are not for managing that. They protect one improvement in the middle of it.',
-            'The four are: focus on the wildly important, act on the lead measures, keep a compelling scoreboard, and create a cadence of accountability.\n\n4DX is a practitioner method. When this lesson was written we found no independent test of it as a whole.',
+            '4DX stands for The 4 Disciplines of Execution, a book by McChesney, Covey and Huling (2012; revised edition 2021, with Walker and Thele). Its starting point is the whirlwind: all the energy a team needs just to keep the work running. The disciplines are not for managing that. They protect one improvement in the middle of it.',
+            'The four are: focus on the wildly important, act on the lead measures, keep a compelling scoreboard, and create a cadence of accountability.\n\n4DX is a practitioner method. When this lesson was written we found no independent controlled test of it as a whole.',
           ],
           why: [
             'Urgent work shouts and important work waits. A method that ignores this asks people to do the new thing in time they do not have.',
@@ -65,7 +65,7 @@ export default {
           id: 'board',
           title: 'Board and rhythm',
           teach: [
-            'The team keeps a scoreboard that shows the lead and lag measures, so it can see at a glance whether it is winning. At least once a week it meets briefly about the WIG only. Each member reports on last week’s promise, looks at the board and makes a new one.',
+            'The team keeps a scoreboard that shows the lead and lag measures, so it can see at a glance whether it is winning. At least once a week it meets briefly about the WIG only: each member makes a promise and reports on it the next time.',
           ],
           why: [
             'Without a board nobody knows the score. Without a fixed moment the whirlwind takes the week, and the promise is forgotten.',
@@ -83,9 +83,9 @@ export default {
       said: 'What you hear in projects: “We agreed this months ago. When were we supposed to do it?”',
       recall: [
         {
-          q: 'What does 4DX mean by the whirlwind?',
-          options: ['A sudden crisis that stops the whole plant for a while', 'The daily work needed just to keep things running', 'The pile of new ideas that managers bring back', 'The confusion in the first weeks of a change'],
-          answer: 'The daily work needed just to keep things running',
+          q: 'A bakery starts 4DX. Which of these belongs to its whirlwind?',
+          options: ['A fire that stops the whole bakery for a week or more', 'Getting today’s orders baked and out of the door', 'The new ideas the owner brings back from a trade fair in spring', 'The confusion while the staff learn to use a brand new oven'],
+          answer: 'Getting today’s orders baked and out of the door',
           why: 'It is normal work, not a crisis. It is necessary, and it competes with every improvement.',
         },
         {
@@ -98,7 +98,7 @@ export default {
         },
         {
           q: 'What does a lead measure add to a lag measure?',
-          options: ['It proves afterwards that the goal was really met for good', 'It shows in time something the team can still act on', 'It replaces the goal once the team has started work', 'It ranks the team members by how hard they worked'],
+          options: ['It proves afterwards that the goal was met', 'It shows in time something the team can still act on', 'It replaces the goal as soon as the team has begun working', 'It sets a tighter target for the same result every week'],
           answer: 'It shows in time something the team can still act on',
           why: 'The lag says how it ended. The lead comes earlier and should both predict the lag and be within reach.',
         },
@@ -172,7 +172,7 @@ export default {
       pre: [
         {
           q: 'A team starts 4DX. Its leader wants to announce the goal, the measures and the board in one email. What is the main risk?',
-          options: ['The email will be too long to read on a phone', 'The team treats it as the leader’s project, not theirs', 'The measures will be out of date before the team can begin', 'Other teams will copy the board without asking'],
+          options: ['The email will be too long to read on a phone', 'The team treats it as the leader’s project, not theirs', 'The measures will be out of date before the team can begin', 'The goal counts for less without a formal sign-off'],
           answer: 'The team treats it as the leader’s project, not theirs',
           why: 'People who help choose the measures and draw the board have more reason to act on them.',
         },
@@ -242,11 +242,11 @@ export default {
       said: 'What you hear in projects: “What exactly are you going to do before next Tuesday?”',
       recall: [
         {
-          q: 'Which question is best for helping a team choose its WIG?',
+          q: 'A dispatch team hesitates between late trucks and slow paperwork. Which question helps it best to choose its WIG?',
           kind: 'best',
-          options: ['Which of our tasks takes up the most hours at this moment?', 'If the rest held steady, where would a change count most?', 'What did the other teams pick as their goal this year?', 'Which goal are we surest to reach without extra effort?'],
-          answer: 'If the rest held steady, where would a change count most?',
-          close: 'Which of our tasks takes up the most hours at this moment?',
+          options: ['“Which of those two jobs takes up most of our hours now?”', '“If all else stayed put, which fix would customers feel most?”', '“Which goal did the warehouse team pick for itself this year?”', '“Which of the two can we finish without extra effort?”'],
+          answer: '“If all else stayed put, which fix would customers feel most?”',
+          close: '“Which of those two jobs takes up most of our hours now?”',
           why: 'It looks for impact. Hours spent show where the whirlwind is, not where change matters.',
         },
         {
@@ -288,7 +288,7 @@ export default {
         },
         {
           q: 'Halfway through the session someone raises a machine that broke this morning. What do you do?',
-          options: ['Solve it now, since the whole team is present anyway', 'Note it for the daily meeting and carry on', 'End the session and start again the week after', 'Add the machine to the scoreboard as a third measure'],
+          options: ['Solve it now, since the whole team is present anyway', 'Note it for the daily meeting and carry on', 'End the session and start again the week after', 'Spend the session on it and catch up next week'],
           answer: 'Note it for the daily meeting and carry on',
           why: 'It matters, and it belongs to the whirlwind. The session stays on the WIG.',
         },
@@ -330,8 +330,8 @@ export default {
       pre: [
         {
           q: 'A process has a recurring fault and nobody knows its cause. A manager proposes 4DX with two lead measures. What is the main problem?',
-          options: ['A fault can never be written as from X to Y', 'Nobody yet knows which actions would predict it', 'The team would need three measures for a fault', 'A scoreboard may only ever show good news to a team'],
-          answer: 'Nobody yet knows which actions would predict it',
+          options: ['A fault can never be written as from X to Y', 'The actions that would predict it are still a guess', 'A fault belongs to maintenance and not to a WIG', 'The goal should first be split over several more teams'],
+          answer: 'The actions that would predict it are still a guess',
           why: 'Without a known cause a lead measure is a guess. Find the cause first, for example with an A3.',
         },
       ],
@@ -340,7 +340,7 @@ export default {
           id: 'fit',
           title: 'Which team, which goal',
           teach: [
-            'Our advice: 4DX fits when the gap is known, the team has a good idea which actions drive it, and it controls those actions. The authors ask for about 80 percent control.\n\nIt fits badly when the cause is unknown (start with an A3), when the method is new (a learning goal first) or when another department holds the levers.',
+            'Our advice: 4DX fits when the gap is known, the team has a good idea which actions drive it, and it controls those actions. The authors ask for at least 80 percent control.\n\nIt fits badly when the cause is unknown (start with an A3), when the method is new (a learning goal first) or when another department holds the levers.',
           ],
           why: [
             'A weekly promise only helps if keeping it moves the goal. Otherwise the team works faithfully on the wrong thing.',
@@ -365,7 +365,7 @@ export default {
             'Think of a family that plans a move. The daily shopping talk is one thing, the Sunday half hour about the move another.',
             'Think of a choir preparing one concert. The conductor picks the programme, and each section decides how to practise its part.',
           ],
-          ask: ['r1'],
+          ask: ['r1', 'c1'],
         },
         {
           id: 'theory',
@@ -382,7 +382,7 @@ export default {
             'Think of a step counter. Seeing your own count, and telling a friend, may keep you going. That does not prove a particular app works.',
             'Think of a driving lesson. “Brake earlier” helps. “You are a bad driver” turns your mind to yourself instead of the road.',
           ],
-          ask: ['r2', 'c1'],
+          ask: ['r2'],
         },
         {
           id: 'count',
@@ -425,13 +425,13 @@ export default {
         },
         {
           q: 'What can you fairly say about research and a 4DX scoreboard?',
-          options: ['Many experiments have shown that 4DX scoreboards raise results', 'Recording and sharing progress helps; 4DX itself is untested', 'Any feedback helps, so a bigger board will help even more', 'There is no research at all on anything a scoreboard does'],
-          answer: 'Recording and sharing progress helps; 4DX itself is untested',
+          options: ['Many experiments have shown that 4DX scoreboards raise results', 'Noting progress helps; 4DX as a whole lacks a controlled test', 'Any feedback helps, so a bigger board will help even more', 'There is no research at all on anything a scoreboard does'],
+          answer: 'Noting progress helps; 4DX as a whole lacks a controlled test',
           why: 'The findings are about monitoring, goals and feedback in general. Some feedback even lowers performance.',
         },
         {
           q: 'A lead measure is at target for weeks, the lag measure has not moved. What do you check first?',
-          options: ['Whether the board is large and colourful enough to be noticed', 'Whether the action is done properly and drives the result', 'Whether the lag measure can be swapped for an easier one', 'Whether the team has made enough promises each week'],
+          options: ['Whether the target for the action should be set higher', 'Whether the action is done properly and drives the result', 'Whether the lag measure can be swapped for an easier one', 'Whether the team has made enough promises each week'],
           answer: 'Whether the action is done properly and drives the result',
           why: 'Also allow for the delay. A count can be full while the work behind it is thin or beside the point.',
         },
@@ -445,20 +445,20 @@ export default {
           why: 'A daily meeting and a clear goal help rather than hinder.',
         },
         {
-          q: 'Match each situation to what you would do first.',
+          q: 'Match each situation to where the WIG work should go.',
           kind: 'match',
           pairs: [
-            ['Seal leaks, reason unclear', 'Work it through on an A3'],
-            ['New software, nobody knows it yet', 'Set a learning goal'],
-            ['Changeovers long, crew knows why', 'Start a WIG with the shift'],
-            ['Three departments, one breakthrough', 'Run catchball between levels'],
+            ['Daily meeting follows the goal well', 'Add just the weekly promise'],
+            ['Plant breakthrough on lead time', 'Make the WIG the team’s share'],
+            ['Leaders write all goals for every crew', 'Set the highest, veto when needed'],
+            ['Morning stand-up always overruns', 'Give the improvement its own slot'],
           ],
-          why: 'Unknown cause, unknown method, known driver and a goal across levels each ask for something else.',
+          why: 'Use what already works, link to the line above, leave teams their choice and protect the time.',
         },
         {
           q: 'A board shows each operator’s name with a red or green dot. What is the best advice?',
           kind: 'best',
-          options: ['Keep it, since seeing names on a board makes people try harder', 'Show the team’s measures about the work, without a ranking', 'Keep the dots and add a weekly prize for the greenest one', 'Take the board away, since any visible score does harm'],
+          options: ['Keep it, since seeing names on a board makes people try harder', 'Show the team’s measures about the work, without a ranking', 'Keep the dots and add a weekly prize for the greenest of all', 'Take the board away, since any visible score does harm'],
           answer: 'Show the team’s measures about the work, without a ranking',
           close: 'Take the board away, since any visible score does harm',
           why: 'Feedback that points at the person can backfire. A team score about the work keeps the benefit of seeing progress.',
@@ -501,7 +501,7 @@ export default {
       pre: [
         {
           q: 'A director starts reading team scoreboards aloud and asking who is to blame for red. What is likely to happen over time?',
-          options: ['Teams will set bolder goals to impress the director', 'Teams learn to make the board look safe', 'Teams will meet more often than the method asks', 'Teams will ask for the director at every session'],
+          options: ['Teams will set bolder goals to impress the director', 'Teams learn to make the board look safe', 'Teams will meet more often than the method asks', 'Teams will work harder, and red will slowly turn green'],
           answer: 'Teams learn to make the board look safe',
           why: 'Easier goals, kinder counting or late updates are all ways to avoid red. The board then stops informing anyone.',
         },
@@ -511,13 +511,16 @@ export default {
           id: 'blame',
           title: 'The board as a pillory',
           teach: [
-            'A scoreboard is meant to help a team see whether its bet works. Used to shame, it invites safe goals and pretty numbers.\n\nFor a missed promise, the authors’ own example starts by showing respect, then says why the promise matters and helps the person catch up. Our advice for leaders: ask what got in the way before asking who.',
+            'A scoreboard is meant to help a team see whether its bet works. Used to shame, it can invite safe goals and pretty numbers. That is Campbell’s warning (1979, module on behaviour): the more a number decides what happens to people, the more it gets bent. Kluger and DeNisi found that feedback works less well the more it turns attention to the person.',
+            'For a missed promise, the authors’ own example starts by showing respect, then says how much the person’s part matters to the team, and asks them to catch up next week. Our advice for leaders: ask what got in the way before asking who.',
           ],
           why: [
             'People protect themselves. If red costs them, the organisation loses the early warning it built the board for.',
+            'A missed promise is the moment the team learns what honesty costs. Respect first keeps the next report honest.',
           ],
           simpler: [
             'Think of bathroom scales at home. If every gain starts a quarrel, people stop stepping on them, and then nobody knows.',
+            'Think of a friend who forgot to bring something. “We were counting on you, can you bring it tomorrow?” works better than a scolding.',
           ],
           ask: ['r0', 'c0'],
         },
@@ -547,21 +550,21 @@ export default {
           simpler: [
             'Think of teaching a child to cycle. Holding the saddle helps at the start. The lesson has only really worked once you dare to let go.',
           ],
-          ask: ['r2', 'c1'],
+          ask: ['r2', 'c2'],
         },
         {
           id: 'proof',
           title: 'Honest about the evidence',
           teach: [
-            'FranklinCovey, which sells 4DX, calls it a set of proven practices and publishes results from its own clients. Those show what some clients reported, not what would have happened without it, or how many tries failed.\n\nWe found no independent controlled study of 4DX as a whole. Research supports some of its habits, such as monitoring progress and clear goals.',
+            'FranklinCovey, which sells 4DX, calls it a set of proven practices that work “successfully every time”, and publishes results from its own clients. Those show what some clients reported, not what would have happened without it, or how many tries failed.\n\nWe found no independent controlled study of 4DX as a whole. Research supports some of its habits, such as monitoring progress and clear goals.',
           ],
           why: [
             'A sceptical manager may ask. An exact answer keeps your credibility, and lets the client treat the start as a trial.',
           ],
           simpler: [
-            'Think of a gym that shows before-and-after photos of members. They are real people, and you do not see those who quit.',
+            'Think of a gym that shows before-and-after photos of members. They are real people with real results, but you do not see those who quit.',
           ],
-          ask: ['r3'],
+          ask: ['r3', 'c1'],
         },
         {
           id: 'buy',
@@ -581,16 +584,16 @@ export default {
             ask: 'What do you do before agreeing?',
             reveal: 'Look first at the lag measures behind the green boards. Ask teams privately what happens to someone who reports red. Cut back to one or two WIGs, and let leaders run their own sessions for some weeks. Say that a roll-out now would copy these habits, and agree what you must see before the second site starts.',
           },
-          ask: ['r4', 'c2'],
+          ask: ['r4'],
         },
       ],
       said: 'What you hear in projects: “The boards are all green, so why do we still miss the year target?”',
       recall: [
         {
-          q: 'A team reports a missed promise. What is the best first reaction of the leader?',
+          q: 'A team member reports a missed promise. What is the best first reaction of the leader?',
           kind: 'best',
-          options: ['“Who else was supposed to make very sure that this happened?”', '“What got in the way, and what would help you this week?”', '“No problem at all, promises are only meant as a guide.”', '“I will note it down for your next performance review.”'],
-          answer: '“What got in the way, and what would help you this week?”',
+          options: ['“Who else was supposed to make very sure that this happened?”', '“Something must have blocked it; what would make this week work?”', '“No problem at all, promises are only meant as a guide.”', '“I will note it down for your next performance review.”'],
+          answer: '“Something must have blocked it; what would make this week work?”',
           close: '“No problem at all, promises are only meant as a guide.”',
           why: 'It keeps the promise serious without making honesty costly. Waving it away empties the session.',
         },
@@ -603,9 +606,9 @@ export default {
           why: 'It hands the leader a real choice and keeps the focus. Quoting a rule ends the talk without solving it.',
         },
         {
-          q: 'Which plan gives the weekly session the best chance after you leave?',
-          options: ['You keep chairing and join by video once a month', 'The leader chairs early on, with a coach and a review date', 'The board is made digital, so reminders go out by themselves', 'The site director attends every session of every team'],
-          answer: 'The leader chairs early on, with a coach and a review date',
+          q: 'You coach team leader Nadia and leave in June. Which plan gives her weekly session the best chance?',
+          options: ['You chair until June and she takes over on your last day', 'She chairs from week two, you coach, and you both judge in May', 'The board goes digital, so that reminders reach people by themselves', 'The site director sits in on every session once you have left'],
+          answer: 'She chairs from week two, you coach, and you both judge in May',
           why: 'Ownership moves while help is still there. Reminders and visitors do not replace the leader.',
         },
         {
@@ -617,10 +620,10 @@ export default {
           why: 'The cases may well be true. They do not show what the method caused, or what happened where it failed.',
         },
         {
-          q: 'Which question tests best whether a client has thought about the cost of 4DX?',
+          q: 'A client says the team’s week is full and still wants 4DX. Which question is best to ask first?',
           kind: 'best',
-          options: ['“Which colour and size should the team boards be?”', '“What will wait or stop so that there is time for this?”', '“Has every manager been given a copy of the book?”', '“Would you like to start in all of your teams on the same day?”'],
-          answer: '“What will wait or stop so that there is time for this?”',
+          options: ['“How many measures will each team board be able to show?”', '“Which job will move or stop to make room for the session?”', '“Has every manager been to the training on the disciplines?”', '“Would you like to start in all of your teams on the same day?”'],
+          answer: '“Which job will move or stop to make room for the session?”',
           close: '“Would you like to start in all of your teams on the same day?”',
           why: 'The hours come from somewhere. If nothing gives way, the whirlwind decides.',
         },
@@ -636,8 +639,8 @@ export default {
         {
           q: 'Which belong in an honest answer about the evidence? Choose all correct answers.',
           kind: 'all',
-          options: ['Some habits have research behind them', 'The whole method lacks independent tests', 'A trial here shows what it does for us', 'The publisher’s cases settle the matter', 'No study means it cannot work'],
-          answers: ['Some habits have research behind them', 'The whole method lacks independent tests', 'A trial here shows what it does for us'],
+          options: ['Some habits have research behind them', 'The whole method lacks controlled tests', 'A small trial here tells us more than the brochure', 'The publisher’s cases settle the matter', 'No study means it cannot work'],
+          answers: ['Some habits have research behind them', 'The whole method lacks controlled tests', 'A small trial here tells us more than the brochure'],
           why: 'A local trial informs without proving much. Seller cases settle nothing, and a missing study is not proof of failure.',
         },
         {
