@@ -176,6 +176,6 @@
     "eng.industry40.twin#r0": "76.5% series availability sum (90% x 85% without a buffer), now: whether a machine standing still behind a full belt is blocked or starved, and where to look",
     "pm.stuck.experiment#r0": "30 calls x 8 minutes = 4 hours typed sum, now: the same kind of sum as a choice, 45 calls x 8 minutes = 6 hours (new numbers so the key is not the 4 hours in the worked example; distractors: calls left out, minutes per call left out, divided by 100)",
     "pm.intake.start#r2": "typed 76.7 hours sum on the wrench from the worked example, now: the same kind of sum as a choice about a jamming label printer (18 min x 5 x 40 = 60 h; distractors: calendar days, three shifts, minutes not converted)",
-    "pm.intake.done#r2": "typed 900 kg saved sum, a copy of the worked example, now: the same kind of sum as a choice with new numbers (40,000 kg, 4.5% to 3.0%, 600 kg; distractors: remaining loss, current loss, points applied to the current loss)"
+    "pm.intake.done#r2": "typed 900 kg saved sum, a copy of the worked example, in a lesson whose cards teach sign-off and not that sum, now: what to propose when the sponsor wants to sign off on a single week (judge several weeks in a row)"
   }
 }

@@ -809,7 +809,7 @@ export default {
           why: 'De takken moeten MECE zijn: geen overlap en samen het hele probleem. Storingen en machineproblemen overlappen, en snelheid en kwaliteit (de andere delen van OEE) zijn niet gedekt. Volgorde en eigenaren kunnen later.',
         },
         {
-          q: 'Lijn 5 haalt 62% OEE, dus 38 punten gaan verloren: storingen 14, langzaam draaien 10, omstellen 9, afkeur 5. Je hebt tijd voor twee takken. Ongeveer welk percentage van het verlies dekken de twee grootste takken samen?',
+          q: 'Lijn 5 haalt 62% OEE, dus 38 punten gaan verloren: storingen 14, langzaam draaien 10, omstellen 9, afkeur 5. Je hebt tijd voor twee takken. Welk percentage van het verlies dekken de twee grootste takken samen ongeveer?',
           options: [
             '24%',
             '39%',
@@ -1276,7 +1276,7 @@ export default {
           why: 'Die geschiedenis vertelt je wat je moet vermijden, en je erkent dat hij het proces beter kent. De andere antwoorden wuiven zijn ervaring weg.',
         },
         {
-          q: 'De labelprinter in de nachtdienst loopt vast en dat kost 18 minuten per dienst; de andere diensten hebben een goede. De lijn draait 5 dagen per week, 40 werkweken per jaar. Hoeveel uur per jaar gaat verloren?',
+          q: 'De labelprinter in de nachtdienst loopt vast en dat kost 18 minuten per dienst; de andere twee diensten hebben een goede. De lijn draait 5 dagen per week, 40 werkweken per jaar. Hoeveel uur per jaar gaat verloren?',
           options: [
             '84 uur',
             '180 uur',
@@ -1490,7 +1490,7 @@ export default {
           why: 'Wensen en aanbod gaan twee kanten op: ook de sponsor zegt wat hij van jou wil. Pas dan wordt het een afspraak in plaats van een bestelling.',
         },
         {
-          q: 'Je vraagt 3 operators voor 3 uur per week, 10 weken lang, plus de ploegleider bij 4 workshops van elk 2 uur. Zelf zit je er 6 uur per week voor. Hoeveel uur van de mensen van de klant vraag je in totaal?',
+          q: 'Je vraagt 3 operators voor 3 uur per week, 10 weken lang, plus de ploegleider bij 4 workshops van elk 2 uur. Zelf ben je er 6 uur per week mee bezig. Hoeveel uur van de mensen van de klant vraag je in totaal?',
           options: [
             '158 uur',
             '90 uur',
@@ -1955,15 +1955,15 @@ export default {
           why: 'Komt het later op tafel, dan wijs je naar de lijst: “Goed idee, het valt buiten scope, dus we ruilen het of de sponsor geeft er tijd bij.” Dat voorkomt scope creep, één redelijk verzoek tegelijk.',
         },
         {
-          q: 'Een bakkerij maakt 40.000 kg per week en daarvan is 4,5% afkeur, zo’n 1.800 kg. Het doel is 3,0% van dezelfde weekoutput. Hoeveel kg afkeur per week scheelt het als je het doel haalt?',
+          q: 'Een magazijn wil de pickfouten terug naar 1%. De sponsor zegt: “Komt week 12 op 1% of minder uit, dan teken ik af.” Wat stel jij voor?',
           options: [
-            '1.200 kg',
-            '600 kg',
-            '27 kg',
-            '1.800 kg',
+            'De beste van een paar weken nemen, want die laat zien wat het team inmiddels kan halen',
+            'Meerdere weken op rij beoordelen, want één week kan goed lijken zonder echte verandering',
+            'Hem op week 12 laten tekenen, want een vooraf gekozen week laat geen ruimte voor toeval',
+            'De testweek kiezen als de cijfers binnen zijn, want dan weet je welke weken normaal waren',
           ],
-          answer: '600 kg',
-          why: '4,5% min 3,0% is 1,5% van 40.000 kg: 600 kg per week. De 1.800 kg is het huidige verlies en 1.200 kg is wat je bij het doel nog afkeurt.',
+          answer: 'Meerdere weken op rij beoordelen, want één week kan goed lijken zonder echte verandering',
+          why: 'Eén week kan door toeval goed uitvallen. Meerdere weken op rij, bijvoorbeeld vier, laten zien dat het niveau standhoudt, en door dit vooraf af te spreken schuift de maatstaf later niet.',
         },
         {
           q: 'De klant zegt: “Zet maar in het doel dat het van 14 naar 8 uur moet, die 14 schat ik zo.” Er is geen meting. Wat doe je?',
@@ -2169,7 +2169,7 @@ export default {
           why: 'Define bevat al een korte planning voor wat je in Measure oplevert. Oorzaken horen bij Analyse, oplossingen en het volledige plan bij Improve, zodra je weet welke kant het opgaat.',
         },
         {
-          q: 'Een consultant werkt 10 weken, 1,5 dag per week, tegen €1.050 per dag. De reiskosten van €800 factureert het bureau apart en tellen hier niet mee. Wat kost de inzet van de consultant?',
+          q: 'Een consultant werkt 10 weken, 1,5 dag per week, tegen €1.050 per dag. Het bureau factureert daarnaast apart €800 reiskosten. Wat kost de tijd van de consultant?',
           options: [
             '€10.500',
             '€15.750',
@@ -2844,7 +2844,7 @@ export default {
           options: [
             '14 maanden',
             '16 maanden',
-            '1,5 maanden',
+            '120 maanden',
             '18 maanden',
           ],
           answer: '18 maanden',

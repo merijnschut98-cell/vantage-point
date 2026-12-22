@@ -128,7 +128,7 @@ export default {
             'The problem, because it is what goes wrong',
             'The goal, because it says what has to change',
             'The symptom, because it is what the customer sees',
-            'A solution the manager has already chosen for it',
+            'A solution that the manager has already chosen himself',
           ],
           answer: 'The symptom, because it is what the customer sees',
           why: 'Late orders are what the customer sees: the symptom. The problem is the cause underneath, for example reservations not linked to the planning; the goal is the measurable difference.',
@@ -1281,7 +1281,7 @@ export default {
           why: 'That history tells you what to avoid, and you acknowledge that he knows the process better. The other answers wave his experience away.',
         },
         {
-          q: 'The label printer on the night shift jams and costs 18 minutes per shift; the other shifts have a good one. The line runs 5 days a week, 40 working weeks a year. How many hours a year are lost?',
+          q: 'The label printer on the night shift jams and costs 18 minutes per shift; the other two shifts have a good one. The line runs 5 days a week, 40 working weeks a year. How many hours a year are lost?',
           options: [
             '84 hours',
             '180 hours',
@@ -1957,15 +1957,15 @@ export default {
           why: 'If it comes up later you point to the list: “Good idea, it is out of scope, so we swap it or the sponsor adds time.” That prevents scope creep, one reasonable request at a time.',
         },
         {
-          q: 'A bakery makes 40,000 kg a week and scraps 4.5% of it, about 1,800 kg. The goal is 3.0% of the same weekly output. How many kg of scrap a week does it save if you reach the goal?',
+          q: 'A warehouse wants picking errors down to 1%. The sponsor says: “If week 12 comes in at 1% or less, I will sign it off.” What do you propose?',
           options: [
-            '1,200 kg',
-            '600 kg',
-            '27 kg',
-            '1,800 kg',
+            'Take the best of several weeks, since that shows what the team is now able to reach',
+            'Judge several weeks in a row, since one week can look good while little has changed',
+            'Let him sign on week 12, since a week fixed in advance leaves no room for chance',
+            'Pick the test week once the results are in, since by then you know which were normal',
           ],
-          answer: '600 kg',
-          why: '4.5% minus 3.0% is 1.5% of 40,000 kg: 600 kg a week. The 1,800 kg is the current loss and 1,200 kg is what is still scrapped at the goal.',
+          answer: 'Judge several weeks in a row, since one week can look good while little has changed',
+          why: 'One week can be good by chance. Several weeks in a row, such as four, show that the level holds, and agreeing this at the start stops the yardstick from moving later.',
         },
         {
           q: 'The client says: “Just put in the goal that it has to go from 14 to 8 hours, I am estimating that 14 off the cuff.” There is no measurement. What do you do?',
@@ -2171,7 +2171,7 @@ export default {
           why: 'Define already holds a short plan for what you deliver in Measure. Causes belong to Analyse, solutions and the full plan to Improve, once you know which way you are going.',
         },
         {
-          q: 'A consultant works 10 weeks, 1.5 days a week, at €1,050 a day. The agency invoices the €800 travel costs separately, so they do not count here. What does the consultant’s input cost?',
+          q: 'A consultant works 10 weeks, 1.5 days a week, at €1,050 a day. The agency also invoices €800 travel costs, separately. What does the consultant’s time cost?',
           options: [
             '€10,500',
             '€15,750',
@@ -2844,7 +2844,7 @@ export default {
           options: [
             '14 months',
             '16 months',
-            '1.5 months',
+            '120 months',
             '18 months',
           ],
           answer: '18 months',
