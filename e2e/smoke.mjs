@@ -3590,7 +3590,6 @@ await step('module screen: open Verspanen from the Engineering list, the intro b
   await clickModuleRow(p, 'Verspanen');
   const ms = p.locator('.module-screen');
   await ms.waitFor();
-  await lookBackLater(p);
   if ((await ms.locator('h1').innerText()).trim() !== 'Verspanen') throw new Error(`title: ${await ms.locator('h1').innerText()}`);
   if ((await ms.locator('.module-en-line').innerText()).trim() !== 'Machining') throw new Error('no English name under the Dutch title');
   if (!/^dingen maken$/i.test((await ms.locator('.module-field').innerText()).trim())) throw new Error('an Engineering module shows its field (Dingen maken)');
