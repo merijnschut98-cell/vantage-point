@@ -675,7 +675,7 @@ export default {
       said: "What engineers say: “Can you turn it on and off? If not, you’ve got a correlation, not a root cause.”",
       recall: [
         {
-          q: "Two fixes went in on the same day, on two lines with about the same output. Defect A used to turn up many times a shift, defect B a few times a month. Neither has been seen for a week. Which reading of that week is right?",
+          q: "Two fixes went in on the same day, on two lines with about the same output. Defect A used to turn up many times a shift, defect B a few times a month. Neither has been seen for a week. How strong is that week as proof that each fix works?",
           options: [
             "As strong for B as for A: both lines have seen about as many parts",
             "Stronger for A than for B: by now you would have seen many more of A",
@@ -856,16 +856,16 @@ export default {
       said: "What engineers say: “Don’t show me the chart, show me the part.”",
       recall: [
         {
-          q: "Final inspection has set aside fifteen cabinet doors. Each has a small dent in the same spot, a hand’s width above the lower hinge hole. Nobody has named a cause yet. What does this pattern suggest?",
+          q: "Final inspection has set aside fifteen cabinet doors, each with a small dent in the same spot above the lower hinge hole. A colleague says: “The hinge drill works right there, so it makes the dent.” What do you say?",
           options: [
-            "A single step or fixture on the route is probably touching them there",
-            "The last machine before the final inspection has most likely made these dents",
-            "Operators on this line are probably being careless with the doors",
-            "These are most likely chance knocks of the kind a busy plant gets",
+            "Not yet: one source is likely, but you have to see on the route which it is",
+            "Agreed: the drill works closest to that spot, so it must be what hits the door",
+            "Not yet: fifteen doors are too few to say that the dents share one source",
+            "Agreed: a dent in the same spot comes from a machine, so handling is ruled out",
           ],
-          answer: "A single step or fixture on the route is probably touching them there",
-          hint: "Think about what has to happen for the same mark to appear again and again.",
-          why: "Knocks that happen by luck land in different places. A mark that keeps returning to one spot points to one place that touches the part there, which you then go and find.",
+          answer: "Not yet: one source is likely, but you have to see on the route which it is",
+          hint: "Compare what has been observed so far with what the colleague concludes.",
+          why: "The same spot points to one source, but it does not say which. A fixture, a rack or a way of holding the door can mark it too, so follow the route and look.",
         },
         {
           q: "What does genchi genbutsu mean?",
@@ -2424,7 +2424,7 @@ export default {
             "Add a week, so that the team can fit the event in around the orders",
             "Let engineers run the days, so that the operators can stay on the line",
             "Arrange cover now, so that the team is off the line during the event",
-            "Free one operator, so that the others can hear about it at shift change",
+            "Free the team on day one, so that they learn the method and then do shifts",
           ],
           answer: "Arrange cover now, so that the team is off the line during the event",
           hint: "Think about what the people in the team have to do on each day of the event.",
@@ -2635,7 +2635,7 @@ export default {
         {
           q: "Orders for a bracket drop, but a walk past the welding cell shows the same pile of parts waiting there as last month. What happens to that pile on the timeline of the map?",
           options: [
-            "It counts as fewer days, as less new work is now sent to welding",
+            "It counts as fewer days, as the customer now takes fewer of these parts",
             "It counts as the same days, as the pile still holds as many parts as before",
             "It counts as more days, as welding now spends longer on these parts",
             "It counts as more days, as the customer now needs longer to use it up",

@@ -675,7 +675,7 @@ export default {
       said: "Wat engineers zeggen: “Kun je het aan- en uitzetten? Zo niet, dan heb je een correlatie, geen grondoorzaak.”",
       recall: [
         {
-          q: "Op dezelfde dag zijn er twee fixes ingevoerd, op twee lijnen met ongeveer dezelfde productie. Fout A kwam vaak meerdere keren per dienst voor, fout B een paar keer per maand. Beide zijn een week niet gezien. Hoe lees je die week?",
+          q: "Op dezelfde dag zijn er twee fixes ingevoerd, op twee lijnen met ongeveer dezelfde productie. Fout A kwam vele keren per dienst voor, fout B een paar keer per maand. Beide zijn een week niet gezien. Hoe sterk is die week als bewijs dat elke fix werkt?",
           options: [
             "Even sterk voor B als voor A: beide lijnen zagen ongeveer evenveel delen",
             "Sterker voor A dan voor B: van A had je er intussen veel meer moeten zien",
@@ -684,7 +684,7 @@ export default {
           ],
           answer: "Sterker voor A dan voor B: van A had je er intussen veel meer moeten zien",
           hint: "Stel je dezelfde week op beide lijnen voor zonder enige fix.",
-          why: "Nul zegt iets als je er anders veel had gezien. Een zeldzame fout kan door toeval een week wegblijven en vraagt dus langer wachten.",
+          why: "Nul zegt iets als je er anders veel had gezien. Bij een zeldzame fout kan een week door toeval rustig zijn, dus moet je langer wachten.",
         },
         {
           q: "Het team claimt de grondoorzaak te hebben gevonden. Welk bewijs overtuigt je het meest?",
@@ -856,16 +856,16 @@ export default {
       said: "Wat engineers zeggen: “Laat me niet de grafiek zien, laat me het deel zien.”",
       recall: [
         {
-          q: "De eindinspectie heeft vijftien kastdeurtjes apart gezet. Elk heeft een kleine deuk op dezelfde plek, een handbreedte boven het onderste scharniergat. Niemand heeft nog een oorzaak genoemd. Waar wijst dit patroon op?",
+          q: "De eindinspectie heeft vijftien kastdeurtjes apart gezet, elk met een kleine deuk op dezelfde plek boven het onderste scharniergat. Een collega zegt: “De scharnierboor werkt precies daar, dus die maakt de deuk.” Wat zeg je?",
           options: [
-            "Waarschijnlijk raakt één bepaalde stap of mal op de route ze op die plek",
-            "De laatste machine vóór de eindinspectie heeft die deuken vermoedelijk gemaakt",
-            "De operators van deze lijn gaan waarschijnlijk slordig met de deurtjes om",
-            "Het zijn vermoedelijk toevallige stoten, gewoon van een drukke fabriek",
+            "Nog niet: één bron is waarschijnlijk, maar welke dat is moet je op de route zien",
+            "Eens: de boor werkt het dichtst bij die plek, dus die zal het deurtje raken",
+            "Nog niet: vijftien deurtjes zijn te weinig om van één gezamenlijke bron te spreken",
+            "Eens: een deuk op dezelfde plek komt van een machine, dus hanteren valt af",
           ],
-          answer: "Waarschijnlijk raakt één bepaalde stap of mal op de route ze op die plek",
-          hint: "Bedenk wat er moet gebeuren om steeds opnieuw dezelfde plek te krijgen.",
-          why: "Toevallige stoten komen op verschillende plekken terecht. Een beschadiging die steeds op één plek zit, wijst op één punt dat het deel daar raakt. Dat ga je dan zoeken.",
+          answer: "Nog niet: één bron is waarschijnlijk, maar welke dat is moet je op de route zien",
+          hint: "Vergelijk wat er tot nu toe is gezien met wat de collega concludeert.",
+          why: "Dezelfde plek wijst op één bron, maar zegt niet welke. Ook een mal, een rek of de manier van vastpakken kan die plek raken. Volg dus de route en ga kijken.",
         },
         {
           q: "Wat betekent genchi genbutsu?",
@@ -2427,7 +2427,7 @@ export default {
             "Neem een week extra, zodat het team het tussen de orders door kan doen",
             "Laat engineers de dagen doen, zodat de operators aan de lijn blijven",
             "Regel nu al vervanging, zodat het team tijdens het event van de lijn is",
-            "Maak één operator vrij, zodat de anderen het bij de wissel van de ploeg horen",
+            "Maak het team dag één vrij, zodat ze de methode leren en daarna weer draaien",
           ],
           answer: "Regel nu al vervanging, zodat het team tijdens het event van de lijn is",
           hint: "Bedenk wat de teamleden op elke dag van het event moeten doen.",
@@ -2638,12 +2638,12 @@ export default {
         {
           q: "De orders voor een beugel dalen, maar bij de lascel ligt nog dezelfde stapel delen te wachten als vorige maand. Wat gebeurt er met die stapel op de tijdlijn van de kaart?",
           options: [
-            "Het telt als minder dagen, want er gaat nu minder nieuw werk naar het lassen",
+            "Het telt als minder dagen, want de klant neemt nu minder van deze delen af",
             "Het telt als evenveel dagen, want in de stapel liggen nog even veel delen",
-            "Het telt als meer dagen, want het lassen doet nu langer over een afzonderlijk deel",
-            "Het telt als meer dagen, want de klant doet er langer over om die op te maken",
+            "Het telt als meer dagen, want het lassen heeft nu meer tijd nodig voor deze delen",
+            "Het telt als meer dagen, want de klant heeft langer nodig om die te gebruiken",
           ],
-          answer: "Het telt als meer dagen, want de klant doet er langer over om die op te maken",
+          answer: "Het telt als meer dagen, want de klant heeft langer nodig om die te gebruiken",
           hint: "Kijk hoe een stapel delen op de kaart in tijd wordt omgerekend.",
           why: "Voorraaddagen zijn de stapel afgezet tegen wat de klant per dag afneemt. Bij dezelfde stapel en minder vraag lopen de dagen en de productiedoorlooptijd op.",
         },
