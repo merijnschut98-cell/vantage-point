@@ -889,3 +889,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | re-review target | sonnet | 7 | 1 min | 297k | 1 important, 4 minor |
 | 2026-12-22 | review draft talk | opus | 30 | 6 min | 280k | 15 important, rules for later topics |
 | 2026-12-22 | talk fixes | sonnet | 9 | 2 min | 134k | in re-review |
+| 2026-12-22 | v767 review: back to the guess, look-back button, singular level | sonnet | 9 | 39 s | 126k | accepted (approved, no findings to fix) |

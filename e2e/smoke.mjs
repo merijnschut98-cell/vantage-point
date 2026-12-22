@@ -3350,7 +3350,11 @@ await step('module screen: open Verspanen from the Engineering list, the intro b
   // Order: title, intro block, continue, topics (UI phase 5, F8: the next step right under the intro).
   const tops = await ms.evaluate((el) => ['.module-screen-title', '.module-intro', '.module-continue', '.topics'].map((q) => el.querySelector(q).getBoundingClientRect().top));
   if (!(tops[0] < tops[1] && tops[1] < tops[2] && tops[2] < tops[3])) throw new Error(`order: ${tops}`);
-  await onePrimary(p, 'module screen');
+  // The look back is up (every Basis lesson passed): its button is the one filled one; Later gives that back to Verder.
+  await onePrimary(p, 'module screen with the look back');
+  if (!(await ms.locator('.look-back-open.btn-primary').count())) throw new Error('the look back does not hold the filled button');
+  await ms.locator('.look-back-later').click();
+  await onePrimary(p, 'module screen after Later');
   const cont = ms.locator('.btn-primary.module-continue');
   if ((await cont.innerText()).trim() !== 'Verder: Draaien · Gevorderd') throw new Error(`continue: ${await cont.innerText()}`);
   if ((await cont.boundingBox()).height < 44) throw new Error('continue under 44 px');
