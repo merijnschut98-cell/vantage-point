@@ -3313,14 +3313,14 @@ export default {
         {
           "q": "In een projectoverleg zei je dat de livegangdatum moeilijk haalbaar lijkt. De directeur reageert scherp, waar haar team bij zit: “Die datum staat. We hebben dit goed gepland.” Hoe reageer je?",
           "options": [
-            "Meteen en stevig antwoorden, en vragen of je dit later samen kunt bekijken",
-            "Rustig en zacht antwoorden, en vragen of je dit later samen kunt bekijken",
-            "Rustig en zacht antwoorden, en nu meteen je cijfers met haar doornemen",
-            "Meteen en stevig antwoorden, en nu je cijfers met haar en het team doornemen"
+            "Meteen en stevig antwoorden, en vragen of jullie dit later onder vier ogen kunnen bespreken",
+            "Rustig en zacht antwoorden, en vragen of jullie dit later onder vier ogen kunnen bespreken",
+            "Rustig en zacht antwoorden, en nu je cijfers met haar doornemen, met haar hele team erbij",
+            "Meteen en stevig antwoorden, en nu je cijfers met haar doornemen, met haar hele team erbij"
           ],
-          "answer": "Rustig en zacht antwoorden, en vragen of je dit later samen kunt bekijken",
+          "answer": "Rustig en zacht antwoorden, en vragen of jullie dit later onder vier ogen kunnen bespreken",
           "hint": "Bedenk hoe dit voor haar voelt nu haar team meekijkt.",
-          "why": "Ze heeft haar standpunt al uitgesproken waar haar team bij zit; een tweede ronde in de kamer laat haar het alleen verdedigen. Een rustig, zacht antwoord komt over als zelfvertrouwen, en onder vier ogen kan ze je zorg opnemen zonder gezichtsverlies."
+          "why": "Ze heeft haar standpunt al uitgesproken waar haar team bij zit; in een tweede ronde in de kamer gaat ze het alleen maar verdedigen. Een rustig, zacht antwoord komt over als zelfvertrouwen, en onder vier ogen kan ze je zorg opnemen zonder gezichtsverlies."
         },
         {
           "q": "Je weerlegt de directeur in de stuurgroep met harde cijfers, voor het oog van iedereen. De cijfers kloppen. Wat is het risico?",
