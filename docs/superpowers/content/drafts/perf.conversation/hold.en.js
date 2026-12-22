@@ -620,7 +620,7 @@ export default {
           id: 'chase',
           title: 'You chase everyone',
           teach: [
-            'In this lesson you are a junior Lean consultant at a client. You guide a team; you are not their boss and one day you leave.\n\nAs long as you chase everyone, nobody has to hold each other to anything. In Leading people (Team dynamics) that is a sign that team members do not hold each other to it.',
+            'In this lesson you are a junior Lean consultant at a client. You guide a team; you are not their boss and one day you leave.\n\nAs long as you chase everyone, nobody has to hold each other to anything. Leading people (Team dynamics) lists it as a warning sign: only the consultant chases missed actions.',
             'You usually do it with good intentions: it has to happen. In practice, though, the team learns that you guard the agreements. In group tasks people often do less when nobody sees their share. A name everyone can see helps against that.',
           ],
           why: [
@@ -688,7 +688,7 @@ export default {
           id: 'back',
           title: 'A step back',
           teach: [
-            'Tell the team lead beforehand that you will stop reminding, and ask whether he takes over. Then really stop. Something will be left lying once. Let the team see and solve it.',
+            'Tell the team lead beforehand that you will stop reminding, and ask whether he takes over. Then really stop. Something will be left lying once. Let the team see and solve it. If the team lead skips his question once, do not ask it yourself, but talk with him one-to-one.',
             'In danger you do not wait: go straight to the supervisor on the floor. Danger means that someone can get hurt. If the client risks serious harm, tell the team lead. How to keep the action list itself short is in the lesson “Actions that really close”.',
           ],
           why: [

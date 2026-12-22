@@ -620,7 +620,7 @@ export default {
           id: 'chase',
           title: 'Jij zit iedereen achterna',
           teach: [
-            'In deze les ben je junior Lean-consultant bij een klant. Je begeleidt een team; jij bent niet hun baas en je vertrekt een keer.\n\nZolang jij iedereen achterna zit, hoeft niemand elkaar aan te spreken. In Mensen leiden (Teamdynamiek) is dat een teken dat teamleden elkaar niet aanspreken.',
+            'In deze les ben je junior Lean-consultant bij een klant. Je begeleidt een team; jij bent niet hun baas en je vertrekt een keer.\n\nZolang jij iedereen achterna zit, hoeft niemand elkaar aan te spreken. Mensen leiden (Teamdynamiek) noemt het als herkenningsteken: alleen de consultant loopt achter gemiste acties aan.',
             'Meestal doe je dit uit goede wil: het moet toch gebeuren. In de praktijk leert het team zo dat jij de afspraken bewaakt. In groepstaken doen mensen vaak minder als niemand hun aandeel ziet. Een naam die iedereen ziet, helpt daartegen.',
           ],
           why: [
@@ -688,7 +688,7 @@ export default {
           id: 'back',
           title: 'Een stap terug',
           teach: [
-            'Zeg vooraf tegen de teamleider dat je ophoudt met herinneren, en vraag of hij het overneemt. Stop dan echt. Er zal een keer iets blijven liggen. Laat het team dat zelf zien en oplossen.',
+            'Zeg vooraf tegen de teamleider dat je ophoudt met herinneren, en vraag of hij het overneemt. Stop dan echt. Er zal een keer iets blijven liggen. Laat het team dat zelf zien en oplossen. Slaat de teamleider zijn vraag een keer over, stel die dan niet zelf, maar praat onder vier ogen met hem.',
             'Bij gevaar wacht je niet: ga meteen naar de leidinggevende op de vloer. Gevaar betekent dat iemand gewond kan raken. Dreigt er grote schade voor de klant, meld dat dan aan de teamleider. Hoe je de actielijst zelf kort houdt, staat in de les “Acties die echt dicht gaan”.',
           ],
           why: [
@@ -751,8 +751,8 @@ export default {
         },
         {
           q: 'Hij zegt: “En als er dan iets misgaat?” Wat zeg je nu?',
-          options: ['“Dat is dan voor de afdeling zelf, ik ben er tegen die tijd niet meer.”', '“Dan neem ik de acties weer over, maak je daar niet druk om.”', '“Je ziet het op het bord. Bij gevaar haal ik de leiding op de vloer.”', '“Dat gaat niet gebeuren, het team kan die acties heus wel dragen en ik zie het wel.”'],
-          answer: '“Je ziet het op het bord. Bij gevaar haal ik de leiding op de vloer.”',
+          options: ['“Dat is dan voor de afdeling zelf, ik ben er tegen die tijd niet meer.”', '“Dan neem ik de acties weer over, maak je daar niet druk om.”', '“Je ziet het op het bord. Bij gevaar ga ik naar de leidinggevende op de vloer.”', '“Dat gaat niet gebeuren, het team kan die acties heus wel dragen en ik zie het wel.”'],
+          answer: '“Je ziet het op het bord. Bij gevaar ga ik naar de leidinggevende op de vloer.”',
           why: 'Wegwuiven of alles beloven lost zijn zorg niet op. Zeg wat hij wel kan zien en wanneer jij toch ingrijpt.',
         },
         {
