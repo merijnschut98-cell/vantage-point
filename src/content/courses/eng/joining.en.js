@@ -888,11 +888,15 @@ export default {
       said: 'What engineers say: “Don’t just turn up the current. Check the dresser first. If the tips are mushroomed, grown wide and flat, more amps just gives you expulsion: sparks and a weaker weld.”',
       recall: [
         {
-          q: 'The thinnest sheet in a spot-welded joint is 2.25 mm thick. Using the rule of thumb nugget diameter ≥ 4√t, what is the minimum nugget diameter, in mm?',
-          number: 6,
-          tolerance: 0.05,
-          unit: 'mm',
-          why: '√2.25 = 1.5; 4 × 1.5 = 6 mm.',
+          q: 'Your shop’s spot welds have long met the usual rule of thumb for nugget size. Next month you build a part with the same sheets for another carmaker. A colleague says the welds are already approved. What is your view?',
+          options: [
+            'Agreed: the same sheets need no bigger nugget for a different customer',
+            'Agreed: our teardowns proved these welds, whoever buys the part',
+            'Not yet: their minimum may be higher, so hold our nuggets against it',
+            'Not yet: raise the current first, so the nuggets have some size to spare',
+          ],
+          answer: 'Not yet: their minimum may be higher, so hold our nuggets against it',
+          why: '4√t is a common rule of thumb and carmakers differ: some ask for 5√t. Nuggets that passed your limit can be too small under theirs, so check their requirement first. Turning up the current blindly risks expulsion.',
         },
         {
           q: 'A spot welder raises the weld current by 10%; resistance and weld time stay the same. What happens to the heat in the spot?',
@@ -2139,11 +2143,15 @@ export default {
       said: 'What engineers say: “It’s EXC2, so level C unless the drawing says otherwise. The spec asks ten percent UT on the butt welds in tension; if one fails, we test more of that welder’s work.”',
       recall: [
         {
-          q: 'A project has 240 butt welds; the specification asks for 20% ultrasonic testing. How many welds are tested?',
-          number: 48,
-          tolerance: 0.5,
-          unit: 'welds',
-          why: '0.20 × 240 = 48 welds.',
+          q: 'You plan the ultrasonic testing for a bridge in a higher execution class than the hall you built last. A colleague says: test the same share of welds as on the hall. What do you do?',
+          options: [
+            'Look it up again: this job’s class and weld types set their own share',
+            'Keep it: the drawing’s quality level fixes the share, whatever the job',
+            'Keep it: the share belongs to ultrasonic testing, so it carries over',
+            'Double it: a higher class means twice the share, so that is enough',
+          ],
+          answer: 'Look it up again: this job’s class and weld types set their own share',
+          why: 'EN 1090-2 sets the extra testing per weld type and execution class, as a percentage of the welds. The numbers for this job are in its project specification, so you read them there instead of carrying over the last job.',
         },
         {
           q: 'Who decides which ISO 5817 quality level a weld has to meet?',
@@ -2766,21 +2774,25 @@ export default {
       said: 'What engineers say: “The tool says fifty newton-metre, fine, but what’s the clamp load, the actual preload? Somebody oiled those bolts, so we’re way over.”',
       recall: [
         {
-          q: 'A joint’s nominal preload is 25 kN. With torque control, preload scatters about ±25% around that value. What is the lowest preload you might get, in kN?',
-          number: 18.75,
-          tolerance: 0.3,
-          unit: 'kN',
-          why: '25 × 0.75 = 18.75 kN.',
+          q: 'Bolts and threads are as before, but the surface under the bolt head is now rough and gritty. The wrench is set to the same torque. What happens to the preload?',
+          options: [
+            'Same preload: the thread is unchanged, and friction there is what counts',
+            'Same preload: the wrench stops at the same torque as it did before',
+            'More preload: a rough face grips the head, so it holds the force well',
+            'Less preload: more of the torque is now lost in friction under the head',
+          ],
+          answer: 'Less preload: more of the torque is now lost in friction under the head',
+          why: 'A large part of the torque goes into friction under the head, not just in the thread. A rougher surface there eats more of it, so less is left to stretch the bolt. The wrench still stops at the same torque and does not show this.',
         },
         {
           q: 'Which statement about torque and clamp force is right?',
           options: [
-            'The same torque can give very different clamp forces, because friction varies',
-            'The same torque gives the same clamp force on any bolt of that size',
-            'A higher torque gives a lower clamp force because of friction',
-            'The clamp force follows from the strength class, not from friction',
+            'The same torque can give very different clamp forces, as friction varies',
+            'The same torque gives the same clamp force on any bolt of that same size',
+            'A higher torque gives a lower clamp force, because the friction rises with it',
+            'The clamp force follows from the strength class, not from the friction',
           ],
-          answer: 'The same torque can give very different clamp forces, because friction varies',
+          answer: 'The same torque can give very different clamp forces, as friction varies',
           why: 'Most of the torque is lost to friction under the head and in the thread, and that friction differs per bolt. So the same torque can leave very different preloads.',
         },
         {
@@ -3427,11 +3439,15 @@ export default {
       said: 'What engineers say: “Glue’s great in shear, but this joint peels open in a crash, one edge pulled up. Put a rivet at each end of the bead to stop the peel.”',
       recall: [
         {
-          q: 'An adhesive lap joint (two overlapping strips) has an overlap of 25 mm × 20 mm. The adhesive’s shear strength is 20 MPa, that is 20 N per mm². Assume the load spreads evenly over the whole overlap. Roughly what load can it carry in shear, in kN?',
-          number: 10,
-          tolerance: 0.2,
-          unit: 'kN',
-          why: '25 × 20 = 500 mm²; 500 × 20 N/mm² = 10,000 N = 10 kN.',
+          q: 'A name plate glued to a machine cover keeps coming loose: people catch one end and pull it away from the cover. A colleague suggests a longer plate of the same width, for more glued area. What do you expect?',
+          options: [
+            'Much stronger: more glued area spreads the pull out more thinly',
+            'Hardly stronger: the pull still lands on a thin line at the edge',
+            'Much stronger: the extra length must peel as well before it lets go',
+            'Hardly stronger: glue has little grip on metal, however long the plate',
+          ],
+          answer: 'Hardly stronger: the pull still lands on a thin line at the edge',
+          why: 'Pulling one end away is peel: the load sits on a thin line at the edge being opened, so extra length behind that line hardly helps. A longer bond mainly helps in shear, where the whole area carries together.',
         },
         {
           q: 'In which type of loading is an adhesive joint weakest?',

@@ -154,6 +154,9 @@
     "eng.lines.oee_auto#r0": "0.73 x 0.9 = 66% availability sum, now: whether line OEE counted at the first machine can be trusted (count at the end or the bottleneck)",
     "eng.lines.business#r0": "240,000 / 80,000 = 3 years payback sum, now: how a plant takes a payback of about eight years on a long-lived product (pushback, plants want it back sooner)",
     "eng.machining.processes#r0": "60 / 8 = 7.5 x D depth-to-diameter sum (calc rule), now: what to find out before calling a few-centimetre hole easy (the diameter, because depth is judged against it)",
-    "eng.machining.fixtures#r0": "3 + 2 + 1 = 6 degrees of freedom count, now: what locating on the edge opposite the datum does to the hole positions when the raw width varies (position the part on the datum faces)"
+    "eng.machining.fixtures#r0": "3 + 2 + 1 = 6 degrees of freedom count, now: what locating on the edge opposite the datum does to the hole positions when the raw width varies (position the part on the datum faces)",
+    "eng.joining.spot#r0": "minimum nugget sum (4 x root of 2.25 mm = 6 mm), now: whether welds that pass the usual rule of thumb are approved for another carmaker (their minimum may be higher, check it)",
+    "eng.joining.bolting#r0": "lowest preload sum (25 kN x 0.75 = 18.75 kN), now: what a rough surface under the bolt head does to the preload at the same torque (less: more torque is lost there)",
+    "eng.joining.bonding#r0": "shear load sum (25 x 20 mm x 20 MPa = 10 kN), now: whether a longer glued plate resists being pulled off at one end (hardly, peel sits on a thin line)"
   }
 }
