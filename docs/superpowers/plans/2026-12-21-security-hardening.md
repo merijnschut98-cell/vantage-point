@@ -580,13 +580,13 @@ test('LICENSES.md names both SDKs', () => { /* '@supabase/supabase-js' and '@ant
 
 **Interfaces:**
 - Consumes: the lint of Task 3 and `supabase/checks/progress.sql` (its last query gives the largest row today).
-- Produces: constraint `progress_state_size`: `octet_length(state::text) <= 1048576` (1 MiB).
+- Produces: constraint `progress_state_size`: `octet_length(state::text) <= 8388608` (8 MiB, Merijn 22 Dec).
 
 - [ ] **Step 1: Write the failing test** in `tests/migrations.test.js`:
 
 ```js
 test('the size limit is added once, by name, and only if it is missing', () => {
-  // the file contains "progress_state_size", "octet_length(state::text) <= 1048576",
+  // the file contains "progress_state_size", "octet_length(state::text) <= 8388608",
   // "where conname = 'progress_state_size' and conrelid = 'public.progress'::regclass",
   // and "alter table public.progress add constraint"; the lint of Task 3 passes on it
 });
@@ -600,7 +600,7 @@ test('a device with every list at its cap syncs well under the limit', () => {
   // full reflections, the voice log at its cap, friend asks and ratings, and every lesson of every module
   // in the content index done, with checks, tests, medals and plans; strings at their maximum length.
   // The caps live in src/core/sync.js:10-14 and :87, and FILMS_SEEN_CAP in src/core/badges.js.
-  assert.ok(JSON.stringify(syncable(state)).length < 524288);     // half the limit
+  assert.ok(JSON.stringify(syncable(state)).length < 4194304);     // half the limit
 });
 ```
 
@@ -611,7 +611,7 @@ If this test cannot pass with honest data, stop and report: the limit is raised 
 - [ ] **Step 4: Run** `npm test`. Expected: `# fail 0`.
 - [ ] **Step 5: Commit** `git add supabase/migrations/20261221000100_progress_state_size.sql tests/migrations.test.js tests/statesize.test.js && git commit -m "Limit a synced progress row to 1 MiB"`.
 
-**Integrator, applying (decided: apply after the size check).** Once `tests/statesize.test.js` is green on the branch and the Task 3 migration is in: read the largest row from the check file. Apply, with the Supabase migration tool, only if it is under 262144 bytes (a quarter of the limit). If it is larger, apply nothing and ask Merijn (multiple choice: a higher limit, or look at why a row is that big first). An existing row over the limit makes the statement fail and change nothing; it never deletes.
+**Integrator, applying (decided: apply after the size check).** Once `tests/statesize.test.js` is green on the branch and the Task 3 migration is in: read the largest row from the check file. Apply, with the Supabase migration tool, only if it is under 2097152 bytes (a quarter of the limit). If it is larger, apply nothing and ask Merijn (multiple choice: a higher limit, or look at why a row is that big first). An existing row over the limit makes the statement fail and change nothing; it never deletes.
 
 ---
 
