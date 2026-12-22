@@ -3424,12 +3424,16 @@ export default {
           why: 'Na de beleefde start testen mensen doelen, rollen en aanpak.',
         },
         {
-          q: 'Je projectteam heeft 16 weken tot de deadline. In welke week plan je, volgens de bevinding van Gersick, een bewuste review halverwege?',
-          number: 8,
-          tolerance: 1,
-          unit: 'week',
-          why: 'De helft van 16 weken is 8. Teams met een deadline gingen vaak rond het midden van hun tijd om.',
-          hint: 'Gersick zag de uitbarsting van verandering rond het midden van de tijd die het team had.',
+          q: 'Een team start in week 14 en moet in week 38 opleveren. Je wilt een bewuste review op het moment waarop projectteams volgens Gersick klaar zijn om te veranderen. Welke week kies je?',
+          options: [
+            'Week 19',
+            'Week 24',
+            'Week 26',
+            'Week 33',
+          ],
+          answer: 'Week 26',
+          why: 'Van week 14 tot week 38 is 24 weken. De helft is 12, en 14 + 12 = 26. Gersick zag dat projectteams met een deadline rond het midden van hun tijd van koers veranderden.',
+          hint: 'Tel de eigen tijd van het team, van de eerste week tot de deadline.',
         },
         {
           q: 'Wat is terechte kritiek op het model van Tuckman?',
@@ -3941,12 +3945,16 @@ export default {
       said: 'Wat je hoort in projecten: “Hier meldt niemand iets. Of we zijn perfect, of mensen zijn bang.”',
       recall: [
         {
-          q: 'Op Edmondsons schaal van 1 tot 7 scoort een operator drie negatief geformuleerde stellingen met 2, 6 en 3. Wat is na het omdraaien het gemiddelde van de drie?',
-          number: 4.33,
-          tolerance: 0.05,
-          unit: '',
-          why: 'Omgedraaid: 8 − 2 = 6, 8 − 6 = 2, 8 − 3 = 5. Samen 13, gedeeld door 3 is ongeveer 4,33.',
-          hint: 'Draai elke score eerst om door hem van 8 af te trekken, tel de drie op en deel door drie.',
+          q: 'Op Edmondsons schaal van 1 tot 7 scoort een operator drie negatief geformuleerde stellingen met 3, 5 en 2. Welk gemiddelde krijgt de operator op deze drie, als je ze verwerkt zoals Edmondsons vragenlijst bedoeld is?',
+          options: [
+            '3,33',
+            '3,67',
+            '4,67',
+            '5,33',
+          ],
+          answer: '4,67',
+          why: 'Omgedraaid: 8 − 3 = 5, 8 − 5 = 3, 8 − 2 = 6. Samen 14, gedeeld door 3 is ongeveer 4,67.',
+          hint: 'Kijk eerst wat een hoge score op deze stellingen betekent, en tel dan pas op.',
         },
         {
           q: 'Iemand kaart in je overleg een probleem aan. Welke reactie bouwt het meest aan psychologische veiligheid?',

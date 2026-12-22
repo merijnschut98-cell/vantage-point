@@ -181,6 +181,8 @@
     "pm.land.lsw#r0": "num→mc (all to tap answers, 22 Dec): same sum, 50% of 480 - 30 - 60 = 150 minutes, now picked from four numbers that model the usual slips",
     "pm.land.audits#r1": "num→mc (all to tap answers, 22 Dec): same sum, 84 + 12 + 2 = 98 audits a month, now picked from four numbers that model the usual slips",
     "pm.land.benefits#r0": "num→mc (all to tap answers, 22 Dec): same sum, 2% of 3,000,000 x 0.40 = 24,000 euros, now picked from four numbers that model the usual slips",
-    "pm.land.savings#r1": "num→mc (all to tap answers, 22 Dec): same sum, 3 x 6 x 40 x 25 = 18,000 euros, now picked from four numbers that model the usual slips"
+    "pm.land.savings#r1": "num→mc (all to tap answers, 22 Dec): same sum, 3 x 6 x 40 x 25 = 18,000 euros, now picked from four numbers that model the usual slips",
+    "pm.outside.estimates#r1": "typed (4 + 4 x 6 + 14) / 6 = 7 weeks sum, now: the same three-point sum as a multiple-choice number (all to tap answers, 22 Dec)",
+    "pm.outside.progress#r3": "count of evidenced milestones (8 planned, 5 reported, 3 proven = 3), a repeat of the worked example, now: what to ask when the supplier says nothing can be checked before the end (one order type working end to end on real data)"
   }
 }

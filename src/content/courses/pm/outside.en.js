@@ -372,7 +372,7 @@ export default {
             "Experts tended to underestimate how long their own tasks would take",
             "People with the least skill tended to overestimate their score the most",
             "Beginners rated themselves accurately once they had some feedback",
-            "The most skilled people overestimated their score more than beginners"
+            "The most skilled people overestimated their score more than the beginners did"
           ],
           "answer": "People with the least skill tended to overestimate their score the most",
           "why": "Little knowledge also means little sense of what you are missing."
@@ -610,12 +610,12 @@ export default {
         {
           "q": "In the trust equation of Maister, Green and Galford, what sits below the line, dividing everything else?",
           "options": [
-            "Credibility",
-            "Self-orientation",
-            "Reliability",
-            "Intimacy"
+            "Credibility, what you say and know",
+            "Self-orientation, your own focus",
+            "Reliability, what you keep doing",
+            "Intimacy, feeling safe with you"
           ],
-          "answer": "Self-orientation",
+          "answer": "Self-orientation, your own focus",
           "why": "The more you seem focused on yourself, the more it cancels out credibility, reliability and intimacy."
         },
         {
@@ -885,7 +885,7 @@ export default {
         {
           "q": "A supplier says he will handle the risks himself. Why is “the supplier handles the risks” dangerous?",
           "options": [
-            "Suppliers rarely know enough about the client’s risks",
+            "Suppliers rarely know enough about the risks of the client",
             "The client loses its right to a warranty that way",
             "Risks in IT projects are mostly too small to matter",
             "The risks then get managed against the supplier’s goals"
@@ -1626,10 +1626,14 @@ export default {
           "why": "Named by Kahneman and Tversky (1979); experts are not immune."
         },
         {
-          "q": "An optimistic estimate of 4 weeks, most likely 6, pessimistic 14. What is the three-point estimate, in weeks, with the formula (O + 4M + P) ÷ 6?",
-          "number": 7,
-          "tolerance": 0.1,
-          "unit": "weeks",
+          "q": "An optimistic estimate of 4 weeks, most likely 6, pessimistic 14. What is the weighted three-point estimate (PERT)?",
+          "options": [
+            "6 weeks",
+            "7 weeks",
+            "8 weeks",
+            "9 weeks"
+          ],
+          "answer": "7 weeks",
           "why": "(4 + 4 × 6 + 14) ÷ 6 = 42 ÷ 6 = 7 weeks."
         },
         {
@@ -2393,7 +2397,7 @@ export default {
             "Tell them which side you lean towards, to save time",
             "Give them the cheaper option, to keep it focused",
             "On the question and the criteria, not on who said what",
-            "Forward the whole email thread so they see the views"
+            "Forward the whole email thread so that they see the views"
           ],
           "answer": "On the question and the criteria, not on who said what",
           "why": "An independent view only helps if it is not steered."
@@ -2870,7 +2874,7 @@ export default {
           "q": "You read “watermelon status” in a report from a supplier. What does the writer mean by that?",
           "options": [
             "A project that is red but slowly turning green",
-            "A status that is updated at the end of the month",
+            "A status that is updated once, at the end of the month",
             "A status reported green while the team knows it is red",
             "A project whose demand changes with the season"
           ],
@@ -3117,7 +3121,7 @@ export default {
           "q": "When does a milestone count as done?",
           "options": [
             "When the expert responsible says it is done",
-            "When its planned date has passed without issues",
+            "When its planned date has passed and no issue was reported",
             "When its evidence exists, such as a signed test report",
             "When the budget set aside for it has been spent"
           ],
@@ -3136,11 +3140,16 @@ export default {
           "why": "Factory acceptance test and site acceptance test."
         },
         {
-          "q": "A project has 8 milestones. 5 are reported done, but only 3 have evidence. How many do you report as done?",
-          "number": 3,
-          "tolerance": 0.5,
-          "unit": "milestones",
-          "why": "Only milestones with evidence count; the other 2 are claims until checked."
+          "q": "A supplier’s plan for a new order system has the design approved in March, and then nothing you can check until a go-live rehearsal in August. In between you get status reports. The supplier says earlier checks are pointless, because the parts only come together at the end. What do you ask for?",
+          "options": [
+            "A monthly design document per module, reviewed and signed by their lead",
+            "Within a few weeks one order type working end to end, shown with real data",
+            "A two-weekly demo of the new screens, filled with their sample data",
+            "An extra rehearsal in June on real data, with criteria agreed and signed now"
+          ],
+          "answer": "Within a few weeks one order type working end to end, shown with real data",
+          "why": "A thin version of one order type, end to end on real data, shows within weeks whether the parts fit. Documents and screens with sample data can look right while the links fail, and a June rehearsal leaves little time to repair.",
+          "hint": "What could still go wrong after each check has passed?"
         },
         {
           "q": "Which of these is a good milestone for a cable-laying project?",
@@ -3634,7 +3643,7 @@ export default {
           "q": "You pass an expert’s explanation on to people outside the field. Which is a typical communication failure?",
           "options": [
             "Opening the message with the conclusion",
-            "Telling operators what changes on their shift",
+            "Telling the operators what changes on their shift",
             "Forwarding the expert’s email with “see below”",
             "Ending with what you need from the reader"
           ],
