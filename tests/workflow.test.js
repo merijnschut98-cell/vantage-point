@@ -7,6 +7,8 @@ const DIR = path.join(process.cwd(), '.github', 'workflows');
 const read = (f) => fs.readFileSync(path.join(DIR, f), 'utf8');
 const pages = read('pages.yml');
 const ci = read('ci.yml');
+const smoke = read('smoke.yml');
+const sweeps = read('sweeps.yml');
 const GATE = ['npm test', 'node src/content/courses/validate.js', 'node e2e/micro.mjs', 'node e2e/look.mjs', 'node e2e/account.mjs', 'node e2e/framed.mjs'];
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -20,7 +22,7 @@ function job(text, name) {
 }
 
 test('every action is pinned to a commit', () => {
-  for (const [file, text] of [['pages.yml', pages], ['ci.yml', ci]]) {
+  for (const [file, text] of [['pages.yml', pages], ['ci.yml', ci], ['smoke.yml', smoke], ['sweeps.yml', sweeps]]) {
     const lines = text.split('\n').filter((l) => /^\s*-?\s*uses:\s*(\S+)/.test(l));
     assert.equal(lines.length, (text.match(/uses:/g) || []).length, file + ': every uses: is on its own line');
     assert.ok(lines.length > 0, file + ' uses actions');
@@ -64,8 +66,8 @@ test('the test jobs cannot publish', () => {
 });
 
 test('there is no second way to deploy, and the site still gets every folder', () => {
-  assert.deepEqual(fs.readdirSync(DIR).sort(), ['ci.yml', 'pages.yml']);
-  assert.ok(!/deploy-pages|upload-pages-artifact/.test(ci));
+  assert.deepEqual(fs.readdirSync(DIR).sort(), ['ci.yml', 'pages.yml', 'smoke.yml', 'sweeps.yml']);
+  for (const text of [ci, smoke, sweeps]) assert.ok(!/deploy-pages|upload-pages-artifact|pull_request_target|secrets\./.test(text));
   assert.ok(!/pull_request_target/.test(pages) && !/pull_request_target/.test(ci));
   assert.ok(pages.split('\n').includes('          cp -r index.html styles.css manifest.webmanifest sw.js src icons brand fonts LICENSES.md _site/'));
 });
@@ -73,4 +75,15 @@ test('there is no second way to deploy, and the site still gets every folder', (
 test('the deploy still starts from the same branches and nothing else', () => {
   const on = pages.slice(pages.indexOf('on:'), pages.indexOf('permissions:'));
   assert.equal(on.trim(), 'on:\n  push:\n    branches: [main, claude/improvisation-practice-game-voon91]\n  workflow_dispatch:');
+});
+
+test('the smoke test runs its app steps on every push, the sweeps when a film or figure changes; neither can publish', () => {
+  assert.match(smoke, /^on:\n  push:\n  workflow_dispatch:\n/m);
+  assert.match(job(smoke, 'smoke'), /^      - run: E2E_SET=app node e2e\/smoke\.mjs$/m);
+  assert.match(job(sweeps, 'sweeps'), /^      - run: E2E_SET=sweeps node e2e\/smoke\.mjs$/m);
+  for (const p of ['src/content/courses/films/**', 'src/content/courses/figures/**', 'src/ui/film.js', 'src/ui/figure.js']) assert.ok(sweeps.includes(`      - ${p}\n`), p);
+  for (const text of [smoke, sweeps]) {
+    assert.match(text, /^permissions:\n  contents: read\n/m);
+    assert.ok(!/write|continue-on-error|\|\| true/.test(text), 'read-only, and a failure shows as one');
+  }
 });
