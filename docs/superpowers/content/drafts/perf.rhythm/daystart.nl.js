@@ -54,8 +54,8 @@ export default {
           id: 'not',
           title: 'Wat er niet in hoort',
           teach: [
-            'Drie dingen horen niet in de dagstart.\n\nOplossen: je noemt het probleem en wie het oppakt. Uitzoeken doe je erna, met wie nodig is.\n\nVerslag doen aan de baas: het team praat met elkaar over het werk. Het is geen rondje voor de chef.\n\nLange verhalen: wat gisteravond gebeurde, kan in twee zinnen.',
-            'Onderzoekers keken mee bij softwareteams. Zo’n dagelijks overleg ging tegenstaan als het verslag doen aan de baas werd, te lang duurde of te vaak kwam. Het was geen fabriek, maar het zijn goede dingen om op te letten.',
+            'Drie dingen houd je liever buiten de dagstart. Dat is een werkwijze uit de praktijk, geen uitkomst van onderzoek.\n\nOplossen: je noemt het probleem en wie het oppakt. Uitzoeken doe je erna, met wie nodig is.\n\nVerslag doen aan de baas: het team praat met elkaar over het werk. Het is geen rondje voor de chef.\n\nLange verhalen: wat gisteravond gebeurde, kan in twee zinnen.',
+            'Onderzoekers keken mee bij softwareteams. Zo’n dagelijks overleg ging tegenstaan als het verslag doen aan de baas werd, te lang duurde of te vaak kwam. Problemen delen en oplossen vonden mensen juist nuttig. Aan een bord met de hele ploeg kies je toch voor oplossen erna, omdat de rest anders staat te wachten. Het was geen fabriek.',
           ],
           why: [
             'Wat maar een paar mensen aangaat, kost de rest wachttijd. Gebeurt dat vaak, dan haken mensen af.',
@@ -146,7 +146,7 @@ export default {
             'Als ze niet vertellen wat ze gisteren deden, weet ik niet of er gewerkt is.',
             'Dat halfuur is het enige moment dat ik ze allemaal zie.',
           ],
-          model: 'Dat snap ik, je wilt weten hoe het gaat. Maar daar heb je geen zeven verhalen na elkaar voor nodig: vraag wat niet af kwam en waarom. En wil je ze langer spreken, plan dat dan apart. Dan staat niet iedereen op elkaar te wachten.',
+          model: 'Dat snap ik, je wilt weten hoe het gaat. Maar daar heb je niet ieders hele dag voor nodig: vraag wat niet af kwam en waarom. En wil je ze langer spreken, plan dat dan apart. Dan staat niet iedereen op elkaar te wachten.',
           rubric: [
             'Neemt zijn zorg serieus',
             'Geeft een korte vraag die hem toch zicht op het werk geeft',
@@ -179,7 +179,7 @@ export default {
           title: 'Je eerste zin',
           teach: [
             'Begin op de afgesproken tijd, met wie er staat. Wie later komt, sluit aan. Herhaal niets voor hem in de kring.\n\nHeeft hij iets gemist wat hij moet weten, zoals een gevaar, dan vertel je dat hem meteen na de start.',
-            'Leg je eerste zin van tevoren klaar. Zeg de tijd, wat er nu gebeurt en stel een vraag:\n\n“Goedemorgen, het is zeven uur, we beginnen met veiligheid. Is er iets gevaarlijk of bijna misgegaan?”\n\nLaat je stem bij “we beginnen” omlaag gaan, dan klinkt het niet alsof je om toestemming vraagt. Zie Hoe je het zegt (Zinseinden).',
+            'Leg je eerste zin van tevoren klaar. Zeg de tijd, wat er nu gebeurt en stel een vraag:\n\n“Goedemorgen, het is zeven uur, we beginnen met veiligheid. Is er iets gevaarlijk of bijna misgegaan?”\n\nLaat je stem bij “we beginnen” omlaag gaan, dan klinkt het niet alsof je om toestemming vraagt. Zie Hoe je het zegt (Zinseinden).\n\nDaarna open je elke stap met één zin: “Gisteren: welke acties staan nog open?” “Vandaag: wat ontbreekt er?” “Wie heeft hulp nodig?”',
           ],
           why: [
             'Wacht je vandaag vijf minuten, dan komt morgen niemand op tijd. Wie er wel stond, betaalt daarvoor.',
@@ -195,7 +195,7 @@ export default {
           id: 'silent',
           title: 'Als het stil blijft',
           teach: [
-            'Stel je de groep een vraag en blijft het stil, tel dan in je hoofd rustig tot vijf. Vaak begint er dan iemand.\n\nGebeurt er niets, vraag dan één persoon bij naam iets kleins over zijn eigen werk: “Farid, wat heb jij vandaag nodig bij de kraan?” Vraag niet waarom iets niet af is.\n\nMeer over wachten staat in Hoe je het zegt (Stilte als instrument).',
+            'Stel je de groep een vraag en blijft het stil, tel dan in je hoofd rustig tot vijf. Vaak begint er dan iemand.\n\nGebeurt er niets, vraag dan één persoon bij naam iets kleins over zijn eigen werk: “Farid, wat heb jij vandaag nodig bij de kraan?” Vraag niet waarom iets niet af is. Zegt hij “niks”, bedank hem dan en ga door. Dat is ook een antwoord.\n\nMeer over wachten staat in Hoe je het zegt (Stilte als instrument).',
           ],
           why: [
             'Bij een vraag aan iedereen wacht elk op de ander. Een naam met een kleine vraag is makkelijk te beantwoorden.',
@@ -209,7 +209,7 @@ export default {
           id: 'long',
           title: 'Als iemand blijft praten',
           teach: [
-            'Praat iemand te lang, onderbreek dan bij een adempauze. Doe drie dingen achter elkaar:\n• erken het: “Goed punt.”\n• zeg waar het heen gaat: “Blijven jij en Lotte hierna even staan?”\n• ga door: “Wie heeft er vandaag hulp nodig?”\n\nDat heet parkeren: het onderwerp krijgt een eigen moment met de mensen die het aangaat.',
+            'Praat iemand te lang, onderbreek dan bij een adempauze. Komt die niet, zeg dan rustig zijn naam en wacht tot hij je aankijkt. Doe drie dingen achter elkaar:\n• erken het: “Goed punt.”\n• zeg waar het heen gaat: “Blijven jij en Lotte hierna even staan?”\n• ga door: “Wie heeft er vandaag hulp nodig?”\n\nDat heet parkeren: het onderwerp krijgt een eigen moment met de mensen die het aangaat.',
             'Doe daarna wat je zei: zorg dat dat gesprek er komt.\n\nIs het dringend of gevaarlijk, dan wacht het niet. Stuur de mensen die nodig zijn meteen, en maak de start met de rest af.',
           ],
           why: [
@@ -244,7 +244,7 @@ export default {
           title: 'Hardop afsluiten',
           teach: [
             'Sluit af door de acties hardop te herhalen: wie, wat, wanneer. “Sem helpt Noor om kwart over zeven. Ans belt om half acht over het staal.”\n\n“We kijken ernaar” is geen actie. Vraag dan: “Wie kijkt, en wanneer horen we het?”',
-            'Kom er de volgende ochtend op terug. Is iets niet gedaan, vraag dan kort wat in de weg zat en wanneer het wel kan. Komt iemand vaker zijn afspraak niet na, dan voer je daarover apart een gesprek, niet in de kring.',
+            'Kom er de volgende ochtend op terug. Is iets niet gedaan, vraag dan kort wat in de weg zat en wanneer het wel kan. Komt iemand vaker zijn afspraak niet na, dan bespreekt zijn teamleider dat apart met hem, niet in de kring.',
           ],
           why: [
             'Wat iedereen net heeft gehoord, hoeft later niemand uit zijn geheugen te halen. Een verkeerde naam wordt meteen verbeterd.',
@@ -265,8 +265,8 @@ export default {
       recall: [
         {
           q: 'Gisteren wachtte je tien minuten op laatkomers. Nu is het zeven uur en Kevin, die de storingscijfers bijhoudt, is er niet. Wat doe je?',
-          options: ['Beginnen, en zijn cijfers na de start bij hem ophalen', 'Wachten op Kevin, want zonder zijn cijfers mist er iets', 'Beginnen, en hem straks vragen waar hij bleef', 'Beginnen, en het stuk over gisteren vandaag maar overslaan'],
-          answer: 'Beginnen, en zijn cijfers na de start bij hem ophalen',
+          options: ['Beginnen, en zijn cijfers na de start bij Kevin ophalen', 'Wachten op Kevin, want zonder zijn cijfers mist er iets', 'Beginnen, en hem bij binnenkomst vragen waar hij bleef', 'Beginnen, en het stuk over gisteren vandaag maar overslaan'],
+          answer: 'Beginnen, en zijn cijfers na de start bij Kevin ophalen',
           why: 'Op tijd beginnen leert de groep dat de tijd telt. Alleen zijn cijfers komen later. Hem in de kring aanspreken haalt de aandacht van het werk, en de acties van gisteren kun je gewoon bespreken.',
         },
         {
@@ -282,10 +282,10 @@ export default {
           why: 'Rob voelt zich gehoord en weet wanneer het verdergaat. Na het verwijt zegt hij de volgende keer niets meer. Doorvragen verlengt het verhaal. Bel je zelf, dan is het probleem niet meer van het team en wacht Rob op jou.',
         },
         {
-          q: 'Je bent teamcaptain en leidt de start van je eigen team. Collega Bert zegt: “Vroeger deden we dit niet, en toen ging het ook.” Wat zeg je?',
-          options: ['“Het is nu eenmaal zo afgesproken, Bert, dus ik reken erop dat je meedoet.”', '“Klopt, het ging ook. Wat moet hier langs, zodat jij er iets aan hebt?”', '“Ik heb de dagstart ook niet bedacht. Laten we hem maar snel afraffelen.”', '“Vroeger ging er ook meer mis. Ik kan je straks de cijfers laten zien.”'],
+          q: 'Bij een klant leid je als adviseur de dagstart van een montageploeg. Monteur Bert zegt: “Vroeger deden we dit niet, en toen ging het ook.” Wat zeg je?',
+          options: ['“Je ploegleider wil dit zo, Bert, dus ik reken op je.”', '“Klopt, het ging ook. Wat moet hier langs, zodat jij er iets aan hebt?”', '“Ik doe dit ook maar omdat het in mijn opdracht staat. We houden het wel kort.”', '“Bij andere klanten ging er daarna minder mis. Ik kan je dat straks laten zien.”'],
           answer: '“Klopt, het ging ook. Wat moet hier langs, zodat jij er iets aan hebt?”',
-          why: 'Bert krijgt gelijk waar hij gelijk heeft en een vraag terug; grote kans dat hij iets noemt. Na “afgesproken is afgesproken” doet hij mokkend mee. Afraffelen geeft hem gelijk. Met cijfers begin je een discussie voor de hele groep.',
+          why: 'Bert krijgt gelijk waar hij gelijk heeft en een vraag terug; grote kans dat hij iets noemt. Na een beroep op de ploegleider doet hij mokkend mee. Zeggen dat het alleen je opdracht is, geeft hem gelijk. Met verhalen van elders begin je een discussie voor de hele groep.',
         },
         {
           kind: 'match',
@@ -303,7 +303,7 @@ export default {
         {
           kind: 'all',
           q: 'Welke openingszinnen werken bij een dagstart? Kies alle juiste antwoorden.',
-          options: ['“Zullen we misschien maar eens beginnen, of wachten we nog even?”', '“Goedemorgen, kwart over zes. Eerst veiligheid: is er iets gevaarlijk?”', '“Sorry dat ik jullie ophoud, ik zal proberen het heel kort te houden.”', '“Goedemorgen, we starten. Veiligheid eerst: wie heeft er iets gezien?”', '“Morgen allemaal. Hoe was het weekend, nog iets leuks gedaan?”'],
+          options: ['“Zullen we misschien maar eens beginnen, of wachten we nog even?”', '“Goedemorgen, kwart over zes. Eerst veiligheid: is er iets gevaarlijk?”', '“Sorry dat ik ophoud, heel kort dan: is er nog iets met de veiligheid?”', '“Goedemorgen, we starten. Veiligheid eerst: wie heeft er iets gezien?”', '“Morgen allemaal. Hoe was het weekend, nog iets leuks gedaan?”'],
           answers: ['“Goedemorgen, kwart over zes. Eerst veiligheid: is er iets gevaarlijk?”', '“Goedemorgen, we starten. Veiligheid eerst: wie heeft er iets gezien?”'],
           why: 'Een goede opening zegt dat je begint en stelt de eerste vraag. Twijfelen, je verontschuldigen of over het weekend beginnen laat de groep wachten.',
         },
@@ -321,9 +321,9 @@ export default {
         },
       ],
       situation: {
-        scene: 'Verzonnen situatie. Bij een onderdelenfabriek leid jij deze weken de dagstart, tot teamleider Sara het overneemt. Halverwege begint Henk, al twintig jaar operator, uitgebreid over de planning die “nooit deugt”. Anderen knikken mee.',
+        scene: 'Verzonnen situatie. Bij een onderdelenfabriek leid jij deze weken de dagstart, tot teamleider Sara, die erbij staat, het overneemt. Halverwege begint Henk, al twintig jaar operator, uitgebreid over de planning die “nooit deugt”. Anderen knikken mee.',
         ask: 'Wat zeg je?',
-        model: 'Henk, ik hoor dat de planning jullie dwarszit, en dat wil ik niet wegwuiven. Wat gaat er vandaag door mis? … Oké. De rest is groter dan deze tien minuten. Kunnen jij, Sara en de planner daar om tien uur voor gaan zitten? Dan nu: wie heeft er vandaag hulp nodig?',
+        model: 'Henk, ik hoor dat de planning jullie dwarszit, en dat wil ik niet wegwuiven. Wat gaat daardoor vandaag mis? … Oké. De rest is groter dan deze tien minuten. Kunnen jij, Sara en de planner daar om tien uur voor gaan zitten? Dan nu: wie heeft er vandaag hulp nodig?',
         rubric: [
           'Erkent het probleem en haalt eruit wat vandaag raakt',
           'Geeft de rest een eigen moment met namen',
@@ -334,7 +334,7 @@ export default {
             'Dat parkeren ken ik. Daarna hoor je er nooit meer wat van.',
             'Jij bent hier over een paar weken weer weg. Wie zegt dat dat gesprek er komt?',
           ],
-          model: 'Ik snap dat je dat denkt. Daarom zet ik het nu op het bord: planning, jij, Sara en de planner, tien uur. Sara weet ervan, dus het hangt niet aan mij. En morgen hoor je hier wat eruit kwam, ook als het antwoord nee is.',
+          model: 'Ik snap dat je dat denkt. Daarom zet ik het nu op het bord: planning, jij, Sara en de planner, tien uur. Sara hoort dit en zij blijft, dus het hangt niet aan mij. En morgen hoor je hier wat eruit kwam, ook als het antwoord nee is.',
           rubric: [
             'Neemt zijn twijfel serieus zonder in discussie te gaan',
             'Maakt de afspraak zichtbaar en legt hem bij iemand die blijft',
@@ -355,7 +355,7 @@ export default {
       pre: [
         {
           q: 'Al vier weken gaat er vanaf de dagstart van een team niets naar de afdelingsleider. Wat weet je dan?',
-          options: ['Dat het team de problemen zelf oplost en dus goed draait', 'Dat de teamleider de problemen voor zijn baas achterhoudt', 'Dat de drempel om iets te melden te hoog is afgesproken', 'Nog weinig: het kan rust zijn, of mensen melden niet meer'],
+          options: ['Dat het team de problemen zelf oplost en dus goed draait', 'Dat de teamleider de problemen voor zijn baas achterhoudt', 'Dat de afgesproken drempel om iets te melden te hoog ligt', 'Nog weinig: het kan rust zijn, of mensen melden niet meer'],
           answer: 'Nog weinig: het kan rust zijn, of mensen melden niet meer',
           why: 'Een leeg bord heeft meer dan één mogelijke oorzaak. Je moet op de vloer gaan kijken voor je weet welke.',
         },
@@ -365,8 +365,8 @@ export default {
           id: 'ways',
           title: 'Vier wegen',
           teach: [
-            'Kies bij elk probleem in een paar seconden een van vier wegen:\n• Nu fixen: klein, bekend en veilig te doen.\n• Erna, met twee: het vraagt uitzoeken, en dat kan het team zelf.\n• Een laag hoger: het team kan er niet over beslissen, of een andere afdeling is nodig.\n• Laten: niet de moeite waard, en je zegt waarom.\n\nIets een laag hoger brengen heet escaleren. De regel daarvoor staat in Landen (Getrapt overleg en escaleren).',
-            'Stel de vragen in een vaste volgorde. Kan iemand gewond raken? Dan eerst veilig maken: stop en regel dat.\n\nDaarna: is er iemand van buiten nodig? Is het klein en bekend? Moet iemand het uitzoeken? Alles nee? Dan laat je het. Een veiligheidsmelding laat je nooit liggen.',
+            'Kies per probleem snel een van vier wegen:\n• Nu fixen: klein, bekend en veilig te doen. Eén persoon regelt het meteen, de start gaat gewoon door.\n• Erna, met twee: uitzoeken, en dat kan het team zelf.\n• Een laag hoger: een andere afdeling is nodig, of iemand hoger beslist.\n• Laten: niet de moeite waard, en je zegt waarom.\n\nIets een laag hoger brengen heet escaleren. De regel daarvoor staat in Landen (Getrapt overleg en escaleren).\n\nDeze vier wegen komen uit de praktijk; onderzoek heeft ze niet getest.',
+            'Stel de vragen in een vaste volgorde.\n• Kan iemand gewond raken? Ja: eerst veilig maken, dan verder. Nee: volgende vraag.\n• Iemand van buiten nodig? Ja: een laag hoger. Nee: volgende vraag.\n• Klein en bekend? Ja: nu fixen. Nee: volgende vraag.\n• Moet iemand het uitzoeken? Ja: erna, met twee. Nee: volgende vraag.\n• Alles nee? Laten.\n\nVan buiten nodig is iemand ook als het team er niet over mag beslissen. Een veiligheidsmelding laat je nooit liggen.',
           ],
           why: [
             'Zonder keuze blijft een probleem in de kring hangen: iedereen praat erover en niemand pakt het. Een weg kiezen is nog niet oplossen.',
@@ -376,7 +376,7 @@ export default {
             'Denk aan de post thuis. Een folder gooi je weg, een rekening betaal je meteen, een vraag over de vakantie bespreek je vanavond samen, en een lek dak meld je bij de verhuurder.',
             'Denk aan iets wat in de keuken misgaat. Eerst kijk je of iemand zich kan branden. Pas dan of je het zelf kunt maken of dat er een monteur moet komen.',
           ],
-          pictures: [{ id: 'perf.rhythm.triage.ways', alt: 'Stroomschema met vragen op een rij: veiligheid, iemand van buiten, klein en bekend, uitzoeken, en anders laten. Bij nee ga je verder.' }],
+          pictures: [{ id: 'perf.rhythm.triage.ways', alt: 'Stroomschema met vragen onder elkaar: bij ja staat de weg in het vak, bij nee ga je omlaag. Van veiligheid tot laten.' }],
           ask: ['r0', 'r1'],
         },
         {
@@ -403,7 +403,7 @@ export default {
           id: 'nothing',
           title: 'Als er niets omhooggaat',
           teach: [
-            'Kijk na een paar weken terug. Gaat er nooit iets omhoog, dan is dat op zichzelf geen goed nieuws. Misschien is er echt weinig. Het kan ook dat mensen het hebben opgegeven, of het stilletjes zelf oplossen.\n\nKijk rond en vraag: “Waar werk je omheen?”',
+            'Kijk na een paar weken terug. Gaat er nooit iets omhoog, dan is dat op zichzelf geen goed nieuws. Misschien is er echt weinig. Het kan ook dat mensen het hebben opgegeven, of het stilletjes zelf oplossen.\n\nKijk rond en vraag: “Waar moet je omheen werken?”',
             'Zo’n noodoplossing heet een workaround: een emmer onder een lek, een eigen lijstje naast het systeem. Vraag waarom niemand het meldt. Durven mensen niet, dan is dat een onderwerp op zich.',
           ],
           why: [
@@ -424,7 +424,7 @@ export default {
             'Beide patronen zijn vuistregels uit de praktijk, niet door onderzoek bewezen. Zie ze als reden om te gaan kijken, niet als oordeel over het team of de leider.',
           ],
           why: [
-            'Als elk klein ding naar boven gaat, wacht het werk op antwoorden en loopt de leidinggevende vol.',
+            'Als elk klein ding naar boven gaat, wacht het werk op antwoorden en krijgt de leidinggevende te veel op zijn bureau.',
             'Een vol of leeg bord kan ook een gewone oorzaak hebben, zoals een rustige periode of één kapotte machine.',
           ],
           simpler: [
@@ -437,7 +437,7 @@ export default {
           id: 'back',
           title: 'Het antwoord komt terug',
           teach: [
-            'Alles wat omhooggaat, krijgt antwoord op het teambord: wat er besloten is, of wie ermee bezig is en wanneer je meer hoort. Ook een nee is een antwoord, als de reden erbij staat.',
+            'Alles wat omhooggaat, krijgt antwoord op het teambord: wat er besloten is, of wie ermee bezig is en wanneer je meer hoort. Ook een nee is een antwoord, als de reden erbij staat. Waarom dat zo belangrijk is, staat ook in Landen (Getrapt overleg en escaleren).',
             'Is er op het afgesproken moment niets, zeg dat dan in de dagstart en noem een nieuw moment. “Nog niet” is beter dan niets.',
           ],
           why: [
@@ -514,9 +514,9 @@ export default {
         {
           kind: 'all',
           q: 'Wat kan erop wijzen dat problemen niet gemeld worden? Kies alle juiste antwoorden.',
-          options: ['Een eigen lijstje naast het systeem', 'Een bord met de datum van vandaag', 'Een lijst met per actie een naam erbij', 'Een stuk karton onder een wiebeltafel'],
+          options: ['Een eigen lijstje naast het systeem', 'Een reservedeel dat in het systeem staat', 'Een lijst met per actie een naam erbij', 'Een stuk karton onder een wiebeltafel'],
           answers: ['Een eigen lijstje naast het systeem', 'Een stuk karton onder een wiebeltafel'],
-          why: 'Een schaduwlijst en een stuk karton zijn workarounds. Een datum en namen bij acties zijn gewoon goed bijhouden.',
+          why: 'Een schaduwlijst en een stuk karton zijn workarounds. Een geboekt reservedeel en namen bij acties zijn gewoon goed bijhouden.',
         },
       ],
       situation: {
@@ -533,7 +533,7 @@ export default {
             'Als ik dat omhoog breng, lijkt het of ik mijn ploeg niet in de hand heb.',
             'Ze hebben vroeger vaak genoeg gemeld. Er kwam nooit wat terug.',
           ],
-          model: 'Dat snap ik. Maar je brengt geen klacht, je brengt een feit en zegt wat je van hem vraagt. En ik spreek eerst met de afdelingsleider af dat hij binnen twee dagen antwoordt, ook als het nee is. Dat antwoord zetten we op het bord.',
+          model: 'Dat snap ik. Maar je brengt geen klacht: je brengt een feit en een vraag aan de afdelingsleider. Ik spreek eerst met hem af dat hij binnen twee dagen antwoordt, ook als het nee is. Dat antwoord zetten we op het bord.',
           rubric: [
             'Neemt zijn zorg serieus',
             'Maakt het melden klein en feitelijk',
@@ -555,7 +555,7 @@ export default {
       pre: [
         {
           q: 'De dagstart bij één team loopt zes weken. De manager wil er nu overal een. Wat kijk je eerst na?',
-          options: ['Of er genoeg borden en stiften voor de andere teams zijn', 'Of iemand dagelijks kan aftekenen dat de start is gehouden', 'Of dit team er echt iets aan heeft en of hij er zelf bij komt', 'Of de andere teams dezelfde cijfers als dit team kunnen bijhouden'],
+          options: ['Of de andere teamleiders al weten hoe je een dagstart leidt', 'Of iemand dagelijks kan aftekenen dat de start is gehouden', 'Of dit team er echt iets aan heeft en of hij er zelf bij komt', 'Of de andere teams dezelfde cijfers als dit team kunnen bijhouden'],
           answer: 'Of dit team er echt iets aan heeft en of hij er zelf bij komt',
           why: 'Kopieer je een start die niets doet, dan heb je straks meer lege overleggen. Borden, lijstjes en cijfers komen later.',
         },
@@ -566,7 +566,7 @@ export default {
           title: 'De voorwaarde vooraf',
           teach: [
             'Eén dagstart loopt en de manager wil er meer. Spreek dan eerst een voorwaarde af: hij komt zelf een tijd bij deze start, bijvoorbeeld vier weken lang twee keer per week.\n\nHoe een leidinggevende zulke vaste bezoeken inplant, staat in Landen (Leiderstandaardwerk en de gembawalk).',
-            'Spreek de voorwaarde af vóór je begint, in gewone woorden, met een datum om terug te kijken. De weken en aantallen hier zijn een voorbeeld, geen norm uit onderzoek.',
+            'Spreek de voorwaarde af vóór je begint, in gewone woorden, met een datum om terug te kijken. Deze voorwaarde, de weken en de aantallen zijn een werkwijze uit de praktijk, geen uitkomst van onderzoek.',
           ],
           why: [
             'Het team ziet aan zijn komst of de start ertoe doet. En hij merkt zelf wat een start vraagt voor hij er meer bestelt.',
@@ -576,7 +576,7 @@ export default {
             'Denk aan een kind dat een tweede huisdier wil. Eerst zorgt het zelf een maand voor het eerste. Dan weet iedereen wat het kost en of het gemeend is.',
             'Denk aan een proefperiode. Je spreekt vooraf af wanneer je terugkijkt en waarop, zodat niemand later zegt dat de regels zijn veranderd.',
           ],
-          ask: ['r0', 'c0'],
+          ask: ['r0'],
         },
         {
           id: 'which',
@@ -600,7 +600,7 @@ export default {
           title: 'Wat gelijk blijft',
           teach: [
             'Gelijk voor alle teams:\n• voor elk team een vaste begintijd, en tien tot vijftien minuten;\n• dezelfde volgorde, met veiligheid eerst;\n• dezelfde manier om een probleem een laag hoger te brengen.\n\nHet team vult zelf in welke cijfers op het bord komen, wie leidt en waar het bord hangt. Cijfers kiezen staat in de les Kiezen en schrappen.',
-            'Soms moet de ondernemingsraad instemmen als een werkgever een regeling voor werkoverleg invoert of verandert. Of een dagstart daaronder valt, is een vraag voor HR. Stel die vroeg. Dit is geen juridisch advies.',
+            'In Nederland moet de ondernemingsraad soms instemmen als een werkgever een regeling voor werkoverleg invoert of verandert. Of een dagstart daaronder valt, is een vraag voor HR. Stel die vroeg. Dit is geen juridisch advies.',
           ],
           why: [
             'Wat gelijk is, maakt dat de manager bij elk bord de weg weet. Wat eigen is, maakt dat het team het als zijn eigen overleg ziet.',
@@ -610,7 +610,7 @@ export default {
             'Denk aan de elftallen van één voetbalclub. Ze spelen allemaal met dezelfde spelregels, maar elke trainer kiest wel zijn eigen opstelling en aanvoerder.',
             'Denk aan klussen in een huurhuis. Je vraagt eerst de verhuurder of het mag, want terugbouwen is veel meer werk dan even wachten.',
           ],
-          ask: ['r2', 'c1'],
+          ask: ['r2', 'c1', 'c0'],
         },
         {
           id: 'ritual',
@@ -654,8 +654,8 @@ export default {
       recall: [
         {
           q: 'De manager zegt: “Ik heb het druk, de teams redden het wel. Voer het gewoon overal in.” Wat stel je voor?',
-          options: ['Meteen invoeren en hem maandelijks over de teams mailen', 'Eerst vier weken af en toe zelf bij de eerste start komen', 'De teamleiders wekelijks laten aftekenen dat het is gedaan', 'Wachten tot de teams erom vragen en tot dan niets afspreken'],
-          answer: 'Eerst vier weken af en toe zelf bij de eerste start komen',
+          options: ['Meteen invoeren en hem maandelijks over de teams mailen', 'Dat hij eerst vier weken geregeld zelf bij deze start komt', 'De teamleiders wekelijks laten aftekenen dat het is gedaan', 'Wachten tot de teams erom vragen en tot dan niets afspreken'],
+          answer: 'Dat hij eerst vier weken geregeld zelf bij deze start komt',
           why: 'Zijn aanwezigheid is de voorwaarde. Een mail of handtekening laat zien dat er iets gebeurt, niet of het helpt, en wachten zonder afspraak laat het liggen.',
         },
         {
@@ -675,9 +675,9 @@ export default {
         },
         {
           q: 'De start duurt keurig acht minuten, iedereen is op tijd en al twee weken zegt elk “geen bijzonderheden”. Wat zeg je tegen de manager?',
-          options: ['“Deze start loopt strak, die kunnen we zo naar andere teams kopiëren.”', '“Het team is niet gemotiveerd. Kun jij ze er eens op aanspreken?”', '“Twee weken is te kort om iets te zeggen. Laten we over een jaar kijken.”', '“Ik zie na de start weinig gebeuren. Zullen we dat eerst uitzoeken?”'],
+          options: ['“Deze start loopt strak, die kunnen we zo naar andere teams kopiëren.”', '“Het team is niet gemotiveerd. Kun jij ze er eens op aanspreken?”', '“Twee rustige weken is heel normaal. Laten we het tweede team starten.”', '“Ik zie na de start weinig gebeuren. Zullen we dat eerst uitzoeken?”'],
           answer: '“Ik zie na de start weinig gebeuren. Zullen we dat eerst uitzoeken?”',
-          why: 'Strak is niet hetzelfde als nuttig. Kopiëren vermenigvuldigt de lege vorm, het team de schuld geven maakt het stiller, en een jaar wachten is niet nodig.',
+          why: 'Strak is niet hetzelfde als nuttig. Kopiëren vermenigvuldigt de lege vorm, het team de schuld geven maakt het stiller, en twee lege weken normaal noemen slaat het uitzoeken over.',
         },
         {
           q: 'Een team zegt: “Wat we melden, daar horen we niets van.” Wat is je eerste stap?',
@@ -690,7 +690,7 @@ export default {
         {
           kind: 'order',
           q: 'Zet de stappen op weg naar een tweede team in een logische volgorde.',
-          items: ['Spreek de voorwaarde af, met een datum', 'Kijk een paar weken of de eerste start iets doet', 'Kies samen een team waarvan de leider wil', 'Spreek af wat gelijk is en wat het team invult', 'Laat het tweede team beginnen'],
+          items: ['Spreek de voorwaarde af, met een datum', 'Kijk in die weken of de eerste start iets doet', 'Kies samen een team waarvan de leider wil', 'Spreek af wat gelijk is en wat het team invult', 'Laat het tweede team beginnen'],
           why: 'Eerst de afspraak, dan kijken of de eerste het waard is, dan pas kiezen, inrichten en beginnen.',
         },
         {
@@ -705,9 +705,9 @@ export default {
           why: 'Tijdstip en cijfers mogen verschillen. De volgorde en de weg omhoog zijn voor alle teams gelijk.',
         },
         {
-          q: 'Je bent teamcaptain. Je eigen dagstart doet niets meer. Een andere captain vraagt of je hem helpt er ook een te beginnen. Wat zeg je?',
-          options: ['“Graag. Kom maandag kijken en neem ons bord en onze agenda zo over.”', '“Liever niet. Een dagstart werkt volgens mij bij onze teams niet.”', '“Graag, maar eerst krijg ik de onze weer op gang. Over een maand?”', '“Prima, als jij dan ook de onze leidt, want ik heb er geen tijd voor.”'],
-          answer: '“Graag, maar eerst krijg ik de onze weer op gang. Over een maand?”',
+          q: 'Bij een klant begeleid je de dagstart van team Montage, en die doet niets meer. De teamleider van Inpak vraagt je er met zijn team ook een te beginnen. Wat zeg je?',
+          options: ['“Graag. Kom maandag kijken en neem het bord en de agenda van Montage maar over.”', '“Liever niet. Ik denk dat een dagstart niet past bij hoe jullie hier werken.”', '“Graag, maar eerst help ik Montage weer op gang. Zullen we over een maand kijken?”', '“Prima, als jij dan die van Montage van me overneemt, want voor twee heb ik geen tijd.”'],
+          answer: '“Graag, maar eerst help ik Montage weer op gang. Zullen we over een maand kijken?”',
           why: 'Je houdt het aanbod open met een moment. Overnemen kopieert de lege vorm, afwijzen oordeelt te snel en ruilen lost niets op.',
         },
         {
@@ -732,7 +732,7 @@ export default {
             'Ik heb de directie al zes afdelingen beloofd.',
             'Als ik er twee keer per week heen moet, kom ik aan mijn eigen werk niet toe.',
           ],
-          model: 'Dan laten we de directie zien hoe we er komen: nu montage en een tweede, de rest als die draaien. En die twee keer is elk een kwartier. Lukt dat niet, hoe moeten zes teams dan merken dat het ertoe doet?',
+          model: 'Dan laten we de directie zien hoe we er komen: nu montage en een tweede, de rest als die twee goed lopen. En die twee keer zijn elk een kwartier. Lukt zelfs dat niet, dan zou ik nu nog niet met zes beginnen: de teams zien aan jou of het ertoe doet.',
           rubric: [
             'Neemt de belofte en de drukte serieus',
             'Laat een weg zien die de directie kan volgen',

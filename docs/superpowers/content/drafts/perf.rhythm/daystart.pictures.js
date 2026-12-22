@@ -13,14 +13,14 @@ export default {
       { label: L('Who does what', 'Wie doet wat'), note: L('2 minutes', '2 minuten') },
     ],
   },
-  // perf.rhythm.triage, part "ways": one problem, four ways out; the arrows mean "no: next question"
+  // perf.rhythm.triage, part "ways": one problem, four ways out; each box says where yes and no lead
   'perf.rhythm.triage.ways': {
     kind: 'flow',
     steps: [
-      { label: L('Can someone get hurt?', 'Kan iemand gewond raken?'), note: L('Make it safe first', 'Eerst veilig maken') },
-      { label: L('Someone from outside needed?', 'Iemand van buiten nodig?'), note: L('One level up', 'Een laag hoger') },
-      { label: L('Small and known?', 'Klein en bekend?'), note: L('Fix it now', 'Nu fixen') },
-      { label: L('Does someone need to dig in?', 'Moet iemand het uitzoeken?'), note: L('Afterwards, with two', 'Erna, met twee') },
+      { label: L('Can someone get hurt?', 'Kan iemand gewond raken?'), note: L('Yes: make it safe first, then go on. No: next question', 'Ja: eerst veilig maken, dan verder. Nee: volgende vraag') },
+      { label: L('Someone from outside needed?', 'Iemand van buiten nodig?'), note: L('Yes: one level up. No: next question', 'Ja: een laag hoger. Nee: volgende vraag') },
+      { label: L('Small and known?', 'Klein en bekend?'), note: L('Yes: fix it now. No: next question', 'Ja: nu fixen. Nee: volgende vraag') },
+      { label: L('Does someone need to dig in?', 'Moet iemand het uitzoeken?'), note: L('Yes: afterwards, with two. No: next question', 'Ja: erna, met twee. Nee: volgende vraag') },
       { label: L('All no?', 'Alles nee?'), note: L('Leave it', 'Laten') },
     ],
   },

@@ -54,8 +54,8 @@ export default {
           id: 'not',
           title: 'What does not belong',
           teach: [
-            'Three things do not belong in the daily start.\n\nSolving: you name the problem and who picks it up. You work it out afterwards, with whoever is needed.\n\nReporting to the boss: the team talks to each other about the work. It is not a round for the boss.\n\nLong stories: what happened last night fits in two sentences.',
-            'Researchers watched software teams. A daily meeting like this started to grate when it became reporting to the boss, ran too long or happened too often. It was not a factory, but these are good things to watch.',
+            'Three things are best kept out of the daily start. That is a way of working from practice, not a research finding.\n\nSolving: you name the problem and who picks it up. You work it out afterwards, with whoever is needed.\n\nReporting to the boss: the team talks to each other about the work. It is not a round for the boss.\n\nLong stories: what happened last night fits in two sentences.',
+            'Researchers watched software teams. A daily meeting like this started to grate when it became reporting to the boss, ran too long or happened too often. People did find sharing and solving problems useful. At a board with the whole crew you still choose to solve afterwards, because otherwise the rest stand waiting. It was not a factory.',
           ],
           why: [
             'Whatever concerns only a few people costs the rest waiting time. If that happens often, people switch off.',
@@ -146,7 +146,7 @@ export default {
             'If they do not tell me what they did yesterday, I do not know whether any work was done.',
             'That half hour is the only time I see them all.',
           ],
-          model: 'I get that, you want to know how it is going. But you do not need seven stories one after another for that: ask what did not get finished and why. And if you want to talk with them longer, plan that separately. Then they are not all waiting for each other.',
+          model: 'I get that, you want to know how it is going. But you do not need everyone’s whole day for that: ask what did not get finished and why. And if you want to talk with them longer, plan that separately. Then they are not all waiting for each other.',
           rubric: [
             'Takes his concern seriously',
             'Gives one short question that still shows him the work',
@@ -179,7 +179,7 @@ export default {
           title: 'Your first sentence',
           teach: [
             'Start at the agreed time, with whoever is there. Whoever comes later joins in. Do not repeat anything for him in the circle.\n\nIf he missed something he needs to know, such as a danger, tell him right after the start.',
-            'Have your first sentence ready beforehand. Say the time, what happens now, and ask a question:\n\n“Good morning, it is seven, we start with safety. Is anything dangerous, or did something nearly go wrong?”\n\nLet your voice go down on “we start”, so it does not sound as if you are asking permission. See How you say it (Sentence endings).',
+            'Have your first sentence ready beforehand. Say the time, what happens now, and ask a question:\n\n“Good morning, it is seven, we start with safety. Is anything dangerous, or did something nearly go wrong?”\n\nLet your voice go down on “we start”, so it does not sound as if you are asking permission. See How you say it (Sentence endings).\n\nThen open each step with one sentence: “Yesterday: which actions are still open?” “Today: what is missing?” “Who needs help?”',
           ],
           why: [
             'If you wait five minutes today, nobody is on time tomorrow. Those who were there pay for that.',
@@ -195,7 +195,7 @@ export default {
           id: 'silent',
           title: 'When it stays silent',
           teach: [
-            'If you ask the group a question and it stays silent, count calmly to five in your head. Often someone starts then.\n\nIf nothing happens, ask one person by name something small about their own work: “Farid, what do you need at the crane today?” Do not ask why something is not finished.\n\nMore about waiting is in How you say it (Silence as an instrument).',
+            'If you ask the group a question and it stays silent, count calmly to five in your head. Often someone starts then.\n\nIf nothing happens, ask one person by name something small about their own work: “Farid, what do you need at the crane today?” Do not ask why something is not finished. If he says “nothing”, thank him and move on. That is an answer too.\n\nMore about waiting is in How you say it (Silence as an instrument).',
           ],
           why: [
             'With a question to everyone, each waits for the other. A name with a small question is easy to answer.',
@@ -209,7 +209,7 @@ export default {
           id: 'long',
           title: 'When someone keeps talking',
           teach: [
-            'If someone talks too long, interrupt at a breath. Do three things in a row:\n• acknowledge it: “Good point.”\n• say where it goes: “Will you and Lotte stay behind after this?”\n• move on: “Who needs help today?”\n\nThis is called parking: the subject gets its own moment with the people it concerns.',
+            'If someone talks too long, interrupt at a breath. If none comes, calmly say his name and wait until he looks at you. Do three things in a row:\n• acknowledge it: “Good point.”\n• say where it goes: “Will you and Lotte stay behind after this?”\n• move on: “Who needs help today?”\n\nThis is called parking: the subject gets its own moment with the people it concerns.',
             'Then do what you said: make sure that talk happens.\n\nIf it is urgent or dangerous, it does not wait. Send the people who are needed at once, and finish the start with the rest.',
           ],
           why: [
@@ -244,7 +244,7 @@ export default {
           title: 'Close out loud',
           teach: [
             'Close by repeating the actions out loud: who, what, when. “Sem helps Noor at quarter past seven. Ans calls about the steel at half past seven.”\n\n“We will look into it” is not an action. Then ask: “Who looks, and when do we hear?”',
-            'Come back to it the next morning. If something was not done, ask briefly what was in the way and when it can be. If someone often does not keep what he agreed, you take that up separately, not in the circle.',
+            'Come back to it the next morning. If something was not done, ask briefly what was in the way and when it can be. If someone often does not keep what he agreed, his team leader takes that up with him separately, not in the circle.',
           ],
           why: [
             'What everyone has just heard, nobody has to dig out of memory later. A wrong name gets corrected at once.',
@@ -265,7 +265,7 @@ export default {
       recall: [
         {
           q: 'Yesterday you waited ten minutes for latecomers. It is seven now and Kevin, who keeps the breakdown figures, is not there. What do you do?',
-          options: ['Start, and get his figures from him after the start', 'Wait for Kevin, because without his figures something is missing', 'Start, and later ask him where he was', 'Start, and simply skip the part about yesterday today'],
+          options: ['Start, and get his figures from him after the start', 'Wait for Kevin, because without his figures something is missing', 'Start, and ask him where he was as he walks in', 'Start, and simply skip the part about yesterday today'],
           answer: 'Start, and get his figures from him after the start',
           why: 'Starting on time teaches the group that the time counts. Only his figures come later. Challenging him in the circle pulls attention off the work, and yesterday’s actions you can simply discuss.',
         },
@@ -282,10 +282,10 @@ export default {
           why: 'Rob feels heard and knows when it continues. After the reproach he says nothing next time. Asking more lengthens the story. If you call yourself, the problem no longer belongs to the team and Rob waits for you.',
         },
         {
-          q: 'You are team captain and lead your own team’s start. Colleague Bert says: “We used not to do this, and that went fine too.” What do you say?',
-          options: ['“It is simply what we agreed, Bert, so I am counting on you to join in.”', '“True, it did. What would have to come up here for this to help you?”', '“I did not invent the daily start either. Let us just rush through it.”', '“More used to go wrong back then. I can show you the numbers later.”'],
+          q: 'At a client you lead the daily start of an assembly crew as the consultant. Fitter Bert says: “We used not to do this, and that went fine too.” What do you say?',
+          options: ['“Your shift leader wants this, Bert, so I count on you.”', '“True, it did. What would have to come up here for this to help you?”', '“I run this daily start as it is in my assignment. Keep it short.”', '“At other clients less went wrong afterwards. I can show you that later.”'],
           answer: '“True, it did. What would have to come up here for this to help you?”',
-          why: 'Bert is right where he is right and gets a question back; there is a good chance he names something. After “agreed is agreed” he joins in sulking. Rushing agrees with him. Numbers start a debate in front of the whole group.',
+          why: 'Bert is right where he is right and gets a question back; there is a good chance he names something. After an appeal to the shift leader he joins in sulking. Saying it is just your assignment agrees with him. Stories from elsewhere start a debate in front of the whole group.',
         },
         {
           kind: 'match',
@@ -303,7 +303,7 @@ export default {
         {
           kind: 'all',
           q: 'Which opening sentences work at a daily start? Select all that apply.',
-          options: ['“Shall we perhaps start, or do we wait a little longer?”', '“Good morning, quarter past six. Safety first: is anything dangerous?”', '“Sorry to hold you up, I will try to keep it very short.”', '“Good morning, we are starting. Safety first: who has seen something?”', '“Morning, everybody. How was the weekend, anything nice?”'],
+          options: ['“Shall we perhaps start, or do we wait a little longer?”', '“Good morning, quarter past six. Safety first: is anything dangerous?”', '“Sorry to hold you up, quickly then: is there anything about safety?”', '“Good morning, we are starting. Safety first: who has seen something?”', '“Morning, everybody. How was the weekend, anything nice?”'],
           answers: ['“Good morning, quarter past six. Safety first: is anything dangerous?”', '“Good morning, we are starting. Safety first: who has seen something?”'],
           why: 'A good opening says that you are starting and asks the first question. Hesitating, apologising or opening with the weekend keeps the group waiting.',
         },
@@ -321,7 +321,7 @@ export default {
         },
       ],
       situation: {
-        scene: 'Made-up situation. At a parts manufacturer you lead the daily start these weeks, until team leader Sara takes over. Halfway through, Henk, an operator for twenty years, starts at length on the planning that is “never any good”. Others nod along.',
+        scene: 'Made-up situation. At a parts manufacturer you lead the daily start these weeks, until team leader Sara, who is standing there, takes over. Halfway through, Henk, an operator for twenty years, starts at length on the planning that is “never any good”. Others nod along.',
         ask: 'What do you say?',
         model: 'Henk, I hear that the planning is in your way, and I do not want to brush that aside. What goes wrong today because of it? … Okay. The rest is bigger than these ten minutes. Can you, Sara and the planner sit down for it at ten? Now then: who needs help today?',
         rubric: [
@@ -334,7 +334,7 @@ export default {
             'I know that parking. After that you never hear of it again.',
             'You are gone again in a few weeks. Who says that talk will happen?',
           ],
-          model: 'I understand you think that. That is why I am putting it on the board now: planning, you, Sara and the planner, ten o’clock. Sara knows, so it does not hang on me. And tomorrow you hear here what came out, even if the answer is no.',
+          model: 'I understand you think that. That is why I am putting it on the board now: planning, you, Sara and the planner, ten o’clock. Sara hears this and she stays, so it does not hang on me. And tomorrow you hear here what came out, even if the answer is no.',
           rubric: [
             'Takes his doubt seriously without arguing',
             'Makes the agreement visible and places it with someone who stays',
@@ -365,8 +365,8 @@ export default {
           id: 'ways',
           title: 'Four ways out',
           teach: [
-            'For each problem, choose one of four ways in a few seconds:\n• Fix it now: small, known and safe to do.\n• Afterwards, with two: it needs digging into, and the team can do that itself.\n• One level up: the team cannot decide on it, or another department is needed.\n• Leave it: not worth the effort, and you say why.\n\nTaking something up a level is called escalating. The rule for it is in Land (Tiered meetings and escalation).',
-            'Ask the questions in a fixed order. Can someone get hurt? Then make it safe first: stop and arrange that.\n\nThen: someone from outside needed? Small and known? Does someone need to dig in? All no? Then you leave it. You never leave a safety report lying.',
+            'For each problem, quickly pick one of four:\n• Fix it now: small, known and safe to do. One person sees to it at once, the start carries on.\n• Afterwards, with two: digging in, which the team can do itself.\n• One level up: another department, or someone higher, must act.\n• Leave it: not worth it, say why.\n\nTaking something up a level is called escalating. The rule for it is in Land (Tiered meetings and escalation).\n\nThese four ways come from practice; research has not tested them.',
+            'Ask the questions in a fixed order.\n• Can someone get hurt? Yes: make it safe first, then go on. No: next question.\n• Someone from outside needed? Yes: one level up. No: next question.\n• Small and known? Yes: fix it now. No: next question.\n• Does someone need to dig in? Yes: afterwards, with two. No: next question.\n• All no? Leave it.\n\nSomeone from outside is also needed when the team may not decide on it. Never leave a safety report lying.',
           ],
           why: [
             'Without a choice a problem keeps hanging in the circle: everyone talks about it and nobody takes it. Choosing a way is not yet solving.',
@@ -376,7 +376,7 @@ export default {
             'Think of the post at home. A leaflet goes in the bin, a bill you pay at once, a question about the holiday you discuss tonight together, and a leaking roof you report to the landlord.',
             'Think of something going wrong in the kitchen. First you check whether anyone can get burned. Only then whether you can fix it or a repairer has to come.',
           ],
-          pictures: [{ id: 'perf.rhythm.triage.ways', alt: 'Flow of questions in a row: safety, someone from outside, small and known, digging in, otherwise leave it. On a no you go on.' }],
+          pictures: [{ id: 'perf.rhythm.triage.ways', alt: 'Flow of questions one below the other: on a yes the way is in the box, on a no you go down. From safety to leave it.' }],
           ask: ['r0', 'r1'],
         },
         {
@@ -437,7 +437,7 @@ export default {
           id: 'back',
           title: 'The answer comes back',
           teach: [
-            'Everything that goes up gets an answer on the team board: what was decided, or who is working on it and when you hear more. A no is an answer too, if the reason is with it.',
+            'Everything that goes up gets an answer on the team board: what was decided, or who is working on it and when you hear more. A no is an answer too, if the reason is with it. Why this matters so much is also in Land (Tiered meetings and escalation).',
             'If there is nothing at the agreed time, say so in the daily start and give a new time. “Not yet” is better than nothing.',
           ],
           why: [
@@ -514,9 +514,9 @@ export default {
         {
           kind: 'all',
           q: 'What can suggest that problems are not being reported? Select all that apply.',
-          options: ['A private list next to the system', 'A board with today’s date on it', 'A list with a name per action', 'A piece of cardboard under a wobbly table'],
+          options: ['A private list next to the system', 'A spare part that is in the system', 'A list with a name per action', 'A piece of cardboard under a wobbly table'],
           answers: ['A private list next to the system', 'A piece of cardboard under a wobbly table'],
-          why: 'A shadow list and a piece of cardboard are workarounds. A date and names with actions are just good bookkeeping.',
+          why: 'A shadow list and a piece of cardboard are workarounds. A booked spare part and names with actions are just good bookkeeping.',
         },
       ],
       situation: {
@@ -533,7 +533,7 @@ export default {
             'If I take that up, it looks as if I do not have my crew under control.',
             'They reported often enough in the past. Nothing ever came back.',
           ],
-          model: 'I get that. But you are not bringing a complaint, you are bringing a fact and saying what you ask of him. And I will first agree with the department head that he answers within two days, even if it is no. We put that answer on the board.',
+          model: 'I get that. But you are not bringing a complaint: you are bringing a fact and a question to the department head. I will first agree with him that he answers within two days, even if it is no. We put that answer on the board.',
           rubric: [
             'Takes his concern seriously',
             'Makes reporting small and factual',
@@ -555,7 +555,7 @@ export default {
       pre: [
         {
           q: 'The daily start of one team has run for six weeks. The manager now wants one everywhere. What do you check first?',
-          options: ['Whether there are enough boards and pens for the other teams', 'Whether someone can sign daily that the start was held', 'Whether this team gets something from it and he comes himself', 'Whether the other teams can keep up the same numbers as this team'],
+          options: ['Whether the other team leaders know how to lead a daily start', 'Whether someone can sign daily that the start was held', 'Whether this team gets something from it and he comes himself', 'Whether the other teams can keep up the same numbers as this team'],
           answer: 'Whether this team gets something from it and he comes himself',
           why: 'If you copy a start that does nothing, you soon have more empty meetings. Boards, lists and numbers come later.',
         },
@@ -566,7 +566,7 @@ export default {
           title: 'The condition first',
           teach: [
             'One daily start is running and the manager wants more. Then first agree a condition: he comes to this start himself for a while, for example twice a week for four weeks.\n\nHow a manager plans fixed visits like that is in Land (Leader standard work and the gemba walk).',
-            'Agree the condition before you begin, in plain words, with a date to look back. The weeks and numbers here are an example, not a standard from research.',
+            'Agree the condition before you begin, in plain words, with a date to look back. This condition, the weeks and the numbers are a way of working from practice, not a research finding.',
           ],
           why: [
             'The team sees from his visits whether the start matters. And he notices himself what a start asks for before he orders more.',
@@ -576,7 +576,7 @@ export default {
             'Think of a child that wants a second pet. First it looks after the first for a month. Then everyone knows what it takes and whether it is meant.',
             'Think of a trial period. You agree beforehand when you look back and at what, so that nobody later says the rules changed.',
           ],
-          ask: ['r0', 'c0'],
+          ask: ['r0'],
         },
         {
           id: 'which',
@@ -600,7 +600,7 @@ export default {
           title: 'What stays the same',
           teach: [
             'The same for all teams:\n• for each team a fixed start time, and ten to fifteen minutes;\n• the same order, with safety first;\n• the same way to take a problem up a level.\n\nThe team fills in itself which numbers go on the board, who leads and where the board hangs. Choosing numbers is in the lesson Choosing and retiring numbers.',
-            'Sometimes the works council has to agree before an employer introduces or changes a scheme for work meetings. Whether a daily start falls under that is a question for HR. Ask it early. This is not legal advice.',
+            'In the Netherlands the works council sometimes has to agree before an employer introduces or changes a scheme for work meetings. Whether a daily start falls under that is a question for HR. Ask it early. This is not legal advice.',
           ],
           why: [
             'What is the same lets the manager find his way at every board. What is their own makes the team see it as its own meeting.',
@@ -610,7 +610,7 @@ export default {
             'Think of the teams of one football club. They all play by the same rules, but every coach still picks his own line-up and captain.',
             'Think of doing work in a rented house. You ask the landlord first, because undoing it is much more work than waiting a little.',
           ],
-          ask: ['r2', 'c1'],
+          ask: ['r2', 'c1', 'c0'],
         },
         {
           id: 'ritual',
@@ -654,8 +654,8 @@ export default {
       recall: [
         {
           q: 'The manager says: “I am busy, the teams will manage. Just roll it out everywhere.” What do you propose?',
-          options: ['Roll it out at once and mail him monthly about the teams', 'He first joins the first start now and then for four weeks', 'Have the team leaders sign weekly that it was done', 'Wait until the teams ask for it and agree nothing until then'],
-          answer: 'He first joins the first start now and then for four weeks',
+          options: ['Roll it out at once and mail him monthly about the teams', 'That he first comes to this start regularly for four weeks', 'Have the team leaders sign weekly that it was done', 'Wait until the teams ask for it and agree nothing until then'],
+          answer: 'That he first comes to this start regularly for four weeks',
           why: 'His presence is the condition. A mail or a signature shows that something happens, not whether it helps, and waiting without an agreement lets it lie.',
         },
         {
@@ -675,9 +675,9 @@ export default {
         },
         {
           q: 'The start takes a neat eight minutes, everyone is on time and for two weeks each has said “nothing to report”. What do you say to the manager?',
-          options: ['“This start runs tight, we can copy it to other teams like this.”', '“The team is not motivated. Can you have a word with them?”', '“Two weeks is too short to say anything. Let us look again in a year.”', '“I see little happening after the start. Shall we find out first?”'],
+          options: ['“This start runs tight, we can copy it to other teams like this.”', '“The team is not motivated. Can you have a word with them?”', '“Two quiet weeks is quite normal. Let us just start the second team.”', '“I see little happening after the start. Shall we find out first?”'],
           answer: '“I see little happening after the start. Shall we find out first?”',
-          why: 'Tight is not the same as useful. Copying multiplies the empty form, blaming the team makes it quieter, and waiting a year is not needed.',
+          why: 'Tight is not the same as useful. Copying multiplies the empty form, blaming the team makes it quieter, and calling two empty weeks normal skips finding out.',
         },
         {
           q: 'A team says: “Whatever we report, we hear nothing about it.” What is your first step?',
@@ -690,7 +690,7 @@ export default {
         {
           kind: 'order',
           q: 'Put the steps towards a second team in a logical order.',
-          items: ['Agree the condition, with a date', 'Watch for a few weeks whether the first start does something', 'Choose together a team whose leader wants it', 'Agree what is the same and what the team fills in', 'Let the second team start'],
+          items: ['Agree the condition, with a date', 'Watch in those weeks whether the first start does something', 'Choose together a team whose leader wants it', 'Agree what is the same and what the team fills in', 'Let the second team start'],
           why: 'First the agreement, then see whether the first is worth it, only then choose, set up and begin.',
         },
         {
@@ -705,9 +705,9 @@ export default {
           why: 'Time and numbers may differ. The order and the way up are the same for all teams.',
         },
         {
-          q: 'You are team captain. Your own daily start no longer does anything. Another captain asks you to help him start one too. What do you say?',
-          options: ['“Gladly. Come and watch on Monday and take over our board and agenda.”', '“Rather not. I think a daily start does not work in our teams.”', '“Gladly, but first I want to get ours going again. In a month?”', '“Fine, if you also lead ours, because I have no time for it.”'],
-          answer: '“Gladly, but first I want to get ours going again. In a month?”',
+          q: 'At a client you coach the daily start of the Assembly team, and it no longer does anything. The Packing team leader asks you to start one with his team too. What do you say?',
+          options: ['“Gladly. Come and watch on Monday and then take over the Assembly board and agenda.”', '“Rather not. I think a daily start does not suit the way you work here.”', '“Gladly, but first I will help Assembly get going again. Shall we look in a month?”', '“Fine, if you then take over the Assembly one, because I have no time for two.”'],
+          answer: '“Gladly, but first I will help Assembly get going again. Shall we look in a month?”',
           why: 'You keep the offer open with a time. Taking it over copies the empty form, refusing judges too fast and swapping solves nothing.',
         },
         {
@@ -729,13 +729,13 @@ export default {
         ],
         pushback: {
           lines: [
-            'I have already promised the board six departments.',
+            'I have already promised the directors six departments.',
             'If I have to go there twice a week, I will not get to my own work.',
           ],
-          model: 'Then we show the board how we get there: assembly and a second one now, the rest when those run. And those two visits are a quarter of an hour each. If that does not work out, how are six teams supposed to notice that it matters?',
+          model: 'Then we show the directors how we get there: assembly and a second one now, the rest when those two run well. And those two visits are a quarter of an hour each. If even that does not work out, I would not start with six yet: the teams see from you whether it matters.',
           rubric: [
             'Takes the promise and the workload seriously',
-            'Shows a route the board can follow',
+            'Shows a route the directors can follow',
             'Holds to the condition and explains why',
           ],
         },
