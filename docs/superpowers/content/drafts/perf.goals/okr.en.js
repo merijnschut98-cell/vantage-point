@@ -84,7 +84,7 @@ export default {
       recall: [
         {
           q: 'What is the role of the key results in an OKR?',
-          options: ['They list the projects that the team will run this quarter', 'They tell you, by measuring, if the objective is getting closer', 'They describe in inspiring words where the team wants to end up', 'They set out which person is paid for which part of the objective'],
+          options: ['They list the projects that the team will run this quarter', 'They tell you, by measuring, if the objective is getting closer', 'They say in inspiring words where the team will end up', 'They set out which person is paid for which part of the objective'],
           answer: 'They tell you, by measuring, if the objective is getting closer',
           why: 'The objective gives direction in words; the key results make it checkable.',
         },
@@ -105,9 +105,9 @@ export default {
         {
           q: 'A client says: “Google uses OKRs, so they are proven.” What is the best reply?',
           kind: 'best',
-          options: ['“True, a company of that size would not use an untested method.”', '“It only tells you who uses it, not what made them successful.”', '“Google is a software firm, so OKRs cannot work in a factory.”', '“OKRs have been disproven, so we had better choose another one.”'],
+          options: ['“True, a company of that size would not use an untested method.”', '“It only tells you who uses it, not what made them successful.”', '“Google is a software firm, so OKRs cannot work in any factory.”', '“OKRs have been disproven, so we had better choose another one.”'],
           answer: '“It only tells you who uses it, not what made them successful.”',
-          close: '“Google is a software firm, so OKRs cannot work in a factory.”',
+          close: '“Google is a software firm, so OKRs cannot work in any factory.”',
           why: 'Use by a successful firm is not a test. Nor is there a reason to say it cannot work elsewhere.',
         },
       ],
@@ -253,21 +253,21 @@ export default {
         {
           q: 'A team has no figure yet for waiting time at the loading dock. What is the best first step?',
           kind: 'best',
-          options: ['Pick a level that sounds right and correct it at the end', 'Time the waiting for a short period, then set the level', 'Leave the dock out until the system can measure it', 'Copy the level that a dock at another site has already set'],
+          options: ['Pick a level that sounds right and correct it at the end', 'Time the waiting for a short period, then set the level', 'Leave the dock out until the company system can measure it', 'Copy the level that a dock at another site has already set'],
           answer: 'Time the waiting for a short period, then set the level',
           close: 'Copy the level that a dock at another site has already set',
           why: 'A short own measurement gives a usable start. Another site has other trucks, layout and hours.',
         },
         {
           q: 'What is the weekly check-in on OKRs mainly for?',
-          options: ['Reporting to the manager which tasks have been ticked off', 'Giving each key result a final score while it is still fresh', 'Steering: checking the figures and changing course in time', 'Adding new objectives when the team finds spare hours'],
+          options: ['Reporting to the managers which tasks have been ticked off', 'Giving each key result a score while it is still fresh', 'Steering: checking the figures and changing course in time', 'Adding new objectives when the team finds spare hours'],
           answer: 'Steering: checking the figures and changing course in time',
           why: 'It is the moment to steer. A list of ticked tasks says nothing about the figures.',
         },
         {
           q: 'A team scores 0.4 on a key result. What is the best thing to do with that score?',
           kind: 'best',
-          options: ['Put it in each member’s appraisal as a partial result', 'Raise the score, since the team clearly worked very hard', 'Ask what got in the way and use that for the next set', 'Copy the same key result unchanged into the next quarter'],
+          options: ['Put it in each team member’s appraisal as a partial result', 'Raise the score, since the team clearly worked very hard', 'Ask what got in the way and use that for the next set', 'Copy the same key result unchanged into the next quarter'],
           answer: 'Ask what got in the way and use that for the next set',
           close: 'Copy the same key result unchanged into the next quarter',
           why: 'The score is the start of a talk. Repeating the line without asking why repeats the result.',
@@ -283,7 +283,7 @@ export default {
             ['“Changeover time from 70 to 45 minutes”', 'No date'],
             ['“Customers much happier with our deliveries”', 'Not measurable'],
           ],
-          why: 'Each line misses one part of figure, level now, level to reach and date.',
+          why: 'Each line misses at least one part: a figure, the level now, the level to reach or a date.',
         },
         {
           q: 'Which belong in a weekly check-in? Choose all correct answers.',
@@ -336,7 +336,7 @@ export default {
       pre: [
         {
           q: 'A key result is meant as a bold reach. What should the team agree beforehand?',
-          options: ['That reaching all of it is required of each member', 'That reaching only part of it can be a good outcome', 'That the number will be lowered in the last month', 'That the same number is also promised to the customer'],
+          options: ['That reaching all of it is required of every member', 'That reaching only part of it can be a good outcome', 'That the number will be lowered in the last month', 'That the number is also promised to the customer'],
           answer: 'That reaching only part of it can be a good outcome',
           why: 'Without that agreement a reach is read as a promise, and people either give up or play safe.',
         },
@@ -413,17 +413,17 @@ export default {
         {
           q: 'A key result must be met because a customer contract depends on it. How is it best treated?',
           kind: 'best',
-          options: ['As aspirational, so that the team feels free to try new things', 'As committed, with people and time planned in order to meet it', 'As committed, while accepting that 0.7 would also count as met', 'As a KPI only, so that it is left out of this quarter’s talks'],
+          options: ['As aspirational, so the team feels free to try new things', 'As committed, with people and time planned in order to meet it', 'As committed, but accepting that 0.7 would count as met', 'As a KPI only, so that it is left out of this quarter’s review'],
           answer: 'As committed, with people and time planned in order to meet it',
-          close: 'As committed, while accepting that 0.7 would also count as met',
+          close: 'As committed, but accepting that 0.7 would count as met',
           why: 'A committed line is expected to be met in full. Accepting 0.7 turns it back into a reach.',
         },
         {
           q: 'A plant keeps its safety figures on the board and also writes OKRs. What is the best split?',
           kind: 'best',
-          options: ['All figures move into the OKRs, so there is only one list', 'Keep watch through KPIs; use OKRs for the change you picked', 'KPIs are for managers; OKRs are for the teams on the floor', 'OKRs replace any KPI that was on target in the last quarter'],
+          options: ['All figures move into the OKRs, so there is only one list', 'Keep watch through KPIs; use OKRs for the change you picked', 'KPIs are for managers; OKRs are for the teams in each plant', 'OKRs replace any KPI that was on target last quarter'],
           answer: 'Keep watch through KPIs; use OKRs for the change you picked',
-          close: 'OKRs replace any KPI that was on target in the last quarter',
+          close: 'OKRs replace any KPI that was on target last quarter',
           why: 'A figure on target still needs watching. The split is about keeping standard against changing it.',
         },
         {
@@ -434,7 +434,7 @@ export default {
         },
         {
           q: 'A team has five objectives with four key results each. What is the main risk?',
-          options: ['The weekly check-in becomes too short to read them aloud', 'People focus on a few of them and the others slide away', 'The score at the end of the quarter cannot be calculated', 'Management will think the team is not ambitious enough'],
+          options: ['The weekly check-in becomes too short to read them aloud', 'People focus on a few of them and the others slide away', 'The score at the end of the quarter cannot be calculated', 'Management will think that the team is not ambitious enough'],
           answer: 'People focus on a few of them and the others slide away',
           why: 'Twenty results compete for the same hours, so people choose for themselves.',
         },
@@ -459,7 +459,7 @@ export default {
         },
         {
           q: 'A director asks that every team scores 1.0 on every key result. What happens to the bold ones?',
-          options: ['Teams stop proposing them and write safe ones now', 'Teams propose more of them to impress the director', 'They are reached sooner because the bar is clear', 'They stay as bold, and only the scoring changes'],
+          options: ['Teams stop proposing them and write safe ones now', 'Teams add more of them to impress the director', 'They are reached earlier because the bar is clear', 'They stay as bold, and only the scoring changes'],
           answer: 'Teams stop proposing them and write safe ones now',
           why: 'If a miss counts against you, a reach is a risk nobody needs to take.',
         },
@@ -501,7 +501,7 @@ export default {
       pre: [
         {
           q: 'A company pays a bonus on the OKR score. What is the likeliest effect on next quarter’s key results?',
-          options: ['People write bolder ones, hoping for a larger bonus', 'People write safer ones that they are sure to reach', 'People write more of them, to spread their chances', 'People write the same ones, since pay plays no part'],
+          options: ['People write bolder ones, hoping for a bigger bonus', 'People write safer ones that they are sure to reach', 'People write more of them, to spread their chances', 'People write the same ones, as pay plays no part'],
           answer: 'People write safer ones that they are sure to reach',
           why: 'When money hangs on the score, the person who sets the goal has a reason to set it low.',
         },
@@ -594,7 +594,7 @@ export default {
       recall: [
         {
           q: 'Why does removing the bonus not end all gaming of key results?',
-          options: ['Because teams then hide their scores from management', 'Because missing a goal stings without money too', 'Because scores cannot be checked once pay is left out', 'Because only committed results can be gamed'],
+          options: ['Because teams then hide their scores from management', 'Because missing a goal stings without money too', 'Because scores cannot be checked once pay is left out', 'Because only committed key results can ever be gamed'],
           answer: 'Because missing a goal stings without money too',
           why: 'Lab work found overstating near a missed goal with and without a reward. Pay is one pressure among several.',
         },
@@ -609,7 +609,7 @@ export default {
         {
           q: 'Which is the best sign of OKR theatre?',
           kind: 'best',
-          options: ['A key result ended at 0.5 and the team then discussed why', 'Key results were only written once the figures were known', 'A team changed its actions halfway through the quarter', 'An objective was dropped openly when the plan changed'],
+          options: ['A key result ended at 0.5 and the team then openly discussed why', 'Key results were only written once the figures were known', 'A team changed its actions halfway through the quarter', 'An objective was dropped openly when the plan changed'],
           answer: 'Key results were only written once the figures were known',
           close: 'An objective was dropped openly when the plan changed',
           why: 'A goal written after the result steers nothing. The others show a set that is being used.',
@@ -617,14 +617,14 @@ export default {
         {
           q: 'A site runs OKRs on four layers and teams call it paperwork. What is the best first move?',
           kind: 'best',
-          options: ['Add an OKR coach to each layer to improve the wording', 'Shrink to where real change is wanted, then judge again', 'Make the check-ins compulsory and report who is absent', 'Stop all goal setting so that the teams can get on with work'],
+          options: ['Add an OKR coach to each layer to improve how they are worded', 'Shrink to where real change is wanted, then judge again', 'Make the check-ins compulsory and report who is absent', 'Stop all goal setting so that the teams can get on with work'],
           answer: 'Shrink to where real change is wanted, then judge again',
-          close: 'Add an OKR coach to each layer to improve the wording',
+          close: 'Add an OKR coach to each layer to improve how they are worded',
           why: 'The load comes from the number of layers. Better wording does not remove it, and goals as such are still useful.',
         },
         {
           q: 'What can you fairly say about the study by Microsoft researchers of OKRs in software teams?',
-          options: ['It shows that teams with OKRs deliver more than others', 'It describes practice and does not prove an OKR effect', 'It proves that middle managers cause OKRs to fail', 'It shows that OKRs work in software and not elsewhere'],
+          options: ['It shows that teams using OKRs deliver more than other teams', 'It describes practice and does not prove an OKR effect', 'It proves that middle managers are why OKRs tend to fail', 'It shows that OKRs work in software and not elsewhere'],
           answer: 'It describes practice and does not prove an OKR effect',
           why: 'Interviews and a survey give a picture of practice. Correlations in self-reports do not show a cause.',
         },
