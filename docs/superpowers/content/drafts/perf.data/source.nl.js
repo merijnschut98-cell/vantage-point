@@ -36,8 +36,8 @@ export default {
           id: 'loss',
           title: 'Bij elke stap verlies',
           teach: [
-            'Bij iedere overgang kan iets verdwijnen of veranderen. Een korte stop wordt niet opgemerkt. Een lange stop wordt aan het eind van de dienst uit het hoofd ingevuld: vergeten of geschat. Het systeem bewaart alleen de laatste status, de eerdere is overschreven. Een regel valt buiten de selectie. Op het bord is 89,5% afgerond tot 90%.\n\nNiemand hoeft daarvoor iets verkeerds te willen.',
-            'Dit speelt niet alleen op een perslijn. In een studie naar werkorders voor gebouwonderhoud (Conte en collega’s, 2021) werkten lege velden door in de uitkomsten. Onderzoekers van ABB (Gitzel en collega’s, 2018) beschrijven na zes praktijkgevallen in hun eigen bedrijf dat gegevens uit onderhoudssystemen problemen hebben die berekeningen kunnen vertekenen.',
+            'Bij iedere overgang kan iets verdwijnen of veranderen. Een korte stop wordt niet opgemerkt. Een langere stop vult de operator pas aan het eind van de dienst in, uit het hoofd. Dan wordt hij vergeten of geschat. Het systeem bewaart alleen de laatste status, de eerdere is overschreven. Een regel valt buiten de selectie. Op het bord is 89,5% afgerond tot 90%.\n\nNiemand hoeft daarvoor iets verkeerds te willen.',
+            'Dit speelt niet alleen op een perslijn. In een studie naar werkorders voor gebouwonderhoud (Conte en collega’s, 2021) werkten lege velden door in de uitkomsten. Onderzoekers van het technologiebedrijf ABB (Gitzel en collega’s, 2018) beschrijven na zes praktijkgevallen in hun eigen bedrijf dat gegevens uit onderhoudssystemen problemen hebben die berekeningen kunnen vertekenen.',
           ],
           why: [
             'Elke stap zet het gegeven om in iets anders, en bij omzetten kan er iets wegblijven.',
@@ -80,8 +80,8 @@ export default {
           why: 'Het storingssysteem is de bron en het bestand is een kopie. Een volgende uitdraai komt weer uit de bron.',
         },
         {
-          q: 'Monteurs van een netbeheerder melden hun klussen meestal vrijdag af, ook het werk van maandag. Een planner telt per einddatum de klaar gemelde klussen. Wat ziet hij?',
-          options: ['Te veel klussen op vrijdag en te weinig op de dagen ervoor', 'Het juiste beeld, want het systeem vult de datum zelf in', 'Minder klussen in de week, want late meldingen vallen weg', 'Een vrijdagpiek op het bord, terwijl de regels wel kloppen'],
+          q: 'Monteurs van een netbeheerder melden hun klussen meestal vrijdag af, ook het werk van maandag. Het systeem neemt de dag van afmelden over als einddatum. Een planner telt per einddatum de klaar gemelde klussen. Wat ziet hij?',
+          options: ['Te veel klussen op vrijdag en te weinig op de dagen ervoor', 'Het juiste beeld, want niemand typt de datum zelf in', 'Minder klussen in de week, want late meldingen vallen weg', 'Een vrijdagpiek die echt is, omdat dan het meeste werk klaar komt'],
           answer: 'Te veel klussen op vrijdag en te weinig op de dagen ervoor',
           why: 'De einddatum legt het moment van afmelden vast. Werk van eerder in de week schuift zo naar vrijdag.',
         },
@@ -103,7 +103,7 @@ export default {
           q: 'Een netbeheerder meet hoeveel storingen op tijd zijn verholpen. Koppel elke stap aan wat daar misging.',
           kind: 'match',
           pairs: [
-            ['Vastleggen', 'De monteur schat de eindtijd een dag later'],
+            ['Vastleggen', 'De monteur vult de eindtijd een dag later uit zijn hoofd in'],
             ['Opslaan', 'Een nieuwe status wist de vorige'],
             ['Selecteren en rekenen', 'Eén regio valt buiten het filter'],
             ['Bord', '96,5% komt er als 97% op te staan'],
@@ -112,15 +112,15 @@ export default {
         },
         {
           q: 'Het percentage aansluitingen dat op tijd was, lijkt over het hele kwartaal te mooi. Je hebt één uur. Wat doe je?',
-          options: ['Het kwartaal nog eens uitrekenen met dezelfde uitdraai', 'Eén week uit dat kwartaal terugvolgen tot het werk zelf', 'Met de manager bespreken welk cijfer hij had verwacht', 'De formule van het dashboard met IT regel voor regel nalopen'],
-          answer: 'Eén week uit dat kwartaal terugvolgen tot het werk zelf',
+          options: ['Het kwartaal nog eens uitrekenen met dezelfde uitdraai', 'Eén dag uit dat kwartaal terugvolgen tot het werk zelf', 'Met de manager bespreken welk cijfer hij had verwacht', 'De formule van het dashboard met IT regel voor regel nalopen'],
+          answer: 'Eén dag uit dat kwartaal terugvolgen tot het werk zelf',
           why: 'Een kleine, volledige route laat zien waar het misgaat. Opnieuw rekenen met dezelfde regels geeft dezelfde uitkomst.',
         },
       ],
       situation: {
         scene: 'Bij een verzonnen onderdelenfabrikant staat op het bord dat perslijn 3 gisteren 42 minuten stilstond. De onderhoudsengineer zegt: “Onzin, we hebben daar de halve ochtend gestaan.”',
         ask: 'Wat zeg je tegen hem, en wat ga je doen?',
-        model: 'Ik zou zeggen dat we allebei gelijk kunnen hebben, omdat 42 minuten het eind is van een hele weg. Ik stel voor dat we samen gisterochtend teruglopen: wat het rapport optelt, welke regels er in het systeem staan, wanneer de operator ze invoerde en wat hij nog weet. Dan zien we welk deel van de ochtend er niet in zit, en waarom.',
+        model: 'Ik zou zeggen: misschien hebben we allebei gelijk. Die 42 minuten komen uit een paar stappen, en bij elke stap kan iets zijn weggevallen. Zullen we gisterochtend samen teruglopen: wat het rapport optelt, welke regels er in het systeem staan, wanneer de operator ze invoerde en wat hij nog weet? Dan zien we welk deel van de ochtend er niet in zit, en waarom.',
         rubric: [
           'Neemt de twijfel serieus zonder het cijfer meteen af te schrijven',
           'Stelt voor de weg terug te lopen voor die ene dienst',
@@ -164,7 +164,7 @@ export default {
           title: 'Een vraag die klopt',
           teach: [
             'Wie in IT of planning een uitdraai maakt, kan niet in je hoofd kijken. Zet daarom vier dingen in je vraag.\n\nWelke regels: bijvoorbeeld één regel per werkorder.\nWelke periode: van wanneer tot wanneer, en op welke datum je telt.\nWelke velden: de kolommen die je nodig hebt.\nWelke filters: wat wel en niet meedoet, zoals geannuleerde orders.',
-            'Zet er ook bij wat je wilt weten: “Ik wil zien hoeveel storingen later dan afgesproken zijn verholpen.” Dan kan de ander je waarschuwen dat een veld niet bestaat of niet betekent wat jij denkt.\n\nVraag niet meer dan je nodig hebt. Namen van mensen laat je weg als je er niets mee doet.',
+            'Zet er ook bij wat je wilt weten en wanneer je het nodig hebt. Dan kan de ander je waarschuwen als een veld iets anders betekent. Namen van mensen laat je weg als je er niets mee doet.\n\nZo kan je mail eruitzien: “Kun je me alle storingsorders sturen die in maart zijn gemeld, ook de orders die nog openstaan? Eén regel per order, met ordernummer, machine, datum van de melding, minuten en status. Ik wil zien welke machines het langst stilstaan. Lukt dat vóór vrijdag?”',
           ],
           why: [
             'Elk gat in je vraag vult de maker zelf in, en dat merk jij pas laat of nooit.',
@@ -180,7 +180,7 @@ export default {
           id: 'total',
           title: 'Eerst het totaal',
           teach: [
-            'Kijk vóór het filteren en rekenen of het totaal lijkt op een getal dat mensen al kennen. De planning zegt: ongeveer 400 storingen per maand. Staan er 1.900 regels in je bestand, dan telt er iets anders mee, bijvoorbeeld elke statuswijziging als een eigen regel. Staan er 150, dan ontbreekt er iets, zoals een regio.\n\nEen klein verschil hoeft geen fout te zijn. Vraag wel waar het vandaan komt.',
+            'Kijk vóór het filteren en rekenen of het totaal lijkt op een getal dat mensen al kennen. De planning zegt: ongeveer 400 storingen per maand. Je vroeg één maand. Staan er dan 1.900 regels in je bestand, dan telt er iets anders mee, bijvoorbeeld elke statuswijziging als een eigen regel. Staan er 150, dan ontbreekt er iets, zoals een regio.\n\nEen klein verschil hoeft geen fout te zijn. Vraag wel waar het vandaan komt.',
           ],
           why: [
             'Een totaal dat ver afwijkt, verraadt een fout in de vraag of de selectie voordat je er uren in steekt.',
@@ -195,7 +195,7 @@ export default {
           title: 'Randen, leeg, dubbel, onmogelijk',
           teach: [
             'Controleer daarna vier dingen.\n\nRanden: wat is de eerste en de laatste datum, en passen die bij je periode?\nLeeg: welke velden zijn niet ingevuld, en hoe vaak?\nDubbel: staat dezelfde gebeurtenis er twee keer in?\nOnmogelijk: minuten onder nul, klaar vóór de melding, een datum in de toekomst.',
-            'Vakmensen in datakwaliteit noemen dit volledigheid (is alles ingevuld?), uniciteit (staat elk feit er één keer in?) en geldigheid (kan deze waarde bestaan?). Die begrippen komen terug in de module Data en digitale productie, bij de zes dimensies van datakwaliteit. Voor je uitdraai zijn de gewone vragen genoeg.',
+            'Vakmensen in datakwaliteit noemen dit volledigheid (is alles ingevuld?), uniciteit (staat elk feit er één keer in?) en validiteit (kan deze waarde bestaan?). Die begrippen komen terug in de module Data en digitale productie, bij de zes dimensies van datakwaliteit. Voor je uitdraai zijn de gewone vragen genoeg.',
           ],
           why: [
             'Deze fouten veranderen een telling of gemiddelde flink, en met sorteren vind je ze in een paar minuten.',
@@ -207,11 +207,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Een verzonnen onderdelenfabrikant. Je vroeg alle storingsorders van 1 tot en met 31 maart. Acht regels uit het bestand (order, machine, datum, minuten):\n\n101, pers 1, 1 maart, 45\n102, pers 2, 4 maart, leeg\n103, zaag, 9 maart, 30\n103, zaag, 9 maart, 30\n104, pers 1, 12 maart, -20\n105, robot, 18 maart, 75\n106, pers 2, 27 maart, 15\n107, zaag, 2 april, 60\n\nZo kijk je. Randen: 107 valt buiten maart. Leeg: bij 102 ontbreken de minuten. Dubbel: 103 staat er twee keer. Onmogelijk: -20 minuten bij 104.\n\nJe mailt deze vier terug aan onderhoud en vraagt wat er gebeurd is. Zelf iets invullen doe je niet.',
+            text: 'Een verzonnen onderdelenfabrikant. Je vroeg alle storingsorders van 1 tot en met 31 maart. Acht regels uit het bestand (order, machine, datum, minuten):\n\n101, pers 1, 1 maart, 45\n102, pers 2, 4 maart, leeg\n103, zaag, 9 maart, 30\n103, zaag, 9 maart, 30\n104, pers 1, 12 maart, -20\n105, robot, 18 maart, 75\n106, pers 2, 27 maart, 15\n107, zaag, 2 april, 60\n\nZo kijk je. Randen: 107 valt buiten maart. Leeg: bij 102 ontbreken de minuten. Dubbel: 103 staat er twee keer. Onmogelijk: -20 minuten bij 104.\n\nJe vraagt onderhoud wat er bij 102, 103 en 104 is gebeurd, en de maker van het bestand waarom 107 erin zit. Zelf iets invullen doe je niet.',
           },
-          pictures: [
-            { id: 'perf.data.extract.rows', alt: 'Tabel met acht regels uit een uitdraai van storingsorders, met ordernummer, machine, datum en minuten.' },
-          ],
           ask: ['r2', 'c1'],
         },
         {
@@ -237,12 +234,12 @@ export default {
           options: ['Alle afspraken van mei met elke kolom die het systeem heeft, dan zoek ik zelf uit wat ik nodig heb', 'Alle afspraken gepland in mei, ook geannuleerde: nummer, geplande en echte datum en status', 'Een uitdraai van mei met per week het percentage niet gehaalde afspraken', 'De lijst met niet gehaalde afspraken van mei, zoals je die elke maand voor het overleg klaarzet'],
           answer: 'Alle afspraken gepland in mei, ook geannuleerde: nummer, geplande en echte datum en status',
           close: 'Alle afspraken van mei met elke kolom die het systeem heeft, dan zoek ik zelf uit wat ik nodig heb',
-          why: 'Regels, periode, velden en filter staan vast. Alle kolommen vragen lijkt veilig, maar laat open welke datum telt en wat meedoet.',
+          why: 'Regels, periode, velden en filter staan vast. Alle kolommen vragen lijkt veilig, maar laat open welke datum telt en wat meedoet. Een maandlijst of percentage is al gefilterd, dus je ziet niet wat eruit is gelaten.',
         },
         {
           q: 'Een uitdraai met de klachten van een kwartaal heeft 90 regels. De klantenservice zegt dat er ongeveer 300 binnenkwamen. Wat doe je?',
-          options: ['Het percentage op die 90 regels uitrekenen, dat is een flinke steekproef', 'De klantenservice opnieuw laten schatten, want een systeem telt beter', 'Navragen wat de selectie meenam, zoals welke kanalen en statussen', 'De 90 regels maal drie tellen, zodat het totaal weer ongeveer klopt'],
-          answer: 'Navragen wat de selectie meenam, zoals welke kanalen en statussen',
+          options: ['Het percentage op die 90 regels uitrekenen, dat is een flinke steekproef', 'De 90 aanhouden, want een schatting is minder hard dan een systeem', 'Navragen wat de selectie meenam, zoals welke kanalen en welke statussen', 'Beide aantallen op de slide zetten, met een voetnoot over het verschil'],
+          answer: 'Navragen wat de selectie meenam, zoals welke kanalen en welke statussen',
           why: 'Zo’n groot verschil wijst op iets wat buiten de selectie viel. Die 90 zijn geen willekeurige greep.',
         },
         {
@@ -274,9 +271,9 @@ export default {
         },
       ],
       situation: {
-        scene: 'Bij een verzonnen netbeheerder stuurt een analist van IT je een bestand met “alle storingen van dit jaar”. Je teamleider wil vanmiddag het gemiddelde hersteltijdcijfer op een slide.',
+        scene: 'Bij een verzonnen netbeheerder stuurt een analist van IT je een bestand met “alle storingen van dit jaar”. Je teamleider wil vanmiddag de gemiddelde hersteltijd op een slide.',
         ask: 'Wat doe je, en wat zeg je tegen je teamleider?',
-        model: 'Ik zou hem zeggen dat het cijfer er kan komen, maar dat ik eerst een halfuur controleer. Ik bewaar het bestand, vergelijk het aantal met wat de meldkamer kent, en zoek lege, dubbele en onmogelijke tijden. Vanmiddag krijgt hij het gemiddelde met één regel erbij: op hoeveel storingen het rust en hoeveel ik niet kon gebruiken.',
+        model: 'Ik zou zeggen: dat cijfer krijg je vanmiddag, maar ik wil het eerst een halfuur controleren. Ik bewaar het bestand, vergelijk het aantal met het aantal dat de meldkamer kent, en zoek lege, dubbele en onmogelijke tijden. Vanmiddag krijgt hij het gemiddelde met één regel erbij: op hoeveel storingen het rust en hoeveel ik niet kon gebruiken.',
         rubric: [
           'Controleert totaal, randen en vreemde waarden vóór het rekenen',
           'Houdt het origineel apart',
@@ -297,8 +294,8 @@ export default {
       },
       sayIt: 'Vraag in 60 seconden hardop een uitdraai aan, met regels, periode, velden en filters.',
       terms: [
-        { term: 'Filter', def: 'De regel die bepaalt welke regels wel en niet in een selectie komen.' },
-        { term: 'Geldigheid', def: 'Of een waarde kan bestaan; minuten onder nul zijn niet geldig.' },
+        { term: 'Filter', def: 'De voorwaarde die bepaalt welke regels wel en niet in een selectie komen.' },
+        { term: 'Validiteit', def: 'Of een waarde kan bestaan; minuten onder nul zijn niet valide.' },
       ],
     },
     {
@@ -319,14 +316,14 @@ export default {
           title: 'Naast elkaar leggen',
           teach: [
             'Twee totalen vergelijken vertelt alleen dát er een verschil is. Leg daarom de regels naast elkaar. Kies een sleutel: iets wat in beide lijsten hetzelfde is, zoals het ordernummer. Zoek dan per nummer of het in de andere lijst staat.\n\nOok bij gelijke totalen is dit nodig: een gemiste regel en een dubbele regel heffen elkaar op.',
-            'Kijk eerst naar de vier bekende oorzaken van verschil tussen rapporten: een andere definitie, periode, verversmoment of filter. Zijn die gelijk, dan zit het resterende verschil niet in de instellingen. Dat vind je alleen per regel.',
+            'Controleer vóór het koppelen vier dingen: gebruiken beide lijsten dezelfde definitie, periode, hetzelfde filter en hetzelfde verversmoment (wanneer de gegevens voor het laatst zijn opgehaald)? Is dat gelijk en verschillen de cijfers nog, dan moet je de regels in.',
           ],
           why: [
             'Een regel die je kunt aanwijzen, kun je navragen bij iemand die het werk deed. Een totaal niet.',
             'De instellingen nakijken kost minuten en verklaart soms honderden regels tegelijk.',
           ],
           simpler: [
-            'Denk aan twee mensen die na een feest de glazen tellen en allebei op dertig komen. Pas als je ze naast elkaar zet, zie je dat de een een vaas heeft meegeteld.',
+            'Denk aan twee mensen die na een feest de glazen tellen en allebei op dertig komen. Lopen ze glas voor glas na, dan blijkt de een een vaas te hebben meegeteld en een glas te hebben gemist.',
             'Denk aan twee klokken die niet gelijk lopen. Voor je gaat ruziën over wie te laat was, kijk je of ze op dezelfde tijd staan.',
           ],
           ask: ['r0'],
@@ -335,7 +332,7 @@ export default {
           id: 'piles',
           title: 'Vier stapels',
           teach: [
-            'Elke regel valt in één van vier stapels.\n\nIn beide en gelijk: klaar.\nIn beide, maar verschillend: bijvoorbeeld een andere einddatum.\nAlleen in A.\nAlleen in B.\n\nNeem per stapel een paar regels en zoek de oorzaak, zoals te laat ingevoerd, dubbel geboekt of buiten het systeem om gedaan. Tel daarna per oorzaak en begin bij de grootste.',
+            'Elke regel valt in één van vier stapels. Die bepaalt wat je doet.\n\nIn beide en gelijk: klaar.\nIn beide, maar verschillend: bijvoorbeeld een andere einddatum.\nAlleen in A.\nAlleen in B.\n\nNeem uit de andere drie stapels een paar regels en zoek de oorzaak, zoals te laat ingevoerd, dubbel geboekt of buiten het systeem om gedaan. Tel daarna per oorzaak en begin bij de grootste.',
           ],
           why: [
             'Elke stapel wijst naar een ander soort oorzaak. Door elkaar zie je alleen een lange lijst met verschillen.',
@@ -421,13 +418,13 @@ export default {
         },
         {
           q: 'Een planner houdt naast het systeem een eigen lijst met spoedklussen bij. Zijn manager wil die verbieden. Wat raad je aan?',
-          options: ['Eerst bij IT navragen of het systeem klopt, en de lijst dan verbieden', 'De lijst voortaan als bron voor de klussen nemen, hij kent het werk', 'Eerst nagaan wat erin staat dat hij in het systeem niet kwijt kan', 'De lijst laten bestaan en er niet naar vragen, zolang het werk loopt'],
+          options: ['Eerst bij IT navragen of het systeem klopt, en de lijst dan verbieden', 'De lijst voortaan als bron nemen, want hij kent het werk', 'Eerst nagaan wat erin staat dat hij in het systeem niet kwijt kan', 'De lijst laten bestaan en er niet naar vragen, zolang het werk loopt'],
           answer: 'Eerst nagaan wat erin staat dat hij in het systeem niet kwijt kan',
           why: 'Pas als je weet wat de lijst opvangt, kun je kiezen: veld toevoegen, lijst officieel maken of stoppen.',
         },
         {
-          q: 'De telling in het magazijn en het systeem verschillen elke maand een paar goedkope boutjes. De oorzaak is bekend. Wat is verstandig?',
-          options: ['Maandelijks de boutjes uitzoeken tot telling en systeem gelijk zijn', 'Noteren met de oorzaak en een grens afspreken waarboven je opnieuw kijkt', 'De voorraad in het systeem zonder melding gelijktrekken met de telling', 'Stoppen met tellen, omdat er toch maand na maand hetzelfde uitkomt'],
+          q: 'De telling in het magazijn en die in het systeem verschillen elke maand een paar goedkope boutjes. De oorzaak is bekend. Wat is verstandig?',
+          options: ['Elke maand de boutjes uitzoeken tot de telling en het systeem gelijk zijn', 'Noteren met de oorzaak en een grens afspreken waarboven je opnieuw kijkt', 'De voorraad in het systeem zonder melding gelijktrekken met de telling', 'Stoppen met tellen, omdat er toch maand na maand hetzelfde uitkomt'],
           answer: 'Noteren met de oorzaak en een grens afspreken waarboven je opnieuw kijkt',
           why: 'Het verschil is bekend en klein en verandert geen besluit. De grens zorgt dat je merkt wanneer dat niet meer zo is.',
         },
@@ -447,9 +444,9 @@ export default {
         {
           q: 'Welke vragen helpen je kiezen welke bron leidt bij een besluit? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Wie voert het in, en op welk moment?', 'Past de bron bij wat het besluit vraagt?', 'Wat staat er voor de invoerder op het spel?', 'Welk systeem was het duurst in aanschaf?', 'Welke bron geeft het gunstigste cijfer?'],
+          options: ['Wie voert het in, en op welk moment?', 'Past de bron bij wat het besluit vraagt?', 'Wat staat er voor de invoerder op het spel?', 'Welk systeem geldt als het officiële?', 'Welke bron geeft het gunstigste cijfer?'],
           answers: ['Wie voert het in, en op welk moment?', 'Past de bron bij wat het besluit vraagt?', 'Wat staat er voor de invoerder op het spel?'],
-          why: 'Een bron kies je op hoe hij ontstaat en waarvoor je hem gebruikt, niet op prijs of uitkomst.',
+          why: 'Een bron kies je op hoe hij ontstaat en waarvoor je hem gebruikt, niet op status of uitkomst.',
         },
         {
           q: 'Twee lijsten verschillen en je gaat ze vergelijken. Zet de stappen in de goede volgorde.',
@@ -461,7 +458,7 @@ export default {
       situation: {
         scene: 'Bij een verzonnen onderdelenfabrikant zegt het ERP (het bedrijfssysteem) dat 91% van de orders op tijd was. De lijst van de expeditiechef zegt 78%. Beide staan op de agenda van het overleg.',
         ask: 'Wat stel je voor aan de productieleider?',
-        model: 'Ik zou voorstellen om niet in het overleg te kiezen. Eerst leg ik voor vorige maand de orders naast elkaar op ordernummer, na een blik op periode, filter en de datum waartegen wordt gemeten. Dan zoek ik per stapel een paar oorzaken. Volgende week kunnen we per gebruik zeggen welke bron leidt, en wat het lijstje vangt dat het ERP mist.',
+        model: 'Ik zou zeggen: laten we in dit overleg nog niet kiezen. Ik controleer eerst of beide lijsten dezelfde periode, hetzelfde filter en dezelfde afgesproken datum gebruiken. Daarna leg ik de orders van vorige maand op ordernummer naast elkaar en zoek ik per stapel een paar oorzaken. Volgende week kunnen we per gebruik zeggen welke bron leidt, en wat het lijstje vangt dat het ERP mist.',
         rubric: [
           'Vergelijkt per order in plaats van tussen twee percentages te kiezen',
           'Controleert eerst periode, filter en definitie',
@@ -472,7 +469,7 @@ export default {
             'Het ERP is de officiële bron. Die 78% is iemands privélijstje.',
             'We kunnen toch gewoon 85% aanhouden tot IT het oplost?',
           ],
-          model: 'Het ERP blijft misschien leidend, maar dan wil ik weten waarom die lijst 13 punten lager komt. Misschien meet de chef tegen de datum die de klant vroeg. Een middenweg van 85% klopt voor niemand en verbergt het verschil. Geef me een week en de orders van één maand.',
+          model: 'Het ERP blijft misschien leidend, maar dan wil ik weten waarom die lijst 13 punten lager uitkomt. Misschien meet de chef tegen de datum die de klant vroeg. Een middenweg van 85% klopt voor niemand en verbergt het verschil. Geef me een week en de orders van één maand.',
           rubric: [
             'Neemt de lijst serieus als aanwijzing',
             'Wijst een middeling af met een reden',
@@ -506,7 +503,7 @@ export default {
             'Fouten ontdek je vaak later: een dubbele regel, een klus in de verkeerde week, een eindtijd die uit het hoofd is ingevuld. Corrigeren is dan goed werk.\n\nHet gevaar zit in stil veranderen. Ziet iemand dat het cijfer van vorige week ineens anders is, zonder uitleg, dan gaat hij ook aan de andere cijfers twijfelen.',
           ],
           why: [
-            'Vertrouwen komt van kunnen nagaan wat er is gebeurd. Een cijfer dat nooit beweegt, is daarom nog niet juist.',
+            'Vertrouwen ontstaat doordat je kunt nagaan wat er is gebeurd. Dat een cijfer nooit verandert, betekent nog niet dat het klopt.',
           ],
           simpler: [
             'Denk aan een afschrift van de bank. Een teruggedraaide betaling is niet erg, je ziet haar staan. Een saldo dat zomaar anders is, maakt je wel ongerust.',
@@ -517,7 +514,7 @@ export default {
           id: 'rules',
           title: 'Tot wanneer en door wie',
           teach: [
-            'Spreek drie dingen af: tot wanneer een week nog gewoon verbeterd kan worden, bijvoorbeeld tot dinsdag daarna, wie dat doet en wie het hoort. Na dat moment kan het nog, maar met een reden en een melding.\n\nLaat het niet alleen over aan degene die op het cijfer wordt beoordeeld. Een tweede persoon kijkt mee of voert de wijziging door.',
+            'Spreek drie dingen af: tot wanneer een week nog gewoon verbeterd kan worden, bijvoorbeeld tot dinsdag daarna, wie dat doet en aan wie je het meldt. Na dat moment kan het nog, maar met een reden en een melding.\n\nLaat het niet alleen over aan degene die op het cijfer wordt beoordeeld. Een tweede persoon kijkt mee of voert de wijziging door.',
             'In grotere organisaties heeft elk soort gegeven een data-eigenaar: de manager die beslist wat het betekent en wie erop let dat het klopt. De module Data en digitale productie gaat daarop in bij data-eigenaarschap. Jouw afspraken over corrigeren leg je bij die persoon neer, als die er is.',
           ],
           why: [
@@ -526,13 +523,13 @@ export default {
           ],
           simpler: [
             'Denk aan de uitslag van een wedstrijd. De speler mag zeggen dat de telling niet klopt, maar iemand anders past het scorebord aan.',
-            null,
+            'Denk aan een gedeelde keuken met één persoon die beslist wat waar staat. Wil je de indeling veranderen, dan spreek je dat met die persoon af.',
           ],
           example: {
             kind: 'faded',
             text: 'Een verzonnen onderdelenfabrikant. De teamleider onderhoud wordt beoordeeld op het aandeel klussen dat op tijd klaar is. Hij kan zelf einddatums wijzigen, ook van maanden terug, en de oude datum verdwijnt dan. De controller vertrouwt het cijfer niet meer.',
-            ask: 'Welke afspraken stel je voor, en hoe breng je ze aan de teamleider?',
-            reveal: 'Stel een sluitmoment per week voor, daarna alleen wijzigen met een reden. De oude datum blijft zichtbaar, met wie en wanneer. De planner voert wijzigingen door op verzoek van de teamleider. Zeg erbij dat het hem beschermt: als iemand twijfelt, kan hij laten zien wat er is gebeurd.',
+            ask: 'Welke afspraken stel je voor, en hoe leg je ze voor aan de teamleider?',
+            reveal: 'Stel een sluitmoment per week voor, daarna alleen wijzigen met een reden. De oude datum blijft zichtbaar, met wie en wanneer. De planner voert wijzigingen door op verzoek van de teamleider. Zeg erbij dat het hem beschermt: als iemand twijfelt, kan hij laten zien wat er is gebeurd. De controller krijgt elke week de lijst met wijzigingen.',
           },
           ask: ['r1', 'c1'],
         },
@@ -540,7 +537,7 @@ export default {
           id: 'trace',
           title: 'Een zichtbaar spoor',
           teach: [
-            'Leg bij elke correctie vijf dingen vast, elk in een eigen veld: oude waarde, nieuwe waarde, wie, wanneer en waarom. De oude waarde haal je niet weg. Bij het cijfer staat een korte noot: “week 12 van 31 naar 28: dubbele meldingen”. In dit voorbeeld deed de planner van dienst de correctie op 26 maart.\n\nDit is goede praktijk. Het is niet met proeven bewezen.',
+            'Leg bij elke correctie vijf dingen vast, elk in een eigen veld: oude waarde, nieuwe waarde, wie, wanneer en waarom. De oude waarde haal je niet weg. Bij het cijfer staat een korte noot: “week 12 van 31 naar 28 storingen: dubbele meldingen”. In dit voorbeeld deed de planner van dienst de correctie op 26 maart.\n\nDeze afspraken over corrigeren zijn goede praktijk. Ze zijn niet met proeven bewezen.',
           ],
           why: [
             'Met oud en nieuw naast elkaar kan iedereen zelf zien hoe groot de wijziging was en welke kant ze op ging.',
@@ -560,7 +557,7 @@ export default {
             'Een uur voor het overleg zegt een manager: “Zet die klus even op vorige week, dan staan we op groen.” Zeg niet alleen nee. Vraag wat er echt gebeurd is en kijk het na. Klopt de datum niet, dan corrigeer je volgens de afspraak. Klopt hij wel, dan blijft het cijfer rood en help je met een korte toelichting die de manager in het overleg kan gebruiken.',
           ],
           why: [
-            'De manager wil vooral niet overvallen worden. Een goede toelichting geeft dat, zonder dat het getal onwaar wordt.',
+            'De manager wil vaak vooral niet overvallen worden. Een goede toelichting geeft dat, zonder dat het getal onwaar wordt.',
           ],
           simpler: [
             'Denk aan een vriend die vraagt of je wilt zeggen dat hij op tijd was. Je kijkt samen hoe laat het echt was en helpt hem het uit te leggen.',
@@ -579,10 +576,10 @@ export default {
         {
           kind: 'best',
           q: 'Een regiomanager wordt afgerekend op de hersteltijd en wil als enige de tijden kunnen corrigeren. Wat is het beste voorstel?',
-          options: ['Hij doet voorstellen, en een ander controleert ze en voert ze door', 'Akkoord, hij kent de storingen en wordt op het cijfer aangesproken', 'Niemand verandert de tijden achteraf, dan kan er geen discussie ontstaan', 'IT voert de wijzigingen uit, want IT heeft geen belang bij het cijfer'],
+          options: ['Hij doet voorstellen, en een ander controleert ze en voert ze door', 'Akkoord, hij kent de storingen en wordt op het cijfer aangesproken', 'Niemand verandert de tijden achteraf, dan kan er geen discussie ontstaan', 'IT voert door wat hij aanlevert, dan komt hij niet in het systeem'],
           answer: 'Hij doet voorstellen, en een ander controleert ze en voert ze door',
           close: 'Niemand verandert de tijden achteraf, dan kan er geen discussie ontstaan',
-          why: 'Zijn kennis blijft nodig, maar niet als enige. Alles bevriezen laat bekende fouten staan.',
+          why: 'Zijn kennis blijft nodig, maar niet als enige. Alles bevriezen laat bekende fouten staan. Wie alleen invoert wat hij aanlevert, controleert niets.',
         },
         {
           q: 'Een planner corrigeert de eindtijd van een storing. Wat hoort er in het spoor? Kies alle juiste antwoorden.',
@@ -593,9 +590,9 @@ export default {
         },
         {
           q: 'Voor de kwartaalrapportage wil een manager drie klachten als “vraag” laten boeken: “Het waren geen echte klachten.” Wat zeg je?',
-          options: ['Laten we ze samen nalopen, en dan beslist u welke klachten meetellen', 'Goed, u kent die klachten beter dan ik, dus ik boek ze vandaag nog om', 'Ik boek ze niet om en laat de directie weten dat u dat aan mij vroeg', 'Laten we ze toetsen aan onze afspraak over klachten en dat vastleggen'],
-          answer: 'Laten we ze toetsen aan onze afspraak over klachten en dat vastleggen',
-          why: 'Misschien heeft de manager gelijk. Dat toets je aan de afspraak, en de uitkomst is daarna te volgen.',
+          options: ['Laten we ze samen nalopen, en dan beslis jij welke klachten meetellen', 'Goed, jij kent die klachten beter dan ik, dus ik boek ze vandaag nog om', 'Ik boek ze niet om en laat de directie weten dat je dat aan mij vroeg', 'Laten we ze toetsen aan onze definitie van een klacht en dat vastleggen'],
+          answer: 'Laten we ze toetsen aan onze definitie van een klacht en dat vastleggen',
+          why: 'Misschien heeft de manager gelijk. Dat toets je aan de afspraak, en de uitkomst is daarna te volgen. Laat je de manager beslissen, dan bepaalt iemand met belang het cijfer.',
         },
       ],
       practice: [
@@ -626,7 +623,7 @@ export default {
             'Het is één storing. Niemand die dat merkt.',
             'Ik ben je manager. Ik neem de verantwoordelijkheid.',
           ],
-          model: 'Misschien merkt niemand het vandaag, maar als het later uitkomt, gelooft niemand onze andere cijfers meer. U beslist wat we zeggen; het tijdstip van de melding kunnen we allebei niet kiezen. Ik zet het eerlijke cijfer neer met een toelichting waar u mee voor de dag kunt komen.',
+          model: 'Dat snap ik, en wat we erover zeggen is aan jou. Maar het tijdstip van de melding ligt vast, daar kunnen we allebei niets aan veranderen. Als het later uitkomt, gaan mensen ook aan onze andere cijfers twijfelen. Ik zet het echte cijfer neer, met twee zinnen waarmee je in het overleg kunt uitleggen wat er gebeurde.',
           rubric: [
             'Blijft rustig en zonder verwijt',
             'Legt het risico voor het vertrouwen uit',

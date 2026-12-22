@@ -13,7 +13,8 @@ All questions are tap answers: no `num`, no `gap`. Levels 1 and 2 have a worked 
 
 ## Deviations from the proposal
 
-- Pictures are drafted in `source.pictures.js`; at wiring it moves to `src/content/courses/pictures/perf.data.js`.
+- `extract` has no picture, although the proposal lists a table: a picture cannot sit on the example card, so the eight rows would show twice. The worked example carries them (review E5).
+- The other pictures are drafted in `source.pictures.js`; at wiring it moves to `src/content/courses/pictures/perf.data.js`.
 - `reconcile` uses a table of the four piles, not a grid: the piles do not form two axes.
 - The `path` flow sits in the part `loss`, not in `steps`, so its notes follow the text that explains them.
 - `extract` recall 3 and `corrections` recall 2 are about the part that asks them (the original, the trace).
@@ -36,7 +37,7 @@ Grades as in the proposal, section 4: A, B, C. All cases, names and numbers in t
 
 - `validateModule` with a stand-in index entry: no errors except "needs 2-8 topics" (the stand-in holds one topic).
 - `checkPictureData` and `checkModulePictures`: no errors.
-- Question lint on the drafts (`lintModule`, nl and en): no findings. `scripts/lintquestions.js` reads only registered modules.
+- Question lint on the drafts (`lintModule`), after the review fixes: five findings from the review's own wording, left as given. `reconcile#r4` absolute (nl, en), `corrections#r1` absolute and off-topic (en), `extract#r1` off-topic (nl). `scripts/lintquestions.js` reads only registered modules.
 - nl and en have the same structure and the same key positions. Keys of single-answer questions: position 1: 4, 2: 6, 3: 6, 4: 5.
 
 ## For wiring

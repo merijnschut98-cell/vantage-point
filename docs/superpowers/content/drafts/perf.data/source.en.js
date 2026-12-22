@@ -36,8 +36,8 @@ export default {
           id: 'loss',
           title: 'Loss at every step',
           teach: [
-            'At every handover something can vanish or change. A short stop is not noticed. A long stop is filled in from memory at the end of the shift: forgotten or estimated. The system keeps only the latest status, the earlier one is overwritten. A record falls outside the selection. On the board 89.5% is rounded to 90%.\n\nNobody needs to mean any harm for this to happen.',
-            'This is not only about a press line. In a study of work orders for building maintenance (Conte and colleagues, 2021), empty fields affected the results. Researchers at ABB (Gitzel and colleagues, 2018) describe, after six case studies inside their own company, that data from maintenance systems have problems that can distort calculations.',
+            'At every handover something can vanish or change. A short stop is not noticed. A longer stop is only entered at the end of the shift, from memory. Then it is forgotten or estimated. The system keeps only the latest status, the earlier one is overwritten. A record falls outside the selection. On the board 89.5% is rounded to 90%.\n\nNobody needs to mean any harm for this to happen.',
+            'This is not only about a press line. In a study of work orders for building maintenance (Conte and colleagues, 2021), empty fields affected the results. Researchers at the technology company ABB (Gitzel and colleagues, 2018) describe, after six case studies inside their own company, that data from maintenance systems have problems that can distort calculations.',
           ],
           why: [
             'Each step turns the data into something else, and something can be left behind on the way.',
@@ -75,13 +75,13 @@ export default {
       recall: [
         {
           q: 'A planner mails you May’s faults in an Excel file taken from the fault system. You find a wrong end time. Where does it need correcting to stay right?',
-          options: ['In the Excel file, since that is the place where you found it', 'In the monthly report, since that is what the managers read', 'In the fault system, since that is where it was first recorded', 'On the board, since that is the number the team steers on'],
+          options: ['In the Excel file, since that is the very place where you found it', 'In the monthly report, since that is what the managers read', 'In the fault system, since that is where it was first recorded', 'On the board, since that is the number the team steers on'],
           answer: 'In the fault system, since that is where it was first recorded',
           why: 'The fault system is the source and the file is a copy. The next extract comes from the source again.',
         },
         {
-          q: 'A grid operator’s technicians mostly close their jobs on Friday, Monday’s work included. A planner counts finished jobs per day by end date. What does he see?',
-          options: ['Too many jobs on Friday and too few on the days before it', 'The right picture, since the system fills in the date itself', 'Fewer jobs in the week, since late closings drop out of it', 'A Friday peak on the board, while the stored records are right'],
+          q: 'A grid operator’s technicians mostly close their jobs on Friday, Monday’s work included. The system takes the day of closing as the end date. A planner counts finished jobs per day by end date. What does he see?',
+          options: ['Too many jobs on Friday and too few on the days before it', 'The right picture, since nobody types in the date by hand', 'Fewer jobs that week, as late closings drop out', 'A real Friday peak, since that is when most work gets finished'],
           answer: 'Too many jobs on Friday and too few on the days before it',
           why: 'The end date records the moment of closing. So work from earlier in the week moves to Friday.',
         },
@@ -103,7 +103,7 @@ export default {
           q: 'A grid operator measures how many faults are fixed on time. Match each step with what went wrong there.',
           kind: 'match',
           pairs: [
-            ['Record', 'The technician guesses the end time a day later'],
+            ['Record', 'The technician fills in the end time from memory a day later'],
             ['Store', 'A new status wipes the previous one'],
             ['Select and calculate', 'One region falls outside the filter'],
             ['Board', '96.5% is shown there as 97%'],
@@ -112,15 +112,15 @@ export default {
         },
         {
           q: 'The share of connections completed on time looks too good for the whole quarter. You have one hour. What do you do?',
-          options: ['Work out the whole quarter once more from the same extract', 'Trace one week of that quarter back to the work itself', 'Talk with the manager about which figure was expected', 'Go through the dashboard formula line by line with IT'],
-          answer: 'Trace one week of that quarter back to the work itself',
+          options: ['Work out the whole quarter once more from the same extract', 'Trace one day of that quarter back to the work itself', 'Talk with the manager about which figure was expected', 'Go through the dashboard formula line by line with IT'],
+          answer: 'Trace one day of that quarter back to the work itself',
           why: 'A small, complete route shows where it goes wrong. Calculating again from the same records gives the same result.',
         },
       ],
       situation: {
         scene: 'At a made-up parts manufacturer the board says press line 3 stood still for 42 minutes yesterday. The maintenance engineer says: “Nonsense, we stood there half the morning.”',
         ask: 'What do you say to him, and what will you do?',
-        model: 'I would say we may both be right, because 42 minutes is the end of a long path. I suggest we walk back yesterday morning together: what the report adds up, which records are in the system, when the operator entered them and what he still remembers. Then we see which part of the morning is missing, and why.',
+        model: 'I would say: maybe we are both right. Those 42 minutes came through a few steps, and at each one something can drop out. Shall we walk back yesterday morning together: what the report adds up, which records are in the system, when the operator entered them and what he still remembers? Then we see which part of the morning is missing, and why.',
         rubric: [
           'Takes the doubt seriously without writing off the number at once',
           'Suggests walking the path back for that one shift',
@@ -164,7 +164,7 @@ export default {
           title: 'A request that works',
           teach: [
             'Whoever in IT or planning makes an extract cannot look inside your head. So put four things in your request.\n\nWhich records: for example one line per work order.\nWhich period: from when to when, and by which date you count.\nWhich fields: the columns you need.\nWhich filters: what is in and what is out, such as cancelled orders.',
-            'Also say what you want to know: “I want to see how many faults were fixed later than agreed.” Then the other person can warn you that a field does not exist or does not mean what you think.\n\nDo not ask for more than you need. Leave out people’s names if you will not use them.',
+            'Also say what you want to know and when you need it. Then the other person can warn you if a field means something else. Leave out names you will not use.\n\nYour mail could read: “Can you send me all breakdown orders reported in March, including the ones still open? One line per order, with order number, machine, date of the report, minutes and status. I want to see which machines stand still longest. Could you do that by Friday?”',
           ],
           why: [
             'Every gap in your request is filled in by the maker, and you notice late or never.',
@@ -180,7 +180,7 @@ export default {
           id: 'total',
           title: 'The total first',
           teach: [
-            'Before you filter or calculate, see whether the total looks like a number people already know. Planning says: about 400 faults a month. If your file has 1,900 lines, something else is being counted, for example every status change as a line of its own. If it has 150, something is missing, such as a region.\n\nA small gap need not be an error. Do ask where it comes from.',
+            'Before you filter or calculate, see whether the total looks like a number people already know. Planning says: about 400 faults a month. You asked for one month. If your file then has 1,900 lines, something else is being counted, for example every status change as a line of its own. If it has 150, something is missing, such as a region.\n\nA small gap need not be an error. Do ask where it comes from.',
           ],
           why: [
             'A total that is far off gives away a mistake in the request or the selection before you spend hours on it.',
@@ -207,11 +207,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A made-up parts manufacturer. You asked for all breakdown orders from 1 to 31 March. Eight lines from the file (order, machine, date, minutes):\n\n101, press 1, 1 March, 45\n102, press 2, 4 March, empty\n103, saw, 9 March, 30\n103, saw, 9 March, 30\n104, press 1, 12 March, -20\n105, robot, 18 March, 75\n106, press 2, 27 March, 15\n107, saw, 2 April, 60\n\nThis is how you look. Edges: 107 falls outside March. Empty: 102 has no minutes. Double: 103 is in there twice. Impossible: -20 minutes at 104.\n\nYou send these four back to maintenance and ask what happened. You fill nothing in yourself.',
+            text: 'A made-up parts manufacturer. You asked for all breakdown orders from 1 to 31 March. Eight lines from the file (order, machine, date, minutes):\n\n101, press 1, 1 March, 45\n102, press 2, 4 March, empty\n103, saw, 9 March, 30\n103, saw, 9 March, 30\n104, press 1, 12 March, -20\n105, robot, 18 March, 75\n106, press 2, 27 March, 15\n107, saw, 2 April, 60\n\nThis is how you look. Edges: 107 falls outside March. Empty: 102 has no minutes. Double: 103 is in there twice. Impossible: -20 minutes at 104.\n\nYou ask maintenance what happened at 102, 103 and 104, and whoever made the file why 107 is in it. You fill nothing in yourself.',
           },
-          pictures: [
-            { id: 'perf.data.extract.rows', alt: 'Table with eight lines from an extract of breakdown orders, showing order number, machine, date and minutes.' },
-          ],
           ask: ['r2', 'c1'],
         },
         {
@@ -234,15 +231,15 @@ export default {
         {
           kind: 'best',
           q: 'You want to know how many connection appointments in May were missed. Which request to the planner is best?',
-          options: ['All May appointments with every column the system has, and then I will work out myself what I need', 'All appointments planned in May, cancelled ones too: number, planned and actual date and status', 'An overview of May with the share of appointments carried out on the planned day, per week', 'The list of missed appointments for May, the way you prepare it for the meeting every month'],
+          options: ['All May appointments with every column the system has, and then I will work out myself what I need', 'All appointments planned in May, cancelled ones too: number, planned and actual date and status', 'An overview of May with the share of missed appointments per week', 'The list of missed appointments for May, the way you prepare it for the meeting every month'],
           answer: 'All appointments planned in May, cancelled ones too: number, planned and actual date and status',
           close: 'All May appointments with every column the system has, and then I will work out myself what I need',
-          why: 'Records, period, fields and filter are fixed. Asking for every column seems safe but leaves open which date counts and what is in.',
+          why: 'Records, period, fields and filter are fixed. Asking for every column seems safe but leaves open which date counts and what is in. A monthly list or a percentage is already filtered, so you cannot see what was left out.',
         },
         {
           q: 'An extract of a quarter’s complaints has 90 lines. Customer service says about 300 came in. What do you do?',
-          options: ['Work out the share on those 90, as that is a solid sample', 'Ask customer service to estimate again, as systems count better', 'Ask what the selection took in, such as which channels and statuses', 'Count the 90 lines three times, so the total roughly fits again'],
-          answer: 'Ask what the selection took in, such as which channels and statuses',
+          options: ['Work out the share on those 90, as that is a solid sample', 'Stick with the 90, as an estimate is weaker than a system count', 'Ask what the selection took in, such as channels and statuses', 'Put both totals on the slide, with a footnote about the gap'],
+          answer: 'Ask what the selection took in, such as channels and statuses',
           why: 'A gap this large points to something left out of the selection. Those 90 are not a random handful.',
         },
         {
@@ -276,7 +273,7 @@ export default {
       situation: {
         scene: 'At a made-up grid operator an IT analyst sends you a file with “all faults this year”. Your team leader wants the average repair time on a slide this afternoon.',
         ask: 'What do you do, and what do you tell your team leader?',
-        model: 'I would tell him the number can be there, but that I check for half an hour first. I keep the file, compare the count with what the control room knows, and look for empty, double and impossible times. This afternoon he gets the average with one line attached: how many faults it rests on and how many I could not use.',
+        model: 'I would say: you will have the number this afternoon, but I want to check it for half an hour first. I keep the file, compare the count with what the control room knows, and look for empty, double and impossible times. This afternoon he gets the average with one line attached: how many faults it rests on and how many I could not use.',
         rubric: [
           'Checks total, edges and odd values before calculating',
           'Keeps the original apart',
@@ -297,7 +294,7 @@ export default {
       },
       sayIt: 'In 60 seconds, ask out loud for an extract, naming records, period, fields and filters.',
       terms: [
-        { term: 'Filter', def: 'The rule that decides which records do and do not get into a selection.' },
+        { term: 'Filter', def: 'The condition that decides which records do and do not get into a selection.' },
         { term: 'Validity', def: 'Whether a value can exist; minutes below zero are not valid.' },
       ],
     },
@@ -319,14 +316,14 @@ export default {
           title: 'Putting them side by side',
           teach: [
             'Comparing two totals only tells you that there is a gap. So put the records side by side. Choose a key: something that is the same in both lists, such as the order number. Then look up for each number whether it is in the other list.\n\nYou need this even when the totals are equal: a missed record and a double one cancel out.',
-            'First look at the four known causes of two reports differing: another definition, period, refresh time or filter. Once those are equal, what is left of the gap does not come from the settings. You only find it record by record.',
+            'Before you match, check four things: do both lists use the same definition, period, filter and refresh time (when the data were last fetched)? If those are equal and the numbers still differ, you have to go into the records.',
           ],
           why: [
             'A record you can point to can be checked with someone who did the work. A total cannot.',
             'Checking the settings takes minutes and sometimes explains hundreds of records at once.',
           ],
           simpler: [
-            'Think of two people counting glasses after a party who both get thirty. Only when you line them up do you see that one of them counted a vase.',
+            'Think of two people counting glasses after a party who both get thirty. When they go through them glass by glass, one turns out to have counted a vase and missed a glass.',
             'Think of two clocks that do not agree. Before you argue about who was late, you check that they are set to the same time.',
           ],
           ask: ['r0'],
@@ -335,7 +332,7 @@ export default {
           id: 'piles',
           title: 'Four piles',
           teach: [
-            'Every record falls into one of four piles.\n\nIn both and equal: done.\nIn both but different: for example another end date.\nOnly in A.\nOnly in B.\n\nTake a few records from each pile and find the cause, such as entered late, booked twice or done outside the system. Then count per cause and start with the biggest.',
+            'Every record falls into one of four piles. The pile decides what you do.\n\nIn both and equal: done.\nIn both but different: for example another end date.\nOnly in A.\nOnly in B.\n\nTake a few records from each of the other three piles and find the cause, such as entered late, booked twice or done outside the system. Then count per cause and start with the biggest.',
           ],
           why: [
             'Each pile points to another kind of cause. Mixed together you only see a long list of differences.',
@@ -421,13 +418,13 @@ export default {
         },
         {
           q: 'A planner keeps his own list of rush jobs next to the system. His manager wants to ban it. What do you advise?',
-          options: ['First ask IT to confirm the system is right, then ban the list', 'Use the list as the source for jobs from now on, he knows the work', 'First find out what is in it that he cannot put in the system', 'Let the list be and do not ask about it, as long as the work runs'],
+          options: ['First ask IT to confirm the system is right, then ban the list', 'Make the list the source from now on, he knows the work', 'First find out what is in it that he cannot put in the system', 'Let the list be and do not ask about it, as long as the work runs'],
           answer: 'First find out what is in it that he cannot put in the system',
           why: 'Once you know what the list catches, you can choose: add a field, make it official or stop.',
         },
         {
           q: 'The warehouse count and the system differ by a few cheap bolts every month. The cause is known. What is sensible?',
-          options: ['Trace the bolts monthly until the count and the system are equal', 'Note it with the cause, and agree a limit above which you look again', 'Bring the stock in the system in line with the count without saying', 'Stop counting, since the result is the same month after month'],
+          options: ['Trace the bolts each month until the count and the system match again', 'Note it with the cause, and agree a limit above which you look again', 'Bring the stock in the system in line with the count without saying', 'Stop counting, since the result is the same month after month'],
           answer: 'Note it with the cause, and agree a limit above which you look again',
           why: 'The gap is known and small and changes no decision. The limit makes sure you notice when that changes.',
         },
@@ -447,9 +444,9 @@ export default {
         {
           q: 'Which questions help you choose which source leads for a decision? Choose all that apply.',
           kind: 'all',
-          options: ['Who enters it, and at what moment?', 'Does the source fit what the decision asks?', 'What is at stake for the person entering it?', 'Which system cost the most to buy?', 'Which source gives the kindest number?'],
+          options: ['Who enters it, and at what moment?', 'Does the source fit what the decision asks?', 'What is at stake for the person entering it?', 'Which system counts as the official one?', 'Which source gives the kindest number?'],
           answers: ['Who enters it, and at what moment?', 'Does the source fit what the decision asks?', 'What is at stake for the person entering it?'],
-          why: 'You choose a source by how it comes about and what you use it for, not by price or outcome.',
+          why: 'You choose a source by how it comes about and what you use it for, not by status or outcome.',
         },
         {
           q: 'Two lists differ and you are going to match them. Put the steps in the right order.',
@@ -461,7 +458,7 @@ export default {
       situation: {
         scene: 'At a made-up parts manufacturer the ERP (the business system) says 91% of orders were on time. The dispatch chief’s list says 78%. Both are on the agenda of the meeting.',
         ask: 'What do you propose to the production manager?',
-        model: 'I would propose not to choose in the meeting. First I match last month’s orders on order number, after a look at period, filter and the date measured against. Then I find a few causes per pile. Next week we can say per use which source leads, and what the list catches that the ERP misses.',
+        model: 'I would say: let us not choose in this meeting. I first check that both lists use the same period, filter and agreed date. Then I match last month’s orders on order number and find a few causes per pile. Next week we can say per use which source leads, and what the list catches that the ERP misses.',
         rubric: [
           'Matches order by order instead of choosing between two percentages',
           'Checks period, filter and definition first',
@@ -526,13 +523,13 @@ export default {
           ],
           simpler: [
             'Think of the score in a match. A player may say the count is wrong, but someone else changes the scoreboard.',
-            null,
+            'Think of a shared kitchen where one person decides what goes where. If you want to change the layout, you agree it with that person.',
           ],
           example: {
             kind: 'faded',
             text: 'A made-up parts manufacturer. The maintenance team leader is judged on the share of jobs finished on time. He can change end dates himself, even months back, and the old date then disappears. The controller no longer trusts the number.',
             ask: 'Which rules do you propose, and how do you bring them to the team leader?',
-            reveal: 'Propose a closing moment each week, after which changes need a reason. The old date stays visible, with who and when. The planner makes changes at the team leader’s request. Add that this protects him: if someone has doubts, he can show what happened.',
+            reveal: 'Propose a closing moment each week, after which changes need a reason. The old date stays visible, with who and when. The planner makes changes at the team leader’s request. Add that this protects him: if someone has doubts, he can show what happened. The controller gets the list of changes every week.',
           },
           ask: ['r1', 'c1'],
         },
@@ -540,7 +537,7 @@ export default {
           id: 'trace',
           title: 'A visible trace',
           teach: [
-            'Record five things for each correction, each in a field of its own: old value, new value, who, when and why. You do not remove the old value. A short note goes with the number: “week 12 from 31 to 28: double reports”. In this example the planner on duty made the correction on 26 March.\n\nThis is good practice. It has not been proven in trials.',
+            'Record five things for each correction, each in a field of its own: old value, new value, who, when and why. You do not remove the old value. A short note goes with the number: “week 12 from 31 to 28 faults: double reports”. In this example the planner on duty made the correction on 26 March.\n\nThese rules for correcting are good practice. They have not been proven in trials.',
           ],
           why: [
             'With old and new side by side anyone can see how big the change was and which way it went.',
@@ -560,7 +557,7 @@ export default {
             'An hour before the meeting a manager says: “Put that job in last week, then we are green.” Do not just say no. Ask what really happened and check it. If the date is wrong, you correct it as agreed. If it is right, the number stays red and you help with a short explanation the manager can use in the meeting.',
           ],
           why: [
-            'Above all the manager does not want to be caught out. A good explanation gives that, without the number becoming untrue.',
+            'Often the manager above all does not want to be caught out. A good explanation gives that, without the number becoming untrue.',
           ],
           simpler: [
             'Think of a friend who asks you to say he was on time. You look together at what time it really was and help him explain it.',
@@ -579,10 +576,10 @@ export default {
         {
           kind: 'best',
           q: 'A regional manager is judged on repair time and wants to be the only one who can correct the times. What is the best proposal?',
-          options: ['He proposes changes, and someone else checks and makes them', 'Agreed, he knows the faults and is held to account', 'No number is changed afterwards, so no argument can arise', 'IT makes the changes he asks for, as IT has no stake in the number'],
+          options: ['He proposes changes, and someone else checks and makes them', 'Agreed, he knows the faults and is held to account', 'No number is changed afterwards, so no argument can arise', 'IT enters what he sends in, so he never touches the system'],
           answer: 'He proposes changes, and someone else checks and makes them',
           close: 'No number is changed afterwards, so no argument can arise',
-          why: 'His knowledge is still needed, but not as the only check. Freezing everything leaves known mistakes in place.',
+          why: 'His knowledge is still needed, but not as the only check. Freezing everything leaves known mistakes in place. Someone who only enters what he sends in checks nothing.',
         },
         {
           q: 'A planner corrects the end time of a fault. What belongs in the trace? Choose all that apply.',
@@ -595,7 +592,7 @@ export default {
           q: 'For the quarterly report a manager wants three complaints booked as “questions”: “They were not real complaints.” What do you say?',
           options: ['Let us go through them together, and you decide which ones count', 'Fine, you know these complaints better than I do, so I will rebook them', 'I will not rebook them and will tell the board that you asked me to', 'Let us check them against our definition of a complaint and note that'],
           answer: 'Let us check them against our definition of a complaint and note that',
-          why: 'The manager may be right. You test that against the agreement, and the result can be traced afterwards.',
+          why: 'The manager may be right. You test that against the agreement, and the result can be traced afterwards. If the manager decides, someone with a stake sets the number.',
         },
       ],
       practice: [
@@ -626,7 +623,7 @@ export default {
             'It is one fault. Nobody will notice.',
             'I am your manager. I take responsibility.',
           ],
-          model: 'Perhaps nobody notices today, but if it comes out later, nobody believes our other numbers any more. You decide what we say; neither of us gets to choose the time of the report. I will put down the honest number with an explanation you can stand up with.',
+          model: 'I understand, and what we say about it is up to you. But the time of the report is fixed; neither of us can change that. If it comes out later, people will doubt our other numbers too. I will put down the real number, with two sentences you can use in the meeting to explain what happened.',
           rubric: [
             'Stays calm and does not accuse',
             'Explains the risk to trust',
