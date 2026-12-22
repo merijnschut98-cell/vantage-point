@@ -2261,7 +2261,7 @@ export default {
       said: 'Wat je hoort van een projectleider: “We migreren gewoon alles en ruimen het in het nieuwe systeem op. Dat is veel makkelijker.”',
       recall: [
         {
-          q: 'Na een proefmigratie kloppen het totale aantal artikelen en de totale voorraadwaarde met het oude systeem. De vestiging heeft twee magazijnen. Wat vergelijk je nog voordat iemand tekent?',
+          q: 'Na een proefmigratie kloppen het aantal artikelen en de voorraadwaarde met het oude systeem. Wat vergelijk je nog voordat iemand tekent?',
           options: [
             'De totalen na een tweede lading, want één goede run kan toeval zijn',
             'De aantallen per magazijn, want twee fouten kunnen in een totaal wegvallen',
@@ -3428,7 +3428,7 @@ export default {
             'Een deel van de key users in die eerste weken in de nachtdienst inplannen',
             'De nachtploeg het nummer van de helpdesk en een kaartje per taak geven',
             'De key users in de ochtend de problemen van de nacht met hen laten nalopen',
-            'Een consultant van de partner in die eerste weken in de nachtdienst inplannen',
+            'Een consultant van de partner in week vier de nachtploeg opnieuw laten trainen',
           ],
           answer: 'Een deel van de key users in die eerste weken in de nachtdienst inplannen',
           why: 'De eerste hulp op de vloer is een collega die het werk en het systeem kent, en de nacht heeft die net zo nodig als de dag.',

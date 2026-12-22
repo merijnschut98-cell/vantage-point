@@ -2261,7 +2261,7 @@ export default {
       said: 'What you hear from a project lead: “We’ll migrate everything and clean it up in the new system. That’s much easier.”',
       recall: [
         {
-          q: 'After a trial load, the total article count and the total stock value match the old system. The site has two warehouses. What do you still compare before anyone signs?',
+          q: 'After a trial load, the article count and the stock value match the old system. What do you still compare before anyone signs?',
           options: [
             'The totals after a second load, as one matching run may be a lucky one',
             'The quantities in each warehouse, as two errors can cancel out in a total',
@@ -3428,7 +3428,7 @@ export default {
             'Plan some of the key users into the night shifts during those first weeks',
             'Give the night shift the helpdesk number and a quick card for the tasks',
             'Have the key users go through the night’s problems with them in the morning',
-            'Plan a consultant from the partner into the night shifts for those weeks',
+            'Have a partner consultant repeat the training for the nights in week four',
           ],
           answer: 'Plan some of the key users into the night shifts during those first weeks',
           why: 'The first help on the floor is a colleague who knows the work and the system, and the night needs that as much as the day.',
