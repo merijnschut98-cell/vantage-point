@@ -421,8 +421,8 @@ export default {
         },
         {
           q: 'Welke organisatie kan volgens Sitkin en collega’s een stretchdoel het best dragen?',
-          options: ['Een organisatie die het goed deed en ruimte over heeft', 'Een organisatie die verlies maakt en snel een ommekeer nodig heeft', 'Een organisatie waar elke afdeling al volledig bezet is', 'Een organisatie die net een reeks projecten heeft zien mislukken'],
-          answer: 'Een organisatie die het goed deed en ruimte over heeft',
+          options: ['Een organisatie die het de laatste tijd goed deed en ruimte over heeft', 'Een organisatie die verlies maakt en snel een ommekeer nodig heeft', 'Een organisatie waar elke afdeling al volledig bezet is', 'Een organisatie die net een reeks projecten heeft zien mislukken'],
+          answer: 'Een organisatie die het de laatste tijd goed deed en ruimte over heeft',
           why: 'Die kan proberen en missen zonder om te vallen. Juist organisaties in nood grijpen er vaker naar, en dat is de paradox.',
         },
         {
