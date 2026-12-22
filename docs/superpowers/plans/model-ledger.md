@@ -925,3 +925,5 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | re-review reward | sonnet | - | - | - | 2 important, 5 minor |
 | 2026-12-22 | trust fixes | sonnet | - | - | - | in re-review |
 | 2026-12-22 | re-review shape | opus | 7 | 1 min | 274k | approved, 4 minor |
+| 2026-12-22 | re-review trust | sonnet | 14 | 1.5 min | 252k | 2 texts, applied |
+| 2026-12-22 | draft perf.variation compare (7 charts) | sonnet | - | - | - | in review |
