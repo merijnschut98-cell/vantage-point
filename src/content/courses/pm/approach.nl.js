@@ -356,7 +356,7 @@ export default {
         {
           q: 'Zes weken nadat je een project hebt overgenomen, vraagt de sponsor of het beter gaat. In je eerste week deed je een statuscheck. Wat doe je nu?',
           options: [
-            'Dezelfde dingen tellen, bij wat in het project sinds jouw komst is geopend',
+            'Dezelfde dingen tellen voor het werk dat na jouw komst is gestart',
             'Opnieuw tellen zoals toen en beide uitkomsten naast elkaar leggen',
             'Het team een cijfer laten geven en dat naast je eerste getal leggen',
             'Je acties sinds week één opsommen en die als de vooruitgang tonen',
@@ -898,7 +898,7 @@ export default {
           id: 'predagile',
           title: 'Voorspellend en agile',
           teach: [
-            'Voorspellend (predictive): eerst plannen, dan uitvoeren en afwijkingen beheren. Je ontwerpt een nieuw orderproces, bouwt het en voert het in; na ongeveer zes maanden is het klaar. Een nieuw idee halverwege wordt eerst tegen het plan gewogen, en wie het plan goedkeurde beslist. Hier horen waterfall (fasen in vaste volgorde), PRINCE2 (een methode met fasen, thema’s en rollen) en stage-gate (een besluitpoort na elke fase) bij.',
+            'Voorspellend (predictive): eerst plannen, dan uitvoeren en afwijkingen beheren. Je ontwerpt een nieuw orderproces, bouwt het en voert het in; na ongeveer zes maanden is het klaar. Hier horen waterfall (fasen in vaste volgorde), PRINCE2 (een methode met fasen, thema’s en rollen) en stage-gate (een besluitpoort na elke fase) bij.',
             'Agile: korte rondes met elke keer iets werkends. In rondes van twee weken test je met één team een nieuwe wekelijkse afsluittijd, kijkt wat er gebeurt en past aan. Hier horen Scrum (werken in sprints, korte rondes), Kanban (werk op een bord, met een grens aan wat tegelijk loopt) en SAFe (agile voor veel teams samen) bij.',
           ],
           why: [
@@ -1236,12 +1236,12 @@ export default {
         {
           q: 'Een team telt waar inkooporders wachten en ziet dat de meeste tijd opgaat aan de handtekening van één manager. Welke volgende stap past?',
           options: [
-            'Kleine orders van één afdeling een paar weken zonder laten gaan en weer tellen',
+            'Een paar weken kleine orders van één afdeling niet laten tekenen en dan tellen',
             'De handtekening nu in één keer schrappen, want de telling bewijst het al',
             'Een vervanger kleine orders laten tekenen en dat meteen bedrijfsbreed invoeren',
             'Nog een paar maanden doortellen tot de oorzaak echt boven water is',
           ],
-          answer: 'Kleine orders van één afdeling een paar weken zonder laten gaan en weer tellen',
+          answer: 'Een paar weken kleine orders van één afdeling niet laten tekenen en dan tellen',
           why: 'In Verbeteren test je een oplossing op kleine schaal en meet je of het getal beweegt; pas daarna voer je haar breed in. De handtekening meteen schrappen, overal een vervanger invoeren of maanden doortellen slaat die test over.',
           hint: 'Bedenk welke fase volgt nadat je weet waar het werk wacht.',
         },
@@ -2127,7 +2127,7 @@ export default {
           options: [
             'De open punten met de klant doorlopen en per kaart een datum afspreken',
             'De klant om een latere einddatum vragen en de vijf kaarten laten staan',
-            'De sponsor melden dat de klant vertraagt en intussen ander werk doen',
+            'De sponsor melden dat de klant achterloopt en intussen ander werk doen',
             'De datums van de kaarten twee weken opschuiven en dan weer eens kijken',
           ],
           answer: 'De open punten met de klant doorlopen en per kaart een datum afspreken',
@@ -3479,14 +3479,14 @@ export default {
         {
           q: 'Je klant zet zijn ERP midden in je project over op een nieuwe versie, en je weekrapport haalt daar gegevens uit. Hoe kom je vooraf te weten of het rapport het blijft doen?',
           options: [
-            'Van IT schriftelijk laten bevestigen dat de koppeling is overgezet naar de nieuwe versie',
+            'Van IT horen dat ze de koppeling op de nieuwe versie hebben getest en goedgekeurd',
             'De releasenotes van de leverancier lezen op wijzigingen in je rapportvelden',
             'Het PMO vragen hoe de rapporten het bij de vorige overstap deden',
             'Je rapport een keer op de nieuwe versie laten draaien en de cijfers vergelijken',
           ],
           answer: 'Je rapport een keer op de nieuwe versie laten draaien en de cijfers vergelijken',
-          why: 'Alleen een proefdraai van je eigen rapport toont het resultaat vóór de overstap. Een bevestiging, releasenotes en een eerdere overstap testen jouw rapport niet.',
-          hint: 'Bedenk wat je het echte resultaat laat zien voordat de sponsor het ziet.',
+          why: 'Alleen een proefdraai van je eigen rapport toont het resultaat vóór de overstap. Een werkende koppeling laat niet zien dat je rapport nog de juiste cijfers geeft; alleen een proefdraai van je eigen rapport doet dat. Releasenotes en een eerdere overstap testen het ook niet.',
+          hint: 'Bedenk wat de sponsor elke week te lezen krijgt.',
         },
         {
           kind: 'match',

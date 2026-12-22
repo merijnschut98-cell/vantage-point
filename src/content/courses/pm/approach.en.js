@@ -352,7 +352,7 @@ export default {
         {
           q: 'Six weeks after you took over a project, the sponsor asks whether things are better. In your first week you did a status check. What do you do now?',
           options: [
-            'Count the same things, among the items opened since you arrived',
+            'Count the same things for the work that began after you arrived',
             'Count as you did then and set the two results next to each other',
             'Have the team give a score and set that beside your first figure',
             'List your actions since week one and present those as progress',
@@ -2563,7 +2563,7 @@ export default {
           ],
           answer: 'One person who checks each month that the figures really came through',
           why: 'Every link between tools can break. Without someone who watches it, old or missing figures land in the report unseen. A cut-off and one source are still needed, and building the link does not move who owns the figures.',
-          hint: 'Think about what you noticed by itself while you were still typing.',
+          hint: 'Think about what you saw without looking for it while you were typing.',
         },
         {
           q: 'In a client’s department three people each name a different system as the place of the project budget. Which three questions do you ask to find out?',
@@ -3470,14 +3470,14 @@ export default {
         {
           q: 'Your client moves its ERP to a new version in the middle of your project, and your weekly report draws on it. How do you find out beforehand whether the report will survive?',
           options: [
-            'Get IT to confirm in writing that the link was moved to the new version',
+            'Have IT test the link on the new version and sign off that it works',
             'Read the supplier’s release notes for changes to your report’s fields',
             'Ask the PMO how reports held up at the last switch of this kind',
             'Have your report run once on the new version and compare the figures',
           ],
           answer: 'Have your report run once on the new version and compare the figures',
-          why: 'Only a test run of your own report shows the result before the switch. A written confirmation, release notes and an earlier switch do not test your report.',
-          hint: 'Think about what shows you the real result before the sponsor sees it.',
+          why: 'Only a test run of your own report shows the result before the switch. A working link does not show that your report still gives the right figures; only a run of your own report does. Release notes and an earlier switch do not test it either.',
+          hint: 'Think about what the sponsor gets to read each week.',
         },
         {
           kind: 'match',
