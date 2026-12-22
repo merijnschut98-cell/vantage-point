@@ -1,0 +1,644 @@
+// perf.data (Nederlands, concept): onderwerp D2 Waar komt het cijfer vandaan?, vier niveaus: de weg van werkvloer naar bord, een uitdraai vragen en nakijken, twee bronnen regel voor regel vergelijken, en regels voor het aanpassen van cijfers.
+// Niveaus: Basis (path) leert de vijf stappen die een cijfer aflegt. Werkkennis (extract) leert bruikbare gegevens uit een systeem halen en controleren. Gevorderd (reconcile) leert kiezen tussen twee bronnen. Expert (corrections) leert het cijfer binnen een organisatie beschermen.
+export default {
+  lessons: [
+    {
+      id: 'perf.data.path',
+      gist: 'Een cijfer op het bord heeft een weg afgelegd, en bij elke stap kan iets wegvallen of veranderen.',
+      title: 'De weg van werkvloer naar bord',
+      pre: [
+        {
+          q: 'Een engineer zegt: “Die 42 minuten stilstand op het bord kloppen niet.” Wat wil je als eerste weten?',
+          options: ['Wie het bord vanochtend heeft bijgewerkt, en hoe vaak hij dat doet', 'Welke weg het getal heeft afgelegd, van de stop tot aan het bord', 'Wat het gemiddelde van die lijn was over de hele vorige maand', 'Of de engineer zelf tijdens die dienst gisteren op de vloer stond'],
+          answer: 'Welke weg het getal heeft afgelegd, van de stop tot aan het bord',
+          why: 'Zolang je niet weet hoe het getal is ontstaan, kun je niet zeggen waar het mis kan zijn gegaan.',
+        },
+      ],
+      parts: [
+        {
+          id: 'steps',
+          title: 'Vijf stappen',
+          teach: [
+            'Een cijfer op een bord begint als iets dat gebeurt. Daarna volgen nog vier stappen.\n\n1. Er gebeurt iets: de pers op lijn 3 stopt.\n2. Vastleggen: een operator typt de stop in, of een sensor meldt hem.\n3. Opslaan: een systeem bewaart de regel.\n4. Selecteren en rekenen: iemand neemt de stops van de vroege dienst en telt ze op.\n5. Bord: de uitkomst wordt zichtbaar voor het team.',
+            'Drie woorden kom je hierbij tegen. De bron is de plek waar een gegeven voor het eerst is vastgelegd, bijvoorbeeld het storingssysteem. Een uitdraai (extract) is een kopie van een selectie uit die bron, vaak in Excel. Een rapport is de berekende weergave die mensen lezen, zoals een maandoverzicht of een dashboard.',
+          ],
+          why: [
+            'Het bord laat alleen het eindpunt zien. Wie de stappen ervoor kent, weet aan wie hij wat moet vragen.',
+            'Mensen noemen alle drie “de data”. Met aparte woorden weet je of iemand het origineel, een kopie of een uitkomst bedoelt.',
+          ],
+          simpler: [
+            'Denk aan een pakketje. Het wordt ingepakt, gescand, in een magazijn gelegd, uitgezocht en bezorgd. Wat jij aan de deur krijgt, is het eind van een hele reis.',
+            'Denk aan koken. De voorraadkast is de bron, wat je eruit op het aanrecht zet is de uitdraai en het bord eten op tafel is het rapport.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'loss',
+          title: 'Bij elke stap verlies',
+          teach: [
+            'Bij iedere overgang kan iets verdwijnen of veranderen. Een korte stop wordt niet opgemerkt. Een lange stop wordt aan het eind van de dienst uit het hoofd ingevuld: vergeten of geschat. Het systeem bewaart alleen de laatste status, de eerdere is overschreven. Een regel valt buiten de selectie. Op het bord is 89,5% afgerond tot 90%.\n\nNiemand hoeft daarvoor iets verkeerds te willen.',
+            'Dit speelt niet alleen op een perslijn. In een studie naar werkorders voor gebouwonderhoud (Conte en collega’s, 2021) werkten lege velden door in de uitkomsten. Onderzoekers van ABB (Gitzel en collega’s, 2018) beschrijven na zes praktijkgevallen in hun eigen bedrijf dat gegevens uit onderhoudssystemen problemen hebben die berekeningen kunnen vertekenen.',
+          ],
+          why: [
+            'Elke stap zet het gegeven om in iets anders, en bij omzetten kan er iets wegblijven.',
+            'Aan een uitkomst zie je niet hoeveel er leeg was. Het getal ziet er even netjes uit.',
+          ],
+          simpler: [
+            'Denk aan het doorfluisterspelletje. Iedereen doet zijn best, en toch komt er aan het eind van de rij iets anders uit dan aan het begin is gezegd.',
+            'Denk aan een kasboekje waarin je soms vergeet een bonnetje te noteren. De optelling onderaan klopt, maar het is niet wat je echt hebt uitgegeven.',
+          ],
+          pictures: [
+            { id: 'perf.data.path.steps', alt: 'Vijf stappen onder elkaar, van gebeurtenis tot bord. Bij elke stap staat wat daar kan wegvallen of veranderen.' },
+          ],
+          ask: ['r1', 'r2', 'c0'],
+        },
+        {
+          id: 'walk',
+          title: 'Eén cijfer teruglopen',
+          teach: [
+            'Wil je weten wat een cijfer waard is, loop de weg dan terug: van het bord naar de berekening, naar de opgeslagen regels, naar de invoer en naar wat er echt gebeurde. Vraag bij elke stap: wat ging erin en wat kwam eruit?\n\nDoe het met één getal van één dag. Dat is te overzien, en je hebt meteen een concreet voorbeeld om te bespreken.',
+          ],
+          why: [
+            'Over gisteren kunnen mensen nog vertellen wat er gebeurde. Over een heel kwartaal weet niemand dat meer.',
+          ],
+          simpler: [
+            'Denk aan een vreemd bedrag op je bankafschrift. Je zoekt niet het hele jaar na. Je pakt die ene betaling en volgt haar terug tot de winkel en het bonnetje.',
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een verzonnen onderdelenfabrikant. Op het bord staat: lijn 3, 42 minuten stilstand, vroege dienst. Je loopt terug.\n\nBord: de teamleider schreef het over uit het dagrapport.\nRekenen: het rapport telt alleen stops met de code “storing”.\nOpslaan: het systeem heeft voor die dienst drie storingsregels van 20, 12 en 10 minuten.\nVastleggen: de operator vulde ze om 13.50 uur in één keer in.\nGebeurtenis: de operator vertelt dat hij korte stops niet invoert, en dat een halfuur wachten op materiaal onder een andere code staat.\n\nDe 42 klopt als optelling van de storingsregels. Het is niet de tijd dat de lijn stilstond.',
+          },
+          ask: ['r3', 'c1'],
+        },
+      ],
+      said: 'Wat je hoort op de vloer: “Het staat toch in het systeem?”',
+      recall: [
+        {
+          q: 'Een planner mailt je de storingen van mei als Excelbestand uit het storingssysteem. Je ziet een foute eindtijd. Waar moet die worden verbeterd om goed te blijven?',
+          options: ['In het Excelbestand, want daar heb jij de fout gevonden', 'In het maandrapport, want dat leest de leiding over storingen', 'In het storingssysteem, want daar is hij eerst vastgelegd', 'Op het bord, want op dat getal stuurt het team'],
+          answer: 'In het storingssysteem, want daar is hij eerst vastgelegd',
+          why: 'Het storingssysteem is de bron en het bestand is een kopie. Een volgende uitdraai komt weer uit de bron.',
+        },
+        {
+          q: 'Monteurs van een netbeheerder melden hun klussen meestal vrijdag af, ook het werk van maandag. Een planner telt per einddatum de klaar gemelde klussen. Wat ziet hij?',
+          options: ['Te veel klussen op vrijdag en te weinig op de dagen ervoor', 'Het juiste beeld, want het systeem vult de datum zelf in', 'Minder klussen in de week, want late meldingen vallen weg', 'Een vrijdagpiek op het bord, terwijl de regels wel kloppen'],
+          answer: 'Te veel klussen op vrijdag en te weinig op de dagen ervoor',
+          why: 'De einddatum legt het moment van afmelden vast. Werk van eerder in de week schuift zo naar vrijdag.',
+        },
+        {
+          q: 'Een teamleider laat je in het systeem een afgeronde klus zien die niet in de maandtelling van het rapport zit. In welke stap zoek je eerst?',
+          options: ['Bij het bord: of het getal verkeerd is overgetypt', 'Bij het opslaan: of het systeem de regel wel goed heeft bewaard', 'Bij het vastleggen: of monteurs hun klussen wel netjes afsluiten', 'Bij selecteren en rekenen: welke regels het rapport meeneemt'],
+          answer: 'Bij selecteren en rekenen: welke regels het rapport meeneemt',
+          why: 'De regel bestaat en staat opgeslagen. Dan is de kans groot dat een filter of periode hem overslaat.',
+        },
+        {
+          q: 'Je loopt de 42 minuten stilstand op het bord terug. Zet wat je nakijkt in de goede volgorde.',
+          kind: 'order',
+          items: ['Welke berekening tot de 42 minuten leidde', 'Welke regels in het systeem meetelden', 'Hoe en wanneer de operator ze invoerde', 'Wat er die dienst op de lijn gebeurde'],
+          why: 'Teruglopen begint bij de uitkomst en eindigt bij wat er op de vloer is gebeurd.',
+        },
+      ],
+      practice: [
+        {
+          q: 'Een netbeheerder meet hoeveel storingen op tijd zijn verholpen. Koppel elke stap aan wat daar misging.',
+          kind: 'match',
+          pairs: [
+            ['Vastleggen', 'De monteur schat de eindtijd een dag later'],
+            ['Opslaan', 'Een nieuwe status wist de vorige'],
+            ['Selecteren en rekenen', 'Eén regio valt buiten het filter'],
+            ['Bord', '96,5% komt er als 97% op te staan'],
+          ],
+          why: 'Elke stap heeft zijn eigen soort verlies, en daarmee zijn eigen persoon aan wie je iets vraagt.',
+        },
+        {
+          q: 'Het percentage aansluitingen dat op tijd was, lijkt over het hele kwartaal te mooi. Je hebt één uur. Wat doe je?',
+          options: ['Het kwartaal nog eens uitrekenen met dezelfde uitdraai', 'Eén week uit dat kwartaal terugvolgen tot het werk zelf', 'Met de manager bespreken welk cijfer hij had verwacht', 'De formule van het dashboard met IT regel voor regel nalopen'],
+          answer: 'Eén week uit dat kwartaal terugvolgen tot het werk zelf',
+          why: 'Een kleine, volledige route laat zien waar het misgaat. Opnieuw rekenen met dezelfde regels geeft dezelfde uitkomst.',
+        },
+      ],
+      situation: {
+        scene: 'Bij een verzonnen onderdelenfabrikant staat op het bord dat perslijn 3 gisteren 42 minuten stilstond. De onderhoudsengineer zegt: “Onzin, we hebben daar de halve ochtend gestaan.”',
+        ask: 'Wat zeg je tegen hem, en wat ga je doen?',
+        model: 'Ik zou zeggen dat we allebei gelijk kunnen hebben, omdat 42 minuten het eind is van een hele weg. Ik stel voor dat we samen gisterochtend teruglopen: wat het rapport optelt, welke regels er in het systeem staan, wanneer de operator ze invoerde en wat hij nog weet. Dan zien we welk deel van de ochtend er niet in zit, en waarom.',
+        rubric: [
+          'Neemt de twijfel serieus zonder het cijfer meteen af te schrijven',
+          'Stelt voor de weg terug te lopen voor die ene dienst',
+          'Noemt ten minste één plek waar iets kan zijn weggevallen',
+        ],
+        pushback: {
+          lines: [
+            'Daar heb ik geen tijd voor. Het systeem is gewoon onbetrouwbaar.',
+            'Als de operator het verkeerd invult, moet hij beter opletten.',
+          ],
+          model: 'Het kost ons een halfuur voor één dienst. Daarna weten we of het aan de invoer, de codes of de berekening ligt, in plaats van aan “het systeem”. Als de operator korte stops niet invoert, wil ik eerst horen waarom dat voor hem niet werkt. Zullen we hem om half twee samen opzoeken?',
+          rubric: [
+            'Houdt de vraag klein en concreet',
+            'Zoekt de oorzaak in de stappen en niet bij een schuldige',
+            'Stelt een vast moment voor',
+          ],
+        },
+      },
+      sayIt: 'Leg in 60 seconden aan een nieuwe collega uit welke weg een cijfer aflegt voordat het op het bord staat.',
+      terms: [
+        { term: 'Bron', def: 'De plek waar een gegeven voor het eerst is vastgelegd, zoals het storingssysteem.' },
+        { term: 'Uitdraai', def: 'Een kopie van een selectie uit een bron (extract), vaak in Excel.' },
+        { term: 'Rapport', def: 'Een berekende weergave van gegevens die mensen lezen, zoals een maandoverzicht.' },
+      ],
+    },
+    {
+      id: 'perf.data.extract',
+      gist: 'Vraag duidelijk welke regels, periode, velden en filters je wilt, en controleer de uitdraai voordat je ermee rekent.',
+      title: 'Een uitdraai vragen en nakijken',
+      pre: [
+        {
+          q: 'Je mailt IT: “Kun je me de werkorders van vorig jaar sturen?” Wat is het waarschijnlijkste probleem?',
+          options: ['IT mag zulke gegevens niet delen buiten de eigen afdeling', 'Het bestand wordt te groot om in Excel te openen', 'De orders van vorig jaar zijn al uit het systeem verwijderd', 'IT moet zelf raden welke orders en kolommen je bedoelt'],
+          answer: 'IT moet zelf raden welke orders en kolommen je bedoelt',
+          why: 'De vraag laat open welke orders, op welke datum en met welke velden. Iemand moet dat invullen.',
+        },
+      ],
+      parts: [
+        {
+          id: 'ask',
+          title: 'Een vraag die klopt',
+          teach: [
+            'Wie in IT of planning een uitdraai maakt, kan niet in je hoofd kijken. Zet daarom vier dingen in je vraag.\n\nWelke regels: bijvoorbeeld één regel per werkorder.\nWelke periode: van wanneer tot wanneer, en op welke datum je telt.\nWelke velden: de kolommen die je nodig hebt.\nWelke filters: wat wel en niet meedoet, zoals geannuleerde orders.',
+            'Zet er ook bij wat je wilt weten: “Ik wil zien hoeveel storingen later dan afgesproken zijn verholpen.” Dan kan de ander je waarschuwen dat een veld niet bestaat of niet betekent wat jij denkt.\n\nVraag niet meer dan je nodig hebt. Namen van mensen laat je weg als je er niets mee doet.',
+          ],
+          why: [
+            'Elk gat in je vraag vult de maker zelf in, en dat merk jij pas laat of nooit.',
+            'Wie je doel kent, weet welke valkuilen er in zijn systeem zitten. Met alleen een kolommenlijst krijg je die kennis niet.',
+          ],
+          simpler: [
+            'Denk aan boodschappen die iemand anders voor je haalt. Met “iets voor bij de koffie” krijg je van alles. Met een lijstje en een aantal krijg je wat je bedoelt.',
+            'Denk aan een kluswinkel. Zeg je dat je een plank aan een gipswand wilt hangen, dan haalt de verkoper je van de verkeerde schroef af.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'total',
+          title: 'Eerst het totaal',
+          teach: [
+            'Kijk vóór het filteren en rekenen of het totaal lijkt op een getal dat mensen al kennen. De planning zegt: ongeveer 400 storingen per maand. Staan er 1.900 regels in je bestand, dan telt er iets anders mee, bijvoorbeeld elke statuswijziging als een eigen regel. Staan er 150, dan ontbreekt er iets, zoals een regio.\n\nEen klein verschil hoeft geen fout te zijn. Vraag wel waar het vandaan komt.',
+          ],
+          why: [
+            'Een totaal dat ver afwijkt, verraadt een fout in de vraag of de selectie voordat je er uren in steekt.',
+          ],
+          simpler: [
+            'Denk aan de rekening na een etentje. Voor je elke regel naloopt, kijk je of het eindbedrag ongeveer past bij wat jullie hebben besteld.',
+          ],
+          ask: ['r1'],
+        },
+        {
+          id: 'edges',
+          title: 'Randen, leeg, dubbel, onmogelijk',
+          teach: [
+            'Controleer daarna vier dingen.\n\nRanden: wat is de eerste en de laatste datum, en passen die bij je periode?\nLeeg: welke velden zijn niet ingevuld, en hoe vaak?\nDubbel: staat dezelfde gebeurtenis er twee keer in?\nOnmogelijk: minuten onder nul, klaar vóór de melding, een datum in de toekomst.',
+            'Vakmensen in datakwaliteit noemen dit volledigheid (is alles ingevuld?), uniciteit (staat elk feit er één keer in?) en geldigheid (kan deze waarde bestaan?). Die begrippen komen terug in de module Data en digitale productie, bij de zes dimensies van datakwaliteit. Voor je uitdraai zijn de gewone vragen genoeg.',
+          ],
+          why: [
+            'Deze fouten veranderen een telling of gemiddelde flink, en met sorteren vind je ze in een paar minuten.',
+            'Met de vaktermen kun je een data-engineer vertellen wat er mis is, maar zoeken doe je met de vragen zelf.',
+          ],
+          simpler: [
+            'Denk aan een gastenlijst. Je kijkt of niemand er dubbel op staat, of overal een naam is ingevuld en of er geen gast van vorig jaar tussen zit.',
+            null,
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Een verzonnen onderdelenfabrikant. Je vroeg alle storingsorders van 1 tot en met 31 maart. Acht regels uit het bestand (order, machine, datum, minuten):\n\n101, pers 1, 1 maart, 45\n102, pers 2, 4 maart, leeg\n103, zaag, 9 maart, 30\n103, zaag, 9 maart, 30\n104, pers 1, 12 maart, -20\n105, robot, 18 maart, 75\n106, pers 2, 27 maart, 15\n107, zaag, 2 april, 60\n\nZo kijk je. Randen: 107 valt buiten maart. Leeg: bij 102 ontbreken de minuten. Dubbel: 103 staat er twee keer. Onmogelijk: -20 minuten bij 104.\n\nJe mailt deze vier terug aan onderhoud en vraagt wat er gebeurd is. Zelf iets invullen doe je niet.',
+          },
+          pictures: [
+            { id: 'perf.data.extract.rows', alt: 'Tabel met acht regels uit een uitdraai van storingsorders, met ordernummer, machine, datum en minuten.' },
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'original',
+          title: 'Het origineel bewaren',
+          teach: [
+            'Bewaar het bestand zoals je het kreeg, met de datum en je vraag erbij, en verander er niets in. Werk in een kopie. Haal je regels weg of vul je iets aan, schrijf dan op wat en waarom.\n\nZo kun je later uitleggen hoe je aan je getal kwam, en opnieuw beginnen als je te veel hebt weggegooid.',
+          ],
+          why: [
+            'Een opgeschoond bestand zonder spoor kan niemand controleren, ook jijzelf niet na drie weken.',
+          ],
+          simpler: [
+            'Denk aan een oude familiefoto die je wilt bijwerken. Je werkt op een kopie. Gaat er iets mis of vraagt iemand hoe hij eruitzag, dan heb je het origineel nog.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+      ],
+      said: 'Wat je hoort in projecten: “Ik heb de data al, IT heeft alles gestuurd.”',
+      recall: [
+        {
+          kind: 'best',
+          q: 'Je wilt weten hoeveel aansluitafspraken in mei niet zijn gehaald. Welke vraag aan de planner is het beste?',
+          options: ['Alle afspraken van mei met elke kolom die het systeem heeft, dan zoek ik zelf uit wat ik nodig heb', 'Alle afspraken gepland in mei, ook geannuleerde: nummer, geplande en echte datum en status', 'Een uitdraai van mei met per week het percentage niet gehaalde afspraken', 'De lijst met niet gehaalde afspraken van mei, zoals je die elke maand voor het overleg klaarzet'],
+          answer: 'Alle afspraken gepland in mei, ook geannuleerde: nummer, geplande en echte datum en status',
+          close: 'Alle afspraken van mei met elke kolom die het systeem heeft, dan zoek ik zelf uit wat ik nodig heb',
+          why: 'Regels, periode, velden en filter staan vast. Alle kolommen vragen lijkt veilig, maar laat open welke datum telt en wat meedoet.',
+        },
+        {
+          q: 'Een uitdraai met de klachten van een kwartaal heeft 90 regels. De klantenservice zegt dat er ongeveer 300 binnenkwamen. Wat doe je?',
+          options: ['Het percentage op die 90 regels uitrekenen, dat is een flinke steekproef', 'De klantenservice opnieuw laten schatten, want een systeem telt beter', 'Navragen wat de selectie meenam, zoals welke kanalen en statussen', 'De 90 regels maal drie tellen, zodat het totaal weer ongeveer klopt'],
+          answer: 'Navragen wat de selectie meenam, zoals welke kanalen en statussen',
+          why: 'Zo’n groot verschil wijst op iets wat buiten de selectie viel. Die 90 zijn geen willekeurige greep.',
+        },
+        {
+          q: 'In je uitdraai staat een werkorder die volgens het systeem een dag vóór de melding al klaar was. Wat doe je ermee?',
+          options: ['Apart zetten, navragen hoe dat kan en noteren wat je ermee doet', 'Meteen wissen, want zo’n regel hoort niet in een gemiddelde', 'Aan IT vragen dit te herstellen, en het intussen gewoon laten meetellen', 'De twee datums omdraaien, want dit is duidelijk een typfout geweest'],
+          answer: 'Apart zetten, navragen hoe dat kan en noteren wat je ermee doet',
+          why: 'De waarde kan niet kloppen, maar je weet nog niet wat er wel gebeurd is. Wissen of omdraaien is gokken.',
+        },
+        {
+          q: 'Een week later vraagt een engineer waarom jouw telling 12 storingen lager is dan de zijne. Wat helpt je het meest?',
+          options: ['Je werkbestand, waaruit je de dubbele regels al netjes hebt weggehaald', 'Een verse uitdraai van vandaag, zodat de cijfers actueel zijn', 'De grafiek uit die uitdraai, want die hebben jullie al besproken', 'Het onaangeraakte bestand en je notitie van wat je hebt weggehaald'],
+          answer: 'Het onaangeraakte bestand en je notitie van wat je hebt weggehaald',
+          why: 'Daarmee laat je regel voor regel zien waar het verschil zit. Een nieuwe uitdraai kan intussen zelf veranderd zijn.',
+        },
+      ],
+      practice: [
+        {
+          q: 'De uitdraai is binnen. Zet de stappen in een logische volgorde.',
+          kind: 'order',
+          items: ['Bewaar het bestand zoals je het kreeg', 'Vergelijk het totaal met wat mensen kennen', 'Zoek in een kopie naar lege en vreemde waarden', 'Reken je cijfer uit'],
+          why: 'Eerst het origineel veiligstellen, dan de grove fout zoeken, dan de losse regels en pas daarna rekenen.',
+        },
+        {
+          q: 'Je hebt een uitdraai van storingen in juni gesorteerd. Wat vraag je na voordat je rekent? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Dertig regels hebben geen eindtijd', 'Eén meldnummer staat er twee keer met dezelfde tijden in', 'De eerste regel is van drie weken vóór juni', 'De kolommen staan in een andere volgorde dan je vroeg', 'De machinenamen in de uitdraai staan in hoofdletters'],
+          answers: ['Dertig regels hebben geen eindtijd', 'Eén meldnummer staat er twee keer met dezelfde tijden in', 'De eerste regel is van drie weken vóór juni'],
+          why: 'Leeg, dubbel en buiten de periode veranderen je uitkomst. Kolomvolgorde en hoofdletters doen dat niet.',
+        },
+      ],
+      situation: {
+        scene: 'Bij een verzonnen netbeheerder stuurt een analist van IT je een bestand met “alle storingen van dit jaar”. Je teamleider wil vanmiddag het gemiddelde hersteltijdcijfer op een slide.',
+        ask: 'Wat doe je, en wat zeg je tegen je teamleider?',
+        model: 'Ik zou hem zeggen dat het cijfer er kan komen, maar dat ik eerst een halfuur controleer. Ik bewaar het bestand, vergelijk het aantal met wat de meldkamer kent, en zoek lege, dubbele en onmogelijke tijden. Vanmiddag krijgt hij het gemiddelde met één regel erbij: op hoeveel storingen het rust en hoeveel ik niet kon gebruiken.',
+        rubric: [
+          'Controleert totaal, randen en vreemde waarden vóór het rekenen',
+          'Houdt het origineel apart',
+          'Meldt erbij wat niet meetelt en waarom',
+        ],
+        pushback: {
+          lines: [
+            'Het komt rechtstreeks uit het systeem. Wat valt er te controleren?',
+            'Gooi de rare regels gewoon weg, dan heb je een net cijfer.',
+          ],
+          model: 'Het systeem bewaart wat erin is gezet, ook fouten en dubbelingen. Weggooien kan, maar dan schrijf ik op hoeveel en waarom, en kijk ik of het vooral lange storingen zijn. Anders staat er straks een mooier cijfer dan wat de klant meemaakte. Een halfuur is genoeg voor die controle.',
+          rubric: [
+            'Legt uit waarom een systeem geen garantie is',
+            'Wil weggelaten regels tellen en verklaren',
+            'Houdt de controle haalbaar in tijd',
+          ],
+        },
+      },
+      sayIt: 'Vraag in 60 seconden hardop een uitdraai aan, met regels, periode, velden en filters.',
+      terms: [
+        { term: 'Filter', def: 'De regel die bepaalt welke regels wel en niet in een selectie komen.' },
+        { term: 'Geldigheid', def: 'Of een waarde kan bestaan; minuten onder nul zijn niet geldig.' },
+      ],
+    },
+    {
+      id: 'perf.data.reconcile',
+      gist: 'Leg twee lijsten regel voor regel naast elkaar, zoek de oorzaken van het verschil en spreek af welke bron leidt.',
+      title: 'Twee systemen, twee cijfers',
+      pre: [
+        {
+          q: 'Het planningssysteem telt 52 afgeronde klussen, de Excellijst van de teamleider 47. Wat levert het meeste op?',
+          options: ['Het gemiddelde van de twee nemen en dat getal op het bord zetten', 'Afspreken dat het planningssysteem gelijk heeft, want dat is officieel', 'Uitzoeken welke klussen in de ene lijst staan en niet in de andere', 'Beide getallen tonen, zodat de lezer zelf kan kiezen welke klopt'],
+          answer: 'Uitzoeken welke klussen in de ene lijst staan en niet in de andere',
+          why: 'Vijf is alleen het netto verschil. Pas per klus zie je wat er aan de hand is.',
+        },
+      ],
+      parts: [
+        {
+          id: 'side',
+          title: 'Naast elkaar leggen',
+          teach: [
+            'Twee totalen vergelijken vertelt alleen dát er een verschil is. Leg daarom de regels naast elkaar. Kies een sleutel: iets wat in beide lijsten hetzelfde is, zoals het ordernummer. Zoek dan per nummer of het in de andere lijst staat.\n\nOok bij gelijke totalen is dit nodig: een gemiste regel en een dubbele regel heffen elkaar op.',
+            'Kijk eerst naar de vier bekende oorzaken van verschil tussen rapporten: een andere definitie, periode, verversmoment of filter. Zijn die gelijk, dan zit het resterende verschil niet in de instellingen. Dat vind je alleen per regel.',
+          ],
+          why: [
+            'Een regel die je kunt aanwijzen, kun je navragen bij iemand die het werk deed. Een totaal niet.',
+            'De instellingen nakijken kost minuten en verklaart soms honderden regels tegelijk.',
+          ],
+          simpler: [
+            'Denk aan twee mensen die na een feest de glazen tellen en allebei op dertig komen. Pas als je ze naast elkaar zet, zie je dat de een een vaas heeft meegeteld.',
+            'Denk aan twee klokken die niet gelijk lopen. Voor je gaat ruziën over wie te laat was, kijk je of ze op dezelfde tijd staan.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'piles',
+          title: 'Vier stapels',
+          teach: [
+            'Elke regel valt in één van vier stapels.\n\nIn beide en gelijk: klaar.\nIn beide, maar verschillend: bijvoorbeeld een andere einddatum.\nAlleen in A.\nAlleen in B.\n\nNeem per stapel een paar regels en zoek de oorzaak, zoals te laat ingevoerd, dubbel geboekt of buiten het systeem om gedaan. Tel daarna per oorzaak en begin bij de grootste.',
+          ],
+          why: [
+            'Elke stapel wijst naar een ander soort oorzaak. Door elkaar zie je alleen een lange lijst met verschillen.',
+          ],
+          simpler: [
+            'Denk aan de was uitzoeken. Eerst de sokken die een paar vormen, dan de paren die niet goed bij elkaar passen, dan de losse van links en rechts.',
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een verzonnen netbeheerder vergelijkt voor één maand het werkordersysteem (A) met de lijst van de meldkamer (B), op meldnummer. 180 nummers staan in beide met dezelfde eindtijd, 14 in beide met een andere eindtijd, 3 alleen in A en 22 alleen in B. Van die 22 zijn er 18 ’s nachts gemeld.',
+            ask: 'Welke stapel pak je eerst, wat vermoed je en hoe controleer je dat?',
+            reveal: 'Begin bij de 22 die alleen in B staan: het zijn er veel en ze hebben iets gemeen. Een vermoeden is dat er ’s nachts geen werkorder wordt gemaakt. Neem er vijf en vraag het de nachtploeg. Daarna komen de 14 met een andere eindtijd. De totalen, 197 tegen 216, hadden je niet verteld waar je moest kijken.',
+          },
+          pictures: [
+            { id: 'perf.data.reconcile.piles', alt: 'Tabel met de vier stapels en wat elke stapel betekent: in beide en gelijk, in beide maar verschillend, alleen in A, alleen in B.' },
+          ],
+          ask: ['r1', 'c0', 'c2'],
+        },
+        {
+          id: 'leads',
+          title: 'Welke bron leidt',
+          teach: [
+            'Kies per besluit welke bron leidt, en niet één winnaar voor alles. Voor de betaling aan een aannemer telt de afgetekende werkbon. Voor de planning van morgen telt het planbord, omdat dat vandaag is bijgewerkt. Vraag per bron: wie voert in, op welk moment, en wat staat er voor die persoon op het spel?\n\nSchrijf de keuze op, met de reden.',
+          ],
+          why: [
+            'Een bron kan goed genoeg zijn voor het ene gebruik en te laat of te grof voor het andere.',
+          ],
+          simpler: [
+            'Denk aan de weg naar een afspraak. Voor de afstand kijk je op de kaart, voor de file van nu op je telefoon. Geen van beide is altijd de beste.',
+          ],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'excel',
+          title: 'Het Excel-lijstje',
+          teach: [
+            'Vaak houdt iemand een eigen lijstje bij “omdat het systeem niet klopt”. Verbied dat niet meteen. Vraag wat erin staat dat het systeem mist, zoals de reden van een vertraging, spoedklussen of een afspraak met de klant.\n\nDaarna kies je. Het veld komt in het systeem, het lijstje wordt officieel met een eigenaar, of het stopt omdat niemand er iets mee besluit.',
+          ],
+          why: [
+            'Niemand houdt voor zijn plezier een extra lijst bij. Die lijst laat zien wat in het systeem niet past.',
+          ],
+          simpler: [
+            'Denk aan een briefje op de koelkast naast de gedeelde agenda. Voor je het weggooit, vraag je wat erop staat dat niet in de agenda kan.',
+          ],
+          ask: ['r3'],
+        },
+        {
+          id: 'gap',
+          title: 'Wanneer een verschil mag',
+          teach: [
+            'Niet elk verschil hoeft weg. Is de oorzaak bekend, is het klein naast wat er op het spel staat en verandert het je besluit niet, noteer het dan bij het cijfer en ga door. Spreek af boven welke grens je opnieuw kijkt.\n\nEen geval met een veiligheidsrisico zoek je wel uit, hoe klein het verschil ook is.',
+          ],
+          why: [
+            'Uitzoeken kost uren die niet naar het werk gaan, en sommige verschillen veranderen niets aan wat je doet.',
+          ],
+          simpler: [
+            'Denk aan je kleingeld. Mis je een paar cent, dan ga je niet de hele avond zoeken. Mis je je huissleutel, dan wel, ook al is het maar één ding.',
+          ],
+          ask: ['r4'],
+        },
+      ],
+      said: 'Wat je hoort in projecten: “Welke regels staan in het ene systeem en niet in het andere?”',
+      recall: [
+        {
+          q: 'Twee systemen tellen allebei 40 storingen in mei. Een collega zegt dat ze dus overeenkomen. Wat zeg je?',
+          options: ['Dat weet je pas als dezelfde meldnummers in beide lijsten staan', 'Akkoord, bij gelijke totalen hoef je regels niet meer te vergelijken', 'Ja, als beide systemen op hetzelfde moment zijn ververst', 'Ja, als de monteurs zelf ook op 40 storingen uitkomen'],
+          answer: 'Dat weet je pas als dezelfde meldnummers in beide lijsten staan',
+          why: 'Gemiste en dubbele regels kunnen elkaar opheffen. Alleen per nummer zie je of het dezelfde storingen zijn.',
+        },
+        {
+          kind: 'best',
+          q: 'Na het vergelijken staan 30 klussen wel in de lijst van de aannemer en niet in jullie systeem. Wat is de beste volgende stap?',
+          options: ['De 30 in het systeem zetten, dan zijn de totalen gelijk', 'Een paar van de 30 navragen om te zien wat ze gemeen hebben', 'De 30 stuk voor stuk tot op de bodem uitzoeken voor je iets meldt', 'Ze buiten de telling houden, want jullie systeem is de officiële bron'],
+          answer: 'Een paar van de 30 navragen om te zien wat ze gemeen hebben',
+          close: 'De 30 stuk voor stuk tot op de bodem uitzoeken voor je iets meldt',
+          why: 'Een kleine greep uit de stapel wijst vaak al de oorzaak aan. Alles uitzoeken kan later nog, als het nodig blijkt.',
+        },
+        {
+          q: 'De directie vraagt wanneer klanten weer stroom hadden. De meting in het net en het veld “klaar” op de werkorder verschillen vaak een uur. Welke bron stel je voor?',
+          options: ['De werkorder, want dat is de officiële administratie', 'De bron met de vroegste tijd, want dan was de klant het eerst geholpen', 'Het gemiddelde van de twee, want dan krijgt geen van beide ploegen gelijk', 'De meting in het net, want die legt vast waar de vraag over gaat'],
+          answer: 'De meting in het net, want die legt vast waar de vraag over gaat',
+          why: 'De vraag gaat over stroom bij de klant. De werkorder zegt wanneer de klus is afgemeld.',
+        },
+        {
+          q: 'Een planner houdt naast het systeem een eigen lijst met spoedklussen bij. Zijn manager wil die verbieden. Wat raad je aan?',
+          options: ['Eerst bij IT navragen of het systeem klopt, en de lijst dan verbieden', 'De lijst voortaan als bron voor de klussen nemen, hij kent het werk', 'Eerst nagaan wat erin staat dat hij in het systeem niet kwijt kan', 'De lijst laten bestaan en er niet naar vragen, zolang het werk loopt'],
+          answer: 'Eerst nagaan wat erin staat dat hij in het systeem niet kwijt kan',
+          why: 'Pas als je weet wat de lijst opvangt, kun je kiezen: veld toevoegen, lijst officieel maken of stoppen.',
+        },
+        {
+          q: 'De telling in het magazijn en het systeem verschillen elke maand een paar goedkope boutjes. De oorzaak is bekend. Wat is verstandig?',
+          options: ['Maandelijks de boutjes uitzoeken tot telling en systeem gelijk zijn', 'Noteren met de oorzaak en een grens afspreken waarboven je opnieuw kijkt', 'De voorraad in het systeem zonder melding gelijktrekken met de telling', 'Stoppen met tellen, omdat er toch maand na maand hetzelfde uitkomt'],
+          answer: 'Noteren met de oorzaak en een grens afspreken waarboven je opnieuw kijkt',
+          why: 'Het verschil is bekend en klein en verandert geen besluit. De grens zorgt dat je merkt wanneer dat niet meer zo is.',
+        },
+      ],
+      practice: [
+        {
+          q: 'A is het werkordersysteem, B de lijst van de teamleider. Koppel elke order aan zijn stapel.',
+          kind: 'match',
+          pairs: [
+            ['Order 12: in A klaar op 3 mei, in B op 4 mei', 'In beide, verschillend'],
+            ['Order 15: in A en in B klaar op 6 mei', 'In beide en gelijk'],
+            ['Order 17: wel geboekt, niet op de lijst', 'Alleen in A'],
+            ['Order 18: wel op de lijst, niet geboekt', 'Alleen in B'],
+          ],
+          why: 'Eerst op nummer koppelen, dan de velden vergelijken. Zo komt elke order in precies één stapel.',
+        },
+        {
+          q: 'Welke vragen helpen je kiezen welke bron leidt bij een besluit? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Wie voert het in, en op welk moment?', 'Past de bron bij wat het besluit vraagt?', 'Wat staat er voor de invoerder op het spel?', 'Welk systeem was het duurst in aanschaf?', 'Welke bron geeft het gunstigste cijfer?'],
+          answers: ['Wie voert het in, en op welk moment?', 'Past de bron bij wat het besluit vraagt?', 'Wat staat er voor de invoerder op het spel?'],
+          why: 'Een bron kies je op hoe hij ontstaat en waarvoor je hem gebruikt, niet op prijs of uitkomst.',
+        },
+        {
+          q: 'Twee lijsten verschillen en je gaat ze vergelijken. Zet de stappen in de goede volgorde.',
+          kind: 'order',
+          items: ['Kijk of periode en filter gelijk staan', 'Koppel de regels op een gedeeld nummer', 'Verdeel de regels over de vier stapels', 'Zoek en tel de oorzaken per stapel'],
+          why: 'Eerst het grove verschil uitsluiten, dan koppelen, dan sorteren en pas dan verklaren.',
+        },
+      ],
+      situation: {
+        scene: 'Bij een verzonnen onderdelenfabrikant zegt het ERP (het bedrijfssysteem) dat 91% van de orders op tijd was. De lijst van de expeditiechef zegt 78%. Beide staan op de agenda van het overleg.',
+        ask: 'Wat stel je voor aan de productieleider?',
+        model: 'Ik zou voorstellen om niet in het overleg te kiezen. Eerst leg ik voor vorige maand de orders naast elkaar op ordernummer, na een blik op periode, filter en de datum waartegen wordt gemeten. Dan zoek ik per stapel een paar oorzaken. Volgende week kunnen we per gebruik zeggen welke bron leidt, en wat het lijstje vangt dat het ERP mist.',
+        rubric: [
+          'Vergelijkt per order in plaats van tussen twee percentages te kiezen',
+          'Controleert eerst periode, filter en definitie',
+          'Belooft een keuze per besluit, met de reden',
+        ],
+        pushback: {
+          lines: [
+            'Het ERP is de officiële bron. Die 78% is iemands privélijstje.',
+            'We kunnen toch gewoon 85% aanhouden tot IT het oplost?',
+          ],
+          model: 'Het ERP blijft misschien leidend, maar dan wil ik weten waarom die lijst 13 punten lager komt. Misschien meet de chef tegen de datum die de klant vroeg. Een middenweg van 85% klopt voor niemand en verbergt het verschil. Geef me een week en de orders van één maand.',
+          rubric: [
+            'Neemt de lijst serieus als aanwijzing',
+            'Wijst een middeling af met een reden',
+            'Vraagt om een beperkte, concrete periode',
+          ],
+        },
+      },
+      sayIt: 'Leg in 60 seconden uit hoe je twee cijfers die elkaar tegenspreken uit elkaar haalt.',
+      terms: [
+        { term: 'Sleutel', def: 'Een gegeven dat in beide lijsten hetzelfde is en waarmee je regels koppelt, zoals een ordernummer.' },
+        { term: 'Leidende bron', def: 'De bron waarvan je afspreekt dat zij telt voor een bepaald besluit.' },
+      ],
+    },
+    {
+      id: 'perf.data.corrections',
+      gist: 'Corrigeren is goed, stil veranderen niet: spreek af tot wanneer, door wie en met welk zichtbaar spoor.',
+      title: 'Wie mag een cijfer aanpassen?',
+      pre: [
+        {
+          q: 'Een week na het overleg ontdekt een teamleider dat drie storingen dubbel zijn geteld. Wat hoort er te gebeuren?',
+          options: ['Het oude cijfer laten staan, want het is al besproken en ook gebruikt', 'De telling verbeteren en zichtbaar maken wat er veranderde en waarom', 'De dubbele regels stil verwijderen, zodat het systeem weer klopt', 'Het verschil verrekenen met het cijfer van de week die nu loopt'],
+          answer: 'De telling verbeteren en zichtbaar maken wat er veranderde en waarom',
+          why: 'Een fout verbeteren is goed. Het moet alleen te volgen zijn.',
+        },
+      ],
+      parts: [
+        {
+          id: 'normal',
+          title: 'Corrigeren is normaal',
+          teach: [
+            'Fouten ontdek je vaak later: een dubbele regel, een klus in de verkeerde week, een eindtijd die uit het hoofd is ingevuld. Corrigeren is dan goed werk.\n\nHet gevaar zit in stil veranderen. Ziet iemand dat het cijfer van vorige week ineens anders is, zonder uitleg, dan gaat hij ook aan de andere cijfers twijfelen.',
+          ],
+          why: [
+            'Vertrouwen komt van kunnen nagaan wat er is gebeurd. Een cijfer dat nooit beweegt, is daarom nog niet juist.',
+          ],
+          simpler: [
+            'Denk aan een afschrift van de bank. Een teruggedraaide betaling is niet erg, je ziet haar staan. Een saldo dat zomaar anders is, maakt je wel ongerust.',
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'rules',
+          title: 'Tot wanneer en door wie',
+          teach: [
+            'Spreek drie dingen af: tot wanneer een week nog gewoon verbeterd kan worden, bijvoorbeeld tot dinsdag daarna, wie dat doet en wie het hoort. Na dat moment kan het nog, maar met een reden en een melding.\n\nLaat het niet alleen over aan degene die op het cijfer wordt beoordeeld. Een tweede persoon kijkt mee of voert de wijziging door.',
+            'In grotere organisaties heeft elk soort gegeven een data-eigenaar: de manager die beslist wat het betekent en wie erop let dat het klopt. De module Data en digitale productie gaat daarop in bij data-eigenaarschap. Jouw afspraken over corrigeren leg je bij die persoon neer, als die er is.',
+          ],
+          why: [
+            'Een sluitmoment zorgt dat mensen over hetzelfde getal praten. Een tweede paar ogen beschermt de beoordeelde ook tegen verdenking.',
+            'Een afspraak zonder iemand die erover gaat, verwatert zodra het een keer lastig wordt.',
+          ],
+          simpler: [
+            'Denk aan de uitslag van een wedstrijd. De speler mag zeggen dat de telling niet klopt, maar iemand anders past het scorebord aan.',
+            null,
+          ],
+          example: {
+            kind: 'faded',
+            text: 'Een verzonnen onderdelenfabrikant. De teamleider onderhoud wordt beoordeeld op het aandeel klussen dat op tijd klaar is. Hij kan zelf einddatums wijzigen, ook van maanden terug, en de oude datum verdwijnt dan. De controller vertrouwt het cijfer niet meer.',
+            ask: 'Welke afspraken stel je voor, en hoe breng je ze aan de teamleider?',
+            reveal: 'Stel een sluitmoment per week voor, daarna alleen wijzigen met een reden. De oude datum blijft zichtbaar, met wie en wanneer. De planner voert wijzigingen door op verzoek van de teamleider. Zeg erbij dat het hem beschermt: als iemand twijfelt, kan hij laten zien wat er is gebeurd.',
+          },
+          ask: ['r1', 'c1'],
+        },
+        {
+          id: 'trace',
+          title: 'Een zichtbaar spoor',
+          teach: [
+            'Leg bij elke correctie vijf dingen vast, elk in een eigen veld: oude waarde, nieuwe waarde, wie, wanneer en waarom. De oude waarde haal je niet weg. Bij het cijfer staat een korte noot: “week 12 van 31 naar 28: dubbele meldingen”. In dit voorbeeld deed de planner van dienst de correctie op 26 maart.\n\nDit is goede praktijk. Het is niet met proeven bewezen.',
+          ],
+          why: [
+            'Met oud en nieuw naast elkaar kan iedereen zelf zien hoe groot de wijziging was en welke kant ze op ging.',
+          ],
+          simpler: [
+            'Denk aan een doorgestreept bedrag op een bon met een paraaf ernaast. Je leest nog wat er stond, wat er nu staat en wie het heeft veranderd.',
+          ],
+          pictures: [
+            { id: 'perf.data.corrections.trace', alt: 'Tabel met één correctie: oude waarde, nieuwe waarde, wie, wanneer en waarom, elk op een eigen regel.' },
+          ],
+          ask: ['r2'],
+        },
+        {
+          id: 'justfix',
+          title: '“Pas het even aan”',
+          teach: [
+            'Een uur voor het overleg zegt een manager: “Zet die klus even op vorige week, dan staan we op groen.” Zeg niet alleen nee. Vraag wat er echt gebeurd is en kijk het na. Klopt de datum niet, dan corrigeer je volgens de afspraak. Klopt hij wel, dan blijft het cijfer rood en help je met een korte toelichting die de manager in het overleg kan gebruiken.',
+          ],
+          why: [
+            'De manager wil vooral niet overvallen worden. Een goede toelichting geeft dat, zonder dat het getal onwaar wordt.',
+          ],
+          simpler: [
+            'Denk aan een vriend die vraagt of je wilt zeggen dat hij op tijd was. Je kijkt samen hoe laat het echt was en helpt hem het uit te leggen.',
+          ],
+          ask: ['r3', 'c0'],
+        },
+      ],
+      said: 'Wat je hoort in projecten: “Kun je dat cijfer nog even aanpassen voor het overleg?”',
+      recall: [
+        {
+          q: 'Het cijfer van vorige week staat vandaag drie punten hoger dan in het overleg van toen, zonder toelichting. Wat is het grootste risico?',
+          options: ['Het team krijgt een somberder beeld van vorige week', 'Het besluit van vorige week moet opnieuw worden genomen en vastgelegd', 'Mensen gaan ook twijfelen aan de cijfers die niet zijn veranderd', 'De trendlijn over het kwartaal is door die drie punten niet te lezen'],
+          answer: 'Mensen gaan ook twijfelen aan de cijfers die niet zijn veranderd',
+          why: 'Wie niet kan zien waarom een getal verschoof, weet ook niet welke andere getallen kunnen verschuiven.',
+        },
+        {
+          kind: 'best',
+          q: 'Een regiomanager wordt afgerekend op de hersteltijd en wil als enige de tijden kunnen corrigeren. Wat is het beste voorstel?',
+          options: ['Hij doet voorstellen, en een ander controleert ze en voert ze door', 'Akkoord, hij kent de storingen en wordt op het cijfer aangesproken', 'Niemand verandert de tijden achteraf, dan kan er geen discussie ontstaan', 'IT voert de wijzigingen uit, want IT heeft geen belang bij het cijfer'],
+          answer: 'Hij doet voorstellen, en een ander controleert ze en voert ze door',
+          close: 'Niemand verandert de tijden achteraf, dan kan er geen discussie ontstaan',
+          why: 'Zijn kennis blijft nodig, maar niet als enige. Alles bevriezen laat bekende fouten staan.',
+        },
+        {
+          q: 'Een planner corrigeert de eindtijd van een storing. Wat hoort er in het spoor? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['De eindtijd van vóór de wijziging', 'Wie het wijzigde en op welke dag', 'De reden van de wijziging', 'De eindtijd van na de wijziging', 'De kleur die het cijfer daarna krijgt', 'Het oordeel over de monteur van de storing'],
+          answers: ['De eindtijd van vóór de wijziging', 'Wie het wijzigde en op welke dag', 'De reden van de wijziging', 'De eindtijd van na de wijziging'],
+          why: 'In het spoor staan oud en nieuw, wie, wanneer en waarom. De kleur van het cijfer en een beoordeling horen er niet bij.',
+        },
+        {
+          q: 'Voor de kwartaalrapportage wil een manager drie klachten als “vraag” laten boeken: “Het waren geen echte klachten.” Wat zeg je?',
+          options: ['Laten we ze samen nalopen, en dan beslist u welke klachten meetellen', 'Goed, u kent die klachten beter dan ik, dus ik boek ze vandaag nog om', 'Ik boek ze niet om en laat de directie weten dat u dat aan mij vroeg', 'Laten we ze toetsen aan onze afspraak over klachten en dat vastleggen'],
+          answer: 'Laten we ze toetsen aan onze afspraak over klachten en dat vastleggen',
+          why: 'Misschien heeft de manager gelijk. Dat toets je aan de afspraak, en de uitkomst is daarna te volgen.',
+        },
+      ],
+      practice: [
+        {
+          q: '“Zet die klus even op vorige week.” Zet in de goede volgorde wat je doet.',
+          kind: 'order',
+          items: ['Vraag wat er echt gebeurd is', 'Kijk het na bij de bron', 'Corrigeer als het fout stond, anders niet', 'Schrijf de toelichting voor het overleg'],
+          why: 'Eerst de feiten, dan pas de beslissing over het cijfer, en daarna het verhaal erbij.',
+        },
+        {
+          q: 'De week is dinsdag gesloten. Donderdag blijkt een storing in de verkeerde week te staan. Wat doe je?',
+          options: ['Laten staan, want na het sluitmoment ligt het getal nu eenmaal vast', 'Meteen verplaatsen, want voor één storing hoef je niemand te berichten', 'Alsnog verbeteren, met de reden erbij en een bericht aan de gebruikers', 'Alsnog verbeteren, en de reden in je eigen aantekeningen zetten'],
+          answer: 'Alsnog verbeteren, met de reden erbij en een bericht aan de gebruikers',
+          why: 'Na het sluitmoment mag het nog, maar dan moet wie het getal gebruikt het weten.',
+        },
+      ],
+      situation: {
+        scene: 'Bij een verzonnen netbeheerder belt de afdelingsmanager je een uur voor het overleg: “Die storing van zondagnacht valt eigenlijk in vorige week. Verplaats hem even, dan zitten we onder de norm.”',
+        ask: 'Wat zeg je, en wat doe je in dat uur?',
+        model: 'Ik zou zeggen dat ik het meteen nakijk. Ik zoek bij de meldkamer op wanneer de melding binnenkwam en welke afspraak geldt voor de weekgrens. Hoort hij in vorige week, dan verplaats ik hem met reden en noot. Hoort hij in deze week, dan blijft hij staan en krijg je van mij twee zinnen over wat er gebeurde en wat de ploeg eraan doet.',
+        rubric: [
+          'Zegt geen ja of nee voordat de feiten zijn nagekeken',
+          'Houdt zich aan de afgesproken grens en laat een spoor achter',
+          'Biedt de manager een toelichting voor het overleg',
+        ],
+        pushback: {
+          lines: [
+            'Het is één storing. Niemand die dat merkt.',
+            'Ik ben je manager. Ik neem de verantwoordelijkheid.',
+          ],
+          model: 'Misschien merkt niemand het vandaag, maar als het later uitkomt, gelooft niemand onze andere cijfers meer. U beslist wat we zeggen; het tijdstip van de melding kunnen we allebei niet kiezen. Ik zet het eerlijke cijfer neer met een toelichting waar u mee voor de dag kunt komen.',
+          rubric: [
+            'Blijft rustig en zonder verwijt',
+            'Legt het risico voor het vertrouwen uit',
+            'Onderscheidt het besluit van de manager van de feiten',
+          ],
+        },
+      },
+      sayIt: 'Zeg in 60 seconden tegen een manager waarom je een cijfer niet zomaar aanpast, en wat je wel voor hem doet.',
+      terms: [
+        { term: 'Sluitmoment', def: 'Het afgesproken moment waarna een periode alleen nog met reden en melding wordt gewijzigd.' },
+        { term: 'Spoor', def: 'De vastlegging van een wijziging: oude waarde, nieuwe waarde, wie, wanneer en waarom.' },
+      ],
+    },
+  ],
+};
