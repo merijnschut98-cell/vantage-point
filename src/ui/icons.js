@@ -96,6 +96,6 @@ export function ico(name, label) {
     svg.setAttribute('role', 'img');
     svg.setAttribute('aria-label', label);
   } else svg.setAttribute('aria-hidden', 'true');
-  svg.innerHTML = ICONS[name] || '';
+  svg.innerHTML = Object.hasOwn(ICONS, name) ? ICONS[name] : '';
   return svg;
 }
