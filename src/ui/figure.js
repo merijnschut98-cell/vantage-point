@@ -7,6 +7,7 @@
 // On a phone the page asks for its height and for full screen by postMessage.
 import { h } from './dom.js';
 import { ico } from './icons.js';
+import { allowedPage } from '../core/framecsp.js';
 
 // The app's theme setting, resolved to what the figure page understands.
 export function figureTheme(setting, prefersDark) {
@@ -32,12 +33,16 @@ export async function figureAvailable(src, fetchFn = globalThis.fetch) {
 // The query string goes in the frame name (the page reads it with searchOf);
 // call this before the frame goes into the document, as a frame takes its
 // name when it is created.
-export async function loadFigure(frame, src, fetchFn = globalThis.fetch) {
+export async function loadFigure(frame, src, fetchFn = globalThis.fetch, wait) {
   const q = src.indexOf('?');
-  try {
+  const get = async () => {
     const res = await fetchFn(q < 0 ? src : src.slice(0, q));
-    if (!res || !res.ok) return false;
-    const html = await res.text();
+    return res && res.ok ? res.text() : null;
+  };
+  try {
+    const first = await get();
+    const html = first === null ? null : await allowedPage(first, get, wait);
+    if (html === null) return false;
     frame.name = q < 0 ? '' : src.slice(q);
     frame.srcdoc = html;
     return true;
