@@ -928,3 +928,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | re-review trust | sonnet | 14 | 1.5 min | 252k | 2 texts, applied |
 | 2026-12-22 | draft perf.variation compare (7 charts) | sonnet | - | - | - | in review |
 | 2026-12-22 | reward last texts + draft perf.variation signal (charts) | sonnet | - | - | - | reward done, signal in review |
+| 2026-12-22 | recovery of the evening's work from the event log | main + haiku harvesters | - | about 2 h | - | nearly all commits proven identical by hash; film frames lost |
