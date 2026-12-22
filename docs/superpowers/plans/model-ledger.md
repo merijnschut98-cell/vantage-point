@@ -823,3 +823,11 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | pm.negotiate deck-ready + 2 fixes | sonnet | 33 | 47 min | 210k | approved; nl wording finished by integrator |
 | 2026-12-22 | eng.gridbasics deck-ready + fix | sonnet | 35 | 57 min | 249k | approved after 1 round |
 | 2026-12-22 | pm.intake deck-ready + fix | sonnet | 36 | 29 min | 211k | approved; last wording by integrator |
+| 2026-12-22 | pm.close deck-ready + fix | sonnet | 29 | 33 min | 224k | approved after 1 round |
+| 2026-12-22 | pm.agile deck-ready + 2 fixes | sonnet | 31 | 61 min | 205k | approved after 2 rounds |
+| 2026-12-22 | pm.consult deck-ready + fix | sonnet | 36 | 61 min | 216k | approved after 1 round |
+| 2026-12-22 | pm.formats deck-ready + fix | sonnet | 49 | 48 min | 282k | approved; last distractor by integrator |
+| 2026-12-22 | pm.analyse deck-ready + fix | sonnet | 28 | 49 min | 242k | approved after 1 round |
+| 2026-12-22 | pm.approach deck-ready + 2 fixes | sonnet | 48 | 52 min | 309k | approved after 2 rounds |
+| 2026-12-22 | pm.devops deck-ready + fix | sonnet | 33 | 46 min | 246k | approved after 1 round + integrator text |
+| 2026-12-22 | pm.itproject deck-ready + fix | sonnet | 37 | 55 min | 243k | approved after 1 round + integrator text |
