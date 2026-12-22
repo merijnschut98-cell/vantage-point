@@ -742,8 +742,8 @@ export default {
       recall: [
         {
           q: 'A buyer asks why grid operators bought SF6 installations for years, while the gas is so bad for the climate. What is the answer?',
-          options: ['It is lighter than air, so a leak rises away from the people working nearby', 'It insulates and quenches arcs very well, so installations can be compact', 'It breaks down quickly in the air, so operators saw no climate problem', 'It was required by law for MV installations, so there was no other choice'],
-          answer: 'It insulates and quenches arcs very well, so installations can be compact',
+          options: ['It is lighter than air, so a leak rises away from the people working nearby', 'It insulates and quenches arcs very well, so the cabinet can be small', 'It breaks down quickly in the air, so operators saw no climate problem', 'It was required by law for MV installations, so there was no other choice'],
+          answer: 'It insulates and quenches arcs very well, so the cabinet can be small',
           why: 'SF6 insulates far better than air and quenches arcs well, so an installation can be small. The drawback is the huge greenhouse effect per kilo.',
         },
         {
@@ -904,10 +904,10 @@ export default {
       said: 'What engineers say: “The fault indicators show it’s between 6 and 7. I’ve switched it out remotely, most of them are back.”',
       recall: [
         {
-          q: 'A cable fault occurs on a ring of a few hundred customers. How does remote operation in key stations change the customer minutes?',
-          options: ['Power stays off for hours until the cable is repaired, so the customer minutes hardly change', 'Most connections are back fast, not hours later, so the customer minutes drop sharply', 'Far fewer cable faults occur on the ring, so the customer minutes drop sharply', 'Switching from a distance saves just a short drive, so the customer minutes drop little'],
-          answer: 'Most connections are back fast, not hours later, so the customer minutes drop sharply',
-          why: 'The control room isolates the faulty section remotely, so most customers have power again in minutes instead of after one to two hours: far fewer customer minutes.',
+          q: 'After a cable fault, remote switches in two of the substations have restored power to part of a ring. A planner now wants to call off the crew. What is your reply?',
+          options: ['Agree: the ring now has power from both sides, so the damaged cable can stay as it is', 'Disagree: other stations and the cable need hands on site, so the crew carries on', 'Agree: motor drives work from a distance, so the other stations can follow the same way', 'Disagree: a motor drive holds for a short while, so the crew must lock the switches'],
+          answer: 'Disagree: other stations and the cable need hands on site, so the crew carries on',
+          why: 'Remote switches work where they are fitted. The other stations in the dead part are switched by hand, and the damaged cable still has to be repaired.',
         },
         {
           q: 'How do fault indicators help find a fault?',
@@ -1411,8 +1411,8 @@ export default {
       recall: [
         {
           q: 'A voltage transformer turns 10 kV into about 100 V. Why not connect the relay straight to the 10 kV?',
-          options: ['A relay is built to measure current, so the voltage is guarded separately', 'The 100 V is for meters that staff read, so the relay itself could take 10 kV', 'A relay runs on direct voltage, so 10 kV alternating voltage cannot feed it', 'Relay and staff must be kept safe, so they are given a low standard value'],
-          answer: 'Relay and staff must be kept safe, so they are given a low standard value',
+          options: ['A relay is built to measure current, so the voltage is guarded separately', 'The 100 V is for meters that staff read, so the relay itself could take 10 kV', 'The grid voltage swings too much to compare with a setting, so it is steadied first', '10 kV is dangerous for relays and staff, so the voltage is first scaled down'],
+          answer: '10 kV is dangerous for relays and staff, so the voltage is first scaled down',
           why: 'A voltage transformer scales the network voltage down to a safe standard value, so relays and the people around them do not come into contact with 10 kV.',
         },
         {
@@ -1562,7 +1562,7 @@ export default {
       recall: [
         {
           q: 'A relay higher up in the grid, closer to the source, is set slower than the relay below it. What is the price of that?',
-          options: ['Near the source the relay waits, so the heaviest fault currents flow longest', 'The relay at the source sees less current, so it notices a fault too late', 'The backup from the next relay up is lost, so a missed fault stays in the grid', 'Relays lower down must wait too, so clearing right by a fault gets slower'],
+          options: ['Near the source the relay waits, so the heaviest fault currents flow longest', 'The relay at the source sees less current, so it notices a fault too late', 'The backup from the next relay up is lost, so a missed fault stays in the grid', 'Relays lower down must wait too, so a fault next to them is cleared later'],
           answer: 'Near the source the relay waits, so the heaviest fault currents flow longest',
           why: 'Each step up adds a time step, so the relay nearest the source waits the longest, while faults there have the highest current. That is the price of time grading.',
         },
