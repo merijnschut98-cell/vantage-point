@@ -247,7 +247,7 @@ export default {
       recall: [
         {
           q: 'De vergunning duurt 6 weken en het materiaal 14 weken. Beide kunnen starten zodra het ontwerp vastligt. Hoe lang duurt dat stuk van de keten dan?',
-          options: ['Zo’n 6 weken, de snelste stap bepaalt het tempo', 'Zo’n 14 weken, de langste stap bepaalt het tempo', 'Zo’n 20 weken, de tijden tellen op', 'Zo’n 10 weken, het gemiddelde van de twee'],
+          options: ['Zo’n 6 weken, de snelste van de twee bepaalt het tempo', 'Zo’n 14 weken, de langste stap bepaalt het tempo', 'Zo’n 20 weken, de tijden tellen op', 'Zo’n 10 weken, het gemiddelde van de twee'],
           answer: 'Zo’n 14 weken, de langste stap bepaalt het tempo',
           why: 'Stappen die naast elkaar lopen kosten alleen de tijd van de langste. Pas als ze na elkaar komen, tellen ze op.',
         },
@@ -711,8 +711,8 @@ export default {
       recall: [
         {
           q: 'Een regio start alle congestieprojecten tegelijk, terwijl de monteursuren tekortschieten. Wat is daarvan het meest waarschijnlijke gevolg?',
-          options: ['Het werk komt sneller klaar, omdat monteurs meer tegelijk doen', 'De prioriteitsregels vervallen, omdat er geen keuze meer nodig is', 'Er wordt weinig afgemaakt: veel is gestart, maar niets komt snel klaar', 'Het werk wordt goedkoper door de bundeling'],
-          answer: 'Er wordt weinig afgemaakt: veel is gestart, maar niets komt snel klaar',
+          options: ['Het werk komt sneller klaar, omdat monteurs meer tegelijk doen', 'De prioriteitsregels vervallen, omdat er geen keuze meer nodig is', 'Weinig komt af: veel is gestart, maar niets komt snel klaar', 'Het werk wordt goedkoper door de bundeling'],
+          answer: 'Weinig komt af: veel is gestart, maar niets komt snel klaar',
           why: 'Starten is niet afmaken. Zijn er te weinig uren, dan blijft veel half liggen; kiezen welke projecten volgend jaar starten, met de prioriteitsregels, levert meer af.',
         },
         {
@@ -1341,12 +1341,11 @@ export default {
       said: 'Wat engineers zeggen: “Het stuk is vrijgeschakeld en het openpunt is dicht, iedereen is terug. De ploeg graaft morgen, tot die tijd heeft die ring geen reserve.”',
       recall: [
         {
-          q: 'Een netbeheerder heeft 100.000 klanten. In een jaar kwamen de onderbrekingen samen op 1.600.000 klantminuten (getroffen klanten × minuten zonder stroom). Wat is de SAIDI, in minuten per klant per jaar?',
-          number: 16,
-          tolerance: 0.5,
-          unit: 'min',
-          hint: 'Deel het totaal aan klantminuten door alle klanten, ook de klanten die geen storing hadden.',
-          why: 'SAIDI is het totaal aan klantminuten gedeeld door alle klanten, getroffen of niet: 1.600.000 / 100.000 = 16.',
+          q: 'Een regio maakt de schakelaars in de MS-stations op afstand bedienbaar. Kabels gaan even vaak stuk als eerst, maar na een storing heeft het bedrijfsvoeringscentrum de meeste klanten nu na ongeveer een kwartier terug in plaats van na ruim een uur. Wat verwacht je van de jaarcijfers?',
+          options: ['SAIFI daalt, CAIDI blijft gelijk: klanten buiten het kapotte stuk vallen niet meer uit', 'SAIFI blijft gelijk, CAIDI blijft gelijk: de kapotte kabel repareren duurt nog even lang als eerst', 'SAIFI blijft gelijk, CAIDI daalt: dezelfde klanten vallen uit, maar de meesten zijn eerder terug', 'SAIFI daalt, CAIDI daalt: de meesten zijn zo snel terug dat het amper als storing telt'],
+          answer: 'SAIFI blijft gelijk, CAIDI daalt: dezelfde klanten vallen uit, maar de meesten zijn eerder terug',
+          hint: 'Neem elk cijfer apart: wat telt het, en verandert de nieuwe techniek daar iets aan?',
+          why: 'De vermogensschakelaar valt nog steeds uit en dezelfde klanten zitten zonder stroom, dus het aantal onderbrekingen per klant verandert niet. De meesten zijn sneller terug, dus de gemiddelde duur van een onderbreking daalt, en de SAIDI mee.',
         },
         {
           q: 'Waarom worden MS-ringen open bedreven, met een normaal openpunt?',

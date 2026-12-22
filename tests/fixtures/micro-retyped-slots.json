@@ -12,6 +12,7 @@
     "eng.transformers.standard#r0": "250 stations x 30 design hours = 7,500 hours sum, now: how to judge a catalogue station larger than one site needs today (a repeated design saves work across the programme, the margin may get used)",
     "eng.transformers.cables#r0": "3 km route on 500 m drums, joints between the lengths sum (6 lengths, 5 joints), now: what drums of a few hundred metres mean for the work (one joint between each pair of lengths, plus a termination at each end)",
     "eng.transformers.faults#r0": "160 m per microsecond x 10 microseconds / 2 = 800 m reflectometer sum, now: why the distance to the fault is half of speed times echo time (the pulse goes there and back)",
+    "eng.gridops.outage#r0": "1,600,000 customer minutes / 100,000 customers = 16 minutes SAIDI sum, now: what remote-controlled switches do to SAIFI and CAIDI (as many interruptions, shorter on average)",
     "eng.gridops.chain#r0": "parallel steps sum (4 + max(10, 12) + 2 = 18 weeks), now: what sets the time of a stretch when permit and materials run in parallel (the longest of the two)",
     "eng.gridops.data#r1": "800 jobs x 30% x 4 extra hours = 960 hours sum, now: what a registration error does to a job (design and switching plan are redone, the job slips by days)",
     "eng.gridops.workload#r0": "80 technicians x 1,200 hours / 120,000 hours = 80% coverage sum, now: what starting all projects at once does when the hours fall short (little gets finished)",

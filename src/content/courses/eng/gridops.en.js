@@ -247,7 +247,7 @@ export default {
       recall: [
         {
           q: 'The permit takes 6 weeks and the materials 14 weeks. Both can start as soon as the design is fixed. How long does that stretch of the chain take?',
-          options: ['About 6 weeks, the fastest step sets the pace', 'About 14 weeks, the longest step sets the pace', 'About 20 weeks, the times add up', 'About 10 weeks, the average of the two'],
+          options: ['About 6 weeks, the quicker of the two sets the pace', 'About 14 weeks, the longest step sets the pace', 'About 20 weeks, the times add up', 'About 10 weeks, the average of the two'],
           answer: 'About 14 weeks, the longest step sets the pace',
           why: 'Steps that run side by side cost only the time of the longest one. Only when they come one after the other do they add up.',
         },
@@ -404,8 +404,8 @@ export default {
       recall: [
         {
           q: 'A crew replaced a joint and found a different cable type than the GIS showed. What must happen at the end of the job so the next designer is not surprised?',
-          options: ['Have a colleague check the switching plan', 'Add the cable to the next inspection round', 'Recalculate the load on this cable', 'Update the register with what was really built'],
-          answer: 'Update the register with what was really built',
+          options: ['Have a colleague check the switching plan', 'Add the cable to the next inspection round', 'Recalculate the load on this cable', 'Record in the register what was built'],
+          answer: 'Record in the register what was built',
           why: 'Without it, every job makes the GIS a little more wrong.',
         },
         {
@@ -422,8 +422,8 @@ export default {
         },
         {
           q: 'A region has finished a big clean-up project for the GIS. A year later there are as many errors in it again. What is the most likely cause?',
-          options: ['The clean-up should have been given more time', 'Paper drawings cannot be repaired', 'New errors keep arriving: the source was not fixed', 'Smart meters keep overwriting the map'],
-          answer: 'New errors keep arriving: the source was not fixed',
+          options: ['The clean-up should have been given more time', 'Paper drawings cannot be repaired', 'Errors keep coming: the source was not fixed', 'Smart meters keep overwriting the map'],
+          answer: 'Errors keep coming: the source was not fixed',
           why: 'A clean-up removes the old errors, but as long as the source keeps making errors, new ones arrive. Targeted fixes at the source beat a big cleanup that decays again.',
         },
         {
@@ -872,14 +872,14 @@ export default {
         },
         {
           q: 'A switching technician carries out a step of the switching plan but does not report it back to the control room. What is the consequence?',
-          options: ['The control room’s picture of the grid no longer matches the grid', 'The job does not count towards the weekly plan', 'The switching technician has to redo the step under supervision', 'The switching plan has to be approved again'],
-          answer: 'The control room’s picture of the grid no longer matches the grid',
+          options: ['The control room’s picture no longer matches the grid', 'The job does not count towards the weekly plan', 'The switching technician has to redo the step under supervision', 'The switching plan has to be approved again'],
+          answer: 'The control room’s picture no longer matches the grid',
           why: 'The control room works with its live picture of the grid. A step done but not reported makes that picture differ from reality: a classic near-miss.',
         },
         {
           q: 'A region has ten jobs on the same MV ring and switching technicians are scarce. Why bundle as many jobs as possible into one outage?',
-          options: ['Because the operator needs no switching plan for a bundle', 'Because customers need no advance notice for a single outage', 'Because fewer switching actions and fewer interruptions are needed', 'Because the contractor then becomes cheaper per hour'],
-          answer: 'Because fewer switching actions and fewer interruptions are needed',
+          options: ['Because the operator needs no switching plan for a bundle', 'Because customers need no advance notice for a single outage', 'Because it takes fewer switching actions and interruptions', 'Because the contractor then becomes cheaper per hour'],
+          answer: 'Because it takes fewer switching actions and interruptions',
           why: 'One switch-off serves several jobs, so the scarce switching capacity goes further and customers lose power once.',
         },
         {
@@ -1341,12 +1341,11 @@ export default {
       said: 'What engineers say: “Section’s isolated and we’ve closed the open point, everyone’s back on. The crew digs tomorrow, until then that ring has no backup.”',
       recall: [
         {
-          q: 'An operator has 100,000 customers. In one year its outages added up to 1,600,000 customer minutes (customers affected × minutes without power). What is the SAIDI, in minutes per customer per year?',
-          number: 16,
-          tolerance: 0.5,
-          unit: 'min',
-          hint: 'Divide the total customer minutes by all customers, including those who had no outage.',
-          why: 'SAIDI is total customer minutes divided by all customers, affected or not: 1,600,000 / 100,000 = 16.',
+          q: 'A region fits remote-controlled switches in its MV stations. Cables fail as often as before, but after a fault the control room now has most customers back after about a quarter of an hour instead of more than an hour. What do you expect from the yearly figures?',
+          options: ['SAIFI falls, CAIDI stays flat: customers outside the damaged section are no longer cut off', 'SAIFI stays flat, CAIDI stays flat: the damaged cable takes as long to repair as it did before', 'SAIFI stays flat, CAIDI falls: the same customers lose power, but most of them are back sooner', 'SAIFI falls, CAIDI falls: most of them are back so soon that it hardly counts as an outage'],
+          answer: 'SAIFI stays flat, CAIDI falls: the same customers lose power, but most of them are back sooner',
+          hint: 'Take each figure on its own: what does it count, and does the new equipment change that?',
+          why: 'The breaker still trips and the same customers still lose power, so interruptions per customer do not change. Most are back sooner, so the average duration of an interruption falls, and SAIDI with it.',
         },
         {
           q: 'Why are MV rings run open at a normally open point?',
@@ -1362,8 +1361,8 @@ export default {
         },
         {
           q: 'After isolation and switching, which customers still wait for the repair?',
-          options: ['All customers on the feeder, until the repair', 'Customers on the neighbouring ring', 'Nobody, once the switching is done', 'Only those connected inside the isolated section'],
-          answer: 'Only those connected inside the isolated section',
+          options: ['All customers on the feeder, until the repair', 'Customers on the neighbouring ring', 'Nobody, once the switching is done', 'Only those inside the isolated section'],
+          answer: 'Only those inside the isolated section',
           why: 'Everything outside the two open switches can be fed from one side or the other.',
         },
         {
@@ -1693,8 +1692,8 @@ export default {
         },
         {
           q: 'A grid operator wants to work to ISO 55000 and asks what that means in practice for its asset managers. What is the core?',
-          options: ['Replace assets at the end of their design life, whatever their state', 'Use a digital twin to back any single decision about assets', 'Inspect assets across the region annually, without exception', 'Balance cost, risk and performance over the lifetime, linked to goals'],
-          answer: 'Balance cost, risk and performance over the lifetime, linked to goals',
+          options: ['Replace assets at the end of their design life, whatever their state', 'Use a digital twin to back any single decision about assets', 'Inspect assets across the region annually, without exception', 'Balance lifetime cost, risk and performance, linked to goals'],
+          answer: 'Balance lifetime cost, risk and performance, linked to goals',
           why: 'It is a management system for getting value from assets, not a replacement rule.',
         },
         {
