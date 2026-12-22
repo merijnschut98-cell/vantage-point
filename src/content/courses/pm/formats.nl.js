@@ -145,7 +145,7 @@ export default {
         {
           q: 'In het weekoverleg komen vier problemen op tafel. Welk probleem neem je mee naar de stuurgroep?',
           options: [
-            'Een taak loopt twee dagen uit, terwijl de einddatum van het project nog haalbaar is',
+            'Een taak loopt twee weken uit, en het team kan dat inlopen door het werk te herschikken',
             'Een tweede afdeling vraagt of haar eigen proces ook in de nieuwe tool mag',
             'Twee teamleden zijn het oneens over hoe je een telkens terugkerende fout oplost',
             'Een tester in het team wacht tot een collega zijn deel af heeft',
@@ -393,12 +393,12 @@ export default {
         {
           q: 'Je hebt een goed voorleesstuk van één pagina gestuurd. Waarvoor is in de kick-off zelf nog wel tijd nodig?',
           options: [
-            'Laten zien in welke volgorde de agenda van de kick-off loopt',
-            'Doorlopen waarom ieder van de genodigden is uitgenodigd',
-            'Afspreken wie het werk overneemt als een teamlid ziek is',
-            'Voorlezen welke afspraken een eerder, vergelijkbaar project had',
+            'Doornemen in welke volgorde de agenda de blokken opsomt',
+            'Doornemen waarom ieder van hen is uitgenodigd',
+            'Doornemen wie het werk overneemt als een teamlid ziek is',
+            'Doornemen hoe de doelzin op het voorleesstuk is ontstaan',
           ],
-          answer: 'Afspreken wie het werk overneemt als een teamlid ziek is',
+          answer: 'Doornemen wie het werk overneemt als een teamlid ziek is',
           why: 'Het doel, de scope, de genodigden en de agenda kun je vooraf lezen. Wie voor wie invalt is een werkafspraak: die bestaat pas als de mensen in de zaal het erover eens zijn.',
         },
         {
@@ -936,15 +936,15 @@ export default {
           why: 'Open zijn over het voorbespreken neemt de achterkamerschijn weg. Een verslag achteraf komt te laat, en pas in de zaal beginnen levert de verrassing op die later het besluit heropent.',
         },
         {
-          q: 'Je geeft twee drukke planners van een klant er een wekelijks uur bij en schrapt niets. Ze komen allebei trouw. Wat zijn zes weken later waarschijnlijk de kosten?',
+          q: 'Er zijn vier wekelijkse overleggen voorgesteld. Welk voegt de meeste overleglast toe?',
           options: [
-            'Hun dringende dagwerk valt als eerste stil, en hun chef klaagt al binnen een week',
-            'Er gaat weinig verloren, omdat hun oudere overleggen vanzelf korter worden',
-            'Er gaat weinig verloren, omdat ze in de overige uren gewoon wat sneller werken',
-            'Hun eigen uitzoekwerk schuift week na week op, en een tijd lang merkt niemand dat',
+            'Twee uur met zes stagiairs die nog wachten op hun allereerste opdracht',
+            'Een uur met acht mensen die het kalm hebben tot het nieuwe systeem er is',
+            'Een uur met de twee planners dat hun oude overleg van een uur vervangt',
+            'Een uur met de enige twee planners, die al achterlopen op hun weekschema',
           ],
-          answer: 'Hun eigen uitzoekwerk schuift week na week op, en een tijd lang merkt niemand dat',
-          why: 'Het extra uur gaat van het werk af. Bij volle agenda’s is dat meestal het stille denkwerk, en niemand merkt het tot het project achterloopt. Vraag daarom wat een nieuw overleg vervangt.',
+          answer: 'Een uur met de enige twee planners, die al achterlopen op hun weekschema',
+          why: 'Overleglast drukt het zwaarst op wie de tijd het minst kan missen. Het aantal uren zegt dat niet, en een uur dat een ander uur vervangt voegt niets toe.',
         },
         {
           kind: 'best',
@@ -1194,15 +1194,15 @@ export default {
           why: 'De eigenaar gebruikt de uitkomst en beslist erover, en is daarom bij opening en slot. Facilitator en eigenaar zijn nooit dezelfde persoon, en de scribent schrijft alleen op.',
         },
         {
-          q: 'Een sessie van drie uur heeft 25 minuten openen, 50 minuten divergeren, 55 minuten convergeren en 20 minuten pauze. Hoeveel tijd blijft er over voor afsluiten?',
+          q: 'Een sessie van drie uur heeft 15 minuten openen, 55 minuten divergeren, 65 minuten convergeren en 20 minuten pauze. Hoeveel tijd blijft er over voor afsluiten?',
           options: [
-            '50 minuten',
-            '30 minuten',
-            '55 minuten',
+            '45 minuten',
+            '25 minuten',
             '80 minuten',
+            '90 minuten',
           ],
-          answer: '30 minuten',
-          why: '25 + 50 + 55 + 20 = 150 minuten, en 180 − 150 = 30 minuten. Ook de pauze is een blok.',
+          answer: '25 minuten',
+          why: '15 + 55 + 65 + 20 = 155 minuten, en 180 − 155 = 25 minuten. Ook de pauze is een blok.',
         },
         {
           q: 'In een werksessie schrijft elk van de zes deelnemers vijf minuten stil ideeën op geeltjes, zonder dat iemand ze beoordeelt. In welk deel van de sessie zit je?',
@@ -1458,12 +1458,12 @@ export default {
           q: 'Terwijl de groep stappen plakt, zegt een monteur: “Daar gaat het vaak mis, want het formulier is onduidelijk.” Hoe komt dat op het papier?',
           options: [
             'Een briefje in de stappenkleur, als volgende stap in dezelfde baan',
-            'Een extra regel op het briefje van de stap, zodat het bij elkaar blijft',
+            'Een briefje in de probleemkleur, geplakt in een lijst aan het eind van het proces',
             'Een briefje in de probleemkleur, geplakt naast de stap waar het om gaat',
-            'Een nieuwe zwembaan voor problemen, met deze opmerking als eerste briefje',
+            'Een briefje in de probleemkleur, geplakt over de stap die vaak misgaat',
           ],
           answer: 'Een briefje in de probleemkleur, geplakt naast de stap waar het om gaat',
-          why: 'Stappen krijgen één kleur, problemen en vragen een andere. Naast zijn stap blijft het probleem zichtbaar en het proces zelf leesbaar.',
+          why: 'Stappen krijgen één kleur, problemen en vragen een andere. Naast zijn stap blijft het probleem zichtbaar en het proces zelf leesbaar. In een aparte lijst raakt de koppeling met de stap weg; eroverheen verdwijnt de stap.',
         },
         {
           q: 'Je plant een brown-papersessie voor de werkvoorbereiding. Het proces heeft zeven rollen. Hoeveel mensen nodig je ongeveer uit?',
@@ -1721,8 +1721,8 @@ export default {
           options: [
             'Houd een kort schrijfmoment, zodat wie zonder briefjes komt ook mee kan doen',
             'Begin direct met plakken, zodat wie de taak deed niet hoeft te wachten',
-            'Laat de voorbereiders beginnen, zodat de rest kan afkijken hoe zij het deden',
-            'Verleng het blok met een uur, zodat ieder de hele taak in de zaal kan overdoen',
+            'Laat de voorbereiders beginnen, zodat de rest bij hen kan afkijken',
+            'Begin met de briefjes op de muur en vraag wie niets heeft om later aan te vullen',
           ],
           answer: 'Houd een kort schrijfmoment, zodat wie zonder briefjes komt ook mee kan doen',
           why: 'Voorwerk wordt niet door iedereen gedaan, dus je plan mag er niet op leunen. Een kort schrijfmoment geeft wie niets bij zich heeft een gelijke start en kost de rest weinig.',
@@ -1732,7 +1732,7 @@ export default {
           options: [
             'Je laat de hoogste in rang kiezen, dan is het meteen duidelijk',
             'Je laat de groep stemmen en volgt de meerderheid',
-            'Je stopt de sessie, tot de twee collega’s het onderling eens zijn',
+            'Je stopt de sessie tot die twee collega’s het onderling eens zijn',
             'Je zet beide versies op de kaart en vraagt hoe vaak elke voorkomt',
           ],
           answer: 'Je zet beide versies op de kaart en vraagt hoe vaak elke voorkomt',
@@ -2217,9 +2217,9 @@ export default {
         {
           q: 'Dertig briefjes uit het stille schrijven hangen aan de muur. Een manager stelt voor eerst vier kopjes te schrijven en de briefjes daaronder te sorteren. Wat is het grootste nadeel?',
           options: [
-            'De schrijvers raken uit beeld, zodat stille mensen minder meetellen dan daarvoor',
+            'De schrijvers raken uit beeld, zodat stille mensen minder meetellen',
             'Het sorteren duurt langer, omdat je ieder briefje naast vier kopjes moet leggen',
-            'Er is weinig nadeel, omdat dezelfde groepen ontstaan',
+            'Er is weinig nadeel, omdat kopjes sturen waar een briefje hangt, niet wat erop staat',
             'De kopjes sturen het sorteren, zodat een nieuw thema verborgen kan blijven',
           ],
           answer: 'De kopjes sturen het sorteren, zodat een nieuw thema verborgen kan blijven',
@@ -2449,11 +2449,11 @@ export default {
           why: 'Zonder verborgen modus kopieert of stuurt een eerste zichtbaar idee de anderen. De modus gaat niet over rang, maar over de volgorde van denken.',
         },
         {
-          q: 'Om tijd te winnen houdt een begeleider de stemronde direct na het lezen, nog vóór het clusteren. Wat gaat er mis?',
+          q: 'Om tijd te winnen houdt een facilitator de stemronde direct na het lezen, nog vóór het clusteren. Wat gaat er mis?',
           options: [
-            'Men herkent wie wat schreef, zodat stippen naar de collega gaan en niet naar het idee',
+            'Stille mensen zijn nog niet aan bod geweest, zodat stippen naar de drukste prater gaan',
             'Stippen versnipperen over bijna gelijke briefjes, zodat een geliefd idee kan afvallen',
-            'Men heeft meer stippen nodig, zodat de ronde niet meer in drie minuten past',
+            'Deelnemers hebben meer stippen nodig, zodat de ronde niet meer in drie minuten past',
             'Er gaat weinig mis, omdat je de top drie na het stemmen nog kunt clusteren',
           ],
           answer: 'Stippen versnipperen over bijna gelijke briefjes, zodat een geliefd idee kan afvallen',
@@ -2694,7 +2694,7 @@ export default {
           q: 'Negen planners kiezen tussen drie indelingen, met meerderheid als afgesproken regel. A krijgt 4 stemmen, B 3 en C 2. Wat volgt daaruit?',
           options: [
             'Indeling A heeft de meerderheid, omdat die dichter bij de helft komt dan de andere',
-            'Er is nog geen meerderheid, omdat B en C het eerst over één plan eens moeten worden',
+            'Er is nog geen meerderheid, omdat B en C het eerst over één indeling eens moeten worden',
             'Er is nog geen meerderheid, omdat 4 stemmen niet meer dan de helft van 9 is',
             'B en C winnen samen, omdat 5 van de 9 planners niet voor indeling A stemden',
           ],
@@ -3457,15 +3457,15 @@ export default {
           why: 'Thematiseren is groeperen, tellen en één citaat per thema kiezen: zo maak je van losse gesprekken een ordening met aantallen. Zelf kiezen of woorden tellen laat de aantallen weg of mist de thema’s.',
         },
         {
-          q: 'Je beloofde citaten zonder namen. Een sterk citaat begint met: “Als enige inkoper op deze vestiging…”. Wat doe je ermee?',
+          q: 'Je beloofde citaten zonder namen. Een inkoper geeft je een sterk citaat; ze begint met: “Als enige inkoper op deze vestiging…”. Wat doe je ermee?',
           options: [
             'Gebruik het zoals het is, want er staat geen naam in en dus is het anoniem',
-            'Zet jouw eigen samenvatting tussen aanhalingstekens, zodat haar stem niet doorklinkt',
+            'Zet je eigen samenvatting tussen aanhalingstekens, zodat haar manier van praten wegvalt',
             'Stuur het apart aan de sponsor, zodat het buiten het verslag voor de groep blijft',
             'Schrap de woorden die naar haar wijzen en laat de rest staan zoals ze het zei',
           ],
           answer: 'Schrap de woorden die naar haar wijzen en laat de rest staan zoals ze het zei',
-          why: 'Een naam weglaten is niet genoeg als de woorden zelf laten zien wie het zei. Haal weg wat haar herkenbaar maakt en laat de rest in haar eigen woorden staan.',
+          why: 'Een naam weglaten is niet genoeg als de woorden zelf laten zien wie het zei. Haal weg wat haar herkenbaar maakt, of vraag haar toestemming, en laat de rest in haar eigen woorden staan.',
         },
         {
           q: 'In de terugkoppelsessie van een uur stelt een manager voor meteen de drie belangrijkste thema’s op te lossen. Wat doe je?',
@@ -3952,12 +3952,12 @@ export default {
         {
           q: 'Een manager zegt: “Ons kaizen-event kost niets extra, die acht mensen staan toch al op de loonlijst.” Welk antwoord klopt?',
           options: [
-            'Hun gewone werk blijft liggen of moet worden opgevangen, dus het heeft een echte prijs',
-            'Hun loon loopt toch door, dus de rekening van de begeleider is wat telt',
-            'Hun uren zijn gratis, maar de zaal, de lunches en het materiaal kosten natuurlijk geld',
-            'Hun uren tellen mee, maar dan vooral als het team moet doorwerken om klaar te komen',
+            'Hun gewone werk blijft liggen of moet worden opgevangen, dus het kost wel degelijk iets',
+            'Hun loon loopt toch door, dus het gaat vooral om de rekening van de begeleider',
+            'Hun uren zijn gratis, maar de zaal, de lunches en het materiaal kosten natuurlijk wel geld',
+            'Hun uren tellen pas mee als het team ’s avonds moet doorwerken om het af te krijgen',
           ],
-          answer: 'Hun gewone werk blijft liggen of moet worden opgevangen, dus het heeft een echte prijs',
+          answer: 'Hun gewone werk blijft liggen of moet worden opgevangen, dus het kost wel degelijk iets',
           why: 'Ook wie toch betaald wordt, kan tijdens het event zijn eigen werk niet doen. Dat werk blijft liggen, komt terug als overwerk of gaat naar een vervanger, en er kan productie wegvallen.',
         },
         {

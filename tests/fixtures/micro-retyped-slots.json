@@ -178,7 +178,7 @@
     "pm.formats.catalogue#r2": "7.5 hours of steering group sum (20 weeks, 90 minutes every four weeks), now: which problem from the weekly goes to the steering group",
     "pm.formats.kickoff#r2": "6 person-hours saved by a shorter kick-off sum (bank b4 asks the same sum), now: what still needs room time after a good pre-read",
     "pm.formats.system#r2": "3 hours saved by merging two meetings sum, now: which two meetings to merge, judged by what they produce",
-    "pm.formats.governance#r2": "18 of 40 hours = 45% sum, now: the hidden cost of adding a weekly meeting that replaces nothing",
+    "pm.formats.governance#r2": "18 of 40 hours = 45% sum, now: which proposed weekly meeting adds the most meeting load (who can least spare the time)",
     "pm.formats.workshop#r2": "90-minute session, 20 minutes left sum, now: the same add-up with other blocks and a break, as a tap answer",
     "pm.formats.brownpaper#r2": "6 of 24 handovers = 25% sum, now: how a remark about a problem goes on the brown paper",
     "pm.formats.design#r2": "14 x 3 = 42 person-hours sum, now: how to plan the start of a session when pre-work was asked",

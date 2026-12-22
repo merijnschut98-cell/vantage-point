@@ -145,7 +145,7 @@ export default {
         {
           q: 'In the weekly, four problems come up. Which one do you take to the steering group?',
           options: [
-            'One task slips by two days, while the end date of the whole project still holds',
+            'One task slips by two weeks, and the team can win the time back by reordering its work',
             'A second department asks to have its own process included in the new tool',
             'Two team members disagree about the best way to repair a fault that keeps returning',
             'A tester in the team is stuck until a colleague has finished her part',
@@ -393,12 +393,12 @@ export default {
         {
           q: 'You have sent a good one-page pre-read. Which of these still needs time in the kick-off itself?',
           options: [
-            'Showing the order in which the agenda blocks come',
-            'Going through why the people on the list were invited',
-            'Settling who takes over when a team member falls sick',
-            'Reading out the agreements of an earlier team project',
+            'Going through the order in which the agenda blocks come',
+            'Going through why people on the list were invited',
+            'Going through who covers when a team member falls sick',
+            'Going through how the goal sentence on the page was drafted',
           ],
-          answer: 'Settling who takes over when a team member falls sick',
+          answer: 'Going through who covers when a team member falls sick',
           why: 'The goal, the scope, the invitees and the agenda can be read in advance. Who covers for whom is a working agreement: it only exists once the people in the room agree on it.',
         },
         {
@@ -936,15 +936,15 @@ export default {
           why: 'Being open about pre-wiring removes the backroom look. A report afterwards comes too late, and starting only in the room brings the surprise that reopens the decision later.',
         },
         {
-          q: 'You add a weekly hour for two busy planners at a client and replace nothing. Both attend faithfully. What is the most likely cost six weeks later?',
+          q: 'Four weekly meetings are proposed. Which one adds the most meeting load?',
           options: [
-            'Their urgent daily jobs stop first, and their manager complains within a week',
-            'Little is lost, since their older meetings will shrink to make room for the new one',
-            'Little is lost, since they work a bit faster in the hours that are left over',
-            'Their own analysis work keeps being pushed back, and nobody flags it for a while',
+            'Two hours with six trainees who are still waiting for their first real task',
+            'One hour with eight staff whose week is quiet until the new system arrives',
+            'One hour with the two planners that replaces their older one-hour meeting',
+            'One hour with the only two planners, who are behind on next week’s schedule',
           ],
-          answer: 'Their own analysis work keeps being pushed back, and nobody flags it for a while',
-          why: 'The added hour comes off the work. With full diaries that is usually the quiet thinking work, and nobody notices until the project falls behind. So ask what a new meeting replaces.',
+          answer: 'One hour with the only two planners, who are behind on next week’s schedule',
+          why: 'Meeting load weighs most on the people who can least spare the time. Hours alone do not say that, and an hour that replaces another adds nothing.',
         },
         {
           kind: 'best',
@@ -1194,15 +1194,15 @@ export default {
           why: 'The owner uses the output and decides about it, and is therefore at the opening and the close. Facilitator and owner are never the same person, and the scribe only writes.',
         },
         {
-          q: 'A three-hour session has 25 minutes of opening, 50 minutes of diverging, 55 minutes of converging and a 20-minute break. How long is left for closing?',
+          q: 'A three-hour session has 15 minutes of opening, 55 minutes of diverging, 65 minutes of converging and a 20-minute break. How long is left for closing?',
           options: [
-            '50 minutes',
-            '30 minutes',
-            '55 minutes',
+            '45 minutes',
+            '25 minutes',
             '80 minutes',
+            '90 minutes',
           ],
-          answer: '30 minutes',
-          why: '25 + 50 + 55 + 20 = 150 minutes, and 180 − 150 = 30 minutes. The break counts as a block too.',
+          answer: '25 minutes',
+          why: '15 + 55 + 65 + 20 = 155 minutes, and 180 − 155 = 25 minutes. The break counts as a block too.',
         },
         {
           q: 'In a workshop each of the six participants writes ideas silently on sticky notes for five minutes, without anyone judging them. Which part of the session are you in?',
@@ -1457,13 +1457,13 @@ export default {
         {
           q: 'While the group sticks its steps, a technician says: “That one often goes wrong, because the form is unclear.” How does this go on the paper?',
           options: [
-            'A note in the step colour, added as the next step in the same lane',
-            'An extra line on the step’s own note, so remark and step stay together',
+            'A note in the step colour, added as the next step in the lane',
+            'A note in the problem colour, put in a list at the end of the paper',
             'A note in the problem colour, placed beside the step it is about',
-            'A new swim lane for problems, with this remark as its first note',
+            'A note in the problem colour, stuck over the step that goes wrong',
           ],
           answer: 'A note in the problem colour, placed beside the step it is about',
-          why: 'Steps get one colour, problems and questions another. Beside its step the problem stays visible and the process itself stays readable.',
+          why: 'Steps get one colour, problems and questions another. Beside its step the problem stays visible and the process itself stays readable. In a separate list the link with the step is lost; on top of it the step disappears.',
         },
         {
           q: 'You are planning a brown paper session for work preparation. The process has seven roles. About how many people do you invite?',
@@ -1722,7 +1722,7 @@ export default {
             'Keep a short writing slot, so people who come without notes can still join in',
             'Start placing notes at once, so those who did the task are not held up',
             'Let the prepared ones open the session, so the rest can copy their notes',
-            'Add an hour to the block, so everyone can redo the whole task in the room together',
+            'Open with the notes on the wall and ask those without any to add theirs later',
           ],
           answer: 'Keep a short writing slot, so people who come without notes can still join in',
           why: 'Not everyone does pre-work, so the plan must not depend on it. A short writing moment gives those without notes an equal start and costs the prepared little.',
@@ -2219,7 +2219,7 @@ export default {
           options: [
             'The notes lose their writers’ names, so quiet people count less than before',
             'The sorting takes longer, since notes are read against four headings',
-            'There is little drawback, since the same groups would form',
+            'There is little drawback, since headings steer where a note hangs, not what it says',
             'The headings steer the sorting, so a new theme in the notes can stay hidden',
           ],
           answer: 'The headings steer the sorting, so a new theme in the notes can stay hidden',
@@ -2451,10 +2451,10 @@ export default {
         {
           q: 'To save time, a facilitator runs the voting round straight after reading, before any clustering. What goes wrong?',
           options: [
-            'People still recognise who wrote it, so dots go to the colleague, not the idea',
+            'Quiet people have had no turn yet, so dots go to whoever spoke the most',
             'Dots split over near-identical notes, so a popular idea can miss the top three',
             'Voters then need more dots, so the round can no longer fit in three minutes',
-            'Little goes wrong, since the top three can still be clustered after the vote',
+            'Little goes wrong, since the top three can still be clustered after the voting',
           ],
           answer: 'Dots split over near-identical notes, so a popular idea can miss the top three',
           why: 'Clustering first puts notes about the same idea together. Without it the support for one idea is spread over several notes and each of them looks weak.',
@@ -3457,15 +3457,15 @@ export default {
           why: 'Theming is grouping, counting and picking one quote per theme: this turns separate conversations into an ordering with counts. Choosing yourself or counting words leaves out the counts or misses the themes.',
         },
         {
-          q: 'You promised quotes without names. A strong quote begins: “As the only buyer on this site, I…”. What do you do with it?',
+          q: 'You promised quotes without names. A buyer gives you a strong one; she begins: “As the only buyer on this site, I…”. What do you do with it?',
           options: [
-            'Use it as it stands, since it has no name in it and so stays anonymous',
-            'Put your summary in quotes, so her voice is hidden',
+            'Use it as it stands, since it has no name and so stays anonymous',
+            'Put your own summary in quotation marks, so that her voice is hidden',
             'Show it to the sponsor alone, so it stays out of the report for the group',
             'Drop the words that point to her, and keep the rest as she said it',
           ],
           answer: 'Drop the words that point to her, and keep the rest as she said it',
-          why: 'Leaving out a name is not enough when the words themselves show who spoke. Cut the part that identifies her and leave the rest in her own words.',
+          why: 'Leaving out a name is not enough when the words themselves show who spoke. Cut the part that identifies her, or ask her permission to use it, and leave the rest in her own words.',
         },
         {
           q: 'In the one-hour playback session a manager proposes to solve the three main themes right away. What do you do?',
@@ -3955,7 +3955,7 @@ export default {
             'Their usual work waits or needs cover for those days, so it has a real price',
             'Their wages run anyway, so the facilitator’s fee is the cost that matters',
             'Their hours are free, yet the room, the lunches and the materials still cost money',
-            'Their hours count, but just the ones worked late to get the event done',
+            'Their hours count once the team has to work late to get the event done',
           ],
           answer: 'Their usual work waits or needs cover for those days, so it has a real price',
           why: 'People who are paid anyway still cannot do their own work during the event. That work waits, comes back as overtime or goes to a replacement, and production may be lost.',
