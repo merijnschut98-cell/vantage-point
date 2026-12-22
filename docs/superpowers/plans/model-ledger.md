@@ -912,3 +912,12 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | review draft reward | sonnet | 62 | 8 min | 318k | 14 important, sources opened |
 | 2026-12-22 | feedback final texts + draft hold | sonnet | 33 | 9 min | 228k | feedback accepted, hold in review |
 | 2026-12-22 | red final texts + draft trust | sonnet | 38 | 9 min | 324k | red accepted, trust in review |
+| 2026-12-22 | draft perf.data shape | sonnet | 28 | 6 min | 289k | in review, first topic with charts |
+| 2026-12-22 | reward fixes | sonnet | - | - | - | re-review queued |
+| 2026-12-22 | review draft hold | sonnet | - | - | - | 7 important |
+| 2026-12-22 | design smarter app update | fable | - | - | - | 19 rulings, measured, in review |
+| 2026-12-22 | review design shared device | opus | - | - | - | approved with 4 important, one extra task |
+| 2026-12-22 | hold fixes | sonnet | - | - | - | in re-review |
+| 2026-12-22 | re-review hold | sonnet | 4 | 1 min | 210k | 3 minor |
+| 2026-12-22 | review draft shape (first charts) | opus | - | - | - | 13 important of 26, 12 rules for chart lessons |
+| 2026-12-22 | review draft trust | sonnet | - | - | - | 11 important, charts rendered |
