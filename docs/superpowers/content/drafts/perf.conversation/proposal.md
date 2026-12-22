@@ -16,7 +16,7 @@ It is for a junior Lean consultant among engineers who is learning to be more as
 
 ## 2. Topics and levels
 
-Three topics, 12 lessons: 2 old, 10 new. New ids are proposals, fixed when written. The lesson form is the same as in `perf.rhythm`. Each lesson says in its first line who the learner is. **Open:** which role is choice 2 for Merijn. The recommendation is mostly the consultant at a client, with one scene as team captain in every topic.
+Three topics, 12 lessons: 2 old, 10 new. New ids are proposals, fixed when written. The lesson form is the same as in `perf.rhythm`. Each lesson says in its first line who the learner is. **Decided (Merijn, 22 Dec):** mostly the consultant at a client, with one scene as team captain in every topic.
 
 **Talk practice.** These lessons train words: `leadstart`, `askred`, `confidence`, `payround`, `dialogue`, `stuck`, `person`, `teamnumbers`, `coach`, `owner`, `agree` and `promise`. Each has at least three tap questions in which someone says something and the learner picks his answer. At least two of them belong together: he answers, the other person reacts, he answers again. The options are full sentences of at most 20 words, as people say them in Dutch, not translated. The wrong ones are too soft, too hard, or solve it for the other person. The explanation says what the other person will probably do after each option. The open situation stays as an extra.
 
