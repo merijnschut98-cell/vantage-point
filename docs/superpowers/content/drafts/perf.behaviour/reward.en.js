@@ -1,0 +1,741 @@
+// perf.behaviour (English, draft): topic H2 Rewards and recognition, four levels: a fine is a price, reading a bonus scheme, a reward, a compliment or nothing, having a say when pay is discussed.
+// The learner is a consultant at a client; pay is decided by the client and HR. All examples are made up; studies appear with their limits.
+export default {
+  lessons: [
+    {
+      id: 'perf.behaviour.fine',
+      gist: 'A fine or bonus also changes how people see the deal; look at what happens now before you put money on it.',
+      title: 'A fine is a price',
+      pre: [
+        {
+          q: 'A gym now charges five euros to anyone who cancels a class late. What can happen?',
+          options: [
+            'Late cancelling has nearly disappeared within the first month',
+            'Some members cancel late more often, now it seems for sale',
+            'Members hardly notice the fine, so nothing changes',
+            'It is mainly new members who still cancel their class too late',
+          ],
+          answer: 'Some members cancel late more often, now it seems for sale',
+          why: 'A sum of money can reduce a behaviour, but it can also turn it into something you may buy. You cannot tell in advance which it will be.',
+        },
+      ],
+      parts: [
+        {
+          id: 'daycare',
+          title: 'The day-care centre',
+          teach: [
+            'In Haifa, parents sometimes picked up their child late from day care. Then a teacher had to stay. Researchers had six of ten centres bring in a fine: a small sum for ten minutes late or more.\n\nThen more parents came late, in the end almost twice as many. The fine was scrapped again, but in the four weeks after it stayed that way.',
+            'This is one study in one city. Later researchers put the situation to people in a questionnaire. There people said a fine would make them late less often. A questionnaire is not a real-life trial, but do not turn the day care into a law.',
+          ],
+          why: [
+            'You expect a penalty to reduce behaviour. That it went the other way here shows that a fine does more than make something dearer.',
+            'That way you can tell the story to a client without promising more than it holds.',
+          ],
+          simpler: [
+            'Think of a friend who often keeps you waiting. While it is a favour, he feels bad about it. Agree on a euro each time and he may start to think waiting is simply for sale.',
+            null,
+          ],
+          ask: ['r0'],
+        },
+        {
+          id: 'price',
+          title: 'What a fine tells people',
+          teach: [
+            'The researchers explain it like this: a fine tells you what kind of deal this is. First, coming late was unkind to a teacher. With the fine it looked like an extra service with a price: you pay and it is allowed.\n\nThat is their explanation, not a proven fact.',
+            'So ask of any fine or bonus: what does this say about what we expect of each other?',
+          ],
+          why: [
+            'If a behaviour seems for sale, nobody has to feel ashamed of it any more. The conscience gets a bill.',
+            'You will not find that question written on the scheme itself, yet it shapes what people do.',
+          ],
+          simpler: ['Think of parking. A sign saying “not here” feels like a ban. A machine selling an hour feels like an offer. Same spot, a different message.', null],
+          ask: ['r1'],
+        },
+        {
+          id: 'bonus',
+          title: 'What a bonus does do',
+          teach: [
+            'A bonus can pull work towards what it pays for. An American company that replaces car windscreens moved from hourly pay to pay per windscreen. Output per fitter rose by 44 percent. Part of that came from more able people joining and staying.',
+            'That was work that is easy to count: the glass is in or it is not. Where quality or teamwork count, such a result cannot be taken for granted.\n\nWhat happens to what is not counted is in Behaviour and incentives (When the number becomes the goal).',
+          ],
+          why: ['It shows the other side of the day care: money can really produce more work.', 'Otherwise you carry a result from one kind of work to a kind where it does not fit.'],
+          simpler: ['Think of picking apples by the crate. More crates, more money, so people pick faster. It says little about caring for a sick tree.', null],
+          ask: ['r2'],
+        },
+        {
+          id: 'timesheets',
+          title: 'An example: timesheets',
+          example: {
+            kind: 'worked',
+            text: 'Made-up example. At an engineering firm, timesheets come in late. The manager wants a five-euro fine for each late sheet.\n\nYou first ask what happens now. The planner chases, and people feel a bit awkward. With a fine that feeling can vanish: whoever pays has bought the delay.\n\nThen you ask why the sheet comes late. Filling it in turns out to take twenty minutes. You fix that first.\n\nWhether the employer may collect money is a question for HR, the personnel department. That is not yours to decide.',
+          },
+          ask: ['r3', 'c0', 'c1'],
+        },
+      ],
+      said: 'What you hear at the client: “Put a fine on it, then it is solved.”',
+      recall: [
+        {
+          q: 'A colleague says: “Fines backfire, just look at the day care.” What do you say?',
+          options: [
+            '“No, for adults at work it is in fact the reverse that was proven.”',
+            '“True, so at our client we should certainly not bring in the fine.”',
+            '“No, that study was disproved, fines work as you would think.”',
+            '“That was one study in one city; it can happen, but it need not.”',
+          ],
+          answer: '“That was one study in one city; it can happen, but it need not.”',
+          why: 'The study is real but narrow. A questionnaire did not find the effect; that does not disprove it, nor does it prove the reverse.',
+        },
+        {
+          q: 'How do the researchers explain that more parents came late after the fine?',
+          options: [
+            'Coming late now looked like something you could simply buy',
+            'The parents were angry and wanted to get back at the centre',
+            'The sum was so high that parents saw no other choice',
+            'After the fine the teachers watched the clock less carefully',
+          ],
+          answer: 'Coming late now looked like something you could simply buy',
+          why: 'The fine turned an unkind habit into a service with a price. It is their explanation; it was not proven separately.',
+        },
+        {
+          q: 'A client wants to pay fitters for each windscreen placed. What may you take from the research?',
+          options: [
+            'In the end it brings nothing, because people get used to it',
+            'Quality goes up because people earn more money from it',
+            'More work can come out of it if the work is easy to count',
+            'It works mainly in teams that already work well together',
+          ],
+          answer: 'More work can come out of it if the work is easy to count',
+          why: 'The study was about how much work got done, on work that is easy to count. What you read here says nothing about quality, habit or teamwork.',
+        },
+        {
+          kind: 'all',
+          q: 'A manager wants a fine for late timesheets. What do you want to know first? Choose all the right answers.',
+          options: [
+            'What happens now when a timesheet is late',
+            'Why the timesheets are handed in late',
+            'What sum other firms in town charge',
+            'Whether HR says the employer may collect money',
+            'How to make the fine as strict as possible',
+          ],
+          answers: ['What happens now when a timesheet is late', 'Why the timesheets are handed in late', 'Whether HR says the employer may collect money'],
+          why: 'First what works now, then the cause, and whether it is allowed. A sum from elsewhere or more severity does not help you understand why it comes late.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'match',
+          q: 'Match each measure to the question you ask about it first.',
+          pairs: [
+            ['A fine for a late timesheet', 'What happens now when it is late?'],
+            ['A sum for each windscreen placed', 'Is this work easy to count?'],
+            ['A fine that may be dropped again later', 'Does the behaviour then go back?'],
+          ],
+          why: 'With timesheets something may already work that a fine removes. Pay per piece needs countable work. And at the day care the behaviour did not go back.',
+        },
+        {
+          kind: 'best',
+          q: 'The manager wants to announce a fine for late timesheets tomorrow. What is the best answer?',
+          options: [
+            '“Bring it in for a month, then we will see whether it helps.”',
+            '“Hold on: first ask why they are late, then choose.”',
+            '“Do it, with a fine so high that nobody takes the risk.”',
+            '“Don’t: the day care showed fines backfire.”',
+          ],
+          answer: '“Hold on: first ask why they are late, then choose.”',
+          close: '“Bring it in for a month, then we will see whether it helps.”',
+          why: 'A month’s trial sounds careful, but at the day care the behaviour stayed high after the fine. Asking for the cause first costs little.',
+        },
+      ],
+      situation: {
+        scene: 'Made-up situation. At a maintenance firm the team leader says: “Whoever fills in their work order late puts ten euros in the pot. Then it is sorted.”',
+        ask: 'What do you say?',
+        model: 'I get that you want it gone. Do you know why the orders come late? A fine can actually say that late is fine, as long as you pay. Shall we first ask two fitters what makes it hard? And whether you may collect money, check that with HR.',
+        rubric: ['Asks for the cause before any fine', 'Explains that a fine can make lateness something to buy', 'Points to HR about collecting money'],
+        pushback: {
+          lines: ['It is only ten euros, nobody will make a fuss about that.', 'That day care was another country and a very different job.'],
+          model: 'A small sum in particular can sound like a price. And you are right: it was one study somewhere else, so it need not go that way here. That is why I want to know first why the orders are late. It takes a quarter of an hour.',
+          rubric: ['Admits that the study is narrow', 'Holds to finding the cause first', 'Keeps the step small and concrete'],
+        },
+      },
+      sayIt: 'Tell the story of the day care in 60 seconds, and what you may and may not take from it.',
+      terms: [
+        { term: 'Fine', def: 'Money someone pays for missing an agreement or rule.' },
+        { term: 'Bonus', def: 'Extra money someone gets when an agreed result is reached.' },
+        { term: 'Timesheet', def: 'The form on which you note how many hours you worked on what.' },
+        { term: 'HR', def: 'The personnel department of a company.' },
+      ],
+    },
+    {
+      id: 'perf.behaviour.bonusread',
+      gist: 'Read a bonus scheme with five questions and say aloud what people will do in the last week of the period.',
+      title: 'Reading a bonus scheme',
+      pre: [
+        {
+          q: 'A crew gets a bonus at 95 percent on time. In the last week it stands at 94.8. What do you expect?',
+          options: [
+            'They ask the manager to lower the limit a little',
+            'They work just as in the other weeks of the month',
+            'They give up because the limit cannot be reached anyway',
+            'They first pick the orders that can be finished quickly',
+          ],
+          answer: 'They first pick the orders that can be finished quickly',
+          why: 'Just under the limit, every extra order can make the difference. Then it pays to pick what counts fast.',
+        },
+      ],
+      parts: [
+        {
+          id: 'five',
+          title: 'Five questions',
+          teach: [
+            'A bonus scheme is the agreement on who gets extra money, and for what. Read it with five questions:\n1. What does the scheme pay for?\n2. From which limit?\n3. Over which period?\n4. Can these people do anything about it?\n5. What is not in it?',
+            'These five questions are a way of working from practice, not a research finding.\n\nIf a client ties money to OKRs, a way of setting goals, that is in Goals and targets (Linking OKRs to pay).',
+          ],
+          why: [
+            'With fixed questions you miss nothing, even when the scheme sounds complicated or is presented as obvious.',
+            'That way you know what the questions are worth and where a special case is already worked out.',
+          ],
+          simpler: ['Think of a rental contract. You read what you get, what it costs, for how long, what you must do and what is missing. Only then do you sign.', null],
+          ask: ['r0'],
+        },
+        {
+          id: 'threshold',
+          title: 'From which limit?',
+          teach: [
+            'The limit is the point above which money comes. Often it is all or nothing, for example at 95 percent. Then a crew just below it is very sensitive to every extra order, and a crew well above it is not.',
+            'A crew far below the limit may give up. This follows from the rule itself. What people really do, you have to check on the floor.',
+          ],
+          why: [
+            'The money is not spread evenly over the scores. So behaviour changes mostly around the limit.',
+            'A prediction from a scheme is a guess. Looking on the floor turns it into knowledge.',
+          ],
+          simpler: ['Think of a coffee stamp card. With nine stamps you drop in for the tenth. With one stamp you do not give it a thought.', null],
+          ask: ['r1'],
+        },
+        {
+          id: 'influence',
+          title: 'Can they do anything about it?',
+          teach: [
+            'A fitter can affect his own work, but not a supplier’s delivery time. Money for something out of reach can feel like a lottery.',
+            'Ask the people themselves: “What decides this number in an ordinary week?” If it is mostly things from outside, tell whoever decides on the scheme: the manager and HR, the personnel department.',
+          ],
+          why: ['A reward only steers behaviour if behaviour can change the result.', 'You know the work and they hold the decision. That way what you know reaches the right person.'],
+          simpler: ['Think of a bonus for good weather on the school trip. The teacher can do nothing about it, so nobody will watch any better.', null],
+          ask: ['r2'],
+        },
+        {
+          id: 'lastweek',
+          title: 'Predict the last week',
+          teach: [
+            'Look ahead to the last week of the period. Say: the limit is 95 percent and the crew stands at 93. Then they may do the easy orders first, or push hard work into the next period.',
+            'Say your prediction as a question: “What will they do when they are just under the limit?”\n\nIf a number gets played, read Behaviour and incentives (When the number becomes the goal).',
+          ],
+          why: [
+            'In the last week the gap between money and no money is sharpest. That is where you see what the scheme calls up.',
+            'A question invites the manager to think along. A statement draws a defence sooner.',
+          ],
+          simpler: ['Think of the last evening before an exam. You mostly study what earns marks, not what is most useful to know.', null],
+          ask: ['r3'],
+        },
+        {
+          id: 'page',
+          title: 'A scheme on one page',
+          teach: ['Put one answer for each question on one page, with your prediction below. Give it to the manager and HR. You do not decide on pay. You show what the scheme will probably do.'],
+          why: ['On one page they see in a minute what you see, and they can respond to it.'],
+          simpler: ['Think of a medicine leaflet. You do not write the prescription yourself, but you can list for them what may happen.'],
+          pictures: [
+            { id: 'perf.behaviour.bonusread.scheme', alt: 'Table of the five questions and the answers for the made-up scheme of a warehouse crew.' },
+          ],
+          example: {
+            kind: 'worked',
+            text: 'Made-up example. A warehouse crew gets 100 euros each if 96 percent of orders leave on time in a quarter.\n\nQuestion and answer:\n• What for? Orders that leave on time.\n• Limit? 96 percent, all or nothing.\n• Period? A quarter.\n• Influence? Partly: late supply is not theirs to steer.\n• Not in it? Mistakes in the order.\n\nPrediction: in the last week small orders go first.',
+          },
+          ask: ['r4', 'c0', 'c1'],
+        },
+      ],
+      said: 'What you hear at the client: “It is a simple scheme: hit it and you get money.”',
+      recall: [
+        {
+          kind: 'all',
+          q: 'A manager puts a bonus scheme on the table. Which questions belong to the five? Choose all the right answers.',
+          options: ['What does the scheme pay for?', 'Over which period is it measured?', 'What wage does the fitter get now?', 'What is not in the scheme?', 'Who once came up with the scheme?'],
+          answers: ['What does the scheme pay for?', 'Over which period is it measured?', 'What is not in the scheme?'],
+          why: 'The questions are about what the scheme does to behaviour. The current wage and the author say nothing about that.',
+        },
+        {
+          q: 'A crew gets the whole sum at 95 percent and nothing below it. Halfway it stands at 78. What is likely?',
+          options: [
+            'The scheme works more strongly the lower the score is',
+            'The crew works extra hard, just because the limit is far away',
+            'The bonus does little more, because 95 seems out of reach',
+            'The crew will of its own accord ask the planner for help',
+          ],
+          answer: 'The bonus does little more, because 95 seems out of reach',
+          why: 'If the limit no longer seems reachable, extra effort earns no money. Then the crew may give up.',
+        },
+        {
+          q: 'Fitters get a bonus on delivery time, which mostly depends on a supplier. What do you tell the manager?',
+          options: [
+            '“This money mostly hangs on something they do not control.”',
+            '“Fine, then they will feel responsible for the supplier too.”',
+            '“Make the bonus a bit higher, then they will find a solution.”',
+            '“Measure it daily, then their influence grows by itself.”',
+          ],
+          answer: '“This money mostly hangs on something they do not control.”',
+          why: 'If the result comes from outside, the bonus steers no behaviour. A higher sum or more frequent measuring does not change that.',
+        },
+        {
+          q: 'It is the last week of the quarter and the crew is just under the limit. Which question do you ask?',
+          options: [
+            '“Shall we pay the bonus right now, so that the pressure is off?”',
+            '“Can we quietly set the limit a little lower this week?”',
+            '“Who gets the blame if they just fail to reach the limit?”',
+            '“Which orders are they pulling forward, and what gets left?”',
+          ],
+          answer: '“Which orders are they pulling forward, and what gets left?”',
+          why: 'That is where the scheme calls up behaviour. Quietly moving the limit makes the number unreliable, and paying or handing out blame is not yours.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each piece of a scheme to the question it answers.',
+          pairs: [
+            ['Money only from 96 percent', 'From which limit?'],
+            ['Measured over three months', 'Over which period?'],
+            ['Wrong orders are not counted', 'What is not in it?'],
+            ['Supply comes from a supplier', 'Can they do anything about it?'],
+          ],
+          why: 'Limit, period, what is missing and influence. The first question, what is paid for, is not among these.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'Your page is done. The manager asks: “Should the scheme go ahead or not?” What is the best answer?',
+          options: [
+            '“I would do it, and look after a quarter at whether it worked.”',
+            '“You decide that with HR. This is what I expect people to do.”',
+            '“Don’t, because a bonus leads to games with the numbers.”',
+            '“I cannot say anything about that, pay is not my field.”',
+          ],
+          answer: '“You decide that with HR. This is what I expect people to do.”',
+          close: '“I would do it, and look after a quarter at whether it worked.”',
+          why: 'Looking after a quarter is sensible, but “I would do it” takes over the decision. Saying nothing keeps back what you see. Give your expectation and leave the decision where it belongs.',
+        },
+        {
+          q: 'The manager asks whether it is better to pay the bonus in December, for tax. What do you do?',
+          options: [
+            'Advise paying the money in January, that is the safer choice',
+            'Explain how tax on bonus money usually works',
+            'Say that HR knows that, and put the question to them',
+            'Keep the question until the scheme is completely ready',
+          ],
+          answer: 'Say that HR knows that, and put the question to them',
+          why: 'Tax on wages is not your field. Whoever knows the answer should get the question now.',
+        },
+      ],
+      situation: {
+        scene: 'Made-up situation. At a parts manufacturer the production manager says: “Every operator gets 200 euros if scrap stays under 2 percent in a month. What do you think?”',
+        ask: 'What do you say?',
+        model: 'May I check a few things first? How much of the scrap comes from the material, and what can operators do about that themselves? What happens in the last week if they stand at 2.1? I expect doubtful parts to be rejected later. The decision is for you and HR.',
+        rubric: ['Asks whether the operators can affect the scrap', 'Predicts what happens close to the limit', 'Leaves the decision with the manager and HR'],
+        pushback: {
+          lines: ['It is a simple scheme, you are making it complicated.', 'Other plants do this too, it works fine there.'],
+          model: 'Simple is good, and this takes a quarter of an hour. That it works elsewhere does not tell us what it does here. If we check how much scrap comes from the material, you know whether you are paying operators for something they can steer.',
+          rubric: ['Keeps the question small in time', 'Explains why another company is no proof', 'Proposes a concrete check'],
+        },
+      },
+      sayIt: 'Explain in 60 seconds the five questions you use to read a bonus scheme and what you predict after that.',
+      terms: [
+        { term: 'Bonus scheme', def: 'The agreement on who gets extra money, for what and when.' },
+        { term: 'Limit', def: 'The point from which money is paid out.' },
+        { term: 'Period', def: 'The time over which the result is measured.' },
+        { term: 'Scrap', def: 'Products that are rejected.' },
+      ],
+    },
+    {
+      id: 'perf.behaviour.recognise',
+      gist: 'Choose between money, a compliment, fixing something or nothing by looking at the work and at what people ask for.',
+      title: 'A reward, a compliment or nothing',
+      pre: [
+        {
+          q: 'A fitter has solved a tricky fault. The chief wants to give him 25 euros. What do you want to know first?',
+          options: [
+            'What kind of work it is and what the fitter asks for himself',
+            'Whether the sum is higher than the previous fitter’s',
+            'How quickly the fault was then closed in the system',
+            'Whether the other crews will also get the same money from now on',
+          ],
+          answer: 'What kind of work it is and what the fitter asks for himself',
+          why: 'The kind of work and the person’s wish decide what fits. The other questions are about the sum, not about what it does.',
+        },
+      ],
+      parts: [
+        {
+          id: 'work',
+          title: 'What kind of work is it?',
+          teach: [
+            'Look at the work first. Is it easy to count, like lines entered? Or does the value lie in how good it is, like really fixing a fault?',
+            'An overview of 183 studies from school, work and sport found this pattern: how much someone does goes more strongly with a reward. How well they do it goes more strongly with enjoying the work itself. The two need not clash.',
+          ],
+          why: ['The kind of work decides what money can reach. For quality, a sum per piece achieves little.', 'It is a pattern over many studies, not a promise for one crew. Say it that way.'],
+          simpler: ['Think of cooking. You can pay per plate for washing up. You do not get a good sauce by paying per spoon; for that you need someone who likes doing it well.', null],
+          ask: ['r0'],
+        },
+        {
+          id: 'money',
+          title: 'What money does',
+          teach: [
+            'Money promised in advance can lessen the fun in enjoyable work. Researchers disagree about that: one overview of studies finds it, another says it mostly turns out fine.',
+            'Mind the stopping too. In a factory, three short rewards (cash, a meal voucher and a compliment) raised output by more than 5 percent. After they stopped, output fell after the cash, not after the compliment. It was one factory, over a short time.',
+          ],
+          why: ['When experts disagree, you promise a client nothing in either direction.', 'A bonus you meant as temporary may yield less afterwards than was hoped before.'],
+          simpler: [null, 'Think of pocket money for washing up. Stop it and the dishes may simply stay. A thank-you might not have done that.'],
+          ask: ['r1', 'c0'],
+        },
+        {
+          id: 'praise',
+          title: 'When a compliment is enough',
+          teach: [
+            'In a trial, over 300 people typed data for three hours. Some groups got recognition they did not expect. Then they did better, most when only the best were named. It was mainly those not named themselves who improved. This was a short one-off job; for a permanent team it is not proven.',
+            'How to word a compliment is in Leading people (Feedback that lands).\n\nFrom practice: praise for everyone at once says little. And a compliment feels cheap when people have long been asking for something else.',
+          ],
+          why: [
+            'Unexpected recognition costs little and can do something, but the trial is not like a crew of many years.',
+            'A compliment only says something if it is about something particular and does not stand in for what someone needs.',
+          ],
+          simpler: ['Think of a teacher who tells the whole class “well done” every single day. After a week, nobody really hears it.', null],
+          ask: ['r2', 'c1'],
+        },
+        {
+          id: 'remove',
+          title: 'Remove what bothers people',
+          teach: [
+            'Sometimes the best reward is that the nuisance goes away: the broken tool, the double data entry. Ask: “What annoys you most?” If you solve something, say it happened because they reported it. This is advice from practice.',
+            'Seeing small progress themselves helps people too. That is in When you’re stuck (Moving again: small wins).',
+          ],
+          why: ['A solved problem is felt every working day, a thank-you only briefly.', 'That way you tie recognition to something people experience daily.'],
+          simpler: ['Think of a housemate complaining about a squeaking door. Oil the door. That says more than a bunch of flowers.', null],
+          ask: ['r3'],
+        },
+        {
+          id: 'choose',
+          title: 'Choosing in four situations',
+          teach: [
+            'You have four choices: money, a compliment, fixing something, or nothing. Nothing is sometimes right: ordinary work that goes well asks for no extra. The manager chooses; you advise.',
+          ],
+          why: ['Whoever rewards everything turns ordinary work into something that seems to need separate pay.'],
+          simpler: ['Think of a friend who helps you move, repairs something or just drops by. You respond to each differently, and sometimes nothing is needed.'],
+          example: {
+            kind: 'faded',
+            text: 'Made-up example. Four things in one week:\nA. A team enters work slips and the backlog has to go.\nB. A fitter searched for two days and found a tricky fault.\nC. A crew has complained for months about a broken tool trolley.\nD. Someone helped a new colleague without being asked.',
+            ask: 'What do you advise for A, B, C and D?',
+            reveal: 'A: easy to count, so money can raise the amount; watch the mistakes and what happens when it stops. B: a concrete compliment about what he did. C: repair the trolley; a compliment feels cheap here. D: a short, personal thank-you; a sum can turn helping into something for sale.',
+          },
+          ask: ['r4'],
+        },
+      ],
+      said: 'What you hear at the client: “Give them a voucher, then they feel seen.”',
+      recall: [
+        {
+          q: 'A client wants to put money on something: entering lines or solving faults. Where is that more natural?',
+          options: [
+            'On neither, because money spoils the enjoyment of the work',
+            'On the faults, because money makes people a lot more careful there',
+            'On both equally, because money works on any kind of work alike',
+            'On entering lines, because there the amount is easy to count',
+          ],
+          answer: 'On entering lines, because there the amount is easy to count',
+          why: 'A reward goes more strongly with amount. In solving faults quality counts. That money spoils all enjoyment has not been shown.',
+        },
+        {
+          kind: 'all',
+          q: 'A manager asks what money does to motivation. What can you honestly say? Choose all the right answers.',
+          options: [
+            '“Researchers disagree whether a reward harms the enjoyment.”',
+            '“Money destroys people’s motivation, that has been proven.”',
+            '“In one factory output dropped after a money bonus stopped.”',
+            '“A reward and enjoying the work need not clash.”',
+            '“A compliment costs nothing, so it works better than money.”',
+          ],
+          answers: [
+            '“Researchers disagree whether a reward harms the enjoyment.”',
+            '“In one factory output dropped after a money bonus stopped.”',
+            '“A reward and enjoying the work need not clash.”',
+          ],
+          why: 'The first, third and fourth are in the research, with its limits. The other two claim more than anyone knows.',
+        },
+        {
+          q: 'A chief wants to thank the whole department every Friday for their effort. What do you advise?',
+          options: [
+            'Swap the thank-you for a small voucher for the department',
+            'Keep the fixed Friday, because repeating it makes praise stronger',
+            'Name what someone concretely did, at the moment you notice it',
+            'Stop thanking people, because praise does nothing on the floor',
+          ],
+          answer: 'Name what someone concretely did, at the moment you notice it',
+          why: 'Praise for everyone on a set day does not say what went well. A voucher does not change that, and stopping altogether throws away what can help.',
+        },
+        {
+          q: 'A crew has asked for a second scanner for months. The manager now wants cake and a thank-you. What do you say?',
+          options: [
+            '“Fine, cake shows that you really see the crew.”',
+            '“Sort the scanner first, or the cake feels like buying them off.”',
+            '“Rather give the fitters a voucher, that is much more personal than cake.”',
+            '“Wait with the gesture until the scanner fits the budget.”',
+          ],
+          answer: '“Sort the scanner first, or the cake feels like buying them off.”',
+          why: 'While the nuisance stays, the crew reads the gesture as a sticking plaster. Waiting until it fits the budget leaves them waiting too.',
+        },
+        {
+          kind: 'match',
+          q: 'Match each situation to the advice that fits best.',
+          pairs: [
+            ['Packing boxes, with a backlog to clear', 'Money per piece can raise the amount'],
+            ['A colleague found a clever solution nobody expected', 'A concrete compliment'],
+            ['The workshop printer has been jamming for weeks', 'Fix the nuisance'],
+            ['The planning went as usual today', 'Nothing extra'],
+          ],
+          why: 'Countable work, special work, a nuisance and ordinary work each ask for something else.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'best',
+          q: 'A client wants a temporary money bonus to clear a backlog. What is the best thing to add?',
+          options: [
+            '“Expect that output may drop when the money stops.”',
+            '“Keep the bonus short, then the crew will hardly notice it stops.”',
+            '“Make the bonus permanent, then it need not stop either.”',
+            '“Give nothing, bonuses do not work here.”',
+          ],
+          answer: '“Expect that output may drop when the money stops.”',
+          close: '“Keep the bonus short, then the crew will hardly notice it stops.”',
+          why: 'Keeping it short sounds safe, but the drop was seen precisely with short money bonuses. Say it beforehand, so the manager chooses with open eyes.',
+        },
+        {
+          q: 'A team leader says: “I give everyone the same compliment, then nobody is jealous.” What do you answer?',
+          options: [
+            '“Drop compliments, then there is nothing to be jealous of.”',
+            '“Good idea, equal praise keeps the mood in the crew nice and calm.”',
+            '“Then give the best one a prize, with the rest standing by.”',
+            '“Then it says nothing about what went well. Name what someone did.”',
+          ],
+          answer: '“Then it says nothing about what went well. Name what someone did.”',
+          why: 'Equal praise is empty. A prize for one person or saying nothing does not fix that.',
+        },
+      ],
+      situation: {
+        scene: 'Made-up situation. At a grid operator the team leader says: “The fitters are flat. I want a bonus per finished job, then the energy comes back.”',
+        ask: 'What do you say?',
+        model: 'Before we talk about a bonus: what has been hard for them lately? A job only counts here when it is good. Money per job can raise the numbers, and the repeat visits too. Shall we ask two fitters what bothers them most? Whether there will be a bonus is for you and HR.',
+        rubric: ['Asks first what bothers the fitters', 'Says that quality counts in this work', 'Leaves the money decision with the team leader and HR'],
+        pushback: {
+          lines: ['Talking does not help, they just want to see money.', 'A compliment does not buy groceries.'],
+          model: 'If they say so themselves, it is a talk about pay, and that belongs to you and HR, not to me. A compliment does not replace pay, you are right there. But a bonus per job will not make a slow parts request any quicker. Let us first hear what is going on.',
+          rubric: ['Acknowledges that pay is not a compliment', 'Sends the pay talk to the right person', 'Returns to what bothers the work'],
+        },
+      },
+      sayIt: 'Explain in 60 seconds how you choose between money, a compliment, fixing something and nothing.',
+      terms: [
+        { term: 'Recognition', def: 'Letting someone notice that you see what they did.' },
+        { term: 'Money bonus', def: 'A reward in money on top of pay.' },
+        { term: 'Overview of studies', def: 'Research that takes the results of many earlier studies together.' },
+      ],
+    },
+    {
+      id: 'perf.behaviour.payround',
+      gist: 'If a client wants to tie money to your number, say what the number can carry and leave the decision to the employer and HR.',
+      title: 'Having a say when pay is discussed',
+      pre: [
+        {
+          q: 'A client wants to tie a bonus to the number you brought in. What is your own contribution?',
+          options: [
+            'Proposing a sum that is fair for the fitters',
+            'Saying what the number can carry and what you expect',
+            'Checking whether the scheme is allowed by law',
+            'Writing out the scheme and explaining it to the crew',
+          ],
+          answer: 'Saying what the number can carry and what you expect',
+          why: 'You know how the number comes about. Sum, law and introduction belong to the employer and HR.',
+        },
+      ],
+      parts: [
+        {
+          id: 'notyours',
+          title: 'What is not yours',
+          teach: [
+            'Pay is for the employer, HR, the works council and the collective agreement. A collective agreement is a deal with trade unions on pay and conditions. The works council is the elected body of staff.\n\nWhat a fair wage is, you do not say.',
+            'This is not legal advice. Ask HR whether the works council has a say, before anyone announces it. If you doubt whether this is part of your assignment, ask your project lead.',
+          ],
+          why: ['Whoever names a sum outside their role raises hopes that others must meet.', 'An announcement that has to be taken back later costs trust that is hard to win again.'],
+          simpler: ['Think of a fitter checking the boiler at your home. He says what the boiler can take. What you may pay for power, he does not decide.', null],
+          ask: ['r0', 'c1'],
+        },
+        {
+          id: 'yours',
+          title: 'What you do know',
+          teach: [
+            'You know how the number comes about. Tell them three things:\n• What this number can carry: who fills it in, what is missing and who can affect it.\n• What you expect people to do.\n• What you do not know.\n\nSay it as an expectation, not as a certainty.',
+          ],
+          why: ['Nobody else at the table knows the weak spots of the number that well. With that overview they can choose.'],
+          simpler: ['Think of someone looking at a second-hand car with you. He says what he sees, what he expects and what he cannot see. You do the buying.'],
+          ask: ['r1'],
+        },
+        {
+          id: 'existing',
+          title: 'A bonus that already exists',
+          teach: [
+            'You do not simply take away an existing bonus. People count on it. In a factory output dropped after a short money bonus stopped. For a bonus that has run for years, this has not been studied.',
+            'Propose steps, for example: first get the number right, then shift a small part, and look back together on a fixed date. Whether and how the scheme may change is for the employer and HR.',
+          ],
+          why: [
+            'Scrapping it suddenly feels like taking pay away, and you cannot foresee the reaction to that.',
+            'With steps people can adjust, and your advice remains something the other can still weigh.',
+          ],
+          simpler: ['Think of ending a regular Friday-afternoon treat. Even if it once was an extra, after a year it feels like yours.', null],
+          ask: ['r2', 'r3'],
+        },
+        {
+          id: 'trial',
+          title: 'A trial instead of a scheme',
+          teach: [
+            'First propose a cheap trial: a few months with the number on the board, without money. See whether it is right and what people do with it. Agree an end date beforehand.\n\nHow to set that up is in Behaviour and incentives (Introducing a number that stays honest).',
+            'A trial without money does not show what people will do with money. Say so. As soon as money hangs on it, it is a scheme and it goes through HR.',
+          ],
+          why: ['A fault in the number is cheaper to find before money is fixed to it.', 'That way you do not sell the trial as proof of something it cannot show.'],
+          simpler: ['Think of cooking a new recipe yourself before you invite guests for it. You then know whether it works, not yet whether they will like it.', null],
+          ask: ['r4'],
+        },
+        {
+          id: 'halfpage',
+          title: 'Half a page for HR',
+          teach: [
+            'Work in this order. Ask what the client wants to achieve with the bonus. Look at how the number is filled in. Then write half a page: the request, what the number can carry, what you expect, a trial and what you do not know. Give it to HR. The employer and HR decide.',
+          ],
+          why: ['Half a page gets read. It shows what is certain, what you suspect and who must look further.'],
+          simpler: ['Think of a note for the family doctor: what you want, what you notice, what you do not know. The doctor decides, you make sure there is enough to go on.'],
+          example: {
+            kind: 'faded',
+            text: 'Made-up example. An operations director wants a team bonus on “first time right”, the share of jobs finished without rework. Fitters fill it in themselves. Rework after handover does not count. Some crews get much harder jobs than others.',
+            ask: 'What do you put on your half page?',
+            reveal: 'The request: less rework. The number now: self-reported, rework after handover is missing, crews cannot be compared. Expectation: more jobs ticked as right, hard jobs get avoided. Trial: three months without money, with rework after handover included. Not known: what money does to the behaviour; HR checks whether the works council has a say.',
+          },
+          ask: ['r5', 'c0'],
+        },
+      ],
+      said: 'What you hear at the client: “You invented that number, so just fix the bonus to it.”',
+      recall: [
+        {
+          q: 'The director says: “You know the numbers, so you tell me how high the bonus should be.” What do you answer?',
+          options: [
+            '“The sum is for you and HR. What the number can bear, I will gladly say.”',
+            '“Fine, I think a sum of a few hundred euros a quarter will do.”',
+            '“That is not my call, so I would rather not discuss the bonus at this table.”',
+            '“I will ask the works council what is allowed and bring you a sum.”',
+          ],
+          answer: '“The sum is for you and HR. What the number can bear, I will gladly say.”',
+          why: 'He hears that you help and where your limit lies. Name a sum and he will hold you to it. Refuse the talk and he decides without what you know. Arrange it yourself and you are doing HR’s job.',
+        },
+        {
+          q: 'He presses on about “first time right”, which fitters fill in themselves without later rework: “Can it carry a bonus?” What do you say?',
+          options: [
+            '“Nobody can know that about this number, so I really cannot say either way.”',
+            '“Sure, this number can carry it, as long as the bonus stays small.”',
+            '“Not yet: whoever fills it in gains from it, and repairs are missing.”',
+            '“Let me keep the number for half a year, then you get a yes from me.”',
+          ],
+          answer: '“Not yet: whoever fills it in gains from it, and repairs are missing.”',
+          why: 'With the reason he can ask what is needed. A yes, even with a small bonus, he takes straight into the roll-out. At “nobody knows” he drops the matter. Keeping it yourself makes the number depend on you.',
+        },
+        {
+          q: 'A team leader says of a piece bonus that has run for years: “It is rubbish, scrap it next month.” What do you say?',
+          options: [
+            '“I will tell the crew this week that the bonus is going to stop.”',
+            '“Good plan, the sooner it is gone, the better for the numbers.”',
+            '“Just leave it, an existing bonus is not something you can touch.”',
+            '“That can cost output and trust. Shall we work out steps with HR?”',
+          ],
+          answer: '“That can cost output and trust. Shall we work out steps with HR?”',
+          why: 'He hears the risk and a way forward. Going along or blocking closes the talk. Telling the crew yourself is not your job and cannot be undone.',
+        },
+        {
+          q: 'He reacts to your proposal for steps with: “Steps? Then I am a year further on.” What do you answer?',
+          options: [
+            '“The first step can happen now: make sure the number is right.”',
+            '“Then we scrap it now, and the unrest will surely pass by itself.”',
+            '“Do take a year then, there is no rush with pay.”',
+            '“I will arrange it with the crew, so HR barely notices.”',
+          ],
+          answer: '“The first step can happen now: make sure the number is right.”',
+          why: 'A small first step shows it need not drag. Giving in to the hurry or going round HR makes more work later, and “take a year” confirms his worry.',
+        },
+        {
+          q: 'The manager says of your proposal: “A trial without money proves nothing at all.” What do you answer?',
+          options: [
+            '“It does: whoever scores well without money will with money too.”',
+            '“Not what money does, but whether the number is right and used.”',
+            '“Then we just start with money, then we will know for sure.”',
+            '“True, so let us drop both the trial and the bonus.”',
+          ],
+          answer: '“Not what money does, but whether the number is right and used.”',
+          why: 'You admit what the trial cannot do and hold to what it can. Promising more would not stand up, and starting with money makes a mistake costly.',
+        },
+        {
+          kind: 'all',
+          q: 'You write the half page for HR. Which points belong on it? Choose all the right answers from the list.',
+          options: [
+            'What you expect people to do with the bonus',
+            'What you do not know and who can find out',
+            'Which sum you think is a fair wage',
+            'What the number can and cannot carry',
+            'Your judgement whether the scheme is lawful',
+            'A trial that you propose first',
+          ],
+          answers: ['What you expect people to do with the bonus', 'What you do not know and who can find out', 'What the number can and cannot carry', 'A trial that you propose first'],
+          why: 'Expectation, uncertainty, what the number can bear and a trial are your part. Pay and law are not.',
+        },
+      ],
+      practice: [
+        {
+          kind: 'order',
+          q: 'A client asks your advice on a bonus on a number. Put the steps in order.',
+          items: [
+            'Ask what the client wants to achieve with the bonus',
+            'Look at how the number is filled in now',
+            'Write half a page with your expectation and a trial',
+            'Give it to HR',
+            'The employer and HR take the decision',
+          ],
+          why: 'First the aim, then the number, then your advice. The decision comes last and is not yours.',
+        },
+        {
+          q: 'The director wants to announce the new bonus at Monday’s team meeting. What do you say?',
+          options: [
+            '“Don’t, the works council is sure to be against it.”',
+            '“Fine, then the works council can still react afterwards.”',
+            '“First ask HR whether the works council has a say in this.”',
+            '“Call it a trial on Monday, then you need not ask anything.”',
+          ],
+          answer: '“First ask HR whether the works council has a say in this.”',
+          why: 'An announcement is hard to take back. You do not know what applies here, HR does.',
+        },
+      ],
+      situation: {
+        scene: 'Made-up situation. At a grid operator the operations director says: “Next year there will be a bonus on your first time right. Will you just set up the scheme?”',
+        ask: 'What do you say?',
+        model: 'I am glad to think along, but the scheme is for you and HR. What I can do is half a page on what this number can carry. Right now fitters fill it in themselves and later rework is missing. I would try three months without money first. Do ask HR whether the works council has a say.',
+        rubric: ['Says that the scheme is not the consultant’s', 'Names a weak spot of the number', 'Offers a concrete, smaller step'],
+        pushback: {
+          lines: ['Half a page is nice, but I need a scheme in January.', 'HR knows nothing about this number, you do.'],
+          model: 'January may be tight, I would rather say that now. So you get the half page this week, and HR can build on it. It is precisely because I know the number that I know it is not ready for money. I will gladly sit down with HR.',
+          rubric: ['Is honest about the time', 'Explains why knowing the number makes them careful', 'Offers to work with HR'],
+        },
+      },
+      sayIt: 'Explain in 60 seconds what you do and do not contribute when a client wants to tie a bonus to a number.',
+      terms: [
+        { term: 'Collective agreement', def: 'A deal with trade unions on pay and conditions of work.' },
+        { term: 'Works council', def: 'The elected body of staff in a company.' },
+        { term: 'First time right', def: 'The share of work that is finished without rework.' },
+      ],
+    },
+  ],
+};
