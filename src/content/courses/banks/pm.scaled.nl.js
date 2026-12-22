@@ -40,9 +40,9 @@ export default {
       source: { lesson: 'pm.scaled.piplanning', quote: 'Het neemt zijn gemiddelde aantal punten per iteratie (story points, de relatieve maat voor omvang), vermenigvuldigt dat met het aantal bouw-iteraties en houdt ongeveer 20% vrij voor storingen en onverwacht werk.' },
       kind: 'mc',
       q: 'Het team Storingen was de laatste drie PI’s steeds ongeveer een derde van zijn tijd kwijt aan storingen. Bij PI Planning zegt een collega: houd 20% vrij, dat is de regel. Wat adviseer je?',
-      options: ['Houd 20% vrij: met één cijfer voor de hele trein zijn de teamplannen te vergelijken', 'Houd ongeveer een derde vrij: 20% is een keuze en hier kosten storingen meer', 'Houd 20% vrij en tel de IP-iteratie mee, dan is er ruimte voor de extra storingen', 'Houd niets vrij: storingen zijn onverwacht, dus die vallen buiten het plan'],
-      answer: 'Houd ongeveer een derde vrij: 20% is een keuze en hier kosten storingen meer',
-      why: 'De 20% is een veelgebruikte keuze voor storingen en onverwacht werk, geen regel. Als storingen drie keer op rij ongeveer een derde kostten, belooft een plan met 20% vrij meer dan het team kan leveren. De IP-iteratie telt niet als capaciteit.',
+      options: ['Houd 20% vrij, dan blijven de plannen van de teams vergelijkbaar', 'Houd ongeveer een derde vrij, want 20% is een keuze en geen regel', 'Houd ongeveer een derde vrij en tel de IP-iteratie mee voor de punten', 'Houd 20% vrij, en verhoog dat pas als storingen weer zoveel tijd kosten'],
+      answer: 'Houd ongeveer een derde vrij, want 20% is een keuze en geen regel',
+      why: 'De 20% is een veelgebruikte keuze voor storingen en onverwacht werk, geen regel. Als storingen drie keer op rij ongeveer een derde kostten, belooft een plan met 20% vrij meer dan het team kan leveren. De IP-iteratie telt niet als capaciteit. Elk team rekent zijn eigen capaciteit uit.',
     },
     {
       id: 'b5',

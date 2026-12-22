@@ -287,7 +287,7 @@ export default {
       q: 'Volgens de richtgetallen besteedt een teamleider ongeveer 80% aan standaardwerk en een value stream manager ongeveer 25%. Hoeveel minuten meer heeft de value stream manager in een dienst van acht uur voor ander werk, zoals verbeteren en plannen?',
       options: ['96 minuten', '264 minuten', '360 minuten', '456 minuten'],
       answer: '264 minuten',
-      why: 'Een teamleider houdt 20% van 480 minuten over, dat is 96, en een value stream manager 75%, dat is 360. Het verschil is 264 minuten. De getallen zijn een richtlijn, geen norm.',
+      why: 'Een teamleider houdt 20% van 480 minuten over, dat is 96, en een value stream manager 75%, dat is 360. Het verschil is 264 minuten. De getallen zijn een richtlijn, geen norm. Bij 456 tel je de twee op in plaats van het verschil te nemen.',
     },
     {
       id: 'b26',

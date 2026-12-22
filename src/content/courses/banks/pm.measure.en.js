@@ -611,15 +611,15 @@ export default {
         "quote": "With 120 open requests and 30 finished per week, the lead time is 120 ÷ 30 = 4 weeks."
       },
       "kind": "mc",
-      "q": "A team has 75 open requests of type A and finishes 5 of type A a week. It also has 45 of type B open and finishes 15 of type B a week. By Little’s law, how long does a type A request take on average?",
+      "q": "A team has 100 open requests of type A and finishes 4 of type A a week. It also has 80 of type B open and finishes 16 of type B a week. By Little’s law, how long does a type A request take on average?",
       "options": [
-        "3 weeks",
-        "6 weeks",
-        "8 weeks",
-        "15 weeks"
+        "5 weeks",
+        "9 weeks",
+        "25 weeks",
+        "45 weeks"
       ],
-      "answer": "15 weeks",
-      "why": "Open and finished must count the same items: 75 ÷ 5 = 15 weeks. 3 weeks is type B, 6 weeks mixes both types and 8 weeks divides all open requests by the type B rate."
+      "answer": "25 weeks",
+      "why": "Open and finished must count the same items: 100 ÷ 4 = 25 weeks. 5 weeks is type B, 9 weeks mixes both types (180 ÷ 20) and 45 weeks divides all open requests by the type A rate."
     },
     {
       "id": "b25",

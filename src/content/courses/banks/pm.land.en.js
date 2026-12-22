@@ -287,7 +287,7 @@ export default {
       q: 'The guide figures put a team leader at about 80% standard work and a value stream manager at about 25%. Over an eight-hour shift, how many more minutes does the value stream manager have for other work, such as improving and planning?',
       options: ['96 minutes', '264 minutes', '360 minutes', '456 minutes'],
       answer: '264 minutes',
-      why: 'A team leader has 20% of 480 minutes left, which is 96, and a value stream manager 75%, which is 360. The difference is 264 minutes. The figures are a guide, not a norm.',
+      why: 'A team leader has 20% of 480 minutes left, which is 96, and a value stream manager 75%, which is 360. The difference is 264 minutes. The figures are a guide, not a norm. 456 adds the two instead of taking the difference.',
     },
     {
       id: 'b26',

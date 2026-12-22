@@ -271,15 +271,15 @@ export default {
         "quote": "Here the line is at 61% after two bars and at 76% after three, after that a bar adds less than 12 percentage points."
       },
       "kind": "mc",
-      "q": "A pareto of 60 complaints has bars of 21, 16, 11, 7, 3 and 2. Where does the cumulative line stand at the third bar, in percent?",
+      "q": "A pareto of 50 complaints has bars of 16, 12, 11, 6, 3 and 2. Where does the cumulative line stand at the third bar, in percent?",
       "options": [
-        "18%",
-        "62%",
-        "80%",
-        "92%"
+        "22%",
+        "56%",
+        "78%",
+        "90%"
       ],
-      "answer": "80%",
-      "why": "21 + 16 + 11 = 48, and 48 ÷ 60 = 80%. 18% is the third bar on its own, 62% stops at the second bar and 92% includes the fourth bar."
+      "answer": "78%",
+      "why": "16 + 12 + 11 = 39, and 39 ÷ 50 = 78%. 22% is the third bar on its own, 56% stops at the second bar and 90% includes the fourth bar."
     },
     {
       "id": "b14",
@@ -668,12 +668,12 @@ export default {
       "kind": "mc",
       "q": "A planner spends two hours a month on a report that a client contract from years ago asks for. The team sorted it as necessary, and nobody knows if the client reads it. What now?",
       "options": [
-        "Drop the report, since a client who does not read it will not miss it",
-        "Ask the client whether they still need it and whether the clause can change",
-        "Keep it as it is, since a step that a contract asks for stays necessary",
-        "Move it to value-adding, since the client signed a contract that asks for it"
+        "Ask the client if they read it, and drop it if no answer comes within a month",
+        "Keep sending it for now, and ask the client whether the clause can change",
+        "Keep sending it, and leave the clause alone for as long as the contract runs",
+        "Ask the client if they read it, and if they do, sort it as value-adding"
       ],
-      "answer": "Ask the client whether they still need it and whether the clause can change",
+      "answer": "Keep sending it for now, and ask the client whether the clause can change",
       "why": "Necessary is not forever: a requirement has an owner, here the client, who may be willing to change it. Until then you deliver it, because the contract holds. A contract does not make a step value-adding."
     },
     {

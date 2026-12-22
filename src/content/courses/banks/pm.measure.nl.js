@@ -592,7 +592,7 @@ export default {
         "quote": "Als 90 van de 100 aanvragen de controle meteen halen, is de FPY van die stap 90%."
       },
       "kind": "mc",
-      "q": "Van 200 pakketten bij een inpakbalie gaan er 146 meteen goed weg, worden er 30 aan de balie gecorrigeerd en doorgestuurd, en komen er 24 terug van de koerier en gaan de tweede keer weg. Wat is de first pass yield van het inpakken?",
+      "q": "Van 200 pakketten bij een inpakbalie gaan er 146 meteen goed weg, worden er 30 aan de balie gecorrigeerd en doorgestuurd, en komen er 24 terug van de koerier en gaan daarna alsnog goed weg. Wat is de first pass yield van het inpakken?",
       "options": [
         "27%",
         "58%",
@@ -612,15 +612,15 @@ export default {
         "quote": "Met 120 openstaande aanvragen en 30 afgerond per week is de doorlooptijd 120 ÷ 30 = 4 weken."
       },
       "kind": "mc",
-      "q": "Een team heeft 75 openstaande aanvragen van type A en maakt er 5 van type A per week af. Van type B staan er 45 open en maakt het er 15 per week af. Hoe lang duurt een aanvraag van type A volgens de wet van Little gemiddeld?",
+      "q": "Een team heeft 100 openstaande aanvragen van type A en maakt er 4 van type A per week af. Van type B staan er 80 open en maakt het er 16 per week af. Hoe lang duurt een aanvraag van type A volgens de wet van Little gemiddeld?",
       "options": [
-        "3 weken",
-        "6 weken",
-        "8 weken",
-        "15 weken"
+        "5 weken",
+        "9 weken",
+        "25 weken",
+        "45 weken"
       ],
-      "answer": "15 weken",
-      "why": "Open en afgerond moeten dezelfde items tellen: 75 ÷ 5 = 15 weken. 3 weken is type B, 6 weken haalt de twee typen door elkaar en bij 8 weken deel je alle openstaande aanvragen door het tempo van type B."
+      "answer": "25 weken",
+      "why": "Open en afgerond moeten dezelfde items tellen: 100 ÷ 4 = 25 weken. 5 weken is type B, 9 weken haalt de twee typen door elkaar (180 ÷ 20) en bij 45 weken deel je alle openstaande aanvragen door het tempo van type A."
     },
     {
       "id": "b25",

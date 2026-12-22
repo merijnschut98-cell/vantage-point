@@ -271,15 +271,15 @@ export default {
         "quote": "Hier staat de lijn na twee staven op 61% en na drie op 76%, daarna voegt een staaf minder dan 12 procentpunt toe."
       },
       "kind": "mc",
-      "q": "Een pareto van 60 klachten heeft staven van 21, 16, 11, 7, 3 en 2. Waar staat de cumulatieve lijn bij de derde staaf, in procenten?",
+      "q": "Een pareto van 50 klachten heeft staven van 16, 12, 11, 6, 3 en 2. Waar staat de cumulatieve lijn bij de derde staaf, in procenten?",
       "options": [
-        "18%",
-        "62%",
-        "80%",
-        "92%"
+        "22%",
+        "56%",
+        "78%",
+        "90%"
       ],
-      "answer": "80%",
-      "why": "21 + 16 + 11 = 48, en 48 ÷ 60 = 80%. 18% is de derde staaf alleen, bij 62% stop je na de tweede staaf en bij 92% tel je de vierde mee."
+      "answer": "78%",
+      "why": "16 + 12 + 11 = 39, en 39 ÷ 50 = 78%. 22% is de derde staaf alleen, bij 56% stop je na de tweede staaf en bij 90% tel je de vierde mee."
     },
     {
       "id": "b14",
@@ -666,14 +666,14 @@ export default {
         "quote": "En noodzakelijk is niet voor altijd: vraag of de eis van de eigenaar kan veranderen."
       },
       "kind": "mc",
-      "q": "Een planner is twee uur per maand kwijt aan een rapport waar een jaren oud klantcontract om vraagt. Het team noemde het noodzakelijk, en niemand weet of de klant het leest. Wat nu?",
+      "q": "Een planner is twee uur per maand kwijt aan een rapport waar een jarenoud klantcontract om vraagt. Het team noemde het noodzakelijk, en niemand weet of de klant het leest. Wat nu?",
       "options": [
-        "Stop met het rapport, want een klant die het niet leest, zal het niet missen",
-        "Vraag de klant of die het nog nodig heeft en of het contract anders kan",
-        "Laat het staan: wat in een contract staat, blijft noodzakelijk",
-        "Noem het waarde toevoegend, want de klant tekende het contract dat erom vraagt"
+        "Vraag de klant of die het leest, en stop als er binnen een maand niets komt",
+        "Lever het voorlopig nog, en vraag de klant of het contract anders kan",
+        "Blijf het leveren en laat het contract met rust zolang het nog loopt",
+        "Vraag de klant of die het leest, en zo ja, noem het dan waarde toevoegend"
       ],
-      "answer": "Vraag de klant of die het nog nodig heeft en of het contract anders kan",
+      "answer": "Lever het voorlopig nog, en vraag de klant of het contract anders kan",
       "why": "Noodzakelijk is niet voor altijd: een eis heeft een eigenaar, hier de klant, die hem misschien wil aanpassen. Tot dan lever je het, want het contract geldt. Een contract maakt een stap niet waarde toevoegend."
     },
     {
