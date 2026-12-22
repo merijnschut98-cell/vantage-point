@@ -78,7 +78,7 @@ export default {
       level: 3,
       source: { lesson: 'eng.gridplanning.forecast', quote: 'Planners therefore use a realisation factor: the share of promised capacity that is expected to be really used' },
       q: 'A planner uses a realisation factor of 0.6. Records of recent new estates show that they came to use about 0.8 of what was promised to them. What should the planner do?',
-      options: ['Raise the factor for estates toward the records, or the station may fill sooner than forecast', 'Keep 0.6, since it lies within the usual range of half to three quarters and needs no change', 'Lower the factor for estates, since those that use more leave less room to be filled later', 'Count the promises in full from now on, since the records show that promised capacity gets used'],
+      options: ['Raise the factor for estates toward the records, or the station may fill sooner than forecast', 'Keep 0.6, since it lies within the usual range of half to three quarters and needs no change', 'Keep 0.6 and book the extra use under the autonomous growth of existing customers', 'Count the promises in full from now on, since the records show that promised capacity gets used'],
       answer: 'Raise the factor for estates toward the records, or the station may fill sooner than forecast',
       why: 'The realisation factor is the share of promised capacity that is expected to be really used, and each operator sets its own value. When its records show that estates use about 0.8, a factor of 0.6 forecasts too little demand and puts the year of exceedance too late. Counting the full promise would overshoot the other way.',
     },

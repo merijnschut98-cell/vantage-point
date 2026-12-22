@@ -53,7 +53,7 @@ export default {
       level: 2,
       source: { lesson: 'eng.gridops.chain', quote: 'long delivery times for transformers and MV switchgear, waiting for a switching slot' },
       q: 'For an MV reinforcement the permit and the switchgear are both expected well before the first free switching slot on the feeder. A manager wants to pay a premium for faster switchgear to have the connection working sooner. What do you advise?',
-      options: ['Keep the delivery as it is and look for an earlier slot, or share an outage already planned', 'Pay the premium, since switchgear has the longest delivery time and so it sets the date', 'Pay the premium, so the switchgear is in long before the slot and the date moves forward', 'Split the field work over two crews, since shorter field work brings the working date forward'],
+      options: ['Keep the delivery as it is and look for an earlier slot, or share an outage already planned', 'Pay the premium, since switchgear has the longest delivery time and so it sets the date', 'Pay the premium, so the switchgear is in long before the slot and the date moves forward', 'Keep the delivery as it is and press the municipality, since the permit now sets the date'],
       answer: 'Keep the delivery as it is and look for an earlier slot, or share an outage already planned',
       why: 'The work can only start in a switching slot after permit and switchgear are in. Both are expected well before the first free slot, so the slot decides the date: faster delivery only means longer waiting. An earlier slot, or sharing an outage that is already planned on the feeder, does move the date.',
       hint: 'Find which step the working date is waiting for.',
