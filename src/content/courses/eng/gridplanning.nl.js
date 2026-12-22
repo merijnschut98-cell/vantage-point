@@ -259,8 +259,8 @@ export default {
       said: 'Wat engineers zeggen: “Het station heeft ruimte, maar die streng zit in de winterpiek op 95% en de spanning aan het eind zit al tegen de grens.”',
       recall: [
         {
-          q: 'Vlak naast een bestaande kabel komen over een lang stuk meerdere zwaar belaste kabels te liggen. De klanten en de stroom van die kabel blijven gelijk. Wat moet de netplanner verwachten voor de belasting ervan?',
-          options: ['Die gaat omhoog, want de warme grond eromheen verlaagt de belastbaarheid', 'Die gaat omhoog, want de buurkabels duwen er extra stroom doorheen', 'Die blijft gelijk, want de belastbaarheid volgt uit de doorsnede van de kabel', 'Die gaat omlaag, want de extra kabels helpen de grond de warmte af te voeren'],
+          q: 'Vlak naast een bestaande kabel komen over een lang stuk meerdere zwaar belaste kabels te liggen. De klanten op die kabel blijven dezelfde. Wat moet de netplanner verwachten voor de belasting ervan?',
+          options: ['Die gaat omhoog, want de warme grond eromheen verlaagt de belastbaarheid', 'Die gaat omhoog, want de buurkabels duwen er extra stroom doorheen', 'Die blijft gelijk, want de belastbaarheid volgt uit de doorsnede van de kabel', 'Die blijft gelijk, want de klanten op die kabel vragen niet meer dan eerst'],
           answer: 'Die gaat omhoog, want de warme grond eromheen verlaagt de belastbaarheid',
           hint: 'Belasting vergelijkt de stroom met een grens. Wat bepaalt die grens bij een kabel?',
           why: 'Belasting is de stroom in % van wat de kabel mag dragen. Belaste kabels ernaast warmen de grond op, dus de kabel raakt zijn eigen warmte slechter kwijt en zijn belastbaarheid daalt. Dezelfde stroom is dan een groter deel.',
@@ -1094,7 +1094,7 @@ export default {
       recall: [
         {
           q: 'Een station heeft één grote trafo en een veel kleinere. Een collega zegt: de grote laat zien hoe sterk het station is, dus de vaste capaciteit is wat die kan dragen. Hoe beoordeel je dat?',
-          options: ['Terecht: de grote is de reserve, dus reken met wat die kan leveren', 'Terecht: de kleine begeeft het eerder, dus reken met wat de grote aankan', 'Onjuist: op een gewone dag draaien ze samen, dus reken met het vermogen van beide', 'Onjuist: de grote kan zelf uitvallen, dus reken met wat de kleine draagt'],
+          options: ['Terecht: de grote is de reserve, dus reken met wat die kan leveren', 'Terecht: de grote doet het meeste werk, dus die bepaalt wat het station aankan', 'Onjuist: op een gewone dag draaien ze samen, dus reken met het vermogen van beide', 'Onjuist: de grote kan zelf uitvallen, dus reken met wat de kleine draagt'],
           answer: 'Onjuist: de grote kan zelf uitvallen, dus reken met wat de kleine draagt',
           hint: 'Stel je de ene uitval voor die dit station het hardst raakt.',
           why: 'Vaste capaciteit is wat het station levert als het grootste component eruit ligt. Hier kan juist de grote trafo uitvallen, en dan moet de kleine de belasting alleen dragen.',
@@ -2260,9 +2260,9 @@ export default {
       said: 'Wat engineers zeggen: “We kunnen ze morgen aansluiten als ze een tijdsafhankelijk contract tekenen en tussen vijf en acht van het net af blijven.”',
       recall: [
         {
-          q: 'Twee zonneparken hangen aan één streng. Park A is afgetopt: zijn aansluiting is kleiner dan het piekvermogen van zijn panelen. Park B is aangesloten op het volle piekvermogen en regelt op verzoek terug, tegen vergoeding. Op een heldere middag draaien de panelen van beide bijna op hun piek en de streng heeft ruimte over. Wat gebeurt er?',
-          options: ['Beide mogen hun volle opbrengst leveren, want een grens telt pas als het net vol is', 'Beide blijven onder hun piekvermogen, want zo’n afspraak begrenst een park vooraf', 'Park A mag zijn volle opbrengst leveren, terwijl B wacht tot de beheerder hem vrijgeeft', 'Park B mag zijn volle opbrengst leveren, terwijl A op zijn aansluiting blijft steken'],
-          answer: 'Park B mag zijn volle opbrengst leveren, terwijl A op zijn aansluiting blijft steken',
+          q: 'Twee zonneparken met dezelfde panelen hangen aan één streng. Park A is afgetopt. Park B is aangesloten op het volle piekvermogen en regelt op verzoek terug, tegen vergoeding. Op een heldere middag heeft de streng ruimte over. Wat gebeurt er?',
+          options: ['Beide leveren volop, want terugregelen speelt pas als het net vol zit', 'Beide blijven begrensd, want zo’n afspraak geeft een park vooraf een plafond', 'A levert volop, terwijl B wacht, want B mag pas invoeden na een verzoek', 'B levert volop, terwijl A begrensd blijft, want de grens van A staat vast'],
+          answer: 'B levert volop, terwijl A begrensd blijft, want de grens van A staat vast',
           hint: 'Bedenk wanneer elk van de twee regelingen effect heeft.',
           why: 'Aftoppen is een vaste vorm van terugregelen: de kleinere aansluiting houdt park A ook tegen als de streng ruimte heeft. Park B regelt terug als erom gevraagd wordt, dus bij ruimte op de streng kan het volop leveren.',
         },
@@ -2430,8 +2430,8 @@ export default {
       said: 'Wat engineers zeggen: “Een batterij helpt als wij hem om vijf uur kunnen sturen. Jaagt hij op prijzen, dan is het gewoon weer een grote aansluiting.”',
       recall: [
         {
-          q: 'Achter een knelpunt staat een batterij met veel MWh, maar met een bescheiden vermogen in MW. Op een avond gaat de kabel korte tijd veel verder over zijn grens dan die MW. Wat moet de netplanner verwachten?',
-          options: ['De overbelasting is gedekt, want met zoveel MWh kan hij even een stuk harder leveren', 'De overbelasting is gedekt, want zo’n korte tijd vraagt weinig van zijn MWh', 'Een deel van de overbelasting blijft, want de batterij levert niet sneller dan zijn MW', 'Een deel van de overbelasting blijft, want een grote batterij haalt zijn MW pas na uren'],
+          q: 'Achter een knelpunt staat een batterij met veel MWh, maar met een bescheiden vermogen in MW. Op een avond komt de kabel korte tijd boven zijn grens, met veel meer MW dan het vermogen van de batterij. Wat moet de netplanner verwachten?',
+          options: ['De overbelasting is gedekt, want met zoveel MWh kan hij even meer vermogen leveren', 'De overbelasting is gedekt, want zo’n korte tijd vraagt weinig van zijn MWh', 'Een deel van de overbelasting blijft, want de batterij levert niet sneller dan zijn MW', 'Een deel van de overbelasting blijft, want een batterij reageert te traag op zo’n korte piek'],
           answer: 'Een deel van de overbelasting blijft, want de batterij levert niet sneller dan zijn MW',
           hint: 'Vraag je af waar elk van de twee getallen van de batterij een grens aan stelt.',
           why: 'MW is hoe snel de batterij kan leveren en MWh is hoeveel erin past. Veel opgeslagen energie maakt dat tempo niet hoger, dus wat boven zijn MW uitkomt blijft op de kabel staan.',

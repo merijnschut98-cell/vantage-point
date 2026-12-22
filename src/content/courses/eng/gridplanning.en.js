@@ -259,8 +259,8 @@ export default {
       said: 'What engineers say: “The station has room, but that feeder is at 95% in the winter peak and the voltage at the end is already at the limit.”',
       recall: [
         {
-          q: 'Several heavily loaded cables will be laid right beside an existing one, over a long stretch. Its own customers and current stay as they are. What should the planner expect for its loading?',
-          options: ['It goes up, because the warm soil around it lowers its rating', 'It goes up, because the neighbours feed more current into it', 'It stays put, because its rating follows from its cross-section', 'It goes down, because the extra cables help the soil shed heat'],
+          q: 'Several heavily loaded cables will be laid right beside an existing one, over a long stretch. Its own customers stay the same. What should the planner expect for the loading of that existing cable?',
+          options: ['It goes up, because the warm soil around it lowers its rating', 'It goes up, because the neighbours feed more current into it', 'It stays put, because its rating follows from its cross-section', 'It stays put, because its own customers draw no more than before'],
           answer: 'It goes up, because the warm soil around it lowers its rating',
           hint: 'Loading compares the current with a limit. What sets that limit for a cable?',
           why: 'Loading is the current as a % of what the cable may carry. Loaded cables alongside warm the soil, so the cable sheds its own heat less well and its rating drops. The same current is then a larger share.',
@@ -1094,7 +1094,7 @@ export default {
       recall: [
         {
           q: 'A substation has one large transformer and a much smaller one. A colleague says: the large one shows how strong the station is, so firm capacity is what it can carry. How do you judge that?',
-          options: ['Right: the large unit is the spare, so count what it is able to carry', 'Right: the small unit tends to fail first, so count what the large one carries', 'Wrong: on a normal day both are running, so count what the pair carries together', 'Wrong: the large unit may itself fail, so count what the small one carries'],
+          options: ['Right: the large unit is the spare, so count what it is able to carry', 'Right: the large unit does most of the work, so it sets what the station holds', 'Wrong: on a normal day both are running, so count what the pair carries together', 'Wrong: the large unit may itself fail, so count what the small one carries'],
           answer: 'Wrong: the large unit may itself fail, so count what the small one carries',
           hint: 'Picture the single outage that hurts this station most.',
           why: 'Firm capacity is what the station delivers with its largest component out. Here the large transformer can be the one that fails, and then the small one has to carry the load on its own.',
@@ -2260,9 +2260,9 @@ export default {
       said: 'What engineers say: “We can connect them tomorrow if they sign a time-dependent contract and stay off the grid between five and eight.”',
       recall: [
         {
-          q: 'Two solar parks share a feeder. Park A is clipped: its connection is smaller than its panel peak. Park B is connected for its full panel peak and turns down on request, for a fee. On a bright noon both arrays run near their peak and the feeder has room to spare. What happens?',
-          options: ['Both may feed in their full output, as a limit bites when the grid is full', 'Both stay below their panel peak, as either deal caps a park beforehand', 'Park A may feed in its full output, while B waits until the operator says so', 'Park B may feed in its full output, while A stays held at its connection'],
-          answer: 'Park B may feed in its full output, while A stays held at its connection',
+          q: 'Two solar parks with the same panels share a feeder. Park A is clipped. Park B is connected for its full panel peak and turns down on request, for a fee. On a bright noon the feeder has room to spare. What happens?',
+          options: ['Both deliver in full, as curtailment bites when the grid is full', 'Both stay capped, as either deal puts a ceiling on a park beforehand', 'A delivers in full, while B waits, as B may feed in after a request to do so', 'B delivers in full, while A stays capped, as the limit on A is fixed'],
+          answer: 'B delivers in full, while A stays capped, as the limit on A is fixed',
           hint: 'Think about when each of the two arrangements has an effect.',
           why: 'Clipping is a fixed form of curtailment: the smaller connection holds Park A back even when the feeder has room. Park B turns down when asked, so with room on the feeder it can deliver in full.',
         },
@@ -2431,7 +2431,7 @@ export default {
       recall: [
         {
           q: 'A battery behind a bottleneck holds plenty of MWh, but its MW rating is modest. One evening, for a short spell, the cable goes over its limit by far more than that MW rating. What should the planner expect?',
-          options: ['The overload is covered, since the spare MWh lets it push harder for a short while', 'The overload is covered, since such a short spell uses up little of its MWh', 'Part of the overload stays, since the battery gives out no faster than its MW', 'Part of the overload stays, since a big battery needs hours to reach its MW'],
+          options: ['The overload is covered, since the spare MWh lets it push harder for a short while', 'The overload is covered, since such a short spell uses up little of its MWh', 'Part of the overload stays, since the battery gives out no faster than its MW', 'Part of the overload stays, since a battery reacts too slowly to a short spell'],
           answer: 'Part of the overload stays, since the battery gives out no faster than its MW',
           hint: 'Ask what each of the two battery numbers puts a limit on.',
           why: 'MW is how fast the battery can deliver and MWh is how much it holds. Plenty of stored energy does not raise the rate, so whatever goes beyond its MW stays on the cable.',
