@@ -294,7 +294,7 @@ export default {
       level: 3,
       source: {"lesson":"eng.process.blending","quote":"Teken twee kaders: één om de hele fabriek, waar de terugvoer tegen elkaar wegvalt, en één om de unit, waar hij meetelt."},
       q: "Een sproeidroger maakt poeder. Poeder buiten spec wordt opgelost en teruggevoerd naar de voeding van de droger. Je maakt twee massabalansen: één om de hele fabriek en één om de droger zelf. Wat klopt?",
-      options: ["In beide kaders telt de terugvoer als extra voeding, want een stroom moet ergens meetellen","Om de droger valt de terugvoer weg, want het poeder wordt binnen het proces herbewerkt","Om de hele fabriek valt de terugvoer weg; om de droger zelf telt hij mee als extra voeding","In beide kaders valt de terugvoer weg, want wat terugkomt is al eerder meegeteld"],
+      options: ["In beide kaders telt de terugvoer als extra voeding, want een stroom moet ergens meetellen","Om de droger valt de terugvoer weg, want het poeder wordt binnen het proces herbewerkt","In beide kaders valt de terugvoer weg, want wat terugkomt is al eerder meegeteld","Om de hele fabriek valt de terugvoer weg; om de droger zelf telt hij mee als extra voeding"],
       answer: "Om de hele fabriek valt de terugvoer weg; om de droger zelf telt hij mee als extra voeding",
       why: "Terugvoer is materiaal dat van verderop in het proces terug naar een eerder punt gaat. Om de hele fabriek kruist het de kaderlijn nooit, dus het valt tegen elkaar weg. Om de droger kruist het die lijn wel: de droger krijgt verse voeding plus de terugvoer. De unit ziet dus meer dan de verse voeding.",
     },

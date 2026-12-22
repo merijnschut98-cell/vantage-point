@@ -291,7 +291,7 @@ export default {
       level: 3,
       source: { lesson: 'pm.negotiate.terms', quote: 'Payment terms matter for a small firm: invoicing per phase or per month, paid within 30 days, keeps your cash in line with your work.' },
       q: 'A three-person consultancy runs a fixed-price project over four months, with most of its costs up front. Which payment term keeps its cash best in line with its work?',
-      options: ['Payment at the end, with a small discount if the client pays early', 'One invoice after final acceptance, payable within 60 days', 'A 10% deposit now and the rest after the client’s financial year end', 'An invoice per phase, each payable within 30 days'],
+      options: ['Payment at the end, with a small discount if the client pays early', 'An invoice per phase, each payable within 30 days', 'One invoice after final acceptance, payable within 60 days', 'A 10% deposit now and the rest after the client’s financial year end'],
       answer: 'An invoice per phase, each payable within 30 days',
       why: 'Invoicing per phase with a short term brings cash in while the work is being done. One invoice after acceptance, payable after 60 days, leaves a small firm financing the whole project; a small deposit and a late final payment do hardly better.',
     },

@@ -47,11 +47,7 @@ export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? 
   // The session's user, or a refusal before any table call: no session, or a
   // session for another account than the confirmed one.
   const account = async (c) => {
-    const { data, error } = await c.auth.getSession();
-    const u = (data.session || {}).user || null;
-    // A refresh that failed for lack of network keeps the stored session, so
-    // it is not a sign-out. The client repeats that answer for a minute.
-    if (!u && error && error.name === 'AuthRetryableFetchError') return { refused: { ok: false, error: 'network' } };
+    const u = await user(c);
     if (!u) return { refused: { ok: false, error: 'auth' } };
     if (expect && !sameAccount(u.email, expect())) return { refused: { ok: false, error: 'account', email: u.email } };
     return { u };

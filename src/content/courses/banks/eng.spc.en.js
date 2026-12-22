@@ -32,7 +32,7 @@ export default {
       source: { lesson: "eng.spc.msa", quote: "% of study variation: can I see differences between parts, which you need for SPC" },
       kind: "mc",
       q: "A very capable process uses only a fifth of its tolerance band. A gauge study gives R&R at 9% of the tolerance. The line wants SPC charts on this process. What do you expect, and what is the sound reading?",
-      options: ["Fine for SPC too: 9% of the tolerance is under the 10% limit, so charts will work","Good enough to sort against the spec, but too coarse to follow this tight process on a chart","Unusable for the spec check too: an ndc under 5 means the gauge cannot sort good from bad","The operators cause the spread, so a clearer measuring instruction would bring the figure down"],
+      options: ["Fine for SPC too: 9% of the tolerance is under the 10% limit, so charts will work","Unusable for the spec check too: an ndc under 5 means the gauge cannot sort good from bad","The operators cause the spread, so a clearer measuring instruction would bring the figure down","Good enough to sort against the spec, but too coarse to follow this tight process on a chart"],
       answer: "Good enough to sort against the spec, but too coarse to follow this tight process on a chart",
       why: "At 9% of the tolerance the gauge separates good from bad against the spec. But the process uses only a fifth of the tolerance, so next to the real process spread the gauge is large: the study variation is around 45% and the ndc only about 2 or 3. That is fine for sorting against the spec, too coarse to see changes on a control chart. The two figures answer different questions, and the ndc says nothing against the spec check.",
     },

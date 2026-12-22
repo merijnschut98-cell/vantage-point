@@ -516,9 +516,9 @@ export default {
       kind: 'mc',
       q: 'Een voedingsgroep met vier fabrieken plant een nieuw MES. De fabrieken werken nogal verschillend en de groep heeft geen ervaring met dit systeem. Wanneer loont een start met een pilotfabriek het meest?',
       options: [
+        'Als de eerste fabriek lessen oplevert die het plan voor de andere drie fabrieken nog veranderen',
         'Als de vier fabrieken toch in hetzelfde weekend overschakelen, zodat de pilot slechts een repetitie is',
         'Als de groep tijdelijke koppelingen tussen het oude en het nieuwe systeem wil vermijden',
-        'Als de eerste fabriek lessen oplevert die het plan voor de andere drie fabrieken nog veranderen',
         'Als de eerste fabriek de grootste is, want haar volume bewijst dat het systeem voor iedereen werkt',
       ],
       answer: 'Als de eerste fabriek lessen oplevert die het plan voor de andere drie fabrieken nog veranderen',

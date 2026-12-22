@@ -438,7 +438,7 @@ if (app.state.settings.syncOn) {
 }
 document.addEventListener('visibilitychange', () => {
   if (app.state.settings.syncOn && app.cloud) {
-    if (document.visibilityState === 'hidden') app.syncer.leaving();
+    if (document.visibilityState === 'hidden') app.cloud.push(app.state);
     else {
       // Show what the other device did, as on boot.
       app.startSync().then((res) => { if (res.ok && res.changed && root.dataset.screen === 'home') app.go('home'); });

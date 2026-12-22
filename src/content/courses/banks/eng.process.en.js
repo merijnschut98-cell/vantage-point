@@ -294,7 +294,7 @@ export default {
       level: 3,
       source: {"lesson":"eng.process.blending","quote":"Draw two boxes: one around the whole plant, where the recycle cancels out, and one around the unit, where it counts."},
       q: "A spray dryer makes powder. Off-spec powder is dissolved and fed back into the dryer’s feed. You make two mass balances: one around the whole plant and one around the dryer itself. What is right?",
-      options: ["In both boxes the recycle counts as extra feed, because a stream has to be counted somewhere in the balance","Around the dryer the recycle drops out, because the powder is reworked inside the process","Around the whole plant the recycle drops out; around the dryer itself it counts as extra feed","In both boxes the recycle drops out, because what comes back was already counted earlier"],
+      options: ["In both boxes the recycle counts as extra feed, because a stream has to be counted somewhere in the balance","Around the dryer the recycle drops out, because the powder is reworked inside the process","In both boxes the recycle drops out, because what comes back was already counted earlier","Around the whole plant the recycle drops out; around the dryer itself it counts as extra feed"],
       answer: "Around the whole plant the recycle drops out; around the dryer itself it counts as extra feed",
       why: "A recycle is material from later in the process going back to an earlier point. Around the whole plant it never crosses the box, so it cancels out. Around the dryer it does cross the box: the dryer receives fresh feed plus the recycle. So the unit sees more than the fresh feed.",
     },

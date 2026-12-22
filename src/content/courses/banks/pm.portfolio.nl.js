@@ -45,8 +45,8 @@ export default {
       q: 'In het maandrapport van een hypotheekprogramma bij een bank staan de drie projecten op groen. Het ene getal waar het programma voor bestaat, het aandeel aanvragen dat binnen 5 dagen is afgehandeld, staat al vier maanden op 61%. Wat verander je als eerste?',
       options: [
         'Vraag de projectleiders om een uitgebreidere status, met een lijst mijlpalen',
-        'Zet de 61% op de eerste regel van het rapport, naast de drie projectstatussen',
         'Vervang de projectleiders van wie het project het getal niet heeft verplaatst',
+        'Zet de 61% op de eerste regel van het rapport, naast de drie projectstatussen',
         'Stap voor de projectstatussen over van kleuren naar percentages gereed',
       ],
       answer: 'Zet de 61% op de eerste regel van het rapport, naast de drie projectstatussen',
@@ -443,8 +443,8 @@ export default {
       q: 'Twee weken voor het directieoverleg loop je je voorstel door met de CEO en de COO, die het steunen. De financieel directeur, die je laatste twee voorstellen heeft afgewezen, sla je over om haar geen tijd te geven een tegenverhaal te bouwen. Wat is er mis met deze aanpak?',
       options: [
         'De CEO en COO vinden hun tijd verspild, omdat ze het voorstel al steunen en geen vragen hadden',
-        'Zij hoort het voorstel voor het eerst in de zaal, waar een onbekend bezwaar het kan laten sneuvelen',
         'Voorsorteren moet de hele directie omvatten, want een gedeeltelijke ronde oogt als achterkamerpolitiek',
+        'Zij hoort het voorstel voor het eerst in de zaal, waar een onbekend bezwaar het kan laten sneuvelen',
         'Er is niets mis mee, zolang de CEO en COO in het overleg voor het voorstel pleiten',
       ],
       answer: 'Zij hoort het voorstel voor het eerst in de zaal, waar een onbekend bezwaar het kan laten sneuvelen',

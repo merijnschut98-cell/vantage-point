@@ -11,9 +11,11 @@
 import { h } from './dom.js';
 import { ico } from './icons.js';
 import { figureTheme, figureAvailable } from './figure.js';
-import { allowedPage } from '../core/framecsp.js';
 import { say, hush } from '../core/voice.js';
 import { markFilmSeen, filmIdOf, newBadges, unlockBadge, badgeName } from '../core/badges.js';
+
+// The page check, loaded only when a film or figure opens (see figure.js).
+const allowedPage = (...a) => import('../core/framecsp.js').then((m) => m.allowedPage(...a));
 
 const REF = /^([a-z]+(?:\.[a-z0-9]+)+)(?:#([1-9]))?$/;
 

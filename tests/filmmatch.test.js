@@ -72,7 +72,8 @@ async function framed() {
   const host = document.createElement('div');
   const wrap = figureFrame(app, 'x', 2);
   host.append(wrap);
-  for (let i = 0; i < 20; i++) await Promise.resolve();
+  // the first figure also loads the page check (a dynamic import), which takes more than microtasks
+  for (let i = 0; i < 100 && !wrap.querySelector('iframe'); i++) await new Promise((r) => setImmediate(r));
   const frame = wrap.querySelector('iframe');
   assert.ok(frame, 'the frame is in once the page is there');
   return { host, wrap, frame, added };

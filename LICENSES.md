@@ -161,9 +161,9 @@ Both voices descend from the lessac model, which was trained on the Blizzard 201
 
 `src/vendor/supabase.js` and `src/vendor/anthropic.js` are built from the npm packages below and served from the app's own origin. To rebuild: `bash scripts/vendor/build.sh` (versions in `scripts/vendor/package.json`, integrity hashes in its lockfile, checksums of the result in `scripts/vendor/SHA256SUMS`).
 
-### @supabase/supabase-js 2.119.2 (MIT)
+### @supabase/supabase-js 2.45.4 (MIT)
 
-With @supabase/auth-js, @supabase/functions-js, @supabase/postgrest-js, @supabase/realtime-js and @supabase/storage-js (all 2.119.2), all MIT, Copyright (c) 2020 Supabase.
+With @supabase/auth-js 2.65.0, @supabase/functions-js 2.4.1, @supabase/postgrest-js 1.16.1, @supabase/realtime-js 2.10.2 and @supabase/storage-js 2.7.0, all MIT, Copyright (c) 2020 Supabase.
 
 ```
 MIT License
@@ -189,7 +189,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-Also bundled with it: @supabase/phoenix 0.4.5 (MIT, Copyright (c) 2014 Chris McCord) and iceberg-js 0.8.1 (MIT, Copyright (c) 2025 Supabase), under the same permission and warranty text as above, and helpers from tslib 2.8.1 (0BSD, Copyright (c) Microsoft Corporation), which asks for no notice.
+Also bundled with it: @supabase/node-fetch 2.6.15 (MIT, Copyright (c) 2016 David Frank) and the browser stub of ws 8.23.4 (MIT), under the same permission and warranty text as above:
+
+```
+Copyright (c) 2011 Einar Otto Stangvik <einaros@gmail.com>
+Copyright (c) 2013 Arnout Kazemier and contributors
+Copyright (c) 2016 Luigi Pinca and contributors
+```
 
 ### @anthropic-ai/sdk 0.133.0 (MIT)
 
