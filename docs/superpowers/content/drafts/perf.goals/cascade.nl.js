@@ -448,7 +448,7 @@ export default {
           q: 'Een bottelfabriek wil 10% meer productie. Koppel elk middel van de fabriek aan het doel dat het een niveau lager wordt.',
           kind: 'match',
           pairs: [
-            ['Minder tijdverlies bij het wisselen van product', 'Ombouwen binnen 30 minuten, vanaf juni'],
+            ['Minder tijdverlies bij het wisselen van product', 'Ombouwen binnen 30 minuten, uiterlijk in juni'],
             ['Minder onverwachte storingen', 'Gepland onderhoud aan de vuller nooit overslaan'],
             ['Niet wachten op lege flessen', 'Elke ochtend een dag glasvoorraad klaar'],
           ],
