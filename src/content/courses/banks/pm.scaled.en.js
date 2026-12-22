@@ -107,7 +107,7 @@ export default {
       level: 4,
       source: { lesson: 'pm.scaled.configs', quote: 'Large Solution SAFe solves: one system is too big for one train.' },
       q: 'Maasveld renews its grid control system: software and substation hardware, built by three trains and two suppliers, with one date on which everything has to work together. No single train can do that alone. Which SAFe configuration solves this problem?',
-      options: ['Essential SAFe, with a PI Planning of its own per train and a meeting of the three RTEs', 'Large Solution SAFe, with a Solution Train above the three trains and the two suppliers', 'Portfolio SAFe, with funding per value stream above the three trains', 'Extend Digitaal Net to one train of more than 125 people with the teams of the three trains in it'],
+      options: ['Large Solution SAFe, with a Solution Train above the three trains and the two suppliers', 'Essential SAFe, with a PI Planning of its own per train and a meeting of the three RTEs', 'Portfolio SAFe, with funding per value stream above the three trains', 'Extend Digitaal Net to one train of more than 125 people with the teams of the three trains in it'],
       answer: 'Large Solution SAFe, with a Solution Train above the three trains and the two suppliers',
       why: 'Large Solution SAFe solves that one system is too big for one train: a Solution Train comes above the trains and suppliers. Essential SAFe addresses teams on one product and Portfolio SAFe money and strategy. A train above 125 people is no longer a train.',
     },

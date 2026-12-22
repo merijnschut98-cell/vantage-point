@@ -190,7 +190,7 @@ export default {
       level: 3,
       source: { lesson: 'pm.close.stop', quote: 'Van dat laatste leert de volgende businesscase het meest.' },
       q: 'Je schrijft het korte eindrapport van een voortijdig gestopt project. Welk punt leert de volgende businesscase het meest?',
-      options: ['Hoeveel van het budget al was uitgegeven toen het project stopte', 'Of een vooraf afgesproken stopvoorwaarde gehaald is', 'Wie in het team het project als eerste wilde verlaten', 'Hoe lang het project heeft gelopen voor het besluit viel'],
+      options: ['Of een vooraf afgesproken stopvoorwaarde gehaald is', 'Hoeveel van het budget al was uitgegeven toen het project stopte', 'Wie in het team het project als eerste wilde verlaten', 'Hoe lang het project heeft gelopen voor het besluit viel'],
       answer: 'Of een vooraf afgesproken stopvoorwaarde gehaald is',
       why: 'Een stopvoorwaarde vooraf laat zien of de businesscase zijn eigen grens bewaakte. Uitgaven, looptijd of vertrek van teamleden vertellen hoe het project liep, niet wat de volgende businesscase moet vastleggen.',
     },

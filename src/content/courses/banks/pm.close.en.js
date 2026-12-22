@@ -190,7 +190,7 @@ export default {
       level: 3,
       source: { lesson: 'pm.close.stop', quote: 'That last point teaches the next business case the most.' },
       q: 'You write the short closing report of a prematurely stopped project. Which point teaches the next business case the most?',
-      options: ['How much of the budget had been spent when the project stopped', 'Whether a stop condition agreed in advance was met', 'Which team member wanted to leave the project first', 'How long the project had run before the decision fell'],
+      options: ['Whether a stop condition agreed in advance was met', 'How much of the budget had been spent when the project stopped', 'Which team member wanted to leave the project first', 'How long the project had run before the decision fell'],
       answer: 'Whether a stop condition agreed in advance was met',
       why: 'A stop condition set in advance shows whether the business case guarded its own limit. Spending, duration or team members leaving tell how the project went, not what the next business case should fix.',
     },

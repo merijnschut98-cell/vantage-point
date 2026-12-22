@@ -107,7 +107,7 @@ export default {
       level: 4,
       source: { lesson: 'pm.scaled.configs', quote: 'Large Solution SAFe lost op: één systeem is te groot voor één trein.' },
       q: 'Maasveld vernieuwt zijn netbesturingssysteem: software én stationshardware, gebouwd door drie treinen en twee leveranciers, met één datum waarop alles samen moet werken. Geen enkele trein kan dat alleen. Welke SAFe-configuratie lost dit probleem op?',
-      options: ['Essential SAFe, met een eigen PI Planning per trein en een overleg van de drie RTE’s', 'Large Solution SAFe, met een Solution Train boven de drie treinen en de twee leveranciers', 'Portfolio SAFe, met financiering per waardestroom boven de drie treinen', 'Digitaal Net uitbreiden tot één trein van meer dan 125 mensen met de teams van de drie treinen erin'],
+      options: ['Large Solution SAFe, met een Solution Train boven de drie treinen en de twee leveranciers', 'Essential SAFe, met een eigen PI Planning per trein en een overleg van de drie RTE’s', 'Portfolio SAFe, met financiering per waardestroom boven de drie treinen', 'Digitaal Net uitbreiden tot één trein van meer dan 125 mensen met de teams van de drie treinen erin'],
       answer: 'Large Solution SAFe, met een Solution Train boven de drie treinen en de twee leveranciers',
       why: 'Large Solution SAFe lost op dat één systeem te groot is voor één trein: er komt een Solution Train boven de treinen en leveranciers. Essential SAFe richt zich op teams op één product en Portfolio SAFe op geld en strategie. Een trein boven de 125 mensen is geen trein meer.',
     },
