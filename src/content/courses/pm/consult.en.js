@@ -81,12 +81,11 @@ export default {
       said: 'What you hear in projects: “Nice document. But what exactly are we buying?”',
       recall: [
         {
-          q: 'Your phase-1 diagnostic is 12 consultant days at a day rate of €1,200. What is the fee, in euros?',
-          number: 14400,
-          tolerance: 1,
-          unit: '€',
-          hint: 'Multiply the number of consultant days by the day rate.',
-          why: '12 × €1,200 = €14,400.',
+          q: 'Your proposal has a phase 1 diagnosis of 13 consultant days, spread over three weeks. You guess the redesign after it at 23 days. Your day rate is €1,050. Which fixed price do you put in the proposal now?',
+          options: ['€13,650', '€15,750', '€24,150', '€37,800'],
+          answer: '€13,650',
+          hint: 'Think about what you know today and what you still have to find out.',
+          why: 'Only the diagnosis is priced now: 13 × €1,050 = €13,650. The redesign is priced after you have seen the data, and you charge consulting days, not the 15 weekdays in three weeks.',
         },
         {
           q: 'Why offer two or three options instead of one?',
@@ -276,12 +275,11 @@ export default {
       said: 'What you hear in projects: “Can you do it for a fixed price? And maybe a bit sharper?”',
       recall: [
         {
-          q: 'You quoted €48k fixed for 40 estimated days. The work takes 50 days. What is your effective day rate (fee divided by days actually worked), in euros?',
-          number: 960,
-          tolerance: 1,
-          unit: '€ per day',
-          hint: 'Divide the fixed fee by the days you actually worked, not by the estimate.',
-          why: '€48,000 divided by 50 days is €960 a day, 20% below your rate.',
+          q: 'You agreed a fixed fee of €30,800 for a job you estimated at 28 days. In the end it takes 35 days. What did you earn per day worked?',
+          options: ['€825', '€880', '€1,100', '€1,375'],
+          answer: '€880',
+          hint: 'Think about how many days this money ended up paying for.',
+          why: '€30,800 / 35 days = €880. The €1,100 is what you planned on 28 days. The job ran 25% over, but taking 25% off that rate (€825) is the wrong sum.',
         },
         {
           q: 'When is value-based pricing a good fit?',
@@ -472,12 +470,11 @@ export default {
       said: 'What you hear in projects: “If you’re so sure it works, why not take a share of the savings?”',
       recall: [
         {
-          q: 'The client estimates a change at €600,000 a year. With the controller you agree to count only 75% of that, as a conservative estimate. Using Weiss’s rule of thumb of at least a tenfold return on one year’s value, what is the highest fee you would ask, in thousands of euros?',
-          number: 45,
-          tolerance: 0.5,
-          unit: 'k€',
-          hint: 'First take the conservative share of the estimate, then divide by the return the client should get for each euro of fee.',
-          why: '75% × €600,000 = €450,000 a year; €450,000 / 10 = €45,000, so at most €45k.',
+          q: 'A client expects a change to be worth €460,000 a year. You and the controller agree to count 70% of it. Weiss’s rule of thumb asks for at least ten times the fee back from one year’s value. What is the highest fee you would ask?',
+          options: ['€13,800', '€32,200', '€46,000', '€64,400'],
+          answer: '€32,200',
+          hint: 'Start with how much of the client’s figure you agreed to count.',
+          why: '70% × €460,000 = €322,000 a year, and a tenth of that is €32,200. €46,000 skips the cautious share, €13,800 uses the part you left out and €64,400 counts two years.',
         },
         {
           q: 'What is the main criticism of value pricing for operations work?',
@@ -656,12 +653,11 @@ export default {
       said: 'What you hear in projects: “Your price is higher than the other bid. Can you take out the risk part?”',
       recall: [
         {
-          q: 'Base estimate 30 days at €1,200 a day. Risk A: a 50% chance of 6 extra days. Risk B: a 20% chance of 10 extra days. What is your fixed bid, base plus risk allowance, in euros?',
-          number: 42000,
-          tolerance: 1,
-          unit: '€',
-          hint: 'Add each risk’s chance times its extra days to the base days, then multiply by the day rate.',
-          why: '0.5 × 6 = 3 and 0.2 × 10 = 2, so 5 expected days; (30 + 5) × €1,200 = €42,000.',
+          q: 'You are preparing a fixed bid at €950 a day with a base estimate of 24 days. One risk has a 60% chance of costing 5 extra days, another a 15% chance of costing 20. What do you bid, with the risk allowance included?',
+          options: ['€22,800', '€27,360', '€28,500', '€46,550'],
+          answer: '€28,500',
+          hint: 'Ask yourself how likely each setback is.',
+          why: '0.6 × 5 = 3 and 0.15 × 20 = 3 expected days, so 30 days × €950 = €28,500. €22,800 leaves out the risks, €27,360 adds a flat 20% and €46,550 counts all 25 extra days as certain.',
         },
         {
           q: 'The client wants to keep the scope open but cap the costs. How does a not-to-exceed contract work for you then?',
@@ -852,7 +848,7 @@ export default {
         },
         {
           q: 'Which of these most clearly signals high self-orientation?',
-          options: ['Asking the client about goals for the year', 'Sending the minutes the same day', 'Turning each meeting toward your next phase', 'Admitting you don’t know a number'],
+          options: ['Asking the client about their goals for the year', 'Sending the minutes the same day', 'Turning each meeting toward your next phase', 'Admitting you don’t know a number'],
           answer: 'Turning each meeting toward your next phase',
           why: 'It shows the client that your interest is in your next invoice.',
         },
@@ -2264,7 +2260,7 @@ export default {
         },
         {
           q: 'What is an adjacent problem?',
-          options: ['A problem near the one you solved, seen in the work', 'A problem you saw at the client’s competitor', 'Any new sales opportunity you spot at the client', 'A problem the client has already solved on its own'],
+          options: ['A problem near the one you solved, seen in the work', 'A problem you saw at the client’s closest competitor', 'Any new sales opportunity you spot at the client', 'A problem the client has already solved on its own'],
           answer: 'A problem near the one you solved, seen in the work',
           why: 'You have evidence for it and context the client trusts, so raising it is advice, not a pitch.',
         },
@@ -2411,20 +2407,18 @@ export default {
       said: 'What you hear in projects: “So what is it exactly that you do?”',
       recall: [
         {
-          q: 'You bill 130 days a year at €1,200 a day. What is your yearly revenue, in thousands of euros?',
-          number: 156,
-          tolerance: 1,
-          unit: 'k€',
-          hint: 'Multiply billable days by the day rate, then express it in thousands.',
-          why: '130 × €1,200 = €156,000, before costs and tax.',
+          q: 'You have 180 working days a year, and 35% of them go on finding work, admin and learning. Your day rate is €1,100. What revenue can you expect in a year?',
+          options: ['€69,300', '€128,700', '€159,500', '€198,000'],
+          answer: '€128,700',
+          hint: 'Think about which of your days a client will actually pay for.',
+          why: '65% of 180 days is 117 billable days, and 117 × €1,100 = €128,700. €198,000 bills all your days, €69,300 bills only the unpaid share and €159,500 takes off 35 days instead of 35%.',
         },
         {
-          q: 'One in three of your proposals wins, and you need six projects a year. How many proposals do you need to write?',
-          number: 18,
-          tolerance: 1,
-          unit: 'proposals',
-          hint: 'Work out how many proposals one win takes, then scale up to the projects you need.',
-          why: '6 projects × 3 proposals per win = 18.',
+          q: 'Two in every five of your proposals become work. You need 10 new projects this year. How many proposals should you plan to write?',
+          options: ['14', '20', '25', '50'],
+          answer: '25',
+          hint: 'Picture a batch of five proposals and see what it brings in.',
+          why: 'Five proposals bring two projects, so 10 projects need 25 proposals. 14 adds 40% on top of 10, 20 counts on one win in two and 50 on one win in five.',
         },
         {
           q: 'What makes a case study strong?',
@@ -2630,18 +2624,19 @@ export default {
           why: 'Your own cases make the point of view credible and specific.',
         },
         {
-          q: 'You spend 2 days a month on writing and speaking. What share of 200 working days a year is that, in percent?',
-          number: 12,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'First work out the days per year, then divide by the working days.',
-          why: '2 × 12 = 24 days; 24 / 200 = 0.12, so 12%.',
+          q: 'You work part-time: 150 working days a year. You spend 2.5 days a month on writing and speaking. What share of your working days is that?',
+          options: ['15%', '20%', '25%', '30%'],
+          answer: '20%',
+          hint: 'First see how much time this adds up to over a whole year.',
+          why: '2.5 × 12 = 30 days, and 30 / 150 = 20%. 15% assumes 200 working days, 25% divides by the 120 days that remain and 30% reads the days as a percentage.',
         },
         {
           q: 'You write articles about your field for half a year. How do you best measure whether it works for your practice?',
-          options: ['Conversations: mentions, invitations, calls', 'The number of new followers you gain per month', 'The number of likes and comments under your articles', 'The average reading time of visitors on your website'],
-          answer: 'Conversations: mentions, invitations, calls',
-          why: 'Work comes from conversations; likes and followers rarely turn into assignments.',
+          kind: 'best',
+          options: ['Clients who bring up your articles of their own accord', 'How many new followers you gain in a month', 'How often you are asked to speak at industry meetings', 'The average reading time of your articles on your website'],
+          answer: 'Clients who bring up your articles of their own accord',
+          close: 'How often you are asked to speak at industry meetings',
+          why: 'Work comes from conversations, and a client who raises your article has started one. Invitations to speak are a good sign too, but they do not yet show that a buyer is interested.',
         },
         {
           q: 'With three cases behind you, what is a sound claim to write about?',
@@ -2809,12 +2804,11 @@ export default {
       said: 'What you hear in projects: “You’re practically part of the team. Why not just stay another year?”',
       recall: [
         {
-          q: 'You bill an associate to a client at €1,150 a day and pay the associate €900 a day. Over 40 days, what margin do you keep, in euros?',
-          number: 10000,
-          tolerance: 1,
-          unit: '€',
-          hint: 'First work out the margin per day, then multiply it by the days.',
-          why: '€1,150 − €900 = €250 a day; 40 × €250 = €10,000.',
+          q: 'You charge a client €1,050 a day for an associate and pay that associate €820 a day. The associate works 35 days on the job. What margin is left for you?',
+          options: ['€230', '€8,050', '€28,700', '€36,750'],
+          answer: '€8,050',
+          hint: 'Ask what stays with you, and over how long.',
+          why: '€1,050 − €820 = €230 a day, times 35 days = €8,050. €230 is one day only, €28,700 is what the associate gets and €36,750 is what the client pays.',
         },
         {
           q: 'One client provides 60% of your revenue. Why is such high client concentration more than a revenue risk?',

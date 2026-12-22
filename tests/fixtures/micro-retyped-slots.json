@@ -204,6 +204,10 @@
     "pm.close.registers#r3": "count of risks to transfer (3) typed sum, now: which of four risks has really lapsed and may be struck",
     "pm.close.formats#r0": "average ROTI (2.5) typed sum, now: what to do with two low ROTI scores before closing",
     "pm.close.evaluation#r0": "NPS typed sum (20), now: the same sum as a choice with fresh numbers (distractors: detractors forgotten, passives as promoters, passives left out)",
-    "pm.close.exit#r3": "count of halvings (3 periods) typed sum, now: which success criterion shows a phase-out is done"
+    "pm.close.exit#r3": "count of halvings (3 periods) typed sum, now: which success criterion shows a phase-out is done",
+    "pm.consult.proposal#r0": "12 days x 1,200 = 14,400 fee sum (the card example), now: tap sum, which price to commit to for a 13-day diagnosis at 1,050 when the redesign is still a guess",
+    "pm.consult.pricing#r0": "48,000 / 50 = 960 effective day rate sum, now: tap sum, 30,800 fixed for 28 estimated days that took 35",
+    "pm.consult.practice#r0": "130 days x 1,200 = 156k revenue sum (the card example), now: tap sum, revenue from 180 working days with 35% non-billable at 1,100",
+    "pm.consult.practice#r1": "6 projects x 3 = 18 proposals sum (the card example), now: tap sum, proposals needed for 10 projects when 2 in 5 win"
   }
 }
