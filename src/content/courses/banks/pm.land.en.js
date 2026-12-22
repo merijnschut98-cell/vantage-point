@@ -294,7 +294,7 @@ export default {
       level: 2,
       source: { lesson: 'pm.land.lsw', quote: 'Or the leader drops the gemba walk as soon as there is a crisis, exactly when it is most needed.' },
       q: 'There is a delivery crisis on line 4. The department manager wants to drop her daily gemba walk until things calm down. What do you advise?',
-      options: ['Skip it for this week, so that she has her hands free for the orders', 'Walk it, but head for the stations where the late orders are stuck', 'Keep the usual round, since the standard slips easily in such a week', 'Have a team leader walk it, and read the action board that evening'],
+      options: ['Skip it for this week, so that she has her hands free for the orders', 'Walk it, but swap the fixed route for chasing the late orders', 'Keep the usual round, since the standard slips easily in such a week', 'Have a team leader walk it, and read the action board that evening'],
       answer: 'Keep the usual round, since the standard slips easily in such a week',
       why: 'In a crisis the standard is under the most pressure, so that is when the walk is needed most. It stays a walk to look at the process and ask questions, not a round to chase orders.',
     },

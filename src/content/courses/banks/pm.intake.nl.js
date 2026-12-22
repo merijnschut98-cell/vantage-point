@@ -417,8 +417,8 @@ export default {
       level: 1,
       source: { lesson: 'pm.intake.value', quote: 'Bij de fasepoort van Analyse, het moment waarop je beslist of je door mag, reken je hem opnieuw door, nu de oorzaak bekend is.' },
       q: 'Je businesscase komt uit Define. In Analyse blijkt de oorzaak een andere te zijn dan iedereen aannam. Wat gebeurt er met de businesscase bij de fasepoort van Analyse?',
-      options: ['Die blijft zoals goedgekeurd, zodat je het resultaat er later naast kunt leggen', 'Die reken je nu opnieuw door, en de sponsor beslist of je verder mag gaan', 'Die reken je opnieuw door zodra de pilot de baten heeft gemeten', 'Die reken je nu opnieuw door voor het dossier, en het project loopt gewoon door'],
-      answer: 'Die reken je nu opnieuw door, en de sponsor beslist of je verder mag gaan',
+      options: ['Die blijft zoals goedgekeurd, zodat je het resultaat er later naast kunt leggen', 'Die reken je nu opnieuw door, waarna de sponsor weer beslist of je doorgaat', 'Die reken je opnieuw door zodra de pilot de baten heeft gemeten', 'Die reken je nu opnieuw door voor het dossier, en het project loopt gewoon door'],
+      answer: 'Die reken je nu opnieuw door, waarna de sponsor weer beslist of je doorgaat',
       why: 'De businesscase begint in Define en reken je opnieuw door bij de fasepoort van Analyse, als de oorzaak bekend is en de sponsor beslist of je door mag.',
     },
     {
