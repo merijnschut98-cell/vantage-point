@@ -120,15 +120,10 @@ const FAKE_SDK = `
 `;
 
 // v14b films: the public bucket's URL (from the manifest, so it moves when the bucket does), and a tiny
-// real MP4 to stand in for an uploaded film (made with ffmpeg; without it the stub is an empty 200).
+// real MP4 (2 s, one colour, silent) to stand in for an uploaded film.
 const FILM_BASE = JSON.parse(fs.readFileSync(new URL('../src/content/courses/films/manifest.json', import.meta.url), 'utf8')).base;
 const FILM_URL = new RegExp(`^${FILM_BASE.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/`);
-let STUB_MP4 = Buffer.alloc(0);
-try {
-  execSync(`ffmpeg -y -loglevel error -f lavfi -i color=c=0x0d252b:s=320x180:d=2 -f lavfi -i anullsrc=r=22050:cl=mono -t 2 -c:v libx264 -pix_fmt yuv420p -c:a aac -movflags +faststart ${out}/stub-film-${process.pid}.mp4`, { stdio: 'ignore' });
-  STUB_MP4 = fs.readFileSync(`${out}/stub-film-${process.pid}.mp4`);
-  fs.rmSync(`${out}/stub-film-${process.pid}.mp4`);
-} catch { /* no ffmpeg: the video stays empty */ }
+const STUB_MP4 = fs.readFileSync(new URL('fixtures/film.mp4', import.meta.url));
 const fulfillStub = (r) => r.fulfill({ status: 200, contentType: 'video/mp4', headers: { 'access-control-allow-origin': '*' }, body: STUB_MP4 });
 
 // Stands in for the vendored Supabase client: one signed-in user, the row in localStorage.
@@ -1234,7 +1229,7 @@ await step('films: the film is the watch step of its own micro lesson, plays the
   if (!v.src.startsWith(`${FILM_BASE}/`) || !/\/eng\.machining\.cutting\/nl\.mp4\?v=\d+$/.test(v.src)) throw new Error(`video src ${v.src}`);
   if (!v.track || v.track.kind !== 'captions' || v.track.lang !== 'nl' || v.track.src !== 'src/content/courses/films/eng.machining.cutting.nl.vtt') throw new Error(`track ${JSON.stringify(v.track)}`);
   if (v.poster !== 'src/content/courses/films/eng.machining.cutting.jpg') throw new Error(`poster ${v.poster}`);
-  if (STUB_MP4.length) await p.waitForFunction(() => document.querySelector('.film-video').readyState >= 1, null, { timeout: 8000 });
+  await p.waitForFunction(() => document.querySelector('.film-video').readyState >= 1, null, { timeout: 8000 });
   if (await p.locator('.film-card .film-frame').count()) throw new Error('fallback frame while the video plays');
   // one primary; Lees mee is closed, opens, and holds the spoken script with terms
   if ((await p.locator('.lesson .btn-primary').count()) !== 1) throw new Error('not exactly one primary on the Film step');
