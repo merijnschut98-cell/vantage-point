@@ -231,6 +231,20 @@
     "pm.approach.toolcost#r0": "4 x 3 x 12 = 144 hours of retyping sum (worked-example numbers), now: what to arrange for an automatic link (someone who checks the figures arrive)",
     "pm.approach.guest#r1": "12 of 31 items = 39% done sum (worked-example numbers), now: the message to the sponsor when hours are level but one approval blocks six items (ask help, re-plan)",
     "pm.approach.recordof#r1": "3 days old report count (worked-example dates), now: which system is wrong when ERP and board count travel time differently (neither; agree the figure)",
-    "pm.approach.landscape#r3": "weeks 15 to 26 = 12 weeks count (fencepost, worked-example numbers), now: how to know beforehand a report survives an ERP upgrade (a test run)"
+    "pm.approach.landscape#r3": "weeks 15 to 26 = 12 weeks count (fencepost, worked-example numbers), now: how to know beforehand a report survives an ERP upgrade (a test run)",
+    "pm.run.steerco#r3": "num→mc (all to tap answers, 22 Dec): 90 minutes x 6 people = 9 person-hours typed sum, now: the same kind of sum as a choice with fresh numbers, 8 members reading 15 minutes = 2 person-hours",
+    "pm.run.earned#r0": "num→mc (all to tap answers, 22 Dec): SPI 60/80 = 0.75 typed (a worked-example result), now: SPI 34/40 = 0.85 as a choice",
+    "pm.run.earned#r1": "num→mc (all to tap answers, 22 Dec): CPI 60/75 = 0.8 typed, now: CPI 52/65 = 0.80 as a choice on fresh figures",
+    "pm.run.exception#r0": "num→mc (all to tap answers, 22 Dec): EAC 200/0.8 = 250 typed, now: EAC 240/0.8 = 300 as a choice",
+    "pm.run.exception#r2": "num→mc (all to tap answers, 22 Dec): 3 thousand above the tolerance limit typed, now: the same sum as a choice, 175 - 168 = 7 thousand",
+    "pm.run.scope#r0": "num→mc (all to tap answers, 22 Dec): scope growth 25% typed (a repeat of the worked example), now: what to propose when the agreed scope cannot reach the goal (change it officially)",
+    "pm.run.change#r0": "num→mc (all to tap answers, 22 Dec): 12 of 60 days = 20% typed, now: who decides a small change that moves the end date (mandate)",
+    "pm.run.replan#r0": "num→mc (all to tap answers, 22 Dec): 18/30 = 60% of the reserve typed, now: 10/40 = 25% as a choice",
+    "pm.run.rescope#r0": "num→mc (all to tap answers, 22 Dec): net yield 50 thousand typed, now: the same sum as a choice, 3 x 45 - 65 = 70 thousand",
+    "pm.run.workstreams#r0": "num→mc (all to tap answers, 22 Dec): 8 x 7 / 2 = 28 channels typed (also the pre question), now: 10 people = 45 as a choice",
+    "pm.run.workstreams#r1": "num→mc (all to tap answers, 22 Dec): 450 person-hours typed, now: the same sum as a choice, 8 x 45 minutes x 24 weeks = 144",
+    "pm.run.issues#r2": "num→mc (all to tap answers, 22 Dec): 5 of 20 = 25% past date typed, now: 18 of 30 open = 60% as a choice",
+    "pm.run.tiers#r0": "num→mc (all to tap answers, 22 Dec): 1 + 2 = 3 working days typed (the card states it), now: what is missing when each team decides how long it keeps a problem (an escalation rule with a time limit)",
+    "pm.run.multiparty#r0": "num→mc (all to tap answers, 22 Dec): penalty 6 x 0.5% of 400 = 12 thousand typed, now: the same clause as a choice where the cap applies, 24 thousand"
   }
 }

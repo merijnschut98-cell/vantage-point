@@ -271,8 +271,8 @@ export default {
       recall: [
         {
           q: 'The controller in the steering group will ask what an extra mechanic costs. What do you do in the week before the meeting?',
-          options: ['Talk to the controller on their own first, hear their question and put the amount in the proposal', 'Name the amount in the meeting, if the controller asks for it', 'Email the controller the full budget and expect no more questions in the room', 'Let the sponsor defend the proposal, so you do not have to explain anything'],
-          answer: 'Talk to the controller on their own first, hear their question and put the amount in the proposal',
+          options: ['Talk to the controller alone first, hear their question and put the amount in the proposal', 'Name the amount in the meeting, if the controller asks for it', 'Email the controller the full project budget beforehand, so no questions are left for the room', 'Let the sponsor defend the proposal, so you do not have to explain anything'],
+          answer: 'Talk to the controller alone first, hear their question and put the amount in the proposal',
           why: 'Nemawashi: speak to a member briefly in advance and take their concern, here the cost, into the proposal. Answering only in the room turns the meeting into a surprise.',
         },
         {
@@ -290,12 +290,11 @@ export default {
           why: 'The no-surprises rule: the sponsor hears bad news in advance and in person. Red as the first agenda item is good for the decision, but they would still hear it for the first time in the room; do that after the call.',
         },
         {
-          q: 'Your steering group lasts 90 minutes with six people at the table, the sponsor among them. How many person-hours does one meeting cost, preparation not counted?',
-          number: 9,
-          tolerance: 0.1,
-          unit: 'person-hours',
-          hint: 'Turn the minutes into hours and multiply by the number of people.',
-          why: '90 minutes = 1.5 hours; 1.5 × 6 = 9 person-hours. That is why a good pack in advance pays off.',
+          q: 'Your steering group has eight members and the pack only arrived that morning, so the first 15 minutes go on reading it. How many person-hours does that reading cost?',
+          options: ['8 person-hours', '15 person-hours', '2 person-hours', '120 person-hours'],
+          answer: '2 person-hours',
+          hint: 'Turn the minutes into hours and count everyone who is reading.',
+          why: '15 minutes = 0.25 hour; 8 × 0.25 = 2 person-hours. A pack read beforehand keeps that time for the decisions.',
         },
         {
           q: 'An improvement project has finished the Analyse phase. Who decides whether it moves to Improve, and what is that moment called?',
@@ -463,20 +462,18 @@ export default {
       said: 'What you hear in projects: “We’re at 90%.” For three weeks now.',
       recall: [
         {
-          q: 'After six weeks a project has a planned value of 80,000 euros, an earned value of 60,000 and an actual cost of 75,000. What is the SPI?',
-          number: 0.75,
-          tolerance: 0.01,
-          unit: '',
-          hint: 'The SPI is about the schedule: compare the earned with the planned value and leave the cost out.',
-          why: 'SPI = EV / PV = 60,000 / 80,000 = 0.75: you are behind schedule. The actual cost belongs to the CPI.',
+          q: 'After eight weeks a project has a planned value of 40,000 euros, an earned value of 34,000 and an actual cost of 50,000. What is the SPI?',
+          options: ['1.18', '0.68', '0.80', '0.85'],
+          answer: '0.85',
+          hint: 'The SPI is about the schedule. Which two of the three amounts say something about that?',
+          why: 'SPI = EV / PV = 34,000 / 40,000 = 0.85: you are behind schedule. The actual cost belongs to the CPI.',
         },
         {
-          q: 'With the same figures (PV 80,000, EV 60,000, AC 75,000 euros) the sponsor asks how much budgeted work each euro spent has bought. What is the CPI?',
-          number: 0.8,
-          tolerance: 0.01,
-          unit: '',
-          hint: 'The CPI is about cost: compare the earned value with what has been spent.',
-          why: 'CPI = EV / AC = 60,000 / 75,000 = 0.8: each euro buys 80 cents of budgeted work.',
+          q: 'Another project has a planned value of 40,000 euros, an earned value of 52,000 and an actual cost of 65,000. The sponsor asks how much budgeted work each euro spent has bought. What is the CPI?',
+          options: ['0.80', '1.30', '0.62', '1.25'],
+          answer: '0.80',
+          hint: 'The CPI is about cost: what did the money that was spent deliver?',
+          why: 'CPI = EV / AC = 52,000 / 65,000 = 0.80: each euro buys 80 cents of budgeted work, even though this project is ahead of schedule.',
         },
         {
           q: 'A project reports an SPI of 0.9 and a CPI of 1.1. Which conclusion fits those two figures together?',
@@ -693,12 +690,11 @@ export default {
       said: 'What you hear in projects: “We haven’t gone over yet, so there’s nothing to report.”',
       recall: [
         {
-          q: 'A stage has a budget (BAC) of 200 thousand euros. So far work worth 100 thousand is done (EV) and 125 thousand has been spent (AC). The efficiency stays the same. What forecast (EAC) do you report, in thousands of euros?',
-          number: 250,
-          tolerance: 1,
-          unit: 'thousand euros',
-          hint: 'First work out the CPI from the earned value and the actual cost, then divide the budget by it.',
-          why: 'CPI = 100 / 125 = 0.8; EAC = BAC / CPI = 200 / 0.8 = 250 thousand euros.',
+          q: 'A stage has a budget (BAC) of 240 thousand euros. So far work worth 96 thousand is done (EV) and 120 thousand has been spent (AC). The efficiency stays the same. What forecast (EAC) do you report?',
+          options: ['192 thousand euros', '300 thousand euros', '240 thousand euros', '264 thousand euros'],
+          answer: '300 thousand euros',
+          hint: 'First find out how much work each euro has delivered so far, and carry that through to the whole budget.',
+          why: 'CPI = 96 / 120 = 0.8; EAC = BAC / CPI = 240 / 0.8 = 300 thousand euros. Spending still below the budget does not mean the forecast is.',
         },
         {
           q: 'Your forecast falls outside the cost tolerance and you write an exception report. The project manager wants to keep it short and name only the extra amount. What must not be missing?',
@@ -707,12 +703,11 @@ export default {
           why: 'The steering group must be able to choose; for that it needs cause, consequences, options and a recommendation. The amount alone leaves nothing to choose, an hours or schedule overview is detail.',
         },
         {
-          q: 'A stage has a budget of 120 thousand euros and a cost tolerance of plus 10%. The forecast comes out at 135 thousand. By how many thousand euros is the forecast above the tolerance limit, not above the budget?',
-          number: 3,
-          tolerance: 0.1,
-          unit: 'thousand euros',
-          hint: 'First work out the limit: the budget plus 10%. Subtract it from the forecast.',
-          why: 'Limit = 120 × 1.1 = 132; 135 − 132 = 3 thousand euros above it (15 above the budget).',
+          q: 'A stage has a budget of 160 thousand euros and a cost tolerance of plus 5%. The forecast comes out at 175 thousand. By how much is the forecast above the tolerance limit?',
+          options: ['15 thousand euros', '23 thousand euros', '7 thousand euros', '8 thousand euros'],
+          answer: '7 thousand euros',
+          hint: 'First work out where the limit lies, then compare the forecast with it.',
+          why: 'Limit = 160 × 1.05 = 168; 175 − 168 = 7 thousand euros above it (15 above the budget).',
         },
         {
           q: 'One expensive measurement made the stage 10 thousand euros dearer and that will not happen again. BAC is 200, EV 100 and AC 110, all in thousands of euros. Which forecast (EAC) fits best?',
@@ -914,12 +909,11 @@ export default {
       said: 'What you hear in projects: “It’s just one small extra thing. You’re here anyway, right?”',
       recall: [
         {
-          q: 'Your project is budgeted at 40 consultant days. You say yes to five small requests of two days each and the project is still green. By what percentage of the original 40 days has the scope grown?',
-          number: 25,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'First add up the extra days, then divide by the original 40 and convert to a percentage.',
-          why: '5 × 2 = 10 days; 10 / 40 = 25%.',
+          q: 'A project must cut the time from order to confirmation from five days to two. Its scope is order entry only, but the data shows that most of the waiting is at the credit check. What do you propose?',
+          options: ['Keep working on order entry, since the credit check was not part of what was agreed', 'Look into the credit check on the side and report it to the steering group at the end', 'Ask the steering group to change the scope officially, with a new plan and its cost', 'Agree with the head of the order desk which part of order entry makes way for it'],
+          answer: 'Ask the steering group to change the scope officially, with a new plan and its cost',
+          hint: 'The goal still stands. Can the agreed work reach it?',
+          why: 'With this scope the goal is out of reach, so a change is justified. Then you change it officially, with a new plan, and the steering group decides. Adding it on the side, or swapping work with someone who does not decide, lets the scope move unnoticed.',
         },
         {
           q: 'A department head at the client asks for a substantial extension of the project. Who takes the decision?',
@@ -935,7 +929,7 @@ export default {
         },
         {
           q: 'Your project is green, but you are working on in the evenings. Which sign points most strongly to scope creep?',
-          options: ['The sponsor asks critical questions about progress', 'The team discusses the risks weekly in the team meeting', 'A supplier delivers a week later than agreed', 'New people join your meetings and the goal sentence shifts'],
+          options: ['The sponsor asks critical questions about progress', 'The team discusses the project risks weekly in its team meeting', 'A supplier delivers a week later than agreed', 'New people join your meetings and the goal sentence shifts'],
           answer: 'New people join your meetings and the goal sentence shifts',
           why: 'New stakeholders bring new wishes, and a shifting goal shows the project is changing. Critical questions or weekly risks belong to a healthy project, and a late delivery is an issue, not growth of the scope.',
         },
@@ -1085,12 +1079,11 @@ export default {
       said: 'What you hear in projects: “But that was agreed ages ago? I told you in the canteen.”',
       recall: [
         {
-          q: 'Your project has 60 consultant days. The change log shows three approved changes of 3, 4 and 5 days. By what percentage has the work grown compared with the original budget?',
-          number: 20,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'First add up the days of the three changes and divide that by the original budget.',
-          why: '3 + 4 + 5 = 12 days; 12 / 60 = 20%.',
+          q: 'The mandate: the project manager up to three days of work with no effect on the end date, the sponsor up to 10% of the budget, above that the steering group. A department asks for a one-day training, well within the budget, but it can only be held a week after the planned end. Who decides?',
+          options: ['The project manager, because one day of work stays within the three days agreed', 'The steering group, because moving the end date is more than a sponsor may approve', 'The project manager, because a single day of training hardly costs anything extra', 'The sponsor, because a later end date goes beyond what the project manager decides'],
+          answer: 'The sponsor, because a later end date goes beyond what the project manager decides',
+          hint: 'Check the request against each part of the mandate.',
+          why: 'One day is within three days, but the request moves the end date, so the project manager may not decide. The sponsor may, as it stays within 10% of the budget.',
         },
         {
           q: 'A department asks for an extra line in the pilot. What do you include in the impact analysis?',
@@ -1106,7 +1099,7 @@ export default {
         },
         {
           q: 'You want to spend fifteen minutes a week with the project manager on new change requests. What is the purpose?',
-          options: ['Bundling the requests for the next steering group, so it reviews them together', 'Making a full impact analysis of the requests as they come in', 'Giving client requests priority over those of the team', 'Sorting the requests quickly into yes straight away, analyse first or no straight away'],
+          options: ['Bundling the requests for the next steering group, so that it can weigh them up together', 'Making a full impact analysis of the requests as they come in', 'Giving client requests priority over those of the team', 'Sorting the requests quickly into yes straight away, analyse first or no straight away'],
           answer: 'Sorting the requests quickly into yes straight away, analyse first or no straight away',
           why: 'Triage sorts quickly, so analysis time goes to the requests that deserve it. Bundling leaves requests waiting for weeks, and a full analysis of everything makes the process heavy.',
         },
@@ -1247,12 +1240,11 @@ export default {
       said: 'What you hear in projects: “We’ll just adjust the plan a bit, then we’re back on green.”',
       recall: [
         {
-          q: 'Your 200-thousand-euro project has a 30-thousand contingency reserve and is half done. 18 thousand of the contingency reserve has been used. What percentage of the contingency reserve is gone, to compare with the 50% of work that is done?',
-          number: 60,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Divide the amount used by the whole contingency reserve and convert to a percentage.',
-          why: '18 / 30 = 0.6 = 60%: more than the 50% of work done, an early signal that the reserve is getting too tight.',
+          q: 'Your 300-thousand-euro project has a 40-thousand contingency reserve. With 55% of the work done, 10 thousand of that reserve has been used. What percentage of the contingency reserve is gone?',
+          options: ['3%', '75%', '33%', '25%'],
+          answer: '25%',
+          hint: 'Which amount counts as 100% here?',
+          why: '10 / 40 = 25%: well below the 55% of work done, so the reserve is not running out faster than the work.',
         },
         {
           q: 'The critical path is two weeks behind and there is no money left, but two tasks now in sequence could partly overlap. Which lever fits?',
@@ -1421,12 +1413,11 @@ export default {
       said: 'What you hear in projects: “We’re in so deep now, stopping isn’t an option any more.”',
       recall: [
         {
-          q: 'Finishing costs another 90 thousand euros. The sponsor counts on a return of 70 thousand a year, over two years. 150 thousand has already been spent. What does carrying on still yield net, in thousands of euros?',
-          number: 50,
-          tolerance: 1,
-          unit: 'thousand euros',
-          hint: 'Count only what is still to come: the return over both years minus the cost of finishing.',
-          why: '70 × 2 = 140; 140 − 90 = 50 thousand euros. The 150 already spent does not count.',
+          q: 'Finishing a project costs another 65 thousand euros. The sponsor counts on a return of 45 thousand a year, over three years. 110 thousand has already been spent. What does carrying on still yield net?',
+          options: ['70 thousand euros', '25 thousand euros', '−40 thousand euros', '135 thousand euros'],
+          answer: '70 thousand euros',
+          hint: 'Which amounts still change with the decision?',
+          why: '45 × 3 = 135; 135 − 65 = 70 thousand euros. The 110 already spent does not count.',
         },
         {
           q: 'The sponsor of a warehouse project says: “We have already spent 150 thousand, so we are finishing this.” Where does that reasoning go wrong?',
@@ -1442,7 +1433,7 @@ export default {
         },
         {
           q: 'A warehouse project has used half the budget and the expected saving has halved. Which question do you ask the sponsor in private?',
-          options: ['“Would we start this project today, knowing what we know now?”', '“How much have we already spent, compared with the budget?”', '“Could we still save the project by expanding the team?”', '“Who thought of this project and who has to finish it?”'],
+          options: ['“Would we start this project today, knowing what we know now?”', '“How much of the budget have we already spent, and on which parts?”', '“Could we still save the project by expanding the team?”', '“Who thought of this project and who has to finish it?”'],
           answer: '“Would we start this project today, knowing what we know now?”',
           why: 'That question looks only at the future, without the weight of earlier choices. The spending or expanding the team keep the focus on the past or on carrying on.',
         },
@@ -1620,7 +1611,7 @@ export default {
         },
         {
           q: 'You are starting a project and want a stand-up at the board. What is such a meeting for?',
-          options: ['Checking in fifteen minutes what is done, what is next and what is blocked', 'Discussing the plan for the coming months at length with the whole team', 'Informing the sponsor about the status and the decisions needed', 'Revising the team’s priorities and redistributing the tasks'],
+          options: ['Checking in fifteen minutes what is done, what is next and what is blocked', 'Discussing the plan for the coming months in detail with the whole project team', 'Informing the sponsor about the status and the decisions needed', 'Revising the team’s priorities and redistributing the tasks'],
           answer: 'Checking in fifteen minutes what is done, what is next and what is blocked',
           why: 'Short and often, so blockers surface within days instead of weeks. Planning and decisions belong in the weekly meeting and the steering group.',
         },
@@ -1920,7 +1911,7 @@ export default {
       recall: [
         {
           q: 'Production and maintenance clash over a maintenance stop on line 1. You are looking for production’s interest. Which statement is an interest rather than a position?',
-          options: ['“No maintenance stops on weekdays on line 1.”', '“We need a second line to take over the maintenance.”', '“Four hours per line per week, and I’m not negotiating that.”', '“The Thursday delivery to our biggest customer must not be missed.”'],
+          options: ['“No maintenance stops on weekdays on line 1.”', '“We need a second line to take over the maintenance.”', '“Four hours per line per week, and that is something I am not negotiating.”', '“The Thursday delivery to our biggest customer must not be missed.”'],
           answer: '“The Thursday delivery to our biggest customer must not be missed.”',
           why: 'It says why someone wants something, and that opens other solutions, such as a stop on Monday morning. The other three say what someone wants, not why.',
         },
@@ -2082,20 +2073,18 @@ export default {
       said: 'What you hear in projects: “My workstream is on schedule. If they’re waiting on us, that’s their problem.”',
       recall: [
         {
-          q: 'A project team of 8 people works as one group and everybody can talk to everybody. How many possible communication channels (pairs) are there?',
-          number: 28,
-          tolerance: 0.5,
-          unit: 'channels',
-          hint: 'Use Brooks’ formula: the number of people times one less than that, divided by two.',
-          why: '8 × 7 / 2 = 28 channels. Two workstreams of 4 have only 12 together.',
+          q: 'A project team of 10 people works as one group and everybody can talk to everybody. How many possible communication channels (pairs) are there?',
+          options: ['9 channels', '90 channels', '45 channels', '50 channels'],
+          answer: '45 channels',
+          hint: 'Use Brooks’ formula for the number of pairs.',
+          why: '10 × 9 / 2 = 45 channels. Two workstreams of 5 have only 20 together.',
         },
         {
-          q: 'In the programme ten people meet weekly for an hour and a half, for thirty weeks. How many person-hours does that meeting cost in total?',
-          number: 450,
-          tolerance: 1,
-          unit: 'person-hours',
-          hint: 'Multiply the number of people by the duration per meeting and by the number of weeks.',
-          why: '10 × 1.5 = 15 person-hours a week; 15 × 30 = 450 person-hours.',
+          q: 'In a programme eight people meet weekly for 45 minutes, for 24 weeks. How many person-hours does that meeting cost in total?',
+          options: ['6 person-hours', '18 person-hours', '192 person-hours', '144 person-hours'],
+          answer: '144 person-hours',
+          hint: 'Count the people, the length in hours and the number of weeks.',
+          why: '8 × 0.75 = 6 person-hours a week; 6 × 24 = 144 person-hours.',
         },
         {
           q: 'Your programme has three workstreams and the leads’ meeting lasts 90 minutes with the details of each stream. What should the weekly meeting of the workstream leads mainly be about?',
@@ -2317,12 +2306,11 @@ export default {
           why: 'An issue has one owner with a name; if the whole team owns it, nobody does. Whoever keeps the log is not automatically the owner.',
         },
         {
-          q: 'There are 20 open issues, 5 of which are past their date. What percentage of the open issues is past the date?',
-          number: 25,
-          tolerance: 0.5,
-          unit: '%',
-          hint: 'Divide the number of issues past their date by the total number of open issues.',
-          why: '5 / 20 = 0.25 = 25%. When a quarter is past the date, the log is not working.',
+          q: 'The issue log has 50 lines: 20 are closed and 30 are open. Of the open issues, 18 are past their date. What percentage of the open issues is past the date?',
+          options: ['60%', '18%', '36%', '40%'],
+          answer: '60%',
+          hint: 'Which group is the question about?',
+          why: '18 / 30 = 60%. Closed lines do not count. That is far more than a quarter, so the log is not working.',
         },
         {
           q: 'An issue about access to the new system has been open for three weeks with no new action. Where do you take it now?',
@@ -2644,12 +2632,11 @@ export default {
       said: 'What you hear in projects: “I didn’t want to make a fuss straight away, so I tried a bit longer myself.”',
       recall: [
         {
-          q: 'The project works with the escalation rule: one working day at tier 1, two working days at tier 2. An issue arrives at tier 1 on Monday morning. After how many working days is it at tier 3 at the latest?',
-          number: 3,
-          tolerance: 0.1,
-          unit: 'working days',
-          hint: 'Add up the time an issue may stay at each lower tier before it goes to leadership.',
-          why: '1 + 2 = 3 working days.',
+          q: 'A sponsor says problems reach him weeks late. Every tier already meets daily, but each team decides for itself how long it keeps a problem. What do you change?',
+          options: ['Let the sponsor join the workstream stand-ups, so problems reach him straight away', 'Agree how many working days a problem may stay on each tier before it moves one up', 'Make each tier meeting longer, so more problems are solved on the tier where they are', 'Have each workstream send the sponsor a list of its open problems every Friday'],
+          answer: 'Agree how many working days a problem may stay on each tier before it moves one up',
+          hint: 'The meetings are there. What is missing between them?',
+          why: 'What is missing is an escalation rule: how long a problem may stay on a level. Without a limit each level can try a little longer, and that is how a problem sinks for weeks.',
         },
         {
           q: 'Tier 2 discusses the points that also came up in the stand-ups and the meeting overruns. What is the fix?',
@@ -2665,7 +2652,7 @@ export default {
         },
         {
           q: 'A grid operator has the boards of three workstreams spread over three rooms and escalations take weeks. Which space solves that best?',
-          options: ['An extra stand-up of fifteen minutes, per workstream', 'A shared archive in which the programme’s decisions are kept', 'A second steering group per workstream, with its own sponsor', 'An obeya: one room where all the programme’s boards hang together'],
+          options: ['An extra stand-up of fifteen minutes, per workstream', 'A shared archive in which the programme’s decisions are kept', 'A second steering group for each workstream, with a sponsor of its own', 'An obeya: one room where all the programme’s boards hang together'],
           answer: 'An obeya: one room where all the programme’s boards hang together',
           why: 'An obeya, “big room”, shows everything in one place, so problems surface quickly. Extra meetings or archives do not make problems visible.',
         },
@@ -2813,16 +2800,15 @@ export default {
       said: 'What you hear in projects: “It’s in the contract. Let them sort it out.”',
       recall: [
         {
-          q: 'A contract of 400 thousand euros has a penalty of 0.5% per week late, capped at 10%. The cell is 6 weeks late. How much is the penalty under the clause, before you assess whose fault the delay is, in thousands of euros?',
-          number: 12,
-          tolerance: 0.1,
-          unit: 'thousand euros',
-          hint: 'First work out the total percentage over all weeks, check the cap, and take that share of the contract value.',
-          why: '6 × 0.5% = 3%; 3% of 400 = 12 thousand euros, under the cap of 40.',
+          q: 'A contract of 240 thousand euros has a penalty of 1.5% per week late, capped at 10%. The delivery is 9 weeks late. What is the penalty under the clause, before you assess whose fault the delay is?',
+          options: ['32.4 thousand euros', '24 thousand euros', '3.6 thousand euros', '10 thousand euros'],
+          answer: '24 thousand euros',
+          hint: 'Work out the percentage over all the weeks, then look at what else the clause says.',
+          why: '9 × 1.5% = 13.5%, above the cap of 10%; 10% of 240 = 24 thousand euros.',
         },
         {
           q: 'The production manager wants to call the supplier’s director at every delay. You explain what the escalation matrix is for. Which explanation is best?',
-          options: ['The top managers of both companies talk directly, so decisions come faster', 'It records which party is blamed in case of a penalty, per level', 'Both sides escalate together to their equals, after an agreed time per level', 'It determines how the penalty is calculated and when it starts'],
+          options: ['The top managers of both companies talk to one another directly, so decisions come faster', 'It records which party is blamed in case of a penalty, per level', 'Both sides escalate together to their equals, after an agreed time per level', 'It determines how the penalty is calculated and when it starts'],
           answer: 'Both sides escalate together to their equals, after an agreed time per level',
           why: 'The matrix records who talks to whom at which level and when it goes up, so both sides escalate together and to their equals. A director calling a project manager throws the relationship off balance.',
         },
