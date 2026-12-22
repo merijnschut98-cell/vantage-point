@@ -267,6 +267,9 @@ export function renderLesson(app, params, root) {
       if (stage === 'pre') return pre > 0 ? () => { pre -= 1; draw(); } : null;
       if (stage === 'check') return () => { stage = 'read'; item = partItems(pi).length - 1; draw(); };
       if (item > 0) return () => { item -= 1; draw(); };
+      // The first read card goes back to the last guess, only when it was made in this visit: it shows the kept guess.
+      const lastPre = (lesson.pre || []).length - 1;
+      if (pi === 0 && guesses[lastPre] != null) return () => { stage = 'pre'; pre = lastPre; draw(); };
       return null;
     };
     const partBackBtn = () => {

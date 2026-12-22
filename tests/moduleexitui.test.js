@@ -108,3 +108,23 @@ test('module screen: continue, every path stop, the topic test stop and the leve
   assert.ok(calls.some(([s, p]) => s === 'test' && /\/topic\//.test(p.testId)), 'the topic test stop under the flag');
   assert.equal(root.querySelector('.check-btn'), null, 'no module check entry: the final test replaced it');
 });
+
+test('module screen: one filled button while the look back shows; Verder is quiet, and filled again after Later', () => {
+  const meta = MODULES.find((m) => m.id === 'eng.flow');
+  const state = defaultState();
+  state.courses.eng.lessons = Object.fromEntries(meta.topics.map((x) => [x.levels[0], { passed: 1 }]));
+  const { app } = fakeApp({ state });
+  const draw = () => { const root = document.createElement('div'); renderModule(app, { subject: 'eng', moduleId: 'eng.flow' }, root); return root; };
+  const filled = (root) => [...root.querySelectorAll('.btn-primary')];
+  const root = draw();
+  const cont = root.querySelector('.module-continue');
+  assert.deepEqual(filled(root), [root.querySelector('.look-back-open')]);
+  assert.ok(cont.classList.contains('btn-quiet'));
+  root.querySelector('.look-back-later').click();
+  assert.equal(root.querySelector('.look-back'), null);
+  assert.deepEqual(filled(root), [cont]);
+  assert.ok(!cont.classList.contains('btn-quiet'));
+  // the sheet shows once: the next visit has the filled Verder at once
+  const again = draw();
+  assert.deepEqual(filled(again), [again.querySelector('.module-continue')]);
+});
