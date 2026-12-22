@@ -100,10 +100,10 @@ export default {
           "options": [
             "“The price must come down 10% before we sign anything”",
             "“We need the final report on our desk by Friday, before twelve o’clock”",
-            "Being able to show a saving to the board before the budget round",
+            "“Our board has to see a saving from us before the budget round”",
             "“The price of a second phase must come down as well”"
           ],
-          "answer": "Being able to show a saving to the board before the budget round",
+          "answer": "“Our board has to see a saving from us before the budget round”",
           "why": "It is the reason behind a demand. The other three are demands, which can only be accepted or refused."
         },
         {
@@ -321,11 +321,11 @@ export default {
           "q": "What is the ZOPA?",
           "options": [
             "Your opening offer minus your own walk-away point, in euros",
-            "The range between your walk-away point and theirs",
+            "The range between your own walk-away point and the other side’s",
             "The average of both opening offers, which is where most deals end",
             "The time that is left before the deadline both sides agreed on"
           ],
-          "answer": "The range between your walk-away point and theirs",
+          "answer": "The range between your own walk-away point and the other side’s",
           "why": "Any deal inside it is better for both sides than walking away. Outside it, one side is better off without a deal."
         },
         {
@@ -3311,16 +3311,16 @@ export default {
           "why": "Those are not matters of taste. Everything else is his call once you have made your case."
         },
         {
-          "q": "Of 150 late orders in the last 12 weeks, 96 started late because a machine was down. You want to give this as your fact. What share of the late orders is it?",
+          "q": "In a project meeting you said the go-live date looks hard to reach. The director answers sharply, in front of her team: “That date stands. We have planned this carefully.” How do you respond?",
           "options": [
-            "36%",
-            "39%",
-            "64%",
-            "96%"
+            "Answer louder and faster, and run through your data to show that you are sure",
+            "Answer slowly and quietly, and say that her date cannot be met with this plan",
+            "Answer slowly and quietly, and ask what she is counting on to meet that date",
+            "Answer with a quick apology, and say that you will not bring the date up again"
           ],
-          "answer": "64%",
-          "hint": "Decide first what counts as the whole.",
-          "why": "96 / 150 = 0.64, so 64% of the late orders."
+          "answer": "Answer slowly and quietly, and ask what she is counting on to meet that date",
+          "hint": "Picture how this feels for her while her team is watching.",
+          "why": "Calm reads as confident, and a question lets her take in your concern without losing face in front of her team. A verdict, even a quiet one, pushes her to defend the date."
         },
         {
           "q": "You refute the director with hard numbers in the steering committee, in front of everyone. The numbers are right. What is the risk?",

@@ -100,10 +100,10 @@ export default {
           "options": [
             "“De prijs moet 10% omlaag voordat we iets tekenen”",
             "“We moeten het eindrapport vrijdag vóór twaalf uur op ons bureau hebben”",
-            "Een besparing kunnen tonen aan de directie vóór de begroting",
+            "“Vóór de begroting moet de directie een besparing van ons zien”",
             "“Ook de prijs van een tweede fase moet omlaag”"
           ],
-          "answer": "Een besparing kunnen tonen aan de directie vóór de begroting",
+          "answer": "“Vóór de begroting moet de directie een besparing van ons zien”",
           "why": "Dat is de reden achter een eis. De andere drie zijn eisen, en die kun je alleen accepteren of weigeren."
         },
         {
@@ -3311,16 +3311,16 @@ export default {
           "why": "Dat zijn geen smaakkwesties. Al het andere is zijn beslissing, als jij je punt hebt gemaakt."
         },
         {
-          "q": "Van 150 te late orders in de laatste 12 weken startten er 96 te laat omdat een machine in storing stond. Je wilt dit als feit noemen. Welk deel van de te late orders is het?",
+          "q": "In een projectoverleg zei je dat de livegangdatum moeilijk haalbaar lijkt. De directeur reageert scherp, waar haar team bij zit: “Die datum staat. We hebben dit goed gepland.” Hoe reageer je?",
           "options": [
-            "36%",
-            "39%",
-            "64%",
-            "96%"
+            "Harder en sneller antwoorden, en door je data heen lopen om zekerheid te tonen",
+            "Rustig en zacht antwoorden, en zeggen dat haar datum met dit plan niet lukt",
+            "Rustig en zacht antwoorden, en vragen waar ze op rekent om die datum te halen",
+            "Snel je excuses aanbieden, en beloven dat je niet meer op de datum terugkomt"
           ],
-          "answer": "64%",
-          "hint": "Bepaal eerst wat hier het geheel is.",
-          "why": "96 / 150 = 0,64, dus 64% van de te late orders."
+          "answer": "Rustig en zacht antwoorden, en vragen waar ze op rekent om die datum te halen",
+          "hint": "Bedenk hoe dit voor haar voelt nu haar team meekijkt.",
+          "why": "Kalmte komt over als zelfvertrouwen, en door een vraag kan ze je zorg opnemen zonder gezichtsverlies bij haar team. Een oordeel, ook zacht uitgesproken, zet haar ertoe aan de datum te verdedigen."
         },
         {
           "q": "Je weerlegt de directeur in de stuurgroep met harde cijfers, voor het oog van iedereen. De cijfers kloppen. Wat is het risico?",
