@@ -860,3 +860,4 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | review rhythm, behaviour, conversation | opus | 44 | 5 min | 309k | 12 important findings, exact text |
 | 2026-12-22 | re-review security T10 | opus | 4 | 1 min | 214k | approved |
 | 2026-12-22 | re-review bank eng | sonnet | 10 | 1 min | 139k | 4 wording points |
+| 2026-12-22 | review lesson end extras (figure, said line) | opus | 6 | 1 min | 115k | approved, 1 nit taken |
