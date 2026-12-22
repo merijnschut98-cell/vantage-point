@@ -1,7 +1,10 @@
 -- Sync: one row of progress per signed-in learner. Recorded from the live database, 21 Dec 2026.
 -- Additive only: creates what is missing. Nothing existing is altered, dropped or
 -- deleted, and nothing here deletes a row. Safe to run twice. On the live database it changes nothing.
--- Compared with the live database on: NOT YET (integrator fills this in)
+-- Compared with the live database on: 22 Dec 2026 (check file: hard_stops_pass true, 1 row, 64,900 bytes).
+-- Live also has: the foreign key ON DELETE CASCADE (an account deleted in Auth takes its row along),
+-- no default on state, and trigger progress_touch (BEFORE INSERT OR UPDATE, touch_progress()) that sets
+-- updated_at. The trigger is not created here; it exists live and this file does not touch it.
 --
 -- pg_policies prints the source expression ((select auth.uid()) = user_id) as
 -- (( SELECT auth.uid() AS uid) = user_id); supabase/checks/progress.sql expects that form.
@@ -9,8 +12,8 @@
 -- Row level security gives anon zero rows: no policy here is for anon. Nothing is granted or revoked.
 
 create table if not exists public.progress (
-  user_id uuid primary key references auth.users (id),
-  state jsonb not null default '{}'::jsonb,
+  user_id uuid primary key references auth.users (id) on delete cascade,
+  state jsonb not null,
   updated_at timestamptz not null default now()
 );
 
