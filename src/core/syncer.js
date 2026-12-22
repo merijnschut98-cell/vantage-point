@@ -11,9 +11,13 @@ export const CODE_WINDOW_MS = 3600000;
 export function createSyncer({ cloud, getState, setState, now = Date.now, schedule = setTimeout, cancel = clearTimeout, onAuthLost = () => {}, onAccount = () => {} }) {
   let running = null;
   let timer = null;
+  // True only while the last sync succeeded and no new one has started: only
+  // then is it safe to push without a pull first.
+  let inStep = false;
   const st = { lastSync: null, error: null };
 
   async function run() {
+    inStep = false;
     const pulled = await cloud.pull();
     if (!pulled.ok) {
       st.error = pulled.error;
@@ -30,6 +34,7 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
       if (pushed.error === 'account') onAccount(pushed.email);
       return pushed;
     }
+    inStep = true;
     st.lastSync = now();
     st.error = null;
     return { ok: true, changed };
@@ -49,6 +54,12 @@ export function createSyncer({ cloud, getState, setState, now = Date.now, schedu
         timer = null;
         await this.syncNow();
       }, PUSH_DELAY);
+    },
+    // The app goes to the background: one last push, with no pull, so only
+    // when in step. A skipped push loses nothing: the state is saved on the
+    // device and the next sync merges it.
+    leaving() {
+      return inStep ? cloud.push(getState()) : Promise.resolve(null);
     },
     status: () => ({ ...st }),
   };

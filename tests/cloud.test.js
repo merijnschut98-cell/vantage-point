@@ -121,6 +121,19 @@ test('without a session nothing is sent; errors come back as ok:false, never thr
   assert.equal((await broken.pull()).ok, false);
 });
 
+// A refresh that failed for lack of network leaves no session in the answer,
+// but the device is still signed in: 'auth' would turn sync off.
+test('a session that could not be refreshed is a network error, a refused one is auth', async () => {
+  for (const [name, expected] of [['AuthRetryableFetchError', 'network'], ['AuthApiError', 'auth']]) {
+    const fake = fakeSupabase();
+    fake.auth.getSession = async () => ({ data: { session: null }, error: { name, message: 'x' } });
+    const cloud = cloudWith(fake);
+    assert.equal((await cloud.pull()).error, expected, name);
+    assert.equal((await cloud.push({ settings: {} })).error, expected, name);
+    assert.equal(fake.calls.length, 0);
+  }
+});
+
 test('an invalid email is refused before any request', async () => {
   const fake = fakeSupabase({ user: null });
   assert.equal((await cloudWith(fake).signIn('not-an-email')).ok, false);
