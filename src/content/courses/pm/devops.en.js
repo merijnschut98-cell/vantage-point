@@ -104,11 +104,16 @@ export default {
       said: 'What you hear from an IT manager: “Every release here is a weekend job with pizza and sweat. That’s why we only do four a year.”',
       recall: [
         {
-          q: 'A pipeline has a build of 2 minutes, tests of 9 minutes and installation on the test environment of 4 minutes. How many minutes does it take from commit to test environment, if there is no waiting time?',
-          number: 15,
-          tolerance: 0.5,
-          unit: 'minutes',
-          why: '2 + 9 + 4 = 15 minutes. The steps follow each other, so you add the times.',
+          q: 'A version has passed its tests on the test environment. On Friday a developer proposes to build the code again for the real systems, so that the latest small edits come along. What do you say?',
+          options: [
+            'Agree: the build step turns the latest code into software that will run',
+            'Agree: the package passed its tests this week, so that covers small edits too',
+            'Refuse: that new build makes a different package, one that nobody has tested',
+            'Refuse: a Friday is a bad day for a new build, so those edits wait till Monday',
+          ],
+          answer: 'Refuse: that new build makes a different package, one that nobody has tested',
+          hint: 'Which thing did the tests actually look at?',
+          why: 'A new build from newer code is a new package. Test results belong to the package that was tested, so the edits go through the belt first.',
         },
         {
           q: 'What happens in a pipeline when an automated test fails?',
@@ -319,11 +324,16 @@ export default {
       said: 'What a tester says: “That test is just flaky, hit re-run again. It usually passes then.”',
       recall: [
         {
-          q: 'A pipeline has 30 end-to-end tests (tests that replay a whole action) of 30 seconds each. How many minutes do they take together, if they run one after the other?',
-          number: 15,
-          tolerance: 0.5,
-          unit: 'minutes',
-          why: '30 × 30 seconds = 900 seconds. 900 / 60 = 15 minutes.',
+          q: 'A colleague checked the best-before date function by hand when it was written, and it was right. Months later someone edits the code around it. What does a unit test for that function add in the pipeline?',
+          options: [
+            'Little: the function was checked at the time and was found to be right',
+            'A lot: a wrong date shows up at this edit, before it reaches a label',
+            'Little: edits around a function leave its outcome the way it was before',
+            'A lot: it shows that label printer and database still work together',
+          ],
+          answer: 'A lot: a wrong date shows up at this edit, before it reaches a label',
+          hint: 'What can happen between the day of the check and today?',
+          why: 'A check by hand says something about that day only. The unit test repeats it at each change, so a side effect of an edit is caught straight away.',
         },
         {
           q: 'What does an integration test check?',
@@ -545,11 +555,16 @@ export default {
       said: 'What you hear from a developer: “I only merge when my feature is completely done, otherwise I break the trunk.”',
       recall: [
         {
-          q: 'A team of 10 developers has 200 working days per 4 weeks. Every 4 weeks merge conflicts cost 18 developer days. What percentage of the capacity is that, rounded to whole percent?',
-          number: 9,
-          tolerance: 0.6,
-          unit: '%',
-          why: '18 / 200 = 0.09, so 9% of the capacity goes into merging.',
+          q: 'A developer’s branch is four weeks old. She says merging it will be easy, because she changed only a few lines. How do you judge that?',
+          options: [
+            'She is right, since merge conflicts come from large changes on a branch',
+            'She is right, since version control fits her lines into the trunk by itself',
+            'She is wrong, since lines that sit on a branch for weeks turn stale by themselves',
+            'She is wrong, since it also hangs on what others did in the trunk meanwhile',
+          ],
+          answer: 'She is wrong, since it also hangs on what others did in the trunk meanwhile',
+          hint: 'Think about what her estimate leaves out.',
+          why: 'The size of your own change is only half the story. The longer the branch lives, the more others have changed in the trunk, possibly in exactly your lines.',
         },
         {
           q: 'A team says it does continuous integration. Which description really fits that way of working?',
@@ -1032,11 +1047,16 @@ export default {
       said: 'What an IT manager says: “We hit every deadline, so why would I track DORA numbers?”',
       recall: [
         {
-          q: 'A team did 12 deployments to production; 3 of them had to be rolled back at once. What is the change fail rate?',
-          number: 25,
-          tolerance: 0.5,
-          unit: '%',
-          why: '3 / 12 = 0.25, so 25% of the deployments needed immediate intervention.',
+          q: 'In one week a deployment broke the order screen and the team rolled it back. Two days later the internet provider had an outage and no orders came in. What counts towards failed deployment recovery time?',
+          options: [
+            'The order screen outage, since it followed from something the team put live',
+            'The provider outage, since users could not place orders during that time',
+            'Both outages, since the team had to act both times to get orders back',
+            'Neither outage, since a change that the team rolls back no longer counts as failed',
+          ],
+          answer: 'The order screen outage, since it followed from something the team put live',
+          hint: 'Ask where each outage came from.',
+          why: 'The metric covers recovery from the team’s own deployments that went wrong. A rollback is such a recovery; an outage at a provider is not caused by a deployment.',
         },
         {
           q: 'What does change lead time measure according to DORA?',
@@ -1265,11 +1285,16 @@ export default {
       said: 'What you hear in a meeting: “Our average lead time is over three days, so we’re slow.” And then it turns out to be one change that waited two weeks for a signature.',
       recall: [
         {
-          q: 'A team did 40 deployments in 4 weeks; 6 had to be rolled back at once. What is the change fail rate?',
-          number: 15,
-          tolerance: 0.5,
-          unit: '%',
-          why: '6 / 40 = 0.15, so 15%.',
+          q: 'A team often repairs a broken deployment after a quick message in the group chat, and nobody opens an incident. What happens to the change fail rate you read from the systems?',
+          options: [
+            'It looks better than it is, since the system counts a failure when its repair took long',
+            'It looks better than it is, since repairs missing from the system are not counted',
+            'It stays right, since the pipeline itself keeps a record of which deployments broke',
+            'It stays right, since a deployment that is repaired quickly has not failed',
+          ],
+          answer: 'It looks better than it is, since repairs missing from the system are not counted',
+          hint: 'Where do the figures about failures come from?',
+          why: 'Failures are read from the incident system. What is never reported there is missing from the count, however well the pipeline records the deployments.',
         },
         {
           q: 'Why do you prefer the median to the average for lead times?',
@@ -1734,11 +1759,16 @@ export default {
       said: 'What a director says: “Fine, those DORA numbers. Then I’ll set a target per team and whoever hits it gets a bonus.”',
       recall: [
         {
-          q: 'A change takes 27 working days from commit to production, of which 21 days in a queue for a check. What percentage of the lead time is waiting for that check, rounded to whole percent?',
-          number: 78,
-          tolerance: 1,
-          unit: '%',
-          why: '21 / 27 = 0.78, so about 78% of the lead time sits in that one queue.',
+          q: 'A team is proud that it installs in an hour. Customers complain that a change takes weeks, and management offers money for a still faster install. What do you propose?',
+          options: [
+            'Pay for the faster install, since that step is what puts a change in front of users',
+            'Pay for a faster build, since a change has to pass the build before anything else',
+            'First follow a few changes from commit to live, as the time may sit between steps',
+            'Time the install script line by line first, since the team knows that work well',
+          ],
+          answer: 'First follow a few changes from commit to live, as the time may sit between steps',
+          hint: 'Where do you know the time goes, and where do you only assume it?',
+          why: 'A faster step only helps when the chain waits on it. Following changes from commit to live shows where the weeks go before any money is spent.',
         },
         {
           q: 'A team talks about the capabilities of DORA. What does DORA mean by that?',
@@ -2187,11 +2217,16 @@ export default {
       said: 'What you hear in a steering group: “Can we already switch on the new screen for one line, to see what the operators think?” The answer with flags: “Yes, tomorrow.”',
       recall: [
         {
-          q: 'A system has 10 feature flags that can each be on or off. How many combinations are there in theory?',
-          number: 1024,
-          tolerance: 0.5,
-          unit: 'combinations',
-          why: 'Each flag doubles the number: 2 to the power 10 = 1,024. That is why temporary flags should get an end date.',
+          q: 'A system has a handful of feature flags. For a new one, a tester plans a single test: the new flag on, with the others as they are today. What do you say?',
+          options: [
+            'Enough, since a flag switches its own code and leaves the other flags alone',
+            'Enough, as long as the new flag gets an end date when the team creates it',
+            'Too little, since the full set of flag mixes has to be tested before release',
+            'Too little, since with other flags set differently it may act differently',
+          ],
+          answer: 'Too little, since with other flags set differently it may act differently',
+          hint: 'How many situations can the new code end up in?',
+          why: 'Flags can influence each other. One test shows one combination, while the number of possible combinations doubles with the new flag, so pick the risky ones to test.',
         },
         {
           q: 'What is the difference between a deploy and a release?',
@@ -2421,11 +2456,16 @@ export default {
       said: 'What you hear from an IT architect: “Canary? With thirty users that’s one canary. You learn nothing from it.”',
       recall: [
         {
-          q: 'A portal has 5,000 users. A canary release starts at 2%. How many users get the new version first?',
-          number: 100,
-          tolerance: 0.5,
-          unit: 'users',
-          why: '2% of 5,000 = 0.02 × 5,000 = 100 users. If it goes wrong, it only hits them.',
+          q: 'An hour into a canary release, the group on the new version reports some errors. Before you call the new version faulty, what do you set those errors against?',
+          options: [
+            'The errors that showed up in the test environment during last week',
+            'The errors that users on the old version ran into during that same hour',
+            'The errors that the whole company reported on an ordinary day last month',
+            'The errors that the old version gave in its very first hour last month',
+          ],
+          answer: 'The errors that users on the old version ran into during that same hour',
+          hint: 'What would tell you that these errors are new?',
+          why: 'A canary works by comparing old and new under the same conditions. If the old version shows the same errors in that hour, the cause lies elsewhere.',
         },
         {
           q: 'A team chooses blue-green deployment over a rolling update. What is the biggest advantage of that?',
@@ -2886,12 +2926,16 @@ export default {
       said: 'What you hear on the floor: “Just call the helpdesk again, they’ll switch it off and on. They’ve been doing that for a year.”',
       recall: [
         {
-          q: 'A scanner fails every other week, for two years. How many incidents is that in total?',
-          number: 52,
-          tolerance: 0.5,
-          unit: 'incidents',
-          hint: 'Count the failures per year, then multiply by the number of years.',
-          why: 'Every other week is 26 a year, and 26 × 2 years = 52 incidents. Possibly all from the same single problem.',
+          q: 'The order server crashed last week and a restart fixed it; it has not happened since. A colleague says there is nothing for problem management, as a problem needs repeated outages. Your view?',
+          options: [
+            'Right, since a single outage is an incident that ends at the restart',
+            'Right, since problem management starts at the third report',
+            'Wrong, since an outage is in itself a problem and needs its own file',
+            'Wrong, since a crash that nobody can explain yet may come back',
+          ],
+          answer: 'Wrong, since a crash that nobody can explain yet may come back',
+          hint: 'What did the restart settle, and what did it leave open?',
+          why: 'One incident is enough to open a problem when its cause is unknown and it could return. The restart restored service but explained nothing.',
         },
         {
           q: 'What is a problem in ITIL?',
@@ -3102,11 +3146,16 @@ export default {
       said: 'What you hear from a plant manager: “According to the report they meet the SLA every month. So why does my line keep stopping?”',
       recall: [
         {
-          q: 'A service has 99.95% availability over two months of 60 days together (1,440 hours). How many minutes may it be down, rounded to whole minutes?',
-          number: 43,
-          tolerance: 0.6,
-          unit: 'minutes',
-          why: '0.05% of 1,440 hours = 0.72 hours. 0.72 × 60 = 43.2 minutes, rounded 43.',
+          q: 'A supplier promises 99.7% availability, measured over a quarter of 90 days, for a plant that runs 24 hours a day. About how much outage does that allow in the quarter?',
+          options: [
+            'About 2.2 hours',
+            'About 4.3 hours',
+            'About 6.5 hours',
+            'About 64.8 hours',
+          ],
+          answer: 'About 6.5 hours',
+          hint: 'First work out how many hours the period has.',
+          why: '90 days × 24 hours = 2,160 hours. 0.3% of that is 0.003 × 2,160 = 6.48, so about 6.5 hours.',
         },
         {
           q: 'What is the difference between response time and resolution time?',
@@ -3339,11 +3388,16 @@ export default {
       said: 'What you hear after an outage: “Jan did that update, so Jan messed it up.” And a week later: “Jan doesn’t report anything any more.”',
       recall: [
         {
-          q: 'An outage started at 13:40 and everything worked again at 16:40. How many minutes did the outage last?',
-          number: 180,
-          tolerance: 0.5,
-          unit: 'minutes',
-          why: 'From 13:40 to 16:40 is 3 hours, and 3 × 60 = 180 minutes.',
+          q: 'In a post-mortem the 5 Whys end at a full disk. The timeline also shows that the warning went to a mailbox nobody reads. A colleague says: we have the root cause, so we can close. Your answer?',
+          options: [
+            'Keep going, since the unread warning let it happen too and needs an action',
+            'Close it, since the chain of whys ended at something the team can change',
+            'Keep going, since the first cause that a team finds is seldom the real one',
+            'Close it, since the unread warning did not fill the disk and is a side issue',
+          ],
+          answer: 'Keep going, since the unread warning let it happen too and needs an action',
+          hint: 'What would it take to stop the same outage from happening again?',
+          why: 'Big outages often have more than one contributing cause. Fixing the disk alone leaves the next warning unread.',
         },
         {
           q: 'A team holds a blameless post-mortem after a major outage. What does that mean?',
@@ -3562,11 +3616,16 @@ export default {
       said: 'What you hear at a CAB: “It’s just a printer. Why do I have to wait a week for that?”',
       recall: [
         {
-          q: 'Of 90 changes in a quarter, 60 are routine with low risk. What percentage is that, rounded to whole percent?',
-          number: 67,
-          tolerance: 1,
-          unit: '%',
-          why: '60 / 90 = 0.667, so about 67%: two thirds of all changes could go ahead without a meeting.',
+          q: 'A weekly tweak to the control software of a filling machine has twice stopped the line. A colleague wants to make it a standard change, because it happens so often. What is your view?',
+          options: [
+            'Agree: a change that is made weekly is routine, and the team knows its risks',
+            'Agree: the line was soon running again, so those stops count as low risk',
+            'Disagree: a standard change has to be safe, and this one has not shown that yet',
+            'Disagree: a change to machine software belongs in the meeting, however safe it is',
+          ],
+          answer: 'Disagree: a standard change has to be safe, and this one has not shown that yet',
+          hint: 'What earns a change the right to skip the meeting?',
+          why: 'Frequent is not the same as low risk. A change that has stopped the line needs safety nets and a good record before it can be pre-approved.',
         },
         {
           q: 'A team wants to let more changes go ahead without a meeting. What is a standard change in ITIL 4?',
