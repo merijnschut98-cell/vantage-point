@@ -591,12 +591,16 @@ export default {
         "lesson": "pm.measure.flowbasics",
         "quote": "Als 90 van de 100 aanvragen de controle meteen halen, is de FPY van die stap 90%."
       },
-      "q": "Een inpakbalie maakt 200 pakketten klaar. Er gaan er 170 in één keer goed weg; bij de andere 30 moet het etiket of de inhoud worden gecorrigeerd. Wat is de first pass yield van het inpakken, in procent?",
-      "number": 85,
-      "tolerance": 0.1,
-      "unit": "%",
-      "why": "170 ÷ 200 = 0,85, dus 85%. De 30 gecorrigeerde pakketten zijn het verborgen herwerk.",
-      "hint": "Deel de pakketten die meteen goed waren door alle pakketten."
+      "kind": "mc",
+      "q": "Van 200 pakketten bij een inpakbalie gaan er 146 meteen goed weg, worden er 30 aan de balie gecorrigeerd en doorgestuurd, en komen er 24 terug van de koerier en gaan daarna alsnog goed weg. Wat is de first pass yield van het inpakken?",
+      "options": [
+        "27%",
+        "58%",
+        "73%",
+        "88%"
+      ],
+      "answer": "73%",
+      "why": "Alleen de 146 die meteen goed zijn tellen: 146 ÷ 200 = 73%. 27% is het deel dat herwerk nodig had, bij 58% trek je de gecorrigeerde nog een keer af en bij 88% tel je ze als in één keer goed."
     },
     {
       "id": "b24",
@@ -607,12 +611,16 @@ export default {
         "lesson": "pm.measure.little",
         "quote": "Met 120 openstaande aanvragen en 30 afgerond per week is de doorlooptijd 120 ÷ 30 = 4 weken."
       },
-      "q": "Een team heeft 90 openstaande aanvragen en maakt er 15 per week af. Wat is volgens de wet van Little de gemiddelde doorlooptijd, in weken?",
-      "number": 6,
-      "tolerance": 0.05,
-      "unit": "weken",
-      "why": "Doorlooptijd = onderhanden werk ÷ throughput = 90 ÷ 15 = 6 weken.",
-      "hint": "Deel de openstaande aanvragen door de wekelijkse throughput."
+      "kind": "mc",
+      "q": "Een team heeft 100 openstaande aanvragen van type A en maakt er 4 van type A per week af. Van type B staan er 80 open en maakt het er 16 per week af. Hoe lang duurt een aanvraag van type A volgens de wet van Little gemiddeld?",
+      "options": [
+        "5 weken",
+        "9 weken",
+        "25 weken",
+        "45 weken"
+      ],
+      "answer": "25 weken",
+      "why": "Open en afgerond moeten dezelfde items tellen: 100 ÷ 4 = 25 weken. 5 weken is type B, 9 weken haalt de twee typen door elkaar (180 ÷ 20) en bij 45 weken deel je alle openstaande aanvragen door het tempo van type A."
     },
     {
       "id": "b25",
@@ -805,17 +813,21 @@ export default {
       "id": "b34",
       "topic": "trust",
       "level": 2,
-      "variant": "pm.measure.agree#r0",
+      "variant": "pm.measure.agree#r1",
       "source": {
         "lesson": "pm.measure.agree",
         "quote": "Tel de overeenstemming: 17 van de 20 gelijk is 85%."
       },
-      "q": "Twee inspecteurs beoordelen dezelfde 50 foto’s van beschadigde pakketten als licht of zwaar. Bij 43 ervan geven ze hetzelfde oordeel. Wat is de overeenstemming, in procent?",
-      "number": 86,
-      "tolerance": 0.1,
-      "unit": "%",
-      "why": "43 ÷ 50 = 0,86, dus 86%. Bekijk de 7 foto’s die ze verschillend beoordeelden om de definities van licht en zwaar scherper te maken.",
-      "hint": "Deel de foto’s waarover ze het eens zijn door alle foto’s."
+      "kind": "mc",
+      "q": "Twee inspecteurs beoordelen foto’s van beschadigde pakketten als licht of zwaar. Eerst geven ze bij 31 van de 50 foto’s hetzelfde oordeel. Na het aanscherpen van de definities zijn ze het bij 44 van de 50 nieuwe foto’s eens. Met hoeveel procentpunt is de overeenstemming gestegen?",
+      "options": [
+        "13 procentpunt",
+        "26 procentpunt",
+        "42 procentpunt",
+        "88 procentpunt"
+      ],
+      "answer": "26 procentpunt",
+      "why": "31 ÷ 50 = 62% en 44 ÷ 50 = 88%, een stijging van 26 procentpunt. 13 telt de extra foto’s, 42 is de relatieve toename en 88 is het nieuwe niveau, niet de stijging."
     },
     {
       "id": "b35",
