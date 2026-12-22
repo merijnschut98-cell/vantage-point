@@ -816,3 +816,10 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | eng.industry40 deck-ready + fix | sonnet | 34 | 26 min | 199k | approved after 1 round |
 | 2026-12-22 | eng.cyber deck-ready + fix | sonnet | 41 | 27 min | 194k | approved after 1 round |
 | 2026-12-22 | eng.gridplanning deck-ready + 2 fixes | sonnet | 30 | 31 min | 199k | approved after 2 rounds |
+| 2026-12-22 | pm.stuck deck-ready + minors | sonnet | 26 | 24 min | 170k | approved |
+| 2026-12-22 | pm.scaled deck-ready + fix | sonnet | 26 | 21 min | 190k | approved after 1 round |
+| 2026-12-22 | pm.land deck-ready + fix | sonnet | 27 | 37 min | 203k | approved after 1 round |
+| 2026-12-22 | pm.lead+outside deck-ready + fix | sonnet | 37 | 50 min | 245k | approved after 1 round |
+| 2026-12-22 | pm.negotiate deck-ready + 2 fixes | sonnet | 33 | 47 min | 210k | approved; nl wording finished by integrator |
+| 2026-12-22 | eng.gridbasics deck-ready + fix | sonnet | 35 | 57 min | 249k | approved after 1 round |
+| 2026-12-22 | pm.intake deck-ready + fix | sonnet | 36 | 29 min | 211k | approved; last wording by integrator |
