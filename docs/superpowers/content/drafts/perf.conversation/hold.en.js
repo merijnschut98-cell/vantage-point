@@ -48,7 +48,7 @@ export default {
             'Think of a parcel. “It will arrive soon” does not help. “Thursday at your front door” does, because you know where to look.',
             'Think of a birthday cake. If two people were meant to get it, you end up with none or two. One person, one day, and it is there.',
           ],
-          ask: ['r1', 'c1', 'c2'],
+          ask: ['r1', 'c2', 'c3'],
         },
         {
           id: 'arrange',
@@ -65,7 +65,7 @@ export default {
             'Think of arranging a day out. One person makes sure there is a bus, but does not drive it himself.',
             'Think of a leaking tap in your rented house. You make sure it gets fixed; the plumber does the actual work.',
           ],
-          ask: ['r2', 'c0', 'c3'],
+          ask: ['r2', 'c0', 'c1'],
         },
         {
           id: 'example',
@@ -92,10 +92,10 @@ export default {
           why: 'A list entry gives no owner yet. Taking it yourself means the consultant does the crew’s work. Postponing leaves it lying.',
         },
         {
-          q: 'The board says: “Sara and Mark: check pumps, this week.” What do you change first?',
-          options: ['Add a third name for the pumps', 'Spell out the word “pumps” and add the types to the action', 'Move the action to the top of the board so that the crew sees it', 'Pick one name, a day and what will be there to see'],
-          answer: 'Pick one name, a day and what will be there to see',
-          why: 'With two names each waits for the other. Listing the types or moving it up does not change who starts or when.',
+          q: 'The board says: “Sara and Mark: check pumps, this week.” Which line is better?',
+          options: ['“Sara and Mark: look at the pumps together, done by Friday.”', '“Crew: check pumps, Friday, result on the board.”', '“Sara: check pumps, this week, as soon as it is quiet.”', '“Sara: check pumps, Friday, result on the board.”'],
+          answer: '“Sara: check pumps, Friday, result on the board.”',
+          why: 'With two names or with “crew” each can wait for another. “As soon as it is quiet” does not say when you look.',
         },
         {
           q: 'Kees says: “I can’t own it, I can’t fix that pump myself.” What do you say?',
@@ -145,7 +145,7 @@ export default {
       situation: {
         scene: 'As a junior consultant you sit in on the daily meeting of a maintenance crew. Team lead Ingrid closes with: “That rattling fan, we’ll look into it.” Nobody writes anything down.',
         ask: 'What do you say?',
-        model: '“Before we finish: who makes sure someone looks at that fan, and what will be there on Thursday?” I look at Ingrid, she shares out the work. If someone says yes, I repeat it in one line and that person writes it on the board.',
+        model: '“Before we finish: who makes sure someone looks at that fan, and what will be there on Thursday? Ingrid, who in the crew would you ask?”',
         rubric: [
           'Asks for a name and a day',
           'Asks what will be there to see',
@@ -243,7 +243,7 @@ export default {
           ],
           why: [
             'A setback you have talked about beforehand is no surprise. He need not invent what to do on the spot.',
-            'What you choose yourself you often remember better than what someone else dictates. So ask for his step, do not give it.',
+            'A step he thinks up himself usually fits his work better than one you dictate. So ask for his step, do not give it.',
           ],
           simpler: [
             'Think of a walk. You agree: if it rains, we go the next day. Then nobody hesitates on the day.',
@@ -266,16 +266,11 @@ export default {
             'Think of an order in a café. The waiter repeats it, and you hear in time that your tea became coffee.',
             'Think of an address over the phone. You read it back to the caller, because one digit is easily misheard.',
           ],
-          ask: ['r4'],
-        },
-        {
-          id: 'example',
-          title: 'Example: a yes that holds',
           example: {
             kind: 'worked',
             text: 'This example is made up. You ask Sara, a planner, for the parts list.\n\nYou: “Sara, can you send me the parts list on Thursday?” You wait.\nSara: “I think so.”\nYou: “Does it fit your week, have you got the data, and should your team lead know?”\nSara: “I have the data. Kees will need to be fine with it.”\nYou: “Then I’ll ask Kees today. And if it turns out on Wednesday that it won’t work?”\nSara: “Then I’ll ring you.”\nYou: “Could you say it back? Then I know I put it well.”',
           },
-          ask: ['r5', 'c3'],
+          ask: ['r4', 'r5', 'c3'],
         },
       ],
       said: 'What you hear in projects: “He said yes, didn’t he? Then he should have done it.”',
@@ -300,15 +295,15 @@ export default {
           why: 'Pushing gets a yes that will not hold. Going to someone else at once teaches that no is risky, and planning it anyway makes the date false.',
         },
         {
-          q: 'The delivery is uncertain. What do you ask to agree an if-then?',
-          options: ['“If the part isn’t there on Wednesday, what will you do?”', '“You’ll ring if it goes wrong, I take it?”', '“Shall we agree that you simply wait until the part has come in?”', '“If the part is late, is that your fault or the supplier’s fault?”'],
-          answer: '“If the part isn’t there on Wednesday, what will you do?”',
-          why: 'He thinks up his own step. “You’ll ring” does not say what he does, waiting is no step, and blame helps nobody.',
+          q: 'Mark is to pull data from the system on Friday. It is sometimes down. What do you ask to agree an if-then?',
+          options: ['“Say the system is down on Friday, what will you do then?”', '“You’ll let me know if it goes wrong on Friday, won’t you?”', '“Shall we agree that you simply wait until it works again?”', '“The system won’t be down again on Friday, I hope?”'],
+          answer: '“Say the system is down on Friday, what will you do then?”',
+          why: 'He thinks up his own step. “You’ll let me know” does not say what he does, waiting is no step, and hoping is no plan.',
         },
         {
           q: 'You want to know whether you both agreed the same thing. What do you say?',
-          options: ['“Repeat what I said, so I know whether you were listening.”', '“Could you say it back? Then I know I put it well.”', '“That’s clear, isn’t it? Then I needn’t say more about the agreement.”', '“I’ll email you the agreement, then it’s on paper.”'],
-          answer: '“Could you say it back? Then I know I put it well.”',
+          options: ['“Repeat what I said, so I know whether you were listening.”', '“What will you do now, as you see it? Then I hear if I was clear.”', '“That’s clear, isn’t it? Then I needn’t say more about the agreement.”', '“I’ll email you the agreement, then it’s on paper.”'],
+          answer: '“What will you do now, as you see it? Then I hear if I was clear.”',
           why: '“Whether you were listening” sounds like a test. “That’s clear” gets a nod, and a later email comes too late to spot a misunderstanding.',
         },
         {
@@ -321,8 +316,8 @@ export default {
       practice: [
         {
           q: 'You ask Ahmed for the count by Tuesday. He says: “Yes, fine.” What do you say?',
-          options: ['“Great, I’ll see the count turn up on Tuesday then. Good luck with it!”', '“Are you sure? I don’t want to sit in Tuesday’s meeting with empty hands.”', '“Good. Does it fit alongside your normal work, and have you got what you need?”', '“Lovely, then I’ll put your name on the board with an exclamation mark.”'],
-          answer: '“Good. Does it fit alongside your normal work, and have you got what you need?”',
+          options: ['“Great, I’ll see the count turn up on Tuesday then. Good luck with it!”', '“Are you sure? I don’t want to sit in Tuesday’s meeting with empty hands.”', '“Good. Does it fit beside your usual work, and do you have what you need?”', '“Lovely, then I’ll put your name on the board with an exclamation mark.”'],
+          answer: '“Good. Does it fit beside your usual work, and do you have what you need?”',
           why: 'A bare “yes” says little. Pressing for “sure” or adding an exclamation mark puts on pressure without telling you anything.',
         },
         {
@@ -351,7 +346,7 @@ export default {
       situation: {
         scene: 'You have discussed with planner Mark that he supplies the lead times for your improvement analysis. He says: “Yeah, that’ll be fine.” His team lead is Kees.',
         ask: 'What do you say to Mark now?',
-        model: '“Good. Can you have it on Thursday, next to your normal work? Do you have the data and know which I mean? And should Kees know? I’d rather have a no now than on Thursday. Can you say it back? Then I know I put it well.”',
+        model: '“Good. Does Thursday work next to your normal work?” I wait. “Have you got the data, and should Kees know? I’d rather have a no now than nothing on Thursday.” I wait again. “Can you tell me what we’re agreeing? Then I know if I was clear.”',
         rubric: [
           'Asks for a day and for time, ability and permission',
           'Makes a no now possible',
@@ -434,7 +429,7 @@ export default {
           title: 'The second time: the pattern',
           teach: [
             'The second time you name the pattern, as a fact: “This is the second time the day has passed.” Then ask what keeps getting in the way. Agree something smaller or a later day that he can make.',
-            'First, second and third time is a rule of thumb from practice, not research. When safety is at stake you do not wait: in danger you go straight to the supervisor on the floor.',
+            'First, second and third time is a rule of thumb from practice, not research. In danger you do not count times. If someone can get hurt now, from a leak of hot oil for instance, you go straight to the supervisor on the floor. An action that is only late is not that.',
           ],
           why: [
             'Twice is no longer bad luck, but not yet a verdict. Naming the pattern is honest and lets him think along.',
@@ -444,6 +439,12 @@ export default {
             'Think of a bus that is late twice. You do not conclude the driver is lazy, you wonder what keeps going wrong on that route.',
             'Think of a sports buddy who cancels twice. Perhaps the hour does not suit him. Agree another one that does.',
           ],
+          example: {
+            kind: 'faded',
+            text: 'This example is made up. Mark was to send you the breakdown figures on Tuesday. The first time they did not come he said it was busy, and they arrived on Wednesday. Now another Tuesday has passed without figures.',
+            ask: 'What do you say to Mark, and what do you agree?',
+            reveal: 'One-to-one: “This is the second time Tuesday has passed. What keeps getting in the way?” If Tuesday is full, you agree a later day or fewer figures. If it happens a third time, you first tell Mark that you will go to his team lead.',
+          },
           ask: ['r2', 'c4'],
         },
         {
@@ -468,7 +469,7 @@ export default {
           title: 'In the group or apart?',
           teach: [
             'A missed agreement is usually discussed apart, one-to-one. In the group it feels like a sentence, and people save face. Only the status may show: the board says the action is still open.',
-            'If it touches a whole team, such as an agreement of the crew together, the group is fine. Then you talk about the action and not about who failed.',
+            'If the whole crew promised you something, the group is fine. Then you talk about the action and not about who failed.',
           ],
           why: [
             'Nobody learns anything while feeling ashamed. Apart, he can say honestly what went wrong.',
@@ -497,17 +498,6 @@ export default {
           ],
           ask: ['r5'],
         },
-        {
-          id: 'example',
-          title: 'Example: the second time',
-          example: {
-            kind: 'faded',
-            text: 'This example is made up. Mark was to send you the breakdown figures on Tuesday. The first time they did not come he said it was busy, and they arrived on Wednesday. Now another Tuesday has passed without figures.',
-            ask: 'What do you say to Mark, and what do you agree?',
-            reveal: 'One-to-one: “This is the second time Tuesday has passed. What keeps getting in the way?” If Tuesday is full, you agree a later day or fewer figures. If it happens a third time, you first tell Mark that you will go to his team lead.',
-          },
-          ask: ['r6'],
-        },
       ],
       said: 'What you hear in projects: “I didn’t say anything, he’s been here twenty years.”',
       recall: [
@@ -532,8 +522,8 @@ export default {
         },
         {
           q: 'For the third time Kees delivers nothing. What do you say to him?',
-          options: ['“I’ll drop it, but your team lead hears it from me this afternoon.”', '“Like this you are holding up the project and you know it.”', '“I’m going to discuss this with your team lead and I want to tell you first.”', '“Forget it, I’ll find someone else who does send the readings.”'],
-          answer: '“I’m going to discuss this with your team lead and I want to tell you first.”',
+          options: ['“I’ll drop it, but your team lead hears it from me this afternoon.”', '“Like this you are holding up the project and you know it.”', '“I’m taking this to your team lead. I’m telling you first.”', '“Forget it, I’ll find someone else who does send the readings.”'],
+          answer: '“I’m taking this to your team lead. I’m telling you first.”',
           why: 'Going behind his back destroys trust. A verdict on him does not help, and finding a replacement is not up to you.',
         },
         {
@@ -547,12 +537,6 @@ export default {
           options: ['“Sorry to mention it, it’s probably me, but I’m waiting for the action.”', '“With your experience I honestly expected better.”', '“We agreed Tuesday. What do you see in that machine that I missed?”', '“I won’t mention the agreement, you surely know what you’re doing.”'],
           answer: '“We agreed Tuesday. What do you see in that machine that I missed?”',
           why: 'Apologising shrinks the question, a jab about experience hurts, and silence leaves you without data. A question draws out what he knows.',
-        },
-        {
-          q: 'Mark says that his Tuesday is mostly taken up by breakdowns. Which agreement fits now?',
-          options: ['Keep Tuesday anyway, so that he learns to plan it', 'Pull the figures from the system yourself from now, to save him work', 'Ask his team lead to give Mark an instruction', 'A later day or fewer figures that he can make'],
-          answer: 'A later day or fewer figures that he can make',
-          why: 'A smaller or later agreement that succeeds is worth more. Holding firm, doing it yourself or going to the lead at once skips that step.',
         },
       ],
       practice: [
@@ -586,9 +570,9 @@ export default {
         },
         {
           q: 'You see a mechanic working on a machine without its guard. An action about it is not late yet. What do you do?',
-          options: ['Bring in the supervisor on the floor at once', 'Wait until the day of the action about the guard has passed', 'Mention the missing guard at the next meeting about safety', 'Make a note of it for the third time'],
+          options: ['Bring in the supervisor on the floor at once', 'Wait until the day of the action about the guard has passed', 'Mention the missing guard at the next meeting about safety', 'Speak to the mechanic about the action tomorrow'],
           answer: 'Bring in the supervisor on the floor at once',
-          why: 'Safety does not wait for a rule of thumb about repeats. Waiting, meeting or noting leaves the danger in place.',
+          why: 'Safety does not wait for a rule of thumb about repeats. Waiting, meeting or putting it off until tomorrow leaves the danger in place.',
         },
       ],
       situation: {
@@ -636,8 +620,8 @@ export default {
           id: 'chase',
           title: 'You chase everyone',
           teach: [
-            'In this lesson you are a junior Lean consultant at a client. You guide a team; you are not their boss and one day you leave.\n\nAs long as you chase everyone, nobody has to hold each other to anything. Leading people (Team dynamics) says this too.',
-            'You usually do it with good intentions: it has to happen. Still, the team learns that you guard the agreements. In group tasks people often do less when nobody sees their share; one chaser hides that.',
+            'In this lesson you are a junior Lean consultant at a client. You guide a team; you are not their boss and one day you leave.\n\nAs long as you chase everyone, nobody has to hold each other to anything. In Leading people (Team dynamics) that is a sign that team members do not hold each other to it.',
+            'You usually do it with good intentions: it has to happen. In practice, though, the team learns that you guard the agreements. In group tasks people often do less when nobody sees their share. A name everyone can see helps against that.',
           ],
           why: [
             'A consultant who is the engine delivers a result that stops when he leaves. The client pays to be able to do it himself.',
@@ -653,7 +637,7 @@ export default {
           id: 'own',
           title: 'The team’s own agreements',
           teach: [
-            'Let the team choose its own goal and agreements. Each piece gets an owner everyone can see, on the board. The team lead asks the question, not you: “Who has something open, and what do you need?” If one team member asks another about an action, let it happen.',
+            'Agree with the team lead that the team chooses its own goal and agreements. Each piece gets an owner everyone can see, on the board. The team lead asks the question, not you: “Who has something open, and what do you need?” If one team member asks another about an action, let it happen.',
             'Whether teams that hold each other to it also perform better we do not know for sure; the research is thin. The aim is that the work also runs without you.',
           ],
           why: [
@@ -671,7 +655,7 @@ export default {
           title: 'Between two departments',
           teach: [
             'Two departments each think the other is the owner, say of a delivery. As long as nobody says so, it lies there.',
-            'Bring the two team leads together and ask: “Whose piece is this, and what does the other expect from it?” You may ask the question and help write it down. They decide the owner, or else their shared boss.',
+            'Suggest that the two team leads sit down together, and ask: “Whose piece is this, and what does the other expect from it?” You may ask the question and help write it down. They decide the owner, or else their shared boss.',
           ],
           why: [
             'Two teams pointing at each other usually both have a good reason. Without a talk nobody wins.',
@@ -705,7 +689,7 @@ export default {
           title: 'A step back',
           teach: [
             'Tell the team lead beforehand that you will stop reminding, and ask whether he takes over. Then really stop. Something will be left lying once. Let the team see and solve it.',
-            'If it is dangerous or costs the client much, you go to the supervisor on the floor or the team lead. How to keep the action list itself short is in the lesson “Actions that really close”.',
+            'In danger you do not wait: go straight to the supervisor on the floor. Danger means that someone can get hurt. If the client risks serious harm, tell the team lead. How to keep the action list itself short is in the lesson “Actions that really close”.',
           ],
           why: [
             'Without a missed action the team does not notice it must now look itself. A small cost teaches more than your message.',
@@ -715,18 +699,13 @@ export default {
             'Think of stabilisers on a child’s bike. Taking them off gives one wobble, and after that the child rides alone.',
             'Think of a parent who stops asking about homework. One time it goes wrong, and after that the child watches.',
           ],
-          ask: ['r4', 'c0', 'c1'],
-        },
-        {
-          id: 'example',
-          title: 'Example: the first quiet Monday',
           example: {
             kind: 'faded',
             text: 'This example is made up. An assembly team has a board with actions. You sent the reminders every Monday and have stopped, as agreed with the team lead. Ahmed’s action, a new label on the cart, is left lying.',
             ask: 'What do you do, and what does the team lead do?',
             reveal: 'You say nothing and wait. There is no danger. The team lead asks in the meeting: “Who has something open?” Ahmed names it himself, or a colleague asks about it. Afterwards you go over with the team lead what went well.',
           },
-          ask: ['r5'],
+          ask: ['c0', 'c1', 'r4'],
         },
       ],
       said: 'What you hear in projects: “As long as you’re here it happens. After that, I don’t know.”',
@@ -757,12 +736,6 @@ export default {
           why: 'Vagueness or blaming the data sounds like an excuse. Playing it down teaches the team that a missed day does not count.',
         },
         {
-          q: 'After your step back an action is left lying. Nobody is in danger. What do you do?',
-          options: ['Wait and show in the meeting what is open, so they see it', 'Start reminding again at once, or the action stays undone', 'Tell the team lead his team cannot carry the action and needs help', 'Finish the action yourself and say nothing about it'],
-          answer: 'Wait and show in the meeting what is open, so they see it',
-          why: 'Jumping in at once teaches nothing. A verdict on the team is too early, and quietly finishing it hides the problem.',
-        },
-        {
           q: 'The next week the team lead forgets to ask the question. What do you do?',
           options: ['Ask the question yourself so the actions still move', 'Say in the meeting that he is forgetting the question again', 'Talk with him after the meeting about what got in the way', 'Leave the question, since it is his meeting now'],
           answer: 'Talk with him after the meeting about what got in the way',
@@ -778,8 +751,8 @@ export default {
         },
         {
           q: 'He says: “And if something then goes wrong?” What do you say now?',
-          options: ['“That’s for the department then, I’ll be gone by that time.”', '“Then I’ll take over the actions again, don’t you worry.”', '“Then you’ll see it on the board. In case of danger I go straight to the supervisor.”', '“That won’t happen, the team can carry those actions perfectly well and I’ll watch.”'],
-          answer: '“Then you’ll see it on the board. In case of danger I go straight to the supervisor.”',
+          options: ['“That’s for the department then, I’ll be gone by that time.”', '“Then I’ll take over the actions again, don’t you worry.”', '“The board will show it. In danger I go to the supervisor on the floor.”', '“That won’t happen, the team can carry those actions perfectly well and I’ll watch.”'],
+          answer: '“The board will show it. In danger I go to the supervisor on the floor.”',
           why: 'Waving it off or promising everything does not ease his worry. Say what he can see and when you would still step in.',
         },
         {

@@ -48,7 +48,7 @@ export default {
             'Denk aan een pakje. “Het komt binnenkort” helpt je niet. “Donderdag bij de voordeur” wel, want dan weet je waar je moet kijken.',
             'Denk aan een verjaardagstaart. Als twee mensen hem zouden halen, staan er nul of twee taarten. Eén persoon, één dag, en hij staat er.',
           ],
-          ask: ['r1', 'c1', 'c2'],
+          ask: ['r1', 'c2', 'c3'],
         },
         {
           id: 'arrange',
@@ -65,7 +65,7 @@ export default {
             'Denk aan het regelen van een uitje. Eén persoon zorgt dat er een bus is, maar hij rijdt hem niet zelf.',
             'Denk aan een lekkende kraan in een huurhuis. Jij zorgt dat hij gemaakt wordt; de loodgieter doet het eigenlijke werk.',
           ],
-          ask: ['r2', 'c0', 'c3'],
+          ask: ['r2', 'c0', 'c1'],
         },
         {
           id: 'example',
@@ -92,10 +92,10 @@ export default {
           why: 'Op de lijst zetten geeft nog geen eigenaar. Neem je het zelf, dan doet de consultant het werk van de ploeg. Uitstellen laat het liggen.',
         },
         {
-          q: 'Op het bord staat: “Sara en Mark: pompen nakijken, deze week.” Wat verander je als eerste?',
-          options: ['Er een derde naam bij zetten, zodat er genoeg handen aan de pompen zijn', 'Het woord “pompen” uitschrijven met de types erbij', 'De actie bovenaan het bord zetten, zodat iedereen die ziet en er iets mee doet', 'Eén naam kiezen, een dag noemen en wat er dan te zien is'],
-          answer: 'Eén naam kiezen, een dag noemen en wat er dan te zien is',
-          why: 'Met twee namen wacht de een op de ander. Een type erbij of een hogere plek verandert niet wie begint en wanneer.',
+          q: 'Op het bord staat: “Sara en Mark: pompen nakijken, deze week.” Welke regel is beter?',
+          options: ['“Sara en Mark: samen de pompen langslopen, voor vrijdag klaar.”', '“Ploeg: pompen nakijken, vrijdag, uitslag op het bord.”', '“Sara: pompen nakijken, deze week, zodra het rustig is.”', '“Sara: pompen nakijken, vrijdag, uitslag op het bord.”'],
+          answer: '“Sara: pompen nakijken, vrijdag, uitslag op het bord.”',
+          why: 'Met twee namen of met “ploeg” kan ieder op een ander wachten. “Zodra het rustig is” zegt niet wanneer je kijkt.',
         },
         {
           q: 'Kees zegt: “Ik kan geen eigenaar zijn, ik kan die pomp zelf niet maken.” Wat zeg je?',
@@ -145,7 +145,7 @@ export default {
       situation: {
         scene: 'Je zit als junior consultant bij het dagoverleg van een onderhoudsploeg. Teamleider Ingrid sluit af met: “Die trillende ventilator, daar kijken we naar.” Niemand schrijft iets op.',
         ask: 'Wat zeg je?',
-        model: '“Voor we afsluiten: wie zorgt dat iemand naar die ventilator kijkt, en wat ligt er donderdag?” Ik kijk Ingrid aan, zij verdeelt. Zegt iemand ja, dan herhaal ik het in één zin en schrijft die persoon het op het bord.',
+        model: '“Voor we klaar zijn: wie zorgt dat iemand naar die ventilator kijkt, en wat ligt er donderdag? Ingrid, wie van de ploeg wil je daarvoor vragen?”',
         rubric: [
           'Vraagt om een naam en een dag',
           'Vraagt wat er dan te zien is',
@@ -243,7 +243,7 @@ export default {
           ],
           why: [
             'Een tegenslag die je vooraf hebt besproken, is geen verrassing meer. Dan hoeft hij niet op het moment zelf te verzinnen wat te doen.',
-            'Wat je zelf kiest, onthoud je vaak beter dan wat een ander voorzegt. Vraag daarom zijn stap, en geef hem niet.',
+            'Een stap die hij zelf bedenkt, past meestal beter bij zijn werk dan een stap die jij voorzegt. Vraag daarom zijn stap, en geef hem niet.',
           ],
           simpler: [
             'Denk aan een wandeling. Je spreekt af: bij regen gaan we de andere dag. Dan hoeft niemand op het moment te twijfelen.',
@@ -266,16 +266,11 @@ export default {
             'Denk aan de bestelling in een café. De ober herhaalt hem, en zo hoor je dat de thee koffie werd.',
             'Denk aan een adres aan de telefoon. Je leest het even hardop terug, want een cijfer is zo verkeerd verstaan.',
           ],
-          ask: ['r4'],
-        },
-        {
-          id: 'example',
-          title: 'Voorbeeld: een ja dat klopt',
           example: {
             kind: 'worked',
             text: 'Dit voorbeeld is verzonnen. Je vraagt Sara, werkvoorbereider, om de onderdelenlijst.\n\nJij: “Sara, kun jij mij donderdag de onderdelenlijst sturen?” Je wacht.\nSara: “Ik denk het wel.”\nJij: “Past dat in je week, heb je de gegevens, en moet je teamleider het weten?”\nSara: “De gegevens heb ik. Kees moet het wel goedvinden.”\nJij: “Dan vraag ik Kees vandaag. En als woensdag blijkt dat het niet lukt?”\nSara: “Dan bel ik je.”\nJij: “Zeg je het nog even terug? Dan weet ik of ik het goed zei.”',
           },
-          ask: ['r5', 'c3'],
+          ask: ['r4', 'r5', 'c3'],
         },
       ],
       said: 'Wat je hoort in projecten: “Hij zei toch ja? Dan had hij het toch moeten doen.”',
@@ -300,15 +295,15 @@ export default {
           why: 'Duwen geeft een ja dat niet houdt. Meteen een ander zoeken leert dat nee zeggen gevaarlijk is, en toch plannen maakt de datum onwaar.',
         },
         {
-          q: 'De levering is onzeker. Wat vraag je om een als-dan af te spreken?',
-          options: ['“Als het onderdeel woensdag er niet is, wat doe je dan?”', '“Je belt toch als het misgaat, neem ik aan?”', '“Zullen we afspreken dat je dan gewoon wacht tot het onderdeel binnen is?”', '“Als het onderdeel te laat is, is dat jouw fout of die van de leverancier?”'],
-          answer: '“Als het onderdeel woensdag er niet is, wat doe je dan?”',
-          why: 'De ander bedenkt zelf zijn stap. “Je belt toch” zegt niet wat hij doet, wachten is geen stap, en de schuldvraag helpt niemand.',
+          q: 'Mark haalt vrijdag gegevens uit het systeem. Dat ligt er soms uit. Wat vraag je om een als-dan af te spreken?',
+          options: ['“Stel dat het systeem vrijdag uitligt, wat doe jij dan?”', '“Je laat het me wel weten als het vrijdag misgaat, hè?”', '“Zullen we afspreken dat je dan gewoon wacht tot het weer werkt?”', '“Het systeem ligt er vrijdag toch niet weer uit, hoop ik?”'],
+          answer: '“Stel dat het systeem vrijdag uitligt, wat doe jij dan?”',
+          why: 'Hij bedenkt zelf zijn stap. “Je laat het me wel weten” zegt niet wat hij doet, wachten is geen stap, en hopen is geen plan.',
         },
         {
           q: 'Je wilt weten of jullie hetzelfde hebben afgesproken. Wat zeg je?',
-          options: ['“Herhaal eens wat ik zei, dan weet ik of je hebt geluisterd.”', '“Wil je het even terugzeggen? Dan weet ik of ik het goed zei.”', '“Dat is duidelijk toch? Dan hoef ik de afspraak niet verder uit te leggen.”', '“Ik mail je de afspraak nog, dan staat hij op papier.”'],
-          answer: '“Wil je het even terugzeggen? Dan weet ik of ik het goed zei.”',
+          options: ['“Herhaal eens wat ik zei, dan weet ik of je hebt geluisterd.”', '“Vertel eens wat jij nu gaat doen? Dan hoor ik of ik duidelijk was.”', '“Dat is duidelijk toch? Dan hoef ik de afspraak niet verder uit te leggen.”', '“Ik mail je de afspraak nog, dan staat hij op papier.”'],
+          answer: '“Vertel eens wat jij nu gaat doen? Dan hoor ik of ik duidelijk was.”',
           why: '“Of je hebt geluisterd” klinkt als een overhoring. “Duidelijk toch” krijgt een knik, en een mail achteraf komt te laat om een misverstand te zien.',
         },
         {
@@ -351,7 +346,7 @@ export default {
       situation: {
         scene: 'Je hebt met werkvoorbereider Mark besproken dat hij voor jouw verbeteranalyse de doorlooptijden aanlevert. Hij zegt: “Ja hoor, komt goed.” Zijn teamleider is Kees.',
         ask: 'Wat zeg je nu tegen Mark?',
-        model: '“Fijn. Kun je het donderdag hebben, naast je gewone werk? Heb je de gegevens en weet je welke ik bedoel? En moet Kees ervan weten? Liever een nee nu dan donderdag. Zeg je het nog even terug? Dan weet ik of ik het goed zei.”',
+        model: '“Mooi. Lukt donderdag naast je gewone werk?” Ik wacht. “Heb je de gegevens, en moet Kees dit weten? Liever nu een nee dan donderdag niets.” Ik wacht weer. “Wil je even zeggen wat we afspreken? Dan weet ik of ik duidelijk was.”',
         rubric: [
           'Vraagt naar een dag en naar tijd, kunnen en mogen',
           'Maakt een nee nu mogelijk',
@@ -434,7 +429,7 @@ export default {
           title: 'De tweede keer: het patroon',
           teach: [
             'De tweede keer noem je het patroon, als feit: “Dit is de tweede keer dat de dag voorbij is.” Daarna vraag je wat er steeds in de weg zit. Spreek iets kleiners of een latere dag af dat hij wel haalt.',
-            'Eerste, tweede en derde keer is een vuistregel uit de praktijk, geen onderzoek. Gaat het om veiligheid, dan wacht je niet: bij gevaar ga je meteen naar de leidinggevende op de vloer.',
+            'Eerste, tweede en derde keer is een vuistregel uit de praktijk, geen onderzoek. Bij gevaar tel je geen keren. Kan iemand nu iets overkomen, bijvoorbeeld door een lek met hete olie, dan ga je meteen naar de leidinggevende op de vloer. Een actie die alleen te laat is, is dat niet.',
           ],
           why: [
             'Twee keer is geen pech meer, maar nog geen oordeel. Het patroon noemen is eerlijk en laat hem meedenken.',
@@ -444,6 +439,12 @@ export default {
             'Denk aan een bus die twee keer te laat is. Je denkt niet dat de chauffeur lui is, je vraagt je af wat er op die route steeds misgaat.',
             'Denk aan een sportmaatje dat twee keer afzegt. Misschien past het uur niet. Spreek een ander uur af dat wel lukt.',
           ],
+          example: {
+            kind: 'faded',
+            text: 'Dit voorbeeld is verzonnen. Mark zou je op dinsdag de storingscijfers sturen. De eerste keer dat ze uitbleven zei hij dat het druk was, en kwamen ze woensdag. Nu is er weer een dinsdag voorbij zonder cijfers.',
+            ask: 'Wat zeg je tegen Mark, en wat spreek je af?',
+            reveal: 'Onder vier ogen: “Dit is de tweede keer dat de dinsdag voorbij is. Wat zit er steeds in de weg?” Zit dinsdag vol, dan spreken jullie een latere dag of minder cijfers af. Gebeurt het een derde keer, dan zeg je Mark eerst dat je naar zijn teamleider gaat.',
+          },
           ask: ['r2', 'c4'],
         },
         {
@@ -468,7 +469,7 @@ export default {
           title: 'In de groep of apart?',
           teach: [
             'Een niet nagekomen afspraak bespreek je meestal apart, onder vier ogen. In de groep voelt het als een veroordeling, en mensen gaan hun gezicht redden. Alleen de stand mag zichtbaar zijn: op het bord staat dat de actie openstaat.',
-            'Raakt het een heel team, zoals een afspraak van de ploeg samen, dan kan het wel in de groep. Dan praat je over de actie en niet over wie er faalde.',
+            'Beloofde de hele ploeg jou iets, dan kan het wel in de groep. Dan praat je over de actie en niet over wie er faalde.',
           ],
           why: [
             'Niemand leert iets terwijl hij zich te schande voelt. Apart kan hij eerlijk zeggen wat er misging.',
@@ -497,17 +498,6 @@ export default {
           ],
           ask: ['r5'],
         },
-        {
-          id: 'example',
-          title: 'Voorbeeld: de tweede keer',
-          example: {
-            kind: 'faded',
-            text: 'Dit voorbeeld is verzonnen. Mark zou je op dinsdag de storingscijfers sturen. De eerste keer dat ze uitbleven zei hij dat het druk was, en kwamen ze woensdag. Nu is er weer een dinsdag voorbij zonder cijfers.',
-            ask: 'Wat zeg je tegen Mark, en wat spreek je af?',
-            reveal: 'Onder vier ogen: “Dit is de tweede keer dat de dinsdag voorbij is. Wat zit er steeds in de weg?” Zit dinsdag vol, dan spreken jullie een latere dag of minder cijfers af. Gebeurt het een derde keer, dan zeg je Mark eerst dat je naar zijn teamleider gaat.',
-          },
-          ask: ['r6'],
-        },
       ],
       said: 'Wat je hoort in projecten: “Ik heb er maar niks van gezegd, hij is hier al twintig jaar.”',
       recall: [
@@ -532,8 +522,8 @@ export default {
         },
         {
           q: 'Kees levert de derde keer niets. Wat zeg je tegen hem?',
-          options: ['“Ik zeg er niets meer over, maar je teamleider hoort het vanmiddag van mij.”', '“Zo zit je het project in de weg en dat weet je zelf ook.”', '“Ik ga dit met je teamleider bespreken en dat wil ik je eerst zeggen.”', '“Laat maar, ik zoek iemand anders die de meetwaarden wel levert.”'],
-          answer: '“Ik ga dit met je teamleider bespreken en dat wil ik je eerst zeggen.”',
+          options: ['“Ik zeg er niets meer over, maar je teamleider hoort het vanmiddag van mij.”', '“Zo zit je het project in de weg en dat weet je zelf ook.”', '“Ik ga hiermee naar je teamleider. Dat hoor je eerst van mij.”', '“Laat maar, ik zoek iemand anders die de meetwaarden wel levert.”'],
+          answer: '“Ik ga hiermee naar je teamleider. Dat hoor je eerst van mij.”',
           why: 'Achter zijn rug gaan verwoest vertrouwen. Een oordeel over hem helpt niet, en een vervanger zoeken is niet aan jou.',
         },
         {
@@ -547,12 +537,6 @@ export default {
           options: ['“Sorry dat ik het zeg, het zal aan mij liggen, maar ik wacht op de actie.”', '“Met jouw ervaring had ik eerlijk gezegd beter verwacht.”', '“We spraken dinsdag af. Wat zie jij aan die machine dat ik niet zag?”', '“Ik zeg niets over de afspraak, jij weet vast wat je doet.”'],
           answer: '“We spraken dinsdag af. Wat zie jij aan die machine dat ik niet zag?”',
           why: 'Sorry zeggen maakt de vraag klein, een verwijt over ervaring kwetst, en zwijgen laat jou zonder gegevens. Een vraag haalt zijn kennis op.',
-        },
-        {
-          q: 'Mark zegt dat dinsdag vol zit met storingen. Welke afspraak past?',
-          options: ['Toch dinsdag houden, dan leert hij het inplannen', 'De cijfers voortaan zelf uit het systeem halen, dat scheelt hem werk', 'Zijn teamleider om een opdracht vragen', 'Een latere dag of minder cijfers, die hij haalt'],
-          answer: 'Een latere dag of minder cijfers, die hij haalt',
-          why: 'Een kleinere of latere afspraak die lukt, is meer waard. Vasthouden, zelf doen of meteen naar de teamleider slaat die stap over.',
         },
       ],
       practice: [
@@ -586,9 +570,9 @@ export default {
         },
         {
           q: 'Je ziet een monteur aan een machine werken zonder de kap. Een actie daarover is nog niet te laat. Wat doe je?',
-          options: ['Meteen de leidinggevende op de vloer erbij halen', 'Wachten tot de dag van de actie over de kap voorbij is', 'De ontbrekende kap in de volgende vergadering over veiligheid noemen', 'Een notitie maken, voor de derde keer'],
+          options: ['Meteen de leidinggevende op de vloer erbij halen', 'Wachten tot de dag van de actie over de kap voorbij is', 'De ontbrekende kap in de volgende vergadering over veiligheid noemen', 'Hem er morgen onder vier ogen op aanspreken'],
           answer: 'Meteen de leidinggevende op de vloer erbij halen',
-          why: 'Veiligheid wacht niet op een vuistregel over herhaling. Wachten, vergaderen of noteren laat het gevaar bestaan.',
+          why: 'Veiligheid wacht niet op een vuistregel over herhaling. Wachten, vergaderen of tot morgen uitstellen laat het gevaar bestaan.',
         },
       ],
       situation: {
@@ -615,7 +599,7 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit wat je anders doet bij de eerste, tweede en derde keer.',
       terms: [
-        { term: 'Patroon van te laat', def: 'Dezelfde afspraak die meer dan eens niet lukt.' },
+        { term: 'Herhaald te laat', def: 'Dezelfde afspraak die meer dan eens niet lukt.' },
         { term: 'Escaleren', def: 'Het naar iemand brengen die kan beslissen, nadat de ander dat van jou hoorde.' },
       ],
     },
@@ -636,8 +620,8 @@ export default {
           id: 'chase',
           title: 'Jij zit iedereen achterna',
           teach: [
-            'In deze les ben je junior Lean-consultant bij een klant. Je begeleidt een team; jij bent niet hun baas en je vertrekt een keer.\n\nZolang jij iedereen achterna zit, hoeft niemand elkaar aan te spreken. Dat wordt ook in Mensen leiden (Teamdynamiek) genoemd.',
-            'Meestal doe je dit uit goede wil: het moet toch gebeuren. Toch leert het team zo dat jij de afspraken bewaakt. In groepstaken doen mensen vaak minder als niemand hun aandeel ziet; één trekker verbergt dat.',
+            'In deze les ben je junior Lean-consultant bij een klant. Je begeleidt een team; jij bent niet hun baas en je vertrekt een keer.\n\nZolang jij iedereen achterna zit, hoeft niemand elkaar aan te spreken. In Mensen leiden (Teamdynamiek) is dat een teken dat teamleden elkaar niet aanspreken.',
+            'Meestal doe je dit uit goede wil: het moet toch gebeuren. In de praktijk leert het team zo dat jij de afspraken bewaakt. In groepstaken doen mensen vaak minder als niemand hun aandeel ziet. Een naam die iedereen ziet, helpt daartegen.',
           ],
           why: [
             'Een consultant die de motor is, levert een resultaat dat bij zijn vertrek stopt. De klant betaalt juist om het zelf te kunnen.',
@@ -653,7 +637,7 @@ export default {
           id: 'own',
           title: 'Afspraken van het team zelf',
           teach: [
-            'Laat het team zijn eigen doel en afspraken kiezen. Elk stuk krijgt een eigenaar die iedereen ziet, op het bord. De teamleider stelt de vraag, niet jij: “Wie heeft iets dat openstaat, en wat heb je nodig?” Vraagt een teamlid een ander naar zijn actie, laat dat dan gebeuren.',
+            'Spreek met de teamleider af dat het team zelf zijn doel en afspraken kiest. Elk stuk krijgt een eigenaar die iedereen ziet, op het bord. De teamleider stelt de vraag, niet jij: “Wie heeft iets dat openstaat, en wat heb je nodig?” Vraagt een teamlid een ander naar zijn actie, laat dat dan gebeuren.',
             'Of teams die elkaar aanspreken ook beter presteren, weten we niet zeker; het onderzoek is dun. Het doel is dat het werk ook loopt zonder jou.',
           ],
           why: [
@@ -671,7 +655,7 @@ export default {
           title: 'Tussen twee afdelingen',
           teach: [
             'Twee afdelingen denken allebei dat de ander eigenaar is, bijvoorbeeld van een levering. Zolang niemand het uitspreekt, blijft het liggen.',
-            'Breng de twee teamleiders samen en vraag: “Van wie is dit stuk, en wat verwacht de ander ervan?” Jij mag de vraag stellen en helpen het op te schrijven. Wie de eigenaar wordt, beslissen zij, of anders hun gezamenlijke baas.',
+            'Stel voor dat de twee teamleiders samen gaan zitten, en vraag: “Van wie is dit stuk, en wat verwacht de ander ervan?” Jij mag de vraag stellen en helpen het op te schrijven. Wie de eigenaar wordt, beslissen zij, of anders hun gezamenlijke baas.',
           ],
           why: [
             'Twee ploegen die elk naar de ander wijzen, hebben meestal allebei een goede reden. Zonder gesprek wint niemand.',
@@ -705,7 +689,7 @@ export default {
           title: 'Een stap terug',
           teach: [
             'Zeg vooraf tegen de teamleider dat je ophoudt met herinneren, en vraag of hij het overneemt. Stop dan echt. Er zal een keer iets blijven liggen. Laat het team dat zelf zien en oplossen.',
-            'Is het gevaarlijk of kost het de klant veel, dan ga je naar de leidinggevende op de vloer of de teamleider. Hoe je de actielijst zelf kort houdt, staat in de les “Acties die echt dicht gaan”.',
+            'Bij gevaar wacht je niet: ga meteen naar de leidinggevende op de vloer. Gevaar betekent dat iemand gewond kan raken. Dreigt er grote schade voor de klant, meld dat dan aan de teamleider. Hoe je de actielijst zelf kort houdt, staat in de les “Acties die echt dicht gaan”.',
           ],
           why: [
             'Zonder een gemiste actie merkt het team niet dat het nu zelf moet kijken. Kleine schade leert meer dan jouw bericht.',
@@ -715,18 +699,13 @@ export default {
             'Denk aan de zijwieltjes van een fiets. Eraf halen geeft een keer een wiebel, en daarna kan het kind het zelf.',
             'Denk aan een ouder die niet meer vraagt of het huiswerk af is. Een keer gaat het mis, en daarna let het kind op.',
           ],
-          ask: ['r4', 'c0', 'c1'],
-        },
-        {
-          id: 'example',
-          title: 'Voorbeeld: de eerste stille maandag',
           example: {
             kind: 'faded',
             text: 'Dit voorbeeld is verzonnen. Een montageteam heeft een bord met acties. Jij stuurde elke maandag de herinneringen en bent daarmee gestopt, zoals afgesproken met de teamleider. De actie van Ahmed, een nieuwe sticker op de kar, blijft liggen.',
             ask: 'Wat doe jij, en wat doet de teamleider?',
             reveal: 'Jij zegt niets en wacht. Er is geen gevaar. De teamleider vraagt in het overleg: “Wie heeft iets dat openstaat?” Ahmed noemt het zelf, of een collega vraagt ernaar. Na afloop bespreek je met de teamleider wat goed ging.',
           },
-          ask: ['r5'],
+          ask: ['c0', 'c1', 'r4'],
         },
       ],
       said: 'Wat je hoort in projecten: “Zolang jij erbij bent, gebeurt het. Daarna weet ik het niet.”',
@@ -757,12 +736,6 @@ export default {
           why: 'Vaag zijn of de data de schuld geven klinkt als uitvlucht. Klein maken leert het team dat een gemiste dag niet telt.',
         },
         {
-          q: 'Na jouw stap terug blijft een actie liggen. Niemand zit in gevaar. Wat doe je?',
-          options: ['Wachten en in het overleg laten zien wat openstaat, zodat zij het zien', 'Meteen weer zelf herinneren, anders blijft de actie liggen', 'De teamleider zeggen dat zijn team de actie niet kan dragen en hulp nodig heeft', 'De actie zelf afmaken en er niets over zeggen'],
-          answer: 'Wachten en in het overleg laten zien wat openstaat, zodat zij het zien',
-          why: 'Spring je meteen in, dan is er niets geleerd. Een oordeel over het team is te vroeg, en stil afmaken verbergt het probleem.',
-        },
-        {
           q: 'Volgende week vergeet de teamleider zelf de vraag te stellen. Wat doe je?',
           options: ['Zelf de vraag stellen, zodat de acties toch doorgaan', 'In het overleg zeggen dat hij de vraag nu vergeet', 'Na het overleg met hem bespreken wat in de weg zat', 'De vraag laten zitten, want het is nu zijn overleg'],
           answer: 'Na het overleg met hem bespreken wat in de weg zat',
@@ -778,8 +751,8 @@ export default {
         },
         {
           q: 'Hij zegt: “En als er dan iets misgaat?” Wat zeg je nu?',
-          options: ['“Dat is dan voor de afdeling zelf, ik ben er tegen die tijd niet meer.”', '“Dan neem ik de acties weer over, maak je daar niet druk om.”', '“Dan zien jullie het op het bord. Bij gevaar ga ik meteen naar de leidinggevende.”', '“Dat gaat niet gebeuren, het team kan die acties heus wel dragen en ik zie het wel.”'],
-          answer: '“Dan zien jullie het op het bord. Bij gevaar ga ik meteen naar de leidinggevende.”',
+          options: ['“Dat is dan voor de afdeling zelf, ik ben er tegen die tijd niet meer.”', '“Dan neem ik de acties weer over, maak je daar niet druk om.”', '“Je ziet het op het bord. Bij gevaar haal ik de leiding op de vloer.”', '“Dat gaat niet gebeuren, het team kan die acties heus wel dragen en ik zie het wel.”'],
+          answer: '“Je ziet het op het bord. Bij gevaar haal ik de leiding op de vloer.”',
           why: 'Wegwuiven of alles beloven lost zijn zorg niet op. Zeg wat hij wel kan zien en wanneer jij toch ingrijpt.',
         },
         {
