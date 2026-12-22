@@ -207,8 +207,8 @@ export default {
           id: 'reasons',
           title: 'A short list of reasons',
           teach: [
-            'For the “why” you give a short list of reasons in the crew’s own words, to tick. Choose reasons so that only one fits each stop, and so that each reason has someone who can do something about it.\n\nAdd “other”, with a few words of explanation. If the same thing keeps turning up there, make it a reason of its own.',
-            'A sheet like this, where you put ticks or tally marks, is called a check sheet; the lesson on data tools in Engineering shows more of them. For a one-off baseline in a project there is the data collection plan from the Measure module. This is about something that runs every week.',
+            'For the “why” you give a short list of reasons in the crew’s own words, to pick from. Choose reasons so that only one fits each stop, and so that each reason has someone who can do something about it.\n\nAdd “other”, with a few words of explanation. If the same thing keeps turning up there, make it a reason of its own.',
+            'A sheet where you only put ticks or tally marks is called a check sheet; the lesson on data tools in Engineering shows more of them. For a one-off baseline in a project there is the data collection plan from the Measure module. This is about something that runs every week.',
           ],
           why: [
             'Free text gives ten words for the same problem, which nobody can add up. Without “other” someone picks a reason that is not true.',
@@ -628,7 +628,7 @@ export default {
           options: ['Find out who sees the times and why, and then discuss that with them', 'Promise that nobody will ever be taken to task over these figures', 'Explain that the times are for the company and that they need not worry', 'Take the travel time from the vans’ gps from now on, so nobody can steer it'],
           answer: 'Find out who sees the times and why, and then discuss that with them',
           close: 'Promise that nobody will ever be taken to task over these figures',
-          why: 'An honest answer takes the worry seriously. A broad promise is often one you cannot keep. And with gps they no longer fill it in themselves but are tracked, which needs the works council first.',
+          why: 'An honest answer takes the worry seriously. A broad promise is often one you cannot keep. And with gps the technicians no longer fill in the travel time themselves but are tracked, which needs the works council first.',
         },
         {
           q: 'A team leader wants to drop a weekly inspection list that nobody reads. A colleague says: “The customer requires it.” What do you do?',

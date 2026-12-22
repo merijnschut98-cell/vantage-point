@@ -62,7 +62,7 @@ Grades as in the proposal: A experiments, meta-analysis or standard; B consisten
 | Ways of collecting, sampling, precision rule of thumb, end and review date (method) | practice and elementary sampling reasoning | C | precision rule is labelled a rule of thumb |
 | Machines for when and how long, people for why (method) | `eng.industry40.machinedata` | C | recalled from the live lesson |
 | Forms pile up, useful fields suffer, ask for the last use, fear, who may stop (burden) | practice; the lesson says it is not tested research | C | |
-| An employer must record working hours (burden example) | Arbeidstijdenwet art. 4:3, as cited by the review | law | not checked in the primary text; the lesson names no article |
+| An employer must record working hours (burden example) | Arbeidstijdenwet art. 4:3 lid 1 | law | read in the official text (BWBR0007671, in force from 1 July 2025); the lesson names no article |
 | Works council and privacy first for records on persons (burden) | WOR art. 27(1)(k) and (l); `pm.measure.people` | law | `[check]` in the proposal (official page did not load); the lesson names no article |
 
 ## Checks run on the drafts

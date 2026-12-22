@@ -207,8 +207,8 @@ export default {
           id: 'reasons',
           title: 'Een korte redenenlijst',
           teach: [
-            'Voor het “waarom” geef je een korte lijst met redenen in de woorden van de ploeg, om aan te kruisen. Kies de redenen zo dat er per stilstand maar één past, en dat er bij elke reden iemand is die er iets aan kan doen.\n\nZet er “anders” bij, met een paar woorden toelichting. Komt daar steeds hetzelfde terug, maak er dan een eigen reden van.',
-            'Zo’n blad waarop je kruisjes of streepjes zet, heet een turflijst (check sheet); de les over datatools in Engineering laat er meer van zien. Voor een eenmalige nulmeting in een project is er het dataverzamelplan uit de module Meten. Hier gaat het om iets dat elke week doorloopt.',
+            'Voor het “waarom” geef je een korte lijst met redenen in de woorden van de ploeg, om uit te kiezen. Kies de redenen zo dat er per stilstand maar één past, en dat er bij elke reden iemand is die er iets aan kan doen.\n\nZet er “anders” bij, met een paar woorden toelichting. Komt daar steeds hetzelfde terug, maak er dan een eigen reden van.',
+            'Een blad waarop je alleen kruisjes of streepjes zet, heet een turflijst (check sheet); de les over datatools in Engineering laat er meer van zien. Voor een eenmalige nulmeting in een project is er het dataverzamelplan uit de module Meten. Hier gaat het om iets dat elke week doorloopt.',
           ],
           why: [
             'Vrije tekst geeft tien woorden voor hetzelfde probleem, die niemand kan optellen. Zonder “anders” kiest iemand een reden die niet klopt.',
@@ -628,7 +628,7 @@ export default {
           options: ['Uitzoeken wie de tijden ziet en waarvoor, en dat daarna met hen bespreken', 'Beloven dat niemand ooit op deze cijfers zal worden aangesproken', 'Uitleggen dat de tijden voor het bedrijf zijn en dat ze zich geen zorgen hoeven te maken', 'De reistijd voortaan uit de gps van de busjes halen, dan kan niemand sturen'],
           answer: 'Uitzoeken wie de tijden ziet en waarvoor, en dat daarna met hen bespreken',
           close: 'Beloven dat niemand ooit op deze cijfers zal worden aangesproken',
-          why: 'Een eerlijk antwoord neemt de zorg serieus. Een ruime belofte kun je vaak niet waarmaken. En met gps vullen ze niet meer zelf in, maar worden ze gevolgd. Dat moet eerst langs de ondernemingsraad.',
+          why: 'Een eerlijk antwoord neemt de zorg serieus. Een ruime belofte kun je vaak niet waarmaken. En met gps vullen de monteurs de reistijd niet meer zelf in, maar worden ze gevolgd. Dat moet eerst langs de ondernemingsraad.',
         },
         {
           q: 'Een teamleider wil een wekelijkse keuringslijst schrappen die niemand leest. Een collega zegt: “Die moet van de klant.” Wat doe je?',
