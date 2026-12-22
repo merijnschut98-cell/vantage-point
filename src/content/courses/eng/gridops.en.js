@@ -404,8 +404,8 @@ export default {
       recall: [
         {
           q: 'A crew replaced a joint and found a different cable type than the GIS showed. What must happen at the end of the job so the next designer is not surprised?',
-          options: ['Have a colleague check the switching plan', 'Add the cable to the next inspection round', 'Recalculate the load on this cable', 'Update the register to what was built'],
-          answer: 'Update the register to what was built',
+          options: ['Have a colleague check the switching plan', 'Add the cable to the next inspection round', 'Recalculate the load on this cable', 'Record in the register what was built'],
+          answer: 'Record in the register what was built',
           why: 'Without it, every job makes the GIS a little more wrong.',
         },
         {
@@ -1341,8 +1341,8 @@ export default {
       said: 'What engineers say: “Section’s isolated and we’ve closed the open point, everyone’s back on. The crew digs tomorrow, until then that ring has no backup.”',
       recall: [
         {
-          q: 'A region fits remote-controlled switches in its MV stations. Cables fail as often as before, but after a fault the control room now has most customers back within minutes. What do you expect from the yearly figures?',
-          options: ['SAIFI falls, CAIDI stays flat: customers outside the damaged section are no longer cut off', 'SAIFI stays flat, CAIDI stays flat: the damaged cable takes as long to repair as it did before', 'SAIFI stays flat, CAIDI falls: the same customers lose power, but most of them are back sooner', 'SAIFI falls, CAIDI falls: with shorter power cuts, a customer also has fewer of them in a year'],
+          q: 'A region fits remote-controlled switches in its MV stations. Cables fail as often as before, but after a fault the control room now has most customers back after about a quarter of an hour instead of more than an hour. What do you expect from the yearly figures?',
+          options: ['SAIFI falls, CAIDI stays flat: customers outside the damaged section are no longer cut off', 'SAIFI stays flat, CAIDI stays flat: the damaged cable takes as long to repair as it did before', 'SAIFI stays flat, CAIDI falls: the same customers lose power, but most of them are back sooner', 'SAIFI falls, CAIDI falls: most of them are back so soon that it hardly counts as an outage'],
           answer: 'SAIFI stays flat, CAIDI falls: the same customers lose power, but most of them are back sooner',
           hint: 'Take each figure on its own: what does it count, and does the new equipment change that?',
           why: 'The breaker still trips and the same customers still lose power, so interruptions per customer do not change. Most are back sooner, so the average duration of an interruption falls, and SAIDI with it.',

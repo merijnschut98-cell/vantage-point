@@ -711,8 +711,8 @@ export default {
       recall: [
         {
           q: 'Een regio start alle congestieprojecten tegelijk, terwijl de monteursuren tekortschieten. Wat is daarvan het meest waarschijnlijke gevolg?',
-          options: ['Het werk komt sneller klaar, omdat monteurs meer tegelijk doen', 'De prioriteitsregels vervallen, omdat er geen keuze meer nodig is', 'Weinig komt af: veel is gestart, maar niets is snel klaar', 'Het werk wordt goedkoper door de bundeling'],
-          answer: 'Weinig komt af: veel is gestart, maar niets is snel klaar',
+          options: ['Het werk komt sneller klaar, omdat monteurs meer tegelijk doen', 'De prioriteitsregels vervallen, omdat er geen keuze meer nodig is', 'Weinig komt af: veel is gestart, maar niets komt snel klaar', 'Het werk wordt goedkoper door de bundeling'],
+          answer: 'Weinig komt af: veel is gestart, maar niets komt snel klaar',
           why: 'Starten is niet afmaken. Zijn er te weinig uren, dan blijft veel half liggen; kiezen welke projecten volgend jaar starten, met de prioriteitsregels, levert meer af.',
         },
         {
@@ -1341,8 +1341,8 @@ export default {
       said: 'Wat engineers zeggen: “Het stuk is vrijgeschakeld en het openpunt is dicht, iedereen is terug. De ploeg graaft morgen, tot die tijd heeft die ring geen reserve.”',
       recall: [
         {
-          q: 'Een regio maakt de schakelaars in de MS-stations op afstand bedienbaar. Kabels gaan even vaak stuk als eerst, maar na een storing heeft het bedrijfsvoeringscentrum de meeste klanten nu binnen minuten terug. Wat verwacht je van de jaarcijfers?',
-          options: ['SAIFI daalt, CAIDI blijft gelijk: klanten buiten het kapotte stuk vallen niet meer uit', 'SAIFI blijft gelijk, CAIDI blijft gelijk: de kapotte kabel repareren duurt nog even lang als eerst', 'SAIFI blijft gelijk, CAIDI daalt: dezelfde klanten vallen uit, maar de meesten zijn eerder terug', 'SAIFI daalt, CAIDI daalt: bij kortere stroomstoringen heeft een klant er ook minder per jaar'],
+          q: 'Een regio maakt de schakelaars in de MS-stations op afstand bedienbaar. Kabels gaan even vaak stuk als eerst, maar na een storing heeft het bedrijfsvoeringscentrum de meeste klanten nu na ongeveer een kwartier terug in plaats van na ruim een uur. Wat verwacht je van de jaarcijfers?',
+          options: ['SAIFI daalt, CAIDI blijft gelijk: klanten buiten het kapotte stuk vallen niet meer uit', 'SAIFI blijft gelijk, CAIDI blijft gelijk: de kapotte kabel repareren duurt nog even lang als eerst', 'SAIFI blijft gelijk, CAIDI daalt: dezelfde klanten vallen uit, maar de meesten zijn eerder terug', 'SAIFI daalt, CAIDI daalt: de meesten zijn zo snel terug dat het amper als storing telt'],
           answer: 'SAIFI blijft gelijk, CAIDI daalt: dezelfde klanten vallen uit, maar de meesten zijn eerder terug',
           hint: 'Neem elk cijfer apart: wat telt het, en verandert de nieuwe techniek daar iets aan?',
           why: 'De vermogensschakelaar valt nog steeds uit en dezelfde klanten zitten zonder stroom, dus het aantal onderbrekingen per klant verandert niet. De meesten zijn sneller terug, dus de gemiddelde duur van een onderbreking daalt, en de SAIDI mee.',
