@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createSyncer, resendWait, pendingCode } from '../src/core/syncer.js';
+import { createCloud } from '../src/core/cloud.js';
 import { defaultState } from '../src/core/storage.js';
 
 function rig({ remote = null, pullOk = true, pushOk = true, pull, push, onAccount, onAuthLost } = {}) {
@@ -136,4 +137,107 @@ test('a push refused for the wrong account tells the app once too', async () => 
   assert.equal(seen.authLost, 0);
   assert.equal(r.syncer.status().error, 'account');
   assert.equal(r.syncer.status().lastSync, null);
+});
+
+// The app going to the background pushes with no pull. These use the real cloud
+// layer over a stand-in Supabase client, so the row is what would be stored.
+// mode: 'online'; 'expired' (offline, the access token has run out: the client
+// cannot refresh it); 'down' (signed in, the table cannot be reached).
+function device({ row, mode = 'online', xp = 100 }) {
+  const server = { row, mode, gate: null, writes: 0 };
+  const session = { user: { id: 'u1', email: 'me@example.com' } };
+  const offline = { message: 'fetch failed' };
+  const client = {
+    auth: {
+      getSession: async () => (server.mode === 'expired'
+        ? { data: { session: null }, error: { name: 'AuthRetryableFetchError' } }
+        : { data: { session }, error: null }),
+    },
+    from: () => ({
+      select: () => ({ eq: () => ({ maybeSingle: async () => {
+        if (server.gate) await server.gate;
+        return server.mode === 'down' ? { data: null, error: offline } : { data: server.row, error: null };
+      } }) }),
+      upsert: async (r) => {
+        if (server.mode === 'down') return { error: offline };
+        server.writes += 1;
+        server.row = r;
+        return { error: null };
+      },
+    }),
+  };
+  let state = { ...defaultState(), xp, history: [{ ts: 1, drill: 'minute', metrics: { words: 9, fillerRate: 1 } }] };
+  const syncer = createSyncer({
+    cloud: createCloud({ load: async () => ({ createClient: () => client }), expect: () => 'me@example.com' }),
+    getState: () => state,
+    setState: (s) => { state = s; },
+  });
+  return { server, syncer, get state() { return state; } };
+}
+// What another device stored in the meantime.
+const newer = () => ({ user_id: 'u1', state: { ...defaultState(), xp: 500, history: [{ ts: 2, drill: 'prep', metrics: { words: 9, fillerRate: 1 } }] } });
+const rounds = (s) => s.history.map((e) => e.ts).sort();
+
+test('offline with an expired token, then to the background: the newer row in the cloud survives', async () => {
+  const d = device({ row: newer(), mode: 'expired' });
+  assert.equal((await d.syncer.syncNow()).error, 'network');
+  d.server.mode = 'online';
+  await d.syncer.leaving();
+  assert.equal(d.server.row.state.xp, 500);
+  assert.deepEqual(rounds(d.server.row.state), [2]);
+});
+
+test('what was done offline reaches the cloud at the next successful sync', async () => {
+  const d = device({ row: newer(), mode: 'expired' });
+  await d.syncer.syncNow();
+  d.server.mode = 'online';
+  await d.syncer.leaving();
+  assert.equal((await d.syncer.syncNow()).ok, true);
+  assert.equal(d.server.row.state.xp, 500);
+  assert.deepEqual(rounds(d.server.row.state), [1, 2]);
+  assert.deepEqual(rounds(d.state), [1, 2]);
+});
+
+test('a pull that failed with a valid token does not push on the way out either', async () => {
+  const d = device({ row: newer(), mode: 'down' });
+  assert.equal((await d.syncer.syncNow()).error, 'pull');
+  d.server.mode = 'online';
+  await d.syncer.leaving();
+  assert.equal(d.server.row.state.xp, 500);
+});
+
+test('leaving before any sync writes nothing', async () => {
+  const d = device({ row: newer() });
+  await d.syncer.leaving();
+  assert.equal(d.server.writes, 0);
+});
+
+test('leaving while the first pull is still running writes nothing of its own', async () => {
+  const d = device({ row: newer() });
+  let release;
+  d.server.gate = new Promise((r) => { release = r; });
+  const running = d.syncer.syncNow();
+  await d.syncer.leaving();
+  assert.equal(d.server.writes, 0);
+  release();
+  await running;
+  assert.equal(d.server.row.state.xp, 500);
+});
+
+test('a sync that fails after a good one stops the push again', async () => {
+  const d = device({ row: null });
+  await d.syncer.syncNow();
+  d.server.mode = 'expired';
+  await d.syncer.syncNow();
+  d.server.mode = 'online';
+  d.server.row = newer();
+  await d.syncer.leaving();
+  assert.equal(d.server.row.state.xp, 500);
+});
+
+test('after a successful sync, leaving still pushes', async () => {
+  const d = device({ row: null });
+  await d.syncer.syncNow();
+  await d.syncer.leaving();
+  assert.equal(d.server.writes, 2);
 });

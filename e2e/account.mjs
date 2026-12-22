@@ -27,7 +27,7 @@ export function createClient(url, key, options) {
   let session = cfg().session ? { user: { id: 'u1', email: cfg().session } } : null;
   return {
     auth: {
-      getSession: async () => ({ data: { session }, error: null }),
+      getSession: async () => (cfg().offline ? { data: { session: null }, error: { name: 'AuthRetryableFetchError' } } : { data: { session }, error: null }),
       signInWithOtp: async (args) => { rec('__auth', ['otp', args]); return cfg().otp || { data: {}, error: null }; },
       verifyOtp: async (args) => {
         rec('__auth', ['verify', args]);
@@ -242,6 +242,26 @@ export const accountSections = [
     await settings(page);
     check(await page.locator('.sync-card [data-role="code"]').count() === 0, 'a code field showed');
     check((await stored(page)).settings.syncOn === true, 'sync turned off');
+  }),
+
+  section('background: after a failed sync nothing is pushed, after a good one it is', async ({ go, check }) => {
+    const hide = (page) => page.evaluate(() => {
+      Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => 'hidden' });
+      document.dispatchEvent(new Event('visibilitychange'));
+    });
+    const writes = async (page) => ((await win(page, '__calls')) || []).filter((c) => c[0] === 'upsert').length;
+    const start = { state: stateOf({ syncOn: true, syncEmail: 'me@example.com' }), cfg: { session: 'me@example.com', offline: true } };
+    const page = await go(start);
+    await page.waitForFunction(() => window.__app.syncer && window.__app.syncer.status().error === 'network');
+    await setCfg(page, { offline: false });
+    await hide(page);
+    await page.waitForTimeout(400);
+    check(await writes(page) === 0, 'a row was written after a failed sync');
+
+    const page2 = await go({ ...start, cfg: { session: 'me@example.com' } });
+    await page2.waitForFunction(() => window.__app.syncer && window.__app.syncer.status().lastSync !== null);
+    await hide(page2);
+    await page2.waitForFunction(() => (window.__calls || []).filter((c) => c[0] === 'upsert').length === 2, null, { timeout: 5000 });
   }),
 
   section('legacy mismatch: one question, nothing read or written before a yes', async ({ go, check, base }) => {

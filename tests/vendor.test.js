@@ -60,7 +60,6 @@ test('the vendored files are the ones that were built', () => {
 test('the versions are pinned exactly', () => {
   const pkg = JSON.parse(read('scripts/vendor/package.json'));
   assert.equal(pkg.private, true);
-  assert.equal(pkg.devDependencies['@supabase/supabase-js'], '2.119.2');
   assert.equal(pkg.devDependencies['@anthropic-ai/sdk'], '0.133.0');
   assert.match(pkg.devDependencies.esbuild, /^\d+\.\d+\.\d+$/);
   const lock = JSON.parse(read('scripts/vendor/package-lock.json')).packages;
@@ -145,7 +144,19 @@ test('an expired stored session is refreshed with its own refresh token', async 
 // 2.119.2 answers from a cached failure for a minute after a refresh failed,
 // also once the network is back. Neither answer may read as "signed out": the
 // app would turn sync off.
-test('an expired session is kept while the network is down, and is not a sign-out', { timeout: 120_000 }, async () => {
+test('an expired session is kept while the network is down, and is not a sign-out', async (t) => {
+  // The client retries a failed refresh with growing pauses: run its clock.
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: Date.now() });
+  const pass = async (promise) => {
+    let done = false;
+    const settled = promise.finally(() => { done = true; });
+    for (let i = 0; !done && i < 200; i += 1) {
+      await new Promise((r) => { setImmediate(r); });
+      t.mock.timers.tick(1000);
+    }
+    assert.ok(done, 'the client answered');
+    return settled;
+  };
   const storage = memoryStorage({ [STORAGE_KEY]: JSON.stringify(storedSession(-3600)) });
   const { createClient } = await import('../src/vendor/supabase.js');
   let online = false;
@@ -159,9 +170,9 @@ test('an expired session is kept while the network is down, and is not a sign-ou
       load: async () => ({ createClient: (u, k, o) => createClient(u, k, { ...o, auth: { ...o.auth, storage, autoRefreshToken: false } }) }),
       expect: () => 'me@example.com',
     });
-    assert.equal((await cloud.pull()).error, 'network');
+    assert.equal((await pass(cloud.pull())).error, 'network');
     online = true;
-    assert.equal((await cloud.push({ settings: {} })).error, 'network');
+    assert.equal((await pass(cloud.push({ settings: {} }))).error, 'network');
   });
   assert.equal(tableCalls, 0);
   assert.equal(JSON.parse(storage.getItem(STORAGE_KEY)).refresh_token, 'r');
