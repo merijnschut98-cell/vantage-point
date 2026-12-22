@@ -130,7 +130,10 @@ test('v18 state loads the same under the new storage as under the old one', () =
   // and the Snap ik niet taps (help ladder step 2), empty for him
   assert.deepEqual(now.unclear, {});
   const { voiceLog, unclear, ...others } = now;
-  assert.deepEqual({ ...others, courses: rest }, oldLoad(b));
+  // and the coach model: a saved Opus 5.5 moves to 5.6 (v764)
+  const was = oldLoad(b);
+  assert.equal(was.settings.model, 'claude-opus-5-5');
+  assert.deepEqual({ ...others, courses: rest }, { ...was, settings: { ...was.settings, model: 'claude-opus-5-6' } });
 });
 
 test('the old client keeps an again field it does not know through its own load and save', () => {
