@@ -137,7 +137,7 @@ export default {
         {
           q: 'Your WBS contains the work package “Analyse breakdown data”: one analyst, estimated at 200 hours. What do you do according to the 8–80 rule?',
           options: [
-            'Leave it: one analyst can finish the package',
+            'Leave it: one analyst can finish the whole package',
             'Add a second analyst and split the hours',
             'Split it into at least three smaller packages',
             'Merge it with the package “Discuss causes”',
@@ -404,20 +404,23 @@ export default {
           why: 'An exclusion fixes the expectation in advance: the question already has an answer on paper. A sharper goal helps too and would win if the confusion were about the goal itself (what “lead time” measures), but it doesn’t say what you exclude; the director has to infer it.',
         },
         {
-          q: 'You write the goal on the scope page: the lead time of the CNC department goes from an average of 15 to 8 working days. How many percent shorter is that?',
-          number: 46.7,
-          tolerance: 0.5,
-          unit: '%',
-          why: '(15 − 8) / 15 = 7 / 15 = 0.467, so about 46.7% shorter.',
-          hint: 'Divide the difference in working days by the old lead time.',
+          q: 'Your sponsor signed your improvement project’s scope page the middle way: some of it fixed, some of it open. Halfway, the team has learned a lot. Which change can it make without going back to the sponsor?',
+          options: [
+            'Swap the planned software for a new shift handover, as that tackles the cause better',
+            'Tighten the target from 5% to 3% late orders, as the first results are ahead of plan',
+            'Add the warehouse to the project, as most of the delay turns out to start over there',
+            'Measure average days late instead of late orders, as that shows the progress better',
+          ],
+          answer: 'Swap the planned software for a new shift handover, as that tackles the cause better',
+          why: 'The middle way fixes the goal and what is out of scope, not the solution. A tighter target, another measure or taking in the warehouse all change what was signed, however sensible they sound.',
         },
         {
           q: 'The planner says: “The MES data is reliable from January, I’m counting on that.” What do you do with it on the page?',
           options: [
-            'Write it down as an assumption and put the important ones on the risk register',
+            'Include it as a deliverable and give it an owner in the WBS',
             'Write it down as a constraint, because data quality can’t be changed by the project',
             'Write it down as an acceptance criterion, so the sponsor signs for it',
-            'Include it as a deliverable and give it an owner in the WBS',
+            'Write it down as an assumption and put the important ones on the risk register',
           ],
           answer: 'Write it down as an assumption and put the important ones on the risk register',
           why: 'It isn’t proven yet, so it is an assumption; if it’s wrong it is a risk that has already happened. A constraint is fixed (budget, end date); data quality isn’t.',
@@ -657,10 +660,10 @@ export default {
         {
           q: 'The pilot depends on a template for switching plans that the control centre makes itself. How do you put it in the product flow diagram and the schedule?',
           options: [
-            'As an external product, with an owner at the control room and a date',
+            'Not separately: it is already in the pilot’s product description',
             'As a work package of the team, with hours and an owner from the team',
             'As a management product of the steering group, with a decision date',
-            'Not separately: it is already in the pilot’s product description',
+            'As an external product, with an owner at the control room and a date',
           ],
           answer: 'As an external product, with an owner at the control room and a date',
           why: 'The project doesn’t make the template itself, so it is an external product: an ellipse with an owner outside the team and the latest date you need it. As a work package you would suggest you control it.',
@@ -679,12 +682,15 @@ export default {
           why: 'A large part of a product description is about quality: without a criterion nobody knows when it is done, and this is where you answer “who says this is good, and how can they tell?”. The purpose is useful too and wins when nobody knows why the product is needed; for trained work planners the purpose is clear, the checkable end point is not.',
         },
         {
-          q: 'The pilot (6 weeks) needs two things: the standard way of working and an external template that arrives in week 9. The baseline takes 3 weeks from now and the standard way of working 4 weeks after that. After how many weeks from now is the pilot finished at the earliest?',
-          number: 15,
-          tolerance: 0.1,
-          unit: 'weeks',
-          why: 'The standard way of working is ready after 3 + 4 = 7 weeks, the template after 9. The pilot starts at the later of the two, week 9, and takes 6 weeks: 15.',
-          hint: 'The pilot can only start when both predecessors are done: take the later one.',
+          q: 'The pilot of a new packing method cannot start without a test report from an outside lab. Your team needs that report first, to set up the packing machine. The lab asks what date you need it by. What do you answer?',
+          options: [
+            'The day the pilot is due to start, as the machine must be set up by that date',
+            'The day your lab expects to finish, as a date you chose yourselves is sure to hold',
+            'The day the team starts on the machine, as that work cannot go ahead without it',
+            'The first day your lab can manage, as an early report leaves us the most room',
+          ],
+          answer: 'The day the team starts on the machine, as that work cannot go ahead without it',
+          why: 'For something from outside you name the date by which you need it at the latest: when the first work that needs it starts. The pilot date is too late for setting up the machine, and the lab’s own date or “as early as you can” say nothing about when you need it.',
         },
         {
           q: 'A team writes down what the project makes. Which line is a product in product-based planning?',
@@ -909,12 +915,16 @@ export default {
           why: 'If you forecast that a tolerance will be exceeded, you report it straight away as an exception, not once it has happened. You can’t adjust the baseline yourself outside your margin; catching up with overtime is an option to put to the steering group, not a replacement for the report.',
         },
         {
-          q: 'You must tell the steering group what a change request does. It costs 5 weeks of extra work on the critical path; the project buffer is 3 weeks. How many weeks does the end date move if the steering group says yes and you shift nothing else?',
-          number: 2,
-          tolerance: 0.1,
-          unit: 'weeks',
-          why: 'Extra work on the critical path moves the end date, minus the buffer that is left: 5 − 3 = 2 weeks.',
-          hint: 'Subtract the buffer from the extra work.',
+          q: 'A change request adds 9 weeks of work on the critical path. The project buffer is 4 weeks. The steering group says yes and nothing else moves. How far does the end date move?',
+          options: [
+            '4 weeks',
+            '5 weeks',
+            '9 weeks',
+            '13 weeks',
+          ],
+          answer: '5 weeks',
+          why: 'Extra work on the critical path moves the end date, minus the buffer that is left: 9 − 4 = 5 weeks.',
+          hint: 'What does the buffer take up, and what is left over?',
         },
         {
           q: 'In week 8 you work out the planning package “roll-out to line 4” into work packages with an owner and an estimate. A manager says: “This is a scope change, so it goes to the steering group.” What is your answer?',
@@ -1148,12 +1158,16 @@ export default {
       said: 'What you hear in projects: “That date’s fine, as long as IT delivers on time. Has anyone actually asked IT?”',
       recall: [
         {
-          q: 'A project has two chains in which each task starts only when the previous one in the chain is done. Chain 1: A (3 weeks), B (4), D (2). Chain 2: A (3), C (6), D (2). How many weeks is the critical path?',
-          number: 11,
-          tolerance: 0.1,
-          unit: 'weeks',
-          why: 'Chain 1 takes 3 + 4 + 2 = 9 weeks, chain 2 takes 3 + 6 + 2 = 11 weeks. The longest chain is the critical path: 11.',
-          hint: 'Add up the duration per chain; the critical path is the longest.',
+          q: 'A project has two chains; each task starts when the previous one in its chain is done. Both start with task A (5 weeks) and end with task D (1 week). In between, one chain has B (7) and the other C (11). How long is the critical path?',
+          options: [
+            '13 weeks',
+            '17 weeks',
+            '24 weeks',
+            '30 weeks',
+          ],
+          answer: '17 weeks',
+          why: 'Chain A-B-D takes 5 + 7 + 1 = 13 weeks, chain A-C-D 5 + 11 + 1 = 17 weeks. The longest chain is the critical path: 17.',
+          hint: 'Add up each chain from start to finish.',
         },
         {
           q: 'You list the milestones of your schedule. Which line is a good milestone?',
@@ -1659,12 +1673,16 @@ export default {
       said: 'What you hear in projects: “According to MS Project we still have two weeks of float. On which task, actually?”',
       recall: [
         {
-          q: 'In a network, A (4 weeks) comes before B (5 weeks) and C (2 weeks). D (3 weeks) only starts when B and C are done. How many weeks of total float does C have?',
-          number: 3,
-          tolerance: 0.1,
-          unit: 'weeks',
-          why: 'A-B-D takes 4 + 5 + 3 = 12 weeks, A-C-D 4 + 2 + 3 = 9 weeks. So C may slip 12 − 9 = 3 weeks without moving the end.',
-          hint: 'Compare the length of the chain via C with the critical path.',
+          q: 'In a network, A (3 weeks) comes before B (9 weeks) and C (4 weeks). D (6 weeks) only starts when B and C are done. What is the total float of C?',
+          options: [
+            '5 weeks',
+            '8 weeks',
+            '11 weeks',
+            '13 weeks',
+          ],
+          answer: '5 weeks',
+          why: 'A-B-D takes 3 + 9 + 6 = 18 weeks, A-C-D 3 + 4 + 6 = 13 weeks. So C may slip 18 − 13 = 5 weeks without moving the end.',
+          hint: 'How much room does the chain through C have compared with the longest one?',
         },
         {
           q: 'You calculate the network and see that activity F has zero total float. The planner still wants to start F a week later because the team lead is on holiday. What does that mean for the project?',
@@ -1915,12 +1933,16 @@ export default {
           why: 'Fast-tracking is doing activities partly at the same time: ordering while the drawing may still change. A trainer, extra technicians and overtime are crashing: they mainly cost money.',
         },
         {
-          q: 'The critical path must be 1 week shorter. Options: X (on the critical path) 2 weeks shorter for €10,000; Y (on the critical path) 1 week shorter for €4,000; Z (the electrics, not critical) 1 week shorter for €3,000. How many euros does the cheapest choice cost that really moves the end by a week?',
-          number: 4000,
-          tolerance: 1,
-          unit: '€',
-          why: 'Z is cheaper but isn’t on the critical path: it gains nothing for the end date. Y gains exactly 1 week for €4,000; X costs more and gives more than needed.',
-          hint: 'Only activities on the critical path gain time for the end date.',
+          q: 'The critical path must be 1 week shorter, and each option can only be taken whole. X, on the critical path: 3 weeks shorter for €15,000. Y, on the critical path: 1 week for €6,000. Z, not on it: 1 week for €2,000. What is the least you pay to bring the end forward by a week?',
+          options: [
+            '€2,000',
+            '€5,000',
+            '€6,000',
+            '€8,000',
+          ],
+          answer: '€6,000',
+          why: 'Z is not on the critical path, so it gains nothing for the end date. Y gains 1 week for €6,000. X costs €5,000 per week, but can only be bought whole, for €15,000.',
+          hint: 'Which options move the end date at all?',
         },
         {
           q: 'A software project is two months behind. The manager wants to add four developers to hit the date. What does Brooks’s law predict?',
@@ -2168,20 +2190,28 @@ export default {
       said: 'What you hear in projects: “That’s two days of work, tops. I’ll do it next week.”',
       recall: [
         {
-          q: 'You estimate a breakdown analysis with three points: optimistic 4 days, most likely 6, pessimistic 14. What is the PERT average, (O + 4M + P) / 6, in days?',
-          number: 7,
-          tolerance: 0.1,
-          unit: 'days',
-          why: '(4 + 4 × 6 + 14) / 6 = 42 / 6 = 7 days: more than the “most likely” 6, because more can go wrong than right.',
-          hint: 'Add O, four times M and P, and divide by 6.',
+          q: 'You estimate the clean-up of supplier data with three points: optimistic 5 days, most likely 8, pessimistic 23. What is the PERT average?',
+          options: [
+            '6 days',
+            '8 days',
+            '10 days',
+            '12 days',
+          ],
+          answer: '10 days',
+          why: '(5 + 4 × 8 + 23) / 6 = 60 / 6 = 10 days: more than the “most likely” 8, because far more can go wrong than right.',
+          hint: 'The most likely figure counts more heavily than the other two.',
         },
         {
-          q: 'A shift lead has 24 hours of work (effort) to do and 4 hours a week free for the project. How many calendar weeks does that take, without holidays?',
-          number: 6,
-          tolerance: 0.1,
-          unit: 'weeks',
-          why: 'Duration = effort divided by hours per week: 24 / 4 = 6 weeks. Holidays and peak season come on top.',
-          hint: 'Divide the hours of work by the hours they really have per week.',
+          q: 'A shift lead has 40 hours of work to do for your project and can give it 5 hours a week. One week of holiday falls in that period. What is the duration?',
+          options: [
+            '2 weeks',
+            '7 weeks',
+            '8 weeks',
+            '9 weeks',
+          ],
+          answer: '9 weeks',
+          why: 'Effort divided by hours per week gives 40 / 5 = 8 weeks of work. The holiday week is added to the duration, not to the effort: 9 weeks.',
+          hint: 'Start from the hours they really have each week.',
         },
         {
           q: 'A team member wants to add 20% extra time to every task “to be safe”. You prefer one visible buffer at the end. What is your strongest argument?',
@@ -2447,12 +2477,16 @@ export default {
       said: 'What you hear in projects: “We did that last year too, it was done in six weeks.” Was it, really?',
       recall: [
         {
-          q: 'You estimate parametrically the preparation of value stream workshops (a session to map the flow of a product family). Norm: 3 days of preparation per product family. There are 6 product families. How many days do you estimate?',
-          number: 18,
-          tolerance: 0.1,
-          unit: 'days',
-          why: 'Parametric is a norm figure times a quantity: 3 × 6 = 18 days.',
-          hint: 'Multiply the norm figure by the number of families.',
+          q: 'The norm for a new way of working is 6 hours of coaching per workplace. There are 20 workplaces, and a coach works 8 hours a day. How many coaching days do you estimate parametrically?',
+          options: [
+            '5 days',
+            '15 days',
+            '27 days',
+            '120 days',
+          ],
+          answer: '15 days',
+          why: 'Parametric is a norm figure times a quantity: 6 × 20 = 120 hours. At 8 hours a day that is 15 coaching days.',
+          hint: 'Check which unit the norm is in and which unit is asked.',
         },
         {
           q: 'Your team estimates a roll-out bottom-up at 120 days. An earlier, comparable roll-out took 170 days. What is the most likely cause of the difference?',
@@ -2468,10 +2502,10 @@ export default {
         {
           q: 'An expert estimates a changeover project at 10 weeks. You find eight comparable, finished ones: they overran by 40% on average. What do you do according to the outside view?',
           options: [
-            'Place their estimate in the spread of those projects and plan with an overrun',
+            'Ask them for a three-point estimate and take the PERT average',
             'Have them work out their own plan step by step again and explain it',
             'Ask an external consultant to make an independent estimate of their own',
-            'Ask them for a three-point estimate and take the PERT average',
+            'Place their estimate in the spread of those projects and plan with an overrun',
           ],
           answer: 'Place their estimate in the spread of those projects and plan with an overrun',
           why: 'The outside view looks at how comparable projects actually went: you place the estimate in the reference class. Working their plan out step by step again is exactly the inside view, and a three-point estimate from them is still their own plan.',
@@ -2686,21 +2720,25 @@ export default {
         {
           q: 'An activity has O = 6, M = 9 and P = 24 days. What is the standard deviation according to PERT, (P − O) / 6?',
           options: [
-            '3 days',
+            '6 days',
             '18 days',
             '4.5 days',
-            '6 days',
+            '3 days',
           ],
           answer: '3 days',
           why: '(24 − 6) / 6 = 18 / 6 = 3 days. The most likely figure M plays no part in this formula.',
         },
         {
-          q: 'Two independent activities on the critical path have a standard deviation of 3 and 4 weeks. What is the standard deviation of the path together, in weeks?',
-          number: 5,
-          tolerance: 0.1,
-          unit: 'weeks',
-          why: 'You add variances: 3² + 4² = 9 + 16 = 25, the square root is 5 weeks. Adding the spreads (7) would be too much.',
-          hint: 'Square, add and take the square root.',
+          q: 'Two independent activities on the critical path have a standard deviation of 6 and 8 days. What is the standard deviation of the two together?',
+          options: [
+            '7 days',
+            '10 days',
+            '14 days',
+            '100 days',
+          ],
+          answer: '10 days',
+          why: 'You add variances: 6² + 8² = 36 + 64 = 100, and the square root is 10 days. Adding the spreads (14) would be too much.',
+          hint: 'Spreads themselves cannot simply be added.',
         },
         {
           q: 'A colleague adds the standard deviations of three critical activities (2 + 2 + 2 = 6 days) and calls that the spread of the path. What is wrong with that sum?',
@@ -2727,10 +2765,10 @@ export default {
         {
           q: 'Why do you divide the difference between P and O by 6 to get the standard deviation?',
           options: [
-            'It is a PERT convention, based on an assumed distribution, not a measurement',
+            'The total of three estimates is six times the standard deviation',
             'Six is the average number of activities on a critical path',
             'That way you get the difference between P and M',
-            'The total of three estimates is six times the standard deviation',
+            'It is a PERT convention, based on an assumed distribution, not a measurement',
           ],
           answer: 'It is a PERT convention, based on an assumed distribution, not a measurement',
           why: 'The six comes from an assumption about the shape of the distribution. So the result is a guideline, not a measured value.',
@@ -2952,12 +2990,16 @@ export default {
       said: 'What you hear in projects: “We’ve built in a bit of margin everywhere, so it’ll be fine.”',
       recall: [
         {
-          q: 'With everyone’s own reserve the chain was estimated at 32 weeks. Estimated at a duration you meet about half the time, the tasks together are 20 weeks. The project buffer is half of the time removed. How many weeks are the chain and the project buffer together?',
-          number: 26,
-          tolerance: 0.1,
-          unit: 'weeks',
-          why: 'Removed: 32 − 20 = 12 weeks; buffer: half of that is 6 weeks. Chain plus buffer: 20 + 6 = 26 weeks, 6 shorter than 32.',
-          hint: 'First work out how much time you take out of the tasks; the buffer is half of that.',
+          q: 'With everyone’s own reserve a chain was estimated at 50 weeks. At durations you meet about half the time, the tasks add up to 34 weeks. The project buffer is half of the time removed. How long are chain and buffer together?',
+          options: [
+            '8 weeks',
+            '34 weeks',
+            '42 weeks',
+            '50 weeks',
+          ],
+          answer: '42 weeks',
+          why: 'Removed: 50 − 34 = 16 weeks; the buffer is half of that, 8 weeks. Chain plus buffer: 34 + 8 = 42 weeks.',
+          hint: 'First work out how much time was taken out of the tasks.',
         },
         {
           q: 'A side chain joins your critical chain after task 3: a 5-week delivery from the supplier. Where do you place buffer, so the critical chain doesn’t have to wait?',
@@ -3722,12 +3764,16 @@ export default {
       said: 'What you hear in projects: “Kees will just do it. Kees just does everything.”',
       recall: [
         {
-          q: 'A planner works 40 hours a week: 30 go to their normal planning work and 4 to meetings. In week 7, 15 hours of project tasks are under their name. How many hours are they overloaded in week 7?',
-          number: 9,
-          tolerance: 0.1,
-          unit: 'hours',
-          why: 'Available for the project: 40 − 30 − 4 = 6 hours. Planned is 15 hours, so 15 − 6 = 9 hours too many.',
-          hint: 'First subtract what they already spend on normal work and meetings.',
+          q: 'A planner works 36 hours a week: 24 go to normal planning work and 5 to meetings and disruptions. In week 7, 18 hours of project tasks are under their name. By how many hours are they overloaded?',
+          options: [
+            '0 hours',
+            '6 hours',
+            '11 hours',
+            '18 hours',
+          ],
+          answer: '11 hours',
+          why: 'Available for the project: 36 − 24 − 5 = 7 hours. Planned is 18 hours, so 18 − 7 = 11 hours too many.',
+          hint: 'First work out what is really left for the project.',
         },
         {
           q: 'The histogram shows the engineer has twelve hours too many in week 4. The end date may not move, and the overloaded task has 2 weeks of float. Which approach do you choose?',
@@ -3805,10 +3851,10 @@ export default {
         {
           q: 'Your schedule is right on dependencies, but the execution still gets stuck. What is the most likely cause?',
           options: [
-            'The same people are in too many places at once in the same weeks',
+            'The sponsor has not confirmed the end date',
             'The tasks are estimated too short, so the buffer is gone',
             'The critical path is not drawn in the schedule',
-            'The sponsor has not confirmed the end date',
+            'The same people are in too many places at once in the same weeks',
           ],
           answer: 'The same people are in too many places at once in the same weeks',
           why: 'Dependencies say nothing about who does the work. If one person has too many tasks in the same week, it cannot all be done, however good the order.',
@@ -3983,12 +4029,16 @@ export default {
       said: 'What you hear in projects: “We’ve mapped the risks, everything is amber.” What does amber cost?',
       recall: [
         {
-          q: 'The supplier has a 40% chance of being late; that would cost €15,000 extra. How many euros is the expected monetary value of this risk?',
-          number: 6000,
-          tolerance: 1,
-          unit: '€',
-          why: 'Probability times impact: 0.4 × 15,000 = €6,000.',
-          hint: 'Multiply the probability by the amount if it happens.',
+          q: 'There is a 15% chance that a permit comes late; that would cost €80,000 extra. What is the expected monetary value of this risk?',
+          options: [
+            '€1,200',
+            '€12,000',
+            '€68,000',
+            '€80,000',
+          ],
+          answer: '€12,000',
+          why: 'Probability times impact: 0.15 × 80,000 = €12,000.',
+          hint: 'The amount counts only as far as the risk is likely.',
         },
         {
           q: 'You manage the risk register of a roll-out project at a grid operator. Which of these four risks do you escalate to the sponsor?',
@@ -4066,10 +4116,10 @@ export default {
         {
           q: 'In the risk session someone mentions that the supplier may deliver a week early. What is the best reaction?',
           options: [
-            'Write it down as a positive risk and ask how to make that chance bigger',
+            'Discuss it once the supplier really delivers early',
             'Leave it for now, because the supplier has not confirmed a date',
             'Note it as a threat to the night-shift schedule',
-            'Discuss it once the supplier really delivers early',
+            'Write it down as a positive risk and ask how to make that chance bigger',
           ],
           answer: 'Write it down as a positive risk and ask how to make that chance bigger',
           why: 'A positive risk is an uncertainty that could help the project. You give it a response, such as exploit or enhance, instead of leaving it to chance.',

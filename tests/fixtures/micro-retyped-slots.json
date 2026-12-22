@@ -236,6 +236,9 @@
     "pm.portfolio.prioritise#r0": "120k / 40 days = 3k per scarce day sum, now: risk-adjusted value per scarce day (60% of 480k over 32 days = 9k) as a tap answer",
     "pm.portfolio.benefits#r1": "1,200 crew-days x 750 = 900k sum, now: yearly benefit of cutting wasted crew-days from 130 to 80 a month at 650 (390k) as a tap answer",
     "pm.portfolio.capacity#r0": "30% of 190 = 57 days sum (the card’s own example), now: project days from 240 paper days, 45 + 15 lost and a 60% day job (72) as a tap answer",
-    "pm.portfolio.boardroom#r1": "20-minute slot, 5 minutes of talking number, now: what to change when the board interrupts early"
+    "pm.portfolio.boardroom#r1": "20-minute slot, 5 minutes of talking number, now: what to change when the board interrupts early",
+    "pm.plan.schedule#r0": "3 + 6 + 2 = 11 weeks critical path sum (num), now: the same kind of sum as a tap answer with fresh durations that do not reuse the worked example (5 + 11 + 1 = 17 weeks)",
+    "pm.plan.estimate#r0": "(4 + 4 x 6 + 14) / 6 = 7 days PERT sum (num, reused the card example), now: a PERT average as a tap answer with fresh figures (5, 8, 23 give 10 days)",
+    "pm.plan.estimate#r1": "24 / 4 = 6 weeks duration sum (num), now: a tap answer on duration from effort and hours a week, with a holiday week added to the duration (40 / 5 + 1 = 9 weeks)"
   }
 }
