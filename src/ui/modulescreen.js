@@ -156,7 +156,9 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
   });
   // The look back: the first time the screen opens after a level test opens, one sheet at a time.
   // Marked shown on either button (and at once, so a redraw never shows it a second time).
+  // One filled button on the screen: Verder is quiet while the sheet is up, and filled again after Later.
   const pending = lookPending;
+  const cont = continueButton(app, meta, model.next, `btn ${pending ? 'btn-quiet' : 'btn-primary'} module-continue`);
   let sheet = null;
   if (pending) {
     const { level } = pending;
@@ -165,7 +167,10 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
       moduleId: meta.id,
       level,
       onOpen: () => { unlockBadgeToast(app, 'lookBack'); app.go('test', { subject: meta.subject, moduleId: meta.id, testId: levelTestId(meta.id, level), from: FROM_MODULE }); },
-      onLater: () => sheet.remove(),
+      onLater: () => {
+        sheet.remove();
+        if (cont) { cont.classList.remove('btn-quiet'); cont.classList.add('btn-primary'); }
+      },
     });
   }
   root.append(h('main', { class: 'screen module-screen' },
@@ -181,7 +186,7 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
     sheet,
     intro,
     // The next step sits right under the intro (UI phase 5, F8), not after the path and the tests.
-    continueButton(app, meta, model.next, 'btn btn-primary module-continue'),
+    cont,
     parts.path ? topicsEl : null,
     parts.list ? lessonList(app, meta) : null,
     comingTopicsList(app, meta),

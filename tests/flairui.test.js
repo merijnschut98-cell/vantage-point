@@ -121,6 +121,18 @@ test('start card shows the subject title after the name, nothing before the firs
   assert.equal(subjectTitle(t, { ...defaultState(), titles: { eng: { rank: 2, ts: 1 } } }, 'pm'), null);
 });
 
+test('the next-title line says one level in the singular, in both languages', () => {
+  const en = translator('en');
+  assert.equal(t('titleNextLevels', 1, 'Gezel'), 'Nog 1 niveau tot Gezel');
+  assert.equal(t('titleNextLevels', 2, 'Gezel'), 'Nog 2 niveaus tot Gezel');
+  assert.equal(en('titleNextLevels', 1, 'Journeyman'), '1 more level to Journeyman');
+  assert.equal(en('titleNextLevels', 2, 'Journeyman'), '2 more levels to Journeyman');
+  assert.equal(t('titleNext', 1, '1 bronzen medaille', 'Gezel'), 'Nog 1 niveau en 1 bronzen medaille tot Gezel');
+  assert.equal(t('titleNext', 3, '1 bronzen medaille', 'Gezel'), 'Nog 3 niveaus en 1 bronzen medaille tot Gezel');
+  assert.equal(en('titleNext', 1, '1 bronze medal', 'Journeyman'), '1 more level and 1 bronze medal to Journeyman');
+  assert.equal(en('titleNext', 3, '1 bronze medal', 'Journeyman'), '3 more levels and 1 bronze medal to Journeyman');
+});
+
 test('progress shows titleNext with the missing levels and medals', () => {
   const NOW = new Date(2026, 10, 2, 9).getTime();
   const one = engWith({ lessons: { 'eng.flow.takt': { passed: 1 } } });
