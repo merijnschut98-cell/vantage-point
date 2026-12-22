@@ -174,6 +174,18 @@
     "eng.improve.verify#r0": "num→mc, rewritten read-and-judge (calc rule, 22 Dec): 2,000 x 0.5% = 10 expected defects sum, now: what a quiet week says for a frequent defect against a rare one (far more for the frequent one)",
     "eng.industry40.machinedata#r0": "112.5 minute sum (45 short stops of 2.5 minutes missing from the manual log), now: why the total exceeds the chart by reason when reasons are asked only above a set length",
     "eng.industry40.twin#r0": "76.5% series availability sum (90% x 85% without a buffer), now: whether a machine standing still behind a full belt is blocked or starved, and where to look",
-    "pm.stuck.experiment#r0": "30 calls x 8 minutes = 4 hours typed sum, now: the same kind of sum as a choice, 45 calls x 8 minutes = 6 hours (new numbers so the key is not the 4 hours in the worked example; distractors: calls left out, minutes per call left out, divided by 100)"
+    "pm.stuck.experiment#r0": "30 calls x 8 minutes = 4 hours typed sum, now: the same kind of sum as a choice, 45 calls x 8 minutes = 6 hours (new numbers so the key is not the 4 hours in the worked example; distractors: calls left out, minutes per call left out, divided by 100)",
+    "pm.formats.catalogue#r2": "7.5 hours of steering group sum (20 weeks, 90 minutes every four weeks), now: which problem from the weekly goes to the steering group",
+    "pm.formats.kickoff#r2": "6 person-hours saved by a shorter kick-off sum (bank b4 asks the same sum), now: what still needs room time after a good pre-read",
+    "pm.formats.system#r2": "3 hours saved by merging two meetings sum, now: which two meetings to merge, judged by what they produce",
+    "pm.formats.governance#r2": "18 of 40 hours = 45% sum, now: the hidden cost of adding a weekly meeting that replaces nothing",
+    "pm.formats.workshop#r2": "90-minute session, 20 minutes left sum, now: the same add-up with other blocks and a break, as a tap answer",
+    "pm.formats.brownpaper#r2": "6 of 24 handovers = 25% sum, now: how a remark about a problem goes on the brown paper",
+    "pm.formats.design#r2": "14 x 3 = 42 person-hours sum, now: how to plan the start of a session when pre-work was asked",
+    "pm.formats.diverge#r2": "30 ideas / 5 minutes = 6 sum, now: the drawback of fixing headings before sorting silent-writing notes",
+    "pm.formats.session#r1": "10 x 3 = 30 dots sum (bank b24 asks the same sum), now: why clustering comes before the voting round",
+    "pm.formats.decide#r1": "minimum majority of 9 = 5 votes sum, now: whether the largest of three groups is a majority",
+    "pm.formats.interviews#r2": "8 x (45 + 30) minutes = 10 hours sum (bank b33 asks the same sum), now: a quote without a name that still identifies the speaker",
+    "pm.formats.kaizenevent#r0": "8 x 3 x 8 = 192 person-hours sum (bank b38 asks the same sum), now: why an event with salaried staff is not free"
   }
 }
