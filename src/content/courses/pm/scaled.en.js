@@ -108,11 +108,15 @@ export default {
       said: 'What you hear in the corridor at Maasveld: “Now we are suddenly called a train. Am I not simply still in the grid systems department?”',
       recall: [
         {
-          q: 'A PI lasts 12 weeks and consists of iterations of 3 weeks. The last one is the IP iteration. How many iterations are left to build in?',
-          number: 3,
-          tolerance: 0.5,
-          unit: 'iterations',
-          why: '12 / 3 = 4 iterations in total. The last one is the IP iteration, so 4 − 1 = 3 to build in.',
+          q: 'A PI lasts 8 weeks and consists of iterations of 2 weeks. The last one is the IP iteration. How many iterations are left to build in?',
+          options: [
+            '4',
+            '3',
+            '6',
+            '2',
+          ],
+          answer: '3',
+          why: '8 / 2 = 4 iterations in total. The last one is the IP iteration, so 4 − 1 = 3 to build in.',
         },
         {
           q: 'Sanne guides the meetings of all Digitaal Net teams, removes obstacles and does not hand out tasks. Which role does she have in the train?',
@@ -361,11 +365,15 @@ export default {
           answer: 'That team member gets the floor to voice the concern',
         },
         {
-          q: 'The Faults team averages 24 points per iteration, has 4 build iterations and keeps 20% free. How many points can it plan?',
-          number: 76.8,
-          tolerance: 0.5,
-          unit: 'points',
-          why: '4 × 24 = 96 points, and 96 × 0.8 = 76.8. So the team plans about 77 points, not 96.',
+          q: 'The Faults team averages 25 points per iteration, has 4 build iterations and keeps 20% free. How many points can it plan?',
+          options: [
+            '100',
+            '120',
+            '80',
+            '125',
+          ],
+          answer: '80',
+          why: '4 × 25 = 100 points, and 100 × 0.8 = 80. The 20 points that stay free are for faults and unexpected work.',
         },
         {
           q: 'A team has objectives of 110 points together against 96 points of capacity. Which objective does it set as uncommitted?',
@@ -1091,9 +1099,13 @@ export default {
         },
         {
           q: 'An idea comes in at month 0. With project funding the work starts in month 15, via the train in month 3. How many months does that differ?',
-          number: 12,
-          tolerance: 0.5,
-          unit: 'months',
+          options: [
+            '15',
+            '3',
+            '5',
+            '12',
+          ],
+          answer: '12',
           why: '15 − 3 = 12 months. That time is waiting for the annual round and for a new team, and not work on the idea.',
         },
         {
@@ -1299,11 +1311,15 @@ export default {
       said: 'What you hear from a Business Owner: “My feature earns the most, so surely it must come first?”',
       recall: [
         {
-          q: 'A feature has value 5, time criticality 8 and risk or opportunity 3, and size 4. What is the WSJF?',
-          number: 4,
-          tolerance: 0.05,
-          unit: '',
-          why: 'Cost of delay: 5 + 8 + 3 = 16. WSJF = 16 / 4 = 4.',
+          q: 'A feature has value 8, time criticality 13 and risk or opportunity 3, and size 3. What is the WSJF?',
+          options: [
+            '8',
+            '24',
+            '22',
+            '0.13',
+          ],
+          answer: '8',
+          why: 'Cost of delay: 8 + 13 + 3 = 24. WSJF = 24 / 3 = 8.',
         },
         {
           q: 'Feature A has cost of delay 20 and size 5. Feature B has cost of delay 18 and size 3. Which goes first according to WSJF?',
@@ -2013,9 +2029,13 @@ export default {
       recall: [
         {
           q: 'The same change costs 500 euros in the design and, after roll-out in 30 stations, 90,000 euros. How many times as expensive is that?',
-          number: 180,
-          tolerance: 0.5,
-          unit: 'times',
+          options: [
+            '6',
+            '89,500',
+            '5,400',
+            '180',
+          ],
+          answer: '180',
           why: '90,000 / 500 = 180. That is how the cost of change rises: every step further makes a change more expensive.',
         },
         {
@@ -2263,11 +2283,15 @@ export default {
       said: 'What you hear from a buyer: “They want to order the switchgear next month. But the supplier has no free slot in his schedule until well after the summer.”',
       recall: [
         {
-          q: 'The first wave starts in week 46. Transport and installation take 3 weeks, the FAT 2 weeks, building the series 12 weeks, the lead time of the transformer 18 weeks and ordering 1 week. In which week must the design freeze be at the latest?',
-          number: 10,
-          tolerance: 0.5,
-          unit: 'week',
-          why: '46 − 3 − 2 − 12 − 18 − 1 = 10. After week 10 the design of the transformer is fixed.',
+          q: 'The first wave starts in week 46. Transport and installation take 4 weeks, the FAT 3 weeks, building the series 10 weeks, the lead time of the transformer 22 weeks and ordering 2 weeks. In which week must the design freeze be at the latest?',
+          options: [
+            'Week 27',
+            'Week 7',
+            'Week 5',
+            'Week 15',
+          ],
+          answer: 'Week 5',
+          why: '46 − 4 − 3 − 10 − 22 − 2 = 5. After week 5 the design of the transformer is fixed.',
         },
         {
           q: 'Which part of the MV station do you put as a fixed milestone on the ART Planning Board?',
@@ -3117,9 +3141,13 @@ export default {
       pre: [
         {
           q: 'The three teams of the application portal want to build one wish, “Applicant gets a message about congestion”, that runs through all three. How many handovers between teams are there if each builds a piece of its own?',
-          number: 2,
-          tolerance: 0.1,
-          unit: 'handovers',
+          options: [
+            '4',
+            '2',
+            '3',
+            '6',
+          ],
+          answer: '2',
           why: 'Three teams in a row give two handovers: from the first to the second and from the second to the third. A team that builds the wish from start to finish has none.',
         },
       ],

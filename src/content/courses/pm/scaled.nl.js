@@ -108,11 +108,15 @@ export default {
       said: 'Wat je hoort in de gang bij Maasveld: “Nu heten we ineens een trein. Ik zit toch gewoon nog bij de afdeling netbeheersystemen?”',
       recall: [
         {
-          q: 'Een PI duurt 12 weken en bestaat uit iteraties van 3 weken. De laatste is de IP-iteratie. Hoeveel iteraties blijven er over om te bouwen?',
-          number: 3,
-          tolerance: 0.5,
-          unit: 'iteraties',
-          why: '12 / 3 = 4 iteraties in totaal. De laatste is de IP-iteratie, dus 4 − 1 = 3 om te bouwen.',
+          q: 'Een PI duurt 8 weken en bestaat uit iteraties van 2 weken. De laatste is de IP-iteratie. Hoeveel iteraties blijven er over om te bouwen?',
+          options: [
+            '4',
+            '3',
+            '6',
+            '2',
+          ],
+          answer: '3',
+          why: '8 / 2 = 4 iteraties in totaal. De laatste is de IP-iteratie, dus 4 − 1 = 3 om te bouwen.',
         },
         {
           q: 'Sanne begeleidt de bijeenkomsten van alle teams van Digitaal Net, haalt obstakels weg en deelt geen taken uit. Welke rol heeft zij in de trein?',
@@ -361,11 +365,15 @@ export default {
           answer: 'Dat teamlid krijgt het woord om de zorg te horen',
         },
         {
-          q: 'Team Storingen haalt 24 punten per iteratie, heeft 4 bouw-iteraties en houdt 20% vrij. Hoeveel punten kan het inplannen?',
-          number: 76.8,
-          tolerance: 0.5,
-          unit: 'punten',
-          why: '4 × 24 = 96 punten, en 96 × 0,8 = 76,8. Het team plant dus ongeveer 77 punten in, niet 96.',
+          q: 'Team Storingen haalt 25 punten per iteratie, heeft 4 bouw-iteraties en houdt 20% vrij. Hoeveel punten kan het inplannen?',
+          options: [
+            '100',
+            '120',
+            '80',
+            '125',
+          ],
+          answer: '80',
+          why: '4 × 25 = 100 punten, en 100 × 0,8 = 80. De 20 punten die vrij blijven, zijn voor storingen en onverwacht werk.',
         },
         {
           q: 'Een team heeft objectives van samen 110 punten bij 96 punten capaciteit. Welk objective zet het als uncommitted?',
@@ -1091,9 +1099,13 @@ export default {
         },
         {
           q: 'Een idee komt in maand 0 binnen. Bij projectfinanciering begint het werk in maand 15, via de trein in maand 3. Hoeveel maanden scheelt dat?',
-          number: 12,
-          tolerance: 0.5,
-          unit: 'maanden',
+          options: [
+            '15',
+            '3',
+            '5',
+            '12',
+          ],
+          answer: '12',
           why: '15 − 3 = 12 maanden. Die tijd is wachten op de jaarronde en op een nieuw team, en geen werk aan het idee.',
         },
         {
@@ -1299,11 +1311,15 @@ export default {
       said: 'Wat je hoort van een Business Owner: “Mijn feature levert het meeste op, dus die moet toch als eerste?”',
       recall: [
         {
-          q: 'Een feature heeft waarde 5, tijdkritiek 8 en risico of kans 3, en grootte 4. Wat is de WSJF?',
-          number: 4,
-          tolerance: 0.05,
-          unit: '',
-          why: 'Kosten van uitstel: 5 + 8 + 3 = 16. WSJF = 16 / 4 = 4.',
+          q: 'Een feature heeft waarde 8, tijdkritiek 13 en risico of kans 3, en grootte 3. Wat is de WSJF?',
+          options: [
+            '8',
+            '24',
+            '22',
+            '0,13',
+          ],
+          answer: '8',
+          why: 'Kosten van uitstel: 8 + 13 + 3 = 24. WSJF = 24 / 3 = 8.',
         },
         {
           q: 'Feature A heeft kosten van uitstel 20 en grootte 5. Feature B heeft kosten van uitstel 18 en grootte 3. Welke gaat volgens WSJF voor?',
@@ -2013,9 +2029,13 @@ export default {
       recall: [
         {
           q: 'Dezelfde wijziging kost in het ontwerp 500 euro en na de uitrol in 30 stations 90.000 euro. Hoeveel keer zo duur is dat?',
-          number: 180,
-          tolerance: 0.5,
-          unit: 'keer',
+          options: [
+            '6',
+            '89.500',
+            '5.400',
+            '180',
+          ],
+          answer: '180',
           why: '90.000 / 500 = 180. Zo stijgen de kosten van verandering: elke stap verder maakt een wijziging duurder.',
         },
         {
@@ -2263,11 +2283,15 @@ export default {
       said: 'Wat je hoort van een inkoper: “Ze willen de schakelinstallatie volgende maand bestellen. Maar de leverancier heeft een vaste plek in zijn planning pas ver na de zomer.”',
       recall: [
         {
-          q: 'De eerste golf start in week 46. Transport en plaatsing duren 3 weken, de FAT 2 weken, de bouw van de serie 12 weken, de levertijd van de transformator 18 weken en bestellen 1 week. In welke week moet de design freeze uiterlijk zijn?',
-          number: 10,
-          tolerance: 0.5,
-          unit: 'week',
-          why: '46 − 3 − 2 − 12 − 18 − 1 = 10. Na week 10 ligt het ontwerp van de transformator vast.',
+          q: 'De eerste golf start in week 46. Transport en plaatsing duren 4 weken, de FAT 3 weken, de bouw van de serie 10 weken, de levertijd van de transformator 22 weken en bestellen 2 weken. In welke week moet de design freeze uiterlijk zijn?',
+          options: [
+            'Week 27',
+            'Week 7',
+            'Week 5',
+            'Week 15',
+          ],
+          answer: 'Week 5',
+          why: '46 − 4 − 3 − 10 − 22 − 2 = 5. Na week 5 ligt het ontwerp van de transformator vast.',
         },
         {
           q: 'Welk onderdeel van de MS-ruimte zet je als vaste mijlpaal op de ART Planning Board?',
@@ -3117,9 +3141,13 @@ export default {
       pre: [
         {
           q: 'De drie teams van het aanvraagportaal willen één wens bouwen, “Aanvrager krijgt een melding bij congestie”, die langs alle drie loopt. Hoeveel overdrachten tussen teams zijn er als elk een eigen stuk bouwt?',
-          number: 2,
-          tolerance: 0.1,
-          unit: 'overdrachten',
+          options: [
+            '4',
+            '2',
+            '3',
+            '6',
+          ],
+          answer: '2',
           why: 'Drie teams achter elkaar geven twee overdrachten: van het eerste naar het tweede en van het tweede naar het derde. Een team dat de wens van begin tot eind bouwt, heeft er geen.',
         },
       ],
