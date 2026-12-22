@@ -187,8 +187,8 @@ export default {
       level: 2,
       source: { lesson: 'pm.plan.method', quote: 'een terugblik op hoe het team werkte (retrospective)' },
       q: 'Een team werkt in sprints aan een nieuw overdrachtsformulier. Het merkt dat vragen tussen teamleden dagen blijven liggen. Welk moment is bedoeld om dat aan te pakken?',
-      options: ['De review van het werk met de gebruikers', 'De korte planning aan het begin van de volgende sprint', 'De retrospective aan het eind van de sprint', 'Het vaste overleg van het project met de stuurgroep'],
-      answer: 'De retrospective aan het eind van de sprint',
+      options: ['De review, want de gebruikers merken de vertraging in het resultaat', 'De planning, door van open vragen taken voor de volgende sprint te maken', 'De retrospective, waar het team kiest wat het anders gaat aanpakken', 'De stuurgroep, want trage antwoorden zijn een risico voor de einddatum'],
+      answer: 'De retrospective, waar het team kiest wat het anders gaat aanpakken',
       why: 'De retrospective is de terugblik op hoe het team werkte, dus trage antwoorden tussen teamleden horen daar. De review gaat over het resultaat dat gebruikers zien, de planning over het werk van de komende sprint.',
     },
     {

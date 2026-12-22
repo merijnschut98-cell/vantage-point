@@ -337,9 +337,9 @@ export default {
       topic: 'scope',
       level: 3,
       source: { lesson: 'pm.intake.sipoc', quote: 'Leveranciers en klanten kunnen intern zijn: de planning is klant van de werkvoorbereiding.' },
-      q: 'In de SIPOC van een orderproces krijgt inkoop de materiaallijst die werkvoorbereiding maakt. Een collega zegt dat inkoop geen klant is, omdat het bij je eigen bedrijf hoort. Wat klopt?',
-      options: ['Het is geen klant: de C-kolom is voor wie voor het eindproduct betaalt', 'Het is geen klant: een collega in de keten hoort in de S-kolom', 'Het is een klant: wie een output ontvangt telt, binnen of buiten', 'Het is pas een klant als het zijn eisen aan de lijst op papier heeft gezet'],
-      answer: 'Het is een klant: wie een output ontvangt telt, binnen of buiten',
+      q: 'In de SIPOC van het werkvoorbereidingsproces gaat de materiaallijst naar inkoop. Een collega laat inkoop weg uit de C-kolom, omdat het bij je eigen bedrijf hoort. Wat klopt?',
+      options: ['Weglaten: in de C-kolom hoort wie voor het eindproduct betaalt', 'Weglaten: binnen het bedrijf noteer je overdrachten, geen klanten', 'Opnemen: wie een output ontvangt is klant, ook een eigen collega', 'Opnemen zodra inkoop zijn eisen aan de lijst op papier heeft gezet'],
+      answer: 'Opnemen: wie een output ontvangt is klant, ook een eigen collega',
       why: 'Leveranciers en klanten in een SIPOC kunnen intern zijn. Inkoop ontvangt een output en is dus klant van die stap, met een eigen eis aan wat er op de lijst moet staan.',
     },
     {

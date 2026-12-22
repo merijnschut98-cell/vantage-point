@@ -398,9 +398,9 @@ export default {
       level: 3,
       source: { lesson: 'pm.run.tiers', quote: 'Meet hoe lang het duurt van escalatie tot oplossing.' },
       q: 'Een programmamanager wil de sponsor laten zien of het tier-overleg echt werkt. Welk cijfer laat dat het beste zien?',
-      options: ['Het aantal issues dat per maand tier 3 bereikt', 'De tijd van het escaleren van een issue tot de oplossing', 'Het deel van de tier-overleggen waarbij iedereen er is', 'Het deel van de punten op de borden dat op groen staat'],
-      answer: 'De tijd van het escaleren van een issue tot de oplossing',
-      why: 'De tijd van escalatie tot oplossing laat zien of problemen echt doorstromen en opgelost worden. Dat zegt meer over het systeem dan hoe vaak men overlegt of hoe de borden eruitzien.',
+      options: ['De tijd van het melden van een issue tot het een tier omhoog gaat', 'De tijd van het escaleren van een issue tot het is opgelost', 'De tijd van het escaleren van een issue tot de hogere tier antwoordt', 'Het aantal geëscaleerde issues dat per maand dichtgaat'],
+      answer: 'De tijd van het escaleren van een issue tot het is opgelost',
+      why: 'De tijd van escalatie tot oplossing laat zien of problemen echt opgelost worden. Snel omhoog of snel antwoord lost nog niets op, en een aantal gesloten issues zegt niet hoe lang men heeft gewacht.',
     },
     {
       id: 'b39',

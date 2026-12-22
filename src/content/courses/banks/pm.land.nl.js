@@ -294,8 +294,8 @@ export default {
       level: 2,
       source: { lesson: 'pm.land.lsw', quote: 'Of de leidinggevende schrapt de gembawalk zodra er een crisis is, precies wanneer hij het meest nodig is.' },
       q: 'Op lijn 4 is er een leveringscrisis. De afdelingsleider wil haar dagelijkse gembawalk schrappen tot het rustiger is. Wat raad je aan?',
-      options: ['Deze week overslaan en volgende week twee keer per dag lopen om in te halen', 'De ronde houden en de operators daarbij aansporen op de late orders', 'De ronde houden, want in zo’n week glipt de standaard er makkelijk uit', 'Een teamleider laten lopen en haar aan het eind van de dag het actiebord geven'],
-      answer: 'De ronde houden, want in zo’n week glipt de standaard er makkelijk uit',
+      options: ['Deze week overslaan, zodat ze haar handen vrij heeft voor de orders', 'De ronde lopen, maar langs de stations waar de late orders vastzitten', 'De vaste ronde lopen, want juist nu glipt de standaard er makkelijk uit', 'Een teamleider laten lopen en zelf ’s avonds het actiebord lezen'],
+      answer: 'De vaste ronde lopen, want juist nu glipt de standaard er makkelijk uit',
       why: 'In een crisis staat de standaard het meest onder druk, dus juist dan is de ronde nodig. Het blijft een ronde om naar het proces te kijken en vragen te stellen, niet om orders na te jagen.',
     },
     {

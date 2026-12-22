@@ -398,9 +398,9 @@ export default {
       level: 3,
       source: { lesson: 'pm.run.tiers', quote: 'Measure how long it takes from escalation to solution.' },
       q: 'A programme manager wants to show the sponsor whether the tier meetings actually work. Which figure shows that best?',
-      options: ['The number of issues that reach tier 3 in a month', 'The time from escalating an issue until it is solved', 'The share of tier meetings at which everyone attends', 'The share of items on the boards that are marked green'],
-      answer: 'The time from escalating an issue until it is solved',
-      why: 'The time from escalation to solution shows whether problems really move and get solved. It says more about the system than how often people meet or how the boards look.',
+      options: ['The time from raising an issue at tier 1 until it goes up a tier', 'The time from escalating an issue until that issue is solved', 'The time from escalating an issue until the higher tier replies', 'The number of escalated issues that are closed in a month'],
+      answer: 'The time from escalating an issue until that issue is solved',
+      why: 'The time from escalation to solution shows whether problems really get solved. A quick move up or a quick reply does not yet solve anything, and a count of closed issues does not show how long people waited.',
     },
     {
       id: 'b39',

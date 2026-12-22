@@ -337,9 +337,9 @@ export default {
       topic: 'scope',
       level: 3,
       source: { lesson: 'pm.intake.sipoc', quote: 'Suppliers and customers can be internal: planning is the customer of work preparation.' },
-      q: 'In the SIPOC of an order process, purchasing receives the material list that work preparation makes. A colleague says purchasing is no customer, as it is part of your own company. What is right?',
-      options: ['It is no customer: the C column is for whoever pays for the end product', 'It is no customer: a colleague in the chain belongs in the S column', 'It is a customer: whoever receives an output counts, inside or outside', 'It is a customer once it has put its demands on the list in writing'],
-      answer: 'It is a customer: whoever receives an output counts, inside or outside',
+      q: 'In the SIPOC of the work preparation process, the material list goes to purchasing. A colleague leaves purchasing out of the C column, as it is part of your own company. What is right?',
+      options: ['Leave it out: the C column is for whoever pays for the end product', 'Leave it out: inside the company you mark handovers, not customers', 'Add it: whoever receives an output is a customer, also a colleague', 'Add it once purchasing has put its demands on the list in writing'],
+      answer: 'Add it: whoever receives an output is a customer, also a colleague',
       why: 'Suppliers and customers in a SIPOC can be internal. Purchasing receives an output, so it is a customer of that step, with its own requirement for what the list must contain.',
     },
     {

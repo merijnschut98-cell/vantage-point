@@ -187,8 +187,8 @@ export default {
       level: 2,
       source: { lesson: 'pm.plan.method', quote: 'a look back at how the team worked, the retrospective' },
       q: 'A team works in sprints on a new handover form. It notices that questions between team members stay unanswered for days. Which moment is meant for tackling that?',
-      options: ['The review of the work with the users', 'The short planning at the start of the next sprint', 'The retrospective at the end of the sprint', 'The standing meeting with the steering group'],
-      answer: 'The retrospective at the end of the sprint',
+      options: ['The review, since users will notice the delay in what gets built', 'The planning, by turning the open questions into tasks for next sprint', 'The retrospective, where the team chooses what to do differently', 'The steering group, since slow answers are a risk for the end date'],
+      answer: 'The retrospective, where the team chooses what to do differently',
       why: 'The retrospective is the look back at how the team worked, so slow answers between team members belong there. The review is about the result users see, the planning about the work of the coming sprint.',
     },
     {
