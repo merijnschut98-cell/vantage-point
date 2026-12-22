@@ -921,3 +921,7 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | re-review hold | sonnet | 4 | 1 min | 210k | 3 minor |
 | 2026-12-22 | review draft shape (first charts) | opus | - | - | - | 13 important of 26, 12 rules for chart lessons |
 | 2026-12-22 | review draft trust | sonnet | - | - | - | 11 important, charts rendered |
+| 2026-12-22 | shape fixes | sonnet | - | - | - | in re-review |
+| 2026-12-22 | re-review reward | sonnet | - | - | - | 2 important, 5 minor |
+| 2026-12-22 | trust fixes | sonnet | - | - | - | in re-review |
+| 2026-12-22 | re-review shape | opus | 7 | 1 min | 274k | approved, 4 minor |
