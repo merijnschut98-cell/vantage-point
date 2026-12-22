@@ -1,6 +1,10 @@
 {
   "about": "Pinned recall slots whose calculation went when a lesson was split (design 5.3): { \"<lessonId>#r<n>\": \"reason\" }. A pinned num slot may become mc or best only when listed here, because the slot then asks about the same concept. The list only grows during the split of that lesson, and every entry needs a reason.",
   "slots": {
+    "eng.gridplanning.loadflow#r0": "340 / 400 = 85% loading sum, now: what heavily loaded cables laid beside an existing cable do to its loading (the warm soil lowers its rating)",
+    "eng.gridplanning.redundancy#r0": "3 x 25 MVA firm capacity sum, now: judging firm capacity at a station with one large and one small transformer (count with the large one out)",
+    "eng.gridplanning.flex#r0": "half of 14 MWp connection sum, now: how a clipped park and a park curtailed on request differ when the feeder has room",
+    "eng.gridplanning.storage#r0": "12 kWh / 6 kW = 2 hours sum, now: what a battery with much MWh but modest MW does in a short high overload (MW caps the rate)",
     "eng.gridbasics.basics#r1": "17.3 kVA multi-step sum (3 x 230 x 25), now: what sets the most a 3 x 25 A connection can draw at one moment (the main fuse)",
     "eng.gridbasics.load#r0": "300 kW solar feed-in sum over 100 homes, now: what feed-in from many roofs does at the street transformer (a peak the other way)",
     "eng.gridbasics.levels#r0": "0.25 loss factor sum (10 kV to 20 kV at the same power), now: what happens to the cable losses when the voltage doubles at the same power (about a quarter: the current halves and losses follow the current squared)",
