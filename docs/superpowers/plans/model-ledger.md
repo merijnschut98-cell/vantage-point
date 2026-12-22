@@ -810,3 +810,6 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-22 | eng.cost deck-ready + fix | sonnet | 29 | 20 min | 215k | approved after 1 round |
 | 2026-12-22 | eng.itbasics deck-ready + fix | sonnet | 38 | 22 min | 204k | approved after 1 round |
 | 2026-12-22 | eng.joining deck-ready + fix | sonnet | 30 | 26 min | 212k | approved after 1 round |
+| 2026-12-22 | eng.gridops deck-ready + fix | sonnet | 23 | 25 min | 170k | approved after 1 round |
+| 2026-12-22 | eng.ot deck-ready + fix | sonnet | 29 | 32 min | 208k | approved after 1 round |
+| 2026-12-22 | eng.improve deck-ready + fix | sonnet | 35 | 35 min | 199k | approved after 1 round |
